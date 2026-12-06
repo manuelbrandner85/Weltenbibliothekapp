@@ -433,6 +433,18 @@ jobs:
           [ "$HTTP" = "204" ] || [ "$HTTP" = "200" ] \
             && echo "✅ Temporäre Firewall-Regel entfernt" \
             || echo "⚠️  Cleanup HTTP $HTTP — Regel ggf. manuell entfernen"
+          # Re-sync so the VPS drops the temporary rule (retry: an earlier
+          # sync may still hold the VM action lock -> 403/409).
+          if [ -n "${VPS_VM_ID:-}" ]; then
+            for i in 1 2 3 4 5 6; do
+              S=$(curl -s --max-time 15 -X POST -o /dev/null -w "%{http_code}" \
+                -H "Authorization: Bearer $HOSTINGER_API_TOKEN" -H "Accept: application/json" \
+                "https://developers.hostinger.com/api/vps/v1/firewall/${FIREWALL_ID}/sync/${VPS_VM_ID}" || echo 000)
+              echo "→ Sync HTTP $S (Versuch $i)"
+              case "$S" in 200|201|202|204) echo "✅ Firewall synchronisiert"; break ;; esac
+              sleep 20
+            done
+          fi
 
       - name: 📝 Zusammenfassung
         if: always()
