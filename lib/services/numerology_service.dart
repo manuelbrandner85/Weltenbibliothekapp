@@ -109,7 +109,8 @@ class NumerologyService {
     final expression = calculateExpressionNumber(firstName, lastName);
 
     // Gewichtete Summe
-    final frequency = (lifePath * 0.4) +
+    final frequency =
+        (lifePath * 0.4) +
         (nameVibration * 0.3) +
         (soul * 0.2) +
         (expression * 0.1);
@@ -138,6 +139,12 @@ class NumerologyService {
         return 'Manifestor & Visionär - Macht, Erfolg, Fülle';
       case 9:
         return 'Weltdiener & Vollender - Mitgefühl, Weisheit, Transformation';
+      case 11:
+        return 'Meisterzahl 11 · Erleuchter & Inspirator - Intuition, Vision, spirituelle Botschaft';
+      case 22:
+        return 'Meisterzahl 22 · Meister-Baumeister - große Visionen in die Realität bringen';
+      case 33:
+        return 'Meisterzahl 33 · Meister-Lehrer - bedingungslose Liebe, Heilung, Dienst';
       default:
         return 'Unbekannte Schwingung';
     }
@@ -169,10 +176,8 @@ class NumerologyService {
 
   /// HELPER: Reduziere auf einstellige Zahl (außer Meisterzahlen 11, 22, 33)
   int _reduceToSingleDigit(int number) {
-    // Meisterzahlen behalten
-    if (number == 11 || number == 22 || number == 33) return number;
-
-    while (number > 9) {
+    // Keep master numbers at every reduction step (e.g. 29 -> 11, not 2).
+    while (number > 9 && number != 11 && number != 22 && number != 33) {
       number = _sumDigits(number);
     }
 

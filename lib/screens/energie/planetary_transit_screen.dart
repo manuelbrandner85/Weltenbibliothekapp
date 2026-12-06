@@ -1,47 +1,32 @@
 import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
+
+import '../../services/natal_astrology_service.dart';
 
 // ═══════════════════════════════════════════════════════════════════════════
 // PLANET CALCULATOR — vereinfachte astronomische Berechnungen (lokal, kein API)
 // ═══════════════════════════════════════════════════════════════════════════
 
 class PlanetCalculator {
-  static const double _epoch = 2451545.0; // J2000.0 = 1. Jan 2000 12:00 UT
-
-  static double _julianDay(DateTime dt) {
-    final a = (14 - dt.month) ~/ 12;
-    final y = dt.year + 4800 - a;
-    final m = dt.month + 12 * a - 3;
-    return dt.day +
-        (153 * m + 2) ~/ 5 +
-        365 * y +
-        y ~/ 4 -
-        y ~/ 100 +
-        y ~/ 400 -
-        32045 +
-        (dt.hour - 12) / 24.0 +
-        dt.minute / 1440.0;
-  }
-
-  // Mittlere tägliche Bewegung (Grad/Tag) + J2000 Epochen-Position (Grad)
-  static const Map<String, Map<String, double>> _planets = {
-    'Sonne': {'speed': 0.9856, 'epoch': 280.46},
-    'Mond': {'speed': 13.1764, 'epoch': 218.32},
-    'Merkur': {'speed': 4.0923, 'epoch': 252.25},
-    'Venus': {'speed': 1.6021, 'epoch': 181.98},
-    'Mars': {'speed': 0.5240, 'epoch': 355.43},
-    'Jupiter': {'speed': 0.0831, 'epoch': 34.35},
-    'Saturn': {'speed': 0.0335, 'epoch': 50.08},
-    'Uranus': {'speed': 0.0117, 'epoch': 314.05},
-    'Neptun': {'speed': 0.0060, 'epoch': 304.35},
-    'Pluto': {'speed': 0.0040, 'epoch': 238.96},
+  // Geocentric longitudes from the shared Meeus engine. The old mean-motion
+  // heliocentric model put Venus/Mars signs off and never went retrograde.
+  static const Map<String, String> _engineKey = {
+    'Sonne': 'sun',
+    'Mond': 'moon',
+    'Merkur': 'mercury',
+    'Venus': 'venus',
+    'Mars': 'mars',
+    'Jupiter': 'jupiter',
+    'Saturn': 'saturn',
+    'Uranus': 'uranus',
+    'Neptun': 'neptune',
+    'Pluto': 'pluto',
   };
 
   static double getPlanetDegree(String planet, DateTime date) {
-    final jd = _julianDay(date);
-    final t = jd - _epoch;
-    final data = _planets[planet]!;
-    return (data['epoch']! + data['speed']! * t) % 360;
+    final jd = NatalAstrology.julianDayFromUtc(date.toUtc());
+    return NatalAstrology.longitudesAtJd(jd)[_engineKey[planet] ?? 'sun'] ?? 0;
   }
 
   static String getZodiacSign(double degree) {
@@ -73,8 +58,10 @@ class PlanetCalculator {
   /// Retrograd-Erkennung (vereinfacht: rückläufige Bewegung über 3 Tage)
   static bool isRetrograde(String planet, DateTime date) {
     final today = getPlanetDegree(planet, date);
-    final before =
-        getPlanetDegree(planet, date.subtract(const Duration(days: 3)));
+    final before = getPlanetDegree(
+      planet,
+      date.subtract(const Duration(days: 3)),
+    );
     var diff = today - before;
     if (diff > 180) diff -= 360;
     if (diff < -180) diff += 360;
@@ -83,7 +70,7 @@ class PlanetCalculator {
 
   /// Mondphase 0=Neumond … 1=Vollmond (zyklisch)
   static double getMoonPhase(DateTime date) {
-    final jd = _julianDay(date);
+    final jd = NatalAstrology.julianDayFromUtc(date.toUtc());
     // Synodischer Zyklus: 29.53059 Tage
     final phase = ((jd - 2451550.1) / 29.53059) % 1.0;
     return phase < 0 ? phase + 1.0 : phase;
@@ -102,7 +89,7 @@ class PlanetCalculator {
 
   /// Planetare Aspekte: Winkel zwischen zwei Planeten (nur intern verwendet)
   static List<_Aspect> _getAspects(DateTime date) {
-    final planetNames = _planets.keys.toList();
+    final planetNames = _engineKey.keys.toList();
     final aspects = <_Aspect>[];
     const aspectDefs = [
       _AspectDef('Konjunktion', 0, 8, '☌', Color(0xFFFFD700)),
@@ -255,16 +242,22 @@ class _PlanetaryTransitScreenState extends State<PlanetaryTransitScreen>
   @override
   void initState() {
     super.initState();
-    _orbitCtrl =
-        AnimationController(vsync: this, duration: const Duration(seconds: 20))
-          ..repeat();
-    _pulseCtrl =
-        AnimationController(vsync: this, duration: const Duration(seconds: 3))
-          ..repeat(reverse: true);
+    _orbitCtrl = AnimationController(
+      vsync: this,
+      duration: const Duration(seconds: 20),
+    )..repeat();
+    _pulseCtrl = AnimationController(
+      vsync: this,
+      duration: const Duration(seconds: 3),
+    )..repeat(reverse: true);
     _entryCtrl = AnimationController(
-        vsync: this, duration: const Duration(milliseconds: 800));
-    _entryAnim =
-        CurvedAnimation(parent: _entryCtrl, curve: Curves.easeOutCubic);
+      vsync: this,
+      duration: const Duration(milliseconds: 800),
+    );
+    _entryAnim = CurvedAnimation(
+      parent: _entryCtrl,
+      curve: Curves.easeOutCubic,
+    );
     _entryCtrl.forward();
   }
 
@@ -352,7 +345,9 @@ class _PlanetaryTransitScreenState extends State<PlanetaryTransitScreen>
             animation: _orbitCtrl,
             builder: (_, __) => CustomPaint(
               painter: _OrbitalPainter(
-                  progress: _orbitCtrl.value, pulseProgress: _pulseCtrl.value),
+                progress: _orbitCtrl.value,
+                pulseProgress: _pulseCtrl.value,
+              ),
               child: const SizedBox.expand(),
             ),
           ),
@@ -386,7 +381,8 @@ class _PlanetaryTransitScreenState extends State<PlanetaryTransitScreen>
                             shape: BoxShape.circle,
                             color: Colors.white.withValues(alpha: 0.08),
                             border: Border.all(
-                                color: Colors.white.withValues(alpha: 0.15)),
+                              color: Colors.white.withValues(alpha: 0.15),
+                            ),
                           ),
                           child: const Icon(
                             Icons.arrow_back_ios_new,
@@ -444,7 +440,7 @@ class _PlanetaryTransitScreenState extends State<PlanetaryTransitScreen>
       'Donnerstag',
       'Freitag',
       'Samstag',
-      'Sonntag'
+      'Sonntag',
     ];
     final weekday = days[_today.weekday - 1];
     final label =
@@ -459,7 +455,10 @@ class _PlanetaryTransitScreenState extends State<PlanetaryTransitScreen>
       child: Text(
         label,
         style: const TextStyle(
-            color: Colors.white70, fontSize: 12, fontWeight: FontWeight.w500),
+          color: Colors.white70,
+          fontSize: 12,
+          fontWeight: FontWeight.w500,
+        ),
       ),
     );
   }
@@ -484,7 +483,7 @@ class _PlanetaryTransitScreenState extends State<PlanetaryTransitScreen>
                       ? LinearGradient(
                           colors: [
                             _purple.withValues(alpha: 0.7),
-                            _teal.withValues(alpha: 0.4)
+                            _teal.withValues(alpha: 0.4),
                           ],
                         )
                       : null,
@@ -503,8 +502,9 @@ class _PlanetaryTransitScreenState extends State<PlanetaryTransitScreen>
                     style: TextStyle(
                       color: selected ? Colors.white : Colors.white54,
                       fontSize: 12,
-                      fontWeight:
-                          selected ? FontWeight.bold : FontWeight.normal,
+                      fontWeight: selected
+                          ? FontWeight.bold
+                          : FontWeight.normal,
                     ),
                   ),
                 ),
@@ -665,7 +665,7 @@ class _PlanetaryTransitScreenState extends State<PlanetaryTransitScreen>
               gradient: LinearGradient(
                 colors: [
                   _purple.withValues(alpha: 0.25),
-                  _teal.withValues(alpha: 0.1)
+                  _teal.withValues(alpha: 0.1),
                 ],
               ),
               borderRadius: BorderRadius.circular(14),
@@ -677,16 +677,20 @@ class _PlanetaryTransitScreenState extends State<PlanetaryTransitScreen>
                 Text(
                   '🌒 Finsternisse 2026-2030',
                   style: TextStyle(
-                      color: Colors.white,
-                      fontSize: 16,
-                      fontWeight: FontWeight.bold),
+                    color: Colors.white,
+                    fontSize: 16,
+                    fontWeight: FontWeight.bold,
+                  ),
                 ),
                 SizedBox(height: 6),
                 Text(
                   'Sonnen- und Mondfinsternisse markieren astrologische Wendepunkte. '
                   'Daten aus NASA GSFC Eclipse Catalog. Wirkung ±6 Monate.',
                   style: TextStyle(
-                      color: Colors.white70, fontSize: 12, height: 1.5),
+                    color: Colors.white70,
+                    fontSize: 12,
+                    height: 1.5,
+                  ),
                 ),
               ],
             ),
@@ -709,8 +713,10 @@ class _PlanetaryTransitScreenState extends State<PlanetaryTransitScreen>
             children: [
               Row(
                 children: [
-                  Text(isSolar ? '☀️' : '🌑',
-                      style: const TextStyle(fontSize: 28)),
+                  Text(
+                    isSolar ? '☀️' : '🌑',
+                    style: const TextStyle(fontSize: 28),
+                  ),
                   const SizedBox(width: 12),
                   Expanded(
                     child: Column(
@@ -727,9 +733,10 @@ class _PlanetaryTransitScreenState extends State<PlanetaryTransitScreen>
                         Text(
                           e.type,
                           style: TextStyle(
-                              color: color,
-                              fontSize: 11,
-                              fontWeight: FontWeight.w600),
+                            color: color,
+                            fontSize: 11,
+                            fontWeight: FontWeight.w600,
+                          ),
                         ),
                       ],
                     ),
@@ -754,8 +761,10 @@ class _PlanetaryTransitScreenState extends State<PlanetaryTransitScreen>
                 ],
               ),
               const SizedBox(height: 8),
-              Text('📍 ${e.region}',
-                  style: const TextStyle(color: Colors.white60, fontSize: 11)),
+              Text(
+                '📍 ${e.region}',
+                style: const TextStyle(color: Colors.white60, fontSize: 11),
+              ),
               const SizedBox(height: 4),
               Text(
                 e.meaning,
@@ -774,7 +783,7 @@ class _PlanetaryTransitScreenState extends State<PlanetaryTransitScreen>
 
   // ── TAB 0: Planetenliste ──────────────────────────────────────────────────
   Widget _buildPlanetList() {
-    final planetNames = PlanetCalculator._planets.keys.toList();
+    final planetNames = PlanetCalculator._engineKey.keys.toList();
     return ListView.builder(
       padding: const EdgeInsets.fromLTRB(16, 0, 16, 100),
       physics: const BouncingScrollPhysics(),
@@ -831,14 +840,14 @@ class _PlanetaryTransitScreenState extends State<PlanetaryTransitScreen>
                       gradient: RadialGradient(
                         colors: [
                           color.withValues(alpha: 0.4),
-                          color.withValues(alpha: 0.08)
+                          color.withValues(alpha: 0.08),
                         ],
                       ),
                       border: Border.all(color: color.withValues(alpha: 0.5)),
                     ),
                     child: Center(
-                        child:
-                            Text(emoji, style: const TextStyle(fontSize: 22))),
+                      child: Text(emoji, style: const TextStyle(fontSize: 22)),
+                    ),
                   ),
                   const SizedBox(width: 14),
                   // Info
@@ -873,7 +882,9 @@ class _PlanetaryTransitScreenState extends State<PlanetaryTransitScreen>
                         Text(
                           meaning,
                           style: const TextStyle(
-                              color: Colors.white38, fontSize: 11),
+                            color: Colors.white38,
+                            fontSize: 11,
+                          ),
                           maxLines: 2,
                           overflow: TextOverflow.ellipsis,
                         ),
@@ -900,9 +911,10 @@ class _PlanetaryTransitScreenState extends State<PlanetaryTransitScreen>
       child: const Text(
         '℞ Rückläufig',
         style: TextStyle(
-            color: Color(0xFFEF9A9A),
-            fontSize: 10,
-            fontWeight: FontWeight.bold),
+          color: Color(0xFFEF9A9A),
+          fontSize: 10,
+          fontWeight: FontWeight.bold,
+        ),
       ),
     );
   }
@@ -914,7 +926,7 @@ class _PlanetaryTransitScreenState extends State<PlanetaryTransitScreen>
     final aspects = PlanetCalculator._getAspects(_today);
 
     // Retrograde Planeten
-    final retrogrades = PlanetCalculator._planets.keys
+    final retrogrades = PlanetCalculator._engineKey.keys
         .where((p) => PlanetCalculator.isRetrograde(p, _today))
         .toList();
 
@@ -968,12 +980,13 @@ class _PlanetaryTransitScreenState extends State<PlanetaryTransitScreen>
         gradient: LinearGradient(
           colors: [
             const Color(0xFF1A1A2E),
-            const Color(0xFF16213E).withValues(alpha: 0.8)
+            const Color(0xFF16213E).withValues(alpha: 0.8),
           ],
         ),
         borderRadius: BorderRadius.circular(18),
-        border:
-            Border.all(color: const Color(0xFFE0E0E0).withValues(alpha: 0.2)),
+        border: Border.all(
+          color: const Color(0xFFE0E0E0).withValues(alpha: 0.2),
+        ),
       ),
       child: Row(
         children: [
@@ -1004,8 +1017,8 @@ class _PlanetaryTransitScreenState extends State<PlanetaryTransitScreen>
                   phase < 0.03 || phase > 0.97
                       ? '🌑'
                       : phase < 0.5
-                          ? '🌙'
-                          : '🌕',
+                      ? '🌙'
+                      : '🌕',
                   style: const TextStyle(fontSize: 30),
                 ),
               ),
@@ -1035,8 +1048,9 @@ class _PlanetaryTransitScreenState extends State<PlanetaryTransitScreen>
                   child: LinearProgressIndicator(
                     value: illumination / 100,
                     backgroundColor: Colors.white.withValues(alpha: 0.1),
-                    valueColor:
-                        const AlwaysStoppedAnimation<Color>(Color(0xFFE0E0E0)),
+                    valueColor: const AlwaysStoppedAnimation<Color>(
+                      Color(0xFFE0E0E0),
+                    ),
                     minHeight: 6,
                   ),
                 ),
@@ -1071,9 +1085,10 @@ class _PlanetaryTransitScreenState extends State<PlanetaryTransitScreen>
               child: Text(
                 aspect.symbol,
                 style: TextStyle(
-                    color: aspect.color,
-                    fontSize: 16,
-                    fontWeight: FontWeight.bold),
+                  color: aspect.color,
+                  fontSize: 16,
+                  fontWeight: FontWeight.bold,
+                ),
               ),
             ),
           ),
@@ -1093,7 +1108,9 @@ class _PlanetaryTransitScreenState extends State<PlanetaryTransitScreen>
                 Text(
                   aspect.type,
                   style: TextStyle(
-                      color: aspect.color.withValues(alpha: 0.8), fontSize: 11),
+                    color: aspect.color.withValues(alpha: 0.8),
+                    fontSize: 11,
+                  ),
                 ),
               ],
             ),
@@ -1104,12 +1121,15 @@ class _PlanetaryTransitScreenState extends State<PlanetaryTransitScreen>
               Text(
                 '${(aspect.exactness * 100).toStringAsFixed(0)}%',
                 style: TextStyle(
-                    color: aspect.color,
-                    fontSize: 12,
-                    fontWeight: FontWeight.bold),
+                  color: aspect.color,
+                  fontSize: 12,
+                  fontWeight: FontWeight.bold,
+                ),
               ),
-              const Text('exakt',
-                  style: TextStyle(color: Colors.white38, fontSize: 9)),
+              const Text(
+                'exakt',
+                style: TextStyle(color: Colors.white38, fontSize: 9),
+              ),
             ],
           ),
         ],
@@ -1167,9 +1187,10 @@ class _PlanetaryTransitScreenState extends State<PlanetaryTransitScreen>
             child: const Text(
               '℞',
               style: TextStyle(
-                  color: Color(0xFFEF9A9A),
-                  fontSize: 14,
-                  fontWeight: FontWeight.bold),
+                color: Color(0xFFEF9A9A),
+                fontSize: 14,
+                fontWeight: FontWeight.bold,
+              ),
             ),
           ),
         ],
@@ -1190,8 +1211,10 @@ class _PlanetaryTransitScreenState extends State<PlanetaryTransitScreen>
         children: [
           Icon(Icons.check_circle_outline, color: Colors.white30, size: 20),
           const SizedBox(width: 10),
-          Text(message,
-              style: const TextStyle(color: Colors.white38, fontSize: 12)),
+          Text(
+            message,
+            style: const TextStyle(color: Colors.white38, fontSize: 12),
+          ),
         ],
       ),
     );
@@ -1225,21 +1248,22 @@ class _PlanetaryTransitScreenState extends State<PlanetaryTransitScreen>
   }
 
   Map<String, String> _generateForecast(
-      double phase, String moonSign, String sunSign) {
+    double phase,
+    String moonSign,
+    String sunSign,
+  ) {
     // Matrix: Mondphase × Mondzeichen → Botschaft
     final phaseKey = phase < 0.25
         ? 'new'
         : phase < 0.5
-            ? 'waxing'
-            : phase < 0.75
-                ? 'full'
-                : 'waning';
+        ? 'waxing'
+        : phase < 0.75
+        ? 'full'
+        : 'waning';
     final Map<String, Map<String, String>> matrix = {
       'new': {
-        'default':
-            'Neuanfänge liegen in der Luft. Pflanze heute die Samen deiner Wünsche.',
-        'Widder ♈':
-            'Mutige Impulse erwachen. Beginne etwas Neues mit Entschlossenheit.',
+        'default': 'Neuanfänge liegen in der Luft. Pflanze heute die Samen deiner Wünsche.',
+        'Widder ♈': 'Mutige Impulse erwachen. Beginne etwas Neues mit Entschlossenheit.',
         'Stier ♉': 'Manifestiere materiellen Wohlstand. Setze konkrete Ziele.',
         'Zwillinge ♊':
             'Neue Gedanken strömen ein. Schreibe deine Visionen auf.',
@@ -1247,8 +1271,7 @@ class _PlanetaryTransitScreenState extends State<PlanetaryTransitScreen>
             'Emotionale Reinigung — lass Altes los und öffne dich für Neues.',
       },
       'waxing': {
-        'default':
-            'Deine Energie wächst. Nimm aktiv Schritte in Richtung deiner Träume.',
+        'default': 'Deine Energie wächst. Nimm aktiv Schritte in Richtung deiner Träume.',
         'Löwe ♌': 'Strahlende Schöpferkraft. Zeige dich der Welt.',
         'Jungfrau ♍': 'Verfeinere deine Pläne mit Präzision und Hingabe.',
         'Waage ♎': 'Suche Harmonie und Balance in allen Beziehungen.',
@@ -1262,8 +1285,7 @@ class _PlanetaryTransitScreenState extends State<PlanetaryTransitScreen>
         'Steinbock ♑':
             'Struktur und Verantwortung — deine Ausdauer zahlt sich aus.',
         'Wassermann ♒': 'Revolutionäre Einsichten. Denke außerhalb der Box.',
-        'Fische ♓':
-            'Mystische Verbindung zum Universum. Meditation ist jetzt besonders kraftvoll.',
+        'Fische ♓': 'Mystische Verbindung zum Universum. Meditation ist jetzt besonders kraftvoll.',
       },
       'waning': {
         'default': 'Loslassen und Reinigen. Räume auf was nicht mehr dient.',
@@ -1302,7 +1324,8 @@ class _PlanetaryTransitScreenState extends State<PlanetaryTransitScreen>
           ),
           borderRadius: BorderRadius.circular(22),
           border: Border.all(
-              color: _purple.withValues(alpha: 0.35 + _pulseCtrl.value * 0.1)),
+            color: _purple.withValues(alpha: 0.35 + _pulseCtrl.value * 0.1),
+          ),
           boxShadow: [
             BoxShadow(
               color: _purple.withValues(alpha: 0.2 + _pulseCtrl.value * 0.1),
@@ -1315,15 +1338,18 @@ class _PlanetaryTransitScreenState extends State<PlanetaryTransitScreen>
           children: [
             Row(
               children: [
-                Text('✨',
-                    style: TextStyle(fontSize: 28 + _pulseCtrl.value * 4)),
+                Text(
+                  '✨',
+                  style: TextStyle(fontSize: 28 + _pulseCtrl.value * 4),
+                ),
                 const SizedBox(width: 10),
                 const Text(
                   'Energie-Prognose heute',
                   style: TextStyle(
-                      color: Colors.white,
-                      fontSize: 15,
-                      fontWeight: FontWeight.bold),
+                    color: Colors.white,
+                    fontSize: 15,
+                    fontWeight: FontWeight.bold,
+                  ),
                 ),
               ],
             ),
@@ -1343,7 +1369,9 @@ class _PlanetaryTransitScreenState extends State<PlanetaryTransitScreen>
                 _buildForecastBadge('☀️ ${forecast['sun_sign']}', _gold),
                 const SizedBox(width: 8),
                 _buildForecastBadge(
-                    '🌙 ${forecast['moon_sign']}', const Color(0xFFE0E0E0)),
+                  '🌙 ${forecast['moon_sign']}',
+                  const Color(0xFFE0E0E0),
+                ),
                 const SizedBox(width: 8),
                 _buildForecastBadge(forecast['phase']!, _purple),
               ],
@@ -1364,8 +1392,11 @@ class _PlanetaryTransitScreenState extends State<PlanetaryTransitScreen>
       ),
       child: Text(
         label,
-        style:
-            TextStyle(color: color, fontSize: 10, fontWeight: FontWeight.bold),
+        style: TextStyle(
+          color: color,
+          fontSize: 10,
+          fontWeight: FontWeight.bold,
+        ),
       ),
     );
   }
@@ -1407,7 +1438,10 @@ class _PlanetaryTransitScreenState extends State<PlanetaryTransitScreen>
                       Text(
                         e['desc']!,
                         style: const TextStyle(
-                            color: Colors.white54, fontSize: 11, height: 1.4),
+                          color: Colors.white54,
+                          fontSize: 11,
+                          height: 1.4,
+                        ),
                       ),
                     ],
                   ),
@@ -1484,9 +1518,10 @@ class _PlanetaryTransitScreenState extends State<PlanetaryTransitScreen>
               ),
               child: Row(
                 children: [
-                  Text(r,
-                      style:
-                          const TextStyle(color: Colors.white70, fontSize: 13))
+                  Text(
+                    r,
+                    style: const TextStyle(color: Colors.white70, fontSize: 13),
+                  ),
                 ],
               ),
             ),
@@ -1512,13 +1547,29 @@ class _OrbitalPainter extends CustomPainter {
 
     final orbits = [
       _OrbitConfig(
-          radius: 55, speed: 1.0, color: const Color(0xFFFFD54F), size: 6),
+        radius: 55,
+        speed: 1.0,
+        color: const Color(0xFFFFD54F),
+        size: 6,
+      ),
       _OrbitConfig(
-          radius: 80, speed: 0.6, color: const Color(0xFFAB47BC), size: 5),
+        radius: 80,
+        speed: 0.6,
+        color: const Color(0xFFAB47BC),
+        size: 5,
+      ),
       _OrbitConfig(
-          radius: 108, speed: 0.35, color: const Color(0xFF26C6DA), size: 4.5),
+        radius: 108,
+        speed: 0.35,
+        color: const Color(0xFF26C6DA),
+        size: 4.5,
+      ),
       _OrbitConfig(
-          radius: 140, speed: 0.2, color: const Color(0xFFEC407A), size: 4),
+        radius: 140,
+        speed: 0.2,
+        color: const Color(0xFFEC407A),
+        size: 4,
+      ),
     ];
 
     // Orbitlinien
@@ -1548,7 +1599,10 @@ class _OrbitalPainter extends CustomPainter {
       Paint()..color = const Color(0xFFFFD54F).withValues(alpha: 0.35),
     );
     canvas.drawCircle(
-        Offset(cx, cy), sunPulse - 5, Paint()..color = const Color(0xFFFFE082));
+      Offset(cx, cy),
+      sunPulse - 5,
+      Paint()..color = const Color(0xFFFFE082),
+    );
 
     // Planeten auf Orbits
     for (final o in orbits) {

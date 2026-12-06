@@ -34,10 +34,10 @@ class PlanetPosition {
   const PlanetPosition(this.sign, this.degree, this.longitude);
 
   Map<String, dynamic> toJson() => {
-        'sign': sign,
-        'degree': degree,
-        'longitude': longitude,
-      };
+    'sign': sign,
+    'degree': degree,
+    'longitude': longitude,
+  };
 }
 
 class NatalAstrology {
@@ -118,7 +118,8 @@ class NatalAstrology {
     final sunLon = _normalizeDeg(_sunLongitude(t));
     // Mond-Knoten Ω (mittlerer aufsteigender Knoten, Meeus 47)
     final omegaNode = _normalizeDeg(
-        125.04452 - 1934.136261 * t + 0.0020708 * t * t + t * t * t / 450000.0);
+      125.04452 - 1934.136261 * t + 0.0020708 * t * t + t * t * t / 450000.0,
+    );
     return {
       'sun': sunLon,
       'moon': _normalizeDeg(_moonLongitude(t)),
@@ -181,7 +182,8 @@ class NatalAstrology {
     final l0 = 280.46646 + 36000.76983 * t + 0.0003032 * t * t;
     final m = 357.52911 + 35999.05029 * t - 0.0001537 * t * t;
     final mrad = _rad(m);
-    final c = (1.914602 - 0.004817 * t - 0.000014 * t * t) * math.sin(mrad) +
+    final c =
+        (1.914602 - 0.004817 * t - 0.000014 * t * t) * math.sin(mrad) +
         (0.019993 - 0.000101 * t) * math.sin(2 * mrad) +
         0.000289 * math.sin(3 * mrad);
     return l0 + c;
@@ -189,26 +191,35 @@ class NatalAstrology {
 
   /// Mond-Länge (vereinfachte Meeus 47.1, erste 6 Terme).
   static double _moonLongitude(double t) {
-    final lp = 218.3164477 +
+    final lp =
+        218.3164477 +
         481267.88123421 * t -
         0.0015786 * t * t +
         t * t * t / 538841.0;
-    final d = _rad(297.8501921 +
-        445267.1114034 * t -
-        0.0018819 * t * t +
-        t * t * t / 545868.0);
-    final mp = _rad(134.9633964 +
-        477198.8675055 * t +
-        0.0087414 * t * t +
-        t * t * t / 69699.0);
-    final m = _rad(357.5291092 +
-        35999.0502909 * t -
-        0.0001536 * t * t +
-        t * t * t / 24490000.0);
-    final f = _rad(93.2720950 +
-        483202.0175233 * t -
-        0.0036539 * t * t -
-        t * t * t / 3526000.0);
+    final d = _rad(
+      297.8501921 +
+          445267.1114034 * t -
+          0.0018819 * t * t +
+          t * t * t / 545868.0,
+    );
+    final mp = _rad(
+      134.9633964 +
+          477198.8675055 * t +
+          0.0087414 * t * t +
+          t * t * t / 69699.0,
+    );
+    final m = _rad(
+      357.5291092 +
+          35999.0502909 * t -
+          0.0001536 * t * t +
+          t * t * t / 24490000.0,
+    );
+    final f = _rad(
+      93.2720950 +
+          483202.0175233 * t -
+          0.0036539 * t * t -
+          t * t * t / 3526000.0,
+    );
     // Hauptterme aus Table 47.A (Meeus) – in Grad-Einheiten der Störung
     double perturb = 6.288774 * math.sin(mp);
     perturb += 1.274027 * math.sin(2 * d - mp);
@@ -352,9 +363,12 @@ class NatalAstrology {
       e = e - (e - o.e * math.sin(e) - mRad) / (1 - o.e * math.cos(e));
     }
     // wahre Anomalie
-    final v = 2 *
-        math.atan2(math.sqrt(1 + o.e) * math.sin(e / 2),
-            math.sqrt(1 - o.e) * math.cos(e / 2));
+    final v =
+        2 *
+        math.atan2(
+          math.sqrt(1 + o.e) * math.sin(e / 2),
+          math.sqrt(1 - o.e) * math.cos(e / 2),
+        );
     return _normalizeDeg(_deg(v) + o.pi);
   }
 
@@ -371,7 +385,8 @@ class NatalAstrology {
   /// Greenwich Mean Sidereal Time in Stunden (Meeus 12.4).
   static double _greenwichSiderealTime(double jd) {
     final t = (jd - 2451545.0) / 36525.0;
-    final gmstSec = 67310.54841 +
+    final gmstSec =
+        67310.54841 +
         (876600 * 3600 + 8640184.812866) * t +
         0.093104 * t * t -
         6.2e-6 * t * t * t;
@@ -389,8 +404,10 @@ class NatalAstrology {
     final sinL = math.sin(lstRad);
     final cosE = math.cos(_rad(eps));
     final sinE = math.sin(_rad(eps));
-    final y = -cosL;
-    final x = sinE * tanRad + cosE * sinL;
+    // Meeus 14.2: ASC = atan2(cos RAMC, -(sin RAMC cos eps + tan phi sin eps)).
+    // The previous sign choice returned the descendant (off by 180 deg).
+    final y = cosL;
+    final x = -(sinE * tanRad + cosE * sinL);
     var asc = _deg(math.atan2(y, x));
     if (asc < 0) asc += 360;
     return asc;
@@ -401,7 +418,8 @@ class NatalAstrology {
     const eps = 23.4393;
     final lstRad = _rad(lst);
     final mc = _deg(
-        math.atan2(math.sin(lstRad), math.cos(lstRad) * math.cos(_rad(eps))));
+      math.atan2(math.sin(lstRad), math.cos(lstRad) * math.cos(_rad(eps))),
+    );
     return mc < 0 ? mc + 360 : mc;
   }
 
@@ -513,14 +531,11 @@ class NatalAstrology {
       });
     });
 
-    final normScore =
-        count > 0 ? (50 + (totalScore / count) * 5).clamp(0, 100).toInt() : 50;
+    final normScore = count > 0
+        ? (50 + (totalScore / count) * 5).clamp(0, 100).toInt()
+        : 50;
 
-    return {
-      'aspects': hits,
-      'score': normScore,
-      'count': count,
-    };
+    return {'aspects': hits, 'score': normScore, 'count': count};
   }
 
   static double _aspectAngle(double lonA, double lonB) {
