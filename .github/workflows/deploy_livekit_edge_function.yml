@@ -96,7 +96,7 @@ jobs:
         run: |
           set -euo pipefail
           echo "→ Deploye livekit-token Edge Function…"
-          npx -y supabase@latest functions deploy livekit-token \
+          npx -y supabase@latest functions deploy livekit-token --yes \
             --project-ref "${SUPABASE_PROJECT_REF}" \
             --no-verify-jwt
           echo "✅ livekit-token deployed"
