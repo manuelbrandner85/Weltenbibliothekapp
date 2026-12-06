@@ -1,0 +1,6 @@
+# TLS front for the Weltenbibliothek LiveKit server (system Caddy on the VPS).
+# Caddy obtains/renews the Let's Encrypt certificate automatically and
+# proxies HTTP + WebSocket signaling to the container on 127.0.0.1:7980.
+livekit-wb.srv1438024.hstgr.cloud {
+	reverse_proxy 127.0.0.1:7980
+}
