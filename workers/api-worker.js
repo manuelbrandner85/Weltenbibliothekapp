@@ -1536,12 +1536,24 @@ function extractAiText(res) {
 // back to Google News RSS (no key, fast).
 async function fetchNewsRss(query, { lang = 'de', max = 30 } = {}) {
   const loc = lang === 'de' ? 'hl=de&gl=DE&ceid=DE:de' : 'hl=en-US&gl=US&ceid=US:en';
-  const r = await fetch(
-    `https://news.google.com/rss/search?q=${encodeURIComponent(query)}&${loc}`,
-    { signal: AbortSignal.timeout(8000) },
-  );
-  if (!r.ok) return [];
-  const xml = await r.text();
+  const feedUrl = `https://news.google.com/rss/search?q=${encodeURIComponent(query)}&${loc}`;
+  const cache = typeof caches !== 'undefined' ? caches.default : null;
+  let xml = '';
+  const cached = cache ? await cache.match(feedUrl).catch(() => null) : null;
+  if (cached) xml = await cached.text();
+  // Google intermittently returns empty/non-200 to Cloudflare egress; retry once.
+  for (let attempt = 0; !xml.includes('<item>') && attempt < 2; attempt++) {
+    try {
+      const r = await fetch(feedUrl, { signal: AbortSignal.timeout(5000) });
+      if (r.ok) xml = await r.text();
+    } catch (_) { /* retry */ }
+  }
+  if (!xml.includes('<item>')) return [];
+  if (cache && !cached) {
+    await cache.put(feedUrl, new Response(xml, {
+      headers: { 'Content-Type': 'application/xml', 'Cache-Control': 'max-age=900' },
+    })).catch(() => {});
+  }
   const decode = (t) => t
     .replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1')
     .replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>')
@@ -13745,7 +13757,7 @@ EMPFEHLUNG: [1 Satz — was sollte der User selbst recherchieren?]`;
         // GDELT GKG-Tone-Filter: nur Artikel mit Tone < -3 (deutlich negativ)
         const r = await fetch(
           `https://api.gdeltproject.org/api/v2/doc/doc?query=${encodeURIComponent(topic)}%20sourcelang:german%20tone%3C-3&mode=ArtList&maxrecords=15&format=json&timespan=180d&sort=tonedesc`,
-          { signal: AbortSignal.timeout(6000) }
+          { signal: AbortSignal.timeout(3000) }
         ).catch(() => null);
         const data = r && r.ok ? await r.json().catch(() => null) : null;
         if (!data?.articles?.length) {
@@ -17959,7 +17971,7 @@ Wichtig:
       try {
         const r = await fetch(
           `https://api.gdeltproject.org/api/v2/doc/doc?query=${encodeURIComponent(q)}&mode=artlist&maxrecords=60&sort=datedesc&format=json`,
-          { signal: AbortSignal.timeout(6000) }
+          { signal: AbortSignal.timeout(3000) }
         ).catch(() => null);
         const data = r && r.ok ? await r.json().catch(() => null) : null;
         if (!data?.articles?.length) {
