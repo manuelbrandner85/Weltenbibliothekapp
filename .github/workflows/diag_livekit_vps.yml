@@ -66,18 +66,11 @@ jobs:
             -H "$AUTH" -H "Accept: application/json" \
             "$BASE/virtual-machines" 2>/dev/null || echo '{"data":[]}')
 
-          VM_ID=$(echo "$VPS_JSON" | python3 -c "import sys,json;d=json.load(sys.stdin).get('data',[]); [print(v['id']) for v in d if v.get('main_ip')=='$VPS_HOST']" 2>/dev/null | head -1 || echo "")
+          VM_ID=$(echo "$VPS_JSON" | python3 -c "import sys,json;d=json.load(sys.stdin);d=d.get('data',d) if isinstance(d,dict) else d;m=[v for v in d if '$VPS_HOST' in [a.get('address') for a in (v.get('ipv4') or [])]+[v.get('main_ip'),v.get('hostname')]];print(m[0]['id'] if m else '')" 2>/dev/null | head -1 || echo "")
           echo "→ VM-ID: $VM_ID"
 
           # Firewall-ID aus VM-Info
-          FW_ID=$(echo "$VPS_JSON" | python3 -c "import sys,json;d=json.load(sys.stdin).get('data',[]); [print(v.get('firewall_group_id') or (v.get('firewall') or {}).get('id','')) for v in d if v.get('main_ip')=='$VPS_HOST']" 2>/dev/null | head -1 || echo "")
-
-          if [ -z "$FW_ID" ]; then
-            FW_LIST=$(curl -sf --max-time 10 \
-              -H "$AUTH" -H "Accept: application/json" \
-              "$BASE/firewall" 2>/dev/null || echo '{"data":[]}')
-            FW_ID=$(echo "$FW_LIST" | python3 -c "import sys,json;d=json.load(sys.stdin).get('data',[]); print(d[0]['id'] if d else '')" 2>/dev/null | head -1 || echo "")
-          fi
+          FW_ID=$(echo "$VPS_JSON" | python3 -c "import sys,json;d=json.load(sys.stdin);d=d.get('data',d) if isinstance(d,dict) else d;m=[v for v in d if '$VPS_HOST' in [a.get('address') for a in (v.get('ipv4') or [])]+[v.get('main_ip'),v.get('hostname')]];print((m[0].get('firewall_group_id') or '') if m else '')" 2>/dev/null | head -1 || echo "")
           echo "→ Firewall-ID: $FW_ID"
 
           if [ -z "$FW_ID" ]; then
