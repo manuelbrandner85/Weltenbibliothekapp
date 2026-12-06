@@ -742,7 +742,7 @@ async function translateItems(items, fields, env) {
   if (strings.length === 0) return items;
   try {
     const numbered = strings.map((s, i) => `${i + 1}. ${s}`).join('\n');
-    const aiRes = await env.AI.run('@cf/meta/llama-3.1-8b-instruct', {
+    const aiRes = await env.AI.run('@cf/meta/llama-3.1-8b-instruct-fast', {
       messages: [
         { role: 'system', content: 'Du übersetzt nummerierte englische Texte ins Deutsche. Gib NUR die Übersetzungen in der gleichen Nummerierung zurück, ohne Kommentare. Behalte Eigennamen und Firmennamen unverändert.' },
         { role: 'user', content: numbered },
@@ -1501,7 +1501,7 @@ async function _aiCall(env, systemMsg, userMsg, maxTokens, jsonMode) {
   }
   // 4+5) Workers-AI
   if (env.AI) {
-    const models = ['@cf/meta/llama-3.3-70b-instruct-fp8-fast', '@cf/meta/llama-3.1-8b-instruct'];
+    const models = ['@cf/meta/llama-3.3-70b-instruct-fp8-fast', '@cf/meta/llama-3.1-8b-instruct-fast'];
     for (const model of models) {
       for (let attempt = 0; attempt < 2; attempt++) {
         try {
@@ -1521,6 +1521,33 @@ async function _aiCall(env, systemMsg, userMsg, maxTokens, jsonMode) {
 // Oeffentliche Helfer: aiJson (JSON-Objekt/Array) + aiText (Freitext).
 // A4: verstaendliche Fehlermeldung statt technischem Text -- propagiert in
 // alle KI-Endpunkte (Modul-/Tool-Generierung, Dossier, Uebersetzung ...).
+// Workers AI chat models answer either legacy-style ({response}) or
+// OpenAI-style ({choices}); read both.
+function extractAiText(res) {
+  if (!res) return '';
+  if (typeof res === 'string') return res;
+  return String(
+    res.response ?? res.choices?.[0]?.message?.content ?? res.description ?? '',
+  );
+}
+
+const WAI_VISION_MODEL = '@cf/google/gemma-4-26b-a4b-it';
+
+async function runWorkersAiVision(env, base64, mime, prompt, maxTokens) {
+  const res = await env.AI.run(WAI_VISION_MODEL, {
+    messages: [{
+      role: 'user',
+      content: [
+        { type: 'text', text: prompt },
+        { type: 'image_url', image_url: { url: `data:${mime || 'image/jpeg'};base64,${base64}` } },
+      ],
+    }],
+    max_tokens: maxTokens,
+    chat_template_kwargs: { enable_thinking: false },
+  });
+  return extractAiText(res);
+}
+
 const AI_BUSY_MSG = 'Die KI ist gerade ausgelastet oder nicht erreichbar. Bitte in ein paar Sekunden erneut versuchen.';
 async function aiJson(env, systemMsg, userMsg, maxTokens = 1200) {
   const out = await _aiCall(env, systemMsg, userMsg, maxTokens, true);
@@ -5287,7 +5314,7 @@ export default {
           // 4) Workers-AI (on-platform)
           if (!result && env.AI) {
             try {
-              const res = await env.AI.run('@cf/meta/llama-3.1-8b-instruct', {
+              const res = await env.AI.run('@cf/meta/llama-3.1-8b-instruct-fast', {
                 messages: [{ role: 'system', content: sysPrompt }, { role: 'user', content: userMsg }],
                 max_tokens: 1500,
               });
@@ -5486,7 +5513,7 @@ export default {
           }
           if (!plan && env.AI) {
             try {
-              const res = await env.AI.run('@cf/meta/llama-3.1-8b-instruct', {
+              const res = await env.AI.run('@cf/meta/llama-3.1-8b-instruct-fast', {
                 messages: [{ role: 'system', content: planSys }, { role: 'user', content: planUser }],
                 max_tokens: 800,
               });
@@ -5612,7 +5639,7 @@ export default {
 
             if (!reply && env.AI) {
               try {
-                const res = await env.AI.run('@cf/meta/llama-3.1-8b-instruct', {
+                const res = await env.AI.run('@cf/meta/llama-3.1-8b-instruct-fast', {
                   messages: [{ role: 'system', content: chatSys }, ...chatMessages],
                   max_tokens: 700,
                 });
@@ -5708,11 +5735,8 @@ export default {
           }
           if (!parsed && env.AI) {
             try {
-              const bin = Uint8Array.from(atob(image), (c) => c.charCodeAt(0));
-              const ar = await env.AI.run('@cf/llava-1.5-7b-hf', {
-                image: [...bin], prompt: vPrompt, max_tokens: 512,
-              });
-              parsed = extractObj(ar?.description || ar?.response);
+              const vtxt = await runWorkersAiVision(env, image, mime, vPrompt, 512);
+              parsed = extractObj(vtxt);
             } catch (_) {}
           }
           if (!parsed || !parsed.title) {
@@ -5893,7 +5917,7 @@ export default {
           if (!text) text = await oaiRoad('https://openrouter.ai/api/v1/chat/completions', env.OPENROUTER_API_KEY, 'meta-llama/llama-3.3-70b-instruct');
           if (!text && env.AI) {
             try {
-              const ar = await env.AI.run('@cf/meta/llama-3.1-8b-instruct', {
+              const ar = await env.AI.run('@cf/meta/llama-3.1-8b-instruct-fast', {
                 messages: [{ role: 'user', content: rp }], max_tokens: 1000,
               });
               text = ar?.response || null;
@@ -6069,7 +6093,7 @@ export default {
           if (!raw) raw = await oaiDec('https://openrouter.ai/api/v1/chat/completions', env.OPENROUTER_API_KEY, 'meta-llama/llama-3.3-70b-instruct');
           if (!raw && env.AI) {
             try {
-              const ar = await env.AI.run('@cf/meta/llama-3.1-8b-instruct', {
+              const ar = await env.AI.run('@cf/meta/llama-3.1-8b-instruct-fast', {
                 messages: [{ role: 'user', content: dp }], max_tokens: 1200,
               });
               raw = ar?.response || null;
@@ -6215,7 +6239,7 @@ export default {
               async () => {
                 if (!env.AI) return null;
                 try {
-                  const ar = await env.AI.run('@cf/meta/llama-3.1-8b-instruct', {
+                  const ar = await env.AI.run('@cf/meta/llama-3.1-8b-instruct-fast', {
                     messages: [{ role: 'user', content: implPrompt }],
                     max_tokens: 800,
                   });
@@ -6817,7 +6841,7 @@ export default {
         // 2) Workers AI
         if (env.AI) {
           try {
-            const res = await env.AI.run('@cf/meta/llama-3.1-8b-instruct', {
+            const res = await env.AI.run('@cf/meta/llama-3.1-8b-instruct-fast', {
               messages: [
                 { role: 'system', content: systemPrompt },
                 { role: 'user', content: `Video: "${text}"` },
@@ -11403,7 +11427,7 @@ export default {
         if (!spec) spec = await oaiSpec('https://openrouter.ai/api/v1/chat/completions', env.OPENROUTER_API_KEY, 'meta-llama/llama-3.3-70b-instruct');
         if (!spec && env.AI) {
           try {
-            const ar = await env.AI.run('@cf/meta/llama-3.1-8b-instruct', {
+            const ar = await env.AI.run('@cf/meta/llama-3.1-8b-instruct-fast', {
               messages: [{ role: 'user', content: sp }], max_tokens: 900,
             });
             spec = ar?.response || null;
@@ -12928,7 +12952,7 @@ export default {
           .join('\n');
         const systemPrompt = 'Du erkennst nicht-triviale Verbindungen zwischen Wissens-Knoten. Antworte AUSSCHLIESSLICH als JSON-Array mit Objekten {"from": "<id>", "to": "<id>", "reason": "<kurzer Grund>"}, maximal 8 Verbindungen, keine Erklärungen drumherum.';
         const userMsg = `Knoten:\n${list}\n\nWelche Verbindungen siehst du?`;
-        const res = await env.AI.run('@cf/meta/llama-3.1-8b-instruct', {
+        const res = await env.AI.run('@cf/meta/llama-3.1-8b-instruct-fast', {
           messages: [
             { role: 'system', content: systemPrompt },
             { role: 'user', content: userMsg },
@@ -12959,15 +12983,13 @@ export default {
       try {
         const { imageBase64 } = await request.json();
         if (!imageBase64) return errorResponse('imageBase64 fehlt', 400);
-        // LLava-Vision-Modell: bild + frage → text
-        const bytes = Uint8Array.from(atob(imageBase64), (c) => c.charCodeAt(0));
-        const res = await env.AI.run('@cf/llava-hf/llava-1.5-7b-hf', {
-          image: Array.from(bytes),
-          prompt:
-            'You see a crystal or gemstone. Identify it. Reply ONLY in this JSON format with no extra prose: {"name": "...", "confidence": 0.0-1.0, "properties": ["...", "..."]}. The name should be in German if possible (e.g. "Amethyst", "Rosenquarz").',
-          max_tokens: 200,
-        });
-        const raw = (res?.description || res?.response || '').toString().trim();
+        const raw = (await runWorkersAiVision(
+          env,
+          String(imageBase64).replace(/^data:[^,]*,/, ''),
+          'image/jpeg',
+          'You see a crystal or gemstone. Identify it. Reply ONLY in this JSON format with no extra prose: {"name": "...", "confidence": 0.0-1.0, "properties": ["...", "..."]}. The name and properties must be in German (e.g. "Amethyst", "Rosenquarz").',
+          300,
+        )).trim();
         let parsed = { name: 'Unbekannt', confidence: 0, properties: [] };
         try {
           const m = raw.match(/\{[\s\S]*\}/);
@@ -12975,7 +12997,7 @@ export default {
         } catch (_) {
           parsed = { name: raw.substring(0, 60), confidence: 0.3, properties: [] };
         }
-        return jsonResponse({ ...parsed, model: 'llava-1.5-7b' });
+        return jsonResponse({ ...parsed, model: 'gemma-4-26b' });
       } catch (e) {
         return errorResponse(`Crystal-Vision fehlgeschlagen: ${e.message}`);
       }
@@ -12995,7 +13017,7 @@ export default {
           .map((r) => `[${r.tool}] ${r.summary}`)
           .join('\n');
         const systemPrompt = 'Du bist ein erfahrener spiritueller Mentor und Synthesizer. Aus mehreren Tool-Ergebnissen erkennst du das übergreifende Thema, die zentrale Lebensaufgabe und einen konkreten nächsten Schritt für die Person. Antworte auf Deutsch, maximal 4 Absätze, warmherzig aber präzise.';
-        const res = await env.AI.run('@cf/meta/llama-3.1-8b-instruct', {
+        const res = await env.AI.run('@cf/meta/llama-3.1-8b-instruct-fast', {
           messages: [
             { role: 'system', content: systemPrompt },
             { role: 'user', content: `Hier sind meine letzten Readings:\n\n${text}\n\nWas sagen sie zusammen?` },
@@ -13020,29 +13042,31 @@ export default {
         const { text, voice } = await request.json();
         if (!text) return errorResponse('text fehlt', 400);
         const clamped = String(text).substring(0, 1500);
-        const res = await env.AI.run('@cf/myshell-ai/melotts', {
-          prompt: clamped,
-          lang: (voice || 'de-DE').toLowerCase().startsWith('de') ? 'DE' : 'EN',
-        });
-        // Workers AI gibt typischerweise { audio: <bytes/base64> } zurück.
-        // Wir laden direkt in R2 hoch wenn möglich, sonst geben wir
-        // base64-data-URL zurück (Quick-Path).
-        let audioUrl = null;
-        if (env.R2_BUCKET && res && res.audio) {
-          const buf = typeof res.audio === 'string'
-            ? Uint8Array.from(atob(res.audio), (c) => c.charCodeAt(0))
-            : res.audio;
-          const key = `tts/${Date.now()}.mp3`;
-          await env.R2_BUCKET.put(key, buf, {
-            httpMetadata: { contentType: 'audio/mpeg' },
-          });
-          audioUrl = `https://pub-${env.CF_ACCOUNT_ID || 'unknown'}.r2.dev/${key}`;
-        } else if (res && res.audio) {
-          audioUrl = `data:audio/mpeg;base64,${
-            typeof res.audio === 'string' ? res.audio : btoa(String.fromCharCode(...res.audio))
-          }`;
+        // MeloTTS was retired (2026-11-20); Workers AI only offers EN/ES
+        // voices now, so German text is left to the on-device TTS.
+        if (!(voice || '').toLowerCase().startsWith('en')) {
+          return errorResponse('Server-Sprachausgabe nur fuer Englisch verfuegbar', 501, 'tts_lang_unsupported');
         }
-        return jsonResponse({ audioUrl, model: 'melotts' });
+        const res = await env.AI.run('@cf/deepgram/aura-2-en', {
+          text: clamped,
+          encoding: 'mp3',
+        });
+        let b64 = null;
+        if (res && typeof res.audio === 'string') {
+          b64 = res.audio;
+        } else if (res) {
+          const raw = res.audio ?? res;
+          const bytes = raw instanceof ReadableStream
+            ? new Uint8Array(await new Response(raw).arrayBuffer())
+            : new Uint8Array(raw);
+          let bin = '';
+          for (let i = 0; i < bytes.length; i += 0x8000) {
+            bin += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
+          }
+          b64 = btoa(bin);
+        }
+        const audioUrl = b64 ? `data:audio/mpeg;base64,${b64}` : null;
+        return jsonResponse({ audioUrl, model: 'aura-2-en' });
       } catch (e) {
         return errorResponse(`TTS fehlgeschlagen: ${e.message}`);
       }
@@ -13106,7 +13130,7 @@ export default {
         const max = Math.min(parseInt(limit || 8, 10) || 8, 20);
         const systemPrompt = 'Du extrahierst die wichtigsten Schlagworte (Substantive, Eigennamen, Themen) aus deutschsprachigen Recherche-Texten. Antworte AUSSCHLIESSLICH als JSON-Array von Strings, sortiert nach Wichtigkeit, lowercase, ohne Erklärungen.';
         const userMsg = `Extrahiere max ${max} Tags aus diesem Text:\n\n${text.substring(0, 4000)}`;
-        const res = await env.AI.run('@cf/meta/llama-3.1-8b-instruct', {
+        const res = await env.AI.run('@cf/meta/llama-3.1-8b-instruct-fast', {
           messages: [
             { role: 'system', content: systemPrompt },
             { role: 'user', content: userMsg },
@@ -13141,7 +13165,7 @@ export default {
         if (!question) return errorResponse('question fehlt', 400);
         const systemPrompt = system ||
           'Du bist ein hilfreicher Assistent der Weltenbibliothek. Antworte präzise auf Deutsch.';
-        const res = await env.AI.run('@cf/meta/llama-3.1-8b-instruct', {
+        const res = await env.AI.run('@cf/meta/llama-3.1-8b-instruct-fast', {
           messages: [
             { role: 'system', content: systemPrompt },
             { role: 'user', content: question },
@@ -13403,7 +13427,7 @@ export default {
         // 2) Fallback: Workers-AI llama-3.1-8b (kostenlos)
         if (env.AI) {
           try {
-            const aiRes = await env.AI.run('@cf/meta/llama-3.1-8b-instruct', {
+            const aiRes = await env.AI.run('@cf/meta/llama-3.1-8b-instruct-fast', {
               messages: [
                 { role: 'system', content: systemMsg },
                 { role: 'user', content: numbered },
@@ -16077,7 +16101,7 @@ Empfehle immer weiterführende Quellen und Bücher.`,
         // FALLBACK: Workers AI (Llama 3.1 8B, kostenlos)
         if (!reply && env.AI) {
           try {
-            const aiRes = await env.AI.run('@cf/meta/llama-3.1-8b-instruct', {
+            const aiRes = await env.AI.run('@cf/meta/llama-3.1-8b-instruct-fast', {
               messages,
               max_tokens: 1024,
             });
@@ -16202,7 +16226,7 @@ Antworte in exakt diesem JSON-Format:
           }
           if (!aiReply && env.AI) {
             try {
-              const res = await env.AI.run('@cf/meta/llama-3.1-8b-instruct', {
+              const res = await env.AI.run('@cf/meta/llama-3.1-8b-instruct-fast', {
                 messages: [{ role: 'user', content: fcPrompt }],
                 max_tokens: 800,
               });
@@ -16354,7 +16378,7 @@ Antworte in exakt diesem JSON-Format:
         // Fallback: Workers AI
         if (!aiReply && env.AI) {
           try {
-            const res = await env.AI.run('@cf/meta/llama-3.1-8b-instruct', {
+            const res = await env.AI.run('@cf/meta/llama-3.1-8b-instruct-fast', {
               messages: [{ role: 'user', content: investigatePrompt }],
               max_tokens: 2048,
             });
@@ -17377,7 +17401,7 @@ Wichtig:
         // Workers AI Fallback
         if (!aiResponse && env.AI) {
           try {
-            const aiRes = await env.AI.run('@cf/meta/llama-3.1-8b-instruct', {
+            const aiRes = await env.AI.run('@cf/meta/llama-3.1-8b-instruct-fast', {
               messages: [{ role: 'user', content: prompt }],
               max_tokens: 800,
             });
