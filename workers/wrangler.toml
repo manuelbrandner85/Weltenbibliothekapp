@@ -40,9 +40,13 @@ binding = "AI"
 # ============================================================
 
 # R2 Bucket binding (für Media-Uploads)
-[[r2_buckets]]
-binding    = "R2_BUCKET"
-bucket_name = "weltenbibliothek-media"
+# TEMPORARILY DISABLED: R2 is currently not enabled on the Cloudflare account
+# (deploy fails with code 10136), which blocked every worker deploy. All
+# R2_BUCKET usages are guarded and return a clean 503 without the binding.
+# Re-enable once R2 is active again in the Cloudflare dashboard.
+# [[r2_buckets]]
+# binding    = "R2_BUCKET"
+# bucket_name = "weltenbibliothek-media"
 
 # ⏰ Cron Trigger — Dispatcher drained notification_queue alle 5 Min an FCM.
 # Frequenz: */5 statt jede Minute → 288/Tag statt 1440/Tag, schont Workers
