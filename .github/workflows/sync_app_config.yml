@@ -160,13 +160,20 @@ jobs:
           echo "→ UPSERT app_config: latest=$VERSION min=$MIN_VERSION"
           # ?on_conflict=platform: PostgREST-UPSERT auf UNIQUE-Spalte (nicht PK).
           # Ohne diesen Parameter gibt PostgREST 409 wenn die Zeile bereits existiert.
-          HTTP_CODE=$(curl -sS -o /tmp/resp.json -w "%{http_code}" \
-            -X POST "${SUPABASE_URL}/rest/v1/app_config?on_conflict=platform" \
-            -H "apikey: ${SUPABASE_SERVICE_ROLE_KEY}" \
-            -H "Authorization: Bearer ${SUPABASE_SERVICE_ROLE_KEY}" \
-            -H "Content-Type: application/json" \
-            -H "Prefer: resolution=merge-duplicates,return=representation" \
-            -d "$BODY")
+          # Retry: apply_migrations.yml runs in parallel and its DDL makes
+          # PostgREST reload the schema cache (HTTP 503 PGRST002).
+          for attempt in 1 2 3 4 5; do
+            HTTP_CODE=$(curl -sS -o /tmp/resp.json -w "%{http_code}" \
+              -X POST "${SUPABASE_URL}/rest/v1/app_config?on_conflict=platform" \
+              -H "apikey: ${SUPABASE_SERVICE_ROLE_KEY}" \
+              -H "Authorization: Bearer ${SUPABASE_SERVICE_ROLE_KEY}" \
+              -H "Content-Type: application/json" \
+              -H "Prefer: resolution=merge-duplicates,return=representation" \
+              -d "$BODY")
+            case "$HTTP_CODE" in 200|201|204) break ;; esac
+            echo "   Versuch $attempt: HTTP $HTTP_CODE -- neuer Versuch in 20s"
+            sleep 20
+          done
 
           echo "→ HTTP $HTTP_CODE"
           # PostgREST gibt 200 (update), 201 (insert) oder 204 (no-content) zurück.
