@@ -65,8 +65,10 @@ class _NatalChartToolScreenState extends State<NatalChartToolScreen>
           ),
         ),
         backgroundColor: Colors.transparent,
-        title: const Text('♓ Geburtshoroskop',
-            style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
+        title: const Text(
+          '♓ Geburtshoroskop',
+          style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
+        ),
         iconTheme: const IconThemeData(color: Colors.white),
         bottom: TabBar(
           controller: _tabs,
@@ -240,13 +242,25 @@ class _NewChartTabState extends State<_NewChartTab> {
     // Baue UTC-DateTime aus Geburtsdatum + Zeit − TZ-Offset.
     DateTime local;
     if (_timeUnknown || _birthTime == null) {
-      local =
-          DateTime(_birthDate.year, _birthDate.month, _birthDate.day, 12, 0);
+      local = DateTime.utc(
+        _birthDate.year,
+        _birthDate.month,
+        _birthDate.day,
+        12,
+        0,
+      );
     } else {
-      local = DateTime(_birthDate.year, _birthDate.month, _birthDate.day,
-          _birthTime!.hour, _birthTime!.minute);
+      local = DateTime.utc(
+        _birthDate.year,
+        _birthDate.month,
+        _birthDate.day,
+        _birthTime!.hour,
+        _birthTime!.minute,
+      );
     }
-    final utc = local.subtract(Duration(minutes: (tz * 60).round())).toUtc();
+    // Wall-clock birth time is built as UTC fields, then shifted by the
+    // birth-place offset (device timezone must not leak in).
+    final utc = local.subtract(Duration(minutes: (tz * 60).round()));
 
     final hasTimeAndPlace =
         !_timeUnknown && _birthTime != null && lat != null && lng != null;
@@ -263,9 +277,11 @@ class _NewChartTabState extends State<_NewChartTab> {
     if (_result == null) return;
     final user = _db.auth.currentUser;
     if (user == null) {
-      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
-        content: Text('Bitte anmelden, um Charts zu speichern.'),
-      ));
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('Bitte anmelden, um Charts zu speichern.'),
+        ),
+      );
       return;
     }
     setState(() => _saving = true);
@@ -277,16 +293,18 @@ class _NewChartTabState extends State<_NewChartTab> {
 
       final row = {
         'user_id': user.id,
-        'label':
-            _labelCtrl.text.trim().isEmpty ? 'Chart' : _labelCtrl.text.trim(),
+        'label': _labelCtrl.text.trim().isEmpty
+            ? 'Chart'
+            : _labelCtrl.text.trim(),
         'birth_date':
             '${_birthDate.year.toString().padLeft(4, "0")}-${_birthDate.month.toString().padLeft(2, "0")}-${_birthDate.day.toString().padLeft(2, "0")}',
         'birth_time': (_timeUnknown || _birthTime == null)
             ? null
             : '${_birthTime!.hour.toString().padLeft(2, "0")}:${_birthTime!.minute.toString().padLeft(2, "0")}:00',
         'birth_time_unknown': _timeUnknown,
-        'birth_place':
-            _placeCtrl.text.trim().isEmpty ? null : _placeCtrl.text.trim(),
+        'birth_place': _placeCtrl.text.trim().isEmpty
+            ? null
+            : _placeCtrl.text.trim(),
         'birth_latitude': lat,
         'birth_longitude': lng,
         'timezone_offset_hours': tz,
@@ -302,16 +320,20 @@ class _NewChartTabState extends State<_NewChartTab> {
       };
       await _db.from('natal_charts').insert(row);
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
-        content: Text('Chart gespeichert.'),
-        backgroundColor: _kIndigo,
-      ));
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('Chart gespeichert.'),
+          backgroundColor: _kIndigo,
+        ),
+      );
     } catch (e) {
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-        content: Text('Etwas ist schiefgelaufen. Bitte erneut versuchen.'),
-        backgroundColor: Colors.red,
-      ));
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text('Etwas ist schiefgelaufen. Bitte erneut versuchen.'),
+          backgroundColor: Colors.red,
+        ),
+      );
     } finally {
       if (mounted) setState(() => _saving = false);
     }
@@ -341,8 +363,8 @@ class _NewChartTabState extends State<_NewChartTab> {
                 label: _timeUnknown
                     ? 'Zeit unbekannt'
                     : (_birthTime == null
-                        ? 'Zeit wählen'
-                        : '${_birthTime!.hour.toString().padLeft(2, "0")}:${_birthTime!.minute.toString().padLeft(2, "0")}'),
+                          ? 'Zeit wählen'
+                          : '${_birthTime!.hour.toString().padLeft(2, "0")}:${_birthTime!.minute.toString().padLeft(2, "0")}'),
                 onTap: _timeUnknown ? null : _pickTime,
               ),
             ),
@@ -351,17 +373,21 @@ class _NewChartTabState extends State<_NewChartTab> {
         CheckboxListTile(
           value: _timeUnknown,
           onChanged: (v) => setState(() => _timeUnknown = v ?? false),
-          title: const Text('Zeit unbekannt',
-              style: TextStyle(color: Colors.white70)),
+          title: const Text(
+            'Zeit unbekannt',
+            style: TextStyle(color: Colors.white70),
+          ),
           checkColor: Colors.white,
           activeColor: _kIndigo,
           contentPadding: EdgeInsets.zero,
           controlAffinity: ListTileControlAffinity.leading,
         ),
         const SizedBox(height: 8),
-        _section(_prefilled
-            ? 'Geburtsort (aus deinem Profil - bearbeitbar)'
-            : 'Geburtsort (optional, für Aszendent)'),
+        _section(
+          _prefilled
+              ? 'Geburtsort (aus deinem Profil - bearbeitbar)'
+              : 'Geburtsort (optional, für Aszendent)',
+        ),
         _textField(_placeCtrl, 'Stadt, Land'),
         const SizedBox(height: 8),
         Row(
@@ -373,7 +399,9 @@ class _NewChartTabState extends State<_NewChartTab> {
         ),
         const SizedBox(height: 8),
         _textField(
-            _tzCtrl, 'Zeitzone Offset Stunden (z. B. 1 = MEZ, 2 = MESZ)'),
+          _tzCtrl,
+          'Zeitzone Offset Stunden (z. B. 1 = MEZ, 2 = MESZ)',
+        ),
         const SizedBox(height: 24),
         Row(
           children: [
@@ -398,7 +426,9 @@ class _NewChartTabState extends State<_NewChartTab> {
                         width: 16,
                         height: 16,
                         child: CircularProgressIndicator(
-                            strokeWidth: 2, color: Colors.white),
+                          strokeWidth: 2,
+                          color: Colors.white,
+                        ),
                       )
                     : const Icon(Icons.save),
                 label: const Text('Speichern'),
@@ -419,13 +449,16 @@ class _NewChartTabState extends State<_NewChartTab> {
   }
 
   Widget _section(String s) => Padding(
-        padding: const EdgeInsets.only(bottom: 8),
-        child: Text(s,
-            style: const TextStyle(
-                color: _kIndigo,
-                fontWeight: FontWeight.bold,
-                letterSpacing: 0.3)),
-      );
+    padding: const EdgeInsets.only(bottom: 8),
+    child: Text(
+      s,
+      style: const TextStyle(
+        color: _kIndigo,
+        fontWeight: FontWeight.bold,
+        letterSpacing: 0.3,
+      ),
+    ),
+  );
 
   Widget _textField(TextEditingController c, String hint) {
     return TextField(
@@ -468,9 +501,12 @@ class _NewChartTabState extends State<_NewChartTab> {
             Icon(icon, color: _kIndigo, size: 20),
             const SizedBox(width: 12),
             Expanded(
-              child: Text(label,
-                  style: TextStyle(
-                      color: onTap == null ? Colors.white38 : Colors.white)),
+              child: Text(
+                label,
+                style: TextStyle(
+                  color: onTap == null ? Colors.white38 : Colors.white,
+                ),
+              ),
             ),
             if (onTap != null)
               const Icon(Icons.chevron_right, color: Colors.white54),
@@ -495,11 +531,13 @@ class _ChartResultCard extends StatelessWidget {
     for (final key in kPlanetNames) {
       final p = result.planets[key];
       if (p == null) continue;
-      rows.add(_row(
-        glyph: kPlanetGlyphs[key] ?? '•',
-        label: kPlanetLabels[key] ?? key,
-        pos: p,
-      ));
+      rows.add(
+        _row(
+          glyph: kPlanetGlyphs[key] ?? '•',
+          label: kPlanetLabels[key] ?? key,
+          pos: p,
+        ),
+      );
     }
     if (result.ascendant != null) {
       rows.add(_row(glyph: 'AC', label: 'Aszendent', pos: result.ascendant!));
@@ -512,10 +550,7 @@ class _ChartResultCard extends StatelessWidget {
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
         gradient: LinearGradient(
-          colors: [
-            _kPrimary.withValues(alpha: 0.18),
-            _kCardBg,
-          ],
+          colors: [_kPrimary.withValues(alpha: 0.18), _kCardBg],
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
         ),
@@ -532,11 +567,14 @@ class _ChartResultCard extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Text('Dein Geburtshoroskop',
-              style: TextStyle(
-                  color: _kSecondary,
-                  fontWeight: FontWeight.bold,
-                  fontSize: 16)),
+          const Text(
+            'Dein Geburtshoroskop',
+            style: TextStyle(
+              color: _kSecondary,
+              fontWeight: FontWeight.bold,
+              fontSize: 16,
+            ),
+          ),
           const SizedBox(height: 4),
           const Text(
             'Zeichen-Positionen (Tropischer Zodiak, geozentrische Länge)',
@@ -549,10 +587,11 @@ class _ChartResultCard extends StatelessWidget {
     );
   }
 
-  Widget _row(
-      {required String glyph,
-      required String label,
-      required PlanetPosition pos}) {
+  Widget _row({
+    required String glyph,
+    required String label,
+    required PlanetPosition pos,
+  }) {
     final sign = kZodiacSigns[pos.sign];
     final glyphSign = kZodiacGlyphs[pos.sign];
     final deg = pos.degree.floor();
@@ -563,22 +602,31 @@ class _ChartResultCard extends StatelessWidget {
         children: [
           SizedBox(
             width: 36,
-            child: Text(glyph,
-                style: const TextStyle(
-                    color: _kIndigo,
-                    fontSize: 20,
-                    fontWeight: FontWeight.bold)),
+            child: Text(
+              glyph,
+              style: const TextStyle(
+                color: _kIndigo,
+                fontSize: 20,
+                fontWeight: FontWeight.bold,
+              ),
+            ),
           ),
           SizedBox(
             width: 90,
-            child: Text(label,
-                style: const TextStyle(color: Colors.white, fontSize: 13)),
+            child: Text(
+              label,
+              style: const TextStyle(color: Colors.white, fontSize: 13),
+            ),
           ),
-          Text('$glyphSign  ',
-              style: const TextStyle(color: Colors.white70, fontSize: 15)),
+          Text(
+            '$glyphSign  ',
+            style: const TextStyle(color: Colors.white70, fontSize: 15),
+          ),
           Expanded(
-            child: Text('$sign  $deg° ${min.toString().padLeft(2, "0")}′',
-                style: const TextStyle(color: Colors.white70, fontSize: 13)),
+            child: Text(
+              '$sign  $deg° ${min.toString().padLeft(2, "0")}′',
+              style: const TextStyle(color: Colors.white70, fontSize: 13),
+            ),
           ),
         ],
       ),
@@ -627,10 +675,12 @@ class _HistoryTabState extends State<_HistoryTab> {
       await _refresh();
     } catch (e) {
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-        content: Text('Löschen fehlgeschlagen. Bitte erneut versuchen.'),
-        backgroundColor: Colors.red,
-      ));
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text('Löschen fehlgeschlagen. Bitte erneut versuchen.'),
+          backgroundColor: Colors.red,
+        ),
+      );
     }
   }
 
@@ -649,36 +699,43 @@ class _HistoryTabState extends State<_HistoryTab> {
             );
           }
           if (snap.hasError) {
-            return ListView(children: [
-              const SizedBox(height: 120),
-              Center(
-                child: Text('Fehler: ${snap.error}',
-                    style: const TextStyle(color: Colors.white70)),
-              ),
-            ]);
+            return ListView(
+              children: [
+                const SizedBox(height: 120),
+                Center(
+                  child: Text(
+                    'Fehler: ${snap.error}',
+                    style: const TextStyle(color: Colors.white70),
+                  ),
+                ),
+              ],
+            );
           }
           final items = snap.data ?? [];
           if (items.isEmpty) {
-            return ListView(children: const [
-              SizedBox(height: 120),
-              Center(
-                child: Padding(
-                  padding: EdgeInsets.symmetric(horizontal: 32),
-                  child: Text(
-                    'Noch keine Charts gespeichert.\nGehe zu "Neu", um dein Geburtshoroskop zu berechnen.',
-                    textAlign: TextAlign.center,
-                    style: TextStyle(color: Colors.white54),
+            return ListView(
+              children: const [
+                SizedBox(height: 120),
+                Center(
+                  child: Padding(
+                    padding: EdgeInsets.symmetric(horizontal: 32),
+                    child: Text(
+                      'Noch keine Charts gespeichert.\nGehe zu "Neu", um dein Geburtshoroskop zu berechnen.',
+                      textAlign: TextAlign.center,
+                      style: TextStyle(color: Colors.white54),
+                    ),
                   ),
                 ),
-              ),
-            ]);
+              ],
+            );
           }
           return ListView.builder(
             padding: const EdgeInsets.all(16),
             itemCount: items.length,
             itemBuilder: (_, i) => _HistoryCard(
-                data: items[i],
-                onDelete: () => _delete(items[i]['id'] as String)),
+              data: items[i],
+              onDelete: () => _delete(items[i]['id'] as String),
+            ),
           );
         },
       ),
@@ -714,11 +771,14 @@ class _HistoryCard extends StatelessWidget {
           Row(
             children: [
               Expanded(
-                child: Text(label,
-                    style: const TextStyle(
-                        color: Colors.white,
-                        fontWeight: FontWeight.bold,
-                        fontSize: 16)),
+                child: Text(
+                  label,
+                  style: const TextStyle(
+                    color: Colors.white,
+                    fontWeight: FontWeight.bold,
+                    fontSize: 16,
+                  ),
+                ),
               ),
               IconButton(
                 onPressed: () => _confirmDelete(context),
@@ -728,8 +788,10 @@ class _HistoryCard extends StatelessWidget {
             ],
           ),
           const SizedBox(height: 2),
-          Text('$date${place.isNotEmpty ? "  ·  $place" : ""}',
-              style: const TextStyle(color: Colors.white54, fontSize: 12)),
+          Text(
+            '$date${place.isNotEmpty ? "  ·  $place" : ""}',
+            style: const TextStyle(color: Colors.white54, fontSize: 12),
+          ),
           const SizedBox(height: 10),
           Wrap(
             spacing: 10,
@@ -766,8 +828,10 @@ class _HistoryCard extends StatelessWidget {
         borderRadius: BorderRadius.circular(20),
         border: Border.all(color: _kIndigo.withValues(alpha: 0.3)),
       ),
-      child: Text('$glyph  $signGlyph $sign',
-          style: const TextStyle(color: Colors.white, fontSize: 12)),
+      child: Text(
+        '$glyph  $signGlyph $sign',
+        style: const TextStyle(color: Colors.white, fontSize: 12),
+      ),
     );
   }
 
@@ -776,23 +840,31 @@ class _HistoryCard extends StatelessWidget {
       context: context,
       builder: (ctx) => AlertDialog(
         backgroundColor: _kCardBg,
-        title:
-            const Text('Chart löschen?', style: TextStyle(color: Colors.white)),
-        content: Text('Möchtest du "${data['label']}" wirklich entfernen?',
-            style: const TextStyle(color: Colors.white70)),
+        title: const Text(
+          'Chart löschen?',
+          style: TextStyle(color: Colors.white),
+        ),
+        content: Text(
+          'Möchtest du "${data['label']}" wirklich entfernen?',
+          style: const TextStyle(color: Colors.white70),
+        ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx),
-            child: const Text('Abbrechen',
-                style: TextStyle(color: Colors.white54)),
+            child: const Text(
+              'Abbrechen',
+              style: TextStyle(color: Colors.white54),
+            ),
           ),
           TextButton(
             onPressed: () {
               Navigator.pop(ctx);
               onDelete();
             },
-            child: const Text('Löschen',
-                style: TextStyle(color: Colors.redAccent)),
+            child: const Text(
+              'Löschen',
+              style: TextStyle(color: Colors.redAccent),
+            ),
           ),
         ],
       ),
@@ -828,24 +900,38 @@ class _ChartDetailView extends StatelessWidget {
       final sign = data['${key}_sign'] as int?;
       final deg = (data['${key}_degree'] as num?)?.toDouble();
       if (sign == null || deg == null) continue;
-      rows.add(_detailRow(
-        glyph: kPlanetGlyphs[key] ?? '•',
-        label: kPlanetLabels[key] ?? key,
-        sign: sign,
-        degree: deg,
-      ));
+      rows.add(
+        _detailRow(
+          glyph: kPlanetGlyphs[key] ?? '•',
+          label: kPlanetLabels[key] ?? key,
+          sign: sign,
+          degree: deg,
+        ),
+      );
     }
     final ascSign = data['ascendant_sign'] as int?;
     final ascDeg = (data['ascendant_degree'] as num?)?.toDouble();
     if (ascSign != null && ascDeg != null) {
-      rows.add(_detailRow(
-          glyph: 'AC', label: 'Aszendent', sign: ascSign, degree: ascDeg));
+      rows.add(
+        _detailRow(
+          glyph: 'AC',
+          label: 'Aszendent',
+          sign: ascSign,
+          degree: ascDeg,
+        ),
+      );
     }
     final mcSign = data['mc_sign'] as int?;
     final mcDeg = (data['mc_degree'] as num?)?.toDouble();
     if (mcSign != null && mcDeg != null) {
-      rows.add(_detailRow(
-          glyph: 'MC', label: 'Medium Coeli', sign: mcSign, degree: mcDeg));
+      rows.add(
+        _detailRow(
+          glyph: 'MC',
+          label: 'Medium Coeli',
+          sign: mcSign,
+          degree: mcDeg,
+        ),
+      );
     }
 
     return Container(
@@ -871,7 +957,10 @@ class _ChartDetailView extends StatelessWidget {
           Text(
             data['label'] as String? ?? 'Chart',
             style: const TextStyle(
-                color: Colors.white, fontSize: 22, fontWeight: FontWeight.bold),
+              color: Colors.white,
+              fontSize: 22,
+              fontWeight: FontWeight.bold,
+            ),
           ),
           const SizedBox(height: 4),
           Text(
@@ -884,11 +973,15 @@ class _ChartDetailView extends StatelessWidget {
           ...rows,
           if ((data['notes'] as String?)?.isNotEmpty == true) ...[
             const SizedBox(height: 20),
-            const Text('Notizen',
-                style: TextStyle(color: _kIndigo, fontWeight: FontWeight.bold)),
+            const Text(
+              'Notizen',
+              style: TextStyle(color: _kIndigo, fontWeight: FontWeight.bold),
+            ),
             const SizedBox(height: 6),
-            Text(data['notes'] as String,
-                style: const TextStyle(color: Colors.white70)),
+            Text(
+              data['notes'] as String,
+              style: const TextStyle(color: Colors.white70),
+            ),
           ],
         ],
       ),
@@ -909,23 +1002,31 @@ class _ChartDetailView extends StatelessWidget {
         children: [
           SizedBox(
             width: 36,
-            child: Text(glyph,
-                style: const TextStyle(
-                    color: _kIndigo,
-                    fontSize: 20,
-                    fontWeight: FontWeight.bold)),
+            child: Text(
+              glyph,
+              style: const TextStyle(
+                color: _kIndigo,
+                fontSize: 20,
+                fontWeight: FontWeight.bold,
+              ),
+            ),
           ),
           SizedBox(
             width: 110,
-            child: Text(label,
-                style: const TextStyle(color: Colors.white, fontSize: 14)),
+            child: Text(
+              label,
+              style: const TextStyle(color: Colors.white, fontSize: 14),
+            ),
           ),
-          Text('${kZodiacGlyphs[sign]}  ',
-              style: const TextStyle(color: Colors.white70, fontSize: 16)),
+          Text(
+            '${kZodiacGlyphs[sign]}  ',
+            style: const TextStyle(color: Colors.white70, fontSize: 16),
+          ),
           Expanded(
             child: Text(
-                '${kZodiacSigns[sign]}  $deg° ${min.toString().padLeft(2, "0")}′',
-                style: const TextStyle(color: Colors.white70, fontSize: 13)),
+              '${kZodiacSigns[sign]}  $deg° ${min.toString().padLeft(2, "0")}′',
+              style: const TextStyle(color: Colors.white70, fontSize: 13),
+            ),
           ),
         ],
       ),
@@ -990,18 +1091,25 @@ class _LexiconTabState extends State<_LexiconTab> {
             builder: (ctx, snap) {
               if (snap.connectionState != ConnectionState.done) {
                 return const Center(
-                    child: CircularProgressIndicator(color: _kIndigo));
+                  child: CircularProgressIndicator(color: _kIndigo),
+                );
               }
               if (snap.hasError) {
                 return Center(
-                    child: Text('Fehler: ${snap.error}',
-                        style: const TextStyle(color: Colors.white70)));
+                  child: Text(
+                    'Fehler: ${snap.error}',
+                    style: const TextStyle(color: Colors.white70),
+                  ),
+                );
               }
               final items = snap.data ?? [];
               if (items.isEmpty) {
                 return const Center(
-                    child: Text('Keine Einträge.',
-                        style: TextStyle(color: Colors.white54)));
+                  child: Text(
+                    'Keine Einträge.',
+                    style: TextStyle(color: Colors.white54),
+                  ),
+                );
               }
               return ListView.builder(
                 padding: const EdgeInsets.fromLTRB(16, 4, 16, 16),
@@ -1028,10 +1136,13 @@ class _LexiconTabState extends State<_LexiconTab> {
           border: Border.all(color: active ? _kIndigo : _kBorder),
         ),
         child: Center(
-          child: Text(label,
-              style: TextStyle(
-                  color: active ? Colors.white : Colors.white70,
-                  fontWeight: FontWeight.w600)),
+          child: Text(
+            label,
+            style: TextStyle(
+              color: active ? Colors.white : Colors.white70,
+              fontWeight: FontWeight.w600,
+            ),
+          ),
         ),
       ),
     );
@@ -1069,15 +1180,19 @@ class _LexiconCard extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(title,
-                      style: const TextStyle(
-                          color: Colors.white,
-                          fontWeight: FontWeight.bold,
-                          fontSize: 16)),
+                  Text(
+                    title,
+                    style: const TextStyle(
+                      color: Colors.white,
+                      fontWeight: FontWeight.bold,
+                      fontSize: 16,
+                    ),
+                  ),
                   const SizedBox(height: 4),
-                  Text(short,
-                      style:
-                          const TextStyle(color: Colors.white70, fontSize: 13)),
+                  Text(
+                    short,
+                    style: const TextStyle(color: Colors.white70, fontSize: 13),
+                  ),
                   if (keywords.isNotEmpty) ...[
                     const SizedBox(height: 8),
                     Wrap(
@@ -1085,17 +1200,25 @@ class _LexiconCard extends StatelessWidget {
                       runSpacing: 4,
                       children: keywords
                           .take(4)
-                          .map((k) => Container(
-                                padding: const EdgeInsets.symmetric(
-                                    horizontal: 8, vertical: 3),
-                                decoration: BoxDecoration(
-                                  color: _kIndigo.withValues(alpha: 0.12),
-                                  borderRadius: BorderRadius.circular(10),
+                          .map(
+                            (k) => Container(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 8,
+                                vertical: 3,
+                              ),
+                              decoration: BoxDecoration(
+                                color: _kIndigo.withValues(alpha: 0.12),
+                                borderRadius: BorderRadius.circular(10),
+                              ),
+                              child: Text(
+                                k,
+                                style: const TextStyle(
+                                  color: Colors.white70,
+                                  fontSize: 11,
                                 ),
-                                child: Text(k,
-                                    style: const TextStyle(
-                                        color: Colors.white70, fontSize: 11)),
-                              ))
+                              ),
+                            ),
+                          )
                           .toList(),
                     ),
                   ],
@@ -1140,45 +1263,71 @@ class _LexiconCard extends StatelessWidget {
               const SizedBox(height: 16),
               Row(
                 children: [
-                  Text(data['emoji'] as String? ?? '',
-                      style: const TextStyle(fontSize: 34)),
+                  Text(
+                    data['emoji'] as String? ?? '',
+                    style: const TextStyle(fontSize: 34),
+                  ),
                   const SizedBox(width: 12),
                   Expanded(
-                    child: Text(data['title'] as String? ?? '',
-                        style: const TextStyle(
-                            color: Colors.white,
-                            fontSize: 22,
-                            fontWeight: FontWeight.bold)),
+                    child: Text(
+                      data['title'] as String? ?? '',
+                      style: const TextStyle(
+                        color: Colors.white,
+                        fontSize: 22,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
                   ),
                 ],
               ),
               const SizedBox(height: 12),
-              Text(data['short_text'] as String? ?? '',
-                  style: const TextStyle(
-                      color: Colors.white, fontSize: 15, height: 1.4)),
+              Text(
+                data['short_text'] as String? ?? '',
+                style: const TextStyle(
+                  color: Colors.white,
+                  fontSize: 15,
+                  height: 1.4,
+                ),
+              ),
               if ((data['deep_text'] as String?)?.isNotEmpty == true) ...[
                 const SizedBox(height: 20),
-                const Text('Vertiefung',
-                    style: TextStyle(
-                        color: _kIndigo,
-                        fontWeight: FontWeight.bold,
-                        letterSpacing: 0.3)),
+                const Text(
+                  'Vertiefung',
+                  style: TextStyle(
+                    color: _kIndigo,
+                    fontWeight: FontWeight.bold,
+                    letterSpacing: 0.3,
+                  ),
+                ),
                 const SizedBox(height: 6),
-                Text(data['deep_text'] as String,
-                    style: const TextStyle(
-                        color: Colors.white70, fontSize: 14, height: 1.5)),
+                Text(
+                  data['deep_text'] as String,
+                  style: const TextStyle(
+                    color: Colors.white70,
+                    fontSize: 14,
+                    height: 1.5,
+                  ),
+                ),
               ],
               if ((data['shadow_text'] as String?)?.isNotEmpty == true) ...[
                 const SizedBox(height: 20),
-                const Text('Schatten & Übung',
-                    style: TextStyle(
-                        color: Colors.orangeAccent,
-                        fontWeight: FontWeight.bold,
-                        letterSpacing: 0.3)),
+                const Text(
+                  'Schatten & Übung',
+                  style: TextStyle(
+                    color: Colors.orangeAccent,
+                    fontWeight: FontWeight.bold,
+                    letterSpacing: 0.3,
+                  ),
+                ),
                 const SizedBox(height: 6),
-                Text(data['shadow_text'] as String,
-                    style: const TextStyle(
-                        color: Colors.white70, fontSize: 14, height: 1.5)),
+                Text(
+                  data['shadow_text'] as String,
+                  style: const TextStyle(
+                    color: Colors.white70,
+                    fontSize: 14,
+                    height: 1.5,
+                  ),
+                ),
               ],
               const SizedBox(height: 40),
             ],
@@ -1205,16 +1354,18 @@ class _CineOrb extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Container(
-        width: size,
-        height: size,
-        decoration: BoxDecoration(
-          shape: BoxShape.circle,
-          gradient: RadialGradient(colors: [
-            color.withValues(alpha: opacity),
-            color.withValues(alpha: 0),
-          ]),
-        ),
-      );
+    width: size,
+    height: size,
+    decoration: BoxDecoration(
+      shape: BoxShape.circle,
+      gradient: RadialGradient(
+        colors: [
+          color.withValues(alpha: opacity),
+          color.withValues(alpha: 0),
+        ],
+      ),
+    ),
+  );
 }
 
 // ═══════════════════════════════════════════════════════════
@@ -1289,42 +1440,25 @@ class _TransitTodayTab extends StatelessWidget {
     '♓',
   ];
 
-  // Vereinfachte Position-Berechnung — Synodische Periode pro Planet.
-  // Ergibt zeitgenössische, korrekte Zeichen, aber keine sub-Grad-Präzision.
-  static const Map<String, double> _periodDays = {
-    'Sonne': 365.25,
-    'Mond': 27.32,
-    'Merkur': 87.97,
-    'Venus': 224.7,
-    'Mars': 686.98,
-    'Jupiter': 4332.59,
-    'Saturn': 10759.22,
-    'Uranus': 30688.5,
-    'Neptun': 60182,
-    'Pluto': 90560,
-  };
-
-  // J2000-Epoche-Offsets pro Planet (ekliptische Länge am 2000-01-01).
-  static const Map<String, double> _j2000Longitude = {
-    'Sonne': 280.0,
-    'Mond': 218.0,
-    'Merkur': 252.0,
-    'Venus': 181.0,
-    'Mars': 355.0,
-    'Jupiter': 34.0,
-    'Saturn': 50.0,
-    'Uranus': 314.0,
-    'Neptun': 304.0,
-    'Pluto': 238.0,
+  // Geocentric longitudes from the Meeus engine (mean-motion heliocentric
+  // periods gave signs off by several houses and no retrogrades).
+  static const Map<String, String> _engineKey = {
+    'Sonne': 'sun',
+    'Mond': 'moon',
+    'Merkur': 'mercury',
+    'Venus': 'venus',
+    'Mars': 'mars',
+    'Jupiter': 'jupiter',
+    'Saturn': 'saturn',
+    'Uranus': 'uranus',
+    'Neptun': 'neptune',
+    'Pluto': 'pluto',
   };
 
   double _getLongitude(String planet, DateTime date) {
-    final j2000 = DateTime.utc(2000, 1, 1, 12);
-    final daysSince = date.difference(j2000).inDays.toDouble();
-    final period = _periodDays[planet] ?? 365.25;
-    final start = _j2000Longitude[planet] ?? 0;
-    final longitude = (start + (daysSince / period) * 360) % 360;
-    return longitude < 0 ? longitude + 360 : longitude;
+    final jd = NatalAstrology.julianDayFromUtc(date.toUtc());
+    final lons = NatalAstrology.longitudesAtJd(jd);
+    return lons[_engineKey[planet] ?? 'sun'] ?? 0;
   }
 
   _SignInfo _signFor(double longitude) {
@@ -1345,30 +1479,40 @@ class _TransitTodayTab extends StatelessWidget {
             padding: const EdgeInsets.all(14),
             decoration: BoxDecoration(
               gradient: const LinearGradient(
-                  colors: [Color(0xFF1A237E), Color(0xFF7C4DFF)]),
+                colors: [Color(0xFF1A237E), Color(0xFF7C4DFF)],
+              ),
               borderRadius: BorderRadius.circular(14),
             ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Text('🌌 PLANETEN-TRANSITE HEUTE',
-                    style: TextStyle(
-                        color: Colors.white70,
-                        fontSize: 11,
-                        letterSpacing: 2,
-                        fontWeight: FontWeight.bold)),
+                const Text(
+                  '🌌 PLANETEN-TRANSITE HEUTE',
+                  style: TextStyle(
+                    color: Colors.white70,
+                    fontSize: 11,
+                    letterSpacing: 2,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
                 const SizedBox(height: 4),
-                Text('${today.day}.${today.month}.${today.year}',
-                    style: const TextStyle(
-                        color: Colors.white,
-                        fontSize: 18,
-                        fontWeight: FontWeight.bold)),
+                Text(
+                  '${today.day}.${today.month}.${today.year}',
+                  style: const TextStyle(
+                    color: Colors.white,
+                    fontSize: 18,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
                 const SizedBox(height: 8),
                 const Text(
                   'Heutige Position der Hauptplaneten in den Sternzeichen. '
                   'Genauigkeit ±1 Grad — für tiefe Analyse die Ephemeride im Geburts-Tab nutzen.',
-                  style:
-                      TextStyle(color: Colors.white, fontSize: 12, height: 1.5),
+                  style: TextStyle(
+                    color: Colors.white,
+                    fontSize: 12,
+                    height: 1.5,
+                  ),
                 ),
               ],
             ),
@@ -1386,31 +1530,44 @@ class _TransitTodayTab extends StatelessWidget {
             borderRadius: BorderRadius.circular(12),
             border: Border.all(color: _kSecondary.withValues(alpha: 0.3)),
           ),
-          child: Row(children: [
-            SizedBox(
-              width: 36,
-              child: Text(_planetEmoji[p] ?? '🪐',
-                  style: const TextStyle(fontSize: 26)),
-            ),
-            const SizedBox(width: 8),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(p,
-                      style: const TextStyle(
-                          color: Colors.white,
-                          fontSize: 15,
-                          fontWeight: FontWeight.bold)),
-                  Text('${degInSign.toStringAsFixed(1)}° in ${sign.name}',
-                      style:
-                          const TextStyle(color: Colors.white70, fontSize: 12)),
-                ],
+          child: Row(
+            children: [
+              SizedBox(
+                width: 36,
+                child: Text(
+                  _planetEmoji[p] ?? '🪐',
+                  style: const TextStyle(fontSize: 26),
+                ),
               ),
-            ),
-            Text(sign.emoji,
-                style: const TextStyle(color: _kPrimary, fontSize: 28)),
-          ]),
+              const SizedBox(width: 8),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      p,
+                      style: const TextStyle(
+                        color: Colors.white,
+                        fontSize: 15,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                    Text(
+                      '${degInSign.toStringAsFixed(1)}° in ${sign.name}',
+                      style: const TextStyle(
+                        color: Colors.white70,
+                        fontSize: 12,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              Text(
+                sign.emoji,
+                style: const TextStyle(color: _kPrimary, fontSize: 28),
+              ),
+            ],
+          ),
         );
       },
     );

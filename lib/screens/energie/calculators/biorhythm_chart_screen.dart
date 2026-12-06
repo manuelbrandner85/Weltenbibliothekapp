@@ -67,10 +67,13 @@ class _BiorhythmChartScreenState extends State<BiorhythmChartScreen>
   void initState() {
     super.initState();
     _drawCtrl = AnimationController(
-        vsync: this, duration: const Duration(milliseconds: 1500));
-    _ambientCtrl =
-        AnimationController(vsync: this, duration: const Duration(seconds: 10))
-          ..repeat();
+      vsync: this,
+      duration: const Duration(milliseconds: 1500),
+    );
+    _ambientCtrl = AnimationController(
+      vsync: this,
+      duration: const Duration(seconds: 10),
+    )..repeat();
     _drawCtrl.forward();
     // Spirit-Audit-Fix: Geburtsdatum aus EnergieProfile statt hardcoded
     // 1990-06-21. Biorhythmus haengt zu 100% am Geburtsdatum -- ohne
@@ -103,7 +106,9 @@ class _BiorhythmChartScreenState extends State<BiorhythmChartScreen>
       builder: (ctx, child) => Theme(
         data: Theme.of(ctx).copyWith(
           colorScheme: const ColorScheme.dark(
-              primary: _primary, onPrimary: Colors.white),
+            primary: _primary,
+            onPrimary: Colors.white,
+          ),
         ),
         child: child!,
       ),
@@ -136,15 +141,16 @@ class _BiorhythmChartScreenState extends State<BiorhythmChartScreen>
   double _moonPhase(int dayOffset) {
     // -1 (Neumond) bis +1 (Vollmond)
     final t = DateTime.now().add(Duration(days: dayOffset));
-    final ref = DateTime(2000, 1, 6, 18, 14);
+    final ref = DateTime.utc(2000, 1, 6, 18, 14);
     final days = t.difference(ref).inSeconds / 86400.0;
     final phase = (days / 29.530588853) % 1.0;
-    return math.sin(phase * 2 * math.pi);
+    // -cos maps new moon (phase 0) to -1 and full moon (phase 0.5) to +1.
+    return -math.cos(phase * 2 * math.pi);
   }
 
   String _phaseLabel(int dayOffset) {
     final t = DateTime.now().add(Duration(days: dayOffset));
-    final ref = DateTime(2000, 1, 6, 18, 14);
+    final ref = DateTime.utc(2000, 1, 6, 18, 14);
     final days = t.difference(ref).inSeconds / 86400.0;
     final phase = (days / 29.530588853) % 1.0;
     if (phase < 0.05 || phase > 0.95) return '🌑 Neumond';
@@ -176,12 +182,16 @@ class _BiorhythmChartScreenState extends State<BiorhythmChartScreen>
       },
     );
     if (!mounted) return;
-    ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-      content: Text(saved != null
-          ? '📊 Biorhythmus gespeichert'
-          : '⚠️ Speichern fehlgeschlagen'),
-      backgroundColor: _primary,
-    ));
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(
+          saved != null
+              ? '📊 Biorhythmus gespeichert'
+              : '⚠️ Speichern fehlgeschlagen',
+        ),
+        backgroundColor: _primary,
+      ),
+    );
   }
 
   String _fmtDate(DateTime d) =>
@@ -215,15 +225,18 @@ class _BiorhythmChartScreenState extends State<BiorhythmChartScreen>
       appBar: WBGlassAppBar(
         world: WBWorld.energie,
         titleWidget: ShaderMask(
-          shaderCallback: (r) => const LinearGradient(
-            colors: [_gold, _primary, _accent],
-          ).createShader(r),
-          child: const Text('BIORHYTHMUS',
-              style: TextStyle(
-                  color: Colors.white,
-                  fontSize: 14,
-                  fontWeight: FontWeight.w900,
-                  letterSpacing: 3)),
+          shaderCallback: (r) =>
+              const LinearGradient(colors: [_gold, _primary, _accent])
+                  .createShader(r),
+          child: const Text(
+            'BIORHYTHMUS',
+            style: TextStyle(
+              color: Colors.white,
+              fontSize: 14,
+              fontWeight: FontWeight.w900,
+              letterSpacing: 3,
+            ),
+          ),
         ),
         actions: [
           IconButton(
@@ -233,45 +246,49 @@ class _BiorhythmChartScreenState extends State<BiorhythmChartScreen>
           ),
         ],
       ),
-      body: Stack(fit: StackFit.expand, children: [
-        Container(
-          decoration: const BoxDecoration(
-            gradient: RadialGradient(
-              center: Alignment(0, -0.3),
-              radius: 1.5,
-              colors: [Color(0x550D2F4E), Color(0x33060F1A), _bgDark],
+      body: Stack(
+        fit: StackFit.expand,
+        children: [
+          Container(
+            decoration: const BoxDecoration(
+              gradient: RadialGradient(
+                center: Alignment(0, -0.3),
+                radius: 1.5,
+                colors: [Color(0x550D2F4E), Color(0x33060F1A), _bgDark],
+              ),
             ),
           ),
-        ),
-        IgnorePointer(
-          child: AnimatedBuilder(
-            animation: _ambientCtrl,
-            builder: (_, __) => CustomPaint(
-              painter: _BioOrbsPainter(_ambientCtrl.value),
-              size: Size.infinite,
+          IgnorePointer(
+            child: AnimatedBuilder(
+              animation: _ambientCtrl,
+              builder: (_, __) => CustomPaint(
+                painter: _BioOrbsPainter(_ambientCtrl.value),
+                size: Size.infinite,
+              ),
             ),
           ),
-        ),
-        const IgnorePointer(
-            child: WBAmbientParticles(world: WBWorld.energie, count: 30)),
-        SafeArea(
-          child: ListView(
-            padding: const EdgeInsets.fromLTRB(14, 8, 14, 28),
-            children: [
-              _birthDateCard(),
-              const SizedBox(height: 12),
-              _todayCard(),
-              const SizedBox(height: 12),
-              _cycleToggleRow(),
-              const SizedBox(height: 12),
-              _chartCard(),
-              const SizedBox(height: 12),
-              _criticalDaysCard(),
-            ],
+          const IgnorePointer(
+            child: WBAmbientParticles(world: WBWorld.energie, count: 30),
           ),
-        ),
-        const IgnorePointer(child: WBVignette()),
-      ]),
+          SafeArea(
+            child: ListView(
+              padding: const EdgeInsets.fromLTRB(14, 8, 14, 28),
+              children: [
+                _birthDateCard(),
+                const SizedBox(height: 12),
+                _todayCard(),
+                const SizedBox(height: 12),
+                _cycleToggleRow(),
+                const SizedBox(height: 12),
+                _chartCard(),
+                const SizedBox(height: 12),
+                _criticalDaysCard(),
+              ],
+            ),
+          ),
+          const IgnorePointer(child: WBVignette()),
+        ],
+      ),
     );
   }
 
@@ -289,32 +306,44 @@ class _BiorhythmChartScreenState extends State<BiorhythmChartScreen>
           ),
           child: GestureDetector(
             onTap: _pickDate,
-            child: Row(children: [
-              Icon(Icons.cake_rounded, color: _gold),
-              const SizedBox(width: 10),
-              Expanded(
-                child: Column(
+            child: Row(
+              children: [
+                Icon(Icons.cake_rounded, color: _gold),
+                const SizedBox(width: 10),
+                Expanded(
+                  child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      const Text('GEBURTSDATUM',
-                          style: TextStyle(
-                              color: _gold,
-                              fontSize: 9,
-                              letterSpacing: 2,
-                              fontWeight: FontWeight.w700)),
-                      Text(_fmtDate(_birthDate),
-                          style: const TextStyle(
-                              color: Colors.white,
-                              fontSize: 15,
-                              fontWeight: FontWeight.bold)),
+                      const Text(
+                        'GEBURTSDATUM',
+                        style: TextStyle(
+                          color: _gold,
+                          fontSize: 9,
+                          letterSpacing: 2,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
                       Text(
-                          '${DateTime.now().difference(_birthDate).inDays} Tage gelebt',
-                          style: const TextStyle(
-                              color: Colors.white54, fontSize: 11)),
-                    ]),
-              ),
-              Icon(Icons.edit_calendar_rounded, color: _primary, size: 20),
-            ]),
+                        _fmtDate(_birthDate),
+                        style: const TextStyle(
+                          color: Colors.white,
+                          fontSize: 15,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                      Text(
+                        '${DateTime.now().difference(_birthDate).inDays} Tage gelebt',
+                        style: const TextStyle(
+                          color: Colors.white54,
+                          fontSize: 11,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                Icon(Icons.edit_calendar_rounded, color: _primary, size: 20),
+              ],
+            ),
           ),
         ),
       ),
@@ -333,127 +362,165 @@ class _BiorhythmChartScreenState extends State<BiorhythmChartScreen>
             gradient: LinearGradient(
               colors: [
                 _primary.withValues(alpha: 0.2),
-                _accent.withValues(alpha: 0.08)
+                _accent.withValues(alpha: 0.08),
               ],
             ),
             borderRadius: BorderRadius.circular(16),
             border: Border.all(color: _primary.withValues(alpha: 0.3)),
           ),
-          child:
-              Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Row(children: [
-              Text(
-                  offset == 0
-                      ? 'HEUTE'
-                      : (offset > 0 ? '+$offset TAGE' : '$offset TAGE'),
-                  style: const TextStyle(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                children: [
+                  Text(
+                    offset == 0
+                        ? 'HEUTE'
+                        : (offset > 0 ? '+$offset TAGE' : '$offset TAGE'),
+                    style: const TextStyle(
                       color: _gold,
                       fontSize: 10,
                       letterSpacing: 3,
-                      fontWeight: FontWeight.w700)),
-              const Spacer(),
-              Text(_phaseLabel(offset),
-                  style: const TextStyle(color: Colors.white70, fontSize: 11)),
-            ]),
-            const SizedBox(height: 10),
-            ..._cycles.where((c) => _enabled.contains(c.code)).map((c) {
-              final v = _cycleValue(c.length, offset);
-              return Padding(
-                padding: const EdgeInsets.symmetric(vertical: 3),
-                child: Row(children: [
-                  Text(c.emoji, style: const TextStyle(fontSize: 14)),
-                  const SizedBox(width: 6),
-                  SizedBox(
-                      width: 90,
-                      child: Text(c.label,
-                          style: const TextStyle(
-                              color: Colors.white,
-                              fontSize: 12,
-                              fontWeight: FontWeight.w600))),
-                  Expanded(
-                    child: SizedBox(
-                      height: 10,
-                      child: Stack(children: [
-                        Container(
-                          decoration: BoxDecoration(
-                            color: Colors.white.withValues(alpha: 0.06),
-                            borderRadius: BorderRadius.circular(5),
-                          ),
-                        ),
-                        Align(
-                          alignment: Alignment.center,
-                          child: Container(
-                              width: 1, height: 10, color: Colors.white24),
-                        ),
-                        // Wert-Balken
-                        FractionallySizedBox(
-                          alignment: v > 0
-                              ? Alignment.centerLeft
-                              : Alignment.centerRight,
-                          widthFactor: v.abs() * 0.5,
-                          child: Align(
-                            alignment: v > 0
-                                ? Alignment.centerLeft
-                                : Alignment.centerRight,
-                            child: Container(
-                              margin: EdgeInsets.only(
-                                  left: v > 0
-                                      ? MediaQuery.of(context).size.width * 0.3
-                                      : 0),
-                            ),
-                          ),
-                        ),
-                        LayoutBuilder(builder: (_, c2) {
-                          final mid = c2.maxWidth / 2;
-                          final w = (c2.maxWidth / 2) * v.abs();
-                          return Stack(children: [
-                            Positioned(
-                              left: v > 0 ? mid : mid - w,
-                              top: 1,
-                              child: Container(
-                                width: w,
-                                height: 8,
-                                decoration: BoxDecoration(
-                                  color: c.color,
-                                  borderRadius: BorderRadius.circular(4),
-                                  boxShadow: [
-                                    BoxShadow(
-                                        color: c.color.withValues(alpha: 0.5),
-                                        blurRadius: 6)
-                                  ],
-                                ),
-                              ),
-                            ),
-                          ]);
-                        }),
-                      ]),
+                      fontWeight: FontWeight.w700,
                     ),
                   ),
-                  const SizedBox(width: 8),
-                  SizedBox(
-                    width: 44,
-                    child: Text('${(v * 100).round()}%',
-                        textAlign: TextAlign.end,
-                        style: TextStyle(
+                  const Spacer(),
+                  Text(
+                    _phaseLabel(offset),
+                    style: const TextStyle(color: Colors.white70, fontSize: 11),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 10),
+              ..._cycles.where((c) => _enabled.contains(c.code)).map((c) {
+                final v = _cycleValue(c.length, offset);
+                return Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 3),
+                  child: Row(
+                    children: [
+                      Text(c.emoji, style: const TextStyle(fontSize: 14)),
+                      const SizedBox(width: 6),
+                      SizedBox(
+                        width: 90,
+                        child: Text(
+                          c.label,
+                          style: const TextStyle(
+                            color: Colors.white,
+                            fontSize: 12,
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
+                      ),
+                      Expanded(
+                        child: SizedBox(
+                          height: 10,
+                          child: Stack(
+                            children: [
+                              Container(
+                                decoration: BoxDecoration(
+                                  color: Colors.white.withValues(alpha: 0.06),
+                                  borderRadius: BorderRadius.circular(5),
+                                ),
+                              ),
+                              Align(
+                                alignment: Alignment.center,
+                                child: Container(
+                                  width: 1,
+                                  height: 10,
+                                  color: Colors.white24,
+                                ),
+                              ),
+                              // Wert-Balken
+                              FractionallySizedBox(
+                                alignment: v > 0
+                                    ? Alignment.centerLeft
+                                    : Alignment.centerRight,
+                                widthFactor: v.abs() * 0.5,
+                                child: Align(
+                                  alignment: v > 0
+                                      ? Alignment.centerLeft
+                                      : Alignment.centerRight,
+                                  child: Container(
+                                    margin: EdgeInsets.only(
+                                      left: v > 0
+                                          ? MediaQuery.of(context).size.width *
+                                                0.3
+                                          : 0,
+                                    ),
+                                  ),
+                                ),
+                              ),
+                              LayoutBuilder(
+                                builder: (_, c2) {
+                                  final mid = c2.maxWidth / 2;
+                                  final w = (c2.maxWidth / 2) * v.abs();
+                                  return Stack(
+                                    children: [
+                                      Positioned(
+                                        left: v > 0 ? mid : mid - w,
+                                        top: 1,
+                                        child: Container(
+                                          width: w,
+                                          height: 8,
+                                          decoration: BoxDecoration(
+                                            color: c.color,
+                                            borderRadius: BorderRadius.circular(
+                                              4,
+                                            ),
+                                            boxShadow: [
+                                              BoxShadow(
+                                                color: c.color.withValues(
+                                                  alpha: 0.5,
+                                                ),
+                                                blurRadius: 6,
+                                              ),
+                                            ],
+                                          ),
+                                        ),
+                                      ),
+                                    ],
+                                  );
+                                },
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                      const SizedBox(width: 8),
+                      SizedBox(
+                        width: 44,
+                        child: Text(
+                          '${(v * 100).round()}%',
+                          textAlign: TextAlign.end,
+                          style: TextStyle(
                             color: c.color,
                             fontSize: 12,
-                            fontWeight: FontWeight.bold)),
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                      ),
+                    ],
                   ),
-                ]),
-              );
-            }),
-            const SizedBox(height: 10),
-            Container(
-              padding: const EdgeInsets.all(10),
-              decoration: BoxDecoration(
-                color: Colors.white.withValues(alpha: 0.04),
-                borderRadius: BorderRadius.circular(10),
-              ),
-              child: Text(_energyAdvice(),
+                );
+              }),
+              const SizedBox(height: 10),
+              Container(
+                padding: const EdgeInsets.all(10),
+                decoration: BoxDecoration(
+                  color: Colors.white.withValues(alpha: 0.04),
+                  borderRadius: BorderRadius.circular(10),
+                ),
+                child: Text(
+                  _energyAdvice(),
                   style: const TextStyle(
-                      color: Colors.white, fontSize: 12, height: 1.5)),
-            ),
-          ]),
+                    color: Colors.white,
+                    fontSize: 12,
+                    height: 1.5,
+                  ),
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );
@@ -473,8 +540,10 @@ class _BiorhythmChartScreenState extends State<BiorhythmChartScreen>
             child: GestureDetector(
               onTap: () => _toggleCycle(c.code),
               child: Container(
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 10,
+                  vertical: 6,
+                ),
                 decoration: BoxDecoration(
                   color: sel
                       ? c.color.withValues(alpha: 0.3)
@@ -482,19 +551,28 @@ class _BiorhythmChartScreenState extends State<BiorhythmChartScreen>
                   borderRadius: BorderRadius.circular(14),
                   border: Border.all(color: sel ? c.color : Colors.transparent),
                 ),
-                child: Row(children: [
-                  Text(c.emoji, style: const TextStyle(fontSize: 14)),
-                  const SizedBox(width: 4),
-                  Text(c.label,
+                child: Row(
+                  children: [
+                    Text(c.emoji, style: const TextStyle(fontSize: 14)),
+                    const SizedBox(width: 4),
+                    Text(
+                      c.label,
                       style: TextStyle(
-                          color: sel ? Colors.white : Colors.white70,
-                          fontSize: 11,
-                          fontWeight: FontWeight.w600)),
-                  const SizedBox(width: 3),
-                  Text('${c.length}d',
-                      style:
-                          const TextStyle(color: Colors.white38, fontSize: 9)),
-                ]),
+                        color: sel ? Colors.white : Colors.white70,
+                        fontSize: 11,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                    const SizedBox(width: 3),
+                    Text(
+                      '${c.length}d',
+                      style: const TextStyle(
+                        color: Colors.white38,
+                        fontSize: 9,
+                      ),
+                    ),
+                  ],
+                ),
               ),
             ),
           );
@@ -515,75 +593,88 @@ class _BiorhythmChartScreenState extends State<BiorhythmChartScreen>
             borderRadius: BorderRadius.circular(16),
             border: Border.all(color: Colors.white.withValues(alpha: 0.06)),
           ),
-          child: Column(children: [
-            Row(children: [
-              const Text('$_kChartTitle '),
-              const Spacer(),
-              ..._windowOptions.map((w) {
-                final sel = w == _windowDays;
-                return Padding(
-                  padding: const EdgeInsets.only(left: 4),
-                  child: GestureDetector(
-                    onTap: () => setState(() => _windowDays = w),
-                    child: Container(
-                      padding: const EdgeInsets.symmetric(
-                          horizontal: 8, vertical: 3),
-                      decoration: BoxDecoration(
-                        color: sel
-                            ? _primary.withValues(alpha: 0.3)
-                            : Colors.white.withValues(alpha: 0.04),
-                        borderRadius: BorderRadius.circular(8),
-                        border: Border.all(
-                            color: sel ? _primary : Colors.transparent),
-                      ),
-                      child: Text('${w}d',
-                          style: TextStyle(
+          child: Column(
+            children: [
+              Row(
+                children: [
+                  const Text('$_kChartTitle '),
+                  const Spacer(),
+                  ..._windowOptions.map((w) {
+                    final sel = w == _windowDays;
+                    return Padding(
+                      padding: const EdgeInsets.only(left: 4),
+                      child: GestureDetector(
+                        onTap: () => setState(() => _windowDays = w),
+                        child: Container(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 8,
+                            vertical: 3,
+                          ),
+                          decoration: BoxDecoration(
+                            color: sel
+                                ? _primary.withValues(alpha: 0.3)
+                                : Colors.white.withValues(alpha: 0.04),
+                            borderRadius: BorderRadius.circular(8),
+                            border: Border.all(
+                              color: sel ? _primary : Colors.transparent,
+                            ),
+                          ),
+                          child: Text(
+                            '${w}d',
+                            style: TextStyle(
                               color: sel ? Colors.white : Colors.white60,
                               fontSize: 10,
-                              fontWeight: FontWeight.w700)),
-                    ),
-                  ),
-                );
-              }),
-            ]),
-            const SizedBox(height: 8),
-            GestureDetector(
-              onPanUpdate: (d) {
-                final dx = d.delta.dx;
-                final maxOffset = _windowDays ~/ 2;
-                setState(() {
-                  _focusOffset = (_focusOffset - (dx / 4).round())
-                      .clamp(-maxOffset, maxOffset);
-                });
-              },
-              child: AspectRatio(
-                aspectRatio: 1.7,
-                child: AnimatedBuilder(
-                  animation: _drawCtrl,
-                  builder: (_, __) => CustomPaint(
-                    painter: _BiorhythmChartPainter(
-                      birthDate: _birthDate,
-                      cycles: _cycles
-                          .where((c) => _enabled.contains(c.code))
-                          .toList(),
-                      windowDays: _windowDays,
-                      focusOffset: _focusOffset,
-                      reveal: _drawCtrl.value,
-                      gold: _gold,
+                              fontWeight: FontWeight.w700,
+                            ),
+                          ),
+                        ),
+                      ),
+                    );
+                  }),
+                ],
+              ),
+              const SizedBox(height: 8),
+              GestureDetector(
+                onPanUpdate: (d) {
+                  final dx = d.delta.dx;
+                  final maxOffset = _windowDays ~/ 2;
+                  setState(() {
+                    _focusOffset = (_focusOffset - (dx / 4).round()).clamp(
+                      -maxOffset,
+                      maxOffset,
+                    );
+                  });
+                },
+                child: AspectRatio(
+                  aspectRatio: 1.7,
+                  child: AnimatedBuilder(
+                    animation: _drawCtrl,
+                    builder: (_, __) => CustomPaint(
+                      painter: _BiorhythmChartPainter(
+                        birthDate: _birthDate,
+                        cycles: _cycles
+                            .where((c) => _enabled.contains(c.code))
+                            .toList(),
+                        windowDays: _windowDays,
+                        focusOffset: _focusOffset,
+                        reveal: _drawCtrl.value,
+                        gold: _gold,
+                      ),
                     ),
                   ),
                 ),
               ),
-            ),
-            const SizedBox(height: 4),
-            Text(
-              'Wisch links/rechts um zu navigieren · Heute = Mitte',
-              style: const TextStyle(
+              const SizedBox(height: 4),
+              Text(
+                'Wisch links/rechts um zu navigieren · Heute = Mitte',
+                style: const TextStyle(
                   color: Colors.white38,
                   fontSize: 10,
-                  fontStyle: FontStyle.italic),
-            ),
-          ]),
+                  fontStyle: FontStyle.italic,
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );
@@ -617,49 +708,76 @@ class _BiorhythmChartScreenState extends State<BiorhythmChartScreen>
             borderRadius: BorderRadius.circular(16),
             border: Border.all(color: Colors.white.withValues(alpha: 0.06)),
           ),
-          child:
-              Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            const Text('KRITISCHE TAGE · NÄCHSTE 30 TAGE',
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const Text(
+                'KRITISCHE TAGE · NÄCHSTE 30 TAGE',
                 style: TextStyle(
-                    color: _gold,
-                    fontSize: 10,
-                    letterSpacing: 2,
-                    fontWeight: FontWeight.w700)),
-            const SizedBox(height: 4),
-            const Text(
+                  color: _gold,
+                  fontSize: 10,
+                  letterSpacing: 2,
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+              const SizedBox(height: 4),
+              const Text(
                 'Null-Durchgänge der Zyklen = volatil. Wichtige Entscheidungen lieber drum-herum.',
-                style: TextStyle(color: Colors.white54, fontSize: 10)),
-            const SizedBox(height: 8),
-            if (top.isEmpty)
-              const Text('Keine kritischen Tage in den nächsten 30 Tagen.',
-                  style: TextStyle(color: Colors.white60, fontSize: 12))
-            else
-              ...top.map((cd) {
-                final date = DateTime.now().add(Duration(days: cd.daysFromNow));
-                return Padding(
-                  padding: const EdgeInsets.symmetric(vertical: 3),
-                  child: Row(children: [
-                    Text(cd.cycle.emoji, style: const TextStyle(fontSize: 14)),
-                    const SizedBox(width: 8),
-                    SizedBox(
-                        width: 80,
-                        child: Text(cd.cycle.label,
+                style: TextStyle(color: Colors.white54, fontSize: 10),
+              ),
+              const SizedBox(height: 8),
+              if (top.isEmpty)
+                const Text(
+                  'Keine kritischen Tage in den nächsten 30 Tagen.',
+                  style: TextStyle(color: Colors.white60, fontSize: 12),
+                )
+              else
+                ...top.map((cd) {
+                  final date = DateTime.now().add(
+                    Duration(days: cd.daysFromNow),
+                  );
+                  return Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 3),
+                    child: Row(
+                      children: [
+                        Text(
+                          cd.cycle.emoji,
+                          style: const TextStyle(fontSize: 14),
+                        ),
+                        const SizedBox(width: 8),
+                        SizedBox(
+                          width: 80,
+                          child: Text(
+                            cd.cycle.label,
                             style: TextStyle(
-                                color: cd.cycle.color,
-                                fontSize: 12,
-                                fontWeight: FontWeight.w600))),
-                    Expanded(
-                      child: Text('${date.day}.${date.month}.',
+                              color: cd.cycle.color,
+                              fontSize: 12,
+                              fontWeight: FontWeight.w600,
+                            ),
+                          ),
+                        ),
+                        Expanded(
+                          child: Text(
+                            '${date.day}.${date.month}.',
+                            style: const TextStyle(
+                              color: Colors.white70,
+                              fontSize: 12,
+                            ),
+                          ),
+                        ),
+                        Text(
+                          'in ${cd.daysFromNow}d',
                           style: const TextStyle(
-                              color: Colors.white70, fontSize: 12)),
+                            color: Colors.white54,
+                            fontSize: 11,
+                          ),
+                        ),
+                      ],
                     ),
-                    Text('in ${cd.daysFromNow}d',
-                        style: const TextStyle(
-                            color: Colors.white54, fontSize: 11)),
-                  ]),
-                );
-              }),
-          ]),
+                  );
+                }),
+            ],
+          ),
         ),
       ),
     );
@@ -714,16 +832,21 @@ class _BiorhythmChartPainter extends CustomPainter {
       ..color = Colors.white.withValues(alpha: 0.15)
       ..strokeWidth = 1;
     canvas.drawLine(
-        Offset(padX, centerY), Offset(padX + plotW, centerY), axisPaint);
+      Offset(padX, centerY),
+      Offset(padX + plotW, centerY),
+      axisPaint,
+    );
     // 50% lines
     canvas.drawLine(
-        Offset(padX, padY + plotH * 0.25),
-        Offset(padX + plotW, padY + plotH * 0.25),
-        Paint()..color = Colors.white.withValues(alpha: 0.07));
+      Offset(padX, padY + plotH * 0.25),
+      Offset(padX + plotW, padY + plotH * 0.25),
+      Paint()..color = Colors.white.withValues(alpha: 0.07),
+    );
     canvas.drawLine(
-        Offset(padX, padY + plotH * 0.75),
-        Offset(padX + plotW, padY + plotH * 0.75),
-        Paint()..color = Colors.white.withValues(alpha: 0.07));
+      Offset(padX, padY + plotH * 0.75),
+      Offset(padX + plotW, padY + plotH * 0.75),
+      Paint()..color = Colors.white.withValues(alpha: 0.07),
+    );
 
     // Heute-Linie (Mitte des Fensters)
     final today = focusOffset;
@@ -743,9 +866,9 @@ class _BiorhythmChartPainter extends CustomPainter {
     // Heute-Label
     final tp = TextPainter(
       text: TextSpan(
-          text: 'heute',
-          style:
-              TextStyle(color: gold, fontSize: 9, fontWeight: FontWeight.bold)),
+        text: 'heute',
+        style: TextStyle(color: gold, fontSize: 9, fontWeight: FontWeight.bold),
+      ),
       textDirection: TextDirection.ltr,
     )..layout();
     tp.paint(canvas, Offset(todayX - tp.width / 2, padY - 14));
@@ -790,29 +913,34 @@ class _BiorhythmChartPainter extends CustomPainter {
       // Critical-Days (Null-Durchgänge) als kleine Punkte
       for (int i = 1; i < maxVisible && i <= windowDays; i++) {
         final dayOffset = startOffset + i;
-        final v0 = math.sin(2 *
-            math.pi *
-            DateTime.now()
-                .add(Duration(days: dayOffset - 1))
-                .difference(birthDate)
-                .inDays /
-            c.length);
-        final v1 = math.sin(2 *
-            math.pi *
-            DateTime.now()
-                .add(Duration(days: dayOffset))
-                .difference(birthDate)
-                .inDays /
-            c.length);
+        final v0 = math.sin(
+          2 *
+              math.pi *
+              DateTime.now()
+                  .add(Duration(days: dayOffset - 1))
+                  .difference(birthDate)
+                  .inDays /
+              c.length,
+        );
+        final v1 = math.sin(
+          2 *
+              math.pi *
+              DateTime.now()
+                  .add(Duration(days: dayOffset))
+                  .difference(birthDate)
+                  .inDays /
+              c.length,
+        );
         if (v0.sign != v1.sign) {
           final x = padX + (i / windowDays) * plotW;
           canvas.drawCircle(Offset(x, centerY), 3, Paint()..color = gold);
           canvas.drawCircle(
-              Offset(x, centerY),
-              6,
-              Paint()
-                ..color = gold.withValues(alpha: 0.3)
-                ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 3));
+            Offset(x, centerY),
+            6,
+            Paint()
+              ..color = gold.withValues(alpha: 0.3)
+              ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 3),
+          );
         }
       }
     }
@@ -826,8 +954,9 @@ class _BiorhythmChartPainter extends CustomPainter {
   void _drawScaleLabel(Canvas canvas, String text, double y) {
     final ltp = TextPainter(
       text: TextSpan(
-          text: text,
-          style: const TextStyle(color: Colors.white38, fontSize: 8)),
+        text: text,
+        style: const TextStyle(color: Colors.white38, fontSize: 8),
+      ),
       textDirection: TextDirection.ltr,
     )..layout();
     ltp.paint(canvas, Offset(2, y - ltp.height / 2));
@@ -850,23 +979,32 @@ class _BioOrbsPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     _draw(
-        canvas,
-        Offset(size.width * 0.2,
-            size.height * (0.3 + math.sin(t * 2 * math.pi) * 0.05)),
-        100,
-        const Color(0xFF26C6DA));
+      canvas,
+      Offset(
+        size.width * 0.2,
+        size.height * (0.3 + math.sin(t * 2 * math.pi) * 0.05),
+      ),
+      100,
+      const Color(0xFF26C6DA),
+    );
     _draw(
-        canvas,
-        Offset(size.width * 0.85,
-            size.height * (0.6 + math.cos(t * 2 * math.pi) * 0.04)),
-        90,
-        const Color(0xFFFF6F00));
+      canvas,
+      Offset(
+        size.width * 0.85,
+        size.height * (0.6 + math.cos(t * 2 * math.pi) * 0.04),
+      ),
+      90,
+      const Color(0xFFFF6F00),
+    );
     _draw(
-        canvas,
-        Offset(size.width * 0.5,
-            size.height * (0.92 + math.sin(t * math.pi) * 0.03)),
-        70,
-        const Color(0xFFFFD54F));
+      canvas,
+      Offset(
+        size.width * 0.5,
+        size.height * (0.92 + math.sin(t * math.pi) * 0.03),
+      ),
+      70,
+      const Color(0xFFFFD54F),
+    );
   }
 
   void _draw(Canvas canvas, Offset c, double r, Color color) {
