@@ -358,7 +358,7 @@ jobs:
             echo ''
             echo '# Traefik soll Labels innerhalb von 5-10s discovered haben'
             echo 'sleep 8'
-            echo 'TRAEFIK_CTR=$(docker ps --format "{{.Names}}" | grep -i traefik | head -1)'
+            echo 'TRAEFIK_CTR=$(docker ps --format "{{.Names}}" | grep -i traefik | head -1 || true)'
             echo 'if [ -n "$TRAEFIK_CTR" ]; then'
             echo '  echo "→ Traefik-Container: $TRAEFIK_CTR"'
             echo '  # Traefik-Logs zur Discovery-Verifikation'
