@@ -1,0 +1,157 @@
+name: 🔎 LiveKit VPS Diagnose (read-only)
+
+# Read-only diagnostics of the shared Hostinger VPS (which web server owns
+# 80/443, TLS errors, container state). Changes nothing on the server except
+# the temporary SSH firewall rule, which is removed again at the end.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: livekit-wb-deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: 🔎 VPS read-only diagnose
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      VPS_HOST: 72.62.154.95
+      VPS_USER: root
+      WB_KEY: wb-a9b26485d407e7dc2043
+
+    steps:
+      - name: 📥 Checkout
+        uses: actions/checkout@v4
+
+      - name: 📦 Tools installieren
+        run: sudo apt-get install -y -qq sshpass gettext-base jq
+
+      # ─────────────────────────────────────────────────────────────────────
+      # STEP 1: Runner-IP via Hostinger API in VPS-Firewall freischalten
+      # Damit SSH (Port 22) von GitHub Actions zu VPS funktioniert.
+      # ─────────────────────────────────────────────────────────────────────
+      - name: 🔓 Runner-IP in Hostinger-Firewall freischalten
+        env:
+          HOSTINGER_API_TOKEN: ${{ secrets.HOSTINGER_API_TOKEN }}
+        run: |
+          set -euo pipefail
+          if [ -z "${HOSTINGER_API_TOKEN:-}" ]; then
+            echo "⚠️  HOSTINGER_API_TOKEN nicht gesetzt — Whitelist übersprungen (SSH könnte scheitern)"
+            echo "FIREWALL_ID=" >> $GITHUB_ENV
+            echo "FIREWALL_RULE_ID=" >> $GITHUB_ENV
+            exit 0
+          fi
+
+          BASE="https://api.hostinger.com/v1"
+          AUTH="Authorization: Bearer $HOSTINGER_API_TOKEN"
+
+          # Runner-IP ermitteln
+          RUNNER_IP=$(curl -sf --max-time 10 https://api.ipify.org || \
+                      curl -sf --max-time 10 https://ifconfig.me || echo "")
+          if [ -z "$RUNNER_IP" ]; then
+            echo "⚠️  Runner-IP nicht ermittelbar — Whitelist übersprungen"
+            echo "FIREWALL_ID=" >> $GITHUB_ENV
+            echo "FIREWALL_RULE_ID=" >> $GITHUB_ENV
+            exit 0
+          fi
+          echo "→ Runner-IP: $RUNNER_IP"
+
+          # VPS-Info holen
+          VPS_JSON=$(curl -sf --max-time 15 \
+            -H "$AUTH" -H "Accept: application/json" \
+            "$BASE/vps/virtual-machines" 2>/dev/null || echo '{"data":[]}')
+
+          VM_ID=$(echo "$VPS_JSON" | python3 -c "import sys,json;d=json.load(sys.stdin).get('data',[]); [print(v['id']) for v in d if v.get('main_ip')=='$VPS_HOST']" 2>/dev/null | head -1 || echo "")
+          echo "→ VM-ID: $VM_ID"
+
+          # Firewall-ID aus VM-Info
+          FW_ID=$(echo "$VPS_JSON" | python3 -c "import sys,json;d=json.load(sys.stdin).get('data',[]); [print((v.get('firewall') or {}).get('id','')) for v in d if v.get('main_ip')=='$VPS_HOST']" 2>/dev/null | head -1 || echo "")
+
+          if [ -z "$FW_ID" ]; then
+            FW_LIST=$(curl -sf --max-time 10 \
+              -H "$AUTH" -H "Accept: application/json" \
+              "$BASE/vps/firewall" 2>/dev/null || echo '{"data":[]}')
+            FW_ID=$(echo "$FW_LIST" | python3 -c "import sys,json;d=json.load(sys.stdin).get('data',[]); print(d[0]['id'] if d else '')" 2>/dev/null | head -1 || echo "")
+          fi
+          echo "→ Firewall-ID: $FW_ID"
+
+          if [ -z "$FW_ID" ]; then
+            echo "⚠️  Kein Firewall-Objekt gefunden — versuche SSH ohne Whitelist"
+            echo "FIREWALL_ID=" >> $GITHUB_ENV
+            echo "FIREWALL_RULE_ID=" >> $GITHUB_ENV
+            exit 0
+          fi
+
+          # Firewall-Regel hinzufügen: Port 22 TCP von Runner-IP
+          RULE_RESP=$(curl -sf --max-time 15 -X POST \
+            -H "$AUTH" \
+            -H "Content-Type: application/json" \
+            -H "Accept: application/json" \
+            "$BASE/vps/firewall/$FW_ID/rules" \
+            -d "{\"protocol\":\"TCP\",\"port\":\"22\",\"action\":\"accept\",\"source\":\"custom\",\"sourceDetail\":\"$RUNNER_IP\"}" \
+            2>/dev/null || echo "{}")
+          echo "→ Regel-Response: $RULE_RESP"
+
+          RULE_ID=$(echo "$RULE_RESP" | python3 -c "import sys,json;d=json.load(sys.stdin);r=d.get('data',d);print(r.get('id','') if isinstance(r,dict) else '')" 2>/dev/null | head -1 || echo "")
+          echo "→ Regel-ID: $RULE_ID"
+
+          # Firewall auf VPS synchronisieren/aktivieren
+          if [ -n "$VM_ID" ]; then
+            curl -sf --max-time 15 -X POST \
+              -H "$AUTH" -H "Accept: application/json" \
+              "$BASE/vps/firewall/$FW_ID/activate/$VM_ID" 2>/dev/null \
+              && echo "✅ Firewall auf VPS synchronisiert" \
+              || echo "⚠️  Firewall-Sync fehlgeschlagen (ggf. nicht nötig)"
+          fi
+
+          echo "FIREWALL_ID=$FW_ID" >> $GITHUB_ENV
+          echo "FIREWALL_RULE_ID=${RULE_ID:-}" >> $GITHUB_ENV
+          echo "VPS_VM_ID=${VM_ID:-}" >> $GITHUB_ENV
+          echo "✅ Firewall-Regel hinzugefügt — warte 20s auf Propagierung"
+          sleep 20
+
+      - name: 🔎 Read-only Diagnose (Webserver / TLS / Container)
+        env:
+          VPS_PASSWORD: ${{ secrets.VPS_PASSWORD }}
+        run: |
+          set -uo pipefail
+          cat > /tmp/diag.sh <<'DIAG'
+          echo "== listeners 80/443/7980"; ss -tlnp | grep -E ':(80|443|7980) ' || true
+          echo "== docker ps"; docker ps --format '{{.Names}}\t{{.Image}}\t{{.Status}}\t{{.Ports}}' | cut -c1-200
+          echo "== systemd caddy/traefik/nginx"; for u in caddy traefik nginx; do printf '%s: ' $u; systemctl is-active $u 2>/dev/null || true; done
+          echo "== caddy site addresses (hostnames only)"; for f in /etc/caddy/Caddyfile /etc/caddy/conf.d/* ; do [ -f "$f" ] && { echo "-- $f"; grep -E '^[^#[:space:]].*\{' "$f" | cut -c1-120; grep -nE 'reverse_proxy' "$f" | cut -c1-120; }; done 2>/dev/null
+          echo "== caddy containers"; docker ps --format '{{.Names}} {{.Image}}' | grep -i caddy || true
+          echo "== caddy log tail (errors)"; (journalctl -u caddy --since '-2h' --no-pager 2>/dev/null; for c in $(docker ps --format '{{.Names}}' | grep -i caddy); do docker logs --since 2h "$c" 2>&1; done) | grep -iE 'error|tls|certificate|acme' | tail -25 | cut -c1-300
+          echo "== traefik containers"; docker ps -a --format '{{.Names}} {{.Image}} {{.Status}}' | grep -i traefik || true
+          echo "== livekit internal"; curl -s -m 5 -o /dev/null -w 'livekit:7980 -> %{http_code}\n' http://127.0.0.1:7980 || true
+          echo "== uptime"; uptime
+          DIAG
+          sshpass -p "$VPS_PASSWORD" ssh -o StrictHostKeyChecking=no -o ConnectTimeout=30 \
+            -o PasswordAuthentication=yes "${VPS_USER}@${VPS_HOST}" 'bash -s' < /tmp/diag.sh
+
+      - name: 🔒 Temporäre Firewall-Regel entfernen
+        if: always()
+        env:
+          HOSTINGER_API_TOKEN: ${{ secrets.HOSTINGER_API_TOKEN }}
+        run: |
+          if [ -z "${HOSTINGER_API_TOKEN:-}" ] || \
+             [ -z "${FIREWALL_ID:-}" ] || \
+             [ -z "${FIREWALL_RULE_ID:-}" ]; then
+            echo "ℹ️  Kein Cleanup nötig (keine Regel gesetzt)"
+            exit 0
+          fi
+          HTTP=$(curl -sf --max-time 15 -X DELETE \
+            -H "Authorization: Bearer $HOSTINGER_API_TOKEN" \
+            -H "Accept: application/json" \
+            "https://api.hostinger.com/v1/vps/firewall/${FIREWALL_ID}/rules/${FIREWALL_RULE_ID}" \
+            -w "%{http_code}" -o /dev/null 2>/dev/null || echo "000")
+          echo "→ DELETE HTTP $HTTP"
+          [ "$HTTP" = "204" ] || [ "$HTTP" = "200" ] \
+            && echo "✅ Temporäre Firewall-Regel entfernt" \
+            || echo "⚠️  Cleanup HTTP $HTTP — Regel ggf. manuell entfernen"
+
