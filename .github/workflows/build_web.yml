@@ -29,7 +29,9 @@ jobs:
       - name: 🐦 Flutter Setup
         uses: subosito/flutter-action@v2
         with:
-          flutter-version: '3.x'
+          # Pinned: Flutter 3.50 (Dart 3.14) fails to compile livekit_client 2.5.4
+          # (nullable VideoPublishOptions). 3.44.4 is the last known-good web build.
+          flutter-version: '3.44.4'
           channel: 'stable'
           cache: true
 
