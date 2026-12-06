@@ -1861,9 +1861,11 @@ export default {
     }
 
     // 🧹 6h Chat-Reset: ALLE Nachrichten aus allen Räumen löschen.
-    // Läuft ca. einmal pro 6h (random 1/360 per Minute-Cron).
+    // Deterministic: exactly once per 6h (first */5 tick of 00/06/12/18 UTC).
+    // The old random 1/360 assumed a 1-minute cron and ran ~0.8x per day.
     try {
-      if (Math.random() < 1 / 360) {
+      const _resetNow = new Date();
+      if (_resetNow.getUTCHours() % 6 === 0 && _resetNow.getUTCMinutes() < 5) {
         const chatDeleteRes = await fetch(
           `${SUPABASE_URL}/rest/v1/chat_messages?id=not.is.null`,
           {
@@ -3415,6 +3417,10 @@ export default {
 
       // POST /api/push/dispatch → drains notification_queue; callable by cron.
       if (method === 'POST' && path.endsWith('/dispatch')) {
+        // The cron calls dispatchPushQueue() directly; the HTTP route is a
+        // manual admin trigger only (was unauthenticated quota burn).
+        const { response: dispatchDenied } = await requireAdmin(request, env, { needHighPrivilege: true });
+        if (dispatchDenied) return dispatchDenied;
         if (!serviceKey) return errorResponse('SERVICE_ROLE_KEY required', 500);
         try {
           const result = await dispatchPushQueue(env, pushAuth);
@@ -4048,9 +4054,9 @@ export default {
     if (path === '/api/livekit/moderate' && method === 'POST') {
       try {
         const body = await request.json().catch(() => ({}));
-        const { roomName, identity, action, adminUsername } = body;
-        if (!roomName || !identity || !action || !adminUsername) {
-          return jsonResponse({ error: 'roomName, identity, action, adminUsername erforderlich' }, 400);
+        const { roomName, identity, action } = body;
+        if (!roomName || !identity || !action) {
+          return jsonResponse({ error: 'roomName, identity, action erforderlich' }, 400);
         }
         if (!['kick', 'mute', 'unmute'].includes(action)) {
           return jsonResponse({ error: 'action muss kick|mute|unmute sein' }, 400);
@@ -4063,23 +4069,21 @@ export default {
           return jsonResponse({ error: 'LiveKit serverseitig nicht konfiguriert' }, 503);
         }
 
-        // 1) Admin/Mod-Rolle gegen DB verifizieren (Username case-insensitive).
+        // 1) Caller must prove admin/moderator via HMAC headers. The old
+        //    check trusted body.adminUsername, so anyone could kick/mute
+        //    by sending a known admin's name.
+        const modCaller = await verifyAdminCaller(request, env);
+        const allowedRoles = ['root_admin', 'admin', 'moderator'];
+        if (!modCaller || !allowedRoles.includes(modCaller.role)) {
+          return jsonResponse({ error: 'Keine Berechtigung' }, 403);
+        }
+        const adminUsername = modCaller.username;
         const svcKey = env.SUPABASE_SERVICE_ROLE_KEY || env.SUPABASE_ANON_KEY || '';
         const svcAuthHeaders = {
           'apikey': svcKey,
           'Authorization': `Bearer ${svcKey}`,
           'Content-Type': 'application/json',
         };
-        const profRes = await fetch(
-          `${SUPABASE_URL}/rest/v1/profiles?username=ilike.${encodeURIComponent(adminUsername)}&select=role&limit=1`,
-          { headers: svcAuthHeaders },
-        );
-        const profArr = await profRes.json().catch(() => []);
-        const role = Array.isArray(profArr) && profArr[0] ? (profArr[0].role || '').toLowerCase() : '';
-        const allowedRoles = ['root_admin', 'root-admin', 'admin', 'moderator'];
-        if (!allowedRoles.includes(role)) {
-          return jsonResponse({ error: 'Keine Berechtigung (Rolle: ' + (role || 'unbekannt') + ')' }, 403);
-        }
 
         // 2) Admin-JWT für RoomService (roomAdmin-Grant auf dem konkreten Raum).
         const enc = new TextEncoder();
