@@ -387,6 +387,23 @@ jobs:
             ${VPS_USER}@${VPS_HOST} "bash /tmp/wb_deploy_remote.sh"
 
       # ─────────────────────────────────────────────────────────────────────
+      # STEP 5b: TLS front via system Caddy (Traefik lost ports 80/443 to the
+      # Mensaena Caddy and crash-looped -> every TLS handshake failed).
+      # Mensaena is retired; Caddy now serves livekit-wb with auto-HTTPS.
+      # ─────────────────────────────────────────────────────────────────────
+      - name: 🔐 Caddy TLS-Front fuer livekit-wb
+        env:
+          VPS_PASSWORD: ${{ secrets.VPS_PASSWORD }}
+        run: |
+          set -euo pipefail
+          SCP="sshpass -p ${VPS_PASSWORD} scp -o StrictHostKeyChecking=no -o ConnectTimeout=30"
+          T="${VPS_USER}@${VPS_HOST}"
+          $SCP infra/livekit-wb/Caddyfile          ${T}:/tmp/livekit-wb-Caddyfile
+          $SCP infra/livekit-wb/vps_web_setup.sh   ${T}:/tmp/livekit-wb-web-setup.sh
+          sshpass -p "$VPS_PASSWORD" ssh -o StrictHostKeyChecking=no -o ConnectTimeout=30 \
+            ${T} "bash /tmp/livekit-wb-web-setup.sh"
+
+      # ─────────────────────────────────────────────────────────────────────
       # STEP 6: Health-Check
       # ─────────────────────────────────────────────────────────────────────
       - name: 🩺 LiveKit WB Health-Check
