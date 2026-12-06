@@ -6,6 +6,7 @@ import 'dart:io'
 import 'package:http/http.dart' as http;
 import 'package:flutter/foundation.dart';
 import 'package:image_picker/image_picker.dart';
+import 'upload_auth.dart';
 
 /// Cloudflare Image Upload Service
 /// Uploads profile images to Cloudflare R2 or Images
@@ -53,6 +54,7 @@ class ImageUploadService {
 
       // Add metadata
       request.fields['user_id'] = userId;
+      request.headers.addAll(uploadAuthHeaders());
       if (profileType != null) {
         request.fields['profile_type'] = profileType;
       }

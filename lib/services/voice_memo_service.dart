@@ -11,6 +11,7 @@ import 'package:flutter/foundation.dart' show kDebugMode, debugPrint;
 import 'package:http/http.dart' as http;
 
 import '../config/api_config.dart';
+import 'upload_auth.dart';
 
 class VoiceMemoUploadResult {
   final bool ok;
@@ -44,6 +45,7 @@ class VoiceMemoService {
         Uri.parse('${ApiConfig.workerUrl}/api/chat/voice-upload'),
       );
       req.fields['userId'] = userId;
+      req.headers.addAll(uploadAuthHeaders());
       if (durationSec != null) {
         req.fields['durationSec'] = durationSec.toString();
       }

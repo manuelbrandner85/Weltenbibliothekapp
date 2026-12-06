@@ -42,11 +42,13 @@
  *   GET  /go/* | /out               → Short-URL-Redirect
  */
 
+import { MEDIA_ROUTE, detectType, handleUpload, publicMediaUrl, serveMedia } from './media.mjs';
+
 const SUPABASE_URL = 'https://adtviduaftdquvfjpojb.supabase.co';
 const CORS_HEADERS = {
   'Access-Control-Allow-Origin': '*',
   'Access-Control-Allow-Methods': 'GET, POST, PUT, DELETE, OPTIONS',
-  'Access-Control-Allow-Headers': 'Content-Type, Authorization, apikey, Prefer, X-Supabase-Auth',
+  'Access-Control-Allow-Headers': 'Content-Type, Authorization, apikey, Prefer, X-Supabase-Auth, X-Supabase-Token',
   'Access-Control-Max-Age': '86400',
   'Content-Type': 'application/json',
 };
@@ -2718,27 +2720,11 @@ export default {
 
     // ── Voice-Upload ──────────────────────────────────────────
     if (path === '/api/chat/voice-upload' && method === 'POST') {
-      try {
-        const formData = await request.formData();
-        const file = formData.get('file') || formData.get('audio');
-        if (!file || !env.R2_BUCKET) {
-          return errorResponse('Keine Datei oder kein R2-Bucket konfiguriert', 400);
-        }
-        const key = `voice/${Date.now()}_${file.name || 'voice.m4a'}`;
-        await env.R2_BUCKET.put(key, file.stream(), {
-          httpMetadata: { contentType: file.type || 'audio/m4a' },
-        });
-        const publicUrl = `https://pub-${env.CF_ACCOUNT_ID || 'unknown'}.r2.dev/${key}`;
-        // v5.44.7: media_url als kanonisches Feld - Client erwartet das.
-        // url bleibt fuer Rueckwaertskompatibilitaet.
-        return jsonResponse({
-          media_url: publicUrl,
-          url: publicUrl,
-          key,
-        });
-      } catch (e) {
-        return errorResponse(`Voice-Upload-Fehler: ${e.message}`);
-      }
+      const user = await verifyAnonJwt(request, env);
+      const result = await handleUpload(request, env.R2_BUCKET, user, 'voice');
+      return result.status === 200
+        ? jsonResponse(result.body)
+        : errorResponse(result.body, result.status);
     }
 
     // ── Chat Räume ────────────────────────────────────────────
@@ -10889,8 +10875,8 @@ export default {
           // base64 -> Bytes
           const bin = Uint8Array.from(atob(b64), (c) => c.charCodeAt(0));
           const key = `module-covers/${world}/${Date.now()}-${Math.random().toString(36).slice(2, 8)}.png`;
-          await env.R2_BUCKET.put(key, bin, { httpMetadata: { contentType: 'image/png' } });
-          const publicUrl = `https://pub-${env.CF_ACCOUNT_ID || 'unknown'}.r2.dev/${key}`;
+          await env.R2_BUCKET.put(key, bin, { httpMetadata: { contentType: detectType(bin)?.mime || 'image/png' } });
+          const publicUrl = publicMediaUrl(request, key);
           logAudit(svcHeaders, {
             admin_username: caller.username,
             action: 'module_cover_generate',
@@ -12886,29 +12872,18 @@ export default {
       }
     }
 
+    // ── Media abrufen (R2) ────────────────────────────────────
+    if (path.startsWith(MEDIA_ROUTE) && (method === 'GET' || method === 'HEAD')) {
+      return serveMedia(request, env.R2_BUCKET, path.slice(MEDIA_ROUTE.length));
+    }
+
     // ── Media Upload (R2) ─────────────────────────────────────
     if (path === '/api/media/upload' && method === 'POST') {
-      try {
-        const formData = await request.formData();
-        const file = formData.get('file');
-        if (!file || !env.R2_BUCKET) {
-          return errorResponse('Keine Datei oder kein R2-Bucket konfiguriert', 400);
-        }
-        const key = `media/${Date.now()}_${file.name}`;
-        await env.R2_BUCKET.put(key, file.stream(), {
-          httpMetadata: { contentType: file.type },
-        });
-        const publicUrl = `https://pub-${env.CF_ACCOUNT_ID || 'unknown'}.r2.dev/${key}`;
-        // v5.44.7: media_url als kanonisches Feld - Client erwartet das.
-        // url bleibt fuer Rueckwaertskompatibilitaet.
-        return jsonResponse({
-          media_url: publicUrl,
-          url: publicUrl,
-          key,
-        });
-      } catch (e) {
-        return errorResponse(`Upload-Fehler: ${e.message}`);
-      }
+      const user = await verifyAnonJwt(request, env);
+      const result = await handleUpload(request, env.R2_BUCKET, user, 'media');
+      return result.status === 200
+        ? jsonResponse(result.body)
+        : errorResponse(result.body, result.status);
     }
 
     // ── Inline Tools (alle Tool-Daten in Supabase) ────────────

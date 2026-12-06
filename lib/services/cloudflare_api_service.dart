@@ -5,6 +5,7 @@ import 'package:http/http.dart' as http;
 import 'package:flutter/foundation.dart';
 import '../config/api_config.dart';
 import 'local_chat_storage_service.dart';
+import 'upload_auth.dart';
 import 'supabase_service.dart'; // 🔥 Supabase Client für Direct Fallback
 
 /// Cloudflare API Service für Weltenbibliothek
@@ -1095,13 +1096,14 @@ class CloudflareApiService {
       request.fields['media_type'] = mediaType;
       request.fields['world_type'] = worldType;
       request.fields['username'] = username;
+      request.headers.addAll(uploadAuthHeaders());
 
       final streamedResponse = await request.send().timeout(
             const Duration(seconds: 30),
           );
       final response = await http.Response.fromStream(streamedResponse);
 
-      if (response.statusCode == 201) {
+      if (response.statusCode == 200 || response.statusCode == 201) {
         final result = json.decode(response.body);
         if (kDebugMode) {
           debugPrint('✅ Media uploaded: ${result['media_url']}');
@@ -1478,6 +1480,7 @@ class CloudflareApiService {
 
       request.headers.addAll({
         'Content-Type': 'multipart/form-data',
+        ...uploadAuthHeaders(),
       });
 
       final streamedResponse = await request.send().timeout(
@@ -1544,6 +1547,7 @@ class CloudflareApiService {
       // Add headers
       request.headers.addAll({
         'Content-Type': 'multipart/form-data',
+        ...uploadAuthHeaders(),
       });
 
       // Add API token to headers (if available)
