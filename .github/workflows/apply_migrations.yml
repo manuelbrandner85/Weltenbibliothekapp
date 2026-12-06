@@ -218,20 +218,11 @@ jobs:
           run_sql "v29 app_config Tabelle" \
             supabase/migrations/20260419_v29_app_config.sql
 
-          run_sql "v30 app_config v5.3.2" \
-            supabase/migrations/20260419_v30_app_config_v532.sql
-
-          run_sql "v31 app_config silent patch" \
-            supabase/migrations/20260419_v31_app_config_silent_patch.sql
-
-          run_sql "v32 app_config v5.3.3" \
-            supabase/migrations/20260419_v32_app_config_v533.sql
-
-          run_sql "v33 app_config silent patch v5.3.2" \
-            supabase/migrations/20260419_v33_app_config_silent_patch_v532.sql
-
-          run_sql "v34a app_config v5.3.4" \
-            supabase/migrations/20260419_v34_app_config_v534.sql
+          # v30-v34a (app_config version pins 5.3.2 .. 5.34.0) are intentionally
+          # NOT re-applied: this workflow runs on every push to main and those
+          # one-off UPDATEs reset app_config to v5.34.0 each time, breaking the
+          # in-app update dialog. app_config versions are owned by
+          # build_apk.yml / sync_app_config.yml / shorebird_patch.yml.
 
           run_sql "v34b chat_rooms prefixed IDs (materie-*, energie-*)" \
             supabase/migrations/20260419_v34_chat_rooms_prefixed_ids.sql
