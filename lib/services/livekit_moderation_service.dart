@@ -12,6 +12,7 @@ import 'package:flutter/foundation.dart' show kDebugMode, debugPrint;
 import 'package:http/http.dart' as http;
 
 import '../config/api_config.dart';
+import 'admin_auth_service.dart';
 
 enum LiveKitModerationAction { mute, unmute, kick }
 
@@ -35,7 +36,11 @@ class LiveKitModerationService {
       final res = await http
           .post(
             Uri.parse('${ApiConfig.workerUrl}/api/livekit/moderate'),
-            headers: const {'Content-Type': 'application/json'},
+            headers: {
+              'Content-Type': 'application/json',
+              // HMAC admin proof; the worker no longer trusts adminUsername.
+              ...await AdminAuthService.instance.headers(),
+            },
             body: jsonEncode({
               'roomName': roomName,
               'identity': identity,
