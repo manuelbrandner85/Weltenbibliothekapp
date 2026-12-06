@@ -1473,7 +1473,7 @@ async function _aiCall(env, systemMsg, userMsg, maxTokens, jsonMode) {
       const genConfig = { temperature: 0.6, maxOutputTokens: maxTokens };
       if (jsonMode) genConfig.responseMimeType = 'application/json';
       const r = await fetch(
-        `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${encodeURIComponent(env.GEMINI_API_KEY)}`,
+        `https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent?key=${encodeURIComponent(env.GEMINI_API_KEY)}`,
         {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
@@ -1501,26 +1501,27 @@ async function _aiCall(env, systemMsg, userMsg, maxTokens, jsonMode) {
   }
   // 4+5) Workers-AI
   if (env.AI) {
-    const models = ['@cf/meta/llama-3.3-70b-instruct-fp8-fast', '@cf/meta/llama-3.1-8b-instruct-fast'];
+    const models = [
+      '@cf/meta/llama-3.3-70b-instruct-fp8-fast',
+      '@cf/google/gemma-4-26b-a4b-it',
+      '@cf/meta/llama-3.1-8b-instruct-fast',
+    ];
     for (const model of models) {
-      for (let attempt = 0; attempt < 2; attempt++) {
-        try {
-          const res = await env.AI.run(model, {
-            messages: [{ role: 'system', content: sys }, { role: 'user', content: userMsg }],
-            max_tokens: maxTokens,
-          });
-          const out = pick(res?.response || '');
-          if (out) return out;
-        } catch (_) { /* naechster Versuch */ }
-      }
+      try {
+        const input = {
+          messages: [{ role: 'system', content: sys }, { role: 'user', content: userMsg }],
+          max_tokens: maxTokens,
+        };
+        if (model.includes('gemma-4')) input.chat_template_kwargs = { enable_thinking: false };
+        const res = await env.AI.run(model, input);
+        const out = pick(extractAiText(res));
+        if (out) return out;
+      } catch (_) { /* next model */ }
     }
   }
   return null;
 }
 
-// Oeffentliche Helfer: aiJson (JSON-Objekt/Array) + aiText (Freitext).
-// A4: verstaendliche Fehlermeldung statt technischem Text -- propagiert in
-// alle KI-Endpunkte (Modul-/Tool-Generierung, Dossier, Uebersetzung ...).
 // Workers AI chat models answer either legacy-style ({response}) or
 // OpenAI-style ({choices}); read both.
 function extractAiText(res) {
@@ -1529,6 +1530,40 @@ function extractAiText(res) {
   return String(
     res.response ?? res.choices?.[0]?.message?.content ?? res.description ?? '',
   );
+}
+
+// GDELT throttles shared Cloudflare egress IPs hard, so news lists fall
+// back to Google News RSS (no key, fast).
+async function fetchNewsRss(query, { lang = 'de', max = 30 } = {}) {
+  const loc = lang === 'de' ? 'hl=de&gl=DE&ceid=DE:de' : 'hl=en-US&gl=US&ceid=US:en';
+  const r = await fetch(
+    `https://news.google.com/rss/search?q=${encodeURIComponent(query)}&${loc}`,
+    { signal: AbortSignal.timeout(8000) },
+  );
+  if (!r.ok) return [];
+  const xml = await r.text();
+  const decode = (t) => t
+    .replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1')
+    .replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>')
+    .replace(/&quot;/g, '"').replace(/&#39;/g, "'").trim();
+  const items = [];
+  for (const m of xml.matchAll(/<item>([\s\S]*?)<\/item>/g)) {
+    const it = m[1];
+    const pick = (tag) => decode((it.match(new RegExp(`<${tag}[^>]*>([\\s\\S]*?)</${tag}>`)) || [])[1] || '');
+    const srcUrl = (it.match(/<source url="([^"]*)"/) || [])[1] || '';
+    const source = pick('source');
+    let title = pick('title');
+    if (source && title.endsWith(` - ${source}`)) title = title.slice(0, -(source.length + 3));
+    const pub = Date.parse(pick('pubDate'));
+    items.push({
+      title,
+      url: pick('link'),
+      domain: srcUrl.replace(/^https?:\/\/(www\.)?/, '') || source,
+      date: Number.isNaN(pub) ? '' : new Date(pub).toISOString().slice(0, 10),
+    });
+    if (items.length >= max) break;
+  }
+  return items.filter((x) => x.title && x.url);
 }
 
 const WAI_VISION_MODEL = '@cf/google/gemma-4-26b-a4b-it';
@@ -1548,6 +1583,9 @@ async function runWorkersAiVision(env, base64, mime, prompt, maxTokens) {
   return extractAiText(res);
 }
 
+// Oeffentliche Helfer: aiJson (JSON-Objekt/Array) + aiText (Freitext).
+// A4: verstaendliche Fehlermeldung statt technischem Text -- propagiert in
+// alle KI-Endpunkte (Modul-/Tool-Generierung, Dossier, Uebersetzung ...).
 const AI_BUSY_MSG = 'Die KI ist gerade ausgelastet oder nicht erreichbar. Bitte in ein paar Sekunden erneut versuchen.';
 async function aiJson(env, systemMsg, userMsg, maxTokens = 1200) {
   const out = await _aiCall(env, systemMsg, userMsg, maxTokens, true);
@@ -5293,7 +5331,7 @@ export default {
           if (!result && env.GEMINI_API_KEY) {
             try {
               const r = await fetch(
-                'https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=' + env.GEMINI_API_KEY,
+                'https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent?key=' + env.GEMINI_API_KEY,
                 {
                   method: 'POST',
                   headers: { 'Content-Type': 'application/json' },
@@ -5712,7 +5750,7 @@ export default {
           if (env.GEMINI_API_KEY) {
             try {
               const gr = await fetch(
-                `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${env.GEMINI_API_KEY}`,
+                `https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent?key=${env.GEMINI_API_KEY}`,
                 {
                   method: 'POST',
                   headers: { 'Content-Type': 'application/json' },
@@ -13619,7 +13657,7 @@ LIMIT 20`;
       try {
         // Politiker-Suche
         const r = await fetch(
-          `https://www.abgeordnetenwatch.de/api/v2/politicians?search=${encodeURIComponent(topic)}&range_end=10`,
+          `https://api.abgeordnetenwatch.de/api/v2/politicians?label[cn]=${encodeURIComponent(topic)}&range_end=10`,
           { signal: AbortSignal.timeout(10000) }
         );
         if (!r.ok) return jsonResponse({ politicians: [] });
@@ -13630,7 +13668,7 @@ LIMIT 20`;
           party: p.party?.label || '',
           birthYear: p.year_of_birth,
           profession: p.occupation,
-          url: p.abgeordnetenwatch_url,
+          url: String(p.abgeordnetenwatch_url || '').replace('://api.abgeordnetenwatch.de', '://www.abgeordnetenwatch.de'),
         }));
         return jsonResponse({ topic, politicians });
       } catch (e) {
@@ -13707,10 +13745,13 @@ EMPFEHLUNG: [1 Satz — was sollte der User selbst recherchieren?]`;
         // GDELT GKG-Tone-Filter: nur Artikel mit Tone < -3 (deutlich negativ)
         const r = await fetch(
           `https://api.gdeltproject.org/api/v2/doc/doc?query=${encodeURIComponent(topic)}%20sourcelang:german%20tone%3C-3&mode=ArtList&maxrecords=15&format=json&timespan=180d&sort=tonedesc`,
-          { signal: AbortSignal.timeout(10000) }
-        );
-        if (!r.ok) return jsonResponse({ items: [] });
-        const data = await r.json();
+          { signal: AbortSignal.timeout(6000) }
+        ).catch(() => null);
+        const data = r && r.ok ? await r.json().catch(() => null) : null;
+        if (!data?.articles?.length) {
+          const news = await fetchNewsRss(`${topic} Skandal OR Affäre OR Vorwürfe when:180d`, { max: 12 });
+          return jsonResponse({ topic, items: news.map((n) => ({ ...n, tone: 0 })), count: news.length, source: 'Google News' });
+        }
         const itemsRaw = (data?.articles || []).slice(0, 12).map(a => ({
           title: a.title || '',
           url: a.url,
@@ -14171,7 +14212,7 @@ EMPFEHLUNG: [1 Satz — was sollte der User selbst recherchieren?]`;
       const q = getEnglishTopic(topic);
       try {
         const body = {
-          filters: { keywords: [q], time_period: [{ start_date: '2000-01-01', end_date: '2025-12-31' }] },
+          filters: { keywords: [q], time_period: [{ start_date: '2007-10-01', end_date: new Date().toISOString().slice(0, 10) }] },
           fields: ['Award ID', 'Recipient Name', 'Award Amount', 'Awarding Agency', 'Award Type', 'Description', 'Period of Performance Start Date'],
           page: 1,
           limit: 8,
@@ -17918,10 +17959,16 @@ Wichtig:
       try {
         const r = await fetch(
           `https://api.gdeltproject.org/api/v2/doc/doc?query=${encodeURIComponent(q)}&mode=artlist&maxrecords=60&sort=datedesc&format=json`,
-          { signal: AbortSignal.timeout(12000) }
-        );
-        if (!r.ok) return jsonResponse({ items: [], count: 0 });
-        const data = await r.json();
+          { signal: AbortSignal.timeout(6000) }
+        ).catch(() => null);
+        const data = r && r.ok ? await r.json().catch(() => null) : null;
+        if (!data?.articles?.length) {
+          const news = await fetchNewsRss(
+            isLobby ? 'Lobbyismus OR Lobbyregister OR Parteispende when:30d' : 'Whistleblower OR Leak OR geheime Dokumente when:30d',
+            { max: 40 },
+          );
+          return jsonResponse({ items: news.map((n) => ({ ...n, country: '' })), count: news.length, source: 'Google News' });
+        }
         const items = (Array.isArray(data.articles) ? data.articles : []).map(a => {
           const raw = a.seendate || '';
           const date = raw.length >= 8
