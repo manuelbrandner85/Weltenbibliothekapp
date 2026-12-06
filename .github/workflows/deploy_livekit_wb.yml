@@ -47,86 +47,12 @@ jobs:
       # ─────────────────────────────────────────────────────────────────────
       # STEP 1: Runner-IP via Hostinger API in VPS-Firewall freischalten
       # Damit SSH (Port 22) von GitHub Actions zu VPS funktioniert.
+      # Ändert nur die Firewall, die auf dem VPS schon aktiv ist.
       # ─────────────────────────────────────────────────────────────────────
       - name: 🔓 Runner-IP in Hostinger-Firewall freischalten
         env:
           HOSTINGER_API_TOKEN: ${{ secrets.HOSTINGER_API_TOKEN }}
-        run: |
-          set -euo pipefail
-          if [ -z "${HOSTINGER_API_TOKEN:-}" ]; then
-            echo "⚠️  HOSTINGER_API_TOKEN nicht gesetzt — Whitelist übersprungen (SSH könnte scheitern)"
-            echo "FIREWALL_ID=" >> $GITHUB_ENV
-            echo "FIREWALL_RULE_ID=" >> $GITHUB_ENV
-            exit 0
-          fi
-
-          BASE="https://api.hostinger.com/v1"
-          AUTH="Authorization: Bearer $HOSTINGER_API_TOKEN"
-
-          # Runner-IP ermitteln
-          RUNNER_IP=$(curl -sf --max-time 10 https://api.ipify.org || \
-                      curl -sf --max-time 10 https://ifconfig.me || echo "")
-          if [ -z "$RUNNER_IP" ]; then
-            echo "⚠️  Runner-IP nicht ermittelbar — Whitelist übersprungen"
-            echo "FIREWALL_ID=" >> $GITHUB_ENV
-            echo "FIREWALL_RULE_ID=" >> $GITHUB_ENV
-            exit 0
-          fi
-          echo "→ Runner-IP: $RUNNER_IP"
-
-          # VPS-Info holen
-          VPS_JSON=$(curl -sf --max-time 15 \
-            -H "$AUTH" -H "Accept: application/json" \
-            "$BASE/vps/virtual-machines" 2>/dev/null || echo '{"data":[]}')
-
-          VM_ID=$(echo "$VPS_JSON" | python3 -c "import sys,json;d=json.load(sys.stdin).get('data',[]); [print(v['id']) for v in d if v.get('main_ip')=='$VPS_HOST']" 2>/dev/null | head -1 || echo "")
-          echo "→ VM-ID: $VM_ID"
-
-          # Firewall-ID aus VM-Info
-          FW_ID=$(echo "$VPS_JSON" | python3 -c "import sys,json;d=json.load(sys.stdin).get('data',[]); [print((v.get('firewall') or {}).get('id','')) for v in d if v.get('main_ip')=='$VPS_HOST']" 2>/dev/null | head -1 || echo "")
-
-          if [ -z "$FW_ID" ]; then
-            FW_LIST=$(curl -sf --max-time 10 \
-              -H "$AUTH" -H "Accept: application/json" \
-              "$BASE/vps/firewall" 2>/dev/null || echo '{"data":[]}')
-            FW_ID=$(echo "$FW_LIST" | python3 -c "import sys,json;d=json.load(sys.stdin).get('data',[]); print(d[0]['id'] if d else '')" 2>/dev/null | head -1 || echo "")
-          fi
-          echo "→ Firewall-ID: $FW_ID"
-
-          if [ -z "$FW_ID" ]; then
-            echo "⚠️  Kein Firewall-Objekt gefunden — versuche SSH ohne Whitelist"
-            echo "FIREWALL_ID=" >> $GITHUB_ENV
-            echo "FIREWALL_RULE_ID=" >> $GITHUB_ENV
-            exit 0
-          fi
-
-          # Firewall-Regel hinzufügen: Port 22 TCP von Runner-IP
-          RULE_RESP=$(curl -sf --max-time 15 -X POST \
-            -H "$AUTH" \
-            -H "Content-Type: application/json" \
-            -H "Accept: application/json" \
-            "$BASE/vps/firewall/$FW_ID/rules" \
-            -d "{\"protocol\":\"TCP\",\"port\":\"22\",\"action\":\"accept\",\"source\":\"custom\",\"sourceDetail\":\"$RUNNER_IP\"}" \
-            2>/dev/null || echo "{}")
-          echo "→ Regel-Response: $RULE_RESP"
-
-          RULE_ID=$(echo "$RULE_RESP" | python3 -c "import sys,json;d=json.load(sys.stdin);r=d.get('data',d);print(r.get('id','') if isinstance(r,dict) else '')" 2>/dev/null | head -1 || echo "")
-          echo "→ Regel-ID: $RULE_ID"
-
-          # Firewall auf VPS synchronisieren/aktivieren
-          if [ -n "$VM_ID" ]; then
-            curl -sf --max-time 15 -X POST \
-              -H "$AUTH" -H "Accept: application/json" \
-              "$BASE/vps/firewall/$FW_ID/activate/$VM_ID" 2>/dev/null \
-              && echo "✅ Firewall auf VPS synchronisiert" \
-              || echo "⚠️  Firewall-Sync fehlgeschlagen (ggf. nicht nötig)"
-          fi
-
-          echo "FIREWALL_ID=$FW_ID" >> $GITHUB_ENV
-          echo "FIREWALL_RULE_ID=${RULE_ID:-}" >> $GITHUB_ENV
-          echo "VPS_VM_ID=${VM_ID:-}" >> $GITHUB_ENV
-          echo "✅ Firewall-Regel hinzugefügt — warte 20s auf Propagierung"
-          sleep 20
+        run: python3 .github/scripts/hostinger_firewall.py open-ssh
 
       # ─────────────────────────────────────────────────────────────────────
       # STEP 1b: PERSISTENTE Media-Ports öffnen (idempotent)
@@ -143,120 +69,13 @@ jobs:
       # Diese Regeln werden NICHT im Cleanup wieder entfernt — sie sind
       # permanent nötig damit die App im Feld funktioniert.
       # Idempotent: wenn die Regel bereits existiert, wird sie nicht doppelt
-      # hinzugefügt (Hostinger API liefert dann 422, wir akzeptieren das).
+      # hinzugefügt.
       # ─────────────────────────────────────────────────────────────────────
       - name: 🌐 Persistente LiveKit-Media-Firewall-Regeln
         if: env.FIREWALL_ID != ''
         env:
           HOSTINGER_API_TOKEN: ${{ secrets.HOSTINGER_API_TOKEN }}
-        run: |
-          set -euo pipefail
-          BASE="https://api.hostinger.com/v1"
-          AUTH="Authorization: Bearer $HOSTINGER_API_TOKEN"
-          FW_ID="${FIREWALL_ID}"
-          echo "→ Firewall-ID: $FW_ID"
-
-          # ── 1) Bestehende Regeln auflisten + komplett dumpen für Debug ───
-          EXISTING_RAW=$(curl -s --max-time 15 -w "\n__HTTP__%{http_code}" \
-            -H "$AUTH" -H "Accept: application/json" \
-            "$BASE/vps/firewall/$FW_ID/rules" || echo $'\n__HTTP__000')
-          EXISTING_HTTP=$(echo "$EXISTING_RAW" | tail -1 | sed 's/__HTTP__//')
-          EXISTING=$(echo "$EXISTING_RAW" | sed '$d')
-          echo "→ GET /rules HTTP $EXISTING_HTTP"
-          echo "→ Bestehende Regeln (komplett):"
-          echo "$EXISTING" | python3 -m json.tool 2>/dev/null | head -100 || echo "$EXISTING" | head -c 2000
-
-          if [ "$EXISTING_HTTP" != "200" ]; then
-            echo "❌ Regel-Liste konnte nicht abgefragt werden — Hostinger API-Token prüfen!"
-            exit 1
-          fi
-
-          # ── 2) Regel-Adder: schickt POST, prüft HTTP-Status, fail-loud ──
-          ADDED_OR_OK=0
-          ATTEMPTED=0
-          add_rule() {
-            local proto="$1"
-            local port="$2"
-            local desc="$3"
-            ATTEMPTED=$((ATTEMPTED+1))
-            echo ""
-            echo "── $desc ($proto $port) ──"
-
-            # Existenz-Check (mehrere mögliche Hostinger-Schemas akzeptieren).
-            # Single-line python wegen YAML-Block-Scalar (Heredoc bricht YAML).
-            local exists
-            exists=$(echo "$EXISTING" | python3 -c "import sys,json; d=json.load(sys.stdin); rules=d if isinstance(d,list) else d.get('data',d.get('rules',[])); rules=rules if isinstance(rules,list) else []; hit=any(str(r.get('protocol','')).upper()=='$proto' and str(r.get('port',r.get('ports','')))=='$port' and str(r.get('source','')).lower() in ('any','all','') for r in rules); print('1' if hit else '0')" 2>/dev/null || echo "0")
-            if [ "$exists" = "1" ]; then
-              echo "  ✓ Regel existiert bereits — keine Aktion"
-              ADDED_OR_OK=$((ADDED_OR_OK+1))
-              return 0
-            fi
-
-            local body="{\"protocol\":\"$proto\",\"port\":\"$port\",\"action\":\"accept\",\"source\":\"any\",\"sourceDetail\":\"any\"}"
-            echo "  → POST body: $body"
-            local resp
-            resp=$(curl -s --max-time 15 -X POST -w "\n__HTTP__%{http_code}" \
-              -H "$AUTH" -H "Content-Type: application/json" -H "Accept: application/json" \
-              "$BASE/vps/firewall/$FW_ID/rules" \
-              -d "$body" || echo $'\n__HTTP__000')
-            local http_code=$(echo "$resp" | tail -1 | sed 's/__HTTP__//')
-            local body_resp=$(echo "$resp" | sed '$d')
-            echo "  → POST HTTP $http_code — Response: $(echo "$body_resp" | head -c 400)"
-
-            case "$http_code" in
-              200|201|204)
-                echo "  ✅ $desc erfolgreich hinzugefügt"
-                ADDED_OR_OK=$((ADDED_OR_OK+1))
-                ;;
-              409|422)
-                echo "  ✓ Regel war schon da (Server: duplicate) — OK"
-                ADDED_OR_OK=$((ADDED_OR_OK+1))
-                ;;
-              *)
-                echo "  ❌ FEHLER: konnte Regel nicht hinzufügen (HTTP $http_code)"
-                ;;
-            esac
-          }
-
-          add_rule "TCP" "7981"          "TCP 7981 (LiveKit RTC TCP-Fallback)"
-          add_rule "UDP" "60001-61000"   "UDP 60001-61000 (LiveKit Media)"
-          # LiveKit built-in TURN (Port 3479 — Mensaena belegt 3478, kein Konflikt)
-          add_rule "UDP" "3479"          "UDP 3479 (LiveKit built-in TURN)"
-          add_rule "TCP" "3479"          "TCP 3479 (LiveKit built-in TURN)"
-          # TURNS (TURN-over-TLS, Port 5349) für restriktive Corp-/Sat-Firewalls
-          add_rule "UDP" "5349"          "UDP 5349 (LiveKit TURNS)"
-          add_rule "TCP" "5349"          "TCP 5349 (LiveKit TURNS)"
-
-          echo ""
-          echo "→ Ergebnis: $ADDED_OR_OK von $ATTEMPTED Regeln OK"
-          if [ "$ADDED_OR_OK" -lt "$ATTEMPTED" ]; then
-            echo "❌ Mindestens eine Firewall-Regel konnte nicht gesetzt werden — Build fail-loud"
-            exit 1
-          fi
-
-          # ── 3) Firewall auf VPS aktivieren/synchronisieren ─────────────
-          if [ -n "${VPS_VM_ID:-}" ]; then
-            ACT_RESP=$(curl -s --max-time 15 -X POST -w "\n__HTTP__%{http_code}" \
-              -H "$AUTH" -H "Accept: application/json" \
-              "$BASE/vps/firewall/$FW_ID/activate/${VPS_VM_ID}" || echo $'\n__HTTP__000')
-            ACT_HTTP=$(echo "$ACT_RESP" | tail -1 | sed 's/__HTTP__//')
-            echo "→ Activate HTTP $ACT_HTTP"
-            case "$ACT_HTTP" in
-              200|201|204) echo "✅ Firewall auf VPS synchronisiert" ;;
-              409)         echo "✓  Firewall war schon aktiv (409)" ;;
-              *)           echo "⚠️  Sync HTTP $ACT_HTTP — manuell prüfen" ;;
-            esac
-          fi
-
-          # ── 4) Verifikation: GET /rules nach Update + check ────────────
-          echo ""
-          echo "→ Verifiziere dass Regeln jetzt aktiv sind …"
-          VERIFY=$(curl -s --max-time 15 -H "$AUTH" -H "Accept: application/json" \
-            "$BASE/vps/firewall/$FW_ID/rules" || echo '{"data":[]}')
-          # Single-line python (kein Heredoc wegen YAML-Block-Scalar)
-          echo "$VERIFY" | python3 -c "import sys,json; d=json.load(sys.stdin); rules=d if isinstance(d,list) else d.get('data',d.get('rules',[])); rules=rules if isinstance(rules,list) else []; check=lambda p,prt: any(str(r.get('protocol','')).upper()==p and str(r.get('port',''))==prt for r in rules); checks={'TCP 7981':check('TCP','7981'),'UDP 60001-61000':check('UDP','60001-61000'),'UDP 3479 (TURN)':check('UDP','3479'),'TCP 3479 (TURN)':check('TCP','3479'),'UDP 5349 (TURNS)':check('UDP','5349'),'TCP 5349 (TURNS)':check('TCP','5349')}; [print('  '+k+': '+('✅ aktiv' if v else '❌ FEHLT')) for k,v in checks.items()]; sys.exit(0 if all(checks.values()) else 2)" \
-            && echo "✅ Verifikation OK — alle Regeln aktiv" \
-            || { echo "❌ Verifikation: nicht alle Regeln aktiv. Hostinger-UI prüfen!"; exit 1; }
+        run: python3 .github/scripts/hostinger_firewall.py ensure-media
 
       # ─────────────────────────────────────────────────────────────────────
       # STEP 2: Secrets prüfen
@@ -424,22 +243,7 @@ jobs:
         if: always()
         env:
           HOSTINGER_API_TOKEN: ${{ secrets.HOSTINGER_API_TOKEN }}
-        run: |
-          if [ -z "${HOSTINGER_API_TOKEN:-}" ] || \
-             [ -z "${FIREWALL_ID:-}" ] || \
-             [ -z "${FIREWALL_RULE_ID:-}" ]; then
-            echo "ℹ️  Kein Cleanup nötig (keine Regel gesetzt)"
-            exit 0
-          fi
-          HTTP=$(curl -sf --max-time 15 -X DELETE \
-            -H "Authorization: Bearer $HOSTINGER_API_TOKEN" \
-            -H "Accept: application/json" \
-            "https://api.hostinger.com/v1/vps/firewall/${FIREWALL_ID}/rules/${FIREWALL_RULE_ID}" \
-            -w "%{http_code}" -o /dev/null 2>/dev/null || echo "000")
-          echo "→ DELETE HTTP $HTTP"
-          [ "$HTTP" = "204" ] || [ "$HTTP" = "200" ] \
-            && echo "✅ Temporäre Firewall-Regel entfernt" \
-            || echo "⚠️  Cleanup HTTP $HTTP — Regel ggf. manuell entfernen"
+        run: python3 .github/scripts/hostinger_firewall.py close-ssh
 
       - name: 📝 Zusammenfassung
         if: always()

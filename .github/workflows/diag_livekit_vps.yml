@@ -34,86 +34,12 @@ jobs:
       # ─────────────────────────────────────────────────────────────────────
       # STEP 1: Runner-IP via Hostinger API in VPS-Firewall freischalten
       # Damit SSH (Port 22) von GitHub Actions zu VPS funktioniert.
+      # Ändert nur die Firewall, die auf dem VPS schon aktiv ist.
       # ─────────────────────────────────────────────────────────────────────
       - name: 🔓 Runner-IP in Hostinger-Firewall freischalten
         env:
           HOSTINGER_API_TOKEN: ${{ secrets.HOSTINGER_API_TOKEN }}
-        run: |
-          set -euo pipefail
-          if [ -z "${HOSTINGER_API_TOKEN:-}" ]; then
-            echo "⚠️  HOSTINGER_API_TOKEN nicht gesetzt — Whitelist übersprungen (SSH könnte scheitern)"
-            echo "FIREWALL_ID=" >> $GITHUB_ENV
-            echo "FIREWALL_RULE_ID=" >> $GITHUB_ENV
-            exit 0
-          fi
-
-          BASE="https://api.hostinger.com/v1"
-          AUTH="Authorization: Bearer $HOSTINGER_API_TOKEN"
-
-          # Runner-IP ermitteln
-          RUNNER_IP=$(curl -sf --max-time 10 https://api.ipify.org || \
-                      curl -sf --max-time 10 https://ifconfig.me || echo "")
-          if [ -z "$RUNNER_IP" ]; then
-            echo "⚠️  Runner-IP nicht ermittelbar — Whitelist übersprungen"
-            echo "FIREWALL_ID=" >> $GITHUB_ENV
-            echo "FIREWALL_RULE_ID=" >> $GITHUB_ENV
-            exit 0
-          fi
-          echo "→ Runner-IP: $RUNNER_IP"
-
-          # VPS-Info holen
-          VPS_JSON=$(curl -sf --max-time 15 \
-            -H "$AUTH" -H "Accept: application/json" \
-            "$BASE/vps/virtual-machines" 2>/dev/null || echo '{"data":[]}')
-
-          VM_ID=$(echo "$VPS_JSON" | python3 -c "import sys,json;d=json.load(sys.stdin).get('data',[]); [print(v['id']) for v in d if v.get('main_ip')=='$VPS_HOST']" 2>/dev/null | head -1 || echo "")
-          echo "→ VM-ID: $VM_ID"
-
-          # Firewall-ID aus VM-Info
-          FW_ID=$(echo "$VPS_JSON" | python3 -c "import sys,json;d=json.load(sys.stdin).get('data',[]); [print((v.get('firewall') or {}).get('id','')) for v in d if v.get('main_ip')=='$VPS_HOST']" 2>/dev/null | head -1 || echo "")
-
-          if [ -z "$FW_ID" ]; then
-            FW_LIST=$(curl -sf --max-time 10 \
-              -H "$AUTH" -H "Accept: application/json" \
-              "$BASE/vps/firewall" 2>/dev/null || echo '{"data":[]}')
-            FW_ID=$(echo "$FW_LIST" | python3 -c "import sys,json;d=json.load(sys.stdin).get('data',[]); print(d[0]['id'] if d else '')" 2>/dev/null | head -1 || echo "")
-          fi
-          echo "→ Firewall-ID: $FW_ID"
-
-          if [ -z "$FW_ID" ]; then
-            echo "⚠️  Kein Firewall-Objekt gefunden — versuche SSH ohne Whitelist"
-            echo "FIREWALL_ID=" >> $GITHUB_ENV
-            echo "FIREWALL_RULE_ID=" >> $GITHUB_ENV
-            exit 0
-          fi
-
-          # Firewall-Regel hinzufügen: Port 22 TCP von Runner-IP
-          RULE_RESP=$(curl -sf --max-time 15 -X POST \
-            -H "$AUTH" \
-            -H "Content-Type: application/json" \
-            -H "Accept: application/json" \
-            "$BASE/vps/firewall/$FW_ID/rules" \
-            -d "{\"protocol\":\"TCP\",\"port\":\"22\",\"action\":\"accept\",\"source\":\"custom\",\"sourceDetail\":\"$RUNNER_IP\"}" \
-            2>/dev/null || echo "{}")
-          echo "→ Regel-Response: $RULE_RESP"
-
-          RULE_ID=$(echo "$RULE_RESP" | python3 -c "import sys,json;d=json.load(sys.stdin);r=d.get('data',d);print(r.get('id','') if isinstance(r,dict) else '')" 2>/dev/null | head -1 || echo "")
-          echo "→ Regel-ID: $RULE_ID"
-
-          # Firewall auf VPS synchronisieren/aktivieren
-          if [ -n "$VM_ID" ]; then
-            curl -sf --max-time 15 -X POST \
-              -H "$AUTH" -H "Accept: application/json" \
-              "$BASE/vps/firewall/$FW_ID/activate/$VM_ID" 2>/dev/null \
-              && echo "✅ Firewall auf VPS synchronisiert" \
-              || echo "⚠️  Firewall-Sync fehlgeschlagen (ggf. nicht nötig)"
-          fi
-
-          echo "FIREWALL_ID=$FW_ID" >> $GITHUB_ENV
-          echo "FIREWALL_RULE_ID=${RULE_ID:-}" >> $GITHUB_ENV
-          echo "VPS_VM_ID=${VM_ID:-}" >> $GITHUB_ENV
-          echo "✅ Firewall-Regel hinzugefügt — warte 20s auf Propagierung"
-          sleep 20
+        run: python3 .github/scripts/hostinger_firewall.py open-ssh
 
       - name: 🔎 Read-only Diagnose (Webserver / TLS / Container)
         env:
@@ -138,20 +64,4 @@ jobs:
         if: always()
         env:
           HOSTINGER_API_TOKEN: ${{ secrets.HOSTINGER_API_TOKEN }}
-        run: |
-          if [ -z "${HOSTINGER_API_TOKEN:-}" ] || \
-             [ -z "${FIREWALL_ID:-}" ] || \
-             [ -z "${FIREWALL_RULE_ID:-}" ]; then
-            echo "ℹ️  Kein Cleanup nötig (keine Regel gesetzt)"
-            exit 0
-          fi
-          HTTP=$(curl -sf --max-time 15 -X DELETE \
-            -H "Authorization: Bearer $HOSTINGER_API_TOKEN" \
-            -H "Accept: application/json" \
-            "https://api.hostinger.com/v1/vps/firewall/${FIREWALL_ID}/rules/${FIREWALL_RULE_ID}" \
-            -w "%{http_code}" -o /dev/null 2>/dev/null || echo "000")
-          echo "→ DELETE HTTP $HTTP"
-          [ "$HTTP" = "204" ] || [ "$HTTP" = "200" ] \
-            && echo "✅ Temporäre Firewall-Regel entfernt" \
-            || echo "⚠️  Cleanup HTTP $HTTP — Regel ggf. manuell entfernen"
-
+        run: python3 .github/scripts/hostinger_firewall.py close-ssh
