@@ -300,19 +300,21 @@ class _CrystalLibraryScreenState extends State<CrystalLibraryScreen>
                 ),
               ),
               // B3: rendered amethyst cluster instead of a flat icon.
-              const Padding(padding: EdgeInsets.only(bottom: 40), child: WBTurntable(
-                atlas: 'assets/models/turntables/crystal_amethyst.webp',
-                frames: 24,
-                columns: 6,
-                size: 110,
-                secondsPerTurn: 18,
-                semanticLabel: '3D-Amethyst',
-                placeholder: Icon(
-                  Icons.diamond,
-                  color: Colors.white,
-                  size: 36,
-                ),
-              )),
+              const Padding(
+                  padding: EdgeInsets.only(bottom: 40),
+                  child: WBTurntable(
+                    atlas: 'assets/models/turntables/crystal_amethyst.webp',
+                    frames: 24,
+                    columns: 6,
+                    size: 110,
+                    secondsPerTurn: 18,
+                    semanticLabel: '3D-Amethyst',
+                    placeholder: Icon(
+                      Icons.diamond,
+                      color: Colors.white,
+                      size: 36,
+                    ),
+                  )),
               // Title below orb
               Positioned(
                 bottom: 48,

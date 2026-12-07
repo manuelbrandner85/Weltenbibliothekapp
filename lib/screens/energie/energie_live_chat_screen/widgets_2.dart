@@ -219,7 +219,8 @@ extension _Widgets2 on _EnergieLiveChatScreenState {
             // Bundle 5.6: Lass die alte Liste stehen wenn _replyingTo aktiv
             // ist oder Input-Feld fokussiert.
             if (mounted && _replyingTo == null && !_inputFocusNode.hasFocus) {
-              setState(() => _smartReplies = _EnergieLiveChatScreenState._generateSmartReplies(text));
+              setState(() => _smartReplies =
+                  _EnergieLiveChatScreenState._generateSmartReplies(text));
             }
           }
           _scrollToBottomIfAtEnd();
@@ -817,7 +818,9 @@ extension _Widgets2 on _EnergieLiveChatScreenState {
             final roomId = _rooms.keys.elementAt(index);
             final room = _rooms[roomId]!;
             final isSelected = roomId == _selectedRoom;
-            final chipFullRoomId = _EnergieLiveChatScreenState._roomIdMap[roomId] ?? 'energie-$roomId';
+            final chipFullRoomId =
+                _EnergieLiveChatScreenState._roomIdMap[roomId] ??
+                    'energie-$roomId';
             return GestureDetector(
               onLongPress: () => _showRoomPreview(roomId, room),
               onTap: () async {
