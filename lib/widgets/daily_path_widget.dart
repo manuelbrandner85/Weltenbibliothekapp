@@ -62,8 +62,7 @@ class _DailyPathWidgetState extends State<DailyPathWidget> {
 
   Future<void> _load() async {
     final mood = await AmbientService.instance.getMood();
-    final path =
-        await AmbientService.instance.loadDailyPath();
+    final path = await AmbientService.instance.loadDailyPath();
     if (!mounted) return;
     setState(() {
       _path = path;
