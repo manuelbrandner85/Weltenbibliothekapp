@@ -1209,7 +1209,8 @@ class _SpiritTabModernState extends State<SpiritTabModern>
       'Dein Licht kann die Dunkelheit der Welt erhellen.',
     ];
     final now = DateTime.now();
-    final lines = spiritToday(now, profile: _profile, card: spiritDayCard(now)?.name);
+    final lines =
+        spiritToday(now, profile: _profile, card: spiritDayCard(now)?.name);
     return SliverToBoxAdapter(
       child: Padding(
         padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),

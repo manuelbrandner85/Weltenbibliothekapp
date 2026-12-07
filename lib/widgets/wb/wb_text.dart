@@ -35,7 +35,8 @@ Future<void> loadWBSymbols() => _loading ??= () async {
           .load();
     }();
 
-const _base = r'[\u{13000}-\u{1342F}\u{1F000}-\u{1F1E5}\u{1F200}-\u{1F3FA}\u{1F400}-\u{1FAFF}'
+const _base =
+    r'[\u{13000}-\u{1342F}\u{1F000}-\u{1F1E5}\u{1F200}-\u{1F3FA}\u{1F400}-\u{1FAFF}'
     r'\u2190-\u21FF\u2300-\u23FF\u25A0-\u27BF\u2900-\u297F\u2B00-\u2BFF'
     r'\u16A0-\u16FF\u4DC0-\u4DFF\u210F]';
 const _mods = r'[\uFE0E\uFE0F\u{1F3FB}-\u{1F3FF}]*';

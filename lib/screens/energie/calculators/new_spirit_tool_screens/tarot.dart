@@ -115,7 +115,8 @@ class _TarotDailyDrawScreenState extends State<TarotDailyDrawScreen>
               'Denk kurz an deinen Tag. Dann zieh deine Karte, sie gilt bis '
               'Mitternacht.',
               textAlign: TextAlign.center,
-              style: TextStyle(color: Colors.white70, fontSize: 16, height: 1.5),
+              style:
+                  TextStyle(color: Colors.white70, fontSize: 16, height: 1.5),
             ),
             const SizedBox(height: 18),
             ElevatedButton(
