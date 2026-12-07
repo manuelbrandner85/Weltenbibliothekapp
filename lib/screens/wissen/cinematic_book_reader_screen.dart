@@ -1726,7 +1726,7 @@ class _QuoteCardsOverlayState extends State<_QuoteCardsOverlay> {
     required bool filled,
   }) {
     return Material(
-      color: filled ? p.primary : Colors.white.withValues(alpha: 0.08),
+      color: Colors.transparent,
       borderRadius: BorderRadius.circular(14),
       child: InkWell(
         onTap: onTap,
@@ -1734,6 +1734,7 @@ class _QuoteCardsOverlayState extends State<_QuoteCardsOverlay> {
         child: Container(
           padding: const EdgeInsets.symmetric(vertical: 14),
           decoration: WBBoxDecoration(
+            color: filled ? p.primary : Colors.white.withValues(alpha: 0.08),
             borderRadius: BorderRadius.circular(14),
             border: filled
                 ? null

@@ -239,7 +239,7 @@ class _BranchCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Material(
-      color: WbDesign.surfaceVorhang,
+      color: Colors.transparent,
       borderRadius: BorderRadius.circular(context.rw(14)),
       child: InkWell(
         borderRadius: BorderRadius.circular(context.rw(14)),
@@ -247,6 +247,7 @@ class _BranchCard extends StatelessWidget {
         child: Container(
           padding: EdgeInsets.all(context.rw(14)),
           decoration: WBBoxDecoration(
+            color: WbDesign.surfaceVorhang,
             world: WBWorld.vorhang,
             borderRadius: BorderRadius.circular(context.rw(14)),
             border: Border.all(color: _gold.withValues(alpha: 0.25)),
