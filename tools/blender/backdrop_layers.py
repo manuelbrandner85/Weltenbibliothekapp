@@ -44,8 +44,8 @@ SCENES = {
         turb=1.6, spark=(0.003, 0.012), strength=2.1),
     "world_vorhang": dict(
         light=((0.0, 0.18), "#FFD58A", 9000), haze=0.0084,
-        dust=(["#FFE2A8", "#FFF1D2", "#E8B860"], 420, (0.0, 0.0, 1.0, 1.0), (3.0, 14.0)),
-        turb=0.8, spark=(0.003, 0.009), strength=0, lit=True),
+        dust=(["#FFE2A8", "#FFF1D2", "#E8B860"], 165, (0.0, 0.0, 1.0, 1.0), (3.0, 14.0)),
+        turb=0.8, spark=(0.002, 0.006), strength=0.35, lit=True),
     "world_ursprung": dict(
         light=((0.5, 0.19), "#8BFFF0", 5000), haze=0.0024,
         dust=(["#7FFFEA", "#C8FFF7", "#3DE6D0"], 144, (0.05, 0.05, 0.95, 1.0), (4.0, 16.0)),
@@ -191,8 +191,18 @@ def dust(cfg, turb, spark, strength, frames=40, lit=False):
         bpy.ops.mesh.primitive_ico_sphere_add(radius=1, subdivisions=2, location=(0, -50, -50 - i))
         speck = bpy.context.active_object
         if lit:
-            # real dust: only visible where the light beam hits it
-            wb.assign(speck, wb.principled("Dust" + col, col, rough=0.5))
+            # dust in a beam only ever adds light. An opaque speck outside the
+            # beam would show as a black dot in front of the bright curtain.
+            m, n, l = wb.new_mat("Dust" + col)
+            n.remove(n["Principled BSDF"])
+            em_n = n.new("ShaderNodeEmission")
+            em_n.inputs["Color"].default_value = wb.hex_rgb(col)
+            em_n.inputs["Strength"].default_value = strength
+            add = n.new("ShaderNodeAddShader")
+            l.new(n.new("ShaderNodeBsdfTransparent").outputs[0], add.inputs[0])
+            l.new(em_n.outputs[0], add.inputs[1])
+            l.new(add.outputs[0], n["Material Output"].inputs["Surface"])
+            wb.assign(speck, m)
         else:
             wb.assign(speck, wb.principled("Speck" + col, col, emission=col, strength=strength))
         ps_mod = em.modifiers.new(f"ps{i}", "PARTICLE_SYSTEM")
@@ -231,21 +241,21 @@ def dust(cfg, turb, spark, strength, frames=40, lit=False):
 
 
 def finish(cfg):
+    """Fog-glow bloom and a touch of dispersion (Blender 5 compositor)."""
     sc = bpy.context.scene
-    sc.use_nodes = True
-    t = sc.node_tree
-    for x in list(t.nodes):
-        t.nodes.remove(x)
+    t = bpy.data.node_groups.new("Finish", "CompositorNodeTree")
+    sc.compositing_node_group = t
+    t.interface.new_socket("Image", in_out="OUTPUT", socket_type="NodeSocketColor")
     rl = t.nodes.new("CompositorNodeRLayers")
     gl = t.nodes.new("CompositorNodeGlare")
-    gl.glare_type = "FOG_GLOW"
-    gl.quality = "HIGH"
-    gl.threshold = 0.85
-    gl.size = 8
-    gl.mix = -0.82
+    gl.inputs["Type"].default_value = "Fog Glow"
+    gl.inputs["Quality"].default_value = "High"
+    gl.inputs["Threshold"].default_value = 0.85
+    gl.inputs["Size"].default_value = 0.5
+    gl.inputs["Strength"].default_value = 0.18
     ld = t.nodes.new("CompositorNodeLensdist")
     ld.inputs["Dispersion"].default_value = 0.008
-    out = t.nodes.new("CompositorNodeComposite")
+    out = t.nodes.new("NodeGroupOutput")
     t.links.new(rl.outputs["Image"], gl.inputs["Image"])
     t.links.new(gl.outputs["Image"], ld.inputs["Image"])
     t.links.new(ld.outputs["Image"], out.inputs["Image"])
@@ -283,9 +293,8 @@ def main():
     pct = int(a[4]) if len(a) > 4 else 100
     os.makedirs(out, exist_ok=True)
     for name in names:
-        sc = build(name, src, samples, pct)
-        sc.render.filepath = os.path.join(out, f"{name}.png")
-        bpy.ops.render.render(write_still=True)
+        build(name, src, samples, pct)
+        wb.render_still(os.path.join(out, f"{name}.png"), W, H)
 
 
 if __name__ == "__main__":

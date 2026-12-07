@@ -10,6 +10,7 @@ import random
 import sys
 
 import bpy
+from mathutils import Vector
 
 sys.path.insert(0, os.path.dirname(__file__))
 import photoreal as pr  # noqa: E402
@@ -109,22 +110,37 @@ def point(mat):
 
 
 def cluster(mat):
+    """Druse: one main point, a ring of leaning points and small ones at the
+    rim, all growing out of a rough matrix rock."""
     objs = []
     random.seed(7)
-    specs = [(0.3, 1.0, 0.38, (0, 0, -0.1), (0.05, 0.05, 0))]
-    for i in range(6):
-        a = i * math.pi / 3 + random.uniform(-0.2, 0.2)
-        specs.append((random.uniform(0.14, 0.22), random.uniform(0.45, 0.75), 0.22,
-                      (0.3 * math.cos(a), 0.3 * math.sin(a), -0.35),
-                      (0.55 * math.sin(a), -0.55 * math.cos(a), 0)))
-    for r, h, t, loc, rot in specs:
-        o = quartz(r, h, t, loc=loc, rot=(rot[1], rot[0], 0))
+    # radius, height, tip, distance from the centre, lean angle, direction
+    specs = [(0.25, 0.95, 0.34, 0.0, 0.06, 0.4)]
+    for i in range(7):
+        specs.append((random.uniform(0.12, 0.18), random.uniform(0.5, 0.8), 0.19,
+                      0.3, random.uniform(0.3, 0.48), i * math.tau / 7 + random.uniform(-0.2, 0.2)))
+    for i in range(11):
+        specs.append((random.uniform(0.06, 0.1), random.uniform(0.2, 0.36), 0.1,
+                      0.5, random.uniform(0.6, 0.85), i * math.tau / 11 + random.uniform(-0.2, 0.2)))
+    for r, h, t, dist, lean, d in specs:
+        axis = Vector((math.sin(lean) * math.cos(d), math.sin(lean) * math.sin(d), math.cos(lean)))
+        foot = Vector((dist * math.cos(d), dist * math.sin(d), -0.5))
+        o = quartz(r, h, t, loc=foot + axis * (h / 2 - 0.05))
+        o.rotation_euler = axis.to_track_quat("Z", "Y").to_euler()
+        bev = o.modifiers.new("bevel", "BEVEL")
+        bev.width = 0.006
+        bev.segments = 2
         wb.assign(o, mat)
         objs.append(o)
-    # matrix rock the points grow from
-    base = pebble(3, scale=(0.75, 0.75, 0.3))
-    base.location = (0, 0, -0.62)
-    wb.assign(base, pr.polished_stone("Matrix", [(0.0, "#1E1B22"), (1.0, "#3A3440")], rough=0.8))
+    base = pebble(3, scale=(0.92, 0.88, 0.36))
+    base.location = (0, 0, -0.66)
+    rough = bpy.data.textures.new("rock", "MUSGRAVE" if bpy.app.version < (4, 0) else "CLOUDS")
+    rough.noise_scale = 0.16
+    d = base.modifiers.new("rough", "DISPLACE")
+    d.texture = rough
+    d.strength = 0.1
+    wb.assign(base, pr.polished_stone(
+        "Matrix", [(0.25, "#3B3138"), (0.5, "#7A6A70"), (0.75, "#A79A98")], scale=5.0, rough=0.85))
     objs.append(base)
     return objs
 
@@ -229,9 +245,11 @@ def main():
         objs = build()
         wb.parent(objs, piv)
         if name == "amethyst":
-            piv.location = (0, 0, 0.3)
+            # tip at 0.72, rock at -0.9: centred in the tilted camera view
+            piv.location = (0, 0, 0.1)
             piv.scale = (0.85, 0.85, 0.85)
-        if glassy:
+            pr.crystal_light(hdri=0.35)
+        elif glassy:
             pr.backlit_glass()
         bpy.ops.object.camera_add(location=(0, -3.0, 0.8), rotation=(math.radians(75), 0, 0))
         cam = bpy.context.active_object

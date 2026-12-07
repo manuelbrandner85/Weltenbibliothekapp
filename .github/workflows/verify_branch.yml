@@ -54,18 +54,27 @@ jobs:
         if: ${{ !cancelled() }}
         run: flutter build web --release --dart-define=APP_VERSION=verify
 
-      - name: Formatierung (Korrektur als Artefakt)
-        if: ${{ !cancelled() }}
+  # dart format laeuft hier statt auf einem Entwickler-PC. Schreibt nur auf
+  # claude/**-Branches; Pushes mit GITHUB_TOKEN starten keine Workflows.
+  format:
+    if: startsWith(github.ref, 'refs/heads/claude/')
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.44.4'
+          channel: 'stable'
+          cache: true
+      - run: flutter pub get
+      - name: Formatieren und committen
         run: |
           dart format lib test > /dev/null
-          git diff -- lib test > format.patch
-          git diff --stat -- lib test | tail -20
-          test ! -s format.patch
-
-      - uses: actions/upload-artifact@v4
-        if: ${{ failure() }}
-        with:
-          name: format-patch
-          path: format.patch
-          if-no-files-found: ignore
-          retention-days: 3
+          if git diff --quiet -- lib test; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -qm "style(format): dart format" -- lib test
+          git push origin "HEAD:${GITHUB_REF_NAME}"
