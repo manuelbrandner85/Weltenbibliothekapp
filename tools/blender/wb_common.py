@@ -14,11 +14,39 @@ def argv():
     return sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
 
 
+def use_gpu(scene):
+    """Cycles on the GPU (OptiX on Nvidia, HIP on AMD), CPU as fallback.
+    Must run after read_factory_settings, which clears the device choice."""
+    prefs = bpy.context.preferences.addons["cycles"].preferences
+    for backend in ("OPTIX", "HIP"):
+        try:
+            prefs.compute_device_type = backend
+        except TypeError:  # backend not built into this Blender
+            continue
+        prefs.refresh_devices()
+        gpus = [d for d in prefs.devices if d.type == backend]
+        if gpus:
+            for d in prefs.devices:
+                d.use = d.type == backend
+            scene.cycles.device = "GPU"
+            print("Cycles device:", backend, ", ".join(d.name for d in gpus))
+            return
+    prefs.compute_device_type = "NONE"
+    scene.cycles.device = "CPU"
+    print("Cycles device: CPU")
+
+
 def reset_scene():
-    bpy.ops.wm.read_factory_settings(use_empty=True)
+    if bpy.app.background:
+        bpy.ops.wm.read_factory_settings(use_empty=True)
+    else:
+        # visible Blender: keep the window open, only drop the old content
+        for coll in (bpy.data.objects, bpy.data.meshes, bpy.data.materials,
+                     bpy.data.lights, bpy.data.cameras, bpy.data.worlds):
+            bpy.data.batch_remove(list(coll))
     scene = bpy.context.scene
     scene.render.engine = "CYCLES"
-    scene.cycles.device = "CPU"
+    use_gpu(scene)
     scene.cycles.samples = 32
     scene.cycles.use_denoising = True
     scene.cycles.max_bounces = 6
