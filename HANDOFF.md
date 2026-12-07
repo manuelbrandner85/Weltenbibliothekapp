@@ -23,8 +23,8 @@ Chat schreiben.
 - U1 Trailer auf gemieteter GPU: NICHTS ausgeben ohne ausdrueckliches Ja
 
 ## Offen, technisch
-- P8: Internet-Listen zeigen offline einen Hinweis (`WBEmptyText`); bei einem
-  Serverfehler trotz Internet zeigen manche weiter "noch keine Eintraege"
+- P8: Internet-Listen zeigen offline einen Hinweis (`WBEmptyText`), auch
+  bei Ausfall von Supabase/Worker (`ServerStatus`); Fremd-APIs noch nicht
 
 ## Vorschau vor dem Live-Gang
 Der User sieht Bilder oder Clips, bevor etwas nach `main` geht. `test_shots/`

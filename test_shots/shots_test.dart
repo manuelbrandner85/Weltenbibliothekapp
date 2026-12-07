@@ -9,6 +9,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:weltenbibliothek/screens/energie/crystal_library_screen.dart';
+import 'package:weltenbibliothek/services/server_status.dart';
 import 'package:weltenbibliothek/widgets/wb_offline_banner.dart';
 
 Future<void> _font(String family, String file) async {
@@ -27,7 +28,17 @@ void main() {
     await _font('MaterialIcons', 'MaterialIcons-Regular.otf');
   });
 
-  testWidgets('offline', (tester) async {
+  testWidgets('offline', (tester) => _shot(tester, 'offline', online: false));
+
+  testWidgets('server', (tester) async {
+    ServerStatus.report(ok: false);
+    await _shot(tester, 'server', online: true);
+    ServerStatus.reset();
+  });
+}
+
+Future<void> _shot(WidgetTester tester, String name,
+    {required bool online}) async {
     tester.view.physicalSize = const Size(1080, 2340);
     tester.view.devicePixelRatio = 2.75;
     tester.view.padding = const FakeViewPadding(top: 88);
@@ -40,7 +51,7 @@ void main() {
         debugShowCheckedModeBanner: false,
         theme: ThemeData.dark(),
         builder: (_, child) => WBOfflineBanner(
-          online: Stream.value(false),
+          online: Stream.value(online),
           child: child!,
         ),
         home: const CrystalLibraryScreen(),
@@ -57,11 +68,10 @@ void main() {
           key.currentContext!.findRenderObject()! as RenderRepaintBoundary;
       final image = await box.toImage(pixelRatio: 2);
       final png = await image.toByteData(format: ui.ImageByteFormat.png);
-      File('build/shots/offline.png')
+      File('build/shots/$name.png')
         ..createSync(recursive: true)
         ..writeAsBytesSync(png!.buffer.asUint8List());
     });
     await tester.pumpWidget(const SizedBox());
     await tester.pump(const Duration(seconds: 30));
-  });
 }

@@ -79,13 +79,19 @@ import 'dart:convert' show jsonEncode; // 🧪 v103 Push-Test
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'widgets/wb_offline_banner.dart';
+import 'services/server_status.dart';
 import 'widgets/update_gate.dart'; // 🔔 In-App Update-Meldungen (Release + OTA-Patch)
 import 'widgets/realtime_notification_host.dart'; // 🔔 v95 In-App Activity Banner
 // 🔔 v95
 import 'services/pip_service.dart'; // 📺 B10.3 PiP
 import 'services/feature_flags.dart'; // 🚩 v5.44.2 Phase-2-Toggle-System
 
-void main() async {
+void main() => http.runWithClient(
+      _startApp,
+      () => ServerStatusClient(http.Client()),
+    );
+
+Future<void> _startApp() async {
   WidgetsFlutterBinding.ensureInitialized();
 
   // 🚩 v5.44.2: Feature-Flags fruehzeitig laden (vor allem UI-Code)
