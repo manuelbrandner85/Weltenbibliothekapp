@@ -8,34 +8,13 @@ import '../services/daily_mantra_service.dart';
 import '../utils/wb_toast.dart';
 import 'wb/wb_panel.dart';
 
-class DailyMantraBanner extends StatefulWidget {
+class DailyMantraBanner extends StatelessWidget {
   const DailyMantraBanner({super.key});
 
   @override
-  State<DailyMantraBanner> createState() => _DailyMantraBannerState();
-}
-
-class _DailyMantraBannerState extends State<DailyMantraBanner> {
-  Mantra? _mantra;
-
-  @override
-  void initState() {
-    super.initState();
-    _load();
-  }
-
-  Future<void> _load() async {
-    final m = await DailyMantraService.instance.today();
-    if (mounted) setState(() => _mantra = m);
-  }
-
-  @override
   Widget build(BuildContext context) {
-    final m = _mantra;
-    if (m == null || m.text.isEmpty) return const SizedBox.shrink();
-
-    final source =
-        [m.author, m.tradition].where((s) => s != null && s.isNotEmpty);
+    final m = mantraOfTheDay();
+    const soft = TextStyle(color: Colors.white60, fontSize: 14, height: 1.45);
     return Padding(
       padding: const EdgeInsets.only(bottom: 14),
       child: WBPanel(
@@ -46,12 +25,7 @@ class _DailyMantraBannerState extends State<DailyMantraBanner> {
           children: [
             Row(
               children: [
-                const Expanded(
-                  child: Text(
-                    'Mantra des Tages',
-                    style: TextStyle(color: Colors.white60, fontSize: 14),
-                  ),
-                ),
+                const Expanded(child: Text('Mantra des Tages', style: soft)),
                 IconButton(
                   tooltip: 'Mantra kopieren',
                   icon: Icon(
@@ -60,27 +34,29 @@ class _DailyMantraBannerState extends State<DailyMantraBanner> {
                     size: 20,
                   ),
                   onPressed: () {
-                    Clipboard.setData(ClipboardData(text: m.text));
+                    Clipboard.setData(ClipboardData(text: m.translit));
                     WBToast.success(context, 'Mantra kopiert');
                   },
                 ),
               ],
             ),
             Text(
-              m.text,
+              m.translit,
               style: const TextStyle(
                 color: Colors.white,
-                fontSize: 16,
-                height: 1.45,
+                fontSize: 20,
+                height: 1.3,
+                fontWeight: FontWeight.w600,
               ),
             ),
-            if (source.isNotEmpty) ...[
-              const SizedBox(height: 6),
-              Text(
-                source.join(', '),
-                style: const TextStyle(color: Colors.white60, fontSize: 14),
-              ),
-            ],
+            const SizedBox(height: 6),
+            Text(
+              m.simpleTranslation.replaceAll('--', '–'),
+              style: const TextStyle(
+                  color: Colors.white70, fontSize: 16, height: 1.45),
+            ),
+            const SizedBox(height: 6),
+            Text('Sprich es so: ${m.pronunciation}', style: soft),
           ],
         ),
       ),

@@ -6,7 +6,7 @@ import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 import 'package:http/http.dart' as http;
 
 import '../../../config/api_config.dart';
-import '../../../data/mantras_extended.dart';
+import '../../../services/daily_mantra_service.dart';
 import '../../../services/moon_calculator.dart';
 import '../../../theme/wb_cinematic_tokens.dart';
 import '../../../widgets/cinematic/wb_glass_app_bar.dart';
@@ -321,11 +321,7 @@ class DailyMantraScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final now = DateTime.now();
-    final day = DateTime.utc(now.year, now.month, now.day)
-        .difference(DateTime.utc(2024))
-        .inDays;
-    final mantra = mantraLibrary[day % mantraLibrary.length];
+    final mantra = mantraOfTheDay();
     return _EnergieListScreen(
       title: 'Tages-Mantra',
       icon: Icons.self_improvement_rounded,

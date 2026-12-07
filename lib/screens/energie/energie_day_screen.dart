@@ -4,11 +4,10 @@ import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 import 'package:share_plus/share_plus.dart';
 
 import '../../data/moon_day_advice.dart';
-import '../../data/tarot_minor_arcana.dart';
 import '../../services/device_location_service.dart';
 import '../../services/free_api_service.dart';
 import '../../services/moon_calculator.dart';
-import '../../services/numerology_service.dart';
+import '../../services/spirit_day.dart';
 import '../../services/storage_service.dart';
 import '../../widgets/daily_mantra_banner.dart';
 import '../../widgets/daily_path_widget.dart';
@@ -125,30 +124,26 @@ class _EnergieDayScreenState extends State<EnergieDayScreen> {
     );
   }
 
-  /// One card per person and day, the same all day long.
+  /// The card of the day, shared with the tarot tool.
   Widget _card() {
-    final now = DateTime.now();
-    String two(int n) => n.toString().padLeft(2, '0');
-    final name = StorageService().getEnergieProfile()?.username ?? 'anon';
-    final seed = '$name-${now.year}-${two(now.month)}-${two(now.day)}'.hashCode;
-    final all = [...tarotMajorArcana, ...tarotMinorArcana];
-    final card = all[seed.abs() % all.length];
-    final reversed = (seed >> 8).isOdd;
+    final card = spiritDayCard();
+    Future<void> draw() async {
+      await drawSpiritDayCard();
+      if (mounted) setState(() {});
+    }
+
     return WBPanel(
       world: _world,
-      onTap: () => _go(const TarotLexiconScreen()),
+      onTap: card == null ? draw : () => _go(const TarotLexiconScreen()),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          RotatedBox(
-            quarterTurns: reversed ? 2 : 0,
-            child: WBTarotCard(
-              card.fullId,
-              height: 150,
-              semanticLabel: card.name,
-              fallback: const Center(
-                child: Icon(Icons.style_outlined, color: Colors.white38),
-              ),
+          WBTarotCard(
+            card?.fullId ?? 'back',
+            height: 150,
+            semanticLabel: card?.name ?? 'Verdeckte Karte',
+            fallback: const Center(
+              child: Icon(Icons.style_outlined, color: Colors.white38),
             ),
           ),
           const SizedBox(width: 18),
@@ -156,15 +151,14 @@ class _EnergieDayScreenState extends State<EnergieDayScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
-                  reversed ? 'Deine Tageskarte, umgekehrt' : 'Deine Tageskarte',
-                  style: _soft,
-                ),
+                const Text('Deine Tageskarte', style: _soft),
                 const SizedBox(height: 4),
-                Text(card.name, style: _heading),
+                Text(card?.name ?? 'Noch verdeckt', style: _heading),
                 const SizedBox(height: 6),
                 Text(
-                  reversed ? card.reversedMeaning : card.meaning,
+                  card == null
+                      ? 'Tippe, um deine Karte für heute zu ziehen.'
+                      : '${card.meaning}\n\n${card.step}',
                   style: _text,
                 ),
               ],
@@ -221,12 +215,20 @@ class _EnergieDayScreenState extends State<EnergieDayScreen> {
   }
 
   Widget _number(Color accent) {
-    final service = NumerologyService();
-    final number = service.calculateLifePath(DateTime.now());
-    final meaning = service.getLifePathMeaning(number);
-    final cut = meaning.indexOf(' - ');
-    final title = cut > 0 ? meaning.substring(0, cut) : meaning;
-    final detail = cut > 0 ? meaning.substring(cut + 3) : '';
+    final number =
+        spiritDayNumber(StorageService().getEnergieProfile(), DateTime.now());
+    if (number == null) {
+      return const WBPanel(
+        world: _world,
+        child: Text(
+          'Trag dein Geburtsdatum in dein Profil ein, dann steht hier deine '
+          'persönliche Tageszahl.',
+          style: _text,
+        ),
+      );
+    }
+    final title = spiritDayTexts[number - 1];
+    final detail = spiritDaySteps[number - 1];
     return WBPanel(
       world: _world,
       padding: const EdgeInsets.fromLTRB(18, 14, 8, 18),
@@ -235,7 +237,7 @@ class _EnergieDayScreenState extends State<EnergieDayScreen> {
         children: [
           Row(
             children: [
-              const Expanded(child: Text('Zahl des Tages', style: _soft)),
+              const Expanded(child: Text('Deine Tageszahl', style: _soft)),
               IconButton(
                 tooltip: 'Deinen Tag teilen',
                 icon: Icon(Icons.ios_share_rounded, color: accent, size: 20),
@@ -243,14 +245,12 @@ class _EnergieDayScreenState extends State<EnergieDayScreen> {
               ),
             ],
           ),
-          Text('$number, $title', style: _heading),
-          if (detail.isNotEmpty) ...[
-            const SizedBox(height: 6),
-            Padding(
-              padding: const EdgeInsets.only(right: 10),
-              child: Text(detail, style: _text),
-            ),
-          ],
+          Text('$number. $title', style: _heading),
+          const SizedBox(height: 6),
+          Padding(
+            padding: const EdgeInsets.only(right: 10),
+            child: Text(detail, style: _text),
+          ),
         ],
       ),
     );
@@ -261,8 +261,8 @@ class _EnergieDayScreenState extends State<EnergieDayScreen> {
     final quote = _quote;
     Share.share(
       [
-        'Meine Zahl des Tages: $number, $title',
-        if (detail.isNotEmpty) detail,
+        'Meine Tageszahl: $number. $title',
+        detail,
         '${moon.phaseLabel}, zu ${(moon.illumination * 100).round()} % '
             'beleuchtet',
         if (quote != null) '„${quote.content}“ ${quote.author}',

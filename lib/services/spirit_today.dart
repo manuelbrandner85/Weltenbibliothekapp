@@ -5,7 +5,7 @@ import 'dart:math' as math;
 import '../models/energie_profile.dart';
 import 'moon_calculator.dart';
 import 'natal_astrology_service.dart';
-import 'spirit_calculations/numerology_engine.dart';
+import 'spirit_day.dart';
 
 class SpiritTodayLine {
   const SpiritTodayLine(this.emoji, this.label, this.text, this.tool);
@@ -34,18 +34,6 @@ const _aspects = {
   120: 'harmoniert mit deiner Geburtssonne',
   180: 'steht deiner Geburtssonne gegenüber',
 };
-
-const _dayTexts = [
-  'Guter Tag, um etwas zu beginnen.',
-  'Guter Tag für Gespräche und Nähe.',
-  'Guter Tag, um kreativ zu sein.',
-  'Guter Tag zum Ordnen und Planen.',
-  'Guter Tag für etwas Neues.',
-  'Guter Tag für Familie und Zuhause.',
-  'Guter Tag für Stille und Nachdenken.',
-  'Guter Tag für Arbeit und Geld.',
-  'Guter Tag, um etwas abzuschließen.',
-];
 
 /// Difference of two angles, -180 to 180 degrees.
 double _turn(double from, double to) => (to - from + 540) % 360 - 180;
@@ -105,8 +93,7 @@ List<SpiritTodayLine> spiritToday(
   final moon = calculateMoonSnapshot(now.toUtc());
   final p = profile?.forCalculation;
   final days = p == null ? 0 : _daysSinceBirth(p.birthDate, now);
-  final number =
-      p == null ? 0 : NumerologyEngine.calculatePersonalDay(p.birthDate, now);
+  final number = spiritDayNumber(p, now);
   return [
     SpiritTodayLine(
       moon.phaseEmoji,
@@ -124,11 +111,11 @@ List<SpiritTodayLine> spiritToday(
             'Geist ${_wave(days, 33)}.',
         'Biorhythmus',
       ),
-      if (number >= 1 && number <= 9)
+      if (number != null)
         SpiritTodayLine(
           '🔢',
           'Tageszahl $number',
-          _dayTexts[number - 1],
+          spiritDayTexts[number - 1],
           'Numerologie',
         ),
     ],

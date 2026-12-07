@@ -76,7 +76,7 @@ class _TodayForYouPanelState extends State<TodayForYouPanel> {
   static const _featureEmojis = ['🔎', '🌈', '🔣', '🧠'];
 
   late final MoonSnapshot _moon = calculateMoonSnapshot(DateTime.now().toUtc());
-  Mantra? _mantra;
+  final _mantra = mantraOfTheDay();
   // worldIndex -> number of people in live rooms
   final Map<int, int> _live = {};
 
@@ -87,14 +87,6 @@ class _TodayForYouPanelState extends State<TodayForYouPanel> {
   }
 
   Future<void> _load() async {
-    try {
-      final m = await DailyMantraService.instance.today();
-      if (mounted && m != null && m.text.trim().isNotEmpty) {
-        setState(() => _mantra = m);
-      }
-    } catch (_) {
-      // Soft fail: mantra card shows its fallback text.
-    }
     for (var i = 0; i < _worldKeys.length; i++) {
       final sessions =
           await VoiceSessionService.instance.getActiveSessions(_worldKeys[i]);
@@ -145,10 +137,10 @@ class _TodayForYouPanelState extends State<TodayForYouPanel> {
       ),
       _TodayCard(
         world: WBWorld.ursprung,
-        eyebrow: 'Impuls des Tages',
+        eyebrow: 'Mantra des Tages',
         emoji: '✨',
-        title: _mantra?.text ?? 'Atme tief ein. Du bist genau hier richtig.',
-        subtitle: _mantra?.author ?? _mantra?.tradition,
+        title: _mantra.translit,
+        subtitle: _mantra.simpleTranslation.replaceAll('--', '–'),
         titleMaxLines: 3,
         onTap: () => widget.onOpenWorld(1),
       ),

@@ -3,6 +3,8 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:weltenbibliothek/models/energie_profile.dart';
 import 'package:weltenbibliothek/screens/energie/spirit_tool_info.dart';
+import 'package:weltenbibliothek/services/daily_mantra_service.dart';
+import 'package:weltenbibliothek/services/spirit_day.dart';
 import 'package:weltenbibliothek/services/spirit_today.dart';
 
 void main() {
@@ -61,5 +63,20 @@ void main() {
       expect(day, hasLength(5));
       expect(day.every((l) => l.text.length > 5), isTrue);
     }
+  });
+
+  test('every tarot card gives a step and a question', () {
+    expect(tarotDeck, hasLength(78));
+    expect(tarotDeck.map((c) => c.name).toSet(), hasLength(78));
+    for (final c in tarotDeck) {
+      expect(c.step, allOf(endsWith('.'), isNot(contains('{}'))));
+      expect(c.question.trim(), endsWith('?'));
+    }
+    expect(spiritDaySteps, hasLength(spiritDayTexts.length));
+  });
+
+  test('the mantra stays the same all day', () {
+    expect(mantraOfTheDay(DateTime(2026, 12, 7, 23)),
+        mantraOfTheDay(DateTime(2026, 12, 7)));
   });
 }

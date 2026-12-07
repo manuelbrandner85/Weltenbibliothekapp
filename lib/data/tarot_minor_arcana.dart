@@ -754,7 +754,7 @@ const List<TarotCard> tarotMajorArcana = [
       reversedMeaning: 'Widerstand gegen Veränderung.'),
   TarotCard(
       index: 14,
-      name: 'Die Mässigkeit',
+      name: 'Die Mäßigkeit',
       nameEn: 'Temperance',
       suit: TarotSuit.major,
       emoji: '🌊',

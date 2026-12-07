@@ -15,7 +15,9 @@ import 'spirit_people_screen.dart';
 import 'spirit_tool_host.dart';
 import 'spirit_tool_info.dart';
 import 'spirit_tool_photos.dart';
+import '../../services/spirit_day.dart';
 import '../../services/spirit_today.dart';
+import '../../widgets/spirit_for_you.dart';
 import '../shared/profile_editor_screen.dart';
 import '../../models/favorite.dart';
 import '../../models/energie_profile.dart';
@@ -132,6 +134,12 @@ class _SpiritTabModernState extends State<SpiritTabModern>
     );
     _entryCtrl.forward();
     _initializeTools();
+    openSpiritTool = (context, title) => Navigator.push(
+          context,
+          MaterialPageRoute<void>(
+            builder: (_) => SpiritToolHost(title: title, screenOf: _screenOf),
+          ),
+        );
     _loadProfile();
     _loadRecentTools();
   }
@@ -1247,21 +1255,6 @@ class _SpiritTabModernState extends State<SpiritTabModern>
     );
   }
 
-  /// Name of today's card, if it has been drawn.
-  String? get _cardOfTheDay {
-    final now = DateTime.now();
-    try {
-      for (final r in _storage.getAllTarotReadings()) {
-        if (r.spreadType == 'single' && DateUtils.isSameDay(r.timestamp, now)) {
-          return r.cardName;
-        }
-      }
-    } catch (e) {
-      debugPrint('Tageskarte: $e');
-    }
-    return null;
-  }
-
   Widget _buildTodaySliver() {
     const quotes = [
       'Deine Energie zieht an, was du ausstrahlst.',
@@ -1271,7 +1264,7 @@ class _SpiritTabModernState extends State<SpiritTabModern>
       'Dein Licht kann die Dunkelheit der Welt erhellen.',
     ];
     final now = DateTime.now();
-    final lines = spiritToday(now, profile: _profile, card: _cardOfTheDay);
+    final lines = spiritToday(now, profile: _profile, card: spiritDayCard(now)?.name);
     return SliverToBoxAdapter(
       child: Padding(
         padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
