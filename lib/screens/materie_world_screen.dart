@@ -9,8 +9,7 @@ import 'materie/community_tab_modern.dart';
 import 'materie/materie_karte_tab_pro.dart';
 import 'shared/unified_knowledge_tab.dart';
 import 'shared/mediathek_screen.dart';
-import 'shared/stats_dashboard_screen.dart';
-import 'shared/unified_world_map_screen.dart';
+import 'shared/world_map_tab.dart';
 import '../widgets/admin_dashboard_button.dart';
 import '../services/haptic_service.dart';
 import '../features/admin/state/admin_state.dart';
@@ -93,7 +92,7 @@ class _MaterieWorldScreenState extends ConsumerState<MaterieWorldScreen>
       ),
       const RechercheScreen(),
       const MaterieCommunityTabModern(),
-      const MaterieKarteTabPro(),
+      const WorldMapTab(world: WBWorld.materie, child: MaterieKarteTabPro()),
       const UnifiedKnowledgeTab(world: 'materie'),
       const MediathekScreen(world: 'materie', embedded: true),
     ];
@@ -103,12 +102,11 @@ class _MaterieWorldScreenState extends ConsumerState<MaterieWorldScreen>
       child: WBScaffold(
         world: WBWorld.materie,
         extendBody: true,
-        backgroundColor: const Color(0xFF000004),
         appBar: WBGlassAppBar(
           world: WBWorld.materie,
           showWorldSwitcher: true,
           titleWidget: Text(
-            'MATERIE',
+            'Materie',
             style: GoogleFonts.inter(
               fontWeight: FontWeight.w300,
               fontSize: 18,
@@ -120,10 +118,6 @@ class _MaterieWorldScreenState extends ConsumerState<MaterieWorldScreen>
         ),
         body: Stack(
           children: [
-            // Cosmic-Hintergrund + Welt-Ambient
-            const Positioned.fill(
-              child: _CosmicBackground(world: WBWorld.materie),
-            ),
 
             // Ambient particles (Phase 6)
             const Positioned.fill(
@@ -195,13 +189,6 @@ class _MaterieWorldScreenState extends ConsumerState<MaterieWorldScreen>
         onPressed: () => GlobalSearchSheet.open(context),
       ),
       const NotificationCenterButton(accent: Color(0xFF2979FF)),
-      // Overflow menu (declutter): holds Map / Stats / Portal-Switch.
-      IconButton(
-        tooltip: 'Mehr',
-        icon: const Icon(Icons.more_vert, color: Color(0xFF7DA7FF)),
-        iconSize: 22,
-        onPressed: () => _showMoreMenu(context, adminState),
-      ),
       // Debug-Indikator (nur Debug-Build)
       if (kDebugMode) _DebugAdminBadge(adminState: adminState),
       // (Admin-Dashboard-Zugang ist jetzt prominenter Banner unter AppBar
@@ -226,136 +213,8 @@ class _MaterieWorldScreenState extends ConsumerState<MaterieWorldScreen>
       ),
     ];
   }
-
-  /// Overflow bottom sheet with the less-frequent navigation actions.
-  void _showMoreMenu(BuildContext context, AdminState adminState) {
-    const accent = Color(0xFF7DA7FF);
-    HapticService.selectionClick();
-    showModalBottomSheet<void>(
-      context: context,
-      backgroundColor: const Color(0xFF0C0D0E),
-      shape: const WBSlabShape(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
-      ),
-      builder: (sheetContext) {
-        return SafeArea(
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              const SizedBox(height: 8),
-              Container(
-                width: 40,
-                height: 4,
-                decoration: WBBoxDecoration(
-                  world: WBWorld.materie,
-                  color: Colors.white24,
-                  borderRadius: BorderRadius.circular(2),
-                ),
-              ),
-              const SizedBox(height: 8),
-              ListTile(
-                leading: const Icon(Icons.layers_outlined, color: accent),
-                title: const Text(
-                  'Vier-Welten-Karte',
-                  style: TextStyle(color: Colors.white),
-                ),
-                onTap: () {
-                  Navigator.pop(sheetContext);
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                      builder: (_) =>
-                          const UnifiedWorldMapScreen(world: 'materie'),
-                    ),
-                  );
-                },
-              ),
-              ListTile(
-                leading: const Icon(Icons.analytics_outlined, color: accent),
-                title: const Text(
-                  'Statistik',
-                  style: TextStyle(color: Colors.white),
-                ),
-                onTap: () {
-                  Navigator.pop(sheetContext);
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                      builder: (_) =>
-                          const StatsDashboardScreen(world: 'materie'),
-                    ),
-                  );
-                },
-              ),
-              ListTile(
-                leading: const Icon(Icons.swap_horiz, color: accent),
-                title: const Text(
-                  'Welt wechseln',
-                  style: TextStyle(color: Colors.white),
-                ),
-                onTap: () {
-                  Navigator.pop(sheetContext);
-                  Navigator.pop(context);
-                },
-              ),
-              const SizedBox(height: 8),
-            ],
-          ),
-        );
-      },
-    );
-  }
 }
 
-/// Cosmic-Hintergrund mit subtiler Welt-Atmosphäre.
-class _CosmicBackground extends StatelessWidget {
-  final WBWorld world;
-  const _CosmicBackground({required this.world});
-
-  @override
-  Widget build(BuildContext context) {
-    final palette = context.wb.palette(world);
-    return IgnorePointer(
-      child: Stack(
-        fit: StackFit.expand,
-        children: [
-          // Tief-cosmic Gradient (Basis)
-          const DecoratedBox(
-            decoration: WBBoxDecoration(
-              world: WBWorld.materie,
-              gradient: LinearGradient(
-                begin: Alignment.topCenter,
-                end: Alignment.bottomCenter,
-                colors: [
-                  Color(0xFF0C0C0E),
-                  Color(0xFF070708),
-                  Color(0xFF000004),
-                ],
-              ),
-            ),
-          ),
-          // Welt-Ambient (radial vom oberen Drittel)
-          DecoratedBox(
-            decoration: WBBoxDecoration(
-              world: WBWorld.materie,
-              gradient: RadialGradient(
-                center: const Alignment(0, -0.7),
-                radius: 1.2,
-                colors: [
-                  palette.primary.withValues(alpha: 0.10),
-                  Colors.transparent,
-                ],
-                stops: const [0.0, 1.0],
-              ),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-/// Debug-Badge (nur in Debug-Builds): zeigt Admin-Status auf einen Blick.
 class _DebugAdminBadge extends StatelessWidget {
   final AdminState adminState;
   const _DebugAdminBadge({required this.adminState});

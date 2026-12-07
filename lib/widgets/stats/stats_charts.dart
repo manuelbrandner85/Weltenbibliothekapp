@@ -1,3 +1,4 @@
+import 'package:weltenbibliothek/theme/wb_cinematic_tokens.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:flutter/material.dart';
 import 'dart:math' as math;
@@ -729,7 +730,7 @@ class ReadingProgressChart extends StatelessWidget {
     }
 
     final worldColor =
-        world == 'materie' ? const Color(0xFF1E88E5) : const Color(0xFF7E57C2);
+        WBCinematic.dark.palette(WBWorld.values.byName(world)).primary;
 
     // Konvertiere für SimpleLineChart
     final dataPoints =
@@ -807,7 +808,7 @@ class StreakHeatmap extends StatelessWidget {
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final worldColor =
-        world == 'materie' ? const Color(0xFF1E88E5) : const Color(0xFF7E57C2);
+        WBCinematic.dark.palette(WBWorld.values.byName(world)).primary;
 
     // Sortiere Daten nach Datum
     final sortedEntries = data.entries.toList()

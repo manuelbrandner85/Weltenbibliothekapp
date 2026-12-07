@@ -1,1469 +1,195 @@
-import 'package:weltenbibliothek/utils/wb_error_text.dart';
-import 'package:weltenbibliothek/widgets/wb/wb_photo_tile.dart';
-import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
-import '../../widgets/cinematic/wb_adaptive_backdrop.dart';
-import '../../widgets/animations/wb_tap_scale.dart';
-import 'package:supabase_flutter/supabase_flutter.dart';
 
-import '../../theme/wb_cinematic_tokens.dart';
-import '../../widgets/cinematic/wb_world_orb.dart';
-import '../../widgets/cinematic/wb_turntable.dart';
-import '../../widgets/cinematic/wb_stagger_reveal.dart';
 import '../../services/mentor_service.dart';
-import '../../widgets/mentor_hero_card.dart';
-import '../../services/unified_profile_service.dart';
-import '../../services/ursprung_service.dart';
-import 'mentor_session_screen.dart';
-
-import '../../widgets/daily_path_widget.dart';
-import '../../widgets/world_xp_header.dart';
-import '../../widgets/daily_revelation_card.dart';
+import '../../widgets/cinematic/wb_glass_app_bar.dart';
+import '../../widgets/cinematic/wb_turntable.dart';
 import '../../widgets/daily_practice_card.dart';
-import '../../widgets/ursprung/ursprung_quick_nav.dart';
-import '../../widgets/wb_section_header.dart';
-import '../../widgets/wb_action_tile.dart';
-import '../../widgets/wb_collapsible_section.dart';
-
-import 'ursprung_community_tab.dart';
-import 'ursprung_lesson_screen.dart';
-import 'ursprung_live_chat_screen.dart';
-import 'ursprung_modules_screen.dart';
-import 'ursprung_timeline_screen.dart';
-import 'tools/gateway_room_screen.dart';
-import 'tools/frequency_generator_screen.dart';
-import 'tools/breathmaster_screen.dart';
+import '../../widgets/daily_revelation_card.dart';
+import '../../widgets/wb/wb_box_decoration.dart';
+import '../../widgets/wb/wb_photo_tile.dart';
+import '../../widgets/wb/wb_world_home.dart';
+import '../shared/world_learn_home.dart';
+import 'quantenphysik_screen.dart';
 import 'tools/breath_hold_timer_screen.dart';
+import 'tools/breathmaster_screen.dart';
+import 'tools/frequency_generator_screen.dart';
+import 'tools/gateway_room_screen.dart';
+import 'tools/origin_tools.dart';
 import 'tools/reality_architect_screen.dart';
 import 'tools/rv_trainer_screen.dart';
-import 'tools/origin_tools.dart';
-import 'quantenphysik_screen.dart';
+import 'ursprung_timeline_screen.dart';
 
-/// 🌀 URSPRUNG Home Tab — CIA Quanten-Code (deklassifiziert)
-///
-/// Live-Daten-driven Home Tab (konsistent zu Vorhang):
-/// - Hero Section mit Fortschritts-Balken
-/// - 🧠 KI-Mentor Button (Alchemist)
-/// - Kern-Tool (Zeitleiste) · Werkzeuge · Lebendiger Planet
-/// - Branch-Progress Horizontal-Scroll-Cards (5 Zweige, dynamisch)
-/// - "Nächstes Modul"-Karte (prominent) + "Zuletzt abgeschlossen"-Liste
-/// - CIA-Footer (Ursprung-exklusiv)
-class UrsprungHomeTab extends StatefulWidget {
+/// Start page of the world Ursprung.
+class UrsprungHomeTab extends StatelessWidget {
   final ValueChanged<int>? onSwitchTab;
 
   const UrsprungHomeTab({super.key, this.onSwitchTab});
 
   @override
-  State<UrsprungHomeTab> createState() => _UrsprungHomeTabState();
-}
-
-class _UrsprungHomeTabState extends State<UrsprungHomeTab> {
-  // URSPRUNG Farben
-  static const _cyan = Color(0xFF00D4AA);
-  static const _cyanAccent = Color(0xFF00FFD4);
-  static const _bgDeep = Color(0xFF090705);
-  static const _surface = Color(0xFF0E0A08);
-
-  // Branch-Keys wie in ursprung_modules (snake_case) -> Anzeige + Icon.
-  static const List<String> _branchOrder = [
-    'gateway_foundation',
-    'focus_levels',
-    'energy_tools',
-    'patterning_manifestation',
-    'remote_viewing',
-  ];
-
-  static const Map<String, String> _branchTitles = {
-    'gateway_foundation': 'Gateway Foundation',
-    'focus_levels': 'Focus Levels',
-    'energy_tools': 'Energiewerkzeuge',
-    'patterning_manifestation': 'Patterning & Manifestation',
-    'remote_viewing': 'Remote Viewing',
-  };
-
-  static const Map<String, IconData> _branchIcons = {
-    'gateway_foundation': Icons.door_sliding_outlined,
-    'focus_levels': Icons.psychology,
-    'energy_tools': Icons.bolt,
-    'patterning_manifestation': Icons.auto_awesome,
-    'remote_viewing': Icons.visibility,
-  };
-
-  bool _loading = true;
-  String? _error;
-  Map<String, List<Map<String, dynamic>>> _branches = {};
-  int _totalCount = 0;
-  int _completedCount = 0;
-
-  // Schnellzugriff: scroll controller + section anchors so the quick-nav bar
-  // can jump straight to a section instead of forcing a long manual scroll.
-  final ScrollController _scrollController = ScrollController();
-  final GlobalKey _mentorKey = GlobalKey();
-  final GlobalKey _toolsKey = GlobalKey();
-  final GlobalKey _planetKey = GlobalKey();
-  final GlobalKey _modulesKey = GlobalKey();
-
-  @override
-  void initState() {
-    super.initState();
-    _fetch();
-  }
-
-  @override
-  void dispose() {
-    _scrollController.dispose();
-    super.dispose();
-  }
-
-  /// Smoothly scrolls a section anchored by [key] into view. No-op if the
-  /// section is not mounted yet (e.g. still in the loading/error state).
-  void _scrollToSection(GlobalKey key) {
-    final ctx = key.currentContext;
-    if (ctx == null) return;
-    Scrollable.ensureVisible(
-      ctx,
-      duration: const Duration(milliseconds: 450),
-      curve: Curves.easeInOutCubic,
-      alignment: 0.05,
+  Widget build(BuildContext context) {
+    void go(Widget screen) => Navigator.push<void>(
+          context,
+          MaterialPageRoute(builder: (_) => screen),
+        );
+    void list(String title, List<WBWay> ways) => go(
+          WBWayList(world: WBWorld.ursprung, title: title, ways: (_) => ways),
+        );
+    return WorldLearnHome(
+      world: WBWorld.ursprung,
+      today: DailyRevelationCard.today(DailyRevelationCard.ursprungInsights),
+      practices: DailyPracticeCard.ursprungPractices,
+      mentor: MentorPersonality.alchemist,
+      mentorLabel: 'Alchemist fragen',
+      mentorSub: 'KI-Mentor für Bewusstsein und Wandel',
+      learnPhoto: wbToolPhoto('ursprung_lernen'),
+      learnSub: 'Bewusstsein Schritt für Schritt',
+      learnFooter: const _Sources(),
+      ways: [
+        WBWay(
+          photo: wbToolPhoto('ursprung_uebungen'),
+          icon: Icons.self_improvement_rounded,
+          label: 'Übungen',
+          sub: 'Atem, Klang, Wahrnehmung',
+          onTap: () => list('Übungen', [
+            WBWay(
+              photo: wbToolPhoto('ursprung_gateway'),
+              icon: Icons.door_sliding_outlined,
+              label: 'Gateway-Kammer',
+              sub: 'Geführte Meditation mit zwei Tönen',
+              onTap: () => go(const GatewayRoomScreen()),
+            ),
+            WBWay(
+              photo: wbToolPhoto('ursprung_frequenz'),
+              icon: Icons.graphic_eq_rounded,
+              label: 'Frequenz-Generator',
+              sub: 'Töne von 1 bis 40 Hz selbst einstellen',
+              onTap: () => go(const FrequencyGeneratorScreen()),
+            ),
+            WBWay(
+              photo: wbToolPhoto('ursprung_atem'),
+              icon: Icons.air_rounded,
+              label: 'Atemmeister',
+              sub: 'Vier Atemübungen mit Anleitung',
+              onTap: () => go(const BreathmasterScreen()),
+            ),
+            WBWay(
+              photo: wbToolPhoto('ursprung_co2'),
+              icon: Icons.timer_outlined,
+              label: 'Atem anhalten',
+              sub: 'Training mit Bestzeit und Verlauf',
+              onTap: () => go(const BreathHoldTimerScreen()),
+            ),
+            WBWay(
+              photo: wbToolPhoto('ursprung_realitaet'),
+              icon: Icons.architecture_rounded,
+              label: 'Realitäts-Architekt',
+              sub: 'Ein Ziel in sechs Schritten vorstellen',
+              onTap: () => go(const RealityArchitectScreen()),
+            ),
+            WBWay(
+              photo: wbToolPhoto('ursprung_rv'),
+              icon: Icons.visibility_outlined,
+              label: 'Fernwahrnehmung',
+              sub: 'Verborgene Bilder erspüren und auflösen',
+              onTap: () => go(const RvTrainerScreen()),
+            ),
+          ]),
+        ),
+        WBWay(
+          photo: wbToolPhoto('ursprung_planet'),
+          icon: Icons.public_rounded,
+          label: 'Lebendiger Planet',
+          sub: 'Tiere, Himmel, Natur',
+          onTap: () => list('Lebendiger Planet', [
+            WBWay(
+              photo: wbToolPhoto('ursprung_arten'),
+              icon: Icons.pets_rounded,
+              label: 'Artenvielfalt',
+              sub: 'Wo welche Tiere und Pflanzen leben',
+              onTap: () => go(const BiodiversityScreen()),
+            ),
+            WBWay(
+              photo: wbToolPhoto('ursprung_sterne'),
+              icon: Icons.nights_stay_outlined,
+              label: 'Sternenhimmel heute',
+              sub: 'Sichtbare Planeten und Himmelskalender',
+              onTap: () => go(const NightSkyScreen()),
+            ),
+            WBWay(
+              photo: wbToolPhoto('ursprung_natur'),
+              icon: Icons.cyclone_rounded,
+              label: 'Naturphänomene',
+              sub: 'Stürme, Eis und Dürre weltweit',
+              onTap: () => go(const NaturePhenomenaScreen()),
+            ),
+            WBWay(
+              photo: wbToolPhoto('ursprung_sprachen'),
+              icon: Icons.record_voice_over_outlined,
+              label: 'Indigene Sprachen',
+              sub: 'Naturvölker und ihr Wissen',
+              onTap: () => go(const IndigenousLanguagesScreen()),
+            ),
+          ]),
+        ),
+        WBWay(
+          photo: wbToolPhoto('ursprung_entdecken'),
+          icon: Icons.explore_outlined,
+          label: 'Entdecken',
+          sub: 'Zeitleiste und Physik',
+          onTap: () => list('Entdecken', [
+            WBWay(
+              photo: wbToolPhoto('ursprung_zeitleiste'),
+              icon: Icons.timeline_rounded,
+              label: 'Zeitleiste',
+              sub: 'Die Ursprünge der Menschheit',
+              onTap: () => go(const UrsprungTimelineScreen()),
+            ),
+            WBWay(
+              photo: wbToolPhoto('ursprung_quanten'),
+              icon: Icons.blur_on_rounded,
+              label: 'Quantenphysik',
+              sub: 'Doppelspalt, Tunneln und Unschärfe ausprobieren',
+              onTap: () => go(const QuantenphysikScreen()),
+            ),
+            WBWay(
+              photo: wbToolPhoto('ursprung_merkaba'),
+              icon: Icons.change_history_rounded,
+              label: 'Merkaba',
+              sub: 'Die Form von allen Seiten ansehen',
+              onTap: () => go(const _MerkabaScreen()),
+            ),
+          ]),
+        ),
+      ],
     );
   }
+}
 
-  Future<void> _fetch() async {
-    setState(() {
-      _loading = true;
-      _error = null;
-    });
-    try {
-      // Fall back to UnifiedProfileService.userId when no Supabase Auth
-      // session exists (InvisibleAuth users) -- otherwise admin module
-      // overrides never load for app-only profiles.
-      final user = Supabase.instance.client.auth.currentUser;
-      final userId = user?.id ?? UnifiedProfileService.instance.userId;
-      final data = await UrsprungService.fetchModules(userId: userId);
-      final rawBranches = (data['branches'] as Map?) ?? {};
-      final mapped = <String, List<Map<String, dynamic>>>{};
-      for (final b in _branchOrder) {
-        final list = (rawBranches[b] as List?) ?? const [];
-        mapped[b] = list
-            .whereType<Map>()
-            .map((e) => e.cast<String, dynamic>())
-            .toList();
-      }
-      setState(() {
-        _branches = mapped;
-        _totalCount = (data['total'] as num?)?.toInt() ?? 0;
-        _completedCount = (data['completed'] as num?)?.toInt() ?? 0;
-        _loading = false;
-      });
-    } catch (e) {
-      setState(() {
-        _error = wbErrorText(e);
-        _loading = false;
-      });
-    }
-  }
-
-  /// Find next unlocked, not-yet-completed module.
-  Map<String, dynamic>? get _nextModule {
-    for (final branch in _branchOrder) {
-      final modules = _branches[branch] ?? const [];
-      for (final m in modules) {
-        if (m['is_unlocked'] == true && m['is_completed'] != true) {
-          return m;
-        }
-      }
-    }
-    return null;
-  }
-
-  List<Map<String, dynamic>> get _lastCompleted {
-    final all = <Map<String, dynamic>>[];
-    for (final branch in _branchOrder) {
-      final list = _branches[branch] ?? const <Map<String, dynamic>>[];
-      for (final m in list) {
-        if (m['is_completed'] == true) all.add(m);
-      }
-    }
-    all.sort((a, b) {
-      final ac = (a['module_code'] as String?) ?? '';
-      final bc = (b['module_code'] as String?) ?? '';
-      return bc.compareTo(ac);
-    });
-    return all.take(3).toList();
-  }
-
-  void _openLesson(String moduleCode) {
-    Navigator.push(
-      context,
-      MaterialPageRoute(
-        builder: (_) => UrsprungLessonScreen(moduleCode: moduleCode),
-      ),
-    ).then((_) => _fetch());
-  }
-
-  void _openAllModules() {
-    Navigator.push(
-      context,
-      MaterialPageRoute(builder: (_) => const UrsprungModulesScreen()),
-    ).then((_) => _fetch());
-  }
+class _Sources extends StatelessWidget {
+  const _Sources();
 
   @override
   Widget build(BuildContext context) {
-    final moduleCount = _totalCount > 0 ? _totalCount : 25;
-    return Stack(
-      children: [
-        Positioned.fill(
-          child: WbAdaptiveBackdrop(
-            fallbackImage: 'assets/backdrops/world_ursprung.webp',
-            remoteStill: 'assets/worlds/wt_ursprung.webp',
-            videoAsset: 'assets/worlds/wt_load_ursprung.mp4',
-            overlayColor: _bgDeep.withValues(alpha: 0.5),
-          ),
-        ),
-        RefreshIndicator(
-          color: _cyan,
-          backgroundColor: _surface,
-          onRefresh: _fetch,
-          child: SingleChildScrollView(
-            controller: _scrollController,
-            physics: const AlwaysScrollableScrollPhysics(),
-            // Bottom-Inset (Gesten-Leiste) zur Floating-Nav-Hoehe addieren,
-            // damit der CIA-Footer auf Geraeten mit hoher Navigationsleiste
-            // nicht hinter der Nav verschwindet.
-            padding: EdgeInsets.fromLTRB(
-              16,
-              16,
-              16,
-              100 + MediaQuery.paddingOf(context).bottom,
-            ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                // ── Hero Section (mit Fortschritts-Balken) ──
-                _buildHeroSection(),
-                const SizedBox(height: 12),
-
-                // ── Schnellzugriff: springt direkt zu den Hauptsektionen ──
-                UrsprungQuickNav(
-                  accent: _cyan,
-                  items: [
-                    UrsprungQuickNavItem(
-                      icon: Icons.psychology,
-                      label: 'Mentor',
-                      onTap: () => _scrollToSection(_mentorKey),
-                    ),
-                    UrsprungQuickNavItem(
-                      icon: Icons.build_outlined,
-                      label: 'Werkzeuge',
-                      onTap: () => _scrollToSection(_toolsKey),
-                    ),
-                    UrsprungQuickNavItem(
-                      icon: Icons.public,
-                      label: 'Planet',
-                      onTap: () => _scrollToSection(_planetKey),
-                    ),
-                    UrsprungQuickNavItem(
-                      icon: Icons.menu_book,
-                      label: 'Module',
-                      onTap: () => _scrollToSection(_modulesKey),
-                    ),
-                  ],
-                ),
-                const SizedBox(height: 12),
-
-                // C: unified skeleton -- Mentor directly under the Hero
-                // (below the quick-nav) in every world. Header uses the
-                // shared WbSectionHeader; _mentorKey stays the anchor.
-                _sectionLabel('Mentor', key: _mentorKey),
-                const SizedBox(height: 12),
-                _buildMentorButton(context),
-                const SizedBox(height: 28),
-
-                // FEATURE (U1): Level + XP + Streak sichtbar.
-                const WorldXpHeader(world: 'ursprung', accent: _cyan),
-                const SizedBox(height: 12),
-
-                // Täglicher Bewusstseins-Impuls.
-                DailyRevelationCard(
-                  accent: _cyan,
-                  emoji: '🌌',
-                  label: 'Impuls des Tages',
-                  principles: DailyRevelationCard.ursprungInsights,
-                ),
-                const SizedBox(height: 12),
-
-                // Tägliche Praxis-Challenge -- konkrete Mikro-Übung.
-                const DailyPracticeCard(
-                  accent: _cyan,
-                  practices: DailyPracticeCard.ursprungPractices,
-                ),
-                const SizedBox(height: 20),
-
-                // ── 3D-Gateway (Merkaba) ──
-                _build3DGateway(context),
-                const SizedBox(height: 28),
-
-                // ── COMMUNITY: Beiträge-Feed ──
-                _sectionLabel('Community'),
-                const SizedBox(height: 12),
-                _buildToolCard(
-                  context: context,
-                  photo: 'beitraege',
-                  emoji: '📝',
-                  title: 'Beiträge',
-                  subtitle: 'Community-Feed - Erfahrungen teilen & lesen.',
-                  builder: (_) => const UrsprungPostsScreen(),
-                ),
-                const SizedBox(height: 28),
-
-                // ── KERN-TOOL: Zeitleiste der Menschheitsursprünge ──
-                _sectionLabel('Kern-Tool'),
-                const SizedBox(height: 12),
-                _buildTimelineCard(context),
-                const SizedBox(height: 28),
-
-                // ── INTERAKTIVE WERKZEUGE ──
-                _sectionLabel('Werkzeuge', key: _toolsKey),
-                const SizedBox(height: 12),
-                _buildToolCard(
-                  context: context,
-                  photo: 'gateway',
-                  emoji: '🚪',
-                  title: 'Gateway-Kammer',
-                  subtitle: 'Hemi-Sync Meditation · F10/F12/F15/F21',
-                  builder: (_) => const GatewayRoomScreen(),
-                ),
-                const SizedBox(height: 10),
-                _buildToolCard(
-                  context: context,
-                  photo: 'frequenz',
-                  emoji: '🎵',
-                  title: 'Frequenz-Generator',
-                  subtitle: '1–40 Hz Slider · 7 Presets (Schumann 7.83 Hz)',
-                  builder: (_) => const FrequencyGeneratorScreen(),
-                ),
-                const SizedBox(height: 10),
-                _buildToolCard(
-                  context: context,
-                  photo: 'atem',
-                  emoji: '🌬️',
-                  title: 'Atemmeister',
-                  subtitle: 'Resonant Tuning · Coherent · Energy · Click-Out',
-                  builder: (_) => const BreathmasterScreen(),
-                ),
-                const SizedBox(height: 10),
-                _buildToolCard(
-                  context: context,
-                  photo: 'co2',
-                  emoji: '🫁',
-                  title: 'CO2-Toleranz-Timer',
-                  subtitle: 'Atemhalte-Training · Bestzeit · Verlauf',
-                  builder: (_) => const BreathHoldTimerScreen(),
-                ),
-                const SizedBox(height: 10),
-                _buildToolCard(
-                  context: context,
-                  photo: 'realitaet',
-                  emoji: '🏗️',
-                  title: 'Realitäts-Architekt',
-                  subtitle: '6-Schritt Patterning · CIA McDonnell-Protokoll',
-                  builder: (_) => const RealityArchitectScreen(),
-                ),
-                const SizedBox(height: 10),
-                _buildToolCard(
-                  context: context,
-                  photo: 'rv',
-                  emoji: '👁️',
-                  title: 'RV Trainer',
-                  subtitle: '50 Targets · CRV 3-Stage · Ingo Swann',
-                  builder: (_) => const RvTrainerScreen(),
-                ),
-                const SizedBox(height: 10),
-                _buildToolCard(
-                  context: context,
-                  photo: 'quanten',
-                  emoji: '⚛️',
-                  title: 'Quantenphysik-Simulator',
-                  subtitle:
-                      'Doppelspalt - Wellenfunktion - Tunneling - Unschärfe',
-                  builder: (_) => const QuantenphysikScreen(),
-                ),
-                const SizedBox(height: 28),
-
-                // ── LEBENDIGER PLANET (Ursprung-exklusiv) ──
-                // B3: collapsed by default to declutter; quick-nav
-                // anchor (_planetKey) stays on the section header.
-                WbCollapsibleSection(
-                  key: _planetKey,
-                  label: 'Lebendiger Planet',
-                  accent: _cyan,
-                  accentBright: _cyanAccent,
-                  trailing: '5 Live-Tools',
-                  bodyBuilder: (_) => Column(
-                    children: [
-                      _buildToolCard(
-                        context: context,
-                        photo: 'livestream',
-                        emoji: '🎙️',
-                        title: 'Livestream',
-                        subtitle: 'Live-Chat & Sprachräume',
-                        builder: (_) => const UrsprungLiveChatScreen(),
-                      ),
-                      const SizedBox(height: 10),
-                      _buildToolCard(
-                        context: context,
-                        photo: 'arten',
-                        emoji: '🐾',
-                        title: 'Artenvielfalt',
-                        subtitle: 'Biodiversität weltweit · GBIF Live-Daten',
-                        builder: (_) => const BiodiversityScreen(),
-                      ),
-                      const SizedBox(height: 10),
-                      _buildToolCard(
-                        context: context,
-                        photo: 'sterne',
-                        emoji: '✨',
-                        title: 'Sternenhimmel heute',
-                        subtitle: 'Sichtbare Planeten · Himmelskalender',
-                        builder: (_) => const NightSkyScreen(),
-                      ),
-                      const SizedBox(height: 10),
-                      _buildToolCard(
-                        context: context,
-                        photo: 'natur',
-                        emoji: '🌍',
-                        title: 'Naturphänomene',
-                        subtitle: 'Stürme, Eis, Dürre weltweit · NASA EONET',
-                        builder: (_) => const NaturePhenomenaScreen(),
-                      ),
-                      const SizedBox(height: 10),
-                      _buildToolCard(
-                        context: context,
-                        photo: 'sprachen',
-                        emoji: '🗣️',
-                        title: 'Indigene Sprachen',
-                        subtitle: 'Naturvölker & ihr Wissen · Datenbank',
-                        builder: (_) => const IndigenousLanguagesScreen(),
-                      ),
-                    ],
-                  ),
-                ),
-                const SizedBox(height: 28),
-
-                // ── Ambient Tagespfad ──
-                const DailyPathWidget(),
-                const SizedBox(height: 28),
-
-                // ── Branch Progress horizontal scroll (dynamisch) ──
-                KeyedSubtree(
-                  key: _modulesKey,
-                  child: _buildBranchProgressSection(),
-                ),
-                const SizedBox(height: 28),
-
-                // ── Next Module prominent card ──
-                _buildNextModuleSection(),
-                const SizedBox(height: 28),
-
-                // ── Last completed list ──
-                _buildLastCompletedSection(),
-                const SizedBox(height: 16),
-
-                // ── See all modules button ──
-                Center(
-                  child: OutlinedButton.icon(
-                    onPressed: _openAllModules,
-                    icon: const Icon(Icons.menu_book, color: _cyan),
-                    label: Text(
-                      'Alle $moduleCount Module',
-                      style: const TextStyle(
-                        color: _cyan,
-                        fontWeight: FontWeight.w700,
-                        letterSpacing: 0,
-                      ),
-                    ),
-                    style: OutlinedButton.styleFrom(
-                      side: BorderSide(
-                        color: _cyan.withValues(alpha: 0.5),
-                      ),
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 20,
-                        vertical: 12,
-                      ),
-                    ),
-                  ),
-                ),
-                const SizedBox(height: 28),
-
-                // ── CIA-Footer (Ursprung-exklusiv) ──
-                _buildCiaFooter(),
-              ]
-                  .asMap()
-                  .entries
-                  .map(
-                    (e) => WBStaggerReveal(
-                      index: e.key,
-                      staggerStep: const Duration(milliseconds: 40),
-                      child: e.value,
-                    ),
-                  )
-                  .toList(),
-            ),
-          ),
-        ),
-      ],
-    );
-  }
-
-  // ── Section-Label mit Cyan-Accent-Bar ──
-  // Delegates to the shared WbSectionHeader (Feature A1). The optional key is
-  // used as an anchor target for the quick-nav scroll.
-  Widget _sectionLabel(String s, {String? trailing, Key? key}) =>
-      WbSectionHeader(
-        key: key,
-        label: s,
-        trailing: trailing,
-      );
-
-  // 3D-Gateway: oeffnet die Merkaba im Vollbild (interaktiv, drehbar).
-  Widget _build3DGateway(BuildContext context) {
-    return WbTapScale(
-      onTap: () => Navigator.of(
-        context,
-      ).push(MaterialPageRoute(builder: (_) => const _MerkabaGatewayScreen())),
-      child: Container(
-        padding: const EdgeInsets.all(16),
-        decoration: WBBoxDecoration(
-          world: WBWorld.ursprung,
-          gradient: LinearGradient(
-            colors: [
-              _cyan.withValues(alpha: 0.16),
-              _cyan.withValues(alpha: 0.04),
-            ],
-          ),
-          borderRadius: BorderRadius.circular(16),
-          border: Border.all(color: _cyan.withValues(alpha: 0.30)),
-        ),
-        child: Row(
-          children: [
-            Container(
-              width: 46,
-              height: 46,
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                color: _cyan.withValues(alpha: 0.15),
-              ),
-              child: const Icon(
-                Icons.view_in_ar_rounded,
-                color: _cyan,
-                size: 24,
-              ),
-            ),
-            const SizedBox(width: 14),
-            const Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    '3D-GATEWAY',
-                    style: TextStyle(
-                      color: _cyan,
-                      fontSize: 10,
-                      letterSpacing: 0,
-                      fontWeight: FontWeight.w700,
-                    ),
-                  ),
-                  SizedBox(height: 3),
-                  Text(
-                    'Merkaba interaktiv erkunden',
-                    style: TextStyle(
-                      color: Colors.white,
-                      fontSize: 14,
-                      fontWeight: FontWeight.w600,
-                    ),
-                  ),
-                  Text(
-                    'Drehen, zoomen - Heilige Geometrie in 3D',
-                    style: TextStyle(color: Colors.white54, fontSize: 11),
-                  ),
-                ],
-              ),
-            ),
-            Icon(
-              Icons.arrow_forward_ios_rounded,
-              color: _cyan.withValues(alpha: 0.7),
-              size: 14,
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-
-  Widget _buildHeroSection() {
-    final percent = _totalCount > 0 ? _completedCount / _totalCount : 0.0;
-    return Container(
-      decoration: WBBoxDecoration(
-        world: WBWorld.ursprung,
-        borderRadius: BorderRadius.circular(20),
-        gradient: LinearGradient(
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-          colors: [_surface, _cyan.withValues(alpha: 0.08), _bgDeep],
-        ),
-        border: Border.all(color: _cyan.withValues(alpha: 0.30)),
-        boxShadow: [
-          BoxShadow(
-            color: _cyan.withValues(alpha: 0.20),
-            blurRadius: 50,
-            offset: const Offset(0, 14),
-          ),
-        ],
-      ),
-      child: ClipRRect(
-        borderRadius: BorderRadius.circular(20),
-        child: Stack(
-          children: [
-            // Ambient Welt-Orb als Lichtanker (hinter dem Content).
-            Positioned(
-              top: -34,
-              right: -24,
-              child: IgnorePointer(
-                child: Opacity(
-                  opacity: 0.42,
-                  child: WBWorldOrb(world: WBWorld.ursprung, size: 130),
-                ),
-              ),
-            ),
-            Padding(
-              padding: const EdgeInsets.all(24),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Row(
-                    children: [
-                      Container(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 10,
-                          vertical: 4,
-                        ),
-                        decoration: WBBoxDecoration(
-                          world: WBWorld.ursprung,
-                          color: _cyan.withValues(alpha: 0.15),
-                          borderRadius: BorderRadius.circular(20),
-                          border: Border.all(
-                            color: _cyan.withValues(alpha: 0.5),
-                          ),
-                        ),
-                        child: const Text(
-                          'Welt IV · CIA Quanten-Code',
-                          style: TextStyle(
-                            fontSize: 9,
-                            letterSpacing: 0,
-                            color: _cyan,
-                            fontWeight: FontWeight.w700,
-                          ),
-                        ),
-                      ),
-                      const Spacer(),
-                      if (!_loading)
-                        Text(
-                          '$_completedCount / $_totalCount',
-                          style: const TextStyle(
-                            color: _cyan,
-                            fontSize: 13,
-                            fontWeight: FontWeight.w700,
-                          ),
-                        )
-                      else
-                        const Icon(Icons.bolt, color: _cyanAccent, size: 18),
-                    ],
-                  ),
-                  const SizedBox(height: 16),
-                  Text(
-                    'Ursprung',
-                    style: GoogleFonts.inter(
-                      fontWeight: FontWeight.w200,
-                      fontSize: 36,
-                      letterSpacing: 0,
-                      color: Colors.white,
-                    ),
-                  ),
-                  const SizedBox(height: 6),
-                  Text(
-                    'Kehre zum Ursprung zurück',
-                    style: TextStyle(
-                      fontSize: 14,
-                      color: _cyan,
-                      fontWeight: FontWeight.w400,
-                      letterSpacing: 0,
-                    ),
-                  ),
-                  const SizedBox(height: 16),
-                  Text(
-                    'Bewusstsein ist der Ursprung der Realität. '
-                    'Entdecke die deklassifizierten CIA-Programme — '
-                    'Gateway Process, Project Stargate, Remote Viewing — '
-                    'und werde Architekt deiner eigenen Wirklichkeit.',
-                    style: TextStyle(
-                      fontSize: 13,
-                      color: Colors.white.withValues(alpha: 0.65),
-                      height: 1.6,
-                    ),
-                  ),
-                  if (!_loading && _totalCount > 0) ...[
-                    const SizedBox(height: 18),
-                    ClipRRect(
-                      borderRadius: BorderRadius.circular(8),
-                      child: LinearProgressIndicator(
-                        value: percent,
-                        minHeight: 6,
-                        backgroundColor: _cyan.withValues(alpha: 0.1),
-                        valueColor: const AlwaysStoppedAnimation(_cyan),
-                      ),
-                    ),
-                    const SizedBox(height: 6),
-                    Text(
-                      '${(percent * 100).round()}% zum Ursprung erwacht',
-                      style: TextStyle(
-                        color: Colors.white.withValues(alpha: 0.5),
-                        fontSize: 11,
-                      ),
-                    ),
-                  ],
-                ],
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-
-  Widget _buildMentorButton(BuildContext context) {
-    return Column(
-      children: [
-        MentorHeroCard(
-          world: 'ursprung',
-          mentorName: 'Alchemist',
-          tagline: 'Bewusstsein - Quanten - Realität',
-          icon: Icons.all_inclusive_rounded,
-          onTap: () => Navigator.push(
-            context,
-            MaterialPageRoute(
-              builder: (_) => const MentorSessionScreen(
-                personality: MentorPersonality.alchemist,
-                world: 'ursprung',
-              ),
-            ),
-          ),
-        ),
-      ],
-    );
-  }
-
-  // ── KERN-TOOL: Zeitleiste der Menschheitsursprünge ──
-  Widget _buildTimelineCard(BuildContext context) {
-    return Material(
-      color: Colors.transparent,
-      child: InkWell(
-        borderRadius: BorderRadius.circular(18),
-        onTap: () => Navigator.push(
-          context,
-          MaterialPageRoute(builder: (_) => const UrsprungTimelineScreen()),
-        ),
-        child: Container(
-          padding: const EdgeInsets.all(18),
-          decoration: WBBoxDecoration(
-            world: WBWorld.ursprung,
-            borderRadius: BorderRadius.circular(18),
-            gradient: LinearGradient(
-              begin: Alignment.topLeft,
-              end: Alignment.bottomRight,
-              colors: [
-                _cyan.withValues(alpha: 0.18),
-                _cyan.withValues(alpha: 0.05),
-                _surface,
-              ],
-            ),
-            border: Border.all(
-              color: _cyan.withValues(alpha: 0.45),
-              width: 1.2,
-            ),
-            boxShadow: [
-              BoxShadow(
-                color: _cyan.withValues(alpha: 0.15),
-                blurRadius: 26,
-                offset: const Offset(0, 8),
-              ),
-            ],
-          ),
-          child: Row(
-            children: [
-              Container(
-                width: 52,
-                height: 52,
-                alignment: Alignment.center,
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  color: _cyan.withValues(alpha: 0.15),
-                  border: Border.all(color: _cyan.withValues(alpha: 0.5)),
-                ),
-                child: const Text('🕰️', style: TextStyle(fontSize: 26)),
-              ),
-              const SizedBox(width: 16),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    const Text(
-                      'Zeitleiste der Menschheitsursprünge',
-                      style: TextStyle(
-                        color: Colors.white,
-                        fontSize: 16,
-                        fontWeight: FontWeight.w700,
-                      ),
-                    ),
-                    const SizedBox(height: 4),
-                    Text(
-                      'Schöpfungsmythen, Urkulturen & offene Fragen -- '
-                      'interaktiv von den Anfängen bis heute.',
-                      style: TextStyle(
-                        color: Colors.white.withValues(alpha: 0.6),
-                        fontSize: 12,
-                        height: 1.4,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-              Icon(
-                Icons.chevron_right,
-                color: _cyan.withValues(alpha: 0.7),
-                size: 22,
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-
-  // Delegates to the shared WbActionTile (Feature A2) so tool rows match the
-  // other worlds: icon-badge + title + subtitle + chevron (was a bespoke
-  // "ÖFFNEN" badge before).
-  Widget _buildToolCard({
-    required BuildContext context,
-    required String photo,
-    required String emoji,
-    required String title,
-    required String subtitle,
-    required WidgetBuilder builder,
-  }) {
-    return WbActionTile(
-      photo: wbToolPhoto('ursprung_$photo'),
-      emoji: emoji,
-      title: title,
-      subtitle: subtitle,
-      accent: _cyan,
-      surface: _surface,
-      onTap: () => Navigator.push(context, MaterialPageRoute(builder: builder)),
-    );
-  }
-
-  // ── Branch progress horizontal scroll (dynamisch) ──
-  Widget _buildBranchProgressSection() {
-    if (_loading) return _buildSkeletonRow();
-    if (_error != null) return _buildErrorCard(_error!);
-
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        _sectionLabel('Zweige', trailing: '5 Pfade · 25 Module'),
-        const SizedBox(height: 14),
-        SizedBox(
-          height: 130,
-          child: ListView.separated(
-            scrollDirection: Axis.horizontal,
-            itemCount: _branchOrder.length,
-            separatorBuilder: (_, __) => const SizedBox(width: 12),
-            itemBuilder: (_, i) {
-              final key = _branchOrder[i];
-              final name = _branchTitles[key] ?? key;
-              final modules = _branches[key] ?? const [];
-              final completed =
-                  modules.where((m) => m['is_completed'] == true).length;
-              final total = modules.length;
-              final percent = total > 0 ? completed / total : 0.0;
-              final allDone = total > 0 && completed == total;
-              return GestureDetector(
-                onTap: _openAllModules,
-                child: Container(
-                  width: 150,
-                  padding: const EdgeInsets.all(12),
-                  decoration: WBBoxDecoration(
-                    world: WBWorld.ursprung,
-                    borderRadius: BorderRadius.circular(16),
-                    gradient: LinearGradient(
-                      begin: Alignment.topLeft,
-                      end: Alignment.bottomRight,
-                      colors: [
-                        _surface.withValues(alpha: 0.95),
-                        Color.lerp(
-                          _surface,
-                          _cyan,
-                          0.07,
-                        )!
-                            .withValues(alpha: 0.9),
-                      ],
-                    ),
-                    border: Border.all(
-                      color: allDone
-                          ? _cyan.withValues(alpha: 0.55)
-                          : _cyan.withValues(alpha: 0.18),
-                    ),
-                    boxShadow: [
-                      BoxShadow(
-                        color: Colors.black.withValues(alpha: 0.35),
-                        blurRadius: 16,
-                        offset: const Offset(0, 6),
-                      ),
-                      BoxShadow(
-                        color: _cyan.withValues(alpha: allDone ? 0.22 : 0.10),
-                        blurRadius: 22,
-                        spreadRadius: -2,
-                        offset: const Offset(0, 4),
-                      ),
-                    ],
-                  ),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Row(
-                        children: [
-                          Container(
-                            width: 32,
-                            height: 32,
-                            decoration: BoxDecoration(
-                              shape: BoxShape.circle,
-                              color: _cyan.withValues(alpha: 0.15),
-                              border: Border.all(
-                                color: _cyan.withValues(alpha: 0.4),
-                              ),
-                            ),
-                            child: Icon(
-                              _branchIcons[key] ?? Icons.folder,
-                              color: _cyan,
-                              size: 16,
-                            ),
-                          ),
-                          const Spacer(),
-                          if (allDone)
-                            const Icon(Icons.verified, color: _cyan, size: 18),
-                        ],
-                      ),
-                      const SizedBox(height: 8),
-                      Text(
-                        name,
-                        maxLines: 2,
-                        overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(
-                          color: Colors.white,
-                          fontSize: 12,
-                          fontWeight: FontWeight.w600,
-                          height: 1.3,
-                        ),
-                      ),
-                      const Spacer(),
-                      ClipRRect(
-                        borderRadius: BorderRadius.circular(4),
-                        child: LinearProgressIndicator(
-                          value: percent,
-                          minHeight: 4,
-                          backgroundColor: _cyan.withValues(alpha: 0.1),
-                          valueColor: const AlwaysStoppedAnimation(_cyan),
-                        ),
-                      ),
-                      const SizedBox(height: 4),
-                      Text(
-                        '$completed / $total',
-                        style: TextStyle(
-                          color: Colors.white.withValues(alpha: 0.55),
-                          fontSize: 10,
-                          fontWeight: FontWeight.w600,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              );
-            },
-          ),
-        ),
-      ],
-    );
-  }
-
-  // ── Next module card ──
-  Widget _buildNextModuleSection() {
-    if (_loading) return const SizedBox.shrink();
-    final next = _nextModule;
-    if (next == null) {
-      if (_totalCount > 0 && _completedCount == _totalCount) {
-        return _buildCompletionCard();
-      }
-      return const SizedBox.shrink();
-    }
-    final code = (next['module_code'] as String?) ?? '';
-    final title = (next['title'] as String?) ?? '';
-    final branchKey = (next['branch'] as String?) ?? '';
-    final branch = _branchTitles[branchKey] ?? branchKey;
-    final subtitle = (next['subtitle'] as String?) ?? '';
-    final isBoss = next['is_boss_module'] == true;
-    final xp = (next['xp_reward'] as num?)?.toInt() ?? 50;
-
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        _sectionLabel('Nächstes Modul'),
-        const SizedBox(height: 14),
-        GestureDetector(
-          onTap: () => _openLesson(code),
-          child: Container(
-            padding: const EdgeInsets.all(20),
-            decoration: WBBoxDecoration(
-              world: WBWorld.ursprung,
-              borderRadius: BorderRadius.circular(18),
-              gradient: LinearGradient(
-                begin: Alignment.topLeft,
-                end: Alignment.bottomRight,
-                colors: [
-                  _cyan.withValues(alpha: 0.22),
-                  _cyan.withValues(alpha: 0.06),
-                  _surface,
-                ],
-              ),
-              border: Border.all(
-                color: _cyan.withValues(alpha: 0.55),
-                width: 1.4,
-              ),
-              boxShadow: [
-                BoxShadow(
-                  color: _cyan.withValues(alpha: 0.18),
-                  blurRadius: 30,
-                  offset: const Offset(0, 10),
-                ),
-              ],
-            ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Row(
-                  children: [
-                    Container(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 8,
-                        vertical: 3,
-                      ),
-                      decoration: WBBoxDecoration(
-                        world: WBWorld.ursprung,
-                        color: _cyan.withValues(alpha: 0.2),
-                        borderRadius: BorderRadius.circular(4),
-                      ),
-                      child: Text(
-                        code,
-                        style: const TextStyle(
-                          color: _cyan,
-                          fontSize: 10,
-                          fontWeight: FontWeight.w800,
-                          letterSpacing: 0,
-                        ),
-                      ),
-                    ),
-                    if (isBoss) ...[
-                      const SizedBox(width: 6),
-                      Container(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 6,
-                          vertical: 2,
-                        ),
-                        decoration: WBBoxDecoration(
-                          world: WBWorld.ursprung,
-                          gradient: const LinearGradient(
-                            colors: [_cyan, _cyanAccent],
-                          ),
-                          borderRadius: BorderRadius.circular(4),
-                        ),
-                        child: const Text(
-                          'Boss',
-                          style: TextStyle(
-                            color: Colors.black,
-                            fontSize: 9,
-                            fontWeight: FontWeight.w900,
-                            letterSpacing: 0,
-                          ),
-                        ),
-                      ),
-                    ],
-                    const Spacer(),
-                    const Icon(Icons.play_circle_fill, color: _cyan, size: 26),
-                  ],
-                ),
-                const SizedBox(height: 12),
-                Text(
-                  branch,
-                  style: TextStyle(
-                    color: _cyan.withValues(alpha: 0.85),
-                    fontSize: 10,
-                    fontWeight: FontWeight.w700,
-                    letterSpacing: 0,
-                  ),
-                ),
-                const SizedBox(height: 4),
-                Text(
-                  title,
-                  style: const TextStyle(
-                    color: Colors.white,
-                    fontSize: 18,
-                    fontWeight: FontWeight.w700,
-                    height: 1.3,
-                  ),
-                ),
-                if (subtitle.isNotEmpty) ...[
-                  const SizedBox(height: 4),
-                  Text(
-                    subtitle,
-                    style: TextStyle(
-                      color: Colors.white.withValues(alpha: 0.6),
-                      fontSize: 12,
-                      fontStyle: FontStyle.italic,
-                    ),
-                  ),
-                ],
-                const SizedBox(height: 14),
-                Row(
-                  children: [
-                    Icon(
-                      Icons.bolt,
-                      color: _cyan.withValues(alpha: 0.85),
-                      size: 16,
-                    ),
-                    const SizedBox(width: 4),
-                    Text(
-                      '+$xp XP',
-                      style: const TextStyle(
-                        color: _cyan,
-                        fontSize: 13,
-                        fontWeight: FontWeight.w800,
-                      ),
-                    ),
-                    const Spacer(),
-                    Text(
-                      'Jetzt beginnen',
-                      style: TextStyle(
-                        color: _cyan.withValues(alpha: 0.9),
-                        fontSize: 12,
-                        fontWeight: FontWeight.w700,
-                        letterSpacing: 0,
-                      ),
-                    ),
-                  ],
-                ),
-              ],
-            ),
-          ),
-        ),
-      ],
-    );
-  }
-
-  // ── Last completed ──
-  Widget _buildLastCompletedSection() {
-    if (_loading) return const SizedBox.shrink();
-    final list = _lastCompleted;
-    if (list.isEmpty) return const SizedBox.shrink();
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        _sectionLabel('Zuletzt abgeschlossen'),
-        const SizedBox(height: 14),
-        for (final m in list)
-          Padding(
-            padding: const EdgeInsets.only(bottom: 10),
-            child: _buildCompletedTile(m),
-          ),
-      ],
-    );
-  }
-
-  Widget _buildCompletedTile(Map<String, dynamic> m) {
-    final code = (m['module_code'] as String?) ?? '';
-    final title = (m['title'] as String?) ?? '';
-    final branchKey = (m['branch'] as String?) ?? '';
-    final icon = _branchIcons[branchKey] ?? Icons.school;
-
-    return Material(
-      color: Colors.transparent,
-      child: InkWell(
-        onTap: () => _openLesson(code),
-        borderRadius: BorderRadius.circular(12),
-        child: Container(
-          padding: const EdgeInsets.all(12),
-          decoration: WBBoxDecoration(
-            world: WBWorld.ursprung,
-            borderRadius: BorderRadius.circular(12),
-            color: _surface.withValues(alpha: 0.5),
-            border: Border.all(color: _cyan.withValues(alpha: 0.2)),
-          ),
-          child: Row(
-            children: [
-              Container(
-                width: 38,
-                height: 38,
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  color: const Color(0xFF1B5E20).withValues(alpha: 0.4),
-                  border: Border.all(
-                    color: Colors.greenAccent.withValues(alpha: 0.5),
-                  ),
-                ),
-                child: Icon(
-                  icon,
-                  color: Colors.greenAccent.withValues(alpha: 0.9),
-                  size: 18,
-                ),
-              ),
-              const SizedBox(width: 12),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Row(
-                      children: [
-                        Text(
-                          code,
-                          style: TextStyle(
-                            color: _cyan.withValues(alpha: 0.85),
-                            fontSize: 10,
-                            fontWeight: FontWeight.w800,
-                            letterSpacing: 0,
-                          ),
-                        ),
-                        const SizedBox(width: 8),
-                        const Icon(
-                          Icons.check_circle,
-                          color: Colors.greenAccent,
-                          size: 14,
-                        ),
-                      ],
-                    ),
-                    const SizedBox(height: 4),
-                    Text(
-                      title,
-                      style: const TextStyle(
-                        color: Colors.white,
-                        fontWeight: FontWeight.w600,
-                        fontSize: 13,
-                      ),
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                    ),
-                  ],
-                ),
-              ),
-              Icon(
-                Icons.chevron_right,
-                color: _cyan.withValues(alpha: 0.5),
-                size: 18,
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-
-  Widget _buildCompletionCard() {
-    return Container(
-      padding: const EdgeInsets.all(20),
-      decoration: WBBoxDecoration(
-        world: WBWorld.ursprung,
-        borderRadius: BorderRadius.circular(18),
-        gradient: const LinearGradient(colors: [_cyan, _cyanAccent]),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          const Row(
-            children: [
-              Icon(Icons.emoji_events, color: Colors.black, size: 28),
-              SizedBox(width: 10),
-              Text(
-                'Ursprung erwacht',
-                style: TextStyle(
-                  color: Colors.black,
-                  fontSize: 16,
-                  fontWeight: FontWeight.w900,
-                  letterSpacing: 0,
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(height: 8),
-          Text(
-            'Du hast alle 25 Module des CIA-Quanten-Codes gemeistert. '
-            'Du bist Architekt deiner eigenen Wirklichkeit.',
-            style: TextStyle(
-              color: Colors.black.withValues(alpha: 0.8),
-              fontSize: 13,
-              fontWeight: FontWeight.w500,
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildSkeletonRow() {
-    return SizedBox(
-      height: 130,
-      child: ListView.separated(
-        scrollDirection: Axis.horizontal,
-        itemCount: 5,
-        separatorBuilder: (_, __) => const SizedBox(width: 12),
-        itemBuilder: (_, __) => Container(
-          width: 150,
-          decoration: WBBoxDecoration(
-            world: WBWorld.ursprung,
-            borderRadius: BorderRadius.circular(14),
-            color: _surface.withValues(alpha: 0.4),
-            border: Border.all(color: _cyan.withValues(alpha: 0.1)),
-          ),
-          child: Center(
-            child: SizedBox(
-              width: 18,
-              height: 18,
-              child: CircularProgressIndicator(
-                strokeWidth: 2,
-                color: _cyan.withValues(alpha: 0.4),
-              ),
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-
-  Widget _buildErrorCard(String err) {
-    return Container(
-      padding: const EdgeInsets.all(14),
-      decoration: WBBoxDecoration(
-        world: WBWorld.ursprung,
-        borderRadius: BorderRadius.circular(12),
-        color: Colors.red.withValues(alpha: 0.1),
-        border: Border.all(color: Colors.redAccent.withValues(alpha: 0.4)),
-      ),
-      child: Row(
-        children: [
-          const Icon(Icons.error_outline, color: Colors.redAccent),
-          const SizedBox(width: 10),
-          Expanded(
-            child: Text(
-              'Module konnten nicht geladen werden.',
-              style: TextStyle(
-                color: Colors.white.withValues(alpha: 0.8),
-                fontSize: 12,
-              ),
-            ),
-          ),
-          TextButton(
-            onPressed: _fetch,
-            child: const Text('Erneut', style: TextStyle(color: _cyan)),
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildCiaFooter() {
-    return Container(
-      padding: const EdgeInsets.all(16),
-      decoration: WBBoxDecoration(
-        world: WBWorld.ursprung,
-        borderRadius: BorderRadius.circular(14),
-        color: _surface.withValues(alpha: 0.5),
-        border: Border.all(color: _cyan.withValues(alpha: 0.15)),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            children: [
-              Icon(
-                Icons.shield_outlined,
-                color: _cyan.withValues(alpha: 0.7),
-                size: 16,
-              ),
-              const SizedBox(width: 8),
-              Expanded(
-                child: Text(
-                  'Basierend auf deklassifizierten CIA-Dokumenten',
-                  style: TextStyle(
-                    color: _cyan.withValues(alpha: 0.7),
-                    fontSize: 9,
-                    letterSpacing: 0,
-                    fontWeight: FontWeight.w700,
-                  ),
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(height: 10),
-          Text(
-            '• Gateway Process Report — Lt. Col. Wayne McDonnell, 1983\n'
-            '• Project Stargate / SCANATE / GRILL FLAME / STAR GATE\n'
-            '• Coordinate Remote Viewing — Ingo Swann (1971-1995)\n'
-            '• Hemi-Sync Research — Monroe Institute',
-            style: TextStyle(
-              color: Colors.white.withValues(alpha: 0.5),
-              fontSize: 11,
-              height: 1.6,
-            ),
-          ),
-          const SizedBox(height: 8),
-          Text(
-            'Volltexte: cia.gov/readingroom (FOIA-freigegeben)',
-            style: TextStyle(
-              color: _cyanAccent.withValues(alpha: 0.6),
-              fontSize: 10.5,
-              fontStyle: FontStyle.italic,
-            ),
-          ),
-        ],
-      ),
+    return const Text(
+      'Grundlage sind freigegebene Dokumente der CIA: der Bericht zum Gateway '
+      'Process von Lt. Col. Wayne McDonnell (1983), das Projekt Stargate mit '
+      'seinen Vorläufern SCANATE und GRILL FLAME, die Arbeit von Ingo Swann '
+      'zur Fernwahrnehmung und die Hemi-Sync-Forschung des Monroe Institute. '
+      'Die Volltexte stehen auf cia.gov/readingroom.',
+      style: TextStyle(color: Colors.white60, fontSize: 14, height: 1.5),
     );
   }
 }
 
-/// Vollbild-Merkaba (3D-Gateway). forceEnable -> Tier-Gate aus, Reduce-Motion
-/// bleibt aktiv; sonst Fallback-Hinweis.
-class _MerkabaGatewayScreen extends StatelessWidget {
-  const _MerkabaGatewayScreen();
+/// Merkaba turned by hand.
+class _MerkabaScreen extends StatelessWidget {
+  const _MerkabaScreen();
 
   @override
   Widget build(BuildContext context) {
     return WBScaffold(
       world: WBWorld.ursprung,
-      backgroundColor: const Color(0xFF000004),
-      appBar: AppBar(
-        flexibleSpace: const WBAppBarWall(world: WBWorld.ursprung),
-        backgroundColor: Colors.transparent,
-        elevation: 0,
-        foregroundColor: Colors.white,
-        title: const Text('Merkaba - Gateway'),
-      ),
+      appBar: const WBGlassAppBar(world: WBWorld.ursprung, title: 'Merkaba'),
       body: const WBTurntableStage(
         atlas: 'assets/models/turntables/sacred_merkaba.webp',
         semanticLabel: '3D-Merkaba',

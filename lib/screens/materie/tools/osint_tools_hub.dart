@@ -9,7 +9,7 @@ import '../../../theme/wb_cinematic_tokens.dart';
 import '../../../widgets/cinematic/wb_glass_app_bar.dart';
 import '../../../widgets/wb/wb_box_decoration.dart';
 import '../../../widgets/wb/wb_photo_tile.dart';
-import '../../../widgets/wb/wb_remote_picture.dart';
+import '../../../widgets/wb/wb_tabs.dart';
 import '../conspiracy_network_screen.dart';
 import '../kaninchenbau/screens/investigation_board_screen.dart';
 import 'ai_detector_tool.dart';
@@ -40,7 +40,7 @@ import 'world_event_radar_screen.dart';
 
 const _ink = Colors.white;
 const _inkSoft = Color(0xFFC4BCBC);
-const _accent = Color(0xFFEB6965);
+const _accent = Color(0xFF7DA7FF);
 
 /// One tool: a tab of a tile. [id] is also the key of its search history.
 class MaterieTool {
@@ -449,7 +449,8 @@ class _MaterieToolHostState extends State<MaterieToolHost> {
                     Expanded(
                       child: widget.tile.tools.length < 2
                           ? const SizedBox()
-                          : MaterieTabs(
+                          : WBTabs(
+                              world: WBWorld.materie,
                               labels: [
                                 for (final t in widget.tile.tools) t.name,
                               ],
@@ -463,70 +464,6 @@ class _MaterieToolHostState extends State<MaterieToolHost> {
                       onPressed: _help,
                     ),
                   ],
-                ),
-              ),
-            ),
-        ],
-      ),
-    );
-  }
-}
-
-/// Row of tabs that scrolls sideways when the names need more room.
-class MaterieTabs extends StatelessWidget {
-  const MaterieTabs({
-    super.key,
-    required this.labels,
-    required this.selected,
-    required this.onSelected,
-  });
-
-  final List<String> labels;
-  final int selected;
-  final ValueChanged<int> onSelected;
-
-  @override
-  Widget build(BuildContext context) {
-    return SingleChildScrollView(
-      scrollDirection: Axis.horizontal,
-      child: Row(
-        children: [
-          for (var i = 0; i < labels.length; i++)
-            Padding(
-              padding: const EdgeInsets.only(right: 8),
-              child: Semantics(
-                button: true,
-                selected: i == selected,
-                child: GestureDetector(
-                  behavior: HitTestBehavior.opaque,
-                  onTap: () {
-                    HapticFeedback.selectionClick();
-                    onSelected(i);
-                  },
-                  child: Container(
-                    constraints: const BoxConstraints(minHeight: 44),
-                    padding: const EdgeInsets.symmetric(horizontal: 16),
-                    alignment: Alignment.center,
-                    decoration: WBBoxDecoration(
-                      world: WBWorld.materie,
-                      color: i == selected
-                          ? const Color(0xFF5A2422)
-                          : const Color(0xFF17181B),
-                      borderRadius: BorderRadius.circular(12),
-                      border: Border.all(
-                        color: i == selected ? _accent : Colors.white24,
-                      ),
-                    ),
-                    child: Text(
-                      labels[i],
-                      style: TextStyle(
-                        color: _ink,
-                        fontSize: 14,
-                        fontWeight:
-                            i == selected ? FontWeight.w600 : FontWeight.w400,
-                      ),
-                    ),
-                  ),
                 ),
               ),
             ),
@@ -560,24 +497,9 @@ class OsintToolsHub extends StatelessWidget {
       ),
       body: CustomScrollView(
         slivers: [
-          SliverToBoxAdapter(
-            child: Padding(
-              padding: const EdgeInsets.fromLTRB(12, 12, 12, 0),
-              child: ClipRRect(
-                borderRadius: BorderRadius.circular(16),
-                child: WBRemotePicture(
-                  wbToolPhoto('materie_schreibtisch'),
-                  width: MediaQuery.sizeOf(context).width,
-                  height: 140,
-                  fit: BoxFit.cover,
-                  fallback: const ColoredBox(color: Color(0xFF15161A)),
-                ),
-              ),
-            ),
-          ),
           const SliverToBoxAdapter(
             child: Padding(
-              padding: EdgeInsets.fromLTRB(16, 14, 16, 4),
+              padding: EdgeInsets.fromLTRB(20, 12, 20, 4),
               child: Text(
                 'Hier prüfst du eine einzelne Sache selbst. Für alles zu einem '
                 'Thema auf einmal nimm die Recherche.',
@@ -586,29 +508,19 @@ class OsintToolsHub extends StatelessWidget {
             ),
           ),
           SliverPadding(
-            padding: const EdgeInsets.fromLTRB(12, 12, 12, 32),
-            sliver: SliverGrid(
-              gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
-                maxCrossAxisExtent: 260,
-                crossAxisSpacing: 10,
-                mainAxisSpacing: 10,
-                childAspectRatio: 1.05,
-              ),
-              delegate: SliverChildBuilderDelegate(
-                childCount: kMaterieTools.length,
-                (context, i) {
-                  final t = kMaterieTools[i];
-                  return WBPhotoTile(
-                    photo: wbToolPhoto('materie_${t.photo}'),
-                    world: WBWorld.materie,
-                    icon: t.icon,
-                    label: t.label,
-                    sub: t.sub,
-                    onTap: () =>
-                        openMaterieTool(context, t.tools.first.id),
-                  );
-                },
-              ),
+            padding: const EdgeInsets.fromLTRB(20, 12, 20, 32),
+            sliver: SliverList.builder(
+              itemCount: kMaterieTools.length,
+              itemBuilder: (context, i) {
+                final t = kMaterieTools[i];
+                return WBPhotoRow(
+                  photo: wbToolPhoto('materie_${t.photo}'),
+                  icon: t.icon,
+                  label: t.label,
+                  sub: t.sub,
+                  onTap: () => openMaterieTool(context, t.tools.first.id),
+                );
+              },
             ),
           ),
         ],

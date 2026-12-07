@@ -13,7 +13,10 @@ import '../../../../widgets/cinematic/wb_glass_app_bar.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
 
 class MyInvestigationsScreen extends StatefulWidget {
-  const MyInvestigationsScreen({super.key});
+  const MyInvestigationsScreen({super.key, this.embedded = false});
+
+  /// Inside another page, without its own bar.
+  final bool embedded;
 
   @override
   State<MyInvestigationsScreen> createState() => _MyInvestigationsScreenState();
@@ -42,39 +45,27 @@ class _MyInvestigationsScreenState extends State<MyInvestigationsScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final list = RefreshIndicator(
+      color: KbDesign.neonRedSoft,
+      onRefresh: _load,
+      child: _loading
+          ? const WBLoading(world: WBWorld.materie)
+          : _items.isEmpty
+              ? _buildEmpty()
+              : ListView.builder(
+                  padding: const EdgeInsets.all(16),
+                  itemCount: _items.length,
+                  itemBuilder: (_, i) => _buildItem(_items[i]),
+                ),
+    );
+    if (widget.embedded) return list;
     return WBScaffold(
       world: WBWorld.materie,
-      backgroundColor: const Color(0xFF070808),
-      appBar: WBGlassAppBar(
+      appBar: const WBGlassAppBar(
         world: WBWorld.materie,
-        titleWidget: Row(
-          children: [
-            Icon(Icons.bookmark, color: KbDesign.neonRedSoft, size: 22),
-            const SizedBox(width: 10),
-            const Text(
-              'Meine Ermittlungen',
-              style: TextStyle(
-                color: Colors.white,
-                fontSize: 17,
-                fontWeight: FontWeight.w500,
-              ),
-            ),
-          ],
-        ),
+        title: 'Meine Fälle',
       ),
-      body: RefreshIndicator(
-        color: KbDesign.neonRedSoft,
-        onRefresh: _load,
-        child: _loading
-            ? const WBLoading(world: WBWorld.materie)
-            : _items.isEmpty
-                ? _buildEmpty()
-                : ListView.builder(
-                    padding: const EdgeInsets.all(16),
-                    itemCount: _items.length,
-                    itemBuilder: (_, i) => _buildItem(_items[i]),
-                  ),
-      ),
+      body: list,
     );
   }
 

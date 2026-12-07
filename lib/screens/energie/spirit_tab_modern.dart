@@ -8,6 +8,7 @@ import '../../services/recent_tools_service.dart';
 import 'package:flutter/foundation.dart' show kDebugMode, debugPrint;
 import '../../widgets/favorite_button.dart';
 import '../../widgets/wb/wb_material_surface.dart';
+import '../../widgets/wb/wb_photo_tile.dart';
 import '../../widgets/wb/wb_remote_picture.dart';
 import 'spirit_diary_screen.dart';
 import 'spirit_people_screen.dart';
@@ -952,7 +953,7 @@ class _SpiritTabModernState extends State<SpiritTabModern>
                                 _buildOwnSliver(),
                                 _buildCategoryFilterSliver(),
                               ],
-                              _buildToolsGrid(),
+                              _buildToolList(),
                               const SliverPadding(
                                 padding: EdgeInsets.only(bottom: 120),
                               ),
@@ -1413,7 +1414,7 @@ class _SpiritTabModernState extends State<SpiritTabModern>
     );
   }
 
-  Widget _buildToolsGrid() {
+  Widget _buildToolList() {
     final tools = _filteredTools;
     if (tools.isEmpty) {
       return const SliverToBoxAdapter(
@@ -1428,18 +1429,10 @@ class _SpiritTabModernState extends State<SpiritTabModern>
       );
     }
     return SliverPadding(
-      padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
-      sliver: SliverGrid(
-        gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
-          maxCrossAxisExtent: 230,
-          childAspectRatio: 0.82,
-          crossAxisSpacing: 12,
-          mainAxisSpacing: 14,
-        ),
-        delegate: SliverChildBuilderDelegate(
-          (context, index) => _buildToolCard(tools[index]),
-          childCount: tools.length,
-        ),
+      padding: const EdgeInsets.fromLTRB(20, 8, 12, 0),
+      sliver: SliverList.builder(
+        itemCount: tools.length,
+        itemBuilder: (context, index) => _buildToolRow(tools[index]),
       ),
     );
   }
@@ -1467,125 +1460,25 @@ class _SpiritTabModernState extends State<SpiritTabModern>
     if (mounted) setState(() {});
   }
 
-  Widget _buildToolCard(Map<String, dynamic> tool) {
+  Widget _buildToolRow(Map<String, dynamic> tool) {
     final title = tool['title'] as String;
     final info = kSpiritToolInfo[title]!;
     final name = info.name ?? title;
-    final emoji = ColoredBox(
-      color: _card,
-      child: Align(
-        alignment: const Alignment(0, -0.4),
-        child: WBEmojiIcon(tool['iconEmoji'] as String, size: 56),
-      ),
-    );
-    final photo = spiritToolPhoto(title);
-    return WBPressable(
+    return WBPhotoRow(
+      photo: spiritToolPhoto(title) ?? 'assets/images/spirit/header.webp',
+      icon: Icons.auto_awesome_rounded,
+      label: name,
+      sub: info.subtitle,
       onTap: () => _openTool(tool),
-      child: DecoratedBox(
-        decoration: WBBoxDecoration(
-          world: WBWorld.energie,
-          borderRadius: BorderRadius.circular(20),
-          boxShadow: const [
-            BoxShadow(
-              color: Color(0xB3000000),
-              blurRadius: 14,
-              offset: Offset(0, 8),
-            ),
-          ],
-        ),
-        child: LayoutBuilder(
-          builder: (_, box) => Stack(
-            fit: StackFit.expand,
-            children: [
-              Padding(
-                padding: const EdgeInsets.all(1.5),
-                child: ClipRRect(
-                  borderRadius: BorderRadius.circular(19),
-                  child: photo == null
-                      ? emoji
-                      : WBRemotePicture(
-                          photo,
-                          width: box.maxWidth,
-                          height: box.maxHeight,
-                          fit: BoxFit.cover,
-                          fallback: emoji,
-                        ),
-                ),
-              ),
-              // Only as dark as the label needs.
-              Padding(
-                padding: const EdgeInsets.all(1.5),
-                child: DecoratedBox(
-                  decoration: WBBoxDecoration(
-                    world: WBWorld.energie,
-                    borderRadius: BorderRadius.circular(19),
-                    gradient: const LinearGradient(
-                      begin: Alignment.topCenter,
-                      end: Alignment.bottomCenter,
-                      colors: [
-                        Color(0x00000000),
-                        Color(0xB80B0712),
-                        Color(0xE60B0712),
-                      ],
-                      stops: [0.48, 0.74, 1],
-                    ),
-                  ),
-                ),
-              ),
-              const IgnorePointer(
-                child: WBMaterialSurface(WBMaterial.brassFrame),
-              ),
-              Positioned(
-                left: 14,
-                right: 12,
-                bottom: 13,
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      name,
-                      style: const TextStyle(
-                        color: _ink,
-                        fontSize: 16,
-                        fontWeight: FontWeight.w600,
-                        shadows: _textShadow,
-                      ),
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                    ),
-                    const SizedBox(height: 3),
-                    Text(
-                      info.subtitle,
-                      style: const TextStyle(
-                        color: _inkSoft,
-                        fontSize: 12,
-                        height: 1.3,
-                        shadows: _textShadow,
-                      ),
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
-                    ),
-                  ],
-                ),
-              ),
-              Positioned(
-                top: 4,
-                right: 4,
-                child: FavoriteButton(
-                  itemId: 'spirit_tool_$title',
-                  itemType: FavoriteType.narrative,
-                  itemTitle: name,
-                  itemDescription: info.subtitle,
-                  size: 20,
-                  // E2: Favoriten-Filter + Counts live aktualisieren
-                  onChanged: (_) {
-                    if (mounted) setState(() {});
-                  },
-                ),
-              ),
-            ],
-          ),
-        ),
+      trailing: FavoriteButton(
+        itemId: 'spirit_tool_$title',
+        itemType: FavoriteType.narrative,
+        itemTitle: name,
+        itemDescription: info.subtitle,
+        size: 20,
+        onChanged: (_) {
+          if (mounted) setState(() {});
+        },
       ),
     );
   }

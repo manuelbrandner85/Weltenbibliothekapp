@@ -3,10 +3,11 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter/foundation.dart' show kDebugMode, debugPrint;
 import 'package:supabase_flutter/supabase_flutter.dart';
-import 'package:google_fonts/google_fonts.dart';
+import '../../theme/wb_cinematic_tokens.dart';
 import '../../widgets/stats/stats_charts.dart';
 import '../../widgets/cinematic/wb_glass_app_bar.dart';
 import '../../widgets/cinematic/wb_vignette.dart';
+import '../../widgets/world_xp_header.dart';
 
 import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
 
@@ -18,7 +19,8 @@ import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
 /// - Chat     = Chat-Nachrichten in Räumen dieser Welt
 /// - Streak   = Aufeinanderfolgende Aktivitätstage (Chat + Posts)
 class StatsDashboardScreen extends StatefulWidget {
-  final String world; // 'materie' oder 'energie'
+  /// Id of one of the four worlds.
+  final String world;
 
   const StatsDashboardScreen({super.key, required this.world});
 
@@ -212,16 +214,14 @@ class _StatsDashboardScreenState extends State<StatsDashboardScreen> {
   List<Map<String, dynamic>> _groupByCategory(
       List<Map<String, dynamic>> posts) {
     // Wörter im Post-Content als Proxy für Kategorie
-    final worldColor = widget.world == 'materie'
-        ? const Color(0xFFE53935)
-        : const Color(0xFF7C4DFF);
     if (posts.isEmpty) return [];
     return [
       {
-        'category':
-            widget.world == 'materie' ? 'Materie-Beiträge' : 'Energie-Beiträge',
+        'category': 'Deine Beiträge',
         'count': posts.length,
-        'color': worldColor,
+        'color': WBCinematic.dark
+            .palette(WBWorld.values.byName(widget.world))
+            .primary,
       }
     ];
   }
@@ -273,33 +273,14 @@ class _StatsDashboardScreenState extends State<StatsDashboardScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final worldColor = widget.world == 'materie'
-        ? const Color(0xFFE53935)
-        : const Color(0xFF7C4DFF);
-    final wbWorld =
-        widget.world == 'materie' ? WBWorld.materie : WBWorld.energie;
+    final world = WBWorld.values.byName(widget.world);
 
     return WBScaffold(
-      backgroundColor: const Color(0xFF000004),
+      world: world,
       appBar: WBGlassAppBar(
-        world: wbWorld,
-        titleWidget: Row(
-          children: [
-            Icon(Icons.analytics_outlined, color: worldColor, size: 20),
-            const SizedBox(width: 8),
-            Text(
-              widget.world == 'materie'
-                  ? 'Materie Statistiken'
-                  : 'Energie Statistiken',
-              style: GoogleFonts.inter(
-                fontSize: 16,
-                fontWeight: FontWeight.w400,
-                letterSpacing: 0.4,
-                color: Colors.white,
-              ),
-            ),
-          ],
-        ),
+        world: world,
+        title: 'Deine Zahlen in '
+            '${widget.world[0].toUpperCase()}${widget.world.substring(1)}',
         actions: [
           IconButton(
             icon: const Icon(Icons.refresh, color: Colors.white),
@@ -310,21 +291,6 @@ class _StatsDashboardScreenState extends State<StatsDashboardScreen> {
       ),
       body: Stack(
         children: [
-          const Positioned.fill(
-            child: DecoratedBox(
-              decoration: WBBoxDecoration(
-                gradient: LinearGradient(
-                  begin: Alignment.topCenter,
-                  end: Alignment.bottomCenter,
-                  colors: [
-                    Color(0xFF0E0C0B),
-                    Color(0xFF080706),
-                    Color(0xFF000004)
-                  ],
-                ),
-              ),
-            ),
-          ),
           const Positioned.fill(child: IgnorePointer(child: WBVignette())),
           _isLoading
               ? const WBLoading()
@@ -336,6 +302,11 @@ class _StatsDashboardScreenState extends State<StatsDashboardScreen> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
+                        WorldXpHeader(
+                          world: widget.world,
+                          accent: context.wb.palette(world).primary,
+                        ),
+                        const SizedBox(height: 14),
                         _buildCounterSection(),
                         const SizedBox(height: 24),
                         if (_categoryDistribution.isNotEmpty) ...[
@@ -368,7 +339,7 @@ class _StatsDashboardScreenState extends State<StatsDashboardScreen> {
                           child: Padding(
                             padding: const EdgeInsets.symmetric(vertical: 24),
                             child: Text(
-                              'Tipp: Schreibe Posts und chatte täglich, um deinen Streak zu erhöhen!',
+                              'Wer jeden Tag schreibt oder chattet, sammelt Tage in Folge.',
                               style: TextStyle(
                                 color: Colors.grey[600],
                                 fontSize: 12,

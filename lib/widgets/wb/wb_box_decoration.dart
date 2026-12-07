@@ -14,7 +14,7 @@ import 'package:flutter/material.dart';
 import '../../theme/wb_cinematic_tokens.dart';
 import '../cinematic/wb_remote_asset.dart';
 
-export '../../theme/wb_cinematic_tokens.dart' show WBWorld;
+export '../../theme/wb_cinematic_tokens.dart' show WBWorld, WBCinematicContext;
 
 /// Tones of a world. The pages are one plain colour, so that a photo at the top
 /// can fade into them without a seam.

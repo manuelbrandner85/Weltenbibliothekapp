@@ -1,15 +1,11 @@
-// DailyRevelationCard -- zeigt jeden Tag ein neues Macht-/Strategie-
-// Prinzip. Engagement-Hook fuer die Vorhang-Welt: gibt dem User einen
-// Grund, die App taeglich zu oeffnen.
-//
-// FEATURE (V2): Das angezeigte Prinzip wird deterministisch aus dem
-// Tag-des-Jahres gewaehlt -- so sieht jeder am gleichen Tag dasselbe,
-// und es wechselt zuverlaessig um Mitternacht.
+// The thought of the day in Vorhang and Ursprung; the same for everyone and
+// new every midnight.
 
-import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'wb/wb_emoji_icon.dart';
+
+import 'wb/wb_box_decoration.dart';
+import 'wb/wb_panel.dart';
 
 // dart2js-Bug-Workaround: Named Records kompilieren nicht zuverlaessig.
 class Principle {
@@ -19,29 +15,30 @@ class Principle {
 }
 
 class DailyRevelationCard extends StatelessWidget {
-  final Color accent;
-  final String emoji;
-  final String label;
-  final List<Principle>? principles;
+  final WBWorld world;
+  final Principle principle;
 
   const DailyRevelationCard({
     super.key,
-    this.accent = const Color(0xFFC9A84C),
-    this.emoji = '🎭',
-    this.label = 'TÄGLICHE ENTHÜLLUNG',
-    this.principles,
+    required this.world,
+    required this.principle,
   });
+
+  static Principle today(List<Principle> set) {
+    final now = DateTime.now();
+    return set[now.difference(DateTime(now.year)).inDays % set.length];
+  }
 
   /// Bewusstseins-/Quanten-Impulse fuer die Ursprung-Welt.
   static const List<Principle> ursprungInsights = [
     Principle(
       title: 'Beobachtung formt Realität',
       body: 'In der Quantenphysik kollabiert die Wellenfunktion erst durch '
-          'Messung. Deine Aufmerksamkeit ist kein passiver Akt -- sie '
+          'Messung. Deine Aufmerksamkeit ist kein passiver Akt: sie '
           'gestaltet mit.',
     ),
     Principle(
-      title: 'Focus 10 -- Körper schläft, Geist wach',
+      title: 'Focus 10: Körper schläft, Geist wach',
       body: 'Der erste Gateway-Zustand: tiefe körperliche Entspannung bei '
           'voll wachem Bewusstsein. Das Tor zu allen weiteren Ebenen.',
     ),
@@ -49,11 +46,11 @@ class DailyRevelationCard extends StatelessWidget {
       title: 'Resonanz',
       body:
           'Gleiche Frequenzen verstärken sich. Was du innerlich kultivierst, '
-          'zieht im Aussen Entsprechendes an -- Schwingung sucht Schwingung.',
+          'zieht im Außen Entsprechendes an: Schwingung sucht Schwingung.',
     ),
     Principle(
       title: 'Der Beobachter hinter dem Denken',
-      body: 'Du bist nicht deine Gedanken -- du bist das Gewahrsein, das sie '
+      body: 'Du bist nicht deine Gedanken: du bist das Gewahrsein, das sie '
           'bemerkt. In diesem Raum liegt deine eigentliche Freiheit.',
     ),
     Principle(
@@ -64,7 +61,7 @@ class DailyRevelationCard extends StatelessWidget {
     Principle(
       title: 'Kohärenz von Herz und Hirn',
       body: 'Ein ruhiger, gleichmäßiger Herzrhythmus synchronisiert die '
-          'Gehirnwellen. Kohärenz ist messbar -- und trainierbar.',
+          'Gehirnwellen. Kohärenz ist messbar: und trainierbar.',
     ),
     Principle(
       title: 'Die Schwelle der Stille',
@@ -77,7 +74,7 @@ class DailyRevelationCard extends StatelessWidget {
           'Möglichkeiten. Patterning macht aus Wunsch gerichtete Energie.',
     ),
     Principle(
-      title: 'Theta -- das Tor zum Unbewussten',
+      title: 'Theta: das Tor zum Unbewussten',
       body: '4-7 Hz: die Frequenz tiefer Meditation und Heilung. Hier '
           'reorganisiert sich, was im Wachzustand verschlossen bleibt.',
     ),
@@ -90,7 +87,7 @@ class DailyRevelationCard extends StatelessWidget {
 
   // Kuratierte Macht-Prinzipien (Kurzform, inspiriert von Greene/Cialdini/
   // Sun Tzu). Erweiterbar.
-  static const List<Principle> _principles = [
+  static const List<Principle> vorhangPrinciples = [
     Principle(
       title: 'Verberge deine Absichten',
       body:
@@ -98,9 +95,9 @@ class DailyRevelationCard extends StatelessWidget {
           'Was sie nicht kommen sehen, können sie nicht abwehren.',
     ),
     Principle(
-      title: 'Rede nie mehr als noetig',
+      title: 'Rede nie mehr als nötig',
       body:
-          'Wer viel sagt, sagt Banales -- und gibt Angriffsfläche. Schweigen '
+          'Wer viel sagt, sagt Banales: und gibt Angriffsfläche. Schweigen '
           'wirkt machtvoller und lässt andere sich offenbaren.',
     ),
     Principle(
@@ -111,7 +108,7 @@ class DailyRevelationCard extends StatelessWidget {
     Principle(
       title: 'Sozialer Beweis',
       body: 'Menschen orientieren sich am Verhalten anderer. Zeige, dass viele '
-          'etwas tun -- und der Einzelne folgt fast automatisch.',
+          'etwas tun: und der Einzelne folgt fast automatisch.',
     ),
     Principle(
       title: 'Knappheit',
@@ -135,7 +132,7 @@ class DailyRevelationCard extends StatelessWidget {
     ),
     Principle(
       title: 'Lass andere die Arbeit tun',
-      body: 'Nutze fremde Kompetenz und Energie für deine Ziele -- aber sorge '
+      body: 'Nutze fremde Kompetenz und Energie für deine Ziele: aber sorge '
           'dafür, dass der Verdienst dir zugeschrieben wird.',
     ),
     Principle(
@@ -145,7 +142,7 @@ class DailyRevelationCard extends StatelessWidget {
     ),
     Principle(
       title: 'Kontrolliere die Optionen',
-      body: 'Lass andere wählen -- aber zwischen Alternativen, die DU gesetzt '
+      body: 'Lass andere wählen: aber zwischen Alternativen, die DU gesetzt '
           'hast. Die Illusion der Wahl ist machtvoller als Zwang.',
     ),
     Principle(
@@ -156,7 +153,7 @@ class DailyRevelationCard extends StatelessWidget {
     Principle(
       title: 'Erzeuge Abhängigkeit',
       body: 'Mache dich unverzichtbar. Solange andere dich brauchen, bist du '
-          'sicher -- Loyalität folgt dem Eigeninteresse.',
+          'sicher: Loyalität folgt dem Eigeninteresse.',
     ),
     Principle(
       title: 'Das Gesetz der Verknappung von Lob',
@@ -166,79 +163,60 @@ class DailyRevelationCard extends StatelessWidget {
     ),
   ];
 
-  Principle get _today {
-    final set = principles ?? _principles;
-    final now = DateTime.now();
-    final dayOfYear = now.difference(DateTime(now.year)).inDays;
-    return set[dayOfYear % set.length];
-  }
-
   @override
   Widget build(BuildContext context) {
-    final p = _today;
-    return Container(
-      margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
-      padding: const EdgeInsets.all(16),
-      decoration: WBBoxDecoration(
-        gradient: LinearGradient(
-          colors: [
-            accent.withValues(alpha: 0.14),
-            Colors.black.withValues(alpha: 0.2),
-          ],
-        ),
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: accent.withValues(alpha: 0.3)),
-      ),
+    return WBPanel(
+      world: world,
+      padding: const EdgeInsets.fromLTRB(18, 14, 8, 18),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
             children: [
-              WBEmojiIcon(emoji, size: 16),
-              const SizedBox(width: 8),
-              Text(
-                label,
-                style: TextStyle(
-                  color: accent,
-                  fontSize: 11,
-                  fontWeight: FontWeight.bold,
-                  letterSpacing: 0,
+              const Expanded(
+                child: Text(
+                  'Gedanke des Tages',
+                  style: TextStyle(color: Colors.white60, fontSize: 14),
                 ),
               ),
-              const Spacer(),
               IconButton(
-                tooltip: 'Teilen',
-                icon: Icon(Icons.ios_share_rounded, color: accent, size: 16),
-                padding: EdgeInsets.zero,
-                constraints: const BoxConstraints(minWidth: 28, minHeight: 28),
+                tooltip: 'Text kopieren',
+                icon: Icon(
+                  Icons.copy_rounded,
+                  color: context.wb.palette(world).primary,
+                  size: 20,
+                ),
                 onPressed: () {
-                  Clipboard.setData(ClipboardData(
-                      text:
-                          '$emoji ${p.title}\n\n${p.body}\n\n— Weltenbibliothek'));
-                  ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
-                    content: Text('In Zwischenablage kopiert'),
-                    duration: Duration(seconds: 2),
-                  ));
+                  Clipboard.setData(
+                    ClipboardData(
+                      text: '${principle.title}\n\n${principle.body}',
+                    ),
+                  );
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    const SnackBar(content: Text('Text kopiert')),
+                  );
                 },
               ),
             ],
           ),
-          const SizedBox(height: 10),
           Text(
-            p.title,
+            principle.title,
             style: const TextStyle(
               color: Colors.white,
-              fontSize: 16,
-              fontWeight: FontWeight.bold,
+              fontSize: 20,
+              fontWeight: FontWeight.w600,
             ),
           ),
           const SizedBox(height: 6),
-          Text(
-            p.body,
-            style: TextStyle(
-              color: Colors.white.withValues(alpha: 0.72),
-              fontSize: 13,
-              height: 1.5,
+          Padding(
+            padding: const EdgeInsets.only(right: 10),
+            child: Text(
+              principle.body,
+              style: const TextStyle(
+                color: Colors.white70,
+                fontSize: 16,
+                height: 1.5,
+              ),
             ),
           ),
         ],

@@ -9,8 +9,7 @@ import 'ursprung_community_tab.dart';
 import 'ursprung_map_tab.dart';
 import '../shared/unified_knowledge_tab.dart';
 import '../shared/mediathek_screen.dart';
-import '../shared/stats_dashboard_screen.dart';
-import '../shared/unified_world_map_screen.dart';
+import '../shared/world_map_tab.dart';
 import '../../widgets/admin_dashboard_button.dart';
 import '../../services/haptic_service.dart';
 import '../../features/admin/state/admin_state.dart';
@@ -94,7 +93,7 @@ class _UrsprungWorldScreenState extends ConsumerState<UrsprungWorldScreen>
       ),
       const UrsprungResearchTab(),
       const UrsprungCommunityTab(),
-      const UrsprungMapTab(),
+      const WorldMapTab(world: WBWorld.ursprung, child: UrsprungMapTab()),
       const UnifiedKnowledgeTab(world: 'ursprung'),
       const MediathekScreen(world: 'ursprung', embedded: true),
     ];
@@ -104,7 +103,6 @@ class _UrsprungWorldScreenState extends ConsumerState<UrsprungWorldScreen>
       child: WBScaffold(
         world: WBWorld.ursprung,
         extendBody: true,
-        backgroundColor: const Color(0xFF090705),
         appBar: WBGlassAppBar(
           world: WBWorld.ursprung,
           showWorldSwitcher: true,
@@ -121,8 +119,6 @@ class _UrsprungWorldScreenState extends ConsumerState<UrsprungWorldScreen>
         ),
         body: Stack(
           children: [
-            // Cosmic-Hintergrund + Welt-Ambient
-            const Positioned.fill(child: _CosmicBackground()),
 
             // Ambient particles
             const Positioned.fill(
@@ -195,13 +191,6 @@ class _UrsprungWorldScreenState extends ConsumerState<UrsprungWorldScreen>
         onPressed: () => GlobalSearchSheet.open(context),
       ),
       const NotificationCenterButton(accent: Color(0xFF00D4AA)),
-      // Overflow menu (declutter): holds Map / Stats / Portal-Switch.
-      IconButton(
-        tooltip: 'Mehr',
-        icon: const Icon(Icons.more_vert, color: Color(0xFF00D4AA)),
-        iconSize: 22,
-        onPressed: () => _showMoreMenu(context, adminState),
-      ),
       // Debug-Indikator (nur Debug-Build)
       if (kDebugMode) _DebugAdminBadge(adminState: adminState),
       // (Admin-Dashboard-Zugang ist jetzt prominenter Banner unter AppBar.)
@@ -225,128 +214,8 @@ class _UrsprungWorldScreenState extends ConsumerState<UrsprungWorldScreen>
       ),
     ];
   }
-
-  /// Overflow bottom sheet with the less-frequent navigation actions.
-  void _showMoreMenu(BuildContext context, AdminState adminState) {
-    const accent = Color(0xFF00D4AA);
-    HapticService.selectionClick();
-    showModalBottomSheet<void>(
-      context: context,
-      backgroundColor: const Color(0xFF100C09),
-      shape: const WBSlabShape(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
-      ),
-      builder: (sheetContext) {
-        return SafeArea(
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              const SizedBox(height: 8),
-              Container(
-                width: 40,
-                height: 4,
-                decoration: WBBoxDecoration(
-                  world: WBWorld.ursprung,
-                  color: Colors.white24,
-                  borderRadius: BorderRadius.circular(2),
-                ),
-              ),
-              const SizedBox(height: 8),
-              ListTile(
-                leading: const Icon(Icons.layers_outlined, color: accent),
-                title: const Text('Vier-Welten-Karte',
-                    style: TextStyle(color: Colors.white)),
-                onTap: () {
-                  Navigator.pop(sheetContext);
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                      builder: (_) =>
-                          const UnifiedWorldMapScreen(world: 'ursprung'),
-                    ),
-                  );
-                },
-              ),
-              ListTile(
-                leading: const Icon(Icons.analytics_outlined, color: accent),
-                title: const Text('Statistik',
-                    style: TextStyle(color: Colors.white)),
-                onTap: () {
-                  Navigator.pop(sheetContext);
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                      builder: (_) =>
-                          const StatsDashboardScreen(world: 'ursprung'),
-                    ),
-                  );
-                },
-              ),
-              ListTile(
-                leading: const Icon(Icons.swap_horiz, color: accent),
-                title: const Text('Welt wechseln',
-                    style: TextStyle(color: Colors.white)),
-                onTap: () {
-                  Navigator.pop(sheetContext);
-                  Navigator.pop(context);
-                },
-              ),
-              const SizedBox(height: 8),
-            ],
-          ),
-        );
-      },
-    );
-  }
 }
 
-/// Cosmic-Hintergrund mit Cyan-Atmosphäre für Ursprung-Welt.
-class _CosmicBackground extends StatelessWidget {
-  const _CosmicBackground();
-
-  @override
-  Widget build(BuildContext context) {
-    return IgnorePointer(
-      child: Stack(
-        fit: StackFit.expand,
-        children: [
-          // Tief-dunkler Gradient (Cyan/Tiefes Dunkel)
-          const DecoratedBox(
-            decoration: WBBoxDecoration(
-              world: WBWorld.ursprung,
-              gradient: LinearGradient(
-                begin: Alignment.topCenter,
-                end: Alignment.bottomCenter,
-                colors: [
-                  Color(0xFF0F0B08),
-                  Color(0xFF090705),
-                  Color(0xFF040303),
-                ],
-              ),
-            ),
-          ),
-          // Cyan-Ambient (radial vom oberen Drittel)
-          DecoratedBox(
-            decoration: WBBoxDecoration(
-              world: WBWorld.ursprung,
-              gradient: RadialGradient(
-                center: const Alignment(0, -0.7),
-                radius: 1.2,
-                colors: [
-                  const Color(0xFF00D4AA).withValues(alpha: 0.08),
-                  Colors.transparent,
-                ],
-                stops: const [0.0, 1.0],
-              ),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-/// Debug-Badge (nur in Debug-Builds).
 class _DebugAdminBadge extends StatelessWidget {
   final AdminState adminState;
   const _DebugAdminBadge({required this.adminState});

@@ -57,19 +57,16 @@ class WBPhotoTile extends StatelessWidget {
             builder: (_, box) => Stack(
               fit: StackFit.expand,
               children: [
-                Padding(
-                  padding: const EdgeInsets.zero,
-                  child: ClipRRect(
-                    borderRadius: BorderRadius.circular(_radius),
-                    child: WBRemotePicture(
-                      photo,
-                      width: box.maxWidth,
-                      height: box.maxHeight,
-                      fit: BoxFit.cover,
-                      alignment: const Alignment(0, 0.6),
-                      fallback: Center(
-                        child: Icon(icon, color: Colors.white54, size: 30),
-                      ),
+                ClipRRect(
+                  borderRadius: BorderRadius.circular(_radius),
+                  child: WBRemotePicture(
+                    photo,
+                    width: box.maxWidth,
+                    height: box.maxHeight,
+                    fit: BoxFit.cover,
+                    alignment: const Alignment(0, 0.6),
+                    fallback: Center(
+                      child: Icon(icon, color: Colors.white54, size: 30),
                     ),
                   ),
                 ),
@@ -161,6 +158,10 @@ class WBPhotoRow extends StatelessWidget {
     required this.label,
     required this.sub,
     required this.onTap,
+    this.trailing = const Icon(
+      Icons.chevron_right_rounded,
+      color: Colors.white38,
+    ),
   });
 
   final String photo;
@@ -170,6 +171,7 @@ class WBPhotoRow extends StatelessWidget {
   final String label;
   final String sub;
   final VoidCallback onTap;
+  final Widget trailing;
 
   @override
   Widget build(BuildContext context) {
@@ -224,7 +226,7 @@ class WBPhotoRow extends StatelessWidget {
                 ),
               ),
               const SizedBox(width: 8),
-              const Icon(Icons.chevron_right_rounded, color: Colors.white38),
+              trailing,
             ],
           ),
         ),

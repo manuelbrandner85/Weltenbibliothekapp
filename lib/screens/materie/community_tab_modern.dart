@@ -1,3 +1,4 @@
+import 'package:weltenbibliothek/widgets/wb/wb_tabs.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
@@ -16,33 +17,24 @@ import 'materie_live_chat_screen.dart'; // 💬 LIVE-CHAT INTEGRATION
 import 'package:share_plus/share_plus.dart';
 import '../../widgets/wb_empty_text.dart';
 
-/// Modernes Community-Tab für MATERIE-Welt - Social-Media-Style
-///
-/// [postsOnly] steuert den Anzeigemodus:
-/// - `false` (Default, Community-Tab-Slot): zeigt NUR den Live-Chat.
-/// - `true` (via [MateriePostsScreen] vom Home-Screen): zeigt den
-///   Beiträge-Feed inkl. "Beitrag erstellen"-FAB, eingebettet in ein
-///   eigenes Scaffold mit zurück-navigierbarer AppBar.
-class MaterieCommunityTabModern extends StatefulWidget {
-  final bool postsOnly;
-
-  const MaterieCommunityTabModern({super.key, this.postsOnly = false});
+/// Chat and posts of the world Materie.
+class MaterieCommunityTabModern extends StatelessWidget {
+  const MaterieCommunityTabModern({super.key});
 
   @override
-  State<MaterieCommunityTabModern> createState() =>
-      _MaterieCommunityTabModernState();
+  Widget build(BuildContext context) => const WBTabbedView(
+        world: WBWorld.materie,
+        labels: ['Chat', 'Beiträge'],
+        pages: [MaterieLiveChatScreen(), MateriePostsScreen()],
+      );
 }
 
-/// Eigenständiger Beiträge-Feed-Screen für die MATERIE-Welt.
-///
-/// Dünner Wrapper, der den Community-Tab im Posts-Modus öffnet. Wird vom
-/// Home-Screen über einen "Beiträge"-Eintrag aufgerufen.
-class MateriePostsScreen extends StatelessWidget {
+/// Posts of the world Materie, shown inside the community tab.
+class MateriePostsScreen extends StatefulWidget {
   const MateriePostsScreen({super.key});
 
   @override
-  Widget build(BuildContext context) =>
-      const MaterieCommunityTabModern(postsOnly: true);
+  State<MateriePostsScreen> createState() => _MateriePostsScreenState();
 }
 
 // ── Design palette (mirrors Materie Home Dashboard V7) ────────────────────
@@ -56,7 +48,7 @@ const _mAmber = Color(0xFFFFAB00);
 const _mGreen = Color(0xFF00E676);
 const _mRed = Color(0xFFFF1744);
 
-class _MaterieCommunityTabModernState extends State<MaterieCommunityTabModern>
+class _MateriePostsScreenState extends State<MateriePostsScreen>
     with TickerProviderStateMixin {
   bool _isLoading = false;
   String _selectedView = 'alle';
@@ -263,24 +255,9 @@ class _MaterieCommunityTabModernState extends State<MaterieCommunityTabModern>
 
   @override
   Widget build(BuildContext context) {
-    // Community-Tab-Slot: nur Live-Chat. Beiträge-Feed läuft über
-    // [MateriePostsScreen] (postsOnly=true) vom Home-Screen.
-    if (!widget.postsOnly) {
-      return const MaterieLiveChatScreen();
-    }
-
-    // postsOnly: eigenständiger Beiträge-Feed mit zurück-navigierbarer AppBar.
     return WBScaffold(
       world: WBWorld.materie,
       backgroundColor: _mBg,
-      appBar: AppBar(
-        flexibleSpace: const WBAppBarWall(world: WBWorld.materie),
-        backgroundColor: _mBg,
-        elevation: 0,
-        title: const Text('Beiträge',
-            style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
-        iconTheme: const IconThemeData(color: Colors.white),
-      ),
       body: _buildPostsView(),
       floatingActionButton: Container(
         decoration: WBBoxDecoration(

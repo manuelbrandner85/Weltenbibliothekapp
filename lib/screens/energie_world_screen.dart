@@ -9,8 +9,7 @@ import 'energie/energie_community_tab_modern.dart';
 import 'energie/energie_karte_tab_pro.dart';
 import 'shared/unified_knowledge_tab.dart';
 import 'shared/mediathek_screen.dart';
-import 'shared/stats_dashboard_screen.dart';
-import 'shared/unified_world_map_screen.dart';
+import 'shared/world_map_tab.dart';
 import '../widgets/admin_dashboard_button.dart';
 import '../services/haptic_service.dart';
 import '../services/tabbar_service.dart';
@@ -102,7 +101,7 @@ class _EnergieWorldScreenState extends ConsumerState<EnergieWorldScreen>
       ),
       const SpiritTabModern(),
       const EnergieCommunityTabModern(),
-      const EnergieKarteTabPro(),
+      const WorldMapTab(world: WBWorld.energie, child: EnergieKarteTabPro()),
       const UnifiedKnowledgeTab(world: 'energie'),
       const MediathekScreen(world: 'energie', embedded: true),
     ];
@@ -127,7 +126,6 @@ class _EnergieWorldScreenState extends ConsumerState<EnergieWorldScreen>
       child: WBScaffold(
         world: WBWorld.energie,
         extendBody: true,
-        backgroundColor: const Color(0xFF000004),
         appBar: WBGlassAppBar(
           world: WBWorld.energie,
           showWorldSwitcher: true,
@@ -144,10 +142,6 @@ class _EnergieWorldScreenState extends ConsumerState<EnergieWorldScreen>
         ),
         body: Stack(
           children: [
-            // Cosmic-Hintergrund + Welt-Ambient
-            const Positioned.fill(
-              child: _CosmicBackground(world: WBWorld.energie),
-            ),
 
             // Ambient particles (Phase 6)
             const Positioned.fill(
@@ -212,13 +206,6 @@ class _EnergieWorldScreenState extends ConsumerState<EnergieWorldScreen>
         onPressed: () => GlobalSearchSheet.open(context),
       ),
       const NotificationCenterButton(accent: Color(0xFFA855F7)),
-      // Overflow menu (declutter): holds Map / Stats / Portal-Switch.
-      IconButton(
-        tooltip: 'Mehr',
-        icon: const Icon(Icons.more_vert, color: Color(0xFFC79AFF)),
-        iconSize: 22,
-        onPressed: () => _showMoreMenu(context, adminState),
-      ),
       if (kDebugMode) _DebugAdminBadge(adminState: adminState),
       // (Admin-Dashboard-Zugang ist jetzt prominenter Banner unter AppBar.)
       IconButton(
@@ -239,131 +226,6 @@ class _EnergieWorldScreenState extends ConsumerState<EnergieWorldScreen>
         tooltip: 'Profil-Einstellungen',
       ),
     ];
-  }
-
-  /// Overflow bottom sheet with the less-frequent navigation actions.
-  void _showMoreMenu(BuildContext context, AdminState adminState) {
-    const accent = Color(0xFFC79AFF);
-    HapticService.selectionClick();
-    showModalBottomSheet<void>(
-      context: context,
-      backgroundColor: const Color(0xFF0E0C10),
-      shape: const WBSlabShape(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
-      ),
-      builder: (sheetContext) {
-        return SafeArea(
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              const SizedBox(height: 8),
-              Container(
-                width: 40,
-                height: 4,
-                decoration: WBBoxDecoration(
-                  world: WBWorld.energie,
-                  color: Colors.white24,
-                  borderRadius: BorderRadius.circular(2),
-                ),
-              ),
-              const SizedBox(height: 8),
-              ListTile(
-                leading: const Icon(Icons.layers_outlined, color: accent),
-                title: const Text(
-                  'Vier-Welten-Karte',
-                  style: TextStyle(color: Colors.white),
-                ),
-                onTap: () {
-                  Navigator.pop(sheetContext);
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                      builder: (_) =>
-                          const UnifiedWorldMapScreen(world: 'energie'),
-                    ),
-                  );
-                },
-              ),
-              ListTile(
-                leading: const Icon(Icons.analytics_outlined, color: accent),
-                title: const Text(
-                  'Statistik',
-                  style: TextStyle(color: Colors.white),
-                ),
-                onTap: () {
-                  Navigator.pop(sheetContext);
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                      builder: (_) =>
-                          const StatsDashboardScreen(world: 'energie'),
-                    ),
-                  );
-                },
-              ),
-              ListTile(
-                leading: const Icon(Icons.swap_horiz, color: accent),
-                title: const Text(
-                  'Welt wechseln',
-                  style: TextStyle(color: Colors.white),
-                ),
-                onTap: () {
-                  Navigator.pop(sheetContext);
-                  Navigator.pop(context);
-                },
-              ),
-              const SizedBox(height: 8),
-            ],
-          ),
-        );
-      },
-    );
-  }
-}
-
-/// Cosmic-Hintergrund mit subtiler Welt-Atmosphäre.
-class _CosmicBackground extends StatelessWidget {
-  final WBWorld world;
-  const _CosmicBackground({required this.world});
-
-  @override
-  Widget build(BuildContext context) {
-    final palette = context.wb.palette(world);
-    return IgnorePointer(
-      child: Stack(
-        fit: StackFit.expand,
-        children: [
-          const DecoratedBox(
-            decoration: WBBoxDecoration(
-              world: WBWorld.energie,
-              gradient: LinearGradient(
-                begin: Alignment.topCenter,
-                end: Alignment.bottomCenter,
-                colors: [
-                  Color(0xFF0E0B0F),
-                  Color(0xFF080609),
-                  Color(0xFF000004),
-                ],
-              ),
-            ),
-          ),
-          DecoratedBox(
-            decoration: WBBoxDecoration(
-              world: WBWorld.energie,
-              gradient: RadialGradient(
-                center: const Alignment(0, -0.7),
-                radius: 1.2,
-                colors: [
-                  palette.primary.withValues(alpha: 0.10),
-                  Colors.transparent,
-                ],
-                stops: const [0.0, 1.0],
-              ),
-            ),
-          ),
-        ],
-      ),
-    );
   }
 }
 

@@ -28,10 +28,15 @@ class WorldSwitcherPill extends StatelessWidget {
     ('ursprung', Color(0xFF00D4AA), Icons.all_inclusive),
   ];
 
-  void _navigate(BuildContext context, String world) {
-    if (world == currentWorld) return;
+  /// Replaces the page on top of [navigator] by the world [to].
+  static void open(
+    NavigatorState navigator, {
+    required String from,
+    required String to,
+  }) {
+    if (to == from) return;
     Widget screen;
-    switch (world) {
+    switch (to) {
       case 'materie':
         screen = const MaterieWorldWrapper();
         break;
@@ -51,10 +56,10 @@ class WorldSwitcherPill extends StatelessWidget {
     // Cinematic transition: WorldTransitionVideo zeigt einen Portal-Effekt
     // in den Ziel-Welt-Farben bevor der Wrapper geladen wird. PushReplacement
     // damit der Stack nicht wächst beim mehrfachen Hin- und Her-Springen.
-    Navigator.of(context).pushReplacement(
+    navigator.pushReplacement(
       MaterialPageRoute(
         builder: (_) => WorldTransitionVideo(
-            targetScreen: screen, targetWorld: world, fromWorld: currentWorld),
+            targetScreen: screen, targetWorld: to, fromWorld: from),
       ),
     );
   }
@@ -77,7 +82,8 @@ class WorldSwitcherPill extends StatelessWidget {
             color: w.$2,
             icon: w.$3,
             isCurrent: isCurrent,
-            onTap: () => _navigate(context, w.$1),
+            onTap: () =>
+                open(Navigator.of(context), from: currentWorld, to: w.$1),
           );
         }).toList(),
       ),

@@ -9,7 +9,6 @@ import 'vorhang_community_tab.dart';
 import 'vorhang_map_tab.dart';
 import '../shared/unified_knowledge_tab.dart';
 import '../shared/mediathek_screen.dart';
-import '../shared/stats_dashboard_screen.dart';
 import '../../widgets/admin_dashboard_button.dart';
 import '../../services/haptic_service.dart';
 import '../../features/admin/state/admin_state.dart';
@@ -18,7 +17,7 @@ import '../../widgets/cinematic/wb_floating_nav.dart';
 import '../../widgets/cinematic/wb_vignette.dart';
 import '../../widgets/cinematic/wb_ambient_particles.dart';
 import '../profile_settings_screen.dart';
-import '../shared/unified_world_map_screen.dart';
+import '../shared/world_map_tab.dart';
 import '../../widgets/global_search_sheet.dart';
 import '../../widgets/notification_center_button.dart';
 import '../../widgets/responsive_web_container.dart';
@@ -93,7 +92,7 @@ class _VorhangWorldScreenState extends ConsumerState<VorhangWorldScreen>
       ),
       const VorhangResearchTab(),
       const VorhangCommunityTab(),
-      const VorhangMapTab(),
+      const WorldMapTab(world: WBWorld.vorhang, child: VorhangMapTab()),
       const UnifiedKnowledgeTab(world: 'vorhang'),
       const MediathekScreen(world: 'vorhang', embedded: true),
     ];
@@ -103,7 +102,6 @@ class _VorhangWorldScreenState extends ConsumerState<VorhangWorldScreen>
       child: WBScaffold(
         world: WBWorld.vorhang,
         extendBody: true,
-        backgroundColor: const Color(0xFF000000),
         appBar: WBGlassAppBar(
           world: WBWorld.vorhang,
           showWorldSwitcher: true,
@@ -120,8 +118,6 @@ class _VorhangWorldScreenState extends ConsumerState<VorhangWorldScreen>
         ),
         body: Stack(
           children: [
-            // Cosmic-Hintergrund + Welt-Ambient
-            const Positioned.fill(child: _CosmicBackground()),
 
             // Ambient particles
             const Positioned.fill(
@@ -193,13 +189,6 @@ class _VorhangWorldScreenState extends ConsumerState<VorhangWorldScreen>
         onPressed: () => GlobalSearchSheet.open(context),
       ),
       const NotificationCenterButton(accent: Color(0xFFC9A84C)),
-      // Overflow menu (declutter): holds Map / Stats / Portal-Switch.
-      IconButton(
-        tooltip: 'Mehr',
-        icon: const Icon(Icons.more_vert, color: Color(0xFFC9A84C)),
-        iconSize: 22,
-        onPressed: () => _showMoreMenu(context, adminState),
-      ),
       // Debug-Indikator (nur Debug-Build)
       if (kDebugMode) _DebugAdminBadge(adminState: adminState),
       // (Admin-Dashboard-Zugang ist jetzt prominenter Banner unter AppBar.)
@@ -223,128 +212,8 @@ class _VorhangWorldScreenState extends ConsumerState<VorhangWorldScreen>
       ),
     ];
   }
-
-  /// Overflow bottom sheet with the less-frequent navigation actions.
-  void _showMoreMenu(BuildContext context, AdminState adminState) {
-    const accent = Color(0xFFC9A84C);
-    HapticService.selectionClick();
-    showModalBottomSheet<void>(
-      context: context,
-      backgroundColor: const Color(0xFF12090B),
-      shape: const WBSlabShape(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
-      ),
-      builder: (sheetContext) {
-        return SafeArea(
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              const SizedBox(height: 8),
-              Container(
-                width: 40,
-                height: 4,
-                decoration: WBBoxDecoration(
-                  world: WBWorld.vorhang,
-                  color: Colors.white24,
-                  borderRadius: BorderRadius.circular(2),
-                ),
-              ),
-              const SizedBox(height: 8),
-              ListTile(
-                leading: const Icon(Icons.layers_outlined, color: accent),
-                title: const Text('Vier-Welten-Karte',
-                    style: TextStyle(color: Colors.white)),
-                onTap: () {
-                  Navigator.pop(sheetContext);
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                      builder: (_) =>
-                          const UnifiedWorldMapScreen(world: 'vorhang'),
-                    ),
-                  );
-                },
-              ),
-              ListTile(
-                leading: const Icon(Icons.analytics_outlined, color: accent),
-                title: const Text('Statistik',
-                    style: TextStyle(color: Colors.white)),
-                onTap: () {
-                  Navigator.pop(sheetContext);
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                      builder: (_) =>
-                          const StatsDashboardScreen(world: 'vorhang'),
-                    ),
-                  );
-                },
-              ),
-              ListTile(
-                leading: const Icon(Icons.swap_horiz, color: accent),
-                title: const Text('Welt wechseln',
-                    style: TextStyle(color: Colors.white)),
-                onTap: () {
-                  Navigator.pop(sheetContext);
-                  Navigator.pop(context);
-                },
-              ),
-              const SizedBox(height: 8),
-            ],
-          ),
-        );
-      },
-    );
-  }
 }
 
-/// Cosmic-Hintergrund mit Gold-Atmosphäre für Vorhang-Welt.
-class _CosmicBackground extends StatelessWidget {
-  const _CosmicBackground();
-
-  @override
-  Widget build(BuildContext context) {
-    return IgnorePointer(
-      child: Stack(
-        fit: StackFit.expand,
-        children: [
-          // Tief-dunkler Gradient (Gold/Schwarz)
-          const DecoratedBox(
-            decoration: WBBoxDecoration(
-              world: WBWorld.vorhang,
-              gradient: LinearGradient(
-                begin: Alignment.topCenter,
-                end: Alignment.bottomCenter,
-                colors: [
-                  Color(0xFF0E0708),
-                  Color(0xFF050300),
-                  Color(0xFF000000),
-                ],
-              ),
-            ),
-          ),
-          // Gold-Ambient (radial vom oberen Drittel)
-          DecoratedBox(
-            decoration: WBBoxDecoration(
-              world: WBWorld.vorhang,
-              gradient: RadialGradient(
-                center: const Alignment(0, -0.7),
-                radius: 1.2,
-                colors: [
-                  const Color(0xFFC9A84C).withValues(alpha: 0.08),
-                  Colors.transparent,
-                ],
-                stops: const [0.0, 1.0],
-              ),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-/// Debug-Badge (nur in Debug-Builds).
 class _DebugAdminBadge extends StatelessWidget {
   final AdminState adminState;
   const _DebugAdminBadge({required this.adminState});

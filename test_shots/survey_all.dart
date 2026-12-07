@@ -14,7 +14,6 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:weltenbibliothek/config/enhanced_app_themes.dart';
 import 'package:weltenbibliothek/screens/achievements_screen.dart' as s0;
-import 'package:weltenbibliothek/screens/bookmark_collections_screen.dart' as s1;
 import 'package:weltenbibliothek/screens/cloudflare_notification_settings_screen.dart' as s2;
 import 'package:weltenbibliothek/screens/daily_challenges_screen.dart' as s3;
 import 'package:weltenbibliothek/screens/energie/achievements_screen.dart' as s4;
@@ -145,8 +144,12 @@ import 'package:weltenbibliothek/screens/settings/notification_settings_screen.d
 import 'package:weltenbibliothek/screens/settings/push_preferences_screen.dart' as s127;
 import 'package:weltenbibliothek/screens/shared/artifact_collection_screen.dart' as s128;
 import 'package:weltenbibliothek/screens/shared/avatar_screen.dart' as s129;
-import 'package:weltenbibliothek/screens/shared/bookmarks_screen.dart' as s130;
 import 'package:weltenbibliothek/screens/shared/destiny_card_screen.dart' as s131;
+import 'package:weltenbibliothek/screens/energie/energie_day_screen.dart' as n1;
+import 'package:weltenbibliothek/screens/shared/world_learn_screen.dart' as n2;
+import 'package:weltenbibliothek/screens/shared/world_saved_screen.dart' as n3;
+import 'package:weltenbibliothek/screens/shared/world_news_screen.dart' as n4;
+import 'package:weltenbibliothek/theme/wb_cinematic_tokens.dart' as nt;
 import 'package:weltenbibliothek/screens/shared/global_bookmarks_screen.dart' as s132;
 import 'package:weltenbibliothek/screens/shared/global_profile_dashboard.dart' as s133;
 import 'package:weltenbibliothek/screens/shared/guild_list_screen.dart' as s134;
@@ -191,7 +194,6 @@ Future<void> _font(String family, String file) async {
 void main() {
   final screens = <String, Widget Function()>{
     'achievements': () => const s0.AchievementsScreen(),
-    'bookmark_collections': () => const s1.BookmarkCollectionsScreen(),
     'cloudflare_notification_settings': () => const s2.CloudflareNotificationSettingsScreen(),
     'daily_challenges': () => const s3.DailyChallengesScreen(),
     'achievements_achievementsscreen': () => const s4.AchievementsScreen(),
@@ -332,8 +334,11 @@ void main() {
     'push_preferences': () => const s127.PushPreferencesScreen(),
     'artifact_collection': () => const s128.ArtifactCollectionScreen(),
     'avatar': () => const s129.AvatarScreen(),
-    'bookmarks': () => const s130.BookmarksScreen(),
     'destiny_card': () => const s131.DestinyCardScreen(),
+    'energie_day': () => const n1.EnergieDayScreen(),
+    'world_learn': () => const n2.WorldLearnScreen(world: nt.WBWorld.vorhang),
+    'world_saved': () => const n3.WorldSavedScreen(world: nt.WBWorld.materie),
+    'world_news': () => const n4.WorldNewsScreen(world: nt.WBWorld.materie),
     'global_bookmarks': () => const s132.GlobalBookmarksScreen(),
     'global_profile_dashboard': () => const s133.GlobalProfileDashboard(),
     'guild_list': () => const s134.GuildListScreen(),

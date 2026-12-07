@@ -1,4 +1,4 @@
-// DailyMantraBanner — Glass-Banner mit Tages-Mantra (F1).
+// The mantra of the day.
 
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:flutter/material.dart';
@@ -6,10 +6,10 @@ import 'package:flutter/services.dart';
 
 import '../services/daily_mantra_service.dart';
 import '../utils/wb_toast.dart';
+import 'wb/wb_panel.dart';
 
 class DailyMantraBanner extends StatefulWidget {
-  final Color accent;
-  const DailyMantraBanner({super.key, this.accent = const Color(0xFFA855F7)});
+  const DailyMantraBanner({super.key});
 
   @override
   State<DailyMantraBanner> createState() => _DailyMantraBannerState();
@@ -34,67 +34,51 @@ class _DailyMantraBannerState extends State<DailyMantraBanner> {
     final m = _mantra;
     if (m == null || m.text.isEmpty) return const SizedBox.shrink();
 
-    return GestureDetector(
-      onTap: () {
-        Clipboard.setData(ClipboardData(text: m.text));
-        WBToast.success(context, '📋 Mantra kopiert');
-      },
-      child: Container(
-        margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-        padding: const EdgeInsets.all(16),
-        decoration: WBBoxDecoration(
-          borderRadius: BorderRadius.circular(14),
-          gradient: LinearGradient(
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-            colors: [
-              widget.accent.withValues(alpha: 0.22),
-              widget.accent.withValues(alpha: 0.05),
-            ],
-          ),
-          border: Border.all(color: widget.accent.withValues(alpha: 0.35)),
-        ),
+    final source =
+        [m.author, m.tradition].where((s) => s != null && s.isNotEmpty);
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 14),
+      child: WBPanel(
+        world: WBWorld.energie,
+        padding: const EdgeInsets.fromLTRB(18, 14, 8, 18),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Row(
               children: [
-                Icon(Icons.format_quote_rounded,
-                    color: widget.accent.withValues(alpha: 0.8), size: 16),
-                const SizedBox(width: 6),
-                Text(
-                  'Mantra des Tages',
-                  style: TextStyle(
-                    color: widget.accent.withValues(alpha: 0.8),
-                    fontSize: 10,
-                    fontWeight: FontWeight.w700,
-                    letterSpacing: 0,
+                const Expanded(
+                  child: Text(
+                    'Mantra des Tages',
+                    style: TextStyle(color: Colors.white60, fontSize: 14),
                   ),
+                ),
+                IconButton(
+                  tooltip: 'Mantra kopieren',
+                  icon: Icon(
+                    Icons.copy_rounded,
+                    color: context.wb.palette(WBWorld.energie).primary,
+                    size: 20,
+                  ),
+                  onPressed: () {
+                    Clipboard.setData(ClipboardData(text: m.text));
+                    WBToast.success(context, 'Mantra kopiert');
+                  },
                 ),
               ],
             ),
-            const SizedBox(height: 10),
             Text(
-              '„${m.text}"',
+              m.text,
               style: const TextStyle(
                 color: Colors.white,
-                fontSize: 15,
-                fontStyle: FontStyle.italic,
+                fontSize: 16,
                 height: 1.45,
               ),
             ),
-            if ((m.author?.isNotEmpty ?? false) ||
-                (m.tradition?.isNotEmpty ?? false)) ...[
-              const SizedBox(height: 8),
+            if (source.isNotEmpty) ...[
+              const SizedBox(height: 6),
               Text(
-                [m.author, m.tradition]
-                    .where((s) => s != null && s.isNotEmpty)
-                    .join(' · '),
-                style: TextStyle(
-                  color: Colors.white.withValues(alpha: 0.55),
-                  fontSize: 11,
-                  fontWeight: FontWeight.w600,
-                ),
+                source.join(', '),
+                style: const TextStyle(color: Colors.white60, fontSize: 14),
               ),
             ],
           ],

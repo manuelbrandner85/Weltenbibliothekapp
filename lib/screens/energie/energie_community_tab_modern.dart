@@ -1,3 +1,4 @@
+import 'package:weltenbibliothek/widgets/wb/wb_tabs.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
@@ -17,32 +18,24 @@ import '../../widgets/loading_skeletons.dart'; // 💀 LOADING SKELETONS
 import '../../widgets/wb_segmented_tabs.dart'; // 🧭 Unified Tab-Bar
 import 'energie_live_chat_screen.dart'; // 💬 LIVE-CHAT INTEGRATION
 
-/// Moderner Energie-Community-Tab - Spiritueller Feed-Style
-///
-/// [postsOnly] steuert den Anzeigemodus:
-/// - `false` (Default, Community-Tab-Slot): zeigt NUR den Live-Chat.
-/// - `true` (via [EnergiePostsScreen] vom Home-Screen): zeigt den
-///   Beiträge-Feed inkl. "Beitrag erstellen"-FAB.
-class EnergieCommunityTabModern extends StatefulWidget {
-  final bool postsOnly;
-
-  const EnergieCommunityTabModern({super.key, this.postsOnly = false});
+/// Chat and posts of the world Energie.
+class EnergieCommunityTabModern extends StatelessWidget {
+  const EnergieCommunityTabModern({super.key});
 
   @override
-  State<EnergieCommunityTabModern> createState() =>
-      _EnergieCommunityTabModernState();
+  Widget build(BuildContext context) => const WBTabbedView(
+        world: WBWorld.energie,
+        labels: ['Chat', 'Beiträge'],
+        pages: [EnergieLiveChatScreen(), EnergiePostsScreen()],
+      );
 }
 
-/// Eigenständiger Beiträge-Feed-Screen für die ENERGIE-Welt.
-///
-/// Dünner Wrapper, der den Community-Tab im Posts-Modus öffnet. Wird vom
-/// Home-Screen über einen "Beiträge"-Eintrag aufgerufen.
-class EnergiePostsScreen extends StatelessWidget {
+/// Posts of the world Energie, shown inside the community tab.
+class EnergiePostsScreen extends StatefulWidget {
   const EnergiePostsScreen({super.key});
 
   @override
-  Widget build(BuildContext context) =>
-      const EnergieCommunityTabModern(postsOnly: true);
+  State<EnergiePostsScreen> createState() => _EnergiePostsScreenState();
 }
 
 // ── Design palette (mirrors Energie Home Dashboard V7) ───────────────────
@@ -57,7 +50,7 @@ const _kTeal = Color(0xFF26C6DA);
 const _kPink = Color(0xFFEC407A);
 const _kGreen = Color(0xFF66BB6A);
 
-class _EnergieCommunityTabModernState extends State<EnergieCommunityTabModern>
+class _EnergiePostsScreenState extends State<EnergiePostsScreen>
     with TickerProviderStateMixin {
   bool _isLoading = true;
   String _selectedView =
@@ -208,24 +201,9 @@ class _EnergieCommunityTabModernState extends State<EnergieCommunityTabModern>
 
   @override
   Widget build(BuildContext context) {
-    // Community-Tab-Slot: nur Live-Chat. Beiträge-Feed läuft über
-    // [EnergiePostsScreen] (postsOnly=true) vom Home-Screen.
-    if (!widget.postsOnly) {
-      return const EnergieLiveChatScreen();
-    }
-
-    // postsOnly: eigenständiger Beiträge-Feed mit zurück-navigierbarer AppBar.
     return WBScaffold(
       world: WBWorld.energie,
       backgroundColor: _kBg,
-      appBar: AppBar(
-        flexibleSpace: const WBAppBarWall(world: WBWorld.energie),
-        backgroundColor: _kBg,
-        elevation: 0,
-        title: const Text('Beiträge',
-            style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
-        iconTheme: const IconThemeData(color: Colors.white),
-      ),
       body: _buildPostsView(),
       floatingActionButton: Container(
         decoration: WBBoxDecoration(

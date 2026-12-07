@@ -1,3 +1,5 @@
+import 'package:weltenbibliothek/widgets/wb/wb_world_home.dart';
+import 'package:weltenbibliothek/screens/shared/stats_dashboard_screen.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/foundation.dart' show kDebugMode, debugPrint;
@@ -312,6 +314,28 @@ class _ProfileSettingsScreenState extends State<ProfileSettingsScreen> {
                             'Welten-Fortschritt', Colors.amber),
                         const SizedBox(height: 12),
                         const CrossWorldOverviewCard(),
+                        for (final w in const [
+                          WBWorld.materie,
+                          WBWorld.energie,
+                          WBWorld.vorhang,
+                          WBWorld.ursprung,
+                        ])
+                          WBLinkRow(
+                            accent: context.wb.palette(w).primary,
+                            link: WBTodayLink(
+                              icon: Icons.insights_rounded,
+                              label: w.name[0].toUpperCase() +
+                                  w.name.substring(1),
+                              sub: 'Stufe, Beiträge und Tage in Folge',
+                              onTap: () => Navigator.push<void>(
+                                context,
+                                MaterialPageRoute(
+                                  builder: (_) =>
+                                      StatsDashboardScreen(world: w.name),
+                                ),
+                              ),
+                            ),
+                          ),
 
                         const SizedBox(height: 32),
 
