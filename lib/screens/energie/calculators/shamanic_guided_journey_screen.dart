@@ -412,8 +412,8 @@ class _ShamanicGuidedJourneyScreenState
                             color: Colors.white.withValues(alpha: 0.4)),
                         filled: true,
                         fillColor: Colors.white.withValues(alpha: 0.05),
-                        counterStyle:
-                            const TextStyle(color: Colors.white24, fontSize: 12),
+                        counterStyle: const TextStyle(
+                            color: Colors.white24, fontSize: 12),
                         border: WBInsetBorder(
                             borderRadius: BorderRadius.circular(12),
                             borderSide: BorderSide.none),

@@ -186,5 +186,6 @@ class EuVotesCard extends StatelessWidget {
   }
 
   Widget _voteCount(String label, Color color) => Text(label,
-      style: TextStyle(color: color, fontSize: 12, fontWeight: FontWeight.w700));
+      style:
+          TextStyle(color: color, fontSize: 12, fontWeight: FontWeight.w700));
 }

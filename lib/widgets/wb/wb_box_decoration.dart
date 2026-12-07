@@ -854,17 +854,16 @@ class _WorldColors extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final color =
-        theme.extension<WBCinematic>()?.palette(world).primary;
+    final color = theme.extension<WBCinematic>()?.palette(world).primary;
     if (color == null) return child;
     return Theme(
       data: theme.copyWith(
         colorScheme: theme.colorScheme.copyWith(
           primary: color,
-          onPrimary: ThemeData.estimateBrightnessForColor(color) ==
-                  Brightness.dark
-              ? Colors.white
-              : Colors.black,
+          onPrimary:
+              ThemeData.estimateBrightnessForColor(color) == Brightness.dark
+                  ? Colors.white
+                  : Colors.black,
         ),
       ),
       child: child,

@@ -660,7 +660,8 @@ class _ProfileEditorScreenState extends ConsumerState<ProfileEditorScreen> {
               filled: true,
               fillColor: Colors.white.withValues(alpha: 0.05),
               border: WBInsetBorder(borderRadius: BorderRadius.circular(10)),
-              counterStyle: const TextStyle(color: Colors.white24, fontSize: 12),
+              counterStyle:
+                  const TextStyle(color: Colors.white24, fontSize: 12),
             ),
           ),
           const SizedBox(height: 16),
