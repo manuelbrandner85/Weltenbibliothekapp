@@ -97,6 +97,8 @@ export async function handleAdminUsers(request, env, ctx, url, path, method, cal
           // IMMER eine UUID -> dadurch wurde JEDER als 'web' angezeigt.
           const filtered = list
             .filter(u => !(u.id || '').startsWith('00000000-'))
+            // Angemeldete Geraete ohne eigenes Profil sind keine Nutzer.
+            .filter(u => u.username || u.display_name || u.legacy_user_id)
             .map(u => ({
               profile_id: u.id,
               user_id: u.id,

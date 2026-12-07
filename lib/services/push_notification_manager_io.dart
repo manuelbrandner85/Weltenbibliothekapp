@@ -312,7 +312,7 @@ class PushNotificationManager with WidgetsBindingObserver {
     if (client.auth.currentUser != null) {
       final uid = client.auth.currentUser!.id;
       unawaited(_registerSubscription(uid));
-      unawaited(_registerDevice(profileId: uid));
+      unawaited(_registerSession(uid));
       _startPolling();
     } else {
       // InvisibleAuth fallback: use legacy user ID for in-app notification polling.
@@ -335,7 +335,7 @@ class PushNotificationManager with WidgetsBindingObserver {
       if (user != null) {
         _legacyUserId = null;
         unawaited(_registerSubscription(user.id));
-        unawaited(_registerDevice(profileId: user.id));
+        unawaited(_registerSession(user.id));
         _startPolling();
       } else {
         _stopPolling();
@@ -365,7 +365,7 @@ class PushNotificationManager with WidgetsBindingObserver {
         final uid = Supabase.instance.client.auth.currentUser?.id;
         if (uid != null) {
           unawaited(_registerSubscription(uid));
-          unawaited(_registerDevice(profileId: uid));
+          unawaited(_registerSession(uid));
         } else if (_legacyUserId != null && _legacyUserId!.isNotEmpty) {
           // InvisibleAuth-User: Token-Refresh ebenfalls nach user_devices.
           unawaited(_registerDevice(legacyUserId: _legacyUserId));
@@ -485,6 +485,27 @@ class PushNotificationManager with WidgetsBindingObserver {
     }
   }
 
+  /// Id of the saved profile if it is not the device session.
+  String? _otherId(String? sessionId) {
+    final storage = StorageService();
+    final id = (storage.getMaterieProfile()?.userId ??
+            storage.getEnergieProfile()?.userId ??
+            '')
+        .trim();
+    return id.isEmpty || id == sessionId ? null : id;
+  }
+
+  /// Messages for a person go to the saved profile, so the device stays
+  /// registered there. The session itself is in push_subscriptions.
+  Future<void> _registerSession(String uid) {
+    final other = _otherId(uid);
+    final legacy = other != null && other.startsWith('user_');
+    return _registerDevice(
+      profileId: legacy ? uid : other ?? uid,
+      legacyUserId: legacy ? other : null,
+    );
+  }
+
   void _startPolling() {
     _pollTimer?.cancel();
     _pollTimer = Timer.periodic(_pollInterval, (_) => _pollOnce());
@@ -541,6 +562,12 @@ class PushNotificationManager with WidgetsBindingObserver {
     final userId =
         Supabase.instance.client.auth.currentUser?.id ?? _legacyUserId;
     if (userId == null) return;
+    await _pollFor(userId);
+    final other = _otherId(userId);
+    if (other != null) await _pollFor(other);
+  }
+
+  Future<void> _pollFor(String userId) async {
     try {
       final res = await http
           .get(

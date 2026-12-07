@@ -49,13 +49,9 @@ class UrsprungService {
     final supaId = supa.auth.currentUser?.id;
     if (supaId != null && supaId.isNotEmpty) candidateIds.add(supaId);
 
-    // If no Supabase UUID is known (InvisibleAuth), lookup UUID from profiles
-    // so admin overrides stored under UUID are found.
-    final hasUuid = candidateIds.any((id) => RegExp(
-            r'^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$',
-            caseSensitive: false)
-        .hasMatch(id));
-    if (!hasUuid && legacy != null && legacy.isNotEmpty) {
+    // Admin overrides may be stored under the id of the saved profile,
+    // which differs from the device session.
+    if (legacy != null && legacy.isNotEmpty) {
       try {
         final row = await supa
             .from('profiles')
