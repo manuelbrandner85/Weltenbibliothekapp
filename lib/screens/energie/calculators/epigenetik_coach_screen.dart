@@ -305,8 +305,7 @@ class _EpigenetikCoachScreenState extends State<EpigenetikCoachScreen> {
           const Text(
             'Lebensstil-Faktoren, die Genexpression modulieren. Tippe auf eine Karte '
             'für die Studienlage.',
-            style:
-                TextStyle(color: Colors.white70, fontSize: 14, height: 1.5),
+            style: TextStyle(color: Colors.white70, fontSize: 14, height: 1.5),
           ),
           const SizedBox(height: 14),
           // Heute-Progress

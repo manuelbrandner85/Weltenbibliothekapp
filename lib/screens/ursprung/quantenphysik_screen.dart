@@ -628,7 +628,8 @@ class _QuantenphysikScreenState extends State<QuantenphysikScreen>
                   children: [
                     const Icon(Icons.tune, color: _cyan, size: 16),
                     const SizedBox(width: 8),
-                    Expanded(child: Text(
+                    Expanded(
+                        child: Text(
                       'Voreinstellung wählen',
                       style: TextStyle(
                         color: Colors.white.withValues(alpha: 0.7),

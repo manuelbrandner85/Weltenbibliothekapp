@@ -865,8 +865,8 @@ class _WorldColors extends StatelessWidget {
             : Colors.black;
     return Theme(
       data: theme.copyWith(
-        colorScheme: theme.colorScheme
-            .copyWith(primary: color, onPrimary: onColor),
+        colorScheme:
+            theme.colorScheme.copyWith(primary: color, onPrimary: onColor),
         floatingActionButtonTheme: theme.floatingActionButtonTheme
             .copyWith(backgroundColor: color, foregroundColor: onColor),
       ),

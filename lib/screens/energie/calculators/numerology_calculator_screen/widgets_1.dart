@@ -902,9 +902,7 @@ extension _Widgets1 on _NumerologyCalculatorScreenState {
                         Text(
                           (b['interpretation'] as String?) ?? '',
                           style: const TextStyle(
-                              color: Colors.white,
-                              fontSize: 14,
-                              height: 1.45),
+                              color: Colors.white, fontSize: 14, height: 1.45),
                         ),
                       ],
                     ),

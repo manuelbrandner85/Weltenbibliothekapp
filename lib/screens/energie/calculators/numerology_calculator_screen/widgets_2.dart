@@ -117,9 +117,7 @@ extension _Widgets2 on _NumerologyCalculatorScreenState {
                         child: Text(
                           missingTexts[n] ?? '',
                           style: const TextStyle(
-                              color: Colors.white,
-                              fontSize: 14,
-                              height: 1.45),
+                              color: Colors.white, fontSize: 14, height: 1.45),
                         ),
                       ),
                     ],
@@ -369,7 +367,8 @@ extension _Widgets2 on _NumerologyCalculatorScreenState {
             Icon(Icons.calculate_outlined,
                 size: 16, color: color.withValues(alpha: 0.85)),
             const SizedBox(width: 8),
-            Expanded(child: Text(
+            Expanded(
+                child: Text(
               'So wird gerechnet',
               style: TextStyle(
                 fontSize: 14,

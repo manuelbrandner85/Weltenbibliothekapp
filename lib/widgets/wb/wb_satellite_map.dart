@@ -149,29 +149,32 @@ class WBMapPin extends StatelessWidget {
       duration: const Duration(milliseconds: 180),
       child: label.isEmpty
           ? Center(child: pin)
-          : FittedBox(fit: BoxFit.scaleDown, child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                pin,
-                const SizedBox(height: 2),
-                Container(
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 5, vertical: 2),
-                  decoration: BoxDecoration(
-                    color: const Color(0xCC111214),
-                    borderRadius: BorderRadius.circular(5),
-                  ),
-                  child: Text(
-                    label.length > 10 ? '${label.substring(0, 9)}…' : label,
-                    style: const TextStyle(
-                      color: Colors.white,
-                      fontSize: 12,
-                      fontWeight: FontWeight.w600,
+          : FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  pin,
+                  const SizedBox(height: 2),
+                  Container(
+                    padding:
+                        const EdgeInsets.symmetric(horizontal: 5, vertical: 2),
+                    decoration: BoxDecoration(
+                      color: const Color(0xCC111214),
+                      borderRadius: BorderRadius.circular(5),
+                    ),
+                    child: Text(
+                      label.length > 10 ? '${label.substring(0, 9)}…' : label,
+                      style: const TextStyle(
+                        color: Colors.white,
+                        fontSize: 12,
+                        fontWeight: FontWeight.w600,
+                      ),
                     ),
                   ),
-                ),
-              ],
-            ),),
+                ],
+              ),
+            ),
     );
   }
 }

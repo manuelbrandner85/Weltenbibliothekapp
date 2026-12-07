@@ -86,8 +86,7 @@ class _BiorhythmCompatibilityScreenState
               'Heutige Biorhythmus-Kompatibilität zweier Personen. 3 Zyklen — '
               'physisch (23d), emotional (28d), intellektuell (33d). Klassisches '
               'Modell nach Fliess/Swoboda, mit kritischem Realismus betrachten.',
-              style:
-                  TextStyle(color: Colors.white, fontSize: 14, height: 1.5),
+              style: TextStyle(color: Colors.white, fontSize: 14, height: 1.5),
             ),
           ),
           const SizedBox(height: 18),

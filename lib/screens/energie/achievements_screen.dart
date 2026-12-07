@@ -319,7 +319,8 @@ class _AchievementsScreenState extends State<AchievementsScreen> {
                   textAlign: TextAlign.center,
                 ),
                 SizedBox(height: 4),
-                Flexible(child: Text(
+                Flexible(
+                    child: Text(
                   achievement.description,
                   style: TextStyle(
                     fontSize: 14,

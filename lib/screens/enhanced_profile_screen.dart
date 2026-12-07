@@ -337,29 +337,30 @@ class _EnhancedProfileScreenState extends State<EnhancedProfileScreen> {
       child: FittedBox(
         fit: BoxFit.scaleDown,
         child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          WBEmojiIcon(icon, size: 32),
-          const SizedBox(height: 8),
-          Text(
-            value,
-            style: TextStyle(
-              color: color,
-              fontSize: 24,
-              fontWeight: FontWeight.bold,
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            WBEmojiIcon(icon, size: 32),
+            const SizedBox(height: 8),
+            Text(
+              value,
+              style: TextStyle(
+                color: color,
+                fontSize: 24,
+                fontWeight: FontWeight.bold,
+              ),
             ),
-          ),
-          const SizedBox(height: 4),
-          Text(
-            label,
-            style: TextStyle(
-              color: Colors.white.withValues(alpha: 0.7),
-              fontSize: 14,
+            const SizedBox(height: 4),
+            Text(
+              label,
+              style: TextStyle(
+                color: Colors.white.withValues(alpha: 0.7),
+                fontSize: 14,
+              ),
+              textAlign: TextAlign.center,
             ),
-            textAlign: TextAlign.center,
-          ),
-        ],
-      ),),
+          ],
+        ),
+      ),
     );
   }
 
@@ -380,7 +381,8 @@ class _EnhancedProfileScreenState extends State<EnhancedProfileScreen> {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              const Expanded(child: Text(
+              const Expanded(
+                  child: Text(
                 'Deine besten Erfolge',
                 style: TextStyle(
                   color: Colors.white,
