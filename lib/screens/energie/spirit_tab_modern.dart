@@ -1256,8 +1256,7 @@ class _SpiritTabModernState extends State<SpiritTabModern>
     final now = DateTime.now();
     try {
       for (final r in _storage.getAllTarotReadings()) {
-        if (r.spreadType == 'single' &&
-            DateUtils.isSameDay(r.timestamp, now)) {
+        if (r.spreadType == 'single' && DateUtils.isSameDay(r.timestamp, now)) {
           return r.cardName;
         }
       }
