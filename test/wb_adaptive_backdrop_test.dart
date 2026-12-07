@@ -47,7 +47,8 @@ void main() {
       expect(find.byType(ColoredBox), findsWidgets);
     });
 
-    testWidgets('honours reduce-motion by staying on the still', (tester) async {
+    testWidgets('honours reduce-motion by staying on the still',
+        (tester) async {
       await tester.pumpWidget(
         const MediaQuery(
           data: MediaQueryData(disableAnimations: true),
