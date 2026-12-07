@@ -1,0 +1,71 @@
+name: Verify Branch (analyze, test, web build)
+
+# Prueft Feature-Branches und PRs, BEVOR etwas nach main geht.
+# Nutzt keine Secrets und veroeffentlicht nichts.
+on:
+  push:
+    branches: ['claude/**']
+    paths:
+      - 'lib/**'
+      - 'test/**'
+      - 'assets/**'
+      - 'web/**'
+      - 'pubspec.yaml'
+      - 'pubspec.lock'
+      - '.github/workflows/verify_branch.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: verify-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: subosito/flutter-action@v2
+        with:
+          # Gleiche Version wie build_web.yml
+          flutter-version: '3.44.4'
+          channel: 'stable'
+          cache: true
+
+      - run: flutter pub get
+
+      - name: Named-Record Guard
+        run: python3 scripts/check_dart_records.py
+
+      - name: Analyze (0 Errors)
+        run: flutter analyze --no-fatal-infos --no-fatal-warnings
+
+      - name: Tests
+        if: ${{ !cancelled() }}
+        run: flutter test
+
+      - name: Probe-Build Web (ohne Secrets, ohne Deploy)
+        if: ${{ !cancelled() }}
+        run: flutter build web --release --dart-define=APP_VERSION=verify
+
+      - name: Formatierung (Korrektur als Artefakt)
+        if: ${{ !cancelled() }}
+        run: |
+          dart format lib test > /dev/null
+          git diff -- lib test > format.patch
+          git diff --stat -- lib test | tail -20
+          test ! -s format.patch
+
+      - uses: actions/upload-artifact@v4
+        if: ${{ failure() }}
+        with:
+          name: format-patch
+          path: format.patch
+          if-no-files-found: ignore
+          retention-days: 3
