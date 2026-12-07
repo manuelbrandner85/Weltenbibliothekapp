@@ -75,9 +75,11 @@ def textured_sphere(name, image, radius=1.0, emission=0.0, rough=0.8):
     return o
 
 
-def text3d(body, size=1.0, extrude=0.12, bevel=0.02):
+def text3d(body, size=1.0, extrude=0.12, bevel=0.02, font=None):
     bpy.ops.object.text_add()
     t = obj()
+    if font:
+        t.data.font = bpy.data.fonts.load(font, check_existing=True)
     t.data.body = body
     t.data.size = size
     t.data.extrude = extrude
@@ -176,7 +178,7 @@ def flame(loc, scale=1.0):
 
 # ── framing / render ───────────────────────────────────────────────────────
 
-def frame_and_render(path, size, view=(0.0, -1.0, 0.42), lens=70, margin=0.8):
+def frame_and_render(path, size, view=(0.0, -1.0, 0.42), lens=70, margin=1.0):
     sc = bpy.context.scene
     pts = []
     dg = bpy.context.evaluated_depsgraph_get()
@@ -184,7 +186,17 @@ def frame_and_render(path, size, view=(0.0, -1.0, 0.42), lens=70, margin=0.8):
         if o.type not in {"MESH", "CURVE", "FONT", "META"}:
             continue
         ev = o.evaluated_get(dg)
-        pts += [ev.matrix_world @ Vector(c) for c in ev.bound_box]
+        # use real evaluated vertices: curve bound boxes are far too loose
+        try:
+            me = ev.to_mesh()
+        except RuntimeError:
+            me = None
+        if me is not None and len(me.vertices):
+            mw = ev.matrix_world
+            pts += [mw @ v.co for v in me.vertices]
+            ev.to_mesh_clear()
+        else:
+            pts += [ev.matrix_world @ Vector(c) for c in ev.bound_box]
     lo = Vector([min(p[i] for p in pts) for i in range(3)])
     hi = Vector([max(p[i] for p in pts) for i in range(3)])
     center = (lo + hi) / 2
@@ -234,12 +246,16 @@ def dart_map():
              "// assets/images/icons3d/<slug>.webp.", "",
              "const Map<String, String> kWBEmojiArt = {"]
     root = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")
+    seen = set()
     for slug, (emojis, _) in sorted(ICONS.items()):
         # only map icons that are actually rendered and committed
         if not os.path.exists(os.path.join(root, "assets", "images", "icons3d", f"{slug}.webp")):
             continue
         for e in emojis:
             key = e.replace("️", "").replace("‍", "")
+            if key in seen:  # a const map literal must not repeat keys
+                continue
+            seen.add(key)
             lines.append(f"  '{key}': '{slug}',")
     lines.append("};")
     print("\n".join(lines))
@@ -261,7 +277,7 @@ def _crystal_ball():
 @icon("moon", "🌙", "🌛", "🌜", "🌕", "🌝", "🌖", "🌗", "🌘", "🌑", "🌒", "🌓", "🌔")
 def _moon():
     textured_sphere("Moon", "2k_moon.jpg", 1.0, rough=0.95)
-    pr.sun((1.0, 0.55, 0.2), energy=6.0)  # light from behind-right -> crescent
+    pr.sun((1.0, 0.25, 0.2), energy=6.0)  # light from the side -> crescent
     bpy.context.scene["no_studio"] = True
     bpy.context.scene.world.node_tree.nodes["Background"].inputs[1].default_value = 0.08
     return (0.0, -1.0, 0.1)
@@ -286,37 +302,32 @@ def _earth():
 @icon("saturn", "🪐")
 def _saturn():
     p = textured_sphere("Saturn", "2k_saturn.jpg", 0.8, rough=0.7)
-    bpy.ops.mesh.primitive_circle_add(vertices=256, radius=1.7, fill_type="NOTHING")
-    ring = obj()
-    bpy.ops.object.mode_set(mode="EDIT")
-    bpy.ops.mesh.select_all(action="SELECT")
-    bpy.ops.mesh.extrude_region_shrink_fatten(TRANSFORM_OT_shrink_fatten={"value": 0.7})
-    bpy.ops.object.mode_set(mode="OBJECT")
+    ring = lathe([(1.05, 0.0), (1.9, 0.0)], "Rings", segments=256)
     m, n, l = wb.new_mat("Rings")
     b = n["Principled BSDF"]
     t = n.new("ShaderNodeTexImage")
     t.image = bpy.data.images.load(pr.tex_path("2k_saturn_ring_alpha.png"), check_existing=True)
     tc = n.new("ShaderNodeTexCoord")
-    sep = n.new("ShaderNodeVectorMath")
-    sep.operation = "LENGTH"
-    l.new(tc.outputs["Object"], sep.inputs[0])
+    ln = n.new("ShaderNodeVectorMath")
+    ln.operation = "LENGTH"
+    l.new(tc.outputs["Object"], ln.inputs[0])
     mr = n.new("ShaderNodeMapRange")
-    mr.inputs["From Min"].default_value = 1.0
-    mr.inputs["From Max"].default_value = 1.7
-    l.new(sep.outputs["Value"], mr.inputs["Value"])
+    mr.inputs["From Min"].default_value = 1.05
+    mr.inputs["From Max"].default_value = 1.9
+    l.new(ln.outputs["Value"], mr.inputs["Value"])
     cmb = n.new("ShaderNodeCombineXYZ")
     l.new(mr.outputs["Result"], cmb.inputs["X"])
     cmb.inputs["Y"].default_value = 0.5
     l.new(cmb.outputs[0], t.inputs["Vector"])
     l.new(t.outputs["Color"], b.inputs["Base Color"])
     l.new(t.outputs["Alpha"], b.inputs["Alpha"])
+    b.inputs["Roughness"].default_value = 0.8
     wb.assign(ring, m)
     for o in (p, ring):
-        o.rotation_euler = (math.radians(20), math.radians(-18), 0)
+        o.rotation_euler = (math.radians(14), math.radians(-20), 0)
     pr.sun((-0.6, -0.6, 0.5), energy=4.5)
     bpy.context.scene["no_studio"] = True
-    return (0.0, -1.0, 0.25)
-
+    return (0.0, -1.0, 0.3)
 
 @icon("star", "⭐", "🌟")
 def _star():
@@ -435,23 +446,29 @@ def _book():
 
 @icon("scroll", "📜")
 def _scroll():
-    m = pr.polished_stone("Parchment", [(0.0, "#C9A86A"), (0.6, "#E6CF9C"), (1.0, "#F2E3BC")],
+    m = pr.polished_stone("Parchment", [(0.0, "#B8925A"), (0.6, "#DCC28C"), (1.0, "#F0DFB4")],
                           scale=8, rough=0.85)
-    bpy.ops.mesh.primitive_cylinder_add(radius=0.18, depth=1.6, rotation=(0, math.radians(90), 0),
-                                        location=(0, 0, 0.6))
-    wb.assign(obj(), m)
-    bpy.ops.mesh.primitive_plane_add(size=1, location=(0, -0.05, 0.0))
-    sheet = obj()
-    sheet.scale = (0.75, 0.6, 1)
-    sheet.rotation_euler = (math.radians(80), 0, 0)
-    wb.assign(sheet, m)
-    bpy.ops.mesh.primitive_cylinder_add(radius=0.14, depth=1.6, rotation=(0, math.radians(90), 0),
-                                        location=(0, -0.1, -0.6))
-    wb.assign(obj(), m)
-    bpy.ops.mesh.primitive_torus_add(major_radius=0.2, minor_radius=0.025,
-                                     rotation=(0, math.radians(90), 0), location=(0.2, 0, 0.6))
+    bpy.ops.mesh.primitive_cylinder_add(radius=0.32, depth=1.8, vertices=96,
+                                        rotation=(0, math.radians(90), 0))
+    roll = obj()
+    wb.smooth(roll)
+    wb.assign(roll, m)
+    for x in (-0.95, 0.95):
+        bpy.ops.mesh.primitive_cylinder_add(radius=0.06, depth=0.2, location=(x, 0, 0),
+                                            rotation=(0, math.radians(90), 0))
+        wb.assign(obj(), pr.metal("Brass", "#C9953F", rough=0.25))
+    bpy.ops.mesh.primitive_torus_add(major_radius=0.335, minor_radius=0.03,
+                                     rotation=(0, math.radians(90), 0))
     wb.assign(obj(), mat_basic("Ribbon", "#8B1E2B", rough=0.5, sheen=1.0))
-
+    bpy.ops.mesh.primitive_cylinder_add(radius=0.14, depth=0.05, vertices=48, location=(0, -0.34, 0),
+                                        rotation=(math.radians(90), 0, 0))
+    seal = obj()
+    seal.modifiers.new("b", "BEVEL").width = 0.02
+    wb.assign(seal, mat_basic("Wax", "#9B111E", rough=0.3, coat=1.0))
+    for o in bpy.context.scene.objects:
+        if o.type == "MESH":
+            o.rotation_euler[2] += math.radians(-15)
+    return (0.0, -1.0, 0.45)
 
 @icon("key", "🗝", "🔑")
 def _key():
@@ -495,6 +512,7 @@ def _hourglass():
 
 @icon("compass", "🧭")
 def _compass():
+    pr.backlit_glass()
     case = lathe([(0.0, -0.1), (0.95, -0.1), (1.0, -0.05), (1.0, 0.1), (0.92, 0.12), (0.9, 0.05),
                   (0.0, 0.05)], "Case")
     wb.assign(case, pr.metal("Brass", "#C9953F", rough=0.22))
@@ -512,28 +530,31 @@ def _compass():
     return (0.0, -0.7, 0.9)
 
 
-@icon("heart", "❤", "💖", "💗", "💜", "💕", "🧡", "💚", "💙", "🤍", "💝")
+@icon("heart", "❤", "💖", "💗", "💜", "💕", "🧡", "💚", "💙", "🤍", "💝", "💞")
 def _heart():
+    # puffy heart: metaballs along the classic heart curve plus a filled core
     mb = bpy.data.metaballs.new("Heart")
+    mb.resolution = 0.04
+    mb.render_resolution = 0.02
     o = bpy.data.objects.new("Heart", mb)
     bpy.context.collection.objects.link(o)
-    for x in (-0.36, 0.36):
+    for i in range(40):
+        t = 2 * math.pi * i / 40
+        x = 16 * math.sin(t) ** 3 / 17
+        z = (13 * math.cos(t) - 5 * math.cos(2 * t) - 2 * math.cos(3 * t) - math.cos(4 * t)) / 17
         e = mb.elements.new()
-        e.co = (x, 0, 0.25)
-        e.radius = 0.72
-    e = mb.elements.new()
-    e.co = (0, 0, -0.45)
-    e.radius = 0.55
-    e.type = "ELLIPSOID"
-    e.size_x, e.size_y, e.size_z = 0.9, 0.55, 1.0
-    for el in mb.elements:
-        if el.type == "BALL":
-            el.type = "ELLIPSOID"
-            el.size_x, el.size_y, el.size_z = 1.0, 0.6, 1.0
+        e.co = (x * 0.8, 0, z * 0.8)
+        e.radius = 0.32
+    for (x, z, r) in [(-0.3, 0.05, 0.5), (0.3, 0.05, 0.5), (0, -0.3, 0.45)]:
+        e = mb.elements.new()
+        e.co = (x, 0, z)
+        e.radius = r
+    o.scale = (1, 0.7, 1)
+    o.rotation_euler = (0, 0, math.radians(-12))
     wb.assign(o, pr.dispersive_glass("RoseQuartz", tint="#FFE4EE", ior=1.54, spread=0.006,
-                                     absorb="#FF7AAE", density=3.0, rough=0.08))
+                                     absorb="#FF5C9A", density=2.0, rough=0.05))
     pr.backlit_glass()
-
+    return (0.15, -1.0, 0.2)
 
 @icon("lotus", "🪷", "🌸", "🌺", "💮")
 def _lotus():
@@ -558,67 +579,59 @@ def _lotus():
 
 @icon("yin_yang", "☯")
 def _yinyang():
-    bpy.ops.mesh.primitive_cylinder_add(radius=1.0, depth=0.18, vertices=128,
-                                        rotation=(math.radians(90), 0, 0))
+    bpy.ops.mesh.primitive_cylinder_add(radius=1.0, depth=0.18, vertices=128)
     d = obj()
-    d.modifiers.new("b", "BEVEL").width = 0.04
+    bv = d.modifiers.new("b", "BEVEL")
+    bv.width = 0.04
+    bv.segments = 4
     m, n, l = wb.new_mat("YinYang")
     b = n["Principled BSDF"]
     tc = n.new("ShaderNodeTexCoord")
     sep = n.new("ShaderNodeSeparateXYZ")
     l.new(tc.outputs["Object"], sep.inputs[0])
-    # yin-yang mask: x>0 side, swapped inside the two half circles, plus dots
-    script = n.new("ShaderNodeMath")
-    script.operation = "GREATER_THAN"
-    l.new(sep.outputs["X"], script.inputs[0])
-    vm_top = n.new("ShaderNodeVectorMath")
-    vm_top.operation = "DISTANCE"
-    vm_top.inputs[1].default_value = (0, 0, 0.5)
-    vm_bot = n.new("ShaderNodeVectorMath")
-    vm_bot.operation = "DISTANCE"
-    vm_bot.inputs[1].default_value = (0, 0, -0.5)
-    for v in (vm_top, vm_bot):
+
+    def dist_to(cy):
         cmb = n.new("ShaderNodeCombineXYZ")
         l.new(sep.outputs["X"], cmb.inputs["X"])
-        l.new(sep.outputs["Z"], cmb.inputs["Z"])
+        l.new(sep.outputs["Y"], cmb.inputs["Y"])
+        v = n.new("ShaderNodeVectorMath")
+        v.operation = "DISTANCE"
+        v.inputs[1].default_value = (0, cy, 0)
         l.new(cmb.outputs[0], v.inputs[0])
-    in_top = n.new("ShaderNodeMath")
-    in_top.operation = "LESS_THAN"
-    in_top.inputs[1].default_value = 0.5
-    l.new(vm_top.outputs["Value"], in_top.inputs[0])
-    in_bot = n.new("ShaderNodeMath")
-    in_bot.operation = "LESS_THAN"
-    in_bot.inputs[1].default_value = 0.5
-    l.new(vm_bot.outputs["Value"], in_bot.inputs[0])
-    dot_t = n.new("ShaderNodeMath")
-    dot_t.operation = "LESS_THAN"
-    dot_t.inputs[1].default_value = 0.14
-    l.new(vm_top.outputs["Value"], dot_t.inputs[0])
-    dot_b = n.new("ShaderNodeMath")
-    dot_b.operation = "LESS_THAN"
-    dot_b.inputs[1].default_value = 0.14
-    l.new(vm_bot.outputs["Value"], dot_b.inputs[0])
-    # base = x>0 ; top half-circle -> white(1) ; bottom -> black(0); dots invert
-    m1 = n.new("ShaderNodeMix")
-    l.new(in_top.outputs[0], m1.inputs["Factor"])
-    l.new(script.outputs[0], m1.inputs["A"])
-    m1.inputs["B"].default_value = 1.0
-    m2 = n.new("ShaderNodeMix")
-    l.new(in_bot.outputs[0], m2.inputs["Factor"])
-    l.new(m1.outputs["Result"], m2.inputs["A"])
-    m2.inputs["B"].default_value = 0.0
-    m3 = n.new("ShaderNodeMix")
-    l.new(dot_t.outputs[0], m3.inputs["Factor"])
-    l.new(m2.outputs["Result"], m3.inputs["A"])
-    m3.inputs["B"].default_value = 0.0
-    m4 = n.new("ShaderNodeMix")
-    l.new(dot_b.outputs[0], m4.inputs["Factor"])
-    l.new(m3.outputs["Result"], m4.inputs["A"])
-    m4.inputs["B"].default_value = 1.0
+        return v.outputs["Value"]
+
+    def lt(x, c):
+        m_ = n.new("ShaderNodeMath")
+        m_.operation = "LESS_THAN"
+        m_.inputs[1].default_value = c
+        l.new(x, m_.inputs[0])
+        return m_.outputs[0]
+
+    def op(kind, a_, b_):
+        m_ = n.new("ShaderNodeMath")
+        m_.operation = kind
+        l.new(a_, m_.inputs[0])
+        l.new(b_, m_.inputs[1])
+        return m_.outputs[0]
+
+    dt, db = dist_to(0.5), dist_to(-0.5)
+    left = lt(sep.outputs["X"], 0.0)
+    in_top, in_bot = lt(dt, 0.5), lt(db, 0.5)
+    dot_top, dot_bot = lt(dt, 0.13), lt(db, 0.13)
+    not_bot = n.new("ShaderNodeMath")
+    not_bot.operation = "SUBTRACT"
+    not_bot.inputs[0].default_value = 1.0
+    l.new(in_bot, not_bot.inputs[1])
+    black = op("MULTIPLY", op("MAXIMUM", left, in_top), not_bot.outputs[0])
+    nt = n.new("ShaderNodeMath")
+    nt.operation = "SUBTRACT"
+    nt.inputs[0].default_value = 1.0
+    l.new(dot_top, nt.inputs[1])
+    black = op("MAXIMUM", op("MULTIPLY", black, nt.outputs[0]), dot_bot)
     rp = n.new("ShaderNodeValToRGB")
-    rp.color_ramp.elements[0].color = wb.hex_rgb("#0B0B0D")
-    rp.color_ramp.elements[1].color = wb.hex_rgb("#F4F1EA")
-    l.new(m4.outputs["Result"], rp.inputs["Fac"])
+    rp.color_ramp.elements[0].color = wb.hex_rgb("#F4F1EA")
+    rp.color_ramp.elements[1].color = wb.hex_rgb("#0B0B0D")
+    l.new(black, rp.inputs["Fac"])
     l.new(rp.outputs["Color"], b.inputs["Base Color"])
     b.inputs["Roughness"].default_value = 0.12
     b.inputs["Coat Weight"].default_value = 1.0
@@ -626,33 +639,106 @@ def _yinyang():
     d.rotation_euler = (math.radians(90), 0, math.radians(-20))
     return (0.15, -1.0, 0.2)
 
-
-@icon("drop", "💧", "💦", "🌊")
+@icon("drop", "💧", "💦")
 def _drop():
-    mb = bpy.data.metaballs.new("Drop")
-    o = bpy.data.objects.new("Drop", mb)
-    bpy.context.collection.objects.link(o)
-    for z, r in [(-0.3, 0.75), (0.25, 0.42), (0.6, 0.22), (0.82, 0.1)]:
-        e = mb.elements.new()
-        e.co = (0, 0, z)
-        e.radius = r
+    prof = []
+    for i in range(41):
+        t = math.pi * i / 40          # 0 = tip, pi = bottom
+        r = 0.75 * math.sin(t) * (1 - math.cos(t)) / 2 ** 0.5 * 0.9
+        z = 0.95 * math.cos(t)
+        prof.append((max(r, 0.0), z + 0.0))
+    prof[0] = (0.0, prof[0][1])
+    prof[-1] = (0.0, prof[-1][1])
+    o = lathe(prof, "Drop")
     wb.assign(o, pr.dispersive_glass("Water", tint="#F0FBFF", ior=1.333, spread=0.004,
-                                     absorb="#6EC6FF", density=0.8))
+                                     absorb="#4FB3FF", density=1.2))
     pr.backlit_glass()
-
 
 @icon("fire", "🔥")
 def _fire():
-    for (x, z, s) in [(0, 0.0, 2.2), (-0.25, -0.15, 1.4), (0.27, -0.12, 1.5), (0.05, 0.25, 1.2)]:
-        flame((x, 0, z), s)
-    bpy.ops.mesh.primitive_cylinder_add(radius=0.08, depth=1.0, location=(0, 0, -0.6),
-                                        rotation=(0, math.radians(80), math.radians(20)))
-    wb.assign(obj(), mat_basic("Log", "#2B1A10", rough=0.9))
-    bpy.ops.mesh.primitive_cylinder_add(radius=0.08, depth=1.0, location=(0, 0.05, -0.6),
-                                        rotation=(0, math.radians(100), math.radians(-25)))
-    wb.assign(obj(), mat_basic("Log", "#2B1A10", rough=0.9))
-    bpy.context.scene.world.node_tree.nodes["Background"].inputs[1].default_value = 0.2
-
+    # volumetric flame: noise density shaped by a vertical gradient,
+    # emission from blackbody temperature (like real fire)
+    bpy.ops.mesh.primitive_uv_sphere_add(radius=1.0, segments=48, ring_count=24, location=(0, 0, 0.4))
+    dom = obj()
+    dom.scale = (0.55, 0.55, 1.2)
+    m, n, l = wb.new_mat("Fire")
+    n.remove(n["Principled BSDF"])
+    tc = n.new("ShaderNodeTexCoord")
+    sep = n.new("ShaderNodeSeparateXYZ")
+    l.new(tc.outputs["Object"], sep.inputs[0])
+    no = n.new("ShaderNodeTexNoise")
+    no.inputs["Scale"].default_value = 3.5
+    no.inputs["Detail"].default_value = 8
+    no.inputs["Distortion"].default_value = 1.2
+    l.new(tc.outputs["Object"], no.inputs["Vector"])
+    ln = n.new("ShaderNodeVectorMath")
+    ln.operation = "LENGTH"
+    cmb = n.new("ShaderNodeCombineXYZ")
+    l.new(sep.outputs["X"], cmb.inputs["X"])
+    l.new(sep.outputs["Y"], cmb.inputs["Y"])
+    l.new(cmb.outputs[0], ln.inputs[0])
+    # radius allowed shrinks with height -> flame shape
+    hz = n.new("ShaderNodeMapRange")
+    hz.inputs["From Min"].default_value = -1.0
+    hz.inputs["From Max"].default_value = 1.0
+    hz.inputs["To Min"].default_value = 1.05
+    hz.inputs["To Max"].default_value = 0.0
+    l.new(sep.outputs["Z"], hz.inputs["Value"])
+    sub = n.new("ShaderNodeMath")
+    sub.operation = "SUBTRACT"
+    l.new(hz.outputs["Result"], sub.inputs[0])
+    l.new(ln.outputs["Value"], sub.inputs[1])
+    nz = n.new("ShaderNodeMath")
+    nz.operation = "MULTIPLY_ADD"
+    nz.inputs[1].default_value = 0.5
+    l.new(no.outputs["Fac"], nz.inputs[0])
+    l.new(sub.outputs[0], nz.inputs[2])
+    den = n.new("ShaderNodeMath")
+    den.operation = "MAXIMUM"
+    den.inputs[1].default_value = 0.0
+    l.new(nz.outputs[0], den.inputs[0])
+    den2 = n.new("ShaderNodeMath")
+    den2.operation = "SUBTRACT"
+    den2.inputs[1].default_value = 0.08
+    den2.use_clamp = True
+    l.new(den.outputs[0], den2.inputs[0])
+    temp = n.new("ShaderNodeMapRange")
+    temp.inputs["From Min"].default_value = 0.0
+    temp.inputs["From Max"].default_value = 0.5
+    temp.inputs["To Min"].default_value = 1100
+    temp.inputs["To Max"].default_value = 2300
+    l.new(den2.outputs[0], temp.inputs["Value"])
+    vol = n.new("ShaderNodeVolumePrincipled")
+    vol.inputs["Color"].default_value = (0.05, 0.03, 0.02, 1)
+    dmul = n.new("ShaderNodeMath")
+    dmul.operation = "MULTIPLY"
+    dmul.inputs[1].default_value = 12.0
+    l.new(den2.outputs[0], dmul.inputs[0])
+    l.new(dmul.outputs[0], vol.inputs["Density"])
+    l.new(den2.outputs[0], vol.inputs["Blackbody Intensity"])
+    l.new(temp.outputs["Result"], vol.inputs["Temperature"])
+    l.new(vol.outputs[0], n["Material Output"].inputs["Volume"])
+    vol.inputs["Blackbody Intensity"].default_value = 1.0
+    mul = n.new("ShaderNodeMath")
+    mul.operation = "MULTIPLY"
+    mul.inputs[1].default_value = 16.0
+    l.new(den2.outputs[0], mul.inputs[0])
+    l.new(mul.outputs[0], vol.inputs["Blackbody Intensity"])
+    wb.assign(dom, m)
+    bpy.ops.object.light_add(type="POINT", location=(0, 0, 0.2))
+    pl = obj()
+    pl.data.energy = 80
+    pl.data.color = wb.hex_rgb("#FF9A3D")[:3]
+    for ang in (20, -25, 70):
+        bpy.ops.mesh.primitive_cylinder_add(radius=0.1, depth=1.3, location=(0, 0, -0.75),
+                                            rotation=(0, math.radians(82), math.radians(ang)))
+        wb.assign(obj(), pr.polished_stone("Log", [(0.0, "#1A0F08"), (0.7, "#3B2414"), (1.0, "#C2410C")],
+                                           kind="voronoi", scale=10, rough=0.9))
+    flame((0, 0, -0.35), scale=3.2)
+    bpy.context.scene.cycles.volume_step_rate = 0.5
+    bpy.context.scene.world.node_tree.nodes["Background"].inputs[1].default_value = 0.15
+    bpy.context.scene["no_studio"] = True
+    return (0.0, -1.0, 0.25)
 
 @icon("leaf", "🍃", "🌿", "🌱", "☘", "🍀")
 def _leaf():
@@ -779,24 +865,26 @@ def _spiral():
         t = i / 69 * 4 * math.pi
         r = 0.08 * math.exp(0.3063 * t)  # golden spiral growth
         pts.append((r * math.cos(t), 0, r * math.sin(t)))
-    o = tube_along(pts, 0.04, "Spiral")
+    o = tube_along(pts, 0.07, "Spiral")
     wb.assign(o, pr.metal("Gold", "#F2C255", rough=0.12, brushed=False))
     return (0.0, -1.0, 0.25)
 
 
 @icon("eye", "👁", "👀", "🧿")
 def _eye():
-    # nazar glass amulet: concentric blue/white/blue/black glass discs
-    layers = [(1.0, "#1D4ED8"), (0.62, "#F8FAFC"), (0.45, "#60A5FA"), (0.22, "#0B0B0D")]
+    # nazar amulet: stacked glass discs, each one in front of the previous
+    layers = [(1.0, "#1D4ED8"), (0.66, "#F8FAFC"), (0.46, "#7DB7FF"), (0.24, "#0B0B0D")]
     for i, (r, col) in enumerate(layers):
-        bpy.ops.mesh.primitive_uv_sphere_add(radius=r, segments=96, ring_count=48)
+        bpy.ops.mesh.primitive_cylinder_add(radius=r, depth=0.12, vertices=128,
+                                            location=(0, -0.08 * i, 0),
+                                            rotation=(math.radians(90), 0, 0))
         o = obj()
-        o.scale = (1, 0.22, 1)
-        o.location = (0, -0.02 * i, 0)
+        bv = o.modifiers.new("b", "BEVEL")
+        bv.width = 0.05
+        bv.segments = 5
         wb.smooth(o)
-        wb.assign(o, mat_basic(f"Nazar{i}", col, rough=0.06, coat=1.0))
-    return (0.0, -1.0, 0.2)
-
+        wb.assign(o, mat_basic(f"Nazar{i}", col, rough=0.05, coat=1.0))
+    return (0.15, -1.0, 0.15)
 
 @icon("dna", "🧬")
 def _dna():
@@ -834,6 +922,684 @@ def _chakras():
     pr.backlit_glass()
     return (0.0, -1.0, 0.2)
 
+
+
+# ── second batch: every Spirit-grid / card emoji ──────────────────────────
+
+SERIF = "/usr/share/fonts/truetype/freefont/FreeSerifBold.ttf"
+DEJAVU = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
+
+
+def _rune_stone(strokes, slug):
+    """River pebble with a carved, gold-filled rune made of straight strokes."""
+    bpy.ops.mesh.primitive_uv_sphere_add(radius=1.0, segments=96, ring_count=48)
+    st = obj()
+    st.scale = (0.85, 0.32, 1.0)
+    d = st.modifiers.new("d", "DISPLACE")
+    tx = bpy.data.textures.new("pebble" + slug, "CLOUDS")
+    tx.noise_scale = 0.8
+    d.texture = tx
+    d.strength = 0.06
+    wb.smooth(st)
+    wb.assign(st, pr.polished_stone("Pebble", [(0.0, "#1C1D20"), (0.5, "#2F3135"), (1.0, "#45474B")],
+                                    scale=6, rough=0.6))
+    gold = pr.metal("RuneGold", "#E9B949", rough=0.2)
+    for a, b in strokes:
+        o = tube_along([(a[0], -0.33, a[1]), (b[0], -0.33, b[1])], 0.045, "Stroke", resolution=2)
+        o.data.splines[0].order_u = 2
+        wb.assign(o, gold)
+    return (0.1, -1.0, 0.15)
+
+
+@icon("rune_raido", "ᚱ")
+def _rune_r():
+    return _rune_stone([((-0.25, 0.6), (-0.25, -0.6)), ((-0.25, 0.6), (0.25, 0.3)),
+                        ((0.25, 0.3), (-0.25, 0.05)), ((-0.25, 0.05), (0.28, -0.6))], "r")
+
+
+@icon("rune_fehu", "ᚠ")
+def _rune_f():
+    return _rune_stone([((-0.2, 0.6), (-0.2, -0.6)), ((-0.2, 0.3), (0.3, 0.6)),
+                        ((-0.2, -0.02), (0.3, 0.28))], "f")
+
+
+@icon("om", "🕉", "ॐ")
+def _om():
+    t = text3d("ॐ", 1.6, 0.16, 0.025, font=SERIF)
+    wb.assign(t, pr.metal("OmGold", "#F2C255", rough=0.15))
+    bpy.ops.mesh.primitive_cylinder_add(radius=1.05, depth=0.08, vertices=128, location=(0, 0.12, 0),
+                                        rotation=(math.radians(90), 0, 0))
+    disc = obj()
+    disc.modifiers.new("b", "BEVEL").width = 0.03
+    wb.assign(disc, pr.polished_stone("OmBack", [(0.0, "#3B0764"), (0.6, "#5B21B6"), (1.0, "#7C3AED")],
+                                      scale=4, rough=0.25))
+    return (0.0, -1.0, 0.15)
+
+
+@icon("pisces", "♓", "♈", "♉", "♊", "♋", "♌", "♍", "♎", "♏", "♐", "♑", "♒")
+def _zodiac():
+    # brass astrolabe ring with the glyph in the middle
+    brass = pr.metal("Astro", "#C9953F", rough=0.22)
+    for r, w in [(1.0, 0.06), (0.82, 0.03)]:
+        bpy.ops.mesh.primitive_torus_add(major_radius=r, minor_radius=w, major_segments=128,
+                                         rotation=(math.radians(90), 0, 0))
+        wb.assign(obj(), brass)
+    for i in range(12):
+        a = i * math.pi / 6
+        bpy.ops.mesh.primitive_cube_add(size=1, location=(0.91 * math.cos(a), 0, 0.91 * math.sin(a)),
+                                        rotation=(0, -a, 0))
+        o = obj()
+        o.scale = (0.12, 0.03, 0.025)
+        wb.assign(o, brass)
+    t = text3d("♓", 1.0, 0.1, 0.02, font=DEJAVU)
+    wb.assign(t, pr.metal("ZGold", "#F2C255", rough=0.12))
+    return (0.0, -1.0, 0.2)
+
+
+@icon("drum", "🥁", "🪘")
+def _drum():
+    shell = lathe([(0.0, -0.55), (0.82, -0.55), (0.9, -0.3), (0.92, 0.0), (0.9, 0.3), (0.85, 0.5),
+                   (0.0, 0.5)], "Drum")
+    wb.assign(shell, pr.polished_stone("Wood", [(0.0, "#4A2412"), (0.5, "#6B3519"), (1.0, "#8A4B24")],
+                                       scale=2, rough=0.35))
+    bpy.ops.mesh.primitive_cylinder_add(radius=0.86, depth=0.02, vertices=128, location=(0, 0, 0.51))
+    wb.assign(obj(), mat_basic("Hide", "#E9D8B4", rough=0.7, subsurface=0.2))
+    for i in range(16):
+        a = 2 * math.pi * i / 16
+        o = tube_along([(0.86 * math.cos(a), 0.86 * math.sin(a), 0.5),
+                        (0.92 * math.cos(a + 0.2), 0.92 * math.sin(a + 0.2), -0.5)], 0.012, "Lace",
+                       resolution=2)
+        o.data.splines[0].order_u = 2
+        wb.assign(o, mat_basic("Lace", "#5A3A1E", rough=0.8))
+    bpy.ops.mesh.primitive_cylinder_add(radius=0.035, depth=1.4, location=(0.35, -0.2, 0.95),
+                                        rotation=(math.radians(35), math.radians(30), 0))
+    wb.assign(obj(), pr.polished_stone("Stick", [(0.0, "#C8A06A"), (1.0, "#E3C08A")], scale=8, rough=0.5))
+    bpy.ops.mesh.primitive_uv_sphere_add(radius=0.11, location=(0.08, -0.55, 0.42))
+    wb.assign(obj(), mat_basic("Felt", "#8B1E2B", rough=0.9, sheen=1.0))
+    return (0.0, -1.0, 0.55)
+
+
+@icon("magnifier", "🔍", "🔎")
+def _magnifier():
+    bpy.ops.mesh.primitive_torus_add(major_radius=0.62, minor_radius=0.07, major_segments=128,
+                                     rotation=(math.radians(90), 0, 0), location=(-0.2, 0, 0.25))
+    wb.assign(obj(), pr.metal("MagRim", "#C9953F", rough=0.2))
+    bpy.ops.mesh.primitive_uv_sphere_add(radius=1.0, segments=96, ring_count=48, location=(-0.2, 0, 0.25))
+    lens = obj()
+    lens.scale = (0.6, 0.08, 0.6)
+    wb.smooth(lens)
+    wb.assign(lens, pr.dispersive_glass("Lens", tint="#F4FBFF", absorb="#BFE3FF", density=0.3))
+    bpy.ops.mesh.primitive_cylinder_add(radius=0.09, depth=0.9, location=(0.45, 0, -0.42),
+                                        rotation=(0, math.radians(-45), 0))
+    h = obj()
+    h.modifiers.new("b", "BEVEL").width = 0.03
+    wb.assign(h, pr.polished_stone("Handle", [(0.0, "#2A140A"), (0.6, "#5C2E15"), (1.0, "#7A3F1D")],
+                                   kind="wave", scale=4, rough=0.3))
+    return (0.0, -1.0, 0.2)
+
+
+@icon("tree", "🌳", "🌲", "🌴")
+def _tree():
+    bark = pr.polished_stone("Bark", [(0.0, "#2E1C0F"), (0.6, "#4E3320"), (1.0, "#6B4A2E")],
+                             kind="wave", scale=8, rough=0.9)
+    pts = [(0, 0, -1.0), (0.02, 0, -0.5), (-0.03, 0, 0.0), (0, 0, 0.25)]
+    o = tube_along(pts, 0.14, "Trunk")
+    wb.assign(o, bark)
+    import random
+    random.seed(7)
+    for i in range(5):
+        a = i * 2 * math.pi / 5
+        o = tube_along([(0, 0, 0.0), (0.3 * math.cos(a), 0.3 * math.sin(a), 0.35),
+                        (0.55 * math.cos(a), 0.55 * math.sin(a), 0.55)], 0.05, "Branch")
+        wb.assign(o, bark)
+    leaves = mat_basic("Foliage", "#2F7D32", rough=0.6, subsurface=0.3, sheen=0.4)
+    for i in range(90):
+        th = random.uniform(0, 2 * math.pi)
+        ph = random.uniform(0.1, 1.0)
+        r = random.uniform(0.12, 0.24)
+        loc = (0.65 * math.cos(th) * math.sqrt(1 - ph * ph) * 1.2, 0.65 * math.sin(th) * math.sqrt(1 - ph * ph),
+               0.55 + 0.45 * ph)
+        bpy.ops.mesh.primitive_ico_sphere_add(radius=r, subdivisions=3, location=loc)
+        b = obj()
+        dm = b.modifiers.new("d", "DISPLACE")
+        tx = bpy.data.textures.get("leafy") or bpy.data.textures.new("leafy", "VORONOI")
+        tx.noise_scale = 0.08
+        dm.texture = tx
+        dm.strength = 0.12
+        wb.smooth(b)
+        wb.assign(b, leaves)
+    for i in range(3):
+        a = i * 2.1
+        o = tube_along([(0, 0, -0.95), (0.35 * math.cos(a), 0.35 * math.sin(a), -1.02),
+                        (0.6 * math.cos(a + 0.3), 0.6 * math.sin(a + 0.3), -1.05)], 0.045, "Root")
+        wb.assign(o, bark)
+    return (0.0, -1.0, 0.25)
+
+
+@icon("hamsa", "🪬")
+def _hamsa():
+    # silver hand of Fatima with a blue glass eye in the palm
+    mb = bpy.data.metaballs.new("Hamsa")
+    mb.resolution = 0.03
+    mb.render_resolution = 0.015
+    o = bpy.data.objects.new("Hamsa", mb)
+    bpy.context.collection.objects.link(o)
+    def ball(x, z, r):
+        e = mb.elements.new()
+        e.co = (x, 0, z)
+        e.radius = r
+    for x in [i * 0.08 for i in range(-4, 5)]:
+        for z in [i * 0.08 for i in range(-5, 4)]:
+            ball(x, z, 0.16)
+    for fx, top in [(-0.3, 0.75), (-0.1, 0.95), (0.1, 0.95), (0.3, 0.75)]:
+        z = 0.3
+        while z < top:
+            ball(fx, z, 0.17)
+            z += 0.05
+    for s in (-1, 1):
+        for k in range(6):
+            ball(s * (0.42 + k * 0.03), -0.1 - k * 0.07, 0.12)
+    o.scale = (1, 0.35, 1)
+    wb.assign(o, pr.metal("Silver", "#E6E8EC", rough=0.18))
+    bpy.ops.mesh.primitive_uv_sphere_add(radius=0.2, segments=64, ring_count=32, location=(0, -0.12, -0.05))
+    e = obj()
+    e.scale = (1.0, 0.35, 0.7)
+    wb.smooth(e)
+    wb.assign(e, pr.dispersive_glass("HEye", tint="#E0F2FF", absorb="#1D4ED8", density=6.0))
+    pr.backlit_glass()
+    return (0.0, -1.0, 0.1)
+
+
+@icon("rock", "🪨")
+def _rock():
+    bpy.ops.mesh.primitive_ico_sphere_add(radius=1.0, subdivisions=5)
+    r = obj()
+    r.scale = (1.1, 0.8, 0.75)
+    d = r.modifiers.new("d", "DISPLACE")
+    tx = bpy.data.textures.new("rocky", "MUSGRAVE") if hasattr(bpy.types, "MusgraveTexture") else \
+        bpy.data.textures.new("rocky", "CLOUDS")
+    tx.noise_scale = 0.6
+    d.texture = tx
+    d.strength = 0.35
+    wb.smooth(r)
+    wb.assign(r, pr.polished_stone("Schungit", [(0.0, "#121214"), (0.5, "#26272B"), (1.0, "#4A4B50")],
+                                   kind="voronoi", scale=5, rough=0.55))
+    return (0.0, -1.0, 0.35)
+
+
+@icon("coin", "🪙", "💰")
+def _coin():
+    gold = pr.metal("CoinGold", "#E8B54A", rough=0.2, brushed=False)
+    for i, (x, z, rx) in enumerate([(-0.35, -0.25, 20), (0.35, 0.05, -15), (0.0, 0.45, 5)]):
+        bpy.ops.mesh.primitive_cylinder_add(radius=0.55, depth=0.08, vertices=128, location=(x, i * 0.05, z),
+                                            rotation=(math.radians(90 + rx), 0, math.radians(rx)))
+        c = obj()
+        c.modifiers.new("b", "BEVEL").width = 0.02
+        wb.assign(c, gold)
+        bpy.ops.mesh.primitive_cube_add(size=1, location=(x, i * 0.05 - 0.05, z),
+                                        rotation=(math.radians(90 + rx), 0, math.radians(rx)))
+        sq = obj()
+        sq.scale = (0.16, 0.16, 0.06)
+        wb.assign(sq, mat_basic("Hole", "#1A1206", rough=0.6))
+    return (0.0, -1.0, 0.3)
+
+
+@icon("pendulum", "🪀")
+def _pendulum():
+    crystal = lathe([(0.0, -0.95), (0.18, -0.55), (0.3, -0.2), (0.28, -0.05), (0.0, 0.0)], "Pend",
+                    segments=8)
+    for p in crystal.data.polygons:
+        p.use_smooth = False
+    wb.assign(crystal, pr.dispersive_glass("PendGlass", tint="#FAF5FF", absorb="#A855F7", density=2.5))
+    bpy.ops.mesh.primitive_cylinder_add(radius=0.08, depth=0.1, location=(0, 0, 0.04))
+    wb.assign(obj(), pr.metal("PendCap", "#E6E8EC", rough=0.15))
+    links = [(0, 0, 0.1 + i * 0.09) for i in range(12)]
+    for i, l0 in enumerate(links):
+        bpy.ops.mesh.primitive_torus_add(major_radius=0.035, minor_radius=0.01, location=l0,
+                                         rotation=(math.radians(90), 0, math.radians(90 * (i % 2))))
+        wb.assign(obj(), pr.metal("Chain", "#E6E8EC", rough=0.15))
+    pr.backlit_glass()
+    return (0.0, -1.0, 0.15)
+
+
+@icon("brain", "🧠")
+def _brain():
+    bpy.ops.mesh.primitive_uv_sphere_add(radius=1.0, segments=128, ring_count=64)
+    b = obj()
+    b.scale = (0.8, 1.05, 0.72)
+    d = b.modifiers.new("d", "DISPLACE")
+    tx = bpy.data.textures.new("gyri", "MARBLE")
+    tx.marble_type = "SHARPER"
+    tx.noise_scale = 0.12
+    tx.turbulence = 12
+    d.texture = tx
+    d.strength = 0.13
+    s = b.modifiers.new("s", "SUBSURF")
+    s.levels = s.render_levels = 1
+    wb.smooth(b)
+    wb.assign(b, mat_basic("Brain", "#E8A2A8", rough=0.4, subsurface=0.5, coat=0.4))
+    # midline fissure
+    bpy.ops.mesh.primitive_cube_add(size=1, location=(0, 0, 0.6))
+    cut = obj()
+    cut.scale = (0.03, 2.4, 0.7)
+    bo = b.modifiers.new("cut", "BOOLEAN")
+    bo.object = cut
+    bo.operation = "DIFFERENCE"
+    cut.hide_render = True
+    cut.display_type = "WIRE"
+    bpy.context.view_layer.objects.active = b
+    bpy.ops.object.modifier_apply(modifier="cut")
+    bpy.data.objects.remove(cut)
+    b.rotation_euler = (0, 0, math.radians(70))
+    return (0.15, -1.0, 0.45)
+
+
+@icon("butterfly", "🦋")
+def _butterfly():
+    def wing(sign, upper):
+        pts = []
+        for i in range(48):
+            t = math.pi * i / 47
+            r = (1.0 if upper else 0.65) * max(0.0, math.sin(t)) ** 0.7
+            a = (0.15 + 0.9 * t / math.pi) if upper else (-0.15 - 0.6 * t / math.pi)
+            pts.append((sign * r * math.cos(a * 1.4), r * math.sin(a * 1.4) * 1.2))
+        verts = [(0, 0, 0)] + [(x, 0, z) for x, z in pts]
+        faces = [(0, i, i + 1) for i in range(1, len(verts) - 1)]
+        me = bpy.data.meshes.new("Wing")
+        me.from_pydata(verts, [], faces)
+        o = bpy.data.objects.new("Wing", me)
+        bpy.context.collection.objects.link(o)
+        o.modifiers.new("s", "SOLIDIFY").thickness = 0.01
+        o.rotation_euler = (0, 0, math.radians(sign * 25))
+        return o
+    m, n, l = wb.new_mat("Morpho")
+    b = n["Principled BSDF"]
+    lw = n.new("ShaderNodeLayerWeight")
+    lw.inputs["Blend"].default_value = 0.5
+    rp = n.new("ShaderNodeValToRGB")
+    rp.color_ramp.elements[0].color = wb.hex_rgb("#22D3EE")
+    rp.color_ramp.elements[1].color = wb.hex_rgb("#1E1B4B")
+    l.new(lw.outputs["Facing"], rp.inputs["Fac"])
+    l.new(rp.outputs["Color"], b.inputs["Base Color"])
+    b.inputs["Metallic"].default_value = 0.7
+    b.inputs["Roughness"].default_value = 0.25
+    b.inputs["Coat Weight"].default_value = 0.6
+    b.inputs["Thin Film Thickness"].default_value = 450
+    for s in (-1, 1):
+        for up in (True, False):
+            wb.assign(wing(s, up), m)
+    body = tube_along([(0, -0.02, -0.55), (0, -0.04, 0.0), (0, -0.02, 0.45)], 0.05, "Body")
+    wb.assign(body, mat_basic("BBody", "#111111", rough=0.6, sheen=1.0))
+    for s in (-1, 1):
+        a = tube_along([(0, -0.02, 0.45), (s * 0.12, -0.05, 0.75), (s * 0.25, -0.05, 0.95)], 0.008, "Ant")
+        wb.assign(a, mat_basic("Ant", "#111111"))
+    return (0.0, -1.0, 0.5)
+
+
+@icon("trident", "🔱")
+def _trident():
+    gold = pr.metal("Trident", "#F2C255", rough=0.14)
+    o = tube_along([(0, 0, -1.2), (0, 0, 0.2)], 0.05, "Shaft", resolution=2)
+    o.data.splines[0].order_u = 2
+    wb.assign(o, gold)
+    o = tube_along([(-0.5, 0, 0.9), (-0.5, 0, 0.35), (-0.25, 0, 0.15), (0.25, 0, 0.15), (0.5, 0, 0.35),
+                    (0.5, 0, 0.9)], 0.045, "Prongs")
+    wb.assign(o, gold)
+    o = tube_along([(0, 0, 0.15), (0, 0, 1.0)], 0.05, "Mid", resolution=2)
+    o.data.splines[0].order_u = 2
+    wb.assign(o, gold)
+    for x, z in [(-0.5, 0.9), (0, 1.0), (0.5, 0.9)]:
+        bpy.ops.mesh.primitive_cone_add(radius1=0.09, depth=0.3, location=(x, 0, z + 0.15), vertices=4)
+        wb.assign(obj(), gold)
+    bpy.ops.mesh.primitive_torus_add(major_radius=0.09, minor_radius=0.04, location=(0, 0, 0.0))
+    wb.assign(obj(), gold)
+    return (0.0, -1.0, 0.2)
+
+
+@icon("chain", "🔗", "⛓")
+def _chain():
+    steel = pr.metal("Steel", "#D9DDE3", rough=0.18)
+    for i in range(3):
+        bpy.ops.mesh.primitive_torus_add(major_radius=0.35, minor_radius=0.08, major_segments=96,
+                                         location=((i - 1) * 0.55, 0, (i - 1) * 0.3),
+                                         rotation=(math.radians(90 * (i % 2)), 0, math.radians(-28)))
+        o = obj()
+        o.scale = (1.5, 1, 1)
+        wb.assign(o, steel)
+    return (0.0, -1.0, 0.3)
+
+
+@icon("camera", "📸", "📷")
+def _camera():
+    bpy.ops.mesh.primitive_cube_add(size=1)
+    body = obj()
+    body.scale = (1.6, 0.6, 1.0)
+    body.modifiers.new("b", "BEVEL").width = 0.08
+    wb.assign(body, mat_basic("Leather", "#1C1C1E", rough=0.7, sheen=0.3))
+    bpy.ops.mesh.primitive_cube_add(size=1, location=(0, 0, 0.62))
+    top = obj()
+    top.scale = (1.4, 0.55, 0.25)
+    top.modifiers.new("b", "BEVEL").width = 0.05
+    wb.assign(top, pr.metal("Chrome", "#E6E8EC", rough=0.1, brushed=True))
+    bpy.ops.mesh.primitive_cylinder_add(radius=0.38, depth=0.5, vertices=96, location=(0, -0.5, -0.02),
+                                        rotation=(math.radians(90), 0, 0))
+    wb.assign(obj(), pr.metal("LensBarrel", "#2A2A2D", rough=0.3, brushed=False))
+    bpy.ops.mesh.primitive_uv_sphere_add(radius=0.3, location=(0, -0.72, -0.02))
+    g = obj()
+    g.scale = (1, 0.25, 1)
+    wb.smooth(g)
+    wb.assign(g, pr.dispersive_glass("CamLens", tint="#E8F0FF", absorb="#3B2A7A", density=4.0))
+    bpy.ops.mesh.primitive_cylinder_add(radius=0.12, depth=0.1, location=(0.5, 0, 0.8))
+    wb.assign(obj(), pr.metal("Shutter", "#E6E8EC", rough=0.15))
+    pr.backlit_glass()
+    return (0.25, -1.0, 0.3)
+
+
+@icon("chart", "📊", "📈")
+def _chart():
+    cols = ["#60A5FA", "#A78BFA", "#F472B6", "#34D399"]
+    for i, (h, c) in enumerate(zip([0.6, 1.1, 0.8, 1.5], cols)):
+        bpy.ops.mesh.primitive_cube_add(size=1, location=((i - 1.5) * 0.5, 0, -0.7 + h / 2))
+        b = obj()
+        b.scale = (0.36, 0.36, h)
+        b.modifiers.new("b", "BEVEL").width = 0.03
+        wb.assign(b, pr.dispersive_glass("Bar" + c, tint="#FFFFFF", absorb=c, density=3.0))
+    bpy.ops.mesh.primitive_cube_add(size=1, location=(0, 0, -0.75))
+    base = obj()
+    base.scale = (2.2, 0.7, 0.08)
+    base.modifiers.new("b", "BEVEL").width = 0.03
+    wb.assign(base, pr.metal("Base", "#C9CDD3", rough=0.3))
+    pr.backlit_glass()
+    return (0.35, -1.0, 0.4)
+
+
+@icon("thought", "💭", "💬", "🗨")
+def _thought():
+    glass = pr.dispersive_glass("Bubble", tint="#FFFFFF", absorb="#C4B5FD", density=0.6, ior=1.33)
+    mb = bpy.data.metaballs.new("Cloud")
+    mb.resolution = 0.04
+    mb.render_resolution = 0.02
+    o = bpy.data.objects.new("Cloud", mb)
+    bpy.context.collection.objects.link(o)
+    for x, z, r in [(-0.5, 0.3, 0.5), (0.0, 0.5, 0.6), (0.5, 0.3, 0.5), (-0.25, 0.0, 0.5), (0.3, 0.0, 0.5)]:
+        e = mb.elements.new()
+        e.co = (x, 0, z)
+        e.radius = r
+    o.scale = (1, 0.6, 1)
+    wb.assign(o, glass)
+    for x, z, r in [(-0.55, -0.55, 0.14), (-0.8, -0.8, 0.08)]:
+        s = wb.uv_sphere(r, loc=(x, 0, z))
+        wb.assign(s, glass)
+    pr.backlit_glass()
+    return (0.0, -1.0, 0.15)
+
+
+@icon("house", "🏠", "🏡")
+def _house():
+    bpy.ops.mesh.primitive_cube_add(size=1, location=(0, 0, -0.3))
+    w = obj()
+    w.scale = (1.3, 1.0, 0.9)
+    wb.assign(w, pr.polished_stone("Plaster", [(0.0, "#D9CBB0"), (1.0, "#EFE6D2")], scale=12, rough=0.85))
+    verts = [(-0.75, -0.6, 0.15), (0.75, -0.6, 0.15), (0.75, 0.6, 0.15), (-0.75, 0.6, 0.15),
+             (0, -0.6, 0.75), (0, 0.6, 0.75)]
+    faces = [(0, 1, 4), (3, 5, 2), (0, 4, 5, 3), (1, 2, 5, 4)]
+    me = bpy.data.meshes.new("Roof")
+    me.from_pydata(verts, [], faces)
+    r = bpy.data.objects.new("Roof", me)
+    bpy.context.collection.objects.link(r)
+    r.modifiers.new("s", "SOLIDIFY").thickness = 0.06
+    wb.assign(r, pr.polished_stone("Tiles", [(0.0, "#7F1D1D"), (1.0, "#B4532A")], kind="wave", scale=14,
+                                   rough=0.6))
+    bpy.ops.mesh.primitive_cube_add(size=1, location=(0, -0.51, -0.5))
+    d = obj()
+    d.scale = (0.3, 0.04, 0.5)
+    wb.assign(d, pr.polished_stone("Door", [(0.0, "#3B1F0E"), (1.0, "#6B3A1E")], kind="wave", scale=6,
+                                   rough=0.5))
+    for x in (-0.42, 0.42):
+        bpy.ops.mesh.primitive_cube_add(size=1, location=(x, -0.51, -0.15))
+        win = obj()
+        win.scale = (0.26, 0.03, 0.26)
+        wb.assign(win, mat_basic("Window", "#FFC66B", emission="#FFB547", strength=3.0, rough=0.2))
+    return (0.45, -1.0, 0.35)
+
+
+@icon("temple", "🏛", "⛩")
+def _temple():
+    marble = pr.polished_stone("Marble", [(0.0, "#C9C6BF"), (0.55, "#ECE9E2"), (1.0, "#FFFFFF")],
+                               kind="wave", scale=3, rough=0.25)
+    for z, sx in [(-0.95, 2.2), (-0.85, 2.0)]:
+        bpy.ops.mesh.primitive_cube_add(size=1, location=(0, 0, z))
+        o = obj()
+        o.scale = (sx, 0.9, 0.1)
+        wb.assign(o, marble)
+    for i in range(5):
+        bpy.ops.mesh.primitive_cylinder_add(radius=0.12, depth=1.2, vertices=20, location=((i - 2) * 0.42, 0, -0.2))
+        c = obj()
+        c.modifiers.new("b", "BEVEL").width = 0.01
+        wb.assign(c, marble)
+    bpy.ops.mesh.primitive_cube_add(size=1, location=(0, 0, 0.47))
+    o = obj()
+    o.scale = (2.0, 0.9, 0.14)
+    wb.assign(o, marble)
+    verts = [(-1.05, -0.45, 0.54), (1.05, -0.45, 0.54), (0, -0.45, 0.95), (-1.05, 0.45, 0.54),
+             (1.05, 0.45, 0.54), (0, 0.45, 0.95)]
+    me = bpy.data.meshes.new("Ped")
+    me.from_pydata(verts, [], [(0, 1, 2), (3, 5, 4), (0, 2, 5, 3), (1, 4, 5, 2), (0, 3, 4, 1)])
+    p = bpy.data.objects.new("Ped", me)
+    bpy.context.collection.objects.link(p)
+    wb.assign(p, marble)
+    return (0.3, -1.0, 0.3)
+
+
+@icon("masks", "🎭")
+def _masks():
+    for sx, rot, col, smile in [(-0.35, 15, "#F2C255", 1), (0.35, -15, "#E6E8EC", -1)]:
+        bpy.ops.mesh.primitive_uv_sphere_add(radius=0.55, segments=64, ring_count=32, location=(sx, 0, 0))
+        m = obj()
+        m.scale = (0.85, 0.35, 1.1)
+        bpy.ops.object.transform_apply(scale=True)
+        m.rotation_euler = (0, math.radians(rot), 0)
+        sol = m.modifiers.new("s", "SOLIDIFY")
+        sol.thickness = 0.04
+        for ex in (-0.17, 0.17):
+            bpy.ops.mesh.primitive_uv_sphere_add(radius=0.1, location=(sx + ex, -0.2, 0.15))
+            h = obj()
+            h.scale = (1.2, 3, 0.7)
+            b = m.modifiers.new("h", "BOOLEAN")
+            b.object = h
+            b.operation = "DIFFERENCE"
+            h.hide_render = True
+        bpy.ops.mesh.primitive_torus_add(major_radius=0.2, minor_radius=0.05, location=(sx, -0.2, -0.3 + 0.1 * smile),
+                                         rotation=(math.radians(90), 0, 0))
+        mo = obj()
+        mo.scale = (1, 1, 0.4 * smile)
+        mo.hide_render = True
+        b = m.modifiers.new("m", "BOOLEAN")
+        b.object = mo
+        b.operation = "DIFFERENCE"
+        wb.smooth(m)
+        wb.assign(m, pr.metal("Mask" + col, col, rough=0.15))
+    for o in list(bpy.context.scene.objects):
+        if o.hide_render:
+            o.display_type = "WIRE"
+    return (0.0, -1.0, 0.1)
+
+
+@icon("headphones", "🎧")
+def _headphones():
+    o = tube_along([(-0.75, 0, -0.1), (-0.75, 0, 0.5), (0, 0, 0.95), (0.75, 0, 0.5), (0.75, 0, -0.1)], 0.06,
+                   "Band")
+    wb.assign(o, pr.metal("Band", "#2A2A2D", rough=0.25, brushed=False))
+    for s in (-1, 1):
+        bpy.ops.mesh.primitive_cylinder_add(radius=0.38, depth=0.22, vertices=96, location=(s * 0.75, 0, -0.35),
+                                            rotation=(0, math.radians(90), 0))
+        c = obj()
+        c.modifiers.new("b", "BEVEL").width = 0.05
+        wb.assign(c, pr.metal("Cup", "#C9CDD3", rough=0.2))
+        bpy.ops.mesh.primitive_torus_add(major_radius=0.3, minor_radius=0.1, location=(s * 0.6, 0, -0.35),
+                                         rotation=(0, math.radians(90), 0))
+        wb.assign(obj(), mat_basic("Pad", "#141416", rough=0.8, sheen=0.6))
+    return (0.3, -1.0, 0.2)
+
+
+@icon("microphone", "🎤", "🎙")
+def _microphone():
+    bpy.ops.mesh.primitive_uv_sphere_add(radius=0.42, segments=64, ring_count=32, location=(0, 0, 0.55))
+    head = obj()
+    wb.smooth(head)
+    m, n, l = wb.new_mat("Grille")
+    b = n["Principled BSDF"]
+    b.inputs["Metallic"].default_value = 1.0
+    b.inputs["Base Color"].default_value = wb.hex_rgb("#D9DDE3")
+    b.inputs["Roughness"].default_value = 0.3
+    br = n.new("ShaderNodeTexBrick")
+    br.inputs["Scale"].default_value = 40
+    br.inputs["Mortar Size"].default_value = 0.3
+    bump = n.new("ShaderNodeBump")
+    bump.inputs["Strength"].default_value = 0.6
+    l.new(br.outputs["Fac"], bump.inputs["Height"])
+    l.new(bump.outputs[0], b.inputs["Normal"])
+    wb.assign(head, m)
+    bpy.ops.mesh.primitive_torus_add(major_radius=0.42, minor_radius=0.03, location=(0, 0, 0.55))
+    wb.assign(obj(), pr.metal("Ring", "#F2C255", rough=0.15))
+    body = lathe([(0.0, -1.0), (0.12, -1.0), (0.14, -0.6), (0.2, 0.15), (0.22, 0.25), (0.0, 0.25)], "MicBody")
+    wb.assign(body, pr.metal("MicBody", "#1C1C1E", rough=0.3, brushed=False))
+    return (0.0, -1.0, 0.25)
+
+
+@icon("grad_cap", "🎓")
+def _grad_cap():
+    bpy.ops.mesh.primitive_cube_add(size=1, location=(0, 0, 0.2))
+    b = obj()
+    b.scale = (1.6, 1.6, 0.06)
+    b.rotation_euler = (math.radians(8), 0, math.radians(45))
+    wb.assign(b, mat_basic("Cap", "#141416", rough=0.7, sheen=0.5))
+    bpy.ops.mesh.primitive_cylinder_add(radius=0.55, depth=0.5, location=(0, 0, -0.08))
+    wb.assign(obj(), mat_basic("CapB", "#141416", rough=0.7, sheen=0.5))
+    o = tube_along([(0, 0, 0.26), (0.5, -0.1, 0.24), (0.75, -0.35, 0.1), (0.78, -0.4, -0.45)], 0.025, "Tassel")
+    wb.assign(o, pr.metal("Tassel", "#F2C255", rough=0.3))
+    bpy.ops.mesh.primitive_cone_add(radius1=0.08, depth=0.3, location=(0.78, -0.4, -0.55))
+    wb.assign(obj(), pr.metal("Tassel2", "#F2C255", rough=0.4))
+    return (0.2, -1.0, 0.5)
+
+
+@icon("birthstone", "🎂", "💍")
+def _birthstone():
+    bpy.ops.mesh.primitive_torus_add(major_radius=0.6, minor_radius=0.07, major_segments=128,
+                                     rotation=(math.radians(75), 0, 0), location=(0, 0, -0.3))
+    wb.assign(obj(), pr.metal("Ring", "#F2C255", rough=0.12))
+    ICONS["gem"][1]()
+    for o in bpy.context.scene.objects:
+        if o.type == "MESH" and o.name.startswith(("Gem", "Brill", "Cut")):
+            o.scale = tuple(v * 0.45 for v in o.scale)
+            o.location = (0, 0, 0.4)
+    return (0.0, -1.0, 0.35)
+
+
+@icon("galaxy", "🌌", "🌠")
+def _galaxy():
+    # spiral galaxy as a thin emissive volume disc
+    bpy.ops.mesh.primitive_cylinder_add(radius=1.2, depth=0.35, vertices=96)
+    d = obj()
+    m, n, l = wb.new_mat("Galaxy")
+    n.remove(n["Principled BSDF"])
+    tc = n.new("ShaderNodeTexCoord")
+    tw = n.new("ShaderNodeVectorMath")
+    sep = n.new("ShaderNodeSeparateXYZ")
+    l.new(tc.outputs["Object"], sep.inputs[0])
+    # polar coords -> spiral arms
+    ang = n.new("ShaderNodeMath")
+    ang.operation = "ARCTAN2"
+    l.new(sep.outputs["Y"], ang.inputs[0])
+    l.new(sep.outputs["X"], ang.inputs[1])
+    rad = n.new("ShaderNodeVectorMath")
+    rad.operation = "LENGTH"
+    l.new(tc.outputs["Object"], rad.inputs[0])
+    lg = n.new("ShaderNodeMath")
+    lg.operation = "MULTIPLY"
+    lg.inputs[1].default_value = 7.0
+    l.new(rad.outputs["Value"], lg.inputs[0])
+    arm = n.new("ShaderNodeMath")
+    arm.operation = "SUBTRACT"
+    l.new(ang.outputs[0], arm.inputs[0])
+    l.new(lg.outputs[0], arm.inputs[1])
+    arm2 = n.new("ShaderNodeMath")
+    arm2.operation = "MULTIPLY"
+    arm2.inputs[1].default_value = 2.0
+    l.new(arm.outputs[0], arm2.inputs[0])
+    sn = n.new("ShaderNodeMath")
+    sn.operation = "COSINE"
+    l.new(arm2.outputs[0], sn.inputs[0])
+    no = n.new("ShaderNodeTexNoise")
+    no.inputs["Scale"].default_value = 6
+    no.inputs["Detail"].default_value = 10
+    l.new(tc.outputs["Object"], no.inputs["Vector"])
+    mx = n.new("ShaderNodeMath")
+    mx.operation = "MULTIPLY_ADD"
+    mx.inputs[1].default_value = 0.5
+    l.new(sn.outputs[0], mx.inputs[0])
+    l.new(no.outputs["Fac"], mx.inputs[2])
+    fall = n.new("ShaderNodeMapRange")
+    fall.inputs["From Min"].default_value = 0.0
+    fall.inputs["From Max"].default_value = 1.15
+    fall.inputs["To Min"].default_value = 1.0
+    fall.inputs["To Max"].default_value = 0.0
+    l.new(rad.outputs["Value"], fall.inputs["Value"])
+    zf = n.new("ShaderNodeMath")
+    zf.operation = "ABSOLUTE"
+    l.new(sep.outputs["Z"], zf.inputs[0])
+    zf2 = n.new("ShaderNodeMapRange")
+    zf2.inputs["From Min"].default_value = 0.0
+    zf2.inputs["From Max"].default_value = 0.17
+    zf2.inputs["To Min"].default_value = 1.0
+    zf2.inputs["To Max"].default_value = 0.0
+    l.new(zf.outputs[0], zf2.inputs["Value"])
+    a1 = n.new("ShaderNodeMath")
+    a1.operation = "MULTIPLY"
+    l.new(mx.outputs[0], a1.inputs[0])
+    l.new(fall.outputs["Result"], a1.inputs[1])
+    a2 = n.new("ShaderNodeMath")
+    a2.operation = "MULTIPLY"
+    l.new(a1.outputs[0], a2.inputs[0])
+    l.new(zf2.outputs["Result"], a2.inputs[1])
+    a3 = n.new("ShaderNodeMath")
+    a3.operation = "POWER"
+    a3.inputs[1].default_value = 1.6
+    a3.use_clamp = True
+    l.new(a2.outputs[0], a3.inputs[0])
+    col = n.new("ShaderNodeValToRGB")
+    e = col.color_ramp.elements
+    e[0].color = wb.hex_rgb("#4C1D95")
+    e[1].color = wb.hex_rgb("#FFF1D6")
+    e.new(0.5).color = wb.hex_rgb("#60A5FA")
+    l.new(fall.outputs["Result"], col.inputs["Fac"])
+    # emission-only volumes have zero alpha on a transparent film, so give
+    # the dust lanes real density as well
+    pv = n.new("ShaderNodeVolumePrincipled")
+    pv.inputs["Color"].default_value = (0.02, 0.015, 0.03, 1)
+    dd = n.new("ShaderNodeMath")
+    dd.operation = "MULTIPLY"
+    dd.inputs[1].default_value = 12.0
+    l.new(a3.outputs[0], dd.inputs[0])
+    l.new(dd.outputs[0], pv.inputs["Density"])
+    ee = n.new("ShaderNodeMath")
+    ee.operation = "MULTIPLY"
+    ee.inputs[1].default_value = 70.0
+    l.new(a3.outputs[0], ee.inputs[0])
+    l.new(ee.outputs[0], pv.inputs["Emission Strength"])
+    l.new(col.outputs["Color"], pv.inputs["Emission Color"])
+    l.new(pv.outputs[0], n["Material Output"].inputs["Volume"])
+    wb.assign(d, m)
+    d.rotation_euler = (math.radians(62), 0, math.radians(20))
+    bpy.context.scene["no_studio"] = True
+    return (0.0, -1.0, 0.1)
+
+
+@icon("wave", "〰", "🌊")
+def _wave():
+    o = tube_along([(x * 0.1 - 1.2, 0, 0.35 * math.sin(x * 0.1 * 4)) for x in range(25)], 0.09, "Wave")
+    wb.assign(o, pr.dispersive_glass("WaveGlass", tint="#F0FDFF", absorb="#06B6D4", density=3.5))
+    return (0.0, -1.0, 0.2)
 
 
 if __name__ == "__main__":

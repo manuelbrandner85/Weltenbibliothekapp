@@ -58,6 +58,7 @@ import 'calculators/mantra_practice_screen.dart'; // 🕉️ Mantra-Praxis cinem
 import 'calculators/mantra_guide_screen.dart'; // 🕉️ M-Guide einsteigerfreundlich
 import 'calculators/iching_oracle_screen.dart'; // ☯ I-Ging cinematic
 import 'calculators/new_spirit_tool_screens.dart';
+import '../../widgets/wb/wb_emoji_icon.dart';
 import 'meditation_timer_screen.dart'; // MeditationTimerScreen (canonical, deduplicated)
 import 'biometrie_screen.dart'; // ❤️ Biometrie-Analyse (HR/HRV Charts)
 import 'calculators/moon_calendar_tool_screen.dart'; // 🌕 v19 Mondkalender
@@ -1592,9 +1593,9 @@ class _SpiritTabModernState extends State<SpiritTabModern>
                             ),
                           ),
                           child: Center(
-                            child: Text(
+                            child: WBEmojiIcon(
                               tool['iconEmoji'] as String,
-                              style: const TextStyle(fontSize: 24),
+                              size: 24,
                             ),
                           ),
                         ),

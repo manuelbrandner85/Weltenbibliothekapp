@@ -11,6 +11,7 @@
 library;
 
 import 'package:flutter/material.dart';
+import 'wb/wb_emoji_icon.dart';
 
 class WbActionTile extends StatelessWidget {
   /// Leading glyph as an emoji string. Provide either [emoji] or [icon].
@@ -135,7 +136,7 @@ class WbActionTile extends StatelessWidget {
             Border.all(color: accent.withValues(alpha: featured ? 0.5 : 0.4)),
       ),
       child: emoji != null
-          ? Text(emoji!, style: TextStyle(fontSize: featured ? 26 : 22))
+          ? WBEmojiIcon(emoji!, size: featured ? 26 : 22)
           : Icon(icon, color: accent, size: featured ? 26 : 22),
     );
   }

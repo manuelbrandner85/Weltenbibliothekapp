@@ -11,11 +11,12 @@ import sys
 import bpy
 
 sys.path.insert(0, os.path.dirname(__file__))
+import photoreal as pr  # noqa: E402
 import wb_common as wb  # noqa: E402
 
 CHAKRAS = [  # (height, color) root -> crown
     (-0.62, "#EF4444"), (-0.45, "#F97316"), (-0.27, "#FACC15"), (-0.05, "#22C55E"),
-    (0.17, "#38BDF8"), (0.43, "#6366F1"), (0.66, "#C084FC"),
+    (0.17, "#38BDF8"), (0.43, "#6366F1"), (0.58, "#C084FC"),
 ]
 
 
@@ -55,17 +56,9 @@ def body():
         ball((s * 0.36, -0.22, -0.47), 0.055)                              # hand on knee
         limb((s * 0.14, 0, -0.5), (s * 0.44, -0.12, -0.6), 0.11, 0.085)    # thigh
         limb((s * 0.44, -0.12, -0.6), (-s * 0.14, -0.3, -0.62), 0.08, 0.06)  # shin crossing
-    # translucent light body: faint lavender volume + bright fresnel rim
-    mat = wb.glow_shell("Aura", "#DDD6FE", strength=1.3, power=1.6)
-    n, l = mat.node_tree.nodes, mat.node_tree.links
-    em = n.new("ShaderNodeEmission")
-    em.inputs["Color"].default_value = wb.hex_rgb("#7C3AED")
-    em.inputs["Strength"].default_value = 0.25
-    add = n.new("ShaderNodeAddShader")
-    mix = [x for x in n if x.bl_idname == "ShaderNodeMixShader"][0]
-    l.new(mix.outputs[0], add.inputs[0])
-    l.new(em.outputs[0], add.inputs[1])
-    l.new(add.outputs[0], n["Material Output"].inputs["Surface"])
+    # photoreal: a clear crystal-glass sculpture with a faint lavender tint
+    mat = pr.dispersive_glass("BodyGlass", tint="#FBF8FF", ior=1.5, spread=0.01,
+                              absorb="#C4B5FD", density=0.35, rough=0.02)
     obj.data.materials.append(mat)
     return obj
 
@@ -73,25 +66,25 @@ def body():
 def build(piv):
     objs = [body()]
     for z, col in CHAKRAS:
-        s = wb.uv_sphere(0.055, seg=32, rings=16, loc=(0, 0, z))
-        wb.assign(s, wb.principled("C" + col, col, emission=col, strength=4))
-        glow = wb.uv_sphere(0.11, seg=32, rings=16, loc=(0, 0, z))
-        wb.assign(glow, wb.glow_shell("G" + col, col, strength=1.2, power=1.5))
-        objs += [s, glow]
-    # energy channel (sushumna)
-    bpy.ops.mesh.primitive_cylinder_add(radius=0.012, depth=1.4, location=(0, 0, 0.02))
-    ch = bpy.context.active_object
-    wb.assign(ch, wb.principled("Channel", "#FFFFFF", emission="#F5F3FF", strength=4))
-    objs.append(ch)
-    # lotus seat ring
-    bpy.ops.mesh.primitive_torus_add(major_radius=0.55, minor_radius=0.01, location=(0, 0, -0.8))
-    ring = bpy.context.active_object
-    wb.assign(ring, wb.principled("Seat", "#C084FC", emission="#C084FC", strength=5))
-    objs.append(ring)
-    halo = wb.uv_sphere(1.05)
-    wb.assign(halo, wb.glow_shell("Halo", "#7C3AED", strength=0.7, power=4))
-    objs.append(halo)
+        # each chakra is a small glowing gem inside the glass
+        bpy.ops.mesh.primitive_ico_sphere_add(radius=0.06, subdivisions=1, location=(0, 0, z))
+        g = bpy.context.active_object
+        wb.assign(g, wb.principled("C" + col, col, rough=0.1, emission=col, strength=6))
+        bpy.ops.object.light_add(type="POINT", location=(0, 0, z))
+        pl = bpy.context.active_object
+        pl.data.energy = 3.0
+        pl.data.color = wb.hex_rgb(col)[:3]
+        pl.data.shadow_soft_size = 0.05
+        objs += [g, pl]
+    # polished black stone plinth instead of a glowing ring
+    bpy.ops.mesh.primitive_cylinder_add(radius=0.6, depth=0.08, vertices=128, location=(0, 0, -0.78))
+    base = bpy.context.active_object
+    base.modifiers.new("b", "BEVEL").width = 0.02
+    wb.assign(base, pr.polished_stone("Obsidian", [(0.0, "#050507"), (1.0, "#16161C")], scale=4,
+                                      rough=0.12))
+    objs.append(base)
     wb.parent(objs, piv)
+    pr.backlit_glass()
 
 
 def main():
@@ -99,10 +92,12 @@ def main():
     out = a[0]
     frames = int(a[1]) if len(a) > 1 else 36
     size = int(a[2]) if len(a) > 2 else 360
+    samples = int(a[3]) if len(a) > 3 else 64
     wb.reset_scene()
+    pr.setup(samples=samples)
     piv = wb.pivot()
     build(piv)
-    cam = wb.camera_and_lights(dist=3.3, rim="#C084FC", key_e=300, rim_e=300)
+    cam = wb.camera_and_lights(dist=3.3, rim="#C084FC", key_e=120, rim_e=160)
     cam.location = (0, -3.1, 0.35)
     cam.rotation_euler = (math.radians(84), 0, 0)
     wb.render_turntable(piv, os.path.join(out, "chakra_body"), frames=frames, size=size)

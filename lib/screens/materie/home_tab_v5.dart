@@ -33,6 +33,7 @@ import '../../widgets/daily_path_widget.dart';
 import '../../widgets/trending_rooms_section.dart';
 import '../../widgets/wb_section_header.dart';
 import '../../core/responsive.dart';
+import '../../widgets/wb/wb_emoji_icon.dart';
 
 // ═══════════════════════════════════════════════════════════════════════════
 // MATERIE HOME DASHBOARD V7 – REDESIGN 2026
@@ -1279,8 +1280,7 @@ class _MaterieHomeTabV5State extends State<MaterieHomeTabV5>
                           child: Row(
                             mainAxisSize: MainAxisSize.min,
                             children: [
-                              Text(meta.emoji,
-                                  style: const TextStyle(fontSize: 14)),
+                              WBEmojiIcon(meta.emoji, size: 14),
                               const SizedBox(width: 6),
                               Text(
                                 meta.label,

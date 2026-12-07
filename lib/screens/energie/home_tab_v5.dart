@@ -37,6 +37,7 @@ import '../../widgets/wb_collapsible_section.dart';
 import '../../core/responsive.dart';
 
 import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
+import '../../widgets/wb/wb_emoji_icon.dart';
 // ═══════════════════════════════════════════════════════════════════════════
 // ENERGIE HOME DASHBOARD V7 – REDESIGN 2026
 // "Mystical Cosmos" · Amethyst-Purple · Aura FX · Spiritual Panels
@@ -1259,7 +1260,7 @@ class _EnergieHomeTabV5State extends State<EnergieHomeTabV5>
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(moon.emoji, style: const TextStyle(fontSize: 32)),
+          WBEmojiIcon(moon.emoji, size: 32),
           const SizedBox(height: 8),
           Text(
             moon.name,
@@ -1749,10 +1750,7 @@ class _EnergieHomeTabV5State extends State<EnergieHomeTabV5>
                         width: 1.4,
                       ),
                     ),
-                    child: Text(
-                      card.emoji,
-                      style: const TextStyle(fontSize: 28),
-                    ),
+                    child: WBEmojiIcon(card.emoji, size: 28),
                   ),
                 ),
                 const SizedBox(width: 14),
@@ -3396,7 +3394,7 @@ class _RecentSpiritReadingsSectionState
                   children: [
                     Row(
                       children: [
-                        Text(emoji, style: const TextStyle(fontSize: 18)),
+                        WBEmojiIcon(emoji, size: 18),
                         const SizedBox(width: 6),
                         Expanded(
                           child: Text(

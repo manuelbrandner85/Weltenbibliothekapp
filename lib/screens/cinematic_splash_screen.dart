@@ -12,11 +12,13 @@
 // User kann mit Tap ueberspringen (HapticFeedback).
 
 import 'dart:math' as math;
+import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../services/splash_audio_service.dart';
+import '../widgets/cinematic/wb_remote_asset.dart';
 
 /// 4 Welt-Akzentfarben fuer die Konvergenz.
 const _materieColor = Color(0xFFE53935); // Rot
@@ -46,6 +48,30 @@ class _CinematicSplashScreenState extends State<CinematicSplashScreen>
   late final AnimationController _ambient;
   bool _completed = false;
 
+  /// Photoreal orb turntable atlases (Blender renders). Until they are
+  /// decoded, or if they are unavailable, the flat glow orbs are drawn.
+  static const _orbAtlases = [
+    'assets/models/turntables/orb_materie.webp',
+    'assets/models/turntables/orb_energie.webp',
+    'assets/models/turntables/orb_vorhang.webp',
+    'assets/models/turntables/orb_ursprung.webp',
+  ];
+  final List<ui.Image?> _orbImages = List<ui.Image?>.filled(4, null);
+
+  void _loadOrbs() {
+    for (var i = 0; i < _orbAtlases.length; i++) {
+      WBRemoteAsset.image(_orbAtlases[i]).then((img) {
+        if (!mounted) {
+          img.dispose();
+          return;
+        }
+        setState(() => _orbImages[i] = img);
+      }).catchError((Object _) {
+        // keep the flat fallback orb
+      });
+    }
+  }
+
   @override
   void initState() {
     super.initState();
@@ -53,6 +79,7 @@ class _CinematicSplashScreenState extends State<CinematicSplashScreen>
     // this widget, so the sound plays to its natural end even after the splash
     // is disposed / skipped. We intentionally do NOT stop it on dispose/skip.
     SplashAudioService.instance.playOnce();
+    _loadOrbs();
     _master = AnimationController(vsync: this, duration: widget.totalDuration)
       ..forward();
     _ambient = AnimationController(
@@ -71,6 +98,9 @@ class _CinematicSplashScreenState extends State<CinematicSplashScreen>
   void dispose() {
     _master.dispose();
     _ambient.dispose();
+    for (final img in _orbImages) {
+      img?.dispose();
+    }
     super.dispose();
   }
 
@@ -124,7 +154,7 @@ class _CinematicSplashScreenState extends State<CinematicSplashScreen>
               // Layer 2: 4 Welt-Orbs Konvergenz (waehrend Buildup)
               if (ms > 750 && ms < 3250)
                 CustomPaint(
-                  painter: _WeltOrbsConverge(orbP),
+                  painter: _WeltOrbsConverge(orbP, _orbImages),
                   size: Size.infinite,
                 ),
 
@@ -218,7 +248,12 @@ class _ParticleField extends CustomPainter {
 
 class _WeltOrbsConverge extends CustomPainter {
   final double progress; // 0..1
-  _WeltOrbsConverge(this.progress);
+  final List<ui.Image?> atlases;
+  _WeltOrbsConverge(this.progress, this.atlases);
+
+  // Layout of the orb atlases written by tools/blender/world_orbs.py.
+  static const _frames = 48;
+  static const _cols = 8;
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -229,24 +264,10 @@ class _WeltOrbsConverge extends CustomPainter {
       (_vorhangColor, Offset(0, size.height)), // bottom-left
       (_ursprungColor, Offset(size.width, size.height)), // bottom-right
     ];
-    for (final (color, start) in orbs) {
+    for (var i = 0; i < orbs.length; i++) {
+      final (color, start) = orbs[i];
       final pos = Offset.lerp(start, center, progress)!;
-      // Glow halo
-      final haloRadius = 60 + (1 - progress) * 40;
-      canvas.drawCircle(
-        pos,
-        haloRadius,
-        Paint()
-          ..color = color.withValues(alpha: 0.35 + progress * 0.30)
-          ..maskFilter = MaskFilter.blur(BlurStyle.normal, haloRadius * 0.6),
-      );
-      // Core
-      canvas.drawCircle(
-        pos,
-        14 + progress * 6,
-        Paint()..color = color.withValues(alpha: 0.95),
-      );
-      // Trailing line back to start (cinematic light trail)
+      // Trailing light streak back to the start (drawn first, under the orb)
       final trail = Paint()
         ..shader = LinearGradient(
           colors: [color.withValues(alpha: 0.0), color.withValues(alpha: 0.55)],
@@ -254,12 +275,45 @@ class _WeltOrbsConverge extends CustomPainter {
         ..strokeWidth = 1.8
         ..strokeCap = StrokeCap.round;
       canvas.drawLine(start, pos, trail);
+      // Glow halo
+      final haloRadius = 60 + (1 - progress) * 40;
+      canvas.drawCircle(
+        pos,
+        haloRadius,
+        Paint()
+          ..color = color.withValues(alpha: 0.25 + progress * 0.25)
+          ..maskFilter = MaskFilter.blur(BlurStyle.normal, haloRadius * 0.6),
+      );
+      final atlas = atlases[i];
+      if (atlas == null) {
+        canvas.drawCircle(
+          pos,
+          14 + progress * 6,
+          Paint()..color = color.withValues(alpha: 0.95),
+        );
+        continue;
+      }
+      // Photoreal orb, spinning while it flies in and shrinking into the
+      // convergence point.
+      final fw = atlas.width / _cols;
+      final rows = (_frames / _cols).ceil();
+      final fh = atlas.height / rows;
+      final frame = ((progress * 1.5 + i * 0.25) * _frames).floor() % _frames;
+      final src =
+          Rect.fromLTWH((frame % _cols) * fw, (frame ~/ _cols) * fh, fw, fh);
+      final d = 120.0 * (1 - progress * 0.55);
+      canvas.drawImageRect(
+        atlas,
+        src,
+        Rect.fromCenter(center: pos, width: d, height: d),
+        Paint()..filterQuality = FilterQuality.medium,
+      );
     }
   }
 
   @override
   bool shouldRepaint(covariant _WeltOrbsConverge old) =>
-      old.progress != progress;
+      old.progress != progress || !identical(old.atlases, atlases);
 }
 
 class _BurstFlash extends StatelessWidget {

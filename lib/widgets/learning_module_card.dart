@@ -8,6 +8,7 @@
 import 'package:flutter/material.dart';
 
 import '../services/learning_module_service.dart';
+import 'wb/wb_emoji_icon.dart';
 
 class LearningModuleCard extends StatelessWidget {
   final LearningModule module;
@@ -143,7 +144,7 @@ class _Avatar extends StatelessWidget {
         ),
         border: Border.all(color: accent.withValues(alpha: 0.5)),
       ),
-      child: Text(emoji, style: const TextStyle(fontSize: 22)),
+      child: WBEmojiIcon(emoji, size: 22),
     );
   }
 }

@@ -12,6 +12,7 @@ import sys
 import bpy
 
 sys.path.insert(0, os.path.dirname(__file__))
+import photoreal as pr  # noqa: E402
 import wb_common as wb  # noqa: E402
 from world_orbs import quartz  # noqa: E402
 
@@ -123,7 +124,7 @@ def cluster(mat):
     # matrix rock the points grow from
     base = pebble(3, scale=(0.75, 0.75, 0.3))
     base.location = (0, 0, -0.62)
-    wb.assign(base, layered("Matrix", [(0.0, "#2A2530"), (1.0, "#4A4250")], rough=0.8, coat=0))
+    wb.assign(base, pr.polished_stone("Matrix", [(0.0, "#1E1B22"), (1.0, "#3A3440")], rough=0.8))
     objs.append(base)
     return objs
 
@@ -166,47 +167,50 @@ def stone(mat, seed=1, scale=(1.0, 0.8, 0.62)):
 
 
 def minerals():
+    """Photoreal: real gem optics (dispersive glass with absorption) for the
+    transparent minerals, textured polished stone for the opaque ones."""
+    ps = pr.polished_stone
+    dg = pr.dispersive_glass
     return {
-        "amethyst": (lambda: cluster(gem("Am", "#6D28D9", "#A855F7")), "#C084FC"),
-        "rosenquarz": (lambda: stone(layered("Rq", [(0.0, "#F9A8D4"), (0.6, "#FBCFE8"), (1.0, "#F472B6")],
-                                             rough=0.18, transmission=0.3), 2), "#F9A8D4"),
-        "bergkristall": (lambda: point(gem("Bk", "#C7D7EE", "#E0F2FE", rough=0.03, strength=0.35)),
-                         "#E0F2FE"),
-        "citrin": (lambda: point(gem("Ci", "#F59E0B", "#FCD34D", strength=0.4)), "#FCD34D"),
-        "labradorit": (lambda: stone(layered("La", [(0.0, "#1F2937"), (0.45, "#374151"), (0.55, "#2563EB"),
-                                                    (0.65, "#22D3EE"), (0.75, "#374151"), (1.0, "#111827")],
-                                             scale=2.2, rough=0.15, metallic=0.4), 3), "#60A5FA"),
-        "obsidian": (lambda: stone(layered("Ob", [(0.0, "#050505"), (1.0, "#1C1C22")], rough=0.04), 4,
-                                   (1.0, 0.7, 0.5)), "#9CA3AF"),
-        "malachit": (lambda: stone(layered("Ma", [(0.0, "#064E3B"), (0.3, "#10B981"), (0.5, "#065F46"),
-                                                  (0.7, "#34D399"), (1.0, "#022C22")],
-                                           kind="wave", scale=1.3, rough=0.2), 5), "#34D399"),
-        "lapis_lazuli": (lambda: stone(layered("Lp", [(0.0, "#1E3A8A"), (0.6, "#1D4ED8"), (1.0, "#172554")],
-                                               rough=0.3, sparkle="#FBBF24"), 6), "#3B82F6"),
-        "tuerkis": (lambda: stone(layered("Tu", [(0.0, "#3F3F2E"), (0.06, "#14B8A6"), (1.0, "#5EEAD4")],
-                                          kind="voronoi", scale=5, rough=0.45), 7), "#2DD4BF"),
-        "haematit": (lambda: stone(wb.principled("Ha", "#4B5563", metallic=1.0, rough=0.12), 8,
-                                   (0.9, 0.9, 0.55)), "#CBD5E1"),
-        "fluorit": (lambda: octa(gem("Fl", "#7C3AED", "#2DD4BF", strength=0.4)), "#A78BFA"),
-        "tigerauge": (lambda: stone(layered("Ti", [(0.0, "#78350F"), (0.4, "#D97706"), (0.5, "#FCD34D"),
-                                                   (0.6, "#B45309"), (1.0, "#451A03")],
-                                            kind="wave", scale=1.2, rough=0.1, metallic=0.5), 9), "#F59E0B"),
-        "selenit": (lambda: blade(wb.principled("Se", "#F8FAFC", rough=0.35, transmission=0.6,
-                                                emission="#E2E8F0", strength=0.3)), "#F1F5F9"),
-        "karneol": (lambda: stone(layered("Ka", [(0.0, "#9A3412"), (0.5, "#EA580C"), (1.0, "#FDBA74")],
-                                          rough=0.12, transmission=0.35), 10), "#FB923C"),
-        "mondstein": (lambda: stone(wb.principled("Mo", "#E2E8F0", rough=0.15, transmission=0.4,
-                                                  emission="#93C5FD", strength=0.6, coat=1.0), 11), "#BFDBFE"),
-        "rhodonit": (lambda: stone(layered("Rh", [(0.0, "#111111"), (0.05, "#BE185D"), (1.0, "#F472B6")],
-                                           kind="voronoi", scale=3, rough=0.3), 12), "#F472B6"),
-        "aventurin": (lambda: stone(layered("Av", [(0.0, "#14532D"), (1.0, "#22C55E")], rough=0.25,
-                                            sparkle="#BBF7D0"), 13), "#4ADE80"),
-        "amazonit": (lambda: stone(layered("Az", [(0.0, "#0F766E"), (0.45, "#2DD4BF"), (0.7, "#99F6E4"),
-                                                  (1.0, "#F0FDFA")], scale=4, rough=0.3), 14), "#5EEAD4"),
-        "azurit": (lambda: stone(layered("Au", [(0.0, "#172554"), (0.5, "#1D4ED8"), (1.0, "#60A5FA")],
-                                         kind="voronoi", scale=6, rough=0.2), 15), "#60A5FA"),
-        "moldavit": (lambda: stone(gem("Md", "#4D7C0F", "#A3E635", rough=0.08, strength=0.35), 16,
-                                   (1.1, 0.55, 0.45)), "#A3E635"),
+        "amethyst": (lambda: cluster(dg("Am", tint="#F5EDFF", absorb="#C77DFF", density=4.0)), True),
+        "rosenquarz": (lambda: stone(ps("Rq", [(0.0, "#F4B6CC"), (0.6, "#F9D3E0"), (1.0, "#EE9AB8")],
+                                        rough=0.12, subsurface=0.6, ss_color="#FFB3CC"), 2), False),
+        "bergkristall": (lambda: point(dg("Bk", tint="#FAFDFF", absorb="#DDEBFF", density=0.2)), True),
+        "citrin": (lambda: point(dg("Ci", tint="#FFFBEA", absorb="#FFC83D", density=2.2)), True),
+        "labradorit": (lambda: stone(ps("La", [(0.0, "#1F2937"), (0.45, "#374151"), (0.55, "#2563EB"),
+                                               (0.65, "#22D3EE"), (0.75, "#374151"), (1.0, "#111827")],
+                                        scale=2.2, rough=0.1, metallic=0.35), 3), False),
+        "obsidian": (lambda: stone(ps("Ob", [(0.0, "#030304"), (1.0, "#15151A")], rough=0.03), 4,
+                                   (1.0, 0.7, 0.5)), False),
+        "malachit": (lambda: stone(ps("Ma", [(0.0, "#064E3B"), (0.3, "#10B981"), (0.5, "#065F46"),
+                                             (0.7, "#34D399"), (1.0, "#022C22")],
+                                      kind="wave", scale=1.3, rough=0.1), 5), False),
+        "lapis_lazuli": (lambda: stone(ps("Lp", [(0.0, "#1E3A8A"), (0.6, "#1D4ED8"), (1.0, "#172554")],
+                                          rough=0.2, flake="#E9C46A"), 6), False),
+        "tuerkis": (lambda: stone(ps("Tu", [(0.0, "#3F3F2E"), (0.06, "#14B8A6"), (1.0, "#5EEAD4")],
+                                     kind="voronoi", scale=5, rough=0.35), 7), False),
+        "haematit": (lambda: stone(pr.metal("Ha", "#5B6270", rough=0.1, brushed=False), 8,
+                                   (0.9, 0.9, 0.55)), False),
+        "fluorit": (lambda: octa(dg("Fl", tint="#F3FFFB", absorb="#8B5CF6", density=2.5)), True),
+        "tigerauge": (lambda: stone(ps("Ti", [(0.0, "#78350F"), (0.4, "#D97706"), (0.5, "#FCD34D"),
+                                              (0.6, "#B45309"), (1.0, "#451A03")],
+                                       kind="wave", scale=1.2, rough=0.08, metallic=0.45), 9), False),
+        "selenit": (lambda: blade(ps("Se", [(0.0, "#E5E7EB"), (1.0, "#FFFFFF")], kind="wave", scale=8,
+                                     rough=0.3, subsurface=0.8, ss_color="#FFFFFF")), False),
+        "karneol": (lambda: stone(ps("Ka", [(0.0, "#9A3412"), (0.5, "#EA580C"), (1.0, "#FDBA74")],
+                                     rough=0.08, subsurface=0.5, ss_color="#FF7A3D"), 10), False),
+        "mondstein": (lambda: stone(dg("Mo", tint="#F1F5FF", absorb="#93C5FD", density=0.8, rough=0.12),
+                                    11), True),
+        "rhodonit": (lambda: stone(ps("Rh", [(0.0, "#111111"), (0.05, "#BE185D"), (1.0, "#F472B6")],
+                                      kind="voronoi", scale=3, rough=0.2), 12), False),
+        "aventurin": (lambda: stone(ps("Av", [(0.0, "#14532D"), (1.0, "#22C55E")], rough=0.15,
+                                       flake="#BBF7D0"), 13), False),
+        "amazonit": (lambda: stone(ps("Az", [(0.0, "#0F766E"), (0.45, "#2DD4BF"), (0.7, "#99F6E4"),
+                                             (1.0, "#F0FDFA")], scale=4, rough=0.2), 14), False),
+        "azurit": (lambda: stone(ps("Au", [(0.0, "#172554"), (0.5, "#1D4ED8"), (1.0, "#60A5FA")],
+                                    kind="voronoi", scale=6, rough=0.15), 15), False),
+        "moldavit": (lambda: stone(dg("Md", tint="#F4FFE6", absorb="#4D7C0F", density=3.5, rough=0.05), 16,
+                                   (1.1, 0.55, 0.45)), True),
     }
 
 
@@ -214,22 +218,25 @@ def main():
     a = wb.argv()
     out = a[0]
     allm = minerals()
-    names = list(allm) if len(a) < 2 or a[1] == "all" else [a[1]]
+    names = list(allm) if len(a) < 2 or a[1] == "all" else a[1].split(",")
     frames = int(a[2]) if len(a) > 2 else 24
     size = int(a[3]) if len(a) > 3 else 192
+    samples = int(a[4]) if len(a) > 4 else 48
     for name in names:
-        wb.reset_scene()
+        pr.setup(samples=samples)
         piv = wb.pivot()
-        build, rim = allm[name]
+        build, glassy = allm[name]
         objs = build()
         wb.parent(objs, piv)
-        cam = wb.camera_and_lights(dist=4.0, rim=rim)
-        cam.location = (0, -3.0, 0.8)
-        cam.rotation_euler = (math.radians(75), 0, 0)
-        # brighter ambient so metallic / glossy stones have something to reflect
-        bg = bpy.context.scene.world.node_tree.nodes["Background"]
-        bg.inputs[0].default_value = (0.09, 0.08, 0.13, 1)
-        bg.inputs[1].default_value = 1.6
+        if name == "amethyst":
+            piv.location = (0, 0, 0.3)
+            piv.scale = (0.85, 0.85, 0.85)
+        if glassy:
+            pr.backlit_glass()
+        bpy.ops.object.camera_add(location=(0, -3.0, 0.8), rotation=(math.radians(75), 0, 0))
+        cam = bpy.context.active_object
+        cam.data.lens = 50
+        bpy.context.scene.camera = cam
         wb.render_turntable(piv, os.path.join(out, name), frames=frames, size=size)
 
 

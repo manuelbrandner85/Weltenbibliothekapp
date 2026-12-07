@@ -15,6 +15,7 @@ import '../../services/daily_mantra_service.dart';
 import '../../services/moon_calculator.dart';
 import '../../services/voice_session_service.dart';
 import '../wb/wb.dart';
+import '../wb/wb_emoji_icon.dart';
 
 class TodayForYouPanel extends StatefulWidget {
   const TodayForYouPanel({super.key, required this.onOpenWorld});
@@ -253,7 +254,7 @@ class _TodayCard extends StatelessWidget {
             children: [
               Row(
                 children: [
-                  Text(emoji, style: const TextStyle(fontSize: 18)),
+                  WBEmojiIcon(emoji, size: 18),
                   const SizedBox(width: 6),
                   Expanded(
                     child: Text(
