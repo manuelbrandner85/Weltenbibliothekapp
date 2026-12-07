@@ -38,14 +38,8 @@ darueber, Effekte dezent -- User wollte "etwas weniger").
 ### A. Rendern (GPU nutzen)
 1. GPU aktivieren: in `wb_common.reset_scene()` Cycles device GPU
    (OptiX bei Nvidia, HIP bei AMD) + Preferences compute_device_type setzen.
-2. Heilige Geometrie: FreeCAD-STLs erzeugen (`OUT_DIR=... freecadcmd
-   tools/freecad/sacred_geometry.py`), dann `sacred_turntables.py`
-   (36 Frames, 360px, 48 Samples) -> `pack_atlas.py` ->
-   `assets/models/turntables/sacred_<name>.webp` (6 Spalten). Namen:
-   tetrahedron, cube, octahedron, icosahedron, dodecahedron, merkaba,
-   metatron, flower_of_life, torus. Werden bereits referenziert
-   (`animated_sacred_geometry_screen.dart`, `ursprung_home_tab.dart`,
-   `wb_3d_showcase_screen.dart`).
+2. ERLEDIGT: Heilige Geometrie (9x `sacred_*.webp`) wurde bereits auf dem PC
+   gerendert und gepusht.
 3. Kleinigkeiten: Amethyst-Kristall oben leicht abgeschnitten
    (`crystals.py`, Kamera/Pivot); Vorhang-Hintergrund zeigt ein paar
    dunkle Staubpunkte (Staub heller/kleiner).
