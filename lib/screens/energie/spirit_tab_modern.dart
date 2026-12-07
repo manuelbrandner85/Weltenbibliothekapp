@@ -997,25 +997,25 @@ class _SpiritTabModernState extends State<SpiritTabModern>
                           ),
                         ),
                         RefreshIndicator(
-                      onRefresh: _loadProfile,
-                      color: _purple,
-                      backgroundColor: _cardB,
-                      displacement: 60,
-                      child: CustomScrollView(
-                        physics: const BouncingScrollPhysics(
-                          parent: AlwaysScrollableScrollPhysics(),
-                        ),
-                        slivers: [
-                          _buildHeroHeader(),
-                          _buildCategoryFilterSliver(),
-                          _buildDailyInspirationSliver(),
-                          _buildToolsGrid(),
-                          const SliverPadding(
-                            padding: EdgeInsets.only(bottom: 120),
+                          onRefresh: _loadProfile,
+                          color: _purple,
+                          backgroundColor: _cardB,
+                          displacement: 60,
+                          child: CustomScrollView(
+                            physics: const BouncingScrollPhysics(
+                              parent: AlwaysScrollableScrollPhysics(),
+                            ),
+                            slivers: [
+                              _buildHeroHeader(),
+                              _buildCategoryFilterSliver(),
+                              _buildDailyInspirationSliver(),
+                              _buildToolsGrid(),
+                              const SliverPadding(
+                                padding: EdgeInsets.only(bottom: 120),
+                              ),
+                            ],
                           ),
-                        ],
-                      ),
-                    ),
+                        ),
                       ],
                     ),
         ),
