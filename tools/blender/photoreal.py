@@ -69,6 +69,57 @@ def backlit_glass():
             x.inputs["Factor"].default_value = 0.0
 
 
+# Softboxes of the crystal studio: direction, half angle in degrees, brightness,
+# share of the half angle that is fully bright (0 = one long gradient).
+# Camera looks along +Y, so positive Y is behind the figure.
+CRYSTAL_BOXES = [
+    ((0.1, 1.0, -0.2), 15, 1.1, 0.0),       # glow behind: gradient inside the core
+    ((-0.9, 0.7, 0.35), 20, 2.4, 0.55),    # back left
+    ((0.95, 0.5, 0.1), 16, 2.0, 0.55),     # back right
+    ((0.15, 0.35, 1.0), 26, 2.2, 0.3),    # overhead
+    ((-0.5, -0.5, -0.8), 18, 1.0, 0.3),   # low front, lifts the lower facets
+    ((0.7, -0.6, 0.45), 11, 3.0, 0.7),    # small front key -> crisp reflections
+    ((-0.75, -0.75, 0.2), 9, 2.2, 0.7),   # small front fill
+    ((0.3, 0.6, -0.8), 22, 1.4, 0.2),     # below, behind
+]
+
+
+def crystal_light(hdri=0.07):
+    """Dark-field studio for cut crystal: a dark room with feathered softboxes,
+    so facets show gradients and contrast instead of flat grey studio walls.
+    A trace of the HDRI stays in for natural reflection detail."""
+    backlit_glass()
+    t = bpy.context.scene.world.node_tree
+    n, l = t.nodes, t.links
+    bg = n["Background"]
+    total = n.new("ShaderNodeValue").outputs[0]
+    total.default_value = 0.004
+    tc = n.new("ShaderNodeTexCoord")
+    for d, half, power, core in CRYSTAL_BOXES:
+        dot = n.new("ShaderNodeVectorMath")
+        dot.operation = "DOT_PRODUCT"
+        dot.inputs[1].default_value = Vector(d).normalized()
+        l.new(tc.outputs["Generated"], dot.inputs[0])
+        mr = n.new("ShaderNodeMapRange")
+        mr.interpolation_type = "SMOOTHSTEP"
+        mr.inputs["From Min"].default_value = math.cos(math.radians(half * 1.35))
+        mr.inputs["From Max"].default_value = math.cos(math.radians(half * core))
+        mr.inputs["To Max"].default_value = power
+        l.new(dot.outputs["Value"], mr.inputs["Value"])
+        add = n.new("ShaderNodeMath")
+        l.new(total, add.inputs[0])
+        l.new(mr.outputs["Result"], add.inputs[1])
+        total = add.outputs[0]
+    boxes = n.new("ShaderNodeBackground")
+    l.new(total, boxes.inputs["Strength"])
+    boxes.inputs["Color"].default_value = (1, 1, 1, 1)
+    bg.inputs["Strength"].default_value = hdri
+    both = n.new("ShaderNodeAddShader")
+    l.new(bg.outputs[0], both.inputs[0])
+    l.new(boxes.outputs[0], both.inputs[1])
+    l.new(both.outputs[0], n["World Output"].inputs["Surface"])
+
+
 def dof(cam, target, fstop=2.8):
     cam.data.dof.use_dof = True
     cam.data.dof.focus_distance = (Vector(target) - cam.location).length
