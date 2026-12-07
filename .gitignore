@@ -119,3 +119,4 @@ lib/firebase_options.dart
 # God Mode verify-gate Artefakte (nie committen)
 .godmode_verify_ok
 .godmode_verify_errors.log
+tools/blender/_cache/

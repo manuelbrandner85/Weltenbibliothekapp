@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../../widgets/animations/wb_tap_scale.dart';
-import '../../widgets/cinematic/wb_model_view.dart';
+import '../../widgets/cinematic/wb_turntable.dart';
 import '../../widgets/animations/wb_animated_entrance.dart';
 import 'calculators/chakra_calculator_screen.dart';
 import 'chakra_scan_screen.dart';
@@ -1012,21 +1012,10 @@ class _Chakra3DScreen extends StatelessWidget {
         foregroundColor: Colors.white,
         title: const Text('Chakren - 3D'),
       ),
-      body: WbModelView(
-        src: 'assets/models/wb_chakras.obj',
-        alt: 'Chakren-Saeule',
-        forceEnable: true,
-        backgroundColor: const Color(0xFF0A0612),
-        fallback: const Center(
-          child: Padding(
-            padding: EdgeInsets.all(28),
-            child: Text(
-              '3D ist hier deaktiviert\n(Reduce-Motion aktiv).',
-              textAlign: TextAlign.center,
-              style: TextStyle(color: Colors.white54, height: 1.5),
-            ),
-          ),
-        ),
+      body: const WBTurntableStage(
+        atlas: 'assets/models/turntables/chakra_body.webp',
+        semanticLabel: '3D-Lichtkörper mit den sieben Chakren',
+        accent: Color(0xFFC084FC),
       ),
     );
   }

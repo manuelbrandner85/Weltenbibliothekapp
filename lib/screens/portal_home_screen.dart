@@ -21,6 +21,7 @@ import '../widgets/animations/wb_tap_scale.dart';
 import '../widgets/animations/wb_animated_entrance.dart';
 import '../theme/wb_cinematic_tokens.dart';
 import '../widgets/cinematic/wb_adaptive_backdrop.dart';
+import '../widgets/cinematic/wb_turntable.dart';
 import '../core/device/wb_quality.dart';
 import '../widgets/profile_quest_banner.dart';
 import '../widgets/pwa_install_hint.dart';
@@ -1812,22 +1813,36 @@ class _PortalHomeScreenState extends State<PortalHomeScreen>
                 ),
                 child: Stack(
                   children: [
-                    // Atmospheric orb glow
+                    // B1: Cycles-rendered 3D world orb (drag to spin).
+                    // Sits behind the text so labels stay readable; the
+                    // radial glow doubles as placeholder while loading.
                     Positioned(
-                      top: -30,
-                      right: -30,
-                      child: Container(
-                        width: 120,
-                        height: 120,
-                        decoration: BoxDecoration(
-                          shape: BoxShape.circle,
-                          gradient: RadialGradient(
-                            colors: [
-                              primaryColor.withValues(alpha: 0.30),
-                              primaryColor.withValues(alpha: 0.05),
-                              Colors.transparent,
-                            ],
-                            stops: const [0.0, 0.5, 1.0],
+                      right: -10,
+                      bottom: -10,
+                      child: WBTurntable(
+                        atlas: 'assets/models/turntables/orb_'
+                            '${const [
+                          'materie',
+                          'energie',
+                          'vorhang',
+                          'ursprung'
+                        ][index.clamp(0, 3)]}'
+                            '.webp',
+                        semanticLabel: '3D-Weltkugel $title',
+                        size: 96,
+                        initialTurn: index * 0.23,
+                        secondsPerTurn: 24 + index * 3,
+                        placeholder: Container(
+                          decoration: BoxDecoration(
+                            shape: BoxShape.circle,
+                            gradient: RadialGradient(
+                              colors: [
+                                primaryColor.withValues(alpha: 0.30),
+                                primaryColor.withValues(alpha: 0.05),
+                                Colors.transparent,
+                              ],
+                              stops: const [0.0, 0.5, 1.0],
+                            ),
                           ),
                         ),
                       ),
@@ -1907,30 +1922,12 @@ class _PortalHomeScreenState extends State<PortalHomeScreen>
                             ),
                           ),
                           const Spacer(),
-                          // Live badge + arrow
+                          // Live badge (the 3D orb is the visual call to action)
                           Row(
                             children: [
                               LiveWorldBadge(
                                 world: title.toLowerCase(),
                                 accent: primaryColor,
-                              ),
-                              const Spacer(),
-                              Container(
-                                width: 24,
-                                height: 24,
-                                decoration: BoxDecoration(
-                                  shape: BoxShape.circle,
-                                  color: primaryColor.withValues(alpha: 0.12),
-                                  border: Border.all(
-                                    color: primaryColor.withValues(alpha: 0.30),
-                                    width: 0.8,
-                                  ),
-                                ),
-                                child: Icon(
-                                  Icons.arrow_forward,
-                                  color: primaryColor,
-                                  size: 12,
-                                ),
                               ),
                             ],
                           ),

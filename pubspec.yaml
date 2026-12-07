@@ -72,7 +72,6 @@ dependencies:
   # Video Player (für Intro-Video)
   video_player: ^2.8.2  # Web-kompatibel
   flutter_displaymode: ^0.6.0  # High-Refresh (90/120 Hz) opt-in on Android
-  flutter_cube: ^0.1.1  # Pure-Flutter 3D (OBJ, no WebView/WebGL)
   youtube_player_flutter: ^9.1.1  # Inline YouTube player (no download/rehosting)
   
   # Internationalization – version managed by flutter_localizations SDK (do not pin manually)
@@ -163,9 +162,10 @@ flutter:
     - shorebird.yaml  # Shorebird OTA code push config
     - assets/icons/
     - assets/images/
+    - assets/images/icons3d/  # Fotorealistische Blender-Icons statt Emoji (tools/blender/icons.py)
     - assets/sounds/  # ✅ PRODUCTION-READY: Real audio assets
     - assets/audio/   # 🎵 FREQUENCY AUDIO FILES (432Hz, 528Hz)
-    - assets/models/  # 🧊 3D-Modelle (glTF/.glb) fuer model_viewer_plus
+    - assets/models/turntables/  # 🧊 Blender-Turntables (tools/blender) fuer WBTurntable
     - assets/avatars/ # 🧝 Mentor-Lichtwesen pro Welt (KI-vorgerendert)
     - assets/avatars/gods/ # 🏛️ Goetter-Lichtwesen fuer den Goetterdialog
     - assets/backdrops/ # 🌌 Cinematische Welt-Hintergruende (immersive)

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 // OpenClaw v2.0
-import '../../widgets/cinematic/wb_model_view.dart';
+import '../../widgets/cinematic/wb_turntable.dart';
 
 class PowerNetworkMapperScreen extends StatefulWidget {
   const PowerNetworkMapperScreen({super.key});
@@ -1652,21 +1652,10 @@ class _GlobeScreen extends StatelessWidget {
         foregroundColor: Colors.white,
         title: const Text('Machtnetz - 3D-Globus'),
       ),
-      body: WbModelView(
-        src: 'assets/models/wb_globe.obj',
-        alt: 'Globus',
-        forceEnable: true,
-        backgroundColor: const Color(0xFF000004),
-        fallback: const Center(
-          child: Padding(
-            padding: EdgeInsets.all(28),
-            child: Text(
-              '3D ist hier deaktiviert\n(Reduce-Motion aktiv).',
-              textAlign: TextAlign.center,
-              style: TextStyle(color: Colors.white54, height: 1.5),
-            ),
-          ),
-        ),
+      body: const WBTurntableStage(
+        atlas: 'assets/models/turntables/globe_materie.webp',
+        semanticLabel: '3D-Erdglobus',
+        accent: Color(0xFF3B82F6),
       ),
     );
   }

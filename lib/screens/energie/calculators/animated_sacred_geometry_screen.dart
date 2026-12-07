@@ -2,9 +2,14 @@
 //
 // 8 Sakralformen zeichnen sich live Stroke-für-Stroke nach. CustomPainter
 // mit Animation. Frei drehbar via Gesture-Detector. Meditatives Erleben.
+// 3D mode: FreeCAD-exact solids rendered in Blender (tools/freecad,
+// tools/blender) shown as drag-to-spin turntables, incl. the five
+// platonic solids which only exist in 3D.
 
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
+
+import '../../../widgets/cinematic/wb_turntable.dart';
 
 class AnimatedSacredGeometryScreen extends StatefulWidget {
   const AnimatedSacredGeometryScreen({super.key});
@@ -25,6 +30,9 @@ class _AnimatedSacredGeometryScreenState
   _Pattern _current = _Pattern.flowerOfLife;
   bool _autoRotate = false;
   double _userRotation = 0;
+  bool _show3D = true;
+
+  bool get _in3D => _current.atlas != null && (_show3D || !_current.has2D);
 
   @override
   void initState() {
@@ -66,51 +74,76 @@ class _AnimatedSacredGeometryScreenState
               style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18)),
         ]),
         actions: [
-          IconButton(
-            icon: Icon(_autoRotate ? Icons.pause : Icons.rotate_right),
-            tooltip: _autoRotate ? 'Rotation stoppen' : 'Auto-Rotation',
-            onPressed: () {
-              setState(() => _autoRotate = !_autoRotate);
-              if (_autoRotate) {
-                _rotate.repeat();
-              } else {
-                _rotate.stop();
-              }
-            },
-          ),
-          IconButton(
-            icon: const Icon(Icons.refresh),
-            tooltip: 'Neu zeichnen',
-            onPressed: () => _draw
-              ..reset()
-              ..forward(),
-          ),
+          if (_current.atlas != null && _current.has2D)
+            IconButton(
+              icon: Icon(_in3D ? Icons.gesture : Icons.view_in_ar),
+              tooltip: _in3D ? '2D-Zeichnung zeigen' : '3D-Ansicht zeigen',
+              onPressed: () => setState(() => _show3D = !_show3D),
+            ),
+          if (!_in3D) ...[
+            IconButton(
+              icon: Icon(_autoRotate ? Icons.pause : Icons.rotate_right),
+              tooltip: _autoRotate ? 'Rotation stoppen' : 'Auto-Rotation',
+              onPressed: () {
+                setState(() => _autoRotate = !_autoRotate);
+                if (_autoRotate) {
+                  _rotate.repeat();
+                } else {
+                  _rotate.stop();
+                }
+              },
+            ),
+            IconButton(
+              icon: const Icon(Icons.refresh),
+              tooltip: 'Neu zeichnen',
+              onPressed: () => _draw
+                ..reset()
+                ..forward(),
+            ),
+          ],
         ],
       ),
       body: Column(
         children: [
           Expanded(
             flex: 3,
-            child: GestureDetector(
-              onPanUpdate: (d) {
-                setState(() => _userRotation += d.delta.dx / 100);
-              },
-              child: AnimatedBuilder(
-                animation: Listenable.merge([_draw, _rotate]),
-                builder: (_, __) {
-                  return CustomPaint(
-                    size: Size.infinite,
-                    painter: _GeometryPainter(
-                      pattern: _current,
-                      progress: _draw.value,
-                      rotation: _userRotation +
-                          (_autoRotate ? _rotate.value * 2 * math.pi : 0),
-                      color: _accent,
+            child: _in3D
+                ? LayoutBuilder(
+                    builder: (_, c) => Center(
+                      child: WBTurntable(
+                        key: ValueKey(_current.atlas),
+                        atlas: _current.atlas!,
+                        frames: 36,
+                        columns: 6,
+                        size: math.min(c.maxWidth, c.maxHeight) * 0.94,
+                        secondsPerTurn: 28,
+                        semanticLabel: '3D-Modell ${_current.title}',
+                        placeholder: const Center(
+                          child: CircularProgressIndicator(color: _accent),
+                        ),
+                      ),
                     ),
-                  );
-                },
-              ),
-            ),
+                  )
+                : GestureDetector(
+                    onPanUpdate: (d) {
+                      setState(() => _userRotation += d.delta.dx / 100);
+                    },
+                    child: AnimatedBuilder(
+                      animation: Listenable.merge([_draw, _rotate]),
+                      builder: (_, __) {
+                        return CustomPaint(
+                          size: Size.infinite,
+                          painter: _GeometryPainter(
+                            pattern: _current,
+                            progress: _draw.value,
+                            rotation: _userRotation +
+                                (_autoRotate ? _rotate.value * 2 * math.pi : 0),
+                            color: _accent,
+                          ),
+                        );
+                      },
+                    ),
+                  ),
           ),
           Container(
             padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
@@ -194,7 +227,32 @@ enum _Pattern {
   merkaba,
   torus,
   goldenSpiral,
-  hexagram;
+  hexagram,
+  tetrahedron,
+  hexahedron,
+  octahedron,
+  icosahedron,
+  dodecahedron;
+
+  /// Pre-rendered 3D turntable, if any.
+  String? get atlas {
+    final n = switch (this) {
+      _Pattern.flowerOfLife => 'flower_of_life',
+      _Pattern.metatronCube => 'metatron',
+      _Pattern.merkaba => 'merkaba',
+      _Pattern.torus => 'torus',
+      _Pattern.tetrahedron => 'tetrahedron',
+      _Pattern.hexahedron => 'cube',
+      _Pattern.octahedron => 'octahedron',
+      _Pattern.icosahedron => 'icosahedron',
+      _Pattern.dodecahedron => 'dodecahedron',
+      _ => null,
+    };
+    return n == null ? null : 'assets/models/turntables/sacred_$n.webp';
+  }
+
+  /// Platonic solids exist only as 3D models.
+  bool get has2D => index < _Pattern.tetrahedron.index;
 
   String get title => switch (this) {
         _Pattern.flowerOfLife => 'Blume des Lebens',
@@ -205,6 +263,11 @@ enum _Pattern {
         _Pattern.torus => 'Torus',
         _Pattern.goldenSpiral => 'Goldene Spirale',
         _Pattern.hexagram => 'Davidstern',
+        _Pattern.tetrahedron => 'Tetraeder',
+        _Pattern.hexahedron => 'Hexaeder (Würfel)',
+        _Pattern.octahedron => 'Oktaeder',
+        _Pattern.icosahedron => 'Ikosaeder',
+        _Pattern.dodecahedron => 'Dodekaeder',
       };
 
   String get meaning => switch (this) {
@@ -224,6 +287,16 @@ enum _Pattern {
           'Fibonacci-Spirale nach Phi (1.618) · universelles Wachstumsprinzip.',
         _Pattern.hexagram =>
           'Zwei ineinander verflochtene Dreiecke · Vereinigung Himmel/Erde, männlich/weiblich.',
+        _Pattern.tetrahedron =>
+          'Element Feuer · 4 gleichseitige Dreiecke. Wille, Wandlung, Aufstieg.',
+        _Pattern.hexahedron =>
+          'Element Erde · 6 Quadrate. Stabilität, Erdung, Manifestation.',
+        _Pattern.octahedron =>
+          'Element Luft · 8 Dreiecke. Gleichgewicht, Herz, Integration.',
+        _Pattern.icosahedron =>
+          'Element Wasser · 20 Dreiecke. Fluss, Gefühl, Wandel.',
+        _Pattern.dodecahedron =>
+          'Element Äther · 12 Fünfecke. Kosmos, Bewusstsein, Einheit.',
       };
 
   String get emoji => switch (this) {
@@ -235,6 +308,11 @@ enum _Pattern {
         _Pattern.torus => '♾️',
         _Pattern.goldenSpiral => '🌀',
         _Pattern.hexagram => '✡️',
+        _Pattern.tetrahedron => '🔥',
+        _Pattern.hexahedron => '🌍',
+        _Pattern.octahedron => '💨',
+        _Pattern.icosahedron => '💧',
+        _Pattern.dodecahedron => '✨',
       };
 
   String get shortLabel => switch (this) {
@@ -246,6 +324,11 @@ enum _Pattern {
         _Pattern.torus => 'Torus',
         _Pattern.goldenSpiral => 'Spirale',
         _Pattern.hexagram => 'Hexagram',
+        _Pattern.tetrahedron => 'Tetraeder',
+        _Pattern.hexahedron => 'Würfel',
+        _Pattern.octahedron => 'Oktaeder',
+        _Pattern.icosahedron => 'Ikosaeder',
+        _Pattern.dodecahedron => 'Dodekaeder',
       };
 }
 
@@ -284,6 +367,12 @@ class _GeometryPainter extends CustomPainter {
       ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 4);
 
     switch (pattern) {
+      case _Pattern.tetrahedron:
+      case _Pattern.hexahedron:
+      case _Pattern.octahedron:
+      case _Pattern.icosahedron:
+      case _Pattern.dodecahedron:
+        break; // 3D-only, rendered by WBTurntable
       case _Pattern.flowerOfLife:
         _drawFlowerOfLife(canvas, center, radius, paint, glowPaint);
         break;

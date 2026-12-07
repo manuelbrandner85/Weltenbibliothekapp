@@ -1,10 +1,9 @@
 import 'package:flutter/material.dart';
 
-import '../../widgets/cinematic/wb_model_view.dart';
+import '../../widgets/cinematic/wb_turntable.dart';
 
-/// 3D-Galerie: interaktive glTF-Modelle (drehen/zoomen) mit Auswahl.
-/// Bewusst geoeffneter 3D-Screen -> forceEnable (Tier-Gate aus, Reduce-Motion
-/// bleibt aktiv).
+/// 3D-Galerie: in Blender gerenderte Modelle als drehbare Turntables
+/// (tools/blender). Wischen dreht das Modell.
 class Wb3DShowcaseScreen extends StatefulWidget {
   const Wb3DShowcaseScreen({super.key});
 
@@ -13,26 +12,56 @@ class Wb3DShowcaseScreen extends StatefulWidget {
 }
 
 class _Wb3DShowcaseScreenState extends State<Wb3DShowcaseScreen> {
-  // (Label, Asset, Alt, Akzentfarbe)
-  static const _models = <(String, String, String, Color)>[
-    ('Bewusstseins-Orb', 'assets/models/wb_orb.obj', 'Orb', Color(0xFF00D4AA)),
+  // (Label, Atlas, Akzentfarbe, Frames, Spalten)
+  static const _models = <(String, String, Color, int, int)>[
+    (
+      'Chakra-Körper',
+      'assets/models/turntables/chakra_body.webp',
+      Color(0xFFC084FC),
+      36,
+      6
+    ),
+    (
+      'Erde',
+      'assets/models/turntables/globe_materie.webp',
+      Color(0xFF3B82F6),
+      36,
+      6
+    ),
     (
       'Merkaba',
-      'assets/models/wb_merkaba.obj',
-      'Heilige Geometrie',
-      Color(0xFF00D4AA)
+      'assets/models/turntables/sacred_merkaba.webp',
+      Color(0xFFFFD479),
+      36,
+      6
     ),
     (
-      'Globus',
-      'assets/models/wb_globe.obj',
-      'Machtnetz-Globus',
-      Color(0xFF3B82F6)
+      'Metatron',
+      'assets/models/turntables/sacred_metatron.webp',
+      Color(0xFF5EEAD4),
+      36,
+      6
     ),
     (
-      'Chakren',
-      'assets/models/wb_chakras.obj',
-      'Chakren-Saeule',
-      Color(0xFFA855F7)
+      'Blume des Lebens',
+      'assets/models/turntables/sacred_flower_of_life.webp',
+      Color(0xFFFFD479),
+      36,
+      6
+    ),
+    (
+      'Dodekaeder',
+      'assets/models/turntables/sacred_dodecahedron.webp',
+      Color(0xFFC084FC),
+      36,
+      6
+    ),
+    (
+      'Amethyst',
+      'assets/models/turntables/crystal_amethyst.webp',
+      Color(0xFFA855F7),
+      24,
+      6
     ),
   ];
 
@@ -52,21 +81,12 @@ class _Wb3DShowcaseScreenState extends State<Wb3DShowcaseScreen> {
       body: Column(
         children: [
           Expanded(
-            child: WbModelView(
-              key: ValueKey(m.$2), // beim Wechsel neu laden
-              src: m.$2,
-              alt: m.$3,
-              forceEnable: true,
-              fallback: const Center(
-                child: Padding(
-                  padding: EdgeInsets.all(28),
-                  child: Text(
-                    '3D ist hier deaktiviert\n(Reduce-Motion aktiv).',
-                    textAlign: TextAlign.center,
-                    style: TextStyle(color: Colors.white54, height: 1.5),
-                  ),
-                ),
-              ),
+            child: WBTurntableStage(
+              atlas: m.$2,
+              frames: m.$4,
+              columns: m.$5,
+              accent: m.$3,
+              semanticLabel: '3D-Modell ${m.$1}',
             ),
           ),
           SafeArea(
@@ -80,7 +100,7 @@ class _Wb3DShowcaseScreenState extends State<Wb3DShowcaseScreen> {
                 separatorBuilder: (_, __) => const SizedBox(width: 8),
                 itemBuilder: (_, i) {
                   final sel = i == _i;
-                  final c = _models[i].$4;
+                  final c = _models[i].$3;
                   return Center(
                     child: GestureDetector(
                       onTap: () => setState(() => _i = i),

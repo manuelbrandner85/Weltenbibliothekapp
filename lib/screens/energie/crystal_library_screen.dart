@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/foundation.dart' show kDebugMode, debugPrint;
 import 'dart:convert';
-import 'dart:math' as math;
 import 'dart:ui';
 import '../../services/group_tools_service.dart';
+import '../../widgets/cinematic/wb_turntable.dart';
 import '../../services/user_service.dart';
 
 /// 💠 Kristall-Bibliothek Screen
@@ -297,40 +297,18 @@ class _CrystalLibraryScreenState extends State<CrystalLibraryScreen>
                   ),
                 ),
               ),
-              // Crystal diamond shape
-              Transform.scale(
-                scale: scale,
-                child: Transform.rotate(
-                  angle: _orbCtrl.value * math.pi * 0.1,
-                  child: Container(
-                    width: 64,
-                    height: 64,
-                    decoration: BoxDecoration(
-                      gradient: LinearGradient(
-                        colors: [
-                          const Color(0xFFCE93D8).withValues(alpha: 0.9),
-                          const Color(0xFF7C4DFF).withValues(alpha: 0.8),
-                          const Color(0xFF00BCD4).withValues(alpha: 0.7),
-                        ],
-                        begin: Alignment.topLeft,
-                        end: Alignment.bottomRight,
-                      ),
-                      borderRadius: BorderRadius.circular(6),
-                      boxShadow: [
-                        BoxShadow(
-                          color: const Color(0xFF9C27B0)
-                              .withValues(alpha: glowAlpha),
-                          blurRadius: 20,
-                          spreadRadius: 4,
-                        ),
-                      ],
-                    ),
-                    child: const Icon(
-                      Icons.diamond,
-                      color: Colors.white,
-                      size: 36,
-                    ),
-                  ),
+              // B3: rendered amethyst cluster instead of a flat icon.
+              const WBTurntable(
+                atlas: 'assets/models/turntables/crystal_amethyst.webp',
+                frames: 24,
+                columns: 6,
+                size: 110,
+                secondsPerTurn: 18,
+                semanticLabel: '3D-Amethyst',
+                placeholder: Icon(
+                  Icons.diamond,
+                  color: Colors.white,
+                  size: 36,
                 ),
               ),
               // Title below orb
@@ -553,16 +531,24 @@ class _CrystalLibraryScreenState extends State<CrystalLibraryScreen>
       child: ExpansionTile(
         tilePadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
         childrenPadding: const EdgeInsets.fromLTRB(14, 0, 14, 14),
-        leading: Container(
-          width: 42,
-          height: 42,
-          decoration: BoxDecoration(
-            color: m.displayColor.withValues(alpha: 0.2),
-            shape: BoxShape.circle,
-            border: Border.all(color: m.displayColor.withValues(alpha: 0.5)),
+        // B3: Blender-rendered stone, slowly turning.
+        leading: WBTurntable(
+          atlas: m.turntable,
+          frames: 24,
+          columns: 6,
+          size: 48,
+          interactive: false,
+          secondsPerTurn: 14,
+          semanticLabel: '3D-Ansicht ${m.name}',
+          placeholder: Container(
+            decoration: BoxDecoration(
+              color: m.displayColor.withValues(alpha: 0.2),
+              shape: BoxShape.circle,
+              border: Border.all(color: m.displayColor.withValues(alpha: 0.5)),
+            ),
+            child: Center(
+                child: Text(m.emoji, style: const TextStyle(fontSize: 20))),
           ),
-          child: Center(
-              child: Text(m.emoji, style: const TextStyle(fontSize: 20))),
         ),
         title: Text(m.name,
             style: const TextStyle(
@@ -581,6 +567,17 @@ class _CrystalLibraryScreenState extends State<CrystalLibraryScreen>
         iconColor: Colors.purple,
         collapsedIconColor: Colors.white38,
         children: [
+          Center(
+            child: WBTurntable(
+              atlas: m.turntable,
+              frames: 24,
+              columns: 6,
+              size: 180,
+              secondsPerTurn: 16,
+              semanticLabel: '3D-Modell ${m.name}',
+            ),
+          ),
+          const SizedBox(height: 8),
           // Farben
           _mineralRow('🎨', 'Farben', m.colors.join(', ')),
           _mineralRow('🔷', 'Kristallsystem', m.crystalSystem),
@@ -863,6 +860,17 @@ class _MineralEntry {
     required this.emoji,
     required this.displayColor,
   });
+
+  /// Turntable atlas rendered by tools/blender/crystals.py.
+  String get turntable {
+    final slug = name
+        .toLowerCase()
+        .replaceAll('ä', 'ae')
+        .replaceAll('ö', 'oe')
+        .replaceAll('ü', 'ue')
+        .replaceAll(' ', '_');
+    return 'assets/models/turntables/crystal_$slug.webp';
+  }
 }
 
 const List<_MineralEntry> _kMinerals = [

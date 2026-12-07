@@ -6,7 +6,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../theme/wb_cinematic_tokens.dart';
 import '../../widgets/cinematic/wb_world_orb.dart';
-import '../../widgets/cinematic/wb_model_view.dart';
+import '../../widgets/cinematic/wb_turntable.dart';
 import '../../widgets/cinematic/wb_stagger_reveal.dart';
 import '../../services/mentor_service.dart';
 import '../../widgets/mentor_hero_card.dart';
@@ -1432,21 +1432,10 @@ class _MerkabaGatewayScreen extends StatelessWidget {
         foregroundColor: Colors.white,
         title: const Text('Merkaba - Gateway'),
       ),
-      body: WbModelView(
-        src: 'assets/models/wb_merkaba.obj',
-        alt: 'Merkaba',
-        forceEnable: true,
-        backgroundColor: const Color(0xFF000004),
-        fallback: const Center(
-          child: Padding(
-            padding: EdgeInsets.all(28),
-            child: Text(
-              '3D ist hier deaktiviert\n(Reduce-Motion aktiv).',
-              textAlign: TextAlign.center,
-              style: TextStyle(color: Colors.white54, height: 1.5),
-            ),
-          ),
-        ),
+      body: const WBTurntableStage(
+        atlas: 'assets/models/turntables/sacred_merkaba.webp',
+        semanticLabel: '3D-Merkaba',
+        accent: Color(0xFFFFD479),
       ),
     );
   }
