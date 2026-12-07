@@ -31,7 +31,7 @@ jobs:
         with:
           persist-credentials: false
 
-      - uses: subosito/flutter-action@v2
+      - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2
         with:
           # Gleiche Version wie build_web.yml
           flutter-version: '3.44.4'
@@ -54,26 +54,53 @@ jobs:
         if: ${{ !cancelled() }}
         run: flutter build web --release --dart-define=APP_VERSION=verify
 
-  # dart format laeuft hier statt auf einem Entwickler-PC. Schreibt nur auf
-  # claude/**-Branches; Pushes mit GITHUB_TOKEN starten keine Workflows.
+  # dart format laeuft hier statt auf einem Entwickler-PC. Der Job mit
+  # Projektcode und Fremd-Actions hat nur Leserechte und liefert einen Patch.
   format:
     if: startsWith(github.ref, 'refs/heads/claude/')
     runs-on: ubuntu-latest
     timeout-minutes: 15
-    permissions:
-      contents: write
+    outputs:
+      changed: ${{ steps.fmt.outputs.changed }}
     steps:
       - uses: actions/checkout@v4
-      - uses: subosito/flutter-action@v2
+        with:
+          persist-credentials: false
+      - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2
         with:
           flutter-version: '3.44.4'
           channel: 'stable'
           cache: true
       - run: flutter pub get
-      - name: Formatieren und committen
+      - id: fmt
         run: |
           dart format lib test > /dev/null
-          if git diff --quiet -- lib test; then exit 0; fi
+          git diff -- lib test > format.patch
+          if [ -s format.patch ]; then echo "changed=true" >> "$GITHUB_OUTPUT"; fi
+      - uses: actions/upload-artifact@v4
+        if: steps.fmt.outputs.changed == 'true'
+        with:
+          name: format-patch
+          path: format.patch
+          retention-days: 1
+
+  # Einziger Job mit Schreibrecht: kein Projektcode, keine Fremd-Actions,
+  # nur .dart-Dateien in lib/ und test/.
+  format-commit:
+    needs: format
+    if: needs.format.outputs.changed == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: format-patch
+          path: ${{ runner.temp }}/fmt
+      - run: |
+          git apply --include='lib/*.dart' --include='test/*.dart' "$RUNNER_TEMP/fmt/format.patch"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -qm "style(format): dart format" -- lib test
