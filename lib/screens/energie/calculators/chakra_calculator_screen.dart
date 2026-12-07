@@ -185,7 +185,8 @@ class _ChakraCalculatorScreenState extends State<ChakraCalculatorScreen>
           return Stack(
             children: [
               // Dark base
-              const Positioned.fill(child: WBAppBarWall(world: WBWorld.energie)),
+              const Positioned.fill(
+                  child: WBAppBarWall(world: WBWorld.energie)),
               // Ambient Orb 1 — Pink oben rechts
               Positioned(
                 top: -60 + _bgCtrl.value * 40,

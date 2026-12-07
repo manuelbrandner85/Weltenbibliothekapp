@@ -150,7 +150,8 @@ class _ArchetypeCalculatorScreenState extends State<ArchetypeCalculatorScreen>
           return Stack(
             children: [
               // Dark base
-              const Positioned.fill(child: WBAppBarWall(world: WBWorld.energie)),
+              const Positioned.fill(
+                  child: WBAppBarWall(world: WBWorld.energie)),
               // Ambient Orb 1 — Lila oben links
               Positioned(
                 top: -80 + _bgCtrl.value * 40,

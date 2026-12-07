@@ -513,7 +513,11 @@ class _MaterieHomeTabV5State extends State<MaterieHomeTabV5>
                   gradient: LinearGradient(
                     begin: Alignment.topCenter,
                     end: Alignment.bottomCenter,
-                    colors: [Color(0xB3000000), Color(0x59000000), Color(0x00000000)],
+                    colors: [
+                      Color(0xB3000000),
+                      Color(0x59000000),
+                      Color(0x00000000)
+                    ],
                     stops: [0, 0.65, 1],
                   ),
                 ),

@@ -259,7 +259,8 @@ class _ChakraHubScreenState extends State<ChakraHubScreen>
         builder: (context, _) {
           return Stack(
             children: [
-              const Positioned.fill(child: WBAppBarWall(world: WBWorld.energie)),
+              const Positioned.fill(
+                  child: WBAppBarWall(world: WBWorld.energie)),
               // Ambient glow top-right
               Positioned(
                 top: -80 + _bgCtrl.value * 40,

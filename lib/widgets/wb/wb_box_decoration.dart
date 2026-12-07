@@ -229,8 +229,8 @@ class WBBoxDecoration extends BoxDecoration {
       image == null &&
       boxShadow == null &&
       backgroundBlendMode == null &&
-      gradient!.colors.any((c) =>
-          c.a > 0.02 && math.max(c.r, math.max(c.g, c.b)) > 0.22);
+      gradient!.colors
+          .any((c) => c.a > 0.02 && math.max(c.r, math.max(c.g, c.b)) > 0.22);
 }
 
 /// Large colour washes become a faint light on the wall behind them; small

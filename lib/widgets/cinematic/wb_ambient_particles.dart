@@ -59,8 +59,8 @@ class _WBAmbientParticlesState extends State<WBAmbientParticles>
           builder: (context, _) => CustomPaint(
             painter: _ParticlePainter(
               particles: _particles,
-              color: Color.lerp(palette.primary,
-                  const Color(0xFFD8CDB8), 0.75)!,
+              color:
+                  Color.lerp(palette.primary, const Color(0xFFD8CDB8), 0.75)!,
               time: _ctrl.value,
               maxRadius: widget.maxRadius,
               speed: widget.speed,

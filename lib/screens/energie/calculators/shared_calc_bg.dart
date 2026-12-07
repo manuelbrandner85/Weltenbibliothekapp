@@ -48,8 +48,7 @@ class _CalcAnimatedBgState extends State<CalcAnimatedBg>
       builder: (context, child) {
         return Stack(
           children: [
-            const Positioned.fill(
-                child: WBAppBarWall(world: WBWorld.energie)),
+            const Positioned.fill(child: WBAppBarWall(world: WBWorld.energie)),
             // Orb 1 (Primary)
             Positioned(
               top: -80 + _ctrl.value * 40,
