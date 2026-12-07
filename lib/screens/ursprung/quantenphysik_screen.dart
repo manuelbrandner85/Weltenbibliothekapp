@@ -1,7 +1,7 @@
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:math' as math;
 
-import 'package:flutter/material.dart';
+import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 
 import '../../models/quantenphysik_model.dart';
 import '../../services/quantenphysik_service.dart';
@@ -1054,9 +1054,7 @@ class _DoppelspaltPainter extends CustomPainter {
 
   void _drawLabel(Canvas canvas, String text, Color color) {
     final tp = TextPainter(
-      text: TextSpan(
-        text: text,
-        style: TextStyle(color: color.withValues(alpha: 0.6), fontSize: 10),
+      text: wbSpan(text, style: TextStyle(color: color.withValues(alpha: 0.6), fontSize: 10),
       ),
       textDirection: TextDirection.ltr,
     )..layout();
@@ -1164,9 +1162,7 @@ class _WellenfunktionPainter extends CustomPainter {
         ? '|psi|^2 (Wahrscheinlichkeit)'
         : 'psi(x,t)  n = $energyLevel';
     final tp = TextPainter(
-      text: TextSpan(
-        text: labelTxt,
-        style: TextStyle(
+      text: wbSpan(labelTxt, style: TextStyle(
           color: curveColor.withValues(alpha: 0.6),
           fontSize: 10,
         ),
@@ -1304,9 +1300,7 @@ class _TunnelingPainter extends CustomPainter {
 
   void _paintSmallText(Canvas canvas, String text, Color color, Offset offset) {
     final tp = TextPainter(
-      text: TextSpan(
-        text: text,
-        style: TextStyle(color: color, fontSize: 10),
+      text: wbSpan(text, style: TextStyle(color: color, fontSize: 10),
       ),
       textDirection: TextDirection.ltr,
     )..layout();
@@ -1423,9 +1417,7 @@ class _UnschaerfePainter extends CustomPainter {
 
     // Label
     final tp = TextPainter(
-      text: TextSpan(
-        text: label,
-        style: TextStyle(color: color.withValues(alpha: 0.7), fontSize: 10),
+      text: wbSpan(label, style: TextStyle(color: color.withValues(alpha: 0.7), fontSize: 10),
       ),
       textDirection: TextDirection.ltr,
     )..layout();

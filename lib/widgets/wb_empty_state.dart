@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 
 /// Q3: Einheitlicher Empty-State fuer "keine Daten"-Situationen.
 ///

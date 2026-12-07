@@ -4,7 +4,7 @@
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:ui';
 
-import 'package:flutter/material.dart';
+import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 
 import '../../../data/tarot_minor_arcana.dart';
 import '../../../services/streak_tracking_service.dart';

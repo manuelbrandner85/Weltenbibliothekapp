@@ -8,7 +8,7 @@
 
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:math' as math;
-import 'package:flutter/material.dart';
+import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 
 import '../../../widgets/cinematic/wb_turntable.dart';
 import '../../../widgets/wb/wb_emoji_icon.dart';

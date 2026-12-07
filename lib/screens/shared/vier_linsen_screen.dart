@@ -2,7 +2,7 @@
 // Pure presentation -- one colored panel per world with its perspective.
 
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
-import 'package:flutter/material.dart';
+import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 import '../../services/cross_world_topics_service.dart';

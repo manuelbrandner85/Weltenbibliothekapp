@@ -1,7 +1,7 @@
 import 'dart:async';
 import 'package:flutter/foundation.dart' show kIsWeb, kDebugMode, debugPrint;
 import 'package:flutter/gestures.dart' show PointerDeviceKind;
-import 'package:flutter/material.dart';
+import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 // ✅ FÜR kDebugMode
 import 'package:flutter/services.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
@@ -94,6 +94,7 @@ void main() => http.runWithClient(
 
 Future<void> _startApp() async {
   WidgetsFlutterBinding.ensureInitialized();
+  await loadWBSymbols();
 
   // 🚩 v5.44.2: Feature-Flags fruehzeitig laden (vor allem UI-Code)
   // damit getSync() ueberall funktioniert.

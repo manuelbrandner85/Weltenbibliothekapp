@@ -14,7 +14,7 @@ import 'dart:convert';
 import 'dart:math' as math;
 import 'dart:ui';
 
-import 'package:flutter/material.dart';
+import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 import 'package:flutter/services.dart';
 import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
@@ -1228,7 +1228,7 @@ class _BindRunePainter extends CustomPainter {
       final tp = TextPainter(
         text: TextSpan(
             text: glyphs[i],
-            style: TextStyle(
+            style: TextStyle(fontFamily: kWBSymbolFamily, 
                 color: gold,
                 fontSize: 100,
                 fontWeight: FontWeight.bold,

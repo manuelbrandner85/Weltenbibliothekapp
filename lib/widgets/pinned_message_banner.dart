@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 import 'package:flutter/foundation.dart';
 import '../services/cloudflare_api_service.dart';
 import '../utils/responsive_utils.dart';
@@ -108,7 +108,7 @@ class _PinnedMessageBannerState extends State<PinnedMessageBanner> {
                       fontWeight: FontWeight.bold,
                     ),
                   ),
-                  Text(
+                  PlainText(
                     _pinnedMessage!['message'] ?? '',
                     style: textStyles.bodyMedium.copyWith(
                       color: Colors.white,

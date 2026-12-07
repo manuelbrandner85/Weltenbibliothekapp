@@ -1,6 +1,6 @@
 // Spirit-Tagebuch: all saved results with date and own note.
 
-import 'package:flutter/material.dart';
+import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 
 import '../../services/spirit_diary.dart';
 import '../../widgets/wb/wb_box_decoration.dart';
@@ -245,7 +245,7 @@ class _SpiritDiaryScreenState extends State<SpiritDiaryScreen> {
             _load();
           }
         },
-        icon: const Icon(Icons.edit_outlined),
+        icon: const Icon(Icons.edit),
         label: const Text('Schreiben'),
       ),
       body: Column(
@@ -329,7 +329,7 @@ class _SpiritDiaryScreenState extends State<SpiritDiaryScreen> {
                       if (e.text.isNotEmpty)
                         Padding(
                           padding: const EdgeInsets.only(top: 4),
-                          child: Text(
+                          child: PlainText(
                             e.text,
                             maxLines: 5,
                             overflow: TextOverflow.ellipsis,
@@ -339,7 +339,7 @@ class _SpiritDiaryScreenState extends State<SpiritDiaryScreen> {
                         ),
                       Padding(
                         padding: const EdgeInsets.only(top: 6),
-                        child: Text(
+                        child: PlainText(
                           e.note.isEmpty ? 'Notiz schreiben' : e.note,
                           style: TextStyle(
                             color: e.note.isEmpty ? _inkSoft : _ink,

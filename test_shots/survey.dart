@@ -10,6 +10,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
+import 'package:weltenbibliothek/widgets/wb/wb_text.dart' show loadWBSymbols;
 import 'package:weltenbibliothek/screens/energie/calculators/chakra_calculator_screen.dart';
 import 'package:weltenbibliothek/screens/energie/calculators/natal_chart_tool_screen.dart';
 import 'package:weltenbibliothek/screens/energie/calculators/numerology_calculator_screen.dart';
@@ -63,6 +64,7 @@ void main() {
       await _font(family, 'Roboto-Regular.ttf');
     }
     await _font('MaterialIcons', 'MaterialIcons-Regular.otf');
+    await loadWBSymbols();
     await Supabase.initialize(
       url: 'https://example.invalid',
       anonKey: 'test',

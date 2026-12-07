@@ -1,6 +1,6 @@
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:math' as math;
-import 'package:flutter/material.dart';
+import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 import '../../../models/energie_profile.dart';
 import '../../../services/storage_service.dart';
 import '../../../services/spirit_calculations/archetype_engine.dart';

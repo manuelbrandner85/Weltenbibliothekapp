@@ -3,7 +3,7 @@
 library;
 
 import 'dart:math' as math;
-import 'package:flutter/material.dart';
+import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 import 'package:flutter/services.dart';
 import 'kb_design.dart';
 

@@ -14,7 +14,7 @@ library;
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:ui';
 
-import 'package:flutter/material.dart';
+import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 import 'package:permission_handler/permission_handler.dart';
 
 import '../../config/wb_design.dart';

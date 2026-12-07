@@ -6,7 +6,7 @@
 library;
 
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 import '../models/thread.dart';
 import '../widgets/kb_design.dart';
 

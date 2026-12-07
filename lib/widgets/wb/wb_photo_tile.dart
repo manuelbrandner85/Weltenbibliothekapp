@@ -1,6 +1,6 @@
 // Tile with the photo of a tool .
 
-import 'package:flutter/material.dart';
+import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 
 import '../animations/wb_tap_scale.dart';
 import 'wb_box_decoration.dart';

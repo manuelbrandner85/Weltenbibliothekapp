@@ -1,5 +1,5 @@
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
-import 'package:flutter/material.dart';
+import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 import 'package:flutter/services.dart';
 import 'package:qr_flutter/qr_flutter.dart';
 import 'package:share_plus/share_plus.dart';

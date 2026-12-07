@@ -6,7 +6,7 @@
 // pushReplacement auf den entsprechenden Wrapper.
 
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
-import 'package:flutter/material.dart';
+import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 import '../animations/world_transition_video.dart';

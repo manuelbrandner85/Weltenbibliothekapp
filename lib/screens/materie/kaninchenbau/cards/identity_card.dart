@@ -1,7 +1,7 @@
 /// Identitäts-Karte: Hero-Card mit Name, Beschreibung, Bild, Quick-Facts.
 library;
 
-import 'package:flutter/material.dart';
+import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import '../widgets/kb_design.dart';
 import '../widgets/kb_result_list.dart';

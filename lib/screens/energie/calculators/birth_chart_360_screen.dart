@@ -12,7 +12,7 @@ import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:math' as math;
 import 'dart:ui';
 
-import 'package:flutter/material.dart';
+import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 import 'package:flutter/services.dart';
 
 import '../../../core/storage/unified_storage_service.dart';
@@ -797,7 +797,7 @@ class _ZodiacWheelPainter extends CustomPainter {
       final tp = TextPainter(
         text: TextSpan(
             text: _zodiacGlyphs[i],
-            style: TextStyle(
+            style: TextStyle(fontFamily: kWBSymbolFamily, 
                 color: _ink.withValues(alpha: reveal),
                 fontSize: maxR * 0.1,
                 fontWeight: FontWeight.bold,
@@ -897,7 +897,7 @@ class _ZodiacWheelPainter extends CustomPainter {
       final tp = TextPainter(
         text: TextSpan(
             text: _planetGlyphs[e.key] ?? '○',
-            style: TextStyle(
+            style: TextStyle(fontFamily: kWBSymbolFamily, 
                 color: gold.withValues(alpha: reveal),
                 fontSize: 14,
                 fontWeight: FontWeight.bold)),
@@ -924,7 +924,7 @@ class _ZodiacWheelPainter extends CustomPainter {
         final tp = TextPainter(
           text: TextSpan(
               text: _planetGlyphs[e.key] ?? '○',
-              style: TextStyle(
+              style: TextStyle(fontFamily: kWBSymbolFamily, 
                   color: Colors.white.withValues(alpha: reveal),
                   fontSize: 10,
                   fontWeight: FontWeight.bold)),
@@ -942,7 +942,7 @@ class _ZodiacWheelPainter extends CustomPainter {
       final tp = TextPainter(
         text: TextSpan(
             text: '☉',
-            style: TextStyle(
+            style: TextStyle(fontFamily: kWBSymbolFamily, 
                 color: gold, fontSize: 22, fontWeight: FontWeight.bold)),
         textDirection: TextDirection.ltr,
       )..layout();

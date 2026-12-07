@@ -12,7 +12,7 @@ import 'dart:convert';
 import 'dart:math' as math;
 import 'dart:ui';
 
-import 'package:flutter/material.dart';
+import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 import 'package:flutter/services.dart';
 import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
@@ -745,7 +745,7 @@ class _AkashaChronicleScreenState extends State<AkashaChronicleScreen>
                 ),
               ]),
               const SizedBox(height: 10),
-              SelectableText(entry.text,
+              SelectableText.rich(TextSpan(text: entry.text),
                   style: const TextStyle(
                       color: Colors.white, fontSize: 14, height: 1.5)),
               const SizedBox(height: 10),

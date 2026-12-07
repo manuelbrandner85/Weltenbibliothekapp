@@ -4,7 +4,7 @@
 /// Zeigt geografische Standorte von Akteuren und Organisationen
 library;
 
-import 'package:flutter/material.dart';
+import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:latlong2/latlong.dart';
 

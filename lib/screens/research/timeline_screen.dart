@@ -2,7 +2,7 @@
 // Kategorie-Filter, Pull-to-Refresh, Pagination, FAB "Event vorschlagen".
 
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
-import 'package:flutter/material.dart';
+import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../services/research_timeline_service.dart';

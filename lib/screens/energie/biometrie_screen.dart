@@ -10,7 +10,7 @@
 // widgets/stats/stats_charts.dart (kein neues Package noetig).
 
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
-import 'package:flutter/material.dart';
+import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 
 import '../../services/biometric_data_cache_service.dart';
 import '../../services/invisible_auth_service.dart';

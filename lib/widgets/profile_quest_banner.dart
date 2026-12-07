@@ -7,7 +7,7 @@
 // war verwirrend, weil der User EIN Profil hat das fuer alle Welten gilt.
 
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
-import 'package:flutter/material.dart';
+import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 
 import '../screens/shared/profile_editor_screen.dart';
 import '../services/storage_service.dart';

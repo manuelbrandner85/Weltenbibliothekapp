@@ -1,6 +1,6 @@
 // Posts of a world: read, write, like, comment, save, report.
 
-import 'package:flutter/material.dart';
+import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -249,7 +249,7 @@ class _WorldPostsScreenState extends State<WorldPostsScreen> {
             children: [
               item(Icons.ios_share_rounded, 'Teilen', () => _share(post)),
               if (mine) ...[
-                item(Icons.edit_outlined, 'Bearbeiten', () => _write(post)),
+                item(Icons.edit, 'Bearbeiten', () => _write(post)),
                 item(Icons.delete_outline, 'Löschen', () => _delete(post)),
               ] else ...[
                 item(Icons.flag_outlined, 'Melden', () => _report(post)),
@@ -279,7 +279,7 @@ class _WorldPostsScreenState extends State<WorldPostsScreen> {
         onPressed: _write,
         backgroundColor: _accent,
         foregroundColor: Colors.black,
-        icon: const Icon(Icons.edit_outlined),
+        icon: const Icon(Icons.edit),
         label: const Text('Schreiben'),
       ),
       body: RefreshIndicator(
@@ -368,7 +368,7 @@ class _WorldPostsScreenState extends State<WorldPostsScreen> {
             Row(
               children: [
                 Expanded(
-                  child: Text(
+                  child: PlainText(
                     '${post.authorUsername}, ${_ago(post.createdAt)}',
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
@@ -395,7 +395,7 @@ class _WorldPostsScreenState extends State<WorldPostsScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(post.content, style: _text),
+                  PlainText(post.content, style: _text),
                   if (post.hasMedia && post.isImage) ...[
                     const SizedBox(height: 12),
                     ClipRRect(
@@ -643,7 +643,7 @@ class _ComposerState extends State<_Composer> {
                           ? _addPhoto
                           : () => setState(() => _photoUrl = null),
                   style: TextButton.styleFrom(foregroundColor: accent),
-                  icon: const Icon(Icons.photo_outlined),
+                  icon: const Icon(Icons.image_outlined),
                   label: Text(
                     _uploading
                         ? 'Foto lädt'

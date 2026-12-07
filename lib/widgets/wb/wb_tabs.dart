@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 import 'package:flutter/services.dart';
 
 import 'wb_box_decoration.dart';

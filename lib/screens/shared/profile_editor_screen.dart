@@ -1,7 +1,7 @@
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:async' show Timer, unawaited;
 
-import 'package:flutter/material.dart';
+import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 import '../../services/activity_log_service.dart';
 import '../../services/spirit_profile_service.dart';
 import '../../services/storage_service.dart';

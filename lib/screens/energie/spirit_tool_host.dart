@@ -1,6 +1,6 @@
 // Frame around an opened Spirit tool: tabs for related tools and "So geht's".
 
-import 'package:flutter/material.dart';
+import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 
 import '../../widgets/wb/wb_material_surface.dart';
 import '../../services/spirit_share.dart';
@@ -150,7 +150,7 @@ class _SpiritToolHostState extends State<SpiritToolHost> {
                     Row(
                       children: [
                         _action(
-                            Icons.bookmark_add_outlined, 'Merken', _remember),
+                            Icons.bookmark_add, 'Merken', _remember),
                         _action(Icons.ios_share, 'Teilen', _share),
                         _action(Icons.help_outline, "So geht's", _showHelp),
                       ],

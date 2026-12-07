@@ -1,6 +1,6 @@
 import 'package:weltenbibliothek/widgets/wb/wb_emoji_icon.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
-import 'package:flutter/material.dart';
+import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 import '../../services/group_tools_service.dart';
 import '../../services/journal_search_service.dart'; // 🔍 H3
 import '../../services/user_service.dart';

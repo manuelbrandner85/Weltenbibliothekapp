@@ -1,6 +1,6 @@
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:ui' show ImageFilter; // v5.44.7 Glassmorphism BackdropFilter
-import 'package:flutter/material.dart';
+import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:cached_network_image/cached_network_image.dart';
@@ -340,7 +340,7 @@ class _EnhancedMessageBubbleState extends State<EnhancedMessageBubble> {
                                 const SizedBox(width: 8),
 
                                 // Username
-                                Text(
+                                PlainText(
                                   message['username'] ?? 'Unknown',
                                   style: TextStyle(
                                     fontWeight: FontWeight.bold,
@@ -444,7 +444,7 @@ class _EnhancedMessageBubbleState extends State<EnhancedMessageBubble> {
                             child: Row(
                               mainAxisSize: MainAxisSize.min,
                               children: [
-                                Text(
+                                PlainText(
                                   reaction['emoji'],
                                   style: const TextStyle(fontSize: 14),
                                 ),
@@ -480,7 +480,7 @@ class _EnhancedMessageBubbleState extends State<EnhancedMessageBubble> {
                           onTap: () => _addReaction(emoji),
                           child: Container(
                             padding: const EdgeInsets.all(4),
-                            child: Text(emoji,
+                            child: PlainText(emoji,
                                 style: const TextStyle(fontSize: 24)),
                           ),
                         );
@@ -534,7 +534,7 @@ class _EnhancedMessageBubbleState extends State<EnhancedMessageBubble> {
             ),
           ),
           const SizedBox(height: 2),
-          Text(
+          PlainText(
             displayContent,
             maxLines: 2,
             overflow: TextOverflow.ellipsis,

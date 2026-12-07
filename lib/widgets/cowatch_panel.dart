@@ -10,7 +10,7 @@ import 'dart:async';
 import 'package:flutter/foundation.dart' show kDebugMode, debugPrint;
 import 'dart:ui';
 
-import 'package:flutter/material.dart';
+import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 // Platform-spezifischer Controller für Android-only Media-Autoplay-Setting.
 import 'package:webview_flutter_android/webview_flutter_android.dart';

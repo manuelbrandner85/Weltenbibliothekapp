@@ -1,6 +1,6 @@
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:async';
-import 'package:flutter/material.dart';
+import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
@@ -267,7 +267,7 @@ class _UrsprungChatTabState extends State<UrsprungChatTab> {
                           fontSize: 14,
                           fontWeight: FontWeight.w700),
                     ),
-                  Text(
+                  PlainText(
                     content,
                     style: TextStyle(
                       color: isOwn ? _bg : Colors.white,

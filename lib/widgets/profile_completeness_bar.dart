@@ -9,7 +9,7 @@
 // GamificationService.addXp() absetzen.
 
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
-import 'package:flutter/material.dart';
+import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 
 class ProfileField {
   final String key;

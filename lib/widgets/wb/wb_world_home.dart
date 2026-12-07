@@ -1,7 +1,7 @@
 // Start page shared by the four worlds: the photo of the world only at the top,
 // one card for today and the four ways into the world.
 
-import 'package:flutter/material.dart';
+import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 
 import '../../screens/materie/kaninchenbau/kaninchenbau_screen.dart';
 import '../../services/storage_service.dart';

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 import 'package:share_plus/share_plus.dart';
 
 /// Native Share Helper v8.0

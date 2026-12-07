@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 import '../config/enhanced_app_themes.dart';
 
 /// ============================================

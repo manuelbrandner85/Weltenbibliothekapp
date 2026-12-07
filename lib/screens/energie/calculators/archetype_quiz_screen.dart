@@ -4,7 +4,7 @@
 // 12 Pearson-Archetypen. Dominanter Archetyp = höchster Score.
 
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
-import 'package:flutter/material.dart';
+import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 import '../../../widgets/wb/wb_emoji_icon.dart';
 
 // dart2js-Bug-Workaround: Named/positional Records kompilieren nicht zuverlaessig.

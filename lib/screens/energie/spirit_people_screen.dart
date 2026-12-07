@@ -1,6 +1,6 @@
 // "Meine Menschen": list, form, and the button that fills a person into a tool.
 
-import 'package:flutter/material.dart';
+import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 
 import '../../services/spirit_people.dart';
 import '../../widgets/profile/birth_place_autocomplete.dart';
@@ -80,7 +80,7 @@ class _SpiritPeopleScreenState extends State<SpiritPeopleScreen> {
       ),
       floatingActionButton: FloatingActionButton.extended(
         onPressed: _edit,
-        icon: const Icon(Icons.person_add_alt),
+        icon: const Icon(Icons.person_add_outlined),
         label: const Text('Neu'),
       ),
       body: ListView(
@@ -135,7 +135,7 @@ class _SpiritPeopleScreenState extends State<SpiritPeopleScreen> {
                         ),
                         IconButton(
                           tooltip: 'Bearbeiten',
-                          icon: const Icon(Icons.edit_outlined,
+                          icon: const Icon(Icons.edit,
                               color: _inkSoft, size: 20),
                           onPressed: () => _edit(p),
                         ),

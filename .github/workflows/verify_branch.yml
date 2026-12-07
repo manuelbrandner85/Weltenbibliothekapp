@@ -44,6 +44,17 @@ jobs:
       - name: Named-Record Guard
         run: python3 scripts/check_dart_records.py
 
+      # Die Symbolschrift steckt im APK und enthaelt nur die Icons, die beim
+      # Bau benutzt wurden. Neue Icons aus einem Patch waeren auf dem Handy leer.
+      - name: Icon Guard (Patch)
+        shell: bash
+        run: |
+          tag="v$(sed -n 's/^version: *\([^+]*\).*/\1/p' pubspec.yaml | tr -d '[:space:]')"
+          git fetch -q --depth=1 origin "refs/tags/$tag:refs/tags/$tag" || { echo "Neuer Release, keine Pruefung"; exit 0; }
+          icons() { git grep -hoE '\bIcons\.[a-z0-9_]+' "$1" -- 'lib/*.dart' | sort -u; }
+          new=$(comm -13 <(icons "$tag") <(icons HEAD) | paste -sd' ')
+          if [ -n "$new" ]; then echo "::error::Icons fehlen im installierten Release $tag: $new"; exit 1; fi
+
       - name: Analyze (0 Errors)
         shell: bash
         run: |

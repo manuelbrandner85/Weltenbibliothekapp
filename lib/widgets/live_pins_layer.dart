@@ -5,7 +5,7 @@
 library;
 
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
-import 'package:flutter/material.dart';
+import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 import 'package:flutter_map/flutter_map.dart';
 // hide Path: latlong2 hat eigenes Path-Objekt das Flutter's Canvas-Path
 // überschattet → CustomPainter würde nicht kompilieren
@@ -183,7 +183,7 @@ class _LivePinMarkerState extends State<_LivePinMarker>
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(
+                      PlainText(
                         widget.pin.authorName,
                         style: const TextStyle(
                           color: Colors.white,

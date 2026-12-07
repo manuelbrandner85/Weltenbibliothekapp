@@ -1,5 +1,5 @@
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
-import 'package:flutter/material.dart';
+import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 
 /// 🌳 Kabbala-Rechner – Interaktiver Lebensbaum mit 10 Sephiroth
 /// Cinema-Stil mit animiertem Tree of Life (CustomPainter)

@@ -1,6 +1,6 @@
 // Learning path of Vorhang and Ursprung: progress, next module, branches.
 
-import 'package:flutter/material.dart';
+import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../services/unified_profile_service.dart';
@@ -32,7 +32,7 @@ const _vorhang = [
   _Branch('Körpersprache & Nonverbales', 'Körpersprache',
       Icons.accessibility_new_rounded),
   _Branch('Strategisches Denken', 'Strategisches Denken',
-      Icons.military_tech_outlined),
+      Icons.military_tech),
   _Branch('Schattenarbeit', 'Schattenarbeit', Icons.dark_mode_outlined),
 ];
 

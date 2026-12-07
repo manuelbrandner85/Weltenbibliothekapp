@@ -6,7 +6,7 @@
 // Solange der Status laedt, wird das Kind angezeigt (fail-open). Ist der
 // Bereich gesperrt, erscheint stattdessen ein Hinweis mit Einspruch-Pfad.
 
-import 'package:flutter/material.dart';
+import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 
 import '../services/restriction_guard.dart';
 

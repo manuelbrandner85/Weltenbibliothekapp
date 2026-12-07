@@ -7,7 +7,7 @@ library;
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:async';
 
-import 'package:flutter/material.dart';
+import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 import 'package:weltenbibliothek/widgets/chat/chat_room_tab.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_tabs.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_world_home.dart';
@@ -632,7 +632,7 @@ class _VorhangLiveChatScreenState extends State<VorhangLiveChatScreen> {
                 const SizedBox(width: 6),
               ],
               Flexible(
-                child: Text(
+                child: PlainText(
                   msgUsername.isNotEmpty ? msgUsername : 'Unbekannt',
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
@@ -656,7 +656,7 @@ class _VorhangLiveChatScreenState extends State<VorhangLiveChatScreen> {
             ],
           ),
           const SizedBox(height: 4),
-          Text(
+          PlainText(
             content,
             style: const TextStyle(color: Colors.white, fontSize: 14),
           ),

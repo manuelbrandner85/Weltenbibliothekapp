@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 
 /// Static helper that turns next-session metadata into a user-friendly
 /// German label such as "heute 20:00" or "Sa, 25.5. um 14:00".

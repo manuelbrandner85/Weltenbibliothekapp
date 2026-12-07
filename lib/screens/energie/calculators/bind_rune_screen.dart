@@ -4,7 +4,7 @@
 // Union-Algorithmen.
 
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
-import 'package:flutter/material.dart';
+import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 import 'package:flutter/services.dart';
 
 import '../../../services/spirit_reading_service.dart';
@@ -391,7 +391,7 @@ class _BindRunePainter extends CustomPainter {
       final tp = TextPainter(
         text: TextSpan(
           text: r.glyph,
-          style: TextStyle(
+          style: TextStyle(fontFamily: kWBSymbolFamily, 
             fontSize: 130,
             color: Colors.white.withValues(alpha: opacity.clamp(0.3, 1.0)),
             fontWeight: FontWeight.w700,

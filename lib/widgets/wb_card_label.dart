@@ -1,7 +1,7 @@
 /// Small label above the title of a card.
 library;
 
-import 'package:flutter/material.dart';
+import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 
 class WbCardLabel extends StatelessWidget {
   final String text;

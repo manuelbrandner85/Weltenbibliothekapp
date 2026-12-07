@@ -49,7 +49,7 @@ class _EnergieHomeTabV5State extends State<EnergieHomeTabV5> {
       todayText: '${moon.phaseLabel}. ${advice.hint}',
       links: [
         WBTodayLink(
-          icon: Icons.wb_sunny_outlined,
+          icon: Icons.wb_sunny,
           label: 'Dein Tag',
           sub: 'Tageskarte, Mantra, Mond und Sonne',
           onTap: () => _go(const EnergieDayScreen()),

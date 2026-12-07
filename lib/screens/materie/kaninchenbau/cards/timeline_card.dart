@@ -1,7 +1,7 @@
 /// Zeitstrahl-Karte: horizontaler scrollbarer Verlauf.
 library;
 
-import 'package:flutter/material.dart';
+import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../models/thread.dart';
 import '../widgets/kb_design.dart';

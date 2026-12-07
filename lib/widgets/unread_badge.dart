@@ -1,5 +1,5 @@
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
-import 'package:flutter/material.dart';
+import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 import '../services/chat_notification_service.dart';
 import '../utils/responsive_utils.dart';
 import '../utils/responsive_text_styles.dart';

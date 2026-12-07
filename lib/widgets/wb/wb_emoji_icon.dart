@@ -3,12 +3,15 @@
 // Each emoji that appears as an icon is rendered once in Blender
 // (tools/blender/icons.py) and mapped in wb_emoji_art_map.dart. This widget
 // shows that render; emoji without a render, and any loading or offline
-// situation, fall back to the plain emoji so nothing is ever blank.
+// situation, fall back to a one-colour glyph so nothing is ever blank.
+
+import 'dart:async';
 
 import 'package:flutter/material.dart';
 
 import 'wb_emoji_art_map.dart';
 import 'wb_remote_picture.dart';
+import 'wb_text.dart' show kWBSymbolFamily, loadWBSymbols, wbGlyph;
 
 class WBEmojiIcon extends StatelessWidget {
   const WBEmojiIcon(
@@ -42,9 +45,15 @@ class WBEmojiIcon extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final glyph = wbGlyph(emoji);
+    if (glyph != null) unawaited(loadWBSymbols());
     final fallback = Text(
-      emoji,
-      style: TextStyle(fontSize: size, height: 1.1),
+      glyph ?? emoji,
+      style: TextStyle(
+        fontSize: size,
+        height: 1.1,
+        fontFamily: glyph == null ? null : kWBSymbolFamily,
+      ),
     );
     final asset = art == null ? assetFor(emoji) : _path(art!);
     if (asset == null) {

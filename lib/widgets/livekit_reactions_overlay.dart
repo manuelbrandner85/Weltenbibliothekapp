@@ -14,7 +14,7 @@ library;
 
 import 'dart:async';
 import 'dart:math' as math;
-import 'package:flutter/material.dart';
+import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 
 import '../services/livekit_call_service.dart';
 
@@ -193,7 +193,7 @@ class _FloatingEmojiState extends State<_FloatingEmoji>
             opacity: opacity.clamp(0.0, 1.0),
             child: Transform.scale(
               scale: scale,
-              child: Text(
+              child: PlainText(
                 widget.data.emoji,
                 style: TextStyle(
                   fontSize: 44,

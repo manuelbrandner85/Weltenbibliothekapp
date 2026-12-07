@@ -11,7 +11,7 @@
 
 import 'dart:ui' as ui;
 
-import 'package:flutter/material.dart';
+import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 import 'package:flutter/scheduler.dart';
 
 import '../../theme/wb_theme_polish.dart' show WBHaptics;

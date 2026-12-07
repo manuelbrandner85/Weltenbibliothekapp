@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 
 /// Message Search Widget
 /// Suche nach Nachrichten im Chat
@@ -184,12 +184,12 @@ class _MessageSearchWidgetState extends State<MessageSearchWidget> {
                             },
                             leading: CircleAvatar(
                               backgroundColor: const Color(0xFF9B51E0),
-                              child: Text(
+                              child: PlainText(
                                 username[0].toUpperCase(),
                                 style: const TextStyle(color: Colors.white),
                               ),
                             ),
-                            title: Text(
+                            title: PlainText(
                               username,
                               style: const TextStyle(
                                 color: Colors.white,
@@ -200,7 +200,7 @@ class _MessageSearchWidgetState extends State<MessageSearchWidget> {
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 const SizedBox(height: 4),
-                                Text(
+                                PlainText(
                                   content,
                                   style: const TextStyle(color: Colors.white70),
                                   maxLines: 2,

@@ -8,6 +8,7 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:weltenbibliothek/widgets/wb/wb_text.dart' show loadWBSymbols;
 import 'package:weltenbibliothek/screens/energie/crystal_library_screen.dart';
 import 'package:weltenbibliothek/services/server_status.dart';
 import 'package:weltenbibliothek/widgets/wb_offline_banner.dart';
@@ -26,6 +27,7 @@ void main() {
     SharedPreferences.setMockInitialValues({});
     await _font('Roboto', 'Roboto-Regular.ttf');
     await _font('MaterialIcons', 'MaterialIcons-Regular.otf');
+    await loadWBSymbols();
   });
 
   testWidgets('offline', (tester) => _shot(tester, 'offline', online: false));

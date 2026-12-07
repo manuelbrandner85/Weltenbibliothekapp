@@ -486,7 +486,7 @@ extension _Widgets2 on _EnergieLiveChatScreenState {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Row(children: [
-                                Text(sender,
+                                PlainText(sender,
                                     style: const TextStyle(
                                         color: Color(0xFF9B51E0),
                                         fontWeight: FontWeight.bold,
@@ -543,7 +543,7 @@ extension _Widgets2 on _EnergieLiveChatScreenState {
                           border: Border.all(
                               color: accentColor.withValues(alpha: 0.4)),
                         ),
-                        child: Text(reply,
+                        child: PlainText(reply,
                             style: TextStyle(
                                 color: accentColor,
                                 fontSize: 14,
@@ -589,7 +589,7 @@ extension _Widgets2 on _EnergieLiveChatScreenState {
                   ),
                 ),
                 const SizedBox(height: 4),
-                Text(
+                PlainText(
                   _replyingTo!['message']?.toString() ?? '',
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
@@ -717,7 +717,7 @@ extension _Widgets2 on _EnergieLiveChatScreenState {
     if (!mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
-        content: Text(message),
+        content: PlainText(message),
         backgroundColor: color,
         duration: const Duration(seconds: 2),
       ),

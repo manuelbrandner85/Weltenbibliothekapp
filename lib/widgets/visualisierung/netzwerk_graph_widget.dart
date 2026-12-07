@@ -6,7 +6,7 @@
 library;
 
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
-import 'package:flutter/material.dart';
+import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 import 'package:graphview/GraphView.dart';
 
 /// Akteur im Netzwerk

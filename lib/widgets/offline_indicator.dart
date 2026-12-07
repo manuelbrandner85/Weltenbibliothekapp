@@ -4,7 +4,7 @@
 library;
 
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
-import 'package:flutter/material.dart';
+import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 import '../services/offline_sync_service.dart';
 
 class OfflineIndicator extends StatefulWidget {

@@ -8,7 +8,7 @@ import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:convert';
 import 'dart:ui';
 
-import 'package:flutter/material.dart';
+import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 import 'package:flutter/services.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -136,7 +136,7 @@ class _TimeCapsuleScreenState extends State<TimeCapsuleScreen> {
                         style: const TextStyle(
                             color: Colors.white54, fontSize: 14)),
                     const SizedBox(height: 14),
-                    Text(c.message,
+                    PlainText(c.message,
                         style: const TextStyle(
                             color: Colors.white, fontSize: 16, height: 1.6)),
                   ]),

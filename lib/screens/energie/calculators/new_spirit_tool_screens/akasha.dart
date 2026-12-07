@@ -145,7 +145,7 @@ class _AkashaChronicleJournalScreenState
             ),
           ),
           SizedBox(height: 8),
-          Text(
+          PlainText(
             entry['title']!,
             style: TextStyle(
               fontSize: 20,
@@ -154,7 +154,7 @@ class _AkashaChronicleJournalScreenState
             ),
           ),
           SizedBox(height: 8),
-          Text(
+          PlainText(
             entry['content']!,
             style: TextStyle(
               fontSize: 14,

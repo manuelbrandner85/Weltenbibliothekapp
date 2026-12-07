@@ -2,7 +2,7 @@ import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:math' as math;
 import 'dart:typed_data';
 import 'package:flutter/foundation.dart' show kIsWeb;
-import 'package:flutter/material.dart';
+import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 import 'package:image_picker/image_picker.dart';
 import 'dart:io' if (dart.library.html) '../../../stubs/dart_io_stub.dart';
 import 'package:crypto/crypto.dart';

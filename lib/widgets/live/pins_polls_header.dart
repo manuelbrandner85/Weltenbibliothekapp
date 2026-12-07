@@ -7,7 +7,7 @@
 
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:ui';
-import 'package:flutter/material.dart';
+import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 import 'package:flutter/services.dart';
 import '../wb/wb_emoji_icon.dart';
 
@@ -272,7 +272,7 @@ class _PinCard extends StatelessWidget {
                         Icon(Icons.push_pin_rounded, size: 12, color: primary),
                         const SizedBox(width: 4),
                         Expanded(
-                          child: Text(
+                          child: PlainText(
                             pin.authorName,
                             style: const TextStyle(
                               color: Colors.white,
@@ -294,7 +294,7 @@ class _PinCard extends StatelessWidget {
                       ],
                     ),
                     const SizedBox(height: 4),
-                    Text(
+                    PlainText(
                       pin.content,
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,

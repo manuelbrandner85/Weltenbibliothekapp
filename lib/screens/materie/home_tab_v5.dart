@@ -61,7 +61,7 @@ class _MaterieHomeTabV5State extends State<MaterieHomeTabV5> {
           : _insight,
       links: [
         WBTodayLink(
-          icon: Icons.wb_sunny_outlined,
+          icon: Icons.wb_sunny,
           label: 'Dein Tag',
           sub: 'Wetter und drei kleine Übungen',
           onTap: () => _go(

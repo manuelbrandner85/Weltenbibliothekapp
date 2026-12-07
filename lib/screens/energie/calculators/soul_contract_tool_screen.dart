@@ -2,7 +2,7 @@ import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:weltenbibliothek/services/spirit_store.dart';
 import 'package:weltenbibliothek/data/spirit_tables.dart';
 import 'package:weltenbibliothek/screens/energie/spirit_people_screen.dart';
-import 'package:flutter/material.dart';
+import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import '../../../services/soul_numerology_service.dart';
 

@@ -1,5 +1,5 @@
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
-import 'package:flutter/material.dart';
+import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 import 'package:flutter/foundation.dart';
 import '../../services/cloudflare_api_service.dart';
 import '../../core/storage/unified_storage_service.dart';
@@ -207,7 +207,7 @@ class _EnhancedProfileScreenState extends State<EnhancedProfileScreen>
                               crossAxisAlignment: CrossAxisAlignment.start,
                               mainAxisSize: MainAxisSize.min,
                               children: [
-                                Text(
+                                PlainText(
                                   username,
                                   style: const TextStyle(
                                     color: Colors.white,
@@ -249,7 +249,7 @@ class _EnhancedProfileScreenState extends State<EnhancedProfileScreen>
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   if (bio.isNotEmpty)
-                    Text(
+                    PlainText(
                       bio,
                       style: const TextStyle(fontSize: 16),
                     ),

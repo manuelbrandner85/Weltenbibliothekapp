@@ -1,5 +1,5 @@
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
-import 'package:flutter/material.dart';
+import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 import '../../../../services/youtube_service.dart';
 import '../../../../widgets/youtube_player_inline.dart';
 import '../../../../widgets/wb_cached_image.dart';

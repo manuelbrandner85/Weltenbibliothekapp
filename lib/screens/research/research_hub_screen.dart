@@ -1,7 +1,7 @@
 // Research-Hub: zentrale Startseite fuer alle R1-R8 Recherche-Tools.
 
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
-import 'package:flutter/material.dart';
+import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 
 import '../../widgets/restriction_gate.dart';
 import '../materie/critical_health_screen.dart';

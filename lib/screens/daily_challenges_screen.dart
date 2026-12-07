@@ -10,7 +10,7 @@
 // =====================================================================
 
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
-import 'package:flutter/material.dart';
+import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 // OpenClaw v2.0
 import '../services/daily_challenges_service.dart';
 import '../theme/wb_cinematic_tokens.dart';

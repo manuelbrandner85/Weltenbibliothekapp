@@ -3,7 +3,7 @@
 library;
 
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
-import 'package:flutter/material.dart';
+import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 import 'package:flutter/foundation.dart' show kIsWeb;
 import '../services/haptic_feedback_service.dart';
 import 'package:shared_preferences/shared_preferences.dart';

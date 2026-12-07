@@ -6,7 +6,7 @@
 // LernreihenIndexScreen, so it stays self-contained and fits a bounded cell.
 
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
-import 'package:flutter/material.dart';
+import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 
 import '../services/learning_module_service.dart';
 import 'wb/wb_emoji_icon.dart';

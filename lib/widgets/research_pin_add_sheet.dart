@@ -4,7 +4,7 @@
 // Speichert via ResearchPinService und zeigt Toast-Feedback.
 
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
-import 'package:flutter/material.dart';
+import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 
 import '../services/research_pin_service.dart';
 import '../services/storage_service.dart';

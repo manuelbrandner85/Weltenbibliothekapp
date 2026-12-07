@@ -3,7 +3,7 @@
 // Only the 2016 layer (s2cloudless_3857) is CC BY 4.0; newer ones are for
 // non-commercial use. The credit must stay visible on the map.
 
-import 'package:flutter/material.dart';
+import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 import 'package:flutter_map/flutter_map.dart';
 
 const _base = 'https://tiles.maps.eox.at/wmts/1.0.0';

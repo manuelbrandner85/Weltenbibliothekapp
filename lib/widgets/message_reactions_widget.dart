@@ -1,5 +1,5 @@
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
-import 'package:flutter/material.dart';
+import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 
 /// Message Reactions Widget
 /// Zeigt Emoji-Reaktionen unter Nachrichten an
@@ -48,7 +48,7 @@ class MessageReactionsWidget extends StatelessWidget {
             child: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
-                Text(emoji, style: const TextStyle(fontSize: 14)),
+                PlainText(emoji, style: const TextStyle(fontSize: 14)),
                 const SizedBox(width: 4),
                 Text(
                   '${users.length}',
@@ -154,7 +154,7 @@ class ReactionPickerSheet extends StatelessWidget {
                     ),
                   ),
                   child: Center(
-                    child: Text(
+                    child: PlainText(
                       emoji,
                       style: const TextStyle(fontSize: 28),
                     ),

@@ -8,7 +8,7 @@ import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:async';
 import 'dart:ui';
 
-import 'package:flutter/material.dart';
+import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 import 'package:flutter/services.dart';
 
 import '../config/wb_design.dart';
@@ -298,7 +298,7 @@ class _MessageBubble extends StatelessWidget {
                 width: 0.8,
               ),
             ),
-            child: Text(
+            child: PlainText(
               msg.text,
               style: const TextStyle(
                 color: Colors.white,

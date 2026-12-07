@@ -1,6 +1,6 @@
 // The day: weather, a thought, three small exercises and the mood.
 
-import 'package:flutter/material.dart';
+import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 
 import '../services/ambient_service.dart';
 import 'wb/wb_box_decoration.dart';
@@ -25,19 +25,19 @@ String _worldId(String raw) => switch (raw.toLowerCase()) {
 IconData dailyWeatherIcon(String? condition) {
   final c = (condition ?? '').toLowerCase();
   bool has(List<String> words) => words.any(c.contains);
-  if (has(['gewitter', 'thunder'])) return Icons.thunderstorm_outlined;
-  if (has(['schnee', 'snow', 'graupel'])) return Icons.ac_unit_rounded;
+  if (has(['gewitter', 'thunder'])) return Icons.bolt;
+  if (has(['schnee', 'snow', 'graupel'])) return Icons.ac_unit;
   if (has(['regen', 'rain', 'niesel', 'drizzle', 'schauer', 'shower'])) {
-    return Icons.water_drop_outlined;
+    return Icons.water_drop;
   }
-  if (has(['nebel', 'fog', 'mist', 'dunst'])) return Icons.foggy;
+  if (has(['nebel', 'fog', 'mist', 'dunst'])) return Icons.air;
   if (has(['wolk', 'cloud', 'bedeckt', 'overcast'])) {
-    return Icons.cloud_outlined;
+    return Icons.cloud_queue;
   }
   if (has(['klar', 'clear', 'sonn', 'sun', 'heiter'])) {
-    return Icons.wb_sunny_outlined;
+    return Icons.wb_sunny;
   }
-  return Icons.thermostat_outlined;
+  return Icons.wb_twilight;
 }
 
 /// Meant for a page opened from the start page of [world].

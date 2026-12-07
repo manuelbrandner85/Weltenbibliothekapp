@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 
 import '../wb/wb_box_decoration.dart';
 import 'chat_unread_badge.dart';

@@ -3,7 +3,7 @@ library;
 
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:math' as math;
-import 'package:flutter/material.dart';
+import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 import 'package:flutter/services.dart';
 
 import '../../../utils/kaninchenbau_markdown_export.dart'; // 📄 C1
@@ -1574,7 +1574,7 @@ class _KaninchenbauScreenState extends State<KaninchenbauScreen> {
               'Was die Forschung dazu sagt',
               StudyAnalystScreen(query: s.topic)),
           tool(
-              Icons.insights_outlined,
+              Icons.insights,
               'Medien-Ton',
               'Wie die Weltpresse darüber schreibt',
               GdeltToneScreen(query: s.topic)),

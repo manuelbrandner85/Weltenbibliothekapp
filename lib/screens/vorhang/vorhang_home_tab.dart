@@ -66,7 +66,7 @@ class VorhangHomeTab extends StatelessWidget {
                 ),
                 WBWay(
                   photo: wbToolPhoto('vorhang_leaks'),
-                  icon: Icons.lock_open_outlined,
+                  icon: Icons.lock_open,
                   label: 'Leaks-Suche',
                   sub: 'Enthüllungen und Whistleblower weltweit',
                   onTap: () => go(const LeaksSearchScreen()),

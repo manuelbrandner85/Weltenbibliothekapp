@@ -4,7 +4,7 @@
 /// Zeigt Themen, Konzepte und deren Verbindungen als interaktive Mindmap
 library;
 
-import 'package:flutter/material.dart';
+import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 import 'dart:math' as math;
 
 /// Mindmap-Knoten

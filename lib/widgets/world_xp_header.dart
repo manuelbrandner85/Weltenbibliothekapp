@@ -1,7 +1,7 @@
 // Level, points and days in a row of one world.
 
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
-import 'package:flutter/material.dart';
+import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 
 import '../services/gamification_service.dart';
 import 'wb/wb_panel.dart';

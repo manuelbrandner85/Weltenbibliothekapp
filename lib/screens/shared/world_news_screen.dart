@@ -1,6 +1,6 @@
 // What is new in a world: rooms, topics and articles.
 
-import 'package:flutter/material.dart';
+import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../models/favorite.dart';

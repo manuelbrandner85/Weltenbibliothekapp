@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 import 'pdf_viewer_widget.dart';
 import 'image_gallery_widget.dart';
 import 'video_player_widget.dart';

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 
 import '../../services/mentor_service.dart';
 import '../../widgets/cinematic/wb_glass_app_bar.dart';
@@ -81,7 +81,7 @@ class UrsprungHomeTab extends StatelessWidget {
             ),
             WBWay(
               photo: wbToolPhoto('ursprung_realitaet'),
-              icon: Icons.architecture_rounded,
+              icon: Icons.architecture,
               label: 'Realitäts-Architekt',
               sub: 'Ein Ziel in sechs Schritten vorstellen',
               onTap: () => go(const RealityArchitectScreen()),
@@ -124,7 +124,7 @@ class UrsprungHomeTab extends StatelessWidget {
             ),
             WBWay(
               photo: wbToolPhoto('ursprung_sprachen'),
-              icon: Icons.record_voice_over_outlined,
+              icon: Icons.record_voice_over,
               label: 'Indigene Sprachen',
               sub: 'Naturvölker und ihr Wissen',
               onTap: () => go(const IndigenousLanguagesScreen()),
@@ -153,7 +153,7 @@ class UrsprungHomeTab extends StatelessWidget {
             ),
             WBWay(
               photo: wbToolPhoto('ursprung_merkaba'),
-              icon: Icons.change_history_rounded,
+              icon: Icons.change_history_outlined,
               label: 'Merkaba',
               sub: 'Die Form von allen Seiten ansehen',
               onTap: () => go(const _MerkabaScreen()),

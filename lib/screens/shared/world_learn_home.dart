@@ -93,7 +93,7 @@ class _WorldLearnHomeState extends State<WorldLearnHome> {
       todayText: widget.today.body,
       links: [
         WBTodayLink(
-          icon: Icons.wb_sunny_outlined,
+          icon: Icons.wb_sunny,
           label: 'Dein Tag',
           sub: 'Aufgabe, Wetter und kleine Übungen',
           onTap: () => _go(

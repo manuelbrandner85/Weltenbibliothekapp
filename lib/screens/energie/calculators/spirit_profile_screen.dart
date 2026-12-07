@@ -8,7 +8,7 @@
 // Einzel-Klicks.
 
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
-import 'package:flutter/material.dart';
+import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 
 import '../../../widgets/chat/chat_markdown_text.dart';
 import '../../../models/energie_profile.dart';

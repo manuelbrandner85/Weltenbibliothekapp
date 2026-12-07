@@ -1,7 +1,7 @@
 // Like and comments below a post.
 
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
-import 'package:flutter/material.dart';
+import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 
 import '../models/community_post.dart';
 import '../services/community_service.dart';

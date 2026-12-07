@@ -640,7 +640,7 @@ class _ReactionEmojiBtn extends StatelessWidget {
             border: Border.all(color: accent.withValues(alpha: 0.30)),
           ),
           alignment: Alignment.center,
-          child: Text(emoji, style: const TextStyle(fontSize: 28)),
+          child: PlainText(emoji, style: const TextStyle(fontSize: 28)),
         ),
       ),
     );

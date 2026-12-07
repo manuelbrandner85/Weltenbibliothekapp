@@ -1,5 +1,5 @@
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
-import 'package:flutter/material.dart';
+import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 import 'package:weltenbibliothek/widgets/chat/chat_room_tab.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/foundation.dart' show kDebugMode, debugPrint, kIsWeb;
@@ -2450,7 +2450,7 @@ class _MaterieLiveChatScreenState extends State<MaterieLiveChatScreen>
                     if (!isOwn && !isGrouped)
                       Padding(
                         padding: const EdgeInsets.only(bottom: 4),
-                        child: Text(
+                        child: PlainText(
                           msg['username']?.toString() ?? 'Unbekannt',
                           style: const TextStyle(
                             color: Colors.redAccent,
@@ -2650,7 +2650,7 @@ class _MaterieLiveChatScreenState extends State<MaterieLiveChatScreen>
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(
+            PlainText(
               'Nachricht: "${msg['message'] ?? ''}"',
               style: const TextStyle(color: Colors.white70, fontSize: 14),
               maxLines: 3,
@@ -2716,7 +2716,7 @@ class _MaterieLiveChatScreenState extends State<MaterieLiveChatScreen>
         backgroundColor: const Color(0xFF1A1C1F),
         title: const Text('Nachricht löschen (Admin)',
             style: TextStyle(color: Colors.red)),
-        content: Text(
+        content: PlainText(
           'Nachricht von ${msg['username']}: "${msg['message'] ?? ''}"',
           style: const TextStyle(color: Colors.white),
         ),

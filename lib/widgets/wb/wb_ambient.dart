@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 import 'package:just_audio/just_audio.dart';
 
 import '../cinematic/wb_remote_asset.dart';

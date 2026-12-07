@@ -3,7 +3,7 @@
 // Navigiert zum Web-Admin-Panel.
 
 import 'package:flutter/foundation.dart' show kIsWeb;
-import 'package:flutter/material.dart';
+import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class WebAdminFab extends StatefulWidget {

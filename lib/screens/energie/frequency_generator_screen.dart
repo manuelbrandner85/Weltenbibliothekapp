@@ -1,6 +1,6 @@
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:async';
-import 'package:flutter/material.dart';
+import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 // OpenClaw v2.0
 import 'package:flutter/foundation.dart';
 import '../../models/frequency_preset.dart';

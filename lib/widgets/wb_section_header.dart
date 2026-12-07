@@ -1,7 +1,7 @@
 /// Section heading of the world pages: one plain white line.
 library;
 
-import 'package:flutter/material.dart';
+import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 
 class WbSectionHeader extends StatelessWidget {
   final String label;

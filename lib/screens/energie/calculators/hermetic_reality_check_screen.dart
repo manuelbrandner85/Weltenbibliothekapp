@@ -6,7 +6,7 @@
 // Gesetzmäßigkeit + konkretem Praxis-Vorschlag.
 
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
-import 'package:flutter/material.dart';
+import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 import '../../../widgets/wb/wb_emoji_icon.dart';
 
 class _HermeticCheck {

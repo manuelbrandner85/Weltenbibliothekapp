@@ -4,7 +4,7 @@ import 'package:weltenbibliothek/screens/energie/spirit_people_screen.dart';
 import 'package:weltenbibliothek/services/spirit_share.dart';
 import 'package:weltenbibliothek/services/spirit_people.dart';
 import 'package:weltenbibliothek/widgets/profile/birth_place_autocomplete.dart';
-import 'package:flutter/material.dart';
+import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../../data/spirit_tables.dart';

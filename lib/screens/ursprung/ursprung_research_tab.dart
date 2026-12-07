@@ -3,7 +3,7 @@
 // header/search/card/detail scaffolding is provided by the shared module.
 
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
-import 'package:flutter/material.dart';
+import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 
 import '../../services/mentor_service.dart';
 import '../../services/ursprung_topics_service.dart';

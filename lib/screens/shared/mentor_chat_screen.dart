@@ -1,7 +1,7 @@
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:async';
 
-import 'package:flutter/material.dart';
+import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 import 'package:speech_to_text/speech_to_text.dart' as stt; // 🎤 L2
 import 'package:url_launcher/url_launcher.dart';
 

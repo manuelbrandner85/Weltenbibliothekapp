@@ -7,7 +7,7 @@ import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:convert';
 import 'dart:ui';
 
-import 'package:flutter/material.dart';
+import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 import 'package:flutter/services.dart';
 import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
@@ -377,7 +377,7 @@ class _SynchronizitaetenLoggerScreenState
                                     color: Colors.white38, fontSize: 12)),
                           ]),
                           const SizedBox(height: 4),
-                          Text(e.note,
+                          PlainText(e.note,
                               style: const TextStyle(
                                   color: Colors.white,
                                   fontSize: 14,

@@ -6,7 +6,7 @@
 
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:weltenbibliothek/screens/energie/spirit_people_screen.dart';
-import 'package:flutter/material.dart';
+import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 
 import '../../../services/spirit_calculations/numerology_engine.dart';
 

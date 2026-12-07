@@ -1,7 +1,7 @@
 // The thought of the day in Vorhang and Ursprung; the same for everyone and
 // new every midnight.
 
-import 'package:flutter/material.dart';
+import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 import 'package:flutter/services.dart';
 
 import 'wb/wb_box_decoration.dart';

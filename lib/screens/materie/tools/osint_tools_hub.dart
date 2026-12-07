@@ -1,6 +1,6 @@
 // Research tools: eleven tiles, related tools are tabs of one tile.
 
-import 'package:flutter/material.dart';
+import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 import 'package:flutter/services.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 
@@ -115,7 +115,7 @@ final kMaterieTools = <MaterieToolTile>[
   ),
   MaterieToolTile(
     'medien',
-    Icons.newspaper_rounded,
+    Icons.newspaper,
     'Medien prüfen',
     'Tonfall, Wortwahl, KI-Texte',
     [

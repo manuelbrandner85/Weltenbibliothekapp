@@ -6,7 +6,7 @@ import 'dart:ui';
 
 import 'package:weltenbibliothek/screens/energie/spirit_people_screen.dart';
 import 'package:weltenbibliothek/services/spirit_people.dart';
-import 'package:flutter/material.dart';
+import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 
 import '../../../services/natal_astrology_service.dart';
 import '../../../services/storage_service.dart';

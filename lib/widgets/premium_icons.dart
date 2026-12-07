@@ -1,5 +1,5 @@
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
-import 'package:flutter/material.dart';
+import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 
 /// 🎨 GRADIENT ICON - Premium Icons mit Gradient-Effekt
 class GradientIcon extends StatelessWidget {

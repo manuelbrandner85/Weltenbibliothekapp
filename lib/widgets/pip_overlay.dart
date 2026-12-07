@@ -5,7 +5,7 @@
 /// Kein ControlBar, keine TopBar — PiP-Fenster ist sehr klein.
 library;
 
-import 'package:flutter/material.dart';
+import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 
 import '../config/wb_design.dart';
 import '../services/livekit_call_service.dart';

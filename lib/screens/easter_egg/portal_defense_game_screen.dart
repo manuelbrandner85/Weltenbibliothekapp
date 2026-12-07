@@ -10,7 +10,7 @@ import 'dart:async';
 import 'dart:math' as math;
 import 'dart:ui';
 
-import 'package:flutter/material.dart';
+import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 import 'package:flutter/services.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -1699,9 +1699,7 @@ class _GamePainter extends CustomPainter {
       final lifeT = (t.age / t.maxAge).clamp(0.0, 1.0);
       final alpha = (1.0 - lifeT);
       final tp = TextPainter(
-        text: TextSpan(
-          text: t.text,
-          style: TextStyle(
+        text: wbSpan(t.text, style: TextStyle(
             color: t.color.withValues(alpha: alpha),
             fontSize: t.fontSize,
             fontWeight: FontWeight.w800,

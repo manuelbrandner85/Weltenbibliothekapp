@@ -1,7 +1,7 @@
 import 'package:weltenbibliothek/widgets/wb/wb_world_home.dart';
 import 'package:weltenbibliothek/screens/shared/stats_dashboard_screen.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
-import 'package:flutter/material.dart';
+import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 import 'package:flutter/foundation.dart' show kDebugMode, debugPrint;
 // OpenClaw v2.0
 import '../config/wb_design.dart'; // 🎨 Design-Tokens

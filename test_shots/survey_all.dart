@@ -12,6 +12,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
+import 'package:weltenbibliothek/widgets/wb/wb_text.dart' show loadWBSymbols;
 import 'package:weltenbibliothek/config/enhanced_app_themes.dart';
 import 'package:weltenbibliothek/screens/achievements_screen.dart' as s0;
 import 'package:weltenbibliothek/screens/cloudflare_notification_settings_screen.dart' as s2;
@@ -403,6 +404,7 @@ void main() {
       await _font(family, 'Roboto-Regular.ttf');
     }
     await _font('MaterialIcons', 'MaterialIcons-Regular.otf');
+    await loadWBSymbols();
     await Supabase.initialize(
       url: 'https://example.invalid',
       anonKey: 'test',

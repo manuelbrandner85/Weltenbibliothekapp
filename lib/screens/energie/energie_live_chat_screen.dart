@@ -1,5 +1,5 @@
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
-import 'package:flutter/material.dart';
+import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 import 'package:weltenbibliothek/widgets/chat/chat_room_tab.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/foundation.dart'; // kDebugMode
@@ -2718,7 +2718,7 @@ class _EnergieLiveChatScreenState extends State<EnergieLiveChatScreen>
                     if (!isOwn && !isGrouped)
                       Padding(
                         padding: const EdgeInsets.only(bottom: 4),
-                        child: Text(
+                        child: PlainText(
                           msg['username']?.toString() ?? 'Unbekannt',
                           style: const TextStyle(
                             color: Color(0xFFBB86FC),
@@ -2894,7 +2894,7 @@ class _EnergieLiveChatScreenState extends State<EnergieLiveChatScreen>
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(
+            PlainText(
               'Nachricht: "${msg['message'] ?? ''}"',
               style: const TextStyle(color: Colors.white70, fontSize: 14),
               maxLines: 3,
@@ -2961,7 +2961,7 @@ class _EnergieLiveChatScreenState extends State<EnergieLiveChatScreen>
         backgroundColor: const Color(0xFF1E1922),
         title: const Text('Nachricht löschen (Admin)',
             style: TextStyle(color: Colors.red)),
-        content: Text(
+        content: PlainText(
           'Nachricht von ${msg['username']}: "${msg['message'] ?? ''}"',
           style: const TextStyle(color: Colors.white),
         ),

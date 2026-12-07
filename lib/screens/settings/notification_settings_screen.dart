@@ -1,5 +1,5 @@
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
-import 'package:flutter/material.dart';
+import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 // OpenClaw v2.0
 import 'package:flutter/foundation.dart';
 import '../../services/cloudflare_push_service.dart';

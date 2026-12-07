@@ -1,6 +1,6 @@
 // The day in Energie: tarot card, mantra, moon, sun and the number of the day.
 
-import 'package:flutter/material.dart';
+import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 import 'package:share_plus/share_plus.dart';
 
 import '../../data/moon_day_advice.dart';
