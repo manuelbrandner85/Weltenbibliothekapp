@@ -12,6 +12,7 @@ import 'package:google_fonts/google_fonts.dart';
 import '../../theme/wb_cinematic_tokens.dart';
 import '../../theme/wb_theme_polish.dart';
 import '../animations/wb_tap_scale.dart';
+import 'wb_emoji_icon.dart';
 
 export '../../theme/wb_cinematic_tokens.dart' show WBWorld;
 
