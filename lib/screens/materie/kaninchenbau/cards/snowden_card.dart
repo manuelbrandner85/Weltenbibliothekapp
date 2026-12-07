@@ -92,7 +92,8 @@ class SnowdenCard extends StatelessWidget {
           child:
               Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Row(children: [
-              const Icon(Icons.warning_amber, color: Color(0xFF818F96), size: 15),
+              const Icon(Icons.warning_amber,
+                  color: Color(0xFF818F96), size: 15),
               const SizedBox(width: 8),
               Expanded(
                   child: Text(d.title,

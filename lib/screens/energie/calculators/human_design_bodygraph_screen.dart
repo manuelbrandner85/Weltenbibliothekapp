@@ -928,7 +928,6 @@ class _BodyGraphPainter extends CustomPainter {
       old.reveal != reveal;
 }
 
-
 class _CenterInfoSheet extends StatelessWidget {
   final String centerKey;
   final bool isDefined;

@@ -713,7 +713,7 @@ class _JournalSearchScreenState extends State<_JournalSearchScreen> {
       world: WBWorld.energie,
       backgroundColor: const Color(0xFF070608),
       appBar: AppBar(
-flexibleSpace: const WBAppBarWall(world: WBWorld.energie),
+        flexibleSpace: const WBAppBarWall(world: WBWorld.energie),
         backgroundColor: Colors.transparent,
         title:
             const Text('Journal-Suche', style: TextStyle(color: Colors.white)),
@@ -754,8 +754,8 @@ flexibleSpace: const WBAppBarWall(world: WBWorld.energie),
                         itemBuilder: (_, i) {
                           final e = _results[i];
                           return ListTile(
-                            leading:
-                                const Icon(Icons.book_outlined, color: Color(0xFF9B78FF)),
+                            leading: const Icon(Icons.book_outlined,
+                                color: Color(0xFF9B78FF)),
                             title: Text(e.title,
                                 style: const TextStyle(color: Colors.white)),
                             subtitle: Text(
@@ -790,8 +790,8 @@ flexibleSpace: const WBAppBarWall(world: WBWorld.energie),
                               Card(
                                 color: const Color(0xFF151117),
                                 child: ListTile(
-                                  leading:
-                                      const Icon(Icons.history, color: Color(0xFF9B78FF)),
+                                  leading: const Icon(Icons.history,
+                                      color: Color(0xFF9B78FF)),
                                   title: Text(e.title,
                                       style:
                                           const TextStyle(color: Colors.white)),

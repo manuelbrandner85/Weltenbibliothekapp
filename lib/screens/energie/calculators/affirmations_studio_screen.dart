@@ -875,4 +875,3 @@ const List<_Category> _categories = [
 ];
 
 // ── PAINTER: 3 Orbs in Kategorie-Farben ──────────────────────────────────────
-

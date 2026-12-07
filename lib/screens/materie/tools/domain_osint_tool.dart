@@ -156,7 +156,8 @@ class _DomainOsintToolState extends State<DomainOsintTool> {
       appBar: WBGlassAppBar(
         world: WBWorld.materie,
         titleWidget: Row(children: [
-          Icon(Icons.language_rounded, color: const Color(0xFFEB6965), size: 22),
+          Icon(Icons.language_rounded,
+              color: const Color(0xFFEB6965), size: 22),
           const SizedBox(width: 8),
           const Text('Domain-OSINT',
               style: TextStyle(color: _kText, fontWeight: FontWeight.bold)),
@@ -251,11 +252,13 @@ class _DomainOsintToolState extends State<DomainOsintTool> {
                   borderRadius: BorderRadius.circular(12),
                   border: Border.all(color: _kBorder)),
               child: Row(children: [
-                const Icon(Icons.error_outline, color: Color(0xFFEB6965), size: 18),
+                const Icon(Icons.error_outline,
+                    color: Color(0xFFEB6965), size: 18),
                 const SizedBox(width: 8),
                 Expanded(
                     child: Text(_error!,
-                        style: const TextStyle(color: Color(0xFFEB6965), fontSize: 13))),
+                        style: const TextStyle(
+                            color: Color(0xFFEB6965), fontSize: 13))),
               ]),
             ),
           if (whois != null)

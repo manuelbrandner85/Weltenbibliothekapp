@@ -110,7 +110,7 @@ class _PendulumOracleScreenState extends State<PendulumOracleScreen>
       world: WBWorld.energie,
       backgroundColor: _bg,
       appBar: AppBar(
-flexibleSpace: const WBAppBarWall(world: WBWorld.energie),
+        flexibleSpace: const WBAppBarWall(world: WBWorld.energie),
         backgroundColor: Colors.transparent,
         elevation: 0,
         iconTheme: const IconThemeData(color: _gold),
@@ -311,7 +311,9 @@ class _PendulumPainter extends CustomPainter {
     for (var y = 0.0, i = 0; y < span; y += 5, i++) {
       canvas.drawOval(
           Rect.fromCenter(
-              center: Offset(0, y + 2.5), width: i.isEven ? 3.4 : 1.2, height: 6),
+              center: Offset(0, y + 2.5),
+              width: i.isEven ? 3.4 : 1.2,
+              height: 6),
           link);
     }
 
@@ -368,7 +370,6 @@ class _PendulumPainter extends CustomPainter {
   bool shouldRepaint(_PendulumPainter old) =>
       old.side != side || old.depth != depth;
 }
-
 
 class _PendulumEntry {
   final String question;

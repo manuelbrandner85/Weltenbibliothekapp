@@ -957,4 +957,3 @@ class _StudyAnalystScreenState extends State<StudyAnalystScreen>
     );
   }
 }
-

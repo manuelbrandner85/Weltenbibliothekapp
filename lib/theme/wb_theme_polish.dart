@@ -163,18 +163,18 @@ Widget wbKeyRelief(
   return DecoratedBox(
     decoration: const WBKeyFinish(),
     child: DecoratedBox(
-    decoration: BoxDecoration(
-      gradient: LinearGradient(
-        begin: Alignment.topCenter,
-        end: Alignment.bottomCenter,
-        colors: down
-            ? const [dark, Color(0x1F000000), Color(0x14FFFFFF)]
-            : const [light, Color(0x00FFFFFF), Color(0x00000000), dark],
-        stops: down ? const [0, 0.5, 1] : const [0, 0.22, 0.6, 1],
+      decoration: BoxDecoration(
+        gradient: LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          colors: down
+              ? const [dark, Color(0x1F000000), Color(0x14FFFFFF)]
+              : const [light, Color(0x00FFFFFF), Color(0x00000000), dark],
+          stops: down ? const [0, 0.5, 1] : const [0, 0.22, 0.6, 1],
+        ),
       ),
+      child: child,
     ),
-    child: child,
-  ),
   );
 }
 

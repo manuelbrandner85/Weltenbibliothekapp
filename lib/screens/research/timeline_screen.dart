@@ -200,7 +200,8 @@ class _ResearchTimelineScreenState extends State<ResearchTimelineScreen> {
           hintText: 'Events durchsuchen ...',
           hintStyle: TextStyle(
               color: Colors.white.withValues(alpha: 0.4), fontSize: 13),
-          prefixIcon: const Icon(Icons.search, color: Color(0xFFEB6965), size: 20),
+          prefixIcon:
+              const Icon(Icons.search, color: Color(0xFFEB6965), size: 20),
           suffixIcon: _searchCtrl.text.isEmpty
               ? null
               : IconButton(
@@ -533,7 +534,9 @@ class _SuggestEventFormState extends State<_SuggestEventForm> {
           const Text(
             'Event vorschlagen',
             style: TextStyle(
-                color: const Color(0xFFEB6965), fontSize: 18, fontWeight: FontWeight.bold),
+                color: const Color(0xFFEB6965),
+                fontSize: 18,
+                fontWeight: FontWeight.bold),
           ),
           const SizedBox(height: 12),
           _field(_titleCtrl, 'Titel *'),
@@ -552,7 +555,8 @@ class _SuggestEventFormState extends State<_SuggestEventForm> {
               ),
               child: Row(
                 children: [
-                  const Icon(Icons.calendar_today, color: Color(0xFFEB6965), size: 16),
+                  const Icon(Icons.calendar_today,
+                      color: Color(0xFFEB6965), size: 16),
                   const SizedBox(width: 10),
                   Text(
                     _dateSort.toIso8601String().substring(0, 10),

@@ -162,7 +162,7 @@ class _BreathHoldTimerScreenState extends State<BreathHoldTimerScreen> {
       world: WBWorld.ursprung,
       backgroundColor: _bgDeep,
       appBar: AppBar(
-flexibleSpace: const WBAppBarWall(world: WBWorld.ursprung),
+        flexibleSpace: const WBAppBarWall(world: WBWorld.ursprung),
         backgroundColor: Colors.transparent,
         elevation: 0,
         iconTheme: const IconThemeData(color: _cyan),

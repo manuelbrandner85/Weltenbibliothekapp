@@ -58,7 +58,7 @@ class _ModerationQueueScreenState extends State<_ModerationQueueScreen> {
     return WBScaffold(
       backgroundColor: const Color(0xFF080706),
       appBar: AppBar(
-flexibleSpace: const WBAppBarWall(),
+        flexibleSpace: const WBAppBarWall(),
         backgroundColor: Colors.transparent,
         title: const Text('Moderation-Queue',
             style: TextStyle(color: Colors.white)),

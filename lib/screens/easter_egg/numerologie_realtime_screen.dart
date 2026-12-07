@@ -289,4 +289,3 @@ class _NumerologieRealtimeScreenState extends State<NumerologieRealtimeScreen>
         'Nutze diesen Moment bewusst — die Konstellation kehrt nicht identisch zurück.';
   }
 }
-

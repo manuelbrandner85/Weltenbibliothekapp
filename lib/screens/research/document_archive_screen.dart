@@ -163,7 +163,8 @@ class _ArchiveTabState extends State<_ArchiveTab> {
               hintText: 'Volltextsuche ueber Dokumente ...',
               hintStyle: TextStyle(
                   color: Colors.white.withValues(alpha: 0.4), fontSize: 13),
-              prefixIcon: const Icon(Icons.search, color: Color(0xFFEB6965), size: 20),
+              prefixIcon:
+                  const Icon(Icons.search, color: Color(0xFFEB6965), size: 20),
               filled: true,
               fillColor: const Color(0x66000000),
               contentPadding:
@@ -226,7 +227,8 @@ class _ArchiveTabState extends State<_ArchiveTab> {
           children: [
             Row(
               children: [
-                const Icon(Icons.picture_as_pdf, color: Color(0xFFEB6965), size: 18),
+                const Icon(Icons.picture_as_pdf,
+                    color: Color(0xFFEB6965), size: 18),
                 const SizedBox(width: 8),
                 Expanded(
                   child: Text(d['title'] as String? ?? 'Ohne Titel',
@@ -330,7 +332,9 @@ class _DocDetailSheetState extends State<_DocDetailSheet> {
           ),
           Text(d['title'] as String? ?? 'Ohne Titel',
               style: const TextStyle(
-                  color: Color(0xFFEB6965), fontSize: 18, fontWeight: FontWeight.bold)),
+                  color: Color(0xFFEB6965),
+                  fontSize: 18,
+                  fontWeight: FontWeight.bold)),
           const SizedBox(height: 6),
           Text(d['source_name'] as String? ?? '',
               style: const TextStyle(color: Colors.white54, fontSize: 12)),
@@ -866,7 +870,8 @@ class _SourcesTab extends StatelessWidget {
                     fontWeight: FontWeight.bold)),
             subtitle: Text(s.description,
                 style: const TextStyle(color: Colors.white60, fontSize: 12)),
-            trailing: const Icon(Icons.open_in_new, color: Color(0xFFEB6965), size: 16),
+            trailing: const Icon(Icons.open_in_new,
+                color: Color(0xFFEB6965), size: 16),
             onTap: () async {
               final uri = Uri.parse(s.url);
               if (await canLaunchUrl(uri)) {

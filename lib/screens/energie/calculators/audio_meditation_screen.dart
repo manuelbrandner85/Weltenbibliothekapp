@@ -281,13 +281,15 @@ class _AudioMeditationScreenState extends State<AudioMeditationScreen> {
                             Text(
                               '${m.duration} · ${m.script.length} Schritte',
                               style: TextStyle(
-                                  color: const Color(0xFF9E8FCE).withValues(alpha: 0.9),
+                                  color: const Color(0xFF9E8FCE)
+                                      .withValues(alpha: 0.9),
                                   fontSize: 12),
                             ),
                           ],
                         ),
                       ),
-                      Icon(Icons.play_circle_fill, color: const Color(0xFF9E8FCE), size: 36),
+                      Icon(Icons.play_circle_fill,
+                          color: const Color(0xFF9E8FCE), size: 36),
                     ],
                   ),
                 ),

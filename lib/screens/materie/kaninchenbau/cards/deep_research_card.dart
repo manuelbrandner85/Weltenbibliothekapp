@@ -117,7 +117,8 @@ class _DeepResearchCardState extends State<DeepResearchCard> {
           // Header
           Row(
             children: [
-              const Icon(Icons.travel_explore, color: Color(0xFF9D7FD1), size: 18),
+              const Icon(Icons.travel_explore,
+                  color: Color(0xFF9D7FD1), size: 18),
               const SizedBox(width: 8),
               const Text(
                 'TIEFEN-RECHERCHE',

@@ -431,4 +431,3 @@ class _SyncEntry {
             DateTime.tryParse(j['created'] as String? ?? '') ?? DateTime.now(),
       );
 }
-

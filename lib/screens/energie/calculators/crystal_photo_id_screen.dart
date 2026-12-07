@@ -158,7 +158,8 @@ class _CrystalPhotoIdScreenState extends State<CrystalPhotoIdScreen> {
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
                               Icon(Icons.add_a_photo,
-                                  color: const Color(0xFF5097DD).withValues(alpha: 0.6),
+                                  color: const Color(0xFF5097DD)
+                                      .withValues(alpha: 0.6),
                                   size: 64),
                               const SizedBox(height: 12),
                               const Text('Tippe unten zum Aufnehmen',

@@ -517,7 +517,8 @@ class _LichtspracheDecoderScreenState extends State<LichtspracheDecoderScreen>
                               blurRadius: 28,
                             ),
                             Shadow(
-                              color: const Color(0xFF9B78FF).withValues(alpha: 0.5),
+                              color: const Color(0xFF9B78FF)
+                                  .withValues(alpha: 0.5),
                               blurRadius: 48,
                             ),
                           ],
@@ -824,4 +825,3 @@ class _HistorySheet extends StatelessWidget {
 // ---------------------------------------------------------------------------
 // Background orbs painter
 // ---------------------------------------------------------------------------
-

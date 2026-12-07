@@ -657,14 +657,16 @@ class _LawCardState extends State<_LawCard> {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Icon(Icons.format_quote,
-                                  color: wbReadable(color).withValues(alpha: 0.7),
+                                  color:
+                                      wbReadable(color).withValues(alpha: 0.7),
                                   size: 18),
                               const SizedBox(width: 8),
                               Expanded(
                                 child: Text(
                                   widget.law['affirmation'] as String,
                                   style: TextStyle(
-                                    color: wbReadable(color).withValues(alpha: 0.9),
+                                    color: wbReadable(color)
+                                        .withValues(alpha: 0.9),
                                     fontSize: 13,
                                     fontStyle: FontStyle.italic,
                                   ),

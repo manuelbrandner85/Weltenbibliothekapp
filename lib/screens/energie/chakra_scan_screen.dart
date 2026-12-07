@@ -248,7 +248,7 @@ class _ChakraScanScreenState extends State<ChakraScanScreen>
       key: const ValueKey('intro'),
       children: [
         AppBar(
-flexibleSpace: const WBAppBarWall(world: WBWorld.energie),
+          flexibleSpace: const WBAppBarWall(world: WBWorld.energie),
           backgroundColor: Colors.transparent,
           title: const Text('Chakra-Assessment'),
           elevation: 0,
@@ -364,7 +364,7 @@ flexibleSpace: const WBAppBarWall(world: WBWorld.energie),
       key: ValueKey('q_$_currentQ'),
       children: [
         AppBar(
-flexibleSpace: const WBAppBarWall(world: WBWorld.energie),
+          flexibleSpace: const WBAppBarWall(world: WBWorld.energie),
           backgroundColor: Colors.transparent,
           elevation: 0,
           title: Text(
@@ -529,7 +529,7 @@ flexibleSpace: const WBAppBarWall(world: WBWorld.energie),
       key: const ValueKey('result'),
       children: [
         AppBar(
-flexibleSpace: const WBAppBarWall(world: WBWorld.energie),
+          flexibleSpace: const WBAppBarWall(world: WBWorld.energie),
           backgroundColor: Colors.transparent,
           elevation: 0,
           title: const Text('Dein Chakra-Profil'),
@@ -914,7 +914,8 @@ class _ChakraResultCardState extends State<_ChakraResultCard> {
                       child: Row(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Icon(Icons.spa_outlined, color: wbReadable(color), size: 16),
+                          Icon(Icons.spa_outlined,
+                              color: wbReadable(color), size: 16),
                           const SizedBox(width: 8),
                           Expanded(
                             child: Text(

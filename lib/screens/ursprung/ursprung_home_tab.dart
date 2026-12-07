@@ -1460,7 +1460,7 @@ class _MerkabaGatewayScreen extends StatelessWidget {
       world: WBWorld.ursprung,
       backgroundColor: const Color(0xFF000004),
       appBar: AppBar(
-flexibleSpace: const WBAppBarWall(world: WBWorld.ursprung),
+        flexibleSpace: const WBAppBarWall(world: WBWorld.ursprung),
         backgroundColor: Colors.transparent,
         elevation: 0,
         foregroundColor: Colors.white,

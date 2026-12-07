@@ -148,7 +148,8 @@ class _PersonOsintToolState extends State<PersonOsintTool> {
       appBar: WBGlassAppBar(
         world: WBWorld.materie,
         titleWidget: Row(children: [
-          const Icon(Icons.person_search_rounded, color: Color(0xFFEB6965), size: 22),
+          const Icon(Icons.person_search_rounded,
+              color: Color(0xFFEB6965), size: 22),
           const SizedBox(width: 8),
           const Text('Personen-Recherche',
               style: TextStyle(color: _kText, fontWeight: FontWeight.bold)),
@@ -224,11 +225,13 @@ class _PersonOsintToolState extends State<PersonOsintTool> {
           ),
           if (_error != null)
             _card(Row(children: [
-              const Icon(Icons.info_outline, color: Color(0xFFEB6965), size: 18),
+              const Icon(Icons.info_outline,
+                  color: Color(0xFFEB6965), size: 18),
               const SizedBox(width: 8),
               Expanded(
                   child: Text(_error!,
-                      style: const TextStyle(color: Color(0xFFEB6965), fontSize: 13))),
+                      style: const TextStyle(
+                          color: Color(0xFFEB6965), fontSize: 13))),
             ])),
           if (s != null) ...[
             _card(

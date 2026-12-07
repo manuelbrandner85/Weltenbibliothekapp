@@ -246,13 +246,17 @@ class _TravelAdvisoriesScreenState extends State<TravelAdvisoriesScreen> {
               child: WBLoading(world: WBWorld.materie),
             )
           else if (_error != null)
-            _card(Column(crossAxisAlignment: CrossAxisAlignment.end, children: [Row(children: [
-              const Icon(Icons.error_outline, color: _kAccent, size: 18),
-              const SizedBox(width: 8),
-              Expanded(
-                  child: Text(_error!,
-                      style: const TextStyle(color: _kAccent, fontSize: 13))),]), TextButton(
-                  onPressed: _load, child: const Text('Erneut versuchen')),]))
+            _card(Column(crossAxisAlignment: CrossAxisAlignment.end, children: [
+              Row(children: [
+                const Icon(Icons.error_outline, color: _kAccent, size: 18),
+                const SizedBox(width: 8),
+                Expanded(
+                    child: Text(_error!,
+                        style: const TextStyle(color: _kAccent, fontSize: 13))),
+              ]),
+              TextButton(
+                  onPressed: _load, child: const Text('Erneut versuchen')),
+            ]))
           else if (list.isEmpty)
             _card(const Text('Keine passenden Einträge.',
                 style: TextStyle(color: _kMuted, fontSize: 13)))

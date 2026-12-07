@@ -457,7 +457,8 @@ class _OsintToolsHubState extends State<OsintToolsHub> {
       appBar: WBGlassAppBar(
         world: WBWorld.materie,
         titleWidget: Row(children: [
-          Icon(Icons.manage_search_rounded, color: const Color(0xFFEB6965), size: 22),
+          Icon(Icons.manage_search_rounded,
+              color: const Color(0xFFEB6965), size: 22),
           const SizedBox(width: 8),
           const Text('Recherche-Werkzeuge',
               style: TextStyle(
@@ -539,7 +540,8 @@ class _OsintToolsHubState extends State<OsintToolsHub> {
                 await _loadStarred();
               },
               child: const Text('Alle',
-                  style: TextStyle(color: const Color(0xFFEB6965), fontSize: 11)),
+                  style:
+                      TextStyle(color: const Color(0xFFEB6965), fontSize: 11)),
             ),
           ]),
           const SizedBox(height: 6),
@@ -781,7 +783,7 @@ class _OsintHistoryScreenState extends State<_OsintHistoryScreen> {
       world: WBWorld.materie,
       backgroundColor: const Color(0xFF070808),
       appBar: AppBar(
-flexibleSpace: const WBAppBarWall(world: WBWorld.materie),
+        flexibleSpace: const WBAppBarWall(world: WBWorld.materie),
         backgroundColor: Colors.transparent,
         title:
             const Text('OSINT-Verlauf', style: TextStyle(color: Colors.white)),
@@ -789,7 +791,8 @@ flexibleSpace: const WBAppBarWall(world: WBWorld.materie),
         actions: [
           if (_entries.isNotEmpty)
             IconButton(
-              icon: const Icon(Icons.delete_sweep_outlined, color: Color(0xFFEB6965)),
+              icon: const Icon(Icons.delete_sweep_outlined,
+                  color: Color(0xFFEB6965)),
               tooltip: 'Verlauf leeren',
               onPressed: _clear,
             ),

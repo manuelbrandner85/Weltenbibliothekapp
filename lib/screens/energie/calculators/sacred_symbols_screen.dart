@@ -189,7 +189,7 @@ class _SacredSymbolsScreenState extends State<SacredSymbolsScreen> {
       world: WBWorld.energie,
       backgroundColor: _bg,
       appBar: AppBar(
-flexibleSpace: const WBAppBarWall(world: WBWorld.energie),
+        flexibleSpace: const WBAppBarWall(world: WBWorld.energie),
         backgroundColor: _accent.withValues(alpha: 0.9),
         foregroundColor: Colors.black,
         title: const Row(

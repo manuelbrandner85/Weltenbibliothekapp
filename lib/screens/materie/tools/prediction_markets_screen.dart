@@ -137,7 +137,8 @@ class _PredictionMarketsScreenState extends State<PredictionMarketsScreen> {
       appBar: WBGlassAppBar(
         world: WBWorld.materie,
         titleWidget: Row(children: const [
-          Icon(Icons.trending_up_rounded, color: const Color(0xFF9D7FD1), size: 22),
+          Icon(Icons.trending_up_rounded,
+              color: const Color(0xFF9D7FD1), size: 22),
           SizedBox(width: 8),
           Text('Prognose-Märkte',
               style: TextStyle(color: _kText, fontWeight: FontWeight.bold)),
@@ -167,13 +168,19 @@ class _PredictionMarketsScreenState extends State<PredictionMarketsScreen> {
               child: WBLoading(world: WBWorld.materie),
             )
           else if (_error != null)
-            _card(Column(crossAxisAlignment: CrossAxisAlignment.end, children: [Row(children: [
-              const Icon(Icons.error_outline, color: Color(0xFF9D7FD1), size: 18),
-              const SizedBox(width: 8),
-              Expanded(
-                  child: Text(_error!,
-                      style: const TextStyle(color: Color(0xFF9D7FD1), fontSize: 13))),]), TextButton(
-                  onPressed: _load, child: const Text('Erneut versuchen')),]))
+            _card(Column(crossAxisAlignment: CrossAxisAlignment.end, children: [
+              Row(children: [
+                const Icon(Icons.error_outline,
+                    color: Color(0xFF9D7FD1), size: 18),
+                const SizedBox(width: 8),
+                Expanded(
+                    child: Text(_error!,
+                        style: const TextStyle(
+                            color: Color(0xFF9D7FD1), fontSize: 13))),
+              ]),
+              TextButton(
+                  onPressed: _load, child: const Text('Erneut versuchen')),
+            ]))
           else
             KbResultList<_Market>(
               items: _markets,

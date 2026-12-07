@@ -100,7 +100,7 @@ class _GlobalProfileDashboardState extends State<GlobalProfileDashboard> {
     return WBScaffold(
       backgroundColor: const Color(0xFF080606),
       appBar: AppBar(
-flexibleSpace: const WBAppBarWall(),
+        flexibleSpace: const WBAppBarWall(),
         backgroundColor: Colors.transparent,
         elevation: 0,
         title: const Text('Mein Pfad'),

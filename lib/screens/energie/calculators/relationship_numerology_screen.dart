@@ -184,7 +184,8 @@ class _RelationshipNumerologyScreenState
                 border: Border.all(color: Colors.white.withValues(alpha: 0.1)),
               ),
               child: Row(children: [
-                const Icon(Icons.calendar_today, color: Color(0xFFEE5488), size: 18),
+                const Icon(Icons.calendar_today,
+                    color: Color(0xFFEE5488), size: 18),
                 const SizedBox(width: 10),
                 Text(
                   birth == null

@@ -406,11 +406,13 @@ class _CountryCompareToolState extends State<CountryCompareTool> {
           ),
           if (_error != null)
             _card(Row(children: [
-              const Icon(Icons.error_outline, color: Color(0xFFEB6965), size: 18),
+              const Icon(Icons.error_outline,
+                  color: Color(0xFFEB6965), size: 18),
               const SizedBox(width: 8),
               Expanded(
                   child: Text(_error!,
-                      style: const TextStyle(color: Color(0xFFEB6965), fontSize: 13))),
+                      style: const TextStyle(
+                          color: Color(0xFFEB6965), fontSize: 13))),
             ])),
           if (ready)
             _card(

@@ -1533,7 +1533,8 @@ class _EnergieCommunityTabModernState extends State<EnergieCommunityTabModern>
             world: WBWorld.energie,
             color: const Color(0xFFBF73CC).withValues(alpha: 0.1),
             borderRadius: BorderRadius.circular(18),
-            border: Border.all(color: const Color(0xFFBF73CC).withValues(alpha: 0.28)),
+            border: Border.all(
+                color: const Color(0xFFBF73CC).withValues(alpha: 0.28)),
           ),
           child: const Text('Alle →',
               style: TextStyle(
@@ -1578,4 +1579,3 @@ class _CommStat {
       required this.value,
       required this.color});
 }
-

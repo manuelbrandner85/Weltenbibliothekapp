@@ -526,7 +526,8 @@ class _InvestigationBoardScreenState extends State<InvestigationBoardScreen> {
       context: context,
       builder: (ctx) => WBAlertDialog(
         backgroundColor: _surface,
-        title: const Text('Investigation', style: TextStyle(color: const Color(0xFFEB6965))),
+        title: const Text('Investigation',
+            style: TextStyle(color: const Color(0xFFEB6965))),
         content: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
@@ -553,7 +554,8 @@ class _InvestigationBoardScreenState extends State<InvestigationBoardScreen> {
           ),
           TextButton(
             onPressed: () => Navigator.pop(ctx, true),
-            child: const Text('OK', style: TextStyle(color: const Color(0xFFEB6965))),
+            child: const Text('OK',
+                style: TextStyle(color: const Color(0xFFEB6965))),
           ),
         ],
       ),
@@ -948,8 +950,7 @@ class _ConnectionsPainter extends CustomPainter {
       if (from.id.isEmpty || to.id.isEmpty) continue;
       final a = from.position + _Pin.offset;
       final b = to.position + _Pin.offset;
-      canvas.drawLine(
-          a + const Offset(2, 4), b + const Offset(2, 4), shadow);
+      canvas.drawLine(a + const Offset(2, 4), b + const Offset(2, 4), shadow);
       canvas.drawLine(a, b, paint);
       // Arrow head
       _drawArrowHead(canvas, a, b, paint);

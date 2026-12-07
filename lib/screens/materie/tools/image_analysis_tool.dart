@@ -119,7 +119,8 @@ class _ImageAnalysisToolState extends State<ImageAnalysisTool> {
       appBar: WBGlassAppBar(
         world: WBWorld.materie,
         titleWidget: Row(children: [
-          Icon(Icons.image_search_rounded, color: const Color(0xFFEB6965), size: 22),
+          Icon(Icons.image_search_rounded,
+              color: const Color(0xFFEB6965), size: 22),
           const SizedBox(width: 8),
           const Text('Bildanalyse',
               style: TextStyle(color: _kText, fontWeight: FontWeight.bold)),
@@ -201,11 +202,13 @@ class _ImageAnalysisToolState extends State<ImageAnalysisTool> {
           ),
           if (_error != null)
             _card(Row(children: [
-              const Icon(Icons.error_outline, color: Color(0xFFEB6965), size: 18),
+              const Icon(Icons.error_outline,
+                  color: Color(0xFFEB6965), size: 18),
               const SizedBox(width: 8),
               Expanded(
                   child: Text(_error!,
-                      style: const TextStyle(color: Color(0xFFEB6965), fontSize: 13))),
+                      style: const TextStyle(
+                          color: Color(0xFFEB6965), fontSize: 13))),
             ])),
 
           if (_result != null) ...[

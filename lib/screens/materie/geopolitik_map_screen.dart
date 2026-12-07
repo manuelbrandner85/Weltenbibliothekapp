@@ -709,7 +709,8 @@ class _GeopolitikMapScreenState extends State<GeopolitikMapScreen>
                           TextButton(
                             onPressed: _loadGdelt,
                             child: const Text('Neu laden',
-                                style: TextStyle(color: const Color(0xFFEB6965))),
+                                style:
+                                    TextStyle(color: const Color(0xFFEB6965))),
                           ),
                         ],
                       ),
@@ -755,7 +756,8 @@ class _GeopolitikMapScreenState extends State<GeopolitikMapScreen>
             borderRadius: BorderRadius.circular(12),
             borderSide: BorderSide(color: _accentRed.withValues(alpha: 0.5)),
           ),
-          prefixIcon: const Icon(Icons.search, color: Color(0xFFEB6965), size: 20),
+          prefixIcon:
+              const Icon(Icons.search, color: Color(0xFFEB6965), size: 20),
           suffixIcon: IconButton(
             tooltip: 'Senden',
             icon: const Icon(Icons.send, color: Colors.white38, size: 18),
@@ -903,8 +905,9 @@ class _GeopolitikMapScreenState extends State<GeopolitikMapScreen>
               children: [
                 const Text(
                   'GDELT Global Events',
-                  style:
-                      TextStyle(color: const Color(0xFFEB6965), fontWeight: FontWeight.bold),
+                  style: TextStyle(
+                      color: const Color(0xFFEB6965),
+                      fontWeight: FontWeight.bold),
                 ),
                 Text(
                   '${_gdeltEvents.length} Artikel · Filter: $_activeFilter',

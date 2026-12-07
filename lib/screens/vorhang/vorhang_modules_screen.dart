@@ -1075,7 +1075,7 @@ class _BossTestScreenState extends State<_BossTestScreen> {
       world: WBWorld.vorhang,
       backgroundColor: const Color(0xFF000000),
       appBar: AppBar(
-flexibleSpace: const WBAppBarWall(world: WBWorld.vorhang),
+        flexibleSpace: const WBAppBarWall(world: WBWorld.vorhang),
         backgroundColor: Colors.transparent,
         title: Text(
           widget.test.title,

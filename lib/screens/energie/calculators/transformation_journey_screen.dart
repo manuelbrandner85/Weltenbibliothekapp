@@ -665,4 +665,3 @@ class _TransformChartPainter extends CustomPainter {
   bool shouldRepaint(_TransformChartPainter old) =>
       old.snaps.length != snaps.length || old.reveal != reveal;
 }
-

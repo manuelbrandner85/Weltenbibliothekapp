@@ -99,7 +99,8 @@ class _CyberThreatFeedScreenState extends State<CyberThreatFeedScreen> {
       appBar: WBGlassAppBar(
         world: WBWorld.materie,
         titleWidget: Row(children: const [
-          Icon(Icons.gpp_maybe_rounded, color: const Color(0xFFEB6965), size: 22),
+          Icon(Icons.gpp_maybe_rounded,
+              color: const Color(0xFFEB6965), size: 22),
           SizedBox(width: 8),
           Text('Cyber-Bedrohungen',
               style: TextStyle(color: _kText, fontWeight: FontWeight.bold)),

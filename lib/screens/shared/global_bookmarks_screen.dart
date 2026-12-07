@@ -82,7 +82,7 @@ class _GlobalBookmarksScreenState extends State<GlobalBookmarksScreen>
     return WBScaffold(
       backgroundColor: const Color(0xFF080606),
       appBar: AppBar(
-flexibleSpace: const WBAppBarWall(),
+        flexibleSpace: const WBAppBarWall(),
         backgroundColor: Colors.transparent,
         elevation: 0,
         title: const Text('Meine Bibliothek'),

@@ -113,7 +113,8 @@ class _IpOsintToolState extends State<IpOsintTool> {
       appBar: WBGlassAppBar(
         world: WBWorld.materie,
         titleWidget: Row(children: [
-          const Icon(Icons.travel_explore_rounded, color: Color(0xFFEB6965), size: 22),
+          const Icon(Icons.travel_explore_rounded,
+              color: Color(0xFFEB6965), size: 22),
           const SizedBox(width: 8),
           const Text('IP / ASN-Lookup',
               style: TextStyle(color: _kText, fontWeight: FontWeight.bold)),
@@ -189,11 +190,13 @@ class _IpOsintToolState extends State<IpOsintTool> {
           ),
           if (_error != null)
             _card(Row(children: [
-              const Icon(Icons.error_outline, color: Color(0xFFEB6965), size: 18),
+              const Icon(Icons.error_outline,
+                  color: Color(0xFFEB6965), size: 18),
               const SizedBox(width: 8),
               Expanded(
                   child: Text(_error!,
-                      style: const TextStyle(color: Color(0xFFEB6965), fontSize: 13))),
+                      style: const TextStyle(
+                          color: Color(0xFFEB6965), fontSize: 13))),
             ])),
           if (r != null) ...[
             _card(
@@ -233,7 +236,8 @@ class _IpOsintToolState extends State<IpOsintTool> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Row(children: const [
-                      Icon(Icons.dns_rounded, color: const Color(0xFFEB6965), size: 16),
+                      Icon(Icons.dns_rounded,
+                          color: const Color(0xFFEB6965), size: 16),
                       SizedBox(width: 6),
                       Text('Netzwerk / Provider',
                           style: TextStyle(

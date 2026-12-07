@@ -104,7 +104,7 @@ class _ArtifactCollectionScreenState extends State<ArtifactCollectionScreen>
     return WBScaffold(
       backgroundColor: _bg,
       appBar: AppBar(
-flexibleSpace: const WBAppBarWall(),
+        flexibleSpace: const WBAppBarWall(),
         backgroundColor: Colors.transparent,
         elevation: 0,
         title: const Text(

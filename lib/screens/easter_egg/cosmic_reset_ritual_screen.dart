@@ -5,7 +5,6 @@
 // 2. Was wünschst du dir stattdessen? (Wunsch-Eingabe)
 // 3. Loslass-Atmung + 3-Sekunden-Hold-Button → Reset
 
-
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -209,7 +208,8 @@ class _CosmicResetRitualScreenState extends State<CosmicResetRitualScreen>
             border: Border.all(color: _primary.withValues(alpha: 0.3)),
           ),
           child: const Row(children: [
-            Icon(Icons.warning_amber_rounded, color: const Color(0xFFEB6965), size: 18),
+            Icon(Icons.warning_amber_rounded,
+                color: const Color(0xFFEB6965), size: 18),
             SizedBox(width: 8),
             Expanded(
               child: Text(
@@ -450,4 +450,3 @@ class _CosmicResetRitualScreenState extends State<CosmicResetRitualScreen>
     );
   }
 }
-

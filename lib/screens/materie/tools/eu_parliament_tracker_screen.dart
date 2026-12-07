@@ -879,4 +879,3 @@ class _EuParliamentTrackerScreenState extends State<EuParliamentTrackerScreen> {
     );
   }
 }
-

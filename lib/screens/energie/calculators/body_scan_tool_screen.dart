@@ -235,7 +235,8 @@ class _ScanTabState extends State<_ScanTab> {
                     TextButton(
                       onPressed: () => setState(() => _selected.clear()),
                       child: const Text('Zurücksetzen',
-                          style: TextStyle(color: const Color(0xFFEE5488), fontSize: 12)),
+                          style: TextStyle(
+                              color: const Color(0xFFEE5488), fontSize: 12)),
                     ),
                 ],
               ),
@@ -750,7 +751,8 @@ class _HistoryTabState extends State<_HistoryTab> {
                   style: TextStyle(color: Colors.white54))),
           TextButton(
               onPressed: () => Navigator.pop(ctx, true),
-              child: const Text('Löschen', style: TextStyle(color: const Color(0xFFEE5488)))),
+              child: const Text('Löschen',
+                  style: TextStyle(color: const Color(0xFFEE5488)))),
         ],
       ),
     );

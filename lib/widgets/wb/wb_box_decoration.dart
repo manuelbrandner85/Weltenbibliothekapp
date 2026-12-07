@@ -184,7 +184,10 @@ class WBBoxDecoration extends BoxDecoration {
 
   /// Strongly coloured card with light text.
   bool get _hasMaterialBanner =>
-      _plainShape && !_isScrim && _radius != null && _fill!.computeLuminance() < 0.5;
+      _plainShape &&
+      !_isScrim &&
+      _radius != null &&
+      _fill!.computeLuminance() < 0.5;
 
   /// Card in a metal frame.
   bool get isSlab => _hasMaterial && _radius != null;
@@ -486,8 +489,11 @@ class _KeyFinishPainter extends BoxPainter {
   @override
   void paint(Canvas canvas, Offset offset, ImageConfiguration configuration) {
     if (!WBMaterialImages.enabled) return;
-    _paintKeyFinish(canvas, RRect.fromRectXY(offset & configuration.size!, 0, 0),
-        WBMaterialImages.current, onChanged);
+    _paintKeyFinish(
+        canvas,
+        RRect.fromRectXY(offset & configuration.size!, 0, 0),
+        WBMaterialImages.current,
+        onChanged);
   }
 
   @override

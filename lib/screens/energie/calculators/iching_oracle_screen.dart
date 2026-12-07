@@ -780,8 +780,8 @@ class _IChingOracleScreenState extends State<IChingOracleScreen>
           OutlinedButton.icon(
             onPressed: _resetToIdle,
             icon: const Icon(Icons.refresh, color: Color(0xFF9B78FF)),
-            label:
-                const Text('Neue Befragung', style: TextStyle(color: const Color(0xFF9B78FF))),
+            label: const Text('Neue Befragung',
+                style: TextStyle(color: const Color(0xFF9B78FF))),
             style: OutlinedButton.styleFrom(
                 side: BorderSide(color: _accent.withValues(alpha: 0.5))),
           ),

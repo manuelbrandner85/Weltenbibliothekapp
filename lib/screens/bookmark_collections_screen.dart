@@ -236,7 +236,7 @@ class _BookmarkCollectionsScreenState extends State<BookmarkCollectionsScreen> {
     return WBScaffold(
       backgroundColor: const Color(0xFF080706),
       appBar: AppBar(
-flexibleSpace: const WBAppBarWall(),
+        flexibleSpace: const WBAppBarWall(),
         backgroundColor: Colors.transparent,
         title: const Text('Bookmark-Sammlungen',
             style: TextStyle(color: Colors.white)),
@@ -358,7 +358,7 @@ class _CollectionDetailScreen extends StatelessWidget {
     return WBScaffold(
       backgroundColor: const Color(0xFF080706),
       appBar: AppBar(
-flexibleSpace: const WBAppBarWall(),
+        flexibleSpace: const WBAppBarWall(),
         backgroundColor: Colors.transparent,
         title: Row(
           children: [

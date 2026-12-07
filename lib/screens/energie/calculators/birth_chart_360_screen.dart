@@ -675,7 +675,8 @@ class _BirthChart360ScreenState extends State<BirthChart360Screen>
                             fontWeight: FontWeight.w600)),
                   ),
                   Text(_signGlyph(pos.sign),
-                      style: const TextStyle(color: Color(0xFF9D7FD1), fontSize: 14)),
+                      style: const TextStyle(
+                          color: Color(0xFF9D7FD1), fontSize: 14)),
                   const SizedBox(width: 6),
                   Text(_signName(pos.sign),
                       style:
@@ -818,8 +819,7 @@ class _ZodiacWheelPainter extends CustomPainter {
     }
 
     // 2. Inner-Kreis (Erde)
-    canvas.drawCircle(
-        center, innerR, Paint()..color = const Color(0xD914110C));
+    canvas.drawCircle(center, innerR, Paint()..color = const Color(0xD914110C));
     canvas.drawCircle(
         center,
         innerR,
@@ -840,8 +840,7 @@ class _ZodiacWheelPainter extends CustomPainter {
           p1,
           p2,
           Paint()
-            ..color =
-                _ink.withValues(alpha: isMajor ? 0.9 : 0.6 * reveal)
+            ..color = _ink.withValues(alpha: isMajor ? 0.9 : 0.6 * reveal)
             ..strokeWidth = isMajor ? 1 : 0.5);
     }
 
@@ -893,8 +892,8 @@ class _ZodiacWheelPainter extends CustomPainter {
       final angle = _degreeToAngle(e.value.longitude);
       final pPos = center + Offset(math.cos(angle), math.sin(angle)) * planetR;
       // Hintergrund-Disk
-      canvas.drawCircle(
-          pPos, 14, Paint()..color = const Color(0xFF1C1720).withValues(alpha: reveal));
+      canvas.drawCircle(pPos, 14,
+          Paint()..color = const Color(0xFF1C1720).withValues(alpha: reveal));
       canvas.drawCircle(
           pPos,
           14,
@@ -983,4 +982,3 @@ class _ZodiacWheelPainter extends CustomPainter {
 }
 
 // ── PAINTER: Chart-Orbs ──────────────────────────────────────────────────────
-

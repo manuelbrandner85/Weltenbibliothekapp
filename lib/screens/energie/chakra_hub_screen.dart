@@ -226,7 +226,7 @@ class _ChakraHubScreenState extends State<ChakraHubScreen>
       backgroundColor: _bg,
       extendBodyBehindAppBar: true,
       appBar: AppBar(
-flexibleSpace: const WBAppBarWall(world: WBWorld.energie),
+        flexibleSpace: const WBAppBarWall(world: WBWorld.energie),
         backgroundColor: Colors.transparent,
         elevation: 0,
         leading: IconButton(
@@ -820,7 +820,8 @@ class _ChakraCard extends StatelessWidget {
             ),
             child: Row(
               children: [
-                Icon(Icons.format_quote, color: wbReadable(info.color), size: 16),
+                Icon(Icons.format_quote,
+                    color: wbReadable(info.color), size: 16),
                 const SizedBox(width: 8),
                 Expanded(
                   child: Text(
@@ -1017,7 +1018,7 @@ class _Chakra3DScreen extends StatelessWidget {
       world: WBWorld.energie,
       backgroundColor: const Color(0xFF09080A),
       appBar: AppBar(
-flexibleSpace: const WBAppBarWall(world: WBWorld.energie),
+        flexibleSpace: const WBAppBarWall(world: WBWorld.energie),
         backgroundColor: Colors.transparent,
         elevation: 0,
         foregroundColor: Colors.white,

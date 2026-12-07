@@ -235,7 +235,6 @@ class _AstralJournalScreenState extends State<AstralJournalScreen>
       duration: const Duration(seconds: 20),
     )..repeat();
 
-
     _entryFadeCtrl = AnimationController(
       vsync: this,
       duration: const Duration(milliseconds: 600),

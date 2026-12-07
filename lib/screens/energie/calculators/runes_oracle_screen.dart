@@ -1225,7 +1225,6 @@ class _RuneHistory {
 
 // ── PAINTER: 3 CineOrbs (Dark Green/Ice/Gold) ──────────────────────────────
 
-
 // ── PAINTER: Bind-Rune ──────────────────────────────────────────────────────
 class _BindRunePainter extends CustomPainter {
   final List<String> glyphs;

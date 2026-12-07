@@ -483,7 +483,8 @@ class _AdditionalSourcesScreenState extends State<AdditionalSourcesScreen> {
             color: Colors.white.withValues(alpha: 0.4),
             fontSize: 13,
           ),
-          prefixIcon: const Icon(Icons.search, color: Color(0xFFEB6965), size: 20),
+          prefixIcon:
+              const Icon(Icons.search, color: Color(0xFFEB6965), size: 20),
           filled: true,
           fillColor: const Color(0x66000000),
           contentPadding: const EdgeInsets.symmetric(

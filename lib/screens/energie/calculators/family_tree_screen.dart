@@ -102,7 +102,7 @@ class _FamilyTreeScreenState extends State<FamilyTreeScreen> {
       world: WBWorld.energie,
       backgroundColor: _bg,
       appBar: AppBar(
-flexibleSpace: const WBAppBarWall(world: WBWorld.energie),
+        flexibleSpace: const WBAppBarWall(world: WBWorld.energie),
         backgroundColor: _accent.withValues(alpha: 0.9),
         foregroundColor: Colors.black,
         title: const Row(children: [

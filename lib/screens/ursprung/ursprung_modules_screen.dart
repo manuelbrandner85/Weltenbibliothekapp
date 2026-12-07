@@ -920,7 +920,7 @@ class _BossTestScreenState extends State<_BossTestScreen> {
       world: WBWorld.ursprung,
       backgroundColor: const Color(0xFF090705),
       appBar: AppBar(
-flexibleSpace: const WBAppBarWall(world: WBWorld.ursprung),
+        flexibleSpace: const WBAppBarWall(world: WBWorld.ursprung),
         backgroundColor: Colors.transparent,
         title: Text(widget.test.title,
             style: const TextStyle(color: _gold, fontWeight: FontWeight.w700)),

@@ -1300,4 +1300,3 @@ class _MaterieCommunityTabModernState extends State<MaterieCommunityTabModern>
     }
   }
 }
-

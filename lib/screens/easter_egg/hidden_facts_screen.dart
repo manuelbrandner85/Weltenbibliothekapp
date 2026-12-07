@@ -519,4 +519,3 @@ class _HiddenFactsScreenState extends State<HiddenFactsScreen>
     ]);
   }
 }
-

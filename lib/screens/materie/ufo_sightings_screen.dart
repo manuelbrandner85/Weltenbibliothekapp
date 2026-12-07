@@ -368,7 +368,8 @@ class _UfoSightingsScreenState extends State<UfoSightingsScreen>
                 color: _kAccent.withAlpha(30),
                 borderRadius: BorderRadius.circular(8),
               ),
-              child: const Icon(Icons.blur_on, color: Color(0xFFEB6965), size: 20),
+              child:
+                  const Icon(Icons.blur_on, color: Color(0xFFEB6965), size: 20),
             ),
             const SizedBox(width: 10),
             const Text(
@@ -530,8 +531,8 @@ class _UfoSightingsScreenState extends State<UfoSightingsScreen>
                     color: _kAccent.withAlpha(25),
                     borderRadius: BorderRadius.circular(10),
                   ),
-                  child:
-                      Icon(_shapeIcon(objectType), color: const Color(0xFFEB6965), size: 22),
+                  child: Icon(_shapeIcon(objectType),
+                      color: const Color(0xFFEB6965), size: 22),
                 ),
                 const SizedBox(width: 10),
                 Expanded(
@@ -1047,7 +1048,8 @@ class _UfoSightingsScreenState extends State<UfoSightingsScreen>
       ),
       child: Row(
         children: [
-          const Icon(Icons.warning_amber_rounded, color: Color(0xFFEB6965), size: 18),
+          const Icon(Icons.warning_amber_rounded,
+              color: Color(0xFFEB6965), size: 18),
           const SizedBox(width: 8),
           Expanded(
             child: Text(msg,

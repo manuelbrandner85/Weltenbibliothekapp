@@ -1656,7 +1656,7 @@ class _GlobeScreen extends StatelessWidget {
       world: WBWorld.materie,
       backgroundColor: const Color(0xFF000004),
       appBar: AppBar(
-flexibleSpace: const WBAppBarWall(world: WBWorld.materie),
+        flexibleSpace: const WBAppBarWall(world: WBWorld.materie),
         backgroundColor: Colors.transparent,
         elevation: 0,
         foregroundColor: Colors.white,

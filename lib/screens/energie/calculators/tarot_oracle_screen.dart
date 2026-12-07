@@ -904,7 +904,8 @@ class _TarotOracleScreenState extends State<TarotOracleScreen>
                           const SizedBox(height: 6),
                           Text(h.cardNames.join(' · '),
                               style: TextStyle(
-                                  color: const Color(0xFFA982E9).withValues(alpha: 0.9),
+                                  color: const Color(0xFFA982E9)
+                                      .withValues(alpha: 0.9),
                                   fontSize: 11),
                               maxLines: 2,
                               overflow: TextOverflow.ellipsis),
@@ -1192,4 +1193,3 @@ class _TarotHistoryEntry {
 }
 
 // ── PAINTER: Tarot CineOrbs (Lila/Magenta/Gold) ─────────────────────────────
-

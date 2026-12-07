@@ -574,7 +574,8 @@ class _ReleaseUpdateScreenState extends State<ReleaseUpdateScreen> {
         children: [
           Row(
             children: [
-              const Icon(Icons.error_outline, color: Color(0xFFEB6965), size: 22),
+              const Icon(Icons.error_outline,
+                  color: Color(0xFFEB6965), size: 22),
               const SizedBox(width: 10),
               const Expanded(
                 child: Text('Update fehlgeschlagen',

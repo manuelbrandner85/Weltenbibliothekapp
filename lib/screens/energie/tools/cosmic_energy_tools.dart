@@ -417,7 +417,8 @@ class _BiorhythmScreenState extends State<BiorhythmScreen> {
       appBar: WBGlassAppBar(
         world: WBWorld.energie,
         titleWidget: Row(children: const [
-          Icon(Icons.favorite_rounded, color: const Color(0xFF9B78FF), size: 22),
+          Icon(Icons.favorite_rounded,
+              color: const Color(0xFF9B78FF), size: 22),
           SizedBox(width: 8),
           Text('Bio-Rhythmus',
               style:
@@ -446,7 +447,8 @@ class _BiorhythmScreenState extends State<BiorhythmScreen> {
                 border: Border.all(color: _kEnergie.withValues(alpha: 0.4)),
               ),
               child: Row(children: [
-                const Icon(Icons.cake_rounded, color: Color(0xFF9B78FF), size: 22),
+                const Icon(Icons.cake_rounded,
+                    color: Color(0xFF9B78FF), size: 22),
                 const SizedBox(width: 12),
                 Text(
                   _birth == null

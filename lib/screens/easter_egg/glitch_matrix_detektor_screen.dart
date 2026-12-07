@@ -28,7 +28,8 @@ class GlitchMatrixDetektorScreen extends StatefulWidget {
       _GlitchMatrixDetektorScreenState();
 }
 
-class _GlitchMatrixDetektorScreenState extends State<GlitchMatrixDetektorScreen> {
+class _GlitchMatrixDetektorScreenState
+    extends State<GlitchMatrixDetektorScreen> {
   static const _kKey = 'glitch_journal_v1';
   static const Color _bgDark = Color(0xFF080706);
 
@@ -474,4 +475,3 @@ class _Glitch {
             DateTime.tryParse(j['created'] as String? ?? '') ?? DateTime.now(),
       );
 }
-

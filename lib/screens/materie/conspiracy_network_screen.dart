@@ -548,7 +548,8 @@ class _ConspiracyNetworkScreenState extends State<ConspiracyNetworkScreen> {
         actions: [
           if (_allEntries.isNotEmpty)
             IconButton(
-              icon: const Icon(Icons.bar_chart_rounded, color: Color(0xFFEB6965)),
+              icon:
+                  const Icon(Icons.bar_chart_rounded, color: Color(0xFFEB6965)),
               tooltip: 'Statistiken',
               onPressed: _showStatsSheet,
             ),
@@ -1463,8 +1464,8 @@ class _StatsSheet extends StatelessWidget {
                         borderRadius: BorderRadius.circular(6),
                       ),
                       child: Text('$deg Links',
-                          style:
-                              const TextStyle(color: Color(0xFFEB6965), fontSize: 10)),
+                          style: const TextStyle(
+                              color: Color(0xFFEB6965), fontSize: 10)),
                     ),
                   ],
                 ),
@@ -1742,7 +1743,8 @@ class _NodeDetailSheet extends StatelessWidget {
                   TextSpan(
                       text: r.propertyLabel,
                       style: const TextStyle(
-                          color: Color(0xFFEB6965), fontWeight: FontWeight.bold)),
+                          color: Color(0xFFEB6965),
+                          fontWeight: FontWeight.bold)),
                   const TextSpan(text: '  '),
                   TextSpan(text: otherLabel),
                   TextSpan(

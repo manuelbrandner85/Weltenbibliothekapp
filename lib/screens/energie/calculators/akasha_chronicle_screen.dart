@@ -795,8 +795,8 @@ class _AkashaChronicleScreenState extends State<AkashaChronicleScreen>
                   animation: _glowCtrl,
                   builder: (_, __) => Row(children: [
                     Icon(Icons.auto_awesome,
-                        color: const Color(0xFF9B78FF).withValues(
-                            alpha: 0.5 + 0.3 * _glowCtrl.value),
+                        color: const Color(0xFF9B78FF)
+                            .withValues(alpha: 0.5 + 0.3 * _glowCtrl.value),
                         size: 14),
                     const SizedBox(width: 6),
                     Text('Alchemist reflektiert…',
@@ -955,4 +955,3 @@ class _JournalEntry {
             j['createdAt'] as String? ?? DateTime.now().toIso8601String(),
       );
 }
-

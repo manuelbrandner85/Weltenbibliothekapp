@@ -421,4 +421,3 @@ class _EgTileState extends State<_EgTile> {
     );
   }
 }
-

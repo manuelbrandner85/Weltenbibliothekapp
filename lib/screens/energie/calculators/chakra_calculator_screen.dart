@@ -154,7 +154,7 @@ class _ChakraCalculatorScreenState extends State<ChakraCalculatorScreen>
       backgroundColor: const Color(0xFF070608),
       extendBodyBehindAppBar: true,
       appBar: AppBar(
-flexibleSpace: const WBAppBarWall(world: WBWorld.energie),
+        flexibleSpace: const WBAppBarWall(world: WBWorld.energie),
         backgroundColor: Colors.transparent,
         elevation: 0,
         leading: IconButton(

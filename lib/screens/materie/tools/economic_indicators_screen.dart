@@ -232,13 +232,19 @@ class _EconomicIndicatorsScreenState extends State<EconomicIndicatorsScreen> {
             )
           else ...[
             if (_error != null)
-              _card(Column(crossAxisAlignment: CrossAxisAlignment.end, children: [Row(children: [
-                const Icon(Icons.error_outline, color: _kAccent, size: 18),
-                const SizedBox(width: 8),
-                Expanded(
-                    child: Text(_error!,
-                        style: const TextStyle(color: _kAccent, fontSize: 13))),]), TextButton(
-                    onPressed: _load, child: const Text('Erneut versuchen')),])),
+              _card(
+                  Column(crossAxisAlignment: CrossAxisAlignment.end, children: [
+                Row(children: [
+                  const Icon(Icons.error_outline, color: _kAccent, size: 18),
+                  const SizedBox(width: 8),
+                  Expanded(
+                      child: Text(_error!,
+                          style:
+                              const TextStyle(color: _kAccent, fontSize: 13))),
+                ]),
+                TextButton(
+                    onPressed: _load, child: const Text('Erneut versuchen')),
+              ])),
             for (final ind in _indicators)
               if (_values.containsKey(ind.label)) _valueCard(ind),
           ],

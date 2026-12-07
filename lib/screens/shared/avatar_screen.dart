@@ -760,7 +760,8 @@ class _StageIndicator extends StatelessWidget {
               if (stage < 5)
                 Text(
                   '${nextThreshold - totalXp} XP fehlen',
-                  style: TextStyle(color: const Color(0xFF8F949E), fontSize: 11),
+                  style:
+                      TextStyle(color: const Color(0xFF8F949E), fontSize: 11),
                 ),
             ],
           ),
@@ -821,7 +822,9 @@ class _CustomTitleField extends StatelessWidget {
           Text(
             'Persönlicher Titel',
             style: TextStyle(
-                color: const Color(0xFF8F949E), fontSize: 12, fontWeight: FontWeight.w500),
+                color: const Color(0xFF8F949E),
+                fontSize: 12,
+                fontWeight: FontWeight.w500),
           ),
           const SizedBox(height: 8),
           if (editing)
@@ -834,7 +837,8 @@ class _CustomTitleField extends StatelessWidget {
                     style: const TextStyle(color: Colors.white, fontSize: 15),
                     decoration: InputDecoration(
                       hintText: 'Dein persönlicher Titel…',
-                      hintStyle: TextStyle(color: const Color(0xFF8F949E), fontSize: 14),
+                      hintStyle: TextStyle(
+                          color: const Color(0xFF8F949E), fontSize: 14),
                       isDense: true,
                       contentPadding: const EdgeInsets.symmetric(
                           horizontal: 12, vertical: 10),
@@ -857,7 +861,8 @@ class _CustomTitleField extends StatelessWidget {
                             maxLength}) =>
                         Text(
                       '$currentLength/$maxLength',
-                      style: TextStyle(color: const Color(0xFF8F949E), fontSize: 11),
+                      style: TextStyle(
+                          color: const Color(0xFF8F949E), fontSize: 11),
                     ),
                   ),
                 ),
@@ -869,7 +874,8 @@ class _CustomTitleField extends StatelessWidget {
                 ),
                 IconButton(
                   onPressed: onCancel,
-                  icon: Icon(Icons.close_rounded, color: const Color(0xFF8F949E)),
+                  icon:
+                      Icon(Icons.close_rounded, color: const Color(0xFF8F949E)),
                   tooltip: 'Abbrechen',
                 ),
               ],
@@ -901,7 +907,8 @@ class _CustomTitleField extends StatelessWidget {
                     ),
                     child: const Text(
                       'Bearbeiten',
-                      style: TextStyle(color: const Color(0xFF9B78FF), fontSize: 12),
+                      style: TextStyle(
+                          color: const Color(0xFF9B78FF), fontSize: 12),
                     ),
                   ),
                 ),
@@ -983,7 +990,8 @@ class _WorldBalanceBars extends StatelessWidget {
                       ),
                       Text(
                         '${(value * 100).round()}%',
-                        style: TextStyle(color: const Color(0xFF8F949E), fontSize: 12),
+                        style: TextStyle(
+                            color: const Color(0xFF8F949E), fontSize: 12),
                       ),
                     ],
                   ),

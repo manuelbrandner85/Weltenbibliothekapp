@@ -104,7 +104,7 @@ class _SkillTreeScreenState extends State<SkillTreeScreen>
     return WBScaffold(
       backgroundColor: _bg,
       appBar: AppBar(
-flexibleSpace: const WBAppBarWall(),
+        flexibleSpace: const WBAppBarWall(),
         backgroundColor: Colors.transparent,
         elevation: 0,
         title: Text(

@@ -29,7 +29,8 @@ class PowerNetworkExplorerScreen extends StatefulWidget {
       _PowerNetworkExplorerScreenState();
 }
 
-class _PowerNetworkExplorerScreenState extends State<PowerNetworkExplorerScreen> {
+class _PowerNetworkExplorerScreenState
+    extends State<PowerNetworkExplorerScreen> {
   static const Color _bgDark = Color(0xFF080809);
 
   /// Theme-aware background. Light-Mode liefert helle `context.wb.bgVoid`,
@@ -53,7 +54,6 @@ class _PowerNetworkExplorerScreenState extends State<PowerNetworkExplorerScreen>
   String _query = '';
   Set<String> _watchlist = {};
   String _filterSource = 'all'; // all oder Schlüssel aus _results
-
 
   @override
   void initState() {
@@ -715,4 +715,3 @@ class _PowerNetworkExplorerScreenState extends State<PowerNetworkExplorerScreen>
     );
   }
 }
-

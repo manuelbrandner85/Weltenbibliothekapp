@@ -423,4 +423,3 @@ class _Capsule {
         opened: (j['opened'] as bool?) ?? false,
       );
 }
-

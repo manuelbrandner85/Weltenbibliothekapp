@@ -60,7 +60,6 @@ class _VersionWatcherScreenState extends State<VersionWatcherScreen> {
   String _currentUrl = '';
   Map<String, String> _watchlist = {}; // url → lastKnownDigest
 
-
   @override
   void initState() {
     super.initState();
@@ -796,4 +795,3 @@ class _VersionWatcherScreenState extends State<VersionWatcherScreen> {
     );
   }
 }
-

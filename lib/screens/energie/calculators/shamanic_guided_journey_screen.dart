@@ -939,4 +939,3 @@ class _DrumPulsePainter extends CustomPainter {
 }
 
 // ── PAINTER: Welt-Orbs ───────────────────────────────────────────────────────
-

@@ -682,7 +682,6 @@ class _PhotoProgressScreenState extends State<PhotoProgressScreen>
 
 // ── PAINTER: Photo CineOrbs (warmes Orange-Gold) ─────────────────────────────
 
-
 class _Snap {
   final String path;
   final DateTime date;

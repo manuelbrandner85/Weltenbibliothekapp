@@ -867,4 +867,3 @@ class _SacredGeometryPainter extends CustomPainter {
 }
 
 // ── PAINTER: Subtle CineOrbs ────────────────────────────────────────────────
-
