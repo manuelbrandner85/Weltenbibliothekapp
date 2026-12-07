@@ -3,6 +3,7 @@ import 'package:url_launcher/url_launcher.dart';
 
 import '../../models/link_preview.dart';
 import '../../services/chat/link_preview_service.dart';
+import '../../utils/wb_network_image.dart';
 
 /// Rendert eine Link-Vorschau unter einer Chat-Nachricht.
 /// Lädt Metadaten asynchron via [LinkPreviewService]; zeigt während des
@@ -83,8 +84,8 @@ class _ChatLinkPreviewCardState extends State<ChatLinkPreviewCard> {
                 borderRadius: const BorderRadius.only(
                   topRight: Radius.circular(10),
                 ),
-                child: Image.network(
-                  p.imageUrl!,
+                child: Image(
+image: wbNetworkImage(p.imageUrl!),
                   height: 140,
                   fit: BoxFit.cover,
                   errorBuilder: (_, __, ___) => const SizedBox.shrink(),

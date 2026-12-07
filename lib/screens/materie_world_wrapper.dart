@@ -69,6 +69,9 @@ class _MaterieWorldWrapperState extends State<MaterieWorldWrapper> {
         // Phase-1 backdrop: world still as the empty/loading state.
         body: WbAdaptiveBackdrop(
           fallbackImage: 'assets/images/world_materie.webp',
+          // Same still as the last frame of the world change clip.
+          remoteStill: 'assets/worlds/wt_materie.webp',
+          videoAsset: 'assets/worlds/wt_load_materie.mp4',
           overlayColor: Colors.black.withValues(alpha: 0.35),
           child: const WBLoading(world: WBWorld.materie),
         ),

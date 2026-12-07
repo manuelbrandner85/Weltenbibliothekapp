@@ -6,6 +6,7 @@ import '../../widgets/cinematic/wb_glass_app_bar.dart';
 import '../../widgets/wb_empty_state.dart';
 
 import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
+import '../../utils/wb_network_image.dart';
 
 /// 👤 Enhanced User Profile Screen
 /// Features:
@@ -150,8 +151,8 @@ class _EnhancedProfileScreenState extends State<EnhancedProfileScreen>
                   children: [
                     // Banner image
                     if (bannerUrl != null)
-                      Image.network(
-                        bannerUrl,
+                      Image(
+image: wbNetworkImage(bannerUrl),
                         fit: BoxFit.cover,
                         errorBuilder: (_, __, ___) => _defaultBanner(),
                       )
@@ -185,8 +186,8 @@ class _EnhancedProfileScreenState extends State<EnhancedProfileScreen>
                             backgroundColor: Colors.white,
                             child: avatarUrl != null
                                 ? ClipOval(
-                                    child: Image.network(
-                                      avatarUrl,
+                                    child: Image(
+image: wbNetworkImage(avatarUrl),
                                       width: 76,
                                       height: 76,
                                       fit: BoxFit.cover,

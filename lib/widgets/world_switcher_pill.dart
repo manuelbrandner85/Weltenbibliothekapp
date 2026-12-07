@@ -53,7 +53,7 @@ class WorldSwitcherPill extends StatelessWidget {
     Navigator.of(context).pushReplacement(
       MaterialPageRoute(
         builder: (_) =>
-            WorldTransitionVideo(targetScreen: screen, targetWorld: world),
+            WorldTransitionVideo(targetScreen: screen, targetWorld: world, fromWorld: currentWorld),
       ),
     );
   }

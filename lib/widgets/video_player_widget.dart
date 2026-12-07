@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
+import '../utils/wb_network_image.dart';
 
 /// In-App Video Player Widget
 ///
@@ -188,8 +189,8 @@ class _InAppVideoPlayerState extends State<InAppVideoPlayer> {
       children: [
         // Thumbnail
         if (widget.thumbnail != null)
-          Image.network(
-            widget.thumbnail!,
+          Image(
+image: wbNetworkImage(widget.thumbnail!),
             fit: BoxFit.cover,
             errorBuilder: (context, error, stackTrace) {
               return Container(

@@ -17,6 +17,7 @@ import '../../widgets/cinematic/wb_glass_app_bar.dart';
 
 import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
 import '../../widgets/wb/wb_emoji_icon.dart';
+import '../../utils/wb_network_image.dart';
 // ─────────────────────────────────────────────────────────────────────────────
 // CINEMATIC WISSEN-TAB  ·  Weltenbibliothek
 // ─────────────────────────────────────────────────────────────────────────────
@@ -759,8 +760,8 @@ class _UnifiedKnowledgeTabState extends State<UnifiedKnowledgeTab>
                       child: Stack(
                         fit: StackFit.expand,
                         children: [
-                          Image.network(
-                            v.effectiveThumbnail,
+                          Image(
+image: wbNetworkImage(v.effectiveThumbnail),
                             fit: BoxFit.cover,
                             errorBuilder: (_, __, ___) => Container(
                               color: const Color(0xFF111827),

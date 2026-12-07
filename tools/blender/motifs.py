@@ -154,13 +154,24 @@ def generate(prompt, seed, w, h, out):
     raise TimeoutError(out)
 
 
+# call avatars (avatar.py): a statue, so nobody's likeness is suggested
+BUST = ("museum photograph, smooth faceless hooded statue bust carved from polished {}, front view, head and "
+        "shoulders, centred, fills the frame, dark empty hood, soft key light, deep dark background, 85mm lens, no text")
+AVATARS = {
+    "avatar_materie": BUST.format("blue lapis lazuli with gold veins"),
+    "avatar_energie": BUST.format("purple amethyst stone"),
+    "avatar_vorhang": BUST.format("golden bronze"),
+    "avatar_ursprung": BUST.format("green malachite and jade stone"),
+}
+
+
 if __name__ == "__main__":
     out = sys.argv[1]
-    want = sys.argv[2].split(",") if len(sys.argv) > 2 else list(CABOCHONS) + list(TAROT)
+    want = sys.argv[2].split(",") if len(sys.argv) > 2 else list(CABOCHONS) + list(TAROT) + list(AVATARS)
     seed = int(sys.argv[3]) if len(sys.argv) > 3 else 42
     os.makedirs(out, exist_ok=True)
     for s in want:
         card = s in TAROT
-        generate(TAROT[s] if card else CABOCHONS[s][1], seed, 832 if card else 768, 1152 if card else 768,
+        generate(TAROT[s] if card else AVATARS.get(s) or CABOCHONS[s][1], seed, 832 if card else 768, 1152 if card else 768,
                  os.path.join(out, s + ".png"))
         print(s, flush=True)

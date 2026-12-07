@@ -5,23 +5,25 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:video_player/video_player.dart';
 
-/// 🎬 Professioneller Übergang zwischen allen 4 Welten
+import '../widgets/cinematic/wb_remote_asset.dart';
+import '../widgets/wb/wb_remote_picture.dart';
+
+/// 🎬 Übergang von jeder Welt in jede andere.
 ///
-/// Materie ↔ Energie: Echte MP4-Video-Übergänge (bestehendes Asset)
-/// Alle anderen Kombinationen (Vorhang, Ursprung, Cross-World):
-///   Cinematic programmatische Animation mit Welt-Farben, Vortex-Effekt,
-///   Partikel-Explosion und Fade — gleiche Qualität wie die Videos.
-///
-/// Welt-Farben:
-///   - MATERIE:  Blau #3B82F6 auf Deep Dark #040D1F
-///   - ENERGIE:  Lila #A855F7 auf Deep Dark #0C0318
-///   - VORHANG:  Gold #C9A84C auf Schwarz #000000
-///   - URSPRUNG: Cyan #00D4AA auf Deep Dark #050510
+/// Spielt den Clip `wt_<von>_<nach>.mp4` (tools/video/world_transitions.py):
+/// Flug durch die alte Welt, durch einen Strudel, Ankunft in der neuen. Erstes
+/// und letztes Bild sind die Ladebilder der Welten, dadurch geht ein
+/// Ladebildschirm nahtlos in den nächsten über.
+/// Ist der Clip nicht verfügbar (offline), läuft der Ambient-Loop der
+/// Ziel-Welt, danach die programmatische Animation.
 class WorldTransitionVideo extends StatefulWidget {
   final Widget targetScreen;
 
   /// Ziel-Welt: 'materie', 'energie', 'vorhang', 'ursprung'
   final String targetWorld;
+
+  /// Welt, die verlassen wird, oder 'portal'.
+  final String fromWorld;
 
   // ── Legacy-API (Rückwärtskompatibilität für alten 2-Welten-Code) ──
   /// @deprecated — Benutze [targetWorld] stattdessen.
@@ -31,8 +33,30 @@ class WorldTransitionVideo extends StatefulWidget {
     super.key,
     required this.targetScreen,
     this.targetWorld = '',
+    this.fromWorld = 'portal',
     this.isMaterieToEnergie,
   });
+
+  static const _worlds = ['materie', 'energie', 'vorhang', 'ursprung'];
+
+  static String still(String world) => 'assets/worlds/wt_$world.webp';
+
+  static String clip(String from, String to) =>
+      'assets/worlds/wt_${from}_$to.mp4';
+
+  /// Loads the clips that lead out of [from], so the next change starts
+  /// without waiting. One after the other, errors (offline) are ignored.
+  static Future<void> prefetch(String from) async {
+    if (kIsWeb) return;
+    for (final to in _worlds) {
+      if (to == from) continue;
+      try {
+        await WBRemoteAsset.fileIfNotBundled(clip(from, to));
+      } catch (_) {
+        return;
+      }
+    }
+  }
 
   @override
   State<WorldTransitionVideo> createState() => _WorldTransitionVideoState();
@@ -57,19 +81,6 @@ class _WorldTransitionVideoState extends State<WorldTransitionVideo>
     // Legacy-Fallback
     if (widget.isMaterieToEnergie == true) return 'energie';
     return 'materie';
-  }
-
-  /// Video-Asset-Pfad ODER null wenn programmatische Animation nötig.
-  /// Alle vier Welten haben echte, aus den Welt-Bildern erzeugte Videos
-  /// (die Ambient-Loops) -- diese dienen als Uebergangs-Clip "Ankunft in der
-  /// Ziel-Welt". Faellt das Video aus, greift die programmatische Animation.
-  String? get _videoAssetPath {
-    const worlds = {'materie', 'energie', 'vorhang', 'ursprung'};
-    final target = _effectiveTargetWorld;
-    if (worlds.contains(target)) {
-      return 'assets/videos/world_${target}_loop.mp4';
-    }
-    return null;
   }
 
   /// Welt-Farb-Palette für die Ziel-Welt.
@@ -127,17 +138,11 @@ class _WorldTransitionVideoState extends State<WorldTransitionVideo>
       curve: Curves.easeInOutCubic,
     );
 
-    final videoPath = _videoAssetPath;
-    if (videoPath != null) {
-      _initializeAndPlayVideo(videoPath);
-    } else {
-      _useProceduralAnimation = true;
-      _startProceduralAnimation();
-    }
+    _initializeAndPlayVideo();
 
     // 🛡️ SAFETY NET: Falls weder Video noch Animation abschließt,
-    // navigieren wir nach 6s trotzdem weiter.
-    _errorRescueTimer = Timer(const Duration(seconds: 6), () {
+    // navigieren wir nach 12s trotzdem weiter.
+    _errorRescueTimer = Timer(const Duration(seconds: 12), () {
       if (!mounted || _hasNavigated) return;
       if (kDebugMode) {
         debugPrint('⏱️ Transition Rescue-Timeout → navigiere zum Target');
@@ -146,37 +151,49 @@ class _WorldTransitionVideoState extends State<WorldTransitionVideo>
     });
   }
 
-  // ── Video-basierter Übergang (Materie ↔ Energie) ──
+  // ── Video-basierter Übergang ──
 
-  Future<void> _initializeAndPlayVideo(String videoPath) async {
-    try {
-      final controller = VideoPlayerController.asset(videoPath);
-      _controller = controller;
-
-      await controller.initialize().timeout(
-        const Duration(seconds: 4),
-        onTimeout: () {
-          throw TimeoutException('video initialize() > 4s');
-        },
-      );
-
-      if (!mounted) return;
-
-      setState(() => _isVideoInitialized = true);
-      await controller.play();
-      controller.addListener(_checkVideoProgress);
-    } catch (e) {
-      if (kDebugMode) {
-        debugPrint('⚠️ Transition-Video Fehler: $e — Fallback auf Animation');
+  Future<void> _initializeAndPlayVideo() async {
+    final target = _effectiveTargetWorld;
+    final sources = <Future<VideoPlayerController> Function()>[
+      () => WBRemoteAsset.video(
+          WorldTransitionVideo.clip(widget.fromWorld, target)),
+      () async =>
+          VideoPlayerController.asset('assets/videos/world_${target}_loop.mp4'),
+    ];
+    for (final open in sources) {
+      VideoPlayerController? controller;
+      try {
+        controller = await open().timeout(const Duration(seconds: 3));
+        await controller.initialize().timeout(const Duration(seconds: 3));
+        await controller.setVolume(0);
+        if (!mounted || _hasNavigated) {
+          await controller.dispose();
+          return;
+        }
+        setState(() {
+          _controller = controller;
+          _isVideoInitialized = true;
+        });
+        controller.addListener(_checkVideoProgress);
+        await controller.play();
+        return;
+      } catch (e) {
+        if (kDebugMode) debugPrint('⚠️ Transition-Video Fehler: $e');
+        if (_controller == controller) {
+          _controller = null;
+          _isVideoInitialized = false;
+        }
+        await controller?.dispose();
+        if (!mounted || _hasNavigated) return;
       }
-      if (!mounted) return;
-      // Fallback: programmatische Animation
-      setState(() {
-        _hasError = true;
-        _useProceduralAnimation = true;
-      });
-      _startProceduralAnimation();
     }
+    // Fallback: programmatische Animation
+    setState(() {
+      _hasError = true;
+      _useProceduralAnimation = true;
+    });
+    _startProceduralAnimation();
   }
 
   void _checkVideoProgress() {
@@ -203,6 +220,7 @@ class _WorldTransitionVideoState extends State<WorldTransitionVideo>
   void _navigateToTarget() {
     if (_hasNavigated || !mounted) return;
     _hasNavigated = true;
+    unawaited(WorldTransitionVideo.prefetch(_effectiveTargetWorld));
 
     Navigator.of(context).pushReplacement(
       PageRouteBuilder(
@@ -243,15 +261,30 @@ class _WorldTransitionVideoState extends State<WorldTransitionVideo>
               colors: colors,
               worldName: _effectiveTargetWorld,
             )
-          else if (_isVideoInitialized && _controller != null)
-            Center(
-              child: AspectRatio(
-                aspectRatio: _controller!.value.aspectRatio,
-                child: VideoPlayer(_controller!),
+          else ...[
+            // Ladebild der alten Welt, bis der Clip läuft (gleiches Bild).
+            Positioned.fill(
+              child: WBRemotePicture(
+                WorldTransitionVideo.still(widget.fromWorld),
+                width: double.infinity,
+                height: double.infinity,
+                fit: BoxFit.cover,
+                fallback: ColoredBox(color: colors.deep),
               ),
-            )
-          else
-            Container(color: colors.glow),
+            ),
+            if (_isVideoInitialized && _controller != null)
+              Positioned.fill(
+                child: FittedBox(
+                  fit: BoxFit.cover,
+                  clipBehavior: Clip.hardEdge,
+                  child: SizedBox(
+                    width: _controller!.value.size.width,
+                    height: _controller!.value.size.height,
+                    child: VideoPlayer(_controller!),
+                  ),
+                ),
+              ),
+          ],
 
           // ⏭️ SKIP-BUTTON
           Positioned(

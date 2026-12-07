@@ -23,7 +23,9 @@ import 'package:flutter/scheduler.dart';
 import 'package:video_player/video_player.dart';
 
 import '../../core/device/wb_quality.dart';
+import '../wb/wb_remote_picture.dart';
 import 'cinematic_settings.dart';
+import 'wb_remote_asset.dart';
 
 class WbAdaptiveBackdrop extends StatefulWidget {
   /// Asset path to a muted, seamless loop (e.g. assets/videos/portal_ambient_loop.mp4).
@@ -32,6 +34,10 @@ class WbAdaptiveBackdrop extends StatefulWidget {
 
   /// Asset path to the static fallback still (required -- guarantees no blank).
   final String fallbackImage;
+
+  /// Optional newer still that may not be in the installed APK yet. Shown
+  /// instead of [fallbackImage] as soon as it is available.
+  final String? remoteStill;
 
   /// Optional content rendered on top of the backdrop.
   final Widget? child;
@@ -59,6 +65,7 @@ class WbAdaptiveBackdrop extends StatefulWidget {
     super.key,
     required this.fallbackImage,
     this.videoAsset,
+    this.remoteStill,
     this.child,
     this.fit = BoxFit.cover,
     this.overlayColor,
@@ -137,7 +144,20 @@ class _WbAdaptiveBackdropState extends State<WbAdaptiveBackdrop>
   Future<void> _maybeStartVideo() async {
     if (!_shouldUseVideo || _controller != null) return;
     final path = widget.videoAsset!;
-    final c = VideoPlayerController.asset(path);
+    final VideoPlayerController c;
+    if (widget.remoteStill == null) {
+      c = VideoPlayerController.asset(path);
+    } else {
+      try {
+        c = await WBRemoteAsset.video(path);
+      } catch (_) {
+        return; // offline and not bundled: keep the still
+      }
+      if (!mounted || _controller != null || widget.videoAsset != path) {
+        await c.dispose();
+        return;
+      }
+    }
     _controller = c;
     try {
       await c.initialize();
@@ -223,6 +243,24 @@ class _WbAdaptiveBackdropState extends State<WbAdaptiveBackdrop>
     super.dispose();
   }
 
+  Widget _still() {
+    final base = Image.asset(
+      widget.fallbackImage,
+      fit: widget.fit,
+      gaplessPlayback: true,
+      errorBuilder: (_, __, ___) => ColoredBox(color: widget.voidColor),
+    );
+    final remote = widget.remoteStill;
+    if (remote == null) return base;
+    return WBRemotePicture(
+      remote,
+      width: double.infinity,
+      height: double.infinity,
+      fit: widget.fit,
+      fallback: base,
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final c = _controller;
@@ -232,12 +270,7 @@ class _WbAdaptiveBackdropState extends State<WbAdaptiveBackdrop>
       fit: StackFit.expand,
       children: [
         // Base layer: ALWAYS the still (or void color if even that fails).
-        Image.asset(
-          widget.fallbackImage,
-          fit: widget.fit,
-          gaplessPlayback: true,
-          errorBuilder: (_, __, ___) => ColoredBox(color: widget.voidColor),
-        ),
+        _still(),
 
         // Video cross-fades in on top when ready.
         AnimatedOpacity(

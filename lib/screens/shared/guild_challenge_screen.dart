@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
+import '../../utils/wb_network_image.dart';
 // ═══════════════════════════════════════════════════════════════════════════
 // 🏆 GUILD CHALLENGE SCREEN — Challenge-Detail mit Fortschritts-Tracking
 // Zeigt Typ, Beschreibung, eigenen Fortschritt und Gildenmitglieder-Progress.
@@ -683,8 +684,8 @@ class _GuildChallengeScreenState extends State<GuildChallengeScreen> {
             ),
             clipBehavior: Clip.antiAlias,
             child: avatarUrl != null && avatarUrl.isNotEmpty
-                ? Image.network(
-                    avatarUrl,
+                ? Image(
+image: wbNetworkImage(avatarUrl),
                     fit: BoxFit.cover,
                     errorBuilder: (_, __, ___) => _initialsWidget(username),
                   )

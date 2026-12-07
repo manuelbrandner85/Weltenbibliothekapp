@@ -12,6 +12,7 @@ import '../models/thread.dart';
 import '../services/kaninchenbau_service.dart';
 import '../widgets/kb_design.dart';
 import '../widgets/network_3d_view.dart';
+import '../../../../utils/wb_network_image.dart';
 
 class NetworkCard extends StatefulWidget {
   final List<NetworkNode> nodes;
@@ -591,8 +592,8 @@ class _NodeBadge extends StatelessWidget {
               child: Padding(
                 // Foto fuellt den Kreis; Twemoji bleibt mit Inset zentriert.
                 padding: EdgeInsets.all(isPhoto ? 0 : (isCenter ? 14 : 12)),
-                child: Image.network(
-                  pictureUrl,
+                child: Image(
+image: wbNetworkImage(pictureUrl),
                   fit: isPhoto ? BoxFit.cover : BoxFit.contain,
                   errorBuilder: (_, __, ___) => Center(
                     child: Text(

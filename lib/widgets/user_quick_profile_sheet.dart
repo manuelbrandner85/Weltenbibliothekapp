@@ -18,6 +18,7 @@ import '../providers/livekit_call_provider.dart';
 import '../services/livestream_invite_service.dart';
 import '../services/user_service.dart';
 import 'xp_avatar_ring.dart';
+import '../utils/wb_network_image.dart';
 
 class UserQuickProfileSheet {
   static Future<void> show(
@@ -204,7 +205,8 @@ class _QuickProfileContentState extends State<_QuickProfileContent> {
         (_userId?.isNotEmpty ?? false);
 
     final avatarChild = (_avatarUrl?.isNotEmpty ?? false)
-        ? Image.network(_avatarUrl!, fit: BoxFit.cover)
+        ? Image(
+image: wbNetworkImage(_avatarUrl!), fit: BoxFit.cover)
         : Container(
             color: widget.accent.withValues(alpha: 0.2),
             alignment: Alignment.center,

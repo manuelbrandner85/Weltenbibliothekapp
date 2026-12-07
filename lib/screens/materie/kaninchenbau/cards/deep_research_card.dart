@@ -14,6 +14,7 @@ import 'package:http/http.dart' as http;
 import 'package:url_launcher/url_launcher.dart';
 import '../../../../config/api_config.dart';
 import '../widgets/kb_design.dart';
+import '../../../../utils/wb_network_image.dart';
 
 class DeepResearchCard extends StatefulWidget {
   final String topic;
@@ -268,8 +269,8 @@ class _DeepResearchCardState extends State<DeepResearchCard> {
                 padding: const EdgeInsets.only(right: 12),
                 child: ClipRRect(
                   borderRadius: BorderRadius.circular(8),
-                  child: Image.network(
-                    w['thumbnail'] as String,
+                  child: Image(
+image: wbNetworkImage(w['thumbnail'] as String),
                     width: 70,
                     height: 70,
                     fit: BoxFit.cover,

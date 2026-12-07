@@ -19,6 +19,7 @@ import '../services/cowatch_service.dart';
 import '../services/youtube_service.dart';
 
 import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
+import '../utils/wb_network_image.dart';
 
 class CoWatchPanel extends StatefulWidget {
   final String videoId;
@@ -688,10 +689,10 @@ class _SearchResultTile extends StatelessWidget {
               borderRadius: BorderRadius.circular(6),
               child: Stack(
                 children: [
-                  Image.network(
-                    video.thumbnail.isNotEmpty
+                  Image(
+image: wbNetworkImage(video.thumbnail.isNotEmpty
                         ? video.thumbnail
-                        : video.fallbackThumbnail,
+                        : video.fallbackThumbnail),
                     width: 90,
                     height: 56,
                     fit: BoxFit.cover,

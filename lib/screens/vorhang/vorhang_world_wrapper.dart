@@ -82,6 +82,9 @@ class _VorhangWorldWrapperState extends State<VorhangWorldWrapper> {
         // Phase-1 backdrop: world still as the empty/loading state.
         body: WbAdaptiveBackdrop(
           fallbackImage: 'assets/images/world_vorhang.webp',
+          // Same still as the last frame of the world change clip.
+          remoteStill: 'assets/worlds/wt_vorhang.webp',
+          videoAsset: 'assets/worlds/wt_load_vorhang.mp4',
           overlayColor: Colors.black.withValues(alpha: 0.35),
           child: const WBLoading(world: WBWorld.vorhang),
         ),

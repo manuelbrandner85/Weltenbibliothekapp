@@ -68,7 +68,11 @@ class _WBRemotePictureState extends State<WBRemotePicture> {
     }
     final dpr = MediaQuery.maybeDevicePixelRatioOf(context) ?? 2;
     // Rounded up to steps of 64 px: animated sizes must not decode per frame.
-    final cacheWidth = (widget.width * dpr / 64).ceil().clamp(1, 64) * 64;
+    // Full-screen pictures (infinite width) are decoded at source size.
+    final ImageProvider provider = widget.width.isFinite
+        ? ResizeImage(img,
+            width: (widget.width * dpr / 64).ceil().clamp(1, 64) * 64)
+        : img;
     return Semantics(
       image: true,
       label: label,
@@ -76,7 +80,7 @@ class _WBRemotePictureState extends State<WBRemotePicture> {
         width: widget.width,
         height: widget.height,
         child: Image(
-          image: ResizeImage(img, width: cacheWidth),
+          image: provider,
           fit: widget.fit,
           filterQuality: FilterQuality.medium,
           gaplessPlayback: true,

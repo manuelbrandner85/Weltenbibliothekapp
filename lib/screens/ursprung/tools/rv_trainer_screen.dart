@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
+import '../../../utils/wb_network_image.dart';
 
 /// 👁️ RV Trainer — Controlled Remote Viewing nach Ingo Swann
 ///
@@ -546,8 +547,8 @@ class _RvTrainerScreenState extends State<RvTrainerScreen> {
             if (imageUrl != null && imageUrl.isNotEmpty)
               ClipRRect(
                 borderRadius: BorderRadius.circular(16),
-                child: Image.network(
-                  imageUrl,
+                child: Image(
+image: wbNetworkImage(imageUrl),
                   height: 200,
                   fit: BoxFit.cover,
                   errorBuilder: (_, __, ___) => Container(

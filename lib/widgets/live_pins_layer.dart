@@ -11,6 +11,7 @@ import 'package:flutter_map/flutter_map.dart';
 import 'package:latlong2/latlong.dart' hide Path;
 
 import '../services/live_map_pins_service.dart';
+import '../utils/wb_network_image.dart';
 
 class LivePinsLayer extends StatelessWidget {
   final String world;
@@ -108,8 +109,8 @@ class _LivePinMarkerState extends State<_LivePinMarker>
                 child: ClipOval(
                   child: widget.pin.authorAvatarUrl != null &&
                           widget.pin.authorAvatarUrl!.isNotEmpty
-                      ? Image.network(
-                          widget.pin.authorAvatarUrl!,
+                      ? Image(
+image: wbNetworkImage(widget.pin.authorAvatarUrl!),
                           fit: BoxFit.cover,
                           errorBuilder: (_, __, ___) => _initialsFallback(),
                         )

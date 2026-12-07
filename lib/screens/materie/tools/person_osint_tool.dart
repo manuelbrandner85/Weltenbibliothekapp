@@ -6,6 +6,7 @@ import '../../../theme/wb_cinematic_tokens.dart';
 import '../../../widgets/cinematic/wb_glass_app_bar.dart';
 import '../../../widgets/materie/osint_source_banner.dart';
 import '../../../utils/osint_result_share.dart';
+import '../../../utils/wb_network_image.dart';
 
 // ─────────────────────────────────────────────────────────────────────────────
 // M-X1 — Person / Entitaets-Recherche (oeffentliche Wissensquellen)
@@ -224,8 +225,8 @@ class _PersonOsintToolState extends State<PersonOsintTool> {
                 if (thumb != null)
                   ClipRRect(
                     borderRadius: BorderRadius.circular(8),
-                    child: Image.network(
-                      thumb,
+                    child: Image(
+image: wbNetworkImage(thumb),
                       width: 64,
                       height: 64,
                       fit: BoxFit.cover,

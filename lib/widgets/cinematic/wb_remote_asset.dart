@@ -6,12 +6,14 @@
 // APKs that do not bundle a file yet fetch it once from Pages and keep it in
 // the disk cache; the next native release bundles it and skips the network.
 
+import 'dart:io' show File;
 import 'dart:typed_data';
 import 'dart:ui' as ui;
 
 import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/services.dart' show rootBundle;
 import 'package:flutter_cache_manager/flutter_cache_manager.dart';
+import 'package:video_player/video_player.dart';
 
 class WBRemoteAsset {
   const WBRemoteAsset._();
@@ -42,22 +44,42 @@ class WBRemoteAsset {
       return data.buffer.asUint8List(data.offsetInBytes, data.lengthInBytes);
     } catch (_) {
       if (kIsWeb) rethrow;
-      final file = await DefaultCacheManager().getSingleFile(urlFor(assetPath));
-      return file.readAsBytes();
+      return (await _download(assetPath)).readAsBytes();
     }
   }
 
   /// Local file path for [assetPath] on native (for video players etc.).
   /// Returns null when the asset is bundled (use the asset path directly).
   static Future<String?> fileIfNotBundled(String assetPath) async {
+    if (kIsWeb) return null;
     try {
       await rootBundle.load(assetPath);
       return null;
     } catch (_) {
-      if (kIsWeb) return null;
-      final file = await DefaultCacheManager().getSingleFile(urlFor(assetPath));
-      return file.path;
+      return (await _download(assetPath)).path;
     }
+  }
+
+  /// Pages answers unknown paths with the app's index.html and status 200
+  /// (e.g. a patch that is live before the web deploy). Such a file must not
+  /// stay in the cache as an image or video.
+  static Future<File> _download(String assetPath) async {
+    final url = urlFor(assetPath);
+    final file = await DefaultCacheManager().getSingleFile(url);
+    final head = await file.openRead(0, 1).first;
+    if (head.first == 0x3C) {
+      await DefaultCacheManager().removeFile(url);
+      throw StateError('Not published yet: $assetPath');
+    }
+    return file;
+  }
+
+  /// Uninitialised controller for a video: bundle first, then the cached copy.
+  static Future<VideoPlayerController> video(String assetPath) async {
+    final path = await fileIfNotBundled(assetPath);
+    return path == null
+        ? VideoPlayerController.asset(assetPath)
+        : VideoPlayerController.file(File(path));
   }
 
   /// Decodes [assetPath]. Not cached: the caller owns the image and must

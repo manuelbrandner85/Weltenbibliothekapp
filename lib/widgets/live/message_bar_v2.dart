@@ -18,6 +18,7 @@ import 'dart:ui';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import '../../utils/wb_network_image.dart';
 
 /// Vorschlag fuer den Mention-Picker (`@user`).
 class MentionSuggestion {
@@ -846,8 +847,8 @@ class _MentionAvatar extends StatelessWidget {
     final url = s.avatarUrl;
     if (url != null && url.isNotEmpty) {
       return ClipOval(
-        child: Image.network(
-          url,
+        child: Image(
+image: wbNetworkImage(url),
           width: size,
           height: size,
           fit: BoxFit.cover,

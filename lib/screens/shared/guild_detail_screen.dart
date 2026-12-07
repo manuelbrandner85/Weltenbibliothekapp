@@ -4,6 +4,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import './guild_challenge_screen.dart';
 
 import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
+import '../../utils/wb_network_image.dart';
 // ═══════════════════════════════════════════════════════════════════════════
 // 🛡️ GUILD DETAIL SCREEN — Vollständige Gilde-Detailansicht (AUFGABE 8C)
 // Tabs: Mitglieder | Challenges
@@ -949,8 +950,8 @@ class _GuildDetailScreenState extends State<GuildDetailScreen>
             ),
             clipBehavior: Clip.antiAlias,
             child: avatarUrl != null && avatarUrl.isNotEmpty
-                ? Image.network(
-                    avatarUrl,
+                ? Image(
+image: wbNetworkImage(avatarUrl),
                     fit: BoxFit.cover,
                     errorBuilder: (_, __, ___) =>
                         _initialsWidget(username, size: 44),

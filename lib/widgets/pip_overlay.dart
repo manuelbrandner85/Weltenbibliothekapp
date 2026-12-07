@@ -9,6 +9,7 @@ import 'package:flutter/material.dart';
 
 import '../config/wb_design.dart';
 import '../services/livekit_call_service.dart';
+import '../utils/wb_network_image.dart';
 
 class PipOverlay extends StatelessWidget {
   final String world;
@@ -61,8 +62,8 @@ class PipOverlay extends StatelessWidget {
               ),
               child: localAvatarUrl != null && localAvatarUrl!.isNotEmpty
                   ? ClipOval(
-                      child: Image.network(
-                        localAvatarUrl!,
+                      child: Image(
+image: wbNetworkImage(localAvatarUrl!),
                         fit: BoxFit.cover,
                         errorBuilder: (_, __, ___) =>
                             _initials(activeSpeakerName),

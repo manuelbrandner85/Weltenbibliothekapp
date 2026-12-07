@@ -21,6 +21,7 @@ import '../../core/responsive.dart';
 import 'livekit_group_call_screen.dart';
 
 import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
+import '../../utils/wb_network_image.dart';
 
 class LiveKitPreJoinScreen extends StatefulWidget {
   final String roomName;
@@ -217,8 +218,8 @@ class _LiveKitPreJoinScreenState extends State<LiveKitPreJoinScreen>
                               child: ClipOval(
                                 child: (widget.avatarUrl != null &&
                                         widget.avatarUrl!.isNotEmpty)
-                                    ? Image.network(
-                                        widget.avatarUrl!,
+                                    ? Image(
+image: wbNetworkImage(widget.avatarUrl!),
                                         fit: BoxFit.cover,
                                         errorBuilder: (_, __, ___) =>
                                             _initialsFallback(),
