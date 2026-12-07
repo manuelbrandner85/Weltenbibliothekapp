@@ -67,7 +67,9 @@ Future<void> shareShape(
   } catch (e) {
     debugPrint('Share shape: $e');
     if (!context.mounted) return;
-    WBToast.error(context, 'Das Bild konnte nicht geteilt werden. Versuch es '
+    WBToast.error(
+        context,
+        'Das Bild konnte nicht geteilt werden. Versuch es '
         'noch einmal.');
   }
 }

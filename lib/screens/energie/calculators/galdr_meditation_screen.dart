@@ -332,73 +332,73 @@ class _GaldrMeditationScreenState extends State<GaldrMeditationScreen>
   }
 
   Widget _runeGrid() => GridView.builder(
-            shrinkWrap: true,
-            physics: const NeverScrollableScrollPhysics(),
-            gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-              crossAxisCount: 4,
-              mainAxisSpacing: 10,
-              crossAxisSpacing: 10,
-            ),
-            itemCount: _galdrRunes.length,
-            itemBuilder: (_, i) {
-              final r = _galdrRunes[i];
-              final sel = r.glyph == _selected.glyph;
-              return GestureDetector(
-                onTap: () => setState(() => _selected = r),
-                child: AnimatedContainer(
-                  duration: const Duration(milliseconds: 200),
-                  decoration: WBBoxDecoration(
-                    world: WBWorld.energie,
-                    gradient: LinearGradient(
-                      begin: Alignment.topLeft,
-                      end: Alignment.bottomRight,
-                      colors: sel
-                          ? [
-                              _gold.withValues(alpha: 0.25),
-                              _norse.withValues(alpha: 0.15),
-                            ]
-                          : [
-                              Colors.white.withValues(alpha: 0.05),
-                              Colors.white.withValues(alpha: 0.02),
-                            ],
-                    ),
-                    borderRadius: BorderRadius.circular(14),
-                    border: Border.all(
-                      color: sel ? _gold : Colors.white.withValues(alpha: 0.1),
-                      width: sel ? 1.6 : 1,
-                    ),
-                    boxShadow: sel
-                        ? [
-                            BoxShadow(
-                              color: _gold.withValues(alpha: 0.35),
-                              blurRadius: 14,
-                            ),
-                          ]
-                        : null,
-                  ),
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Text(r.glyph,
-                          style: TextStyle(
-                              fontSize: 28,
-                              color: sel ? _gold : Colors.white70,
-                              fontWeight: FontWeight.w700)),
-                      const SizedBox(height: 2),
-                      FittedBox(
-                        child: Text(r.name,
-                          style: TextStyle(
-                              fontSize: 14,
-                              color: sel ? Colors.white : Colors.white70,
-                              fontWeight: FontWeight.w600,
-                              letterSpacing: 0)),
-                      ),
-                    ],
-                  ),
+        shrinkWrap: true,
+        physics: const NeverScrollableScrollPhysics(),
+        gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+          crossAxisCount: 4,
+          mainAxisSpacing: 10,
+          crossAxisSpacing: 10,
+        ),
+        itemCount: _galdrRunes.length,
+        itemBuilder: (_, i) {
+          final r = _galdrRunes[i];
+          final sel = r.glyph == _selected.glyph;
+          return GestureDetector(
+            onTap: () => setState(() => _selected = r),
+            child: AnimatedContainer(
+              duration: const Duration(milliseconds: 200),
+              decoration: WBBoxDecoration(
+                world: WBWorld.energie,
+                gradient: LinearGradient(
+                  begin: Alignment.topLeft,
+                  end: Alignment.bottomRight,
+                  colors: sel
+                      ? [
+                          _gold.withValues(alpha: 0.25),
+                          _norse.withValues(alpha: 0.15),
+                        ]
+                      : [
+                          Colors.white.withValues(alpha: 0.05),
+                          Colors.white.withValues(alpha: 0.02),
+                        ],
                 ),
-              );
-            },
+                borderRadius: BorderRadius.circular(14),
+                border: Border.all(
+                  color: sel ? _gold : Colors.white.withValues(alpha: 0.1),
+                  width: sel ? 1.6 : 1,
+                ),
+                boxShadow: sel
+                    ? [
+                        BoxShadow(
+                          color: _gold.withValues(alpha: 0.35),
+                          blurRadius: 14,
+                        ),
+                      ]
+                    : null,
+              ),
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Text(r.glyph,
+                      style: TextStyle(
+                          fontSize: 28,
+                          color: sel ? _gold : Colors.white70,
+                          fontWeight: FontWeight.w700)),
+                  const SizedBox(height: 2),
+                  FittedBox(
+                    child: Text(r.name,
+                        style: TextStyle(
+                            fontSize: 14,
+                            color: sel ? Colors.white : Colors.white70,
+                            fontWeight: FontWeight.w600,
+                            letterSpacing: 0)),
+                  ),
+                ],
+              ),
+            ),
           );
+        },
+      );
 
   Widget _runningView() {
     return Column(

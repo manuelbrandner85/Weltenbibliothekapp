@@ -53,8 +53,7 @@ const hermeticLaws = [
         'Beobachte deine dominierenden Gedanken. Was du konstant denkst, manifestiert sich in deiner Realität. Wähle bewusst.',
     affirmation:
         'Mein Geist ist schöpferisch. Ich gestalte meine Realität durch meine Gedanken.',
-    plain:
-        'Was du oft denkst, bestimmt mit, wie du etwas erlebst.',
+    plain: 'Was du oft denkst, bestimmt mit, wie du etwas erlebst.',
     task:
         'Schreib den Gedanken auf, der {} am häufigsten kommt. Frag dich: Weiß ich das, oder denke ich das nur?',
     question: 'Welcher Gedanke kommt immer wieder?',
@@ -110,8 +109,7 @@ const hermeticLaws = [
     practice:
         'Hebe deine Schwingung durch: Dankbarkeit, Freude, Liebe, Natur, Musik, Meditation.',
     affirmation: 'Ich erhöhe bewusst meine Frequenz durch Freude und Liebe.',
-    plain:
-        'Deine Stimmung ist nicht fest. Du kannst sie ein Stück bewegen.',
+    plain: 'Deine Stimmung ist nicht fest. Du kannst sie ein Stück bewegen.',
     task:
         'Hör ein Lied, das dir guttut, und geh dabei fünf Minuten. Schau danach neu auf das, was {} los ist.',
     question: 'Was bringt dich zuverlässig in bessere Stimmung?',
@@ -133,8 +131,7 @@ const hermeticLaws = [
     name: 'Das Polaritätsgesetz',
     latin: 'Polaritas',
     color: Color(0xFFEC407A),
-    summary:
-        'Alles ist dual; alles hat zwei Pole; Gegensätze sind identisch.',
+    summary: 'Alles ist dual; alles hat zwei Pole; Gegensätze sind identisch.',
     explanation:
         'Heiß und kalt, Licht und Dunkel, Liebe und Hass sind nur verschiedene Grade derselben Qualität. Durch mentale Transmutation kannst du Pole verschieben.',
     practice:
@@ -172,8 +169,7 @@ const hermeticLaws = [
     practice:
         'Erkenne die Zyklen in deinem Leben. Nutze die Ebbe zum Reflektieren, die Flut zum Handeln.',
     affirmation: 'Ich vertraue den Zyklen des Lebens. Alles hat seine Zeit.',
-    plain:
-        'Auf jede Ebbe folgt wieder Flut. Nichts bleibt, wie es gerade ist.',
+    plain: 'Auf jede Ebbe folgt wieder Flut. Nichts bleibt, wie es gerade ist.',
     task:
         'Entscheide für heute: handeln oder ausruhen. Beides ist {} erlaubt, nur eins davon musst du nicht erzwingen.',
     question: 'Was darf gerade einfach seine Zeit brauchen?',
@@ -236,8 +232,7 @@ const hermeticLaws = [
         'Das maskuline Prinzip (Initiierung, Aktivität, Wille) und das feminine Prinzip (Empfang, Kreativität, Intuition) existieren in allem — in der Natur, im Menschen, im Kosmos.',
     practice:
         'Kultiviere beide Prinzipien in dir. Wann bist du zu sehr im Tun (maskulin)? Wann zu sehr im Warten (feminin)?',
-    affirmation:
-        'Ich integriere Aktion und Empfangen in harmonischer Balance.',
+    affirmation: 'Ich integriere Aktion und Empfangen in harmonischer Balance.',
     plain:
         'Zum Leben gehören Tun und Geschehenlassen. Eins von beiden kommt gerade zu kurz.',
     task:
@@ -314,16 +309,49 @@ List<HermeticLaw> matchHermeticLaws(String situation, Map<int, int> answers) {
 /// The part of life the situation is about.
 String hermeticArea(String situation) {
   bool has(List<String> stems) => _wordsWith(situation, stems).isNotEmpty;
-  if (has(const ['krank', 'schmerz', 'gesundheit', 'arzt', 'diagnose', 'operation'])) {
+  if (has(const [
+    'krank',
+    'schmerz',
+    'gesundheit',
+    'arzt',
+    'diagnose',
+    'operation'
+  ])) {
     return 'rund um deine Gesundheit';
   }
-  if (has(const ['partner', 'freund', 'mann', 'frau', 'beziehung', 'ehefrau',
-      'ehemann', 'meine ehe', 'verliebt', 'liebeskummer',
-      'familie', 'mutter', 'vater', 'tochter', 'sohn', 'kind', 'trennung'])) {
+  if (has(const [
+    'partner',
+    'freund',
+    'mann',
+    'frau',
+    'beziehung',
+    'ehefrau',
+    'ehemann',
+    'meine ehe',
+    'verliebt',
+    'liebeskummer',
+    'familie',
+    'mutter',
+    'vater',
+    'tochter',
+    'sohn',
+    'kind',
+    'trennung'
+  ])) {
     return 'in dieser Beziehung';
   }
-  if (has(const ['geld', 'schulden', 'job', 'arbeit', 'chef', 'kolleg', 'kündig',
-      'miete', 'rechnung', 'firma'])) {
+  if (has(const [
+    'geld',
+    'schulden',
+    'job',
+    'arbeit',
+    'chef',
+    'kolleg',
+    'kündig',
+    'miete',
+    'rechnung',
+    'firma'
+  ])) {
     return 'bei Arbeit und Geld';
   }
   return 'in deiner Lage';

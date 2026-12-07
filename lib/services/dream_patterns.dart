@@ -51,8 +51,9 @@ class DreamPatterns {
       map.entries.toList()..sort((a, b) => b.value.compareTo(a.value)));
 
   /// The symbol seen most often, or null if none came back.
-  String? get mainSymbol =>
-      symbols.isNotEmpty && symbols.values.first > 1 ? symbols.keys.first : null;
+  String? get mainSymbol => symbols.isNotEmpty && symbols.values.first > 1
+      ? symbols.keys.first
+      : null;
 
   /// Mood that was noted more often than every other one.
   String? get mainMood => _leader(moods);
@@ -118,8 +119,9 @@ String dreamStep(String? mood) => switch (mood) {
       'angst' =>
         'Schreib den Traum mit einem guten Ende neu. Drei Sätze reichen.',
       'traurig' => 'Ruf heute jemanden an, der dir guttut.',
-      'wut' => 'Geh zehn Minuten zügig spazieren. Sag dir danach in einem Satz, '
-          'was dich geärgert hat.',
+      'wut' =>
+        'Geh zehn Minuten zügig spazieren. Sag dir danach in einem Satz, '
+            'was dich geärgert hat.',
       'freude' ||
       'ekstatisch' =>
         'Nimm ein Bild aus dem Traum mit in den Tag. Mal es auf oder erzähl es '

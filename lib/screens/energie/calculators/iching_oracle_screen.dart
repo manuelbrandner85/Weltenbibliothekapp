@@ -34,7 +34,8 @@ const _steps = {
   'Himmel': 'Beginne eine Sache, die du selbst in der Hand hast.',
   'Erde': 'Hör jemandem zu, ohne gleich einen Rat zu geben.',
   'Donner': 'Mach den ersten Schritt in den nächsten zehn Minuten.',
-  'Wasser': 'Schreib auf, was dir Sorgen macht. Schreib daneben, wer helfen kann.',
+  'Wasser':
+      'Schreib auf, was dir Sorgen macht. Schreib daneben, wer helfen kann.',
   'Berg': 'Halte einmal bewusst inne, bevor du antwortest oder zusagst.',
   'Wind': 'Mach einen sehr kleinen Schritt und wiederhole ihn morgen.',
   'Feuer': 'Sprich eine Sache freundlich aus, die du klar siehst.',

@@ -207,8 +207,9 @@ class _TarotOracleScreenState extends State<TarotOracleScreen>
           .timeout(const Duration(seconds: 40));
       if (res.statusCode == 200) {
         final data = jsonDecode(res.body) as Map<String, dynamic>;
-        answer = '${data['reply'] ?? data['answer'] ?? data['response'] ?? data['message'] ?? ''}'
-            .trim();
+        answer =
+            '${data['reply'] ?? data['answer'] ?? data['response'] ?? data['message'] ?? ''}'
+                .trim();
       }
     } catch (_) {
       // Handled below: the texts of the cards stay.
@@ -999,8 +1000,8 @@ class _Spread {
 
   /// Index of the card that gives the advice.
   final int main;
-  const _Spread(this.code, this.name, this.tagline, this.icon, this.count,
-      this.positions,
+  const _Spread(
+      this.code, this.name, this.tagline, this.icon, this.count, this.positions,
       {this.main = 0});
 }
 

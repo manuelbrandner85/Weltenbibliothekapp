@@ -26,7 +26,8 @@ const tarotPositionTexts = {
   'Der andere Mensch': 'So kann es dem anderen Menschen gerade gehen.',
   'Eure Verbindung': 'Das ist zwischen euch.',
   'Was du brauchst': 'Das würde dir guttun.',
-  'Was der andere braucht': 'Das könnte dem anderen guttun. Frag am besten nach.',
+  'Was der andere braucht':
+      'Das könnte dem anderen guttun. Frag am besten nach.',
 };
 
 const _sentences = {

@@ -1001,8 +1001,7 @@ class _ChartDetailView extends StatelessWidget {
     }
     final sun = data['sun_sign'] as int?;
     // Not certain without a birth time.
-    final moon =
-        data['birth_time'] == null ? null : data['moon_sign'] as int?;
+    final moon = data['birth_time'] == null ? null : data['moon_sign'] as int?;
     final mcSign = data['mc_sign'] as int?;
     final mcDeg = (data['mc_degree'] as num?)?.toDouble();
     if (mcSign != null && mcDeg != null) {

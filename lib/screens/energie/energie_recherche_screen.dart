@@ -368,8 +368,8 @@ class _EnergieRechercheScreenState extends State<EnergieRechercheScreen>
   Future<void> _open(String url) async {
     var opened = false;
     try {
-      opened = await launchUrl(Uri.parse(url),
-          mode: LaunchMode.externalApplication);
+      opened =
+          await launchUrl(Uri.parse(url), mode: LaunchMode.externalApplication);
     } catch (_) {}
     if (opened || !mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
@@ -786,7 +786,8 @@ class _EnergieRechercheScreenState extends State<EnergieRechercheScreen>
           if (_books.isNotEmpty) ...[
             _buildSectionHeader('Bücher & Texte'),
             ..._books.asMap().entries.map((e) => _AnimatedCard(
-                delay: e.key * 80, child: _link(e.value.openLibUrl, _buildBookCard(e.value)))),
+                delay: e.key * 80,
+                child: _link(e.value.openLibUrl, _buildBookCard(e.value)))),
             const SizedBox(height: 16),
           ],
 
@@ -794,7 +795,8 @@ class _EnergieRechercheScreenState extends State<EnergieRechercheScreen>
           if (_wikiResults.isNotEmpty) ...[
             _buildSectionHeader('Wikipedia'),
             ..._wikiResults.asMap().entries.map((e) => _AnimatedCard(
-                delay: e.key * 80, child: _link(e.value.url, _buildWikiCard(e.value)))),
+                delay: e.key * 80,
+                child: _link(e.value.url, _buildWikiCard(e.value)))),
             const SizedBox(height: 16),
           ],
 
@@ -802,7 +804,8 @@ class _EnergieRechercheScreenState extends State<EnergieRechercheScreen>
           if (_pubmedResults.isNotEmpty) ...[
             _buildSectionHeader('Studien'),
             ..._pubmedResults.asMap().entries.map((e) => _AnimatedCard(
-                delay: e.key * 80, child: _link(e.value.url, _buildPubMedCard(e.value)))),
+                delay: e.key * 80,
+                child: _link(e.value.url, _buildPubMedCard(e.value)))),
             const SizedBox(height: 16),
           ],
 

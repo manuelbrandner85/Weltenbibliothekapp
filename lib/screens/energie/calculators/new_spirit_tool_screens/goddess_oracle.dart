@@ -286,7 +286,8 @@ class _GoddessOracleScreenState extends State<GoddessOracleScreen> {
       question: question[0],
       source: 'Götter-Orakel',
       tool: 'Götter-Dialog',
-      toolLabel: goddesses.contains(name) ? 'Mit ihr schreiben' : 'Mit ihm schreiben',
+      toolLabel:
+          goddesses.contains(name) ? 'Mit ihr schreiben' : 'Mit ihm schreiben',
     );
   }
 
@@ -356,22 +357,22 @@ class _GoddessOracleScreenState extends State<GoddessOracleScreen> {
             // Draw Button
             if (_selectedDeity == null)
               Center(
-              child: ElevatedButton(
-                onPressed: _drawCard,
-                style: ElevatedButton.styleFrom(
-                  foregroundColor: Colors.white,
-                  backgroundColor: Color(0xFFE91E63),
-                  padding: EdgeInsets.symmetric(horizontal: 40, vertical: 16),
-                  shape: WBSlabShape(
-                    borderRadius: BorderRadius.circular(16),
+                child: ElevatedButton(
+                  onPressed: _drawCard,
+                  style: ElevatedButton.styleFrom(
+                    foregroundColor: Colors.white,
+                    backgroundColor: Color(0xFFE91E63),
+                    padding: EdgeInsets.symmetric(horizontal: 40, vertical: 16),
+                    shape: WBSlabShape(
+                      borderRadius: BorderRadius.circular(16),
+                    ),
+                  ),
+                  child: Text(
+                    'Karte ziehen',
+                    style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
                   ),
                 ),
-                child: Text(
-                  'Karte ziehen',
-                  style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
-                ),
               ),
-            ),
 
             // Selected Deity Card
             if (_selectedDeity != null) ...[

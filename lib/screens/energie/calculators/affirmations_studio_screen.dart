@@ -709,10 +709,12 @@ class _AffirmationsStudioScreenState extends State<AffirmationsStudioScreen> {
         backgroundColor: const Color(0xFFA855F7),
         foregroundColor: Colors.white,
       ),
-      child: const Text('Passende Sätze zeigen', style: TextStyle(fontSize: 16)),
+      child:
+          const Text('Passende Sätze zeigen', style: TextStyle(fontSize: 16)),
     );
   }
 }
+
 // ── Kategorien (9 mit eigenem Farb-Akkord) ──────────────────────────────────
 class _Category {
   final String code;

@@ -252,9 +252,8 @@ class _NewDreamTabState extends State<_NewDreamTab>
   SpiritForYou _resultCard(List<String> tags) {
     final lexicon = DreamSymbolMatcher.instance;
     final names = [for (final t in tags.take(3)) '„${lexicon.nameOf(t)}“'];
-    final meanings = tags.isEmpty
-        ? null
-        : lexicon.symbol(tags.first)?['meanings'] as Map?;
+    final meanings =
+        tags.isEmpty ? null : lexicon.symbol(tags.first)?['meanings'] as Map?;
     final first = meanings?['spiritual'] ?? meanings?['jungian'];
     return SpiritForYou(
       meaning: [
@@ -1069,8 +1068,7 @@ class _JournalTabState extends State<_JournalTab> {
                     spacing: 4,
                     runSpacing: 4,
                     children: tags
-                        .map((t) => _pill(
-                            DreamSymbolMatcher.instance.nameOf(t),
+                        .map((t) => _pill(DreamSymbolMatcher.instance.nameOf(t),
                             Colors.white.withValues(alpha: 0.06),
                             border: _kTeal))
                         .toList(),

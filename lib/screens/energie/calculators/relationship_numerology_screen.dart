@@ -269,8 +269,8 @@ class _RelationshipNumerologyScreenState
               color: Colors.white, fontSize: 24, fontWeight: FontWeight.w600),
         ),
         const SizedBox(height: 16),
-        _axisCard('Lebenszahl', 'Grundthema, aus dem Geburtsdatum', aLife,
-            bLife,
+        _axisCard(
+            'Lebenszahl', 'Grundthema, aus dem Geburtsdatum', aLife, bLife,
             ask: false),
         const SizedBox(height: 10),
         SpiritForYou(
@@ -284,8 +284,8 @@ class _RelationshipNumerologyScreenState
         _axisCard('Seelenzahl', 'Innere Wünsche, aus den Vokalen des Namens',
             aSoul, bSoul),
         const SizedBox(height: 10),
-        _axisCard('Ausdruckszahl', 'Talente, aus dem ganzen Namen', aExpr,
-            bExpr),
+        _axisCard(
+            'Ausdruckszahl', 'Talente, aus dem ganzen Namen', aExpr, bExpr),
         const SizedBox(height: 18),
         SizedBox(
           height: 48,
@@ -303,8 +303,7 @@ class _RelationshipNumerologyScreenState
     );
   }
 
-  Widget _axisCard(String title, String desc, int a, int b,
-      {bool ask = true}) {
+  Widget _axisCard(String title, String desc, int a, int b, {bool ask = true}) {
     final question = ask ? pairNumberTexts(a, b)?.$2 : null;
     return Container(
       padding: const EdgeInsets.all(14),

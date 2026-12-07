@@ -247,50 +247,50 @@ class _FrequencySessionScreenState extends State<FrequencySessionScreen> {
         child: SafeArea(
           child: SingleChildScrollView(
             child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              // Header
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Expanded(
-                    child: Text(
-                      '${freqData['name']}',
-                      style: TextStyle(
-                        color: freqData['color'],
-                        fontSize: 20,
-                        fontWeight: FontWeight.bold,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                // Header
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Expanded(
+                      child: Text(
+                        '${freqData['name']}',
+                        style: TextStyle(
+                          color: freqData['color'],
+                          fontSize: 20,
+                          fontWeight: FontWeight.bold,
+                        ),
                       ),
                     ),
-                  ),
-                  IconButton(
-                    tooltip: 'Schließen',
-                    icon: const Icon(Icons.close, color: Colors.white54),
-                    onPressed: () => Navigator.pop(context),
-                  ),
-                ],
-              ),
+                    IconButton(
+                      tooltip: 'Schließen',
+                      icon: const Icon(Icons.close, color: Colors.white54),
+                      onPressed: () => Navigator.pop(context),
+                    ),
+                  ],
+                ),
 
-              const SizedBox(height: 8),
+                const SizedBox(height: 8),
 
-              // Effect description
-              Text(
-                freqData['effect'],
-                style: const TextStyle(color: Colors.white60, fontSize: 14),
-                textAlign: TextAlign.center,
-              ),
+                // Effect description
+                Text(
+                  freqData['effect'],
+                  style: const TextStyle(color: Colors.white60, fontSize: 14),
+                  textAlign: TextAlign.center,
+                ),
 
-              const SizedBox(height: 24),
+                const SizedBox(height: 24),
 
-              // Audio Player
-              FrequencyAudioPlayer(
-                frequencyHz: frequency,
-                accentColor: freqData['color'],
-                durationMinutes: durationMinutes,
-              ),
+                // Audio Player
+                FrequencyAudioPlayer(
+                  frequencyHz: frequency,
+                  accentColor: freqData['color'],
+                  durationMinutes: durationMinutes,
+                ),
 
-              const SizedBox(height: 16),
-            ],
+                const SizedBox(height: 16),
+              ],
             ),
           ),
         ),
@@ -379,7 +379,8 @@ class _FrequencySessionScreenState extends State<FrequencySessionScreen> {
                   itemCount: _sessions.length,
                   itemBuilder: (context, index) {
                     final session = _sessions[index];
-                    final hz = '${session['frequency_hz'] ?? session['frequency']}';
+                    final hz =
+                        '${session['frequency_hz'] ?? session['frequency']}';
                     final freq = _frequencies.containsKey(hz) ? hz : '528';
                     final freqData = _frequencies[freq]!;
 

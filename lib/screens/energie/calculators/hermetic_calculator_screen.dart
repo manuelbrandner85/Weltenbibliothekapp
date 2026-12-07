@@ -715,11 +715,10 @@ class _LawCardState extends State<_LawCard> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        _infoSection('Erklärung',
-                            widget.law.explanation, color),
-                        const SizedBox(height: 14),
                         _infoSection(
-                            'Praxis', widget.law.practice, color),
+                            'Erklärung', widget.law.explanation, color),
+                        const SizedBox(height: 14),
+                        _infoSection('Praxis', widget.law.practice, color),
                         const SizedBox(height: 14),
                         Container(
                           padding: const EdgeInsets.all(14),

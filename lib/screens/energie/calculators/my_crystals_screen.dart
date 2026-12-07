@@ -146,8 +146,8 @@ class _MyCrystalsScreenState extends State<MyCrystalsScreen> {
             SpiritChoice(
               labels: [for (final g in crystalGoals) g.name],
               selected: goal?.name,
-              onSelected: (name) => setState(() =>
-                  _goal = crystalGoals.firstWhere((g) => g.name == name)),
+              onSelected: (name) => setState(
+                  () => _goal = crystalGoals.firstWhere((g) => g.name == name)),
             ),
           ],
         ),

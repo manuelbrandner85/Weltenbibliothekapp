@@ -504,48 +504,51 @@ class _SacredGeometryConstructorScreenState
                               child: RepaintBoundary(
                                 key: _picture,
                                 child: ColoredBox(
-                                color: _bg(context),
-                                child: Stack(children: [
-                                // Glassmorpher Hintergrund des Canvases
-                                Container(
-                                  decoration: WBBoxDecoration(
-                                    world: WBWorld.energie,
-                                    color: Colors.black.withValues(alpha: 0.35),
-                                    borderRadius: BorderRadius.circular(20),
-                                    border: Border.all(
-                                        color: _primary.withValues(alpha: 0.3),
-                                        width: 1.5),
-                                    boxShadow: [
-                                      BoxShadow(
-                                        color: _accent.withValues(alpha: 0.18),
-                                        blurRadius: 30,
-                                        spreadRadius: 2,
+                                  color: _bg(context),
+                                  child: Stack(children: [
+                                    // Glassmorpher Hintergrund des Canvases
+                                    Container(
+                                      decoration: WBBoxDecoration(
+                                        world: WBWorld.energie,
+                                        color: Colors.black
+                                            .withValues(alpha: 0.35),
+                                        borderRadius: BorderRadius.circular(20),
+                                        border: Border.all(
+                                            color:
+                                                _primary.withValues(alpha: 0.3),
+                                            width: 1.5),
+                                        boxShadow: [
+                                          BoxShadow(
+                                            color:
+                                                _accent.withValues(alpha: 0.18),
+                                            blurRadius: 30,
+                                            spreadRadius: 2,
+                                          ),
+                                        ],
                                       ),
-                                    ],
-                                  ),
-                                ),
-                                // Geometrie selbst
-                                AnimatedBuilder(
-                                  animation: Listenable.merge(
-                                      [_glowCtrl, _revealCtrl]),
-                                  builder: (_, __) => CustomPaint(
-                                    painter: _SacredGeometryPainter(
-                                      stage: _stage,
-                                      center: _center,
-                                      radius: _radius,
-                                      rotation: _rotation,
-                                      reveal: _revealCtrl.value,
-                                      glow: _glowCtrl.value,
-                                      meditation: _isMeditation,
-                                      primary: _primary,
-                                      accent: _accent,
-                                      gold: _gold,
                                     ),
-                                    size: size,
-                                  ),
+                                    // Geometrie selbst
+                                    AnimatedBuilder(
+                                      animation: Listenable.merge(
+                                          [_glowCtrl, _revealCtrl]),
+                                      builder: (_, __) => CustomPaint(
+                                        painter: _SacredGeometryPainter(
+                                          stage: _stage,
+                                          center: _center,
+                                          radius: _radius,
+                                          rotation: _rotation,
+                                          reveal: _revealCtrl.value,
+                                          glow: _glowCtrl.value,
+                                          meditation: _isMeditation,
+                                          primary: _primary,
+                                          accent: _accent,
+                                          gold: _gold,
+                                        ),
+                                        size: size,
+                                      ),
+                                    ),
+                                  ]),
                                 ),
-                              ]),
-                              ),
                               ),
                             );
                           },

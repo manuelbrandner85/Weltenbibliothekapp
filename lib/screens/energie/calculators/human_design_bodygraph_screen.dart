@@ -383,8 +383,8 @@ class _HumanDesignBodyGraphScreenState extends State<HumanDesignBodyGraphScreen>
               2),
           _link(Icons.fitness_center, 'Übungen für alle Typen',
               'Auch für Familie und Freunde', 3),
-          _link(Icons.history, 'Gespeicherte Karten', 'Ansehen oder löschen',
-              1),
+          _link(
+              Icons.history, 'Gespeicherte Karten', 'Ansehen oder löschen', 1),
           _link(Icons.person_add, 'Karte für jemand anderen',
               'Mit Geburtsort, zum Speichern', 0),
         ]),

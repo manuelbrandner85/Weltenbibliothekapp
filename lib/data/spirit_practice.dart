@@ -300,128 +300,181 @@ class AffirmationTopic {
 }
 
 const List<AffirmationTopic> affirmationTopics = [
-  AffirmationTopic('Angst oder Sorge', [
-    'angst*', 'ängst*', 'sorge*', 'panik*', 'furcht*', 'fürcht*', 'nervös*', //
-    'unsicher*',
-  ], [
-    'Ich darf Angst haben und trotzdem einen kleinen Schritt gehen.',
-    'Ich atme aus und spüre den Boden unter mir.',
-    'Ich muss heute nicht alles lösen.',
-    'Ich darf um Hilfe bitten.',
-  ], 'Schreib deine Sorge in einem Satz auf und darunter, was du davon '
-      'beeinflussen kannst.'),
-  AffirmationTopic('Stress', [
-    'stress*', 'gestresst*', 'überforder*', 'druck', 'hektik', 'hektisch*', //
-    'zuviel', 'erschöpf*', 'müde', 'burnout*', 'termin*',
-  ], [
-    'Ich mache eins nach dem anderen.',
-    'Ich darf eine Pause machen, bevor alles fertig ist.',
-    'Ich sage heute zu einer Sache Nein.',
-    'Ich bin mehr als meine Aufgabenliste.',
-  ], 'Streich eine Sache von deiner Liste, die bis morgen warten kann.'),
-  AffirmationTopic('Schlaf und Grübeln', [
-    'schlaf*', 'einschlaf*', 'nacht', 'nachts', 'grübel*', 'grübl*', 'wach', //
-    'gedankenkarussell',
-  ], [
-    'Ich darf diesen Tag jetzt ablegen.',
-    'Ich muss nicht schlafen, ich darf einfach ruhen.',
-    'Ich lasse meine Gedanken vorbeiziehen wie Wolken.',
-    'Ich bin für heute fertig.',
-  ], 'Leg einen Zettel neben das Bett und schreib auf, was bis morgen warten '
-      'darf.'),
-  AffirmationTopic('Streit oder Wut', [
-    'streit*', 'gestritten', 'konflikt*', 'wut', 'wütend*', 'ärger*', //
-    'zorn*', 'sauer', 'beleidigt',
-  ], [
-    'Ich darf wütend sein und trotzdem fair bleiben.',
-    'Ich höre zu, bevor ich antworte.',
-    'Ich sage, was ich brauche, ohne anzugreifen.',
-    'Ich muss nicht recht haben, um ruhig zu werden.',
-  ], 'Schreib einen Satz, der mit „Ich wünsche mir“ beginnt, und sag ihn, '
-      'wenn du ruhig bist.'),
-  AffirmationTopic('Trauer oder Abschied', [
-    'trauer*', 'traurig*', 'verlust*', 'verloren', 'gestorben', 'tod', //
-    'abschied*', 'trennung*', 'getrennt', 'liebeskummer', 'vermiss*',
-  ], [
-    'Ich darf traurig sein, so lange es dauert.',
-    'Ich trage die Liebe weiter, auch wenn sich etwas verändert hat.',
-    'Ich muss heute nicht stark sein.',
-    'Ich darf auch wieder lachen.',
-  ], 'Erzähl heute einem Menschen eine schöne Erinnerung.'),
-  AffirmationTopic('Einsamkeit', [
-    'einsam*', 'allein', 'alleine', 'niemand', 'freunde', 'ausgeschlossen', //
-  ], [
-    'Ich bin es wert, dass sich jemand bei mir meldet.',
-    'Ich darf den ersten Schritt machen.',
-    'Ich bin mir selbst gute Gesellschaft.',
-    'Ich lasse heute einen Menschen ein Stück näher.',
-  ], 'Schreib einem Menschen, von dem du lange nichts gehört hast.'),
-  AffirmationTopic('Zweifel an dir', [
-    'selbstzweifel*', 'zweifel*', 'zweifl*', 'wertlos*', 'hässlich*', //
-    'versag*', 'schäm*', 'scham', 'schuldgefühl*', 'selbstwert*', 'dumm',
-  ], [
-    'Ich bin gut genug, auch an Tagen wie heute.',
-    'Ich spreche mit mir wie mit einem guten Freund.',
-    'Ich darf Fehler machen und daraus lernen.',
-    'Ich habe schon mehr geschafft, als ich mir oft zutraue.',
-  ], 'Schreib drei Dinge auf, die du diese Woche gut gemacht hast.'),
-  AffirmationTopic('Arbeit oder Prüfung', [
-    'arbeit*', 'job*', 'chef*', 'kolleg*', 'prüfung*', 'schule*', 'uni', //
-    'test', 'bewerbung*', 'vorstellungsgespräch*', 'studium', 'lernen',
-    'konzentr*', 'präsentation*',
-  ], [
-    'Ich bin vorbereitet und darf nachfragen.',
-    'Ich beginne mit dem Wichtigsten.',
-    'Ich zeige, was ich kann, mehr muss ich heute nicht.',
-    'Ich bleibe ruhig, auch wenn mir kurz nichts einfällt.',
-  ], 'Stell dir einen Wecker auf 20 Minuten und fang mit dem ersten Teil '
-      'an.'),
-  AffirmationTopic('Geld', [
-    'geld*', 'schulden', 'miete', 'rechnung*', 'bezahlen', 'pleite', //
-    'finanz*',
-  ], [
-    'Ich schaue meine Zahlen ruhig an.',
-    'Ich darf um Rat fragen.',
-    'Ich bin mehr wert als mein Kontostand.',
-    'Ich treffe heute eine kluge kleine Entscheidung.',
-  ], 'Öffne heute einen Brief oder eine Rechnung, die du vor dir '
-      'herschiebst.'),
-  AffirmationTopic('Krankheit oder Schmerz', [
-    'krank*', 'schmerz*', 'operation*', 'arzt', 'ärztin', 'diagnose*', //
-    'gesund*', 'therapie*',
-  ], [
-    'Ich darf mir heute mehr Ruhe geben.',
-    'Ich bin geduldig mit meinem Körper.',
-    'Ich darf Hilfe annehmen.',
-    'Ich bin mehr als meine Krankheit.',
-  ], 'Schreib die Fragen auf, die du beim nächsten Arzttermin stellen '
-      'willst.'),
-  AffirmationTopic('Neuanfang', [
-    'neuanfang*', 'neu', 'neue', 'neuer', 'neues', 'neuen', 'umzug*', //
-    'beginn*', 'anfang*', 'veränder*', 'entscheid*', 'kündig*',
-  ], [
-    'Ich darf neu anfangen, auch ohne fertigen Plan.',
-    'Ich nehme mit, was mir guttut.',
-    'Ich gehe einen Schritt, dann den nächsten.',
-    'Ich vertraue meiner Entscheidung.',
-  ], 'Mach heute einen ersten Schritt, der nicht länger als zehn Minuten '
-      'dauert.'),
-  AffirmationTopic('Familie oder Partnerschaft', [
-    'familie*', 'kind', 'kinder*', 'mutter*', 'vater*', 'eltern*', //
-    'partner*', 'beziehung*', 'ehe', 'mann', 'frau', 'freund', 'freundin',
-    'tochter', 'sohn', 'schwester', 'bruder',
-  ], [
-    'Ich darf lieben und trotzdem Grenzen haben.',
-    'Ich muss nicht für alle alles sein.',
-    'Ich nehme mir Zeit für ein echtes Gespräch.',
-    'Ich sehe heute, was der andere gut macht.',
-  ], 'Nimm dir heute zehn Minuten ohne Handy für einen Menschen, der dir '
-      'wichtig ist.'),
+  AffirmationTopic(
+      'Angst oder Sorge',
+      [
+        'angst*', 'ängst*', 'sorge*', 'panik*', 'furcht*', 'fürcht*',
+        'nervös*', //
+        'unsicher*',
+      ],
+      [
+        'Ich darf Angst haben und trotzdem einen kleinen Schritt gehen.',
+        'Ich atme aus und spüre den Boden unter mir.',
+        'Ich muss heute nicht alles lösen.',
+        'Ich darf um Hilfe bitten.',
+      ],
+      'Schreib deine Sorge in einem Satz auf und darunter, was du davon '
+          'beeinflussen kannst.'),
+  AffirmationTopic(
+      'Stress',
+      [
+        'stress*', 'gestresst*', 'überforder*', 'druck', 'hektik',
+        'hektisch*', //
+        'zuviel', 'erschöpf*', 'müde', 'burnout*', 'termin*',
+      ],
+      [
+        'Ich mache eins nach dem anderen.',
+        'Ich darf eine Pause machen, bevor alles fertig ist.',
+        'Ich sage heute zu einer Sache Nein.',
+        'Ich bin mehr als meine Aufgabenliste.',
+      ],
+      'Streich eine Sache von deiner Liste, die bis morgen warten kann.'),
+  AffirmationTopic(
+      'Schlaf und Grübeln',
+      [
+        'schlaf*', 'einschlaf*', 'nacht', 'nachts', 'grübel*', 'grübl*',
+        'wach', //
+        'gedankenkarussell',
+      ],
+      [
+        'Ich darf diesen Tag jetzt ablegen.',
+        'Ich muss nicht schlafen, ich darf einfach ruhen.',
+        'Ich lasse meine Gedanken vorbeiziehen wie Wolken.',
+        'Ich bin für heute fertig.',
+      ],
+      'Leg einen Zettel neben das Bett und schreib auf, was bis morgen warten '
+          'darf.'),
+  AffirmationTopic(
+      'Streit oder Wut',
+      [
+        'streit*', 'gestritten', 'konflikt*', 'wut', 'wütend*', 'ärger*', //
+        'zorn*', 'sauer', 'beleidigt',
+      ],
+      [
+        'Ich darf wütend sein und trotzdem fair bleiben.',
+        'Ich höre zu, bevor ich antworte.',
+        'Ich sage, was ich brauche, ohne anzugreifen.',
+        'Ich muss nicht recht haben, um ruhig zu werden.',
+      ],
+      'Schreib einen Satz, der mit „Ich wünsche mir“ beginnt, und sag ihn, '
+          'wenn du ruhig bist.'),
+  AffirmationTopic(
+      'Trauer oder Abschied',
+      [
+        'trauer*', 'traurig*', 'verlust*', 'verloren', 'gestorben', 'tod', //
+        'abschied*', 'trennung*', 'getrennt', 'liebeskummer', 'vermiss*',
+      ],
+      [
+        'Ich darf traurig sein, so lange es dauert.',
+        'Ich trage die Liebe weiter, auch wenn sich etwas verändert hat.',
+        'Ich muss heute nicht stark sein.',
+        'Ich darf auch wieder lachen.',
+      ],
+      'Erzähl heute einem Menschen eine schöne Erinnerung.'),
+  AffirmationTopic(
+      'Einsamkeit',
+      [
+        'einsam*', 'allein', 'alleine', 'niemand', 'freunde',
+        'ausgeschlossen', //
+      ],
+      [
+        'Ich bin es wert, dass sich jemand bei mir meldet.',
+        'Ich darf den ersten Schritt machen.',
+        'Ich bin mir selbst gute Gesellschaft.',
+        'Ich lasse heute einen Menschen ein Stück näher.',
+      ],
+      'Schreib einem Menschen, von dem du lange nichts gehört hast.'),
+  AffirmationTopic(
+      'Zweifel an dir',
+      [
+        'selbstzweifel*', 'zweifel*', 'zweifl*', 'wertlos*', 'hässlich*', //
+        'versag*', 'schäm*', 'scham', 'schuldgefühl*', 'selbstwert*', 'dumm',
+      ],
+      [
+        'Ich bin gut genug, auch an Tagen wie heute.',
+        'Ich spreche mit mir wie mit einem guten Freund.',
+        'Ich darf Fehler machen und daraus lernen.',
+        'Ich habe schon mehr geschafft, als ich mir oft zutraue.',
+      ],
+      'Schreib drei Dinge auf, die du diese Woche gut gemacht hast.'),
+  AffirmationTopic(
+      'Arbeit oder Prüfung',
+      [
+        'arbeit*', 'job*', 'chef*', 'kolleg*', 'prüfung*', 'schule*', 'uni', //
+        'test', 'bewerbung*', 'vorstellungsgespräch*', 'studium', 'lernen',
+        'konzentr*', 'präsentation*',
+      ],
+      [
+        'Ich bin vorbereitet und darf nachfragen.',
+        'Ich beginne mit dem Wichtigsten.',
+        'Ich zeige, was ich kann, mehr muss ich heute nicht.',
+        'Ich bleibe ruhig, auch wenn mir kurz nichts einfällt.',
+      ],
+      'Stell dir einen Wecker auf 20 Minuten und fang mit dem ersten Teil '
+          'an.'),
+  AffirmationTopic(
+      'Geld',
+      [
+        'geld*', 'schulden', 'miete', 'rechnung*', 'bezahlen', 'pleite', //
+        'finanz*',
+      ],
+      [
+        'Ich schaue meine Zahlen ruhig an.',
+        'Ich darf um Rat fragen.',
+        'Ich bin mehr wert als mein Kontostand.',
+        'Ich treffe heute eine kluge kleine Entscheidung.',
+      ],
+      'Öffne heute einen Brief oder eine Rechnung, die du vor dir '
+          'herschiebst.'),
+  AffirmationTopic(
+      'Krankheit oder Schmerz',
+      [
+        'krank*', 'schmerz*', 'operation*', 'arzt', 'ärztin', 'diagnose*', //
+        'gesund*', 'therapie*',
+      ],
+      [
+        'Ich darf mir heute mehr Ruhe geben.',
+        'Ich bin geduldig mit meinem Körper.',
+        'Ich darf Hilfe annehmen.',
+        'Ich bin mehr als meine Krankheit.',
+      ],
+      'Schreib die Fragen auf, die du beim nächsten Arzttermin stellen '
+          'willst.'),
+  AffirmationTopic(
+      'Neuanfang',
+      [
+        'neuanfang*', 'neu', 'neue', 'neuer', 'neues', 'neuen', 'umzug*', //
+        'beginn*', 'anfang*', 'veränder*', 'entscheid*', 'kündig*',
+      ],
+      [
+        'Ich darf neu anfangen, auch ohne fertigen Plan.',
+        'Ich nehme mit, was mir guttut.',
+        'Ich gehe einen Schritt, dann den nächsten.',
+        'Ich vertraue meiner Entscheidung.',
+      ],
+      'Mach heute einen ersten Schritt, der nicht länger als zehn Minuten '
+          'dauert.'),
+  AffirmationTopic(
+      'Familie oder Partnerschaft',
+      [
+        'familie*', 'kind', 'kinder*', 'mutter*', 'vater*', 'eltern*', //
+        'partner*', 'beziehung*', 'ehe', 'mann', 'frau', 'freund', 'freundin',
+        'tochter', 'sohn', 'schwester', 'bruder',
+      ],
+      [
+        'Ich darf lieben und trotzdem Grenzen haben.',
+        'Ich muss nicht für alle alles sein.',
+        'Ich nehme mir Zeit für ein echtes Gespräch.',
+        'Ich sehe heute, was der andere gut macht.',
+      ],
+      'Nimm dir heute zehn Minuten ohne Handy für einen Menschen, der dir '
+          'wichtig ist.'),
 ];
 
 /// Fitting topics for what the user typed, best first.
 List<AffirmationTopic> affirmationsFor(String text) => [
-      for (final i in _matching(text, [for (final t in affirmationTopics) t.keys]))
+      for (final i
+          in _matching(text, [for (final t in affirmationTopics) t.keys]))
         affirmationTopics[i]
     ];
 
@@ -459,85 +512,98 @@ class RuneWish {
 }
 
 const List<RuneWish> runeWishes = [
-  RuneWish('Schutz', [
-    'schutz*', 'schütz*', 'beschütz*', 'sicher*', 'angst*', 'behüt*', //
-    'gefahr*',
-  ], [
-    'Algiz',
-    'Thurisaz'
-  ], 'Sag heute einmal klar Nein, wo du Nein meinst.'),
-  RuneWish('Reise', [
-    'reise*', 'fahrt*', 'urlaub*', 'weg', 'unterwegs', 'umzug*', 'flug*', //
-  ], [
-    'Raidho',
-    'Ehwaz'
-  ], 'Bereite heute einen Teil deines Weges vor.'),
-  RuneWish('Liebe', [
-    'liebe*', 'partner*', 'beziehung*', 'ehe', 'hochzeit*', //
-    'freundschaft*', 'versöhn*',
-  ], [
-    'Gebo',
-    'Wunjo'
-  ], 'Schenk heute jemandem zehn Minuten echte Zeit.'),
-  RuneWish('Mut', [
-    'mut', 'mutig*', 'stark*', 'stärke', 'selbstvertrauen', 'gerecht*', //
-    'durchsetz*', 'prüfung*',
-  ], [
-    'Tiwaz',
-    'Uruz'
-  ], 'Tu heute eine kleine Sache, die du aufschiebst.'),
-  RuneWish('Geld und Wohlstand', [
-    'geld*', 'reich*', 'wohlstand*', 'fülle', 'verdienst*', 'finanz*', //
-  ], [
-    'Fehu',
-    'Jera'
-  ], 'Schreib heute auf, wofür du Geld ausgibst.'),
-  RuneWish('Arbeit und Erfolg', [
-    'arbeit*', 'job*', 'beruf*', 'erfolg*', 'ziel*', 'sieg*', 'gewinn*', //
-  ], [
-    'Sowilo',
-    'Fehu'
-  ], 'Nimm dir heute die eine Aufgabe vor, die am meisten zählt.'),
-  RuneWish('Gesundheit und Kraft', [
-    'gesund*', 'heil*', 'kraft*', 'energie*', 'krank*', 'erhol*', //
-  ], [
-    'Uruz',
-    'Berkano'
-  ], 'Geh heute eine Viertelstunde an die Luft.'),
-  RuneWish('Neuanfang', [
-    'neuanfang*', 'neu', 'neue', 'neuer', 'neues', 'neuen', 'anfang*', //
-    'beginn*', 'veränder*', 'wandel*', 'loslass*',
-  ], [
-    'Dagaz',
-    'Berkano'
-  ], 'Räum heute etwas weg, das zum Alten gehört.'),
-  RuneWish('Ruhe und Geduld', [
-    'ruhe', 'ruhig*', 'geduld*', 'gelassen*', 'frieden*', 'schlaf*', //
-    'stress*',
-  ], [
-    'Isa',
-    'Ingwaz'
-  ], 'Setz dich heute fünf Minuten hin, ohne etwas zu tun.'),
-  RuneWish('Klarheit', [
-    'klar*', 'entscheid*', 'wissen', 'lernen', 'verstehen', 'idee*', //
-    'kreativ*', 'intuition*',
-  ], [
-    'Kenaz',
-    'Ansuz'
-  ], 'Schreib deine Frage auf und lass sie bis morgen liegen.'),
-  RuneWish('Familie und Zuhause', [
-    'familie*', 'heim*', 'zuhause', 'haus*', 'wohnung*', 'kind', 'kinder*', //
-    'ahnen*', 'eltern*',
-  ], [
-    'Othala',
-    'Mannaz'
-  ], 'Ruf heute jemanden aus deiner Familie an.'),
-  RuneWish('Freude', [
-    'freude*', 'glück*', 'froh*', 'lachen', 'harmonie*', //
-  ], [
-    'Wunjo',
-    'Sowilo'
-  ], 'Mach heute eine Sache, nur weil sie dir Spaß macht.'),
+  RuneWish(
+      'Schutz',
+      [
+        'schutz*', 'schütz*', 'beschütz*', 'sicher*', 'angst*', 'behüt*', //
+        'gefahr*',
+      ],
+      ['Algiz', 'Thurisaz'],
+      'Sag heute einmal klar Nein, wo du Nein meinst.'),
+  RuneWish(
+      'Reise',
+      [
+        'reise*', 'fahrt*', 'urlaub*', 'weg', 'unterwegs', 'umzug*', 'flug*', //
+      ],
+      ['Raidho', 'Ehwaz'],
+      'Bereite heute einen Teil deines Weges vor.'),
+  RuneWish(
+      'Liebe',
+      [
+        'liebe*', 'partner*', 'beziehung*', 'ehe', 'hochzeit*', //
+        'freundschaft*', 'versöhn*',
+      ],
+      ['Gebo', 'Wunjo'],
+      'Schenk heute jemandem zehn Minuten echte Zeit.'),
+  RuneWish(
+      'Mut',
+      [
+        'mut', 'mutig*', 'stark*', 'stärke', 'selbstvertrauen', 'gerecht*', //
+        'durchsetz*', 'prüfung*',
+      ],
+      ['Tiwaz', 'Uruz'],
+      'Tu heute eine kleine Sache, die du aufschiebst.'),
+  RuneWish(
+      'Geld und Wohlstand',
+      [
+        'geld*', 'reich*', 'wohlstand*', 'fülle', 'verdienst*', 'finanz*', //
+      ],
+      ['Fehu', 'Jera'],
+      'Schreib heute auf, wofür du Geld ausgibst.'),
+  RuneWish(
+      'Arbeit und Erfolg',
+      [
+        'arbeit*', 'job*', 'beruf*', 'erfolg*', 'ziel*', 'sieg*', 'gewinn*', //
+      ],
+      ['Sowilo', 'Fehu'],
+      'Nimm dir heute die eine Aufgabe vor, die am meisten zählt.'),
+  RuneWish(
+      'Gesundheit und Kraft',
+      [
+        'gesund*', 'heil*', 'kraft*', 'energie*', 'krank*', 'erhol*', //
+      ],
+      ['Uruz', 'Berkano'],
+      'Geh heute eine Viertelstunde an die Luft.'),
+  RuneWish(
+      'Neuanfang',
+      [
+        'neuanfang*', 'neu', 'neue', 'neuer', 'neues', 'neuen', 'anfang*', //
+        'beginn*', 'veränder*', 'wandel*', 'loslass*',
+      ],
+      ['Dagaz', 'Berkano'],
+      'Räum heute etwas weg, das zum Alten gehört.'),
+  RuneWish(
+      'Ruhe und Geduld',
+      [
+        'ruhe', 'ruhig*', 'geduld*', 'gelassen*', 'frieden*', 'schlaf*', //
+        'stress*',
+      ],
+      ['Isa', 'Ingwaz'],
+      'Setz dich heute fünf Minuten hin, ohne etwas zu tun.'),
+  RuneWish(
+      'Klarheit',
+      [
+        'klar*', 'entscheid*', 'wissen', 'lernen', 'verstehen', 'idee*', //
+        'kreativ*', 'intuition*',
+      ],
+      ['Kenaz', 'Ansuz'],
+      'Schreib deine Frage auf und lass sie bis morgen liegen.'),
+  RuneWish(
+      'Familie und Zuhause',
+      [
+        'familie*', 'heim*', 'zuhause', 'haus*', 'wohnung*', 'kind',
+        'kinder*', //
+        'ahnen*', 'eltern*',
+      ],
+      ['Othala', 'Mannaz'],
+      'Ruf heute jemanden aus deiner Familie an.'),
+  RuneWish(
+      'Freude',
+      [
+        'freude*', 'glück*', 'froh*', 'lachen', 'harmonie*', //
+      ],
+      ['Wunjo', 'Sowilo'],
+      'Mach heute eine Sache, nur weil sie dir Spaß macht.'),
 ];
 
 /// Two runes for one matching wish, three for more. Empty without a match.
@@ -609,75 +675,95 @@ const Set<String> yogaBothSides = {
 };
 
 const List<YogaGoal> yogaGoals = [
-  YogaGoal('Ruhe', [
-    'Kind-Haltung', 'Leichenstellung', 'Stehende Vorbeuge', //
-    'Sitzende Vorbeuge', 'Beine an der Wand', 'Schneidersitz',
-    'Liegende Drehung', 'Glückliches Baby', 'Schmetterling', 'Katze-Kuh',
-  ], [
-    'Katze-Kuh', 'Kind-Haltung', 'Sitzende Vorbeuge', 'Liegende Drehung', //
-    'Leichenstellung',
-  ],
+  YogaGoal(
+      'Ruhe',
+      [
+        'Kind-Haltung', 'Leichenstellung', 'Stehende Vorbeuge', //
+        'Sitzende Vorbeuge', 'Beine an der Wand', 'Schneidersitz',
+        'Liegende Drehung', 'Glückliches Baby', 'Schmetterling', 'Katze-Kuh',
+      ],
+      [
+        'Katze-Kuh', 'Kind-Haltung', 'Sitzende Vorbeuge', 'Liegende Drehung', //
+        'Leichenstellung',
+      ],
       PracticeWords(
         'Du hast deinem Körper gezeigt, dass er langsamer werden darf.',
         'Lass das Handy nach der Übung noch zehn Minuten liegen.',
         'Woran merkst du gerade, dass du ruhiger bist?',
       )),
-  YogaGoal('Wach werden', [
-    'Berg-Haltung', 'Herabschauender Hund', 'Krieger 1', 'Krieger 2', //
-    'Stehende Vorbeuge', 'Katze-Kuh', 'Kobra', 'Dreieck', 'Stuhl',
-    'Tiefer Ausfallschritt',
-  ], [
-    'Berg-Haltung', 'Katze-Kuh', 'Herabschauender Hund', 'Krieger 1', //
-    'Stehende Vorbeuge', 'Berg-Haltung',
-  ],
+  YogaGoal(
+      'Wach werden',
+      [
+        'Berg-Haltung', 'Herabschauender Hund', 'Krieger 1', 'Krieger 2', //
+        'Stehende Vorbeuge', 'Katze-Kuh', 'Kobra', 'Dreieck', 'Stuhl',
+        'Tiefer Ausfallschritt',
+      ],
+      [
+        'Berg-Haltung', 'Katze-Kuh', 'Herabschauender Hund', 'Krieger 1', //
+        'Stehende Vorbeuge', 'Berg-Haltung',
+      ],
       PracticeWords(
         'Dein Körper hat sich bewegt, bevor der Kopf losgelegt hat.',
         'Trink ein Glas Wasser und fang mit dem Wichtigsten an.',
       )),
-  YogaGoal('Rücken', [
-    'Katze-Kuh', 'Kobra', 'Kind-Haltung', 'Schulterbrücke', 'Heuschrecke', //
-    'Liegende Drehung', 'Glückliches Baby', 'Herabschauender Hund',
-    'Sitzende Vorbeuge', 'Drehsitz', 'Bogen', 'Stuhl',
-  ], [
-    'Katze-Kuh', 'Kobra', 'Kind-Haltung', 'Schulterbrücke', //
-    'Liegende Drehung', 'Leichenstellung',
-  ],
+  YogaGoal(
+      'Rücken',
+      [
+        'Katze-Kuh', 'Kobra', 'Kind-Haltung', 'Schulterbrücke',
+        'Heuschrecke', //
+        'Liegende Drehung', 'Glückliches Baby', 'Herabschauender Hund',
+        'Sitzende Vorbeuge', 'Drehsitz', 'Bogen', 'Stuhl',
+      ],
+      [
+        'Katze-Kuh', 'Kobra', 'Kind-Haltung', 'Schulterbrücke', //
+        'Liegende Drehung', 'Leichenstellung',
+      ],
       PracticeWords(
         'Du hast deine Wirbelsäule in mehrere Richtungen bewegt. Beim Sitzen '
             'kommt das zu kurz.',
         'Steh heute jede Stunde einmal auf und streck dich.',
       )),
-  YogaGoal('Kraft', [
-    'Brett', 'Seitstütz', 'Boot', 'Krieger 1', 'Krieger 2', 'Krieger 3', //
-    'Stuhl', 'Heuschrecke', 'Krähe', 'Schulterbrücke',
-    'Gestreckte Seitwinkelhaltung', 'Bogen', 'Schulterstand',
-  ], [
-    'Berg-Haltung', 'Stuhl', 'Krieger 2', 'Brett', 'Schulterbrücke', //
-    'Kind-Haltung',
-  ],
+  YogaGoal(
+      'Kraft',
+      [
+        'Brett', 'Seitstütz', 'Boot', 'Krieger 1', 'Krieger 2', 'Krieger 3', //
+        'Stuhl', 'Heuschrecke', 'Krähe', 'Schulterbrücke',
+        'Gestreckte Seitwinkelhaltung', 'Bogen', 'Schulterstand',
+      ],
+      [
+        'Berg-Haltung', 'Stuhl', 'Krieger 2', 'Brett', 'Schulterbrücke', //
+        'Kind-Haltung',
+      ],
       PracticeWords(
         'Du hast gehalten, auch als es anstrengend wurde.',
         'Nimm heute einmal die Treppe und spür deine Beine.',
       )),
-  YogaGoal('Balance', [
-    'Berg-Haltung', 'Baum-Haltung', 'Krieger 3', 'Adler', 'Tänzer', 'Krähe', //
-    'Krieger 2',
-  ], [
-    'Berg-Haltung', 'Baum-Haltung', 'Krieger 2', 'Berg-Haltung', //
-  ],
+  YogaGoal(
+      'Balance',
+      [
+        'Berg-Haltung', 'Baum-Haltung', 'Krieger 3', 'Adler', 'Tänzer',
+        'Krähe', //
+        'Krieger 2',
+      ],
+      [
+        'Berg-Haltung', 'Baum-Haltung', 'Krieger 2', 'Berg-Haltung', //
+      ],
       PracticeWords(
         'Wackeln gehört zur Balance. Du hast dich jedes Mal neu gefunden.',
         'Steh beim Zähneputzen abwechselnd auf einem Bein.',
         'Was bringt dich gerade aus dem Gleichgewicht?',
       )),
-  YogaGoal('Hüfte', [
-    'Schmetterling', 'Taube', 'Tiefe Hocke', 'Tiefer Ausfallschritt', //
-    'Glückliches Baby', 'Adler', 'Lotus-Sitz', 'Kopf-Knie-Haltung',
-    'Schneidersitz',
-  ], [
-    'Katze-Kuh', 'Tiefer Ausfallschritt', 'Schmetterling', //
-    'Glückliches Baby', 'Leichenstellung',
-  ],
+  YogaGoal(
+      'Hüfte',
+      [
+        'Schmetterling', 'Taube', 'Tiefe Hocke', 'Tiefer Ausfallschritt', //
+        'Glückliches Baby', 'Adler', 'Lotus-Sitz', 'Kopf-Knie-Haltung',
+        'Schneidersitz',
+      ],
+      [
+        'Katze-Kuh', 'Tiefer Ausfallschritt', 'Schmetterling', //
+        'Glückliches Baby', 'Leichenstellung',
+      ],
       PracticeWords(
         'Du hast deinen Hüften Raum gegeben. Vom vielen Sitzen werden sie '
             'eng.',

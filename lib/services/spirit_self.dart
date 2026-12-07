@@ -160,7 +160,8 @@ class ArchetypeResult {
   final DateTime? at;
 
   int get index => tied.first;
-  static String nameOf(int index) => archetypes12[index].title.split(' — ').last;
+  static String nameOf(int index) =>
+      archetypes12[index].title.split(' — ').last;
 
   String get name => tied.map(nameOf).join(' und ');
 
@@ -185,9 +186,8 @@ ArchetypeResult? parseArchetypeResult(String? raw) {
   }
 }
 
-Future<ArchetypeResult?> loadArchetypeResult() async =>
-    parseArchetypeResult((await SharedPreferences.getInstance())
-        .getString(_archetypeKey));
+Future<ArchetypeResult?> loadArchetypeResult() async => parseArchetypeResult(
+    (await SharedPreferences.getInstance()).getString(_archetypeKey));
 
 Future<void> saveArchetypeResult(ArchetypeResult result) async {
   final prefs = await SharedPreferences.getInstance();
@@ -251,8 +251,7 @@ const _weekSteps = [
   'Bring diese Woche eine alte Sache zu Ende. Such sie dir heute aus.',
 ];
 
-int _oneDigit(int n) =>
-    n < 10 ? n : _oneDigit(n ~/ 10 + n % 10);
+int _oneDigit(int n) => n < 10 ? n : _oneDigit(n ~/ 10 + n % 10);
 
 String personalYearText(int year) => _years[_oneDigit(year) - 1];
 String personalYearStep(int year) => _weekSteps[_oneDigit(year) - 1];

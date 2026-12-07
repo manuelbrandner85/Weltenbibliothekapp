@@ -229,8 +229,7 @@ class _CrystalPhotoIdScreenState extends State<CrystalPhotoIdScreen> {
                             child: CircularProgressIndicator(
                                 strokeWidth: 2, color: Colors.white))
                         : const Icon(Icons.auto_awesome),
-                    label: Text(
-                        _analyzing ? 'Einen Moment…' : 'Stein erkennen',
+                    label: Text(_analyzing ? 'Einen Moment…' : 'Stein erkennen',
                         style: const TextStyle(
                             fontSize: 16,
                             fontWeight: FontWeight.bold,

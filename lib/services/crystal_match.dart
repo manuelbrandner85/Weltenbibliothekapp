@@ -9,8 +9,8 @@ final List<CrystalEntry> crystals = [
 ];
 
 class CrystalGoal {
-  const CrystalGoal(this.name, this.emoji, this.hint, this.words, this.step,
-      this.question);
+  const CrystalGoal(
+      this.name, this.emoji, this.hint, this.words, this.step, this.question);
 
   final String name;
   final String emoji;
@@ -101,7 +101,14 @@ const crystalGoals = [
     'Konzentration',
     '📚',
     'Lernen, Prüfungen, Büro',
-    ['konzentration', 'lernen', 'lernerfolg', 'prüfungen', 'logisches', 'disziplin'],
+    [
+      'konzentration',
+      'lernen',
+      'lernerfolg',
+      'prüfungen',
+      'logisches',
+      'disziplin'
+    ],
     'Leg den Stein auf den Tisch und das Handy in ein anderes Zimmer. Arbeite 20 Minuten an einer Sache.',
     'Was lenkt dich am meisten ab?',
   ),
@@ -117,7 +124,14 @@ const crystalGoals = [
     'Loslassen',
     '🍂',
     'Trauer, Trennung, alte Muster',
-    ['loslassen', 'trauer', 'neuanfang', 'transformation', 'wandlung', 'erneuerung'],
+    [
+      'loslassen',
+      'trauer',
+      'neuanfang',
+      'transformation',
+      'wandlung',
+      'erneuerung'
+    ],
     'Schreib auf einen Zettel, was vorbei sein darf. Leg den Stein eine Nacht darauf und wirf den Zettel morgen weg.',
     'Was hältst du fest, obwohl es dich schwer macht?',
   ),
@@ -254,8 +268,8 @@ final Map<String, CrystalEntry> _byName = () {
     }
   }
   _aliases.forEach((alias, name) {
-    map.putIfAbsent(_words(alias).join(),
-        () => crystals.firstWhere((c) => c.name == name));
+    map.putIfAbsent(
+        _words(alias).join(), () => crystals.firstWhere((c) => c.name == name));
   });
   return map;
 }();

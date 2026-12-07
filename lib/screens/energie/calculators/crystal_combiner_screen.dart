@@ -103,7 +103,8 @@ class _CrystalCombinerScreenState extends State<CrystalCombinerScreen> {
         crystal: partner,
         text: [
           crystalWhy(partner, goal),
-          if (partner.howToUse.isNotEmpty) 'So nutzt du ihn: ${partner.howToUse}',
+          if (partner.howToUse.isNotEmpty)
+            'So nutzt du ihn: ${partner.howToUse}',
         ].join('\n\n'),
         onTap: () => _open(partner),
         trailing:
