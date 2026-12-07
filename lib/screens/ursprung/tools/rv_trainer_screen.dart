@@ -215,7 +215,8 @@ class _RvTrainerScreenState extends State<RvTrainerScreen> {
               child: Container(
                 width: 40,
                 height: 4,
-                decoration: WBBoxDecoration(world: WBWorld.ursprung, 
+                decoration: WBBoxDecoration(
+                  world: WBWorld.ursprung,
                   color: _cyan.withValues(alpha: 0.4),
                   borderRadius: BorderRadius.circular(2),
                 ),
@@ -341,7 +342,8 @@ class _RvTrainerScreenState extends State<RvTrainerScreen> {
           const Spacer(),
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-            decoration: WBBoxDecoration(world: WBWorld.ursprung, 
+            decoration: WBBoxDecoration(
+              world: WBWorld.ursprung,
               color: scoreColor.withValues(alpha: 0.15),
               borderRadius: BorderRadius.circular(8),
             ),
@@ -364,7 +366,8 @@ class _RvTrainerScreenState extends State<RvTrainerScreen> {
     return WBScaffold(
       world: WBWorld.ursprung,
       backgroundColor: _bgDeep,
-      appBar: AppBar(flexibleSpace: const WBAppBarWall(world: WBWorld.ursprung), 
+      appBar: AppBar(
+        flexibleSpace: const WBAppBarWall(world: WBWorld.ursprung),
         backgroundColor: _bgDeep,
         elevation: 0,
         iconTheme: const IconThemeData(color: _cyan),

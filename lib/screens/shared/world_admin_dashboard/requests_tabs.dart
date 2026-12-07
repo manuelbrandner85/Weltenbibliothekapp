@@ -107,8 +107,7 @@ class _UsernameRequestsTabState extends ConsumerState<_UsernameRequestsTab> {
             onPressed: () => Navigator.pop(context, true),
             style: ElevatedButton.styleFrom(
               backgroundColor: confirmColor ?? widget.accent,
-              shape: WBSlabShape(
-                  borderRadius: BorderRadius.circular(10)),
+              shape: WBSlabShape(borderRadius: BorderRadius.circular(10)),
             ),
             child: const Text('Bestaetigen',
                 style: TextStyle(color: Colors.white)),
@@ -211,8 +210,7 @@ class _UsernameRequestsTabState extends ConsumerState<_UsernameRequestsTab> {
             onPressed: () => Navigator.pop(context, true),
             style: ElevatedButton.styleFrom(
               backgroundColor: Colors.red,
-              shape: WBSlabShape(
-                  borderRadius: BorderRadius.circular(10)),
+              shape: WBSlabShape(borderRadius: BorderRadius.circular(10)),
             ),
             child:
                 const Text('Ablehnen', style: TextStyle(color: Colors.white)),
@@ -465,8 +463,8 @@ class _UsernameRequestsTabState extends ConsumerState<_UsernameRequestsTab> {
                     style: OutlinedButton.styleFrom(
                       side: BorderSide(
                           color: Colors.redAccent.withValues(alpha: 0.4)),
-                      shape: WBSlabShape(
-                          borderRadius: BorderRadius.circular(10)),
+                      shape:
+                          WBSlabShape(borderRadius: BorderRadius.circular(10)),
                       padding: const EdgeInsets.symmetric(vertical: 10),
                     ),
                     onPressed: _processing ? null : () => _reject(req),
@@ -481,8 +479,8 @@ class _UsernameRequestsTabState extends ConsumerState<_UsernameRequestsTab> {
                     style: ElevatedButton.styleFrom(
                       backgroundColor: Colors.green.shade700,
                       foregroundColor: Colors.white,
-                      shape: WBSlabShape(
-                          borderRadius: BorderRadius.circular(10)),
+                      shape:
+                          WBSlabShape(borderRadius: BorderRadius.circular(10)),
                       padding: const EdgeInsets.symmetric(vertical: 10),
                     ),
                     onPressed: _processing ? null : () => _approve(req),

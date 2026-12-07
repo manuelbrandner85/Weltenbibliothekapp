@@ -93,7 +93,8 @@ class _DomainOsintToolState extends State<DomainOsintTool> {
       Container(
         margin: const EdgeInsets.only(bottom: 12),
         padding: const EdgeInsets.all(16),
-        decoration: WBBoxDecoration(world: WBWorld.materie, 
+        decoration: WBBoxDecoration(
+          world: WBWorld.materie,
           color: _kSurface,
           borderRadius: BorderRadius.circular(12),
           border: Border.all(color: _kBorder),
@@ -149,7 +150,8 @@ class _DomainOsintToolState extends State<DomainOsintTool> {
     final whois = _result?['whois'] as Map<String, dynamic>?;
     final dns = _result?['dns'] as Map<String, dynamic>?;
 
-    return WBScaffold(world: WBWorld.materie, 
+    return WBScaffold(
+      world: WBWorld.materie,
       backgroundColor: const Color(0xFF04080F),
       appBar: WBGlassAppBar(
         world: WBWorld.materie,
@@ -176,7 +178,8 @@ class _DomainOsintToolState extends State<DomainOsintTool> {
           Container(
             margin: const EdgeInsets.only(bottom: 12),
             padding: const EdgeInsets.all(16),
-            decoration: WBBoxDecoration(world: WBWorld.materie, 
+            decoration: WBBoxDecoration(
+              world: WBWorld.materie,
               color: _kSurface,
               borderRadius: BorderRadius.circular(12),
               border: Border.all(color: _kBorder),
@@ -223,8 +226,7 @@ class _DomainOsintToolState extends State<DomainOsintTool> {
                     backgroundColor: _kAccent,
                     foregroundColor: Colors.white,
                     padding: const EdgeInsets.symmetric(vertical: 14),
-                    shape: WBSlabShape(
-                        borderRadius: BorderRadius.circular(8)),
+                    shape: WBSlabShape(borderRadius: BorderRadius.circular(8)),
                   ),
                 ),
               ),
@@ -243,7 +245,8 @@ class _DomainOsintToolState extends State<DomainOsintTool> {
             Container(
               margin: const EdgeInsets.only(bottom: 12),
               padding: const EdgeInsets.all(16),
-              decoration: WBBoxDecoration(world: WBWorld.materie, 
+              decoration: WBBoxDecoration(
+                  world: WBWorld.materie,
                   color: _kSurface,
                   borderRadius: BorderRadius.circular(12),
                   border: Border.all(color: _kBorder)),

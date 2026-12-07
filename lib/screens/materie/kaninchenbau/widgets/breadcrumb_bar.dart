@@ -75,7 +75,8 @@ class BreadcrumbBar extends StatelessWidget {
                       child: Container(
                         padding: const EdgeInsets.symmetric(
                             horizontal: 10, vertical: 6),
-                        decoration: WBBoxDecoration(world: WBWorld.materie, 
+                        decoration: WBBoxDecoration(
+                          world: WBWorld.materie,
                           color: i == path.length - 1
                               ? KbDesign.neonRed.withValues(alpha: 0.18)
                               : Colors.transparent,

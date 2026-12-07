@@ -286,7 +286,8 @@ class _HumanDesignBodyGraphScreenState extends State<HumanDesignBodyGraphScreen>
       ),
       body: Stack(fit: StackFit.expand, children: [
         Container(
-          decoration: const WBBoxDecoration(world: WBWorld.energie, 
+          decoration: const WBBoxDecoration(
+            world: WBWorld.energie,
             gradient: RadialGradient(
               center: Alignment(0, -0.3),
               radius: 1.5,
@@ -1067,7 +1068,8 @@ class _CenterInfoSheet extends StatelessWidget {
                 child: Container(
                   width: 50,
                   height: 4,
-                  decoration: WBBoxDecoration(world: WBWorld.energie, 
+                  decoration: WBBoxDecoration(
+                    world: WBWorld.energie,
                     color: Colors.white24,
                     borderRadius: BorderRadius.circular(2),
                   ),

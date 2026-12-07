@@ -211,7 +211,8 @@ class _DeepResearchCardState extends State<DeepResearchCard> {
                 duration: const Duration(milliseconds: 200),
                 padding:
                     const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
-                decoration: WBBoxDecoration(world: WBWorld.materie, 
+                decoration: WBBoxDecoration(
+                  world: WBWorld.materie,
                   color: active
                       ? _accent.withValues(alpha: 0.2)
                       : Colors.white.withValues(alpha: 0.04),
@@ -236,7 +237,8 @@ class _DeepResearchCardState extends State<DeepResearchCard> {
                     Container(
                       padding: const EdgeInsets.symmetric(
                           horizontal: 5, vertical: 1),
-                      decoration: WBBoxDecoration(world: WBWorld.materie, 
+                      decoration: WBBoxDecoration(
+                        world: WBWorld.materie,
                         color: active
                             ? _accent.withValues(alpha: 0.4)
                             : Colors.white.withValues(alpha: 0.08),
@@ -287,7 +289,8 @@ class _DeepResearchCardState extends State<DeepResearchCard> {
       borderRadius: BorderRadius.circular(KbDesign.radiusSm),
       child: Container(
         padding: const EdgeInsets.all(14),
-        decoration: WBBoxDecoration(world: WBWorld.materie, 
+        decoration: WBBoxDecoration(
+          world: WBWorld.materie,
           color: Colors.white.withValues(alpha: 0.03),
           borderRadius: BorderRadius.circular(KbDesign.radiusSm),
           border: Border.all(color: _accent.withValues(alpha: 0.18)),
@@ -341,147 +344,154 @@ class _DeepResearchCardState extends State<DeepResearchCard> {
   }
 
   Widget _buildGdelt() {
-    return _list('GDELT', 'gdelt_news_de', 'Keine deutschen Nachrichten gefunden.', (m) {
-        return Padding(
-          padding: const EdgeInsets.only(bottom: 8),
-          child: InkWell(
-            onTap: m['url'] != null ? () => _open(m['url'] as String) : null,
-            borderRadius: BorderRadius.circular(8),
-            child: Container(
-              padding: const EdgeInsets.all(10),
-              decoration: WBBoxDecoration(world: WBWorld.materie, 
-                color: Colors.white.withValues(alpha: 0.03),
-                borderRadius: BorderRadius.circular(8),
-                border: Border.all(color: Colors.white.withValues(alpha: 0.06)),
-              ),
-              child: Row(
-                children: [
-                  Container(
-                    padding:
-                        const EdgeInsets.symmetric(horizontal: 6, vertical: 3),
-                    decoration: WBBoxDecoration(world: WBWorld.materie, 
-                      color: _accent.withValues(alpha: 0.15),
-                      borderRadius: BorderRadius.circular(4),
-                    ),
-                    child: Text(
-                      (m['domain'] ?? '?').toString(),
-                      style: const TextStyle(
-                        color: _accent,
-                        fontSize: 9,
-                        fontWeight: FontWeight.w700,
-                      ),
+    return _list(
+        'GDELT', 'gdelt_news_de', 'Keine deutschen Nachrichten gefunden.', (m) {
+      return Padding(
+        padding: const EdgeInsets.only(bottom: 8),
+        child: InkWell(
+          onTap: m['url'] != null ? () => _open(m['url'] as String) : null,
+          borderRadius: BorderRadius.circular(8),
+          child: Container(
+            padding: const EdgeInsets.all(10),
+            decoration: WBBoxDecoration(
+              world: WBWorld.materie,
+              color: Colors.white.withValues(alpha: 0.03),
+              borderRadius: BorderRadius.circular(8),
+              border: Border.all(color: Colors.white.withValues(alpha: 0.06)),
+            ),
+            child: Row(
+              children: [
+                Container(
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 6, vertical: 3),
+                  decoration: WBBoxDecoration(
+                    world: WBWorld.materie,
+                    color: _accent.withValues(alpha: 0.15),
+                    borderRadius: BorderRadius.circular(4),
+                  ),
+                  child: Text(
+                    (m['domain'] ?? '?').toString(),
+                    style: const TextStyle(
+                      color: _accent,
+                      fontSize: 9,
+                      fontWeight: FontWeight.w700,
                     ),
                   ),
-                  const SizedBox(width: 8),
-                  Expanded(
-                    child: Text(
-                      (m['title'] ?? '').toString(),
-                      style: const TextStyle(
-                        color: Colors.white,
-                        fontSize: 12,
-                      ),
+                ),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: Text(
+                    (m['title'] ?? '').toString(),
+                    style: const TextStyle(
+                      color: Colors.white,
+                      fontSize: 12,
                     ),
                   ),
-                ],
-              ),
+                ),
+              ],
             ),
           ),
-        );
+        ),
+      );
     });
   }
 
   Widget _buildArxiv() {
     return _list('arXiv', 'arxiv', 'Keine arXiv-Publikationen gefunden.', (m) {
-        return Padding(
-          padding: const EdgeInsets.only(bottom: 10),
-          child: InkWell(
-            onTap: m['url'] != null ? () => _open(m['url'] as String) : null,
-            borderRadius: BorderRadius.circular(8),
-            child: Container(
-              padding: const EdgeInsets.all(10),
-              decoration: WBBoxDecoration(world: WBWorld.materie, 
-                color: Colors.white.withValues(alpha: 0.03),
-                borderRadius: BorderRadius.circular(8),
-                border: Border.all(color: Colors.white.withValues(alpha: 0.06)),
-              ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    (m['title'] ?? '').toString(),
-                    style: const TextStyle(
-                      color: Colors.white,
-                      fontSize: 12,
-                      fontWeight: FontWeight.w700,
+      return Padding(
+        padding: const EdgeInsets.only(bottom: 10),
+        child: InkWell(
+          onTap: m['url'] != null ? () => _open(m['url'] as String) : null,
+          borderRadius: BorderRadius.circular(8),
+          child: Container(
+            padding: const EdgeInsets.all(10),
+            decoration: WBBoxDecoration(
+              world: WBWorld.materie,
+              color: Colors.white.withValues(alpha: 0.03),
+              borderRadius: BorderRadius.circular(8),
+              border: Border.all(color: Colors.white.withValues(alpha: 0.06)),
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  (m['title'] ?? '').toString(),
+                  style: const TextStyle(
+                    color: Colors.white,
+                    fontSize: 12,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+                if (m['summary'] != null) ...[
+                  const SizedBox(height: 4),
+                  KbExpandableText(
+                    kbText(m['summaryFull'] ?? m['summary']),
+                    style: TextStyle(
+                      color: Colors.white.withValues(alpha: 0.55),
+                      fontSize: 10,
+                      height: 1.4,
                     ),
                   ),
-                  if (m['summary'] != null) ...[
-                    const SizedBox(height: 4),
-                    KbExpandableText(
-                      kbText(m['summaryFull'] ?? m['summary']),
-                      style: TextStyle(
-                        color: Colors.white.withValues(alpha: 0.55),
-                        fontSize: 10,
-                        height: 1.4,
-                      ),
-                    ),
-                  ],
                 ],
-              ),
+              ],
             ),
           ),
-        );
+        ),
+      );
     });
   }
 
   Widget _buildEuropeana() {
-    return _list('Europeana', 'europeana', 'Keine Europeana-Kulturobjekte gefunden.', (m) {
-        return Padding(
-          padding: const EdgeInsets.only(bottom: 8),
-          child: InkWell(
-            onTap: m['url'] != null ? () => _open(m['url'] as String) : null,
-            borderRadius: BorderRadius.circular(8),
-            child: Container(
-              padding: const EdgeInsets.all(10),
-              decoration: WBBoxDecoration(world: WBWorld.materie, 
-                color: Colors.white.withValues(alpha: 0.03),
-                borderRadius: BorderRadius.circular(8),
-                border: Border.all(color: Colors.white.withValues(alpha: 0.06)),
-              ),
-              child: Row(
-                children: [
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
+    return _list(
+        'Europeana', 'europeana', 'Keine Europeana-Kulturobjekte gefunden.',
+        (m) {
+      return Padding(
+        padding: const EdgeInsets.only(bottom: 8),
+        child: InkWell(
+          onTap: m['url'] != null ? () => _open(m['url'] as String) : null,
+          borderRadius: BorderRadius.circular(8),
+          child: Container(
+            padding: const EdgeInsets.all(10),
+            decoration: WBBoxDecoration(
+              world: WBWorld.materie,
+              color: Colors.white.withValues(alpha: 0.03),
+              borderRadius: BorderRadius.circular(8),
+              border: Border.all(color: Colors.white.withValues(alpha: 0.06)),
+            ),
+            child: Row(
+              children: [
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        (m['title'] ?? '').toString(),
+                        style: const TextStyle(
+                          color: Colors.white,
+                          fontSize: 11,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                      if (m['provider'] != null || m['year'] != null) ...[
+                        const SizedBox(height: 3),
                         Text(
-                          (m['title'] ?? '').toString(),
-                          style: const TextStyle(
-                            color: Colors.white,
-                            fontSize: 11,
-                            fontWeight: FontWeight.w600,
+                          [m['provider'], m['year']]
+                              .where((e) => e != null)
+                              .join(' · '),
+                          style: TextStyle(
+                            color: Colors.white.withValues(alpha: 0.5),
+                            fontSize: 9,
                           ),
                         ),
-                        if (m['provider'] != null || m['year'] != null) ...[
-                          const SizedBox(height: 3),
-                          Text(
-                            [m['provider'], m['year']]
-                                .where((e) => e != null)
-                                .join(' · '),
-                            style: TextStyle(
-                              color: Colors.white.withValues(alpha: 0.5),
-                              fontSize: 9,
-                            ),
-                          ),
-                        ],
                       ],
-                    ),
+                    ],
                   ),
-                ],
-              ),
+                ),
+              ],
             ),
           ),
-        );
+        ),
+      );
     });
   }
 
@@ -529,7 +539,8 @@ class _SkeletonBlockState extends State<_SkeletonBlock>
           (_) => Container(
             margin: const EdgeInsets.only(bottom: 10),
             height: 56,
-            decoration: WBBoxDecoration(world: WBWorld.materie, 
+            decoration: WBBoxDecoration(
+              world: WBWorld.materie,
               color: Colors.white.withValues(alpha: 0.04 + 0.04 * _ctrl.value),
               borderRadius: BorderRadius.circular(KbDesign.radiusSm),
             ),

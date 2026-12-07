@@ -53,9 +53,8 @@ class PowerNetworkService {
           if (kbText(e.value).isNotEmpty) e.key: kbText(e.value),
       };
 
-  static String _key(Map<String, dynamic> m) => kbText(m['url']).isEmpty
-      ? kbText(m['name'])
-      : '${m['url']}#${m['name']}';
+  static String _key(Map<String, dynamic> m) =>
+      kbText(m['url']).isEmpty ? kbText(m['name']) : '${m['url']}#${m['name']}';
 
   static PowerNetworkHit sanctionHit(Map<String, dynamic> m) {
     final countries = kbTexts(m['countries']).join(', ');

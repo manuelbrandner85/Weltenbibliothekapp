@@ -773,7 +773,8 @@ class _KaninchenbauScreenState extends State<KaninchenbauScreen> {
       onPopInvokedWithResult: (didPop, _) {
         if (!didPop && _stack.isNotEmpty) _close();
       },
-      child: WBScaffold(world: WBWorld.materie, 
+      child: WBScaffold(
+        world: WBWorld.materie,
         backgroundColor: KbDesign.voidBlack,
         body: _stack.isEmpty
             ? CinematicIntro(onSubmit: _openThread)
@@ -878,8 +879,7 @@ class _KaninchenbauScreenState extends State<KaninchenbauScreen> {
         return PopupMenuButton<CinematicQuality>(
           tooltip: 'Cinema-Effekte',
           color: const Color(0xFF14141F),
-          shape:
-              WBSlabShape(borderRadius: BorderRadius.circular(12)),
+          shape: WBSlabShape(borderRadius: BorderRadius.circular(12)),
           initialValue: q,
           onSelected: (val) => KbCinemaSettings.instance.set(val),
           itemBuilder: (_) => [
@@ -904,7 +904,8 @@ class _KaninchenbauScreenState extends State<KaninchenbauScreen> {
           ],
           child: Container(
             padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-            decoration: WBBoxDecoration(world: WBWorld.materie, 
+            decoration: WBBoxDecoration(
+              world: WBWorld.materie,
               color: Colors.black.withValues(alpha: 0.45),
               borderRadius: BorderRadius.circular(20),
               border:
@@ -1000,7 +1001,8 @@ class _KaninchenbauScreenState extends State<KaninchenbauScreen> {
     return Container(
       margin: const EdgeInsets.only(bottom: 12),
       padding: const EdgeInsets.all(14),
-      decoration: WBBoxDecoration(world: WBWorld.materie, 
+      decoration: WBBoxDecoration(
+        world: WBWorld.materie,
         color: const Color(0xFF0D0000),
         borderRadius: BorderRadius.circular(12),
         border: Border.all(color: KbDesign.neonRed.withValues(alpha: 0.25)),
@@ -1041,7 +1043,8 @@ class _KaninchenbauScreenState extends State<KaninchenbauScreen> {
               return Container(
                 padding:
                     const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-                decoration: WBBoxDecoration(world: WBWorld.materie, 
+                decoration: WBBoxDecoration(
+                  world: WBWorld.materie,
                   color: Colors.white.withValues(alpha: 0.04),
                   borderRadius: BorderRadius.circular(20),
                   border:
@@ -1154,7 +1157,8 @@ class _KaninchenbauScreenState extends State<KaninchenbauScreen> {
 
     return Container(
       padding: const EdgeInsets.all(12),
-      decoration: WBBoxDecoration(world: WBWorld.materie, 
+      decoration: WBBoxDecoration(
+        world: WBWorld.materie,
         color: Colors.black.withValues(alpha: 0.35),
         borderRadius: BorderRadius.circular(10),
         border: Border.all(color: KbDesign.neonRed.withValues(alpha: 0.2)),
@@ -1579,8 +1583,7 @@ class _KaninchenbauScreenState extends State<KaninchenbauScreen> {
                   _stag(
                       916,
                       CompaniesCard(
-                          companies: s.companies,
-                          loading: s.companiesLoading)),
+                          companies: s.companies, loading: s.companiesLoading)),
                   _gap(),
                   _stag(
                       920,
@@ -1644,7 +1647,8 @@ class _KaninchenbauScreenState extends State<KaninchenbauScreen> {
     ];
 
     return Container(
-      decoration: WBBoxDecoration(world: WBWorld.materie, 
+      decoration: WBBoxDecoration(
+        world: WBWorld.materie,
         color: const Color(0xFF0D0000),
         borderRadius: BorderRadius.circular(12),
         border: Border.all(color: Colors.white.withValues(alpha: 0.06)),
@@ -1690,7 +1694,8 @@ class _KaninchenbauScreenState extends State<KaninchenbauScreen> {
                   }
                 },
                 child: Container(
-                  decoration: WBBoxDecoration(world: WBWorld.materie, 
+                  decoration: WBBoxDecoration(
+                    world: WBWorld.materie,
                     borderRadius: BorderRadius.circular(8),
                     color: t.color.withValues(alpha: 0.06),
                     border: Border.all(
@@ -1728,7 +1733,8 @@ class _KaninchenbauScreenState extends State<KaninchenbauScreen> {
             child: Container(
               width: double.infinity,
               padding: const EdgeInsets.symmetric(vertical: 8),
-              decoration: WBBoxDecoration(world: WBWorld.materie, 
+              decoration: WBBoxDecoration(
+                world: WBWorld.materie,
                 borderRadius: BorderRadius.circular(8),
                 border:
                     Border.all(color: KbDesign.neonRed.withValues(alpha: 0.3)),
@@ -1858,106 +1864,106 @@ class _ResearchLoadingOverlayState extends State<_ResearchLoadingOverlay>
         children: [
           const KbShaft(),
           AnimatedBuilder(
-        animation: _ring,
-        builder: (_, __) {
-          final ring = _ring.value;
-          return Center(
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                // Topic-Label
-                Text(
-                  widget.topic.toUpperCase(),
-                  style: TextStyle(
-                    color: Colors.white.withValues(alpha: 0.9),
-                    fontSize: 22,
-                    fontWeight: FontWeight.w700,
-                    letterSpacing: 3,
-                  ),
-                  textAlign: TextAlign.center,
-                ),
-                const SizedBox(height: 6),
-                Row(
-                  mainAxisSize: MainAxisSize.min,
+            animation: _ring,
+            builder: (_, __) {
+              final ring = _ring.value;
+              return Center(
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    Icon(Icons.auto_awesome,
-                        size: 11,
-                        color: KbDesign.goldAccent.withValues(alpha: 0.7)),
-                    const SizedBox(width: 5),
+                    // Topic-Label
                     Text(
-                      'KANINCHENBAU RECHERCHE',
+                      widget.topic.toUpperCase(),
                       style: TextStyle(
-                        color: KbDesign.goldAccent.withValues(alpha: 0.65),
-                        fontSize: 10,
-                        letterSpacing: 2.5,
-                        fontWeight: FontWeight.w600,
+                        color: Colors.white.withValues(alpha: 0.9),
+                        fontSize: 22,
+                        fontWeight: FontWeight.w700,
+                        letterSpacing: 3,
+                      ),
+                      textAlign: TextAlign.center,
+                    ),
+                    const SizedBox(height: 6),
+                    Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Icon(Icons.auto_awesome,
+                            size: 11,
+                            color: KbDesign.goldAccent.withValues(alpha: 0.7)),
+                        const SizedBox(width: 5),
+                        Text(
+                          'KANINCHENBAU RECHERCHE',
+                          style: TextStyle(
+                            color: KbDesign.goldAccent.withValues(alpha: 0.65),
+                            fontSize: 10,
+                            letterSpacing: 2.5,
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 48),
+                    // Glow-Ring + Fortschritt
+                    SizedBox(
+                      width: 160,
+                      height: 160,
+                      child: Stack(
+                        alignment: Alignment.center,
+                        children: [
+                          // Rotating arc background
+                          CustomPaint(
+                            size: const Size(160, 160),
+                            painter: _RingPainter(
+                              progress: progress,
+                              rotation: ring * 2 * math.pi,
+                              color: KbDesign.goldAccent,
+                            ),
+                          ),
+                          const KbHare(size: 124),
+                        ],
+                      ),
+                    ),
+                    const SizedBox(height: 32),
+                    // Ticker-Nachricht
+                    AnimatedSwitcher(
+                      duration: const Duration(milliseconds: 350),
+                      transitionBuilder: (child, anim) => FadeTransition(
+                        opacity: anim,
+                        child: SlideTransition(
+                          position: Tween(
+                            begin: const Offset(0, 0.3),
+                            end: Offset.zero,
+                          ).animate(CurvedAnimation(
+                            parent: anim,
+                            curve: Curves.easeOut,
+                          )),
+                          child: child,
+                        ),
+                      ),
+                      child: Text(
+                        _msgs[_msgIdx],
+                        key: ValueKey(_msgIdx),
+                        style: TextStyle(
+                          color: Colors.white.withValues(alpha: 0.65),
+                          fontSize: 13,
+                          letterSpacing: 0.3,
+                        ),
+                      ),
+                    ),
+                    const SizedBox(height: 12),
+                    // Fortschrittsanzeige
+                    Text(
+                      '${widget.loadedCount} / ${widget.totalCount} Quellen',
+                      style: TextStyle(
+                        color: Colors.white.withValues(alpha: 0.3),
+                        fontSize: 11,
+                        letterSpacing: 1,
                       ),
                     ),
                   ],
                 ),
-                const SizedBox(height: 48),
-                // Glow-Ring + Fortschritt
-                SizedBox(
-                  width: 160,
-                  height: 160,
-                  child: Stack(
-                    alignment: Alignment.center,
-                    children: [
-                      // Rotating arc background
-                      CustomPaint(
-                        size: const Size(160, 160),
-                        painter: _RingPainter(
-                          progress: progress,
-                          rotation: ring * 2 * math.pi,
-                          color: KbDesign.goldAccent,
-                        ),
-                      ),
-                      const KbHare(size: 124),
-                    ],
-                  ),
-                ),
-                const SizedBox(height: 32),
-                // Ticker-Nachricht
-                AnimatedSwitcher(
-                  duration: const Duration(milliseconds: 350),
-                  transitionBuilder: (child, anim) => FadeTransition(
-                    opacity: anim,
-                    child: SlideTransition(
-                      position: Tween(
-                        begin: const Offset(0, 0.3),
-                        end: Offset.zero,
-                      ).animate(CurvedAnimation(
-                        parent: anim,
-                        curve: Curves.easeOut,
-                      )),
-                      child: child,
-                    ),
-                  ),
-                  child: Text(
-                    _msgs[_msgIdx],
-                    key: ValueKey(_msgIdx),
-                    style: TextStyle(
-                      color: Colors.white.withValues(alpha: 0.65),
-                      fontSize: 13,
-                      letterSpacing: 0.3,
-                    ),
-                  ),
-                ),
-                const SizedBox(height: 12),
-                // Fortschrittsanzeige
-                Text(
-                  '${widget.loadedCount} / ${widget.totalCount} Quellen',
-                  style: TextStyle(
-                    color: Colors.white.withValues(alpha: 0.3),
-                    fontSize: 11,
-                    letterSpacing: 1,
-                  ),
-                ),
-              ],
-            ),
-          );
-        },
-      ),
+              );
+            },
+          ),
         ],
       ),
     );
@@ -2035,7 +2041,8 @@ class _SectionHeader extends StatelessWidget {
         children: [
           Container(
             padding: const EdgeInsets.all(5),
-            decoration: WBBoxDecoration(world: WBWorld.materie, 
+            decoration: WBBoxDecoration(
+              world: WBWorld.materie,
               color: color.withValues(alpha: 0.12),
               borderRadius: BorderRadius.circular(6),
               border: Border.all(color: color.withValues(alpha: 0.3), width: 1),
@@ -2056,7 +2063,8 @@ class _SectionHeader extends StatelessWidget {
           Expanded(
             child: Container(
               height: 1,
-              decoration: WBBoxDecoration(world: WBWorld.materie, 
+              decoration: WBBoxDecoration(
+                world: WBWorld.materie,
                 gradient: LinearGradient(
                   colors: [
                     color.withValues(alpha: 0.3),
@@ -2120,7 +2128,8 @@ class _ShareFabState extends State<_ShareFab>
       child: AnimatedContainer(
         duration: const Duration(milliseconds: 200),
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
-        decoration: WBBoxDecoration(world: WBWorld.materie, 
+        decoration: WBBoxDecoration(
+          world: WBWorld.materie,
           borderRadius: BorderRadius.circular(22),
           gradient: LinearGradient(
             colors: [

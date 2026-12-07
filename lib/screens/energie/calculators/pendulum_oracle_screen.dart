@@ -218,8 +218,7 @@ class _PendulumOracleScreenState extends State<PendulumOracleScreen>
                     backgroundColor: _gold,
                     foregroundColor: Colors.black,
                     padding: const EdgeInsets.symmetric(vertical: 14),
-                    shape: WBSlabShape(
-                        borderRadius: BorderRadius.circular(10)),
+                    shape: WBSlabShape(borderRadius: BorderRadius.circular(10)),
                   ),
                 ),
               ),

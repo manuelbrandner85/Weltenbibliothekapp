@@ -72,7 +72,10 @@ void main() {
   test('Land nach deutschem Namen und Code', () {
     final countries = [
       {
-        'name': {'common': 'Germany', 'official': 'Federal Republic of Germany'},
+        'name': {
+          'common': 'Germany',
+          'official': 'Federal Republic of Germany'
+        },
         'translations': {
           'deu': {'common': 'Deutschland'}
         },

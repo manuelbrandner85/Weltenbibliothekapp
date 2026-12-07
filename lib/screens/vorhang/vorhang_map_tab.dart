@@ -364,7 +364,8 @@ class _VorhangMapTabState extends State<VorhangMapTab>
     return SizedBox(
       height: screenH * 0.60,
       child: Container(
-        decoration: WBBoxDecoration(world: WBWorld.vorhang, 
+        decoration: WBBoxDecoration(
+          world: WBWorld.vorhang,
           color: _surface,
           borderRadius: const BorderRadius.vertical(top: Radius.circular(20)),
           boxShadow: [
@@ -383,7 +384,8 @@ class _VorhangMapTabState extends State<VorhangMapTab>
                 width: 40,
                 height: 4,
                 margin: const EdgeInsets.only(top: 12, bottom: 10),
-                decoration: WBBoxDecoration(world: WBWorld.vorhang, 
+                decoration: WBBoxDecoration(
+                  world: WBWorld.vorhang,
                   color: _gold.withValues(alpha: 0.4),
                   borderRadius: BorderRadius.circular(2),
                 ),

@@ -270,7 +270,8 @@ class _CrystalLibraryScreenState extends State<CrystalLibraryScreen>
 
   Widget _buildAnimatedCrystalHeader() {
     return Container(
-      decoration: const WBBoxDecoration(world: WBWorld.energie, 
+      decoration: const WBBoxDecoration(
+        world: WBWorld.energie,
         gradient: LinearGradient(
           colors: [Color(0xFF1A0A2E), Color(0xFF06040F)],
           begin: Alignment.topCenter,
@@ -344,7 +345,8 @@ class _CrystalLibraryScreenState extends State<CrystalLibraryScreen>
         // Search Bar
         Container(
           padding: const EdgeInsets.all(16),
-          decoration: WBBoxDecoration(world: WBWorld.energie, 
+          decoration: WBBoxDecoration(
+            world: WBWorld.energie,
             gradient: LinearGradient(
               colors: [
                 const Color(0xFF4A148C).withValues(alpha: 0.2),
@@ -453,7 +455,8 @@ class _CrystalLibraryScreenState extends State<CrystalLibraryScreen>
           return Container(
             margin: const EdgeInsets.only(bottom: 16),
             height: 120,
-            decoration: WBBoxDecoration(world: WBWorld.energie, 
+            decoration: WBBoxDecoration(
+              world: WBWorld.energie,
               borderRadius: BorderRadius.circular(16),
               gradient: LinearGradient(
                 begin: Alignment(-1.0 + shimmerPos * 2, 0),
@@ -563,7 +566,8 @@ class _CrystalLibraryScreenState extends State<CrystalLibraryScreen>
             style: const TextStyle(color: Colors.white54, fontSize: 12)),
         trailing: Container(
           padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-          decoration: WBBoxDecoration(world: WBWorld.energie, 
+          decoration: WBBoxDecoration(
+            world: WBWorld.energie,
             color: Colors.purple.withValues(alpha: 0.15),
             borderRadius: BorderRadius.circular(8),
           ),
@@ -744,7 +748,8 @@ class _CrystalLibraryScreenState extends State<CrystalLibraryScreen>
                       Container(
                         padding: const EdgeInsets.symmetric(
                             horizontal: 12, vertical: 6),
-                        decoration: WBBoxDecoration(world: WBWorld.energie, 
+                        decoration: WBBoxDecoration(
+                          world: WBWorld.energie,
                           color: Colors.purple.withValues(alpha: 0.18),
                           borderRadius: BorderRadius.circular(20),
                         ),
@@ -1668,7 +1673,8 @@ class _CrystalDetailsDialog extends StatelessWidget {
               // Footer
               Container(
                 padding: const EdgeInsets.all(16),
-                decoration: WBBoxDecoration(world: WBWorld.energie, 
+                decoration: WBBoxDecoration(
+                  world: WBWorld.energie,
                   color: Colors.white.withValues(alpha: 0.05),
                   borderRadius: BorderRadius.circular(12),
                 ),

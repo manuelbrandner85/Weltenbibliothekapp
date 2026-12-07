@@ -359,7 +359,8 @@ class _InvestigationBoardScreenState extends State<InvestigationBoardScreen> {
                     width: 40,
                     height: 4,
                     margin: const EdgeInsets.only(bottom: 16),
-                    decoration: WBBoxDecoration(world: WBWorld.materie, 
+                    decoration: WBBoxDecoration(
+                      world: WBWorld.materie,
                       color: _accent.withValues(alpha: 0.4),
                       borderRadius: BorderRadius.circular(2),
                     ),
@@ -566,9 +567,11 @@ class _InvestigationBoardScreenState extends State<InvestigationBoardScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return WBScaffold(world: WBWorld.materie, 
+    return WBScaffold(
+      world: WBWorld.materie,
       backgroundColor: _bg,
-      appBar: AppBar(flexibleSpace: const WBAppBarWall(world: WBWorld.materie), 
+      appBar: AppBar(
+        flexibleSpace: const WBAppBarWall(world: WBWorld.materie),
         backgroundColor: _surface,
         title: GestureDetector(
           onTap: _editTitle,
@@ -642,7 +645,8 @@ class _InvestigationBoardScreenState extends State<InvestigationBoardScreen> {
                     child: Container(
                       padding: const EdgeInsets.symmetric(
                           horizontal: 12, vertical: 8),
-                      decoration: WBBoxDecoration(world: WBWorld.materie, 
+                      decoration: WBBoxDecoration(
+                        world: WBWorld.materie,
                         color: _accent.withValues(alpha: 0.2),
                         border: Border.all(color: _accent),
                         borderRadius: BorderRadius.circular(8),
@@ -773,7 +777,8 @@ class _BoardItemWidget extends StatelessWidget {
         onDoubleTap: onDoubleTap,
         onPanUpdate: (d) => onDrag(d.delta),
         child: Container(
-          decoration: WBBoxDecoration(world: WBWorld.materie, 
+          decoration: WBBoxDecoration(
+            world: WBWorld.materie,
             color: _surface,
             borderRadius: BorderRadius.circular(10),
             border: Border.all(

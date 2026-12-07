@@ -76,7 +76,8 @@ class _IpOsintToolState extends State<IpOsintTool> {
   Widget _card(Widget child) => Container(
         margin: const EdgeInsets.only(bottom: 12),
         padding: const EdgeInsets.all(16),
-        decoration: WBBoxDecoration(world: WBWorld.materie, 
+        decoration: WBBoxDecoration(
+          world: WBWorld.materie,
           color: _kSurface,
           borderRadius: BorderRadius.circular(12),
           border: Border.all(color: _kBorder),
@@ -106,7 +107,8 @@ class _IpOsintToolState extends State<IpOsintTool> {
     final conn = r?['connection'] as Map<String, dynamic>?;
     final tz = r?['timezone'] as Map<String, dynamic>?;
     final flag = r?['flag'] as Map<String, dynamic>?;
-    return WBScaffold(world: WBWorld.materie, 
+    return WBScaffold(
+      world: WBWorld.materie,
       backgroundColor: const Color(0xFF04080F),
       appBar: WBGlassAppBar(
         world: WBWorld.materie,
@@ -174,8 +176,7 @@ class _IpOsintToolState extends State<IpOsintTool> {
                   backgroundColor: _kAccent,
                   foregroundColor: Colors.white,
                   padding: const EdgeInsets.symmetric(vertical: 14),
-                  shape: WBSlabShape(
-                      borderRadius: BorderRadius.circular(8)),
+                  shape: WBSlabShape(borderRadius: BorderRadius.circular(8)),
                 ),
               ),
             ),

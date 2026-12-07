@@ -232,7 +232,8 @@ class _CrystalRitualScreenState extends State<CrystalRitualScreen> {
           child: Container(
             margin: const EdgeInsets.symmetric(horizontal: 3),
             height: 6,
-            decoration: WBBoxDecoration(world: WBWorld.energie, 
+            decoration: WBBoxDecoration(
+              world: WBWorld.energie,
               color: (active || past)
                   ? _gold
                   : Colors.white.withValues(alpha: 0.15),

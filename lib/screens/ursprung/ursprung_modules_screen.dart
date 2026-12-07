@@ -631,7 +631,8 @@ class _UrsprungModulesScreenState extends State<UrsprungModulesScreen> {
                       Container(
                         padding: const EdgeInsets.symmetric(
                             horizontal: 6, vertical: 2),
-                        decoration: WBBoxDecoration(world: WBWorld.ursprung, 
+                        decoration: WBBoxDecoration(
+                          world: WBWorld.ursprung,
                           color: _gold.withValues(alpha: 0.15),
                           borderRadius: BorderRadius.circular(4),
                         ),
@@ -650,7 +651,8 @@ class _UrsprungModulesScreenState extends State<UrsprungModulesScreen> {
                         Container(
                           padding: const EdgeInsets.symmetric(
                               horizontal: 6, vertical: 2),
-                          decoration: WBBoxDecoration(world: WBWorld.ursprung, 
+                          decoration: WBBoxDecoration(
+                            world: WBWorld.ursprung,
                             gradient: LinearGradient(colors: [
                               _gold,
                               _gold.withValues(alpha: 0.7),
@@ -674,7 +676,8 @@ class _UrsprungModulesScreenState extends State<UrsprungModulesScreen> {
                         Container(
                           padding: const EdgeInsets.symmetric(
                               horizontal: 6, vertical: 2),
-                          decoration: WBBoxDecoration(world: WBWorld.ursprung, 
+                          decoration: WBBoxDecoration(
+                            world: WBWorld.ursprung,
                             color: const Color(0xFF00D4AA),
                             borderRadius: BorderRadius.circular(4),
                           ),

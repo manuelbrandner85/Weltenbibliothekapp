@@ -431,7 +431,8 @@ extension _Widgets2 on _EnergieLiveChatScreenState {
             Container(
                 width: 40,
                 height: 4,
-                decoration: WBBoxDecoration(world: WBWorld.energie, 
+                decoration: WBBoxDecoration(
+                    world: WBWorld.energie,
                     color: Colors.white24,
                     borderRadius: BorderRadius.circular(2))),
             const SizedBox(height: 12),

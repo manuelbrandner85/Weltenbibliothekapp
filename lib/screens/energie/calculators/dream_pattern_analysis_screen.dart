@@ -212,7 +212,8 @@ class _DreamPatternAnalysisScreenState
     return WBScaffold(
       world: WBWorld.energie,
       backgroundColor: _bg,
-      appBar: AppBar(flexibleSpace: const WBAppBarWall(world: WBWorld.energie), 
+      appBar: AppBar(
+        flexibleSpace: const WBAppBarWall(world: WBWorld.energie),
         backgroundColor: _accent,
         title: const Row(children: [
           Text('💭', style: TextStyle(fontSize: 22)),
@@ -264,7 +265,8 @@ class _DreamPatternAnalysisScreenState
       children: [
         Container(
           padding: const EdgeInsets.all(16),
-          decoration: WBBoxDecoration(world: WBWorld.energie, 
+          decoration: WBBoxDecoration(
+            world: WBWorld.energie,
             gradient: LinearGradient(
                 colors: [_accent, _accent.withValues(alpha: 0.4)]),
             borderRadius: BorderRadius.circular(16),
@@ -332,8 +334,7 @@ class _DreamPatternAnalysisScreenState
             style: ElevatedButton.styleFrom(
               backgroundColor: _accentLight,
               foregroundColor: _bg,
-              shape: WBSlabShape(
-                  borderRadius: BorderRadius.circular(14)),
+              shape: WBSlabShape(borderRadius: BorderRadius.circular(14)),
             ),
           ),
         ),

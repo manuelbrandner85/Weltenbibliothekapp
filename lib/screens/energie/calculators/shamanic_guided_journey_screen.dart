@@ -336,7 +336,8 @@ class _ShamanicGuidedJourneyScreenState
       ),
       body: Stack(fit: StackFit.expand, children: [
         Container(
-          decoration: WBBoxDecoration(world: WBWorld.energie, 
+          decoration: WBBoxDecoration(
+            world: WBWorld.energie,
             gradient: RadialGradient(
               center: const Alignment(0, -0.2),
               radius: 1.5,
@@ -609,7 +610,8 @@ class _ShamanicGuidedJourneyScreenState
               margin: const EdgeInsets.symmetric(horizontal: 3),
               width: i == idx ? 24 : 8,
               height: 8,
-              decoration: WBBoxDecoration(world: WBWorld.energie, 
+              decoration: WBBoxDecoration(
+                world: WBWorld.energie,
                 color: active ? _world.color : Colors.white24,
                 borderRadius: BorderRadius.circular(4),
               ),
@@ -781,7 +783,8 @@ class _ShamanicGuidedJourneyScreenState
               child: Container(
                 width: 42,
                 height: 4,
-                decoration: WBBoxDecoration(world: WBWorld.energie, 
+                decoration: WBBoxDecoration(
+                    world: WBWorld.energie,
                     color: Colors.white24,
                     borderRadius: BorderRadius.circular(2)),
               ),

@@ -1769,7 +1769,8 @@ class _MaterieLiveChatScreenState extends State<MaterieLiveChatScreen>
               width: 40,
               height: 4,
               margin: const EdgeInsets.only(bottom: 20),
-              decoration: WBBoxDecoration(world: WBWorld.materie, 
+              decoration: WBBoxDecoration(
+                world: WBWorld.materie,
                 color: Colors.white.withValues(alpha: 0.3),
                 borderRadius: BorderRadius.circular(2),
               ),
@@ -2007,7 +2008,8 @@ class _MaterieLiveChatScreenState extends State<MaterieLiveChatScreen>
             Container(
               width: 40,
               height: 4,
-              decoration: WBBoxDecoration(world: WBWorld.materie, 
+              decoration: WBBoxDecoration(
+                world: WBWorld.materie,
                 color: Colors.grey[600],
                 borderRadius: BorderRadius.circular(2),
               ),
@@ -2362,8 +2364,8 @@ class _MaterieLiveChatScreenState extends State<MaterieLiveChatScreen>
                     style: ElevatedButton.styleFrom(
                       backgroundColor: const Color(0xFFE53935),
                       foregroundColor: Colors.white,
-                      shape: WBSlabShape(
-                          borderRadius: BorderRadius.circular(12)),
+                      shape:
+                          WBSlabShape(borderRadius: BorderRadius.circular(12)),
                       padding: const EdgeInsets.symmetric(vertical: 14),
                     ),
                     onPressed: () {

@@ -350,8 +350,7 @@ class _GuildDetailScreenState extends State<GuildDetailScreen>
       builder: (ctx) => StatefulBuilder(
         builder: (ctx, setDialogState) => WBAlertDialog(
           backgroundColor: _card,
-          shape:
-              WBSlabShape(borderRadius: BorderRadius.circular(16)),
+          shape: WBSlabShape(borderRadius: BorderRadius.circular(16)),
           title: const Text(
             'Neue Challenge',
             style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
@@ -562,7 +561,8 @@ class _GuildDetailScreenState extends State<GuildDetailScreen>
     if (_loadingGuild) {
       return WBScaffold(
         backgroundColor: _bg,
-        appBar: AppBar(flexibleSpace: const WBAppBarWall(), 
+        appBar: AppBar(
+            flexibleSpace: const WBAppBarWall(),
             backgroundColor: _bg,
             iconTheme: const IconThemeData(color: Colors.white)),
         body: const WBLoading(),
@@ -572,7 +572,8 @@ class _GuildDetailScreenState extends State<GuildDetailScreen>
     if (_error != null || _guild == null) {
       return WBScaffold(
         backgroundColor: _bg,
-        appBar: AppBar(flexibleSpace: const WBAppBarWall(), 
+        appBar: AppBar(
+            flexibleSpace: const WBAppBarWall(),
             backgroundColor: _bg,
             iconTheme: const IconThemeData(color: Colors.white)),
         body: Center(
@@ -842,8 +843,7 @@ class _GuildDetailScreenState extends State<GuildDetailScreen>
                   foregroundColor: Colors.red,
                   side: const BorderSide(color: Colors.red),
                   minimumSize: const Size(double.infinity, 50),
-                  shape: WBSlabShape(
-                      borderRadius: BorderRadius.circular(14)),
+                  shape: WBSlabShape(borderRadius: BorderRadius.circular(14)),
                 ),
                 onPressed: _actionLoading ? null : _leaveGuild,
                 icon: _actionLoading
@@ -864,8 +864,7 @@ class _GuildDetailScreenState extends State<GuildDetailScreen>
                   backgroundColor: accentColor,
                   foregroundColor: Colors.white,
                   minimumSize: const Size(double.infinity, 50),
-                  shape: WBSlabShape(
-                      borderRadius: BorderRadius.circular(14)),
+                  shape: WBSlabShape(borderRadius: BorderRadius.circular(14)),
                 ),
                 onPressed: _actionLoading ? null : _joinGuild,
                 icon: _actionLoading

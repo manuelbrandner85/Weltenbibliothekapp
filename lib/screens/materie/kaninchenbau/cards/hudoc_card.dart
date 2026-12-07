@@ -58,9 +58,10 @@ class HudocCard extends StatelessWidget {
             items: items,
             builder: _buildItem,
             empty: Padding(
-              padding: const EdgeInsets.all(20),
-              child: WBEmptyText('Keine EGMR-Urteile zum Thema gefunden.',
-                  style: TextStyle(color: Colors.white.withValues(alpha: 0.4)))),
+                padding: const EdgeInsets.all(20),
+                child: WBEmptyText('Keine EGMR-Urteile zum Thema gefunden.',
+                    style:
+                        TextStyle(color: Colors.white.withValues(alpha: 0.4)))),
           ),
       ]),
     );
@@ -82,7 +83,8 @@ class HudocCard extends StatelessWidget {
         borderRadius: BorderRadius.circular(10),
         child: Container(
           padding: const EdgeInsets.all(12),
-          decoration: WBBoxDecoration(world: WBWorld.materie, 
+          decoration: WBBoxDecoration(
+              world: WBWorld.materie,
               color: Colors.white.withValues(alpha: 0.03),
               borderRadius: BorderRadius.circular(10),
               border: Border.all(color: _accent.withValues(alpha: 0.22))),
@@ -104,7 +106,8 @@ class HudocCard extends StatelessWidget {
                 Container(
                     padding:
                         const EdgeInsets.symmetric(horizontal: 5, vertical: 2),
-                    decoration: WBBoxDecoration(world: WBWorld.materie, 
+                    decoration: WBBoxDecoration(
+                        world: WBWorld.materie,
                         color: _accent.withValues(alpha: 0.16),
                         borderRadius: BorderRadius.circular(4)),
                     child: Text(c.country,

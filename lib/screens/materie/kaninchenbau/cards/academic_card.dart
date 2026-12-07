@@ -105,7 +105,8 @@ class AcademicCard extends StatelessWidget {
       child: Container(
         margin: const EdgeInsets.only(bottom: 10),
         padding: const EdgeInsets.all(12),
-        decoration: WBBoxDecoration(world: WBWorld.materie, 
+        decoration: WBBoxDecoration(
+          world: WBWorld.materie,
           borderRadius: BorderRadius.circular(KbDesign.radiusSm),
           color: Colors.white.withValues(alpha: 0.04),
           border: Border.all(
@@ -153,7 +154,8 @@ class AcademicCard extends StatelessWidget {
                   Container(
                     padding:
                         const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
-                    decoration: WBBoxDecoration(world: WBWorld.materie, 
+                    decoration: WBBoxDecoration(
+                      world: WBWorld.materie,
                       borderRadius: BorderRadius.circular(4),
                       color: Colors.white.withValues(alpha: 0.08),
                     ),
@@ -170,7 +172,8 @@ class AcademicCard extends StatelessWidget {
                 Container(
                   padding:
                       const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
-                  decoration: WBBoxDecoration(world: WBWorld.materie, 
+                  decoration: WBBoxDecoration(
+                    world: WBWorld.materie,
                     borderRadius: BorderRadius.circular(4),
                     color: const Color(0xFF26A69A).withValues(alpha: 0.18),
                   ),

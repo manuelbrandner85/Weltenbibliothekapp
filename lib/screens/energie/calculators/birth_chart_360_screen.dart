@@ -296,7 +296,8 @@ class _BirthChart360ScreenState extends State<BirthChart360Screen>
         fit: StackFit.expand,
         children: [
           Container(
-            decoration: const WBBoxDecoration(world: WBWorld.energie, 
+            decoration: const WBBoxDecoration(
+              world: WBWorld.energie,
               gradient: RadialGradient(
                 center: Alignment(0, -0.3),
                 radius: 1.5,
@@ -566,7 +567,8 @@ class _BirthChart360ScreenState extends State<BirthChart360Screen>
             children: planetHouses.entries.map((e) {
               return Container(
                 padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-                decoration: WBBoxDecoration(world: WBWorld.energie, 
+                decoration: WBBoxDecoration(
+                  world: WBWorld.energie,
                   color: Colors.white.withValues(alpha: 0.06),
                   borderRadius: BorderRadius.circular(8),
                 ),

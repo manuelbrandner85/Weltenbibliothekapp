@@ -300,7 +300,8 @@ class _BirthstoneMatcherScreenState extends State<BirthstoneMatcherScreen> {
                   Container(
                     padding:
                         const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-                    decoration: WBBoxDecoration(world: WBWorld.energie, 
+                    decoration: WBBoxDecoration(
+                      world: WBWorld.energie,
                       color: _accent.withValues(alpha: 0.25),
                       borderRadius: BorderRadius.circular(10),
                     ),
@@ -332,7 +333,8 @@ class _BirthstoneMatcherScreenState extends State<BirthstoneMatcherScreen> {
                   const SizedBox(height: 8),
                   Container(
                     padding: const EdgeInsets.all(10),
-                    decoration: WBBoxDecoration(world: WBWorld.energie, 
+                    decoration: WBBoxDecoration(
+                      world: WBWorld.energie,
                       color: Colors.black.withValues(alpha: 0.35),
                       borderRadius: BorderRadius.circular(10),
                     ),

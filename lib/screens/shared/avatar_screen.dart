@@ -185,7 +185,8 @@ class _AvatarScreenState extends State<AvatarScreen>
     final int stage = _stageFromXp(_totalXp);
     return WBScaffold(
       backgroundColor: _kBg,
-      appBar: AppBar(flexibleSpace: const WBAppBarWall(), 
+      appBar: AppBar(
+        flexibleSpace: const WBAppBarWall(),
         backgroundColor: _kBg,
         foregroundColor: Colors.white,
         title: const Text(

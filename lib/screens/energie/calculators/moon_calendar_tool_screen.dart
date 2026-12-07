@@ -81,7 +81,8 @@ class _MoonCalendarToolScreenState extends State<MoonCalendarToolScreen>
       backgroundColor: const Color(0xFF06040F),
       appBar: AppBar(
         flexibleSpace: Container(
-          decoration: const WBBoxDecoration(world: WBWorld.energie, 
+          decoration: const WBBoxDecoration(
+            world: WBWorld.energie,
             gradient: LinearGradient(
               colors: [Color(0xFF0D1B3E), Color(0xFF1A0044)],
               begin: Alignment.centerLeft,
@@ -257,7 +258,8 @@ class _GardeningTab extends StatelessWidget {
         children: [
           Container(
             padding: const EdgeInsets.all(18),
-            decoration: WBBoxDecoration(world: WBWorld.energie, 
+            decoration: WBBoxDecoration(
+              world: WBWorld.energie,
               gradient: const LinearGradient(
                   colors: [Color(0xFF1B5E20), Color(0xFF2E7D32)]),
               borderRadius: BorderRadius.circular(18),
@@ -391,7 +393,8 @@ class _GardeningTab extends StatelessWidget {
     return Container(
       margin: const EdgeInsets.only(bottom: 8),
       padding: const EdgeInsets.all(12),
-      decoration: WBBoxDecoration(world: WBWorld.energie, 
+      decoration: WBBoxDecoration(
+        world: WBWorld.energie,
         color: Colors.white.withValues(alpha: 0.04),
         borderRadius: BorderRadius.circular(10),
       ),
@@ -1210,7 +1213,8 @@ class _RitualCard extends StatelessWidget {
                 Container(
                   padding:
                       const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
-                  decoration: WBBoxDecoration(world: WBWorld.energie, 
+                  decoration: WBBoxDecoration(
+                    world: WBWorld.energie,
                     color: Colors.amberAccent.withValues(alpha: 0.2),
                     borderRadius: BorderRadius.circular(6),
                   ),

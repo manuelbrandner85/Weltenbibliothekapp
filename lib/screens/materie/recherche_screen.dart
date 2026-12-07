@@ -716,7 +716,8 @@ class _StatsTabState extends State<_StatsTab> {
               width: 24,
               height: 24,
               alignment: Alignment.center,
-              decoration: WBBoxDecoration(world: WBWorld.materie, 
+              decoration: WBBoxDecoration(
+                world: WBWorld.materie,
                 color: rank == 1
                     ? _kAccent.withValues(alpha: 0.25)
                     : Colors.white10,
@@ -770,7 +771,8 @@ class _DayToggleBtn extends StatelessWidget {
       child: AnimatedContainer(
         duration: const Duration(milliseconds: 160),
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-        decoration: WBBoxDecoration(world: WBWorld.materie, 
+        decoration: WBBoxDecoration(
+          world: WBWorld.materie,
           color:
               selected ? _kAccent.withValues(alpha: 0.18) : Colors.transparent,
           borderRadius: BorderRadius.circular(7),
@@ -817,7 +819,8 @@ class _CategoryHeader extends StatelessWidget {
           Container(
             width: 4,
             height: 14,
-            decoration: WBBoxDecoration(world: WBWorld.materie, 
+            decoration: WBBoxDecoration(
+              world: WBWorld.materie,
               color: _kAccent,
               borderRadius: BorderRadius.circular(2),
             ),

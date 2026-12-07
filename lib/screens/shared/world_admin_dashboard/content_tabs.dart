@@ -1194,8 +1194,7 @@ class _VideoManagerTabState extends State<_VideoManagerTab> {
       builder: (ctx) => StatefulBuilder(
         builder: (ctx, setLocal) => WBAlertDialog(
           backgroundColor: const Color(0xFF12121E),
-          shape:
-              WBSlabShape(borderRadius: BorderRadius.circular(18)),
+          shape: WBSlabShape(borderRadius: BorderRadius.circular(18)),
           title: const Text('Video bearbeiten',
               style: TextStyle(color: Colors.white, fontSize: 16)),
           content: SingleChildScrollView(

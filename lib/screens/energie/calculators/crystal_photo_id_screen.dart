@@ -109,7 +109,8 @@ class _CrystalPhotoIdScreenState extends State<CrystalPhotoIdScreen> {
     return WBScaffold(
       world: WBWorld.energie,
       backgroundColor: _bg,
-      appBar: AppBar(flexibleSpace: const WBAppBarWall(world: WBWorld.energie), 
+      appBar: AppBar(
+        flexibleSpace: const WBAppBarWall(world: WBWorld.energie),
         backgroundColor: _accent,
         title: const Row(children: [
           Text('💎', style: TextStyle(fontSize: 22)),
@@ -126,7 +127,8 @@ class _CrystalPhotoIdScreenState extends State<CrystalPhotoIdScreen> {
             children: [
               Container(
                 padding: const EdgeInsets.all(14),
-                decoration: WBBoxDecoration(world: WBWorld.energie, 
+                decoration: WBBoxDecoration(
+                  world: WBWorld.energie,
                   gradient: LinearGradient(
                       colors: [_accent.withValues(alpha: 0.4), _surface]),
                   borderRadius: BorderRadius.circular(14),
@@ -222,8 +224,8 @@ class _CrystalPhotoIdScreenState extends State<CrystalPhotoIdScreen> {
                     style: ElevatedButton.styleFrom(
                       backgroundColor: const Color(0xFF7C4DFF),
                       foregroundColor: Colors.white,
-                      shape: WBSlabShape(
-                          borderRadius: BorderRadius.circular(14)),
+                      shape:
+                          WBSlabShape(borderRadius: BorderRadius.circular(14)),
                     ),
                   ),
                 ),

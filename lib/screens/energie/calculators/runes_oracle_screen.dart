@@ -334,7 +334,8 @@ class _RunesOracleScreenState extends State<RunesOracleScreen>
         fit: StackFit.expand,
         children: [
           Container(
-            decoration: const WBBoxDecoration(world: WBWorld.energie, 
+            decoration: const WBBoxDecoration(
+              world: WBWorld.energie,
               gradient: RadialGradient(
                 center: Alignment(0, -0.3),
                 radius: 1.4,
@@ -772,7 +773,8 @@ class _RunesOracleScreenState extends State<RunesOracleScreen>
             child: AnimatedBuilder(
               animation: _glowCtrl,
               builder: (_, __) => Container(
-                decoration: WBBoxDecoration(world: WBWorld.energie, 
+                decoration: WBBoxDecoration(
+                  world: WBWorld.energie,
                   borderRadius: BorderRadius.circular(20),
                   gradient: RadialGradient(colors: [
                     _gold.withValues(alpha: 0.15 + 0.1 * _glowCtrl.value),
@@ -891,7 +893,8 @@ class _RunesOracleScreenState extends State<RunesOracleScreen>
               child: Container(
                 width: 42,
                 height: 4,
-                decoration: WBBoxDecoration(world: WBWorld.energie, 
+                decoration: WBBoxDecoration(
+                    world: WBWorld.energie,
                     color: Colors.white24,
                     borderRadius: BorderRadius.circular(2)),
               ),

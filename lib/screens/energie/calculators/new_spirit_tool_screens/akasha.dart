@@ -22,7 +22,8 @@ class _AkashaChronicleJournalScreenState
         title: '🌌 Akasha-Chronik Journal',
       ),
       body: Container(
-        decoration: WBBoxDecoration(world: WBWorld.energie, 
+        decoration: WBBoxDecoration(
+          world: WBWorld.energie,
           gradient: LinearGradient(
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
@@ -86,7 +87,8 @@ class _AkashaChronicleJournalScreenState
   Widget _buildInfoCard() {
     return Container(
       padding: EdgeInsets.all(20),
-      decoration: WBBoxDecoration(world: WBWorld.energie, 
+      decoration: WBBoxDecoration(
+        world: WBWorld.energie,
         gradient: LinearGradient(
           colors: [Color(0xFF4527A0), Color(0xFF311B92)],
         ),

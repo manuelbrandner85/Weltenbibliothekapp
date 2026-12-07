@@ -148,8 +148,7 @@ class _VorhangCommunityTabState extends State<VorhangCommunityTab> {
                 style: ElevatedButton.styleFrom(
                   backgroundColor: _gold,
                   foregroundColor: Colors.black,
-                  shape: WBSlabShape(
-                      borderRadius: BorderRadius.circular(12)),
+                  shape: WBSlabShape(borderRadius: BorderRadius.circular(12)),
                 ),
                 onPressed: () async {
                   final text = ctrl.text.trim();
@@ -209,7 +208,8 @@ class _VorhangCommunityTabState extends State<VorhangCommunityTab> {
     return WBScaffold(
       world: WBWorld.vorhang,
       backgroundColor: _bg,
-      appBar: AppBar(flexibleSpace: const WBAppBarWall(world: WBWorld.vorhang), 
+      appBar: AppBar(
+        flexibleSpace: const WBAppBarWall(world: WBWorld.vorhang),
         backgroundColor: _surface,
         elevation: 0,
         title: const Text('Beiträge',

@@ -111,7 +111,8 @@ class _LessonSeriesScreenState extends State<LessonSeriesScreen> {
         : _completed.length / widget.entries.length;
     return WBScaffold(
       backgroundColor: _bg,
-      appBar: AppBar(flexibleSpace: const WBAppBarWall(), 
+      appBar: AppBar(
+        flexibleSpace: const WBAppBarWall(),
         backgroundColor: widget.accent.withValues(alpha: 0.9),
         title: Row(
           children: [

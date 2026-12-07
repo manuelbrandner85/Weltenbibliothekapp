@@ -145,8 +145,7 @@ class _UrsprungCommunityTabState extends State<UrsprungCommunityTab> {
                 style: ElevatedButton.styleFrom(
                   backgroundColor: _cyan,
                   foregroundColor: Colors.black,
-                  shape: WBSlabShape(
-                      borderRadius: BorderRadius.circular(12)),
+                  shape: WBSlabShape(borderRadius: BorderRadius.circular(12)),
                 ),
                 onPressed: () async {
                   final text = ctrl.text.trim();
@@ -206,7 +205,8 @@ class _UrsprungCommunityTabState extends State<UrsprungCommunityTab> {
     return WBScaffold(
       world: WBWorld.ursprung,
       backgroundColor: _bg,
-      appBar: AppBar(flexibleSpace: const WBAppBarWall(world: WBWorld.ursprung), 
+      appBar: AppBar(
+        flexibleSpace: const WBAppBarWall(world: WBWorld.ursprung),
         backgroundColor: _surface,
         elevation: 0,
         title: const Text('Beiträge',

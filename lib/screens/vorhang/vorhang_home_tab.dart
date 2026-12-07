@@ -808,7 +808,8 @@ class _VorhangHomeTabState extends State<VorhangHomeTab> {
                     Container(
                       padding: const EdgeInsets.symmetric(
                           horizontal: 8, vertical: 3),
-                      decoration: WBBoxDecoration(world: WBWorld.vorhang, 
+                      decoration: WBBoxDecoration(
+                        world: WBWorld.vorhang,
                         color: _gold.withValues(alpha: 0.2),
                         borderRadius: BorderRadius.circular(4),
                       ),
@@ -827,7 +828,8 @@ class _VorhangHomeTabState extends State<VorhangHomeTab> {
                       Container(
                         padding: const EdgeInsets.symmetric(
                             horizontal: 6, vertical: 2),
-                        decoration: WBBoxDecoration(world: WBWorld.vorhang, 
+                        decoration: WBBoxDecoration(
+                          world: WBWorld.vorhang,
                           gradient: const LinearGradient(
                             colors: [_gold, Color(0xFFFFD700)],
                           ),
@@ -1012,7 +1014,8 @@ class _VorhangHomeTabState extends State<VorhangHomeTab> {
   Widget _buildCompletionCard() {
     return Container(
       padding: const EdgeInsets.all(20),
-      decoration: WBBoxDecoration(world: WBWorld.vorhang, 
+      decoration: WBBoxDecoration(
+        world: WBWorld.vorhang,
         borderRadius: BorderRadius.circular(18),
         gradient: const LinearGradient(
           colors: [_gold, Color(0xFFFFD700)],

@@ -698,7 +698,8 @@ class _QuantenphysikScreenState extends State<QuantenphysikScreen>
                   child: Container(
                     width: 40,
                     height: 4,
-                    decoration: WBBoxDecoration(world: WBWorld.ursprung, 
+                    decoration: WBBoxDecoration(
+                      world: WBWorld.ursprung,
                       color: Colors.white24,
                       borderRadius: BorderRadius.circular(2),
                     ),

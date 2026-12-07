@@ -186,7 +186,8 @@ extension _Widgets2 on _MaterieLiveChatScreenState {
 
                 // ➤ SEND / MIC BUTTON (swap bei Text-Eingabe)
                 Container(
-                  decoration: WBBoxDecoration(world: WBWorld.materie, 
+                  decoration: WBBoxDecoration(
+                    world: WBWorld.materie,
                     gradient: LinearGradient(
                       colors: _hasText
                           ? [Colors.red, const Color(0xFFE53935)]
@@ -400,7 +401,8 @@ extension _Widgets2 on _MaterieLiveChatScreenState {
             Container(
                 width: 40,
                 height: 4,
-                decoration: WBBoxDecoration(world: WBWorld.materie, 
+                decoration: WBBoxDecoration(
+                    world: WBWorld.materie,
                     color: Colors.white24,
                     borderRadius: BorderRadius.circular(2))),
             const SizedBox(height: 12),

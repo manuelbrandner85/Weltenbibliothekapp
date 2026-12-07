@@ -194,7 +194,8 @@ class _SacredGeometryConstructorScreenState
               child: Container(
                 width: 44,
                 height: 4,
-                decoration: WBBoxDecoration(world: WBWorld.energie, 
+                decoration: WBBoxDecoration(
+                  world: WBWorld.energie,
                   color: Colors.white24,
                   borderRadius: BorderRadius.circular(2),
                 ),
@@ -400,7 +401,8 @@ class _SacredGeometryConstructorScreenState
         children: [
           // Layer 1: Radial-Nebula-BG
           Container(
-            decoration: WBBoxDecoration(world: WBWorld.energie, 
+            decoration: WBBoxDecoration(
+              world: WBWorld.energie,
               gradient: RadialGradient(
                 center: Alignment(_center.dx * 2 - 1, _center.dy * 2 - 1),
                 radius: 1.4,

@@ -63,75 +63,55 @@ class CrossReferenceService {
     // Alle 12 Quellen parallel anstossen.
     final results = await runZoned(
       () => Future.wait<dynamic>([
-      api
-          .fetchWikidataEntries(query, limit: 20)
-          .catchError((Object _) {
-            failed++;
-            return <WikidataEntry>[];
-          }),
-      api
-          .fetchWikipediaArticles(query, limit: 20)
-          .catchError((Object _) {
-            failed++;
-            return <WikiSearchEntry>[];
-          }),
-      api
-          .fetchOpenAlexWorks(query, limit: 20)
-          .catchError((Object _) {
-            failed++;
-            return <OpenAlexWork>[];
-          }),
-      api
-          .fetchPubMedStudies(query, limit: 20)
-          .catchError((Object _) {
-            failed++;
-            return <PubMedStudy>[];
-          }),
-      api
-          .fetchGdeltEvents(query: query, limit: 20)
-          .catchError((Object _) {
-            failed++;
-            return <GdeltArticle>[];
-          }),
-      api
-          .fetchGuardianNews(query, limit: 20)
-          .catchError((Object _) {
-            failed++;
-            return <GuardianArticle>[];
-          }),
-      api
-          .fetchCrossRefWorks(query, limit: 20)
-          .catchError((Object _) {
-            failed++;
-            return <CrossRefWork>[];
-          }),
-      api.fetchArxivPapers(query, limit: 20).catchError((Object _) {
-            failed++;
-            return <ArxivEntry>[];
-          }),
-      api
-          .fetchInternetArchiveDocs(query, limit: 20)
-          .catchError((Object _) {
-            failed++;
-            return <InternetArchiveDoc>[];
-          }),
-      _searchTimeline(query).catchError((Object _) {
-        failed++;
-        return <TimelineEventV2>[];
-      }),
-      api
-          .fetchSemanticScholarPapers(query, limit: 20)
-          .catchError((Object _) {
-            failed++;
-            return <SemanticScholarPaper>[];
-          }),
-      api
-          .fetchOpenLibraryBooks(query, limit: 20)
-          .catchError((Object _) {
-            failed++;
-            return <OpenLibraryBook>[];
-          }),
-    ]),
+        api.fetchWikidataEntries(query, limit: 20).catchError((Object _) {
+          failed++;
+          return <WikidataEntry>[];
+        }),
+        api.fetchWikipediaArticles(query, limit: 20).catchError((Object _) {
+          failed++;
+          return <WikiSearchEntry>[];
+        }),
+        api.fetchOpenAlexWorks(query, limit: 20).catchError((Object _) {
+          failed++;
+          return <OpenAlexWork>[];
+        }),
+        api.fetchPubMedStudies(query, limit: 20).catchError((Object _) {
+          failed++;
+          return <PubMedStudy>[];
+        }),
+        api.fetchGdeltEvents(query: query, limit: 20).catchError((Object _) {
+          failed++;
+          return <GdeltArticle>[];
+        }),
+        api.fetchGuardianNews(query, limit: 20).catchError((Object _) {
+          failed++;
+          return <GuardianArticle>[];
+        }),
+        api.fetchCrossRefWorks(query, limit: 20).catchError((Object _) {
+          failed++;
+          return <CrossRefWork>[];
+        }),
+        api.fetchArxivPapers(query, limit: 20).catchError((Object _) {
+          failed++;
+          return <ArxivEntry>[];
+        }),
+        api.fetchInternetArchiveDocs(query, limit: 20).catchError((Object _) {
+          failed++;
+          return <InternetArchiveDoc>[];
+        }),
+        _searchTimeline(query).catchError((Object _) {
+          failed++;
+          return <TimelineEventV2>[];
+        }),
+        api.fetchSemanticScholarPapers(query, limit: 20).catchError((Object _) {
+          failed++;
+          return <SemanticScholarPaper>[];
+        }),
+        api.fetchOpenLibraryBooks(query, limit: 20).catchError((Object _) {
+          failed++;
+          return <OpenLibraryBook>[];
+        }),
+      ]),
       zoneValues: {FreeApiService.onUnreachable: () => failed++},
     );
 

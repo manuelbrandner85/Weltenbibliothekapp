@@ -230,10 +230,10 @@ class _MaterieKarteTabProState extends State<MaterieKarteTabPro>
                 ...wbSatelliteLayers(context)
               else
                 TileLayer(
-                urlTemplate: _getMapLayerUrl(),
-                userAgentPackageName: 'com.dualrealms.knowledge',
-                maxZoom: 19,
-              ),
+                  urlTemplate: _getMapLayerUrl(),
+                  userAgentPackageName: 'com.dualrealms.knowledge',
+                  maxZoom: 19,
+                ),
 
               // 📍 B7: Live-Pins-Layer (gepulste Marker, auto-expire 5min)
               const LivePinsLayer(world: 'materie', accent: Color(0xFF2979FF)),
@@ -352,7 +352,8 @@ class _MaterieKarteTabProState extends State<MaterieKarteTabPro>
                       right: 0,
                       child: Container(
                         height: _headerCollapsed ? 0 : 120,
-                        decoration: WBBoxDecoration(world: WBWorld.materie, 
+                        decoration: WBBoxDecoration(
+                          world: WBWorld.materie,
                           gradient: LinearGradient(
                             begin: Alignment.topCenter,
                             end: Alignment.bottomCenter,
@@ -663,7 +664,8 @@ class _MaterieKarteTabProState extends State<MaterieKarteTabPro>
                   margin: const EdgeInsets.only(top: 8, bottom: 12),
                   width: 40,
                   height: 4,
-                  decoration: WBBoxDecoration(world: WBWorld.materie, 
+                  decoration: WBBoxDecoration(
+                    world: WBWorld.materie,
                     color: Colors.white.withValues(alpha: 0.3),
                     borderRadius: BorderRadius.circular(2),
                   ),
@@ -967,7 +969,8 @@ class _MaterieKarteTabProState extends State<MaterieKarteTabPro>
       return Container(
         height: 240,
         alignment: Alignment.center,
-        decoration: WBBoxDecoration(world: WBWorld.materie, 
+        decoration: WBBoxDecoration(
+          world: WBWorld.materie,
           gradient: LinearGradient(
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
@@ -1071,7 +1074,8 @@ class _MaterieKarteTabProState extends State<MaterieKarteTabPro>
                 child: Container(
                   padding:
                       const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-                  decoration: WBBoxDecoration(world: WBWorld.materie, 
+                  decoration: WBBoxDecoration(
+                    world: WBWorld.materie,
                     color: Colors.black.withValues(alpha: 0.6),
                     borderRadius: BorderRadius.circular(12),
                   ),
@@ -1680,7 +1684,8 @@ class _MaterieKarteTabProState extends State<MaterieKarteTabPro>
               width: 36,
               height: 4,
               alignment: Alignment.center,
-              decoration: WBBoxDecoration(world: WBWorld.materie, 
+              decoration: WBBoxDecoration(
+                world: WBWorld.materie,
                 color: Colors.white.withValues(alpha: 0.3),
                 borderRadius: BorderRadius.circular(2),
               ),

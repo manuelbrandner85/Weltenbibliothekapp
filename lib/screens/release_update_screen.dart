@@ -434,8 +434,7 @@ class _ReleaseUpdateScreenState extends State<ReleaseUpdateScreen> {
             style: ElevatedButton.styleFrom(
               backgroundColor: _blue,
               foregroundColor: Colors.white,
-              shape: WBSlabShape(
-                  borderRadius: BorderRadius.circular(14)),
+              shape: WBSlabShape(borderRadius: BorderRadius.circular(14)),
               elevation: 0,
             ),
           ),
@@ -647,8 +646,7 @@ class _ReleaseUpdateScreenState extends State<ReleaseUpdateScreen> {
                 backgroundColor: _red,
                 foregroundColor: Colors.white,
                 padding: const EdgeInsets.symmetric(vertical: 14),
-                shape: WBSlabShape(
-                    borderRadius: BorderRadius.circular(12)),
+                shape: WBSlabShape(borderRadius: BorderRadius.circular(12)),
               ),
             ),
           ],

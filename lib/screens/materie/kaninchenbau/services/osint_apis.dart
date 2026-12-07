@@ -180,18 +180,18 @@ class OsintApis {
         return KbResult(const [], linksOnly: true, links: links);
       }
       final checks = [
-          for (final c in (data['claims'] as List? ?? const []).cast<Map>())
-            for (final r in (c['claimReview'] as List? ?? const []).cast<Map>())
-              FactCheck(
-                claim: kbText(c['text']),
-                claimant: kbText(c['claimant']),
-                verdict: kbText(r['textualRating']),
-                publisher: r['publisher'] is Map
-                    ? kbText((r['publisher'] as Map)['name'])
-                    : '',
-                url: kbTextOrNull(r['url']),
-                date: kbText(r['reviewDate']),
-              ),
+        for (final c in (data['claims'] as List? ?? const []).cast<Map>())
+          for (final r in (c['claimReview'] as List? ?? const []).cast<Map>())
+            FactCheck(
+              claim: kbText(c['text']),
+              claimant: kbText(c['claimant']),
+              verdict: kbText(r['textualRating']),
+              publisher: r['publisher'] is Map
+                  ? kbText((r['publisher'] as Map)['name'])
+                  : '',
+              url: kbTextOrNull(r['url']),
+              date: kbText(r['reviewDate']),
+            ),
       ];
       return KbResult(
         checks,

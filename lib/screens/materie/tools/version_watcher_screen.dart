@@ -224,7 +224,8 @@ class _VersionWatcherScreenState extends State<VersionWatcherScreen>
   Widget build(BuildContext context) {
     final isWatched =
         _currentUrl.isNotEmpty && _watchlist.containsKey(_currentUrl);
-    return WBScaffold(world: WBWorld.materie, 
+    return WBScaffold(
+      world: WBWorld.materie,
       backgroundColor: _bg(context),
       extendBodyBehindAppBar: true,
       appBar: WBGlassAppBar(
@@ -264,8 +265,10 @@ class _VersionWatcherScreenState extends State<VersionWatcherScreen>
                 child: Container(
                   padding:
                       const EdgeInsets.symmetric(horizontal: 4, vertical: 1),
-                  decoration: WBBoxDecoration(world: WBWorld.materie, 
-                      color: _primary, borderRadius: BorderRadius.circular(8)),
+                  decoration: WBBoxDecoration(
+                      world: WBWorld.materie,
+                      color: _primary,
+                      borderRadius: BorderRadius.circular(8)),
                   child: Text('${_watchlist.length}',
                       style: const TextStyle(
                           color: Colors.white,
@@ -278,7 +281,8 @@ class _VersionWatcherScreenState extends State<VersionWatcherScreen>
       ),
       body: Stack(fit: StackFit.expand, children: [
         Container(
-          decoration: const WBBoxDecoration(world: WBWorld.materie, 
+          decoration: const WBBoxDecoration(
+            world: WBWorld.materie,
             gradient: RadialGradient(
               center: Alignment(0, -0.3),
               radius: 1.5,
@@ -318,7 +322,8 @@ class _VersionWatcherScreenState extends State<VersionWatcherScreen>
           filter: ImageFilter.blur(sigmaX: 10, sigmaY: 10),
           child: Container(
             padding: const EdgeInsets.all(12),
-            decoration: WBBoxDecoration(world: WBWorld.materie, 
+            decoration: WBBoxDecoration(
+              world: WBWorld.materie,
               color: Colors.white.withValues(alpha: 0.05),
               borderRadius: BorderRadius.circular(16),
               border: Border.all(color: Colors.white.withValues(alpha: 0.08)),
@@ -379,7 +384,8 @@ class _VersionWatcherScreenState extends State<VersionWatcherScreen>
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 4),
       child: Container(
         padding: const EdgeInsets.all(10),
-        decoration: WBBoxDecoration(world: WBWorld.materie, 
+        decoration: WBBoxDecoration(
+          world: WBWorld.materie,
           color: _primary.withValues(alpha: 0.15),
           borderRadius: BorderRadius.circular(12),
           border: Border.all(color: _primary.withValues(alpha: 0.4)),
@@ -492,7 +498,8 @@ class _VersionWatcherScreenState extends State<VersionWatcherScreen>
         Container(
           padding: const EdgeInsets.all(10),
           margin: const EdgeInsets.only(bottom: 10),
-          decoration: WBBoxDecoration(world: WBWorld.materie, 
+          decoration: WBBoxDecoration(
+            world: WBWorld.materie,
             color: Colors.white.withValues(alpha: 0.04),
             borderRadius: BorderRadius.circular(10),
             border: Border.all(color: Colors.white12),
@@ -501,7 +508,8 @@ class _VersionWatcherScreenState extends State<VersionWatcherScreen>
             Icon(Icons.archive_rounded, color: _accent, size: 16),
             const SizedBox(width: 8),
             Expanded(
-                child: Text(_snaps.length >= 100
+                child: Text(
+                    _snaps.length >= 100
                         ? 'Die 100 neuesten Fassungen'
                         : '${_snaps.length} verschiedene Fassungen',
                     style: const TextStyle(
@@ -570,7 +578,8 @@ class _VersionWatcherScreenState extends State<VersionWatcherScreen>
           onLongPress: () => _openExternal(s.viewUrl),
           child: Container(
             padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
-            decoration: WBBoxDecoration(world: WBWorld.materie, 
+            decoration: WBBoxDecoration(
+              world: WBWorld.materie,
               color: selected
                   ? _primary.withValues(alpha: 0.2)
                   : Colors.white.withValues(alpha: 0.04),
@@ -583,7 +592,8 @@ class _VersionWatcherScreenState extends State<VersionWatcherScreen>
                   width: 22,
                   height: 22,
                   margin: const EdgeInsets.only(right: 8),
-                  decoration: WBBoxDecoration(world: WBWorld.materie, 
+                  decoration: WBBoxDecoration(
+                    world: WBWorld.materie,
                     color: _primary,
                     borderRadius: BorderRadius.circular(11),
                   ),
@@ -625,7 +635,8 @@ class _VersionWatcherScreenState extends State<VersionWatcherScreen>
       children: [
         Container(
           padding: const EdgeInsets.all(10),
-          decoration: WBBoxDecoration(world: WBWorld.materie, 
+          decoration: WBBoxDecoration(
+            world: WBWorld.materie,
             color: Colors.white.withValues(alpha: 0.04),
             borderRadius: BorderRadius.circular(10),
             border: Border.all(color: Colors.white12),
@@ -690,7 +701,8 @@ class _VersionWatcherScreenState extends State<VersionWatcherScreen>
       padding: const EdgeInsets.symmetric(vertical: 2),
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-        decoration: WBBoxDecoration(world: WBWorld.materie, 
+        decoration: WBBoxDecoration(
+          world: WBWorld.materie,
           color: color.withValues(alpha: 0.1),
           borderRadius: BorderRadius.circular(6),
           border: Border(left: BorderSide(color: color, width: 3)),
@@ -731,7 +743,8 @@ class _VersionWatcherScreenState extends State<VersionWatcherScreen>
                 child: Container(
               width: 42,
               height: 4,
-              decoration: WBBoxDecoration(world: WBWorld.materie, 
+              decoration: WBBoxDecoration(
+                  world: WBWorld.materie,
                   color: Colors.white24,
                   borderRadius: BorderRadius.circular(2)),
             )),
@@ -747,7 +760,8 @@ class _VersionWatcherScreenState extends State<VersionWatcherScreen>
             ..._watchlist.entries.map((e) => Container(
                   margin: const EdgeInsets.only(bottom: 6),
                   padding: const EdgeInsets.all(10),
-                  decoration: WBBoxDecoration(world: WBWorld.materie, 
+                  decoration: WBBoxDecoration(
+                    world: WBWorld.materie,
                     color: Colors.white.withValues(alpha: 0.04),
                     borderRadius: BorderRadius.circular(10),
                     border: Border.all(color: Colors.white12),

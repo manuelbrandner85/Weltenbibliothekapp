@@ -242,7 +242,8 @@ class _GuidedMeditationsScreenState extends State<GuidedMeditationsScreen> {
         ],
       ),
       body: Container(
-        decoration: const WBBoxDecoration(world: WBWorld.energie, 
+        decoration: const WBBoxDecoration(
+          world: WBWorld.energie,
           gradient: LinearGradient(
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
@@ -330,7 +331,8 @@ class _GuidedMeditationsScreenState extends State<GuidedMeditationsScreen> {
           leading: Container(
             width: 60,
             height: 60,
-            decoration: WBBoxDecoration(world: WBWorld.energie, 
+            decoration: WBBoxDecoration(
+              world: WBWorld.energie,
               color: Color(session['color']),
               borderRadius: BorderRadius.circular(12),
             ),
@@ -373,7 +375,8 @@ class _GuidedMeditationsScreenState extends State<GuidedMeditationsScreen> {
                   Container(
                     padding:
                         const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
-                    decoration: WBBoxDecoration(world: WBWorld.energie, 
+                    decoration: WBBoxDecoration(
+                      world: WBWorld.energie,
                       color: Color(session['color']).withValues(alpha: 0.3),
                       borderRadius: BorderRadius.circular(8),
                     ),
@@ -552,7 +555,8 @@ class _MeditationSessionPlayerState extends State<MeditationSessionPlayer> {
         titleWidget: Text(widget.session['title']),
       ),
       body: Container(
-        decoration: WBBoxDecoration(world: WBWorld.energie, 
+        decoration: WBBoxDecoration(
+          world: WBWorld.energie,
           gradient: LinearGradient(
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,

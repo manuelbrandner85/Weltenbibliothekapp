@@ -136,8 +136,7 @@ class _FeatureFlagsPanelState extends State<_FeatureFlagsPanel> {
       builder: (ctx) => StatefulBuilder(
         builder: (ctx2, setDs) => WBAlertDialog(
           backgroundColor: const Color(0xFF12121E),
-          shape:
-              WBSlabShape(borderRadius: BorderRadius.circular(16)),
+          shape: WBSlabShape(borderRadius: BorderRadius.circular(16)),
           title: const Text('Neues Feature-Flag',
               style: TextStyle(color: Colors.white)),
           content: Column(mainAxisSize: MainAxisSize.min, children: [
@@ -388,8 +387,7 @@ class _AnnouncementsPanelState extends State<_AnnouncementsPanel> {
       builder: (ctx) => StatefulBuilder(
         builder: (ctx2, setDs) => WBAlertDialog(
           backgroundColor: const Color(0xFF12121E),
-          shape:
-              WBSlabShape(borderRadius: BorderRadius.circular(16)),
+          shape: WBSlabShape(borderRadius: BorderRadius.circular(16)),
           title: const Text('Neue Ankuendigung',
               style: TextStyle(color: Colors.white, fontSize: 16)),
           content: SingleChildScrollView(

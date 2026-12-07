@@ -117,7 +117,8 @@ class _PathTile extends StatelessWidget {
       onTap: onTap,
       child: Container(
         padding: const EdgeInsets.all(14),
-        decoration: WBBoxDecoration(world: WBWorld.materie, 
+        decoration: WBBoxDecoration(
+          world: WBWorld.materie,
           gradient: LinearGradient(
             colors: [KbDesign.cardSurfaceAlt, KbDesign.cardSurface],
           ),
@@ -132,7 +133,8 @@ class _PathTile extends StatelessWidget {
           children: [
             Container(
               padding: const EdgeInsets.all(8),
-              decoration: WBBoxDecoration(world: WBWorld.materie, 
+              decoration: WBBoxDecoration(
+                world: WBWorld.materie,
                 color: KbDesign.neonRed.withValues(alpha: 0.12),
                 borderRadius: BorderRadius.circular(10),
               ),

@@ -43,7 +43,8 @@ class VierLinsenScreen extends StatelessWidget {
     final entries = _worldOrder.where((w) => topic.lenses[w] != null).toList();
     return WBScaffold(
       backgroundColor: const Color(0xFF050505),
-      appBar: AppBar(flexibleSpace: const WBAppBarWall(), 
+      appBar: AppBar(
+        flexibleSpace: const WBAppBarWall(),
         backgroundColor: const Color(0xFF050505),
         elevation: 0,
         iconTheme: const IconThemeData(color: Colors.white),

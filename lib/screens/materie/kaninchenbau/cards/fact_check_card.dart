@@ -97,7 +97,8 @@ class FactCheckCard extends StatelessWidget {
       child: Container(
         margin: const EdgeInsets.only(bottom: 10),
         padding: const EdgeInsets.all(12),
-        decoration: WBBoxDecoration(world: WBWorld.materie, 
+        decoration: WBBoxDecoration(
+          world: WBWorld.materie,
           borderRadius: BorderRadius.circular(KbDesign.radiusSm),
           color: Colors.white.withValues(alpha: 0.04),
           border: Border.all(
@@ -112,7 +113,8 @@ class FactCheckCard extends StatelessWidget {
                 Container(
                   padding:
                       const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-                  decoration: WBBoxDecoration(world: WBWorld.materie, 
+                  decoration: WBBoxDecoration(
+                    world: WBWorld.materie,
                     borderRadius: BorderRadius.circular(4),
                     color: color.withValues(alpha: 0.18),
                   ),

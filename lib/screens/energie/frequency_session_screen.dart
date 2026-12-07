@@ -240,7 +240,8 @@ class _FrequencySessionScreenState extends State<FrequencySessionScreen> {
       isScrollControlled: true,
       builder: (context) => Container(
         padding: const EdgeInsets.all(24),
-        decoration: const WBBoxDecoration(world: WBWorld.energie, 
+        decoration: const WBBoxDecoration(
+          world: WBWorld.energie,
           color: Color(0xFF1A1A2E),
           borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
         ),

@@ -38,7 +38,8 @@ class KbDesign {
     double opacity = 0.06,
     double radius = radiusMd,
   }) =>
-      WBBoxDecoration(world: WBWorld.materie, 
+      WBBoxDecoration(
+        world: WBWorld.materie,
         borderRadius: BorderRadius.circular(radius),
         gradient: LinearGradient(
           begin: Alignment.topLeft,
@@ -67,7 +68,8 @@ class KbDesign {
       );
 
   /// Hero-Decoration für Identitäts-Karte.
-  static BoxDecoration heroBox() => WBBoxDecoration(world: WBWorld.materie, 
+  static BoxDecoration heroBox() => WBBoxDecoration(
+        world: WBWorld.materie,
         borderRadius: BorderRadius.circular(radiusLg),
         gradient: const LinearGradient(
           begin: Alignment.topLeft,
@@ -95,7 +97,8 @@ class KbDesign {
   static Widget estimateBanner([String? note]) => Container(
         margin: const EdgeInsets.only(bottom: 12),
         padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
-        decoration: WBBoxDecoration(world: WBWorld.materie, 
+        decoration: WBBoxDecoration(
+          world: WBWorld.materie,
           borderRadius: BorderRadius.circular(radiusSm),
           color: const Color(0xFFFFB300).withValues(alpha: 0.10),
           border: Border.all(

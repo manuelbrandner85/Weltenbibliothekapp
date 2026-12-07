@@ -114,7 +114,8 @@ class _SherlockCardState extends State<SherlockCard> {
             children: [
               Expanded(
                 child: Container(
-                  decoration: WBBoxDecoration(world: WBWorld.materie, 
+                  decoration: WBBoxDecoration(
+                    world: WBWorld.materie,
                     borderRadius: BorderRadius.circular(10),
                     color: Colors.white.withValues(alpha: 0.05),
                     border: Border.all(
@@ -208,7 +209,8 @@ class _SherlockCardState extends State<SherlockCard> {
       borderRadius: BorderRadius.circular(8),
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-        decoration: WBBoxDecoration(world: WBWorld.materie, 
+        decoration: WBBoxDecoration(
+          world: WBWorld.materie,
           borderRadius: BorderRadius.circular(8),
           color: const Color(0xFF4DD0E1).withValues(alpha: 0.12),
           border: Border.all(

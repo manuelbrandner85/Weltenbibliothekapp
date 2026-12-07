@@ -18,7 +18,8 @@ class AiInsightCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      decoration: WBBoxDecoration(world: WBWorld.materie, 
+      decoration: WBBoxDecoration(
+        world: WBWorld.materie,
         borderRadius: BorderRadius.circular(KbDesign.radiusMd),
         gradient: LinearGradient(
           begin: Alignment.topLeft,

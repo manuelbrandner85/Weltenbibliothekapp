@@ -424,7 +424,8 @@ class _SymbolDetailSheetState extends State<_SymbolDetailSheet> {
               child: Container(
                 width: 40,
                 height: 4,
-                decoration: WBBoxDecoration(world: WBWorld.energie, 
+                decoration: WBBoxDecoration(
+                  world: WBWorld.energie,
                   color: Colors.white24,
                   borderRadius: BorderRadius.circular(2),
                 ),
@@ -448,7 +449,8 @@ class _SymbolDetailSheetState extends State<_SymbolDetailSheet> {
               child: Container(
                 padding:
                     const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
-                decoration: WBBoxDecoration(world: WBWorld.energie, 
+                decoration: WBBoxDecoration(
+                  world: WBWorld.energie,
                   color: widget.accent.withValues(alpha: 0.2),
                   borderRadius: BorderRadius.circular(12),
                 ),

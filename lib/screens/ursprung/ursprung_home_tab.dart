@@ -1068,7 +1068,8 @@ class _UrsprungHomeTabState extends State<UrsprungHomeTab> {
                         horizontal: 8,
                         vertical: 3,
                       ),
-                      decoration: WBBoxDecoration(world: WBWorld.ursprung, 
+                      decoration: WBBoxDecoration(
+                        world: WBWorld.ursprung,
                         color: _cyan.withValues(alpha: 0.2),
                         borderRadius: BorderRadius.circular(4),
                       ),
@@ -1089,7 +1090,8 @@ class _UrsprungHomeTabState extends State<UrsprungHomeTab> {
                           horizontal: 6,
                           vertical: 2,
                         ),
-                        decoration: WBBoxDecoration(world: WBWorld.ursprung, 
+                        decoration: WBBoxDecoration(
+                          world: WBWorld.ursprung,
                           gradient: const LinearGradient(
                             colors: [_cyan, _cyanAccent],
                           ),
@@ -1287,7 +1289,8 @@ class _UrsprungHomeTabState extends State<UrsprungHomeTab> {
   Widget _buildCompletionCard() {
     return Container(
       padding: const EdgeInsets.all(20),
-      decoration: WBBoxDecoration(world: WBWorld.ursprung, 
+      decoration: WBBoxDecoration(
+        world: WBWorld.ursprung,
         borderRadius: BorderRadius.circular(18),
         gradient: const LinearGradient(colors: [_cyan, _cyanAccent]),
       ),

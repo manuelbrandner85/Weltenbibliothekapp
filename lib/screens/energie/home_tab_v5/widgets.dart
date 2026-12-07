@@ -101,7 +101,8 @@ class _AdminBadge extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Container(
         padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-        decoration: WBBoxDecoration(world: WBWorld.energie, 
+        decoration: WBBoxDecoration(
+          world: WBWorld.energie,
           gradient: LinearGradient(
             colors: isRoot
                 ? [Colors.amber.shade700, Colors.orange.shade500]
@@ -156,7 +157,8 @@ class _Shimmer extends StatelessWidget {
   Widget build(BuildContext context) => Container(
         width: w,
         height: h,
-        decoration: WBBoxDecoration(world: WBWorld.energie, 
+        decoration: WBBoxDecoration(
+          world: WBWorld.energie,
           color: Colors.white.withValues(alpha: 0.05),
           borderRadius: BorderRadius.circular(r),
         ),
@@ -288,7 +290,8 @@ class _FeaturedArticleCard extends StatelessWidget {
                           horizontal: 8,
                           vertical: 3,
                         ),
-                        decoration: WBBoxDecoration(world: WBWorld.energie, 
+                        decoration: WBBoxDecoration(
+                          world: WBWorld.energie,
                           color: Colors.white.withValues(alpha: 0.06),
                           borderRadius: BorderRadius.circular(8),
                         ),
@@ -304,7 +307,8 @@ class _FeaturedArticleCard extends StatelessWidget {
                 const SizedBox(width: 8),
                 Container(
                   padding: const EdgeInsets.all(6),
-                  decoration: WBBoxDecoration(world: WBWorld.energie, 
+                  decoration: WBBoxDecoration(
+                    world: WBWorld.energie,
                     color: accent.withValues(alpha: 0.15),
                     borderRadius: BorderRadius.circular(8),
                   ),

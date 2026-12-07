@@ -570,8 +570,7 @@ class _SystemTabState extends State<_SystemTab> {
               style: ElevatedButton.styleFrom(
                 backgroundColor: widget.accent,
                 padding: const EdgeInsets.symmetric(vertical: 16),
-                shape: WBSlabShape(
-                    borderRadius: BorderRadius.circular(14)),
+                shape: WBSlabShape(borderRadius: BorderRadius.circular(14)),
                 elevation: 0,
               ),
             ),

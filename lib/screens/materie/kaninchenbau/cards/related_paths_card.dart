@@ -97,7 +97,8 @@ class _ChipTile extends StatelessWidget {
       onTap: onTap,
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
-        decoration: WBBoxDecoration(world: WBWorld.materie, 
+        decoration: WBBoxDecoration(
+          world: WBWorld.materie,
           gradient: LinearGradient(
             colors: [
               KbDesign.cardSurfaceAlt,

@@ -1372,7 +1372,8 @@ class _EnergieLiveChatScreenState extends State<EnergieLiveChatScreen>
                                     padding: const EdgeInsets.symmetric(
                                         horizontal: 12, vertical: 8),
                                     margin: const EdgeInsets.only(bottom: 8),
-                                    decoration: WBBoxDecoration(world: WBWorld.energie, 
+                                    decoration: WBBoxDecoration(
+                                      world: WBWorld.energie,
                                       color:
                                           Colors.black.withValues(alpha: 0.3),
                                       borderRadius: BorderRadius.circular(12),
@@ -1516,7 +1517,8 @@ class _EnergieLiveChatScreenState extends State<EnergieLiveChatScreen>
 
                                     // ➤ SEND / MIC BUTTON (swap bei Text-Eingabe)
                                     Container(
-                                      decoration: WBBoxDecoration(world: WBWorld.energie, 
+                                      decoration: WBBoxDecoration(
+                                        world: WBWorld.energie,
                                         gradient: LinearGradient(
                                           colors: _hasText
                                               ? [
@@ -1812,7 +1814,8 @@ class _EnergieLiveChatScreenState extends State<EnergieLiveChatScreen>
               width: 40,
               height: 4,
               margin: const EdgeInsets.only(bottom: 20),
-              decoration: WBBoxDecoration(world: WBWorld.energie, 
+              decoration: WBBoxDecoration(
+                world: WBWorld.energie,
                 color: Colors.white.withValues(alpha: 0.3),
                 borderRadius: BorderRadius.circular(2),
               ),
@@ -2190,7 +2193,8 @@ class _EnergieLiveChatScreenState extends State<EnergieLiveChatScreen>
             Container(
               width: 40,
               height: 4,
-              decoration: WBBoxDecoration(world: WBWorld.energie, 
+              decoration: WBBoxDecoration(
+                world: WBWorld.energie,
                 color: Colors.grey[600],
                 borderRadius: BorderRadius.circular(2),
               ),
@@ -2468,8 +2472,8 @@ class _EnergieLiveChatScreenState extends State<EnergieLiveChatScreen>
                     style: ElevatedButton.styleFrom(
                       backgroundColor: const Color(0xFF9B51E0),
                       foregroundColor: Colors.white,
-                      shape: WBSlabShape(
-                          borderRadius: BorderRadius.circular(12)),
+                      shape:
+                          WBSlabShape(borderRadius: BorderRadius.circular(12)),
                       padding: const EdgeInsets.symmetric(vertical: 14),
                     ),
                     onPressed: () {

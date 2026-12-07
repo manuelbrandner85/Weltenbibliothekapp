@@ -213,8 +213,7 @@ class _ArtifactCollectionScreenState extends State<ArtifactCollectionScreen>
                     ? color.withValues(alpha: 0.8)
                     : color.withValues(alpha: 0.2),
               ),
-              shape: WBSlabShape(
-                  borderRadius: BorderRadius.circular(12)),
+              shape: WBSlabShape(borderRadius: BorderRadius.circular(12)),
               onSelected: (_) => setState(() => _selectedRarity = r.$1),
             ),
           );
@@ -588,8 +587,7 @@ class _ArtifactCollectionScreenState extends State<ArtifactCollectionScreen>
                         : rarityCol.withValues(alpha: 0.3),
                     foregroundColor: isEquipped ? Colors.white70 : rarityCol,
                     padding: const EdgeInsets.symmetric(vertical: 14),
-                    shape: WBSlabShape(
-                        borderRadius: BorderRadius.circular(14)),
+                    shape: WBSlabShape(borderRadius: BorderRadius.circular(14)),
                   ),
                   icon: Icon(
                       isEquipped ? Icons.remove_circle_outline : Icons.shield),

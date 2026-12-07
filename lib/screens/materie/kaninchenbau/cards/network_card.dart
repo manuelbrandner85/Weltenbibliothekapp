@@ -71,8 +71,7 @@ class _NetworkCardState extends State<NetworkCard>
     final all = _effectiveNodes;
     if (all.length <= 17) return all;
     final own = all.where((n) => n.id.startsWith('g')).take(8).toList();
-    final rest =
-        all.where((n) => !n.id.startsWith('g')).take(17 - own.length);
+    final rest = all.where((n) => !n.id.startsWith('g')).take(17 - own.length);
     return [...rest, ...own];
   }
 
@@ -190,7 +189,8 @@ class _NetworkCardState extends State<NetworkCard>
                   child: Container(
                     padding:
                         const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-                    decoration: WBBoxDecoration(world: WBWorld.materie, 
+                    decoration: WBBoxDecoration(
+                      world: WBWorld.materie,
                       borderRadius: BorderRadius.circular(8),
                       color: KbDesign.neonRed.withValues(alpha: 0.18),
                       border: Border.all(
@@ -289,23 +289,25 @@ class _NetworkCardState extends State<NetworkCard>
         child: widget.failed && _sourceMode == 'wd'
             ? KbUnavailable(onRetry: widget.onRetry)
             : Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Icon(Icons.hub,
-                color: Colors.white.withValues(alpha: 0.18), size: 36),
-            const SizedBox(height: 10),
-            WBEmptyText(
-              'Keine Verbindungen gefunden',
-              style: TextStyle(color: Colors.white.withValues(alpha: 0.4)),
-            ),
-            const SizedBox(height: 4),
-            Text(
-              'Vielleicht hilft ein genauerer Name',
-              style: TextStyle(
-                  color: Colors.white.withValues(alpha: 0.25), fontSize: 11),
-            ),
-          ],
-        ),
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Icon(Icons.hub,
+                      color: Colors.white.withValues(alpha: 0.18), size: 36),
+                  const SizedBox(height: 10),
+                  WBEmptyText(
+                    'Keine Verbindungen gefunden',
+                    style:
+                        TextStyle(color: Colors.white.withValues(alpha: 0.4)),
+                  ),
+                  const SizedBox(height: 4),
+                  Text(
+                    'Vielleicht hilft ein genauerer Name',
+                    style: TextStyle(
+                        color: Colors.white.withValues(alpha: 0.25),
+                        fontSize: 11),
+                  ),
+                ],
+              ),
       );
 
   Widget _buildLoading() => Center(
@@ -354,7 +356,8 @@ class _NetworkCardState extends State<NetworkCard>
         borderRadius: BorderRadius.circular(6),
         child: Container(
           padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-          decoration: WBBoxDecoration(world: WBWorld.materie, 
+          decoration: WBBoxDecoration(
+            world: WBWorld.materie,
             color: active
                 ? KbDesign.neonRed.withValues(alpha: 0.22)
                 : Colors.white.withValues(alpha: 0.04),
@@ -522,7 +525,8 @@ class _NetworkCardState extends State<NetworkCard>
       children: clusters.entries.map((e) {
         return Container(
           padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-          decoration: WBBoxDecoration(world: WBWorld.materie, 
+          decoration: WBBoxDecoration(
+            world: WBWorld.materie,
             color: Colors.white.withValues(alpha: 0.05),
             borderRadius: BorderRadius.circular(10),
             border: Border.all(color: KbDesign.neonRed.withValues(alpha: 0.2)),
@@ -673,7 +677,8 @@ class _NodeBadge extends StatelessWidget {
           Container(
             constraints: BoxConstraints(maxWidth: size + 14),
             padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
-            decoration: WBBoxDecoration(world: WBWorld.materie, 
+            decoration: WBBoxDecoration(
+              world: WBWorld.materie,
               color: Colors.black.withValues(alpha: 0.55),
               borderRadius: BorderRadius.circular(8),
               border:

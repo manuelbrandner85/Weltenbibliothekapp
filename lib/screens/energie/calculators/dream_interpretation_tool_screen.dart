@@ -53,7 +53,8 @@ class _DreamInterpretationToolScreenState
     return WBScaffold(
       world: WBWorld.energie,
       backgroundColor: const Color(0xFF06040F),
-      appBar: AppBar(flexibleSpace: const WBAppBarWall(world: WBWorld.energie), 
+      appBar: AppBar(
+        flexibleSpace: const WBAppBarWall(world: WBWorld.energie),
         backgroundColor: Colors.white.withValues(alpha: 0.05),
         title: const Text('💭 Traumdeutung',
             style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
@@ -450,8 +451,7 @@ class _NewDreamTabState extends State<_NewDreamTab> {
                 backgroundColor: _kPurple,
                 foregroundColor: Colors.white,
                 padding: const EdgeInsets.symmetric(vertical: 14),
-                shape: WBSlabShape(
-                    borderRadius: BorderRadius.circular(12)),
+                shape: WBSlabShape(borderRadius: BorderRadius.circular(12)),
               ),
             ),
           ),
@@ -686,7 +686,8 @@ class _SymbolListTile extends StatelessWidget {
                 child: Container(
                   width: 40,
                   height: 4,
-                  decoration: WBBoxDecoration(world: WBWorld.energie, 
+                  decoration: WBBoxDecoration(
+                    world: WBWorld.energie,
                     color: Colors.white24,
                     borderRadius: BorderRadius.circular(2),
                   ),

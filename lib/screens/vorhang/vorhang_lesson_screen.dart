@@ -892,7 +892,8 @@ class _VorhangLessonScreenState extends State<VorhangLessonScreen> {
             children: [
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-                decoration: WBBoxDecoration(world: WBWorld.vorhang, 
+                decoration: WBBoxDecoration(
+                  world: WBWorld.vorhang,
                   color: _gold.withValues(alpha: 0.15),
                   borderRadius: BorderRadius.circular(4),
                 ),
@@ -1170,7 +1171,8 @@ class _VorhangLessonScreenState extends State<VorhangLessonScreen> {
                         ),
                       ),
                       Container(
-                        decoration: WBBoxDecoration(world: WBWorld.vorhang, 
+                        decoration: WBBoxDecoration(
+                          world: WBWorld.vorhang,
                           gradient: LinearGradient(
                             begin: Alignment.topCenter,
                             end: Alignment.bottomCenter,
@@ -1715,7 +1717,8 @@ class _QuickReviewScreenState extends State<_QuickReviewScreen> {
     return WBScaffold(
       world: WBWorld.vorhang,
       backgroundColor: _bg,
-      appBar: AppBar(flexibleSpace: const WBAppBarWall(world: WBWorld.vorhang), 
+      appBar: AppBar(
+        flexibleSpace: const WBAppBarWall(world: WBWorld.vorhang),
         backgroundColor: _bg,
         elevation: 0,
         iconTheme: IconThemeData(color: accent),

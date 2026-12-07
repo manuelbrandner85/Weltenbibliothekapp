@@ -903,7 +903,8 @@ class _ChakraResultCardState extends State<_ChakraResultCard> {
                     const SizedBox(height: 10),
                     Container(
                       padding: const EdgeInsets.all(10),
-                      decoration: WBBoxDecoration(world: WBWorld.energie, 
+                      decoration: WBBoxDecoration(
+                        world: WBWorld.energie,
                         color: color.withValues(alpha: 0.1),
                         borderRadius: BorderRadius.circular(10),
                       ),

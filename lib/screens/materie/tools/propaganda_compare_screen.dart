@@ -114,7 +114,8 @@ class _PropagandaCompareScreenState extends State<PropagandaCompareScreen> {
   Widget _card(Widget child) => Container(
         margin: const EdgeInsets.only(bottom: 12),
         padding: const EdgeInsets.all(16),
-        decoration: WBBoxDecoration(world: WBWorld.materie, 
+        decoration: WBBoxDecoration(
+          world: WBWorld.materie,
           color: _kSurface,
           borderRadius: BorderRadius.circular(12),
           border: Border.all(color: _kBorder),
@@ -157,7 +158,8 @@ class _PropagandaCompareScreenState extends State<PropagandaCompareScreen> {
     final techs = _techniques(r);
     return Container(
       padding: const EdgeInsets.all(12),
-      decoration: WBBoxDecoration(world: WBWorld.materie, 
+      decoration: WBBoxDecoration(
+        world: WBWorld.materie,
         color: _kBg,
         borderRadius: BorderRadius.circular(10),
         border: Border.all(color: _levelColor(level).withValues(alpha: 0.4)),
@@ -172,7 +174,8 @@ class _PropagandaCompareScreenState extends State<PropagandaCompareScreen> {
           Row(children: [
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-              decoration: WBBoxDecoration(world: WBWorld.materie, 
+              decoration: WBBoxDecoration(
+                world: WBWorld.materie,
                 color: _levelColor(level).withValues(alpha: 0.18),
                 borderRadius: BorderRadius.circular(20),
               ),
@@ -222,7 +225,8 @@ class _PropagandaCompareScreenState extends State<PropagandaCompareScreen> {
       }
     }
 
-    return WBScaffold(world: WBWorld.materie, 
+    return WBScaffold(
+      world: WBWorld.materie,
       backgroundColor: const Color(0xFF04080F),
       appBar: WBGlassAppBar(
         world: WBWorld.materie,
@@ -259,8 +263,7 @@ class _PropagandaCompareScreenState extends State<PropagandaCompareScreen> {
                   backgroundColor: _kAccent,
                   foregroundColor: Colors.white,
                   padding: const EdgeInsets.symmetric(vertical: 14),
-                  shape: WBSlabShape(
-                      borderRadius: BorderRadius.circular(8)),
+                  shape: WBSlabShape(borderRadius: BorderRadius.circular(8)),
                 ),
               ),
             ),

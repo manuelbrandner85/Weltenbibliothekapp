@@ -76,7 +76,8 @@ class _UrsprungTimelineScreenState extends State<UrsprungTimelineScreen> {
     return WBScaffold(
       world: WBWorld.ursprung,
       backgroundColor: _bgDeep,
-      appBar: AppBar(flexibleSpace: const WBAppBarWall(world: WBWorld.ursprung), 
+      appBar: AppBar(
+        flexibleSpace: const WBAppBarWall(world: WBWorld.ursprung),
         backgroundColor: _bgDeep,
         elevation: 0,
         iconTheme: const IconThemeData(color: _cyan),
@@ -255,7 +256,8 @@ class _UrsprungTimelineScreenState extends State<UrsprungTimelineScreen> {
                   Container(
                     padding:
                         const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
-                    decoration: WBBoxDecoration(world: WBWorld.ursprung, 
+                    decoration: WBBoxDecoration(
+                      world: WBWorld.ursprung,
                       color: color.withValues(alpha: 0.15),
                       borderRadius: BorderRadius.circular(6),
                     ),
@@ -344,7 +346,8 @@ class _TimelineDetailSheet extends StatelessWidget {
       maxChildSize: 0.95,
       expand: false,
       builder: (_, controller) => Container(
-        decoration: const WBBoxDecoration(world: WBWorld.ursprung, 
+        decoration: const WBBoxDecoration(
+          world: WBWorld.ursprung,
           color: _surface,
           borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
         ),
@@ -356,7 +359,8 @@ class _TimelineDetailSheet extends StatelessWidget {
               child: Container(
                 width: 40,
                 height: 4,
-                decoration: WBBoxDecoration(world: WBWorld.ursprung, 
+                decoration: WBBoxDecoration(
+                  world: WBWorld.ursprung,
                   color: accent.withValues(alpha: 0.5),
                   borderRadius: BorderRadius.circular(2),
                 ),
@@ -388,7 +392,8 @@ class _TimelineDetailSheet extends StatelessWidget {
             const SizedBox(height: 6),
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-              decoration: WBBoxDecoration(world: WBWorld.ursprung, 
+              decoration: WBBoxDecoration(
+                world: WBWorld.ursprung,
                 color: accent.withValues(alpha: 0.15),
                 borderRadius: BorderRadius.circular(8),
               ),
@@ -462,7 +467,8 @@ class _TimelineDetailSheet extends StatelessWidget {
         children: [
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-            decoration: WBBoxDecoration(world: WBWorld.ursprung, 
+            decoration: WBBoxDecoration(
+              world: WBWorld.ursprung,
               color: color.withValues(alpha: 0.2),
               borderRadius: BorderRadius.circular(6),
             ),

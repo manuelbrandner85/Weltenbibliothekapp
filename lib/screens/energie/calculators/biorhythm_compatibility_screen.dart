@@ -65,7 +65,8 @@ class _BiorhythmCompatibilityScreenState
     return WBScaffold(
       world: WBWorld.energie,
       backgroundColor: _bg,
-      appBar: AppBar(flexibleSpace: const WBAppBarWall(world: WBWorld.energie), 
+      appBar: AppBar(
+        flexibleSpace: const WBAppBarWall(world: WBWorld.energie),
         backgroundColor: _accent,
         title: const Row(children: [
           Text('📊', style: TextStyle(fontSize: 22)),
@@ -79,7 +80,8 @@ class _BiorhythmCompatibilityScreenState
         children: [
           Container(
             padding: const EdgeInsets.all(14),
-            decoration: WBBoxDecoration(world: WBWorld.energie, 
+            decoration: WBBoxDecoration(
+              world: WBWorld.energie,
               gradient: LinearGradient(
                   colors: [_accent.withValues(alpha: 0.4), _surface]),
               borderRadius: BorderRadius.circular(14),
@@ -161,7 +163,8 @@ class _BiorhythmCompatibilityScreenState
       children: [
         Container(
           padding: const EdgeInsets.all(20),
-          decoration: WBBoxDecoration(world: WBWorld.energie, 
+          decoration: WBBoxDecoration(
+            world: WBWorld.energie,
             gradient: RadialGradient(
                 colors: [_accent, _accent.withValues(alpha: 0.3)]),
             borderRadius: BorderRadius.circular(20),

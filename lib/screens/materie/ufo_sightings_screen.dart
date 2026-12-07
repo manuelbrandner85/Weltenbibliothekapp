@@ -266,8 +266,7 @@ class _UfoSightingsScreenState extends State<UfoSightingsScreen>
               style: ElevatedButton.styleFrom(
                 backgroundColor: _kAccent,
                 foregroundColor: Colors.white,
-                shape: WBSlabShape(
-                    borderRadius: BorderRadius.circular(10)),
+                shape: WBSlabShape(borderRadius: BorderRadius.circular(10)),
               ),
               onPressed: submitting
                   ? null
@@ -364,7 +363,8 @@ class _UfoSightingsScreenState extends State<UfoSightingsScreen>
           children: [
             Container(
               padding: const EdgeInsets.all(6),
-              decoration: WBBoxDecoration(world: WBWorld.materie, 
+              decoration: WBBoxDecoration(
+                world: WBWorld.materie,
                 color: _kAccent.withAlpha(30),
                 borderRadius: BorderRadius.circular(8),
               ),
@@ -525,7 +525,8 @@ class _UfoSightingsScreenState extends State<UfoSightingsScreen>
               children: [
                 Container(
                   padding: const EdgeInsets.all(8),
-                  decoration: WBBoxDecoration(world: WBWorld.materie, 
+                  decoration: WBBoxDecoration(
+                    world: WBWorld.materie,
                     color: _kAccent.withAlpha(25),
                     borderRadius: BorderRadius.circular(10),
                   ),
@@ -976,8 +977,7 @@ class _UfoSightingsScreenState extends State<UfoSightingsScreen>
                 backgroundColor: _kAccent,
                 foregroundColor: Colors.white,
                 padding: const EdgeInsets.symmetric(vertical: 13),
-                shape: WBSlabShape(
-                    borderRadius: BorderRadius.circular(10)),
+                shape: WBSlabShape(borderRadius: BorderRadius.circular(10)),
               ),
               icon: _loadingRadar
                   ? const SizedBox(

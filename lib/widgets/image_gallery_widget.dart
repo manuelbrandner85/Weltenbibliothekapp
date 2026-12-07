@@ -235,7 +235,8 @@ class _ImageGalleryFullscreenState extends State<ImageGalleryFullscreen> {
   Widget build(BuildContext context) {
     return WBScaffold(
       backgroundColor: Colors.black,
-      appBar: AppBar(flexibleSpace: const WBAppBarWall(), 
+      appBar: AppBar(
+        flexibleSpace: const WBAppBarWall(),
         backgroundColor: Colors.black,
         title: Column(
           crossAxisAlignment: CrossAxisAlignment.start,

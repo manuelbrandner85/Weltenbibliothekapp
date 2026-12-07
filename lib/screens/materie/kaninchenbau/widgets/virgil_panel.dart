@@ -364,7 +364,8 @@ class _VirgilPanelState extends State<VirgilPanel>
               child: Container(
                 padding:
                     const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
-                decoration: WBBoxDecoration(world: WBWorld.materie, 
+                decoration: WBBoxDecoration(
+                  world: WBWorld.materie,
                   borderRadius: BorderRadius.only(
                     topLeft: const Radius.circular(16),
                     topRight: const Radius.circular(16),
@@ -436,7 +437,8 @@ class _VirgilPanelState extends State<VirgilPanel>
           ),
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
-            decoration: WBBoxDecoration(world: WBWorld.materie, 
+            decoration: WBBoxDecoration(
+              world: WBWorld.materie,
               borderRadius: BorderRadius.circular(16),
               color: Colors.white.withValues(alpha: 0.06),
               border: Border.all(
@@ -473,7 +475,8 @@ class _VirgilPanelState extends State<VirgilPanel>
           Expanded(
             child: Container(
               constraints: const BoxConstraints(maxHeight: 120),
-              decoration: WBBoxDecoration(world: WBWorld.materie, 
+              decoration: WBBoxDecoration(
+                world: WBWorld.materie,
                 borderRadius: BorderRadius.circular(20),
                 color: Colors.white.withValues(alpha: 0.05),
                 border: Border.all(

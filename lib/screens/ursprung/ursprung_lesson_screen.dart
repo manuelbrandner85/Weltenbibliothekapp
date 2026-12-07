@@ -702,7 +702,8 @@ class _UrsprungLessonScreenState extends State<UrsprungLessonScreen> {
             children: [
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-                decoration: WBBoxDecoration(world: WBWorld.ursprung, 
+                decoration: WBBoxDecoration(
+                  world: WBWorld.ursprung,
                   color: _gold.withValues(alpha: 0.15),
                   borderRadius: BorderRadius.circular(4),
                 ),
@@ -965,7 +966,8 @@ class _UrsprungLessonScreenState extends State<UrsprungLessonScreen> {
                         ),
                       ),
                       Container(
-                        decoration: WBBoxDecoration(world: WBWorld.ursprung, 
+                        decoration: WBBoxDecoration(
+                          world: WBWorld.ursprung,
                           gradient: LinearGradient(
                             begin: Alignment.topCenter,
                             end: Alignment.bottomCenter,

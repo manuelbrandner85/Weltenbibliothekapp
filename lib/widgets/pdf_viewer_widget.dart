@@ -243,7 +243,8 @@ class PdfFullscreenViewer extends StatelessWidget {
 
     return WBScaffold(
       backgroundColor: Colors.black,
-      appBar: AppBar(flexibleSpace: const WBAppBarWall(), 
+      appBar: AppBar(
+        flexibleSpace: const WBAppBarWall(),
         backgroundColor: Colors.black,
         title: Text(
           title,

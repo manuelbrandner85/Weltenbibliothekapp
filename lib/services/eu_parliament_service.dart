@@ -36,7 +36,9 @@ class EuVote {
   bool get isAdopted => result.toUpperCase() == 'ADOPTED';
   String get resultLabel => isAdopted
       ? '✅ ANGENOMMEN'
-      : (result.toUpperCase() == 'REJECTED' ? '❌ ABGELEHNT' : (result.isEmpty ? 'OHNE ERGEBNIS' : result));
+      : (result.toUpperCase() == 'REJECTED'
+          ? '❌ ABGELEHNT'
+          : (result.isEmpty ? 'OHNE ERGEBNIS' : result));
   String get resultColor => isAdopted
       ? 'green'
       : (result.toUpperCase() == 'REJECTED' ? 'red' : 'amber');
@@ -183,7 +185,8 @@ class EuParliamentService {
       id: _int(raw['id']) ?? 0,
       title: (raw['display_title'] ?? raw['title'] ?? 'Abstimmung').toString(),
       description: raw['description']?.toString(),
-      date: DateTime.tryParse((raw['timestamp'] ?? raw['date'] ?? '').toString()),
+      date:
+          DateTime.tryParse((raw['timestamp'] ?? raw['date'] ?? '').toString()),
       result: raw['result']?.toString() ?? '',
       forVotes: _int(counts['FOR']),
       againstVotes: _int(counts['AGAINST']),

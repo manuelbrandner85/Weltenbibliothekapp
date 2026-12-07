@@ -91,7 +91,8 @@ class PubMedCard extends StatelessWidget {
         borderRadius: BorderRadius.circular(10),
         child: Container(
           padding: const EdgeInsets.all(12),
-          decoration: WBBoxDecoration(world: WBWorld.materie, 
+          decoration: WBBoxDecoration(
+            world: WBWorld.materie,
             color: Colors.white.withValues(alpha: 0.03),
             borderRadius: BorderRadius.circular(10),
             border: Border.all(color: _accent.withValues(alpha: 0.22)),
@@ -101,7 +102,8 @@ class PubMedCard extends StatelessWidget {
             Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 2),
-                decoration: WBBoxDecoration(world: WBWorld.materie, 
+                decoration: WBBoxDecoration(
+                  world: WBWorld.materie,
                   color: _accent.withValues(alpha: 0.18),
                   borderRadius: BorderRadius.circular(4),
                 ),
@@ -152,7 +154,8 @@ class PubMedCard extends StatelessWidget {
               const SizedBox(height: 3),
               Text('DOI: ${p.doi}',
                   style: TextStyle(
-                      color: Colors.white.withValues(alpha: 0.25), fontSize: 9)),
+                      color: Colors.white.withValues(alpha: 0.25),
+                      fontSize: 9)),
             ],
           ]),
         ),

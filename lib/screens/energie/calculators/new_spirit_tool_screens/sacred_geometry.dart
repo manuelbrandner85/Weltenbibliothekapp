@@ -60,7 +60,8 @@ class _SacredGeometryScreenState extends State<SacredGeometryScreen> {
         title: '🔯 Heilige Geometrie',
       ),
       body: Container(
-        decoration: WBBoxDecoration(world: WBWorld.energie, 
+        decoration: WBBoxDecoration(
+          world: WBWorld.energie,
           gradient: LinearGradient(
             colors: [Color(0xFF5E35B1), Color(0xFF000000)],
             begin: Alignment.topCenter,
@@ -74,7 +75,8 @@ class _SacredGeometryScreenState extends State<SacredGeometryScreen> {
               // Info Card
               Container(
                 padding: EdgeInsets.all(20),
-                decoration: WBBoxDecoration(world: WBWorld.energie, 
+                decoration: WBBoxDecoration(
+                  world: WBWorld.energie,
                   color: Colors.white.withValues(alpha: 0.1),
                   borderRadius: BorderRadius.circular(16),
                 ),

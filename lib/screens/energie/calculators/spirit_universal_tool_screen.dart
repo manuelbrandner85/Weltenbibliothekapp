@@ -177,7 +177,8 @@ class _SpiritUniversalToolScreenState extends State<SpiritUniversalToolScreen>
         flexibleSpace: AnimatedBuilder(
           animation: _bgCtrl,
           builder: (_, __) => Container(
-            decoration: WBBoxDecoration(world: WBWorld.energie, 
+            decoration: WBBoxDecoration(
+              world: WBWorld.energie,
               gradient: LinearGradient(
                 colors: [
                   widget.toolColor.withValues(alpha: 0.85),
@@ -288,7 +289,8 @@ class _SpiritUniversalToolScreenState extends State<SpiritUniversalToolScreen>
                           children: [
                             Container(
                               padding: const EdgeInsets.all(16),
-                              decoration: WBBoxDecoration(world: WBWorld.energie, 
+                              decoration: WBBoxDecoration(
+                                world: WBWorld.energie,
                                 color: widget.toolColor.withValues(alpha: 0.2),
                                 borderRadius: BorderRadius.circular(12),
                               ),

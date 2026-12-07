@@ -89,7 +89,8 @@ class _ImageAnalysisToolState extends State<ImageAnalysisTool> {
   Widget _card(Widget child) => Container(
         margin: const EdgeInsets.only(bottom: 12),
         padding: const EdgeInsets.all(16),
-        decoration: WBBoxDecoration(world: WBWorld.materie, 
+        decoration: WBBoxDecoration(
+          world: WBWorld.materie,
           color: _kSurface,
           borderRadius: BorderRadius.circular(12),
           border: Border.all(color: _kBorder, width: 1),
@@ -112,7 +113,8 @@ class _ImageAnalysisToolState extends State<ImageAnalysisTool> {
 
   @override
   Widget build(BuildContext context) {
-    return WBScaffold(world: WBWorld.materie, 
+    return WBScaffold(
+      world: WBWorld.materie,
       backgroundColor: const Color(0xFF04080F),
       appBar: WBGlassAppBar(
         world: WBWorld.materie,
@@ -181,8 +183,7 @@ class _ImageAnalysisToolState extends State<ImageAnalysisTool> {
                   backgroundColor: _kAccent,
                   foregroundColor: Colors.white,
                   padding: const EdgeInsets.symmetric(vertical: 14),
-                  shape: WBSlabShape(
-                      borderRadius: BorderRadius.circular(8)),
+                  shape: WBSlabShape(borderRadius: BorderRadius.circular(8)),
                 ),
               ),
             ),

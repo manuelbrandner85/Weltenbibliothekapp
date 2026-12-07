@@ -133,9 +133,9 @@ class KaninchenbauService {
     final names = {normalizeTopic(topic), topic};
     for (final name in names) {
       try {
-        final page = await kbGetJson(Uri.parse(
-            'https://de.wikipedia.org/api/rest_v1/page/summary/'
-            '${Uri.encodeComponent(name.replaceAll(' ', '_'))}')) as Map;
+        final page = await kbGetJson(
+            Uri.parse('https://de.wikipedia.org/api/rest_v1/page/summary/'
+                '${Uri.encodeComponent(name.replaceAll(' ', '_'))}')) as Map;
         final id = kbText(page['wikibase_item']);
         if (page['type'] == 'disambiguation' || !_isQid(id)) continue;
         final description = kbText(page['description']);
@@ -153,10 +153,10 @@ class KaninchenbauService {
       }
     }
     for (final name in names) {
-      final found = await kbGetJson(Uri.parse(
-          'https://www.wikidata.org/w/api.php?action=wbsearchentities'
-          '&search=${Uri.encodeQueryComponent(name)}'
-          '&language=de&uselang=de&limit=1&format=json&origin=*')) as Map;
+      final found = await kbGetJson(
+          Uri.parse('https://www.wikidata.org/w/api.php?action=wbsearchentities'
+              '&search=${Uri.encodeQueryComponent(name)}'
+              '&language=de&uselang=de&limit=1&format=json&origin=*')) as Map;
       for (final hit in (found['search'] as List? ?? const []).cast<Map>()) {
         final id = kbText(hit['id']);
         if (!_isQid(id)) continue;
@@ -335,10 +335,9 @@ LIMIT 1000
         id: known?.id ?? 'n${nodes.length}',
         label: label,
         type: known == null || known.type == 'concept' ? type : known.type,
-        weight:
-            known?.weight ?? 0.65 - (nodes.length * 0.015).clamp(0.0, 0.4),
-        imageUrl: known?.imageUrl ??
-            (img.isEmpty ? null : _commonsThumb(img, 96)),
+        weight: known?.weight ?? 0.65 - (nodes.length * 0.015).clamp(0.0, 0.4),
+        imageUrl:
+            known?.imageUrl ?? (img.isEmpty ? null : _commonsThumb(img, 96)),
       );
       final relation =
           _relations[value(row, 'prop').split('/').last] ?? 'verbunden';
@@ -464,17 +463,19 @@ LIMIT 1000
                 .map((g) => SourceItem(
                       title: g.webTitle,
                       url: g.webUrl,
-                      snippet: ['Guardian', if (g.sectionName != null) g.sectionName!]
-                          .join(' · '),
+                      snippet: [
+                        'Guardian',
+                        if (g.sectionName != null) g.sectionName!
+                      ].join(' · '),
                       lens: SourceLens.official,
                     ))
                 .toList();
           }),
           part('CrossRef', () async {
-            final data = await kbGetJson(Uri.parse(
-                'https://api.crossref.org/works?query=$q&rows=20'
-                '&select=title,author,published-print,DOI,publisher,'
-                'is-referenced-by-count')) as Map;
+            final data = await kbGetJson(
+                Uri.parse('https://api.crossref.org/works?query=$q&rows=20'
+                    '&select=title,author,published-print,DOI,publisher,'
+                    'is-referenced-by-count')) as Map;
             final message = data['message'] as Map;
             return (message['items'] as List)
                 .map((r) => CrossRefWork.fromJson(r as Map<String, dynamic>))
@@ -861,8 +862,7 @@ LIMIT 1000
       mentions[country] = (mentions[country] ?? 0) + 1;
       final title = kbText(a['title']).toLowerCase();
       final bad = ['crisis', 'attack', 'skandal', 'fraud'].any(title.contains);
-      final good =
-          ['breakthrough', 'success', 'progress'].any(title.contains);
+      final good = ['breakthrough', 'success', 'progress'].any(title.contains);
       tone[country] = (tone[country] ?? 0.0) +
           (bad
               ? -0.5
@@ -1258,8 +1258,8 @@ LIMIT 1000
   Future<List<FecCandidate>> fetchFec(String topic) =>
       loadKb('fec', topic, FecCandidate.fromJson);
 
-  Future<List<LittleSisEntity>> fetchLittleSis(String topic) => loadKb(
-      'littlesis', normalizeTopic(topic), LittleSisEntity.fromJson);
+  Future<List<LittleSisEntity>> fetchLittleSis(String topic) =>
+      loadKb('littlesis', normalizeTopic(topic), LittleSisEntity.fromJson);
 
   Future<List<EveryPolitician>> fetchEveryPolitician(String topic) =>
       loadKb('everypolitician', topic, EveryPolitician.fromJson);

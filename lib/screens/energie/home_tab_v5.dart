@@ -506,7 +506,8 @@ class _EnergieHomeTabV5State extends State<EnergieHomeTabV5>
               children: [
                 Container(
                   padding: const EdgeInsets.all(12),
-                  decoration: WBBoxDecoration(world: WBWorld.energie, 
+                  decoration: WBBoxDecoration(
+                    world: WBWorld.energie,
                     color: purple.withValues(alpha: 0.2),
                     borderRadius: BorderRadius.circular(14),
                   ),
@@ -725,7 +726,8 @@ class _EnergieHomeTabV5State extends State<EnergieHomeTabV5>
               ),
               // Fade to bg
               Container(
-                decoration: WBBoxDecoration(world: WBWorld.energie, 
+                decoration: WBBoxDecoration(
+                  world: WBWorld.energie,
                   gradient: LinearGradient(
                     begin: Alignment.topCenter,
                     end: Alignment.bottomCenter,
@@ -1416,7 +1418,8 @@ class _EnergieHomeTabV5State extends State<EnergieHomeTabV5>
                     horizontal: 8,
                     vertical: 3,
                   ),
-                  decoration: WBBoxDecoration(world: WBWorld.energie, 
+                  decoration: WBBoxDecoration(
+                    world: WBWorld.energie,
                     color: Colors.orange.withValues(alpha: 0.15),
                     borderRadius: BorderRadius.circular(8),
                   ),
@@ -1460,7 +1463,8 @@ class _EnergieHomeTabV5State extends State<EnergieHomeTabV5>
       animation: _auraCtrl,
       builder: (_, __) => Container(
         height: height,
-        decoration: WBBoxDecoration(world: WBWorld.energie, 
+        decoration: WBBoxDecoration(
+          world: WBWorld.energie,
           color: _card.withValues(alpha: 0.5 + _auraCtrl.value * 0.2),
           borderRadius: BorderRadius.circular(16),
         ),
@@ -1565,7 +1569,8 @@ class _EnergieHomeTabV5State extends State<EnergieHomeTabV5>
                       horizontal: 14,
                       vertical: 9,
                     ),
-                    decoration: WBBoxDecoration(world: WBWorld.energie, 
+                    decoration: WBBoxDecoration(
+                      world: WBWorld.energie,
                       gradient: const LinearGradient(
                         colors: [Color(0xFF6A1B9A), Color(0xFFAB47BC)],
                       ),

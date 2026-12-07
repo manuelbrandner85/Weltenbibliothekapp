@@ -103,7 +103,8 @@ class DocumentsCard extends StatelessWidget {
       child: Container(
         margin: const EdgeInsets.only(bottom: 10),
         padding: const EdgeInsets.all(12),
-        decoration: WBBoxDecoration(world: WBWorld.materie, 
+        decoration: WBBoxDecoration(
+          world: WBWorld.materie,
           borderRadius: BorderRadius.circular(KbDesign.radiusSm),
           color: Colors.white.withValues(alpha: 0.04),
           border: Border.all(
@@ -143,7 +144,8 @@ class DocumentsCard extends StatelessWidget {
             ),
             if (d.snippet != null && d.snippet!.isNotEmpty) ...[
               const SizedBox(height: 6),
-              KbExpandableText(d.snippet!,
+              KbExpandableText(
+                d.snippet!,
                 maxLines: 2,
                 style: TextStyle(
                   color: Colors.white.withValues(alpha: 0.55),
@@ -162,7 +164,8 @@ class DocumentsCard extends StatelessWidget {
     final color = _archiveColor(archive);
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
-      decoration: WBBoxDecoration(world: WBWorld.materie, 
+      decoration: WBBoxDecoration(
+        world: WBWorld.materie,
         borderRadius: BorderRadius.circular(4),
         color: color.withValues(alpha: 0.18),
         border: Border.all(color: color.withValues(alpha: 0.5), width: 0.7),

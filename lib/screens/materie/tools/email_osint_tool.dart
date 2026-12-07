@@ -101,7 +101,8 @@ class _EmailOsintToolState extends State<EmailOsintTool> {
   Widget _card(Widget child, {Color? border}) => Container(
         margin: const EdgeInsets.only(bottom: 12),
         padding: const EdgeInsets.all(16),
-        decoration: WBBoxDecoration(world: WBWorld.materie, 
+        decoration: WBBoxDecoration(
+          world: WBWorld.materie,
           color: _kSurface,
           borderRadius: BorderRadius.circular(12),
           border: Border.all(color: border ?? _kBorder),
@@ -114,7 +115,8 @@ class _EmailOsintToolState extends State<EmailOsintTool> {
     final r = _result;
     final count = (r?['breach_count'] as int?) ?? 0;
     final breaches = (r?['breaches'] as List?)?.cast<String>() ?? const [];
-    return WBScaffold(world: WBWorld.materie, 
+    return WBScaffold(
+      world: WBWorld.materie,
       backgroundColor: const Color(0xFF04080F),
       appBar: WBGlassAppBar(
         world: WBWorld.materie,
@@ -183,8 +185,7 @@ class _EmailOsintToolState extends State<EmailOsintTool> {
                   backgroundColor: _kAccent,
                   foregroundColor: Colors.white,
                   padding: const EdgeInsets.symmetric(vertical: 14),
-                  shape: WBSlabShape(
-                      borderRadius: BorderRadius.circular(8)),
+                  shape: WBSlabShape(borderRadius: BorderRadius.circular(8)),
                 ),
               ),
             ),
@@ -255,7 +256,8 @@ class _EmailOsintToolState extends State<EmailOsintTool> {
                         Container(
                           padding: const EdgeInsets.symmetric(
                               horizontal: 10, vertical: 5),
-                          decoration: WBBoxDecoration(world: WBWorld.materie, 
+                          decoration: WBBoxDecoration(
+                            world: WBWorld.materie,
                             color: _kAccent.withValues(alpha: 0.12),
                             borderRadius: BorderRadius.circular(20),
                             border: Border.all(

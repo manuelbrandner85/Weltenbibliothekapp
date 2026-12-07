@@ -79,14 +79,16 @@ class _CountryCompareToolState extends State<CountryCompareTool> {
 
   static List<Map<String, dynamic>>? _countries;
 
-  Future<List<Map<String, dynamic>>> _loadCountries() async =>
-      _countries ??= (await kbGetJson(
-              Uri.parse(
-                  'https://raw.githubusercontent.com/mledoze/countries/master/countries.json'),
-              seconds: 30) as List)
-          .whereType<Map>()
-          .map((e) => Map<String, dynamic>.from(e))
-          .toList();
+  Future<
+      List<
+          Map<String,
+              dynamic>>> _loadCountries() async => _countries ??= (await kbGetJson(
+          Uri.parse(
+              'https://raw.githubusercontent.com/mledoze/countries/master/countries.json'),
+          seconds: 30) as List)
+      .whereType<Map>()
+      .map((e) => Map<String, dynamic>.from(e))
+      .toList();
 
   /// Neuester Weltbank-Wert je Land (ISO-2) mit "value" und "date", null =
   /// Weltbank nicht erreichbar.
@@ -126,7 +128,7 @@ class _CountryCompareToolState extends State<CountryCompareTool> {
         if (mounted) {
           setState(() => _error =
               'Land „${first == null ? a : b}“ nicht gefunden. Bitte die '
-              'Schreibweise prüfen.');
+                  'Schreibweise prüfen.');
         }
         return;
       }
@@ -158,8 +160,8 @@ class _CountryCompareToolState extends State<CountryCompareTool> {
     } catch (e) {
       debugPrint('Ländervergleich: $e');
       if (mounted) {
-        setState(() => _error =
-            'Quelle gerade nicht erreichbar. Bitte erneut versuchen.');
+        setState(() =>
+            _error = 'Quelle gerade nicht erreichbar. Bitte erneut versuchen.');
       }
     } finally {
       if (mounted) setState(() => _loading = false);
@@ -266,7 +268,8 @@ class _CountryCompareToolState extends State<CountryCompareTool> {
   Widget _card(Widget child) => Container(
         margin: const EdgeInsets.only(bottom: 12),
         padding: const EdgeInsets.all(16),
-        decoration: WBBoxDecoration(world: WBWorld.materie, 
+        decoration: WBBoxDecoration(
+          world: WBWorld.materie,
           color: _kSurface,
           borderRadius: BorderRadius.circular(12),
           border: Border.all(color: _kBorder),
@@ -329,7 +332,8 @@ class _CountryCompareToolState extends State<CountryCompareTool> {
   @override
   Widget build(BuildContext context) {
     final ready = _a != null && _b != null;
-    return WBScaffold(world: WBWorld.materie, 
+    return WBScaffold(
+      world: WBWorld.materie,
       backgroundColor: const Color(0xFF04080F),
       appBar: WBGlassAppBar(
         world: WBWorld.materie,
@@ -383,14 +387,14 @@ class _CountryCompareToolState extends State<CountryCompareTool> {
                   backgroundColor: _kAccent,
                   foregroundColor: Colors.white,
                   padding: const EdgeInsets.symmetric(vertical: 14),
-                  shape: WBSlabShape(
-                      borderRadius: BorderRadius.circular(8)),
+                  shape: WBSlabShape(borderRadius: BorderRadius.circular(8)),
                 ),
               ),
             ),
           ])),
           const OsintSourceBanner(
-            source: 'Stammdaten (Fläche, Hauptstadt, Sprachen, Währung) aus dem '
+            source:
+                'Stammdaten (Fläche, Hauptstadt, Sprachen, Währung) aus dem '
                 'offenen Länderverzeichnis, Einwohnerzahl und Gini-Index von '
                 'der Weltbank.',
             accent: _kAccent,

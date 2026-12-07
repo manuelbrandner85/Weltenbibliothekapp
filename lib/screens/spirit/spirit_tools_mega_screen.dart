@@ -268,8 +268,7 @@ class _RuneOracleScreenState extends State<RuneOracleScreen> {
             decoration: InputDecoration(
               labelText: 'Deine Frage',
               labelStyle: const TextStyle(color: Colors.white70),
-              border:
-                  WBInsetBorder(borderRadius: BorderRadius.circular(12)),
+              border: WBInsetBorder(borderRadius: BorderRadius.circular(12)),
             ),
           ),
           const SizedBox(height: 16),
@@ -337,7 +336,8 @@ class _RuneOracleScreenState extends State<RuneOracleScreen> {
                             Container(
                               padding: const EdgeInsets.symmetric(
                                   horizontal: 8, vertical: 4),
-                              decoration: WBBoxDecoration(world: WBWorld.energie, 
+                              decoration: WBBoxDecoration(
+                                world: WBWorld.energie,
                                 color: Colors.red.withValues(alpha: 0.3),
                                 borderRadius: BorderRadius.circular(8),
                               ),
@@ -440,7 +440,8 @@ class _AffirmationsScreenState extends State<AffirmationsScreen> {
             if (_currentAffirmation != null)
               Container(
                 padding: const EdgeInsets.all(24),
-                decoration: WBBoxDecoration(world: WBWorld.energie, 
+                decoration: WBBoxDecoration(
+                  world: WBWorld.energie,
                   gradient: LinearGradient(
                     colors: [
                       Colors.orange.withValues(alpha: 0.3),

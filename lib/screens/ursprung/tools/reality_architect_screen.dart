@@ -122,7 +122,8 @@ class _RealityArchitectScreenState extends State<RealityArchitectScreen> {
     return WBScaffold(
       world: WBWorld.ursprung,
       backgroundColor: _bgDeep,
-      appBar: AppBar(flexibleSpace: const WBAppBarWall(world: WBWorld.ursprung), 
+      appBar: AppBar(
+        flexibleSpace: const WBAppBarWall(world: WBWorld.ursprung),
         backgroundColor: _bgDeep,
         elevation: 0,
         iconTheme: const IconThemeData(color: _cyan),
@@ -519,7 +520,8 @@ class _ManifestationsTrackerState extends State<_ManifestationsTracker> {
                 child: Container(
                   width: 38,
                   height: 4,
-                  decoration: WBBoxDecoration(world: WBWorld.ursprung, 
+                  decoration: WBBoxDecoration(
+                    world: WBWorld.ursprung,
                     color: Colors.white.withValues(alpha: 0.25),
                     borderRadius: BorderRadius.circular(2),
                   ),
@@ -636,7 +638,8 @@ class _ManifestationsTrackerState extends State<_ManifestationsTracker> {
     return WBScaffold(
       world: WBWorld.ursprung,
       backgroundColor: _bgDeep,
-      appBar: AppBar(flexibleSpace: const WBAppBarWall(world: WBWorld.ursprung), 
+      appBar: AppBar(
+        flexibleSpace: const WBAppBarWall(world: WBWorld.ursprung),
         backgroundColor: _bgDeep,
         elevation: 0,
         iconTheme: const IconThemeData(color: _cyan),

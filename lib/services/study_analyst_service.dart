@@ -149,159 +149,157 @@ class StudyAnalystService {
   }
 
   Future<List<StudyPaper>> _searchSemantic(String q, {int limit = 20}) async {
-      final uri =
-          Uri.parse('https://api.semanticscholar.org/graph/v1/paper/search')
-              .replace(queryParameters: {
-        'query': q,
-        'limit': '$limit',
-        'fields':
-            'title,abstract,authors,year,citationCount,influentialCitationCount,tldr,venue,fieldsOfStudy,externalIds,publicationTypes',
-      });
-      final res = await http.get(uri,
-          headers: const {'Accept': 'application/json'}).timeout(_timeout);
-      if (res.statusCode != 200) {
-        throw http.ClientException('HTTP ${res.statusCode}', uri);
-      }
-      final data = jsonDecode(res.body) as Map<String, dynamic>;
-      final papers = (data['data'] as List?) ?? const [];
-      return papers.map((p) {
-        final m = p as Map<String, dynamic>;
-        final authors = ((m['authors'] as List?) ?? const [])
-            .map((a) => ((a as Map<String, dynamic>)['name'] as String?) ?? '')
-            .where((s) => s.isNotEmpty)
-            .toList();
-        final fields =
-            ((m['fieldsOfStudy'] as List?) ?? const []).cast<String>().toList();
-        final pubTypes = ((m['publicationTypes'] as List?) ?? const [])
-            .cast<String>()
-            .toList();
-        final tldr = (m['tldr'] as Map?)?.cast<String, dynamic>();
-        final tldrText = tldr?['text'] as String?;
-        final extIds =
-            (m['externalIds'] as Map?)?.cast<String, dynamic>() ?? const {};
-        final doi = extIds['DOI'] as String?;
-        final type = _detectStudyType(
-          '${m['title'] as String? ?? ''} ${m['abstract'] as String? ?? ''} ${pubTypes.join(' ')}',
-        );
-        final citation = (m['citationCount'] as int?) ?? 0;
-        final influential = (m['influentialCitationCount'] as int?) ?? 0;
-        final score = _qualityScore(
-          type: type,
-          year: m['year'] as int?,
-          citation: citation,
-          influential: influential,
-        );
-        return StudyPaper(
-          id: 'ss:${m['paperId']}',
-          source: 'semantic',
-          title: (m['title'] as String?) ?? '',
-          authors: authors,
-          abstractText: m['abstract'] as String?,
-          year: m['year'] as int?,
-          journal: (m['venue'] as String?)?.toString(),
-          citationCount: citation,
-          influentialCitationCount: influential,
-          tldr: tldrText,
-          fields: fields,
-          doi: doi,
-          url: doi != null && doi.isNotEmpty
-              ? 'https://doi.org/$doi'
-              : 'https://www.semanticscholar.org/paper/${m['paperId']}',
-          studyType: type,
-          sampleSize: _extractSampleSize(m['abstract'] as String? ?? ''),
-          qualityScore: score,
-          raw: m,
-        );
-      }).toList();
+    final uri =
+        Uri.parse('https://api.semanticscholar.org/graph/v1/paper/search')
+            .replace(queryParameters: {
+      'query': q,
+      'limit': '$limit',
+      'fields':
+          'title,abstract,authors,year,citationCount,influentialCitationCount,tldr,venue,fieldsOfStudy,externalIds,publicationTypes',
+    });
+    final res = await http.get(uri,
+        headers: const {'Accept': 'application/json'}).timeout(_timeout);
+    if (res.statusCode != 200) {
+      throw http.ClientException('HTTP ${res.statusCode}', uri);
+    }
+    final data = jsonDecode(res.body) as Map<String, dynamic>;
+    final papers = (data['data'] as List?) ?? const [];
+    return papers.map((p) {
+      final m = p as Map<String, dynamic>;
+      final authors = ((m['authors'] as List?) ?? const [])
+          .map((a) => ((a as Map<String, dynamic>)['name'] as String?) ?? '')
+          .where((s) => s.isNotEmpty)
+          .toList();
+      final fields =
+          ((m['fieldsOfStudy'] as List?) ?? const []).cast<String>().toList();
+      final pubTypes = ((m['publicationTypes'] as List?) ?? const [])
+          .cast<String>()
+          .toList();
+      final tldr = (m['tldr'] as Map?)?.cast<String, dynamic>();
+      final tldrText = tldr?['text'] as String?;
+      final extIds =
+          (m['externalIds'] as Map?)?.cast<String, dynamic>() ?? const {};
+      final doi = extIds['DOI'] as String?;
+      final type = _detectStudyType(
+        '${m['title'] as String? ?? ''} ${m['abstract'] as String? ?? ''} ${pubTypes.join(' ')}',
+      );
+      final citation = (m['citationCount'] as int?) ?? 0;
+      final influential = (m['influentialCitationCount'] as int?) ?? 0;
+      final score = _qualityScore(
+        type: type,
+        year: m['year'] as int?,
+        citation: citation,
+        influential: influential,
+      );
+      return StudyPaper(
+        id: 'ss:${m['paperId']}',
+        source: 'semantic',
+        title: (m['title'] as String?) ?? '',
+        authors: authors,
+        abstractText: m['abstract'] as String?,
+        year: m['year'] as int?,
+        journal: (m['venue'] as String?)?.toString(),
+        citationCount: citation,
+        influentialCitationCount: influential,
+        tldr: tldrText,
+        fields: fields,
+        doi: doi,
+        url: doi != null && doi.isNotEmpty
+            ? 'https://doi.org/$doi'
+            : 'https://www.semanticscholar.org/paper/${m['paperId']}',
+        studyType: type,
+        sampleSize: _extractSampleSize(m['abstract'] as String? ?? ''),
+        qualityScore: score,
+        raw: m,
+      );
+    }).toList();
   }
 
   Future<List<StudyPaper>> _searchPubMed(String q, {int limit = 20}) async {
-      // 1. ESearch: get IDs
-      final searchUri = Uri.parse(
-              'https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi')
-          .replace(queryParameters: {
-        'db': 'pubmed',
-        'term': q,
-        'retmode': 'json',
-        'retmax': '$limit',
-        'sort': 'relevance',
-      });
-      final searchRes = await http.get(searchUri,
-          headers: const {'Accept': 'application/json'}).timeout(_timeout);
-      if (searchRes.statusCode != 200) {
-        throw http.ClientException('HTTP ${searchRes.statusCode}', searchUri);
-      }
-      final searchData = jsonDecode(searchRes.body) as Map<String, dynamic>;
-      final esr =
-          (searchData['esearchresult'] as Map?)?.cast<String, dynamic>();
-      final ids = ((esr?['idlist'] as List?) ?? const []).cast<String>();
-      if (ids.isEmpty) return const [];
+    // 1. ESearch: get IDs
+    final searchUri =
+        Uri.parse('https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi')
+            .replace(queryParameters: {
+      'db': 'pubmed',
+      'term': q,
+      'retmode': 'json',
+      'retmax': '$limit',
+      'sort': 'relevance',
+    });
+    final searchRes = await http.get(searchUri,
+        headers: const {'Accept': 'application/json'}).timeout(_timeout);
+    if (searchRes.statusCode != 200) {
+      throw http.ClientException('HTTP ${searchRes.statusCode}', searchUri);
+    }
+    final searchData = jsonDecode(searchRes.body) as Map<String, dynamic>;
+    final esr = (searchData['esearchresult'] as Map?)?.cast<String, dynamic>();
+    final ids = ((esr?['idlist'] as List?) ?? const []).cast<String>();
+    if (ids.isEmpty) return const [];
 
-      // 2. ESummary: details
-      final sumUri = Uri.parse(
-              'https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi')
-          .replace(queryParameters: {
-        'db': 'pubmed',
-        'id': ids.join(','),
-        'retmode': 'json',
-      });
-      final sumRes = await http.get(sumUri,
-          headers: const {'Accept': 'application/json'}).timeout(_timeout);
-      if (sumRes.statusCode != 200) {
-        throw http.ClientException('HTTP ${sumRes.statusCode}', sumUri);
-      }
-      final sumData = jsonDecode(sumRes.body) as Map<String, dynamic>;
-      final result =
-          (sumData['result'] as Map?)?.cast<String, dynamic>() ?? const {};
-      return ids
-          .map((id) {
-            final m = (result[id] as Map?)?.cast<String, dynamic>();
-            if (m == null) return null;
-            final authors = ((m['authors'] as List?) ?? const [])
-                .map((a) =>
-                    ((a as Map<String, dynamic>)['name'] as String?) ?? '')
-                .where((s) => s.isNotEmpty)
-                .toList();
-            final yearStr = m['pubdate'] as String? ?? '';
-            final yearMatch = RegExp(r'(\d{4})').firstMatch(yearStr);
-            final year =
-                yearMatch != null ? int.tryParse(yearMatch.group(1)!) : null;
-            final pubTypeList =
-                ((m['pubtype'] as List?) ?? const []).cast<String>();
-            final fullTitle = m['title'] as String? ?? '';
-            final type =
-                _detectStudyType('$fullTitle ${pubTypeList.join(" ")}');
-            final score = _qualityScore(
-              type: type,
-              year: year,
-              citation: null,
-              influential: null,
-            );
-            return StudyPaper(
-              id: 'pm:$id',
-              source: 'pubmed',
-              title: fullTitle.replaceAll(RegExp(r'<[^>]+>'), ''),
-              authors: authors,
-              abstractText: null, // ESummary hat keinen Abstract, müsste efetch
-              year: year,
-              journal: m['fulljournalname'] as String?,
-              citationCount: null,
-              influentialCitationCount: null,
-              tldr: null,
-              fields: const [],
-              doi: ((m['articleids'] as List?) ?? const [])
-                  .cast<Map>()
-                  .firstWhere((x) => x['idtype'] == 'doi',
-                      orElse: () => {})['value'] as String?,
-              url: 'https://pubmed.ncbi.nlm.nih.gov/$id/',
-              studyType: type,
-              sampleSize: null,
-              qualityScore: score,
-              raw: m,
-            );
-          })
-          .whereType<StudyPaper>()
-          .toList();
+    // 2. ESummary: details
+    final sumUri =
+        Uri.parse('https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi')
+            .replace(queryParameters: {
+      'db': 'pubmed',
+      'id': ids.join(','),
+      'retmode': 'json',
+    });
+    final sumRes = await http.get(sumUri,
+        headers: const {'Accept': 'application/json'}).timeout(_timeout);
+    if (sumRes.statusCode != 200) {
+      throw http.ClientException('HTTP ${sumRes.statusCode}', sumUri);
+    }
+    final sumData = jsonDecode(sumRes.body) as Map<String, dynamic>;
+    final result =
+        (sumData['result'] as Map?)?.cast<String, dynamic>() ?? const {};
+    return ids
+        .map((id) {
+          final m = (result[id] as Map?)?.cast<String, dynamic>();
+          if (m == null) return null;
+          final authors = ((m['authors'] as List?) ?? const [])
+              .map(
+                  (a) => ((a as Map<String, dynamic>)['name'] as String?) ?? '')
+              .where((s) => s.isNotEmpty)
+              .toList();
+          final yearStr = m['pubdate'] as String? ?? '';
+          final yearMatch = RegExp(r'(\d{4})').firstMatch(yearStr);
+          final year =
+              yearMatch != null ? int.tryParse(yearMatch.group(1)!) : null;
+          final pubTypeList =
+              ((m['pubtype'] as List?) ?? const []).cast<String>();
+          final fullTitle = m['title'] as String? ?? '';
+          final type = _detectStudyType('$fullTitle ${pubTypeList.join(" ")}');
+          final score = _qualityScore(
+            type: type,
+            year: year,
+            citation: null,
+            influential: null,
+          );
+          return StudyPaper(
+            id: 'pm:$id',
+            source: 'pubmed',
+            title: fullTitle.replaceAll(RegExp(r'<[^>]+>'), ''),
+            authors: authors,
+            abstractText: null, // ESummary hat keinen Abstract, müsste efetch
+            year: year,
+            journal: m['fulljournalname'] as String?,
+            citationCount: null,
+            influentialCitationCount: null,
+            tldr: null,
+            fields: const [],
+            doi: ((m['articleids'] as List?) ?? const [])
+                .cast<Map>()
+                .firstWhere((x) => x['idtype'] == 'doi',
+                    orElse: () => {})['value'] as String?,
+            url: 'https://pubmed.ncbi.nlm.nih.gov/$id/',
+            studyType: type,
+            sampleSize: null,
+            qualityScore: score,
+            raw: m,
+          );
+        })
+        .whereType<StudyPaper>()
+        .toList();
   }
 
   // Detect study type from text (title + abstract + pubtypes)

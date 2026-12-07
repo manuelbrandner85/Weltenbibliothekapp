@@ -110,7 +110,8 @@ class PowerRelationsCard extends StatelessWidget {
       child: Container(
         margin: const EdgeInsets.only(bottom: 10),
         padding: const EdgeInsets.all(12),
-        decoration: WBBoxDecoration(world: WBWorld.materie, 
+        decoration: WBBoxDecoration(
+          world: WBWorld.materie,
           borderRadius: BorderRadius.circular(KbDesign.radiusSm),
           color: Colors.white.withValues(alpha: 0.04),
           border: Border.all(
@@ -135,7 +136,8 @@ class PowerRelationsCard extends StatelessWidget {
                 Container(
                   padding:
                       const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
-                  decoration: WBBoxDecoration(world: WBWorld.materie, 
+                  decoration: WBBoxDecoration(
+                    world: WBWorld.materie,
                     borderRadius: BorderRadius.circular(4),
                     color: const Color(0xFFFF8A65).withValues(alpha: 0.18),
                   ),
@@ -164,7 +166,8 @@ class PowerRelationsCard extends StatelessWidget {
             ),
             if (r.description.isNotEmpty) ...[
               const SizedBox(height: 6),
-              KbExpandableText(r.description,
+              KbExpandableText(
+                r.description,
                 maxLines: 2,
                 style: TextStyle(
                   color: Colors.white.withValues(alpha: 0.6),

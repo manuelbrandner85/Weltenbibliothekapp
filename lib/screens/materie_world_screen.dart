@@ -246,7 +246,8 @@ class _MaterieWorldScreenState extends ConsumerState<MaterieWorldScreen>
               Container(
                 width: 40,
                 height: 4,
-                decoration: WBBoxDecoration(world: WBWorld.materie, 
+                decoration: WBBoxDecoration(
+                  world: WBWorld.materie,
                   color: Colors.white24,
                   borderRadius: BorderRadius.circular(2),
                 ),
@@ -320,7 +321,8 @@ class _CosmicBackground extends StatelessWidget {
         children: [
           // Tief-cosmic Gradient (Basis)
           const DecoratedBox(
-            decoration: WBBoxDecoration(world: WBWorld.materie, 
+            decoration: WBBoxDecoration(
+              world: WBWorld.materie,
               gradient: LinearGradient(
                 begin: Alignment.topCenter,
                 end: Alignment.bottomCenter,
@@ -334,7 +336,8 @@ class _CosmicBackground extends StatelessWidget {
           ),
           // Welt-Ambient (radial vom oberen Drittel)
           DecoratedBox(
-            decoration: WBBoxDecoration(world: WBWorld.materie, 
+            decoration: WBBoxDecoration(
+              world: WBWorld.materie,
               gradient: RadialGradient(
                 center: const Alignment(0, -0.7),
                 radius: 1.2,

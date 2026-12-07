@@ -209,8 +209,7 @@ class WBBoxDecoration extends BoxDecoration {
       borderRadius == null &&
       image == null &&
       backgroundBlendMode == null &&
-      gradient!.colors
-          .every((c) => c.a > 0.95 && c.computeLuminance() < 0.22);
+      gradient!.colors.every((c) => c.a > 0.95 && c.computeLuminance() < 0.22);
 
   @override
   BoxPainter createBoxPainter([VoidCallback? onChanged]) {
@@ -224,8 +223,7 @@ class WBBoxDecoration extends BoxDecoration {
 /// Metal rim: only its straight parts are stretched.
 void _paintFrame(Canvas canvas, Rect rect, double radius, ui.Image frame) {
   const corner = 63.0; // px in the frame picture
-  final k =
-      math.min(radius / 20, rect.shortestSide * 3 / (2 * corner + 4)) / 3;
+  final k = math.min(radius / 20, rect.shortestSide * 3 / (2 * corner + 4)) / 3;
   canvas
     ..save()
     ..translate(rect.left, rect.top)
@@ -271,8 +269,8 @@ class _SlabPainter extends BoxPainter {
     }
 
     final rect = offset & size;
-    final radius = math.min(
-        framed ? (d._radius ?? 18) : 0.0, size.shortestSide / 2);
+    final radius =
+        math.min(framed ? (d._radius ?? 18) : 0.0, size.shortestSide / 2);
     final rr = (d.borderRadius! as BorderRadius).toRRect(rect).scaleRadii();
     final fill = d._fill!;
 
@@ -608,7 +606,8 @@ class WBSlabShape extends RoundedRectangleBorder {
   const WBSlabShape({super.side, super.borderRadius});
 
   @override
-  WBSlabShape copyWith({BorderSide? side, BorderRadiusGeometry? borderRadius}) =>
+  WBSlabShape copyWith(
+          {BorderSide? side, BorderRadiusGeometry? borderRadius}) =>
       WBSlabShape(
         side: side ?? this.side,
         borderRadius: borderRadius ?? this.borderRadius,
@@ -632,8 +631,8 @@ class WBSlabShape extends RoundedRectangleBorder {
       return;
     }
     if (!sheet) {
-      _paintFrame(canvas, rect, math.min(r.topLeft.x, rect.shortestSide / 2),
-          frame);
+      _paintFrame(
+          canvas, rect, math.min(r.topLeft.x, rect.shortestSide / 2), frame);
       return;
     }
     canvas

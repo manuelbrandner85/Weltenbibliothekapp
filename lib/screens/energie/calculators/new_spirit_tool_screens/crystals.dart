@@ -87,7 +87,8 @@ class _CrystalDatabaseScreenState extends State<CrystalDatabaseScreen> {
         ],
       ),
       body: Container(
-        decoration: WBBoxDecoration(world: WBWorld.energie, 
+        decoration: WBBoxDecoration(
+          world: WBWorld.energie,
           gradient: LinearGradient(
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,

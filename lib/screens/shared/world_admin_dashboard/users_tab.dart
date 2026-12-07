@@ -264,8 +264,7 @@ class _UsersTabState extends State<_UsersTab> {
             onPressed: () => Navigator.pop(context, true),
             style: ElevatedButton.styleFrom(
               backgroundColor: confirmColor ?? Colors.red,
-              shape: WBSlabShape(
-                  borderRadius: BorderRadius.circular(10)),
+              shape: WBSlabShape(borderRadius: BorderRadius.circular(10)),
             ),
             child:
                 const Text('Bestätigen', style: TextStyle(color: Colors.white)),
@@ -402,8 +401,7 @@ class _UsersTabState extends State<_UsersTab> {
       builder: (ctx) => StatefulBuilder(
         builder: (ctx2, setDs) => WBAlertDialog(
           backgroundColor: const Color(0xFF12121E),
-          shape:
-              WBSlabShape(borderRadius: BorderRadius.circular(20)),
+          shape: WBSlabShape(borderRadius: BorderRadius.circular(20)),
           title: const Row(children: [
             Icon(Icons.volume_off_rounded, color: Colors.blueGrey, size: 20),
             SizedBox(width: 8),
@@ -520,8 +518,7 @@ class _UsersTabState extends State<_UsersTab> {
       builder: (ctx) => StatefulBuilder(
         builder: (ctx2, setDs) => WBAlertDialog(
           backgroundColor: const Color(0xFF12121E),
-          shape:
-              WBSlabShape(borderRadius: BorderRadius.circular(20)),
+          shape: WBSlabShape(borderRadius: BorderRadius.circular(20)),
           title: Row(children: [
             Container(
               padding: const EdgeInsets.all(7),
@@ -668,8 +665,7 @@ class _UsersTabState extends State<_UsersTab> {
                   const Text('Sperren', style: TextStyle(color: Colors.white)),
               style: ElevatedButton.styleFrom(
                 backgroundColor: Colors.redAccent,
-                shape: WBSlabShape(
-                    borderRadius: BorderRadius.circular(10)),
+                shape: WBSlabShape(borderRadius: BorderRadius.circular(10)),
               ),
             ),
           ],
@@ -718,8 +714,7 @@ class _UsersTabState extends State<_UsersTab> {
             return StatefulBuilder(
               builder: (ctx2, setDs) => WBAlertDialog(
                 backgroundColor: const Color(0xFF12121E),
-                shape: WBSlabShape(
-                    borderRadius: BorderRadius.circular(20)),
+                shape: WBSlabShape(borderRadius: BorderRadius.circular(20)),
                 title: Row(children: [
                   const Icon(Icons.warning_amber_rounded,
                       color: Colors.orangeAccent, size: 20),
@@ -776,8 +771,8 @@ class _UsersTabState extends State<_UsersTab> {
                         style: TextStyle(color: Colors.white)),
                     style: ElevatedButton.styleFrom(
                       backgroundColor: Colors.orange.shade800,
-                      shape: WBSlabShape(
-                          borderRadius: BorderRadius.circular(10)),
+                      shape:
+                          WBSlabShape(borderRadius: BorderRadius.circular(10)),
                     ),
                   ),
                 ],
@@ -1248,8 +1243,7 @@ class _UsersTabState extends State<_UsersTab> {
       builder: (dialogCtx) => StatefulBuilder(
         builder: (ctx, setDialogState) => WBAlertDialog(
           backgroundColor: const Color(0xFF12121E),
-          shape:
-              WBSlabShape(borderRadius: BorderRadius.circular(20)),
+          shape: WBSlabShape(borderRadius: BorderRadius.circular(20)),
           title: Row(children: [
             Container(
               padding: const EdgeInsets.all(7),
@@ -1412,8 +1406,7 @@ class _UsersTabState extends State<_UsersTab> {
                   const Text('Vergeben', style: TextStyle(color: Colors.white)),
               style: ElevatedButton.styleFrom(
                 backgroundColor: const Color(0xFFFFC107),
-                shape: WBSlabShape(
-                    borderRadius: BorderRadius.circular(10)),
+                shape: WBSlabShape(borderRadius: BorderRadius.circular(10)),
               ),
             ),
           ],

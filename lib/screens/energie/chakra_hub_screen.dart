@@ -440,7 +440,8 @@ class _BodyDiagramColumn extends StatelessWidget {
             Container(
               width: 2,
               height: 22,
-              decoration: WBBoxDecoration(world: WBWorld.energie, 
+              decoration: WBBoxDecoration(
+                world: WBWorld.energie,
                 gradient: LinearGradient(
                   begin: Alignment.topCenter,
                   end: Alignment.bottomCenter,
@@ -733,7 +734,8 @@ class _ChakraCard extends StatelessWidget {
                         horizontal: 8,
                         vertical: 4,
                       ),
-                      decoration: WBBoxDecoration(world: WBWorld.energie, 
+                      decoration: WBBoxDecoration(
+                        world: WBWorld.energie,
                         color: info.color.withValues(alpha: 0.15),
                         borderRadius: BorderRadius.circular(8),
                       ),

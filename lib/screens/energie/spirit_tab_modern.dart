@@ -975,7 +975,8 @@ class _SpiritTabModernState extends State<SpiritTabModern>
         letterSpacing: 0.1,
         height: 1.25,
       ),
-      child: WBScaffold(world: WBWorld.energie, 
+      child: WBScaffold(
+        world: WBWorld.energie,
         backgroundColor: _bg,
         // v119: Spirit-Tools koennen vom Admin komplett gesperrt werden.
         body: RestrictionGate(
@@ -1348,7 +1349,8 @@ class _SpiritTabModernState extends State<SpiritTabModern>
     return WBPressable(
       onTap: () => _openTool(tool),
       child: DecoratedBox(
-        decoration: WBBoxDecoration(world: WBWorld.energie, 
+        decoration: WBBoxDecoration(
+          world: WBWorld.energie,
           borderRadius: BorderRadius.circular(20),
           boxShadow: const [
             BoxShadow(
@@ -1381,7 +1383,8 @@ class _SpiritTabModernState extends State<SpiritTabModern>
               Padding(
                 padding: const EdgeInsets.all(1.5),
                 child: DecoratedBox(
-                  decoration: WBBoxDecoration(world: WBWorld.energie, 
+                  decoration: WBBoxDecoration(
+                    world: WBWorld.energie,
                     borderRadius: BorderRadius.circular(19),
                     gradient: const LinearGradient(
                       begin: Alignment.topCenter,

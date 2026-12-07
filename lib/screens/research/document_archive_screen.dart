@@ -51,7 +51,8 @@ class _DocumentArchiveScreenState extends State<DocumentArchiveScreen>
   Widget build(BuildContext context) {
     return WBScaffold(
       backgroundColor: _bg,
-      appBar: AppBar(flexibleSpace: const WBAppBarWall(), 
+      appBar: AppBar(
+        flexibleSpace: const WBAppBarWall(),
         backgroundColor: _surface,
         title: const Text('DOKUMENTEN-ARCHIV',
             style: TextStyle(

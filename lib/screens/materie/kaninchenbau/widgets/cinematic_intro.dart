@@ -325,7 +325,8 @@ class _CinematicIntroState extends State<CinematicIntro>
             duration: const Duration(milliseconds: 400),
             opacity: _typewriterDone ? 1.0 : 0.0,
             child: Container(
-              decoration: WBBoxDecoration(world: WBWorld.materie, 
+              decoration: WBBoxDecoration(
+                world: WBWorld.materie,
                 borderRadius: BorderRadius.circular(16),
                 gradient: const LinearGradient(
                   begin: Alignment.topCenter,
@@ -630,7 +631,8 @@ class _CinematicIntroState extends State<CinematicIntro>
           child: Container(
             width: double.infinity,
             padding: const EdgeInsets.symmetric(vertical: 10),
-            decoration: WBBoxDecoration(world: WBWorld.materie, 
+            decoration: WBBoxDecoration(
+              world: WBWorld.materie,
               borderRadius: BorderRadius.circular(10),
               border: Border.all(
                   color: KbDesign.neonRedSoft.withValues(alpha: 0.35)),
@@ -689,7 +691,8 @@ class _SuggestionChipState extends State<_SuggestionChip> {
         child: AnimatedContainer(
           duration: const Duration(milliseconds: 200),
           padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
-          decoration: WBBoxDecoration(world: WBWorld.materie, 
+          decoration: WBBoxDecoration(
+            world: WBWorld.materie,
             borderRadius: BorderRadius.circular(20),
             color: _hover
                 ? KbDesign.neonRed.withValues(alpha: 0.18)
@@ -728,4 +731,3 @@ class _SuggestionChipState extends State<_SuggestionChip> {
 // ═══════════════════════════════════════════════════════════════
 // PAINTERS
 // ═══════════════════════════════════════════════════════════════
-

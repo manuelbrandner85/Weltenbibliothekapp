@@ -1158,7 +1158,8 @@ class _AstralEntryCard extends StatelessWidget {
       background: Container(
         alignment: Alignment.centerRight,
         padding: const EdgeInsets.only(right: 20),
-        decoration: WBBoxDecoration(world: WBWorld.energie, 
+        decoration: WBBoxDecoration(
+          world: WBWorld.energie,
           color: Colors.red.withValues(alpha: 0.15),
           borderRadius: BorderRadius.circular(16),
         ),
@@ -1230,7 +1231,8 @@ class _AstralEntryCard extends StatelessWidget {
                 Container(
                   padding:
                       const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-                  decoration: WBBoxDecoration(world: WBWorld.energie, 
+                  decoration: WBBoxDecoration(
+                    world: WBWorld.energie,
                     color: purple.withValues(alpha: 0.15),
                     borderRadius: BorderRadius.circular(8),
                   ),

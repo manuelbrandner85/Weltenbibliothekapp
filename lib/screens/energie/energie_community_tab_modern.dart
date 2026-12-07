@@ -227,7 +227,8 @@ class _EnergieCommunityTabModernState extends State<EnergieCommunityTabModern>
     return WBScaffold(
       world: WBWorld.energie,
       backgroundColor: _kBg,
-      appBar: AppBar(flexibleSpace: const WBAppBarWall(world: WBWorld.energie), 
+      appBar: AppBar(
+        flexibleSpace: const WBAppBarWall(world: WBWorld.energie),
         backgroundColor: _kBg,
         elevation: 0,
         title: const Text('Beiträge',
@@ -236,7 +237,8 @@ class _EnergieCommunityTabModernState extends State<EnergieCommunityTabModern>
       ),
       body: _buildPostsView(),
       floatingActionButton: Container(
-        decoration: WBBoxDecoration(world: WBWorld.energie, 
+        decoration: WBBoxDecoration(
+          world: WBWorld.energie,
           borderRadius: BorderRadius.circular(16),
           gradient: const LinearGradient(
             colors: [Color(0xFF9C27B0), Color(0xFF7B1FA2)],
@@ -400,7 +402,8 @@ class _EnergieCommunityTabModernState extends State<EnergieCommunityTabModern>
                 ),
               ),
               Container(
-                decoration: WBBoxDecoration(world: WBWorld.energie, 
+                decoration: WBBoxDecoration(
+                  world: WBWorld.energie,
                   gradient: LinearGradient(
                     begin: Alignment.topCenter,
                     end: Alignment.bottomCenter,

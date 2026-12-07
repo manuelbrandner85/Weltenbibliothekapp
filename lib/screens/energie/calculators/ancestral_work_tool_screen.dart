@@ -63,7 +63,8 @@ class _AncestralWorkToolScreenState extends State<AncestralWorkToolScreen>
         backgroundColor: Colors.transparent,
         elevation: 0,
         flexibleSpace: Container(
-          decoration: WBBoxDecoration(world: WBWorld.energie, 
+          decoration: WBBoxDecoration(
+            world: WBWorld.energie,
             gradient: LinearGradient(
               colors: [
                 _kPrimary.withValues(alpha: 0.85),
@@ -537,7 +538,8 @@ class _AncestorEditorSheetState extends State<_AncestorEditorSheet> {
         minChildSize: 0.5,
         maxChildSize: 0.95,
         builder: (_, scrollCtrl) => Container(
-          decoration: const WBBoxDecoration(world: WBWorld.energie, 
+          decoration: const WBBoxDecoration(
+            world: WBWorld.energie,
             color: _kDarkBg,
             borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
           ),
@@ -547,7 +549,8 @@ class _AncestorEditorSheetState extends State<_AncestorEditorSheet> {
                 margin: const EdgeInsets.only(top: 8),
                 width: 40,
                 height: 4,
-                decoration: WBBoxDecoration(world: WBWorld.energie, 
+                decoration: WBBoxDecoration(
+                    world: WBWorld.energie,
                     color: Colors.white24,
                     borderRadius: BorderRadius.circular(2)),
               ),
@@ -929,7 +932,8 @@ class _PatternsTabState extends State<_PatternsTab> {
                               Container(
                                 padding: const EdgeInsets.symmetric(
                                     horizontal: 8, vertical: 3),
-                                decoration: WBBoxDecoration(world: WBWorld.energie, 
+                                decoration: WBBoxDecoration(
+                                    world: WBWorld.energie,
                                     color: _kBorder,
                                     borderRadius: BorderRadius.circular(10)),
                                 child: Text(_kPatternTypes[pType] ?? pType,
@@ -1095,7 +1099,8 @@ class _PatternEditorSheetState extends State<_PatternEditorSheet> {
         minChildSize: 0.5,
         maxChildSize: 0.95,
         builder: (_, scrollCtrl) => Container(
-          decoration: const WBBoxDecoration(world: WBWorld.energie, 
+          decoration: const WBBoxDecoration(
+            world: WBWorld.energie,
             color: _kDarkBg,
             borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
           ),
@@ -1105,7 +1110,8 @@ class _PatternEditorSheetState extends State<_PatternEditorSheet> {
                 margin: const EdgeInsets.only(top: 8),
                 width: 40,
                 height: 4,
-                decoration: WBBoxDecoration(world: WBWorld.energie, 
+                decoration: WBBoxDecoration(
+                    world: WBWorld.energie,
                     color: Colors.white24,
                     borderRadius: BorderRadius.circular(2)),
               ),
@@ -1452,7 +1458,8 @@ class _RitualCard extends StatelessWidget {
                         Container(
                           padding: const EdgeInsets.symmetric(
                               horizontal: 8, vertical: 3),
-                          decoration: WBBoxDecoration(world: WBWorld.energie, 
+                          decoration: WBBoxDecoration(
+                              world: WBWorld.energie,
                               color: _kAmber.withValues(alpha: 0.15),
                               borderRadius: BorderRadius.circular(10)),
                           child: Text(_kTraditionLabels[tradition] ?? tradition,
@@ -1513,7 +1520,8 @@ class _RitualDetailSheet extends StatelessWidget {
       minChildSize: 0.5,
       maxChildSize: 0.95,
       builder: (_, scrollCtrl) => Container(
-        decoration: const WBBoxDecoration(world: WBWorld.energie, 
+        decoration: const WBBoxDecoration(
+          world: WBWorld.energie,
           color: _kDarkBg,
           borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
         ),
@@ -1523,7 +1531,8 @@ class _RitualDetailSheet extends StatelessWidget {
               margin: const EdgeInsets.only(top: 8),
               width: 40,
               height: 4,
-              decoration: WBBoxDecoration(world: WBWorld.energie, 
+              decoration: WBBoxDecoration(
+                  world: WBWorld.energie,
                   color: Colors.white24,
                   borderRadius: BorderRadius.circular(2)),
             ),

@@ -119,7 +119,8 @@ class _VorhangSymbolDecoderScreenState
             Container(
               width: 40,
               height: 4,
-              decoration: WBBoxDecoration(world: WBWorld.vorhang, 
+              decoration: WBBoxDecoration(
+                world: WBWorld.vorhang,
                 color: _gold.withValues(alpha: 0.4),
                 borderRadius: BorderRadius.circular(2),
               ),
@@ -164,7 +165,8 @@ class _VorhangSymbolDecoderScreenState
     return WBScaffold(
       world: WBWorld.vorhang,
       backgroundColor: _bgBlack,
-      appBar: AppBar(flexibleSpace: const WBAppBarWall(world: WBWorld.vorhang), 
+      appBar: AppBar(
+        flexibleSpace: const WBAppBarWall(world: WBWorld.vorhang),
         backgroundColor: _bgBlack,
         elevation: 0,
         iconTheme: const IconThemeData(color: _gold),
@@ -406,7 +408,8 @@ class _VorhangSymbolDecoderScreenState
                           Container(
                             padding: const EdgeInsets.symmetric(
                                 horizontal: 8, vertical: 2),
-                            decoration: WBBoxDecoration(world: WBWorld.vorhang, 
+                            decoration: WBBoxDecoration(
+                              world: WBWorld.vorhang,
                               color: _gold.withValues(alpha: 0.15),
                               borderRadius: BorderRadius.circular(6),
                             ),
@@ -477,7 +480,8 @@ class _SymbolDetailSheet extends StatelessWidget {
       maxChildSize: 0.95,
       expand: false,
       builder: (_, controller) => Container(
-        decoration: const WBBoxDecoration(world: WBWorld.vorhang, 
+        decoration: const WBBoxDecoration(
+          world: WBWorld.vorhang,
           color: _surface,
           borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
         ),
@@ -489,7 +493,8 @@ class _SymbolDetailSheet extends StatelessWidget {
               child: Container(
                 width: 40,
                 height: 4,
-                decoration: WBBoxDecoration(world: WBWorld.vorhang, 
+                decoration: WBBoxDecoration(
+                  world: WBWorld.vorhang,
                   color: _gold.withValues(alpha: 0.4),
                   borderRadius: BorderRadius.circular(2),
                 ),
@@ -628,7 +633,8 @@ class _SymbolDetailSheet extends StatelessWidget {
         children: [
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-            decoration: WBBoxDecoration(world: WBWorld.vorhang, 
+            decoration: WBBoxDecoration(
+              world: WBWorld.vorhang,
               color: color.withValues(alpha: 0.2),
               borderRadius: BorderRadius.circular(6),
             ),

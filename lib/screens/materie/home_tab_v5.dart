@@ -534,7 +534,8 @@ class _MaterieHomeTabV5State extends State<MaterieHomeTabV5>
               ),
               // Gradient overlay
               Container(
-                decoration: const WBBoxDecoration(world: WBWorld.materie, 
+                decoration: const WBBoxDecoration(
+                  world: WBWorld.materie,
                   gradient: LinearGradient(
                     begin: Alignment.topCenter,
                     end: Alignment.bottomCenter,
@@ -1487,7 +1488,8 @@ class _AdminBadge extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Container(
         padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-        decoration: WBBoxDecoration(world: WBWorld.materie, 
+        decoration: WBBoxDecoration(
+          world: WBWorld.materie,
           gradient: LinearGradient(
               colors: isRoot
                   ? [Colors.amber.shade700, Colors.orange.shade500]
@@ -1543,7 +1545,8 @@ class _Shimmer extends StatelessWidget {
   Widget build(BuildContext context) => Container(
         width: w,
         height: h,
-        decoration: WBBoxDecoration(world: WBWorld.materie, 
+        decoration: WBBoxDecoration(
+          world: WBWorld.materie,
           color: Colors.white.withValues(alpha: 0.05),
           borderRadius: BorderRadius.circular(r),
         ),
@@ -1660,7 +1663,8 @@ class _FeaturedArticleCard extends StatelessWidget {
                     margin: const EdgeInsets.only(left: 6),
                     padding:
                         const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-                    decoration: WBBoxDecoration(world: WBWorld.materie, 
+                    decoration: WBBoxDecoration(
+                      world: WBWorld.materie,
                       color: Colors.white.withValues(alpha: 0.06),
                       borderRadius: BorderRadius.circular(8),
                     ),
@@ -1671,7 +1675,8 @@ class _FeaturedArticleCard extends StatelessWidget {
               const SizedBox(width: 8),
               Container(
                 padding: const EdgeInsets.all(6),
-                decoration: WBBoxDecoration(world: WBWorld.materie, 
+                decoration: WBBoxDecoration(
+                  world: WBWorld.materie,
                   color: accent.withValues(alpha: 0.15),
                   borderRadius: BorderRadius.circular(8),
                 ),

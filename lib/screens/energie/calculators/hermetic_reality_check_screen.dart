@@ -249,8 +249,7 @@ class _HermeticRealityCheckScreenState
             style: ElevatedButton.styleFrom(
               backgroundColor: _accent,
               foregroundColor: Colors.black,
-              shape: WBSlabShape(
-                  borderRadius: BorderRadius.circular(14)),
+              shape: WBSlabShape(borderRadius: BorderRadius.circular(14)),
             ),
             child: const Text(
               'AUSWERTEN',
@@ -355,7 +354,8 @@ class _HermeticRealityCheckScreenState
       children: [
         Container(
           padding: const EdgeInsets.all(16),
-          decoration: WBBoxDecoration(world: WBWorld.energie, 
+          decoration: WBBoxDecoration(
+            world: WBWorld.energie,
             gradient: LinearGradient(
                 colors: [_accent, _accent.withValues(alpha: 0.5)]),
             borderRadius: BorderRadius.circular(14),
@@ -412,8 +412,7 @@ class _HermeticRealityCheckScreenState
             ),
             style: OutlinedButton.styleFrom(
               side: BorderSide(color: _accent.withValues(alpha: 0.6)),
-              shape: WBSlabShape(
-                  borderRadius: BorderRadius.circular(12)),
+              shape: WBSlabShape(borderRadius: BorderRadius.circular(12)),
             ),
           ),
         ),

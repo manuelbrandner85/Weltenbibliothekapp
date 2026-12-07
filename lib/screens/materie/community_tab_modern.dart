@@ -282,7 +282,8 @@ class _MaterieCommunityTabModernState extends State<MaterieCommunityTabModern>
     return WBScaffold(
       world: WBWorld.materie,
       backgroundColor: _mBg,
-      appBar: AppBar(flexibleSpace: const WBAppBarWall(world: WBWorld.materie), 
+      appBar: AppBar(
+        flexibleSpace: const WBAppBarWall(world: WBWorld.materie),
         backgroundColor: _mBg,
         elevation: 0,
         title: const Text('Beiträge',
@@ -291,7 +292,8 @@ class _MaterieCommunityTabModernState extends State<MaterieCommunityTabModern>
       ),
       body: _buildPostsView(),
       floatingActionButton: Container(
-        decoration: WBBoxDecoration(world: WBWorld.materie, 
+        decoration: WBBoxDecoration(
+          world: WBWorld.materie,
           borderRadius: BorderRadius.circular(16),
           gradient: const LinearGradient(
             colors: [Color(0xFF1565C0), Color(0xFF2979FF)],
@@ -689,7 +691,8 @@ class _MaterieCommunityTabModernState extends State<MaterieCommunityTabModern>
                 ),
               ),
               Container(
-                decoration: WBBoxDecoration(world: WBWorld.materie, 
+                decoration: WBBoxDecoration(
+                  world: WBWorld.materie,
                   gradient: LinearGradient(
                     begin: Alignment.topCenter,
                     end: Alignment.bottomCenter,

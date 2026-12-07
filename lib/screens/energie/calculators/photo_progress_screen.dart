@@ -349,7 +349,8 @@ class _PhotoProgressScreenState extends State<PhotoProgressScreen>
       ),
       body: Stack(fit: StackFit.expand, children: [
         Container(
-          decoration: const WBBoxDecoration(world: WBWorld.energie, 
+          decoration: const WBBoxDecoration(
+            world: WBWorld.energie,
             gradient: RadialGradient(
               center: Alignment(0, -0.3),
               radius: 1.5,

@@ -531,7 +531,8 @@ class _BiorhythmScreenState extends State<BiorhythmScreen> {
               child: Container(
                 width: 14,
                 height: 8,
-                decoration: WBBoxDecoration(world: WBWorld.energie, 
+                decoration: WBBoxDecoration(
+                  world: WBWorld.energie,
                   color: color,
                   borderRadius: BorderRadius.circular(4),
                 ),

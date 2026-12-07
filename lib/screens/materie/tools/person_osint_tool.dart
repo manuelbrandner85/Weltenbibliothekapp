@@ -98,8 +98,8 @@ class _PersonOsintToolState extends State<PersonOsintTool> {
       });
     } catch (e) {
       if (mounted) {
-        setState(() => _error =
-            'Quelle gerade nicht erreichbar. Bitte erneut versuchen.');
+        setState(() =>
+            _error = 'Quelle gerade nicht erreichbar. Bitte erneut versuchen.');
       }
     } finally {
       if (mounted) setState(() => _loading = false);
@@ -127,7 +127,8 @@ class _PersonOsintToolState extends State<PersonOsintTool> {
   Widget _card(Widget child) => Container(
         margin: const EdgeInsets.only(bottom: 12),
         padding: const EdgeInsets.all(16),
-        decoration: WBBoxDecoration(world: WBWorld.materie, 
+        decoration: WBBoxDecoration(
+          world: WBWorld.materie,
           color: _kSurface,
           borderRadius: BorderRadius.circular(12),
           border: Border.all(color: _kBorder),
@@ -141,7 +142,8 @@ class _PersonOsintToolState extends State<PersonOsintTool> {
     final thumb = (s?['thumbnail']?['source'])?.toString();
     final pageUrl = (s?['content_urls']?['desktop']?['page'])?.toString();
     final isDisambig = (s?['type']?.toString() ?? '') == 'disambiguation';
-    return WBScaffold(world: WBWorld.materie, 
+    return WBScaffold(
+      world: WBWorld.materie,
       backgroundColor: const Color(0xFF04080F),
       appBar: WBGlassAppBar(
         world: WBWorld.materie,
@@ -208,8 +210,7 @@ class _PersonOsintToolState extends State<PersonOsintTool> {
                   backgroundColor: _kAccent,
                   foregroundColor: Colors.white,
                   padding: const EdgeInsets.symmetric(vertical: 14),
-                  shape: WBSlabShape(
-                      borderRadius: BorderRadius.circular(8)),
+                  shape: WBSlabShape(borderRadius: BorderRadius.circular(8)),
                 ),
               ),
             ),

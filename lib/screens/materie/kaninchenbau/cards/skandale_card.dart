@@ -113,7 +113,8 @@ class SkandaleCard extends StatelessWidget {
         borderRadius: BorderRadius.circular(10),
         child: Container(
           padding: const EdgeInsets.all(10),
-          decoration: WBBoxDecoration(world: WBWorld.materie, 
+          decoration: WBBoxDecoration(
+            world: WBWorld.materie,
             color: Colors.white.withValues(alpha: 0.04),
             borderRadius: BorderRadius.circular(10),
             border: Border.all(
@@ -125,7 +126,8 @@ class SkandaleCard extends StatelessWidget {
               Container(
                 width: 4,
                 height: 40,
-                decoration: WBBoxDecoration(world: WBWorld.materie, 
+                decoration: WBBoxDecoration(
+                  world: WBWorld.materie,
                   color: _accent.withValues(alpha: 0.4 + intensity * 0.5),
                   borderRadius: BorderRadius.circular(2),
                 ),
@@ -157,7 +159,8 @@ class SkandaleCard extends StatelessWidget {
                           Container(
                             padding: const EdgeInsets.symmetric(
                                 horizontal: 4, vertical: 1),
-                            decoration: WBBoxDecoration(world: WBWorld.materie, 
+                            decoration: WBBoxDecoration(
+                              world: WBWorld.materie,
                               color: _accent.withValues(alpha: 0.18),
                               borderRadius: BorderRadius.circular(3),
                             ),

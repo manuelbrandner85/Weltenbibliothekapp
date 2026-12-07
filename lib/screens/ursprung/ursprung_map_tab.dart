@@ -354,7 +354,8 @@ class _UrsprungMapTabState extends State<UrsprungMapTab>
     return SizedBox(
       height: screenH * 0.60,
       child: Container(
-        decoration: WBBoxDecoration(world: WBWorld.ursprung, 
+        decoration: WBBoxDecoration(
+          world: WBWorld.ursprung,
           color: _surface,
           borderRadius: const BorderRadius.vertical(top: Radius.circular(20)),
           boxShadow: [
@@ -373,7 +374,8 @@ class _UrsprungMapTabState extends State<UrsprungMapTab>
                 width: 40,
                 height: 4,
                 margin: const EdgeInsets.only(top: 12, bottom: 10),
-                decoration: WBBoxDecoration(world: WBWorld.ursprung, 
+                decoration: WBBoxDecoration(
+                  world: WBWorld.ursprung,
                   color: _cyan.withValues(alpha: 0.4),
                   borderRadius: BorderRadius.circular(2),
                 ),
@@ -559,7 +561,8 @@ class _UrsprungMapTabState extends State<UrsprungMapTab>
             const SizedBox(width: 8),
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-              decoration: WBBoxDecoration(world: WBWorld.ursprung, 
+              decoration: WBBoxDecoration(
+                world: WBWorld.ursprung,
                 color: s.status.startsWith('Aktiv')
                     ? Colors.green.withValues(alpha: 0.15)
                     : Colors.orange.withValues(alpha: 0.15),

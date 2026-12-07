@@ -491,8 +491,7 @@ class _SkillTreeScreenState extends State<SkillTreeScreen>
             style: ElevatedButton.styleFrom(
               backgroundColor: _accent.withValues(alpha: 0.3),
               foregroundColor: _accent,
-              shape: WBSlabShape(
-                  borderRadius: BorderRadius.circular(12)),
+              shape: WBSlabShape(borderRadius: BorderRadius.circular(12)),
             ),
             onPressed: () => Navigator.pop(ctx, true),
             child: Text(isUnlocked ? 'Upgraden' : 'Freischalten'),
@@ -516,8 +515,7 @@ class _SkillTreeScreenState extends State<SkillTreeScreen>
                   : '${def.iconEmoji} ${def.nameDe} freigeschaltet!'),
               backgroundColor: _accent.withValues(alpha: 0.8),
               behavior: SnackBarBehavior.floating,
-              shape: WBSlabShape(
-                  borderRadius: BorderRadius.circular(12)),
+              shape: WBSlabShape(borderRadius: BorderRadius.circular(12)),
             ),
           );
         }

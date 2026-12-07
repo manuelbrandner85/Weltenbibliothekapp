@@ -246,7 +246,8 @@ class _UrsprungChatTabState extends State<UrsprungChatTab> {
               constraints: BoxConstraints(
                   maxWidth: MediaQuery.of(context).size.width * 0.7),
               padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
-              decoration: WBBoxDecoration(world: WBWorld.ursprung, 
+              decoration: WBBoxDecoration(
+                world: WBWorld.ursprung,
                 color: isOwn ? _cyan : _surfaceCard,
                 borderRadius: BorderRadius.only(
                   topLeft: const Radius.circular(16),

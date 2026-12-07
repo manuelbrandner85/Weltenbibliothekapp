@@ -54,7 +54,8 @@ class _SoulContractToolScreenState extends State<SoulContractToolScreen>
     return WBScaffold(
       world: WBWorld.energie,
       backgroundColor: const Color(0xFF06040F),
-      appBar: AppBar(flexibleSpace: const WBAppBarWall(world: WBWorld.energie), 
+      appBar: AppBar(
+        flexibleSpace: const WBAppBarWall(world: WBWorld.energie),
         backgroundColor: Colors.white.withValues(alpha: 0.05),
         title: const Text('📜 Seelenvertrag',
             style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
@@ -294,8 +295,8 @@ class _NewContractTabState extends State<_NewContractTab> {
                     backgroundColor: _kGoldDeep,
                     foregroundColor: Colors.black,
                     padding: const EdgeInsets.symmetric(vertical: 16),
-                    shape: WBSlabShape(
-                        borderRadius: BorderRadius.circular(12))),
+                    shape:
+                        WBSlabShape(borderRadius: BorderRadius.circular(12))),
               ),
             ),
             if (_result != null) ...[
@@ -409,7 +410,8 @@ class _NewContractTabState extends State<_NewContractTab> {
                       child: Container(
                         width: 40,
                         height: 4,
-                        decoration: WBBoxDecoration(world: WBWorld.energie, 
+                        decoration: WBBoxDecoration(
+                            world: WBWorld.energie,
                             color: Colors.white24,
                             borderRadius: BorderRadius.circular(2)),
                       ),

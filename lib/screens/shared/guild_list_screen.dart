@@ -213,7 +213,8 @@ class _GuildListScreenState extends State<GuildListScreen>
   Widget build(BuildContext context) {
     return WBScaffold(
       backgroundColor: const Color(0xFF0D0D1A),
-      appBar: AppBar(flexibleSpace: const WBAppBarWall(), 
+      appBar: AppBar(
+        flexibleSpace: const WBAppBarWall(),
         backgroundColor: const Color(0xFF0D0D1A),
         elevation: 0,
         title: const Row(

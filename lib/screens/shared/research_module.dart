@@ -519,8 +519,7 @@ class _ResearchDetailSheet extends StatelessWidget {
                   side: BorderSide(color: accent),
                   padding:
                       const EdgeInsets.symmetric(vertical: 12, horizontal: 18),
-                  shape: WBSlabShape(
-                      borderRadius: BorderRadius.circular(12)),
+                  shape: WBSlabShape(borderRadius: BorderRadius.circular(12)),
                 ),
                 onPressed: _openSource,
               ),

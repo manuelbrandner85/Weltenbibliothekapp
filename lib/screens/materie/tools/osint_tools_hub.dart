@@ -418,7 +418,8 @@ class _OsintToolsHubState extends State<OsintToolsHub> {
                     const ColoredBox(color: Color(0xFF0A1424)),
               ),
               const DecoratedBox(
-                decoration: WBBoxDecoration(world: WBWorld.materie, 
+                decoration: WBBoxDecoration(
+                  world: WBWorld.materie,
                   gradient: LinearGradient(
                     begin: Alignment.topCenter,
                     end: Alignment.bottomCenter,
@@ -448,7 +449,8 @@ class _OsintToolsHubState extends State<OsintToolsHub> {
   }
 
   Widget build(BuildContext context) {
-    return WBScaffold(world: WBWorld.materie, 
+    return WBScaffold(
+      world: WBWorld.materie,
       backgroundColor: const Color(0xFF04080F),
       appBar: WBGlassAppBar(
         world: WBWorld.materie,
@@ -507,7 +509,8 @@ class _OsintToolsHubState extends State<OsintToolsHub> {
     return Container(
       margin: const EdgeInsets.fromLTRB(12, 4, 12, 4),
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-      decoration: WBBoxDecoration(world: WBWorld.materie, 
+      decoration: WBBoxDecoration(
+        world: WBWorld.materie,
         color: _kSurface,
         borderRadius: BorderRadius.circular(10),
         border: Border.all(color: _kBorder),
@@ -558,7 +561,8 @@ class _OsintToolsHubState extends State<OsintToolsHub> {
                 child: Container(
                   padding:
                       const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-                  decoration: WBBoxDecoration(world: WBWorld.materie, 
+                  decoration: WBBoxDecoration(
+                    world: WBWorld.materie,
                     color: Colors.amber.withValues(alpha: 0.1),
                     borderRadius: BorderRadius.circular(20),
                     border:
@@ -644,7 +648,8 @@ class _OsintWebViewScreenState extends State<_OsintWebViewScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return WBScaffold(world: WBWorld.materie, 
+    return WBScaffold(
+      world: WBWorld.materie,
       backgroundColor: _kBg,
       appBar: WBGlassAppBar(
         world: WBWorld.materie,
@@ -770,7 +775,8 @@ class _OsintHistoryScreenState extends State<_OsintHistoryScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return WBScaffold(world: WBWorld.materie, 
+    return WBScaffold(
+      world: WBWorld.materie,
       backgroundColor: const Color(0xFF04080F),
       appBar: AppBar(
         backgroundColor: Colors.transparent,

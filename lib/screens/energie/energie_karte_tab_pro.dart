@@ -205,10 +205,10 @@ class _EnergieKarteTabProState extends State<EnergieKarteTabPro>
                 ...wbSatelliteLayers(context)
               else
                 TileLayer(
-                urlTemplate: _getMapLayerUrl(),
-                userAgentPackageName: 'com.weltenbibliothek.app',
-                maxZoom: 19,
-              ),
+                  urlTemplate: _getMapLayerUrl(),
+                  userAgentPackageName: 'com.weltenbibliothek.app',
+                  maxZoom: 19,
+                ),
 
               // 📍 B9: Live-Pins-Layer (gepulste Marker, auto-expire 5min)
               const LivePinsLayer(world: 'energie', accent: Color(0xFF9C27B0)),
@@ -298,7 +298,8 @@ class _EnergieKarteTabProState extends State<EnergieKarteTabPro>
                       right: 0,
                       child: Container(
                         height: _headerCollapsed ? 0 : 120,
-                        decoration: WBBoxDecoration(world: WBWorld.energie, 
+                        decoration: WBBoxDecoration(
+                          world: WBWorld.energie,
                           gradient: LinearGradient(
                             begin: Alignment.topCenter,
                             end: Alignment.bottomCenter,
@@ -865,7 +866,8 @@ class _EnergieKarteTabProState extends State<EnergieKarteTabPro>
                     margin: const EdgeInsets.only(top: 8, bottom: 12),
                     width: 40,
                     height: 4,
-                    decoration: WBBoxDecoration(world: WBWorld.energie, 
+                    decoration: WBBoxDecoration(
+                      world: WBWorld.energie,
                       color: Colors.white.withValues(alpha: 0.3),
                       borderRadius: BorderRadius.circular(2),
                     ),
@@ -1139,7 +1141,8 @@ class _EnergieKarteTabProState extends State<EnergieKarteTabPro>
       return Container(
         height: 240,
         alignment: Alignment.center,
-        decoration: WBBoxDecoration(world: WBWorld.energie, 
+        decoration: WBBoxDecoration(
+          world: WBWorld.energie,
           gradient: LinearGradient(
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
@@ -1244,7 +1247,8 @@ class _EnergieKarteTabProState extends State<EnergieKarteTabPro>
                 child: Container(
                   padding:
                       const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-                  decoration: WBBoxDecoration(world: WBWorld.energie, 
+                  decoration: WBBoxDecoration(
+                    world: WBWorld.energie,
                     color: Colors.black.withValues(alpha: 0.6),
                     borderRadius: BorderRadius.circular(12),
                   ),
@@ -1630,7 +1634,8 @@ class _EnergieKarteTabProState extends State<EnergieKarteTabPro>
               child: Container(
                 width: 36,
                 height: 4,
-                decoration: WBBoxDecoration(world: WBWorld.energie, 
+                decoration: WBBoxDecoration(
+                  world: WBWorld.energie,
                   color: Colors.white.withValues(alpha: 0.3),
                   borderRadius: BorderRadius.circular(2),
                 ),

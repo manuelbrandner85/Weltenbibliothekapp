@@ -136,7 +136,8 @@ extension _Widgets2 on _GematriaCalculatorScreenState {
           ),
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-            decoration: WBBoxDecoration(world: WBWorld.energie, 
+            decoration: WBBoxDecoration(
+              world: WBWorld.energie,
               color: color,
               borderRadius: BorderRadius.circular(8),
             ),
@@ -582,7 +583,8 @@ extension _Widgets2 on _GematriaCalculatorScreenState {
               Container(
                 padding:
                     const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
-                decoration: WBBoxDecoration(world: WBWorld.energie, 
+                decoration: WBBoxDecoration(
+                  world: WBWorld.energie,
                   color: const Color(0xFFE91E63),
                   borderRadius: BorderRadius.circular(8),
                 ),
@@ -701,7 +703,8 @@ extension _Widgets2 on _GematriaCalculatorScreenState {
           Container(
             width: 60,
             height: 60,
-            decoration: WBBoxDecoration(world: WBWorld.energie, 
+            decoration: WBBoxDecoration(
+              world: WBWorld.energie,
               gradient: const LinearGradient(
                 colors: [Color(0xFF673AB7), Color(0xFFE91E63)],
               ),
@@ -987,7 +990,8 @@ extension _Widgets2 on _GematriaCalculatorScreenState {
                                   Container(
                                     padding: const EdgeInsets.symmetric(
                                         horizontal: 8, vertical: 4),
-                                    decoration: WBBoxDecoration(world: WBWorld.energie, 
+                                    decoration: WBBoxDecoration(
+                                      world: WBWorld.energie,
                                       color: const Color(0xFF673AB7)
                                           .withValues(alpha: 0.3),
                                       borderRadius: BorderRadius.circular(6),
@@ -1013,7 +1017,8 @@ extension _Widgets2 on _GematriaCalculatorScreenState {
                                   Container(
                                     padding: const EdgeInsets.symmetric(
                                         horizontal: 10, vertical: 4),
-                                    decoration: WBBoxDecoration(world: WBWorld.energie, 
+                                    decoration: WBBoxDecoration(
+                                      world: WBWorld.energie,
                                       gradient: const LinearGradient(
                                         colors: [
                                           Color(0xFF673AB7),

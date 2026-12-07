@@ -65,7 +65,8 @@ class _NatalChartToolScreenState extends State<NatalChartToolScreen>
       backgroundColor: _kDarkBg,
       appBar: AppBar(
         flexibleSpace: Container(
-          decoration: const WBBoxDecoration(world: WBWorld.energie, 
+          decoration: const WBBoxDecoration(
+            world: WBWorld.energie,
             gradient: LinearGradient(
               colors: [Color(0xFF1A237E), Color(0xFF0D0D3A)],
               begin: Alignment.centerLeft,
@@ -943,7 +944,8 @@ class _ChartDetailView extends StatelessWidget {
     }
 
     return Container(
-      decoration: const WBBoxDecoration(world: WBWorld.energie, 
+      decoration: const WBBoxDecoration(
+        world: WBWorld.energie,
         color: _kDarkBg,
         borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
       ),
@@ -955,7 +957,8 @@ class _ChartDetailView extends StatelessWidget {
             child: Container(
               width: 40,
               height: 4,
-              decoration: WBBoxDecoration(world: WBWorld.energie, 
+              decoration: WBBoxDecoration(
+                world: WBWorld.energie,
                 color: Colors.white24,
                 borderRadius: BorderRadius.circular(2),
               ),
@@ -1218,7 +1221,8 @@ class _LexiconCard extends StatelessWidget {
                                 horizontal: 8,
                                 vertical: 3,
                               ),
-                              decoration: WBBoxDecoration(world: WBWorld.energie, 
+                              decoration: WBBoxDecoration(
+                                world: WBWorld.energie,
                                 color: _kIndigo.withValues(alpha: 0.12),
                                 borderRadius: BorderRadius.circular(10),
                               ),
@@ -1254,7 +1258,8 @@ class _LexiconCard extends StatelessWidget {
         minChildSize: 0.4,
         maxChildSize: 0.95,
         builder: (_, ctrl) => Container(
-          decoration: const WBBoxDecoration(world: WBWorld.energie, 
+          decoration: const WBBoxDecoration(
+            world: WBWorld.energie,
             color: _kDarkBg,
             borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
           ),
@@ -1266,7 +1271,8 @@ class _LexiconCard extends StatelessWidget {
                 child: Container(
                   width: 40,
                   height: 4,
-                  decoration: WBBoxDecoration(world: WBWorld.energie, 
+                  decoration: WBBoxDecoration(
+                    world: WBWorld.energie,
                     color: Colors.white24,
                     borderRadius: BorderRadius.circular(2),
                   ),
@@ -1489,7 +1495,8 @@ class _TransitTodayTab extends StatelessWidget {
           return Container(
             margin: const EdgeInsets.only(bottom: 14),
             padding: const EdgeInsets.all(14),
-            decoration: WBBoxDecoration(world: WBWorld.energie, 
+            decoration: WBBoxDecoration(
+              world: WBWorld.energie,
               gradient: const LinearGradient(
                 colors: [Color(0xFF1A237E), Color(0xFF7C4DFF)],
               ),

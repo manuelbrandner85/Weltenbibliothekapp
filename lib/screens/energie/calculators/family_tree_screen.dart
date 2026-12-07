@@ -125,7 +125,8 @@ class _FamilyTreeScreenState extends State<FamilyTreeScreen> {
               children: [
                 Container(
                   padding: const EdgeInsets.all(14),
-                  decoration: WBBoxDecoration(world: WBWorld.energie, 
+                  decoration: WBBoxDecoration(
+                    world: WBWorld.energie,
                     gradient: LinearGradient(
                         colors: [_accent.withValues(alpha: 0.4), _surface]),
                     borderRadius: BorderRadius.circular(14),
@@ -182,7 +183,8 @@ class _FamilyTreeScreenState extends State<FamilyTreeScreen> {
                 const SizedBox(height: 24),
                 Container(
                   padding: const EdgeInsets.all(12),
-                  decoration: WBBoxDecoration(world: WBWorld.energie, 
+                  decoration: WBBoxDecoration(
+                    world: WBWorld.energie,
                     color: Colors.white.withValues(alpha: 0.04),
                     borderRadius: BorderRadius.circular(10),
                   ),
@@ -334,7 +336,8 @@ class _MemberEditSheetState extends State<_MemberEditSheet> {
               child: Container(
                 width: 40,
                 height: 4,
-                decoration: WBBoxDecoration(world: WBWorld.energie, 
+                decoration: WBBoxDecoration(
+                  world: WBWorld.energie,
                   color: Colors.white24,
                   borderRadius: BorderRadius.circular(2),
                 ),

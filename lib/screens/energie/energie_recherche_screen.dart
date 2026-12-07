@@ -528,7 +528,8 @@ class _EnergieRechercheScreenState extends State<EnergieRechercheScreen>
                     margin: const EdgeInsets.all(6),
                     padding: const EdgeInsets.symmetric(
                         horizontal: 16, vertical: 10),
-                    decoration: WBBoxDecoration(world: WBWorld.energie, 
+                    decoration: WBBoxDecoration(
+                      world: WBWorld.energie,
                       gradient:
                           const LinearGradient(colors: [_purple, _purpleD]),
                       borderRadius: BorderRadius.circular(14),
@@ -1116,7 +1117,8 @@ class _ShimmerCardState extends State<_ShimmerCard>
                   Container(
                     height: 10,
                     width: double.infinity,
-                    decoration: WBBoxDecoration(world: WBWorld.energie, 
+                    decoration: WBBoxDecoration(
+                      world: WBWorld.energie,
                       color: Colors.white
                           .withValues(alpha: 0.07 + _anim.value * 0.03),
                       borderRadius: BorderRadius.circular(4),
@@ -1126,7 +1128,8 @@ class _ShimmerCardState extends State<_ShimmerCard>
                   Container(
                     height: 8,
                     width: 150,
-                    decoration: WBBoxDecoration(world: WBWorld.energie, 
+                    decoration: WBBoxDecoration(
+                      world: WBWorld.energie,
                       color: Colors.white
                           .withValues(alpha: 0.04 + _anim.value * 0.02),
                       borderRadius: BorderRadius.circular(4),

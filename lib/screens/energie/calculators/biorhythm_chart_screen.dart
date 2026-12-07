@@ -257,7 +257,8 @@ class _BiorhythmChartScreenState extends State<BiorhythmChartScreen>
         fit: StackFit.expand,
         children: [
           Container(
-            decoration: const WBBoxDecoration(world: WBWorld.energie, 
+            decoration: const WBBoxDecoration(
+              world: WBWorld.energie,
               gradient: RadialGradient(
                 center: Alignment(0, -0.3),
                 radius: 1.5,
@@ -426,7 +427,8 @@ class _BiorhythmChartScreenState extends State<BiorhythmChartScreen>
                           child: Stack(
                             children: [
                               Container(
-                                decoration: WBBoxDecoration(world: WBWorld.energie, 
+                                decoration: WBBoxDecoration(
+                                  world: WBWorld.energie,
                                   color: Colors.white.withValues(alpha: 0.06),
                                   borderRadius: BorderRadius.circular(5),
                                 ),
@@ -471,7 +473,8 @@ class _BiorhythmChartScreenState extends State<BiorhythmChartScreen>
                                         child: Container(
                                           width: w,
                                           height: 8,
-                                          decoration: WBBoxDecoration(world: WBWorld.energie, 
+                                          decoration: WBBoxDecoration(
+                                            world: WBWorld.energie,
                                             color: c.color,
                                             borderRadius: BorderRadius.circular(
                                               4,
@@ -515,7 +518,8 @@ class _BiorhythmChartScreenState extends State<BiorhythmChartScreen>
               const SizedBox(height: 10),
               Container(
                 padding: const EdgeInsets.all(10),
-                decoration: WBBoxDecoration(world: WBWorld.energie, 
+                decoration: WBBoxDecoration(
+                  world: WBWorld.energie,
                   color: Colors.white.withValues(alpha: 0.04),
                   borderRadius: BorderRadius.circular(10),
                 ),

@@ -543,8 +543,7 @@ class ImageAnalysisService {
     int confidence;
 
     if (manipulationScore == 0) {
-      verdict =
-          isAIGenerated == null ? 'KEINE AUFFÄLLIGKEITEN' : 'AUTHENTISCH';
+      verdict = isAIGenerated == null ? 'KEINE AUFFÄLLIGKEITEN' : 'AUTHENTISCH';
       confidence = aiResults != null ? 90 : 65;
     } else if (manipulationScore < 20) {
       verdict = isAIGenerated == null

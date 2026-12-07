@@ -186,7 +186,8 @@ class _WebAdminPanelState extends State<WebAdminPanel>
   Widget build(BuildContext context) {
     return WBScaffold(
       backgroundColor: _bg(context),
-      appBar: AppBar(flexibleSpace: const WBAppBarWall(), 
+      appBar: AppBar(
+        flexibleSpace: const WBAppBarWall(),
         backgroundColor: _surface,
         title: const Row(
           children: [
@@ -515,8 +516,8 @@ class _UserCard extends StatelessWidget {
                         backgroundColor: _gold,
                         foregroundColor: Colors.black,
                         padding: const EdgeInsets.symmetric(vertical: 8),
-                        shape: WBSlabShape(
-                            borderRadius: BorderRadius.circular(8)),
+                        shape:
+                            WBSlabShape(borderRadius: BorderRadius.circular(8)),
                         elevation: 0,
                       ),
                       child: Text(primaryLabel,
@@ -535,8 +536,8 @@ class _UserCard extends StatelessWidget {
                         side: BorderSide(
                             color: Colors.red.withValues(alpha: 0.4)),
                         padding: const EdgeInsets.symmetric(vertical: 8),
-                        shape: WBSlabShape(
-                            borderRadius: BorderRadius.circular(8)),
+                        shape:
+                            WBSlabShape(borderRadius: BorderRadius.circular(8)),
                       ),
                       child: Text(secondaryLabel,
                           style: const TextStyle(fontSize: 13)),

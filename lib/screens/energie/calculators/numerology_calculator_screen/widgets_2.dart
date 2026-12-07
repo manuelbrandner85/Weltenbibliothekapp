@@ -585,7 +585,8 @@ extension _Widgets2 on _NumerologyCalculatorScreenState {
                 Container(
                   padding:
                       const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-                  decoration: WBBoxDecoration(world: WBWorld.energie, 
+                  decoration: WBBoxDecoration(
+                    world: WBWorld.energie,
                     color: color.withValues(alpha: 0.3),
                     borderRadius: BorderRadius.circular(12),
                   ),
@@ -635,7 +636,8 @@ extension _Widgets2 on _NumerologyCalculatorScreenState {
                       const SizedBox(height: 12),
                       Container(
                         padding: const EdgeInsets.all(12),
-                        decoration: WBBoxDecoration(world: WBWorld.energie, 
+                        decoration: WBBoxDecoration(
+                          world: WBWorld.energie,
                           color: const Color(0xFF0D0D0D).withValues(alpha: 0.5),
                           borderRadius: BorderRadius.circular(8),
                         ),
@@ -754,7 +756,8 @@ extension _Widgets2 on _NumerologyCalculatorScreenState {
                       const SizedBox(height: 12),
                       Container(
                         padding: const EdgeInsets.all(12),
-                        decoration: WBBoxDecoration(world: WBWorld.energie, 
+                        decoration: WBBoxDecoration(
+                          world: WBWorld.energie,
                           color: const Color(0xFF0D0D0D).withValues(alpha: 0.5),
                           borderRadius: BorderRadius.circular(8),
                         ),
@@ -859,7 +862,8 @@ extension _Widgets2 on _NumerologyCalculatorScreenState {
             const SizedBox(height: 14),
             Container(
               padding: const EdgeInsets.all(14),
-              decoration: WBBoxDecoration(world: WBWorld.energie, 
+              decoration: WBBoxDecoration(
+                world: WBWorld.energie,
                 color: const Color(0xFF0D0D0D).withValues(alpha: 0.55),
                 borderRadius: BorderRadius.circular(12),
               ),
@@ -948,7 +952,8 @@ extension _Widgets2 on _NumerologyCalculatorScreenState {
             const SizedBox(height: 20),
             Container(
               padding: const EdgeInsets.all(16),
-              decoration: WBBoxDecoration(world: WBWorld.energie, 
+              decoration: WBBoxDecoration(
+                world: WBWorld.energie,
                 color: const Color(0xFF000000).withValues(alpha: 0.3),
                 borderRadius: BorderRadius.circular(12),
               ),

@@ -95,7 +95,8 @@ class OpenSanctionsCard extends StatelessWidget {
         borderRadius: BorderRadius.circular(10),
         child: Container(
           padding: const EdgeInsets.all(12),
-          decoration: WBBoxDecoration(world: WBWorld.materie, 
+          decoration: WBBoxDecoration(
+            world: WBWorld.materie,
             color: Colors.white.withValues(alpha: 0.04),
             borderRadius: BorderRadius.circular(10),
             border: Border.all(
@@ -129,7 +130,8 @@ class OpenSanctionsCard extends StatelessWidget {
               const SizedBox(height: 4),
               Text('Quellen: ${r.datasets.take(3).join(', ')}',
                   style: TextStyle(
-                      color: Colors.white.withValues(alpha: 0.35), fontSize: 9)),
+                      color: Colors.white.withValues(alpha: 0.35),
+                      fontSize: 9)),
             ],
           ]),
         ),
@@ -145,7 +147,8 @@ class OpenSanctionsCard extends StatelessWidget {
 
   Widget _schemaBadge(String schema) => Container(
         padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 2),
-        decoration: WBBoxDecoration(world: WBWorld.materie, 
+        decoration: WBBoxDecoration(
+          world: WBWorld.materie,
           color: _accent.withValues(alpha: 0.18),
           borderRadius: BorderRadius.circular(4),
         ),
@@ -164,7 +167,8 @@ class OpenSanctionsCard extends StatelessWidget {
             : Colors.white54;
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
-      decoration: WBBoxDecoration(world: WBWorld.materie, 
+      decoration: WBBoxDecoration(
+        world: WBWorld.materie,
         color: color.withValues(alpha: 0.16),
         borderRadius: BorderRadius.circular(4),
         border: isSanction
@@ -182,7 +186,8 @@ class OpenSanctionsCard extends StatelessWidget {
 
   Widget _chip(String label, Color color) => Container(
         padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 2),
-        decoration: WBBoxDecoration(world: WBWorld.materie, 
+        decoration: WBBoxDecoration(
+            world: WBWorld.materie,
             color: color.withValues(alpha: 0.12),
             borderRadius: BorderRadius.circular(4)),
         child: Text(label, style: TextStyle(color: color, fontSize: 9)),

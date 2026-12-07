@@ -224,9 +224,11 @@ class _EventPredictorScreenState extends State<EventPredictorScreen>
 
   @override
   Widget build(BuildContext context) {
-    return WBScaffold(world: WBWorld.materie, 
+    return WBScaffold(
+      world: WBWorld.materie,
       backgroundColor: _bg,
-      appBar: AppBar(flexibleSpace: const WBAppBarWall(world: WBWorld.materie), 
+      appBar: AppBar(
+        flexibleSpace: const WBAppBarWall(world: WBWorld.materie),
         backgroundColor: const Color(0xFF0D47A1),
         elevation: 0,
         title: const Text('EREIGNISPROGNOSE',
@@ -252,7 +254,8 @@ class _EventPredictorScreenState extends State<EventPredictorScreen>
         ),
       ),
       body: Container(
-        decoration: const WBBoxDecoration(world: WBWorld.materie, 
+        decoration: const WBBoxDecoration(
+          world: WBWorld.materie,
           gradient: LinearGradient(
             colors: [Color(0xFF0D47A1), Color(0xFF1A1A1A), Color(0xFF000000)],
           ),
@@ -276,7 +279,8 @@ class _EventPredictorScreenState extends State<EventPredictorScreen>
         Padding(
           padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
           child: Container(
-            decoration: WBBoxDecoration(world: WBWorld.materie, 
+            decoration: WBBoxDecoration(
+              world: WBWorld.materie,
               color: Colors.white.withValues(alpha: 0.05),
               borderRadius: BorderRadius.circular(12),
               border: Border.all(color: Colors.white.withValues(alpha: 0.1)),
@@ -370,7 +374,8 @@ class _EventPredictorScreenState extends State<EventPredictorScreen>
     return Container(
       margin: const EdgeInsets.only(bottom: 16),
       padding: const EdgeInsets.all(18),
-      decoration: WBBoxDecoration(world: WBWorld.materie, 
+      decoration: WBBoxDecoration(
+        world: WBWorld.materie,
         gradient: LinearGradient(
           colors: [color.withValues(alpha: 0.3), color.withValues(alpha: 0.1)],
         ),
@@ -392,7 +397,8 @@ class _EventPredictorScreenState extends State<EventPredictorScreen>
               Container(
                 padding:
                     const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-                decoration: WBBoxDecoration(world: WBWorld.materie, 
+                decoration: WBBoxDecoration(
+                  world: WBWorld.materie,
                   color: color,
                   borderRadius: BorderRadius.circular(10),
                 ),
@@ -418,7 +424,8 @@ class _EventPredictorScreenState extends State<EventPredictorScreen>
           const SizedBox(height: 12),
           Container(
             padding: const EdgeInsets.all(10),
-            decoration: WBBoxDecoration(world: WBWorld.materie, 
+            decoration: WBBoxDecoration(
+              world: WBWorld.materie,
               color: const Color(0xFFE91E63).withValues(alpha: 0.18),
               borderRadius: BorderRadius.circular(8),
               border: Border.all(
@@ -458,7 +465,8 @@ class _EventPredictorScreenState extends State<EventPredictorScreen>
                 .map((p) => Container(
                       padding: const EdgeInsets.symmetric(
                           horizontal: 8, vertical: 4),
-                      decoration: WBBoxDecoration(world: WBWorld.materie, 
+                      decoration: WBBoxDecoration(
+                        world: WBWorld.materie,
                         color: Colors.white.withValues(alpha: 0.1),
                         borderRadius: BorderRadius.circular(6),
                       ),
@@ -556,7 +564,8 @@ class _EventPredictorScreenState extends State<EventPredictorScreen>
             const SizedBox(height: 16),
             Container(
               padding: const EdgeInsets.all(10),
-              decoration: WBBoxDecoration(world: WBWorld.materie, 
+              decoration: WBBoxDecoration(
+                world: WBWorld.materie,
                 color: Colors.amber.withValues(alpha: 0.1),
                 border: Border.all(color: Colors.amber.withValues(alpha: 0.4)),
                 borderRadius: BorderRadius.circular(8),
@@ -645,9 +654,9 @@ class _LiveIndicatorsTabState extends State<_LiveIndicatorsTab>
         () async => KbResult(await _api.fetchEarthquakes(strict: true)));
     final flares = guardKb<Map<String, dynamic>>(() async {
       final data = await kbGetJson(Uri.parse(
-          'https://services.swpc.noaa.gov/json/goes/primary/xray-flares-7-day.json')) as List;
-      return KbResult(
-          data.whereType<Map<String, dynamic>>().toList().reversed);
+              'https://services.swpc.noaa.gov/json/goes/primary/xray-flares-7-day.json'))
+          as List;
+      return KbResult(data.whereType<Map<String, dynamic>>().toList().reversed);
     });
     final news = guardKb<GuardianArticle>(() async => KbResult(
         await _api.fetchGuardianNews('forecast', limit: 50, strict: true)));
@@ -791,7 +800,8 @@ class _LiveIndicatorsTabState extends State<_LiveIndicatorsTab>
   }) {
     return Container(
       margin: const EdgeInsets.only(bottom: 8),
-      decoration: WBBoxDecoration(world: WBWorld.materie, 
+      decoration: WBBoxDecoration(
+        world: WBWorld.materie,
         color: Colors.white.withValues(alpha: 0.05),
         borderRadius: BorderRadius.circular(10),
         border: Border.all(color: color.withValues(alpha: 0.4)),
@@ -925,7 +935,8 @@ class _CommunityVotingTabState extends State<_CommunityVotingTab> {
           return Container(
             margin: const EdgeInsets.only(bottom: 8),
             padding: const EdgeInsets.all(12),
-            decoration: WBBoxDecoration(world: WBWorld.materie, 
+            decoration: WBBoxDecoration(
+              world: WBWorld.materie,
               color: Colors.white.withValues(alpha: 0.05),
               borderRadius: BorderRadius.circular(10),
               border: Border.all(
@@ -956,7 +967,8 @@ class _CommunityVotingTabState extends State<_CommunityVotingTab> {
                 Container(
                   padding:
                       const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-                  decoration: WBBoxDecoration(world: WBWorld.materie, 
+                  decoration: WBBoxDecoration(
+                    world: WBWorld.materie,
                     color: Colors.green.withValues(alpha: 0.2),
                     borderRadius: BorderRadius.circular(12),
                   ),
@@ -1061,7 +1073,8 @@ class _ArchivTabState extends State<_ArchivTab> {
           return Container(
             margin: const EdgeInsets.only(bottom: 10),
             padding: const EdgeInsets.all(14),
-            decoration: WBBoxDecoration(world: WBWorld.materie, 
+            decoration: WBBoxDecoration(
+              world: WBWorld.materie,
               color: Colors.white.withValues(alpha: 0.05),
               borderRadius: BorderRadius.circular(12),
               border: Border.all(color: color.withValues(alpha: 0.4)),

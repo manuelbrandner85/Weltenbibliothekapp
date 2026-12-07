@@ -100,7 +100,8 @@ class EuVotesCard extends StatelessWidget {
         borderRadius: BorderRadius.circular(10),
         child: Container(
           padding: const EdgeInsets.all(12),
-          decoration: WBBoxDecoration(world: WBWorld.materie, 
+          decoration: WBBoxDecoration(
+            world: WBWorld.materie,
             color: Colors.white.withValues(alpha: 0.03),
             borderRadius: BorderRadius.circular(10),
             border: Border.all(color: _accent.withValues(alpha: 0.22)),
@@ -117,25 +118,27 @@ class EuVotesCard extends StatelessWidget {
               ),
               const SizedBox(width: 8),
               if (known)
-              Container(
-                padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 3),
-                decoration: WBBoxDecoration(world: WBWorld.materie, 
-                  color: (passed ? Colors.green : Colors.red)
-                      .withValues(alpha: 0.18),
-                  borderRadius: BorderRadius.circular(5),
-                  border: Border.all(
-                    color: (passed ? Colors.greenAccent : Colors.redAccent)
-                        .withValues(alpha: 0.4),
-                    width: 0.8,
+                Container(
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 6, vertical: 3),
+                  decoration: WBBoxDecoration(
+                    world: WBWorld.materie,
+                    color: (passed ? Colors.green : Colors.red)
+                        .withValues(alpha: 0.18),
+                    borderRadius: BorderRadius.circular(5),
+                    border: Border.all(
+                      color: (passed ? Colors.greenAccent : Colors.redAccent)
+                          .withValues(alpha: 0.4),
+                      width: 0.8,
+                    ),
                   ),
+                  child: Text(passed ? 'ANGENOMMEN' : 'ABGELEHNT',
+                      style: TextStyle(
+                        color: passed ? Colors.greenAccent : Colors.redAccent,
+                        fontSize: 8,
+                        fontWeight: FontWeight.w800,
+                      )),
                 ),
-                child: Text(passed ? 'ANGENOMMEN' : 'ABGELEHNT',
-                    style: TextStyle(
-                      color: passed ? Colors.greenAccent : Colors.redAccent,
-                      fontSize: 8,
-                      fontWeight: FontWeight.w800,
-                    )),
-              ),
             ]),
             const SizedBox(height: 8),
             if (total > 0) ...[

@@ -79,7 +79,8 @@ class _FrequencyGeneratorScreenState extends State<FrequencyGeneratorScreen>
     return WBScaffold(
       world: WBWorld.ursprung,
       backgroundColor: _bgDeep,
-      appBar: AppBar(flexibleSpace: const WBAppBarWall(world: WBWorld.ursprung), 
+      appBar: AppBar(
+        flexibleSpace: const WBAppBarWall(world: WBWorld.ursprung),
         backgroundColor: _bgDeep,
         elevation: 0,
         iconTheme: const IconThemeData(color: _cyan),

@@ -654,7 +654,8 @@ class _MentorChatScreenState extends State<MentorChatScreen>
 
     return WBScaffold(
       backgroundColor: _bgColor,
-      appBar: AppBar(flexibleSpace: const WBAppBarWall(), 
+      appBar: AppBar(
+        flexibleSpace: const WBAppBarWall(),
         backgroundColor: _bgColor,
         elevation: 0,
         leading: IconButton(

@@ -73,7 +73,10 @@ class _BiometrieScreenState extends State<BiometrieScreen> {
   Widget build(BuildContext context) {
     return WBScaffold(
       world: WBWorld.energie,
-      appBar: AppBar(flexibleSpace: const WBAppBarWall(world: WBWorld.energie), title: const Text('Biometrie-Analyse'), centerTitle: true),
+      appBar: AppBar(
+          flexibleSpace: const WBAppBarWall(world: WBWorld.energie),
+          title: const Text('Biometrie-Analyse'),
+          centerTitle: true),
       body: RefreshIndicator(
         onRefresh: () => _load(forceRefresh: true),
         child: _buildBody(),

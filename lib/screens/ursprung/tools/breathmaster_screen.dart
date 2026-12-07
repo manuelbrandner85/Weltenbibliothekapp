@@ -159,7 +159,8 @@ class _BreathmasterScreenState extends State<BreathmasterScreen>
             Container(
               width: 40,
               height: 4,
-              decoration: WBBoxDecoration(world: WBWorld.ursprung, 
+              decoration: WBBoxDecoration(
+                world: WBWorld.ursprung,
                 color: Colors.white.withValues(alpha: 0.2),
                 borderRadius: BorderRadius.circular(2),
               ),
@@ -186,7 +187,8 @@ class _BreathmasterScreenState extends State<BreathmasterScreen>
             const SizedBox(height: 16),
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
-              decoration: WBBoxDecoration(world: WBWorld.ursprung, 
+              decoration: WBBoxDecoration(
+                world: WBWorld.ursprung,
                 color: pattern.color.withValues(alpha: 0.12),
                 borderRadius: BorderRadius.circular(10),
               ),
@@ -254,7 +256,8 @@ class _BreathmasterScreenState extends State<BreathmasterScreen>
     return WBScaffold(
       world: WBWorld.ursprung,
       backgroundColor: _bgDeep,
-      appBar: AppBar(flexibleSpace: const WBAppBarWall(world: WBWorld.ursprung), 
+      appBar: AppBar(
+        flexibleSpace: const WBAppBarWall(world: WBWorld.ursprung),
         backgroundColor: _bgDeep,
         elevation: 0,
         iconTheme: const IconThemeData(color: _cyan),

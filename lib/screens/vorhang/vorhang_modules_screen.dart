@@ -776,7 +776,8 @@ class _VorhangModulesScreenState extends State<VorhangModulesScreen>
                           horizontal: 6,
                           vertical: 2,
                         ),
-                        decoration: WBBoxDecoration(world: WBWorld.vorhang, 
+                        decoration: WBBoxDecoration(
+                          world: WBWorld.vorhang,
                           color: _gold.withValues(alpha: 0.15),
                           borderRadius: BorderRadius.circular(4),
                         ),
@@ -797,7 +798,8 @@ class _VorhangModulesScreenState extends State<VorhangModulesScreen>
                             horizontal: 6,
                             vertical: 2,
                           ),
-                          decoration: WBBoxDecoration(world: WBWorld.vorhang, 
+                          decoration: WBBoxDecoration(
+                            world: WBWorld.vorhang,
                             gradient: LinearGradient(
                               colors: [_gold, _gold.withValues(alpha: 0.7)],
                             ),
@@ -822,7 +824,8 @@ class _VorhangModulesScreenState extends State<VorhangModulesScreen>
                             horizontal: 6,
                             vertical: 2,
                           ),
-                          decoration: WBBoxDecoration(world: WBWorld.vorhang, 
+                          decoration: WBBoxDecoration(
+                            world: WBWorld.vorhang,
                             color: const Color(0xFF4CAF50),
                             borderRadius: BorderRadius.circular(4),
                           ),

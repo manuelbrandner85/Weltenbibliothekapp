@@ -91,7 +91,8 @@ class _GeoAnalysisToolState extends State<GeoAnalysisTool> {
       Container(
         margin: const EdgeInsets.only(bottom: 12),
         padding: const EdgeInsets.all(16),
-        decoration: WBBoxDecoration(world: WBWorld.materie, 
+        decoration: WBBoxDecoration(
+          world: WBWorld.materie,
           color: _kSurface,
           borderRadius: BorderRadius.circular(12),
           border: Border.all(color: _kBorder),
@@ -134,7 +135,8 @@ class _GeoAnalysisToolState extends State<GeoAnalysisTool> {
     final lat = geo?['lat'] as double?;
     final lon = geo?['lon'] as double?;
 
-    return WBScaffold(world: WBWorld.materie, 
+    return WBScaffold(
+      world: WBWorld.materie,
       backgroundColor: const Color(0xFF04080F),
       appBar: WBGlassAppBar(
         world: WBWorld.materie,
@@ -161,7 +163,8 @@ class _GeoAnalysisToolState extends State<GeoAnalysisTool> {
           Container(
             margin: const EdgeInsets.only(bottom: 12),
             padding: const EdgeInsets.all(16),
-            decoration: WBBoxDecoration(world: WBWorld.materie, 
+            decoration: WBBoxDecoration(
+              world: WBWorld.materie,
               color: _kSurface,
               borderRadius: BorderRadius.circular(12),
               border: Border.all(color: _kBorder),
@@ -210,8 +213,7 @@ class _GeoAnalysisToolState extends State<GeoAnalysisTool> {
                     backgroundColor: _kAccent,
                     foregroundColor: Colors.white,
                     padding: const EdgeInsets.symmetric(vertical: 14),
-                    shape: WBSlabShape(
-                        borderRadius: BorderRadius.circular(8)),
+                    shape: WBSlabShape(borderRadius: BorderRadius.circular(8)),
                   ),
                 ),
               ),
@@ -230,7 +232,8 @@ class _GeoAnalysisToolState extends State<GeoAnalysisTool> {
             Container(
               margin: const EdgeInsets.only(bottom: 12),
               padding: const EdgeInsets.all(16),
-              decoration: WBBoxDecoration(world: WBWorld.materie, 
+              decoration: WBBoxDecoration(
+                  world: WBWorld.materie,
                   color: _kSurface,
                   borderRadius: BorderRadius.circular(12),
                   border: Border.all(color: _kBorder)),
@@ -314,7 +317,8 @@ class _GeoAnalysisToolState extends State<GeoAnalysisTool> {
                         child: Container(
                           margin: const EdgeInsets.only(bottom: 6),
                           padding: const EdgeInsets.all(10),
-                          decoration: WBBoxDecoration(world: WBWorld.materie, 
+                          decoration: WBBoxDecoration(
+                            world: WBWorld.materie,
                             color: _kBg,
                             borderRadius: BorderRadius.circular(8),
                             border: Border.all(color: _kBorder),

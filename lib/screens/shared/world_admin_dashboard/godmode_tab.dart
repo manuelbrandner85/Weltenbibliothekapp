@@ -1577,8 +1577,7 @@ class _GodModeTabState extends State<_GodModeTab>
             style: OutlinedButton.styleFrom(
               padding: const EdgeInsets.symmetric(vertical: 12),
               side: BorderSide(color: _a.withValues(alpha: 0.6)),
-              shape: WBSlabShape(
-                  borderRadius: BorderRadius.circular(12)),
+              shape: WBSlabShape(borderRadius: BorderRadius.circular(12)),
             ),
           ),
         ),
@@ -1943,8 +1942,7 @@ class _GodModeTabState extends State<_GodModeTab>
                 foregroundColor: Colors.white38,
                 side: const BorderSide(color: Colors.white12),
                 padding: const EdgeInsets.symmetric(vertical: 9),
-                shape: WBSlabShape(
-                    borderRadius: BorderRadius.circular(10)),
+                shape: WBSlabShape(borderRadius: BorderRadius.circular(10)),
               ),
             ),
           ),
@@ -1958,8 +1956,7 @@ class _GodModeTabState extends State<_GodModeTab>
                 backgroundColor: _a.withValues(alpha: 0.25),
                 foregroundColor: _ab,
                 padding: const EdgeInsets.symmetric(vertical: 9),
-                shape: WBSlabShape(
-                    borderRadius: BorderRadius.circular(10)),
+                shape: WBSlabShape(borderRadius: BorderRadius.circular(10)),
               ),
             ),
           ),

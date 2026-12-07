@@ -142,7 +142,8 @@ class _GematriaCalculatorScreenState extends State<GematriaCalculatorScreen>
         backgroundColor: Colors.transparent,
         elevation: 0,
         flexibleSpace: Container(
-          decoration: WBBoxDecoration(world: WBWorld.energie, 
+          decoration: WBBoxDecoration(
+            world: WBWorld.energie,
             gradient: LinearGradient(
               colors: [
                 primaryColor.withValues(alpha: 0.8),
@@ -1212,7 +1213,8 @@ class _GematriaCalculatorScreenState extends State<GematriaCalculatorScreen>
                           Container(
                             width: 40,
                             height: 40,
-                            decoration: WBBoxDecoration(world: WBWorld.energie, 
+                            decoration: WBBoxDecoration(
+                              world: WBWorld.energie,
                               gradient: const LinearGradient(
                                 colors: [Color(0xFF673AB7), Color(0xFFE91E63)],
                               ),
@@ -1235,7 +1237,8 @@ class _GematriaCalculatorScreenState extends State<GematriaCalculatorScreen>
                               children: [
                                 Container(
                                   height: 30,
-                                  decoration: WBBoxDecoration(world: WBWorld.energie, 
+                                  decoration: WBBoxDecoration(
+                                    world: WBWorld.energie,
                                     color: Colors.white10,
                                     borderRadius: BorderRadius.circular(8),
                                   ),
@@ -1246,7 +1249,8 @@ class _GematriaCalculatorScreenState extends State<GematriaCalculatorScreen>
                                           sortedLetters.first.value *
                                           200)
                                       .clamp(0, 200),
-                                  decoration: WBBoxDecoration(world: WBWorld.energie, 
+                                  decoration: WBBoxDecoration(
+                                    world: WBWorld.energie,
                                     gradient: const LinearGradient(
                                       colors: [
                                         Color(0xFF673AB7),

@@ -49,7 +49,8 @@ class _TarotDailyDrawScreenState extends State<TarotDailyDrawScreen>
         ],
       ),
       body: Container(
-        decoration: WBBoxDecoration(world: WBWorld.energie, 
+        decoration: WBBoxDecoration(
+          world: WBWorld.energie,
           gradient: LinearGradient(
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
@@ -101,7 +102,8 @@ class _TarotDailyDrawScreenState extends State<TarotDailyDrawScreen>
       child: Container(
         width: 300,
         padding: EdgeInsets.all(20),
-        decoration: WBBoxDecoration(world: WBWorld.energie, 
+        decoration: WBBoxDecoration(
+          world: WBWorld.energie,
           gradient: LinearGradient(
             colors: [Color(0xFF6A1B9A), Color(0xFF4A148C)],
           ),
@@ -202,7 +204,8 @@ class _TarotDailyDrawScreenState extends State<TarotDailyDrawScreen>
                     fallback: Container(
                       height: 280,
                       margin: EdgeInsets.all(20),
-                      decoration: WBBoxDecoration(world: WBWorld.energie, 
+                      decoration: WBBoxDecoration(
+                        world: WBWorld.energie,
                         gradient: LinearGradient(
                           colors: [Color(0xFF6A1B9A), Color(0xFF4A148C)],
                         ),
@@ -229,7 +232,8 @@ class _TarotDailyDrawScreenState extends State<TarotDailyDrawScreen>
                     semanticLabel: _drawnCard!['name'] as String,
                     fallback: Container(
                       height: 280,
-                      decoration: WBBoxDecoration(world: WBWorld.energie, 
+                      decoration: WBBoxDecoration(
+                        world: WBWorld.energie,
                         gradient: LinearGradient(
                           colors: [Color(0xFF6A1B9A), Color(0xFF4A148C)],
                         ),
@@ -266,7 +270,8 @@ class _TarotDailyDrawScreenState extends State<TarotDailyDrawScreen>
             // Bedeutung
             Container(
               padding: EdgeInsets.all(20),
-              decoration: WBBoxDecoration(world: WBWorld.energie, 
+              decoration: WBBoxDecoration(
+                world: WBWorld.energie,
                 color: Colors.white.withValues(alpha: 0.05),
                 borderRadius: BorderRadius.circular(16),
               ),

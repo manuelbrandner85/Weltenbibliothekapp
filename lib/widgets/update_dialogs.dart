@@ -167,8 +167,7 @@ class ReleaseUpdateDialog extends StatelessWidget {
                     foregroundColor: Colors.white,
                     padding: const EdgeInsets.symmetric(
                         horizontal: 18, vertical: 12),
-                    shape: WBSlabShape(
-                        borderRadius: BorderRadius.circular(10)),
+                    shape: WBSlabShape(borderRadius: BorderRadius.circular(10)),
                   ),
                 ),
               ],

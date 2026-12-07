@@ -227,7 +227,8 @@ class _SpiritStatsTabState extends State<_SpiritStatsTab> {
                               children: [
                                 Container(
                                   height: h.clamp(2, 60),
-                                  decoration: WBBoxDecoration(world: WBWorld.energie, 
+                                  decoration: WBBoxDecoration(
+                                    world: WBWorld.energie,
                                     color: widget.accent.withValues(alpha: 0.7),
                                     borderRadius: const BorderRadius.vertical(
                                         top: Radius.circular(2)),
@@ -358,7 +359,8 @@ class _SpiritToolBar extends StatelessWidget {
           const SizedBox(width: 6),
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 1),
-            decoration: WBBoxDecoration(world: WBWorld.energie, 
+            decoration: WBBoxDecoration(
+              world: WBWorld.energie,
               color: Colors.white.withValues(alpha: 0.06),
               borderRadius: BorderRadius.circular(4),
             ),
@@ -710,7 +712,8 @@ class _ModuleStatTile extends StatelessWidget {
         Row(children: [
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
-            decoration: WBBoxDecoration(world: WBWorld.energie, 
+            decoration: WBBoxDecoration(
+              world: WBWorld.energie,
               color: accent.withValues(alpha: 0.18),
               borderRadius: BorderRadius.circular(6),
             ),
@@ -723,7 +726,8 @@ class _ModuleStatTile extends StatelessWidget {
           const SizedBox(width: 6),
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
-            decoration: WBBoxDecoration(world: WBWorld.energie, 
+            decoration: WBBoxDecoration(
+              world: WBWorld.energie,
               color: Colors.white.withValues(alpha: 0.06),
               borderRadius: BorderRadius.circular(6),
             ),

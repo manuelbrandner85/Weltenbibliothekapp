@@ -164,7 +164,8 @@ class _MediathekScreenState extends State<MediathekScreen> {
     }
     return WBScaffold(
       backgroundColor: const Color(0xFF0A0A0A),
-      appBar: AppBar(flexibleSpace: const WBAppBarWall(), 
+      appBar: AppBar(
+        flexibleSpace: const WBAppBarWall(),
         backgroundColor: const Color(0xFF0A0A0A),
         elevation: 0,
         leading: IconButton(
@@ -525,7 +526,8 @@ class _VideoPlayerScreenState extends State<_VideoPlayerScreen> {
       ),
       builder: (context, player) => WBScaffold(
         backgroundColor: Colors.black,
-        appBar: AppBar(flexibleSpace: const WBAppBarWall(), 
+        appBar: AppBar(
+          flexibleSpace: const WBAppBarWall(),
           backgroundColor: Colors.black,
           elevation: 0,
           leading: IconButton(

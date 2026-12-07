@@ -35,7 +35,8 @@ class _NotificationSettingsScreenState
         title: '🔔 Benachrichtigungen',
       ),
       body: Container(
-        decoration: WBBoxDecoration(world: WBWorld.energie, 
+        decoration: WBBoxDecoration(
+          world: WBWorld.energie,
           gradient: LinearGradient(
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
@@ -132,7 +133,8 @@ class _NotificationSettingsScreenState
                 SizedBox(height: 12),
                 Container(
                   padding: EdgeInsets.all(16),
-                  decoration: WBBoxDecoration(world: WBWorld.energie, 
+                  decoration: WBBoxDecoration(
+                    world: WBWorld.energie,
                     color: Colors.white.withValues(alpha: 0.1),
                     borderRadius: BorderRadius.circular(12),
                   ),

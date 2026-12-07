@@ -43,7 +43,8 @@ class _TransformationTrackerScreenState
         title: '🦋 Transformation-Tracker',
       ),
       body: Container(
-        decoration: WBBoxDecoration(world: WBWorld.energie, 
+        decoration: WBBoxDecoration(
+          world: WBWorld.energie,
           gradient: LinearGradient(
             colors: [Color(0xFF00796B), Color(0xFF000000)],
           ),
@@ -54,7 +55,8 @@ class _TransformationTrackerScreenState
             // Info Card
             Container(
               padding: EdgeInsets.all(20),
-              decoration: WBBoxDecoration(world: WBWorld.energie, 
+              decoration: WBBoxDecoration(
+                world: WBWorld.energie,
                 color: Colors.white.withValues(alpha: 0.1),
                 borderRadius: BorderRadius.circular(16),
               ),

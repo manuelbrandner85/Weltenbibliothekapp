@@ -643,8 +643,7 @@ class _ProfileEditorScreenState extends ConsumerState<ProfileEditorScreen> {
               labelStyle: const TextStyle(color: Colors.white70),
               filled: true,
               fillColor: Colors.white.withValues(alpha: 0.05),
-              border:
-                  WBInsetBorder(borderRadius: BorderRadius.circular(10)),
+              border: WBInsetBorder(borderRadius: BorderRadius.circular(10)),
               helperText: '3-32 Zeichen, nur a-z A-Z 0-9 . _ -',
               helperStyle: const TextStyle(color: Colors.white38, fontSize: 11),
             ),
@@ -660,8 +659,7 @@ class _ProfileEditorScreenState extends ConsumerState<ProfileEditorScreen> {
               labelStyle: const TextStyle(color: Colors.white70),
               filled: true,
               fillColor: Colors.white.withValues(alpha: 0.05),
-              border:
-                  WBInsetBorder(borderRadius: BorderRadius.circular(10)),
+              border: WBInsetBorder(borderRadius: BorderRadius.circular(10)),
               counterStyle: const TextStyle(color: Colors.white24, fontSize: 9),
             ),
           ),

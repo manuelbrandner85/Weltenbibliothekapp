@@ -118,7 +118,8 @@ class _FlightTrackerScreenState extends State<FlightTrackerScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return WBScaffold(world: WBWorld.materie, 
+    return WBScaffold(
+      world: WBWorld.materie,
       backgroundColor: const Color(0xFF04080F),
       appBar: WBGlassAppBar(
         world: WBWorld.materie,
@@ -158,7 +159,8 @@ class _FlightTrackerScreenState extends State<FlightTrackerScreen> {
                     child: Container(
                       padding: const EdgeInsets.symmetric(
                           horizontal: 12, vertical: 7),
-                      decoration: WBBoxDecoration(world: WBWorld.materie, 
+                      decoration: WBBoxDecoration(
+                        world: WBWorld.materie,
                         color: _regionIdx == i
                             ? _kAccent.withValues(alpha: 0.2)
                             : _kBg,
@@ -224,7 +226,8 @@ class _FlightTrackerScreenState extends State<FlightTrackerScreen> {
   Widget _card(Widget child) => Container(
         margin: const EdgeInsets.only(bottom: 12),
         padding: const EdgeInsets.all(16),
-        decoration: WBBoxDecoration(world: WBWorld.materie, 
+        decoration: WBBoxDecoration(
+          world: WBWorld.materie,
           color: _kSurface,
           borderRadius: BorderRadius.circular(12),
           border: Border.all(color: _kBorder),
@@ -235,7 +238,8 @@ class _FlightTrackerScreenState extends State<FlightTrackerScreen> {
   Widget _flightCard(_Flight f) => Container(
         margin: const EdgeInsets.only(bottom: 8),
         padding: const EdgeInsets.all(12),
-        decoration: WBBoxDecoration(world: WBWorld.materie, 
+        decoration: WBBoxDecoration(
+          world: WBWorld.materie,
           color: _kSurface,
           borderRadius: BorderRadius.circular(10),
           border: Border.all(color: _kBorder),

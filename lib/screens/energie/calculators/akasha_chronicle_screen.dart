@@ -250,8 +250,7 @@ class _AkashaChronicleScreenState extends State<AkashaChronicleScreen>
           context: context,
           builder: (ctx) => WBAlertDialog(
             backgroundColor: const Color(0xFF1A1428),
-            shape:
-                WBSlabShape(borderRadius: BorderRadius.circular(16)),
+            shape: WBSlabShape(borderRadius: BorderRadius.circular(16)),
             title: const Text('Eintrag löschen?',
                 style: TextStyle(color: Colors.white)),
             content: const Text(
@@ -308,7 +307,8 @@ class _AkashaChronicleScreenState extends State<AkashaChronicleScreen>
         children: [
           // Layer 1: Cosmic gradient
           Container(
-            decoration: const WBBoxDecoration(world: WBWorld.energie, 
+            decoration: const WBBoxDecoration(
+              world: WBWorld.energie,
               gradient: RadialGradient(
                 center: Alignment(0, -0.4),
                 radius: 1.5,
@@ -416,7 +416,8 @@ class _AkashaChronicleScreenState extends State<AkashaChronicleScreen>
                         padding: const EdgeInsets.symmetric(horizontal: 1),
                         child: Container(
                           height: h,
-                          decoration: WBBoxDecoration(world: WBWorld.energie, 
+                          decoration: WBBoxDecoration(
+                            world: WBWorld.energie,
                             color: col,
                             borderRadius: const BorderRadius.vertical(
                                 top: Radius.circular(2)),

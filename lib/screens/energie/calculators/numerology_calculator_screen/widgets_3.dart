@@ -76,7 +76,8 @@ extension _Widgets3 on _NumerologyCalculatorScreenState {
             const SizedBox(height: 16),
             Container(
               padding: const EdgeInsets.all(16),
-              decoration: WBBoxDecoration(world: WBWorld.energie, 
+              decoration: WBBoxDecoration(
+                world: WBWorld.energie,
                 color: const Color(0xFF0D0D0D).withValues(alpha: 0.5),
                 borderRadius: BorderRadius.circular(12),
               ),
@@ -141,7 +142,8 @@ extension _Widgets3 on _NumerologyCalculatorScreenState {
 
     return Container(
       padding: const EdgeInsets.all(20),
-      decoration: WBBoxDecoration(world: WBWorld.energie, 
+      decoration: WBBoxDecoration(
+        world: WBWorld.energie,
         gradient: LinearGradient(
           colors: [Colors.deepPurple.shade900, Colors.purple.shade700],
           begin: Alignment.topLeft,
@@ -163,7 +165,8 @@ extension _Widgets3 on _NumerologyCalculatorScreenState {
             children: [
               Container(
                 padding: const EdgeInsets.all(12),
-                decoration: WBBoxDecoration(world: WBWorld.energie, 
+                decoration: WBBoxDecoration(
+                  world: WBWorld.energie,
                   color: Colors.white.withValues(alpha: 0.2),
                   borderRadius: BorderRadius.circular(12),
                 ),
@@ -317,7 +320,8 @@ extension _Widgets3 on _NumerologyCalculatorScreenState {
                           horizontal: 8,
                           vertical: 2,
                         ),
-                        decoration: WBBoxDecoration(world: WBWorld.energie, 
+                        decoration: WBBoxDecoration(
+                          world: WBWorld.energie,
                           color: Colors.black,
                           borderRadius: BorderRadius.circular(8),
                         ),
@@ -373,7 +377,8 @@ extension _Widgets3 on _NumerologyCalculatorScreenState {
               margin: const EdgeInsets.only(left: 2),
               width: 4,
               height: 20 - (index * 3),
-              decoration: WBBoxDecoration(world: WBWorld.energie, 
+              decoration: WBBoxDecoration(
+                world: WBWorld.energie,
                 color: index < bars
                     ? textColor.withValues(alpha: 0.8)
                     : textColor.withValues(alpha: 0.2),
@@ -487,7 +492,8 @@ extension _Widgets3 on _NumerologyCalculatorScreenState {
   Widget _buildPartnerInfoCard() {
     return Container(
       padding: const EdgeInsets.all(16),
-      decoration: WBBoxDecoration(world: WBWorld.energie, 
+      decoration: WBBoxDecoration(
+        world: WBWorld.energie,
         gradient: LinearGradient(
           colors: [Color(0xFFE91E63), Color(0xFF9C27B0)],
         ),
@@ -837,7 +843,8 @@ extension _Widgets3 on _NumerologyCalculatorScreenState {
           if (_milestones.isEmpty)
             Container(
               padding: const EdgeInsets.all(24),
-              decoration: WBBoxDecoration(world: WBWorld.energie, 
+              decoration: WBBoxDecoration(
+                world: WBWorld.energie,
                 color: const Color(0xFF2A2A2A),
                 borderRadius: BorderRadius.circular(12),
               ),
@@ -860,7 +867,8 @@ extension _Widgets3 on _NumerologyCalculatorScreenState {
           if (_journalEntries.isEmpty)
             Container(
               padding: const EdgeInsets.all(24),
-              decoration: WBBoxDecoration(world: WBWorld.energie, 
+              decoration: WBBoxDecoration(
+                world: WBWorld.energie,
                 color: const Color(0xFF2A2A2A),
                 borderRadius: BorderRadius.circular(12),
               ),

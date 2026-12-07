@@ -40,7 +40,8 @@ class _ThreeCardSpreadDialogState extends State<ThreeCardSpreadDialog> {
       backgroundColor: Colors.transparent,
       child: Container(
         padding: const EdgeInsets.all(20),
-        decoration: WBBoxDecoration(world: WBWorld.energie, 
+        decoration: WBBoxDecoration(
+          world: WBWorld.energie,
           gradient: const LinearGradient(
             colors: [Color(0xFF4A148C), Color(0xFF000000)],
           ),

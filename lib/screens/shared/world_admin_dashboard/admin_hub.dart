@@ -545,8 +545,7 @@ Future<String?> showAdminConfirm(
       return StatefulBuilder(builder: (ctx, setLocal) {
         return WBAlertDialog(
           backgroundColor: const Color(0xFF14141F),
-          shape:
-              WBSlabShape(borderRadius: BorderRadius.circular(16)),
+          shape: WBSlabShape(borderRadius: BorderRadius.circular(16)),
           title: Text(title,
               style: const TextStyle(
                   color: Colors.white, fontWeight: FontWeight.bold)),

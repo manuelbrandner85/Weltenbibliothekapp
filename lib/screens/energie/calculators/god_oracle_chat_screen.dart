@@ -199,7 +199,8 @@ class _GodOracleChatScreenState extends State<GodOracleChatScreen> {
     return WBScaffold(
       world: WBWorld.energie,
       backgroundColor: _bg,
-      appBar: AppBar(flexibleSpace: const WBAppBarWall(world: WBWorld.energie), 
+      appBar: AppBar(
+        flexibleSpace: const WBAppBarWall(world: WBWorld.energie),
         backgroundColor: _accent,
         title: const Row(children: [
           Text('🏛️', style: TextStyle(fontSize: 22)),
@@ -213,7 +214,8 @@ class _GodOracleChatScreenState extends State<GodOracleChatScreen> {
         children: [
           Container(
             padding: const EdgeInsets.all(14),
-            decoration: WBBoxDecoration(world: WBWorld.energie, 
+            decoration: WBBoxDecoration(
+              world: WBWorld.energie,
               gradient: LinearGradient(
                   colors: [_accent, _accent.withValues(alpha: 0.4)]),
               borderRadius: BorderRadius.circular(14),
@@ -310,7 +312,8 @@ class _GodOracleChatScreenState extends State<GodOracleChatScreen> {
                 child: Container(
                   width: 40,
                   height: 4,
-                  decoration: WBBoxDecoration(world: WBWorld.energie, 
+                  decoration: WBBoxDecoration(
+                      world: WBWorld.energie,
                       color: Colors.white24,
                       borderRadius: BorderRadius.circular(2)),
                 ),
@@ -382,8 +385,7 @@ class _GodOracleChatScreenState extends State<GodOracleChatScreen> {
                     backgroundColor: _accent,
                     foregroundColor: Colors.white,
                     padding: const EdgeInsets.symmetric(vertical: 14),
-                    shape: WBSlabShape(
-                        borderRadius: BorderRadius.circular(14)),
+                    shape: WBSlabShape(borderRadius: BorderRadius.circular(14)),
                   ),
                 ),
               ),
@@ -777,7 +779,8 @@ class _GodChatViewState extends State<_GodChatView> {
     return WBScaffold(
       world: WBWorld.energie,
       backgroundColor: _bg,
-      appBar: AppBar(flexibleSpace: const WBAppBarWall(world: WBWorld.energie), 
+      appBar: AppBar(
+        flexibleSpace: const WBAppBarWall(world: WBWorld.energie),
         backgroundColor: _accent,
         leading: IconButton(
           tooltip: 'Zurück',

@@ -151,7 +151,8 @@ class _AchievementsScreenState extends State<AchievementsScreen> {
         title: '🏆 Achievements',
       ),
       body: Container(
-        decoration: WBBoxDecoration(world: WBWorld.energie, 
+        decoration: WBBoxDecoration(
+          world: WBWorld.energie,
           gradient: LinearGradient(
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
@@ -338,7 +339,8 @@ class _AchievementsScreenState extends State<AchievementsScreen> {
           if (!achievement.isUnlocked)
             Positioned.fill(
               child: Container(
-                decoration: WBBoxDecoration(world: WBWorld.energie, 
+                decoration: WBBoxDecoration(
+                  world: WBWorld.energie,
                   color: Colors.black.withValues(alpha: 0.5),
                   borderRadius: BorderRadius.circular(16),
                 ),

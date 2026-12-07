@@ -96,9 +96,7 @@ class _PredictionMarketsScreenState extends State<PredictionMarketsScreen> {
       if (!mounted) return;
       setState(() => _markets = out);
     } catch (_) {
-      if (mounted)
-        setState(
-            () => _error = 'Quelle gerade nicht erreichbar.');
+      if (mounted) setState(() => _error = 'Quelle gerade nicht erreichbar.');
     } finally {
       if (mounted) setState(() => _loading = false);
     }
@@ -133,7 +131,8 @@ class _PredictionMarketsScreenState extends State<PredictionMarketsScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return WBScaffold(world: WBWorld.materie, 
+    return WBScaffold(
+      world: WBWorld.materie,
       backgroundColor: const Color(0xFF04080F),
       appBar: WBGlassAppBar(
         world: WBWorld.materie,
@@ -193,7 +192,8 @@ class _PredictionMarketsScreenState extends State<PredictionMarketsScreen> {
   Widget _card(Widget child) => Container(
         margin: const EdgeInsets.only(bottom: 12),
         padding: const EdgeInsets.all(16),
-        decoration: WBBoxDecoration(world: WBWorld.materie, 
+        decoration: WBBoxDecoration(
+          world: WBWorld.materie,
           color: _kSurface,
           borderRadius: BorderRadius.circular(12),
           border: Border.all(color: _kBorder),

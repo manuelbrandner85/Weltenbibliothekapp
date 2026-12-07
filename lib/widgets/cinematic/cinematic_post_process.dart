@@ -179,8 +179,7 @@ class CinemaQualityChip extends StatelessWidget {
         return PopupMenuButton<CinematicQuality>(
           tooltip: 'Cinema-Effekte',
           color: const Color(0xFF14141F),
-          shape:
-              WBSlabShape(borderRadius: BorderRadius.circular(12)),
+          shape: WBSlabShape(borderRadius: BorderRadius.circular(12)),
           initialValue: q,
           onSelected: (val) => KbCinemaSettings.instance.set(val),
           itemBuilder: (_) => [

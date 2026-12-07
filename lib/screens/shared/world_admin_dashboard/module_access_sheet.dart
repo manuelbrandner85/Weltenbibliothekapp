@@ -356,8 +356,7 @@ class _ModuleAccessSheetState extends State<_ModuleAccessSheet>
                     strokeWidth: 2, color: Colors.white38))
             : PopupMenuButton<String>(
                 color: const Color(0xFF1A1A30),
-                shape: WBSlabShape(
-                    borderRadius: BorderRadius.circular(12)),
+                shape: WBSlabShape(borderRadius: BorderRadius.circular(12)),
                 tooltip: 'Zugang steuern',
                 itemBuilder: (_) => [
                   if (override != true)

@@ -42,7 +42,8 @@ class _MyInvestigationsScreenState extends State<MyInvestigationsScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return WBScaffold(world: WBWorld.materie, 
+    return WBScaffold(
+      world: WBWorld.materie,
       backgroundColor: const Color(0xFF04080F),
       appBar: WBGlassAppBar(
         world: WBWorld.materie,
@@ -138,7 +139,8 @@ class _MyInvestigationsScreenState extends State<MyInvestigationsScreen> {
                   Container(
                     padding:
                         const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
-                    decoration: WBBoxDecoration(world: WBWorld.materie, 
+                    decoration: WBBoxDecoration(
+                      world: WBWorld.materie,
                       borderRadius: BorderRadius.circular(4),
                       color: KbDesign.goldAccent.withValues(alpha: 0.18),
                     ),
@@ -200,7 +202,8 @@ class _MyInvestigationsScreenState extends State<MyInvestigationsScreen> {
                     .map((p) => Container(
                           padding: const EdgeInsets.symmetric(
                               horizontal: 7, vertical: 2),
-                          decoration: WBBoxDecoration(world: WBWorld.materie, 
+                          decoration: WBBoxDecoration(
+                            world: WBWorld.materie,
                             borderRadius: BorderRadius.circular(4),
                             color: Colors.white.withValues(alpha: 0.06),
                           ),

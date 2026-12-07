@@ -95,7 +95,8 @@ class _SourcesCardState extends State<SourcesCard> {
   Widget _buildBiasSlider() {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
-      decoration: WBBoxDecoration(world: WBWorld.materie, 
+      decoration: WBBoxDecoration(
+        world: WBWorld.materie,
         color: KbDesign.cardSurfaceAlt,
         borderRadius: BorderRadius.circular(12),
       ),
@@ -164,7 +165,8 @@ class _SourceTile extends StatelessWidget {
         },
         child: Container(
           padding: const EdgeInsets.all(12),
-          decoration: WBBoxDecoration(world: WBWorld.materie, 
+          decoration: WBBoxDecoration(
+            world: WBWorld.materie,
             color: KbDesign.cardSurfaceAlt,
             borderRadius: BorderRadius.circular(KbDesign.radiusSm),
             border: Border(
@@ -179,7 +181,8 @@ class _SourceTile extends StatelessWidget {
                   Container(
                     padding:
                         const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
-                    decoration: WBBoxDecoration(world: WBWorld.materie, 
+                    decoration: WBBoxDecoration(
+                      world: WBWorld.materie,
                       color: color.withValues(alpha: 0.18),
                       borderRadius: BorderRadius.circular(4),
                     ),

@@ -305,7 +305,8 @@ class _TarotOracleScreenState extends State<TarotOracleScreen>
         fit: StackFit.expand,
         children: [
           Container(
-            decoration: const WBBoxDecoration(world: WBWorld.energie, 
+            decoration: const WBBoxDecoration(
+              world: WBWorld.energie,
               gradient: RadialGradient(
                 center: Alignment(0, -0.4),
                 radius: 1.5,
@@ -562,7 +563,8 @@ class _TarotOracleScreenState extends State<TarotOracleScreen>
                 child: AnimatedContainer(
                   duration: const Duration(milliseconds: 250),
                   width: 70,
-                  decoration: WBBoxDecoration(world: WBWorld.energie, 
+                  decoration: WBBoxDecoration(
+                    world: WBWorld.energie,
                     borderRadius: BorderRadius.circular(8),
                     boxShadow: selected
                         ? [
@@ -809,7 +811,8 @@ class _TarotOracleScreenState extends State<TarotOracleScreen>
     return Transform.rotate(
       angle: d.reversed ? math.pi : 0,
       child: DecoratedBox(
-        decoration: WBBoxDecoration(world: WBWorld.energie, 
+        decoration: WBBoxDecoration(
+          world: WBWorld.energie,
           borderRadius: BorderRadius.circular(mini ? 4 : 10),
           boxShadow: [
             BoxShadow(
@@ -850,7 +853,8 @@ class _TarotOracleScreenState extends State<TarotOracleScreen>
               child: Container(
                 width: 42,
                 height: 4,
-                decoration: WBBoxDecoration(world: WBWorld.energie, 
+                decoration: WBBoxDecoration(
+                    world: WBWorld.energie,
                     color: Colors.white24,
                     borderRadius: BorderRadius.circular(2)),
               ),

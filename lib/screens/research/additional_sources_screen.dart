@@ -720,7 +720,8 @@ class _SourceWebViewScreenState extends State<_SourceWebViewScreen> {
   Widget build(BuildContext context) {
     return WBScaffold(
       backgroundColor: _bg,
-      appBar: AppBar(flexibleSpace: const WBAppBarWall(), 
+      appBar: AppBar(
+        flexibleSpace: const WBAppBarWall(),
         backgroundColor: _surface,
         title: Text(
           widget.source.title,

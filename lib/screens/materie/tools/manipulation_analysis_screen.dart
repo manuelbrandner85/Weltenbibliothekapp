@@ -620,7 +620,8 @@ class _ManipulationAnalysisScreenState extends State<ManipulationAnalysisScreen>
   Widget build(BuildContext context) {
     return DefaultTextStyle.merge(
       style: const TextStyle(decoration: TextDecoration.none),
-      child: WBScaffold(world: WBWorld.materie, 
+      child: WBScaffold(
+        world: WBWorld.materie,
         backgroundColor: _bg,
         body: SafeArea(
           child: Column(
@@ -697,7 +698,8 @@ class _ManipulationAnalysisScreenState extends State<ManipulationAnalysisScreen>
           const Spacer(),
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-            decoration: WBBoxDecoration(world: WBWorld.materie, 
+            decoration: WBBoxDecoration(
+              world: WBWorld.materie,
               color: _accent.withValues(alpha: 0.15),
               borderRadius: BorderRadius.circular(20),
               border: Border.all(color: _accent.withValues(alpha: 0.4)),
@@ -728,7 +730,8 @@ class _ManipulationAnalysisScreenState extends State<ManipulationAnalysisScreen>
   Widget _infoBanner() {
     return Container(
       padding: const EdgeInsets.all(14),
-      decoration: WBBoxDecoration(world: WBWorld.materie, 
+      decoration: WBBoxDecoration(
+        world: WBWorld.materie,
         color: _blue.withValues(alpha: 0.07),
         borderRadius: BorderRadius.circular(14),
         border: Border.all(color: _blue.withValues(alpha: 0.2)),
@@ -779,7 +782,8 @@ class _ManipulationAnalysisScreenState extends State<ManipulationAnalysisScreen>
     final sizeKb = (_bytes?.length ?? 0) / 1024;
     return Container(
       padding: const EdgeInsets.all(12),
-      decoration: WBBoxDecoration(world: WBWorld.materie, 
+      decoration: WBBoxDecoration(
+        world: WBWorld.materie,
         color: _card,
         borderRadius: BorderRadius.circular(16),
         border: Border.all(color: Colors.white.withValues(alpha: 0.08)),
@@ -829,7 +833,8 @@ class _ManipulationAnalysisScreenState extends State<ManipulationAnalysisScreen>
             onTap: _reset,
             child: Container(
               padding: const EdgeInsets.all(6),
-              decoration: WBBoxDecoration(world: WBWorld.materie, 
+              decoration: WBBoxDecoration(
+                world: WBWorld.materie,
                 color: Colors.white.withValues(alpha: 0.06),
                 borderRadius: BorderRadius.circular(8),
               ),
@@ -850,7 +855,8 @@ class _ManipulationAnalysisScreenState extends State<ManipulationAnalysisScreen>
         child: Container(
           width: double.infinity,
           height: 54,
-          decoration: WBBoxDecoration(world: WBWorld.materie, 
+          decoration: WBBoxDecoration(
+            world: WBWorld.materie,
             gradient: _loading || _file == null
                 ? null
                 : const LinearGradient(
@@ -948,7 +954,8 @@ class _ManipulationAnalysisScreenState extends State<ManipulationAnalysisScreen>
         Container(
           width: double.infinity,
           padding: const EdgeInsets.all(20),
-          decoration: WBBoxDecoration(world: WBWorld.materie, 
+          decoration: WBBoxDecoration(
+            world: WBWorld.materie,
             color: scoreColor.withValues(alpha: 0.08),
             borderRadius: BorderRadius.circular(20),
             border: Border.all(color: scoreColor.withValues(alpha: 0.4)),
@@ -994,7 +1001,8 @@ class _ManipulationAnalysisScreenState extends State<ManipulationAnalysisScreen>
               Container(
                 padding:
                     const EdgeInsets.symmetric(horizontal: 12, vertical: 5),
-                decoration: WBBoxDecoration(world: WBWorld.materie, 
+                decoration: WBBoxDecoration(
+                  world: WBWorld.materie,
                   color: Colors.white.withValues(alpha: 0.05),
                   borderRadius: BorderRadius.circular(20),
                   border: Border.all(
@@ -1048,7 +1056,8 @@ class _ManipulationAnalysisScreenState extends State<ManipulationAnalysisScreen>
           const SizedBox(height: 16),
           Container(
             padding: const EdgeInsets.all(16),
-            decoration: WBBoxDecoration(world: WBWorld.materie, 
+            decoration: WBBoxDecoration(
+              world: WBWorld.materie,
               color: _green.withValues(alpha: 0.07),
               borderRadius: BorderRadius.circular(14),
               border: Border.all(color: _green.withValues(alpha: 0.2)),
@@ -1076,7 +1085,8 @@ class _ManipulationAnalysisScreenState extends State<ManipulationAnalysisScreen>
         const SizedBox(height: 16),
         Container(
           padding: const EdgeInsets.all(12),
-          decoration: WBBoxDecoration(world: WBWorld.materie, 
+          decoration: WBBoxDecoration(
+            world: WBWorld.materie,
             color: Colors.white.withValues(alpha: 0.04),
             borderRadius: BorderRadius.circular(10),
             border: Border.all(color: Colors.white.withValues(alpha: 0.07)),
@@ -1135,7 +1145,8 @@ class _ManipulationAnalysisScreenState extends State<ManipulationAnalysisScreen>
     return Container(
       margin: const EdgeInsets.only(bottom: 8),
       padding: const EdgeInsets.all(12),
-      decoration: WBBoxDecoration(world: WBWorld.materie, 
+      decoration: WBBoxDecoration(
+        world: WBWorld.materie,
         color: c.withValues(alpha: 0.07),
         borderRadius: BorderRadius.circular(12),
         border: Border.all(color: c.withValues(alpha: 0.22)),
@@ -1159,7 +1170,8 @@ class _ManipulationAnalysisScreenState extends State<ManipulationAnalysisScreen>
               ),
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
-                decoration: WBBoxDecoration(world: WBWorld.materie, 
+                decoration: WBBoxDecoration(
+                  world: WBWorld.materie,
                   color: c.withValues(alpha: 0.15),
                   borderRadius: BorderRadius.circular(6),
                   border: Border.all(color: c.withValues(alpha: 0.3)),
@@ -1209,7 +1221,8 @@ class _PickBtn extends StatelessWidget {
       onTap: onTap,
       child: Container(
         height: 52,
-        decoration: WBBoxDecoration(world: WBWorld.materie, 
+        decoration: WBBoxDecoration(
+          world: WBWorld.materie,
           color: color.withValues(alpha: 0.1),
           borderRadius: BorderRadius.circular(16),
           border: Border.all(color: color.withValues(alpha: 0.3)),

@@ -204,7 +204,8 @@ class _NumerologyCalculatorScreenState extends State<NumerologyCalculatorScreen>
             // ── 1. Tiefster Layer: Nebula-Gradient ─────────────────
             Positioned.fill(
               child: DecoratedBox(
-                decoration: WBBoxDecoration(world: WBWorld.energie, 
+                decoration: WBBoxDecoration(
+                  world: WBWorld.energie,
                   gradient: RadialGradient(
                     center: Alignment(
                       -0.4 + _bgCtrl.value * 0.8,
@@ -271,7 +272,8 @@ class _NumerologyCalculatorScreenState extends State<NumerologyCalculatorScreen>
                     child: Container(
                       height: 1.2,
                       width: double.infinity,
-                      decoration: WBBoxDecoration(world: WBWorld.energie, 
+                      decoration: WBBoxDecoration(
+                        world: WBWorld.energie,
                         gradient: LinearGradient(
                           colors: [
                             Colors.transparent,

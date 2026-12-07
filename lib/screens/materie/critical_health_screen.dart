@@ -101,9 +101,10 @@ class _CriticalHealthScreenState extends State<CriticalHealthScreen>
         // Die Zählabfrage nennt keine Gesamtzahl der Meldungen.
         int? total;
         try {
-          final info = await kbGetJson(Uri.parse(
-              'https://api.fda.gov/drug/event.json'
-              '?search=patient.drug.medicinalproduct:$encoded&limit=1')) as Map;
+          final info =
+              await kbGetJson(Uri.parse('https://api.fda.gov/drug/event.json'
+                      '?search=patient.drug.medicinalproduct:$encoded&limit=1'))
+                  as Map;
           total = kbInt(((info['meta'] as Map?)?['results'] as Map?)?['total']);
         } catch (e) {
           if (kDebugMode) debugPrint('FDA total: $e');
@@ -181,8 +182,8 @@ class _CriticalHealthScreenState extends State<CriticalHealthScreen>
                   (a) => (a as Map<String, dynamic>)['family'] as String? ?? '')
               .where((s) => s.isNotEmpty)
               .join(', ');
-          final dateParts =
-              ((m['published-print'] ?? m['issued']) as Map?)?['date-parts'] as List?;
+          final dateParts = ((m['published-print'] ?? m['issued'])
+              as Map?)?['date-parts'] as List?;
           final year = (dateParts?.isNotEmpty == true &&
                   (dateParts!.first as List).isNotEmpty)
               ? (dateParts.first as List).first?.toString() ?? ''
@@ -200,8 +201,7 @@ class _CriticalHealthScreenState extends State<CriticalHealthScreen>
         if (mounted && q == _retractQuery) {
           setState(() {
             _retractResults = papers;
-            _retractTotal =
-                kbInt((data['message'] as Map?)?['total-results']);
+            _retractTotal = kbInt((data['message'] as Map?)?['total-results']);
             _retractLoading = false;
           });
         }
@@ -236,7 +236,8 @@ class _CriticalHealthScreenState extends State<CriticalHealthScreen>
   // ─── Build ────────────────────────────────────────────────────────────────
   @override
   Widget build(BuildContext context) {
-    return WBScaffold(world: WBWorld.materie, 
+    return WBScaffold(
+      world: WBWorld.materie,
       backgroundColor: const Color(0xFF04080F),
       appBar: WBGlassAppBar(
         world: WBWorld.materie,
@@ -244,7 +245,8 @@ class _CriticalHealthScreenState extends State<CriticalHealthScreen>
           children: [
             Container(
               padding: const EdgeInsets.all(6),
-              decoration: WBBoxDecoration(world: WBWorld.materie, 
+              decoration: WBBoxDecoration(
+                world: WBWorld.materie,
                 color: _accent.withAlpha(30),
                 borderRadius: BorderRadius.circular(8),
                 border: Border.all(color: _accent.withAlpha(80)),
@@ -443,7 +445,8 @@ class _FdaTab extends StatelessWidget {
                   onTap: () => onSearch(searchCtrl.text.trim()),
                   child: Container(
                     padding: const EdgeInsets.all(10),
-                    decoration: WBBoxDecoration(world: WBWorld.materie, 
+                    decoration: WBBoxDecoration(
+                      world: WBWorld.materie,
                       color: accent,
                       borderRadius: BorderRadius.circular(10),
                     ),
@@ -564,7 +567,8 @@ class _FdaReactionCard extends StatelessWidget {
     return Container(
       margin: const EdgeInsets.only(bottom: 8),
       padding: const EdgeInsets.all(12),
-      decoration: WBBoxDecoration(world: WBWorld.materie, 
+      decoration: WBBoxDecoration(
+        world: WBWorld.materie,
         color: surface,
         borderRadius: BorderRadius.circular(10),
         border: Border.all(
@@ -610,7 +614,8 @@ class _FdaReactionCard extends StatelessWidget {
               // Severity chip
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 3),
-                decoration: WBBoxDecoration(world: WBWorld.materie, 
+                decoration: WBBoxDecoration(
+                  world: WBWorld.materie,
                   color: severityColor.withAlpha(30),
                   borderRadius: BorderRadius.circular(5),
                   border:
@@ -647,7 +652,8 @@ class _FdaReactionCard extends StatelessWidget {
                         widthFactor: barFraction,
                         child: Container(
                           height: 8,
-                          decoration: WBBoxDecoration(world: WBWorld.materie, 
+                          decoration: WBBoxDecoration(
+                            world: WBWorld.materie,
                             color: severityColor,
                             borderRadius: BorderRadius.circular(4),
                           ),
@@ -766,7 +772,8 @@ class _RetractTab extends StatelessWidget {
                   onTap: () => onSearch(searchCtrl.text.trim()),
                   child: Container(
                     padding: const EdgeInsets.all(10),
-                    decoration: WBBoxDecoration(world: WBWorld.materie, 
+                    decoration: WBBoxDecoration(
+                      world: WBWorld.materie,
                       color: accent,
                       borderRadius: BorderRadius.circular(10),
                     ),
@@ -872,7 +879,8 @@ class _RetractedPaperCard extends StatelessWidget {
       onTap: onTap,
       child: Container(
         margin: const EdgeInsets.only(bottom: 10),
-        decoration: WBBoxDecoration(world: WBWorld.materie, 
+        decoration: WBBoxDecoration(
+          world: WBWorld.materie,
           color: surface,
           borderRadius: BorderRadius.circular(12),
           border: Border.all(
@@ -886,7 +894,8 @@ class _RetractedPaperCard extends StatelessWidget {
             // Header with retracted badge
             Container(
               padding: const EdgeInsets.fromLTRB(12, 10, 12, 8),
-              decoration: WBBoxDecoration(world: WBWorld.materie, 
+              decoration: WBBoxDecoration(
+                world: WBWorld.materie,
                 color: accent.withAlpha(20),
                 borderRadius:
                     const BorderRadius.vertical(top: Radius.circular(12)),
@@ -896,7 +905,8 @@ class _RetractedPaperCard extends StatelessWidget {
                   Container(
                     padding:
                         const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-                    decoration: WBBoxDecoration(world: WBWorld.materie, 
+                    decoration: WBBoxDecoration(
+                      world: WBWorld.materie,
                       color: accent,
                       borderRadius: BorderRadius.circular(5),
                     ),
@@ -983,7 +993,8 @@ class _RetractedPaperCard extends StatelessWidget {
                     Container(
                       padding: const EdgeInsets.symmetric(
                           horizontal: 8, vertical: 4),
-                      decoration: WBBoxDecoration(world: WBWorld.materie, 
+                      decoration: WBBoxDecoration(
+                        world: WBWorld.materie,
                         color: surfaceLight,
                         borderRadius: BorderRadius.circular(5),
                       ),
@@ -1032,7 +1043,8 @@ class _CmsTab extends StatelessWidget {
       padding: const EdgeInsets.all(16),
       child: Container(
         padding: const EdgeInsets.all(20),
-        decoration: WBBoxDecoration(world: WBWorld.materie, 
+        decoration: WBBoxDecoration(
+          world: WBWorld.materie,
           color: surface,
           borderRadius: BorderRadius.circular(14),
           border: Border.all(color: accent.withAlpha(80)),
@@ -1053,7 +1065,8 @@ class _CmsTab extends StatelessWidget {
               'Zahlungen von Pharmafirmen an Ärzte und Kliniken in den USA '
               'stehen in der Datenbank CMS Open Payments. Sie lässt sich nur '
               'auf der Webseite der Behörde durchsuchen.',
-              style: TextStyle(color: Colors.white70, fontSize: 14, height: 1.5),
+              style:
+                  TextStyle(color: Colors.white70, fontSize: 14, height: 1.5),
             ),
             const SizedBox(height: 14),
             FilledButton.icon(
@@ -1095,7 +1108,8 @@ class _ErrorCard extends StatelessWidget {
         padding: const EdgeInsets.all(24),
         child: Container(
           padding: const EdgeInsets.all(20),
-          decoration: WBBoxDecoration(world: WBWorld.materie, 
+          decoration: WBBoxDecoration(
+            world: WBWorld.materie,
             color: surface,
             borderRadius: BorderRadius.circular(14),
             border: Border.all(color: accent.withAlpha(80)),

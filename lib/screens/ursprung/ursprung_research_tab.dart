@@ -129,8 +129,7 @@ class UrsprungResearchTab extends StatelessWidget {
               foregroundColor: _cyan,
               side: const BorderSide(color: _cyan),
               padding: const EdgeInsets.symmetric(vertical: 13, horizontal: 20),
-              shape: WBSlabShape(
-                  borderRadius: BorderRadius.circular(12)),
+              shape: WBSlabShape(borderRadius: BorderRadius.circular(12)),
               minimumSize: const Size(double.infinity, 0),
             ),
             onPressed: () => Navigator.push(

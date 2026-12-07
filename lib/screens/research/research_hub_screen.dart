@@ -23,7 +23,8 @@ class ResearchHubScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return WBScaffold(
       backgroundColor: _bg,
-      appBar: AppBar(flexibleSpace: const WBAppBarWall(), 
+      appBar: AppBar(
+        flexibleSpace: const WBAppBarWall(),
         backgroundColor: _surface,
         title: const Text(
           'RECHERCHE-TOOLS',

@@ -41,7 +41,8 @@ class ChatImageViewer extends StatelessWidget {
   Widget build(BuildContext context) {
     return WBScaffold(
       backgroundColor: Colors.black,
-      appBar: AppBar(flexibleSpace: const WBAppBarWall(), 
+      appBar: AppBar(
+        flexibleSpace: const WBAppBarWall(),
         backgroundColor: Colors.black,
         leading: IconButton(
           tooltip: 'Schließen',

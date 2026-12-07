@@ -265,8 +265,7 @@ class _GuildChallengeScreenState extends State<GuildChallengeScreen> {
             style: ElevatedButton.styleFrom(
               backgroundColor: _accent,
               foregroundColor: Colors.white,
-              shape: WBSlabShape(
-                  borderRadius: BorderRadius.circular(10)),
+              shape: WBSlabShape(borderRadius: BorderRadius.circular(10)),
             ),
             onPressed: () {
               final val = int.tryParse(controller.text.trim());
@@ -301,7 +300,8 @@ class _GuildChallengeScreenState extends State<GuildChallengeScreen> {
   Widget build(BuildContext context) {
     return WBScaffold(
       backgroundColor: _bg,
-      appBar: AppBar(flexibleSpace: const WBAppBarWall(), 
+      appBar: AppBar(
+        flexibleSpace: const WBAppBarWall(),
         backgroundColor: _card,
         foregroundColor: Colors.white,
         title: Text(
@@ -331,8 +331,7 @@ class _GuildChallengeScreenState extends State<GuildChallengeScreen> {
                     backgroundColor: _accent,
                     foregroundColor: Colors.white,
                     minimumSize: const Size(double.infinity, 50),
-                    shape: WBSlabShape(
-                        borderRadius: BorderRadius.circular(14)),
+                    shape: WBSlabShape(borderRadius: BorderRadius.circular(14)),
                   ),
                   onPressed: _showProgressDialog,
                   icon: const Icon(Icons.add_chart),

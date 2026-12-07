@@ -75,97 +75,97 @@ class _WorldEventRadarScreenState extends State<WorldEventRadarScreen> {
   }
 
   Future<List<_WorldEvent>> _loadQuakes() async {
-      final data = await kbGetJson(Uri.parse(
-              'https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/4.5_day.geojson'))
-          as Map<String, dynamic>;
-      final feats = (data['features'] as List?) ?? const [];
-      final out = <_WorldEvent>[];
-      for (final f in feats) {
-        if (f is! Map) continue;
-        final p = (f['properties'] as Map?) ?? const {};
-        final g = (f['geometry'] as Map?) ?? const {};
-        final mag = (p['mag'] as num?)?.toDouble() ?? 0;
-        final coords = (g['coordinates'] as List?) ?? const [];
-        final lon = coords.isNotEmpty ? coords[0] : null;
-        final lat = coords.length > 1 ? coords[1] : null;
-        out.add(_WorldEvent(
-          title: (p['place'] ?? 'Unbekannter Ort').toString(),
-          severity: 'M${mag.toStringAsFixed(1)}',
-          severityColor: mag >= 6
-              ? _kAccent
-              : mag >= 5
-                  ? const Color(0xFFFF9800)
-                  : const Color(0xFFFFC107),
-          category: 'Erdbeben',
-          when: p['time'] != null
-              ? DateTime.fromMillisecondsSinceEpoch((p['time'] as num).toInt())
-              : null,
-          coords: (lat != null && lon != null)
-              ? '${(lat as num).toStringAsFixed(2)}, ${(lon as num).toStringAsFixed(2)}'
-              : null,
-        ));
-      }
-      return out;
+    final data = await kbGetJson(Uri.parse(
+            'https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/4.5_day.geojson'))
+        as Map<String, dynamic>;
+    final feats = (data['features'] as List?) ?? const [];
+    final out = <_WorldEvent>[];
+    for (final f in feats) {
+      if (f is! Map) continue;
+      final p = (f['properties'] as Map?) ?? const {};
+      final g = (f['geometry'] as Map?) ?? const {};
+      final mag = (p['mag'] as num?)?.toDouble() ?? 0;
+      final coords = (g['coordinates'] as List?) ?? const [];
+      final lon = coords.isNotEmpty ? coords[0] : null;
+      final lat = coords.length > 1 ? coords[1] : null;
+      out.add(_WorldEvent(
+        title: (p['place'] ?? 'Unbekannter Ort').toString(),
+        severity: 'M${mag.toStringAsFixed(1)}',
+        severityColor: mag >= 6
+            ? _kAccent
+            : mag >= 5
+                ? const Color(0xFFFF9800)
+                : const Color(0xFFFFC107),
+        category: 'Erdbeben',
+        when: p['time'] != null
+            ? DateTime.fromMillisecondsSinceEpoch((p['time'] as num).toInt())
+            : null,
+        coords: (lat != null && lon != null)
+            ? '${(lat as num).toStringAsFixed(2)}, ${(lon as num).toStringAsFixed(2)}'
+            : null,
+      ));
+    }
+    return out;
   }
 
   Future<List<_WorldEvent>> _loadDisasters() async {
-      final doc = xml.XmlDocument.parse(await kbGetText(
-          kbSourceUri('https://www.gdacs.org/xml/rss.xml'),
-          seconds: 25));
-      final items = doc.findAllElements('item');
-      final out = <_WorldEvent>[];
-      for (final item in items) {
-        final title = _childText(item, 'title');
-        if (title.isEmpty) continue;
-        final level = _childText(item, 'alertlevel');
-        final type = _childText(item, 'eventtype');
-        final pub = _childText(item, 'pubDate');
-        out.add(_WorldEvent(
-          title: title,
-          severity: _gdacsLabel(level),
-          severityColor: _gdacsColor(level),
-          category: _gdacsType(type),
-          when: kbFeedDate(pub),
-        ));
-      }
-      return out;
+    final doc = xml.XmlDocument.parse(await kbGetText(
+        kbSourceUri('https://www.gdacs.org/xml/rss.xml'),
+        seconds: 25));
+    final items = doc.findAllElements('item');
+    final out = <_WorldEvent>[];
+    for (final item in items) {
+      final title = _childText(item, 'title');
+      if (title.isEmpty) continue;
+      final level = _childText(item, 'alertlevel');
+      final type = _childText(item, 'eventtype');
+      final pub = _childText(item, 'pubDate');
+      out.add(_WorldEvent(
+        title: title,
+        severity: _gdacsLabel(level),
+        severityColor: _gdacsColor(level),
+        category: _gdacsType(type),
+        when: kbFeedDate(pub),
+      ));
+    }
+    return out;
   }
 
   Future<List<_WorldEvent>> _loadNatural() async {
-      final data = await kbGetJson(
-          Uri.parse(
-              'https://eonet.gsfc.nasa.gov/api/v3/events?status=open&limit=200'),
-          seconds: 30) as Map<String, dynamic>;
-      final events = (data['events'] as List?) ?? const [];
-      final out = <_WorldEvent>[];
-      for (final e in events) {
-        if (e is! Map) continue;
-        final cats = (e['categories'] as List?) ?? const [];
-        final catTitle = cats.isNotEmpty && cats.first is Map
-            ? (cats.first['title'] ?? '').toString()
-            : 'Ereignis';
-        final geom = (e['geometry'] as List?) ?? const [];
-        String? coords;
-        DateTime? when;
-        if (geom.isNotEmpty && geom.last is Map) {
-          final last = geom.last as Map;
-          final c = (last['coordinates'] as List?) ?? const [];
-          if (c.length >= 2 && c[0] is num && c[1] is num) {
-            coords =
-                '${(c[1] as num).toStringAsFixed(2)}, ${(c[0] as num).toStringAsFixed(2)}';
-          }
-          when = DateTime.tryParse((last['date'] ?? '').toString());
+    final data = await kbGetJson(
+        Uri.parse(
+            'https://eonet.gsfc.nasa.gov/api/v3/events?status=open&limit=200'),
+        seconds: 30) as Map<String, dynamic>;
+    final events = (data['events'] as List?) ?? const [];
+    final out = <_WorldEvent>[];
+    for (final e in events) {
+      if (e is! Map) continue;
+      final cats = (e['categories'] as List?) ?? const [];
+      final catTitle = cats.isNotEmpty && cats.first is Map
+          ? (cats.first['title'] ?? '').toString()
+          : 'Ereignis';
+      final geom = (e['geometry'] as List?) ?? const [];
+      String? coords;
+      DateTime? when;
+      if (geom.isNotEmpty && geom.last is Map) {
+        final last = geom.last as Map;
+        final c = (last['coordinates'] as List?) ?? const [];
+        if (c.length >= 2 && c[0] is num && c[1] is num) {
+          coords =
+              '${(c[1] as num).toStringAsFixed(2)}, ${(c[0] as num).toStringAsFixed(2)}';
         }
-        out.add(_WorldEvent(
-          title: (e['title'] ?? '').toString(),
-          severity: catTitle,
-          severityColor: const Color(0xFF26C6DA),
-          category: catTitle,
-          when: when,
-          coords: coords,
-        ));
+        when = DateTime.tryParse((last['date'] ?? '').toString());
       }
-      return out;
+      out.add(_WorldEvent(
+        title: (e['title'] ?? '').toString(),
+        severity: catTitle,
+        severityColor: const Color(0xFF26C6DA),
+        category: catTitle,
+        when: when,
+        coords: coords,
+      ));
+    }
+    return out;
   }
 
   // Finds first child element by local name (ignores namespace prefix).
@@ -231,7 +231,8 @@ class _WorldEventRadarScreenState extends State<WorldEventRadarScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return WBScaffold(world: WBWorld.materie, 
+    return WBScaffold(
+      world: WBWorld.materie,
       backgroundColor: const Color(0xFF04080F),
       appBar: WBGlassAppBar(
         world: WBWorld.materie,
@@ -306,7 +307,8 @@ class _WorldEventRadarScreenState extends State<WorldEventRadarScreen> {
                 onTap: () => setState(() => _tab = i),
                 child: Container(
                   padding: const EdgeInsets.symmetric(vertical: 10),
-                  decoration: WBBoxDecoration(world: WBWorld.materie, 
+                  decoration: WBBoxDecoration(
+                    world: WBWorld.materie,
                     color: _tab == i
                         ? _kAccent.withValues(alpha: 0.18)
                         : _kSurface,
@@ -334,7 +336,8 @@ class _WorldEventRadarScreenState extends State<WorldEventRadarScreen> {
   Widget _card(Widget child) => Container(
         margin: const EdgeInsets.only(bottom: 12),
         padding: const EdgeInsets.all(16),
-        decoration: WBBoxDecoration(world: WBWorld.materie, 
+        decoration: WBBoxDecoration(
+          world: WBWorld.materie,
           color: _kSurface,
           borderRadius: BorderRadius.circular(12),
           border: Border.all(color: _kBorder),
@@ -347,7 +350,8 @@ class _WorldEventRadarScreenState extends State<WorldEventRadarScreen> {
           Row(children: [
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-              decoration: WBBoxDecoration(world: WBWorld.materie, 
+              decoration: WBBoxDecoration(
+                world: WBWorld.materie,
                 color: e.severityColor.withValues(alpha: 0.18),
                 borderRadius: BorderRadius.circular(6),
                 border:

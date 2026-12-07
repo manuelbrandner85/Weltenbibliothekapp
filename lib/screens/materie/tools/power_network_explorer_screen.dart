@@ -164,8 +164,10 @@ class _PowerNetworkExplorerScreenState extends State<PowerNetworkExplorerScreen>
           child: Container(
             width: 42,
             height: 4,
-            decoration: WBBoxDecoration(world: WBWorld.materie, 
-                color: Colors.white24, borderRadius: BorderRadius.circular(2)),
+            decoration: WBBoxDecoration(
+                world: WBWorld.materie,
+                color: Colors.white24,
+                borderRadius: BorderRadius.circular(2)),
           ),
         ),
         const SizedBox(height: 14),
@@ -247,7 +249,8 @@ class _PowerNetworkExplorerScreenState extends State<PowerNetworkExplorerScreen>
 
   Widget _chip(String label, Color color) => Container(
         padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-        decoration: WBBoxDecoration(world: WBWorld.materie, 
+        decoration: WBBoxDecoration(
+          world: WBWorld.materie,
           color: color.withValues(alpha: 0.2),
           borderRadius: BorderRadius.circular(8),
           border: Border.all(color: color.withValues(alpha: 0.4)),
@@ -268,7 +271,8 @@ class _PowerNetworkExplorerScreenState extends State<PowerNetworkExplorerScreen>
 
   @override
   Widget build(BuildContext context) {
-    return WBScaffold(world: WBWorld.materie, 
+    return WBScaffold(
+      world: WBWorld.materie,
       backgroundColor: _bg(context),
       extendBodyBehindAppBar: true,
       appBar: WBGlassAppBar(
@@ -298,7 +302,8 @@ class _PowerNetworkExplorerScreenState extends State<PowerNetworkExplorerScreen>
                 child: Container(
                   padding:
                       const EdgeInsets.symmetric(horizontal: 4, vertical: 1),
-                  decoration: WBBoxDecoration(world: WBWorld.materie, 
+                  decoration: WBBoxDecoration(
+                    world: WBWorld.materie,
                     color: Colors.redAccent,
                     borderRadius: BorderRadius.circular(8),
                   ),
@@ -314,7 +319,8 @@ class _PowerNetworkExplorerScreenState extends State<PowerNetworkExplorerScreen>
       ),
       body: Stack(fit: StackFit.expand, children: [
         Container(
-          decoration: const WBBoxDecoration(world: WBWorld.materie, 
+          decoration: const WBBoxDecoration(
+            world: WBWorld.materie,
             gradient: RadialGradient(
               center: Alignment(0, -0.3),
               radius: 1.5,
@@ -354,7 +360,8 @@ class _PowerNetworkExplorerScreenState extends State<PowerNetworkExplorerScreen>
           filter: ImageFilter.blur(sigmaX: 10, sigmaY: 10),
           child: Container(
             padding: const EdgeInsets.all(12),
-            decoration: WBBoxDecoration(world: WBWorld.materie, 
+            decoration: WBBoxDecoration(
+              world: WBWorld.materie,
               color: Colors.white.withValues(alpha: 0.05),
               borderRadius: BorderRadius.circular(16),
               border: Border.all(color: Colors.white.withValues(alpha: 0.08)),
@@ -456,7 +463,8 @@ class _PowerNetworkExplorerScreenState extends State<PowerNetworkExplorerScreen>
         onTap: () => setState(() => _filterSource = value),
         child: Container(
           padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-          decoration: WBBoxDecoration(world: WBWorld.materie, 
+          decoration: WBBoxDecoration(
+            world: WBWorld.materie,
             color: sel
                 ? _accent.withValues(alpha: 0.3)
                 : Colors.white.withValues(alpha: 0.04),
@@ -574,7 +582,8 @@ class _PowerNetworkExplorerScreenState extends State<PowerNetworkExplorerScreen>
           onTap: () => _showDetail(h),
           child: Container(
             padding: const EdgeInsets.all(12),
-            decoration: WBBoxDecoration(world: WBWorld.materie, 
+            decoration: WBBoxDecoration(
+              world: WBWorld.materie,
               color: Colors.white.withValues(alpha: 0.04),
               borderRadius: BorderRadius.circular(14),
               border: Border.all(
@@ -618,8 +627,7 @@ class _PowerNetworkExplorerScreenState extends State<PowerNetworkExplorerScreen>
                 Wrap(
                     spacing: 4,
                     runSpacing: 4,
-                    children:
-                        h.tags.map((t) => _chip(t, _primary)).toList()),
+                    children: h.tags.map((t) => _chip(t, _primary)).toList()),
               ],
               const SizedBox(height: 4),
               Text(h.sourceLabel,
@@ -655,7 +663,8 @@ class _PowerNetworkExplorerScreenState extends State<PowerNetworkExplorerScreen>
                 child: Container(
               width: 42,
               height: 4,
-              decoration: WBBoxDecoration(world: WBWorld.materie, 
+              decoration: WBBoxDecoration(
+                  world: WBWorld.materie,
                   color: Colors.white24,
                   borderRadius: BorderRadius.circular(2)),
             )),
@@ -675,7 +684,8 @@ class _PowerNetworkExplorerScreenState extends State<PowerNetworkExplorerScreen>
               return Container(
                 margin: const EdgeInsets.only(bottom: 6),
                 padding: const EdgeInsets.all(12),
-                decoration: WBBoxDecoration(world: WBWorld.materie, 
+                decoration: WBBoxDecoration(
+                  world: WBWorld.materie,
                   color: Colors.white.withValues(alpha: 0.04),
                   borderRadius: BorderRadius.circular(10),
                   border: Border.all(color: Colors.white12),
@@ -683,8 +693,10 @@ class _PowerNetworkExplorerScreenState extends State<PowerNetworkExplorerScreen>
                 child: Row(children: [
                   Icon(
                       id.startsWith('os:') || id.startsWith('un:')
-                          ? Icons.gavel : Icons.folder_zip,
-                      color: _accent, size: 16),
+                          ? Icons.gavel
+                          : Icons.folder_zip,
+                      color: _accent,
+                      size: 16),
                   const SizedBox(width: 8),
                   Expanded(
                       child: Text(name,

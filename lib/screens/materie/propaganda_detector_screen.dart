@@ -84,7 +84,8 @@ class _PropagandaDetectorScreenState extends State<PropagandaDetectorScreen>
       world: WBWorld.materie,
       backgroundColor: const Color(0xFF0A0A0A),
       body: Container(
-        decoration: const WBBoxDecoration(world: WBWorld.materie, 
+        decoration: const WBBoxDecoration(
+          world: WBWorld.materie,
           gradient: LinearGradient(
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
@@ -129,7 +130,8 @@ class _PropagandaDetectorScreenState extends State<PropagandaDetectorScreen>
                     Container(
                       padding: const EdgeInsets.symmetric(
                           horizontal: 8, vertical: 4),
-                      decoration: WBBoxDecoration(world: WBWorld.materie, 
+                      decoration: WBBoxDecoration(
+                        world: WBWorld.materie,
                         color: const Color(0xFFE91E63),
                         borderRadius: BorderRadius.circular(6),
                       ),
@@ -335,7 +337,8 @@ class _PropagandaDetectorScreenState extends State<PropagandaDetectorScreen>
                       margin: const EdgeInsets.only(bottom: 12),
                       padding: const EdgeInsets.symmetric(
                           horizontal: 12, vertical: 6),
-                      decoration: WBBoxDecoration(world: WBWorld.materie, 
+                      decoration: WBBoxDecoration(
+                        world: WBWorld.materie,
                         color: Colors.orange,
                         borderRadius: BorderRadius.circular(8),
                       ),
@@ -368,7 +371,8 @@ class _PropagandaDetectorScreenState extends State<PropagandaDetectorScreen>
                   Container(
                     padding: const EdgeInsets.symmetric(
                         horizontal: 20, vertical: 10),
-                    decoration: WBBoxDecoration(world: WBWorld.materie, 
+                    decoration: WBBoxDecoration(
+                      world: WBWorld.materie,
                       color: verdictColor,
                       borderRadius: BorderRadius.circular(20),
                     ),
@@ -445,7 +449,8 @@ class _PropagandaDetectorScreenState extends State<PropagandaDetectorScreen>
                   Container(
                     width: 4,
                     height: 16,
-                    decoration: WBBoxDecoration(world: WBWorld.materie, 
+                    decoration: WBBoxDecoration(
+                      world: WBWorld.materie,
                       color: color,
                       borderRadius: BorderRadius.circular(2),
                     ),

@@ -157,8 +157,7 @@ class _ChatModerationTabState extends State<_ChatModerationTab> {
           context: context,
           builder: (_) => WBAlertDialog(
             backgroundColor: const Color(0xFF1A1A2E),
-            shape:
-                WBSlabShape(borderRadius: BorderRadius.circular(20)),
+            shape: WBSlabShape(borderRadius: BorderRadius.circular(20)),
             title: const Text('🗑️ Nachricht löschen',
                 style: TextStyle(
                     color: Colors.white, fontWeight: FontWeight.bold)),
@@ -203,8 +202,7 @@ class _ChatModerationTabState extends State<_ChatModerationTab> {
                     style: TextStyle(color: Colors.white)),
                 style: ElevatedButton.styleFrom(
                   backgroundColor: Colors.red,
-                  shape: WBSlabShape(
-                      borderRadius: BorderRadius.circular(10)),
+                  shape: WBSlabShape(borderRadius: BorderRadius.circular(10)),
                 ),
               ),
             ],
@@ -245,8 +243,7 @@ class _ChatModerationTabState extends State<_ChatModerationTab> {
           context: context,
           builder: (_) => WBAlertDialog(
             backgroundColor: const Color(0xFF1A1A2E),
-            shape:
-                WBSlabShape(borderRadius: BorderRadius.circular(20)),
+            shape: WBSlabShape(borderRadius: BorderRadius.circular(20)),
             title: const Text('🚫 Sender sperren',
                 style: TextStyle(
                     color: Colors.white, fontWeight: FontWeight.bold)),
@@ -290,8 +287,7 @@ class _ChatModerationTabState extends State<_ChatModerationTab> {
                     style: TextStyle(color: Colors.white)),
                 style: ElevatedButton.styleFrom(
                   backgroundColor: Colors.red,
-                  shape: WBSlabShape(
-                      borderRadius: BorderRadius.circular(10)),
+                  shape: WBSlabShape(borderRadius: BorderRadius.circular(10)),
                 ),
               ),
             ],
