@@ -233,11 +233,11 @@ class _NotificationCenterScreenState extends State<NotificationCenterScreen> {
         _supabase.auth.currentUser?.id ?? UnifiedProfileService.instance.userId;
     if (uid == null) return false;
     final other = _otherId;
-    final ok = await AccountService.instance
-            .deleteNotification(id: id, userId: uid) &&
-        (other == null ||
-            await AccountService.instance
-                .deleteNotification(id: id, userId: other));
+    final ok =
+        await AccountService.instance.deleteNotification(id: id, userId: uid) &&
+            (other == null ||
+                await AccountService.instance
+                    .deleteNotification(id: id, userId: other));
     if (ok && mounted) {
       setState(() => _notifs.removeWhere((n) => n['id'] == id));
     } else if (!ok && mounted) {
@@ -277,11 +277,11 @@ class _NotificationCenterScreenState extends State<NotificationCenterScreen> {
     );
     if (confirmed != true) return;
     final other = _otherId;
-    final ok = await AccountService.instance
-            .deleteAllNotifications(userId: uid) &&
-        (other == null ||
-            await AccountService.instance
-                .deleteAllNotifications(userId: other));
+    final ok =
+        await AccountService.instance.deleteAllNotifications(userId: uid) &&
+            (other == null ||
+                await AccountService.instance
+                    .deleteAllNotifications(userId: other));
     if (ok && mounted) {
       setState(() => _notifs = []);
     } else if (mounted) {
