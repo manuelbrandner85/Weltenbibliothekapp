@@ -149,8 +149,7 @@ class _SpiritToolHostState extends State<SpiritToolHost> {
                       ),
                     Row(
                       children: [
-                        _action(
-                            Icons.bookmark_add, 'Merken', _remember),
+                        _action(Icons.bookmark_add, 'Merken', _remember),
                         _action(Icons.ios_share, 'Teilen', _share),
                         _action(Icons.help_outline, "So geht's", _showHelp),
                       ],

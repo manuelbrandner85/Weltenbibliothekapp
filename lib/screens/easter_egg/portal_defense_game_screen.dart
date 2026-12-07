@@ -1699,7 +1699,9 @@ class _GamePainter extends CustomPainter {
       final lifeT = (t.age / t.maxAge).clamp(0.0, 1.0);
       final alpha = (1.0 - lifeT);
       final tp = TextPainter(
-        text: wbSpan(t.text, style: TextStyle(
+        text: wbSpan(
+          t.text,
+          style: TextStyle(
             color: t.color.withValues(alpha: alpha),
             fontSize: t.fontSize,
             fontWeight: FontWeight.w800,

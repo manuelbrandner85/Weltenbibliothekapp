@@ -797,7 +797,8 @@ class _ZodiacWheelPainter extends CustomPainter {
       final tp = TextPainter(
         text: TextSpan(
             text: _zodiacGlyphs[i],
-            style: TextStyle(fontFamily: kWBSymbolFamily, 
+            style: TextStyle(
+                fontFamily: kWBSymbolFamily,
                 color: _ink.withValues(alpha: reveal),
                 fontSize: maxR * 0.1,
                 fontWeight: FontWeight.bold,
@@ -897,7 +898,8 @@ class _ZodiacWheelPainter extends CustomPainter {
       final tp = TextPainter(
         text: TextSpan(
             text: _planetGlyphs[e.key] ?? '○',
-            style: TextStyle(fontFamily: kWBSymbolFamily, 
+            style: TextStyle(
+                fontFamily: kWBSymbolFamily,
                 color: gold.withValues(alpha: reveal),
                 fontSize: 14,
                 fontWeight: FontWeight.bold)),
@@ -924,7 +926,8 @@ class _ZodiacWheelPainter extends CustomPainter {
         final tp = TextPainter(
           text: TextSpan(
               text: _planetGlyphs[e.key] ?? '○',
-              style: TextStyle(fontFamily: kWBSymbolFamily, 
+              style: TextStyle(
+                  fontFamily: kWBSymbolFamily,
                   color: Colors.white.withValues(alpha: reveal),
                   fontSize: 10,
                   fontWeight: FontWeight.bold)),
@@ -942,8 +945,11 @@ class _ZodiacWheelPainter extends CustomPainter {
       final tp = TextPainter(
         text: TextSpan(
             text: '☉',
-            style: TextStyle(fontFamily: kWBSymbolFamily, 
-                color: gold, fontSize: 22, fontWeight: FontWeight.bold)),
+            style: TextStyle(
+                fontFamily: kWBSymbolFamily,
+                color: gold,
+                fontSize: 22,
+                fontWeight: FontWeight.bold)),
         textDirection: TextDirection.ltr,
       )..layout();
       tp.paint(canvas, center - Offset(tp.width / 2, tp.height / 2));

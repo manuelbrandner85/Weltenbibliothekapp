@@ -24,7 +24,13 @@ void main() {
   });
 
   test('ordinary text is untouched', () {
-    for (final s in ['  Für „dich“ – 5 € • ok…', 'ॐ', '🇩🇪 Deutsch', 'a  b', '']) {
+    for (final s in [
+      '  Für „dich“ – 5 € • ok…',
+      'ॐ',
+      '🇩🇪 Deutsch',
+      'a  b',
+      ''
+    ]) {
       expect(shown(s), s);
     }
   });

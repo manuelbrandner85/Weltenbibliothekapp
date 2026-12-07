@@ -31,8 +31,7 @@ const _vorhang = [
       Icons.handshake_outlined),
   _Branch('Körpersprache & Nonverbales', 'Körpersprache',
       Icons.accessibility_new_rounded),
-  _Branch('Strategisches Denken', 'Strategisches Denken',
-      Icons.military_tech),
+  _Branch('Strategisches Denken', 'Strategisches Denken', Icons.military_tech),
   _Branch('Schattenarbeit', 'Schattenarbeit', Icons.dark_mode_outlined),
 ];
 

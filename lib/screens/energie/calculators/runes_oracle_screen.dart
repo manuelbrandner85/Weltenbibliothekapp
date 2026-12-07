@@ -1228,7 +1228,8 @@ class _BindRunePainter extends CustomPainter {
       final tp = TextPainter(
         text: TextSpan(
             text: glyphs[i],
-            style: TextStyle(fontFamily: kWBSymbolFamily, 
+            style: TextStyle(
+                fontFamily: kWBSymbolFamily,
                 color: gold,
                 fontSize: 100,
                 fontWeight: FontWeight.bold,

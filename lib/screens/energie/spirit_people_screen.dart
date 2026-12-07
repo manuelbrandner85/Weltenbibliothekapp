@@ -135,8 +135,8 @@ class _SpiritPeopleScreenState extends State<SpiritPeopleScreen> {
                         ),
                         IconButton(
                           tooltip: 'Bearbeiten',
-                          icon: const Icon(Icons.edit,
-                              color: _inkSoft, size: 20),
+                          icon:
+                              const Icon(Icons.edit, color: _inkSoft, size: 20),
                           onPressed: () => _edit(p),
                         ),
                       ],

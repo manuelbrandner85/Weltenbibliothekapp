@@ -136,7 +136,8 @@ void _line(String line, List<m.InlineSpan> out) {
       add(before + raw); // ordinary text sign of the normal font
       continue;
     }
-    if (!known || (!sign && words && (!started && before.trim().isEmpty || i >= tail))) {
+    if (!known ||
+        (!sign && words && (!started && before.trim().isEmpty || i >= tail))) {
       add(i >= tail ? before.trimRight() : before.replaceAll(_spaces, ' '));
       continue;
     }
@@ -223,10 +224,10 @@ class Text extends m.StatelessWidget {
         WBEmojiIcon.assetFor(one) != null) {
       final own = style;
       final base = m.DefaultTextStyle.of(context).style;
-      final size = (own == null || !own.inherit ? own : base.merge(own))
-              ?.fontSize ??
-          base.fontSize ??
-          14;
+      final size =
+          (own == null || !own.inherit ? own : base.merge(own))?.fontSize ??
+              base.fontSize ??
+              14;
       final px = (textScaler ?? m.MediaQuery.textScalerOf(context)).scale(size);
       if (px >= 16) {
         return WBEmojiIcon(one, size: px, semanticLabel: semanticsLabel);
