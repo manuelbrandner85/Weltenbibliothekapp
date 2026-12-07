@@ -165,7 +165,8 @@ class _ModuleAccessSheetState extends State<_ModuleAccessSheet>
           ElevatedButton(
             onPressed: () => Navigator.pop(ctx, true),
             style: ElevatedButton.styleFrom(
-              backgroundColor: isGranted ? Colors.green.shade700 : Colors.red.shade800,
+              backgroundColor:
+                  isGranted ? Colors.green.shade700 : Colors.red.shade800,
             ),
             child: Text('Ja, alle $label',
                 style: const TextStyle(color: Colors.white)),
@@ -183,7 +184,8 @@ class _ModuleAccessSheetState extends State<_ModuleAccessSheet>
     if (ok) {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: Text('$count Module ${isGranted ? "freigeschaltet" : "gesperrt"} (Vorhang + Ursprung)'),
+          content: Text(
+              '$count Module ${isGranted ? "freigeschaltet" : "gesperrt"} (Vorhang + Ursprung)'),
           backgroundColor: const Color(0xFF1A1A30),
         ),
       );
@@ -508,10 +510,13 @@ class _ModuleAccessSheetState extends State<_ModuleAccessSheet>
                   onPressed: _batchBusy ? null : () => _batchAll(true),
                   icon: _batchBusy
                       ? const SizedBox(
-                          width: 12, height: 12,
-                          child: CircularProgressIndicator(strokeWidth: 2, color: Colors.green))
+                          width: 12,
+                          height: 12,
+                          child: CircularProgressIndicator(
+                              strokeWidth: 2, color: Colors.green))
                       : const Icon(Icons.lock_open_rounded, size: 14),
-                  label: const Text('Alle entsperren', style: TextStyle(fontSize: 12)),
+                  label: const Text('Alle entsperren',
+                      style: TextStyle(fontSize: 12)),
                   style: OutlinedButton.styleFrom(
                     foregroundColor: Colors.green,
                     side: const BorderSide(color: Colors.green),
@@ -524,7 +529,8 @@ class _ModuleAccessSheetState extends State<_ModuleAccessSheet>
                 child: OutlinedButton.icon(
                   onPressed: _batchBusy ? null : () => _batchAll(false),
                   icon: const Icon(Icons.lock_rounded, size: 14),
-                  label: const Text('Alle sperren', style: TextStyle(fontSize: 12)),
+                  label: const Text('Alle sperren',
+                      style: TextStyle(fontSize: 12)),
                   style: OutlinedButton.styleFrom(
                     foregroundColor: Colors.redAccent,
                     side: const BorderSide(color: Colors.redAccent),
@@ -565,8 +571,7 @@ class _ModuleAccessSheetState extends State<_ModuleAccessSheet>
             ),
           Expanded(
             child: _loading
-                ? const Center(
-                    child: CircularProgressIndicator(color: Color(0xFF26C6DA)))
+                ? const WBLoading()
                 : TabBarView(
                     controller: _tabs,
                     children: [

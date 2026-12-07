@@ -32,7 +32,8 @@ class _UsersTabState extends State<_UsersTab> {
   String _search = '';
   String _roleFilter = 'all';
   String _sourceFilter = 'all'; // 'all' | 'web' | 'app'
-  String _sortMode = 'role'; // 'role' | 'newest' | 'oldest' | 'az' | 'online' | 'bot'
+  String _sortMode =
+      'role'; // 'role' | 'newest' | 'oldest' | 'az' | 'online' | 'bot'
   bool _hideGhosts = true; // hide auto-generated user_* accounts
   bool _showBotSuspects = false; // Priority 1.6: Bot-Verdacht filter
   final _searchCtrl = TextEditingController();
@@ -345,7 +346,9 @@ class _UsersTabState extends State<_UsersTab> {
     setState(() => _processing = false);
     if (ok) {
       _snack(
-        enable ? '👻 @${u.username} shadow-gesperrt' : '👻 Shadow-Sperre aufgehoben',
+        enable
+            ? '👻 @${u.username} shadow-gesperrt'
+            : '👻 Shadow-Sperre aufgehoben',
         color: enable ? const Color(0xFF9C27B0) : Colors.teal,
       );
       _load();
@@ -382,7 +385,14 @@ class _UsersTabState extends State<_UsersTab> {
     }
 
     // Pick duration
-    const durationLabels = ['5 Minuten', '30 Minuten', '1 Stunde', '6 Stunden', '24 Stunden', '7 Tage'];
+    const durationLabels = [
+      '5 Minuten',
+      '30 Minuten',
+      '1 Stunde',
+      '6 Stunden',
+      '24 Stunden',
+      '7 Tage'
+    ];
     const durationMinutes = [5, 30, 60, 360, 1440, 10080];
     int selectedIdx = 2;
     final reasonCtrl = TextEditingController();
@@ -392,19 +402,27 @@ class _UsersTabState extends State<_UsersTab> {
       builder: (ctx) => StatefulBuilder(
         builder: (ctx2, setDs) => AlertDialog(
           backgroundColor: const Color(0xFF12121E),
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+          shape:
+              RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
           title: const Row(children: [
             Icon(Icons.volume_off_rounded, color: Colors.blueGrey, size: 20),
             SizedBox(width: 8),
-            Text('Stummschalten', style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 16)),
+            Text('Stummschalten',
+                style: TextStyle(
+                    color: Colors.white,
+                    fontWeight: FontWeight.bold,
+                    fontSize: 16)),
           ]),
           content: Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text('@${u.username}', style: const TextStyle(color: Colors.white70, fontSize: 13)),
+              Text('@${u.username}',
+                  style: const TextStyle(color: Colors.white70, fontSize: 13)),
               const SizedBox(height: 14),
-              const Text('Dauer', style: TextStyle(color: Colors.white54, fontSize: 11, letterSpacing: 1.2)),
+              const Text('Dauer',
+                  style: TextStyle(
+                      color: Colors.white54, fontSize: 11, letterSpacing: 1.2)),
               const SizedBox(height: 6),
               Wrap(
                 spacing: 6,
@@ -414,13 +432,20 @@ class _UsersTabState extends State<_UsersTab> {
                   return GestureDetector(
                     onTap: () => setDs(() => selectedIdx = i),
                     child: Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 12, vertical: 7),
                       decoration: BoxDecoration(
-                        color: sel ? Colors.blueGrey.withValues(alpha: 0.25) : Colors.white.withValues(alpha: 0.05),
+                        color: sel
+                            ? Colors.blueGrey.withValues(alpha: 0.25)
+                            : Colors.white.withValues(alpha: 0.05),
                         borderRadius: BorderRadius.circular(10),
-                        border: Border.all(color: sel ? Colors.blueGrey : Colors.white12),
+                        border: Border.all(
+                            color: sel ? Colors.blueGrey : Colors.white12),
                       ),
-                      child: Text(durationLabels[i], style: TextStyle(color: sel ? Colors.white : Colors.white54, fontSize: 12)),
+                      child: Text(durationLabels[i],
+                          style: TextStyle(
+                              color: sel ? Colors.white : Colors.white54,
+                              fontSize: 12)),
                     ),
                   );
                 }),
@@ -434,13 +459,18 @@ class _UsersTabState extends State<_UsersTab> {
                   hintStyle: const TextStyle(color: Colors.white30),
                   filled: true,
                   fillColor: Colors.white.withValues(alpha: 0.05),
-                  border: OutlineInputBorder(borderRadius: BorderRadius.circular(10), borderSide: BorderSide.none),
+                  border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(10),
+                      borderSide: BorderSide.none),
                 ),
               ),
             ],
           ),
           actions: [
-            TextButton(onPressed: () => Navigator.pop(ctx, null), child: const Text('Abbrechen', style: TextStyle(color: Colors.white54))),
+            TextButton(
+                onPressed: () => Navigator.pop(ctx, null),
+                child: const Text('Abbrechen',
+                    style: TextStyle(color: Colors.white54))),
             ElevatedButton(
               onPressed: () => Navigator.pop(ctx, selectedIdx),
               style: ElevatedButton.styleFrom(backgroundColor: Colors.blueGrey),
@@ -461,7 +491,8 @@ class _UsersTabState extends State<_UsersTab> {
     if (!mounted) return;
     setState(() => _processing = false);
     if (ok) {
-      _snack('🔇 @${u.username} für ${durationLabels[result]} stumm', color: Colors.blueGrey);
+      _snack('🔇 @${u.username} für ${durationLabels[result]} stumm',
+          color: Colors.blueGrey);
       _load();
     } else {
       _snack('❌ Stummschalten fehlgeschlagen', color: Colors.red);
@@ -1610,23 +1641,30 @@ class _UsersTabState extends State<_UsersTab> {
                     }),
                     child: AnimatedContainer(
                       duration: const Duration(milliseconds: 200),
-                      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 14, vertical: 8),
                       decoration: BoxDecoration(
                         color: _showBotSuspects
                             ? const Color(0xFFFF6F00).withValues(alpha: 0.18)
                             : Colors.white.withValues(alpha: 0.06),
                         borderRadius: BorderRadius.circular(20),
                         border: Border.all(
-                          color: _showBotSuspects ? const Color(0xFFFF6F00) : Colors.transparent,
+                          color: _showBotSuspects
+                              ? const Color(0xFFFF6F00)
+                              : Colors.transparent,
                           width: 1.5,
                         ),
                       ),
                       child: Text(
                         '🤖 Bot-Verdacht',
                         style: TextStyle(
-                          color: _showBotSuspects ? const Color(0xFFFF6F00) : Colors.white54,
+                          color: _showBotSuspects
+                              ? const Color(0xFFFF6F00)
+                              : Colors.white54,
                           fontSize: 12,
-                          fontWeight: _showBotSuspects ? FontWeight.bold : FontWeight.normal,
+                          fontWeight: _showBotSuspects
+                              ? FontWeight.bold
+                              : FontWeight.normal,
                         ),
                       ),
                     ),
@@ -1791,7 +1829,7 @@ class _UsersTabState extends State<_UsersTab> {
           // ── User List ─────────────────────────────────────────────
           Expanded(
             child: _loading
-                ? Center(child: CircularProgressIndicator(color: widget.accent))
+                ? const WBLoading()
                 : RefreshIndicator(
                     onRefresh: _load,
                     color: widget.accent,
@@ -1899,8 +1937,11 @@ class _UsersTabState extends State<_UsersTab> {
               onBan: _bulkBan,
               onUnban: _bulkUnban,
               onDelete: widget.admin.isRootAdmin ? _bulkDelete : null,
-              onWarn: AppRoles.canBanUsers(widget.admin.role) ? _bulkWarn : null,
-              onRoleChange: AppRoles.canPromoteDemote(widget.admin.role) ? _bulkChangeRoleDialog : null,
+              onWarn:
+                  AppRoles.canBanUsers(widget.admin.role) ? _bulkWarn : null,
+              onRoleChange: AppRoles.canPromoteDemote(widget.admin.role)
+                  ? _bulkChangeRoleDialog
+                  : null,
               onClear: () => setState(_selectedIds.clear),
             ),
           ),
@@ -2006,7 +2047,8 @@ class _UsersTabState extends State<_UsersTab> {
       builder: (ctx) => AlertDialog(
         backgroundColor: const Color(0xFF12121E),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-        title: Text('${targets.length} Nutzer verwarnen', style: const TextStyle(color: Colors.white)),
+        title: Text('${targets.length} Nutzer verwarnen',
+            style: const TextStyle(color: Colors.white)),
         content: TextField(
           controller: reasonCtrl,
           style: const TextStyle(color: Colors.white),
@@ -2015,15 +2057,26 @@ class _UsersTabState extends State<_UsersTab> {
             hintStyle: const TextStyle(color: Colors.white30),
             filled: true,
             fillColor: Colors.white.withValues(alpha: 0.05),
-            border: OutlineInputBorder(borderRadius: BorderRadius.circular(10), borderSide: BorderSide.none),
+            border: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(10),
+                borderSide: BorderSide.none),
           ),
         ),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('Abbrechen', style: TextStyle(color: Colors.white54))),
+          TextButton(
+              onPressed: () => Navigator.pop(ctx),
+              child: const Text('Abbrechen',
+                  style: TextStyle(color: Colors.white54))),
           ElevatedButton(
-            onPressed: () => Navigator.pop(ctx, reasonCtrl.text.trim().isEmpty ? 'Regelverstoß' : reasonCtrl.text.trim()),
-            style: ElevatedButton.styleFrom(backgroundColor: Colors.orangeAccent),
-            child: const Text('Verwarnen', style: TextStyle(color: Colors.black)),
+            onPressed: () => Navigator.pop(
+                ctx,
+                reasonCtrl.text.trim().isEmpty
+                    ? 'Regelverstoß'
+                    : reasonCtrl.text.trim()),
+            style:
+                ElevatedButton.styleFrom(backgroundColor: Colors.orangeAccent),
+            child:
+                const Text('Verwarnen', style: TextStyle(color: Colors.black)),
           ),
         ],
       ),
@@ -2040,7 +2093,10 @@ class _UsersTabState extends State<_UsersTab> {
       _processing = false;
       _selectedIds.clear();
     });
-    _snack(ok ? '⚠️ ${targets.length} Nutzer verwarnt' : '❌ Bulk-Verwarnung fehlgeschlagen',
+    _snack(
+        ok
+            ? '⚠️ ${targets.length} Nutzer verwarnt'
+            : '❌ Bulk-Verwarnung fehlgeschlagen',
         color: ok ? Colors.orange : Colors.red);
     if (ok) _load();
   }
@@ -2056,16 +2112,23 @@ class _UsersTabState extends State<_UsersTab> {
       builder: (ctx) => AlertDialog(
         backgroundColor: const Color(0xFF12121E),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-        title: Text('${targets.length} Nutzer: Rolle setzen', style: const TextStyle(color: Colors.white)),
+        title: Text('${targets.length} Nutzer: Rolle setzen',
+            style: const TextStyle(color: Colors.white)),
         content: Column(
           mainAxisSize: MainAxisSize.min,
-          children: roles.map((r) => ListTile(
-            title: Text(_prettyRole(r), style: const TextStyle(color: Colors.white)),
-            onTap: () => Navigator.pop(ctx, r),
-          )).toList(),
+          children: roles
+              .map((r) => ListTile(
+                    title: Text(_prettyRole(r),
+                        style: const TextStyle(color: Colors.white)),
+                    onTap: () => Navigator.pop(ctx, r),
+                  ))
+              .toList(),
         ),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('Abbrechen', style: TextStyle(color: Colors.white54))),
+          TextButton(
+              onPressed: () => Navigator.pop(ctx),
+              child: const Text('Abbrechen',
+                  style: TextStyle(color: Colors.white54))),
         ],
       ),
     );
@@ -2081,7 +2144,10 @@ class _UsersTabState extends State<_UsersTab> {
       _processing = false;
       _selectedIds.clear();
     });
-    _snack(ok ? '🛡️ Rolle auf $_prettyRole($newRole) gesetzt' : '❌ Bulk-Rollenwechsel fehlgeschlagen',
+    _snack(
+        ok
+            ? '🛡️ Rolle auf $_prettyRole($newRole) gesetzt'
+            : '❌ Bulk-Rollenwechsel fehlgeschlagen',
         color: ok ? Colors.green : Colors.red);
     if (ok) _load();
   }

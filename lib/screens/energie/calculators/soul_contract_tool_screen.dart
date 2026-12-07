@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import '../../../services/soul_numerology_service.dart';
 
+import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
 // ─────────────────────────────────────────────────────────────────────────────
 // SoulContractToolScreen – 3 Tabs
 //   Tab 0: Neu    (Name + Geburtsdatum → Seelenvertrag berechnen)
@@ -385,8 +386,7 @@ class _NewContractTabState extends State<_NewContractTab> {
               future: _loadMeanings(r),
               builder: (_, snap) {
                 if (snap.connectionState != ConnectionState.done) {
-                  return const Center(
-                      child: CircularProgressIndicator(color: _kGold));
+                  return const WBLoading(world: WBWorld.energie);
                 }
                 if (snap.hasError) {
                   return Center(
@@ -722,7 +722,7 @@ class _HistoryTabState extends State<_HistoryTab> {
   @override
   Widget build(BuildContext context) {
     if (_loading) {
-      return const Center(child: CircularProgressIndicator(color: _kGold));
+      return const WBLoading(world: WBWorld.energie);
     }
     if (_error != null) {
       return Center(
@@ -923,7 +923,7 @@ class _NumbersGuideTabState extends State<_NumbersGuideTab> {
   @override
   Widget build(BuildContext context) {
     if (_loading) {
-      return const Center(child: CircularProgressIndicator(color: _kGold));
+      return const WBLoading(world: WBWorld.energie);
     }
     final filtered = _all.where((m) => m['category'] == _category).toList();
     return Column(

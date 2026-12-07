@@ -131,7 +131,9 @@ class ReadReceiptService extends ChangeNotifier {
     if (ch != null) {
       try {
         await _client.removeChannel(ch);
-      } catch (e) { if (kDebugMode) debugPrint('read_receipt_service: silent catch -> $e'); }
+      } catch (e) {
+        if (kDebugMode) debugPrint('read_receipt_service: silent catch -> $e');
+      }
     }
   }
 

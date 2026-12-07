@@ -34,7 +34,9 @@ class MentorTour {
     try {
       final prefs = await SharedPreferences.getInstance();
       await prefs.setBool(_prefKey, true);
-    } catch (e) { if (kDebugMode) debugPrint('mentor_tour_screen: silent catch -> $e'); }
+    } catch (e) {
+      if (kDebugMode) debugPrint('mentor_tour_screen: silent catch -> $e');
+    }
   }
 
   /// Zeigt die Tour, sofern noch nicht abgeschlossen. Gibt true zurück

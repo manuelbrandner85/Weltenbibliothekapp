@@ -4,6 +4,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import '../../../services/natal_astrology_service.dart';
 import '../../../services/storage_service.dart';
 
+import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
 // ─────────────────────────────────────────────────────────────────────────────
 // NatalChartToolScreen – Geburtshoroskop (Tool 1)
 //   Tab 0: Neu       (Geburtsdaten eingeben → berechnen → speichern)
@@ -293,18 +294,16 @@ class _NewChartTabState extends State<_NewChartTab> {
 
       final row = {
         'user_id': user.id,
-        'label': _labelCtrl.text.trim().isEmpty
-            ? 'Chart'
-            : _labelCtrl.text.trim(),
+        'label':
+            _labelCtrl.text.trim().isEmpty ? 'Chart' : _labelCtrl.text.trim(),
         'birth_date':
             '${_birthDate.year.toString().padLeft(4, "0")}-${_birthDate.month.toString().padLeft(2, "0")}-${_birthDate.day.toString().padLeft(2, "0")}',
         'birth_time': (_timeUnknown || _birthTime == null)
             ? null
             : '${_birthTime!.hour.toString().padLeft(2, "0")}:${_birthTime!.minute.toString().padLeft(2, "0")}:00',
         'birth_time_unknown': _timeUnknown,
-        'birth_place': _placeCtrl.text.trim().isEmpty
-            ? null
-            : _placeCtrl.text.trim(),
+        'birth_place':
+            _placeCtrl.text.trim().isEmpty ? null : _placeCtrl.text.trim(),
         'birth_latitude': lat,
         'birth_longitude': lng,
         'timezone_offset_hours': tz,
@@ -363,8 +362,8 @@ class _NewChartTabState extends State<_NewChartTab> {
                 label: _timeUnknown
                     ? 'Zeit unbekannt'
                     : (_birthTime == null
-                          ? 'Zeit wählen'
-                          : '${_birthTime!.hour.toString().padLeft(2, "0")}:${_birthTime!.minute.toString().padLeft(2, "0")}'),
+                        ? 'Zeit wählen'
+                        : '${_birthTime!.hour.toString().padLeft(2, "0")}:${_birthTime!.minute.toString().padLeft(2, "0")}'),
                 onTap: _timeUnknown ? null : _pickTime,
               ),
             ),
@@ -449,16 +448,16 @@ class _NewChartTabState extends State<_NewChartTab> {
   }
 
   Widget _section(String s) => Padding(
-    padding: const EdgeInsets.only(bottom: 8),
-    child: Text(
-      s,
-      style: const TextStyle(
-        color: _kIndigo,
-        fontWeight: FontWeight.bold,
-        letterSpacing: 0.3,
-      ),
-    ),
-  );
+        padding: const EdgeInsets.only(bottom: 8),
+        child: Text(
+          s,
+          style: const TextStyle(
+            color: _kIndigo,
+            fontWeight: FontWeight.bold,
+            letterSpacing: 0.3,
+          ),
+        ),
+      );
 
   Widget _textField(TextEditingController c, String hint) {
     return TextField(
@@ -694,9 +693,7 @@ class _HistoryTabState extends State<_HistoryTab> {
         future: _future,
         builder: (ctx, snap) {
           if (snap.connectionState != ConnectionState.done) {
-            return const Center(
-              child: CircularProgressIndicator(color: _kIndigo),
-            );
+            return const WBLoading(world: WBWorld.energie);
           }
           if (snap.hasError) {
             return ListView(
@@ -1090,9 +1087,7 @@ class _LexiconTabState extends State<_LexiconTab> {
             future: _future,
             builder: (ctx, snap) {
               if (snap.connectionState != ConnectionState.done) {
-                return const Center(
-                  child: CircularProgressIndicator(color: _kIndigo),
-                );
+                return const WBLoading(world: WBWorld.energie);
               }
               if (snap.hasError) {
                 return Center(
@@ -1354,18 +1349,18 @@ class _CineOrb extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Container(
-    width: size,
-    height: size,
-    decoration: BoxDecoration(
-      shape: BoxShape.circle,
-      gradient: RadialGradient(
-        colors: [
-          color.withValues(alpha: opacity),
-          color.withValues(alpha: 0),
-        ],
-      ),
-    ),
-  );
+        width: size,
+        height: size,
+        decoration: BoxDecoration(
+          shape: BoxShape.circle,
+          gradient: RadialGradient(
+            colors: [
+              color.withValues(alpha: opacity),
+              color.withValues(alpha: 0),
+            ],
+          ),
+        ),
+      );
 }
 
 // ═══════════════════════════════════════════════════════════

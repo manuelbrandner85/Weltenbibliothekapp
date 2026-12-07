@@ -5,7 +5,8 @@
 // rotierter Referrer-URL. Bessere Privacy (Ziel-Server sieht nur
 // Cloudflare-IP) auf Kosten von Latenz.
 
-import 'package:flutter/foundation.dart' show ChangeNotifier, kDebugMode, debugPrint;
+import 'package:flutter/foundation.dart'
+    show ChangeNotifier, kDebugMode, debugPrint;
 import 'package:shared_preferences/shared_preferences.dart';
 
 class PrivacyModeService extends ChangeNotifier {
@@ -22,7 +23,9 @@ class PrivacyModeService extends ChangeNotifier {
       final prefs = await SharedPreferences.getInstance();
       _enabled = prefs.getBool(_key) ?? false;
       notifyListeners();
-    } catch (e) { if (kDebugMode) debugPrint('privacy_mode_service: silent catch -> $e'); }
+    } catch (e) {
+      if (kDebugMode) debugPrint('privacy_mode_service: silent catch -> $e');
+    }
   }
 
   Future<void> setEnabled(bool v) async {
@@ -32,7 +35,9 @@ class PrivacyModeService extends ChangeNotifier {
     try {
       final prefs = await SharedPreferences.getInstance();
       await prefs.setBool(_key, v);
-    } catch (e) { if (kDebugMode) debugPrint('privacy_mode_service: silent catch -> $e'); }
+    } catch (e) {
+      if (kDebugMode) debugPrint('privacy_mode_service: silent catch -> $e');
+    }
   }
 
   /// Hilfsfunktion: rewrite-URL über Proxy wenn aktiv.

@@ -78,9 +78,7 @@ class _ModerationQueueScreenState extends State<_ModerationQueueScreen> {
         ],
       ),
       body: _loading
-          ? Center(
-              child: CircularProgressIndicator(color: widget.accent),
-            )
+          ? const WBLoading()
           : _reports.isEmpty
               ? Center(
                   child: Padding(

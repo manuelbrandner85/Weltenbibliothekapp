@@ -3,6 +3,8 @@ import 'package:flutter/foundation.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import '../services/cloudflare_api_service.dart';
 
+import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
+
 /// Article Comments Widget - Zeigt und verwaltet Kommentare
 class ArticleCommentsWidget extends StatefulWidget {
   final String articleId;
@@ -233,7 +235,7 @@ class _ArticleCommentsWidgetState extends State<ArticleCommentsWidget> {
 
           // Comments List
           if (_isLoading)
-            const Center(child: CircularProgressIndicator())
+            const WBLoading()
           else if (_comments.isEmpty)
             Padding(
               padding: const EdgeInsets.all(16),

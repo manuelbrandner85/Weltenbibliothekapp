@@ -36,7 +36,9 @@ class WBToast {
       if (_current == entry) {
         try {
           entry.remove();
-        } catch (e) { if (kDebugMode) debugPrint('wb_toast: silent catch -> $e'); }
+        } catch (e) {
+          if (kDebugMode) debugPrint('wb_toast: silent catch -> $e');
+        }
         _current = null;
       }
     });

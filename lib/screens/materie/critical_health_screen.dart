@@ -6,6 +6,8 @@ import 'package:url_launcher/url_launcher.dart';
 import '../../theme/wb_cinematic_tokens.dart';
 import '../../widgets/cinematic/wb_glass_app_bar.dart';
 
+import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
+
 /// Kritische Gesundheits-Recherche — Materie-Welt (Rot)
 /// Tab 1: OpenFDA Nebenwirkungen
 /// Tab 2: Zurückgezogene Studien (CrossRef Retraction)
@@ -590,10 +592,7 @@ class _FdaTab extends StatelessWidget {
           // Content
           Expanded(
             child: loading
-                ? Center(
-                    child: CircularProgressIndicator(
-                        color: accent, strokeWidth: 2.5),
-                  )
+                ? const WBLoading(world: WBWorld.materie)
                 : error != null
                     ? _ErrorCard(
                         message: error!, accent: accent, surface: surface)
@@ -905,10 +904,7 @@ class _RetractTab extends StatelessWidget {
           // Content
           Expanded(
             child: loading
-                ? Center(
-                    child: CircularProgressIndicator(
-                        color: accent, strokeWidth: 2.5),
-                  )
+                ? const WBLoading(world: WBWorld.materie)
                 : error != null
                     ? _ErrorCard(
                         message: error!, accent: accent, surface: surface)
@@ -1225,10 +1221,7 @@ class _CmsTab extends StatelessWidget {
           // Content
           Expanded(
             child: loading
-                ? Center(
-                    child: CircularProgressIndicator(
-                        color: accent, strokeWidth: 2.5),
-                  )
+                ? const WBLoading(world: WBWorld.materie)
                 : error != null
                     ? _ErrorCard(
                         message: error!, accent: accent, surface: surface)

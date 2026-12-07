@@ -3,7 +3,6 @@ import 'package:flutter/foundation.dart' show kDebugMode, debugPrint;
 import 'package:url_launcher/url_launcher.dart';
 // OpenClaw v2.0
 import '../config/wb_design.dart'; // 🎨 Design-Tokens
-import '../theme/wb_cinematic_tokens.dart';
 import '../widgets/cinematic/wb_glass_app_bar.dart';
 import '../widgets/cinematic/wb_vignette.dart';
 import '../widgets/responsive_web_container.dart';
@@ -25,6 +24,8 @@ import 'shared/profile_editor_screen.dart'; // 🆕 NEW EDITOR
 import 'shared/secret_library_screen.dart'; // 📚 Geheime Bibliothek
 import '../services/gamification_service.dart';
 import '../widgets/cross_world_overview_card.dart';
+
+import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
 
 /// **PROFIL-EINSTELLUNGEN**
 ///
@@ -278,7 +279,7 @@ class _ProfileSettingsScreenState extends State<ProfileSettingsScreen> {
           ),
           const Positioned.fill(child: IgnorePointer(child: WBVignette())),
           _isLoading
-              ? const Center(child: CircularProgressIndicator())
+              ? const WBLoading()
               : ResponsiveWebContainer(
                   variant: WebContainerVariant.compact,
                   child: SingleChildScrollView(
@@ -455,8 +456,8 @@ class _ProfileSettingsScreenState extends State<ProfileSettingsScreen> {
       context: context,
       builder: (ctx) => AlertDialog(
         backgroundColor: const Color(0xFF12101C),
-        title: const Text('Konto-Löschung',
-            style: TextStyle(color: Colors.white)),
+        title:
+            const Text('Konto-Löschung', style: TextStyle(color: Colors.white)),
         // 2026-06-07: DSGVO-konforme Aufklärung. User soll wissen, dass
         // a) Backups noch 30 Tage existieren, b) ein Audit-Log-Eintrag
         // 90 Tage erhalten bleibt (gesetzliche Nachweispflicht), c) der
@@ -478,8 +479,8 @@ class _ProfileSettingsScreenState extends State<ProfileSettingsScreen> {
                 decoration: BoxDecoration(
                   color: Colors.amber.withValues(alpha: 0.08),
                   borderRadius: BorderRadius.circular(8),
-                  border: Border.all(
-                      color: Colors.amber.withValues(alpha: 0.3)),
+                  border:
+                      Border.all(color: Colors.amber.withValues(alpha: 0.3)),
                 ),
                 child: const Column(
                   crossAxisAlignment: CrossAxisAlignment.start,

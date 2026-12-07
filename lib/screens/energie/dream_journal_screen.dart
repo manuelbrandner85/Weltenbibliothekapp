@@ -3,6 +3,8 @@ import '../../services/group_tools_service.dart';
 import '../../services/journal_search_service.dart'; // 🔍 H3
 import '../../services/user_service.dart';
 
+import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
+
 /// 🌙 Traum-Tagebuch — Mit Jungianischer Symbolanalyse
 class DreamJournalScreen extends StatefulWidget {
   final String roomId;
@@ -209,8 +211,7 @@ class _DreamJournalScreenState extends State<DreamJournalScreen>
           ),
           if (_isLoading)
             const SliverFillRemaining(
-              child: Center(
-                  child: CircularProgressIndicator(color: Color(0xFF7C4DFF))),
+              child: WBLoading(world: WBWorld.energie),
             )
           else if (_dreams.isEmpty)
             SliverFillRemaining(
@@ -727,7 +728,7 @@ class _JournalSearchScreenState extends State<_JournalSearchScreen> {
           ),
           Expanded(
             child: _searching
-                ? const Center(child: CircularProgressIndicator(color: _accent))
+                ? const WBLoading(world: WBWorld.energie)
                 : _results.isNotEmpty
                     ? ListView.separated(
                         padding: const EdgeInsets.symmetric(horizontal: 16),

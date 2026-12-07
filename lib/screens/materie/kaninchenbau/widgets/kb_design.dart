@@ -104,8 +104,7 @@ class KbDesign {
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const Icon(Icons.info_outline,
-                color: Color(0xFFFFB300), size: 15),
+            const Icon(Icons.info_outline, color: Color(0xFFFFB300), size: 15),
             const SizedBox(width: 8),
             Expanded(
               child: Text(

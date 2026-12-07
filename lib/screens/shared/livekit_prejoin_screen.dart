@@ -20,6 +20,8 @@ import '../../config/wb_design.dart';
 import '../../core/responsive.dart';
 import 'livekit_group_call_screen.dart';
 
+import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
+
 class LiveKitPreJoinScreen extends StatefulWidget {
   final String roomName;
   final String world;
@@ -266,9 +268,7 @@ class _LiveKitPreJoinScreenState extends State<LiveKitPreJoinScreen>
                       child: _checkingPerms
                           ? const SizedBox(
                               height: 70,
-                              child: Center(
-                                  child: CircularProgressIndicator(
-                                      strokeWidth: 2)),
+                              child: WBLoading(),
                             )
                           : Column(
                               children: [

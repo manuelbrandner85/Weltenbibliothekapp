@@ -118,8 +118,7 @@ class _OcNetworkCardState extends State<OcNetworkCard> {
                   fontWeight: FontWeight.bold)),
           const Spacer(),
           // 2026-06-07: Liste/Graph-Toggle.
-          if (items.length > 1)
-            _modeToggle(),
+          if (items.length > 1) _modeToggle(),
           if (items.isNotEmpty) ...[
             const SizedBox(width: 6),
             Text('${items.length}',
@@ -171,9 +170,11 @@ class _OcNetworkCardState extends State<OcNetworkCard> {
 
   Widget _modeToggle() {
     return Row(mainAxisSize: MainAxisSize.min, children: [
-      _toggleChip('Liste', _mode == 'list', () => setState(() => _mode = 'list')),
+      _toggleChip(
+          'Liste', _mode == 'list', () => setState(() => _mode = 'list')),
       const SizedBox(width: 4),
-      _toggleChip('Graph', _mode == 'graph', () => setState(() => _mode = 'graph')),
+      _toggleChip(
+          'Graph', _mode == 'graph', () => setState(() => _mode = 'graph')),
     ]);
   }
 

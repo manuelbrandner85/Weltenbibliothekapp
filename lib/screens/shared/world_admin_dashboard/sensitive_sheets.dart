@@ -83,8 +83,8 @@ class _ImpersonationViewState extends State<_ImpersonationView> {
       _loading = true;
       _error = null;
     });
-    final data = await WorldAdminServiceV162
-        .getImpersonationSnapshot(widget.user.userId);
+    final data = await WorldAdminServiceV162.getImpersonationSnapshot(
+        widget.user.userId);
     if (!mounted) return;
     if (data == null) {
       setState(() {
@@ -151,9 +151,7 @@ class _ImpersonationViewState extends State<_ImpersonationView> {
         const Divider(color: Colors.white10, height: 1),
         Expanded(
           child: _loading
-              ? Center(
-                  child: CircularProgressIndicator(color: widget.accent),
-                )
+              ? const WBLoading()
               : _error != null
                   ? Center(
                       child: Column(
@@ -163,8 +161,7 @@ class _ImpersonationViewState extends State<_ImpersonationView> {
                               color: Colors.redAccent, size: 36),
                           const SizedBox(height: 8),
                           Text(_error!,
-                              style:
-                                  const TextStyle(color: Colors.white54)),
+                              style: const TextStyle(color: Colors.white54)),
                           const SizedBox(height: 12),
                           TextButton(
                             onPressed: _load,
@@ -248,8 +245,7 @@ class _ImpersonationViewState extends State<_ImpersonationView> {
                 Expanded(
                   child: Text(
                     '${m['kind'] ?? '-'} - ${m['label'] ?? ''}',
-                    style: const TextStyle(
-                        color: Colors.white70, fontSize: 12),
+                    style: const TextStyle(color: Colors.white70, fontSize: 12),
                     overflow: TextOverflow.ellipsis,
                   ),
                 ),
@@ -273,8 +269,8 @@ class _ImpersonationViewState extends State<_ImpersonationView> {
         const SizedBox(height: 16),
 
         // Modules
-        _SensSectionLabel('Module (${modules.length})',
-            Icons.school_rounded, widget.accentBright),
+        _SensSectionLabel('Module (${modules.length})', Icons.school_rounded,
+            widget.accentBright),
         const SizedBox(height: 8),
         if (modules.isEmpty)
           const Padding(
@@ -313,8 +309,7 @@ class _ImpersonationViewState extends State<_ImpersonationView> {
                         value: pct / 100.0,
                         minHeight: 4,
                         backgroundColor: Colors.white12,
-                        valueColor:
-                            AlwaysStoppedAnimation(widget.accentBright),
+                        valueColor: AlwaysStoppedAnimation(widget.accentBright),
                       ),
                     ),
                   ]),
@@ -407,7 +402,8 @@ class _LinkedAccountsViewState extends State<_LinkedAccountsView> {
       _loading = true;
       _error = null;
     });
-    final data = await WorldAdminServiceV162.getLinkedAccounts(widget.user.userId);
+    final data =
+        await WorldAdminServiceV162.getLinkedAccounts(widget.user.userId);
     if (!mounted) return;
     if (data == null) {
       setState(() {
@@ -442,8 +438,7 @@ class _LinkedAccountsViewState extends State<_LinkedAccountsView> {
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
         color: Colors.amber.withValues(alpha: 0.12),
         child: Row(children: [
-          const Icon(Icons.privacy_tip_rounded,
-              color: Colors.amber, size: 18),
+          const Icon(Icons.privacy_tip_rounded, color: Colors.amber, size: 18),
           const SizedBox(width: 8),
           Expanded(
             child: Text(
@@ -506,7 +501,7 @@ class _LinkedAccountsViewState extends State<_LinkedAccountsView> {
       const SizedBox(height: 8),
       Expanded(
         child: _loading
-            ? Center(child: CircularProgressIndicator(color: widget.accent))
+            ? const WBLoading()
             : _error != null
                 ? Center(
                     child: Padding(
@@ -529,8 +524,7 @@ class _LinkedAccountsViewState extends State<_LinkedAccountsView> {
                         padding: const EdgeInsets.symmetric(horizontal: 12),
                         itemCount: linked.length,
                         itemBuilder: (ctx, i) {
-                          final m =
-                              Map<String, dynamic>.from(linked[i] as Map);
+                          final m = Map<String, dynamic>.from(linked[i] as Map);
                           return _LinkedTile(
                             data: m,
                             accent: widget.accent,
@@ -580,71 +574,70 @@ class _LinkedTile extends StatelessWidget {
         borderRadius: BorderRadius.circular(12),
         border: Border.all(color: accent.withValues(alpha: 0.2)),
       ),
-      child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(children: [
-              CircleAvatar(
-                radius: 18,
-                backgroundColor: accent.withValues(alpha: 0.15),
-                child: Text(
-                  emoji?.isNotEmpty == true
-                      ? emoji!
-                      : username.isEmpty ? '?' : username[0].toUpperCase(),
-                  style: const TextStyle(fontSize: 16),
+      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Row(children: [
+          CircleAvatar(
+            radius: 18,
+            backgroundColor: accent.withValues(alpha: 0.15),
+            child: Text(
+              emoji?.isNotEmpty == true
+                  ? emoji!
+                  : username.isEmpty
+                      ? '?'
+                      : username[0].toUpperCase(),
+              style: const TextStyle(fontSize: 16),
+            ),
+          ),
+          const SizedBox(width: 10),
+          Expanded(
+            child:
+                Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Text(displayName?.isNotEmpty == true ? displayName! : username,
+                  style: const TextStyle(
+                      color: Colors.white,
+                      fontWeight: FontWeight.bold,
+                      fontSize: 13)),
+              Row(children: [
+                Text('@$username',
+                    style: TextStyle(color: accent, fontSize: 11)),
+                const SizedBox(width: 8),
+                Container(
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                  decoration: BoxDecoration(
+                    color: accent.withValues(alpha: 0.18),
+                    borderRadius: BorderRadius.circular(4),
+                  ),
+                  child: Text(role,
+                      style: TextStyle(
+                          color: accentBright,
+                          fontSize: 9,
+                          fontWeight: FontWeight.w700)),
                 ),
-              ),
-              const SizedBox(width: 10),
-              Expanded(
-                child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(displayName?.isNotEmpty == true ? displayName! : username,
-                          style: const TextStyle(
-                              color: Colors.white,
-                              fontWeight: FontWeight.bold,
-                              fontSize: 13)),
-                      Row(children: [
-                        Text('@$username',
-                            style: TextStyle(color: accent, fontSize: 11)),
-                        const SizedBox(width: 8),
-                        Container(
-                          padding: const EdgeInsets.symmetric(
-                              horizontal: 6, vertical: 2),
-                          decoration: BoxDecoration(
-                            color: accent.withValues(alpha: 0.18),
-                            borderRadius: BorderRadius.circular(4),
-                          ),
-                          child: Text(role,
-                              style: TextStyle(
-                                  color: accentBright,
-                                  fontSize: 9,
-                                  fontWeight: FontWeight.w700)),
-                        ),
-                      ]),
-                    ]),
-              ),
+              ]),
             ]),
-            const SizedBox(height: 8),
-            Wrap(spacing: 6, runSpacing: 6, children: [
-              _Pill(
-                  icon: Icons.wifi_rounded,
-                  label: 'IP-Hash: $sharedIp',
-                  color: accentBright),
-              _Pill(
-                  icon: Icons.smartphone_rounded,
-                  label: 'UA-Hash: $sharedUa',
-                  color: accentBright),
-              _Pill(
-                  icon: Icons.repeat_rounded,
-                  label: '$hits Treffer',
-                  color: accentBright),
-              _Pill(
-                  icon: Icons.access_time_rounded,
-                  label: 'zuletzt ${_fmt(data['last_seen'])}',
-                  color: Colors.white54),
-            ]),
-          ]),
+          ),
+        ]),
+        const SizedBox(height: 8),
+        Wrap(spacing: 6, runSpacing: 6, children: [
+          _Pill(
+              icon: Icons.wifi_rounded,
+              label: 'IP-Hash: $sharedIp',
+              color: accentBright),
+          _Pill(
+              icon: Icons.smartphone_rounded,
+              label: 'UA-Hash: $sharedUa',
+              color: accentBright),
+          _Pill(
+              icon: Icons.repeat_rounded,
+              label: '$hits Treffer',
+              color: accentBright),
+          _Pill(
+              icon: Icons.access_time_rounded,
+              label: 'zuletzt ${_fmt(data['last_seen'])}',
+              color: Colors.white54),
+        ]),
+      ]),
     );
   }
 }
@@ -653,8 +646,7 @@ class _Pill extends StatelessWidget {
   final IconData icon;
   final String label;
   final Color color;
-  const _Pill(
-      {required this.icon, required this.label, required this.color});
+  const _Pill({required this.icon, required this.label, required this.color});
 
   @override
   Widget build(BuildContext context) {
@@ -669,8 +661,8 @@ class _Pill extends StatelessWidget {
         Icon(icon, size: 11, color: color),
         const SizedBox(width: 4),
         Text(label,
-            style:
-                TextStyle(color: color, fontSize: 10, fontWeight: FontWeight.w600)),
+            style: TextStyle(
+                color: color, fontSize: 10, fontWeight: FontWeight.w600)),
       ]),
     );
   }

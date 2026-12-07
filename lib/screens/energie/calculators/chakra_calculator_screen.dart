@@ -6,6 +6,8 @@ import '../../../services/storage_service.dart';
 import '../../../services/spirit_calculations/chakra_engine.dart';
 import '../../../widgets/profile_required_widget.dart';
 
+import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
+
 /// 🌈 CHAKRA-RECHNER SCREEN
 class ChakraCalculatorScreen extends StatefulWidget {
   const ChakraCalculatorScreen({super.key});
@@ -186,8 +188,7 @@ class _ChakraCalculatorScreenState extends State<ChakraCalculatorScreen>
               // Main content
               SafeArea(
                 child: _isLoading
-                    ? const Center(
-                        child: CircularProgressIndicator(color: Colors.white))
+                    ? const WBLoading(world: WBWorld.energie)
                     : _profile == null
                         ? ProfileRequiredWidget(
                             worldType: 'energie',
@@ -1304,9 +1305,7 @@ class _ChakraCalculatorScreenState extends State<ChakraCalculatorScreen>
   /// Balance Tracker Tab bauen
   Widget _buildBalanceTrackerTab() {
     if (_isLoadingTracker) {
-      return const Center(
-        child: CircularProgressIndicator(color: Color(0xFF9C27B0)),
-      );
+      return const WBLoading(world: WBWorld.energie);
     }
 
     return SingleChildScrollView(

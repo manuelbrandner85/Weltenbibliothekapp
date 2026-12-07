@@ -13,6 +13,8 @@ import '../../../widgets/profile_required_widget.dart';
 import '../../../services/spirit_calculations/numerology_engine.dart';
 import '../../../services/cloudflare_api_service.dart';
 
+import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
+
 /// 🔢 GEMATRIA LEBENS-READING
 /// Vollständige Lebensanalyse basierend auf der numerischen Schwingung des Namens
 class GematriaCalculatorScreen extends StatefulWidget {
@@ -213,8 +215,7 @@ class _GematriaCalculatorScreenState extends State<GematriaCalculatorScreen>
         ),
         child: SafeArea(
           child: _isLoading
-              ? const Center(
-                  child: CircularProgressIndicator(color: Colors.white))
+              ? const WBLoading(world: WBWorld.energie)
               : _profile == null
                   ? ProfileRequiredWidget(
                       worldType: 'energie',

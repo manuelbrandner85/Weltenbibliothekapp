@@ -42,6 +42,8 @@ import '../../widgets/livekit_reactions_overlay.dart';
 import '../../widgets/pip_overlay.dart';
 import '../../widgets/wb_cached_image.dart';
 
+import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
+
 // Per-Track-Info als Klasse statt Named-Record (dart2js-Bug-Workaround).
 class _StripEntry {
   final String id;
@@ -2763,12 +2765,7 @@ class _ParticipantTileState extends State<_ParticipantTile>
           tileBody,
           const ColoredBox(
             color: Color(0x66000000),
-            child: Center(
-              child: CircularProgressIndicator(
-                color: Colors.white,
-                strokeWidth: 2.5,
-              ),
-            ),
+            child: WBLoading(),
           ),
         ],
       );

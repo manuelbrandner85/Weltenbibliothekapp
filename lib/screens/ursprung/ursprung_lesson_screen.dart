@@ -10,13 +10,14 @@ import '../../config/api_config.dart';
 import '../../services/gamification_service.dart';
 import '../../services/xp_retry_queue.dart';
 import '../../services/ursprung_service.dart';
-import '../../theme/wb_cinematic_tokens.dart';
 import '../../widgets/cinematic/wb_glass_app_bar.dart';
 import '../../widgets/wb_cached_image.dart';
 import 'tools/gateway_room_screen.dart';
 import 'tools/breathmaster_screen.dart';
 import 'tools/reality_architect_screen.dart';
 import 'tools/rv_trainer_screen.dart';
+
+import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
 
 /// 🌀 URSPRUNG Lesson Screen
 ///
@@ -188,7 +189,8 @@ class _UrsprungLessonScreenState extends State<UrsprungLessonScreen> {
             );
           } catch (e) {
             if (kDebugMode) {
-              debugPrint('ursprung_lesson_screen: XP-Sync fehlgeschlagen -> $e');
+              debugPrint(
+                  'ursprung_lesson_screen: XP-Sync fehlgeschlagen -> $e');
             }
             await XpRetryQueue.enqueue(
               world: 'ursprung',
@@ -230,7 +232,10 @@ class _UrsprungLessonScreenState extends State<UrsprungLessonScreen> {
               .map((e) => e.cast<String, dynamic>())
               .toList();
         }
-      } catch (e) { if (kDebugMode) debugPrint('ursprung_lesson_screen: silent catch -> $e'); }
+      } catch (e) {
+        if (kDebugMode)
+          debugPrint('ursprung_lesson_screen: silent catch -> $e');
+      }
     }
     return const [];
   }
@@ -283,10 +288,7 @@ class _UrsprungLessonScreenState extends State<UrsprungLessonScreen> {
         ),
         body: SafeArea(
           child: _loading
-              ? const Center(
-                  child:
-                      CircularProgressIndicator(color: _gold, strokeWidth: 2),
-                )
+              ? const WBLoading(world: WBWorld.ursprung)
               : _error != null
                   ? _buildError()
                   : _module == null
@@ -882,9 +884,7 @@ class _UrsprungLessonScreenState extends State<UrsprungLessonScreen> {
         if (_loadingVideos)
           const Padding(
             padding: EdgeInsets.all(32),
-            child: Center(
-              child: CircularProgressIndicator(color: _gold, strokeWidth: 2),
-            ),
+            child: WBLoading(world: WBWorld.ursprung),
           )
         else if (_videos.isEmpty)
           Padding(

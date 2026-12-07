@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:photo_view/photo_view.dart';
 
+import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
+
 /// Full-screen image viewer for chat media — pinch to zoom, hero animation.
 class ChatImageViewer extends StatelessWidget {
   final String imageUrl;
@@ -54,10 +56,7 @@ class ChatImageViewer extends StatelessWidget {
           minScale: PhotoViewComputedScale.contained,
           maxScale: PhotoViewComputedScale.covered * 4,
           backgroundDecoration: const BoxDecoration(color: Colors.black),
-          loadingBuilder: (_, __) => Center(
-            child:
-                CircularProgressIndicator(color: accentColor, strokeWidth: 2),
-          ),
+          loadingBuilder: (_, __) => const WBLoading(),
           errorBuilder: (_, __, ___) => const Center(
             child: Icon(Icons.broken_image, color: Colors.white54, size: 64),
           ),

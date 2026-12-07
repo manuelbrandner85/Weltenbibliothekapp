@@ -87,7 +87,7 @@ class _SpiritStatsTabState extends State<_SpiritStatsTab> {
   @override
   Widget build(BuildContext context) {
     if (_loading) {
-      return Center(child: CircularProgressIndicator(color: widget.accent));
+      return const WBLoading(world: WBWorld.energie);
     }
     if (_error != null) {
       return Center(
@@ -449,7 +449,7 @@ class _ModuleProgressTabState extends State<_ModuleProgressTab>
   @override
   Widget build(BuildContext context) {
     if (_loading) {
-      return Center(child: CircularProgressIndicator(color: widget.accent));
+      return const WBLoading(world: WBWorld.energie);
     }
     if (_error != null) {
       return Center(

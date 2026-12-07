@@ -1182,8 +1182,7 @@ class _ModuleWorkshopTabState extends State<_ModuleWorkshopTab>
 
   Widget _buildExistingTab() {
     if (_existingLoading) {
-      return Center(
-          child: CircularProgressIndicator(color: widget.accentBright));
+      return const WBLoading();
     }
     if (_existingError != null) {
       return Center(
@@ -1484,8 +1483,7 @@ class _ModuleWorkshopTabState extends State<_ModuleWorkshopTab>
 
   Widget _buildSuggestionsList() {
     if (_suggestionsLoading) {
-      return Center(
-          child: CircularProgressIndicator(color: widget.accentBright));
+      return const WBLoading();
     }
     if (_suggestionsError != null) {
       return Center(
@@ -2375,8 +2373,7 @@ class _FunctionWorkshopState extends State<_FunctionWorkshop>
   // ── Tab: Tools-Verzeichnis (T1) + bearbeiten/erweitern (T4) ──
   Widget _buildToolsTab() {
     if (_toolsLoading) {
-      return Center(
-          child: CircularProgressIndicator(color: widget.accentBright));
+      return const WBLoading();
     }
     // B1: Filter nach Suchbegriff (Name/Kategorie/Beschreibung).
     final q = _toolSearch.trim().toLowerCase();
@@ -3202,9 +3199,7 @@ class _FunctionWorkshopState extends State<_FunctionWorkshop>
                   child: Text('Inhaltstyp waehlen',
                       style: TextStyle(color: Colors.white38)))
               : _contentLoading
-                  ? Center(
-                      child:
-                          CircularProgressIndicator(color: widget.accentBright))
+                  ? const WBLoading()
                   : _rows.isEmpty
                       ? const Center(
                           child: Text('Keine Eintraege',

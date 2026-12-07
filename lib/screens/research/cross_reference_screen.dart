@@ -231,9 +231,8 @@ class _CrossReferenceScreenState extends State<CrossReferenceScreen> {
                         : Colors.white.withValues(alpha: 0.04),
                     borderRadius: BorderRadius.circular(20),
                     border: Border.all(
-                      color: sel
-                          ? _accent
-                          : Colors.white.withValues(alpha: 0.12),
+                      color:
+                          sel ? _accent : Colors.white.withValues(alpha: 0.12),
                       width: sel ? 1.4 : 1,
                     ),
                   ),
@@ -575,88 +574,88 @@ class _CrossReferenceScreenState extends State<CrossReferenceScreen> {
   }
 
   Widget _wikidataTile(WikidataEntry e) => _baseResultTile(
-    title: e.label,
-    subtitle: e.id,
-    body: e.description ?? '',
-    url: e.url,
-  );
+        title: e.label,
+        subtitle: e.id,
+        body: e.description ?? '',
+        url: e.url,
+      );
 
   Widget _timelineTile(TimelineEventV2 e) => _baseResultTile(
-    title: e.title,
-    subtitle: '${e.dateDisplay} · ${e.category}',
-    body: e.description,
-    url: e.sources.isNotEmpty ? e.sources.first : null,
-  );
+        title: e.title,
+        subtitle: '${e.dateDisplay} · ${e.category}',
+        body: e.description,
+        url: e.sources.isNotEmpty ? e.sources.first : null,
+      );
 
   Widget _openAlexTile(OpenAlexWork w) => _baseResultTile(
-    title: w.title,
-    subtitle: '${w.year ?? ''} · ${w.authors.take(2).join(", ")}',
-    body: w.abstract,
-    url: w.openAccessUrl ?? w.id,
-  );
+        title: w.title,
+        subtitle: '${w.year ?? ''} · ${w.authors.take(2).join(", ")}',
+        body: w.abstract,
+        url: w.openAccessUrl ?? w.id,
+      );
 
   Widget _pubmedTile(PubMedStudy s) => _baseResultTile(
-    title: s.title,
-    subtitle: '${s.source ?? "PubMed"} · ${s.pubDate ?? ""}',
-    body: s.authors.join(', '),
-    url: s.pubmedUrl,
-  );
+        title: s.title,
+        subtitle: '${s.source ?? "PubMed"} · ${s.pubDate ?? ""}',
+        body: s.authors.join(', '),
+        url: s.pubmedUrl,
+      );
 
   Widget _crossRefTile(CrossRefWork w) => _baseResultTile(
-    title: w.title,
-    subtitle: '${w.year ?? ''} · ${w.publisher}',
-    body: 'Zitiert: ${w.citedBy}x',
-    url: 'https://doi.org/${w.doi}',
-  );
+        title: w.title,
+        subtitle: '${w.year ?? ''} · ${w.publisher}',
+        body: 'Zitiert: ${w.citedBy}x',
+        url: 'https://doi.org/${w.doi}',
+      );
 
   Widget _guardianTile(GuardianArticle a) => _baseResultTile(
-    title: a.webTitle,
-    subtitle: '${a.sectionName ?? ""} · ${a.webPublicationDate ?? ""}',
-    body: a.trailText ?? '',
-    url: a.webUrl,
-  );
+        title: a.webTitle,
+        subtitle: '${a.sectionName ?? ""} · ${a.webPublicationDate ?? ""}',
+        body: a.trailText ?? '',
+        url: a.webUrl,
+      );
 
   Widget _gdeltTile(GdeltArticle a) => _baseResultTile(
-    title: a.title,
-    subtitle: '${a.domain} · ${a.seendate}',
-    body: '',
-    url: a.url,
-  );
+        title: a.title,
+        subtitle: '${a.domain} · ${a.seendate}',
+        body: '',
+        url: a.url,
+      );
 
   Widget _wikipediaTile(WikiSearchEntry e) => _baseResultTile(
-    title: e.title,
-    subtitle: 'Wikipedia ${e.lang.toUpperCase()}',
-    body: e.snippet,
-    url: e.url,
-  );
+        title: e.title,
+        subtitle: 'Wikipedia ${e.lang.toUpperCase()}',
+        body: e.snippet,
+        url: e.url,
+      );
 
   Widget _arxivTile(ArxivEntry e) => _baseResultTile(
-    title: e.title,
-    subtitle: '${e.published} · ${e.authorsDisplay}',
-    body: e.summary,
-    url: e.url,
-  );
+        title: e.title,
+        subtitle: '${e.published} · ${e.authorsDisplay}',
+        body: e.summary,
+        url: e.url,
+      );
 
   Widget _archiveDocTile(InternetArchiveDoc d) => _baseResultTile(
-    title: d.title.isNotEmpty ? d.title : d.identifier,
-    subtitle: '${d.mediatypeLabel}${d.date != null ? " · ${d.date}" : ""}',
-    body: d.description ?? '',
-    url: d.url,
-  );
+        title: d.title.isNotEmpty ? d.title : d.identifier,
+        subtitle: '${d.mediatypeLabel}${d.date != null ? " · ${d.date}" : ""}',
+        body: d.description ?? '',
+        url: d.url,
+      );
 
   Widget _semanticScholarTile(SemanticScholarPaper p) => _baseResultTile(
-    title: p.title,
-    subtitle:
-        '${p.year != null ? "${p.year} · " : ""}${p.authorsDisplay}  |  ${p.citationCount}x zitiert',
-    body: p.abstract,
-    url: p.pdfUrl ?? p.url,
-  );
+        title: p.title,
+        subtitle:
+            '${p.year != null ? "${p.year} · " : ""}${p.authorsDisplay}  |  ${p.citationCount}x zitiert',
+        body: p.abstract,
+        url: p.pdfUrl ?? p.url,
+      );
 
   Widget _openLibraryTile(OpenLibraryBook b) => _baseResultTile(
-    title: b.title,
-    subtitle:
-        '${b.authors.take(2).join(", ")}${b.firstPublishYear != null ? " · ${b.firstPublishYear}" : ""}',
-    body: b.pageCount != null ? '${b.pageCount} Seiten' : '',
-    url: b.url,
-  );
+        title: b.title,
+        subtitle:
+            '${b.authors.take(2).join(", ")}${b.firstPublishYear != null ? " · ${b.firstPublishYear}" : ""}',
+        body: b.pageCount != null ? '${b.pageCount} Seiten' : '',
+        url: b.url,
+      );
 }

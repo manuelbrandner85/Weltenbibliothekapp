@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
 // ─────────────────────────────────────────────────────────────────────────────
 // AncestralWorkToolScreen – 3 Tabs
 //   Tab 0: Ahnen   (eingetragene Ahnen, hinzufügen/bearbeiten)
@@ -274,7 +275,7 @@ class _AncestorsTabState extends State<_AncestorsTab> {
 
   Widget _buildBody() {
     if (_loading) {
-      return const Center(child: CircularProgressIndicator(color: _kAmber));
+      return const WBLoading(world: WBWorld.energie);
     }
     if (_error != null) {
       return Center(
@@ -837,7 +838,7 @@ class _PatternsTabState extends State<_PatternsTab> {
 
   Widget _buildBody() {
     if (_loading) {
-      return const Center(child: CircularProgressIndicator(color: _kAmber));
+      return const WBLoading(world: WBWorld.energie);
     }
     if (_error != null) {
       return Center(
@@ -1344,7 +1345,7 @@ class _RitualsTabState extends State<_RitualsTab> {
   @override
   Widget build(BuildContext context) {
     if (_loading) {
-      return const Center(child: CircularProgressIndicator(color: _kAmber));
+      return const WBLoading(world: WBWorld.energie);
     }
     if (_error != null) {
       return Center(

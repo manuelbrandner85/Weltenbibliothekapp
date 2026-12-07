@@ -18,6 +18,7 @@ import '../../widgets/cinematic/wb_ambient_particles.dart';
 import '../../widgets/cinematic/wb_glass_app_bar.dart';
 import '../../widgets/cinematic/wb_vignette.dart';
 
+import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
 // ============================================================
 // Data model
 // ============================================================
@@ -491,14 +492,7 @@ class _GeheimeKarteScreenState extends State<GeheimeKarteScreen>
                 _buildStatsHeader(totalVisited),
                 _buildFilterChips(),
                 Expanded(
-                  child: _loaded
-                      ? _buildList(filtered)
-                      : const Center(
-                          child: CircularProgressIndicator(
-                            color: _kHeiligColor,
-                            strokeWidth: 2,
-                          ),
-                        ),
+                  child: _loaded ? _buildList(filtered) : const WBLoading(),
                 ),
               ],
             ),
@@ -553,7 +547,10 @@ class _GeheimeKarteScreenState extends State<GeheimeKarteScreen>
                 try {
                   final prefs = await SharedPreferences.getInstance();
                   await prefs.remove(_prefsKey);
-                } catch (e) { if (kDebugMode) debugPrint('geheime_karte_screen: silent catch -> $e'); }
+                } catch (e) {
+                  if (kDebugMode)
+                    debugPrint('geheime_karte_screen: silent catch -> $e');
+                }
               },
               child: Container(
                 padding: const EdgeInsets.symmetric(

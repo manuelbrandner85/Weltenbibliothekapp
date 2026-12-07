@@ -8,6 +8,8 @@ import 'package:google_fonts/google_fonts.dart';
 import '../../services/ursprung_timeline_service.dart';
 import '../../services/haptic_service.dart';
 
+import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
+
 class UrsprungTimelineScreen extends StatefulWidget {
   const UrsprungTimelineScreen({super.key});
 
@@ -152,7 +154,7 @@ class _UrsprungTimelineScreenState extends State<UrsprungTimelineScreen> {
 
   Widget _buildBody() {
     if (_loading) {
-      return const Center(child: CircularProgressIndicator(color: _cyan));
+      return const WBLoading(world: WBWorld.ursprung);
     }
     final items = _filtered;
     if (items.isEmpty) {

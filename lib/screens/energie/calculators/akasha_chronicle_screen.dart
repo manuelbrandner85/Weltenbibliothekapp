@@ -25,6 +25,8 @@ import '../../../widgets/cinematic/wb_ambient_particles.dart';
 import '../../../widgets/cinematic/wb_glass_app_bar.dart';
 import '../../../widgets/cinematic/wb_vignette.dart';
 
+import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
+
 class AkashaChronicleScreen extends StatefulWidget {
   const AkashaChronicleScreen({super.key});
 
@@ -318,9 +320,8 @@ class _AkashaChronicleScreenState extends State<AkashaChronicleScreen>
           const IgnorePointer(
               child: WBAmbientParticles(world: WBWorld.energie, count: 50)),
           SafeArea(
-            child: _loading
-                ? Center(child: CircularProgressIndicator(color: _primary))
-                : _content(),
+            child:
+                _loading ? const WBLoading(world: WBWorld.energie) : _content(),
           ),
           const IgnorePointer(child: WBVignette()),
         ],

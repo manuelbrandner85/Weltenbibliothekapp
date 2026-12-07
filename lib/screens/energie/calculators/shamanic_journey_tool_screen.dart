@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
 // ─────────────────────────────────────────────────────────────────────────────
 // ShamanicJourneyToolScreen – 3 Tabs
 //   Tab 0: Neu        (Reise starten: Guide wählen, Intention, Timer, Journal)
@@ -874,7 +875,7 @@ class _JourneysSubTabState extends State<_JourneysSubTab> {
   @override
   Widget build(BuildContext context) {
     if (_loading) {
-      return const Center(child: CircularProgressIndicator(color: _kDeep));
+      return const WBLoading(world: WBWorld.energie);
     }
     if (_error != null) {
       return Center(
@@ -1103,7 +1104,7 @@ class _PowerAnimalsSubTabState extends State<_PowerAnimalsSubTab> {
 
   Widget _buildBody() {
     if (_loading) {
-      return const Center(child: CircularProgressIndicator(color: _kDeep));
+      return const WBLoading(world: WBWorld.energie);
     }
     if (_error != null) {
       return Center(
@@ -1506,7 +1507,7 @@ class _GuidesTabState extends State<_GuidesTab> {
   @override
   Widget build(BuildContext context) {
     if (_loading) {
-      return const Center(child: CircularProgressIndicator(color: _kDeep));
+      return const WBLoading(world: WBWorld.energie);
     }
     if (_error != null) {
       return Center(

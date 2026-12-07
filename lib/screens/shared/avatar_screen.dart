@@ -5,6 +5,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../services/gamification_service.dart';
 
+import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
 // ═══════════════════════════════════════════════════════════════════════════
 // AVATAR SCREEN — AUFGABE 8A
 // Zeigt den evolvierenden Avatar mit CustomPainter (5 Stufen),
@@ -193,7 +194,7 @@ class _AvatarScreenState extends State<AvatarScreen>
         elevation: 0,
       ),
       body: _loading
-          ? const Center(child: CircularProgressIndicator(color: _kEnergie))
+          ? const WBLoading()
           : RefreshIndicator(
               onRefresh: _loadData,
               color: _kEnergie,

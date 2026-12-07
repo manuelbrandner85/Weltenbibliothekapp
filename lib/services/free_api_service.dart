@@ -557,8 +557,7 @@ class FreeApiService {
     if (resourceLabel.trim().isEmpty) return [];
     // SPARQL: erst Resource ueber rdfs:label oder Redirect aufloesen,
     // dann alle Object-Properties (mit deutschem Label).
-    final sparql =
-        '''
+    final sparql = '''
 PREFIX dbo: <http://dbpedia.org/ontology/>
 PREFIX dbr: <http://dbpedia.org/resource/>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
@@ -762,9 +761,8 @@ SELECT DISTINCT ?propLabel ?targetLabel WHERE {
       '&mailto=app@weltenbibliothek.de',
     );
     try {
-      final res = await http
-          .get(url, headers: {'User-Agent': 'Weltenbibliothek/1.0'})
-          .timeout(_timeout);
+      final res = await http.get(url,
+          headers: {'User-Agent': 'Weltenbibliothek/1.0'}).timeout(_timeout);
       if (res.statusCode != 200) return [];
       final data = jsonDecode(res.body) as Map<String, dynamic>;
       final results = (data['results'] as List? ?? []);
@@ -790,8 +788,7 @@ SELECT DISTINCT ?propLabel ?targetLabel WHERE {
     final url = Uri.parse('https://history.muffinlabs.com/date/$mm/$dd');
     try {
       final res = await http
-          .get(url, headers: {'Accept': 'application/json'})
-          .timeout(_timeout);
+          .get(url, headers: {'Accept': 'application/json'}).timeout(_timeout);
       if (res.statusCode != 200) return [];
       final data = jsonDecode(res.body) as Map<String, dynamic>;
       final events = (data['data']?['Events'] as List? ?? []);
@@ -864,9 +861,8 @@ SELECT DISTINCT ?propLabel ?targetLabel WHERE {
       '&select=title,author,published-print,DOI,publisher,is-referenced-by-count',
     );
     try {
-      final res = await http
-          .get(url, headers: {'User-Agent': 'Weltenbibliothek/1.0'})
-          .timeout(_timeout);
+      final res = await http.get(url,
+          headers: {'User-Agent': 'Weltenbibliothek/1.0'}).timeout(_timeout);
       if (res.statusCode != 200) return [];
       final data = jsonDecode(res.body) as Map<String, dynamic>;
       final items = (data['message']?['items'] as List? ?? []);
@@ -914,9 +910,8 @@ SELECT DISTINCT ?propLabel ?targetLabel WHERE {
       '&sortOrder=descending',
     );
     try {
-      final res = await http
-          .get(url, headers: {'User-Agent': 'Weltenbibliothek/1.0'})
-          .timeout(_timeout);
+      final res = await http.get(url,
+          headers: {'User-Agent': 'Weltenbibliothek/1.0'}).timeout(_timeout);
       if (res.statusCode != 200) return [];
       return _parseArxivXml(res.body);
     } catch (e) {
@@ -947,9 +942,8 @@ SELECT DISTINCT ?propLabel ?targetLabel WHERE {
                 ? '${summary.substring(0, 280)}...'
                 : summary,
             authors: authors,
-            published: published.length >= 4
-                ? published.substring(0, 4)
-                : published,
+            published:
+                published.length >= 4 ? published.substring(0, 4) : published,
             url: 'https://arxiv.org/abs/$id',
           ),
         );
@@ -959,9 +953,9 @@ SELECT DISTINCT ?propLabel ?targetLabel WHERE {
   }
 
   String? _xmlTag(String xml, String tag) => RegExp(
-    '<$tag[^>]*>(.*?)</$tag>',
-    dotAll: true,
-  ).firstMatch(xml)?.group(1)?.trim();
+        '<$tag[^>]*>(.*?)</$tag>',
+        dotAll: true,
+      ).firstMatch(xml)?.group(1)?.trim();
 
   // ─────────────────────────────────────────────────────────────────────────
   // 20. Wikipedia-Volltextsuche — Artikel und Snippets (kein API-Key)
@@ -1038,14 +1032,12 @@ SELECT DISTINCT ?propLabel ?targetLabel WHERE {
       '&fields=title,abstract,authors,year,citationCount,externalIds,openAccessPdf',
     );
     try {
-      final res = await http
-          .get(
-            url,
-            headers: {
-              'User-Agent': 'Weltenbibliothek/1.0 (app@weltenbibliothek.de)',
-            },
-          )
-          .timeout(_timeout);
+      final res = await http.get(
+        url,
+        headers: {
+          'User-Agent': 'Weltenbibliothek/1.0 (app@weltenbibliothek.de)',
+        },
+      ).timeout(_timeout);
       if (res.statusCode != 200) return [];
       final data = jsonDecode(res.body) as Map<String, dynamic>;
       final papers = (data['data'] as List? ?? []);
@@ -1128,13 +1120,13 @@ class GdeltArticle {
   });
 
   factory GdeltArticle.fromJson(Map<String, dynamic> j) => GdeltArticle(
-    title: j['title'] as String? ?? 'Kein Titel',
-    url: j['url'] as String? ?? '',
-    domain: j['domain'] as String? ?? '',
-    seendate: j['seendate'] as String? ?? '',
-    language: j['language'] as String? ?? '',
-    sourcecountry: j['sourcecountry'] as String?,
-  );
+        title: j['title'] as String? ?? 'Kein Titel',
+        url: j['url'] as String? ?? '',
+        domain: j['domain'] as String? ?? '',
+        seendate: j['seendate'] as String? ?? '',
+        language: j['language'] as String? ?? '',
+        sourcecountry: j['sourcecountry'] as String?,
+      );
 
   /// Datum aus GDELT-Format "20260427T123456Z" parsen
   DateTime? get parsedDate {
@@ -1327,11 +1319,11 @@ class WikidataEntry {
   });
 
   factory WikidataEntry.fromJson(Map<String, dynamic> j) => WikidataEntry(
-    id: j['id'] as String? ?? '',
-    label: j['label'] as String? ?? '',
-    description: j['description'] as String?,
-    url: j['url'] as String? ?? 'https://www.wikidata.org/wiki/${j['id']}',
-  );
+        id: j['id'] as String? ?? '',
+        label: j['label'] as String? ?? '',
+        description: j['description'] as String?,
+        url: j['url'] as String? ?? 'https://www.wikidata.org/wiki/${j['id']}',
+      );
 }
 
 /// Echte Wikidata-Property-Relation zwischen zwei Entities.
@@ -1415,10 +1407,10 @@ class DailyQuote {
   });
 
   factory DailyQuote.fromJson(Map<String, dynamic> j) => DailyQuote(
-    content: j['content'] as String? ?? '',
-    author: j['author'] as String? ?? 'Unbekannt',
-    tags: List<String>.from(j['tags'] as List? ?? []),
-  );
+        content: j['content'] as String? ?? '',
+        author: j['author'] as String? ?? 'Unbekannt',
+        tags: List<String>.from(j['tags'] as List? ?? []),
+      );
 }
 
 class SunData {
@@ -1601,10 +1593,10 @@ class PubChemResult {
   });
 
   factory PubChemResult.fromJson(Map<String, dynamic> j) => PubChemResult(
-    cid: j['CID'] as int? ?? 0,
-    formula: j['MolecularFormula'] as String? ?? '',
-    iupacName: j['IUPACName'] as String? ?? '',
-  );
+        cid: j['CID'] as int? ?? 0,
+        formula: j['MolecularFormula'] as String? ?? '',
+        iupacName: j['IUPACName'] as String? ?? '',
+      );
 }
 
 // ─── CrossRef Work ────────────────────────────────────────────────────────────
@@ -1683,12 +1675,11 @@ class LittleSisRelation {
     final attrs = j['attributes'] as Map<String, dynamic>? ?? {};
     return LittleSisRelation(
       sourceName: sourceName,
-      targetName: (attrs['entity2_name'] ?? attrs['entity1_name'] ?? '')
-          .toString(),
+      targetName:
+          (attrs['entity2_name'] ?? attrs['entity1_name'] ?? '').toString(),
       description: (attrs['description'] ?? attrs['category'] ?? '').toString(),
       category: attrs['category']?.toString(),
-      url:
-          (j['links'] as Map?)?['self']?.toString() ??
+      url: (j['links'] as Map?)?['self']?.toString() ??
           'https://littlesis.org/relationships/${j['id']}',
     );
   }
@@ -1714,14 +1705,14 @@ class OpenCorpCompany {
   });
 
   factory OpenCorpCompany.fromJson(Map<String, dynamic> j) => OpenCorpCompany(
-    name: (j['name'] ?? '').toString(),
-    jurisdiction: (j['jurisdiction_code'] ?? '').toString(),
-    companyNumber: j['company_number']?.toString(),
-    status: j['current_status']?.toString(),
-    incorporationDate: j['incorporation_date']?.toString(),
-    companyType: j['company_type']?.toString(),
-    url: (j['opencorporates_url'] ?? '').toString(),
-  );
+        name: (j['name'] ?? '').toString(),
+        jurisdiction: (j['jurisdiction_code'] ?? '').toString(),
+        companyNumber: j['company_number']?.toString(),
+        status: j['current_status']?.toString(),
+        incorporationDate: j['incorporation_date']?.toString(),
+        companyType: j['company_type']?.toString(),
+        url: (j['opencorporates_url'] ?? '').toString(),
+      );
 }
 
 /// DBpedia-Beziehung (Subject → Property → Target).

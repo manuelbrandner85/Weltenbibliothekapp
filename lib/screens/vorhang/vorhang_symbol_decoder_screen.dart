@@ -13,6 +13,8 @@ import 'package:image_picker/image_picker.dart';
 import '../../services/vorhang_symbols_service.dart';
 import '../../services/haptic_service.dart';
 
+import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
+
 class VorhangSymbolDecoderScreen extends StatefulWidget {
   const VorhangSymbolDecoderScreen({super.key});
 
@@ -318,9 +320,7 @@ class _VorhangSymbolDecoderScreenState
 
   Widget _buildList() {
     if (_loading) {
-      return const Center(
-        child: CircularProgressIndicator(color: _gold),
-      );
+      return const WBLoading(world: WBWorld.vorhang);
     }
     if (_filtered.isEmpty) {
       return Center(

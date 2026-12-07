@@ -108,9 +108,7 @@ class SavedThreadsService {
           .ilike('topic', '%${topic.trim()}%');
       // RLS handhabt die Sichtbarkeit -- public oder eigener -- daher kein
       // weiterer Filter. Falls Auth fehlt, kommen nur public-Treffer.
-      final data = await query
-          .order('created_at', ascending: false)
-          .limit(20);
+      final data = await query.order('created_at', ascending: false).limit(20);
       return (data as List)
           .map((e) => SavedThread.fromJson(e as Map<String, dynamic>))
           .where((t) => uid != null || t.isPublic)

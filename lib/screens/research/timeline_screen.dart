@@ -6,6 +6,8 @@ import 'package:url_launcher/url_launcher.dart';
 
 import '../../services/research_timeline_service.dart';
 
+import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
+
 class ResearchTimelineScreen extends StatefulWidget {
   const ResearchTimelineScreen({super.key});
 
@@ -139,7 +141,7 @@ class _ResearchTimelineScreenState extends State<ResearchTimelineScreen> {
             if (_loading)
               const SliverFillRemaining(
                 hasScrollBody: false,
-                child: Center(child: CircularProgressIndicator(color: _accent)),
+                child: WBLoading(),
               )
             else if (_events.isEmpty)
               SliverFillRemaining(
@@ -166,9 +168,7 @@ class _ResearchTimelineScreenState extends State<ResearchTimelineScreen> {
                         if (_loadingMore) {
                           return const Padding(
                             padding: EdgeInsets.symmetric(vertical: 16),
-                            child: Center(
-                                child:
-                                    CircularProgressIndicator(color: _accent)),
+                            child: WBLoading(),
                           );
                         }
                         return const SizedBox.shrink();

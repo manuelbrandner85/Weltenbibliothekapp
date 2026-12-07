@@ -290,7 +290,9 @@ class HealthCheckService extends ChangeNotifier {
       timeout?.cancel();
       try {
         await channel?.unsubscribe();
-      } catch (e) { if (kDebugMode) debugPrint('health_check_service: silent catch -> $e'); }
+      } catch (e) {
+        if (kDebugMode) debugPrint('health_check_service: silent catch -> $e');
+      }
     }
   }
 

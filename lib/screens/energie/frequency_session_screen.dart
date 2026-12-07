@@ -4,8 +4,9 @@ import 'dart:async';
 import '../../services/group_tools_service.dart';
 import '../../services/user_service.dart'; // 🆕 User Service für Auth
 import '../../widgets/frequency_audio_player.dart';
-import '../../theme/wb_cinematic_tokens.dart';
 import '../../widgets/cinematic/wb_glass_app_bar.dart';
+
+import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
 
 /// 🎵 FREQUENZ-SESSIONS SCREEN
 /// Gemeinsame Heilfrequenz-Sessions mit Timer
@@ -336,7 +337,7 @@ class _FrequencySessionScreenState extends State<FrequencySessionScreen> {
         ],
       ),
       body: _isLoading
-          ? const Center(child: CircularProgressIndicator(color: Colors.amber))
+          ? const WBLoading(world: WBWorld.energie)
           : _sessions.isEmpty
               ? Center(
                   child: Column(

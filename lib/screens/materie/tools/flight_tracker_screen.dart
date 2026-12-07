@@ -1,10 +1,10 @@
 import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
-import '../../../theme/wb_cinematic_tokens.dart';
 import '../../../widgets/cinematic/wb_glass_app_bar.dart';
 import '../../../widgets/materie/osint_source_banner.dart';
 
+import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
 // ─────────────────────────────────────────────────────────────────────────────
 // R-X5 — Live-Flugverfolgung
 // Flugzeuge in einer Region live ueber das oeffentliche OpenSky-Network.
@@ -192,7 +192,7 @@ class _FlightTrackerScreenState extends State<FlightTrackerScreen> {
           if (_loading)
             const Padding(
               padding: EdgeInsets.symmetric(vertical: 48),
-              child: Center(child: CircularProgressIndicator(color: _kAccent)),
+              child: WBLoading(world: WBWorld.materie),
             )
           else if (_error != null)
             _card(Row(children: [

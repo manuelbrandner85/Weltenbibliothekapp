@@ -16,6 +16,8 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import '../../../services/moon_calculator.dart';
 import '../../../services/moon_recommendations.dart';
 
+import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
+
 const _kPrimary = Color(0xFF90CAF9); // Mondblau
 const _kSecondary = Color(0xFF7C4DFF); // Lila
 
@@ -1053,9 +1055,7 @@ class _RitualsTabState extends State<_RitualsTab> {
         future: _future,
         builder: (context, snap) {
           if (snap.connectionState == ConnectionState.waiting) {
-            return const Center(
-              child: CircularProgressIndicator(color: Colors.white70),
-            );
+            return const WBLoading(world: WBWorld.energie);
           }
           if (snap.hasError) {
             return ListView(
@@ -1418,9 +1418,7 @@ class _JournalTabState extends State<_JournalTab> {
             future: _future,
             builder: (context, snap) {
               if (snap.connectionState == ConnectionState.waiting) {
-                return const Center(
-                  child: CircularProgressIndicator(color: Colors.white70),
-                );
+                return const WBLoading(world: WBWorld.energie);
               }
               if (snap.hasError) {
                 return ListView(

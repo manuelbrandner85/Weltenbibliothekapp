@@ -14,6 +14,8 @@ import 'package:url_launcher/url_launcher.dart';
 
 import '../../../services/free_research_tools_service.dart';
 
+import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
+
 class EpigenetikCoachScreen extends StatefulWidget {
   const EpigenetikCoachScreen({super.key});
 
@@ -270,7 +272,7 @@ class _EpigenetikCoachScreenState extends State<EpigenetikCoachScreen> {
         ),
       ),
       body: _loading
-          ? const Center(child: CircularProgressIndicator(color: _accent))
+          ? const WBLoading(world: WBWorld.energie)
           : ListView(
               padding: const EdgeInsets.fromLTRB(16, 16, 16, 40),
               children: [
@@ -653,7 +655,7 @@ class _PracticeDetailSheetState extends State<_PracticeDetailSheet> {
             if (_wikiLoading)
               const Padding(
                 padding: EdgeInsets.symmetric(vertical: 16),
-                child: Center(child: CircularProgressIndicator(strokeWidth: 2)),
+                child: WBLoading(world: WBWorld.energie),
               )
             else if (_wikiError != null)
               Text(_wikiError!, style: const TextStyle(color: Colors.white60))

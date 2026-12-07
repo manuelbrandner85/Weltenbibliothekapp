@@ -2,11 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/foundation.dart' show kDebugMode, debugPrint;
 import '../../services/bookmark_service.dart';
-import '../../theme/wb_cinematic_tokens.dart';
 import '../bookmark_collections_screen.dart'; // 📁 L5
 import '../../widgets/cinematic/wb_glass_app_bar.dart';
 import '../../widgets/cinematic/wb_vignette.dart';
 import 'package:intl/intl.dart';
+
+import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
 
 /// 🔖 BOOKMARKS SCREEN
 ///
@@ -270,9 +271,7 @@ class _BookmarksScreenState extends State<BookmarksScreen> {
 
   Widget _buildContent() {
     if (_isLoading) {
-      return const Center(
-        child: CircularProgressIndicator(),
-      );
+      return const WBLoading();
     }
 
     if (_filteredBookmarks.isEmpty) {

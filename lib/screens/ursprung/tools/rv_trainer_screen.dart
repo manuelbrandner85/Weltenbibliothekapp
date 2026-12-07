@@ -2,6 +2,8 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
+
 /// 👁️ RV Trainer — Controlled Remote Viewing nach Ingo Swann
 ///
 /// Stufen:
@@ -388,7 +390,7 @@ class _RvTrainerScreenState extends State<RvTrainerScreen> {
         child: Padding(
           padding: const EdgeInsets.all(20),
           child: _loading
-              ? const Center(child: CircularProgressIndicator(color: _cyan))
+              ? const WBLoading(world: WBWorld.ursprung)
               : _error != null
                   ? Center(
                       child: Text(

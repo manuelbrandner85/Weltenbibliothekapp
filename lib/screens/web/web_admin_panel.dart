@@ -9,6 +9,8 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../theme/wb_cinematic_tokens.dart';
 
+import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
+
 class WebAdminPanel extends StatefulWidget {
   const WebAdminPanel({super.key});
 
@@ -256,7 +258,7 @@ class _WebAdminPanelState extends State<WebAdminPanel>
         ),
       ),
       body: _loading
-          ? const Center(child: CircularProgressIndicator(color: _gold))
+          ? const WBLoading()
           : _error != null
               ? _buildError()
               : TabBarView(

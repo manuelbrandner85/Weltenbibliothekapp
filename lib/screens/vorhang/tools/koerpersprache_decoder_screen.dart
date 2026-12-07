@@ -261,8 +261,7 @@ const List<_Signal> _signals = [
     name: 'Selbstberuehrungen (Adapter)',
     emoji: '✋',
     category: 'Beruehrung',
-    shortDesc:
-        'Beruehren des eigenen Gesichts, Halses oder Arme im Gespraech.',
+    shortDesc: 'Beruehren des eigenen Gesichts, Halses oder Arme im Gespraech.',
     interpretations: [
       'Hals-Beruehren (Halsgrube, Krawattengriff): Anspannung, Unsicherheit oder Stress.',
       'Ohrlaeppchen-Ziehen oder Ohr-Beruehren: Person hoert lieber nicht, was gerade gesagt wird.',
@@ -537,12 +536,12 @@ class _KoerperspracheDecoderScreenState
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(Icons.search_off, color: _kGold.withValues(alpha: 0.4), size: 48),
+            Icon(Icons.search_off,
+                color: _kGold.withValues(alpha: 0.4), size: 48),
             const SizedBox(height: 12),
             Text(
               'Kein Signal gefunden.',
-              style:
-                  TextStyle(color: Colors.white.withValues(alpha: 0.6)),
+              style: TextStyle(color: Colors.white.withValues(alpha: 0.6)),
             ),
           ],
         ),
@@ -691,8 +690,8 @@ class _SignalDetailSheet extends StatelessWidget {
                     color: _kGold.withValues(alpha: 0.12),
                     border: Border.all(color: _kGold.withValues(alpha: 0.4)),
                   ),
-                  child: Text(signal.emoji,
-                      style: const TextStyle(fontSize: 28)),
+                  child:
+                      Text(signal.emoji, style: const TextStyle(fontSize: 28)),
                 ),
                 const SizedBox(width: 16),
                 Expanded(

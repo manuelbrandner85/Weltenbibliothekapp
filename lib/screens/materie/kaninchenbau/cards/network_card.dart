@@ -79,8 +79,7 @@ class _NetworkCardState extends State<NetworkCard>
           result = await _kbService.fetchSavedThreadsAsGraph(topic);
           break;
         case 'all':
-          final wd =
-              NetworkGraph(nodes: widget.nodes, edges: widget.edges);
+          final wd = NetworkGraph(nodes: widget.nodes, edges: widget.edges);
           final kg = await _kbService.fetchOwnKnowledgeGraph(topic);
           final st = await _kbService.fetchSavedThreadsAsGraph(topic);
           result = _kbService.mergeGraphs([wd, kg, st]);
@@ -231,7 +230,9 @@ class _NetworkCardState extends State<NetworkCard>
                         builder: (_, __) => _buildGraph(_breath.value),
                       ),
           ),
-          if (!widget.loading && !_extraLoading && _effectiveEdges.isNotEmpty) ...[
+          if (!widget.loading &&
+              !_extraLoading &&
+              _effectiveEdges.isNotEmpty) ...[
             const SizedBox(height: 12),
             _buildLegend(),
           ],
@@ -625,13 +626,12 @@ class _NodeBadge extends StatelessWidget {
           // dem Bild und wurde unleserlich, sobald wir Fotos zeigen.
           Container(
             constraints: BoxConstraints(maxWidth: size + 14),
-            padding:
-                const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+            padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
             decoration: BoxDecoration(
               color: Colors.black.withValues(alpha: 0.55),
               borderRadius: BorderRadius.circular(8),
-              border: Border.all(
-                  color: color.withValues(alpha: 0.5), width: 0.8),
+              border:
+                  Border.all(color: color.withValues(alpha: 0.5), width: 0.8),
             ),
             child: Text(
               label,

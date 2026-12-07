@@ -18,6 +18,8 @@ import '../config/wb_design.dart';
 import '../services/cowatch_service.dart';
 import '../services/youtube_service.dart';
 
+import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
+
 class CoWatchPanel extends StatefulWidget {
   final String videoId;
   final String world;
@@ -106,7 +108,9 @@ class _CoWatchPanelState extends State<CoWatchPanel> {
       if (event == 'play') widget.service.broadcastPlay(position);
       if (event == 'pause') widget.service.broadcastPause(position);
       if (event == 'seek') widget.service.broadcastSeek(position);
-    } catch (e) { if (kDebugMode) debugPrint('cowatch_panel: silent catch -> $e'); }
+    } catch (e) {
+      if (kDebugMode) debugPrint('cowatch_panel: silent catch -> $e');
+    }
   }
 
   void _onEvent(CoWatchEvent event) {
@@ -218,10 +222,7 @@ class _CoWatchPanelState extends State<CoWatchPanel> {
                 child: Stack(
                   children: [
                     WebViewWidget(controller: _controller),
-                    if (!_webViewReady && !_loadError)
-                      const Center(
-                        child: CircularProgressIndicator(color: Colors.white54),
-                      ),
+                    if (!_webViewReady && !_loadError) const WBLoading(),
                     // Freundliche Fehlermeldung + Retry statt roher Exception.
                     if (_loadError)
                       Container(

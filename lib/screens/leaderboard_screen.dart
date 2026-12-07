@@ -13,9 +13,10 @@
 import 'package:flutter/material.dart';
 // OpenClaw v2.0
 import '../services/leaderboard_service.dart';
-import '../theme/wb_cinematic_tokens.dart';
 import '../widgets/cinematic/wb_glass_app_bar.dart';
 import '../widgets/cinematic/wb_vignette.dart';
+
+import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
 
 class LeaderboardScreen extends StatefulWidget {
   const LeaderboardScreen({super.key});
@@ -124,10 +125,7 @@ class _LeaderboardScreenState extends State<LeaderboardScreen>
             ),
           ),
           const Positioned.fill(child: IgnorePointer(child: WBVignette())),
-          _isLoading
-              ? const Center(
-                  child: CircularProgressIndicator(color: Colors.amber))
-              : _buildLeaderboardView(),
+          _isLoading ? const WBLoading() : _buildLeaderboardView(),
         ],
       ),
     );

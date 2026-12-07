@@ -275,7 +275,8 @@ class _GlobalSearchSheetState extends State<_GlobalSearchSheet> {
             decoration: InputDecoration(
               hintText: 'Suche nach Nutzer, Artikel, Video, Audit…',
               hintStyle: const TextStyle(color: Colors.white38, fontSize: 14),
-              prefixIcon: Icon(Icons.search_rounded, color: widget.accentBright),
+              prefixIcon:
+                  Icon(Icons.search_rounded, color: widget.accentBright),
               suffixIcon: _loading
                   ? Padding(
                       padding: const EdgeInsets.all(12),
@@ -323,8 +324,7 @@ class _GlobalSearchSheetState extends State<_GlobalSearchSheet> {
               ? Center(
                   child: Text(
                     'Mindestens 2 Zeichen eingeben',
-                    style:
-                        TextStyle(color: Colors.white38, fontSize: 13),
+                    style: TextStyle(color: Colors.white38, fontSize: 13),
                   ),
                 )
               : _results.isEmpty && !_loading
@@ -350,8 +350,8 @@ class _GlobalSearchSheetState extends State<_GlobalSearchSheet> {
                           ),
                           ...entry.value.map((r) => ListTile(
                                 dense: true,
-                                leading:
-                                    Icon(r.icon, color: widget.accent, size: 20),
+                                leading: Icon(r.icon,
+                                    color: widget.accent, size: 20),
                                 title: Text(r.title,
                                     style: const TextStyle(
                                         color: Colors.white, fontSize: 14)),

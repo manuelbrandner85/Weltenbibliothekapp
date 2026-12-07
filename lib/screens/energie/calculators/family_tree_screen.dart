@@ -10,6 +10,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
+
 class FamilyTreeScreen extends StatefulWidget {
   const FamilyTreeScreen({super.key});
 
@@ -114,7 +116,7 @@ class _FamilyTreeScreenState extends State<FamilyTreeScreen> {
         ],
       ),
       body: _loading
-          ? const Center(child: CircularProgressIndicator(color: _accent))
+          ? const WBLoading(world: WBWorld.energie)
           : ListView(
               padding: const EdgeInsets.fromLTRB(16, 16, 16, 40),
               children: [

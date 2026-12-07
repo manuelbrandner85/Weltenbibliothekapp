@@ -14,7 +14,8 @@ import '../../../services/streak_tracking_service.dart';
 import '../../../widgets/cinematic/wb_ambient_particles.dart';
 import '../../../widgets/cinematic/wb_glass_app_bar.dart';
 import '../../../widgets/cinematic/wb_vignette.dart';
-import '../../../theme/wb_cinematic_tokens.dart';
+
+import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
 
 class MantraGuideScreen extends StatefulWidget {
   const MantraGuideScreen({super.key});
@@ -462,7 +463,7 @@ class _JourneyTabState extends State<_JourneyTab> {
 
   @override
   Widget build(BuildContext context) {
-    if (_loading) return const Center(child: CircularProgressIndicator());
+    if (_loading) return const WBLoading(world: WBWorld.energie);
     final completed = _done.length;
     return ListView(
       padding: const EdgeInsets.fromLTRB(20, 16, 20, 24),
@@ -631,7 +632,7 @@ class _JournalTabState extends State<_JournalTab> {
 
   @override
   Widget build(BuildContext context) {
-    if (_loading) return const Center(child: CircularProgressIndicator());
+    if (_loading) return const WBLoading(world: WBWorld.energie);
     return Stack(children: [
       ListView(
         padding: const EdgeInsets.fromLTRB(20, 16, 20, 100),

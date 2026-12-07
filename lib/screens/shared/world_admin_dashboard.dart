@@ -36,10 +36,10 @@ import '../../services/storage_service.dart';
 import '../../services/godmode_service.dart';
 import '../../services/supabase_service.dart';
 import '../../services/world_admin_service.dart';
-import '../../theme/wb_cinematic_tokens.dart';
 import '../../widgets/cinematic/wb_glass_app_bar.dart';
 import '../../widgets/responsive_web_container.dart';
 
+import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
 part 'world_admin_dashboard/overview_tab.dart';
 part 'world_admin_dashboard/users_tab.dart';
 part 'world_admin_dashboard/chat_moderation_tab.dart';

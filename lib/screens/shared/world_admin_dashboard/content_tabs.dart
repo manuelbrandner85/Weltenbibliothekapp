@@ -359,7 +359,7 @@ class _ArticleManagerTabState extends State<_ArticleManagerTab> {
       // Liste
       Expanded(
         child: _loading
-            ? Center(child: CircularProgressIndicator(color: widget.accent))
+            ? const WBLoading()
             : _articles == null
                 ? const _EmptyHint(
                     'Laden fehlgeschlagen. Ziehe zum Aktualisieren.')
@@ -836,7 +836,7 @@ class _ModuleEditorTabState extends State<_ModuleEditorTab> {
   @override
   Widget build(BuildContext context) {
     if (_loading) {
-      return Center(child: CircularProgressIndicator(color: widget.accent));
+      return const WBLoading();
     }
     if (_error != null) {
       return Center(
@@ -1431,7 +1431,7 @@ class _VideoManagerTabState extends State<_VideoManagerTab> {
       // Liste
       Expanded(
         child: _loading
-            ? Center(child: CircularProgressIndicator(color: widget.accent))
+            ? const WBLoading()
             : _videos == null
                 ? const _EmptyHint(
                     'Laden fehlgeschlagen. Ziehe zum Aktualisieren.')

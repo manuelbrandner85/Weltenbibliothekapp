@@ -4,9 +4,10 @@ import 'package:flutter/foundation.dart' show kDebugMode, debugPrint;
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../../widgets/stats/stats_charts.dart';
-import '../../theme/wb_cinematic_tokens.dart';
 import '../../widgets/cinematic/wb_glass_app_bar.dart';
 import '../../widgets/cinematic/wb_vignette.dart';
+
+import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
 
 /// 📊 Stats Dashboard – Echtzeit aus Supabase
 ///
@@ -325,7 +326,7 @@ class _StatsDashboardScreenState extends State<StatsDashboardScreen> {
           ),
           const Positioned.fill(child: IgnorePointer(child: WBVignette())),
           _isLoading
-              ? const Center(child: CircularProgressIndicator())
+              ? const WBLoading()
               : RefreshIndicator(
                   onRefresh: _loadAll,
                   child: SingleChildScrollView(

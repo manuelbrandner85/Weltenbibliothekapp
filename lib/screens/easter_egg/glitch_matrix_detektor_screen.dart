@@ -17,6 +17,8 @@ import '../../widgets/cinematic/wb_ambient_particles.dart';
 import '../../widgets/cinematic/wb_glass_app_bar.dart';
 import '../../widgets/cinematic/wb_vignette.dart';
 
+import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
+
 class GlitchMatrixDetektorScreen extends StatefulWidget {
   const GlitchMatrixDetektorScreen({super.key});
 
@@ -142,7 +144,7 @@ class _GlitchMatrixDetektorScreenState extends State<GlitchMatrixDetektorScreen>
     if (_loading) {
       return Scaffold(
         backgroundColor: _bg(context),
-        body: Center(child: CircularProgressIndicator(color: _primary)),
+        body: const WBLoading(),
       );
     }
     return Scaffold(

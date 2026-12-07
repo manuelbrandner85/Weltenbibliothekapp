@@ -3,6 +3,8 @@ import 'package:photo_view/photo_view.dart';
 import 'package:photo_view/photo_view_gallery.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
+
 /// In-App Image Gallery für themen-relevante Bilder
 ///
 /// Zeigt Bilder direkt in der App mit Zoom, Pan und Galerie-Navigation
@@ -317,15 +319,7 @@ class _ImageGalleryFullscreenState extends State<ImageGalleryFullscreen> {
             },
             scrollPhysics: const BouncingScrollPhysics(),
             backgroundDecoration: const BoxDecoration(color: Colors.black),
-            loadingBuilder: (context, event) => Center(
-              child: CircularProgressIndicator(
-                value: event == null
-                    ? 0
-                    : event.cumulativeBytesLoaded /
-                        (event.expectedTotalBytes ?? 1),
-                color: Colors.blue,
-              ),
-            ),
+            loadingBuilder: (context, event) => const WBLoading(),
           ),
 
           // Navigation Hint

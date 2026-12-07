@@ -2,10 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import 'package:url_launcher/url_launcher.dart';
 import 'package:xml/xml.dart' as xml;
-import '../../../theme/wb_cinematic_tokens.dart';
 import '../../../widgets/cinematic/wb_glass_app_bar.dart';
 import '../../../widgets/materie/osint_source_banner.dart';
 
+import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
 // ─────────────────────────────────────────────────────────────────────────────
 // R-X7 — Reisewarnungen & Sicherheits-Advisories
 // Offizielle Laender-Sicherheitseinstufungen (Level 1-4) des US-Aussen-
@@ -242,7 +242,7 @@ class _TravelAdvisoriesScreenState extends State<TravelAdvisoriesScreen> {
           if (_loading)
             const Padding(
               padding: EdgeInsets.symmetric(vertical: 48),
-              child: Center(child: CircularProgressIndicator(color: _kAccent)),
+              child: WBLoading(world: WBWorld.materie),
             )
           else if (_error != null)
             _card(Row(children: [

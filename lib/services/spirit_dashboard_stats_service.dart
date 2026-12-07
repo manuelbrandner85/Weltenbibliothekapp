@@ -85,9 +85,16 @@ class SpiritDashboardStatsService {
                   chakraCount[dom] = (chakraCount[dom] ?? 0) + 1;
                 }
               }
-            } catch (e) { if (kDebugMode) debugPrint('spirit_dashboard_stats_service: silent catch -> $e'); }
+            } catch (e) {
+              if (kDebugMode)
+                debugPrint(
+                    'spirit_dashboard_stats_service: silent catch -> $e');
+            }
           }
-        } catch (e) { if (kDebugMode) debugPrint('spirit_dashboard_stats_service: silent catch -> $e'); }
+        } catch (e) {
+          if (kDebugMode)
+            debugPrint('spirit_dashboard_stats_service: silent catch -> $e');
+        }
       }
 
       if (chakraCount.isNotEmpty) {

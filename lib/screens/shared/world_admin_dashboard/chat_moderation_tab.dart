@@ -100,7 +100,9 @@ class _ChatModerationTabState extends State<_ChatModerationTab> {
           return;
         }
       }
-    } catch (e) { if (kDebugMode) debugPrint('chat_moderation_tab: silent catch -> $e'); }
+    } catch (e) {
+      if (kDebugMode) debugPrint('chat_moderation_tab: silent catch -> $e');
+    }
     // Fallback to hardcoded list
     if (mounted) {
       setState(() {
@@ -424,7 +426,7 @@ class _ChatModerationTabState extends State<_ChatModerationTab> {
       // ── Nachrichten ───────────────────────────────────────────────
       Expanded(
         child: _loadingMsgs && _messages.isEmpty
-            ? Center(child: CircularProgressIndicator(color: widget.accent))
+            ? const WBLoading()
             : RefreshIndicator(
                 onRefresh: _loadMessages,
                 color: widget.accent,

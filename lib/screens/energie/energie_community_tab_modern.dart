@@ -6,6 +6,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../../services/storage_service.dart';
 import 'package:flutter/foundation.dart' show kDebugMode, debugPrint;
 import '../../models/community_post.dart';
+import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
 import '../../services/community_service.dart'; // ✅ Cloudflare API
 // 🔐 PROFIL-DATEN
 import '../../widgets/create_post_dialog_v2.dart'; // ✅ Post-Dialog
@@ -802,8 +803,7 @@ class _EnergieCommunityTabModernState extends State<EnergieCommunityTabModern>
                   placeholder: (_, __) => Container(
                     height: 180,
                     color: _kPurple.withValues(alpha: 0.08),
-                    child: Center(
-                        child: CircularProgressIndicator(color: _kPurple)),
+                    child: const WBLoading(world: WBWorld.energie),
                   ),
                   errorWidget: (_, __, ___) => Container(
                     height: 180,

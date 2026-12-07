@@ -705,55 +705,90 @@ class NumerologyEngine {
   };
 
   static const Map<String, String> _compatibilityDescriptions = {
-    '1-1': 'Zwei Pioniere - feurig und ambitioniert. Beide wollen fuehren, das kann Reibung erzeugen, aber auch enorme Power.',
-    '1-2': 'Pionier trifft Diplomat. Die 1 fuehrt, die 2 unterstuetzt sanft. Funktioniert wenn beide ihre Rollen ehren.',
-    '1-3': 'Pionier + Kuenstler. Sehr inspirierend und kreativ. Beide lieben Aufmerksamkeit, koennen sich gegenseitig bestaerken.',
-    '1-4': 'Pionier + Baumeister. Tempo trifft Geduld. Herausfordernd, aber die 4 erdet die 1, wenn beide nachgeben.',
-    '1-5': 'Eine elektrische, aufregende Verbindung! Beide lieben Freiheit und Abenteuer. Pionier (1) und Freigeist (5) inspirieren sich gegenseitig.',
-    '1-6': 'Pionier + Naehrender. Die 6 fordert Familienzeit, die 1 will durchstarten - Kompromisse noetig.',
-    '1-7': 'Pionier + Mystiker. Komplementaer: 7 bringt Tiefe, 1 bringt Aktion. Brauchen Verstaendnis fuer beide Welten.',
-    '1-8': 'Zwei Alphas auf demselben Feld. Machtkampf vorprogrammiert, sofern keine klare Rollenverteilung.',
-    '1-9': 'Pionier + Humanist. 9 zaehmt 1, 1 mobilisiert 9. Sehr fruchtbar wenn beide ihre Egos zuegeln.',
-    '2-2': 'Doppelte Harmonie - sanft, liebevoll, einfuehlsam. Risiko: Entscheidungsschwaeche.',
-    '2-3': 'Harmonisch und kreativ. 3 bringt Leichtigkeit, 2 bringt Tiefe. Schoene Balance.',
-    '2-4': 'Sehr stabile Verbindung. 2 sorgt fuer Frieden, 4 fuer Struktur. Klassisches Erfolgsteam.',
-    '2-5': 'Schwierig: 2 will Sicherheit, 5 will Freiheit. Nur bei viel Reife tragfaehig.',
-    '2-6': 'Top-Match. Beide werte-orientiert, fuersorglich und partnerschaftlich. Sehr nahrhaft.',
-    '2-7': 'Subtil und tief. 7 braucht Rueckzug, 2 sehnt sich nach Naehe - kann ungleich wirken.',
-    '2-8': 'Klassisches Klassikerpaar: 8 fuehrt, 2 unterstuetzt. Funktioniert wenn 8 die 2 wertschaetzt.',
+    '1-1':
+        'Zwei Pioniere - feurig und ambitioniert. Beide wollen fuehren, das kann Reibung erzeugen, aber auch enorme Power.',
+    '1-2':
+        'Pionier trifft Diplomat. Die 1 fuehrt, die 2 unterstuetzt sanft. Funktioniert wenn beide ihre Rollen ehren.',
+    '1-3':
+        'Pionier + Kuenstler. Sehr inspirierend und kreativ. Beide lieben Aufmerksamkeit, koennen sich gegenseitig bestaerken.',
+    '1-4':
+        'Pionier + Baumeister. Tempo trifft Geduld. Herausfordernd, aber die 4 erdet die 1, wenn beide nachgeben.',
+    '1-5':
+        'Eine elektrische, aufregende Verbindung! Beide lieben Freiheit und Abenteuer. Pionier (1) und Freigeist (5) inspirieren sich gegenseitig.',
+    '1-6':
+        'Pionier + Naehrender. Die 6 fordert Familienzeit, die 1 will durchstarten - Kompromisse noetig.',
+    '1-7':
+        'Pionier + Mystiker. Komplementaer: 7 bringt Tiefe, 1 bringt Aktion. Brauchen Verstaendnis fuer beide Welten.',
+    '1-8':
+        'Zwei Alphas auf demselben Feld. Machtkampf vorprogrammiert, sofern keine klare Rollenverteilung.',
+    '1-9':
+        'Pionier + Humanist. 9 zaehmt 1, 1 mobilisiert 9. Sehr fruchtbar wenn beide ihre Egos zuegeln.',
+    '2-2':
+        'Doppelte Harmonie - sanft, liebevoll, einfuehlsam. Risiko: Entscheidungsschwaeche.',
+    '2-3':
+        'Harmonisch und kreativ. 3 bringt Leichtigkeit, 2 bringt Tiefe. Schoene Balance.',
+    '2-4':
+        'Sehr stabile Verbindung. 2 sorgt fuer Frieden, 4 fuer Struktur. Klassisches Erfolgsteam.',
+    '2-5':
+        'Schwierig: 2 will Sicherheit, 5 will Freiheit. Nur bei viel Reife tragfaehig.',
+    '2-6':
+        'Top-Match. Beide werte-orientiert, fuersorglich und partnerschaftlich. Sehr nahrhaft.',
+    '2-7':
+        'Subtil und tief. 7 braucht Rueckzug, 2 sehnt sich nach Naehe - kann ungleich wirken.',
+    '2-8':
+        'Klassisches Klassikerpaar: 8 fuehrt, 2 unterstuetzt. Funktioniert wenn 8 die 2 wertschaetzt.',
     '2-9':
         'Beide humanitaer veranlagt, gemeinsame Mission moeglich. Sehr warm.',
-    '3-3': 'Doppelte Kreativitaet - viel Spass, aber auch viel Drama. Beide brauchen Buehne.',
-    '3-4': 'Herausfordernd: 3 liebt Spontanitaet, 4 will Planung. Kann sich aber wunderbar ergaenzen.',
-    '3-5': 'Lebhaft, freiheitsliebend, abenteuerlustig. Sehr inspirierend, kann fluechtig sein.',
-    '3-6': 'Warmes Kuenstler-Paar. 6 erdet die 3, 3 bringt Lebendigkeit in das 6er-Heim.',
-    '3-7': 'Kuenstler + Mystiker. Tief und kreativ - aber 7 braucht mehr Ruhe als 3 verstehen kann.',
-    '3-8': 'Aussen vs. Innen: 8 will Erfolg, 3 will Ausdruck. Kann sich ergaenzen, oft kontaer.',
+    '3-3':
+        'Doppelte Kreativitaet - viel Spass, aber auch viel Drama. Beide brauchen Buehne.',
+    '3-4':
+        'Herausfordernd: 3 liebt Spontanitaet, 4 will Planung. Kann sich aber wunderbar ergaenzen.',
+    '3-5':
+        'Lebhaft, freiheitsliebend, abenteuerlustig. Sehr inspirierend, kann fluechtig sein.',
+    '3-6':
+        'Warmes Kuenstler-Paar. 6 erdet die 3, 3 bringt Lebendigkeit in das 6er-Heim.',
+    '3-7':
+        'Kuenstler + Mystiker. Tief und kreativ - aber 7 braucht mehr Ruhe als 3 verstehen kann.',
+    '3-8':
+        'Aussen vs. Innen: 8 will Erfolg, 3 will Ausdruck. Kann sich ergaenzen, oft kontaer.',
     '3-9':
         'Beide kreativ und expressiv, mit Tiefe. Sehr inspirierend und farbig.',
     '4-4': 'Stabil, vorhersehbar, sicher. Risiko: zu wenig Funken, Routine.',
-    '4-5': 'Herausforderndste Kombi: Stabilitaet trifft Freiheit. Grosses Wachstumspotenzial bei Kompromissbereitschaft.',
+    '4-5':
+        'Herausforderndste Kombi: Stabilitaet trifft Freiheit. Grosses Wachstumspotenzial bei Kompromissbereitschaft.',
     '4-6':
         'Solide Familien-Verbindung. Beide bauen, beide tragen Verantwortung.',
-    '4-7': 'Strukturiert + introspektiv. Funktioniert leise, beide schaetzen Tiefe.',
-    '4-8': 'Power-Duo: Disziplin + Erfolg. Sehr kraftvolle Verbindung, sehr ergebnisorientiert.',
-    '4-9': 'Pragmatiker + Idealist. 9 sieht das grosse Ganze, 4 die Details - braucht Geduld.',
-    '5-5': 'Doppelte Freiheit, dauerhafte Abwechslung. Schwer fuer Bindung, leicht fuer Erlebnisse.',
+    '4-7':
+        'Strukturiert + introspektiv. Funktioniert leise, beide schaetzen Tiefe.',
+    '4-8':
+        'Power-Duo: Disziplin + Erfolg. Sehr kraftvolle Verbindung, sehr ergebnisorientiert.',
+    '4-9':
+        'Pragmatiker + Idealist. 9 sieht das grosse Ganze, 4 die Details - braucht Geduld.',
+    '5-5':
+        'Doppelte Freiheit, dauerhafte Abwechslung. Schwer fuer Bindung, leicht fuer Erlebnisse.',
     '5-6':
         'Freigeist + Familienseele. Zugkraefte in entgegengesetzte Richtungen.',
     '5-7': 'Beide unabhaengig und tief, geben sich Raum - sehr respektvoll.',
-    '5-8': 'Ehrgeiz + Freiheit. 8 will Stabilitaet im Erfolg, 5 will offene Tueren.',
-    '5-9': 'Universell und abenteuerlustig - beide wollen die Welt sehen und veraendern.',
+    '5-8':
+        'Ehrgeiz + Freiheit. 8 will Stabilitaet im Erfolg, 5 will offene Tueren.',
+    '5-9':
+        'Universell und abenteuerlustig - beide wollen die Welt sehen und veraendern.',
     '6-6': 'Warmes, fuersorgliches Paar. Familienzentriert, harmonisch.',
-    '6-7': 'Naehrer + Denker. 7 zieht sich zurueck, 6 will Naehe - sanfte Reibung.',
+    '6-7':
+        'Naehrer + Denker. 7 zieht sich zurueck, 6 will Naehe - sanfte Reibung.',
     '6-8': 'Solide, fokussiert - 6 schafft das Zuhause, 8 schafft den Erfolg.',
-    '6-9': 'Bedingungslose Liebe meets universelle Liebe - sehr selten und kostbar.',
+    '6-9':
+        'Bedingungslose Liebe meets universelle Liebe - sehr selten und kostbar.',
     '7-7': 'Tiefe, philosophische Verbindung. Beide brauchen viel Allein-Zeit.',
-    '7-8': 'Innenwelt + Aussenwelt - selten an einem Strang, aber komplementaer wenn ja.',
+    '7-8':
+        'Innenwelt + Aussenwelt - selten an einem Strang, aber komplementaer wenn ja.',
     '7-9': 'Mystiker + Humanist. Tief, weise, oft spirituell ausgerichtet.',
-    '8-8': 'Doppelte Power - oft Geschaeftspartner und Liebhaber zugleich. Klare Spielregeln noetig.',
-    '8-9': 'Ehrgeiz + Mitgefuehl. 9 erdet das Materielle der 8 im Sinn fuer das Hoehere.',
-    '9-9': 'Doppelter Idealismus - kann sich gegenseitig hochziehen oder gemeinsam erschoepfen.',
+    '8-8':
+        'Doppelte Power - oft Geschaeftspartner und Liebhaber zugleich. Klare Spielregeln noetig.',
+    '8-9':
+        'Ehrgeiz + Mitgefuehl. 9 erdet das Materielle der 8 im Sinn fuer das Hoehere.',
+    '9-9':
+        'Doppelter Idealismus - kann sich gegenseitig hochziehen oder gemeinsam erschoepfen.',
   };
 
   /// Gewichteter Gesamt-Score fuer Synastrie:
@@ -847,8 +882,7 @@ class NumerologyEngine {
 
   /// 3 Varianten pro Tagesenergie 1..9. Selektion deterministisch pro Datum.
   static String getDailyEnergyText(int personalDay, {DateTime? seed}) {
-    final variants =
-        _dailyEnergyTexts[personalDay] ??
+    final variants = _dailyEnergyTexts[personalDay] ??
         const [
           'Heute traegt deine einzigartige Schwingung. Hoere auf dein Inneres.',
         ];
@@ -980,8 +1014,8 @@ class NumerologyEngine {
     final scope = vowelsOnly == true
         ? 'Vokale'
         : vowelsOnly == false
-        ? 'Konsonanten'
-        : 'alle Buchstaben';
+            ? 'Konsonanten'
+            : 'alle Buchstaben';
     buf.writeln('$label ($scope von "$firstName $lastName")');
     buf.writeln(parts.join(' + '));
     buf.writeln('Summe = $sum');

@@ -15,6 +15,8 @@ import '../../services/biometric_data_cache_service.dart';
 import '../../services/invisible_auth_service.dart';
 import '../../widgets/stats/stats_charts.dart';
 
+import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
+
 class BiometrieScreen extends StatefulWidget {
   const BiometrieScreen({super.key});
 
@@ -79,7 +81,7 @@ class _BiometrieScreenState extends State<BiometrieScreen> {
 
   Widget _buildBody() {
     if (_loading) {
-      return const Center(child: CircularProgressIndicator());
+      return const WBLoading(world: WBWorld.energie);
     }
     if (_error != null) {
       return _buildMessageState(
@@ -183,9 +185,8 @@ class _BiometrieScreenState extends State<BiometrieScreen> {
     required String detailTitle,
   }) {
     // Nur Sessions mit vorhandenem Wert in den Verlauf aufnehmen.
-    final withValue = readings
-        .where((r) => valueOf(r) != null)
-        .toList(growable: false);
+    final withValue =
+        readings.where((r) => valueOf(r) != null).toList(growable: false);
 
     final isDark = Theme.of(context).brightness == Brightness.dark;
 
@@ -205,9 +206,8 @@ class _BiometrieScreenState extends State<BiometrieScreen> {
       );
     }
 
-    final dataPoints = withValue
-        .map((r) => valueOf(r)!)
-        .toList(growable: false);
+    final dataPoints =
+        withValue.map((r) => valueOf(r)!).toList(growable: false);
     final labels = <String>[];
     for (int i = 0; i < withValue.length; i++) {
       if (i % 3 == 0 || i == withValue.length - 1) {

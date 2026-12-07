@@ -10,6 +10,8 @@ import '../services/bookmark_collection_service.dart';
 import '../services/storage_service.dart';
 import '../widgets/wb_empty_state.dart';
 
+import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
+
 class BookmarkCollectionsScreen extends StatefulWidget {
   const BookmarkCollectionsScreen({super.key});
 
@@ -245,7 +247,7 @@ class _BookmarkCollectionsScreenState extends State<BookmarkCollectionsScreen> {
         label: const Text('Neu'),
       ),
       body: _loading
-          ? const Center(child: CircularProgressIndicator(color: _accent))
+          ? const WBLoading()
           : _collections.isEmpty
               ? const WBEmptyState(
                   icon: Icons.folder_open_rounded,
@@ -368,7 +370,7 @@ class _CollectionDetailScreen extends StatelessWidget {
         future: BookmarkCollectionService.instance.bookmarksOf(collection.id),
         builder: (_, snap) {
           if (!snap.hasData) {
-            return Center(child: CircularProgressIndicator(color: color));
+            return const WBLoading();
           }
           final items = snap.data!;
           if (items.isEmpty) {

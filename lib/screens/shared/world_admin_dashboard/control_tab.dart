@@ -222,8 +222,7 @@ class _FeatureFlagsPanelState extends State<_FeatureFlagsPanel> {
 
   @override
   Widget build(BuildContext context) {
-    if (_loading)
-      return Center(child: CircularProgressIndicator(color: widget.accent));
+    if (_loading) return const WBLoading();
     final isRoot = widget.admin.isRootAdmin;
     return Stack(children: [
       ListView(
@@ -528,8 +527,7 @@ class _AnnouncementsPanelState extends State<_AnnouncementsPanel> {
 
   @override
   Widget build(BuildContext context) {
-    if (_loading)
-      return Center(child: CircularProgressIndicator(color: widget.accent));
+    if (_loading) return const WBLoading();
     return Stack(children: [
       ListView(
         padding: const EdgeInsets.all(12),
@@ -705,8 +703,7 @@ class _ContentQueuePanelState extends State<_ContentQueuePanel> {
 
   @override
   Widget build(BuildContext context) {
-    if (_loading)
-      return Center(child: CircularProgressIndicator(color: widget.accent));
+    if (_loading) return const WBLoading();
     if (_pending.isEmpty) {
       return const Center(
         child: Padding(

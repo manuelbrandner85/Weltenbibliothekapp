@@ -7,6 +7,7 @@ import 'package:sqflite/sqflite.dart'
 import 'package:path/path.dart' as p;
 
 import '../../theme/wb_cinematic_tokens.dart';
+import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
 // ──────────────────────────────────────────────────────────────
 // Astrales Tagebuch – Weltenbibliothek Energie-Welt
 // Cinema-Stil: Kosmisches Void, Nebel-Orbs, Sternenfeld
@@ -552,9 +553,7 @@ class _AstralJournalScreenState extends State<AstralJournalScreen>
   // ── Tab 1: Erfahrungen ─────────────────────────────────────
   Widget _buildExperiencesTab() {
     if (_isLoading) {
-      return const Center(
-        child: CircularProgressIndicator(color: _purple),
-      );
+      return const WBLoading(world: WBWorld.energie);
     }
 
     if (_showAddForm) {

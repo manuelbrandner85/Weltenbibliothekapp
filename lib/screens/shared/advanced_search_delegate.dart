@@ -6,6 +6,8 @@ import '../../services/unified_knowledge_service.dart';
 // ⚡ PERFORMANCE HELPER
 import 'knowledge_reader_mode.dart';
 
+import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
+
 /// 🔍 ERWEITERTE SUCHE MIT FILTER & SORTIERUNG
 ///
 /// Features:
@@ -117,7 +119,7 @@ class AdvancedSearchDelegate extends SearchDelegate<KnowledgeEntry?> {
       future: _loadSearchHistory(),
       builder: (context, snapshot) {
         if (!snapshot.hasData) {
-          return const Center(child: CircularProgressIndicator());
+          return const WBLoading();
         }
 
         final history = snapshot.data!;
@@ -181,7 +183,7 @@ class AdvancedSearchDelegate extends SearchDelegate<KnowledgeEntry?> {
       future: _performSearch(),
       builder: (context, snapshot) {
         if (snapshot.connectionState == ConnectionState.waiting) {
-          return const Center(child: CircularProgressIndicator());
+          return const WBLoading();
         }
 
         if (snapshot.hasError) {

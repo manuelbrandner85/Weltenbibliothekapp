@@ -13,6 +13,8 @@ import '../../widgets/cinematic/cinematic_post_process.dart';
 import '../../widgets/cinematic/cinematic_settings.dart';
 import '../../widgets/restriction_gate.dart';
 
+import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
+
 /// One research entry, normalized across worlds. Plain Dart class (no records).
 class ResearchItem {
   final String id;
@@ -110,7 +112,8 @@ class _ResearchModuleState extends State<ResearchModule> {
   @override
   void initState() {
     super.initState();
-    KbCinemaSettings.instance.load(); // Cinema-Qualitaet (geteilt mit Kaninchenbau)
+    KbCinemaSettings.instance
+        .load(); // Cinema-Qualitaet (geteilt mit Kaninchenbau)
     _load();
   }
 
@@ -342,7 +345,7 @@ class _ResearchModuleState extends State<ResearchModule> {
       return SliverToBoxAdapter(
         child: Padding(
           padding: const EdgeInsets.symmetric(vertical: 50),
-          child: Center(child: CircularProgressIndicator(color: widget.accent)),
+          child: const WBLoading(),
         ),
       );
     }

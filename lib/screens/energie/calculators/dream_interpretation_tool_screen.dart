@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import '../../../services/dream_symbol_matcher.dart';
 
+import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
 // ─────────────────────────────────────────────────────────────────────────────
 // DreamInterpretationToolScreen – 4 Tabs
 //   Tab 0: Neuer Traum      (_NewDreamTab)
@@ -596,7 +597,7 @@ class _LexiconTabState extends State<_LexiconTab> {
         const SizedBox(height: 8),
         Expanded(
           child: _loading
-              ? const Center(child: CircularProgressIndicator())
+              ? const WBLoading(world: WBWorld.energie)
               : _filtered.isEmpty
                   ? const Center(
                       child: Text('Keine Symbole gefunden',
@@ -812,7 +813,7 @@ class _JournalTabState extends State<_JournalTab> {
   @override
   Widget build(BuildContext context) {
     if (_loading) {
-      return const Center(child: CircularProgressIndicator());
+      return const WBLoading(world: WBWorld.energie);
     }
     if (_db.auth.currentUser == null) {
       return const Center(
@@ -1010,7 +1011,7 @@ class _PatternsTabState extends State<_PatternsTab> {
 
   @override
   Widget build(BuildContext context) {
-    if (_loading) return const Center(child: CircularProgressIndicator());
+    if (_loading) return const WBLoading(world: WBWorld.energie);
     if (_db.auth.currentUser == null) {
       return const Center(
           child: Text('Bitte einloggen.',

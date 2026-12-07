@@ -34,10 +34,10 @@ class PlanetPosition {
   const PlanetPosition(this.sign, this.degree, this.longitude);
 
   Map<String, dynamic> toJson() => {
-    'sign': sign,
-    'degree': degree,
-    'longitude': longitude,
-  };
+        'sign': sign,
+        'degree': degree,
+        'longitude': longitude,
+      };
 }
 
 class NatalAstrology {
@@ -182,8 +182,7 @@ class NatalAstrology {
     final l0 = 280.46646 + 36000.76983 * t + 0.0003032 * t * t;
     final m = 357.52911 + 35999.05029 * t - 0.0001537 * t * t;
     final mrad = _rad(m);
-    final c =
-        (1.914602 - 0.004817 * t - 0.000014 * t * t) * math.sin(mrad) +
+    final c = (1.914602 - 0.004817 * t - 0.000014 * t * t) * math.sin(mrad) +
         (0.019993 - 0.000101 * t) * math.sin(2 * mrad) +
         0.000289 * math.sin(3 * mrad);
     return l0 + c;
@@ -191,8 +190,7 @@ class NatalAstrology {
 
   /// Mond-Länge (vereinfachte Meeus 47.1, erste 6 Terme).
   static double _moonLongitude(double t) {
-    final lp =
-        218.3164477 +
+    final lp = 218.3164477 +
         481267.88123421 * t -
         0.0015786 * t * t +
         t * t * t / 538841.0;
@@ -363,8 +361,7 @@ class NatalAstrology {
       e = e - (e - o.e * math.sin(e) - mRad) / (1 - o.e * math.cos(e));
     }
     // wahre Anomalie
-    final v =
-        2 *
+    final v = 2 *
         math.atan2(
           math.sqrt(1 + o.e) * math.sin(e / 2),
           math.sqrt(1 - o.e) * math.cos(e / 2),
@@ -385,8 +382,7 @@ class NatalAstrology {
   /// Greenwich Mean Sidereal Time in Stunden (Meeus 12.4).
   static double _greenwichSiderealTime(double jd) {
     final t = (jd - 2451545.0) / 36525.0;
-    final gmstSec =
-        67310.54841 +
+    final gmstSec = 67310.54841 +
         (876600 * 3600 + 8640184.812866) * t +
         0.093104 * t * t -
         6.2e-6 * t * t * t;
@@ -531,9 +527,8 @@ class NatalAstrology {
       });
     });
 
-    final normScore = count > 0
-        ? (50 + (totalScore / count) * 5).clamp(0, 100).toInt()
-        : 50;
+    final normScore =
+        count > 0 ? (50 + (totalScore / count) * 5).clamp(0, 100).toInt() : 50;
 
     return {'aspects': hits, 'score': normScore, 'count': count};
   }

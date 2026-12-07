@@ -4,11 +4,12 @@ import 'package:flutter/foundation.dart' show kDebugMode, debugPrint;
 import '../../core/auth/admin_resolver.dart';
 import 'vorhang_world_screen.dart';
 import '../../services/achievement_service.dart';
-import '../../theme/wb_cinematic_tokens.dart';
 import '../../widgets/cinematic/wb_glass_app_bar.dart';
 import '../../widgets/cinematic/wb_adaptive_backdrop.dart';
 
 import '../onboarding/world_onboarding_screen.dart';
+
+import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
 
 /// 🎭 Vorhang-Welt-Wrapper
 /// Admin-Check direkt über Supabase profiles.role (nicht OpenClaw).
@@ -81,11 +82,7 @@ class _VorhangWorldWrapperState extends State<VorhangWorldWrapper> {
         body: WbAdaptiveBackdrop(
           fallbackImage: 'assets/images/world_vorhang.webp',
           overlayColor: Colors.black.withValues(alpha: 0.35),
-          child: const Center(
-            child: CircularProgressIndicator(
-              valueColor: AlwaysStoppedAnimation<Color>(Color(0xFFC9A84C)),
-            ),
-          ),
+          child: const WBLoading(world: WBWorld.vorhang),
         ),
       );
     }

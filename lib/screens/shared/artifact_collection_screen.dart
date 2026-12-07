@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../config/wb_design.dart';
 import '../../services/gamification_service.dart';
 
+import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
 // ═══════════════════════════════════════════════════════════════════════════
 // 🏺 ARTIFACT COLLECTION SCREEN — Octalysis Gamification
 // Zeigt alle Artefakte (Katalog + besessene) mit Rarity-Filtern.
@@ -145,9 +146,7 @@ class _ArtifactCollectionScreenState extends State<ArtifactCollectionScreen>
         ),
       ),
       body: _loading
-          ? Center(
-              child: CircularProgressIndicator(color: _accent),
-            )
+          ? const WBLoading()
           : Column(
               children: [
                 // Rarity Filter Chips

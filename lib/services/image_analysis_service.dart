@@ -231,7 +231,9 @@ class ImageAnalysisService {
           }
         }
       }
-    } catch (e) { if (kDebugMode) debugPrint('image_analysis_service: silent catch -> $e'); }
+    } catch (e) {
+      if (kDebugMode) debugPrint('image_analysis_service: silent catch -> $e');
+    }
     return null;
   }
 

@@ -1,6 +1,7 @@
 import 'dart:ui';
 import 'package:flutter/material.dart';
 import '../../theme/wb_cinematic_tokens.dart';
+import '../../theme/wb_theme_polish.dart';
 
 /// Wiederverwendbare Premium-Glass-Card.
 ///
@@ -37,18 +38,16 @@ class WBGlassCard extends StatelessWidget {
     final cardContent = Stack(
       children: [
         // Content layer
-        Container(
-          padding: padding,
-          child: child,
-        ),
-        // Top-edge specular highlight — simulates glass refractive index
-        IgnorePointer(
-          child: Positioned(
-            top: 0,
-            left: 0,
-            right: 0,
-            height: radius + 2,
-            child: Container(
+        Padding(padding: padding, child: child),
+        // Top-edge specular highlight - simulates glass refractive index.
+        // Positioned must be the direct Stack child (ParentDataWidget).
+        Positioned(
+          top: 0,
+          left: 0,
+          right: 0,
+          height: radius + 2,
+          child: IgnorePointer(
+            child: DecoratedBox(
               decoration: BoxDecoration(
                 borderRadius:
                     BorderRadius.vertical(top: Radius.circular(radius)),
@@ -67,30 +66,36 @@ class WBGlassCard extends StatelessWidget {
       ],
     );
 
-    final card = ClipRRect(
-      borderRadius: BorderRadius.circular(radius),
-      child: BackdropFilter(
-        filter: ImageFilter.blur(sigmaX: wb.blurMedium, sigmaY: wb.blurMedium),
-        child: Container(
-          decoration: BoxDecoration(
-            color: bg,
-            borderRadius: BorderRadius.circular(radius),
-            border: Border.all(color: wb.glassStroke, width: 1),
-            boxShadow: [
-              BoxShadow(
-                color: const Color(0xFF000000).withValues(alpha: 0.40),
-                blurRadius: 28,
-                offset: const Offset(0, 8),
-              ),
-              if (showGlow && world != WBWorld.neutral)
-                BoxShadow(
-                  color: palette.primary.withValues(alpha: 0.18),
-                  blurRadius: 28,
-                  spreadRadius: 0,
-                ),
-            ],
+    // Shadows live OUTSIDE the clip, otherwise ClipRRect cuts them away.
+    final card = DecoratedBox(
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(radius),
+        boxShadow: [
+          BoxShadow(
+            color: const Color(0xFF000000).withValues(alpha: 0.40),
+            blurRadius: 28,
+            offset: const Offset(0, 8),
           ),
-          child: cardContent,
+          if (showGlow && world != WBWorld.neutral)
+            BoxShadow(
+              color: palette.primary.withValues(alpha: 0.18),
+              blurRadius: 28,
+            ),
+        ],
+      ),
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(radius),
+        child: BackdropFilter(
+          filter:
+              ImageFilter.blur(sigmaX: wb.blurMedium, sigmaY: wb.blurMedium),
+          child: DecoratedBox(
+            decoration: BoxDecoration(
+              color: bg,
+              borderRadius: BorderRadius.circular(radius),
+              border: Border.all(color: wb.glassStroke, width: 1),
+            ),
+            child: cardContent,
+          ),
         ),
       ),
     );
@@ -100,7 +105,10 @@ class WBGlassCard extends StatelessWidget {
     return Material(
       color: Colors.transparent,
       child: InkWell(
-        onTap: onTap,
+        onTap: () {
+          WBHaptics.tap();
+          onTap!();
+        },
         borderRadius: BorderRadius.circular(radius),
         splashColor: palette.primary.withValues(alpha: 0.12),
         highlightColor: palette.primary.withValues(alpha: 0.06),

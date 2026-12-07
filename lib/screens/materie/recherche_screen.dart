@@ -15,6 +15,8 @@ import '../../widgets/recherche_card.dart';
 import '../../widgets/recherche_result_widget.dart';
 import 'kaninchenbau/kaninchenbau_screen.dart';
 
+import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
+
 // Materie accent / dark-background
 const _kAccent = Color(0xFF2979FF);
 const _kBg = Color(0xFF04080F);
@@ -946,9 +948,7 @@ class _Loading extends StatelessWidget {
   Widget build(BuildContext context) {
     return const ColoredBox(
       color: _kBg,
-      child: Center(
-        child: CircularProgressIndicator(color: _kAccent, strokeWidth: 2),
-      ),
+      child: WBLoading(world: WBWorld.materie),
     );
   }
 }

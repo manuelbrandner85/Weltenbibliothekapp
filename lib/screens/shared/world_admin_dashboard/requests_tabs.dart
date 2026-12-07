@@ -315,7 +315,7 @@ class _UsernameRequestsTabState extends ConsumerState<_UsernameRequestsTab> {
         ),
         Expanded(
           child: _loading
-              ? Center(child: CircularProgressIndicator(color: widget.accent))
+              ? const WBLoading()
               : _requests.isEmpty
                   ? Center(
                       child: Column(
@@ -496,4 +496,3 @@ class _UsernameRequestsTabState extends ConsumerState<_UsernameRequestsTab> {
     );
   }
 }
-

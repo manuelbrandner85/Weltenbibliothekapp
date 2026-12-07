@@ -3,10 +3,10 @@ import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 
 import '../../config/api_config.dart';
-import '../../theme/wb_cinematic_tokens.dart';
 import '../cinematic/wb_glass_app_bar.dart';
 import '../materie/osint_source_banner.dart';
 
+import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
 // ─────────────────────────────────────────────────────────────────────────────
 // Generic worker-backed intel list screen.
 // Fetches `${workerUrl}{endpoint}`, reads the array under `listKey` (default
@@ -112,7 +112,8 @@ class _IntelListScreenState extends State<IntelListScreen> {
       });
     } catch (_) {
       if (mounted) {
-        setState(() => _error = 'Abruf fehlgeschlagen. Bitte erneut versuchen.');
+        setState(
+            () => _error = 'Abruf fehlgeschlagen. Bitte erneut versuchen.');
       }
     } finally {
       if (mounted) setState(() => _loading = false);
@@ -166,8 +167,7 @@ class _IntelListScreenState extends State<IntelListScreen> {
             if (_loading)
               Padding(
                 padding: const EdgeInsets.symmetric(vertical: 48),
-                child: Center(
-                    child: CircularProgressIndicator(color: widget.accent)),
+                child: const WBLoading(),
               )
             else if (_error != null)
               _box(
@@ -177,8 +177,8 @@ class _IntelListScreenState extends State<IntelListScreen> {
                     const SizedBox(width: 8),
                     Expanded(
                         child: Text(_error!,
-                            style: TextStyle(
-                                color: widget.accent, fontSize: 13))),
+                            style:
+                                TextStyle(color: widget.accent, fontSize: 13))),
                   ]))
             else if (_rows.isEmpty)
               _box(
@@ -234,7 +234,8 @@ class _IntelListScreenState extends State<IntelListScreen> {
         ),
         const SizedBox(width: 12),
         Expanded(
-          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          child:
+              Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Text(r.title,
                 style: const TextStyle(
                     color: Colors.white,

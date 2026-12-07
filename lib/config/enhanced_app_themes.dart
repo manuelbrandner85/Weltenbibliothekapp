@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../theme/wb_cinematic_tokens.dart';
+import '../theme/wb_theme_polish.dart';
 
 /// 🎨 ENHANCED APP THEMES - UI/UX POLISH UPDATE
 ///
@@ -30,11 +31,12 @@ class EnhancedAppThemes {
   static const Color energieGradientEnd = Color(0xFF26C6DA);
 
   // Materie-Welt (Recherche, Fakten)
-  static const Color materiePrimary = Color(0xFFE53935); // Red 600
-  static const Color materieSecondary = Color(0xFFFF6F00); // Orange 900
-  static const Color materieAccent = Color(0xFFFF5722); // Deep Orange 500
-  static const Color materieGradientStart = Color(0xFFE53935);
-  static const Color materieGradientEnd = Color(0xFFFF6F00);
+  // Aligned with WBCinematic.materie (blue) - single source of truth.
+  static const Color materiePrimary = Color(0xFF3B82F6);
+  static const Color materieSecondary = Color(0xFF60A5FA);
+  static const Color materieAccent = Color(0xFF2563EB);
+  static const Color materieGradientStart = Color(0xFF0A2452);
+  static const Color materieGradientEnd = Color(0xFF3B82F6);
 
   // Vorhang-Welt (Dunkle Psychologie & Elite-Strategien)
   static const Color vorhangPrimary = Color(0xFFC9A84C); // Gold
@@ -72,8 +74,9 @@ class EnhancedAppThemes {
   static const Color darkPrimary =
       Color(0xFF64B5F6); // Blue 300 (lighter for dark bg)
   static const Color darkSecondary = Color(0xFFB39DDB); // Deep Purple 200
-  static const Color darkBackground = Color(0xFF121212); // True Dark
-  static const Color darkSurface = Color(0xFF1E1E1E); // Elevated Surface
+  // Cinematic night tones (WBCinematic.dark bgDeep / bgSurface).
+  static const Color darkBackground = Color(0xFF050310);
+  static const Color darkSurface = Color(0xFF0D0A1A);
   static const Color darkError =
       Color(0xFFEF5350); // Red 400 (lighter for dark bg)
   static const Color darkOnPrimary = Color(0xFF000000);
@@ -139,7 +142,7 @@ class EnhancedAppThemes {
   // ════════════════════════════════════════════════════════════
 
   static ThemeData get lightTheme {
-    return ThemeData(
+    return wbPolishTheme(ThemeData(
       useMaterial3: true,
       brightness: Brightness.light,
 
@@ -335,7 +338,7 @@ class EnhancedAppThemes {
       extensions: const <ThemeExtension<dynamic>>[
         WBCinematic.light,
       ],
-    );
+    ));
   }
 
   // ════════════════════════════════════════════════════════════
@@ -343,7 +346,7 @@ class EnhancedAppThemes {
   // ════════════════════════════════════════════════════════════
 
   static ThemeData get darkTheme {
-    return ThemeData(
+    return wbPolishTheme(ThemeData(
       useMaterial3: true,
       brightness: Brightness.dark,
 
@@ -393,7 +396,7 @@ class EnhancedAppThemes {
         elevation: 0,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.all(Radius.circular(16)),
-          side: BorderSide(color: Color(0xFF2A2A2A), width: 1),
+          side: BorderSide(color: Color(0x24FFFFFF), width: 1),
         ),
         color: darkSurface,
         shadowColor: Colors.transparent,
@@ -538,7 +541,7 @@ class EnhancedAppThemes {
       extensions: const <ThemeExtension<dynamic>>[
         WBCinematic.dark,
       ],
-    );
+    ));
   }
 
   // ════════════════════════════════════════════════════════════

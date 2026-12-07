@@ -4,6 +4,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import '../../../services/human_design_service.dart';
 import '../../../services/storage_service.dart';
 
+import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
 // ─────────────────────────────────────────────────────────────────────────────
 // HumanDesignToolScreen – Tool 3
 //   Tab 0: Neu       (Geburtsdaten → Type/Profile/Authority/Centers/Gates)
@@ -273,9 +274,8 @@ class _NewHdTabState extends State<_NewHdTab> {
             ? null
             : '${_birthTime!.hour.toString().padLeft(2, "0")}:${_birthTime!.minute.toString().padLeft(2, "0")}:00',
         'birth_time_unknown': _timeUnknown,
-        'birth_place': _placeCtrl.text.trim().isEmpty
-            ? null
-            : _placeCtrl.text.trim(),
+        'birth_place':
+            _placeCtrl.text.trim().isEmpty ? null : _placeCtrl.text.trim(),
         'timezone_offset_hours': tz,
         'type': r.type,
         'authority': r.authority,
@@ -327,8 +327,8 @@ class _NewHdTabState extends State<_NewHdTab> {
           label: _timeUnknown
               ? 'Zeit unbekannt'
               : (_birthTime == null
-                    ? 'Zeit wählen'
-                    : '${_birthTime!.hour.toString().padLeft(2, "0")}:${_birthTime!.minute.toString().padLeft(2, "0")}'),
+                  ? 'Zeit wählen'
+                  : '${_birthTime!.hour.toString().padLeft(2, "0")}:${_birthTime!.minute.toString().padLeft(2, "0")}'),
           onTap: _timeUnknown ? null : _pickTime,
         ),
         CheckboxListTile(
@@ -396,16 +396,16 @@ class _NewHdTabState extends State<_NewHdTab> {
   }
 
   Widget _section(String s) => Padding(
-    padding: const EdgeInsets.only(bottom: 8),
-    child: Text(
-      s,
-      style: const TextStyle(
-        color: _kTeal,
-        fontWeight: FontWeight.bold,
-        letterSpacing: 0.3,
-      ),
-    ),
-  );
+        padding: const EdgeInsets.only(bottom: 8),
+        child: Text(
+          s,
+          style: const TextStyle(
+            color: _kTeal,
+            fontWeight: FontWeight.bold,
+            letterSpacing: 0.3,
+          ),
+        ),
+      );
 
   Widget _textField(TextEditingController c, String hint) {
     return TextField(
@@ -603,29 +603,29 @@ class _HdResultCard extends StatelessWidget {
   }
 
   Widget _kvRow(String k, String v) => Padding(
-    padding: const EdgeInsets.symmetric(vertical: 4),
-    child: Row(
-      children: [
-        SizedBox(
-          width: 100,
-          child: Text(
-            k,
-            style: const TextStyle(color: Colors.white54, fontSize: 13),
-          ),
-        ),
-        Expanded(
-          child: Text(
-            v,
-            style: const TextStyle(
-              color: Colors.white,
-              fontSize: 15,
-              fontWeight: FontWeight.w600,
+        padding: const EdgeInsets.symmetric(vertical: 4),
+        child: Row(
+          children: [
+            SizedBox(
+              width: 100,
+              child: Text(
+                k,
+                style: const TextStyle(color: Colors.white54, fontSize: 13),
+              ),
             ),
-          ),
+            Expanded(
+              child: Text(
+                v,
+                style: const TextStyle(
+                  color: Colors.white,
+                  fontSize: 15,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+            ),
+          ],
         ),
-      ],
-    ),
-  );
+      );
 
   Widget _activationTable(String title, List<HdActivation> acts) {
     return Column(
@@ -725,9 +725,7 @@ class _HdHistoryTabState extends State<_HdHistoryTab> {
         future: _future,
         builder: (ctx, snap) {
           if (snap.connectionState != ConnectionState.done) {
-            return const Center(
-              child: CircularProgressIndicator(color: _kTeal),
-            );
+            return const WBLoading(world: WBWorld.energie);
           }
           if (snap.hasError) {
             return ListView(
@@ -841,14 +839,15 @@ class _HdHistoryCard extends StatelessWidget {
   }
 
   Widget _chip(String s) => Container(
-    padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-    decoration: BoxDecoration(
-      color: _kTeal.withValues(alpha: 0.15),
-      borderRadius: BorderRadius.circular(14),
-      border: Border.all(color: _kTeal.withValues(alpha: 0.4)),
-    ),
-    child: Text(s, style: const TextStyle(color: Colors.white, fontSize: 11)),
-  );
+        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+        decoration: BoxDecoration(
+          color: _kTeal.withValues(alpha: 0.15),
+          borderRadius: BorderRadius.circular(14),
+          border: Border.all(color: _kTeal.withValues(alpha: 0.4)),
+        ),
+        child:
+            Text(s, style: const TextStyle(color: Colors.white, fontSize: 11)),
+      );
 
   void _confirmDelete(BuildContext context) {
     showDialog<void>(
@@ -1037,29 +1036,29 @@ class _HdChartDetailView extends StatelessWidget {
   }
 
   Widget _row(String k, String v) => Padding(
-    padding: const EdgeInsets.symmetric(vertical: 4),
-    child: Row(
-      children: [
-        SizedBox(
-          width: 100,
-          child: Text(
-            k,
-            style: const TextStyle(color: Colors.white54, fontSize: 13),
-          ),
-        ),
-        Expanded(
-          child: Text(
-            v,
-            style: const TextStyle(
-              color: Colors.white,
-              fontSize: 15,
-              fontWeight: FontWeight.w600,
+        padding: const EdgeInsets.symmetric(vertical: 4),
+        child: Row(
+          children: [
+            SizedBox(
+              width: 100,
+              child: Text(
+                k,
+                style: const TextStyle(color: Colors.white54, fontSize: 13),
+              ),
             ),
-          ),
+            Expanded(
+              child: Text(
+                v,
+                style: const TextStyle(
+                  color: Colors.white,
+                  fontSize: 15,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+            ),
+          ],
         ),
-      ],
-    ),
-  );
+      );
 }
 
 class _HdLexiconTab extends StatefulWidget {
@@ -1147,9 +1146,7 @@ class _HdLexiconTabState extends State<_HdLexiconTab> {
             future: _future,
             builder: (ctx, snap) {
               if (snap.connectionState != ConnectionState.done) {
-                return const Center(
-                  child: CircularProgressIndicator(color: _kTeal),
-                );
+                return const WBLoading(world: WBWorld.energie);
               }
               if (snap.hasError) {
                 return Center(
@@ -1191,8 +1188,7 @@ class _HdLexiconCard extends StatelessWidget {
     final emoji = data['emoji'] as String? ?? '✨';
     final short = data['short_text'] as String? ?? '';
     final keywords = (data['keywords'] as List?)?.cast<String>() ?? const [];
-    final hasDeep =
-        (data['deep_text'] as String?)?.isNotEmpty == true ||
+    final hasDeep = (data['deep_text'] as String?)?.isNotEmpty == true ||
         (data['shadow_text'] as String?)?.isNotEmpty == true;
 
     return InkWell(
@@ -1389,18 +1385,18 @@ class _CineOrb extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Container(
-    width: size,
-    height: size,
-    decoration: BoxDecoration(
-      shape: BoxShape.circle,
-      gradient: RadialGradient(
-        colors: [
-          color.withValues(alpha: opacity),
-          color.withValues(alpha: 0),
-        ],
-      ),
-    ),
-  );
+        width: size,
+        height: size,
+        decoration: BoxDecoration(
+          shape: BoxShape.circle,
+          gradient: RadialGradient(
+            colors: [
+              color.withValues(alpha: opacity),
+              color.withValues(alpha: 0),
+            ],
+          ),
+        ),
+      );
 }
 
 class _HdType {
@@ -1520,8 +1516,8 @@ class _HdCoachingTab extends StatelessWidget {
           tilePadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 4),
           childrenPadding: const EdgeInsets.fromLTRB(14, 0, 14, 14),
           backgroundColor: const Color(0xFF0D1B3E).withValues(alpha: 0.6),
-          collapsedBackgroundColor: const Color(0xFF0D1B3E)
-              .withValues(alpha: 0.4),
+          collapsedBackgroundColor:
+              const Color(0xFF0D1B3E).withValues(alpha: 0.4),
           iconColor: const Color(0xFF26C6DA),
           collapsedIconColor: const Color(0xFF26C6DA),
           leading: Text(t.emoji, style: const TextStyle(fontSize: 28)),

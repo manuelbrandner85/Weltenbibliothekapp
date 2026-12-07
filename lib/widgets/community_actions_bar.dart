@@ -11,6 +11,8 @@ import '../models/community_post.dart';
 import '../services/community_service.dart';
 import '../services/user_service.dart';
 
+import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
+
 class CommunityActionsBar extends StatefulWidget {
   final CommunityPost post;
   final Color accent;
@@ -224,7 +226,7 @@ class _CommentSheetState extends State<_CommentSheet> {
             const SizedBox(height: 8),
             Expanded(
               child: _loading
-                  ? const Center(child: CircularProgressIndicator())
+                  ? const WBLoading()
                   : _comments.isEmpty
                       ? const Center(
                           child: Text('Noch keine Kommentare.\nSei der Erste!',

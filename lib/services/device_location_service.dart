@@ -69,7 +69,10 @@ class DeviceLocationService {
             _memCache = loc;
             return loc;
           }
-        } catch (e) { if (kDebugMode) debugPrint('device_location_service: silent catch -> $e'); }
+        } catch (e) {
+          if (kDebugMode)
+            debugPrint('device_location_service: silent catch -> $e');
+        }
       }
     }
 

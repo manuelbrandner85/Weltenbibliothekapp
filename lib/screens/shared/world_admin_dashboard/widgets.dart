@@ -503,14 +503,16 @@ class _UserTile extends StatelessWidget {
                 const _MiniPill(
                   label: '👻 Shadow',
                   color: Color(0xFF9C27B0),
-                  tooltip: 'Shadow-gesperrt: Nutzer sieht eigene Posts, andere nicht',
+                  tooltip:
+                      'Shadow-gesperrt: Nutzer sieht eigene Posts, andere nicht',
                 ),
               // v123: Mute Badge
               if (user.isMuted)
                 _MiniPill(
                   label: '🔇 Stumm',
                   color: Colors.blueGrey,
-                  tooltip: 'Stumm bis ${user.mutedUntil?.toLocal().toString().substring(0, 16) ?? '?'}',
+                  tooltip:
+                      'Stumm bis ${user.mutedUntil?.toLocal().toString().substring(0, 16) ?? '?'}',
                 ),
               // v123: Bot-Verdacht Badge
               if (user.isBotSuspect)
@@ -1343,9 +1345,7 @@ class _OnlineNowBlockState extends State<_OnlineNowBlock> {
           borderRadius: BorderRadius.circular(14),
           border: Border.all(color: Colors.white.withValues(alpha: 0.06)),
         ),
-        child: Center(
-            child: CircularProgressIndicator(
-                color: widget.accent, strokeWidth: 2)),
+        child: const WBLoading(),
       );
     }
 
@@ -1523,10 +1523,7 @@ class _ActivityHeatmapBlockState extends State<_ActivityHeatmapBlock> {
           color: const Color(0xFF12121E),
           borderRadius: BorderRadius.circular(14),
         ),
-        child: Center(
-          child:
-              CircularProgressIndicator(color: widget.accent, strokeWidth: 2),
-        ),
+        child: const WBLoading(),
       );
     }
     final data = _data!;

@@ -426,9 +426,8 @@ class _Graph3DPainter extends CustomPainter {
         final pFrom = positions[fromIdx];
         final pTo = positions[toIdx];
         final avgDepth = (pFrom.depth + pTo.depth) / 2;
-        final depthFade =
-            ((1.0 - (avgDepth / (size.shortestSide * 0.5))) * 0.5)
-                .clamp(0.05, 0.5);
+        final depthFade = ((1.0 - (avgDepth / (size.shortestSide * 0.5))) * 0.5)
+            .clamp(0.05, 0.5);
         crossPaint
           ..strokeWidth = (1.0 + edge.strength * 3.0).clamp(1.0, 4.0)
           ..color = KbDesign.neonRed.withValues(alpha: depthFade);
@@ -456,8 +455,8 @@ class _Graph3DPainter extends CustomPainter {
       final dofSigma = dofStrength <= 0.0
           ? 0.0
           : (dofStrength *
-                  (pos.depth.abs() / (size.shortestSide * 0.5)).clamp(0.0, 1.0) *
-                  6.0);
+              (pos.depth.abs() / (size.shortestSide * 0.5)).clamp(0.0, 1.0) *
+              6.0);
       final useDof = dofSigma > 0.4;
       if (useDof) {
         canvas.saveLayer(
@@ -477,9 +476,8 @@ class _Graph3DPainter extends CustomPainter {
       );
 
       final imgUrl = node.imageUrl;
-      final hasImage = imgUrl != null &&
-          imgUrl.isNotEmpty &&
-          imageCache[imgUrl] != null;
+      final hasImage =
+          imgUrl != null && imgUrl.isNotEmpty && imageCache[imgUrl] != null;
 
       if (hasImage) {
         // Kreisförmig zugeschnittenes Foto/Logo
@@ -522,7 +520,8 @@ class _Graph3DPainter extends CustomPainter {
               .withValues(alpha: (isCenter ? 0.85 : 0.45) * depthFactor),
       );
 
-      if (useDof) canvas.restore(); // DoF-Layer schliessen -> Label bleibt scharf
+      if (useDof)
+        canvas.restore(); // DoF-Layer schliessen -> Label bleibt scharf
 
       // Label (immer, unter dem Knoten)
       final tp = TextPainter(

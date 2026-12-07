@@ -4,6 +4,8 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import '../../../services/manifestation_service.dart'; // 🌀 J4 Tracker
 import '../../../services/storage_service.dart';
 
+import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
+
 /// 🏗️ Realitäts-Architekt — 6-Schritt Patterning / Manifestation Tool
 ///
 /// Schritte:
@@ -643,7 +645,7 @@ class _ManifestationsTrackerState extends State<_ManifestationsTracker> {
         label: const Text('Neue Manifestation'),
       ),
       body: _loading
-          ? const Center(child: CircularProgressIndicator(color: _cyan))
+          ? const WBLoading(world: WBWorld.ursprung)
           : _goals.isEmpty
               ? Center(
                   child: Padding(

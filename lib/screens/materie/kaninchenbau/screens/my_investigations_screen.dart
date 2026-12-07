@@ -7,8 +7,9 @@ import 'package:intl/intl.dart';
 import '../kaninchenbau_screen.dart';
 import '../services/saved_threads_service.dart';
 import '../widgets/kb_design.dart';
-import '../../../../theme/wb_cinematic_tokens.dart';
 import '../../../../widgets/cinematic/wb_glass_app_bar.dart';
+
+import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
 
 class MyInvestigationsScreen extends StatefulWidget {
   const MyInvestigationsScreen({super.key});
@@ -63,7 +64,7 @@ class _MyInvestigationsScreenState extends State<MyInvestigationsScreen> {
         color: KbDesign.neonRedSoft,
         onRefresh: _load,
         child: _loading
-            ? const Center(child: CircularProgressIndicator())
+            ? const WBLoading(world: WBWorld.materie)
             : _items.isEmpty
                 ? _buildEmpty()
                 : ListView.builder(

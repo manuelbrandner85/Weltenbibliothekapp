@@ -112,8 +112,7 @@ class _NotesSheetState extends State<_NotesSheet> {
               child: _loading
                   ? const Padding(
                       padding: EdgeInsets.all(24),
-                      child: Center(
-                          child: CircularProgressIndicator(strokeWidth: 2)),
+                      child: WBLoading(),
                     )
                   : _notes.isEmpty
                       ? const Padding(

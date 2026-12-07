@@ -524,8 +524,7 @@ class _VorhangHomeTabState extends State<VorhangHomeTab> {
       subtitle: subtitle,
       accent: _gold,
       surface: _surface,
-      onTap: () =>
-          Navigator.push(context, MaterialPageRoute(builder: builder)),
+      onTap: () => Navigator.push(context, MaterialPageRoute(builder: builder)),
     );
   }
 

@@ -273,8 +273,7 @@ class _LiveKitFloatingButtonState extends ConsumerState<LiveKitFloatingButton>
                     child: _FabVisual(
                       svc: svc,
                       pulse: _pulse,
-                      durationLabel:
-                          _formatDuration(svc.callDurationSeconds),
+                      durationLabel: _formatDuration(svc.callDurationSeconds),
                     ),
                   ),
                 ),

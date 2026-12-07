@@ -131,7 +131,8 @@ class WbActionTile extends StatelessWidget {
         shape: featured ? BoxShape.circle : BoxShape.rectangle,
         borderRadius: featured ? null : BorderRadius.circular(12),
         color: accent.withValues(alpha: featured ? 0.15 : 0.12),
-        border: Border.all(color: accent.withValues(alpha: featured ? 0.5 : 0.4)),
+        border:
+            Border.all(color: accent.withValues(alpha: featured ? 0.5 : 0.4)),
       ),
       child: emoji != null
           ? Text(emoji!, style: TextStyle(fontSize: featured ? 26 : 22))

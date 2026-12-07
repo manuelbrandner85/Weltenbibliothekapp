@@ -104,8 +104,7 @@ class _ManipAnalyzer {
   }
 
   // ── JPEG structure integrity ────────────────────────────────────────────────
-  static void _checkJpegStructure(
-      Uint8List bytes, List<_ManipFinding> out) {
+  static void _checkJpegStructure(Uint8List bytes, List<_ManipFinding> out) {
     if (bytes.length < 4) return;
     final isJpeg = bytes[0] == 0xFF && bytes[1] == 0xD8;
     if (!isJpeg) return;
@@ -147,9 +146,7 @@ class _ManipAnalyzer {
     // Check for JPEG restart markers -- presence with irregular spacing
     int rstCount = 0;
     for (int i = 0; i < bytes.length - 1; i++) {
-      if (bytes[i] == 0xFF &&
-          bytes[i + 1] >= 0xD0 &&
-          bytes[i + 1] <= 0xD7) {
+      if (bytes[i] == 0xFF && bytes[i + 1] >= 0xD0 && bytes[i + 1] <= 0xD7) {
         rstCount++;
       }
     }
@@ -167,13 +164,12 @@ class _ManipAnalyzer {
   }
 
   // ── EXIF consistency ────────────────────────────────────────────────────────
-  static void _checkExifConsistency(
-      Uint8List bytes, List<_ManipFinding> out) {
+  static void _checkExifConsistency(Uint8List bytes, List<_ManipFinding> out) {
     final hasExif = _findSequence(bytes, [0x45, 0x78, 0x69, 0x66]); // "Exif"
     final hasThumbnail =
         _findSequence(bytes, [0x4A, 0x46, 0x49, 0x46]); // "JFIF"
-    final hasXmp = _findSequence(bytes,
-        [0x3C, 0x78, 0x3A, 0x78, 0x6D, 0x70, 0x6D, 0x65, 0x74, 0x61]);
+    final hasXmp = _findSequence(
+        bytes, [0x3C, 0x78, 0x3A, 0x78, 0x6D, 0x70, 0x6D, 0x65, 0x74, 0x61]);
 
     if (!hasExif && !hasThumbnail) {
       out.add(const _ManipFinding(
@@ -237,8 +233,7 @@ class _ManipAnalyzer {
             'Kein Anzeichen fuer nachtraegliche Bearbeitung.';
       } else {
         sev = 1;
-        detail +=
-            'Unbekannte Software. Koennte auf Bearbeitung hinweisen.';
+        detail += 'Unbekannte Software. Koennte auf Bearbeitung hinweisen.';
       }
       out.add(_ManipFinding(
         category: 'Software',
@@ -250,15 +245,16 @@ class _ManipAnalyzer {
   }
 
   // ── Entropy / randomness anomalies ─────────────────────────────────────────
-  static void _checkEntropyAnomalies(
-      Uint8List bytes, List<_ManipFinding> out) {
+  static void _checkEntropyAnomalies(Uint8List bytes, List<_ManipFinding> out) {
     if (bytes.length < 512) return;
 
     // Compare entropy of JPEG file segments
     // Real photos have consistent entropy; edited areas can differ
     final chunkSize = math.min(bytes.length ~/ 4, 8192);
     final entropies = <double>[];
-    for (int offset = 0; offset + chunkSize <= bytes.length; offset += chunkSize) {
+    for (int offset = 0;
+        offset + chunkSize <= bytes.length;
+        offset += chunkSize) {
       final chunk = bytes.sublist(offset, offset + chunkSize);
       entropies.add(_entropy(chunk));
     }
@@ -301,8 +297,7 @@ class _ManipAnalyzer {
   }
 
   // ── Color uniformity check ──────────────────────────────────────────────────
-  static void _checkColorUniformity(
-      Uint8List bytes, List<_ManipFinding> out) {
+  static void _checkColorUniformity(Uint8List bytes, List<_ManipFinding> out) {
     // Rough channel histogram via byte sampling
     if (bytes.length < 100) return;
 
@@ -336,8 +331,7 @@ class _ManipAnalyzer {
     // Check for extreme saturation by counting near-max and near-min bytes
     final extremeLow = freq.sublist(0, 5).reduce((a, b) => a + b);
     final extremeHigh = freq.sublist(251).reduce((a, b) => a + b);
-    final extremeRatio =
-        (extremeLow + extremeHigh) / math.max(1, sampleCount);
+    final extremeRatio = (extremeLow + extremeHigh) / math.max(1, sampleCount);
     if (extremeRatio > 0.45) {
       out.add(_ManipFinding(
         category: 'Farbverteilung',
@@ -352,8 +346,7 @@ class _ManipAnalyzer {
   }
 
   // ── File consistency ────────────────────────────────────────────────────────
-  static void _checkFileConsistency(
-      Uint8List bytes, List<_ManipFinding> out) {
+  static void _checkFileConsistency(Uint8List bytes, List<_ManipFinding> out) {
     // Check file ends properly with JPEG EOI marker
     if (bytes.length >= 2) {
       final isJpeg = bytes[0] == 0xFF && bytes[1] == 0xD8;
@@ -506,7 +499,9 @@ class _ManipAnalyzer {
       if (match) {
         // Try to read a printable ASCII string within the next 64 bytes
         final sb = StringBuffer();
-        for (int k = i + softBytes.length; k < math.min(i + 80, bytes.length); k++) {
+        for (int k = i + softBytes.length;
+            k < math.min(i + 80, bytes.length);
+            k++) {
           final c = bytes[k];
           if (c == 0 && sb.length > 3) break;
           if (c >= 32 && c < 127) sb.writeCharCode(c);
@@ -575,8 +570,7 @@ class ManipulationAnalysisScreen extends StatefulWidget {
       _ManipulationAnalysisScreenState();
 }
 
-class _ManipulationAnalysisScreenState
-    extends State<ManipulationAnalysisScreen>
+class _ManipulationAnalysisScreenState extends State<ManipulationAnalysisScreen>
     with SingleTickerProviderStateMixin {
   // ── State ──────────────────────────────────────────────────────────────────
   File? _file;
@@ -848,8 +842,8 @@ class _ManipulationAnalysisScreenState
               'Lokale Forensik-Analyse + optionale Hugging Face KI. '
               'Erkennt: Photoshop-Bearbeitung, EXIF-Anomalien, '
               'Kompressionsartefakte, Farb-Filter und eingebettete Daten.',
-              style: TextStyle(
-                  color: Colors.white60, fontSize: 11, height: 1.45),
+              style:
+                  TextStyle(color: Colors.white60, fontSize: 11, height: 1.45),
             ),
           ),
         ],
@@ -939,8 +933,7 @@ class _ManipulationAnalysisScreenState
                 color: Colors.white.withValues(alpha: 0.06),
                 borderRadius: BorderRadius.circular(8),
               ),
-              child:
-                  const Icon(Icons.close, color: Colors.white54, size: 16),
+              child: const Icon(Icons.close, color: Colors.white54, size: 16),
             ),
           ),
         ],
@@ -1010,9 +1003,7 @@ class _ManipulationAnalysisScreenState
                             ? 'Zuerst Bild auswaehlen'
                             : 'Manipulation pruefen',
                         style: TextStyle(
-                          color: canAnalyze
-                              ? Colors.white
-                              : Colors.white38,
+                          color: canAnalyze ? Colors.white : Colors.white38,
                           fontSize: 15,
                           fontWeight: FontWeight.w700,
                         ),
@@ -1047,8 +1038,7 @@ class _ManipulationAnalysisScreenState
       scoreIcon = Icons.gpp_bad_rounded;
     }
 
-    final suspiciousFindings =
-        r.findings.where((f) => f.severity > 0).toList();
+    final suspiciousFindings = r.findings.where((f) => f.severity > 0).toList();
     final okFindings = r.findings.where((f) => f.severity == 0).toList();
 
     return Column(
@@ -1061,8 +1051,7 @@ class _ManipulationAnalysisScreenState
           decoration: BoxDecoration(
             color: scoreColor.withValues(alpha: 0.08),
             borderRadius: BorderRadius.circular(20),
-            border:
-                Border.all(color: scoreColor.withValues(alpha: 0.4)),
+            border: Border.all(color: scoreColor.withValues(alpha: 0.4)),
           ),
           child: Column(
             children: [
@@ -1103,8 +1092,8 @@ class _ManipulationAnalysisScreenState
               ),
               const SizedBox(height: 10),
               Container(
-                padding: const EdgeInsets.symmetric(
-                    horizontal: 12, vertical: 5),
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 12, vertical: 5),
                 decoration: BoxDecoration(
                   color: r.isAiAnalysis
                       ? _green.withValues(alpha: 0.1)
@@ -1145,8 +1134,8 @@ class _ManipulationAnalysisScreenState
         // ── AI Caption ────────────────────────────────────────────────────────
         if (r.aiCaption != null) ...[
           const SizedBox(height: 16),
-          _sectionLabel(Icons.auto_stories_rounded, 'KI-Bildbeschreibung',
-              _blue),
+          _sectionLabel(
+              Icons.auto_stories_rounded, 'KI-Bildbeschreibung', _blue),
           const SizedBox(height: 8),
           Container(
             padding: const EdgeInsets.all(14),
@@ -1197,7 +1186,8 @@ class _ManipulationAnalysisScreenState
             ),
             child: const Row(
               children: [
-                Icon(Icons.verified_rounded, color: Color(0xFF00E676), size: 22),
+                Icon(Icons.verified_rounded,
+                    color: Color(0xFF00E676), size: 22),
                 SizedBox(width: 12),
                 Expanded(
                   child: Text(
@@ -1219,16 +1209,14 @@ class _ManipulationAnalysisScreenState
           decoration: BoxDecoration(
             color: Colors.white.withValues(alpha: 0.04),
             borderRadius: BorderRadius.circular(10),
-            border:
-                Border.all(color: Colors.white.withValues(alpha: 0.07)),
+            border: Border.all(color: Colors.white.withValues(alpha: 0.07)),
           ),
           child: const Text(
             'Hinweis: Diese Analyse ersetzt keine professionelle forensische '
             'Untersuchung. Technische Indikatoren koennen bei unbeschaetigten '
             'Bildern auftreten. Kombinieren Sie mehrere Ergebnisse fuer ein '
             'belastbares Urteil.',
-            style: TextStyle(
-                color: Colors.white38, fontSize: 10, height: 1.45),
+            style: TextStyle(color: Colors.white38, fontSize: 10, height: 1.45),
           ),
         ),
       ],
@@ -1300,8 +1288,7 @@ class _ManipulationAnalysisScreenState
                 ),
               ),
               Container(
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
                 decoration: BoxDecoration(
                   color: c.withValues(alpha: 0.15),
                   borderRadius: BorderRadius.circular(6),
@@ -1364,9 +1351,7 @@ class _PickBtn extends StatelessWidget {
             const SizedBox(width: 8),
             Text(label,
                 style: TextStyle(
-                    color: color,
-                    fontSize: 14,
-                    fontWeight: FontWeight.w600)),
+                    color: color, fontSize: 14, fontWeight: FontWeight.w600)),
           ],
         ),
       ),

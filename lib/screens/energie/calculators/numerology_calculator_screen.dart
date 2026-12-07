@@ -16,12 +16,13 @@ import '../../../services/spirit_calculations/cross_system_engine.dart';
 import '../../../services/spirit_calculations/numerology_engine.dart';
 import '../../../services/storage_service.dart';
 import '../../../services/streak_tracking_service.dart';
-import '../../../theme/wb_cinematic_tokens.dart';
 import '../../../widgets/cinematic/wb_ambient_particles.dart';
 import '../../../widgets/cinematic/wb_glass_app_bar.dart';
 import '../../../widgets/cinematic/wb_vignette.dart';
 import '../../../widgets/micro_interactions.dart';
 import '../../../widgets/profile_required_widget.dart';
+
+import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
 
 /// 🔢 NUMEROLOGIE-RECHNER
 /// Vollständige numerologische Analyse basierend auf Nutzerprofil
@@ -3947,9 +3948,7 @@ class _NumerologyCalculatorScreenState extends State<NumerologyCalculatorScreen>
   /// Personal Year Journey Tab bauen
   Widget _buildPersonalYearJourneyTab() {
     if (_isLoadingJourney) {
-      return const Center(
-        child: CircularProgressIndicator(color: Color(0xFFFFD700)),
-      );
+      return const WBLoading(world: WBWorld.energie);
     }
 
     if (_currentYearJourney == null) {

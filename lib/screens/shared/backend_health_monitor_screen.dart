@@ -16,6 +16,8 @@ import '../../widgets/cinematic/wb_glass_app_bar.dart';
 import '../../widgets/cinematic/wb_glass_card.dart';
 import '../../widgets/cinematic/wb_vignette.dart';
 
+import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
+
 class BackendHealthMonitorScreen extends StatefulWidget {
   const BackendHealthMonitorScreen({super.key});
 
@@ -84,12 +86,7 @@ class _BackendHealthMonitorScreenState
       ),
       extendBodyBehindAppBar: true,
       body: _isLoading && _healthStatuses.isEmpty
-          ? Center(
-              child: CircularProgressIndicator(
-                valueColor: AlwaysStoppedAnimation<Color>(
-                    context.wb.palette(WBWorld.neutral).primary),
-              ),
-            )
+          ? const WBLoading()
           : Stack(
               children: [
                 const Positioned.fill(child: WBVignette()),

@@ -41,7 +41,8 @@ class XpRetryQueue {
       }
       await prefs.setStringList(_prefsKey, raw);
       if (kDebugMode) {
-        debugPrint('[XpRetryQueue] enqueued $xp xp ($world, $reason); queue size=${raw.length}');
+        debugPrint(
+            '[XpRetryQueue] enqueued $xp xp ($world, $reason); queue size=${raw.length}');
       }
     } catch (e) {
       if (kDebugMode) debugPrint('[XpRetryQueue] enqueue failed: $e');

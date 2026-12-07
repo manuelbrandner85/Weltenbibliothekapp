@@ -71,8 +71,7 @@ const List<QuantumPhenomenon> kQuantumPhenomena = <QuantumPhenomenon>[
         'Licht oder Elektronen treten durch zwei schmale Spalte und erzeugen '
         'ein Interferenzmuster auf dem Schirm. Die Intensitaet I haengt von '
         'Wellenlaenge lambda, Spaltbreite a und Spaltabstand d ab.',
-    formula:
-        'I = I₀ · sinc²(β) · cos²(δ)\n'
+    formula: 'I = I₀ · sinc²(β) · cos²(δ)\n'
         'β = π a sin(θ) / λ\n'
         'δ = π d sin(θ) / λ',
   ),
@@ -84,8 +83,7 @@ const List<QuantumPhenomenon> kQuantumPhenomena = <QuantumPhenomenon>[
         'Ein Teilchen ist in einem unendlich tiefen Potenzialtopf eingesperrt. '
         'Die Wellenfunktion psi_n(x) beschreibt seinen Zustand. '
         'Die Aufenthaltswahrscheinlichkeit ist durch |psi|^2 gegeben.',
-    formula:
-        'ψₙ(x) = √(2/L) · sin(nπx/L)\n'
+    formula: 'ψₙ(x) = √(2/L) · sin(nπx/L)\n'
         'Eₙ = n²π²ℏ² / (2mL²)',
   ),
   QuantumPhenomenon(
@@ -96,8 +94,7 @@ const List<QuantumPhenomenon> kQuantumPhenomena = <QuantumPhenomenon>[
         'Ein Teilchen kann eine Potenzialbarriere durchdringen, die es '
         'klassisch nicht ueberwinden koennte. Die Tunnelwahrscheinlichkeit '
         'nimmt exponentiell mit der Barrierenbreite ab.',
-    formula:
-        'T ≈ exp(-2κL)\n'
+    formula: 'T ≈ exp(-2κL)\n'
         'κ = √[2m(V - E)] / ℏ',
   ),
   QuantumPhenomenon(
@@ -108,8 +105,7 @@ const List<QuantumPhenomenon> kQuantumPhenomena = <QuantumPhenomenon>[
         'Ort und Impuls eines Teilchens koennen nicht gleichzeitig beliebig '
         'genau gemessen werden. Wenn Delta_x kleiner wird, waechst Delta_p '
         'zwangslaeufig an.',
-    formula:
-        'Δx · Δp ≥ ℏ / 2\n'
+    formula: 'Δx · Δp ≥ ℏ / 2\n'
         '(Heisenberg, 1927)',
   ),
 ];

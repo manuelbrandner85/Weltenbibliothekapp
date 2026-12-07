@@ -1,9 +1,10 @@
 import 'package:flutter/material.dart';
 import '../../config/wb_design.dart';
 import '../../services/push_preferences_service.dart';
-import '../../theme/wb_cinematic_tokens.dart';
 import '../../widgets/cinematic/wb_glass_app_bar.dart';
 import '../../widgets/cinematic/wb_vignette.dart';
+
+import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
 
 /// 🔔 Push Preferences Screen
 ///
@@ -68,7 +69,7 @@ class _PushPreferencesScreenState extends State<PushPreferencesScreen> {
           ),
           const Positioned.fill(child: IgnorePointer(child: WBVignette())),
           _loading
-              ? const Center(child: CircularProgressIndicator())
+              ? const WBLoading()
               : ListView(
                   padding: const EdgeInsets.all(WbDesign.space16),
                   children: [

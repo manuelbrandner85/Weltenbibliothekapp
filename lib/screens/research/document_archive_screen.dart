@@ -15,6 +15,8 @@ import 'package:url_launcher/url_launcher.dart';
 import '../../services/invisible_auth_service.dart';
 import '../../services/supabase_service.dart';
 
+import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
+
 const _accent = Color(0xFFE53935);
 const _bg = Color(0xFF0A0A0A);
 const _surface = Color(0xFF1A0000);
@@ -175,7 +177,7 @@ class _ArchiveTabState extends State<_ArchiveTab> {
         ),
         Expanded(
           child: _loading
-              ? const Center(child: CircularProgressIndicator(color: _accent))
+              ? const WBLoading()
               : _docs.isEmpty
                   ? Center(
                       child: Padding(

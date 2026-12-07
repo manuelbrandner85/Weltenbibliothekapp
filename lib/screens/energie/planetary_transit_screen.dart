@@ -502,9 +502,8 @@ class _PlanetaryTransitScreenState extends State<PlanetaryTransitScreen>
                     style: TextStyle(
                       color: selected ? Colors.white : Colors.white54,
                       fontSize: 12,
-                      fontWeight: selected
-                          ? FontWeight.bold
-                          : FontWeight.normal,
+                      fontWeight:
+                          selected ? FontWeight.bold : FontWeight.normal,
                     ),
                   ),
                 ),
@@ -1017,8 +1016,8 @@ class _PlanetaryTransitScreenState extends State<PlanetaryTransitScreen>
                   phase < 0.03 || phase > 0.97
                       ? '🌑'
                       : phase < 0.5
-                      ? '🌙'
-                      : '🌕',
+                          ? '🌙'
+                          : '🌕',
                   style: const TextStyle(fontSize: 30),
                 ),
               ),
@@ -1256,14 +1255,16 @@ class _PlanetaryTransitScreenState extends State<PlanetaryTransitScreen>
     final phaseKey = phase < 0.25
         ? 'new'
         : phase < 0.5
-        ? 'waxing'
-        : phase < 0.75
-        ? 'full'
-        : 'waning';
+            ? 'waxing'
+            : phase < 0.75
+                ? 'full'
+                : 'waning';
     final Map<String, Map<String, String>> matrix = {
       'new': {
-        'default': 'Neuanfänge liegen in der Luft. Pflanze heute die Samen deiner Wünsche.',
-        'Widder ♈': 'Mutige Impulse erwachen. Beginne etwas Neues mit Entschlossenheit.',
+        'default':
+            'Neuanfänge liegen in der Luft. Pflanze heute die Samen deiner Wünsche.',
+        'Widder ♈':
+            'Mutige Impulse erwachen. Beginne etwas Neues mit Entschlossenheit.',
         'Stier ♉': 'Manifestiere materiellen Wohlstand. Setze konkrete Ziele.',
         'Zwillinge ♊':
             'Neue Gedanken strömen ein. Schreibe deine Visionen auf.',
@@ -1271,7 +1272,8 @@ class _PlanetaryTransitScreenState extends State<PlanetaryTransitScreen>
             'Emotionale Reinigung — lass Altes los und öffne dich für Neues.',
       },
       'waxing': {
-        'default': 'Deine Energie wächst. Nimm aktiv Schritte in Richtung deiner Träume.',
+        'default':
+            'Deine Energie wächst. Nimm aktiv Schritte in Richtung deiner Träume.',
         'Löwe ♌': 'Strahlende Schöpferkraft. Zeige dich der Welt.',
         'Jungfrau ♍': 'Verfeinere deine Pläne mit Präzision und Hingabe.',
         'Waage ♎': 'Suche Harmonie und Balance in allen Beziehungen.',
@@ -1285,7 +1287,8 @@ class _PlanetaryTransitScreenState extends State<PlanetaryTransitScreen>
         'Steinbock ♑':
             'Struktur und Verantwortung — deine Ausdauer zahlt sich aus.',
         'Wassermann ♒': 'Revolutionäre Einsichten. Denke außerhalb der Box.',
-        'Fische ♓': 'Mystische Verbindung zum Universum. Meditation ist jetzt besonders kraftvoll.',
+        'Fische ♓':
+            'Mystische Verbindung zum Universum. Meditation ist jetzt besonders kraftvoll.',
       },
       'waning': {
         'default': 'Loslassen und Reinigen. Räume auf was nicht mehr dient.',

@@ -17,6 +17,8 @@ import '../../widgets/cinematic/wb_ambient_particles.dart';
 import '../../widgets/cinematic/wb_glass_app_bar.dart';
 import '../../widgets/cinematic/wb_vignette.dart';
 
+import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
+
 class TimeCapsuleScreen extends StatefulWidget {
   const TimeCapsuleScreen({super.key});
   @override
@@ -156,9 +158,7 @@ class _TimeCapsuleScreenState extends State<TimeCapsuleScreen>
   @override
   Widget build(BuildContext context) {
     if (_loading) {
-      return Scaffold(
-          backgroundColor: _bg(context),
-          body: Center(child: CircularProgressIndicator(color: _primary)));
+      return Scaffold(backgroundColor: _bg(context), body: const WBLoading());
     }
     final ripe = _capsules
         .where((c) => !c.opened && DateTime.now().isAfter(c.openAt))

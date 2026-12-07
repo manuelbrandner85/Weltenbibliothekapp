@@ -161,7 +161,7 @@ class _RestrictionSheetState extends State<_RestrictionSheet> {
           borderRadius: BorderRadius.vertical(top: Radius.circular(22)),
         ),
         child: _loading
-            ? Center(child: CircularProgressIndicator(color: widget.accent))
+            ? const WBLoading()
             : ListView(
                 controller: scroll,
                 padding: const EdgeInsets.fromLTRB(18, 14, 18, 32),
