@@ -162,7 +162,7 @@ class _MentorHeroCardState extends State<MentorHeroCard>
                         child: Container(
                           width: 64,
                           height: 64,
-                          decoration: BoxDecoration(
+                          decoration: WBBoxDecoration(
                             shape: BoxShape.circle,
                             gradient: RadialGradient(
                               colors: [

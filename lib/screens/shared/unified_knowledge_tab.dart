@@ -1105,7 +1105,7 @@ class _FeaturedCard extends StatelessWidget {
             child: Container(
               width: 110,
               height: 110,
-              decoration: BoxDecoration(
+              decoration: WBBoxDecoration(
                 shape: BoxShape.circle,
                 gradient: RadialGradient(colors: [
                   catColor.withValues(alpha: 0.22),
@@ -1204,7 +1204,7 @@ class _CinematicCard extends StatelessWidget {
             child: Container(
               width: 80,
               height: 80,
-              decoration: BoxDecoration(
+              decoration: WBBoxDecoration(
                 shape: BoxShape.circle,
                 gradient: RadialGradient(colors: [
                   catColor.withValues(alpha: 0.14),

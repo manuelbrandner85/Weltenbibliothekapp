@@ -4,6 +4,7 @@
 /// Falls back to the god's emoji if the asset is missing.
 library;
 
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:flutter/material.dart';
 import 'wb/wb_emoji_icon.dart';
 
@@ -67,7 +68,7 @@ class _GodAuraAvatarState extends State<GodAuraAvatar>
             width: s * 0.86,
             height: s * 0.86,
             alignment: Alignment.center,
-            decoration: BoxDecoration(
+            decoration: WBBoxDecoration(
               shape: BoxShape.circle,
               gradient: RadialGradient(
                 colors: [widget.accent, widget.accent.withValues(alpha: 0.3)],
@@ -95,7 +96,7 @@ class _GodAuraAvatarState extends State<GodAuraAvatar>
               Container(
                 width: s,
                 height: s,
-                decoration: BoxDecoration(
+                decoration: WBBoxDecoration(
                   shape: BoxShape.circle,
                   gradient: RadialGradient(
                     colors: [

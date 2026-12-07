@@ -100,7 +100,7 @@ class _ThemeToggleWidgetState extends State<ThemeToggleWidget>
                   child: Container(
                     width: 48,
                     height: 48,
-                    decoration: BoxDecoration(
+                    decoration: WBBoxDecoration(
                       gradient: RadialGradient(
                         colors: [
                           theme.colorScheme.primary.withValues(alpha: 0.3),

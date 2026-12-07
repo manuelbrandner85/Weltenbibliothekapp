@@ -282,7 +282,7 @@ class _WorldOnboardingScreenState extends State<WorldOnboardingScreen>
             builder: (_, __) => Container(
               width: 140,
               height: 140,
-              decoration: BoxDecoration(
+              decoration: WBBoxDecoration(
                 shape: BoxShape.circle,
                 gradient: RadialGradient(
                   colors: [

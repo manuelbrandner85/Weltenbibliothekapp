@@ -146,7 +146,7 @@ class _NotificationBannerState extends State<_NotificationBanner>
                   Container(
                     width: 36,
                     height: 36,
-                    decoration: BoxDecoration(
+                    decoration: WBBoxDecoration(
                       shape: BoxShape.circle,
                       gradient: RadialGradient(colors: [
                         n.accent.withValues(alpha: 0.6),

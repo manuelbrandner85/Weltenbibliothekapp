@@ -58,6 +58,7 @@ PHOTOS = {
     "materie_werkzeuge": "An open steel tool case lying flat with a magnifier, tweezers and a small torch in foam.",
     "materie_faelle": "A stack of worn cardboard case folders tied with string.",
     "materie_beitraege": "A wooden letterpress type case lying flat with blank lead blocks.",
+    "materie_schreibtisch": "A wide investigator desk seen from the front: closed case files, a brass magnifier lying flat, blank photo prints lying flat, red thread on a cork board behind.",
     "materie_hase": "A small dark bronze hare figurine sitting on its wide round base, upright ears, worn patina.",
     "vorhang_beitraege": "A stack of old letters with a broken red wax seal and a fountain pen lying beside it.",
     "vorhang_livestream": "A vintage brass studio microphone on a heavy round base.",

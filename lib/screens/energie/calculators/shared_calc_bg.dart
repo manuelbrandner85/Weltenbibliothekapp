@@ -2,7 +2,9 @@
 /// Füge ihn als Stack-Basis in jeden Calculator-Screen ein.
 library;
 
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:flutter/material.dart';
+import 'package:weltenbibliothek/theme/wb_cinematic_tokens.dart';
 
 class CalcAnimatedBg extends StatefulWidget {
   final Color primaryColor;
@@ -46,7 +48,8 @@ class _CalcAnimatedBgState extends State<CalcAnimatedBg>
       builder: (context, child) {
         return Stack(
           children: [
-            Container(color: const Color(0xFF06040F)),
+            const Positioned.fill(
+                child: WBAppBarWall(world: WBWorld.energie)),
             // Orb 1 (Primary)
             Positioned(
               top: -80 + _ctrl.value * 40,
@@ -91,7 +94,7 @@ class _Orb extends StatelessWidget {
     return Container(
       width: size,
       height: size,
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(
         shape: BoxShape.circle,
         gradient: RadialGradient(
           colors: [

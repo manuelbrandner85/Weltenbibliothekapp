@@ -98,7 +98,7 @@ class _HumanDesignToolScreenState extends State<HumanDesignToolScreen>
         animation: _bgCtrl,
         builder: (context, child) => Stack(
           children: [
-            Positioned.fill(child: Container(color: _kDarkBg)),
+            const Positioned.fill(child: WBAppBarWall(world: WBWorld.energie)),
             Positioned(
               top: -80 + _bgCtrl.value * 50,
               right: -60,
@@ -1428,7 +1428,7 @@ class _CineOrb extends StatelessWidget {
   Widget build(BuildContext context) => Container(
         width: size,
         height: size,
-        decoration: BoxDecoration(
+        decoration: WBBoxDecoration(
           shape: BoxShape.circle,
           gradient: RadialGradient(
             colors: [

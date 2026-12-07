@@ -81,7 +81,7 @@ class _AuraColorReaderScreenState extends State<AuraColorReaderScreen> {
         // Aura-Visualisierung
         Container(
           height: 200,
-          decoration: BoxDecoration(
+          decoration: WBBoxDecoration(
             shape: BoxShape.circle,
             gradient: RadialGradient(
               colors: [

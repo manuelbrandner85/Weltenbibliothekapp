@@ -62,25 +62,8 @@ class MentorTourScreen extends StatefulWidget {
   State<MentorTourScreen> createState() => _MentorTourScreenState();
 }
 
-class _MentorTourScreenState extends State<MentorTourScreen>
-    with TickerProviderStateMixin {
+class _MentorTourScreenState extends State<MentorTourScreen> {
   int _page = 0; // 0 = welcome, 1 = question
-  late final AnimationController _bgCtrl;
-
-  @override
-  void initState() {
-    super.initState();
-    _bgCtrl = AnimationController(
-      vsync: this,
-      duration: const Duration(seconds: 8),
-    )..repeat(reverse: true);
-  }
-
-  @override
-  void dispose() {
-    _bgCtrl.dispose();
-    super.dispose();
-  }
 
   Future<void> _skip() async {
     await MentorTour.markCompleted();
@@ -108,32 +91,23 @@ class _MentorTourScreenState extends State<MentorTourScreen>
       body: SafeArea(
         child: Stack(
           children: [
-            // Animierter 4-Farben-Hintergrund
+            // Die Bibliothek aus dem Intro
             Positioned.fill(
-              child: AnimatedBuilder(
-                animation: _bgCtrl,
-                builder: (_, __) {
-                  final t = _bgCtrl.value;
-                  return DecoratedBox(
-                    decoration: WBBoxDecoration(
-                      gradient: RadialGradient(
-                        center: Alignment(
-                          -0.3 + 0.6 * t,
-                          -0.3 + 0.6 * (1 - t),
-                        ),
-                        radius: 1.4,
-                        colors: [
-                          const Color(0xFFC9A84C).withValues(alpha: 0.14),
-                          const Color(0xFFA855F7).withValues(alpha: 0.10),
-                          const Color(0xFF3B82F6).withValues(alpha: 0.10),
-                          const Color(0xFF00D4AA).withValues(alpha: 0.12),
-                          const Color(0xFF050310),
-                        ],
-                        stops: const [0.0, 0.3, 0.55, 0.75, 1.0],
-                      ),
-                    ),
-                  );
-                },
+              child: Image.asset(
+                'assets/images/intro_weltenbibliothek.webp',
+                fit: BoxFit.cover,
+                errorBuilder: (_, __, ___) => const SizedBox.shrink(),
+              ),
+            ),
+            const Positioned.fill(
+              child: DecoratedBox(
+                decoration: BoxDecoration(
+                  gradient: LinearGradient(
+                    begin: Alignment.topCenter,
+                    end: Alignment.bottomCenter,
+                    colors: [Color(0x73000000), Color(0xD9000000)],
+                  ),
+                ),
               ),
             ),
             // Skip-Link oben rechts
@@ -178,24 +152,27 @@ class _MentorTourScreenState extends State<MentorTourScreen>
               height: 100,
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
-                gradient: const SweepGradient(
+                gradient: const LinearGradient(
+                  begin: Alignment.topLeft,
+                  end: Alignment.bottomRight,
                   colors: [
-                    Color(0xFF3B82F6),
-                    Color(0xFFA855F7),
-                    Color(0xFFC9A84C),
-                    Color(0xFF00D4AA),
-                    Color(0xFF3B82F6),
+                    Color(0xFFE2C48A),
+                    Color(0xFF7A5A2A),
+                    Color(0xFF3D2B14),
+                    Color(0xFFB08A4C),
                   ],
+                  stops: [0, 0.4, 0.7, 1],
                 ),
-                boxShadow: [
+                boxShadow: const [
                   BoxShadow(
-                    color: const Color(0xFFC9A84C).withValues(alpha: 0.45),
-                    blurRadius: 36,
+                    color: Color(0xB3000000),
+                    blurRadius: 16,
+                    offset: Offset(0, 8),
                   ),
                 ],
               ),
               child: Container(
-                margin: const EdgeInsets.all(10),
+                margin: const EdgeInsets.all(5),
                 decoration: const BoxDecoration(
                   shape: BoxShape.circle,
                   color: Color(0xFF050310),
@@ -244,8 +221,7 @@ class _MentorTourScreenState extends State<MentorTourScreen>
                 shape: WBSlabShape(
                   borderRadius: BorderRadius.circular(14),
                 ),
-                elevation: 10,
-                shadowColor: const Color(0xFFC9A84C).withValues(alpha: 0.4),
+                elevation: 4,
               ),
             ),
           ),

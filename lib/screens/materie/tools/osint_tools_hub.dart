@@ -1,3 +1,4 @@
+import 'package:weltenbibliothek/widgets/wb/wb_remote_picture.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_photo_tile.dart';
 import 'package:flutter/material.dart';
@@ -406,16 +407,17 @@ class _OsintToolsHubState extends State<OsintToolsHub> {
       child: ClipRRect(
         borderRadius: BorderRadius.circular(16),
         child: SizedBox(
-          height: 116,
+          height: 150,
           width: double.infinity,
           child: Stack(
             fit: StackFit.expand,
             children: [
-              Image.asset(
-                'assets/backdrops/recherche_hero.webp',
+              WBRemotePicture(
+                wbToolPhoto('materie_schreibtisch'),
+                width: MediaQuery.sizeOf(context).width,
+                height: 150,
                 fit: BoxFit.cover,
-                errorBuilder: (_, __, ___) =>
-                    const ColoredBox(color: Color(0xFF0A1424)),
+                fallback: const ColoredBox(color: Color(0xFF15161A)),
               ),
               const DecoratedBox(
                 decoration: WBBoxDecoration(
@@ -423,7 +425,7 @@ class _OsintToolsHubState extends State<OsintToolsHub> {
                   gradient: LinearGradient(
                     begin: Alignment.topCenter,
                     end: Alignment.bottomCenter,
-                    colors: [Color(0x3304080F), Color(0xF204080F)],
+                    colors: [Color(0x00000000), Color(0xCC000000)],
                   ),
                 ),
               ),

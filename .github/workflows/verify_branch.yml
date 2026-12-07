@@ -118,7 +118,7 @@ jobs:
   shots:
     if: startsWith(github.ref, 'refs/heads/claude/')
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 50
     steps:
       - uses: actions/checkout@v4
         with:
@@ -140,6 +140,12 @@ jobs:
           timeout 600 flutter test test_shots/survey.dart > survey.txt 2>&1 || true
           grep -E 'Error:|rror •' survey.txt | head -n 8 | sed 's/^ */::warning::/' || true
           tail -n 60 survey.txt
+      - name: Alle Screens mit Beispielprofil (nur zum Ansehen)
+        shell: bash
+        run: |
+          timeout 1700 flutter test test_shots/survey_all.dart > all.txt 2>&1 || true
+          grep -E 'Error:|rror •' all.txt | grep -v google_fonts | head -n 8 | sed 's/^ */::warning::/' || true
+          tail -n 5 all.txt
       - uses: actions/upload-artifact@v4
         with:
           name: shots

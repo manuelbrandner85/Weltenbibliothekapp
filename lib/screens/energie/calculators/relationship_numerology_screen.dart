@@ -483,7 +483,7 @@ class _RelationshipNumerologyScreenState
           width: 38,
           height: 38,
           alignment: Alignment.center,
-          decoration: BoxDecoration(
+          decoration: WBBoxDecoration(
             shape: BoxShape.circle,
             gradient: RadialGradient(
                 colors: [_accent, _accent.withValues(alpha: 0.4)]),

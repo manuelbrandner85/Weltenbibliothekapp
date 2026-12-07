@@ -343,7 +343,7 @@ class _FrequencyGeneratorScreenState extends State<FrequencyGeneratorScreen>
               return Container(
                 width: 48,
                 height: 48,
-                decoration: BoxDecoration(
+                decoration: WBBoxDecoration(
                   shape: BoxShape.circle,
                   gradient: RadialGradient(
                     colors: [

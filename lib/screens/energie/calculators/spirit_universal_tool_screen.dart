@@ -218,7 +218,7 @@ class _SpiritUniversalToolScreenState extends State<SpiritUniversalToolScreen>
         animation: _bgCtrl,
         builder: (context, child) => Stack(
           children: [
-            Positioned.fill(child: Container(color: const Color(0xFF06040F))),
+            const Positioned.fill(child: WBAppBarWall(world: WBWorld.energie)),
             Positioned(
               top: -80 + _bgCtrl.value * 50,
               right: -60,
@@ -1014,7 +1014,7 @@ class _CineOrb extends StatelessWidget {
   Widget build(BuildContext context) => Container(
         width: size,
         height: size,
-        decoration: BoxDecoration(
+        decoration: WBBoxDecoration(
           shape: BoxShape.circle,
           gradient: RadialGradient(colors: [
             color.withValues(alpha: opacity),

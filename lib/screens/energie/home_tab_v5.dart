@@ -90,7 +90,6 @@ class _EnergieHomeTabV5State extends State<EnergieHomeTabV5>
   bool _worldSubscribed = false;
   final _worldSubSvc = WorldSubscriptionService();
   final _scrollCtrl = ScrollController();
-  double _scrollOffset = 0;
   Timer? _liveTimer;
   RealtimeChannel? _channel;
   RealtimeChannel? _notifChannel;
@@ -129,12 +128,6 @@ class _EnergieHomeTabV5State extends State<EnergieHomeTabV5>
       curve: Curves.easeOutCubic,
     );
     _entryCtrl.forward();
-    _scrollCtrl.addListener(() {
-      final newOffset = _scrollCtrl.offset;
-      if ((newOffset - _scrollOffset).abs() > 1.0) {
-        setState(() => _scrollOffset = newOffset);
-      }
-    });
     _loadAll();
     _loadWorldSubscription();
     _loadCosmicData();
@@ -711,30 +704,17 @@ class _EnergieHomeTabV5State extends State<EnergieHomeTabV5>
           height: 220,
           child: Stack(
             children: [
-              // Aura background
-              AnimatedBuilder(
-                animation: _orbitCtrl,
-                builder: (_, __) => CustomPaint(
-                  painter: _AuraPainter(
-                    orbitProgress: _orbitCtrl.value,
-                    auraProgress: _auraCtrl.value,
-                    scrollOffset: _scrollOffset,
-                    color: _purple,
-                  ),
-                  child: const SizedBox.expand(),
-                ),
-              ),
-              // Fade to bg
-              Container(
-                decoration: WBBoxDecoration(
-                  world: WBWorld.energie,
+              // Shade behind the greeting; the photo of the world shows through.
+              const DecoratedBox(
+                decoration: BoxDecoration(
                   gradient: LinearGradient(
                     begin: Alignment.topCenter,
                     end: Alignment.bottomCenter,
-                    colors: [Colors.transparent, _bg],
-                    stops: const [0.45, 1.0],
+                    colors: [Color(0xB3000000), Color(0x59000000), Color(0x00000000)],
+                    stops: [0, 0.65, 1],
                   ),
                 ),
+                child: SizedBox.expand(),
               ),
               // Content
               SafeArea(

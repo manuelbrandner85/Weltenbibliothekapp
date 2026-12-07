@@ -80,7 +80,7 @@ class _EmptyChatOrbState extends State<EmptyChatOrb>
                       Container(
                         width: 140 * scale,
                         height: 140 * scale,
-                        decoration: BoxDecoration(
+                        decoration: WBBoxDecoration(
                           shape: BoxShape.circle,
                           gradient: RadialGradient(
                             colors: [

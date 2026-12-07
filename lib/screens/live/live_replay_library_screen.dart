@@ -662,7 +662,7 @@ class _Orb extends StatelessWidget {
       child: Container(
         width: size,
         height: size,
-        decoration: BoxDecoration(
+        decoration: WBBoxDecoration(
           shape: BoxShape.circle,
           gradient: RadialGradient(
             colors: [

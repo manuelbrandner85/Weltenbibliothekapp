@@ -576,7 +576,7 @@ class _PhotoProgressScreenState extends State<PhotoProgressScreen>
                 builder: (_, __) => Container(
                   width: 80,
                   height: 80,
-                  decoration: BoxDecoration(
+                  decoration: WBBoxDecoration(
                     shape: BoxShape.circle,
                     gradient: RadialGradient(colors: [
                       _accent.withValues(alpha: 0.5 + 0.3 * _glowCtrl.value),

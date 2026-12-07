@@ -15,6 +15,7 @@ class WBRemotePicture extends StatefulWidget {
     required this.height,
     required this.fallback,
     this.fit = BoxFit.contain,
+    this.alignment = Alignment.center,
     this.semanticLabel,
   });
 
@@ -23,6 +24,7 @@ class WBRemotePicture extends StatefulWidget {
   final double height;
   final Widget fallback;
   final BoxFit fit;
+  final Alignment alignment;
   final String? semanticLabel;
 
   @override
@@ -82,6 +84,7 @@ class _WBRemotePictureState extends State<WBRemotePicture> {
         child: Image(
           image: provider,
           fit: widget.fit,
+          alignment: widget.alignment,
           filterQuality: FilterQuality.medium,
           gaplessPlayback: true,
           excludeFromSemantics: label == null,

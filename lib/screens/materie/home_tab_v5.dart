@@ -59,7 +59,6 @@ class _MaterieHomeTabV5State extends State<MaterieHomeTabV5>
   // ── Animations ─────────────────────────────────────────────────────────
   late AnimationController _pulseCtrl;
   late AnimationController _entryCtrl;
-  late AnimationController _particleCtrl;
   late Animation<double> _entryAnim;
 
   // ── Services ───────────────────────────────────────────────────────────
@@ -81,7 +80,6 @@ class _MaterieHomeTabV5State extends State<MaterieHomeTabV5>
   final _scrollCtrl = ScrollController();
   // Real search input -> opens Kaninchenbau with the typed topic.
   final _searchCtrl = TextEditingController();
-  double _scrollOffset = 0;
   Timer? _liveTimer;
   RealtimeChannel? _channel;
   RealtimeChannel? _notifChannel;
@@ -108,19 +106,9 @@ class _MaterieHomeTabV5State extends State<MaterieHomeTabV5>
           ..repeat(reverse: true);
     _entryCtrl = AnimationController(
         vsync: this, duration: const Duration(milliseconds: 1000));
-    _particleCtrl =
-        AnimationController(vsync: this, duration: const Duration(seconds: 8))
-          ..repeat();
     _entryAnim =
         CurvedAnimation(parent: _entryCtrl, curve: Curves.easeOutCubic);
     _entryCtrl.forward();
-    _scrollCtrl.addListener(() {
-      // Nur aktualisieren wenn sich der Offset signifikant ändert (verhindert 60fps rebuilds)
-      final newOffset = _scrollCtrl.offset;
-      if ((newOffset - _scrollOffset).abs() > 1.0) {
-        setState(() => _scrollOffset = newOffset);
-      }
-    });
     _loadAll();
     _loadWorldSubscription();
     _startLive();
@@ -130,7 +118,6 @@ class _MaterieHomeTabV5State extends State<MaterieHomeTabV5>
   void dispose() {
     _pulseCtrl.dispose();
     _entryCtrl.dispose();
-    _particleCtrl.dispose();
     _scrollCtrl.dispose();
     _searchCtrl.dispose();
     _liveTimer?.cancel();
@@ -520,29 +507,17 @@ class _MaterieHomeTabV5State extends State<MaterieHomeTabV5>
           height: 220,
           child: Stack(
             children: [
-              // Animated background
-              AnimatedBuilder(
-                animation: _particleCtrl,
-                builder: (_, __) => CustomPaint(
-                  painter: _CosmosBackgroundPainter(
-                    progress: _particleCtrl.value,
-                    scrollOffset: _scrollOffset,
-                    color: _blue,
-                  ),
-                  child: const SizedBox.expand(),
-                ),
-              ),
-              // Gradient overlay
-              Container(
-                decoration: const WBBoxDecoration(
-                  world: WBWorld.materie,
+              // Shade behind the greeting; the photo of the world shows through.
+              const DecoratedBox(
+                decoration: BoxDecoration(
                   gradient: LinearGradient(
                     begin: Alignment.topCenter,
                     end: Alignment.bottomCenter,
-                    colors: [Colors.transparent, _bg],
-                    stops: [0.5, 1.0],
+                    colors: [Color(0xB3000000), Color(0x59000000), Color(0x00000000)],
+                    stops: [0, 0.65, 1],
                   ),
                 ),
+                child: SizedBox.expand(),
               ),
               // Content
               SafeArea(
@@ -1405,77 +1380,6 @@ class _MaterieHomeTabV5State extends State<MaterieHomeTabV5>
       ),
     );
   }
-}
-
-// ═══════════════════════════════════════════════════════════════════════════
-// COSMOS BACKGROUND PAINTER
-// ═══════════════════════════════════════════════════════════════════════════
-class _CosmosBackgroundPainter extends CustomPainter {
-  final double progress;
-  final double scrollOffset;
-  final Color color;
-
-  _CosmosBackgroundPainter({
-    required this.progress,
-    required this.scrollOffset,
-    required this.color,
-  });
-
-  static final List<Offset> _stars = List.generate(40, (i) {
-    final rng = math.Random(i * 7 + 13);
-    return Offset(rng.nextDouble(), rng.nextDouble());
-  });
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    // Deep background
-    final bgPaint = Paint()
-      ..shader = LinearGradient(
-        begin: Alignment.topLeft,
-        end: Alignment.bottomRight,
-        colors: [
-          const Color(0xFF040A18),
-          const Color(0xFF060D20),
-          const Color(0xFF08101A),
-        ],
-      ).createShader(Rect.fromLTWH(0, 0, size.width, size.height));
-    canvas.drawRect(Rect.fromLTWH(0, 0, size.width, size.height), bgPaint);
-
-    // Animated nebula glow
-    final nebulaPaint = Paint()
-      ..color = color.withValues(
-          alpha: 0.06 + math.sin(progress * math.pi * 2) * 0.03)
-      ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 60);
-    canvas.drawCircle(
-      Offset(size.width * 0.3, size.height * 0.4),
-      size.width * 0.5,
-      nebulaPaint,
-    );
-    canvas.drawCircle(
-      Offset(size.width * 0.8, size.height * 0.2),
-      size.width * 0.3,
-      nebulaPaint..color = const Color(0xFF7C4DFF).withValues(alpha: 0.04),
-    );
-
-    // Stars
-    final starPaint = Paint()..color = Colors.white;
-    for (var i = 0; i < _stars.length; i++) {
-      final s = _stars[i];
-      final twinkle = math.sin(progress * math.pi * 2 + i * 0.7);
-      final alpha = (0.2 + twinkle * 0.15).clamp(0.05, 0.4);
-      final radius = 1.0 + (i % 3) * 0.5;
-      starPaint.color = Colors.white.withValues(alpha: alpha);
-      canvas.drawCircle(
-        Offset(s.dx * size.width, s.dy * size.height - scrollOffset * 0.15),
-        radius,
-        starPaint,
-      );
-    }
-  }
-
-  @override
-  bool shouldRepaint(_CosmosBackgroundPainter old) =>
-      old.progress != progress || old.scrollOffset != scrollOffset;
 }
 
 // ═══════════════════════════════════════════════════════════════════════════

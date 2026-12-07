@@ -414,7 +414,7 @@ class _VirgilPanelState extends State<VirgilPanel>
             child: Container(
               width: 22,
               height: 22,
-              decoration: BoxDecoration(
+              decoration: WBBoxDecoration(
                 shape: BoxShape.circle,
                 gradient: RadialGradient(
                   colors: [

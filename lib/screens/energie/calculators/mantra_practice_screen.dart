@@ -738,7 +738,7 @@ class _CineOrb extends StatelessWidget {
       child: Container(
         width: size,
         height: size,
-        decoration: BoxDecoration(
+        decoration: WBBoxDecoration(
           shape: BoxShape.circle,
           gradient: RadialGradient(colors: [
             color.withValues(alpha: opacity),

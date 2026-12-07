@@ -629,7 +629,7 @@ class _PortalHomeScreenState extends State<PortalHomeScreen>
                     child: Container(
                       width: 80,
                       height: 80,
-                      decoration: BoxDecoration(
+                      decoration: WBBoxDecoration(
                         shape: BoxShape.circle,
                         gradient: RadialGradient(
                           colors: [
@@ -1473,7 +1473,7 @@ class _PortalHomeScreenState extends State<PortalHomeScreen>
                         initialTurn: index * 0.23,
                         secondsPerTurn: 24 + index * 3,
                         placeholder: Container(
-                          decoration: BoxDecoration(
+                          decoration: WBBoxDecoration(
                             shape: BoxShape.circle,
                             gradient: RadialGradient(
                               colors: [

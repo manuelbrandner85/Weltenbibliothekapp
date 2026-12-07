@@ -634,7 +634,7 @@ class _RunesOracleScreenState extends State<RunesOracleScreen>
                   builder: (_, __) => Container(
                     width: 60,
                     height: 60,
-                    decoration: BoxDecoration(
+                    decoration: WBBoxDecoration(
                       shape: BoxShape.circle,
                       gradient: RadialGradient(colors: [
                         _accent.withValues(alpha: 0.5 + 0.3 * _glowCtrl.value),

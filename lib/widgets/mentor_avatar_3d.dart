@@ -13,6 +13,7 @@
 ///     helix, icosahedron) built once and cached.
 library;
 
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
@@ -304,7 +305,7 @@ class MentorLightBeing extends StatelessWidget {
           Container(
             width: size,
             height: size,
-            decoration: BoxDecoration(
+            decoration: WBBoxDecoration(
               shape: BoxShape.circle,
               gradient: RadialGradient(
                 colors: [

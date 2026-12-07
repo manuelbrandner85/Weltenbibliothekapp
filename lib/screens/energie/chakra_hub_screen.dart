@@ -259,7 +259,7 @@ class _ChakraHubScreenState extends State<ChakraHubScreen>
         builder: (context, _) {
           return Stack(
             children: [
-              const Positioned.fill(child: ColoredBox(color: _bg)),
+              const Positioned.fill(child: WBAppBarWall(world: WBWorld.energie)),
               // Ambient glow top-right
               Positioned(
                 top: -80 + _bgCtrl.value * 40,
@@ -958,7 +958,7 @@ class _AmbientOrb extends StatelessWidget {
     return Container(
       width: size,
       height: size,
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(
         shape: BoxShape.circle,
         gradient: RadialGradient(
           colors: [

@@ -79,7 +79,7 @@ class KnowledgeCardModern extends StatelessWidget {
                   child: Container(
                     width: 150,
                     height: 150,
-                    decoration: BoxDecoration(
+                    decoration: WBBoxDecoration(
                       shape: BoxShape.circle,
                       gradient: RadialGradient(
                         colors: [

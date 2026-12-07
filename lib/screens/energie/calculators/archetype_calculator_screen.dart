@@ -150,9 +150,7 @@ class _ArchetypeCalculatorScreenState extends State<ArchetypeCalculatorScreen>
           return Stack(
             children: [
               // Dark base
-              const Positioned.fill(
-                child: ColoredBox(color: Color(0xFF06040F)),
-              ),
+              const Positioned.fill(child: WBAppBarWall(world: WBWorld.energie)),
               // Ambient Orb 1 — Lila oben links
               Positioned(
                 top: -80 + _bgCtrl.value * 40,
@@ -252,7 +250,7 @@ class _ArchetypeCalculatorScreenState extends State<ArchetypeCalculatorScreen>
           Container(
             width: 64,
             height: 64,
-            decoration: BoxDecoration(
+            decoration: WBBoxDecoration(
               shape: BoxShape.circle,
               gradient: RadialGradient(
                 colors: [
@@ -1175,7 +1173,7 @@ class _CineOrb extends StatelessWidget {
   Widget build(BuildContext context) => Container(
         width: size,
         height: size,
-        decoration: BoxDecoration(
+        decoration: WBBoxDecoration(
           shape: BoxShape.circle,
           gradient: RadialGradient(
             colors: [

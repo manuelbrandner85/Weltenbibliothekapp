@@ -22,7 +22,7 @@ import '../../../widgets/wb_empty_text.dart';
 const _kPrimary = Color(0xFF1A237E); // Dunkelblau
 const _kSecondary = Color(0xFFFFD54F); // Gold
 // Legacy alias:
-const _kIndigo = _kPrimary;
+const _kIndigo = Color(0xFFB9A6E8);
 const _kDarkBg = Color(0xFF06040F);
 const _kCardBg = Color(0xFF0D0D22);
 const _kBorder = Color(0xFF1A1A3E);
@@ -98,7 +98,7 @@ class _NatalChartToolScreenState extends State<NatalChartToolScreen>
         animation: _bgCtrl,
         builder: (context, child) => Stack(
           children: [
-            Positioned.fill(child: Container(color: _kDarkBg)),
+            const Positioned.fill(child: WBAppBarWall(world: WBWorld.energie)),
             Positioned(
               top: -80 + _bgCtrl.value * 50,
               right: -60,
@@ -1374,7 +1374,7 @@ class _CineOrb extends StatelessWidget {
   Widget build(BuildContext context) => Container(
         width: size,
         height: size,
-        decoration: BoxDecoration(
+        decoration: WBBoxDecoration(
           shape: BoxShape.circle,
           gradient: RadialGradient(
             colors: [

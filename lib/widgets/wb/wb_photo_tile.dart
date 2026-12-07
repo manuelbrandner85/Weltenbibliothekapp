@@ -66,6 +66,7 @@ class WBPhotoTile extends StatelessWidget {
                       width: box.maxWidth,
                       height: box.maxHeight,
                       fit: BoxFit.cover,
+                      alignment: const Alignment(0, 0.6),
                       fallback: Center(
                         child: Icon(icon, color: Colors.white54, size: 30),
                       ),

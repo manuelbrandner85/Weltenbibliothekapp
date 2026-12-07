@@ -559,7 +559,7 @@ class _ShamanicGuidedJourneyScreenState
               child: Container(
                 width: 120,
                 height: 120,
-                decoration: BoxDecoration(
+                decoration: WBBoxDecoration(
                   shape: BoxShape.circle,
                   gradient: RadialGradient(
                     colors: [
@@ -693,7 +693,7 @@ class _ShamanicGuidedJourneyScreenState
             builder: (_, __) => Container(
               width: 100,
               height: 100,
-              decoration: BoxDecoration(
+              decoration: WBBoxDecoration(
                 shape: BoxShape.circle,
                 gradient: RadialGradient(colors: [
                   _gold.withValues(

@@ -292,7 +292,7 @@ class _CrystalLibraryScreenState extends State<CrystalLibraryScreen>
                 child: Container(
                   width: 100,
                   height: 100,
-                  decoration: BoxDecoration(
+                  decoration: WBBoxDecoration(
                     shape: BoxShape.circle,
                     gradient: RadialGradient(
                       colors: [

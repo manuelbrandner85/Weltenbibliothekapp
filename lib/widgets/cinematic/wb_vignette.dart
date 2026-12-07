@@ -41,8 +41,8 @@ class _VignetteImpl extends StatelessWidget {
             radius: 1.05,
             colors: [
               Colors.transparent,
-              edgeColor.withValues(alpha: isLight ? 0.30 : 0.55),
-              edgeColor.withValues(alpha: isLight ? 0.65 : 0.92),
+              edgeColor.withValues(alpha: isLight ? 0.30 : 0.22),
+              edgeColor.withValues(alpha: isLight ? 0.65 : 0.5),
             ],
             stops: const [0.55, 0.85, 1.0],
           ),

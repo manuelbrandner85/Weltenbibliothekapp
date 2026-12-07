@@ -216,7 +216,54 @@ class WBBoxDecoration extends BoxDecoration {
     final plain = super.createBoxPainter(onChanged);
     if (_isKey) return _KeyPainter(this, plain);
     if (_hasMaterial) return _SlabPainter(this, plain, onChanged);
-    return _isWall ? _WallPainter(this, plain, onChanged) : plain;
+    if (_isWall) return _WallPainter(this, plain, onChanged);
+    return _isWash ? _WashPainter(this, plain) : plain;
+  }
+
+  /// Coloured light without rim: an orb or a colour wash behind a page.
+  /// Black scrims stay as they are.
+  bool get _isWash =>
+      gradient != null &&
+      border == null &&
+      borderRadius == null &&
+      image == null &&
+      boxShadow == null &&
+      backgroundBlendMode == null &&
+      gradient!.colors.any((c) =>
+          c.a > 0.02 && math.max(c.r, math.max(c.g, c.b)) > 0.22);
+}
+
+/// Large colour washes become a faint light on the wall behind them; small
+/// ones (icons, discs) stay as they are.
+class _WashPainter extends BoxPainter {
+  _WashPainter(this.d, this.plain);
+
+  final WBBoxDecoration d;
+  final BoxPainter plain;
+  BoxPainter? _faint;
+
+  @override
+  void paint(Canvas canvas, Offset offset, ImageConfiguration configuration) {
+    final size = configuration.size!;
+    final large = d.shape == BoxShape.circle
+        ? size.shortestSide >= 150 && d.gradient!.colors.last.a < 0.05
+        : size.width >= 300 && size.height >= 300;
+    if (!WBMaterialImages.enabled || !large) {
+      plain.paint(canvas, offset, configuration);
+      return;
+    }
+    (_faint ??= BoxDecoration(
+      gradient: d.gradient!.scale(0.35),
+      shape: d.shape,
+    ).createBoxPainter())
+        .paint(canvas, offset, configuration);
+  }
+
+  @override
+  void dispose() {
+    _faint?.dispose();
+    plain.dispose();
+    super.dispose();
   }
 }
 

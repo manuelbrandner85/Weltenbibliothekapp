@@ -422,7 +422,7 @@ class _AstralJournalScreenState extends State<AstralJournalScreen>
           child: Container(
             width: 280,
             height: 280,
-            decoration: BoxDecoration(
+            decoration: WBBoxDecoration(
               shape: BoxShape.circle,
               gradient: RadialGradient(
                 colors: [
@@ -440,7 +440,7 @@ class _AstralJournalScreenState extends State<AstralJournalScreen>
           child: Container(
             width: 240,
             height: 240,
-            decoration: BoxDecoration(
+            decoration: WBBoxDecoration(
               shape: BoxShape.circle,
               gradient: RadialGradient(
                 colors: [
@@ -458,7 +458,7 @@ class _AstralJournalScreenState extends State<AstralJournalScreen>
           child: Container(
             width: 180,
             height: 180,
-            decoration: BoxDecoration(
+            decoration: WBBoxDecoration(
               shape: BoxShape.circle,
               gradient: RadialGradient(
                 colors: [

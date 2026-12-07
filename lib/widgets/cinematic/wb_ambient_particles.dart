@@ -59,7 +59,8 @@ class _WBAmbientParticlesState extends State<WBAmbientParticles>
           builder: (context, _) => CustomPaint(
             painter: _ParticlePainter(
               particles: _particles,
-              color: palette.primary,
+              color: Color.lerp(palette.primary,
+                  const Color(0xFFD8CDB8), 0.75)!,
               time: _ctrl.value,
               maxRadius: widget.maxRadius,
               speed: widget.speed,
@@ -118,11 +119,11 @@ class _ParticlePainter extends CustomPainter {
       final px = ((p.x + p.dx * t) % 1.0) * size.width;
       final py = ((p.y + p.dy * t) % 1.0) * size.height;
       final alpha =
-          (0.15 + 0.25 * sin(time * 2 * pi + p.phase)).clamp(0.0, 1.0);
+          (0.07 + 0.13 * sin(time * 2 * pi + p.phase)).clamp(0.0, 1.0);
       final r = p.radius * (0.6 + 0.4 * sin(time * 2 * pi * 0.5 + p.phase));
 
       paint.color = color.withValues(alpha: alpha);
-      canvas.drawCircle(Offset(px, py), r.clamp(0.3, maxRadius), paint);
+      canvas.drawCircle(Offset(px, py), (r * 0.6).clamp(0.3, maxRadius), paint);
     }
   }
 

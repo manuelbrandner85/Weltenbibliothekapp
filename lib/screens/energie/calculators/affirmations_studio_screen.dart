@@ -484,7 +484,7 @@ class _AffirmationsStudioScreenState extends State<AffirmationsStudioScreen>
                 return Container(
                   width: 100,
                   height: 100,
-                  decoration: BoxDecoration(
+                  decoration: WBBoxDecoration(
                     shape: BoxShape.circle,
                     gradient: RadialGradient(
                       colors: [

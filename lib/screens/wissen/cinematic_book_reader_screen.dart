@@ -537,7 +537,7 @@ class _CinematicBookReaderScreenState extends State<CinematicBookReaderScreen>
       child: Container(
         width: size,
         height: size,
-        decoration: BoxDecoration(
+        decoration: WBBoxDecoration(
           shape: BoxShape.circle,
           gradient: RadialGradient(
             colors: [color, color.withValues(alpha: 0.0)],

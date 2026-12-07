@@ -1,0 +1,440 @@
+// Pictures of every screen that opens without arguments, with a sample
+// profile and without a backend. Looking aid, not a check:
+// flutter test test_shots/survey_all.dart || true
+import 'dart:convert';
+import 'dart:io';
+import 'dart:ui' as ui;
+
+import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:google_fonts/google_fonts.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
+import 'package:weltenbibliothek/config/enhanced_app_themes.dart';
+import 'package:weltenbibliothek/screens/achievements_screen.dart' as s0;
+import 'package:weltenbibliothek/screens/bookmark_collections_screen.dart' as s1;
+import 'package:weltenbibliothek/screens/cloudflare_notification_settings_screen.dart' as s2;
+import 'package:weltenbibliothek/screens/daily_challenges_screen.dart' as s3;
+import 'package:weltenbibliothek/screens/energie/achievements_screen.dart' as s4;
+import 'package:weltenbibliothek/screens/energie/astral_journal_screen.dart' as s5;
+import 'package:weltenbibliothek/screens/energie/calculators/affirmations_studio_screen.dart' as s6;
+import 'package:weltenbibliothek/screens/energie/calculators/akasha_chronicle_screen.dart' as s7;
+import 'package:weltenbibliothek/screens/energie/calculators/ancestral_work_tool_screen.dart' as s8;
+import 'package:weltenbibliothek/screens/energie/calculators/animated_sacred_geometry_screen.dart' as s9;
+import 'package:weltenbibliothek/screens/energie/calculators/archetype_calculator_screen.dart' as s10;
+import 'package:weltenbibliothek/screens/energie/calculators/archetype_quiz_screen.dart' as s11;
+import 'package:weltenbibliothek/screens/energie/calculators/audio_body_scan_screen.dart' as s12;
+import 'package:weltenbibliothek/screens/energie/calculators/audio_meditation_screen.dart' as s13;
+import 'package:weltenbibliothek/screens/energie/calculators/aura_quiz_screen.dart' as s14;
+import 'package:weltenbibliothek/screens/energie/calculators/bind_rune_screen.dart' as s15;
+import 'package:weltenbibliothek/screens/energie/calculators/biorhythm_chart_screen.dart' as s16;
+import 'package:weltenbibliothek/screens/energie/calculators/biorhythm_compatibility_screen.dart' as s17;
+import 'package:weltenbibliothek/screens/energie/calculators/birth_chart_360_screen.dart' as s18;
+import 'package:weltenbibliothek/screens/energie/calculators/birthstone_matcher_screen.dart' as s19;
+import 'package:weltenbibliothek/screens/energie/calculators/body_scan_tool_screen.dart' as s20;
+import 'package:weltenbibliothek/screens/energie/calculators/chakra_calculator_screen.dart' as s21;
+import 'package:weltenbibliothek/screens/energie/calculators/crystal_combiner_screen.dart' as s22;
+import 'package:weltenbibliothek/screens/energie/calculators/crystal_finder_screen.dart' as s23;
+import 'package:weltenbibliothek/screens/energie/calculators/dream_interpretation_tool_screen.dart' as s24;
+import 'package:weltenbibliothek/screens/energie/calculators/dream_pattern_analysis_screen.dart' as s25;
+import 'package:weltenbibliothek/screens/energie/calculators/epigenetik_coach_screen.dart' as s26;
+import 'package:weltenbibliothek/screens/energie/calculators/everyday_numerology_screen.dart' as s27;
+import 'package:weltenbibliothek/screens/energie/calculators/family_tree_screen.dart' as s28;
+import 'package:weltenbibliothek/screens/energie/calculators/galdr_meditation_screen.dart' as s29;
+import 'package:weltenbibliothek/screens/energie/calculators/gematria_calculator_screen.dart' as s30;
+import 'package:weltenbibliothek/screens/energie/calculators/god_oracle_chat_screen.dart' as s31;
+import 'package:weltenbibliothek/screens/energie/calculators/hermetic_calculator_screen.dart' as s32;
+import 'package:weltenbibliothek/screens/energie/calculators/hermetic_reality_check_screen.dart' as s33;
+import 'package:weltenbibliothek/screens/energie/calculators/human_design_bodygraph_screen.dart' as s34;
+import 'package:weltenbibliothek/screens/energie/calculators/human_design_tool_screen.dart' as s35;
+import 'package:weltenbibliothek/screens/energie/calculators/iching_oracle_screen.dart' as s36;
+import 'package:weltenbibliothek/screens/energie/calculators/kabbalah_calculator_screen.dart' as s37;
+import 'package:weltenbibliothek/screens/energie/calculators/lernreihen_index_screen.dart' as s38;
+import 'package:weltenbibliothek/screens/energie/calculators/mantra_guide_screen.dart' as s39;
+import 'package:weltenbibliothek/screens/energie/calculators/mantra_practice_screen.dart' as s40;
+import 'package:weltenbibliothek/screens/energie/calculators/moon_calendar_tool_screen.dart' as s41;
+import 'package:weltenbibliothek/screens/energie/calculators/my_crystals_screen.dart' as s42;
+import 'package:weltenbibliothek/screens/energie/calculators/natal_chart_tool_screen.dart' as s43;
+import 'package:weltenbibliothek/screens/energie/calculators/new_spirit_tool_screens.dart' as s44;
+import 'package:weltenbibliothek/screens/energie/calculators/numerology_calculator_screen.dart' as s45;
+import 'package:weltenbibliothek/screens/energie/calculators/numerology_quiz_screen.dart' as s46;
+import 'package:weltenbibliothek/screens/energie/calculators/pendulum_oracle_screen.dart' as s47;
+import 'package:weltenbibliothek/screens/energie/calculators/relationship_numerology_screen.dart' as s48;
+import 'package:weltenbibliothek/screens/energie/calculators/runes_oracle_screen.dart' as s49;
+import 'package:weltenbibliothek/screens/energie/calculators/sacred_geometry_constructor_screen.dart' as s50;
+import 'package:weltenbibliothek/screens/energie/calculators/sacred_symbols_screen.dart' as s51;
+import 'package:weltenbibliothek/screens/energie/calculators/shamanic_guided_journey_screen.dart' as s52;
+import 'package:weltenbibliothek/screens/energie/calculators/shamanic_journey_tool_screen.dart' as s53;
+import 'package:weltenbibliothek/screens/energie/calculators/soul_contract_tool_screen.dart' as s54;
+import 'package:weltenbibliothek/screens/energie/calculators/spirit_profile_screen.dart' as s55;
+import 'package:weltenbibliothek/screens/energie/calculators/synastry_chart_screen.dart' as s56;
+import 'package:weltenbibliothek/screens/energie/calculators/tarot_lexicon_screen.dart' as s57;
+import 'package:weltenbibliothek/screens/energie/calculators/tarot_oracle_screen.dart' as s58;
+import 'package:weltenbibliothek/screens/energie/calculators/tarot_spreads_screen.dart' as s59;
+import 'package:weltenbibliothek/screens/energie/calculators/transformation_journey_screen.dart' as s60;
+import 'package:weltenbibliothek/screens/energie/chakra_history_screen.dart' as s61;
+import 'package:weltenbibliothek/screens/energie/chakra_hub_screen.dart' as s62;
+import 'package:weltenbibliothek/screens/energie/chakra_scan_screen.dart' as s63;
+import 'package:weltenbibliothek/screens/energie/crystal_library_screen.dart' as s64;
+import 'package:weltenbibliothek/screens/energie/dream_journal_screen.dart' as s65;
+import 'package:weltenbibliothek/screens/energie/energie_community_tab_modern.dart' as s66;
+import 'package:weltenbibliothek/screens/energie/energie_karte_tab_pro.dart' as s67;
+import 'package:weltenbibliothek/screens/energie/energie_recherche_screen.dart' as s68;
+import 'package:weltenbibliothek/screens/energie/frequency_generator_screen.dart' as s69;
+import 'package:weltenbibliothek/screens/energie/meditation_timer_screen.dart' as s70;
+import 'package:weltenbibliothek/screens/energie/moon_journal_screen.dart' as s71;
+import 'package:weltenbibliothek/screens/energie/notification_settings_screen.dart' as s72;
+import 'package:weltenbibliothek/screens/energie/planetary_transit_screen.dart' as s73;
+import 'package:weltenbibliothek/screens/energie/spirit_tab_modern.dart' as s74;
+import 'package:weltenbibliothek/screens/energie/tools/cosmic_energy_tools.dart' as s75;
+import 'package:weltenbibliothek/screens/enhanced_profile_screen.dart' as s76;
+import 'package:weltenbibliothek/screens/leaderboard_screen.dart' as s77;
+import 'package:weltenbibliothek/screens/materie/community_tab_modern.dart' as s78;
+import 'package:weltenbibliothek/screens/materie/critical_health_screen.dart' as s79;
+import 'package:weltenbibliothek/screens/materie/event_predictor_screen.dart' as s80;
+import 'package:weltenbibliothek/screens/materie/image_forensics_screen.dart' as s81;
+import 'package:weltenbibliothek/screens/materie/kaninchenbau/kaninchenbau_screen.dart' as s82;
+import 'package:weltenbibliothek/screens/materie/kaninchenbau/screens/investigation_board_screen.dart' as s83;
+import 'package:weltenbibliothek/screens/materie/kaninchenbau/screens/my_investigations_screen.dart' as s84;
+import 'package:weltenbibliothek/screens/materie/materie_karte_tab_pro.dart' as s85;
+import 'package:weltenbibliothek/screens/materie/power_network_mapper_screen.dart' as s86;
+import 'package:weltenbibliothek/screens/materie/propaganda_detector_screen.dart' as s87;
+import 'package:weltenbibliothek/screens/materie/recherche_screen.dart' as s88;
+import 'package:weltenbibliothek/screens/materie/search_history_screen.dart' as s89;
+import 'package:weltenbibliothek/screens/materie/tools/ai_detector_tool.dart' as s90;
+import 'package:weltenbibliothek/screens/materie/tools/conflict_database_screen.dart' as s91;
+import 'package:weltenbibliothek/screens/materie/tools/country_compare_tool.dart' as s92;
+import 'package:weltenbibliothek/screens/materie/tools/crypto_tracker_tool.dart' as s93;
+import 'package:weltenbibliothek/screens/materie/tools/cyber_threat_feed_screen.dart' as s94;
+import 'package:weltenbibliothek/screens/materie/tools/domain_osint_tool.dart' as s95;
+import 'package:weltenbibliothek/screens/materie/tools/economic_indicators_screen.dart' as s96;
+import 'package:weltenbibliothek/screens/materie/tools/email_osint_tool.dart' as s97;
+import 'package:weltenbibliothek/screens/materie/tools/eu_parliament_tracker_screen.dart' as s98;
+import 'package:weltenbibliothek/screens/materie/tools/flight_tracker_screen.dart' as s99;
+import 'package:weltenbibliothek/screens/materie/tools/gdelt_tone_screen.dart' as s100;
+import 'package:weltenbibliothek/screens/materie/tools/geo_analysis_tool.dart' as s101;
+import 'package:weltenbibliothek/screens/materie/tools/image_analysis_tool.dart' as s102;
+import 'package:weltenbibliothek/screens/materie/tools/internet_outages_screen.dart' as s103;
+import 'package:weltenbibliothek/screens/materie/tools/ip_osint_tool.dart' as s104;
+import 'package:weltenbibliothek/screens/materie/tools/manipulation_analysis_screen.dart' as s105;
+import 'package:weltenbibliothek/screens/materie/tools/osint_tools_hub.dart' as s106;
+import 'package:weltenbibliothek/screens/materie/tools/person_osint_tool.dart' as s107;
+import 'package:weltenbibliothek/screens/materie/tools/phone_osint_tool.dart' as s108;
+import 'package:weltenbibliothek/screens/materie/tools/power_network_explorer_screen.dart' as s109;
+import 'package:weltenbibliothek/screens/materie/tools/prediction_markets_screen.dart' as s110;
+import 'package:weltenbibliothek/screens/materie/tools/propaganda_compare_screen.dart' as s111;
+import 'package:weltenbibliothek/screens/materie/tools/study_analyst_screen.dart' as s112;
+import 'package:weltenbibliothek/screens/materie/tools/travel_advisories_screen.dart' as s113;
+import 'package:weltenbibliothek/screens/materie/tools/version_watcher_screen.dart' as s114;
+import 'package:weltenbibliothek/screens/materie/tools/world_event_radar_screen.dart' as s115;
+import 'package:weltenbibliothek/screens/materie/ufo_sightings_screen.dart' as s116;
+import 'package:weltenbibliothek/screens/mentor_tour_screen.dart' as s117;
+import 'package:weltenbibliothek/screens/portal_home_screen.dart' as s118;
+import 'package:weltenbibliothek/screens/profile_settings_screen.dart' as s119;
+import 'package:weltenbibliothek/screens/research/additional_sources_screen.dart' as s120;
+import 'package:weltenbibliothek/screens/research/cross_reference_screen.dart' as s121;
+import 'package:weltenbibliothek/screens/research/document_archive_screen.dart' as s122;
+import 'package:weltenbibliothek/screens/research/epstein_files_simple.dart' as s123;
+import 'package:weltenbibliothek/screens/research/research_hub_screen.dart' as s124;
+import 'package:weltenbibliothek/screens/research/timeline_screen.dart' as s125;
+import 'package:weltenbibliothek/screens/settings/notification_settings_screen.dart' as s126;
+import 'package:weltenbibliothek/screens/settings/push_preferences_screen.dart' as s127;
+import 'package:weltenbibliothek/screens/shared/artifact_collection_screen.dart' as s128;
+import 'package:weltenbibliothek/screens/shared/avatar_screen.dart' as s129;
+import 'package:weltenbibliothek/screens/shared/bookmarks_screen.dart' as s130;
+import 'package:weltenbibliothek/screens/shared/destiny_card_screen.dart' as s131;
+import 'package:weltenbibliothek/screens/shared/global_bookmarks_screen.dart' as s132;
+import 'package:weltenbibliothek/screens/shared/global_profile_dashboard.dart' as s133;
+import 'package:weltenbibliothek/screens/shared/guild_list_screen.dart' as s134;
+import 'package:weltenbibliothek/screens/shared/onboarding_enhanced_screen.dart' as s135;
+import 'package:weltenbibliothek/screens/shared/onboarding_screen.dart' as s136;
+import 'package:weltenbibliothek/screens/shared/secret_library_screen.dart' as s137;
+import 'package:weltenbibliothek/screens/shared/update_history_screen.dart' as s138;
+import 'package:weltenbibliothek/screens/spirit/spirit_tools_mega_screen.dart' as s139;
+import 'package:weltenbibliothek/screens/ursprung/quantenphysik_screen.dart' as s140;
+import 'package:weltenbibliothek/screens/ursprung/tools/breath_hold_timer_screen.dart' as s141;
+import 'package:weltenbibliothek/screens/ursprung/tools/breathmaster_screen.dart' as s142;
+import 'package:weltenbibliothek/screens/ursprung/tools/frequency_generator_screen.dart' as s143;
+import 'package:weltenbibliothek/screens/ursprung/tools/gateway_room_screen.dart' as s144;
+import 'package:weltenbibliothek/screens/ursprung/tools/origin_tools.dart' as s145;
+import 'package:weltenbibliothek/screens/ursprung/tools/reality_architect_screen.dart' as s146;
+import 'package:weltenbibliothek/screens/ursprung/tools/rv_trainer_screen.dart' as s147;
+import 'package:weltenbibliothek/screens/ursprung/ursprung_chat_tab.dart' as s148;
+import 'package:weltenbibliothek/screens/ursprung/ursprung_community_tab.dart' as s149;
+import 'package:weltenbibliothek/screens/ursprung/ursprung_home_tab.dart' as s150;
+import 'package:weltenbibliothek/screens/ursprung/ursprung_map_tab.dart' as s151;
+import 'package:weltenbibliothek/screens/ursprung/ursprung_modules_screen.dart' as s152;
+import 'package:weltenbibliothek/screens/ursprung/ursprung_research_tab.dart' as s153;
+import 'package:weltenbibliothek/screens/ursprung/ursprung_timeline_screen.dart' as s154;
+import 'package:weltenbibliothek/screens/vorhang/tools/koerpersprache_decoder_screen.dart' as s155;
+import 'package:weltenbibliothek/screens/vorhang/tools/power_tools.dart' as s156;
+import 'package:weltenbibliothek/screens/vorhang/vorhang_community_tab.dart' as s157;
+import 'package:weltenbibliothek/screens/vorhang/vorhang_home_tab.dart' as s158;
+import 'package:weltenbibliothek/screens/vorhang/vorhang_map_tab.dart' as s159;
+import 'package:weltenbibliothek/screens/vorhang/vorhang_modules_screen.dart' as s160;
+import 'package:weltenbibliothek/screens/vorhang/vorhang_research_tab.dart' as s161;
+import 'package:weltenbibliothek/screens/vorhang/vorhang_symbol_decoder_screen.dart' as s162;
+import 'package:weltenbibliothek/screens/vorhang_modul_screen.dart' as s163;
+
+Future<void> _font(String family, String file) async {
+  final bytes = File('${Platform.environment['FLUTTER_ROOT']}'
+          '/bin/cache/artifacts/material_fonts/$file')
+      .readAsBytesSync();
+  await (FontLoader(family)..addFont(Future.value(ByteData.sublistView(bytes))))
+      .load();
+}
+
+void main() {
+  final screens = <String, Widget Function()>{
+    'achievements': () => const s0.AchievementsScreen(),
+    'bookmark_collections': () => const s1.BookmarkCollectionsScreen(),
+    'cloudflare_notification_settings': () => const s2.CloudflareNotificationSettingsScreen(),
+    'daily_challenges': () => const s3.DailyChallengesScreen(),
+    'achievements_achievementsscreen': () => const s4.AchievementsScreen(),
+    'astral_journal': () => const s5.AstralJournalScreen(),
+    'affirmations_studio': () => const s6.AffirmationsStudioScreen(),
+    'akasha_chronicle': () => const s7.AkashaChronicleScreen(),
+    'ancestral_work_tool': () => const s8.AncestralWorkToolScreen(),
+    'animated_sacred_geometry': () => const s9.AnimatedSacredGeometryScreen(),
+    'archetype_calculator': () => const s10.ArchetypeCalculatorScreen(),
+    'archetype_quiz': () => const s11.ArchetypeQuizScreen(),
+    'audio_body_scan': () => const s12.AudioBodyScanScreen(),
+    'audio_meditation': () => const s13.AudioMeditationScreen(),
+    'aura_quiz': () => const s14.AuraQuizScreen(),
+    'bind_rune': () => const s15.BindRuneScreen(),
+    'biorhythm_chart': () => const s16.BiorhythmChartScreen(),
+    'biorhythm_compatibility': () => const s17.BiorhythmCompatibilityScreen(),
+    'birth_chart_360': () => const s18.BirthChart360Screen(),
+    'birthstone_matcher': () => const s19.BirthstoneMatcherScreen(),
+    'body_scan_tool': () => const s20.BodyScanToolScreen(),
+    'chakra_calculator': () => const s21.ChakraCalculatorScreen(),
+    'crystal_combiner': () => const s22.CrystalCombinerScreen(),
+    'crystal_finder': () => const s23.CrystalFinderScreen(),
+    'dream_interpretation_tool': () => const s24.DreamInterpretationToolScreen(),
+    'dream_pattern_analysis': () => const s25.DreamPatternAnalysisScreen(),
+    'epigenetik_coach': () => const s26.EpigenetikCoachScreen(),
+    'everyday_numerology': () => const s27.EverydayNumerologyScreen(),
+    'family_tree': () => const s28.FamilyTreeScreen(),
+    'galdr_meditation': () => const s29.GaldrMeditationScreen(),
+    'gematria_calculator': () => const s30.GematriaCalculatorScreen(),
+    'god_oracle_chat': () => const s31.GodOracleChatScreen(),
+    'hermetic_calculator': () => const s32.HermeticCalculatorScreen(),
+    'hermetic_reality_check': () => const s33.HermeticRealityCheckScreen(),
+    'human_design_bodygraph': () => const s34.HumanDesignBodyGraphScreen(),
+    'human_design_tool': () => const s35.HumanDesignToolScreen(),
+    'iching_oracle': () => const s36.IChingOracleScreen(),
+    'kabbalah_calculator': () => const s37.KabbalahCalculatorScreen(),
+    'lernreihen_index': () => const s38.LernreihenIndexScreen(),
+    'mantra_guide': () => const s39.MantraGuideScreen(),
+    'mantra_practice': () => const s40.MantraPracticeScreen(),
+    'moon_calendar_tool': () => const s41.MoonCalendarToolScreen(),
+    'my_crystals': () => const s42.MyCrystalsScreen(),
+    'natal_chart_tool': () => const s43.NatalChartToolScreen(),
+    'new_spirit_tool_screens_moonphasetrackerscreen': () => const s44.MoonPhaseTrackerScreen(),
+    'numerology_calculator': () => const s45.NumerologyCalculatorScreen(),
+    'numerology_quiz': () => const s46.NumerologyQuizScreen(),
+    'pendulum_oracle': () => const s47.PendulumOracleScreen(),
+    'relationship_numerology': () => const s48.RelationshipNumerologyScreen(),
+    'runes_oracle': () => const s49.RunesOracleScreen(),
+    'sacred_geometry_constructor': () => const s50.SacredGeometryConstructorScreen(),
+    'sacred_symbols': () => const s51.SacredSymbolsScreen(),
+    'shamanic_guided_journey': () => const s52.ShamanicGuidedJourneyScreen(),
+    'shamanic_journey_tool': () => const s53.ShamanicJourneyToolScreen(),
+    'soul_contract_tool': () => const s54.SoulContractToolScreen(),
+    'spirit_profile': () => const s55.SpiritProfileScreen(),
+    'synastry_chart': () => const s56.SynastryChartScreen(),
+    'tarot_lexicon': () => const s57.TarotLexiconScreen(),
+    'tarot_oracle': () => const s58.TarotOracleScreen(),
+    'tarot_spreads': () => const s59.TarotSpreadsScreen(),
+    'transformation_journey': () => const s60.TransformationJourneyScreen(),
+    'chakra_history': () => const s61.ChakraHistoryScreen(),
+    'chakra_hub': () => const s62.ChakraHubScreen(),
+    'chakra_scan': () => const s63.ChakraScanScreen(),
+    'crystal_library': () => const s64.CrystalLibraryScreen(),
+    'dream_journal': () => const s65.DreamJournalScreen(),
+    'energie_community_tab_modern': () => const s66.EnergieCommunityTabModern(),
+    'energie_community_tab_modern_energiepostsscreen': () => const s66.EnergiePostsScreen(),
+    'energie_karte_tab_pro': () => const s67.EnergieKarteTabPro(),
+    'energie_recherche': () => const s68.EnergieRechercheScreen(),
+    'frequency_generator': () => const s69.FrequencyGeneratorScreen(),
+    'meditation_timer': () => const s70.MeditationTimerScreen(),
+    'moon_journal': () => const s71.MoonJournalScreen(),
+    'notification_settings': () => const s72.NotificationSettingsScreen(),
+    'planetary_transit': () => const s73.PlanetaryTransitScreen(),
+    'spirit_tab_modern': () => const s74.SpiritTabModern(),
+    'cosmic_energy_tools_moonphasescreen': () => const s75.MoonPhaseScreen(),
+    'cosmic_energy_tools_schumannresonancescreen': () => const s75.SchumannResonanceScreen(),
+    'cosmic_energy_tools_dailymantrascreen': () => const s75.DailyMantraScreen(),
+    'cosmic_energy_tools_biorhythmscreen': () => const s75.BiorhythmScreen(),
+    'enhanced_profile': () => const s76.EnhancedProfileScreen(),
+    'leaderboard': () => const s77.LeaderboardScreen(),
+    'community_tab_modern_materiecommunitytabmodern': () => const s78.MaterieCommunityTabModern(),
+    'community_tab_modern_materiepostsscreen': () => const s78.MateriePostsScreen(),
+    'critical_health': () => const s79.CriticalHealthScreen(),
+    'event_predictor': () => const s80.EventPredictorScreen(),
+    'image_forensics': () => const s81.ImageForensicsScreen(),
+    'kaninchenbau': () => const s82.KaninchenbauScreen(),
+    'investigation_board': () => const s83.InvestigationBoardScreen(),
+    'my_investigations': () => const s84.MyInvestigationsScreen(),
+    'materie_karte_tab_pro': () => const s85.MaterieKarteTabPro(),
+    'power_network_mapper': () => const s86.PowerNetworkMapperScreen(),
+    'propaganda_detector': () => const s87.PropagandaDetectorScreen(),
+    'recherche': () => const s88.RechercheScreen(),
+    'search_history': () => const s89.SearchHistoryScreen(),
+    'ai_detector': () => const s90.AiDetectorTool(),
+    'conflict_database': () => const s91.ConflictDatabaseScreen(),
+    'country_compare': () => const s92.CountryCompareTool(),
+    'crypto_tracker': () => const s93.CryptoTrackerTool(),
+    'cyber_threat_feed': () => const s94.CyberThreatFeedScreen(),
+    'domain_osint': () => const s95.DomainOsintTool(),
+    'economic_indicators': () => const s96.EconomicIndicatorsScreen(),
+    'email_osint': () => const s97.EmailOsintTool(),
+    'eu_parliament_tracker': () => const s98.EuParliamentTrackerScreen(),
+    'flight_tracker': () => const s99.FlightTrackerScreen(),
+    'gdelt_tone': () => const s100.GdeltToneScreen(),
+    'geo_analysis': () => const s101.GeoAnalysisTool(),
+    'image_analysis': () => const s102.ImageAnalysisTool(),
+    'internet_outages': () => const s103.InternetOutagesScreen(),
+    'ip_osint': () => const s104.IpOsintTool(),
+    'manipulation_analysis': () => const s105.ManipulationAnalysisScreen(),
+    'osint_tools_hub': () => const s106.OsintToolsHub(),
+    'person_osint': () => const s107.PersonOsintTool(),
+    'phone_osint': () => const s108.PhoneOsintTool(),
+    'power_network_explorer': () => const s109.PowerNetworkExplorerScreen(),
+    'prediction_markets': () => const s110.PredictionMarketsScreen(),
+    'propaganda_compare': () => const s111.PropagandaCompareScreen(),
+    'study_analyst': () => const s112.StudyAnalystScreen(),
+    'travel_advisories': () => const s113.TravelAdvisoriesScreen(),
+    'version_watcher': () => const s114.VersionWatcherScreen(),
+    'world_event_radar': () => const s115.WorldEventRadarScreen(),
+    'ufo_sightings': () => const s116.UfoSightingsScreen(),
+    'mentor_tour': () => const s117.MentorTourScreen(),
+    'portal_home': () => const s118.PortalHomeScreen(),
+    'profile_settings': () => const s119.ProfileSettingsScreen(),
+    'additional_sources': () => const s120.AdditionalSourcesScreen(),
+    'cross_reference': () => const s121.CrossReferenceScreen(),
+    'document_archive': () => const s122.DocumentArchiveScreen(),
+    'epstein_files_simple_epsteinfilessimplescreen': () => const s123.EpsteinFilesSimpleScreen(),
+    'research_hub': () => const s124.ResearchHubScreen(),
+    'timeline_researchtimelinescreen': () => const s125.ResearchTimelineScreen(),
+    'notification_settings_notificationsettingsscreen': () => const s126.NotificationSettingsScreen(),
+    'push_preferences': () => const s127.PushPreferencesScreen(),
+    'artifact_collection': () => const s128.ArtifactCollectionScreen(),
+    'avatar': () => const s129.AvatarScreen(),
+    'bookmarks': () => const s130.BookmarksScreen(),
+    'destiny_card': () => const s131.DestinyCardScreen(),
+    'global_bookmarks': () => const s132.GlobalBookmarksScreen(),
+    'global_profile_dashboard': () => const s133.GlobalProfileDashboard(),
+    'guild_list': () => const s134.GuildListScreen(),
+    'onboarding_enhanced': () => const s135.OnboardingEnhancedScreen(),
+    'onboarding': () => const s136.OnboardingScreen(),
+    'secret_library': () => const s137.SecretLibraryScreen(),
+    'update_history': () => const s138.UpdateHistoryScreen(),
+    'spirit_tools_mega_dreamjournalscreen': () => const s139.DreamJournalScreen(),
+    'spirit_tools_mega_runeoraclescreen': () => const s139.RuneOracleScreen(),
+    'spirit_tools_mega_affirmationsscreen': () => const s139.AffirmationsScreen(),
+    'spirit_tools_mega_biorhythmscreen': () => const s139.BiorhythmScreen(),
+    'spirit_tools_mega_ichingscreen': () => const s139.IChingScreen(),
+    'quantenphysik': () => const s140.QuantenphysikScreen(),
+    'breath_hold_timer': () => const s141.BreathHoldTimerScreen(),
+    'breathmaster': () => const s142.BreathmasterScreen(),
+    'frequency_generator_frequencygeneratorscreen': () => const s143.FrequencyGeneratorScreen(),
+    'gateway_room': () => const s144.GatewayRoomScreen(),
+    'origin_tools_biodiversityscreen': () => const s145.BiodiversityScreen(),
+    'origin_tools_nightskyscreen': () => const s145.NightSkyScreen(),
+    'origin_tools_naturephenomenascreen': () => const s145.NaturePhenomenaScreen(),
+    'origin_tools_indigenouslanguagesscreen': () => const s145.IndigenousLanguagesScreen(),
+    'reality_architect': () => const s146.RealityArchitectScreen(),
+    'rv_trainer': () => const s147.RvTrainerScreen(),
+    'ursprung_chat_tab': () => const s148.UrsprungChatTab(),
+    'ursprung_community_tab': () => const s149.UrsprungCommunityTab(),
+    'ursprung_community_tab_ursprungpostsscreen': () => const s149.UrsprungPostsScreen(),
+    'ursprung_home_tab': () => const s150.UrsprungHomeTab(),
+    'ursprung_map_tab': () => const s151.UrsprungMapTab(),
+    'ursprung_modules': () => const s152.UrsprungModulesScreen(),
+    'ursprung_research_tab': () => const s153.UrsprungResearchTab(),
+    'ursprung_timeline': () => const s154.UrsprungTimelineScreen(),
+    'koerpersprache_decoder': () => const s155.KoerperspracheDecoderScreen(),
+    'power_tools_lobbyradarscreen': () => const s156.LobbyRadarScreen(),
+    'power_tools_leakssearchscreen': () => const s156.LeaksSearchScreen(),
+    'power_tools_powernetworksscreen': () => const s156.PowerNetworksScreen(),
+    'power_tools_symboldatabasescreen': () => const s156.SymbolDatabaseScreen(),
+    'vorhang_community_tab': () => const s157.VorhangCommunityTab(),
+    'vorhang_community_tab_vorhangpostsscreen': () => const s157.VorhangPostsScreen(),
+    'vorhang_home_tab': () => const s158.VorhangHomeTab(),
+    'vorhang_map_tab': () => const s159.VorhangMapTab(),
+    'vorhang_modules': () => const s160.VorhangModulesScreen(),
+    'vorhang_research_tab': () => const s161.VorhangResearchTab(),
+    'vorhang_symbol_decoder': () => const s162.VorhangSymbolDecoderScreen(),
+    'vorhang_modul': () => const s163.VorhangModulScreen(),
+  };
+
+  setUpAll(() async {
+    TestWidgetsFlutterBinding.ensureInitialized();
+    GoogleFonts.config.allowRuntimeFetching = false;
+    SharedPreferences.setMockInitialValues({
+      'sp_energie_profile': jsonEncode({
+        'username': 'test',
+        'firstName': 'Maria',
+        'lastName': 'Muster',
+        'birthDate': '1990-05-17T00:00:00.000',
+        'birthPlace': 'Berlin',
+        'birthTime': '08:30',
+        'birth_latitude': 52.52,
+        'birth_longitude': 13.405,
+        'timezone_offset_hours': 2,
+      }),
+    });
+    for (final family in ['Roboto', 'Inter', 'Inter_regular', 'Ahem']) {
+      await _font(family, 'Roboto-Regular.ttf');
+    }
+    await _font('MaterialIcons', 'MaterialIcons-Regular.otf');
+    await Supabase.initialize(
+      url: 'https://example.invalid',
+      anonKey: 'test',
+      authOptions: const FlutterAuthClientOptions(
+        localStorage: EmptyLocalStorage(),
+        detectSessionInUri: false,
+      ),
+    );
+  });
+
+  screens.forEach((name, build) {
+    testWidgets(name, (tester) async {
+      final report = FlutterError.onError;
+      FlutterError.onError = (_) {};
+      tester.view.physicalSize = const Size(1080, 2340);
+      tester.view.devicePixelRatio = 2.75;
+      tester.view.padding = const FakeViewPadding(top: 88);
+      addTearDown(tester.view.reset);
+      final key = GlobalKey();
+      await tester.pumpWidget(RepaintBoundary(
+        key: key,
+        child: MaterialApp(
+          debugShowCheckedModeBanner: false,
+          theme: EnhancedAppThemes.darkTheme,
+          home: Scaffold(backgroundColor: Colors.black, body: build()),
+        ),
+      ));
+      for (var i = 0; i < 6; i++) {
+        await tester.runAsync(
+            () => Future<void>.delayed(const Duration(milliseconds: 250)));
+        await tester.pump(const Duration(milliseconds: 500));
+      }
+      await tester.runAsync(() async {
+        final box =
+            key.currentContext!.findRenderObject()! as RenderRepaintBoundary;
+        final image = await box.toImage();
+        final png = await image.toByteData(format: ui.ImageByteFormat.png);
+        File('build/shots/all_$name.png')
+          ..createSync(recursive: true)
+          ..writeAsBytesSync(png!.buffer.asUint8List());
+      });
+      await tester.pumpWidget(const SizedBox());
+      await tester.pump(const Duration(seconds: 30));
+      FlutterError.onError = report;
+    }, timeout: const Timeout(Duration(seconds: 40)));
+  });
+}
