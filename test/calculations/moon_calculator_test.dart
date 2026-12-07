@@ -1,0 +1,131 @@
+import 'package:flutter_test/flutter_test.dart';
+import 'package:weltenbibliothek/services/moon_calculator.dart';
+
+/// Real assertions for the lunar engine. The older
+/// test/moon_calculator_smoketest.dart only prints values.
+void main() {
+  group('julianDayFromUtc / utcFromJulianDay', () {
+    test('J2000 epoch', () {
+      expect(julianDayFromUtc(DateTime.utc(2000, 1, 1, 12)), 2451545.0);
+    });
+
+    test('round trip is millisecond-exact', () {
+      final t = DateTime.utc(2024, 4, 8, 18, 21, 7, 123);
+      expect(utcFromJulianDay(julianDayFromUtc(t)), t);
+    });
+  });
+
+  group('calculateMoonSnapshot at known lunations (UTC)', () {
+    // Source: published lunation tables (e.g. timeanddate.com / USNO).
+    test('new moon 2024-01-11 11:57', () {
+      final s = calculateMoonSnapshot(DateTime.utc(2024, 1, 11, 11, 57));
+      expect(s.phaseKey, 'new_moon');
+      expect(s.illumination, lessThan(0.01));
+    });
+
+    test('full moon 2024-01-25 17:54', () {
+      final s = calculateMoonSnapshot(DateTime.utc(2024, 1, 25, 17, 54));
+      expect(s.phaseKey, 'full_moon');
+      expect(s.illumination, greaterThan(0.99));
+      expect(s.phaseAngle, closeTo(180, 1.0));
+    });
+
+    test('new moon / total solar eclipse 2024-04-08 18:21', () {
+      final s = calculateMoonSnapshot(DateTime.utc(2024, 4, 8, 18, 21));
+      expect(s.phaseKey, 'new_moon');
+      expect(s.illumination, lessThan(0.01));
+    });
+
+    test('first quarter 2024-01-18 03:52 is ~50% lit and waxing', () {
+      final s = calculateMoonSnapshot(DateTime.utc(2024, 1, 18, 3, 52));
+      expect(s.phaseKey, 'first_quarter');
+      expect(s.isWaxing, isTrue);
+      expect(s.illumination, closeTo(0.5, 0.03));
+    });
+
+    test('derived fields are consistent', () {
+      final s = calculateMoonSnapshot(DateTime.utc(2026, 4, 18, 12));
+      expect(s.moonSignIndex, inInclusiveRange(0, 11));
+      expect(s.moonSignDegree, inInclusiveRange(0.0, 30.0));
+      expect(
+        s.phaseAngle,
+        closeTo((s.moonLongitude - s.sunLongitude) % 360.0, 1e-9),
+      );
+      expect(s.isWaxing, s.phaseAngle <= 180);
+    });
+  });
+
+  group('nextMoonPhase (Meeus ch. 49)', () {
+    void expectWithinMinutes(DateTime got, DateTime expected, int minutes) {
+      final diff = got.difference(expected).inSeconds.abs() / 60.0;
+      expect(
+        diff,
+        lessThanOrEqualTo(minutes),
+        reason: 'got $got, expected $expected',
+      );
+    }
+
+    test('next new moon after 2024-01-01 is 2024-01-11 11:57', () {
+      expectWithinMinutes(
+        nextMoonPhase(DateTime.utc(2024, 1, 1), 0),
+        DateTime.utc(2024, 1, 11, 11, 57),
+        5,
+      );
+    });
+
+    test('next full moon after 2024-01-15 is 2024-01-25 17:54', () {
+      expectWithinMinutes(
+        nextMoonPhase(DateTime.utc(2024, 1, 15), 180),
+        DateTime.utc(2024, 1, 25, 17, 54),
+        5,
+      );
+    });
+
+    test('next new moon after 2024-04-01 is 2024-04-08 18:21', () {
+      expectWithinMinutes(
+        nextMoonPhase(DateTime.utc(2024, 4, 1), 0),
+        DateTime.utc(2024, 4, 8, 18, 21),
+        5,
+      );
+    });
+
+    test('next first quarter after 2024-01-12 is 2024-01-18 03:52', () {
+      expectWithinMinutes(
+        nextMoonPhase(DateTime.utc(2024, 1, 12), 90),
+        DateTime.utc(2024, 1, 18, 3, 52),
+        5,
+      );
+    });
+
+    test('nextFourMoonPhases are all in the future and < 30 days ahead', () {
+      final from = DateTime.utc(2025, 6, 1);
+      final m = nextFourMoonPhases(from);
+      expect(m.keys.toSet(), {
+        'new_moon',
+        'first_quarter',
+        'full_moon',
+        'last_quarter',
+      });
+      for (final t in m.values) {
+        expect(t.isAfter(from), isTrue);
+        expect(t.difference(from).inDays, lessThan(30));
+      }
+    });
+  });
+
+  group('nextMoonSignChange', () {
+    test('the sign actually changes across the returned instant', () {
+      final from = DateTime.utc(2026, 4, 18, 12);
+      final change = nextMoonSignChange(from);
+      expect(change.isAfter(from), isTrue);
+      expect(change.difference(from).inHours, lessThan(24 * 3));
+      final before = calculateMoonSnapshot(
+        change.subtract(const Duration(minutes: 1)),
+      );
+      final after = calculateMoonSnapshot(
+        change.add(const Duration(minutes: 1)),
+      );
+      expect(after.moonSignIndex, (before.moonSignIndex + 1) % 12);
+    });
+  });
+}
