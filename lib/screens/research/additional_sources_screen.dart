@@ -14,14 +14,12 @@ class _Source {
   final String description;
   final String url;
   final IconData icon;
-  final Color color;
   final String category;
   const _Source({
     required this.title,
     required this.description,
     required this.url,
     required this.icon,
-    required this.color,
     required this.category,
   });
 }
@@ -37,7 +35,6 @@ const _sources = <_Source>[
     description: 'Whistleblowing-Plattform mit geheimen Dokumenten',
     url: 'https://wikileaks.org',
     icon: Icons.shield_outlined,
-    color: Colors.green,
     category: 'Whistleblowing',
   ),
   _Source(
@@ -45,7 +42,6 @@ const _sources = <_Source>[
     description: 'Investigativer Journalismus',
     url: 'https://www.propublica.org',
     icon: Icons.article,
-    color: Colors.cyan,
     category: 'Whistleblowing',
   ),
   _Source(
@@ -53,7 +49,6 @@ const _sources = <_Source>[
     description: 'International Consortium of Investigative Journalists',
     url: 'https://www.icij.org',
     icon: Icons.public,
-    color: Colors.teal,
     category: 'Whistleblowing',
   ),
   _Source(
@@ -61,7 +56,6 @@ const _sources = <_Source>[
     description: 'FOIA Dokumente & Government Secrets',
     url: 'https://www.theblackvault.com',
     icon: Icons.lock_open,
-    color: Colors.grey,
     category: 'Whistleblowing',
   ),
 
@@ -71,7 +65,6 @@ const _sources = <_Source>[
     description: 'Freigegebene CIA-Dokumente',
     url: 'https://www.cia.gov/readingroom/',
     icon: Icons.folder_open,
-    color: Colors.orange,
     category: 'US Government',
   ),
   _Source(
@@ -79,7 +72,6 @@ const _sources = <_Source>[
     description: 'FBI Freedom of Information Act Dokumente',
     url: 'https://vault.fbi.gov',
     icon: Icons.account_balance,
-    color: Colors.red,
     category: 'US Government',
   ),
   _Source(
@@ -87,7 +79,6 @@ const _sources = <_Source>[
     description: 'Declassified US Government Documents',
     url: 'https://nsarchive.gwu.edu',
     icon: Icons.security,
-    color: Colors.purple,
     category: 'US Government',
   ),
   _Source(
@@ -95,7 +86,6 @@ const _sources = <_Source>[
     description: 'US Gerichtsentscheidungen, Dockets, RECAP',
     url: 'https://www.courtlistener.com',
     icon: Icons.gavel,
-    color: Colors.brown,
     category: 'US Government',
   ),
   _Source(
@@ -103,7 +93,6 @@ const _sources = <_Source>[
     description: 'Public Access to US Court Electronic Records',
     url: 'https://pacer.uscourts.gov',
     icon: Icons.balance,
-    color: Colors.deepOrange,
     category: 'US Government',
   ),
   _Source(
@@ -111,7 +100,6 @@ const _sources = <_Source>[
     description: 'FOIA-Antworten - Original-Dokumente Archiv',
     url: 'https://www.governmentattic.org',
     icon: Icons.inventory_2_outlined,
-    color: Colors.amber,
     category: 'US Government',
   ),
 
@@ -121,7 +109,6 @@ const _sources = <_Source>[
     description: 'Britisches Staatsarchiv - declassified records',
     url: 'https://www.nationalarchives.gov.uk',
     icon: Icons.account_balance_outlined,
-    color: Colors.indigo,
     category: 'International',
   ),
   _Source(
@@ -129,7 +116,6 @@ const _sources = <_Source>[
     description: 'Europäisches Parlament - Dokumente & Anfragen',
     url: 'https://www.europarl.europa.eu',
     icon: Icons.flag,
-    color: Colors.blue,
     category: 'International',
   ),
   _Source(
@@ -137,7 +123,6 @@ const _sources = <_Source>[
     description: 'Drucksachen, Anfragen, Protokolle',
     url: 'https://dip.bundestag.de',
     icon: Icons.account_balance,
-    color: Colors.black87,
     category: 'International',
   ),
   _Source(
@@ -145,7 +130,6 @@ const _sources = <_Source>[
     description: 'Europarat - Verträge, Resolutionen',
     url: 'https://www.coe.int',
     icon: Icons.gavel_outlined,
-    color: Colors.deepPurple,
     category: 'International',
   ),
 
@@ -155,7 +139,6 @@ const _sources = <_Source>[
     description: 'Digitale Bibliothek mit historischen Dokumenten',
     url: 'https://archive.org',
     icon: Icons.library_books,
-    color: Colors.blue,
     category: 'Bibliotheken',
   ),
   _Source(
@@ -163,7 +146,6 @@ const _sources = <_Source>[
     description: 'Preprint-Server für Physik, Math, CS',
     url: 'https://arxiv.org',
     icon: Icons.science,
-    color: Colors.lightBlue,
     category: 'Bibliotheken',
   ),
   _Source(
@@ -171,7 +153,6 @@ const _sources = <_Source>[
     description: 'Biomedizinische Literatur-Datenbank',
     url: 'https://pubmed.ncbi.nlm.nih.gov',
     icon: Icons.biotech,
-    color: Colors.lightGreen,
     category: 'Bibliotheken',
   ),
   _Source(
@@ -179,7 +160,6 @@ const _sources = <_Source>[
     description: '20 Mio. Bücher frei zugänglich (Open Library)',
     url: 'https://openlibrary.org',
     icon: Icons.menu_book,
-    color: Colors.teal,
     category: 'Bibliotheken',
   ),
   _Source(
@@ -187,7 +167,6 @@ const _sources = <_Source>[
     description: 'Bielefelder Akademische Suchmaschine - 300M Dokumente',
     url: 'https://www.base-search.net',
     icon: Icons.school,
-    color: Colors.indigo,
     category: 'Bibliotheken',
   ),
 
@@ -197,7 +176,6 @@ const _sources = <_Source>[
     description: 'KI-gestützte Suche in 200M wissenschaftlichen Papers',
     url: 'https://www.semanticscholar.org',
     icon: Icons.psychology,
-    color: Colors.blue,
     category: 'Wissenschaft',
   ),
   _Source(
@@ -205,7 +183,6 @@ const _sources = <_Source>[
     description: 'Größte Sammlung von Open-Access-Forschungsergebnissen',
     url: 'https://core.ac.uk',
     icon: Icons.hub,
-    color: Colors.cyan,
     category: 'Wissenschaft',
   ),
   _Source(
@@ -213,7 +190,6 @@ const _sources = <_Source>[
     description: '250M wissenschaftliche Werke, vollständig Open Access',
     url: 'https://openalex.org',
     icon: Icons.auto_stories,
-    color: Colors.lightBlue,
     category: 'Wissenschaft',
   ),
   _Source(
@@ -221,7 +197,6 @@ const _sources = <_Source>[
     description: 'Chemische Substanzen, biologische Aktivitäten (NIH)',
     url: 'https://pubchem.ncbi.nlm.nih.gov',
     icon: Icons.biotech,
-    color: Colors.green,
     category: 'Wissenschaft',
   ),
   _Source(
@@ -229,7 +204,6 @@ const _sources = <_Source>[
     description: 'Technische Berichte und Forschungsdaten der NASA',
     url: 'https://ntrs.nasa.gov',
     icon: Icons.rocket_launch,
-    color: Colors.orange,
     category: 'Wissenschaft',
   ),
 
@@ -239,7 +213,6 @@ const _sources = <_Source>[
     description: 'Deutsches gemeinnütziges Recherchezentrum',
     url: 'https://correctiv.org',
     icon: Icons.fact_check,
-    color: Colors.red,
     category: 'Faktencheck',
   ),
   _Source(
@@ -247,7 +220,6 @@ const _sources = <_Source>[
     description: 'Faktencheck des ARD-Nachrichtenportals',
     url: 'https://www.tagesschau.de/faktenfinder',
     icon: Icons.verified,
-    color: Colors.deepOrange,
     category: 'Faktencheck',
   ),
   _Source(
@@ -255,7 +227,6 @@ const _sources = <_Source>[
     description: 'Fact-Checking-Plattform für Gerüchte und Mythen',
     url: 'https://www.snopes.com',
     icon: Icons.search_off,
-    color: Colors.amber,
     category: 'Faktencheck',
   ),
   _Source(
@@ -263,7 +234,6 @@ const _sources = <_Source>[
     description: 'Unabhängiger US-Faktencheck für politische Aussagen',
     url: 'https://www.politifact.com',
     icon: Icons.how_to_vote,
-    color: Colors.yellow,
     category: 'Faktencheck',
   ),
   _Source(
@@ -271,7 +241,6 @@ const _sources = <_Source>[
     description: 'Britische gemeinnützige Faktencheck-Organisation',
     url: 'https://fullfact.org',
     icon: Icons.check_circle_outline,
-    color: Colors.lightGreen,
     category: 'Faktencheck',
   ),
 
@@ -281,7 +250,6 @@ const _sources = <_Source>[
     description: 'Statistisches Amt der EU - offizielle EU-Daten',
     url: 'https://ec.europa.eu/eurostat',
     icon: Icons.bar_chart,
-    color: Colors.blue,
     category: 'Offene Daten',
   ),
   _Source(
@@ -289,7 +257,6 @@ const _sources = <_Source>[
     description: 'Statistisches Bundesamt Deutschland',
     url: 'https://www.destatis.de',
     icon: Icons.analytics,
-    color: Colors.black87,
     category: 'Offene Daten',
   ),
   _Source(
@@ -297,7 +264,6 @@ const _sources = <_Source>[
     description: 'Entwicklungsdaten und Wirtschaftsindikatoren weltweit',
     url: 'https://data.worldbank.org',
     icon: Icons.public,
-    color: Colors.teal,
     category: 'Offene Daten',
   ),
   _Source(
@@ -305,7 +271,6 @@ const _sources = <_Source>[
     description: 'Visualisierungen globaler Entwicklungen und Fakten',
     url: 'https://ourworldindata.org',
     icon: Icons.insights,
-    color: Colors.purple,
     category: 'Offene Daten',
   ),
   _Source(
@@ -313,7 +278,6 @@ const _sources = <_Source>[
     description: 'Offizielle offene Daten der deutschen Verwaltung',
     url: 'https://www.govdata.de',
     icon: Icons.dataset,
-    color: Colors.indigo,
     category: 'Offene Daten',
   ),
 
@@ -323,7 +287,6 @@ const _sources = <_Source>[
     description: 'Open-Source-Intelligence und investigative Recherche',
     url: 'https://www.bellingcat.com',
     icon: Icons.search,
-    color: Colors.orange,
     category: 'Investigativ',
   ),
   _Source(
@@ -331,7 +294,6 @@ const _sources = <_Source>[
     description: 'Investigativer Journalismus zu Macht und Überwachung',
     url: 'https://theintercept.com',
     icon: Icons.newspaper,
-    color: Colors.red,
     category: 'Investigativ',
   ),
   _Source(
@@ -339,7 +301,6 @@ const _sources = <_Source>[
     description: 'Internationales Netzwerk für gefährdete Journalisten',
     url: 'https://forbiddenstories.org',
     icon: Icons.crisis_alert,
-    color: Colors.deepPurple,
     category: 'Investigativ',
   ),
   _Source(
@@ -347,7 +308,6 @@ const _sources = <_Source>[
     description: 'Investigative Berichte zu Korruption und Kriminalität',
     url: 'https://www.occrp.org',
     icon: Icons.visibility,
-    color: Colors.brown,
     category: 'Investigativ',
   ),
 ];
@@ -579,7 +539,7 @@ class _SourceCard extends StatelessWidget {
       decoration: WBBoxDecoration(
         color: _surface,
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: source.color.withValues(alpha: 0.3)),
+        border: Border.all(color: _accent.withValues(alpha: 0.3)),
       ),
       child: Material(
         color: Colors.transparent,
@@ -593,10 +553,10 @@ class _SourceCard extends StatelessWidget {
                 Container(
                   padding: const EdgeInsets.all(14),
                   decoration: WBBoxDecoration(
-                    color: source.color.withValues(alpha: 0.2),
+                    color: _accent.withValues(alpha: 0.2),
                     borderRadius: BorderRadius.circular(12),
                   ),
-                  child: Icon(source.icon, color: source.color, size: 28),
+                  child: Icon(source.icon, color: _accent, size: 28),
                 ),
                 const SizedBox(width: 14),
                 Expanded(
@@ -621,13 +581,13 @@ class _SourceCard extends StatelessWidget {
                               vertical: 2,
                             ),
                             decoration: WBBoxDecoration(
-                              color: source.color.withValues(alpha: 0.15),
+                              color: _accent.withValues(alpha: 0.15),
                               borderRadius: BorderRadius.circular(4),
                             ),
                             child: Text(
                               source.category,
                               style: TextStyle(
-                                color: source.color,
+                                color: _accent,
                                 fontSize: 12,
                                 fontWeight: FontWeight.bold,
                                 letterSpacing: 0,

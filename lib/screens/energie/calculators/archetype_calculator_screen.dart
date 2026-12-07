@@ -216,9 +216,7 @@ class _ArchetypeCalculatorScreenState extends State<ArchetypeCalculatorScreen>
 
   /// Animierter Mandala-Header (200px hoch)
   Widget _buildMandalaHeader() {
-    final primaryColor = _primaryArchetype != null
-        ? (_primaryArchetype!['color'] as Color? ?? const Color(0xFF9C27B0))
-        : const Color(0xFFA855F7);
+    const primaryColor = Color(0xFFA855F7);
 
     return SizedBox(
       height: 200,
@@ -443,7 +441,7 @@ class _ArchetypeCalculatorScreenState extends State<ArchetypeCalculatorScreen>
           const SizedBox(height: 16),
           ...allArchetypes.entries.map((entry) {
             final archetype = entry.value;
-            final archetypeColor = archetype['color'] as Color;
+            const archetypeColor = Color(0xFFC79AFF);
             return Container(
               margin: const EdgeInsets.only(bottom: 12),
               padding: const EdgeInsets.all(16),
@@ -533,7 +531,7 @@ class _ArchetypeCalculatorScreenState extends State<ArchetypeCalculatorScreen>
       {bool isPrimary = false,
       bool isShadow = false,
       bool isActivation = false}) {
-    final archetypeColor = archetype['color'] as Color;
+    const archetypeColor = Color(0xFFC79AFF);
     final archetypeName = archetype['name'] as String;
 
     // Stärken-Chips aus Stärken-Text ableiten (erste 3 Stichwörter als Chips)

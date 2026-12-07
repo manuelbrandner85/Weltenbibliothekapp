@@ -127,13 +127,13 @@ extension _Widgets1 on _GematriaCalculatorScreenState {
       child: ListView(
         scrollDirection: Axis.horizontal,
         children: [
-          _traditionChip('Gadol', gadol, const Color(0xFFFFC400)),
+          _traditionChip('Gadol', gadol, const Color(0xFFC79AFF)),
           const SizedBox(width: 6),
-          _traditionChip('Katan', katan, const Color(0xFFFFAB00)),
+          _traditionChip('Katan', katan, const Color(0xFFC79AFF)),
           const SizedBox(width: 6),
-          _traditionChip('Siduri', siduri, const Color(0xFFFF8F00)),
+          _traditionChip('Siduri', siduri, const Color(0xFFC79AFF)),
           const SizedBox(width: 6),
-          _traditionChip('Griechisch', greek, const Color(0xFF00BCD4)),
+          _traditionChip('Griechisch', greek, const Color(0xFFC79AFF)),
           const SizedBox(width: 6),
           _traditionChip('Abjad', arabic, const Color(0xFF7C4DFF)),
           const SizedBox(width: 6),

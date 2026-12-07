@@ -534,7 +534,7 @@ class _LawCardState extends State<_LawCard> {
 
   @override
   Widget build(BuildContext context) {
-    final color = widget.law['color'] as Color;
+    const color = Color(0xFFC79AFF);
     return Container(
       margin: const EdgeInsets.only(bottom: 16),
       decoration: WBBoxDecoration(
@@ -721,7 +721,7 @@ class _AlchemyCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final color = symbol['color'] as Color;
+    const color = Color(0xFFC79AFF);
     return Container(
       decoration: WBBoxDecoration(
         world: WBWorld.energie,

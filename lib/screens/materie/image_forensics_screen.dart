@@ -340,7 +340,7 @@ class _ImageForensicsScreenState extends State<ImageForensicsScreen>
           child: _PickerButton(
             icon: Icons.photo_library_outlined,
             label: 'Galerie',
-            color: _green,
+            color: _blue,
             onTap: _pickImage,
           ),
         ),

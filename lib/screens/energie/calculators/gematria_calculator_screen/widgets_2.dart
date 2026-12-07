@@ -94,7 +94,7 @@ extension _Widgets2 on _GematriaCalculatorScreenState {
             'ENGLISCH (Gematria)', _calcEnglish, const Color(0xFF00BCD4), '🔤'),
         const SizedBox(height: 12),
         _buildResultCard(
-            'Pythagoräisch', _calcPythagorean, const Color(0xFFA855F7), '🔢'),
+            'Pythagoreisch', _calcPythagorean, const Color(0xFFA855F7), '🔢'),
         const SizedBox(height: 12),
         Text(
           'Hebräische Umschrift: ${GematriaEngine.toHebrew(_calcName)}\n'

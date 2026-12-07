@@ -86,7 +86,7 @@ extension _Widgets1 on _NumerologyCalculatorScreenState {
           const SizedBox(height: 16),
           _buildSectionTitle(_chaldeanMode
               ? 'CHALDÄISCH (ca. 4000 v. Chr.)'
-              : 'PYTHAGORÄISCH'),
+              : 'PYTHAGOREISCH'),
           const SizedBox(height: 16),
           _buildNumberCard(
             'Lebenszahl',
@@ -285,7 +285,7 @@ extension _Widgets1 on _NumerologyCalculatorScreenState {
                   color: const Color(0xFFC79AFF).withValues(alpha: 0.6)),
             ),
             child: Text(
-              _chaldeanMode ? 'Chaldäisch' : 'Pythagoräisch',
+              _chaldeanMode ? 'Chaldäisch' : 'Pythagoreisch',
               style: const TextStyle(
                   color: Color(0xFFEA80FC),
                   fontSize: 14,

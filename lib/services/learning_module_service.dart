@@ -111,7 +111,7 @@ class LearningModuleService {
     LearningModule(
       title: '9-Tage-Lebenszahlen',
       emoji: '🔢',
-      description: 'Pythagoräische Numerologie — die 9 Grundzahlen',
+      description: 'Pythagoreische Numerologie — die 9 Grundzahlen',
       storageKey: 'lr_numerology_9',
       accent: const Color(0xFF9C27B0),
       entries: numerologyLifePath9,
