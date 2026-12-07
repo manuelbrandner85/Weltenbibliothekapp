@@ -11,6 +11,7 @@ import '../../services/user_service.dart';
 import '../../widgets/cinematic/wb_glass_app_bar.dart';
 
 import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
+import '../../utils/wb_error_text.dart';
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Design-Tokens (Materie – Rot)
@@ -121,7 +122,7 @@ class _UfoSightingsScreenState extends State<UfoSightingsScreen>
     } catch (e) {
       if (!mounted) return;
       setState(() {
-        _sightingsError = 'Fehler beim Laden: $e';
+        _sightingsError = 'Fehler beim Laden: ${wbErrorText(e)}';
         _loadingSightings = false;
       });
     }
@@ -143,7 +144,7 @@ class _UfoSightingsScreenState extends State<UfoSightingsScreen>
     } catch (e) {
       if (!mounted) return;
       setState(() {
-        _fireballsError = 'NASA-Daten konnten nicht geladen werden: $e';
+        _fireballsError = 'NASA-Daten konnten nicht geladen werden: ${wbErrorText(e)}';
         _loadingFireballs = false;
       });
     }

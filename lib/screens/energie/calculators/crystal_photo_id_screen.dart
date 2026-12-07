@@ -14,6 +14,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../../config/api_config.dart';
 import '../../../widgets/local_file_image.dart';
+import '../../../utils/wb_error_text.dart';
 
 class CrystalPhotoIdScreen extends StatefulWidget {
   const CrystalPhotoIdScreen({super.key});
@@ -94,7 +95,7 @@ class _CrystalPhotoIdScreenState extends State<CrystalPhotoIdScreen> {
         setState(() => _error = 'Worker-Fehler ${res.statusCode}: ${res.body}');
       }
     } catch (e) {
-      setState(() => _error = 'Netzwerk-Fehler: $e');
+      setState(() => _error = 'Das hat nicht geklappt: ${wbErrorText(e)}');
     } finally {
       if (mounted) setState(() => _analyzing = false);
     }

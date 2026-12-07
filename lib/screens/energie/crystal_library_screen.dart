@@ -6,6 +6,7 @@ import '../../services/group_tools_service.dart';
 import '../../widgets/cinematic/wb_turntable.dart';
 import '../../services/user_service.dart';
 import '../../widgets/wb/wb_emoji_icon.dart';
+import '../../utils/wb_error_text.dart';
 
 /// 💠 Kristall-Bibliothek Screen
 /// Gemeinsame Kristall-Sammlung & Erfahrungen
@@ -132,7 +133,7 @@ class _CrystalLibraryScreenState extends State<CrystalLibraryScreen>
         debugPrint('❌ Error loading crystals: $e');
       }
       setState(() {
-        _errorMessage = 'Fehler beim Laden: $e';
+        _errorMessage = 'Fehler beim Laden: ${wbErrorText(e)}';
         _isLoading = false;
       });
     }

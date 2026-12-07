@@ -7,6 +7,7 @@ import 'package:image_picker/image_picker.dart';
 import 'dart:io' if (dart.library.html) '../../../stubs/dart_io_stub.dart';
 import 'package:http/http.dart' as http;
 import 'package:crypto/crypto.dart';
+import '../../../utils/wb_error_text.dart';
 
 // =============================================================================
 // MANIPULATIONSANALYSE SCREEN
@@ -631,7 +632,7 @@ class _ManipulationAnalysisScreenState extends State<ManipulationAnalysisScreen>
         _status = '';
       });
     } catch (e) {
-      _snack('Fehler beim Laden: $e', _red);
+      _snack('Fehler beim Laden: ${wbErrorText(e)}', _red);
     }
   }
 
@@ -690,7 +691,7 @@ class _ManipulationAnalysisScreenState extends State<ManipulationAnalysisScreen>
         _loading = false;
         _status = 'Fehler';
       });
-      _snack('Fehler: $e', _red);
+      _snack('Fehler: ${wbErrorText(e)}', _red);
     }
   }
 

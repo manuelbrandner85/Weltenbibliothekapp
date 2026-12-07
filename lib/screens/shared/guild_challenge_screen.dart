@@ -3,6 +3,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
 import '../../utils/wb_network_image.dart';
+import '../../utils/wb_error_text.dart';
 // ═══════════════════════════════════════════════════════════════════════════
 // 🏆 GUILD CHALLENGE SCREEN — Challenge-Detail mit Fortschritts-Tracking
 // Zeigt Typ, Beschreibung, eigenen Fortschritt und Gildenmitglieder-Progress.
@@ -165,7 +166,7 @@ class _GuildChallengeScreenState extends State<GuildChallengeScreen> {
     } catch (e) {
       if (mounted) {
         setState(() {
-          _error = 'Fehler beim Laden: $e';
+          _error = 'Fehler beim Laden: ${wbErrorText(e)}';
           _loading = false;
         });
       }

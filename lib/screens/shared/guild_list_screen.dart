@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import './guild_detail_screen.dart';
+import '../../utils/wb_error_text.dart';
 
 // ---------------------------------------------------------------------------
 // World helpers
@@ -787,7 +788,7 @@ class _CreateGuildSheetState extends State<_CreateGuildSheet> {
         );
       }
     } catch (e) {
-      if (mounted) _showSnack('Fehler: ${e.toString()}');
+      if (mounted) _showSnack('Fehler: ${wbErrorText(e)}');
     } finally {
       if (mounted) setState(() => _submitting = false);
     }

@@ -31,6 +31,7 @@ import '../../widgets/cinematic/wb_glass_app_bar.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
 import '../../widgets/profile/birth_place_autocomplete.dart'; // ✨ v93 Geocoding
 import '../../widgets/wb/wb_emoji_icon.dart';
+import '../../utils/wb_error_text.dart';
 
 /// Vollständiger Profil-Editor für Materie & Energie Welten
 /// Alle Felder bearbeitbar + neue Features (Avatar, Bio)
@@ -430,7 +431,7 @@ class _ProfileEditorScreenState extends ConsumerState<ProfileEditorScreen> {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text(
-                '❌ Upload fehlgeschlagen: $e\n💡 Bild wird lokal gespeichert'),
+                '❌ Upload fehlgeschlagen: ${wbErrorText(e)}\n💡 Bild wird lokal gespeichert'),
             backgroundColor: Colors.orange,
             duration: const Duration(seconds: 4),
           ),

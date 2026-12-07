@@ -25,6 +25,7 @@ import '../../../widgets/cinematic/wb_vignette.dart';
 import '../../../widgets/local_file_image.dart';
 
 import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
+import '../../../utils/wb_error_text.dart';
 
 // Result-Klasse statt Named-Record (dart2js stolpert über Named Records).
 class _BodyMindSoulTags {
@@ -308,7 +309,7 @@ class _PhotoProgressScreenState extends State<PhotoProgressScreen>
     } catch (e) {
       if (mounted) {
         setState(() {
-          _compareReflection = '⚠️ Netzwerk-Fehler: $e';
+          _compareReflection = '⚠️ Das hat nicht geklappt: ${wbErrorText(e)}';
           _loadingReflection = false;
         });
       }

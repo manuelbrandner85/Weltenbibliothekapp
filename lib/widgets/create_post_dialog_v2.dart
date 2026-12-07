@@ -18,6 +18,7 @@ import 'media_widgets.dart';
 import 'drawing_canvas_widget.dart';
 import 'android_voice_recorder.dart';
 import 'wb/wb_emoji_icon.dart';
+import '../utils/wb_error_text.dart';
 
 /// 🚀 CREATE POST DIALOG V2 - ALLE 10 FEATURES KOMPLETT!
 ///
@@ -273,7 +274,7 @@ class _CreatePostDialogV2State extends State<CreatePostDialogV2>
       }
     } catch (e) {
       setState(() => _isUploadingMedia = false);
-      _showError('Media-Auswahl fehlgeschlagen: $e');
+      _showError('Media-Auswahl fehlgeschlagen: ${wbErrorText(e)}');
     }
   }
 
@@ -319,7 +320,7 @@ class _CreatePostDialogV2State extends State<CreatePostDialogV2>
       _showSuccess('✅ Media erfolgreich hochgeladen!');
     } catch (e) {
       setState(() => _isUploadingMedia = false);
-      _showError('Upload fehlgeschlagen: $e');
+      _showError('Upload fehlgeschlagen: ${wbErrorText(e)}');
     }
   }
 
@@ -480,7 +481,7 @@ class _CreatePostDialogV2State extends State<CreatePostDialogV2>
       }
     } catch (e) {
       setState(() => _isPosting = false);
-      _showError('Fehler: $e');
+      _showError('Fehler: ${wbErrorText(e)}');
     }
   }
 

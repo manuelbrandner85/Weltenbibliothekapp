@@ -7,6 +7,7 @@ import 'package:url_launcher/url_launcher.dart';
 import '../../services/mentor_service.dart';
 import '../../widgets/wb_cached_image.dart';
 import '../ursprung/mentor_session_screen.dart';
+import '../../utils/wb_error_text.dart';
 
 // ═══════════════════════════════════════════════════════════════════════════
 // 🧠 MENTOR CHAT SCREEN — KI-Mentor mit 4 Persönlichkeiten
@@ -313,7 +314,7 @@ class _MentorChatScreenState extends State<MentorChatScreen>
         _messages.add(
           MentorChatMessage(
             role: 'assistant',
-            content: '⚠️ Faktencheck fehlgeschlagen: $e',
+            content: '⚠️ Faktencheck fehlgeschlagen: ${wbErrorText(e)}',
           ),
         );
         _isLoading = false;
@@ -430,7 +431,7 @@ class _MentorChatScreenState extends State<MentorChatScreen>
         _messages.add(
           MentorChatMessage(
             role: 'assistant',
-            content: '⚠️ YouTube-Suche fehlgeschlagen: $e',
+            content: '⚠️ YouTube-Suche fehlgeschlagen: ${wbErrorText(e)}',
           ),
         );
         _isLoading = false;
@@ -593,7 +594,7 @@ class _MentorChatScreenState extends State<MentorChatScreen>
         _messages.add(
           MentorChatMessage(
             role: 'assistant',
-            content: '⚠️ Recherche fehlgeschlagen: $e',
+            content: '⚠️ Recherche fehlgeschlagen: ${wbErrorText(e)}',
           ),
         );
         _isLoading = false;

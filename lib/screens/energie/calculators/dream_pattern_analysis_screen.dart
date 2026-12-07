@@ -13,6 +13,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import '../../../config/api_config.dart';
 
 import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
+import '../../../utils/wb_error_text.dart';
 
 class DreamPatternAnalysisScreen extends StatefulWidget {
   const DreamPatternAnalysisScreen({super.key});
@@ -75,7 +76,7 @@ class _DreamPatternAnalysisScreenState
       if (!mounted) return;
       setState(() {
         _loading = false;
-        _error = 'Konnte Traum-Einträge nicht laden: $e';
+        _error = 'Konnte Traum-Einträge nicht laden: ${wbErrorText(e)}';
       });
     }
   }
@@ -198,7 +199,7 @@ class _DreamPatternAnalysisScreenState
         setState(() => _error = 'Worker-Fehler ${res.statusCode}');
       }
     } catch (e) {
-      setState(() => _error = 'Netzwerk-Fehler: $e');
+      setState(() => _error = 'Das hat nicht geklappt: ${wbErrorText(e)}');
     } finally {
       if (mounted) setState(() => _analyzing = false);
     }

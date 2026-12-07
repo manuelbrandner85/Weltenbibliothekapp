@@ -12,6 +12,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../../config/api_config.dart';
 import '../../../widgets/god_aura_avatar.dart';
+import '../../../utils/wb_error_text.dart';
 
 /// ASCII-Slug fuer Asset-Dateinamen (assets/avatars/gods/god_<slug>.webp).
 String godAssetSlug(String name) {
@@ -746,7 +747,7 @@ class _GodChatViewState extends State<_GodChatView> {
       }
     } catch (e) {
       setState(() => _messages
-          .add(_ChatMsg(role: 'assistant', content: '(Netzwerk-Fehler: $e)')));
+          .add(_ChatMsg(role: 'assistant', content: '(Das hat nicht geklappt: ${wbErrorText(e)})')));
     } finally {
       if (mounted) setState(() => _loading = false);
       _scrollToBottom();

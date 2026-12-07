@@ -5,6 +5,7 @@ import 'dart:io' if (dart.library.html) '../../stubs/dart_io_stub.dart';
 import 'dart:typed_data';
 import 'package:crypto/crypto.dart';
 import '../../services/image_analysis_service.dart';
+import '../../utils/wb_error_text.dart';
 
 // ═══════════════════════════════════════════════════════════════════════════
 // IMAGE FORENSICS SCREEN v2.0
@@ -80,7 +81,7 @@ class _ImageForensicsScreenState extends State<ImageForensicsScreen>
         });
       }
     } catch (e) {
-      if (mounted) _showError('Fehler beim Laden: $e');
+      if (mounted) _showError('Fehler beim Laden: ${wbErrorText(e)}');
     }
   }
 
@@ -104,7 +105,7 @@ class _ImageForensicsScreenState extends State<ImageForensicsScreen>
         });
       }
     } catch (e) {
-      if (mounted) _showError('Fehler bei Kamera: $e');
+      if (mounted) _showError('Fehler bei Kamera: ${wbErrorText(e)}');
     }
   }
 
@@ -168,7 +169,7 @@ class _ImageForensicsScreenState extends State<ImageForensicsScreen>
         _isAnalyzing = false;
         _analysisStatus = '❌ Fehler';
       });
-      _showError('Fehler: $e');
+      _showError('Fehler: ${wbErrorText(e)}');
     }
   }
 

@@ -4,6 +4,7 @@ import '../services/community_service.dart';
 import '../services/user_service.dart';
 
 import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
+import '../utils/wb_error_text.dart';
 
 /// 💬 ECHTES Kommentar-Dialog mit Backend-Integration
 class CommentsDialog extends StatefulWidget {
@@ -47,7 +48,7 @@ class _CommentsDialogState extends State<CommentsDialog> {
       });
     } catch (e) {
       setState(() {
-        _error = 'Fehler beim Laden: $e';
+        _error = 'Fehler beim Laden: ${wbErrorText(e)}';
         _isLoading = false;
       });
     }

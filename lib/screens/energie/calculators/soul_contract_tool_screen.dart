@@ -3,6 +3,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import '../../../services/soul_numerology_service.dart';
 
 import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
+import '../../../utils/wb_error_text.dart';
 // ─────────────────────────────────────────────────────────────────────────────
 // SoulContractToolScreen – 3 Tabs
 //   Tab 0: Neu    (Name + Geburtsdatum → Seelenvertrag berechnen)
@@ -390,7 +391,7 @@ class _NewContractTabState extends State<_NewContractTab> {
                 }
                 if (snap.hasError) {
                   return Center(
-                      child: Text('Fehler: ${snap.error}',
+                      child: Text('Fehler: ${wbErrorText(snap.error)}',
                           style: const TextStyle(color: Colors.white54)));
                 }
                 final meanings = snap.data ?? [];

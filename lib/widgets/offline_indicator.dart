@@ -61,10 +61,8 @@ class _OfflineIndicatorState extends State<OfflineIndicator>
 
   @override
   Widget build(BuildContext context) {
-    // Only show when offline or syncing
-    if (_networkState == NetworkState.online &&
-        !_isSyncing &&
-        _pendingActions == 0) {
+    // Being offline is shown app-wide by WBOfflineBanner.
+    if (!_isSyncing && _pendingActions == 0) {
       return const SizedBox.shrink();
     }
 

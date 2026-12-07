@@ -30,6 +30,7 @@ import '../../widgets/cinematic/wb_ambient_particles.dart';
 import '../../widgets/cinematic/wb_glass_app_bar.dart';
 import '../../widgets/cinematic/wb_vignette.dart';
 import '../../widgets/wb_cached_image.dart';
+import '../../utils/wb_error_text.dart';
 
 // =========================================================================
 // MODELS
@@ -1458,7 +1459,7 @@ class _ReplayDetailScreenState extends State<_ReplayDetailScreen> {
       _positionTimer =
           Timer.periodic(const Duration(seconds: 5), (_) => _persistPosition());
     } catch (e) {
-      setState(() => _videoError = 'Player nicht verfuegbar: $e');
+      setState(() => _videoError = 'Player nicht verfuegbar: ${wbErrorText(e)}');
     }
   }
 

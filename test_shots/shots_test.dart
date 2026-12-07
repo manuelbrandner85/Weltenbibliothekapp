@@ -1,0 +1,67 @@
+// Renders real screens to build/shots/*.png so that changes can be looked at
+// before they go live. Run on GitHub: flutter test test_shots
+import 'dart:io';
+import 'dart:ui' as ui;
+
+import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:weltenbibliothek/screens/energie/crystal_library_screen.dart';
+import 'package:weltenbibliothek/widgets/wb_offline_banner.dart';
+
+Future<void> _font(String family, String file) async {
+  final path = '${Platform.environment['FLUTTER_ROOT']}'
+      '/bin/cache/artifacts/material_fonts/$file';
+  final bytes = File(path).readAsBytesSync();
+  await (FontLoader(family)..addFont(Future.value(ByteData.sublistView(bytes))))
+      .load();
+}
+
+void main() {
+  setUpAll(() async {
+    TestWidgetsFlutterBinding.ensureInitialized();
+    SharedPreferences.setMockInitialValues({});
+    await _font('Roboto', 'Roboto-Regular.ttf');
+    await _font('MaterialIcons', 'MaterialIcons-Regular.otf');
+  });
+
+  testWidgets('offline', (tester) async {
+    tester.view.physicalSize = const Size(1080, 2340);
+    tester.view.devicePixelRatio = 2.75;
+    tester.view.padding = const FakeViewPadding(top: 88);
+    addTearDown(tester.view.reset);
+
+    final key = GlobalKey();
+    await tester.pumpWidget(RepaintBoundary(
+      key: key,
+      child: MaterialApp(
+        debugShowCheckedModeBanner: false,
+        theme: ThemeData.dark(),
+        builder: (_, child) => WBOfflineBanner(
+          online: Stream.value(false),
+          child: child!,
+        ),
+        home: const CrystalLibraryScreen(),
+      ),
+    ));
+    // Real time for requests and image decoding, test time for animations.
+    for (var i = 0; i < 12; i++) {
+      await tester.runAsync(
+          () => Future<void>.delayed(const Duration(milliseconds: 300)));
+      await tester.pump(const Duration(milliseconds: 400));
+    }
+    await tester.runAsync(() async {
+      final box =
+          key.currentContext!.findRenderObject()! as RenderRepaintBoundary;
+      final image = await box.toImage(pixelRatio: 2);
+      final png = await image.toByteData(format: ui.ImageByteFormat.png);
+      File('build/shots/offline.png')
+        ..createSync(recursive: true)
+        ..writeAsBytesSync(png!.buffer.asUint8List());
+    });
+    await tester.pumpWidget(const SizedBox());
+    await tester.pump(const Duration(seconds: 30));
+  });
+}

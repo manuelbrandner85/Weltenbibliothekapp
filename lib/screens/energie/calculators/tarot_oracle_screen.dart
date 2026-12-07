@@ -24,6 +24,7 @@ import '../../../widgets/cinematic/wb_glass_app_bar.dart';
 import '../../../widgets/cinematic/wb_vignette.dart';
 import '../../../widgets/wb/wb_tarot_card.dart';
 import '../../../widgets/wb/wb_emoji_icon.dart';
+import '../../../utils/wb_error_text.dart';
 
 class TarotOracleScreen extends StatefulWidget {
   const TarotOracleScreen({super.key});
@@ -198,7 +199,7 @@ class _TarotOracleScreenState extends State<TarotOracleScreen>
     } catch (e) {
       if (mounted) {
         setState(() {
-          _aiReading = '⚠️ Netzwerk-Fehler beim AI-Service: $e';
+          _aiReading = '⚠️ Das hat nicht geklappt: ${wbErrorText(e)}';
           _loadingAi = false;
         });
       }

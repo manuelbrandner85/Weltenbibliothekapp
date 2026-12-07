@@ -16,6 +16,7 @@ import '../../services/invisible_auth_service.dart';
 import '../../services/supabase_service.dart';
 
 import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
+import '../../utils/wb_error_text.dart';
 
 const _accent = Color(0xFFE53935);
 const _bg = Color(0xFF0A0A0A);
@@ -444,7 +445,7 @@ class _UploadTabState extends State<_UploadTab> {
       });
       await _extract();
     } catch (e) {
-      setState(() => _status = 'Fehler: $e');
+      setState(() => _status = 'Fehler: ${wbErrorText(e)}');
     }
   }
 
@@ -475,7 +476,7 @@ class _UploadTabState extends State<_UploadTab> {
     } catch (e) {
       setState(() {
         _processing = false;
-        _status = 'Fehler: $e';
+        _status = 'Fehler: ${wbErrorText(e)}';
       });
     }
   }
@@ -501,7 +502,7 @@ class _UploadTabState extends State<_UploadTab> {
     } catch (e) {
       setState(() {
         _processing = false;
-        _status = 'Extraktion fehlgeschlagen: $e';
+        _status = 'Extraktion fehlgeschlagen: ${wbErrorText(e)}';
       });
     }
   }
@@ -536,7 +537,7 @@ class _UploadTabState extends State<_UploadTab> {
     } catch (e) {
       setState(() {
         _translating = false;
-        _status = 'Uebersetzung fehlgeschlagen: $e';
+        _status = 'Uebersetzung fehlgeschlagen: ${wbErrorText(e)}';
       });
     }
   }
@@ -588,7 +589,7 @@ class _UploadTabState extends State<_UploadTab> {
     } catch (e) {
       setState(() {
         _processing = false;
-        _status = 'Speichern fehlgeschlagen: $e';
+        _status = 'Speichern fehlgeschlagen: ${wbErrorText(e)}';
       });
     }
   }

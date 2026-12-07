@@ -18,6 +18,7 @@ import '../../../services/moon_recommendations.dart';
 
 import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
 import '../../../widgets/wb/wb_emoji_icon.dart';
+import '../../../utils/wb_error_text.dart';
 
 const _kPrimary = Color(0xFF90CAF9); // Mondblau
 const _kSecondary = Color(0xFF7C4DFF); // Lila
@@ -1436,7 +1437,7 @@ class _JournalTabState extends State<_JournalTab> {
                                 size: 48, color: Colors.white38),
                             const SizedBox(height: 12),
                             Text(
-                              'Einträge konnten nicht geladen werden:\n${snap.error}',
+                              'Einträge konnten nicht geladen werden:\n${wbErrorText(snap.error)}',
                               style: const TextStyle(color: Colors.white70),
                               textAlign: TextAlign.center,
                             ),

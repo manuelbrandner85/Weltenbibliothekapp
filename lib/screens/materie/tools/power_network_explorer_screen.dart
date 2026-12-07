@@ -18,6 +18,7 @@ import '../../../theme/wb_cinematic_tokens.dart';
 import '../../../widgets/cinematic/wb_ambient_particles.dart';
 import '../../../widgets/cinematic/wb_glass_app_bar.dart';
 import '../../../widgets/cinematic/wb_vignette.dart';
+import '../../../utils/wb_error_text.dart';
 
 class PowerNetworkExplorerScreen extends StatefulWidget {
   const PowerNetworkExplorerScreen({super.key});
@@ -115,7 +116,7 @@ class _PowerNetworkExplorerScreenState extends State<PowerNetworkExplorerScreen>
     } catch (e) {
       if (mounted) {
         setState(() {
-          _error = 'Suche fehlgeschlagen: $e';
+          _error = 'Suche fehlgeschlagen: ${wbErrorText(e)}';
           _loading = false;
         });
       }

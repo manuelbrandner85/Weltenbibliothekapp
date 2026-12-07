@@ -59,6 +59,7 @@ import 'calculators/mantra_guide_screen.dart'; // 🕉️ M-Guide einsteigerfreu
 import 'calculators/iching_oracle_screen.dart'; // ☯ I-Ging cinematic
 import 'calculators/new_spirit_tool_screens.dart';
 import '../../widgets/wb/wb_emoji_icon.dart';
+import '../../utils/wb_error_text.dart';
 import 'meditation_timer_screen.dart'; // MeditationTimerScreen (canonical, deduplicated)
 import 'biometrie_screen.dart'; // ❤️ Biometrie-Analyse (HR/HRV Charts)
 import 'calculators/moon_calendar_tool_screen.dart'; // 🌕 v19 Mondkalender
@@ -922,7 +923,7 @@ class _SpiritTabModernState extends State<SpiritTabModern>
       });
     } catch (e) {
       setState(() {
-        _error = 'Fehler beim Laden: $e';
+        _error = 'Fehler beim Laden: ${wbErrorText(e)}';
         _isLoading = false;
       });
       if (kDebugMode) {

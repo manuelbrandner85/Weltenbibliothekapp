@@ -8,6 +8,7 @@ on:
     paths:
       - 'lib/**'
       - 'test/**'
+      - 'test_shots/**'
       - 'assets/**'
       - 'web/**'
       - 'pubspec.yaml'
@@ -111,3 +112,52 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -qm "style(format): dart format" -- lib test
           git push origin "HEAD:${GITHUB_REF_NAME}"
+
+  # Bilder der App zum Anschauen vor dem Live-Gang. Gleiche Trennung wie oben:
+  # Projektcode nur mit Leserechten, der Schreib-Job legt nur PNGs ab.
+  shots:
+    if: startsWith(github.ref, 'refs/heads/claude/')
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2
+        with:
+          flutter-version: '3.44.4'
+          channel: 'stable'
+          cache: true
+      - run: flutter pub get
+      - shell: bash
+        run: |
+          flutter test test_shots > shots.txt 2>&1 && rc=0 || rc=$?
+          [ $rc = 0 ] || grep -E 'Error|Exception|rror:' shots.txt | head -n 8 | sed 's/^ */::error::/'
+          exit $rc
+      - uses: actions/upload-artifact@v4
+        with:
+          name: shots
+          path: build/shots/*.png
+          retention-days: 1
+
+  shots-commit:
+    needs: shots
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: shots
+          path: ${{ runner.temp }}/shots
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -q --orphan shots
+          git rm -rfq --cached .
+          cp "$RUNNER_TEMP"/shots/*.png .
+          git add -f -- ./*.png
+          git commit -qm "chore(shots): app pictures"
+          git push -qf origin HEAD:refs/heads/shots

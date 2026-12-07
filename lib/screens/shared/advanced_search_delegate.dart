@@ -7,6 +7,7 @@ import '../../services/unified_knowledge_service.dart';
 import 'knowledge_reader_mode.dart';
 
 import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
+import '../../utils/wb_error_text.dart';
 
 /// 🔍 ERWEITERTE SUCHE MIT FILTER & SORTIERUNG
 ///
@@ -188,7 +189,7 @@ class AdvancedSearchDelegate extends SearchDelegate<KnowledgeEntry?> {
         }
 
         if (snapshot.hasError) {
-          return _buildEmptyState(context, 'Fehler: ${snapshot.error}');
+          return _buildEmptyState(context, 'Fehler: ${wbErrorText(snapshot.error)}');
         }
 
         final results = snapshot.data ?? [];

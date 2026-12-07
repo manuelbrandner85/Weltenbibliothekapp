@@ -78,6 +78,7 @@ import 'package:http/http.dart' as http; // 🧪 v103 Push-Test
 import 'dart:convert' show jsonEncode; // 🧪 v103 Push-Test
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
+import 'widgets/wb_offline_banner.dart';
 import 'widgets/update_gate.dart'; // 🔔 In-App Update-Meldungen (Release + OTA-Patch)
 import 'widgets/realtime_notification_host.dart'; // 🔔 v95 In-App Activity Banner
 // 🔔 v95
@@ -579,7 +580,7 @@ class _WeltenbibliothekAppState extends State<WeltenbibliothekApp>
                   );
             // Clamp oversized OS font settings app-wide so huge accessibility
             // text sizes can't break layouts.
-            return clampTextScale(context, content);
+            return clampTextScale(context, WBOfflineBanner(child: content));
           },
           // Web: Login-Gate vor dem Portal
           // Mobile: direkt zum Portal + UpdateGate für OTA-Patch-Dialog

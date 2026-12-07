@@ -24,6 +24,7 @@ import '../../../widgets/cinematic/wb_glass_app_bar.dart';
 import '../../../widgets/cinematic/wb_vignette.dart';
 import '../../../data/iching_kingwen_64.dart';
 import '../../../widgets/lesson_series_screen.dart';
+import '../../../utils/wb_error_text.dart';
 
 enum _Phase { idle, throwing, result, journal }
 
@@ -309,7 +310,7 @@ class _IChingOracleScreenState extends State<IChingOracleScreen>
         }
       }
     } catch (e) {
-      if (mounted) setState(() => _aiInterpretation = 'Netzwerk-Fehler: $e');
+      if (mounted) setState(() => _aiInterpretation = 'Das hat nicht geklappt: ${wbErrorText(e)}');
     } finally {
       if (mounted) setState(() => _aiLoading = false);
     }
