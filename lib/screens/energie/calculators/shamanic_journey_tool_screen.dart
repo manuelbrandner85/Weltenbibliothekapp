@@ -1860,14 +1860,20 @@ class _DrumLibraryTabState extends State<_DrumLibraryTab> {
 
   static final List<_DrumBeat> _drums = const [
     _DrumBeat(
-        name: 'Langsam', bpm: 180, use: 'Für die untere Welt und das Krafttier.'),
+        name: 'Langsam',
+        bpm: 180,
+        use: 'Für die untere Welt und das Krafttier.'),
     _DrumBeat(
-        name: 'Klassisch', bpm: 210, use: 'Für die mittlere Welt und Heilarbeit.'),
+        name: 'Klassisch',
+        bpm: 210,
+        use: 'Für die mittlere Welt und Heilarbeit.'),
     _DrumBeat(
         name: 'Lebhaft', bpm: 240, use: 'Für die obere Welt und klare Sicht.'),
     _DrumBeat(name: 'Schnell', bpm: 270, use: 'Zum Bewegen und Tanzen.'),
     _DrumBeat(
-        name: 'Sehr schnell', bpm: 300, use: 'Für tiefe Reisen und den Rückruf.'),
+        name: 'Sehr schnell',
+        bpm: 300,
+        use: 'Für tiefe Reisen und den Rückruf.'),
   ];
 
   @override

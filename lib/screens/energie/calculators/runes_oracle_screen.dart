@@ -365,13 +365,14 @@ class _RunesOracleScreenState extends State<RunesOracleScreen>
                       maxLength: 140,
                       style: const TextStyle(color: Colors.white, fontSize: 14),
                       decoration: InputDecoration(
-                        hintText: 'Wenn du magst, z. B. "Welche Kraft ruft mich?"',
+                        hintText:
+                            'Wenn du magst, z. B. "Welche Kraft ruft mich?"',
                         hintStyle: TextStyle(
                             color: Colors.white.withValues(alpha: 0.4)),
                         filled: true,
                         fillColor: Colors.white.withValues(alpha: 0.05),
-                        counterStyle:
-                            const TextStyle(color: Colors.white24, fontSize: 14),
+                        counterStyle: const TextStyle(
+                            color: Colors.white24, fontSize: 14),
                         border: WBInsetBorder(
                             borderRadius: BorderRadius.circular(12),
                             borderSide: BorderSide.none),
@@ -471,28 +472,29 @@ class _RunesOracleScreenState extends State<RunesOracleScreen>
     final focused = _drawn[_focusIndex];
     return Column(children: [
       // Runen-Reihe
-      if (_drawn.length > 1) _afterLanding(Container(
-        height: 110,
-        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-        child: ListView.builder(
-          scrollDirection: Axis.horizontal,
-          itemCount: _drawn.length,
-          itemBuilder: (_, i) {
-            final d = _drawn[i];
-            final selected = i == _focusIndex;
-            return Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 4),
-              child: GestureDetector(
-                onTap: () {
-                  HapticFeedback.selectionClick();
-                  setState(() => _focusIndex = i);
-                },
-                child: _runeStone(d, mini: true, selected: selected),
-              ),
-            );
-          },
-        ),
-      )),
+      if (_drawn.length > 1)
+        _afterLanding(Container(
+          height: 110,
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+          child: ListView.builder(
+            scrollDirection: Axis.horizontal,
+            itemCount: _drawn.length,
+            itemBuilder: (_, i) {
+              final d = _drawn[i];
+              final selected = i == _focusIndex;
+              return Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 4),
+                child: GestureDetector(
+                  onTap: () {
+                    HapticFeedback.selectionClick();
+                    setState(() => _focusIndex = i);
+                  },
+                  child: _runeStone(d, mini: true, selected: selected),
+                ),
+              );
+            },
+          ),
+        )),
 
       Expanded(
         child: SingleChildScrollView(
@@ -515,138 +517,140 @@ class _RunesOracleScreenState extends State<RunesOracleScreen>
             ),
             const SizedBox(height: 14),
             _afterLanding(Column(children: [
-            Text(
-              '${focused.rune.name}${focused.reversed ? ", umgekehrt" : ""}',
-              style: const TextStyle(
-                  color: Colors.white,
-                  fontSize: 20,
-                  fontWeight: FontWeight.bold),
-              textAlign: TextAlign.center,
-            ),
-            Text(focused.rune.transliteration,
+              Text(
+                '${focused.rune.name}${focused.reversed ? ", umgekehrt" : ""}',
                 style: const TextStyle(
-                    color: _accent, fontSize: 14, letterSpacing: 0)),
-            const SizedBox(height: 8),
-            Container(
-              padding: const EdgeInsets.all(14),
-              decoration: WBBoxDecoration(
-                world: WBWorld.energie,
-                color: Colors.white.withValues(alpha: 0.04),
-                borderRadius: BorderRadius.circular(12),
-                border: Border.all(color: Colors.white12),
+                    color: Colors.white,
+                    fontSize: 20,
+                    fontWeight: FontWeight.bold),
+                textAlign: TextAlign.center,
               ),
-              child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    _kv(
-                        'Bedeutung',
-                        focused.reversed
-                            ? focused.rune.reversedMeaning
-                            : focused.rune.meaning),
-                    const SizedBox(height: 8),
-                    _kv('Element', focused.rune.element),
-                    const SizedBox(height: 8),
-                    _kv('Gottheit', focused.rune.deity),
-                  ]),
-            ),
-            const SizedBox(height: 18),
-            if (_aiReading == null && !_loadingAi)
-              ElevatedButton.icon(
-                onPressed: _requestAiReading,
-                icon: const Icon(Icons.auto_awesome_rounded),
-                label: const Text('Von der KI deuten lassen',
-                    style: TextStyle(
-                        fontWeight: FontWeight.bold, letterSpacing: 0)),
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: _accent,
-                  foregroundColor: Colors.white,
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
-                ),
-              )
-            else if (_loadingAi)
-              Column(children: [
-                AnimatedBuilder(
-                  animation: _glowCtrl,
-                  builder: (_, __) => Container(
-                    width: 60,
-                    height: 60,
-                    decoration: WBBoxDecoration(
-                      shape: BoxShape.circle,
-                      gradient: RadialGradient(colors: [
-                        _accent.withValues(alpha: 0.5 + 0.3 * _glowCtrl.value),
-                        Colors.transparent,
-                      ]),
-                    ),
-                    child: const Center(
-                        child:
-                            Icon(Icons.auto_awesome, color: _gold, size: 26)),
-                  ),
-                ),
-                const SizedBox(height: 10),
-                const Text('Die KI deutet deine Runen',
-                    style: TextStyle(color: Colors.white70, fontSize: 14)),
-              ])
-            else if (_aiReading != null)
-              ClipRRect(
-                borderRadius: BorderRadius.circular(16),
-                child: BackdropFilter(
-                  filter: ImageFilter.blur(sigmaX: 10, sigmaY: 10),
-                  child: Container(
-                    padding: const EdgeInsets.all(16),
-                    decoration: WBBoxDecoration(
-                      world: WBWorld.energie,
-                      color: _accent.withValues(alpha: 0.12),
-                      borderRadius: BorderRadius.circular(16),
-                      border: Border.all(color: _accent.withValues(alpha: 0.4)),
-                    ),
-                    child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Row(children: [
-                            Icon(Icons.auto_awesome_rounded,
-                                color: _gold, size: 18),
-                            const SizedBox(width: 6),
-                            const Text('Deutung der KI',
-                                style: TextStyle(
-                                    color: Colors.white,
-                                    fontSize: 14,
-                                    letterSpacing: 0,
-                                    fontWeight: FontWeight.w700)),
-                          ]),
-                          const SizedBox(height: 10),
-                          SelectableText(_aiReading!,
-                              style: const TextStyle(
-                                  color: Colors.white,
-                                  fontSize: 14,
-                                  height: 1.6)),
-                        ]),
-                  ),
-                ),
-              ),
-            const SizedBox(height: 16),
-            if (_question.isNotEmpty)
+              Text(focused.rune.transliteration,
+                  style: const TextStyle(
+                      color: _accent, fontSize: 14, letterSpacing: 0)),
+              const SizedBox(height: 8),
               Container(
-                padding: const EdgeInsets.all(12),
+                padding: const EdgeInsets.all(14),
                 decoration: WBBoxDecoration(
                   world: WBWorld.energie,
                   color: Colors.white.withValues(alpha: 0.04),
-                  borderRadius: BorderRadius.circular(10),
+                  borderRadius: BorderRadius.circular(12),
                   border: Border.all(color: Colors.white12),
                 ),
-                child: Row(children: [
-                  const Icon(Icons.help_outline_rounded,
-                      color: _gold, size: 16),
-                  const SizedBox(width: 8),
-                  Expanded(
-                    child: Text('"$_question"',
-                        style: const TextStyle(
-                            color: Colors.white70,
-                            fontSize: 14,
-                            fontStyle: FontStyle.italic)),
-                  ),
-                ]),
+                child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      _kv(
+                          'Bedeutung',
+                          focused.reversed
+                              ? focused.rune.reversedMeaning
+                              : focused.rune.meaning),
+                      const SizedBox(height: 8),
+                      _kv('Element', focused.rune.element),
+                      const SizedBox(height: 8),
+                      _kv('Gottheit', focused.rune.deity),
+                    ]),
               ),
+              const SizedBox(height: 18),
+              if (_aiReading == null && !_loadingAi)
+                ElevatedButton.icon(
+                  onPressed: _requestAiReading,
+                  icon: const Icon(Icons.auto_awesome_rounded),
+                  label: const Text('Von der KI deuten lassen',
+                      style: TextStyle(
+                          fontWeight: FontWeight.bold, letterSpacing: 0)),
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: _accent,
+                    foregroundColor: Colors.white,
+                    padding: const EdgeInsets.symmetric(
+                        horizontal: 20, vertical: 12),
+                  ),
+                )
+              else if (_loadingAi)
+                Column(children: [
+                  AnimatedBuilder(
+                    animation: _glowCtrl,
+                    builder: (_, __) => Container(
+                      width: 60,
+                      height: 60,
+                      decoration: WBBoxDecoration(
+                        shape: BoxShape.circle,
+                        gradient: RadialGradient(colors: [
+                          _accent.withValues(
+                              alpha: 0.5 + 0.3 * _glowCtrl.value),
+                          Colors.transparent,
+                        ]),
+                      ),
+                      child: const Center(
+                          child:
+                              Icon(Icons.auto_awesome, color: _gold, size: 26)),
+                    ),
+                  ),
+                  const SizedBox(height: 10),
+                  const Text('Die KI deutet deine Runen',
+                      style: TextStyle(color: Colors.white70, fontSize: 14)),
+                ])
+              else if (_aiReading != null)
+                ClipRRect(
+                  borderRadius: BorderRadius.circular(16),
+                  child: BackdropFilter(
+                    filter: ImageFilter.blur(sigmaX: 10, sigmaY: 10),
+                    child: Container(
+                      padding: const EdgeInsets.all(16),
+                      decoration: WBBoxDecoration(
+                        world: WBWorld.energie,
+                        color: _accent.withValues(alpha: 0.12),
+                        borderRadius: BorderRadius.circular(16),
+                        border:
+                            Border.all(color: _accent.withValues(alpha: 0.4)),
+                      ),
+                      child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Row(children: [
+                              Icon(Icons.auto_awesome_rounded,
+                                  color: _gold, size: 18),
+                              const SizedBox(width: 6),
+                              const Text('Deutung der KI',
+                                  style: TextStyle(
+                                      color: Colors.white,
+                                      fontSize: 14,
+                                      letterSpacing: 0,
+                                      fontWeight: FontWeight.w700)),
+                            ]),
+                            const SizedBox(height: 10),
+                            SelectableText(_aiReading!,
+                                style: const TextStyle(
+                                    color: Colors.white,
+                                    fontSize: 14,
+                                    height: 1.6)),
+                          ]),
+                    ),
+                  ),
+                ),
+              const SizedBox(height: 16),
+              if (_question.isNotEmpty)
+                Container(
+                  padding: const EdgeInsets.all(12),
+                  decoration: WBBoxDecoration(
+                    world: WBWorld.energie,
+                    color: Colors.white.withValues(alpha: 0.04),
+                    borderRadius: BorderRadius.circular(10),
+                    border: Border.all(color: Colors.white12),
+                  ),
+                  child: Row(children: [
+                    const Icon(Icons.help_outline_rounded,
+                        color: _gold, size: 16),
+                    const SizedBox(width: 8),
+                    Expanded(
+                      child: Text('"$_question"',
+                          style: const TextStyle(
+                              color: Colors.white70,
+                              fontSize: 14,
+                              fontStyle: FontStyle.italic)),
+                    ),
+                  ]),
+                ),
             ])),
           ]),
         ),

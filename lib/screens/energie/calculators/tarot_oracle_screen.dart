@@ -348,13 +348,14 @@ class _TarotOracleScreenState extends State<TarotOracleScreen>
                       maxLength: 140,
                       style: const TextStyle(color: Colors.white, fontSize: 14),
                       decoration: InputDecoration(
-                        hintText: 'Wenn du magst, z. B. "Was darf ich loslassen?"',
+                        hintText:
+                            'Wenn du magst, z. B. "Was darf ich loslassen?"',
                         hintStyle: TextStyle(
                             color: Colors.white.withValues(alpha: 0.4)),
                         filled: true,
                         fillColor: Colors.white.withValues(alpha: 0.05),
-                        counterStyle:
-                            const TextStyle(color: Colors.white24, fontSize: 14),
+                        counterStyle: const TextStyle(
+                            color: Colors.white24, fontSize: 14),
                         border: WBInsetBorder(
                             borderRadius: BorderRadius.circular(12),
                             borderSide: BorderSide.none),
@@ -511,44 +512,45 @@ class _TarotOracleScreenState extends State<TarotOracleScreen>
 
     return Column(children: [
       // Karten-Reihe (klein, scroll-bar)
-      if (_drawn.length > 1) _afterTurn(Container(
-        height: 130,
-        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-        child: ListView.builder(
-          scrollDirection: Axis.horizontal,
-          itemCount: _drawn.length,
-          itemBuilder: (_, i) {
-            final d = _drawn[i];
-            final selected = i == _focusIndex;
-            return Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 4),
-              child: GestureDetector(
-                onTap: () {
-                  HapticFeedback.selectionClick();
-                  setState(() => _focusIndex = i);
-                },
-                child: AnimatedContainer(
-                  duration: const Duration(milliseconds: 250),
-                  width: 70,
-                  decoration: WBBoxDecoration(
-                    world: WBWorld.energie,
-                    borderRadius: BorderRadius.circular(8),
-                    boxShadow: selected
-                        ? [
-                            BoxShadow(
-                                color: _primary.withValues(alpha: 0.6),
-                                blurRadius: 14,
-                                spreadRadius: 1)
-                          ]
-                        : null,
+      if (_drawn.length > 1)
+        _afterTurn(Container(
+          height: 130,
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+          child: ListView.builder(
+            scrollDirection: Axis.horizontal,
+            itemCount: _drawn.length,
+            itemBuilder: (_, i) {
+              final d = _drawn[i];
+              final selected = i == _focusIndex;
+              return Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 4),
+                child: GestureDetector(
+                  onTap: () {
+                    HapticFeedback.selectionClick();
+                    setState(() => _focusIndex = i);
+                  },
+                  child: AnimatedContainer(
+                    duration: const Duration(milliseconds: 250),
+                    width: 70,
+                    decoration: WBBoxDecoration(
+                      world: WBWorld.energie,
+                      borderRadius: BorderRadius.circular(8),
+                      boxShadow: selected
+                          ? [
+                              BoxShadow(
+                                  color: _primary.withValues(alpha: 0.6),
+                                  blurRadius: 14,
+                                  spreadRadius: 1)
+                            ]
+                          : null,
+                    ),
+                    child: _cardFace(d, mini: true, selected: selected),
                   ),
-                  child: _cardFace(d, mini: true, selected: selected),
                 ),
-              ),
-            );
-          },
-        ),
-      )),
+              );
+            },
+          ),
+        )),
 
       // Fokussierte Karte gross
       Expanded(
@@ -572,126 +574,127 @@ class _TarotOracleScreenState extends State<TarotOracleScreen>
             ),
             const SizedBox(height: 14),
             _afterTurn(Column(children: [
-            Text(
-              '${focused.card.name}${focused.reversed ? ", umgekehrt" : ""}',
-              style: const TextStyle(
-                  color: Colors.white,
-                  fontSize: 20,
-                  fontWeight: FontWeight.bold),
-              textAlign: TextAlign.center,
-            ),
-            const SizedBox(height: 6),
-            Text(
-              focused.reversed
-                  ? focused.card.reversedMeaning
-                  : focused.card.meaning,
-              style: const TextStyle(
-                  color: Colors.white70, fontSize: 14, height: 1.5),
-              textAlign: TextAlign.center,
-            ),
-            const SizedBox(height: 18),
-            // AI-Lesung
-            if (_aiReading == null && !_loadingAi)
-              ElevatedButton.icon(
-                onPressed: _requestAiReading,
-                icon: const Icon(Icons.auto_awesome_rounded),
-                label: const Text('Von der KI deuten lassen',
-                    style: TextStyle(
-                        fontWeight: FontWeight.bold, letterSpacing: 0)),
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: _primary,
-                  foregroundColor: Colors.white,
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
-                ),
-              )
-            else if (_loadingAi)
-              Column(children: [
-                AnimatedBuilder(
-                  animation: _glowCtrl,
-                  builder: (_, __) => Container(
-                    width: 60,
-                    height: 60,
-                    decoration: WBBoxDecoration(
-                      shape: BoxShape.circle,
-                      gradient: RadialGradient(colors: [
-                        _primary.withValues(alpha: 0.5 + 0.3 * _glowCtrl.value),
-                        Colors.transparent,
-                      ]),
-                    ),
-                    child: const Center(
-                        child:
-                            Icon(Icons.auto_awesome, color: _gold, size: 28)),
+              Text(
+                '${focused.card.name}${focused.reversed ? ", umgekehrt" : ""}',
+                style: const TextStyle(
+                    color: Colors.white,
+                    fontSize: 20,
+                    fontWeight: FontWeight.bold),
+                textAlign: TextAlign.center,
+              ),
+              const SizedBox(height: 6),
+              Text(
+                focused.reversed
+                    ? focused.card.reversedMeaning
+                    : focused.card.meaning,
+                style: const TextStyle(
+                    color: Colors.white70, fontSize: 14, height: 1.5),
+                textAlign: TextAlign.center,
+              ),
+              const SizedBox(height: 18),
+              // AI-Lesung
+              if (_aiReading == null && !_loadingAi)
+                ElevatedButton.icon(
+                  onPressed: _requestAiReading,
+                  icon: const Icon(Icons.auto_awesome_rounded),
+                  label: const Text('Von der KI deuten lassen',
+                      style: TextStyle(
+                          fontWeight: FontWeight.bold, letterSpacing: 0)),
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: _primary,
+                    foregroundColor: Colors.white,
+                    padding: const EdgeInsets.symmetric(
+                        horizontal: 20, vertical: 12),
                   ),
-                ),
-                const SizedBox(height: 10),
-                const Text('Die KI deutet deine Karten',
-                    style: TextStyle(color: Colors.white70, fontSize: 14)),
-              ])
-            else if (_aiReading != null)
-              ClipRRect(
-                borderRadius: BorderRadius.circular(16),
-                child: BackdropFilter(
-                  filter: ImageFilter.blur(sigmaX: 10, sigmaY: 10),
-                  child: Container(
-                    padding: const EdgeInsets.all(16),
-                    decoration: WBBoxDecoration(
-                      world: WBWorld.energie,
-                      color: _primary.withValues(alpha: 0.15),
-                      borderRadius: BorderRadius.circular(16),
-                      border:
-                          Border.all(color: _primary.withValues(alpha: 0.4)),
+                )
+              else if (_loadingAi)
+                Column(children: [
+                  AnimatedBuilder(
+                    animation: _glowCtrl,
+                    builder: (_, __) => Container(
+                      width: 60,
+                      height: 60,
+                      decoration: WBBoxDecoration(
+                        shape: BoxShape.circle,
+                        gradient: RadialGradient(colors: [
+                          _primary.withValues(
+                              alpha: 0.5 + 0.3 * _glowCtrl.value),
+                          Colors.transparent,
+                        ]),
+                      ),
+                      child: const Center(
+                          child:
+                              Icon(Icons.auto_awesome, color: _gold, size: 28)),
                     ),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Row(children: [
-                          Icon(Icons.auto_awesome_rounded,
-                              color: _gold, size: 18),
-                          const SizedBox(width: 6),
-                          const Text('Deutung der KI',
-                              style: TextStyle(
+                  ),
+                  const SizedBox(height: 10),
+                  const Text('Die KI deutet deine Karten',
+                      style: TextStyle(color: Colors.white70, fontSize: 14)),
+                ])
+              else if (_aiReading != null)
+                ClipRRect(
+                  borderRadius: BorderRadius.circular(16),
+                  child: BackdropFilter(
+                    filter: ImageFilter.blur(sigmaX: 10, sigmaY: 10),
+                    child: Container(
+                      padding: const EdgeInsets.all(16),
+                      decoration: WBBoxDecoration(
+                        world: WBWorld.energie,
+                        color: _primary.withValues(alpha: 0.15),
+                        borderRadius: BorderRadius.circular(16),
+                        border:
+                            Border.all(color: _primary.withValues(alpha: 0.4)),
+                      ),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Row(children: [
+                            Icon(Icons.auto_awesome_rounded,
+                                color: _gold, size: 18),
+                            const SizedBox(width: 6),
+                            const Text('Deutung der KI',
+                                style: TextStyle(
+                                    color: Colors.white,
+                                    fontSize: 14,
+                                    letterSpacing: 0,
+                                    fontWeight: FontWeight.w700)),
+                          ]),
+                          const SizedBox(height: 10),
+                          SelectableText(_aiReading!,
+                              style: const TextStyle(
                                   color: Colors.white,
                                   fontSize: 14,
-                                  letterSpacing: 0,
-                                  fontWeight: FontWeight.w700)),
-                        ]),
-                        const SizedBox(height: 10),
-                        SelectableText(_aiReading!,
-                            style: const TextStyle(
-                                color: Colors.white,
-                                fontSize: 14,
-                                height: 1.6)),
-                      ],
+                                  height: 1.6)),
+                        ],
+                      ),
                     ),
                   ),
                 ),
-              ),
-            const SizedBox(height: 20),
-            if (_question.isNotEmpty) ...[
-              Container(
-                padding: const EdgeInsets.all(12),
-                decoration: WBBoxDecoration(
-                  world: WBWorld.energie,
-                  color: Colors.white.withValues(alpha: 0.04),
-                  borderRadius: BorderRadius.circular(10),
-                  border: Border.all(color: Colors.white12),
-                ),
-                child: Row(children: [
-                  const Icon(Icons.help_outline_rounded,
-                      color: _gold, size: 16),
-                  const SizedBox(width: 8),
-                  Expanded(
-                    child: Text('"$_question"',
-                        style: const TextStyle(
-                            color: Colors.white70,
-                            fontSize: 14,
-                            fontStyle: FontStyle.italic)),
+              const SizedBox(height: 20),
+              if (_question.isNotEmpty) ...[
+                Container(
+                  padding: const EdgeInsets.all(12),
+                  decoration: WBBoxDecoration(
+                    world: WBWorld.energie,
+                    color: Colors.white.withValues(alpha: 0.04),
+                    borderRadius: BorderRadius.circular(10),
+                    border: Border.all(color: Colors.white12),
                   ),
-                ]),
-              ),
-              const SizedBox(height: 14),
-            ],
+                  child: Row(children: [
+                    const Icon(Icons.help_outline_rounded,
+                        color: _gold, size: 16),
+                    const SizedBox(width: 8),
+                    Expanded(
+                      child: Text('"$_question"',
+                          style: const TextStyle(
+                              color: Colors.white70,
+                              fontSize: 14,
+                              fontStyle: FontStyle.italic)),
+                    ),
+                  ]),
+                ),
+                const SizedBox(height: 14),
+              ],
             ])),
           ]),
         ),

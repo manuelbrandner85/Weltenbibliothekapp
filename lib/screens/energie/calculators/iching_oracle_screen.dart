@@ -107,7 +107,11 @@ class _IChingOracleScreenState extends State<IChingOracleScreen>
     // 3 Münzen, jede 2 oder 3 (Yin/Yang) → Summe 6/7/8/9
     final rng = math.Random();
     final sums = List.generate(
-        6, (_) => 6 + Iterable.generate(3, (_) => rng.nextInt(2)).reduce((a, b) => a + b));
+        6,
+        (_) =>
+            6 +
+            Iterable.generate(3, (_) => rng.nextInt(2))
+                .reduce((a, b) => a + b));
     final clips = [for (final s in sums) 'coins_${rng.nextInt(2)}_$s'];
     clips.forEach(WBOracleClip.preload);
     for (var i = 0; i < 6; i++) {
@@ -597,8 +601,7 @@ class _IChingOracleScreenState extends State<IChingOracleScreen>
                       fontSize: 14,
                       fontStyle: FontStyle.italic)),
             ),
-          _hexCard('Dein Zeichen', primary, _lineValues,
-              isChanging: false),
+          _hexCard('Dein Zeichen', primary, _lineValues, isChanging: false),
           if (changing != null) ...[
             const SizedBox(height: 14),
             Center(
@@ -772,10 +775,10 @@ class _IChingOracleScreenState extends State<IChingOracleScreen>
                   ])),
               const SizedBox(height: 8),
               Text(hex.title,
-                    style: const TextStyle(
-                        color: Colors.white,
-                        fontSize: 20,
-                        fontWeight: FontWeight.bold)),
+                  style: const TextStyle(
+                      color: Colors.white,
+                      fontSize: 20,
+                      fontWeight: FontWeight.bold)),
               Text(hex.subtitle,
                   textAlign: TextAlign.center,
                   style: const TextStyle(

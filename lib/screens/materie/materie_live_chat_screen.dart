@@ -1056,52 +1056,52 @@ class _MaterieLiveChatScreenState extends State<MaterieLiveChatScreen>
   // ✨ UPGRADED ROOM SELECTOR — Glassmorphism Chips mit Glow (Materie-Blau)
   Widget _buildRoomSelector() {
     return SizedBox(
-        height: 44,
-        child: ListView(
-          scrollDirection: Axis.horizontal,
-          padding: const EdgeInsets.symmetric(horizontal: 20),
-          children: _materieRooms.entries.map((entry) {
-            final isSelected = _selectedRoom == entry.key;
-            final roomData = entry.value;
-            final chipFullRoomId = 'materie-${entry.key}';
-            return GestureDetector(
-              onLongPress: () => _showRoomPreview(entry.key, entry.value),
-              onTap: () async {
-                if (entry.key != _selectedRoom) {
-                  ChatDraftService.instance
-                      .set(_fullRoomId, _messageController.text);
-                  if (mounted) {
-                    RecentRoomsService.instance.touch('materie', entry.key);
-                    setState(() {
-                      _selectedRoom = entry.key;
-                      _messages.clear();
-                      _isLoading = true;
-                      _hasMoreOlder = true;
-                      _newMessagesCount = 0;
-                      _isAtBottom = true;
-                    });
-                  }
-                  _messageController.text =
-                      ChatDraftService.instance.get(_fullRoomId);
-                  UnreadTrackerService.instance.markSeen(_fullRoomId);
-                  // Voice-switchRoom entfällt — LiveKit hat eigenen Lifecycle.
-                  await _refreshPresence();
-                  await ReadReceiptService.instance.watchRoom(_fullRoomId);
-                  await _markRoomRead();
-                  _subscribeToRoom(_fullRoomId);
-                  await _loadMessages();
+      height: 44,
+      child: ListView(
+        scrollDirection: Axis.horizontal,
+        padding: const EdgeInsets.symmetric(horizontal: 20),
+        children: _materieRooms.entries.map((entry) {
+          final isSelected = _selectedRoom == entry.key;
+          final roomData = entry.value;
+          final chipFullRoomId = 'materie-${entry.key}';
+          return GestureDetector(
+            onLongPress: () => _showRoomPreview(entry.key, entry.value),
+            onTap: () async {
+              if (entry.key != _selectedRoom) {
+                ChatDraftService.instance
+                    .set(_fullRoomId, _messageController.text);
+                if (mounted) {
+                  RecentRoomsService.instance.touch('materie', entry.key);
+                  setState(() {
+                    _selectedRoom = entry.key;
+                    _messages.clear();
+                    _isLoading = true;
+                    _hasMoreOlder = true;
+                    _newMessagesCount = 0;
+                    _isAtBottom = true;
+                  });
                 }
-              },
-              child: ChatRoomTab(
-                world: WBWorld.materie,
-                name: roomData['name'] as String,
-                roomId: chipFullRoomId,
-                selected: isSelected,
-              ),
-            );
-          }).toList(),
-        ),
-      );
+                _messageController.text =
+                    ChatDraftService.instance.get(_fullRoomId);
+                UnreadTrackerService.instance.markSeen(_fullRoomId);
+                // Voice-switchRoom entfällt — LiveKit hat eigenen Lifecycle.
+                await _refreshPresence();
+                await ReadReceiptService.instance.watchRoom(_fullRoomId);
+                await _markRoomRead();
+                _subscribeToRoom(_fullRoomId);
+                await _loadMessages();
+              }
+            },
+            child: ChatRoomTab(
+              world: WBWorld.materie,
+              name: roomData['name'] as String,
+              roomId: chipFullRoomId,
+              selected: isSelected,
+            ),
+          );
+        }).toList(),
+      ),
+    );
   }
 
   Widget _buildMessageList() {

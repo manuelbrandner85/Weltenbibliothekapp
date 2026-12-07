@@ -805,56 +805,56 @@ extension _Widgets2 on _EnergieLiveChatScreenState {
   // ✨ UPGRADED ROOM SELECTOR — Glassmorphism Chips mit Glow
   Widget _buildRoomSelector() {
     return SizedBox(
-        height: 44,
-        child: ListView.builder(
-          scrollDirection: Axis.horizontal,
-          padding: const EdgeInsets.symmetric(horizontal: 20),
-          itemCount: _rooms.length,
-          itemBuilder: (_, index) {
-            final roomId = _rooms.keys.elementAt(index);
-            final room = _rooms[roomId]!;
-            final isSelected = roomId == _selectedRoom;
-            final chipFullRoomId =
-                _EnergieLiveChatScreenState._roomIdMap[roomId] ??
-                    'energie-$roomId';
-            return GestureDetector(
-              onLongPress: () => _showRoomPreview(roomId, room),
-              onTap: () async {
-                if (roomId != _selectedRoom) {
-                  ChatDraftService.instance
-                      .set(_fullRoomId, _messageController.text);
-                  if (mounted) {
-                    RecentRoomsService.instance.touch('energie', roomId);
-                    setState(() {
-                      _selectedRoom = roomId;
-                      _messages.clear();
-                      _isLoading = true;
-                      _hasMoreOlder = true;
-                      _newMessagesCount = 0;
-                      _isAtBottom = true;
-                    });
-                  }
-                  _messageController.text =
-                      ChatDraftService.instance.get(_fullRoomId);
-                  UnreadTrackerService.instance.markSeen(_fullRoomId);
-                  // Voice-Service-switchRoom entfällt — LiveKit nutzt eigene Room-Logik.
-                  await _refreshPresence();
-                  await ReadReceiptService.instance.watchRoom(_fullRoomId);
-                  await _markRoomRead();
-                  _subscribeToRoom(_fullRoomId);
-                  await _loadMessages();
+      height: 44,
+      child: ListView.builder(
+        scrollDirection: Axis.horizontal,
+        padding: const EdgeInsets.symmetric(horizontal: 20),
+        itemCount: _rooms.length,
+        itemBuilder: (_, index) {
+          final roomId = _rooms.keys.elementAt(index);
+          final room = _rooms[roomId]!;
+          final isSelected = roomId == _selectedRoom;
+          final chipFullRoomId =
+              _EnergieLiveChatScreenState._roomIdMap[roomId] ??
+                  'energie-$roomId';
+          return GestureDetector(
+            onLongPress: () => _showRoomPreview(roomId, room),
+            onTap: () async {
+              if (roomId != _selectedRoom) {
+                ChatDraftService.instance
+                    .set(_fullRoomId, _messageController.text);
+                if (mounted) {
+                  RecentRoomsService.instance.touch('energie', roomId);
+                  setState(() {
+                    _selectedRoom = roomId;
+                    _messages.clear();
+                    _isLoading = true;
+                    _hasMoreOlder = true;
+                    _newMessagesCount = 0;
+                    _isAtBottom = true;
+                  });
                 }
-              },
-              child: ChatRoomTab(
-                world: WBWorld.energie,
-                name: room['name'] as String,
-                roomId: chipFullRoomId,
-                selected: isSelected,
-              ),
-            );
-          },
-        ),
-      );
+                _messageController.text =
+                    ChatDraftService.instance.get(_fullRoomId);
+                UnreadTrackerService.instance.markSeen(_fullRoomId);
+                // Voice-Service-switchRoom entfällt — LiveKit nutzt eigene Room-Logik.
+                await _refreshPresence();
+                await ReadReceiptService.instance.watchRoom(_fullRoomId);
+                await _markRoomRead();
+                _subscribeToRoom(_fullRoomId);
+                await _loadMessages();
+              }
+            },
+            child: ChatRoomTab(
+              world: WBWorld.energie,
+              name: room['name'] as String,
+              roomId: chipFullRoomId,
+              selected: isSelected,
+            ),
+          );
+        },
+      ),
+    );
   }
 
   // ✨ ROOM VIBE BANNER — Raumstimmung als kompakte Mood-Anzeige
