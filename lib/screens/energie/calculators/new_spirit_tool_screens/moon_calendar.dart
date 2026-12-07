@@ -384,8 +384,7 @@ class _MoonCalendarScreenState extends State<MoonCalendarScreen> {
 
   Map<String, dynamic> _getMoonPhaseForDate(DateTime date) {
     // Noon, so that a day shows the phase of its middle.
-    final phase =
-        moonPhaseIndex(DateTime(date.year, date.month, date.day, 12));
+    final phase = moonPhaseIndex(DateTime(date.year, date.month, date.day, 12));
 
     if (phase == 0) {
       return {

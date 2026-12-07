@@ -95,11 +95,16 @@ class _MentorTourScreenState extends State<MentorTourScreen> {
             Positioned.fill(
               child: ClipRect(
                 // Crops the lettering at the top, which the screen would cut off.
-                child: Transform.scale(scale: 1.27, alignment: Alignment.bottomCenter, child: Image.asset(
-                'assets/images/intro_weltenbibliothek.webp',
-                fit: BoxFit.cover,
-                errorBuilder: (_, __, ___) => const SizedBox.shrink(),
-              ),),),
+                child: Transform.scale(
+                  scale: 1.27,
+                  alignment: Alignment.bottomCenter,
+                  child: Image.asset(
+                    'assets/images/intro_weltenbibliothek.webp',
+                    fit: BoxFit.cover,
+                    errorBuilder: (_, __, ___) => const SizedBox.shrink(),
+                  ),
+                ),
+              ),
             ),
             const Positioned.fill(
               child: DecoratedBox(

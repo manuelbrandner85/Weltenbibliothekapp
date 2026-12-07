@@ -225,107 +225,112 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
         ),
       ),
       child: Stack(fit: StackFit.expand, children: [
-        Positioned.fill(child: LayoutBuilder(builder: (_, box) => WBRemotePicture(
-          page.backdrop, width: box.maxWidth, height: box.maxHeight, fit: BoxFit.cover,
-          fallback: const SizedBox.shrink(),
-        ))),
+        Positioned.fill(
+            child: LayoutBuilder(
+                builder: (_, box) => WBRemotePicture(
+                      page.backdrop,
+                      width: box.maxWidth,
+                      height: box.maxHeight,
+                      fit: BoxFit.cover,
+                      fallback: const SizedBox.shrink(),
+                    ))),
         const Positioned.fill(child: ColoredBox(color: Color(0x80000000))),
         SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.all(WBSpace.xxl),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              // Animated Icon with world-glow
-              TweenAnimationBuilder<double>(
-                tween: Tween(begin: 0.0, end: 1.0),
-                duration: WBMotion.hero,
-                curve: Curves.elasticOut,
-                builder: (context, value, child) {
-                  return Transform.scale(
-                    scale: value,
-                    child: Container(
-                      width: 120,
-                      height: 120,
-                      decoration: BoxDecoration(
-                        color: palette.primary.withValues(alpha: 0.15),
-                        shape: BoxShape.circle,
-                        boxShadow: [
-                          BoxShadow(
-                            color: palette.primary.withValues(alpha: 0.3),
-                            blurRadius: 40,
-                            spreadRadius: 10,
+          child: Padding(
+            padding: const EdgeInsets.all(WBSpace.xxl),
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                // Animated Icon with world-glow
+                TweenAnimationBuilder<double>(
+                  tween: Tween(begin: 0.0, end: 1.0),
+                  duration: WBMotion.hero,
+                  curve: Curves.elasticOut,
+                  builder: (context, value, child) {
+                    return Transform.scale(
+                      scale: value,
+                      child: Container(
+                        width: 120,
+                        height: 120,
+                        decoration: BoxDecoration(
+                          color: palette.primary.withValues(alpha: 0.15),
+                          shape: BoxShape.circle,
+                          boxShadow: [
+                            BoxShadow(
+                              color: palette.primary.withValues(alpha: 0.3),
+                              blurRadius: 40,
+                              spreadRadius: 10,
+                            ),
+                          ],
+                        ),
+                        child: Icon(
+                          page.icon,
+                          size: 56,
+                          color: palette.label,
+                        ),
+                      ),
+                    );
+                  },
+                ),
+
+                const SizedBox(height: WBSpace.huge),
+
+                // Title — cinema typography
+                TweenAnimationBuilder<double>(
+                  tween: Tween(begin: 0.0, end: 1.0),
+                  duration: WBMotion.card,
+                  curve: WBMotion.enterCurve,
+                  builder: (context, value, child) {
+                    return Opacity(
+                      opacity: value,
+                      child: Transform.translate(
+                        offset: Offset(0, 20 * (1 - value)),
+                        child: Text(
+                          page.title,
+                          textAlign: TextAlign.center,
+                          style: WBType.hero.copyWith(
+                            fontSize: 28,
+                            letterSpacing: 3.0,
+                            height: 1.3,
+                            color: Colors.white,
                           ),
-                        ],
-                      ),
-                      child: Icon(
-                        page.icon,
-                        size: 56,
-                        color: palette.label,
-                      ),
-                    ),
-                  );
-                },
-              ),
-
-              const SizedBox(height: WBSpace.huge),
-
-              // Title — cinema typography
-              TweenAnimationBuilder<double>(
-                tween: Tween(begin: 0.0, end: 1.0),
-                duration: WBMotion.card,
-                curve: WBMotion.enterCurve,
-                builder: (context, value, child) {
-                  return Opacity(
-                    opacity: value,
-                    child: Transform.translate(
-                      offset: Offset(0, 20 * (1 - value)),
-                      child: Text(
-                        page.title,
-                        textAlign: TextAlign.center,
-                        style: WBType.hero.copyWith(
-                          fontSize: 28,
-                          letterSpacing: 3.0,
-                          height: 1.3,
-                          color: Colors.white,
                         ),
                       ),
-                    ),
-                  );
-                },
-              ),
+                    );
+                  },
+                ),
 
-              const SizedBox(height: WBSpace.xxl),
+                const SizedBox(height: WBSpace.xxl),
 
-              // Description
-              TweenAnimationBuilder<double>(
-                tween: Tween(begin: 0.0, end: 1.0),
-                duration: const Duration(milliseconds: 800),
-                curve: WBMotion.enterCurve,
-                builder: (context, value, child) {
-                  return Opacity(
-                    opacity: value,
-                    child: Transform.translate(
-                      offset: Offset(0, 20 * (1 - value)),
-                      child: Text(
-                        page.description,
-                        textAlign: TextAlign.center,
-                        style: WBType.body.copyWith(
-                          fontSize: 15,
-                          height: 1.6,
-                          color: Colors.white.withValues(alpha: 0.75),
+                // Description
+                TweenAnimationBuilder<double>(
+                  tween: Tween(begin: 0.0, end: 1.0),
+                  duration: const Duration(milliseconds: 800),
+                  curve: WBMotion.enterCurve,
+                  builder: (context, value, child) {
+                    return Opacity(
+                      opacity: value,
+                      child: Transform.translate(
+                        offset: Offset(0, 20 * (1 - value)),
+                        child: Text(
+                          page.description,
+                          textAlign: TextAlign.center,
+                          style: WBType.body.copyWith(
+                            fontSize: 15,
+                            height: 1.6,
+                            color: Colors.white.withValues(alpha: 0.75),
+                          ),
                         ),
                       ),
-                    ),
-                  );
-                },
-              ),
+                    );
+                  },
+                ),
 
-              const SizedBox(height: 100), // Space for bottom controls
-            ],
+                const SizedBox(height: 100), // Space for bottom controls
+              ],
+            ),
           ),
         ),
-      ),
       ]),
     );
   }

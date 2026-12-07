@@ -80,7 +80,9 @@ class _EnhancedProfileScreenState extends State<EnhancedProfileScreen> {
                   letterSpacing: 1.5,
                 ),
               ),
-              background: Stack(fit: StackFit.expand, children: [const WBAppBarWall(), Center(
+              background: Stack(fit: StackFit.expand, children: [
+                const WBAppBarWall(),
+                Center(
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
@@ -89,7 +91,11 @@ class _EnhancedProfileScreenState extends State<EnhancedProfileScreen> {
                       CircleAvatar(
                         radius: 50,
                         backgroundColor: Colors.white.withValues(alpha: 0.2),
-                        child: Text(_displayName().isEmpty ? '?' : _displayName().characters.first.toUpperCase(), style: const TextStyle(
+                        child: Text(
+                          _displayName().isEmpty
+                              ? '?'
+                              : _displayName().characters.first.toUpperCase(),
+                          style: const TextStyle(
                             color: Colors.white,
                             fontSize: 48,
                             fontWeight: FontWeight.bold,
@@ -98,7 +104,8 @@ class _EnhancedProfileScreenState extends State<EnhancedProfileScreen> {
                       ),
                     ],
                   ),
-                ),]),
+                ),
+              ]),
             ),
           ),
 

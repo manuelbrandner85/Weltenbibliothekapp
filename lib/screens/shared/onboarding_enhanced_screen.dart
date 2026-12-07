@@ -308,7 +308,10 @@ class _OnboardingEnhancedScreenState extends State<OnboardingEnhancedScreen>
         // Dark veil so the shared photo shows through while each
         // page keeps its world color identity.
         gradient: LinearGradient(
-          colors: page.gradient.map((c) => Color.lerp(c, Colors.black, 0.85)!.withValues(alpha: 0.5)).toList(),
+          colors: page.gradient
+              .map((c) =>
+                  Color.lerp(c, Colors.black, 0.85)!.withValues(alpha: 0.5))
+              .toList(),
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
         ),

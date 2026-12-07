@@ -165,7 +165,10 @@ class _DreamJournalScreenState extends State<DreamJournalScreen> {
             flexibleSpace: FlexibleSpaceBar(
               title: const Text('Traum-Tagebuch',
                   style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
-              background: const Stack(fit: StackFit.expand, children: [WBAppBarWall(world: WBWorld.energie), Center(child: WBEmojiIcon('🌙', size: 52)),]),
+              background: const Stack(fit: StackFit.expand, children: [
+                WBAppBarWall(world: WBWorld.energie),
+                Center(child: WBEmojiIcon('🌙', size: 52)),
+              ]),
             ),
             actions: [
               // 🔍 H3: Cross-Journal-Suche
