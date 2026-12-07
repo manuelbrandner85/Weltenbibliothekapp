@@ -351,7 +351,9 @@ class _SkillTreeScreenState extends State<SkillTreeScreen>
                             ? Icon(Icons.lock,
                                 color: Colors.white.withValues(alpha: 0.3),
                                 size: 20)
-                            : Opacity(opacity: isUnlocked ? 1 : 0.5, child: WBEmojiIcon(def.iconEmoji, size: 22)),
+                            : Opacity(
+                                opacity: isUnlocked ? 1 : 0.5,
+                                child: WBEmojiIcon(def.iconEmoji, size: 22)),
                       ),
                     ),
                     const SizedBox(width: 14),

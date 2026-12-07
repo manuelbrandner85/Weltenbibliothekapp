@@ -810,8 +810,7 @@ class _OsintHistoryScreenState extends State<_OsintHistoryScreen> {
                     padding:
                         const EdgeInsets.symmetric(horizontal: 4, vertical: 8),
                     child: ChoiceChip(
-                      label:
-                          WBEmojiIcon(t.emoji, size: 12),
+                      label: WBEmojiIcon(t.emoji, size: 12),
                       selected: _selectedTool == t.id,
                       selectedColor: _kAccent.withValues(alpha: 0.25),
                       backgroundColor: Colors.white.withValues(alpha: 0.04),

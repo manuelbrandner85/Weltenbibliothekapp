@@ -376,7 +376,11 @@ class _GaldrMeditationScreenState extends State<GaldrMeditationScreen>
                         ),
                       ),
                     ),
-                    Text(_selected.glyph, style: TextStyle(fontSize: 140 * s, color: Colors.white, shadows: [Shadow(color: _gold, blurRadius: 30)])),
+                    Text(_selected.glyph,
+                        style: TextStyle(
+                            fontSize: 140 * s,
+                            color: Colors.white,
+                            shadows: [Shadow(color: _gold, blurRadius: 30)])),
                   ],
                 ),
               );

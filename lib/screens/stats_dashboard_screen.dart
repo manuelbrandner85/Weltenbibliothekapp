@@ -201,8 +201,7 @@ class StatsDashboardScreen extends StatelessWidget {
               backgroundColor: isUnlocked
                   ? Colors.amber.withValues(alpha: 0.2)
                   : Colors.white.withValues(alpha: 0.06),
-              child:
-                  WBEmojiIcon(achievement.icon, size: 22),
+              child: WBEmojiIcon(achievement.icon, size: 22),
             ),
             const SizedBox(width: WBSpace.md),
             Expanded(

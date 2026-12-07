@@ -356,7 +356,9 @@ class _ArtifactCollectionScreenState extends State<ArtifactCollectionScreen>
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   // Emoji Icon
-                  Opacity(opacity: isOwned ? 1 : 0.3, child: WBEmojiIcon(artifact.iconEmoji, size: 36)),
+                  Opacity(
+                      opacity: isOwned ? 1 : 0.3,
+                      child: WBEmojiIcon(artifact.iconEmoji, size: 36)),
                   const SizedBox(height: 8),
                   // Name
                   Text(

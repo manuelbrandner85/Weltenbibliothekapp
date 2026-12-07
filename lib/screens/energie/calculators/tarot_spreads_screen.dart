@@ -287,21 +287,24 @@ class _SpreadViewState extends State<_SpreadView> {
               border: Border.all(color: _accent.withValues(alpha: 0.4)),
             ),
             child: Row(children: [
-              WBTarotCard('major_${c.number}', height: 104, semanticLabel: c.name, fallback: Container(
-                width: 64,
-                height: 96,
-                alignment: Alignment.center,
-                decoration: BoxDecoration(
-                  gradient: const LinearGradient(
-                    colors: [_accent, Color(0xFF4A148C)],
-                    begin: Alignment.topCenter,
-                    end: Alignment.bottomCenter,
-                  ),
-                  borderRadius: BorderRadius.circular(8),
-                  border: Border.all(color: Colors.amber, width: 1.5),
-                ),
-                child: WBEmojiIcon(c.emoji, size: 32),
-              )),
+              WBTarotCard('major_${c.number}',
+                  height: 104,
+                  semanticLabel: c.name,
+                  fallback: Container(
+                    width: 64,
+                    height: 96,
+                    alignment: Alignment.center,
+                    decoration: BoxDecoration(
+                      gradient: const LinearGradient(
+                        colors: [_accent, Color(0xFF4A148C)],
+                        begin: Alignment.topCenter,
+                        end: Alignment.bottomCenter,
+                      ),
+                      borderRadius: BorderRadius.circular(8),
+                      border: Border.all(color: Colors.amber, width: 1.5),
+                    ),
+                    child: WBEmojiIcon(c.emoji, size: 32),
+                  )),
               const SizedBox(width: 14),
               Expanded(
                 child: Column(

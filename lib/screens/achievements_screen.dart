@@ -484,7 +484,9 @@ class _AchievementsScreenState extends State<AchievementsScreen>
                 ),
               ),
               child: Center(
-                child: Opacity(opacity: isUnlocked ? 1 : 0.3, child: WBEmojiIcon(achievement.icon, size: 40)),
+                child: Opacity(
+                    opacity: isUnlocked ? 1 : 0.3,
+                    child: WBEmojiIcon(achievement.icon, size: 40)),
               ),
             ),
 

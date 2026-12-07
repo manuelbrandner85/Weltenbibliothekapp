@@ -629,8 +629,7 @@ class _SymbolListTile extends StatelessWidget {
         border: Border.all(color: _kTeal.withValues(alpha: 0.25)),
       ),
       child: ListTile(
-        leading:
-            WBEmojiIcon(symbol['emoji'] ?? '🔮', size: 28),
+        leading: WBEmojiIcon(symbol['emoji'] ?? '🔮', size: 28),
         title: Text(symbol['symbol_name'] ?? '',
             style: const TextStyle(
                 color: Colors.white, fontWeight: FontWeight.w600)),

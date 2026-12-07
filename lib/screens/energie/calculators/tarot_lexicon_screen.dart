@@ -426,7 +426,8 @@ class _TarotLexiconScreenState extends State<TarotLexiconScreen> {
             ),
             child: Row(
               children: [
-                WBTarotCard(c.fullId, height: 84, fallback: WBEmojiIcon(c.emoji, size: 32)),
+                WBTarotCard(c.fullId,
+                    height: 84, fallback: WBEmojiIcon(c.emoji, size: 32)),
                 const SizedBox(width: 14),
                 Expanded(
                   child: Column(
@@ -524,7 +525,10 @@ class _CardDetailSheet extends StatelessWidget {
                 ),
                 const SizedBox(height: 20),
                 Center(
-                  child: WBTarotCard(card.fullId, height: 300, semanticLabel: card.name, fallback: WBEmojiIcon(card.emoji, size: 70)),
+                  child: WBTarotCard(card.fullId,
+                      height: 300,
+                      semanticLabel: card.name,
+                      fallback: WBEmojiIcon(card.emoji, size: 70)),
                 ),
                 const SizedBox(height: 16),
                 Center(

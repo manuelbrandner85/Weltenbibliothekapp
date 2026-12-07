@@ -605,7 +605,8 @@ class _SacredGeometryConstructorScreenState
                                                   : Colors.white12),
                                         ),
                                         child: Row(children: [
-                                          WBEmojiIcon(_stages[i].symbol, size: 14),
+                                          WBEmojiIcon(_stages[i].symbol,
+                                              size: 14),
                                           const SizedBox(width: 6),
                                           Text(_stages[i].name,
                                               style: TextStyle(

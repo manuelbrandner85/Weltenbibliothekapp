@@ -547,8 +547,7 @@ class _CrystalLibraryScreenState extends State<CrystalLibraryScreen>
               shape: BoxShape.circle,
               border: Border.all(color: m.displayColor.withValues(alpha: 0.5)),
             ),
-            child: Center(
-                child: WBEmojiIcon(m.emoji, size: 20)),
+            child: Center(child: WBEmojiIcon(m.emoji, size: 20)),
           ),
         ),
         title: Text(m.name,

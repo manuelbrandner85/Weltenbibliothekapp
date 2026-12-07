@@ -750,52 +750,52 @@ class _TarotOracleScreenState extends State<TarotOracleScreen>
     final w = mini ? 60.0 : 180.0;
     final h = mini ? 95.0 : 280.0;
     final drawn = Container(
-        width: w,
-        height: h,
-        decoration: BoxDecoration(
-          gradient: LinearGradient(
-            colors: [
-              const Color(0xFFF5E6D3),
-              const Color(0xFFE8D4B8),
-            ],
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-          ),
-          borderRadius: BorderRadius.circular(mini ? 6 : 12),
-          border: Border.all(
-              color: selected ? _gold : _primary.withValues(alpha: 0.6),
-              width: mini ? 1 : 2),
-          boxShadow: [
-            BoxShadow(
-                color: _primary.withValues(alpha: 0.3),
-                blurRadius: mini ? 6 : 16,
-                spreadRadius: 1),
+      width: w,
+      height: h,
+      decoration: BoxDecoration(
+        gradient: LinearGradient(
+          colors: [
+            const Color(0xFFF5E6D3),
+            const Color(0xFFE8D4B8),
           ],
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
         ),
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            WBEmojiIcon(d.card.emoji, size: mini ? 28 : 80),
-            if (!mini) ...[
-              const SizedBox(height: 10),
-              Text(d.card.romanNumeral,
+        borderRadius: BorderRadius.circular(mini ? 6 : 12),
+        border: Border.all(
+            color: selected ? _gold : _primary.withValues(alpha: 0.6),
+            width: mini ? 1 : 2),
+        boxShadow: [
+          BoxShadow(
+              color: _primary.withValues(alpha: 0.3),
+              blurRadius: mini ? 6 : 16,
+              spreadRadius: 1),
+        ],
+      ),
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          WBEmojiIcon(d.card.emoji, size: mini ? 28 : 80),
+          if (!mini) ...[
+            const SizedBox(height: 10),
+            Text(d.card.romanNumeral,
+                style: const TextStyle(
+                    color: Color(0xFF6A1B9A),
+                    fontSize: 16,
+                    fontWeight: FontWeight.bold)),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 10),
+              child: Text(d.card.name,
                   style: const TextStyle(
-                      color: Color(0xFF6A1B9A),
-                      fontSize: 16,
-                      fontWeight: FontWeight.bold)),
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 10),
-                child: Text(d.card.name,
-                    style: const TextStyle(
-                        color: Color(0xFF4A148C),
-                        fontSize: 11,
-                        fontWeight: FontWeight.w600),
-                    textAlign: TextAlign.center),
-              ),
-            ],
+                      color: Color(0xFF4A148C),
+                      fontSize: 11,
+                      fontWeight: FontWeight.w600),
+                  textAlign: TextAlign.center),
+            ),
           ],
-        ),
-      );
+        ],
+      ),
+    );
     return Transform.rotate(
       angle: d.reversed ? math.pi : 0,
       child: DecoratedBox(

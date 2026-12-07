@@ -54,9 +54,8 @@ class CrystalEntry {
 
   /// Icon slug for WBEmojiIcon.art, or null when only [emoji] exists.
   String? get art {
-    final slug = name == 'Carneol'
-        ? 'karneol'
-        : name.toLowerCase().replaceAll(' ', '_');
+    final slug =
+        name == 'Carneol' ? 'karneol' : name.toLowerCase().replaceAll(' ', '_');
     return _rendered.contains(slug) ? 'stone_$slug' : null;
   }
 

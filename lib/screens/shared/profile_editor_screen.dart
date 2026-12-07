@@ -1247,17 +1247,23 @@ class _ProfileEditorScreenState extends ConsumerState<ProfileEditorScreen> {
                                                     errorBuilder: (context,
                                                         error, stack) {
                                                       return Center(
-                                                        child: WBEmojiIcon(_selectedEmoji ??
-                                                              '👤', size: 60),
+                                                        child: WBEmojiIcon(
+                                                            _selectedEmoji ??
+                                                                '👤',
+                                                            size: 60),
                                                       );
                                                     },
                                                   )
                                                 : Center(
-                                                    child: WBEmojiIcon(_selectedEmoji ?? '👤', size: 60),
+                                                    child: WBEmojiIcon(
+                                                        _selectedEmoji ?? '👤',
+                                                        size: 60),
                                                   ),
                                       )
                                     : Center(
-                                        child: WBEmojiIcon(_selectedEmoji ?? '👤', size: 60),
+                                        child: WBEmojiIcon(
+                                            _selectedEmoji ?? '👤',
+                                            size: 60),
                                       ),
                               ),
 

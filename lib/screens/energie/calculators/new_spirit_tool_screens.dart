@@ -716,19 +716,23 @@ class _TarotDailyDrawScreenState extends State<TarotDailyDrawScreen>
           return Transform(
             transform: transform,
             alignment: Alignment.center,
-            child: Center(child: WBTarotCard('back', height: 320, fallback: Container(
-              height: 280,
-              margin: EdgeInsets.all(20),
-              decoration: BoxDecoration(
-                gradient: LinearGradient(
-                  colors: [Color(0xFF6A1B9A), Color(0xFF4A148C)],
-                ),
-                borderRadius: BorderRadius.circular(16),
-              ),
-              child: Center(
-                child: Icon(Icons.auto_awesome, size: 80, color: Colors.amber),
-              ),
-            ))),
+            child: Center(
+                child: WBTarotCard('back',
+                    height: 320,
+                    fallback: Container(
+                      height: 280,
+                      margin: EdgeInsets.all(20),
+                      decoration: BoxDecoration(
+                        gradient: LinearGradient(
+                          colors: [Color(0xFF6A1B9A), Color(0xFF4A148C)],
+                        ),
+                        borderRadius: BorderRadius.circular(16),
+                      ),
+                      child: Center(
+                        child: Icon(Icons.auto_awesome,
+                            size: 80, color: Colors.amber),
+                      ),
+                    ))),
           );
         }
 
@@ -737,39 +741,45 @@ class _TarotDailyDrawScreenState extends State<TarotDailyDrawScreen>
           padding: EdgeInsets.all(20),
           children: [
             // Karte
-            Center(child: WBTarotCard(WBTarotCard.idForMajor(_drawnCard!['name'] as String) ?? 'back', height: 320, semanticLabel: _drawnCard!['name'] as String, fallback: Container(
-              height: 280,
-              decoration: BoxDecoration(
-                gradient: LinearGradient(
-                  colors: [Color(0xFF6A1B9A), Color(0xFF4A148C)],
-                ),
-                borderRadius: BorderRadius.circular(16),
-                boxShadow: [
-                  BoxShadow(
-                    color: Color(0xFF6A1B9A).withValues(alpha: 0.5),
-                    blurRadius: 30,
-                    spreadRadius: 5,
-                  ),
-                ],
-              ),
-              child: Center(
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    WBEmojiIcon(_drawnCard!['symbol'], size: 60),
-                    SizedBox(height: 16),
-                    Text(
-                      _drawnCard!['name'],
-                      style: TextStyle(
-                        fontSize: 24,
-                        fontWeight: FontWeight.bold,
-                        color: Colors.white,
+            Center(
+                child: WBTarotCard(
+                    WBTarotCard.idForMajor(_drawnCard!['name'] as String) ??
+                        'back',
+                    height: 320,
+                    semanticLabel: _drawnCard!['name'] as String,
+                    fallback: Container(
+                      height: 280,
+                      decoration: BoxDecoration(
+                        gradient: LinearGradient(
+                          colors: [Color(0xFF6A1B9A), Color(0xFF4A148C)],
+                        ),
+                        borderRadius: BorderRadius.circular(16),
+                        boxShadow: [
+                          BoxShadow(
+                            color: Color(0xFF6A1B9A).withValues(alpha: 0.5),
+                            blurRadius: 30,
+                            spreadRadius: 5,
+                          ),
+                        ],
                       ),
-                    ),
-                  ],
-                ),
-              ),
-            ))),
+                      child: Center(
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            WBEmojiIcon(_drawnCard!['symbol'], size: 60),
+                            SizedBox(height: 16),
+                            Text(
+                              _drawnCard!['name'],
+                              style: TextStyle(
+                                fontSize: 24,
+                                fontWeight: FontWeight.bold,
+                                color: Colors.white,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ))),
 
             SizedBox(height: 24),
 
@@ -1350,53 +1360,62 @@ class _ThreeCardSpreadDialogState extends State<ThreeCardSpreadDialog> {
               _showCardDetails(card);
             }
           },
-          child: WBTarotCard((_isRevealed ? WBTarotCard.idForMajor(card['name'] as String) : null) ?? 'back', height: 140, semanticLabel: _isRevealed ? card['name'] as String : 'Verdeckte Karte', fallback: Container(
-            width: 90,
-            height: 140,
-            decoration: BoxDecoration(
-              gradient: _isRevealed
-                  ? LinearGradient(
-                      colors: [
-                        card['color'].withValues(alpha: 0.8),
-                        card['color'].withValues(alpha: 0.4),
-                      ],
-                    )
-                  : const LinearGradient(
-                      colors: [Color(0xFF6A1B9A), Color(0xFF4A148C)],
-                    ),
-              borderRadius: BorderRadius.circular(12),
-              border: Border.all(color: Colors.white54),
-            ),
-            child: Center(
-              child: _isRevealed
-                  ? Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        WBEmojiIcon(card['symbol'], size: 30),
-                        const SizedBox(height: 8),
-                        Padding(
-                          padding: const EdgeInsets.symmetric(horizontal: 4),
-                          child: Text(
-                            card['name'],
-                            textAlign: TextAlign.center,
-                            style: const TextStyle(
-                              color: Colors.white,
-                              fontSize: 10,
-                              fontWeight: FontWeight.bold,
+          child: WBTarotCard(
+              (_isRevealed
+                      ? WBTarotCard.idForMajor(card['name'] as String)
+                      : null) ??
+                  'back',
+              height: 140,
+              semanticLabel:
+                  _isRevealed ? card['name'] as String : 'Verdeckte Karte',
+              fallback: Container(
+                width: 90,
+                height: 140,
+                decoration: BoxDecoration(
+                  gradient: _isRevealed
+                      ? LinearGradient(
+                          colors: [
+                            card['color'].withValues(alpha: 0.8),
+                            card['color'].withValues(alpha: 0.4),
+                          ],
+                        )
+                      : const LinearGradient(
+                          colors: [Color(0xFF6A1B9A), Color(0xFF4A148C)],
+                        ),
+                  borderRadius: BorderRadius.circular(12),
+                  border: Border.all(color: Colors.white54),
+                ),
+                child: Center(
+                  child: _isRevealed
+                      ? Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            WBEmojiIcon(card['symbol'], size: 30),
+                            const SizedBox(height: 8),
+                            Padding(
+                              padding:
+                                  const EdgeInsets.symmetric(horizontal: 4),
+                              child: Text(
+                                card['name'],
+                                textAlign: TextAlign.center,
+                                style: const TextStyle(
+                                  color: Colors.white,
+                                  fontSize: 10,
+                                  fontWeight: FontWeight.bold,
+                                ),
+                              ),
                             ),
+                          ],
+                        )
+                      : const Text(
+                          '?',
+                          style: TextStyle(
+                            fontSize: 60,
+                            color: Colors.white38,
                           ),
                         ),
-                      ],
-                    )
-                  : const Text(
-                      '?',
-                      style: TextStyle(
-                        fontSize: 60,
-                        color: Colors.white38,
-                      ),
-                    ),
-            ),
-          )),
+                ),
+              )),
         ),
       ],
     );

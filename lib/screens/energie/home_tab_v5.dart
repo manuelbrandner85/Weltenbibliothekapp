@@ -1496,7 +1496,8 @@ class _EnergieHomeTabV5State extends State<EnergieHomeTabV5>
                     animation: _orbitCtrl,
                     builder: (_, __) => Transform.rotate(
                       angle: _orbitCtrl.value * math.pi * 2 * 0.1,
-                      child: WBEmojiIcon(_moonEmoji, size: 36 + _auraCtrl.value * 4),
+                      child: WBEmojiIcon(_moonEmoji,
+                          size: 36 + _auraCtrl.value * 4),
                     ),
                   ),
                   const SizedBox(width: 14),

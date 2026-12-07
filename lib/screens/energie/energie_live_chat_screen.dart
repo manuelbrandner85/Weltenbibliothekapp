@@ -4968,7 +4968,8 @@ class _EnergieLiveChatScreenState extends State<EnergieLiveChatScreen>
                     Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        WBEmojiIcon(room['icon'] ?? '💬', size: isSelected ? 16 : 14),
+                        WBEmojiIcon(room['icon'] ?? '💬',
+                            size: isSelected ? 16 : 14),
                         const SizedBox(width: 5),
                         Text(
                           (room['name'] as String)

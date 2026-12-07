@@ -692,8 +692,7 @@ class _SignalDetailSheet extends StatelessWidget {
                     color: _kGold.withValues(alpha: 0.12),
                     border: Border.all(color: _kGold.withValues(alpha: 0.4)),
                   ),
-                  child:
-                      WBEmojiIcon(signal.emoji, size: 28),
+                  child: WBEmojiIcon(signal.emoji, size: 28),
                 ),
                 const SizedBox(width: 16),
                 Expanded(

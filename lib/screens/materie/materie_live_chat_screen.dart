@@ -1683,7 +1683,8 @@ class _MaterieLiveChatScreenState extends State<MaterieLiveChatScreen>
               Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  WBEmojiIcon(_materieRooms[_selectedRoom]?['icon'] ?? '💬', size: 18),
+                  WBEmojiIcon(_materieRooms[_selectedRoom]?['icon'] ?? '💬',
+                      size: 18),
                   const SizedBox(width: 8),
                   Flexible(
                     child: Text(
@@ -2159,7 +2160,8 @@ class _MaterieLiveChatScreenState extends State<MaterieLiveChatScreen>
                     Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        WBEmojiIcon(roomData['icon'] ?? '💬', size: isSelected ? 16 : 14),
+                        WBEmojiIcon(roomData['icon'] ?? '💬',
+                            size: isSelected ? 16 : 14),
                         const SizedBox(width: 5),
                         Text(
                           (roomData['name'] as String)

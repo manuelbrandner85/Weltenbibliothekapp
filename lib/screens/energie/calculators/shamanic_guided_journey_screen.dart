@@ -563,8 +563,7 @@ class _ShamanicGuidedJourneyScreenState
                   ),
                 ),
                 child: Center(
-                  child:
-                      WBEmojiIcon(_world.emoji, size: 56),
+                  child: WBEmojiIcon(_world.emoji, size: 56),
                 ),
               ),
             );
