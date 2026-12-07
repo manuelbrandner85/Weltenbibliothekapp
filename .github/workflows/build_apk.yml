@@ -132,6 +132,10 @@ jobs:
             CHANGELOG=$(git log --pretty=format:"• %s" --no-merges -10 2>/dev/null \
               | grep -v -E "^• (chore|ci|Merge)" || true)
           fi
+          # Von Hand geschriebene Notizen fuer diese Version haben Vorrang.
+          if [ -f ".github/release_notes/v$VERSION.txt" ]; then
+            CHANGELOG=$(cat ".github/release_notes/v$VERSION.txt")
+          fi
           if [ -z "$CHANGELOG" ]; then
             CHANGELOG="• Bugfixes und Verbesserungen"
           fi
