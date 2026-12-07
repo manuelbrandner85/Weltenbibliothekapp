@@ -39,6 +39,8 @@ import '../widgets/mini_game.dart';
 import '../services/achievement_service.dart';
 import 'easter_egg/easter_egg_sheet.dart';
 
+import '../widgets/portal/today_for_you_panel.dart';
+
 /// CINEMA-QUALITY Portal mit Nebula-Effekt und Advanced Particle System
 class PortalHomeScreen extends StatefulWidget {
   const PortalHomeScreen({super.key});
@@ -1151,7 +1153,17 @@ class _PortalHomeScreenState extends State<PortalHomeScreen>
                                   const DailyChallengesBanner(),
 
                                   // CINEMA-MODE v6: Heute entdecken — daily feature card.
-                                  _buildDailyFeatureCard(),
+                                  TodayForYouPanel(
+                                    onOpenWorld: (i) =>
+                                        _navigateWithCinematicTransition(
+                                      const [
+                                        MaterieWorldWrapper(),
+                                        EnergieWorldWrapper(),
+                                        VorhangWorldWrapper(),
+                                        UrsprungWorldWrapper(),
+                                      ][i],
+                                    ),
+                                  ),
                                   const SizedBox(height: 12),
 
                                   // ── World cards (2×2 Quad-Portal Grid) ──
@@ -1399,120 +1411,6 @@ class _PortalHomeScreenState extends State<PortalHomeScreen>
   }
 
   // ── CINEMA-MODE v6: Daily feature card ──
-
-  Widget _buildDailyFeatureCard() {
-    const featureTitles = [
-      'OSINT-Recherche',
-      'Chakra-Balance',
-      'Symbol-Decoder',
-      'Bewusstseins-Atlas',
-    ];
-    const featureSubtitles = [
-      'Quellen hinter den Nachrichten',
-      'Energiezentren erkennen und aktivieren',
-      'Geheime Bedeutungen entschluesseln',
-      'CIA-Dokumente und Quantenbewusstsein',
-    ];
-    const featureWorlds = ['MATERIE', 'ENERGIE', 'VORHANG', 'URSPRUNG'];
-    const featureEmojis = ['🔵', '🟣', '🟡', '🟢'];
-    const featureColors = [
-      Color(0xFF3B82F6),
-      Color(0xFFA855F7),
-      Color(0xFFC9A84C),
-      Color(0xFF00D4AA),
-    ];
-
-    final now = DateTime.now();
-    final dayOfYear = now.difference(DateTime(now.year, 1, 1)).inDays;
-    final idx = dayOfYear % featureTitles.length;
-    final color = featureColors[idx];
-
-    final targets = [
-      const MaterieWorldWrapper(),
-      const EnergieWorldWrapper(),
-      const VorhangWorldWrapper(),
-      const UrsprungWorldWrapper(),
-    ];
-
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 16),
-      child: GestureDetector(
-        onTap: () {
-          HapticService.lightImpact();
-          _navigateWithCinematicTransition(targets[idx]);
-        },
-        child: Container(
-          padding: const EdgeInsets.all(14),
-          decoration: BoxDecoration(
-            gradient: LinearGradient(
-              colors: [
-                color.withValues(alpha: 0.08),
-                color.withValues(alpha: 0.02),
-              ],
-            ),
-            borderRadius: BorderRadius.circular(14),
-            border: Border.all(color: color.withValues(alpha: 0.25)),
-          ),
-          child: Row(
-            children: [
-              Container(
-                width: 42,
-                height: 42,
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  color: color.withValues(alpha: 0.15),
-                ),
-                child: Center(
-                  child: Text(
-                    featureEmojis[idx],
-                    style: const TextStyle(fontSize: 20),
-                  ),
-                ),
-              ),
-              const SizedBox(width: 12),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      'HEUTE IN ${featureWorlds[idx]}',
-                      style: TextStyle(
-                        color: color,
-                        fontSize: 10,
-                        letterSpacing: 1.5,
-                        fontWeight: FontWeight.w600,
-                      ),
-                    ),
-                    const SizedBox(height: 2),
-                    Text(
-                      featureTitles[idx],
-                      style: const TextStyle(
-                        color: Colors.white,
-                        fontSize: 14,
-                        fontWeight: FontWeight.bold,
-                      ),
-                    ),
-                    Text(
-                      featureSubtitles[idx],
-                      style: const TextStyle(
-                        color: Colors.white54,
-                        fontSize: 11,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-              Icon(
-                Icons.arrow_forward_ios,
-                color: color.withValues(alpha: 0.7),
-                size: 14,
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
 
   // ── Design-bundle helpers ──
 
