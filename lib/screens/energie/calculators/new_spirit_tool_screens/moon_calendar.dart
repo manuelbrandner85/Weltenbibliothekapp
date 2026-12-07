@@ -346,7 +346,8 @@ class _MoonCalendarScreenState extends State<MoonCalendarScreen> {
                 children: [
                   const Row(
                     children: [
-                      Icon(Icons.auto_awesome, color: Color(0xFFC79AFF), size: 16),
+                      Icon(Icons.auto_awesome,
+                          color: Color(0xFFC79AFF), size: 16),
                       SizedBox(width: 8),
                       Text(
                         'Ritual-Empfehlung',

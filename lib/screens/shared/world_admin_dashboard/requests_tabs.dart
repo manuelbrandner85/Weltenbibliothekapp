@@ -109,8 +109,8 @@ class _UsernameRequestsTabState extends ConsumerState<_UsernameRequestsTab> {
               backgroundColor: confirmColor ?? widget.accent,
               shape: WBSlabShape(borderRadius: BorderRadius.circular(10)),
             ),
-            child: const Text('Bestätigen',
-                style: TextStyle(color: Colors.white)),
+            child:
+                const Text('Bestätigen', style: TextStyle(color: Colors.white)),
           ),
         ],
       ),

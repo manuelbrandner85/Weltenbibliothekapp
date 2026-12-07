@@ -784,7 +784,8 @@ class _CrystalLibraryScreenState extends State<CrystalLibraryScreen>
                             color: Color(0xFFA855F7).withValues(alpha: 0.1),
                             borderRadius: BorderRadius.circular(20),
                             border: Border.all(
-                                color: Color(0xFFA855F7).withValues(alpha: 0.3)),
+                                color:
+                                    Color(0xFFA855F7).withValues(alpha: 0.3)),
                           ),
                           child: Text(
                             prop,
@@ -1433,7 +1434,8 @@ class _AddCrystalDialogState extends State<_AddCrystalDialog> {
                     IconButton(
                       tooltip: 'Hinzufügen',
                       onPressed: _addProperty,
-                      icon: const Icon(Icons.add_circle, color: Color(0xFFA855F7)),
+                      icon: const Icon(Icons.add_circle,
+                          color: Color(0xFFA855F7)),
                     ),
                   ],
                 ),
@@ -1448,7 +1450,8 @@ class _AddCrystalDialogState extends State<_AddCrystalDialog> {
                         label: Text(prop),
                         deleteIcon: const Icon(Icons.close, size: 16),
                         onDeleted: () => _removeProperty(prop),
-                        backgroundColor: Color(0xFFA855F7).withValues(alpha: 0.2),
+                        backgroundColor:
+                            Color(0xFFA855F7).withValues(alpha: 0.2),
                         labelStyle: const TextStyle(color: Colors.white),
                       );
                     }).toList(),
@@ -1641,8 +1644,8 @@ class _CrystalDetailsDialog extends StatelessWidget {
                       ),
                       child: Text(
                         prop,
-                        style:
-                            const TextStyle(color: Color(0xFFA855F7), fontSize: 14),
+                        style: const TextStyle(
+                            color: Color(0xFFA855F7), fontSize: 14),
                       ),
                     );
                   }).toList(),
@@ -1688,7 +1691,8 @@ class _CrystalDetailsDialog extends StatelessWidget {
                             color: Colors.white.withValues(alpha: 0.7)),
                       ),
                     ),
-                    const Icon(Icons.favorite, size: 20, color: Color(0xFFA855F7)),
+                    const Icon(Icons.favorite,
+                        size: 20, color: Color(0xFFA855F7)),
                     const SizedBox(width: 4),
                     Text(
                       likes.toString(),
