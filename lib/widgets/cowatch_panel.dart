@@ -205,6 +205,7 @@ class _CoWatchPanelState extends State<CoWatchPanel> {
                     ],
                     const Spacer(),
                     IconButton(
+                      tooltip: 'Schließen',
                       icon: const Icon(Icons.close_rounded,
                           color: Colors.white54, size: 20),
                       onPressed: () {
@@ -507,6 +508,7 @@ class _CoWatchPickerDialogState extends State<_CoWatchPickerDialog> {
                       ),
                     ),
                     IconButton(
+                      tooltip: 'Schließen',
                       icon: const Icon(Icons.close_rounded,
                           color: Colors.white54, size: 22),
                       onPressed: () => Navigator.pop(context),
@@ -558,6 +560,7 @@ class _CoWatchPickerDialogState extends State<_CoWatchPickerDialog> {
                     suffixIcon: _ctrl.text.isEmpty
                         ? null
                         : IconButton(
+                            tooltip: 'Leeren',
                             icon: const Icon(Icons.clear,
                                 color: Colors.white38, size: 16),
                             onPressed: () => setState(() {

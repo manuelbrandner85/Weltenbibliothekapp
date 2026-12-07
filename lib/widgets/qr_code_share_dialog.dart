@@ -44,6 +44,7 @@ class QrCodeShareDialog extends StatelessWidget {
                   ),
                 ),
                 IconButton(
+                  tooltip: 'Schließen',
                   icon: const Icon(Icons.close, color: Colors.grey),
                   onPressed: () => Navigator.pop(context),
                 ),

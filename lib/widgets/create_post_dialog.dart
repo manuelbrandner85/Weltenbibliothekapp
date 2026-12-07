@@ -296,6 +296,7 @@ class _CreatePostDialogState extends State<CreatePostDialog> {
                   ),
                 ),
                 IconButton(
+                  tooltip: 'Schließen',
                   icon: const Icon(Icons.close),
                   onPressed: () => Navigator.of(context).pop(),
                 ),

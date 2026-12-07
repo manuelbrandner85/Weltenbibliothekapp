@@ -1723,6 +1723,7 @@ class _KnowledgeDetailScreenState extends State<KnowledgeDetailScreen> {
             },
           ),
           IconButton(
+            tooltip: 'Teilen',
             icon: const Icon(Icons.share, color: Colors.white),
             onPressed: () => Share.share(
                 '${widget.entry.title}\n\n${widget.entry.description}'),

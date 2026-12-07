@@ -304,6 +304,7 @@ class _FrequencyGeneratorScreenState extends State<FrequencyGeneratorScreen>
       child: Row(
         children: [
           IconButton(
+            tooltip: 'Zurück',
             icon: const Icon(Icons.arrow_back, color: Colors.white),
             onPressed: () => Navigator.pop(context),
           ),
@@ -379,6 +380,7 @@ class _FrequencyGeneratorScreenState extends State<FrequencyGeneratorScreen>
           prefixIcon: const Icon(Icons.search, color: Colors.white54),
           suffixIcon: _searchController.text.isNotEmpty
               ? IconButton(
+                  tooltip: 'Leeren',
                   icon: const Icon(Icons.clear, color: Colors.white54),
                   onPressed: () {
                     _searchController.clear();
@@ -553,6 +555,7 @@ class _FrequencyGeneratorScreenState extends State<FrequencyGeneratorScreen>
                   ),
                   const SizedBox(width: 8),
                   IconButton(
+                    tooltip: 'Stopp',
                     icon: const Icon(
                       Icons.stop_circle,
                       color: Colors.red,

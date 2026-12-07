@@ -226,6 +226,7 @@ class _InviteSheetState extends State<_InviteSheet> {
                           Icon(Icons.search_rounded, color: accent, size: 20),
                       suffixIcon: _searchCtrl.text.isNotEmpty
                           ? IconButton(
+                              tooltip: 'Leeren',
                               icon: const Icon(Icons.clear_rounded,
                                   color: Colors.white38, size: 18),
                               onPressed: () {

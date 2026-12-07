@@ -165,6 +165,7 @@ class _MediathekScreenState extends State<MediathekScreen> {
         backgroundColor: const Color(0xFF0A0A0A),
         elevation: 0,
         leading: IconButton(
+          tooltip: 'Zurück',
           icon: Icon(Icons.arrow_back_ios_new_rounded, color: _primary),
           onPressed: () => Navigator.pop(context),
         ),
@@ -251,6 +252,7 @@ class _MediathekScreenState extends State<MediathekScreen> {
                 Icon(Icons.search_rounded, color: _primarySoft, size: 18),
             suffixIcon: _searchCtrl.text.isNotEmpty
                 ? IconButton(
+                    tooltip: 'Schließen',
                     icon: Icon(Icons.close_rounded,
                         color: Colors.white.withValues(alpha: 0.5), size: 16),
                     onPressed: () {
@@ -524,6 +526,7 @@ class _VideoPlayerScreenState extends State<_VideoPlayerScreen> {
           backgroundColor: Colors.black,
           elevation: 0,
           leading: IconButton(
+            tooltip: 'Zurück',
             icon: Icon(Icons.arrow_back_ios_new_rounded, color: widget.primary),
             onPressed: () => Navigator.pop(context),
           ),

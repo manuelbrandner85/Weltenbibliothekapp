@@ -204,6 +204,7 @@ class _DreamJournalScreenState extends State<DreamJournalScreen>
                 ),
               ),
               IconButton(
+                tooltip: 'Aktualisieren',
                 icon: const Icon(Icons.refresh_rounded),
                 onPressed: _loadDreams,
               ),

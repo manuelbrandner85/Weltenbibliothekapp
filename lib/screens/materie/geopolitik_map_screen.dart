@@ -506,6 +506,7 @@ class _GeopolitikMapScreenState extends State<GeopolitikMapScreen>
                     ),
                     const Spacer(),
                     IconButton(
+                      tooltip: 'Aktualisieren',
                       icon: const Icon(Icons.refresh, color: Colors.white70),
                       onPressed: _loadAll,
                     ),
@@ -759,6 +760,7 @@ class _GeopolitikMapScreenState extends State<GeopolitikMapScreen>
           ),
           prefixIcon: const Icon(Icons.search, color: _accentRed, size: 20),
           suffixIcon: IconButton(
+            tooltip: 'Senden',
             icon: const Icon(Icons.send, color: Colors.white38, size: 18),
             onPressed: () => _applySearch(_searchCtrl.text),
           ),

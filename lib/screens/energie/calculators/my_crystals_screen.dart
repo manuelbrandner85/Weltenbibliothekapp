@@ -84,6 +84,7 @@ class _MyCrystalsScreenState extends State<MyCrystalsScreen> {
         world: WBWorld.energie,
         actions: [
           IconButton(
+            tooltip: 'Aktualisieren',
             icon: const Icon(Icons.refresh_rounded, color: Colors.white60),
             onPressed: _load,
           ),
@@ -236,6 +237,7 @@ class _MyCrystalsScreenState extends State<MyCrystalsScreen> {
                 ),
               ),
               IconButton(
+                tooltip: 'Löschen',
                 icon: const Icon(Icons.delete_outline_rounded,
                     color: Colors.white38, size: 18),
                 onPressed: () => _remove(c),

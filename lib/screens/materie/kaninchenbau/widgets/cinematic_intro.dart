@@ -228,6 +228,7 @@ class _CinematicIntroState extends State<CinematicIntro>
                         top: MediaQuery.of(context).padding.top + 8,
                         left: 8,
                         child: IconButton(
+                          tooltip: 'Schließen',
                           icon: const Icon(Icons.close,
                               color: Colors.white60, size: 26),
                           onPressed: () => Navigator.of(context).maybePop(),

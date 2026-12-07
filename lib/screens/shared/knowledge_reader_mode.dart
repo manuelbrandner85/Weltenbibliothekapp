@@ -324,6 +324,7 @@ class _KnowledgeReaderModeState extends State<KnowledgeReaderMode> {
                   pinned: true,
                   backgroundColor: primaryColor,
                   leading: IconButton(
+                    tooltip: 'Zurück',
                     icon: const Icon(Icons.arrow_back, color: Colors.white),
                     onPressed: () => Navigator.pop(context),
                   ),
@@ -365,6 +366,7 @@ class _KnowledgeReaderModeState extends State<KnowledgeReaderMode> {
                       onPressed: _toggleFavorite,
                     ),
                     IconButton(
+                      tooltip: 'Teilen',
                       icon: const Icon(Icons.share, color: Colors.white),
                       onPressed: _share,
                     ),

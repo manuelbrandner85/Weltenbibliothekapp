@@ -202,6 +202,7 @@ class _ResearchTimelineScreenState extends State<ResearchTimelineScreen> {
           suffixIcon: _searchCtrl.text.isEmpty
               ? null
               : IconButton(
+                  tooltip: 'Schließen',
                   icon: Icon(Icons.close,
                       color: Colors.white.withValues(alpha: 0.6), size: 18),
                   onPressed: () {

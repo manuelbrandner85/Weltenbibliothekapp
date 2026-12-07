@@ -145,6 +145,7 @@ class AdvancedSearchDelegate extends SearchDelegate<KnowledgeEntry?> {
                     leading: const Icon(Icons.history),
                     title: Text(term),
                     trailing: IconButton(
+                      tooltip: 'Nach oben',
                       icon: const Icon(Icons.arrow_upward, size: 20),
                       onPressed: () {
                         query = term;

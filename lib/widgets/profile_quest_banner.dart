@@ -116,6 +116,7 @@ class _ProfileQuestBannerState extends State<ProfileQuestBanner> {
                 const Icon(Icons.chevron_right_rounded,
                     color: Color(0xFFC9A84C)),
                 IconButton(
+                  tooltip: 'Schließen',
                   padding: EdgeInsets.zero,
                   constraints:
                       const BoxConstraints(minWidth: 28, minHeight: 28),

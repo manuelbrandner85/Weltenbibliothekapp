@@ -1571,6 +1571,7 @@ class _QuoteCardsOverlayState extends State<_QuoteCardsOverlay> {
                   child: Row(
                     children: [
                       IconButton(
+                        tooltip: 'Schließen',
                         icon: const Icon(Icons.close, color: Colors.white),
                         onPressed: () => Navigator.pop(context),
                       ),

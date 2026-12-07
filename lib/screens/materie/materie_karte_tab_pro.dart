@@ -509,6 +509,7 @@ class _MaterieKarteTabProState extends State<MaterieKarteTabPro>
                 ),
                 if (_searchQuery.isNotEmpty)
                   IconButton(
+                    tooltip: 'Leeren',
                     icon:
                         const Icon(Icons.clear, color: Colors.white, size: 20),
                     onPressed: () {
@@ -737,6 +738,7 @@ class _MaterieKarteTabProState extends State<MaterieKarteTabPro>
                         );
                       }),
                       IconButton(
+                        tooltip: 'Schließen',
                         icon: const Icon(Icons.close, color: Colors.white),
                         onPressed: () {
                           setState(() {
@@ -1451,6 +1453,7 @@ class _MaterieKarteTabProState extends State<MaterieKarteTabPro>
                 ],
               ),
               IconButton(
+                tooltip: 'Schließen',
                 icon: const Icon(Icons.close, color: Colors.white70),
                 onPressed: () => setState(() => _showTimeline = false),
               ),

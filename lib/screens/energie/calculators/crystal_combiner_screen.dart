@@ -210,6 +210,7 @@ class _CrystalCombinerScreenState extends State<CrystalCombinerScreen> {
                 ),
               ),
               IconButton(
+                tooltip: 'Schließen',
                 icon: const Icon(Icons.close, color: Colors.white60, size: 18),
                 onPressed: onClear,
                 padding: EdgeInsets.zero,

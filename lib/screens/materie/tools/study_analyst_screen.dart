@@ -598,6 +598,7 @@ class _StudyAnalystScreenState extends State<StudyAnalystScreen>
                   suffixIcon: _searchCtrl.text.isEmpty
                       ? null
                       : IconButton(
+                          tooltip: 'Leeren',
                           icon: const Icon(Icons.clear_rounded,
                               color: Colors.white38),
                           onPressed: () {
@@ -906,11 +907,13 @@ class _StudyAnalystScreenState extends State<StudyAnalystScreen>
                     ),
                     if (m['url'] != null)
                       IconButton(
+                        tooltip: 'Öffnen',
                         icon: const Icon(Icons.open_in_new_rounded,
                             color: _primary, size: 16),
                         onPressed: () => _openUrl(m['url'] as String?),
                       ),
                     IconButton(
+                      tooltip: 'Löschen',
                       icon: const Icon(Icons.delete_outline_rounded,
                           color: Colors.redAccent, size: 16),
                       onPressed: () async {

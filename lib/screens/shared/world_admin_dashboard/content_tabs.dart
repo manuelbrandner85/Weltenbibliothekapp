@@ -902,6 +902,7 @@ class _ModuleEditorTabState extends State<_ModuleEditorTab> {
               suffixIcon: _search.isEmpty
                   ? null
                   : IconButton(
+                      tooltip: 'Leeren',
                       icon: const Icon(Icons.clear_rounded,
                           color: Colors.white38, size: 16),
                       onPressed: () {
@@ -2557,6 +2558,7 @@ class _ArticleWorkshopSheetState extends State<_ArticleWorkshopSheet> {
                         fontWeight: FontWeight.bold)),
               ),
               IconButton(
+                tooltip: 'Schließen',
                 icon: const Icon(Icons.close, color: Colors.white54),
                 onPressed: () => Navigator.of(context).pop(),
               ),
@@ -2792,6 +2794,7 @@ class _VideoSuggestionsSheetState extends State<_VideoSuggestionsSheet> {
                       fontWeight: FontWeight.bold)),
             ),
             IconButton(
+              tooltip: 'Schließen',
               icon: const Icon(Icons.close, color: Colors.white54),
               onPressed: () => Navigator.of(context).pop(),
             ),

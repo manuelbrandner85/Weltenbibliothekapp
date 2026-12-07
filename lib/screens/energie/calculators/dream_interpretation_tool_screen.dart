@@ -878,6 +878,7 @@ class _JournalTabState extends State<_JournalTab> {
                             fontSize: 15)),
                   ),
                   IconButton(
+                    tooltip: 'Löschen',
                     icon: const Icon(Icons.delete_outline,
                         color: Colors.redAccent, size: 20),
                     onPressed: () => _delete(e['id'] as String),

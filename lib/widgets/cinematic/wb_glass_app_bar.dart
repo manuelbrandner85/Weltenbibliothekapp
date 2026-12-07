@@ -90,6 +90,7 @@ class WBGlassAppBar extends StatelessWidget implements PreferredSizeWidget {
                             leading!
                           else if (Navigator.of(context).canPop())
                             IconButton(
+                              tooltip: 'Zurück',
                               icon: Icon(Icons.arrow_back, color: onGlassColor),
                               onPressed: () => Navigator.of(context).maybePop(),
                             )

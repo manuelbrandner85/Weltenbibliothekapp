@@ -247,6 +247,7 @@ class _SpreadViewState extends State<_SpreadView> {
       appBar: AppBar(
         backgroundColor: _accent,
         leading: IconButton(
+          tooltip: 'Zurück',
           icon: const Icon(Icons.arrow_back),
           onPressed: widget.onBack,
         ),

@@ -116,6 +116,7 @@ class _InCallChatPanelState extends State<InCallChatPanel> {
                     ),
                     const Spacer(),
                     IconButton(
+                      tooltip: 'Schließen',
                       icon: const Icon(Icons.close_rounded,
                           size: 18, color: Colors.white54),
                       onPressed: widget.onClose,

@@ -249,11 +249,13 @@ class PdfFullscreenViewer extends StatelessWidget {
           style: const TextStyle(fontSize: 16),
         ),
         leading: IconButton(
+          tooltip: 'Schließen',
           icon: const Icon(Icons.close),
           onPressed: () => Navigator.of(context).pop(),
         ),
         actions: [
           IconButton(
+            tooltip: 'Öffnen',
             icon: const Icon(Icons.open_in_new),
             onPressed: () async {
               final uri = Uri.parse(viewerUrl);

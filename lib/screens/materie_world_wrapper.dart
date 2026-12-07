@@ -61,6 +61,7 @@ class _MaterieWorldWrapperState extends State<MaterieWorldWrapper> {
           world: WBWorld.materie,
           title: 'MATERIE',
           leading: IconButton(
+            tooltip: 'Zurück',
             icon: const Icon(Icons.arrow_back, color: Colors.blue),
             onPressed: () => Navigator.of(context).pop(),
           ),

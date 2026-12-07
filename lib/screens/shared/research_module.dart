@@ -278,6 +278,7 @@ class _ResearchModuleState extends State<ResearchModule> {
           suffixIcon: _query.isEmpty
               ? null
               : IconButton(
+                  tooltip: 'Schließen',
                   icon: Icon(Icons.close,
                       color: Colors.white.withValues(alpha: 0.6), size: 18),
                   onPressed: () {

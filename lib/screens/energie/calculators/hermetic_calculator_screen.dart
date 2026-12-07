@@ -85,6 +85,7 @@ class _HermeticCalculatorScreenState extends State<HermeticCalculatorScreen>
             expandedHeight: 260,
             pinned: true,
             leading: IconButton(
+              tooltip: 'Zurück',
               icon: const Icon(Icons.arrow_back, color: Colors.white70),
               onPressed: () => Navigator.pop(context),
             ),

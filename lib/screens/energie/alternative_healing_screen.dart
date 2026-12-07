@@ -152,6 +152,7 @@ class _AlternativeHealingScreenState extends State<AlternativeHealingScreen>
         title: '🌿 Natürliche Heilmethoden',
         actions: [
           IconButton(
+            tooltip: 'Aktualisieren',
             icon: const Icon(Icons.refresh),
             onPressed: () {
               _load();

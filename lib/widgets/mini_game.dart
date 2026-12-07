@@ -373,6 +373,7 @@ class _PortalDefenseMiniGameState extends State<PortalDefenseMiniGame> {
               child: Padding(
                 padding: const EdgeInsets.all(8),
                 child: IconButton(
+                  tooltip: 'Schließen',
                   onPressed: widget.onExit,
                   icon: const Icon(Icons.close, color: Colors.white),
                 ),

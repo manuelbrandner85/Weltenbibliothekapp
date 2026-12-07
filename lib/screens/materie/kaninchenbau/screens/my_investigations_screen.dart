@@ -152,6 +152,7 @@ class _MyInvestigationsScreenState extends State<MyInvestigationsScreen> {
                     ),
                   ),
                 IconButton(
+                  tooltip: 'Löschen',
                   icon: const Icon(Icons.delete_outline,
                       color: Colors.white54, size: 20),
                   onPressed: () async {

@@ -565,6 +565,7 @@ class _LiveReplayLibraryScreenState extends State<LiveReplayLibraryScreen> {
                 suffixIcon: _searchCtrl.text.isEmpty
                     ? null
                     : IconButton(
+                        tooltip: 'Schließen',
                         icon: Icon(
                           Icons.close_rounded,
                           color: Colors.white.withValues(alpha: 0.55),

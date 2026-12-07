@@ -413,6 +413,7 @@ class _CrystalFinderScreenState extends State<CrystalFinderScreen> {
       children: [
         Row(children: [
           IconButton(
+            tooltip: 'Aktualisieren',
             icon: const Icon(Icons.refresh_rounded, color: Colors.white60),
             onPressed: _reset,
           ),

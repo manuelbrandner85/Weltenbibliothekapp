@@ -296,6 +296,7 @@ class _VirgilPanelState extends State<VirgilPanel>
             ),
           ),
           IconButton(
+            tooltip: 'Schließen',
             icon: const Icon(Icons.close, color: Colors.white60, size: 24),
             onPressed: _close,
           ),

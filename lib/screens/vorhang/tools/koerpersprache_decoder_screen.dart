@@ -466,6 +466,7 @@ class _KoerperspracheDecoderScreenState
           prefixIcon: const Icon(Icons.search, color: _kGold),
           suffixIcon: _query.isNotEmpty
               ? IconButton(
+                  tooltip: 'Leeren',
                   icon: const Icon(Icons.clear, color: _kGold),
                   onPressed: () {
                     _searchCtrl.clear();

@@ -107,6 +107,7 @@ class _SecretLibraryScreenState extends State<SecretLibraryScreen>
           Row(
             children: [
               IconButton(
+                tooltip: 'Zurück',
                 icon: const Icon(Icons.arrow_back, color: Color(0xFFF5E6C8)),
                 onPressed: () => Navigator.of(context).pop(),
               ),
@@ -173,6 +174,7 @@ class _SecretLibraryScreenState extends State<SecretLibraryScreen>
           child: Row(
             children: [
               IconButton(
+                tooltip: 'Zurück',
                 icon: const Icon(Icons.arrow_back, color: Color(0xFFF5E6C8)),
                 onPressed: () => Navigator.of(context).pop(),
               ),

@@ -700,6 +700,7 @@ class _UfoSightingsScreenState extends State<UfoSightingsScreen>
           prefixIcon: const Icon(Icons.search, color: _kTextMuted, size: 20),
           suffixIcon: _searchQuery.isNotEmpty
               ? IconButton(
+                  tooltip: 'Leeren',
                   icon: const Icon(Icons.clear, color: _kTextMuted, size: 18),
                   onPressed: () {
                     _searchCtrl.clear();

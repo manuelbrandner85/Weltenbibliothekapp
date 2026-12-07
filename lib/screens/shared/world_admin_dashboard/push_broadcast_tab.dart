@@ -658,6 +658,7 @@ class _PushBroadcastTabState extends State<_PushBroadcastTab> {
                     TextButton.styleFrom(foregroundColor: Colors.red.shade300),
               ),
             IconButton(
+              tooltip: 'Aktualisieren',
               icon: Icon(Icons.refresh, color: widget.accent),
               onPressed: _loadHistory,
             ),

@@ -169,6 +169,7 @@ class _Network3DViewState extends State<Network3DView>
               child: Row(
                 children: [
                   IconButton(
+                    tooltip: 'Zurück',
                     icon: const Icon(Icons.arrow_back_ios_new,
                         color: Colors.white70),
                     onPressed: () => Navigator.of(context).pop(),

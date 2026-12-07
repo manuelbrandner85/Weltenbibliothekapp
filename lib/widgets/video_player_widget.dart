@@ -336,6 +336,7 @@ class FullscreenVideoPlayer extends StatelessWidget {
         backgroundColor: Colors.black,
         title: Text(title),
         leading: IconButton(
+          tooltip: 'Schließen',
           icon: const Icon(Icons.close),
           onPressed: () => Navigator.of(context).pop(),
         ),

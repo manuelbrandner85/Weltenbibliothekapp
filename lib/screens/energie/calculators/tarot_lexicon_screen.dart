@@ -322,6 +322,7 @@ class _TarotLexiconScreenState extends State<TarotLexiconScreen> {
         suffixIcon: _search.isEmpty
             ? null
             : IconButton(
+                tooltip: 'Leeren',
                 icon: const Icon(Icons.clear_rounded, color: Colors.white38),
                 onPressed: () {
                   _searchCtrl.clear();

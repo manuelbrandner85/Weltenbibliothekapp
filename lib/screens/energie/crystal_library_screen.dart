@@ -219,6 +219,7 @@ class _CrystalLibraryScreenState extends State<CrystalLibraryScreen>
                 ],
               ),
               IconButton(
+                tooltip: 'Aktualisieren',
                 icon: const Icon(Icons.refresh, color: Colors.white70),
                 onPressed: () => _loadCrystals(),
               ),
@@ -377,6 +378,7 @@ class _CrystalLibraryScreenState extends State<CrystalLibraryScreen>
               prefixIcon: const Icon(Icons.search, color: Colors.purple),
               suffixIcon: _searchController.text.isNotEmpty
                   ? IconButton(
+                      tooltip: 'Leeren',
                       icon: const Icon(Icons.clear, color: Colors.white54),
                       onPressed: () {
                         _searchController.clear();
@@ -500,6 +502,7 @@ class _CrystalLibraryScreenState extends State<CrystalLibraryScreen>
               prefixIcon: const Icon(Icons.search, color: Colors.purple),
               suffixIcon: _mineralSearchCtrl.text.isNotEmpty
                   ? IconButton(
+                      tooltip: 'Leeren',
                       icon: const Icon(Icons.clear, color: Colors.white38),
                       onPressed: () {
                         _mineralSearchCtrl.clear();
@@ -1322,6 +1325,7 @@ class _AddCrystalDialogState extends State<_AddCrystalDialog> {
                       ),
                     ),
                     IconButton(
+                      tooltip: 'Schließen',
                       icon: const Icon(Icons.close, color: Colors.white54),
                       onPressed: () => Navigator.of(context).pop(),
                     ),
@@ -1406,6 +1410,7 @@ class _AddCrystalDialogState extends State<_AddCrystalDialog> {
                     ),
                     const SizedBox(width: 8),
                     IconButton(
+                      tooltip: 'Hinzufügen',
                       onPressed: _addProperty,
                       icon: const Icon(Icons.add_circle, color: Colors.purple),
                     ),
@@ -1579,6 +1584,7 @@ class _CrystalDetailsDialog extends StatelessWidget {
                     ),
                   ),
                   IconButton(
+                    tooltip: 'Schließen',
                     icon: const Icon(Icons.close, color: Colors.white54),
                     onPressed: () => Navigator.of(context).pop(),
                   ),

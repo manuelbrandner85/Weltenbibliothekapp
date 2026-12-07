@@ -3535,6 +3535,7 @@ class _NumerologyCalculatorScreenState extends State<NumerologyCalculatorScreen>
             ),
           ),
           IconButton(
+            tooltip: 'Schließen',
             onPressed: _clearPartnerProfile,
             icon: Icon(Icons.close, color: Colors.white),
           ),
@@ -4713,6 +4714,7 @@ class _PartnerInputDialogState extends State<_PartnerInputDialog> {
                 style: TextStyle(color: Colors.white, fontSize: 16),
               ),
               trailing: IconButton(
+                tooltip: 'Kalender',
                 icon: Icon(Icons.calendar_today, color: Colors.white),
                 onPressed: _selectDate,
               ),

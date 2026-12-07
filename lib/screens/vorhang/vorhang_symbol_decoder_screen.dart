@@ -250,6 +250,7 @@ class _VorhangSymbolDecoderScreenState
           prefixIcon: const Icon(Icons.search, color: _gold),
           suffixIcon: _query.isNotEmpty
               ? IconButton(
+                  tooltip: 'Leeren',
                   icon: const Icon(Icons.clear, color: _gold),
                   onPressed: () {
                     _searchCtrl.clear();

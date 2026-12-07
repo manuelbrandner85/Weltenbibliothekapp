@@ -300,7 +300,10 @@ class _AudioMeditationScreenState extends State<AudioMeditationScreen> {
       backgroundColor: _bg,
       appBar: AppBar(
         backgroundColor: _accent,
-        leading: IconButton(icon: const Icon(Icons.close), onPressed: _stop),
+        leading: IconButton(
+            tooltip: 'Schließen',
+            icon: const Icon(Icons.close),
+            onPressed: _stop),
         title:
             Text(m.title, style: const TextStyle(fontWeight: FontWeight.bold)),
       ),

@@ -206,6 +206,7 @@ class _BookmarksScreenState extends State<BookmarksScreen> {
                     prefixIcon: const Icon(Icons.search),
                     suffixIcon: _searchQuery.isNotEmpty
                         ? IconButton(
+                            tooltip: 'Leeren',
                             icon: const Icon(Icons.clear),
                             onPressed: () {
                               setState(() => _searchQuery = '');

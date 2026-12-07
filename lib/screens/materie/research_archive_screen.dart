@@ -114,6 +114,7 @@ class _ResearchArchiveScreenState extends State<ResearchArchiveScreen> {
                         const Icon(Icons.search, color: Color(0xFFE53935)),
                     suffixIcon: _searchCtrl.text.isNotEmpty
                         ? IconButton(
+                            tooltip: 'Leeren',
                             icon:
                                 const Icon(Icons.clear, color: Colors.white54),
                             onPressed: () {

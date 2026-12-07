@@ -368,6 +368,7 @@ class _AncestorsTabState extends State<_AncestorsTab> {
                         ),
                       ),
                       IconButton(
+                        tooltip: 'Löschen',
                         icon: const Icon(Icons.delete_outline,
                             color: Colors.white38, size: 20),
                         onPressed: () => _delete(r['id'] as String),
@@ -558,6 +559,7 @@ class _AncestorEditorSheetState extends State<_AncestorEditorSheet> {
                             fontSize: 16)),
                     const Spacer(),
                     IconButton(
+                      tooltip: 'Schließen',
                       icon: const Icon(Icons.close, color: Colors.white54),
                       onPressed: () => Navigator.pop(context, false),
                     ),
@@ -948,6 +950,7 @@ class _PatternsTabState extends State<_PatternsTab> {
                         ),
                       ),
                       IconButton(
+                        tooltip: 'Löschen',
                         icon: const Icon(Icons.delete_outline,
                             color: Colors.white38, size: 20),
                         onPressed: () => _delete(r['id'] as String),
@@ -1112,6 +1115,7 @@ class _PatternEditorSheetState extends State<_PatternEditorSheet> {
                             fontSize: 16)),
                     const Spacer(),
                     IconButton(
+                      tooltip: 'Schließen',
                       icon: const Icon(Icons.close, color: Colors.white54),
                       onPressed: () => Navigator.pop(context, false),
                     ),
@@ -1569,6 +1573,7 @@ class _RitualDetailSheet extends StatelessWidget {
                     ),
                   ),
                   IconButton(
+                    tooltip: 'Schließen',
                     icon: const Icon(Icons.close, color: Colors.white54),
                     onPressed: () => Navigator.pop(context),
                   ),

@@ -521,6 +521,7 @@ class _MachtindexChartWidgetState extends State<MachtindexChartWidget> {
                 ),
               ),
               IconButton(
+                tooltip: 'Schließen',
                 icon: const Icon(Icons.close, color: Colors.white70),
                 onPressed: () => setState(() => _selectedEintrag = null),
               ),

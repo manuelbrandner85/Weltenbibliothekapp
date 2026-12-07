@@ -441,6 +441,7 @@ class _EnergieKarteTabProState extends State<EnergieKarteTabPro>
                 ),
                 if (_searchQuery.isNotEmpty)
                   IconButton(
+                    tooltip: 'Leeren',
                     icon: const Icon(Icons.clear,
                         color: Colors.white70, size: 20),
                     onPressed: () {
@@ -892,6 +893,7 @@ class _EnergieKarteTabProState extends State<EnergieKarteTabPro>
                           ),
                         ),
                         IconButton(
+                          tooltip: 'Schließen',
                           icon: const Icon(Icons.close, color: Colors.white70),
                           onPressed: () {
                             setState(() {

@@ -431,6 +431,7 @@ class _MentorSessionScreenState extends State<MentorSessionScreen>
       child: Row(
         children: [
           IconButton(
+            tooltip: 'Zurück',
             icon: const Icon(
               Icons.arrow_back_ios_new,
               color: Colors.white70,

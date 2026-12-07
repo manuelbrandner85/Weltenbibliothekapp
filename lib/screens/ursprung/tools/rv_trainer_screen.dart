@@ -375,6 +375,7 @@ class _RvTrainerScreenState extends State<RvTrainerScreen> {
           ),
           if (_stage == 4)
             IconButton(
+              tooltip: 'Aktualisieren',
               icon: const Icon(Icons.refresh, color: _cyan),
               onPressed: () {
                 _gestaltCtrl.clear();

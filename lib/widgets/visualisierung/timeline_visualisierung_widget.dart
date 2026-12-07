@@ -392,6 +392,7 @@ class _TimelineVisualisierungWidgetState
                 ),
               ),
               IconButton(
+                tooltip: 'Schließen',
                 icon: const Icon(Icons.close, color: Colors.white70),
                 onPressed: () => setState(() => _selectedEreignis = null),
               ),

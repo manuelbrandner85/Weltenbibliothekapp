@@ -447,6 +447,7 @@ class _CreatePollDialogState extends State<CreatePollDialog> {
                     ),
                     if (_optionControllers.length > 2)
                       IconButton(
+                        tooltip: 'Entfernen',
                         icon:
                             const Icon(Icons.remove_circle, color: Colors.red),
                         onPressed: () => _removeOption(index),

@@ -82,6 +82,7 @@ class _SearchHistoryScreenState extends State<SearchHistoryScreen> {
                 prefixIcon: const Icon(Icons.search, color: Colors.cyan),
                 suffixIcon: _searchQuery.isNotEmpty
                     ? IconButton(
+                        tooltip: 'Leeren',
                         icon: const Icon(Icons.clear, color: Colors.white),
                         onPressed: () => setState(() => _searchQuery = ''),
                       )
@@ -233,6 +234,7 @@ class _SearchHistoryScreenState extends State<SearchHistoryScreen> {
           ],
         ),
         trailing: IconButton(
+          tooltip: 'Löschen',
           icon: const Icon(Icons.delete_outline, color: Colors.red),
           onPressed: () => _deleteEntry(entry),
         ),

@@ -820,6 +820,7 @@ class _CreatePostDialogV2State extends State<CreatePostDialogV2>
                 ),
                 if (_pollOptions.length > 2)
                   IconButton(
+                    tooltip: 'Entfernen',
                     icon: const Icon(Icons.remove_circle_outline, size: 20),
                     onPressed: () {
                       setState(() {
@@ -941,6 +942,7 @@ class _CreatePostDialogV2State extends State<CreatePostDialogV2>
                     ),
                   ),
                   IconButton(
+                    tooltip: 'Schließen',
                     icon: const Icon(Icons.close, color: Colors.white),
                     onPressed: () => setState(() => _selectedGifUrl = null),
                   ),
@@ -1424,6 +1426,7 @@ class _CreatePostDialogV2State extends State<CreatePostDialogV2>
             ),
           ),
           IconButton(
+            tooltip: 'Schließen',
             icon: const Icon(Icons.close, size: 18),
             onPressed: () => setState(() => _linkPreview = null),
           ),
@@ -1727,6 +1730,7 @@ class _ImageEditorDialogState extends State<_ImageEditorDialog> {
                   ),
                 ),
                 IconButton(
+                  tooltip: 'Schließen',
                   icon: const Icon(Icons.close),
                   onPressed: () => Navigator.pop(context),
                 ),

@@ -76,4 +76,24 @@ void main() {
     await tester.tap(find.text('Erneut versuchen'));
     expect(retries, 1);
   });
+
+  testWidgets('WBTabSwitcher cross-fades between tabs without errors',
+      (tester) async {
+    Widget build(int i) => _host(Column(children: [
+          Expanded(
+            child: WBTabSwitcher(
+              index: i,
+              child: Center(child: Text('Tab $i')),
+            ),
+          ),
+        ]));
+    await tester.pumpWidget(build(0));
+    await tester.pumpWidget(build(1));
+    await tester.pump(const Duration(milliseconds: 100));
+    expect(find.text('Tab 0'), findsOneWidget); // fading out
+    expect(find.text('Tab 1'), findsOneWidget);
+    await tester.pumpAndSettle();
+    expect(find.text('Tab 0'), findsNothing);
+    expect(tester.takeException(), isNull);
+  });
 }

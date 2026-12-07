@@ -59,6 +59,7 @@ class _KabbalahCalculatorScreenState extends State<KabbalahCalculatorScreen>
             backgroundColor: const Color(0xFF06040F),
             pinned: true,
             leading: IconButton(
+              tooltip: 'Zurück',
               icon: const Icon(Icons.arrow_back, color: Colors.white70),
               onPressed: () => Navigator.pop(context),
             ),

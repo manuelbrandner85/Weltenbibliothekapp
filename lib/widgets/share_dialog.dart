@@ -61,6 +61,7 @@ class ShareDialog extends StatelessWidget {
                 ),
                 const Spacer(),
                 IconButton(
+                  tooltip: 'Schließen',
                   onPressed: () => Navigator.pop(context),
                   icon: const Icon(Icons.close, color: Colors.grey),
                 ),

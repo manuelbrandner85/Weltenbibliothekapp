@@ -661,6 +661,7 @@ class _EuParliamentTrackerScreenState extends State<EuParliamentTrackerScreen>
                         ]),
                   ),
                   IconButton(
+                    tooltip: 'Öffnen',
                     icon: const Icon(Icons.open_in_new_rounded,
                         color: Colors.white38, size: 16),
                     onPressed: () =>
@@ -801,6 +802,7 @@ class _EuParliamentTrackerScreenState extends State<EuParliamentTrackerScreen>
                           maxLines: 2,
                           overflow: TextOverflow.ellipsis)),
                   IconButton(
+                    tooltip: 'Schließen',
                     icon: const Icon(Icons.close_rounded,
                         color: Colors.redAccent, size: 14),
                     padding: EdgeInsets.zero,
