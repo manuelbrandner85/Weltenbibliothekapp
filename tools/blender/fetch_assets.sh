@@ -22,9 +22,15 @@ done
 # asset, so the links come from the public API)
 for t in dark_wood slate_floor_02 brown_leather rock_wall_10; do
   for m in Diffuse nor_gl Rough; do
-    [ -s "${t}_$m.jpg" ] || curl -sSfL -A "$UA" -o "${t}_$m.jpg" "$(
-      curl -sSfL -A "$UA" "https://api.polyhaven.com/files/$t" |
-        python -c "import json,sys; print(json.load(sys.stdin)['$m']['2k']['jpg']['url'])")"
+    [ -s "${t}_$m.jpg" ] && continue
+    url=$(curl -sSfL --proto '=https' --proto-redir '=https' -A "$UA"       --url "https://api.polyhaven.com/files/$t" |
+      python -I -c "import json,sys; print(json.load(sys.stdin)['$m']['2k']['jpg']['url'])" |
+      tr -d '[:space:]')
+    case "$url" in
+      https://dl.polyhaven.org/*) ;;
+      *) echo "Unexpected download address for $t/$m" >&2; exit 1 ;;
+    esac
+    curl -sSfL --proto '=https' --proto-redir '=https' -A "$UA" -o "${t}_$m.jpg" --url "$url"
   done
 done
 ls -la
