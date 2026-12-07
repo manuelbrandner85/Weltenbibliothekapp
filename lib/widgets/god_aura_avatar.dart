@@ -7,9 +7,71 @@ library;
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:flutter/material.dart';
 import 'wb/wb_emoji_icon.dart';
+import 'wb/wb_remote_picture.dart';
+
+/// ASCII-Slug fuer Asset-Dateinamen (assets/avatars/gods/light_<slug>.webp).
+String godAssetSlug(String name) {
+  var s = name.toLowerCase();
+  const repl = {
+    'á': 'a',
+    'à': 'a',
+    'ä': 'a',
+    'â': 'a',
+    'é': 'e',
+    'è': 'e',
+    'ê': 'e',
+    'í': 'i',
+    'ì': 'i',
+    'ó': 'o',
+    'ò': 'o',
+    'ö': 'o',
+    'ô': 'o',
+    'ú': 'u',
+    'ù': 'u',
+    'ü': 'u',
+    'ñ': 'n',
+    'ç': 'c',
+    'ß': 'ss',
+  };
+  repl.forEach((k, v) => s = s.replaceAll(k, v));
+  return s.replaceAll(RegExp(r'[^a-z0-9]'), '');
+}
+
+/// Portrait of a deity: new picture, else the one in an older APK, else
+/// [fallback].
+class GodPicture extends StatelessWidget {
+  const GodPicture(
+    this.name, {
+    super.key,
+    required this.size,
+    required this.fallback,
+  });
+
+  final String name;
+  final double size;
+  final Widget fallback;
+
+  @override
+  Widget build(BuildContext context) {
+    final slug = godAssetSlug(name);
+    return WBRemotePicture(
+      'assets/avatars/gods/light_$slug.webp',
+      width: size,
+      height: size,
+      fit: BoxFit.cover,
+      fallback: Image.asset(
+        'assets/avatars/gods/god_$slug.webp',
+        width: size,
+        height: size,
+        fit: BoxFit.cover,
+        errorBuilder: (_, __, ___) => fallback,
+      ),
+    );
+  }
+}
 
 class GodAuraAvatar extends StatefulWidget {
-  final String assetPath;
+  final String name;
   final Color accent;
   final double size;
   final String fallbackEmoji;
@@ -17,7 +79,7 @@ class GodAuraAvatar extends StatefulWidget {
 
   const GodAuraAvatar({
     super.key,
-    required this.assetPath,
+    required this.name,
     required this.accent,
     required this.fallbackEmoji,
     this.size = 56,
@@ -58,13 +120,10 @@ class _GodAuraAvatarState extends State<GodAuraAvatar>
           stops: [0.0, 0.76, 1.0],
         ).createShader(rect),
         blendMode: BlendMode.dstIn,
-        child: Image.asset(
-          widget.assetPath,
-          width: s * 0.86,
-          height: s * 0.86,
-          fit: BoxFit.cover,
-          gaplessPlayback: true,
-          errorBuilder: (_, __, ___) => Container(
+        child: GodPicture(
+          widget.name,
+          size: s * 0.86,
+          fallback: Container(
             width: s * 0.86,
             height: s * 0.86,
             alignment: Alignment.center,

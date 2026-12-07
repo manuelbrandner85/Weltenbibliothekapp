@@ -52,7 +52,6 @@ class DailyPathWidget extends StatefulWidget {
 
 class _DailyPathWidgetState extends State<DailyPathWidget> {
   DailyPath? _path;
-  bool _loading = true;
   String _mood = 'neutral';
 
   @override
@@ -61,15 +60,14 @@ class _DailyPathWidgetState extends State<DailyPathWidget> {
     _load();
   }
 
-  Future<void> _load({bool force = false}) async {
+  Future<void> _load() async {
     final mood = await AmbientService.instance.getMood();
     final path =
-        await AmbientService.instance.loadDailyPath(forceRefresh: force);
+        await AmbientService.instance.loadDailyPath();
     if (!mounted) return;
     setState(() {
       _path = path;
       _mood = mood;
-      _loading = false;
     });
   }
 
@@ -135,32 +133,12 @@ class _DailyPathWidgetState extends State<DailyPathWidget> {
   @override
   Widget build(BuildContext context) {
     final p = _path;
-    if (_loading) {
+    if (p == null) {
       return const Padding(
         padding: EdgeInsets.symmetric(vertical: 40),
         child: Center(child: CircularProgressIndicator()),
       );
     }
-    if (p == null) {
-      return WBPanel(
-        world: widget.world,
-        child: Row(
-          children: [
-            const Expanded(
-              child: Text(
-                'Dein Tag konnte nicht geladen werden.',
-                style: TextStyle(color: Colors.white70, fontSize: 14),
-              ),
-            ),
-            TextButton(
-              onPressed: () => _load(force: true),
-              child: const Text('Noch einmal'),
-            ),
-          ],
-        ),
-      );
-    }
-
     final accent = context.wb.palette(widget.world).primary;
     final ctx = p.context;
     final weather = ctx['weather'] is Map

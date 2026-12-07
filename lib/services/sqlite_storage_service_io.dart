@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'package:flutter/foundation.dart' show visibleForTesting;
 import 'package:path/path.dart';
 import 'package:sqflite/sqflite.dart';
 
@@ -14,6 +15,9 @@ class SqliteStorageService {
   static final instance = SqliteStorageService._();
 
   Database? _db;
+
+  @visibleForTesting
+  set database(Database db) => _db = db;
 
   // Cache: '$box\x00$key' → decoded value (beliebiger Dart-Typ)
   final Map<String, dynamic> _cache = {};

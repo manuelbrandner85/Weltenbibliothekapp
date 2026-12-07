@@ -14,34 +14,6 @@ import '../../../data/deity_questions.dart';
 import '../../../widgets/god_aura_avatar.dart';
 import '../../../widgets/spirit_for_you.dart';
 
-/// ASCII-Slug fuer Asset-Dateinamen (assets/avatars/gods/god_<slug>.webp).
-String godAssetSlug(String name) {
-  var s = name.toLowerCase();
-  const repl = {
-    'á': 'a',
-    'à': 'a',
-    'ä': 'a',
-    'â': 'a',
-    'é': 'e',
-    'è': 'e',
-    'ê': 'e',
-    'í': 'i',
-    'ì': 'i',
-    'ó': 'o',
-    'ò': 'o',
-    'ö': 'o',
-    'ô': 'o',
-    'ú': 'u',
-    'ù': 'u',
-    'ü': 'u',
-    'ñ': 'n',
-    'ç': 'c',
-    'ß': 'ss',
-  };
-  repl.forEach((k, v) => s = s.replaceAll(k, v));
-  return s.replaceAll(RegExp(r'[^a-z0-9]'), '');
-}
-
 /// Element-/Themen-Akzentfarbe pro Gottheit (fuer Aura + Rim).
 Color godAccentColor(String name) {
   switch (_godExtra[name]?.element ?? '') {
@@ -340,8 +312,7 @@ class _GodOracleChatScreenState extends State<GodOracleChatScreen> {
             padding: const EdgeInsets.all(12),
             child: Row(children: [
               GodAuraAvatar(
-                assetPath:
-                    'assets/avatars/gods/god_${godAssetSlug(g.name)}.webp',
+                name: g.name,
                 accent: godAccentColor(g.name),
                 fallbackEmoji: g.emoji,
                 size: 54,
@@ -411,8 +382,7 @@ class _GodOracleChatScreenState extends State<GodOracleChatScreen> {
               const SizedBox(height: 18),
               Center(
                 child: GodAuraAvatar(
-                  assetPath:
-                      'assets/avatars/gods/god_${godAssetSlug(g.name)}.webp',
+                  name: g.name,
                   accent: godAccentColor(g.name),
                   fallbackEmoji: g.emoji,
                   size: 110,
@@ -935,8 +905,7 @@ class _GodChatViewState extends State<_GodChatView> {
         ),
         title: Row(children: [
           GodAuraAvatar(
-            assetPath:
-                'assets/avatars/gods/god_${godAssetSlug(widget.god.name)}.webp',
+            name: widget.god.name,
             accent: godAccentColor(widget.god.name),
             fallbackEmoji: widget.god.emoji,
             size: 38,
@@ -1023,8 +992,7 @@ class _GodChatViewState extends State<_GodChatView> {
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             GodAuraAvatar(
-              assetPath:
-                  'assets/avatars/gods/god_${godAssetSlug(widget.god.name)}.webp',
+              name: widget.god.name,
               accent: godAccentColor(widget.god.name),
               fallbackEmoji: widget.god.emoji,
               size: 110,

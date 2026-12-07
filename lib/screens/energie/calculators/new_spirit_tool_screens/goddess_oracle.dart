@@ -294,13 +294,10 @@ class _GoddessOracleScreenState extends State<GoddessOracleScreen> {
   /// The portrait from the chat, or [fallback] where there is none yet.
   Widget _photo(Map<String, dynamic> deity, Widget fallback,
           {double size = 40}) =>
-      Image.asset(
-        'assets/avatars/gods/god_'
-        '${godAssetSlug(deityName(deity['name'] as String))}.webp',
-        width: size,
-        height: size,
-        fit: BoxFit.cover,
-        errorBuilder: (_, __, ___) => fallback,
+      GodPicture(
+        deityName(deity['name'] as String),
+        size: size,
+        fallback: fallback,
       );
 
   @override

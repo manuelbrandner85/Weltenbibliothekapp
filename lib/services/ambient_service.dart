@@ -10,6 +10,7 @@ import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../config/api_config.dart';
+import '../data/offline_day.dart';
 import 'device_location_service.dart';
 import 'gamification_service.dart';
 
@@ -184,8 +185,40 @@ class AmbientService {
     return s;
   }
 
-  /// Lädt den Tagespfad (mit Cache pro Datum).
-  Future<DailyPath?> loadDailyPath({bool forceRefresh = false}) async {
+  /// Without weather and not cached, so the next visit asks the server again.
+  DailyPath offlinePath() {
+    final (insight, exercises) = offlineDays[_timeOfDay()]!;
+    return DailyPath(
+      activities: [
+        for (final (title, text, minutes) in exercises)
+          Activity(
+            title: title,
+            description: text,
+            durationMin: minutes,
+            world: '',
+            icon: '',
+          ),
+      ],
+      dailyInsight: insight,
+      ambientFrequency: 7.83,
+      context: const {},
+      generatedAt: DateTime.now(),
+    );
+  }
+
+  /// Lädt den Tagespfad (mit Cache pro Datum). Ohne Verbindung kommen
+  /// Übungen aus der App.
+  Future<DailyPath> loadDailyPath({bool forceRefresh = false}) async {
+    try {
+      final path = await _fetchDailyPath(forceRefresh: forceRefresh);
+      if (path != null) return path;
+    } catch (e) {
+      if (kDebugMode) debugPrint('AmbientService.loadDailyPath: $e');
+    }
+    return offlinePath();
+  }
+
+  Future<DailyPath?> _fetchDailyPath({required bool forceRefresh}) async {
     final prefs = await SharedPreferences.getInstance();
 
     // Standort vorab holen — Cache-Key enthält gerundete Position

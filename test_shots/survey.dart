@@ -3,6 +3,7 @@
 import 'dart:io';
 import 'dart:ui' as ui;
 
+import 'package:weltenbibliothek/services/sqlite_storage_service_io.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
@@ -27,6 +28,8 @@ import 'package:weltenbibliothek/screens/portal_home_screen.dart';
 import 'package:weltenbibliothek/screens/shared/unified_knowledge_tab.dart';
 import 'package:weltenbibliothek/screens/ursprung/ursprung_home_tab.dart';
 import 'package:weltenbibliothek/screens/vorhang/vorhang_home_tab.dart';
+
+import 'memory_database.dart';
 
 Future<void> _font(String family, String file) async {
   final bytes = File('${Platform.environment['FLUTTER_ROOT']}'
@@ -65,12 +68,14 @@ void main() {
       'Inter',
       'Inter_regular',
       'Ahem',
+      'FlutterTest',
       for (var w = 100; w < 1000; w += 100) 'Inter_$w',
     ]) {
       await _font(family, 'Roboto-Regular.ttf');
     }
     await _font('MaterialIcons', 'MaterialIcons-Regular.otf');
     await loadWBSymbols();
+    SqliteStorageService.instance.database = MemoryDatabase();
     await Supabase.initialize(
       url: 'https://example.invalid',
       anonKey: 'test',

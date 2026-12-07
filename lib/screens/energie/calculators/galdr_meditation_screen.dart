@@ -1,6 +1,7 @@
 // Galdr-Meditation: Runen-Gesang fuer alle 24 Elder Futhark.
 // Bereich D2 -- Atemzyklus + visuelle Runen-Pulsation.
 
+import 'package:google_fonts/google_fonts.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:async';
 
@@ -322,7 +323,7 @@ class _GaldrMeditationScreenState extends State<GaldrMeditationScreen>
               shape: WBSlabShape(
                 borderRadius: BorderRadius.circular(14),
               ),
-              textStyle: const TextStyle(
+              textStyle: GoogleFonts.inter(
                   fontSize: 16, fontWeight: FontWeight.w800, letterSpacing: 0),
             ),
           ),

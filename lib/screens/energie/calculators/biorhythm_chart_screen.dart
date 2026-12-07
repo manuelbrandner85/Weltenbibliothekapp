@@ -10,6 +10,7 @@
 // Oben der heutige Stand mit einem Tipp je Welle.
 // Mond-Phase als zusätzliches Overlay (subtile Welle).
 
+import 'package:google_fonts/google_fonts.dart';
 import 'package:weltenbibliothek/services/moon_calculator.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:math' as math;
@@ -843,7 +844,8 @@ class _BiorhythmChartPainter extends CustomPainter {
     final tp = TextPainter(
       text: TextSpan(
         text: 'heute',
-        style: TextStyle(color: gold, fontSize: 9, fontWeight: FontWeight.bold),
+        style: GoogleFonts.inter(
+            color: gold, fontSize: 9, fontWeight: FontWeight.bold),
       ),
       textDirection: TextDirection.ltr,
     )..layout();
@@ -910,7 +912,7 @@ class _BiorhythmChartPainter extends CustomPainter {
     final ltp = TextPainter(
       text: TextSpan(
         text: text,
-        style: const TextStyle(color: Colors.white38, fontSize: 8),
+        style: GoogleFonts.inter(color: Colors.white38, fontSize: 8),
       ),
       textDirection: TextDirection.ltr,
     )..layout();

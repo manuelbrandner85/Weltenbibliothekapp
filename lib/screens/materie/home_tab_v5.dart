@@ -35,7 +35,7 @@ class _MaterieHomeTabV5State extends State<MaterieHomeTabV5> {
   Future<void> _load({bool force = false}) async {
     final path =
         await AmbientService.instance.loadDailyPath(forceRefresh: force);
-    if (mounted && path != null) setState(() => _insight = path.dailyInsight);
+    if (mounted) setState(() => _insight = path.dailyInsight);
   }
 
   void _go(Widget screen) =>
