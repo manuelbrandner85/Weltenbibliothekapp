@@ -41,7 +41,7 @@ class GlobalImpactCard extends StatelessWidget {
                 'Globale Auswirkungen',
                 style: TextStyle(
                   color: Colors.white70,
-                  fontSize: 11,
+                  fontSize: 14,
                   letterSpacing: 0,
                   fontWeight: FontWeight.bold,
                 ),
@@ -53,7 +53,7 @@ class GlobalImpactCard extends StatelessWidget {
             'Wo wird darüber geschrieben? Wie wird es bewertet?',
             style: TextStyle(
               color: Colors.white.withValues(alpha: 0.45),
-              fontSize: 11,
+              fontSize: 14,
             ),
           ),
           const SizedBox(height: 14),
@@ -120,7 +120,7 @@ class GlobalImpactCard extends StatelessWidget {
                   textAlign: TextAlign.center,
                   style: const TextStyle(
                     color: Colors.white,
-                    fontSize: 10,
+                    fontSize: 12,
                     fontWeight: FontWeight.w700,
                     letterSpacing: 0.5,
                   ),
@@ -132,7 +132,7 @@ class GlobalImpactCard extends StatelessWidget {
                   i.name,
                   style: const TextStyle(
                     color: Colors.white,
-                    fontSize: 13,
+                    fontSize: 14,
                     fontWeight: FontWeight.w500,
                   ),
                 ),
@@ -141,7 +141,7 @@ class GlobalImpactCard extends StatelessWidget {
                 '${i.mentions}',
                 style: TextStyle(
                   color: Colors.white.withValues(alpha: 0.7),
-                  fontSize: 12,
+                  fontSize: 14,
                   fontFeatures: const [FontFeature.tabularFigures()],
                 ),
               ),
@@ -180,7 +180,7 @@ class GlobalImpactCard extends StatelessWidget {
                 _sentLabel(i.sentiment),
                 style: TextStyle(
                   color: _sentColor(i.sentiment).withValues(alpha: 0.85),
-                  fontSize: 10,
+                  fontSize: 12,
                   fontWeight: FontWeight.w600,
                   letterSpacing: 0.5,
                 ),

@@ -575,7 +575,7 @@ class _PortalDefenseGameScreenState extends State<PortalDefenseGameScreen>
           position: orb.position,
           maxAge: 1.1,
           color: _kGoldenOrb,
-          fontSize: 22,
+          fontSize: 20,
         ));
         break;
       case _OrbType.heal:
@@ -587,7 +587,7 @@ class _PortalDefenseGameScreenState extends State<PortalDefenseGameScreen>
           position: orb.position,
           maxAge: 1.2,
           color: _kHealOrb,
-          fontSize: 18,
+          fontSize: 20,
         ));
         break;
     }
@@ -675,7 +675,7 @@ class _PortalDefenseGameScreenState extends State<PortalDefenseGameScreen>
         position: _portalCenter.translate(0, -90),
         maxAge: 1.3,
         color: _kPortalGold,
-        fontSize: 22,
+        fontSize: 20,
       ));
     }
   }
@@ -803,7 +803,7 @@ class _PortalDefenseGameScreenState extends State<PortalDefenseGameScreen>
               child: Center(
                 child: Text(
                   'Im Hochformat besser spielbar.',
-                  style: TextStyle(color: Color(0x99FFFFFF), fontSize: 12),
+                  style: TextStyle(color: Color(0x99FFFFFF), fontSize: 14),
                 ),
               ),
             ),
@@ -902,7 +902,7 @@ class _HudBar extends StatelessWidget {
                       wave == 0 ? 'BEREIT' : 'WELLE  $wave',
                       style: const TextStyle(
                         color: Color(0xFFEEC97A),
-                        fontSize: 10,
+                        fontSize: 12,
                         fontWeight: FontWeight.w700,
                         letterSpacing: 3.5,
                       ),
@@ -920,7 +920,7 @@ class _HudBar extends StatelessWidget {
                         '$score',
                         style: const TextStyle(
                           color: Colors.white,
-                          fontSize: 22,
+                          fontSize: 20,
                           fontWeight: FontWeight.w900,
                           letterSpacing: 1.0,
                           fontFamilyFallback: ['Inter'],
@@ -932,7 +932,7 @@ class _HudBar extends StatelessWidget {
                         'COMBO  x$combo',
                         style: const TextStyle(
                           color: _kPortalGold,
-                          fontSize: 9,
+                          fontSize: 12,
                           fontWeight: FontWeight.w700,
                           letterSpacing: 2.5,
                         ),
@@ -1022,7 +1022,7 @@ class _PowerSlot extends StatelessWidget {
                 'BLITZ',
                 style: TextStyle(
                   color: _kPortalGold,
-                  fontSize: 11,
+                  fontSize: 14,
                   fontWeight: FontWeight.w800,
                   letterSpacing: 2,
                 ),
@@ -1050,7 +1050,7 @@ class _PowerSlot extends StatelessWidget {
               '${slowSeconds.ceil()}s',
               style: const TextStyle(
                 color: _kHealOrb,
-                fontSize: 11,
+                fontSize: 14,
                 fontWeight: FontWeight.w700,
                 letterSpacing: 1.2,
               ),
@@ -1112,7 +1112,7 @@ class _IntroOverlay extends StatelessWidget {
                   textAlign: TextAlign.center,
                   style: TextStyle(
                     color: Color(0xCCFFFFFF),
-                    fontSize: 13,
+                    fontSize: 14,
                     height: 1.5,
                     letterSpacing: 0.3,
                   ),
@@ -1215,7 +1215,7 @@ class _WaveBreakOverlay extends StatelessWidget {
                   'WELLE  ÜBERSTANDEN',
                   style: TextStyle(
                     color: Color(0xCCFFFFFF),
-                    fontSize: 11,
+                    fontSize: 14,
                     fontWeight: FontWeight.w700,
                     letterSpacing: 4.5,
                   ),
@@ -1240,7 +1240,7 @@ class _WaveBreakOverlay extends StatelessWidget {
                   'Portal:  $hp / $maxHp HP   ·   $countdown s',
                   style: const TextStyle(
                     color: Color(0xAAFFFFFF),
-                    fontSize: 12,
+                    fontSize: 14,
                     letterSpacing: 1.5,
                   ),
                 ),
@@ -1249,7 +1249,7 @@ class _WaveBreakOverlay extends StatelessWidget {
                   'WÄHLE  EINEN  SEGEN',
                   style: TextStyle(
                     color: Color(0xCCFFFFFF),
-                    fontSize: 10,
+                    fontSize: 12,
                     fontWeight: FontWeight.w700,
                     letterSpacing: 3.5,
                   ),
@@ -1316,7 +1316,7 @@ class _PowerUpCard extends StatelessWidget {
                         option.label,
                         style: TextStyle(
                           color: option.color,
-                          fontSize: 13,
+                          fontSize: 14,
                           fontWeight: FontWeight.w800,
                           letterSpacing: 1.6,
                         ),
@@ -1411,7 +1411,7 @@ class _GameOverOverlayState extends State<_GameOverOverlay>
                       'PORTAL  GEFALLEN',
                       style: TextStyle(
                         color: Color(0xFFFF8A8A),
-                        fontSize: 11,
+                        fontSize: 14,
                         fontWeight: FontWeight.w700,
                         letterSpacing: 5,
                       ),
@@ -1436,7 +1436,7 @@ class _GameOverOverlayState extends State<_GameOverOverlay>
                       'PUNKTE',
                       style: TextStyle(
                         color: Color(0xAAFFFFFF),
-                        fontSize: 10,
+                        fontSize: 12,
                         fontWeight: FontWeight.w700,
                         letterSpacing: 4,
                       ),
@@ -1466,7 +1466,7 @@ class _GameOverOverlayState extends State<_GameOverOverlay>
                         'VERLASSEN',
                         style: TextStyle(
                           color: Color(0xAAFFFFFF),
-                          fontSize: 11,
+                          fontSize: 14,
                           fontWeight: FontWeight.w700,
                           letterSpacing: 3.5,
                         ),
@@ -1496,7 +1496,7 @@ class _PausedOverlay extends StatelessWidget {
             'PAUSE',
             style: TextStyle(
               color: Colors.white,
-              fontSize: 22,
+              fontSize: 20,
               fontWeight: FontWeight.w300,
               letterSpacing: 8,
             ),
@@ -1538,7 +1538,7 @@ class _StatChip extends StatelessWidget {
             label,
             style: TextStyle(
               color: color,
-              fontSize: 10,
+              fontSize: 12,
               fontWeight: FontWeight.w700,
               letterSpacing: 3,
             ),
@@ -1587,7 +1587,7 @@ class _GoldButton extends StatelessWidget {
           label,
           style: const TextStyle(
             color: Color(0xFF1A0F00),
-            fontSize: 13,
+            fontSize: 14,
             fontWeight: FontWeight.w900,
             letterSpacing: 4,
           ),

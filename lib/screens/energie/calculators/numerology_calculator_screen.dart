@@ -148,21 +148,7 @@ class _NumerologyCalculatorScreenState extends State<NumerologyCalculatorScreen>
           : null,
       appBar: WBGlassAppBar(
         world: WBWorld.energie,
-        titleWidget: ShaderMask(
-          shaderCallback: (rect) => const LinearGradient(
-            colors: [secondaryColor, primaryColor, accentCyan],
-            stops: [0.0, 0.55, 1.0],
-          ).createShader(rect),
-          child: Text(
-            'Numerologie',
-            style: GoogleFonts.inter(
-              fontSize: 17,
-              fontWeight: FontWeight.w300,
-              letterSpacing: 0,
-              color: Colors.white,
-            ),
-          ),
-        ),
+        title: 'Numerologie',
         bottom: PreferredSize(
           preferredSize: const Size.fromHeight(46),
           child: ClipRect(
@@ -1502,7 +1488,7 @@ class _PartnerInputDialogState extends State<_PartnerInputDialog> {
               leading: Icon(Icons.cake, color: Color(0xFFE91E63)),
               title: Text(
                 'Geburtsdatum',
-                style: TextStyle(color: Colors.white70, fontSize: 12),
+                style: TextStyle(color: Colors.white70, fontSize: 14),
               ),
               subtitle: Text(
                 '${_birthDate.day}.${_birthDate.month}.${_birthDate.year}',
@@ -1743,7 +1729,7 @@ class _FormattedNumerologyText extends StatelessWidget {
                   Text('Deine Frage',
                       style: TextStyle(
                           color: Color(0xFFFFD54F),
-                          fontSize: 10,
+                          fontSize: 12,
                           fontWeight: FontWeight.w900,
                           letterSpacing: 0)),
                 ]),
@@ -1790,7 +1776,7 @@ class _FormattedNumerologyText extends StatelessWidget {
                   Text('Herausforderung',
                       style: TextStyle(
                           color: Colors.orangeAccent,
-                          fontSize: 10,
+                          fontSize: 12,
                           fontWeight: FontWeight.w900,
                           letterSpacing: 0)),
                 ]),

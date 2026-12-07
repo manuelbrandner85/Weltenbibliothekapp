@@ -175,16 +175,7 @@ class _SynchronizitaetenLoggerScreenState
       extendBodyBehindAppBar: true,
       appBar: WBGlassAppBar(
         world: WBWorld.neutral,
-        titleWidget: ShaderMask(
-          shaderCallback: (r) =>
-              const LinearGradient(colors: [_gold, _primary]).createShader(r),
-          child: const Text('MAGISCHE ZUFÄLLE',
-              style: TextStyle(
-                  color: Colors.white,
-                  fontSize: 13,
-                  fontWeight: FontWeight.w900,
-                  letterSpacing: 2.5)),
-        ),
+        title: 'Magische Zufälle',
       ),
       body: Stack(fit: StackFit.expand, children: [
         Container(
@@ -218,7 +209,7 @@ class _SynchronizitaetenLoggerScreenState
                             const Text('NEUER MAGISCHER MOMENT',
                                 style: TextStyle(
                                     color: _gold,
-                                    fontSize: 10,
+                                    fontSize: 12,
                                     letterSpacing: 2,
                                     fontWeight: FontWeight.w700)),
                             const SizedBox(height: 4),
@@ -226,7 +217,7 @@ class _SynchronizitaetenLoggerScreenState
                               'Sammle bedeutsame Zufälle. Bei 5+ Einträgen erkennt die KI dein Muster.',
                               style: TextStyle(
                                   color: Colors.white.withValues(alpha: 0.6),
-                                  fontSize: 11,
+                                  fontSize: 14,
                                   height: 1.3),
                             ),
                             const SizedBox(height: 8),
@@ -259,7 +250,7 @@ class _SynchronizitaetenLoggerScreenState
                                               color: sel
                                                   ? Colors.white
                                                   : Colors.white70,
-                                              fontSize: 11,
+                                              fontSize: 14,
                                               fontWeight: FontWeight.w600)),
                                     ),
                                   );
@@ -270,7 +261,7 @@ class _SynchronizitaetenLoggerScreenState
                               maxLines: 3,
                               maxLength: 400,
                               style: const TextStyle(
-                                  color: Colors.white, fontSize: 13),
+                                  color: Colors.white, fontSize: 14),
                               decoration: InputDecoration(
                                 hintText:
                                     'z. B. "An Mutter gedacht — sie hat angerufen"',
@@ -279,7 +270,7 @@ class _SynchronizitaetenLoggerScreenState
                                 filled: true,
                                 fillColor: Colors.white.withValues(alpha: 0.04),
                                 counterStyle: const TextStyle(
-                                    color: Colors.white24, fontSize: 9),
+                                    color: Colors.white24, fontSize: 12),
                                 border: OutlineInputBorder(
                                     borderRadius: BorderRadius.circular(10),
                                     borderSide: BorderSide.none),
@@ -340,14 +331,14 @@ class _SynchronizitaetenLoggerScreenState
                           const Text('ALCHEMIST · MUSTER',
                               style: TextStyle(
                                   color: _gold,
-                                  fontSize: 10,
+                                  fontSize: 12,
                                   letterSpacing: 2,
                                   fontWeight: FontWeight.w700)),
                           const SizedBox(height: 8),
                           SelectableText(_aiInsight!,
                               style: const TextStyle(
                                   color: Colors.white,
-                                  fontSize: 13,
+                                  fontSize: 14,
                                   height: 1.6)),
                         ]),
                   ),
@@ -378,18 +369,18 @@ class _SynchronizitaetenLoggerScreenState
                             Text(c.label,
                                 style: TextStyle(
                                     color: c.color,
-                                    fontSize: 11,
+                                    fontSize: 14,
                                     fontWeight: FontWeight.bold)),
                             const Spacer(),
                             Text(_fmt(e.createdAt),
                                 style: const TextStyle(
-                                    color: Colors.white38, fontSize: 10)),
+                                    color: Colors.white38, fontSize: 12)),
                           ]),
                           const SizedBox(height: 4),
                           Text(e.note,
                               style: const TextStyle(
                                   color: Colors.white,
-                                  fontSize: 12,
+                                  fontSize: 14,
                                   height: 1.4)),
                         ]),
                   );

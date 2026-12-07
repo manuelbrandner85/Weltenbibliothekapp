@@ -98,7 +98,7 @@ class _OfflineIndicatorState extends State<OfflineIndicator>
                   _getStatusText(),
                   style: const TextStyle(
                     color: Colors.white,
-                    fontSize: 12,
+                    fontSize: 14,
                     fontWeight: FontWeight.w500,
                   ),
                   overflow: TextOverflow.ellipsis,
@@ -119,7 +119,7 @@ class _OfflineIndicatorState extends State<OfflineIndicator>
                     '$_pendingActions',
                     style: const TextStyle(
                       color: Colors.white,
-                      fontSize: 10,
+                      fontSize: 12,
                       fontWeight: FontWeight.bold,
                     ),
                   ),

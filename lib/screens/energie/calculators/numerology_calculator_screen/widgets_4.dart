@@ -49,7 +49,7 @@ extension _Widgets4 on _NumerologyCalculatorScreenState {
               child: Text(
                 month.toString().padLeft(2, '0'),
                 style: const TextStyle(
-                  fontSize: 18,
+                  fontSize: 20,
                   fontWeight: FontWeight.bold,
                   color: Colors.white,
                 ),
@@ -86,7 +86,7 @@ extension _Widgets4 on _NumerologyCalculatorScreenState {
                         child: const Text(
                           'Aktuell',
                           style: TextStyle(
-                            fontSize: 10,
+                            fontSize: 12,
                             fontWeight: FontWeight.bold,
                             color: Colors.black,
                           ),
@@ -123,7 +123,7 @@ extension _Widgets4 on _NumerologyCalculatorScreenState {
               child: Text(
                 energy.toString(),
                 style: TextStyle(
-                  fontSize: 18,
+                  fontSize: 20,
                   fontWeight: FontWeight.bold,
                   color: _getEnergyColor(energy),
                 ),

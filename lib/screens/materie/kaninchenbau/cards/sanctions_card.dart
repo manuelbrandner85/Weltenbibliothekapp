@@ -39,7 +39,7 @@ class SanctionsCard extends StatelessWidget {
                 'Sanktionen',
                 style: TextStyle(
                   color: Colors.white70,
-                  fontSize: 11,
+                  fontSize: 14,
                   letterSpacing: 0,
                   fontWeight: FontWeight.bold,
                 ),
@@ -50,7 +50,7 @@ class SanctionsCard extends StatelessWidget {
                   '${kbCount(entries)} Treffer',
                   style: TextStyle(
                     color: Colors.white.withValues(alpha: 0.4),
-                    fontSize: 11,
+                    fontSize: 14,
                   ),
                 ),
             ],
@@ -60,7 +60,7 @@ class SanctionsCard extends StatelessWidget {
             'Sanktionsliste der Vereinten Nationen',
             style: TextStyle(
               color: Colors.white.withValues(alpha: 0.45),
-              fontSize: 11,
+              fontSize: 14,
             ),
           ),
           const SizedBox(height: 14),
@@ -155,7 +155,7 @@ class SanctionsCard extends StatelessWidget {
                 maxLines: 2,
                 style: TextStyle(
                   color: Colors.white.withValues(alpha: 0.6),
-                  fontSize: 12,
+                  fontSize: 14,
                   height: 1.3,
                 ),
               ),
@@ -178,7 +178,7 @@ class SanctionsCard extends StatelessWidget {
           text,
           style: TextStyle(
             color: color,
-            fontSize: 10,
+            fontSize: 12,
             fontWeight: FontWeight.w700,
             letterSpacing: 0.5,
           ),

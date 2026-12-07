@@ -90,7 +90,7 @@ class _DailyStreakIndicatorState extends State<DailyStreakIndicator>
                   '$_streak',
                   style: const TextStyle(
                     color: Colors.white,
-                    fontSize: 12,
+                    fontSize: 14,
                     fontWeight: FontWeight.w700,
                     letterSpacing: 0.2,
                   ),

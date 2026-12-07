@@ -160,7 +160,7 @@ class _LiveKitPreJoinScreenState extends State<LiveKitPreJoinScreen>
                           overflow: TextOverflow.ellipsis,
                           style: TextStyle(
                             color: accent.withValues(alpha: 0.85),
-                            fontSize: 12,
+                            fontSize: 14,
                             fontWeight: FontWeight.w600,
                           ),
                         ),
@@ -259,7 +259,7 @@ class _LiveKitPreJoinScreenState extends State<LiveKitPreJoinScreen>
                           : 'Weltenbibliothek · Energie',
                       style: TextStyle(
                         color: accent.withValues(alpha: 0.8),
-                        fontSize: 12,
+                        fontSize: 14,
                         fontWeight: FontWeight.w600,
                         letterSpacing: 0.4,
                       ),
@@ -338,7 +338,7 @@ class _LiveKitPreJoinScreenState extends State<LiveKitPreJoinScreen>
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: const TextStyle(
-                        fontSize: 15,
+                        fontSize: 16,
                         fontWeight: FontWeight.w700,
                         letterSpacing: 0.2,
                       ),
@@ -452,7 +452,7 @@ class _PermissionCard extends StatelessWidget {
                               color: ok
                                   ? accent.withValues(alpha: 0.85)
                                   : WbDesign.textTertiary,
-                              fontSize: 11,
+                              fontSize: 14,
                               fontWeight: FontWeight.w500,
                             )),
                       ],
@@ -538,7 +538,7 @@ class _MicToggleCard extends StatelessWidget {
                         color: value
                             ? accent.withValues(alpha: 0.85)
                             : WbDesign.textTertiary,
-                        fontSize: 11,
+                        fontSize: 14,
                         fontWeight: FontWeight.w500,
                       ),
                     ),
@@ -621,7 +621,7 @@ class _AudioOnlyToggleCard extends StatelessWidget {
                         color: value
                             ? accent.withValues(alpha: 0.85)
                             : WbDesign.textTertiary,
-                        fontSize: 11,
+                        fontSize: 14,
                         fontWeight: FontWeight.w500,
                       ),
                     ),

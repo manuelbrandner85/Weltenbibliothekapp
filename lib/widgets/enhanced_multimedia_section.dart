@@ -89,7 +89,7 @@ class EnhancedMultimediaSection extends StatelessWidget {
                 Text(
                   'Dokumente',
                   style: TextStyle(
-                    fontSize: 18,
+                    fontSize: 20,
                     fontWeight: FontWeight.bold,
                     color: Colors.white,
                   ),
@@ -125,7 +125,7 @@ class EnhancedMultimediaSection extends StatelessWidget {
                 Text(
                   'Bildmaterial',
                   style: TextStyle(
-                    fontSize: 18,
+                    fontSize: 20,
                     fontWeight: FontWeight.bold,
                     color: Colors.white,
                   ),
@@ -159,7 +159,7 @@ class EnhancedMultimediaSection extends StatelessWidget {
                 Text(
                   'Videos',
                   style: TextStyle(
-                    fontSize: 18,
+                    fontSize: 20,
                     fontWeight: FontWeight.bold,
                     color: Colors.white,
                   ),

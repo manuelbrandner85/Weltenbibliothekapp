@@ -446,7 +446,7 @@ class _MentorSessionScreenState extends State<MentorSessionScreen>
               _session.mentorDisplayName,
               style: TextStyle(
                 color: _accent,
-                fontSize: 18,
+                fontSize: 20,
                 fontWeight: FontWeight.bold,
                 letterSpacing: 0.5,
               ),
@@ -501,7 +501,7 @@ class _MentorSessionScreenState extends State<MentorSessionScreen>
         content: const Text(
           'Alle Nachrichten dieser Mentor-Session werden gelöscht. '
           'Das kann nicht rückgängig gemacht werden.',
-          style: TextStyle(color: Colors.white70, fontSize: 13, height: 1.4),
+          style: TextStyle(color: Colors.white70, fontSize: 14, height: 1.4),
         ),
         actions: [
           TextButton(
@@ -600,7 +600,7 @@ class _MentorSessionScreenState extends State<MentorSessionScreen>
                     : 'Verbinde ...',
                 style: const TextStyle(
                   color: Colors.white38,
-                  fontSize: 11,
+                  fontSize: 14,
                   letterSpacing: 0.5,
                 ),
               ),
@@ -619,7 +619,7 @@ class _MentorSessionScreenState extends State<MentorSessionScreen>
               textAlign: TextAlign.center,
               style: TextStyle(
                 color: Colors.white.withValues(alpha: 0.5),
-                fontSize: 12,
+                fontSize: 14,
                 height: 1.5,
               ),
             ),
@@ -687,7 +687,7 @@ class _MentorSessionScreenState extends State<MentorSessionScreen>
                           msg.content,
                           style: TextStyle(
                             color: Colors.white.withValues(alpha: 0.85),
-                            fontSize: 13,
+                            fontSize: 14,
                             height: 1.45,
                           ),
                         ),
@@ -708,7 +708,7 @@ class _MentorSessionScreenState extends State<MentorSessionScreen>
         'Sage etwas oder tippe eine Frage ...',
         style: TextStyle(
           color: Colors.white.withValues(alpha: 0.3),
-          fontSize: 13,
+          fontSize: 14,
         ),
       ),
     );

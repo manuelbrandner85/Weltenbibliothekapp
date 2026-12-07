@@ -112,7 +112,7 @@ class WBPhotoTile extends StatelessWidget {
                         overflow: TextOverflow.ellipsis,
                         style: const TextStyle(
                           color: Color(0xFFC9C4B8),
-                          fontSize: 13,
+                          fontSize: 14,
                           shadows: _shadow,
                         ),
                       ),
@@ -133,7 +133,7 @@ class WBPhotoTile extends StatelessWidget {
                       child: Text(
                         badge > 9 ? '9+' : '$badge',
                         style: const TextStyle(
-                          fontSize: 10,
+                          fontSize: 12,
                           fontWeight: FontWeight.bold,
                           color: Color(0xFF15161A),
                         ),

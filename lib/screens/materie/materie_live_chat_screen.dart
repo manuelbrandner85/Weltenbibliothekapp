@@ -1231,7 +1231,7 @@ class _MaterieLiveChatScreenState extends State<MaterieLiveChatScreen>
                     child: const Text('Neue Nachrichten',
                         style: TextStyle(
                             color: Color(0xFFE53935),
-                            fontSize: 11,
+                            fontSize: 14,
                             fontWeight: FontWeight.w600)),
                   ),
                   const SizedBox(width: 8),
@@ -1508,7 +1508,7 @@ class _MaterieLiveChatScreenState extends State<MaterieLiveChatScreen>
                       child: Text(
                         users[i].isNotEmpty ? users[i][0].toUpperCase() : '?',
                         style: const TextStyle(
-                          fontSize: 11,
+                          fontSize: 14,
                           color: Colors.redAccent,
                           fontWeight: FontWeight.bold,
                         ),
@@ -1533,7 +1533,7 @@ class _MaterieLiveChatScreenState extends State<MaterieLiveChatScreen>
                         : '${_typingUsers.length} Personen tippen...',
                 style: TextStyle(
                     color: Colors.grey[500],
-                    fontSize: 11,
+                    fontSize: 14,
                     fontStyle: FontStyle.italic),
               ),
             ],
@@ -2160,7 +2160,7 @@ class _MaterieLiveChatScreenState extends State<MaterieLiveChatScreen>
                       fontWeight: FontWeight.bold)),
               const SizedBox(height: 4),
               Text('"${text.length > 50 ? '${text.substring(0, 47)}…' : text}"',
-                  style: TextStyle(color: Colors.grey[400], fontSize: 12)),
+                  style: TextStyle(color: Colors.grey[400], fontSize: 14)),
               const SizedBox(height: 16),
               Wrap(
                 spacing: 8,
@@ -2454,7 +2454,7 @@ class _MaterieLiveChatScreenState extends State<MaterieLiveChatScreen>
                           msg['username']?.toString() ?? 'Unbekannt',
                           style: const TextStyle(
                             color: Colors.redAccent,
-                            fontSize: 12,
+                            fontSize: 14,
                             fontWeight: FontWeight.bold,
                           ),
                         ),
@@ -2539,7 +2539,7 @@ class _MaterieLiveChatScreenState extends State<MaterieLiveChatScreen>
                         msg['message']?.toString() ?? '',
                         style: const TextStyle(
                           color: Colors.white,
-                          fontSize: 15,
+                          fontSize: 16,
                           height: 1.35,
                         ),
                       ),
@@ -2554,7 +2554,7 @@ class _MaterieLiveChatScreenState extends State<MaterieLiveChatScreen>
                           _formatTime(msg['timestamp'] ?? msg['created_at']),
                           style: TextStyle(
                             color: Colors.white.withValues(alpha: 0.6),
-                            fontSize: 11,
+                            fontSize: 14,
                           ),
                         ),
                         if (isOwn) ...[
@@ -2652,7 +2652,7 @@ class _MaterieLiveChatScreenState extends State<MaterieLiveChatScreen>
           children: [
             Text(
               'Nachricht: "${msg['message'] ?? ''}"',
-              style: const TextStyle(color: Colors.white70, fontSize: 12),
+              style: const TextStyle(color: Colors.white70, fontSize: 14),
               maxLines: 3,
               overflow: TextOverflow.ellipsis,
             ),

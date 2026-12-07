@@ -728,7 +728,7 @@ extension _Widgets1 on _MaterieLiveChatScreenState {
                 const SizedBox(height: 12),
                 Text(
                   'Größe: ${(bytes.length / 1024).toStringAsFixed(1)} KB',
-                  style: TextStyle(color: Colors.grey[400], fontSize: 12),
+                  style: TextStyle(color: Colors.grey[400], fontSize: 14),
                 ),
               ],
             ),

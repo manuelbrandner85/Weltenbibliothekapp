@@ -156,7 +156,7 @@ class _UpdateHistoryScreenState extends State<UpdateHistoryScreen> {
                 textAlign: TextAlign.center,
                 style: TextStyle(
                   color: Colors.white.withValues(alpha: 0.35),
-                  fontSize: 13,
+                  fontSize: 14,
                   height: 1.5,
                 ),
               ),
@@ -261,7 +261,7 @@ class _UpdateHistoryScreenState extends State<UpdateHistoryScreen> {
                       Text(label,
                           style: TextStyle(
                               color: color,
-                              fontSize: 11,
+                              fontSize: 14,
                               fontWeight: FontWeight.w700)),
                     ],
                   ),
@@ -271,14 +271,14 @@ class _UpdateHistoryScreenState extends State<UpdateHistoryScreen> {
                   child: Text(title,
                       style: const TextStyle(
                           color: Colors.white,
-                          fontSize: 15,
+                          fontSize: 16,
                           fontWeight: FontWeight.bold)),
                 ),
                 if (dateStr != null)
                   Text(dateStr,
                       style: TextStyle(
                           color: Colors.white.withValues(alpha: 0.4),
-                          fontSize: 11)),
+                          fontSize: 14)),
               ],
             ),
             if (changelog != null && changelog.isNotEmpty) ...[
@@ -296,7 +296,7 @@ class _UpdateHistoryScreenState extends State<UpdateHistoryScreen> {
                   Text('CI-Run',
                       style: TextStyle(
                           color: Colors.white.withValues(alpha: 0.3),
-                          fontSize: 11)),
+                          fontSize: 14)),
                 ],
               ),
             ],
@@ -396,7 +396,7 @@ class _FriendlyChangelogCompact extends StatelessWidget {
         'Keine sichtbaren Änderungen.',
         style: TextStyle(
           color: Colors.white.withValues(alpha: 0.5),
-          fontSize: 12,
+          fontSize: 14,
           fontStyle: FontStyle.italic,
         ),
       );
@@ -416,7 +416,7 @@ class _FriendlyChangelogCompact extends StatelessWidget {
                     cat.title,
                     style: TextStyle(
                       color: cat.color,
-                      fontSize: 11,
+                      fontSize: 14,
                       fontWeight: FontWeight.w700,
                       letterSpacing: 0.2,
                     ),
@@ -431,7 +431,7 @@ class _FriendlyChangelogCompact extends StatelessWidget {
                   '•  $item',
                   style: TextStyle(
                     color: Colors.white.withValues(alpha: 0.78),
-                    fontSize: 12,
+                    fontSize: 14,
                     height: 1.45,
                   ),
                 ),

@@ -262,7 +262,7 @@ class _GatewayRoomScreenState extends State<GatewayRoomScreen>
                 textAlign: TextAlign.center,
                 style: const TextStyle(
                   color: Colors.white,
-                  fontSize: 22,
+                  fontSize: 20,
                   letterSpacing: 0,
                   fontWeight: FontWeight.w300,
                 ),
@@ -271,7 +271,7 @@ class _GatewayRoomScreenState extends State<GatewayRoomScreen>
               Text(
                 level.subtitle,
                 textAlign: TextAlign.center,
-                style: TextStyle(color: _cyan, fontSize: 12, letterSpacing: 0),
+                style: TextStyle(color: _cyan, fontSize: 14, letterSpacing: 0),
               ),
               const SizedBox(height: 12),
               Text(
@@ -279,7 +279,7 @@ class _GatewayRoomScreenState extends State<GatewayRoomScreen>
                 textAlign: TextAlign.center,
                 style: TextStyle(
                   color: Colors.white.withValues(alpha: 0.6),
-                  fontSize: 13,
+                  fontSize: 14,
                   height: 1.5,
                 ),
               ),
@@ -316,7 +316,7 @@ class _GatewayRoomScreenState extends State<GatewayRoomScreen>
                           _levels[i].name,
                           style: TextStyle(
                             color: isSel ? _levels[i].color : Colors.white70,
-                            fontSize: 12,
+                            fontSize: 14,
                             fontWeight: FontWeight.w600,
                           ),
                         ),
@@ -407,7 +407,7 @@ class _GatewayRoomScreenState extends State<GatewayRoomScreen>
                                 'Sanfte Text-Anleitung während der Session',
                                 style: TextStyle(
                                   color: Colors.white.withValues(alpha: 0.45),
-                                  fontSize: 11,
+                                  fontSize: 14,
                                 ),
                               ),
                             ],
@@ -486,7 +486,7 @@ class _GatewayRoomScreenState extends State<GatewayRoomScreen>
                         textAlign: TextAlign.center,
                         style: TextStyle(
                           color: Colors.white.withValues(alpha: 0.85),
-                          fontSize: 15,
+                          fontSize: 16,
                           height: 1.5,
                           fontWeight: FontWeight.w300,
                           letterSpacing: 0.5,
@@ -546,7 +546,7 @@ class _GatewayRoomScreenState extends State<GatewayRoomScreen>
         s,
         style: TextStyle(
           color: _cyanAccent.withValues(alpha: 0.7),
-          fontSize: 10,
+          fontSize: 12,
           letterSpacing: 0,
           fontWeight: FontWeight.w700,
         ),
@@ -658,7 +658,7 @@ class _GatewayHistoryScreenState extends State<_GatewayHistoryScreen> {
         iconTheme: const IconThemeData(color: _cyan),
         title: const Text(
           'Gateway-Verlauf',
-          style: TextStyle(color: _cyan, letterSpacing: 0, fontSize: 15),
+          style: TextStyle(color: _cyan, letterSpacing: 0, fontSize: 16),
         ),
       ),
       body: _loading
@@ -739,7 +739,7 @@ class _GatewayHistoryScreenState extends State<_GatewayHistoryScreen> {
                                       style: const TextStyle(
                                         color: Colors.white,
                                         fontWeight: FontWeight.w700,
-                                        fontSize: 15,
+                                        fontSize: 16,
                                       ),
                                     ),
                                     const SizedBox(height: 2),
@@ -748,7 +748,7 @@ class _GatewayHistoryScreenState extends State<_GatewayHistoryScreen> {
                                       style: TextStyle(
                                         color:
                                             Colors.white.withValues(alpha: 0.5),
-                                        fontSize: 12,
+                                        fontSize: 14,
                                       ),
                                     ),
                                   ],

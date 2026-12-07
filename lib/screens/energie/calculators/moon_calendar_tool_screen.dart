@@ -271,14 +271,14 @@ class _GardeningTab extends StatelessWidget {
                 const Text('Biodynamischer Gartenbau',
                     style: TextStyle(
                         color: Colors.white70,
-                        fontSize: 11,
+                        fontSize: 14,
                         letterSpacing: 0,
                         fontWeight: FontWeight.bold)),
                 const SizedBox(height: 6),
                 const Text('Maria-Thun-Aussaattage',
                     style: TextStyle(
                         color: Colors.white,
-                        fontSize: 18,
+                        fontSize: 20,
                         fontWeight: FontWeight.bold)),
                 const SizedBox(height: 8),
                 Text(
@@ -286,7 +286,7 @@ class _GardeningTab extends StatelessWidget {
                   'Folgt der biodynamischen Tradition nach Maria Thun (1922–2012).',
                   style: TextStyle(
                       color: Colors.white.withValues(alpha: 0.9),
-                      fontSize: 12,
+                      fontSize: 14,
                       height: 1.5),
                 ),
               ],
@@ -344,7 +344,7 @@ class _GardeningTab extends StatelessWidget {
               'bewiesenes System. Viele Bauern und Gärtner berichten jedoch von empirisch besseren '
               'Ergebnissen. Empfehlung: ausprobieren und eigene Erfahrung machen.',
               style:
-                  TextStyle(color: Colors.white70, fontSize: 11, height: 1.5),
+                  TextStyle(color: Colors.white70, fontSize: 14, height: 1.5),
             ),
           ),
         ],
@@ -372,7 +372,7 @@ class _GardeningTab extends StatelessWidget {
           Text(label,
               style: TextStyle(
                   color: accent,
-                  fontSize: 10,
+                  fontSize: 12,
                   letterSpacing: 0,
                   fontWeight: FontWeight.bold)),
           const SizedBox(height: 4),
@@ -384,7 +384,7 @@ class _GardeningTab extends StatelessWidget {
           const SizedBox(height: 8),
           Text(body,
               style: const TextStyle(
-                  color: Colors.white70, fontSize: 13, height: 1.5)),
+                  color: Colors.white70, fontSize: 14, height: 1.5)),
         ],
       ),
     );
@@ -408,16 +408,16 @@ class _GardeningTab extends StatelessWidget {
             Text(trigon,
                 style: const TextStyle(
                     color: Colors.white,
-                    fontSize: 13,
+                    fontSize: 14,
                     fontWeight: FontWeight.bold)),
             const Spacer(),
             Text(signs,
-                style: const TextStyle(color: Colors.white54, fontSize: 11)),
+                style: const TextStyle(color: Colors.white54, fontSize: 14)),
           ]),
           const SizedBox(height: 4),
           Text(practice,
               style: const TextStyle(
-                  color: Colors.white70, fontSize: 12, height: 1.4)),
+                  color: Colors.white70, fontSize: 14, height: 1.4)),
         ],
       ),
     );
@@ -451,7 +451,7 @@ class _TodayTab extends StatelessWidget {
             'Tagesempfehlungen',
             style: TextStyle(
               color: Colors.white,
-              fontSize: 18,
+              fontSize: 20,
               fontWeight: FontWeight.w600,
             ),
           ),
@@ -523,7 +523,7 @@ class _MoonHeroCard extends StatelessWidget {
                   '(${snapshot.moonSignDegree.toStringAsFixed(1)}°)',
                   style: const TextStyle(
                     color: Colors.white70,
-                    fontSize: 13,
+                    fontSize: 14,
                   ),
                 ),
               ],
@@ -605,7 +605,7 @@ class _Fact extends StatelessWidget {
           const SizedBox(height: 2),
           Text(
             label,
-            style: const TextStyle(color: Colors.white54, fontSize: 11),
+            style: const TextStyle(color: Colors.white54, fontSize: 14),
           ),
         ],
       ),
@@ -659,7 +659,7 @@ class _TipCard extends StatelessWidget {
                   tip.text,
                   style: const TextStyle(
                     color: Colors.white70,
-                    fontSize: 13,
+                    fontSize: 14,
                     height: 1.35,
                   ),
                 ),
@@ -772,7 +772,7 @@ class _MonthHeader extends StatelessWidget {
           '${_names[month.month - 1]} ${month.year}',
           style: const TextStyle(
             color: Colors.white,
-            fontSize: 18,
+            fontSize: 20,
             fontWeight: FontWeight.w700,
           ),
         ),
@@ -800,7 +800,7 @@ class _WeekdayRow extends StatelessWidget {
                 l,
                 style: const TextStyle(
                   color: Colors.white54,
-                  fontSize: 12,
+                  fontSize: 14,
                   fontWeight: FontWeight.w600,
                 ),
               ),
@@ -905,7 +905,7 @@ class _DayCell extends StatelessWidget {
               '$day',
               style: TextStyle(
                 color: isSelected ? Colors.amberAccent : Colors.white,
-                fontSize: 12,
+                fontSize: 14,
                 fontWeight: FontWeight.w600,
               ),
             ),
@@ -947,7 +947,7 @@ class _SelectedDayCard extends StatelessWidget {
                   _formatDate(day),
                   style: const TextStyle(
                     color: Colors.white,
-                    fontSize: 15,
+                    fontSize: 16,
                     fontWeight: FontWeight.w700,
                   ),
                 ),
@@ -964,7 +964,7 @@ class _SelectedDayCard extends StatelessWidget {
                   '${snapshot.phaseLabel}  •  ${snapshot.illuminationPercent}  •  ${snapshot.moonElement}',
                   style: const TextStyle(
                     color: Colors.white54,
-                    fontSize: 12,
+                    fontSize: 14,
                   ),
                 ),
               ],
@@ -1099,7 +1099,7 @@ class _RitualsTabState extends State<_RitualsTab> {
                         Text(
                           wbErrorText(snap.error),
                           style: const TextStyle(
-                              color: Colors.white38, fontSize: 12),
+                              color: Colors.white38, fontSize: 14),
                           textAlign: TextAlign.center,
                         ),
                         const SizedBox(height: 16),
@@ -1197,7 +1197,7 @@ class _RitualCard extends StatelessWidget {
             style: const TextStyle(
               color: Colors.white,
               fontWeight: FontWeight.w700,
-              fontSize: 15,
+              fontSize: 16,
             ),
           ),
           subtitle: Row(
@@ -1206,7 +1206,7 @@ class _RitualCard extends StatelessWidget {
                 phaseLabel,
                 style: const TextStyle(
                   color: Colors.white54,
-                  fontSize: 12,
+                  fontSize: 14,
                 ),
               ),
               if (isCurrent) ...[
@@ -1223,7 +1223,7 @@ class _RitualCard extends StatelessWidget {
                     'Heute',
                     style: TextStyle(
                       color: Colors.amberAccent,
-                      fontSize: 10,
+                      fontSize: 12,
                       fontWeight: FontWeight.w700,
                     ),
                   ),
@@ -1236,7 +1236,7 @@ class _RitualCard extends StatelessWidget {
               ritual.description,
               style: const TextStyle(
                 color: Colors.white,
-                fontSize: 13.5,
+                fontSize: 14,
                 height: 1.45,
               ),
             ),
@@ -1246,7 +1246,7 @@ class _RitualCard extends StatelessWidget {
               style: TextStyle(
                 color: Colors.amberAccent,
                 fontWeight: FontWeight.w700,
-                fontSize: 13,
+                fontSize: 14,
                 letterSpacing: 0.5,
               ),
             ),
@@ -1258,7 +1258,7 @@ class _RitualCard extends StatelessWidget {
                   step,
                   style: const TextStyle(
                     color: Colors.white70,
-                    fontSize: 13,
+                    fontSize: 14,
                     height: 1.4,
                   ),
                 ),
@@ -1466,7 +1466,7 @@ class _JournalTabState extends State<_JournalTab> {
                               'Notiere deine Reflexionen, Träume oder Ritual-Erlebnisse zu jedem Mondzyklus. '
                               'Tippe auf +, um den ersten Eintrag anzulegen.',
                               style: TextStyle(
-                                  color: Colors.white54, fontSize: 13),
+                                  color: Colors.white54, fontSize: 14),
                               textAlign: TextAlign.center,
                             ),
                           ],
@@ -1572,7 +1572,7 @@ class _JournalEntryCard extends StatelessWidget {
                           ].join('  •  '),
                           style: const TextStyle(
                             color: Colors.white54,
-                            fontSize: 12,
+                            fontSize: 14,
                           ),
                         ),
                       ),
@@ -1601,7 +1601,7 @@ class _JournalEntryCard extends StatelessWidget {
             entry.content,
             style: const TextStyle(
               color: Colors.white,
-              fontSize: 13.5,
+              fontSize: 14,
               height: 1.45,
             ),
           ),
@@ -1692,14 +1692,14 @@ class _NewEntrySheetState extends State<_NewEntrySheet> {
                       'Neuer Tagebuch-Eintrag',
                       style: const TextStyle(
                         color: Colors.white,
-                        fontSize: 17,
+                        fontSize: 16,
                         fontWeight: FontWeight.w700,
                       ),
                     ),
                     Text(
                       '${widget.snapshot.phaseLabel}  •  Mond in ${widget.snapshot.moonSignName}',
                       style:
-                          const TextStyle(color: Colors.white54, fontSize: 12),
+                          const TextStyle(color: Colors.white54, fontSize: 14),
                     ),
                   ],
                 ),

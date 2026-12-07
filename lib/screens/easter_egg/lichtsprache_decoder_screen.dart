@@ -299,20 +299,7 @@ class _LichtspracheDecoderScreenState extends State<LichtspracheDecoderScreen>
       extendBodyBehindAppBar: true,
       appBar: WBGlassAppBar(
         world: WBWorld.neutral,
-        titleWidget: ShaderMask(
-          shaderCallback: (r) => const LinearGradient(
-            colors: <Color>[_gold, _primary],
-          ).createShader(r),
-          child: const Text(
-            'SYMBOL DES TAGES',
-            style: TextStyle(
-              color: Colors.white,
-              fontSize: 14,
-              fontWeight: FontWeight.w900,
-              letterSpacing: 3,
-            ),
-          ),
-        ),
+        title: 'Symbol des Tages',
       ),
       body: Stack(
         fit: StackFit.expand,
@@ -438,7 +425,7 @@ class _LichtspracheDecoderScreenState extends State<LichtspracheDecoderScreen>
             'Für heute, $_todayKey',
             style: TextStyle(
               color: Colors.white.withValues(alpha: 0.45),
-              fontSize: 12,
+              fontSize: 14,
               letterSpacing: 0.6,
             ),
           ),
@@ -472,7 +459,7 @@ class _LichtspracheDecoderScreenState extends State<LichtspracheDecoderScreen>
                   _todayKey,
                   style: TextStyle(
                     color: Colors.white.withValues(alpha: 0.5),
-                    fontSize: 12,
+                    fontSize: 14,
                     letterSpacing: 2,
                   ),
                 ),
@@ -571,7 +558,7 @@ class _LichtspracheDecoderScreenState extends State<LichtspracheDecoderScreen>
                         'TAGESIMPULS',
                         style: TextStyle(
                           color: _gold,
-                          fontSize: 10,
+                          fontSize: 12,
                           letterSpacing: 2.5,
                           fontWeight: FontWeight.w700,
                         ),
@@ -648,7 +635,7 @@ class _LichtspracheDecoderScreenState extends State<LichtspracheDecoderScreen>
                   'Morgen erscheint ein neues Symbol.',
                   style: TextStyle(
                     color: Colors.white.withValues(alpha: 0.4),
-                    fontSize: 11,
+                    fontSize: 14,
                     letterSpacing: 0.8,
                   ),
                 ),
@@ -705,7 +692,7 @@ class _HistorySheet extends StatelessWidget {
                 'MEIN VERLAUF',
                 style: TextStyle(
                   color: _gold,
-                  fontSize: 12,
+                  fontSize: 14,
                   fontWeight: FontWeight.w800,
                   letterSpacing: 2.5,
                 ),
@@ -713,7 +700,7 @@ class _HistorySheet extends StatelessWidget {
               const SizedBox(height: 4),
               const Text(
                 'Letzte 14 Symbole.',
-                style: TextStyle(color: Colors.white54, fontSize: 12),
+                style: TextStyle(color: Colors.white54, fontSize: 14),
               ),
               const SizedBox(height: 14),
               if (history.isEmpty)
@@ -790,7 +777,7 @@ class _HistorySheet extends StatelessWidget {
                                       color: Colors.white.withValues(
                                         alpha: 0.55,
                                       ),
-                                      fontSize: 11,
+                                      fontSize: 14,
                                       letterSpacing: 0.8,
                                     ),
                                   ),

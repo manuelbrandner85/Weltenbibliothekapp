@@ -330,7 +330,7 @@ class _FrequencyGeneratorScreenState extends State<FrequencyGeneratorScreen>
                   'Heilende Klänge & Frequenzen',
                   style: TextStyle(
                     color: Colors.white54,
-                    fontSize: 12,
+                    fontSize: 14,
                     letterSpacing: 0,
                   ),
                 ),
@@ -518,7 +518,7 @@ class _FrequencyGeneratorScreenState extends State<FrequencyGeneratorScreen>
                       _activePreset!.name,
                       style: const TextStyle(
                         color: Colors.white,
-                        fontSize: 18,
+                        fontSize: 20,
                         fontWeight: FontWeight.bold,
                       ),
                     ),
@@ -587,7 +587,7 @@ class _FrequencyGeneratorScreenState extends State<FrequencyGeneratorScreen>
               'Empfohlen: ${FrequencyPlayerService.getRecommendedDuration(_activePreset!.frequency)} Min',
               style: const TextStyle(
                 color: Colors.white,
-                fontSize: 12,
+                fontSize: 14,
               ),
             ),
           ),
@@ -685,7 +685,7 @@ class _FrequencyGeneratorScreenState extends State<FrequencyGeneratorScreen>
                         preset.description,
                         style: const TextStyle(
                           color: Colors.white54,
-                          fontSize: 12,
+                          fontSize: 14,
                         ),
                       ),
                       const SizedBox(height: 8),
@@ -694,7 +694,7 @@ class _FrequencyGeneratorScreenState extends State<FrequencyGeneratorScreen>
                         style: TextStyle(
                           color: wbReadable(_getCategoryColor(preset.category))
                               .withValues(alpha: 0.8),
-                          fontSize: 11,
+                          fontSize: 14,
                           height: 1.3,
                         ),
                         maxLines: 2,

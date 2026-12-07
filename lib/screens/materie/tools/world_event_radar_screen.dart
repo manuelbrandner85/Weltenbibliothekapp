@@ -280,7 +280,7 @@ class _WorldEventRadarScreenState extends State<WorldEventRadarScreen> {
               builder: _eventCard,
               empty: _card(const Text(
                   'Aktuell keine Ereignisse in dieser Kategorie.',
-                  style: TextStyle(color: _kMuted, fontSize: 13))),
+                  style: TextStyle(color: _kMuted, fontSize: 14))),
             ),
         ]),
       ),
@@ -320,7 +320,7 @@ class _WorldEventRadarScreenState extends State<WorldEventRadarScreen> {
                     textAlign: TextAlign.center,
                     style: TextStyle(
                       color: _tab == i ? _kText : _kMuted,
-                      fontSize: 11,
+                      fontSize: 14,
                       fontWeight:
                           _tab == i ? FontWeight.bold : FontWeight.normal,
                     ),
@@ -360,13 +360,13 @@ class _WorldEventRadarScreenState extends State<WorldEventRadarScreen> {
               child: Text(e.severity,
                   style: TextStyle(
                       color: e.severityColor,
-                      fontSize: 11,
+                      fontSize: 14,
                       fontWeight: FontWeight.bold)),
             ),
             const Spacer(),
             if (e.when != null)
               Text(_ago(e.when),
-                  style: const TextStyle(color: _kMuted, fontSize: 11)),
+                  style: const TextStyle(color: _kMuted, fontSize: 14)),
           ]),
           const SizedBox(height: 8),
           Text(e.title,
@@ -378,7 +378,7 @@ class _WorldEventRadarScreenState extends State<WorldEventRadarScreen> {
               const Icon(Icons.place_outlined, color: _kMuted, size: 13),
               const SizedBox(width: 4),
               Text(e.coords!,
-                  style: const TextStyle(color: _kMuted, fontSize: 12)),
+                  style: const TextStyle(color: _kMuted, fontSize: 14)),
             ]),
           ],
         ]),

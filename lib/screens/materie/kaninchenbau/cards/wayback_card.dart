@@ -39,7 +39,7 @@ class WaybackCard extends StatelessWidget {
                 'Historische Versionen',
                 style: TextStyle(
                   color: Colors.white70,
-                  fontSize: 11,
+                  fontSize: 14,
                   letterSpacing: 0,
                   fontWeight: FontWeight.bold,
                 ),
@@ -50,7 +50,7 @@ class WaybackCard extends StatelessWidget {
                   '${kbCount(snapshots)} Snapshots',
                   style: TextStyle(
                     color: Colors.white.withValues(alpha: 0.4),
-                    fontSize: 11,
+                    fontSize: 14,
                   ),
                 ),
             ],
@@ -60,7 +60,7 @@ class WaybackCard extends StatelessWidget {
             'Was wurde im Lauf der Zeit gelöscht oder geändert?',
             style: TextStyle(
               color: Colors.white.withValues(alpha: 0.45),
-              fontSize: 11,
+              fontSize: 14,
             ),
           ),
           const SizedBox(height: 14),
@@ -130,7 +130,7 @@ class WaybackCard extends StatelessWidget {
                 dateStr,
                 style: TextStyle(
                   color: const Color(0xFF7E57C2),
-                  fontSize: 11,
+                  fontSize: 14,
                   fontWeight: FontWeight.w700,
                   fontFeatures: const [FontFeature.tabularFigures()],
                 ),
@@ -142,7 +142,7 @@ class WaybackCard extends StatelessWidget {
                 s.url,
                 style: const TextStyle(
                   color: Colors.white,
-                  fontSize: 12,
+                  fontSize: 14,
                 ),
               ),
             ),

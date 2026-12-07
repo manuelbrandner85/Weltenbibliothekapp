@@ -153,7 +153,7 @@ function onYouTubeIframeAPIReady() {
                         : 'Video',
                     style: const TextStyle(
                         color: Colors.white,
-                        fontSize: 12,
+                        fontSize: 14,
                         fontWeight: FontWeight.w600),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
@@ -193,7 +193,7 @@ function onYouTubeIframeAPIReady() {
                     widget.video.channel.isNotEmpty
                         ? widget.video.channel
                         : 'YouTube',
-                    style: const TextStyle(color: Colors.white38, fontSize: 11),
+                    style: const TextStyle(color: Colors.white38, fontSize: 14),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                   ),

@@ -287,13 +287,13 @@ class _CuratedListScreen extends StatelessWidget {
           title: Text(e.title,
               style: const TextStyle(
                   color: Colors.white,
-                  fontSize: 15,
+                  fontSize: 16,
                   fontWeight: FontWeight.w600)),
           subtitle: Padding(
             padding: const EdgeInsets.only(top: 2),
             child: Text(e.tag,
                 style: TextStyle(
-                    color: _kGold.withValues(alpha: 0.8), fontSize: 12)),
+                    color: _kGold.withValues(alpha: 0.8), fontSize: 14)),
           ),
           children: [
             Align(
@@ -301,7 +301,7 @@ class _CuratedListScreen extends StatelessWidget {
               child: Text(e.body,
                   style: TextStyle(
                       color: Colors.white.withValues(alpha: 0.8),
-                      fontSize: 13,
+                      fontSize: 14,
                       height: 1.5)),
             ),
           ],

@@ -111,7 +111,7 @@ class _ThreeCardSpreadDialogState extends State<ThreeCardSpreadDialog> {
           position,
           style: const TextStyle(
             color: Colors.white70,
-            fontSize: 12,
+            fontSize: 14,
           ),
         ),
         const SizedBox(height: 8),
@@ -162,7 +162,7 @@ class _ThreeCardSpreadDialogState extends State<ThreeCardSpreadDialog> {
                                 textAlign: TextAlign.center,
                                 style: const TextStyle(
                                   color: Colors.white,
-                                  fontSize: 10,
+                                  fontSize: 12,
                                   fontWeight: FontWeight.bold,
                                 ),
                               ),

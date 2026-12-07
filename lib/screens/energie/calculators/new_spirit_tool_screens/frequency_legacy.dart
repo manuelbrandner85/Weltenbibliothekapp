@@ -179,7 +179,7 @@ class _FrequencyGeneratorScreenLegacyState
                     Text(
                       '${freq['hz']} Hz',
                       style: TextStyle(
-                        fontSize: 8,
+                        fontSize: 12,
                         color: Colors.white70,
                         fontWeight: FontWeight.bold,
                       ),
@@ -205,7 +205,7 @@ class _FrequencyGeneratorScreenLegacyState
                   Text(
                     freq['effect'],
                     style: TextStyle(
-                      fontSize: 13,
+                      fontSize: 14,
                       color: Colors.white70,
                     ),
                   ),

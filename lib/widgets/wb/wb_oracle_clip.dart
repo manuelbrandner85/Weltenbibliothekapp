@@ -24,7 +24,7 @@ class WBOracleClip extends StatefulWidget {
   /// File name without ending, e.g. 'tarot_3', 'rune_fehu', 'coins_0_7'.
   final String name;
 
-  /// Picture shown until the clip is ready: 'wood' or 'leather'.
+  /// The empty table, shown until the clip is ready: 'wood' or 'leather'.
   final String surface;
 
   /// Lies on [surface] if the clip cannot be loaded.
@@ -134,7 +134,7 @@ class _WBOracleClipState extends State<WBOracleClip> {
                 children: [
                   LayoutBuilder(
                     builder: (_, box) => WBRemotePicture(
-                      'assets/images/spirit/scene_${widget.surface}.webp',
+                      'assets/images/spirit/table_${widget.surface}.webp',
                       width: box.maxWidth,
                       height: box.maxHeight,
                       fit: BoxFit.cover,

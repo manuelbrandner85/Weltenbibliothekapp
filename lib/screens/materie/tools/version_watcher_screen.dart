@@ -234,17 +234,7 @@ class _VersionWatcherScreenState extends State<VersionWatcherScreen> {
       extendBodyBehindAppBar: true,
       appBar: WBGlassAppBar(
         world: WBWorld.materie,
-        titleWidget: ShaderMask(
-          shaderCallback: (r) => const LinearGradient(
-            colors: [_accent, _primary],
-          ).createShader(r),
-          child: const Text('Versions-Wächter',
-              style: TextStyle(
-                  color: Colors.white,
-                  fontSize: 14,
-                  fontWeight: FontWeight.w900,
-                  letterSpacing: 0)),
-        ),
+        title: 'Versions-Wächter',
         actions: [
           if (_currentUrl.isNotEmpty)
             IconButton(
@@ -276,7 +266,7 @@ class _VersionWatcherScreenState extends State<VersionWatcherScreen> {
                   child: Text('${_watchlist.length}',
                       style: const TextStyle(
                           color: Colors.white,
-                          fontSize: 8,
+                          fontSize: 12,
                           fontWeight: FontWeight.bold)),
                 ),
               ),
@@ -326,7 +316,7 @@ class _VersionWatcherScreenState extends State<VersionWatcherScreen> {
             child: Column(children: [
               TextField(
                 controller: _urlCtrl,
-                style: const TextStyle(color: Colors.white, fontSize: 13),
+                style: const TextStyle(color: Colors.white, fontSize: 14),
                 keyboardType: TextInputType.url,
                 onSubmitted: (_) => _search(),
                 decoration: InputDecoration(
@@ -390,9 +380,9 @@ class _VersionWatcherScreenState extends State<VersionWatcherScreen> {
             child:
                 Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               Text(_selectedA != null ? 'A: ${_selectedA!.fmtDate}' : 'A: —',
-                  style: const TextStyle(color: Colors.white, fontSize: 11)),
+                  style: const TextStyle(color: Colors.white, fontSize: 14)),
               Text(_selectedB != null ? 'B: ${_selectedB!.fmtDate}' : 'B: —',
-                  style: const TextStyle(color: Colors.white, fontSize: 11)),
+                  style: const TextStyle(color: Colors.white, fontSize: 14)),
             ]),
           ),
           if (_selectedA != null && _selectedB != null)
@@ -446,7 +436,7 @@ class _VersionWatcherScreenState extends State<VersionWatcherScreen> {
               'Zwei Snapshots auswählen und sehen, was geändert oder gelöscht wurde',
               style: TextStyle(
                   color: Colors.white38,
-                  fontSize: 12,
+                  fontSize: 14,
                   fontStyle: FontStyle.italic),
               textAlign: TextAlign.center),
           const SizedBox(height: 22),
@@ -471,7 +461,7 @@ class _VersionWatcherScreenState extends State<VersionWatcherScreen> {
                           padding: const EdgeInsets.symmetric(
                               horizontal: 12, vertical: 4),
                         ),
-                        child: Text(s, style: const TextStyle(fontSize: 11)),
+                        child: Text(s, style: const TextStyle(fontSize: 14)),
                       ))
                   .toList()),
         ]),
@@ -509,7 +499,7 @@ class _VersionWatcherScreenState extends State<VersionWatcherScreen> {
                         : '${_snaps.length} verschiedene Fassungen',
                     style: const TextStyle(
                         color: Colors.white,
-                        fontSize: 12,
+                        fontSize: 14,
                         fontWeight: FontWeight.w600))),
             if (_currentUrl.isNotEmpty)
               IconButton(
@@ -526,7 +516,7 @@ class _VersionWatcherScreenState extends State<VersionWatcherScreen> {
             child: Text(_monthLabel(k),
                 style: const TextStyle(
                     color: _accent,
-                    fontSize: 11,
+                    fontSize: 14,
                     letterSpacing: 0,
                     fontWeight: FontWeight.w700)),
           ),
@@ -596,7 +586,7 @@ class _VersionWatcherScreenState extends State<VersionWatcherScreen> {
                       child: Text(isA ? 'A' : 'B',
                           style: const TextStyle(
                               color: Colors.white,
-                              fontSize: 11,
+                              fontSize: 14,
                               fontWeight: FontWeight.bold))),
                 ),
               Expanded(
@@ -606,12 +596,12 @@ class _VersionWatcherScreenState extends State<VersionWatcherScreen> {
                       Text(s.fmtDate,
                           style: const TextStyle(
                               color: Colors.white,
-                              fontSize: 12,
+                              fontSize: 14,
                               fontWeight: FontWeight.w600)),
                       Text(
                           '${s.mimeType} · ${(s.length / 1024).toStringAsFixed(1)}KB · HTTP ${s.statusCode}',
                           style: const TextStyle(
-                              color: Colors.white54, fontSize: 10)),
+                              color: Colors.white54, fontSize: 12)),
                     ]),
               ),
               Icon(Icons.open_in_new_rounded, color: Colors.white24, size: 14),
@@ -644,7 +634,7 @@ class _VersionWatcherScreenState extends State<VersionWatcherScreen> {
                     '${removed.length} entfernt · ${added.length} hinzugefügt',
                     style: const TextStyle(
                         color: Colors.white,
-                        fontSize: 12,
+                        fontSize: 14,
                         fontWeight: FontWeight.w600))),
             IconButton(
               tooltip: 'Schließen',
@@ -659,7 +649,7 @@ class _VersionWatcherScreenState extends State<VersionWatcherScreen> {
           const Text('Entfernt',
               style: TextStyle(
                   color: const Color(0xFFEB6965),
-                  fontSize: 10,
+                  fontSize: 12,
                   letterSpacing: 0,
                   fontWeight: FontWeight.w700)),
           const SizedBox(height: 6),
@@ -675,7 +665,7 @@ class _VersionWatcherScreenState extends State<VersionWatcherScreen> {
           const Text('Hinzugefügt',
               style: TextStyle(
                   color: _added,
-                  fontSize: 10,
+                  fontSize: 12,
                   letterSpacing: 0,
                   fontWeight: FontWeight.w700)),
           const SizedBox(height: 6),
@@ -705,12 +695,12 @@ class _VersionWatcherScreenState extends State<VersionWatcherScreen> {
         child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
           Text(prefix,
               style: TextStyle(
-                  color: color, fontSize: 12, fontWeight: FontWeight.bold)),
+                  color: color, fontSize: 14, fontWeight: FontWeight.bold)),
           const SizedBox(width: 6),
           Expanded(
             child: SelectableText(d.text,
                 style: const TextStyle(
-                    color: Colors.white, fontSize: 12, height: 1.4)),
+                    color: Colors.white, fontSize: 14, height: 1.4)),
           ),
         ]),
       ),
@@ -747,7 +737,7 @@ class _VersionWatcherScreenState extends State<VersionWatcherScreen> {
             Text('Watchlist · ${_watchlist.length}',
                 style: const TextStyle(
                     color: _accent,
-                    fontSize: 12,
+                    fontSize: 14,
                     letterSpacing: 0,
                     fontWeight: FontWeight.w700),
                 textAlign: TextAlign.center),
@@ -768,7 +758,7 @@ class _VersionWatcherScreenState extends State<VersionWatcherScreen> {
                           Expanded(
                               child: Text(e.key,
                                   style: const TextStyle(
-                                      color: Colors.white, fontSize: 11),
+                                      color: Colors.white, fontSize: 14),
                                   maxLines: 2,
                                   overflow: TextOverflow.ellipsis)),
                           IconButton(
@@ -797,7 +787,7 @@ class _VersionWatcherScreenState extends State<VersionWatcherScreen> {
                         Text(
                             'Last digest: ${e.value.substring(0, math.min(12, e.value.length))}',
                             style: const TextStyle(
-                                color: Colors.white38, fontSize: 9)),
+                                color: Colors.white38, fontSize: 12)),
                       ]),
                 )),
           ],

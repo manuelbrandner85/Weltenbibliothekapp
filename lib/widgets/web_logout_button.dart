@@ -18,7 +18,7 @@ class WebLogoutButton extends StatelessWidget {
         backgroundColor: const Color(0xFF141414),
         shape: WBSlabShape(borderRadius: BorderRadius.circular(16)),
         title: const Text('Ausloggen?',
-            style: TextStyle(color: Colors.white, fontSize: 18)),
+            style: TextStyle(color: Colors.white, fontSize: 20)),
         content: const Text(
           'Du wirst vom Web-Portal abgemeldet.',
           style: TextStyle(color: Colors.white70),

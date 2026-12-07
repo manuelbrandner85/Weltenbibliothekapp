@@ -109,7 +109,7 @@ class _UrsprungTimelineScreenState extends State<UrsprungTimelineScreen> {
         'grossen offenen Fragen der Menschheit.',
         style: TextStyle(
           color: Colors.white.withValues(alpha: 0.55),
-          fontSize: 12,
+          fontSize: 14,
           height: 1.5,
         ),
       ),
@@ -145,7 +145,7 @@ class _UrsprungTimelineScreenState extends State<UrsprungTimelineScreen> {
         labelStyle: TextStyle(
           color: active ? color : Colors.white.withValues(alpha: 0.7),
           fontWeight: active ? FontWeight.w700 : FontWeight.w400,
-          fontSize: 12,
+          fontSize: 14,
         ),
         side: BorderSide(
           color: active
@@ -247,7 +247,7 @@ class _UrsprungTimelineScreenState extends State<UrsprungTimelineScreen> {
                         entry.yearLabel!,
                         style: TextStyle(
                           color: color.withValues(alpha: 0.9),
-                          fontSize: 11,
+                          fontSize: 14,
                           fontWeight: FontWeight.w700,
                           letterSpacing: 0,
                         ),
@@ -266,7 +266,7 @@ class _UrsprungTimelineScreenState extends State<UrsprungTimelineScreen> {
                           entry.category,
                       style: TextStyle(
                         color: color,
-                        fontSize: 9,
+                        fontSize: 12,
                         fontWeight: FontWeight.w800,
                         letterSpacing: 0.5,
                       ),
@@ -289,7 +289,7 @@ class _UrsprungTimelineScreenState extends State<UrsprungTimelineScreen> {
                   entry.summary!,
                   style: TextStyle(
                     color: Colors.white.withValues(alpha: 0.6),
-                    fontSize: 12,
+                    fontSize: 14,
                     height: 1.4,
                   ),
                 ),
@@ -301,7 +301,7 @@ class _UrsprungTimelineScreenState extends State<UrsprungTimelineScreen> {
                     'Mehr erfahren',
                     style: TextStyle(
                       color: color.withValues(alpha: 0.8),
-                      fontSize: 11,
+                      fontSize: 14,
                       fontWeight: FontWeight.w700,
                     ),
                   ),
@@ -374,7 +374,7 @@ class _TimelineDetailSheet extends StatelessWidget {
                     .join('  ·  '),
                 style: TextStyle(
                   color: accent.withValues(alpha: 0.9),
-                  fontSize: 12,
+                  fontSize: 14,
                   fontWeight: FontWeight.w700,
                   letterSpacing: 0,
                 ),
@@ -402,7 +402,7 @@ class _TimelineDetailSheet extends StatelessWidget {
                     entry.category,
                 style: TextStyle(
                   color: accent,
-                  fontSize: 10,
+                  fontSize: 12,
                   fontWeight: FontWeight.w800,
                   letterSpacing: 0,
                 ),
@@ -435,7 +435,7 @@ class _TimelineDetailSheet extends StatelessWidget {
                 'Querverweise in die Welten',
                 style: TextStyle(
                   color: accent,
-                  fontSize: 11,
+                  fontSize: 14,
                   fontWeight: FontWeight.w700,
                   letterSpacing: 0,
                 ),
@@ -476,7 +476,7 @@ class _TimelineDetailSheet extends StatelessWidget {
               label,
               style: TextStyle(
                 color: color,
-                fontSize: 10,
+                fontSize: 12,
                 fontWeight: FontWeight.w800,
                 letterSpacing: 0,
               ),
@@ -488,7 +488,7 @@ class _TimelineDetailSheet extends StatelessWidget {
               text,
               style: TextStyle(
                 color: Colors.white.withValues(alpha: 0.8),
-                fontSize: 13,
+                fontSize: 14,
                 height: 1.5,
               ),
             ),

@@ -114,14 +114,14 @@ class _CaptionLine extends StatelessWidget {
               style: TextStyle(
                 color: Colors.white.withValues(alpha: isPartial ? 0.55 : 0.80),
                 fontWeight: FontWeight.bold,
-                fontSize: 13,
+                fontSize: 14,
               ),
             ),
             TextSpan(
               text: text,
               style: TextStyle(
                 color: Colors.white.withValues(alpha: isPartial ? 0.55 : 0.95),
-                fontSize: 13,
+                fontSize: 14,
                 fontStyle: isPartial ? FontStyle.italic : FontStyle.normal,
               ),
             ),

@@ -43,7 +43,7 @@ class _SourcesCardState extends State<SourcesCard> {
                 'Quellen',
                 style: TextStyle(
                   color: Colors.white70,
-                  fontSize: 11,
+                  fontSize: 14,
                   letterSpacing: 0,
                   fontWeight: FontWeight.bold,
                 ),
@@ -110,7 +110,7 @@ class _SourcesCardState extends State<SourcesCard> {
                   color: _bias < 0.5
                       ? KbDesign.lensOfficial
                       : Colors.white.withValues(alpha: 0.4),
-                  fontSize: 12,
+                  fontSize: 14,
                   fontWeight: FontWeight.bold,
                 ),
               ),
@@ -121,7 +121,7 @@ class _SourcesCardState extends State<SourcesCard> {
                   color: _bias > 0.5
                       ? KbDesign.lensCritical
                       : Colors.white.withValues(alpha: 0.4),
-                  fontSize: 12,
+                  fontSize: 14,
                   fontWeight: FontWeight.bold,
                 ),
               ),
@@ -190,7 +190,7 @@ class _SourceTile extends StatelessWidget {
                       _lensLabel(item.lens),
                       style: TextStyle(
                         color: color,
-                        fontSize: 9,
+                        fontSize: 12,
                         fontWeight: FontWeight.bold,
                         letterSpacing: 0,
                       ),
@@ -214,7 +214,7 @@ class _SourceTile extends StatelessWidget {
                 item.title,
                 style: const TextStyle(
                   color: Colors.white,
-                  fontSize: 13,
+                  fontSize: 14,
                   fontWeight: FontWeight.w500,
                   height: 1.3,
                 ),
@@ -225,7 +225,7 @@ class _SourceTile extends StatelessWidget {
                   item.snippet,
                   style: TextStyle(
                     color: Colors.white.withValues(alpha: 0.5),
-                    fontSize: 11,
+                    fontSize: 14,
                   ),
                 ),
               ],

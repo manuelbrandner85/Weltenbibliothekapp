@@ -33,7 +33,7 @@ class SemanticPapersCard extends StatelessWidget {
             const Text('Wissenschaft · Zitationen',
                 style: TextStyle(
                     color: Colors.white70,
-                    fontSize: 11,
+                    fontSize: 14,
                     letterSpacing: 0,
                     fontWeight: FontWeight.bold)),
             const Spacer(),
@@ -41,12 +41,12 @@ class SemanticPapersCard extends StatelessWidget {
               Text(kbCount(papers),
                   style: TextStyle(
                       color: Colors.white.withValues(alpha: 0.5),
-                      fontSize: 11)),
+                      fontSize: 14)),
           ]),
           const SizedBox(height: 4),
           Text('Semantic Scholar · 200M+ Paper · AI-Zitationsgraph',
               style: TextStyle(
-                  color: Colors.white.withValues(alpha: 0.45), fontSize: 11)),
+                  color: Colors.white.withValues(alpha: 0.45), fontSize: 14)),
           const SizedBox(height: 14),
           if (loading)
             _buildLoading()
@@ -105,7 +105,7 @@ class SemanticPapersCard extends StatelessWidget {
                 child: Text(p.title,
                     style: const TextStyle(
                         color: Colors.white,
-                        fontSize: 12,
+                        fontSize: 14,
                         fontWeight: FontWeight.w600)),
               ),
               if (p.openAccess != null)
@@ -121,7 +121,7 @@ class SemanticPapersCard extends StatelessWidget {
                   child: const Text('OA',
                       style: TextStyle(
                           color: Colors.greenAccent,
-                          fontSize: 8,
+                          fontSize: 12,
                           fontWeight: FontWeight.w800)),
                 ),
             ]),
@@ -133,14 +133,14 @@ class SemanticPapersCard extends StatelessWidget {
                 child: Text(p.authors,
                     style: TextStyle(
                         color: Colors.white.withValues(alpha: 0.45),
-                        fontSize: 10)),
+                        fontSize: 12)),
               ),
               if (p.year != null) ...[
                 const SizedBox(width: 8),
                 Text('${p.year}',
                     style: TextStyle(
                         color: const Color(0xFF9D7FD1).withValues(alpha: 0.7),
-                        fontSize: 10,
+                        fontSize: 12,
                         fontWeight: FontWeight.w600)),
               ],
             ]),
@@ -157,7 +157,7 @@ class SemanticPapersCard extends StatelessWidget {
               KbExpandableText(p.abstract_!,
                   style: TextStyle(
                       color: Colors.white.withValues(alpha: 0.45),
-                      fontSize: 10,
+                      fontSize: 12,
                       height: 1.4),
                   maxLines: 2),
             ],
@@ -175,7 +175,7 @@ class SemanticPapersCard extends StatelessWidget {
           Text(label,
               style: TextStyle(
                   color: color.withValues(alpha: 0.7),
-                  fontSize: 9,
+                  fontSize: 12,
                   fontWeight: FontWeight.w600)),
         ],
       );

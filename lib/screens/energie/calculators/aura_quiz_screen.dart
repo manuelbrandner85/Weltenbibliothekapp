@@ -272,7 +272,7 @@ class _AuraQuizScreenState extends State<AuraQuizScreen> {
         backgroundColor: const Color(0xFFAD1457),
         title: const Row(
           children: [
-            Text('🌈', style: TextStyle(fontSize: 22)),
+            Text('🌈', style: TextStyle(fontSize: 20)),
             SizedBox(width: 10),
             Text('Aura-Quiz',
                 style: TextStyle(fontWeight: FontWeight.bold, fontSize: 20)),
@@ -302,7 +302,7 @@ class _AuraQuizScreenState extends State<AuraQuizScreen> {
                 '12-Fragen-Quiz',
                 style: TextStyle(
                     color: Colors.white,
-                    fontSize: 17,
+                    fontSize: 16,
                     fontWeight: FontWeight.bold),
               ),
               SizedBox(height: 4),
@@ -310,7 +310,7 @@ class _AuraQuizScreenState extends State<AuraQuizScreen> {
                 'Psychologisches Profil deiner dominanten Aura-Farbe. '
                 'Basiert auf Farbpsychologie und Chakra-Korrespondenz.',
                 style:
-                    TextStyle(color: Colors.white70, fontSize: 12, height: 1.5),
+                    TextStyle(color: Colors.white70, fontSize: 14, height: 1.5),
               ),
             ],
           ),
@@ -447,7 +447,7 @@ class _AuraQuizScreenState extends State<AuraQuizScreen> {
                     : 'MISCHUNG: GLEICH STARK',
                 style: const TextStyle(
                   color: Colors.white70,
-                  fontSize: 11,
+                  fontSize: 14,
                   letterSpacing: 0,
                   fontWeight: FontWeight.bold,
                 ),
@@ -495,7 +495,7 @@ class _AuraQuizScreenState extends State<AuraQuizScreen> {
           'Aura-Verteilung',
           style: TextStyle(
             color: Colors.white70,
-            fontSize: 11,
+            fontSize: 14,
             letterSpacing: 0,
             fontWeight: FontWeight.bold,
           ),
@@ -541,7 +541,7 @@ class _AuraQuizScreenState extends State<AuraQuizScreen> {
             width: 70,
             child: Text(
               '${c.emoji} ${c.name}',
-              style: const TextStyle(color: Colors.white, fontSize: 12),
+              style: const TextStyle(color: Colors.white, fontSize: 14),
             ),
           ),
           Expanded(
@@ -562,7 +562,7 @@ class _AuraQuizScreenState extends State<AuraQuizScreen> {
               '$score',
               textAlign: TextAlign.right,
               style: TextStyle(
-                  color: c.color, fontSize: 11, fontWeight: FontWeight.bold),
+                  color: c.color, fontSize: 14, fontWeight: FontWeight.bold),
             ),
           ),
         ],

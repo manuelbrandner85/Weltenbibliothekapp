@@ -410,7 +410,7 @@ class _NotificationCenterScreenState extends State<NotificationCenterScreen> {
                   '$_unreadCount',
                   style: const TextStyle(
                       color: Colors.white,
-                      fontSize: 12,
+                      fontSize: 14,
                       fontWeight: FontWeight.bold),
                 ),
               ),
@@ -424,7 +424,7 @@ class _NotificationCenterScreenState extends State<NotificationCenterScreen> {
               icon: Icon(Icons.done_all, color: _accentLight, size: 18),
               label: Text(
                 'Alle gelesen',
-                style: TextStyle(color: _accentLight, fontSize: 13),
+                style: TextStyle(color: _accentLight, fontSize: 14),
               ),
             ),
           if (_notifs.isNotEmpty)
@@ -568,7 +568,7 @@ class _NotificationCenterScreenState extends State<NotificationCenterScreen> {
                             time,
                             style: TextStyle(
                               color: Colors.white.withValues(alpha: 0.35),
-                              fontSize: 11,
+                              fontSize: 14,
                             ),
                           ),
                         ],
@@ -580,7 +580,7 @@ class _NotificationCenterScreenState extends State<NotificationCenterScreen> {
                           style: TextStyle(
                             color: Colors.white
                                 .withValues(alpha: read ? 0.4 : 0.65),
-                            fontSize: 13,
+                            fontSize: 14,
                           ),
                           maxLines: 2,
                           overflow: TextOverflow.ellipsis,
@@ -600,7 +600,7 @@ class _NotificationCenterScreenState extends State<NotificationCenterScreen> {
                               _typeLabelDe(type),
                               style: TextStyle(
                                   color: color,
-                                  fontSize: 11,
+                                  fontSize: 14,
                                   fontWeight: FontWeight.w600),
                             ),
                           ),
@@ -690,7 +690,7 @@ class _NotificationCenterScreenState extends State<NotificationCenterScreen> {
             'Keine Benachrichtigungen',
             style: TextStyle(
               color: Colors.white.withValues(alpha: 0.5),
-              fontSize: 18,
+              fontSize: 20,
               fontWeight: FontWeight.w600,
             ),
           ),
@@ -718,7 +718,7 @@ class _NotificationCenterScreenState extends State<NotificationCenterScreen> {
           Text(
             _error ?? 'Fehler beim Laden',
             style: TextStyle(
-                color: Colors.white.withValues(alpha: 0.5), fontSize: 15),
+                color: Colors.white.withValues(alpha: 0.5), fontSize: 16),
             textAlign: TextAlign.center,
           ),
           const SizedBox(height: 20),

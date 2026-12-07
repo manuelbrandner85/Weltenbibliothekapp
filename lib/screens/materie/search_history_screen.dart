@@ -117,7 +117,7 @@ class _SearchHistoryScreenState extends State<SearchHistoryScreen> {
                     'Statistiken',
                     style: TextStyle(
                       color: Colors.white,
-                      fontSize: 18,
+                      fontSize: 20,
                       fontWeight: FontWeight.bold,
                     ),
                   ),
@@ -231,7 +231,7 @@ class _SearchHistoryScreenState extends State<SearchHistoryScreen> {
               const SizedBox(height: 4),
               Text(
                 '${entry.resultCount} Ergebnisse',
-                style: const TextStyle(color: Colors.cyan, fontSize: 12),
+                style: const TextStyle(color: Colors.cyan, fontSize: 14),
               ),
             ],
           ],

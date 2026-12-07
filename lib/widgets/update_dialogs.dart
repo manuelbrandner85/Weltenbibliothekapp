@@ -76,13 +76,13 @@ class ReleaseUpdateDialog extends StatelessWidget {
                       Text(title,
                           style: const TextStyle(
                               color: Colors.white,
-                              fontSize: 18,
+                              fontSize: 20,
                               fontWeight: FontWeight.bold)),
                       const SizedBox(height: 2),
                       Text(subtitle,
                           style: TextStyle(
                               color: Colors.white.withValues(alpha: 0.7),
-                              fontSize: 13)),
+                              fontSize: 14)),
                     ],
                   ),
                 ),
@@ -99,7 +99,7 @@ class ReleaseUpdateDialog extends StatelessWidget {
               const Text('Was ist neu?',
                   style: TextStyle(
                       color: Colors.white,
-                      fontSize: 13,
+                      fontSize: 14,
                       fontWeight: FontWeight.w600)),
               const SizedBox(height: 6),
               Container(
@@ -112,7 +112,7 @@ class ReleaseUpdateDialog extends StatelessWidget {
                   info.changelog!,
                   style: TextStyle(
                       color: Colors.white.withValues(alpha: 0.85),
-                      fontSize: 13,
+                      fontSize: 14,
                       height: 1.4),
                 ),
               ),
@@ -138,7 +138,7 @@ class ReleaseUpdateDialog extends StatelessWidget {
                         'Diese Version wird nicht mehr unterstützt. Bitte aktualisiere, um die App weiter zu nutzen.',
                         style: TextStyle(
                             color: Color(0xFFE53935),
-                            fontSize: 12,
+                            fontSize: 14,
                             height: 1.35),
                       ),
                     ),
@@ -226,12 +226,12 @@ class _VersionRow extends StatelessWidget {
           children: [
             Text(label,
                 style: TextStyle(
-                    color: Colors.white.withValues(alpha: 0.55), fontSize: 11)),
+                    color: Colors.white.withValues(alpha: 0.55), fontSize: 14)),
             const SizedBox(height: 2),
             Text(value,
                 style: const TextStyle(
                     color: Colors.white,
-                    fontSize: 15,
+                    fontSize: 16,
                     fontWeight: FontWeight.w600)),
           ],
         ),

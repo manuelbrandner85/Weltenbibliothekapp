@@ -434,7 +434,7 @@ class _InvestigationBoardScreenState extends State<InvestigationBoardScreen> {
                               : Colors.white.withValues(alpha: 0.2)),
                       labelStyle: TextStyle(
                         color: sel ? Colors.white : Colors.white70,
-                        fontSize: 11,
+                        fontSize: 14,
                       ),
                     );
                   }).toList(),
@@ -493,7 +493,7 @@ class _InvestigationBoardScreenState extends State<InvestigationBoardScreen> {
   InputDecoration _inputDecoration(String hint) => InputDecoration(
         hintText: hint,
         hintStyle:
-            TextStyle(color: Colors.white.withValues(alpha: 0.4), fontSize: 12),
+            TextStyle(color: Colors.white.withValues(alpha: 0.4), fontSize: 14),
         filled: true,
         fillColor: _canvas,
         contentPadding:
@@ -683,7 +683,7 @@ class _InvestigationBoardScreenState extends State<InvestigationBoardScreen> {
                       ),
                       child: const Text(
                         'Verbindungs-Modus: Tippe auf das Ziel-Element.',
-                        style: TextStyle(color: Colors.white, fontSize: 12),
+                        style: TextStyle(color: Colors.white, fontSize: 14),
                       ),
                     ),
                   ),
@@ -844,13 +844,13 @@ class _BoardItemWidget extends StatelessWidget {
                           Text(item.title,
                               style: const TextStyle(
                                   color: Color(0xFF18191C),
-                                  fontSize: 11,
+                                  fontSize: 14,
                                   fontWeight: FontWeight.bold),
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis),
                           Text(item.note ?? item.kind.label,
                               style: const TextStyle(
-                                  color: Color(0xFF4A3F2E), fontSize: 9),
+                                  color: Color(0xFF4A3F2E), fontSize: 12),
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis),
                         ],

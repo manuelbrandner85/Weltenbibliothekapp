@@ -82,7 +82,7 @@ class _PwaInstallHintState extends State<PwaInstallHint> {
                 'läuft dann wie eine native App.',
                 style: TextStyle(
                   color: Colors.white,
-                  fontSize: 12,
+                  fontSize: 14,
                   height: 1.4,
                 ),
               ),

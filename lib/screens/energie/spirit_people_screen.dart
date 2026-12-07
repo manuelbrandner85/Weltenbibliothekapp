@@ -90,7 +90,7 @@ class _SpiritPeopleScreenState extends State<SpiritPeopleScreen> {
             'Trag Familie und Freunde einmal ein. Danach wählst du sie in '
             'jedem Werkzeug mit einem Tippen. Die Daten bleiben auf diesem '
             'Gerät.',
-            style: TextStyle(color: _inkSoft, fontSize: 15, height: 1.45),
+            style: TextStyle(color: _inkSoft, fontSize: 16, height: 1.45),
           ),
           const SizedBox(height: 16),
           for (final p in _people)
@@ -112,7 +112,7 @@ class _SpiritPeopleScreenState extends State<SpiritPeopleScreen> {
                                 p.fullName,
                                 style: const TextStyle(
                                   color: _ink,
-                                  fontSize: 17,
+                                  fontSize: 16,
                                   fontWeight: FontWeight.w600,
                                 ),
                               ),
@@ -349,7 +349,7 @@ class _PersonFormState extends State<_PersonForm> {
           const SizedBox(height: 8),
           const Text(
             'Für die Suche wird nur der Ortsname verschickt, sonst nichts.',
-            style: TextStyle(color: _inkSoft, fontSize: 13),
+            style: TextStyle(color: _inkSoft, fontSize: 14),
           ),
           const SizedBox(height: 24),
           FilledButton(

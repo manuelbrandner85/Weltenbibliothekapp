@@ -298,7 +298,7 @@ class _CinematicBookReaderScreenState extends State<CinematicBookReaderScreen>
                     TextField(
                       controller: controller,
                       maxLines: 6,
-                      style: const TextStyle(color: Colors.white, fontSize: 15),
+                      style: const TextStyle(color: Colors.white, fontSize: 16),
                       decoration: InputDecoration(
                         hintText: 'Was nimmst du aus diesem Buch mit?',
                         hintStyle: TextStyle(
@@ -635,7 +635,7 @@ class _CinematicBookReaderScreenState extends State<CinematicBookReaderScreen>
                       '#$t',
                       style: TextStyle(
                         color: _palette.accent,
-                        fontSize: 11,
+                        fontSize: 14,
                         fontWeight: FontWeight.w600,
                       ),
                     ),
@@ -739,7 +739,7 @@ class _CinematicBookReaderScreenState extends State<CinematicBookReaderScreen>
                 widget.book.title,
                 style: const TextStyle(
                   color: Colors.white,
-                  fontSize: 18,
+                  fontSize: 20,
                   fontWeight: FontWeight.w900,
                   height: 1.2,
                 ),
@@ -753,7 +753,7 @@ class _CinematicBookReaderScreenState extends State<CinematicBookReaderScreen>
                   style: const TextStyle(
                     color: Colors.white70,
                     fontStyle: FontStyle.italic,
-                    fontSize: 12,
+                    fontSize: 14,
                   ),
                 ),
               ],
@@ -798,7 +798,7 @@ class _CinematicBookReaderScreenState extends State<CinematicBookReaderScreen>
                   'Lesen starten',
                   style: TextStyle(
                     color: Colors.white,
-                    fontSize: 17,
+                    fontSize: 16,
                     fontWeight: FontWeight.w800,
                     letterSpacing: 0.5,
                   ),
@@ -843,7 +843,7 @@ class _CinematicBookReaderScreenState extends State<CinematicBookReaderScreen>
           label,
           style: TextStyle(
             color: Colors.white.withValues(alpha: 0.6),
-            fontSize: 12,
+            fontSize: 14,
             fontWeight: FontWeight.w600,
           ),
         ),
@@ -905,7 +905,7 @@ class _CinematicBookReaderScreenState extends State<CinematicBookReaderScreen>
                       'Ende des Buches',
                       style: TextStyle(
                         color: Colors.white.withValues(alpha: 0.4),
-                        fontSize: 12,
+                        fontSize: 14,
                         letterSpacing: 0,
                       ),
                     ),
@@ -1008,7 +1008,7 @@ class _CinematicBookReaderScreenState extends State<CinematicBookReaderScreen>
                 'Deine Notiz',
                 style: TextStyle(
                   color: _palette.accent,
-                  fontSize: 12,
+                  fontSize: 14,
                   fontWeight: FontWeight.w800,
                   letterSpacing: 0,
                 ),
@@ -1097,7 +1097,7 @@ class _CinematicBookReaderScreenState extends State<CinematicBookReaderScreen>
                 label,
                 style: TextStyle(
                   color: color,
-                  fontSize: 10,
+                  fontSize: 12,
                   fontWeight: FontWeight.w600,
                 ),
                 overflow: TextOverflow.ellipsis,
@@ -1177,7 +1177,7 @@ class _CinematicBookReaderScreenState extends State<CinematicBookReaderScreen>
               block.text,
               base: TextStyle(
                 color: _palette.accent,
-                fontSize: 17,
+                fontSize: 16,
                 fontStyle: FontStyle.italic,
                 height: 1.55,
               ),
@@ -1212,7 +1212,7 @@ class _CinematicBookReaderScreenState extends State<CinematicBookReaderScreen>
                   block.text,
                   base: TextStyle(
                     color: Colors.white.withValues(alpha: 0.9),
-                    fontSize: 15,
+                    fontSize: 16,
                     height: 1.55,
                   ),
                 ),
@@ -1587,7 +1587,7 @@ class _QuoteCardsOverlayState extends State<_QuoteCardsOverlay> {
                             'Zitate aus "${_shortTitle(widget.bookTitle)}"',
                             style: TextStyle(
                               color: p.accent,
-                              fontSize: 13,
+                              fontSize: 14,
                               fontWeight: FontWeight.w700,
                               letterSpacing: 0,
                             ),

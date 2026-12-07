@@ -78,7 +78,7 @@ class LearningModuleCard extends StatelessWidget {
                         overflow: TextOverflow.ellipsis,
                         style: TextStyle(
                           color: Colors.white.withValues(alpha: 0.55),
-                          fontSize: 11,
+                          fontSize: 14,
                           height: 1.3,
                         ),
                       ),
@@ -105,7 +105,7 @@ class LearningModuleCard extends StatelessWidget {
                             '$done/$total',
                             style: TextStyle(
                               color: accent,
-                              fontSize: 11,
+                              fontSize: 14,
                               fontWeight: FontWeight.bold,
                             ),
                           ),
@@ -168,7 +168,7 @@ class _LessonBadge extends StatelessWidget {
         '$count Tage',
         style: TextStyle(
           color: accent,
-          fontSize: 10,
+          fontSize: 12,
           fontWeight: FontWeight.w600,
         ),
       ),

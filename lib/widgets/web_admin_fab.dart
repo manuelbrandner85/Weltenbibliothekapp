@@ -43,7 +43,7 @@ class _WebAdminFabState extends State<WebAdminFab> {
       icon: const Icon(Icons.admin_panel_settings_rounded, size: 20),
       label: const Text(
         'Web-Zugänge',
-        style: TextStyle(fontWeight: FontWeight.bold, fontSize: 13),
+        style: TextStyle(fontWeight: FontWeight.bold, fontSize: 14),
       ),
       elevation: 4,
     );

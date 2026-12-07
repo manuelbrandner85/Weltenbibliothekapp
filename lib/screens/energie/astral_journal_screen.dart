@@ -505,7 +505,7 @@ class _AstralJournalScreenState extends State<AstralJournalScreen>
                       '${_entries.length} OBEs',
                       style: const TextStyle(
                         color: _purpleLight,
-                        fontSize: 12,
+                        fontSize: 14,
                         fontWeight: FontWeight.w600,
                       ),
                     ),
@@ -530,7 +530,7 @@ class _AstralJournalScreenState extends State<AstralJournalScreen>
         indicatorWeight: 2,
         labelColor: _purpleLight,
         unselectedLabelColor: Colors.white38,
-        labelStyle: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600),
+        labelStyle: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600),
         tabs: const [
           Tab(text: 'Erfahrungen'),
           Tab(text: 'Techniken'),
@@ -562,7 +562,7 @@ class _AstralJournalScreenState extends State<AstralJournalScreen>
               'Noch keine Erfahrungen',
               style: TextStyle(
                 color: Colors.white.withValues(alpha: 0.4),
-                fontSize: 17,
+                fontSize: 16,
                 fontWeight: FontWeight.w500,
               ),
             ),
@@ -571,7 +571,7 @@ class _AstralJournalScreenState extends State<AstralJournalScreen>
               'Tippe auf + um deine erste OBE zu dokumentieren',
               style: TextStyle(
                 color: Colors.white.withValues(alpha: 0.25),
-                fontSize: 13,
+                fontSize: 14,
               ),
             ),
           ],
@@ -605,7 +605,7 @@ class _AstralJournalScreenState extends State<AstralJournalScreen>
                 'Neue OBE-Erfahrung',
                 style: TextStyle(
                   color: Colors.white,
-                  fontSize: 18,
+                  fontSize: 20,
                   fontWeight: FontWeight.w700,
                 ),
               ),
@@ -630,7 +630,7 @@ class _AstralJournalScreenState extends State<AstralJournalScreen>
               decoration: InputDecoration(
                 hintText: 'Beschreibe deine außerkörperliche Erfahrung...',
                 hintStyle: TextStyle(
-                    color: Colors.white.withValues(alpha: 0.3), fontSize: 13),
+                    color: Colors.white.withValues(alpha: 0.3), fontSize: 14),
                 border: InputBorder.none,
                 isDense: true,
                 contentPadding: EdgeInsets.zero,
@@ -718,11 +718,11 @@ class _AstralJournalScreenState extends State<AstralJournalScreen>
                     Text('Verschwommen',
                         style: TextStyle(
                             color: Colors.white.withValues(alpha: 0.4),
-                            fontSize: 11)),
+                            fontSize: 14)),
                     Text('Kristallklar',
                         style: TextStyle(
                             color: Colors.white.withValues(alpha: 0.4),
-                            fontSize: 11)),
+                            fontSize: 14)),
                   ],
                 ),
                 SliderTheme(
@@ -753,11 +753,11 @@ class _AstralJournalScreenState extends State<AstralJournalScreen>
                     Text('Keine',
                         style: TextStyle(
                             color: Colors.white.withValues(alpha: 0.4),
-                            fontSize: 11)),
+                            fontSize: 14)),
                     Text('Vollständig',
                         style: TextStyle(
                             color: Colors.white.withValues(alpha: 0.4),
-                            fontSize: 11)),
+                            fontSize: 14)),
                   ],
                 ),
                 SliderTheme(
@@ -815,7 +815,7 @@ class _AstralJournalScreenState extends State<AstralJournalScreen>
                           t.name.split(' ').first,
                           style: TextStyle(
                             color: sel ? Colors.white : Colors.white70,
-                            fontSize: 11,
+                            fontSize: 14,
                           ),
                         ),
                       ],
@@ -862,7 +862,7 @@ class _AstralJournalScreenState extends State<AstralJournalScreen>
                       tag,
                       style: TextStyle(
                         color: sel ? Colors.white : Colors.white54,
-                        fontSize: 12,
+                        fontSize: 14,
                       ),
                     ),
                   ),
@@ -886,7 +886,7 @@ class _AstralJournalScreenState extends State<AstralJournalScreen>
               ),
               child: const Text(
                 'Erfahrung speichern',
-                style: TextStyle(fontWeight: FontWeight.w700, fontSize: 15),
+                style: TextStyle(fontWeight: FontWeight.w700, fontSize: 16),
               ),
             ),
           ),
@@ -912,7 +912,7 @@ class _AstralJournalScreenState extends State<AstralJournalScreen>
             label,
             style: TextStyle(
               color: Colors.white.withValues(alpha: 0.4),
-              fontSize: 10,
+              fontSize: 12,
               fontWeight: FontWeight.w700,
               letterSpacing: 0,
             ),
@@ -1124,7 +1124,7 @@ class _AstralEntryCard extends StatelessWidget {
                       '${entry.date.day}. ${_months[entry.date.month - 1]} ${entry.date.year}',
                       style: TextStyle(
                         color: Colors.white.withValues(alpha: 0.5),
-                        fontSize: 11,
+                        fontSize: 14,
                       ),
                     ),
                     if (entry.technique.isNotEmpty)
@@ -1132,7 +1132,7 @@ class _AstralEntryCard extends StatelessWidget {
                         entry.technique,
                         style: const TextStyle(
                           color: purpleLight,
-                          fontSize: 11,
+                          fontSize: 14,
                           fontWeight: FontWeight.w500,
                         ),
                       ),
@@ -1166,7 +1166,7 @@ class _AstralEntryCard extends StatelessWidget {
                     '${entry.durationMin} Min',
                     style: TextStyle(
                       color: purpleLight.withValues(alpha: 0.9),
-                      fontSize: 10,
+                      fontSize: 12,
                     ),
                   ),
                 ),
@@ -1225,7 +1225,7 @@ class _AstralEntryCard extends StatelessWidget {
                           child: Text(t,
                               style: TextStyle(
                                   color: Colors.white.withValues(alpha: 0.7),
-                                  fontSize: 10)),
+                                  fontSize: 12)),
                         ))
                     .toList(),
               ),
@@ -1253,7 +1253,7 @@ class _MiniBar extends StatelessWidget {
         children: [
           Text(label,
               style: TextStyle(
-                  color: Colors.white.withValues(alpha: 0.4), fontSize: 10)),
+                  color: Colors.white.withValues(alpha: 0.4), fontSize: 12)),
           const SizedBox(height: 3),
           ClipRRect(
             borderRadius: BorderRadius.circular(4),
@@ -1324,7 +1324,7 @@ class _TechniqueCardState extends State<_TechniqueCard> {
                         t.name,
                         style: const TextStyle(
                           color: Colors.white,
-                          fontSize: 15,
+                          fontSize: 16,
                           fontWeight: FontWeight.w600,
                         ),
                       ),
@@ -1335,7 +1335,7 @@ class _TechniqueCardState extends State<_TechniqueCard> {
                             'Schwierigkeit: ',
                             style: TextStyle(
                               color: Colors.white.withValues(alpha: 0.4),
-                              fontSize: 11,
+                              fontSize: 14,
                             ),
                           ),
                           ...List.generate(
@@ -1374,7 +1374,7 @@ class _TechniqueCardState extends State<_TechniqueCard> {
                       t.description,
                       style: TextStyle(
                         color: Colors.white.withValues(alpha: 0.7),
-                        fontSize: 13,
+                        fontSize: 14,
                         height: 1.5,
                       ),
                     ),
@@ -1383,7 +1383,7 @@ class _TechniqueCardState extends State<_TechniqueCard> {
                       'Schritte',
                       style: TextStyle(
                         color: t.color,
-                        fontSize: 10,
+                        fontSize: 12,
                         fontWeight: FontWeight.w700,
                         letterSpacing: 0,
                       ),
@@ -1406,7 +1406,7 @@ class _TechniqueCardState extends State<_TechniqueCard> {
                                   '${e.key + 1}',
                                   style: TextStyle(
                                     color: t.color,
-                                    fontSize: 10,
+                                    fontSize: 12,
                                     fontWeight: FontWeight.w700,
                                   ),
                                 ),
@@ -1417,7 +1417,7 @@ class _TechniqueCardState extends State<_TechniqueCard> {
                                   e.value,
                                   style: TextStyle(
                                     color: Colors.white.withValues(alpha: 0.65),
-                                    fontSize: 13,
+                                    fontSize: 14,
                                   ),
                                 ),
                               ),
@@ -1473,7 +1473,7 @@ class _SymbolCard extends StatelessWidget {
             textAlign: TextAlign.center,
             style: const TextStyle(
               color: Colors.white,
-              fontSize: 13,
+              fontSize: 14,
               fontWeight: FontWeight.w600,
             ),
           ),
@@ -1483,7 +1483,7 @@ class _SymbolCard extends StatelessWidget {
             textAlign: TextAlign.center,
             style: TextStyle(
               color: Colors.white.withValues(alpha: 0.5),
-              fontSize: 10,
+              fontSize: 12,
               height: 1.4,
             ),
             maxLines: 3,

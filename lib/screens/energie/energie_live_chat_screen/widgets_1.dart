@@ -586,7 +586,7 @@ extension _Widgets1 on _EnergieLiveChatScreenState {
                 const SizedBox(height: 12),
                 Text(
                   'Größe: ${(bytes.length / 1024).toStringAsFixed(1)} KB',
-                  style: TextStyle(color: Colors.grey[400], fontSize: 12),
+                  style: TextStyle(color: Colors.grey[400], fontSize: 14),
                 ),
               ],
             ),
@@ -772,7 +772,7 @@ extension _Widgets1 on _EnergieLiveChatScreenState {
                     room['tool'],
                     style: const TextStyle(
                       color: Colors.amber,
-                      fontSize: 18,
+                      fontSize: 20,
                       fontWeight: FontWeight.bold,
                     ),
                   ),
@@ -780,7 +780,7 @@ extension _Widgets1 on _EnergieLiveChatScreenState {
                     room['name'],
                     style: const TextStyle(
                       color: Colors.white54,
-                      fontSize: 12,
+                      fontSize: 14,
                     ),
                   ),
                 ],
@@ -828,7 +828,7 @@ extension _Widgets1 on _EnergieLiveChatScreenState {
                 '${_getToolSpecificFeatures(_selectedRoom)}',
                 style: const TextStyle(
                   color: Colors.white70,
-                  fontSize: 13,
+                  fontSize: 14,
                   fontStyle: FontStyle.italic,
                 ),
               ),
@@ -882,7 +882,7 @@ extension _Widgets1 on _EnergieLiveChatScreenState {
                   description,
                   style: const TextStyle(
                     color: Colors.white54,
-                    fontSize: 12,
+                    fontSize: 14,
                   ),
                 ),
               ],

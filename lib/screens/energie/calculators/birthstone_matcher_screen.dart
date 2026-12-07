@@ -149,7 +149,7 @@ class _BirthstoneMatcherScreenState extends State<BirthstoneMatcherScreen> {
               textAlign: TextAlign.center,
               style: TextStyle(
                 color: Colors.white70,
-                fontSize: 13,
+                fontSize: 14,
                 height: 1.5,
               ),
             ),
@@ -204,7 +204,7 @@ class _BirthstoneMatcherScreenState extends State<BirthstoneMatcherScreen> {
                           fontWeight: FontWeight.w800)),
                   Text(
                     '${bd.day}.${bd.month}.${bd.year} · $zodiac · Lebenszahl $lp',
-                    style: const TextStyle(color: Colors.white70, fontSize: 12),
+                    style: const TextStyle(color: Colors.white70, fontSize: 14),
                   ),
                 ],
               ),
@@ -291,7 +291,7 @@ class _BirthstoneMatcherScreenState extends State<BirthstoneMatcherScreen> {
                               .join(' · '),
                           style: TextStyle(
                               color: wbReadable(c.displayColor),
-                              fontSize: 11,
+                              fontSize: 14,
                               fontWeight: FontWeight.w600),
                         ),
                       ],
@@ -308,14 +308,14 @@ class _BirthstoneMatcherScreenState extends State<BirthstoneMatcherScreen> {
                     child: Text('$score Treffer',
                         style: const TextStyle(
                             color: _accent,
-                            fontSize: 10,
+                            fontSize: 12,
                             fontWeight: FontWeight.w800)),
                   ),
                 ]),
                 const SizedBox(height: 10),
                 Text(c.spiritualEffect,
                     style: const TextStyle(
-                        color: Colors.white, fontSize: 13, height: 1.5)),
+                        color: Colors.white, fontSize: 14, height: 1.5)),
                 const SizedBox(height: 8),
                 Wrap(
                   spacing: 6,
@@ -348,7 +348,7 @@ class _BirthstoneMatcherScreenState extends State<BirthstoneMatcherScreen> {
                           child: Text(c.howToUse,
                               style: const TextStyle(
                                   color: Colors.white70,
-                                  fontSize: 12,
+                                  fontSize: 14,
                                   height: 1.4)),
                         ),
                       ],

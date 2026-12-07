@@ -31,19 +31,19 @@ class DocumentCloudCard extends StatelessWidget {
           const Text('Document Cloud',
               style: TextStyle(
                   color: Colors.white70,
-                  fontSize: 11,
+                  fontSize: 14,
                   letterSpacing: 0,
                   fontWeight: FontWeight.bold)),
           const Spacer(),
           if (items.isNotEmpty)
             Text(kbCount(items),
                 style: TextStyle(
-                    color: Colors.white.withValues(alpha: 0.5), fontSize: 11)),
+                    color: Colors.white.withValues(alpha: 0.5), fontSize: 14)),
         ]),
         const SizedBox(height: 4),
         Text('DocumentCloud · Investigative PDFs aus Newsrooms weltweit',
             style: TextStyle(
-                color: Colors.white.withValues(alpha: 0.45), fontSize: 11)),
+                color: Colors.white.withValues(alpha: 0.45), fontSize: 14)),
         const SizedBox(height: 14),
         if (loading)
           const Center(
@@ -98,7 +98,7 @@ class DocumentCloudCard extends StatelessWidget {
                   child: Text(d.title,
                       style: const TextStyle(
                           color: Colors.white,
-                          fontSize: 12,
+                          fontSize: 14,
                           fontWeight: FontWeight.w600))),
             ]),
             const SizedBox(height: 6),
@@ -114,13 +114,13 @@ class DocumentCloudCard extends StatelessWidget {
                     child: Text(d.organization,
                         style: const TextStyle(
                             color: _accent,
-                            fontSize: 9,
+                            fontSize: 12,
                             fontWeight: FontWeight.w700))),
               if (d.pageCount > 0)
                 Text('${d.pageCount} S.',
                     style: TextStyle(
                         color: Colors.white.withValues(alpha: 0.4),
-                        fontSize: 10)),
+                        fontSize: 12)),
               if (d.dateUploaded.isNotEmpty)
                 Text(
                     d.dateUploaded.length > 10
@@ -128,7 +128,7 @@ class DocumentCloudCard extends StatelessWidget {
                         : d.dateUploaded,
                     style: TextStyle(
                         color: Colors.white.withValues(alpha: 0.3),
-                        fontSize: 10)),
+                        fontSize: 12)),
             ]),
           ]),
         ),

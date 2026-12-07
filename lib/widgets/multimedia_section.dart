@@ -68,7 +68,7 @@ class MultimediaSection extends StatelessWidget {
             Text(
               'Videos (${videos.length})',
               style: const TextStyle(
-                fontSize: 18,
+                fontSize: 20,
                 fontWeight: FontWeight.bold,
               ),
             ),
@@ -99,7 +99,7 @@ class MultimediaSection extends StatelessWidget {
             Text(
               'Bilder (${images.length})',
               style: const TextStyle(
-                fontSize: 18,
+                fontSize: 20,
                 fontWeight: FontWeight.bold,
               ),
             ),
@@ -130,7 +130,7 @@ class MultimediaSection extends StatelessWidget {
             Text(
               'Dokumente (${documents.length})',
               style: const TextStyle(
-                fontSize: 18,
+                fontSize: 20,
                 fontWeight: FontWeight.bold,
               ),
             ),
@@ -161,7 +161,7 @@ class MultimediaSection extends StatelessWidget {
             Text(
               'Audio (${audio.length})',
               style: const TextStyle(
-                fontSize: 18,
+                fontSize: 20,
                 fontWeight: FontWeight.bold,
               ),
             ),

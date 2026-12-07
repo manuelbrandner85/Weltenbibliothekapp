@@ -72,10 +72,10 @@ class _AnimatedSacredGeometryScreenState
         flexibleSpace: const WBAppBarWall(world: WBWorld.energie),
         backgroundColor: _accent,
         title: const Row(children: [
-          Text('🔯', style: TextStyle(fontSize: 22)),
+          Text('🔯', style: TextStyle(fontSize: 20)),
           SizedBox(width: 10),
           Text('Heilige Geometrie',
-              style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18)),
+              style: TextStyle(fontWeight: FontWeight.bold, fontSize: 20)),
         ]),
         actions: [
           if (_current.atlas != null && _current.has2D)
@@ -206,7 +206,7 @@ class _AnimatedSacredGeometryScreenState
                         Text(p.shortLabel,
                             style: TextStyle(
                               color: selected ? Colors.white : Colors.white70,
-                              fontSize: 9,
+                              fontSize: 12,
                             ),
                             textAlign: TextAlign.center,
                             maxLines: 1,

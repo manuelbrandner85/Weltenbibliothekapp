@@ -18,14 +18,14 @@ extension _Widgets3 on _GematriaCalculatorScreenState {
             '$label: ',
             style: const TextStyle(
               color: Colors.white54,
-              fontSize: 10,
+              fontSize: 12,
             ),
           ),
           Text(
             '$value',
             style: const TextStyle(
               color: Color(0xFFE91E63),
-              fontSize: 10,
+              fontSize: 12,
               fontWeight: FontWeight.bold,
             ),
           ),
@@ -181,7 +181,7 @@ extension _Widgets3 on _GematriaCalculatorScreenState {
             'Deine Werte auf einen Blick. Teilen kannst du sie über die Apps auf deinem Gerät.',
             style: TextStyle(
               color: Colors.white.withValues(alpha: 0.7),
-              fontSize: 13,
+              fontSize: 14,
               height: 1.6,
             ),
           ),
@@ -300,7 +300,7 @@ extension _Widgets3 on _GematriaCalculatorScreenState {
           if (_recentShares.isEmpty)
             const WBEmptyText(
               'Noch keine geteilten Beiträge.',
-              style: TextStyle(color: Colors.white70, fontSize: 13),
+              style: TextStyle(color: Colors.white70, fontSize: 14),
             ),
 
           ...(_recentShares.map((share) => Container(
@@ -338,7 +338,7 @@ extension _Widgets3 on _GematriaCalculatorScreenState {
                                   '${share['user']} '[0],
                                   style: const TextStyle(
                                     color: Colors.white,
-                                    fontSize: 18,
+                                    fontSize: 20,
                                     fontWeight: FontWeight.bold,
                                   ),
                                 ),
@@ -360,7 +360,7 @@ extension _Widgets3 on _GematriaCalculatorScreenState {
                                   share['timestamp'],
                                   style: const TextStyle(
                                     color: Colors.white54,
-                                    fontSize: 11,
+                                    fontSize: 14,
                                   ),
                                 ),
                               ],
@@ -380,7 +380,7 @@ extension _Widgets3 on _GematriaCalculatorScreenState {
                             '${share['nameValue']}',
                             style: const TextStyle(
                               color: Color(0xFFE91E63),
-                              fontSize: 12,
+                              fontSize: 14,
                               fontWeight: FontWeight.bold,
                             ),
                           ),
@@ -403,7 +403,7 @@ extension _Widgets3 on _GematriaCalculatorScreenState {
                             'Seele: ${share['soulNumber']}',
                             style: const TextStyle(
                               color: Color(0xFFFFD700),
-                              fontSize: 11,
+                              fontSize: 14,
                               fontWeight: FontWeight.bold,
                             ),
                           ),
@@ -415,7 +415,7 @@ extension _Widgets3 on _GematriaCalculatorScreenState {
                       share['insight'],
                       style: const TextStyle(
                         color: Colors.white70,
-                        fontSize: 13,
+                        fontSize: 14,
                         fontStyle: FontStyle.italic,
                       ),
                     ),
@@ -459,7 +459,7 @@ extension _Widgets3 on _GematriaCalculatorScreenState {
                   textAlign: TextAlign.center,
                   style: TextStyle(
                     color: Colors.white.withValues(alpha: 0.7),
-                    fontSize: 12,
+                    fontSize: 14,
                     height: 1.5,
                   ),
                 ),
@@ -502,7 +502,7 @@ extension _Widgets3 on _GematriaCalculatorScreenState {
             value,
             style: const TextStyle(
               color: Colors.white,
-              fontSize: 18,
+              fontSize: 20,
               fontWeight: FontWeight.bold,
             ),
           ),
@@ -512,7 +512,7 @@ extension _Widgets3 on _GematriaCalculatorScreenState {
             textAlign: TextAlign.center,
             style: const TextStyle(
               color: Colors.white54,
-              fontSize: 10,
+              fontSize: 12,
             ),
           ),
         ],

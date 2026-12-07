@@ -189,12 +189,12 @@ class _NumerologyQuizScreenState extends State<NumerologyQuizScreen> {
           child: Row(
             children: [
               Text('Frage ${_index + 1} / ${_questions.length}',
-                  style: const TextStyle(color: Colors.white60, fontSize: 11)),
+                  style: const TextStyle(color: Colors.white60, fontSize: 14)),
               const Spacer(),
               Text('$_xp XP gesammelt',
                   style: const TextStyle(
                       color: Color(0xFFCE93D8),
-                      fontSize: 11,
+                      fontSize: 14,
                       fontWeight: FontWeight.w700)),
             ],
           ),
@@ -252,7 +252,7 @@ class _NumerologyQuizScreenState extends State<NumerologyQuizScreen> {
                               style: const TextStyle(
                                 color: Colors.white,
                                 fontWeight: FontWeight.w800,
-                                fontSize: 12,
+                                fontSize: 14,
                               ),
                             ),
                           ),
@@ -262,7 +262,7 @@ class _NumerologyQuizScreenState extends State<NumerologyQuizScreen> {
                               q.options[i],
                               style: const TextStyle(
                                   color: Colors.white,
-                                  fontSize: 13.5,
+                                  fontSize: 14,
                                   height: 1.4),
                             ),
                           ),
@@ -379,7 +379,7 @@ class _NumerologyQuizScreenState extends State<NumerologyQuizScreen> {
             text,
             style: const TextStyle(
               color: Colors.white,
-              fontSize: 15,
+              fontSize: 16,
               fontWeight: FontWeight.w600,
               height: 1.45,
             ),
@@ -436,7 +436,7 @@ class _NumerologyQuizScreenState extends State<NumerologyQuizScreen> {
           textAlign: TextAlign.center,
           style: TextStyle(
               color: Colors.white,
-              fontSize: 22,
+              fontSize: 20,
               fontWeight: FontWeight.w900,
               letterSpacing: 0.4),
         ),
@@ -444,7 +444,7 @@ class _NumerologyQuizScreenState extends State<NumerologyQuizScreen> {
         Text(
           '$_levelLabel · ${(pct * 100).toStringAsFixed(0)} %',
           textAlign: TextAlign.center,
-          style: const TextStyle(color: Colors.white60, fontSize: 13),
+          style: const TextStyle(color: Colors.white60, fontSize: 14),
         ),
         const SizedBox(height: 24),
         Center(
@@ -525,12 +525,12 @@ class _NumerologyQuizScreenState extends State<NumerologyQuizScreen> {
           Icon(icon, color: const Color(0xFFCE93D8), size: 20),
           const SizedBox(width: 12),
           Text(label,
-              style: const TextStyle(color: Colors.white70, fontSize: 13)),
+              style: const TextStyle(color: Colors.white70, fontSize: 14)),
           const Spacer(),
           Text(value,
               style: const TextStyle(
                   color: Colors.white,
-                  fontSize: 13,
+                  fontSize: 14,
                   fontWeight: FontWeight.w800)),
         ],
       ),

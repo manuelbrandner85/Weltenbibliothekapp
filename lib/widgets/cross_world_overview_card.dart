@@ -61,7 +61,7 @@ class CrossWorldOverviewCard extends StatelessWidget {
                       'Globales Level $globalLevel',
                       style: const TextStyle(
                         color: Colors.white,
-                        fontSize: 17,
+                        fontSize: 16,
                         fontWeight: FontWeight.bold,
                       ),
                     ),
@@ -69,7 +69,7 @@ class CrossWorldOverviewCard extends StatelessWidget {
                       '$totalXp XP gesamt',
                       style: TextStyle(
                         color: Colors.white.withValues(alpha: 0.55),
-                        fontSize: 13,
+                        fontSize: 14,
                       ),
                     ),
                   ],
@@ -101,7 +101,7 @@ class CrossWorldOverviewCard extends StatelessWidget {
             w.label,
             style: const TextStyle(
               color: Colors.white,
-              fontSize: 13,
+              fontSize: 14,
               fontWeight: FontWeight.w600,
             ),
           ),
@@ -127,7 +127,7 @@ class CrossWorldOverviewCard extends StatelessWidget {
           'Lv ${p.level}',
           style: TextStyle(
             color: w.color,
-            fontSize: 13,
+            fontSize: 14,
             fontWeight: FontWeight.w700,
           ),
         ),

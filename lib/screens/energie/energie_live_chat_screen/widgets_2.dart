@@ -87,7 +87,7 @@ extension _Widgets2 on _EnergieLiveChatScreenState {
             const SizedBox(height: 8),
             Text(
               label,
-              style: const TextStyle(color: Colors.white, fontSize: 13),
+              style: const TextStyle(color: Colors.white, fontSize: 14),
             ),
           ],
         ),
@@ -490,16 +490,16 @@ extension _Widgets2 on _EnergieLiveChatScreenState {
                                     style: const TextStyle(
                                         color: Color(0xFF9B51E0),
                                         fontWeight: FontWeight.bold,
-                                        fontSize: 13)),
+                                        fontSize: 14)),
                                 const Spacer(),
                                 Text(ts,
                                     style: const TextStyle(
-                                        color: Colors.grey, fontSize: 11)),
+                                        color: Colors.grey, fontSize: 14)),
                               ]),
                               const SizedBox(height: 4),
                               Text(text,
                                   style: const TextStyle(
-                                      color: Colors.white, fontSize: 13),
+                                      color: Colors.white, fontSize: 14),
                                   maxLines: 3,
                                   overflow: TextOverflow.ellipsis),
                             ],
@@ -546,7 +546,7 @@ extension _Widgets2 on _EnergieLiveChatScreenState {
                         child: Text(reply,
                             style: TextStyle(
                                 color: accentColor,
-                                fontSize: 13,
+                                fontSize: 14,
                                 fontWeight: FontWeight.w500)),
                       ),
                     ),
@@ -584,7 +584,7 @@ extension _Widgets2 on _EnergieLiveChatScreenState {
                   'Antwort an ${_replyingTo!['username']}',
                   style: const TextStyle(
                     color: Color(0xFF9B51E0),
-                    fontSize: 12,
+                    fontSize: 14,
                     fontWeight: FontWeight.bold,
                   ),
                 ),
@@ -595,7 +595,7 @@ extension _Widgets2 on _EnergieLiveChatScreenState {
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(
                     color: Colors.grey[400],
-                    fontSize: 13,
+                    fontSize: 14,
                   ),
                 ),
               ],
@@ -638,7 +638,7 @@ extension _Widgets2 on _EnergieLiveChatScreenState {
         children: [
           Text(name,
               style: TextStyle(
-                  fontSize: 11, fontWeight: FontWeight.w700, color: color)),
+                  fontSize: 14, fontWeight: FontWeight.w700, color: color)),
           if (snippet.isNotEmpty) ...[
             const SizedBox(height: 2),
             Text(
@@ -646,7 +646,7 @@ extension _Widgets2 on _EnergieLiveChatScreenState {
               maxLines: 2,
               overflow: TextOverflow.ellipsis,
               style: TextStyle(
-                  fontSize: 11, color: Colors.white.withValues(alpha: 0.65)),
+                  fontSize: 14, color: Colors.white.withValues(alpha: 0.65)),
             ),
           ],
         ],
@@ -701,7 +701,7 @@ extension _Widgets2 on _EnergieLiveChatScreenState {
               label,
               style: TextStyle(
                   color: color,
-                  fontSize: 11,
+                  fontSize: 14,
                   fontWeight: FontWeight.w600,
                   letterSpacing: 0.4),
             ),
@@ -788,7 +788,7 @@ extension _Widgets2 on _EnergieLiveChatScreenState {
                       style: TextStyle(
                         color:
                             isMe ? const Color(0xFF9B51E0) : Colors.grey[400],
-                        fontSize: 8,
+                        fontSize: 12,
                         fontWeight: isMe ? FontWeight.bold : FontWeight.normal,
                       ),
                     ),

@@ -273,7 +273,7 @@ class _GuildListScreenState extends State<GuildListScreen>
               labels[f]!,
               style: TextStyle(
                 color: selected ? Colors.white : Colors.white70,
-                fontSize: 13,
+                fontSize: 14,
                 fontWeight: selected ? FontWeight.bold : FontWeight.normal,
               ),
             ),
@@ -352,7 +352,7 @@ class _GuildListScreenState extends State<GuildListScreen>
             const SizedBox(height: 8),
             Text(
               _error!,
-              style: const TextStyle(color: Colors.white38, fontSize: 12),
+              style: const TextStyle(color: Colors.white38, fontSize: 14),
               textAlign: TextAlign.center,
               maxLines: 3,
               overflow: TextOverflow.ellipsis,
@@ -386,7 +386,7 @@ class _GuildListScreenState extends State<GuildListScreen>
               'Keine Gilden gefunden',
               style: TextStyle(
                 color: Colors.white70,
-                fontSize: 18,
+                fontSize: 20,
                 fontWeight: FontWeight.bold,
               ),
             ),
@@ -501,7 +501,7 @@ class _GuildCard extends StatelessWidget {
                             name,
                             style: const TextStyle(
                               color: Colors.white,
-                              fontSize: 15,
+                              fontSize: 16,
                               fontWeight: FontWeight.bold,
                             ),
                             maxLines: 1,
@@ -532,7 +532,7 @@ class _GuildCard extends StatelessWidget {
                             _worldLabel(world),
                             style: TextStyle(
                               color: wColor,
-                              fontSize: 11,
+                              fontSize: 14,
                               fontWeight: FontWeight.w600,
                             ),
                           ),
@@ -545,7 +545,7 @@ class _GuildCard extends StatelessWidget {
                           '$memberCount/$maxMembers',
                           style: const TextStyle(
                             color: Colors.white54,
-                            fontSize: 12,
+                            fontSize: 14,
                           ),
                         ),
                       ],
@@ -556,7 +556,7 @@ class _GuildCard extends StatelessWidget {
                         description,
                         style: const TextStyle(
                           color: Colors.white60,
-                          fontSize: 12,
+                          fontSize: 14,
                           height: 1.4,
                         ),
                         maxLines: 2,
@@ -593,7 +593,7 @@ class _GuildCard extends StatelessWidget {
                               child: const Text(
                                 'Beitreten',
                                 style: TextStyle(
-                                  fontSize: 12,
+                                  fontSize: 14,
                                   fontWeight: FontWeight.w600,
                                 ),
                               ),
@@ -842,7 +842,7 @@ class _CreateGuildSheetState extends State<_CreateGuildSheet> {
                   'Neue Gilde gründen',
                   style: TextStyle(
                     color: Colors.white,
-                    fontSize: 18,
+                    fontSize: 20,
                     fontWeight: FontWeight.bold,
                   ),
                 ),
@@ -962,10 +962,10 @@ class _CreateGuildSheetState extends State<_CreateGuildSheet> {
                       children: const [
                         Text('6',
                             style:
-                                TextStyle(color: Colors.white38, fontSize: 11)),
+                                TextStyle(color: Colors.white38, fontSize: 14)),
                         Text('50',
                             style:
-                                TextStyle(color: Colors.white38, fontSize: 11)),
+                                TextStyle(color: Colors.white38, fontSize: 14)),
                       ],
                     ),
                     const SizedBox(height: 16),
@@ -1023,7 +1023,7 @@ class _CreateGuildSheetState extends State<_CreateGuildSheet> {
                             const Text(
                               'Jeder kann beitreten',
                               style: TextStyle(
-                                  color: Colors.white38, fontSize: 12),
+                                  color: Colors.white38, fontSize: 14),
                             ),
                           ],
                         ),
@@ -1063,7 +1063,7 @@ class _CreateGuildSheetState extends State<_CreateGuildSheet> {
                             : const Text(
                                 'Gilde gründen',
                                 style: TextStyle(
-                                  fontSize: 15,
+                                  fontSize: 16,
                                   fontWeight: FontWeight.bold,
                                 ),
                               ),
@@ -1085,7 +1085,7 @@ class _CreateGuildSheetState extends State<_CreateGuildSheet> {
       text,
       style: const TextStyle(
         color: Colors.white70,
-        fontSize: 13,
+        fontSize: 14,
         fontWeight: FontWeight.w600,
       ),
     );

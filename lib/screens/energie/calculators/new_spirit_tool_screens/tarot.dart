@@ -281,7 +281,7 @@ class _TarotDailyDrawScreenState extends State<TarotDailyDrawScreen>
                   Text(
                     'Bedeutung',
                     style: TextStyle(
-                      fontSize: 18,
+                      fontSize: 20,
                       fontWeight: FontWeight.bold,
                       color: Colors.amber,
                     ),
@@ -290,7 +290,7 @@ class _TarotDailyDrawScreenState extends State<TarotDailyDrawScreen>
                   Text(
                     _drawnCard!['meaning'],
                     style: TextStyle(
-                      fontSize: 15,
+                      fontSize: 16,
                       color: Colors.white,
                       height: 1.6,
                     ),

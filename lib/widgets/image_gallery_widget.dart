@@ -70,7 +70,7 @@ class InAppImageGallery extends StatelessWidget {
                         '${images.length} Bilder',
                         style: TextStyle(
                           color: Colors.grey[400],
-                          fontSize: 12,
+                          fontSize: 14,
                         ),
                       ),
                     ],
@@ -129,7 +129,7 @@ class InAppImageGallery extends StatelessWidget {
                                   image['title'] ?? 'Bild ${index + 1}',
                                   style: const TextStyle(
                                     color: Colors.white,
-                                    fontSize: 10,
+                                    fontSize: 12,
                                   ),
                                   textAlign: TextAlign.center,
                                   maxLines: 3,
@@ -248,7 +248,7 @@ class _ImageGalleryFullscreenState extends State<ImageGalleryFullscreen> {
             Text(
               '${_currentIndex + 1} / ${widget.images.length}',
               style: TextStyle(
-                fontSize: 12,
+                fontSize: 14,
                 color: Colors.grey[400],
               ),
             ),
@@ -345,7 +345,7 @@ class _ImageGalleryFullscreenState extends State<ImageGalleryFullscreen> {
                     SizedBox(width: 8),
                     Text(
                       'Wischen zum Navigieren',
-                      style: TextStyle(color: Colors.white70, fontSize: 12),
+                      style: TextStyle(color: Colors.white70, fontSize: 14),
                     ),
                     SizedBox(width: 8),
                     Icon(Icons.swipe_right, color: Colors.white70, size: 20),

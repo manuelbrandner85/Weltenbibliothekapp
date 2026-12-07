@@ -117,7 +117,7 @@ class KbDesign {
                         'Dient nur zur Veranschaulichung möglicher Zusammenhänge.',
                 style: TextStyle(
                   color: const Color(0xFFFFB300).withValues(alpha: 0.95),
-                  fontSize: 11,
+                  fontSize: 14,
                   height: 1.35,
                 ),
               ),

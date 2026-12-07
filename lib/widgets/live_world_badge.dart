@@ -117,7 +117,7 @@ class _LiveWorldBadgeState extends State<LiveWorldBadge>
                 '$_liveCount live',
                 style: const TextStyle(
                   color: Colors.white,
-                  fontSize: 9,
+                  fontSize: 12,
                   fontWeight: FontWeight.w700,
                   letterSpacing: 0.6,
                 ),

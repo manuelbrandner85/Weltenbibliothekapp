@@ -184,14 +184,14 @@ class _ChatVoicePlayerState extends State<ChatVoicePlayer> {
                     Text(
                       _formatDuration(_currentPosition),
                       style: TextStyle(
-                        fontSize: 11,
+                        fontSize: 14,
                         color: Colors.grey.shade600,
                       ),
                     ),
                     Text(
                       _formatDuration(_totalDuration),
                       style: TextStyle(
-                        fontSize: 11,
+                        fontSize: 14,
                         color: Colors.grey.shade600,
                       ),
                     ),

@@ -95,7 +95,7 @@ extension _Widgets1 on _GematriaCalculatorScreenState {
           Text(label,
               style: TextStyle(
                 color: color,
-                fontSize: 8,
+                fontSize: 12,
                 fontWeight: FontWeight.w800,
                 letterSpacing: 0,
               )),
@@ -152,7 +152,7 @@ extension _Widgets1 on _GematriaCalculatorScreenState {
                   'Lateinische Namen werden Buchstabe für Buchstabe in die andere Schrift übertragen. Andere Umschriften ergeben andere Werte.\n\n'
                   'Hebräisch: $hebrew\nGriechisch: $greekName\nArabisch: $arabicName',
                   style: const TextStyle(
-                      color: Colors.white70, fontSize: 13, height: 1.5),
+                      color: Colors.white70, fontSize: 14, height: 1.5),
                 ),
                 actions: [
                   TextButton(
@@ -194,14 +194,14 @@ extension _Widgets1 on _GematriaCalculatorScreenState {
           Text(label,
               style: TextStyle(
                 color: color,
-                fontSize: 10,
+                fontSize: 12,
                 fontWeight: FontWeight.w700,
               )),
           const SizedBox(width: 6),
           Text('$value',
               style: const TextStyle(
                 color: Colors.white,
-                fontSize: 12,
+                fontSize: 14,
                 fontWeight: FontWeight.bold,
               )),
         ],
@@ -215,7 +215,7 @@ extension _Widgets1 on _GematriaCalculatorScreenState {
         Text(
           label,
           style: TextStyle(
-            fontSize: 11,
+            fontSize: 14,
             color: Colors.white.withValues(alpha: 0.7),
             letterSpacing: 0,
           ),
@@ -253,7 +253,7 @@ extension _Widgets1 on _GematriaCalculatorScreenState {
         ),
         labelColor: Colors.white,
         unselectedLabelColor: Colors.white54,
-        labelStyle: const TextStyle(fontSize: 11, fontWeight: FontWeight.bold),
+        labelStyle: const TextStyle(fontSize: 14, fontWeight: FontWeight.bold),
         tabs: const [
           // ✅ ORIGINAL 5 TABS (bleiben erhalten)
           Tab(text: 'Übersicht'),
@@ -401,7 +401,7 @@ extension _Widgets1 on _GematriaCalculatorScreenState {
                 Text(
                   label,
                   style: const TextStyle(
-                    fontSize: 11,
+                    fontSize: 14,
                     color: Color(0xFFFFD700),
                     fontWeight: FontWeight.bold,
                   ),
@@ -410,7 +410,7 @@ extension _Widgets1 on _GematriaCalculatorScreenState {
                 Text(
                   name,
                   style: const TextStyle(
-                    fontSize: 15,
+                    fontSize: 16,
                     color: Colors.white,
                     fontWeight: FontWeight.w600,
                   ),
@@ -495,7 +495,7 @@ extension _Widgets1 on _GematriaCalculatorScreenState {
             child: Text(
               'Deine Seelen-Zahl $_soulNumber zeigt deine innere Essenz. Deine Schicksals-Zahl $_destinyNumber offenbart deinen äußeren Lebensweg. Zusammen bilden sie die vollständige Symphonie deines Seins.',
               style: TextStyle(
-                fontSize: 13,
+                fontSize: 14,
                 color: Colors.white.withValues(alpha: 0.9),
                 height: 1.6,
               ),
@@ -539,7 +539,7 @@ extension _Widgets1 on _GematriaCalculatorScreenState {
         Text(
           label,
           style: TextStyle(
-            fontSize: 12,
+            fontSize: 14,
             fontWeight: FontWeight.bold,
             color: color,
             letterSpacing: 0,
@@ -743,7 +743,7 @@ extension _Widgets1 on _GematriaCalculatorScreenState {
                 child: Text(
                   title,
                   style: TextStyle(
-                    fontSize: 13,
+                    fontSize: 14,
                     fontWeight: FontWeight.bold,
                     color: color,
                     letterSpacing: 0,
@@ -817,7 +817,7 @@ extension _Widgets1 on _GematriaCalculatorScreenState {
                       child: const Text(
                         'Jetzt',
                         style: TextStyle(
-                          fontSize: 10,
+                          fontSize: 12,
                           fontWeight: FontWeight.bold,
                           color: Colors.white,
                           letterSpacing: 0,
@@ -847,7 +847,7 @@ extension _Widgets1 on _GematriaCalculatorScreenState {
                 child: Text(
                   age,
                   style: TextStyle(
-                    fontSize: 11,
+                    fontSize: 14,
                     fontWeight: FontWeight.bold,
                     color: color,
                   ),
@@ -868,7 +868,7 @@ extension _Widgets1 on _GematriaCalculatorScreenState {
               Text(
                 years,
                 style: TextStyle(
-                  fontSize: 12,
+                  fontSize: 14,
                   color: Colors.white.withValues(alpha: 0.6),
                 ),
               ),
@@ -878,7 +878,7 @@ extension _Widgets1 on _GematriaCalculatorScreenState {
           Text(
             description,
             style: TextStyle(
-              fontSize: 13,
+              fontSize: 14,
               color: Colors.white.withValues(alpha: 0.9),
               height: 1.7,
             ),
@@ -901,7 +901,7 @@ extension _Widgets1 on _GematriaCalculatorScreenState {
           // Input Field
           TextField(
             controller: _calculatorController,
-            style: const TextStyle(color: Colors.white, fontSize: 18),
+            style: const TextStyle(color: Colors.white, fontSize: 20),
             decoration: InputDecoration(
               hintText: 'Name oder Wort eingeben...',
               hintStyle: TextStyle(color: Colors.white.withValues(alpha: 0.5)),

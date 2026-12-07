@@ -62,7 +62,7 @@ class _AuraColorReaderScreenState extends State<AuraColorReaderScreen> {
               child: Text(
                 'Analyse starten',
                 style: TextStyle(
-                  fontSize: 18,
+                  fontSize: 20,
                   fontWeight: FontWeight.bold,
                   color: Colors.white,
                 ),
@@ -101,7 +101,7 @@ class _AuraColorReaderScreenState extends State<AuraColorReaderScreen> {
         Text(
           'Deine Aura-Farbe',
           style: TextStyle(
-            fontSize: 18,
+            fontSize: 20,
             color: Colors.white70,
           ),
           textAlign: TextAlign.center,
@@ -134,7 +134,7 @@ class _AuraColorReaderScreenState extends State<AuraColorReaderScreen> {
               Text(
                 'Bedeutung',
                 style: TextStyle(
-                  fontSize: 18,
+                  fontSize: 20,
                   fontWeight: FontWeight.bold,
                   color: _result!['color'],
                 ),
@@ -143,7 +143,7 @@ class _AuraColorReaderScreenState extends State<AuraColorReaderScreen> {
               Text(
                 _result!['meaning'],
                 style: TextStyle(
-                  fontSize: 15,
+                  fontSize: 16,
                   color: Colors.white,
                   height: 1.6,
                 ),

@@ -102,7 +102,7 @@ class _UnifiedWorldMapScreenState extends State<UnifiedWorldMapScreen> {
           'Vier-Welten-Karte',
           style: GoogleFonts.inter(
             fontWeight: FontWeight.w300,
-            fontSize: 15,
+            fontSize: 16,
             letterSpacing: 0,
             color: Colors.white,
           ),
@@ -188,7 +188,7 @@ class _UnifiedWorldMapScreenState extends State<UnifiedWorldMapScreen> {
                 Text(
                   layer.label,
                   style: TextStyle(
-                    fontSize: 11,
+                    fontSize: 14,
                     fontWeight: active ? FontWeight.w700 : FontWeight.w400,
                     color: active
                         ? layer.color
@@ -218,7 +218,7 @@ class _UnifiedWorldMapScreenState extends State<UnifiedWorldMapScreen> {
           '${_visible.length} Orte',
           style: TextStyle(
             color: _accent,
-            fontSize: 12,
+            fontSize: 14,
             fontWeight: FontWeight.w700,
           ),
         ),
@@ -301,7 +301,7 @@ class _MarkerDetailSheet extends StatelessWidget {
                       marker.name,
                       style: const TextStyle(
                         color: Colors.white,
-                        fontSize: 18,
+                        fontSize: 20,
                         fontWeight: FontWeight.w800,
                       ),
                     ),
@@ -309,7 +309,7 @@ class _MarkerDetailSheet extends StatelessWidget {
                       layer.label,
                       style: TextStyle(
                         color: layer.color,
-                        fontSize: 11,
+                        fontSize: 14,
                         fontWeight: FontWeight.w700,
                         letterSpacing: 0,
                       ),
@@ -331,7 +331,7 @@ class _MarkerDetailSheet extends StatelessWidget {
                 marker.subtitle!,
                 style: TextStyle(
                   color: layer.color,
-                  fontSize: 12,
+                  fontSize: 14,
                   fontWeight: FontWeight.w600,
                 ),
               ),
@@ -352,7 +352,7 @@ class _MarkerDetailSheet extends StatelessWidget {
             'dasselbe Gebiet aus mehreren Perspektiven sehen.',
             style: TextStyle(
               color: Colors.white.withValues(alpha: 0.4),
-              fontSize: 11,
+              fontSize: 14,
               height: 1.5,
             ),
           ),

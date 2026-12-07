@@ -316,7 +316,7 @@ class _ArchetypeCalculatorScreenState extends State<ArchetypeCalculatorScreen>
                 Text(
                   '${_profile!.firstName} ${_profile!.lastName}',
                   style: const TextStyle(
-                    fontSize: 18,
+                    fontSize: 20,
                     fontWeight: FontWeight.bold,
                     color: Colors.white,
                   ),
@@ -324,7 +324,7 @@ class _ArchetypeCalculatorScreenState extends State<ArchetypeCalculatorScreen>
                 Text(
                   'Geboren: ${_profile!.birthDate.day}.${_profile!.birthDate.month}.${_profile!.birthDate.year}',
                   style: TextStyle(
-                      fontSize: 13, color: Colors.white.withValues(alpha: 0.6)),
+                      fontSize: 14, color: Colors.white.withValues(alpha: 0.6)),
                 ),
               ],
             ),
@@ -354,7 +354,7 @@ class _ArchetypeCalculatorScreenState extends State<ArchetypeCalculatorScreen>
         ),
         labelColor: Colors.white,
         unselectedLabelColor: Colors.white.withValues(alpha: 0.45),
-        labelStyle: const TextStyle(fontSize: 11, fontWeight: FontWeight.bold),
+        labelStyle: const TextStyle(fontSize: 14, fontWeight: FontWeight.bold),
         tabs: const [
           Tab(text: 'Primär'),
           Tab(text: 'Schatten'),
@@ -505,7 +505,7 @@ class _ArchetypeCalculatorScreenState extends State<ArchetypeCalculatorScreen>
                             Text(
                               archetype['englishName'] as String,
                               style: TextStyle(
-                                  fontSize: 12,
+                                  fontSize: 14,
                                   color: Colors.white.withValues(alpha: 0.45)),
                             ),
                           ],
@@ -517,7 +517,7 @@ class _ArchetypeCalculatorScreenState extends State<ArchetypeCalculatorScreen>
                   Text(
                     archetype['description'] as String,
                     style: TextStyle(
-                        fontSize: 13,
+                        fontSize: 14,
                         color: Colors.white.withValues(alpha: 0.65)),
                   ),
                 ],
@@ -582,7 +582,7 @@ class _ArchetypeCalculatorScreenState extends State<ArchetypeCalculatorScreen>
                 Text(
                   label,
                   style: TextStyle(
-                    fontSize: 11,
+                    fontSize: 14,
                     fontWeight: FontWeight.bold,
                     color: archetypeColor,
                     letterSpacing: 0,
@@ -641,7 +641,7 @@ class _ArchetypeCalculatorScreenState extends State<ArchetypeCalculatorScreen>
                             child: Text(
                               chip,
                               style: TextStyle(
-                                fontSize: 12,
+                                fontSize: 14,
                                 color: archetypeColor,
                                 fontWeight: FontWeight.w600,
                               ),
@@ -730,7 +730,7 @@ class _ArchetypeCalculatorScreenState extends State<ArchetypeCalculatorScreen>
           Text(
             label,
             style: const TextStyle(
-              fontSize: 12,
+              fontSize: 14,
               color: Color(0xFFFFD700),
               fontWeight: FontWeight.bold,
               letterSpacing: 0.5,
@@ -740,7 +740,7 @@ class _ArchetypeCalculatorScreenState extends State<ArchetypeCalculatorScreen>
           Text(
             value,
             style: TextStyle(
-              fontSize: 13,
+              fontSize: 14,
               color: Colors.white.withValues(alpha: 0.9),
               height: 1.5,
             ),

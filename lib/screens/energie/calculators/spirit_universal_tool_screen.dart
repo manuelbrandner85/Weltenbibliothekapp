@@ -306,7 +306,7 @@ class _SpiritUniversalToolScreenState extends State<SpiritUniversalToolScreen>
                                     widget.toolName,
                                     style: const TextStyle(
                                       color: Colors.white,
-                                      fontSize: 22,
+                                      fontSize: 20,
                                       fontWeight: FontWeight.bold,
                                     ),
                                   ),
@@ -386,7 +386,7 @@ class _SpiritUniversalToolScreenState extends State<SpiritUniversalToolScreen>
                                       style: TextStyle(
                                           color: Colors.yellow
                                               .withValues(alpha: 0.7),
-                                          fontSize: 11,
+                                          fontSize: 14,
                                           fontStyle: FontStyle.italic),
                                       textAlign: TextAlign.center,
                                     ),
@@ -549,7 +549,7 @@ class _SpiritUniversalToolScreenState extends State<SpiritUniversalToolScreen>
                     'Interpretation',
                     style: TextStyle(
                       color: Colors.white,
-                      fontSize: 18,
+                      fontSize: 20,
                       fontWeight: FontWeight.bold,
                     ),
                   ),
@@ -560,7 +560,7 @@ class _SpiritUniversalToolScreenState extends State<SpiritUniversalToolScreen>
                 _getInterpretation(),
                 style: const TextStyle(
                   color: Colors.white70,
-                  fontSize: 15,
+                  fontSize: 16,
                   height: 1.6,
                 ),
               ),
@@ -975,7 +975,7 @@ class _SpiritUniversalToolScreenState extends State<SpiritUniversalToolScreen>
               '$label:',
               style: TextStyle(
                 color: Colors.white70,
-                fontSize: 12,
+                fontSize: 14,
                 fontWeight: FontWeight.w500,
               ),
             ),
@@ -985,7 +985,7 @@ class _SpiritUniversalToolScreenState extends State<SpiritUniversalToolScreen>
               value,
               style: TextStyle(
                 color: Colors.white,
-                fontSize: 12,
+                fontSize: 14,
                 fontWeight: FontWeight.bold,
               ),
             ),

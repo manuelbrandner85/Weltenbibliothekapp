@@ -574,7 +574,7 @@ class _HdResultCard extends StatelessWidget {
             style: TextStyle(
               color: _kPrimary,
               fontWeight: FontWeight.bold,
-              fontSize: 18,
+              fontSize: 20,
             ),
           ),
           const SizedBox(height: 12),
@@ -618,7 +618,7 @@ class _HdResultCard extends StatelessWidget {
                   style: TextStyle(
                     color: def ? Colors.black : Colors.white54,
                     fontWeight: def ? FontWeight.bold : FontWeight.normal,
-                    fontSize: 11,
+                    fontSize: 14,
                   ),
                 ),
               );
@@ -648,7 +648,7 @@ class _HdResultCard extends StatelessWidget {
                     ),
                     child: Text(
                       '$g',
-                      style: const TextStyle(color: Colors.white, fontSize: 12),
+                      style: const TextStyle(color: Colors.white, fontSize: 14),
                     ),
                   ),
                 )
@@ -683,7 +683,7 @@ class _HdResultCard extends StatelessWidget {
               width: 100,
               child: Text(
                 k,
-                style: const TextStyle(color: Colors.white54, fontSize: 13),
+                style: const TextStyle(color: Colors.white54, fontSize: 14),
               ),
             ),
             Expanded(
@@ -691,7 +691,7 @@ class _HdResultCard extends StatelessWidget {
                 v,
                 style: const TextStyle(
                   color: Colors.white,
-                  fontSize: 15,
+                  fontSize: 16,
                   fontWeight: FontWeight.w600,
                 ),
               ),
@@ -709,7 +709,7 @@ class _HdResultCard extends StatelessWidget {
           style: const TextStyle(
             color: Colors.white70,
             fontWeight: FontWeight.w600,
-            fontSize: 13,
+            fontSize: 14,
           ),
         ),
         const SizedBox(height: 4),
@@ -722,14 +722,14 @@ class _HdResultCard extends StatelessWidget {
                   width: 120,
                   child: Text(
                     kHdBodyLabels[a.body] ?? a.body,
-                    style: const TextStyle(color: Colors.white, fontSize: 12),
+                    style: const TextStyle(color: Colors.white, fontSize: 14),
                   ),
                 ),
                 Text(
                   '${a.gate}.${a.line}',
                   style: const TextStyle(
                     color: _kTeal,
-                    fontSize: 13,
+                    fontSize: 14,
                     fontWeight: FontWeight.bold,
                   ),
                 ),
@@ -888,7 +888,7 @@ class _HdHistoryCard extends StatelessWidget {
             ),
             Text(
               date,
-              style: const TextStyle(color: Colors.white54, fontSize: 12),
+              style: const TextStyle(color: Colors.white54, fontSize: 14),
             ),
             const SizedBox(height: 10),
             Wrap(
@@ -915,7 +915,7 @@ class _HdHistoryCard extends StatelessWidget {
           border: Border.all(color: _kTeal.withValues(alpha: 0.4)),
         ),
         child:
-            Text(s, style: const TextStyle(color: Colors.white, fontSize: 11)),
+            Text(s, style: const TextStyle(color: Colors.white, fontSize: 14)),
       );
 
   void _confirmDelete(BuildContext context) {
@@ -1013,7 +1013,7 @@ class _HdChartDetailView extends StatelessWidget {
             data['label'] as String? ?? 'HD-Chart',
             style: const TextStyle(
               color: Colors.white,
-              fontSize: 22,
+              fontSize: 20,
               fontWeight: FontWeight.bold,
             ),
           ),
@@ -1022,7 +1022,7 @@ class _HdChartDetailView extends StatelessWidget {
             '${data['birth_date'] ?? ''}'
             '${data['birth_time'] != null ? "  ·  ${data['birth_time']}" : ""}'
             '${(data['birth_place'] as String?)?.isNotEmpty == true ? "\n${data['birth_place']}" : ""}',
-            style: const TextStyle(color: Colors.white54, fontSize: 13),
+            style: const TextStyle(color: Colors.white54, fontSize: 14),
           ),
           const SizedBox(height: 20),
           _row('Typ', kHdTypeLabels[type] ?? type),
@@ -1063,7 +1063,7 @@ class _HdChartDetailView extends StatelessWidget {
                   style: TextStyle(
                     color: def ? Colors.black : Colors.white54,
                     fontWeight: def ? FontWeight.bold : FontWeight.normal,
-                    fontSize: 12,
+                    fontSize: 14,
                   ),
                 ),
               );
@@ -1096,7 +1096,7 @@ class _HdChartDetailView extends StatelessWidget {
                     ),
                     child: Text(
                       '$g',
-                      style: const TextStyle(color: Colors.white, fontSize: 12),
+                      style: const TextStyle(color: Colors.white, fontSize: 14),
                     ),
                   ),
                 )
@@ -1116,7 +1116,7 @@ class _HdChartDetailView extends StatelessWidget {
               width: 100,
               child: Text(
                 k,
-                style: const TextStyle(color: Colors.white54, fontSize: 13),
+                style: const TextStyle(color: Colors.white54, fontSize: 14),
               ),
             ),
             Expanded(
@@ -1124,7 +1124,7 @@ class _HdChartDetailView extends StatelessWidget {
                 v,
                 style: const TextStyle(
                   color: Colors.white,
-                  fontSize: 15,
+                  fontSize: 16,
                   fontWeight: FontWeight.w600,
                 ),
               ),
@@ -1295,13 +1295,13 @@ class _HdLexiconCard extends StatelessWidget {
                     style: const TextStyle(
                       color: Colors.white,
                       fontWeight: FontWeight.bold,
-                      fontSize: 15,
+                      fontSize: 16,
                     ),
                   ),
                   const SizedBox(height: 4),
                   Text(
                     short,
-                    style: const TextStyle(color: Colors.white70, fontSize: 13),
+                    style: const TextStyle(color: Colors.white70, fontSize: 14),
                   ),
                   if (keywords.isNotEmpty) ...[
                     const SizedBox(height: 6),
@@ -1325,7 +1325,7 @@ class _HdLexiconCard extends StatelessWidget {
                                 k,
                                 style: const TextStyle(
                                   color: Colors.white70,
-                                  fontSize: 11,
+                                  fontSize: 14,
                                 ),
                               ),
                             ),
@@ -1386,7 +1386,7 @@ class _HdLexiconCard extends StatelessWidget {
                       data['title'] as String? ?? '',
                       style: const TextStyle(
                         color: Colors.white,
-                        fontSize: 22,
+                        fontSize: 20,
                         fontWeight: FontWeight.bold,
                       ),
                     ),
@@ -1398,7 +1398,7 @@ class _HdLexiconCard extends StatelessWidget {
                 data['short_text'] as String? ?? '',
                 style: const TextStyle(
                   color: Colors.white,
-                  fontSize: 15,
+                  fontSize: 16,
                   height: 1.4,
                 ),
               ),
@@ -1614,7 +1614,7 @@ class _HdCoachingTab extends StatelessWidget {
           ),
           subtitle: Text(
             t.strategie,
-            style: const TextStyle(color: Color(0xFF26C6DA), fontSize: 11),
+            style: const TextStyle(color: Color(0xFF26C6DA), fontSize: 14),
           ),
           children: [
             const SizedBox(height: 4),
@@ -1624,7 +1624,7 @@ class _HdCoachingTab extends StatelessWidget {
                 'Autorität: ${t.autoritaet}',
                 style: const TextStyle(
                   color: Colors.white70,
-                  fontSize: 11,
+                  fontSize: 14,
                   fontWeight: FontWeight.bold,
                 ),
               ),
@@ -1650,7 +1650,7 @@ class _HdCoachingTab extends StatelessWidget {
                         '${j + 1}',
                         style: const TextStyle(
                           color: Color(0xFF26C6DA),
-                          fontSize: 10,
+                          fontSize: 12,
                           fontWeight: FontWeight.bold,
                         ),
                       ),
@@ -1660,7 +1660,7 @@ class _HdCoachingTab extends StatelessWidget {
                         t.uebungen[j],
                         style: const TextStyle(
                           color: Colors.white,
-                          fontSize: 13,
+                          fontSize: 14,
                           height: 1.5,
                         ),
                       ),

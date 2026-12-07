@@ -187,7 +187,7 @@ class _SynastryChartScreenState extends State<SynastryChartScreen> {
                       foregroundColor: Colors.white,
                       padding: const EdgeInsets.symmetric(vertical: 14),
                       textStyle: const TextStyle(
-                          fontSize: 15,
+                          fontSize: 16,
                           fontWeight: FontWeight.w800,
                           letterSpacing: 0.6),
                     ),
@@ -235,7 +235,7 @@ class _SynastryChartScreenState extends State<SynastryChartScreen> {
               Text(label,
                   style: TextStyle(
                       color: const Color(0xFF9B78FF).withValues(alpha: 0.9),
-                      fontSize: 11,
+                      fontSize: 14,
                       fontWeight: FontWeight.w800,
                       letterSpacing: 0)),
               SpiritPersonButton(onPicked: (SpiritPerson p) {
@@ -296,7 +296,7 @@ class _SynastryChartScreenState extends State<SynastryChartScreen> {
               const SizedBox(height: 6),
               const Text(
                 'Ohne Ort rechnen wir mit deutscher Zeit.',
-                style: TextStyle(color: Colors.white60, fontSize: 11),
+                style: TextStyle(color: Colors.white60, fontSize: 14),
               ),
             ],
           ),
@@ -317,7 +317,7 @@ class _SynastryChartScreenState extends State<SynastryChartScreen> {
       child: Text(text,
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
-          style: const TextStyle(color: Colors.white, fontSize: 13)),
+          style: const TextStyle(color: Colors.white, fontSize: 14)),
     );
   }
 
@@ -359,7 +359,7 @@ class _SynastryChartScreenState extends State<SynastryChartScreen> {
           Text('Synastrie-Score',
               style: TextStyle(
                   color: tone,
-                  fontSize: 11,
+                  fontSize: 14,
                   fontWeight: FontWeight.w800,
                   letterSpacing: 0)),
           const SizedBox(height: 6),
@@ -377,7 +377,7 @@ class _SynastryChartScreenState extends State<SynastryChartScreen> {
                   fontWeight: FontWeight.w500)),
           const SizedBox(height: 6),
           Text('$count Aspekte gefunden',
-              style: const TextStyle(color: Colors.white70, fontSize: 12)),
+              style: const TextStyle(color: Colors.white70, fontSize: 14)),
         ],
       ),
     );
@@ -401,7 +401,7 @@ class _SynastryChartScreenState extends State<SynastryChartScreen> {
         const Text('Wichtigste Aspekte',
             style: TextStyle(
                 color: Color(0xFFCE93D8),
-                fontSize: 12,
+                fontSize: 14,
                 fontWeight: FontWeight.w800,
                 letterSpacing: 0)),
         const SizedBox(height: 10),
@@ -438,14 +438,14 @@ class _SynastryChartScreenState extends State<SynastryChartScreen> {
                     '${_dePlanet(a['planetB'] as String)}',
                     style: const TextStyle(
                         color: Colors.white,
-                        fontSize: 13.5,
+                        fontSize: 14,
                         fontWeight: FontWeight.w700),
                   ),
                 ),
                 Text('${(a['orb'] as double).toStringAsFixed(1)}°',
                     style: TextStyle(
                         color: color,
-                        fontSize: 12,
+                        fontSize: 14,
                         fontWeight: FontWeight.w700)),
               ]),
             ),

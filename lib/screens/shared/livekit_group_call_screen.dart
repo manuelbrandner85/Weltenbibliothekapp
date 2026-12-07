@@ -258,7 +258,7 @@ class _LiveKitGroupCallScreenState extends ConsumerState<LiveKitGroupCallScreen>
             style: TextStyle(
               color: Colors.white,
               fontWeight: FontWeight.bold,
-              fontSize: 17,
+              fontSize: 16,
             ),
           ),
           content: Text(

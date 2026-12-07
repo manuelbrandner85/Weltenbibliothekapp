@@ -481,7 +481,7 @@ class _AdditionalSourcesScreenState extends State<AdditionalSourcesScreen> {
           hintText: 'Quellen durchsuchen ...',
           hintStyle: TextStyle(
             color: Colors.white.withValues(alpha: 0.4),
-            fontSize: 13,
+            fontSize: 14,
           ),
           prefixIcon:
               const Icon(Icons.search, color: Color(0xFFEB6965), size: 20),
@@ -526,7 +526,7 @@ class _AdditionalSourcesScreenState extends State<AdditionalSourcesScreen> {
             onSelected: (_) => setState(() => _filterCategory = e.key),
             labelStyle: TextStyle(
               color: sel ? Colors.white : Colors.white70,
-              fontSize: 11,
+              fontSize: 14,
               fontWeight: sel ? FontWeight.bold : FontWeight.normal,
             ),
             backgroundColor: _surface,
@@ -628,7 +628,7 @@ class _SourceCard extends StatelessWidget {
                               source.category,
                               style: TextStyle(
                                 color: source.color,
-                                fontSize: 9,
+                                fontSize: 12,
                                 fontWeight: FontWeight.bold,
                                 letterSpacing: 0,
                               ),
@@ -641,7 +641,7 @@ class _SourceCard extends StatelessWidget {
                         source.description,
                         style: TextStyle(
                           color: Colors.white.withValues(alpha: 0.6),
-                          fontSize: 13,
+                          fontSize: 14,
                         ),
                       ),
                     ],

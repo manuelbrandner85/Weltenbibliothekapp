@@ -450,7 +450,7 @@ class _LiveReplayLibraryScreenState extends State<LiveReplayLibraryScreen> {
               'Live Archiv',
               style: GoogleFonts.inter(
                 fontWeight: FontWeight.w600,
-                fontSize: 13,
+                fontSize: 14,
                 letterSpacing: 0,
                 color: Colors.white,
               ),
@@ -714,7 +714,7 @@ class _FilterChip extends StatelessWidget {
           label,
           style: GoogleFonts.inter(
             fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
-            fontSize: 12,
+            fontSize: 14,
             letterSpacing: 0.4,
             color:
                 selected ? Colors.white : Colors.white.withValues(alpha: 0.72),
@@ -836,7 +836,7 @@ class _ReplayCard extends StatelessWidget {
                 overflow: TextOverflow.ellipsis,
                 style: GoogleFonts.inter(
                   fontWeight: FontWeight.w800,
-                  fontSize: 15,
+                  fontSize: 16,
                   height: 1.25,
                   color: Colors.white,
                 ),
@@ -850,7 +850,7 @@ class _ReplayCard extends StatelessWidget {
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
           style: GoogleFonts.inter(
-            fontSize: 12,
+            fontSize: 14,
             fontWeight: FontWeight.w500,
             color: theme.primary.withValues(alpha: 0.95),
           ),
@@ -874,7 +874,7 @@ class _ReplayCard extends StatelessWidget {
           Text(
             'Weitersehen ab ${_formatTimestamp(resumeSeconds!)}',
             style: GoogleFonts.inter(
-              fontSize: 11,
+              fontSize: 14,
               fontWeight: FontWeight.w600,
               letterSpacing: 0.4,
               color: theme.primary.withValues(alpha: 0.9),
@@ -979,7 +979,7 @@ class _Thumbnail extends StatelessWidget {
                   _formatDuration(recording.durationSec),
                   style: const TextStyle(
                     color: Colors.white,
-                    fontSize: 10,
+                    fontSize: 12,
                     fontWeight: FontWeight.w700,
                     letterSpacing: 0.4,
                   ),
@@ -1020,7 +1020,7 @@ class _AvatarFallback extends StatelessWidget {
         initials,
         style: GoogleFonts.inter(
           fontWeight: FontWeight.w800,
-          fontSize: 22,
+          fontSize: 20,
           color: Colors.white.withValues(alpha: 0.85),
           shadows: [
             Shadow(
@@ -1049,7 +1049,7 @@ class _MetaPill extends StatelessWidget {
         Text(
           label,
           style: GoogleFonts.inter(
-            fontSize: 11,
+            fontSize: 14,
             fontWeight: FontWeight.w500,
             color: Colors.white.withValues(alpha: 0.7),
           ),
@@ -1269,7 +1269,7 @@ class _EmptyState extends StatelessWidget {
                   errorMessage!,
                   style: const TextStyle(
                     color: Colors.white70,
-                    fontSize: 12,
+                    fontSize: 14,
                   ),
                   textAlign: TextAlign.center,
                 ),
@@ -1316,7 +1316,7 @@ class _NoMatchState extends StatelessWidget {
               'Probiere eine andere Suche oder andere Filter.',
               textAlign: TextAlign.center,
               style: GoogleFonts.inter(
-                fontSize: 13,
+                fontSize: 14,
                 color: Colors.white.withValues(alpha: 0.65),
               ),
             ),
@@ -1366,7 +1366,7 @@ class _GlowButton extends StatelessWidget {
           label,
           style: GoogleFonts.inter(
             fontWeight: FontWeight.w700,
-            fontSize: 13,
+            fontSize: 14,
             letterSpacing: 0,
             color: Colors.white,
           ),
@@ -1614,7 +1614,7 @@ class _ReplayDetailScreenState extends State<_ReplayDetailScreen> {
           'Replay',
           style: GoogleFonts.inter(
             fontWeight: FontWeight.w600,
-            fontSize: 12,
+            fontSize: 14,
             letterSpacing: 0,
             color: Colors.white.withValues(alpha: 0.95),
           ),
@@ -1785,7 +1785,7 @@ class _ReplayDetailScreenState extends State<_ReplayDetailScreen> {
           rec.title,
           style: GoogleFonts.inter(
             fontWeight: FontWeight.w800,
-            fontSize: 22,
+            fontSize: 20,
             color: Colors.white,
             height: 1.2,
           ),
@@ -1795,7 +1795,7 @@ class _ReplayDetailScreenState extends State<_ReplayDetailScreen> {
           'mit ${rec.hostName}',
           style: GoogleFonts.inter(
             fontWeight: FontWeight.w500,
-            fontSize: 13,
+            fontSize: 14,
             color: widget.theme.primary.withValues(alpha: 0.95),
           ),
         ),
@@ -1854,7 +1854,7 @@ class _ReplayDetailScreenState extends State<_ReplayDetailScreen> {
                         _formatTimestamp(h.timestampSec),
                         style: GoogleFonts.inter(
                           fontWeight: FontWeight.w800,
-                          fontSize: 12,
+                          fontSize: 14,
                           letterSpacing: 0.4,
                           color: widget.theme.primary,
                         ),
@@ -1867,7 +1867,7 @@ class _ReplayDetailScreenState extends State<_ReplayDetailScreen> {
                           maxLines: 2,
                           overflow: TextOverflow.ellipsis,
                           style: GoogleFonts.inter(
-                            fontSize: 12,
+                            fontSize: 14,
                             color: Colors.white,
                             height: 1.2,
                           ),
@@ -1937,7 +1937,7 @@ class _ReplayDetailScreenState extends State<_ReplayDetailScreen> {
               children: [
                 TextField(
                   controller: _transcriptSearchCtrl,
-                  style: const TextStyle(color: Colors.white, fontSize: 13),
+                  style: const TextStyle(color: Colors.white, fontSize: 14),
                   cursorColor: widget.theme.primary,
                   decoration: InputDecoration(
                     isDense: true,
@@ -1950,7 +1950,7 @@ class _ReplayDetailScreenState extends State<_ReplayDetailScreen> {
                     hintText: 'Im Transkript suchen...',
                     hintStyle: TextStyle(
                       color: Colors.white.withValues(alpha: 0.45),
-                      fontSize: 13,
+                      fontSize: 14,
                     ),
                   ),
                 ),
@@ -1984,7 +1984,7 @@ class _ReplayDetailScreenState extends State<_ReplayDetailScreen> {
                             ? 'Keine Treffer für "$query".'
                             : filteredText,
                         style: GoogleFonts.inter(
-                          fontSize: 13,
+                          fontSize: 14,
                           height: 1.5,
                           color: Colors.white,
                         ),
@@ -2028,7 +2028,7 @@ class _ReplayDetailScreenState extends State<_ReplayDetailScreen> {
                           : 'Session in 5 Bullet-Points zusammenfassen',
                       style: GoogleFonts.inter(
                         fontWeight: FontWeight.w600,
-                        fontSize: 13,
+                        fontSize: 14,
                         color: Colors.white,
                       ),
                     ),
@@ -2066,7 +2066,7 @@ class _ReplayDetailScreenState extends State<_ReplayDetailScreen> {
                       'Mentor-Heiler',
                       style: GoogleFonts.inter(
                         fontWeight: FontWeight.w700,
-                        fontSize: 11,
+                        fontSize: 14,
                         letterSpacing: 0,
                         color: widget.theme.primary,
                       ),
@@ -2077,7 +2077,7 @@ class _ReplayDetailScreenState extends State<_ReplayDetailScreen> {
                 SelectableText(
                   _summaryText!,
                   style: GoogleFonts.inter(
-                    fontSize: 13,
+                    fontSize: 14,
                     height: 1.5,
                     color: Colors.white,
                   ),
@@ -2089,7 +2089,7 @@ class _ReplayDetailScreenState extends State<_ReplayDetailScreen> {
                   child: Text(
                     'Neu generieren',
                     style: GoogleFonts.inter(
-                      fontSize: 11,
+                      fontSize: 14,
                       fontWeight: FontWeight.w600,
                       letterSpacing: 0,
                       color: widget.theme.primary.withValues(alpha: 0.85),
@@ -2103,7 +2103,7 @@ class _ReplayDetailScreenState extends State<_ReplayDetailScreen> {
           const SizedBox(height: 8),
           Text(
             _summaryError!,
-            style: const TextStyle(color: Colors.redAccent, fontSize: 12),
+            style: const TextStyle(color: Colors.redAccent, fontSize: 14),
           ),
         ],
       ],
@@ -2130,7 +2130,7 @@ class _SectionLabel extends StatelessWidget {
           text,
           style: GoogleFonts.inter(
             fontWeight: FontWeight.w700,
-            fontSize: 10,
+            fontSize: 12,
             letterSpacing: 0,
             color: theme.primary.withValues(alpha: 0.9),
           ),
@@ -2175,7 +2175,7 @@ class _PlayerStub extends StatelessWidget {
               subtitle,
               textAlign: TextAlign.center,
               style: GoogleFonts.inter(
-                fontSize: 12,
+                fontSize: 14,
                 color: Colors.white.withValues(alpha: 0.7),
               ),
             ),

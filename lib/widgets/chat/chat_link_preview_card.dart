@@ -110,7 +110,7 @@ class _ChatLinkPreviewCardState extends State<ChatLinkPreviewCard> {
                       p.siteName!,
                       style: TextStyle(
                         color: widget.accent,
-                        fontSize: 11,
+                        fontSize: 14,
                         fontWeight: FontWeight.w600,
                         letterSpacing: 0.3,
                       ),
@@ -123,7 +123,7 @@ class _ChatLinkPreviewCardState extends State<ChatLinkPreviewCard> {
                       p.title!,
                       style: const TextStyle(
                         color: Colors.white,
-                        fontSize: 13,
+                        fontSize: 14,
                         fontWeight: FontWeight.w600,
                         height: 1.25,
                       ),
@@ -137,7 +137,7 @@ class _ChatLinkPreviewCardState extends State<ChatLinkPreviewCard> {
                       p.description!,
                       style: const TextStyle(
                         color: Colors.white70,
-                        fontSize: 12,
+                        fontSize: 14,
                         height: 1.3,
                       ),
                       maxLines: 2,

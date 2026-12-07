@@ -34,7 +34,7 @@ extension _Widgets3 on _NumerologyCalculatorScreenState {
                 const Text(
                   'Karmische Lernaufgabe',
                   style: TextStyle(
-                    fontSize: 13,
+                    fontSize: 14,
                     color: Color(0xFFE91E63),
                     fontWeight: FontWeight.bold,
                     letterSpacing: 0,
@@ -65,7 +65,7 @@ extension _Widgets3 on _NumerologyCalculatorScreenState {
                   child: Text(
                     _getKarmaNumberMeaning(number),
                     style: const TextStyle(
-                      fontSize: 13,
+                      fontSize: 14,
                       color: Colors.white,
                       fontWeight: FontWeight.w600,
                     ),
@@ -185,7 +185,7 @@ extension _Widgets3 on _NumerologyCalculatorScreenState {
                       'Jahresprognose',
                       style: TextStyle(
                         color: Colors.white70,
-                        fontSize: 12,
+                        fontSize: 14,
                         fontWeight: FontWeight.bold,
                         letterSpacing: 0,
                       ),
@@ -195,7 +195,7 @@ extension _Widgets3 on _NumerologyCalculatorScreenState {
                       'Deine 12-Monats-Timeline $currentYear',
                       style: const TextStyle(
                         color: Colors.white,
-                        fontSize: 18,
+                        fontSize: 20,
                         fontWeight: FontWeight.bold,
                       ),
                     ),
@@ -278,7 +278,7 @@ extension _Widgets3 on _NumerologyCalculatorScreenState {
                     '$personalMonth',
                     style: const TextStyle(
                       color: Colors.white,
-                      fontSize: 18,
+                      fontSize: 20,
                       fontWeight: FontWeight.bold,
                     ),
                   ),
@@ -329,7 +329,7 @@ extension _Widgets3 on _NumerologyCalculatorScreenState {
                           'Jetzt',
                           style: TextStyle(
                             color: Colors.amber,
-                            fontSize: 10,
+                            fontSize: 12,
                             fontWeight: FontWeight.bold,
                           ),
                         ),
@@ -342,7 +342,7 @@ extension _Widgets3 on _NumerologyCalculatorScreenState {
                   monthData['theme']!,
                   style: TextStyle(
                     color: textColor.withValues(alpha: 0.9),
-                    fontSize: 13,
+                    fontSize: 14,
                     fontWeight: FontWeight.w600,
                   ),
                 ),
@@ -351,7 +351,7 @@ extension _Widgets3 on _NumerologyCalculatorScreenState {
                   monthData['energy']!,
                   style: TextStyle(
                     color: textColor.withValues(alpha: 0.7),
-                    fontSize: 11,
+                    fontSize: 14,
                   ),
                 ),
               ],
@@ -392,7 +392,7 @@ extension _Widgets3 on _NumerologyCalculatorScreenState {
           '${(energyLevel * 100).toInt()}%',
           style: TextStyle(
             color: textColor.withValues(alpha: 0.7),
-            fontSize: 10,
+            fontSize: 12,
             fontWeight: FontWeight.bold,
           ),
         ),
@@ -460,7 +460,7 @@ extension _Widgets3 on _NumerologyCalculatorScreenState {
           Text(
             'Partner-Profil laden',
             style: TextStyle(
-              fontSize: 18,
+              fontSize: 20,
               fontWeight: FontWeight.bold,
               color: Colors.white,
             ),
@@ -510,7 +510,7 @@ extension _Widgets3 on _NumerologyCalculatorScreenState {
                 Text(
                   '${_partnerProfile!.firstName} ${_partnerProfile!.lastName}',
                   style: TextStyle(
-                    fontSize: 18,
+                    fontSize: 20,
                     fontWeight: FontWeight.bold,
                     color: Colors.white,
                   ),
@@ -597,7 +597,7 @@ extension _Widgets3 on _NumerologyCalculatorScreenState {
           Text(
             '$percentage% Kompatibilität',
             style: TextStyle(
-              fontSize: 18,
+              fontSize: 20,
               color: Colors.white,
             ),
           ),
@@ -741,7 +741,7 @@ extension _Widgets3 on _NumerologyCalculatorScreenState {
             const SizedBox(height: 16),
             const Text(
               'Deine Jahresreise wird geladen …',
-              style: TextStyle(fontSize: 18, color: Colors.white70),
+              style: TextStyle(fontSize: 20, color: Colors.white70),
             ),
             const SizedBox(height: 24),
             ElevatedButton(

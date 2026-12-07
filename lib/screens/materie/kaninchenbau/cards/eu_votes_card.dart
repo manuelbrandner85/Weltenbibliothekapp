@@ -33,7 +33,7 @@ class EuVotesCard extends StatelessWidget {
             const Text('EU-Parlament · Abstimmungen',
                 style: TextStyle(
                     color: Colors.white70,
-                    fontSize: 11,
+                    fontSize: 14,
                     letterSpacing: 0,
                     fontWeight: FontWeight.bold)),
             const Spacer(),
@@ -41,12 +41,12 @@ class EuVotesCard extends StatelessWidget {
               Text(kbCount(votes),
                   style: TextStyle(
                       color: Colors.white.withValues(alpha: 0.5),
-                      fontSize: 11)),
+                      fontSize: 14)),
           ]),
           const SizedBox(height: 4),
           Text('HowTheyVote.eu · Europaparlament · Transparenz-Datenbank',
               style: TextStyle(
-                  color: Colors.white.withValues(alpha: 0.45), fontSize: 11)),
+                  color: Colors.white.withValues(alpha: 0.45), fontSize: 14)),
           const SizedBox(height: 14),
           if (loading)
             _buildLoading()
@@ -113,7 +113,7 @@ class EuVotesCard extends StatelessWidget {
                 child: Text(v.title,
                     style: const TextStyle(
                         color: Colors.white,
-                        fontSize: 12,
+                        fontSize: 14,
                         fontWeight: FontWeight.w600)),
               ),
               const SizedBox(width: 8),
@@ -135,7 +135,7 @@ class EuVotesCard extends StatelessWidget {
                   child: Text(passed ? 'ANGENOMMEN' : 'ABGELEHNT',
                       style: TextStyle(
                         color: passed ? Colors.greenAccent : Colors.redAccent,
-                        fontSize: 8,
+                        fontSize: 12,
                         fontWeight: FontWeight.w800,
                       )),
                 ),
@@ -154,7 +154,7 @@ class EuVotesCard extends StatelessWidget {
               Text(v.date.length > 10 ? v.date.substring(0, 10) : v.date,
                   style: TextStyle(
                       color: Colors.white.withValues(alpha: 0.35),
-                      fontSize: 9)),
+                      fontSize: 12)),
             ]),
           ]),
         ),
@@ -186,5 +186,5 @@ class EuVotesCard extends StatelessWidget {
   }
 
   Widget _voteCount(String label, Color color) => Text(label,
-      style: TextStyle(color: color, fontSize: 9, fontWeight: FontWeight.w700));
+      style: TextStyle(color: color, fontSize: 12, fontWeight: FontWeight.w700));
 }

@@ -76,7 +76,7 @@ class PipOverlay extends StatelessWidget {
               activeSpeakerName,
               style: TextStyle(
                 color: Colors.white,
-                fontSize: 12,
+                fontSize: 14,
                 fontWeight: FontWeight.bold,
               ),
               maxLines: 1,
@@ -99,7 +99,7 @@ class PipOverlay extends StatelessWidget {
                   world == 'materie' ? 'Materie' : 'Energie',
                   style: TextStyle(
                     color: accent.withValues(alpha: 0.8),
-                    fontSize: 10,
+                    fontSize: 12,
                     fontWeight: FontWeight.w600,
                   ),
                 ),

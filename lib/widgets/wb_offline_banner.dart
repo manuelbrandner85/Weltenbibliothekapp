@@ -93,7 +93,7 @@ class _WBOfflineBannerState extends State<WBOfflineBanner> {
                 Flexible(
                   child: Text(
                     'Kein Internet. Gespeicherte Inhalte bleiben nutzbar.',
-                    style: TextStyle(color: Color(0xFFECE8DF), fontSize: 13),
+                    style: TextStyle(color: Color(0xFFECE8DF), fontSize: 14),
                   ),
                 ),
               ],

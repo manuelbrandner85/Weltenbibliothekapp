@@ -172,7 +172,7 @@ class _BreathmasterScreenState extends State<BreathmasterScreen>
               'Atem-Session abgeschlossen',
               style: TextStyle(
                 color: Colors.white,
-                fontSize: 18,
+                fontSize: 20,
                 fontWeight: FontWeight.w600,
               ),
             ),
@@ -240,7 +240,7 @@ class _BreathmasterScreenState extends State<BreathmasterScreen>
           label,
           style: TextStyle(
             color: Colors.white.withValues(alpha: 0.5),
-            fontSize: 12,
+            fontSize: 14,
             letterSpacing: 0,
           ),
         ),
@@ -307,7 +307,7 @@ class _BreathmasterScreenState extends State<BreathmasterScreen>
                                 step?.label ?? 'BEREIT',
                                 style: const TextStyle(
                                   color: Colors.white,
-                                  fontSize: 22,
+                                  fontSize: 20,
                                   letterSpacing: 0,
                                   fontWeight: FontWeight.w300,
                                 ),
@@ -362,7 +362,7 @@ class _BreathmasterScreenState extends State<BreathmasterScreen>
                   style: TextStyle(
                     color: _cyan.withValues(alpha: 0.7),
                     letterSpacing: 0,
-                    fontSize: 10,
+                    fontSize: 12,
                     fontWeight: FontWeight.w700,
                   ),
                 ),
@@ -416,7 +416,7 @@ class _BreathmasterScreenState extends State<BreathmasterScreen>
                                     style: TextStyle(
                                       color:
                                           Colors.white.withValues(alpha: 0.5),
-                                      fontSize: 11,
+                                      fontSize: 14,
                                     ),
                                   ),
                                 ],

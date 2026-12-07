@@ -137,7 +137,7 @@ class _ThemeToggleWidgetState extends State<ThemeToggleWidget>
                             ? 'Wechsel zu hellem Design'
                             : 'Wechsel zu dunklem Design',
                         style: TextStyle(
-                          fontSize: 13,
+                          fontSize: 14,
                           color: theme.colorScheme.onSurface
                               .withValues(alpha: 0.6),
                         ),
@@ -168,7 +168,7 @@ class _ThemeToggleWidgetState extends State<ThemeToggleWidget>
                       Text(
                         'Tippen',
                         style: TextStyle(
-                          fontSize: 12,
+                          fontSize: 14,
                           fontWeight: FontWeight.w600,
                           color: theme.colorScheme.primary,
                         ),

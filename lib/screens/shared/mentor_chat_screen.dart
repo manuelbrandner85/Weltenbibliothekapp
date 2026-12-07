@@ -496,7 +496,7 @@ class _MentorChatScreenState extends State<MentorChatScreen>
                                     ? 'Tief'
                                     : 'Experte',
                             style: TextStyle(
-                              fontSize: 12,
+                              fontSize: 14,
                               color: depth == d
                                   ? Colors.black
                                   : Colors.white.withValues(alpha: 0.7),
@@ -700,7 +700,7 @@ class _MentorChatScreenState extends State<MentorChatScreen>
                   'Online',
                   style: TextStyle(
                     color: _primaryColor.withValues(alpha: 0.8),
-                    fontSize: 12,
+                    fontSize: 14,
                   ),
                 ),
               ],
@@ -808,7 +808,7 @@ class _MentorChatScreenState extends State<MentorChatScreen>
                     focusNode: _focusNode,
                     maxLines: 4,
                     minLines: 1,
-                    style: const TextStyle(color: Colors.white, fontSize: 15),
+                    style: const TextStyle(color: Colors.white, fontSize: 16),
                     decoration: InputDecoration(
                       hintText: 'Nachricht an $mentorName...',
                       hintStyle: TextStyle(
@@ -900,7 +900,7 @@ class _MentorChatScreenState extends State<MentorChatScreen>
               mentorName,
               style: TextStyle(
                 color: _primaryColor,
-                fontSize: 22,
+                fontSize: 20,
                 fontWeight: FontWeight.bold,
               ),
             ),
@@ -1020,7 +1020,7 @@ class _MentorChatScreenState extends State<MentorChatScreen>
                 'Faktencheck',
                 style: TextStyle(
                   color: Colors.white54,
-                  fontSize: 11,
+                  fontSize: 14,
                   letterSpacing: 0,
                   fontWeight: FontWeight.w700,
                 ),
@@ -1042,7 +1042,7 @@ class _MentorChatScreenState extends State<MentorChatScreen>
                   verdict,
                   style: TextStyle(
                     color: verdictColor,
-                    fontSize: 12,
+                    fontSize: 14,
                     fontWeight: FontWeight.bold,
                   ),
                 ),
@@ -1068,7 +1068,7 @@ class _MentorChatScreenState extends State<MentorChatScreen>
               'Quellen:',
               style: TextStyle(
                 color: Colors.white.withValues(alpha: 0.5),
-                fontSize: 12,
+                fontSize: 14,
                 fontWeight: FontWeight.w600,
               ),
             ),
@@ -1080,7 +1080,7 @@ class _MentorChatScreenState extends State<MentorChatScreen>
                   '- ${s['source'] ?? ''}: ${s['rating'] ?? ''}',
                   style: TextStyle(
                     color: Colors.white.withValues(alpha: 0.5),
-                    fontSize: 12,
+                    fontSize: 14,
                   ),
                 ),
               ),
@@ -1109,7 +1109,7 @@ class _MentorChatScreenState extends State<MentorChatScreen>
                   msg.content,
                   style: TextStyle(
                     color: Colors.white.withValues(alpha: 0.7),
-                    fontSize: 13,
+                    fontSize: 14,
                   ),
                 ),
               ],
@@ -1184,7 +1184,7 @@ class _MentorChatScreenState extends State<MentorChatScreen>
                   v['title'] ?? '',
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(color: Colors.white70, fontSize: 11),
+                  style: const TextStyle(color: Colors.white70, fontSize: 14),
                 ),
               ),
             ),
@@ -1249,7 +1249,7 @@ class _MentorChatScreenState extends State<MentorChatScreen>
         label,
         style: TextStyle(
           color: Colors.white.withValues(alpha: 0.8),
-          fontSize: 12,
+          fontSize: 14,
         ),
       ),
       backgroundColor: _primaryColor.withValues(alpha: 0.1),

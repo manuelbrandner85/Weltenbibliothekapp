@@ -122,7 +122,7 @@ class _SpiritProfileScreenState extends State<SpiritProfileScreen> {
           ),
           title: const Row(
             children: [
-              Text('🌟', style: TextStyle(fontSize: 22)),
+              Text('🌟', style: TextStyle(fontSize: 20)),
               SizedBox(width: 10),
               Text('Spirit-Profil',
                   style: TextStyle(
@@ -146,7 +146,7 @@ class _SpiritProfileScreenState extends State<SpiritProfileScreen> {
                       const SizedBox(width: 6),
                       Text(t.title,
                           style: const TextStyle(
-                              fontSize: 13, fontWeight: FontWeight.w600)),
+                              fontSize: 14, fontWeight: FontWeight.w600)),
                     ],
                   ),
                 ),

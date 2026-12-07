@@ -285,7 +285,7 @@ class _KarteWidgetState extends State<KarteWidget> {
                       typ,
                       style: TextStyle(
                         color: isSelected ? Colors.black : Colors.white70,
-                        fontSize: 11,
+                        fontSize: 14,
                       ),
                     ),
                     selected: isSelected,
@@ -317,7 +317,7 @@ class _KarteWidgetState extends State<KarteWidget> {
                   const SizedBox(width: 8),
                   const Text(
                     'Verbindungen anzeigen',
-                    style: TextStyle(color: Colors.white70, fontSize: 12),
+                    style: TextStyle(color: Colors.white70, fontSize: 14),
                   ),
                 ],
               ),
@@ -399,7 +399,7 @@ class _KarteWidgetState extends State<KarteWidget> {
                       standort.name,
                       style: const TextStyle(
                         color: Colors.white,
-                        fontSize: 18,
+                        fontSize: 20,
                         fontWeight: FontWeight.bold,
                       ),
                     ),
@@ -407,7 +407,7 @@ class _KarteWidgetState extends State<KarteWidget> {
                       standort.typ,
                       style: TextStyle(
                         color: _getTypColor(standort.typ),
-                        fontSize: 12,
+                        fontSize: 14,
                       ),
                     ),
                   ],
@@ -436,7 +436,7 @@ class _KarteWidgetState extends State<KarteWidget> {
               const SizedBox(width: 4),
               Text(
                 '${standort.position.latitude.toStringAsFixed(4)}, ${standort.position.longitude.toStringAsFixed(4)}',
-                style: const TextStyle(color: Colors.white54, fontSize: 12),
+                style: const TextStyle(color: Colors.white54, fontSize: 14),
               ),
             ],
           ),
@@ -466,7 +466,7 @@ class _KarteWidgetState extends State<KarteWidget> {
                     ),
                     label: Text(
                       s.name,
-                      style: const TextStyle(color: Colors.white, fontSize: 12),
+                      style: const TextStyle(color: Colors.white, fontSize: 14),
                     ),
                     backgroundColor: _getTypColor(s.typ).withValues(alpha: 0.5),
                   ),

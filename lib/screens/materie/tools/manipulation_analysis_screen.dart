@@ -683,7 +683,7 @@ class _ManipulationAnalysisScreenState extends State<ManipulationAnalysisScreen>
                 'Manipulationsanalyse',
                 style: TextStyle(
                   color: Colors.white,
-                  fontSize: 18,
+                  fontSize: 20,
                   fontWeight: FontWeight.w700,
                   letterSpacing: -0.3,
                 ),
@@ -691,7 +691,7 @@ class _ManipulationAnalysisScreenState extends State<ManipulationAnalysisScreen>
               Text(
                 'Bildbearbeitung & Fälschungen erkennen',
                 style: TextStyle(
-                    color: Colors.white.withValues(alpha: 0.45), fontSize: 11),
+                    color: Colors.white.withValues(alpha: 0.45), fontSize: 14),
               ),
             ],
           ),
@@ -714,7 +714,7 @@ class _ManipulationAnalysisScreenState extends State<ManipulationAnalysisScreen>
                   'Logik',
                   style: TextStyle(
                     color: Color(0xFFE91E63),
-                    fontSize: 10,
+                    fontSize: 12,
                     fontWeight: FontWeight.w700,
                     letterSpacing: 0.5,
                   ),
@@ -746,7 +746,7 @@ class _ManipulationAnalysisScreenState extends State<ManipulationAnalysisScreen>
               'Erkennt: Photoshop-Bearbeitung, EXIF-Anomalien, '
               'Kompressionsartefakte, Farb-Filter und eingebettete Daten.',
               style:
-                  TextStyle(color: Colors.white60, fontSize: 11, height: 1.45),
+                  TextStyle(color: Colors.white60, fontSize: 14, height: 1.45),
             ),
           ),
         ],
@@ -809,12 +809,12 @@ class _ManipulationAnalysisScreenState extends State<ManipulationAnalysisScreen>
                   style: TextStyle(
                       color: Colors.white,
                       fontWeight: FontWeight.w600,
-                      fontSize: 13),
+                      fontSize: 14),
                 ),
                 const SizedBox(height: 3),
                 Text(
                   '${sizeKb.toStringAsFixed(1)} KB',
-                  style: const TextStyle(color: Colors.white54, fontSize: 11),
+                  style: const TextStyle(color: Colors.white54, fontSize: 14),
                 ),
                 if (_hash != null) ...[
                   const SizedBox(height: 3),
@@ -822,7 +822,7 @@ class _ManipulationAnalysisScreenState extends State<ManipulationAnalysisScreen>
                     'MD5: ${_hash!.substring(0, 12)}...',
                     style: TextStyle(
                         color: _blue.withValues(alpha: 0.7),
-                        fontSize: 10,
+                        fontSize: 12,
                         fontFamily: 'monospace'),
                   ),
                 ],
@@ -893,7 +893,7 @@ class _ManipulationAnalysisScreenState extends State<ManipulationAnalysisScreen>
                         _status.isEmpty ? 'Analysiere...' : _status,
                         style: const TextStyle(
                             color: Colors.white70,
-                            fontSize: 13,
+                            fontSize: 14,
                             fontWeight: FontWeight.w500),
                       ),
                     ],
@@ -910,7 +910,7 @@ class _ManipulationAnalysisScreenState extends State<ManipulationAnalysisScreen>
                             : 'Manipulation prüfen',
                         style: TextStyle(
                           color: canAnalyze ? Colors.white : Colors.white38,
-                          fontSize: 15,
+                          fontSize: 16,
                           fontWeight: FontWeight.w700,
                         ),
                       ),
@@ -973,7 +973,7 @@ class _ManipulationAnalysisScreenState extends State<ManipulationAnalysisScreen>
                       textAlign: TextAlign.center,
                       style: TextStyle(
                         color: scoreColor,
-                        fontSize: 17,
+                        fontSize: 16,
                         fontWeight: FontWeight.w800,
                         letterSpacing: 0.3,
                       ),
@@ -1022,7 +1022,7 @@ class _ManipulationAnalysisScreenState extends State<ManipulationAnalysisScreen>
                       r.analysisSource,
                       style: TextStyle(
                         color: Colors.white38,
-                        fontSize: 10,
+                        fontSize: 12,
                         fontWeight: FontWeight.w600,
                       ),
                     ),
@@ -1073,7 +1073,7 @@ class _ManipulationAnalysisScreenState extends State<ManipulationAnalysisScreen>
                     'Das ist kein Echtheitsbeweis: KI-generierte Bilder erkennt '
                     'diese Prüfung nicht.',
                     style: TextStyle(
-                        color: Colors.white70, fontSize: 13, height: 1.4),
+                        color: Colors.white70, fontSize: 14, height: 1.4),
                   ),
                 ),
               ],
@@ -1096,7 +1096,7 @@ class _ManipulationAnalysisScreenState extends State<ManipulationAnalysisScreen>
             'Untersuchung. Technische Indikatoren können bei unbeschädigten '
             'Bildern auftreten. Kombinieren Sie mehrere Ergebnisse für ein '
             'belastbares Urteil.',
-            style: TextStyle(color: Colors.white38, fontSize: 10, height: 1.45),
+            style: TextStyle(color: Colors.white38, fontSize: 12, height: 1.45),
           ),
         ),
       ],
@@ -1112,7 +1112,7 @@ class _ManipulationAnalysisScreenState extends State<ManipulationAnalysisScreen>
           title,
           style: TextStyle(
             color: color,
-            fontSize: 12,
+            fontSize: 14,
             fontWeight: FontWeight.w700,
             letterSpacing: 0.3,
           ),
@@ -1163,7 +1163,7 @@ class _ManipulationAnalysisScreenState extends State<ManipulationAnalysisScreen>
                   f.title,
                   style: TextStyle(
                     color: c,
-                    fontSize: 12,
+                    fontSize: 14,
                     fontWeight: FontWeight.w700,
                   ),
                 ),
@@ -1180,7 +1180,7 @@ class _ManipulationAnalysisScreenState extends State<ManipulationAnalysisScreen>
                   f.category,
                   style: TextStyle(
                       color: c,
-                      fontSize: 9,
+                      fontSize: 12,
                       fontWeight: FontWeight.w600,
                       letterSpacing: 0.3),
                 ),
@@ -1191,7 +1191,7 @@ class _ManipulationAnalysisScreenState extends State<ManipulationAnalysisScreen>
           Text(
             f.detail,
             style: const TextStyle(
-                color: Colors.white60, fontSize: 11, height: 1.45),
+                color: Colors.white60, fontSize: 14, height: 1.45),
           ),
         ],
       ),
@@ -1259,11 +1259,11 @@ class _Chip extends StatelessWidget {
         Text(
           value,
           style: TextStyle(
-              color: color, fontSize: 22, fontWeight: FontWeight.w800),
+              color: color, fontSize: 20, fontWeight: FontWeight.w800),
         ),
         const SizedBox(height: 2),
         Text(label,
-            style: const TextStyle(color: Colors.white38, fontSize: 10)),
+            style: const TextStyle(color: Colors.white38, fontSize: 12)),
       ],
     );
   }

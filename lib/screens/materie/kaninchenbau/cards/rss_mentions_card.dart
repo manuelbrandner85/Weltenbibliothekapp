@@ -39,7 +39,7 @@ class RssMentionsCard extends StatelessWidget {
                 'Aktuelle Medien',
                 style: TextStyle(
                   color: Colors.white70,
-                  fontSize: 11,
+                  fontSize: 14,
                   letterSpacing: 0,
                   fontWeight: FontWeight.bold,
                 ),
@@ -50,7 +50,7 @@ class RssMentionsCard extends StatelessWidget {
                   '${kbCount(items)} Artikel',
                   style: TextStyle(
                     color: Colors.white.withValues(alpha: 0.4),
-                    fontSize: 11,
+                    fontSize: 14,
                   ),
                 ),
             ],
@@ -60,7 +60,7 @@ class RssMentionsCard extends StatelessWidget {
             'Live-Nachrichten aus 11 Quellen, von Tagesschau bis NachDenkSeiten',
             style: TextStyle(
               color: Colors.white.withValues(alpha: 0.45),
-              fontSize: 11,
+              fontSize: 14,
             ),
           ),
           const SizedBox(height: 14),
@@ -131,7 +131,7 @@ class RssMentionsCard extends StatelessWidget {
                   i.source,
                   style: TextStyle(
                     color: lensColor,
-                    fontSize: 10,
+                    fontSize: 12,
                     fontWeight: FontWeight.w700,
                     letterSpacing: 0.5,
                   ),
@@ -165,7 +165,7 @@ class RssMentionsCard extends StatelessWidget {
               i.title,
               style: const TextStyle(
                 color: Colors.white,
-                fontSize: 13,
+                fontSize: 14,
                 height: 1.3,
               ),
             ),

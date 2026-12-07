@@ -140,7 +140,7 @@ class _AkashaChronicleJournalScreenState
           Text(
             entry['date']!,
             style: TextStyle(
-              fontSize: 12,
+              fontSize: 14,
               color: Colors.white54,
             ),
           ),
@@ -148,7 +148,7 @@ class _AkashaChronicleJournalScreenState
           Text(
             entry['title']!,
             style: TextStyle(
-              fontSize: 18,
+              fontSize: 20,
               fontWeight: FontWeight.bold,
               color: Colors.white,
             ),
@@ -297,7 +297,7 @@ class _AkashaEntryDialogState extends State<_AkashaEntryDialog> {
               const Padding(
                 padding: EdgeInsets.only(top: 6),
                 child: Text('Höre zu… (Deutsch)',
-                    style: TextStyle(color: Colors.redAccent, fontSize: 11)),
+                    style: TextStyle(color: Colors.redAccent, fontSize: 14)),
               ),
           ],
         ),

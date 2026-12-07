@@ -168,7 +168,7 @@ class ResearchHubScreen extends StatelessWidget {
               title,
               style: const TextStyle(
                 color: Colors.white,
-                fontSize: 15,
+                fontSize: 16,
                 fontWeight: FontWeight.bold,
               ),
             ),
@@ -177,7 +177,7 @@ class ResearchHubScreen extends StatelessWidget {
               subtitle,
               style: TextStyle(
                 color: Colors.white.withValues(alpha: 0.6),
-                fontSize: 11,
+                fontSize: 14,
                 height: 1.3,
               ),
             ),

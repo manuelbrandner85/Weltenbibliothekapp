@@ -40,7 +40,7 @@ class MediaCompassCard extends StatelessWidget {
                 'Medien-Kompass',
                 style: TextStyle(
                   color: Colors.white70,
-                  fontSize: 11,
+                  fontSize: 14,
                   letterSpacing: 0,
                   fontWeight: FontWeight.bold,
                 ),
@@ -52,7 +52,7 @@ class MediaCompassCard extends StatelessWidget {
             'Wo stehen die Quellen?',
             style: TextStyle(
               color: Colors.white.withValues(alpha: 0.45),
-              fontSize: 11,
+              fontSize: 14,
             ),
           ),
           const SizedBox(height: 14),
@@ -91,7 +91,7 @@ class MediaCompassCard extends StatelessWidget {
         text,
         style: TextStyle(
           color: color,
-          fontSize: 10,
+          fontSize: 12,
           letterSpacing: 0,
         ),
       );

@@ -427,20 +427,7 @@ class _GeheimeKarteScreenState extends State<GeheimeKarteScreen>
       extendBodyBehindAppBar: true,
       backgroundColor: const Color(0xFF050404),
       appBar: WBGlassAppBar(
-        titleWidget: ShaderMask(
-          shaderCallback: (rect) => const LinearGradient(
-            colors: [_kHeiligColor, Color(0xFF8AA3FF)],
-          ).createShader(rect),
-          child: Text(
-            'MYSTISCHE ORTE',
-            style: GoogleFonts.inter(
-              fontWeight: FontWeight.w300,
-              fontSize: 16,
-              letterSpacing: 4.0,
-              color: Colors.white,
-            ),
-          ),
-        ),
+        title: 'Mystische Orte',
         world: WBWorld.neutral,
       ),
       body: Stack(
@@ -511,7 +498,7 @@ class _GeheimeKarteScreenState extends State<GeheimeKarteScreen>
             child: RichText(
               text: TextSpan(
                 style: GoogleFonts.inter(
-                  fontSize: 12,
+                  fontSize: 14,
                   color: Colors.white70,
                   letterSpacing: 1.2,
                 ),
@@ -563,7 +550,7 @@ class _GeheimeKarteScreenState extends State<GeheimeKarteScreen>
                 child: Text(
                   'RESET',
                   style: GoogleFonts.inter(
-                    fontSize: 9,
+                    fontSize: 12,
                     fontWeight: FontWeight.w600,
                     color: Colors.white54,
                     letterSpacing: 2.0,
@@ -649,7 +636,7 @@ class _GeheimeKarteScreenState extends State<GeheimeKarteScreen>
         child: Text(
           label,
           style: GoogleFonts.inter(
-            fontSize: 10,
+            fontSize: 12,
             fontWeight: FontWeight.w600,
             letterSpacing: 2.0,
             color: active ? color : Colors.white60,
@@ -759,7 +746,7 @@ class _PlaceCard extends StatelessWidget {
                               child: Text(
                                 place.name,
                                 style: GoogleFonts.inter(
-                                  fontSize: 15,
+                                  fontSize: 16,
                                   fontWeight: FontWeight.w800,
                                   color: Colors.white,
                                   letterSpacing: 0.4,
@@ -782,7 +769,7 @@ class _PlaceCard extends StatelessWidget {
                                 child: Text(
                                   '✓ BESUCHT',
                                   style: GoogleFonts.inter(
-                                    fontSize: 8,
+                                    fontSize: 12,
                                     fontWeight: FontWeight.w700,
                                     color: _kNaturColor,
                                     letterSpacing: 1.4,
@@ -795,7 +782,7 @@ class _PlaceCard extends StatelessWidget {
                         Text(
                           place.region,
                           style: GoogleFonts.inter(
-                            fontSize: 10,
+                            fontSize: 12,
                             fontWeight: FontWeight.w600,
                             color: accent.withValues(alpha: 0.95),
                             letterSpacing: 2.0,
@@ -807,7 +794,7 @@ class _PlaceCard extends StatelessWidget {
                           maxLines: 2,
                           overflow: TextOverflow.ellipsis,
                           style: GoogleFonts.inter(
-                            fontSize: 12,
+                            fontSize: 14,
                             fontWeight: FontWeight.w400,
                             color: Colors.white70,
                             height: 1.35,
@@ -878,7 +865,7 @@ class _PlaceCard extends StatelessWidget {
                 label,
                 overflow: TextOverflow.ellipsis,
                 style: GoogleFonts.inter(
-                  fontSize: 9,
+                  fontSize: 12,
                   fontWeight: FontWeight.w700,
                   color: color,
                   letterSpacing: 1.6,

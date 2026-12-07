@@ -325,7 +325,7 @@ class _MindmapWidgetState extends State<MindmapWidget> {
                       knoten.titel,
                       style: const TextStyle(
                         color: Colors.white,
-                        fontSize: 18,
+                        fontSize: 20,
                         fontWeight: FontWeight.bold,
                       ),
                     ),
@@ -334,7 +334,7 @@ class _MindmapWidgetState extends State<MindmapWidget> {
                       style: TextStyle(
                         color:
                             knoten.customColor ?? _getKnotenColor(knoten.tiefe),
-                        fontSize: 12,
+                        fontSize: 14,
                       ),
                     ),
                   ],
@@ -361,7 +361,7 @@ class _MindmapWidgetState extends State<MindmapWidget> {
                 return Chip(
                   label: Text(
                     unter.titel,
-                    style: const TextStyle(color: Colors.white, fontSize: 12),
+                    style: const TextStyle(color: Colors.white, fontSize: 14),
                   ),
                   backgroundColor:
                       _getKnotenColor(unter.tiefe).withValues(alpha: 0.5),

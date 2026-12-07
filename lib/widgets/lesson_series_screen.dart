@@ -121,7 +121,7 @@ class _LessonSeriesScreenState extends State<LessonSeriesScreen> {
             Expanded(
               child: Text(widget.title,
                   style: const TextStyle(
-                      fontWeight: FontWeight.bold, fontSize: 18)),
+                      fontWeight: FontWeight.bold, fontSize: 20)),
             ),
           ],
         ),
@@ -156,7 +156,7 @@ class _LessonSeriesScreenState extends State<LessonSeriesScreen> {
           Text('${widget.entries.length}-Tages-Lernreihe',
               style: TextStyle(
                 color: widget.accent,
-                fontSize: 11,
+                fontSize: 14,
                 letterSpacing: 0,
                 fontWeight: FontWeight.w700,
               )),
@@ -165,7 +165,7 @@ class _LessonSeriesScreenState extends State<LessonSeriesScreen> {
             widget.tradition,
             style: const TextStyle(
               color: Colors.white,
-              fontSize: 15,
+              fontSize: 16,
               fontWeight: FontWeight.bold,
             ),
           ),
@@ -184,7 +184,7 @@ class _LessonSeriesScreenState extends State<LessonSeriesScreen> {
             '${_completed.length} / ${widget.entries.length} abgeschlossen',
             style: TextStyle(
                 color: widget.accent,
-                fontSize: 11,
+                fontSize: 14,
                 fontWeight: FontWeight.w600),
           ),
         ],
@@ -232,7 +232,7 @@ class _LessonSeriesScreenState extends State<LessonSeriesScreen> {
                       child: Text('${i + 1}',
                           style: TextStyle(
                             color: widget.accent,
-                            fontSize: 12,
+                            fontSize: 14,
                             fontWeight: FontWeight.bold,
                           )),
                     ),
@@ -253,7 +253,7 @@ class _LessonSeriesScreenState extends State<LessonSeriesScreen> {
                             Text(e.subtitle,
                                 style: TextStyle(
                                     color: Colors.white.withValues(alpha: 0.55),
-                                    fontSize: 11)),
+                                    fontSize: 14)),
                         ],
                       ),
                     ),
@@ -330,7 +330,7 @@ class _EntryDetailSheet extends StatelessWidget {
                 child: Text('Tag $dayIndex / $totalDays',
                     style: TextStyle(
                       color: accent,
-                      fontSize: 11,
+                      fontSize: 14,
                       letterSpacing: 0,
                       fontWeight: FontWeight.bold,
                     )),
@@ -342,7 +342,7 @@ class _EntryDetailSheet extends StatelessWidget {
                   textAlign: TextAlign.center,
                   style: const TextStyle(
                     color: Colors.white,
-                    fontSize: 22,
+                    fontSize: 20,
                     fontWeight: FontWeight.bold,
                   )),
             ),
@@ -353,7 +353,7 @@ class _EntryDetailSheet extends StatelessWidget {
                     textAlign: TextAlign.center,
                     style: TextStyle(
                       color: accent.withValues(alpha: 0.85),
-                      fontSize: 13,
+                      fontSize: 14,
                       fontStyle: FontStyle.italic,
                     )),
               ),
@@ -399,7 +399,7 @@ class _EntryDetailSheet extends StatelessWidget {
           Text(label,
               style: TextStyle(
                 color: accent,
-                fontSize: 11,
+                fontSize: 14,
                 letterSpacing: 0,
                 fontWeight: FontWeight.w700,
               )),

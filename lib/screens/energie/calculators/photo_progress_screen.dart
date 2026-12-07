@@ -139,7 +139,7 @@ class _PhotoProgressScreenState extends State<PhotoProgressScreen>
       builder: (_) => WBAlertDialog(
         backgroundColor: _surface,
         title: const Text('Wie geht es dir heute?',
-            style: TextStyle(color: Colors.white, fontSize: 17)),
+            style: TextStyle(color: Colors.white, fontSize: 16)),
         content: SingleChildScrollView(
           child: Column(
             mainAxisSize: MainAxisSize.min,
@@ -178,7 +178,7 @@ class _PhotoProgressScreenState extends State<PhotoProgressScreen>
       children: [
         Text(label,
             style: TextStyle(
-                color: _accent, fontSize: 11, fontWeight: FontWeight.bold)),
+                color: _accent, fontSize: 14, fontWeight: FontWeight.bold)),
         const SizedBox(height: 4),
         TextField(
           controller: ctrl,
@@ -322,17 +322,7 @@ class _PhotoProgressScreenState extends State<PhotoProgressScreen>
       extendBodyBehindAppBar: true,
       appBar: WBGlassAppBar(
         world: WBWorld.energie,
-        titleWidget: ShaderMask(
-          shaderCallback: (r) => const LinearGradient(
-            colors: [_gold, _accent],
-          ).createShader(r),
-          child: const Text('Transformations-Chronik',
-              style: TextStyle(
-                  color: Colors.white,
-                  fontSize: 13,
-                  fontWeight: FontWeight.w900,
-                  letterSpacing: 0)),
-        ),
+        title: 'Transformations-Chronik',
       ),
       floatingActionButton: FloatingActionButton.extended(
         backgroundColor: _accent,
@@ -378,13 +368,13 @@ class _PhotoProgressScreenState extends State<PhotoProgressScreen>
           Text('Noch keine Fotos',
               style: TextStyle(
                   color: Colors.white,
-                  fontSize: 17,
+                  fontSize: 16,
                   fontWeight: FontWeight.bold)),
           SizedBox(height: 8),
           Text(
             'Tippe unten auf "Neues Foto" — Fotos bleiben rein lokal auf deinem Gerät.',
             textAlign: TextAlign.center,
-            style: TextStyle(color: Colors.white70, fontSize: 13, height: 1.5),
+            style: TextStyle(color: Colors.white70, fontSize: 14, height: 1.5),
           ),
         ]),
       ),
@@ -467,15 +457,15 @@ class _PhotoProgressScreenState extends State<PhotoProgressScreen>
                     if (s.bodyNote.isNotEmpty)
                       Text('${s.bodyNote}',
                           style: const TextStyle(
-                              color: Colors.white70, fontSize: 12)),
+                              color: Colors.white70, fontSize: 14)),
                     if (s.mindNote.isNotEmpty)
                       Text('${s.mindNote}',
                           style: const TextStyle(
-                              color: Colors.white70, fontSize: 12)),
+                              color: Colors.white70, fontSize: 14)),
                     if (s.soulNote.isNotEmpty)
                       Text('${s.soulNote}',
                           style: const TextStyle(
-                              color: Colors.white70, fontSize: 12)),
+                              color: Colors.white70, fontSize: 14)),
                   ],
                 ),
               ),
@@ -516,14 +506,14 @@ class _PhotoProgressScreenState extends State<PhotoProgressScreen>
                   Text('Vergleich · $daysDiff Tage',
                       style: const TextStyle(
                           color: _gold,
-                          fontSize: 11,
+                          fontSize: 14,
                           letterSpacing: 0,
                           fontWeight: FontWeight.w700)),
                   const SizedBox(height: 4),
                   Text('${_fmtDate(earlier.date)} → ${_fmtDate(later.date)}',
                       style: const TextStyle(
                           color: Colors.white,
-                          fontSize: 13,
+                          fontSize: 14,
                           fontWeight: FontWeight.bold)),
                 ]),
               ),
@@ -574,7 +564,7 @@ class _PhotoProgressScreenState extends State<PhotoProgressScreen>
               ),
               const SizedBox(height: 10),
               const Text('Der Alchemist liest deine Reise…',
-                  style: TextStyle(color: Colors.white70, fontSize: 12)),
+                  style: TextStyle(color: Colors.white70, fontSize: 14)),
             ])
           else if (_compareReflection != null)
             ClipRRect(
@@ -599,7 +589,7 @@ class _PhotoProgressScreenState extends State<PhotoProgressScreen>
                           const Text('Alchemist · Transformation',
                               style: TextStyle(
                                   color: _gold,
-                                  fontSize: 10,
+                                  fontSize: 12,
                                   letterSpacing: 0,
                                   fontWeight: FontWeight.w700)),
                         ]),
@@ -607,7 +597,7 @@ class _PhotoProgressScreenState extends State<PhotoProgressScreen>
                         SelectableText(_compareReflection!,
                             style: const TextStyle(
                                 color: Colors.white,
-                                fontSize: 13,
+                                fontSize: 14,
                                 height: 1.6)),
                       ]),
                 ),
@@ -649,7 +639,7 @@ class _PhotoProgressScreenState extends State<PhotoProgressScreen>
                 textAlign: TextAlign.center,
                 style: const TextStyle(
                     color: Colors.black,
-                    fontSize: 10,
+                    fontSize: 12,
                     letterSpacing: 0,
                     fontWeight: FontWeight.bold)),
           ),
@@ -671,7 +661,7 @@ class _PhotoProgressScreenState extends State<PhotoProgressScreen>
                 textAlign: TextAlign.center,
                 style: const TextStyle(
                     color: Colors.white,
-                    fontSize: 11,
+                    fontSize: 14,
                     fontWeight: FontWeight.bold)),
           ),
         ],

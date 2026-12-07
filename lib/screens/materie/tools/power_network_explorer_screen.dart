@@ -198,7 +198,7 @@ class _PowerNetworkExplorerScreenState
           const Text('Details',
               style: TextStyle(
                   color: _gold,
-                  fontSize: 10,
+                  fontSize: 12,
                   letterSpacing: 0,
                   fontWeight: FontWeight.w700)),
           const SizedBox(height: 6),
@@ -243,11 +243,11 @@ class _PowerNetworkExplorerScreenState
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           Text(k,
               style: const TextStyle(
-                  color: Colors.white38, fontSize: 9, letterSpacing: 0)),
+                  color: Colors.white38, fontSize: 12, letterSpacing: 0)),
           const SizedBox(height: 1),
           SelectableText(v,
               style: const TextStyle(
-                  color: Colors.white, fontSize: 13, height: 1.4)),
+                  color: Colors.white, fontSize: 14, height: 1.4)),
         ]),
       );
 
@@ -261,7 +261,7 @@ class _PowerNetworkExplorerScreenState
         ),
         child: Text(label,
             style: TextStyle(
-                color: color, fontSize: 10, fontWeight: FontWeight.bold)),
+                color: color, fontSize: 12, fontWeight: FontWeight.bold)),
       );
 
   Widget _sourceIcon(PowerNetworkHit h, {double size = 20}) => Icon(
@@ -281,17 +281,7 @@ class _PowerNetworkExplorerScreenState
       extendBodyBehindAppBar: true,
       appBar: WBGlassAppBar(
         world: WBWorld.materie,
-        titleWidget: ShaderMask(
-          shaderCallback: (r) => const LinearGradient(
-            colors: [_gold, _primary, _accent],
-          ).createShader(r),
-          child: const Text('Power-Network-Explorer',
-              style: TextStyle(
-                  color: Colors.white,
-                  fontSize: 13,
-                  fontWeight: FontWeight.w900,
-                  letterSpacing: 0)),
-        ),
+        title: 'Machtnetzwerke',
         actions: [
           if (_watchlist.isNotEmpty)
             Stack(clipBehavior: Clip.none, children: [
@@ -314,7 +304,7 @@ class _PowerNetworkExplorerScreenState
                   child: Text('${_watchlist.length}',
                       style: const TextStyle(
                           color: Colors.white,
-                          fontSize: 8,
+                          fontSize: 12,
                           fontWeight: FontWeight.bold)),
                 ),
               ),
@@ -422,7 +412,7 @@ class _PowerNetworkExplorerScreenState
               const SizedBox(height: 4),
               const Text(
                 'UN-Sanktionsliste · ICIJ Offshore Leaks · LittleSis',
-                style: TextStyle(color: Colors.white38, fontSize: 10),
+                style: TextStyle(color: Colors.white38, fontSize: 12),
                 textAlign: TextAlign.center,
               ),
             ]),
@@ -469,7 +459,7 @@ class _PowerNetworkExplorerScreenState
           child: Text(label,
               style: TextStyle(
                   color: sel ? Colors.white : Colors.white60,
-                  fontSize: 11,
+                  fontSize: 14,
                   fontWeight: FontWeight.w600)),
         ),
       ),
@@ -482,7 +472,7 @@ class _PowerNetworkExplorerScreenState
           child: Padding(
         padding: const EdgeInsets.all(24),
         child: Text(_error!,
-            style: const TextStyle(color: Colors.redAccent, fontSize: 13),
+            style: const TextStyle(color: Colors.redAccent, fontSize: 14),
             textAlign: TextAlign.center),
       ));
     }
@@ -498,14 +488,14 @@ class _PowerNetworkExplorerScreenState
               padding: const EdgeInsets.fromLTRB(4, 10, 4, 8),
               child: Text(PowerNetworkService.labels[e.key] ?? e.key,
                   style: const TextStyle(
-                      color: _gold, fontSize: 13, fontWeight: FontWeight.w700)),
+                      color: _gold, fontSize: 14, fontWeight: FontWeight.w700)),
             ),
             KbResultList<PowerNetworkHit>(
               key: ValueKey(e.key),
               items: e.value,
               builder: _hitCard,
               empty: Text('Keine Treffer für "$_query" in dieser Quelle.',
-                  style: const TextStyle(color: Colors.white54, fontSize: 13)),
+                  style: const TextStyle(color: Colors.white54, fontSize: 14)),
             ),
           ],
         const Padding(
@@ -513,7 +503,7 @@ class _PowerNetworkExplorerScreenState
           child: Text(
             'Ein Eintrag ist kein Schuldnachweis. Gleiche Namen können '
             'verschiedene Personen oder Firmen meinen.',
-            style: TextStyle(color: Colors.white54, fontSize: 12),
+            style: TextStyle(color: Colors.white54, fontSize: 14),
           ),
         ),
       ],
@@ -538,7 +528,7 @@ class _PowerNetworkExplorerScreenState
               'UN-Sanktionsliste, ICIJ Offshore Leaks und LittleSis in einer Suche',
               style: TextStyle(
                   color: Colors.white38,
-                  fontSize: 12,
+                  fontSize: 14,
                   fontStyle: FontStyle.italic),
               textAlign: TextAlign.center),
           const SizedBox(height: 22),
@@ -559,7 +549,7 @@ class _PowerNetworkExplorerScreenState
                           padding: const EdgeInsets.symmetric(
                               horizontal: 12, vertical: 4),
                         ),
-                        child: Text(s, style: const TextStyle(fontSize: 11)),
+                        child: Text(s, style: const TextStyle(fontSize: 14)),
                       ))
                   .toList()),
         ]),
@@ -610,7 +600,7 @@ class _PowerNetworkExplorerScreenState
                                   .whereType<String>()
                                   .join(' · '),
                               style: const TextStyle(
-                                  color: Colors.white54, fontSize: 11)),
+                                  color: Colors.white54, fontSize: 14)),
                         ],
                       ]),
                 ),
@@ -628,7 +618,7 @@ class _PowerNetworkExplorerScreenState
               Text(h.sourceLabel,
                   style: TextStyle(
                       color: const Color(0xFF9B78FF).withValues(alpha: 0.9),
-                      fontSize: 10,
+                      fontSize: 12,
                       letterSpacing: 0)),
             ]),
           ),
@@ -667,7 +657,7 @@ class _PowerNetworkExplorerScreenState
             const Text('Watchlist',
                 style: TextStyle(
                     color: _gold,
-                    fontSize: 12,
+                    fontSize: 14,
                     letterSpacing: 0,
                     fontWeight: FontWeight.w700),
                 textAlign: TextAlign.center),
@@ -696,7 +686,7 @@ class _PowerNetworkExplorerScreenState
                   Expanded(
                       child: Text(name,
                           style: const TextStyle(
-                              color: Colors.white, fontSize: 12))),
+                              color: Colors.white, fontSize: 14))),
                   IconButton(
                     tooltip: 'Löschen',
                     icon: const Icon(Icons.delete_outline_rounded,
@@ -717,7 +707,7 @@ class _PowerNetworkExplorerScreenState
                 padding: EdgeInsets.symmetric(vertical: 40),
                 child: Text(
                     'Watchlist ist leer.\nTippe auf 🔖 in der Detail-Ansicht um Entitäten zu beobachten.',
-                    style: TextStyle(color: Colors.white54, fontSize: 12),
+                    style: TextStyle(color: Colors.white54, fontSize: 14),
                     textAlign: TextAlign.center),
               ),
           ],

@@ -182,20 +182,7 @@ class _HiddenFactsScreenState extends State<HiddenFactsScreen>
       extendBodyBehindAppBar: true,
       appBar: WBGlassAppBar(
         world: WBWorld.neutral,
-        titleWidget: ShaderMask(
-          shaderCallback: (r) => const LinearGradient(
-            colors: [_gold, _primary],
-          ).createShader(r),
-          child: const Text(
-            'WUSSTEN SIE SCHON?',
-            style: TextStyle(
-              color: Colors.white,
-              fontSize: 13,
-              fontWeight: FontWeight.w900,
-              letterSpacing: 2.5,
-            ),
-          ),
-        ),
+        title: 'Schon gewusst?',
       ),
       body: Stack(fit: StackFit.expand, children: [
         // Radial-Gradient Hintergrund
@@ -259,7 +246,7 @@ class _HiddenFactsScreenState extends State<HiddenFactsScreen>
         Text(value,
             style: TextStyle(
               color: accent,
-              fontSize: 22,
+              fontSize: 20,
               fontWeight: FontWeight.w900,
               shadows: [
                 Shadow(color: accent.withValues(alpha: 0.5), blurRadius: 8)
@@ -268,7 +255,7 @@ class _HiddenFactsScreenState extends State<HiddenFactsScreen>
         Text(label,
             style: TextStyle(
               color: Colors.white.withValues(alpha: 0.5),
-              fontSize: 10,
+              fontSize: 12,
               letterSpacing: 1,
             )),
       ],
@@ -311,7 +298,7 @@ class _HiddenFactsScreenState extends State<HiddenFactsScreen>
                 c,
                 style: TextStyle(
                   color: selected ? Colors.white : Colors.white70,
-                  fontSize: 12,
+                  fontSize: 14,
                   fontWeight: FontWeight.w600,
                 ),
               ),
@@ -347,7 +334,7 @@ class _HiddenFactsScreenState extends State<HiddenFactsScreen>
                 ? 'Tippe das ★ Icon auf einer Karte um sie zu speichern'
                 : '',
             style: TextStyle(
-                color: Colors.white.withValues(alpha: 0.4), fontSize: 11),
+                color: Colors.white.withValues(alpha: 0.4), fontSize: 14),
             textAlign: TextAlign.center,
           ),
         ],
@@ -416,7 +403,7 @@ class _HiddenFactsScreenState extends State<HiddenFactsScreen>
                                 fact['category'] ?? '?',
                                 style: const TextStyle(
                                   color: _gold,
-                                  fontSize: 10,
+                                  fontSize: 12,
                                   fontWeight: FontWeight.w700,
                                   letterSpacing: 1.5,
                                 ),
@@ -455,7 +442,7 @@ class _HiddenFactsScreenState extends State<HiddenFactsScreen>
                           fact['title'] ?? '',
                           style: const TextStyle(
                             color: Colors.white,
-                            fontSize: 22,
+                            fontSize: 20,
                             fontWeight: FontWeight.w900,
                             height: 1.25,
                             letterSpacing: 0.3,
@@ -512,7 +499,7 @@ class _HiddenFactsScreenState extends State<HiddenFactsScreen>
           '${_currentIndex + 1} / ${visible.length}',
           style: TextStyle(
             color: Colors.white.withValues(alpha: 0.5),
-            fontSize: 11,
+            fontSize: 14,
             letterSpacing: 2,
           ),
         ),

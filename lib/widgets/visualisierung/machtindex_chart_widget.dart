@@ -120,7 +120,7 @@ class _MachtindexChartWidgetState extends State<MachtindexChartWidget> {
                     kategorie,
                     style: TextStyle(
                       color: isSelected ? Colors.black : Colors.white70,
-                      fontSize: 11,
+                      fontSize: 14,
                     ),
                   ),
                   selected: isSelected,
@@ -322,7 +322,7 @@ class _MachtindexChartWidgetState extends State<MachtindexChartWidget> {
           }).toList(),
           radarBackgroundColor: Colors.transparent,
           radarBorderData: const BorderSide(color: Colors.transparent),
-          titleTextStyle: const TextStyle(color: Colors.white70, fontSize: 12),
+          titleTextStyle: const TextStyle(color: Colors.white70, fontSize: 14),
           getTitle: (index, angle) {
             final keys = _filteredEintraege.first.subIndizes.keys.toList();
             if (index >= keys.length) return RadarChartTitle(text: '');
@@ -330,7 +330,7 @@ class _MachtindexChartWidgetState extends State<MachtindexChartWidget> {
           },
           tickCount: 5,
           ticksTextStyle:
-              const TextStyle(color: Colors.transparent, fontSize: 10),
+              const TextStyle(color: Colors.transparent, fontSize: 12),
           tickBorderData: const BorderSide(color: Colors.white24),
           gridBorderData: const BorderSide(color: Colors.white24, width: 1),
         ),
@@ -404,7 +404,7 @@ class _MachtindexChartWidgetState extends State<MachtindexChartWidget> {
                         eintrag.kategorie,
                         style: TextStyle(
                           color: _getKategorieColor(eintrag.kategorie),
-                          fontSize: 12,
+                          fontSize: 14,
                         ),
                       ),
                     ],
@@ -445,7 +445,7 @@ class _MachtindexChartWidgetState extends State<MachtindexChartWidget> {
                                 : eintrag.trend < 0
                                     ? Colors.red
                                     : Colors.grey,
-                            fontSize: 12,
+                            fontSize: 14,
                           ),
                         ),
                       ],
@@ -492,7 +492,7 @@ class _MachtindexChartWidgetState extends State<MachtindexChartWidget> {
                     eintrag.index.toStringAsFixed(0),
                     style: const TextStyle(
                       color: Colors.white,
-                      fontSize: 18,
+                      fontSize: 20,
                       fontWeight: FontWeight.bold,
                     ),
                   ),
@@ -507,7 +507,7 @@ class _MachtindexChartWidgetState extends State<MachtindexChartWidget> {
                       eintrag.name,
                       style: const TextStyle(
                         color: Colors.white,
-                        fontSize: 18,
+                        fontSize: 20,
                         fontWeight: FontWeight.bold,
                       ),
                     ),
@@ -515,7 +515,7 @@ class _MachtindexChartWidgetState extends State<MachtindexChartWidget> {
                       eintrag.kategorie,
                       style: TextStyle(
                         color: _getKategorieColor(eintrag.kategorie),
-                        fontSize: 12,
+                        fontSize: 14,
                       ),
                     ),
                   ],
@@ -548,14 +548,14 @@ class _MachtindexChartWidgetState extends State<MachtindexChartWidget> {
                           entry.key,
                           style: const TextStyle(
                             color: Colors.white,
-                            fontSize: 13,
+                            fontSize: 14,
                           ),
                         ),
                         Text(
                           entry.value.toStringAsFixed(1),
                           style: const TextStyle(
                             color: Colors.white70,
-                            fontSize: 13,
+                            fontSize: 14,
                           ),
                         ),
                       ],

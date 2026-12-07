@@ -203,10 +203,10 @@ class _GodOracleChatScreenState extends State<GodOracleChatScreen> {
         flexibleSpace: const WBAppBarWall(world: WBWorld.energie),
         backgroundColor: _accent,
         title: const Row(children: [
-          Text('🏛️', style: TextStyle(fontSize: 22)),
+          Text('🏛️', style: TextStyle(fontSize: 20)),
           SizedBox(width: 10),
           Text('Götter-Dialog',
-              style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18)),
+              style: TextStyle(fontWeight: FontWeight.bold, fontSize: 20)),
         ]),
       ),
       body: ListView(
@@ -223,7 +223,7 @@ class _GodOracleChatScreenState extends State<GodOracleChatScreen> {
             child: const Text(
               'Wähle eine göttliche Persona — du chattest dann mit einer KI, die im Stil '
               'des jeweiligen Gottes/der Göttin antwortet. Stelle deine Frage offen.',
-              style: TextStyle(color: Colors.white, fontSize: 13, height: 1.5),
+              style: TextStyle(color: Colors.white, fontSize: 14, height: 1.5),
             ),
           ),
           const SizedBox(height: 16),
@@ -265,11 +265,11 @@ class _GodOracleChatScreenState extends State<GodOracleChatScreen> {
                     Text(g.name,
                         style: const TextStyle(
                             color: Colors.white,
-                            fontSize: 15,
+                            fontSize: 16,
                             fontWeight: FontWeight.bold)),
                     Text(g.subtitle,
                         style: const TextStyle(
-                            color: Colors.white70, fontSize: 11)),
+                            color: Colors.white70, fontSize: 14)),
                   ],
                 ),
               ),
@@ -348,7 +348,7 @@ class _GodOracleChatScreenState extends State<GodOracleChatScreen> {
                 child: Text(g.subtitle,
                     style: TextStyle(
                         color: Colors.white.withValues(alpha: 0.7),
-                        fontSize: 12,
+                        fontSize: 14,
                         fontStyle: FontStyle.italic)),
               ),
               const SizedBox(height: 22),
@@ -421,7 +421,7 @@ class _GodOracleChatScreenState extends State<GodOracleChatScreen> {
         child: Text(text,
             style: const TextStyle(
                 color: Colors.white,
-                fontSize: 12,
+                fontSize: 14,
                 fontWeight: FontWeight.w600)),
       );
 
@@ -440,13 +440,13 @@ class _GodOracleChatScreenState extends State<GodOracleChatScreen> {
           Text(label,
               style: const TextStyle(
                   color: Color(0xFFFFD54F),
-                  fontSize: 10,
+                  fontSize: 12,
                   letterSpacing: 0,
                   fontWeight: FontWeight.bold)),
           const SizedBox(height: 8),
           Text(body,
               style: const TextStyle(
-                  color: Colors.white, fontSize: 13, height: 1.6)),
+                  color: Colors.white, fontSize: 14, height: 1.6)),
         ],
       ),
     );
@@ -799,7 +799,7 @@ class _GodChatViewState extends State<_GodChatView> {
           const SizedBox(width: 10),
           Text(widget.god.name,
               style:
-                  const TextStyle(fontWeight: FontWeight.bold, fontSize: 18)),
+                  const TextStyle(fontWeight: FontWeight.bold, fontSize: 20)),
         ]),
       ),
       body: Column(
@@ -849,7 +849,7 @@ class _GodChatViewState extends State<_GodChatView> {
                     fontStyle: FontStyle.italic)),
             const SizedBox(height: 20),
             const Text('Stelle deine Frage…',
-                style: TextStyle(color: Colors.white54, fontSize: 13)),
+                style: TextStyle(color: Colors.white54, fontSize: 14)),
           ],
         ),
       ),
@@ -874,7 +874,7 @@ class _GodChatViewState extends State<_GodChatView> {
         ),
         child: Text(content,
             style: const TextStyle(
-                color: Colors.white, fontSize: 13.5, height: 1.5)),
+                color: Colors.white, fontSize: 14, height: 1.5)),
       ),
     );
   }

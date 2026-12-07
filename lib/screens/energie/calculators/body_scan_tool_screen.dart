@@ -208,7 +208,7 @@ class _ScanTabState extends State<_ScanTab> {
                       label: Text(cat.$2,
                           style: TextStyle(
                               color: sel ? Colors.white : Colors.white54,
-                              fontSize: 12)),
+                              fontSize: 14)),
                       selected: sel,
                       selectedColor: _kPink.withValues(alpha: 0.3),
                       backgroundColor: Colors.white.withValues(alpha: 0.07),
@@ -230,14 +230,14 @@ class _ScanTabState extends State<_ScanTab> {
                 children: [
                   Text('${_selected.length} Symptom(e) ausgewählt',
                       style:
-                          const TextStyle(color: Colors.white54, fontSize: 12)),
+                          const TextStyle(color: Colors.white54, fontSize: 14)),
                   const Spacer(),
                   if (_selected.isNotEmpty)
                     TextButton(
                       onPressed: () => setState(() => _selected.clear()),
                       child: const Text('Zurücksetzen',
                           style: TextStyle(
-                              color: const Color(0xFFEE5488), fontSize: 12)),
+                              color: const Color(0xFFEE5488), fontSize: 14)),
                     ),
                 ],
               ),
@@ -281,7 +281,7 @@ class _ScanTabState extends State<_ScanTab> {
                           ),
                           Text('${items.length}',
                               style: const TextStyle(
-                                  color: Colors.white38, fontSize: 12)),
+                                  color: Colors.white38, fontSize: 14)),
                         ]),
                         children: items.map((s) {
                           final id = s['id'] as String;
@@ -300,10 +300,10 @@ class _ScanTabState extends State<_ScanTab> {
                             checkColor: Colors.white,
                             title: Text(s['symptom_text'] as String,
                                 style: const TextStyle(
-                                    color: Colors.white70, fontSize: 13)),
+                                    color: Colors.white70, fontSize: 14)),
                             subtitle: Text(s['symptom_category'] as String,
                                 style: const TextStyle(
-                                    color: Colors.white38, fontSize: 10)),
+                                    color: Colors.white38, fontSize: 12)),
                           );
                         }).toList(),
                       ),
@@ -456,7 +456,7 @@ class _ScanTabState extends State<_ScanTab> {
                 const SizedBox(height: 4),
                 Text('Basierend auf ${_selected.length} Symptom(en)',
                     style:
-                        const TextStyle(color: Colors.white54, fontSize: 13)),
+                        const TextStyle(color: Colors.white54, fontSize: 14)),
                 const SizedBox(height: 20),
                 if (primary != null) ...[
                   _PrimaryChakraCard(
@@ -469,7 +469,7 @@ class _ScanTabState extends State<_ScanTab> {
                 const Text('Alle Chakren-Scores',
                     style: TextStyle(
                         color: Colors.white,
-                        fontSize: 15,
+                        fontSize: 16,
                         fontWeight: FontWeight.w600)),
                 const SizedBox(height: 8),
                 ..._chakraInfoRows().map((c) {
@@ -484,18 +484,18 @@ class _ScanTabState extends State<_ScanTab> {
                       children: [
                         Row(children: [
                           Text(c['chakra_emoji'] as String? ?? '',
-                              style: const TextStyle(fontSize: 18)),
+                              style: const TextStyle(fontSize: 20)),
                           const SizedBox(width: 8),
                           Expanded(
                             child: Text(c['chakra_name'] as String? ?? '',
                                 style: const TextStyle(
-                                    color: Colors.white70, fontSize: 13)),
+                                    color: Colors.white70, fontSize: 14)),
                           ),
                           Text(score > 0 ? '$score' : '–',
                               style: TextStyle(
                                   color: score > 0 ? color : Colors.white38,
                                   fontWeight: FontWeight.w600,
-                                  fontSize: 13)),
+                                  fontSize: 14)),
                         ]),
                         const SizedBox(height: 4),
                         ClipRRect(
@@ -518,11 +518,11 @@ class _ScanTabState extends State<_ScanTab> {
                   enabled: !saving && !saved,
                   maxLines: 3,
                   minLines: 2,
-                  style: const TextStyle(color: Colors.white, fontSize: 13),
+                  style: const TextStyle(color: Colors.white, fontSize: 14),
                   decoration: InputDecoration(
                     hintText: 'Notiz dazu (freiwillig) …',
                     hintStyle:
-                        const TextStyle(color: Colors.white38, fontSize: 13),
+                        const TextStyle(color: Colors.white38, fontSize: 14),
                     filled: true,
                     fillColor: Colors.white.withValues(alpha: 0.06),
                     border: WBInsetBorder(
@@ -647,16 +647,16 @@ class _PrimaryChakraCard extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 const Text('Hauptblockade',
-                    style: TextStyle(color: Colors.white70, fontSize: 12)),
+                    style: TextStyle(color: Colors.white70, fontSize: 14)),
                 const SizedBox(height: 2),
                 Text(chakra['chakra_name'] as String? ?? '',
                     style: const TextStyle(
                         color: Colors.white,
-                        fontSize: 18,
+                        fontSize: 20,
                         fontWeight: FontWeight.bold)),
                 const SizedBox(height: 2),
                 Text('Punkte: $score',
-                    style: TextStyle(color: color, fontSize: 13)),
+                    style: TextStyle(color: color, fontSize: 14)),
               ],
             ),
           ),
@@ -841,12 +841,12 @@ class _HistoryTabState extends State<_HistoryTab> {
                         Text(meta?['chakra_name'] as String? ?? 'Scan',
                             style: const TextStyle(
                                 color: Colors.white,
-                                fontSize: 15,
+                                fontSize: 16,
                                 fontWeight: FontWeight.w600)),
                         const SizedBox(height: 2),
                         Text(_formatDate(r['scanned_at'] as String),
                             style: const TextStyle(
-                                color: Colors.white54, fontSize: 11)),
+                                color: Colors.white54, fontSize: 14)),
                       ],
                     ),
                   ),
@@ -861,7 +861,7 @@ class _HistoryTabState extends State<_HistoryTab> {
                 Text(
                     '$count Symptom(e) • Scores: ${scores.entries.map((e) => '${e.key}:${e.value}').join(' ')}',
                     style:
-                        const TextStyle(color: Colors.white54, fontSize: 11)),
+                        const TextStyle(color: Colors.white54, fontSize: 14)),
                 if (notes != null && notes.isNotEmpty) ...[
                   const SizedBox(height: 8),
                   Container(
@@ -874,7 +874,7 @@ class _HistoryTabState extends State<_HistoryTab> {
                             color: Colors.white.withValues(alpha: 0.15))),
                     child: Text(notes,
                         style: const TextStyle(
-                            color: Colors.white70, fontSize: 12)),
+                            color: Colors.white70, fontSize: 14)),
                   ),
                 ],
               ],
@@ -1056,11 +1056,11 @@ class _InfoTab extends StatelessWidget {
                       Text('${c['nr']}. ${c['name']}',
                           style: const TextStyle(
                               color: Colors.white,
-                              fontSize: 15,
+                              fontSize: 16,
                               fontWeight: FontWeight.w600)),
                       const SizedBox(height: 2),
                       Text(c['sanskrit'] as String,
-                          style: TextStyle(color: color, fontSize: 11)),
+                          style: TextStyle(color: color, fontSize: 14)),
                     ],
                   ),
                 ),
@@ -1114,11 +1114,11 @@ class _InfoRow extends StatelessWidget {
           SizedBox(
             width: 72,
             child: Text(label,
-                style: const TextStyle(color: Colors.white54, fontSize: 12)),
+                style: const TextStyle(color: Colors.white54, fontSize: 14)),
           ),
           Expanded(
             child: Text(value,
-                style: const TextStyle(color: Colors.white, fontSize: 13)),
+                style: const TextStyle(color: Colors.white, fontSize: 14)),
           ),
         ],
       ),
@@ -1146,11 +1146,11 @@ class _InfoBlock extends StatelessWidget {
         children: [
           Text(title,
               style: TextStyle(
-                  color: color, fontSize: 12, fontWeight: FontWeight.w600)),
+                  color: color, fontSize: 14, fontWeight: FontWeight.w600)),
           const SizedBox(height: 4),
           Text(text,
               style: const TextStyle(
-                  color: Colors.white70, fontSize: 12, height: 1.35)),
+                  color: Colors.white70, fontSize: 14, height: 1.35)),
         ],
       ),
     );

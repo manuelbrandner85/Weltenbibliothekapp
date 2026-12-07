@@ -100,7 +100,7 @@ class _SimplePieChartState extends State<SimplePieChart>
                 Text(
                   '${entry.key} ($percentage%)',
                   style: const TextStyle(
-                    fontSize: 13,
+                    fontSize: 14,
                     fontWeight: FontWeight.w500,
                   ),
                 ),
@@ -238,7 +238,7 @@ class _SimpleLineChartState extends State<SimpleLineChart>
           Text(
             widget.yAxisLabel!,
             style: TextStyle(
-              fontSize: 12,
+              fontSize: 14,
               fontWeight: FontWeight.w600,
               color: (isDark ? Colors.white : Colors.black87)
                   .withValues(alpha: 0.6),
@@ -476,7 +476,7 @@ class ActivityHeatmap extends StatelessWidget {
             Text(
               'Weniger',
               style: TextStyle(
-                fontSize: 11,
+                fontSize: 14,
                 color: (isDark ? Colors.white : Colors.black87)
                     .withValues(alpha: 0.5),
               ),
@@ -497,7 +497,7 @@ class ActivityHeatmap extends StatelessWidget {
             Text(
               'Mehr',
               style: TextStyle(
-                fontSize: 11,
+                fontSize: 14,
                 color: (isDark ? Colors.white : Colors.black87)
                     .withValues(alpha: 0.5),
               ),
@@ -618,7 +618,7 @@ class _AnimatedCounterCardState extends State<AnimatedCounterCard>
           Text(
             widget.title,
             style: TextStyle(
-              fontSize: 13,
+              fontSize: 14,
               color: Colors.grey[600],
               fontWeight: FontWeight.w500,
             ),
@@ -700,7 +700,7 @@ class CategoryPieChart extends StatelessWidget {
             Text(
               'Lies ein paar Artikel, um Statistiken zu sehen!',
               style: TextStyle(
-                fontSize: 12,
+                fontSize: 14,
                 color: Colors.grey[500],
               ),
               textAlign: TextAlign.center,
@@ -882,7 +882,7 @@ class StreakHeatmap extends StatelessWidget {
             Text(
               'Weniger',
               style: TextStyle(
-                fontSize: 11,
+                fontSize: 14,
                 color: Colors.grey[600],
               ),
             ),
@@ -902,7 +902,7 @@ class StreakHeatmap extends StatelessWidget {
             Text(
               'Mehr',
               style: TextStyle(
-                fontSize: 11,
+                fontSize: 14,
                 color: Colors.grey[600],
               ),
             ),
@@ -916,7 +916,7 @@ class StreakHeatmap extends StatelessWidget {
     return Text(
       label,
       style: TextStyle(
-        fontSize: 10,
+        fontSize: 12,
         color: Colors.grey[600],
         fontWeight: FontWeight.w500,
       ),

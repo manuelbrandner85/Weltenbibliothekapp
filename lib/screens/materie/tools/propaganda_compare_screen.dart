@@ -132,7 +132,7 @@ class _PropagandaCompareScreenState extends State<PropagandaCompareScreen> {
 
   Widget _field(TextEditingController c, String label) => TextField(
         controller: c,
-        style: const TextStyle(color: _ink, fontSize: 15, height: 1.4),
+        style: const TextStyle(color: _ink, fontSize: 16, height: 1.4),
         minLines: 3,
         maxLines: 7,
         maxLength: _maxChars,
@@ -152,12 +152,12 @@ class _PropagandaCompareScreenState extends State<PropagandaCompareScreen> {
           children: [
             Text(title,
                 style: const TextStyle(
-                    color: _ink, fontSize: 17, fontWeight: FontWeight.w600)),
+                    color: _ink, fontSize: 16, fontWeight: FontWeight.w600)),
             if (r.core.isNotEmpty) ...[
               const SizedBox(height: 8),
               Text(r.core,
                   style:
-                      const TextStyle(color: _ink, fontSize: 15, height: 1.45)),
+                      const TextStyle(color: _ink, fontSize: 16, height: 1.45)),
             ],
             if (r.means.isEmpty)
               const Padding(
@@ -174,13 +174,13 @@ class _PropagandaCompareScreenState extends State<PropagandaCompareScreen> {
                     Text(m.name,
                         style: const TextStyle(
                             color: Color(0xFFEB6965),
-                            fontSize: 15,
+                            fontSize: 16,
                             fontWeight: FontWeight.w600)),
                     const SizedBox(height: 3),
                     Text('„${m.quote}“',
                         style: const TextStyle(
                             color: _ink,
-                            fontSize: 15,
+                            fontSize: 16,
                             fontStyle: FontStyle.italic,
                             height: 1.4)),
                     if (m.effect.isNotEmpty)
@@ -225,17 +225,17 @@ class _PropagandaCompareScreenState extends State<PropagandaCompareScreen> {
           if (_error != null)
             _card(Text(_error!,
                 style:
-                    const TextStyle(color: Color(0xFFFFB4A9), fontSize: 15))),
+                    const TextStyle(color: Color(0xFFFFB4A9), fontSize: 16))),
           if (_difference.isNotEmpty && _results.length == 2)
             _card(Text(_difference,
                 style:
-                    const TextStyle(color: _ink, fontSize: 15, height: 1.45))),
+                    const TextStyle(color: _ink, fontSize: 16, height: 1.45))),
           for (var i = 0; i < _results.length; i++)
             _result(i == 0 ? 'Erster Text' : 'Zweiter Text', _results[i]),
           const Text(
             'Die Texte werden zum Auswerten an eine KI geschickt. Sie kann sich '
             'irren. Gezeigt werden nur Stellen, die wirklich im Text stehen.',
-            style: TextStyle(color: _inkSoft, fontSize: 13, height: 1.4),
+            style: TextStyle(color: _inkSoft, fontSize: 14, height: 1.4),
           ),
         ],
       ),

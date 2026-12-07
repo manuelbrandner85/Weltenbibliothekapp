@@ -204,7 +204,7 @@ class _AchievementUnlockDialogState extends State<AchievementUnlockDialog>
                               'Achievement freigeschaltet',
                               style: TextStyle(
                                 color: rarityColor,
-                                fontSize: 12,
+                                fontSize: 14,
                                 fontWeight: FontWeight.bold,
                                 letterSpacing: 0,
                               ),
@@ -279,7 +279,7 @@ class _AchievementUnlockDialogState extends State<AchievementUnlockDialog>
                           _getRarityName(),
                           style: TextStyle(
                             color: rarityColor,
-                            fontSize: 12,
+                            fontSize: 14,
                             fontWeight: FontWeight.bold,
                             letterSpacing: 0,
                           ),
@@ -352,7 +352,7 @@ class _AchievementUnlockDialogState extends State<AchievementUnlockDialog>
                           child: const Text(
                             'Weiter',
                             style: TextStyle(
-                              fontSize: 18,
+                              fontSize: 20,
                               fontWeight: FontWeight.bold,
                               letterSpacing: 0,
                             ),
@@ -515,7 +515,7 @@ class _AchievementToastState extends State<AchievementToast>
                             'Achievement',
                             style: TextStyle(
                               color: Colors.amber,
-                              fontSize: 12,
+                              fontSize: 14,
                               fontWeight: FontWeight.bold,
                             ),
                           ),
@@ -550,7 +550,7 @@ class _AchievementToastState extends State<AchievementToast>
                     '+${widget.achievement.xpReward}',
                     style: const TextStyle(
                       color: Colors.amber,
-                      fontSize: 12,
+                      fontSize: 14,
                       fontWeight: FontWeight.bold,
                     ),
                   ),

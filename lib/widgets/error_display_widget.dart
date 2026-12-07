@@ -152,7 +152,7 @@ class ErrorDisplayWidget extends StatelessWidget {
                       child: Text(
                         'Tipp: Überprüfe deine WLAN- oder Mobile Datenverbindung',
                         style: TextStyle(
-                          fontSize: 12,
+                          fontSize: 14,
                           color: Colors.white.withValues(alpha: 0.8),
                         ),
                       ),

@@ -128,7 +128,7 @@ class _ResearchFiltersWidgetState extends State<ResearchFiltersWidget> {
         '$count',
         style: const TextStyle(
           color: Colors.black,
-          fontSize: 12,
+          fontSize: 14,
           fontWeight: FontWeight.bold,
         ),
       ),
@@ -393,7 +393,7 @@ class _ResearchFiltersWidgetState extends State<ResearchFiltersWidget> {
           label,
           style: TextStyle(
             color: isSelected ? Colors.white : color,
-            fontSize: 13,
+            fontSize: 14,
             fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
           ),
         ),

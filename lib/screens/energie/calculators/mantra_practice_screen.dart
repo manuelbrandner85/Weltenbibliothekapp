@@ -232,20 +232,7 @@ class _MantraPracticeScreenState extends State<MantraPracticeScreen>
       extendBodyBehindAppBar: true,
       appBar: WBGlassAppBar(
         world: WBWorld.energie,
-        titleWidget: ShaderMask(
-          shaderCallback: (rect) => const LinearGradient(
-            colors: [_primary, _accent],
-          ).createShader(rect),
-          child: const Text(
-            'Mantra-Praxis',
-            style: TextStyle(
-              fontSize: 17,
-              fontWeight: FontWeight.w800,
-              letterSpacing: 0,
-              color: Colors.white,
-            ),
-          ),
-        ),
+        title: 'Mantra-Praxis',
       ),
       body: AnimatedBuilder(
         animation: _bgCtrl,
@@ -374,7 +361,7 @@ class _MantraPracticeScreenState extends State<MantraPracticeScreen>
                 Text('Tagesmantra · ${_weekdayName(day)}',
                     style: TextStyle(
                         color: Colors.white70,
-                        fontSize: 9,
+                        fontSize: 12,
                         letterSpacing: 0,
                         fontWeight: FontWeight.bold)),
                 Text(dayMantra.translit,
@@ -393,7 +380,7 @@ class _MantraPracticeScreenState extends State<MantraPracticeScreen>
               minimumSize: const Size(60, 32),
             ),
             child: const Text('Wählen',
-                style: TextStyle(color: _primary, fontSize: 11)),
+                style: TextStyle(color: _primary, fontSize: 14)),
           ),
         ],
       ),
@@ -464,7 +451,7 @@ class _MantraPracticeScreenState extends State<MantraPracticeScreen>
               Text(m.translit,
                   style: const TextStyle(
                       color: Colors.white,
-                      fontSize: 18,
+                      fontSize: 20,
                       fontWeight: FontWeight.w600,
                       letterSpacing: 0)),
               const SizedBox(height: 8),
@@ -533,7 +520,7 @@ class _MantraPracticeScreenState extends State<MantraPracticeScreen>
                   Text('108-Mala-Counter',
                       style: TextStyle(
                           color: wbReadable(_accent),
-                          fontSize: 10,
+                          fontSize: 12,
                           letterSpacing: 0,
                           fontWeight: FontWeight.bold)),
                   if (_beadCount > 0)
@@ -592,7 +579,7 @@ class _MantraPracticeScreenState extends State<MantraPracticeScreen>
                         const Text('Tap',
                             style: TextStyle(
                                 color: Colors.white60,
-                                fontSize: 9,
+                                fontSize: 12,
                                 letterSpacing: 0)),
                       ],
                     ),
@@ -614,7 +601,7 @@ class _MantraPracticeScreenState extends State<MantraPracticeScreen>
                 rounds == 0
                     ? 'Erste Runde aktiv'
                     : '$rounds vollständige Runde${rounds == 1 ? "" : "n"} abgeschlossen',
-                style: const TextStyle(color: Colors.white70, fontSize: 11),
+                style: const TextStyle(color: Colors.white70, fontSize: 14),
               ),
             ],
           ),
@@ -630,7 +617,7 @@ class _MantraPracticeScreenState extends State<MantraPracticeScreen>
         Text('Alle 8 Mantras',
             style: TextStyle(
                 color: Colors.white.withValues(alpha: 0.7),
-                fontSize: 10,
+                fontSize: 12,
                 letterSpacing: 0,
                 fontWeight: FontWeight.bold)),
         const SizedBox(height: 10),
@@ -662,7 +649,7 @@ class _MantraPracticeScreenState extends State<MantraPracticeScreen>
                         color: _selected?.id == m.id
                             ? Colors.white
                             : Colors.white70,
-                        fontSize: 12,
+                        fontSize: 14,
                         fontWeight: FontWeight.w600,
                       )),
                 ),
@@ -683,7 +670,7 @@ class _MantraPracticeScreenState extends State<MantraPracticeScreen>
         border: Border.all(color: Colors.white.withValues(alpha: 0.15)),
       ),
       child: Text(text,
-          style: const TextStyle(color: Colors.white70, fontSize: 10)),
+          style: const TextStyle(color: Colors.white70, fontSize: 12)),
     );
   }
 

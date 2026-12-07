@@ -227,7 +227,7 @@ class _GuildChallengeScreenState extends State<GuildChallengeScreen> {
           children: [
             Text(
               'Aktueller Wert (Ziel: $goalValue)',
-              style: const TextStyle(color: Colors.white70, fontSize: 13),
+              style: const TextStyle(color: Colors.white70, fontSize: 14),
             ),
             const SizedBox(height: 12),
             TextField(
@@ -337,7 +337,7 @@ class _GuildChallengeScreenState extends State<GuildChallengeScreen> {
                   icon: const Icon(Icons.add_chart),
                   label: const Text(
                     'Fortschritt melden',
-                    style: TextStyle(fontWeight: FontWeight.bold, fontSize: 15),
+                    style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
                   ),
                 ),
               ),
@@ -427,7 +427,7 @@ class _GuildChallengeScreenState extends State<GuildChallengeScreen> {
                               challengeLabel(type),
                               style: TextStyle(
                                 color: typeColor,
-                                fontSize: 12,
+                                fontSize: 14,
                                 fontWeight: FontWeight.w600,
                               ),
                             ),
@@ -454,7 +454,7 @@ class _GuildChallengeScreenState extends State<GuildChallengeScreen> {
                               '+$rewardXp XP',
                               style: const TextStyle(
                                 color: Color(0xFFF9A825),
-                                fontSize: 12,
+                                fontSize: 14,
                                 fontWeight: FontWeight.bold,
                               ),
                             ),
@@ -484,7 +484,7 @@ class _GuildChallengeScreenState extends State<GuildChallengeScreen> {
                         '${_formatDate(ch['start_date']?.toString())} – '
                         '${_formatDate(ch['end_date']?.toString())}',
                         style: const TextStyle(
-                            color: Colors.white54, fontSize: 12),
+                            color: Colors.white54, fontSize: 14),
                       ),
                     ],
                   ),
@@ -511,7 +511,7 @@ class _GuildChallengeScreenState extends State<GuildChallengeScreen> {
                       'Beschreibung',
                       style: TextStyle(
                         color: Colors.white54,
-                        fontSize: 11,
+                        fontSize: 14,
                         fontWeight: FontWeight.w600,
                         letterSpacing: 0,
                       ),
@@ -551,7 +551,7 @@ class _GuildChallengeScreenState extends State<GuildChallengeScreen> {
                         'Mein Fortschritt',
                         style: TextStyle(
                           color: Colors.white54,
-                          fontSize: 11,
+                          fontSize: 14,
                           fontWeight: FontWeight.w600,
                           letterSpacing: 0,
                         ),
@@ -577,7 +577,7 @@ class _GuildChallengeScreenState extends State<GuildChallengeScreen> {
                                 'Abgeschlossen',
                                 style: TextStyle(
                                   color: Color(0xFF4CAF50),
-                                  fontSize: 11,
+                                  fontSize: 14,
                                   fontWeight: FontWeight.bold,
                                 ),
                               ),
@@ -619,7 +619,7 @@ class _GuildChallengeScreenState extends State<GuildChallengeScreen> {
                   const SizedBox(height: 6),
                   Text(
                     '${(myProgressFraction * 100).toStringAsFixed(0)} % erreicht',
-                    style: const TextStyle(color: Colors.white38, fontSize: 11),
+                    style: const TextStyle(color: Colors.white38, fontSize: 14),
                   ),
                 ],
               ),
@@ -633,7 +633,7 @@ class _GuildChallengeScreenState extends State<GuildChallengeScreen> {
                 'Gilden-Fortschritt',
                 style: TextStyle(
                   color: Colors.white54,
-                  fontSize: 11,
+                  fontSize: 14,
                   fontWeight: FontWeight.w600,
                   letterSpacing: 0,
                 ),
@@ -705,7 +705,7 @@ class _GuildChallengeScreenState extends State<GuildChallengeScreen> {
                         isMe ? '$username (ich)' : username,
                         style: TextStyle(
                           color: isMe ? _accent : Colors.white,
-                          fontSize: 13,
+                          fontSize: 14,
                           fontWeight:
                               isMe ? FontWeight.bold : FontWeight.normal,
                         ),
@@ -738,7 +738,7 @@ class _GuildChallengeScreenState extends State<GuildChallengeScreen> {
           // Wert
           Text(
             '$currentValue/$goalValue',
-            style: const TextStyle(color: Colors.white38, fontSize: 11),
+            style: const TextStyle(color: Colors.white38, fontSize: 14),
           ),
         ],
       ),

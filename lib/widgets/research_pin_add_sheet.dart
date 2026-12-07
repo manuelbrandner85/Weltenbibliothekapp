@@ -134,7 +134,7 @@ class _PinFormState extends State<_PinForm> {
                 'Recherche-Pin setzen',
                 style: TextStyle(
                   color: Colors.white,
-                  fontSize: 17,
+                  fontSize: 16,
                   fontWeight: FontWeight.w700,
                 ),
               ),
@@ -144,7 +144,7 @@ class _PinFormState extends State<_PinForm> {
           Text(
             '${widget.lat.toStringAsFixed(4)}, ${widget.lng.toStringAsFixed(4)}',
             style: TextStyle(
-                color: Colors.white.withValues(alpha: 0.55), fontSize: 11),
+                color: Colors.white.withValues(alpha: 0.55), fontSize: 14),
           ),
           const SizedBox(height: 16),
           TextField(

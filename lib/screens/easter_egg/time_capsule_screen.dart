@@ -125,7 +125,7 @@ class _TimeCapsuleScreenState extends State<TimeCapsuleScreen> {
                 SizedBox(width: 8),
                 Text('NACHRICHT VON FRÜHER',
                     style: TextStyle(
-                        color: _gold, fontSize: 13, letterSpacing: 2)),
+                        color: _gold, fontSize: 14, letterSpacing: 2)),
               ]),
               content: Column(
                   mainAxisSize: MainAxisSize.min,
@@ -134,11 +134,11 @@ class _TimeCapsuleScreenState extends State<TimeCapsuleScreen> {
                     Text(
                         'Versiegelt am ${_fmt(c.sealedAt)} (vor ${DateTime.now().difference(c.sealedAt).inDays}d)',
                         style: const TextStyle(
-                            color: Colors.white54, fontSize: 11)),
+                            color: Colors.white54, fontSize: 14)),
                     const SizedBox(height: 14),
                     Text(c.message,
                         style: const TextStyle(
-                            color: Colors.white, fontSize: 15, height: 1.6)),
+                            color: Colors.white, fontSize: 16, height: 1.6)),
                   ]),
               actions: [
                 TextButton(
@@ -166,16 +166,7 @@ class _TimeCapsuleScreenState extends State<TimeCapsuleScreen> {
       extendBodyBehindAppBar: true,
       appBar: WBGlassAppBar(
         world: WBWorld.neutral,
-        titleWidget: ShaderMask(
-          shaderCallback: (r) =>
-              const LinearGradient(colors: [_gold, _primary]).createShader(r),
-          child: const Text('TIME-CAPSULE',
-              style: TextStyle(
-                  color: Colors.white,
-                  fontSize: 14,
-                  fontWeight: FontWeight.w900,
-                  letterSpacing: 3)),
-        ),
+        title: 'Zeitkapsel',
       ),
       body: Stack(fit: StackFit.expand, children: [
         Container(
@@ -209,7 +200,7 @@ class _TimeCapsuleScreenState extends State<TimeCapsuleScreen> {
                             const Text('NACHRICHT AN DICH SELBST',
                                 style: TextStyle(
                                     color: _gold,
-                                    fontSize: 10,
+                                    fontSize: 12,
                                     letterSpacing: 2,
                                     fontWeight: FontWeight.w700)),
                             const SizedBox(height: 8),
@@ -218,7 +209,7 @@ class _TimeCapsuleScreenState extends State<TimeCapsuleScreen> {
                               maxLines: 4,
                               maxLength: 1000,
                               style: const TextStyle(
-                                  color: Colors.white, fontSize: 13),
+                                  color: Colors.white, fontSize: 14),
                               decoration: InputDecoration(
                                 hintText:
                                     'Was möchtest du deinem zukünftigen Selbst sagen?',
@@ -227,7 +218,7 @@ class _TimeCapsuleScreenState extends State<TimeCapsuleScreen> {
                                 filled: true,
                                 fillColor: Colors.white.withValues(alpha: 0.04),
                                 counterStyle: const TextStyle(
-                                    color: Colors.white24, fontSize: 9),
+                                    color: Colors.white24, fontSize: 12),
                                 border: OutlineInputBorder(
                                     borderRadius: BorderRadius.circular(10),
                                     borderSide: BorderSide.none),
@@ -236,7 +227,7 @@ class _TimeCapsuleScreenState extends State<TimeCapsuleScreen> {
                             Row(children: [
                               const Text('Öffnen in:',
                                   style: TextStyle(
-                                      color: Colors.white60, fontSize: 11)),
+                                      color: Colors.white60, fontSize: 14)),
                               const SizedBox(width: 8),
                               ...[1, 3, 6, 12].map((m) {
                                 final sel = m == _months;
@@ -266,7 +257,7 @@ class _TimeCapsuleScreenState extends State<TimeCapsuleScreen> {
                                               color: sel
                                                   ? Colors.white
                                                   : Colors.white60,
-                                              fontSize: 11,
+                                              fontSize: 14,
                                               fontWeight: FontWeight.w600)),
                                     ),
                                   ),
@@ -300,7 +291,7 @@ class _TimeCapsuleScreenState extends State<TimeCapsuleScreen> {
                 const Text('🔓 BEREIT ZUM ÖFFNEN',
                     style: TextStyle(
                         color: _gold,
-                        fontSize: 10,
+                        fontSize: 12,
                         letterSpacing: 2,
                         fontWeight: FontWeight.w700)),
                 const SizedBox(height: 6),
@@ -311,7 +302,7 @@ class _TimeCapsuleScreenState extends State<TimeCapsuleScreen> {
                 Text('⏳ VERSIEGELT (${pending.length})',
                     style: TextStyle(
                         color: _primary.withValues(alpha: 0.8),
-                        fontSize: 10,
+                        fontSize: 12,
                         letterSpacing: 2,
                         fontWeight: FontWeight.w700)),
                 const SizedBox(height: 6),
@@ -322,7 +313,7 @@ class _TimeCapsuleScreenState extends State<TimeCapsuleScreen> {
                 Text('📂 GEÖFFNET (${opened.length})',
                     style: const TextStyle(
                         color: Colors.white38,
-                        fontSize: 10,
+                        fontSize: 12,
                         letterSpacing: 2,
                         fontWeight: FontWeight.w700)),
                 const SizedBox(height: 6),
@@ -372,7 +363,7 @@ class _TimeCapsuleScreenState extends State<TimeCapsuleScreen> {
                                     : 'Versiegelte Nachricht'),
                             style: TextStyle(
                                 color: opened ? Colors.white60 : col,
-                                fontSize: 12,
+                                fontSize: 14,
                                 fontWeight: FontWeight.w600),
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis),
@@ -384,7 +375,7 @@ class _TimeCapsuleScreenState extends State<TimeCapsuleScreen> {
                                     ? 'geöffnet am ${_fmt(c.openAt)}'
                                     : 'öffnet in ${daysLeft}d (${_fmt(c.openAt)})',
                             style: const TextStyle(
-                                color: Colors.white38, fontSize: 10)),
+                                color: Colors.white38, fontSize: 12)),
                       ]),
                 ),
               ]),

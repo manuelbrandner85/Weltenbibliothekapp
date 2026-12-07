@@ -316,7 +316,7 @@ class _WebAdminPanelState extends State<WebAdminPanel>
         child: Text(
           '$count',
           style: const TextStyle(
-              fontSize: 10, fontWeight: FontWeight.bold, color: Colors.white),
+              fontSize: 12, fontWeight: FontWeight.bold, color: Colors.white),
         ),
       );
 
@@ -356,7 +356,7 @@ class _WebAdminPanelState extends State<WebAdminPanel>
             Icon(emptyIcon, color: Colors.white24, size: 56),
             const SizedBox(height: 16),
             Text(emptyText,
-                style: const TextStyle(color: Colors.white38, fontSize: 15)),
+                style: const TextStyle(color: Colors.white38, fontSize: 16)),
           ],
         ),
       );
@@ -491,7 +491,7 @@ class _UserCard extends StatelessWidget {
                     const SizedBox(height: 2),
                     Text(subtitle,
                         style: const TextStyle(
-                            color: Colors.white38, fontSize: 11)),
+                            color: Colors.white38, fontSize: 14)),
                   ],
                 ),
               ),
@@ -522,7 +522,7 @@ class _UserCard extends StatelessWidget {
                       ),
                       child: Text(primaryLabel,
                           style: const TextStyle(
-                              fontWeight: FontWeight.bold, fontSize: 13)),
+                              fontWeight: FontWeight.bold, fontSize: 14)),
                     ),
                   ),
                   if (onSecondary != null) const SizedBox(width: 8),
@@ -540,7 +540,7 @@ class _UserCard extends StatelessWidget {
                             WBSlabShape(borderRadius: BorderRadius.circular(8)),
                       ),
                       child: Text(secondaryLabel,
-                          style: const TextStyle(fontSize: 13)),
+                          style: const TextStyle(fontSize: 14)),
                     ),
                   ),
               ],

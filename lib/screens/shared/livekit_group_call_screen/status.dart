@@ -47,7 +47,7 @@ class _StatusView extends StatelessWidget {
               textAlign: TextAlign.center,
               style: const TextStyle(
                 color: Colors.white,
-                fontSize: 17,
+                fontSize: 16,
                 fontWeight: FontWeight.bold,
                 letterSpacing: -0.2,
               ),
@@ -58,7 +58,7 @@ class _StatusView extends StatelessWidget {
               textAlign: TextAlign.center,
               style: TextStyle(
                 color: WbDesign.textTertiary,
-                fontSize: 13,
+                fontSize: 14,
                 height: 1.5,
               ),
             ),

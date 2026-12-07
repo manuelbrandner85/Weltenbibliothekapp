@@ -31,19 +31,19 @@ class OpenOwnershipCard extends StatelessWidget {
           const Text('Wirtschaftlich Berechtigte',
               style: TextStyle(
                   color: Colors.white70,
-                  fontSize: 11,
+                  fontSize: 14,
                   letterSpacing: 0,
                   fontWeight: FontWeight.bold)),
           const Spacer(),
           if (items.isNotEmpty)
             Text(kbCount(items),
                 style: TextStyle(
-                    color: Colors.white.withValues(alpha: 0.5), fontSize: 11)),
+                    color: Colors.white.withValues(alpha: 0.5), fontSize: 14)),
         ]),
         const SizedBox(height: 4),
         Text('LittleSis · Eigentümer und Beteiligungen',
             style: TextStyle(
-                color: Colors.white.withValues(alpha: 0.45), fontSize: 11)),
+                color: Colors.white.withValues(alpha: 0.45), fontSize: 14)),
         const SizedBox(height: 14),
         if (loading)
           const Center(
@@ -100,7 +100,7 @@ class OpenOwnershipCard extends StatelessWidget {
                   child: Text(e.name,
                       style: const TextStyle(
                           color: Colors.white,
-                          fontSize: 12,
+                          fontSize: 14,
                           fontWeight: FontWeight.w600))),
             ]),
             if (e.jurisdiction.isNotEmpty) ...[
@@ -108,14 +108,14 @@ class OpenOwnershipCard extends StatelessWidget {
               Text(e.jurisdiction,
                   style: TextStyle(
                       color: Colors.white.withValues(alpha: 0.55),
-                      fontSize: 10)),
+                      fontSize: 12)),
             ],
             if (e.controlChain.isNotEmpty) ...[
               const SizedBox(height: 4),
               KbExpandableText(e.controlChain,
                   style: TextStyle(
                       color: Colors.white.withValues(alpha: 0.55),
-                      fontSize: 11,
+                      fontSize: 14,
                       height: 1.4),
                   maxLines: 3),
             ],

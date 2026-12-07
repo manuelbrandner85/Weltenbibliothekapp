@@ -249,7 +249,7 @@ class _WorldOnboardingScreenState extends State<WorldOnboardingScreen>
                           borderRadius: BorderRadius.circular(28),
                         ),
                         textStyle: const TextStyle(
-                          fontSize: 17,
+                          fontSize: 16,
                           fontWeight: FontWeight.w600,
                           letterSpacing: 0.5,
                         ),

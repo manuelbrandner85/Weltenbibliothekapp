@@ -257,7 +257,7 @@ class _QuickProfileContentState extends State<_QuickProfileContent> {
                   name,
                   style: const TextStyle(
                     color: Colors.white,
-                    fontSize: 18,
+                    fontSize: 20,
                     fontWeight: FontWeight.w700,
                   ),
                   maxLines: 1,
@@ -282,7 +282,7 @@ class _QuickProfileContentState extends State<_QuickProfileContent> {
               padding: const EdgeInsets.only(top: 2),
               child: Text(
                 '@${widget.username}',
-                style: const TextStyle(color: Colors.white54, fontSize: 12),
+                style: const TextStyle(color: Colors.white54, fontSize: 14),
               ),
             ),
           const SizedBox(height: 10),
@@ -317,7 +317,7 @@ class _QuickProfileContentState extends State<_QuickProfileContent> {
                 overflow: TextOverflow.ellipsis,
                 style: TextStyle(
                   color: Colors.white.withValues(alpha: 0.75),
-                  fontSize: 13,
+                  fontSize: 14,
                   height: 1.4,
                 ),
               ),
@@ -384,7 +384,7 @@ class _QuickProfileContentState extends State<_QuickProfileContent> {
         label,
         style: TextStyle(
           color: color,
-          fontSize: 11,
+          fontSize: 14,
           fontWeight: FontWeight.w600,
         ),
       ),

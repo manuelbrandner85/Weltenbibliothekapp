@@ -308,19 +308,19 @@ class _CountryCompareToolState extends State<CountryCompareTool> {
           Text(label,
               style: const TextStyle(
                   color: _kMuted,
-                  fontSize: 10,
+                  fontSize: 12,
                   letterSpacing: 0,
                   fontWeight: FontWeight.bold)),
           const SizedBox(height: 4),
           Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Expanded(
                 child: Text(va,
-                    style: const TextStyle(color: _kText, fontSize: 13))),
+                    style: const TextStyle(color: _kText, fontSize: 14))),
             const SizedBox(width: 12),
             Expanded(
                 child: Text(vb,
                     textAlign: TextAlign.right,
-                    style: const TextStyle(color: _kText, fontSize: 13))),
+                    style: const TextStyle(color: _kText, fontSize: 14))),
           ]),
           const SizedBox(height: 6),
           Container(height: 1, color: _kBorder),
@@ -359,14 +359,14 @@ class _CountryCompareToolState extends State<CountryCompareTool> {
             Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
           _card(Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             const Text('Zwei Länder vergleichen',
-                style: TextStyle(color: _kMuted, fontSize: 12)),
+                style: TextStyle(color: _kMuted, fontSize: 14)),
             const SizedBox(height: 10),
             Row(children: [
               Expanded(child: _input(_aCtrl, 'Deutschland')),
               const Padding(
                 padding: EdgeInsets.symmetric(horizontal: 8),
                 child:
-                    Text('vs', style: TextStyle(color: _kMuted, fontSize: 12)),
+                    Text('vs', style: TextStyle(color: _kMuted, fontSize: 14)),
               ),
               Expanded(child: _input(_bCtrl, 'Frankreich')),
             ]),
@@ -412,7 +412,7 @@ class _CountryCompareToolState extends State<CountryCompareTool> {
               Expanded(
                   child: Text(_error!,
                       style: const TextStyle(
-                          color: Color(0xFFEB6965), fontSize: 13))),
+                          color: Color(0xFFEB6965), fontSize: 14))),
             ])),
           if (ready)
             _card(
@@ -420,13 +420,13 @@ class _CountryCompareToolState extends State<CountryCompareTool> {
               Row(children: [
                 Expanded(
                   child: Row(children: [
-                    Text(_flagEmoji(_a), style: const TextStyle(fontSize: 22)),
+                    Text(_flagEmoji(_a), style: const TextStyle(fontSize: 20)),
                     const SizedBox(width: 6),
                     Expanded(
                       child: Text(_commonName(_a),
                           style: const TextStyle(
                               color: _kText,
-                              fontSize: 15,
+                              fontSize: 16,
                               fontWeight: FontWeight.bold)),
                     ),
                   ]),
@@ -439,11 +439,11 @@ class _CountryCompareToolState extends State<CountryCompareTool> {
                           textAlign: TextAlign.right,
                           style: const TextStyle(
                               color: _kText,
-                              fontSize: 15,
+                              fontSize: 16,
                               fontWeight: FontWeight.bold)),
                     ),
                     const SizedBox(width: 6),
-                    Text(_flagEmoji(_b), style: const TextStyle(fontSize: 22)),
+                    Text(_flagEmoji(_b), style: const TextStyle(fontSize: 20)),
                   ]),
                 ),
               ]),

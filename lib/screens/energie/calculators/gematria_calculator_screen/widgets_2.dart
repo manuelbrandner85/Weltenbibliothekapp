@@ -24,7 +24,7 @@ extension _Widgets2 on _GematriaCalculatorScreenState {
                   calc['name'] ?? '',
                   style: const TextStyle(
                     color: Colors.white,
-                    fontSize: 18,
+                    fontSize: 20,
                     fontWeight: FontWeight.bold,
                   ),
                 ),
@@ -54,7 +54,7 @@ extension _Widgets2 on _GematriaCalculatorScreenState {
           const SizedBox(height: 8),
           Text(
             _formatTimestamp(calc['timestamp']),
-            style: const TextStyle(color: Colors.white54, fontSize: 12),
+            style: const TextStyle(color: Colors.white54, fontSize: 14),
           ),
         ],
       ),
@@ -74,7 +74,7 @@ extension _Widgets2 on _GematriaCalculatorScreenState {
         label,
         style: TextStyle(
           color: color,
-          fontSize: 13,
+          fontSize: 14,
           fontWeight: FontWeight.bold,
         ),
       ),
@@ -100,7 +100,7 @@ extension _Widgets2 on _GematriaCalculatorScreenState {
           'Hebräische Umschrift: ${GematriaEngine.toHebrew(_calcName)}\n'
           'Buchstabe für Buchstabe übertragen. Eine andere Schreibweise ergibt einen anderen Wert.',
           style:
-              const TextStyle(color: Colors.white70, fontSize: 12, height: 1.5),
+              const TextStyle(color: Colors.white70, fontSize: 14, height: 1.5),
         ),
       ],
     );
@@ -269,13 +269,13 @@ extension _Widgets2 on _GematriaCalculatorScreenState {
         children: [
           Text(
             label,
-            style: const TextStyle(color: Colors.white70, fontSize: 13),
+            style: const TextStyle(color: Colors.white70, fontSize: 14),
           ),
           Text(
             value,
             style: const TextStyle(
               color: Color(0xFFE91E63),
-              fontSize: 13,
+              fontSize: 14,
               fontWeight: FontWeight.bold,
             ),
           ),
@@ -369,7 +369,7 @@ extension _Widgets2 on _GematriaCalculatorScreenState {
                     label,
                     style: const TextStyle(
                       color: Color(0xFFFFD700),
-                      fontSize: 12,
+                      fontSize: 14,
                       fontWeight: FontWeight.bold,
                     ),
                   ),
@@ -545,7 +545,7 @@ extension _Widgets2 on _GematriaCalculatorScreenState {
                     label,
                     style: const TextStyle(
                       color: Color(0xFFFFD700),
-                      fontSize: 12,
+                      fontSize: 14,
                       fontWeight: FontWeight.bold,
                     ),
                   ),
@@ -565,7 +565,7 @@ extension _Widgets2 on _GematriaCalculatorScreenState {
             '$calculation',
             style: const TextStyle(
               color: Colors.white70,
-              fontSize: 12,
+              fontSize: 14,
               fontStyle: FontStyle.italic,
             ),
           ),
@@ -666,7 +666,7 @@ extension _Widgets2 on _GematriaCalculatorScreenState {
                     'Verschlüsselte Nachricht:',
                     style: TextStyle(
                       color: Color(0xFFFFD700),
-                      fontSize: 12,
+                      fontSize: 14,
                       fontWeight: FontWeight.bold,
                     ),
                   ),
@@ -732,7 +732,7 @@ extension _Widgets2 on _GematriaCalculatorScreenState {
                   meaning,
                   style: const TextStyle(
                     color: Colors.white,
-                    fontSize: 13,
+                    fontSize: 14,
                   ),
                 ),
               ],
@@ -812,7 +812,7 @@ extension _Widgets2 on _GematriaCalculatorScreenState {
             'Dokumentiere deine Tage und entdecke Muster in deiner Lebensschwingung. Jeder Eintrag wird automatisch mit Gematria-Werten analysiert.',
             style: TextStyle(
               color: Colors.white.withValues(alpha: 0.7),
-              fontSize: 13,
+              fontSize: 14,
               height: 1.6,
             ),
           ),
@@ -846,7 +846,7 @@ extension _Widgets2 on _GematriaCalculatorScreenState {
                 // Mood Selector
                 const Text(
                   'Heutige Stimmung:',
-                  style: TextStyle(color: Colors.white70, fontSize: 12),
+                  style: TextStyle(color: Colors.white70, fontSize: 14),
                 ),
                 const SizedBox(height: 8),
                 Wrap(
@@ -871,7 +871,7 @@ extension _Widgets2 on _GematriaCalculatorScreenState {
                               color: _journalMood == mood.split(' ')[1]
                                   ? Colors.white
                                   : Colors.white70,
-                              fontSize: 11,
+                              fontSize: 14,
                             ),
                           ))
                       .toList(),
@@ -888,7 +888,7 @@ extension _Widgets2 on _GematriaCalculatorScreenState {
                     hintText: 'Was ist heute passiert? Wie fühlst du dich?',
                     hintStyle: TextStyle(
                         color: Colors.white.withValues(alpha: 0.5),
-                        fontSize: 13),
+                        fontSize: 14),
                     filled: true,
                     fillColor: const Color(0xFF0D0D0D).withValues(alpha: 0.5),
                     border: WBInsetBorder(
@@ -949,7 +949,7 @@ extension _Widgets2 on _GematriaCalculatorScreenState {
                     textAlign: TextAlign.center,
                     style: TextStyle(
                       color: Colors.white30,
-                      fontSize: 12,
+                      fontSize: 14,
                     ),
                   ),
                 ],
@@ -1000,7 +1000,7 @@ extension _Widgets2 on _GematriaCalculatorScreenState {
                                       entry['date'],
                                       style: const TextStyle(
                                         color: Color(0xFFFFD700),
-                                        fontSize: 11,
+                                        fontSize: 14,
                                         fontWeight: FontWeight.bold,
                                       ),
                                     ),
@@ -1008,7 +1008,7 @@ extension _Widgets2 on _GematriaCalculatorScreenState {
                                   const SizedBox(width: 8),
                                   Text(
                                     _getMoodEmoji(entry['mood']),
-                                    style: const TextStyle(fontSize: 18),
+                                    style: const TextStyle(fontSize: 20),
                                   ),
                                 ],
                               ),
@@ -1031,7 +1031,7 @@ extension _Widgets2 on _GematriaCalculatorScreenState {
                                       '${entry['totalVibration']}',
                                       style: const TextStyle(
                                         color: Colors.white,
-                                        fontSize: 12,
+                                        fontSize: 14,
                                         fontWeight: FontWeight.bold,
                                       ),
                                     ),
@@ -1053,7 +1053,7 @@ extension _Widgets2 on _GematriaCalculatorScreenState {
                             entry['text'],
                             style: const TextStyle(
                               color: Colors.white,
-                              fontSize: 13,
+                              fontSize: 14,
                               height: 1.5,
                             ),
                           ),

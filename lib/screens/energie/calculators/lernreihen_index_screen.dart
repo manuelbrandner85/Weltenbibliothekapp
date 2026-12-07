@@ -76,7 +76,7 @@ class _LernreihenIndexScreenState extends State<LernreihenIndexScreen> {
         backgroundColor: const Color(0xFF1B171F),
         title: const Row(
           children: [
-            Text('📚', style: TextStyle(fontSize: 22)),
+            Text('📚', style: TextStyle(fontSize: 20)),
             SizedBox(width: 10),
             Text(
               'Lernreihen',
@@ -159,7 +159,7 @@ class _LernreihenIndexScreenState extends State<LernreihenIndexScreen> {
             'beantworte die Reflexionsfrage, hake ab. Fortschritt bleibt lokal.',
             style: TextStyle(
               color: Colors.white.withValues(alpha: 0.65),
-              fontSize: 12,
+              fontSize: 14,
               height: 1.5,
             ),
           ),
@@ -168,7 +168,7 @@ class _LernreihenIndexScreenState extends State<LernreihenIndexScreen> {
             '$completed / $totalEntries Lektionen abgeschlossen',
             style: const TextStyle(
               color: Color(0xFF4DB6AC),
-              fontSize: 12,
+              fontSize: 14,
               fontWeight: FontWeight.w700,
             ),
           ),

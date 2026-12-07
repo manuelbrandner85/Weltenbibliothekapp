@@ -35,7 +35,7 @@ class AlephCard extends StatelessWidget {
             const Text('Investigativ-Archive',
                 style: TextStyle(
                     color: Colors.white70,
-                    fontSize: 11,
+                    fontSize: 14,
                     letterSpacing: 0,
                     fontWeight: FontWeight.bold)),
             const Spacer(),
@@ -43,13 +43,13 @@ class AlephCard extends StatelessWidget {
               Text(kbCount(documents),
                   style: TextStyle(
                       color: Colors.white.withValues(alpha: 0.5),
-                      fontSize: 11)),
+                      fontSize: 14)),
           ]),
           const SizedBox(height: 4),
           Text(
               'OCCRP Aleph · 300+ Leak-Sammlungen · FinCEN · LuxLeaks · Suisse Secrets',
               style: TextStyle(
-                  color: Colors.white.withValues(alpha: 0.45), fontSize: 11)),
+                  color: Colors.white.withValues(alpha: 0.45), fontSize: 14)),
           const SizedBox(height: 14),
           if (loading)
             _buildLoading()
@@ -111,7 +111,7 @@ class AlephCard extends StatelessWidget {
                 child: Text(d.name,
                     style: const TextStyle(
                         color: Colors.white,
-                        fontSize: 12,
+                        fontSize: 14,
                         fontWeight: FontWeight.w600)),
               ),
             ]),
@@ -129,7 +129,7 @@ class AlephCard extends StatelessWidget {
                   child: Text(d.collection,
                       style: const TextStyle(
                           color: _accent,
-                          fontSize: 9,
+                          fontSize: 12,
                           fontWeight: FontWeight.w700)),
                 ),
                 const SizedBox(width: 6),
@@ -138,13 +138,13 @@ class AlephCard extends StatelessWidget {
                 Text(d.country,
                     style: TextStyle(
                         color: Colors.white.withValues(alpha: 0.4),
-                        fontSize: 10)),
+                        fontSize: 12)),
               if (d.date != null) ...[
                 const SizedBox(width: 8),
                 Text(d.date!.length > 10 ? d.date!.substring(0, 10) : d.date!,
                     style: TextStyle(
                         color: Colors.white.withValues(alpha: 0.3),
-                        fontSize: 10)),
+                        fontSize: 12)),
               ],
             ]),
             if (d.summary != null && d.summary!.isNotEmpty) ...[
@@ -152,7 +152,7 @@ class AlephCard extends StatelessWidget {
               KbExpandableText(d.summary!,
                   style: TextStyle(
                       color: Colors.white.withValues(alpha: 0.55),
-                      fontSize: 11,
+                      fontSize: 14,
                       height: 1.4),
                   maxLines: 2),
             ],

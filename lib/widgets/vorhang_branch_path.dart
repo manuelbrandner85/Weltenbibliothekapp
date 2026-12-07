@@ -194,7 +194,7 @@ class _PathRow extends StatelessWidget {
                                 code,
                                 style: TextStyle(
                                   color: accent,
-                                  fontSize: 9,
+                                  fontSize: 12,
                                   fontWeight: FontWeight.w700,
                                   letterSpacing: 0,
                                 ),
@@ -217,7 +217,7 @@ class _PathRow extends StatelessWidget {
                                   'Boss',
                                   style: TextStyle(
                                     color: Colors.black,
-                                    fontSize: 9,
+                                    fontSize: 12,
                                     fontWeight: FontWeight.w900,
                                     letterSpacing: 0,
                                   ),
@@ -229,7 +229,7 @@ class _PathRow extends StatelessWidget {
                               '+$xp XP',
                               style: TextStyle(
                                 color: accent.withValues(alpha: 0.9),
-                                fontSize: 11,
+                                fontSize: 14,
                                 fontWeight: FontWeight.w700,
                               ),
                             ),
@@ -254,7 +254,7 @@ class _PathRow extends StatelessWidget {
                             overflow: TextOverflow.ellipsis,
                             style: TextStyle(
                               color: Colors.white.withValues(alpha: 0.45),
-                              fontSize: 11,
+                              fontSize: 14,
                             ),
                           ),
                         ],

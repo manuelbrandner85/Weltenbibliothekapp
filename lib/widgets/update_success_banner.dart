@@ -106,7 +106,7 @@ class _UpdateSuccessBannerState extends State<UpdateSuccessBanner>
                       _message,
                       style: const TextStyle(
                         color: Colors.white,
-                        fontSize: 13,
+                        fontSize: 14,
                         fontWeight: FontWeight.w600,
                       ),
                     ),

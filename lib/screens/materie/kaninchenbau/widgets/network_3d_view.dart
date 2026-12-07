@@ -185,7 +185,7 @@ class _Network3DViewState extends State<Network3DView>
                         color: Colors.white,
                         letterSpacing: 0,
                         fontWeight: FontWeight.bold,
-                        fontSize: 12,
+                        fontSize: 14,
                       )),
                   const Spacer(),
                   Container(
@@ -200,7 +200,7 @@ class _Network3DViewState extends State<Network3DView>
                       '${widget.nodes.length} Knoten',
                       style: const TextStyle(
                         color: Colors.white70,
-                        fontSize: 11,
+                        fontSize: 14,
                       ),
                     ),
                   ),
@@ -228,7 +228,7 @@ class _Network3DViewState extends State<Network3DView>
                     'Wischen = Drehen · Pinch = Zoom · Tap auf Knoten = Eintauchen',
                     style: TextStyle(
                       color: Colors.white.withValues(alpha: 0.7),
-                      fontSize: 11,
+                      fontSize: 14,
                       letterSpacing: 0.4,
                     ),
                   ),

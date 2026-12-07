@@ -72,7 +72,7 @@ class _AnnotationsCardState extends State<AnnotationsCard> {
                 'Community-Hinweise',
                 style: TextStyle(
                   color: Colors.white70,
-                  fontSize: 11,
+                  fontSize: 14,
                   letterSpacing: 0,
                   fontWeight: FontWeight.bold,
                 ),
@@ -91,7 +91,7 @@ class _AnnotationsCardState extends State<AnnotationsCard> {
             'Anonyme Whistleblower-Beiträge möglich',
             style: TextStyle(
               color: Colors.white.withValues(alpha: 0.45),
-              fontSize: 11,
+              fontSize: 14,
             ),
           ),
           const SizedBox(height: 14),
@@ -162,7 +162,7 @@ class _AnnotationsCardState extends State<AnnotationsCard> {
                 a.isAnonymous ? 'Anonym' : 'Mitglied',
                 style: TextStyle(
                   color: Colors.white.withValues(alpha: 0.6),
-                  fontSize: 11,
+                  fontSize: 14,
                   fontWeight: FontWeight.w600,
                 ),
               ),
@@ -171,7 +171,7 @@ class _AnnotationsCardState extends State<AnnotationsCard> {
                 _relTime(a.createdAt),
                 style: TextStyle(
                   color: Colors.white.withValues(alpha: 0.4),
-                  fontSize: 10,
+                  fontSize: 12,
                 ),
               ),
               const Spacer(),
@@ -183,7 +183,7 @@ class _AnnotationsCardState extends State<AnnotationsCard> {
             a.body,
             style: const TextStyle(
               color: Colors.white,
-              fontSize: 13,
+              fontSize: 14,
               height: 1.4,
             ),
           ),
@@ -209,7 +209,7 @@ class _AnnotationsCardState extends State<AnnotationsCard> {
                       overflow: TextOverflow.ellipsis,
                       style: TextStyle(
                         color: const Color(0xFFCE93D8).withValues(alpha: 0.9),
-                        fontSize: 11,
+                        fontSize: 14,
                       ),
                     ),
                   ),
@@ -262,7 +262,7 @@ class _AnnotationsCardState extends State<AnnotationsCard> {
         score >= 0 ? '+$score' : '$score',
         style: TextStyle(
           color: color,
-          fontSize: 11,
+          fontSize: 14,
           fontWeight: FontWeight.w700,
           fontFeatures: const [FontFeature.tabularFigures()],
         ),
@@ -373,7 +373,7 @@ class _AddAnnotationDialogState extends State<_AddAnnotationDialog> {
               onChanged: (v) => setState(() => _anon = v ?? false),
               title: const Text(
                 'Anonym posten (Whistleblower-Modus)',
-                style: TextStyle(color: Colors.white, fontSize: 13),
+                style: TextStyle(color: Colors.white, fontSize: 14),
               ),
               activeColor: KbDesign.goldAccent,
               controlAffinity: ListTileControlAffinity.leading,

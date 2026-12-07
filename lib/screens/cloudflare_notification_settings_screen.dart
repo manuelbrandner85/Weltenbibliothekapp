@@ -183,7 +183,7 @@ class _CloudflareNotificationSettingsScreenState
               'User ID: ${_pushService.getUserId()}',
               style: const TextStyle(
                 color: Colors.white,
-                fontSize: 12,
+                fontSize: 14,
                 fontFamily: 'monospace',
               ),
             ),
@@ -254,7 +254,7 @@ class _CloudflareNotificationSettingsScreenState
             'Themen abonnieren',
             style: TextStyle(
               color: Colors.white,
-              fontSize: 18,
+              fontSize: 20,
               fontWeight: FontWeight.bold,
             ),
           ),
@@ -319,7 +319,7 @@ class _CloudflareNotificationSettingsScreenState
             'Benachrichtigungsverlauf',
             style: TextStyle(
               color: Colors.white,
-              fontSize: 18,
+              fontSize: 20,
               fontWeight: FontWeight.bold,
             ),
           ),
@@ -374,7 +374,7 @@ class _CloudflareNotificationSettingsScreenState
                   const SizedBox(height: 8),
                   Text(
                     _formatTimestamp(notif['created_at']),
-                    style: TextStyle(color: Colors.grey[600], fontSize: 12),
+                    style: TextStyle(color: Colors.grey[600], fontSize: 14),
                   ),
                 ],
               ),

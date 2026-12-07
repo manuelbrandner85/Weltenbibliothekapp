@@ -299,7 +299,7 @@ class _ChakraScanScreenState extends State<ChakraScanScreen>
                   '21 Fragen · 7 Chakren · ~3 Minuten\n\nEntdecke welche Energiezentren aktiv sind\nund welche mehr Aufmerksamkeit brauchen.',
                   style: TextStyle(
                     color: Colors.white.withValues(alpha: 0.7),
-                    fontSize: 15,
+                    fontSize: 16,
                     height: 1.6,
                   ),
                   textAlign: TextAlign.center,
@@ -395,13 +395,13 @@ class _ChakraScanScreenState extends State<ChakraScanScreen>
                     'Frage ${_currentQ + 1} von $totalQ',
                     style: TextStyle(
                         color: Colors.white.withValues(alpha: 0.5),
-                        fontSize: 12),
+                        fontSize: 14),
                   ),
                   Text(
                     '${(progress * 100).toInt()}%',
                     style: TextStyle(
                         color: wbReadable(color),
-                        fontSize: 12,
+                        fontSize: 14,
                         fontWeight: FontWeight.bold),
                   ),
                 ],
@@ -498,7 +498,7 @@ class _ChakraScanScreenState extends State<ChakraScanScreen>
                             _answerLabels[i],
                             style: TextStyle(
                               color: isSelected ? Colors.white : Colors.white70,
-                              fontSize: 15,
+                              fontSize: 16,
                               fontWeight: isSelected
                                   ? FontWeight.w600
                                   : FontWeight.normal,
@@ -588,7 +588,7 @@ class _ChakraScanScreenState extends State<ChakraScanScreen>
             Text('Schwache Chakren harmonisieren',
                 style: TextStyle(
                     color: Color(0xFFCE93D8),
-                    fontSize: 13,
+                    fontSize: 14,
                     fontWeight: FontWeight.w800,
                     letterSpacing: 0.4)),
           ]),
@@ -601,7 +601,7 @@ class _ChakraScanScreenState extends State<ChakraScanScreen>
               padding: const EdgeInsets.only(bottom: 8),
               child: Row(children: [
                 Text((s.chakra['emoji'] as String?) ?? '◯',
-                    style: const TextStyle(fontSize: 22)),
+                    style: const TextStyle(fontSize: 20)),
                 const SizedBox(width: 10),
                 Expanded(
                   child: Column(
@@ -610,14 +610,14 @@ class _ChakraScanScreenState extends State<ChakraScanScreen>
                       Text('$name · $freq Hz',
                           style: const TextStyle(
                               color: Colors.white,
-                              fontSize: 13,
+                              fontSize: 14,
                               fontWeight: FontWeight.w700)),
                       Text('Kristalle: $crystals',
                           maxLines: 2,
                           overflow: TextOverflow.ellipsis,
                           style: const TextStyle(
                               color: Colors.white70,
-                              fontSize: 11,
+                              fontSize: 14,
                               height: 1.3)),
                     ],
                   ),
@@ -631,7 +631,7 @@ class _ChakraScanScreenState extends State<ChakraScanScreen>
                         const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
                     minimumSize: const Size(0, 30),
                     textStyle: const TextStyle(
-                        fontSize: 11, fontWeight: FontWeight.w700),
+                        fontSize: 14, fontWeight: FontWeight.w700),
                   ),
                   child: const Text('Tönen'),
                 ),
@@ -838,7 +838,7 @@ class _ChakraResultCardState extends State<_ChakraResultCard> {
                           s.chakra['sanskrit'] as String,
                           style: TextStyle(
                             color: Colors.white.withValues(alpha: 0.4),
-                            fontSize: 11,
+                            fontSize: 14,
                           ),
                         ),
                       ],
@@ -858,7 +858,7 @@ class _ChakraResultCardState extends State<_ChakraResultCard> {
                       s.label,
                       style: TextStyle(
                         color: wbReadable(s.labelColor),
-                        fontSize: 12,
+                        fontSize: 14,
                         fontWeight: FontWeight.bold,
                       ),
                     ),
@@ -899,7 +899,7 @@ class _ChakraResultCardState extends State<_ChakraResultCard> {
                           : s.chakra['unbalanced'] as String,
                       style: TextStyle(
                         color: Colors.white.withValues(alpha: 0.8),
-                        fontSize: 13,
+                        fontSize: 14,
                         height: 1.5,
                       ),
                     ),
@@ -922,7 +922,7 @@ class _ChakraResultCardState extends State<_ChakraResultCard> {
                               s.chakra['practice'] as String,
                               style: TextStyle(
                                 color: Colors.white.withValues(alpha: 0.7),
-                                fontSize: 12,
+                                fontSize: 14,
                                 height: 1.5,
                               ),
                             ),

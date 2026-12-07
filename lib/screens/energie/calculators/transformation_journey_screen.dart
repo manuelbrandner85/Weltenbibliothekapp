@@ -223,17 +223,7 @@ class _TransformationJourneyScreenState
       extendBodyBehindAppBar: true,
       appBar: WBGlassAppBar(
         world: WBWorld.energie,
-        titleWidget: ShaderMask(
-          shaderCallback: (r) => const LinearGradient(
-            colors: [_gold, _primary, _accent],
-          ).createShader(r),
-          child: const Text('Transformation',
-              style: TextStyle(
-                  color: Colors.white,
-                  fontSize: 14,
-                  fontWeight: FontWeight.w900,
-                  letterSpacing: 0)),
-        ),
+        title: 'Transformation',
       ),
       body: Stack(fit: StackFit.expand, children: [
         Container(
@@ -300,7 +290,7 @@ class _TransformationJourneyScreenState
               style: TextStyle(
                   color: color, fontSize: 20, fontWeight: FontWeight.bold)),
           Text(label,
-              style: const TextStyle(color: Colors.white60, fontSize: 9),
+              style: const TextStyle(color: Colors.white60, fontSize: 12),
               textAlign: TextAlign.center,
               maxLines: 2),
         ]),
@@ -329,7 +319,7 @@ class _TransformationJourneyScreenState
             const Text('Heute · Check-in',
                 style: TextStyle(
                     color: _gold,
-                    fontSize: 10,
+                    fontSize: 12,
                     letterSpacing: 0,
                     fontWeight: FontWeight.w700)),
             const SizedBox(height: 12),
@@ -346,7 +336,7 @@ class _TransformationJourneyScreenState
                         Text(d.label,
                             style: const TextStyle(
                                 color: Colors.white,
-                                fontSize: 13,
+                                fontSize: 14,
                                 fontWeight: FontWeight.w600)),
                         const Spacer(),
                         Container(
@@ -362,7 +352,7 @@ class _TransformationJourneyScreenState
                           child: Text('$v / 10',
                               style: TextStyle(
                                   color: d.color,
-                                  fontSize: 12,
+                                  fontSize: 14,
                                   fontWeight: FontWeight.bold)),
                         ),
                       ]),
@@ -432,10 +422,10 @@ class _TransformationJourneyScreenState
                   color: Colors.white.withValues(alpha: 0.3), size: 60),
               const SizedBox(height: 12),
               const Text('Noch zu wenige Check-Ins für einen Verlauf.',
-                  style: TextStyle(color: Colors.white70, fontSize: 13)),
+                  style: TextStyle(color: Colors.white70, fontSize: 14)),
               const SizedBox(height: 2),
               const Text('Ab dem zweiten Tag erscheint deine Linie.',
-                  style: TextStyle(color: Colors.white38, fontSize: 11)),
+                  style: TextStyle(color: Colors.white38, fontSize: 14)),
             ]),
           ),
         ),
@@ -457,7 +447,7 @@ class _TransformationJourneyScreenState
             const Text('Verlauf · Letzte 30 Tage',
                 style: TextStyle(
                     color: _gold,
-                    fontSize: 10,
+                    fontSize: 12,
                     letterSpacing: 0,
                     fontWeight: FontWeight.w700)),
             const SizedBox(height: 8),
@@ -497,7 +487,7 @@ class _TransformationJourneyScreenState
                           const SizedBox(width: 4),
                           Text(d.label,
                               style: const TextStyle(
-                                  color: Colors.white70, fontSize: 9)),
+                                  color: Colors.white70, fontSize: 12)),
                         ]),
                       ))
                   .toList(),
@@ -529,13 +519,13 @@ class _TransformationJourneyScreenState
             const Text('Korrelationen · 30 Tage',
                 style: TextStyle(
                     color: _gold,
-                    fontSize: 10,
+                    fontSize: 12,
                     letterSpacing: 0,
                     fontWeight: FontWeight.w700)),
             const SizedBox(height: 4),
             const Text(
                 'Wie bewegen sich Dimensionen zusammen? +1 = im Gleichschritt, −1 = gegenläufig.',
-                style: TextStyle(color: Colors.white54, fontSize: 10)),
+                style: TextStyle(color: Colors.white54, fontSize: 12)),
             const SizedBox(height: 10),
             ...corrs.map((p) {
               final pos = p.value > 0;
@@ -546,20 +536,20 @@ class _TransformationJourneyScreenState
                   Text('${p.a.emoji}${p.a.label}',
                       style: TextStyle(
                           color: p.a.color,
-                          fontSize: 12,
+                          fontSize: 14,
                           fontWeight: FontWeight.w600)),
                   Icon(pos ? Icons.swap_horiz_rounded : Icons.swap_vert_rounded,
                       color: color, size: 18),
                   Text('${p.b.emoji}${p.b.label}',
                       style: TextStyle(
                           color: p.b.color,
-                          fontSize: 12,
+                          fontSize: 14,
                           fontWeight: FontWeight.w600)),
                   const Spacer(),
                   Text(p.value.toStringAsFixed(2),
                       style: TextStyle(
                           color: color,
-                          fontSize: 13,
+                          fontSize: 14,
                           fontWeight: FontWeight.bold)),
                 ]),
               );

@@ -28,13 +28,13 @@ class RelatedPathsCard extends StatelessWidget {
         children: [
           Row(
             children: [
-              const Text('🐰', style: TextStyle(fontSize: 18)),
+              const Text('🐰', style: TextStyle(fontSize: 20)),
               const SizedBox(width: 8),
               const Text(
                 'Tiefer graben',
                 style: TextStyle(
                   color: Colors.white70,
-                  fontSize: 11,
+                  fontSize: 14,
                   letterSpacing: 0,
                   fontWeight: FontWeight.bold,
                 ),
@@ -44,7 +44,7 @@ class RelatedPathsCard extends StatelessWidget {
                 'tippen für neuen Faden',
                 style: TextStyle(
                   color: Colors.white.withValues(alpha: 0.35),
-                  fontSize: 11,
+                  fontSize: 14,
                 ),
               ),
             ],
@@ -127,7 +127,7 @@ class _ChipTile extends StatelessWidget {
               label,
               style: const TextStyle(
                 color: Colors.white,
-                fontSize: 13,
+                fontSize: 14,
                 fontWeight: FontWeight.w500,
               ),
             ),

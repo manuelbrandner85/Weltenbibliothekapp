@@ -162,11 +162,11 @@ class _IntroTab extends StatelessWidget {
         const Text('Erst lesen -- dann üben.',
             style: TextStyle(
                 color: Colors.white,
-                fontSize: 22,
+                fontSize: 20,
                 fontWeight: FontWeight.w900)),
         const SizedBox(height: 4),
         const Text('4 kurze Karten erklären das Wichtigste.',
-            style: TextStyle(color: Colors.white60, fontSize: 13)),
+            style: TextStyle(color: Colors.white60, fontSize: 14)),
         const SizedBox(height: 18),
         ..._cards.map((c) => Padding(
               padding: const EdgeInsets.only(bottom: 12),
@@ -192,7 +192,7 @@ class _IntroTab extends StatelessWidget {
                 Text('Tipp für den Anfang',
                     style: TextStyle(
                         color: Color(0xFFC9A84C),
-                        fontSize: 13,
+                        fontSize: 14,
                         fontWeight: FontWeight.w800,
                         letterSpacing: 0.5)),
               ]),
@@ -202,7 +202,7 @@ class _IntroTab extends StatelessWidget {
                   'keine Sanskrit-Kenntnisse, und du kannst sie überall '
                   'üben -- im Bus, vorm Einschlafen, beim Spazieren.',
                   style: TextStyle(
-                      color: Colors.white, fontSize: 13, height: 1.5)),
+                      color: Colors.white, fontSize: 14, height: 1.5)),
             ],
           ),
         ),
@@ -244,14 +244,14 @@ class _IntroTab extends StatelessWidget {
                   child: Text(title,
                       style: const TextStyle(
                           color: Colors.white,
-                          fontSize: 15,
+                          fontSize: 16,
                           fontWeight: FontWeight.w800)),
                 ),
               ]),
               const SizedBox(height: 10),
               Text(body,
                   style: const TextStyle(
-                      color: Colors.white, fontSize: 13.5, height: 1.6)),
+                      color: Colors.white, fontSize: 14, height: 1.6)),
             ],
           ),
         ),
@@ -283,7 +283,7 @@ class _EffectsTabState extends State<_EffectsTab> {
         const Text('Wirkung wählen:',
             style: TextStyle(
                 color: Colors.white,
-                fontSize: 13,
+                fontSize: 14,
                 fontWeight: FontWeight.w700,
                 letterSpacing: 0.5)),
         const SizedBox(height: 8),
@@ -328,7 +328,7 @@ class _EffectsTabState extends State<_EffectsTab> {
         child: Text(label,
             style: TextStyle(
                 color: selected ? Colors.white : Colors.white70,
-                fontSize: 12,
+                fontSize: 14,
                 fontWeight: selected ? FontWeight.w800 : FontWeight.w600)),
       ),
     );
@@ -409,7 +409,7 @@ class _SituationsTabState extends State<_SituationsTab> {
           const Text('Empfohlene Mantras:',
               style: TextStyle(
                   color: Color(0xFFCE93D8),
-                  fontSize: 12,
+                  fontSize: 14,
                   fontWeight: FontWeight.w800,
                   letterSpacing: 0)),
           const SizedBox(height: 8),
@@ -488,7 +488,7 @@ class _JourneyTabState extends State<_JourneyTab> {
               const Text('21-Tage-Beruhigungs-Reise',
                   style: TextStyle(
                       color: Color(0xFFC9A84C),
-                      fontSize: 12,
+                      fontSize: 14,
                       fontWeight: FontWeight.w900,
                       letterSpacing: 0)),
               const SizedBox(height: 6),
@@ -507,7 +507,7 @@ class _JourneyTabState extends State<_JourneyTab> {
               ),
               const SizedBox(height: 6),
               Text('$completed von 21 Tagen abgeschlossen',
-                  style: const TextStyle(color: Colors.white70, fontSize: 11)),
+                  style: const TextStyle(color: Colors.white70, fontSize: 14)),
             ],
           ),
         ),
@@ -554,7 +554,7 @@ class _JourneyTabState extends State<_JourneyTab> {
                         : Text('$day',
                             style: const TextStyle(
                                 color: Color(0xFFCE93D8),
-                                fontSize: 12,
+                                fontSize: 14,
                                 fontWeight: FontWeight.w900)),
                   ),
                   const SizedBox(width: 10),
@@ -567,11 +567,11 @@ class _JourneyTabState extends State<_JourneyTab> {
                         Text(mantra.translit,
                             style: const TextStyle(
                                 color: Colors.white,
-                                fontSize: 13,
+                                fontSize: 14,
                                 fontWeight: FontWeight.w800)),
                         Text(d['focus']!,
                             style: const TextStyle(
-                                color: Colors.white70, fontSize: 11)),
+                                color: Colors.white70, fontSize: 14)),
                       ],
                     ),
                   ),
@@ -586,7 +586,7 @@ class _JourneyTabState extends State<_JourneyTab> {
                     child: Text('${d['reps']}x',
                         style: const TextStyle(
                             color: Color(0xFFFFD54F),
-                            fontSize: 11,
+                            fontSize: 14,
                             fontWeight: FontWeight.w800)),
                   ),
                 ]),
@@ -648,14 +648,14 @@ class _JournalTabState extends State<_JournalTab> {
           const Text('Wie war deine Praxis?',
               style: TextStyle(
                   color: Colors.white,
-                  fontSize: 18,
+                  fontSize: 20,
                   fontWeight: FontWeight.w800)),
           const SizedBox(height: 4),
           const Text(
               'Kurzer Eintrag nach jeder Mantra-Praxis hilft dir zu sehen, '
               'was bei dir wirkt.',
               style:
-                  TextStyle(color: Colors.white60, fontSize: 12, height: 1.4)),
+                  TextStyle(color: Colors.white60, fontSize: 14, height: 1.4)),
           const SizedBox(height: 14),
           if (_entries.isEmpty)
             const Padding(
@@ -712,12 +712,12 @@ class _JournalTabState extends State<_JournalTab> {
                 Text(
                     '${ts.day}.${ts.month}. ${ts.hour}:${ts.minute.toString().padLeft(2, '0')}',
                     style:
-                        const TextStyle(color: Colors.white60, fontSize: 11)),
+                        const TextStyle(color: Colors.white60, fontSize: 14)),
             ]),
             const SizedBox(height: 6),
             Row(children: [
               const Text('Stimmung:',
-                  style: TextStyle(color: Colors.white60, fontSize: 11)),
+                  style: TextStyle(color: Colors.white60, fontSize: 14)),
               const SizedBox(width: 8),
               ...List.generate(
                   10,
@@ -737,7 +737,7 @@ class _JournalTabState extends State<_JournalTab> {
               Text('$feeling/10',
                   style: const TextStyle(
                       color: Color(0xFFCE93D8),
-                      fontSize: 11,
+                      fontSize: 14,
                       fontWeight: FontWeight.w700)),
             ]),
             if (note.isNotEmpty) ...[
@@ -800,7 +800,7 @@ class _JournalTabState extends State<_JournalTab> {
                 Text('Stimmung: ${feeling.toInt()}/10',
                     style: const TextStyle(
                         color: Color(0xFFCE93D8),
-                        fontSize: 12,
+                        fontSize: 14,
                         fontWeight: FontWeight.w700)),
                 Slider(
                   value: feeling,
@@ -896,14 +896,14 @@ class _MantraCardState extends State<_MantraCard> {
                     Text(m.translit,
                         style: const TextStyle(
                             color: Colors.white,
-                            fontSize: 15,
+                            fontSize: 16,
                             fontWeight: FontWeight.w800)),
                     Text(m.simpleTranslation,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: const TextStyle(
                             color: Color(0xFFCE93D8),
-                            fontSize: 12,
+                            fontSize: 14,
                             fontWeight: FontWeight.w600)),
                   ],
                 ),
@@ -920,7 +920,7 @@ class _MantraCardState extends State<_MantraCard> {
                   child: Text('${m.recommendedReps}x',
                       style: const TextStyle(
                           color: Color(0xFFFFD54F),
-                          fontSize: 11,
+                          fontSize: 14,
                           fontWeight: FontWeight.w800)),
                 ),
               const SizedBox(width: 4),
@@ -963,7 +963,7 @@ class _MantraCardState extends State<_MantraCard> {
                           child: Text(e,
                               style: const TextStyle(
                                   color: Color(0xFFCE93D8),
-                                  fontSize: 10,
+                                  fontSize: 12,
                                   fontWeight: FontWeight.w700)),
                         ))
                     .toList(),
@@ -986,7 +986,7 @@ class _MantraCardState extends State<_MantraCard> {
             child: Text(label,
                 style: const TextStyle(
                     color: Colors.white60,
-                    fontSize: 11,
+                    fontSize: 14,
                     fontWeight: FontWeight.w700)),
           ),
           Expanded(

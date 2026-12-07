@@ -124,7 +124,7 @@ class _DeepResearchCardState extends State<DeepResearchCard> {
                 'Tiefen-Recherche',
                 style: TextStyle(
                   color: Colors.white70,
-                  fontSize: 11,
+                  fontSize: 14,
                   letterSpacing: 0,
                   fontWeight: FontWeight.bold,
                 ),
@@ -142,7 +142,7 @@ class _DeepResearchCardState extends State<DeepResearchCard> {
                   _totalCount(),
                   style: TextStyle(
                     color: Colors.white.withValues(alpha: 0.5),
-                    fontSize: 11,
+                    fontSize: 14,
                   ),
                 ),
             ],
@@ -152,7 +152,7 @@ class _DeepResearchCardState extends State<DeepResearchCard> {
             'Wikipedia DE · arXiv · GDELT-News · Europeana',
             style: TextStyle(
               color: Colors.white.withValues(alpha: 0.45),
-              fontSize: 11,
+              fontSize: 14,
             ),
           ),
           const SizedBox(height: 16),
@@ -230,7 +230,7 @@ class _DeepResearchCardState extends State<DeepResearchCard> {
                       tabs[i].$1,
                       style: TextStyle(
                         color: active ? Colors.white : Colors.white60,
-                        fontSize: 11,
+                        fontSize: 14,
                         fontWeight: active ? FontWeight.w700 : FontWeight.w500,
                       ),
                     ),
@@ -249,7 +249,7 @@ class _DeepResearchCardState extends State<DeepResearchCard> {
                         tabs[i].$2,
                         style: const TextStyle(
                             color: Colors.white,
-                            fontSize: 9,
+                            fontSize: 12,
                             fontWeight: FontWeight.w700),
                       ),
                     ),
@@ -330,7 +330,7 @@ class _DeepResearchCardState extends State<DeepResearchCard> {
                     (w['extract'] ?? '').toString(),
                     style: TextStyle(
                       color: Colors.white.withValues(alpha: 0.75),
-                      fontSize: 12,
+                      fontSize: 14,
                       height: 1.45,
                     ),
                   ),
@@ -374,7 +374,7 @@ class _DeepResearchCardState extends State<DeepResearchCard> {
                     (m['domain'] ?? '?').toString(),
                     style: const TextStyle(
                       color: Color(0xFF9D7FD1),
-                      fontSize: 9,
+                      fontSize: 12,
                       fontWeight: FontWeight.w700,
                     ),
                   ),
@@ -385,7 +385,7 @@ class _DeepResearchCardState extends State<DeepResearchCard> {
                     (m['title'] ?? '').toString(),
                     style: const TextStyle(
                       color: Colors.white,
-                      fontSize: 12,
+                      fontSize: 14,
                     ),
                   ),
                 ),
@@ -419,7 +419,7 @@ class _DeepResearchCardState extends State<DeepResearchCard> {
                   (m['title'] ?? '').toString(),
                   style: const TextStyle(
                     color: Colors.white,
-                    fontSize: 12,
+                    fontSize: 14,
                     fontWeight: FontWeight.w700,
                   ),
                 ),
@@ -429,7 +429,7 @@ class _DeepResearchCardState extends State<DeepResearchCard> {
                     kbText(m['summaryFull'] ?? m['summary']),
                     style: TextStyle(
                       color: Colors.white.withValues(alpha: 0.55),
-                      fontSize: 10,
+                      fontSize: 12,
                       height: 1.4,
                     ),
                   ),
@@ -469,7 +469,7 @@ class _DeepResearchCardState extends State<DeepResearchCard> {
                         (m['title'] ?? '').toString(),
                         style: const TextStyle(
                           color: Colors.white,
-                          fontSize: 11,
+                          fontSize: 14,
                           fontWeight: FontWeight.w600,
                         ),
                       ),
@@ -481,7 +481,7 @@ class _DeepResearchCardState extends State<DeepResearchCard> {
                               .join(' · '),
                           style: TextStyle(
                             color: Colors.white.withValues(alpha: 0.5),
-                            fontSize: 9,
+                            fontSize: 12,
                           ),
                         ),
                       ],

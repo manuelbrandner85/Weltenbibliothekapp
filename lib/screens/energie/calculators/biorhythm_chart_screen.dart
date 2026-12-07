@@ -222,20 +222,7 @@ class _BiorhythmChartScreenState extends State<BiorhythmChartScreen>
       extendBodyBehindAppBar: true,
       appBar: WBGlassAppBar(
         world: WBWorld.energie,
-        titleWidget: ShaderMask(
-          shaderCallback: (r) =>
-              const LinearGradient(colors: [_gold, _primary, _accent])
-                  .createShader(r),
-          child: const Text(
-            'Biorhythmus',
-            style: TextStyle(
-              color: Colors.white,
-              fontSize: 14,
-              fontWeight: FontWeight.w900,
-              letterSpacing: 0,
-            ),
-          ),
-        ),
+        title: 'Biorhythmus',
         actions: [
           IconButton(
             icon: const Icon(Icons.bookmark_added_rounded, color: _gold),
@@ -309,7 +296,7 @@ class _BiorhythmChartScreenState extends State<BiorhythmChartScreen>
                         'Geburtsdatum',
                         style: TextStyle(
                           color: _gold,
-                          fontSize: 9,
+                          fontSize: 12,
                           letterSpacing: 0,
                           fontWeight: FontWeight.w700,
                         ),
@@ -318,7 +305,7 @@ class _BiorhythmChartScreenState extends State<BiorhythmChartScreen>
                         _fmtDate(_birthDate),
                         style: const TextStyle(
                           color: Colors.white,
-                          fontSize: 15,
+                          fontSize: 16,
                           fontWeight: FontWeight.bold,
                         ),
                       ),
@@ -326,7 +313,7 @@ class _BiorhythmChartScreenState extends State<BiorhythmChartScreen>
                         '${_daysSince(_birthDate)} Tage gelebt',
                         style: const TextStyle(
                           color: Colors.white54,
-                          fontSize: 11,
+                          fontSize: 14,
                         ),
                       ),
                     ],
@@ -371,7 +358,7 @@ class _BiorhythmChartScreenState extends State<BiorhythmChartScreen>
                         : (offset > 0 ? '+$offset TAGE' : '$offset TAGE'),
                     style: const TextStyle(
                       color: _gold,
-                      fontSize: 10,
+                      fontSize: 12,
                       letterSpacing: 0,
                       fontWeight: FontWeight.w700,
                     ),
@@ -379,7 +366,7 @@ class _BiorhythmChartScreenState extends State<BiorhythmChartScreen>
                   const Spacer(),
                   Text(
                     _phaseLabel(offset),
-                    style: const TextStyle(color: Colors.white70, fontSize: 11),
+                    style: const TextStyle(color: Colors.white70, fontSize: 14),
                   ),
                 ],
               ),
@@ -398,7 +385,7 @@ class _BiorhythmChartScreenState extends State<BiorhythmChartScreen>
                           c.label,
                           style: const TextStyle(
                             color: Colors.white,
-                            fontSize: 12,
+                            fontSize: 14,
                             fontWeight: FontWeight.w600,
                           ),
                         ),
@@ -488,7 +475,7 @@ class _BiorhythmChartScreenState extends State<BiorhythmChartScreen>
                           textAlign: TextAlign.end,
                           style: TextStyle(
                             color: c.color,
-                            fontSize: 12,
+                            fontSize: 14,
                             fontWeight: FontWeight.bold,
                           ),
                         ),
@@ -509,7 +496,7 @@ class _BiorhythmChartScreenState extends State<BiorhythmChartScreen>
                   _energyAdvice(),
                   style: const TextStyle(
                     color: Colors.white,
-                    fontSize: 12,
+                    fontSize: 14,
                     height: 1.5,
                   ),
                 ),
@@ -555,7 +542,7 @@ class _BiorhythmChartScreenState extends State<BiorhythmChartScreen>
                       c.label,
                       style: TextStyle(
                         color: sel ? Colors.white : Colors.white70,
-                        fontSize: 11,
+                        fontSize: 14,
                         fontWeight: FontWeight.w600,
                       ),
                     ),
@@ -564,7 +551,7 @@ class _BiorhythmChartScreenState extends State<BiorhythmChartScreen>
                       '${c.length}d',
                       style: const TextStyle(
                         color: Colors.white38,
-                        fontSize: 9,
+                        fontSize: 12,
                       ),
                     ),
                   ],
@@ -621,7 +608,7 @@ class _BiorhythmChartScreenState extends State<BiorhythmChartScreen>
                             '${w}d',
                             style: TextStyle(
                               color: sel ? Colors.white : Colors.white60,
-                              fontSize: 10,
+                              fontSize: 12,
                               fontWeight: FontWeight.w700,
                             ),
                           ),
@@ -667,7 +654,7 @@ class _BiorhythmChartScreenState extends State<BiorhythmChartScreen>
                 'Wisch links/rechts um zu navigieren · Heute = Mitte',
                 style: const TextStyle(
                   color: Colors.white38,
-                  fontSize: 10,
+                  fontSize: 12,
                   fontStyle: FontStyle.italic,
                 ),
               ),
@@ -714,7 +701,7 @@ class _BiorhythmChartScreenState extends State<BiorhythmChartScreen>
                 'Kritische Tage · Nächste 30 Tage',
                 style: TextStyle(
                   color: _gold,
-                  fontSize: 10,
+                  fontSize: 12,
                   letterSpacing: 0,
                   fontWeight: FontWeight.w700,
                 ),
@@ -722,13 +709,13 @@ class _BiorhythmChartScreenState extends State<BiorhythmChartScreen>
               const SizedBox(height: 4),
               const Text(
                 'Null-Durchgänge der Zyklen = volatil. Wichtige Entscheidungen lieber drum-herum.',
-                style: TextStyle(color: Colors.white54, fontSize: 10),
+                style: TextStyle(color: Colors.white54, fontSize: 12),
               ),
               const SizedBox(height: 8),
               if (top.isEmpty)
                 const Text(
                   'Keine kritischen Tage in den nächsten 30 Tagen.',
-                  style: TextStyle(color: Colors.white60, fontSize: 12),
+                  style: TextStyle(color: Colors.white60, fontSize: 14),
                 )
               else
                 ...top.map((cd) {
@@ -747,7 +734,7 @@ class _BiorhythmChartScreenState extends State<BiorhythmChartScreen>
                             cd.cycle.label,
                             style: TextStyle(
                               color: cd.cycle.color,
-                              fontSize: 12,
+                              fontSize: 14,
                               fontWeight: FontWeight.w600,
                             ),
                           ),
@@ -757,7 +744,7 @@ class _BiorhythmChartScreenState extends State<BiorhythmChartScreen>
                             '${date.day}.${date.month}.',
                             style: const TextStyle(
                               color: Colors.white70,
-                              fontSize: 12,
+                              fontSize: 14,
                             ),
                           ),
                         ),
@@ -765,7 +752,7 @@ class _BiorhythmChartScreenState extends State<BiorhythmChartScreen>
                           'in ${cd.daysFromNow}d',
                           style: const TextStyle(
                             color: Colors.white54,
-                            fontSize: 11,
+                            fontSize: 14,
                           ),
                         ),
                       ],

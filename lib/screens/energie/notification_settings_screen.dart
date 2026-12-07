@@ -153,7 +153,7 @@ class _NotificationSettingsScreenState
                           _selectedTime,
                           style: TextStyle(
                             color: Color(0xFFFF9800),
-                            fontSize: 18,
+                            fontSize: 20,
                             fontWeight: FontWeight.bold,
                           ),
                         ),
@@ -306,7 +306,7 @@ class _NotificationSettingsScreenState
                   ),
                   Text(
                     'Nimm dir 10 Minuten für Meditation',
-                    style: TextStyle(fontSize: 12),
+                    style: TextStyle(fontSize: 14),
                   ),
                 ],
               ),

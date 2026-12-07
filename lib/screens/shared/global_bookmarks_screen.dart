@@ -192,7 +192,7 @@ class _EntryCard extends StatelessWidget {
                     entry.title,
                     style: const TextStyle(
                       color: Colors.white,
-                      fontSize: 15,
+                      fontSize: 16,
                       fontWeight: FontWeight.w600,
                     ),
                     maxLines: 2,
@@ -208,7 +208,7 @@ class _EntryCard extends StatelessWidget {
                           '${entry.readingTimeMinutes} Min',
                           style: const TextStyle(
                             color: Colors.white38,
-                            fontSize: 11,
+                            fontSize: 14,
                           ),
                         ),
                     ],
@@ -234,7 +234,7 @@ class _EntryCard extends StatelessWidget {
         label,
         style: TextStyle(
           color: color,
-          fontSize: 10,
+          fontSize: 12,
           fontWeight: FontWeight.w600,
         ),
       ),

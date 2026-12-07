@@ -283,7 +283,7 @@ class _CinematicSplashScreenState extends State<CinematicSplashScreen>
                       'Tippen zum Überspringen',
                       style: TextStyle(
                         color: Colors.white.withValues(alpha: 0.6),
-                        fontSize: 10,
+                        fontSize: 12,
                         letterSpacing: 0,
                         fontWeight: FontWeight.w500,
                       ),
@@ -601,7 +601,7 @@ class _Subtitle extends StatelessWidget {
               overflow: TextOverflow.fade,
               style: TextStyle(
                 color: Colors.white.withValues(alpha: 0.75),
-                fontSize: 12,
+                fontSize: 14,
                 letterSpacing: 0,
                 fontWeight: FontWeight.w400,
                 fontStyle: FontStyle.italic,

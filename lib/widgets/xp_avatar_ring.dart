@@ -133,7 +133,7 @@ class XpAvatarRing extends StatelessWidget {
                   'Lv $level',
                   style: const TextStyle(
                     color: Colors.white,
-                    fontSize: 9,
+                    fontSize: 12,
                     fontWeight: FontWeight.bold,
                     height: 1.1,
                   ),

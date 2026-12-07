@@ -322,7 +322,7 @@ class _AchievementsScreenState extends State<AchievementsScreen> {
                 Text(
                   achievement.description,
                   style: TextStyle(
-                    fontSize: 12,
+                    fontSize: 14,
                     color: achievement.isUnlocked
                         ? Colors.white70
                         : Colors.white38,

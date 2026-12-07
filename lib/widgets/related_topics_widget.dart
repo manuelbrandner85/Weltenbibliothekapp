@@ -127,7 +127,7 @@ class RelatedTopicsWidget extends StatelessWidget {
                   child: Text(
                     topic.category,
                     style: TextStyle(
-                      fontSize: 11,
+                      fontSize: 14,
                       color: _getCategoryColor(topic.category),
                       fontWeight: FontWeight.bold,
                     ),
@@ -168,7 +168,7 @@ class RelatedTopicsWidget extends StatelessWidget {
                 Text(
                   '${(topic.relevanceScore * 20).toInt()}%',
                   style: TextStyle(
-                    fontSize: 11,
+                    fontSize: 14,
                     color: Colors.grey[400],
                   ),
                 ),

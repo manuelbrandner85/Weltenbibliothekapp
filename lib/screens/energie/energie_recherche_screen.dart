@@ -449,7 +449,7 @@ class _EnergieRechercheScreenState extends State<EnergieRechercheScreen>
             const Text('Spirituelle Recherche',
                 style: TextStyle(
                     color: Colors.white,
-                    fontSize: 18,
+                    fontSize: 20,
                     fontWeight: FontWeight.bold)),
           ]),
           const SizedBox(height: 14),
@@ -470,7 +470,7 @@ class _EnergieRechercheScreenState extends State<EnergieRechercheScreen>
               ),
               child: Row(children: [
                 const SizedBox(width: 14),
-                const Text('🔍', style: TextStyle(fontSize: 18)),
+                const Text('🔍', style: TextStyle(fontSize: 20)),
                 const SizedBox(width: 8),
                 Expanded(
                   child: TextField(
@@ -478,7 +478,7 @@ class _EnergieRechercheScreenState extends State<EnergieRechercheScreen>
                     style: const TextStyle(color: Colors.white, fontSize: 14),
                     decoration: const InputDecoration(
                       hintText: 'z.B. Meditation, Chakren, Mondenergie …',
-                      hintStyle: TextStyle(color: Colors.white38, fontSize: 13),
+                      hintStyle: TextStyle(color: Colors.white38, fontSize: 14),
                       border: InputBorder.none,
                       contentPadding: EdgeInsets.symmetric(vertical: 14),
                     ),
@@ -501,7 +501,7 @@ class _EnergieRechercheScreenState extends State<EnergieRechercheScreen>
                     child: const Text('Suchen',
                         style: TextStyle(
                             color: Colors.white,
-                            fontSize: 12,
+                            fontSize: 14,
                             fontWeight: FontWeight.bold)),
                   ),
                 ),
@@ -534,7 +534,7 @@ class _EnergieRechercheScreenState extends State<EnergieRechercheScreen>
                   ),
                   child: Text(_suggestions[i],
                       style:
-                          const TextStyle(color: Colors.white60, fontSize: 12)),
+                          const TextStyle(color: Colors.white60, fontSize: 14)),
                 ),
               ),
             ),
@@ -583,7 +583,7 @@ class _EnergieRechercheScreenState extends State<EnergieRechercheScreen>
                     fontWeight: FontWeight.bold)),
             const SizedBox(height: 8),
             const Text('Bücher, Wikipedia, Wissenschaft & mehr',
-                style: TextStyle(color: Colors.white38, fontSize: 13)),
+                style: TextStyle(color: Colors.white38, fontSize: 14)),
           ],
         ),
       ),
@@ -612,7 +612,7 @@ class _EnergieRechercheScreenState extends State<EnergieRechercheScreen>
               child: Text('🔍 "$_currentQuery"',
                   style: const TextStyle(
                       color: Colors.white70,
-                      fontSize: 12,
+                      fontSize: 14,
                       fontWeight: FontWeight.w500)),
             ),
           ]),
@@ -679,7 +679,7 @@ class _EnergieRechercheScreenState extends State<EnergieRechercheScreen>
       child: Text(title,
           style: const TextStyle(
               color: Colors.white70,
-              fontSize: 13,
+              fontSize: 14,
               fontWeight: FontWeight.bold,
               letterSpacing: 0.5)),
     );
@@ -714,7 +714,7 @@ class _EnergieRechercheScreenState extends State<EnergieRechercheScreen>
         ),
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           Row(children: [
-            Text('✨', style: TextStyle(fontSize: 22 + _bgCtrl.value * 3)),
+            Text('✨', style: TextStyle(fontSize: 20 + _bgCtrl.value * 3)),
             const SizedBox(width: 10),
             const Text('Spirituelle Bedeutung',
                 style: TextStyle(
@@ -726,7 +726,7 @@ class _EnergieRechercheScreenState extends State<EnergieRechercheScreen>
           Text(_spiritualContext!,
               style: const TextStyle(
                   color: Colors.white70,
-                  fontSize: 12,
+                  fontSize: 14,
                   height: 1.6,
                   fontStyle: FontStyle.italic)),
         ]),
@@ -757,7 +757,7 @@ class _EnergieRechercheScreenState extends State<EnergieRechercheScreen>
                 color: const Color(0xFFFFD54F).withValues(alpha: 0.3)),
           ),
           child:
-              const Center(child: Text('📖', style: TextStyle(fontSize: 22))),
+              const Center(child: Text('📖', style: TextStyle(fontSize: 20))),
         ),
         const SizedBox(width: 12),
         Expanded(
@@ -766,14 +766,14 @@ class _EnergieRechercheScreenState extends State<EnergieRechercheScreen>
             Text(book.title,
                 style: const TextStyle(
                     color: Colors.white,
-                    fontSize: 13,
+                    fontSize: 14,
                     fontWeight: FontWeight.bold),
                 maxLines: 2,
                 overflow: TextOverflow.ellipsis),
             const SizedBox(height: 3),
             Text(
                 '${book.author}${book.year != null ? "  ·  ${book.year}" : ""}',
-                style: const TextStyle(color: Colors.white38, fontSize: 11)),
+                style: const TextStyle(color: Colors.white38, fontSize: 14)),
           ]),
         ),
         if (book.openLibUrl.isNotEmpty)
@@ -811,7 +811,7 @@ class _EnergieRechercheScreenState extends State<EnergieRechercheScreen>
             child: Text(wiki.title,
                 style: const TextStyle(
                     color: Colors.white,
-                    fontSize: 13,
+                    fontSize: 14,
                     fontWeight: FontWeight.bold),
                 overflow: TextOverflow.ellipsis),
           ),
@@ -821,7 +821,7 @@ class _EnergieRechercheScreenState extends State<EnergieRechercheScreen>
         const SizedBox(height: 8),
         Text(wiki.extract,
             style: const TextStyle(
-                color: Colors.white54, fontSize: 11, height: 1.5)),
+                color: Colors.white54, fontSize: 14, height: 1.5)),
       ]),
     );
   }
@@ -856,13 +856,13 @@ class _EnergieRechercheScreenState extends State<EnergieRechercheScreen>
             Text(study.title,
                 style: const TextStyle(
                     color: Colors.white,
-                    fontSize: 12,
+                    fontSize: 14,
                     fontWeight: FontWeight.w500),
                 maxLines: 3,
                 overflow: TextOverflow.ellipsis),
             const SizedBox(height: 4),
             Text('PubMed ID: ${study.pmid}',
-                style: const TextStyle(color: Colors.white38, fontSize: 10)),
+                style: const TextStyle(color: Colors.white38, fontSize: 12)),
           ]),
         ),
         const SizedBox(width: 8),
@@ -877,7 +877,7 @@ class _EnergieRechercheScreenState extends State<EnergieRechercheScreen>
           child: const Text('Ansehen',
               style: TextStyle(
                   color: Color(0xFFCE93D8),
-                  fontSize: 10,
+                  fontSize: 12,
                   fontWeight: FontWeight.bold)),
         ),
       ]),
@@ -891,7 +891,7 @@ class _EnergieRechercheScreenState extends State<EnergieRechercheScreen>
         child: Text(title,
             style: const TextStyle(
                 color: Colors.white38,
-                fontSize: 13,
+                fontSize: 14,
                 fontWeight: FontWeight.bold)),
       ),
       ...List.generate(2, (_) => _ShimmerCard()),
@@ -915,7 +915,7 @@ class _EnergieRechercheScreenState extends State<EnergieRechercheScreen>
         const SizedBox(width: 10),
         Expanded(
           child: Text(_error!,
-              style: const TextStyle(color: Color(0xFFEF9A9A), fontSize: 12)),
+              style: const TextStyle(color: Color(0xFFEF9A9A), fontSize: 14)),
         ),
       ]),
     );
@@ -941,7 +941,7 @@ class _EnergieRechercheScreenState extends State<EnergieRechercheScreen>
         SizedBox(height: 6),
         Text('Versuche einen anderen Begriff aus den Vorschlägen',
             textAlign: TextAlign.center,
-            style: TextStyle(color: Colors.white38, fontSize: 12)),
+            style: TextStyle(color: Colors.white38, fontSize: 14)),
       ]),
     );
   }

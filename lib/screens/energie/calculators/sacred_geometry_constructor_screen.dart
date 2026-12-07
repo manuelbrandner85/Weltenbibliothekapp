@@ -209,7 +209,7 @@ class _SacredGeometryConstructorScreenState
                   info.name,
                   style: const TextStyle(
                     color: Colors.white,
-                    fontSize: 22,
+                    fontSize: 20,
                     fontWeight: FontWeight.w900,
                     letterSpacing: 0,
                   ),
@@ -220,7 +220,7 @@ class _SacredGeometryConstructorScreenState
               child: Text(info.tagline,
                   style: TextStyle(
                       color: Colors.white.withValues(alpha: 0.7),
-                      fontSize: 13,
+                      fontSize: 14,
                       fontStyle: FontStyle.italic)),
             ),
             const SizedBox(height: 22),
@@ -276,7 +276,7 @@ class _SacredGeometryConstructorScreenState
                   child: Text(c,
                       style: const TextStyle(
                           color: Colors.white,
-                          fontSize: 12,
+                          fontSize: 14,
                           fontWeight: FontWeight.w600)),
                 ))
             .toList(),
@@ -285,7 +285,7 @@ class _SacredGeometryConstructorScreenState
   Widget _sectionLabel(String t) => Text(t,
       style: const TextStyle(
           color: _gold,
-          fontSize: 11,
+          fontSize: 14,
           letterSpacing: 0,
           fontWeight: FontWeight.w700));
 
@@ -358,20 +358,7 @@ class _SacredGeometryConstructorScreenState
       extendBodyBehindAppBar: true,
       appBar: WBGlassAppBar(
         world: WBWorld.energie,
-        titleWidget: ShaderMask(
-          shaderCallback: (r) => const LinearGradient(
-            colors: [_gold, _primary, _accent],
-          ).createShader(r),
-          child: const Text(
-            'Geometrie-Konstruktor',
-            style: TextStyle(
-              color: Colors.white,
-              fontSize: 14,
-              fontWeight: FontWeight.w900,
-              letterSpacing: 0,
-            ),
-          ),
-        ),
+        title: 'Geometrie-Konstruktor',
         actions: [
           IconButton(
             icon: const Icon(Icons.info_outline_rounded, color: Colors.white),
@@ -455,7 +442,7 @@ class _SacredGeometryConstructorScreenState
                                       style: TextStyle(
                                           color: Colors.white
                                               .withValues(alpha: 0.65),
-                                          fontSize: 11,
+                                          fontSize: 14,
                                           fontStyle: FontStyle.italic)),
                                 ],
                               ),
@@ -473,7 +460,7 @@ class _SacredGeometryConstructorScreenState
                               child: Text('${_stage + 1}/6',
                                   style: const TextStyle(
                                       color: _gold,
-                                      fontSize: 11,
+                                      fontSize: 14,
                                       fontWeight: FontWeight.bold)),
                             ),
                           ],
@@ -609,7 +596,7 @@ class _SacredGeometryConstructorScreenState
                                                   color: sel
                                                       ? Colors.white
                                                       : Colors.white60,
-                                                  fontSize: 11,
+                                                  fontSize: 14,
                                                   fontWeight: FontWeight.w700,
                                                   letterSpacing: 0.5)),
                                         ]),
@@ -624,7 +611,7 @@ class _SacredGeometryConstructorScreenState
                               'Tippen: verschieben · Ziehen: Größe · Lange drücken: drehen',
                               style: TextStyle(
                                   color: Colors.white38,
-                                  fontSize: 10,
+                                  fontSize: 12,
                                   letterSpacing: 0.5),
                             ),
                             const SizedBox(height: 8),

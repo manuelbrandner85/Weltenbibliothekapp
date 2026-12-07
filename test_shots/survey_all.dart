@@ -416,7 +416,15 @@ void main() {
   screens.forEach((name, build) {
     testWidgets(name, (tester) async {
       final report = FlutterError.onError;
-      FlutterError.onError = (_) {};
+      FlutterError.onError = (d) {
+        if (!d.exceptionAsString().contains('overflowed')) return;
+        final at = RegExp(r'lib/\S+\.dart:\d+').firstMatch(d.toString());
+        File('build/shots/overflow.txt')
+          ..createSync(recursive: true)
+          ..writeAsStringSync(
+              '$name ${at?[0]} ${d.exceptionAsString().split('\n').first}\n',
+              mode: FileMode.append);
+      };
       tester.view.physicalSize = const Size(1080, 2340);
       tester.view.devicePixelRatio = 2.75;
       tester.view.padding = const FakeViewPadding(top: 88);
@@ -460,6 +468,9 @@ void main() {
           ..createSync(recursive: true)
           ..writeAsBytesSync(png!.buffer.asUint8List());
       });
+      // Lays out what lies below the fold to find texts that do not fit.
+      tester.view.physicalSize = const Size(1080, 12000);
+      await tester.pump(const Duration(milliseconds: 500));
       await tester.pumpWidget(const SizedBox());
       await tester.pump(const Duration(seconds: 30));
       FlutterError.onError = report;

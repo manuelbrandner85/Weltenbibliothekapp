@@ -106,7 +106,7 @@ class _MantraLibraryScreenState extends State<MantraLibraryScreen> {
           Text(
             mantra['meaning']!,
             style: TextStyle(
-              fontSize: 12,
+              fontSize: 14,
               color: Colors.white54,
               fontStyle: FontStyle.italic,
             ),
@@ -119,7 +119,7 @@ class _MantraLibraryScreenState extends State<MantraLibraryScreen> {
               Text(
                 'Zähler: $counter',
                 style: TextStyle(
-                  fontSize: 18,
+                  fontSize: 20,
                   fontWeight: FontWeight.bold,
                   color: Colors.white,
                 ),

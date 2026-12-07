@@ -169,7 +169,7 @@ class _FrequencySessionScreenState extends State<FrequencySessionScreen> {
                               fontWeight: FontWeight.bold)),
                       subtitle: Text(data['effect'],
                           style: const TextStyle(
-                              color: Colors.white60, fontSize: 12)),
+                              color: Colors.white60, fontSize: 14)),
                       onTap: () {
                         setDialogState(() => selectedFrequency = freq);
                       },
@@ -400,7 +400,7 @@ class _FrequencySessionScreenState extends State<FrequencySessionScreen> {
                               style: TextStyle(
                                 color: freqData['color'],
                                 fontWeight: FontWeight.bold,
-                                fontSize: 12,
+                                fontSize: 14,
                               ),
                             ),
                           ),
@@ -417,7 +417,7 @@ class _FrequencySessionScreenState extends State<FrequencySessionScreen> {
                             Text(
                               freqData['effect'],
                               style: const TextStyle(
-                                  color: Colors.white60, fontSize: 12),
+                                  color: Colors.white60, fontSize: 14),
                             ),
                             const SizedBox(height: 4),
                             Row(
@@ -428,7 +428,7 @@ class _FrequencySessionScreenState extends State<FrequencySessionScreen> {
                                 Text(
                                   '${session['duration_minutes']} Min',
                                   style: const TextStyle(
-                                      color: Colors.amber, fontSize: 12),
+                                      color: Colors.amber, fontSize: 14),
                                 ),
                                 const SizedBox(width: 16),
                                 const Icon(Icons.person,
@@ -437,7 +437,7 @@ class _FrequencySessionScreenState extends State<FrequencySessionScreen> {
                                 Text(
                                   session['created_by'] ?? 'Unbekannt',
                                   style: const TextStyle(
-                                      color: Colors.blue, fontSize: 12),
+                                      color: Colors.blue, fontSize: 14),
                                 ),
                               ],
                             ),

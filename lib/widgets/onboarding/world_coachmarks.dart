@@ -143,7 +143,7 @@ class _CoachmarksDialog extends StatelessWidget {
                   'Verstanden',
                   style: GoogleFonts.inter(
                     fontWeight: FontWeight.w600,
-                    fontSize: 15,
+                    fontSize: 16,
                   ),
                 ),
               ),
@@ -178,7 +178,7 @@ class _CoachmarksDialog extends StatelessWidget {
                   hint.title,
                   style: GoogleFonts.inter(
                     fontWeight: FontWeight.w600,
-                    fontSize: 15,
+                    fontSize: 16,
                     color: Colors.white,
                   ),
                 ),
@@ -186,7 +186,7 @@ class _CoachmarksDialog extends StatelessWidget {
                 Text(
                   hint.description,
                   style: GoogleFonts.inter(
-                    fontSize: 13,
+                    fontSize: 14,
                     color: Colors.white60,
                     height: 1.3,
                   ),

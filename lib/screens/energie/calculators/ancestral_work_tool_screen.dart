@@ -342,13 +342,13 @@ class _AncestorsTabState extends State<_AncestorsTab> {
                             Text(r['name'] as String? ?? '—',
                                 style: const TextStyle(
                                     color: Colors.white,
-                                    fontSize: 15,
+                                    fontSize: 16,
                                     fontWeight: FontWeight.w600)),
                             const SizedBox(height: 2),
                             Text(
                                 '$relation${by != null || dy != null ? '  •  ${by ?? '?'}–${dy ?? '?'}' : ''}',
                                 style: const TextStyle(
-                                    color: Colors.white54, fontSize: 11)),
+                                    color: Colors.white54, fontSize: 14)),
                           ],
                         ),
                       ),
@@ -368,7 +368,7 @@ class _AncestorsTabState extends State<_AncestorsTab> {
                             .map((t) => Chip(
                                   label: Text(t,
                                       style: const TextStyle(
-                                          color: Colors.white70, fontSize: 11)),
+                                          color: Colors.white70, fontSize: 14)),
                                   backgroundColor: _kBorder,
                                   materialTapTargetSize:
                                       MaterialTapTargetSize.shrinkWrap,
@@ -383,7 +383,7 @@ class _AncestorsTabState extends State<_AncestorsTab> {
                           maxLines: 2,
                           overflow: TextOverflow.ellipsis,
                           style: const TextStyle(
-                              color: Colors.white70, fontSize: 12)),
+                              color: Colors.white70, fontSize: 14)),
                     ],
                   ],
                 ),
@@ -881,7 +881,7 @@ class _PatternsTabState extends State<_PatternsTab> {
                             Text(r['title'] as String? ?? '—',
                                 style: const TextStyle(
                                     color: Colors.white,
-                                    fontSize: 15,
+                                    fontSize: 16,
                                     fontWeight: FontWeight.w600)),
                             const SizedBox(height: 4),
                             Row(children: [
@@ -895,7 +895,7 @@ class _PatternsTabState extends State<_PatternsTab> {
                                 child: Text(_kPatternTypes[pType] ?? pType,
                                     style: const TextStyle(
                                         color: Colors.white70,
-                                        fontSize: 10,
+                                        fontSize: 12,
                                         fontWeight: FontWeight.w600)),
                               ),
                               const SizedBox(width: 6),
@@ -912,7 +912,7 @@ class _PatternsTabState extends State<_PatternsTab> {
                                 child: Text(_kPatternStatus[status] ?? status,
                                     style: TextStyle(
                                         color: statusColor,
-                                        fontSize: 10,
+                                        fontSize: 12,
                                         fontWeight: FontWeight.w600)),
                               ),
                             ]),
@@ -931,7 +931,7 @@ class _PatternsTabState extends State<_PatternsTab> {
                         maxLines: 3,
                         overflow: TextOverflow.ellipsis,
                         style: const TextStyle(
-                            color: Colors.white70, fontSize: 12)),
+                            color: Colors.white70, fontSize: 14)),
                     if ((r['generations_affected'] as String?)?.isNotEmpty ??
                         false) ...[
                       const SizedBox(height: 6),
@@ -942,7 +942,7 @@ class _PatternsTabState extends State<_PatternsTab> {
                         Expanded(
                           child: Text(r['generations_affected'] as String,
                               style: const TextStyle(
-                                  color: Colors.white54, fontSize: 11)),
+                                  color: Colors.white54, fontSize: 14)),
                         ),
                       ]),
                     ],
@@ -1349,7 +1349,7 @@ class _RitualsTabState extends State<_RitualsTab> {
         label: Text(label,
             style: TextStyle(
                 color: selected ? Colors.black : Colors.white70,
-                fontSize: 12,
+                fontSize: 14,
                 fontWeight: selected ? FontWeight.w700 : FontWeight.w500)),
         selected: selected,
         backgroundColor: _kCardBg,
@@ -1398,7 +1398,7 @@ class _RitualCard extends StatelessWidget {
                       Text(ritual['title'] as String? ?? '—',
                           style: const TextStyle(
                               color: Colors.white,
-                              fontSize: 15,
+                              fontSize: 16,
                               fontWeight: FontWeight.w600)),
                       const SizedBox(height: 4),
                       Row(children: [
@@ -1412,7 +1412,7 @@ class _RitualCard extends StatelessWidget {
                           child: Text(_kTraditionLabels[tradition] ?? tradition,
                               style: const TextStyle(
                                   color: _kAmber,
-                                  fontSize: 10,
+                                  fontSize: 12,
                                   fontWeight: FontWeight.w600)),
                         ),
                         const SizedBox(width: 6),
@@ -1421,14 +1421,14 @@ class _RitualCard extends StatelessWidget {
                         const SizedBox(width: 3),
                         Text('$duration Min',
                             style: const TextStyle(
-                                color: Colors.white54, fontSize: 11)),
+                                color: Colors.white54, fontSize: 14)),
                         const SizedBox(width: 10),
                         const Icon(Icons.format_list_numbered,
                             color: Colors.white38, size: 12),
                         const SizedBox(width: 3),
                         Text('$steps Schritte',
                             style: const TextStyle(
-                                color: Colors.white54, fontSize: 11)),
+                                color: Colors.white54, fontSize: 14)),
                       ]),
                     ],
                   ),
@@ -1439,7 +1439,7 @@ class _RitualCard extends StatelessWidget {
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
                   style: const TextStyle(
-                      color: Colors.white70, fontSize: 12, height: 1.4)),
+                      color: Colors.white70, fontSize: 14, height: 1.4)),
             ],
           ),
         ),
@@ -1496,14 +1496,14 @@ class _RitualDetailSheet extends StatelessWidget {
                         Text(ritual['title'] as String? ?? '—',
                             style: const TextStyle(
                                 color: Colors.white,
-                                fontSize: 18,
+                                fontSize: 20,
                                 fontWeight: FontWeight.bold)),
                         const SizedBox(height: 3),
                         Text(
                             '${_kTraditionLabels[tradition] ?? tradition}  •  $duration Minuten',
                             style: const TextStyle(
                                 color: _kAmber,
-                                fontSize: 12,
+                                fontSize: 14,
                                 fontWeight: FontWeight.w600)),
                       ],
                     ),
@@ -1541,7 +1541,7 @@ class _RitualDetailSheet extends StatelessWidget {
                         Expanded(
                           child: Text('Bester Zeitpunkt: $bestTime',
                               style: const TextStyle(
-                                  color: Colors.white, fontSize: 13)),
+                                  color: Colors.white, fontSize: 14)),
                         ),
                       ]),
                     ),
@@ -1551,7 +1551,7 @@ class _RitualDetailSheet extends StatelessWidget {
                     const Text('Materialien',
                         style: TextStyle(
                             color: Colors.white,
-                            fontSize: 15,
+                            fontSize: 16,
                             fontWeight: FontWeight.bold)),
                     const SizedBox(height: 8),
                     Wrap(
@@ -1561,7 +1561,7 @@ class _RitualDetailSheet extends StatelessWidget {
                           .map((m) => Chip(
                                 label: Text(m,
                                     style: const TextStyle(
-                                        color: Colors.white70, fontSize: 12)),
+                                        color: Colors.white70, fontSize: 14)),
                                 backgroundColor: _kCardBg,
                                 side: const BorderSide(color: _kBorder),
                                 materialTapTargetSize:
@@ -1575,7 +1575,7 @@ class _RitualDetailSheet extends StatelessWidget {
                     const Text('Ablauf',
                         style: TextStyle(
                             color: Colors.white,
-                            fontSize: 15,
+                            fontSize: 16,
                             fontWeight: FontWeight.bold)),
                     const SizedBox(height: 10),
                     for (int i = 0; i < steps.length; i++)
@@ -1593,7 +1593,7 @@ class _RitualDetailSheet extends StatelessWidget {
                               child: Text('${i + 1}',
                                   style: const TextStyle(
                                       color: Colors.black,
-                                      fontSize: 12,
+                                      fontSize: 14,
                                       fontWeight: FontWeight.bold)),
                             ),
                             const SizedBox(width: 12),
@@ -1603,7 +1603,7 @@ class _RitualDetailSheet extends StatelessWidget {
                                 child: Text(steps[i],
                                     style: const TextStyle(
                                         color: Colors.white,
-                                        fontSize: 13,
+                                        fontSize: 14,
                                         height: 1.5)),
                               ),
                             ),

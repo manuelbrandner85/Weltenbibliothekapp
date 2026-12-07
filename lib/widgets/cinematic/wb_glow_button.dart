@@ -126,7 +126,7 @@ class _WBGlowButtonState extends State<WBGlowButton> {
           widget.label,
           style: GoogleFonts.inter(
             fontWeight: FontWeight.w600,
-            fontSize: 13,
+            fontSize: 14,
             letterSpacing: 0,
             color: textColor.withValues(alpha: disabled ? 0.40 : 1.0),
           ),

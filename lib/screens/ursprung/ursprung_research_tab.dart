@@ -67,7 +67,7 @@ class UrsprungResearchTab extends StatelessWidget {
             child: Text(
               'Dein Mentor & Module',
               style: TextStyle(
-                  color: _cyan, fontSize: 15, fontWeight: FontWeight.bold),
+                  color: _cyan, fontSize: 16, fontWeight: FontWeight.bold),
             ),
           ),
           GestureDetector(
@@ -104,14 +104,14 @@ class UrsprungResearchTab extends StatelessWidget {
                         const Text('Der Alchemist',
                             style: TextStyle(
                                 color: _cyan,
-                                fontSize: 15,
+                                fontSize: 16,
                                 fontWeight: FontWeight.bold)),
                         const SizedBox(height: 3),
                         Text(
                           'KI-Mentor für Bewusstsein & hermetisches Wissen',
                           style: TextStyle(
                               color: Colors.white.withValues(alpha: 0.65),
-                              fontSize: 12),
+                              fontSize: 14),
                         ),
                       ],
                     ),

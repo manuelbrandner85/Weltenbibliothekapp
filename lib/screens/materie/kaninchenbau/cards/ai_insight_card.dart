@@ -53,7 +53,7 @@ class AiInsightCard extends StatelessWidget {
                 'Virgil · KI-Einsicht',
                 style: TextStyle(
                   color: KbDesign.goldAccent,
-                  fontSize: 11,
+                  fontSize: 14,
                   letterSpacing: 0,
                   fontWeight: FontWeight.bold,
                 ),
@@ -68,7 +68,7 @@ class AiInsightCard extends StatelessWidget {
               'VIRGIL hat noch nichts entdeckt — vielleicht beim nächsten Faden.',
               style: TextStyle(
                 color: Colors.white.withValues(alpha: 0.5),
-                fontSize: 13,
+                fontSize: 14,
                 fontStyle: FontStyle.italic,
               ),
             )
@@ -77,7 +77,7 @@ class AiInsightCard extends StatelessWidget {
               insight!,
               style: const TextStyle(
                 color: Colors.white,
-                fontSize: 15,
+                fontSize: 16,
                 height: 1.6,
                 letterSpacing: 0.2,
               ),
@@ -124,7 +124,7 @@ class _ThinkingDotsState extends State<_ThinkingDots>
               'denkt nach',
               style: TextStyle(
                 color: Colors.white.withValues(alpha: 0.6),
-                fontSize: 13,
+                fontSize: 14,
                 fontStyle: FontStyle.italic,
               ),
             ),

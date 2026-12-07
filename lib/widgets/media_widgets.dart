@@ -72,7 +72,7 @@ class VideoPreviewWidget extends StatelessWidget {
                     '${(metadata!['sizeMB'] as double).toStringAsFixed(1)} MB',
                     style: TextStyle(
                       color: Colors.white.withValues(alpha: 0.6),
-                      fontSize: 12,
+                      fontSize: 14,
                     ),
                   ),
                 ],
@@ -302,7 +302,7 @@ class _GifPickerWidgetState extends State<GifPickerWidget> {
                                       gif['title'] ?? 'GIF',
                                       textAlign: TextAlign.center,
                                       style: const TextStyle(
-                                          color: Colors.white, fontSize: 10),
+                                          color: Colors.white, fontSize: 12),
                                     ),
                                   ),
                                 ),
@@ -316,7 +316,7 @@ class _GifPickerWidgetState extends State<GifPickerWidget> {
                                       gif['title'] ?? 'GIF',
                                       textAlign: TextAlign.center,
                                       style: const TextStyle(
-                                          color: Colors.white, fontSize: 10),
+                                          color: Colors.white, fontSize: 12),
                                     ),
                                   ),
                                 ),
@@ -447,7 +447,7 @@ class MultiImageGalleryWidget extends StatelessWidget {
                             '${index + 1}',
                             style: const TextStyle(
                               color: Colors.white,
-                              fontSize: 12,
+                              fontSize: 14,
                               fontWeight: FontWeight.bold,
                             ),
                           ),

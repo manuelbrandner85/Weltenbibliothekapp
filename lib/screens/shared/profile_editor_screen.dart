@@ -155,7 +155,7 @@ class _ProfileEditorScreenState extends ConsumerState<ProfileEditorScreen> {
       case null:
         return null;
     }
-    return TextStyle(color: color, fontSize: 12);
+    return TextStyle(color: color, fontSize: 14);
   }
 
   // Gemeinsame Felder
@@ -630,7 +630,7 @@ class _ProfileEditorScreenState extends ConsumerState<ProfileEditorScreen> {
             'Ein Admin entscheidet über deinen Wunschnamen.',
             style: TextStyle(
                 color: Colors.white.withValues(alpha: 0.7),
-                fontSize: 13,
+                fontSize: 14,
                 height: 1.4),
             textAlign: TextAlign.center,
           ),
@@ -645,7 +645,7 @@ class _ProfileEditorScreenState extends ConsumerState<ProfileEditorScreen> {
               fillColor: Colors.white.withValues(alpha: 0.05),
               border: WBInsetBorder(borderRadius: BorderRadius.circular(10)),
               helperText: '3-32 Zeichen, nur a-z A-Z 0-9 . _ -',
-              helperStyle: const TextStyle(color: Colors.white38, fontSize: 11),
+              helperStyle: const TextStyle(color: Colors.white38, fontSize: 14),
             ),
           ),
           const SizedBox(height: 12),
@@ -660,7 +660,7 @@ class _ProfileEditorScreenState extends ConsumerState<ProfileEditorScreen> {
               filled: true,
               fillColor: Colors.white.withValues(alpha: 0.05),
               border: WBInsetBorder(borderRadius: BorderRadius.circular(10)),
-              counterStyle: const TextStyle(color: Colors.white24, fontSize: 9),
+              counterStyle: const TextStyle(color: Colors.white24, fontSize: 12),
             ),
           ),
           const SizedBox(height: 16),
@@ -1353,13 +1353,13 @@ class _ProfileEditorScreenState extends ConsumerState<ProfileEditorScreen> {
                                     const Text('Benutzername (gesperrt)',
                                         style: TextStyle(
                                             color: Colors.white54,
-                                            fontSize: 11,
+                                            fontSize: 14,
                                             fontWeight: FontWeight.w500)),
                                     const SizedBox(height: 2),
                                     Text('@$_originalUsername',
                                         style: const TextStyle(
                                             color: Colors.white,
-                                            fontSize: 15,
+                                            fontSize: 16,
                                             fontWeight: FontWeight.w700)),
                                   ],
                                 ),
@@ -1386,7 +1386,7 @@ class _ProfileEditorScreenState extends ConsumerState<ProfileEditorScreen> {
                                   child: Text(
                                     'Antrag offen: @${_pendingRequestedUsername ?? ""} (wartet auf Admin)',
                                     style: const TextStyle(
-                                        color: Colors.white, fontSize: 12),
+                                        color: Colors.white, fontSize: 14),
                                   ),
                                 ),
                               ]),
@@ -1537,7 +1537,7 @@ class _ProfileEditorScreenState extends ConsumerState<ProfileEditorScreen> {
                                   '👑 "Weltenbibliothek" = Root-Admin (Vollzugriff)\n'
                                   '✏️ "Weltenbibliothekedit" = Content-Editor (nur Content)',
                                   style: TextStyle(
-                                    fontSize: 12,
+                                    fontSize: 14,
                                     color: Colors.grey.shade600,
                                   ),
                                 ),
@@ -1651,7 +1651,7 @@ class _ProfileEditorScreenState extends ConsumerState<ProfileEditorScreen> {
                                 padding: EdgeInsets.only(top: 2),
                                 child: Text(
                                   'Falls sich dein Name seit Geburt geändert hat',
-                                  style: TextStyle(fontSize: 11),
+                                  style: TextStyle(fontSize: 14),
                                 ),
                               ),
                               childrenPadding:
@@ -1664,7 +1664,7 @@ class _ProfileEditorScreenState extends ConsumerState<ProfileEditorScreen> {
                                     'Trage hier deinen vollständigen Geburtsnamen ein '
                                     '(Heirat, Adoption etc.). Wir nutzen ihn für die '
                                     'Vergleichskarte im Numerologie-Screen.',
-                                    style: TextStyle(fontSize: 11, height: 1.4),
+                                    style: TextStyle(fontSize: 14, height: 1.4),
                                   ),
                                 ),
                                 TextFormField(
@@ -1843,7 +1843,7 @@ class _ProfileEditorScreenState extends ConsumerState<ProfileEditorScreen> {
                                 style: TextStyle(
                                   color: const Color(0xFF7C4DFF)
                                       .withValues(alpha: 0.75),
-                                  fontSize: 11,
+                                  fontSize: 14,
                                   fontWeight: FontWeight.w500,
                                 ),
                               ),
@@ -1883,13 +1883,13 @@ class _ProfileEditorScreenState extends ConsumerState<ProfileEditorScreen> {
                             title: const Text(
                               'Geburtszeit ist unbekannt',
                               style: TextStyle(
-                                  color: Colors.white70, fontSize: 13),
+                                  color: Colors.white70, fontSize: 14),
                             ),
                             subtitle: Text(
                               'Spirit-Tools nehmen 12:00 lokal als Annahme - keine Aszendent-Berechnung',
                               style: TextStyle(
                                   color: Colors.white.withValues(alpha: 0.4),
-                                  fontSize: 11),
+                                  fontSize: 14),
                             ),
                             controlAffinity: ListTileControlAffinity.leading,
                             contentPadding: EdgeInsets.zero,
@@ -2049,7 +2049,7 @@ class _ProfileEditorScreenState extends ConsumerState<ProfileEditorScreen> {
                 child: Text(
                   'Wähle deinen Avatar',
                   style: TextStyle(
-                    fontSize: 18,
+                    fontSize: 20,
                     fontWeight: FontWeight.bold,
                   ),
                 ),

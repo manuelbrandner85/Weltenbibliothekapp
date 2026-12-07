@@ -203,7 +203,7 @@ class ShareResearchWidget extends StatelessWidget {
                   Text(
                     description,
                     style: TextStyle(
-                      fontSize: 13,
+                      fontSize: 14,
                       color: Colors.grey[400],
                     ),
                   ),
@@ -465,13 +465,13 @@ class ShareResearchWidget extends StatelessWidget {
                     pw.Text(
                       '${source['url'] ?? 'Keine URL'}',
                       style: const pw.TextStyle(
-                          fontSize: 10, color: PdfColors.blue),
+                          fontSize: 12, color: PdfColors.blue),
                     ),
                     if (source['type'] != null)
                       pw.Text(
                         'Typ: ${source['type']}',
                         style: const pw.TextStyle(
-                            fontSize: 9, color: PdfColors.grey),
+                            fontSize: 12, color: PdfColors.grey),
                       ),
                   ],
                 ),
@@ -485,7 +485,7 @@ class ShareResearchWidget extends StatelessWidget {
           pw.SizedBox(height: 10),
           pw.Text(
             'Erstellt mit Weltenbibliothek v7.5 - ${DateTime.now().toString().split('.')[0]}',
-            style: const pw.TextStyle(fontSize: 10, color: PdfColors.grey),
+            style: const pw.TextStyle(fontSize: 12, color: PdfColors.grey),
           ),
         ],
       ),

@@ -31,19 +31,19 @@ class OpenSpendingCard extends StatelessWidget {
           const Text('Öffentliche Haushalte',
               style: TextStyle(
                   color: Colors.white70,
-                  fontSize: 11,
+                  fontSize: 14,
                   letterSpacing: 0,
                   fontWeight: FontWeight.bold)),
           const Spacer(),
           if (items.isNotEmpty)
             Text(kbCount(items),
                 style: TextStyle(
-                    color: Colors.white.withValues(alpha: 0.5), fontSize: 11)),
+                    color: Colors.white.withValues(alpha: 0.5), fontSize: 14)),
         ]),
         const SizedBox(height: 4),
         Text('OpenSpending · weltweite Staatsausgaben',
             style: TextStyle(
-                color: Colors.white.withValues(alpha: 0.45), fontSize: 11)),
+                color: Colors.white.withValues(alpha: 0.45), fontSize: 14)),
         const SizedBox(height: 14),
         if (loading)
           const Center(
@@ -99,7 +99,7 @@ class OpenSpendingCard extends StatelessWidget {
                   child: Text(e.title,
                       style: const TextStyle(
                           color: Colors.white,
-                          fontSize: 12,
+                          fontSize: 14,
                           fontWeight: FontWeight.w600))),
             ]),
             const SizedBox(height: 6),
@@ -108,12 +108,12 @@ class OpenSpendingCard extends StatelessWidget {
                 Text(e.country,
                     style: TextStyle(
                         color: Colors.white.withValues(alpha: 0.55),
-                        fontSize: 10)),
+                        fontSize: 12)),
               if (e.year.isNotEmpty)
                 Text(e.year,
                     style: TextStyle(
                         color: Colors.white.withValues(alpha: 0.4),
-                        fontSize: 10)),
+                        fontSize: 12)),
               if (e.amount > 0)
                 Container(
                     padding:
@@ -125,7 +125,7 @@ class OpenSpendingCard extends StatelessWidget {
                     child: Text('${e.amount.toStringAsFixed(0)} ${e.currency}',
                         style: const TextStyle(
                             color: _accent,
-                            fontSize: 10,
+                            fontSize: 12,
                             fontWeight: FontWeight.w700))),
             ]),
           ]),

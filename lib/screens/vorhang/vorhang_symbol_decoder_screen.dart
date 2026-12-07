@@ -202,7 +202,7 @@ class _VorhangSymbolDecoderScreenState
               'Herkunft und Querverweise in die anderen Welten zu sehen.',
               style: TextStyle(
                 color: Colors.white.withValues(alpha: 0.55),
-                fontSize: 12,
+                fontSize: 14,
                 height: 1.5,
               ),
             ),
@@ -314,7 +314,7 @@ class _VorhangSymbolDecoderScreenState
         labelStyle: TextStyle(
           color: active ? _gold : Colors.white.withValues(alpha: 0.7),
           fontWeight: active ? FontWeight.w700 : FontWeight.w400,
-          fontSize: 12,
+          fontSize: 14,
         ),
         side: BorderSide(
           color: active
@@ -399,7 +399,7 @@ class _VorhangSymbolDecoderScreenState
                             s.name,
                             style: const TextStyle(
                               color: Colors.white,
-                              fontSize: 15,
+                              fontSize: 16,
                               fontWeight: FontWeight.w700,
                             ),
                           ),
@@ -417,7 +417,7 @@ class _VorhangSymbolDecoderScreenState
                               s.category!,
                               style: const TextStyle(
                                 color: _gold,
-                                fontSize: 10,
+                                fontSize: 12,
                                 fontWeight: FontWeight.w700,
                               ),
                             ),
@@ -432,7 +432,7 @@ class _VorhangSymbolDecoderScreenState
                         overflow: TextOverflow.ellipsis,
                         style: TextStyle(
                           color: Colors.white.withValues(alpha: 0.6),
-                          fontSize: 12,
+                          fontSize: 14,
                           height: 1.4,
                         ),
                       ),
@@ -523,7 +523,7 @@ class _SymbolDetailSheet extends StatelessWidget {
                         symbol.name,
                         style: const TextStyle(
                           color: Colors.white,
-                          fontSize: 22,
+                          fontSize: 20,
                           fontWeight: FontWeight.w800,
                         ),
                       ),
@@ -532,7 +532,7 @@ class _SymbolDetailSheet extends StatelessWidget {
                           symbol.category!,
                           style: TextStyle(
                             color: _gold.withValues(alpha: 0.8),
-                            fontSize: 12,
+                            fontSize: 14,
                             fontWeight: FontWeight.w600,
                             letterSpacing: 0,
                           ),
@@ -556,7 +556,7 @@ class _SymbolDetailSheet extends StatelessWidget {
                 symbol.origin!,
                 style: TextStyle(
                   color: Colors.white.withValues(alpha: 0.75),
-                  fontSize: 13,
+                  fontSize: 14,
                   height: 1.6,
                 ),
               ),
@@ -579,7 +579,7 @@ class _SymbolDetailSheet extends StatelessWidget {
         s,
         style: const TextStyle(
           color: _gold,
-          fontSize: 11,
+          fontSize: 14,
           fontWeight: FontWeight.w700,
           letterSpacing: 0,
         ),
@@ -607,7 +607,7 @@ class _SymbolDetailSheet extends StatelessWidget {
                 text,
                 style: TextStyle(
                   color: Colors.white.withValues(alpha: 0.8),
-                  fontSize: 13,
+                  fontSize: 14,
                   height: 1.5,
                 ),
               ),
@@ -642,7 +642,7 @@ class _SymbolDetailSheet extends StatelessWidget {
               label,
               style: TextStyle(
                 color: color,
-                fontSize: 10,
+                fontSize: 12,
                 fontWeight: FontWeight.w800,
                 letterSpacing: 0,
               ),
@@ -654,7 +654,7 @@ class _SymbolDetailSheet extends StatelessWidget {
               text,
               style: TextStyle(
                 color: Colors.white.withValues(alpha: 0.8),
-                fontSize: 13,
+                fontSize: 14,
                 height: 1.5,
               ),
             ),

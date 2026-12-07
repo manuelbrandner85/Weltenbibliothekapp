@@ -299,7 +299,7 @@ class _GoddessOracleScreenState extends State<GoddessOracleScreen> {
                 ),
                 child: Text(
                   'Karte ziehen',
-                  style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+                  style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
                 ),
               ),
             ),
@@ -417,7 +417,7 @@ class _GoddessOracleScreenState extends State<GoddessOracleScreen> {
                             Text(
                               '${deity['culture']} • ${deity['domain']}',
                               style: TextStyle(
-                                fontSize: 11,
+                                fontSize: 14,
                                 color: Colors.white60,
                               ),
                             ),

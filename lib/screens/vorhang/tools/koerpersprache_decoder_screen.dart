@@ -385,7 +385,7 @@ class _KoerperspracheDecoderScreenState
       appBar: WBGlassAppBar(
         world: WBWorld.vorhang,
         titleWidget: Row(children: [
-          const Text('\u{1F440}', style: TextStyle(fontSize: 18)),
+          const Text('\u{1F440}', style: TextStyle(fontSize: 20)),
           const SizedBox(width: 8),
           Text(
             'Körpersprache-Decoder',
@@ -437,7 +437,7 @@ class _KoerperspracheDecoderScreenState
               color: _kGold.withValues(alpha: 0.15),
               border: Border.all(color: _kGold.withValues(alpha: 0.45)),
             ),
-            child: const Text('\u{1F9E0}', style: TextStyle(fontSize: 22)),
+            child: const Text('\u{1F9E0}', style: TextStyle(fontSize: 20)),
           ),
           const SizedBox(width: 12),
           Expanded(
@@ -446,7 +446,7 @@ class _KoerperspracheDecoderScreenState
               'typische Kontexte und praktische Tipps zur Entschlüsselung zu sehen.',
               style: TextStyle(
                 color: Colors.white.withValues(alpha: 0.65),
-                fontSize: 12,
+                fontSize: 14,
                 height: 1.5,
               ),
             ),
@@ -524,7 +524,7 @@ class _KoerperspracheDecoderScreenState
         labelStyle: TextStyle(
           color: active ? _kGold : Colors.white.withValues(alpha: 0.7),
           fontWeight: active ? FontWeight.w700 : FontWeight.w400,
-          fontSize: 12,
+          fontSize: 14,
         ),
         side: BorderSide(
           color: active
@@ -620,7 +620,7 @@ class _KoerperspracheDecoderScreenState
                             s.category,
                             style: const TextStyle(
                               color: _kGold,
-                              fontSize: 10,
+                              fontSize: 12,
                               fontWeight: FontWeight.w700,
                             ),
                           ),
@@ -634,7 +634,7 @@ class _KoerperspracheDecoderScreenState
                       overflow: TextOverflow.ellipsis,
                       style: TextStyle(
                         color: Colors.white.withValues(alpha: 0.55),
-                        fontSize: 12,
+                        fontSize: 14,
                         height: 1.4,
                       ),
                     ),
@@ -727,7 +727,7 @@ class _SignalDetailSheet extends StatelessWidget {
                           signal.category,
                           style: const TextStyle(
                             color: _kGold,
-                            fontSize: 11,
+                            fontSize: 14,
                             fontWeight: FontWeight.w700,
                             letterSpacing: 0,
                           ),
@@ -743,7 +743,7 @@ class _SignalDetailSheet extends StatelessWidget {
               signal.shortDesc,
               style: TextStyle(
                 color: Colors.white.withValues(alpha: 0.65),
-                fontSize: 13,
+                fontSize: 14,
                 fontStyle: FontStyle.italic,
                 height: 1.5,
               ),
@@ -782,7 +782,7 @@ class _SignalDetailSheet extends StatelessWidget {
         s,
         style: const TextStyle(
           color: _kGold,
-          fontSize: 11,
+          fontSize: 14,
           fontWeight: FontWeight.w700,
           letterSpacing: 0,
         ),
@@ -810,7 +810,7 @@ class _SignalDetailSheet extends StatelessWidget {
                 text,
                 style: TextStyle(
                   color: Colors.white.withValues(alpha: 0.8),
-                  fontSize: 13,
+                  fontSize: 14,
                   height: 1.5,
                 ),
               ),
@@ -842,7 +842,7 @@ class _SignalDetailSheet extends StatelessWidget {
                 text,
                 style: TextStyle(
                   color: Colors.white.withValues(alpha: 0.8),
-                  fontSize: 13,
+                  fontSize: 14,
                   height: 1.55,
                 ),
               ),

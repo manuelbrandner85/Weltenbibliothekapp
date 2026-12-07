@@ -398,7 +398,7 @@ class _PlanetaryTransitScreenState extends State<PlanetaryTransitScreen>
                         'Planeten & Transite',
                         style: TextStyle(
                           color: Colors.white,
-                          fontSize: 18,
+                          fontSize: 20,
                           fontWeight: FontWeight.bold,
                         ),
                       ),
@@ -409,7 +409,7 @@ class _PlanetaryTransitScreenState extends State<PlanetaryTransitScreen>
                   const SizedBox(height: 8),
                   const Text(
                     'Kosmische Einflüsse — heute',
-                    style: TextStyle(color: Colors.white54, fontSize: 12),
+                    style: TextStyle(color: Colors.white54, fontSize: 14),
                   ),
                 ],
               ),
@@ -459,7 +459,7 @@ class _PlanetaryTransitScreenState extends State<PlanetaryTransitScreen>
         label,
         style: const TextStyle(
           color: Colors.white70,
-          fontSize: 12,
+          fontSize: 14,
           fontWeight: FontWeight.w500,
         ),
       ),
@@ -505,7 +505,7 @@ class _PlanetaryTransitScreenState extends State<PlanetaryTransitScreen>
                     tabs[i],
                     style: TextStyle(
                       color: selected ? Colors.white : Colors.white54,
-                      fontSize: 12,
+                      fontSize: 14,
                       fontWeight:
                           selected ? FontWeight.bold : FontWeight.normal,
                     ),
@@ -756,7 +756,7 @@ class _PlanetaryTransitScreenState extends State<PlanetaryTransitScreen>
                   'Daten aus NASA GSFC Eclipse Catalog. Wirkung ±6 Monate.',
                   style: TextStyle(
                     color: Colors.white70,
-                    fontSize: 12,
+                    fontSize: 14,
                     height: 1.5,
                   ),
                 ),
@@ -803,7 +803,7 @@ class _PlanetaryTransitScreenState extends State<PlanetaryTransitScreen>
                           e.type,
                           style: TextStyle(
                             color: color,
-                            fontSize: 11,
+                            fontSize: 14,
                             fontWeight: FontWeight.w600,
                           ),
                         ),
@@ -817,13 +817,13 @@ class _PlanetaryTransitScreenState extends State<PlanetaryTransitScreen>
                         '${e.date.day}.${e.date.month}.${e.date.year}',
                         style: const TextStyle(
                           color: Colors.white70,
-                          fontSize: 12,
+                          fontSize: 14,
                           fontWeight: FontWeight.w600,
                         ),
                       ),
                       Text(
                         daysUntil == 0 ? 'heute' : 'in $daysUntil Tagen',
-                        style: TextStyle(color: color, fontSize: 10),
+                        style: TextStyle(color: color, fontSize: 12),
                       ),
                     ],
                   ),
@@ -832,14 +832,14 @@ class _PlanetaryTransitScreenState extends State<PlanetaryTransitScreen>
               const SizedBox(height: 8),
               Text(
                 '${e.region}',
-                style: const TextStyle(color: Colors.white60, fontSize: 11),
+                style: const TextStyle(color: Colors.white60, fontSize: 14),
               ),
               const SizedBox(height: 4),
               Text(
                 e.meaning,
                 style: TextStyle(
                   color: color.withValues(alpha: 0.9),
-                  fontSize: 12,
+                  fontSize: 14,
                   fontStyle: FontStyle.italic,
                 ),
               ),
@@ -931,7 +931,7 @@ class _PlanetaryTransitScreenState extends State<PlanetaryTransitScreen>
                               name,
                               style: const TextStyle(
                                 color: Colors.white,
-                                fontSize: 15,
+                                fontSize: 16,
                                 fontWeight: FontWeight.bold,
                               ),
                             ),
@@ -944,7 +944,7 @@ class _PlanetaryTransitScreenState extends State<PlanetaryTransitScreen>
                           'im $sign  ·  $degStr',
                           style: TextStyle(
                             color: color.withValues(alpha: 0.9),
-                            fontSize: 12,
+                            fontSize: 14,
                             fontWeight: FontWeight.w500,
                           ),
                         ),
@@ -953,7 +953,7 @@ class _PlanetaryTransitScreenState extends State<PlanetaryTransitScreen>
                           meaning,
                           style: const TextStyle(
                             color: Colors.white38,
-                            fontSize: 11,
+                            fontSize: 14,
                           ),
                           maxLines: 2,
                           overflow: TextOverflow.ellipsis,
@@ -983,7 +983,7 @@ class _PlanetaryTransitScreenState extends State<PlanetaryTransitScreen>
         '℞ Rückläufig',
         style: TextStyle(
           color: Color(0xFFEF9A9A),
-          fontSize: 10,
+          fontSize: 12,
           fontWeight: FontWeight.bold,
         ),
       ),
@@ -1035,7 +1035,7 @@ class _PlanetaryTransitScreenState extends State<PlanetaryTransitScreen>
         title,
         style: const TextStyle(
           color: Colors.white70,
-          fontSize: 13,
+          fontSize: 14,
           fontWeight: FontWeight.bold,
           letterSpacing: 0.5,
         ),
@@ -1112,7 +1112,7 @@ class _PlanetaryTransitScreenState extends State<PlanetaryTransitScreen>
                 const SizedBox(height: 4),
                 Text(
                   'Beleuchtung: ${illumination.toStringAsFixed(0)}%',
-                  style: const TextStyle(color: Colors.white54, fontSize: 12),
+                  style: const TextStyle(color: Colors.white54, fontSize: 14),
                 ),
                 const SizedBox(height: 8),
                 ClipRRect(
@@ -1174,7 +1174,7 @@ class _PlanetaryTransitScreenState extends State<PlanetaryTransitScreen>
                   '${aspect.planet1} ${aspect.symbol} ${aspect.planet2}',
                   style: const TextStyle(
                     color: Colors.white,
-                    fontSize: 13,
+                    fontSize: 14,
                     fontWeight: FontWeight.bold,
                   ),
                 ),
@@ -1182,7 +1182,7 @@ class _PlanetaryTransitScreenState extends State<PlanetaryTransitScreen>
                   aspect.type,
                   style: TextStyle(
                     color: aspect.color.withValues(alpha: 0.8),
-                    fontSize: 11,
+                    fontSize: 14,
                   ),
                 ),
               ],
@@ -1195,13 +1195,13 @@ class _PlanetaryTransitScreenState extends State<PlanetaryTransitScreen>
                 '${(aspect.exactness * 100).toStringAsFixed(0)}%',
                 style: TextStyle(
                   color: aspect.color,
-                  fontSize: 12,
+                  fontSize: 14,
                   fontWeight: FontWeight.bold,
                 ),
               ),
               const Text(
                 'exakt',
-                style: TextStyle(color: Colors.white38, fontSize: 9),
+                style: TextStyle(color: Colors.white38, fontSize: 12),
               ),
             ],
           ),
@@ -1240,13 +1240,13 @@ class _PlanetaryTransitScreenState extends State<PlanetaryTransitScreen>
                   '$planet rückläufig',
                   style: const TextStyle(
                     color: Colors.white,
-                    fontSize: 13,
+                    fontSize: 14,
                     fontWeight: FontWeight.bold,
                   ),
                 ),
                 Text(
                   'im $sign — Rückblick & Revision',
-                  style: const TextStyle(color: Colors.white54, fontSize: 11),
+                  style: const TextStyle(color: Colors.white54, fontSize: 14),
                 ),
               ],
             ),
@@ -1289,7 +1289,7 @@ class _PlanetaryTransitScreenState extends State<PlanetaryTransitScreen>
           const SizedBox(width: 10),
           Text(
             message,
-            style: const TextStyle(color: Colors.white38, fontSize: 12),
+            style: const TextStyle(color: Colors.white38, fontSize: 14),
           ),
         ],
       ),
@@ -1428,7 +1428,7 @@ class _PlanetaryTransitScreenState extends State<PlanetaryTransitScreen>
                   'Energie-Prognose heute',
                   style: TextStyle(
                     color: Colors.white,
-                    fontSize: 15,
+                    fontSize: 16,
                     fontWeight: FontWeight.bold,
                   ),
                 ),
@@ -1439,7 +1439,7 @@ class _PlanetaryTransitScreenState extends State<PlanetaryTransitScreen>
               forecast['message']!,
               style: const TextStyle(
                 color: Colors.white70,
-                fontSize: 13,
+                fontSize: 14,
                 height: 1.5,
                 fontStyle: FontStyle.italic,
               ),
@@ -1476,7 +1476,7 @@ class _PlanetaryTransitScreenState extends State<PlanetaryTransitScreen>
         label,
         style: TextStyle(
           color: color,
-          fontSize: 10,
+          fontSize: 12,
           fontWeight: FontWeight.bold,
         ),
       ),
@@ -1513,7 +1513,7 @@ class _PlanetaryTransitScreenState extends State<PlanetaryTransitScreen>
                         e['title']!,
                         style: const TextStyle(
                           color: Colors.white,
-                          fontSize: 13,
+                          fontSize: 14,
                           fontWeight: FontWeight.bold,
                         ),
                       ),
@@ -1522,7 +1522,7 @@ class _PlanetaryTransitScreenState extends State<PlanetaryTransitScreen>
                         e['desc']!,
                         style: const TextStyle(
                           color: Colors.white54,
-                          fontSize: 11,
+                          fontSize: 14,
                           height: 1.4,
                         ),
                       ),
@@ -1604,7 +1604,7 @@ class _PlanetaryTransitScreenState extends State<PlanetaryTransitScreen>
                 children: [
                   Text(
                     r,
-                    style: const TextStyle(color: Colors.white70, fontSize: 13),
+                    style: const TextStyle(color: Colors.white70, fontSize: 14),
                   ),
                 ],
               ),

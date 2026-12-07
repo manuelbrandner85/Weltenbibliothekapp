@@ -110,7 +110,7 @@ class _UrsprungWorldScreenState extends ConsumerState<UrsprungWorldScreen>
             'Ursprung',
             style: GoogleFonts.inter(
               fontWeight: FontWeight.w300,
-              fontSize: 18,
+              fontSize: 20,
               letterSpacing: 0,
               color: Colors.white,
             ),

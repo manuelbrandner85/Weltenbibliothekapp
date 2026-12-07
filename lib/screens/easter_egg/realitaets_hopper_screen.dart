@@ -485,20 +485,7 @@ class _RealitaetsHopperScreenState extends State<RealitaetsHopperScreen>
       backgroundColor: const Color(0xFF070605),
       appBar: WBGlassAppBar(
         world: WBWorld.vorhang,
-        titleWidget: ShaderMask(
-          shaderCallback: (rect) => const LinearGradient(
-            colors: <Color>[Color(0xFFFFD700), Color(0xFF7C4DFF)],
-          ).createShader(rect),
-          child: const Text(
-            'WELT-QUIZ',
-            style: TextStyle(
-              color: Colors.white,
-              fontWeight: FontWeight.w900,
-              letterSpacing: 3,
-              fontSize: 18,
-            ),
-          ),
-        ),
+        title: 'Welt-Quiz',
         centerTitle: true,
       ),
       body: Stack(
@@ -750,7 +737,7 @@ class _LastResultPill extends StatelessWidget {
                   'Zuletzt: ${info.name} ($label)',
                   style: TextStyle(
                     color: Colors.white.withValues(alpha: 0.82),
-                    fontSize: 13,
+                    fontSize: 14,
                     letterSpacing: 0.3,
                   ),
                 ),
@@ -803,7 +790,7 @@ class _QuizView extends StatelessWidget {
             'Frage ${index + 1} von $total',
             style: TextStyle(
               color: Colors.white.withValues(alpha: 0.55),
-              fontSize: 12,
+              fontSize: 14,
               letterSpacing: 1.5,
               fontWeight: FontWeight.w600,
             ),
@@ -955,7 +942,7 @@ class _OptionCardState extends State<_OptionCard> {
                       widget.label,
                       style: GoogleFonts.inter(
                         color: Colors.white.withValues(alpha: 0.92),
-                        fontSize: 15,
+                        fontSize: 16,
                         height: 1.35,
                         letterSpacing: 0.1,
                       ),
@@ -1061,7 +1048,7 @@ class _ResultView extends StatelessWidget {
               textAlign: TextAlign.center,
               style: GoogleFonts.inter(
                 color: Colors.white.withValues(alpha: 0.88),
-                fontSize: 19,
+                fontSize: 20,
                 height: 1.4,
                 fontStyle: FontStyle.italic,
               ),
@@ -1075,7 +1062,7 @@ class _ResultView extends StatelessWidget {
               textAlign: TextAlign.center,
               style: TextStyle(
                 color: Colors.white.withValues(alpha: 0.55),
-                fontSize: 11,
+                fontSize: 14,
                 letterSpacing: 2.5,
                 fontWeight: FontWeight.w700,
               ),
@@ -1157,7 +1144,7 @@ class _AffinityBar extends StatelessWidget {
                   info.name,
                   style: TextStyle(
                     color: Colors.white.withValues(alpha: 0.6 + 0.4 * emphasis),
-                    fontSize: 13,
+                    fontSize: 14,
                     fontWeight: isWinner ? FontWeight.w700 : FontWeight.w500,
                     letterSpacing: 0.4,
                   ),
@@ -1167,7 +1154,7 @@ class _AffinityBar extends StatelessWidget {
                 '$percent %',
                 style: TextStyle(
                   color: info.color.withValues(alpha: 0.55 + 0.45 * emphasis),
-                  fontSize: 13,
+                  fontSize: 14,
                   fontWeight: FontWeight.w700,
                   fontFeatures: const <FontFeature>[
                     FontFeature.tabularFigures(),

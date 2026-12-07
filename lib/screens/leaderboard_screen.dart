@@ -333,7 +333,7 @@ class _LeaderboardScreenState extends State<LeaderboardScreen>
             '${entry.totalXp} XP',
             style: TextStyle(
               color: Colors.white.withValues(alpha: 0.7),
-              fontSize: 12,
+              fontSize: 14,
             ),
           ),
 
@@ -420,7 +420,7 @@ class _LeaderboardScreenState extends State<LeaderboardScreen>
                 entry.username[0].toUpperCase(),
                 style: const TextStyle(
                   color: Colors.white,
-                  fontSize: 18,
+                  fontSize: 20,
                   fontWeight: FontWeight.bold,
                 ),
               ),
@@ -446,7 +446,7 @@ class _LeaderboardScreenState extends State<LeaderboardScreen>
                     'Level ${entry.level} • ${entry.achievementCount} Achievements',
                     style: TextStyle(
                       color: Colors.white.withValues(alpha: 0.6),
-                      fontSize: 12,
+                      fontSize: 14,
                     ),
                   ),
                 ],
@@ -530,7 +530,7 @@ class _LeaderboardScreenState extends State<LeaderboardScreen>
             label,
             style: const TextStyle(
               color: Colors.white,
-              fontSize: 12,
+              fontSize: 14,
               fontWeight: FontWeight.w600,
             ),
           ),

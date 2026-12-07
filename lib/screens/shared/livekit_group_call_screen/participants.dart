@@ -609,7 +609,7 @@ class _ParticipantTileState extends State<_ParticipantTile>
                           color: widget.micEnabled
                               ? widget.accent
                               : WbDesign.textTertiary,
-                          fontSize: 9,
+                          fontSize: 12,
                           fontWeight: FontWeight.w600,
                         ),
                       ),
@@ -707,7 +707,7 @@ class _ParticipantTileState extends State<_ParticipantTile>
                   'DU',
                   style: TextStyle(
                     color: Colors.white,
-                    fontSize: 9,
+                    fontSize: 12,
                     fontWeight: FontWeight.w800,
                     letterSpacing: 0,
                   ),
@@ -758,7 +758,7 @@ class _ParticipantTileState extends State<_ParticipantTile>
                       overflow: TextOverflow.ellipsis,
                       style: const TextStyle(
                         color: Colors.white,
-                        fontSize: 11,
+                        fontSize: 14,
                         fontWeight: FontWeight.w700,
                         shadows: [
                           Shadow(color: Colors.black54, blurRadius: 4),
@@ -769,7 +769,7 @@ class _ParticipantTileState extends State<_ParticipantTile>
                   if (widget.handRaised)
                     const Padding(
                       padding: EdgeInsets.only(left: 4),
-                      child: Text('✋', style: TextStyle(fontSize: 12)),
+                      child: Text('✋', style: TextStyle(fontSize: 14)),
                     ),
                 ],
               ),

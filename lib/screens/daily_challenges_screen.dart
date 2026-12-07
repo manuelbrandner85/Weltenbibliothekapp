@@ -306,7 +306,7 @@ class _DailyChallengesScreenState extends State<DailyChallengesScreen>
                         challenge.title,
                         style: const TextStyle(
                           color: Colors.white,
-                          fontSize: 18,
+                          fontSize: 20,
                           fontWeight: FontWeight.bold,
                         ),
                       ),
@@ -397,7 +397,7 @@ class _DailyChallengesScreenState extends State<DailyChallengesScreen>
                         '+${challenge.bonusXp} XP',
                         style: const TextStyle(
                           color: Colors.amber,
-                          fontSize: 12,
+                          fontSize: 14,
                           fontWeight: FontWeight.bold,
                         ),
                       ),

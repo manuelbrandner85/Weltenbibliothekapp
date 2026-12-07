@@ -106,10 +106,10 @@ class _FamilyTreeScreenState extends State<FamilyTreeScreen> {
         backgroundColor: _accent.withValues(alpha: 0.9),
         foregroundColor: Colors.black,
         title: const Row(children: [
-          Text('🌳', style: TextStyle(fontSize: 22)),
+          Text('🌳', style: TextStyle(fontSize: 20)),
           SizedBox(width: 10),
           Text('Stammbaum',
-              style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18)),
+              style: TextStyle(fontWeight: FontWeight.bold, fontSize: 20)),
         ]),
         actions: [
           IconButton(
@@ -136,7 +136,7 @@ class _FamilyTreeScreenState extends State<FamilyTreeScreen> {
                     'Trage 3 Generationen ein: dich, beide Eltern, alle 4 Großeltern. '
                     'Pro Person: Name, Lebensthema, Muster — Ahnenarbeit beginnt mit Erinnerung.',
                     style: TextStyle(
-                        color: Colors.white, fontSize: 13, height: 1.5),
+                        color: Colors.white, fontSize: 14, height: 1.5),
                   ),
                 ),
                 const SizedBox(height: 20),
@@ -144,7 +144,7 @@ class _FamilyTreeScreenState extends State<FamilyTreeScreen> {
                 const Text('Generation 3 · Großeltern',
                     style: TextStyle(
                         color: _accent,
-                        fontSize: 10,
+                        fontSize: 12,
                         letterSpacing: 0,
                         fontWeight: FontWeight.bold)),
                 const SizedBox(height: 8),
@@ -162,7 +162,7 @@ class _FamilyTreeScreenState extends State<FamilyTreeScreen> {
                 const Text('Generation 2 · Eltern',
                     style: TextStyle(
                         color: _accent,
-                        fontSize: 10,
+                        fontSize: 12,
                         letterSpacing: 0,
                         fontWeight: FontWeight.bold)),
                 const SizedBox(height: 8),
@@ -176,7 +176,7 @@ class _FamilyTreeScreenState extends State<FamilyTreeScreen> {
                 const Text('Generation 1 · Ich',
                     style: TextStyle(
                         color: _accent,
-                        fontSize: 10,
+                        fontSize: 12,
                         letterSpacing: 0,
                         fontWeight: FontWeight.bold)),
                 const SizedBox(height: 8),
@@ -194,7 +194,7 @@ class _FamilyTreeScreenState extends State<FamilyTreeScreen> {
                     'Nichts wird an Server übertragen. Mit JSON-Export kannst du den Baum '
                     'sichern oder weitergeben.',
                     style: TextStyle(
-                        color: Colors.white60, fontSize: 11, height: 1.5),
+                        color: Colors.white60, fontSize: 14, height: 1.5),
                   ),
                 ),
               ],
@@ -229,7 +229,7 @@ class _FamilyTreeScreenState extends State<FamilyTreeScreen> {
               textAlign: TextAlign.center,
               style: TextStyle(
                 color: filled ? Colors.white : Colors.white60,
-                fontSize: 11,
+                fontSize: 14,
                 fontWeight: filled ? FontWeight.bold : FontWeight.normal,
               ),
               maxLines: 2,
@@ -241,7 +241,7 @@ class _FamilyTreeScreenState extends State<FamilyTreeScreen> {
                   textAlign: TextAlign.center,
                   style: TextStyle(
                       color: _accent.withValues(alpha: 0.8),
-                      fontSize: 9,
+                      fontSize: 12,
                       fontStyle: FontStyle.italic),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis),
@@ -398,7 +398,7 @@ class _MemberEditSheetState extends State<_MemberEditSheet> {
         Text(label,
             style: TextStyle(
                 color: widget.accent,
-                fontSize: 11,
+                fontSize: 14,
                 letterSpacing: 0,
                 fontWeight: FontWeight.bold)),
         const SizedBox(height: 4),

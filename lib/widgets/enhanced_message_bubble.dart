@@ -344,7 +344,7 @@ class _EnhancedMessageBubbleState extends State<EnhancedMessageBubble> {
                                   message['username'] ?? 'Unknown',
                                   style: TextStyle(
                                     fontWeight: FontWeight.bold,
-                                    fontSize: 12,
+                                    fontSize: 14,
                                     color: widget.isMyMessage
                                         ? Colors.white70
                                         : widget.worldColor,
@@ -358,7 +358,7 @@ class _EnhancedMessageBubbleState extends State<EnhancedMessageBubble> {
                                   Text(
                                     '(bearbeitet)',
                                     style: TextStyle(
-                                      fontSize: 10,
+                                      fontSize: 12,
                                       fontStyle: FontStyle.italic,
                                       color: widget.isMyMessage
                                           ? Colors.white60
@@ -396,7 +396,7 @@ class _EnhancedMessageBubbleState extends State<EnhancedMessageBubble> {
                               Text(
                                 _formatTimestamp(message['timestamp'] ?? ''),
                                 style: TextStyle(
-                                  fontSize: 10,
+                                  fontSize: 12,
                                   color: widget.isMyMessage
                                       ? Colors.white60
                                       : Colors.grey[500],
@@ -452,7 +452,7 @@ class _EnhancedMessageBubbleState extends State<EnhancedMessageBubble> {
                                 Text(
                                   '${reaction['count']}',
                                   style: const TextStyle(
-                                    fontSize: 10,
+                                    fontSize: 12,
                                     color: Colors.white70,
                                   ),
                                 ),
@@ -528,7 +528,7 @@ class _EnhancedMessageBubbleState extends State<EnhancedMessageBubble> {
           Text(
             name,
             style: TextStyle(
-              fontSize: 12,
+              fontSize: 14,
               fontWeight: FontWeight.w700,
               color: widget.worldColor,
             ),
@@ -539,7 +539,7 @@ class _EnhancedMessageBubbleState extends State<EnhancedMessageBubble> {
             maxLines: 2,
             overflow: TextOverflow.ellipsis,
             style: TextStyle(
-              fontSize: 12,
+              fontSize: 14,
               color: Colors.white.withValues(alpha: 0.75),
               fontStyle: snippet.isEmpty ? FontStyle.italic : FontStyle.normal,
             ),
@@ -581,7 +581,7 @@ class _EnhancedMessageBubbleState extends State<EnhancedMessageBubble> {
                           'Bild lädt...',
                           style: TextStyle(
                             color: Colors.grey[400],
-                            fontSize: 12,
+                            fontSize: 14,
                           ),
                         ),
                       ],
@@ -605,7 +605,7 @@ class _EnhancedMessageBubbleState extends State<EnhancedMessageBubble> {
                           'Bild konnte nicht geladen werden',
                           style: TextStyle(
                             color: Colors.grey[500],
-                            fontSize: 11,
+                            fontSize: 14,
                           ),
                           textAlign: TextAlign.center,
                         ),
@@ -619,7 +619,7 @@ class _EnhancedMessageBubbleState extends State<EnhancedMessageBubble> {
                           label: const Text(
                             'Erneut versuchen',
                             style:
-                                TextStyle(color: Colors.white70, fontSize: 11),
+                                TextStyle(color: Colors.white70, fontSize: 14),
                           ),
                         ),
                       ],
@@ -729,7 +729,7 @@ class _EnhancedMessageBubbleState extends State<EnhancedMessageBubble> {
                     FileUploadService.formatFileSize(fileSize),
                     style: TextStyle(
                       color: Colors.white.withValues(alpha: 0.6),
-                      fontSize: 12,
+                      fontSize: 14,
                     ),
                   ),
                 ],

@@ -30,19 +30,19 @@ class WorldBankCard extends StatelessWidget {
           const Text('Weltbank-Projekte',
               style: TextStyle(
                   color: Colors.white70,
-                  fontSize: 11,
+                  fontSize: 14,
                   letterSpacing: 0,
                   fontWeight: FontWeight.bold)),
           const Spacer(),
           if (items.isNotEmpty)
             Text(kbCount(items),
                 style: TextStyle(
-                    color: Colors.white.withValues(alpha: 0.5), fontSize: 11)),
+                    color: Colors.white.withValues(alpha: 0.5), fontSize: 14)),
         ]),
         const SizedBox(height: 4),
         Text('World Bank · Entwicklungsprojekte weltweit',
             style: TextStyle(
-                color: Colors.white.withValues(alpha: 0.45), fontSize: 11)),
+                color: Colors.white.withValues(alpha: 0.45), fontSize: 14)),
         const SizedBox(height: 14),
         if (loading)
           const Center(
@@ -105,7 +105,7 @@ class WorldBankCard extends StatelessWidget {
                   child: Text(p.name,
                       style: const TextStyle(
                           color: Colors.white,
-                          fontSize: 12,
+                          fontSize: 14,
                           fontWeight: FontWeight.w600))),
             ]),
             const SizedBox(height: 6),
@@ -114,7 +114,7 @@ class WorldBankCard extends StatelessWidget {
                 Text(p.country,
                     style: TextStyle(
                         color: Colors.white.withValues(alpha: 0.55),
-                        fontSize: 10)),
+                        fontSize: 12)),
               if (p.amount > 0)
                 Container(
                     padding:
@@ -126,13 +126,13 @@ class WorldBankCard extends StatelessWidget {
                     child: Text(_money(p.amount),
                         style: const TextStyle(
                             color: _accent,
-                            fontSize: 10,
+                            fontSize: 12,
                             fontWeight: FontWeight.w700))),
               if (p.status.isNotEmpty)
                 Text(p.status,
                     style: TextStyle(
                         color: Colors.white.withValues(alpha: 0.4),
-                        fontSize: 10)),
+                        fontSize: 12)),
               if (p.approved.isNotEmpty)
                 Text(
                     p.approved.length > 10
@@ -140,14 +140,14 @@ class WorldBankCard extends StatelessWidget {
                         : p.approved,
                     style: TextStyle(
                         color: Colors.white.withValues(alpha: 0.3),
-                        fontSize: 10)),
+                        fontSize: 12)),
             ]),
             if (p.sector.isNotEmpty) ...[
               const SizedBox(height: 4),
               KbExpandableText(p.sector,
                   style: TextStyle(
                       color: Colors.white.withValues(alpha: 0.55),
-                      fontSize: 11),
+                      fontSize: 14),
                   maxLines: 2),
             ],
           ]),

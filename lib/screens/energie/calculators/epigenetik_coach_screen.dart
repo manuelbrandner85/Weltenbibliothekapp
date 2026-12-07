@@ -258,7 +258,7 @@ class _EpigenetikCoachScreenState extends State<EpigenetikCoachScreen> {
         backgroundColor: _accent,
         title: const Row(
           children: [
-            Text('🧬', style: TextStyle(fontSize: 22)),
+            Text('🧬', style: TextStyle(fontSize: 20)),
             SizedBox(width: 10),
             Text('Epigenetik-Coach',
                 style: TextStyle(fontWeight: FontWeight.bold, fontSize: 20)),
@@ -299,7 +299,7 @@ class _EpigenetikCoachScreenState extends State<EpigenetikCoachScreen> {
           const Text('12 evidenzbasierte Praktiken',
               style: TextStyle(
                   color: Colors.white,
-                  fontSize: 17,
+                  fontSize: 16,
                   fontWeight: FontWeight.bold)),
           const SizedBox(height: 6),
           const Text(
@@ -323,7 +323,7 @@ class _EpigenetikCoachScreenState extends State<EpigenetikCoachScreen> {
           Text('${_doneToday.length} / ${_practices.length} heute',
               style: const TextStyle(
                   color: _accentLight,
-                  fontSize: 12,
+                  fontSize: 14,
                   fontWeight: FontWeight.bold)),
           const SizedBox(height: 14),
           // Streak + Bio-Age Stats
@@ -361,17 +361,17 @@ class _EpigenetikCoachScreenState extends State<EpigenetikCoachScreen> {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: const [
               Text('vor 6T',
-                  style: TextStyle(color: Colors.white38, fontSize: 9)),
-              Text('5', style: TextStyle(color: Colors.white38, fontSize: 9)),
-              Text('4', style: TextStyle(color: Colors.white38, fontSize: 9)),
-              Text('3', style: TextStyle(color: Colors.white38, fontSize: 9)),
-              Text('2', style: TextStyle(color: Colors.white38, fontSize: 9)),
+                  style: TextStyle(color: Colors.white38, fontSize: 12)),
+              Text('5', style: TextStyle(color: Colors.white38, fontSize: 12)),
+              Text('4', style: TextStyle(color: Colors.white38, fontSize: 12)),
+              Text('3', style: TextStyle(color: Colors.white38, fontSize: 12)),
+              Text('2', style: TextStyle(color: Colors.white38, fontSize: 12)),
               Text('gestern',
-                  style: TextStyle(color: Colors.white38, fontSize: 9)),
+                  style: TextStyle(color: Colors.white38, fontSize: 12)),
               Text('heute',
                   style: TextStyle(
                       color: _accentLight,
-                      fontSize: 9,
+                      fontSize: 12,
                       fontWeight: FontWeight.bold)),
             ],
           ),
@@ -380,7 +380,7 @@ class _EpigenetikCoachScreenState extends State<EpigenetikCoachScreen> {
             _bioAgeNote(bioOffset),
             style: TextStyle(
                 color: Colors.white.withValues(alpha: 0.6),
-                fontSize: 11,
+                fontSize: 14,
                 fontStyle: FontStyle.italic,
                 height: 1.4),
           ),
@@ -409,11 +409,11 @@ class _EpigenetikCoachScreenState extends State<EpigenetikCoachScreen> {
                 Text(value,
                     style: TextStyle(
                         color: color,
-                        fontSize: 18,
+                        fontSize: 20,
                         fontWeight: FontWeight.bold)),
                 Text(label,
                     style: const TextStyle(
-                        color: Colors.white70, fontSize: 9, height: 1.3)),
+                        color: Colors.white70, fontSize: 12, height: 1.3)),
               ],
             ),
           ),
@@ -492,20 +492,20 @@ class _EpigenetikCoachScreenState extends State<EpigenetikCoachScreen> {
                       Text(p.title,
                           style: const TextStyle(
                             color: Colors.white,
-                            fontSize: 15,
+                            fontSize: 16,
                             fontWeight: FontWeight.w700,
                           )),
                       const SizedBox(height: 2),
                       Text(p.shortDesc,
                           style: TextStyle(
                             color: Colors.white.withValues(alpha: 0.6),
-                            fontSize: 12,
+                            fontSize: 14,
                           )),
                       const SizedBox(height: 4),
                       Text(p.target,
                           style: const TextStyle(
                             color: _accentLight,
-                            fontSize: 11,
+                            fontSize: 14,
                             fontWeight: FontWeight.w600,
                           )),
                     ],
@@ -627,7 +627,7 @@ class _PracticeDetailSheetState extends State<_PracticeDetailSheet> {
                   child: Text(p.title,
                       style: const TextStyle(
                           color: Colors.white,
-                          fontSize: 22,
+                          fontSize: 20,
                           fontWeight: FontWeight.bold)),
                 ),
               ],
@@ -638,7 +638,7 @@ class _PracticeDetailSheetState extends State<_PracticeDetailSheet> {
             Text(p.target,
                 style: TextStyle(
                     color: widget.accent.withValues(alpha: 0.95),
-                    fontSize: 15,
+                    fontSize: 16,
                     fontWeight: FontWeight.w600)),
             const SizedBox(height: 20),
             _sectionTitle('Evidenz'),
@@ -673,7 +673,7 @@ class _PracticeDetailSheetState extends State<_PracticeDetailSheet> {
                   _wiki!.extract,
                   style: const TextStyle(
                     color: Colors.white,
-                    fontSize: 13,
+                    fontSize: 14,
                     height: 1.6,
                   ),
                 ),
@@ -707,7 +707,7 @@ class _PracticeDetailSheetState extends State<_PracticeDetailSheet> {
   Widget _sectionTitle(String t) => Text(t,
       style: const TextStyle(
           color: Colors.white70,
-          fontSize: 12,
+          fontSize: 14,
           fontWeight: FontWeight.w700,
           letterSpacing: 0));
 }

@@ -30,19 +30,19 @@ class LittleSisCard extends StatelessWidget {
           const Text('LittleSis-Netzwerk',
               style: TextStyle(
                   color: Colors.white70,
-                  fontSize: 11,
+                  fontSize: 14,
                   letterSpacing: 0,
                   fontWeight: FontWeight.bold)),
           const Spacer(),
           if (items.isNotEmpty)
             Text(kbCount(items),
                 style: TextStyle(
-                    color: Colors.white.withValues(alpha: 0.5), fontSize: 11)),
+                    color: Colors.white.withValues(alpha: 0.5), fontSize: 14)),
         ]),
         const SizedBox(height: 4),
         Text('LittleSis · Wer-kennt-Wen unter Mächtigen',
             style: TextStyle(
-                color: Colors.white.withValues(alpha: 0.45), fontSize: 11)),
+                color: Colors.white.withValues(alpha: 0.45), fontSize: 14)),
         const SizedBox(height: 14),
         if (loading)
           const Center(
@@ -100,20 +100,20 @@ class LittleSisCard extends StatelessWidget {
                   child: Text(e.name,
                       style: const TextStyle(
                           color: Colors.white,
-                          fontSize: 12,
+                          fontSize: 14,
                           fontWeight: FontWeight.w600))),
               if (e.type.isNotEmpty)
                 Text(e.type,
                     style: TextStyle(
                         color: Colors.white.withValues(alpha: 0.4),
-                        fontSize: 10)),
+                        fontSize: 12)),
             ]),
             if (e.summary.isNotEmpty) ...[
               const SizedBox(height: 4),
               KbExpandableText(e.summary,
                   style: TextStyle(
                       color: Colors.white.withValues(alpha: 0.55),
-                      fontSize: 11,
+                      fontSize: 14,
                       height: 1.4),
                   maxLines: 3),
             ],

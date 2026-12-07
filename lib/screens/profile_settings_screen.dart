@@ -401,7 +401,7 @@ class _ProfileSettingsScreenState extends State<ProfileSettingsScreen> {
               style: TextStyle(color: Colors.white, fontSize: 14)),
           subtitle: const Text(
               'Wenn du gesperrt wurdest, kannst du hier Einspruch einlegen.',
-              style: TextStyle(color: Colors.white38, fontSize: 11)),
+              style: TextStyle(color: Colors.white38, fontSize: 14)),
           trailing: const Icon(Icons.chevron_right, color: Colors.white38),
           onTap: _showAppealDialog,
         ),
@@ -413,7 +413,7 @@ class _ProfileSettingsScreenState extends State<ProfileSettingsScreen> {
               style: TextStyle(color: Colors.white, fontSize: 14)),
           subtitle: const Text(
               'Ein Admin prüft und löscht dein Konto endgültig.',
-              style: TextStyle(color: Colors.white38, fontSize: 11)),
+              style: TextStyle(color: Colors.white38, fontSize: 14)),
           trailing: const Icon(Icons.chevron_right, color: Colors.white38),
           onTap: _showSelfDeleteDialog,
         ),
@@ -486,7 +486,7 @@ class _ProfileSettingsScreenState extends State<ProfileSettingsScreen> {
                 'Dein Antrag wird an einen Admin geschickt. Nach Bestätigung '
                 'wird dein Konto endgültig gelöscht und eine Neuanmeldung mit '
                 'denselben Daten ist gesperrt.',
-                style: TextStyle(color: Colors.white60, fontSize: 12),
+                style: TextStyle(color: Colors.white60, fontSize: 14),
               ),
               const SizedBox(height: 14),
               Container(
@@ -508,7 +508,7 @@ class _ProfileSettingsScreenState extends State<ProfileSettingsScreen> {
                           style: TextStyle(
                               color: Colors.amber,
                               fontWeight: FontWeight.w700,
-                              fontSize: 11)),
+                              fontSize: 14)),
                     ]),
                     SizedBox(height: 6),
                     Text(
@@ -516,7 +516,7 @@ class _ProfileSettingsScreenState extends State<ProfileSettingsScreen> {
                       '• Backups werden nach 30 Tagen automatisch überschrieben.\n'
                       '• Ein Audit-Log-Eintrag deiner Löschanfrage bleibt 90 Tage erhalten (gesetzliche Nachweispflicht).',
                       style: TextStyle(
-                          color: Colors.white70, fontSize: 11, height: 1.4),
+                          color: Colors.white70, fontSize: 14, height: 1.4),
                     ),
                   ],
                 ),
@@ -746,7 +746,7 @@ class _ProfileSettingsScreenState extends State<ProfileSettingsScreen> {
                       Text(
                         'Spirit-Profil aktiv',
                         style: TextStyle(
-                          fontSize: 11,
+                          fontSize: 14,
                           color: const Color(0xFF7C4DFF).withValues(alpha: 0.8),
                         ),
                       ),
@@ -1284,7 +1284,7 @@ class _ProfileSettingsScreenState extends State<ProfileSettingsScreen> {
           Text(
             'Kein $worldName-Profil',
             style: TextStyle(
-              fontSize: 18,
+              fontSize: 20,
               fontWeight: FontWeight.bold,
               color: worldColor,
             ),
@@ -1339,7 +1339,7 @@ class _ProfileSettingsScreenState extends State<ProfileSettingsScreen> {
               'Alle Profildaten werden lokal auf deinem Gerät gespeichert. '
               'Es findet keine Cloud-Synchronisation statt.',
               style: TextStyle(
-                fontSize: 13,
+                fontSize: 14,
                 color: Colors.white.withValues(alpha: 0.6),
                 height: 1.5,
               ),
@@ -1403,7 +1403,7 @@ class _ProfileSettingsScreenState extends State<ProfileSettingsScreen> {
                       'Sichere deine Profile in der Cloud',
                       style: TextStyle(
                         color: Colors.white70,
-                        fontSize: 12,
+                        fontSize: 14,
                       ),
                     ),
                   ],
@@ -1626,7 +1626,7 @@ class _ProfileSettingsScreenState extends State<ProfileSettingsScreen> {
                               : '⚪ Deaktiviert - Keine Vibration',
                           style: const TextStyle(
                             color: Colors.white70,
-                            fontSize: 12,
+                            fontSize: 14,
                           ),
                         ),
                       ],
@@ -1723,7 +1723,7 @@ class _ProfileSettingsScreenState extends State<ProfileSettingsScreen> {
                       child: Text(
                         'Tippe auf einen Button, um verschiedene Feedback-Typen zu testen',
                         style: TextStyle(
-                          fontSize: 12,
+                          fontSize: 14,
                           color: Colors.white.withValues(alpha: 0.6),
                         ),
                       ),
@@ -1766,7 +1766,7 @@ class _ProfileSettingsScreenState extends State<ProfileSettingsScreen> {
               label,
               style: TextStyle(
                 color: color,
-                fontSize: 12,
+                fontSize: 14,
                 fontWeight: FontWeight.bold,
               ),
             ),
@@ -1837,7 +1837,7 @@ class _ProfileSettingsScreenState extends State<ProfileSettingsScreen> {
                     unlocked ? 'Die Geheime Bibliothek' : 'Geheime Bibliothek',
                     style: TextStyle(
                       color: unlocked ? goldLight : Colors.white70,
-                      fontSize: 15,
+                      fontSize: 16,
                       fontWeight: FontWeight.bold,
                     ),
                   ),
@@ -1850,7 +1850,7 @@ class _ProfileSettingsScreenState extends State<ProfileSettingsScreen> {
                       color: unlocked
                           ? goldLight.withValues(alpha: 0.75)
                           : Colors.white.withValues(alpha: 0.5),
-                      fontSize: 12,
+                      fontSize: 14,
                     ),
                   ),
                 ],
@@ -1925,7 +1925,7 @@ class _PrivacyModeCardState extends State<_PrivacyModeCard> {
               ? 'An: Anfragen laufen über unseren Server, nicht über dein Gerät.'
               : 'Aus: Werkzeuge fragen die Quellen direkt ab.',
           style: TextStyle(
-              color: Colors.white.withValues(alpha: 0.6), fontSize: 12),
+              color: Colors.white.withValues(alpha: 0.6), fontSize: 14),
         ),
         value: enabled,
         activeColor: const Color(0xFF00D4AA),

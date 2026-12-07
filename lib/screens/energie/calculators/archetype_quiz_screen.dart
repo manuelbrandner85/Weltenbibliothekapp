@@ -246,7 +246,7 @@ class _ArchetypeQuizScreenState extends State<ArchetypeQuizScreen> {
         flexibleSpace: const WBAppBarWall(world: WBWorld.energie),
         backgroundColor: _accent,
         title: const Row(children: [
-          Text('🧠', style: TextStyle(fontSize: 22)),
+          Text('🧠', style: TextStyle(fontSize: 20)),
           SizedBox(width: 10),
           Text('Archetypen-Quiz',
               style: TextStyle(fontWeight: FontWeight.bold, fontSize: 20)),
@@ -274,14 +274,14 @@ class _ArchetypeQuizScreenState extends State<ArchetypeQuizScreen> {
               Text('Pearson-12-Archetypen-Test',
                   style: TextStyle(
                       color: Colors.white,
-                      fontSize: 17,
+                      fontSize: 16,
                       fontWeight: FontWeight.bold)),
               SizedBox(height: 4),
               Text(
                 '12 Szenario-Fragen → dein dominanter Pearson-Archetyp. '
                 'Beantworte spontan, nicht "wie sollte ich sein".',
                 style:
-                    TextStyle(color: Colors.white70, fontSize: 12, height: 1.5),
+                    TextStyle(color: Colors.white70, fontSize: 14, height: 1.5),
               ),
             ],
           ),
@@ -411,7 +411,7 @@ class _ArchetypeQuizScreenState extends State<ArchetypeQuizScreen> {
                       : 'MISCHTYP: GLEICH STARK',
                   style: const TextStyle(
                       color: Colors.white70,
-                      fontSize: 11,
+                      fontSize: 14,
                       letterSpacing: 0,
                       fontWeight: FontWeight.bold)),
               const SizedBox(height: 6),
@@ -427,7 +427,7 @@ class _ArchetypeQuizScreenState extends State<ArchetypeQuizScreen> {
                   textAlign: TextAlign.center,
                   style: const TextStyle(
                       color: Colors.white,
-                      fontSize: 13,
+                      fontSize: 14,
                       fontStyle: FontStyle.italic)),
               const SizedBox(height: 8),
               Container(
@@ -440,7 +440,7 @@ class _ArchetypeQuizScreenState extends State<ArchetypeQuizScreen> {
                 ),
                 child: Text('Schatten: ${dominant.shadow}',
                     style:
-                        const TextStyle(color: Colors.white70, fontSize: 11)),
+                        const TextStyle(color: Colors.white70, fontSize: 14)),
               ),
             ],
           ),
@@ -449,7 +449,7 @@ class _ArchetypeQuizScreenState extends State<ArchetypeQuizScreen> {
         const Text('Sekundäre Einflüsse',
             style: TextStyle(
                 color: Colors.white70,
-                fontSize: 11,
+                fontSize: 14,
                 letterSpacing: 0,
                 fontWeight: FontWeight.bold)),
         const SizedBox(height: 8),
@@ -459,7 +459,7 @@ class _ArchetypeQuizScreenState extends State<ArchetypeQuizScreen> {
         const Text('Gesamt-Verteilung',
             style: TextStyle(
                 color: Colors.white70,
-                fontSize: 11,
+                fontSize: 14,
                 letterSpacing: 0,
                 fontWeight: FontWeight.bold)),
         const SizedBox(height: 8),
@@ -508,13 +508,13 @@ class _ArchetypeQuizScreenState extends State<ArchetypeQuizScreen> {
                       fontSize: 14,
                       fontWeight: FontWeight.bold)),
               Text(a.trait,
-                  style: const TextStyle(color: Colors.white70, fontSize: 11)),
+                  style: const TextStyle(color: Colors.white70, fontSize: 14)),
             ],
           ),
         ),
         Text('$score',
             style: TextStyle(
-                color: a.color, fontSize: 18, fontWeight: FontWeight.bold)),
+                color: a.color, fontSize: 20, fontWeight: FontWeight.bold)),
       ]),
     );
   }
@@ -527,7 +527,7 @@ class _ArchetypeQuizScreenState extends State<ArchetypeQuizScreen> {
         SizedBox(
           width: 110,
           child: Text('${a.emoji} ${a.name}',
-              style: const TextStyle(color: Colors.white, fontSize: 11),
+              style: const TextStyle(color: Colors.white, fontSize: 14),
               maxLines: 1,
               overflow: TextOverflow.ellipsis),
         ),
@@ -548,7 +548,7 @@ class _ArchetypeQuizScreenState extends State<ArchetypeQuizScreen> {
           child: Text('$score',
               textAlign: TextAlign.right,
               style: TextStyle(
-                  color: a.color, fontSize: 10, fontWeight: FontWeight.bold)),
+                  color: a.color, fontSize: 12, fontWeight: FontWeight.bold)),
         ),
       ]),
     );

@@ -262,7 +262,7 @@ extension _Widgets1 on _NumerologyCalculatorScreenState {
                   overflow: TextOverflow.ellipsis,
                   style: const TextStyle(
                       color: Colors.white,
-                      fontSize: 18,
+                      fontSize: 20,
                       fontWeight: FontWeight.w800),
                 ),
                 const SizedBox(height: 3),
@@ -270,7 +270,7 @@ extension _Widgets1 on _NumerologyCalculatorScreenState {
                   Text('Geboren: $birth',
                       style: TextStyle(
                           color: Colors.white.withValues(alpha: 0.75),
-                          fontSize: 13,
+                          fontSize: 14,
                           fontWeight: FontWeight.w500)),
               ],
             ),
@@ -288,7 +288,7 @@ extension _Widgets1 on _NumerologyCalculatorScreenState {
               _chaldeanMode ? 'Chaldäisch' : 'Pythagoräisch',
               style: const TextStyle(
                   color: Color(0xFFEA80FC),
-                  fontSize: 12,
+                  fontSize: 14,
                   fontWeight: FontWeight.w800,
                   letterSpacing: 0.5),
             ),
@@ -399,7 +399,7 @@ extension _Widgets1 on _NumerologyCalculatorScreenState {
                   Text('Geburts-Schwingung vs. Aktuell',
                       style: TextStyle(
                           color: Color(0xFFC9A84C),
-                          fontSize: 13,
+                          fontSize: 14,
                           fontWeight: FontWeight.w800,
                           letterSpacing: 0.5)),
                 ],
@@ -436,7 +436,7 @@ extension _Widgets1 on _NumerologyCalculatorScreenState {
                 child: Text('Schwingungs-Shift: $shift',
                     style: const TextStyle(
                         color: Color(0xFFC9A84C),
-                        fontSize: 11,
+                        fontSize: 14,
                         fontWeight: FontWeight.w800)),
               ),
               const SizedBox(height: 10),
@@ -458,14 +458,14 @@ extension _Widgets1 on _NumerologyCalculatorScreenState {
         Text(label,
             style: const TextStyle(
                 color: Colors.white60,
-                fontSize: 11,
+                fontSize: 14,
                 fontWeight: FontWeight.w700,
                 letterSpacing: 0)),
         const SizedBox(height: 6),
         Text('Ausdruck $expression  ·  Seele $soul',
             style: const TextStyle(
                 color: Colors.white,
-                fontSize: 12,
+                fontSize: 14,
                 fontWeight: FontWeight.w600)),
       ],
     );
@@ -569,7 +569,7 @@ extension _Widgets1 on _NumerologyCalculatorScreenState {
           const SizedBox(height: 6),
           const Text(
             'Deine Lebenszahl resoniert mit folgenden Systemen.',
-            style: TextStyle(color: Colors.white60, fontSize: 12, height: 1.4),
+            style: TextStyle(color: Colors.white60, fontSize: 14, height: 1.4),
           ),
           const SizedBox(height: 16),
           _kosmosCard(
@@ -675,7 +675,7 @@ extension _Widgets1 on _NumerologyCalculatorScreenState {
                   iconLabel,
                   style: const TextStyle(
                       color: Colors.white,
-                      fontSize: 18,
+                      fontSize: 20,
                       fontWeight: FontWeight.w900),
                 ),
               ),
@@ -692,7 +692,7 @@ extension _Widgets1 on _NumerologyCalculatorScreenState {
                           child: Text(title,
                               style: TextStyle(
                                   color: accent,
-                                  fontSize: 13,
+                                  fontSize: 14,
                                   fontWeight: FontWeight.w800,
                                   letterSpacing: 0.3)),
                         ),
@@ -701,7 +701,7 @@ extension _Widgets1 on _NumerologyCalculatorScreenState {
                     const SizedBox(height: 2),
                     Text(subtitle,
                         style: const TextStyle(
-                            color: Colors.white60, fontSize: 11)),
+                            color: Colors.white60, fontSize: 14)),
                     const SizedBox(height: 6),
                     Text(body,
                         style: const TextStyle(
@@ -894,7 +894,7 @@ extension _Widgets1 on _NumerologyCalculatorScreenState {
                           '${b['labelA']} <-> ${b['labelB']}',
                           style: const TextStyle(
                               color: Colors.white70,
-                              fontSize: 11,
+                              fontSize: 14,
                               fontWeight: FontWeight.w700,
                               letterSpacing: 0.5),
                         ),

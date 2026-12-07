@@ -263,13 +263,13 @@ class IndigenousLanguagesScreen extends StatelessWidget {
           title: Text(p.name,
               style: const TextStyle(
                   color: Colors.white,
-                  fontSize: 15,
+                  fontSize: 16,
                   fontWeight: FontWeight.w600)),
           subtitle: Padding(
             padding: const EdgeInsets.only(top: 2),
             child: Text('${p.region}  -  ${p.language}',
                 style: TextStyle(
-                    color: _kCyan.withValues(alpha: 0.8), fontSize: 12)),
+                    color: _kCyan.withValues(alpha: 0.8), fontSize: 14)),
           ),
           children: [
             Align(
@@ -277,7 +277,7 @@ class IndigenousLanguagesScreen extends StatelessWidget {
               child: Text(p.body,
                   style: TextStyle(
                       color: Colors.white.withValues(alpha: 0.8),
-                      fontSize: 13,
+                      fontSize: 14,
                       height: 1.5)),
             ),
           ],

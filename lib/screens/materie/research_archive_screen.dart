@@ -176,7 +176,7 @@ class _ResearchArchiveScreenState extends State<ResearchArchiveScreen> {
                         _defaultQueries[i].split(' ').take(2).join(' '),
                         style: TextStyle(
                           color: active ? accent : Colors.white70,
-                          fontSize: 12,
+                          fontSize: 14,
                           fontWeight:
                               active ? FontWeight.bold : FontWeight.normal,
                         ),
@@ -231,7 +231,7 @@ class _ResearchArchiveScreenState extends State<ResearchArchiveScreen> {
                         '${_works.length} Open-Access-Studien · OpenAlex',
                         style: TextStyle(
                           color: Colors.white.withValues(alpha: 0.4),
-                          fontSize: 12,
+                          fontSize: 14,
                         ),
                       ),
                     ),
@@ -312,7 +312,7 @@ class _WorkCard extends StatelessWidget {
                         work.year?.toString() ?? '—',
                         style: TextStyle(
                           color: accent,
-                          fontSize: 11,
+                          fontSize: 14,
                           fontWeight: FontWeight.bold,
                         ),
                       ),
@@ -325,7 +325,7 @@ class _WorkCard extends StatelessWidget {
                     work.authors.join(', '),
                     style: TextStyle(
                       color: Colors.white.withValues(alpha: 0.55),
-                      fontSize: 11,
+                      fontSize: 14,
                     ),
                   ),
                 ],
@@ -335,7 +335,7 @@ class _WorkCard extends StatelessWidget {
                     work.abstract,
                     style: TextStyle(
                       color: Colors.white.withValues(alpha: 0.75),
-                      fontSize: 12,
+                      fontSize: 14,
                       height: 1.5,
                     ),
                   ),
@@ -353,7 +353,7 @@ class _WorkCard extends StatelessWidget {
                         '${work.citedBy} Zitate',
                         style: TextStyle(
                           color: Colors.white.withValues(alpha: 0.4),
-                          fontSize: 11,
+                          fontSize: 14,
                         ),
                       ),
                       const SizedBox(width: 12),
@@ -368,7 +368,7 @@ class _WorkCard extends StatelessWidget {
                         'Open Access',
                         style: TextStyle(
                           color: const Color(0xFF4CAF50).withValues(alpha: 0.8),
-                          fontSize: 11,
+                          fontSize: 14,
                         ),
                       ),
                     ],
@@ -385,7 +385,7 @@ class _WorkCard extends StatelessWidget {
                             c,
                             style: TextStyle(
                               color: accent.withValues(alpha: 0.8),
-                              fontSize: 10,
+                              fontSize: 12,
                             ),
                           ),
                         )),

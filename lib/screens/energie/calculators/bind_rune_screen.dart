@@ -185,7 +185,7 @@ class _BindRuneScreenState extends State<BindRuneScreen> {
                 'Wähle 2-3 Runen aus dem Raster unten.',
                 style: TextStyle(
                     color: Colors.white60,
-                    fontSize: 13,
+                    fontSize: 14,
                     fontStyle: FontStyle.italic),
                 textAlign: TextAlign.center,
               ),
@@ -220,7 +220,7 @@ class _BindRuneScreenState extends State<BindRuneScreen> {
                                 child: Text('${r.glyph} ${r.name}',
                                     style: const TextStyle(
                                         color: _gold,
-                                        fontSize: 11,
+                                        fontSize: 14,
                                         fontWeight: FontWeight.w700)),
                               ))
                           .toList(),
@@ -239,7 +239,7 @@ class _BindRuneScreenState extends State<BindRuneScreen> {
       maxLength: 80,
       decoration: InputDecoration(
         hintText: 'Dein Wunsch (freiwillig, z. B. "Schutz auf Reisen")',
-        hintStyle: const TextStyle(color: Colors.white38, fontSize: 12),
+        hintStyle: const TextStyle(color: Colors.white38, fontSize: 14),
         filled: true,
         fillColor: Colors.white.withValues(alpha: 0.05),
         border: WBInsetBorder(
@@ -248,7 +248,7 @@ class _BindRuneScreenState extends State<BindRuneScreen> {
         ),
         contentPadding:
             const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
-        counterStyle: const TextStyle(color: Colors.white38, fontSize: 10),
+        counterStyle: const TextStyle(color: Colors.white38, fontSize: 12),
       ),
     );
   }
@@ -260,7 +260,7 @@ class _BindRuneScreenState extends State<BindRuneScreen> {
         '24 RUNEN · ${_selected.length}/3 gewählt',
         style: const TextStyle(
             color: Color(0xFFC9A84C),
-            fontSize: 11,
+            fontSize: 14,
             fontWeight: FontWeight.w800,
             letterSpacing: 0),
       ),
@@ -310,7 +310,7 @@ class _BindRuneScreenState extends State<BindRuneScreen> {
               children: [
                 Text(r.glyph,
                     style: TextStyle(
-                        fontSize: 22,
+                        fontSize: 20,
                         color: sel ? _gold : Colors.white70,
                         fontWeight: FontWeight.w800)),
                 const SizedBox(height: 2),

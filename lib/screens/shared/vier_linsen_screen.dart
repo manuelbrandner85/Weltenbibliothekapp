@@ -93,7 +93,7 @@ class VierLinsenScreen extends StatelessWidget {
             textAlign: TextAlign.center,
             style: TextStyle(
               color: Colors.white.withValues(alpha: 0.55),
-              fontSize: 13,
+              fontSize: 14,
               height: 1.4,
             ),
           ),
@@ -104,7 +104,7 @@ class VierLinsenScreen extends StatelessWidget {
           textAlign: TextAlign.center,
           style: TextStyle(
             color: Colors.white.withValues(alpha: 0.4),
-            fontSize: 11,
+            fontSize: 14,
             letterSpacing: 0,
           ),
         ),
@@ -155,7 +155,7 @@ class VierLinsenScreen extends StatelessWidget {
                 _worldLabels[world] ?? world,
                 style: TextStyle(
                   color: color,
-                  fontSize: 13,
+                  fontSize: 14,
                   fontWeight: FontWeight.w800,
                   letterSpacing: 0,
                 ),
@@ -169,7 +169,7 @@ class VierLinsenScreen extends StatelessWidget {
               _worldTaglines[world] ?? '',
               style: TextStyle(
                 color: color.withValues(alpha: 0.7),
-                fontSize: 10,
+                fontSize: 12,
                 fontStyle: FontStyle.italic,
               ),
             ),

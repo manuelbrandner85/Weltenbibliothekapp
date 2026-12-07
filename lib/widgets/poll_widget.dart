@@ -137,7 +137,7 @@ class _PollWidgetState extends State<PollWidget> {
                       'Umfrage von ${widget.poll['username']}',
                       style: TextStyle(
                         color: widget.worldColor,
-                        fontSize: 12,
+                        fontSize: 14,
                         fontWeight: FontWeight.bold,
                       ),
                     ),
@@ -226,7 +226,7 @@ class _PollWidgetState extends State<PollWidget> {
                             '$voteCount ($percentage%)',
                             style: TextStyle(
                               color: widget.worldColor,
-                              fontSize: 12,
+                              fontSize: 14,
                               fontWeight: FontWeight.bold,
                             ),
                           ),
@@ -247,7 +247,7 @@ class _PollWidgetState extends State<PollWidget> {
                 : 'Noch keine Stimmen',
             style: const TextStyle(
               color: Colors.white54,
-              fontSize: 12,
+              fontSize: 14,
             ),
           ),
         ],

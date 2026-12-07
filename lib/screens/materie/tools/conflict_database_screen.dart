@@ -136,7 +136,7 @@ class _ConflictDatabaseScreenState extends State<ConflictDatabaseScreen> {
             Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
           _card(Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             const Text('Land / Region',
-                style: TextStyle(color: _kMuted, fontSize: 12)),
+                style: TextStyle(color: _kMuted, fontSize: 14)),
             const SizedBox(height: 8),
             DropdownButtonFormField<String>(
               value: _country,
@@ -190,14 +190,14 @@ class _ConflictDatabaseScreenState extends State<ConflictDatabaseScreen> {
               Padding(
                 padding: const EdgeInsets.only(bottom: 8, left: 2),
                 child: Text('${_events.length} Meldungen · Quelle: $_source',
-                    style: const TextStyle(color: _kMuted, fontSize: 12)),
+                    style: const TextStyle(color: _kMuted, fontSize: 14)),
               ),
             KbResultList(
               items: _events,
               first: 20,
               builder: _eventCard,
               empty: _card(const Text('Keine Meldungen für dieses Land.',
-                  style: TextStyle(color: _kMuted, fontSize: 13))),
+                  style: TextStyle(color: _kMuted, fontSize: 14))),
             ),
           ],
         ]),
@@ -238,14 +238,14 @@ class _ConflictDatabaseScreenState extends State<ConflictDatabaseScreen> {
           ),
           child: Text(type.isNotEmpty ? type : 'Unbekannt',
               style: TextStyle(
-                  color: c, fontSize: 10, fontWeight: FontWeight.bold)),
+                  color: c, fontSize: 12, fontWeight: FontWeight.bold)),
         ),
         const Spacer(),
-        Text(date, style: const TextStyle(color: _kMuted, fontSize: 11)),
+        Text(date, style: const TextStyle(color: _kMuted, fontSize: 14)),
       ]),
       if (sub.isNotEmpty) ...[
         const SizedBox(height: 4),
-        Text(sub, style: const TextStyle(color: _kMuted, fontSize: 11)),
+        Text(sub, style: const TextStyle(color: _kMuted, fontSize: 14)),
       ],
       const SizedBox(height: 6),
       Row(children: [
@@ -254,21 +254,21 @@ class _ConflictDatabaseScreenState extends State<ConflictDatabaseScreen> {
         Expanded(
           child: Text(loc,
               style: const TextStyle(
-                  color: _kText, fontSize: 13, fontWeight: FontWeight.w600)),
+                  color: _kText, fontSize: 14, fontWeight: FontWeight.w600)),
         ),
         if (fat != '0') ...[
           const Icon(Icons.warning_amber_rounded,
               color: Color(0xFFFF7043), size: 13),
           const SizedBox(width: 3),
           Text('$fat',
-              style: const TextStyle(color: Color(0xFFFF7043), fontSize: 12)),
+              style: const TextStyle(color: Color(0xFFFF7043), fontSize: 14)),
         ],
       ]),
       if (notes.isNotEmpty) ...[
         const SizedBox(height: 6),
         KbExpandableText(
           notes,
-          style: const TextStyle(color: _kMuted, fontSize: 12, height: 1.4),
+          style: const TextStyle(color: _kMuted, fontSize: 14, height: 1.4),
         ),
       ],
       if (url.isNotEmpty)

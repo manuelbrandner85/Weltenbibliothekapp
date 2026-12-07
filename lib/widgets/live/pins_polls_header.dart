@@ -300,7 +300,7 @@ class _PinCard extends StatelessWidget {
                       overflow: TextOverflow.ellipsis,
                       style: TextStyle(
                         color: Colors.white.withValues(alpha: 0.86),
-                        fontSize: 12,
+                        fontSize: 14,
                         height: 1.35,
                       ),
                     ),
@@ -380,7 +380,7 @@ class _PollCard extends StatelessWidget {
                     '${poll.totalVotes} ${poll.totalVotes == 1 ? "Stimme" : "Stimmen"}',
                     style: TextStyle(
                       color: Colors.white.withValues(alpha: 0.5),
-                      fontSize: 10,
+                      fontSize: 12,
                     ),
                   ),
                 ],
@@ -449,7 +449,7 @@ class _PollCard extends StatelessWidget {
                                   '${(pct * 100).round()}%',
                                   style: TextStyle(
                                     color: Colors.white.withValues(alpha: 0.85),
-                                    fontSize: 11,
+                                    fontSize: 14,
                                     fontWeight: FontWeight.w700,
                                   ),
                                 ),

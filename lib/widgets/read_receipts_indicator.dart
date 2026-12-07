@@ -101,7 +101,7 @@ class _ReadReceiptsIndicatorState extends State<ReadReceiptsIndicator> {
                         child: Text(
                           displayNames[index][0].toUpperCase(),
                           style: TextStyle(
-                            fontSize: 10,
+                            fontSize: 12,
                             fontWeight: FontWeight.bold,
                             color: widget.worldColor,
                           ),
@@ -117,7 +117,7 @@ class _ReadReceiptsIndicatorState extends State<ReadReceiptsIndicator> {
             Text(
               readerCount == 1 ? 'Gelesen' : 'Gelesen von $readerCount',
               style: TextStyle(
-                fontSize: 11,
+                fontSize: 14,
                 color: Colors.white.withValues(alpha: 0.5),
               ),
             ),
@@ -165,7 +165,7 @@ class _ReadReceiptsIndicatorState extends State<ReadReceiptsIndicator> {
                 subtitle: Text(
                   _formatTimestamp(readAt),
                   style: TextStyle(
-                    fontSize: 12,
+                    fontSize: 14,
                     color: Colors.white.withValues(alpha: 0.5),
                   ),
                 ),

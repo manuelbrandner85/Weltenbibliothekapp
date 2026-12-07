@@ -276,7 +276,7 @@ class _TutorialOverlayState extends State<TutorialOverlay>
                           child: Text(
                             step.description,
                             style: const TextStyle(
-                              fontSize: 15,
+                              fontSize: 16,
                               color: Colors.white,
                               height: 1.6,
                             ),

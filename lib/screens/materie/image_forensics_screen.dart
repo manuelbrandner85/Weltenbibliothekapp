@@ -270,13 +270,13 @@ class _ImageForensicsScreenState extends State<ImageForensicsScreen>
               const Text('Bild-Forensik',
                   style: TextStyle(
                       color: Colors.white,
-                      fontSize: 18,
+                      fontSize: 20,
                       fontWeight: FontWeight.w700,
                       letterSpacing: -0.3)),
               Text('Metadaten & Dateispuren',
                   style: TextStyle(
                       color: Colors.white.withValues(alpha: 0.45),
-                      fontSize: 11)),
+                      fontSize: 14)),
             ],
           ),
           const Spacer(),
@@ -296,7 +296,7 @@ class _ImageForensicsScreenState extends State<ImageForensicsScreen>
                 Text('Lokale Analyse',
                     style: TextStyle(
                         color: Color(0xFF00E676),
-                        fontSize: 10,
+                        fontSize: 12,
                         fontWeight: FontWeight.w600)),
               ],
             ),
@@ -325,7 +325,7 @@ class _ImageForensicsScreenState extends State<ImageForensicsScreen>
               'Gerät und findet Spuren von Bearbeitung. KI-generierte Bilder '
               'und Deep Fakes lassen sich so nicht sicher erkennen.',
               style:
-                  TextStyle(color: Colors.white60, fontSize: 11, height: 1.45),
+                  TextStyle(color: Colors.white60, fontSize: 14, height: 1.45),
             ),
           ),
         ],
@@ -388,17 +388,17 @@ class _ImageForensicsScreenState extends State<ImageForensicsScreen>
                     style: TextStyle(
                         color: Colors.white,
                         fontWeight: FontWeight.w600,
-                        fontSize: 13)),
+                        fontSize: 14)),
                 const SizedBox(height: 3),
                 Text('${sizeKB.toStringAsFixed(1)} KB',
                     style:
-                        const TextStyle(color: Colors.white54, fontSize: 11)),
+                        const TextStyle(color: Colors.white54, fontSize: 14)),
                 if (_imageHash != null) ...[
                   const SizedBox(height: 3),
                   Text('Hash: ${_imageHash!.substring(0, 12)}…',
                       style: TextStyle(
                           color: _blue.withValues(alpha: 0.7),
-                          fontSize: 10,
+                          fontSize: 12,
                           fontFamily: 'monospace')),
                 ],
               ],
@@ -475,7 +475,7 @@ class _ImageForensicsScreenState extends State<ImageForensicsScreen>
                             : _analysisStatus,
                         style: const TextStyle(
                             color: Colors.white70,
-                            fontSize: 13,
+                            fontSize: 14,
                             fontWeight: FontWeight.w500),
                       ),
                     ],
@@ -494,7 +494,7 @@ class _ImageForensicsScreenState extends State<ImageForensicsScreen>
                           color: _selectedImage == null
                               ? Colors.white38
                               : Colors.white,
-                          fontSize: 15,
+                          fontSize: 16,
                           fontWeight: FontWeight.w700,
                         ),
                       ),
@@ -561,7 +561,7 @@ class _ImageForensicsScreenState extends State<ImageForensicsScreen>
                     child: Text(verdict,
                         style: TextStyle(
                             color: verdictColor,
-                            fontSize: 18,
+                            fontSize: 20,
                             fontWeight: FontWeight.w800,
                             letterSpacing: 0.5)),
                   ),
@@ -616,7 +616,7 @@ class _ImageForensicsScreenState extends State<ImageForensicsScreen>
                       isAI ? 'KI-Analyse: $aiSource' : 'Lokale Analyse',
                       style: TextStyle(
                           color: isAI ? _green : Colors.white38,
-                          fontSize: 10,
+                          fontSize: 12,
                           fontWeight: FontWeight.w600),
                     ),
                   ],
@@ -646,7 +646,7 @@ class _ImageForensicsScreenState extends State<ImageForensicsScreen>
                 '"${a['aiCaption']}"',
                 style: const TextStyle(
                     color: Colors.white70,
-                    fontSize: 13,
+                    fontSize: 14,
                     fontStyle: FontStyle.italic,
                     height: 1.5),
               ),
@@ -694,13 +694,13 @@ class _ImageForensicsScreenState extends State<ImageForensicsScreen>
                           style: TextStyle(
                               color: a['isAIGenerated'] == true ? _red : _green,
                               fontWeight: FontWeight.w700,
-                              fontSize: 13),
+                              fontSize: 14),
                         ),
                         const SizedBox(height: 3),
                         Text(
                           'Konfidenz: ${((a['aiConfidence'] as double? ?? 0) * 100).toInt()}%',
                           style: const TextStyle(
-                              color: Colors.white54, fontSize: 11),
+                              color: Colors.white54, fontSize: 14),
                         ),
                       ],
                     ),
@@ -735,7 +735,7 @@ class _ImageForensicsScreenState extends State<ImageForensicsScreen>
                     child: Text(
                       '${a['imageCategory']}',
                       style:
-                          const TextStyle(color: Colors.white70, fontSize: 13),
+                          const TextStyle(color: Colors.white70, fontSize: 14),
                     ),
                   ),
                 ],
@@ -799,11 +799,11 @@ class _ImageForensicsScreenState extends State<ImageForensicsScreen>
                 const SizedBox(width: 8),
                 Text('Format: ${a['format']}',
                     style:
-                        const TextStyle(color: Colors.white54, fontSize: 12)),
+                        const TextStyle(color: Colors.white54, fontSize: 14)),
                 const SizedBox(width: 16),
                 Text('Größe: ${a['imageSizeKB']} KB',
                     style:
-                        const TextStyle(color: Colors.white54, fontSize: 12)),
+                        const TextStyle(color: Colors.white54, fontSize: 14)),
               ],
             ),
           ),
@@ -827,7 +827,7 @@ class _ImageForensicsScreenState extends State<ImageForensicsScreen>
           Text(title,
               style: TextStyle(
                   color: color,
-                  fontSize: 12,
+                  fontSize: 14,
                   fontWeight: FontWeight.w700,
                   letterSpacing: 0.3)),
         ]),
@@ -896,10 +896,10 @@ class _MetricChip extends StatelessWidget {
       children: [
         Text(value,
             style: TextStyle(
-                color: color, fontSize: 22, fontWeight: FontWeight.w800)),
+                color: color, fontSize: 20, fontWeight: FontWeight.w800)),
         const SizedBox(height: 2),
         Text(label,
-            style: const TextStyle(color: Colors.white38, fontSize: 10)),
+            style: const TextStyle(color: Colors.white38, fontSize: 12)),
       ],
     );
   }
@@ -923,7 +923,7 @@ class _EvidenceItem extends StatelessWidget {
       ),
       child: Text(text,
           style: const TextStyle(
-              color: Colors.white70, fontSize: 12, height: 1.4)),
+              color: Colors.white70, fontSize: 14, height: 1.4)),
     );
   }
 }
@@ -963,7 +963,7 @@ class _TestResultCard extends StatelessWidget {
                 child: Text(reason,
                     style: TextStyle(
                         color: color,
-                        fontSize: 12,
+                        fontSize: 14,
                         fontWeight: FontWeight.w600)),
               ),
             ],
@@ -971,7 +971,7 @@ class _TestResultCard extends StatelessWidget {
           if (software != null) ...[
             const SizedBox(height: 6),
             Text('Software: $software',
-                style: const TextStyle(color: Colors.white54, fontSize: 11)),
+                style: const TextStyle(color: Colors.white54, fontSize: 14)),
           ],
           Row(children: [
             if (result['isJpeg'] == true) _Tag('JPEG', Colors.blue),
@@ -1001,7 +1001,7 @@ class _Tag extends StatelessWidget {
       ),
       child: Text(text,
           style: TextStyle(
-              color: color, fontSize: 9, fontWeight: FontWeight.w700)),
+              color: color, fontSize: 12, fontWeight: FontWeight.w700)),
     );
   }
 }

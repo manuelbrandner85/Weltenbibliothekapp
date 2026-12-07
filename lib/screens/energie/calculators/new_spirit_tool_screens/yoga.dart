@@ -528,7 +528,7 @@ class _YogaAsanaGuideScreenState extends State<YogaAsanaGuideScreen> {
                   Text(
                     asana['name']!,
                     style: TextStyle(
-                      fontSize: 12,
+                      fontSize: 14,
                       color: Colors.white70,
                       fontStyle: FontStyle.italic,
                     ),
@@ -541,7 +541,7 @@ class _YogaAsanaGuideScreenState extends State<YogaAsanaGuideScreen> {
                       Text(
                         asana['difficulty']!,
                         style: TextStyle(
-                          fontSize: 11,
+                          fontSize: 14,
                           color: Colors.amber,
                         ),
                       ),
@@ -576,13 +576,13 @@ class _YogaAsanaGuideScreenState extends State<YogaAsanaGuideScreen> {
                 children: [
                   Text(
                     asana['german']!,
-                    style: TextStyle(color: Colors.white, fontSize: 18),
+                    style: TextStyle(color: Colors.white, fontSize: 20),
                   ),
                   Text(
                     asana['name']!,
                     style: TextStyle(
                       color: Colors.white60,
-                      fontSize: 12,
+                      fontSize: 14,
                       fontStyle: FontStyle.italic,
                     ),
                   ),

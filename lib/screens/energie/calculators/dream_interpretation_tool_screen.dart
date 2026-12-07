@@ -263,13 +263,13 @@ class _NewDreamTabState extends State<_NewDreamTab> {
                       Text('Traum aufzeichnen',
                           style: TextStyle(
                               color: Colors.white,
-                              fontSize: 18,
+                              fontSize: 20,
                               fontWeight: FontWeight.bold)),
                       SizedBox(height: 4),
                       Text(
                           'Beschreibe deinen Traum – Symbole werden automatisch erkannt.',
                           style:
-                              TextStyle(color: Colors.white54, fontSize: 12)),
+                              TextStyle(color: Colors.white54, fontSize: 14)),
                     ],
                   ),
                 ),
@@ -302,7 +302,7 @@ class _NewDreamTabState extends State<_NewDreamTab> {
           const Text('Stimmung beim Aufwachen',
               style: TextStyle(
                   color: Colors.white70,
-                  fontSize: 13,
+                  fontSize: 14,
                   fontWeight: FontWeight.w600)),
           const SizedBox(height: 8),
           Wrap(
@@ -332,7 +332,7 @@ class _NewDreamTabState extends State<_NewDreamTab> {
                     Text(m.$3,
                         style: TextStyle(
                             color: selected ? Colors.white : Colors.white54,
-                            fontSize: 12)),
+                            fontSize: 14)),
                   ]),
                 ),
               );
@@ -354,7 +354,7 @@ class _NewDreamTabState extends State<_NewDreamTab> {
                   title: const Text('Luzider Traum',
                       style: TextStyle(color: Colors.white)),
                   subtitle: const Text('Du wusstest, dass du träumst',
-                      style: TextStyle(color: Colors.white54, fontSize: 12)),
+                      style: TextStyle(color: Colors.white54, fontSize: 14)),
                   value: _lucid,
                   activeColor: _kPurple,
                   onChanged: (v) => setState(() => _lucid = v),
@@ -364,7 +364,7 @@ class _NewDreamTabState extends State<_NewDreamTab> {
                   title: const Text('Wiederkehrender Traum',
                       style: TextStyle(color: Colors.white)),
                   subtitle: const Text('Dieser Traum kehrt regelmäßig wieder',
-                      style: TextStyle(color: Colors.white54, fontSize: 12)),
+                      style: TextStyle(color: Colors.white54, fontSize: 14)),
                   value: _recurring,
                   activeColor: _kPurple,
                   onChanged: (v) => setState(() => _recurring = v),
@@ -379,7 +379,7 @@ class _NewDreamTabState extends State<_NewDreamTab> {
             const Text('Erkannte Symbole',
                 style: TextStyle(
                     color: Colors.white70,
-                    fontSize: 13,
+                    fontSize: 14,
                     fontWeight: FontWeight.w600)),
             const SizedBox(height: 8),
             ..._detectedSymbolDetails.map((sym) {
@@ -414,7 +414,7 @@ class _NewDreamTabState extends State<_NewDreamTab> {
                               ? '${preview.substring(0, 80)}…'
                               : preview,
                           style: const TextStyle(
-                              color: Colors.white54, fontSize: 12))
+                              color: Colors.white54, fontSize: 14))
                       : null,
                   trailing: const Icon(Icons.info_outline,
                       color: Colors.white38, size: 18),
@@ -458,7 +458,7 @@ class _NewDreamTabState extends State<_NewDreamTab> {
       hintText: hint,
       hintStyle: const TextStyle(color: Colors.white38),
       helperText: helperText,
-      helperStyle: const TextStyle(color: Colors.white38, fontSize: 11),
+      helperStyle: const TextStyle(color: Colors.white38, fontSize: 14),
       prefixIcon: Icon(icon, color: Colors.white38),
       filled: true,
       fillColor: Colors.white.withValues(alpha: 0.06),
@@ -576,7 +576,7 @@ class _LexiconTabState extends State<_LexiconTab> {
                   label: Text(cat.$2,
                       style: TextStyle(
                           color: sel ? Colors.white : Colors.white54,
-                          fontSize: 12)),
+                          fontSize: 14)),
                   selected: sel,
                   selectedColor: _kPurple.withValues(alpha: 0.35),
                   backgroundColor: Colors.white.withValues(alpha: 0.06),
@@ -633,7 +633,7 @@ class _SymbolListTile extends StatelessWidget {
             style: const TextStyle(
                 color: Colors.white, fontWeight: FontWeight.w600)),
         subtitle: Text(symbol['category'] ?? '',
-            style: const TextStyle(color: Colors.white38, fontSize: 12)),
+            style: const TextStyle(color: Colors.white38, fontSize: 14)),
         trailing: const Icon(Icons.chevron_right, color: Colors.white38),
         onTap: () => showDetailFrom(context),
       ),
@@ -693,7 +693,7 @@ class _SymbolListTile extends StatelessWidget {
                   child: Text(symbol['symbol_name'] ?? '',
                       style: const TextStyle(
                           color: Colors.white,
-                          fontSize: 22,
+                          fontSize: 20,
                           fontWeight: FontWeight.bold)),
                 ),
               ]),
@@ -717,7 +717,7 @@ class _SymbolListTile extends StatelessWidget {
                       Text(text,
                           style: const TextStyle(
                               color: Colors.white70,
-                              fontSize: 13,
+                              fontSize: 14,
                               height: 1.5)),
                     ],
                   ),
@@ -856,7 +856,7 @@ class _JournalTabState extends State<_JournalTab> {
                         style: const TextStyle(
                             color: Colors.white,
                             fontWeight: FontWeight.w600,
-                            fontSize: 15)),
+                            fontSize: 16)),
                   ),
                   IconButton(
                     tooltip: 'Löschen',
@@ -872,7 +872,7 @@ class _JournalTabState extends State<_JournalTab> {
                         ? '${(e['description'] as String).substring(0, 120)}…'
                         : (e['description'] as String? ?? ''),
                     style:
-                        const TextStyle(color: Colors.white60, fontSize: 13)),
+                        const TextStyle(color: Colors.white60, fontSize: 14)),
                 const SizedBox(height: 8),
                 Row(children: [
                   if (lucid) ...[
@@ -884,7 +884,7 @@ class _JournalTabState extends State<_JournalTab> {
                   const Spacer(),
                   Text(e['dream_date'] as String? ?? '',
                       style:
-                          const TextStyle(color: Colors.white38, fontSize: 11)),
+                          const TextStyle(color: Colors.white38, fontSize: 14)),
                 ]),
                 if (tags.isNotEmpty) ...[
                   const SizedBox(height: 6),
@@ -917,7 +917,7 @@ class _JournalTabState extends State<_JournalTab> {
                   Colors.white.withValues(alpha: 0.15)),
         ),
         child: Text(label,
-            style: const TextStyle(color: Colors.white70, fontSize: 11)),
+            style: const TextStyle(color: Colors.white70, fontSize: 14)),
       );
 
   String _moodEmoji(String mood) {
@@ -1025,7 +1025,7 @@ class _PatternsTabState extends State<_PatternsTab> {
 
   Widget _sectionHeader(String text) => Text(text,
       style: const TextStyle(
-          color: Colors.white, fontSize: 15, fontWeight: FontWeight.bold));
+          color: Colors.white, fontSize: 16, fontWeight: FontWeight.bold));
 }
 
 class _TagFreq {
@@ -1051,9 +1051,9 @@ class _TagBar extends StatelessWidget {
             Expanded(
                 child: Text(tag.tag,
                     style:
-                        const TextStyle(color: Colors.white70, fontSize: 13))),
+                        const TextStyle(color: Colors.white70, fontSize: 14))),
             Text('${tag.count}×',
-                style: const TextStyle(color: Colors.white38, fontSize: 12)),
+                style: const TextStyle(color: Colors.white38, fontSize: 14)),
           ]),
           const SizedBox(height: 4),
           ClipRRect(
@@ -1100,7 +1100,7 @@ class _MoodBubble extends StatelessWidget {
           Text(_emojis[mood] ?? '😐', style: const TextStyle(fontSize: 24)),
           const SizedBox(height: 4),
           Text('$count×',
-              style: const TextStyle(color: Colors.white70, fontSize: 13)),
+              style: const TextStyle(color: Colors.white70, fontSize: 14)),
         ],
       ),
     );

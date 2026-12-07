@@ -137,7 +137,7 @@ class TelegramChannelsWidget extends StatelessWidget {
             description,
             style: const TextStyle(
               color: Colors.grey,
-              fontSize: 13,
+              fontSize: 14,
             ),
             maxLines: 2,
             overflow: TextOverflow.ellipsis,
@@ -151,7 +151,7 @@ class TelegramChannelsWidget extends StatelessWidget {
                 '@$handle',
                 style: TextStyle(
                   color: Colors.cyan.withValues(alpha: 0.8),
-                  fontSize: 12,
+                  fontSize: 14,
                   fontFamily: 'monospace',
                 ),
               ),
@@ -180,7 +180,7 @@ class TelegramChannelsWidget extends StatelessWidget {
         _getTypeLabel(type),
         style: TextStyle(
           color: color,
-          fontSize: 11,
+          fontSize: 14,
           fontWeight: FontWeight.bold,
         ),
       ),

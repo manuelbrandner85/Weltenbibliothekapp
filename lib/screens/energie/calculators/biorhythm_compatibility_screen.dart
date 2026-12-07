@@ -70,10 +70,10 @@ class _BiorhythmCompatibilityScreenState
         flexibleSpace: const WBAppBarWall(world: WBWorld.energie),
         backgroundColor: _accent,
         title: const Row(children: [
-          Text('📊', style: TextStyle(fontSize: 22)),
+          Text('📊', style: TextStyle(fontSize: 20)),
           SizedBox(width: 10),
           Text('Biorhythmus zu zweit',
-              style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18)),
+              style: TextStyle(fontWeight: FontWeight.bold, fontSize: 20)),
         ]),
       ),
       body: ListView(
@@ -131,7 +131,7 @@ class _BiorhythmCompatibilityScreenState
                 Text(title,
                     style: const TextStyle(
                         color: Colors.white,
-                        fontSize: 13,
+                        fontSize: 14,
                         fontWeight: FontWeight.bold)),
                 Text(
                   d == null
@@ -182,7 +182,7 @@ class _BiorhythmCompatibilityScreenState
               const Text('Heutige Kompatibilität',
                   style: TextStyle(
                       color: Colors.white70,
-                      fontSize: 11,
+                      fontSize: 14,
                       letterSpacing: 0,
                       fontWeight: FontWeight.bold)),
               const SizedBox(height: 6),
@@ -225,7 +225,7 @@ class _BiorhythmCompatibilityScreenState
             'Biorhythmus ist ein historisches Modell (Wilhelm Fliess, 1897). '
             'Wissenschaftlich nicht gestützt. Nützlich als Spiegel zur Selbst-Beobachtung — '
             'nicht als deterministisches System.',
-            style: TextStyle(color: Colors.white70, fontSize: 11, height: 1.5),
+            style: TextStyle(color: Colors.white70, fontSize: 14, height: 1.5),
           ),
         ),
       ],
@@ -257,14 +257,14 @@ class _BiorhythmCompatibilityScreenState
                             fontWeight: FontWeight.bold)),
                     Text(desc,
                         style: const TextStyle(
-                            color: Colors.white70, fontSize: 11)),
+                            color: Colors.white70, fontSize: 14)),
                   ],
                 ),
               ),
               Text('$score%',
                   style: TextStyle(
                       color: const Color(0xFF299C90),
-                      fontSize: 18,
+                      fontSize: 20,
                       fontWeight: FontWeight.bold)),
             ],
           ),
@@ -297,7 +297,7 @@ class _BiorhythmCompatibilityScreenState
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text('$label: ${(value * 100).toStringAsFixed(0)}%',
-            style: const TextStyle(color: Colors.white70, fontSize: 11)),
+            style: const TextStyle(color: Colors.white70, fontSize: 14)),
         const SizedBox(height: 4),
         ClipRRect(
           borderRadius: BorderRadius.circular(4),

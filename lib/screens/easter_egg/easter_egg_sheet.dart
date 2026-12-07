@@ -88,20 +88,7 @@ class _EasterEggSheetState extends State<EasterEggSheet>
       extendBodyBehindAppBar: true,
       appBar: WBGlassAppBar(
         world: WBWorld.neutral,
-        titleWidget: ShaderMask(
-          shaderCallback: (r) => const LinearGradient(
-            colors: [_gold, _primary, _accent],
-          ).createShader(r),
-          child: const Text(
-            'PORTAL-GEHEIMNIS',
-            style: TextStyle(
-              color: Colors.white,
-              fontSize: 14,
-              fontWeight: FontWeight.w900,
-              letterSpacing: 3,
-            ),
-          ),
-        ),
+        title: 'Portal-Geheimnis',
       ),
       body: Stack(fit: StackFit.expand, children: [
         // Layer 1: Tunnel-Zoom-Radial
@@ -155,7 +142,7 @@ class _EasterEggSheetState extends State<EasterEggSheet>
                         'Du hast das versteckte Portal-Menü entdeckt',
                         style: TextStyle(
                           color: Colors.white.withValues(alpha: 0.85),
-                          fontSize: 13,
+                          fontSize: 14,
                           fontStyle: FontStyle.italic,
                         ),
                         textAlign: TextAlign.center,
@@ -395,7 +382,7 @@ class _EgTileState extends State<_EgTile> {
                       widget.item.title,
                       style: const TextStyle(
                           color: Colors.white,
-                          fontSize: 13,
+                          fontSize: 14,
                           fontWeight: FontWeight.w800,
                           letterSpacing: 0.5),
                       maxLines: 1,
@@ -406,7 +393,7 @@ class _EgTileState extends State<_EgTile> {
                       widget.item.subtitle,
                       style: TextStyle(
                           color: Colors.white.withValues(alpha: 0.65),
-                          fontSize: 10,
+                          fontSize: 12,
                           height: 1.2),
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,

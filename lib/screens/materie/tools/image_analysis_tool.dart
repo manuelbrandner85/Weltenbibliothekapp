@@ -120,10 +120,10 @@ class _ImageAnalysisToolState extends State<ImageAnalysisTool> {
           SizedBox(
               width: 120,
               child: Text(label,
-                  style: const TextStyle(color: _kMuted, fontSize: 12))),
+                  style: const TextStyle(color: _kMuted, fontSize: 14))),
           Expanded(
               child: Text(value,
-                  style: const TextStyle(color: _kText, fontSize: 13))),
+                  style: const TextStyle(color: _kText, fontSize: 14))),
         ]),
       );
 
@@ -158,7 +158,7 @@ class _ImageAnalysisToolState extends State<ImageAnalysisTool> {
           // Input card
           _card(Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             const Text('Bild-URL eingeben',
-                style: TextStyle(color: _kMuted, fontSize: 12)),
+                style: TextStyle(color: _kMuted, fontSize: 14)),
             const SizedBox(height: 8),
             TextField(
               controller: _urlCtrl,
@@ -224,7 +224,7 @@ class _ImageAnalysisToolState extends State<ImageAnalysisTool> {
               Expanded(
                   child: Text(_error!,
                       style: const TextStyle(
-                          color: Color(0xFFEB6965), fontSize: 13))),
+                          color: Color(0xFFEB6965), fontSize: 14))),
             ])),
 
           if (_result != null) ...[
@@ -267,7 +267,7 @@ class _ImageAnalysisToolState extends State<ImageAnalysisTool> {
             _card(
                 Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               const Text('Suchen in',
-                  style: TextStyle(color: _kMuted, fontSize: 12)),
+                  style: TextStyle(color: _kMuted, fontSize: 14)),
               const SizedBox(height: 10),
               Row(children: [
                 _searchBtn('TinEye', Icons.image_search, () {
@@ -309,7 +309,7 @@ class _ImageAnalysisToolState extends State<ImageAnalysisTool> {
         child: OutlinedButton.icon(
           onPressed: onTap,
           icon: Icon(icon, size: 14),
-          label: Text(label, style: const TextStyle(fontSize: 12)),
+          label: Text(label, style: const TextStyle(fontSize: 14)),
           style: OutlinedButton.styleFrom(
             foregroundColor: _kAccent,
             side: const BorderSide(color: _kBorder),

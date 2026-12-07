@@ -290,7 +290,7 @@ class _NotificationSettingsScreenState
                           Text(
                             _formatTimestamp(notification['timestamp']),
                             style: TextStyle(
-                                fontSize: 12, color: Colors.grey[600]),
+                                fontSize: 14, color: Colors.grey[600]),
                           ),
                         ],
                       ),

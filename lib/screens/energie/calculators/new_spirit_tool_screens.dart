@@ -277,7 +277,7 @@ class _MoonPhaseTrackerScreenState extends State<MoonPhaseTrackerScreen> {
                   Text(
                     phase['ritual'],
                     style: TextStyle(
-                      fontSize: 13,
+                      fontSize: 14,
                       color: Colors.white70,
                     ),
                   ),

@@ -35,7 +35,7 @@ class OpenSanctionsCard extends StatelessWidget {
             const Text('Sanktionen · PEP',
                 style: TextStyle(
                     color: Colors.white70,
-                    fontSize: 11,
+                    fontSize: 14,
                     letterSpacing: 0,
                     fontWeight: FontWeight.bold)),
             const Spacer(),
@@ -43,12 +43,12 @@ class OpenSanctionsCard extends StatelessWidget {
               Text('${kbCount(results)} Treffer',
                   style: TextStyle(
                       color: Colors.white.withValues(alpha: 0.5),
-                      fontSize: 11)),
+                      fontSize: 14)),
           ]),
           const SizedBox(height: 4),
           Text('OpenSanctions · EU · UN · OFAC · Interpol · 100+ Quellen',
               style: TextStyle(
-                  color: Colors.white.withValues(alpha: 0.45), fontSize: 11)),
+                  color: Colors.white.withValues(alpha: 0.45), fontSize: 14)),
           const SizedBox(height: 14),
           if (loading)
             _buildLoading()
@@ -109,7 +109,7 @@ class OpenSanctionsCard extends StatelessWidget {
                 child: Text(r.name,
                     style: const TextStyle(
                         color: Colors.white,
-                        fontSize: 13,
+                        fontSize: 14,
                         fontWeight: FontWeight.w700)),
               ),
               _schemaBadge(r.schema),
@@ -124,14 +124,14 @@ class OpenSanctionsCard extends StatelessWidget {
               Text('*${r.birthDate}',
                   style: TextStyle(
                       color: Colors.white.withValues(alpha: 0.4),
-                      fontSize: 10)),
+                      fontSize: 12)),
             ],
             if (r.datasets.isNotEmpty) ...[
               const SizedBox(height: 4),
               Text('Quellen: ${r.datasets.take(3).join(', ')}',
                   style: TextStyle(
                       color: Colors.white.withValues(alpha: 0.35),
-                      fontSize: 9)),
+                      fontSize: 12)),
             ],
           ]),
         ),
@@ -154,7 +154,7 @@ class OpenSanctionsCard extends StatelessWidget {
         ),
         child: Text(schema,
             style: const TextStyle(
-                color: _accent, fontSize: 9, fontWeight: FontWeight.w700)),
+                color: _accent, fontSize: 12, fontWeight: FontWeight.w700)),
       );
 
   Widget _topicBadge(String topic) {
@@ -178,7 +178,7 @@ class OpenSanctionsCard extends StatelessWidget {
       child: Text(topic,
           style: TextStyle(
               color: color,
-              fontSize: 9,
+              fontSize: 12,
               fontWeight: FontWeight.w800,
               letterSpacing: 0.5)),
     );
@@ -190,6 +190,6 @@ class OpenSanctionsCard extends StatelessWidget {
             world: WBWorld.materie,
             color: color.withValues(alpha: 0.12),
             borderRadius: BorderRadius.circular(4)),
-        child: Text(label, style: TextStyle(color: color, fontSize: 9)),
+        child: Text(label, style: TextStyle(color: color, fontSize: 12)),
       );
 }

@@ -242,7 +242,7 @@ class _ProfileOnboardingScreenState extends State<ProfileOnboardingScreen> {
           Text(
             'Alle Daten bleiben lokal auf deinem Gerät gespeichert.',
             style: TextStyle(
-              fontSize: 12,
+              fontSize: 14,
               color: Colors.white.withValues(alpha: 0.6),
               fontStyle: FontStyle.italic,
             ),
@@ -358,7 +358,7 @@ class _ProfileOnboardingScreenState extends State<ProfileOnboardingScreen> {
                   'Benutzername automatisch erkannt und übernommen.',
                   style: TextStyle(
                       color: Colors.purpleAccent.withValues(alpha: 0.9),
-                      fontSize: 11),
+                      fontSize: 14),
                 ),
               ),
             ]),
@@ -412,7 +412,7 @@ class _ProfileOnboardingScreenState extends State<ProfileOnboardingScreen> {
         Text(
           hint,
           style: TextStyle(
-            fontSize: 12,
+            fontSize: 14,
             color: Colors.white.withValues(alpha: 0.5),
             fontStyle: FontStyle.italic,
           ),

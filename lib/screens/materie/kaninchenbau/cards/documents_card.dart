@@ -36,7 +36,7 @@ class DocumentsCard extends StatelessWidget {
                 'Dokument-Archiv',
                 style: TextStyle(
                   color: Colors.white70,
-                  fontSize: 11,
+                  fontSize: 14,
                   letterSpacing: 0,
                   fontWeight: FontWeight.bold,
                 ),
@@ -47,7 +47,7 @@ class DocumentsCard extends StatelessWidget {
                   '${kbCount(docs)} Quellen',
                   style: TextStyle(
                     color: Colors.white.withValues(alpha: 0.4),
-                    fontSize: 11,
+                    fontSize: 14,
                   ),
                 ),
             ],
@@ -57,7 +57,7 @@ class DocumentsCard extends StatelessWidget {
             'Geleakte & freigegebene Akten',
             style: TextStyle(
               color: Colors.white.withValues(alpha: 0.45),
-              fontSize: 11,
+              fontSize: 14,
             ),
           ),
           const SizedBox(height: 14),
@@ -123,7 +123,7 @@ class DocumentsCard extends StatelessWidget {
                     d.date!,
                     style: TextStyle(
                       color: Colors.white.withValues(alpha: 0.4),
-                      fontSize: 10,
+                      fontSize: 12,
                     ),
                   ),
                 ],
@@ -149,7 +149,7 @@ class DocumentsCard extends StatelessWidget {
                 maxLines: 2,
                 style: TextStyle(
                   color: Colors.white.withValues(alpha: 0.55),
-                  fontSize: 12,
+                  fontSize: 14,
                   height: 1.3,
                 ),
               ),

@@ -87,7 +87,7 @@ class _EnhancedSourceCardState extends State<EnhancedSourceCard> {
                   Text(
                     domain,
                     style: const TextStyle(
-                      fontSize: 12,
+                      fontSize: 14,
                       color: Colors.grey,
                     ),
                   ),
@@ -104,7 +104,7 @@ class _EnhancedSourceCardState extends State<EnhancedSourceCard> {
                   child: Text(
                     category,
                     style: TextStyle(
-                      fontSize: 11,
+                      fontSize: 14,
                       fontWeight: FontWeight.bold,
                       color: _getCategoryColor(category),
                     ),
@@ -144,7 +144,7 @@ class _EnhancedSourceCardState extends State<EnhancedSourceCard> {
                       Text(
                         _isExpanded ? 'Weniger anzeigen' : 'Mehr anzeigen',
                         style: const TextStyle(
-                          fontSize: 13,
+                          fontSize: 14,
                           color: Colors.blueAccent,
                           fontWeight: FontWeight.bold,
                         ),

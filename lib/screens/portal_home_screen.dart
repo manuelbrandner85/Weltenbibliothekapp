@@ -449,7 +449,7 @@ class _PortalHomeScreenState extends State<PortalHomeScreen>
                   if (isActive)
                     const Text(
                       'Aktiv',
-                      style: TextStyle(color: Colors.white70, fontSize: 11),
+                      style: TextStyle(color: Colors.white70, fontSize: 14),
                     ),
                 ],
               ),
@@ -504,7 +504,7 @@ class _PortalHomeScreenState extends State<PortalHomeScreen>
               const SizedBox(height: 8),
               const Text(
                 'Vier Welten · Deep Research',
-                style: TextStyle(color: Colors.white54, fontSize: 12),
+                style: TextStyle(color: Colors.white54, fontSize: 14),
               ),
               const SizedBox(height: 20),
               const Text(
@@ -550,7 +550,7 @@ class _PortalHomeScreenState extends State<PortalHomeScreen>
               const Text(
                 'Erdtexturen: Solar System Scope (CC BY 4.0), basierend auf '
                 'NASA-Daten. HDRI-Licht: Poly Haven (CC0).',
-                style: TextStyle(color: Colors.white54, fontSize: 12),
+                style: TextStyle(color: Colors.white54, fontSize: 14),
               ),
             ],
           ),
@@ -596,7 +596,7 @@ class _PortalHomeScreenState extends State<PortalHomeScreen>
             description,
             style: const TextStyle(
               color: Colors.white70,
-              fontSize: 12,
+              fontSize: 14,
               height: 1.4,
             ),
           ),
@@ -842,7 +842,7 @@ class _PortalHomeScreenState extends State<PortalHomeScreen>
                                                 Text(
                                                   'Anno MMXXVI',
                                                   style: TextStyle(
-                                                    fontSize: 10,
+                                                    fontSize: 12,
                                                     letterSpacing: 0,
                                                     color:
                                                         Colors.white.withValues(
@@ -867,7 +867,7 @@ class _PortalHomeScreenState extends State<PortalHomeScreen>
                                                 Text(
                                                   'Vol. V',
                                                   style: TextStyle(
-                                                    fontSize: 10,
+                                                    fontSize: 12,
                                                     letterSpacing: 0,
                                                     color:
                                                         Colors.white.withValues(
@@ -882,7 +882,7 @@ class _PortalHomeScreenState extends State<PortalHomeScreen>
                                             Text(
                                               'Willkommen, Reisender',
                                               style: TextStyle(
-                                                fontSize: 13,
+                                                fontSize: 14,
                                                 color: Colors.white.withValues(
                                                   alpha: 0.78,
                                                 ),
@@ -968,7 +968,7 @@ class _PortalHomeScreenState extends State<PortalHomeScreen>
                                                   'Wähle deine Welt · vier Pfade, ein Ursprung',
                                                   style: TextStyle(
                                                     fontStyle: FontStyle.italic,
-                                                    fontSize: 13,
+                                                    fontSize: 14,
                                                     color: Colors.white
                                                         .withValues(
                                                             alpha: 0.46),
@@ -1521,7 +1521,7 @@ class _PortalHomeScreenState extends State<PortalHomeScreen>
                             child: Text(
                               eyebrow,
                               style: TextStyle(
-                                fontSize: 8,
+                                fontSize: 12,
                                 letterSpacing: 0,
                                 color: labelColor,
                                 fontWeight: FontWeight.w700,
@@ -1538,7 +1538,7 @@ class _PortalHomeScreenState extends State<PortalHomeScreen>
                                 child: Text(
                                   title,
                                   style: const TextStyle(
-                                    fontSize: 18,
+                                    fontSize: 20,
                                     fontWeight: FontWeight.w200,
                                     letterSpacing: 0,
                                     color: Colors.white,
@@ -1556,7 +1556,7 @@ class _PortalHomeScreenState extends State<PortalHomeScreen>
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                             style: TextStyle(
-                              fontSize: 10,
+                              fontSize: 12,
                               color: Colors.white.withValues(alpha: 0.48),
                               letterSpacing: 0.3,
                             ),
@@ -1655,7 +1655,7 @@ class _PortalHomeScreenState extends State<PortalHomeScreen>
                 const SizedBox(width: 10),
                 Text(
                   '${fact['title']}',
-                  style: const TextStyle(color: Colors.white, fontSize: 18),
+                  style: const TextStyle(color: Colors.white, fontSize: 20),
                 ),
               ],
             ),
@@ -1677,7 +1677,7 @@ class _PortalHomeScreenState extends State<PortalHomeScreen>
                       fact['category']!,
                       style: const TextStyle(
                         color: Color(0xFF64B5F6),
-                        fontSize: 12,
+                        fontSize: 14,
                         fontWeight: FontWeight.bold,
                       ),
                     ),
@@ -1715,7 +1715,7 @@ class _PortalHomeScreenState extends State<PortalHomeScreen>
                       'Fact ${currentFactIndex + 1} von ${facts.length}',
                       style: const TextStyle(
                         color: Colors.white38,
-                        fontSize: 12,
+                        fontSize: 14,
                       ),
                     ),
                   ),
@@ -1812,7 +1812,7 @@ class _PortalHomeScreenState extends State<PortalHomeScreen>
                       ),
                       const Text(
                         'Freigeschaltete Achievements',
-                        style: TextStyle(color: Colors.white70, fontSize: 12),
+                        style: TextStyle(color: Colors.white70, fontSize: 14),
                       ),
                     ],
                   ),
@@ -1867,7 +1867,7 @@ class _PortalHomeScreenState extends State<PortalHomeScreen>
                                   color: isUnlocked
                                       ? Colors.white70
                                       : Colors.white24,
-                                  fontSize: 12,
+                                  fontSize: 14,
                                 ),
                               ),
                             ],
@@ -1888,7 +1888,7 @@ class _PortalHomeScreenState extends State<PortalHomeScreen>
                               style: TextStyle(
                                 color: rarityColor,
                                 fontWeight: FontWeight.bold,
-                                fontSize: 12,
+                                fontSize: 14,
                               ),
                             ),
                           ),
@@ -1933,7 +1933,7 @@ class _PortalHomeScreenState extends State<PortalHomeScreen>
             SizedBox(width: 10),
             Text(
               'Goldenes Portal freigeschaltet!',
-              style: TextStyle(color: Color(0xFFFFD700), fontSize: 18),
+              style: TextStyle(color: Color(0xFFFFD700), fontSize: 20),
             ),
           ],
         ),
@@ -2052,7 +2052,7 @@ ${_goldenPortalUnlocked ? '• 👑 Goldenes Portal FREIGESCHALTET!' : ''}
             const SizedBox(height: 16),
             const Text(
               'Kopiere den Text und teile ihn auf Social Media!',
-              style: TextStyle(color: Colors.white54, fontSize: 12),
+              style: TextStyle(color: Colors.white54, fontSize: 14),
               textAlign: TextAlign.center,
             ),
           ],
@@ -2106,7 +2106,7 @@ ${_goldenPortalUnlocked ? '• 👑 Goldenes Portal FREIGESCHALTET!' : ''}
                         'Achievement freigeschaltet!',
                         style: TextStyle(
                           fontWeight: FontWeight.bold,
-                          fontSize: 12,
+                          fontSize: 14,
                         ),
                       ),
                       Text(

@@ -277,7 +277,7 @@ class _OnboardingEnhancedScreenState extends State<OnboardingEnhancedScreen>
                                   ? 'Los geht\'s!'
                                   : 'Weiter',
                               style: const TextStyle(
-                                fontSize: 18,
+                                fontSize: 20,
                                 fontWeight: FontWeight.bold,
                               ),
                             ),
@@ -461,7 +461,7 @@ class _OnboardingEnhancedScreenState extends State<OnboardingEnhancedScreen>
                                   feature,
                                   style: const TextStyle(
                                     color: Colors.white,
-                                    fontSize: 15,
+                                    fontSize: 16,
                                     fontWeight: FontWeight.w500,
                                   ),
                                 ),

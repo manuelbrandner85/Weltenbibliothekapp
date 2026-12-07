@@ -729,7 +729,7 @@ class _StageIndicator extends StatelessWidget {
                     '$totalXp XP gesamt',
                     style: TextStyle(
                       color: const Color(0xFF8F949E),
-                      fontSize: 12,
+                      fontSize: 14,
                     ),
                   ),
                 ],
@@ -755,13 +755,13 @@ class _StageIndicator extends StatelessWidget {
                 stage < 5
                     ? 'Nächste Stufe: ${stageBoundaries[stage]} XP'
                     : 'Höchste Stufe erreicht',
-                style: TextStyle(color: const Color(0xFF8F949E), fontSize: 11),
+                style: TextStyle(color: const Color(0xFF8F949E), fontSize: 14),
               ),
               if (stage < 5)
                 Text(
                   '${nextThreshold - totalXp} XP fehlen',
                   style:
-                      TextStyle(color: const Color(0xFF8F949E), fontSize: 11),
+                      TextStyle(color: const Color(0xFF8F949E), fontSize: 14),
                 ),
             ],
           ),
@@ -823,7 +823,7 @@ class _CustomTitleField extends StatelessWidget {
             'Persönlicher Titel',
             style: TextStyle(
                 color: const Color(0xFF8F949E),
-                fontSize: 12,
+                fontSize: 14,
                 fontWeight: FontWeight.w500),
           ),
           const SizedBox(height: 8),
@@ -834,7 +834,7 @@ class _CustomTitleField extends StatelessWidget {
                   child: TextField(
                     controller: controller,
                     autofocus: true,
-                    style: const TextStyle(color: Colors.white, fontSize: 15),
+                    style: const TextStyle(color: Colors.white, fontSize: 16),
                     decoration: InputDecoration(
                       hintText: 'Dein persönlicher Titel…',
                       hintStyle: TextStyle(
@@ -862,7 +862,7 @@ class _CustomTitleField extends StatelessWidget {
                         Text(
                       '$currentLength/$maxLength',
                       style: TextStyle(
-                          color: const Color(0xFF8F949E), fontSize: 11),
+                          color: const Color(0xFF8F949E), fontSize: 14),
                     ),
                   ),
                 ),
@@ -888,7 +888,7 @@ class _CustomTitleField extends StatelessWidget {
                     customTitle.isEmpty ? 'Kein Titel gesetzt' : customTitle,
                     style: TextStyle(
                       color: customTitle.isEmpty ? _kTextMuted : Colors.white,
-                      fontSize: 15,
+                      fontSize: 16,
                       fontStyle: customTitle.isEmpty
                           ? FontStyle.italic
                           : FontStyle.normal,
@@ -908,7 +908,7 @@ class _CustomTitleField extends StatelessWidget {
                     child: const Text(
                       'Bearbeiten',
                       style: TextStyle(
-                          color: const Color(0xFF9B78FF), fontSize: 12),
+                          color: const Color(0xFF9B78FF), fontSize: 14),
                     ),
                   ),
                 ),
@@ -961,13 +961,13 @@ class _WorldBalanceBars extends StatelessWidget {
             style: TextStyle(
               color: Colors.white,
               fontWeight: FontWeight.bold,
-              fontSize: 15,
+              fontSize: 16,
             ),
           ),
           const SizedBox(height: 4),
           Text(
             'XP-Verteilung über alle Welten',
-            style: TextStyle(color: const Color(0xFF8F949E), fontSize: 12),
+            style: TextStyle(color: const Color(0xFF8F949E), fontSize: 14),
           ),
           const SizedBox(height: 14),
           ...worlds.map((entry) {
@@ -984,14 +984,14 @@ class _WorldBalanceBars extends StatelessWidget {
                         labels[entry.key] ?? entry.key,
                         style: TextStyle(
                           color: entry.value,
-                          fontSize: 13,
+                          fontSize: 14,
                           fontWeight: FontWeight.w500,
                         ),
                       ),
                       Text(
                         '${(value * 100).round()}%',
                         style: TextStyle(
-                            color: const Color(0xFF8F949E), fontSize: 12),
+                            color: const Color(0xFF8F949E), fontSize: 14),
                       ),
                     ],
                   ),
@@ -1043,7 +1043,7 @@ class _EquippedArtifacts extends StatelessWidget {
             style: TextStyle(
               color: Colors.white,
               fontWeight: FontWeight.bold,
-              fontSize: 15,
+              fontSize: 16,
             ),
           ),
           const SizedBox(height: 12),
@@ -1073,7 +1073,7 @@ class _EquippedArtifacts extends StatelessWidget {
                         name,
                         style: const TextStyle(
                           color: Colors.white,
-                          fontSize: 13,
+                          fontSize: 14,
                         ),
                       ),
                     ),

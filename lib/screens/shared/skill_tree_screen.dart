@@ -112,7 +112,7 @@ class _SkillTreeScreenState extends State<SkillTreeScreen>
           style: const TextStyle(
             color: Colors.white,
             fontWeight: FontWeight.w700,
-            fontSize: 18,
+            fontSize: 20,
           ),
         ),
         leading: IconButton(
@@ -181,7 +181,7 @@ class _SkillTreeScreenState extends State<SkillTreeScreen>
             style: TextStyle(
               color: _accent,
               fontWeight: FontWeight.w700,
-              fontSize: 13,
+              fontSize: 14,
             ),
           ),
         ],
@@ -210,7 +210,7 @@ class _SkillTreeScreenState extends State<SkillTreeScreen>
                 '${_progress.xpForNextLevel} XP für Level ${_progress.level + 1}',
                 style: TextStyle(
                   color: Colors.white.withValues(alpha: 0.5),
-                  fontSize: 12,
+                  fontSize: 14,
                 ),
               ),
             ],
@@ -236,7 +236,7 @@ class _SkillTreeScreenState extends State<SkillTreeScreen>
                   '${_progress.streakDays} Tage Streak',
                   style: TextStyle(
                     color: Colors.white.withValues(alpha: 0.5),
-                    fontSize: 11,
+                    fontSize: 14,
                   ),
                 ),
                 if (_progress.freezesRemaining > 0) ...[
@@ -248,7 +248,7 @@ class _SkillTreeScreenState extends State<SkillTreeScreen>
                     '${_progress.freezesRemaining} Freeze',
                     style: TextStyle(
                       color: Colors.white.withValues(alpha: 0.4),
-                      fontSize: 11,
+                      fontSize: 14,
                     ),
                   ),
                 ],
@@ -375,7 +375,7 @@ class _SkillTreeScreenState extends State<SkillTreeScreen>
                                         : Colors.white.withValues(
                                             alpha: isLocked ? 0.3 : 0.7),
                                     fontWeight: FontWeight.w700,
-                                    fontSize: 15,
+                                    fontSize: 16,
                                   ),
                                 ),
                               ),
@@ -391,7 +391,7 @@ class _SkillTreeScreenState extends State<SkillTreeScreen>
                                     'Lv. ${node.level}/${def.maxLevel}',
                                     style: TextStyle(
                                       color: _accent,
-                                      fontSize: 11,
+                                      fontSize: 14,
                                       fontWeight: FontWeight.w600,
                                     ),
                                   ),
@@ -404,7 +404,7 @@ class _SkillTreeScreenState extends State<SkillTreeScreen>
                             style: TextStyle(
                               color: Colors.white
                                   .withValues(alpha: isLocked ? 0.2 : 0.5),
-                              fontSize: 12,
+                              fontSize: 14,
                             ),
                           ),
                           if (canUnlock && !isUnlocked)
@@ -414,7 +414,7 @@ class _SkillTreeScreenState extends State<SkillTreeScreen>
                                 'Tippen zum Freischalten',
                                 style: TextStyle(
                                   color: _accent.withValues(alpha: 0.7),
-                                  fontSize: 11,
+                                  fontSize: 14,
                                   fontWeight: FontWeight.w600,
                                 ),
                               ),
@@ -428,7 +428,7 @@ class _SkillTreeScreenState extends State<SkillTreeScreen>
                                 'Tippen zum Upgrade',
                                 style: TextStyle(
                                   color: _accent.withValues(alpha: 0.5),
-                                  fontSize: 11,
+                                  fontSize: 14,
                                 ),
                               ),
                             ),
@@ -476,7 +476,7 @@ class _SkillTreeScreenState extends State<SkillTreeScreen>
         ),
         title: Text(
           '${def.iconEmoji} ${def.nameDe}',
-          style: const TextStyle(color: Colors.white, fontSize: 18),
+          style: const TextStyle(color: Colors.white, fontSize: 20),
         ),
         content: Text(
           'Möchtest du "${def.nameDe}" $action?',

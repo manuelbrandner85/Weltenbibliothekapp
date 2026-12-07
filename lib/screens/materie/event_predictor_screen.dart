@@ -235,7 +235,7 @@ class _EventPredictorScreenState extends State<EventPredictorScreen>
           labelColor: Colors.white,
           unselectedLabelColor: Colors.white60,
           labelStyle: const TextStyle(
-              fontSize: 12, fontWeight: FontWeight.bold, letterSpacing: 0),
+              fontSize: 14, fontWeight: FontWeight.bold, letterSpacing: 0),
           tabs: const [
             Tab(text: 'Klassik'),
             Tab(text: 'Live'),
@@ -345,7 +345,7 @@ class _EventPredictorScreenState extends State<EventPredictorScreen>
         selectedColor: _accent,
         labelStyle: TextStyle(
             color: sel ? Colors.white : Colors.white70,
-            fontSize: 11,
+            fontSize: 14,
             fontWeight: sel ? FontWeight.bold : FontWeight.normal),
         side: BorderSide(
             color: sel ? _accent : Colors.white.withValues(alpha: 0.2)),
@@ -386,13 +386,13 @@ class _EventPredictorScreenState extends State<EventPredictorScreen>
               const Icon(Icons.access_time, color: Colors.white70, size: 14),
               const SizedBox(width: 6),
               Text(pred['timeframe'],
-                  style: const TextStyle(color: Colors.white70, fontSize: 12)),
+                  style: const TextStyle(color: Colors.white70, fontSize: 14)),
             ],
           ),
           const SizedBox(height: 12),
           Text(pred['description'],
               style: const TextStyle(
-                  color: Colors.white, fontSize: 13, height: 1.5)),
+                  color: Colors.white, fontSize: 14, height: 1.5)),
           const SizedBox(height: 12),
           Container(
             padding: const EdgeInsets.all(10),
@@ -416,13 +416,13 @@ class _EventPredictorScreenState extends State<EventPredictorScreen>
                       const Text('Alternative Perspektive',
                           style: TextStyle(
                               color: Color(0xFFE91E63),
-                              fontSize: 10,
+                              fontSize: 12,
                               fontWeight: FontWeight.bold,
                               letterSpacing: 0)),
                       const SizedBox(height: 4),
                       Text(pred['alternativePerspektive'],
                           style: const TextStyle(
-                              color: Colors.white, fontSize: 12, height: 1.4)),
+                              color: Colors.white, fontSize: 14, height: 1.4)),
                     ],
                   ),
                 ),
@@ -444,7 +444,7 @@ class _EventPredictorScreenState extends State<EventPredictorScreen>
                       ),
                       child: Text(p,
                           style: const TextStyle(
-                              color: Colors.white70, fontSize: 10)),
+                              color: Colors.white70, fontSize: 12)),
                     ))
                 .toList(),
           ),
@@ -460,7 +460,7 @@ class _EventPredictorScreenState extends State<EventPredictorScreen>
                       child: Text(i,
                           style: const TextStyle(
                               color: Colors.white70,
-                              fontSize: 11,
+                              fontSize: 14,
                               height: 1.4)),
                     ),
                   ],
@@ -514,7 +514,7 @@ class _EventPredictorScreenState extends State<EventPredictorScreen>
                   child: Text(pred['title'],
                       style: const TextStyle(
                           color: Colors.white,
-                          fontSize: 15,
+                          fontSize: 16,
                           fontWeight: FontWeight.bold)),
                 ),
               ],
@@ -522,7 +522,7 @@ class _EventPredictorScreenState extends State<EventPredictorScreen>
             const SizedBox(height: 12),
             const Text(
               'Synthese aus Mustern und Indikatoren:',
-              style: TextStyle(color: Colors.white70, fontSize: 12),
+              style: TextStyle(color: Colors.white70, fontSize: 14),
             ),
             const SizedBox(height: 10),
             Text(
@@ -531,7 +531,7 @@ class _EventPredictorScreenState extends State<EventPredictorScreen>
               'Historische Parallelen: ${(pred['patterns'] as List).join(", ")}.\n\n'
               'Zeitraum der Einschätzung: ${pred['timeframe']}.',
               style: const TextStyle(
-                  color: Colors.white, fontSize: 13, height: 1.5),
+                  color: Colors.white, fontSize: 14, height: 1.5),
             ),
             const SizedBox(height: 16),
             Container(
@@ -544,7 +544,7 @@ class _EventPredictorScreenState extends State<EventPredictorScreen>
               ),
               child: const Text(
                 'Hinweis: Redaktionelle Szenarien ohne berechnete Wahrscheinlichkeit, keine Anlage- oder Politikberatung.',
-                style: TextStyle(color: Colors.amber, fontSize: 11),
+                style: TextStyle(color: Colors.amber, fontSize: 14),
               ),
             ),
           ],
@@ -662,7 +662,7 @@ class _LiveIndicatorsTabState extends State<_LiveIndicatorsTab>
             unselectedLabelColor: Colors.white60,
             isScrollable: true,
             labelStyle:
-                const TextStyle(fontSize: 11, fontWeight: FontWeight.bold),
+                const TextStyle(fontSize: 14, fontWeight: FontWeight.bold),
             tabs: [
               Tab(text: 'GDELT (${_count(_gdelt)})'),
               Tab(text: 'Beben (${_count(_quakes)})'),
@@ -781,9 +781,9 @@ class _LiveIndicatorsTabState extends State<_LiveIndicatorsTab>
       child: ListTile(
         leading: Icon(icon, color: color),
         title: Text(title,
-            style: const TextStyle(color: Colors.white, fontSize: 13)),
+            style: const TextStyle(color: Colors.white, fontSize: 14)),
         subtitle: Text(subtitle,
-            style: const TextStyle(color: Colors.white60, fontSize: 11)),
+            style: const TextStyle(color: Colors.white60, fontSize: 14)),
         trailing: url == null
             ? null
             : const Icon(Icons.open_in_new, color: Colors.white38, size: 16),
@@ -804,7 +804,7 @@ class _LiveIndicatorsTabState extends State<_LiveIndicatorsTab>
           padding: const EdgeInsets.all(24),
           child: Text(msg,
               style: TextStyle(
-                  color: Colors.white.withValues(alpha: 0.5), fontSize: 13)),
+                  color: Colors.white.withValues(alpha: 0.5), fontSize: 14)),
         ),
       );
 }
@@ -888,7 +888,7 @@ class _CommunityVotingTabState extends State<_CommunityVotingTab> {
                   Text('Stimme im Klassik-Tab für eine Vorhersage ab.',
                       style: TextStyle(
                           color: Colors.white.withValues(alpha: 0.4),
-                          fontSize: 12)),
+                          fontSize: 14)),
                 ],
               ),
             ),
@@ -928,13 +928,13 @@ class _CommunityVotingTabState extends State<_CommunityVotingTab> {
                       style: const TextStyle(
                           color: Colors.white,
                           fontWeight: FontWeight.bold,
-                          fontSize: 13)),
+                          fontSize: 14)),
                 ),
                 const SizedBox(width: 12),
                 Expanded(
                   child: Text(r['id'] as String,
                       style:
-                          const TextStyle(color: Colors.white, fontSize: 13)),
+                          const TextStyle(color: Colors.white, fontSize: 14)),
                 ),
                 Container(
                   padding:
@@ -948,7 +948,7 @@ class _CommunityVotingTabState extends State<_CommunityVotingTab> {
                       style: const TextStyle(
                           color: Colors.green,
                           fontWeight: FontWeight.bold,
-                          fontSize: 12)),
+                          fontSize: 14)),
                 ),
               ],
             ),
@@ -1070,14 +1070,14 @@ class _ArchivTabState extends State<_ArchivTab> {
                     ),
                     Text(o['resolved_at']?.toString().substring(0, 10) ?? '',
                         style: const TextStyle(
-                            color: Colors.white54, fontSize: 11)),
+                            color: Colors.white54, fontSize: 14)),
                   ],
                 ),
                 if (o['notes'] != null) ...[
                   const SizedBox(height: 6),
                   Text(o['notes'].toString(),
                       style:
-                          const TextStyle(color: Colors.white70, fontSize: 12)),
+                          const TextStyle(color: Colors.white70, fontSize: 14)),
                 ],
               ],
             ),

@@ -461,7 +461,7 @@ class _KnowledgeGraphScreenState extends State<KnowledgeGraphScreen>
               checkmarkColor: _accent,
               labelStyle: TextStyle(
                 color: isSelected ? _accent : Colors.white60,
-                fontSize: 12,
+                fontSize: 14,
               ),
               backgroundColor: Colors.white.withValues(alpha: 0.06),
               side: BorderSide(
@@ -800,7 +800,7 @@ class _NodeListTile extends StatelessWidget {
                 overflow: TextOverflow.ellipsis,
                 style: TextStyle(
                   color: Colors.white.withValues(alpha: 0.5),
-                  fontSize: 12,
+                  fontSize: 14,
                 ),
               )
             : null,
@@ -818,7 +818,7 @@ class _NodeListTile extends StatelessWidget {
                 _shortType(node.nodeType),
                 style: TextStyle(
                   color: node.color,
-                  fontSize: 10,
+                  fontSize: 12,
                   fontWeight: FontWeight.w600,
                 ),
               ),

@@ -39,7 +39,7 @@ class PropagandaCard extends StatelessWidget {
                 'Propaganda-Linsen',
                 style: TextStyle(
                   color: Colors.white70,
-                  fontSize: 11,
+                  fontSize: 14,
                   letterSpacing: 0,
                   fontWeight: FontWeight.bold,
                 ),
@@ -56,7 +56,7 @@ class PropagandaCard extends StatelessWidget {
                   'KI',
                   style: TextStyle(
                     color: const Color(0xFFBF73CC),
-                    fontSize: 9,
+                    fontSize: 12,
                     fontWeight: FontWeight.w900,
                     letterSpacing: 0,
                   ),
@@ -68,7 +68,7 @@ class PropagandaCard extends StatelessWidget {
           Text(
             'KI-Einschätzung anhand der Schlagzeilen, keine geprüfte Analyse',
             style: TextStyle(
-                color: Colors.white.withValues(alpha: 0.45), fontSize: 11),
+                color: Colors.white.withValues(alpha: 0.45), fontSize: 14),
           ),
           const SizedBox(height: 14),
           if (loading)
@@ -98,7 +98,7 @@ class PropagandaCard extends StatelessWidget {
               Text(
                 'KI vergleicht Berichterstattung …',
                 style: TextStyle(
-                    color: Colors.white.withValues(alpha: 0.45), fontSize: 11),
+                    color: Colors.white.withValues(alpha: 0.45), fontSize: 14),
               ),
             ],
           ),
@@ -145,7 +145,7 @@ class PropagandaCard extends StatelessWidget {
         text,
         style: TextStyle(
           color: Colors.white.withValues(alpha: 0.85),
-          fontSize: 12,
+          fontSize: 14,
           height: 1.5,
         ),
       );
@@ -176,7 +176,7 @@ class PropagandaCard extends StatelessWidget {
                         s.label,
                         style: const TextStyle(
                           color: Color(0xFFBF73CC),
-                          fontSize: 10,
+                          fontSize: 12,
                           letterSpacing: 0,
                           fontWeight: FontWeight.w800,
                         ),
@@ -186,7 +186,7 @@ class PropagandaCard extends StatelessWidget {
                         s.text,
                         style: const TextStyle(
                           color: Colors.white,
-                          fontSize: 12,
+                          fontSize: 14,
                           height: 1.45,
                         ),
                       ),

@@ -202,7 +202,7 @@ class _KnowledgeReaderModeState extends State<KnowledgeReaderMode> {
                     '„${highlight.length > 240 ? '${highlight.substring(0, 240)}…' : highlight}"',
                     style: TextStyle(
                         color: Colors.white.withValues(alpha: 0.8),
-                        fontSize: 13,
+                        fontSize: 14,
                         fontStyle: FontStyle.italic)),
               ),
               const SizedBox(height: 12),
@@ -665,7 +665,7 @@ class _KnowledgeReaderModeState extends State<KnowledgeReaderMode> {
             child: Text(
               label,
               style: TextStyle(
-                fontSize: 18,
+                fontSize: 20,
                 fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
                 fontFamily: _getFontFamily(family),
                 color: isSelected ? primaryColor : Colors.grey,

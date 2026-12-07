@@ -46,7 +46,7 @@ class StatsDashboardScreen extends StatelessWidget {
                   Text(
                     'Erfolge',
                     style: WBType.title.copyWith(
-                      fontSize: 18,
+                      fontSize: 20,
                       color: context.onBg,
                     ),
                   ),
@@ -77,7 +77,7 @@ class StatsDashboardScreen extends StatelessWidget {
             children: [
               Text(statsService.levelName,
                   style: const TextStyle(
-                      fontSize: 22,
+                      fontSize: 20,
                       fontWeight: FontWeight.bold,
                       color: Colors.white)),
               const Spacer(),
@@ -104,7 +104,7 @@ class StatsDashboardScreen extends StatelessWidget {
                 ? 'Maximales Level erreicht!'
                 : '$xp / $nextLevelXp XP zum nächsten Level',
             style: TextStyle(
-                color: Colors.white.withValues(alpha: 0.5), fontSize: 12),
+                color: Colors.white.withValues(alpha: 0.5), fontSize: 14),
           ),
         ],
       ),
@@ -160,10 +160,10 @@ class StatsDashboardScreen extends StatelessWidget {
           const SizedBox(height: WBSpace.sm),
           Text(value,
               style: TextStyle(
-                  fontSize: 22, fontWeight: FontWeight.bold, color: color)),
+                  fontSize: 20, fontWeight: FontWeight.bold, color: color)),
           Text(label,
               style: TextStyle(
-                  fontSize: 11, color: Colors.white.withValues(alpha: 0.5))),
+                  fontSize: 14, color: Colors.white.withValues(alpha: 0.5))),
         ],
       ),
     );
@@ -220,7 +220,7 @@ class StatsDashboardScreen extends StatelessWidget {
                   Text(achievement.description,
                       style: TextStyle(
                           color: Colors.white.withValues(alpha: 0.5),
-                          fontSize: 12)),
+                          fontSize: 14)),
                   if (!isUnlocked) ...[
                     const SizedBox(height: WBSpace.xs),
                     ClipRRect(
@@ -236,14 +236,14 @@ class StatsDashboardScreen extends StatelessWidget {
                     const SizedBox(height: 2),
                     Text('$currentCount / ${achievement.requiredCount}',
                         style: TextStyle(
-                            fontSize: 10,
+                            fontSize: 12,
                             color: Colors.white.withValues(alpha: 0.35))),
                   ] else
                     Text('Freigeschaltet!',
                         style: TextStyle(
                             color: palette.primary,
                             fontWeight: FontWeight.bold,
-                            fontSize: 12)),
+                            fontSize: 14)),
                 ],
               ),
             ),

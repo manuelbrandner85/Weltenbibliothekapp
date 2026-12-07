@@ -133,7 +133,7 @@ class _EnergieWorldScreenState extends ConsumerState<EnergieWorldScreen>
             'Energie',
             style: GoogleFonts.inter(
               fontWeight: FontWeight.w300,
-              fontSize: 18,
+              fontSize: 20,
               letterSpacing: 0,
               color: Colors.white,
             ),

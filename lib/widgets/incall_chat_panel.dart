@@ -145,7 +145,7 @@ class _InCallChatPanelState extends State<InCallChatPanel> {
                               textAlign: TextAlign.center,
                               style: TextStyle(
                                 color: WbDesign.textTertiary,
-                                fontSize: 13,
+                                fontSize: 14,
                                 height: 1.6,
                               ),
                             ),
@@ -274,7 +274,7 @@ class _MessageBubble extends StatelessWidget {
                 msg.name,
                 style: TextStyle(
                   color: accent,
-                  fontSize: 11,
+                  fontSize: 14,
                   fontWeight: FontWeight.w600,
                 ),
               ),
@@ -313,7 +313,7 @@ class _MessageBubble extends StatelessWidget {
               _timeLabel(msg.timestamp),
               style: TextStyle(
                 color: WbDesign.textTertiary.withValues(alpha: 0.6),
-                fontSize: 10,
+                fontSize: 12,
               ),
             ),
           ),

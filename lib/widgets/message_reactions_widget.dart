@@ -54,7 +54,7 @@ class MessageReactionsWidget extends StatelessWidget {
                   '${users.length}',
                   style: TextStyle(
                     color: hasReacted ? Colors.white : Colors.white70,
-                    fontSize: 12,
+                    fontSize: 14,
                     fontWeight:
                         hasReacted ? FontWeight.bold : FontWeight.normal,
                   ),
@@ -122,7 +122,7 @@ class ReactionPickerSheet extends StatelessWidget {
             'Reaktion wählen',
             style: TextStyle(
               color: Colors.white,
-              fontSize: 18,
+              fontSize: 20,
               fontWeight: FontWeight.bold,
             ),
           ),

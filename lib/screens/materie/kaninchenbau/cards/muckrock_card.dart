@@ -30,19 +30,19 @@ class MuckRockCard extends StatelessWidget {
           const Text('FOIA-Anfragen',
               style: TextStyle(
                   color: Colors.white70,
-                  fontSize: 11,
+                  fontSize: 14,
                   letterSpacing: 0,
                   fontWeight: FontWeight.bold)),
           const Spacer(),
           if (items.isNotEmpty)
             Text(kbCount(items),
                 style: TextStyle(
-                    color: Colors.white.withValues(alpha: 0.5), fontSize: 11)),
+                    color: Colors.white.withValues(alpha: 0.5), fontSize: 14)),
         ]),
         const SizedBox(height: 4),
         Text('DocumentCloud · Dokumente aus US-Informationsfreiheits-Anfragen',
             style: TextStyle(
-                color: Colors.white.withValues(alpha: 0.45), fontSize: 11)),
+                color: Colors.white.withValues(alpha: 0.45), fontSize: 14)),
         const SizedBox(height: 14),
         if (loading)
           const Center(
@@ -98,7 +98,7 @@ class MuckRockCard extends StatelessWidget {
                   child: Text(f.title,
                       style: const TextStyle(
                           color: Colors.white,
-                          fontSize: 12,
+                          fontSize: 14,
                           fontWeight: FontWeight.w600))),
             ]),
             const SizedBox(height: 6),
@@ -114,13 +114,13 @@ class MuckRockCard extends StatelessWidget {
                     child: Text(f.agency,
                         style: const TextStyle(
                             color: Color(0xFFA89188),
-                            fontSize: 9,
+                            fontSize: 12,
                             fontWeight: FontWeight.w700))),
               if (f.status.isNotEmpty)
                 Text(f.status,
                     style: TextStyle(
                         color: Colors.white.withValues(alpha: 0.55),
-                        fontSize: 10)),
+                        fontSize: 12)),
               if (f.dateRequested.isNotEmpty)
                 Text(
                     f.dateRequested.length > 10
@@ -128,7 +128,7 @@ class MuckRockCard extends StatelessWidget {
                         : f.dateRequested,
                     style: TextStyle(
                         color: Colors.white.withValues(alpha: 0.3),
-                        fontSize: 10)),
+                        fontSize: 12)),
             ]),
           ]),
         ),

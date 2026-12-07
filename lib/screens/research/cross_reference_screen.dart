@@ -134,10 +134,10 @@ class _CrossReferenceScreenState extends State<CrossReferenceScreen> {
       ),
       child: TextField(
         controller: _searchCtrl,
-        style: const TextStyle(color: Colors.white, fontSize: 15),
+        style: const TextStyle(color: Colors.white, fontSize: 16),
         decoration: const InputDecoration(
           hintText: 'Suchbegriff (z.B. Snowden, NSA, Watergate)...',
-          hintStyle: TextStyle(color: Colors.white38, fontSize: 13),
+          hintStyle: TextStyle(color: Colors.white38, fontSize: 14),
           prefixIcon:
               Icon(Icons.search_rounded, color: const Color(0xFFEB6965)),
           border: InputBorder.none,
@@ -178,7 +178,7 @@ class _CrossReferenceScreenState extends State<CrossReferenceScreen> {
                   const SizedBox(width: 5),
                   Text(
                     q,
-                    style: const TextStyle(color: Colors.white70, fontSize: 12),
+                    style: const TextStyle(color: Colors.white70, fontSize: 14),
                   ),
                 ],
               ),
@@ -243,7 +243,7 @@ class _CrossReferenceScreenState extends State<CrossReferenceScreen> {
                     '${f.$2} (${f.$3})',
                     style: TextStyle(
                       color: sel ? Colors.white : Colors.white70,
-                      fontSize: 12,
+                      fontSize: 14,
                       fontWeight: sel ? FontWeight.w800 : FontWeight.w600,
                     ),
                   ),
@@ -266,7 +266,7 @@ class _CrossReferenceScreenState extends State<CrossReferenceScreen> {
             SizedBox(height: 14),
             Text(
               'Suche in 12 Quellen...',
-              style: TextStyle(color: Colors.white60, fontSize: 13),
+              style: TextStyle(color: Colors.white60, fontSize: 14),
             ),
           ],
         ),
@@ -291,7 +291,7 @@ class _CrossReferenceScreenState extends State<CrossReferenceScreen> {
                 textAlign: TextAlign.center,
                 style: TextStyle(
                   color: Colors.white60,
-                  fontSize: 13.5,
+                  fontSize: 14,
                   height: 1.55,
                 ),
               ),
@@ -320,7 +320,7 @@ class _CrossReferenceScreenState extends State<CrossReferenceScreen> {
           child: Text(
             '${r.totalCount} Treffer aus ${12 - r.failedSources} Quellen'
             '${r.failedSources > 0 ? ' (${r.failedSources} gerade nicht erreichbar)' : ''}',
-            style: const TextStyle(color: Colors.white60, fontSize: 12),
+            style: const TextStyle(color: Colors.white60, fontSize: 14),
           ),
         ),
         if (_includesSection('wiki') && r.wikidataEntries.isNotEmpty)
@@ -491,7 +491,7 @@ class _CrossReferenceScreenState extends State<CrossReferenceScreen> {
                       '$count',
                       style: const TextStyle(
                         color: Color(0xFFFF8A80),
-                        fontSize: 11,
+                        fontSize: 14,
                         fontWeight: FontWeight.w800,
                       ),
                     ),
@@ -548,7 +548,7 @@ class _CrossReferenceScreenState extends State<CrossReferenceScreen> {
                 overflow: TextOverflow.ellipsis,
                 style: const TextStyle(
                   color: Colors.white,
-                  fontSize: 13,
+                  fontSize: 14,
                   fontWeight: FontWeight.w700,
                 ),
               ),
@@ -560,7 +560,7 @@ class _CrossReferenceScreenState extends State<CrossReferenceScreen> {
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(
                     color: const Color(0xFFEB6965).withValues(alpha: 0.9),
-                    fontSize: 11,
+                    fontSize: 14,
                   ),
                 ),
               ],
@@ -572,7 +572,7 @@ class _CrossReferenceScreenState extends State<CrossReferenceScreen> {
                   overflow: TextOverflow.ellipsis,
                   style: const TextStyle(
                     color: Colors.white70,
-                    fontSize: 12,
+                    fontSize: 14,
                     height: 1.4,
                   ),
                 ),

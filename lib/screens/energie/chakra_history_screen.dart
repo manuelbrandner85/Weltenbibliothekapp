@@ -176,7 +176,7 @@ class _ChakraHistoryScreenState extends State<ChakraHistoryScreen> {
                       fontSize: 28,
                       fontWeight: FontWeight.w900)),
               const Text('Scans',
-                  style: TextStyle(color: Colors.white60, fontSize: 11)),
+                  style: TextStyle(color: Colors.white60, fontSize: 14)),
             ]),
           ),
           Container(width: 1, height: 40, color: Colors.white12),
@@ -188,7 +188,7 @@ class _ChakraHistoryScreenState extends State<ChakraHistoryScreen> {
                       fontSize: 28,
                       fontWeight: FontWeight.w900)),
               const Text('Durchschnitt',
-                  style: TextStyle(color: Colors.white60, fontSize: 11)),
+                  style: TextStyle(color: Colors.white60, fontSize: 14)),
             ]),
           ),
           Container(width: 1, height: 40, color: Colors.white12),
@@ -201,7 +201,7 @@ class _ChakraHistoryScreenState extends State<ChakraHistoryScreen> {
                       fontSize: 16,
                       fontWeight: FontWeight.w800)),
               const Text('Stärkstes',
-                  style: TextStyle(color: Colors.white60, fontSize: 11)),
+                  style: TextStyle(color: Colors.white60, fontSize: 14)),
             ]),
           ),
         ],
@@ -261,7 +261,7 @@ class _ChakraHistoryScreenState extends State<ChakraHistoryScreen> {
           const Text('TREND (letzte Scans)',
               style: TextStyle(
                   color: Color(0xFFCE93D8),
-                  fontSize: 11,
+                  fontSize: 14,
                   fontWeight: FontWeight.w800,
                   letterSpacing: 0)),
           const SizedBox(height: 12),
@@ -296,7 +296,7 @@ class _ChakraHistoryScreenState extends State<ChakraHistoryScreen> {
                         const SizedBox(width: 4),
                         Text(c.split('-').first,
                             style: const TextStyle(
-                                color: Colors.white70, fontSize: 9)),
+                                color: Colors.white70, fontSize: 12)),
                         const SizedBox(width: 4),
                       ],
                     ))
@@ -326,7 +326,7 @@ class _ChakraHistoryScreenState extends State<ChakraHistoryScreen> {
             const Text('Vergleich',
                 style: TextStyle(
                     color: Color(0xFFCE93D8),
-                    fontSize: 11,
+                    fontSize: 14,
                     fontWeight: FontWeight.w800,
                     letterSpacing: 0)),
             const Spacer(),
@@ -343,7 +343,7 @@ class _ChakraHistoryScreenState extends State<ChakraHistoryScreen> {
           ]),
           const SizedBox(height: 8),
           Text('${_fmt(a.ts)}  vs.  ${_fmt(b.ts)}',
-              style: const TextStyle(color: Colors.white70, fontSize: 12)),
+              style: const TextStyle(color: Colors.white70, fontSize: 14)),
           const SizedBox(height: 10),
           ..._chakraOrder.map((c) {
             final va = a.scores[c] ?? 0.0;
@@ -376,18 +376,18 @@ class _ChakraHistoryScreenState extends State<ChakraHistoryScreen> {
                 Expanded(
                   child: Text(c.split('-').first,
                       style:
-                          const TextStyle(color: Colors.white, fontSize: 12)),
+                          const TextStyle(color: Colors.white, fontSize: 14)),
                 ),
                 Text('${(va * 100).toInt()}%',
                     style:
-                        const TextStyle(color: Colors.white70, fontSize: 11)),
+                        const TextStyle(color: Colors.white70, fontSize: 14)),
                 const SizedBox(width: 8),
                 Icon(icon, color: iconCol, size: 14),
                 const SizedBox(width: 8),
                 Text('${(vb * 100).toInt()}%',
                     style: TextStyle(
                         color: iconCol,
-                        fontSize: 11,
+                        fontSize: 14,
                         fontWeight: FontWeight.w700)),
               ]),
             );
@@ -404,7 +404,7 @@ class _ChakraHistoryScreenState extends State<ChakraHistoryScreen> {
         const Text('Alle Scans',
             style: TextStyle(
                 color: Color(0xFFCE93D8),
-                fontSize: 11,
+                fontSize: 14,
                 fontWeight: FontWeight.w800,
                 letterSpacing: 0)),
         const SizedBox(height: 8),
@@ -444,7 +444,7 @@ class _ChakraHistoryScreenState extends State<ChakraHistoryScreen> {
                       child: Text(isA ? 'A' : 'B',
                           style: const TextStyle(
                               color: Colors.black,
-                              fontSize: 11,
+                              fontSize: 14,
                               fontWeight: FontWeight.w900)),
                     ),
                   Expanded(
@@ -454,7 +454,7 @@ class _ChakraHistoryScreenState extends State<ChakraHistoryScreen> {
                         Text(_fmt(s.ts),
                             style: const TextStyle(
                                 color: Colors.white,
-                                fontSize: 13,
+                                fontSize: 14,
                                 fontWeight: FontWeight.w700)),
                         const SizedBox(height: 6),
                         Row(

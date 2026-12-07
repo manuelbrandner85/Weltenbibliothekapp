@@ -243,10 +243,10 @@ class _VoiceAffirmationScreenState extends State<VoiceAffirmationScreen> {
         flexibleSpace: const WBAppBarWall(world: WBWorld.energie),
         backgroundColor: _accent,
         title: const Row(children: [
-          Text('💫', style: TextStyle(fontSize: 22)),
+          Text('💫', style: TextStyle(fontSize: 20)),
           SizedBox(width: 10),
           Text('Voice-Affirmationen',
-              style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18)),
+              style: TextStyle(fontWeight: FontWeight.bold, fontSize: 20)),
         ]),
       ),
       body: SafeArea(
@@ -281,14 +281,14 @@ class _VoiceAffirmationScreenState extends State<VoiceAffirmationScreen> {
           Text('Noch keine Affirmationen',
               style: TextStyle(
                   color: Colors.white,
-                  fontSize: 17,
+                  fontSize: 16,
                   fontWeight: FontWeight.bold)),
           SizedBox(height: 8),
           Text(
             'Selbstsuggestion-Technik nach Émile Coué: deine eigene Stimme hat die '
             'tiefste Wirkung. Tippe unten den roten Knopf zum Aufnehmen.',
             textAlign: TextAlign.center,
-            style: TextStyle(color: Colors.white70, fontSize: 13, height: 1.5),
+            style: TextStyle(color: Colors.white70, fontSize: 14, height: 1.5),
           ),
         ]),
       ),
@@ -336,7 +336,7 @@ class _VoiceAffirmationScreenState extends State<VoiceAffirmationScreen> {
                       fontWeight: FontWeight.bold)),
               Text(
                   '${a.durationSec}s · ${a.createdAt.day}.${a.createdAt.month}.${a.createdAt.year}',
-                  style: const TextStyle(color: Colors.white60, fontSize: 11)),
+                  style: const TextStyle(color: Colors.white60, fontSize: 14)),
             ],
           ),
         ),
@@ -363,7 +363,7 @@ class _VoiceAffirmationScreenState extends State<VoiceAffirmationScreen> {
             Text('Aufnahme · ${_recordDuration.inSeconds}s / 60s',
                 style: const TextStyle(
                     color: Colors.redAccent,
-                    fontSize: 13,
+                    fontSize: 14,
                     fontWeight: FontWeight.bold)),
           if (_recording) const SizedBox(height: 8),
           GestureDetector(
@@ -395,7 +395,7 @@ class _VoiceAffirmationScreenState extends State<VoiceAffirmationScreen> {
           ),
           const SizedBox(height: 8),
           Text(_recording ? 'Tippe um zu stoppen' : 'Tippe um aufzunehmen',
-              style: const TextStyle(color: Colors.white60, fontSize: 11)),
+              style: const TextStyle(color: Colors.white60, fontSize: 14)),
         ],
       ),
     );

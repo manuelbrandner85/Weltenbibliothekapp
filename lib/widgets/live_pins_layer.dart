@@ -137,7 +137,7 @@ class _LivePinMarkerState extends State<_LivePinMarker>
           _initials(widget.pin.authorName),
           style: const TextStyle(
             color: Colors.white,
-            fontSize: 13,
+            fontSize: 14,
             fontWeight: FontWeight.bold,
           ),
         ),
@@ -187,7 +187,7 @@ class _LivePinMarkerState extends State<_LivePinMarker>
                         widget.pin.authorName,
                         style: const TextStyle(
                           color: Colors.white,
-                          fontSize: 15,
+                          fontSize: 16,
                           fontWeight: FontWeight.bold,
                         ),
                       ),
@@ -195,7 +195,7 @@ class _LivePinMarkerState extends State<_LivePinMarker>
                         'Live-Pin · ${_relativeTime(widget.pin.createdAt)}',
                         style: TextStyle(
                           color: Colors.white.withValues(alpha: 0.5),
-                          fontSize: 11,
+                          fontSize: 14,
                         ),
                       ),
                     ],
@@ -228,7 +228,7 @@ class _LivePinMarkerState extends State<_LivePinMarker>
               '${widget.pin.lat.toStringAsFixed(4)}°, ${widget.pin.lon.toStringAsFixed(4)}°',
               style: TextStyle(
                 color: Colors.white.withValues(alpha: 0.4),
-                fontSize: 11,
+                fontSize: 14,
                 fontFeatures: const [FontFeature.tabularFigures()],
               ),
             ),

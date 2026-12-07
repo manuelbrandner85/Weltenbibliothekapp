@@ -46,7 +46,7 @@ class AdvancedSearchDelegate extends SearchDelegate<KnowledgeEntry?> {
         iconTheme: IconThemeData(color: worldColor),
         titleTextStyle: TextStyle(
           color: isDark ? Colors.white : Colors.black87,
-          fontSize: 18,
+          fontSize: 20,
           fontWeight: FontWeight.w500,
         ),
         elevation: 0,
@@ -232,7 +232,7 @@ class AdvancedSearchDelegate extends SearchDelegate<KnowledgeEntry?> {
                         return Chip(
                           label: Text(
                             _getCategoryLabel(cat),
-                            style: const TextStyle(fontSize: 12),
+                            style: const TextStyle(fontSize: 14),
                           ),
                           onDeleted: () {
                             _selectedCategories.remove(cat);
@@ -350,7 +350,7 @@ class AdvancedSearchDelegate extends SearchDelegate<KnowledgeEntry?> {
             maxLines: 2,
             overflow: TextOverflow.ellipsis,
             style: TextStyle(
-              fontSize: 12,
+              fontSize: 14,
               color: Colors.grey[600],
             ),
           ),
@@ -361,7 +361,7 @@ class AdvancedSearchDelegate extends SearchDelegate<KnowledgeEntry?> {
               const SizedBox(width: 4),
               Text(
                 '${entry.readingTimeMinutes} min',
-                style: TextStyle(fontSize: 11, color: Colors.grey[600]),
+                style: TextStyle(fontSize: 14, color: Colors.grey[600]),
               ),
               const SizedBox(width: 12),
               Container(
@@ -374,7 +374,7 @@ class AdvancedSearchDelegate extends SearchDelegate<KnowledgeEntry?> {
                 child: Text(
                   _getCategoryLabel(entry.category),
                   style: TextStyle(
-                    fontSize: 10,
+                    fontSize: 12,
                     fontWeight: FontWeight.w600,
                     color: _getCategoryColor(entry.category),
                   ),

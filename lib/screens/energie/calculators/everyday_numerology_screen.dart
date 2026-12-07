@@ -174,7 +174,7 @@ class _IntroCard extends StatelessWidget {
             'anfühlt.',
             style: TextStyle(
               color: Colors.white70,
-              fontSize: 13,
+              fontSize: 14,
               height: 1.5,
             ),
           ),
@@ -248,7 +248,7 @@ class _SectionCard extends StatelessWidget {
                     style: TextStyle(
                       color: wbReadable(accent).withValues(alpha: 0.95),
                       fontWeight: FontWeight.w800,
-                      fontSize: 15,
+                      fontSize: 16,
                       letterSpacing: 0.3,
                     ),
                   ),
@@ -333,7 +333,7 @@ class _SectionCard extends StatelessWidget {
                         meaning ?? '',
                         style: const TextStyle(
                           color: Colors.white,
-                          fontSize: 13,
+                          fontSize: 14,
                           height: 1.45,
                         ),
                       ),

@@ -189,7 +189,7 @@ class _GeopolitikMapScreenState extends State<GeopolitikMapScreen>
                       ),
                       Text('M',
                           style: TextStyle(
-                              color: _magColor(eq.magnitude), fontSize: 10)),
+                              color: _magColor(eq.magnitude), fontSize: 12)),
                     ],
                   ),
                 ),
@@ -209,7 +209,7 @@ class _GeopolitikMapScreenState extends State<GeopolitikMapScreen>
                       const SizedBox(height: 4),
                       Text(eq.magnitudeLabel,
                           style: TextStyle(
-                              color: _magColor(eq.magnitude), fontSize: 13)),
+                              color: _magColor(eq.magnitude), fontSize: 14)),
                     ],
                   ),
                 ),
@@ -290,7 +290,7 @@ class _GeopolitikMapScreenState extends State<GeopolitikMapScreen>
                         name,
                         style: const TextStyle(
                           color: Colors.white,
-                          fontSize: 18,
+                          fontSize: 20,
                           fontWeight: FontWeight.bold,
                         ),
                       ),
@@ -307,7 +307,7 @@ class _GeopolitikMapScreenState extends State<GeopolitikMapScreen>
                         ),
                         child: Text(
                           'Intensität: $intensity',
-                          style: TextStyle(color: color, fontSize: 12),
+                          style: TextStyle(color: color, fontSize: 14),
                         ),
                       ),
                     ],
@@ -355,10 +355,10 @@ class _GeopolitikMapScreenState extends State<GeopolitikMapScreen>
           Icon(icon, size: 16, color: Colors.white38),
           const SizedBox(width: 8),
           Text('$label: ',
-              style: const TextStyle(color: Colors.white54, fontSize: 13)),
+              style: const TextStyle(color: Colors.white54, fontSize: 14)),
           Expanded(
             child: Text(value,
-                style: const TextStyle(color: Colors.white, fontSize: 13)),
+                style: const TextStyle(color: Colors.white, fontSize: 14)),
           ),
         ],
       ),
@@ -502,7 +502,7 @@ class _GeopolitikMapScreenState extends State<GeopolitikMapScreen>
                       'Geopolitik-Kartierung',
                       style: TextStyle(
                         color: Colors.white,
-                        fontSize: 18,
+                        fontSize: 20,
                         fontWeight: FontWeight.bold,
                       ),
                     ),
@@ -629,7 +629,7 @@ class _GeopolitikMapScreenState extends State<GeopolitikMapScreen>
           const Text('Legende:',
               style: TextStyle(
                   color: Colors.white54,
-                  fontSize: 12,
+                  fontSize: 14,
                   fontWeight: FontWeight.bold)),
           const SizedBox(width: 12),
           // Erdbeben hoch
@@ -647,7 +647,7 @@ class _GeopolitikMapScreenState extends State<GeopolitikMapScreen>
               const Icon(Icons.warning_rounded, color: Colors.red, size: 16),
               const SizedBox(width: 4),
               const Text('Konflikt hoch',
-                  style: TextStyle(color: Colors.white54, fontSize: 11)),
+                  style: TextStyle(color: Colors.white54, fontSize: 14)),
             ],
           ),
           const SizedBox(width: 8),
@@ -656,7 +656,7 @@ class _GeopolitikMapScreenState extends State<GeopolitikMapScreen>
               const Icon(Icons.warning_rounded, color: Colors.orange, size: 16),
               const SizedBox(width: 4),
               const Text('Konflikt mittel',
-                  style: TextStyle(color: Colors.white54, fontSize: 11)),
+                  style: TextStyle(color: Colors.white54, fontSize: 14)),
             ],
           ),
         ],
@@ -680,7 +680,7 @@ class _GeopolitikMapScreenState extends State<GeopolitikMapScreen>
         ),
         const SizedBox(width: 4),
         Text(label,
-            style: const TextStyle(color: Colors.white54, fontSize: 11)),
+            style: const TextStyle(color: Colors.white54, fontSize: 14)),
       ],
     );
   }
@@ -741,7 +741,7 @@ class _GeopolitikMapScreenState extends State<GeopolitikMapScreen>
         onSubmitted: _applySearch,
         decoration: InputDecoration(
           hintText: 'Thema suchen (z.B. Ukraine, NATO, China…)',
-          hintStyle: const TextStyle(color: Colors.white38, fontSize: 13),
+          hintStyle: const TextStyle(color: Colors.white38, fontSize: 14),
           filled: true,
           fillColor: Colors.white.withValues(alpha: 0.05),
           border: WBInsetBorder(
@@ -804,7 +804,7 @@ class _GeopolitikMapScreenState extends State<GeopolitikMapScreen>
                   label,
                   style: TextStyle(
                     color: isActive ? _accentRed : Colors.white60,
-                    fontSize: 13,
+                    fontSize: 14,
                     fontWeight: isActive ? FontWeight.bold : FontWeight.normal,
                   ),
                 ),
@@ -897,7 +897,7 @@ class _GeopolitikMapScreenState extends State<GeopolitikMapScreen>
       ),
       child: Row(
         children: [
-          const Text('🌍', style: TextStyle(fontSize: 22)),
+          const Text('🌍', style: TextStyle(fontSize: 20)),
           const SizedBox(width: 12),
           Expanded(
             child: Column(
@@ -911,7 +911,7 @@ class _GeopolitikMapScreenState extends State<GeopolitikMapScreen>
                 ),
                 Text(
                   '${_gdeltEvents.length} Artikel · Filter: $_activeFilter',
-                  style: const TextStyle(color: Colors.white54, fontSize: 12),
+                  style: const TextStyle(color: Colors.white54, fontSize: 14),
                 ),
               ],
             ),
@@ -974,7 +974,7 @@ class _GeopolitikMapScreenState extends State<GeopolitikMapScreen>
                           child: Text(
                             sourceName,
                             style: const TextStyle(
-                                color: Colors.white38, fontSize: 11),
+                                color: Colors.white38, fontSize: 14),
                             overflow: TextOverflow.ellipsis,
                           ),
                         ),
@@ -990,7 +990,7 @@ class _GeopolitikMapScreenState extends State<GeopolitikMapScreen>
                         const SizedBox(width: 3),
                         Text(country,
                             style: const TextStyle(
-                                color: Colors.white38, fontSize: 11)),
+                                color: Colors.white38, fontSize: 14)),
                       ],
                     ),
                   ],
@@ -1007,7 +1007,7 @@ class _GeopolitikMapScreenState extends State<GeopolitikMapScreen>
                       child: Text(
                         dateStr,
                         style: const TextStyle(
-                            color: Colors.white38, fontSize: 11),
+                            color: Colors.white38, fontSize: 14),
                       ),
                     ),
                   const SizedBox(width: 6),
@@ -1083,7 +1083,7 @@ class _GeopolitikMapScreenState extends State<GeopolitikMapScreen>
       ),
       child: Row(
         children: [
-          const Text('🔴', style: TextStyle(fontSize: 22)),
+          const Text('🔴', style: TextStyle(fontSize: 20)),
           const SizedBox(width: 12),
           Expanded(
             child: Column(
@@ -1096,7 +1096,7 @@ class _GeopolitikMapScreenState extends State<GeopolitikMapScreen>
                 ),
                 Text(
                   '${_earthquakes.length} signifikante Erdbeben · letzte 7 Tage',
-                  style: const TextStyle(color: Colors.white54, fontSize: 12),
+                  style: const TextStyle(color: Colors.white54, fontSize: 14),
                 ),
               ],
             ),
@@ -1148,10 +1148,10 @@ class _GeopolitikMapScreenState extends State<GeopolitikMapScreen>
                       eq.magnitude.toStringAsFixed(1),
                       style: TextStyle(
                           color: magColor,
-                          fontSize: 18,
+                          fontSize: 20,
                           fontWeight: FontWeight.bold),
                     ),
-                    Text('M', style: TextStyle(color: magColor, fontSize: 10)),
+                    Text('M', style: TextStyle(color: magColor, fontSize: 12)),
                   ],
                 ),
               ),
@@ -1171,7 +1171,7 @@ class _GeopolitikMapScreenState extends State<GeopolitikMapScreen>
                         Icon(Icons.circle, size: 8, color: magColor),
                         const SizedBox(width: 4),
                         Text(eq.magnitudeLabel,
-                            style: TextStyle(color: magColor, fontSize: 12)),
+                            style: TextStyle(color: magColor, fontSize: 14)),
                         if (eq.depth != null) ...[
                           const SizedBox(width: 8),
                           const Icon(Icons.arrow_downward,
@@ -1179,7 +1179,7 @@ class _GeopolitikMapScreenState extends State<GeopolitikMapScreen>
                           Text(
                             '${eq.depth!.toStringAsFixed(0)} km',
                             style: const TextStyle(
-                                color: Colors.white38, fontSize: 12),
+                                color: Colors.white38, fontSize: 14),
                           ),
                         ],
                       ],
@@ -1187,7 +1187,7 @@ class _GeopolitikMapScreenState extends State<GeopolitikMapScreen>
                     const SizedBox(height: 4),
                     Text(dateStr,
                         style: const TextStyle(
-                            color: Colors.white38, fontSize: 11)),
+                            color: Colors.white38, fontSize: 14)),
                   ],
                 ),
               ),
@@ -1216,7 +1216,7 @@ class _GeopolitikMapScreenState extends State<GeopolitikMapScreen>
             const SizedBox(height: 8),
             const Text(
               'Schau dir live Weltpolitik im "GDELT"-Tab an!',
-              style: TextStyle(color: Colors.white38, fontSize: 12),
+              style: TextStyle(color: Colors.white38, fontSize: 14),
               textAlign: TextAlign.center,
             ),
             const SizedBox(height: 24),
@@ -1257,7 +1257,7 @@ class _GeopolitikMapScreenState extends State<GeopolitikMapScreen>
                 border: Border.all(color: _accentRed.withValues(alpha: 0.4)),
               ),
               child: const Center(
-                  child: Text('🎭', style: TextStyle(fontSize: 22))),
+                  child: Text('🎭', style: TextStyle(fontSize: 20))),
             ),
             title: Text(
               event['event_title'] ?? 'Ereignis',
@@ -1266,7 +1266,7 @@ class _GeopolitikMapScreenState extends State<GeopolitikMapScreen>
             ),
             subtitle: Text(
               event['event_description'] ?? '',
-              style: const TextStyle(color: Colors.white54, fontSize: 12),
+              style: const TextStyle(color: Colors.white54, fontSize: 14),
               maxLines: 2,
               overflow: TextOverflow.ellipsis,
             ),

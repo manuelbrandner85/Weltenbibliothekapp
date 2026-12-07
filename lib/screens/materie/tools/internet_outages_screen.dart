@@ -143,7 +143,7 @@ class _InternetOutagesScreenState extends State<InternetOutagesScreen> {
             _card(KbUnavailable(onRetry: _load))
           else if (_outages.isEmpty)
             _card(const Text('Keine Ausfälle in den letzten 7 Tagen gemeldet.',
-                style: TextStyle(color: _kMuted, fontSize: 13)))
+                style: TextStyle(color: _kMuted, fontSize: 14)))
           else
             KbResultList(
               items: _outages,
@@ -189,18 +189,18 @@ class _InternetOutagesScreenState extends State<InternetOutagesScreen> {
           ),
           child: Text(_scopeLabel(scope),
               style: TextStyle(
-                  color: c, fontSize: 10, fontWeight: FontWeight.bold)),
+                  color: c, fontSize: 12, fontWeight: FontWeight.bold)),
         ),
         if (country.isNotEmpty) ...[
           const SizedBox(width: 8),
-          Text(country, style: const TextStyle(color: _kMuted, fontSize: 11)),
+          Text(country, style: const TextStyle(color: _kMuted, fontSize: 14)),
         ],
         const Spacer(),
         Text(
           [start, if (end.isNotEmpty && end != start) '- $end']
               .where((e) => e.isNotEmpty)
               .join(' '),
-          style: const TextStyle(color: _kMuted, fontSize: 11),
+          style: const TextStyle(color: _kMuted, fontSize: 14),
         ),
       ]),
       const SizedBox(height: 8),
@@ -214,13 +214,13 @@ class _InternetOutagesScreenState extends State<InternetOutagesScreen> {
       if (asnName.isNotEmpty && asnName != loc) ...[
         const SizedBox(height: 2),
         Text('Provider: $asnName',
-            style: const TextStyle(color: _kMuted, fontSize: 12)),
+            style: const TextStyle(color: _kMuted, fontSize: 14)),
       ],
       if (desc.isNotEmpty) ...[
         const SizedBox(height: 6),
         KbExpandableText(
           desc,
-          style: const TextStyle(color: _kMuted, fontSize: 12, height: 1.4),
+          style: const TextStyle(color: _kMuted, fontSize: 14, height: 1.4),
         ),
       ],
     ]));

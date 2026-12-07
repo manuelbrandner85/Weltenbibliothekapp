@@ -194,7 +194,7 @@ class _SacredSymbolsScreenState extends State<SacredSymbolsScreen> {
         foregroundColor: Colors.black,
         title: const Row(
           children: [
-            Text('🔱', style: TextStyle(fontSize: 22)),
+            Text('🔱', style: TextStyle(fontSize: 20)),
             SizedBox(width: 10),
             Text('Heilige Symbole',
                 style: TextStyle(fontWeight: FontWeight.bold, fontSize: 20)),
@@ -207,11 +207,11 @@ class _SacredSymbolsScreenState extends State<SacredSymbolsScreen> {
             padding: const EdgeInsets.fromLTRB(12, 10, 12, 4),
             child: TextField(
               onChanged: (v) => setState(() => _searchQuery = v),
-              style: const TextStyle(color: Colors.white, fontSize: 13),
+              style: const TextStyle(color: Colors.white, fontSize: 14),
               decoration: InputDecoration(
                 hintText: 'Symbol/Tradition suchen…',
                 hintStyle: TextStyle(
-                    color: Colors.white.withValues(alpha: 0.4), fontSize: 13),
+                    color: Colors.white.withValues(alpha: 0.4), fontSize: 14),
                 prefixIcon: Icon(Icons.search,
                     color: _accent.withValues(alpha: 0.8), size: 20),
                 isDense: true,
@@ -279,7 +279,7 @@ class _SacredSymbolsScreenState extends State<SacredSymbolsScreen> {
           t,
           style: TextStyle(
             color: selected ? Colors.black : Colors.white,
-            fontSize: 12,
+            fontSize: 14,
             fontWeight: selected ? FontWeight.bold : FontWeight.normal,
           ),
         ),
@@ -317,7 +317,7 @@ class _SacredSymbolsScreenState extends State<SacredSymbolsScreen> {
                     overflow: TextOverflow.ellipsis,
                     style: const TextStyle(
                       color: Colors.white,
-                      fontSize: 12,
+                      fontSize: 14,
                       fontWeight: FontWeight.w600,
                     ),
                   ),
@@ -327,7 +327,7 @@ class _SacredSymbolsScreenState extends State<SacredSymbolsScreen> {
                     textAlign: TextAlign.center,
                     style: TextStyle(
                       color: _accent.withValues(alpha: 0.8),
-                      fontSize: 9,
+                      fontSize: 12,
                     ),
                   ),
                 ],
@@ -459,7 +459,7 @@ class _SymbolDetailSheetState extends State<_SymbolDetailSheet> {
                 child: Text(s.tradition,
                     style: TextStyle(
                         color: widget.accent,
-                        fontSize: 12,
+                        fontSize: 14,
                         fontWeight: FontWeight.w700)),
               ),
             ),
@@ -467,14 +467,14 @@ class _SymbolDetailSheetState extends State<_SymbolDetailSheet> {
             Text(s.shortDesc,
                 style: const TextStyle(
                     color: Colors.white,
-                    fontSize: 15,
+                    fontSize: 16,
                     height: 1.5,
                     fontStyle: FontStyle.italic)),
             const SizedBox(height: 20),
             const Text('Wikipedia',
                 style: TextStyle(
                     color: Colors.white70,
-                    fontSize: 12,
+                    fontSize: 14,
                     fontWeight: FontWeight.w700,
                     letterSpacing: 0)),
             const SizedBox(height: 8),
@@ -500,7 +500,7 @@ class _SymbolDetailSheetState extends State<_SymbolDetailSheet> {
                   _wiki!.extract,
                   style: const TextStyle(
                     color: Colors.white,
-                    fontSize: 13,
+                    fontSize: 14,
                     height: 1.6,
                   ),
                 ),

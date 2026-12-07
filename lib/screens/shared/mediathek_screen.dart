@@ -178,7 +178,7 @@ class _MediathekScreenState extends State<MediathekScreen> {
           style: TextStyle(
             color: Colors.white,
             fontWeight: FontWeight.w700,
-            fontSize: 18,
+            fontSize: 20,
           ),
         ),
         bottom: PreferredSize(
@@ -319,7 +319,7 @@ class _MediathekScreenState extends State<MediathekScreen> {
                 color: selected
                     ? _primarySoft
                     : Colors.white.withValues(alpha: 0.7),
-                fontSize: 12,
+                fontSize: 14,
                 fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
               ),
             ),
@@ -448,7 +448,7 @@ class _VideoCard extends StatelessWidget {
                             video.category!,
                             style: const TextStyle(
                                 color: Colors.white,
-                                fontSize: 9,
+                                fontSize: 12,
                                 fontWeight: FontWeight.w600),
                           ),
                         ),
@@ -467,7 +467,7 @@ class _VideoCard extends StatelessWidget {
                     overflow: TextOverflow.ellipsis,
                     style: const TextStyle(
                       color: Colors.white,
-                      fontSize: 11,
+                      fontSize: 14,
                       fontWeight: FontWeight.w600,
                       height: 1.35,
                     ),

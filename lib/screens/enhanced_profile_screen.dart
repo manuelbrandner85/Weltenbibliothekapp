@@ -281,7 +281,7 @@ class _EnhancedProfileScreenState extends State<EnhancedProfileScreen> {
             'Statistiken',
             style: TextStyle(
               color: Colors.white,
-              fontSize: 18,
+              fontSize: 20,
               fontWeight: FontWeight.bold,
               letterSpacing: 0,
             ),
@@ -352,7 +352,7 @@ class _EnhancedProfileScreenState extends State<EnhancedProfileScreen> {
             label,
             style: TextStyle(
               color: Colors.white.withValues(alpha: 0.7),
-              fontSize: 12,
+              fontSize: 14,
             ),
             textAlign: TextAlign.center,
           ),
@@ -382,7 +382,7 @@ class _EnhancedProfileScreenState extends State<EnhancedProfileScreen> {
                 'Deine besten Erfolge',
                 style: TextStyle(
                   color: Colors.white,
-                  fontSize: 18,
+                  fontSize: 20,
                   fontWeight: FontWeight.bold,
                   letterSpacing: 0,
                 ),
@@ -447,7 +447,7 @@ class _EnhancedProfileScreenState extends State<EnhancedProfileScreen> {
                   achievement.description,
                   style: TextStyle(
                     color: Colors.white.withValues(alpha: 0.6),
-                    fontSize: 12,
+                    fontSize: 14,
                   ),
                 ),
               ],
@@ -465,7 +465,7 @@ class _EnhancedProfileScreenState extends State<EnhancedProfileScreen> {
               '+${achievement.xpReward} XP',
               style: const TextStyle(
                 color: Colors.amber,
-                fontSize: 12,
+                fontSize: 14,
                 fontWeight: FontWeight.bold,
               ),
             ),
@@ -491,7 +491,7 @@ class _EnhancedProfileScreenState extends State<EnhancedProfileScreen> {
             'Belohnungen',
             style: TextStyle(
               color: Colors.white,
-              fontSize: 18,
+              fontSize: 20,
               fontWeight: FontWeight.bold,
               letterSpacing: 0,
             ),
@@ -540,7 +540,7 @@ class _EnhancedProfileScreenState extends State<EnhancedProfileScreen> {
             reward.title,
             style: const TextStyle(
               color: Colors.white,
-              fontSize: 10,
+              fontSize: 12,
               fontWeight: FontWeight.bold,
             ),
             textAlign: TextAlign.center,
@@ -566,7 +566,7 @@ class _EnhancedProfileScreenState extends State<EnhancedProfileScreen> {
             'Punkte im Verlauf',
             style: TextStyle(
               color: Colors.white,
-              fontSize: 18,
+              fontSize: 20,
               fontWeight: FontWeight.bold,
               letterSpacing: 0,
             ),

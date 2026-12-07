@@ -166,7 +166,7 @@ class _LiveRoomBannerState extends State<LiveRoomBanner>
                         '$names$extra sind jetzt live',
                         style: const TextStyle(
                           color: Colors.white,
-                          fontSize: 13,
+                          fontSize: 14,
                           fontWeight: FontWeight.w600,
                         ),
                         maxLines: 1,
@@ -176,7 +176,7 @@ class _LiveRoomBannerState extends State<LiveRoomBanner>
                         _roomDisplayName(roomName),
                         style: TextStyle(
                           color: WbDesign.textSecondary,
-                          fontSize: 11,
+                          fontSize: 14,
                         ),
                       ),
                     ],
@@ -196,7 +196,7 @@ class _LiveRoomBannerState extends State<LiveRoomBanner>
                     'Beitreten',
                     style: TextStyle(
                       color: accent,
-                      fontSize: 12,
+                      fontSize: 14,
                       fontWeight: FontWeight.bold,
                     ),
                   ),

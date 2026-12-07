@@ -274,7 +274,7 @@ class _UrsprungMapTabState extends State<UrsprungMapTab>
           Text(
             '${_visibleSites.length} von ${_sites.length} Standorten · Marker antippen',
             style: TextStyle(
-                color: Colors.white.withValues(alpha: 0.45), fontSize: 12),
+                color: Colors.white.withValues(alpha: 0.45), fontSize: 14),
           ),
           const SizedBox(height: 10),
           SizedBox(
@@ -309,7 +309,7 @@ class _UrsprungMapTabState extends State<UrsprungMapTab>
                             e.value.label,
                             style: TextStyle(
                               color: active ? Colors.black : Colors.white70,
-                              fontSize: 12,
+                              fontSize: 14,
                               fontWeight:
                                   active ? FontWeight.bold : FontWeight.normal,
                             ),
@@ -337,7 +337,7 @@ class _UrsprungMapTabState extends State<UrsprungMapTab>
             child: Text(
               '${_visibleSites.length} Bewusstseinszentren',
               style: const TextStyle(
-                  color: _cyan, fontSize: 13, fontWeight: FontWeight.w600),
+                  color: _cyan, fontSize: 14, fontWeight: FontWeight.w600),
             ),
           ),
           GestureDetector(
@@ -412,7 +412,7 @@ class _UrsprungMapTabState extends State<UrsprungMapTab>
                         ),
                         Text(
                           s.badge,
-                          style: TextStyle(color: accent, fontSize: 12),
+                          style: TextStyle(color: accent, fontSize: 14),
                         ),
                       ],
                     ),
@@ -513,7 +513,7 @@ class _UrsprungMapTabState extends State<UrsprungMapTab>
           label,
           style: TextStyle(
             color: active ? accent : Colors.white54,
-            fontSize: 12,
+            fontSize: 14,
             fontWeight: active ? FontWeight.w600 : FontWeight.normal,
           ),
         ),
@@ -555,7 +555,7 @@ class _UrsprungMapTabState extends State<UrsprungMapTab>
               child: Text(s.badge,
                   style: TextStyle(
                       color: accent,
-                      fontSize: 12,
+                      fontSize: 14,
                       fontWeight: FontWeight.w600)),
             ),
             const SizedBox(width: 8),
@@ -574,7 +574,7 @@ class _UrsprungMapTabState extends State<UrsprungMapTab>
                     color: s.status.startsWith('Aktiv')
                         ? Colors.greenAccent
                         : Colors.orange,
-                    fontSize: 11),
+                    fontSize: 14),
               ),
             ),
           ],
@@ -583,7 +583,7 @@ class _UrsprungMapTabState extends State<UrsprungMapTab>
         Text(s.founded,
             style: TextStyle(
                 color: accent.withValues(alpha: 0.7),
-                fontSize: 12,
+                fontSize: 14,
                 fontStyle: FontStyle.italic)),
         const SizedBox(height: 10),
         Text(s.description,
@@ -593,7 +593,7 @@ class _UrsprungMapTabState extends State<UrsprungMapTab>
           const SizedBox(height: 16),
           Text('Schlüsselergebnisse',
               style: TextStyle(
-                  color: accent, fontSize: 13, fontWeight: FontWeight.w600)),
+                  color: accent, fontSize: 14, fontWeight: FontWeight.w600)),
           const SizedBox(height: 8),
           ...s.findings.map((f) => Padding(
                 padding: const EdgeInsets.only(bottom: 6),
@@ -605,7 +605,7 @@ class _UrsprungMapTabState extends State<UrsprungMapTab>
                       child: Text(f,
                           style: TextStyle(
                               color: Colors.white.withValues(alpha: 0.75),
-                              fontSize: 13,
+                              fontSize: 14,
                               height: 1.4)),
                     ),
                   ],
@@ -616,7 +616,7 @@ class _UrsprungMapTabState extends State<UrsprungMapTab>
           const SizedBox(height: 14),
           Text('Forscher',
               style: TextStyle(
-                  color: accent, fontSize: 13, fontWeight: FontWeight.w600)),
+                  color: accent, fontSize: 14, fontWeight: FontWeight.w600)),
           const SizedBox(height: 8),
           Wrap(
             spacing: 6,
@@ -633,7 +633,7 @@ class _UrsprungMapTabState extends State<UrsprungMapTab>
                             Border.all(color: accent.withValues(alpha: 0.3)),
                       ),
                       child: Text(r,
-                          style: TextStyle(color: accent, fontSize: 12)),
+                          style: TextStyle(color: accent, fontSize: 14)),
                     ))
                 .toList(),
           ),
@@ -712,7 +712,7 @@ class _UrsprungMapTabState extends State<UrsprungMapTab>
                       width: 80, height: 54, fit: BoxFit.cover),
                 ),
                 title: Text(v.title,
-                    style: const TextStyle(color: Colors.white, fontSize: 13),
+                    style: const TextStyle(color: Colors.white, fontSize: 14),
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis),
                 trailing: Icon(Icons.play_circle_outline, color: accent),

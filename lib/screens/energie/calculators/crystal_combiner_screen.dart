@@ -189,7 +189,7 @@ class _CrystalCombinerScreenState extends State<CrystalCombinerScreen> {
                   Text('Kristall $label',
                       style: const TextStyle(
                           color: Colors.white54,
-                          fontSize: 11,
+                          fontSize: 14,
                           fontWeight: FontWeight.w600)),
                 ],
               ),
@@ -207,12 +207,12 @@ class _CrystalCombinerScreenState extends State<CrystalCombinerScreen> {
                         overflow: TextOverflow.ellipsis,
                         style: const TextStyle(
                             color: Colors.white,
-                            fontSize: 13,
+                            fontSize: 14,
                             fontWeight: FontWeight.w800)),
                     Text(c.chakra ?? '',
                         style: TextStyle(
                             color: wbReadable(c.displayColor),
-                            fontSize: 10,
+                            fontSize: 12,
                             fontWeight: FontWeight.w600)),
                   ],
                 ),
@@ -272,20 +272,20 @@ class _CrystalCombinerScreenState extends State<CrystalCombinerScreen> {
                   child: Text(label,
                       style: const TextStyle(
                           color: Colors.white,
-                          fontSize: 15,
+                          fontSize: 16,
                           fontWeight: FontWeight.w800)),
                 ),
               ]),
               const SizedBox(height: 8),
               Text(advice,
                   style: const TextStyle(
-                      color: Colors.white, fontSize: 13, height: 1.5)),
+                      color: Colors.white, fontSize: 14, height: 1.5)),
               if (sharedTags.isNotEmpty || sharedIntentions.isNotEmpty) ...[
                 const SizedBox(height: 10),
                 const Text('Gemeinsam:',
                     style: TextStyle(
                         color: Colors.white54,
-                        fontSize: 11,
+                        fontSize: 14,
                         fontWeight: FontWeight.w700,
                         letterSpacing: 0)),
                 const SizedBox(height: 6),
@@ -326,7 +326,7 @@ class _CrystalCombinerScreenState extends State<CrystalCombinerScreen> {
       style: const TextStyle(color: Colors.white, fontSize: 14),
       decoration: InputDecoration(
         hintText: 'Kristall suchen...',
-        hintStyle: const TextStyle(color: Colors.white38, fontSize: 13),
+        hintStyle: const TextStyle(color: Colors.white38, fontSize: 14),
         prefixIcon: const Icon(Icons.search_rounded, color: Colors.white38),
         filled: true,
         fillColor: Colors.white.withValues(alpha: 0.05),
@@ -376,7 +376,7 @@ class _CrystalCombinerScreenState extends State<CrystalCombinerScreen> {
                       Text(c.name,
                           style: const TextStyle(
                               color: Colors.white,
-                              fontSize: 13.5,
+                              fontSize: 14,
                               fontWeight: FontWeight.w700)),
                       Text(
                         [c.chakra, c.element]

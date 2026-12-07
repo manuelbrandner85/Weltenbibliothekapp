@@ -105,7 +105,7 @@ class SocialMediaShareWidget extends StatelessWidget {
           children: [
             Text(
               icon,
-              style: TextStyle(fontSize: 18, color: color),
+              style: TextStyle(fontSize: 20, color: color),
             ),
             const SizedBox(width: 8),
             Text(
@@ -222,7 +222,7 @@ class EmbedCodeWidget extends StatelessWidget {
           Text(
             'Binde diese Recherche in deine Website ein:',
             style: TextStyle(
-              fontSize: 12,
+              fontSize: 14,
               color: Colors.grey[400],
             ),
           ),
@@ -241,7 +241,7 @@ class EmbedCodeWidget extends StatelessWidget {
               embedCode,
               style: const TextStyle(
                 fontFamily: 'Courier',
-                fontSize: 11,
+                fontSize: 14,
                 color: Colors.greenAccent,
               ),
             ),

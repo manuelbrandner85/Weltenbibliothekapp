@@ -259,17 +259,7 @@ class _HumanDesignBodyGraphScreenState extends State<HumanDesignBodyGraphScreen>
       extendBodyBehindAppBar: true,
       appBar: WBGlassAppBar(
         world: WBWorld.energie,
-        titleWidget: ShaderMask(
-          shaderCallback: (r) => const LinearGradient(
-            colors: [_gold, _primary, _accent],
-          ).createShader(r),
-          child: const Text('HUMAN DESIGN',
-              style: TextStyle(
-                  color: Colors.white,
-                  fontSize: 14,
-                  fontWeight: FontWeight.w900,
-                  letterSpacing: 0)),
-        ),
+        title: 'Human Design',
         actions: [
           if (_hd != null)
             IconButton(
@@ -332,7 +322,7 @@ class _HumanDesignBodyGraphScreenState extends State<HumanDesignBodyGraphScreen>
             const Text('Geburtszeitpunkt',
                 style: TextStyle(
                     color: _gold,
-                    fontSize: 10,
+                    fontSize: 12,
                     letterSpacing: 0,
                     fontWeight: FontWeight.w700)),
             const SizedBox(height: 10),
@@ -353,7 +343,7 @@ class _HumanDesignBodyGraphScreenState extends State<HumanDesignBodyGraphScreen>
                     child: Text(_fmtDate(_birthDate),
                         style: const TextStyle(
                             color: Colors.white,
-                            fontSize: 13,
+                            fontSize: 14,
                             fontWeight: FontWeight.w600)),
                   ),
                   Icon(Icons.edit_rounded, color: _primary, size: 16),
@@ -363,7 +353,7 @@ class _HumanDesignBodyGraphScreenState extends State<HumanDesignBodyGraphScreen>
             const SizedBox(height: 8),
             Row(children: [
               const Text('Genaue Geburtszeit?',
-                  style: TextStyle(color: Colors.white70, fontSize: 11)),
+                  style: TextStyle(color: Colors.white70, fontSize: 14)),
               const Spacer(),
               Switch(
                 value: _hasTime,
@@ -382,7 +372,7 @@ class _HumanDesignBodyGraphScreenState extends State<HumanDesignBodyGraphScreen>
                 'Wichtig für HD! Profil + Linie können sich um 1 Stunde verschieben.',
                 style: TextStyle(
                     color: Colors.white38,
-                    fontSize: 10,
+                    fontSize: 12,
                     fontStyle: FontStyle.italic)),
             const SizedBox(height: 10),
             SizedBox(
@@ -420,7 +410,7 @@ class _HumanDesignBodyGraphScreenState extends State<HumanDesignBodyGraphScreen>
         const Text('für deine persönliche Karte',
             style: TextStyle(
                 color: Colors.white38,
-                fontSize: 12,
+                fontSize: 14,
                 fontStyle: FontStyle.italic),
             textAlign: TextAlign.center),
       ]),
@@ -456,7 +446,7 @@ class _HumanDesignBodyGraphScreenState extends State<HumanDesignBodyGraphScreen>
                   textAlign: TextAlign.center,
                   style: const TextStyle(
                       color: Colors.white,
-                      fontSize: 22,
+                      fontSize: 20,
                       fontWeight: FontWeight.w900,
                       letterSpacing: 0)),
             ),
@@ -474,7 +464,7 @@ class _HumanDesignBodyGraphScreenState extends State<HumanDesignBodyGraphScreen>
             const SizedBox(height: 12),
             Text(_typeDescription(_hd!.type),
                 style: const TextStyle(
-                    color: Colors.white, fontSize: 13, height: 1.6),
+                    color: Colors.white, fontSize: 14, height: 1.6),
                 textAlign: TextAlign.center),
             const SizedBox(height: 8),
             Container(
@@ -492,7 +482,7 @@ class _HumanDesignBodyGraphScreenState extends State<HumanDesignBodyGraphScreen>
                   child: Text('Strategie: $_strategyLabel',
                       style: const TextStyle(
                           color: Colors.white,
-                          fontSize: 12,
+                          fontSize: 14,
                           fontWeight: FontWeight.w600)),
                 ),
               ]),
@@ -513,7 +503,7 @@ class _HumanDesignBodyGraphScreenState extends State<HumanDesignBodyGraphScreen>
         ),
         child: Text(label,
             style: TextStyle(
-                color: color, fontSize: 11, fontWeight: FontWeight.bold)),
+                color: color, fontSize: 14, fontWeight: FontWeight.bold)),
       );
 
   Widget _bodyGraphCard() {
@@ -533,7 +523,7 @@ class _HumanDesignBodyGraphScreenState extends State<HumanDesignBodyGraphScreen>
             const Text('Body-Graph · 9 Zentren',
                 style: TextStyle(
                     color: _gold,
-                    fontSize: 10,
+                    fontSize: 12,
                     letterSpacing: 0,
                     fontWeight: FontWeight.w700)),
             const SizedBox(height: 10),
@@ -567,7 +557,7 @@ class _HumanDesignBodyGraphScreenState extends State<HumanDesignBodyGraphScreen>
               'Gefüllt = definiert (konsistente Energie) · Hohl = undefiniert (offen für Einflüsse)',
               style: TextStyle(
                   color: Colors.white54,
-                  fontSize: 10,
+                  fontSize: 12,
                   fontStyle: FontStyle.italic),
               textAlign: TextAlign.center,
             ),
@@ -595,7 +585,7 @@ class _HumanDesignBodyGraphScreenState extends State<HumanDesignBodyGraphScreen>
             const Text('Deine Definition',
                 style: TextStyle(
                     color: _gold,
-                    fontSize: 10,
+                    fontSize: 12,
                     letterSpacing: 0,
                     fontWeight: FontWeight.w700)),
             const SizedBox(height: 8),
@@ -619,11 +609,11 @@ class _HumanDesignBodyGraphScreenState extends State<HumanDesignBodyGraphScreen>
     return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
       Text(label,
           style: const TextStyle(
-              color: Colors.white60, fontSize: 10, letterSpacing: 0)),
+              color: Colors.white60, fontSize: 12, letterSpacing: 0)),
       const SizedBox(height: 2),
       Text(str.isEmpty ? '—' : str,
           style:
-              const TextStyle(color: Colors.white, fontSize: 12, height: 1.5)),
+              const TextStyle(color: Colors.white, fontSize: 14, height: 1.5)),
     ]);
   }
 
@@ -1045,7 +1035,7 @@ class _CenterInfoSheet extends StatelessWidget {
                   child: Text(status,
                       style: TextStyle(
                           color: statusColor,
-                          fontSize: 10,
+                          fontSize: 12,
                           fontWeight: FontWeight.w800,
                           letterSpacing: 0)),
                 ),

@@ -141,7 +141,7 @@ class _EnergieListScreenState extends State<_EnergieListScreen> {
                 padding: const EdgeInsets.only(bottom: 12, left: 2),
                 child: Text(widget.offlineText,
                     style: const TextStyle(
-                        color: Colors.white70, fontSize: 13, height: 1.4)),
+                        color: Colors.white70, fontSize: 14, height: 1.4)),
               )
             else
               ..._live.map(_row),
@@ -159,7 +159,7 @@ class _EnergieListScreenState extends State<_EnergieListScreen> {
         child: Text(text,
             style: const TextStyle(
                 color: Colors.white,
-                fontSize: 15,
+                fontSize: 16,
                 fontWeight: FontWeight.w600)),
       );
 
@@ -190,7 +190,7 @@ class _EnergieListScreenState extends State<_EnergieListScreen> {
                 const SizedBox(height: 2),
                 Text(r.subtitle,
                     style: const TextStyle(
-                        color: Colors.white70, fontSize: 12, height: 1.35)),
+                        color: Colors.white70, fontSize: 14, height: 1.35)),
               ],
             ],
           ),
@@ -199,7 +199,7 @@ class _EnergieListScreenState extends State<_EnergieListScreen> {
           const SizedBox(width: 8),
           Text(r.badge,
               style: TextStyle(
-                  color: color, fontSize: 13, fontWeight: FontWeight.bold)),
+                  color: color, fontSize: 14, fontWeight: FontWeight.bold)),
         ],
       ]),
     );
@@ -456,7 +456,7 @@ class _BiorhythmScreenState extends State<BiorhythmScreen> {
                       : '${_birth!.day.toString().padLeft(2, '0')}.${_birth!.month.toString().padLeft(2, '0')}.${_birth!.year}',
                   style: const TextStyle(
                       color: Colors.white,
-                      fontSize: 15,
+                      fontSize: 16,
                       fontWeight: FontWeight.w600),
                 ),
                 const Spacer(),
@@ -468,7 +468,7 @@ class _BiorhythmScreenState extends State<BiorhythmScreen> {
             Padding(
               padding: const EdgeInsets.only(bottom: 12, left: 2),
               child: Text('$_daysAlive Tage gelebt',
-                  style: TextStyle(color: muted, fontSize: 12)),
+                  style: TextStyle(color: muted, fontSize: 14)),
             ),
             _cycleCard(
                 'Körper',
@@ -513,7 +513,7 @@ class _BiorhythmScreenState extends State<BiorhythmScreen> {
           const SizedBox(width: 10),
           Text(title,
               style: TextStyle(
-                  color: color, fontSize: 15, fontWeight: FontWeight.bold)),
+                  color: color, fontSize: 16, fontWeight: FontWeight.bold)),
           const Spacer(),
           Text('${pct > 0 ? '+' : ''}$pct%',
               style: TextStyle(
@@ -543,7 +543,7 @@ class _BiorhythmScreenState extends State<BiorhythmScreen> {
           ]),
         ),
         const SizedBox(height: 6),
-        Text(phase, style: TextStyle(color: color, fontSize: 12)),
+        Text(phase, style: TextStyle(color: color, fontSize: 14)),
       ]),
     );
   }

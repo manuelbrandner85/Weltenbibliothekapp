@@ -296,7 +296,7 @@ class _VorhangModulesScreenState extends State<VorhangModulesScreen>
               textAlign: TextAlign.center,
               style: TextStyle(
                 color: Colors.white.withValues(alpha: 0.5),
-                fontSize: 12,
+                fontSize: 14,
               ),
             ),
             const SizedBox(height: 16),
@@ -487,7 +487,7 @@ class _VorhangModulesScreenState extends State<VorhangModulesScreen>
               const Text(
                 'Gesamtfortschritt',
                 style: TextStyle(
-                  fontSize: 11,
+                  fontSize: 14,
                   fontWeight: FontWeight.w700,
                   letterSpacing: 0,
                   color: _gold,
@@ -519,7 +519,7 @@ class _VorhangModulesScreenState extends State<VorhangModulesScreen>
             '${(percent * 100).round()}% des Vorhangs gelüftet',
             style: TextStyle(
               color: Colors.white.withValues(alpha: 0.6),
-              fontSize: 12,
+              fontSize: 14,
             ),
           ),
           // V2: Weitermachen-Shortcut
@@ -685,7 +685,7 @@ class _VorhangModulesScreenState extends State<VorhangModulesScreen>
                       '$completed/$total',
                       style: TextStyle(
                         color: Colors.white.withValues(alpha: 0.65),
-                        fontSize: 11,
+                        fontSize: 14,
                         fontWeight: FontWeight.w600,
                       ),
                     ),
@@ -786,7 +786,7 @@ class _VorhangModulesScreenState extends State<VorhangModulesScreen>
                           code,
                           style: const TextStyle(
                             color: _gold,
-                            fontSize: 9,
+                            fontSize: 12,
                             fontWeight: FontWeight.w700,
                             letterSpacing: 0,
                           ),
@@ -810,7 +810,7 @@ class _VorhangModulesScreenState extends State<VorhangModulesScreen>
                             'Boss',
                             style: TextStyle(
                               color: Colors.black,
-                              fontSize: 9,
+                              fontSize: 12,
                               fontWeight: FontWeight.w900,
                               letterSpacing: 0,
                             ),
@@ -834,7 +834,7 @@ class _VorhangModulesScreenState extends State<VorhangModulesScreen>
                             'Neu',
                             style: TextStyle(
                               color: Colors.white,
-                              fontSize: 9,
+                              fontSize: 12,
                               fontWeight: FontWeight.w900,
                               letterSpacing: 0.5,
                             ),
@@ -846,7 +846,7 @@ class _VorhangModulesScreenState extends State<VorhangModulesScreen>
                         '+$xp XP',
                         style: TextStyle(
                           color: _gold.withValues(alpha: 0.9),
-                          fontSize: 11,
+                          fontSize: 14,
                           fontWeight: FontWeight.w700,
                         ),
                       ),
@@ -869,7 +869,7 @@ class _VorhangModulesScreenState extends State<VorhangModulesScreen>
                       subtitle,
                       style: TextStyle(
                         color: Colors.white.withValues(alpha: 0.45),
-                        fontSize: 11,
+                        fontSize: 14,
                       ),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
@@ -880,7 +880,7 @@ class _VorhangModulesScreenState extends State<VorhangModulesScreen>
                     statusLabel,
                     style: TextStyle(
                       color: statusColor,
-                      fontSize: 10,
+                      fontSize: 12,
                       fontWeight: FontWeight.w600,
                       letterSpacing: 0.5,
                     ),
@@ -967,7 +967,7 @@ class _BossTestCard extends StatelessWidget {
                       'Boss-Test',
                       style: TextStyle(
                         color: accent,
-                        fontSize: 11,
+                        fontSize: 14,
                         fontWeight: FontWeight.w800,
                         letterSpacing: 0,
                       ),
@@ -1095,7 +1095,7 @@ class _BossTestScreenState extends State<_BossTestScreen> {
                       widget.test.description!,
                       style: const TextStyle(
                         color: Colors.white70,
-                        fontSize: 13,
+                        fontSize: 14,
                       ),
                     ),
                   ),
@@ -1117,7 +1117,7 @@ class _BossTestScreenState extends State<_BossTestScreen> {
                       'Abgeben',
                       style: TextStyle(
                         fontWeight: FontWeight.w800,
-                        fontSize: 15,
+                        fontSize: 16,
                         letterSpacing: 0,
                       ),
                     ),
@@ -1145,7 +1145,7 @@ class _BossTestScreenState extends State<_BossTestScreen> {
             'Frage ${i + 1}/${widget.test.questions.length}',
             style: TextStyle(
               color: _gold.withValues(alpha: 0.7),
-              fontSize: 10,
+              fontSize: 12,
               fontWeight: FontWeight.w700,
               letterSpacing: 0,
             ),
@@ -1198,7 +1198,7 @@ class _BossTestScreenState extends State<_BossTestScreen> {
                 label,
                 style: TextStyle(
                   color: selected ? Colors.white : Colors.white70,
-                  fontSize: 13,
+                  fontSize: 14,
                 ),
               ),
             ),
@@ -1231,7 +1231,7 @@ class _BossTestScreenState extends State<_BossTestScreen> {
             const SizedBox(height: 12),
             Text(
               '${r.correctCount} von ${r.totalCount} richtig (${r.scorePct}%)',
-              style: const TextStyle(color: Colors.white, fontSize: 15),
+              style: const TextStyle(color: Colors.white, fontSize: 16),
             ),
             if (passed) ...[
               const SizedBox(height: 16),

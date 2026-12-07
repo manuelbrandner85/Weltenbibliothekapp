@@ -242,7 +242,7 @@ class _NewJourneyTabState extends State<_NewJourneyTab> {
                     Text(
                         'Schreib deine Absicht auf, wähle Welt und Methode, dann geht es los.',
                         style: TextStyle(
-                            color: Colors.white70, fontSize: 12, height: 1.4)),
+                            color: Colors.white70, fontSize: 14, height: 1.4)),
                   ],
                 ),
               ),
@@ -294,7 +294,7 @@ class _NewJourneyTabState extends State<_NewJourneyTab> {
                       labelStyle: TextStyle(
                           color:
                               _world == e.key ? Colors.white : Colors.white70,
-                          fontSize: 12,
+                          fontSize: 14,
                           fontWeight: FontWeight.w600),
                       side: BorderSide(
                           color: _world == e.key ? _kDeep : _kBorder),
@@ -321,7 +321,7 @@ class _NewJourneyTabState extends State<_NewJourneyTab> {
                       labelStyle: TextStyle(
                           color:
                               _method == e.key ? Colors.white : Colors.white70,
-                          fontSize: 12,
+                          fontSize: 14,
                           fontWeight: FontWeight.w600),
                       side: BorderSide(
                           color: _method == e.key ? _kDeep : _kBorder),
@@ -499,13 +499,13 @@ class _JourneyTimerScreenState extends State<_JourneyTimerScreen> {
                   const Text('Deine Absicht',
                       style: TextStyle(
                           color: _kDeep,
-                          fontSize: 11,
+                          fontSize: 14,
                           fontWeight: FontWeight.w700,
                           letterSpacing: 0)),
                   const SizedBox(height: 6),
                   Text(widget.intention,
                       style: const TextStyle(
-                          color: Colors.white, fontSize: 15, height: 1.4)),
+                          color: Colors.white, fontSize: 16, height: 1.4)),
                 ],
               ),
             ),
@@ -539,7 +539,7 @@ class _JourneyTimerScreenState extends State<_JourneyTimerScreen> {
                       Text(
                           '${_kWorldLabels[widget.world]} • ${_kMethodLabels[widget.method]}',
                           style: const TextStyle(
-                              color: Colors.white54, fontSize: 12)),
+                              color: Colors.white54, fontSize: 14)),
                     ],
                   ),
                 ],
@@ -684,7 +684,7 @@ class _JourneyJournalScreenState extends State<_JourneyJournalScreen> {
                         ? 'Reise vollständig (${widget.actualDuration} Min) – schreibe auf, solange alles frisch ist.'
                         : 'Reise beendet (${widget.actualDuration} Min). Notiere, was du erlebt hast.',
                     style: const TextStyle(
-                        color: Colors.white, fontSize: 12, height: 1.4)),
+                        color: Colors.white, fontSize: 14, height: 1.4)),
               ),
             ]),
           ),
@@ -716,7 +716,7 @@ class _JourneyJournalScreenState extends State<_JourneyJournalScreen> {
                           strokeWidth: 2, color: Colors.white))
                   : const Icon(Icons.save_outlined),
               label: const Text('Reise speichern',
-                  style: TextStyle(fontSize: 15, fontWeight: FontWeight.bold)),
+                  style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
               style: ElevatedButton.styleFrom(
                 backgroundColor: _kDeep,
                 foregroundColor: Colors.white,
@@ -963,7 +963,7 @@ class _JourneysSubTabState extends State<_JourneysSubTab> {
                           Text(
                               '${_kWorldLabels[r['world']] ?? r['world']}  •  ${_kMethodLabels[r['method']] ?? r['method']}  •  ${r['duration_minutes']} Min  •  ${_formatDate(r['journeyed_at'] as String)}',
                               style: const TextStyle(
-                                  color: Colors.white54, fontSize: 11)),
+                                  color: Colors.white54, fontSize: 14)),
                         ],
                       ),
                     ),
@@ -980,7 +980,7 @@ class _JourneysSubTabState extends State<_JourneysSubTab> {
                         maxLines: 3,
                         overflow: TextOverflow.ellipsis,
                         style: const TextStyle(
-                            color: Colors.white70, fontSize: 12, height: 1.4)),
+                            color: Colors.white70, fontSize: 14, height: 1.4)),
                   ],
                   if (beings.isNotEmpty || symbols.isNotEmpty) ...[
                     const SizedBox(height: 8),
@@ -1010,7 +1010,7 @@ class _JourneysSubTabState extends State<_JourneysSubTab> {
                           child: Text(r['message'] as String,
                               style: const TextStyle(
                                   color: Colors.white,
-                                  fontSize: 12,
+                                  fontSize: 14,
                                   fontStyle: FontStyle.italic)),
                         ),
                       ]),
@@ -1032,7 +1032,7 @@ class _JourneysSubTabState extends State<_JourneysSubTab> {
             color: _kBorder,
             borderRadius: BorderRadius.circular(10)),
         child: Text(text,
-            style: const TextStyle(color: Colors.white70, fontSize: 11)),
+            style: const TextStyle(color: Colors.white70, fontSize: 14)),
       );
 }
 
@@ -1191,7 +1191,7 @@ class _PowerAnimalsSubTabState extends State<_PowerAnimalsSubTab> {
                             if (!active)
                               const Text('(nicht mehr aktiv)',
                                   style: TextStyle(
-                                      color: Colors.white38, fontSize: 11)),
+                                      color: Colors.white38, fontSize: 14)),
                           ],
                         ),
                       ),
@@ -1211,7 +1211,7 @@ class _PowerAnimalsSubTabState extends State<_PowerAnimalsSubTab> {
                             .map((q) => Chip(
                                   label: Text(q,
                                       style: const TextStyle(
-                                          color: Colors.white70, fontSize: 11)),
+                                          color: Colors.white70, fontSize: 14)),
                                   backgroundColor: _kBorder,
                                   materialTapTargetSize:
                                       MaterialTapTargetSize.shrinkWrap,
@@ -1226,7 +1226,7 @@ class _PowerAnimalsSubTabState extends State<_PowerAnimalsSubTab> {
                           maxLines: 2,
                           overflow: TextOverflow.ellipsis,
                           style: const TextStyle(
-                              color: Colors.white70, fontSize: 12)),
+                              color: Colors.white70, fontSize: 14)),
                     ],
                   ],
                 ),
@@ -1390,7 +1390,7 @@ class _PowerAnimalEditorSheetState extends State<_PowerAnimalEditorSheet> {
                     title: const Text('Aktiver Begleiter',
                         style: TextStyle(color: Colors.white)),
                     subtitle: const Text('Noch in meinem Leben präsent',
-                        style: TextStyle(color: Colors.white54, fontSize: 12)),
+                        style: TextStyle(color: Colors.white54, fontSize: 14)),
                     value: _active,
                     onChanged: (v) => setState(() => _active = v),
                   ),
@@ -1542,7 +1542,7 @@ class _GuidesTabState extends State<_GuidesTab> {
                             Text(g['title'] as String? ?? '—',
                                 style: const TextStyle(
                                     color: Colors.white,
-                                    fontSize: 15,
+                                    fontSize: 16,
                                     fontWeight: FontWeight.w600)),
                             const SizedBox(height: 4),
                             Row(children: [
@@ -1558,7 +1558,7 @@ class _GuidesTabState extends State<_GuidesTab> {
                                         g['world'],
                                     style: const TextStyle(
                                         color: _kDeep,
-                                        fontSize: 10,
+                                        fontSize: 12,
                                         fontWeight: FontWeight.w600)),
                               ),
                               const SizedBox(width: 6),
@@ -1567,14 +1567,14 @@ class _GuidesTabState extends State<_GuidesTab> {
                               const SizedBox(width: 3),
                               Text('${g['duration_minutes']} Min',
                                   style: const TextStyle(
-                                      color: Colors.white54, fontSize: 11)),
+                                      color: Colors.white54, fontSize: 14)),
                               const SizedBox(width: 10),
                               const Icon(Icons.format_list_numbered,
                                   color: Colors.white38, size: 12),
                               const SizedBox(width: 3),
                               Text('$steps Schritte',
                                   style: const TextStyle(
-                                      color: Colors.white54, fontSize: 11)),
+                                      color: Colors.white54, fontSize: 14)),
                             ]),
                           ],
                         ),
@@ -1585,7 +1585,7 @@ class _GuidesTabState extends State<_GuidesTab> {
                         maxLines: 3,
                         overflow: TextOverflow.ellipsis,
                         style: const TextStyle(
-                            color: Colors.white70, fontSize: 12, height: 1.4)),
+                            color: Colors.white70, fontSize: 14, height: 1.4)),
                   ],
                 ),
               ),
@@ -1642,14 +1642,14 @@ class _GuideDetailSheet extends StatelessWidget {
                     Text(guide['title'] as String? ?? '—',
                         style: const TextStyle(
                             color: Colors.white,
-                            fontSize: 18,
+                            fontSize: 20,
                             fontWeight: FontWeight.bold)),
                     const SizedBox(height: 3),
                     Text(
                         '${_kGuideWorldLabels[guide['world']] ?? guide['world']}  •  ${guide['duration_minutes']} Minuten',
                         style: const TextStyle(
                             color: _kDeep,
-                            fontSize: 12,
+                            fontSize: 14,
                             fontWeight: FontWeight.w600)),
                   ],
                 ),
@@ -1674,7 +1674,7 @@ class _GuideDetailSheet extends StatelessWidget {
                   const Text('Beispiel-Intentionen',
                       style: TextStyle(
                           color: Colors.white,
-                          fontSize: 15,
+                          fontSize: 16,
                           fontWeight: FontWeight.bold)),
                   const SizedBox(height: 8),
                   ...intentions.map((t) => Padding(
@@ -1689,7 +1689,7 @@ class _GuideDetailSheet extends StatelessWidget {
                               child: Text(t,
                                   style: const TextStyle(
                                       color: Colors.white70,
-                                      fontSize: 13,
+                                      fontSize: 14,
                                       fontStyle: FontStyle.italic)),
                             ),
                           ],
@@ -1711,7 +1711,7 @@ class _GuideDetailSheet extends StatelessWidget {
                   const Text('Ablauf',
                       style: TextStyle(
                           color: Colors.white,
-                          fontSize: 15,
+                          fontSize: 16,
                           fontWeight: FontWeight.bold)),
                   const SizedBox(height: 10),
                   for (int i = 0; i < steps.length; i++)
@@ -1729,7 +1729,7 @@ class _GuideDetailSheet extends StatelessWidget {
                             child: Text('${i + 1}',
                                 style: const TextStyle(
                                     color: Colors.white,
-                                    fontSize: 12,
+                                    fontSize: 14,
                                     fontWeight: FontWeight.bold)),
                           ),
                           const SizedBox(width: 12),
@@ -1739,7 +1739,7 @@ class _GuideDetailSheet extends StatelessWidget {
                               child: Text(steps[i],
                                   style: const TextStyle(
                                       color: Colors.white,
-                                      fontSize: 13,
+                                      fontSize: 14,
                                       height: 1.5)),
                             ),
                           ),
@@ -1773,13 +1773,13 @@ class _GuideDetailSheet extends StatelessWidget {
               Text(title,
                   style: TextStyle(
                       color: color,
-                      fontSize: 11,
+                      fontSize: 14,
                       fontWeight: FontWeight.w700,
                       letterSpacing: 0)),
               const SizedBox(height: 4),
               Text(body,
                   style: const TextStyle(
-                      color: Colors.white, fontSize: 13, height: 1.4)),
+                      color: Colors.white, fontSize: 14, height: 1.4)),
             ],
           ),
         ),
@@ -2086,20 +2086,20 @@ class _PowerAnimalsTab extends StatelessWidget {
                 Text(a.name,
                     style: const TextStyle(
                         color: Colors.white,
-                        fontSize: 22,
+                        fontSize: 20,
                         fontWeight: FontWeight.bold)),
                 const SizedBox(height: 4),
                 Text(a.quality,
                     style: const TextStyle(
                         color: Color(0xFFB39DDB),
-                        fontSize: 12,
+                        fontSize: 14,
                         fontStyle: FontStyle.italic),
                     textAlign: TextAlign.center),
                 const SizedBox(height: 20),
                 Text(a.teaching,
                     textAlign: TextAlign.center,
                     style: const TextStyle(
-                        color: Colors.white, fontSize: 15, height: 1.6)),
+                        color: Colors.white, fontSize: 16, height: 1.6)),
                 const SizedBox(height: 18),
               ]),
             ),
@@ -2121,11 +2121,11 @@ class _PowerAnimalsTab extends StatelessWidget {
                 Text(a.name,
                     style: const TextStyle(
                         color: Colors.white,
-                        fontSize: 12,
+                        fontSize: 14,
                         fontWeight: FontWeight.bold)),
                 Text(a.quality.split(' · ').first,
                     style:
-                        const TextStyle(color: Color(0xFFB39DDB), fontSize: 9),
+                        const TextStyle(color: Color(0xFFB39DDB), fontSize: 12),
                     textAlign: TextAlign.center,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis),

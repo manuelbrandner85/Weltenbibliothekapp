@@ -115,7 +115,7 @@ class _FrequencyGeneratorScreenState extends State<FrequencyGeneratorScreen>
                       style: const TextStyle(
                         color: _cyan,
                         letterSpacing: 0,
-                        fontSize: 11,
+                        fontSize: 14,
                         fontWeight: FontWeight.w700,
                       ),
                     ),
@@ -208,7 +208,7 @@ class _FrequencyGeneratorScreenState extends State<FrequencyGeneratorScreen>
                             '${p.name} · ${p.hz} Hz',
                             style: TextStyle(
                               color: isSel ? p.color : Colors.white,
-                              fontSize: 12,
+                              fontSize: 14,
                               fontWeight: FontWeight.w700,
                             ),
                           ),
@@ -217,7 +217,7 @@ class _FrequencyGeneratorScreenState extends State<FrequencyGeneratorScreen>
                             p.description,
                             style: TextStyle(
                               color: Colors.white.withValues(alpha: 0.55),
-                              fontSize: 11,
+                              fontSize: 14,
                             ),
                           ),
                         ],
@@ -254,7 +254,7 @@ class _FrequencyGeneratorScreenState extends State<FrequencyGeneratorScreen>
                   'Kopfhörer empfohlen für binauralen Effekt',
                   style: TextStyle(
                     color: Colors.white.withValues(alpha: 0.4),
-                    fontSize: 11,
+                    fontSize: 14,
                   ),
                 ),
               ),
@@ -269,7 +269,7 @@ class _FrequencyGeneratorScreenState extends State<FrequencyGeneratorScreen>
         s,
         style: TextStyle(
           color: _cyan.withValues(alpha: 0.7),
-          fontSize: 10,
+          fontSize: 12,
           letterSpacing: 0,
           fontWeight: FontWeight.w700,
         ),

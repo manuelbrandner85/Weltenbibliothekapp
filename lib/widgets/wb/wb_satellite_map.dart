@@ -45,7 +45,7 @@ class WBSatelliteCredit extends StatelessWidget {
           child: const Text(
             'Sentinel-2 cloudless 2016 (cloudless.eox.at) von EOX, CC BY 4.0, '
             'enthält veränderte Copernicus-Daten · © OpenStreetMap',
-            style: TextStyle(color: Color(0xD9FFFFFF), fontSize: 8),
+            style: TextStyle(color: Color(0xD9FFFFFF), fontSize: 12),
           ),
         ),
       ),
@@ -165,7 +165,7 @@ class WBMapPin extends StatelessWidget {
                     label.length > 10 ? '${label.substring(0, 9)}…' : label,
                     style: const TextStyle(
                       color: Colors.white,
-                      fontSize: 8,
+                      fontSize: 12,
                       fontWeight: FontWeight.w600,
                     ),
                   ),

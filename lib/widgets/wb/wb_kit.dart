@@ -62,7 +62,7 @@ class WBSectionHeader extends StatelessWidget {
                       child: Text(
                         eyebrow!,
                         style: GoogleFonts.inter(
-                          fontSize: 11,
+                          fontSize: 14,
                           fontWeight: FontWeight.w700,
                           letterSpacing: 0,
                           color: palette.label,
@@ -72,7 +72,7 @@ class WBSectionHeader extends StatelessWidget {
                   Text(
                     title,
                     style: WBType.subtitle.copyWith(
-                      fontSize: 19,
+                      fontSize: 20,
                       fontWeight: FontWeight.w700,
                       color: context.onBg,
                     ),
@@ -428,7 +428,7 @@ class WBStatPill extends StatelessWidget {
             Text(
               value,
               style: GoogleFonts.inter(
-                fontSize: 15,
+                fontSize: 16,
                 fontWeight: FontWeight.w800,
                 color: context.onBg,
               ),
@@ -437,7 +437,7 @@ class WBStatPill extends StatelessWidget {
             Text(
               label,
               style: GoogleFonts.inter(
-                fontSize: 12,
+                fontSize: 14,
                 color: context.onBgSecondary,
               ),
             ),

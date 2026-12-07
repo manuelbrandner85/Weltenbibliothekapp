@@ -72,7 +72,7 @@ class _LockedView extends StatelessWidget {
               '$toolLabel gesperrt',
               style: const TextStyle(
                 color: Colors.white,
-                fontSize: 18,
+                fontSize: 20,
                 fontWeight: FontWeight.bold,
               ),
               textAlign: TextAlign.center,
@@ -83,7 +83,7 @@ class _LockedView extends StatelessWidget {
               'vorübergehend entzogen. Bei Fragen kannst du im Profil einen '
               'Einspruch einreichen.',
               style:
-                  TextStyle(color: Colors.white60, fontSize: 13, height: 1.4),
+                  TextStyle(color: Colors.white60, fontSize: 14, height: 1.4),
               textAlign: TextAlign.center,
             ),
             if (onAppeal != null) ...[

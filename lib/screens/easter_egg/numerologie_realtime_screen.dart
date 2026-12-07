@@ -95,16 +95,7 @@ class _NumerologieRealtimeScreenState extends State<NumerologieRealtimeScreen>
       extendBodyBehindAppBar: true,
       appBar: WBGlassAppBar(
         world: WBWorld.neutral,
-        titleWidget: ShaderMask(
-          shaderCallback: (r) =>
-              const LinearGradient(colors: [_gold, _primary]).createShader(r),
-          child: const Text('HEUTE IN ZAHLEN',
-              style: TextStyle(
-                  color: Colors.white,
-                  fontSize: 14,
-                  fontWeight: FontWeight.w900,
-                  letterSpacing: 3)),
-        ),
+        title: 'Heute in Zahlen',
       ),
       body: Stack(fit: StackFit.expand, children: [
         Container(
@@ -158,14 +149,14 @@ class _NumerologieRealtimeScreenState extends State<NumerologieRealtimeScreen>
               Text('JETZT',
                   style: TextStyle(
                       color: _gold.withValues(alpha: 0.8),
-                      fontSize: 11,
+                      fontSize: 14,
                       letterSpacing: 4,
                       fontWeight: FontWeight.w700)),
               const SizedBox(height: 6),
               Text(_meaning(masterNum),
                   style: const TextStyle(
                       color: Colors.white,
-                      fontSize: 15,
+                      fontSize: 16,
                       fontWeight: FontWeight.w600),
                   textAlign: TextAlign.center),
 
@@ -199,7 +190,7 @@ class _NumerologieRealtimeScreenState extends State<NumerologieRealtimeScreen>
                           const Text('ENERGIE-DEUTUNG',
                               style: TextStyle(
                                   color: _gold,
-                                  fontSize: 10,
+                                  fontSize: 12,
                                   letterSpacing: 2,
                                   fontWeight: FontWeight.w700)),
                           const SizedBox(height: 6),
@@ -208,7 +199,7 @@ class _NumerologieRealtimeScreenState extends State<NumerologieRealtimeScreen>
                                   dateNum, hourNum, minuteNum, masterNum),
                               style: const TextStyle(
                                   color: Colors.white,
-                                  fontSize: 13,
+                                  fontSize: 14,
                                   height: 1.6)),
                         ]),
                   ),
@@ -247,7 +238,7 @@ class _NumerologieRealtimeScreenState extends State<NumerologieRealtimeScreen>
                 child: Text('$num',
                     style: const TextStyle(
                         color: Colors.white,
-                        fontSize: 22,
+                        fontSize: 20,
                         fontWeight: FontWeight.bold)),
               ),
             ),
@@ -259,17 +250,17 @@ class _NumerologieRealtimeScreenState extends State<NumerologieRealtimeScreen>
                     Text(label,
                         style: const TextStyle(
                             color: _gold,
-                            fontSize: 10,
+                            fontSize: 12,
                             letterSpacing: 2,
                             fontWeight: FontWeight.w700)),
                     const SizedBox(height: 2),
                     Text(detail,
                         style: const TextStyle(
-                            color: Colors.white60, fontSize: 11)),
+                            color: Colors.white60, fontSize: 14)),
                     Text(_meaning(num),
                         style: const TextStyle(
                             color: Colors.white,
-                            fontSize: 12,
+                            fontSize: 14,
                             fontWeight: FontWeight.w600)),
                   ]),
             ),

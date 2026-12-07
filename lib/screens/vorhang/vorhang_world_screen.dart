@@ -109,7 +109,7 @@ class _VorhangWorldScreenState extends ConsumerState<VorhangWorldScreen>
             'Vorhang',
             style: GoogleFonts.inter(
               fontWeight: FontWeight.w300,
-              fontSize: 18,
+              fontSize: 20,
               letterSpacing: 0,
               color: Colors.white,
             ),

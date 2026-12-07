@@ -39,7 +39,7 @@ class PowerRelationsCard extends StatelessWidget {
                 'Machtbeziehungen',
                 style: TextStyle(
                   color: Colors.white70,
-                  fontSize: 11,
+                  fontSize: 14,
                   letterSpacing: 0,
                   fontWeight: FontWeight.bold,
                 ),
@@ -50,7 +50,7 @@ class PowerRelationsCard extends StatelessWidget {
                   '${kbCount(relations)} Verbindungen',
                   style: TextStyle(
                     color: Colors.white.withValues(alpha: 0.4),
-                    fontSize: 11,
+                    fontSize: 14,
                   ),
                 ),
             ],
@@ -60,7 +60,7 @@ class PowerRelationsCard extends StatelessWidget {
             'Aufsichtsräte · Spenden · Familie · Anstellungen',
             style: TextStyle(
               color: Colors.white.withValues(alpha: 0.45),
-              fontSize: 11,
+              fontSize: 14,
             ),
           ),
           const SizedBox(height: 14),
@@ -128,7 +128,7 @@ class PowerRelationsCard extends StatelessWidget {
                     r.entity1,
                     style: const TextStyle(
                       color: Colors.white,
-                      fontSize: 13,
+                      fontSize: 14,
                       fontWeight: FontWeight.w600,
                     ),
                   ),
@@ -157,7 +157,7 @@ class PowerRelationsCard extends StatelessWidget {
                     textAlign: TextAlign.right,
                     style: const TextStyle(
                       color: Colors.white,
-                      fontSize: 13,
+                      fontSize: 14,
                       fontWeight: FontWeight.w600,
                     ),
                   ),
@@ -182,7 +182,7 @@ class PowerRelationsCard extends StatelessWidget {
                 kbMoney(r.amount!, r.currency),
                 style: TextStyle(
                   color: KbDesign.goldAccent,
-                  fontSize: 11,
+                  fontSize: 14,
                   fontWeight: FontWeight.w700,
                   fontFeatures: const [FontFeature.tabularFigures()],
                 ),

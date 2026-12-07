@@ -32,7 +32,7 @@ class PubMedCard extends StatelessWidget {
             const Text('Biomedizin · Studien',
                 style: TextStyle(
                     color: Colors.white70,
-                    fontSize: 11,
+                    fontSize: 14,
                     letterSpacing: 0,
                     fontWeight: FontWeight.bold)),
             const Spacer(),
@@ -40,12 +40,12 @@ class PubMedCard extends StatelessWidget {
               Text(kbCount(papers),
                   style: TextStyle(
                       color: Colors.white.withValues(alpha: 0.5),
-                      fontSize: 11)),
+                      fontSize: 14)),
           ]),
           const SizedBox(height: 4),
           Text('PubMed NCBI · 35M+ Studien · NIH · Peer-reviewed',
               style: TextStyle(
-                  color: Colors.white.withValues(alpha: 0.45), fontSize: 11)),
+                  color: Colors.white.withValues(alpha: 0.45), fontSize: 14)),
           const SizedBox(height: 14),
           if (loading)
             _buildLoading()
@@ -110,7 +110,7 @@ class PubMedCard extends StatelessWidget {
                 child: Text('PMID',
                     style: const TextStyle(
                         color: _accent,
-                        fontSize: 8,
+                        fontSize: 12,
                         fontWeight: FontWeight.w800)),
               ),
               const SizedBox(width: 8),
@@ -118,7 +118,7 @@ class PubMedCard extends StatelessWidget {
                 child: Text(p.title,
                     style: const TextStyle(
                         color: Colors.white,
-                        fontSize: 12,
+                        fontSize: 14,
                         fontWeight: FontWeight.w600)),
               ),
             ]),
@@ -130,7 +130,7 @@ class PubMedCard extends StatelessWidget {
                 child: Text(p.authors,
                     style: TextStyle(
                         color: Colors.white.withValues(alpha: 0.45),
-                        fontSize: 10)),
+                        fontSize: 12)),
               ),
             ]),
             const SizedBox(height: 3),
@@ -141,13 +141,13 @@ class PubMedCard extends StatelessWidget {
                 child: Text(p.journal,
                     style: TextStyle(
                         color: Colors.white.withValues(alpha: 0.4),
-                        fontSize: 10)),
+                        fontSize: 12)),
               ),
               const SizedBox(width: 8),
               Text(p.year,
                   style: TextStyle(
                       color: _accent.withValues(alpha: 0.7),
-                      fontSize: 10,
+                      fontSize: 12,
                       fontWeight: FontWeight.w600)),
             ]),
             if (p.doi != null) ...[
@@ -155,7 +155,7 @@ class PubMedCard extends StatelessWidget {
               Text('DOI: ${p.doi}',
                   style: TextStyle(
                       color: Colors.white.withValues(alpha: 0.25),
-                      fontSize: 9)),
+                      fontSize: 12)),
             ],
           ]),
         ),

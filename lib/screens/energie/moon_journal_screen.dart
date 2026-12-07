@@ -369,7 +369,7 @@ class _MoonJournalScreenState extends State<MoonJournalScreen>
             phaseName,
             style: const TextStyle(
               color: Colors.white,
-              fontSize: 22,
+              fontSize: 20,
               fontWeight: FontWeight.w700,
               letterSpacing: 0.5,
             ),
@@ -428,7 +428,7 @@ class _MoonJournalScreenState extends State<MoonJournalScreen>
           'Heutige Stimmung',
           style: TextStyle(
             color: Colors.white.withValues(alpha: 0.5),
-            fontSize: 11,
+            fontSize: 14,
             fontWeight: FontWeight.w600,
             letterSpacing: 0,
           ),
@@ -466,13 +466,13 @@ class _MoonJournalScreenState extends State<MoonJournalScreen>
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    Text(mood.emoji, style: const TextStyle(fontSize: 18)),
+                    Text(mood.emoji, style: const TextStyle(fontSize: 20)),
                     const SizedBox(width: 6),
                     Text(
                       mood.label,
                       style: TextStyle(
                         color: selected ? _accentLight : Colors.white70,
-                        fontSize: 13,
+                        fontSize: 14,
                         fontWeight:
                             selected ? FontWeight.w600 : FontWeight.normal,
                       ),
@@ -504,7 +504,7 @@ class _MoonJournalScreenState extends State<MoonJournalScreen>
             'Mondreflektion',
             style: TextStyle(
               color: Colors.white.withValues(alpha: 0.5),
-              fontSize: 11,
+              fontSize: 14,
               fontWeight: FontWeight.w600,
               letterSpacing: 0,
             ),
@@ -514,7 +514,7 @@ class _MoonJournalScreenState extends State<MoonJournalScreen>
             controller: _noteController,
             maxLines: 4,
             style:
-                const TextStyle(color: Colors.white, fontSize: 15, height: 1.5),
+                const TextStyle(color: Colors.white, fontSize: 16, height: 1.5),
             decoration: InputDecoration(
               hintText: 'Schreibe deine Gedanken bei diesem Mondstand...',
               hintStyle: TextStyle(
@@ -548,7 +548,7 @@ class _MoonJournalScreenState extends State<MoonJournalScreen>
                     prompt,
                     style: TextStyle(
                       color: _accentLight.withValues(alpha: 0.9),
-                      fontSize: 11,
+                      fontSize: 14,
                     ),
                   ),
                 ),
@@ -580,7 +580,7 @@ class _MoonJournalScreenState extends State<MoonJournalScreen>
                   : const Text(
                       'Eintrag speichern',
                       style:
-                          TextStyle(fontWeight: FontWeight.w600, fontSize: 15),
+                          TextStyle(fontWeight: FontWeight.w600, fontSize: 16),
                     ),
             ),
           ),
@@ -613,7 +613,7 @@ class _MoonJournalScreenState extends State<MoonJournalScreen>
           ),
           child: Text(
             '${_entries.length}',
-            style: const TextStyle(color: _accentLight, fontSize: 13),
+            style: const TextStyle(color: _accentLight, fontSize: 14),
           ),
         ),
       ],
@@ -635,7 +635,7 @@ class _MoonJournalScreenState extends State<MoonJournalScreen>
                 'Noch keine Einträge vorhanden',
                 style: TextStyle(
                   color: Colors.white.withValues(alpha: 0.3),
-                  fontSize: 15,
+                  fontSize: 16,
                 ),
               ),
               const SizedBox(height: 4),
@@ -643,7 +643,7 @@ class _MoonJournalScreenState extends State<MoonJournalScreen>
                 'Beginne dein Mondtagebuch oben',
                 style: TextStyle(
                   color: Colors.white.withValues(alpha: 0.2),
-                  fontSize: 13,
+                  fontSize: 14,
                 ),
               ),
             ],
@@ -748,7 +748,7 @@ class _InfoChip extends StatelessWidget {
           value,
           style: TextStyle(
             color: color,
-            fontSize: 18,
+            fontSize: 20,
             fontWeight: FontWeight.w700,
           ),
         ),
@@ -756,7 +756,7 @@ class _InfoChip extends StatelessWidget {
           label,
           style: TextStyle(
             color: Colors.white.withValues(alpha: 0.5),
-            fontSize: 11,
+            fontSize: 14,
           ),
         ),
       ],
@@ -799,7 +799,7 @@ class _CountdownTile extends StatelessWidget {
                   days == 0 ? 'Heute!' : 'in ${days}d',
                   style: TextStyle(
                     color: color,
-                    fontSize: 15,
+                    fontSize: 16,
                     fontWeight: FontWeight.w700,
                   ),
                 ),
@@ -807,7 +807,7 @@ class _CountdownTile extends StatelessWidget {
                   label,
                   style: TextStyle(
                     color: Colors.white.withValues(alpha: 0.45),
-                    fontSize: 10,
+                    fontSize: 12,
                   ),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
@@ -899,7 +899,7 @@ class _EntryCard extends StatelessWidget {
                         _formatDate(entry.date),
                         style: TextStyle(
                           color: Colors.white.withValues(alpha: 0.5),
-                          fontSize: 11,
+                          fontSize: 14,
                         ),
                       ),
                       if (entry.mood.isNotEmpty) ...[
@@ -911,7 +911,7 @@ class _EntryCard extends StatelessWidget {
                         entry.moonPhaseName,
                         style: TextStyle(
                           color: accentLight.withValues(alpha: 0.8),
-                          fontSize: 10,
+                          fontSize: 12,
                           fontWeight: FontWeight.w500,
                         ),
                       ),

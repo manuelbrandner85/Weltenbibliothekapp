@@ -126,10 +126,10 @@ class _CryptoTrackerToolState extends State<CryptoTrackerTool> {
           SizedBox(
               width: 130,
               child: Text(label,
-                  style: const TextStyle(color: _kMuted, fontSize: 12))),
+                  style: const TextStyle(color: _kMuted, fontSize: 14))),
           Expanded(
               child: Text(value,
-                  style: const TextStyle(color: _kText, fontSize: 13),
+                  style: const TextStyle(color: _kText, fontSize: 14),
                   overflow: TextOverflow.ellipsis)),
         ]),
       );
@@ -175,7 +175,7 @@ class _CryptoTrackerToolState extends State<CryptoTrackerTool> {
           _card(Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Row(children: [
               const Text('Wallet-Adresse',
-                  style: TextStyle(color: _kMuted, fontSize: 12)),
+                  style: TextStyle(color: _kMuted, fontSize: 14)),
               const Spacer(),
               if (_addrCtrl.text.trim().isNotEmpty)
                 Container(
@@ -190,7 +190,7 @@ class _CryptoTrackerToolState extends State<CryptoTrackerTool> {
                   child: Text(coin == 'unknown' ? '?' : coin,
                       style: TextStyle(
                           color: coinColor,
-                          fontSize: 11,
+                          fontSize: 14,
                           fontWeight: FontWeight.bold)),
                 ),
             ]),
@@ -198,7 +198,7 @@ class _CryptoTrackerToolState extends State<CryptoTrackerTool> {
             TextField(
               controller: _addrCtrl,
               style: const TextStyle(
-                  color: _kText, fontSize: 13, fontFamily: 'monospace'),
+                  color: _kText, fontSize: 14, fontFamily: 'monospace'),
               decoration: InputDecoration(
                 hintText: 'Bitcoin- oder Ethereum-Adresse',
                 hintStyle: TextStyle(color: _kMuted.withValues(alpha: 0.6)),
@@ -219,7 +219,7 @@ class _CryptoTrackerToolState extends State<CryptoTrackerTool> {
             ),
             const SizedBox(height: 4),
             const Text('BTC: beginnt mit 1, 3 oder bc1  •  ETH: beginnt mit 0x',
-                style: TextStyle(color: _kMuted, fontSize: 10)),
+                style: TextStyle(color: _kMuted, fontSize: 12)),
             const SizedBox(height: 12),
             SizedBox(
               width: double.infinity,
@@ -260,7 +260,7 @@ class _CryptoTrackerToolState extends State<CryptoTrackerTool> {
               Expanded(
                   child: Text(_error!,
                       style: const TextStyle(
-                          color: Color(0xFFEB6965), fontSize: 13))),
+                          color: Color(0xFFEB6965), fontSize: 14))),
             ])),
           if (_result != null) ...[
             _card(
@@ -294,7 +294,7 @@ class _CryptoTrackerToolState extends State<CryptoTrackerTool> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     const Text('Letzte Transaktionen',
-                        style: TextStyle(color: _kMuted, fontSize: 12)),
+                        style: TextStyle(color: _kMuted, fontSize: 14)),
                     const SizedBox(height: 8),
                     ...txs.map((tx) => Container(
                           margin: const EdgeInsets.only(bottom: 6),
@@ -312,7 +312,7 @@ class _CryptoTrackerToolState extends State<CryptoTrackerTool> {
                                   Text(tx['hash'].toString(),
                                       style: const TextStyle(
                                           color: _kMuted,
-                                          fontSize: 10,
+                                          fontSize: 12,
                                           fontFamily: 'monospace'),
                                       overflow: TextOverflow.ellipsis),
                                 const SizedBox(height: 4),
@@ -322,12 +322,12 @@ class _CryptoTrackerToolState extends State<CryptoTrackerTool> {
                                         style: TextStyle(
                                             color: coinColor,
                                             fontWeight: FontWeight.bold,
-                                            fontSize: 13)),
+                                            fontSize: 14)),
                                   const Spacer(),
                                   if (tx['date'] != null)
                                     Text(tx['date'].toString(),
                                         style: const TextStyle(
-                                            color: _kMuted, fontSize: 11)),
+                                            color: _kMuted, fontSize: 14)),
                                 ]),
                               ]),
                         )),

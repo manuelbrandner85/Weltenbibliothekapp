@@ -491,7 +491,7 @@ class _UrsprungLiveChatScreenState extends State<UrsprungLiveChatScreen> {
               const SizedBox(height: 16),
               const Text(
                 'Hier ist es noch still',
-                style: TextStyle(color: Colors.white54, fontSize: 15),
+                style: TextStyle(color: Colors.white54, fontSize: 16),
               ),
               const SizedBox(height: 8),
               Text(
@@ -499,7 +499,7 @@ class _UrsprungLiveChatScreenState extends State<UrsprungLiveChatScreen> {
                 'starte einen Live-Talk.',
                 style: TextStyle(
                   color: Colors.white.withValues(alpha: 0.3),
-                  fontSize: 12,
+                  fontSize: 14,
                 ),
                 textAlign: TextAlign.center,
               ),
@@ -577,7 +577,7 @@ class _UrsprungLiveChatScreenState extends State<UrsprungLiveChatScreen> {
               label,
               style: TextStyle(
                 color: filled ? Colors.black : _kAccent,
-                fontSize: 13,
+                fontSize: 14,
                 fontWeight: FontWeight.w600,
               ),
             ),
@@ -639,7 +639,7 @@ class _UrsprungLiveChatScreenState extends State<UrsprungLiveChatScreen> {
                   overflow: TextOverflow.ellipsis,
                   style: const TextStyle(
                     color: _kAccent,
-                    fontSize: 12,
+                    fontSize: 14,
                     fontWeight: FontWeight.bold,
                   ),
                 ),
@@ -650,7 +650,7 @@ class _UrsprungLiveChatScreenState extends State<UrsprungLiveChatScreen> {
                   timeLabel,
                   style: const TextStyle(
                     color: Colors.white38,
-                    fontSize: 11,
+                    fontSize: 14,
                   ),
                 ),
               ],

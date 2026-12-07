@@ -164,7 +164,7 @@ class _HermeticRealityCheckScreenState
         foregroundColor: Colors.black,
         title: const Row(
           children: [
-            Text('✨', style: TextStyle(fontSize: 22)),
+            Text('✨', style: TextStyle(fontSize: 20)),
             SizedBox(width: 10),
             Text('Reality-Check',
                 style: TextStyle(fontWeight: FontWeight.bold, fontSize: 20)),
@@ -195,7 +195,7 @@ class _HermeticRealityCheckScreenState
                 'Hermetische Reality-Check',
                 style: TextStyle(
                     color: Colors.white,
-                    fontSize: 17,
+                    fontSize: 16,
                     fontWeight: FontWeight.bold),
               ),
               SizedBox(height: 6),
@@ -204,7 +204,7 @@ class _HermeticRealityCheckScreenState
                 'jede entspricht einem hermetischen Prinzip. Du erfährst, welche Gesetze gerade '
                 'am stärksten in deinem Leben wirken und wie du den Hebel ansetzen kannst.',
                 style:
-                    TextStyle(color: Colors.white70, fontSize: 13, height: 1.5),
+                    TextStyle(color: Colors.white70, fontSize: 14, height: 1.5),
               ),
             ],
           ),
@@ -214,7 +214,7 @@ class _HermeticRealityCheckScreenState
           'Aktuelle Situation',
           style: TextStyle(
             color: Colors.white70,
-            fontSize: 11,
+            fontSize: 14,
             letterSpacing: 0,
             fontWeight: FontWeight.bold,
           ),
@@ -286,7 +286,7 @@ class _HermeticRealityCheckScreenState
                 c.prinzip,
                 style: TextStyle(
                   color: _accent,
-                  fontSize: 12,
+                  fontSize: 14,
                   letterSpacing: 0,
                   fontWeight: FontWeight.bold,
                 ),
@@ -335,7 +335,7 @@ class _HermeticRealityCheckScreenState
                         style: TextStyle(
                           color:
                               _answers[i] == j ? Colors.white : Colors.white70,
-                          fontSize: 13,
+                          fontSize: 14,
                         ),
                       ),
                     ),
@@ -368,7 +368,7 @@ class _HermeticRealityCheckScreenState
                 'Deine hermetische Analyse',
                 style: TextStyle(
                   color: Colors.black,
-                  fontSize: 11,
+                  fontSize: 14,
                   letterSpacing: 0,
                   fontWeight: FontWeight.bold,
                 ),
@@ -398,7 +398,7 @@ class _HermeticRealityCheckScreenState
           child: const Text(
             'Tipp: Speichere die 2 Hinweise als Tagesfokus für die nächste Woche. '
             'Eine konkrete Praxis pro Tag aus dem Hinweis ableiten. Reflexion abends.',
-            style: TextStyle(color: Colors.white70, fontSize: 12, height: 1.5),
+            style: TextStyle(color: Colors.white70, fontSize: 14, height: 1.5),
           ),
         ),
         const SizedBox(height: 18),
@@ -449,7 +449,7 @@ class _HermeticRealityCheckScreenState
                       'Prinzip des ${c.prinzip}',
                       style: TextStyle(
                         color: _accent,
-                        fontSize: 10,
+                        fontSize: 12,
                         letterSpacing: 0,
                         fontWeight: FontWeight.bold,
                       ),
@@ -458,7 +458,7 @@ class _HermeticRealityCheckScreenState
                       'Deine Antwort: ${c.antworten[answerIdx]}',
                       style: const TextStyle(
                         color: Colors.white,
-                        fontSize: 13,
+                        fontSize: 14,
                         fontWeight: FontWeight.w600,
                       ),
                     ),
@@ -470,7 +470,7 @@ class _HermeticRealityCheckScreenState
           const SizedBox(height: 10),
           Text(c.hinweis,
               style: const TextStyle(
-                  color: Colors.white, fontSize: 13, height: 1.6)),
+                  color: Colors.white, fontSize: 14, height: 1.6)),
         ],
       ),
     );

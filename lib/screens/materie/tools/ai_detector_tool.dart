@@ -149,22 +149,22 @@ class _AiDetectorToolState extends State<AiDetectorTool> {
           _card(Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Row(children: [
               const Text('Text eingeben',
-                  style: TextStyle(color: _kMuted, fontSize: 12)),
+                  style: TextStyle(color: _kMuted, fontSize: 14)),
               const Spacer(),
               Text('${_textCtrl.text.length} Zeichen',
-                  style: const TextStyle(color: _kMuted, fontSize: 11)),
+                  style: const TextStyle(color: _kMuted, fontSize: 14)),
             ]),
             const SizedBox(height: 8),
             TextField(
               controller: _textCtrl,
-              style: const TextStyle(color: _kText, fontSize: 13),
+              style: const TextStyle(color: _kText, fontSize: 14),
               maxLines: 8,
               onChanged: (_) => setState(() {}),
               decoration: InputDecoration(
                 hintText:
                     'Füge hier den zu prüfenden Text ein (min. 50 Zeichen)...',
                 hintStyle: TextStyle(
-                    color: _kMuted.withValues(alpha: 0.6), fontSize: 13),
+                    color: _kMuted.withValues(alpha: 0.6), fontSize: 14),
                 filled: true,
                 fillColor: const Color(0x66000000),
                 alignLabelWithHint: true,
@@ -215,13 +215,13 @@ class _AiDetectorToolState extends State<AiDetectorTool> {
               Expanded(
                   child: Text(_error!,
                       style: const TextStyle(
-                          color: Color(0xFFEB6965), fontSize: 13))),
+                          color: Color(0xFFEB6965), fontSize: 14))),
             ])),
           if (_result != null) ...[
             // Score Gauge
             _card(Column(children: [
               const Text('KI-Wahrscheinlichkeit',
-                  style: TextStyle(color: _kMuted, fontSize: 12)),
+                  style: TextStyle(color: _kMuted, fontSize: 14)),
               const SizedBox(height: 16),
               SizedBox(
                 width: 140,
@@ -236,7 +236,7 @@ class _AiDetectorToolState extends State<AiDetectorTool> {
                             fontSize: 28,
                             fontWeight: FontWeight.bold)),
                     Text(verdict ?? _scoreLabel(score),
-                        style: TextStyle(color: scoreColor, fontSize: 12)),
+                        style: TextStyle(color: scoreColor, fontSize: 14)),
                   ])),
                 ),
               ),
@@ -253,7 +253,7 @@ class _AiDetectorToolState extends State<AiDetectorTool> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     const Text('Erkannte Merkmale',
-                        style: TextStyle(color: _kMuted, fontSize: 12)),
+                        style: TextStyle(color: _kMuted, fontSize: 14)),
                     const SizedBox(height: 8),
                     Wrap(
                       spacing: 8,
@@ -271,7 +271,7 @@ class _AiDetectorToolState extends State<AiDetectorTool> {
                                 ),
                                 child: Text(ind,
                                     style: TextStyle(
-                                        color: scoreColor, fontSize: 12)),
+                                        color: scoreColor, fontSize: 14)),
                               ))
                           .toList(),
                     ),
@@ -280,13 +280,13 @@ class _AiDetectorToolState extends State<AiDetectorTool> {
             _card(
                 Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               const Text('Hinweis',
-                  style: TextStyle(color: _kMuted, fontSize: 11)),
+                  style: TextStyle(color: _kMuted, fontSize: 14)),
               const SizedBox(height: 4),
               const Text(
                 'Diese Analyse nutzt heuristische Methoden und KI-Modelle. '
                 'Das Ergebnis ist ein Richtwert und kein Beweis. '
                 'Kurze Texte können unzuverlässige Ergebnisse liefern.',
-                style: TextStyle(color: _kMuted, fontSize: 12, height: 1.5),
+                style: TextStyle(color: _kMuted, fontSize: 14, height: 1.5),
               ),
             ])),
           ],
@@ -302,10 +302,10 @@ class _AiDetectorToolState extends State<AiDetectorTool> {
             height: 12,
             decoration: BoxDecoration(color: color, shape: BoxShape.circle)),
         const SizedBox(height: 4),
-        Text(range, style: const TextStyle(color: _kMuted, fontSize: 9)),
+        Text(range, style: const TextStyle(color: _kMuted, fontSize: 12)),
         Text(label,
             style: TextStyle(
-                color: color, fontSize: 10, fontWeight: FontWeight.bold)),
+                color: color, fontSize: 12, fontWeight: FontWeight.bold)),
       ]);
 }
 

@@ -30,19 +30,19 @@ class FecCard extends StatelessWidget {
           const Text('US-Wahlkampf-Kandidaten',
               style: TextStyle(
                   color: Colors.white70,
-                  fontSize: 11,
+                  fontSize: 14,
                   letterSpacing: 0,
                   fontWeight: FontWeight.bold)),
           const Spacer(),
           if (items.isNotEmpty)
             Text(kbCount(items),
                 style: TextStyle(
-                    color: Colors.white.withValues(alpha: 0.5), fontSize: 11)),
+                    color: Colors.white.withValues(alpha: 0.5), fontSize: 14)),
         ]),
         const SizedBox(height: 4),
         Text('FEC · US-Federal-Election-Commission',
             style: TextStyle(
-                color: Colors.white.withValues(alpha: 0.45), fontSize: 11)),
+                color: Colors.white.withValues(alpha: 0.45), fontSize: 14)),
         const SizedBox(height: 14),
         if (loading)
           const Center(
@@ -97,7 +97,7 @@ class FecCard extends StatelessWidget {
                   child: Text(c.name,
                       style: const TextStyle(
                           color: Colors.white,
-                          fontSize: 12,
+                          fontSize: 14,
                           fontWeight: FontWeight.w600))),
             ]),
             const SizedBox(height: 6),
@@ -113,19 +113,19 @@ class FecCard extends StatelessWidget {
                     child: Text(c.party,
                         style: const TextStyle(
                             color: _accent,
-                            fontSize: 9,
+                            fontSize: 12,
                             fontWeight: FontWeight.w700))),
               if (c.office.isNotEmpty)
                 Text(c.office,
                     style: TextStyle(
                         color: Colors.white.withValues(alpha: 0.55),
-                        fontSize: 10)),
+                        fontSize: 12)),
               if (c.state.isNotEmpty)
                 Text(
                     c.state + (c.district.isNotEmpty ? ' · ${c.district}' : ''),
                     style: TextStyle(
                         color: Colors.white.withValues(alpha: 0.4),
-                        fontSize: 10)),
+                        fontSize: 12)),
             ]),
           ]),
         ),

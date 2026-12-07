@@ -40,7 +40,7 @@ class AbgeordneteCard extends StatelessWidget {
                 'Politik · Bundestag',
                 style: TextStyle(
                   color: Colors.white70,
-                  fontSize: 11,
+                  fontSize: 14,
                   letterSpacing: 0,
                   fontWeight: FontWeight.bold,
                 ),
@@ -50,7 +50,7 @@ class AbgeordneteCard extends StatelessWidget {
                 Text(
                   kbCount(politicians),
                   style: TextStyle(
-                      color: Colors.white.withValues(alpha: 0.5), fontSize: 11),
+                      color: Colors.white.withValues(alpha: 0.5), fontSize: 14),
                 ),
             ],
           ),
@@ -58,7 +58,7 @@ class AbgeordneteCard extends StatelessWidget {
           Text(
             'abgeordnetenwatch.de · DE Politiker zum Thema',
             style: TextStyle(
-                color: Colors.white.withValues(alpha: 0.45), fontSize: 11),
+                color: Colors.white.withValues(alpha: 0.45), fontSize: 14),
           ),
           const SizedBox(height: 14),
           if (loading)
@@ -142,7 +142,7 @@ class AbgeordneteCard extends StatelessWidget {
                       p.name,
                       style: const TextStyle(
                         color: Colors.white,
-                        fontSize: 13,
+                        fontSize: 14,
                         fontWeight: FontWeight.w700,
                       ),
                     ),
@@ -163,7 +163,7 @@ class AbgeordneteCard extends StatelessWidget {
                               p.party,
                               style: const TextStyle(
                                 color: _accent,
-                                fontSize: 9,
+                                fontSize: 12,
                                 fontWeight: FontWeight.w700,
                               ),
                             ),
@@ -173,7 +173,7 @@ class AbgeordneteCard extends StatelessWidget {
                             p.profession!,
                             style: TextStyle(
                               color: Colors.white.withValues(alpha: 0.5),
-                              fontSize: 10,
+                              fontSize: 12,
                             ),
                           ),
                         if (p.birthYear != null)
@@ -181,7 +181,7 @@ class AbgeordneteCard extends StatelessWidget {
                             '*${p.birthYear}',
                             style: TextStyle(
                               color: Colors.white.withValues(alpha: 0.4),
-                              fontSize: 10,
+                              fontSize: 12,
                             ),
                           ),
                       ],

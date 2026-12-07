@@ -259,7 +259,7 @@ class _CriticalHealthScreenState extends State<CriticalHealthScreen>
               child: Text(
                 'Kritische Gesundheit',
                 style: TextStyle(
-                  fontSize: 17,
+                  fontSize: 16,
                   fontWeight: FontWeight.bold,
                   letterSpacing: 0.3,
                 ),
@@ -275,8 +275,8 @@ class _CriticalHealthScreenState extends State<CriticalHealthScreen>
           labelColor: _accent,
           unselectedLabelColor: _textMuted,
           labelStyle:
-              const TextStyle(fontSize: 11, fontWeight: FontWeight.bold),
-          unselectedLabelStyle: const TextStyle(fontSize: 11),
+              const TextStyle(fontSize: 14, fontWeight: FontWeight.bold),
+          unselectedLabelStyle: const TextStyle(fontSize: 14),
           tabs: const [
             Tab(text: 'OpenFDA', icon: Icon(Icons.warning_amber, size: 16)),
             Tab(
@@ -473,7 +473,7 @@ class _FdaTab extends StatelessWidget {
                       'keinen ursächlichen Zusammenhang.',
                       style: TextStyle(
                         color: accent,
-                        fontSize: 12,
+                        fontSize: 14,
                         fontWeight: FontWeight.w600,
                       ),
                     ),
@@ -488,7 +488,7 @@ class _FdaTab extends StatelessWidget {
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
             child: Text(
               'Quelle: FDA Adverse Event Reporting System (FAERS)',
-              style: TextStyle(color: textMuted, fontSize: 11),
+              style: TextStyle(color: textMuted, fontSize: 14),
             ),
           ),
           // Content
@@ -594,7 +594,7 @@ class _FdaReactionCard extends StatelessWidget {
                   '${index + 1}',
                   style: TextStyle(
                     color: severityColor,
-                    fontSize: 11,
+                    fontSize: 14,
                     fontWeight: FontWeight.bold,
                   ),
                 ),
@@ -605,7 +605,7 @@ class _FdaReactionCard extends StatelessWidget {
                   _capitalize(reaction.term),
                   style: TextStyle(
                     color: textPrimary,
-                    fontSize: 13,
+                    fontSize: 14,
                     fontWeight: FontWeight.w600,
                   ),
                 ),
@@ -625,7 +625,7 @@ class _FdaReactionCard extends StatelessWidget {
                   severityLabel,
                   style: TextStyle(
                     color: severityColor,
-                    fontSize: 9,
+                    fontSize: 12,
                     fontWeight: FontWeight.bold,
                     letterSpacing: 0.5,
                   ),
@@ -668,14 +668,14 @@ class _FdaReactionCard extends StatelessWidget {
                 _formatCount(reaction.count),
                 style: TextStyle(
                   color: severityColor,
-                  fontSize: 12,
+                  fontSize: 14,
                   fontWeight: FontWeight.bold,
                   fontFeatures: const [FontFeature.tabularFigures()],
                 ),
               ),
               Text(
                 ' Meldungen',
-                style: TextStyle(color: textMuted, fontSize: 11),
+                style: TextStyle(color: textMuted, fontSize: 14),
               ),
             ],
           ),
@@ -797,7 +797,7 @@ class _RetractTab extends StatelessWidget {
                   child: Text(
                     'Zurückgezogene Studien via CrossRef. Tippe auf eine Karte für Details.',
                     style:
-                        TextStyle(color: accent.withAlpha(200), fontSize: 11),
+                        TextStyle(color: accent.withAlpha(200), fontSize: 14),
                   ),
                 ),
               ],
@@ -812,7 +812,7 @@ class _RetractTab extends StatelessWidget {
                   ? 'Quelle: CrossRef'
                   : 'Quelle: CrossRef · ${results.length} von '
                       '${total ?? results.length} Treffern',
-              style: TextStyle(color: textMuted, fontSize: 11),
+              style: TextStyle(color: textMuted, fontSize: 14),
             ),
           ),
           // Content
@@ -914,7 +914,7 @@ class _RetractedPaperCard extends StatelessWidget {
                       'Zurückgezogen',
                       style: TextStyle(
                         color: Colors.white,
-                        fontSize: 9,
+                        fontSize: 12,
                         fontWeight: FontWeight.bold,
                         letterSpacing: 0,
                       ),
@@ -926,7 +926,7 @@ class _RetractedPaperCard extends StatelessWidget {
                       paper.year,
                       style: TextStyle(
                         color: textMuted,
-                        fontSize: 12,
+                        fontSize: 14,
                         fontWeight: FontWeight.w500,
                       ),
                     ),
@@ -947,7 +947,7 @@ class _RetractedPaperCard extends StatelessWidget {
                     paper.title,
                     style: TextStyle(
                       color: textPrimary,
-                      fontSize: 13,
+                      fontSize: 14,
                       fontWeight: FontWeight.w600,
                       height: 1.35,
                     ),
@@ -962,7 +962,7 @@ class _RetractedPaperCard extends StatelessWidget {
                           paper.authors,
                           style: TextStyle(
                             color: textMuted,
-                            fontSize: 12,
+                            fontSize: 14,
                           ),
                           maxLines: 3,
                           overflow: TextOverflow.ellipsis,
@@ -980,7 +980,7 @@ class _RetractedPaperCard extends StatelessWidget {
                         Expanded(
                           child: Text(
                             paper.publisher,
-                            style: TextStyle(color: textMuted, fontSize: 11),
+                            style: TextStyle(color: textMuted, fontSize: 14),
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                           ),
@@ -1002,7 +1002,7 @@ class _RetractedPaperCard extends StatelessWidget {
                         'DOI: ${paper.doi}',
                         style: TextStyle(
                           color: accent.withAlpha(200),
-                          fontSize: 10,
+                          fontSize: 12,
                           fontFamily: 'monospace',
                         ),
                         maxLines: 1,

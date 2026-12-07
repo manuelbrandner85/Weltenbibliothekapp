@@ -320,14 +320,14 @@ class _RuneOracleScreenState extends State<RuneOracleScreen> {
                                   '${rune.name} (${rune.germanName})',
                                   style: const TextStyle(
                                     color: Colors.white,
-                                    fontSize: 18,
+                                    fontSize: 20,
                                     fontWeight: FontWeight.bold,
                                   ),
                                 ),
                                 Text(
                                   drawnRune.position,
                                   style: const TextStyle(
-                                      color: Colors.white70, fontSize: 12),
+                                      color: Colors.white70, fontSize: 14),
                                 ),
                               ],
                             ),
@@ -344,7 +344,7 @@ class _RuneOracleScreenState extends State<RuneOracleScreen> {
                               child: const Text(
                                 'Umgekehrt',
                                 style:
-                                    TextStyle(color: Colors.red, fontSize: 10),
+                                    TextStyle(color: Colors.red, fontSize: 12),
                               ),
                             ),
                         ],
@@ -360,7 +360,7 @@ class _RuneOracleScreenState extends State<RuneOracleScreen> {
                       Text(
                         rune.interpretation,
                         style: const TextStyle(
-                            color: Colors.white60, fontSize: 12),
+                            color: Colors.white60, fontSize: 14),
                       ),
                     ],
                   ),
@@ -561,7 +561,7 @@ class _BiorhythmScreenState extends State<BiorhythmScreen> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(title,
-                style: const TextStyle(color: Colors.white, fontSize: 18)),
+                style: const TextStyle(color: Colors.white, fontSize: 20)),
             const SizedBox(height: 8),
             LinearProgressIndicator(
               value: (value + 1) / 2,

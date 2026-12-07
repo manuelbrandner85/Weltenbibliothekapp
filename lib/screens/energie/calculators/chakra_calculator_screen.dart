@@ -298,14 +298,14 @@ class _ChakraCalculatorScreenState extends State<ChakraCalculatorScreen>
                 Text(
                   '${_profile!.firstName} ${_profile!.lastName}',
                   style: const TextStyle(
-                      fontSize: 18,
+                      fontSize: 20,
                       fontWeight: FontWeight.bold,
                       color: Colors.white),
                 ),
                 Text(
                   'Balance: $_overallBalance/100',
                   style: TextStyle(
-                      fontSize: 13, color: Colors.white.withValues(alpha: 0.6)),
+                      fontSize: 14, color: Colors.white.withValues(alpha: 0.6)),
                 ),
                 Text(
                   _scan == null
@@ -314,7 +314,7 @@ class _ChakraCalculatorScreenState extends State<ChakraCalculatorScreen>
                           ? 'Aus deinem letzten Chakra-Scan'
                           : 'Aus deinem Chakra-Scan vom ${_formatFullDate(_scanDate!)}',
                   style: TextStyle(
-                      fontSize: 12, color: Colors.white.withValues(alpha: 0.6)),
+                      fontSize: 14, color: Colors.white.withValues(alpha: 0.6)),
                 ),
               ],
             ),
@@ -343,7 +343,7 @@ class _ChakraCalculatorScreenState extends State<ChakraCalculatorScreen>
         ),
         labelColor: Colors.white,
         unselectedLabelColor: Colors.white.withValues(alpha: 0.45),
-        labelStyle: const TextStyle(fontSize: 12, fontWeight: FontWeight.bold),
+        labelStyle: const TextStyle(fontSize: 14, fontWeight: FontWeight.bold),
         tabs: const [
           Tab(text: 'Scores'),
           Tab(text: 'Balance'),
@@ -434,7 +434,7 @@ class _ChakraCalculatorScreenState extends State<ChakraCalculatorScreen>
                           Text(
                             chakra['sanskritName'] as String,
                             style: TextStyle(
-                                fontSize: 12,
+                                fontSize: 14,
                                 color: Colors.white.withValues(alpha: 0.45)),
                           ),
                         ],
@@ -516,13 +516,13 @@ class _ChakraCalculatorScreenState extends State<ChakraCalculatorScreen>
                 Text(
                   '${chakra['theme']}',
                   style: TextStyle(
-                      fontSize: 13, color: Colors.white.withValues(alpha: 0.7)),
+                      fontSize: 14, color: Colors.white.withValues(alpha: 0.7)),
                 ),
                 const SizedBox(height: 6),
                 Text(
                   'Mantra: ${chakra['mantra']} · ${chakra['frequency']} Hz',
                   style: TextStyle(
-                      fontSize: 12, color: chakraColor.withValues(alpha: 0.85)),
+                      fontSize: 14, color: chakraColor.withValues(alpha: 0.85)),
                 ),
               ],
             ),
@@ -710,7 +710,7 @@ class _ChakraCalculatorScreenState extends State<ChakraCalculatorScreen>
                             Text(
                               chakra['sanskritName'] as String,
                               style: TextStyle(
-                                  fontSize: 12,
+                                  fontSize: 14,
                                   color: Colors.white.withValues(alpha: 0.45)),
                             ),
                           ],
@@ -721,15 +721,15 @@ class _ChakraCalculatorScreenState extends State<ChakraCalculatorScreen>
                   const SizedBox(height: 8),
                   Text('${chakra['location']}',
                       style: TextStyle(
-                          fontSize: 13,
+                          fontSize: 14,
                           color: Colors.white.withValues(alpha: 0.65))),
                   Text('${chakra['theme']}',
                       style: TextStyle(
-                          fontSize: 13,
+                          fontSize: 14,
                           color: Colors.white.withValues(alpha: 0.65))),
                   Text('${chakra['affirmation']}',
                       style: TextStyle(
-                          fontSize: 13,
+                          fontSize: 14,
                           color: chakraColor.withValues(alpha: 0.85),
                           fontStyle: FontStyle.italic)),
                 ],
@@ -806,7 +806,7 @@ class _ChakraCalculatorScreenState extends State<ChakraCalculatorScreen>
                 title,
                 style: const TextStyle(
                   color: Colors.white,
-                  fontSize: 18,
+                  fontSize: 20,
                   fontWeight: FontWeight.bold,
                   letterSpacing: 0,
                 ),
@@ -815,7 +815,7 @@ class _ChakraCalculatorScreenState extends State<ChakraCalculatorScreen>
                 subtitle,
                 style: TextStyle(
                   color: Colors.white.withValues(alpha: 0.45),
-                  fontSize: 12,
+                  fontSize: 14,
                 ),
               ),
             ],
@@ -928,7 +928,7 @@ class _ChakraCalculatorScreenState extends State<ChakraCalculatorScreen>
           Expanded(
             child: Text(
               chakra['name'] as String,
-              style: const TextStyle(color: Colors.white, fontSize: 13),
+              style: const TextStyle(color: Colors.white, fontSize: 14),
             ),
           ),
           // Rating-Stars: Tap = setze auf X. Tap auf bereits aktiven X = X−1
@@ -990,7 +990,7 @@ class _ChakraCalculatorScreenState extends State<ChakraCalculatorScreen>
             'Noch keine Einträge',
             style: TextStyle(
               color: Colors.white,
-              fontSize: 18,
+              fontSize: 20,
               fontWeight: FontWeight.bold,
             ),
           ),
@@ -1050,7 +1050,7 @@ class _ChakraCalculatorScreenState extends State<ChakraCalculatorScreen>
                       '$balance%',
                       style: const TextStyle(
                         color: Colors.white,
-                        fontSize: 10,
+                        fontSize: 12,
                         fontWeight: FontWeight.bold,
                       ),
                     ),
@@ -1084,7 +1084,7 @@ class _ChakraCalculatorScreenState extends State<ChakraCalculatorScreen>
                       _formatShortDate(entry['date'] as DateTime),
                       style: TextStyle(
                         color: Colors.white.withValues(alpha: 0.45),
-                        fontSize: 10,
+                        fontSize: 12,
                       ),
                     ),
                   ],
@@ -1130,7 +1130,7 @@ class _ChakraCalculatorScreenState extends State<ChakraCalculatorScreen>
                   _formatFullDate(date),
                   style: const TextStyle(
                     color: Colors.white,
-                    fontSize: 12,
+                    fontSize: 14,
                     fontWeight: FontWeight.bold,
                   ),
                 ),
@@ -1150,7 +1150,7 @@ class _ChakraCalculatorScreenState extends State<ChakraCalculatorScreen>
                   '$balance% Balance',
                   style: TextStyle(
                     color: _getBalanceColor(balance),
-                    fontSize: 12,
+                    fontSize: 14,
                     fontWeight: FontWeight.bold,
                   ),
                 ),
@@ -1381,7 +1381,7 @@ class _ChakraCalculatorScreenState extends State<ChakraCalculatorScreen>
                   const Text(
                     'Heutige Balance',
                     style: TextStyle(
-                      fontSize: 12,
+                      fontSize: 14,
                       fontWeight: FontWeight.bold,
                       color: Color(0xFF9C27B0),
                       letterSpacing: 0,
@@ -1416,7 +1416,7 @@ class _ChakraCalculatorScreenState extends State<ChakraCalculatorScreen>
                   const Text(
                     'Noch keine Scores heute',
                     style: TextStyle(
-                      fontSize: 12,
+                      fontSize: 14,
                       fontWeight: FontWeight.bold,
                       color: Colors.white60,
                       letterSpacing: 0,
@@ -1454,7 +1454,7 @@ class _ChakraCalculatorScreenState extends State<ChakraCalculatorScreen>
           const Text(
             'Verlauf (30 Tage)',
             style: TextStyle(
-              fontSize: 18,
+              fontSize: 20,
               fontWeight: FontWeight.bold,
               color: Colors.white,
             ),
@@ -1488,7 +1488,7 @@ class _ChakraCalculatorScreenState extends State<ChakraCalculatorScreen>
             const Text(
               'Statistiken',
               style: TextStyle(
-                fontSize: 18,
+                fontSize: 20,
                 fontWeight: FontWeight.bold,
                 color: Colors.white,
               ),
@@ -1594,7 +1594,7 @@ class _ChakraCalculatorScreenState extends State<ChakraCalculatorScreen>
                           child: Text(
                             score.toString(),
                             style: const TextStyle(
-                              fontSize: 12,
+                              fontSize: 14,
                               fontWeight: FontWeight.bold,
                               color: Colors.white,
                             ),
@@ -1605,7 +1605,7 @@ class _ChakraCalculatorScreenState extends State<ChakraCalculatorScreen>
                       Text(
                         chakraNum.toString(),
                         style: TextStyle(
-                          fontSize: 10,
+                          fontSize: 12,
                           color: color.withValues(alpha: 0.8),
                         ),
                       ),
@@ -1691,7 +1691,7 @@ class _ChakraCalculatorScreenState extends State<ChakraCalculatorScreen>
             Text(
               label,
               style: TextStyle(
-                fontSize: 12,
+                fontSize: 14,
                 color: Colors.white.withValues(alpha: 0.5),
               ),
             ),

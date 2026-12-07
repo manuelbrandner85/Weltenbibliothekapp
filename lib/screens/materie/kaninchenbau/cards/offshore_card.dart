@@ -35,7 +35,7 @@ class OffshoreCard extends StatelessWidget {
             const Text('Offshore-Leaks',
                 style: TextStyle(
                     color: Colors.white70,
-                    fontSize: 11,
+                    fontSize: 14,
                     letterSpacing: 0,
                     fontWeight: FontWeight.bold)),
             const Spacer(),
@@ -43,12 +43,12 @@ class OffshoreCard extends StatelessWidget {
               Text(kbCount(entities),
                   style: TextStyle(
                       color: Colors.white.withValues(alpha: 0.5),
-                      fontSize: 11)),
+                      fontSize: 14)),
           ]),
           const SizedBox(height: 4),
           Text('ICIJ · Panama Papers · Pandora Papers · Paradise Papers',
               style: TextStyle(
-                  color: Colors.white.withValues(alpha: 0.45), fontSize: 11)),
+                  color: Colors.white.withValues(alpha: 0.45), fontSize: 14)),
           const SizedBox(height: 14),
           if (loading)
             _buildLoading()
@@ -120,7 +120,7 @@ class OffshoreCard extends StatelessWidget {
                     Text(e.name,
                         style: const TextStyle(
                             color: Colors.white,
-                            fontSize: 12,
+                            fontSize: 14,
                             fontWeight: FontWeight.w600)),
                     const SizedBox(height: 3),
                     Wrap(spacing: 6, children: [
@@ -149,7 +149,7 @@ class OffshoreCard extends StatelessWidget {
         ),
         child: Text(text,
             style: TextStyle(
-                color: color, fontSize: 9, fontWeight: FontWeight.w700)),
+                color: color, fontSize: 12, fontWeight: FontWeight.w700)),
       );
 
   IconData _iconForType(String type) {

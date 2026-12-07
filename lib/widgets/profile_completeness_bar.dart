@@ -86,7 +86,7 @@ class ProfileCompletenessBar extends StatelessWidget {
                   '$_percent%',
                   style: TextStyle(
                     color: _barColor,
-                    fontSize: 12,
+                    fontSize: 14,
                     fontWeight: FontWeight.w700,
                   ),
                 ),
@@ -97,7 +97,7 @@ class ProfileCompletenessBar extends StatelessWidget {
                   'Profil-Fortschritt',
                   style: const TextStyle(
                     color: Colors.white,
-                    fontSize: 13,
+                    fontSize: 14,
                     fontWeight: FontWeight.w600,
                   ),
                 ),
@@ -106,7 +106,7 @@ class ProfileCompletenessBar extends StatelessWidget {
                 _hint,
                 style: TextStyle(
                   color: Colors.white.withValues(alpha: 0.6),
-                  fontSize: 11,
+                  fontSize: 14,
                 ),
               ),
             ],
@@ -152,7 +152,7 @@ class ProfileCompletenessBar extends StatelessWidget {
                               f.label,
                               style: TextStyle(
                                 color: Colors.white.withValues(alpha: 0.75),
-                                fontSize: 11,
+                                fontSize: 14,
                               ),
                             ),
                           ],

@@ -117,7 +117,7 @@ class _OcNetworkCardState extends State<OcNetworkCard> {
           const Text('Vorstands-Verflechtungen',
               style: TextStyle(
                   color: Colors.white70,
-                  fontSize: 11,
+                  fontSize: 14,
                   letterSpacing: 0,
                   fontWeight: FontWeight.bold)),
           const Spacer(),
@@ -127,13 +127,13 @@ class _OcNetworkCardState extends State<OcNetworkCard> {
             const SizedBox(width: 6),
             Text(kbCount(items),
                 style: TextStyle(
-                    color: Colors.white.withValues(alpha: 0.5), fontSize: 11)),
+                    color: Colors.white.withValues(alpha: 0.5), fontSize: 14)),
           ],
         ]),
         const SizedBox(height: 4),
         Text('LittleSis · Wer sitzt in welchem Vorstand?',
             style: TextStyle(
-                color: Colors.white.withValues(alpha: 0.45), fontSize: 11)),
+                color: Colors.white.withValues(alpha: 0.45), fontSize: 14)),
         const SizedBox(height: 14),
         if (_mode == 'graph' && items.length > 1) ...[
           NetworkCard(
@@ -210,7 +210,7 @@ class _OcNetworkCardState extends State<OcNetworkCard> {
         child: Text(label,
             style: TextStyle(
                 color: active ? _accent : Colors.white60,
-                fontSize: 10,
+                fontSize: 12,
                 fontWeight: FontWeight.w700,
                 letterSpacing: 0.5)),
       ),
@@ -247,7 +247,7 @@ class _OcNetworkCardState extends State<OcNetworkCard> {
                   child: Text(o.officerName,
                       style: const TextStyle(
                           color: Colors.white,
-                          fontSize: 12,
+                          fontSize: 14,
                           fontWeight: FontWeight.w600))),
             ]),
             const SizedBox(height: 6),
@@ -263,19 +263,19 @@ class _OcNetworkCardState extends State<OcNetworkCard> {
                     child: Text(o.position,
                         style: const TextStyle(
                             color: _accent,
-                            fontSize: 9,
+                            fontSize: 12,
                             fontWeight: FontWeight.w700))),
               if (o.companyName.isNotEmpty)
                 Text('@ ${o.companyName}',
                     style: TextStyle(
                         color: Colors.white.withValues(alpha: 0.55),
-                        fontSize: 10)),
+                        fontSize: 12)),
               if (o.startDate.isNotEmpty)
                 Text(
                     'seit ${o.startDate.length > 10 ? o.startDate.substring(0, 10) : o.startDate}',
                     style: TextStyle(
                         color: Colors.white.withValues(alpha: 0.3),
-                        fontSize: 10)),
+                        fontSize: 12)),
             ]),
           ]),
         ),

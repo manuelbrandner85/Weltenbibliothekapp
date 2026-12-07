@@ -365,7 +365,7 @@ class _WebLoginScreenState extends State<WebLoginScreen>
                   textAlign: TextAlign.center,
                   style: TextStyle(
                     color: _gold,
-                    fontSize: 22,
+                    fontSize: 20,
                     fontWeight: FontWeight.bold,
                     letterSpacing: 0,
                   ),
@@ -376,7 +376,7 @@ class _WebLoginScreenState extends State<WebLoginScreen>
                   textAlign: TextAlign.center,
                   style: TextStyle(
                     color: Color(0xFF888888),
-                    fontSize: 13,
+                    fontSize: 14,
                     letterSpacing: 0,
                   ),
                 ),
@@ -411,7 +411,7 @@ class _WebLoginScreenState extends State<WebLoginScreen>
                             'Admin-Zugang erkannt',
                             style: TextStyle(
                               color: _gold,
-                              fontSize: 11,
+                              fontSize: 14,
                               fontWeight: FontWeight.w500,
                             ),
                           ),
@@ -480,7 +480,7 @@ class _WebLoginScreenState extends State<WebLoginScreen>
                                 child: Text(
                                   _errorMessage!,
                                   style: const TextStyle(
-                                      color: Colors.redAccent, fontSize: 13),
+                                      color: Colors.redAccent, fontSize: 14),
                                 ),
                               ),
                             ],
@@ -509,7 +509,7 @@ class _WebLoginScreenState extends State<WebLoginScreen>
                                 child: Text(
                                   _successMessage!,
                                   style: const TextStyle(
-                                      color: Colors.greenAccent, fontSize: 13),
+                                      color: Colors.greenAccent, fontSize: 14),
                                 ),
                               ),
                             ],
@@ -548,7 +548,7 @@ class _WebLoginScreenState extends State<WebLoginScreen>
                               child: const Text(
                                 'Eintreten',
                                 style: TextStyle(
-                                    fontWeight: FontWeight.bold, fontSize: 15),
+                                    fontWeight: FontWeight.bold, fontSize: 16),
                               ),
                             ),
                             if (!_isAdminMode) ...[
@@ -581,7 +581,7 @@ class _WebLoginScreenState extends State<WebLoginScreen>
                 const Text(
                   'Zugang nur für eingeladene Mitglieder',
                   textAlign: TextAlign.center,
-                  style: TextStyle(color: Color(0xFF555555), fontSize: 12),
+                  style: TextStyle(color: Color(0xFF555555), fontSize: 14),
                 ),
               ],
             ),
@@ -595,7 +595,7 @@ class _WebLoginScreenState extends State<WebLoginScreen>
         text,
         style: const TextStyle(
           color: Colors.white60,
-          fontSize: 13,
+          fontSize: 14,
           fontWeight: FontWeight.w500,
         ),
       );
@@ -616,7 +616,7 @@ class _WebLoginScreenState extends State<WebLoginScreen>
         obscureText: obscureText,
         keyboardType: keyboardType,
         onSubmitted: onSubmitted,
-        style: const TextStyle(color: Colors.white, fontSize: 15),
+        style: const TextStyle(color: Colors.white, fontSize: 16),
         decoration: InputDecoration(
           hintText: hint,
           hintStyle: const TextStyle(color: Color(0xFF555555)),

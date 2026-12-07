@@ -85,10 +85,10 @@ class _RelationshipNumerologyScreenState
         flexibleSpace: const WBAppBarWall(world: WBWorld.energie),
         backgroundColor: _accent,
         title: const Row(children: [
-          Text('💕', style: TextStyle(fontSize: 22)),
+          Text('💕', style: TextStyle(fontSize: 20)),
           SizedBox(width: 10),
           Text('Beziehungs-Numerologie',
-              style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18)),
+              style: TextStyle(fontWeight: FontWeight.bold, fontSize: 20)),
         ]),
       ),
       body: _submitted ? _buildResult() : _buildForm(),
@@ -110,7 +110,7 @@ class _RelationshipNumerologyScreenState
           child: const Text(
             'Vergleicht Lebenszahl, Seelen-Drang '
             'und Schicksal/Ausdruck zweier Profile. Beide brauchen Namen + Geburtsdatum.',
-            style: TextStyle(color: Colors.white, fontSize: 13, height: 1.5),
+            style: TextStyle(color: Colors.white, fontSize: 14, height: 1.5),
           ),
         ),
         const SizedBox(height: 18),
@@ -282,7 +282,7 @@ class _RelationshipNumerologyScreenState
               const Text('Synastrie-Score',
                   style: TextStyle(
                       color: Colors.white70,
-                      fontSize: 12,
+                      fontSize: 14,
                       letterSpacing: 0,
                       fontWeight: FontWeight.bold)),
               const SizedBox(height: 8),
@@ -361,7 +361,7 @@ class _RelationshipNumerologyScreenState
           ),
           child: Text(_synastryNote(lifeScore, soulScore, exprScore),
               style: const TextStyle(
-                  color: Colors.white, fontSize: 13, height: 1.6)),
+                  color: Colors.white, fontSize: 14, height: 1.6)),
         ),
         const SizedBox(height: 18),
         SizedBox(
@@ -406,7 +406,7 @@ class _RelationshipNumerologyScreenState
                 Text(title,
                     style: TextStyle(
                         color: accent,
-                        fontSize: 13,
+                        fontSize: 14,
                         fontWeight: FontWeight.w800)),
                 const SizedBox(height: 4),
                 Text(body,
@@ -446,7 +446,7 @@ class _RelationshipNumerologyScreenState
                             fontWeight: FontWeight.bold)),
                     Text(desc,
                         style: const TextStyle(
-                            color: Colors.white70, fontSize: 11)),
+                            color: Colors.white70, fontSize: 14)),
                   ],
                 ),
               ),
@@ -462,7 +462,7 @@ class _RelationshipNumerologyScreenState
             _numberChip(a, _aFirst.text),
             const SizedBox(width: 8),
             const Text('↔',
-                style: TextStyle(color: Colors.white54, fontSize: 18)),
+                style: TextStyle(color: Colors.white54, fontSize: 20)),
             const SizedBox(width: 8),
             _numberChip(b, _bFirst.text),
             const SizedBox(width: 12),
@@ -482,7 +482,7 @@ class _RelationshipNumerologyScreenState
             const SizedBox(height: 10),
             Text(description,
                 style: const TextStyle(
-                    color: Colors.white, fontSize: 12, height: 1.45)),
+                    color: Colors.white, fontSize: 14, height: 1.45)),
           ],
         ],
       ),
@@ -504,12 +504,12 @@ class _RelationshipNumerologyScreenState
           child: Text('$n',
               style: const TextStyle(
                   color: Colors.white,
-                  fontSize: 17,
+                  fontSize: 16,
                   fontWeight: FontWeight.bold)),
         ),
         const SizedBox(height: 2),
         Text(name,
-            style: const TextStyle(color: Colors.white60, fontSize: 9),
+            style: const TextStyle(color: Colors.white60, fontSize: 12),
             overflow: TextOverflow.ellipsis),
       ],
     );

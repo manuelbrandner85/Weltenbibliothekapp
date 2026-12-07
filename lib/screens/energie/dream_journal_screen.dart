@@ -204,7 +204,7 @@ class _DreamJournalScreenState extends State<DreamJournalScreen> {
                       'Noch keine Träume',
                       style: TextStyle(
                           color: Colors.white,
-                          fontSize: 18,
+                          fontSize: 20,
                           fontWeight: FontWeight.bold),
                     ),
                     const SizedBox(height: 8),
@@ -309,7 +309,7 @@ class _DreamJournalScreenState extends State<DreamJournalScreen> {
                       child: const Text('Luzid',
                           style: TextStyle(
                               color: Color(0xFFFFB300),
-                              fontSize: 11,
+                              fontSize: 14,
                               fontWeight: FontWeight.bold)),
                     ),
                 ],
@@ -356,19 +356,19 @@ class _DreamJournalScreenState extends State<DreamJournalScreen> {
                           sym[0].toUpperCase() + sym.substring(1),
                           style: TextStyle(
                               color: accent,
-                              fontSize: 13,
+                              fontSize: 14,
                               fontWeight: FontWeight.bold),
                         ),
                         const SizedBox(height: 4),
                         Text(info['de']!,
                             style: TextStyle(
                                 color: Colors.white.withValues(alpha: 0.8),
-                                fontSize: 12)),
+                                fontSize: 14)),
                         const SizedBox(height: 2),
                         Text('Archetyp: ${info['arch']}',
                             style: TextStyle(
                                 color: Colors.white.withValues(alpha: 0.4),
-                                fontSize: 11)),
+                                fontSize: 14)),
                       ],
                     ),
                   );
@@ -419,7 +419,7 @@ class _DreamJournalScreenState extends State<DreamJournalScreen> {
                 const Text('Traum erfassen',
                     style: TextStyle(
                         color: Colors.white,
-                        fontSize: 18,
+                        fontSize: 20,
                         fontWeight: FontWeight.bold)),
                 const SizedBox(height: 16),
                 TextField(
@@ -459,7 +459,7 @@ class _DreamJournalScreenState extends State<DreamJournalScreen> {
                   subtitle: Text('Ich war mir bewusst, dass ich träume',
                       style: TextStyle(
                           color: Colors.white.withValues(alpha: 0.4),
-                          fontSize: 11)),
+                          fontSize: 14)),
                   value: isLucid,
                   activeColor: accent,
                   onChanged: (v) => setLocal(() => isLucid = v ?? false),
@@ -495,7 +495,7 @@ class _DreamJournalScreenState extends State<DreamJournalScreen> {
                     ),
                     child: const Text('Traum speichern',
                         style: TextStyle(
-                            fontSize: 15, fontWeight: FontWeight.bold)),
+                            fontSize: 16, fontWeight: FontWeight.bold)),
                   ),
                 ),
                 const SizedBox(height: 8),
@@ -575,7 +575,7 @@ class _DreamCard extends StatelessWidget {
                     child: const Text('Luzid',
                         style: TextStyle(
                             color: Color(0xFFFFB300),
-                            fontSize: 10,
+                            fontSize: 12,
                             fontWeight: FontWeight.bold)),
                   ),
               ],
@@ -588,7 +588,7 @@ class _DreamCard extends StatelessWidget {
                 overflow: TextOverflow.ellipsis,
                 style: TextStyle(
                     color: Colors.white.withValues(alpha: 0.55),
-                    fontSize: 12,
+                    fontSize: 14,
                     height: 1.4),
               ),
             ],
@@ -610,7 +610,7 @@ class _DreamCard extends StatelessWidget {
                             sym,
                             style: TextStyle(
                                 color: accent.withValues(alpha: 0.9),
-                                fontSize: 10),
+                                fontSize: 12),
                           ),
                         ))
                     .toList(),
@@ -738,7 +738,7 @@ class _JournalSearchScreenState extends State<_JournalSearchScreen> {
                               overflow: TextOverflow.ellipsis,
                               style: TextStyle(
                                   color: Colors.white.withValues(alpha: 0.65),
-                                  fontSize: 11),
+                                  fontSize: 14),
                             ),
                             isThreeLine: true,
                           );
@@ -754,7 +754,7 @@ class _JournalSearchScreenState extends State<_JournalSearchScreen> {
                                 'HEUTE VOR …',
                                 style: TextStyle(
                                   color: const Color(0xFF9B78FF),
-                                  fontSize: 10,
+                                  fontSize: 12,
                                   fontWeight: FontWeight.w700,
                                   letterSpacing: 0,
                                 ),
@@ -774,7 +774,7 @@ class _JournalSearchScreenState extends State<_JournalSearchScreen> {
                                     style: TextStyle(
                                         color: Colors.white
                                             .withValues(alpha: 0.55),
-                                        fontSize: 11),
+                                        fontSize: 14),
                                   ),
                                 ),
                               ),
@@ -787,7 +787,7 @@ class _JournalSearchScreenState extends State<_JournalSearchScreen> {
                                 'Top Tags',
                                 style: TextStyle(
                                   color: const Color(0xFF9B78FF),
-                                  fontSize: 10,
+                                  fontSize: 12,
                                   fontWeight: FontWeight.w700,
                                   letterSpacing: 0,
                                 ),
@@ -820,7 +820,7 @@ class _JournalSearchScreenState extends State<_JournalSearchScreen> {
                                       '${e.key} · ${e.value}',
                                       style: TextStyle(
                                         color: Colors.white,
-                                        fontSize: 11 + (weight * 3),
+                                        fontSize: 14 + (weight * 3),
                                       ),
                                     ),
                                   ),

@@ -626,7 +626,10 @@ class WBScaffold extends Scaffold {
               : SizedBox.expand(
                   child: DecoratedBox(
                     decoration: WBPageDecoration(world),
-                    child: Align(alignment: Alignment.topLeft, child: body),
+                    child: Align(
+                      alignment: Alignment.topLeft,
+                      child: world == null ? body : _WorldColors(world, body),
+                    ),
                   ),
                 ),
         );
@@ -838,5 +841,33 @@ class WBKnobShape extends SliderComponentShape {
       )
       ..drawCircle(
           center, 2.5, Paint()..color = sliderTheme.thumbColor ?? Colors.white);
+  }
+}
+
+/// Buttons, switches and progress bars of a page take the world's colour.
+class _WorldColors extends StatelessWidget {
+  const _WorldColors(this.world, this.child);
+
+  final WBWorld world;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final color =
+        theme.extension<WBCinematic>()?.palette(world).primary;
+    if (color == null) return child;
+    return Theme(
+      data: theme.copyWith(
+        colorScheme: theme.colorScheme.copyWith(
+          primary: color,
+          onPrimary: ThemeData.estimateBrightnessForColor(color) ==
+                  Brightness.dark
+              ? Colors.white
+              : Colors.black,
+        ),
+      ),
+      child: child,
+    );
   }
 }

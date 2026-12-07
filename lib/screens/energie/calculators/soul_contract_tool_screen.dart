@@ -229,13 +229,13 @@ class _NewContractTabState extends State<_NewContractTab> {
                         Text('Seelenvertrag erstellen',
                             style: TextStyle(
                                 color: Colors.white,
-                                fontSize: 18,
+                                fontSize: 20,
                                 fontWeight: FontWeight.bold)),
                         SizedBox(height: 4),
                         Text(
                             'Vollständiger Geburtsname + Geburtsdatum → Numerologie des Seelenvertrags.',
                             style:
-                                TextStyle(color: Colors.white54, fontSize: 12)),
+                                TextStyle(color: Colors.white54, fontSize: 14)),
                       ],
                     ),
                   ),
@@ -293,7 +293,7 @@ class _NewContractTabState extends State<_NewContractTab> {
                           color: _birthDate == null
                               ? Colors.white54
                               : Colors.white,
-                          fontSize: 15),
+                          fontSize: 16),
                     ),
                   ),
                   const Icon(Icons.chevron_right, color: Colors.white38),
@@ -442,11 +442,11 @@ class _NewContractTabState extends State<_NewContractTab> {
                       enabled: !saving && !saved,
                       maxLines: 3,
                       minLines: 2,
-                      style: const TextStyle(color: Colors.white, fontSize: 13),
+                      style: const TextStyle(color: Colors.white, fontSize: 14),
                       decoration: InputDecoration(
                         hintText: 'Optionale Notiz …',
                         hintStyle: const TextStyle(
-                            color: Colors.white38, fontSize: 13),
+                            color: Colors.white38, fontSize: 14),
                         filled: true,
                         fillColor: Colors.white.withValues(alpha: 0.06),
                         border: WBInsetBorder(
@@ -590,13 +590,13 @@ class _ResultPreview extends StatelessWidget {
             const SizedBox(height: 8),
             Text(
               'Karmische Schulden: ${result.karmicDebts.join(', ')}',
-              style: const TextStyle(color: Colors.orangeAccent, fontSize: 13),
+              style: const TextStyle(color: Colors.orangeAccent, fontSize: 14),
             ),
           ],
           const SizedBox(height: 12),
           const Text(
             'Tippe im nächsten Schritt „Deutung ansehen" für die detaillierten Texte.',
-            style: TextStyle(color: Colors.white54, fontSize: 11),
+            style: TextStyle(color: Colors.white54, fontSize: 14),
           ),
         ],
       ),
@@ -799,13 +799,13 @@ class _HistoryTabState extends State<_HistoryTab> {
                         Text(r['full_name'] as String? ?? '—',
                             style: const TextStyle(
                                 color: Colors.white,
-                                fontSize: 15,
+                                fontSize: 16,
                                 fontWeight: FontWeight.w600)),
                         const SizedBox(height: 2),
                         Text(
                             '${r['birth_date']}  •  ${_formatDate(r['computed_at'] as String)}',
                             style: const TextStyle(
-                                color: Colors.white54, fontSize: 11)),
+                                color: Colors.white54, fontSize: 14)),
                       ],
                     ),
                   ),
@@ -832,7 +832,7 @@ class _HistoryTabState extends State<_HistoryTab> {
                   const SizedBox(height: 10),
                   Text('Karmische Schulden: ${karmic.join(", ")}',
                       style: const TextStyle(
-                          color: Colors.orangeAccent, fontSize: 12)),
+                          color: Colors.orangeAccent, fontSize: 14)),
                 ],
                 if (notes != null && notes.isNotEmpty) ...[
                   const SizedBox(height: 10),
@@ -846,7 +846,7 @@ class _HistoryTabState extends State<_HistoryTab> {
                             color: Colors.white.withValues(alpha: 0.15))),
                     child: Text(notes,
                         style: const TextStyle(
-                            color: Colors.white70, fontSize: 12)),
+                            color: Colors.white70, fontSize: 14)),
                   ),
                 ],
               ],
@@ -879,10 +879,10 @@ class _NumBadge extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         children: [
           Text('$label  ',
-              style: const TextStyle(color: Colors.white70, fontSize: 11)),
+              style: const TextStyle(color: Colors.white70, fontSize: 14)),
           Text('$value',
               style: const TextStyle(
-                  color: _kGold, fontWeight: FontWeight.bold, fontSize: 13)),
+                  color: _kGold, fontWeight: FontWeight.bold, fontSize: 14)),
         ],
       ),
     );
@@ -960,7 +960,7 @@ class _NumbersGuideTabState extends State<_NumbersGuideTab> {
                   label: Text(t.$2,
                       style: TextStyle(
                           color: sel ? Colors.black : Colors.white54,
-                          fontSize: 12)),
+                          fontSize: 14)),
                   selected: sel,
                   selectedColor: _kGold,
                   backgroundColor: Colors.white.withValues(alpha: 0.06),
@@ -1057,13 +1057,13 @@ class _MeaningCard extends StatelessWidget {
                   Text(catLabel,
                       style: TextStyle(
                           color: accent,
-                          fontSize: 11,
+                          fontSize: 14,
                           fontWeight: FontWeight.w600)),
                   const SizedBox(height: 2),
                   Text(title,
                       style: const TextStyle(
                           color: Colors.white,
-                          fontSize: 15,
+                          fontSize: 16,
                           fontWeight: FontWeight.w600)),
                 ],
               ),
@@ -1086,7 +1086,7 @@ class _MeaningCard extends StatelessWidget {
                                 color: accent.withValues(alpha: 0.35))),
                         child: Text('$k',
                             style: const TextStyle(
-                                color: Colors.white70, fontSize: 11)),
+                                color: Colors.white70, fontSize: 14)),
                       ))
                   .toList(),
             ),
@@ -1095,12 +1095,12 @@ class _MeaningCard extends StatelessWidget {
           Text(shortText,
               style: const TextStyle(
                   color: Colors.white,
-                  fontSize: 13,
+                  fontSize: 14,
                   fontStyle: FontStyle.italic)),
           const SizedBox(height: 8),
           Text(deepText,
               style: const TextStyle(
-                  color: Colors.white70, fontSize: 13, height: 1.4)),
+                  color: Colors.white70, fontSize: 14, height: 1.4)),
           if (practice != null && practice.isNotEmpty) ...[
             const SizedBox(height: 10),
             Container(
@@ -1117,12 +1117,12 @@ class _MeaningCard extends StatelessWidget {
                   const Text('Praxis',
                       style: TextStyle(
                           color: Colors.lightGreenAccent,
-                          fontSize: 11,
+                          fontSize: 14,
                           fontWeight: FontWeight.w600)),
                   const SizedBox(height: 4),
                   Text(practice,
                       style: const TextStyle(
-                          color: Colors.white70, fontSize: 12, height: 1.35)),
+                          color: Colors.white70, fontSize: 14, height: 1.35)),
                 ],
               ),
             ),

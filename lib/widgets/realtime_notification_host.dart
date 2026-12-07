@@ -169,7 +169,7 @@ class _NotificationBannerState extends State<_NotificationBanner>
                           style: TextStyle(
                             color: n.accent,
                             fontWeight: FontWeight.w800,
-                            fontSize: 13,
+                            fontSize: 14,
                           ),
                         ),
                         if (n.body.isNotEmpty)

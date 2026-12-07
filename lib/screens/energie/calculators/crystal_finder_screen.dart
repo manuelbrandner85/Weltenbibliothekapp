@@ -151,12 +151,12 @@ class _CrystalFinderScreenState extends State<CrystalFinderScreen> {
         const Text('Was suchst du gerade?',
             style: TextStyle(
                 color: Colors.white,
-                fontSize: 22,
+                fontSize: 20,
                 fontWeight: FontWeight.w900,
                 letterSpacing: 0.5)),
         const SizedBox(height: 6),
         const Text('Wähle das Thema, das gerade am stärksten klopft.',
-            style: TextStyle(color: Colors.white60, fontSize: 13)),
+            style: TextStyle(color: Colors.white60, fontSize: 14)),
         const SizedBox(height: 20),
         Expanded(
           child: GridView.builder(
@@ -238,12 +238,12 @@ class _CrystalFinderScreenState extends State<CrystalFinderScreen> {
         const Text('Welcher Bereich braucht Aufmerksamkeit?',
             style: TextStyle(
                 color: Colors.white,
-                fontSize: 22,
+                fontSize: 20,
                 fontWeight: FontWeight.w900,
                 letterSpacing: 0.5)),
         const SizedBox(height: 6),
         const Text('Du kannst auch überspringen, wenn unklar.',
-            style: TextStyle(color: Colors.white60, fontSize: 13)),
+            style: TextStyle(color: Colors.white60, fontSize: 14)),
         const SizedBox(height: 20),
         Expanded(
           child: ListView.builder(
@@ -283,7 +283,7 @@ class _CrystalFinderScreenState extends State<CrystalFinderScreen> {
                       Text(name,
                           style: const TextStyle(
                               color: Colors.white,
-                              fontSize: 15,
+                              fontSize: 16,
                               fontWeight: FontWeight.w700)),
                       const Spacer(),
                       if (sel) Icon(Icons.check_circle, color: color, size: 18),
@@ -338,12 +338,12 @@ class _CrystalFinderScreenState extends State<CrystalFinderScreen> {
         const Text('Welche Energie zieht dich gerade?',
             style: TextStyle(
                 color: Colors.white,
-                fontSize: 22,
+                fontSize: 20,
                 fontWeight: FontWeight.w900,
                 letterSpacing: 0.5)),
         const SizedBox(height: 6),
         const Text('Optional. Hilft die Empfehlung zu verfeinern.',
-            style: TextStyle(color: Colors.white60, fontSize: 13)),
+            style: TextStyle(color: Colors.white60, fontSize: 14)),
         const SizedBox(height: 20),
         Expanded(
           child: GridView.builder(
@@ -381,7 +381,7 @@ class _CrystalFinderScreenState extends State<CrystalFinderScreen> {
                       Text(name,
                           style: const TextStyle(
                               color: Colors.white,
-                              fontSize: 15,
+                              fontSize: 16,
                               fontWeight: FontWeight.w700)),
                     ],
                   ),
@@ -469,7 +469,7 @@ class _CrystalFinderScreenState extends State<CrystalFinderScreen> {
         child: Text(text,
             style: const TextStyle(
                 color: Color(0xFFCE93D8),
-                fontSize: 11,
+                fontSize: 14,
                 fontWeight: FontWeight.w700)),
       );
 
@@ -511,7 +511,7 @@ class _CrystalFinderScreenState extends State<CrystalFinderScreen> {
                     child: Text('$rank',
                         style: const TextStyle(
                             color: Colors.white,
-                            fontSize: 13,
+                            fontSize: 14,
                             fontWeight: FontWeight.w900)),
                   ),
                   const SizedBox(width: 10),
@@ -524,7 +524,7 @@ class _CrystalFinderScreenState extends State<CrystalFinderScreen> {
                         Text(c.name,
                             style: const TextStyle(
                                 color: Colors.white,
-                                fontSize: 15,
+                                fontSize: 16,
                                 fontWeight: FontWeight.w800)),
                         Text(
                           [c.chakra, c.element]
@@ -532,7 +532,7 @@ class _CrystalFinderScreenState extends State<CrystalFinderScreen> {
                               .join(' · '),
                           style: TextStyle(
                               color: c.displayColor,
-                              fontSize: 11,
+                              fontSize: 14,
                               fontWeight: FontWeight.w600),
                         ),
                       ],
@@ -542,7 +542,7 @@ class _CrystalFinderScreenState extends State<CrystalFinderScreen> {
                 const SizedBox(height: 10),
                 Text(c.spiritualEffect,
                     style: const TextStyle(
-                        color: Colors.white, fontSize: 13, height: 1.5)),
+                        color: Colors.white, fontSize: 14, height: 1.5)),
                 if (c.howToUse.isNotEmpty) ...[
                   const SizedBox(height: 8),
                   Container(
@@ -562,7 +562,7 @@ class _CrystalFinderScreenState extends State<CrystalFinderScreen> {
                           child: Text(c.howToUse,
                               style: const TextStyle(
                                   color: Colors.white70,
-                                  fontSize: 12,
+                                  fontSize: 14,
                                   height: 1.4)),
                         ),
                       ],

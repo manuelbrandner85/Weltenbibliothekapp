@@ -253,17 +253,7 @@ class _EuParliamentTrackerScreenState extends State<EuParliamentTrackerScreen> {
       extendBodyBehindAppBar: true,
       appBar: WBGlassAppBar(
         world: WBWorld.materie,
-        titleWidget: ShaderMask(
-          shaderCallback: (r) => const LinearGradient(
-            colors: [_accent, _primary],
-          ).createShader(r),
-          child: const Text('EU-Parlament',
-              style: TextStyle(
-                  color: Colors.white,
-                  fontSize: 14,
-                  fontWeight: FontWeight.w900,
-                  letterSpacing: 0)),
-        ),
+        title: 'EU-Parlament',
         actions: [
           if (_alignments.isNotEmpty)
             Stack(clipBehavior: Clip.none, children: [
@@ -285,7 +275,7 @@ class _EuParliamentTrackerScreenState extends State<EuParliamentTrackerScreen> {
                   child: Text('${_alignments.length}',
                       style: const TextStyle(
                           color: Colors.white,
-                          fontSize: 8,
+                          fontSize: 12,
                           fontWeight: FontWeight.bold)),
                 ),
               ),
@@ -350,7 +340,7 @@ class _EuParliamentTrackerScreenState extends State<EuParliamentTrackerScreen> {
             child: Text(label,
                 style: TextStyle(
                     color: sel ? Colors.white : Colors.white60,
-                    fontSize: 12,
+                    fontSize: 14,
                     fontWeight: FontWeight.w700))),
       ),
     );
@@ -362,7 +352,7 @@ class _EuParliamentTrackerScreenState extends State<EuParliamentTrackerScreen> {
         padding: const EdgeInsets.fromLTRB(14, 0, 14, 6),
         child: TextField(
           controller: _searchCtrl,
-          style: const TextStyle(color: Colors.white, fontSize: 13),
+          style: const TextStyle(color: Colors.white, fontSize: 14),
           onSubmitted: (_) => _searchVotes(),
           decoration: InputDecoration(
             hintText: 'Titel auf Englisch suchen, z. B. climate, migration',
@@ -413,7 +403,7 @@ class _EuParliamentTrackerScreenState extends State<EuParliamentTrackerScreen> {
           child: Text(label,
               style: TextStyle(
                   color: sel ? Colors.white : Colors.white60,
-                  fontSize: 10,
+                  fontSize: 12,
                   fontWeight: FontWeight.w600)),
         ),
       ),
@@ -444,7 +434,7 @@ class _EuParliamentTrackerScreenState extends State<EuParliamentTrackerScreen> {
     return Column(children: [
       const SizedBox(height: 6),
       Text('${_votes.length} von $_total Abstimmungen geladen',
-          style: const TextStyle(color: Colors.white60, fontSize: 12)),
+          style: const TextStyle(color: Colors.white60, fontSize: 14)),
       if (_moreFailed)
         KbUnavailable(onRetry: _loadMore, busy: _loadingMore)
       else if (_hasNext)
@@ -490,18 +480,18 @@ class _EuParliamentTrackerScreenState extends State<EuParliamentTrackerScreen> {
                   style: TextStyle(
                       color:
                           v.isAdopted ? Colors.greenAccent : Colors.redAccent,
-                      fontSize: 9,
+                      fontSize: 12,
                       fontWeight: FontWeight.bold)),
             ),
             const Spacer(),
             Text(v.fmtDate,
-                style: const TextStyle(color: Colors.white54, fontSize: 10)),
+                style: const TextStyle(color: Colors.white54, fontSize: 12)),
           ]),
           const SizedBox(height: 8),
           Text(v.title,
               style: const TextStyle(
                   color: Colors.white,
-                  fontSize: 13,
+                  fontSize: 14,
                   fontWeight: FontWeight.w600,
                   height: 1.4)),
           if (v.total != null) ...[
@@ -531,7 +521,7 @@ class _EuParliamentTrackerScreenState extends State<EuParliamentTrackerScreen> {
                           ),
                           child: Text(c,
                               style: const TextStyle(
-                                  color: Colors.white60, fontSize: 9)),
+                                  color: Colors.white60, fontSize: 12)),
                         ))
                     .toList()),
           ],
@@ -590,18 +580,18 @@ class _EuParliamentTrackerScreenState extends State<EuParliamentTrackerScreen> {
         Text('$f',
             style: const TextStyle(
                 color: Colors.green,
-                fontSize: 11,
+                fontSize: 14,
                 fontWeight: FontWeight.bold)),
         const Spacer(),
         Text('$ab',
             style: const TextStyle(
                 color: Colors.white54,
-                fontSize: 11,
+                fontSize: 14,
                 fontWeight: FontWeight.bold)),
         const Spacer(),
         Text('$a',
             style: const TextStyle(
-                color: Colors.red, fontSize: 11, fontWeight: FontWeight.bold)),
+                color: Colors.red, fontSize: 14, fontWeight: FontWeight.bold)),
       ]),
       const SizedBox(height: 3),
       SizedBox(
@@ -628,7 +618,7 @@ class _EuParliamentTrackerScreenState extends State<EuParliamentTrackerScreen> {
       ),
       const SizedBox(height: 2),
       Text('$total Stimmen',
-          style: const TextStyle(color: Colors.white38, fontSize: 9)),
+          style: const TextStyle(color: Colors.white38, fontSize: 12)),
     ]);
   }
 
@@ -707,11 +697,11 @@ class _EuParliamentTrackerScreenState extends State<EuParliamentTrackerScreen> {
                           Text(m.fullName,
                               style: const TextStyle(
                                   color: Colors.white,
-                                  fontSize: 13,
+                                  fontSize: 14,
                                   fontWeight: FontWeight.w600)),
                           Text('${m.country ?? "?"} · ${m.group ?? "?"}',
                               style: const TextStyle(
-                                  color: Colors.white54, fontSize: 11)),
+                                  color: Colors.white54, fontSize: 14)),
                         ]),
                   ),
                   IconButton(
@@ -749,7 +739,7 @@ class _EuParliamentTrackerScreenState extends State<EuParliamentTrackerScreen> {
           child: Text(label,
               style: TextStyle(
                   color: sel ? Colors.white : Colors.white60,
-                  fontSize: 10,
+                  fontSize: 12,
                   fontWeight: FontWeight.w600)),
         ),
       ),
@@ -788,7 +778,7 @@ class _EuParliamentTrackerScreenState extends State<EuParliamentTrackerScreen> {
             const Text('Deine Werte-Markierungen',
                 style: TextStyle(
                     color: _accent,
-                    fontSize: 12,
+                    fontSize: 14,
                     letterSpacing: 0,
                     fontWeight: FontWeight.w700),
                 textAlign: TextAlign.center),
@@ -801,7 +791,7 @@ class _EuParliamentTrackerScreenState extends State<EuParliamentTrackerScreen> {
                         fontSize: 32,
                         fontWeight: FontWeight.bold)),
                 const Text('dafür',
-                    style: TextStyle(color: Colors.white60, fontSize: 11)),
+                    style: TextStyle(color: Colors.white60, fontSize: 14)),
               ]),
               Column(children: [
                 Text('$noCount',
@@ -810,7 +800,7 @@ class _EuParliamentTrackerScreenState extends State<EuParliamentTrackerScreen> {
                         fontSize: 32,
                         fontWeight: FontWeight.bold)),
                 const Text('dagegen',
-                    style: TextStyle(color: Colors.white60, fontSize: 11)),
+                    style: TextStyle(color: Colors.white60, fontSize: 14)),
               ]),
             ]),
             const SizedBox(height: 18),
@@ -818,7 +808,7 @@ class _EuParliamentTrackerScreenState extends State<EuParliamentTrackerScreen> {
               'Deine 👍/👎-Markierungen bleiben auf diesem Gerät.',
               style: TextStyle(
                   color: Colors.white70,
-                  fontSize: 11,
+                  fontSize: 14,
                   height: 1.5,
                   fontStyle: FontStyle.italic),
               textAlign: TextAlign.center,
@@ -827,7 +817,7 @@ class _EuParliamentTrackerScreenState extends State<EuParliamentTrackerScreen> {
             const Text('Markierte Votes',
                 style: TextStyle(
                     color: _accent,
-                    fontSize: 10,
+                    fontSize: 12,
                     letterSpacing: 0,
                     fontWeight: FontWeight.w700)),
             const SizedBox(height: 8),
@@ -849,12 +839,12 @@ class _EuParliamentTrackerScreenState extends State<EuParliamentTrackerScreen> {
                 ),
                 child: Row(children: [
                   Text(e.value > 0 ? '👍' : '👎',
-                      style: const TextStyle(fontSize: 18)),
+                      style: const TextStyle(fontSize: 20)),
                   const SizedBox(width: 8),
                   Expanded(
                       child: Text(vote.title,
                           style: const TextStyle(
-                              color: Colors.white, fontSize: 12),
+                              color: Colors.white, fontSize: 14),
                           maxLines: 2,
                           overflow: TextOverflow.ellipsis)),
                   IconButton(

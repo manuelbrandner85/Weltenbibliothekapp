@@ -79,10 +79,10 @@ class _TarotSpreadsScreenState extends State<TarotSpreadsScreen> {
         flexibleSpace: const WBAppBarWall(world: WBWorld.energie),
         backgroundColor: _accent,
         title: const Row(children: [
-          Text('🔮', style: TextStyle(fontSize: 22)),
+          Text('🔮', style: TextStyle(fontSize: 20)),
           SizedBox(width: 10),
           Text('Tarot-Legesysteme',
-              style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18)),
+              style: TextStyle(fontWeight: FontWeight.bold, fontSize: 20)),
         ]),
       ),
       body: ListView(
@@ -177,12 +177,12 @@ class _TarotSpreadsScreenState extends State<TarotSpreadsScreen> {
                     Text('${s.positions.length} Karten',
                         style: TextStyle(
                             color: const Color(0xFFA982E9),
-                            fontSize: 11,
+                            fontSize: 14,
                             fontWeight: FontWeight.w600)),
                     const SizedBox(height: 4),
                     Text(s.description,
                         style: const TextStyle(
-                            color: Colors.white70, fontSize: 12, height: 1.4)),
+                            color: Colors.white70, fontSize: 14, height: 1.4)),
                   ],
                 ),
               ),
@@ -265,7 +265,7 @@ class _SpreadViewState extends State<_SpreadView> {
           const SizedBox(width: 10),
           Text(widget.spread.name,
               style:
-                  const TextStyle(fontWeight: FontWeight.bold, fontSize: 18)),
+                  const TextStyle(fontWeight: FontWeight.bold, fontSize: 20)),
         ]),
         actions: [
           IconButton(
@@ -322,7 +322,7 @@ class _SpreadViewState extends State<_SpreadView> {
                     Text(pos,
                         style: TextStyle(
                             color: const Color(0xFFA982E9),
-                            fontSize: 10,
+                            fontSize: 12,
                             letterSpacing: 0,
                             fontWeight: FontWeight.bold)),
                     const SizedBox(height: 2),
@@ -334,7 +334,7 @@ class _SpreadViewState extends State<_SpreadView> {
                     const SizedBox(height: 4),
                     Text(c.meaning,
                         style: const TextStyle(
-                            color: Colors.white70, fontSize: 12, height: 1.5)),
+                            color: Colors.white70, fontSize: 14, height: 1.5)),
                   ],
                 ),
               ),

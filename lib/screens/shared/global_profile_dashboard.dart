@@ -158,13 +158,13 @@ class _GlobalProfileDashboardState extends State<GlobalProfileDashboard> {
                         username.isNotEmpty ? username : 'Forscher',
                         style: const TextStyle(
                             color: Colors.white,
-                            fontSize: 18,
+                            fontSize: 20,
                             fontWeight: FontWeight.bold),
                       ),
                       const SizedBox(height: 2),
                       Text('Globales Level $globalLevel · $totalXp XP',
                           style: const TextStyle(
-                              color: Colors.white54, fontSize: 13)),
+                              color: Colors.white54, fontSize: 14)),
                     ],
                   ),
                 ),
@@ -194,13 +194,13 @@ class _GlobalProfileDashboardState extends State<GlobalProfileDashboard> {
                       'Meine Bibliothek',
                       style: TextStyle(
                         color: Colors.white,
-                        fontSize: 15,
+                        fontSize: 16,
                         fontWeight: FontWeight.w600,
                       ),
                     ),
                   ),
                   const Text('Gespeichert & Verlauf',
-                      style: TextStyle(color: Colors.white38, fontSize: 12)),
+                      style: TextStyle(color: Colors.white38, fontSize: 14)),
                   const SizedBox(width: 6),
                   const Icon(Icons.chevron_right_rounded,
                       color: Colors.white24),
@@ -254,13 +254,13 @@ class _GlobalProfileDashboardState extends State<GlobalProfileDashboard> {
               ),
               child: Row(
                 children: [
-                  const Text('🧭', style: TextStyle(fontSize: 18)),
+                  const Text('🧭', style: TextStyle(fontSize: 20)),
                   const SizedBox(width: 10),
                   Expanded(
                     child: Text(
                       'Noch $_totalOpen offene Themen warten auf dich.',
                       style:
-                          const TextStyle(color: Colors.white70, fontSize: 13),
+                          const TextStyle(color: Colors.white70, fontSize: 14),
                     ),
                   ),
                 ],
@@ -322,9 +322,9 @@ class _GlobalProfileDashboardState extends State<GlobalProfileDashboard> {
           const SizedBox(height: 6),
           Text(value,
               style: TextStyle(
-                  color: color, fontSize: 18, fontWeight: FontWeight.bold)),
+                  color: color, fontSize: 20, fontWeight: FontWeight.bold)),
           Text(label,
-              style: const TextStyle(color: Colors.white54, fontSize: 11)),
+              style: const TextStyle(color: Colors.white54, fontSize: 14)),
         ],
       ),
     );
@@ -354,7 +354,7 @@ class _GlobalProfileDashboardState extends State<GlobalProfileDashboard> {
                         fontSize: 14)),
               ),
               Text('Lvl ${p.level} · ${p.totalXp} XP',
-                  style: const TextStyle(color: Colors.white54, fontSize: 12)),
+                  style: const TextStyle(color: Colors.white54, fontSize: 14)),
             ],
           ),
           const SizedBox(height: 8),
@@ -382,7 +382,7 @@ class _GlobalProfileDashboardState extends State<GlobalProfileDashboard> {
                 Text(
                   'Gelesen ${_kStats[world]!['read'] ?? 0}/${_kStats[world]!['total'] ?? 0}'
                   '  ·  ${_kStats[world]!['unread'] ?? 0} offen',
-                  style: const TextStyle(color: Colors.white54, fontSize: 11),
+                  style: const TextStyle(color: Colors.white54, fontSize: 14),
                 ),
               ],
             ),
@@ -411,7 +411,7 @@ class _GlobalProfileDashboardState extends State<GlobalProfileDashboard> {
             maxLines: 2,
             textAlign: TextAlign.center,
             overflow: TextOverflow.ellipsis,
-            style: const TextStyle(color: Colors.white70, fontSize: 9),
+            style: const TextStyle(color: Colors.white70, fontSize: 12),
           ),
         ],
       ),

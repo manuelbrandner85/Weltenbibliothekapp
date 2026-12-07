@@ -238,7 +238,7 @@ class _AndroidVoiceRecorderState extends State<AndroidVoiceRecorder>
             _isRecording ? 'Aufnahme läuft...' : 'Sprachnachricht',
             style: const TextStyle(
               color: Colors.white,
-              fontSize: 18,
+              fontSize: 20,
               fontWeight: FontWeight.bold,
             ),
           ),
@@ -302,7 +302,7 @@ class _AndroidVoiceRecorderState extends State<AndroidVoiceRecorder>
               'Max 60 Sekunden',
               style: TextStyle(
                 color: Colors.white.withValues(alpha: 0.4),
-                fontSize: 12,
+                fontSize: 14,
               ),
             )
           else if (!_isRecorderInitialized)

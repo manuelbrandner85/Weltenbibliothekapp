@@ -302,17 +302,7 @@ class _ShamanicGuidedJourneyScreenState
       extendBodyBehindAppBar: true,
       appBar: WBGlassAppBar(
         world: WBWorld.energie,
-        titleWidget: ShaderMask(
-          shaderCallback: (r) => LinearGradient(
-            colors: [_gold, _world.color],
-          ).createShader(r),
-          child: const Text('Schamanische Reise',
-              style: TextStyle(
-                  color: Colors.white,
-                  fontSize: 13,
-                  fontWeight: FontWeight.w900,
-                  letterSpacing: 0)),
-        ),
+        title: 'Schamanische Reise',
         actions: [
           if (_phase == _Phase.complete)
             IconButton(
@@ -407,7 +397,7 @@ class _ShamanicGuidedJourneyScreenState
                     const Text('Frage an den Geist',
                         style: TextStyle(
                             color: _gold,
-                            fontSize: 10,
+                            fontSize: 12,
                             letterSpacing: 0,
                             fontWeight: FontWeight.w700)),
                     const SizedBox(height: 8),
@@ -423,7 +413,7 @@ class _ShamanicGuidedJourneyScreenState
                         filled: true,
                         fillColor: Colors.white.withValues(alpha: 0.05),
                         counterStyle:
-                            const TextStyle(color: Colors.white24, fontSize: 9),
+                            const TextStyle(color: Colors.white24, fontSize: 12),
                         border: WBInsetBorder(
                             borderRadius: BorderRadius.circular(12),
                             borderSide: BorderSide.none),
@@ -438,7 +428,7 @@ class _ShamanicGuidedJourneyScreenState
         const Text('Wähle deine Welt',
             style: TextStyle(
                 color: _gold,
-                fontSize: 11,
+                fontSize: 14,
                 letterSpacing: 0,
                 fontWeight: FontWeight.w700),
             textAlign: TextAlign.center),
@@ -460,7 +450,7 @@ class _ShamanicGuidedJourneyScreenState
               child: Text(
                 'Sicherheit · Der "Zurück ins Hier"-Button bringt dich jederzeit zurück. Verlasse eine Reise, wenn sie unangenehm wird.',
                 style:
-                    TextStyle(color: Colors.white70, fontSize: 11, height: 1.4),
+                    TextStyle(color: Colors.white70, fontSize: 14, height: 1.4),
               ),
             ),
           ]),
@@ -468,7 +458,7 @@ class _ShamanicGuidedJourneyScreenState
         if (_error != null) ...[
           const SizedBox(height: 10),
           Text(_error!,
-              style: const TextStyle(color: Colors.redAccent, fontSize: 12),
+              style: const TextStyle(color: Colors.redAccent, fontSize: 14),
               textAlign: TextAlign.center),
         ],
       ],
@@ -521,12 +511,12 @@ class _ShamanicGuidedJourneyScreenState
                       Text(w.label,
                           style: const TextStyle(
                               color: Colors.white,
-                              fontSize: 15,
+                              fontSize: 16,
                               fontWeight: FontWeight.bold)),
                       const SizedBox(height: 3),
                       Text(w.description,
                           style: const TextStyle(
-                              color: Colors.white60, fontSize: 11, height: 1.3),
+                              color: Colors.white60, fontSize: 14, height: 1.3),
                           maxLines: 3),
                     ]),
               ),
@@ -577,7 +567,7 @@ class _ShamanicGuidedJourneyScreenState
         const Text('Der Pfad öffnet sich',
             style: TextStyle(
                 color: Colors.white54,
-                fontSize: 12,
+                fontSize: 14,
                 fontStyle: FontStyle.italic)),
       ]),
     );
@@ -613,7 +603,7 @@ class _ShamanicGuidedJourneyScreenState
         Text(label,
             style: TextStyle(
                 color: _gold,
-                fontSize: 11,
+                fontSize: 14,
                 letterSpacing: 0,
                 fontWeight: FontWeight.w800)),
         const SizedBox(height: 16),
@@ -643,7 +633,7 @@ class _ShamanicGuidedJourneyScreenState
                   text,
                   style: const TextStyle(
                     color: Colors.white,
-                    fontSize: 15,
+                    fontSize: 16,
                     height: 1.8,
                   ),
                 ),
@@ -704,7 +694,7 @@ class _ShamanicGuidedJourneyScreenState
             child: const Text('Reise vollendet',
                 style: TextStyle(
                     color: Colors.white,
-                    fontSize: 22,
+                    fontSize: 20,
                     fontWeight: FontWeight.w900,
                     letterSpacing: 0)),
           ),
@@ -712,7 +702,7 @@ class _ShamanicGuidedJourneyScreenState
           const Text('Du bist zurück. Atme tief, fühle den Boden unter dir.',
               style: TextStyle(
                   color: Colors.white70,
-                  fontSize: 13,
+                  fontSize: 14,
                   fontStyle: FontStyle.italic),
               textAlign: TextAlign.center),
           const SizedBox(height: 24),
@@ -784,7 +774,7 @@ class _ShamanicGuidedJourneyScreenState
             const Text('Reise-Verlauf',
                 style: TextStyle(
                     color: _gold,
-                    fontSize: 12,
+                    fontSize: 14,
                     letterSpacing: 0,
                     fontWeight: FontWeight.w700),
                 textAlign: TextAlign.center),
@@ -818,19 +808,19 @@ class _ShamanicGuidedJourneyScreenState
                           Text(w.label,
                               style: TextStyle(
                                   color: w.color,
-                                  fontSize: 12,
+                                  fontSize: 14,
                                   fontWeight: FontWeight.w700)),
                           const Spacer(),
                           Text(_fmt(h.createdAt),
                               style: const TextStyle(
-                                  color: Colors.white38, fontSize: 10)),
+                                  color: Colors.white38, fontSize: 12)),
                         ]),
                         if (h.question.isNotEmpty) ...[
                           const SizedBox(height: 4),
                           Text('"${h.question}"',
                               style: const TextStyle(
                                   color: Colors.white70,
-                                  fontSize: 11,
+                                  fontSize: 14,
                                   fontStyle: FontStyle.italic),
                               maxLines: 2,
                               overflow: TextOverflow.ellipsis),

@@ -34,7 +34,7 @@ class ChatOnlineIndicator extends StatelessWidget {
               '$count',
               style: TextStyle(
                 color: textColor,
-                fontSize: 12,
+                fontSize: 14,
                 fontWeight: FontWeight.w600,
               ),
             ),

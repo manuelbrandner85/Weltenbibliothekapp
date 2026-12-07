@@ -295,7 +295,7 @@ class _ControlBar extends StatelessWidget {
                                     unread > 99 ? '99+' : '$unread',
                                     style: const TextStyle(
                                       color: Colors.white,
-                                      fontSize: 10,
+                                      fontSize: 12,
                                       fontWeight: FontWeight.bold,
                                     ),
                                     textAlign: TextAlign.center,
@@ -479,7 +479,7 @@ class _MoreActionTile extends StatelessWidget {
                         badgeCount > 9 ? '9+' : '$badgeCount',
                         style: const TextStyle(
                             color: Colors.white,
-                            fontSize: 9,
+                            fontSize: 12,
                             fontWeight: FontWeight.bold),
                       ),
                     ),
@@ -499,7 +499,7 @@ class _MoreActionTile extends StatelessWidget {
                       color: !enabled
                           ? WbDesign.textDisabled
                           : (active ? accent : Colors.white),
-                      fontSize: 15,
+                      fontSize: 16,
                       fontWeight: FontWeight.w600,
                     ),
                   ),
@@ -512,7 +512,7 @@ class _MoreActionTile extends StatelessWidget {
                       color: !enabled
                           ? WbDesign.textDisabled
                           : WbDesign.textSecondary,
-                      fontSize: 12,
+                      fontSize: 14,
                     ),
                   ),
                 ],
@@ -584,7 +584,7 @@ void _showReactionsPicker(
                   Text('Reaktion senden',
                       style: const TextStyle(
                         color: Colors.white,
-                        fontSize: 15,
+                        fontSize: 16,
                         fontWeight: FontWeight.w700,
                       )),
                 ],

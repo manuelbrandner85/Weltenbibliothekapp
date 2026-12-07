@@ -113,10 +113,10 @@ class _CrystalPhotoIdScreenState extends State<CrystalPhotoIdScreen> {
         flexibleSpace: const WBAppBarWall(world: WBWorld.energie),
         backgroundColor: _accent,
         title: const Row(children: [
-          Text('💎', style: TextStyle(fontSize: 22)),
+          Text('💎', style: TextStyle(fontSize: 20)),
           SizedBox(width: 10),
           Text('Foto-Stein-Erkennung',
-              style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18)),
+              style: TextStyle(fontWeight: FontWeight.bold, fontSize: 20)),
         ]),
       ),
       body: SafeArea(
@@ -137,7 +137,7 @@ class _CrystalPhotoIdScreenState extends State<CrystalPhotoIdScreen> {
                   'Fotografiere einen Kristall — KI-Vision identifiziert ihn anhand '
                   'von Farbe, Glanz, Form und Bruch. Bei Unsicherheit: 2-3 Kandidaten.',
                   style:
-                      TextStyle(color: Colors.white, fontSize: 13, height: 1.5),
+                      TextStyle(color: Colors.white, fontSize: 14, height: 1.5),
                 ),
               ),
               const SizedBox(height: 16),
@@ -219,7 +219,7 @@ class _CrystalPhotoIdScreenState extends State<CrystalPhotoIdScreen> {
                     label: Text(
                         _analyzing ? 'KI analysiert…' : 'STEIN IDENTIFIZIEREN',
                         style: const TextStyle(
-                            fontSize: 15,
+                            fontSize: 16,
                             fontWeight: FontWeight.bold,
                             letterSpacing: 0)),
                     style: ElevatedButton.styleFrom(
@@ -252,7 +252,7 @@ class _CrystalPhotoIdScreenState extends State<CrystalPhotoIdScreen> {
                         Text('KI-Identifikation',
                             style: TextStyle(
                                 color: Color(0xFF7C4DFF),
-                                fontSize: 11,
+                                fontSize: 14,
                                 letterSpacing: 0,
                                 fontWeight: FontWeight.bold)),
                       ]),
@@ -279,7 +279,7 @@ class _CrystalPhotoIdScreenState extends State<CrystalPhotoIdScreen> {
                     Expanded(
                       child: Text(_error!,
                           style: const TextStyle(
-                              color: Colors.white, fontSize: 13, height: 1.5)),
+                              color: Colors.white, fontSize: 14, height: 1.5)),
                     ),
                   ]),
                 ),

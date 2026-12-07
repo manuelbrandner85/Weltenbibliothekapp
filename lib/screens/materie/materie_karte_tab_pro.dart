@@ -416,7 +416,7 @@ class _MaterieKarteTabProState extends State<MaterieKarteTabPro>
                                       Text('Suchen…',
                                           style: TextStyle(
                                               color: Colors.white70,
-                                              fontSize: 12)),
+                                              fontSize: 14)),
                                       SizedBox(width: 6),
                                       Icon(Icons.expand_more,
                                           color: Colors.white70, size: 16),
@@ -617,7 +617,7 @@ class _MaterieKarteTabProState extends State<MaterieKarteTabPro>
               labelStyle: TextStyle(
                 color: Colors.white,
                 fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
-                fontSize: 13,
+                fontSize: 14,
               ),
               side: BorderSide(
                 color: isSelected ? Colors.white : color.withValues(alpha: 0.5),
@@ -693,7 +693,7 @@ class _MaterieKarteTabProState extends State<MaterieKarteTabPro>
                             Text(
                               location.name,
                               style: const TextStyle(
-                                fontSize: 18,
+                                fontSize: 20,
                                 fontWeight: FontWeight.bold,
                                 color: Colors.white,
                               ),
@@ -702,7 +702,7 @@ class _MaterieKarteTabProState extends State<MaterieKarteTabPro>
                             Text(
                               _getCategoryName(location.category),
                               style: TextStyle(
-                                fontSize: 12,
+                                fontSize: 14,
                                 color: _getCategoryColor(location.category),
                                 fontWeight: FontWeight.w600,
                               ),
@@ -881,7 +881,7 @@ class _MaterieKarteTabProState extends State<MaterieKarteTabPro>
           Text(
             location.detailedInfo,
             style: TextStyle(
-              fontSize: 13,
+              fontSize: 14,
               color: Colors.white.withValues(alpha: 0.8),
               height: 1.6,
             ),
@@ -911,7 +911,7 @@ class _MaterieKarteTabProState extends State<MaterieKarteTabPro>
                 child: Text(
                   keyword,
                   style: TextStyle(
-                    fontSize: 12,
+                    fontSize: 14,
                     color: Colors.white.withValues(alpha: 0.8),
                   ),
                 ),
@@ -926,7 +926,7 @@ class _MaterieKarteTabProState extends State<MaterieKarteTabPro>
           Text(
             'Quellen:',
             style: TextStyle(
-              fontSize: 13,
+              fontSize: 14,
               color: Colors.white.withValues(alpha: 0.9),
               fontWeight: FontWeight.bold,
             ),
@@ -937,7 +937,7 @@ class _MaterieKarteTabProState extends State<MaterieKarteTabPro>
                 child: Text(
                   '• $source',
                   style: TextStyle(
-                    fontSize: 12,
+                    fontSize: 14,
                     color: Colors.white.withValues(alpha: 0.6),
                   ),
                 ),
@@ -964,7 +964,7 @@ class _MaterieKarteTabProState extends State<MaterieKarteTabPro>
             CircularProgressIndicator(color: Colors.red, strokeWidth: 2),
             SizedBox(height: 12),
             Text('Suche Bilder…',
-                style: TextStyle(color: Colors.white54, fontSize: 12)),
+                style: TextStyle(color: Colors.white54, fontSize: 14)),
           ],
         ),
       );
@@ -1005,7 +1005,7 @@ class _MaterieKarteTabProState extends State<MaterieKarteTabPro>
               location.name,
               style: TextStyle(
                 color: Colors.white.withValues(alpha: 0.5),
-                fontSize: 12,
+                fontSize: 14,
               ),
             ),
           ],
@@ -1086,7 +1086,7 @@ class _MaterieKarteTabProState extends State<MaterieKarteTabPro>
                   ),
                   child: Text(
                     '${_imagePage + 1} / ${allImages.length}',
-                    style: const TextStyle(color: Colors.white, fontSize: 11),
+                    style: const TextStyle(color: Colors.white, fontSize: 14),
                   ),
                 ),
               ),
@@ -1166,7 +1166,7 @@ class _MaterieKarteTabProState extends State<MaterieKarteTabPro>
             CircularProgressIndicator(color: Colors.red, strokeWidth: 2),
             SizedBox(height: 12),
             Text('Suche Videos…',
-                style: TextStyle(color: Colors.white54, fontSize: 12)),
+                style: TextStyle(color: Colors.white54, fontSize: 14)),
           ],
         ),
       );
@@ -1182,7 +1182,7 @@ class _MaterieKarteTabProState extends State<MaterieKarteTabPro>
             WBEmptyText(
               'Keine Videos verfügbar',
               style: TextStyle(
-                  color: Colors.white.withValues(alpha: 0.4), fontSize: 13),
+                  color: Colors.white.withValues(alpha: 0.4), fontSize: 14),
             ),
           ],
         ),
@@ -1255,7 +1255,7 @@ class _MaterieKarteTabProState extends State<MaterieKarteTabPro>
                         video.title,
                         style: const TextStyle(
                             color: Colors.white,
-                            fontSize: 12,
+                            fontSize: 14,
                             fontWeight: FontWeight.w600),
                         maxLines: 2,
                         overflow: TextOverflow.ellipsis,
@@ -1270,7 +1270,7 @@ class _MaterieKarteTabProState extends State<MaterieKarteTabPro>
                             child: Text(
                               video.channel,
                               style: const TextStyle(
-                                  color: Colors.white38, fontSize: 10),
+                                  color: Colors.white38, fontSize: 12),
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
                             ),
@@ -1291,7 +1291,7 @@ class _MaterieKarteTabProState extends State<MaterieKarteTabPro>
                               child: const Text('UT',
                                   style: TextStyle(
                                       color: Colors.lightBlueAccent,
-                                      fontSize: 8,
+                                      fontSize: 12,
                                       fontWeight: FontWeight.w700)),
                             ),
                         ],
@@ -1470,7 +1470,7 @@ class _MaterieKarteTabProState extends State<MaterieKarteTabPro>
                     'Zeitleiste',
                     style: TextStyle(
                       color: Colors.white,
-                      fontSize: 18,
+                      fontSize: 20,
                       fontWeight: FontWeight.bold,
                     ),
                   ),
@@ -1541,11 +1541,11 @@ class _MaterieKarteTabProState extends State<MaterieKarteTabPro>
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text('8000 v.Chr.',
-                  style: TextStyle(color: Colors.grey.shade400, fontSize: 11)),
+                  style: TextStyle(color: Colors.grey.shade400, fontSize: 14)),
               Text('0',
-                  style: TextStyle(color: Colors.grey.shade400, fontSize: 11)),
+                  style: TextStyle(color: Colors.grey.shade400, fontSize: 14)),
               Text('2024 n.Chr.',
-                  style: TextStyle(color: Colors.grey.shade400, fontSize: 11)),
+                  style: TextStyle(color: Colors.grey.shade400, fontSize: 14)),
             ],
           ),
 
@@ -1585,7 +1585,7 @@ class _MaterieKarteTabProState extends State<MaterieKarteTabPro>
           label,
           style: TextStyle(
             color: Colors.white70,
-            fontSize: 12,
+            fontSize: 14,
           ),
         ),
       ),
@@ -1704,7 +1704,7 @@ class _MaterieKarteTabProState extends State<MaterieKarteTabPro>
                   'Live-Pin senden',
                   style: TextStyle(
                     color: Colors.white,
-                    fontSize: 17,
+                    fontSize: 16,
                     fontWeight: FontWeight.w700,
                   ),
                 ),
@@ -1715,7 +1715,7 @@ class _MaterieKarteTabProState extends State<MaterieKarteTabPro>
               '${latlng.latitude.toStringAsFixed(4)}°, ${latlng.longitude.toStringAsFixed(4)}°  ·  Verschwindet nach 5 Min',
               style: TextStyle(
                 color: Colors.white.withValues(alpha: 0.5),
-                fontSize: 11,
+                fontSize: 14,
                 fontFeatures: const [FontFeature.tabularFigures()],
               ),
             ),

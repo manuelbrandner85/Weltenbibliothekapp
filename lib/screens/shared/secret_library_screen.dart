@@ -158,7 +158,7 @@ class _SecretLibraryScreenState extends State<SecretLibraryScreen>
             'Level $_level / ${SecretLibraryScreen.requiredLevel}',
             style: const TextStyle(
               color: Color(0xFFE0C872),
-              fontSize: 13,
+              fontSize: 14,
               fontWeight: FontWeight.w600,
             ),
           ),
@@ -181,14 +181,14 @@ class _SecretLibraryScreenState extends State<SecretLibraryScreen>
                 icon: const Icon(Icons.arrow_back, color: Color(0xFFF5E6C8)),
                 onPressed: () => Navigator.of(context).pop(),
               ),
-              const Text('📚', style: TextStyle(fontSize: 22)),
+              const Text('📚', style: TextStyle(fontSize: 20)),
               const SizedBox(width: 10),
               const Expanded(
                 child: Text(
                   'Die Geheime Bibliothek',
                   style: TextStyle(
                     color: Color(0xFFF5E6C8),
-                    fontSize: 19,
+                    fontSize: 20,
                     fontWeight: FontWeight.bold,
                     letterSpacing: 0.5,
                   ),
@@ -216,7 +216,7 @@ class _SecretLibraryScreenState extends State<SecretLibraryScreen>
             indicatorColor: const Color(0xFFC9A84C),
             indicatorWeight: 2.5,
             labelStyle: const TextStyle(
-                fontSize: 13, fontWeight: FontWeight.w600, letterSpacing: 0),
+                fontSize: 14, fontWeight: FontWeight.w600, letterSpacing: 0),
             tabs: _categories.map((c) => Tab(text: c.$1)).toList(),
           ),
         ),
@@ -438,7 +438,7 @@ class _BookCard extends StatelessWidget {
                 overflow: TextOverflow.ellipsis,
                 style: const TextStyle(
                   color: Color(0xFFE0C872),
-                  fontSize: 12,
+                  fontSize: 14,
                   fontWeight: FontWeight.w500,
                 ),
               ),
@@ -447,7 +447,7 @@ class _BookCard extends StatelessWidget {
                   year,
                   style: TextStyle(
                     color: const Color(0xFFE0C872).withValues(alpha: 0.7),
-                    fontSize: 11,
+                    fontSize: 14,
                     fontStyle: FontStyle.italic,
                   ),
                 ),

@@ -128,7 +128,7 @@ class _MentorTourScreenState extends State<MentorTourScreen> {
                 ),
                 child: const Text(
                   'Überspringen',
-                  style: TextStyle(fontSize: 12, letterSpacing: 0.6),
+                  style: TextStyle(fontSize: 14, letterSpacing: 0.6),
                 ),
               ),
             ),
@@ -195,7 +195,7 @@ class _MentorTourScreenState extends State<MentorTourScreen> {
             textAlign: TextAlign.center,
             style: TextStyle(
               color: Colors.white,
-              fontSize: 22,
+              fontSize: 20,
               fontWeight: FontWeight.w700,
               height: 1.3,
               letterSpacing: 0.3,
@@ -220,7 +220,7 @@ class _MentorTourScreenState extends State<MentorTourScreen> {
               icon: const Icon(Icons.arrow_forward_rounded),
               label: const Text(
                 'Los geht\'s',
-                style: TextStyle(fontWeight: FontWeight.w700, fontSize: 15),
+                style: TextStyle(fontWeight: FontWeight.w700, fontSize: 16),
               ),
               style: ElevatedButton.styleFrom(
                 backgroundColor: const Color(0xFFC9A84C),
@@ -248,7 +248,7 @@ class _MentorTourScreenState extends State<MentorTourScreen> {
           textAlign: TextAlign.center,
           style: TextStyle(
             color: Colors.white,
-            fontSize: 19,
+            fontSize: 20,
             fontWeight: FontWeight.w700,
             height: 1.35,
           ),
@@ -259,7 +259,7 @@ class _MentorTourScreenState extends State<MentorTourScreen> {
           textAlign: TextAlign.center,
           style: TextStyle(
             color: Colors.white.withValues(alpha: 0.55),
-            fontSize: 12,
+            fontSize: 14,
           ),
         ),
         const SizedBox(height: 28),
@@ -386,7 +386,7 @@ class _ChoiceCard extends StatelessWidget {
                       choice.prompt,
                       style: TextStyle(
                         color: Colors.white.withValues(alpha: 0.65),
-                        fontSize: 12,
+                        fontSize: 14,
                         height: 1.4,
                       ),
                     ),

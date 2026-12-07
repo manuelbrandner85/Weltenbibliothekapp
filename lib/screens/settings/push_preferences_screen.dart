@@ -207,7 +207,7 @@ class _PushPreferencesScreenState extends State<PushPreferencesScreen> {
                   'Alle Benachrichtigungen',
                   style: TextStyle(
                     color: Colors.white,
-                    fontSize: 15,
+                    fontSize: 16,
                     fontWeight: FontWeight.bold,
                   ),
                 ),
@@ -218,7 +218,7 @@ class _PushPreferencesScreenState extends State<PushPreferencesScreen> {
                       : 'Deaktiviert — keine Push-Nachrichten',
                   style: TextStyle(
                     color: Colors.white.withValues(alpha: 0.8),
-                    fontSize: 12,
+                    fontSize: 14,
                   ),
                 ),
               ],
@@ -313,7 +313,7 @@ class _PushPreferencesScreenState extends State<PushPreferencesScreen> {
                     subtitle,
                     style: TextStyle(
                       color: WbDesign.textTertiary,
-                      fontSize: 12,
+                      fontSize: 14,
                     ),
                   ),
                 ],
@@ -351,7 +351,7 @@ class _PushPreferencesScreenState extends State<PushPreferencesScreen> {
               'In-App-Center — sie werden nur nicht als Push-Nachricht gezeigt.',
               style: TextStyle(
                 color: WbDesign.textSecondary,
-                fontSize: 12,
+                fontSize: 14,
                 height: 1.4,
               ),
             ),

@@ -256,7 +256,7 @@ class _InviteSheetState extends State<_InviteSheet> {
                       _searching ? 'Suchergebnisse' : 'Online-Mitglieder',
                       style: const TextStyle(
                         color: Colors.white70,
-                        fontSize: 13,
+                        fontSize: 14,
                         fontWeight: FontWeight.w600,
                       ),
                     ),
@@ -410,7 +410,7 @@ class _Avatar extends StatelessWidget {
         style: TextStyle(
           color: accent,
           fontWeight: FontWeight.bold,
-          fontSize: 15,
+          fontSize: 16,
         ),
       ),
     );

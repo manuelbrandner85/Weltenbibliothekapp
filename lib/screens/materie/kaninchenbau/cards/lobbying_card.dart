@@ -41,7 +41,7 @@ class LobbyingCard extends StatelessWidget {
                 'Lobbying · Bundestag',
                 style: TextStyle(
                   color: Colors.white70,
-                  fontSize: 11,
+                  fontSize: 14,
                   letterSpacing: 0,
                   fontWeight: FontWeight.bold,
                 ),
@@ -51,7 +51,7 @@ class LobbyingCard extends StatelessWidget {
                 Text(
                   '${kbCount(entries)} Akteure',
                   style: TextStyle(
-                      color: Colors.white.withValues(alpha: 0.5), fontSize: 11),
+                      color: Colors.white.withValues(alpha: 0.5), fontSize: 14),
                 ),
             ],
           ),
@@ -59,7 +59,7 @@ class LobbyingCard extends StatelessWidget {
           Text(
             'Lobbyregister des Deutschen Bundestages',
             style: TextStyle(
-                color: Colors.white.withValues(alpha: 0.45), fontSize: 11),
+                color: Colors.white.withValues(alpha: 0.45), fontSize: 14),
           ),
           const SizedBox(height: 14),
           if (loading)
@@ -126,7 +126,7 @@ class LobbyingCard extends StatelessWidget {
                       e.name,
                       style: const TextStyle(
                         color: Colors.white,
-                        fontSize: 13,
+                        fontSize: 14,
                         fontWeight: FontWeight.w700,
                       ),
                     ),
@@ -144,7 +144,7 @@ class LobbyingCard extends StatelessWidget {
                         e.country,
                         style: const TextStyle(
                           color: _accent,
-                          fontSize: 9,
+                          fontSize: 12,
                           fontWeight: FontWeight.w700,
                         ),
                       ),
@@ -157,7 +157,7 @@ class LobbyingCard extends StatelessWidget {
                   e.category,
                   style: TextStyle(
                     color: Colors.white.withValues(alpha: 0.5),
-                    fontSize: 10,
+                    fontSize: 12,
                   ),
                 ),
               ],
@@ -195,12 +195,12 @@ class LobbyingCard extends StatelessWidget {
           children: [
             Text(label,
                 style: TextStyle(
-                    color: Colors.white.withValues(alpha: 0.45), fontSize: 9)),
+                    color: Colors.white.withValues(alpha: 0.45), fontSize: 12)),
             const SizedBox(width: 4),
             Text(value,
                 style: const TextStyle(
                     color: Colors.white,
-                    fontSize: 10,
+                    fontSize: 12,
                     fontWeight: FontWeight.w700)),
           ],
         ),

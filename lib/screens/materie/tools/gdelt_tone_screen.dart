@@ -219,7 +219,7 @@ class _GdeltToneScreenState extends State<GdeltToneScreen> {
             Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
           _card(Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             const Text('Thema / Stichwort',
-                style: TextStyle(color: _kMuted, fontSize: 12)),
+                style: TextStyle(color: _kMuted, fontSize: 14)),
             const SizedBox(height: 8),
             TextField(
               controller: _queryCtrl,
@@ -280,7 +280,7 @@ class _GdeltToneScreenState extends State<GdeltToneScreen> {
               const SizedBox(width: 8),
               Expanded(
                   child: Text(_error!,
-                      style: const TextStyle(color: _kAccent, fontSize: 13))),
+                      style: const TextStyle(color: _kAccent, fontSize: 14))),
             ])),
           if (_avgTone != null)
             _card(
@@ -288,7 +288,7 @@ class _GdeltToneScreenState extends State<GdeltToneScreen> {
               const Text('Durchschnitts-Tonalität',
                   style: TextStyle(
                       color: _kMuted,
-                      fontSize: 10,
+                      fontSize: 12,
                       fontWeight: FontWeight.bold,
                       letterSpacing: 0)),
               const SizedBox(height: 8),
@@ -310,17 +310,17 @@ class _GdeltToneScreenState extends State<GdeltToneScreen> {
                   child: Text(_toneLabel(_avgTone),
                       style: TextStyle(
                           color: _toneColor(_avgTone),
-                          fontSize: 13,
+                          fontSize: 14,
                           fontWeight: FontWeight.w600)),
                 ),
               ]),
               const SizedBox(height: 6),
               const Text('Skala: -10 (sehr negativ) bis +10 (sehr positiv)',
-                  style: TextStyle(color: _kMuted, fontSize: 11)),
+                  style: TextStyle(color: _kMuted, fontSize: 14)),
             ])),
           if (_toneNote != null)
             _card(Text(_toneNote!,
-                style: const TextStyle(color: _kMuted, fontSize: 13))),
+                style: const TextStyle(color: _kMuted, fontSize: 14))),
           if (_articles.isNotEmpty)
             KbResultList<Map<String, dynamic>>(
               items: _articles,
@@ -365,7 +365,7 @@ class _GdeltToneScreenState extends State<GdeltToneScreen> {
                   ]
                       .where((e) => e != null && e.toString().isNotEmpty)
                       .join('  -  '),
-                  style: const TextStyle(color: _kMuted, fontSize: 11),
+                  style: const TextStyle(color: _kMuted, fontSize: 14),
                   overflow: TextOverflow.ellipsis,
                 ),
               ),

@@ -45,7 +45,7 @@ class KeyPersonsCard extends StatelessWidget {
                 'Schlüsselpersonen',
                 style: TextStyle(
                   color: Colors.white70,
-                  fontSize: 11,
+                  fontSize: 14,
                   letterSpacing: 0,
                   fontWeight: FontWeight.bold,
                 ),
@@ -55,7 +55,7 @@ class KeyPersonsCard extends StatelessWidget {
                 Text(
                   kbCount(persons),
                   style: TextStyle(
-                      color: Colors.white.withValues(alpha: 0.5), fontSize: 11),
+                      color: Colors.white.withValues(alpha: 0.5), fontSize: 14),
                 ),
             ],
           ),
@@ -63,7 +63,7 @@ class KeyPersonsCard extends StatelessWidget {
           Text(
             'Wer steht hinter dieser Organisation?',
             style: TextStyle(
-                color: Colors.white.withValues(alpha: 0.45), fontSize: 11),
+                color: Colors.white.withValues(alpha: 0.45), fontSize: 14),
           ),
           const SizedBox(height: 14),
           if (loading)
@@ -105,11 +105,11 @@ class KeyPersonsCard extends StatelessWidget {
           onTapPerson(p.name);
         },
         title: Text('${p.name} · ${p.role}',
-            style: const TextStyle(color: Colors.white, fontSize: 13)),
+            style: const TextStyle(color: Colors.white, fontSize: 14)),
         subtitle: p.description.isEmpty
             ? null
             : Text(p.description,
-                style: const TextStyle(color: Colors.white70, fontSize: 12)),
+                style: const TextStyle(color: Colors.white70, fontSize: 14)),
       );
 
   Widget _buildLoading() => const Center(
@@ -178,7 +178,7 @@ class _PersonTile extends StatelessWidget {
                     person.name,
                     style: const TextStyle(
                       color: Colors.white,
-                      fontSize: 12,
+                      fontSize: 14,
                       fontWeight: FontWeight.w700,
                     ),
                     maxLines: 2,
@@ -197,7 +197,7 @@ class _PersonTile extends StatelessWidget {
                       person.role,
                       style: const TextStyle(
                         color: KeyPersonsCard._accent,
-                        fontSize: 9,
+                        fontSize: 12,
                         fontWeight: FontWeight.w700,
                       ),
                       maxLines: 1,
@@ -210,7 +210,7 @@ class _PersonTile extends StatelessWidget {
                       person.description,
                       style: TextStyle(
                         color: Colors.white.withValues(alpha: 0.55),
-                        fontSize: 9,
+                        fontSize: 12,
                         height: 1.3,
                       ),
                       maxLines: 2,

@@ -235,7 +235,7 @@ class _CommentSheetState extends State<_CommentSheet> {
                 style: TextStyle(
                     color: widget.accent,
                     fontWeight: FontWeight.bold,
-                    fontSize: 15)),
+                    fontSize: 16)),
             const SizedBox(height: 8),
             Expanded(
               child: _loading
@@ -266,11 +266,11 @@ class _CommentSheetState extends State<_CommentSheet> {
                                       style: TextStyle(
                                           color: widget.accent,
                                           fontWeight: FontWeight.w600,
-                                          fontSize: 12)),
+                                          fontSize: 14)),
                                   const SizedBox(height: 2),
                                   Text(body,
                                       style: const TextStyle(
-                                          color: Colors.white70, fontSize: 13)),
+                                          color: Colors.white70, fontSize: 14)),
                                 ],
                               ),
                             );

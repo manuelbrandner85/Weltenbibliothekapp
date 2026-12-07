@@ -85,7 +85,7 @@ class _SherlockCardState extends State<SherlockCard> {
                 'Digitaler Fußabdruck',
                 style: TextStyle(
                   color: Colors.white70,
-                  fontSize: 11,
+                  fontSize: 14,
                   letterSpacing: 0,
                   fontWeight: FontWeight.bold,
                 ),
@@ -96,7 +96,7 @@ class _SherlockCardState extends State<SherlockCard> {
                   '${found.length} / ${_hits.length} Treffer',
                   style: TextStyle(
                     color: Colors.white.withValues(alpha: 0.4),
-                    fontSize: 11,
+                    fontSize: 14,
                   ),
                 ),
             ],
@@ -106,7 +106,7 @@ class _SherlockCardState extends State<SherlockCard> {
             'Username in 25 Netzwerken aufspüren',
             style: TextStyle(
               color: Colors.white.withValues(alpha: 0.45),
-              fontSize: 11,
+              fontSize: 14,
             ),
           ),
           const SizedBox(height: 12),
@@ -128,7 +128,7 @@ class _SherlockCardState extends State<SherlockCard> {
                     style: const TextStyle(color: Colors.white, fontSize: 14),
                     decoration: const InputDecoration(
                       hintText: 'username',
-                      hintStyle: TextStyle(color: Colors.white38, fontSize: 13),
+                      hintStyle: TextStyle(color: Colors.white38, fontSize: 14),
                       prefixIcon: Icon(Icons.alternate_email,
                           color: Color(0xFF4DD0E1), size: 18),
                       border: InputBorder.none,
@@ -187,7 +187,7 @@ class _SherlockCardState extends State<SherlockCard> {
                 'Nicht prüfbar: ${unclear.join(', ')}',
                 style: TextStyle(
                   color: Colors.white.withValues(alpha: 0.6),
-                  fontSize: 12,
+                  fontSize: 14,
                 ),
               ),
             ],

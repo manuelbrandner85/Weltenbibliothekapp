@@ -147,7 +147,7 @@ class _AchievementsScreenState extends State<AchievementsScreen>
                     const SizedBox(width: 8),
                     Text(
                       _getCategoryName(category),
-                      style: const TextStyle(fontSize: 13),
+                      style: const TextStyle(fontSize: 14),
                     ),
                   ],
                 ),
@@ -279,7 +279,7 @@ class _AchievementsScreenState extends State<AchievementsScreen>
                           '${userLevel.currentXP} / ${userLevel.xpForNextLevel} XP',
                           style: const TextStyle(
                             color: Colors.amber,
-                            fontSize: 12,
+                            fontSize: 14,
                             fontWeight: FontWeight.bold,
                           ),
                         ),
@@ -287,7 +287,7 @@ class _AchievementsScreenState extends State<AchievementsScreen>
                           'Level ${userLevel.level + 1}',
                           style: TextStyle(
                             color: Colors.white.withValues(alpha: 0.5),
-                            fontSize: 11,
+                            fontSize: 14,
                           ),
                         ),
                       ],
@@ -533,7 +533,7 @@ class _AchievementsScreenState extends State<AchievementsScreen>
                       '$currentProgress / ${achievement.maxProgress}',
                       style: TextStyle(
                         color: Colors.white.withValues(alpha: 0.5),
-                        fontSize: 11,
+                        fontSize: 14,
                       ),
                     ),
                   ],
@@ -553,7 +553,7 @@ class _AchievementsScreenState extends State<AchievementsScreen>
                   '+${achievement.xpReward} XP',
                   style: const TextStyle(
                     color: Colors.amber,
-                    fontSize: 12,
+                    fontSize: 14,
                     fontWeight: FontWeight.bold,
                   ),
                 ),
@@ -581,7 +581,7 @@ class _AchievementsScreenState extends State<AchievementsScreen>
                       'Gesperrt',
                       style: TextStyle(
                         color: Colors.white.withValues(alpha: 0.3),
-                        fontSize: 11,
+                        fontSize: 14,
                       ),
                     ),
                   ],
@@ -649,7 +649,7 @@ class _AchievementsScreenState extends State<AchievementsScreen>
                         achievement.secretHint!,
                         style: const TextStyle(
                           color: Colors.amber,
-                          fontSize: 12,
+                          fontSize: 14,
                           fontStyle: FontStyle.italic,
                         ),
                       ),
@@ -664,7 +664,7 @@ class _AchievementsScreenState extends State<AchievementsScreen>
                 'Freigeschaltet: ${_formatDate(progress!.unlockedAt!)}',
                 style: TextStyle(
                   color: Colors.white.withValues(alpha: 0.5),
-                  fontSize: 12,
+                  fontSize: 14,
                 ),
               ),
             ],

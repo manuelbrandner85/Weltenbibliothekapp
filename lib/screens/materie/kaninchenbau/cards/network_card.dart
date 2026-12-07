@@ -165,7 +165,7 @@ class _NetworkCardState extends State<NetworkCard>
                 'Netzwerk',
                 style: TextStyle(
                   color: Colors.white70,
-                  fontSize: 11,
+                  fontSize: 14,
                   letterSpacing: 0,
                   fontWeight: FontWeight.bold,
                 ),
@@ -207,7 +207,7 @@ class _NetworkCardState extends State<NetworkCard>
                           '3D',
                           style: TextStyle(
                             color: KbDesign.neonRedSoft,
-                            fontSize: 10,
+                            fontSize: 12,
                             fontWeight: FontWeight.w700,
                             letterSpacing: 0,
                           ),
@@ -221,7 +221,7 @@ class _NetworkCardState extends State<NetworkCard>
                 '${math.max(0, _effectiveNodes.length - 1)} Verbindungen',
                 style: TextStyle(
                   color: Colors.white.withValues(alpha: 0.4),
-                  fontSize: 11,
+                  fontSize: 14,
                 ),
               ),
             ],
@@ -231,7 +231,7 @@ class _NetworkCardState extends State<NetworkCard>
             _sourceCaption(),
             style: TextStyle(
               color: Colors.white.withValues(alpha: 0.45),
-              fontSize: 11,
+              fontSize: 14,
             ),
           ),
           // 2026-06-07: Quellen-Toggle nur wenn topic gesetzt + nicht ladend.
@@ -276,13 +276,13 @@ class _NetworkCardState extends State<NetworkCard>
           widget.onTapNode(n.label);
         },
         title: Text(n.label,
-            style: const TextStyle(color: Colors.white, fontSize: 13)),
+            style: const TextStyle(color: Colors.white, fontSize: 14)),
         subtitle: Text(
             _effectiveEdges
                 .where((e) => e.toId == n.id)
                 .map((e) => e.label)
                 .join(', '),
-            style: const TextStyle(color: Colors.white70, fontSize: 12)),
+            style: const TextStyle(color: Colors.white70, fontSize: 14)),
       );
 
   Widget _buildEmpty() => Center(
@@ -304,7 +304,7 @@ class _NetworkCardState extends State<NetworkCard>
                     'Vielleicht hilft ein genauerer Name',
                     style: TextStyle(
                         color: Colors.white.withValues(alpha: 0.25),
-                        fontSize: 11),
+                        fontSize: 14),
                   ),
                 ],
               ),
@@ -326,7 +326,7 @@ class _NetworkCardState extends State<NetworkCard>
             Text(
               'Verbindungen werden geladen …',
               style: TextStyle(
-                  color: Colors.white.withValues(alpha: 0.4), fontSize: 11),
+                  color: Colors.white.withValues(alpha: 0.4), fontSize: 14),
             ),
           ],
         ),
@@ -370,7 +370,7 @@ class _NetworkCardState extends State<NetworkCard>
           child: Text(label,
               style: TextStyle(
                   color: active ? KbDesign.neonRedSoft : Colors.white60,
-                  fontSize: 10,
+                  fontSize: 12,
                   fontWeight: FontWeight.w700,
                   letterSpacing: 0.5)),
         ),
@@ -503,7 +503,7 @@ class _NetworkCardState extends State<NetworkCard>
                         textAlign: TextAlign.center,
                         style: TextStyle(
                           color: KbDesign.neonRedSoft.withValues(alpha: 0.85),
-                          fontSize: 9,
+                          fontSize: 12,
                           letterSpacing: 0,
                           fontWeight: FontWeight.w700,
                         ),
@@ -547,7 +547,7 @@ class _NetworkCardState extends State<NetworkCard>
                 '${e.key} (${e.value.length})',
                 style: const TextStyle(
                   color: Colors.white70,
-                  fontSize: 10,
+                  fontSize: 12,
                   fontWeight: FontWeight.w500,
                 ),
               ),
@@ -649,7 +649,7 @@ class _NodeBadge extends StatelessWidget {
                       label.isEmpty ? '?' : label.characters.first,
                       style: const TextStyle(
                         color: Colors.white,
-                        fontSize: 22,
+                        fontSize: 20,
                         fontWeight: FontWeight.w800,
                       ),
                     ),

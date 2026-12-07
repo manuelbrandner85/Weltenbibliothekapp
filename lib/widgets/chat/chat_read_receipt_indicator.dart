@@ -46,7 +46,7 @@ class ChatReadReceiptIndicator extends StatelessWidget {
                 '$readers',
                 style: TextStyle(
                   color: color,
-                  fontSize: 11,
+                  fontSize: 14,
                   fontWeight: FontWeight.w600,
                 ),
               ),

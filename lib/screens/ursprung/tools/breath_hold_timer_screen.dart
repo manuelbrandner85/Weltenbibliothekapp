@@ -167,7 +167,7 @@ class _BreathHoldTimerScreenState extends State<BreathHoldTimerScreen> {
         elevation: 0,
         iconTheme: const IconThemeData(color: _cyan),
         title: const Text('CO2-Toleranz · Atemhalte',
-            style: TextStyle(color: Colors.white, fontSize: 17)),
+            style: TextStyle(color: Colors.white, fontSize: 16)),
         actions: [
           if (_records.isNotEmpty)
             IconButton(
@@ -187,7 +187,7 @@ class _BreathHoldTimerScreenState extends State<BreathHoldTimerScreen> {
                 'Tief einatmen, dann tippen zum Starten. Erneut tippen, '
                 'sobald du Luft holen musst.',
                 style:
-                    TextStyle(color: Colors.white70, fontSize: 13, height: 1.5),
+                    TextStyle(color: Colors.white70, fontSize: 14, height: 1.5),
               ),
               const SizedBox(height: 24),
               GestureDetector(
@@ -228,7 +228,7 @@ class _BreathHoldTimerScreenState extends State<BreathHoldTimerScreen> {
                               : 'TIPPEN ZUM STARTEN',
                           style: TextStyle(
                             color: _cyan.withValues(alpha: 0.9),
-                            fontSize: 11,
+                            fontSize: 14,
                             letterSpacing: 0,
                             fontWeight: FontWeight.w600,
                           ),
@@ -271,7 +271,7 @@ class _BreathHoldTimerScreenState extends State<BreathHoldTimerScreen> {
                 const Text('Verlauf',
                     style: TextStyle(
                         color: Colors.white54,
-                        fontSize: 11,
+                        fontSize: 14,
                         letterSpacing: 0,
                         fontWeight: FontWeight.bold)),
                 const SizedBox(height: 10),
@@ -301,12 +301,12 @@ class _BreathHoldTimerScreenState extends State<BreathHoldTimerScreen> {
                         Text(_fmt(r.seconds),
                             style: const TextStyle(
                                 color: Colors.white,
-                                fontSize: 15,
+                                fontSize: 16,
                                 fontWeight: FontWeight.w600)),
                         const Spacer(),
                         Text(_relTime(r.timestamp),
                             style: const TextStyle(
-                                color: Colors.white38, fontSize: 12)),
+                                color: Colors.white38, fontSize: 14)),
                       ],
                     ),
                   ),
@@ -325,7 +325,7 @@ class _BreathHoldTimerScreenState extends State<BreathHoldTimerScreen> {
                   'Sicherheit: niemals im oder am Wasser üben. Bei '
                   'Schwindel sofort normal weiteratmen. Kein Hyperventilieren.',
                   style: TextStyle(
-                      color: Color(0xFFFFD08A), fontSize: 12, height: 1.5),
+                      color: Color(0xFFFFD08A), fontSize: 14, height: 1.5),
                 ),
               ),
             ],
@@ -351,11 +351,11 @@ class _BreathHoldTimerScreenState extends State<BreathHoldTimerScreen> {
           Text(value,
               style: const TextStyle(
                   color: Colors.white,
-                  fontSize: 18,
+                  fontSize: 20,
                   fontWeight: FontWeight.bold)),
           const SizedBox(height: 2),
           Text(label,
-              style: const TextStyle(color: Colors.white54, fontSize: 10)),
+              style: const TextStyle(color: Colors.white54, fontSize: 12)),
         ],
       ),
     );

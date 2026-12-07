@@ -30,19 +30,19 @@ class CiaCrestCard extends StatelessWidget {
           const Text('CIA-CREST Declassified',
               style: TextStyle(
                   color: Colors.white70,
-                  fontSize: 11,
+                  fontSize: 14,
                   letterSpacing: 0,
                   fontWeight: FontWeight.bold)),
           const Spacer(),
           if (items.isNotEmpty)
             Text(kbCount(items),
                 style: TextStyle(
-                    color: Colors.white.withValues(alpha: 0.5), fontSize: 11)),
+                    color: Colors.white.withValues(alpha: 0.5), fontSize: 14)),
         ]),
         const SizedBox(height: 4),
         Text('Internet Archive · CIA-Reading-Room (CREST)',
             style: TextStyle(
-                color: Colors.white.withValues(alpha: 0.45), fontSize: 11)),
+                color: Colors.white.withValues(alpha: 0.45), fontSize: 14)),
         const SizedBox(height: 14),
         if (loading)
           const Center(
@@ -98,20 +98,20 @@ class CiaCrestCard extends StatelessWidget {
                   child: Text(d.title,
                       style: const TextStyle(
                           color: Colors.white,
-                          fontSize: 12,
+                          fontSize: 14,
                           fontWeight: FontWeight.w600))),
               if (d.date.isNotEmpty)
                 Text(d.date.length > 10 ? d.date.substring(0, 10) : d.date,
                     style: TextStyle(
                         color: Colors.white.withValues(alpha: 0.3),
-                        fontSize: 10)),
+                        fontSize: 12)),
             ]),
             if (d.description.isNotEmpty) ...[
               const SizedBox(height: 4),
               KbExpandableText(d.description,
                   style: TextStyle(
                       color: Colors.white.withValues(alpha: 0.55),
-                      fontSize: 11,
+                      fontSize: 14,
                       height: 1.4),
                   maxLines: 2),
             ],

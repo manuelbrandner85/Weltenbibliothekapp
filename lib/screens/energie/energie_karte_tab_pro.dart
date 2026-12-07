@@ -366,7 +366,7 @@ class _EnergieKarteTabProState extends State<EnergieKarteTabPro>
                                       Text('Suchen…',
                                           style: TextStyle(
                                               color: Colors.white70,
-                                              fontSize: 12)),
+                                              fontSize: 14)),
                                       SizedBox(width: 6),
                                       Icon(Icons.expand_more,
                                           color: Colors.white70, size: 16),
@@ -578,7 +578,7 @@ class _EnergieKarteTabProState extends State<EnergieKarteTabPro>
               label,
               style: const TextStyle(
                 color: Colors.white,
-                fontSize: 13,
+                fontSize: 14,
                 fontWeight: FontWeight.w500,
               ),
             ),
@@ -1004,7 +1004,7 @@ class _EnergieKarteTabProState extends State<EnergieKarteTabPro>
                       '${location.energyLevel}/10',
                       style: TextStyle(
                         color: location.category.color,
-                        fontSize: 18,
+                        fontSize: 20,
                         fontWeight: FontWeight.bold,
                       ),
                     ),
@@ -1079,7 +1079,7 @@ class _EnergieKarteTabProState extends State<EnergieKarteTabPro>
                   keyword,
                   style: const TextStyle(
                     color: Colors.white70,
-                    fontSize: 12,
+                    fontSize: 14,
                   ),
                 ),
               );
@@ -1093,7 +1093,7 @@ class _EnergieKarteTabProState extends State<EnergieKarteTabPro>
           const Text(
             'Quellen:',
             style: TextStyle(
-              fontSize: 13,
+              fontSize: 14,
               color: Colors.white,
               fontWeight: FontWeight.bold,
             ),
@@ -1104,7 +1104,7 @@ class _EnergieKarteTabProState extends State<EnergieKarteTabPro>
                 child: Text(
                   '• $source',
                   style: TextStyle(
-                    fontSize: 12,
+                    fontSize: 14,
                     color: Colors.white.withAlpha((0.6 * 255).round()),
                   ),
                 ),
@@ -1131,7 +1131,7 @@ class _EnergieKarteTabProState extends State<EnergieKarteTabPro>
             CircularProgressIndicator(color: Color(0xFF9C27B0), strokeWidth: 2),
             SizedBox(height: 12),
             Text('Suche Bilder…',
-                style: TextStyle(color: Colors.white54, fontSize: 12)),
+                style: TextStyle(color: Colors.white54, fontSize: 14)),
           ],
         ),
       );
@@ -1172,7 +1172,7 @@ class _EnergieKarteTabProState extends State<EnergieKarteTabPro>
               location.name,
               style: TextStyle(
                 color: Colors.white.withValues(alpha: 0.5),
-                fontSize: 12,
+                fontSize: 14,
               ),
             ),
           ],
@@ -1254,7 +1254,7 @@ class _EnergieKarteTabProState extends State<EnergieKarteTabPro>
                   ),
                   child: Text(
                     '${_imagePage + 1} / ${allImages.length}',
-                    style: const TextStyle(color: Colors.white, fontSize: 11),
+                    style: const TextStyle(color: Colors.white, fontSize: 14),
                   ),
                 ),
               ),
@@ -1331,7 +1331,7 @@ class _EnergieKarteTabProState extends State<EnergieKarteTabPro>
           CircularProgressIndicator(color: Color(0xFF9C27B0), strokeWidth: 2),
           SizedBox(height: 12),
           Text('Suche Videos…',
-              style: TextStyle(color: Colors.white54, fontSize: 12)),
+              style: TextStyle(color: Colors.white54, fontSize: 14)),
         ]),
       );
     }
@@ -1342,7 +1342,7 @@ class _EnergieKarteTabProState extends State<EnergieKarteTabPro>
           Icon(Icons.videocam_off, color: Colors.white24, size: 40),
           SizedBox(height: 8),
           WBEmptyText('Keine Videos verfügbar',
-              style: TextStyle(color: Colors.white38, fontSize: 13)),
+              style: TextStyle(color: Colors.white38, fontSize: 14)),
         ]),
       );
     }
@@ -1406,7 +1406,7 @@ class _EnergieKarteTabProState extends State<EnergieKarteTabPro>
                     Text(video.title,
                         style: const TextStyle(
                             color: Colors.white,
-                            fontSize: 12,
+                            fontSize: 14,
                             fontWeight: FontWeight.w600),
                         maxLines: 2,
                         overflow: TextOverflow.ellipsis),
@@ -1415,7 +1415,7 @@ class _EnergieKarteTabProState extends State<EnergieKarteTabPro>
                       Expanded(
                           child: Text(video.channel,
                               style: const TextStyle(
-                                  color: Colors.white38, fontSize: 10),
+                                  color: Colors.white38, fontSize: 12),
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis)),
                       if (video.isSubtitled)
@@ -1434,7 +1434,7 @@ class _EnergieKarteTabProState extends State<EnergieKarteTabPro>
                           child: const Text('UT',
                               style: TextStyle(
                                   color: Colors.lightBlueAccent,
-                                  fontSize: 8,
+                                  fontSize: 12,
                                   fontWeight: FontWeight.w700)),
                         ),
                     ]),
@@ -1650,7 +1650,7 @@ class _EnergieKarteTabProState extends State<EnergieKarteTabPro>
                   'Live-Pin senden',
                   style: TextStyle(
                     color: Colors.white,
-                    fontSize: 17,
+                    fontSize: 16,
                     fontWeight: FontWeight.w700,
                   ),
                 ),
@@ -1661,7 +1661,7 @@ class _EnergieKarteTabProState extends State<EnergieKarteTabPro>
               '${latlng.latitude.toStringAsFixed(4)}°, ${latlng.longitude.toStringAsFixed(4)}°  ·  Verschwindet nach 5 Min',
               style: TextStyle(
                 color: Colors.white.withValues(alpha: 0.5),
-                fontSize: 11,
+                fontSize: 14,
                 fontFeatures: const [FontFeature.tabularFigures()],
               ),
             ),

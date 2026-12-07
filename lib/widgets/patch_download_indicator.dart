@@ -100,7 +100,7 @@ class _PatchDownloadIndicatorState extends State<PatchDownloadIndicator>
                         : 'Prüfe auf Updates…',
                     style: const TextStyle(
                       color: Colors.white,
-                      fontSize: 13,
+                      fontSize: 14,
                       fontWeight: FontWeight.w600,
                     ),
                   ),

@@ -103,7 +103,7 @@ class _PatchReadyDialogState extends State<PatchReadyDialog> {
               textAlign: TextAlign.center,
               style: TextStyle(
                 color: Colors.white,
-                fontSize: 22,
+                fontSize: 20,
                 fontWeight: FontWeight.bold,
                 letterSpacing: 0.2,
               ),
@@ -115,7 +115,7 @@ class _PatchReadyDialogState extends State<PatchReadyDialog> {
               textAlign: TextAlign.center,
               style: TextStyle(
                 color: Colors.white.withValues(alpha: 0.78),
-                fontSize: 13.5,
+                fontSize: 14,
                 height: 1.5,
               ),
             ),
@@ -162,7 +162,7 @@ class _PatchReadyDialogState extends State<PatchReadyDialog> {
                               style: TextStyle(
                                 color: const Color(0xFF00E5FF)
                                     .withValues(alpha: 0.95),
-                                fontSize: 13,
+                                fontSize: 14,
                                 fontWeight: FontWeight.w700,
                                 letterSpacing: 0.2,
                               ),
@@ -215,7 +215,7 @@ class _PatchReadyDialogState extends State<PatchReadyDialog> {
                         'Patch ${widget.result.nextPatchNumber} wartet',
                         style: const TextStyle(
                           color: Color(0xFF00E5FF),
-                          fontSize: 12,
+                          fontSize: 14,
                           fontWeight: FontWeight.w600,
                         ),
                       ),
@@ -232,7 +232,7 @@ class _PatchReadyDialogState extends State<PatchReadyDialog> {
                 icon: const Icon(Icons.power_settings_new_rounded, size: 22),
                 label: const Text(
                   'App neu starten',
-                  style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700),
+                  style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
                 ),
                 style: ElevatedButton.styleFrom(
                   backgroundColor: const Color(0xFF00E5FF),
@@ -253,7 +253,7 @@ class _PatchReadyDialogState extends State<PatchReadyDialog> {
               ),
               child: const Text(
                 'Später',
-                style: TextStyle(fontSize: 13),
+                style: TextStyle(fontSize: 14),
               ),
             ),
           ],
@@ -302,7 +302,7 @@ class _CategoryBlock extends StatelessWidget {
                 category.title,
                 style: TextStyle(
                   color: category.color.withValues(alpha: 0.95),
-                  fontSize: 12,
+                  fontSize: 14,
                   fontWeight: FontWeight.w700,
                   letterSpacing: 0.1,
                 ),
@@ -318,7 +318,7 @@ class _CategoryBlock extends StatelessWidget {
                   '${category.items.length}',
                   style: TextStyle(
                     color: category.color,
-                    fontSize: 10,
+                    fontSize: 12,
                     fontWeight: FontWeight.bold,
                   ),
                 ),

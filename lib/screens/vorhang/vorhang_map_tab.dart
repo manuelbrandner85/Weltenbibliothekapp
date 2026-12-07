@@ -284,7 +284,7 @@ class _VorhangMapTabState extends State<VorhangMapTab>
           Text(
             '${_visibleCenters.length} von ${_centers.length} Standorten · Marker antippen',
             style: TextStyle(
-                color: Colors.white.withValues(alpha: 0.45), fontSize: 12),
+                color: Colors.white.withValues(alpha: 0.45), fontSize: 14),
           ),
           const SizedBox(height: 10),
           SizedBox(
@@ -319,7 +319,7 @@ class _VorhangMapTabState extends State<VorhangMapTab>
                             e.value.label,
                             style: TextStyle(
                               color: active ? Colors.black : Colors.white70,
-                              fontSize: 12,
+                              fontSize: 14,
                               fontWeight:
                                   active ? FontWeight.bold : FontWeight.normal,
                             ),
@@ -347,7 +347,7 @@ class _VorhangMapTabState extends State<VorhangMapTab>
             child: Text(
               '${_visibleCenters.length} Machtzentren',
               style: const TextStyle(
-                  color: _gold, fontSize: 13, fontWeight: FontWeight.w600),
+                  color: _gold, fontSize: 14, fontWeight: FontWeight.w600),
             ),
           ),
           GestureDetector(
@@ -422,7 +422,7 @@ class _VorhangMapTabState extends State<VorhangMapTab>
                         ),
                         Text(
                           c.badge,
-                          style: TextStyle(color: accent, fontSize: 12),
+                          style: TextStyle(color: accent, fontSize: 14),
                         ),
                       ],
                     ),
@@ -523,7 +523,7 @@ class _VorhangMapTabState extends State<VorhangMapTab>
           label,
           style: TextStyle(
             color: active ? accent : Colors.white54,
-            fontSize: 12,
+            fontSize: 14,
             fontWeight: active ? FontWeight.w600 : FontWeight.normal,
           ),
         ),
@@ -565,7 +565,7 @@ class _VorhangMapTabState extends State<VorhangMapTab>
               child: Text(c.badge,
                   style: TextStyle(
                       color: accent,
-                      fontSize: 12,
+                      fontSize: 14,
                       fontWeight: FontWeight.w600)),
             ),
             const SizedBox(width: 8),
@@ -573,7 +573,7 @@ class _VorhangMapTabState extends State<VorhangMapTab>
               child: Text(c.influence,
                   style: TextStyle(
                       color: Colors.white.withValues(alpha: 0.45),
-                      fontSize: 12)),
+                      fontSize: 14)),
             ),
           ],
         ),
@@ -581,7 +581,7 @@ class _VorhangMapTabState extends State<VorhangMapTab>
         Text(c.founded,
             style: TextStyle(
                 color: accent.withValues(alpha: 0.7),
-                fontSize: 12,
+                fontSize: 14,
                 fontStyle: FontStyle.italic)),
         const SizedBox(height: 10),
         Text(c.description,
@@ -591,7 +591,7 @@ class _VorhangMapTabState extends State<VorhangMapTab>
           const SizedBox(height: 16),
           Text('Bekannte Mitglieder',
               style: TextStyle(
-                  color: accent, fontSize: 13, fontWeight: FontWeight.w600)),
+                  color: accent, fontSize: 14, fontWeight: FontWeight.w600)),
           const SizedBox(height: 8),
           ...c.members.map((m) => Padding(
                 padding: const EdgeInsets.only(bottom: 4),
@@ -602,7 +602,7 @@ class _VorhangMapTabState extends State<VorhangMapTab>
                     child: Text(m,
                         style: TextStyle(
                             color: Colors.white.withValues(alpha: 0.75),
-                            fontSize: 13)),
+                            fontSize: 14)),
                   ),
                 ]),
               )),
@@ -611,7 +611,7 @@ class _VorhangMapTabState extends State<VorhangMapTab>
           const SizedBox(height: 16),
           Text('Verbindungen',
               style: TextStyle(
-                  color: accent, fontSize: 13, fontWeight: FontWeight.w600)),
+                  color: accent, fontSize: 14, fontWeight: FontWeight.w600)),
           const SizedBox(height: 8),
           Wrap(
             spacing: 6,
@@ -628,7 +628,7 @@ class _VorhangMapTabState extends State<VorhangMapTab>
                             Border.all(color: accent.withValues(alpha: 0.35)),
                       ),
                       child: Text(x,
-                          style: TextStyle(color: accent, fontSize: 12)),
+                          style: TextStyle(color: accent, fontSize: 14)),
                     ))
                 .toList(),
           ),
@@ -707,7 +707,7 @@ class _VorhangMapTabState extends State<VorhangMapTab>
                       width: 80, height: 54, fit: BoxFit.cover),
                 ),
                 title: Text(v.title,
-                    style: const TextStyle(color: Colors.white, fontSize: 13),
+                    style: const TextStyle(color: Colors.white, fontSize: 14),
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis),
                 trailing: Icon(Icons.play_circle_outline, color: accent),

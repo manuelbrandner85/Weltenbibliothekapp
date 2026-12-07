@@ -288,7 +288,7 @@ class _MessageBarV2State extends State<MessageBarV2>
             focusNode: widget.focusNode,
             minLines: 1,
             maxLines: 5,
-            style: const TextStyle(color: Colors.white, fontSize: 15),
+            style: const TextStyle(color: Colors.white, fontSize: 16),
             cursorColor: tokens.primary,
             textInputAction: TextInputAction.newline,
             keyboardType: TextInputType.multiline,
@@ -296,7 +296,7 @@ class _MessageBarV2State extends State<MessageBarV2>
               isCollapsed: true,
               contentPadding: EdgeInsets.symmetric(vertical: 12),
               hintText: 'Nachricht...',
-              hintStyle: TextStyle(color: Colors.white38, fontSize: 15),
+              hintStyle: TextStyle(color: Colors.white38, fontSize: 16),
               border: InputBorder.none,
               enabledBorder: InputBorder.none,
               focusedBorder: InputBorder.none,
@@ -539,7 +539,7 @@ class _PlusSheet extends StatelessWidget {
                 'Anhang & Aktionen',
                 style: TextStyle(
                   color: tokens.primary.withOpacity(0.95),
-                  fontSize: 11,
+                  fontSize: 14,
                   letterSpacing: 0,
                   fontWeight: FontWeight.w700,
                 ),
@@ -621,7 +621,7 @@ class _PlusTile extends StatelessWidget {
                 option.subtitle,
                 style: const TextStyle(
                   color: Colors.white60,
-                  fontSize: 11,
+                  fontSize: 14,
                 ),
                 textAlign: TextAlign.center,
                 maxLines: 1,
@@ -732,7 +732,7 @@ class _SmartReplyChip extends StatelessWidget {
                 text,
                 style: TextStyle(
                   color: Colors.white.withOpacity(0.8),
-                  fontSize: 12,
+                  fontSize: 14,
                   fontWeight: FontWeight.w500,
                 ),
               ),
@@ -804,7 +804,7 @@ class _MentionPicker extends StatelessWidget {
                                 '@${s.username}',
                                 style: const TextStyle(
                                   color: Colors.white,
-                                  fontSize: 13,
+                                  fontSize: 14,
                                   fontWeight: FontWeight.w600,
                                 ),
                                 maxLines: 1,
@@ -816,7 +816,7 @@ class _MentionPicker extends StatelessWidget {
                                   s.displayName!,
                                   style: const TextStyle(
                                     color: Colors.white54,
-                                    fontSize: 11,
+                                    fontSize: 14,
                                   ),
                                   maxLines: 1,
                                   overflow: TextOverflow.ellipsis,
@@ -879,7 +879,7 @@ class _MentionAvatar extends StatelessWidget {
         (emoji != null && emoji.isNotEmpty)
             ? emoji
             : (s.username.isNotEmpty ? s.username[0].toUpperCase() : '?'),
-        style: const TextStyle(color: Colors.white, fontSize: 12),
+        style: const TextStyle(color: Colors.white, fontSize: 14),
       ),
     );
   }

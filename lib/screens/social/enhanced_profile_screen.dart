@@ -340,7 +340,7 @@ class _EnhancedProfileScreenState extends State<EnhancedProfileScreen>
           value,
           style: const TextStyle(
             color: Colors.white,
-            fontSize: 18,
+            fontSize: 20,
             fontWeight: FontWeight.bold,
           ),
         ),
@@ -348,7 +348,7 @@ class _EnhancedProfileScreenState extends State<EnhancedProfileScreen>
           label,
           style: TextStyle(
             color: Colors.white.withValues(alpha: 0.8),
-            fontSize: 12,
+            fontSize: 14,
           ),
         ),
       ],

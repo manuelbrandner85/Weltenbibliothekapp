@@ -566,7 +566,7 @@ class _TopBar extends StatelessWidget {
                                     theme.description,
                                     style: TextStyle(
                                       color: WbDesign.textSecondary,
-                                      fontSize: 12,
+                                      fontSize: 14,
                                     ),
                                   ),
                                 ],
@@ -646,7 +646,7 @@ class _TopBar extends StatelessWidget {
                           },
                           child: Text('Aus',
                               style: TextStyle(
-                                  color: WbDesign.textTertiary, fontSize: 13)),
+                                  color: WbDesign.textTertiary, fontSize: 14)),
                         ),
                     ],
                   ),
@@ -704,7 +704,7 @@ class _TopBar extends StatelessWidget {
                                   entry.description,
                                   style: TextStyle(
                                     color: WbDesign.textSecondary,
-                                    fontSize: 13,
+                                    fontSize: 14,
                                   ),
                                 ),
                               ),
@@ -823,7 +823,7 @@ class _TopBar extends StatelessWidget {
                             _roomDisplayName(roomName),
                             style: const TextStyle(
                               color: Colors.white,
-                              fontSize: 15,
+                              fontSize: 16,
                               fontWeight: FontWeight.bold,
                               letterSpacing: -0.2,
                             ),
@@ -856,7 +856,7 @@ class _TopBar extends StatelessWidget {
                             overflow: TextOverflow.ellipsis,
                             style: TextStyle(
                               color: accent.withValues(alpha: 0.85),
-                              fontSize: 10,
+                              fontSize: 12,
                               fontWeight: FontWeight.w600,
                               letterSpacing: 0.3,
                             ),
@@ -878,7 +878,7 @@ class _TopBar extends StatelessWidget {
                             color: state == LiveKitConnectionState.connected
                                 ? const Color(0xFF4CAF50)
                                 : WbDesign.textTertiary,
-                            fontSize: 10,
+                            fontSize: 12,
                             fontFeatures: const [FontFeature.tabularFigures()],
                             fontWeight: FontWeight.w600,
                           );
@@ -925,7 +925,7 @@ class _TopBar extends StatelessWidget {
                           'REC',
                           style: TextStyle(
                             color: Color(0xFFFF1744),
-                            fontSize: 11,
+                            fontSize: 14,
                             fontWeight: FontWeight.bold,
                             letterSpacing: 0,
                           ),
@@ -957,7 +957,7 @@ class _TopBar extends StatelessWidget {
                         '$participantCount',
                         style: TextStyle(
                           color: accent,
-                          fontSize: 12,
+                          fontSize: 14,
                           fontWeight: FontWeight.bold,
                         ),
                       ),
@@ -1022,7 +1022,7 @@ class _TopBarBtn extends StatelessWidget {
             Text(
               label,
               style: TextStyle(
-                fontSize: 9,
+                fontSize: 12,
                 color: active ? accent : WbDesign.textTertiary,
                 fontWeight: active ? FontWeight.w700 : FontWeight.w400,
               ),
@@ -1094,7 +1094,7 @@ class _MoreOptionTile extends StatelessWidget {
                     overflow: TextOverflow.ellipsis,
                     style: TextStyle(
                       color: WbDesign.textSecondary,
-                      fontSize: 12,
+                      fontSize: 14,
                     ),
                   ),
                 ],
@@ -1133,7 +1133,7 @@ class _MoreSectionHeader extends StatelessWidget {
           label,
           style: TextStyle(
             color: WbDesign.textTertiary,
-            fontSize: 11,
+            fontSize: 14,
             fontWeight: FontWeight.w700,
             letterSpacing: 0,
           ),

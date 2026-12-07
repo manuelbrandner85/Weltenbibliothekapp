@@ -163,7 +163,7 @@ class _IntelListScreenState extends State<IntelListScreen> {
               Padding(
                 padding: const EdgeInsets.only(bottom: 8, left: 2),
                 child: Text(widget.headerNote!,
-                    style: TextStyle(color: muted, fontSize: 12, height: 1.4)),
+                    style: TextStyle(color: muted, fontSize: 14, height: 1.4)),
               ),
             if (_loading)
               Padding(
@@ -179,19 +179,19 @@ class _IntelListScreenState extends State<IntelListScreen> {
                     Expanded(
                         child: Text(_error!,
                             style:
-                                TextStyle(color: widget.accent, fontSize: 13))),
+                                TextStyle(color: widget.accent, fontSize: 14))),
                   ]))
             else if (_rows.isEmpty)
               _box(
                   border,
                   Text(widget.emptyText,
-                      style: TextStyle(color: muted, fontSize: 13)))
+                      style: TextStyle(color: muted, fontSize: 14)))
             else ...[
               if (_source.isNotEmpty)
                 Padding(
                   padding: const EdgeInsets.only(bottom: 8, left: 2),
                   child: Text('${_rows.length} Einträge - Quelle: $_source',
-                      style: TextStyle(color: muted, fontSize: 11)),
+                      style: TextStyle(color: muted, fontSize: 14)),
                 ),
               ..._rows.map((r) => _rowCard(r, border, muted)),
             ],
@@ -240,7 +240,7 @@ class _IntelListScreenState extends State<IntelListScreen> {
             Text(r.title,
                 style: const TextStyle(
                     color: Colors.white,
-                    fontSize: 13.5,
+                    fontSize: 14,
                     fontWeight: FontWeight.w600)),
             if (r.subtitle.isNotEmpty) ...[
               const SizedBox(height: 2),

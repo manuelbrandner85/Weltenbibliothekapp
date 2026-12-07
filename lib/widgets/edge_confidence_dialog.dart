@@ -112,7 +112,7 @@ class _DialogContentState extends State<_DialogContent> {
               'Wie sicher belegt?',
               style: TextStyle(
                 color: widget.accent,
-                fontSize: 17,
+                fontSize: 16,
                 fontWeight: FontWeight.w700,
               ),
             ),
@@ -121,7 +121,7 @@ class _DialogContentState extends State<_DialogContent> {
               '${widget.nodeA}  ↔  ${widget.nodeB}',
               style: TextStyle(
                 color: Colors.white.withValues(alpha: 0.8),
-                fontSize: 13,
+                fontSize: 14,
               ),
             ),
             const SizedBox(height: 18),
@@ -148,7 +148,7 @@ class _DialogContentState extends State<_DialogContent> {
               textAlign: TextAlign.center,
               style: TextStyle(
                 color: Colors.white.withValues(alpha: 0.6),
-                fontSize: 12,
+                fontSize: 14,
                 fontStyle: FontStyle.italic,
               ),
             ),
@@ -166,7 +166,7 @@ class _DialogContentState extends State<_DialogContent> {
                   '(${_existing!.voteCount} Stimmen)',
                   style: TextStyle(
                     color: widget.accent,
-                    fontSize: 12,
+                    fontSize: 14,
                     fontWeight: FontWeight.w600,
                   ),
                 ),

@@ -301,7 +301,7 @@ class _ChakraHubScreenState extends State<ChakraHubScreen>
                           'Die 7 Chakren',
                           style: TextStyle(
                             color: Colors.white.withValues(alpha: 0.9),
-                            fontSize: 18,
+                            fontSize: 20,
                             fontWeight: FontWeight.bold,
                             letterSpacing: 0.5,
                           ),
@@ -349,7 +349,7 @@ class _ChakraHubScreenState extends State<ChakraHubScreen>
             '7 Energiezentren des Körpers',
             style: TextStyle(
               color: Colors.white.withValues(alpha: 0.6),
-              fontSize: 12,
+              fontSize: 14,
               letterSpacing: 0,
             ),
           ),
@@ -524,7 +524,7 @@ class _BodyDiagramLabels extends StatelessWidget {
                       reversed[i].name,
                       style: TextStyle(
                         color: reversed[i].color,
-                        fontSize: 12,
+                        fontSize: 14,
                         fontWeight: FontWeight.w600,
                       ),
                     ),
@@ -532,7 +532,7 @@ class _BodyDiagramLabels extends StatelessWidget {
                       reversed[i].sanskrit,
                       style: TextStyle(
                         color: Colors.white.withValues(alpha: 0.4),
-                        fontSize: 10,
+                        fontSize: 12,
                       ),
                     ),
                   ],
@@ -592,7 +592,7 @@ class _QuickActionButton extends StatelessWidget {
                       label,
                       style: TextStyle(
                         color: wbReadable(color),
-                        fontSize: 12,
+                        fontSize: 14,
                         fontWeight: FontWeight.bold,
                       ),
                       maxLines: 1,
@@ -602,7 +602,7 @@ class _QuickActionButton extends StatelessWidget {
                       subtitle,
                       style: TextStyle(
                         color: Colors.white.withValues(alpha: 0.45),
-                        fontSize: 10,
+                        fontSize: 12,
                       ),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
@@ -706,7 +706,7 @@ class _ChakraCard extends StatelessWidget {
                             info.name,
                             style: TextStyle(
                               color: wbReadable(info.color),
-                              fontSize: 15,
+                              fontSize: 16,
                               fontWeight: FontWeight.bold,
                             ),
                           ),
@@ -715,7 +715,7 @@ class _ChakraCard extends StatelessWidget {
                             info.sanskrit,
                             style: TextStyle(
                               color: Colors.white.withValues(alpha: 0.5),
-                              fontSize: 11,
+                              fontSize: 14,
                               fontStyle: FontStyle.italic,
                             ),
                           ),
@@ -724,7 +724,7 @@ class _ChakraCard extends StatelessWidget {
                             info.theme,
                             style: TextStyle(
                               color: Colors.white.withValues(alpha: 0.6),
-                              fontSize: 11,
+                              fontSize: 14,
                             ),
                           ),
                         ],
@@ -745,7 +745,7 @@ class _ChakraCard extends StatelessWidget {
                         info.mantra,
                         style: TextStyle(
                           color: wbReadable(info.color),
-                          fontSize: 11,
+                          fontSize: 14,
                           fontWeight: FontWeight.bold,
                           letterSpacing: 0,
                         ),
@@ -828,7 +828,7 @@ class _ChakraCard extends StatelessWidget {
                     info.affirmation,
                     style: TextStyle(
                       color: wbReadable(info.color),
-                      fontSize: 13,
+                      fontSize: 14,
                       fontStyle: FontStyle.italic,
                       fontWeight: FontWeight.w600,
                     ),
@@ -889,7 +889,7 @@ class _MetaChip extends StatelessWidget {
             label,
             style: TextStyle(
               color: Colors.white.withValues(alpha: 0.75),
-              fontSize: 11,
+              fontSize: 14,
             ),
           ),
         ],
@@ -924,7 +924,7 @@ class _StateSection extends StatelessWidget {
               title,
               style: TextStyle(
                 color: wbReadable(color),
-                fontSize: 12,
+                fontSize: 14,
                 fontWeight: FontWeight.bold,
               ),
             ),
@@ -935,7 +935,7 @@ class _StateSection extends StatelessWidget {
           text,
           style: TextStyle(
             color: Colors.white.withValues(alpha: 0.65),
-            fontSize: 12,
+            fontSize: 14,
             height: 1.5,
           ),
         ),

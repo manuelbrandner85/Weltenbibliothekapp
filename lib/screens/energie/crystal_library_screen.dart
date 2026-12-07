@@ -325,7 +325,7 @@ class _CrystalLibraryScreenState extends State<CrystalLibraryScreen>
                 child: Text(
                   'Kristall-Bibliothek',
                   style: TextStyle(
-                    fontSize: 11,
+                    fontSize: 14,
                     letterSpacing: 0,
                     color: Colors.white.withValues(alpha: 0.5),
                   ),
@@ -419,7 +419,7 @@ class _CrystalLibraryScreenState extends State<CrystalLibraryScreen>
                               const WBEmptyText(
                                 'Noch keine Kristalle',
                                 style: TextStyle(
-                                    color: Colors.white70, fontSize: 18),
+                                    color: Colors.white70, fontSize: 20),
                               ),
                               const SizedBox(height: 8),
                               const WBEmptyText.hint(
@@ -517,7 +517,7 @@ class _CrystalLibraryScreenState extends State<CrystalLibraryScreen>
               const SizedBox(width: 6),
               Text(
                 '${_filteredMinerals.length} Mineralien · Quellen: Mindat, IMA, mineralienatlas.de',
-                style: const TextStyle(color: Colors.white38, fontSize: 11),
+                style: const TextStyle(color: Colors.white38, fontSize: 14),
               ),
             ],
           ),
@@ -563,7 +563,7 @@ class _CrystalLibraryScreenState extends State<CrystalLibraryScreen>
             style: const TextStyle(
                 color: Colors.white, fontWeight: FontWeight.bold)),
         subtitle: Text('${m.nameEn} · ${m.formula}',
-            style: const TextStyle(color: Colors.white54, fontSize: 12)),
+            style: const TextStyle(color: Colors.white54, fontSize: 14)),
         trailing: Container(
           padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
           decoration: WBBoxDecoration(
@@ -572,7 +572,7 @@ class _CrystalLibraryScreenState extends State<CrystalLibraryScreen>
             borderRadius: BorderRadius.circular(8),
           ),
           child: Text('Härte ${m.hardness}',
-              style: const TextStyle(color: Colors.purple, fontSize: 11)),
+              style: const TextStyle(color: Colors.purple, fontSize: 14)),
         ),
         iconColor: Colors.purple,
         collapsedIconColor: Colors.white38,
@@ -613,7 +613,7 @@ class _CrystalLibraryScreenState extends State<CrystalLibraryScreen>
                       ),
                       child: Text(tag,
                           style:
-                              TextStyle(color: m.displayColor, fontSize: 11)),
+                              TextStyle(color: m.displayColor, fontSize: 14)),
                     ))
                 .toList(),
           ),
@@ -633,11 +633,11 @@ class _CrystalLibraryScreenState extends State<CrystalLibraryScreen>
           SizedBox(
             width: 110,
             child: Text(label,
-                style: const TextStyle(color: Colors.white38, fontSize: 12)),
+                style: const TextStyle(color: Colors.white38, fontSize: 14)),
           ),
           Expanded(
             child: Text(value,
-                style: const TextStyle(color: Colors.white70, fontSize: 12)),
+                style: const TextStyle(color: Colors.white70, fontSize: 14)),
           ),
         ],
       ),
@@ -730,7 +730,7 @@ class _CrystalLibraryScreenState extends State<CrystalLibraryScreen>
                               name,
                               style: const TextStyle(
                                 color: Colors.white,
-                                fontSize: 17,
+                                fontSize: 16,
                                 fontWeight: FontWeight.bold,
                               ),
                             ),
@@ -739,7 +739,7 @@ class _CrystalLibraryScreenState extends State<CrystalLibraryScreen>
                                 type,
                                 style: TextStyle(
                                   color: Colors.white.withValues(alpha: 0.55),
-                                  fontSize: 13,
+                                  fontSize: 14,
                                 ),
                               ),
                           ],
@@ -789,7 +789,7 @@ class _CrystalLibraryScreenState extends State<CrystalLibraryScreen>
                           child: Text(
                             prop,
                             style: const TextStyle(
-                                color: Colors.purple, fontSize: 11),
+                                color: Colors.purple, fontSize: 14),
                           ),
                         );
                       }).toList(),
@@ -818,7 +818,7 @@ class _CrystalLibraryScreenState extends State<CrystalLibraryScreen>
                         username,
                         style: TextStyle(
                             color: Colors.white.withValues(alpha: 0.45),
-                            fontSize: 11),
+                            fontSize: 14),
                       ),
                       const Spacer(),
                       TextButton.icon(
@@ -1589,7 +1589,7 @@ class _CrystalDetailsDialog extends StatelessWidget {
                           name,
                           style: const TextStyle(
                             color: Colors.white,
-                            fontSize: 22,
+                            fontSize: 20,
                             fontWeight: FontWeight.bold,
                           ),
                         ),

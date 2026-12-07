@@ -375,7 +375,7 @@ class _UfoSightingsScreenState extends State<UfoSightingsScreen>
             const Text(
               'UFO-Sichtungen',
               style: TextStyle(
-                  fontWeight: FontWeight.bold, fontSize: 18, color: _kText),
+                  fontWeight: FontWeight.bold, fontSize: 20, color: _kText),
             ),
           ],
         ),
@@ -492,9 +492,9 @@ class _UfoSightingsScreenState extends State<UfoSightingsScreen>
           children: [
             Text(value,
                 style: const TextStyle(
-                    color: _kText, fontWeight: FontWeight.bold, fontSize: 13)),
+                    color: _kText, fontWeight: FontWeight.bold, fontSize: 14)),
             Text(label,
-                style: const TextStyle(color: _kTextMuted, fontSize: 10)),
+                style: const TextStyle(color: _kTextMuted, fontSize: 12)),
           ],
         ),
       ],
@@ -547,7 +547,7 @@ class _UfoSightingsScreenState extends State<UfoSightingsScreen>
                       const SizedBox(height: 2),
                       Text('@$username · $date',
                           style: const TextStyle(
-                              color: _kTextMuted, fontSize: 11)),
+                              color: _kTextMuted, fontSize: 14)),
                     ],
                   ),
                 ),
@@ -560,7 +560,7 @@ class _UfoSightingsScreenState extends State<UfoSightingsScreen>
               Text(desc,
                   maxLines: 3,
                   overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(color: _kTextMuted, fontSize: 13)),
+                  style: const TextStyle(color: _kTextMuted, fontSize: 14)),
             ],
           ],
         ),
@@ -688,7 +688,7 @@ class _UfoSightingsScreenState extends State<UfoSightingsScreen>
                   Icon(Icons.info_outline, color: _kTextMuted, size: 12),
                   SizedBox(width: 4),
                   Text('NASA SSD',
-                      style: TextStyle(color: _kTextMuted, fontSize: 10)),
+                      style: TextStyle(color: _kTextMuted, fontSize: 12)),
                 ],
               ),
             ),
@@ -784,7 +784,7 @@ class _UfoSightingsScreenState extends State<UfoSightingsScreen>
                       textAlign: TextAlign.center,
                       style: TextStyle(
                           color: energyColor,
-                          fontSize: 10,
+                          fontSize: 12,
                           fontWeight: FontWeight.bold)),
                 ],
               ),
@@ -803,7 +803,7 @@ class _UfoSightingsScreenState extends State<UfoSightingsScreen>
                           style: const TextStyle(
                               color: _kText,
                               fontWeight: FontWeight.bold,
-                              fontSize: 13)),
+                              fontSize: 14)),
                     ],
                   ),
                   const SizedBox(height: 6),
@@ -814,7 +814,7 @@ class _UfoSightingsScreenState extends State<UfoSightingsScreen>
                       const SizedBox(width: 4),
                       Text(f.locationLabel,
                           style: const TextStyle(
-                              color: _kTextMuted, fontSize: 12)),
+                              color: _kTextMuted, fontSize: 14)),
                     ],
                   ),
                   const SizedBox(height: 6),
@@ -856,7 +856,7 @@ class _UfoSightingsScreenState extends State<UfoSightingsScreen>
         children: [
           Icon(icon, color: _kTextMuted, size: 11),
           const SizedBox(width: 3),
-          Text(label, style: const TextStyle(color: _kTextMuted, fontSize: 10)),
+          Text(label, style: const TextStyle(color: _kTextMuted, fontSize: 12)),
         ],
       ),
     );
@@ -936,7 +936,7 @@ class _UfoSightingsScreenState extends State<UfoSightingsScreen>
             'Die App prüft via OpenSky Network, ob zum Zeitpunkt '
             'konventionelle Luftfahrzeuge im ±2°-Umkreis aktiv waren. '
             'Leere Ergebnisse erhöhen die Glaubwürdigkeit einer Sichtung.',
-            style: TextStyle(color: _kTextMuted, fontSize: 12, height: 1.5),
+            style: TextStyle(color: _kTextMuted, fontSize: 14, height: 1.5),
           ),
         ],
       ),
@@ -1006,7 +1006,7 @@ class _UfoSightingsScreenState extends State<UfoSightingsScreen>
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(label, style: const TextStyle(color: _kTextMuted, fontSize: 11)),
+        Text(label, style: const TextStyle(color: _kTextMuted, fontSize: 14)),
         const SizedBox(height: 4),
         TextField(
           controller: ctrl,
@@ -1053,7 +1053,7 @@ class _UfoSightingsScreenState extends State<UfoSightingsScreen>
           const SizedBox(width: 8),
           Expanded(
             child: Text(msg,
-                style: const TextStyle(color: _kTextMuted, fontSize: 12)),
+                style: const TextStyle(color: _kTextMuted, fontSize: 14)),
           ),
         ],
       ),
@@ -1070,7 +1070,7 @@ class _UfoSightingsScreenState extends State<UfoSightingsScreen>
           Text(
             '${_aircraft.length} Luftfahrzeug${_aircraft.length != 1 ? 'e' : ''} im Umkreis',
             style: const TextStyle(
-                color: _kText, fontWeight: FontWeight.bold, fontSize: 13),
+                color: _kText, fontWeight: FontWeight.bold, fontSize: 14),
           ),
         ],
       ),
@@ -1106,7 +1106,7 @@ class _UfoSightingsScreenState extends State<UfoSightingsScreen>
                 Text(
                   ac.callsign.isNotEmpty ? ac.callsign : '(kein Rufzeichen)',
                   style: const TextStyle(
-                      color: _kText, fontWeight: FontWeight.bold, fontSize: 13),
+                      color: _kText, fontWeight: FontWeight.bold, fontSize: 14),
                 ),
                 const SizedBox(height: 4),
                 Row(
@@ -1152,7 +1152,7 @@ class _UfoSightingsScreenState extends State<UfoSightingsScreen>
         children: [
           Icon(icon, color: _kTextMuted, size: 11),
           const SizedBox(width: 3),
-          Text(label, style: const TextStyle(color: _kTextMuted, fontSize: 10)),
+          Text(label, style: const TextStyle(color: _kTextMuted, fontSize: 12)),
         ],
       ),
     );
@@ -1169,7 +1169,7 @@ class _UfoSightingsScreenState extends State<UfoSightingsScreen>
             const SizedBox(height: 16),
             Text(msg,
                 textAlign: TextAlign.center,
-                style: const TextStyle(color: _kTextMuted, fontSize: 13)),
+                style: const TextStyle(color: _kTextMuted, fontSize: 14)),
             const SizedBox(height: 20),
             ElevatedButton.icon(
               style: ElevatedButton.styleFrom(backgroundColor: _kAccent),
@@ -1199,7 +1199,7 @@ class _UfoSightingsScreenState extends State<UfoSightingsScreen>
             const SizedBox(height: 8),
             WBEmptyText.hint(subtitle,
                 textAlign: TextAlign.center,
-                style: const TextStyle(color: _kTextMuted, fontSize: 13)),
+                style: const TextStyle(color: _kTextMuted, fontSize: 14)),
           ],
         ),
       ),
@@ -1280,13 +1280,13 @@ class _RadarEmptyHint extends StatelessWidget {
         const Text(
           'Koordinaten eingeben und\n„Radar starten" tippen.',
           textAlign: TextAlign.center,
-          style: TextStyle(color: _kTextMuted, fontSize: 13),
+          style: TextStyle(color: _kTextMuted, fontSize: 14),
         ),
         const SizedBox(height: 8),
         const Text(
           'OpenSky liefert Live-Daten — kein API-Key nötig.',
           textAlign: TextAlign.center,
-          style: TextStyle(color: _kTextMuted, fontSize: 11),
+          style: TextStyle(color: _kTextMuted, fontSize: 14),
         ),
       ],
     );

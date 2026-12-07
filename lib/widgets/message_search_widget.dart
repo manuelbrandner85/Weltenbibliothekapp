@@ -213,7 +213,7 @@ class _MessageSearchWidgetState extends State<MessageSearchWidget> {
                                     style: TextStyle(
                                       color:
                                           Colors.white.withValues(alpha: 0.4),
-                                      fontSize: 12,
+                                      fontSize: 14,
                                     ),
                                   ),
                                 ],
@@ -244,7 +244,7 @@ class _MessageSearchWidgetState extends State<MessageSearchWidget> {
                 '${_searchResults.length} Ergebnis${_searchResults.length != 1 ? 'se' : ''}',
                 style: TextStyle(
                   color: Colors.white.withValues(alpha: 0.6),
-                  fontSize: 12,
+                  fontSize: 14,
                 ),
                 textAlign: TextAlign.center,
               ),

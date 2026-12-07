@@ -228,7 +228,7 @@ class _RvTrainerScreenState extends State<RvTrainerScreen> {
               'Statistik & Verlauf',
               style: TextStyle(
                 color: _cyan,
-                fontSize: 13,
+                fontSize: 14,
                 fontWeight: FontWeight.w700,
                 letterSpacing: 0,
               ),
@@ -261,7 +261,7 @@ class _RvTrainerScreenState extends State<RvTrainerScreen> {
                 'Letzte Versuche',
                 style: TextStyle(
                   color: _cyan.withValues(alpha: 0.7),
-                  fontSize: 11,
+                  fontSize: 14,
                   fontWeight: FontWeight.w700,
                   letterSpacing: 0,
                 ),
@@ -295,7 +295,7 @@ class _RvTrainerScreenState extends State<RvTrainerScreen> {
               value,
               style: const TextStyle(
                 color: Colors.white,
-                fontSize: 22,
+                fontSize: 20,
                 fontWeight: FontWeight.w700,
               ),
             ),
@@ -305,7 +305,7 @@ class _RvTrainerScreenState extends State<RvTrainerScreen> {
               textAlign: TextAlign.center,
               style: TextStyle(
                 color: Colors.white.withValues(alpha: 0.6),
-                fontSize: 10,
+                fontSize: 12,
               ),
             ),
           ],
@@ -338,7 +338,7 @@ class _RvTrainerScreenState extends State<RvTrainerScreen> {
           Text(
             dateStr,
             style: TextStyle(
-                color: Colors.white.withValues(alpha: 0.75), fontSize: 13),
+                color: Colors.white.withValues(alpha: 0.75), fontSize: 14),
           ),
           const Spacer(),
           Container(
@@ -352,7 +352,7 @@ class _RvTrainerScreenState extends State<RvTrainerScreen> {
               '$score%',
               style: TextStyle(
                 color: scoreColor,
-                fontSize: 13,
+                fontSize: 14,
                 fontWeight: FontWeight.w700,
               ),
             ),
@@ -440,7 +440,7 @@ class _RvTrainerScreenState extends State<RvTrainerScreen> {
                   style: TextStyle(
                     color: _cyan.withValues(alpha: 0.7),
                     letterSpacing: 0,
-                    fontSize: 11,
+                    fontSize: 14,
                     fontWeight: FontWeight.w700,
                   ),
                 ),
@@ -460,7 +460,7 @@ class _RvTrainerScreenState extends State<RvTrainerScreen> {
                   'Lass die Eindrücke kommen — nicht denken.',
                   style: TextStyle(
                     color: Colors.white.withValues(alpha: 0.6),
-                    fontSize: 13,
+                    fontSize: 14,
                     height: 1.5,
                   ),
                 ),
@@ -537,7 +537,7 @@ class _RvTrainerScreenState extends State<RvTrainerScreen> {
                     style: TextStyle(
                       color: _cyan.withValues(alpha: 0.7),
                       letterSpacing: 0,
-                      fontSize: 11,
+                      fontSize: 14,
                       fontWeight: FontWeight.w700,
                     ),
                   ),
@@ -577,7 +577,7 @@ class _RvTrainerScreenState extends State<RvTrainerScreen> {
               name,
               style: const TextStyle(
                 color: Colors.white,
-                fontSize: 22,
+                fontSize: 20,
                 fontWeight: FontWeight.w400,
               ),
             ),
@@ -585,7 +585,7 @@ class _RvTrainerScreenState extends State<RvTrainerScreen> {
               cat,
               style: TextStyle(
                 color: _cyan,
-                fontSize: 12,
+                fontSize: 14,
                 letterSpacing: 0,
               ),
             ),
@@ -637,7 +637,7 @@ class _RvTrainerScreenState extends State<RvTrainerScreen> {
           stageInfo.title,
           style: const TextStyle(
             color: Colors.white,
-            fontSize: 22,
+            fontSize: 20,
             fontWeight: FontWeight.w300,
           ),
         ),
@@ -721,7 +721,7 @@ class _RvTrainerScreenState extends State<RvTrainerScreen> {
               label,
               style: TextStyle(
                 color: _cyan.withValues(alpha: 0.7),
-                fontSize: 10,
+                fontSize: 12,
                 letterSpacing: 0,
                 fontWeight: FontWeight.w700,
               ),

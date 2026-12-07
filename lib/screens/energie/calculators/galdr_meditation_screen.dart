@@ -166,7 +166,7 @@ class _GaldrMeditationScreenState extends State<GaldrMeditationScreen>
         const Text('Wähle eine Rune',
             style: TextStyle(
                 color: Colors.white,
-                fontSize: 18,
+                fontSize: 20,
                 fontWeight: FontWeight.w700,
                 letterSpacing: 0.4)),
         const SizedBox(height: 12),
@@ -225,7 +225,7 @@ class _GaldrMeditationScreenState extends State<GaldrMeditationScreen>
                       const SizedBox(height: 2),
                       Text(r.name,
                           style: TextStyle(
-                              fontSize: 9,
+                              fontSize: 12,
                               color: sel ? Colors.white : Colors.white54,
                               fontWeight: FontWeight.w600,
                               letterSpacing: 0.4)),
@@ -260,7 +260,7 @@ class _GaldrMeditationScreenState extends State<GaldrMeditationScreen>
                   const SizedBox(height: 2),
                   Text(_selected.shortMeaning,
                       style: const TextStyle(
-                          color: Colors.white70, fontSize: 12, height: 1.4)),
+                          color: Colors.white70, fontSize: 14, height: 1.4)),
                 ],
               ),
             ),
@@ -314,7 +314,7 @@ class _GaldrMeditationScreenState extends State<GaldrMeditationScreen>
                 borderRadius: BorderRadius.circular(14),
               ),
               textStyle: const TextStyle(
-                  fontSize: 15, fontWeight: FontWeight.w800, letterSpacing: 0),
+                  fontSize: 16, fontWeight: FontWeight.w800, letterSpacing: 0),
             ),
           ),
         ),
@@ -331,7 +331,7 @@ class _GaldrMeditationScreenState extends State<GaldrMeditationScreen>
         Text(_phaseLabel(),
             style: const TextStyle(
                 color: _gold,
-                fontSize: 12,
+                fontSize: 14,
                 fontWeight: FontWeight.w800,
                 letterSpacing: 0)),
         const SizedBox(height: 6),
@@ -396,7 +396,7 @@ class _GaldrMeditationScreenState extends State<GaldrMeditationScreen>
         Text(_selected.galdrSound,
             style: const TextStyle(
                 color: Colors.white,
-                fontSize: 22,
+                fontSize: 20,
                 fontWeight: FontWeight.w700,
                 letterSpacing: 0)),
         const SizedBox(height: 20),

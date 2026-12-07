@@ -143,7 +143,7 @@ class _FlightTrackerScreenState extends State<FlightTrackerScreen> {
             Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
           _card(Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             const Text('Region',
-                style: TextStyle(color: _kMuted, fontSize: 12)),
+                style: TextStyle(color: _kMuted, fontSize: 14)),
             const SizedBox(height: 8),
             Wrap(
               spacing: 8,
@@ -171,7 +171,7 @@ class _FlightTrackerScreenState extends State<FlightTrackerScreen> {
                       child: Text(_regions[i].label,
                           style: TextStyle(
                               color: _regionIdx == i ? _kText : _kMuted,
-                              fontSize: 12,
+                              fontSize: 14,
                               fontWeight: _regionIdx == i
                                   ? FontWeight.bold
                                   : FontWeight.normal)),
@@ -201,7 +201,7 @@ class _FlightTrackerScreenState extends State<FlightTrackerScreen> {
                 const SizedBox(width: 8),
                 Expanded(
                     child: Text(_error!,
-                        style: const TextStyle(color: _kAccent, fontSize: 13))),
+                        style: const TextStyle(color: _kAccent, fontSize: 14))),
               ]),
               TextButton(
                   onPressed: _load, child: const Text('Erneut versuchen')),
@@ -210,14 +210,14 @@ class _FlightTrackerScreenState extends State<FlightTrackerScreen> {
             Padding(
               padding: const EdgeInsets.only(bottom: 8, left: 2),
               child: Text('${_flights.length} Flugzeuge erfasst',
-                  style: const TextStyle(color: _kMuted, fontSize: 12)),
+                  style: const TextStyle(color: _kMuted, fontSize: 14)),
             ),
             KbResultList<_Flight>(
               items: _flights,
               first: 60,
               builder: _flightCard,
               empty: _card(const Text('Gerade keine Flugzeuge erfasst.',
-                  style: TextStyle(color: _kMuted, fontSize: 13))),
+                  style: TextStyle(color: _kMuted, fontSize: 14))),
             ),
           ],
         ]),
@@ -261,15 +261,15 @@ class _FlightTrackerScreenState extends State<FlightTrackerScreen> {
                       fontFamily: 'monospace')),
               const SizedBox(height: 2),
               Text(f.country,
-                  style: const TextStyle(color: _kMuted, fontSize: 11)),
+                  style: const TextStyle(color: _kMuted, fontSize: 14)),
             ]),
           ),
           Column(crossAxisAlignment: CrossAxisAlignment.end, children: [
             Text(_alt(f.altitude),
-                style: const TextStyle(color: _kText, fontSize: 12)),
+                style: const TextStyle(color: _kText, fontSize: 14)),
             const SizedBox(height: 2),
             Text(_spd(f.speed),
-                style: const TextStyle(color: _kMuted, fontSize: 11)),
+                style: const TextStyle(color: _kMuted, fontSize: 14)),
           ]),
         ]),
       );

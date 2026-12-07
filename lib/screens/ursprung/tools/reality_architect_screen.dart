@@ -132,7 +132,7 @@ class _RealityArchitectScreenState extends State<RealityArchitectScreen> {
           style: const TextStyle(
             color: _cyan,
             letterSpacing: 0,
-            fontSize: 15,
+            fontSize: 16,
           ),
         ),
         actions: [
@@ -405,7 +405,7 @@ class _RealityArchitectScreenState extends State<RealityArchitectScreen> {
           title,
           style: const TextStyle(
             color: Colors.white,
-            fontSize: 22,
+            fontSize: 20,
             fontWeight: FontWeight.w300,
             letterSpacing: 0,
           ),
@@ -416,7 +416,7 @@ class _RealityArchitectScreenState extends State<RealityArchitectScreen> {
             subtitle,
             style: TextStyle(
               color: Colors.white.withValues(alpha: 0.55),
-              fontSize: 13,
+              fontSize: 14,
             ),
           ),
         ],
@@ -644,7 +644,7 @@ class _ManifestationsTrackerState extends State<_ManifestationsTracker> {
         elevation: 0,
         iconTheme: const IconThemeData(color: _cyan),
         title: const Text('Manifestationen',
-            style: TextStyle(color: _cyan, fontSize: 15, letterSpacing: 0)),
+            style: TextStyle(color: _cyan, fontSize: 16, letterSpacing: 0)),
       ),
       floatingActionButton: FloatingActionButton.extended(
         onPressed: _addGoal,
@@ -707,13 +707,13 @@ class _ManifestationsTrackerState extends State<_ManifestationsTracker> {
             children: [
               if (reviewed)
                 Text(manifestedYes ? '✨' : '🌫️',
-                    style: const TextStyle(fontSize: 18)),
+                    style: const TextStyle(fontSize: 20)),
               if (reviewed) const SizedBox(width: 8),
               Expanded(
                 child: Text(g.title,
                     style: const TextStyle(
                         color: Colors.white,
-                        fontSize: 15,
+                        fontSize: 16,
                         fontWeight: FontWeight.w700)),
               ),
             ],
@@ -722,7 +722,7 @@ class _ManifestationsTrackerState extends State<_ManifestationsTracker> {
             const SizedBox(height: 6),
             Text(g.description!,
                 style: TextStyle(
-                    color: Colors.white.withValues(alpha: 0.65), fontSize: 13)),
+                    color: Colors.white.withValues(alpha: 0.65), fontSize: 14)),
           ],
           const SizedBox(height: 10),
           Row(
@@ -733,7 +733,7 @@ class _ManifestationsTrackerState extends State<_ManifestationsTracker> {
               Text(
                 'vor $days Tagen',
                 style: TextStyle(
-                    color: Colors.white.withValues(alpha: 0.55), fontSize: 11),
+                    color: Colors.white.withValues(alpha: 0.55), fontSize: 14),
               ),
               if (g.targetDate != null) ...[
                 const SizedBox(width: 12),
@@ -742,7 +742,7 @@ class _ManifestationsTrackerState extends State<_ManifestationsTracker> {
                 Text(
                   '${g.targetDate!.day}.${g.targetDate!.month}.${g.targetDate!.year}',
                   style: TextStyle(
-                      color: _cyan.withValues(alpha: 0.85), fontSize: 11),
+                      color: _cyan.withValues(alpha: 0.85), fontSize: 14),
                 ),
               ],
             ],
@@ -754,7 +754,7 @@ class _ManifestationsTrackerState extends State<_ManifestationsTracker> {
               style: TextStyle(
                   color: Colors.white,
                   fontWeight: FontWeight.w700,
-                  fontSize: 13),
+                  fontSize: 14),
             ),
             const SizedBox(height: 8),
             Row(

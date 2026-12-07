@@ -562,7 +562,7 @@ class _AstrologyCalculatorScreenState extends State<AstrologyCalculatorScreen> {
               'Tages-Horoskop',
               style: TextStyle(
                 color: Colors.white,
-                fontSize: 22,
+                fontSize: 20,
                 fontWeight: FontWeight.bold,
               ),
             ),

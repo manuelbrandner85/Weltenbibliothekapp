@@ -42,7 +42,7 @@ class SkandaleCard extends StatelessWidget {
                 'Skandale · Kontroversen',
                 style: TextStyle(
                   color: Colors.white70,
-                  fontSize: 11,
+                  fontSize: 14,
                   letterSpacing: 0,
                   fontWeight: FontWeight.bold,
                 ),
@@ -52,7 +52,7 @@ class SkandaleCard extends StatelessWidget {
                 Text(
                   kbCount(items),
                   style: TextStyle(
-                      color: Colors.white.withValues(alpha: 0.5), fontSize: 11),
+                      color: Colors.white.withValues(alpha: 0.5), fontSize: 14),
                 ),
             ],
           ),
@@ -60,7 +60,7 @@ class SkandaleCard extends StatelessWidget {
           Text(
             'Berichte zu Vorwürfen, Skandalen und Ermittlungen',
             style: TextStyle(
-                color: Colors.white.withValues(alpha: 0.45), fontSize: 11),
+                color: Colors.white.withValues(alpha: 0.45), fontSize: 14),
           ),
           const SizedBox(height: 14),
           if (loading)
@@ -141,7 +141,7 @@ class SkandaleCard extends StatelessWidget {
                       s.title,
                       style: const TextStyle(
                           color: Colors.white,
-                          fontSize: 12,
+                          fontSize: 14,
                           fontWeight: FontWeight.w600),
                     ),
                     const SizedBox(height: 4),
@@ -151,7 +151,7 @@ class SkandaleCard extends StatelessWidget {
                           s.domain,
                           style: const TextStyle(
                               color: _accent,
-                              fontSize: 9,
+                              fontSize: 12,
                               fontWeight: FontWeight.w700),
                         ),
                         const SizedBox(width: 8),
@@ -168,7 +168,7 @@ class SkandaleCard extends StatelessWidget {
                               'Tonfall ${tone.toStringAsFixed(1)}',
                               style: const TextStyle(
                                 color: _accent,
-                                fontSize: 9,
+                                fontSize: 12,
                                 fontWeight: FontWeight.w700,
                               ),
                             ),

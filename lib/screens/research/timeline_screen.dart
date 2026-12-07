@@ -199,7 +199,7 @@ class _ResearchTimelineScreenState extends State<ResearchTimelineScreen> {
         decoration: InputDecoration(
           hintText: 'Events durchsuchen ...',
           hintStyle: TextStyle(
-              color: Colors.white.withValues(alpha: 0.4), fontSize: 13),
+              color: Colors.white.withValues(alpha: 0.4), fontSize: 14),
           prefixIcon:
               const Icon(Icons.search, color: Color(0xFFEB6965), size: 20),
           suffixIcon: _searchCtrl.text.isEmpty
@@ -249,7 +249,7 @@ class _ResearchTimelineScreenState extends State<ResearchTimelineScreen> {
               },
               labelStyle: TextStyle(
                 color: selected ? Colors.white : Colors.white70,
-                fontSize: 12,
+                fontSize: 14,
                 fontWeight: selected ? FontWeight.bold : FontWeight.normal,
               ),
               backgroundColor: _surface,
@@ -308,7 +308,7 @@ class _ResearchTimelineScreenState extends State<ResearchTimelineScreen> {
                         event.dateDisplay,
                         style: TextStyle(
                           color: event.color,
-                          fontSize: 12,
+                          fontSize: 14,
                           fontWeight: FontWeight.bold,
                         ),
                       ),
@@ -324,7 +324,7 @@ class _ResearchTimelineScreenState extends State<ResearchTimelineScreen> {
                     event.title,
                     style: const TextStyle(
                       color: Colors.white,
-                      fontSize: 15,
+                      fontSize: 16,
                       fontWeight: FontWeight.bold,
                     ),
                   ),
@@ -333,7 +333,7 @@ class _ResearchTimelineScreenState extends State<ResearchTimelineScreen> {
                     event.description,
                     style: TextStyle(
                       color: Colors.white.withValues(alpha: 0.65),
-                      fontSize: 13,
+                      fontSize: 14,
                       height: 1.4,
                     ),
                   ),
@@ -360,7 +360,7 @@ class _ResearchTimelineScreenState extends State<ResearchTimelineScreen> {
                                 Text(
                                   'Quelle',
                                   style: TextStyle(
-                                      color: event.color, fontSize: 11),
+                                      color: event.color, fontSize: 14),
                                 ),
                               ],
                             ),
@@ -389,7 +389,7 @@ class _ResearchTimelineScreenState extends State<ResearchTimelineScreen> {
       child: Text(label,
           style: TextStyle(
               color: c.withValues(alpha: 0.85),
-              fontSize: 9,
+              fontSize: 12,
               fontWeight: FontWeight.bold,
               letterSpacing: 0)),
     );
@@ -535,7 +535,7 @@ class _SuggestEventFormState extends State<_SuggestEventForm> {
             'Event vorschlagen',
             style: TextStyle(
                 color: const Color(0xFFEB6965),
-                fontSize: 18,
+                fontSize: 20,
                 fontWeight: FontWeight.bold),
           ),
           const SizedBox(height: 12),
@@ -560,7 +560,7 @@ class _SuggestEventFormState extends State<_SuggestEventForm> {
                   const SizedBox(width: 10),
                   Text(
                     _dateSort.toIso8601String().substring(0, 10),
-                    style: const TextStyle(color: Colors.white, fontSize: 13),
+                    style: const TextStyle(color: Colors.white, fontSize: 14),
                   ),
                 ],
               ),
@@ -581,7 +581,7 @@ class _SuggestEventFormState extends State<_SuggestEventForm> {
                 onSelected: (_) => setState(() => _category = e.key),
                 labelStyle: TextStyle(
                   color: sel ? Colors.white : Colors.white70,
-                  fontSize: 11,
+                  fontSize: 14,
                 ),
                 backgroundColor: _surface,
                 selectedColor: _accent,
@@ -619,11 +619,11 @@ class _SuggestEventFormState extends State<_SuggestEventForm> {
     return TextField(
       controller: c,
       maxLines: maxLines,
-      style: const TextStyle(color: Colors.white, fontSize: 13),
+      style: const TextStyle(color: Colors.white, fontSize: 14),
       decoration: InputDecoration(
         hintText: hint,
         hintStyle:
-            TextStyle(color: Colors.white.withValues(alpha: 0.4), fontSize: 12),
+            TextStyle(color: Colors.white.withValues(alpha: 0.4), fontSize: 14),
         filled: true,
         fillColor: const Color(0x66000000),
         contentPadding:

@@ -201,7 +201,7 @@ class _BiometrieScreenState extends State<BiometrieScreen> {
         child: Text(
           'Mindestens zwei Messungen nötig, um einen Verlauf anzuzeigen.',
           style: TextStyle(
-            fontSize: 13,
+            fontSize: 14,
             color: (isDark ? Colors.white : Colors.black87).withValues(
               alpha: 0.6,
             ),
@@ -242,7 +242,7 @@ class _BiometrieScreenState extends State<BiometrieScreen> {
             Text(
               'Tippen für Detailwerte',
               style: TextStyle(
-                fontSize: 12,
+                fontSize: 14,
                 color: color.withValues(alpha: 0.8),
                 fontWeight: FontWeight.w500,
               ),
@@ -271,7 +271,7 @@ class _BiometrieScreenState extends State<BiometrieScreen> {
                 child: Text(
                   '${(r.effectivenessScore ?? 0).round()}',
                   style: const TextStyle(
-                    fontSize: 13,
+                    fontSize: 14,
                     fontWeight: FontWeight.bold,
                     color: _effColor,
                   ),
@@ -366,7 +366,7 @@ class _BiometrieScreenState extends State<BiometrieScreen> {
               const SizedBox(height: 4),
               Text(
                 _formatDate(r.createdAt),
-                style: TextStyle(fontSize: 13, color: Colors.grey[600]),
+                style: TextStyle(fontSize: 14, color: Colors.grey[600]),
               ),
               const SizedBox(height: 20),
               _detailRow(
@@ -392,7 +392,7 @@ class _BiometrieScreenState extends State<BiometrieScreen> {
                 Text(
                   r.notes!,
                   style: TextStyle(
-                    fontSize: 13,
+                    fontSize: 14,
                     fontStyle: FontStyle.italic,
                     color: Colors.grey[700],
                   ),
@@ -482,7 +482,7 @@ class _BiometrieScreenState extends State<BiometrieScreen> {
         Text(
           title,
           textAlign: TextAlign.center,
-          style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+          style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
         ),
         const SizedBox(height: 8),
         Text(

@@ -241,7 +241,7 @@ class _NetzwerkGraphWidgetState extends State<NetzwerkGraphWidget> {
         const SizedBox(width: 8),
         Text(
           label,
-          style: const TextStyle(color: Colors.white70, fontSize: 12),
+          style: const TextStyle(color: Colors.white70, fontSize: 14),
         ),
       ],
     );
@@ -281,7 +281,7 @@ class _NetzwerkGraphWidgetState extends State<NetzwerkGraphWidget> {
                       akteur.name,
                       style: const TextStyle(
                         color: Colors.white,
-                        fontSize: 18,
+                        fontSize: 20,
                         fontWeight: FontWeight.bold,
                       ),
                     ),
@@ -289,7 +289,7 @@ class _NetzwerkGraphWidgetState extends State<NetzwerkGraphWidget> {
                       akteur.typ,
                       style: TextStyle(
                         color: _getAkteurFarbe(akteur.typ),
-                        fontSize: 12,
+                        fontSize: 14,
                       ),
                     ),
                   ],
@@ -324,11 +324,11 @@ class _NetzwerkGraphWidgetState extends State<NetzwerkGraphWidget> {
           children: [
             const Text(
               'Einfluss: ',
-              style: TextStyle(color: Colors.white70, fontSize: 12),
+              style: TextStyle(color: Colors.white70, fontSize: 14),
             ),
             Text(
               '${(einfluss * 100).toStringAsFixed(0)}%',
-              style: const TextStyle(color: Colors.white, fontSize: 12),
+              style: const TextStyle(color: Colors.white, fontSize: 14),
             ),
           ],
         ),
@@ -371,7 +371,7 @@ class _NetzwerkGraphWidgetState extends State<NetzwerkGraphWidget> {
           Expanded(
             child: Text(
               andererAkteur.name,
-              style: const TextStyle(color: Colors.white, fontSize: 13),
+              style: const TextStyle(color: Colors.white, fontSize: 14),
             ),
           ),
           Container(
@@ -382,7 +382,7 @@ class _NetzwerkGraphWidgetState extends State<NetzwerkGraphWidget> {
             ),
             child: Text(
               verbindung.art,
-              style: const TextStyle(color: Colors.white70, fontSize: 11),
+              style: const TextStyle(color: Colors.white70, fontSize: 14),
             ),
           ),
         ],

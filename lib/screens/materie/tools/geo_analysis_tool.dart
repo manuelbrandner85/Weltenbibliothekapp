@@ -119,7 +119,7 @@ class _GeoAnalysisToolState extends State<GeoAnalysisTool> {
             const SizedBox(width: 6),
             Text(title,
                 style: TextStyle(
-                    color: color, fontWeight: FontWeight.bold, fontSize: 13)),
+                    color: color, fontWeight: FontWeight.bold, fontSize: 14)),
           ]),
           const SizedBox(height: 10),
           child,
@@ -134,10 +134,10 @@ class _GeoAnalysisToolState extends State<GeoAnalysisTool> {
         SizedBox(
             width: 110,
             child: Text(label,
-                style: const TextStyle(color: _kMuted, fontSize: 12))),
+                style: const TextStyle(color: _kMuted, fontSize: 14))),
         Expanded(
             child: Text(value,
-                style: const TextStyle(color: _kText, fontSize: 13))),
+                style: const TextStyle(color: _kText, fontSize: 14))),
       ]),
     );
   }
@@ -188,7 +188,7 @@ class _GeoAnalysisToolState extends State<GeoAnalysisTool> {
             child:
                 Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               const Text('Ortsname oder Koordinaten',
-                  style: TextStyle(color: _kMuted, fontSize: 12)),
+                  style: TextStyle(color: _kMuted, fontSize: 14)),
               const SizedBox(height: 8),
               TextField(
                 controller: _queryCtrl,
@@ -260,7 +260,7 @@ class _GeoAnalysisToolState extends State<GeoAnalysisTool> {
                 Expanded(
                     child: Text(_error!,
                         style: const TextStyle(
-                            color: Color(0xFFEB6965), fontSize: 13))),
+                            color: Color(0xFFEB6965), fontSize: 14))),
               ]),
             ),
           if (geo != null)
@@ -353,12 +353,12 @@ class _GeoAnalysisToolState extends State<GeoAnalysisTool> {
                                   Text(article['title']?.toString() ?? '',
                                       style: const TextStyle(
                                           color: _kText,
-                                          fontSize: 13,
+                                          fontSize: 14,
                                           fontWeight: FontWeight.w500)),
                                   if (article['distance'] != null)
                                     Text('${article['distance']} m entfernt',
                                         style: const TextStyle(
-                                            color: _kMuted, fontSize: 11)),
+                                            color: _kMuted, fontSize: 14)),
                                 ])),
                             const Icon(Icons.open_in_new_rounded,
                                 color: _kMuted, size: 12),

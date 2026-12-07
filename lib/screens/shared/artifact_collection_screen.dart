@@ -112,7 +112,7 @@ class _ArtifactCollectionScreenState extends State<ArtifactCollectionScreen>
           style: TextStyle(
             color: Colors.white,
             fontWeight: FontWeight.w700,
-            fontSize: 18,
+            fontSize: 20,
           ),
         ),
         leading: IconButton(
@@ -203,7 +203,7 @@ class _ArtifactCollectionScreenState extends State<ArtifactCollectionScreen>
                 style: TextStyle(
                   color:
                       isSelected ? Colors.black : color.withValues(alpha: 0.8),
-                  fontSize: 12,
+                  fontSize: 14,
                   fontWeight: isSelected ? FontWeight.w700 : FontWeight.w500,
                 ),
               ),
@@ -283,7 +283,7 @@ class _ArtifactCollectionScreenState extends State<ArtifactCollectionScreen>
               'Erkunde die Bibliothek, um Artefakte zu finden!',
               style: TextStyle(
                 color: Colors.white.withValues(alpha: 0.3),
-                fontSize: 12,
+                fontSize: 14,
               ),
             ),
           ],
@@ -372,7 +372,7 @@ class _ArtifactCollectionScreenState extends State<ArtifactCollectionScreen>
                           ? Colors.white
                           : Colors.white.withValues(alpha: 0.5),
                       fontWeight: FontWeight.w700,
-                      fontSize: 13,
+                      fontSize: 14,
                     ),
                   ),
                   const SizedBox(height: 4),
@@ -388,7 +388,7 @@ class _ArtifactCollectionScreenState extends State<ArtifactCollectionScreen>
                       rarityLabel,
                       style: TextStyle(
                         color: rarityCol,
-                        fontSize: 10,
+                        fontSize: 12,
                         fontWeight: FontWeight.w600,
                       ),
                     ),
@@ -400,7 +400,7 @@ class _ArtifactCollectionScreenState extends State<ArtifactCollectionScreen>
                       '+${artifact.xpBonus} XP',
                       style: TextStyle(
                         color: Colors.white.withValues(alpha: 0.4),
-                        fontSize: 11,
+                        fontSize: 14,
                       ),
                     ),
                   // World Tag
@@ -442,7 +442,7 @@ class _ArtifactCollectionScreenState extends State<ArtifactCollectionScreen>
                     'Ausgerüstet',
                     style: TextStyle(
                       color: rarityCol,
-                      fontSize: 9,
+                      fontSize: 12,
                       fontWeight: FontWeight.w700,
                     ),
                   ),
@@ -546,7 +546,7 @@ class _ArtifactCollectionScreenState extends State<ArtifactCollectionScreen>
                 style: TextStyle(
                   color: rarityCol,
                   fontWeight: FontWeight.w700,
-                  fontSize: 12,
+                  fontSize: 14,
                 ),
               ),
             ),
@@ -605,7 +605,7 @@ class _ArtifactCollectionScreenState extends State<ArtifactCollectionScreen>
                 'Noch nicht entdeckt',
                 style: TextStyle(
                   color: Colors.white.withValues(alpha: 0.4),
-                  fontSize: 13,
+                  fontSize: 14,
                 ),
               ),
           ],
@@ -625,7 +625,7 @@ class _ArtifactCollectionScreenState extends State<ArtifactCollectionScreen>
       child: Text(
         text,
         style:
-            TextStyle(color: color, fontSize: 12, fontWeight: FontWeight.w600),
+            TextStyle(color: color, fontSize: 14, fontWeight: FontWeight.w600),
       ),
     );
   }

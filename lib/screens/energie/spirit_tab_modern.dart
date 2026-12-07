@@ -1009,7 +1009,7 @@ class _SpiritTabModernState extends State<SpiritTabModern>
                         '${_tiles.length} Werkzeuge',
                         style: const TextStyle(
                           color: _inkSoft,
-                          fontSize: 13,
+                          fontSize: 14,
                           shadows: _textShadow,
                         ),
                       ),
@@ -1053,7 +1053,7 @@ class _SpiritTabModernState extends State<SpiritTabModern>
                 'Spirit',
                 style: TextStyle(
                   color: _inkSoft,
-                  fontSize: 13,
+                  fontSize: 14,
                   shadows: _textShadow,
                 ),
               ),
@@ -1089,7 +1089,7 @@ class _SpiritTabModernState extends State<SpiritTabModern>
             SizedBox(height: 20),
             Text(
               'Lade Spirit-Werkzeuge …',
-              style: TextStyle(fontSize: 15, color: _inkSoft),
+              style: TextStyle(fontSize: 16, color: _inkSoft),
             ),
           ],
         ),
@@ -1190,7 +1190,7 @@ class _SpiritTabModernState extends State<SpiritTabModern>
               children: [
                 TextSpan(
                   text: '  $count',
-                  style: const TextStyle(color: _inkSoft, fontSize: 12),
+                  style: const TextStyle(color: _inkSoft, fontSize: 14),
                 ),
               ],
             ),
@@ -1221,7 +1221,7 @@ class _SpiritTabModernState extends State<SpiritTabModern>
               style: const TextStyle(color: _ink, fontSize: 16),
               decoration: InputDecoration(
                 hintText: 'Suche, zum Beispiel Liebe oder Schlaf',
-                hintStyle: const TextStyle(color: _inkSoft, fontSize: 15),
+                hintStyle: const TextStyle(color: _inkSoft, fontSize: 16),
                 filled: false,
                 border: InputBorder.none,
                 enabledBorder: InputBorder.none,
@@ -1286,7 +1286,7 @@ class _SpiritTabModernState extends State<SpiritTabModern>
                   'Heute für dich',
                   style: TextStyle(
                     color: Color(0xFFD9BE8C),
-                    fontSize: 17,
+                    fontSize: 16,
                     fontWeight: FontWeight.w600,
                   ),
                 ),
@@ -1352,7 +1352,7 @@ class _SpiritTabModernState extends State<SpiritTabModern>
                         label,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(color: _ink, fontSize: 15),
+                        style: const TextStyle(color: _ink, fontSize: 16),
                       ),
                     ),
                   ],
@@ -1393,13 +1393,13 @@ class _SpiritTabModernState extends State<SpiritTabModern>
                 children: [
                   Text(
                     label,
-                    style: const TextStyle(color: _inkSoft, fontSize: 13),
+                    style: const TextStyle(color: _inkSoft, fontSize: 14),
                   ),
                   Text(
                     text,
                     style: const TextStyle(
                       color: _ink,
-                      fontSize: 15,
+                      fontSize: 16,
                       height: 1.35,
                       shadows: _textShadow,
                     ),
@@ -1423,7 +1423,7 @@ class _SpiritTabModernState extends State<SpiritTabModern>
           child: Text(
             'Dazu gibt es kein Werkzeug. Versuch ein anderes Wort, zum Beispiel Mond oder Ruhe.',
             textAlign: TextAlign.center,
-            style: TextStyle(color: _ink, fontSize: 15, height: 1.45),
+            style: TextStyle(color: _ink, fontSize: 16, height: 1.45),
           ),
         ),
       );

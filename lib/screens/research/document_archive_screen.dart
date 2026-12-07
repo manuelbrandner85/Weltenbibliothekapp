@@ -67,7 +67,7 @@ class _DocumentArchiveScreenState extends State<DocumentArchiveScreen>
           labelColor: Colors.white,
           unselectedLabelColor: Colors.white60,
           labelStyle: const TextStyle(
-              fontSize: 12, fontWeight: FontWeight.bold, letterSpacing: 0),
+              fontSize: 14, fontWeight: FontWeight.bold, letterSpacing: 0),
           tabs: const [
             Tab(text: 'Archiv'),
             Tab(text: 'Neu laden'),
@@ -162,7 +162,7 @@ class _ArchiveTabState extends State<_ArchiveTab> {
             decoration: InputDecoration(
               hintText: 'Volltextsuche über Dokumente ...',
               hintStyle: TextStyle(
-                  color: Colors.white.withValues(alpha: 0.4), fontSize: 13),
+                  color: Colors.white.withValues(alpha: 0.4), fontSize: 14),
               prefixIcon:
                   const Icon(Icons.search, color: Color(0xFFEB6965), size: 20),
               filled: true,
@@ -192,7 +192,7 @@ class _ArchiveTabState extends State<_ArchiveTab> {
                           textAlign: TextAlign.center,
                           style: TextStyle(
                               color: Colors.white.withValues(alpha: 0.5),
-                              fontSize: 13),
+                              fontSize: 14),
                         ),
                       ),
                     )
@@ -248,7 +248,7 @@ class _ArchiveTabState extends State<_ArchiveTab> {
                     (d['language'] as String? ?? 'en').toUpperCase(),
                     style: const TextStyle(
                         color: Color(0xFFEB6965),
-                        fontSize: 9,
+                        fontSize: 12,
                         fontWeight: FontWeight.bold),
                   ),
                 ),
@@ -258,7 +258,7 @@ class _ArchiveTabState extends State<_ArchiveTab> {
             Text(
               d['source_name'] as String? ?? '',
               style: TextStyle(
-                  color: Colors.white.withValues(alpha: 0.55), fontSize: 11),
+                  color: Colors.white.withValues(alpha: 0.55), fontSize: 14),
             ),
             if (d['extracted_text'] != null) ...[
               const SizedBox(height: 6),
@@ -266,7 +266,7 @@ class _ArchiveTabState extends State<_ArchiveTab> {
                 (d['extracted_text'] as String)
                     .replaceAll(RegExp(r'\s+'), ' ')
                     .trim(),
-                style: const TextStyle(color: Colors.white70, fontSize: 12),
+                style: const TextStyle(color: Colors.white70, fontSize: 14),
                 maxLines: 2,
                 overflow: TextOverflow.ellipsis,
               ),
@@ -333,11 +333,11 @@ class _DocDetailSheetState extends State<_DocDetailSheet> {
           Text(d['title'] as String? ?? 'Ohne Titel',
               style: const TextStyle(
                   color: Color(0xFFEB6965),
-                  fontSize: 18,
+                  fontSize: 20,
                   fontWeight: FontWeight.bold)),
           const SizedBox(height: 6),
           Text(d['source_name'] as String? ?? '',
-              style: const TextStyle(color: Colors.white54, fontSize: 12)),
+              style: const TextStyle(color: Colors.white54, fontSize: 14)),
           if (d['original_url'] != null) ...[
             const SizedBox(height: 6),
             InkWell(
@@ -350,7 +350,7 @@ class _DocDetailSheetState extends State<_DocDetailSheet> {
               child: Text(d['original_url'] as String,
                   style: TextStyle(
                       color: const Color(0xFFEB6965).withValues(alpha: 0.85),
-                      fontSize: 11,
+                      fontSize: 14,
                       decoration: TextDecoration.underline)),
             ),
           ],
@@ -366,7 +366,7 @@ class _DocDetailSheetState extends State<_DocDetailSheet> {
                   selectedColor: _accent,
                   labelStyle: TextStyle(
                       color: !_showTranslation ? Colors.white : Colors.white70,
-                      fontSize: 11),
+                      fontSize: 14),
                 ),
                 const SizedBox(width: 8),
                 FilterChip(
@@ -377,7 +377,7 @@ class _DocDetailSheetState extends State<_DocDetailSheet> {
                   selectedColor: _accent,
                   labelStyle: TextStyle(
                       color: _showTranslation ? Colors.white : Colors.white70,
-                      fontSize: 11),
+                      fontSize: 14),
                 ),
               ],
             ),
@@ -385,7 +385,7 @@ class _DocDetailSheetState extends State<_DocDetailSheet> {
           SelectableText(
             text.isEmpty ? 'Kein Text extrahiert.' : text,
             style: const TextStyle(
-                color: Colors.white70, fontSize: 13, height: 1.5),
+                color: Colors.white70, fontSize: 14, height: 1.5),
           ),
         ],
       ),
@@ -664,7 +664,7 @@ class _UploadTabState extends State<_UploadTab> {
                 Expanded(
                   child: Text(_status,
                       style:
-                          const TextStyle(color: Colors.white70, fontSize: 12)),
+                          const TextStyle(color: Colors.white70, fontSize: 14)),
                 ),
               ],
             ),
@@ -684,7 +684,7 @@ class _UploadTabState extends State<_UploadTab> {
                 const Text('EXTRAHIERTER TEXT (Vorschau)',
                     style: TextStyle(
                         color: const Color(0xFFEB6965),
-                        fontSize: 11,
+                        fontSize: 14,
                         fontWeight: FontWeight.bold,
                         letterSpacing: 0)),
                 const SizedBox(height: 8),
@@ -693,7 +693,7 @@ class _UploadTabState extends State<_UploadTab> {
                       ? '${_extractedText!.substring(0, 500)} ...'
                       : _extractedText!,
                   style: const TextStyle(
-                      color: Colors.white70, fontSize: 12, height: 1.4),
+                      color: Colors.white70, fontSize: 14, height: 1.4),
                 ),
               ],
             ),
@@ -743,7 +743,7 @@ class _UploadTabState extends State<_UploadTab> {
                 const Text('UEBERSETZUNG (Vorschau)',
                     style: TextStyle(
                         color: const Color(0xFFEB6965),
-                        fontSize: 11,
+                        fontSize: 14,
                         fontWeight: FontWeight.bold,
                         letterSpacing: 0)),
                 const SizedBox(height: 8),
@@ -752,7 +752,7 @@ class _UploadTabState extends State<_UploadTab> {
                       ? '${_translatedText!.substring(0, 500)} ...'
                       : _translatedText!,
                   style: const TextStyle(
-                      color: Colors.white70, fontSize: 12, height: 1.4),
+                      color: Colors.white70, fontSize: 14, height: 1.4),
                 ),
               ],
             ),
@@ -765,11 +765,11 @@ class _UploadTabState extends State<_UploadTab> {
   Widget _field(TextEditingController c, String hint) {
     return TextField(
       controller: c,
-      style: const TextStyle(color: Colors.white, fontSize: 13),
+      style: const TextStyle(color: Colors.white, fontSize: 14),
       decoration: InputDecoration(
         hintText: hint,
         hintStyle:
-            TextStyle(color: Colors.white.withValues(alpha: 0.4), fontSize: 12),
+            TextStyle(color: Colors.white.withValues(alpha: 0.4), fontSize: 14),
         filled: true,
         fillColor: const Color(0x66000000),
         contentPadding:
@@ -869,7 +869,7 @@ class _SourcesTab extends StatelessWidget {
                     fontSize: 14,
                     fontWeight: FontWeight.bold)),
             subtitle: Text(s.description,
-                style: const TextStyle(color: Colors.white60, fontSize: 12)),
+                style: const TextStyle(color: Colors.white60, fontSize: 14)),
             trailing: const Icon(Icons.open_in_new,
                 color: Color(0xFFEB6965), size: 16),
             onTap: () async {

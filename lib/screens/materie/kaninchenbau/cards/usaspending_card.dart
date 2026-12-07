@@ -33,7 +33,7 @@ class UsaSpendingCard extends StatelessWidget {
             const Text('US-Bundesausgaben',
                 style: TextStyle(
                     color: Colors.white70,
-                    fontSize: 11,
+                    fontSize: 14,
                     letterSpacing: 0,
                     fontWeight: FontWeight.bold)),
             const Spacer(),
@@ -41,12 +41,12 @@ class UsaSpendingCard extends StatelessWidget {
               Text(kbCount(items),
                   style: TextStyle(
                       color: Colors.white.withValues(alpha: 0.5),
-                      fontSize: 11)),
+                      fontSize: 14)),
           ]),
           const SizedBox(height: 4),
           Text('USASpending · Verträge & Zuschüsse der US-Regierung',
               style: TextStyle(
-                  color: Colors.white.withValues(alpha: 0.45), fontSize: 11)),
+                  color: Colors.white.withValues(alpha: 0.45), fontSize: 14)),
           const SizedBox(height: 14),
           if (loading)
             const Center(
@@ -111,7 +111,7 @@ class UsaSpendingCard extends StatelessWidget {
                   child: Text(a.recipientName,
                       style: const TextStyle(
                           color: Colors.white,
-                          fontSize: 12,
+                          fontSize: 14,
                           fontWeight: FontWeight.w600))),
             ]),
             const SizedBox(height: 6),
@@ -125,7 +125,7 @@ class UsaSpendingCard extends StatelessWidget {
                 child: Text(_money(a.awardAmount),
                     style: const TextStyle(
                         color: _accent,
-                        fontSize: 10,
+                        fontSize: 12,
                         fontWeight: FontWeight.w700)),
               ),
               const SizedBox(width: 6),
@@ -134,14 +134,14 @@ class UsaSpendingCard extends StatelessWidget {
                     child: Text(a.agency,
                         style: TextStyle(
                             color: Colors.white.withValues(alpha: 0.4),
-                            fontSize: 10))),
+                            fontSize: 12))),
             ]),
             if (a.description.isNotEmpty) ...[
               const SizedBox(height: 4),
               KbExpandableText(a.description,
                   style: TextStyle(
                       color: Colors.white.withValues(alpha: 0.55),
-                      fontSize: 11,
+                      fontSize: 14,
                       height: 1.4),
                   maxLines: 2),
             ],

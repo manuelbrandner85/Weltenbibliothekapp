@@ -148,16 +148,7 @@ class _GlitchMatrixDetektorScreenState
       extendBodyBehindAppBar: true,
       appBar: WBGlassAppBar(
         world: WBWorld.neutral,
-        titleWidget: ShaderMask(
-          shaderCallback: (r) =>
-              const LinearGradient(colors: [_gold, _primary]).createShader(r),
-          child: const Text('DÉJÀ-VU SAMMLUNG',
-              style: TextStyle(
-                  color: Colors.white,
-                  fontSize: 14,
-                  fontWeight: FontWeight.w900,
-                  letterSpacing: 3)),
-        ),
+        title: 'Déjà-vu-Sammlung',
       ),
       body: Stack(fit: StackFit.expand, children: [
         Container(
@@ -217,7 +208,7 @@ class _GlitchMatrixDetektorScreenState
                           const Text('NEUES DÉJÀ-VU',
                               style: TextStyle(
                                   color: _gold,
-                                  fontSize: 10,
+                                  fontSize: 12,
                                   letterSpacing: 2,
                                   fontWeight: FontWeight.w700)),
                           const SizedBox(height: 4),
@@ -225,7 +216,7 @@ class _GlitchMatrixDetektorScreenState
                             'Halte deine Aha-Momente fest. Was hat dich überrascht?',
                             style: TextStyle(
                                 color: Colors.white.withValues(alpha: 0.55),
-                                fontSize: 11,
+                                fontSize: 14,
                                 height: 1.3),
                           ),
                           const SizedBox(height: 8),
@@ -258,7 +249,7 @@ class _GlitchMatrixDetektorScreenState
                                             color: sel
                                                 ? Colors.white
                                                 : Colors.white70,
-                                            fontSize: 11,
+                                            fontSize: 14,
                                             fontWeight: FontWeight.w600)),
                                   ),
                                 );
@@ -268,7 +259,7 @@ class _GlitchMatrixDetektorScreenState
                             Text(_selectedType!.description,
                                 style: const TextStyle(
                                     color: Colors.white54,
-                                    fontSize: 11,
+                                    fontSize: 14,
                                     fontStyle: FontStyle.italic)),
                           ],
                           const SizedBox(height: 10),
@@ -277,14 +268,14 @@ class _GlitchMatrixDetektorScreenState
                             maxLines: 3,
                             maxLength: 500,
                             style: const TextStyle(
-                                color: Colors.white, fontSize: 13),
+                                color: Colors.white, fontSize: 14),
                             decoration: InputDecoration(
                               hintText: 'Was war anders? Wo? Wann?',
                               hintStyle: const TextStyle(color: Colors.white38),
                               filled: true,
                               fillColor: Colors.white.withValues(alpha: 0.04),
                               counterStyle: const TextStyle(
-                                  color: Colors.white24, fontSize: 9),
+                                  color: Colors.white24, fontSize: 12),
                               border: OutlineInputBorder(
                                   borderRadius: BorderRadius.circular(10),
                                   borderSide: BorderSide.none),
@@ -294,7 +285,7 @@ class _GlitchMatrixDetektorScreenState
                           Row(children: [
                             const Text('Intensität:',
                                 style: TextStyle(
-                                    color: Colors.white60, fontSize: 11)),
+                                    color: Colors.white60, fontSize: 14)),
                             const SizedBox(width: 8),
                             ...List.generate(5, (i) {
                               final n = i + 1;
@@ -354,7 +345,7 @@ class _GlitchMatrixDetektorScreenState
                 const Text('VERLAUF',
                     style: TextStyle(
                         color: _gold,
-                        fontSize: 10,
+                        fontSize: 12,
                         letterSpacing: 2,
                         fontWeight: FontWeight.w700)),
                 const SizedBox(height: 8),
@@ -382,7 +373,7 @@ class _GlitchMatrixDetektorScreenState
                                     Text(t.label,
                                         style: TextStyle(
                                             color: t.color,
-                                            fontSize: 11,
+                                            fontSize: 14,
                                             fontWeight: FontWeight.bold)),
                                     const SizedBox(width: 6),
                                     ...List.generate(
@@ -395,13 +386,13 @@ class _GlitchMatrixDetektorScreenState
                                     Text(_fmt(g.createdAt),
                                         style: const TextStyle(
                                             color: Colors.white38,
-                                            fontSize: 10)),
+                                            fontSize: 12)),
                                   ]),
                                   const SizedBox(height: 2),
                                   Text(g.note,
                                       style: const TextStyle(
                                           color: Colors.white,
-                                          fontSize: 12,
+                                          fontSize: 14,
                                           height: 1.4)),
                                 ]),
                           ),
@@ -422,9 +413,9 @@ class _GlitchMatrixDetektorScreenState
       child: Column(children: [
         Text(value,
             style: TextStyle(
-                color: color, fontSize: 22, fontWeight: FontWeight.bold)),
+                color: color, fontSize: 20, fontWeight: FontWeight.bold)),
         Text(label,
-            style: const TextStyle(color: Colors.white60, fontSize: 10)),
+            style: const TextStyle(color: Colors.white60, fontSize: 12)),
       ]),
     );
   }

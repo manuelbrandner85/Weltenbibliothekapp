@@ -276,7 +276,7 @@ class _PWAInstallPromptState extends State<PWAInstallPrompt>
                         'Nutze die App wie eine native App',
                         style: TextStyle(
                           color: Colors.white70,
-                          fontSize: 13,
+                          fontSize: 14,
                         ),
                       ),
                     ],

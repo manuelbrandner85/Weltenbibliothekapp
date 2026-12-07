@@ -151,7 +151,7 @@ class _KabbalahCalculatorScreenState extends State<KabbalahCalculatorScreen>
                     'Tippe auf eine Sephira um Details zu sehen',
                     style: TextStyle(
                       color: Colors.white.withValues(alpha: 0.4),
-                      fontSize: 13,
+                      fontSize: 14,
                     ),
                     textAlign: TextAlign.center,
                   ),
@@ -215,7 +215,7 @@ class _KabbalahCalculatorScreenState extends State<KabbalahCalculatorScreen>
                       '${s['hebrew'] as String} · ${s['meaning'] as String}',
                       style: TextStyle(
                         color: color.withValues(alpha: 0.7),
-                        fontSize: 12,
+                        fontSize: 14,
                       ),
                     ),
                   ],
@@ -238,7 +238,7 @@ class _KabbalahCalculatorScreenState extends State<KabbalahCalculatorScreen>
                         border: Border.all(color: color.withValues(alpha: 0.3)),
                       ),
                       child:
-                          Text(t, style: TextStyle(color: color, fontSize: 11)),
+                          Text(t, style: TextStyle(color: color, fontSize: 14)),
                     ))
                 .toList(),
           ),
@@ -247,7 +247,7 @@ class _KabbalahCalculatorScreenState extends State<KabbalahCalculatorScreen>
             s['lesson'] as String,
             style: TextStyle(
               color: Colors.white.withValues(alpha: 0.65),
-              fontSize: 12,
+              fontSize: 14,
               height: 1.5,
             ),
           ),
@@ -309,14 +309,14 @@ class _KabbalahCalculatorScreenState extends State<KabbalahCalculatorScreen>
                           style: const TextStyle(
                             color: Colors.white,
                             fontWeight: FontWeight.bold,
-                            fontSize: 15,
+                            fontSize: 16,
                           ),
                         ),
                         Text(
                           '${s['hebrew'] as String} – ${s['meaning'] as String}',
                           style: TextStyle(
                             color: color.withValues(alpha: 0.7),
-                            fontSize: 12,
+                            fontSize: 14,
                           ),
                         ),
                       ],
@@ -332,7 +332,7 @@ class _KabbalahCalculatorScreenState extends State<KabbalahCalculatorScreen>
                     ),
                     child: Text(
                       s['pillar'] as String,
-                      style: TextStyle(color: color, fontSize: 10),
+                      style: TextStyle(color: color, fontSize: 12),
                     ),
                   ),
                 ],
@@ -352,7 +352,7 @@ class _KabbalahCalculatorScreenState extends State<KabbalahCalculatorScreen>
                 s['lesson'] as String,
                 style: TextStyle(
                   color: Colors.white.withValues(alpha: 0.6),
-                  fontSize: 12,
+                  fontSize: 14,
                   height: 1.5,
                 ),
               ),
@@ -374,7 +374,7 @@ class _KabbalahCalculatorScreenState extends State<KabbalahCalculatorScreen>
                                 color: color.withValues(alpha: 0.25)),
                           ),
                           child: Text(t,
-                              style: TextStyle(color: color, fontSize: 10)),
+                              style: TextStyle(color: color, fontSize: 12)),
                         ))
                     .toList(),
               ),
@@ -397,14 +397,14 @@ class _KabbalahCalculatorScreenState extends State<KabbalahCalculatorScreen>
               label,
               style: TextStyle(
                 color: Colors.white.withValues(alpha: 0.4),
-                fontSize: 11,
+                fontSize: 14,
               ),
             ),
           ),
           Expanded(
             child: Text(
               value,
-              style: const TextStyle(color: Colors.white70, fontSize: 11),
+              style: const TextStyle(color: Colors.white70, fontSize: 14),
             ),
           ),
         ],
@@ -448,7 +448,7 @@ class _KabbalahCalculatorScreenState extends State<KabbalahCalculatorScreen>
                     '${i + 11}',
                     style: const TextStyle(
                       color: Color(0xFFFFD54F),
-                      fontSize: 13,
+                      fontSize: 14,
                       fontWeight: FontWeight.bold,
                     ),
                   ),
@@ -466,7 +466,7 @@ class _KabbalahCalculatorScreenState extends State<KabbalahCalculatorScreen>
                           style: const TextStyle(
                             color: Colors.white,
                             fontWeight: FontWeight.bold,
-                            fontSize: 13,
+                            fontSize: 14,
                           ),
                         ),
                         const Spacer(),
@@ -482,7 +482,7 @@ class _KabbalahCalculatorScreenState extends State<KabbalahCalculatorScreen>
                           child: Text(
                             p['letter'] as String,
                             style: const TextStyle(
-                                color: Color(0xFFAB47BC), fontSize: 11),
+                                color: Color(0xFFAB47BC), fontSize: 14),
                           ),
                         ),
                       ],
@@ -492,7 +492,7 @@ class _KabbalahCalculatorScreenState extends State<KabbalahCalculatorScreen>
                       '${p['tarot'] as String} · ${p['meaning'] as String}',
                       style: TextStyle(
                         color: Colors.white.withValues(alpha: 0.55),
-                        fontSize: 11,
+                        fontSize: 14,
                       ),
                     ),
                   ],

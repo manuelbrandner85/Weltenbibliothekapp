@@ -67,7 +67,7 @@ class InAppPdfViewer extends StatelessWidget {
                           description!,
                           style: TextStyle(
                             color: Colors.grey[400],
-                            fontSize: 12,
+                            fontSize: 14,
                           ),
                           maxLines: 2,
                           overflow: TextOverflow.ellipsis,

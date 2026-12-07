@@ -35,7 +35,7 @@ class KbUnavailable extends StatelessWidget {
             const Icon(Icons.cloud_off, size: 16, color: Color(0xFFFFB74D)),
             const WBEmptyText(
               'Quelle gerade nicht erreichbar',
-              style: TextStyle(color: Color(0xFFFFB74D), fontSize: 13),
+              style: TextStyle(color: Color(0xFFFFB74D), fontSize: 14),
             ),
             if (onRetry != null)
               TextButton(
@@ -186,7 +186,7 @@ class _KbResultListState<T> extends State<KbResultList<T>>
                     ? '${shown.length} Treffer angezeigt'
                     : '${shown.length} von $known Treffern',
                 style: TextStyle(
-                    color: Colors.white.withValues(alpha: 0.55), fontSize: 12),
+                    color: Colors.white.withValues(alpha: 0.55), fontSize: 14),
               ),
               if (hidden > 0)
                 TextButton(
@@ -228,7 +228,7 @@ class _KbNote extends StatelessWidget {
           text,
           style: TextStyle(
             color: Colors.white.withValues(alpha: 0.6),
-            fontSize: 12,
+            fontSize: 14,
             height: 1.4,
           ),
         ),
@@ -253,7 +253,7 @@ class _KbLinks extends StatelessWidget {
               style: TextButton.styleFrom(
                 foregroundColor: Colors.white70,
                 alignment: Alignment.centerLeft,
-                textStyle: const TextStyle(fontSize: 12),
+                textStyle: const TextStyle(fontSize: 14),
               ),
             ),
         ],
@@ -306,7 +306,7 @@ class _KbExpandableTextState extends State<KbExpandableText> {
                       _open ? 'Weniger anzeigen' : 'Mehr anzeigen',
                       style: const TextStyle(
                         color: Colors.white70,
-                        fontSize: 12,
+                        fontSize: 14,
                         fontWeight: FontWeight.w600,
                       ),
                     ),

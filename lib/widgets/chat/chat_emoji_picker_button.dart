@@ -327,7 +327,7 @@ class _ChatEmojiSheetState extends State<_ChatEmojiSheet> {
                   return Padding(
                     padding: const EdgeInsets.only(right: 6),
                     child: ChoiceChip(
-                      label: Text(cat, style: const TextStyle(fontSize: 12)),
+                      label: Text(cat, style: const TextStyle(fontSize: 14)),
                       selected: active,
                       onSelected: (_) => setState(() => _selected = cat),
                       selectedColor: const Color(0xFF7C4DFF),

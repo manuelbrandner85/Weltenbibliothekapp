@@ -664,7 +664,7 @@ class _ConspiracyNetworkScreenState extends State<ConspiracyNetworkScreen> {
                 seed,
                 style: TextStyle(
                   color: active ? Colors.white : Colors.white60,
-                  fontSize: 12,
+                  fontSize: 14,
                   fontWeight: active ? FontWeight.bold : FontWeight.normal,
                 ),
               ),
@@ -695,7 +695,7 @@ class _ConspiracyNetworkScreenState extends State<ConspiracyNetworkScreen> {
             label: Text(
               hasFilter ? 'Filter aktiv' : 'Filter',
               style: TextStyle(
-                  color: hasFilter ? _kAccent : Colors.white60, fontSize: 12),
+                  color: hasFilter ? _kAccent : Colors.white60, fontSize: 14),
             ),
             onPressed: _showFilterSheet,
           ),
@@ -720,7 +720,7 @@ class _ConspiracyNetworkScreenState extends State<ConspiracyNetworkScreen> {
                     Icon(Icons.close, size: 12, color: Colors.white54),
                     SizedBox(width: 4),
                     Text('Zuruecksetzen',
-                        style: TextStyle(color: Colors.white54, fontSize: 11)),
+                        style: TextStyle(color: Colors.white54, fontSize: 14)),
                   ],
                 ),
               ),
@@ -730,7 +730,7 @@ class _ConspiracyNetworkScreenState extends State<ConspiracyNetworkScreen> {
           if (_allEntries.isNotEmpty)
             Text(
               '${_displayEntries.length}/${_allEntries.length}',
-              style: const TextStyle(color: Colors.white38, fontSize: 11),
+              style: const TextStyle(color: Colors.white38, fontSize: 14),
             ),
         ],
       ),
@@ -747,7 +747,7 @@ class _ConspiracyNetworkScreenState extends State<ConspiracyNetworkScreen> {
                 decoration: BoxDecoration(color: c, shape: BoxShape.circle)),
             const SizedBox(width: 4),
             Text(label,
-                style: const TextStyle(color: Colors.white70, fontSize: 10)),
+                style: const TextStyle(color: Colors.white70, fontSize: 12)),
           ],
         );
     return Padding(
@@ -772,11 +772,11 @@ class _ConspiracyNetworkScreenState extends State<ConspiracyNetworkScreen> {
         children: [
           Text(
             '${_displayEntries.length} Knoten  -  ${_displayRelations.length} Kanten',
-            style: const TextStyle(color: Colors.white60, fontSize: 11),
+            style: const TextStyle(color: Colors.white60, fontSize: 14),
           ),
           if (hasFilter)
             const Text('  (gefiltert)',
-                style: TextStyle(color: const Color(0xFFEB6965), fontSize: 11)),
+                style: TextStyle(color: const Color(0xFFEB6965), fontSize: 14)),
         ],
       ),
     );
@@ -876,13 +876,13 @@ class _ConspiracyNetworkScreenState extends State<ConspiracyNetworkScreen> {
                   Text(_typeLabel(type),
                       style: TextStyle(
                           color: color,
-                          fontSize: 13,
+                          fontSize: 14,
                           fontWeight: FontWeight.bold,
                           letterSpacing: 0)),
                   const SizedBox(width: 8),
                   Text('${nodes.length}',
                       style:
-                          const TextStyle(color: Colors.white38, fontSize: 12)),
+                          const TextStyle(color: Colors.white38, fontSize: 14)),
                 ],
               ),
             ),
@@ -919,7 +919,7 @@ class _ConspiracyNetworkScreenState extends State<ConspiracyNetworkScreen> {
           ),
           const SizedBox(height: 6),
           Text(msg,
-              style: const TextStyle(color: Colors.white24, fontSize: 13)),
+              style: const TextStyle(color: Colors.white24, fontSize: 14)),
           if (hasFilter) ...[
             const SizedBox(height: 12),
             TextButton(
@@ -1062,7 +1062,7 @@ class _ListCard extends StatelessWidget {
                     child: Text('$degree',
                         style: TextStyle(
                             color: color,
-                            fontSize: 10,
+                            fontSize: 12,
                             fontWeight: FontWeight.bold)),
                   ),
               ],
@@ -1072,7 +1072,7 @@ class _ListCard extends StatelessWidget {
               entry.label,
               style: const TextStyle(
                   color: Colors.white,
-                  fontSize: 12,
+                  fontSize: 14,
                   fontWeight: FontWeight.bold),
               maxLines: 2,
               overflow: TextOverflow.ellipsis,
@@ -1080,12 +1080,12 @@ class _ListCard extends StatelessWidget {
             const SizedBox(height: 3),
             Text(typeLabel,
                 style: TextStyle(
-                    color: color.withValues(alpha: 0.8), fontSize: 10)),
+                    color: color.withValues(alpha: 0.8), fontSize: 12)),
             const SizedBox(height: 3),
             Expanded(
               child: Text(
                 entry.description ?? entry.id,
-                style: const TextStyle(color: Colors.white54, fontSize: 10),
+                style: const TextStyle(color: Colors.white54, fontSize: 12),
                 maxLines: 2,
                 overflow: TextOverflow.ellipsis,
               ),
@@ -1145,13 +1145,13 @@ class _GroupedListTile extends StatelessWidget {
                   Text(entry.label,
                       style: const TextStyle(
                           color: Colors.white,
-                          fontSize: 13,
+                          fontSize: 14,
                           fontWeight: FontWeight.bold)),
                   if (entry.description != null &&
                       entry.description!.isNotEmpty)
                     Text(entry.description!,
                         style: const TextStyle(
-                            color: Colors.white54, fontSize: 11),
+                            color: Colors.white54, fontSize: 14),
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis),
                 ],
@@ -1168,7 +1168,7 @@ class _GroupedListTile extends StatelessWidget {
                           fontSize: 14,
                           fontWeight: FontWeight.bold)),
                 const Text('Links',
-                    style: TextStyle(color: Colors.white38, fontSize: 9)),
+                    style: TextStyle(color: Colors.white38, fontSize: 12)),
               ],
             ),
           ],
@@ -1235,13 +1235,13 @@ class _FilterSheetState extends State<_FilterSheet> {
           const Text('Filter',
               style: TextStyle(
                   color: Colors.white,
-                  fontSize: 18,
+                  fontSize: 20,
                   fontWeight: FontWeight.bold)),
           const SizedBox(height: 14),
           const Text('Entitaetstyp',
               style: TextStyle(
                   color: Colors.white70,
-                  fontSize: 12,
+                  fontSize: 14,
                   fontWeight: FontWeight.bold,
                   letterSpacing: 0)),
           const SizedBox(height: 8),
@@ -1257,7 +1257,7 @@ class _FilterSheetState extends State<_FilterSheet> {
                   widget.typeLabelOf(t),
                   style: TextStyle(
                       color: active ? Colors.white : Colors.white60,
-                      fontSize: 12),
+                      fontSize: 14),
                 ),
                 backgroundColor: _kSurface,
                 selectedColor: color.withValues(alpha: 0.3),
@@ -1273,7 +1273,7 @@ class _FilterSheetState extends State<_FilterSheet> {
             const Text('Beziehungstyp',
                 style: TextStyle(
                     color: Colors.white70,
-                    fontSize: 12,
+                    fontSize: 14,
                     fontWeight: FontWeight.bold,
                     letterSpacing: 0)),
             const SizedBox(height: 8),
@@ -1288,7 +1288,7 @@ class _FilterSheetState extends State<_FilterSheet> {
                     prop,
                     style: TextStyle(
                         color: active ? Colors.white : Colors.white60,
-                        fontSize: 11),
+                        fontSize: 14),
                   ),
                   backgroundColor: _kSurface,
                   selectedColor: _kAccent.withValues(alpha: 0.2),
@@ -1383,7 +1383,7 @@ class _StatsSheet extends StatelessWidget {
           const Text('Netzwerk-Statistiken',
               style: TextStyle(
                   color: Colors.white,
-                  fontSize: 18,
+                  fontSize: 20,
                   fontWeight: FontWeight.bold)),
           const SizedBox(height: 16),
           Row(
@@ -1404,7 +1404,7 @@ class _StatsSheet extends StatelessWidget {
           const Text('Typenverteilung',
               style: TextStyle(
                   color: Colors.white70,
-                  fontSize: 12,
+                  fontSize: 14,
                   fontWeight: FontWeight.bold,
                   letterSpacing: 0)),
           const SizedBox(height: 8),
@@ -1419,7 +1419,7 @@ class _StatsSheet extends StatelessWidget {
                   SizedBox(
                     width: 90,
                     child: Text(typeLabelOf(t),
-                        style: TextStyle(color: color, fontSize: 12)),
+                        style: TextStyle(color: color, fontSize: 14)),
                   ),
                   Expanded(
                     child: ClipRRect(
@@ -1435,7 +1435,7 @@ class _StatsSheet extends StatelessWidget {
                   const SizedBox(width: 8),
                   Text('$count',
                       style:
-                          const TextStyle(color: Colors.white60, fontSize: 11)),
+                          const TextStyle(color: Colors.white60, fontSize: 14)),
                 ],
               ),
             );
@@ -1445,7 +1445,7 @@ class _StatsSheet extends StatelessWidget {
             const Text('Wichtigste Knoten (Grad)',
                 style: TextStyle(
                     color: Colors.white70,
-                    fontSize: 12,
+                    fontSize: 14,
                     fontWeight: FontWeight.bold,
                     letterSpacing: 0)),
             const SizedBox(height: 8),
@@ -1460,12 +1460,12 @@ class _StatsSheet extends StatelessWidget {
                       width: 20,
                       child: Text('${e.key + 1}.',
                           style: const TextStyle(
-                              color: Colors.white38, fontSize: 11)),
+                              color: Colors.white38, fontSize: 14)),
                     ),
                     Expanded(
                       child: Text(node.label,
                           style: const TextStyle(
-                              color: Colors.white, fontSize: 12),
+                              color: Colors.white, fontSize: 14),
                           overflow: TextOverflow.ellipsis),
                     ),
                     Container(
@@ -1478,7 +1478,7 @@ class _StatsSheet extends StatelessWidget {
                       ),
                       child: Text('$deg Links',
                           style: const TextStyle(
-                              color: Color(0xFFEB6965), fontSize: 10)),
+                              color: Color(0xFFEB6965), fontSize: 12)),
                     ),
                   ],
                 ),
@@ -1490,7 +1490,7 @@ class _StatsSheet extends StatelessWidget {
             const Text('Häufigste Beziehungen',
                 style: TextStyle(
                     color: Colors.white70,
-                    fontSize: 12,
+                    fontSize: 14,
                     fontWeight: FontWeight.bold,
                     letterSpacing: 0)),
             const SizedBox(height: 8),
@@ -1501,11 +1501,11 @@ class _StatsSheet extends StatelessWidget {
                       Expanded(
                         child: Text(e.key,
                             style: const TextStyle(
-                                color: Colors.white70, fontSize: 12)),
+                                color: Colors.white70, fontSize: 14)),
                       ),
                       Text('${e.value}x',
                           style: const TextStyle(
-                              color: Colors.white38, fontSize: 11)),
+                              color: Colors.white38, fontSize: 14)),
                     ],
                   ),
                 )),
@@ -1542,7 +1542,7 @@ class _StatTile extends StatelessWidget {
                     fontWeight: FontWeight.bold)),
             const SizedBox(height: 2),
             Text(label,
-                style: const TextStyle(color: Colors.white54, fontSize: 10),
+                style: const TextStyle(color: Colors.white54, fontSize: 12),
                 textAlign: TextAlign.center),
           ],
         ),
@@ -1617,7 +1617,7 @@ class _NodeDetailSheet extends StatelessWidget {
                     Text(entry.label,
                         style: const TextStyle(
                             color: Colors.white,
-                            fontSize: 18,
+                            fontSize: 20,
                             fontWeight: FontWeight.bold)),
                     const SizedBox(height: 2),
                     Container(
@@ -1631,7 +1631,7 @@ class _NodeDetailSheet extends StatelessWidget {
                       child: Text(typeLabel,
                           style: TextStyle(
                               color: color,
-                              fontSize: 10,
+                              fontSize: 12,
                               fontWeight: FontWeight.bold,
                               letterSpacing: 0)),
                     ),
@@ -1642,7 +1642,7 @@ class _NodeDetailSheet extends StatelessWidget {
           ),
           const SizedBox(height: 10),
           Text('ID: ${entry.id}',
-              style: const TextStyle(color: Colors.white38, fontSize: 12)),
+              style: const TextStyle(color: Colors.white38, fontSize: 14)),
           if (entry.description != null && entry.description!.isNotEmpty) ...[
             const SizedBox(height: 10),
             Text(entry.description!,
@@ -1678,7 +1678,7 @@ class _NodeDetailSheet extends StatelessWidget {
             const Text('Verbindungen',
                 style: TextStyle(
                     color: Colors.white,
-                    fontSize: 13,
+                    fontSize: 14,
                     fontWeight: FontWeight.bold,
                     letterSpacing: 0)),
             const SizedBox(height: 6),
@@ -1689,7 +1689,7 @@ class _NodeDetailSheet extends StatelessWidget {
             const Text('Eingehende Verbindungen',
                 style: TextStyle(
                     color: Colors.white,
-                    fontSize: 13,
+                    fontSize: 14,
                     fontWeight: FontWeight.bold,
                     letterSpacing: 0)),
             const SizedBox(height: 6),
@@ -1751,7 +1751,7 @@ class _NodeDetailSheet extends StatelessWidget {
           Expanded(
             child: RichText(
               text: TextSpan(
-                style: const TextStyle(color: Colors.white70, fontSize: 12),
+                style: const TextStyle(color: Colors.white70, fontSize: 14),
                 children: [
                   TextSpan(
                       text: r.propertyLabel,
@@ -1763,7 +1763,7 @@ class _NodeDetailSheet extends StatelessWidget {
                   TextSpan(
                       text: '  ($otherId)',
                       style:
-                          const TextStyle(color: Colors.white38, fontSize: 10)),
+                          const TextStyle(color: Colors.white38, fontSize: 12)),
                 ],
               ),
             ),
@@ -1804,9 +1804,9 @@ class _StatPill extends StatelessWidget {
             const SizedBox(height: 2),
             Text(value,
                 style: TextStyle(
-                    color: color, fontSize: 15, fontWeight: FontWeight.bold)),
+                    color: color, fontSize: 16, fontWeight: FontWeight.bold)),
             Text(label,
-                style: const TextStyle(color: Colors.white38, fontSize: 9)),
+                style: const TextStyle(color: Colors.white38, fontSize: 12)),
           ],
         ),
       ),

@@ -272,7 +272,7 @@ class _UrsprungLessonScreenState extends State<UrsprungLessonScreen> {
                 labelColor: _gold,
                 unselectedLabelColor: Colors.white54,
                 labelStyle: TextStyle(
-                  fontSize: 12,
+                  fontSize: 14,
                   fontWeight: FontWeight.w700,
                   letterSpacing: 0,
                 ),
@@ -332,7 +332,7 @@ class _UrsprungLessonScreenState extends State<UrsprungLessonScreen> {
               _error ?? '',
               textAlign: TextAlign.center,
               style: TextStyle(
-                  color: Colors.white.withValues(alpha: 0.5), fontSize: 12),
+                  color: Colors.white.withValues(alpha: 0.5), fontSize: 14),
             ),
             const SizedBox(height: 16),
             OutlinedButton.icon(
@@ -402,7 +402,7 @@ class _UrsprungLessonScreenState extends State<UrsprungLessonScreen> {
                     'Praktische Übung',
                     style: TextStyle(
                       color: _gold,
-                      fontSize: 12,
+                      fontSize: 14,
                       fontWeight: FontWeight.w700,
                       letterSpacing: 0,
                     ),
@@ -414,7 +414,7 @@ class _UrsprungLessonScreenState extends State<UrsprungLessonScreen> {
                 text,
                 style: const TextStyle(
                   color: Colors.white,
-                  fontSize: 15,
+                  fontSize: 16,
                   height: 1.7,
                 ),
               ),
@@ -438,7 +438,7 @@ class _UrsprungLessonScreenState extends State<UrsprungLessonScreen> {
                         'Der wahre Test ist das gelebte Wissen.',
                         style: TextStyle(
                           color: Colors.white.withValues(alpha: 0.7),
-                          fontSize: 12,
+                          fontSize: 14,
                           fontStyle: FontStyle.italic,
                         ),
                       ),
@@ -553,7 +553,7 @@ class _UrsprungLessonScreenState extends State<UrsprungLessonScreen> {
                     isBoss ? 'BOSS-PRÜFUNG' : 'WISSENS-TEST',
                     style: const TextStyle(
                       color: _gold,
-                      fontSize: 12,
+                      fontSize: 14,
                       fontWeight: FontWeight.w800,
                       letterSpacing: 0,
                     ),
@@ -574,7 +574,7 @@ class _UrsprungLessonScreenState extends State<UrsprungLessonScreen> {
                 '${questions.length} Fragen · Bestehen ab 80% (${(questions.length * 0.8).ceil()} richtige Antworten)',
                 style: TextStyle(
                   color: Colors.white.withValues(alpha: 0.7),
-                  fontSize: 12,
+                  fontSize: 14,
                 ),
               ),
               if (_quizSubmitted) ...[
@@ -608,7 +608,7 @@ class _UrsprungLessonScreenState extends State<UrsprungLessonScreen> {
                               : 'Nicht bestanden: $_correctCount / ${questions.length} richtig. Versuche es erneut.',
                           style: const TextStyle(
                             color: Colors.white,
-                            fontSize: 13,
+                            fontSize: 14,
                             fontWeight: FontWeight.w600,
                           ),
                         ),
@@ -710,7 +710,7 @@ class _UrsprungLessonScreenState extends State<UrsprungLessonScreen> {
                   '${index + 1}',
                   style: const TextStyle(
                     color: _gold,
-                    fontSize: 11,
+                    fontSize: 14,
                     fontWeight: FontWeight.w700,
                   ),
                 ),
@@ -754,7 +754,7 @@ class _UrsprungLessonScreenState extends State<UrsprungLessonScreen> {
                       explanation,
                       style: TextStyle(
                         color: Colors.white.withValues(alpha: 0.75),
-                        fontSize: 12,
+                        fontSize: 14,
                         fontStyle: FontStyle.italic,
                         height: 1.4,
                       ),
@@ -838,7 +838,7 @@ class _UrsprungLessonScreenState extends State<UrsprungLessonScreen> {
                   text,
                   style: TextStyle(
                     color: Colors.white.withValues(alpha: 0.9),
-                    fontSize: 13,
+                    fontSize: 14,
                     height: 1.4,
                   ),
                 ),
@@ -873,7 +873,7 @@ class _UrsprungLessonScreenState extends State<UrsprungLessonScreen> {
                 'Vertiefung · Videos',
                 style: TextStyle(
                   color: _gold,
-                  fontSize: 12,
+                  fontSize: 14,
                   fontWeight: FontWeight.w700,
                   letterSpacing: 0,
                 ),
@@ -1006,7 +1006,7 @@ class _UrsprungLessonScreenState extends State<UrsprungLessonScreen> {
                         channel,
                         style: TextStyle(
                           color: Colors.white.withValues(alpha: 0.5),
-                          fontSize: 12,
+                          fontSize: 14,
                         ),
                       ),
                     ],
@@ -1037,7 +1037,7 @@ class _UrsprungLessonScreenState extends State<UrsprungLessonScreen> {
             line.substring(2),
             style: const TextStyle(
               color: _gold,
-              fontSize: 22,
+              fontSize: 20,
               fontWeight: FontWeight.w800,
               letterSpacing: 0.5,
             ),
@@ -1050,7 +1050,7 @@ class _UrsprungLessonScreenState extends State<UrsprungLessonScreen> {
             line.substring(3),
             style: TextStyle(
               color: _gold.withValues(alpha: 0.9),
-              fontSize: 17,
+              fontSize: 16,
               fontWeight: FontWeight.w700,
               letterSpacing: 0.3,
             ),
@@ -1153,7 +1153,7 @@ class _UrsprungLessonScreenState extends State<UrsprungLessonScreen> {
                     '${_module!['module_code']} · ${_module!['branch']}',
                     style: TextStyle(
                       color: _gold.withValues(alpha: 0.85),
-                      fontSize: 10,
+                      fontSize: 12,
                       fontWeight: FontWeight.w700,
                       letterSpacing: 0,
                     ),
@@ -1163,7 +1163,7 @@ class _UrsprungLessonScreenState extends State<UrsprungLessonScreen> {
                     (_module!['subtitle'] as String?) ?? '',
                     style: TextStyle(
                       color: Colors.white.withValues(alpha: 0.65),
-                      fontSize: 13,
+                      fontSize: 14,
                       fontStyle: FontStyle.italic,
                     ),
                   ),

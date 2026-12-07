@@ -66,7 +66,7 @@ class OsintSourceBanner extends StatelessWidget {
                       label,
                       style: TextStyle(
                         color: color,
-                        fontSize: 10,
+                        fontSize: 12,
                         fontWeight: FontWeight.bold,
                         letterSpacing: 0,
                       ),
@@ -76,7 +76,7 @@ class OsintSourceBanner extends StatelessWidget {
                       source,
                       style: const TextStyle(
                         color: Colors.white70,
-                        fontSize: 12,
+                        fontSize: 14,
                         height: 1.4,
                       ),
                     ),
@@ -101,7 +101,7 @@ class OsintSourceBanner extends StatelessWidget {
             'ersetzt keine eigene Recherche.',
             style: TextStyle(
               color: Colors.white.withValues(alpha: 0.4),
-              fontSize: 10,
+              fontSize: 12,
               fontStyle: FontStyle.italic,
               height: 1.3,
             ),
@@ -157,7 +157,7 @@ class _SourceChip extends StatelessWidget {
               source.label,
               style: TextStyle(
                 color: color,
-                fontSize: 11,
+                fontSize: 14,
                 fontWeight: FontWeight.w600,
               ),
             ),

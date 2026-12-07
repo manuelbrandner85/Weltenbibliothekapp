@@ -379,7 +379,7 @@ class _GroundingExercisesScreenState extends State<GroundingExercisesScreen> {
           Expanded(
               child: Text(
                   'Standort/Wetter nicht verfügbar — manuelle Übungs-Wahl',
-                  style: TextStyle(color: Colors.white70, fontSize: 12))),
+                  style: TextStyle(color: Colors.white70, fontSize: 14))),
         ]),
       );
     }
@@ -416,7 +416,7 @@ class _GroundingExercisesScreenState extends State<GroundingExercisesScreen> {
                       fontWeight: FontWeight.bold)),
               Text(rating.recommendation,
                   style: const TextStyle(
-                      color: Colors.white, fontSize: 12, height: 1.4)),
+                      color: Colors.white, fontSize: 14, height: 1.4)),
             ],
           ),
         ),

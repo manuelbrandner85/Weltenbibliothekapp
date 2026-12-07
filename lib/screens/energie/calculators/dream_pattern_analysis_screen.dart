@@ -205,10 +205,10 @@ class _DreamPatternAnalysisScreenState
         flexibleSpace: const WBAppBarWall(world: WBWorld.energie),
         backgroundColor: _accent,
         title: const Row(children: [
-          Text('💭', style: TextStyle(fontSize: 22)),
+          Text('💭', style: TextStyle(fontSize: 20)),
           SizedBox(width: 10),
           Text('Traum-Muster',
-              style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18)),
+              style: TextStyle(fontWeight: FontWeight.bold, fontSize: 20)),
         ]),
       ),
       body: _loading
@@ -233,13 +233,13 @@ class _DreamPatternAnalysisScreenState
           WBEmptyText('Noch keine Traum-Einträge',
               style: TextStyle(
                   color: Colors.white,
-                  fontSize: 17,
+                  fontSize: 16,
                   fontWeight: FontWeight.bold)),
           SizedBox(height: 8),
           Text(
             'Trage erst einige Träume in der Traumdeutung ein, dann kommt die KI-Musteranalyse.',
             textAlign: TextAlign.center,
-            style: TextStyle(color: Colors.white70, fontSize: 13, height: 1.5),
+            style: TextStyle(color: Colors.white70, fontSize: 14, height: 1.5),
           ),
         ]),
       ),
@@ -266,7 +266,7 @@ class _DreamPatternAnalysisScreenState
               const Text('Statistik',
                   style: TextStyle(
                       color: Colors.white70,
-                      fontSize: 11,
+                      fontSize: 14,
                       letterSpacing: 0,
                       fontWeight: FontWeight.bold)),
               const SizedBox(height: 8),
@@ -278,7 +278,7 @@ class _DreamPatternAnalysisScreenState
               const SizedBox(height: 4),
               Text(
                   '${_symbolFreq.length} verschiedene Symbole · ${_categoryFreq.length} Stimmungen',
-                  style: const TextStyle(color: Colors.white70, fontSize: 12)),
+                  style: const TextStyle(color: Colors.white70, fontSize: 14)),
             ],
           ),
         ),
@@ -286,7 +286,7 @@ class _DreamPatternAnalysisScreenState
         const Text('Top-Symbole',
             style: TextStyle(
                 color: Colors.white70,
-                fontSize: 11,
+                fontSize: 14,
                 letterSpacing: 0,
                 fontWeight: FontWeight.bold)),
         const SizedBox(height: 8),
@@ -301,7 +301,7 @@ class _DreamPatternAnalysisScreenState
                 border: Border.all(color: _accentLight.withValues(alpha: 0.4)),
               ),
               child: Text('${s.key} · ${s.value}',
-                  style: const TextStyle(color: Colors.white, fontSize: 12)),
+                  style: const TextStyle(color: Colors.white, fontSize: 14)),
             ),
         ]),
         const SizedBox(height: 24),
@@ -346,14 +346,14 @@ class _DreamPatternAnalysisScreenState
                   const Text('Jungianische Analyse',
                       style: TextStyle(
                           color: _accentLight,
-                          fontSize: 11,
+                          fontSize: 14,
                           letterSpacing: 0,
                           fontWeight: FontWeight.bold)),
                 ]),
                 const SizedBox(height: 10),
                 SelectableText(_analysis!,
                     style: const TextStyle(
-                        color: Colors.white, fontSize: 13.5, height: 1.6)),
+                        color: Colors.white, fontSize: 14, height: 1.6)),
               ],
             ),
           ),

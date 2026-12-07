@@ -355,11 +355,11 @@ class _ReleaseUpdateScreenState extends State<ReleaseUpdateScreen> {
         children: [
           Text(label,
               style: TextStyle(
-                  color: textColor.withValues(alpha: 0.6), fontSize: 11)),
+                  color: textColor.withValues(alpha: 0.6), fontSize: 14)),
           const SizedBox(height: 4),
           Text(value,
               style: TextStyle(
-                  color: textColor, fontSize: 17, fontWeight: FontWeight.w700)),
+                  color: textColor, fontSize: 16, fontWeight: FontWeight.w700)),
         ],
       ),
     );
@@ -385,7 +385,7 @@ class _ReleaseUpdateScreenState extends State<ReleaseUpdateScreen> {
               const Text('Was ist neu?',
                   style: TextStyle(
                       color: Colors.white,
-                      fontSize: 15,
+                      fontSize: 16,
                       fontWeight: FontWeight.w700)),
             ],
           ),
@@ -429,7 +429,7 @@ class _ReleaseUpdateScreenState extends State<ReleaseUpdateScreen> {
             icon: const Icon(Icons.download_rounded, size: 24),
             label: Text(
               'Herunterladen & installieren$sizeLabel',
-              style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w700),
+              style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
             ),
             style: ElevatedButton.styleFrom(
               backgroundColor: _blue,
@@ -492,13 +492,13 @@ class _ReleaseUpdateScreenState extends State<ReleaseUpdateScreen> {
               Text('$received / $total',
                   style: TextStyle(
                       color: Colors.white.withValues(alpha: 0.6),
-                      fontSize: 12)),
+                      fontSize: 14)),
               const Spacer(),
               if (speed.isNotEmpty)
                 Text(speed,
                     style: TextStyle(
                         color: Colors.white.withValues(alpha: 0.5),
-                        fontSize: 12)),
+                        fontSize: 14)),
             ],
           ),
           const SizedBox(height: 14),
@@ -531,7 +531,7 @@ class _ReleaseUpdateScreenState extends State<ReleaseUpdateScreen> {
                 child: Text('Download abgeschlossen',
                     style: TextStyle(
                         color: Colors.white,
-                        fontSize: 15,
+                        fontSize: 16,
                         fontWeight: FontWeight.w700)),
               ),
             ],
@@ -542,7 +542,7 @@ class _ReleaseUpdateScreenState extends State<ReleaseUpdateScreen> {
             'Bitte auf "Installieren" tippen, um das Update abzuschließen.',
             style: TextStyle(
                 color: Colors.white.withValues(alpha: 0.8),
-                fontSize: 13,
+                fontSize: 14,
                 height: 1.45),
           ),
           const SizedBox(height: 14),
@@ -581,7 +581,7 @@ class _ReleaseUpdateScreenState extends State<ReleaseUpdateScreen> {
                 child: Text('Update fehlgeschlagen',
                     style: TextStyle(
                         color: Colors.white,
-                        fontSize: 15,
+                        fontSize: 16,
                         fontWeight: FontWeight.w700)),
               ),
             ],
@@ -591,7 +591,7 @@ class _ReleaseUpdateScreenState extends State<ReleaseUpdateScreen> {
             _errorMsg ?? 'Unbekannter Fehler.',
             style: TextStyle(
                 color: Colors.white.withValues(alpha: 0.85),
-                fontSize: 13,
+                fontSize: 14,
                 height: 1.45),
           ),
           const SizedBox(height: 16),
@@ -621,7 +621,7 @@ class _ReleaseUpdateScreenState extends State<ReleaseUpdateScreen> {
                       'Automatischer Neuversuch in ${_retryCountdown}s…',
                       style: TextStyle(
                           color: Colors.white.withValues(alpha: 0.8),
-                          fontSize: 13),
+                          fontSize: 14),
                     ),
                   ),
                   TextButton(
@@ -633,7 +633,7 @@ class _ReleaseUpdateScreenState extends State<ReleaseUpdateScreen> {
                         foregroundColor: _cyan,
                         minimumSize: const Size(0, 32),
                         padding: const EdgeInsets.symmetric(horizontal: 8)),
-                    child: const Text('Sofort', style: TextStyle(fontSize: 12)),
+                    child: const Text('Sofort', style: TextStyle(fontSize: 14)),
                   ),
                 ],
               ),
@@ -661,7 +661,7 @@ class _ReleaseUpdateScreenState extends State<ReleaseUpdateScreen> {
               ),
               child: const Text(
                 'App trotzdem weiter nutzen',
-                style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600),
+                style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600),
               ),
             ),
           ],
@@ -699,7 +699,7 @@ class _ReleaseUpdateScreenState extends State<ReleaseUpdateScreen> {
               minimumSize: const Size(0, 36)),
           child: Text(
             canPop ? 'Später' : 'App beenden',
-            style: const TextStyle(fontSize: 12),
+            style: const TextStyle(fontSize: 14),
           ),
         ),
       ],
@@ -732,7 +732,7 @@ class _FriendlyChangelogView extends StatelessWidget {
         'Keine sichtbaren Änderungen für diese Version.',
         style: TextStyle(
           color: Colors.white.withValues(alpha: 0.6),
-          fontSize: 13,
+          fontSize: 14,
           fontStyle: FontStyle.italic,
         ),
       );
@@ -752,7 +752,7 @@ class _FriendlyChangelogView extends StatelessWidget {
                     cat.title,
                     style: TextStyle(
                       color: cat.color,
-                      fontSize: 13,
+                      fontSize: 14,
                       fontWeight: FontWeight.w700,
                       letterSpacing: 0.2,
                     ),
@@ -767,7 +767,7 @@ class _FriendlyChangelogView extends StatelessWidget {
                   '•  $item',
                   style: TextStyle(
                     color: Colors.white.withValues(alpha: 0.85),
-                    fontSize: 13.5,
+                    fontSize: 14,
                     height: 1.4,
                   ),
                 ),

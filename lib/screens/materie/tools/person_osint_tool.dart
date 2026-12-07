@@ -186,7 +186,7 @@ class _PersonOsintToolState extends State<PersonOsintTool> {
             Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
           _card(Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             const Text('Name, Organisation oder Begriff',
-                style: TextStyle(color: _kMuted, fontSize: 12)),
+                style: TextStyle(color: _kMuted, fontSize: 14)),
             const SizedBox(height: 8),
             TextField(
               controller: _nameCtrl,
@@ -247,7 +247,7 @@ class _PersonOsintToolState extends State<PersonOsintTool> {
               Expanded(
                   child: Text(_error!,
                       style: const TextStyle(
-                          color: Color(0xFFEB6965), fontSize: 13))),
+                          color: Color(0xFFEB6965), fontSize: 14))),
             ])),
           if (s != null) ...[
             _card(
@@ -272,7 +272,7 @@ class _PersonOsintToolState extends State<PersonOsintTool> {
                         Text(s['title']?.toString() ?? '',
                             style: const TextStyle(
                                 color: _kText,
-                                fontSize: 17,
+                                fontSize: 16,
                                 fontWeight: FontWeight.bold)),
                         if (s['description'] != null) ...[
                           const SizedBox(height: 4),
@@ -287,14 +287,14 @@ class _PersonOsintToolState extends State<PersonOsintTool> {
                 const SizedBox(height: 10),
                 const Text(
                   'Mehrdeutiger Begriff - bitte präzisieren.',
-                  style: TextStyle(color: Color(0xFFFFB300), fontSize: 12),
+                  style: TextStyle(color: Color(0xFFFFB300), fontSize: 14),
                 ),
               ],
               if (s['extract'] != null) ...[
                 const SizedBox(height: 12),
                 Text(s['extract'].toString(),
                     style: const TextStyle(
-                        color: _kText, fontSize: 13, height: 1.5)),
+                        color: _kText, fontSize: 14, height: 1.5)),
               ],
               if (pageUrl != null) ...[
                 const SizedBox(height: 12),
@@ -314,7 +314,7 @@ class _PersonOsintToolState extends State<PersonOsintTool> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     const Text('Weitere Treffer',
-                        style: TextStyle(color: _kMuted, fontSize: 12)),
+                        style: TextStyle(color: _kMuted, fontSize: 14)),
                     const SizedBox(height: 8),
                     for (final h in _otherHits)
                       InkWell(
@@ -327,7 +327,7 @@ class _PersonOsintToolState extends State<PersonOsintTool> {
                               Text(h['title']?.toString() ?? '',
                                   style: const TextStyle(
                                       color: _kText,
-                                      fontSize: 13,
+                                      fontSize: 14,
                                       fontWeight: FontWeight.w600)),
                               if (h['snippet'] != null)
                                 Text(_stripHtml(h['snippet'].toString()),

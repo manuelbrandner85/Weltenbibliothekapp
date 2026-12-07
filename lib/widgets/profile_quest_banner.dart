@@ -108,7 +108,7 @@ class _ProfileQuestBannerState extends State<ProfileQuestBanner> {
                         'Damit du Chats, Streams und Module nutzen kannst.',
                         style: TextStyle(
                           color: Colors.white70,
-                          fontSize: 11,
+                          fontSize: 14,
                         ),
                       ),
                     ],

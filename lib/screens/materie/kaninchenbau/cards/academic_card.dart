@@ -38,7 +38,7 @@ class AcademicCard extends StatelessWidget {
                 'Akademie',
                 style: TextStyle(
                   color: Colors.white70,
-                  fontSize: 11,
+                  fontSize: 14,
                   letterSpacing: 0,
                   fontWeight: FontWeight.bold,
                 ),
@@ -49,7 +49,7 @@ class AcademicCard extends StatelessWidget {
                   '${kbCount(papers)} Publikationen',
                   style: TextStyle(
                     color: Colors.white.withValues(alpha: 0.4),
-                    fontSize: 11,
+                    fontSize: 14,
                   ),
                 ),
             ],
@@ -59,7 +59,7 @@ class AcademicCard extends StatelessWidget {
             'Was sagt die Wissenschaft?',
             style: TextStyle(
               color: Colors.white.withValues(alpha: 0.45),
-              fontSize: 11,
+              fontSize: 14,
             ),
           ),
           const SizedBox(height: 14),
@@ -124,7 +124,7 @@ class AcademicCard extends StatelessWidget {
                     p.title,
                     style: const TextStyle(
                       color: Colors.white,
-                      fontSize: 13,
+                      fontSize: 14,
                       fontWeight: FontWeight.w500,
                       height: 1.35,
                     ),
@@ -143,7 +143,7 @@ class AcademicCard extends StatelessWidget {
                 p.authors.join(', '),
                 style: TextStyle(
                   color: Colors.white.withValues(alpha: 0.55),
-                  fontSize: 11,
+                  fontSize: 14,
                   fontStyle: FontStyle.italic,
                 ),
               ),
@@ -163,7 +163,7 @@ class AcademicCard extends StatelessWidget {
                       '${p.year}',
                       style: const TextStyle(
                         color: Colors.white,
-                        fontSize: 10,
+                        fontSize: 12,
                         fontWeight: FontWeight.w600,
                       ),
                     ),
@@ -187,7 +187,7 @@ class AcademicCard extends StatelessWidget {
                         '${p.citations}',
                         style: const TextStyle(
                           color: Color(0xFF26A69A),
-                          fontSize: 10,
+                          fontSize: 12,
                           fontWeight: FontWeight.w700,
                           fontFeatures: [FontFeature.tabularFigures()],
                         ),
@@ -200,7 +200,7 @@ class AcademicCard extends StatelessWidget {
                   p.source,
                   style: TextStyle(
                     color: Colors.white.withValues(alpha: 0.4),
-                    fontSize: 10,
+                    fontSize: 12,
                     letterSpacing: 0.5,
                   ),
                 ),

@@ -245,19 +245,7 @@ class _AffirmationsStudioScreenState extends State<AffirmationsStudioScreen>
       extendBodyBehindAppBar: true,
       appBar: WBGlassAppBar(
         world: WBWorld.energie,
-        titleWidget: ShaderMask(
-          shaderCallback: (r) => LinearGradient(
-            colors: [_gold, _selected.primary, _selected.accent],
-          ).createShader(r),
-          child: const Text(
-            'Affirmations-Studio',
-            style: TextStyle(
-                color: Colors.white,
-                fontSize: 14,
-                fontWeight: FontWeight.w900,
-                letterSpacing: 0),
-          ),
-        ),
+        title: 'Affirmations-Studio',
         actions: [
           if (hasResults)
             IconButton(
@@ -343,13 +331,13 @@ class _AffirmationsStudioScreenState extends State<AffirmationsStudioScreen>
                   Text(_greeting(),
                       style: TextStyle(
                           color: _gold.withValues(alpha: 0.9),
-                          fontSize: 10,
+                          fontSize: 12,
                           letterSpacing: 0,
                           fontWeight: FontWeight.w700)),
                   Text(_selected.label,
                       style: const TextStyle(
                           color: Colors.white,
-                          fontSize: 15,
+                          fontSize: 16,
                           fontWeight: FontWeight.w800)),
                 ],
               ),
@@ -370,7 +358,7 @@ class _AffirmationsStudioScreenState extends State<AffirmationsStudioScreen>
                   Text('AI',
                       style: TextStyle(
                           color: Colors.white,
-                          fontSize: 9,
+                          fontSize: 12,
                           fontWeight: FontWeight.bold)),
                 ]),
               ),
@@ -436,7 +424,7 @@ class _AffirmationsStudioScreenState extends State<AffirmationsStudioScreen>
                       child: Text(c.label,
                           style: TextStyle(
                               color: sel ? Colors.white : Colors.white70,
-                              fontSize: 10,
+                              fontSize: 12,
                               fontWeight: FontWeight.w700,
                               letterSpacing: 0.3),
                           textAlign: TextAlign.center,
@@ -490,7 +478,7 @@ class _AffirmationsStudioScreenState extends State<AffirmationsStudioScreen>
             const Text('Der Alchemist destilliert deine Kraft-Sätze',
                 style: TextStyle(
                     color: Colors.white38,
-                    fontSize: 11,
+                    fontSize: 14,
                     fontStyle: FontStyle.italic)),
           ],
         ),
@@ -508,7 +496,7 @@ class _AffirmationsStudioScreenState extends State<AffirmationsStudioScreen>
             Text(_selected.tagline,
                 style: TextStyle(
                     color: Colors.white.withValues(alpha: 0.85),
-                    fontSize: 17,
+                    fontSize: 16,
                     fontWeight: FontWeight.w600,
                     height: 1.5),
                 textAlign: TextAlign.center),
@@ -516,12 +504,12 @@ class _AffirmationsStudioScreenState extends State<AffirmationsStudioScreen>
             const Text(
                 'Tippe unten "Generieren" für 6 Sätze,\ndie zu dir passen.',
                 style:
-                    TextStyle(color: Colors.white54, fontSize: 12, height: 1.5),
+                    TextStyle(color: Colors.white54, fontSize: 14, height: 1.5),
                 textAlign: TextAlign.center),
             if (_error != null) ...[
               const SizedBox(height: 12),
               Text(_error!,
-                  style: const TextStyle(color: Colors.redAccent, fontSize: 11),
+                  style: const TextStyle(color: Colors.redAccent, fontSize: 14),
                   textAlign: TextAlign.center),
             ],
           ],
@@ -583,7 +571,7 @@ class _AffirmationsStudioScreenState extends State<AffirmationsStudioScreen>
                             Text('${i + 1} / ${_affirmations.length}',
                                 style: TextStyle(
                                     color: _gold.withValues(alpha: 0.7),
-                                    fontSize: 10,
+                                    fontSize: 12,
                                     letterSpacing: 0,
                                     fontWeight: FontWeight.w700)),
                             const SizedBox(height: 22),
@@ -596,7 +584,7 @@ class _AffirmationsStudioScreenState extends State<AffirmationsStudioScreen>
                                   _affirmations[i],
                                   style: const TextStyle(
                                     color: Colors.white,
-                                    fontSize: 22,
+                                    fontSize: 20,
                                     fontWeight: FontWeight.w600,
                                     height: 1.55,
                                   ),

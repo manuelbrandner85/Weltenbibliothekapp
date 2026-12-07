@@ -280,7 +280,7 @@ class _StudyAnalystScreenState extends State<StudyAnalystScreen>
                       child: Text(p.studyTypeLabel,
                           style: TextStyle(
                               color: p.studyTypeColor,
-                              fontSize: 12,
+                              fontSize: 14,
                               fontWeight: FontWeight.bold)),
                     ),
                   ),
@@ -289,14 +289,14 @@ class _StudyAnalystScreenState extends State<StudyAnalystScreen>
                 Text(p.title,
                     style: const TextStyle(
                         color: Colors.white,
-                        fontSize: 17,
+                        fontSize: 16,
                         fontWeight: FontWeight.bold,
                         height: 1.4)),
                 const SizedBox(height: 6),
                 Text(
                     '${p.authorsShort} · ${p.year ?? "?"}${p.journal != null ? " · ${p.journal}" : ""}',
                     style:
-                        const TextStyle(color: Colors.white60, fontSize: 12)),
+                        const TextStyle(color: Colors.white60, fontSize: 14)),
                 const SizedBox(height: 8),
                 Row(children: [
                   _chip(p.sourceLabel, _primary),
@@ -329,7 +329,7 @@ class _StudyAnalystScreenState extends State<StudyAnalystScreen>
                   const Text('S2-TLDR · auto-generated',
                       style: TextStyle(
                           color: _gold,
-                          fontSize: 10,
+                          fontSize: 12,
                           letterSpacing: 0,
                           fontWeight: FontWeight.w700)),
                   const SizedBox(height: 4),
@@ -343,7 +343,7 @@ class _StudyAnalystScreenState extends State<StudyAnalystScreen>
                     ),
                     child: Text(p.tldr!,
                         style: const TextStyle(
-                            color: Colors.white, fontSize: 13, height: 1.5)),
+                            color: Colors.white, fontSize: 14, height: 1.5)),
                   ),
                   const SizedBox(height: 12),
                 ],
@@ -351,13 +351,13 @@ class _StudyAnalystScreenState extends State<StudyAnalystScreen>
                   const Text('Abstract',
                       style: TextStyle(
                           color: _gold,
-                          fontSize: 10,
+                          fontSize: 12,
                           letterSpacing: 0,
                           fontWeight: FontWeight.w700)),
                   const SizedBox(height: 4),
                   SelectableText(p.abstractText!,
                       style: const TextStyle(
-                          color: Colors.white70, fontSize: 13, height: 1.5)),
+                          color: Colors.white70, fontSize: 14, height: 1.5)),
                   const SizedBox(height: 14),
                 ],
                 if (tldr == null)
@@ -389,7 +389,7 @@ class _StudyAnalystScreenState extends State<StudyAnalystScreen>
                       const SizedBox(width: 6),
                       const Text('Stratege liest die Studie…',
                           style:
-                              TextStyle(color: Colors.white70, fontSize: 12)),
+                              TextStyle(color: Colors.white70, fontSize: 14)),
                     ]),
                   )
                 else
@@ -411,7 +411,7 @@ class _StudyAnalystScreenState extends State<StudyAnalystScreen>
                             const Text('Stratege · KI-Tldr',
                                 style: TextStyle(
                                     color: _accent,
-                                    fontSize: 10,
+                                    fontSize: 12,
                                     letterSpacing: 0,
                                     fontWeight: FontWeight.w700)),
                           ]),
@@ -419,7 +419,7 @@ class _StudyAnalystScreenState extends State<StudyAnalystScreen>
                           SelectableText(tldr,
                               style: const TextStyle(
                                   color: Colors.white,
-                                  fontSize: 13,
+                                  fontSize: 14,
                                   height: 1.6)),
                         ]),
                   ),
@@ -476,7 +476,7 @@ class _StudyAnalystScreenState extends State<StudyAnalystScreen>
         ),
         child: Text(label,
             style: TextStyle(
-                color: color, fontSize: 10, fontWeight: FontWeight.bold)),
+                color: color, fontSize: 12, fontWeight: FontWeight.bold)),
       );
 
   Widget _qualityBadge(double score, {bool big = false}) {
@@ -511,17 +511,7 @@ class _StudyAnalystScreenState extends State<StudyAnalystScreen>
       extendBodyBehindAppBar: true,
       appBar: WBGlassAppBar(
         world: WBWorld.materie,
-        titleWidget: ShaderMask(
-          shaderCallback: (r) => const LinearGradient(
-            colors: [_gold, _primary, _accent],
-          ).createShader(r),
-          child: const Text('Studien-Analyst',
-              style: TextStyle(
-                  color: Colors.white,
-                  fontSize: 14,
-                  fontWeight: FontWeight.w900,
-                  letterSpacing: 0)),
-        ),
+        title: 'Studien-Analyst',
         actions: [
           if (_bibliography.isNotEmpty)
             Stack(clipBehavior: Clip.none, children: [
@@ -543,7 +533,7 @@ class _StudyAnalystScreenState extends State<StudyAnalystScreen>
                   child: Text('${_bibliography.length}',
                       style: const TextStyle(
                           color: Colors.white,
-                          fontSize: 8,
+                          fontSize: 12,
                           fontWeight: FontWeight.bold)),
                 ),
               ),
@@ -694,7 +684,7 @@ class _StudyAnalystScreenState extends State<StudyAnalystScreen>
           child: Text(label,
               style: TextStyle(
                   color: sel ? Colors.white : Colors.white60,
-                  fontSize: 10,
+                  fontSize: 12,
                   fontWeight: FontWeight.w600)),
         ),
       ),
@@ -708,7 +698,7 @@ class _StudyAnalystScreenState extends State<StudyAnalystScreen>
         padding: const EdgeInsets.all(24),
         child: Column(mainAxisSize: MainAxisSize.min, children: [
           Text(_error!,
-              style: const TextStyle(color: Colors.redAccent, fontSize: 13),
+              style: const TextStyle(color: Colors.redAccent, fontSize: 14),
               textAlign: TextAlign.center),
           TextButton(onPressed: _search, child: const Text('Erneut versuchen')),
         ]),
@@ -723,7 +713,7 @@ class _StudyAnalystScreenState extends State<StudyAnalystScreen>
           alignment: WrapAlignment.center,
           children: [
             Text('Gerade nicht erreichbar: ${failed.join(', ')}',
-                style: const TextStyle(color: Color(0xFFFFB74D), fontSize: 12)),
+                style: const TextStyle(color: Color(0xFFFFB74D), fontSize: 14)),
             TextButton(
                 onPressed: _loading ? null : _search,
                 child: const Text('Erneut versuchen')),
@@ -733,7 +723,7 @@ class _StudyAnalystScreenState extends State<StudyAnalystScreen>
         child: _filtered.isEmpty
             ? const Center(
                 child: Text('Keine Studien gefunden.',
-                    style: TextStyle(color: Colors.white54, fontSize: 13)))
+                    style: TextStyle(color: Colors.white54, fontSize: 14)))
             : ListView.builder(
                 padding: const EdgeInsets.fromLTRB(12, 4, 12, 24),
                 itemCount: _filtered.length,
@@ -761,7 +751,7 @@ class _StudyAnalystScreenState extends State<StudyAnalystScreen>
               'PubMed (35M Papers) + Semantic Scholar (200M Papers) parallel',
               style: TextStyle(
                   color: Colors.white38,
-                  fontSize: 12,
+                  fontSize: 14,
                   fontStyle: FontStyle.italic),
               textAlign: TextAlign.center),
           const SizedBox(height: 22),
@@ -787,7 +777,7 @@ class _StudyAnalystScreenState extends State<StudyAnalystScreen>
                           padding: const EdgeInsets.symmetric(
                               horizontal: 12, vertical: 4),
                         ),
-                        child: Text(s, style: const TextStyle(fontSize: 11)),
+                        child: Text(s, style: const TextStyle(fontSize: 14)),
                       ))
                   .toList()),
         ]),
@@ -828,7 +818,7 @@ class _StudyAnalystScreenState extends State<StudyAnalystScreen>
                   child: Text(p.studyTypeLabel,
                       style: TextStyle(
                           color: p.studyTypeColor,
-                          fontSize: 10,
+                          fontSize: 12,
                           fontWeight: FontWeight.bold)),
                 ),
                 const Spacer(),
@@ -839,32 +829,32 @@ class _StudyAnalystScreenState extends State<StudyAnalystScreen>
               Text(p.title,
                   style: const TextStyle(
                       color: Colors.white,
-                      fontSize: 13,
+                      fontSize: 14,
                       fontWeight: FontWeight.w600,
                       height: 1.4),
                   maxLines: 3,
                   overflow: TextOverflow.ellipsis),
               const SizedBox(height: 4),
               Text('${p.authorsShort} · ${p.year ?? "?"}',
-                  style: const TextStyle(color: Colors.white54, fontSize: 11)),
+                  style: const TextStyle(color: Colors.white54, fontSize: 14)),
               if ((p.citationCount ?? 0) > 0 || p.sampleSize != null) ...[
                 const SizedBox(height: 6),
                 Wrap(spacing: 4, runSpacing: 4, children: [
                   if ((p.citationCount ?? 0) > 0)
                     Text('${p.citationCount} Zitate',
                         style: TextStyle(
-                            color: Colors.cyan.shade300, fontSize: 10)),
+                            color: Colors.cyan.shade300, fontSize: 12)),
                   if (p.sampleSize != null)
                     Text(' · 👥 N=${p.sampleSize}',
                         style: const TextStyle(
-                            color: Colors.greenAccent, fontSize: 10)),
+                            color: Colors.greenAccent, fontSize: 12)),
                 ]),
               ],
               const SizedBox(height: 4),
               Text(p.sourceLabel,
                   style: TextStyle(
                       color: _primary.withValues(alpha: 0.8),
-                      fontSize: 9,
+                      fontSize: 12,
                       letterSpacing: 0)),
             ]),
           ),
@@ -903,7 +893,7 @@ class _StudyAnalystScreenState extends State<StudyAnalystScreen>
             Text('Bibliothek · ${_bibliography.length}',
                 style: const TextStyle(
                     color: _gold,
-                    fontSize: 12,
+                    fontSize: 14,
                     letterSpacing: 0,
                     fontWeight: FontWeight.w700),
                 textAlign: TextAlign.center),
@@ -928,13 +918,13 @@ class _StudyAnalystScreenState extends State<StudyAnalystScreen>
                             Text(m['title']?.toString() ?? '?',
                                 style: const TextStyle(
                                     color: Colors.white,
-                                    fontSize: 12,
+                                    fontSize: 14,
                                     fontWeight: FontWeight.w600),
                                 maxLines: 2,
                                 overflow: TextOverflow.ellipsis),
                             Text('${m['authors'] ?? "?"} · ${m['year'] ?? "?"}',
                                 style: const TextStyle(
-                                    color: Colors.white54, fontSize: 10)),
+                                    color: Colors.white54, fontSize: 12)),
                           ]),
                     ),
                     if (m['url'] != null)

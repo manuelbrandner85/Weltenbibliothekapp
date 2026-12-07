@@ -302,7 +302,7 @@ class _BirthPlaceAutocompleteState extends State<BirthPlaceAutocomplete>
               widget.label!,
               style: TextStyle(
                 color: Colors.white.withValues(alpha: 0.85),
-                fontSize: 13,
+                fontSize: 14,
                 fontWeight: FontWeight.w600,
                 letterSpacing: 0.3,
               ),
@@ -323,7 +323,7 @@ class _BirthPlaceAutocompleteState extends State<BirthPlaceAutocomplete>
                   'Wähle den Ort noch einmal aus der Liste',
                   style: TextStyle(
                     color: Colors.amber.withValues(alpha: 0.9),
-                    fontSize: 11,
+                    fontSize: 14,
                     fontStyle: FontStyle.italic,
                   ),
                 ),
@@ -375,7 +375,7 @@ class _BirthPlaceAutocompleteState extends State<BirthPlaceAutocomplete>
             },
             style: const TextStyle(
               color: Colors.white,
-              fontSize: 15,
+              fontSize: 16,
               fontWeight: FontWeight.w500,
             ),
             cursorColor: accent,
@@ -514,7 +514,7 @@ class _BirthPlaceAutocompleteState extends State<BirthPlaceAutocomplete>
               text,
               style: TextStyle(
                 color: Colors.white.withValues(alpha: 0.8),
-                fontSize: 13,
+                fontSize: 14,
               ),
             ),
           ),
@@ -565,7 +565,7 @@ class _BirthPlaceAutocompleteState extends State<BirthPlaceAutocomplete>
                       _formatLatLng(place.latitude, place.longitude),
                       style: TextStyle(
                         color: Colors.white.withValues(alpha: 0.6),
-                        fontSize: 11,
+                        fontSize: 14,
                         fontFeatures: const [FontFeature.tabularFigures()],
                       ),
                     ),

@@ -174,7 +174,7 @@ class _MoonCalendarScreenState extends State<MoonCalendarScreen> {
             textAlign: TextAlign.center,
             style: const TextStyle(
               color: Colors.white54,
-              fontSize: 12,
+              fontSize: 14,
               fontWeight: FontWeight.bold,
             ),
           ),
@@ -313,7 +313,7 @@ class _MoonCalendarScreenState extends State<MoonCalendarScreen> {
                   'Energie',
                   style: TextStyle(
                     color: Colors.amber,
-                    fontSize: 12,
+                    fontSize: 14,
                     fontWeight: FontWeight.bold,
                     letterSpacing: 0,
                   ),
@@ -352,7 +352,7 @@ class _MoonCalendarScreenState extends State<MoonCalendarScreen> {
                         'Ritual-Empfehlung',
                         style: TextStyle(
                           color: Colors.amber,
-                          fontSize: 12,
+                          fontSize: 14,
                           fontWeight: FontWeight.bold,
                           letterSpacing: 0,
                         ),

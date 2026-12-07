@@ -94,13 +94,13 @@ class _TarotLexiconScreenState extends State<TarotLexiconScreen> {
                     child: Row(children: [
                       Text('${_filtered.length} von ${_all.length} Karten',
                           style: const TextStyle(
-                              color: Colors.white60, fontSize: 11)),
+                              color: Colors.white60, fontSize: 14)),
                       const Spacer(),
                       if (_viewed.length >= 5)
                         Text('${_viewed.length} angesehen',
                             style: TextStyle(
                                 color: _gold.withValues(alpha: 0.85),
-                                fontSize: 11,
+                                fontSize: 14,
                                 fontWeight: FontWeight.w700)),
                     ]),
                   ),
@@ -121,7 +121,7 @@ class _TarotLexiconScreenState extends State<TarotLexiconScreen> {
       style: const TextStyle(color: Colors.white, fontSize: 14),
       decoration: InputDecoration(
         hintText: 'Karte oder Stichwort suchen...',
-        hintStyle: const TextStyle(color: Colors.white38, fontSize: 13),
+        hintStyle: const TextStyle(color: Colors.white38, fontSize: 14),
         prefixIcon: const Icon(Icons.search_rounded, color: Colors.white38),
         suffixIcon: _search.isEmpty
             ? null
@@ -182,7 +182,7 @@ class _TarotLexiconScreenState extends State<TarotLexiconScreen> {
                 child: Text(label,
                     style: TextStyle(
                         color: sel ? Colors.white : Colors.white60,
-                        fontSize: 12,
+                        fontSize: 14,
                         fontWeight: sel ? FontWeight.w800 : FontWeight.w500)),
               ),
             ),
@@ -240,13 +240,13 @@ class _TarotLexiconScreenState extends State<TarotLexiconScreen> {
                       Text(c.name,
                           style: const TextStyle(
                               color: Colors.white,
-                              fontSize: 15,
+                              fontSize: 16,
                               fontWeight: FontWeight.w800)),
                       const SizedBox(height: 2),
                       Text('${c.suitDE} · ${c.element}',
                           style: TextStyle(
                               color: _suiteColor(c.suit),
-                              fontSize: 11,
+                              fontSize: 14,
                               fontWeight: FontWeight.w600,
                               letterSpacing: 0.4)),
                       const SizedBox(height: 6),
@@ -340,7 +340,7 @@ class _CardDetailSheet extends StatelessWidget {
                   child: Text(card.name,
                       style: const TextStyle(
                           color: Colors.white,
-                          fontSize: 22,
+                          fontSize: 20,
                           fontWeight: FontWeight.w900)),
                 ),
                 const SizedBox(height: 4),
@@ -349,7 +349,7 @@ class _CardDetailSheet extends StatelessWidget {
                       '${card.suitDE} · ${card.element} · ${card.nameEn}',
                       style: TextStyle(
                           color: accent.withValues(alpha: 0.9),
-                          fontSize: 13,
+                          fontSize: 14,
                           fontWeight: FontWeight.w600,
                           letterSpacing: 0.4)),
                 ),
@@ -363,7 +363,7 @@ class _CardDetailSheet extends StatelessWidget {
                   const Text('Schlüsselwörter',
                       style: TextStyle(
                           color: Colors.white54,
-                          fontSize: 11,
+                          fontSize: 14,
                           fontWeight: FontWeight.w800,
                           letterSpacing: 0)),
                   const SizedBox(height: 8),
@@ -414,7 +414,7 @@ class _CardDetailSheet extends StatelessWidget {
           Text(title,
               style: TextStyle(
                   color: color,
-                  fontSize: 11,
+                  fontSize: 14,
                   fontWeight: FontWeight.w800,
                   letterSpacing: 0)),
           const SizedBox(height: 6),

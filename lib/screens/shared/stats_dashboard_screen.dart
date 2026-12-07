@@ -342,7 +342,7 @@ class _StatsDashboardScreenState extends State<StatsDashboardScreen> {
                               'Wer jeden Tag schreibt oder chattet, sammelt Tage in Folge.',
                               style: TextStyle(
                                 color: Colors.grey[600],
-                                fontSize: 12,
+                                fontSize: 14,
                                 fontStyle: FontStyle.italic,
                               ),
                               textAlign: TextAlign.center,

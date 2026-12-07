@@ -635,7 +635,7 @@ class _GuildDetailScreenState extends State<GuildDetailScreen>
                 labelColor: accentColor,
                 unselectedLabelColor: Colors.white38,
                 labelStyle:
-                    const TextStyle(fontWeight: FontWeight.bold, fontSize: 13),
+                    const TextStyle(fontWeight: FontWeight.bold, fontSize: 14),
                 tabs: const [
                   Tab(text: 'Mitglieder'),
                   Tab(text: 'Challenges'),
@@ -777,7 +777,7 @@ class _GuildDetailScreenState extends State<GuildDetailScreen>
                         _worldLabels[world] ?? world,
                         style: TextStyle(
                           color: accentColor,
-                          fontSize: 11,
+                          fontSize: 14,
                           fontWeight: FontWeight.w600,
                         ),
                       ),
@@ -792,7 +792,7 @@ class _GuildDetailScreenState extends State<GuildDetailScreen>
                           '$memberCount / $maxMembers Mitglieder',
                           style: const TextStyle(
                             color: Colors.white54,
-                            fontSize: 12,
+                            fontSize: 14,
                           ),
                         ),
                       ],
@@ -812,7 +812,7 @@ class _GuildDetailScreenState extends State<GuildDetailScreen>
                             _roleLabel(_myRole!),
                             style: TextStyle(
                               color: _roleColor(_myRole!, accentColor),
-                              fontSize: 11,
+                              fontSize: 14,
                               fontWeight: FontWeight.w600,
                             ),
                           ),
@@ -856,7 +856,7 @@ class _GuildDetailScreenState extends State<GuildDetailScreen>
                     : const Icon(Icons.exit_to_app),
                 label: const Text(
                   'Gilde verlassen',
-                  style: TextStyle(fontWeight: FontWeight.bold, fontSize: 15),
+                  style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
                 ),
               )
             : ElevatedButton.icon(
@@ -877,7 +877,7 @@ class _GuildDetailScreenState extends State<GuildDetailScreen>
                     : const Icon(Icons.shield),
                 label: const Text(
                   'Beitreten',
-                  style: TextStyle(fontWeight: FontWeight.bold, fontSize: 15),
+                  style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
                 ),
               ),
       ),
@@ -978,7 +978,7 @@ class _GuildDetailScreenState extends State<GuildDetailScreen>
                   const SizedBox(height: 2),
                   Text(
                     'Seit ${_formatDate(member['joined_at']?.toString())}',
-                    style: const TextStyle(color: Colors.white38, fontSize: 11),
+                    style: const TextStyle(color: Colors.white38, fontSize: 14),
                   ),
                 ],
               ],
@@ -1009,7 +1009,7 @@ class _GuildDetailScreenState extends State<GuildDetailScreen>
             _roleLabel(role),
             style: TextStyle(
               color: color,
-              fontSize: 11,
+              fontSize: 14,
               fontWeight: FontWeight.w600,
             ),
           ),
@@ -1131,7 +1131,7 @@ class _GuildDetailScreenState extends State<GuildDetailScreen>
                         challengeLabel(type),
                         style: TextStyle(
                           color: typeColor,
-                          fontSize: 11,
+                          fontSize: 14,
                           fontWeight: FontWeight.w600,
                         ),
                       ),
@@ -1154,7 +1154,7 @@ class _GuildDetailScreenState extends State<GuildDetailScreen>
                     style: TextStyle(
                       color:
                           isActive ? const Color(0xFF4CAF50) : Colors.white38,
-                      fontSize: 10,
+                      fontSize: 12,
                       fontWeight: FontWeight.w600,
                     ),
                   ),
@@ -1178,7 +1178,7 @@ class _GuildDetailScreenState extends State<GuildDetailScreen>
                         '+$rewardXp XP',
                         style: const TextStyle(
                           color: Color(0xFFF9A825),
-                          fontSize: 10,
+                          fontSize: 12,
                           fontWeight: FontWeight.bold,
                         ),
                       ),
@@ -1193,7 +1193,7 @@ class _GuildDetailScreenState extends State<GuildDetailScreen>
               title,
               style: const TextStyle(
                 color: Colors.white,
-                fontSize: 15,
+                fontSize: 16,
                 fontWeight: FontWeight.bold,
               ),
               maxLines: 2,
@@ -1205,7 +1205,7 @@ class _GuildDetailScreenState extends State<GuildDetailScreen>
               '${_formatDate(challenge['start_date']?.toString())} – '
               '${_formatDate(challenge['end_date']?.toString())}  '
               '· Ziel: $goalValue',
-              style: const TextStyle(color: Colors.white38, fontSize: 11),
+              style: const TextStyle(color: Colors.white38, fontSize: 14),
             ),
             const SizedBox(height: 10),
             // Fortschrittsbalken: Wie viele Mitglieder haben abgeschlossen?
@@ -1225,7 +1225,7 @@ class _GuildDetailScreenState extends State<GuildDetailScreen>
                 const SizedBox(width: 10),
                 Text(
                   '$completions/$totalMembers abgeschlossen',
-                  style: const TextStyle(color: Colors.white38, fontSize: 10),
+                  style: const TextStyle(color: Colors.white38, fontSize: 12),
                 ),
               ],
             ),

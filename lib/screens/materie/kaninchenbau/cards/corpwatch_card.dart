@@ -30,19 +30,19 @@ class CorpWatchCard extends StatelessWidget {
           const Text('Unternehmens-Skandale',
               style: TextStyle(
                   color: Colors.white70,
-                  fontSize: 11,
+                  fontSize: 14,
                   letterSpacing: 0,
                   fontWeight: FontWeight.bold)),
           const Spacer(),
           if (items.isNotEmpty)
             Text(kbCount(items),
                 style: TextStyle(
-                    color: Colors.white.withValues(alpha: 0.5), fontSize: 11)),
+                    color: Colors.white.withValues(alpha: 0.5), fontSize: 14)),
         ]),
         const SizedBox(height: 4),
         Text('Datenbanken zu Klagen, Strafen und Untersuchungen',
             style: TextStyle(
-                color: Colors.white.withValues(alpha: 0.45), fontSize: 11)),
+                color: Colors.white.withValues(alpha: 0.45), fontSize: 14)),
         const SizedBox(height: 14),
         if (loading)
           const Center(
@@ -98,7 +98,7 @@ class CorpWatchCard extends StatelessWidget {
                   child: Text(a.title,
                       style: const TextStyle(
                           color: Colors.white,
-                          fontSize: 12,
+                          fontSize: 14,
                           fontWeight: FontWeight.w600))),
             ]),
             const SizedBox(height: 6),
@@ -114,20 +114,20 @@ class CorpWatchCard extends StatelessWidget {
                     child: Text(a.domain,
                         style: const TextStyle(
                             color: Color(0xFFE17272),
-                            fontSize: 9,
+                            fontSize: 12,
                             fontWeight: FontWeight.w700))),
               if (a.date.isNotEmpty)
                 Text(a.date.length > 10 ? a.date.substring(0, 10) : a.date,
                     style: TextStyle(
                         color: Colors.white.withValues(alpha: 0.4),
-                        fontSize: 10)),
+                        fontSize: 12)),
               if (a.tone != 0)
                 Text('Tonalität ${a.tone.toStringAsFixed(1)}',
                     style: TextStyle(
                         color: a.tone < 0
                             ? Colors.redAccent
                             : Colors.greenAccent.withValues(alpha: 0.7),
-                        fontSize: 10)),
+                        fontSize: 12)),
             ]),
           ]),
         ),

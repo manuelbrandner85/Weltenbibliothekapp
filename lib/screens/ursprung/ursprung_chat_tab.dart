@@ -170,7 +170,7 @@ class _UrsprungChatTabState extends State<UrsprungChatTab> {
                     style: TextStyle(
                       color: selected ? _bg : _cyan,
                       fontWeight: FontWeight.w600,
-                      fontSize: 13,
+                      fontSize: 14,
                     ),
                   ),
                 ),
@@ -236,7 +236,7 @@ class _UrsprungChatTabState extends State<UrsprungChatTab> {
               backgroundColor: _cyan.withValues(alpha: 0.2),
               child: Text(
                 name.isNotEmpty ? name[0].toUpperCase() : '?',
-                style: const TextStyle(color: _cyan, fontSize: 11),
+                style: const TextStyle(color: _cyan, fontSize: 14),
               ),
             ),
             const SizedBox(width: 8),
@@ -264,7 +264,7 @@ class _UrsprungChatTabState extends State<UrsprungChatTab> {
                       name,
                       style: const TextStyle(
                           color: _cyan,
-                          fontSize: 11,
+                          fontSize: 14,
                           fontWeight: FontWeight.w700),
                     ),
                   Text(
@@ -281,7 +281,7 @@ class _UrsprungChatTabState extends State<UrsprungChatTab> {
                       color: isOwn
                           ? _bg.withValues(alpha: 0.6)
                           : Colors.white.withValues(alpha: 0.4),
-                      fontSize: 10,
+                      fontSize: 12,
                     ),
                   ),
                 ],

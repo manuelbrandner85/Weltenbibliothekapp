@@ -40,7 +40,7 @@ class ChatUnreadBadge extends StatelessWidget {
             label,
             style: TextStyle(
               color: foreground,
-              fontSize: 11,
+              fontSize: 14,
               fontWeight: FontWeight.w700,
               height: 1,
             ),

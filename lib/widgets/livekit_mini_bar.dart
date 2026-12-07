@@ -186,7 +186,7 @@ class _MiniBarContent extends StatelessWidget {
                           overflow: TextOverflow.ellipsis,
                           style: const TextStyle(
                             color: Colors.white,
-                            fontSize: 13,
+                            fontSize: 14,
                             fontWeight: FontWeight.bold,
                           ),
                         ),
@@ -194,7 +194,7 @@ class _MiniBarContent extends StatelessWidget {
                           _formatDuration(svc.callDurationSeconds),
                           style: TextStyle(
                             color: accent.withValues(alpha: 0.85),
-                            fontSize: 11,
+                            fontSize: 14,
                             fontFeatures: const [FontFeature.tabularFigures()],
                           ),
                         ),

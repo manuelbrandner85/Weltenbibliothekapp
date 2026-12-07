@@ -277,7 +277,7 @@ class _PortalDefenseMiniGameState extends State<PortalDefenseMiniGame> {
                             'Score: $_score',
                             style: const TextStyle(
                               color: Color(0xFFFFD700),
-                              fontSize: 18,
+                              fontSize: 20,
                               fontWeight: FontWeight.bold,
                             ),
                           ),

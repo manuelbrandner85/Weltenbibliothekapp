@@ -1024,7 +1024,7 @@ class _GematriaCalculatorScreenState extends State<GematriaCalculatorScreen>
               'TIPP: Verschiedene Namens-Varianten tragen verschiedene Energien. Finde heraus, welche Schreibweise am besten zu deiner aktuellen Lebensphase passt!',
               style: TextStyle(
                 color: Color(0xFFFFD700),
-                fontSize: 12,
+                fontSize: 14,
                 fontStyle: FontStyle.italic,
               ),
             ),
@@ -1211,7 +1211,7 @@ class _GematriaCalculatorScreenState extends State<GematriaCalculatorScreen>
                                 entry.key,
                                 style: const TextStyle(
                                   color: Colors.white,
-                                  fontSize: 18,
+                                  fontSize: 20,
                                   fontWeight: FontWeight.bold,
                                 ),
                               ),
@@ -1526,7 +1526,7 @@ class _GematriaCalculatorScreenState extends State<GematriaCalculatorScreen>
           subtitle,
           style: TextStyle(
             color: Colors.white.withValues(alpha: 0.7),
-            fontSize: 13,
+            fontSize: 14,
           ),
         ),
       ],

@@ -79,7 +79,7 @@ class ChatRoomInfoSheet extends StatelessWidget {
                     roomName,
                     style: const TextStyle(
                       color: Colors.white,
-                      fontSize: 18,
+                      fontSize: 20,
                       fontWeight: FontWeight.w700,
                     ),
                   ),
@@ -143,7 +143,7 @@ class _OnlineDot extends StatelessWidget {
                 '$count online',
                 style: TextStyle(
                   color: color,
-                  fontSize: 12,
+                  fontSize: 14,
                   fontWeight: FontWeight.w700,
                 ),
               ),

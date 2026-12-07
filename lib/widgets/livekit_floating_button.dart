@@ -420,7 +420,7 @@ class _FabVisual extends StatelessWidget {
                           textAlign: TextAlign.center,
                           style: const TextStyle(
                             color: Colors.white,
-                            fontSize: 11,
+                            fontSize: 14,
                             fontWeight: FontWeight.bold,
                             height: 1.1,
                           ),
@@ -447,7 +447,7 @@ class _FabVisual extends StatelessWidget {
               'Live · $durationLabel',
               style: const TextStyle(
                 color: Colors.white,
-                fontSize: 10,
+                fontSize: 12,
                 fontWeight: FontWeight.w600,
                 fontFeatures: [FontFeature.tabularFigures()],
               ),

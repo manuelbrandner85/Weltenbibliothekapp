@@ -38,7 +38,7 @@ class FactCheckCard extends StatelessWidget {
                 'Fakten-Check',
                 style: TextStyle(
                   color: Colors.white70,
-                  fontSize: 11,
+                  fontSize: 14,
                   letterSpacing: 0,
                   fontWeight: FontWeight.bold,
                 ),
@@ -50,7 +50,7 @@ class FactCheckCard extends StatelessWidget {
             'Was sagen die Fact-Checker?',
             style: TextStyle(
               color: Colors.white.withValues(alpha: 0.45),
-              fontSize: 11,
+              fontSize: 14,
             ),
           ),
           const SizedBox(height: 14),
@@ -122,7 +122,7 @@ class FactCheckCard extends StatelessWidget {
                     c.verdict,
                     style: TextStyle(
                       color: color,
-                      fontSize: 10,
+                      fontSize: 12,
                       fontWeight: FontWeight.w700,
                       letterSpacing: 0.5,
                     ),
@@ -133,7 +133,7 @@ class FactCheckCard extends StatelessWidget {
                   c.publisher,
                   style: TextStyle(
                     color: Colors.white.withValues(alpha: 0.5),
-                    fontSize: 11,
+                    fontSize: 14,
                   ),
                 ),
                 if (c.url != null) ...[
@@ -148,7 +148,7 @@ class FactCheckCard extends StatelessWidget {
               c.claim,
               style: const TextStyle(
                 color: Colors.white,
-                fontSize: 13,
+                fontSize: 14,
                 height: 1.3,
               ),
             ),
@@ -158,7 +158,7 @@ class FactCheckCard extends StatelessWidget {
                 '— ${c.claimant!}',
                 style: TextStyle(
                   color: Colors.white.withValues(alpha: 0.55),
-                  fontSize: 11,
+                  fontSize: 14,
                   fontStyle: FontStyle.italic,
                 ),
               ),

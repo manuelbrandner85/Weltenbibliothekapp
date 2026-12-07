@@ -344,7 +344,7 @@ class _GuidedMeditationsScreenState extends State<GuidedMeditationsScreen> {
             session['title'],
             style: const TextStyle(
               color: Colors.white,
-              fontSize: 18,
+              fontSize: 20,
               fontWeight: FontWeight.bold,
             ),
           ),
@@ -368,7 +368,7 @@ class _GuidedMeditationsScreenState extends State<GuidedMeditationsScreen> {
                     '${session['duration']} Min',
                     style: const TextStyle(
                       color: Colors.white54,
-                      fontSize: 12,
+                      fontSize: 14,
                     ),
                   ),
                   const SizedBox(width: 16),
@@ -384,7 +384,7 @@ class _GuidedMeditationsScreenState extends State<GuidedMeditationsScreen> {
                       session['category'],
                       style: const TextStyle(
                         color: Colors.white,
-                        fontSize: 11,
+                        fontSize: 14,
                       ),
                     ),
                   ),

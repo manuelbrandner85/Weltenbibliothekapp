@@ -200,7 +200,7 @@ class _CoWatchPanelState extends State<CoWatchPanel> {
                           'Host',
                           style: TextStyle(
                             color: accent,
-                            fontSize: 10,
+                            fontSize: 12,
                             fontWeight: FontWeight.bold,
                           ),
                         ),
@@ -255,7 +255,7 @@ class _CoWatchPanelState extends State<CoWatchPanel> {
                                   textAlign: TextAlign.center,
                                   style: TextStyle(
                                     color: Colors.white.withValues(alpha: 0.6),
-                                    fontSize: 12,
+                                    fontSize: 14,
                                   ),
                                 ),
                                 const SizedBox(height: 16),
@@ -292,7 +292,7 @@ class _CoWatchPanelState extends State<CoWatchPanel> {
                               'Steuerung liegt beim Host',
                               style: TextStyle(
                                 color: Colors.white.withValues(alpha: 0.7),
-                                fontSize: 11,
+                                fontSize: 14,
                               ),
                             ),
                           ),
@@ -505,7 +505,7 @@ class _CoWatchPickerDialogState extends State<_CoWatchPickerDialog> {
                         'Co-Watch starten',
                         style: TextStyle(
                           color: Colors.white,
-                          fontSize: 17,
+                          fontSize: 16,
                           fontWeight: FontWeight.bold,
                         ),
                       ),
@@ -525,7 +525,7 @@ class _CoWatchPickerDialogState extends State<_CoWatchPickerDialog> {
                   'YouTube-Link einfügen ODER Thema eingeben (z.B. „WEF 2024"). Der Stream läuft weiter.',
                   style: TextStyle(
                     color: WbDesign.textSecondary,
-                    fontSize: 12,
+                    fontSize: 14,
                     height: 1.4,
                   ),
                 ),
@@ -622,7 +622,7 @@ class _CoWatchPickerDialogState extends State<_CoWatchPickerDialog> {
                           Text(
                             'Suche YouTube…',
                             style: TextStyle(
-                                color: WbDesign.textTertiary, fontSize: 12),
+                                color: WbDesign.textTertiary, fontSize: 14),
                           ),
                         ],
                       ),
@@ -634,7 +634,7 @@ class _CoWatchPickerDialogState extends State<_CoWatchPickerDialog> {
                     child: WBEmptyText(
                       'Keine Videos gefunden. YouTube API Key nötig oder anderes Thema versuchen.',
                       style:
-                          TextStyle(color: WbDesign.textTertiary, fontSize: 12),
+                          TextStyle(color: WbDesign.textTertiary, fontSize: 14),
                     ),
                   )
                 else if (_results != null && _results!.isNotEmpty)
@@ -724,7 +724,7 @@ class _SearchResultTile extends StatelessWidget {
                     video.title,
                     style: const TextStyle(
                       color: Colors.white,
-                      fontSize: 12,
+                      fontSize: 14,
                       fontWeight: FontWeight.w600,
                     ),
                     maxLines: 2,
@@ -733,7 +733,7 @@ class _SearchResultTile extends StatelessWidget {
                   const SizedBox(height: 4),
                   Text(
                     video.channel,
-                    style: const TextStyle(color: Colors.white54, fontSize: 10),
+                    style: const TextStyle(color: Colors.white54, fontSize: 12),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                   ),

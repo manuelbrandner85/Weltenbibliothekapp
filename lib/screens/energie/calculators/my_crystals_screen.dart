@@ -162,7 +162,7 @@ class _MyCrystalsScreenState extends State<MyCrystalsScreen> {
             Text('${_mine.length} Kristalle in deiner Sammlung',
                 style: const TextStyle(
                     color: Colors.white,
-                    fontSize: 15,
+                    fontSize: 16,
                     fontWeight: FontWeight.w800)),
           ]),
           if (byChakra.isNotEmpty) ...[
@@ -182,7 +182,7 @@ class _MyCrystalsScreenState extends State<MyCrystalsScreen> {
                         child: Text('${e.key}: ${e.value}',
                             style: const TextStyle(
                                 color: Colors.white70,
-                                fontSize: 11,
+                                fontSize: 14,
                                 fontWeight: FontWeight.w600)),
                       ))
                   .toList(),
@@ -224,13 +224,13 @@ class _MyCrystalsScreenState extends State<MyCrystalsScreen> {
                     Text(c.name,
                         style: const TextStyle(
                             color: Colors.white,
-                            fontSize: 15,
+                            fontSize: 16,
                             fontWeight: FontWeight.w800)),
                     Text(
                       [c.chakra, c.element].where((e) => e != null).join(' · '),
                       style: TextStyle(
                           color: c.displayColor,
-                          fontSize: 11,
+                          fontSize: 14,
                           fontWeight: FontWeight.w600),
                     ),
                     const SizedBox(height: 4),
@@ -238,7 +238,7 @@ class _MyCrystalsScreenState extends State<MyCrystalsScreen> {
                         maxLines: 2,
                         overflow: TextOverflow.ellipsis,
                         style: const TextStyle(
-                            color: Colors.white70, fontSize: 12, height: 1.4)),
+                            color: Colors.white70, fontSize: 14, height: 1.4)),
                   ],
                 ),
               ),

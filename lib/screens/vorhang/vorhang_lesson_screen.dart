@@ -300,7 +300,7 @@ class _VorhangLessonScreenState extends State<VorhangLessonScreen> {
                 labelColor: _gold,
                 unselectedLabelColor: Colors.white54,
                 labelStyle: TextStyle(
-                  fontSize: 12,
+                  fontSize: 14,
                   fontWeight: FontWeight.w700,
                   letterSpacing: 0,
                 ),
@@ -374,7 +374,7 @@ class _VorhangLessonScreenState extends State<VorhangLessonScreen> {
               textAlign: TextAlign.center,
               style: TextStyle(
                 color: Colors.white.withValues(alpha: 0.5),
-                fontSize: 12,
+                fontSize: 14,
               ),
             ),
             const SizedBox(height: 16),
@@ -447,7 +447,7 @@ class _VorhangLessonScreenState extends State<VorhangLessonScreen> {
                 '$minutes Min Lesezeit',
                 style: TextStyle(
                   color: _gold.withValues(alpha: 0.85),
-                  fontSize: 12,
+                  fontSize: 14,
                   fontWeight: FontWeight.w600,
                 ),
               ),
@@ -463,7 +463,7 @@ class _VorhangLessonScreenState extends State<VorhangLessonScreen> {
                   '${headings.length} Abschnitte',
                   style: TextStyle(
                     color: _gold.withValues(alpha: 0.85),
-                    fontSize: 12,
+                    fontSize: 14,
                     fontWeight: FontWeight.w600,
                   ),
                 ),
@@ -500,7 +500,7 @@ class _VorhangLessonScreenState extends State<VorhangLessonScreen> {
                               'Inhaltsverzeichnis',
                               style: TextStyle(
                                 color: _gold,
-                                fontSize: 11,
+                                fontSize: 14,
                                 fontWeight: FontWeight.w700,
                                 letterSpacing: 0,
                               ),
@@ -536,7 +536,7 @@ class _VorhangLessonScreenState extends State<VorhangLessonScreen> {
                                     '${i + 1}.',
                                     style: TextStyle(
                                       color: _gold.withValues(alpha: 0.7),
-                                      fontSize: 12,
+                                      fontSize: 14,
                                       fontWeight: FontWeight.w700,
                                     ),
                                   ),
@@ -548,7 +548,7 @@ class _VorhangLessonScreenState extends State<VorhangLessonScreen> {
                                         color: Colors.white.withValues(
                                           alpha: 0.8,
                                         ),
-                                        fontSize: 13,
+                                        fontSize: 14,
                                         height: 1.4,
                                       ),
                                     ),
@@ -615,7 +615,7 @@ class _VorhangLessonScreenState extends State<VorhangLessonScreen> {
                     'Praktische Übung',
                     style: TextStyle(
                       color: _gold,
-                      fontSize: 12,
+                      fontSize: 14,
                       fontWeight: FontWeight.w700,
                       letterSpacing: 0,
                     ),
@@ -627,7 +627,7 @@ class _VorhangLessonScreenState extends State<VorhangLessonScreen> {
                 text,
                 style: const TextStyle(
                   color: Colors.white,
-                  fontSize: 15,
+                  fontSize: 16,
                   height: 1.7,
                 ),
               ),
@@ -654,7 +654,7 @@ class _VorhangLessonScreenState extends State<VorhangLessonScreen> {
                         'Der wahre Test ist das gelebte Wissen.',
                         style: TextStyle(
                           color: Colors.white.withValues(alpha: 0.7),
-                          fontSize: 12,
+                          fontSize: 14,
                           fontStyle: FontStyle.italic,
                         ),
                       ),
@@ -711,7 +711,7 @@ class _VorhangLessonScreenState extends State<VorhangLessonScreen> {
                     isBoss ? 'BOSS-PRÜFUNG' : 'WISSENS-TEST',
                     style: const TextStyle(
                       color: _gold,
-                      fontSize: 12,
+                      fontSize: 14,
                       fontWeight: FontWeight.w800,
                       letterSpacing: 0,
                     ),
@@ -732,7 +732,7 @@ class _VorhangLessonScreenState extends State<VorhangLessonScreen> {
                 '${questions.length} Fragen · Bestehen ab 80% (${(questions.length * 0.8).ceil()} richtige Antworten)',
                 style: TextStyle(
                   color: Colors.white.withValues(alpha: 0.7),
-                  fontSize: 12,
+                  fontSize: 14,
                 ),
               ),
               if (_quizSubmitted) ...[
@@ -766,7 +766,7 @@ class _VorhangLessonScreenState extends State<VorhangLessonScreen> {
                               : 'Nicht bestanden: $_correctCount / ${questions.length} richtig. Versuche es erneut.',
                           style: const TextStyle(
                             color: Colors.white,
-                            fontSize: 13,
+                            fontSize: 14,
                             fontWeight: FontWeight.w600,
                           ),
                         ),
@@ -902,7 +902,7 @@ class _VorhangLessonScreenState extends State<VorhangLessonScreen> {
                   '${index + 1}',
                   style: const TextStyle(
                     color: _gold,
-                    fontSize: 11,
+                    fontSize: 14,
                     fontWeight: FontWeight.w700,
                   ),
                 ),
@@ -954,7 +954,7 @@ class _VorhangLessonScreenState extends State<VorhangLessonScreen> {
                       explanation,
                       style: TextStyle(
                         color: Colors.white.withValues(alpha: 0.75),
-                        fontSize: 12,
+                        fontSize: 14,
                         fontStyle: FontStyle.italic,
                         height: 1.4,
                       ),
@@ -1038,7 +1038,7 @@ class _VorhangLessonScreenState extends State<VorhangLessonScreen> {
                   text,
                   style: TextStyle(
                     color: Colors.white.withValues(alpha: 0.9),
-                    fontSize: 13,
+                    fontSize: 14,
                     height: 1.4,
                   ),
                 ),
@@ -1073,7 +1073,7 @@ class _VorhangLessonScreenState extends State<VorhangLessonScreen> {
                 'Vertiefung · Videos',
                 style: TextStyle(
                   color: _gold,
-                  fontSize: 12,
+                  fontSize: 14,
                   fontWeight: FontWeight.w700,
                   letterSpacing: 0,
                 ),
@@ -1216,7 +1216,7 @@ class _VorhangLessonScreenState extends State<VorhangLessonScreen> {
                         channel,
                         style: TextStyle(
                           color: Colors.white.withValues(alpha: 0.5),
-                          fontSize: 12,
+                          fontSize: 14,
                         ),
                       ),
                     ],
@@ -1252,7 +1252,7 @@ class _VorhangLessonScreenState extends State<VorhangLessonScreen> {
               line.substring(2),
               style: const TextStyle(
                 color: _gold,
-                fontSize: 22,
+                fontSize: 20,
                 fontWeight: FontWeight.w800,
                 letterSpacing: 0.5,
               ),
@@ -1267,7 +1267,7 @@ class _VorhangLessonScreenState extends State<VorhangLessonScreen> {
               line.substring(3),
               style: TextStyle(
                 color: _gold.withValues(alpha: 0.9),
-                fontSize: 17,
+                fontSize: 16,
                 fontWeight: FontWeight.w700,
                 letterSpacing: 0.3,
               ),
@@ -1390,7 +1390,7 @@ class _VorhangLessonScreenState extends State<VorhangLessonScreen> {
                     '${_module!['module_code']} · ${_module!['branch']}',
                     style: TextStyle(
                       color: _gold.withValues(alpha: 0.85),
-                      fontSize: 10,
+                      fontSize: 12,
                       fontWeight: FontWeight.w700,
                       letterSpacing: 0,
                     ),
@@ -1400,7 +1400,7 @@ class _VorhangLessonScreenState extends State<VorhangLessonScreen> {
                     (_module!['subtitle'] as String?) ?? '',
                     style: TextStyle(
                       color: Colors.white.withValues(alpha: 0.65),
-                      fontSize: 13,
+                      fontSize: 14,
                       fontStyle: FontStyle.italic,
                     ),
                   ),
@@ -1544,7 +1544,7 @@ class _LessonNotesTabState extends State<_LessonNotesTab> {
           child: SingleChildScrollView(
             child: SelectableText(
               md,
-              style: const TextStyle(color: Colors.white70, fontSize: 12),
+              style: const TextStyle(color: Colors.white70, fontSize: 14),
             ),
           ),
         ),
@@ -1582,7 +1582,7 @@ class _LessonNotesTabState extends State<_LessonNotesTab> {
                   'Zuletzt: ${_lastSavedAt!.hour.toString().padLeft(2, '0')}:${_lastSavedAt!.minute.toString().padLeft(2, '0')}',
                   style: TextStyle(
                     color: Colors.white.withValues(alpha: 0.5),
-                    fontSize: 10,
+                    fontSize: 12,
                   ),
                 ),
             ],
@@ -1769,7 +1769,7 @@ class _QuickReviewScreenState extends State<_QuickReviewScreen> {
                           'Frage',
                           style: TextStyle(
                             color: accent.withValues(alpha: 0.7),
-                            fontSize: 10,
+                            fontSize: 12,
                             fontWeight: FontWeight.bold,
                             letterSpacing: 0,
                           ),
@@ -1779,7 +1779,7 @@ class _QuickReviewScreenState extends State<_QuickReviewScreen> {
                           question,
                           style: const TextStyle(
                             color: Colors.white,
-                            fontSize: 18,
+                            fontSize: 20,
                             height: 1.5,
                             fontWeight: FontWeight.w500,
                           ),
@@ -1802,7 +1802,7 @@ class _QuickReviewScreenState extends State<_QuickReviewScreen> {
                                   color: Colors.greenAccent.withValues(
                                     alpha: 0.9,
                                   ),
-                                  fontSize: 10,
+                                  fontSize: 12,
                                   fontWeight: FontWeight.bold,
                                   letterSpacing: 0,
                                 ),
@@ -1824,7 +1824,7 @@ class _QuickReviewScreenState extends State<_QuickReviewScreen> {
                               explanation,
                               style: TextStyle(
                                 color: Colors.white.withValues(alpha: 0.65),
-                                fontSize: 13,
+                                fontSize: 14,
                                 height: 1.4,
                               ),
                             ),
@@ -1837,7 +1837,7 @@ class _QuickReviewScreenState extends State<_QuickReviewScreen> {
                                 'Tippe, um die Antwort aufzudecken',
                                 style: TextStyle(
                                   color: Colors.white.withValues(alpha: 0.4),
-                                  fontSize: 13,
+                                  fontSize: 14,
                                   fontStyle: FontStyle.italic,
                                 ),
                               ),
@@ -1944,7 +1944,7 @@ class _ModuleRatingCardState extends State<_ModuleRatingCard> {
                 : 'Deine Bewertung',
             style: TextStyle(
               color: widget.accent,
-              fontSize: 13,
+              fontSize: 14,
               fontWeight: FontWeight.w700,
               letterSpacing: 0.5,
             ),

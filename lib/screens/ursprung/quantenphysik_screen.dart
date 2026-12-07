@@ -337,7 +337,7 @@ class _QuantenphysikScreenState extends State<QuantenphysikScreen>
               'Anzeige:',
               style: TextStyle(
                 color: Colors.white.withValues(alpha: 0.5),
-                fontSize: 13,
+                fontSize: 14,
               ),
             ),
             const SizedBox(width: 12),
@@ -490,7 +490,7 @@ class _QuantenphysikScreenState extends State<QuantenphysikScreen>
               style: const TextStyle(
                 color: _cyan,
                 fontWeight: FontWeight.w700,
-                fontSize: 13,
+                fontSize: 14,
               ),
             ),
             const SizedBox(height: 4),
@@ -500,7 +500,7 @@ class _QuantenphysikScreenState extends State<QuantenphysikScreen>
                   : 'Produkt liegt über der Unschärfegrenze hbar/2',
               style: TextStyle(
                 color: Colors.white.withValues(alpha: 0.6),
-                fontSize: 11,
+                fontSize: 14,
               ),
             ),
           ],
@@ -632,7 +632,7 @@ class _QuantenphysikScreenState extends State<QuantenphysikScreen>
                       'Voreinstellung wählen',
                       style: TextStyle(
                         color: Colors.white.withValues(alpha: 0.7),
-                        fontSize: 13,
+                        fontSize: 14,
                       ),
                     ),
                   ],
@@ -646,7 +646,7 @@ class _QuantenphysikScreenState extends State<QuantenphysikScreen>
                         overflow: TextOverflow.ellipsis,
                         style: const TextStyle(
                           color: Colors.white,
-                          fontSize: 13,
+                          fontSize: 14,
                         ),
                       ),
                     ),
@@ -710,7 +710,7 @@ class _QuantenphysikScreenState extends State<QuantenphysikScreen>
                   'So bedienst du den Simulator',
                   style: TextStyle(
                     color: Colors.white,
-                    fontSize: 17,
+                    fontSize: 16,
                     fontWeight: FontWeight.w700,
                   ),
                 ),
@@ -784,7 +784,7 @@ class _QuantenphysikScreenState extends State<QuantenphysikScreen>
                     text,
                     style: TextStyle(
                       color: Colors.white.withValues(alpha: 0.65),
-                      fontSize: 12,
+                      fontSize: 14,
                       height: 1.4,
                     ),
                   ),
@@ -801,7 +801,7 @@ class _QuantenphysikScreenState extends State<QuantenphysikScreen>
         title,
         style: const TextStyle(
           color: Colors.white,
-          fontSize: 18,
+          fontSize: 20,
           fontWeight: FontWeight.w700,
         ),
       );
@@ -818,7 +818,7 @@ class _QuantenphysikScreenState extends State<QuantenphysikScreen>
           text,
           style: TextStyle(
             color: Colors.white.withValues(alpha: 0.7),
-            fontSize: 12,
+            fontSize: 14,
             height: 1.5,
           ),
         ),
@@ -884,7 +884,7 @@ class _QuantenphysikScreenState extends State<QuantenphysikScreen>
                 label,
                 style: TextStyle(
                   color: Colors.white.withValues(alpha: 0.7),
-                  fontSize: 12,
+                  fontSize: 14,
                 ),
               ),
             ),
@@ -893,7 +893,7 @@ class _QuantenphysikScreenState extends State<QuantenphysikScreen>
               clamped.toStringAsFixed(2),
               style: const TextStyle(
                 color: _cyan,
-                fontSize: 12,
+                fontSize: 14,
                 fontWeight: FontWeight.w600,
               ),
             ),
@@ -937,7 +937,7 @@ class _QuantenphysikScreenState extends State<QuantenphysikScreen>
           formula,
           style: const TextStyle(
             color: _cyan,
-            fontSize: 13,
+            fontSize: 14,
             fontFamily: 'monospace',
             height: 1.6,
           ),
@@ -959,7 +959,7 @@ class _QuantenphysikScreenState extends State<QuantenphysikScreen>
           label,
           style: TextStyle(
             color: selected ? _cyan : Colors.white38,
-            fontSize: 12,
+            fontSize: 14,
             fontWeight: selected ? FontWeight.w700 : FontWeight.normal,
           ),
         ),

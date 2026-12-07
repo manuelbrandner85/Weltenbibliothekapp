@@ -341,7 +341,7 @@ class _KnowledgeGraphWidgetState extends State<KnowledgeGraphWidget>
             textAlign: TextAlign.center,
             style: TextStyle(
               color: Colors.white.withValues(alpha: 0.3),
-              fontSize: 13,
+              fontSize: 14,
             ),
           ),
         ],
@@ -387,7 +387,7 @@ class KnowledgeGraphLegend extends StatelessWidget {
               item.$3,
               style: TextStyle(
                 color: Colors.white.withValues(alpha: 0.6),
-                fontSize: 11,
+                fontSize: 14,
               ),
             ),
           ],
@@ -493,7 +493,7 @@ class NodeDetailSheet extends StatelessWidget {
                         node.label,
                         style: const TextStyle(
                           color: Colors.white,
-                          fontSize: 17,
+                          fontSize: 16,
                           fontWeight: FontWeight.bold,
                         ),
                       ),
@@ -509,7 +509,7 @@ class NodeDetailSheet extends StatelessWidget {
                           _typeLabel(node.nodeType),
                           style: TextStyle(
                             color: node.color,
-                            fontSize: 11,
+                            fontSize: 14,
                             fontWeight: FontWeight.w600,
                           ),
                         ),
@@ -570,7 +570,7 @@ class NodeDetailSheet extends StatelessWidget {
                       'Verbundene Themen',
                       style: TextStyle(
                         color: accentColor,
-                        fontSize: 13,
+                        fontSize: 14,
                         fontWeight: FontWeight.w600,
                         letterSpacing: 0.5,
                       ),
@@ -599,7 +599,7 @@ class NodeDetailSheet extends StatelessWidget {
                                 cn.label,
                                 style: const TextStyle(
                                   color: Colors.white,
-                                  fontSize: 12,
+                                  fontSize: 14,
                                 ),
                               ),
                             ],

@@ -254,7 +254,7 @@ class _FrequencyAudioPlayerState extends State<FrequencyAudioPlayer>
                           'Hz',
                           style: TextStyle(
                             color: widget.accentColor.withValues(alpha: 0.8),
-                            fontSize: 18,
+                            fontSize: 20,
                           ),
                         ),
                       ],

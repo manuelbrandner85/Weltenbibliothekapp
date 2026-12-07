@@ -114,10 +114,10 @@ class _PhoneOsintToolState extends State<PhoneOsintTool> {
         SizedBox(
             width: 120,
             child: Text(label,
-                style: const TextStyle(color: _kMuted, fontSize: 12))),
+                style: const TextStyle(color: _kMuted, fontSize: 14))),
         Expanded(
             child: Text(value,
-                style: const TextStyle(color: _kText, fontSize: 13))),
+                style: const TextStyle(color: _kText, fontSize: 14))),
       ]),
     );
   }
@@ -152,7 +152,7 @@ class _PhoneOsintToolState extends State<PhoneOsintTool> {
             Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
           _card(Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             const Text('Telefonnummer eingeben',
-                style: TextStyle(color: _kMuted, fontSize: 12)),
+                style: TextStyle(color: _kMuted, fontSize: 14)),
             const SizedBox(height: 8),
             TextField(
               controller: _phoneCtrl,
@@ -179,7 +179,7 @@ class _PhoneOsintToolState extends State<PhoneOsintTool> {
             ),
             const SizedBox(height: 4),
             const Text('Mit Ländervorwahl eingeben, z.B. +49 für Deutschland',
-                style: TextStyle(color: _kMuted, fontSize: 10)),
+                style: TextStyle(color: _kMuted, fontSize: 12)),
             const SizedBox(height: 12),
             SizedBox(
               width: double.infinity,
@@ -215,7 +215,7 @@ class _PhoneOsintToolState extends State<PhoneOsintTool> {
               Expanded(
                   child: Text(_error!,
                       style: const TextStyle(
-                          color: Color(0xFFEB6965), fontSize: 13))),
+                          color: Color(0xFFEB6965), fontSize: 14))),
             ])),
           if (_result != null) ...[
             _card(
@@ -242,7 +242,7 @@ class _PhoneOsintToolState extends State<PhoneOsintTool> {
                     Text(_result!['country'].toString(),
                         style: const TextStyle(
                             color: _kText,
-                            fontSize: 15,
+                            fontSize: 16,
                             fontWeight: FontWeight.bold)),
                   ]),
                 ),
@@ -258,21 +258,21 @@ class _PhoneOsintToolState extends State<PhoneOsintTool> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     const Text('Vorwahlbereich',
-                        style: TextStyle(color: _kMuted, fontSize: 12)),
+                        style: TextStyle(color: _kMuted, fontSize: 14)),
                     const SizedBox(height: 8),
                     Text(_result!['prefixInfo'].toString(),
                         style: const TextStyle(
-                            color: _kText, fontSize: 13, height: 1.5)),
+                            color: _kText, fontSize: 14, height: 1.5)),
                   ])),
             _card(
                 Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               const Text('Hinweis',
-                  style: TextStyle(color: _kMuted, fontSize: 11)),
+                  style: TextStyle(color: _kMuted, fontSize: 14)),
               const SizedBox(height: 4),
               const Text(
                 'Diese Analyse basiert auf öffentlich verfügbaren Vorwahl-Daten. '
                 'Genaue Anbieter- und Teilnehmer-Daten erfordern Behörden-Anfragen.',
-                style: TextStyle(color: _kMuted, fontSize: 12, height: 1.5),
+                style: TextStyle(color: _kMuted, fontSize: 14, height: 1.5),
               ),
             ])),
           ],

@@ -165,7 +165,7 @@ class MediaGridWidget extends StatelessWidget {
             icon: Icon(Icons.unfold_more, color: color, size: 16),
             label: Text(
               '+${items.length - 10} weitere anzeigen',
-              style: TextStyle(color: color, fontSize: 12),
+              style: TextStyle(color: color, fontSize: 14),
             ),
           ),
         ],
@@ -203,7 +203,7 @@ class MediaGridWidget extends StatelessWidget {
                 displayName,
                 style: TextStyle(
                   color: Colors.white.withValues(alpha: 0.9),
-                  fontSize: 12,
+                  fontSize: 14,
                 ),
                 overflow: TextOverflow.ellipsis,
               ),
@@ -304,7 +304,7 @@ class MediaGridWidget extends StatelessWidget {
                   url,
                   style: TextStyle(
                     color: Colors.white.withValues(alpha: 0.5),
-                    fontSize: 11,
+                    fontSize: 14,
                   ),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,

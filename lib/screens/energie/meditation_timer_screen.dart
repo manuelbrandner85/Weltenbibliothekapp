@@ -569,7 +569,7 @@ class _MeditationTimerScreenState extends State<MeditationTimerScreen>
               labelColor: Colors.white,
               unselectedLabelColor: Colors.white54,
               labelStyle:
-                  const TextStyle(fontSize: 13, fontWeight: FontWeight.w600),
+                  const TextStyle(fontSize: 14, fontWeight: FontWeight.w600),
               tabs: const [
                 Tab(text: 'Geführt'),
                 Tab(text: 'Persönlich'),
@@ -663,7 +663,7 @@ class _MeditationTimerScreenState extends State<MeditationTimerScreen>
                     'Meditation',
                     style: TextStyle(
                       color: Color(0xFF7C4DFF),
-                      fontSize: 13,
+                      fontSize: 14,
                       fontWeight: FontWeight.w600,
                       letterSpacing: 0,
                     ),
@@ -677,7 +677,7 @@ class _MeditationTimerScreenState extends State<MeditationTimerScreen>
                       'Wähle deine Meditation',
                       style: TextStyle(
                         color: Colors.white,
-                        fontSize: 22,
+                        fontSize: 20,
                         fontWeight: FontWeight.bold,
                       ),
                     ),
@@ -753,7 +753,7 @@ class _GuidedTab extends StatelessWidget {
                       cat,
                       style: TextStyle(
                         color: active ? Colors.white : Colors.white70,
-                        fontSize: 13,
+                        fontSize: 14,
                         fontWeight:
                             active ? FontWeight.w600 : FontWeight.normal,
                       ),
@@ -845,7 +845,7 @@ class _MeditationCard extends StatelessWidget {
                       '${med.durationMin} min',
                       style: const TextStyle(
                         color: Colors.white70,
-                        fontSize: 11,
+                        fontSize: 14,
                         fontWeight: FontWeight.w600,
                       ),
                     ),
@@ -868,7 +868,7 @@ class _MeditationCard extends StatelessWidget {
                 med.subtitle,
                 style: TextStyle(
                   color: Colors.white.withValues(alpha: 0.6),
-                  fontSize: 11,
+                  fontSize: 14,
                 ),
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
@@ -903,7 +903,7 @@ class _MeditationCard extends StatelessWidget {
                         'Starten',
                         style: TextStyle(
                           color: Colors.white,
-                          fontSize: 12,
+                          fontSize: 14,
                           fontWeight: FontWeight.w700,
                         ),
                       ),
@@ -991,7 +991,7 @@ class _MeditationDetailSheet extends StatelessWidget {
                         med.subtitle,
                         style: TextStyle(
                           color: med.color,
-                          fontSize: 13,
+                          fontSize: 14,
                         ),
                       ),
                     ],
@@ -1022,7 +1022,7 @@ class _MeditationDetailSheet extends StatelessWidget {
                               color: med.color.withValues(alpha: 0.4)),
                         ),
                         child: Text(b,
-                            style: TextStyle(color: med.color, fontSize: 12)),
+                            style: TextStyle(color: med.color, fontSize: 14)),
                       ))
                   .toList(),
             ),
@@ -1057,7 +1057,7 @@ class _MeditationDetailSheet extends StatelessWidget {
                           '${i + 1}',
                           style: TextStyle(
                             color: med.color,
-                            fontSize: 12,
+                            fontSize: 14,
                             fontWeight: FontWeight.bold,
                           ),
                         ),
@@ -1068,7 +1068,7 @@ class _MeditationDetailSheet extends StatelessWidget {
                       child: Text(
                         med.steps[i],
                         style: const TextStyle(
-                            color: Colors.white70, fontSize: 13, height: 1.4),
+                            color: Colors.white70, fontSize: 14, height: 1.4),
                       ),
                     ),
                   ],
@@ -1182,7 +1182,7 @@ class _PersonalTab extends StatelessWidget {
           const Text(
             'Tippe auf "Neu erstellen" um\ndeine eigene Meditation zu gestalten.',
             textAlign: TextAlign.center,
-            style: TextStyle(color: Colors.white38, fontSize: 13, height: 1.5),
+            style: TextStyle(color: Colors.white38, fontSize: 14, height: 1.5),
           ),
         ],
       ),
@@ -1313,7 +1313,7 @@ class _PersonalCard extends StatelessWidget {
               '"$intention"',
               style: TextStyle(
                   color: color.withValues(alpha: 0.7),
-                  fontSize: 12,
+                  fontSize: 14,
                   fontStyle: FontStyle.italic),
             ),
           ],
@@ -1361,7 +1361,7 @@ class _Badge extends StatelessWidget {
       child: Text(
         label,
         style:
-            TextStyle(color: color, fontSize: 11, fontWeight: FontWeight.w600),
+            TextStyle(color: color, fontSize: 14, fontWeight: FontWeight.w600),
       ),
     );
   }
@@ -1449,7 +1449,7 @@ class _CreatePersonalSheetState extends State<_CreatePersonalSheet> {
               'Persönliche Meditation erstellen',
               style: TextStyle(
                 color: Colors.white,
-                fontSize: 18,
+                fontSize: 20,
                 fontWeight: FontWeight.bold,
               ),
             ),
@@ -1543,7 +1543,7 @@ class _CreatePersonalSheetState extends State<_CreatePersonalSheet> {
                       _patternLabels[i],
                       style: TextStyle(
                         color: active ? color : Colors.white54,
-                        fontSize: 12,
+                        fontSize: 14,
                         fontWeight:
                             active ? FontWeight.w600 : FontWeight.normal,
                       ),
@@ -1838,7 +1838,7 @@ class _StatItem extends StatelessWidget {
           value,
           style: const TextStyle(
             color: Colors.white,
-            fontSize: 18,
+            fontSize: 20,
             fontWeight: FontWeight.bold,
           ),
         ),
@@ -1846,7 +1846,7 @@ class _StatItem extends StatelessWidget {
         Text(
           label,
           style: TextStyle(
-              color: Colors.white.withValues(alpha: 0.7), fontSize: 12),
+              color: Colors.white.withValues(alpha: 0.7), fontSize: 14),
         ),
       ],
     );
@@ -1909,7 +1909,7 @@ class _SessionTile extends StatelessWidget {
                 const SizedBox(height: 2),
                 Text(
                   dateStr,
-                  style: const TextStyle(color: Colors.white38, fontSize: 11),
+                  style: const TextStyle(color: Colors.white38, fontSize: 14),
                 ),
               ],
             ),
@@ -1925,7 +1925,7 @@ class _SessionTile extends StatelessWidget {
               '$durationMin min',
               style: const TextStyle(
                 color: Color(0xFF7C4DFF),
-                fontSize: 12,
+                fontSize: 14,
                 fontWeight: FontWeight.bold,
               ),
             ),
@@ -2186,7 +2186,7 @@ class _MeditationSessionScreenState extends State<_MeditationSessionScreen>
                             widget.title,
                             style: const TextStyle(
                               color: Colors.white,
-                              fontSize: 15,
+                              fontSize: 16,
                               fontWeight: FontWeight.w600,
                             ),
                           ),
@@ -2264,7 +2264,7 @@ class _MeditationSessionScreenState extends State<_MeditationSessionScreen>
                       phase,
                       style: TextStyle(
                         color: widget.color,
-                        fontSize: 22,
+                        fontSize: 20,
                         fontWeight: FontWeight.bold,
                         letterSpacing: 0,
                       ),
@@ -2432,7 +2432,7 @@ class _CompletionDialog extends StatelessWidget {
               'Nimm dir einen Moment um sanft ins Alltagsbewusstsein zurückzukehren.',
               textAlign: TextAlign.center,
               style:
-                  TextStyle(color: Colors.white38, fontSize: 12, height: 1.4),
+                  TextStyle(color: Colors.white38, fontSize: 14, height: 1.4),
             ),
             const SizedBox(height: 24),
             SizedBox(

@@ -623,7 +623,7 @@ class _ChartResultCard extends StatelessWidget {
           const SizedBox(height: 4),
           const Text(
             'Zeichen-Positionen (Tropischer Zodiak, geozentrische Länge)',
-            style: TextStyle(color: Colors.white54, fontSize: 11),
+            style: TextStyle(color: Colors.white54, fontSize: 14),
           ),
           const SizedBox(height: 12),
           ...rows,
@@ -660,17 +660,17 @@ class _ChartResultCard extends StatelessWidget {
             width: 90,
             child: Text(
               label,
-              style: const TextStyle(color: Colors.white, fontSize: 13),
+              style: const TextStyle(color: Colors.white, fontSize: 14),
             ),
           ),
           Text(
             '$glyphSign  ',
-            style: const TextStyle(color: Colors.white70, fontSize: 15),
+            style: const TextStyle(color: Colors.white70, fontSize: 16),
           ),
           Expanded(
             child: Text(
               '$sign  $deg° ${min.toString().padLeft(2, "0")}′',
-              style: const TextStyle(color: Colors.white70, fontSize: 13),
+              style: const TextStyle(color: Colors.white70, fontSize: 14),
             ),
           ),
         ],
@@ -828,7 +828,7 @@ class _HistoryCard extends StatelessWidget {
           const SizedBox(height: 2),
           Text(
             '$date${place.isNotEmpty ? "  ·  $place" : ""}',
-            style: const TextStyle(color: Colors.white54, fontSize: 12),
+            style: const TextStyle(color: Colors.white54, fontSize: 14),
           ),
           const SizedBox(height: 10),
           Wrap(
@@ -869,7 +869,7 @@ class _HistoryCard extends StatelessWidget {
       ),
       child: Text(
         '$glyph  $signGlyph $sign',
-        style: const TextStyle(color: Colors.white, fontSize: 12),
+        style: const TextStyle(color: Colors.white, fontSize: 14),
       ),
     );
   }
@@ -999,7 +999,7 @@ class _ChartDetailView extends StatelessWidget {
             data['label'] as String? ?? 'Chart',
             style: const TextStyle(
               color: Colors.white,
-              fontSize: 22,
+              fontSize: 20,
               fontWeight: FontWeight.bold,
             ),
           ),
@@ -1008,7 +1008,7 @@ class _ChartDetailView extends StatelessWidget {
             '${data['birth_date'] ?? ''}'
             '${data['birth_time'] != null ? "  ·  ${data['birth_time']}" : ""}'
             '${(data['birth_place'] as String?)?.isNotEmpty == true ? "\n${data['birth_place']}" : ""}',
-            style: const TextStyle(color: Colors.white54, fontSize: 13),
+            style: const TextStyle(color: Colors.white54, fontSize: 14),
           ),
           const SizedBox(height: 20),
           ...rows,
@@ -1066,7 +1066,7 @@ class _ChartDetailView extends StatelessWidget {
           Expanded(
             child: Text(
               '${kZodiacSigns[sign]}  $deg° ${min.toString().padLeft(2, "0")}′',
-              style: const TextStyle(color: Colors.white70, fontSize: 13),
+              style: const TextStyle(color: Colors.white70, fontSize: 14),
             ),
           ),
         ],
@@ -1236,7 +1236,7 @@ class _LexiconCard extends StatelessWidget {
                   const SizedBox(height: 4),
                   Text(
                     short,
-                    style: const TextStyle(color: Colors.white70, fontSize: 13),
+                    style: const TextStyle(color: Colors.white70, fontSize: 14),
                   ),
                   if (keywords.isNotEmpty) ...[
                     const SizedBox(height: 8),
@@ -1260,7 +1260,7 @@ class _LexiconCard extends StatelessWidget {
                                 k,
                                 style: const TextStyle(
                                   color: Colors.white70,
-                                  fontSize: 11,
+                                  fontSize: 14,
                                 ),
                               ),
                             ),
@@ -1321,7 +1321,7 @@ class _LexiconCard extends StatelessWidget {
                       data['title'] as String? ?? '',
                       style: const TextStyle(
                         color: Colors.white,
-                        fontSize: 22,
+                        fontSize: 20,
                         fontWeight: FontWeight.bold,
                       ),
                     ),
@@ -1333,7 +1333,7 @@ class _LexiconCard extends StatelessWidget {
                 data['short_text'] as String? ?? '',
                 style: const TextStyle(
                   color: Colors.white,
-                  fontSize: 15,
+                  fontSize: 16,
                   height: 1.4,
                 ),
               ),
@@ -1539,7 +1539,7 @@ class _TransitTodayTab extends StatelessWidget {
                   'Planeten-Transite heute',
                   style: TextStyle(
                     color: Colors.white70,
-                    fontSize: 11,
+                    fontSize: 14,
                     letterSpacing: 0,
                     fontWeight: FontWeight.bold,
                   ),
@@ -1549,7 +1549,7 @@ class _TransitTodayTab extends StatelessWidget {
                   '${today.day}.${today.month}.${today.year}',
                   style: const TextStyle(
                     color: Colors.white,
-                    fontSize: 18,
+                    fontSize: 20,
                     fontWeight: FontWeight.bold,
                   ),
                 ),
@@ -1559,7 +1559,7 @@ class _TransitTodayTab extends StatelessWidget {
                   'Genauigkeit ±1 Grad — für tiefe Analyse die Ephemeride im Geburts-Tab nutzen.',
                   style: TextStyle(
                     color: Colors.white,
-                    fontSize: 12,
+                    fontSize: 14,
                     height: 1.5,
                   ),
                 ),
@@ -1595,7 +1595,7 @@ class _TransitTodayTab extends StatelessWidget {
                       p,
                       style: const TextStyle(
                         color: Colors.white,
-                        fontSize: 15,
+                        fontSize: 16,
                         fontWeight: FontWeight.bold,
                       ),
                     ),
@@ -1603,7 +1603,7 @@ class _TransitTodayTab extends StatelessWidget {
                       '${degInSign.toStringAsFixed(1)}° in ${sign.name}',
                       style: const TextStyle(
                         color: Colors.white70,
-                        fontSize: 12,
+                        fontSize: 14,
                       ),
                     ),
                   ],

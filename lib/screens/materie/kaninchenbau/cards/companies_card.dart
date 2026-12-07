@@ -34,7 +34,7 @@ class CompaniesCard extends StatelessWidget {
             const Text('Firmen-Register',
                 style: TextStyle(
                     color: Colors.white70,
-                    fontSize: 11,
+                    fontSize: 14,
                     letterSpacing: 0,
                     fontWeight: FontWeight.bold)),
             const Spacer(),
@@ -42,12 +42,12 @@ class CompaniesCard extends StatelessWidget {
               Text(kbCount(companies),
                   style: TextStyle(
                       color: Colors.white.withValues(alpha: 0.5),
-                      fontSize: 11)),
+                      fontSize: 14)),
           ]),
           const SizedBox(height: 4),
           Text('GLEIF · weltweites Register der Firmenkennungen (LEI)',
               style: TextStyle(
-                  color: Colors.white.withValues(alpha: 0.45), fontSize: 11)),
+                  color: Colors.white.withValues(alpha: 0.45), fontSize: 14)),
           const SizedBox(height: 14),
           if (loading)
             _buildLoading()
@@ -114,7 +114,7 @@ class CompaniesCard extends StatelessWidget {
                 child: Text(c.name,
                     style: const TextStyle(
                         color: Colors.white,
-                        fontSize: 13,
+                        fontSize: 14,
                         fontWeight: FontWeight.w700)),
               ),
               _sourceBadge(c.source),
@@ -135,7 +135,7 @@ class CompaniesCard extends StatelessWidget {
                   child: Text(c.status,
                       style: TextStyle(
                           color: statusColor,
-                          fontSize: 9,
+                          fontSize: 12,
                           fontWeight: FontWeight.w700)),
                 ),
               if (c.lei != null)
@@ -146,7 +146,7 @@ class CompaniesCard extends StatelessWidget {
               Text('Gegründet: ${c.registered}',
                   style: TextStyle(
                       color: Colors.white.withValues(alpha: 0.4),
-                      fontSize: 10)),
+                      fontSize: 12)),
             ],
           ]),
         ),
@@ -164,7 +164,7 @@ class CompaniesCard extends StatelessWidget {
         child: Text(source,
             style: const TextStyle(
                 color: _accent,
-                fontSize: 8,
+                fontSize: 12,
                 fontWeight: FontWeight.w800,
                 letterSpacing: 0)),
       );
@@ -176,6 +176,6 @@ class CompaniesCard extends StatelessWidget {
           color: color.withValues(alpha: 0.12),
           borderRadius: BorderRadius.circular(4),
         ),
-        child: Text(label, style: TextStyle(color: color, fontSize: 9)),
+        child: Text(label, style: TextStyle(color: color, fontSize: 12)),
       );
 }

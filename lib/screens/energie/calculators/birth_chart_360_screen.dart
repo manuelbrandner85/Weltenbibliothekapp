@@ -254,17 +254,7 @@ class _BirthChart360ScreenState extends State<BirthChart360Screen>
       extendBodyBehindAppBar: true,
       appBar: WBGlassAppBar(
         world: WBWorld.energie,
-        titleWidget: ShaderMask(
-          shaderCallback: (r) => const LinearGradient(
-            colors: [_gold, _accent],
-          ).createShader(r),
-          child: const Text('GEBURTSHOROSKOP 360°',
-              style: TextStyle(
-                  color: Colors.white,
-                  fontSize: 13,
-                  fontWeight: FontWeight.w900,
-                  letterSpacing: 0)),
-        ),
+        title: 'Geburtshoroskop 360°',
         actions: [
           if (_chart != null) ...[
             IconButton(
@@ -345,7 +335,7 @@ class _BirthChart360ScreenState extends State<BirthChart360Screen>
             const Text('Geburtszeitpunkt',
                 style: TextStyle(
                     color: _gold,
-                    fontSize: 10,
+                    fontSize: 12,
                     letterSpacing: 0,
                     fontWeight: FontWeight.w700)),
             const SizedBox(height: 10),
@@ -369,7 +359,7 @@ class _BirthChart360ScreenState extends State<BirthChart360Screen>
                       Text(_fmt(_birthDate),
                           style: const TextStyle(
                               color: Colors.white,
-                              fontSize: 13,
+                              fontSize: 14,
                               fontWeight: FontWeight.w600)),
                     ]),
                   ),
@@ -379,7 +369,7 @@ class _BirthChart360ScreenState extends State<BirthChart360Screen>
             const SizedBox(height: 8),
             Row(children: [
               const Text('Genaue Uhrzeit?',
-                  style: TextStyle(color: Colors.white70, fontSize: 11)),
+                  style: TextStyle(color: Colors.white70, fontSize: 14)),
               const Spacer(),
               Switch(
                 value: _hasTime,
@@ -430,7 +420,7 @@ class _BirthChart360ScreenState extends State<BirthChart360Screen>
         const Text('Geburtszeit verbessert Genauigkeit (Aszendent + Häuser)',
             style: TextStyle(
                 color: Colors.white38,
-                fontSize: 11,
+                fontSize: 14,
                 fontStyle: FontStyle.italic),
             textAlign: TextAlign.center),
       ]),
@@ -548,7 +538,7 @@ class _BirthChart360ScreenState extends State<BirthChart360Screen>
           const Text('Häuser (Equal-House)',
               style: TextStyle(
                   color: _gold,
-                  fontSize: 11,
+                  fontSize: 14,
                   fontWeight: FontWeight.w800,
                   letterSpacing: 0)),
           const SizedBox(height: 10),
@@ -560,7 +550,7 @@ class _BirthChart360ScreenState extends State<BirthChart360Screen>
           const Text('Planeten in Häusern',
               style: TextStyle(
                   color: Colors.white60,
-                  fontSize: 10,
+                  fontSize: 12,
                   fontWeight: FontWeight.w700,
                   letterSpacing: 0)),
           const SizedBox(height: 6),
@@ -598,7 +588,7 @@ class _BirthChart360ScreenState extends State<BirthChart360Screen>
           Text(label,
               style: const TextStyle(
                   color: Colors.white,
-                  fontSize: 13,
+                  fontSize: 14,
                   fontWeight: FontWeight.w700)),
           const Spacer(),
           Text('$sign · $deg',
@@ -653,7 +643,7 @@ class _BirthChart360ScreenState extends State<BirthChart360Screen>
             const Text('Planeten-Positionen',
                 style: TextStyle(
                     color: _gold,
-                    fontSize: 10,
+                    fontSize: 12,
                     letterSpacing: 0,
                     fontWeight: FontWeight.w700)),
             const SizedBox(height: 8),
@@ -665,7 +655,7 @@ class _BirthChart360ScreenState extends State<BirthChart360Screen>
                   Text(_planetGlyph(p),
                       style: const TextStyle(
                           color: _gold,
-                          fontSize: 18,
+                          fontSize: 20,
                           fontWeight: FontWeight.bold)),
                   const SizedBox(width: 10),
                   SizedBox(
@@ -673,7 +663,7 @@ class _BirthChart360ScreenState extends State<BirthChart360Screen>
                     child: Text(_planetLabel(p),
                         style: const TextStyle(
                             color: Colors.white,
-                            fontSize: 12,
+                            fontSize: 14,
                             fontWeight: FontWeight.w600)),
                   ),
                   Text(_signGlyph(pos.sign),
@@ -682,12 +672,12 @@ class _BirthChart360ScreenState extends State<BirthChart360Screen>
                   const SizedBox(width: 6),
                   Text(_signName(pos.sign),
                       style:
-                          const TextStyle(color: Colors.white70, fontSize: 11)),
+                          const TextStyle(color: Colors.white70, fontSize: 14)),
                   const Spacer(),
                   Text('${pos.degree.toStringAsFixed(1)}°',
                       style: TextStyle(
                           color: _gold.withValues(alpha: 0.9),
-                          fontSize: 11,
+                          fontSize: 14,
                           fontFamily: 'monospace')),
                 ]),
               );
@@ -699,7 +689,7 @@ class _BirthChart360ScreenState extends State<BirthChart360Screen>
                   : 'Tippe oben auf das Ebenen-Symbol, um die Planeten von heute zu sehen',
               style: const TextStyle(
                   color: Colors.white54,
-                  fontSize: 10,
+                  fontSize: 12,
                   fontStyle: FontStyle.italic),
               textAlign: TextAlign.center,
             ),

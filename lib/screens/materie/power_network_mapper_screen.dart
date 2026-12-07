@@ -901,7 +901,7 @@ class _PowerNetworkMapperScreenState extends State<PowerNetworkMapperScreen>
                                     'Power Network Mapper',
                                     style: TextStyle(
                                       color: Colors.white,
-                                      fontSize: 18,
+                                      fontSize: 20,
                                       fontWeight: FontWeight.bold,
                                       letterSpacing: 0,
                                     ),
@@ -910,7 +910,7 @@ class _PowerNetworkMapperScreenState extends State<PowerNetworkMapperScreen>
                                   Text(
                                     '50+ Machtknoten • Alternative Recherchen',
                                     style: TextStyle(
-                                        color: Colors.white60, fontSize: 11),
+                                        color: Colors.white60, fontSize: 14),
                                   ),
                                 ],
                               ),
@@ -936,7 +936,7 @@ class _PowerNetworkMapperScreenState extends State<PowerNetworkMapperScreen>
                                 '${_allNodes.length} Nodes',
                                 style: const TextStyle(
                                   color: Colors.white,
-                                  fontSize: 9,
+                                  fontSize: 12,
                                   fontWeight: FontWeight.bold,
                                 ),
                               ),
@@ -980,7 +980,7 @@ class _PowerNetworkMapperScreenState extends State<PowerNetworkMapperScreen>
                                 isExpanded: true,
                                 dropdownColor: const Color(0xFF1A1A1A),
                                 style: const TextStyle(
-                                    color: Colors.white, fontSize: 12),
+                                    color: Colors.white, fontSize: 14),
                                 items: _categories.map((cat) {
                                   return DropdownMenuItem(
                                     value: cat,
@@ -1027,7 +1027,7 @@ class _PowerNetworkMapperScreenState extends State<PowerNetworkMapperScreen>
                                     style: TextStyle(
                                       color:
                                           Colors.white.withValues(alpha: 0.8),
-                                      fontSize: 10,
+                                      fontSize: 12,
                                     ),
                                   ),
                                 ),
@@ -1191,7 +1191,7 @@ class _PowerNetworkMapperScreenState extends State<PowerNetworkMapperScreen>
                             node.type,
                             style: TextStyle(
                               color: node.color,
-                              fontSize: 10,
+                              fontSize: 12,
                               fontWeight: FontWeight.bold,
                               letterSpacing: 0,
                             ),
@@ -1213,7 +1213,7 @@ class _PowerNetworkMapperScreenState extends State<PowerNetworkMapperScreen>
                   node.description,
                   style: const TextStyle(
                     color: Colors.white,
-                    fontSize: 12,
+                    fontSize: 14,
                     height: 1.5,
                   ),
                 ),
@@ -1231,7 +1231,7 @@ class _PowerNetworkMapperScreenState extends State<PowerNetworkMapperScreen>
                           'Einfluss',
                           style: TextStyle(
                             color: Colors.white70,
-                            fontSize: 10,
+                            fontSize: 12,
                             fontWeight: FontWeight.bold,
                           ),
                         ),
@@ -1239,7 +1239,7 @@ class _PowerNetworkMapperScreenState extends State<PowerNetworkMapperScreen>
                           '${node.influence}%',
                           style: TextStyle(
                             color: node.color,
-                            fontSize: 12,
+                            fontSize: 14,
                             fontWeight: FontWeight.bold,
                           ),
                         ),
@@ -1270,7 +1270,7 @@ class _PowerNetworkMapperScreenState extends State<PowerNetworkMapperScreen>
                         'Verbindungen (${connections.length}):',
                         style: const TextStyle(
                           color: Colors.white70,
-                          fontSize: 11,
+                          fontSize: 14,
                           fontWeight: FontWeight.bold,
                           letterSpacing: 0.5,
                         ),
@@ -1321,7 +1321,7 @@ class _PowerNetworkMapperScreenState extends State<PowerNetworkMapperScreen>
                                   other.name,
                                   style: const TextStyle(
                                     color: Colors.white,
-                                    fontSize: 12,
+                                    fontSize: 14,
                                     fontWeight: FontWeight.bold,
                                   ),
                                 ),
@@ -1340,7 +1340,7 @@ class _PowerNetworkMapperScreenState extends State<PowerNetworkMapperScreen>
                                         style: TextStyle(
                                           color: Colors.white
                                               .withValues(alpha: 0.7),
-                                          fontSize: 10,
+                                          fontSize: 12,
                                           fontStyle: FontStyle.italic,
                                         ),
                                       ),
@@ -1363,7 +1363,7 @@ class _PowerNetworkMapperScreenState extends State<PowerNetworkMapperScreen>
                               '${other.influence}%',
                               style: TextStyle(
                                 color: other.color,
-                                fontSize: 9,
+                                fontSize: 12,
                                 fontWeight: FontWeight.bold,
                               ),
                             ),
@@ -1430,7 +1430,7 @@ class _PowerNetworkMapperScreenState extends State<PowerNetworkMapperScreen>
             label,
             style: const TextStyle(
               color: Colors.white70,
-              fontSize: 10,
+              fontSize: 12,
             ),
           ),
         ],

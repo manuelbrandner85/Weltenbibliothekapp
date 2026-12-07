@@ -178,7 +178,7 @@ extension _Widgets2 on _MaterieLiveChatScreenState {
                           ? '${_messageController.text.length}/2000'
                           : '',
                       counterStyle:
-                          const TextStyle(color: Colors.orange, fontSize: 10),
+                          const TextStyle(color: Colors.orange, fontSize: 12),
                     ),
                   ),
                 ),
@@ -305,7 +305,7 @@ extension _Widgets2 on _MaterieLiveChatScreenState {
             const SizedBox(height: 8),
             Text(
               label,
-              style: const TextStyle(color: Colors.white, fontSize: 13),
+              style: const TextStyle(color: Colors.white, fontSize: 14),
             ),
           ],
         ),
@@ -459,16 +459,16 @@ extension _Widgets2 on _MaterieLiveChatScreenState {
                                     style: const TextStyle(
                                         color: Color(0xFFE53935),
                                         fontWeight: FontWeight.bold,
-                                        fontSize: 13)),
+                                        fontSize: 14)),
                                 const Spacer(),
                                 Text(ts,
                                     style: const TextStyle(
-                                        color: Colors.grey, fontSize: 11)),
+                                        color: Colors.grey, fontSize: 14)),
                               ]),
                               const SizedBox(height: 4),
                               Text(text,
                                   style: const TextStyle(
-                                      color: Colors.white, fontSize: 13),
+                                      color: Colors.white, fontSize: 14),
                                   maxLines: 3,
                                   overflow: TextOverflow.ellipsis),
                             ],
@@ -543,7 +543,7 @@ extension _Widgets2 on _MaterieLiveChatScreenState {
                         child: Text(reply,
                             style: TextStyle(
                                 color: accentColor,
-                                fontSize: 13,
+                                fontSize: 14,
                                 fontWeight: FontWeight.w500)),
                       ),
                     ),
@@ -581,7 +581,7 @@ extension _Widgets2 on _MaterieLiveChatScreenState {
                   'Antwort an ${_replyingTo!['username']}',
                   style: const TextStyle(
                     color: Colors.red,
-                    fontSize: 12,
+                    fontSize: 14,
                     fontWeight: FontWeight.bold,
                   ),
                 ),
@@ -592,7 +592,7 @@ extension _Widgets2 on _MaterieLiveChatScreenState {
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(
                     color: Colors.grey[400],
-                    fontSize: 13,
+                    fontSize: 14,
                   ),
                 ),
               ],
@@ -635,7 +635,7 @@ extension _Widgets2 on _MaterieLiveChatScreenState {
         children: [
           Text(name,
               style: TextStyle(
-                  fontSize: 11, fontWeight: FontWeight.w700, color: color)),
+                  fontSize: 14, fontWeight: FontWeight.w700, color: color)),
           if (snippet.isNotEmpty) ...[
             const SizedBox(height: 2),
             Text(
@@ -643,7 +643,7 @@ extension _Widgets2 on _MaterieLiveChatScreenState {
               maxLines: 2,
               overflow: TextOverflow.ellipsis,
               style: TextStyle(
-                  fontSize: 11, color: Colors.white.withValues(alpha: 0.65)),
+                  fontSize: 14, color: Colors.white.withValues(alpha: 0.65)),
             ),
           ],
         ],
@@ -698,7 +698,7 @@ extension _Widgets2 on _MaterieLiveChatScreenState {
               label,
               style: TextStyle(
                   color: color,
-                  fontSize: 11,
+                  fontSize: 14,
                   fontWeight: FontWeight.w600,
                   letterSpacing: 0.4),
             ),
@@ -785,7 +785,7 @@ extension _Widgets2 on _MaterieLiveChatScreenState {
                       style: TextStyle(
                         color:
                             isMe ? const Color(0xFF2979FF) : Colors.grey[400],
-                        fontSize: 8,
+                        fontSize: 12,
                         fontWeight: isMe ? FontWeight.bold : FontWeight.normal,
                       ),
                     ),

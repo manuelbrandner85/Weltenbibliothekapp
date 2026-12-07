@@ -226,7 +226,7 @@ class _ResearchModuleState extends State<ResearchModule> {
             widget.title,
             style: TextStyle(
               color: widget.accent,
-              fontSize: 18,
+              fontSize: 20,
               fontWeight: FontWeight.bold,
               letterSpacing: 0,
             ),
@@ -235,7 +235,7 @@ class _ResearchModuleState extends State<ResearchModule> {
           Text(
             '${_all.length} Einträge',
             style: TextStyle(
-                color: Colors.white.withValues(alpha: 0.5), fontSize: 13),
+                color: Colors.white.withValues(alpha: 0.5), fontSize: 14),
           ),
           if (_usedFallback) ...[
             const SizedBox(height: 10),
@@ -254,7 +254,7 @@ class _ResearchModuleState extends State<ResearchModule> {
                   SizedBox(width: 6),
                   Text('Offline-Daten -- Live-Themen nicht erreichbar',
                       style:
-                          TextStyle(color: Colors.orangeAccent, fontSize: 11)),
+                          TextStyle(color: Colors.orangeAccent, fontSize: 14)),
                 ],
               ),
             ),
@@ -275,7 +275,7 @@ class _ResearchModuleState extends State<ResearchModule> {
         decoration: InputDecoration(
           hintText: widget.searchHint,
           hintStyle: TextStyle(
-              color: Colors.white.withValues(alpha: 0.4), fontSize: 13),
+              color: Colors.white.withValues(alpha: 0.4), fontSize: 14),
           prefixIcon: Icon(Icons.search, color: widget.accent, size: 20),
           suffixIcon: _query.isEmpty
               ? null
@@ -332,7 +332,7 @@ class _ResearchModuleState extends State<ResearchModule> {
         labelStyle: TextStyle(
           color: active ? widget.accent : Colors.white.withValues(alpha: 0.7),
           fontWeight: active ? FontWeight.w700 : FontWeight.w400,
-          fontSize: 12,
+          fontSize: 14,
         ),
         side: BorderSide(
           color: active
@@ -361,7 +361,7 @@ class _ResearchModuleState extends State<ResearchModule> {
             'Keine Einträge gefunden.',
             textAlign: TextAlign.center,
             style: TextStyle(
-                color: Colors.white.withValues(alpha: 0.5), fontSize: 13),
+                color: Colors.white.withValues(alpha: 0.5), fontSize: 14),
           ),
         ),
       );
@@ -433,7 +433,7 @@ class _ResearchCard extends StatelessWidget {
                         overflow: TextOverflow.ellipsis,
                         style: TextStyle(
                             color: Colors.white.withValues(alpha: 0.5),
-                            fontSize: 12,
+                            fontSize: 14,
                             height: 1.3),
                       ),
                     ],
@@ -498,7 +498,7 @@ class _ResearchDetailSheet extends StatelessWidget {
               item.summary,
               style: TextStyle(
                   color: Colors.white.withValues(alpha: 0.6),
-                  fontSize: 13,
+                  fontSize: 14,
                   fontStyle: FontStyle.italic),
             ),
             const SizedBox(height: 16),

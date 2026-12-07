@@ -253,7 +253,7 @@ class _VirgilPanelState extends State<VirgilPanel>
                 style: TextStyle(
                   color: Colors.white,
                   fontWeight: FontWeight.w300,
-                  fontSize: 18,
+                  fontSize: 20,
                 ),
               ),
             ),
@@ -274,7 +274,7 @@ class _VirgilPanelState extends State<VirgilPanel>
                       'Virgil',
                       style: TextStyle(
                         color: KbDesign.goldAccent.withValues(alpha: 0.85),
-                        fontSize: 9,
+                        fontSize: 12,
                         letterSpacing: 0,
                         fontWeight: FontWeight.w700,
                       ),
@@ -351,7 +351,7 @@ class _VirgilPanelState extends State<VirgilPanel>
                     'V',
                     style: TextStyle(
                       color: Colors.white,
-                      fontSize: 11,
+                      fontSize: 14,
                       fontWeight: FontWeight.w500,
                     ),
                   ),
@@ -449,7 +449,7 @@ class _VirgilPanelState extends State<VirgilPanel>
               'denkt nach…',
               style: TextStyle(
                 color: Colors.white.withValues(alpha: 0.6),
-                fontSize: 13,
+                fontSize: 14,
                 fontStyle: FontStyle.italic,
               ),
             ),
@@ -492,7 +492,7 @@ class _VirgilPanelState extends State<VirgilPanel>
                 onSubmitted: (_) => _send(),
                 style: const TextStyle(
                   color: Colors.white,
-                  fontSize: 15,
+                  fontSize: 16,
                 ),
                 cursorColor: KbDesign.neonRedSoft,
                 decoration: InputDecoration(

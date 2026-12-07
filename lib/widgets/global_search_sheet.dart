@@ -259,7 +259,7 @@ class _GlobalSearchViewState extends State<_GlobalSearchView> {
             child: TextField(
               controller: _ctrl,
               focusNode: _focus,
-              style: const TextStyle(color: Colors.white, fontSize: 15),
+              style: const TextStyle(color: Colors.white, fontSize: 16),
               autocorrect: false,
               onChanged: _onChange,
               decoration: const InputDecoration(
@@ -329,7 +329,7 @@ class _GlobalSearchViewState extends State<_GlobalSearchView> {
           title,
           style: TextStyle(
             color: const Color(0xFFC9A84C).withValues(alpha: 0.7),
-            fontSize: 10,
+            fontSize: 12,
             fontWeight: FontWeight.w700,
             letterSpacing: 0,
           ),
@@ -404,7 +404,7 @@ class _HitTile extends StatelessWidget {
         overflow: TextOverflow.ellipsis,
         style: TextStyle(
           color: Colors.white.withValues(alpha: 0.55),
-          fontSize: 11,
+          fontSize: 14,
         ),
       ),
       onTap: () => _handleTap(context),

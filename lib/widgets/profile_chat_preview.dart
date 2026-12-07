@@ -50,7 +50,7 @@ class ProfileChatPreview extends StatelessWidget {
                 'So sieht dein Profil im Chat aus',
                 style: TextStyle(
                   color: accent.withValues(alpha: 0.7),
-                  fontSize: 9,
+                  fontSize: 12,
                   fontWeight: FontWeight.w700,
                   letterSpacing: 0,
                 ),
@@ -106,7 +106,7 @@ class ProfileChatPreview extends StatelessWidget {
                         name,
                         style: TextStyle(
                           color: accent,
-                          fontSize: 12,
+                          fontSize: 14,
                           fontWeight: FontWeight.w700,
                         ),
                       ),
@@ -115,7 +115,7 @@ class ProfileChatPreview extends StatelessWidget {
                         'Hallo Weltenbibliothek',
                         style: TextStyle(
                           color: Colors.white.withValues(alpha: 0.9),
-                          fontSize: 13,
+                          fontSize: 14,
                           height: 1.3,
                         ),
                       ),

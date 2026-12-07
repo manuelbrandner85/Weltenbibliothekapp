@@ -133,7 +133,7 @@ class _WebWaitingApprovalScreenState extends State<WebWaitingApprovalScreen>
                 'Zugang wird geprüft',
                 style: TextStyle(
                   color: Colors.white,
-                  fontSize: 22,
+                  fontSize: 20,
                   fontWeight: FontWeight.bold,
                 ),
               ),
@@ -154,7 +154,7 @@ class _WebWaitingApprovalScreenState extends State<WebWaitingApprovalScreen>
                 textAlign: TextAlign.center,
                 style: TextStyle(
                   color: Colors.white38,
-                  fontSize: 13,
+                  fontSize: 14,
                   height: 1.6,
                 ),
               ),
@@ -183,7 +183,7 @@ class _WebWaitingApprovalScreenState extends State<WebWaitingApprovalScreen>
                     const SizedBox(width: 10),
                     const Text(
                       'Warte auf Freigabe…',
-                      style: TextStyle(color: Colors.white54, fontSize: 13),
+                      style: TextStyle(color: Colors.white54, fontSize: 14),
                     ),
                   ],
                 ),
@@ -197,7 +197,7 @@ class _WebWaitingApprovalScreenState extends State<WebWaitingApprovalScreen>
                   'Ausloggen',
                   style: TextStyle(
                     color: Color(0xFF666666),
-                    fontSize: 13,
+                    fontSize: 14,
                     decoration: TextDecoration.underline,
                   ),
                 ),

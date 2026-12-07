@@ -102,7 +102,7 @@ class _NotificationCenterButtonState extends State<NotificationCenterButton> {
                   textAlign: TextAlign.center,
                   style: const TextStyle(
                     color: Colors.white,
-                    fontSize: 9,
+                    fontSize: 12,
                     fontWeight: FontWeight.w700,
                   ),
                 ),
@@ -239,7 +239,7 @@ class _NotificationListViewState extends State<_NotificationListView> {
                     icon: Icon(Icons.done_all_rounded,
                         color: widget.accent, size: 16),
                     label: Text('Alle gelesen',
-                        style: TextStyle(color: widget.accent, fontSize: 12)),
+                        style: TextStyle(color: widget.accent, fontSize: 14)),
                   ),
               ],
             ),
@@ -270,7 +270,7 @@ class _NotificationListViewState extends State<_NotificationListView> {
                               'Keine Benachrichtigungen',
                               style: TextStyle(
                                 color: Colors.white.withValues(alpha: 0.55),
-                                fontSize: 13,
+                                fontSize: 14,
                               ),
                             ),
                           ],
@@ -306,7 +306,7 @@ class _NotificationListViewState extends State<_NotificationListView> {
                               overflow: TextOverflow.ellipsis,
                               style: TextStyle(
                                 color: Colors.white.withValues(alpha: 0.65),
-                                fontSize: 12,
+                                fontSize: 14,
                               ),
                             ),
                             trailing: Column(
@@ -317,7 +317,7 @@ class _NotificationListViewState extends State<_NotificationListView> {
                                   _relTime(n['created_at'] as String?),
                                   style: const TextStyle(
                                     color: Colors.white38,
-                                    fontSize: 10,
+                                    fontSize: 12,
                                   ),
                                 ),
                                 if (unread) ...[

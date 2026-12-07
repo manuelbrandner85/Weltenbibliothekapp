@@ -106,16 +106,7 @@ class _CosmicResetRitualScreenState extends State<CosmicResetRitualScreen>
       extendBodyBehindAppBar: true,
       appBar: WBGlassAppBar(
         world: WBWorld.neutral,
-        titleWidget: ShaderMask(
-          shaderCallback: (r) =>
-              const LinearGradient(colors: [_accent, _primary]).createShader(r),
-          child: const Text('COSMIC RESET',
-              style: TextStyle(
-                  color: Colors.white,
-                  fontSize: 14,
-                  fontWeight: FontWeight.w900,
-                  letterSpacing: 3)),
-        ),
+        title: 'Neustart-Ritual',
       ),
       body: Stack(fit: StackFit.expand, children: [
         Container(
@@ -196,7 +187,7 @@ class _CosmicResetRitualScreenState extends State<CosmicResetRitualScreen>
           'Ein zeremonieller Reset deiner Spirit-Tool-Daten:\n'
           'Tarot-Verlauf · Runen · Akasha-Tagebuch · Streaks · Mood-Chart\n'
           'Profile bleiben unverändert.',
-          style: TextStyle(color: Colors.white70, fontSize: 13, height: 1.5),
+          style: TextStyle(color: Colors.white70, fontSize: 14, height: 1.5),
           textAlign: TextAlign.center,
         ),
         const SizedBox(height: 24),
@@ -216,7 +207,7 @@ class _CosmicResetRitualScreenState extends State<CosmicResetRitualScreen>
                 'Dieser Schritt ist nicht rückgängig.\n'
                 'Erst ziehen wir Intention, dann wird gelöscht.',
                 style:
-                    TextStyle(color: Colors.white, fontSize: 11, height: 1.4),
+                    TextStyle(color: Colors.white, fontSize: 14, height: 1.4),
               ),
             ),
           ]),
@@ -265,7 +256,7 @@ class _CosmicResetRitualScreenState extends State<CosmicResetRitualScreen>
         Text(hint,
             style: const TextStyle(
                 color: Colors.white54,
-                fontSize: 12,
+                fontSize: 14,
                 fontStyle: FontStyle.italic),
             textAlign: TextAlign.center),
         const SizedBox(height: 20),
@@ -334,7 +325,7 @@ class _CosmicResetRitualScreenState extends State<CosmicResetRitualScreen>
         const Text(
           'Atme ein. Atme aus. Drücke und halte.\n'
           'Im Loslassen vollendet sich der Reset.',
-          style: TextStyle(color: Colors.white60, fontSize: 12, height: 1.4),
+          style: TextStyle(color: Colors.white60, fontSize: 14, height: 1.4),
           textAlign: TextAlign.center,
         ),
         const SizedBox(height: 32),
@@ -384,7 +375,7 @@ class _CosmicResetRitualScreenState extends State<CosmicResetRitualScreen>
                 Text(_holding ? 'HALTEN' : 'DRÜCKEN',
                     style: TextStyle(
                         color: _accent,
-                        fontSize: 11,
+                        fontSize: 14,
                         letterSpacing: 2,
                         fontWeight: FontWeight.w700)),
               ]),
@@ -424,7 +415,7 @@ class _CosmicResetRitualScreenState extends State<CosmicResetRitualScreen>
         Text(
           'Du hast losgelassen:\n"${_releaseCtrl.text.trim()}"',
           style: const TextStyle(
-              color: Colors.white70, fontSize: 13, fontStyle: FontStyle.italic),
+              color: Colors.white70, fontSize: 14, fontStyle: FontStyle.italic),
           textAlign: TextAlign.center,
         ),
         const SizedBox(height: 14),

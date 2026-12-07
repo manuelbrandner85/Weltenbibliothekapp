@@ -669,7 +669,7 @@ class _EmptyShelfState extends StatelessWidget {
                 'Schau bald wieder vorbei.',
                 style: TextStyle(
                   color: Color(0xFFB8AFA1),
-                  fontSize: 13,
+                  fontSize: 14,
                 ),
               ),
             ],

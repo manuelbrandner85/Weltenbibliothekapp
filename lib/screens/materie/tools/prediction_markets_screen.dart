@@ -176,7 +176,7 @@ class _PredictionMarketsScreenState extends State<PredictionMarketsScreen> {
                 Expanded(
                     child: Text(_error!,
                         style: const TextStyle(
-                            color: Color(0xFF9D7FD1), fontSize: 13))),
+                            color: Color(0xFF9D7FD1), fontSize: 14))),
               ]),
               TextButton(
                   onPressed: _load, child: const Text('Erneut versuchen')),
@@ -187,7 +187,7 @@ class _PredictionMarketsScreenState extends State<PredictionMarketsScreen> {
               first: 30,
               builder: _marketCard,
               empty: _card(const Text('Keine aktiven Märkte gefunden.',
-                  style: TextStyle(color: _kMuted, fontSize: 13))),
+                  style: TextStyle(color: _kMuted, fontSize: 14))),
             ),
         ]),
       ),
@@ -225,18 +225,18 @@ class _PredictionMarketsScreenState extends State<PredictionMarketsScreen> {
             Text('$pct%',
                 style: TextStyle(
                     color: probColor,
-                    fontSize: 22,
+                    fontSize: 20,
                     fontWeight: FontWeight.bold)),
             const SizedBox(width: 8),
             Expanded(
               child: Text(m.topOutcome,
-                  style: const TextStyle(color: _kMuted, fontSize: 13),
+                  style: const TextStyle(color: _kMuted, fontSize: 14),
                   overflow: TextOverflow.ellipsis),
             ),
             const Icon(Icons.bar_chart_rounded, color: _kMuted, size: 14),
             const SizedBox(width: 4),
             Text(_fmtVolume(m.volume),
-                style: const TextStyle(color: _kMuted, fontSize: 12)),
+                style: const TextStyle(color: _kMuted, fontSize: 14)),
           ]),
           const SizedBox(height: 8),
           ClipRRect(

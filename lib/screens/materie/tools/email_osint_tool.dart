@@ -159,7 +159,7 @@ class _EmailOsintToolState extends State<EmailOsintTool> {
             Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
           _card(Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             const Text('E-Mail-Adresse',
-                style: TextStyle(color: _kMuted, fontSize: 12)),
+                style: TextStyle(color: _kMuted, fontSize: 14)),
             const SizedBox(height: 8),
             TextField(
               controller: _emailCtrl,
@@ -220,7 +220,7 @@ class _EmailOsintToolState extends State<EmailOsintTool> {
               Expanded(
                   child: Text(_error!,
                       style: const TextStyle(
-                          color: Color(0xFFEB6965), fontSize: 13))),
+                          color: Color(0xFFEB6965), fontSize: 14))),
             ])),
           if (r != null) ...[
             if (count == 0)
@@ -264,7 +264,7 @@ class _EmailOsintToolState extends State<EmailOsintTool> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   const Text('Betroffene Dienste',
-                      style: TextStyle(color: _kMuted, fontSize: 12)),
+                      style: TextStyle(color: _kMuted, fontSize: 14)),
                   const SizedBox(height: 10),
                   Wrap(
                     spacing: 6,
@@ -283,7 +283,7 @@ class _EmailOsintToolState extends State<EmailOsintTool> {
                           ),
                           child: Text(b,
                               style:
-                                  const TextStyle(color: _kText, fontSize: 12)),
+                                  const TextStyle(color: _kText, fontSize: 14)),
                         ),
                     ],
                   ),

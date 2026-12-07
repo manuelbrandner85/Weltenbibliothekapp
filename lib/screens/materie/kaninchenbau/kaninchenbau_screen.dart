@@ -693,7 +693,7 @@ class _KaninchenbauScreenState extends State<KaninchenbauScreen> {
             const SizedBox(height: 4),
             Text(
               '${md.split('\n').length} Zeilen Markdown',
-              style: const TextStyle(color: Colors.white38, fontSize: 12),
+              style: const TextStyle(color: Colors.white38, fontSize: 14),
             ),
             const SizedBox(height: 16),
             Row(children: [
@@ -873,7 +873,7 @@ class _KaninchenbauScreenState extends State<KaninchenbauScreen> {
                   const SizedBox(width: 10),
                   Text(opt.label,
                       style:
-                          const TextStyle(color: Colors.white, fontSize: 13)),
+                          const TextStyle(color: Colors.white, fontSize: 14)),
                 ]),
               ),
           ],
@@ -898,7 +898,7 @@ class _KaninchenbauScreenState extends State<KaninchenbauScreen> {
               ),
               const SizedBox(width: 5),
               Text(q.label,
-                  style: const TextStyle(color: Colors.white70, fontSize: 11)),
+                  style: const TextStyle(color: Colors.white70, fontSize: 14)),
             ]),
           ),
         );
@@ -1001,7 +1001,7 @@ class _KaninchenbauScreenState extends State<KaninchenbauScreen> {
               'Dossier: ${s.topic}',
               style: const TextStyle(
                 color: KbDesign.neonRed,
-                fontSize: 11,
+                fontSize: 14,
                 fontWeight: FontWeight.w700,
                 letterSpacing: 0,
               ),
@@ -1034,13 +1034,13 @@ class _KaninchenbauScreenState extends State<KaninchenbauScreen> {
                       '$count',
                       style: const TextStyle(
                           color: Colors.white,
-                          fontSize: 12,
+                          fontSize: 14,
                           fontWeight: FontWeight.bold),
                     ),
                     const SizedBox(width: 4),
                     Text(label,
                         style: const TextStyle(
-                            color: Colors.white54, fontSize: 11)),
+                            color: Colors.white54, fontSize: 14)),
                   ],
                 ),
               );
@@ -1095,7 +1095,7 @@ class _KaninchenbauScreenState extends State<KaninchenbauScreen> {
           Text(title,
               style: const TextStyle(
                   color: KbDesign.neonRedSoft,
-                  fontSize: 11,
+                  fontSize: 14,
                   fontWeight: FontWeight.bold,
                   letterSpacing: 0)),
           const SizedBox(height: 4),
@@ -1111,7 +1111,7 @@ class _KaninchenbauScreenState extends State<KaninchenbauScreen> {
             Expanded(
               child: Text(text,
                   style: const TextStyle(
-                      color: Colors.white70, fontSize: 12, height: 1.35)),
+                      color: Colors.white70, fontSize: 14, height: 1.35)),
             ),
           ]),
         );
@@ -1135,7 +1135,7 @@ class _KaninchenbauScreenState extends State<KaninchenbauScreen> {
               child: Text('KI-Dossier',
                   style: TextStyle(
                       color: KbDesign.neonRedSoft,
-                      fontSize: 11,
+                      fontSize: 14,
                       fontWeight: FontWeight.bold,
                       letterSpacing: 0)),
             ),
@@ -1156,7 +1156,7 @@ class _KaninchenbauScreenState extends State<KaninchenbauScreen> {
           if (d.summary.isNotEmpty)
             Text(d.summary,
                 style: const TextStyle(
-                    color: Colors.white, fontSize: 13, height: 1.4)),
+                    color: Colors.white, fontSize: 14, height: 1.4)),
           section(
               'Wichtige Beteiligte',
               d.actors
@@ -1694,7 +1694,7 @@ class _ResearchLoadingOverlayState extends State<_ResearchLoadingOverlay>
                       widget.topic,
                       style: TextStyle(
                         color: Colors.white.withValues(alpha: 0.9),
-                        fontSize: 22,
+                        fontSize: 20,
                         fontWeight: FontWeight.w700,
                         letterSpacing: 0,
                       ),
@@ -1712,7 +1712,7 @@ class _ResearchLoadingOverlayState extends State<_ResearchLoadingOverlay>
                           'Recherche läuft',
                           style: TextStyle(
                             color: KbDesign.goldAccent.withValues(alpha: 0.65),
-                            fontSize: 10,
+                            fontSize: 12,
                             letterSpacing: 0,
                             fontWeight: FontWeight.w600,
                           ),
@@ -1762,7 +1762,7 @@ class _ResearchLoadingOverlayState extends State<_ResearchLoadingOverlay>
                         key: ValueKey(_msgIdx),
                         style: TextStyle(
                           color: Colors.white.withValues(alpha: 0.65),
-                          fontSize: 13,
+                          fontSize: 14,
                           letterSpacing: 0.3,
                         ),
                       ),
@@ -1773,7 +1773,7 @@ class _ResearchLoadingOverlayState extends State<_ResearchLoadingOverlay>
                       '${widget.loadedCount} / ${widget.totalCount} Quellen',
                       style: TextStyle(
                         color: Colors.white.withValues(alpha: 0.3),
-                        fontSize: 11,
+                        fontSize: 14,
                         letterSpacing: 0,
                       ),
                     ),

@@ -38,7 +38,7 @@ class IdentityCard extends StatelessWidget {
                 'Identität',
                 style: TextStyle(
                   color: KbDesign.neonRedSoft,
-                  fontSize: 11,
+                  fontSize: 14,
                   letterSpacing: 0,
                   fontWeight: FontWeight.bold,
                 ),
@@ -148,7 +148,7 @@ class IdentityCard extends StatelessWidget {
                 'Kein Eintrag in Wikipedia oder Wikidata gefunden.',
                 style: TextStyle(
                   color: Colors.white.withValues(alpha: 0.6),
-                  fontSize: 13,
+                  fontSize: 14,
                 ),
               ),
           ],

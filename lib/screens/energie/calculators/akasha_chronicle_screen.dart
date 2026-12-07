@@ -250,7 +250,7 @@ class _AkashaChronicleScreenState extends State<AkashaChronicleScreen>
                 style: TextStyle(color: Colors.white)),
             content: const Text(
               'Lokal entfernt — bereits gespeicherte Cloud-Einträge bleiben im Akasha-Tagebuch.',
-              style: TextStyle(color: Colors.white70, fontSize: 13),
+              style: TextStyle(color: Colors.white70, fontSize: 14),
             ),
             actions: [
               TextButton(
@@ -285,17 +285,7 @@ class _AkashaChronicleScreenState extends State<AkashaChronicleScreen>
       extendBodyBehindAppBar: true,
       appBar: WBGlassAppBar(
         world: WBWorld.energie,
-        titleWidget: ShaderMask(
-          shaderCallback: (r) => const LinearGradient(
-            colors: [_gold, _primary, _accent],
-          ).createShader(r),
-          child: const Text('Akasha-Chronik',
-              style: TextStyle(
-                  color: Colors.white,
-                  fontSize: 14,
-                  fontWeight: FontWeight.w900,
-                  letterSpacing: 0)),
-        ),
+        title: 'Akasha-Chronik',
       ),
       body: Stack(
         fit: StackFit.expand,
@@ -385,7 +375,7 @@ class _AkashaChronicleScreenState extends State<AkashaChronicleScreen>
               const Text('Stimmung · 30 Tage',
                   style: TextStyle(
                       color: _gold,
-                      fontSize: 9,
+                      fontSize: 12,
                       letterSpacing: 0,
                       fontWeight: FontWeight.w700)),
               const SizedBox(height: 6),
@@ -428,7 +418,7 @@ class _AkashaChronicleScreenState extends State<AkashaChronicleScreen>
         Text(label,
             style: const TextStyle(
                 color: Colors.white70,
-                fontSize: 10,
+                fontSize: 12,
                 fontWeight: FontWeight.w600)),
         const SizedBox(height: 2),
         Row(
@@ -438,10 +428,10 @@ class _AkashaChronicleScreenState extends State<AkashaChronicleScreen>
             children: [
               Text(value,
                   style: const TextStyle(
-                      color: _gold, fontSize: 22, fontWeight: FontWeight.bold)),
+                      color: _gold, fontSize: 20, fontWeight: FontWeight.bold)),
               const SizedBox(width: 3),
               Text(unit,
-                  style: const TextStyle(color: Colors.white54, fontSize: 9)),
+                  style: const TextStyle(color: Colors.white54, fontSize: 12)),
             ]),
       ]),
     );
@@ -546,7 +536,7 @@ class _AkashaChronicleScreenState extends State<AkashaChronicleScreen>
                                     style: TextStyle(
                                         color:
                                             sel ? Colors.white : Colors.white70,
-                                        fontSize: 11,
+                                        fontSize: 14,
                                         fontWeight: FontWeight.w600)),
                               ]),
                             ),
@@ -584,7 +574,7 @@ class _AkashaChronicleScreenState extends State<AkashaChronicleScreen>
                       ),
                       child: Center(
                         child: Text(_moodEmoji(m),
-                            style: const TextStyle(fontSize: 22)),
+                            style: const TextStyle(fontSize: 20)),
                       ),
                     ),
                   );
@@ -603,7 +593,7 @@ class _AkashaChronicleScreenState extends State<AkashaChronicleScreen>
                   filled: true,
                   fillColor: Colors.white.withValues(alpha: 0.04),
                   counterStyle:
-                      const TextStyle(color: Colors.white24, fontSize: 9),
+                      const TextStyle(color: Colors.white24, fontSize: 12),
                   border: WBInsetBorder(
                       borderRadius: BorderRadius.circular(12),
                       borderSide: BorderSide.none),
@@ -638,7 +628,7 @@ class _AkashaChronicleScreenState extends State<AkashaChronicleScreen>
       child: Row(children: [
         const Text('Filter',
             style: TextStyle(
-                color: Colors.white38, fontSize: 9, letterSpacing: 0)),
+                color: Colors.white38, fontSize: 12, letterSpacing: 0)),
         const SizedBox(width: 8),
         Expanded(
           child: SizedBox(
@@ -676,7 +666,7 @@ class _AkashaChronicleScreenState extends State<AkashaChronicleScreen>
           child: Text(label,
               style: TextStyle(
                   color: sel ? Colors.white : Colors.white60,
-                  fontSize: 10,
+                  fontSize: 12,
                   fontWeight: FontWeight.w600)),
         ),
       ),
@@ -696,7 +686,7 @@ class _AkashaChronicleScreenState extends State<AkashaChronicleScreen>
         const Text('Schreibe deinen ersten Eintrag oben.',
             style: TextStyle(
                 color: Colors.white38,
-                fontSize: 12,
+                fontSize: 14,
                 fontStyle: FontStyle.italic)),
       ]),
     );
@@ -734,7 +724,7 @@ class _AkashaChronicleScreenState extends State<AkashaChronicleScreen>
                   child: Text('${cat.emoji} ${cat.label}',
                       style: TextStyle(
                           color: cat.color,
-                          fontSize: 10,
+                          fontSize: 12,
                           fontWeight: FontWeight.bold)),
                 ),
                 const SizedBox(width: 8),
@@ -743,7 +733,7 @@ class _AkashaChronicleScreenState extends State<AkashaChronicleScreen>
                 const Spacer(),
                 Text(_fmt(entry.createdAt),
                     style:
-                        const TextStyle(color: Colors.white54, fontSize: 10)),
+                        const TextStyle(color: Colors.white54, fontSize: 12)),
                 const SizedBox(width: 4),
                 IconButton(
                   tooltip: 'Mehr Optionen',
@@ -757,7 +747,7 @@ class _AkashaChronicleScreenState extends State<AkashaChronicleScreen>
               const SizedBox(height: 10),
               SelectableText(entry.text,
                   style: const TextStyle(
-                      color: Colors.white, fontSize: 13, height: 1.5)),
+                      color: Colors.white, fontSize: 14, height: 1.5)),
               const SizedBox(height: 10),
               if (entry.reflection != null) ...[
                 Container(
@@ -778,7 +768,7 @@ class _AkashaChronicleScreenState extends State<AkashaChronicleScreen>
                           Text('Alchemist · Reflexion',
                               style: TextStyle(
                                   color: _gold.withValues(alpha: 0.9),
-                                  fontSize: 8,
+                                  fontSize: 12,
                                   letterSpacing: 0,
                                   fontWeight: FontWeight.w700)),
                         ]),
@@ -786,7 +776,7 @@ class _AkashaChronicleScreenState extends State<AkashaChronicleScreen>
                         SelectableText(entry.reflection!,
                             style: const TextStyle(
                                 color: Colors.white,
-                                fontSize: 12,
+                                fontSize: 14,
                                 height: 1.6,
                                 fontStyle: FontStyle.italic)),
                       ]),
@@ -804,7 +794,7 @@ class _AkashaChronicleScreenState extends State<AkashaChronicleScreen>
                         style: TextStyle(
                             color: Colors.white
                                 .withValues(alpha: 0.5 + 0.3 * _glowCtrl.value),
-                            fontSize: 11)),
+                            fontSize: 14)),
                   ]),
                 ),
               ] else
@@ -817,7 +807,7 @@ class _AkashaChronicleScreenState extends State<AkashaChronicleScreen>
                     label: const Text('AI-Reflexion',
                         style: TextStyle(
                             color: _gold,
-                            fontSize: 11,
+                            fontSize: 14,
                             fontWeight: FontWeight.w600)),
                     style: TextButton.styleFrom(
                         padding: const EdgeInsets.symmetric(

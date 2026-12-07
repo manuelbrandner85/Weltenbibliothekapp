@@ -109,10 +109,10 @@ class _IpOsintToolState extends State<IpOsintTool> {
         SizedBox(
             width: 120,
             child: Text(label,
-                style: const TextStyle(color: _kMuted, fontSize: 12))),
+                style: const TextStyle(color: _kMuted, fontSize: 14))),
         Expanded(
             child: Text(value,
-                style: const TextStyle(color: _kText, fontSize: 13))),
+                style: const TextStyle(color: _kText, fontSize: 14))),
       ]),
     );
   }
@@ -151,7 +151,7 @@ class _IpOsintToolState extends State<IpOsintTool> {
             Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
           _card(Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             const Text('IP-Adresse oder Domain',
-                style: TextStyle(color: _kMuted, fontSize: 12)),
+                style: TextStyle(color: _kMuted, fontSize: 14)),
             const SizedBox(height: 8),
             TextField(
               controller: _ipCtrl,
@@ -212,7 +212,7 @@ class _IpOsintToolState extends State<IpOsintTool> {
               Expanded(
                   child: Text(_error!,
                       style: const TextStyle(
-                          color: Color(0xFFEB6965), fontSize: 13))),
+                          color: Color(0xFFEB6965), fontSize: 14))),
             ])),
           if (r != null) ...[
             _card(
@@ -229,7 +229,7 @@ class _IpOsintToolState extends State<IpOsintTool> {
                         .join(', '),
                     style: const TextStyle(
                         color: _kText,
-                        fontSize: 15,
+                        fontSize: 16,
                         fontWeight: FontWeight.bold),
                   ),
                 ),
@@ -273,7 +273,7 @@ class _IpOsintToolState extends State<IpOsintTool> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     const Text('Zeitzone',
-                        style: TextStyle(color: _kMuted, fontSize: 12)),
+                        style: TextStyle(color: _kMuted, fontSize: 14)),
                     const SizedBox(height: 8),
                     _row('Zone', tz['id']?.toString()),
                     _row('UTC-Offset', tz['utc']?.toString()),

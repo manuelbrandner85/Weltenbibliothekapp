@@ -334,7 +334,7 @@ class _SpiritDiaryScreenState extends State<SpiritDiaryScreen> {
                             maxLines: 5,
                             overflow: TextOverflow.ellipsis,
                             style: const TextStyle(
-                                color: _ink, fontSize: 15, height: 1.4),
+                                color: _ink, fontSize: 16, height: 1.4),
                           ),
                         ),
                       Padding(
@@ -343,7 +343,7 @@ class _SpiritDiaryScreenState extends State<SpiritDiaryScreen> {
                           e.note.isEmpty ? 'Notiz schreiben' : e.note,
                           style: TextStyle(
                             color: e.note.isEmpty ? _inkSoft : _ink,
-                            fontSize: 15,
+                            fontSize: 16,
                             height: 1.4,
                             fontStyle: FontStyle.italic,
                           ),

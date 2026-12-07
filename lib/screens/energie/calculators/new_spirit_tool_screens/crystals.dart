@@ -203,7 +203,7 @@ class _CrystalDatabaseScreenState extends State<CrystalDatabaseScreen> {
                     Text(
                       crystal['name'],
                       style: TextStyle(
-                        fontSize: 18,
+                        fontSize: 20,
                         fontWeight: FontWeight.bold,
                         color: Colors.white,
                       ),
@@ -212,7 +212,7 @@ class _CrystalDatabaseScreenState extends State<CrystalDatabaseScreen> {
                     Text(
                       crystal['chakra'],
                       style: TextStyle(
-                        fontSize: 13,
+                        fontSize: 14,
                         color: Colors.white70,
                       ),
                     ),

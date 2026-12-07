@@ -174,7 +174,7 @@ class _HermeticCalculatorScreenState extends State<HermeticCalculatorScreen>
                   Text(
                     'Kybalion',
                     style: TextStyle(
-                      fontSize: 13,
+                      fontSize: 14,
                       letterSpacing: 0,
                       color: Colors.white.withValues(alpha: 0.5),
                     ),
@@ -325,7 +325,7 @@ class _HermeticCalculatorScreenState extends State<HermeticCalculatorScreen>
                   style: const TextStyle(
                     color: Colors.black,
                     fontWeight: FontWeight.bold,
-                    fontSize: 15,
+                    fontSize: 16,
                   ),
                 ),
               ),
@@ -445,7 +445,7 @@ class _HermeticCalculatorScreenState extends State<HermeticCalculatorScreen>
                   '— ${axiom['source']}',
                   style: TextStyle(
                     color: const Color(0xFFFFD54F).withValues(alpha: 0.6),
-                    fontSize: 12,
+                    fontSize: 14,
                   ),
                 ),
               ),
@@ -567,7 +567,7 @@ class _LawCardState extends State<_LawCard> {
                         widget.law['number'] as String,
                         style: TextStyle(
                           color: wbReadable(color),
-                          fontSize: 18,
+                          fontSize: 20,
                           fontWeight: FontWeight.bold,
                         ),
                       ),
@@ -591,7 +591,7 @@ class _LawCardState extends State<_LawCard> {
                           widget.law['latin'] as String,
                           style: TextStyle(
                             color: wbReadable(color).withValues(alpha: 0.7),
-                            fontSize: 11,
+                            fontSize: 14,
                             fontStyle: FontStyle.italic,
                           ),
                         ),
@@ -616,7 +616,7 @@ class _LawCardState extends State<_LawCard> {
               widget.law['summary'] as String,
               style: TextStyle(
                 color: Colors.white.withValues(alpha: 0.55),
-                fontSize: 12,
+                fontSize: 14,
                 fontStyle: FontStyle.italic,
               ),
             ),
@@ -667,7 +667,7 @@ class _LawCardState extends State<_LawCard> {
                                   style: TextStyle(
                                     color: wbReadable(color)
                                         .withValues(alpha: 0.9),
-                                    fontSize: 13,
+                                    fontSize: 14,
                                     fontStyle: FontStyle.italic,
                                   ),
                                 ),
@@ -693,7 +693,7 @@ class _LawCardState extends State<_LawCard> {
           title,
           style: TextStyle(
             color: wbReadable(color).withValues(alpha: 0.8),
-            fontSize: 12,
+            fontSize: 14,
             fontWeight: FontWeight.bold,
             letterSpacing: 0.5,
           ),
@@ -703,7 +703,7 @@ class _LawCardState extends State<_LawCard> {
           text,
           style: TextStyle(
             color: Colors.white.withValues(alpha: 0.7),
-            fontSize: 13,
+            fontSize: 14,
             height: 1.6,
           ),
         ),
@@ -749,7 +749,7 @@ class _AlchemyCard extends StatelessWidget {
                     symbol['glyph'] as String,
                     style: TextStyle(
                       color: wbReadable(color),
-                      fontSize: 18,
+                      fontSize: 20,
                     ),
                   ),
                 ),
@@ -761,7 +761,7 @@ class _AlchemyCard extends StatelessWidget {
                   style: const TextStyle(
                     color: Colors.white,
                     fontWeight: FontWeight.bold,
-                    fontSize: 13,
+                    fontSize: 14,
                   ),
                 ),
               ),
@@ -780,7 +780,7 @@ class _AlchemyCard extends StatelessWidget {
             ),
             child: Text(
               symbol['element'] as String,
-              style: TextStyle(color: wbReadable(color), fontSize: 10),
+              style: TextStyle(color: wbReadable(color), fontSize: 12),
             ),
           ),
 
@@ -792,7 +792,7 @@ class _AlchemyCard extends StatelessWidget {
               symbol['meaning'] as String,
               style: TextStyle(
                 color: Colors.white.withValues(alpha: 0.6),
-                fontSize: 11,
+                fontSize: 14,
                 height: 1.4,
               ),
               overflow: TextOverflow.fade,
@@ -804,7 +804,7 @@ class _AlchemyCard extends StatelessWidget {
             symbol['spiritual'] as String,
             style: TextStyle(
               color: wbReadable(color).withValues(alpha: 0.7),
-              fontSize: 11,
+              fontSize: 14,
               fontStyle: FontStyle.italic,
             ),
             maxLines: 2,

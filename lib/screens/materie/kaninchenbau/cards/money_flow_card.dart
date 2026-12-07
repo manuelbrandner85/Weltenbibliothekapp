@@ -35,7 +35,7 @@ class MoneyFlowCard extends StatelessWidget {
                 'Geldfluss',
                 style: TextStyle(
                   color: Colors.white70,
-                  fontSize: 11,
+                  fontSize: 14,
                   letterSpacing: 0,
                   fontWeight: FontWeight.bold,
                 ),
@@ -46,7 +46,7 @@ class MoneyFlowCard extends StatelessWidget {
                   '${kbCount(flows)} Verbindungen',
                   style: TextStyle(
                     color: Colors.white.withValues(alpha: 0.4),
-                    fontSize: 11,
+                    fontSize: 14,
                   ),
                 ),
             ],
@@ -85,7 +85,7 @@ class MoneyFlowCard extends StatelessWidget {
           'Keine belegten Zahlungen zu diesem Thema gefunden.',
           style: TextStyle(
             color: Colors.white.withValues(alpha: 0.4),
-            fontSize: 13,
+            fontSize: 14,
             height: 1.4,
           ),
         ),
@@ -159,7 +159,7 @@ class MoneyFlowCard extends StatelessWidget {
                     amountText,
                     style: TextStyle(
                       color: KbDesign.goldAccent,
-                      fontSize: 12,
+                      fontSize: 14,
                       fontWeight: FontWeight.w700,
                       fontFeatures: const [FontFeature.tabularFigures()],
                     ),
@@ -171,7 +171,7 @@ class MoneyFlowCard extends StatelessWidget {
                     '${f.year}',
                     style: TextStyle(
                       color: Colors.white.withValues(alpha: 0.45),
-                      fontSize: 11,
+                      fontSize: 14,
                     ),
                   ),
                 ],
@@ -183,7 +183,7 @@ class MoneyFlowCard extends StatelessWidget {
                 f.purpose!,
                 style: TextStyle(
                   color: Colors.white.withValues(alpha: 0.6),
-                  fontSize: 12,
+                  fontSize: 14,
                   fontStyle: FontStyle.italic,
                 ),
               ),
@@ -194,7 +194,7 @@ class MoneyFlowCard extends StatelessWidget {
                 'Quelle: ${f.source}',
                 style: TextStyle(
                   color: Colors.white.withValues(alpha: 0.6),
-                  fontSize: 11,
+                  fontSize: 14,
                 ),
               ),
             ],

@@ -225,7 +225,7 @@ class _TravelAdvisoriesScreenState extends State<TravelAdvisoriesScreen> {
                       child: Text(l == 0 ? 'Alle' : 'ab Level $l',
                           style: TextStyle(
                               color: _minLevel == l ? _kText : _kMuted,
-                              fontSize: 12)),
+                              fontSize: 14)),
                     ),
                   ),
               ],
@@ -252,14 +252,14 @@ class _TravelAdvisoriesScreenState extends State<TravelAdvisoriesScreen> {
                 const SizedBox(width: 8),
                 Expanded(
                     child: Text(_error!,
-                        style: const TextStyle(color: _kAccent, fontSize: 13))),
+                        style: const TextStyle(color: _kAccent, fontSize: 14))),
               ]),
               TextButton(
                   onPressed: _load, child: const Text('Erneut versuchen')),
             ]))
           else if (list.isEmpty)
             _card(const Text('Keine passenden Einträge.',
-                style: TextStyle(color: _kMuted, fontSize: 13)))
+                style: TextStyle(color: _kMuted, fontSize: 14)))
           else
             ...list.map(_advisoryCard),
         ]),
@@ -312,7 +312,7 @@ class _TravelAdvisoriesScreenState extends State<TravelAdvisoriesScreen> {
               const SizedBox(height: 2),
               Text(_levelLabel(a.level),
                   style: TextStyle(
-                      color: c, fontSize: 11, fontWeight: FontWeight.bold)),
+                      color: c, fontSize: 14, fontWeight: FontWeight.bold)),
             ]),
           ),
           const Icon(Icons.open_in_new, color: _kMuted, size: 14),
@@ -321,7 +321,7 @@ class _TravelAdvisoriesScreenState extends State<TravelAdvisoriesScreen> {
           const SizedBox(height: 8),
           KbExpandableText(
             a.summary,
-            style: const TextStyle(color: _kMuted, fontSize: 12, height: 1.4),
+            style: const TextStyle(color: _kMuted, fontSize: 14, height: 1.4),
           ),
         ],
       ])),

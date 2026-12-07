@@ -119,7 +119,7 @@ class _BackendHealthMonitorScreenState
                             'Letzter Check: ${_formatTime(_lastCheck!)}',
                             style: const TextStyle(
                               color: Colors.grey,
-                              fontSize: 12,
+                              fontSize: 14,
                             ),
                           ),
                         ),
@@ -170,7 +170,7 @@ class _BackendHealthMonitorScreenState
               const Text('Gesamtstatus',
                   style: TextStyle(
                       color: Colors.white,
-                      fontSize: 18,
+                      fontSize: 20,
                       fontWeight: FontWeight.bold)),
               Container(
                 padding:
@@ -241,7 +241,7 @@ class _BackendHealthMonitorScreenState
                       style: TextStyle(
                           color: color,
                           fontWeight: FontWeight.bold,
-                          fontSize: 12)),
+                          fontSize: 14)),
                 ),
               ],
             ),
@@ -251,7 +251,7 @@ class _BackendHealthMonitorScreenState
                 'Version: ${status.version}',
                 style: const TextStyle(
                   color: Colors.white60,
-                  fontSize: 13,
+                  fontSize: 14,
                 ),
               ),
             ],
@@ -260,7 +260,7 @@ class _BackendHealthMonitorScreenState
               Text(status.message!,
                   style: TextStyle(
                       color: Colors.white.withValues(alpha: 0.6),
-                      fontSize: 13)),
+                      fontSize: 14)),
             ],
           ],
         ),

@@ -206,7 +206,7 @@ class _AlternativeHealingScreenState extends State<AlternativeHealingScreen>
                 style: TextStyle(color: Colors.white54)),
             const SizedBox(height: 8),
             const Text('Schau dir wissenschaftliche Studien im PubMed-Tab an!',
-                style: TextStyle(color: Colors.white38, fontSize: 12)),
+                style: TextStyle(color: Colors.white38, fontSize: 14)),
             const SizedBox(height: 24),
             ElevatedButton.icon(
               onPressed: _add,
@@ -235,7 +235,7 @@ class _AlternativeHealingScreenState extends State<AlternativeHealingScreen>
             ),
             subtitle: Text(
               item['method_description'] ?? '',
-              style: const TextStyle(color: Colors.white70, fontSize: 12),
+              style: const TextStyle(color: Colors.white70, fontSize: 14),
               maxLines: 2,
             ),
             trailing: IconButton(
@@ -304,7 +304,7 @@ class _AlternativeHealingScreenState extends State<AlternativeHealingScreen>
               style: const TextStyle(color: Colors.white),
               decoration: InputDecoration(
                 hintText: 'z.B. curcumin inflammation, meditation stress…',
-                hintStyle: const TextStyle(color: Colors.white38, fontSize: 13),
+                hintStyle: const TextStyle(color: Colors.white38, fontSize: 14),
                 filled: true,
                 fillColor: const Color(0x66000000),
                 border: WBInsetBorder(
@@ -344,7 +344,7 @@ class _AlternativeHealingScreenState extends State<AlternativeHealingScreen>
       ),
       child: Row(
         children: [
-          const Text('🔬', style: TextStyle(fontSize: 22)),
+          const Text('🔬', style: TextStyle(fontSize: 20)),
           const SizedBox(width: 10),
           Expanded(
             child: Column(
@@ -355,7 +355,7 @@ class _AlternativeHealingScreenState extends State<AlternativeHealingScreen>
                         color: Colors.teal, fontWeight: FontWeight.bold)),
                 Text('${_studies.length} Ergebnisse für "$_pubmedQuery"',
                     style:
-                        const TextStyle(color: Colors.white54, fontSize: 12)),
+                        const TextStyle(color: Colors.white54, fontSize: 14)),
               ],
             ),
           ),
@@ -375,7 +375,7 @@ class _AlternativeHealingScreenState extends State<AlternativeHealingScreen>
               style: TextStyle(color: Colors.white54)),
           const SizedBox(height: 6),
           const Text('Versuche einen anderen Suchbegriff',
-              style: TextStyle(color: Colors.white38, fontSize: 12)),
+              style: TextStyle(color: Colors.white38, fontSize: 14)),
         ],
       ),
     );
@@ -410,7 +410,7 @@ class _AlternativeHealingScreenState extends State<AlternativeHealingScreen>
               if (study.authors.isNotEmpty)
                 Text(
                   study.authors.join(', '),
-                  style: const TextStyle(color: Colors.teal, fontSize: 12),
+                  style: const TextStyle(color: Colors.teal, fontSize: 14),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                 ),
@@ -422,13 +422,13 @@ class _AlternativeHealingScreenState extends State<AlternativeHealingScreen>
                     const SizedBox(width: 4),
                     Text(study.source!,
                         style: const TextStyle(
-                            color: Colors.white38, fontSize: 11)),
+                            color: Colors.white38, fontSize: 14)),
                     const SizedBox(width: 10),
                   ],
                   if (study.pubDate != null)
                     Text(study.pubDate!,
                         style: const TextStyle(
-                            color: Colors.white38, fontSize: 11)),
+                            color: Colors.white38, fontSize: 14)),
                   const Spacer(),
                   const Icon(Icons.open_in_new, size: 14, color: Colors.teal),
                 ],

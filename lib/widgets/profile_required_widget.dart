@@ -75,7 +75,7 @@ class ProfileRequiredWidget extends StatelessWidget {
             Text(
               displayMessage,
               style: TextStyle(
-                fontSize: 22,
+                fontSize: 20,
                 fontWeight: FontWeight.bold,
                 color: primaryColor,
               ),
@@ -143,7 +143,7 @@ class ProfileRequiredWidget extends StatelessWidget {
                     child: Text(
                       'Daten lokal gespeichert',
                       style: TextStyle(
-                        fontSize: 12,
+                        fontSize: 14,
                         color: Colors.white.withValues(alpha: 0.6),
                       ),
                     ),

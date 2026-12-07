@@ -15,7 +15,7 @@ class WbCardLabel extends StatelessWidget {
       text,
       style: TextStyle(
         color: color,
-        fontSize: 13,
+        fontSize: 14,
         fontWeight: FontWeight.w500,
       ),
     );

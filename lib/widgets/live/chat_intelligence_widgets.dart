@@ -393,7 +393,7 @@ class _CatchupCardState extends State<CatchupCard>
                   children: <Widget>[
                     Row(
                       children: <Widget>[
-                        const Text('📥', style: TextStyle(fontSize: 18)),
+                        const Text('📥', style: TextStyle(fontSize: 20)),
                         const SizedBox(width: 8),
                         Expanded(
                           child: Text(
@@ -401,7 +401,7 @@ class _CatchupCardState extends State<CatchupCard>
                             style: const TextStyle(
                               color: Colors.white,
                               fontWeight: FontWeight.w600,
-                              fontSize: 15,
+                              fontSize: 16,
                             ),
                           ),
                         ),
@@ -423,7 +423,7 @@ class _CatchupCardState extends State<CatchupCard>
                           : '$_messageCount Nachrichten verpasst · Themen: $topicLine',
                       style: TextStyle(
                         color: Colors.white.withValues(alpha: 0.78),
-                        fontSize: 13,
+                        fontSize: 14,
                         height: 1.35,
                       ),
                     ),
@@ -451,7 +451,7 @@ class _CatchupCardState extends State<CatchupCard>
                                 _aiError!,
                                 style: const TextStyle(
                                   color: Colors.orangeAccent,
-                                  fontSize: 12,
+                                  fontSize: 14,
                                 ),
                               ),
                             ),
@@ -477,7 +477,7 @@ class _CatchupCardState extends State<CatchupCard>
                           _aiSummary!,
                           style: const TextStyle(
                             color: Colors.white,
-                            fontSize: 13.5,
+                            fontSize: 14,
                             height: 1.45,
                           ),
                         ),
@@ -557,7 +557,7 @@ class _AiSummaryButton extends StatelessWidget {
               style: const TextStyle(
                 color: Colors.white,
                 fontWeight: FontWeight.w600,
-                fontSize: 13,
+                fontSize: 14,
               ),
             ),
           ],
@@ -679,7 +679,7 @@ class _TopicChip extends StatelessWidget {
                 label,
                 style: const TextStyle(
                   color: Colors.white,
-                  fontSize: 12,
+                  fontSize: 14,
                   fontWeight: FontWeight.w500,
                 ),
               ),

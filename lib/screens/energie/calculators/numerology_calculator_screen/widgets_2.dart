@@ -63,13 +63,13 @@ extension _Widgets2 on _NumerologyCalculatorScreenState {
                   Text('$n',
                       style: TextStyle(
                         color: color,
-                        fontSize: 22,
+                        fontSize: 20,
                         fontWeight: FontWeight.w900,
                       )),
                   Text('${c}x',
                       style: TextStyle(
                         color: color.withValues(alpha: 0.85),
-                        fontSize: 10,
+                        fontSize: 12,
                       )),
                 ],
               ),
@@ -81,7 +81,7 @@ extension _Widgets2 on _NumerologyCalculatorScreenState {
           const Text('Karmische Lektionen',
               style: TextStyle(
                   color: Colors.redAccent,
-                  fontSize: 13,
+                  fontSize: 14,
                   fontWeight: FontWeight.w800,
                   letterSpacing: 0)),
           const SizedBox(height: 6),
@@ -170,7 +170,7 @@ extension _Widgets2 on _NumerologyCalculatorScreenState {
                   Text(
                     '${_profile!.firstName} ${_profile!.lastName}',
                     style: const TextStyle(
-                      fontSize: 18,
+                      fontSize: 20,
                       fontWeight: FontWeight.bold,
                       color: Colors.white,
                     ),
@@ -179,7 +179,7 @@ extension _Widgets2 on _NumerologyCalculatorScreenState {
                   Text(
                     'Geboren: ${_profile!.birthDate.day}.${_profile!.birthDate.month}.${_profile!.birthDate.year}',
                     style: TextStyle(
-                      fontSize: 13,
+                      fontSize: 14,
                       color: Colors.white.withValues(alpha: 0.7),
                     ),
                   ),
@@ -275,7 +275,7 @@ extension _Widgets2 on _NumerologyCalculatorScreenState {
                           Text(
                             title,
                             style: TextStyle(
-                              fontSize: 11,
+                              fontSize: 14,
                               color: Colors.white.withValues(alpha: 0.75),
                               fontWeight: FontWeight.w700,
                               letterSpacing: 0,
@@ -337,7 +337,7 @@ extension _Widgets2 on _NumerologyCalculatorScreenState {
                             ? '$description\n\n${_getPersonalizedNumberText(title, number)}'
                             : _getPersonalizedNumberText(title, number),
                         style: TextStyle(
-                          fontSize: 15,
+                          fontSize: 16,
                           color: Colors.white.withValues(alpha: 0.94),
                           height: 1.6,
                         ),
@@ -372,7 +372,7 @@ extension _Widgets2 on _NumerologyCalculatorScreenState {
             Text(
               'So wird gerechnet',
               style: TextStyle(
-                fontSize: 12,
+                fontSize: 14,
                 color: color.withValues(alpha: 0.85),
                 fontWeight: FontWeight.w600,
                 letterSpacing: 0.5,
@@ -393,7 +393,7 @@ extension _Widgets2 on _NumerologyCalculatorScreenState {
             child: Text(
               calculation,
               style: const TextStyle(
-                fontSize: 13,
+                fontSize: 14,
                 height: 1.5,
                 fontFamily: 'monospace',
                 color: Colors.white70,
@@ -447,7 +447,7 @@ extension _Widgets2 on _NumerologyCalculatorScreenState {
             Text(
               'Die Durchschnittsschwingung deiner wichtigsten Zahlen',
               style: TextStyle(
-                fontSize: 12,
+                fontSize: 14,
                 color: Colors.white.withValues(alpha: 0.7),
               ),
               textAlign: TextAlign.center,
@@ -515,7 +515,7 @@ extension _Widgets2 on _NumerologyCalculatorScreenState {
                     child: Text(
                       yearNum.toString(),
                       style: TextStyle(
-                        fontSize: 12,
+                        fontSize: 14,
                         fontWeight:
                             isActive ? FontWeight.bold : FontWeight.w600,
                         color: isActive ? Colors.white : Colors.white60,
@@ -529,7 +529,7 @@ extension _Widgets2 on _NumerologyCalculatorScreenState {
             Text(
               'Du befindest dich im Jahr $year von 9',
               style: const TextStyle(
-                fontSize: 13,
+                fontSize: 14,
                 color: Colors.white,
                 fontWeight: FontWeight.w600,
               ),
@@ -593,7 +593,7 @@ extension _Widgets2 on _NumerologyCalculatorScreenState {
                   child: Text(
                     '${cycle['startAge']}-${cycle['endAge']} Jahre',
                     style: TextStyle(
-                      fontSize: 12,
+                      fontSize: 14,
                       color: color,
                       fontWeight: FontWeight.bold,
                     ),
@@ -628,7 +628,7 @@ extension _Widgets2 on _NumerologyCalculatorScreenState {
                       Text(
                         cycle['theme'],
                         style: const TextStyle(
-                          fontSize: 13,
+                          fontSize: 14,
                           color: Colors.white,
                           fontWeight: FontWeight.w600,
                         ),
@@ -688,7 +688,7 @@ extension _Widgets2 on _NumerologyCalculatorScreenState {
                     Text(
                       'GIPFELPUNKT ${pinnacle['pinnacle']}',
                       style: const TextStyle(
-                        fontSize: 13,
+                        fontSize: 14,
                         color: Color(0xFFFFD700),
                         fontWeight: FontWeight.bold,
                         letterSpacing: 0,
@@ -708,7 +708,7 @@ extension _Widgets2 on _NumerologyCalculatorScreenState {
                   child: Text(
                     'Ab ${pinnacle['startAge']} Jahren',
                     style: const TextStyle(
-                      fontSize: 11,
+                      fontSize: 14,
                       color: Color(0xFFFFD700),
                       fontWeight: FontWeight.bold,
                     ),
@@ -748,7 +748,7 @@ extension _Widgets2 on _NumerologyCalculatorScreenState {
                       Text(
                         pinnacle['theme'],
                         style: const TextStyle(
-                          fontSize: 13,
+                          fontSize: 14,
                           color: Colors.white,
                           fontWeight: FontWeight.w600,
                         ),
@@ -822,7 +822,7 @@ extension _Widgets2 on _NumerologyCalculatorScreenState {
                       Text(
                         'Herausforderung $challengeNum · $stage',
                         style: TextStyle(
-                          fontSize: 11,
+                          fontSize: 14,
                           fontWeight: FontWeight.w800,
                           color: color,
                           letterSpacing: 0,
@@ -846,7 +846,7 @@ extension _Widgets2 on _NumerologyCalculatorScreenState {
                             child: Text(
                               challenge['theme'] as String,
                               style: const TextStyle(
-                                fontSize: 13,
+                                fontSize: 14,
                                 color: Colors.white,
                                 fontWeight: FontWeight.w600,
                               ),

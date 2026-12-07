@@ -140,7 +140,7 @@ class _PinnedBannerV2State extends State<PinnedBannerV2> {
                           'Angepinnt',
                           style: TextStyle(
                             color: widget.accent,
-                            fontSize: 9,
+                            fontSize: 12,
                             fontWeight: FontWeight.w700,
                             letterSpacing: 0,
                           ),
@@ -151,7 +151,7 @@ class _PinnedBannerV2State extends State<PinnedBannerV2> {
                             '${_activeIndex + 1}/${_pins.length}',
                             style: TextStyle(
                               color: widget.accent.withValues(alpha: 0.7),
-                              fontSize: 9,
+                              fontSize: 12,
                               fontWeight: FontWeight.w600,
                             ),
                           ),
@@ -165,7 +165,7 @@ class _PinnedBannerV2State extends State<PinnedBannerV2> {
                       overflow: TextOverflow.ellipsis,
                       style: const TextStyle(
                         color: Colors.white,
-                        fontSize: 12,
+                        fontSize: 14,
                         height: 1.3,
                       ),
                     ),

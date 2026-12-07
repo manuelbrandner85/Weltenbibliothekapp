@@ -115,7 +115,7 @@ class _PendulumOracleScreenState extends State<PendulumOracleScreen>
         elevation: 0,
         iconTheme: const IconThemeData(color: _gold),
         title: const Text('Pendel-Orakel',
-            style: TextStyle(color: Colors.white, fontSize: 17)),
+            style: TextStyle(color: Colors.white, fontSize: 16)),
       ),
       body: SafeArea(
         child: SingleChildScrollView(
@@ -127,7 +127,7 @@ class _PendulumOracleScreenState extends State<PendulumOracleScreen>
                 'Formuliere eine Ja/Nein-Frage, atme ruhig und lass das '
                 'Pendel antworten.',
                 style:
-                    TextStyle(color: Colors.white70, fontSize: 13, height: 1.5),
+                    TextStyle(color: Colors.white70, fontSize: 14, height: 1.5),
               ),
               const SizedBox(height: 18),
               TextField(
@@ -220,7 +220,7 @@ class _PendulumOracleScreenState extends State<PendulumOracleScreen>
                 const Text('Letzte Fragen',
                     style: TextStyle(
                         color: Colors.white54,
-                        fontSize: 11,
+                        fontSize: 14,
                         letterSpacing: 0,
                         fontWeight: FontWeight.bold)),
                 const SizedBox(height: 10),
@@ -242,13 +242,13 @@ class _PendulumOracleScreenState extends State<PendulumOracleScreen>
                               maxLines: 2,
                               overflow: TextOverflow.ellipsis,
                               style: const TextStyle(
-                                  color: Colors.white70, fontSize: 13)),
+                                  color: Colors.white70, fontSize: 14)),
                         ),
                         const SizedBox(width: 10),
                         Text(e.answer,
                             style: TextStyle(
                                 color: _answerColor(e.answer),
-                                fontSize: 13,
+                                fontSize: 14,
                                 fontWeight: FontWeight.bold)),
                       ],
                     ),
@@ -260,7 +260,7 @@ class _PendulumOracleScreenState extends State<PendulumOracleScreen>
                 'Wahrsagung.',
                 style: TextStyle(
                     color: Colors.white.withValues(alpha: 0.35),
-                    fontSize: 11,
+                    fontSize: 14,
                     fontStyle: FontStyle.italic),
               ),
             ],

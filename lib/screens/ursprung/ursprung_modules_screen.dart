@@ -274,7 +274,7 @@ class _UrsprungModulesScreenState extends State<UrsprungModulesScreen> {
               _error ?? '',
               textAlign: TextAlign.center,
               style: TextStyle(
-                  color: Colors.white.withValues(alpha: 0.5), fontSize: 12),
+                  color: Colors.white.withValues(alpha: 0.5), fontSize: 14),
             ),
             const SizedBox(height: 16),
             OutlinedButton.icon(
@@ -330,7 +330,7 @@ class _UrsprungModulesScreenState extends State<UrsprungModulesScreen> {
                     const Text(
                       'Gesamtfortschritt',
                       style: TextStyle(
-                        fontSize: 11,
+                        fontSize: 14,
                         fontWeight: FontWeight.w700,
                         letterSpacing: 0,
                         color: _gold,
@@ -362,7 +362,7 @@ class _UrsprungModulesScreenState extends State<UrsprungModulesScreen> {
                   '${(percent * 100).round()}% des Gateway-Pfads beschritten',
                   style: TextStyle(
                     color: Colors.white.withValues(alpha: 0.6),
-                    fontSize: 12,
+                    fontSize: 14,
                   ),
                 ),
                 if (next != null) ...[
@@ -545,7 +545,7 @@ class _UrsprungModulesScreenState extends State<UrsprungModulesScreen> {
                       '$completed/$total',
                       style: TextStyle(
                         color: Colors.white.withValues(alpha: 0.65),
-                        fontSize: 11,
+                        fontSize: 14,
                         fontWeight: FontWeight.w600,
                       ),
                     ),
@@ -641,7 +641,7 @@ class _UrsprungModulesScreenState extends State<UrsprungModulesScreen> {
                           code,
                           style: const TextStyle(
                             color: _gold,
-                            fontSize: 9,
+                            fontSize: 12,
                             fontWeight: FontWeight.w700,
                             letterSpacing: 0,
                           ),
@@ -664,7 +664,7 @@ class _UrsprungModulesScreenState extends State<UrsprungModulesScreen> {
                             'Boss',
                             style: TextStyle(
                               color: Colors.black,
-                              fontSize: 9,
+                              fontSize: 12,
                               fontWeight: FontWeight.w900,
                               letterSpacing: 0,
                             ),
@@ -686,7 +686,7 @@ class _UrsprungModulesScreenState extends State<UrsprungModulesScreen> {
                             'Neu',
                             style: TextStyle(
                               color: Colors.black,
-                              fontSize: 9,
+                              fontSize: 12,
                               fontWeight: FontWeight.w900,
                               letterSpacing: 0.5,
                             ),
@@ -698,7 +698,7 @@ class _UrsprungModulesScreenState extends State<UrsprungModulesScreen> {
                         '+$xp XP',
                         style: TextStyle(
                           color: _gold.withValues(alpha: 0.9),
-                          fontSize: 11,
+                          fontSize: 14,
                           fontWeight: FontWeight.w700,
                         ),
                       ),
@@ -721,7 +721,7 @@ class _UrsprungModulesScreenState extends State<UrsprungModulesScreen> {
                       subtitle,
                       style: TextStyle(
                         color: Colors.white.withValues(alpha: 0.45),
-                        fontSize: 11,
+                        fontSize: 14,
                       ),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
@@ -732,7 +732,7 @@ class _UrsprungModulesScreenState extends State<UrsprungModulesScreen> {
                     statusLabel,
                     style: TextStyle(
                       color: statusColor,
-                      fontSize: 10,
+                      fontSize: 12,
                       fontWeight: FontWeight.w600,
                       letterSpacing: 0.5,
                     ),
@@ -817,7 +817,7 @@ class _BossTestCard extends StatelessWidget {
                       'Boss-Test',
                       style: TextStyle(
                         color: accent,
-                        fontSize: 11,
+                        fontSize: 14,
                         fontWeight: FontWeight.w800,
                         letterSpacing: 0,
                       ),
@@ -937,7 +937,7 @@ class _BossTestScreenState extends State<_BossTestScreen> {
                     child: Text(
                       widget.test.description!,
                       style:
-                          const TextStyle(color: Colors.white70, fontSize: 13),
+                          const TextStyle(color: Colors.white70, fontSize: 14),
                     ),
                   ),
                 for (var i = 0; i < widget.test.questions.length; i++)
@@ -958,7 +958,7 @@ class _BossTestScreenState extends State<_BossTestScreen> {
                       'Abgeben',
                       style: TextStyle(
                         fontWeight: FontWeight.w800,
-                        fontSize: 15,
+                        fontSize: 16,
                         letterSpacing: 0,
                       ),
                     ),
@@ -986,7 +986,7 @@ class _BossTestScreenState extends State<_BossTestScreen> {
             'Frage ${i + 1}/${widget.test.questions.length}',
             style: TextStyle(
               color: _gold.withValues(alpha: 0.7),
-              fontSize: 10,
+              fontSize: 12,
               fontWeight: FontWeight.w700,
               letterSpacing: 0,
             ),
@@ -1036,7 +1036,7 @@ class _BossTestScreenState extends State<_BossTestScreen> {
               child: Text(label,
                   style: TextStyle(
                     color: selected ? Colors.white : Colors.white70,
-                    fontSize: 13,
+                    fontSize: 14,
                   )),
             ),
           ],
@@ -1068,7 +1068,7 @@ class _BossTestScreenState extends State<_BossTestScreen> {
             const SizedBox(height: 12),
             Text(
               '${r.correctCount} von ${r.totalCount} richtig (${r.scorePct}%)',
-              style: const TextStyle(color: Colors.white, fontSize: 15),
+              style: const TextStyle(color: Colors.white, fontSize: 16),
             ),
             if (passed) ...[
               const SizedBox(height: 16),

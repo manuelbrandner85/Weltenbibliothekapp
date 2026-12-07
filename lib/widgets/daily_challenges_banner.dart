@@ -63,7 +63,7 @@ class _DailyChallengesBannerState extends State<DailyChallengesBanner> {
                   'Aufgaben für heute',
                   style: TextStyle(
                     color: Colors.white.withValues(alpha: 0.55),
-                    fontSize: 10,
+                    fontSize: 12,
                     fontWeight: FontWeight.w700,
                     letterSpacing: 0,
                   ),
@@ -78,7 +78,7 @@ class _DailyChallengesBannerState extends State<DailyChallengesBanner> {
                   ),
                   child: Text(
                     '${_items.length}',
-                    style: const TextStyle(color: Colors.white70, fontSize: 10),
+                    style: const TextStyle(color: Colors.white70, fontSize: 12),
                   ),
                 ),
               ],
@@ -170,7 +170,7 @@ class _ChallengeCard extends StatelessWidget {
                         world,
                         style: TextStyle(
                           color: color,
-                          fontSize: 8,
+                          fontSize: 12,
                           fontWeight: FontWeight.w700,
                           letterSpacing: 0,
                         ),
@@ -181,7 +181,7 @@ class _ChallengeCard extends StatelessWidget {
                       '+$xp XP',
                       style: TextStyle(
                         color: color,
-                        fontSize: 11,
+                        fontSize: 14,
                         fontWeight: FontWeight.w700,
                       ),
                     ),
@@ -193,7 +193,7 @@ class _ChallengeCard extends StatelessWidget {
                   overflow: TextOverflow.ellipsis,
                   style: const TextStyle(
                     color: Colors.white,
-                    fontSize: 13,
+                    fontSize: 14,
                     fontWeight: FontWeight.w600,
                     height: 1.3,
                   ),
@@ -205,7 +205,7 @@ class _ChallengeCard extends StatelessWidget {
                     overflow: TextOverflow.ellipsis,
                     style: TextStyle(
                       color: Colors.white.withValues(alpha: 0.55),
-                      fontSize: 10,
+                      fontSize: 12,
                     ),
                   ),
               ],

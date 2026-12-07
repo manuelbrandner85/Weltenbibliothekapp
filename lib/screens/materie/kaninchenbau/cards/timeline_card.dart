@@ -35,7 +35,7 @@ class TimelineCard extends StatelessWidget {
                 'Zeitstrahl',
                 style: TextStyle(
                   color: Colors.white70,
-                  fontSize: 11,
+                  fontSize: 14,
                   letterSpacing: 0,
                   fontWeight: FontWeight.bold,
                 ),
@@ -86,9 +86,9 @@ class TimelineCard extends StatelessWidget {
         contentPadding: EdgeInsets.zero,
         onTap: e.sourceUrl == null ? null : () => openKbUrl(e.sourceUrl!),
         title: Text(e.title,
-            style: const TextStyle(color: Colors.white, fontSize: 13)),
+            style: const TextStyle(color: Colors.white, fontSize: 14)),
         subtitle: Text(e.date ?? '${e.year}',
-            style: TextStyle(color: KbDesign.goldAccent, fontSize: 12)),
+            style: TextStyle(color: KbDesign.goldAccent, fontSize: 14)),
       );
 }
 
@@ -118,7 +118,7 @@ class _TimelineNode extends StatelessWidget {
                 entry.date ?? '${entry.year}',
                 style: TextStyle(
                   color: KbDesign.goldAccent,
-                  fontSize: 22,
+                  fontSize: 20,
                   fontWeight: FontWeight.bold,
                 ),
               ),
@@ -148,7 +148,7 @@ class _TimelineNode extends StatelessWidget {
                   overflow: TextOverflow.ellipsis,
                   style: const TextStyle(
                     color: Colors.white,
-                    fontSize: 12,
+                    fontSize: 14,
                     height: 1.4,
                   ),
                 ),

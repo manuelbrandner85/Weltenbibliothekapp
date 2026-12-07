@@ -188,7 +188,7 @@ class _EconomicIndicatorsScreenState extends State<EconomicIndicatorsScreen> {
         child:
             Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
           _card(Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            const Text('Land', style: TextStyle(color: _kMuted, fontSize: 12)),
+            const Text('Land', style: TextStyle(color: _kMuted, fontSize: 14)),
             const SizedBox(height: 8),
             DropdownButtonFormField<_Country>(
               value: _country,
@@ -240,7 +240,7 @@ class _EconomicIndicatorsScreenState extends State<EconomicIndicatorsScreen> {
                   Expanded(
                       child: Text(_error!,
                           style:
-                              const TextStyle(color: _kAccent, fontSize: 13))),
+                              const TextStyle(color: _kAccent, fontSize: 14))),
                 ]),
                 TextButton(
                     onPressed: _load, child: const Text('Erneut versuchen')),
@@ -270,14 +270,14 @@ class _EconomicIndicatorsScreenState extends State<EconomicIndicatorsScreen> {
     return _card(Row(children: [
       Expanded(
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Text(ind.label, style: const TextStyle(color: _kMuted, fontSize: 12)),
+          Text(ind.label, style: const TextStyle(color: _kMuted, fontSize: 14)),
           const SizedBox(height: 4),
           Text(v.$1,
               style: const TextStyle(
-                  color: _kText, fontSize: 18, fontWeight: FontWeight.bold)),
+                  color: _kText, fontSize: 20, fontWeight: FontWeight.bold)),
         ]),
       ),
-      Text(v.$2, style: const TextStyle(color: _kMuted, fontSize: 12)),
+      Text(v.$2, style: const TextStyle(color: _kMuted, fontSize: 14)),
     ]));
   }
 }

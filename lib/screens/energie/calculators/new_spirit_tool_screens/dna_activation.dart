@@ -155,7 +155,7 @@ class _DnaActivationTrackerScreenState
                 Text(
                   strand['description']!,
                   style: TextStyle(
-                    fontSize: 13,
+                    fontSize: 14,
                     color: Colors.white70,
                   ),
                 ),

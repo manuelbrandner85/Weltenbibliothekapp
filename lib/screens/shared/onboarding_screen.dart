@@ -316,7 +316,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                           page.description,
                           textAlign: TextAlign.center,
                           style: WBType.body.copyWith(
-                            fontSize: 15,
+                            fontSize: 16,
                             height: 1.6,
                             color: Colors.white.withValues(alpha: 0.75),
                           ),

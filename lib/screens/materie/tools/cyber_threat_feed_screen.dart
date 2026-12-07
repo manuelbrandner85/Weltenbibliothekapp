@@ -142,7 +142,7 @@ class _CyberThreatFeedScreenState extends State<CyberThreatFeedScreen> {
               first: 30,
               builder: _tab == 0 ? _victimCard : _c2Card,
               empty: _card(const Text('Keine aktuellen Einträge.',
-                  style: TextStyle(color: _kMuted, fontSize: 13))),
+                  style: TextStyle(color: _kMuted, fontSize: 14))),
             ),
         ]),
       ),
@@ -181,7 +181,7 @@ class _CyberThreatFeedScreenState extends State<CyberThreatFeedScreen> {
                     textAlign: TextAlign.center,
                     style: TextStyle(
                       color: _tab == i ? _kText : _kMuted,
-                      fontSize: 11,
+                      fontSize: 14,
                       fontWeight:
                           _tab == i ? FontWeight.bold : FontWeight.normal,
                     ),
@@ -232,19 +232,19 @@ class _CyberThreatFeedScreenState extends State<CyberThreatFeedScreen> {
             child: Text(group,
                 style: const TextStyle(
                     color: Color(0xFFEB6965),
-                    fontSize: 11,
+                    fontSize: 14,
                     fontWeight: FontWeight.bold)),
           ),
       ]),
       const SizedBox(height: 6),
       Text(
         [activity, country, date].where((e) => e.isNotEmpty).join(' · '),
-        style: const TextStyle(color: _kMuted, fontSize: 11),
+        style: const TextStyle(color: _kMuted, fontSize: 14),
       ),
       if (about.isNotEmpty) ...[
         const SizedBox(height: 6),
         KbExpandableText(about,
-            style: const TextStyle(color: _kMuted, fontSize: 12, height: 1.4)),
+            style: const TextStyle(color: _kMuted, fontSize: 14, height: 1.4)),
       ],
     ]));
   }
@@ -281,7 +281,7 @@ class _CyberThreatFeedScreenState extends State<CyberThreatFeedScreen> {
             child: Text(malware,
                 style: const TextStyle(
                     color: Color(0xFFFF9800),
-                    fontSize: 11,
+                    fontSize: 14,
                     fontWeight: FontWeight.bold)),
           ),
       ]),
@@ -293,7 +293,7 @@ class _CyberThreatFeedScreenState extends State<CyberThreatFeedScreen> {
           asName,
           country,
         ].where((e) => e.isNotEmpty).join(' · '),
-        style: const TextStyle(color: _kMuted, fontSize: 11),
+        style: const TextStyle(color: _kMuted, fontSize: 14),
       ),
     ]));
   }

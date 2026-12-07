@@ -151,7 +151,7 @@ class _TimelineVisualisierungWidgetState
                 kategorie,
                 style: TextStyle(
                   color: isSelected ? Colors.black : Colors.white70,
-                  fontSize: 12,
+                  fontSize: 14,
                   fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
                 ),
               ),
@@ -269,7 +269,7 @@ class _TimelineVisualisierungWidgetState
               DateFormat('dd. MMMM yyyy', 'de_DE').format(ereignis.datum),
               style: TextStyle(
                 color: _getKategorieColor(ereignis.kategorie),
-                fontSize: 12,
+                fontSize: 14,
                 fontWeight: FontWeight.bold,
               ),
             ),
@@ -312,7 +312,7 @@ class _TimelineVisualisierungWidgetState
                   '${(ereignis.relevanz * 100).toStringAsFixed(0)}%',
                   style: const TextStyle(
                     color: Colors.white70,
-                    fontSize: 11,
+                    fontSize: 14,
                   ),
                 ),
               ],
@@ -331,7 +331,7 @@ class _TimelineVisualisierungWidgetState
                     '${ereignis.quellen.length} Quelle${ereignis.quellen.length != 1 ? 'n' : ''}',
                     style: TextStyle(
                       color: Colors.white.withValues(alpha: 0.5),
-                      fontSize: 11,
+                      fontSize: 14,
                     ),
                   ),
                 ],
@@ -377,7 +377,7 @@ class _TimelineVisualisierungWidgetState
                       ereignis.titel,
                       style: const TextStyle(
                         color: Colors.white,
-                        fontSize: 18,
+                        fontSize: 20,
                         fontWeight: FontWeight.bold,
                       ),
                     ),
@@ -386,7 +386,7 @@ class _TimelineVisualisierungWidgetState
                           .format(ereignis.datum),
                       style: TextStyle(
                         color: _getKategorieColor(ereignis.kategorie),
-                        fontSize: 12,
+                        fontSize: 14,
                       ),
                     ),
                   ],
@@ -429,7 +429,7 @@ class _TimelineVisualisierungWidgetState
                           quelle,
                           style: TextStyle(
                             color: Colors.white.withValues(alpha: 0.7),
-                            fontSize: 12,
+                            fontSize: 14,
                           ),
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,

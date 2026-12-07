@@ -122,7 +122,7 @@ class ShareDialog extends StatelessWidget {
             'QR-Code scannen',
             style: TextStyle(
               color: Colors.white,
-              fontSize: 18,
+              fontSize: 20,
               fontWeight: FontWeight.w600,
             ),
           ),
@@ -202,7 +202,7 @@ class ShareDialog extends StatelessWidget {
                     deepLink,
                     style: TextStyle(
                       color: Colors.cyan.shade300,
-                      fontSize: 12,
+                      fontSize: 14,
                     ),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
@@ -238,7 +238,7 @@ class ShareDialog extends StatelessWidget {
           'Plattformen',
           style: TextStyle(
             color: Colors.white,
-            fontSize: 18,
+            fontSize: 20,
             fontWeight: FontWeight.w600,
           ),
         ),
@@ -322,7 +322,7 @@ class ShareDialog extends StatelessWidget {
               label,
               style: TextStyle(
                 color: color,
-                fontSize: 12,
+                fontSize: 14,
                 fontWeight: FontWeight.w600,
               ),
               textAlign: TextAlign.center,

@@ -199,13 +199,13 @@ class _CrystalRitualScreenState extends State<CrystalRitualScreen> {
               Text(c.name,
                   style: const TextStyle(
                       color: Colors.white,
-                      fontSize: 18,
+                      fontSize: 20,
                       fontWeight: FontWeight.w900)),
               Text(
                 [c.chakra, c.element].where((e) => e != null).join(' · '),
                 style: TextStyle(
                     color: c.displayColor,
-                    fontSize: 12,
+                    fontSize: 14,
                     fontWeight: FontWeight.w600),
               ),
               const SizedBox(height: 4),
@@ -213,7 +213,7 @@ class _CrystalRitualScreenState extends State<CrystalRitualScreen> {
                   maxLines: 3,
                   overflow: TextOverflow.ellipsis,
                   style: const TextStyle(
-                      color: Colors.white70, fontSize: 12, height: 1.4)),
+                      color: Colors.white70, fontSize: 14, height: 1.4)),
             ],
           ),
         ),

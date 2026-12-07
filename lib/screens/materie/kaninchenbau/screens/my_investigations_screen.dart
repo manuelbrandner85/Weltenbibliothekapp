@@ -80,7 +80,7 @@ class _MyInvestigationsScreenState extends State<MyInvestigationsScreen> {
               'Noch keine Fälle',
               style: TextStyle(
                 color: Colors.white.withValues(alpha: 0.6),
-                fontSize: 15,
+                fontSize: 16,
               ),
             ),
             const SizedBox(height: 6),
@@ -89,7 +89,7 @@ class _MyInvestigationsScreenState extends State<MyInvestigationsScreen> {
               textAlign: TextAlign.center,
               style: TextStyle(
                 color: Colors.white.withValues(alpha: 0.4),
-                fontSize: 12,
+                fontSize: 14,
                 height: 1.4,
               ),
             ),
@@ -121,7 +121,7 @@ class _MyInvestigationsScreenState extends State<MyInvestigationsScreen> {
                     t.topic,
                     style: const TextStyle(
                       color: Colors.white,
-                      fontSize: 17,
+                      fontSize: 16,
                       fontWeight: FontWeight.w600,
                     ),
                   ),
@@ -139,7 +139,7 @@ class _MyInvestigationsScreenState extends State<MyInvestigationsScreen> {
                       'Geteilt',
                       style: TextStyle(
                         color: KbDesign.goldAccent,
-                        fontSize: 9,
+                        fontSize: 12,
                         fontWeight: FontWeight.w700,
                         letterSpacing: 0,
                       ),
@@ -202,7 +202,7 @@ class _MyInvestigationsScreenState extends State<MyInvestigationsScreen> {
                             p,
                             style: TextStyle(
                               color: Colors.white.withValues(alpha: 0.7),
-                              fontSize: 11,
+                              fontSize: 14,
                             ),
                           ),
                         ))
@@ -227,7 +227,7 @@ class _MyInvestigationsScreenState extends State<MyInvestigationsScreen> {
               df.format(t.createdAt),
               style: TextStyle(
                 color: Colors.white.withValues(alpha: 0.4),
-                fontSize: 11,
+                fontSize: 14,
               ),
             ),
           ],

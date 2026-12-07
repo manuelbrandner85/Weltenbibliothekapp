@@ -121,7 +121,7 @@ class _DomainOsintToolState extends State<DomainOsintTool> {
             const SizedBox(width: 6),
             Text(title,
                 style: TextStyle(
-                    color: color, fontWeight: FontWeight.bold, fontSize: 13)),
+                    color: color, fontWeight: FontWeight.bold, fontSize: 14)),
           ]),
           const SizedBox(height: 10),
           child,
@@ -136,10 +136,10 @@ class _DomainOsintToolState extends State<DomainOsintTool> {
         SizedBox(
             width: 130,
             child: Text(label,
-                style: const TextStyle(color: _kMuted, fontSize: 12))),
+                style: const TextStyle(color: _kMuted, fontSize: 14))),
         Expanded(
             child: Text(value,
-                style: const TextStyle(color: _kText, fontSize: 12))),
+                style: const TextStyle(color: _kText, fontSize: 14))),
       ]),
     );
   }
@@ -149,13 +149,13 @@ class _DomainOsintToolState extends State<DomainOsintTool> {
     return Padding(
       padding: const EdgeInsets.only(top: 6),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        Text(label, style: const TextStyle(color: _kMuted, fontSize: 11)),
+        Text(label, style: const TextStyle(color: _kMuted, fontSize: 14)),
         const SizedBox(height: 4),
         ...items.map((item) => Padding(
               padding: const EdgeInsets.only(bottom: 2),
               child: Text('• $item',
                   style: const TextStyle(
-                      color: _kText, fontSize: 12, fontFamily: 'monospace')),
+                      color: _kText, fontSize: 14, fontFamily: 'monospace')),
             )),
       ]),
     );
@@ -204,7 +204,7 @@ class _DomainOsintToolState extends State<DomainOsintTool> {
             child:
                 Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               const Text('Domain oder URL eingeben',
-                  style: TextStyle(color: _kMuted, fontSize: 12)),
+                  style: TextStyle(color: _kMuted, fontSize: 14)),
               const SizedBox(height: 8),
               TextField(
                 controller: _domainCtrl,
@@ -274,7 +274,7 @@ class _DomainOsintToolState extends State<DomainOsintTool> {
                 Expanded(
                     child: Text(_error!,
                         style: const TextStyle(
-                            color: Color(0xFFEB6965), fontSize: 13))),
+                            color: Color(0xFFEB6965), fontSize: 14))),
               ]),
             ),
           if (whois != null)

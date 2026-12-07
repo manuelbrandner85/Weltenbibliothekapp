@@ -74,7 +74,7 @@ class _DestinyCardScreenState extends State<DestinyCardScreen>
           style: TextStyle(
             color: Colors.white,
             fontWeight: FontWeight.w700,
-            fontSize: 18,
+            fontSize: 20,
           ),
         ),
         leading: IconButton(
@@ -201,7 +201,7 @@ class _DestinyCardScreenState extends State<DestinyCardScreen>
                   'Tippe zum Ziehen',
                   style: TextStyle(
                     color: Colors.white.withValues(alpha: 0.4),
-                    fontSize: 12,
+                    fontSize: 14,
                   ),
                 ),
               ],
@@ -263,7 +263,7 @@ class _DestinyCardScreenState extends State<DestinyCardScreen>
                 style: TextStyle(
                   color: typeColor,
                   fontWeight: FontWeight.w700,
-                  fontSize: 12,
+                  fontSize: 14,
                 ),
               ),
             ),
@@ -275,7 +275,7 @@ class _DestinyCardScreenState extends State<DestinyCardScreen>
               style: const TextStyle(
                 color: Colors.white,
                 fontWeight: FontWeight.w800,
-                fontSize: 18,
+                fontSize: 20,
                 height: 1.3,
               ),
             ),
@@ -298,7 +298,7 @@ class _DestinyCardScreenState extends State<DestinyCardScreen>
                   textAlign: TextAlign.center,
                   style: TextStyle(
                     color: Colors.white.withValues(alpha: 0.7),
-                    fontSize: 13,
+                    fontSize: 14,
                     height: 1.6,
                   ),
                 ),
@@ -383,7 +383,7 @@ class _DestinyCardScreenState extends State<DestinyCardScreen>
                 style: TextStyle(
                   color: typeColor.withValues(alpha: 0.8),
                   fontWeight: FontWeight.w600,
-                  fontSize: 13,
+                  fontSize: 14,
                 ),
               ),
             ],
@@ -393,7 +393,7 @@ class _DestinyCardScreenState extends State<DestinyCardScreen>
             card.messageDe,
             style: TextStyle(
               color: Colors.white.withValues(alpha: 0.6),
-              fontSize: 13,
+              fontSize: 14,
               height: 1.5,
             ),
           ),
@@ -422,7 +422,7 @@ class _DestinyCardScreenState extends State<DestinyCardScreen>
           style: TextStyle(
             color: Colors.white.withValues(alpha: 0.6),
             fontWeight: FontWeight.w700,
-            fontSize: 15,
+            fontSize: 16,
           ),
         ),
         const SizedBox(height: 12),
@@ -459,7 +459,7 @@ class _DestinyCardScreenState extends State<DestinyCardScreen>
                     style: TextStyle(
                       color: Colors.white.withValues(alpha: 0.8),
                       fontWeight: FontWeight.w600,
-                      fontSize: 13,
+                      fontSize: 14,
                     ),
                   ),
                   const SizedBox(height: 2),
@@ -467,7 +467,7 @@ class _DestinyCardScreenState extends State<DestinyCardScreen>
                     dateLabel,
                     style: TextStyle(
                       color: Colors.white.withValues(alpha: 0.35),
-                      fontSize: 11,
+                      fontSize: 14,
                     ),
                   ),
                 ],
@@ -483,7 +483,7 @@ class _DestinyCardScreenState extends State<DestinyCardScreen>
                 GamificationService.cardTypeLabel(card.type),
                 style: TextStyle(
                   color: typeColor.withValues(alpha: 0.8),
-                  fontSize: 10,
+                  fontSize: 12,
                   fontWeight: FontWeight.w600,
                 ),
               ),
