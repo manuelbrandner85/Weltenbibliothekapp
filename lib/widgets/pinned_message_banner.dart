@@ -121,6 +121,7 @@ class _PinnedMessageBannerState extends State<PinnedMessageBanner> {
             ),
           ),
           IconButton(
+            tooltip: 'Schließen',
             icon: const Icon(Icons.close, color: Colors.white70),
             iconSize: utils.iconSizeMd,
             padding: EdgeInsets.zero,

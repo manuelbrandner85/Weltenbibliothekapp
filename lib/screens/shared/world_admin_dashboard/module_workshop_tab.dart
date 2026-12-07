@@ -1047,6 +1047,7 @@ class _ModuleWorkshopTabState extends State<_ModuleWorkshopTab>
               ),
             ),
             IconButton(
+              tooltip: 'Schließen',
               icon: const Icon(Icons.close, size: 16, color: Colors.white38),
               onPressed: () => setState(() => questions.removeAt(i)),
             ),
@@ -1141,6 +1142,7 @@ class _ModuleWorkshopTabState extends State<_ModuleWorkshopTab>
                   ),
                 ),
                 IconButton(
+                  tooltip: 'Schließen',
                   icon:
                       const Icon(Icons.close, size: 16, color: Colors.white38),
                   onPressed: () => setState(() => sources.removeAt(i)),
@@ -2805,6 +2807,7 @@ class _FunctionWorkshopState extends State<_FunctionWorkshop>
                     letterSpacing: 0.8)),
             const Spacer(),
             IconButton(
+              tooltip: 'Aktualisieren',
               icon: const Icon(Icons.refresh, size: 16, color: Colors.white38),
               onPressed: _loadToolApprovals,
             ),
@@ -2863,6 +2866,7 @@ class _FunctionWorkshopState extends State<_FunctionWorkshop>
                   letterSpacing: 0.8)),
           const Spacer(),
           IconButton(
+            tooltip: 'Aktualisieren',
             icon: const Icon(Icons.refresh, size: 16, color: Colors.white38),
             onPressed: _loadToolRequests,
           ),
@@ -3243,10 +3247,12 @@ class _FunctionWorkshopState extends State<_FunctionWorkshop>
             style: const TextStyle(color: Colors.white, fontSize: 13)),
         trailing: Row(mainAxisSize: MainAxisSize.min, children: [
           IconButton(
+            tooltip: 'Bearbeiten',
             icon: const Icon(Icons.edit, size: 16, color: Colors.white54),
             onPressed: () => _editRow(r),
           ),
           IconButton(
+            tooltip: 'Löschen',
             icon: const Icon(Icons.delete_outline,
                 size: 16, color: Colors.redAccent),
             onPressed: () => _deleteRow(r),

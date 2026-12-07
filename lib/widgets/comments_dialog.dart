@@ -126,6 +126,7 @@ class _CommentsDialogState extends State<CommentsDialog> {
                   ),
                 ),
                 IconButton(
+                  tooltip: 'Schließen',
                   icon: const Icon(Icons.close, color: Colors.white70),
                   onPressed: () => Navigator.of(context).pop(),
                 ),

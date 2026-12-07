@@ -885,6 +885,7 @@ class _PowerNetworkMapperScreenState extends State<PowerNetworkMapperScreen>
                         Row(
                           children: [
                             IconButton(
+                              tooltip: 'Zurück',
                               icon: const Icon(Icons.arrow_back,
                                   color: Colors.white),
                               onPressed: () => Navigator.pop(context),
@@ -1193,6 +1194,7 @@ class _PowerNetworkMapperScreenState extends State<PowerNetworkMapperScreen>
                       ),
                     ),
                     IconButton(
+                      tooltip: 'Schließen',
                       icon: const Icon(Icons.close, color: Colors.white),
                       onPressed: () => setState(() => _selectedNodeId = null),
                     ),

@@ -258,6 +258,7 @@ class _FrequencySessionScreenState extends State<FrequencySessionScreen> {
                     ),
                   ),
                   IconButton(
+                    tooltip: 'Schließen',
                     icon: const Icon(Icons.close, color: Colors.white54),
                     onPressed: () => Navigator.pop(context),
                   ),
@@ -331,6 +332,7 @@ class _FrequencySessionScreenState extends State<FrequencySessionScreen> {
         title: '🎵 Frequenz-Sessions',
         actions: [
           IconButton(
+            tooltip: 'Aktualisieren',
             icon: const Icon(Icons.refresh),
             onPressed: _loadSessions,
           ),

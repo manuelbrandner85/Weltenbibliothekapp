@@ -467,6 +467,7 @@ class _PhotoProgressScreenState extends State<PhotoProgressScreen>
                           onPressed: () => _toggleCompare(i),
                         ),
                         IconButton(
+                          tooltip: 'Löschen',
                           icon: const Icon(Icons.delete_outline,
                               color: Colors.white54, size: 20),
                           onPressed: () => _delete(i),

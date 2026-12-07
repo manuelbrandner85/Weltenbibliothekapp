@@ -60,6 +60,7 @@ class _EnergieWorldWrapperState extends State<EnergieWorldWrapper> {
           world: WBWorld.energie,
           title: 'ENERGIE',
           leading: IconButton(
+            tooltip: 'Zurück',
             icon: const Icon(Icons.arrow_back, color: Colors.purple),
             onPressed: () => Navigator.of(context).pop(),
           ),

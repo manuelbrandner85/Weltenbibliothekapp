@@ -211,6 +211,7 @@ class _SpiritUniversalToolScreenState extends State<SpiritUniversalToolScreen>
         backgroundColor: Colors.transparent,
         elevation: 0,
         leading: IconButton(
+          tooltip: 'Zurück',
           icon: const Icon(Icons.arrow_back, color: Colors.white),
           onPressed: () => Navigator.pop(context),
         ),

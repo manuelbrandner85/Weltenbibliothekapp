@@ -368,10 +368,12 @@ class _ChakraScanScreenState extends State<ChakraScanScreen>
           ),
           leading: _currentQ > 0
               ? IconButton(
+                  tooltip: 'Zurück',
                   icon: const Icon(Icons.arrow_back_ios_rounded),
                   onPressed: () => setState(() => _currentQ--),
                 )
               : IconButton(
+                  tooltip: 'Schließen',
                   icon: const Icon(Icons.close_rounded),
                   onPressed: () => setState(() => _step = 0),
                 ),

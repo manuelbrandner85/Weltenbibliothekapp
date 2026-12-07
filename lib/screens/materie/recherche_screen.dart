@@ -187,6 +187,7 @@ class _HistoryTabState extends State<_HistoryTab> {
                 prefixIcon: const Icon(Icons.search, color: _kAccent, size: 18),
                 suffixIcon: _filter.isNotEmpty
                     ? IconButton(
+                        tooltip: 'Leeren',
                         icon: const Icon(
                           Icons.clear,
                           size: 16,

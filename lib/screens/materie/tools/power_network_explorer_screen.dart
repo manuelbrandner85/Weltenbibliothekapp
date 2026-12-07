@@ -418,6 +418,7 @@ class _PowerNetworkExplorerScreenState extends State<PowerNetworkExplorerScreen>
                   suffixIcon: _searchCtrl.text.isEmpty
                       ? null
                       : IconButton(
+                          tooltip: 'Leeren',
                           icon: const Icon(Icons.clear_rounded,
                               color: Colors.white38),
                           onPressed: () {
@@ -717,6 +718,7 @@ class _PowerNetworkExplorerScreenState extends State<PowerNetworkExplorerScreen>
                           style: const TextStyle(
                               color: Colors.white, fontSize: 12))),
                   IconButton(
+                    tooltip: 'Löschen',
                     icon: const Icon(Icons.delete_outline_rounded,
                         color: Colors.redAccent, size: 18),
                     onPressed: () async {

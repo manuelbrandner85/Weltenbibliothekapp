@@ -450,6 +450,7 @@ class _MaterieHomeTabV5State extends State<MaterieHomeTabV5>
                                   style: const TextStyle(
                                       color: Colors.white, fontSize: 13))),
                           IconButton(
+                            tooltip: 'Aktualisieren',
                             icon: const Icon(Icons.refresh,
                                 color: Colors.white, size: 18),
                             onPressed: _loadAll,

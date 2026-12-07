@@ -444,3 +444,40 @@ class WBStatPill extends StatelessWidget {
     );
   }
 }
+
+/// Soft cross-fade between tab bodies (220ms fade + 12px rise).
+/// Wrap `tabs[index]` with it; [index] drives the transition key.
+/// Respects reduce-motion (switches instantly).
+class WBTabSwitcher extends StatelessWidget {
+  const WBTabSwitcher({super.key, required this.index, required this.child});
+
+  final int index;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    final reduce = MediaQuery.maybeDisableAnimationsOf(context) ?? false;
+    return AnimatedSwitcher(
+      duration: reduce ? Duration.zero : const Duration(milliseconds: 220),
+      switchInCurve: WBMotion.enterCurve,
+      switchOutCurve: Curves.easeIn,
+      // Only the incoming tab is laid out at full size; the outgoing one
+      // fades on top without affecting layout.
+      layoutBuilder: (current, previous) => Stack(
+        fit: StackFit.expand,
+        children: [...previous, if (current != null) current],
+      ),
+      transitionBuilder: (child, anim) => FadeTransition(
+        opacity: anim,
+        child: SlideTransition(
+          position: Tween<Offset>(
+            begin: const Offset(0, 0.015),
+            end: Offset.zero,
+          ).animate(anim),
+          child: child,
+        ),
+      ),
+      child: KeyedSubtree(key: ValueKey<int>(index), child: child),
+    );
+  }
+}

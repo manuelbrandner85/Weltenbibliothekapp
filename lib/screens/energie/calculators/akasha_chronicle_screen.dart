@@ -745,6 +745,7 @@ class _AkashaChronicleScreenState extends State<AkashaChronicleScreen>
                         const TextStyle(color: Colors.white54, fontSize: 10)),
                 const SizedBox(width: 4),
                 IconButton(
+                  tooltip: 'Mehr Optionen',
                   icon: const Icon(Icons.more_horiz_rounded,
                       color: Colors.white38, size: 18),
                   padding: EdgeInsets.zero,

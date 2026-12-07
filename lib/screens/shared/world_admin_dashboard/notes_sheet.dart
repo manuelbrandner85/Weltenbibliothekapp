@@ -101,6 +101,7 @@ class _NotesSheetState extends State<_NotesSheet> {
                         fontSize: 16)),
               ),
               IconButton(
+                tooltip: 'Schließen',
                 onPressed: () => Navigator.pop(context),
                 icon: const Icon(Icons.close_rounded, color: Colors.white54),
               ),

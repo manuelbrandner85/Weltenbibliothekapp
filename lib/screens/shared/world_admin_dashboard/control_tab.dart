@@ -414,6 +414,7 @@ class _AnnouncementsPanelState extends State<_AnnouncementsPanel> {
                   style: const TextStyle(color: Colors.white70, fontSize: 12),
                 ),
                 trailing: IconButton(
+                  tooltip: 'Planen',
                   icon:
                       const Icon(Icons.schedule_rounded, color: Colors.white54),
                   onPressed: () async {
@@ -597,6 +598,7 @@ class _AnnouncementsPanelState extends State<_AnnouncementsPanel> {
                     ])),
                 if (!sent)
                   IconButton(
+                    tooltip: 'Löschen',
                     icon: const Icon(Icons.delete_outline_rounded,
                         color: Colors.white30, size: 18),
                     onPressed: () => _delete(id),

@@ -295,6 +295,7 @@ class _NetzwerkGraphWidgetState extends State<NetzwerkGraphWidget> {
                 ),
               ),
               IconButton(
+                tooltip: 'Schließen',
                 icon: const Icon(Icons.close, color: Colors.white70),
                 onPressed: () => setState(() => _selectedAkteur = null),
               ),

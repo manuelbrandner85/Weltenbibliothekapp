@@ -119,6 +119,7 @@ class _UserDetailSheetState extends State<_UserDetailSheet> {
                 ),
               ),
               IconButton(
+                tooltip: 'Schließen',
                 icon: const Icon(Icons.close_rounded, color: Colors.white38),
                 onPressed: () => Navigator.pop(ctx),
               ),

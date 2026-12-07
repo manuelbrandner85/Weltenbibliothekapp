@@ -656,6 +656,7 @@ class _MentorChatScreenState extends State<MentorChatScreen>
         backgroundColor: _bgColor,
         elevation: 0,
         leading: IconButton(
+          tooltip: 'Zurück',
           icon: const Icon(Icons.arrow_back, color: Colors.white),
           onPressed: () => Navigator.pop(context),
         ),

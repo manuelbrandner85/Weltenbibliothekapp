@@ -772,6 +772,7 @@ class _GodChatViewState extends State<_GodChatView> {
       appBar: AppBar(
         backgroundColor: _accent,
         leading: IconButton(
+          tooltip: 'Zurück',
           icon: const Icon(Icons.arrow_back),
           onPressed: widget.onBack,
         ),

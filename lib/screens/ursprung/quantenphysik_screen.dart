@@ -313,12 +313,14 @@ class _QuantenphysikScreenState extends State<QuantenphysikScreen>
             ),
             const Spacer(),
             IconButton(
+              tooltip: 'Entfernen',
               icon: const Icon(Icons.remove_circle_outline, color: _cyan),
               onPressed: _energyLevel > 1
                   ? () => setState(() => _energyLevel--)
                   : null,
             ),
             IconButton(
+              tooltip: 'Hinzufügen',
               icon: const Icon(Icons.add_circle_outline, color: _cyan),
               onPressed: _energyLevel < 6
                   ? () => setState(() => _energyLevel++)

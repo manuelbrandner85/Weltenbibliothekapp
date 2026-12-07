@@ -748,6 +748,7 @@ class _MonthHeader extends StatelessWidget {
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
         IconButton(
+          tooltip: 'Zurück',
           onPressed: onPrev,
           icon: const Icon(Icons.chevron_left, color: Colors.white),
         ),
@@ -760,6 +761,7 @@ class _MonthHeader extends StatelessWidget {
           ),
         ),
         IconButton(
+          tooltip: 'Weiter',
           onPressed: onNext,
           icon: const Icon(Icons.chevron_right, color: Colors.white),
         ),

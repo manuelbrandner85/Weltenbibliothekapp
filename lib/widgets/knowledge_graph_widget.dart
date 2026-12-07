@@ -533,6 +533,7 @@ class NodeDetailSheet extends StatelessWidget {
                   onPressed: onBookmarkToggle,
                 ),
                 IconButton(
+                  tooltip: 'Schließen',
                   icon: Icon(
                     Icons.close,
                     color: Colors.white.withValues(alpha: 0.4),

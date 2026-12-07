@@ -25,6 +25,8 @@ import '../config/wb_design.dart'; // 🎨 Welt-Theme (Feature B)
 import '../config/day_phase.dart';
 import 'profile_settings_screen.dart';
 
+import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
+
 /// 🌍 MATERIE-WELT DASHBOARD — Cinematic Chrome
 ///
 /// Glassmorphic AppBar + Floating Bottom-Nav statt Material-Defaults.
@@ -134,7 +136,12 @@ class _MaterieWorldScreenState extends ConsumerState<MaterieWorldScreen>
                     adminState: adminState,
                     world: 'materie',
                   ),
-                  Expanded(child: tabs[_currentIndex]),
+                  Expanded(
+                    child: WBTabSwitcher(
+                      index: _currentIndex,
+                      child: tabs[_currentIndex],
+                    ),
+                  ),
                 ],
               ),
             ),

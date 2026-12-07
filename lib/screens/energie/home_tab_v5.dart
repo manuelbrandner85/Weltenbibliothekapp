@@ -622,6 +622,7 @@ class _EnergieHomeTabV5State extends State<EnergieHomeTabV5>
                             ),
                           ),
                           IconButton(
+                            tooltip: 'Aktualisieren',
                             icon: const Icon(
                               Icons.refresh,
                               color: Colors.white,

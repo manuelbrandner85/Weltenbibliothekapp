@@ -98,6 +98,7 @@ class _PropagandaDetectorScreenState extends State<PropagandaDetectorScreen>
                 child: Row(
                   children: [
                     IconButton(
+                      tooltip: 'Zurück',
                       icon: const Icon(Icons.arrow_back, color: Colors.white),
                       onPressed: () => Navigator.pop(context),
                     ),

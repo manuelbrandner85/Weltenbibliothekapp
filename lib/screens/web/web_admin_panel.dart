@@ -196,6 +196,7 @@ class _WebAdminPanelState extends State<WebAdminPanel>
           ],
         ),
         leading: IconButton(
+          tooltip: 'Zurück',
           icon: const Icon(Icons.arrow_back_ios_rounded,
               color: Colors.white70, size: 20),
           onPressed: () => Navigator.pop(context),

@@ -291,6 +291,7 @@ class _GlobalSearchSheetState extends State<_GlobalSearchSheet> {
                     )
                   : (_query.isNotEmpty
                       ? IconButton(
+                          tooltip: 'Leeren',
                           icon: const Icon(Icons.clear_rounded,
                               color: Colors.white54, size: 18),
                           onPressed: () {

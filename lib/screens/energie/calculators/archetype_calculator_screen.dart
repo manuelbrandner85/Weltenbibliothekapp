@@ -136,6 +136,7 @@ class _ArchetypeCalculatorScreenState extends State<ArchetypeCalculatorScreen>
         world: WBWorld.energie,
         title: 'ARCHETYPEN-ANALYSE',
         leading: IconButton(
+          tooltip: 'Zurück',
           icon: const Icon(Icons.arrow_back, color: Colors.white),
           onPressed: () => Navigator.pop(context),
         ),

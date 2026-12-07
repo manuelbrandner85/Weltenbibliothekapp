@@ -1324,6 +1324,7 @@ class _AuditLogTabState extends State<_AuditLogTab> {
                   constraints:
                       const BoxConstraints(minWidth: 36, minHeight: 36)),
             IconButton(
+                tooltip: 'Aktualisieren',
                 icon: Icon(Icons.refresh, color: widget.accent),
                 onPressed: _load,
                 iconSize: 20,

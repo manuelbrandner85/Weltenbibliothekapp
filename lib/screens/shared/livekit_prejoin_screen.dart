@@ -166,6 +166,7 @@ class _LiveKitPreJoinScreenState extends State<LiveKitPreJoinScreen>
                     ),
                   ),
                   IconButton(
+                    tooltip: 'Schließen',
                     onPressed: _cancel,
                     icon: Icon(Icons.close_rounded,
                         color: WbDesign.textTertiary, size: 22),

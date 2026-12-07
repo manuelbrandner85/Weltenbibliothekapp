@@ -410,6 +410,7 @@ class _KnowledgeGraphScreenState extends State<KnowledgeGraphScreen>
           prefixIcon: Icon(Icons.search, color: _accent.withValues(alpha: 0.7)),
           suffixIcon: _searchQuery.isNotEmpty
               ? IconButton(
+                  tooltip: 'Leeren',
                   icon: const Icon(Icons.clear, color: Colors.white54),
                   onPressed: () {
                     _searchCtrl.clear();

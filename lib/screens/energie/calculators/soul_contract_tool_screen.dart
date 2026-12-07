@@ -800,6 +800,7 @@ class _HistoryTabState extends State<_HistoryTab> {
                     ),
                   ),
                   IconButton(
+                    tooltip: 'Löschen',
                     icon: const Icon(Icons.delete_outline,
                         color: Colors.white38, size: 20),
                     onPressed: () => _delete(r['id'] as String),

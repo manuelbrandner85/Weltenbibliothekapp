@@ -159,6 +159,7 @@ class TelegramChannelsWidget extends StatelessWidget {
         ],
       ),
       trailing: IconButton(
+        tooltip: 'Öffnen',
         icon: const Icon(Icons.open_in_new, color: Colors.cyan),
         onPressed: () => _openTelegramChannel(link),
       ),

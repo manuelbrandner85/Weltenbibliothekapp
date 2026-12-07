@@ -81,6 +81,7 @@ class VideoPreviewWidget extends StatelessWidget {
 
           // Remove Button
           IconButton(
+            tooltip: 'Schließen',
             icon: const Icon(Icons.close, color: Colors.white, size: 20),
             onPressed: onRemove,
           ),
@@ -191,6 +192,7 @@ class _GifPickerWidgetState extends State<GifPickerWidget> {
               ),
               const Spacer(),
               IconButton(
+                tooltip: 'Schließen',
                 icon: const Icon(Icons.close, color: Colors.white),
                 onPressed: () => Navigator.pop(context),
               ),

@@ -116,6 +116,7 @@ class _MessageSearchWidgetState extends State<MessageSearchWidget> {
                   ),
                 ),
                 IconButton(
+                  tooltip: 'Schließen',
                   icon: const Icon(Icons.close, color: Colors.white70),
                   onPressed: widget.onClose,
                 ),

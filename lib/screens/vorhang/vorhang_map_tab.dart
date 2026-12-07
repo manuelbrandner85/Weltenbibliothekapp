@@ -467,6 +467,7 @@ class _VorhangMapTabState extends State<VorhangMapTab>
                     );
                   }),
                   IconButton(
+                    tooltip: 'Schließen',
                     icon: const Icon(Icons.close, color: Colors.white54),
                     onPressed: _deselect,
                   ),

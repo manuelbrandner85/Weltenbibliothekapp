@@ -325,6 +325,7 @@ class _ChakraHistoryScreenState extends State<ChakraHistoryScreen> {
                     letterSpacing: 2)),
             const Spacer(),
             IconButton(
+              tooltip: 'Schließen',
               icon: const Icon(Icons.close, color: Colors.white60, size: 18),
               onPressed: () => setState(() {
                 _compareA = null;

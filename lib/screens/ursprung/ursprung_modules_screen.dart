@@ -226,6 +226,7 @@ class _UrsprungModulesScreenState extends State<UrsprungModulesScreen> {
         world: WBWorld.ursprung,
         title: 'URSPRUNG MODULE',
         leading: IconButton(
+          tooltip: 'Zurück',
           icon: const Icon(Icons.arrow_back, color: _gold),
           onPressed: () => Navigator.of(context).pop(),
         ),
@@ -406,6 +407,7 @@ class _UrsprungModulesScreenState extends State<UrsprungModulesScreen> {
                   Icon(Icons.search, color: _gold.withValues(alpha: 0.7)),
               suffixIcon: _searchQuery.isNotEmpty
                   ? IconButton(
+                      tooltip: 'Schließen',
                       icon: Icon(Icons.close,
                           color: _gold.withValues(alpha: 0.7)),
                       onPressed: () {

@@ -343,6 +343,7 @@ class _IChingOracleScreenState extends State<IChingOracleScreen>
         ),
         actions: [
           IconButton(
+            tooltip: 'Verlauf',
             icon: const Icon(Icons.history, color: _gold),
             onPressed: () => setState(() => _phase = _Phase.journal),
           ),
@@ -882,6 +883,7 @@ class _IChingOracleScreenState extends State<IChingOracleScreen>
         children: [
           Row(children: [
             IconButton(
+              tooltip: 'Zurück',
               icon: const Icon(Icons.arrow_back, color: Colors.white),
               onPressed: () => setState(() => _phase = _Phase.idle),
             ),

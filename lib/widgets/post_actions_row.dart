@@ -220,6 +220,7 @@ class _PostActionsRowState extends State<PostActionsRow> {
       children: [
         // Like Button
         IconButton(
+          tooltip: 'Gefällt mir',
           icon: Icon(Icons.thumb_up_outlined, size: responsive.iconSizeMd),
           color: Colors.grey,
           onPressed: _likePost,
@@ -232,6 +233,7 @@ class _PostActionsRowState extends State<PostActionsRow> {
 
         // Comment Button
         IconButton(
+          tooltip: 'Kommentieren',
           icon: Icon(Icons.comment_outlined, size: responsive.iconSizeMd),
           color: Colors.grey,
           onPressed: _showComments,
@@ -244,6 +246,7 @@ class _PostActionsRowState extends State<PostActionsRow> {
 
         // Share Button
         IconButton(
+          tooltip: 'Teilen',
           icon: Icon(Icons.share_outlined, size: responsive.iconSizeMd),
           color: Colors.grey,
           onPressed: _sharePost,

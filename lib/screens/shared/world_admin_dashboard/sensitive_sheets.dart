@@ -142,6 +142,7 @@ class _ImpersonationViewState extends State<_ImpersonationView> {
               ),
             ),
             IconButton(
+              tooltip: 'Schließen',
               icon: const Icon(Icons.close_rounded,
                   color: Colors.white54, size: 18),
               onPressed: () => Navigator.pop(context),
@@ -451,6 +452,7 @@ class _LinkedAccountsViewState extends State<_LinkedAccountsView> {
             ),
           ),
           IconButton(
+            tooltip: 'Schließen',
             icon: const Icon(Icons.close_rounded,
                 color: Colors.white54, size: 18),
             onPressed: () => Navigator.pop(context),
@@ -474,6 +476,7 @@ class _LinkedAccountsViewState extends State<_LinkedAccountsView> {
             ),
           ),
           IconButton(
+            tooltip: 'Aktualisieren',
             icon: Icon(Icons.refresh_rounded,
                 color: widget.accentBright, size: 18),
             onPressed: _load,

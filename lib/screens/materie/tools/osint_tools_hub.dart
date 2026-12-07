@@ -670,10 +670,12 @@ class _OsintWebViewScreenState extends State<_OsintWebViewScreen> {
         ]),
         actions: [
           IconButton(
+            tooltip: 'Aktualisieren',
             icon: const Icon(Icons.refresh_rounded, size: 20),
             onPressed: () => _ctrl.reload(),
           ),
           IconButton(
+            tooltip: 'Zurück',
             icon: const Icon(Icons.arrow_back_ios_rounded, size: 18),
             onPressed: () async {
               if (await _ctrl.canGoBack()) _ctrl.goBack();
@@ -875,6 +877,7 @@ class _OsintHistoryScreenState extends State<_OsintHistoryScreen> {
                               onPressed: () => _star(e),
                             ),
                             IconButton(
+                              tooltip: 'Kopieren',
                               icon: const Icon(Icons.copy_rounded,
                                   color: Colors.white38, size: 18),
                               onPressed: () {

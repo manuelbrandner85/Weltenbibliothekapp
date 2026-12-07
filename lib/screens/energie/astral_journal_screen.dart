@@ -489,6 +489,7 @@ class _AstralJournalScreenState extends State<AstralJournalScreen>
               child: Row(
                 children: [
                   IconButton(
+                    tooltip: 'Zurück',
                     icon: const Icon(Icons.arrow_back_ios_new_rounded,
                         color: Colors.white70, size: 20),
                     onPressed: () => Navigator.of(context).pop(),
@@ -657,6 +658,7 @@ class _AstralJournalScreenState extends State<AstralJournalScreen>
                   child: Row(
                     children: [
                       IconButton(
+                        tooltip: 'Entfernen',
                         icon: const Icon(Icons.remove_rounded,
                             color: Colors.white54, size: 20),
                         onPressed: () => setState(
@@ -675,6 +677,7 @@ class _AstralJournalScreenState extends State<AstralJournalScreen>
                       ),
                       const SizedBox(width: 8),
                       IconButton(
+                        tooltip: 'Hinzufügen',
                         icon: const Icon(Icons.add_rounded,
                             color: Colors.white54, size: 20),
                         onPressed: () => setState(() => _durationMin += 5),

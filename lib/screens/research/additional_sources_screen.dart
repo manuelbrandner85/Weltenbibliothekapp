@@ -738,10 +738,12 @@ class _SourceWebViewScreenState extends State<_SourceWebViewScreen> {
             onPressed: _toggleTranslate,
           ),
           IconButton(
+            tooltip: 'Aktualisieren',
             icon: const Icon(Icons.refresh, color: Colors.white70),
             onPressed: () => _controller.reload(),
           ),
           IconButton(
+            tooltip: 'Im Browser öffnen',
             icon: const Icon(Icons.open_in_browser, color: Colors.white70),
             onPressed: _openExternal,
           ),

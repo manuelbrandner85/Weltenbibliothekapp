@@ -26,6 +26,8 @@ import '../config/wb_design.dart'; // 🎨 Welt-Theme (Feature B)
 import '../config/day_phase.dart';
 import 'profile_settings_screen.dart';
 
+import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
+
 /// 🌍 ENERGIE-WELT DASHBOARD — Cinematic Chrome
 ///
 /// Glassmorphic AppBar + Floating Bottom-Nav statt Material-Defaults.
@@ -158,7 +160,12 @@ class _EnergieWorldScreenState extends ConsumerState<EnergieWorldScreen>
                     adminState: adminState,
                     world: 'energie',
                   ),
-                  Expanded(child: tabs[activeIndex]),
+                  Expanded(
+                    child: WBTabSwitcher(
+                      index: activeIndex,
+                      child: tabs[activeIndex],
+                    ),
+                  ),
                 ],
               ),
             ),

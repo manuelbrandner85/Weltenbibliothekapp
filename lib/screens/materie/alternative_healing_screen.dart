@@ -150,6 +150,7 @@ class _AlternativeHealingScreenState extends State<AlternativeHealingScreen>
         title: '💚 Alternative Gesundheit',
         actions: [
           IconButton(
+            tooltip: 'Aktualisieren',
             icon: const Icon(Icons.refresh),
             onPressed: () {
               _load();

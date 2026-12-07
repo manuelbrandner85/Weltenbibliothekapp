@@ -115,6 +115,7 @@ class _MessageEditWidgetState extends State<MessageEditWidget> {
               const Spacer(),
               // Cancel Button
               IconButton(
+                tooltip: 'Schließen',
                 icon: const Icon(Icons.close, color: Colors.white70),
                 onPressed: _isSaving ? null : widget.onCancel,
                 iconSize: 20,

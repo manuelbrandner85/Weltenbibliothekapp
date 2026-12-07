@@ -113,6 +113,7 @@ class _ArtifactCollectionScreenState extends State<ArtifactCollectionScreen>
           ),
         ),
         leading: IconButton(
+          tooltip: 'Zurück',
           icon: const Icon(Icons.arrow_back_ios, color: Colors.white, size: 20),
           onPressed: () => Navigator.pop(context),
         ),

@@ -575,6 +575,7 @@ class _MeditationTimerScreenState extends State<MeditationTimerScreen>
               ],
             ),
             leading: IconButton(
+              tooltip: 'Zurück',
               icon: const Icon(Icons.arrow_back_ios_new, color: Colors.white70),
               onPressed: () => Navigator.pop(context),
             ),
@@ -1253,6 +1254,7 @@ class _PersonalCard extends StatelessWidget {
                 ),
               ),
               IconButton(
+                tooltip: 'Löschen',
                 icon: const Icon(Icons.delete_outline,
                     color: Colors.white38, size: 20),
                 onPressed: () => showDialog(

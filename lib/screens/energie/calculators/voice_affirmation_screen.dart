@@ -337,6 +337,7 @@ class _VoiceAffirmationScreenState extends State<VoiceAffirmationScreen> {
           ),
         ),
         IconButton(
+          tooltip: 'Löschen',
           icon: const Icon(Icons.delete_outline, color: Colors.white38),
           onPressed: () => _delete(a),
         ),

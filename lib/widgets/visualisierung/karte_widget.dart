@@ -327,6 +327,7 @@ class _KarteWidgetState extends State<KarteWidget> {
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   IconButton(
+                    tooltip: 'Vergrößern',
                     icon: const Icon(Icons.zoom_in, color: Colors.white),
                     onPressed: () {
                       final newZoom =
@@ -336,6 +337,7 @@ class _KarteWidgetState extends State<KarteWidget> {
                     },
                   ),
                   IconButton(
+                    tooltip: 'Verkleinern',
                     icon: const Icon(Icons.zoom_out, color: Colors.white),
                     onPressed: () {
                       final newZoom =
@@ -345,6 +347,7 @@ class _KarteWidgetState extends State<KarteWidget> {
                     },
                   ),
                   IconButton(
+                    tooltip: 'Mein Standort',
                     icon: const Icon(Icons.my_location, color: Colors.white),
                     onPressed: () {
                       _mapController.move(_center, widget.initialZoom);
@@ -411,6 +414,7 @@ class _KarteWidgetState extends State<KarteWidget> {
                 ),
               ),
               IconButton(
+                tooltip: 'Schließen',
                 icon: const Icon(Icons.close, color: Colors.white70),
                 onPressed: () => setState(() => _selectedStandort = null),
               ),

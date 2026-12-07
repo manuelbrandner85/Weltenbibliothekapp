@@ -1552,6 +1552,7 @@ class _UsersTabState extends State<_UsersTab> {
                       const Icon(Icons.search_rounded, color: Colors.white38),
                   suffixIcon: _search.isNotEmpty
                       ? IconButton(
+                          tooltip: 'Leeren',
                           icon: const Icon(Icons.clear_rounded,
                               color: Colors.white38),
                           onPressed: () => setState(() {

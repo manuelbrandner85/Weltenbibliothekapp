@@ -236,6 +236,7 @@ class _VorhangModulesScreenState extends State<VorhangModulesScreen>
         world: WBWorld.vorhang,
         title: 'VORHANG MODULE',
         leading: IconButton(
+          tooltip: 'Zurück',
           icon: const Icon(Icons.arrow_back, color: _gold),
           onPressed: () => Navigator.of(context).pop(),
         ),
@@ -561,6 +562,7 @@ class _VorhangModulesScreenState extends State<VorhangModulesScreen>
         prefixIcon: Icon(Icons.search, color: _gold.withValues(alpha: 0.7)),
         suffixIcon: _searchQuery.isNotEmpty
             ? IconButton(
+                tooltip: 'Schließen',
                 icon: Icon(
                   Icons.close,
                   color: _gold.withValues(alpha: 0.7),

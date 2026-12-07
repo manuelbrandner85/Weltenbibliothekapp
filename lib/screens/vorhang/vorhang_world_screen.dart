@@ -12,7 +12,6 @@ import '../shared/stats_dashboard_screen.dart';
 import '../../widgets/admin_dashboard_button.dart';
 import '../../services/haptic_service.dart';
 import '../../features/admin/state/admin_state.dart';
-import '../../theme/wb_cinematic_tokens.dart';
 import '../../widgets/cinematic/wb_glass_app_bar.dart';
 import '../../widgets/cinematic/wb_floating_nav.dart';
 import '../../widgets/cinematic/wb_vignette.dart';
@@ -25,6 +24,8 @@ import '../../widgets/responsive_web_container.dart';
 import '../../widgets/onboarding/world_coachmarks.dart';
 import '../../config/wb_design.dart'; // 🎨 Welt-Theme (Feature B)
 import '../../config/day_phase.dart';
+
+import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
 
 /// 🎭 VORHANG-WELT DASHBOARD — Cinematic Chrome
 ///
@@ -134,7 +135,10 @@ class _VorhangWorldScreenState extends ConsumerState<VorhangWorldScreen>
                   // Responsive: keep tab content centered + width-bounded on
                   // tablet/desktop; phones (<= 600 px) render unchanged.
                   Expanded(
-                    child: ResponsiveWebContainer(child: tabs[_currentIndex]),
+                    child: WBTabSwitcher(
+                      index: _currentIndex,
+                      child: ResponsiveWebContainer(child: tabs[_currentIndex]),
+                    ),
                   ),
                 ],
               ),

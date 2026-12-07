@@ -951,6 +951,7 @@ class _JourneysSubTabState extends State<_JourneysSubTab> {
                       ),
                     ),
                     IconButton(
+                      tooltip: 'Löschen',
                       icon: const Icon(Icons.delete_outline,
                           color: Colors.white38, size: 20),
                       onPressed: () => _delete(r['id'] as String),
@@ -1186,6 +1187,7 @@ class _PowerAnimalsSubTabState extends State<_PowerAnimalsSubTab> {
                         ),
                       ),
                       IconButton(
+                        tooltip: 'Löschen',
                         icon: const Icon(Icons.delete_outline,
                             color: Colors.white38, size: 20),
                         onPressed: () => _delete(r['id'] as String),
@@ -1352,6 +1354,7 @@ class _PowerAnimalEditorSheetState extends State<_PowerAnimalEditorSheet> {
                         fontSize: 16)),
                 const Spacer(),
                 IconButton(
+                  tooltip: 'Schließen',
                   icon: const Icon(Icons.close, color: Colors.white54),
                   onPressed: () => Navigator.pop(context, false),
                 ),
@@ -1667,6 +1670,7 @@ class _GuideDetailSheet extends StatelessWidget {
                 ),
               ),
               IconButton(
+                tooltip: 'Schließen',
                 icon: const Icon(Icons.close, color: Colors.white54),
                 onPressed: () => Navigator.pop(context),
               ),

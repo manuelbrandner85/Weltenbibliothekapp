@@ -457,6 +457,7 @@ class _UrsprungMapTabState extends State<UrsprungMapTab>
                     );
                   }),
                   IconButton(
+                    tooltip: 'Schließen',
                     icon: const Icon(Icons.close, color: Colors.white54),
                     onPressed: _deselect,
                   ),

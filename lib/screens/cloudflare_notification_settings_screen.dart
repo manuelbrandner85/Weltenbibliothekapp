@@ -105,6 +105,7 @@ class _CloudflareNotificationSettingsScreenState
         title: '🔔 Push-Benachrichtigungen',
         actions: [
           IconButton(
+            tooltip: 'Aktualisieren',
             icon: const Icon(Icons.refresh),
             onPressed: _loadSettings,
           ),

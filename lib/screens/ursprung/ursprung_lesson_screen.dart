@@ -253,6 +253,7 @@ class _UrsprungLessonScreenState extends State<UrsprungLessonScreen> {
               ? '${_module!['module_code']} · ${_module!['title']}'
               : 'LEKTION',
           leading: IconButton(
+            tooltip: 'Zurück',
             icon: const Icon(Icons.arrow_back, color: _gold),
             onPressed: () => Navigator.of(context).pop(),
           ),
@@ -869,6 +870,7 @@ class _UrsprungLessonScreenState extends State<UrsprungLessonScreen> {
               ),
               const Spacer(),
               IconButton(
+                tooltip: 'Aktualisieren',
                 onPressed: _loadingVideos
                     ? null
                     : () {

@@ -253,6 +253,7 @@ class _ImageGalleryFullscreenState extends State<ImageGalleryFullscreen> {
           ],
         ),
         leading: IconButton(
+          tooltip: 'Schließen',
           icon: const Icon(Icons.close),
           onPressed: () => Navigator.of(context).pop(),
         ),

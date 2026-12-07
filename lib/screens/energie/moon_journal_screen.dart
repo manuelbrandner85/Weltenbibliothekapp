@@ -328,6 +328,7 @@ class _MoonJournalScreenState extends State<MoonJournalScreen>
                 child: Row(
                   children: [
                     IconButton(
+                      tooltip: 'Zurück',
                       icon: const Icon(Icons.arrow_back_ios_new_rounded,
                           color: Colors.white70, size: 20),
                       onPressed: () => Navigator.of(context).pop(),

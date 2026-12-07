@@ -648,6 +648,7 @@ class _VersionWatcherScreenState extends State<VersionWatcherScreen>
                         fontSize: 12,
                         fontWeight: FontWeight.w600))),
             IconButton(
+              tooltip: 'Schließen',
               icon: const Icon(Icons.close_rounded,
                   color: Colors.white54, size: 16),
               onPressed: () => setState(() => _diff = null),
@@ -781,6 +782,7 @@ class _VersionWatcherScreenState extends State<VersionWatcherScreen>
                             },
                           ),
                           IconButton(
+                            tooltip: 'Löschen',
                             icon: const Icon(Icons.delete_outline_rounded,
                                 color: Colors.redAccent, size: 16),
                             onPressed: () async {

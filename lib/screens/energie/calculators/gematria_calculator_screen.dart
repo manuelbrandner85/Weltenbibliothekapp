@@ -171,6 +171,7 @@ class _GematriaCalculatorScreenState extends State<GematriaCalculatorScreen>
           ),
         ),
         leading: IconButton(
+          tooltip: 'Zurück',
           icon: const Icon(Icons.arrow_back, color: Colors.white),
           onPressed: () => Navigator.pop(context),
         ),
@@ -1893,6 +1894,7 @@ class _GematriaCalculatorScreenState extends State<GematriaCalculatorScreen>
                 ),
               ),
               IconButton(
+                tooltip: 'Löschen',
                 onPressed: () => _deleteCalculation(calc['id']),
                 icon: const Icon(Icons.delete_outline,
                     color: Colors.red, size: 20),
@@ -3244,6 +3246,7 @@ class _GematriaCalculatorScreenState extends State<GematriaCalculatorScreen>
                                     ),
                                   ),
                                   IconButton(
+                                    tooltip: 'Löschen',
                                     icon: const Icon(Icons.delete_outline,
                                         size: 18),
                                     color: Colors.white30,

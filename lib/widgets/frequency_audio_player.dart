@@ -328,6 +328,7 @@ class _FrequencyAudioPlayerState extends State<FrequencyAudioPlayer>
                     // Stop Button
                     if (_isPlaying)
                       IconButton(
+                        tooltip: 'Stopp',
                         iconSize: 36,
                         icon: Icon(
                           Icons.stop_circle,

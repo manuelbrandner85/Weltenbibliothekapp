@@ -1812,6 +1812,7 @@ class _GuidedMeditationsScreenState extends State<GuidedMeditationsScreen> {
         title: '🧘 Geführte Meditationen',
         actions: [
           IconButton(
+            tooltip: 'Favorit entfernen',
             icon: const Icon(Icons.favorite),
             onPressed: () {
               // Show favorites
@@ -5377,6 +5378,7 @@ class _MoonCalendarScreenState extends State<MoonCalendarScreen> {
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
           IconButton(
+            tooltip: 'Zurück',
             icon: const Icon(Icons.chevron_left, color: Colors.white),
             onPressed: () {
               setState(() {
@@ -5396,6 +5398,7 @@ class _MoonCalendarScreenState extends State<MoonCalendarScreen> {
             ),
           ),
           IconButton(
+            tooltip: 'Weiter',
             icon: const Icon(Icons.chevron_right, color: Colors.white),
             onPressed: () {
               setState(() {

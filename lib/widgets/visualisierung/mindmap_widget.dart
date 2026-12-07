@@ -119,6 +119,7 @@ class _MindmapWidgetState extends State<MindmapWidget> {
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
         IconButton(
+          tooltip: 'Vergrößern',
           icon: const Icon(Icons.zoom_in, color: Colors.white),
           onPressed: () {
             // FIX v5.28.0: Zoom mit Matrix4.diagonal3Values statt deprecated scale()
@@ -128,6 +129,7 @@ class _MindmapWidgetState extends State<MindmapWidget> {
           },
         ),
         IconButton(
+          tooltip: 'Verkleinern',
           icon: const Icon(Icons.zoom_out, color: Colors.white),
           onPressed: () {
             // FIX v5.28.0: Zoom mit Matrix4.diagonal3Values statt deprecated scale()
@@ -137,6 +139,7 @@ class _MindmapWidgetState extends State<MindmapWidget> {
           },
         ),
         IconButton(
+          tooltip: 'Zentrieren',
           icon: const Icon(Icons.center_focus_strong, color: Colors.white),
           onPressed: () {
             _transformationController.value = Matrix4.identity();
@@ -338,6 +341,7 @@ class _MindmapWidgetState extends State<MindmapWidget> {
                 ),
               ),
               IconButton(
+                tooltip: 'Schließen',
                 icon: const Icon(Icons.close, color: Colors.white70),
                 onPressed: () => setState(() => _selectedKnotenId = null),
               ),
