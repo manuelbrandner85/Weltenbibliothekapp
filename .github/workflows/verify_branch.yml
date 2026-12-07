@@ -134,6 +134,12 @@ jobs:
           flutter test test_shots > shots.txt 2>&1 && rc=0 || rc=$?
           [ $rc = 0 ] || grep -E 'Error|Exception|rror:' shots.txt | head -n 8 | sed 's/^ */::error::/'
           exit $rc
+      - name: Uebersicht der Hauptseiten (nur zum Ansehen)
+        shell: bash
+        run: |
+          timeout 600 flutter test test_shots/survey.dart > survey.txt 2>&1 || true
+          grep -E 'Error:|rror •' survey.txt | head -n 8 | sed 's/^ */::warning::/' || true
+          tail -n 60 survey.txt
       - uses: actions/upload-artifact@v4
         with:
           name: shots
