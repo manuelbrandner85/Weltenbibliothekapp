@@ -238,6 +238,9 @@ void main() {
     'pendulum_oracle': () => const s47.PendulumOracleScreen(),
     'relationship_numerology': () => const s48.RelationshipNumerologyScreen(),
     'runes_oracle': () => const s49.RunesOracleScreen(),
+    'runes_oracle_result': () => const s49.RunesOracleScreen(),
+    'tarot_oracle_result': () => const s58.TarotOracleScreen(),
+    'birth_chart_360_result': () => const s18.BirthChart360Screen(),
     'sacred_geometry_constructor': () => const s50.SacredGeometryConstructorScreen(),
     'sacred_symbols': () => const s51.SacredSymbolsScreen(),
     'shamanic_guided_journey': () => const s52.ShamanicGuidedJourneyScreen(),
@@ -422,6 +425,22 @@ void main() {
         await tester.runAsync(
             () => Future<void>.delayed(const Duration(milliseconds: 250)));
         await tester.pump(const Duration(milliseconds: 500));
+      }
+      if (name.endsWith('_result')) {
+        // Opens the result: the first spread, or the disc below the form.
+        final spread = find.ancestor(
+            of: find.byType(AnimatedContainer), matching: find.byType(InkWell));
+        if (name.contains('oracle')) {
+          await tester.tap(spread.first, warnIfMissed: false);
+        } else {
+          await tester.drag(
+              find.byType(Scrollable).first, const Offset(0, -260));
+        }
+        for (var i = 0; i < 8; i++) {
+          await tester.runAsync(
+              () => Future<void>.delayed(const Duration(milliseconds: 250)));
+          await tester.pump(const Duration(milliseconds: 500));
+        }
       }
       await tester.runAsync(() async {
         final box =
