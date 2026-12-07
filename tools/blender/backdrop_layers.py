@@ -35,25 +35,25 @@ PLATE_D = 30.0
 # (u0, v0, u1, v1) and depth range; turb: turbulence strength.
 SCENES = {
     "world_materie": dict(
-        light=((0.35, 0.95), "#7FC4FF", 2500), haze=0.004,
-        dust=(["#9CD2FF", "#E2F2FF", "#4FA8FF"], 260, (0.0, 0.25, 1.0, 1.0), (3.0, 16.0)),
-        turb=1.2, spark=(0.004, 0.014), strength=2.5),
+        light=((0.35, 0.95), "#7FC4FF", 2500), haze=0.0024,
+        dust=(["#9CD2FF", "#E2F2FF", "#4FA8FF"], 156, (0.0, 0.25, 1.0, 1.0), (3.0, 16.0)),
+        turb=1.2, spark=(0.004, 0.014), strength=1.75),
     "world_energie": dict(
-        light=((0.62, 0.06), "#FFB8E8", 6000), haze=0.004,
-        dust=(["#FF8FCB", "#F5B8FF", "#FFD6EC", "#C48BFF"], 260, (0.3, 0.4, 0.85, 1.0), (4.0, 16.0)),
-        turb=1.6, spark=(0.003, 0.012), strength=3.0),
+        light=((0.62, 0.06), "#FFB8E8", 6000), haze=0.0024,
+        dust=(["#FF8FCB", "#F5B8FF", "#FFD6EC", "#C48BFF"], 156, (0.3, 0.4, 0.85, 1.0), (4.0, 16.0)),
+        turb=1.6, spark=(0.003, 0.012), strength=2.1),
     "world_vorhang": dict(
-        light=((0.0, 0.18), "#FFD58A", 9000), haze=0.014,
-        dust=(["#FFE2A8", "#FFF1D2", "#E8B860"], 700, (0.0, 0.0, 1.0, 1.0), (3.0, 14.0)),
+        light=((0.0, 0.18), "#FFD58A", 9000), haze=0.0084,
+        dust=(["#FFE2A8", "#FFF1D2", "#E8B860"], 420, (0.0, 0.0, 1.0, 1.0), (3.0, 14.0)),
         turb=0.8, spark=(0.003, 0.009), strength=0, lit=True),
     "world_ursprung": dict(
-        light=((0.5, 0.19), "#8BFFF0", 5000), haze=0.004,
-        dust=(["#7FFFEA", "#C8FFF7", "#3DE6D0"], 240, (0.05, 0.05, 0.95, 1.0), (4.0, 16.0)),
-        turb=1.2, spark=(0.003, 0.012), strength=2.5),
+        light=((0.5, 0.19), "#8BFFF0", 5000), haze=0.0024,
+        dust=(["#7FFFEA", "#C8FFF7", "#3DE6D0"], 144, (0.05, 0.05, 0.95, 1.0), (4.0, 16.0)),
+        turb=1.2, spark=(0.003, 0.012), strength=1.75),
     "onboarding_hero": dict(
-        light=((0.52, 0.47), "#FFD9A8", 7000), haze=0.004,
-        dust=(["#FFB070", "#FF6A4A", "#C4A8FF", "#FFE2C0"], 300, (0.0, 0.0, 1.0, 1.0), (4.0, 16.0)),
-        turb=2.0, spark=(0.003, 0.012), strength=3.0),
+        light=((0.52, 0.47), "#FFD9A8", 7000), haze=0.0024,
+        dust=(["#FFB070", "#FF6A4A", "#C4A8FF", "#FFE2C0"], 180, (0.0, 0.0, 1.0, 1.0), (4.0, 16.0)),
+        turb=2.0, spark=(0.003, 0.012), strength=2.1),
 }
 
 
@@ -242,9 +242,9 @@ def finish(cfg):
     gl.quality = "HIGH"
     gl.threshold = 0.85
     gl.size = 8
-    gl.mix = -0.7
+    gl.mix = -0.82
     ld = t.nodes.new("CompositorNodeLensdist")
-    ld.inputs["Dispersion"].default_value = 0.012
+    ld.inputs["Dispersion"].default_value = 0.008
     out = t.nodes.new("CompositorNodeComposite")
     t.links.new(rl.outputs["Image"], gl.inputs["Image"])
     t.links.new(gl.outputs["Image"], ld.inputs["Image"])
@@ -263,7 +263,7 @@ def build(name, src_dir, samples, pct):
         k = img_to_world(uv[0], uv[1], 9.0)
         bpy.ops.object.light_add(type="SPOT", location=k + Vector((-2.0, -3.0, 0)))
         kl = bpy.context.active_object
-        kl.data.energy = 25000
+        kl.data.energy = 15000
         kl.data.color = wb.hex_rgb(col)[:3]
         kl.data.spot_size = math.radians(40)
         kl.data.spot_blend = 0.9
