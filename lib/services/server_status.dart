@@ -44,8 +44,8 @@ class ServerStatusClient extends http.BaseClient {
   Future<http.StreamedResponse> send(http.BaseRequest request) async {
     if (!_watched(request)) return _inner.send(request);
     // Callers give up after a few seconds without telling the client.
-    final slow = Timer(
-        const Duration(seconds: 5), () => ServerStatus.report(ok: false));
+    final slow =
+        Timer(const Duration(seconds: 5), () => ServerStatus.report(ok: false));
     try {
       final response = await _inner.send(request);
       final code = response.statusCode;

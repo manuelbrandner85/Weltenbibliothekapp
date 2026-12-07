@@ -35,8 +35,8 @@ void main() {
   test('normal answers and other servers do not count', () async {
     await _get(_ours, () async => http.Response('[]', 200));
     await _get(_ours, () async => http.Response('', 404));
-    await _get(Uri.parse('https://example.org/'),
-        () async => http.Response('', 500));
+    await _get(
+        Uri.parse('https://example.org/'), () async => http.Response('', 500));
     expect(ServerStatus.failing, isFalse);
   });
 
