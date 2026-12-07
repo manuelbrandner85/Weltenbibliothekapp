@@ -169,6 +169,8 @@ flutter:
     - assets/images/tarot/  # Tarotkarten (tools/blender/tarot.py)
     - assets/images/avatars3d/  # Anruf-Avatare (tools/blender/avatar.py)
     - assets/sounds/  # ✅ PRODUCTION-READY: Real audio assets
+    - assets/audio/guided/  # Gesprochene Meditationen (lib/data/guided_sessions.dart)
+    - assets/audio/ambient/  # Echte Klaenge (lib/widgets/wb/wb_ambient.dart)
     - assets/audio/   # 🎵 FREQUENCY AUDIO FILES (432Hz, 528Hz)
     - assets/models/turntables/  # 🧊 Blender-Turntables (tools/blender) fuer WBTurntable
     - assets/avatars/ # 🧝 Mentor-Lichtwesen pro Welt (KI-vorgerendert)
@@ -176,6 +178,7 @@ flutter:
     - assets/backdrops/ # 🌌 Cinematische Welt-Hintergruende (immersive)
     - assets/worlds/  # Welten-Uebergaenge (tools/video/world_transitions.py)
     # ✅ WELTEN-ÜBERGANGSVIDEOS AKTIVIERT
+    - assets/videos/oracle/  # Karte, Runen, Münzen (tools/blender/oracle_motion.py)
     - assets/videos/intro_library.mp4  # Intro-Film (tools/video/intro.py)
     - assets/videos/portal_ambient_loop.mp4  # Phase-1 cinematic ambient loop
     - assets/videos/world_materie_loop.mp4   # 🌌 Welt-Ambient-Loops

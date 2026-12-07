@@ -58,19 +58,18 @@ class ChatStatusBanner extends StatelessWidget {
         return Container(
           width: double.infinity,
           padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-          color: bg.withValues(alpha: 0.92),
+          color: const Color(0xFF1B1C20),
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Icon(icon, color: Colors.white, size: 16),
+              Icon(icon, color: bg, size: 18),
               const SizedBox(width: 8),
               Expanded(
                 child: Text(
                   text,
                   style: const TextStyle(
-                    color: Colors.white,
-                    fontSize: 12,
-                    fontWeight: FontWeight.w600,
+                    color: Colors.white70,
+                    fontSize: 14,
                   ),
                 ),
               ),
@@ -83,7 +82,7 @@ class ChatStatusBanner extends StatelessWidget {
                       'Jetzt senden',
                       style: TextStyle(
                         color: Colors.white,
-                        fontSize: 11,
+                        fontSize: 14,
                         fontWeight: FontWeight.w700,
                         decoration: TextDecoration.underline,
                       ),

@@ -329,7 +329,7 @@ class EnhancedAppThemes {
       floatingActionButtonTheme: const FloatingActionButtonThemeData(
         elevation: 4,
         highlightElevation: 8,
-        shape: CircleBorder(),
+        shape: StadiumBorder(),
         backgroundColor: lightPrimary,
         foregroundColor: lightOnPrimary,
       ),
@@ -533,7 +533,7 @@ class EnhancedAppThemes {
       floatingActionButtonTheme: const FloatingActionButtonThemeData(
         elevation: 4,
         highlightElevation: 8,
-        shape: CircleBorder(),
+        shape: StadiumBorder(),
         backgroundColor: darkPrimary,
         foregroundColor: darkOnPrimary,
       ),

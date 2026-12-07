@@ -801,29 +801,15 @@ extension _Widgets2 on _MaterieLiveChatScreenState {
 
   // ✨ ROOM VIBE BANNER
   Widget _buildRoomVibeBanner() {
-    const moods = ['🎭', '🛸', '🔬', '👁️', '🏛️', '💡', '🌍', '⚠️'];
     if (_myMood.isEmpty) return const SizedBox.shrink();
-    return Container(
-      height: 28,
-      color: const Color(0xFF090A0B),
-      alignment: Alignment.centerLeft,
-      padding: const EdgeInsets.symmetric(horizontal: 12),
-      child: Row(
-        children: [
-          Text('Vibe: ',
-              style: TextStyle(color: Colors.grey[500], fontSize: 11)),
-          Text(_myMood, style: const TextStyle(fontSize: 14)),
-          const SizedBox(width: 6),
-          Text('· ${_materieRooms[_selectedRoom]?['icon'] ?? '💬'} Raum',
-              style: TextStyle(color: Colors.grey[600], fontSize: 10)),
-          const Spacer(),
-          ...moods.take(3).map((e) => Padding(
-                padding: const EdgeInsets.only(left: 2),
-                child: Text(e,
-                    style:
-                        const TextStyle(fontSize: 11, color: Colors.white24)),
-              )),
-        ],
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(20, 6, 20, 0),
+      child: Align(
+        alignment: Alignment.centerLeft,
+        child: Text(
+          'Deine Stimmung: $_myMood',
+          style: const TextStyle(color: Colors.white60, fontSize: 14),
+        ),
       ),
     );
   }

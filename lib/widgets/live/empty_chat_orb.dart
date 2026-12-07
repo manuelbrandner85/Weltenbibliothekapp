@@ -130,7 +130,7 @@ class _EmptyChatOrbState extends State<EmptyChatOrb>
               'Hier ist es noch still.',
               style: TextStyle(
                 color: Colors.white,
-                fontSize: 17,
+                fontSize: 20,
                 fontWeight: FontWeight.w600,
                 letterSpacing: 0.2,
               ),
@@ -138,41 +138,13 @@ class _EmptyChatOrbState extends State<EmptyChatOrb>
             ),
             const SizedBox(height: 8),
             Text(
-              widget.hint ?? 'Sei der/die Erste in ${widget.roomName}.',
+              widget.hint ?? 'Schreib die erste Nachricht.',
               style: TextStyle(
                 color: Colors.white.withValues(alpha: 0.6),
-                fontSize: 13,
+                fontSize: 14,
                 height: 1.4,
               ),
               textAlign: TextAlign.center,
-            ),
-            const SizedBox(height: 14),
-            Container(
-              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-              decoration: WBBoxDecoration(
-                color: Colors.white.withValues(alpha: 0.05),
-                borderRadius: BorderRadius.circular(99),
-                border: Border.all(
-                  color: accent.withValues(alpha: 0.3),
-                  width: 0.6,
-                ),
-              ),
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Icon(Icons.arrow_downward_rounded,
-                      size: 14, color: accent.withValues(alpha: 0.9)),
-                  const SizedBox(width: 6),
-                  Text(
-                    'Tippe unten und schreibe los',
-                    style: TextStyle(
-                      color: Colors.white.withValues(alpha: 0.75),
-                      fontSize: 11,
-                      letterSpacing: 0.3,
-                    ),
-                  ),
-                ],
-              ),
             ),
           ],
         ),

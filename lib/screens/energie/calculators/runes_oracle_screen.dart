@@ -7,6 +7,7 @@
 // Bind-Rune-Generator: kombiniere 2-3 Runen zu Sigille.
 // History: SharedPreferences + spirit_readings.
 
+import 'package:weltenbibliothek/widgets/wb/wb_oracle_clip.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_result_scene.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:convert';
@@ -26,6 +27,7 @@ import '../../../theme/wb_cinematic_tokens.dart';
 import '../../../widgets/cinematic/wb_ambient_particles.dart';
 import '../../../widgets/cinematic/wb_glass_app_bar.dart';
 import '../../../widgets/cinematic/wb_vignette.dart';
+import '../../../widgets/wb/wb_emoji_art_map.dart';
 import '../../../widgets/wb/wb_emoji_icon.dart';
 import '../../../utils/wb_error_text.dart';
 
@@ -47,9 +49,9 @@ class _RunesOracleScreenState extends State<RunesOracleScreen>
     return wb?.bgVoid ?? _bgDark;
   }
 
-  static const Color _primary = Color(0xFF1B5E20); // dark green
-  static const Color _accent = Color(0xFF4DD0E1); // ice blue
-  static const Color _gold = Color(0xFFFFB74D);
+  static const Color _primary = Color(0xFFA855F7);
+  static const Color _accent = Color(0xFFA855F7);
+  static const Color _gold = Color(0xFFC79AFF);
   static const String _kvKey = 'runes_history_v1';
 
   _Phase _phase = _Phase.pickSpread;
@@ -57,6 +59,9 @@ class _RunesOracleScreenState extends State<RunesOracleScreen>
   String _question = '';
   List<_DrawnRune> _drawn = [];
   int _focusIndex = 0;
+
+  /// False until the first rune lies on the leather.
+  bool _landed = false;
   String? _aiReading;
   bool _loadingAi = false;
   List<_RuneHistory> _history = [];
@@ -65,14 +70,11 @@ class _RunesOracleScreenState extends State<RunesOracleScreen>
   bool _bindMode = false;
   final List<int> _bindSelection = [];
 
-  late final AnimationController _castCtrl;
   late final AnimationController _glowCtrl;
 
   @override
   void initState() {
     super.initState();
-    _castCtrl = AnimationController(
-        vsync: this, duration: const Duration(milliseconds: 2000));
     _glowCtrl =
         AnimationController(vsync: this, duration: const Duration(seconds: 5))
           ..repeat(reverse: true);
@@ -81,7 +83,6 @@ class _RunesOracleScreenState extends State<RunesOracleScreen>
 
   @override
   void dispose() {
-    _castCtrl.dispose();
     _glowCtrl.dispose();
     super.dispose();
   }
@@ -104,15 +105,8 @@ class _RunesOracleScreenState extends State<RunesOracleScreen>
     await prefs.setStringList(_kvKey, list);
   }
 
-  Future<void> _castRunes() async {
+  void _castRunes() {
     HapticFeedback.mediumImpact();
-    setState(() {
-      _phase = _Phase.casting;
-      _aiReading = null;
-    });
-    _castCtrl.forward(from: 0);
-    await Future.delayed(const Duration(milliseconds: 1500));
-
     final rand = math.Random();
     final deck = List<int>.generate(_elderFuthark.length, (i) => i)
       ..shuffle(rand);
@@ -123,14 +117,13 @@ class _RunesOracleScreenState extends State<RunesOracleScreen>
       picks.add(_DrawnRune(
           rune: rune, reversed: reversed, position: _spread.positions[i]));
     }
-    if (mounted) {
-      setState(() {
-        _drawn = picks;
-        _focusIndex = 0;
-        _phase = _Phase.revealing;
-      });
-    }
-    HapticFeedback.heavyImpact();
+    setState(() {
+      _drawn = picks;
+      _landed = false;
+      _aiReading = null;
+      _focusIndex = 0;
+      _phase = _Phase.revealing;
+    });
   }
 
   Future<void> _requestAiReading() async {
@@ -287,17 +280,7 @@ class _RunesOracleScreenState extends State<RunesOracleScreen>
       extendBodyBehindAppBar: true,
       appBar: WBGlassAppBar(
         world: WBWorld.energie,
-        titleWidget: ShaderMask(
-          shaderCallback: (r) => const LinearGradient(
-            colors: [_gold, _accent],
-          ).createShader(r),
-          child: const Text('Runen-Orakel',
-              style: TextStyle(
-                  color: Colors.white,
-                  fontSize: 14,
-                  fontWeight: FontWeight.w900,
-                  letterSpacing: 0)),
-        ),
+        title: 'Runen-Orakel',
         actions: [
           if (_phase == _Phase.revealing && _drawn.length > 1)
             IconButton(
@@ -329,16 +312,7 @@ class _RunesOracleScreenState extends State<RunesOracleScreen>
       body: Stack(
         fit: StackFit.expand,
         children: [
-          Container(
-            decoration: const WBBoxDecoration(
-              world: WBWorld.energie,
-              gradient: RadialGradient(
-                center: Alignment(0, -0.3),
-                radius: 1.4,
-                colors: [Color(0x661B5E20), Color(0x440D2F11), _bgDark],
-              ),
-            ),
-          ),
+          ColoredBox(color: wbPageTone(WBWorld.energie)),
           const IgnorePointer(
               child: WBAmbientParticles(world: WBWorld.energie, count: 32)),
           SafeArea(child: _content()),
@@ -352,8 +326,6 @@ class _RunesOracleScreenState extends State<RunesOracleScreen>
     switch (_phase) {
       case _Phase.pickSpread:
         return _pickSpreadPhase();
-      case _Phase.casting:
-        return _castingPhase();
       case _Phase.revealing:
         return _revealPhase();
     }
@@ -381,10 +353,10 @@ class _RunesOracleScreenState extends State<RunesOracleScreen>
               child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const Text('Frage an das Wyrd',
+                    const Text('Stelle eine Frage',
                         style: TextStyle(
-                            color: _gold,
-                            fontSize: 10,
+                            color: Colors.white,
+                            fontSize: 14,
                             letterSpacing: 0,
                             fontWeight: FontWeight.w700)),
                     const SizedBox(height: 8),
@@ -393,13 +365,13 @@ class _RunesOracleScreenState extends State<RunesOracleScreen>
                       maxLength: 140,
                       style: const TextStyle(color: Colors.white, fontSize: 14),
                       decoration: InputDecoration(
-                        hintText: 'Optional — z.B. "Welche Kraft ruft mich?"',
+                        hintText: 'Wenn du magst, z. B. "Welche Kraft ruft mich?"',
                         hintStyle: TextStyle(
                             color: Colors.white.withValues(alpha: 0.4)),
                         filled: true,
                         fillColor: Colors.white.withValues(alpha: 0.05),
                         counterStyle:
-                            const TextStyle(color: Colors.white24, fontSize: 9),
+                            const TextStyle(color: Colors.white24, fontSize: 14),
                         border: WBInsetBorder(
                             borderRadius: BorderRadius.circular(12),
                             borderSide: BorderSide.none),
@@ -413,8 +385,8 @@ class _RunesOracleScreenState extends State<RunesOracleScreen>
         const SizedBox(height: 20),
         const Text('Wähle den Wurf',
             style: TextStyle(
-                color: _gold,
-                fontSize: 11,
+                color: Colors.white,
+                fontSize: 14,
                 letterSpacing: 0,
                 fontWeight: FontWeight.w700),
             textAlign: TextAlign.center),
@@ -456,13 +428,13 @@ class _RunesOracleScreenState extends State<RunesOracleScreen>
                             Text(s.name,
                                 style: const TextStyle(
                                     color: Colors.white,
-                                    fontSize: 15,
+                                    fontSize: 16,
                                     fontWeight: FontWeight.bold)),
                             const SizedBox(height: 3),
                             Text(s.tagline,
                                 style: const TextStyle(
                                     color: Colors.white60,
-                                    fontSize: 11,
+                                    fontSize: 14,
                                     height: 1.3),
                                 maxLines: 2),
                           ]),
@@ -478,7 +450,7 @@ class _RunesOracleScreenState extends State<RunesOracleScreen>
                       ),
                       child: Text('${s.count}',
                           style: const TextStyle(
-                              color: _gold,
+                              color: Colors.white,
                               fontSize: 14,
                               fontWeight: FontWeight.bold)),
                     ),
@@ -492,36 +464,6 @@ class _RunesOracleScreenState extends State<RunesOracleScreen>
     );
   }
 
-  Widget _castingPhase() {
-    return Center(
-      child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
-        AnimatedBuilder(
-          animation: _castCtrl,
-          builder: (_, __) => SizedBox(
-            width: 300,
-            child: WBResultScene(
-              surface: 'leather',
-              padding: EdgeInsets.zero,
-              child: WBRuneCast(t: _castCtrl.value),
-            ),
-          ),
-        ),
-        const SizedBox(height: 20),
-        const Text('Die Runen fallen aufs Tuch…',
-            style: TextStyle(
-                color: Colors.white,
-                fontSize: 14,
-                fontWeight: FontWeight.w600)),
-        const SizedBox(height: 4),
-        const Text('"Ek veit at ek hekk" — ich weiß, dass ich hing',
-            style: TextStyle(
-                color: Colors.white54,
-                fontSize: 11,
-                fontStyle: FontStyle.italic)),
-      ]),
-    );
-  }
-
   Widget _revealPhase() {
     if (_drawn.isEmpty) return const SizedBox.shrink();
     if (_bindMode) return _bindRuneView();
@@ -529,7 +471,7 @@ class _RunesOracleScreenState extends State<RunesOracleScreen>
     final focused = _drawn[_focusIndex];
     return Column(children: [
       // Runen-Reihe
-      Container(
+      if (_drawn.length > 1) _afterLanding(Container(
         height: 110,
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
         child: ListView.builder(
@@ -550,7 +492,7 @@ class _RunesOracleScreenState extends State<RunesOracleScreen>
             );
           },
         ),
-      ),
+      )),
 
       Expanded(
         child: SingleChildScrollView(
@@ -558,27 +500,32 @@ class _RunesOracleScreenState extends State<RunesOracleScreen>
           child: Column(children: [
             Text(focused.position,
                 style: const TextStyle(
-                    color: _gold,
-                    fontSize: 10,
+                    color: Colors.white,
+                    fontSize: 14,
                     letterSpacing: 0,
                     fontWeight: FontWeight.w700)),
             const SizedBox(height: 8),
-            WBResultScene(
+            WBOracleClip(
+              'rune_${kWBEmojiArt[focused.rune.glyph]?.replaceFirst('futhark_', '')}',
               surface: 'leather',
-              child: _runeStone(focused, mini: false),
+              reversed: focused.reversed,
+              semanticLabel: focused.rune.name,
+              fallback: _runeStone(focused, mini: false),
+              onDone: _showMeaning,
             ),
             const SizedBox(height: 14),
+            _afterLanding(Column(children: [
             Text(
-              '${focused.rune.name}${focused.reversed ? " · merkstave" : ""}',
+              '${focused.rune.name}${focused.reversed ? ", umgekehrt" : ""}',
               style: const TextStyle(
                   color: Colors.white,
-                  fontSize: 22,
+                  fontSize: 20,
                   fontWeight: FontWeight.bold),
               textAlign: TextAlign.center,
             ),
             Text(focused.rune.transliteration,
                 style: const TextStyle(
-                    color: _accent, fontSize: 12, letterSpacing: 0)),
+                    color: _accent, fontSize: 14, letterSpacing: 0)),
             const SizedBox(height: 8),
             Container(
               padding: const EdgeInsets.all(14),
@@ -592,14 +539,14 @@ class _RunesOracleScreenState extends State<RunesOracleScreen>
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     _kv(
-                        '🪓 BEDEUTUNG',
+                        'Bedeutung',
                         focused.reversed
                             ? focused.rune.reversedMeaning
                             : focused.rune.meaning),
                     const SizedBox(height: 8),
-                    _kv('⚔️ ELEMENT', focused.rune.element),
+                    _kv('Element', focused.rune.element),
                     const SizedBox(height: 8),
-                    _kv('🌳 GOTT/HEIM', focused.rune.deity),
+                    _kv('Gottheit', focused.rune.deity),
                   ]),
             ),
             const SizedBox(height: 18),
@@ -607,12 +554,12 @@ class _RunesOracleScreenState extends State<RunesOracleScreen>
               ElevatedButton.icon(
                 onPressed: _requestAiReading,
                 icon: const Icon(Icons.auto_awesome_rounded),
-                label: const Text('KI-Wyrd-Lesung',
+                label: const Text('Von der KI deuten lassen',
                     style: TextStyle(
                         fontWeight: FontWeight.bold, letterSpacing: 0)),
                 style: ElevatedButton.styleFrom(
                   backgroundColor: _accent,
-                  foregroundColor: Colors.black,
+                  foregroundColor: Colors.white,
                   padding:
                       const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
                 ),
@@ -637,8 +584,8 @@ class _RunesOracleScreenState extends State<RunesOracleScreen>
                   ),
                 ),
                 const SizedBox(height: 10),
-                const Text('Odin liest das Wyrd…',
-                    style: TextStyle(color: Colors.white70, fontSize: 12)),
+                const Text('Die KI deutet deine Runen',
+                    style: TextStyle(color: Colors.white70, fontSize: 14)),
               ])
             else if (_aiReading != null)
               ClipRRect(
@@ -662,8 +609,8 @@ class _RunesOracleScreenState extends State<RunesOracleScreen>
                             const SizedBox(width: 6),
                             const Text('Deutung der KI',
                                 style: TextStyle(
-                                    color: _gold,
-                                    fontSize: 10,
+                                    color: Colors.white,
+                                    fontSize: 14,
                                     letterSpacing: 0,
                                     fontWeight: FontWeight.w700)),
                           ]),
@@ -671,7 +618,7 @@ class _RunesOracleScreenState extends State<RunesOracleScreen>
                           SelectableText(_aiReading!,
                               style: const TextStyle(
                                   color: Colors.white,
-                                  fontSize: 13,
+                                  fontSize: 14,
                                   height: 1.6)),
                         ]),
                   ),
@@ -695,16 +642,32 @@ class _RunesOracleScreenState extends State<RunesOracleScreen>
                     child: Text('"$_question"',
                         style: const TextStyle(
                             color: Colors.white70,
-                            fontSize: 12,
+                            fontSize: 14,
                             fontStyle: FontStyle.italic)),
                   ),
                 ]),
               ),
+            ])),
           ]),
         ),
       ),
     ]);
   }
+
+  void _showMeaning() {
+    if (_landed) return;
+    HapticFeedback.mediumImpact();
+    setState(() => _landed = true);
+  }
+
+  Widget _afterLanding(Widget child) => IgnorePointer(
+        ignoring: !_landed,
+        child: AnimatedOpacity(
+          opacity: _landed ? 1 : 0,
+          duration: const Duration(milliseconds: 400),
+          child: child,
+        ),
+      );
 
   Widget _bindRuneView() {
     return Column(children: [
@@ -718,18 +681,18 @@ class _RunesOracleScreenState extends State<RunesOracleScreen>
           border: Border.all(color: _gold.withValues(alpha: 0.4)),
         ),
         child: Column(children: [
-          const Text('Bind-Rune-Generator',
+          const Text('Binderune',
               style: TextStyle(
-                  color: _gold,
-                  fontSize: 11,
+                  color: Colors.white,
+                  fontSize: 14,
                   letterSpacing: 0,
                   fontWeight: FontWeight.bold)),
           const SizedBox(height: 4),
           Text(
             _bindSelection.isEmpty
-                ? 'Wähle 2–3 Runen die du verbinden willst'
+                ? 'Wähle zwei oder drei Runen, die du verbinden willst.'
                 : '${_bindSelection.length} Rune(n) gewählt: ${_bindSelection.map((i) => _drawn[i].rune.glyph).join(" + ")}',
-            style: const TextStyle(color: Colors.white70, fontSize: 12),
+            style: const TextStyle(color: Colors.white70, fontSize: 14),
             textAlign: TextAlign.center,
           ),
         ]),
@@ -768,8 +731,8 @@ class _RunesOracleScreenState extends State<RunesOracleScreen>
                 painter: _BindRunePainter(
                   glyphs:
                       _bindSelection.map((i) => _drawn[i].rune.glyph).toList(),
-                  gold: _gold,
-                  accent: _accent,
+                  gold: const Color(0xFFFFB74D),
+                  accent: const Color(0xFF4DD0E1),
                 ),
               ),
             ),
@@ -781,8 +744,8 @@ class _RunesOracleScreenState extends State<RunesOracleScreen>
             child: Padding(
               padding: EdgeInsets.all(20),
               child: Text(
-                  'Wähle oben mindestens 2 Runen für die Bind-Vorschau.',
-                  style: TextStyle(color: Colors.white54, fontSize: 13),
+                  'Sobald zwei Runen gewählt sind, siehst du hier die Binderune.',
+                  style: TextStyle(color: Colors.white54, fontSize: 14),
                   textAlign: TextAlign.center),
             ),
           ),
@@ -808,14 +771,14 @@ class _RunesOracleScreenState extends State<RunesOracleScreen>
         children: [
           Text(k,
               style: const TextStyle(
-                  color: _gold,
-                  fontSize: 10,
+                  color: Colors.white,
+                  fontSize: 14,
                   letterSpacing: 0,
                   fontWeight: FontWeight.w700)),
           const SizedBox(height: 2),
           Text(v,
               style: const TextStyle(
-                  color: Colors.white, fontSize: 13, height: 1.5)),
+                  color: Colors.white, fontSize: 14, height: 1.5)),
         ],
       );
 
@@ -847,10 +810,10 @@ class _RunesOracleScreenState extends State<RunesOracleScreen>
               ),
             ),
             const SizedBox(height: 16),
-            const Text('Wyrd-Verlauf',
+            const Text('Verlauf',
                 style: TextStyle(
-                    color: _gold,
-                    fontSize: 12,
+                    color: Colors.white,
+                    fontSize: 14,
                     letterSpacing: 0,
                     fontWeight: FontWeight.w700),
                 textAlign: TextAlign.center),
@@ -878,18 +841,18 @@ class _RunesOracleScreenState extends State<RunesOracleScreen>
                           Row(children: [
                             Text(h.glyphs.join(' '),
                                 style: const TextStyle(
-                                    color: _gold, fontSize: 20)),
+                                    color: Colors.white, fontSize: 20)),
                             const Spacer(),
                             Text(_fmt(h.createdAt),
                                 style: const TextStyle(
-                                    color: Colors.white38, fontSize: 10)),
+                                    color: Colors.white38, fontSize: 14)),
                           ]),
                           if (h.question.isNotEmpty) ...[
                             const SizedBox(height: 4),
                             Text('"${h.question}"',
                                 style: const TextStyle(
                                     color: Colors.white70,
-                                    fontSize: 11,
+                                    fontSize: 14,
                                     fontStyle: FontStyle.italic),
                                 maxLines: 2,
                                 overflow: TextOverflow.ellipsis),
@@ -912,7 +875,7 @@ class _RunesOracleScreenState extends State<RunesOracleScreen>
   }
 }
 
-enum _Phase { pickSpread, casting, revealing }
+enum _Phase { pickSpread, revealing }
 
 class _Spread {
   final String code;

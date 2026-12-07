@@ -5,7 +5,7 @@
 // AI-Lesung: /api/mentor/chat (alchemist) verarbeitet die gezogenen Karten
 // Speichern in spirit_readings (tool: 'tarot') + lokale History (SharedPrefs)
 
-import 'package:weltenbibliothek/widgets/wb/wb_result_scene.dart';
+import 'package:weltenbibliothek/widgets/wb/wb_oracle_clip.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:convert';
 import 'dart:math' as math;
@@ -46,9 +46,9 @@ class _TarotOracleScreenState extends State<TarotOracleScreen>
     return wb?.bgVoid ?? _bgDark;
   }
 
-  static const Color _primary = Color(0xFF8E5AE2);
-  static const Color _accent = Color(0xFFEC407A);
-  static const Color _gold = Color(0xFFFFD54F);
+  static const Color _primary = Color(0xFFA855F7);
+  static const Color _accent = Color(0xFFA855F7);
+  static const Color _gold = Color(0xFFC79AFF);
   static const String _kvKey = 'tarot_history_v1';
 
   _Phase _phase = _Phase.pickSpread;
@@ -56,6 +56,9 @@ class _TarotOracleScreenState extends State<TarotOracleScreen>
   String _question = '';
   List<_DrawnCard> _drawn = [];
   int _focusIndex = 0;
+
+  /// False until the first card lies face up.
+  bool _turned = false;
   String? _aiReading;
   bool _loadingAi = false;
   List<_TarotHistoryEntry> _history = [];
@@ -110,8 +113,6 @@ class _TarotOracleScreenState extends State<TarotOracleScreen>
       _aiReading = null;
     });
     _shuffleCtrl.forward(from: 0);
-    await Future.delayed(const Duration(milliseconds: 1600));
-
     final rand = math.Random();
     final deck = List<int>.generate(_majorArcana.length, (i) => i)
       ..shuffle(rand);
@@ -122,9 +123,12 @@ class _TarotOracleScreenState extends State<TarotOracleScreen>
       picks.add(_DrawnCard(
           card: card, reversed: reversed, position: _spread.positions[i]));
     }
+    WBOracleClip.preload('tarot_${picks.first.card.index}');
+    await Future.delayed(const Duration(milliseconds: 1600));
     if (mounted) {
       setState(() {
         _drawn = picks;
+        _turned = false;
         _focusIndex = 0;
         _phase = _Phase.revealing;
       });
@@ -264,17 +268,7 @@ class _TarotOracleScreenState extends State<TarotOracleScreen>
       extendBodyBehindAppBar: true,
       appBar: WBGlassAppBar(
         world: WBWorld.energie,
-        titleWidget: ShaderMask(
-          shaderCallback: (r) => const LinearGradient(
-            colors: [_gold, _primary, _accent],
-          ).createShader(r),
-          child: const Text('Tarot-Orakel',
-              style: TextStyle(
-                  color: Colors.white,
-                  fontSize: 14,
-                  fontWeight: FontWeight.w900,
-                  letterSpacing: 0)),
-        ),
+        title: 'Tarot-Orakel',
         actions: [
           if (_phase == _Phase.revealing && _drawn.isNotEmpty) ...[
             IconButton(
@@ -299,20 +293,7 @@ class _TarotOracleScreenState extends State<TarotOracleScreen>
       body: Stack(
         fit: StackFit.expand,
         children: [
-          Container(
-            decoration: const WBBoxDecoration(
-              world: WBWorld.energie,
-              gradient: RadialGradient(
-                center: Alignment(0, -0.4),
-                radius: 1.5,
-                colors: [
-                  Color(0x554A148C),
-                  Color(0x331A0A2E),
-                  _bgDark,
-                ],
-              ),
-            ),
-          ),
+          ColoredBox(color: wbPageTone(WBWorld.energie)),
           const IgnorePointer(
               child: WBAmbientParticles(world: WBWorld.energie, count: 38)),
           SafeArea(child: _buildContent()),
@@ -357,8 +338,8 @@ class _TarotOracleScreenState extends State<TarotOracleScreen>
                   children: [
                     const Text('Stelle eine Frage',
                         style: TextStyle(
-                            color: _gold,
-                            fontSize: 10,
+                            color: Colors.white,
+                            fontSize: 14,
                             letterSpacing: 0,
                             fontWeight: FontWeight.w700)),
                     const SizedBox(height: 8),
@@ -367,13 +348,13 @@ class _TarotOracleScreenState extends State<TarotOracleScreen>
                       maxLength: 140,
                       style: const TextStyle(color: Colors.white, fontSize: 14),
                       decoration: InputDecoration(
-                        hintText: 'Optional — z.B. "Was darf ich loslassen?"',
+                        hintText: 'Wenn du magst, z. B. "Was darf ich loslassen?"',
                         hintStyle: TextStyle(
                             color: Colors.white.withValues(alpha: 0.4)),
                         filled: true,
                         fillColor: Colors.white.withValues(alpha: 0.05),
                         counterStyle:
-                            const TextStyle(color: Colors.white24, fontSize: 9),
+                            const TextStyle(color: Colors.white24, fontSize: 14),
                         border: WBInsetBorder(
                             borderRadius: BorderRadius.circular(12),
                             borderSide: BorderSide.none),
@@ -387,8 +368,8 @@ class _TarotOracleScreenState extends State<TarotOracleScreen>
         const SizedBox(height: 20),
         const Text('Wähle dein Legesystem',
             style: TextStyle(
-                color: _gold,
-                fontSize: 11,
+                color: Colors.white,
+                fontSize: 14,
                 letterSpacing: 0,
                 fontWeight: FontWeight.w700),
             textAlign: TextAlign.center),
@@ -402,7 +383,7 @@ class _TarotOracleScreenState extends State<TarotOracleScreen>
               icon: const Icon(Icons.history_rounded,
                   color: Colors.white54, size: 16),
               label: Text('Verlauf · ${_history.length} Lesungen',
-                  style: const TextStyle(color: Colors.white54, fontSize: 12)),
+                  style: const TextStyle(color: Colors.white70, fontSize: 14)),
             ),
           ),
         ],
@@ -448,12 +429,12 @@ class _TarotOracleScreenState extends State<TarotOracleScreen>
                       Text(s.name,
                           style: const TextStyle(
                               color: Colors.white,
-                              fontSize: 15,
+                              fontSize: 16,
                               fontWeight: FontWeight.bold)),
                       const SizedBox(height: 3),
                       Text(s.tagline,
                           style: const TextStyle(
-                              color: Colors.white60, fontSize: 11, height: 1.3),
+                              color: Colors.white60, fontSize: 14, height: 1.3),
                           maxLines: 2),
                     ]),
               ),
@@ -468,7 +449,7 @@ class _TarotOracleScreenState extends State<TarotOracleScreen>
                 ),
                 child: Text('${s.count}',
                     style: const TextStyle(
-                        color: _gold,
+                        color: Colors.white,
                         fontSize: 14,
                         fontWeight: FontWeight.bold)),
               ),
@@ -509,16 +490,16 @@ class _TarotOracleScreenState extends State<TarotOracleScreen>
           },
         ),
         const SizedBox(height: 20),
-        const Text('Das Universum mischt deine Karten…',
+        const Text('Die Karten werden gemischt',
             style: TextStyle(
                 color: Colors.white,
                 fontSize: 14,
                 fontWeight: FontWeight.w600)),
         const SizedBox(height: 4),
-        const Text('Halte deine Frage im Herzen',
+        const Text('Denk an deine Frage.',
             style: TextStyle(
                 color: Colors.white54,
-                fontSize: 11,
+                fontSize: 14,
                 fontStyle: FontStyle.italic)),
       ]),
     );
@@ -530,7 +511,7 @@ class _TarotOracleScreenState extends State<TarotOracleScreen>
 
     return Column(children: [
       // Karten-Reihe (klein, scroll-bar)
-      Container(
+      if (_drawn.length > 1) _afterTurn(Container(
         height: 130,
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
         child: ListView.builder(
@@ -567,7 +548,7 @@ class _TarotOracleScreenState extends State<TarotOracleScreen>
             );
           },
         ),
-      ),
+      )),
 
       // Fokussierte Karte gross
       Expanded(
@@ -576,18 +557,23 @@ class _TarotOracleScreenState extends State<TarotOracleScreen>
           child: Column(children: [
             Text(focused.position,
                 style: const TextStyle(
-                    color: _gold,
-                    fontSize: 10,
+                    color: Colors.white,
+                    fontSize: 14,
                     letterSpacing: 0,
                     fontWeight: FontWeight.w700)),
             const SizedBox(height: 8),
-            WBResultScene(
+            WBOracleClip(
+              'tarot_${focused.card.index}',
               surface: 'wood',
-              child: _cardFace(focused, mini: false),
+              reversed: focused.reversed,
+              semanticLabel: focused.card.name,
+              fallback: _cardFace(focused, mini: false),
+              onDone: _showMeaning,
             ),
             const SizedBox(height: 14),
+            _afterTurn(Column(children: [
             Text(
-              '${focused.card.name}${focused.reversed ? " — umgekehrt" : ""}',
+              '${focused.card.name}${focused.reversed ? ", umgekehrt" : ""}',
               style: const TextStyle(
                   color: Colors.white,
                   fontSize: 20,
@@ -600,7 +586,7 @@ class _TarotOracleScreenState extends State<TarotOracleScreen>
                   ? focused.card.reversedMeaning
                   : focused.card.meaning,
               style: const TextStyle(
-                  color: Colors.white70, fontSize: 13, height: 1.5),
+                  color: Colors.white70, fontSize: 14, height: 1.5),
               textAlign: TextAlign.center,
             ),
             const SizedBox(height: 18),
@@ -639,8 +625,8 @@ class _TarotOracleScreenState extends State<TarotOracleScreen>
                   ),
                 ),
                 const SizedBox(height: 10),
-                const Text('Der Alchemist liest deine Karten…',
-                    style: TextStyle(color: Colors.white70, fontSize: 12)),
+                const Text('Die KI deutet deine Karten',
+                    style: TextStyle(color: Colors.white70, fontSize: 14)),
               ])
             else if (_aiReading != null)
               ClipRRect(
@@ -665,8 +651,8 @@ class _TarotOracleScreenState extends State<TarotOracleScreen>
                           const SizedBox(width: 6),
                           const Text('Deutung der KI',
                               style: TextStyle(
-                                  color: _gold,
-                                  fontSize: 10,
+                                  color: Colors.white,
+                                  fontSize: 14,
                                   letterSpacing: 0,
                                   fontWeight: FontWeight.w700)),
                         ]),
@@ -674,7 +660,7 @@ class _TarotOracleScreenState extends State<TarotOracleScreen>
                         SelectableText(_aiReading!,
                             style: const TextStyle(
                                 color: Colors.white,
-                                fontSize: 13,
+                                fontSize: 14,
                                 height: 1.6)),
                       ],
                     ),
@@ -699,18 +685,32 @@ class _TarotOracleScreenState extends State<TarotOracleScreen>
                     child: Text('"$_question"',
                         style: const TextStyle(
                             color: Colors.white70,
-                            fontSize: 12,
+                            fontSize: 14,
                             fontStyle: FontStyle.italic)),
                   ),
                 ]),
               ),
               const SizedBox(height: 14),
             ],
+            ])),
           ]),
         ),
       ),
     ]);
   }
+
+  void _showMeaning() {
+    if (!_turned) setState(() => _turned = true);
+  }
+
+  Widget _afterTurn(Widget child) => IgnorePointer(
+        ignoring: !_turned,
+        child: AnimatedOpacity(
+          opacity: _turned ? 1 : 0,
+          duration: const Duration(milliseconds: 400),
+          child: child,
+        ),
+      );
 
   Widget _cardBack({double width = 100, double height = 160}) => WBTarotCard(
         'back',
@@ -789,7 +789,7 @@ class _TarotOracleScreenState extends State<TarotOracleScreen>
               child: Text(d.card.name,
                   style: const TextStyle(
                       color: Color(0xFF4A148C),
-                      fontSize: 11,
+                      fontSize: 14,
                       fontWeight: FontWeight.w600),
                   textAlign: TextAlign.center),
             ),
@@ -849,10 +849,10 @@ class _TarotOracleScreenState extends State<TarotOracleScreen>
               ),
             ),
             const SizedBox(height: 16),
-            const Text('Lesungs-Verlauf',
+            const Text('Verlauf',
                 style: TextStyle(
-                    color: _gold,
-                    fontSize: 12,
+                    color: Colors.white,
+                    fontSize: 14,
                     letterSpacing: 0,
                     fontWeight: FontWeight.w700),
                 textAlign: TextAlign.center),
@@ -884,19 +884,19 @@ class _TarotOracleScreenState extends State<TarotOracleScreen>
                               child: Text(_spreadName(h.spread),
                                   style: const TextStyle(
                                       color: Colors.white,
-                                      fontSize: 12,
+                                      fontSize: 14,
                                       fontWeight: FontWeight.w700)),
                             ),
                             Text(_fmt(h.createdAt),
                                 style: const TextStyle(
-                                    color: Colors.white38, fontSize: 10)),
+                                    color: Colors.white38, fontSize: 14)),
                           ]),
                           if (h.question.isNotEmpty) ...[
                             const SizedBox(height: 4),
                             Text('"${h.question}"',
                                 style: const TextStyle(
                                     color: Colors.white60,
-                                    fontSize: 11,
+                                    fontSize: 14,
                                     fontStyle: FontStyle.italic),
                                 maxLines: 2,
                                 overflow: TextOverflow.ellipsis),
@@ -906,7 +906,7 @@ class _TarotOracleScreenState extends State<TarotOracleScreen>
                               style: TextStyle(
                                   color: const Color(0xFFA982E9)
                                       .withValues(alpha: 0.9),
-                                  fontSize: 11),
+                                  fontSize: 14),
                               maxLines: 2,
                               overflow: TextOverflow.ellipsis),
                         ]),
@@ -958,7 +958,7 @@ const List<_Spread> _spreads = [
   _Spread(
     'vgz',
     'Vergangenheit · Gegenwart · Zukunft',
-    'Klassischer Legen mit 3 Karten',
+    'Klassische Legung mit 3 Karten',
     '⚖️',
     3,
     ['Vergangenheit', 'Gegenwart', 'Zukunft'],

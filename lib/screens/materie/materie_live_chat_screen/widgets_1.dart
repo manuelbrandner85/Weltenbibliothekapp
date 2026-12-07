@@ -13,8 +13,6 @@ extension _Widgets1 on _MaterieLiveChatScreenState {
   }
 
   Future<void> _scheduleLiveSession() async {
-    final backendRole = StorageService().getMaterieProfile()?.role;
-    final isAdmin = AppRoles.canViewModTools(backendRole);
     final topicCtrl = TextEditingController(text: _scheduledTopic ?? '');
     DateTime when =
         _scheduledAt ?? DateTime.now().add(const Duration(hours: 1));
@@ -24,21 +22,19 @@ extension _Widgets1 on _MaterieLiveChatScreenState {
       builder: (ctx) => StatefulBuilder(
         builder: (ctx, setLocal) => WBAlertDialog(
           backgroundColor: const Color(0xFF1A1C1F),
-          title: const Text('Live-Session planen',
+          title: const Text('Live-Talk planen',
               style: TextStyle(color: Colors.white)),
           content: SingleChildScrollView(
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                if (!isAdmin)
-                  const Padding(
-                    padding: EdgeInsets.only(bottom: 8),
-                    child: Text(
-                      'Hinweis: Nur Admins können Sessions für alle planen.\nDu siehst die Planung lokal als Erinnerung.',
-                      style:
-                          TextStyle(color: Colors.orangeAccent, fontSize: 12),
-                    ),
+                const Padding(
+                  padding: EdgeInsets.only(bottom: 8),
+                  child: Text(
+                    'Der Termin wird nur auf diesem Gerät gemerkt.',
+                    style: TextStyle(color: Colors.white60, fontSize: 14),
                   ),
+                ),
                 TextField(
                   controller: topicCtrl,
                   style: const TextStyle(color: Colors.white),
@@ -147,7 +143,7 @@ extension _Widgets1 on _MaterieLiveChatScreenState {
       _scheduledTopic = schedule.topic;
     });
     ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(content: Text('Live-Session geplant')),
+      const SnackBar(content: Text('Termin gemerkt')),
     );
   }
 

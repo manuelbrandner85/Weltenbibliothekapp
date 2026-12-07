@@ -1,5 +1,6 @@
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:flutter/material.dart';
+import 'package:weltenbibliothek/widgets/chat/chat_room_tab.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/foundation.dart' show kDebugMode, debugPrint, kIsWeb;
 import 'package:cached_network_image/cached_network_image.dart';
@@ -699,37 +700,19 @@ class _MaterieLiveChatScreenState extends State<MaterieLiveChatScreen>
             crossAxisAlignment: CrossAxisAlignment.start,
             mainAxisSize: MainAxisSize.min,
             children: [
-              Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  WBEmojiIcon(_materieRooms[_selectedRoom]?['icon'] ?? '💬',
-                      size: 18),
-                  const SizedBox(width: 8),
-                  Flexible(
-                    child: Text(
-                      (_materieRooms[_selectedRoom]?['name'] as String? ??
-                              'MATERIE LIVE-CHAT')
-                          .replaceAll(RegExp(r'^\S+\s'), ''),
-                      overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(
-                          fontSize: 15, fontWeight: FontWeight.bold),
-                    ),
-                  ),
-                ],
+              Text(
+                chatRoomLabel(_materieRooms[_selectedRoom]?['name']),
+                overflow: TextOverflow.ellipsis,
+                style:
+                    const TextStyle(fontSize: 20, fontWeight: FontWeight.w600),
               ),
               ListenableBuilder(
                 listenable: PresenceService.instance,
                 builder: (_, __) {
                   final count = PresenceService.instance.onlineCount;
                   return Text(
-                    count > 0 ? '$count online · Materie-Welt' : 'Materie-Welt',
-                    style: TextStyle(
-                      fontSize: 11,
-                      color: count > 0
-                          ? const Color(0xFF2979FF)
-                          : Colors.grey[500],
-                      fontWeight: FontWeight.w500,
-                    ),
+                    count > 0 ? '$count online' : 'Chat in Materie',
+                    style: const TextStyle(fontSize: 14, color: Colors.white60),
                   );
                 },
               ),
@@ -797,28 +780,8 @@ class _MaterieLiveChatScreenState extends State<MaterieLiveChatScreen>
                       if (!hideHeaders)
                         LiveChatHero(
                           world: 'materie',
-                          totalRoomMembers:
-                              _messages.length > 50 ? 50 : _messages.length,
-                          activeCall: null,
                           scheduledAt: _scheduledAt,
                           scheduledTopic: _scheduledTopic,
-                          onJoinCall: () {
-                            Navigator.push(
-                              context,
-                              MaterialPageRoute(
-                                builder: (_) => LiveKitGroupCallScreen(
-                                  roomName: 'wb-materie-$_selectedRoom',
-                                  world: 'materie',
-                                  displayName: _username.isNotEmpty
-                                      ? _username
-                                      : 'Mitglied',
-                                  avatarUrl: _avatarUrl,
-                                  audioOnly: false,
-                                  initialMicEnabled: true,
-                                ),
-                              ),
-                            );
-                          },
                           onSeeReplays: () {
                             Navigator.push(
                               context,
@@ -1092,28 +1055,15 @@ class _MaterieLiveChatScreenState extends State<MaterieLiveChatScreen>
 
   // ✨ UPGRADED ROOM SELECTOR — Glassmorphism Chips mit Glow (Materie-Blau)
   Widget _buildRoomSelector() {
-    return AnimatedBuilder(
-      animation: _headerAuraCtrl,
-      builder: (_, __) => Container(
-        height: 46,
-        decoration: BoxDecoration(
-          color: const Color(0xFF090A0B),
-          border: Border(
-            bottom: BorderSide(
-              color: const Color(0xFF2979FF).withValues(alpha: 0.15),
-            ),
-          ),
-        ),
+    return SizedBox(
+        height: 44,
         child: ListView(
           scrollDirection: Axis.horizontal,
-          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+          padding: const EdgeInsets.symmetric(horizontal: 20),
           children: _materieRooms.entries.map((entry) {
             final isSelected = _selectedRoom == entry.key;
             final roomData = entry.value;
             final chipFullRoomId = 'materie-${entry.key}';
-            final roomColor =
-                (roomData['color'] as Color?) ?? const Color(0xFF2979FF);
-
             return GestureDetector(
               onLongPress: () => _showRoomPreview(entry.key, entry.value),
               onTap: () async {
@@ -1142,75 +1092,16 @@ class _MaterieLiveChatScreenState extends State<MaterieLiveChatScreen>
                   await _loadMessages();
                 }
               },
-              child: AnimatedContainer(
-                duration: const Duration(milliseconds: 200),
-                margin: const EdgeInsets.only(right: 6),
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 14, vertical: 4),
-                decoration: WBBoxDecoration(
-                  world: WBWorld.materie,
-                  gradient: isSelected
-                      ? LinearGradient(colors: [
-                          roomColor.withValues(alpha: 0.3),
-                          roomColor.withValues(alpha: 0.15),
-                        ])
-                      : null,
-                  color: isSelected ? null : const Color(0xFF0F1011),
-                  borderRadius: BorderRadius.circular(20),
-                  border: Border.all(
-                    color: isSelected
-                        ? roomColor.withValues(
-                            alpha: 0.7 + _headerAuraCtrl.value * 0.3)
-                        : const Color(0xFF24272B).withValues(alpha: 0.5),
-                    width: isSelected ? 1.5 : 1,
-                  ),
-                  boxShadow: isSelected
-                      ? [
-                          BoxShadow(
-                            color: roomColor.withValues(
-                                alpha: 0.2 + _headerAuraCtrl.value * 0.15),
-                            blurRadius: 10,
-                          )
-                        ]
-                      : null,
-                ),
-                child: Stack(
-                  clipBehavior: Clip.none,
-                  children: [
-                    Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        WBEmojiIcon(roomData['icon'] ?? '💬',
-                            size: isSelected ? 16 : 14),
-                        const SizedBox(width: 5),
-                        Text(
-                          (roomData['name'] as String)
-                              .replaceAll(RegExp(r'^\S+\s'), '')
-                              .split('&')
-                              .first
-                              .trim(),
-                          style: TextStyle(
-                            color: isSelected ? Colors.white : Colors.grey[400],
-                            fontSize: 12,
-                            fontWeight:
-                                isSelected ? FontWeight.bold : FontWeight.w400,
-                          ),
-                        ),
-                      ],
-                    ),
-                    Positioned(
-                      top: -6,
-                      right: -6,
-                      child: ChatUnreadBadge(roomId: chipFullRoomId),
-                    ),
-                  ],
-                ),
+              child: ChatRoomTab(
+                world: WBWorld.materie,
+                name: roomData['name'] as String,
+                roomId: chipFullRoomId,
+                selected: isSelected,
               ),
             );
           }).toList(),
         ),
-      ),
-    );
+      );
   }
 
   Widget _buildMessageList() {

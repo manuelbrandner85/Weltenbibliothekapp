@@ -1,5 +1,6 @@
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:flutter/material.dart';
+import 'package:weltenbibliothek/widgets/chat/chat_room_tab.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/foundation.dart'; // kDebugMode
 import 'package:cached_network_image/cached_network_image.dart';
@@ -821,36 +822,19 @@ class _EnergieLiveChatScreenState extends State<EnergieLiveChatScreen>
             crossAxisAlignment: CrossAxisAlignment.start,
             mainAxisSize: MainAxisSize.min,
             children: [
-              Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  WBEmojiIcon(_rooms[_selectedRoom]?['icon'] ?? '💬', size: 18),
-                  const SizedBox(width: 8),
-                  Flexible(
-                    child: Text(
-                      (_rooms[_selectedRoom]?['name'] as String? ??
-                              'ENERGIE LIVE-CHAT')
-                          .replaceAll(RegExp(r'^\S+\s'), ''),
-                      overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(
-                          fontSize: 15, fontWeight: FontWeight.bold),
-                    ),
-                  ),
-                ],
+              Text(
+                chatRoomLabel(_rooms[_selectedRoom]?['name']),
+                overflow: TextOverflow.ellipsis,
+                style:
+                    const TextStyle(fontSize: 20, fontWeight: FontWeight.w600),
               ),
               ListenableBuilder(
                 listenable: PresenceService.instance,
                 builder: (_, __) {
                   final count = PresenceService.instance.onlineCount;
                   return Text(
-                    count > 0 ? '$count online · Energie-Welt' : 'Energie-Welt',
-                    style: TextStyle(
-                      fontSize: 11,
-                      color: count > 0
-                          ? const Color(0xFF9B51E0)
-                          : Colors.grey[500],
-                      fontWeight: FontWeight.w500,
-                    ),
+                    count > 0 ? '$count online' : 'Chat in Energie',
+                    style: const TextStyle(fontSize: 14, color: Colors.white60),
                   );
                 },
               ),
@@ -917,29 +901,8 @@ class _EnergieLiveChatScreenState extends State<EnergieLiveChatScreen>
                       if (!hideHeaders)
                         LiveChatHero(
                           world: 'energie',
-                          totalRoomMembers:
-                              _messages.length > 50 ? 50 : _messages.length,
-                          activeCall:
-                              null, // wird in Phase 2 mit echtem Call-State verbunden
                           scheduledAt: _scheduledAt,
                           scheduledTopic: _scheduledTopic,
-                          onJoinCall: () {
-                            Navigator.push(
-                              context,
-                              MaterialPageRoute(
-                                builder: (_) => LiveKitGroupCallScreen(
-                                  roomName: 'wb-energie-$_selectedRoom',
-                                  world: 'energie',
-                                  displayName: _username.isNotEmpty
-                                      ? _username
-                                      : 'Mitglied',
-                                  avatarUrl: _avatarUrl,
-                                  audioOnly: false,
-                                  initialMicEnabled: true,
-                                ),
-                              ),
-                            );
-                          },
                           onSeeReplays: () {
                             Navigator.push(
                               context,

@@ -6,6 +6,7 @@
 //   3. RESULT: Hexagramm + ggf. Wandlungs-Hexagramm + AI-Lesung
 //   4. JOURNAL: Verlaufs-Liste aller Befragungen (lokal SharedPreferences)
 
+import 'package:weltenbibliothek/widgets/wb/wb_oracle_clip.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:async';
 import 'dart:convert';
@@ -25,6 +26,7 @@ import '../../../widgets/cinematic/wb_glass_app_bar.dart';
 import '../../../widgets/cinematic/wb_vignette.dart';
 import '../../../data/iching_kingwen_64.dart';
 import '../../../widgets/lesson_series_screen.dart';
+import '../../../widgets/wb/wb_emoji_icon.dart';
 import '../../../utils/wb_error_text.dart';
 
 enum _Phase { idle, throwing, result, journal }
@@ -39,17 +41,20 @@ class IChingOracleScreen extends StatefulWidget {
 class _IChingOracleScreenState extends State<IChingOracleScreen>
     with TickerProviderStateMixin {
   static const _bg = Color(0xFF080609);
-  static const _primary = Color(0xFFB39DDB);
-  static const _accent = Color(0xFF7C4DFF);
-  static const _gold = Color(0xFFFFD54F);
+  static const _primary = Color(0xFFA855F7);
+  static const _accent = Color(0xFFA855F7);
+  static const _gold = Color(0xFFC79AFF);
   static const _kvKey = 'iching_journal_v1';
 
   late final AnimationController _bgCtrl;
-  late final AnimationController _coinCtrl;
 
   _Phase _phase = _Phase.idle;
   final _questionCtrl = TextEditingController();
   int _currentLine = 0; // 0..5
+
+  /// The three coins of the current throw: clip name and what it waits for.
+  String _coinClip = '';
+  Completer<void> _coinsLie = Completer<void>();
   final List<int> _lineValues =
       []; // 6=alter Yin, 7=junges Yang, 8=junges Yin, 9=altes Yang
   String? _aiInterpretation;
@@ -62,15 +67,12 @@ class _IChingOracleScreenState extends State<IChingOracleScreen>
     _bgCtrl =
         AnimationController(vsync: this, duration: const Duration(seconds: 10))
           ..repeat(reverse: true);
-    _coinCtrl = AnimationController(
-        vsync: this, duration: const Duration(milliseconds: 1500));
     _loadJournal();
   }
 
   @override
   void dispose() {
     _bgCtrl.dispose();
-    _coinCtrl.dispose();
     _questionCtrl.dispose();
     super.dispose();
   }
@@ -102,30 +104,29 @@ class _IChingOracleScreenState extends State<IChingOracleScreen>
       _lineValues.clear();
       _aiInterpretation = null;
     });
+    // 3 Münzen, jede 2 oder 3 (Yin/Yang) → Summe 6/7/8/9
+    final rng = math.Random();
+    final sums = List.generate(
+        6, (_) => 6 + Iterable.generate(3, (_) => rng.nextInt(2)).reduce((a, b) => a + b));
+    final clips = [for (final s in sums) 'coins_${rng.nextInt(2)}_$s'];
+    clips.forEach(WBOracleClip.preload);
     for (var i = 0; i < 6; i++) {
-      await _throwOneLine();
-      if (!mounted) return;
-      setState(() => _currentLine = i + 1);
+      setState(() {
+        _currentLine = i;
+        _coinClip = clips[i];
+        _coinsLie = Completer<void>();
+      });
+      await _coinsLie.future;
+      if (!mounted || _phase != _Phase.throwing) return;
+      HapticFeedback.mediumImpact();
+      setState(() => _lineValues.add(sums[i]));
+      await Future.delayed(const Duration(milliseconds: 900));
+      if (!mounted || _phase != _Phase.throwing) return;
     }
     await Future.delayed(const Duration(milliseconds: 400));
     if (!mounted) return;
     setState(() => _phase = _Phase.result);
     await _saveCurrentToJournal();
-  }
-
-  Future<void> _throwOneLine() async {
-    final rng = math.Random();
-    if (!mounted) return;
-    _coinCtrl.reset();
-    await _coinCtrl.forward();
-    HapticFeedback.mediumImpact();
-    // 3 Münzen, jede 2 oder 3 (Yin/Yang) → Summe 6/7/8/9
-    var sum = 0;
-    for (var i = 0; i < 3; i++) {
-      sum += rng.nextBool() ? 2 : 3;
-    }
-    _lineValues.add(sum);
-    await Future.delayed(const Duration(milliseconds: 250));
   }
 
   int _primaryHexIdx() {
@@ -338,16 +339,7 @@ class _IChingOracleScreenState extends State<IChingOracleScreen>
       extendBodyBehindAppBar: true,
       appBar: WBGlassAppBar(
         world: WBWorld.energie,
-        titleWidget: ShaderMask(
-          shaderCallback: (r) =>
-              const LinearGradient(colors: [_gold, _accent]).createShader(r),
-          child: const Text('I-Ging Orakel',
-              style: TextStyle(
-                  fontSize: 17,
-                  fontWeight: FontWeight.w800,
-                  letterSpacing: 0,
-                  color: Colors.white)),
-        ),
+        title: 'I-Ging-Orakel',
         actions: [
           IconButton(
             tooltip: 'Verlauf',
@@ -415,21 +407,10 @@ class _IChingOracleScreenState extends State<IChingOracleScreen>
       padding: const EdgeInsets.fromLTRB(20, 16, 20, 40),
       child: Column(
         children: [
-          const SizedBox(height: 20),
-          ShaderMask(
-            shaderCallback: (r) =>
-                const LinearGradient(colors: [_gold, _accent, _gold])
-                    .createShader(r),
-            child: const Text('☯',
-                style: TextStyle(fontSize: 120, color: Colors.white, shadows: [
-                  Shadow(color: Colors.black87, blurRadius: 32),
-                ])),
-          ),
-          const SizedBox(height: 20),
           const Text('Stell deine Frage',
               style: TextStyle(
                   color: Colors.white,
-                  fontSize: 22,
+                  fontSize: 20,
                   fontWeight: FontWeight.w600,
                   letterSpacing: 0)),
           const SizedBox(height: 12),
@@ -447,14 +428,14 @@ class _IChingOracleScreenState extends State<IChingOracleScreen>
                 ),
                 child: TextField(
                   controller: _questionCtrl,
-                  style: const TextStyle(color: Colors.white, fontSize: 15),
+                  style: const TextStyle(color: Colors.white, fontSize: 16),
                   maxLines: 4,
                   decoration: InputDecoration(
                     hintText:
-                        'z.B. "Wie sollte ich mit dieser Veränderung umgehen?"',
+                        'z. B. "Wie sollte ich mit dieser Veränderung umgehen?"',
                     hintStyle: TextStyle(
                         color: Colors.white.withValues(alpha: 0.35),
-                        fontSize: 13),
+                        fontSize: 14),
                     border: InputBorder.none,
                   ),
                 ),
@@ -466,8 +447,8 @@ class _IChingOracleScreenState extends State<IChingOracleScreen>
             width: double.infinity,
             child: ElevatedButton.icon(
               onPressed: _throwAll,
-              icon: const Text('🪙', style: TextStyle(fontSize: 20)),
-              label: const Text('Münzen werfen · 6 Linien',
+              icon: const WBEmojiIcon('🪙', size: 24),
+              label: const Text('Münzen werfen',
                   style:
                       TextStyle(fontWeight: FontWeight.w800, letterSpacing: 0)),
               style: ElevatedButton.styleFrom(
@@ -480,9 +461,9 @@ class _IChingOracleScreenState extends State<IChingOracleScreen>
           ),
           const SizedBox(height: 12),
           const Text(
-            '3-Münzen-Methode · 6 Würfe von unten nach oben\nAlte Linien (6/9) wandeln sich zum zweiten Hexagramm',
+            'Du wirfst drei Münzen sechsmal. Jeder Wurf ergibt eine Linie, von unten nach oben.',
             textAlign: TextAlign.center,
-            style: TextStyle(color: Colors.white54, fontSize: 11, height: 1.4),
+            style: TextStyle(color: Colors.white54, fontSize: 14, height: 1.4),
           ),
         ],
       ),
@@ -490,72 +471,31 @@ class _IChingOracleScreenState extends State<IChingOracleScreen>
   }
 
   Widget _buildThrowing() {
-    return Padding(
+    return SingleChildScrollView(
       padding: const EdgeInsets.all(20),
       child: Column(
         children: [
-          const SizedBox(height: 20),
-          Text('Linie ${_currentLine + 1} von 6',
-              style: TextStyle(
-                  color: _gold,
-                  fontSize: 12,
-                  letterSpacing: 0,
-                  fontWeight: FontWeight.bold)),
-          const SizedBox(height: 6),
-          const Text('Münzen fallen…',
-              style: TextStyle(color: Colors.white70, fontSize: 14)),
-          const SizedBox(height: 20),
-          // Coin tumble animation
-          SizedBox(
-            height: 140,
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.center,
+          Text('Wurf ${_currentLine + 1} von 6',
+              style: const TextStyle(color: Colors.white, fontSize: 16)),
+          const SizedBox(height: 16),
+          WBOracleClip(
+            _coinClip,
+            run: _currentLine,
+            surface: 'wood',
+            semanticLabel: 'Drei Münzen fallen auf den Tisch',
+            fallback: const Row(
+              mainAxisSize: MainAxisSize.min,
               children: [
-                for (var i = 0; i < 3; i++) ...[
-                  AnimatedBuilder(
-                    animation: _coinCtrl,
-                    builder: (_, __) {
-                      final phase = _coinCtrl.value;
-                      final rotation = phase * math.pi * 8 + i * math.pi / 4;
-                      final offsetY = (1 - math.sin(phase * math.pi)) * 80;
-                      return Transform.translate(
-                        offset: Offset(0, offsetY),
-                        child: Transform(
-                          alignment: Alignment.center,
-                          transform: Matrix4.identity()
-                            ..setEntry(3, 2, 0.003)
-                            ..rotateY(rotation),
-                          child: Container(
-                            width: 64,
-                            height: 64,
-                            decoration: BoxDecoration(
-                              shape: BoxShape.circle,
-                              gradient: RadialGradient(colors: [
-                                _gold,
-                                _gold.withValues(alpha: 0.6)
-                              ]),
-                              boxShadow: [
-                                BoxShadow(
-                                  color: _gold.withValues(alpha: 0.6),
-                                  blurRadius: 18,
-                                  spreadRadius: 2,
-                                ),
-                              ],
-                            ),
-                            child: const Center(
-                              child: Text('☯',
-                                  style: TextStyle(
-                                      fontSize: 28, color: Colors.black87)),
-                            ),
-                          ),
-                        ),
-                      );
-                    },
-                  ),
-                  if (i < 2) const SizedBox(width: 14),
-                ],
+                WBEmojiIcon('🪙', size: 72),
+                SizedBox(width: 12),
+                WBEmojiIcon('🪙', size: 72),
+                SizedBox(width: 12),
+                WBEmojiIcon('🪙', size: 72),
               ],
             ),
+            onDone: () {
+              if (!_coinsLie.isCompleted) _coinsLie.complete();
+            },
           ),
           const SizedBox(height: 18),
           // Schon geworfene Linien (von unten nach oben)
@@ -657,7 +597,7 @@ class _IChingOracleScreenState extends State<IChingOracleScreen>
                       fontSize: 14,
                       fontStyle: FontStyle.italic)),
             ),
-          _hexCard('PRIMÄRES HEXAGRAMM', primary, _lineValues,
+          _hexCard('Dein Zeichen', primary, _lineValues,
               isChanging: false),
           if (changing != null) ...[
             const SizedBox(height: 14),
@@ -671,16 +611,16 @@ class _IChingOracleScreenState extends State<IChingOracleScreen>
                   borderRadius: BorderRadius.circular(12),
                   border: Border.all(color: _gold.withValues(alpha: 0.5)),
                 ),
-                child: const Text('↓ wandelt sich zu ↓',
+                child: const Text('wandelt sich zu',
                     style: TextStyle(
-                        color: _gold,
-                        fontSize: 11,
+                        color: Colors.white,
+                        fontSize: 14,
                         letterSpacing: 0,
                         fontWeight: FontWeight.bold)),
               ),
             ),
             const SizedBox(height: 14),
-            _hexCard('WANDLUNGS-HEXAGRAMM', changing, _lineValues,
+            _hexCard('Das Zeichen danach', changing, _lineValues,
                 isChanging: true),
             const SizedBox(height: 12),
             Container(
@@ -697,8 +637,8 @@ class _IChingOracleScreenState extends State<IChingOracleScreen>
                   Text(
                       'Sich wandelnde Linien (${_lineValues.where((v) => v == 6 || v == 9).length})',
                       style: const TextStyle(
-                          color: _gold,
-                          fontSize: 10,
+                          color: Colors.white,
+                          fontSize: 14,
                           letterSpacing: 0,
                           fontWeight: FontWeight.bold)),
                   const SizedBox(height: 6),
@@ -708,9 +648,9 @@ class _IChingOracleScreenState extends State<IChingOracleScreen>
                         padding: const EdgeInsets.only(bottom: 3),
                         child: Text(
                           'Linie ${i + 1} (${_lineValues[i] == 9 ? "Altes Yang" : "Altes Yin"}): '
-                          '${_lineValues[i] == 9 ? "Voll-ausgereiftes Yang wandelt sich zu Yin — das Maximum kippt." : "Voll-ausgereiftes Yin wandelt sich zu Yang — die Stille bricht auf."}',
+                          '${_lineValues[i] == 9 ? "Ausgereiftes Yang wird zu Yin." : "Ausgereiftes Yin wird zu Yang."}',
                           style: const TextStyle(
-                              color: Colors.white, fontSize: 12, height: 1.4),
+                              color: Colors.white, fontSize: 14, height: 1.4),
                         ),
                       ),
                 ],
@@ -725,12 +665,12 @@ class _IChingOracleScreenState extends State<IChingOracleScreen>
               child: ElevatedButton.icon(
                 onPressed: _runAILesung,
                 icon: const Icon(Icons.auto_awesome),
-                label: const Text('Deutung der KI',
+                label: const Text('Von der KI deuten lassen',
                     style: TextStyle(
                         fontWeight: FontWeight.bold, letterSpacing: 0)),
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: _gold,
-                  foregroundColor: Colors.black,
+                  backgroundColor: _accent,
+                  foregroundColor: Colors.white,
                   padding: const EdgeInsets.symmetric(vertical: 14),
                   shape: WBSlabShape(borderRadius: BorderRadius.circular(14)),
                 ),
@@ -759,19 +699,17 @@ class _IChingOracleScreenState extends State<IChingOracleScreen>
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   const Row(children: [
-                    Text('🪶', style: TextStyle(fontSize: 18)),
-                    SizedBox(width: 6),
-                    Text('KI-Lesung',
+                    Text('Deutung der KI',
                         style: TextStyle(
-                            color: _gold,
-                            fontSize: 11,
+                            color: Colors.white,
+                            fontSize: 14,
                             letterSpacing: 0,
                             fontWeight: FontWeight.bold)),
                   ]),
                   const SizedBox(height: 10),
                   SelectableText(_aiInterpretation!,
                       style: const TextStyle(
-                          color: Colors.white, fontSize: 13.5, height: 1.6)),
+                          color: Colors.white, fontSize: 14, height: 1.6)),
                 ],
               ),
             ),
@@ -779,9 +717,9 @@ class _IChingOracleScreenState extends State<IChingOracleScreen>
           const SizedBox(height: 18),
           OutlinedButton.icon(
             onPressed: _resetToIdle,
-            icon: const Icon(Icons.refresh, color: Color(0xFF9B78FF)),
+            icon: const Icon(Icons.refresh, color: Color(0xFFC79AFF)),
             label: const Text('Neue Befragung',
-                style: TextStyle(color: const Color(0xFF9B78FF))),
+                style: TextStyle(color: const Color(0xFFC79AFF))),
             style: OutlinedButton.styleFrom(
                 side: BorderSide(color: _accent.withValues(alpha: 0.5))),
           ),
@@ -823,8 +761,8 @@ class _IChingOracleScreenState extends State<IChingOracleScreen>
             children: [
               Text(label,
                   style: TextStyle(
-                      color: _gold,
-                      fontSize: 10,
+                      color: Colors.white,
+                      fontSize: 14,
                       letterSpacing: 0,
                       fontWeight: FontWeight.bold)),
               const SizedBox(height: 12),
@@ -833,21 +771,16 @@ class _IChingOracleScreenState extends State<IChingOracleScreen>
                     Shadow(color: Colors.black87, blurRadius: 14)
                   ])),
               const SizedBox(height: 8),
-              ShaderMask(
-                shaderCallback: (r) =>
-                    const LinearGradient(colors: [_gold, _accent])
-                        .createShader(r),
-                child: Text(hex.title,
+              Text(hex.title,
                     style: const TextStyle(
                         color: Colors.white,
-                        fontSize: 18,
+                        fontSize: 20,
                         fontWeight: FontWeight.bold)),
-              ),
               Text(hex.subtitle,
                   textAlign: TextAlign.center,
                   style: const TextStyle(
                       color: Colors.white70,
-                      fontSize: 11,
+                      fontSize: 14,
                       fontStyle: FontStyle.italic)),
               const SizedBox(height: 14),
               // 6 Linien von oben (idx 5) nach unten (idx 0)
@@ -856,7 +789,7 @@ class _IChingOracleScreenState extends State<IChingOracleScreen>
               Text(hex.meaning,
                   textAlign: TextAlign.center,
                   style: const TextStyle(
-                      color: Colors.white, fontSize: 13, height: 1.5)),
+                      color: Colors.white, fontSize: 14, height: 1.5)),
             ],
           ),
         ),
@@ -901,8 +834,8 @@ class _IChingOracleScreenState extends State<IChingOracleScreen>
             ),
             Text('Verlauf · ${_journal.length} Befragungen',
                 style: TextStyle(
-                    color: _gold,
-                    fontSize: 12,
+                    color: Colors.white,
+                    fontSize: 14,
                     letterSpacing: 0,
                     fontWeight: FontWeight.bold)),
           ]),
@@ -938,19 +871,19 @@ class _IChingOracleScreenState extends State<IChingOracleScreen>
                                 Text(
                                     '${e.timestamp.day}.${e.timestamp.month}.${e.timestamp.year}',
                                     style: TextStyle(
-                                        color: const Color(0xFF9B78FF),
-                                        fontSize: 11,
+                                        color: const Color(0xFFC79AFF),
+                                        fontSize: 14,
                                         fontWeight: FontWeight.w600)),
                                 Text(hex.title,
                                     style: const TextStyle(
                                         color: Colors.white,
-                                        fontSize: 13,
+                                        fontSize: 14,
                                         fontWeight: FontWeight.bold)),
                                 if (e.question.isNotEmpty)
                                   Text('"${e.question}"',
                                       style: const TextStyle(
                                           color: Colors.white70,
-                                          fontSize: 11,
+                                          fontSize: 14,
                                           fontStyle: FontStyle.italic),
                                       maxLines: 2,
                                       overflow: TextOverflow.ellipsis),
@@ -959,7 +892,7 @@ class _IChingOracleScreenState extends State<IChingOracleScreen>
                                       '→ ${ichingKingWen64[e.changingHex! - 1].title}',
                                       style: TextStyle(
                                           color: _gold.withValues(alpha: 0.8),
-                                          fontSize: 10)),
+                                          fontSize: 14)),
                               ],
                             ),
                           ),

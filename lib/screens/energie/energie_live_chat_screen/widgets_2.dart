@@ -804,21 +804,11 @@ extension _Widgets2 on _EnergieLiveChatScreenState {
 
   // ✨ UPGRADED ROOM SELECTOR — Glassmorphism Chips mit Glow
   Widget _buildRoomSelector() {
-    return AnimatedBuilder(
-      animation: _headerAuraCtrl,
-      builder: (_, __) => Container(
-        height: 46,
-        decoration: BoxDecoration(
-          color: const Color(0xFF100D12),
-          border: Border(
-            bottom: BorderSide(
-              color: const Color(0xFF9B51E0).withValues(alpha: 0.15),
-            ),
-          ),
-        ),
+    return SizedBox(
+        height: 44,
         child: ListView.builder(
           scrollDirection: Axis.horizontal,
-          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+          padding: const EdgeInsets.symmetric(horizontal: 20),
           itemCount: _rooms.length,
           itemBuilder: (_, index) {
             final roomId = _rooms.keys.elementAt(index);
@@ -855,103 +845,29 @@ extension _Widgets2 on _EnergieLiveChatScreenState {
                   await _loadMessages();
                 }
               },
-              child: AnimatedContainer(
-                duration: const Duration(milliseconds: 200),
-                margin: const EdgeInsets.only(right: 6),
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 14, vertical: 4),
-                decoration: WBBoxDecoration(
-                  world: WBWorld.energie,
-                  gradient: isSelected
-                      ? LinearGradient(colors: [
-                          const Color(0xFF4A148C).withValues(alpha: 0.8),
-                          const Color(0xFF7B1FA2).withValues(alpha: 0.6),
-                        ])
-                      : null,
-                  color: isSelected ? null : const Color(0xFF100D12),
-                  borderRadius: BorderRadius.circular(20),
-                  border: Border.all(
-                    color: isSelected
-                        ? const Color(0xFF9B51E0).withValues(
-                            alpha: 0.7 + _headerAuraCtrl.value * 0.3)
-                        : const Color(0xFF2A1A4A).withValues(alpha: 0.5),
-                    width: isSelected ? 1.5 : 1,
-                  ),
-                  boxShadow: isSelected
-                      ? [
-                          BoxShadow(
-                            color: const Color(0xFF9B51E0).withValues(
-                                alpha: 0.25 + _headerAuraCtrl.value * 0.15),
-                            blurRadius: 12,
-                          )
-                        ]
-                      : null,
-                ),
-                child: Stack(
-                  clipBehavior: Clip.none,
-                  children: [
-                    Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        WBEmojiIcon(room['icon'] ?? '💬',
-                            size: isSelected ? 16 : 14),
-                        const SizedBox(width: 5),
-                        Text(
-                          (room['name'] as String)
-                              .replaceAll(RegExp(r'^\S+\s'), '')
-                              .split('&')
-                              .first
-                              .trim(),
-                          style: TextStyle(
-                            color: isSelected ? Colors.white : Colors.grey[400],
-                            fontSize: 12,
-                            fontWeight:
-                                isSelected ? FontWeight.bold : FontWeight.w400,
-                          ),
-                        ),
-                      ],
-                    ),
-                    Positioned(
-                      top: -6,
-                      right: -6,
-                      child: ChatUnreadBadge(roomId: chipFullRoomId),
-                    ),
-                  ],
-                ),
+              child: ChatRoomTab(
+                world: WBWorld.energie,
+                name: room['name'] as String,
+                roomId: chipFullRoomId,
+                selected: isSelected,
               ),
             );
           },
         ),
-      ),
-    );
+      );
   }
 
   // ✨ ROOM VIBE BANNER — Raumstimmung als kompakte Mood-Anzeige
   Widget _buildRoomVibeBanner() {
-    const moods = ['🧘', '💫', '🔮', '✨', '🌙', '💜', '🌟', '🕊️'];
     if (_myMood.isEmpty) return const SizedBox.shrink();
-    return Container(
-      height: 28,
-      color: const Color(0xFF0D0B0E),
-      alignment: Alignment.centerLeft,
-      padding: const EdgeInsets.symmetric(horizontal: 12),
-      child: Row(
-        children: [
-          Text('Vibe: ',
-              style: TextStyle(color: Colors.grey[500], fontSize: 11)),
-          Text(_myMood, style: const TextStyle(fontSize: 14)),
-          const SizedBox(width: 6),
-          Text('· Du bist im ${_rooms[_selectedRoom]?['icon'] ?? '💬'} Raum',
-              style: TextStyle(color: Colors.grey[600], fontSize: 10)),
-          const Spacer(),
-          // Show other online users' moods from room description (placeholder)
-          ...moods.take(3).map((e) => Padding(
-                padding: const EdgeInsets.only(left: 2),
-                child: Text(e,
-                    style:
-                        const TextStyle(fontSize: 11, color: Colors.white24)),
-              )),
-        ],
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(20, 6, 20, 0),
+      child: Align(
+        alignment: Alignment.centerLeft,
+        child: Text(
+          'Deine Stimmung: $_myMood',
+          style: const TextStyle(color: Colors.white60, fontSize: 14),
+        ),
       ),
     );
   }

@@ -132,7 +132,7 @@ class _CinematicIntroState extends State<CinematicIntro>
       onTap: _skip,
       behavior: HitTestBehavior.opaque,
       child: Container(
-        color: KbDesign.voidBlack,
+        color: wbPageTone(WBWorld.materie),
         child: AnimatedBuilder(
           animation: Listenable.merge([_intro, _portal, _collapse]),
           child: const KbShaft(),
@@ -153,17 +153,33 @@ class _CinematicIntroState extends State<CinematicIntro>
                   fit: StackFit.expand,
                   children: [
                     // Beim Eintritt sinkt man schnell, danach ruhig.
-                    Opacity(
-                      opacity: Curves.easeOut.transform(p),
-                      child: Transform.scale(
-                        scale: 1 + 0.5 * Curves.easeOutCubic.transform(p),
-                        child: child,
+                    Align(
+                      alignment: Alignment.topCenter,
+                      child: FractionallySizedBox(
+                        heightFactor: 0.42,
+                        widthFactor: 1,
+                        child: ShaderMask(
+                          blendMode: BlendMode.dstIn,
+                          shaderCallback: (r) => const LinearGradient(
+                            begin: Alignment.topCenter,
+                            end: Alignment.bottomCenter,
+                            colors: [Colors.black, Colors.transparent],
+                            stops: [0.45, 1],
+                          ).createShader(r),
+                          child: ClipRect(
+                            child: Opacity(
+                              opacity: Curves.easeOut.transform(p),
+                              child: Transform.scale(
+                                scale:
+                                    1 + 0.5 * Curves.easeOutCubic.transform(p),
+                                child: child,
+                              ),
+                            ),
+                          ),
+                        ),
                       ),
                     ),
-                    // 5. Portal-Center: Glow-Ring oder Suchfeld
-                    Center(
-                      child: _ready ? _buildPrompt(portal) : null,
-                    ),
+                    if (_ready) _buildPrompt(portal),
                     if (widget.showClose && _ready && collapse < 0.05)
                       Positioned(
                         top: MediaQuery.of(context).padding.top + 8,
@@ -188,29 +204,27 @@ class _CinematicIntroState extends State<CinematicIntro>
   /// Bereitschafts-Prompt: Virgil-Text + Glas-Suchring + Suggestion-Chips
   Widget _buildPrompt(double portalT) {
     return SingleChildScrollView(
-      padding: EdgeInsets.symmetric(
-        horizontal: 24,
-        vertical: 24 + MediaQuery.of(context).padding.top,
+      padding: EdgeInsets.fromLTRB(
+        20,
+        MediaQuery.of(context).size.height * 0.34,
+        20,
+        32 + MediaQuery.of(context).padding.bottom,
       ),
       child: Column(
         mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.center,
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const SizedBox(height: 40),
-          const KbHare(),
-          const SizedBox(height: 26),
           // Typewriter
           SizedBox(
-            height: 60,
-            child: Center(
+            height: 32,
+            child: Align(
+              alignment: Alignment.centerLeft,
               child: RichText(
-                textAlign: TextAlign.center,
                 text: TextSpan(
                   style: TextStyle(
                     color: Colors.white.withValues(alpha: 0.96),
-                    fontSize: 22,
-                    fontWeight: FontWeight.w300,
-                    letterSpacing: 0.4,
+                    fontSize: 20,
+                    fontWeight: FontWeight.w600,
                     height: 1.3,
                   ),
                   children: [
@@ -228,7 +242,7 @@ class _CinematicIntroState extends State<CinematicIntro>
               ),
             ),
           ),
-          const SizedBox(height: 24),
+          const SizedBox(height: 14),
           AnimatedOpacity(
             duration: const Duration(milliseconds: 400),
             opacity: _typewriterDone ? 1.0 : 0.0,
@@ -265,6 +279,7 @@ class _CinematicIntroState extends State<CinematicIntro>
             duration: const Duration(milliseconds: 600),
             opacity: _typewriterDone ? 1.0 : 0.0,
             child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 if (_history.isNotEmpty) ...[
                   _topics('Zuletzt gesucht', _history),
@@ -280,16 +295,22 @@ class _CinematicIntroState extends State<CinematicIntro>
   }
 
   Widget _topics(String title, List<String> topics) => Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
             title,
             style: const TextStyle(color: Colors.white60, fontSize: 14),
           ),
           Wrap(
-            alignment: WrapAlignment.center,
+            spacing: 18,
             children: [
               for (final t in topics)
                 TextButton(
+                  style: TextButton.styleFrom(
+                    padding: EdgeInsets.zero,
+                    minimumSize: const Size(44, 44),
+                    alignment: Alignment.centerLeft,
+                  ),
                   onPressed: () => _submit(t),
                   child: Text(
                     t,

@@ -1,6 +1,8 @@
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:weltenbibliothek/services/spirit_store.dart';
 import 'package:flutter/material.dart';
+import 'package:weltenbibliothek/widgets/wb/wb_ambient.dart';
+import 'package:weltenbibliothek/utils/wb_toast.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../../data/spirit_tables.dart';
@@ -398,11 +400,24 @@ class _JourneyTimerScreen extends StatefulWidget {
 class _JourneyTimerScreenState extends State<_JourneyTimerScreen> {
   late int _remaining;
   late final DateTime _startedAt;
+  final WBAmbient _ambient = WBAmbient();
+  WBSound _sound = WBSound.trommel;
   bool _running = true;
+
+  Future<void> _play(WBSound sound) async {
+    setState(() => _sound = sound);
+    final ok = await _ambient.play(sound, volume: 0.8);
+    if (!ok && mounted) {
+      WBToast.error(context, 'Der Klang braucht beim ersten Mal Internet.');
+    }
+  }
 
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) _play(_sound);
+    });
     _remaining = widget.duration * 60;
     _startedAt = DateTime.now();
     _tick();
@@ -446,6 +461,7 @@ class _JourneyTimerScreenState extends State<_JourneyTimerScreen> {
   @override
   void dispose() {
     _running = false;
+    _ambient.dispose();
     super.dispose();
   }
 
@@ -530,6 +546,12 @@ class _JourneyTimerScreenState extends State<_JourneyTimerScreen> {
               ),
             ),
             const Spacer(),
+            WBSoundPicker(
+              world: WBWorld.energie,
+              selected: _sound,
+              onSelected: _play,
+            ),
+            const SizedBox(height: 16),
             OutlinedButton.icon(
               onPressed: () => _openJournal(completed: false),
               icon: const Icon(Icons.stop_circle_outlined),
@@ -1801,141 +1823,84 @@ class _CineOrb extends StatelessWidget {
 class _DrumBeat {
   final String name;
   final int bpm;
-  final String desc;
   final String use;
-  final String emoji;
-  const _DrumBeat({
-    required this.name,
-    required this.bpm,
-    required this.desc,
-    required this.use,
-    required this.emoji,
-  });
+  const _DrumBeat({required this.name, required this.bpm, required this.use});
 }
 
-class _DrumLibraryTab extends StatelessWidget {
+class _DrumLibraryTab extends StatefulWidget {
   const _DrumLibraryTab();
 
-  static final List<_DrumBeat> _drums = [
+  @override
+  State<_DrumLibraryTab> createState() => _DrumLibraryTabState();
+}
+
+class _DrumLibraryTabState extends State<_DrumLibraryTab> {
+  final WBAmbient _ambient = WBAmbient();
+  int? _playing;
+
+  @override
+  void dispose() {
+    _ambient.dispose();
+    super.dispose();
+  }
+
+  Future<void> _toggle(int bpm) async {
+    final on = _playing != bpm;
+    setState(() => _playing = on ? bpm : null);
+    final ok = await _ambient.play(
+      on ? WBSound.trommel : WBSound.stille,
+      volume: 0.8,
+      speed: bpm / WBAmbient.drumBpm,
+    );
+    if (!ok && mounted) {
+      setState(() => _playing = null);
+      WBToast.error(context, 'Der Klang braucht beim ersten Mal Internet.');
+    }
+  }
+
+  static final List<_DrumBeat> _drums = const [
     _DrumBeat(
-      emoji: '🐢',
-      name: 'Slow Theta',
-      bpm: 180,
-      desc: '3 Schläge/Sek — tiefste Theta-Synchronisation',
-      use: 'Untere Welt, tiefe Trance, Krafttier-Suche',
-    ),
+        name: 'Langsam', bpm: 180, use: 'Für die untere Welt und das Krafttier.'),
     _DrumBeat(
-      emoji: '🦌',
-      name: 'Klassisch',
-      bpm: 210,
-      desc: '3.5 Schläge/Sek — Standard-Trommel-Reise',
-      use: 'Mittlere Welt, Heilarbeit, Geistführer treffen',
-    ),
+        name: 'Klassisch', bpm: 210, use: 'Für die mittlere Welt und Heilarbeit.'),
     _DrumBeat(
-      emoji: '🦅',
-      name: 'Aktive Reise',
-      bpm: 240,
-      desc: '4 Schläge/Sek — schnellere Reisen',
-      use: 'Obere Welt, Vision-Quest, Klärung',
-    ),
+        name: 'Lebhaft', bpm: 240, use: 'Für die obere Welt und klare Sicht.'),
+    _DrumBeat(name: 'Schnell', bpm: 270, use: 'Zum Bewegen und Tanzen.'),
     _DrumBeat(
-      emoji: '🐺',
-      name: 'Hochfrequent',
-      bpm: 270,
-      desc: '4.5 Schläge/Sek — energetisch aktivierend',
-      use: 'Extraktion, Lichtkörper, Schamanen-Tanz',
-    ),
-    _DrumBeat(
-      emoji: '🔥',
-      name: 'Trance-Drumming',
-      bpm: 300,
-      desc: '5 Schläge/Sek — Bewusstseins-Schwelle',
-      use: 'Tiefste Trance, Ego-Auflösung, Rückrufung',
-    ),
+        name: 'Sehr schnell', bpm: 300, use: 'Für tiefe Reisen und den Rückruf.'),
   ];
 
   @override
-  Widget build(BuildContext context) {
-    return ListView.builder(
-      padding: const EdgeInsets.all(16),
-      itemCount: _drums.length + 1,
-      itemBuilder: (_, i) {
-        if (i == 0) {
-          return Container(
-            margin: const EdgeInsets.only(bottom: 12),
-            padding: const EdgeInsets.all(14),
-            decoration: WBBoxDecoration(
-              world: WBWorld.energie,
-              gradient: const LinearGradient(
-                  colors: [Color(0xFF3E1F70), Color(0xFF1C1720)]),
-              borderRadius: BorderRadius.circular(14),
-            ),
-            child: const Text(
-              'Schamanische Trommel-Rhythmen synchronisieren das Gehirn in Theta-Wellen '
-              '(4-8 Hz). BPM-Werte zwischen 180-300 zeigen empirisch die stärksten '
-              'Trance-Effekte. Hopf, Hove & Sundberg 2013.',
-              style: TextStyle(color: Colors.white, fontSize: 12, height: 1.5),
-            ),
-          );
-        }
-        final d = _drums[i - 1];
-        return Container(
-          margin: const EdgeInsets.only(bottom: 10),
-          padding: const EdgeInsets.all(14),
-          decoration: WBBoxDecoration(
-            world: WBWorld.energie,
-            color: const Color(0xFF211B25),
-            borderRadius: BorderRadius.circular(12),
-            border: Border.all(
-                color: const Color(0xFF8E5AE2).withValues(alpha: 0.3)),
+  Widget build(BuildContext context) => ListView(
+        padding: const EdgeInsets.all(20),
+        children: [
+          const Text(
+            'Für Trommelreisen sind 180 bis 300 Schläge pro Minute üblich. '
+            'Tippe auf ein Tempo, um es zu hören.',
+            style: TextStyle(color: Colors.white70, fontSize: 14, height: 1.5),
           ),
-          child: Row(children: [
-            WBEmojiIcon(d.emoji, size: 30),
-            const SizedBox(width: 14),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Row(children: [
-                    Text(d.name,
-                        style: const TextStyle(
-                            color: Colors.white,
-                            fontSize: 15,
-                            fontWeight: FontWeight.bold)),
-                    const SizedBox(width: 8),
-                    Container(
-                      padding: const EdgeInsets.symmetric(
-                          horizontal: 8, vertical: 2),
-                      decoration: WBBoxDecoration(
-                        world: WBWorld.energie,
-                        color: const Color(0xFF8E5AE2).withValues(alpha: 0.3),
-                        borderRadius: BorderRadius.circular(10),
-                      ),
-                      child: Text('${d.bpm} BPM',
-                          style: const TextStyle(
-                              color: Color(0xFFB39DDB),
-                              fontSize: 11,
-                              fontWeight: FontWeight.bold)),
-                    ),
-                  ]),
-                  const SizedBox(height: 4),
-                  Text(d.desc,
-                      style:
-                          const TextStyle(color: Colors.white70, fontSize: 12)),
-                  const SizedBox(height: 4),
-                  Text(d.use,
-                      style: const TextStyle(
-                          color: Color(0xFFB39DDB),
-                          fontSize: 11,
-                          fontStyle: FontStyle.italic)),
-                ],
+          const SizedBox(height: 8),
+          for (final d in _drums)
+            ListTile(
+              contentPadding: EdgeInsets.zero,
+              onTap: () => _toggle(d.bpm),
+              title: Text(
+                d.name,
+                style: const TextStyle(color: Colors.white, fontSize: 16),
+              ),
+              subtitle: Text(
+                '${d.bpm} Schläge pro Minute. ${d.use}',
+                style: const TextStyle(color: Colors.white60, fontSize: 14),
+              ),
+              trailing: Icon(
+                _playing == d.bpm
+                    ? Icons.stop_rounded
+                    : Icons.play_arrow_rounded,
+                color: context.wb.palette(WBWorld.energie).primary,
               ),
             ),
-          ]),
-        );
-      },
-    );
-  }
+        ],
+      );
 }
 
 // ═══════════════════════════════════════════════════════════

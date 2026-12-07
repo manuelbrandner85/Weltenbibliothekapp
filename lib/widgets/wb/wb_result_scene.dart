@@ -1,7 +1,5 @@
 // Real surfaces under the results of the Spirit tools.
 
-import 'dart:math' as math;
-
 import 'package:flutter/material.dart';
 
 import 'wb_box_decoration.dart';
@@ -108,58 +106,6 @@ class WBRuneStone extends StatelessWidget {
           height: height,
           semanticLabel: semanticLabel,
           fallback: Center(child: WBEmojiIcon(glyph, size: height * 0.6)),
-        ),
-      ),
-    );
-  }
-}
-
-/// Five stones dropped onto the leather, seen from above: they come from the
-/// viewer, get smaller while falling and lie still once they have landed.
-class WBRuneCast extends StatelessWidget {
-  const WBRuneCast({super.key, required this.t});
-
-  /// 0 = in the hand, 1 = all stones lie on the leather.
-  final double t;
-
-  static const _glyphs = ['ᚠ', 'ᚹ', 'ᛟ', 'ᛇ', 'ᛞ'];
-  static const _spots = [
-    Offset(-0.62, -0.55),
-    Offset(0.60, -0.62),
-    Offset(0.02, 0.02),
-    Offset(-0.58, 0.62),
-    Offset(0.64, 0.56),
-  ];
-  static const _angles = [-0.5, 0.35, 0.12, 0.6, -0.28];
-
-  @override
-  Widget build(BuildContext context) {
-    return SizedBox(
-      width: 280,
-      height: 260,
-      child: ClipRect(
-        child: Stack(
-          children: [
-            for (var i = 0; i < _glyphs.length; i++) _stone(i),
-          ],
-        ),
-      ),
-    );
-  }
-
-  Widget _stone(int i) {
-    final fall = ((t - i * 0.12) / 0.4).clamp(0.0, 1.0);
-    final height = 1 - fall * fall; // free fall
-    return Align(
-      alignment: Alignment(_spots[i].dx, _spots[i].dy),
-      child: Opacity(
-        opacity: (fall * 4).clamp(0.0, 1.0),
-        child: Transform.rotate(
-          angle: _angles[i] + height * math.pi * 0.6,
-          child: Transform.scale(
-            scale: 1 + height * 1.4,
-            child: WBRuneStone(_glyphs[i], height: 78),
-          ),
         ),
       ),
     );

@@ -77,7 +77,7 @@ class _MyInvestigationsScreenState extends State<MyInvestigationsScreen> {
                 size: 60, color: Colors.white.withValues(alpha: 0.3)),
             const SizedBox(height: 14),
             Text(
-              'Keine gespeicherten Ermittlungen',
+              'Noch keine Fälle',
               style: TextStyle(
                 color: Colors.white.withValues(alpha: 0.6),
                 fontSize: 15,
@@ -85,7 +85,7 @@ class _MyInvestigationsScreenState extends State<MyInvestigationsScreen> {
             ),
             const SizedBox(height: 6),
             Text(
-              'Tippe im Kaninchenbau auf das Lesezeichen-Icon\num einen Pfad zu speichern.',
+              'Tippe in der Recherche auf das Lesezeichen.',
               textAlign: TextAlign.center,
               style: TextStyle(
                 color: Colors.white.withValues(alpha: 0.4),

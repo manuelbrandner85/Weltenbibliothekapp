@@ -59,7 +59,17 @@ def q_turntable(piv, out_dir, frames=48, size=224, tilt_deg=0.0):
     state["rename"] = None
 
 
-wb.render_still, wb.render_turntable = q_still, q_turntable
+def q_range(out_dir, first, last):
+    sc = bpy.context.scene
+    os.makedirs(out_dir, exist_ok=True)
+    sc.frame_start, sc.frame_end = first, last
+    sc.frame_set(first)
+    sc.render.filepath = os.path.join(out_dir, "f###")
+    state["want"] = os.path.join(out_dir, f"f{last:03d}.png")
+    state["rename"] = None
+
+
+wb.render_still, wb.render_turntable, wb.render_range = q_still, q_turntable, q_range
 
 
 def region(a):

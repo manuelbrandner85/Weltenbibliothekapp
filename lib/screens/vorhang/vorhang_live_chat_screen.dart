@@ -8,6 +8,9 @@ import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:weltenbibliothek/widgets/chat/chat_room_tab.dart';
+import 'package:weltenbibliothek/widgets/wb/wb_tabs.dart';
+import 'package:weltenbibliothek/widgets/wb/wb_world_home.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show RealtimeChannel;
 
 import '../../services/cloudflare_api_service.dart';
@@ -421,76 +424,28 @@ class _VorhangLiveChatScreenState extends State<VorhangLiveChatScreen> {
   }
 
   Widget _buildRoomSelector() {
-    return Container(
-      height: 44,
-      color: _kSurface,
-      child: ListView.builder(
-        scrollDirection: Axis.horizontal,
-        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-        itemCount: _rooms.length,
-        itemBuilder: (context, index) {
-          final key = _rooms.keys.elementAt(index);
-          final room = _rooms[key]!;
-          final isSelected = key == _selectedRoom;
-          return GestureDetector(
-            onTap: () => _switchRoom(key),
-            child: AnimatedContainer(
-              duration: const Duration(milliseconds: 200),
-              margin: const EdgeInsets.only(right: 8),
-              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
-              decoration: WBBoxDecoration(
-                world: WBWorld.vorhang,
-                color: isSelected
-                    ? _kAccent.withValues(alpha: 0.2)
-                    : Colors.transparent,
-                borderRadius: BorderRadius.circular(20),
-                border: Border.all(
-                  color: isSelected
-                      ? _kAccent.withValues(alpha: 0.6)
-                      : Colors.white.withValues(alpha: 0.12),
-                ),
-              ),
-              child: WBEmojiIcon(room['icon'] as String, size: 16),
-            ),
-          );
-        },
+    final keys = _rooms.keys.toList();
+    return Padding(
+      padding: const EdgeInsets.only(left: kWBMargin),
+      child: WBTabs(
+        world: WBWorld.vorhang,
+        labels: [for (final k in keys) chatRoomLabel(_rooms[k]!['name'])],
+        selected: keys.indexOf(_selectedRoom),
+        onSelected: (i) => _switchRoom(keys[i]),
       ),
     );
   }
 
-  Widget _buildRoomInfo() {
-    final room = _rooms[_selectedRoom];
-    if (room == null) return const SizedBox.shrink();
-    return Container(
-      width: double.infinity,
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-      color: _kSurface,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            room['name'] as String,
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-            style: const TextStyle(
-              color: _kAccent,
-              fontSize: 13,
-              fontWeight: FontWeight.w700,
-            ),
+  Widget _buildRoomInfo() => Padding(
+        padding: const EdgeInsets.fromLTRB(kWBMargin, 10, kWBMargin, 4),
+        child: Align(
+          alignment: Alignment.centerLeft,
+          child: Text(
+            _rooms[_selectedRoom]?['description'] as String? ?? '',
+            style: const TextStyle(color: Colors.white60, fontSize: 14),
           ),
-          Text(
-            room['description'] as String,
-            maxLines: 2,
-            overflow: TextOverflow.ellipsis,
-            style: TextStyle(
-              color: Colors.white.withValues(alpha: 0.45),
-              fontSize: 11,
-            ),
-          ),
-        ],
-      ),
-    );
-  }
+        ),
+      );
 
   Widget _buildMessageList() {
     if (_isLoading) {
