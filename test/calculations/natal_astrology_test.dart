@@ -169,10 +169,6 @@ void main() {
           closeToDeg(270, 0.5),
         );
       },
-      skip: 'BUG: _plutoLongitude is off by up to ~8 deg (J2000: 252.89 vs '
-          '251.45, 2008-01-26: 265.90 vs 270, 2020-01-12: 284.92 vs 292.77). '
-          'Mean-motion model + non-zero perturbation at J2000, no geocentric '
-          'correction; contradicts the documented ~0.5 deg accuracy.',
     );
   });
 

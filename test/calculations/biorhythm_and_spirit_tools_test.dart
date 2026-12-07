@@ -114,10 +114,6 @@ void main() {
           returnsNormally,
         );
       },
-      skip: 'BUG: AllSpiritToolsEngine._calculateSoulNumber (and '
-          '_calculateExpression for names without letters) use '
-          'Iterable.reduce on a possibly empty iterable and throw '
-          'StateError for vowel-less names such as "Glynn Wynn".',
     );
   });
 }

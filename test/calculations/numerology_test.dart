@@ -185,9 +185,6 @@ void main() {
           isEmpty,
         );
       },
-      skip: 'BUG: findKarmaNumbers flags running prefix sums of the letter '
-          'values instead of the unreduced totals of the core numbers; the '
-          'result depends on letter order and birthDate is ignored.',
     );
   });
 
@@ -271,10 +268,17 @@ void main() {
       expect(svc.calculateLifePath(DateTime(1985, 3, 15)), 5);
     });
 
-    test('master 11 preserved at the final step (38 -> 11, not 2)', () {
-      // 9 + 9 + (1+9+9+1 = 20) = 38 -> 11
-      expect(svc.calculateLifePath(DateTime(1991, 9, 9)), 11);
-      expect(svc.calculateLifePath(DateTime(2000, 1, 8)), 11);
+    test('life path delegates to the engine (one value app-wide)', () {
+      for (final d in [
+        DateTime(1991, 9, 9),
+        DateTime(2000, 1, 8),
+        DateTime(2009, 11, 11),
+        DateTime(1985, 3, 15),
+      ]) {
+        expect(svc.calculateLifePath(d), NumerologyEngine.calculateLifePath(d));
+      }
+      // 2009-11-11: 11 + 11 + (2009 -> 11) = 33 (master number kept).
+      expect(svc.calculateLifePath(DateTime(2009, 11, 11)), 33);
     });
 
     test('Anna Schmidt: soul 11, consonants 5, vibration 7', () {
