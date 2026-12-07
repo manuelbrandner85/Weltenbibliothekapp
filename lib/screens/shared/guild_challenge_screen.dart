@@ -685,7 +685,7 @@ class _GuildChallengeScreenState extends State<GuildChallengeScreen> {
             clipBehavior: Clip.antiAlias,
             child: avatarUrl != null && avatarUrl.isNotEmpty
                 ? Image(
-image: wbNetworkImage(avatarUrl),
+                    image: wbNetworkImage(avatarUrl),
                     fit: BoxFit.cover,
                     errorBuilder: (_, __, ___) => _initialsWidget(username),
                   )

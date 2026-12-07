@@ -205,8 +205,7 @@ class _QuickProfileContentState extends State<_QuickProfileContent> {
         (_userId?.isNotEmpty ?? false);
 
     final avatarChild = (_avatarUrl?.isNotEmpty ?? false)
-        ? Image(
-image: wbNetworkImage(_avatarUrl!), fit: BoxFit.cover)
+        ? Image(image: wbNetworkImage(_avatarUrl!), fit: BoxFit.cover)
         : Container(
             color: widget.accent.withValues(alpha: 0.2),
             alignment: Alignment.center,

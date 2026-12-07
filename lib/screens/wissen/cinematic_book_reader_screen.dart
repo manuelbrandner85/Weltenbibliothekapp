@@ -689,7 +689,7 @@ class _CinematicBookReaderScreenState extends State<CinematicBookReaderScreen>
       child: ClipRRect(
         borderRadius: BorderRadius.circular(10),
         child: Image(
-image: wbNetworkImage(url),
+          image: wbNetworkImage(url),
           fit: BoxFit.cover,
           errorBuilder: (_, __, ___) => _fallbackCover(),
           loadingBuilder: (ctx, child, prog) {

@@ -548,7 +548,7 @@ class _RvTrainerScreenState extends State<RvTrainerScreen> {
               ClipRRect(
                 borderRadius: BorderRadius.circular(16),
                 child: Image(
-image: wbNetworkImage(imageUrl),
+                  image: wbNetworkImage(imageUrl),
                   height: 200,
                   fit: BoxFit.cover,
                   errorBuilder: (_, __, ___) => Container(

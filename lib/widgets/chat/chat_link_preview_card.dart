@@ -85,7 +85,7 @@ class _ChatLinkPreviewCardState extends State<ChatLinkPreviewCard> {
                   topRight: Radius.circular(10),
                 ),
                 child: Image(
-image: wbNetworkImage(p.imageUrl!),
+                  image: wbNetworkImage(p.imageUrl!),
                   height: 140,
                   fit: BoxFit.cover,
                   errorBuilder: (_, __, ___) => const SizedBox.shrink(),

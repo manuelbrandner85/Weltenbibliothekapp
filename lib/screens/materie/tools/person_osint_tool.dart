@@ -226,7 +226,7 @@ class _PersonOsintToolState extends State<PersonOsintTool> {
                   ClipRRect(
                     borderRadius: BorderRadius.circular(8),
                     child: Image(
-image: wbNetworkImage(thumb),
+                      image: wbNetworkImage(thumb),
                       width: 64,
                       height: 64,
                       fit: BoxFit.cover,

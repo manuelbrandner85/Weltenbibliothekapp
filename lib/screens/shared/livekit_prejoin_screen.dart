@@ -219,7 +219,8 @@ class _LiveKitPreJoinScreenState extends State<LiveKitPreJoinScreen>
                                 child: (widget.avatarUrl != null &&
                                         widget.avatarUrl!.isNotEmpty)
                                     ? Image(
-image: wbNetworkImage(widget.avatarUrl!),
+                                        image:
+                                            wbNetworkImage(widget.avatarUrl!),
                                         fit: BoxFit.cover,
                                         errorBuilder: (_, __, ___) =>
                                             _initialsFallback(),

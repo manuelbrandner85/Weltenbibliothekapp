@@ -848,7 +848,7 @@ class _MentionAvatar extends StatelessWidget {
     if (url != null && url.isNotEmpty) {
       return ClipOval(
         child: Image(
-image: wbNetworkImage(url),
+          image: wbNetworkImage(url),
           width: size,
           height: size,
           fit: BoxFit.cover,

@@ -52,8 +52,8 @@ class WorldSwitcherPill extends StatelessWidget {
     // damit der Stack nicht wächst beim mehrfachen Hin- und Her-Springen.
     Navigator.of(context).pushReplacement(
       MaterialPageRoute(
-        builder: (_) =>
-            WorldTransitionVideo(targetScreen: screen, targetWorld: world, fromWorld: currentWorld),
+        builder: (_) => WorldTransitionVideo(
+            targetScreen: screen, targetWorld: world, fromWorld: currentWorld),
       ),
     );
   }

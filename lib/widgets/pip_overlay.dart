@@ -63,7 +63,7 @@ class PipOverlay extends StatelessWidget {
               child: localAvatarUrl != null && localAvatarUrl!.isNotEmpty
                   ? ClipOval(
                       child: Image(
-image: wbNetworkImage(localAvatarUrl!),
+                        image: wbNetworkImage(localAvatarUrl!),
                         fit: BoxFit.cover,
                         errorBuilder: (_, __, ___) =>
                             _initials(activeSpeakerName),

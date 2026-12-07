@@ -2134,7 +2134,6 @@ ${_goldenPortalUnlocked ? '• 👑 Goldenes Portal FREIGESCHALTET!' : ''}
       }
     }
   }
-
 }
 
 /// Particle Data Class

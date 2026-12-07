@@ -593,7 +593,7 @@ class _NodeBadge extends StatelessWidget {
                 // Foto fuellt den Kreis; Twemoji bleibt mit Inset zentriert.
                 padding: EdgeInsets.all(isPhoto ? 0 : (isCenter ? 14 : 12)),
                 child: Image(
-image: wbNetworkImage(pictureUrl),
+                  image: wbNetworkImage(pictureUrl),
                   fit: isPhoto ? BoxFit.cover : BoxFit.contain,
                   errorBuilder: (_, __, ___) => Center(
                     child: Text(

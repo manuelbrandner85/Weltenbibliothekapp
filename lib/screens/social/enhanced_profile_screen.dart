@@ -152,7 +152,7 @@ class _EnhancedProfileScreenState extends State<EnhancedProfileScreen>
                     // Banner image
                     if (bannerUrl != null)
                       Image(
-image: wbNetworkImage(bannerUrl),
+                        image: wbNetworkImage(bannerUrl),
                         fit: BoxFit.cover,
                         errorBuilder: (_, __, ___) => _defaultBanner(),
                       )
@@ -187,7 +187,7 @@ image: wbNetworkImage(bannerUrl),
                             child: avatarUrl != null
                                 ? ClipOval(
                                     child: Image(
-image: wbNetworkImage(avatarUrl),
+                                      image: wbNetworkImage(avatarUrl),
                                       width: 76,
                                       height: 76,
                                       fit: BoxFit.cover,

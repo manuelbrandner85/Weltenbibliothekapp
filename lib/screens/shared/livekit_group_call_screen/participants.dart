@@ -508,16 +508,16 @@ class _ParticipantTileState extends State<_ParticipantTile>
                                 width: avatarSize,
                                 height: avatarSize,
                                 fallback: Center(
-                              child: Text(
-                                initials,
-                                style: TextStyle(
-                                  color: Colors.white,
-                                  fontSize: fontSize,
-                                  fontWeight: FontWeight.bold,
-                                  letterSpacing: 0.5,
+                                  child: Text(
+                                    initials,
+                                    style: TextStyle(
+                                      color: Colors.white,
+                                      fontSize: fontSize,
+                                      fontWeight: FontWeight.bold,
+                                      letterSpacing: 0.5,
+                                    ),
+                                  ),
                                 ),
-                              ),
-                            ),
                               ),
                             ),
                     ),

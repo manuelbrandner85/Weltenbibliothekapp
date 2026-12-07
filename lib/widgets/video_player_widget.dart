@@ -190,7 +190,7 @@ class _InAppVideoPlayerState extends State<InAppVideoPlayer> {
         // Thumbnail
         if (widget.thumbnail != null)
           Image(
-image: wbNetworkImage(widget.thumbnail!),
+            image: wbNetworkImage(widget.thumbnail!),
             fit: BoxFit.cover,
             errorBuilder: (context, error, stackTrace) {
               return Container(

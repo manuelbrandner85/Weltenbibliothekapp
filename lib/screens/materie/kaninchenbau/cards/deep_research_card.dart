@@ -270,7 +270,7 @@ class _DeepResearchCardState extends State<DeepResearchCard> {
                 child: ClipRRect(
                   borderRadius: BorderRadius.circular(8),
                   child: Image(
-image: wbNetworkImage(w['thumbnail'] as String),
+                    image: wbNetworkImage(w['thumbnail'] as String),
                     width: 70,
                     height: 70,
                     fit: BoxFit.cover,

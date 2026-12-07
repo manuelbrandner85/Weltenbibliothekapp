@@ -761,7 +761,7 @@ class _UnifiedKnowledgeTabState extends State<UnifiedKnowledgeTab>
                         fit: StackFit.expand,
                         children: [
                           Image(
-image: wbNetworkImage(v.effectiveThumbnail),
+                            image: wbNetworkImage(v.effectiveThumbnail),
                             fit: BoxFit.cover,
                             errorBuilder: (_, __, ___) => Container(
                               color: const Color(0xFF111827),

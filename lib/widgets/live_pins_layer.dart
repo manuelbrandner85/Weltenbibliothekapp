@@ -110,7 +110,7 @@ class _LivePinMarkerState extends State<_LivePinMarker>
                   child: widget.pin.authorAvatarUrl != null &&
                           widget.pin.authorAvatarUrl!.isNotEmpty
                       ? Image(
-image: wbNetworkImage(widget.pin.authorAvatarUrl!),
+                          image: wbNetworkImage(widget.pin.authorAvatarUrl!),
                           fit: BoxFit.cover,
                           errorBuilder: (_, __, ___) => _initialsFallback(),
                         )

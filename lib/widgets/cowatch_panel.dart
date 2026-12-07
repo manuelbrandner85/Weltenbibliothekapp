@@ -690,7 +690,7 @@ class _SearchResultTile extends StatelessWidget {
               child: Stack(
                 children: [
                   Image(
-image: wbNetworkImage(video.thumbnail.isNotEmpty
+                    image: wbNetworkImage(video.thumbnail.isNotEmpty
                         ? video.thumbnail
                         : video.fallbackThumbnail),
                     width: 90,
