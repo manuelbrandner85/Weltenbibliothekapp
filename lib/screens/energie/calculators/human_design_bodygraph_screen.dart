@@ -18,6 +18,7 @@ import '../../../theme/wb_cinematic_tokens.dart';
 import '../../../widgets/cinematic/wb_ambient_particles.dart';
 import '../../../widgets/cinematic/wb_glass_app_bar.dart';
 import '../../../widgets/cinematic/wb_vignette.dart';
+import '../../../widgets/wb/wb_emoji_icon.dart';
 
 class HumanDesignBodyGraphScreen extends StatefulWidget {
   const HumanDesignBodyGraphScreen({super.key});
@@ -433,7 +434,7 @@ class _HumanDesignBodyGraphScreenState extends State<HumanDesignBodyGraphScreen>
             border: Border.all(color: _primary.withValues(alpha: 0.4)),
           ),
           child: Column(children: [
-            Text(_typeEmoji(_hd!.type), style: const TextStyle(fontSize: 56)),
+            WBEmojiIcon(_typeEmoji(_hd!.type), size: 56),
             const SizedBox(height: 6),
             ShaderMask(
               shaderCallback: (r) =>

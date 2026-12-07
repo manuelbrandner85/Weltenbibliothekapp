@@ -8,6 +8,7 @@ import 'package:google_fonts/google_fonts.dart';
 import '../../../services/haptic_service.dart';
 import '../../../widgets/cinematic/wb_glass_app_bar.dart';
 import '../../../theme/wb_cinematic_tokens.dart';
+import '../../../widgets/wb/wb_emoji_icon.dart';
 
 const Color _kGold = Color(0xFFC9A84C);
 const Color _kBg = Color(0xFF000000);
@@ -584,7 +585,7 @@ class _KoerperspracheDecoderScreenState
                   color: _kGold.withValues(alpha: 0.12),
                   border: Border.all(color: _kGold.withValues(alpha: 0.35)),
                 ),
-                child: Text(s.emoji, style: const TextStyle(fontSize: 22)),
+                child: WBEmojiIcon(s.emoji, size: 22),
               ),
               const SizedBox(width: 14),
               Expanded(
@@ -692,7 +693,7 @@ class _SignalDetailSheet extends StatelessWidget {
                     border: Border.all(color: _kGold.withValues(alpha: 0.4)),
                   ),
                   child:
-                      Text(signal.emoji, style: const TextStyle(fontSize: 28)),
+                      WBEmojiIcon(signal.emoji, size: 28),
                 ),
                 const SizedBox(width: 16),
                 Expanded(

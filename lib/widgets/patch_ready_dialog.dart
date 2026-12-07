@@ -20,6 +20,7 @@ import 'package:flutter/services.dart';
 import '../services/restart_service.dart';
 import '../services/update_service.dart';
 import '../utils/changelog_translator.dart';
+import 'wb/wb_emoji_icon.dart';
 
 class PatchReadyDialog extends StatefulWidget {
   final PatchCheckResult result;
@@ -294,10 +295,7 @@ class _CategoryBlock extends StatelessWidget {
           // Kategorie-Header
           Row(
             children: [
-              Text(
-                category.emoji,
-                style: const TextStyle(fontSize: 14),
-              ),
+              WBEmojiIcon(category.emoji, size: 14),
               const SizedBox(width: 6),
               Text(
                 category.title,

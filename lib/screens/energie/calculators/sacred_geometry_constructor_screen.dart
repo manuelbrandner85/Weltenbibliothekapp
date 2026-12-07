@@ -33,6 +33,7 @@ import '../../../widgets/cinematic/wb_glass_app_bar.dart';
 import '../../../widgets/cinematic/wb_vignette.dart';
 import '../../../services/spirit_reading_service.dart';
 import '../../../core/storage/unified_storage_service.dart';
+import '../../../widgets/wb/wb_emoji_icon.dart';
 
 class SacredGeometryConstructorScreen extends StatefulWidget {
   const SacredGeometryConstructorScreen({super.key});
@@ -200,7 +201,7 @@ class _SacredGeometryConstructorScreenState
             ),
             const SizedBox(height: 18),
             Center(
-              child: Text(info.symbol, style: const TextStyle(fontSize: 70)),
+              child: WBEmojiIcon(info.symbol, size: 70),
             ),
             const SizedBox(height: 8),
             Center(
@@ -446,8 +447,7 @@ class _SacredGeometryConstructorScreenState
                         ),
                         child: Row(
                           children: [
-                            Text(info.symbol,
-                                style: const TextStyle(fontSize: 28)),
+                            WBEmojiIcon(info.symbol, size: 28),
                             const SizedBox(width: 12),
                             Expanded(
                               child: Column(
@@ -605,9 +605,7 @@ class _SacredGeometryConstructorScreenState
                                                   : Colors.white12),
                                         ),
                                         child: Row(children: [
-                                          Text(_stages[i].symbol,
-                                              style: const TextStyle(
-                                                  fontSize: 14)),
+                                          WBEmojiIcon(_stages[i].symbol, size: 14),
                                           const SizedBox(width: 6),
                                           Text(_stages[i].name,
                                               style: TextStyle(

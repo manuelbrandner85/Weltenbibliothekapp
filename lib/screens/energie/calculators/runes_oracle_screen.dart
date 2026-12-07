@@ -24,6 +24,7 @@ import '../../../theme/wb_cinematic_tokens.dart';
 import '../../../widgets/cinematic/wb_ambient_particles.dart';
 import '../../../widgets/cinematic/wb_glass_app_bar.dart';
 import '../../../widgets/cinematic/wb_vignette.dart';
+import '../../../widgets/wb/wb_emoji_icon.dart';
 
 class RunesOracleScreen extends StatefulWidget {
   const RunesOracleScreen({super.key});
@@ -450,7 +451,7 @@ class _RunesOracleScreenState extends State<RunesOracleScreen>
                     border: Border.all(color: sel ? _accent : Colors.white12),
                   ),
                   child: Row(children: [
-                    Text(s.icon, style: const TextStyle(fontSize: 32)),
+                    WBEmojiIcon(s.icon, size: 32),
                     const SizedBox(width: 14),
                     Expanded(
                       child: Column(
@@ -823,11 +824,7 @@ class _RunesOracleScreenState extends State<RunesOracleScreen>
         angle: d.reversed ? math.pi : 0,
         child: Center(
           child: Column(mainAxisSize: MainAxisSize.min, children: [
-            Text(d.rune.glyph,
-                style: TextStyle(
-                    fontSize: mini ? 36 : 90,
-                    color: _gold.withValues(alpha: 0.95),
-                    height: 1)),
+            WBEmojiIcon(d.rune.glyph, size: mini ? 36 : 90),
             if (!mini) ...[
               const SizedBox(height: 10),
               Text(d.rune.name.toUpperCase(),

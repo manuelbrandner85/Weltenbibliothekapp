@@ -14,6 +14,7 @@ import '../../services/gamification_service.dart';
 import '../../services/unified_knowledge_service.dart';
 import '../../services/user_service.dart';
 import '../../widgets/xp_avatar_ring.dart';
+import '../../widgets/wb/wb_emoji_icon.dart';
 
 // dart2js-Bug-Workaround: Named Records kompilieren nicht zuverlaessig.
 class _WorldMeta {
@@ -315,7 +316,7 @@ class _GlobalProfileDashboardState extends State<GlobalProfileDashboard> {
       ),
       child: Column(
         children: [
-          Text(emoji, style: const TextStyle(fontSize: 22)),
+          WBEmojiIcon(emoji, size: 22),
           const SizedBox(height: 6),
           Text(value,
               style: TextStyle(
@@ -341,7 +342,7 @@ class _GlobalProfileDashboardState extends State<GlobalProfileDashboard> {
         children: [
           Row(
             children: [
-              Text(meta.emoji, style: const TextStyle(fontSize: 20)),
+              WBEmojiIcon(meta.emoji, size: 20),
               const SizedBox(width: 10),
               Expanded(
                 child: Text(meta.label,
@@ -401,7 +402,7 @@ class _GlobalProfileDashboardState extends State<GlobalProfileDashboard> {
       ),
       child: Column(
         children: [
-          Text(a.icon, style: const TextStyle(fontSize: 26)),
+          WBEmojiIcon(a.icon, size: 26),
           const SizedBox(height: 6),
           Text(
             a.name,

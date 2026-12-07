@@ -6,6 +6,7 @@ import 'package:flutter/services.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 import '../../theme/wb_cinematic_tokens.dart';
+import '../wb/wb_emoji_icon.dart';
 
 /// Information about an active live call in the current world room.
 ///
@@ -551,15 +552,7 @@ class _HeaderRow extends StatelessWidget {
   Widget build(BuildContext context) {
     return Row(
       children: [
-        Text(
-          emoji,
-          style: TextStyle(
-            fontSize: 22,
-            shadows: [
-              Shadow(color: palette.glow, blurRadius: 14),
-            ],
-          ),
-        ),
+        WBEmojiIcon(emoji, size: 22),
         const SizedBox(width: WBSpace.sm),
         Flexible(
           child: Text(

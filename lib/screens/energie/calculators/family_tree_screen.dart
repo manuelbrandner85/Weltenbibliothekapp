@@ -11,6 +11,7 @@ import 'package:flutter/services.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
+import '../../../widgets/wb/wb_emoji_icon.dart';
 
 class FamilyTreeScreen extends StatefulWidget {
   const FamilyTreeScreen({super.key});
@@ -215,7 +216,7 @@ class _FamilyTreeScreenState extends State<FamilyTreeScreen> {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Text(emoji, style: const TextStyle(fontSize: 22)),
+            WBEmojiIcon(emoji, size: 22),
             const SizedBox(height: 4),
             Text(
               filled ? (m.name.isEmpty ? label : m.name) : label,
@@ -338,7 +339,7 @@ class _MemberEditSheetState extends State<_MemberEditSheet> {
             ),
             const SizedBox(height: 16),
             Row(children: [
-              Text(widget.emoji, style: const TextStyle(fontSize: 32)),
+              WBEmojiIcon(widget.emoji, size: 32),
               const SizedBox(width: 12),
               Text(widget.label,
                   style: const TextStyle(

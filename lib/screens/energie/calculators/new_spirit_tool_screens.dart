@@ -15,6 +15,8 @@ import 'package:weltenbibliothek/models/app_data.dart';
 import 'package:weltenbibliothek/screens/energie/moon_journal_screen.dart';
 import '../../../theme/wb_cinematic_tokens.dart';
 import '../../../widgets/cinematic/wb_glass_app_bar.dart';
+import '../../../widgets/wb/wb_emoji_icon.dart';
+import '../../../widgets/wb/wb_tarot_card.dart';
 
 // ═══════════════════════════════════════════════════════════
 // 1. 🌙 MONDPHASEN-TRACKER SCREEN
@@ -156,10 +158,7 @@ class _MoonPhaseTrackerScreenState extends State<MoonPhaseTrackerScreen> {
               color: Colors.white.withValues(alpha: 0.1),
             ),
             child: Center(
-              child: Text(
-                _getMoonEmoji(phase['phase']),
-                style: TextStyle(fontSize: 60),
-              ),
+              child: WBEmojiIcon(_getMoonEmoji(phase['phase']), size: 60),
             ),
           ),
 
@@ -230,10 +229,7 @@ class _MoonPhaseTrackerScreenState extends State<MoonPhaseTrackerScreen> {
                 shape: BoxShape.circle,
               ),
               child: Center(
-                child: Text(
-                  _getMoonEmoji(phase['phase']),
-                  style: TextStyle(fontSize: 32),
-                ),
+                child: WBEmojiIcon(_getMoonEmoji(phase['phase']), size: 32),
               ),
             ),
             SizedBox(width: 16),
@@ -343,10 +339,7 @@ class _MoonPhaseTrackerScreenState extends State<MoonPhaseTrackerScreen> {
         backgroundColor: Color(0xFF1A1A2E),
         title: Row(
           children: [
-            Text(
-              _getMoonEmoji(phase['phase']),
-              style: TextStyle(fontSize: 32),
-            ),
+            WBEmojiIcon(_getMoonEmoji(phase['phase']), size: 32),
             SizedBox(width: 12),
             Expanded(
               child: Text(
@@ -723,7 +716,7 @@ class _TarotDailyDrawScreenState extends State<TarotDailyDrawScreen>
           return Transform(
             transform: transform,
             alignment: Alignment.center,
-            child: Container(
+            child: Center(child: WBTarotCard('back', height: 320, fallback: Container(
               height: 280,
               margin: EdgeInsets.all(20),
               decoration: BoxDecoration(
@@ -735,7 +728,7 @@ class _TarotDailyDrawScreenState extends State<TarotDailyDrawScreen>
               child: Center(
                 child: Icon(Icons.auto_awesome, size: 80, color: Colors.amber),
               ),
-            ),
+            ))),
           );
         }
 
@@ -744,7 +737,7 @@ class _TarotDailyDrawScreenState extends State<TarotDailyDrawScreen>
           padding: EdgeInsets.all(20),
           children: [
             // Karte
-            Container(
+            Center(child: WBTarotCard(WBTarotCard.idForMajor(_drawnCard!['name'] as String) ?? 'back', height: 320, semanticLabel: _drawnCard!['name'] as String, fallback: Container(
               height: 280,
               decoration: BoxDecoration(
                 gradient: LinearGradient(
@@ -763,10 +756,7 @@ class _TarotDailyDrawScreenState extends State<TarotDailyDrawScreen>
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    Text(
-                      _drawnCard!['symbol'],
-                      style: TextStyle(fontSize: 60),
-                    ),
+                    WBEmojiIcon(_drawnCard!['symbol'], size: 60),
                     SizedBox(height: 16),
                     Text(
                       _drawnCard!['name'],
@@ -779,7 +769,7 @@ class _TarotDailyDrawScreenState extends State<TarotDailyDrawScreen>
                   ],
                 ),
               ),
-            ),
+            ))),
 
             SizedBox(height: 24),
 
@@ -1098,10 +1088,7 @@ class _CrystalDatabaseScreenState extends State<CrystalDatabaseScreen> {
                   color: crystal['color'].withValues(alpha: 0.3),
                 ),
                 child: Center(
-                  child: Text(
-                    crystal['symbol'],
-                    style: TextStyle(fontSize: 30),
-                  ),
+                  child: WBEmojiIcon(crystal['symbol'], size: 30),
                 ),
               ),
               SizedBox(width: 16),
@@ -1363,7 +1350,7 @@ class _ThreeCardSpreadDialogState extends State<ThreeCardSpreadDialog> {
               _showCardDetails(card);
             }
           },
-          child: Container(
+          child: WBTarotCard((_isRevealed ? WBTarotCard.idForMajor(card['name'] as String) : null) ?? 'back', height: 140, semanticLabel: _isRevealed ? card['name'] as String : 'Verdeckte Karte', fallback: Container(
             width: 90,
             height: 140,
             decoration: BoxDecoration(
@@ -1385,10 +1372,7 @@ class _ThreeCardSpreadDialogState extends State<ThreeCardSpreadDialog> {
                   ? Column(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        Text(
-                          card['symbol'],
-                          style: const TextStyle(fontSize: 30),
-                        ),
+                        WBEmojiIcon(card['symbol'], size: 30),
                         const SizedBox(height: 8),
                         Padding(
                           padding: const EdgeInsets.symmetric(horizontal: 4),
@@ -1412,7 +1396,7 @@ class _ThreeCardSpreadDialogState extends State<ThreeCardSpreadDialog> {
                       ),
                     ),
             ),
-          ),
+          )),
         ),
       ],
     );
@@ -1913,10 +1897,7 @@ class _GuidedMeditationsScreenState extends State<GuidedMeditationsScreen> {
               borderRadius: BorderRadius.circular(12),
             ),
             child: Center(
-              child: Text(
-                session['icon'],
-                style: const TextStyle(fontSize: 32),
-              ),
+              child: WBEmojiIcon(session['icon'], size: 32),
             ),
           ),
           title: Text(
@@ -2324,10 +2305,7 @@ class _AuraColorReaderScreenState extends State<AuraColorReaderScreen> {
             ),
           ),
           child: Center(
-            child: Text(
-              _result!['emoji'],
-              style: TextStyle(fontSize: 80),
-            ),
+            child: WBEmojiIcon(_result!['emoji'], size: 80),
           ),
         ),
 
@@ -3601,10 +3579,7 @@ class _SacredGeometryScreenState extends State<SacredGeometryScreen> {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Text(
-              geometry['emoji']!,
-              style: TextStyle(fontSize: 64),
-            ),
+            WBEmojiIcon(geometry['emoji']!, size: 64),
             SizedBox(height: 12),
             Text(
               geometry['name']!,
@@ -3628,7 +3603,7 @@ class _SacredGeometryScreenState extends State<SacredGeometryScreen> {
         backgroundColor: Color(0xFF1A1A2E),
         title: Row(
           children: [
-            Text(geometry['emoji']!, style: TextStyle(fontSize: 32)),
+            WBEmojiIcon(geometry['emoji']!, size: 32),
             SizedBox(width: 12),
             Expanded(
               child: Text(
@@ -3890,10 +3865,7 @@ class _GroundingExercisesScreenState extends State<GroundingExercisesScreen> {
         ),
         child: Row(
           children: [
-            Text(
-              exercise['emoji']!,
-              style: TextStyle(fontSize: 32),
-            ),
+            WBEmojiIcon(exercise['emoji']!, size: 32),
             SizedBox(width: 16),
             Expanded(
               child: Column(
@@ -3932,7 +3904,7 @@ class _GroundingExercisesScreenState extends State<GroundingExercisesScreen> {
         backgroundColor: Color(0xFF1A1A2E),
         title: Row(
           children: [
-            Text(exercise['emoji']!, style: TextStyle(fontSize: 32)),
+            WBEmojiIcon(exercise['emoji']!, size: 32),
             SizedBox(width: 12),
             Expanded(
               child: Text(
@@ -4048,7 +4020,7 @@ class _GroundingExercisesScreenState extends State<GroundingExercisesScreen> {
         border: Border.all(color: color.withValues(alpha: 0.5)),
       ),
       child: Row(children: [
-        Text(emoji, style: const TextStyle(fontSize: 32)),
+        WBEmojiIcon(emoji, size: 32),
         const SizedBox(width: 12),
         Expanded(
           child: Column(
@@ -4577,13 +4549,7 @@ class _LightLanguageDecoderScreenState
                 borderRadius: BorderRadius.circular(12),
               ),
               child: Center(
-                child: Text(
-                  code['symbol']!,
-                  style: TextStyle(
-                    fontSize: 32,
-                    color: Colors.white,
-                  ),
-                ),
+                child: WBEmojiIcon(code['symbol']!, size: 32),
               ),
             ),
             SizedBox(width: 16),
@@ -4636,10 +4602,7 @@ class _LightLanguageDecoderScreenState
                 borderRadius: BorderRadius.circular(8),
               ),
               child: Center(
-                child: Text(
-                  code['symbol']!,
-                  style: TextStyle(fontSize: 28),
-                ),
+                child: WBEmojiIcon(code['symbol']!, size: 28),
               ),
             ),
             SizedBox(width: 12),
@@ -4875,10 +4838,7 @@ class _YogaAsanaGuideScreenState extends State<YogaAsanaGuideScreen> {
                 borderRadius: BorderRadius.circular(12),
               ),
               child: Center(
-                child: Text(
-                  asana['emoji']!,
-                  style: TextStyle(fontSize: 32),
-                ),
+                child: WBEmojiIcon(asana['emoji']!, size: 32),
               ),
             ),
             SizedBox(width: 16),
@@ -4938,7 +4898,7 @@ class _YogaAsanaGuideScreenState extends State<YogaAsanaGuideScreen> {
         backgroundColor: Color(0xFF1A1A2E),
         title: Row(
           children: [
-            Text(asana['emoji']!, style: TextStyle(fontSize: 32)),
+            WBEmojiIcon(asana['emoji']!, size: 32),
             SizedBox(width: 12),
             Expanded(
               child: Column(
@@ -5544,10 +5504,7 @@ class _MoonCalendarScreenState extends State<MoonCalendarScreen> {
               ),
             ),
             const SizedBox(height: 4),
-            Text(
-              moonPhase['icon'] as String,
-              style: const TextStyle(fontSize: 20),
-            ),
+            WBEmojiIcon(moonPhase['icon'] as String, size: 20),
           ],
         ),
       ),

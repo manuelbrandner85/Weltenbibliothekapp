@@ -8,6 +8,7 @@ import 'package:path/path.dart' as p;
 
 import '../../theme/wb_cinematic_tokens.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
+import '../../widgets/wb/wb_emoji_icon.dart';
 // ──────────────────────────────────────────────────────────────
 // Astrales Tagebuch – Weltenbibliothek Energie-Welt
 // Cinema-Stil: Kosmisches Void, Nebel-Orbs, Sternenfeld
@@ -819,7 +820,7 @@ class _AstralJournalScreenState extends State<AstralJournalScreen>
                     child: Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        Text(t.icon, style: const TextStyle(fontSize: 14)),
+                        WBEmojiIcon(t.icon, size: 14),
                         const SizedBox(width: 4),
                         Text(
                           t.name.split(' ').first,
@@ -1375,7 +1376,7 @@ class _TechniqueCardState extends State<_TechniqueCard> {
                     color: t.color.withValues(alpha: 0.15),
                     border: Border.all(color: t.color.withValues(alpha: 0.3)),
                   ),
-                  child: Text(t.icon, style: const TextStyle(fontSize: 22)),
+                  child: WBEmojiIcon(t.icon, size: 22),
                 ),
                 const SizedBox(width: 12),
                 Expanded(
@@ -1527,7 +1528,7 @@ class _SymbolCard extends StatelessWidget {
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          Text(symbol.icon, style: const TextStyle(fontSize: 32)),
+          WBEmojiIcon(symbol.icon, size: 32),
           const SizedBox(height: 8),
           Text(
             symbol.name,

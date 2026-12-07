@@ -5,6 +5,7 @@
 // "psychologisches Profil" deklariert, nicht als esoterischer Scan.
 
 import 'package:flutter/material.dart';
+import '../../../widgets/wb/wb_emoji_icon.dart';
 
 class _AuraColor {
   final String name;
@@ -426,7 +427,7 @@ class _AuraQuizScreenState extends State<AuraQuizScreen> {
           ),
           child: Column(
             children: [
-              Text(dominant.emoji, style: const TextStyle(fontSize: 72)),
+              WBEmojiIcon(dominant.emoji, size: 72),
               const SizedBox(height: 10),
               const Text(
                 'DEINE DOMINANTE AURA-FARBE',

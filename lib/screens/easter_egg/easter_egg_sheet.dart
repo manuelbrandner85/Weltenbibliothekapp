@@ -24,6 +24,7 @@ import 'portal_defense_game_screen.dart';
 import 'realitaets_hopper_screen.dart';
 import 'synchronizitaeten_logger_screen.dart';
 import 'time_capsule_screen.dart';
+import '../../widgets/wb/wb_emoji_icon.dart';
 
 class EasterEggSheet extends StatefulWidget {
   // Callbacks zu bestehenden Funktionen im PortalHomeScreen.
@@ -403,8 +404,7 @@ class _EgTileState extends State<_EgTile> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(widget.item.emoji,
-                        style: const TextStyle(fontSize: 32)),
+                    WBEmojiIcon(widget.item.emoji, size: 32),
                     const Spacer(),
                     Text(
                       widget.item.title,

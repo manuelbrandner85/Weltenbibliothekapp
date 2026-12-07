@@ -18,6 +18,7 @@ import '../../widgets/live_room_banner.dart';
 import '../shared/livekit_group_call_screen.dart';
 
 import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
+import '../../widgets/wb/wb_emoji_icon.dart';
 // ---------------------------------------------------------------------------
 // Constants
 // ---------------------------------------------------------------------------
@@ -447,13 +448,7 @@ class _UrsprungLiveChatScreenState extends State<UrsprungLiveChatScreen> {
                       : Colors.white.withValues(alpha: 0.12),
                 ),
               ),
-              child: Text(
-                room['icon'] as String,
-                style: TextStyle(
-                  fontSize: 16,
-                  color: isSelected ? _kAccent : Colors.white54,
-                ),
-              ),
+              child: WBEmojiIcon(room['icon'] as String, size: 16),
             ),
           );
         },
@@ -674,7 +669,7 @@ class _UrsprungLiveChatScreenState extends State<UrsprungLiveChatScreen> {
                 isOwn ? MainAxisAlignment.end : MainAxisAlignment.start,
             children: [
               if (!isOwn) ...[
-                Text(avatarEmoji, style: const TextStyle(fontSize: 14)),
+                WBEmojiIcon(avatarEmoji, size: 14),
                 const SizedBox(width: 6),
               ],
               Flexible(

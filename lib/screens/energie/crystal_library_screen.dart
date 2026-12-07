@@ -5,6 +5,7 @@ import 'dart:ui';
 import '../../services/group_tools_service.dart';
 import '../../widgets/cinematic/wb_turntable.dart';
 import '../../services/user_service.dart';
+import '../../widgets/wb/wb_emoji_icon.dart';
 
 /// 💠 Kristall-Bibliothek Screen
 /// Gemeinsame Kristall-Sammlung & Erfahrungen
@@ -547,7 +548,7 @@ class _CrystalLibraryScreenState extends State<CrystalLibraryScreen>
               border: Border.all(color: m.displayColor.withValues(alpha: 0.5)),
             ),
             child: Center(
-                child: Text(m.emoji, style: const TextStyle(fontSize: 20))),
+                child: WBEmojiIcon(m.emoji, size: 20)),
           ),
         ),
         title: Text(m.name,
@@ -617,7 +618,7 @@ class _CrystalLibraryScreenState extends State<CrystalLibraryScreen>
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(emoji, style: const TextStyle(fontSize: 14)),
+          WBEmojiIcon(emoji, size: 14),
           const SizedBox(width: 8),
           SizedBox(
             width: 110,

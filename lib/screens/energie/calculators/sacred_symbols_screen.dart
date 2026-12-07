@@ -10,6 +10,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../../services/free_research_tools_service.dart';
+import '../../../widgets/wb/wb_emoji_icon.dart';
 
 class SacredSymbolsScreen extends StatefulWidget {
   const SacredSymbolsScreen({super.key});
@@ -301,7 +302,7 @@ class _SacredSymbolsScreenState extends State<SacredSymbolsScreen> {
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  Text(s.glyph, style: const TextStyle(fontSize: 36)),
+                  WBEmojiIcon(s.glyph, size: 36),
                   const SizedBox(height: 6),
                   Text(
                     s.name,
@@ -427,7 +428,7 @@ class _SymbolDetailSheetState extends State<_SymbolDetailSheet> {
             ),
             const SizedBox(height: 16),
             Center(
-              child: Text(s.glyph, style: const TextStyle(fontSize: 72)),
+              child: WBEmojiIcon(s.glyph, size: 72),
             ),
             const SizedBox(height: 12),
             Center(

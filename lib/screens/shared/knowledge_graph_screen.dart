@@ -6,6 +6,7 @@ import '../../widgets/knowledge_graph_widget.dart';
 import '../../widgets/cinematic/wb_glass_app_bar.dart';
 import '../../widgets/cinematic/wb_vignette.dart';
 import '../../theme/wb_cinematic_tokens.dart';
+import '../../widgets/wb/wb_emoji_icon.dart';
 
 // ═══════════════════════════════════════════════════════════════════════════
 // 🕸️ KNOWLEDGE GRAPH SCREEN — Interaktiver Wissensgraph
@@ -779,10 +780,7 @@ class _NodeListTile extends StatelessWidget {
             ),
           ),
           child: Center(
-            child: Text(
-              node.iconEmoji,
-              style: const TextStyle(fontSize: 20),
-            ),
+            child: WBEmojiIcon(node.iconEmoji, size: 20),
           ),
         ),
         title: Text(

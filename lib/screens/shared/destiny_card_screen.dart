@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 
 import '../../config/wb_design.dart';
 import '../../services/gamification_service.dart';
+import '../../widgets/wb/wb_emoji_icon.dart';
 
 // ═══════════════════════════════════════════════════════════════════════════
 // 🃏 DESTINY CARD SCREEN — Octalysis Gamification
@@ -445,7 +446,7 @@ class _DestinyCardScreenState extends State<DestinyCardScreen>
         ),
         child: Row(
           children: [
-            Text(typeEmoji, style: const TextStyle(fontSize: 22)),
+            WBEmojiIcon(typeEmoji, size: 22),
             const SizedBox(width: 12),
             Expanded(
               child: Column(

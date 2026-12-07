@@ -10,6 +10,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 
 import '../../../widgets/cinematic/wb_turntable.dart';
+import '../../../widgets/wb/wb_emoji_icon.dart';
 
 class AnimatedSacredGeometryScreen extends StatefulWidget {
   const AnimatedSacredGeometryScreen({super.key});
@@ -196,7 +197,7 @@ class _AnimatedSacredGeometryScreenState
                     child: Column(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        Text(p.emoji, style: const TextStyle(fontSize: 22)),
+                        WBEmojiIcon(p.emoji, size: 22),
                         const SizedBox(height: 4),
                         Text(p.shortLabel,
                             style: TextStyle(

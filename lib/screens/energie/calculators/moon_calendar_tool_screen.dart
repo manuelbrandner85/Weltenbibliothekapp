@@ -17,6 +17,7 @@ import '../../../services/moon_calculator.dart';
 import '../../../services/moon_recommendations.dart';
 
 import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
+import '../../../widgets/wb/wb_emoji_icon.dart';
 
 const _kPrimary = Color(0xFF90CAF9); // Mondblau
 const _kSecondary = Color(0xFF7C4DFF); // Lila
@@ -390,7 +391,7 @@ class _GardeningTab extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(children: [
-            Text(emoji, style: const TextStyle(fontSize: 16)),
+            WBEmojiIcon(emoji, size: 16),
             const SizedBox(width: 8),
             Text(trigon,
                 style: const TextStyle(
@@ -481,7 +482,7 @@ class _MoonHeroCard extends StatelessWidget {
       ),
       child: Row(
         children: [
-          Text(snapshot.phaseEmoji, style: const TextStyle(fontSize: 64)),
+          WBEmojiIcon(snapshot.phaseEmoji, size: 64),
           const SizedBox(width: 18),
           Expanded(
             child: Column(
@@ -624,7 +625,7 @@ class _TipCard extends StatelessWidget {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(tip.emoji, style: const TextStyle(fontSize: 26)),
+          WBEmojiIcon(tip.emoji, size: 26),
           const SizedBox(width: 12),
           Expanded(
             child: Column(
@@ -893,7 +894,7 @@ class _DayCell extends StatelessWidget {
               ),
             ),
             const SizedBox(height: 2),
-            Text(emoji, style: const TextStyle(fontSize: 16)),
+            WBEmojiIcon(emoji, size: 16),
           ],
         ),
       ),
@@ -919,7 +920,7 @@ class _SelectedDayCard extends StatelessWidget {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(snapshot.phaseEmoji, style: const TextStyle(fontSize: 44)),
+          WBEmojiIcon(snapshot.phaseEmoji, size: 44),
           const SizedBox(width: 14),
           Expanded(
             child: Column(
@@ -1171,7 +1172,7 @@ class _RitualCard extends StatelessWidget {
           childrenPadding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
           iconColor: Colors.white70,
           collapsedIconColor: Colors.white54,
-          leading: Text(emoji, style: const TextStyle(fontSize: 32)),
+          leading: WBEmojiIcon(emoji, size: 32),
           title: Text(
             ritual.title,
             style: const TextStyle(
@@ -1591,7 +1592,7 @@ class _JournalEntryCard extends StatelessWidget {
         children: [
           Row(
             children: [
-              Text(emoji, style: const TextStyle(fontSize: 28)),
+              WBEmojiIcon(emoji, size: 28),
               const SizedBox(width: 10),
               Expanded(
                 child: Column(
@@ -1735,8 +1736,7 @@ class _NewEntrySheetState extends State<_NewEntrySheet> {
         children: [
           Row(
             children: [
-              Text(widget.snapshot.phaseEmoji,
-                  style: const TextStyle(fontSize: 32)),
+              WBEmojiIcon(widget.snapshot.phaseEmoji, size: 32),
               const SizedBox(width: 12),
               Expanded(
                 child: Column(

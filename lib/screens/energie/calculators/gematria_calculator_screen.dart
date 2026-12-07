@@ -14,6 +14,7 @@ import '../../../services/spirit_calculations/numerology_engine.dart';
 import '../../../services/cloudflare_api_service.dart';
 
 import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
+import '../../../widgets/wb/wb_emoji_icon.dart';
 
 /// 🔢 GEMATRIA LEBENS-READING
 /// Vollständige Lebensanalyse basierend auf der numerischen Schwingung des Namens
@@ -1977,7 +1978,7 @@ class _GematriaCalculatorScreenState extends State<GematriaCalculatorScreen>
         children: [
           Row(
             children: [
-              Text(icon, style: const TextStyle(fontSize: 24)),
+              WBEmojiIcon(icon, size: 24),
               const SizedBox(width: 12),
               Text(
                 label,
@@ -2182,10 +2183,7 @@ class _GematriaCalculatorScreenState extends State<GematriaCalculatorScreen>
       ),
       child: Column(
         children: [
-          Text(
-            scoreIcon,
-            style: const TextStyle(fontSize: 48),
-          ),
+          WBEmojiIcon(scoreIcon, size: 48),
           const SizedBox(height: 16),
           Text(
             '$_compatibilityScore%',
@@ -2344,7 +2342,7 @@ class _GematriaCalculatorScreenState extends State<GematriaCalculatorScreen>
         children: [
           Row(
             children: [
-              Text(icon, style: const TextStyle(fontSize: 24)),
+              WBEmojiIcon(icon, size: 24),
               const SizedBox(width: 12),
               Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -2524,7 +2522,7 @@ class _GematriaCalculatorScreenState extends State<GematriaCalculatorScreen>
         children: [
           Row(
             children: [
-              Text(icon, style: const TextStyle(fontSize: 32)),
+              WBEmojiIcon(icon, size: 32),
               const SizedBox(width: 12),
               Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -2786,10 +2784,7 @@ class _GematriaCalculatorScreenState extends State<GematriaCalculatorScreen>
               borderRadius: BorderRadius.circular(12),
             ),
             child: Center(
-              child: Text(
-                icon,
-                style: const TextStyle(fontSize: 32),
-              ),
+              child: WBEmojiIcon(icon, size: 32),
             ),
           ),
           const SizedBox(width: 16),
@@ -3999,10 +3994,7 @@ class _GematriaCalculatorScreenState extends State<GematriaCalculatorScreen>
       ),
       child: Column(
         children: [
-          Text(
-            icon,
-            style: const TextStyle(fontSize: 24),
-          ),
+          WBEmojiIcon(icon, size: 24),
           const SizedBox(height: 8),
           Text(
             value,

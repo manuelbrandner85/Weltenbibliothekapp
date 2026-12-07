@@ -23,6 +23,16 @@ if bpy:
     import wb_common as wb  # noqa: E402
 
 ICONS = {}
+sys.modules.setdefault("icons", sys.modules[__name__])  # icons_*.py import this file
+
+
+def font(windows, linux):
+    """Font file for the current system (Windows PC or Linux cloud)."""
+    for d, n in (("C:/Windows/Fonts", windows), ("/usr/share/fonts/truetype/dejavu", linux),
+                 ("/usr/share/fonts/truetype/noto", linux), ("/usr/share/fonts/truetype/freefont", linux)):
+        if os.path.exists(os.path.join(d, n)):
+            return os.path.join(d, n)
+    return None
 
 
 def icon(slug, *emojis):
@@ -274,16 +284,7 @@ def _crystal_ball():
     wb.assign(base, pr.metal("Brass", "#D9A54A", rough=0.22))
 
 
-@icon("moon", "🌙", "🌛", "🌜", "🌕", "🌝", "🌖", "🌗", "🌘", "🌑", "🌒", "🌓", "🌔")
-def _moon():
-    textured_sphere("Moon", "2k_moon.jpg", 1.0, rough=0.95)
-    pr.sun((1.0, 0.25, 0.2), energy=6.0)  # light from the side -> crescent
-    bpy.context.scene["no_studio"] = True
-    bpy.context.scene.world.node_tree.nodes["Background"].inputs[1].default_value = 0.08
-    return (0.0, -1.0, 0.1)
-
-
-@icon("sun", "☀", "🌞", "🔆")
+@icon("sun", "☀", "🌞", "🔆", "☉")
 def _sun():
     textured_sphere("Sun", "2k_sun.jpg", 1.0, emission=1.6)
     bpy.context.scene["no_studio"] = True
@@ -299,7 +300,7 @@ def _earth():
     return (0.0, -1.0, 0.15)
 
 
-@icon("saturn", "🪐")
+@icon("saturn", "🪐", "♄")
 def _saturn():
     p = textured_sphere("Saturn", "2k_saturn.jpg", 0.8, rough=0.7)
     ring = lathe([(1.05, 0.0), (1.9, 0.0)], "Rings", segments=256)
@@ -825,7 +826,7 @@ def _atom():
     orbs.build_ursprung(piv)
 
 
-@icon("amethyst", "🔷", "🟣")
+@icon("amethyst")
 def _amethyst():
     import world_orbs as orbs
     orbs.amethyst_cluster(1.0)
@@ -926,41 +927,8 @@ def _chakras():
 
 # ── second batch: every Spirit-grid / card emoji ──────────────────────────
 
-SERIF = "/usr/share/fonts/truetype/freefont/FreeSerifBold.ttf"
-DEJAVU = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
-
-
-def _rune_stone(strokes, slug):
-    """River pebble with a carved, gold-filled rune made of straight strokes."""
-    bpy.ops.mesh.primitive_uv_sphere_add(radius=1.0, segments=96, ring_count=48)
-    st = obj()
-    st.scale = (0.85, 0.32, 1.0)
-    d = st.modifiers.new("d", "DISPLACE")
-    tx = bpy.data.textures.new("pebble" + slug, "CLOUDS")
-    tx.noise_scale = 0.8
-    d.texture = tx
-    d.strength = 0.06
-    wb.smooth(st)
-    wb.assign(st, pr.polished_stone("Pebble", [(0.0, "#1C1D20"), (0.5, "#2F3135"), (1.0, "#45474B")],
-                                    scale=6, rough=0.6))
-    gold = pr.metal("RuneGold", "#E9B949", rough=0.2)
-    for a, b in strokes:
-        o = tube_along([(a[0], -0.33, a[1]), (b[0], -0.33, b[1])], 0.045, "Stroke", resolution=2)
-        o.data.splines[0].order_u = 2
-        wb.assign(o, gold)
-    return (0.1, -1.0, 0.15)
-
-
-@icon("rune_raido", "ᚱ")
-def _rune_r():
-    return _rune_stone([((-0.25, 0.6), (-0.25, -0.6)), ((-0.25, 0.6), (0.25, 0.3)),
-                        ((0.25, 0.3), (-0.25, 0.05)), ((-0.25, 0.05), (0.28, -0.6))], "r")
-
-
-@icon("rune_fehu", "ᚠ")
-def _rune_f():
-    return _rune_stone([((-0.2, 0.6), (-0.2, -0.6)), ((-0.2, 0.3), (0.3, 0.6)),
-                        ((-0.2, -0.02), (0.3, 0.28))], "f")
+SERIF = font("Nirmala.ttc", "FreeSerifBold.ttf")
+DEJAVU = font("seguisym.ttf", "DejaVuSans-Bold.ttf")
 
 
 @icon("om", "🕉", "ॐ")
@@ -974,26 +942,6 @@ def _om():
     wb.assign(disc, pr.polished_stone("OmBack", [(0.0, "#3B0764"), (0.6, "#5B21B6"), (1.0, "#7C3AED")],
                                       scale=4, rough=0.25))
     return (0.0, -1.0, 0.15)
-
-
-@icon("pisces", "♓", "♈", "♉", "♊", "♋", "♌", "♍", "♎", "♏", "♐", "♑", "♒")
-def _zodiac():
-    # brass astrolabe ring with the glyph in the middle
-    brass = pr.metal("Astro", "#C9953F", rough=0.22)
-    for r, w in [(1.0, 0.06), (0.82, 0.03)]:
-        bpy.ops.mesh.primitive_torus_add(major_radius=r, minor_radius=w, major_segments=128,
-                                         rotation=(math.radians(90), 0, 0))
-        wb.assign(obj(), brass)
-    for i in range(12):
-        a = i * math.pi / 6
-        bpy.ops.mesh.primitive_cube_add(size=1, location=(0.91 * math.cos(a), 0, 0.91 * math.sin(a)),
-                                        rotation=(0, -a, 0))
-        o = obj()
-        o.scale = (0.12, 0.03, 0.025)
-        wb.assign(o, brass)
-    t = text3d("♓", 1.0, 0.1, 0.02, font=DEJAVU)
-    wb.assign(t, pr.metal("ZGold", "#F2C255", rough=0.12))
-    return (0.0, -1.0, 0.2)
 
 
 @icon("drum", "🥁", "🪘")
@@ -1074,40 +1022,6 @@ def _tree():
                         (0.6 * math.cos(a + 0.3), 0.6 * math.sin(a + 0.3), -1.05)], 0.045, "Root")
         wb.assign(o, bark)
     return (0.0, -1.0, 0.25)
-
-
-@icon("hamsa", "🪬")
-def _hamsa():
-    # silver hand of Fatima with a blue glass eye in the palm
-    mb = bpy.data.metaballs.new("Hamsa")
-    mb.resolution = 0.03
-    mb.render_resolution = 0.015
-    o = bpy.data.objects.new("Hamsa", mb)
-    bpy.context.collection.objects.link(o)
-    def ball(x, z, r):
-        e = mb.elements.new()
-        e.co = (x, 0, z)
-        e.radius = r
-    for x in [i * 0.08 for i in range(-4, 5)]:
-        for z in [i * 0.08 for i in range(-5, 4)]:
-            ball(x, z, 0.16)
-    for fx, top in [(-0.3, 0.75), (-0.1, 0.95), (0.1, 0.95), (0.3, 0.75)]:
-        z = 0.3
-        while z < top:
-            ball(fx, z, 0.17)
-            z += 0.05
-    for s in (-1, 1):
-        for k in range(6):
-            ball(s * (0.42 + k * 0.03), -0.1 - k * 0.07, 0.12)
-    o.scale = (1, 0.35, 1)
-    wb.assign(o, pr.metal("Silver", "#E6E8EC", rough=0.18))
-    bpy.ops.mesh.primitive_uv_sphere_add(radius=0.2, segments=64, ring_count=32, location=(0, -0.12, -0.05))
-    e = obj()
-    e.scale = (1.0, 0.35, 0.7)
-    wb.smooth(e)
-    wb.assign(e, pr.dispersive_glass("HEye", tint="#E0F2FF", absorb="#1D4ED8", density=6.0))
-    pr.backlit_glass()
-    return (0.0, -1.0, 0.1)
 
 
 @icon("rock", "🪨")
@@ -1192,48 +1106,6 @@ def _brain():
     bpy.data.objects.remove(cut)
     b.rotation_euler = (0, 0, math.radians(70))
     return (0.15, -1.0, 0.45)
-
-
-@icon("butterfly", "🦋")
-def _butterfly():
-    def wing(sign, upper):
-        pts = []
-        for i in range(48):
-            t = math.pi * i / 47
-            r = (1.0 if upper else 0.65) * max(0.0, math.sin(t)) ** 0.7
-            a = (0.15 + 0.9 * t / math.pi) if upper else (-0.15 - 0.6 * t / math.pi)
-            pts.append((sign * r * math.cos(a * 1.4), r * math.sin(a * 1.4) * 1.2))
-        verts = [(0, 0, 0)] + [(x, 0, z) for x, z in pts]
-        faces = [(0, i, i + 1) for i in range(1, len(verts) - 1)]
-        me = bpy.data.meshes.new("Wing")
-        me.from_pydata(verts, [], faces)
-        o = bpy.data.objects.new("Wing", me)
-        bpy.context.collection.objects.link(o)
-        o.modifiers.new("s", "SOLIDIFY").thickness = 0.01
-        o.rotation_euler = (0, 0, math.radians(sign * 25))
-        return o
-    m, n, l = wb.new_mat("Morpho")
-    b = n["Principled BSDF"]
-    lw = n.new("ShaderNodeLayerWeight")
-    lw.inputs["Blend"].default_value = 0.5
-    rp = n.new("ShaderNodeValToRGB")
-    rp.color_ramp.elements[0].color = wb.hex_rgb("#22D3EE")
-    rp.color_ramp.elements[1].color = wb.hex_rgb("#1E1B4B")
-    l.new(lw.outputs["Facing"], rp.inputs["Fac"])
-    l.new(rp.outputs["Color"], b.inputs["Base Color"])
-    b.inputs["Metallic"].default_value = 0.7
-    b.inputs["Roughness"].default_value = 0.25
-    b.inputs["Coat Weight"].default_value = 0.6
-    b.inputs["Thin Film Thickness"].default_value = 450
-    for s in (-1, 1):
-        for up in (True, False):
-            wb.assign(wing(s, up), m)
-    body = tube_along([(0, -0.02, -0.55), (0, -0.04, 0.0), (0, -0.02, 0.45)], 0.05, "Body")
-    wb.assign(body, mat_basic("BBody", "#111111", rough=0.6, sheen=1.0))
-    for s in (-1, 1):
-        a = tube_along([(0, -0.02, 0.45), (s * 0.12, -0.05, 0.75), (s * 0.25, -0.05, 0.95)], 0.008, "Ant")
-        wb.assign(a, mat_basic("Ant", "#111111"))
-    return (0.0, -1.0, 0.5)
 
 
 @icon("trident", "🔱")
@@ -1389,40 +1261,6 @@ def _temple():
     bpy.context.collection.objects.link(p)
     wb.assign(p, marble)
     return (0.3, -1.0, 0.3)
-
-
-@icon("masks", "🎭")
-def _masks():
-    for sx, rot, col, smile in [(-0.35, 15, "#F2C255", 1), (0.35, -15, "#E6E8EC", -1)]:
-        bpy.ops.mesh.primitive_uv_sphere_add(radius=0.55, segments=64, ring_count=32, location=(sx, 0, 0))
-        m = obj()
-        m.scale = (0.85, 0.35, 1.1)
-        bpy.ops.object.transform_apply(scale=True)
-        m.rotation_euler = (0, math.radians(rot), 0)
-        sol = m.modifiers.new("s", "SOLIDIFY")
-        sol.thickness = 0.04
-        for ex in (-0.17, 0.17):
-            bpy.ops.mesh.primitive_uv_sphere_add(radius=0.1, location=(sx + ex, -0.2, 0.15))
-            h = obj()
-            h.scale = (1.2, 3, 0.7)
-            b = m.modifiers.new("h", "BOOLEAN")
-            b.object = h
-            b.operation = "DIFFERENCE"
-            h.hide_render = True
-        bpy.ops.mesh.primitive_torus_add(major_radius=0.2, minor_radius=0.05, location=(sx, -0.2, -0.3 + 0.1 * smile),
-                                         rotation=(math.radians(90), 0, 0))
-        mo = obj()
-        mo.scale = (1, 1, 0.4 * smile)
-        mo.hide_render = True
-        b = m.modifiers.new("m", "BOOLEAN")
-        b.object = mo
-        b.operation = "DIFFERENCE"
-        wb.smooth(m)
-        wb.assign(m, pr.metal("Mask" + col, col, rough=0.15))
-    for o in list(bpy.context.scene.objects):
-        if o.hide_render:
-            o.display_type = "WIRE"
-    return (0.0, -1.0, 0.1)
 
 
 @icon("headphones", "🎧")
@@ -1601,6 +1439,9 @@ def _wave():
     wb.assign(o, pr.dispersive_glass("WaveGlass", tint="#F0FDFF", absorb="#06B6D4", density=3.5))
     return (0.0, -1.0, 0.2)
 
+
+import icons_cabochon  # noqa: E402,F401  register more icons
+import icons_glyphs  # noqa: E402,F401
 
 if __name__ == "__main__":
     if "--dart" in sys.argv:

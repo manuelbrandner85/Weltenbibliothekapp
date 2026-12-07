@@ -16,6 +16,7 @@ import '../../../widgets/cinematic/wb_glass_app_bar.dart';
 import '../../../widgets/cinematic/wb_vignette.dart';
 
 import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
+import '../../../widgets/wb/wb_emoji_icon.dart';
 
 class MantraGuideScreen extends StatefulWidget {
   const MantraGuideScreen({super.key});
@@ -551,7 +552,7 @@ class _JourneyTabState extends State<_JourneyTab> {
                                 fontWeight: FontWeight.w900)),
                   ),
                   const SizedBox(width: 10),
-                  Text(mantra.emoji, style: const TextStyle(fontSize: 22)),
+                  WBEmojiIcon(mantra.emoji, size: 22),
                   const SizedBox(width: 8),
                   Expanded(
                     child: Column(
@@ -876,7 +877,7 @@ class _MantraCardState extends State<_MantraCard> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Row(children: [
-              Text(m.emoji, style: const TextStyle(fontSize: 28)),
+              WBEmojiIcon(m.emoji, size: 28),
               const SizedBox(width: 10),
               Expanded(
                 child: Column(

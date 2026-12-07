@@ -15,6 +15,7 @@ import 'package:url_launcher/url_launcher.dart';
 import '../../../services/free_research_tools_service.dart';
 
 import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
+import '../../../widgets/wb/wb_emoji_icon.dart';
 
 class EpigenetikCoachScreen extends StatefulWidget {
   const EpigenetikCoachScreen({super.key});
@@ -404,7 +405,7 @@ class _EpigenetikCoachScreenState extends State<EpigenetikCoachScreen> {
       ),
       child: Row(
         children: [
-          Text(emoji, style: const TextStyle(fontSize: 22)),
+          WBEmojiIcon(emoji, size: 22),
           const SizedBox(width: 8),
           Expanded(
             child: Column(
@@ -484,7 +485,7 @@ class _EpigenetikCoachScreenState extends State<EpigenetikCoachScreen> {
             padding: const EdgeInsets.all(14),
             child: Row(
               children: [
-                Text(p.emoji, style: const TextStyle(fontSize: 28)),
+                WBEmojiIcon(p.emoji, size: 28),
                 const SizedBox(width: 12),
                 Expanded(
                   child: Column(
@@ -621,7 +622,7 @@ class _PracticeDetailSheetState extends State<_PracticeDetailSheet> {
             const SizedBox(height: 16),
             Row(
               children: [
-                Text(p.emoji, style: const TextStyle(fontSize: 36)),
+                WBEmojiIcon(p.emoji, size: 36),
                 const SizedBox(width: 12),
                 Expanded(
                   child: Text(p.title,

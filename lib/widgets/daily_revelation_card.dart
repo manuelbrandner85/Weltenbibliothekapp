@@ -8,6 +8,7 @@
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'wb/wb_emoji_icon.dart';
 
 // dart2js-Bug-Workaround: Named Records kompilieren nicht zuverlaessig.
 class Principle {
@@ -192,7 +193,7 @@ class DailyRevelationCard extends StatelessWidget {
         children: [
           Row(
             children: [
-              Text(emoji, style: TextStyle(fontSize: 16, color: accent)),
+              WBEmojiIcon(emoji, size: 16),
               const SizedBox(width: 8),
               Text(
                 label,

@@ -3,6 +3,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import '../../../services/dream_symbol_matcher.dart';
 
 import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
+import '../../../widgets/wb/wb_emoji_icon.dart';
 // ─────────────────────────────────────────────────────────────────────────────
 // DreamInterpretationToolScreen – 4 Tabs
 //   Tab 0: Neuer Traum      (_NewDreamTab)
@@ -629,7 +630,7 @@ class _SymbolListTile extends StatelessWidget {
       ),
       child: ListTile(
         leading:
-            Text(symbol['emoji'] ?? '🔮', style: const TextStyle(fontSize: 28)),
+            WBEmojiIcon(symbol['emoji'] ?? '🔮', size: 28),
         title: Text(symbol['symbol_name'] ?? '',
             style: const TextStyle(
                 color: Colors.white, fontWeight: FontWeight.w600)),
@@ -686,8 +687,7 @@ class _SymbolListTile extends StatelessWidget {
               ),
               const SizedBox(height: 16),
               Row(children: [
-                Text(symbol['emoji'] ?? '🔮',
-                    style: const TextStyle(fontSize: 40)),
+                WBEmojiIcon(symbol['emoji'] ?? '🔮', size: 40),
                 const SizedBox(width: 16),
                 Expanded(
                   child: Text(symbol['symbol_name'] ?? '',

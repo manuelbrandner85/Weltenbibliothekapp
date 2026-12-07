@@ -9,6 +9,7 @@ import 'chakra_scan_screen.dart';
 import 'chakra_history_screen.dart';
 import '../../data/chakra_program_7.dart';
 import '../../widgets/lesson_series_screen.dart';
+import '../../widgets/wb/wb_emoji_icon.dart';
 
 /// Intuitiver Einstiegs-Screen fuer das gesamte Chakren-System.
 /// Zeigt:
@@ -507,7 +508,7 @@ class _BodyDiagramLabels extends StatelessWidget {
             height: 30,
             child: Row(
               children: [
-                Text(reversed[i].emoji, style: const TextStyle(fontSize: 14)),
+                WBEmojiIcon(reversed[i].emoji, size: 14),
                 const SizedBox(width: 6),
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -573,7 +574,7 @@ class _QuickActionButton extends StatelessWidget {
           padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
           child: Row(
             children: [
-              Text(emoji, style: const TextStyle(fontSize: 22)),
+              WBEmojiIcon(emoji, size: 22),
               const SizedBox(width: 10),
               Expanded(
                 child: Column(
@@ -685,10 +686,7 @@ class _ChakraCard extends StatelessWidget {
                         ],
                       ),
                       child: Center(
-                        child: Text(
-                          info.emoji,
-                          style: const TextStyle(fontSize: 20),
-                        ),
+                        child: WBEmojiIcon(info.emoji, size: 20),
                       ),
                     ),
                     const SizedBox(width: 14),

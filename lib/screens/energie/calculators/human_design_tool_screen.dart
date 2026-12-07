@@ -5,6 +5,7 @@ import '../../../services/human_design_service.dart';
 import '../../../services/storage_service.dart';
 
 import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
+import '../../../widgets/wb/wb_emoji_icon.dart';
 // ─────────────────────────────────────────────────────────────────────────────
 // HumanDesignToolScreen – Tool 3
 //   Tab 0: Neu       (Geburtsdaten → Type/Profile/Authority/Centers/Gates)
@@ -1205,7 +1206,7 @@ class _HdLexiconCard extends StatelessWidget {
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(emoji, style: const TextStyle(fontSize: 24)),
+            WBEmojiIcon(emoji, size: 24),
             const SizedBox(width: 12),
             Expanded(
               child: Column(
@@ -1520,7 +1521,7 @@ class _HdCoachingTab extends StatelessWidget {
               const Color(0xFF0D1B3E).withValues(alpha: 0.4),
           iconColor: const Color(0xFF26C6DA),
           collapsedIconColor: const Color(0xFF26C6DA),
-          leading: Text(t.emoji, style: const TextStyle(fontSize: 28)),
+          leading: WBEmojiIcon(t.emoji, size: 28),
           title: Text(
             t.typ,
             style: const TextStyle(

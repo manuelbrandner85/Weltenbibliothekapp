@@ -13,6 +13,7 @@ import '../../theme/wb_cinematic_tokens.dart';
 import '../../widgets/cinematic/wb_ambient_particles.dart';
 import '../../widgets/cinematic/wb_glass_app_bar.dart';
 import '../../widgets/cinematic/wb_vignette.dart';
+import '../../widgets/wb/wb_emoji_icon.dart';
 
 class CrossReferenceScreen extends StatefulWidget {
   const CrossReferenceScreen({super.key});
@@ -455,7 +456,7 @@ class _CrossReferenceScreenState extends State<CrossReferenceScreen> {
           children: [
             ListTile(
               dense: true,
-              leading: Text(emoji, style: const TextStyle(fontSize: 20)),
+              leading: WBEmojiIcon(emoji, size: 20),
               title: Text(
                 title,
                 style: const TextStyle(

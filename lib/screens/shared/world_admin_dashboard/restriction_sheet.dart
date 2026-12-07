@@ -339,7 +339,7 @@ class _RestrictionSheetState extends State<_RestrictionSheet> {
       ),
       child: ListTile(
         dense: true,
-        leading: Text(emoji, style: const TextStyle(fontSize: 18)),
+        leading: WBEmojiIcon(emoji, size: 18),
         title: Text(label,
             style: const TextStyle(color: Colors.white, fontSize: 13)),
         subtitle: active

@@ -18,6 +18,7 @@ import '../../widgets/cinematic/wb_glass_app_bar.dart';
 import '../../widgets/cinematic/wb_vignette.dart';
 
 import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
+import '../../widgets/wb/wb_emoji_icon.dart';
 
 class GlitchMatrixDetektorScreen extends StatefulWidget {
   const GlitchMatrixDetektorScreen({super.key});
@@ -382,7 +383,7 @@ class _GlitchMatrixDetektorScreenState extends State<GlitchMatrixDetektorScreen>
                     child: Row(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text(t.emoji, style: const TextStyle(fontSize: 20)),
+                          WBEmojiIcon(t.emoji, size: 20),
                           const SizedBox(width: 10),
                           Expanded(
                             child: Column(

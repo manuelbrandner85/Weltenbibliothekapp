@@ -7,6 +7,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../providers/app_providers.dart';
 import '../../services/haptic_feedback_service.dart';
+import '../../widgets/wb/wb_emoji_icon.dart';
 
 class OnboardingScreen extends StatefulWidget {
   final VoidCallback onComplete;
@@ -168,10 +169,7 @@ class _OnboardingScreenState extends State<OnboardingScreen>
                                 mainAxisAlignment: MainAxisAlignment.center,
                                 children: [
                                   // Icon
-                                  Text(
-                                    step.iconData ?? '🌟',
-                                    style: const TextStyle(fontSize: 80),
-                                  ),
+                                  WBEmojiIcon(step.iconData ?? '🌟', size: 80),
 
                                   const SizedBox(height: 40),
 

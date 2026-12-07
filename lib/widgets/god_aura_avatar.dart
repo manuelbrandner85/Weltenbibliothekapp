@@ -5,6 +5,7 @@
 library;
 
 import 'package:flutter/material.dart';
+import 'wb/wb_emoji_icon.dart';
 
 class GodAuraAvatar extends StatefulWidget {
   final String assetPath;
@@ -72,8 +73,7 @@ class _GodAuraAvatarState extends State<GodAuraAvatar>
                 colors: [widget.accent, widget.accent.withValues(alpha: 0.3)],
               ),
             ),
-            child: Text(widget.fallbackEmoji,
-                style: TextStyle(fontSize: s * 0.42)),
+            child: WBEmojiIcon(widget.fallbackEmoji, size: s * 0.42),
           ),
         ),
       ),

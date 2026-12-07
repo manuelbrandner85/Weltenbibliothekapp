@@ -6,6 +6,7 @@ import '../../models/frequency_preset.dart';
 import '../../services/frequency_player_service.dart';
 import '../../services/haptic_service.dart';
 import 'package:audioplayers/audioplayers.dart';
+import '../../widgets/wb/wb_emoji_icon.dart';
 
 /// 🎵 FREQUENCY GENERATOR - Heilende Klänge & Frequenzen
 class FrequencyGeneratorScreen extends StatefulWidget {
@@ -443,13 +444,7 @@ class _FrequencyGeneratorScreenState extends State<FrequencyGeneratorScreen>
               ),
               child: Row(
                 children: [
-                  Text(
-                    category['icon']!,
-                    style: TextStyle(
-                      fontSize: 20,
-                      color: isActive ? Colors.white : Colors.white54,
-                    ),
-                  ),
+                  WBEmojiIcon(category['icon']!, size: 20),
                   const SizedBox(width: 8),
                   Text(
                     category['label']!,
@@ -506,10 +501,7 @@ class _FrequencyGeneratorScreenState extends State<FrequencyGeneratorScreen>
                       .withValues(alpha: 0.2),
                 ),
                 child: Center(
-                  child: Text(
-                    _activePreset!.icon,
-                    style: const TextStyle(fontSize: 30),
-                  ),
+                  child: WBEmojiIcon(_activePreset!.icon, size: 30),
                 ),
               ),
               const SizedBox(width: 16),
@@ -665,10 +657,7 @@ class _FrequencyGeneratorScreenState extends State<FrequencyGeneratorScreen>
                         .withValues(alpha: 0.2),
                   ),
                   child: Center(
-                    child: Text(
-                      preset.icon,
-                      style: const TextStyle(fontSize: 24),
-                    ),
+                    child: WBEmojiIcon(preset.icon, size: 24),
                   ),
                 ),
                 const SizedBox(width: 16),

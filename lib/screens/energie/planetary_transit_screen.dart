@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 
 import '../../services/natal_astrology_service.dart';
+import '../../widgets/wb/wb_emoji_icon.dart';
 
 // ═══════════════════════════════════════════════════════════════════════════
 // PLANET CALCULATOR — vereinfachte astronomische Berechnungen (lokal, kein API)
@@ -845,7 +846,7 @@ class _PlanetaryTransitScreenState extends State<PlanetaryTransitScreen>
                       border: Border.all(color: color.withValues(alpha: 0.5)),
                     ),
                     child: Center(
-                      child: Text(emoji, style: const TextStyle(fontSize: 22)),
+                      child: WBEmojiIcon(emoji, size: 22),
                     ),
                   ),
                   const SizedBox(width: 14),
@@ -1155,7 +1156,7 @@ class _PlanetaryTransitScreenState extends State<PlanetaryTransitScreen>
       ),
       child: Row(
         children: [
-          Text(emoji, style: const TextStyle(fontSize: 24)),
+          WBEmojiIcon(emoji, size: 24),
           const SizedBox(width: 12),
           Expanded(
             child: Column(
@@ -1423,7 +1424,7 @@ class _PlanetaryTransitScreenState extends State<PlanetaryTransitScreen>
             ),
             child: Row(
               children: [
-                Text(e['icon']!, style: const TextStyle(fontSize: 26)),
+                WBEmojiIcon(e['icon']!, size: 26),
                 const SizedBox(width: 12),
                 Expanded(
                   child: Column(

@@ -41,6 +41,7 @@ import '../services/achievement_service.dart';
 import 'easter_egg/easter_egg_sheet.dart';
 
 import '../widgets/portal/today_for_you_panel.dart';
+import '../widgets/wb/wb_emoji_icon.dart';
 
 /// CINEMA-QUALITY Portal mit Nebula-Effekt und Advanced Particle System
 class PortalHomeScreen extends StatefulWidget {
@@ -431,7 +432,7 @@ class _PortalHomeScreenState extends State<PortalHomeScreen>
         ),
         child: Row(
           children: [
-            Text(emoji, style: const TextStyle(fontSize: 24)),
+            WBEmojiIcon(emoji, size: 24),
             const SizedBox(width: 12),
             Expanded(
               child: Column(
@@ -2531,10 +2532,7 @@ class _PortalHomeScreenState extends State<PortalHomeScreen>
                       children: [
                         Opacity(
                           opacity: isUnlocked ? 1.0 : 0.3,
-                          child: Text(
-                            achievement['icon'],
-                            style: const TextStyle(fontSize: 32),
-                          ),
+                          child: WBEmojiIcon(achievement['icon'], size: 32),
                         ),
                         const SizedBox(width: 12),
                         Expanded(
@@ -2806,7 +2804,7 @@ ${_goldenPortalUnlocked ? '• 👑 Goldenes Portal FREIGESCHALTET!' : ''}
           SnackBar(
             content: Row(
               children: [
-                Text(achievement['icon'], style: const TextStyle(fontSize: 24)),
+                WBEmojiIcon(achievement['icon'], size: 24),
                 const SizedBox(width: 12),
                 Expanded(
                   child: Column(

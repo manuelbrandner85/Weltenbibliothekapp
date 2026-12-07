@@ -31,6 +31,7 @@ import '../../../theme/wb_cinematic_tokens.dart';
 import '../../../widgets/cinematic/wb_ambient_particles.dart';
 import '../../../widgets/cinematic/wb_glass_app_bar.dart';
 import '../../../widgets/cinematic/wb_vignette.dart';
+import '../../../widgets/wb/wb_emoji_icon.dart';
 
 class AffirmationsStudioScreen extends StatefulWidget {
   const AffirmationsStudioScreen({super.key});
@@ -348,7 +349,7 @@ class _AffirmationsStudioScreenState extends State<AffirmationsStudioScreen>
             border: Border.all(color: Colors.white.withValues(alpha: 0.08)),
           ),
           child: Row(children: [
-            Text(_selected.emoji, style: const TextStyle(fontSize: 26)),
+            WBEmojiIcon(_selected.emoji, size: 26),
             const SizedBox(width: 10),
             Expanded(
               child: Column(
@@ -441,7 +442,7 @@ class _AffirmationsStudioScreenState extends State<AffirmationsStudioScreen>
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    Text(c.emoji, style: const TextStyle(fontSize: 26)),
+                    WBEmojiIcon(c.emoji, size: 26),
                     const SizedBox(height: 4),
                     Padding(
                       padding: const EdgeInsets.symmetric(horizontal: 4),

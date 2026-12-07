@@ -11,6 +11,7 @@ import '../../../widgets/cinematic/wb_ambient_particles.dart';
 import '../../../widgets/cinematic/wb_glass_app_bar.dart';
 import '../../../widgets/cinematic/wb_vignette.dart';
 import '../../../theme/wb_cinematic_tokens.dart';
+import '../../../widgets/wb/wb_emoji_icon.dart';
 
 class CrystalCombinerScreen extends StatefulWidget {
   const CrystalCombinerScreen({super.key});
@@ -187,7 +188,7 @@ class _CrystalCombinerScreenState extends State<CrystalCombinerScreen> {
               ),
             )
           : Row(children: [
-              Text(c.emoji, style: const TextStyle(fontSize: 32)),
+              WBEmojiIcon(c.emoji, size: 32, art: c.art),
               const SizedBox(width: 8),
               Expanded(
                 child: Column(
@@ -356,7 +357,7 @@ class _CrystalCombinerScreenState extends State<CrystalCombinerScreen> {
                 ),
               ),
               child: Row(children: [
-                Text(c.emoji, style: const TextStyle(fontSize: 22)),
+                WBEmojiIcon(c.emoji, size: 22, art: c.art),
                 const SizedBox(width: 10),
                 Expanded(
                   child: Column(

@@ -8,6 +8,7 @@
 import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import '../wb/wb_emoji_icon.dart';
 
 /// Eine gepinnte Nachricht
 class PinnedMessageEntry {
@@ -326,7 +327,7 @@ class _PinCard extends StatelessWidget {
         color: primary.withValues(alpha: 0.25),
       ),
       alignment: Alignment.center,
-      child: Text(emoji, style: const TextStyle(fontSize: 14)),
+      child: WBEmojiIcon(emoji, size: 14),
     );
   }
 }

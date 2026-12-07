@@ -40,6 +40,7 @@ import '../../widgets/cinematic/wb_glass_app_bar.dart';
 import '../../widgets/responsive_web_container.dart';
 
 import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
+import '../../widgets/wb/wb_emoji_icon.dart';
 part 'world_admin_dashboard/overview_tab.dart';
 part 'world_admin_dashboard/users_tab.dart';
 part 'world_admin_dashboard/chat_moderation_tab.dart';
@@ -361,8 +362,7 @@ class _WorldAdminDashboardState extends ConsumerState<WorldAdminDashboard>
                   style: const TextStyle(fontSize: 10, color: _accent)),
               const SizedBox(width: 6),
               if (AppRoles.getBadgeEmoji(admin.role).isNotEmpty)
-                Text(AppRoles.getBadgeEmoji(admin.role),
-                    style: const TextStyle(fontSize: 10)),
+                WBEmojiIcon(AppRoles.getBadgeEmoji(admin.role), size: 10),
             ]),
           ]),
         ]),

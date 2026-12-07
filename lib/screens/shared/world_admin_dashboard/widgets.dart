@@ -900,7 +900,7 @@ class _ChatMsgTile extends StatelessWidget {
         border: Border.all(color: Colors.white.withValues(alpha: 0.06)),
       ),
       child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        Text(emoji, style: const TextStyle(fontSize: 22)),
+        WBEmojiIcon(emoji, size: 22),
         const SizedBox(width: 10),
         Expanded(
           child:

@@ -30,6 +30,7 @@ import '../../services/timezone_helper.dart'; // ✨ v93 TZ inference
 import '../../widgets/cinematic/wb_glass_app_bar.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
 import '../../widgets/profile/birth_place_autocomplete.dart'; // ✨ v93 Geocoding
+import '../../widgets/wb/wb_emoji_icon.dart';
 
 /// Vollständiger Profil-Editor für Materie & Energie Welten
 /// Alle Felder bearbeitbar + neue Features (Avatar, Bio)
@@ -1246,29 +1247,17 @@ class _ProfileEditorScreenState extends ConsumerState<ProfileEditorScreen> {
                                                     errorBuilder: (context,
                                                         error, stack) {
                                                       return Center(
-                                                        child: Text(
-                                                          _selectedEmoji ??
-                                                              '👤',
-                                                          style:
-                                                              const TextStyle(
-                                                                  fontSize: 60),
-                                                        ),
+                                                        child: WBEmojiIcon(_selectedEmoji ??
+                                                              '👤', size: 60),
                                                       );
                                                     },
                                                   )
                                                 : Center(
-                                                    child: Text(
-                                                      _selectedEmoji ?? '👤',
-                                                      style: const TextStyle(
-                                                          fontSize: 60),
-                                                    ),
+                                                    child: WBEmojiIcon(_selectedEmoji ?? '👤', size: 60),
                                                   ),
                                       )
                                     : Center(
-                                        child: Text(
-                                          _selectedEmoji ?? '👤',
-                                          style: const TextStyle(fontSize: 60),
-                                        ),
+                                        child: WBEmojiIcon(_selectedEmoji ?? '👤', size: 60),
                                       ),
                               ),
 
@@ -2076,10 +2065,7 @@ class _ProfileEditorScreenState extends ConsumerState<ProfileEditorScreen> {
                           ),
                         ),
                         child: Center(
-                          child: Text(
-                            emoji,
-                            style: const TextStyle(fontSize: 32),
-                          ),
+                          child: WBEmojiIcon(emoji, size: 32),
                         ),
                       ),
                     );

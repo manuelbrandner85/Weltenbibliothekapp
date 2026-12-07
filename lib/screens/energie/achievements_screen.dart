@@ -7,6 +7,7 @@ import 'package:flutter/material.dart';
 import '../../services/storage_service.dart';
 import '../../theme/wb_cinematic_tokens.dart';
 import '../../widgets/cinematic/wb_glass_app_bar.dart';
+import '../../widgets/wb/wb_emoji_icon.dart';
 
 class AchievementsScreen extends StatefulWidget {
   const AchievementsScreen({super.key});
@@ -300,10 +301,7 @@ class _AchievementsScreenState extends State<AchievementsScreen> {
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                Text(
-                  achievement.emoji,
-                  style: TextStyle(fontSize: 48),
-                ),
+                WBEmojiIcon(achievement.emoji, size: 48),
                 SizedBox(height: 12),
                 Text(
                   achievement.title,

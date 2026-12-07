@@ -27,6 +27,7 @@ import '../../../widgets/cinematic/wb_glass_app_bar.dart';
 import '../../../widgets/cinematic/wb_vignette.dart';
 
 import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
+import '../../../widgets/wb/wb_emoji_icon.dart';
 
 class TransformationJourneyScreen extends StatefulWidget {
   const TransformationJourneyScreen({super.key});
@@ -349,7 +350,7 @@ class _TransformationJourneyScreenState
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Row(children: [
-                        Text(d.emoji, style: const TextStyle(fontSize: 16)),
+                        WBEmojiIcon(d.emoji, size: 16),
                         const SizedBox(width: 6),
                         Text(d.label,
                             style: const TextStyle(

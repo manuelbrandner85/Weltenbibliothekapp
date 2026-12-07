@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:graphview/GraphView.dart';
+import 'wb/wb_emoji_icon.dart';
 
 // ═══════════════════════════════════════════════════════════════════════════
 // 🕸️ KNOWLEDGE GRAPH WIDGET
@@ -226,10 +227,7 @@ class _KnowledgeGraphWidgetState extends State<KnowledgeGraphWidget>
             child: Stack(
               alignment: Alignment.center,
               children: [
-                Text(
-                  kn.iconEmoji,
-                  style: TextStyle(fontSize: size * 0.38),
-                ),
+                WBEmojiIcon(kn.iconEmoji, size: size * 0.38),
                 // Bookmark-Indikator
                 if (kn.isBookmarked)
                   Positioned(
@@ -482,10 +480,7 @@ class NodeDetailSheet extends StatelessWidget {
                     ),
                   ),
                   child: Center(
-                    child: Text(
-                      node.iconEmoji,
-                      style: const TextStyle(fontSize: 22),
-                    ),
+                    child: WBEmojiIcon(node.iconEmoji, size: 22),
                   ),
                 ),
                 const SizedBox(width: 14),
@@ -597,10 +592,7 @@ class NodeDetailSheet extends StatelessWidget {
                           child: Row(
                             mainAxisSize: MainAxisSize.min,
                             children: [
-                              Text(
-                                cn.iconEmoji,
-                                style: const TextStyle(fontSize: 13),
-                              ),
+                              WBEmojiIcon(cn.iconEmoji, size: 13),
                               const SizedBox(width: 5),
                               Text(
                                 cn.label,

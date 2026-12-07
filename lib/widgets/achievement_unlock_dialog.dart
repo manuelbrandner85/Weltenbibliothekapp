@@ -5,6 +5,7 @@ library;
 import 'package:flutter/material.dart';
 import '../services/achievement_service.dart';
 import '../services/haptic_service.dart';
+import 'wb/wb_emoji_icon.dart';
 
 class AchievementUnlockDialog extends StatefulWidget {
   final Achievement achievement;
@@ -240,10 +241,7 @@ class _AchievementUnlockDialogState extends State<AchievementUnlockDialog>
                           ],
                         ),
                         child: Center(
-                          child: Text(
-                            widget.achievement.icon,
-                            style: const TextStyle(fontSize: 72),
-                          ),
+                          child: WBEmojiIcon(widget.achievement.icon, size: 72),
                         ),
                       ),
 
@@ -492,10 +490,7 @@ class _AchievementToastState extends State<AchievementToast>
                     borderRadius: BorderRadius.circular(12),
                   ),
                   child: Center(
-                    child: Text(
-                      widget.achievement.icon,
-                      style: const TextStyle(fontSize: 28),
-                    ),
+                    child: WBEmojiIcon(widget.achievement.icon, size: 28),
                   ),
                 ),
 

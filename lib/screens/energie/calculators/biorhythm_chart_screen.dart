@@ -23,6 +23,7 @@ import '../../../theme/wb_cinematic_tokens.dart';
 import '../../../widgets/cinematic/wb_ambient_particles.dart';
 import '../../../widgets/cinematic/wb_glass_app_bar.dart';
 import '../../../widgets/cinematic/wb_vignette.dart';
+import '../../../widgets/wb/wb_emoji_icon.dart';
 
 class BiorhythmChartScreen extends StatefulWidget {
   const BiorhythmChartScreen({super.key});
@@ -398,7 +399,7 @@ class _BiorhythmChartScreenState extends State<BiorhythmChartScreen>
                   padding: const EdgeInsets.symmetric(vertical: 3),
                   child: Row(
                     children: [
-                      Text(c.emoji, style: const TextStyle(fontSize: 14)),
+                      WBEmojiIcon(c.emoji, size: 14),
                       const SizedBox(width: 6),
                       SizedBox(
                         width: 90,
@@ -553,7 +554,7 @@ class _BiorhythmChartScreenState extends State<BiorhythmChartScreen>
                 ),
                 child: Row(
                   children: [
-                    Text(c.emoji, style: const TextStyle(fontSize: 14)),
+                    WBEmojiIcon(c.emoji, size: 14),
                     const SizedBox(width: 4),
                     Text(
                       c.label,
@@ -740,10 +741,7 @@ class _BiorhythmChartScreenState extends State<BiorhythmChartScreen>
                     padding: const EdgeInsets.symmetric(vertical: 3),
                     child: Row(
                       children: [
-                        Text(
-                          cd.cycle.emoji,
-                          style: const TextStyle(fontSize: 14),
-                        ),
+                        WBEmojiIcon(cd.cycle.emoji, size: 14),
                         const SizedBox(width: 8),
                         SizedBox(
                           width: 80,

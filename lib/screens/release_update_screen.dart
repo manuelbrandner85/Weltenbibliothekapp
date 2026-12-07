@@ -27,6 +27,7 @@ import '../services/update_service.dart';
 import '../utils/changelog_translator.dart';
 
 import '../theme/wb_cinematic_tokens.dart';
+import '../widgets/wb/wb_emoji_icon.dart';
 
 enum _UpdateStage { idle, downloading, downloaded, installing, error }
 
@@ -745,7 +746,7 @@ class _FriendlyChangelogView extends StatelessWidget {
               padding: const EdgeInsets.only(top: 4, bottom: 6),
               child: Row(
                 children: [
-                  Text(cat.emoji, style: const TextStyle(fontSize: 14)),
+                  WBEmojiIcon(cat.emoji, size: 14),
                   const SizedBox(width: 6),
                   Text(
                     cat.title,

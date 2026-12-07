@@ -14,6 +14,7 @@ import '../../../widgets/cinematic/wb_ambient_particles.dart';
 import '../../../widgets/cinematic/wb_glass_app_bar.dart';
 import '../../../widgets/cinematic/wb_vignette.dart';
 import '../../../theme/wb_cinematic_tokens.dart';
+import '../../../widgets/wb/wb_emoji_icon.dart';
 
 class CrystalRitualScreen extends StatefulWidget {
   final CrystalEntry crystal;
@@ -186,7 +187,7 @@ class _CrystalRitualScreenState extends State<CrystalRitualScreen> {
         border: Border.all(color: c.displayColor.withValues(alpha: 0.5)),
       ),
       child: Row(children: [
-        Text(c.emoji, style: const TextStyle(fontSize: 44)),
+        WBEmojiIcon(c.emoji, size: 44, art: c.art),
         const SizedBox(width: 12),
         Expanded(
           child: Column(

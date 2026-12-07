@@ -28,6 +28,38 @@ class CrystalEntry {
   final List<String> zodiac; // 'Widder','Stier',...
   final int? lifePathNumber; // Best fitting Numerologie-Zahl 1-9
 
+  /// Slugs with a Blender render (tools/blender/crystals.py, first frame).
+  static const Set<String> _rendered = {
+    'amazonit',
+    'amethyst',
+    'aventurin',
+    'azurit',
+    'bergkristall',
+    'citrin',
+    'fluorit',
+    'haematit',
+    'karneol',
+    'labradorit',
+    'lapis_lazuli',
+    'malachit',
+    'moldavit',
+    'mondstein',
+    'obsidian',
+    'rhodonit',
+    'rosenquarz',
+    'selenit',
+    'tigerauge',
+    'tuerkis',
+  };
+
+  /// Icon slug for WBEmojiIcon.art, or null when only [emoji] exists.
+  String? get art {
+    final slug = name == 'Carneol'
+        ? 'karneol'
+        : name.toLowerCase().replaceAll(' ', '_');
+    return _rendered.contains(slug) ? 'stone_$slug' : null;
+  }
+
   const CrystalEntry({
     required this.name,
     required this.nameEn,

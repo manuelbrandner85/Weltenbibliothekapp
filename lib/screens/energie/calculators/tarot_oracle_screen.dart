@@ -22,6 +22,8 @@ import '../../../theme/wb_cinematic_tokens.dart';
 import '../../../widgets/cinematic/wb_ambient_particles.dart';
 import '../../../widgets/cinematic/wb_glass_app_bar.dart';
 import '../../../widgets/cinematic/wb_vignette.dart';
+import '../../../widgets/wb/wb_tarot_card.dart';
+import '../../../widgets/wb/wb_emoji_icon.dart';
 
 class TarotOracleScreen extends StatefulWidget {
   const TarotOracleScreen({super.key});
@@ -445,7 +447,7 @@ class _TarotOracleScreenState extends State<TarotOracleScreen>
               border: Border.all(color: sel ? _primary : Colors.white12),
             ),
             child: Row(children: [
-              Text(s.icon, style: const TextStyle(fontSize: 36)),
+              WBEmojiIcon(s.icon, size: 36),
               const SizedBox(width: 14),
               Expanded(
                 child: Column(
@@ -711,7 +713,13 @@ class _TarotOracleScreenState extends State<TarotOracleScreen>
     ]);
   }
 
-  Widget _cardBack({double width = 100, double height = 160}) {
+  Widget _cardBack({double width = 100, double height = 160}) => WBTarotCard(
+        'back',
+        height: height,
+        fallback: _drawnBack(width: width, height: height),
+      );
+
+  Widget _drawnBack({required double width, required double height}) {
     return Container(
       width: width,
       height: height,
@@ -741,9 +749,7 @@ class _TarotOracleScreenState extends State<TarotOracleScreen>
   Widget _cardFace(_DrawnCard d, {bool mini = false, bool selected = false}) {
     final w = mini ? 60.0 : 180.0;
     final h = mini ? 95.0 : 280.0;
-    return Transform.rotate(
-      angle: d.reversed ? math.pi : 0,
-      child: Container(
+    final drawn = Container(
         width: w,
         height: h,
         decoration: BoxDecoration(
@@ -769,7 +775,7 @@ class _TarotOracleScreenState extends State<TarotOracleScreen>
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Text(d.card.emoji, style: TextStyle(fontSize: mini ? 28 : 80)),
+            WBEmojiIcon(d.card.emoji, size: mini ? 28 : 80),
             if (!mini) ...[
               const SizedBox(height: 10),
               Text(d.card.romanNumeral,
@@ -788,6 +794,26 @@ class _TarotOracleScreenState extends State<TarotOracleScreen>
               ),
             ],
           ],
+        ),
+      );
+    return Transform.rotate(
+      angle: d.reversed ? math.pi : 0,
+      child: DecoratedBox(
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(mini ? 4 : 10),
+          boxShadow: [
+            BoxShadow(
+                color: (selected ? _gold : Colors.black)
+                    .withValues(alpha: selected ? 0.7 : 0.45),
+                blurRadius: mini ? 8 : 18,
+                spreadRadius: selected ? 1 : 0),
+          ],
+        ),
+        child: WBTarotCard(
+          'major_${d.card.index}',
+          height: h,
+          fallback: drawn,
+          semanticLabel: '${d.card.romanNumeral} ${d.card.name}',
         ),
       ),
     );
@@ -848,8 +874,7 @@ class _TarotOracleScreenState extends State<TarotOracleScreen>
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Row(children: [
-                            Text(_spreadIcon(h.spread),
-                                style: const TextStyle(fontSize: 18)),
+                            WBEmojiIcon(_spreadIcon(h.spread), size: 18),
                             const SizedBox(width: 8),
                             Expanded(
                               child: Text(_spreadName(h.spread),

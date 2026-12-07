@@ -15,6 +15,7 @@ import '../../theme/wb_cinematic_tokens.dart';
 import '../../widgets/cinematic/wb_ambient_particles.dart';
 import '../../widgets/cinematic/wb_glass_app_bar.dart';
 import '../../widgets/cinematic/wb_vignette.dart';
+import '../../widgets/wb/wb_emoji_icon.dart';
 
 class CosmicResetRitualScreen extends StatefulWidget {
   const CosmicResetRitualScreen({super.key});
@@ -268,7 +269,7 @@ class _CosmicResetRitualScreenState extends State<CosmicResetRitualScreen>
     return Padding(
       padding: const EdgeInsets.all(24),
       child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
-        Text(emoji, style: const TextStyle(fontSize: 60)),
+        WBEmojiIcon(emoji, size: 60),
         const SizedBox(height: 14),
         Text(title,
             style: TextStyle(

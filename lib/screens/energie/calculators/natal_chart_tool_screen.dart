@@ -5,6 +5,7 @@ import '../../../services/natal_astrology_service.dart';
 import '../../../services/storage_service.dart';
 
 import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
+import '../../../widgets/wb/wb_emoji_icon.dart';
 // ─────────────────────────────────────────────────────────────────────────────
 // NatalChartToolScreen – Geburtshoroskop (Tool 1)
 //   Tab 0: Neu       (Geburtsdaten eingeben → berechnen → speichern)
@@ -1169,7 +1170,7 @@ class _LexiconCard extends StatelessWidget {
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(emoji, style: const TextStyle(fontSize: 28)),
+            WBEmojiIcon(emoji, size: 28),
             const SizedBox(width: 12),
             Expanded(
               child: Column(
@@ -1529,10 +1530,7 @@ class _TransitTodayTab extends StatelessWidget {
             children: [
               SizedBox(
                 width: 36,
-                child: Text(
-                  _planetEmoji[p] ?? '🪐',
-                  style: const TextStyle(fontSize: 26),
-                ),
+                child: WBEmojiIcon(_planetEmoji[p] ?? '🪐', size: 26),
               ),
               const SizedBox(width: 8),
               Expanded(
@@ -1557,10 +1555,7 @@ class _TransitTodayTab extends StatelessWidget {
                   ],
                 ),
               ),
-              Text(
-                sign.emoji,
-                style: const TextStyle(color: _kPrimary, fontSize: 28),
-              ),
+              WBEmojiIcon(sign.emoji, size: 28),
             ],
           ),
         );

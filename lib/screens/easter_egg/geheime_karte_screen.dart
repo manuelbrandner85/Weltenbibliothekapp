@@ -19,6 +19,7 @@ import '../../widgets/cinematic/wb_glass_app_bar.dart';
 import '../../widgets/cinematic/wb_vignette.dart';
 
 import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
+import '../../widgets/wb/wb_emoji_icon.dart';
 // ============================================================
 // Data model
 // ============================================================
@@ -746,10 +747,7 @@ class _PlaceCard extends StatelessWidget {
                         width: 1,
                       ),
                     ),
-                    child: Text(
-                      place.emoji,
-                      style: const TextStyle(fontSize: 28),
-                    ),
+                    child: WBEmojiIcon(place.emoji, size: 28),
                   ),
                   const SizedBox(width: WBSpace.md),
                   // Name + region + description
@@ -875,7 +873,7 @@ class _PlaceCard extends StatelessWidget {
         child: Row(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Text(icon, style: const TextStyle(fontSize: 12)),
+            WBEmojiIcon(icon, size: 12),
             const SizedBox(width: 6),
             Flexible(
               child: Text(

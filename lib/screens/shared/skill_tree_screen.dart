@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../config/wb_design.dart';
 import '../../services/gamification_service.dart';
+import '../../widgets/wb/wb_emoji_icon.dart';
 
 // ═══════════════════════════════════════════════════════════════════════════
 // 🌳 SKILL TREE SCREEN — Octalysis Gamification
@@ -350,15 +351,7 @@ class _SkillTreeScreenState extends State<SkillTreeScreen>
                             ? Icon(Icons.lock,
                                 color: Colors.white.withValues(alpha: 0.3),
                                 size: 20)
-                            : Text(
-                                def.iconEmoji,
-                                style: TextStyle(
-                                  fontSize: 22,
-                                  color: isUnlocked
-                                      ? null
-                                      : Colors.white.withValues(alpha: 0.5),
-                                ),
-                              ),
+                            : Opacity(opacity: isUnlocked ? 1 : 0.5, child: WBEmojiIcon(def.iconEmoji, size: 22)),
                       ),
                     ),
                     const SizedBox(width: 14),

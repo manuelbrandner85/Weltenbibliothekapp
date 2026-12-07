@@ -32,6 +32,7 @@ import '../../../theme/wb_cinematic_tokens.dart';
 import '../../../widgets/cinematic/wb_ambient_particles.dart';
 import '../../../widgets/cinematic/wb_glass_app_bar.dart';
 import '../../../widgets/cinematic/wb_vignette.dart';
+import '../../../widgets/wb/wb_emoji_icon.dart';
 
 class ShamanicGuidedJourneyScreen extends StatefulWidget {
   const ShamanicGuidedJourneyScreen({super.key});
@@ -513,7 +514,7 @@ class _ShamanicGuidedJourneyScreenState
                   : null,
             ),
             child: Row(children: [
-              Text(w.emoji, style: const TextStyle(fontSize: 36)),
+              WBEmojiIcon(w.emoji, size: 36),
               const SizedBox(width: 14),
               Expanded(
                 child: Column(
@@ -563,7 +564,7 @@ class _ShamanicGuidedJourneyScreenState
                 ),
                 child: Center(
                   child:
-                      Text(_world.emoji, style: const TextStyle(fontSize: 56)),
+                      WBEmojiIcon(_world.emoji, size: 56),
                 ),
               ),
             );
@@ -811,7 +812,7 @@ class _ShamanicGuidedJourneyScreenState
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Row(children: [
-                          Text(w.emoji, style: const TextStyle(fontSize: 18)),
+                          WBEmojiIcon(w.emoji, size: 18),
                           const SizedBox(width: 6),
                           Text(w.label,
                               style: TextStyle(

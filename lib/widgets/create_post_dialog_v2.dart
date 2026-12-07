@@ -17,6 +17,7 @@ import 'media_widgets.dart';
 // import 'voice_recorder_widget.dart'; // Disabled - missing record package
 import 'drawing_canvas_widget.dart';
 import 'android_voice_recorder.dart';
+import 'wb/wb_emoji_icon.dart';
 
 /// 🚀 CREATE POST DIALOG V2 - ALLE 10 FEATURES KOMPLETT!
 ///
@@ -1776,10 +1777,7 @@ class _ImageEditorDialogState extends State<_ImageEditorDialog> {
                       child: Column(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
-                          Text(
-                            filter['icon'] as String,
-                            style: const TextStyle(fontSize: 24),
-                          ),
+                          WBEmojiIcon(filter['icon'] as String, size: 24),
                           const SizedBox(height: 4),
                           Text(
                             filter['name'] as String,

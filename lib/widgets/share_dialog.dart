@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:qr_flutter/qr_flutter.dart';
 import 'package:share_plus/share_plus.dart';
 import '../services/community_interaction_service.dart';
+import 'wb/wb_emoji_icon.dart';
 
 /// Enhanced Share Dialog
 /// Multi-platform sharing with QR code and deep links
@@ -314,10 +315,7 @@ class ShareDialog extends StatelessWidget {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Text(
-              icon,
-              style: const TextStyle(fontSize: 32),
-            ),
+            WBEmojiIcon(icon, size: 32),
             const SizedBox(height: 8),
             Text(
               label,

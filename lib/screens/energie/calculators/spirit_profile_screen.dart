@@ -18,6 +18,7 @@ import '../../../widgets/profile_required_widget.dart';
 import '../../ursprung/mentor_session_screen.dart';
 
 import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
+import '../../../widgets/wb/wb_emoji_icon.dart';
 
 class SpiritProfileScreen extends StatefulWidget {
   const SpiritProfileScreen({super.key});
@@ -125,7 +126,7 @@ class _SpiritProfileScreenState extends State<SpiritProfileScreen> {
                   child: Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      Text(t.emoji, style: const TextStyle(fontSize: 16)),
+                      WBEmojiIcon(t.emoji, size: 16),
                       const SizedBox(width: 6),
                       Text(t.title,
                           style: const TextStyle(

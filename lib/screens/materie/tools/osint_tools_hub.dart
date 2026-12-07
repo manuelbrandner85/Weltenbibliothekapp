@@ -30,6 +30,7 @@ import 'study_analyst_screen.dart';
 import 'travel_advisories_screen.dart';
 import 'version_watcher_screen.dart';
 import 'world_event_radar_screen.dart';
+import '../../../widgets/wb/wb_emoji_icon.dart';
 
 // ─────────────────────────────────────────────────────────────────────────────
 // OSINT Datenbanken Hub — 7 direkte Datenbank-Zugänge via WebView
@@ -810,7 +811,7 @@ class _OsintHistoryScreenState extends State<_OsintHistoryScreen> {
                         const EdgeInsets.symmetric(horizontal: 4, vertical: 8),
                     child: ChoiceChip(
                       label:
-                          Text(t.emoji, style: const TextStyle(fontSize: 12)),
+                          WBEmojiIcon(t.emoji, size: 12),
                       selected: _selectedTool == t.id,
                       selectedColor: _kAccent.withValues(alpha: 0.25),
                       backgroundColor: Colors.white.withValues(alpha: 0.04),

@@ -14,6 +14,7 @@ import '../../services/vorhang_symbols_service.dart';
 import '../../services/haptic_service.dart';
 
 import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
+import '../../widgets/wb/wb_emoji_icon.dart';
 
 class VorhangSymbolDecoderScreen extends StatefulWidget {
   const VorhangSymbolDecoderScreen({super.key});
@@ -378,10 +379,7 @@ class _VorhangSymbolDecoderScreenState
                   color: _gold.withValues(alpha: 0.12),
                   border: Border.all(color: _gold.withValues(alpha: 0.35)),
                 ),
-                child: Text(
-                  s.emoji ?? '🔎',
-                  style: const TextStyle(fontSize: 22),
-                ),
+                child: WBEmojiIcon(s.emoji ?? '🔎', size: 22),
               ),
               const SizedBox(width: 14),
               Expanded(
@@ -505,8 +503,7 @@ class _SymbolDetailSheet extends StatelessWidget {
                     color: _gold.withValues(alpha: 0.12),
                     border: Border.all(color: _gold.withValues(alpha: 0.4)),
                   ),
-                  child: Text(symbol.emoji ?? '🔎',
-                      style: const TextStyle(fontSize: 30)),
+                  child: WBEmojiIcon(symbol.emoji ?? '🔎', size: 30),
                 ),
                 const SizedBox(width: 16),
                 Expanded(

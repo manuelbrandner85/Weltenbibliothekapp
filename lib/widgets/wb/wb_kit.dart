@@ -158,7 +158,7 @@ class WBToolTile extends StatelessWidget {
               border: Border.all(color: color.withValues(alpha: 0.45)),
             ),
             child: emoji != null
-                ? Text(emoji!, style: TextStyle(fontSize: badge * 0.48))
+                ? WBEmojiIcon(emoji!, size: badge * 0.48)
                 : Icon(icon ?? Icons.auto_awesome,
                     color: color, size: badge * 0.5),
           ),
@@ -419,7 +419,7 @@ class WBStatPill extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           children: [
             if (emoji != null) ...[
-              Text(emoji!, style: const TextStyle(fontSize: 16)),
+              WBEmojiIcon(emoji!, size: 16),
               const SizedBox(width: 6),
             ],
             Text(

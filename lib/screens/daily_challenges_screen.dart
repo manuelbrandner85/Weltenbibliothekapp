@@ -15,6 +15,7 @@ import '../services/daily_challenges_service.dart';
 import '../theme/wb_cinematic_tokens.dart';
 import '../widgets/cinematic/wb_glass_app_bar.dart';
 import '../widgets/cinematic/wb_vignette.dart';
+import '../widgets/wb/wb_emoji_icon.dart';
 
 class DailyChallengesScreen extends StatefulWidget {
   const DailyChallengesScreen({super.key});
@@ -290,10 +291,7 @@ class _DailyChallengesScreenState extends State<DailyChallengesScreen>
                         .withValues(alpha: 0.2),
                     borderRadius: BorderRadius.circular(12),
                   ),
-                  child: Text(
-                    challenge.category.icon,
-                    style: const TextStyle(fontSize: 24),
-                  ),
+                  child: WBEmojiIcon(challenge.category.icon, size: 24),
                 ),
 
                 const SizedBox(width: 16),

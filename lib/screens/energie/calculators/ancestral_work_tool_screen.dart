@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
+import '../../../widgets/wb/wb_emoji_icon.dart';
 // ─────────────────────────────────────────────────────────────────────────────
 // AncestralWorkToolScreen – 3 Tabs
 //   Tab 0: Ahnen   (eingetragene Ahnen, hinzufügen/bearbeiten)
@@ -1456,7 +1457,7 @@ class _RitualCard extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Row(children: [
-                Text(emoji, style: const TextStyle(fontSize: 28)),
+                WBEmojiIcon(emoji, size: 28),
                 const SizedBox(width: 12),
                 Expanded(
                   child: Column(
@@ -1551,7 +1552,7 @@ class _RitualDetailSheet extends StatelessWidget {
               padding: const EdgeInsets.fromLTRB(20, 16, 20, 8),
               child: Row(
                 children: [
-                  Text(emoji, style: const TextStyle(fontSize: 32)),
+                  WBEmojiIcon(emoji, size: 32),
                   const SizedBox(width: 12),
                   Expanded(
                     child: Column(

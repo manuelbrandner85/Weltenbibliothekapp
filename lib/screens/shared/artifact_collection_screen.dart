@@ -4,6 +4,7 @@ import '../../config/wb_design.dart';
 import '../../services/gamification_service.dart';
 
 import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
+import '../../widgets/wb/wb_emoji_icon.dart';
 // ═══════════════════════════════════════════════════════════════════════════
 // 🏺 ARTIFACT COLLECTION SCREEN — Octalysis Gamification
 // Zeigt alle Artefakte (Katalog + besessene) mit Rarity-Filtern.
@@ -355,14 +356,7 @@ class _ArtifactCollectionScreenState extends State<ArtifactCollectionScreen>
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   // Emoji Icon
-                  Text(
-                    artifact.iconEmoji,
-                    style: TextStyle(
-                      fontSize: 36,
-                      color:
-                          isOwned ? null : Colors.white.withValues(alpha: 0.3),
-                    ),
-                  ),
+                  Opacity(opacity: isOwned ? 1 : 0.3, child: WBEmojiIcon(artifact.iconEmoji, size: 36)),
                   const SizedBox(height: 8),
                   // Name
                   Text(
@@ -408,10 +402,7 @@ class _ArtifactCollectionScreenState extends State<ArtifactCollectionScreen>
                     ),
                   // World Tag
                   const SizedBox(height: 4),
-                  Text(
-                    _worldEmoji(artifact.world),
-                    style: const TextStyle(fontSize: 14),
-                  ),
+                  WBEmojiIcon(_worldEmoji(artifact.world), size: 14),
                 ],
               ),
             ),
@@ -526,7 +517,7 @@ class _ArtifactCollectionScreenState extends State<ArtifactCollectionScreen>
             ),
             const SizedBox(height: 20),
             // Icon
-            Text(artifact.iconEmoji, style: const TextStyle(fontSize: 56)),
+            WBEmojiIcon(artifact.iconEmoji, size: 56),
             const SizedBox(height: 12),
             // Name
             Text(

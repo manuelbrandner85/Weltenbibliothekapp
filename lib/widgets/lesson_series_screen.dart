@@ -8,6 +8,7 @@ import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
+import 'wb/wb_emoji_icon.dart';
 
 class LessonSeriesEntry {
   final String code;
@@ -113,7 +114,7 @@ class _LessonSeriesScreenState extends State<LessonSeriesScreen> {
         backgroundColor: widget.accent.withValues(alpha: 0.9),
         title: Row(
           children: [
-            Text(widget.emoji, style: const TextStyle(fontSize: 22)),
+            WBEmojiIcon(widget.emoji, size: 22),
             const SizedBox(width: 10),
             Expanded(
               child: Text(widget.title,
@@ -234,7 +235,7 @@ class _LessonSeriesScreenState extends State<LessonSeriesScreen> {
                           )),
                     ),
                     const SizedBox(width: 12),
-                    Text(e.symbol, style: const TextStyle(fontSize: 24)),
+                    WBEmojiIcon(e.symbol, size: 24),
                     const SizedBox(width: 10),
                     Expanded(
                       child: Column(
@@ -313,7 +314,7 @@ class _EntryDetailSheet extends StatelessWidget {
             ),
             const SizedBox(height: 18),
             Center(
-              child: Text(entry.symbol, style: const TextStyle(fontSize: 72)),
+              child: WBEmojiIcon(entry.symbol, size: 72),
             ),
             const SizedBox(height: 8),
             Center(

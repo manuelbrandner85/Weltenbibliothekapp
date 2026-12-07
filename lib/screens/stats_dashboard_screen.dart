@@ -5,6 +5,7 @@ import '../theme/wb_cinematic_tokens.dart';
 import '../widgets/cinematic/wb_glass_app_bar.dart';
 import '../widgets/cinematic/wb_glass_card.dart';
 import '../widgets/cinematic/wb_vignette.dart';
+import '../widgets/wb/wb_emoji_icon.dart';
 
 /// Stats Dashboard Screen — Cinema v6.0
 class StatsDashboardScreen extends StatelessWidget {
@@ -201,7 +202,7 @@ class StatsDashboardScreen extends StatelessWidget {
                   ? Colors.amber.withValues(alpha: 0.2)
                   : Colors.white.withValues(alpha: 0.06),
               child:
-                  Text(achievement.icon, style: const TextStyle(fontSize: 22)),
+                  WBEmojiIcon(achievement.icon, size: 22),
             ),
             const SizedBox(width: WBSpace.md),
             Expanded(

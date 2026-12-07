@@ -7,6 +7,7 @@ import 'package:sqflite/sqflite.dart'
 import 'package:path/path.dart' as p;
 
 import '../../theme/wb_cinematic_tokens.dart';
+import '../../widgets/wb/wb_emoji_icon.dart';
 // ──────────────────────────────────────────────────────────────
 // Mondtagebuch – Weltenbibliothek Energie-Welt
 // Cinema-Stil: Sternenhimmel + astronomisch korrekte Mondphasen
@@ -1009,7 +1010,7 @@ class _CountdownTile extends StatelessWidget {
       ),
       child: Row(
         children: [
-          Text(icon, style: const TextStyle(fontSize: 16)),
+          WBEmojiIcon(icon, size: 16),
           const SizedBox(width: 8),
           Expanded(
             child: Column(
@@ -1115,8 +1116,7 @@ class _EntryCard extends StatelessWidget {
                 color: accent.withValues(alpha: 0.12),
                 border: Border.all(color: accent.withValues(alpha: 0.2)),
               ),
-              child: Text(_phaseIcon(entry.moonPhasePct),
-                  style: const TextStyle(fontSize: 22)),
+              child: WBEmojiIcon(_phaseIcon(entry.moonPhasePct), size: 22),
             ),
             const SizedBox(width: 12),
             Expanded(

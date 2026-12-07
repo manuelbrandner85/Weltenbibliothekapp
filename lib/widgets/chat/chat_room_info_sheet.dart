@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../services/chat/presence_service.dart';
+import '../wb/wb_emoji_icon.dart';
 
 /// BottomSheet mit Kontext-Info zu einem Chat-Raum:
 /// - Name + Icon
@@ -70,7 +71,7 @@ class ChatRoomInfoSheet extends StatelessWidget {
             const SizedBox(height: 14),
             Row(
               children: [
-                Text(roomIcon, style: const TextStyle(fontSize: 28)),
+                WBEmojiIcon(roomIcon, size: 28),
                 const SizedBox(width: 10),
                 Expanded(
                   child: Text(

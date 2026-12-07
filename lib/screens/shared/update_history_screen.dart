@@ -12,6 +12,7 @@ import '../../theme/wb_cinematic_tokens.dart';
 import '../../widgets/cinematic/wb_glass_app_bar.dart';
 import '../../widgets/cinematic/wb_vignette.dart';
 import '../../utils/changelog_translator.dart';
+import '../../widgets/wb/wb_emoji_icon.dart';
 
 class UpdateHistoryScreen extends StatefulWidget {
   const UpdateHistoryScreen({super.key});
@@ -407,7 +408,7 @@ class _FriendlyChangelogCompact extends StatelessWidget {
               padding: const EdgeInsets.only(top: 2, bottom: 4),
               child: Row(
                 children: [
-                  Text(cat.emoji, style: const TextStyle(fontSize: 12)),
+                  WBEmojiIcon(cat.emoji, size: 12),
                   const SizedBox(width: 5),
                   Text(
                     cat.title,

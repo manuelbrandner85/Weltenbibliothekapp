@@ -4,6 +4,7 @@
 // 12 Pearson-Archetypen. Dominanter Archetyp = höchster Score.
 
 import 'package:flutter/material.dart';
+import '../../../widgets/wb/wb_emoji_icon.dart';
 
 // dart2js-Bug-Workaround: Named/positional Records kompilieren nicht zuverlaessig.
 class _Archetype {
@@ -389,7 +390,7 @@ class _ArchetypeQuizScreenState extends State<ArchetypeQuizScreen> {
           ),
           child: Column(
             children: [
-              Text(dominant.emoji, style: const TextStyle(fontSize: 72)),
+              WBEmojiIcon(dominant.emoji, size: 72),
               const SizedBox(height: 8),
               const Text('DEIN DOMINANTER ARCHETYP',
                   style: TextStyle(
@@ -476,7 +477,7 @@ class _ArchetypeQuizScreenState extends State<ArchetypeQuizScreen> {
         border: Border.all(color: a.color.withValues(alpha: 0.4)),
       ),
       child: Row(children: [
-        Text(a.emoji, style: const TextStyle(fontSize: 28)),
+        WBEmojiIcon(a.emoji, size: 28),
         const SizedBox(width: 12),
         Expanded(
           child: Column(

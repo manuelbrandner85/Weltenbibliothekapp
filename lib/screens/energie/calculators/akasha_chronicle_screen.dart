@@ -26,6 +26,7 @@ import '../../../widgets/cinematic/wb_glass_app_bar.dart';
 import '../../../widgets/cinematic/wb_vignette.dart';
 
 import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
+import '../../../widgets/wb/wb_emoji_icon.dart';
 
 class AkashaChronicleScreen extends StatefulWidget {
   const AkashaChronicleScreen({super.key});
@@ -541,8 +542,7 @@ class _AkashaChronicleScreenState extends State<AkashaChronicleScreen>
                                     color: sel ? c.color : Colors.transparent),
                               ),
                               child: Row(children: [
-                                Text(c.emoji,
-                                    style: const TextStyle(fontSize: 14)),
+                                WBEmojiIcon(c.emoji, size: 14),
                                 const SizedBox(width: 4),
                                 Text(c.label,
                                     style: TextStyle(

@@ -20,6 +20,7 @@ import '../services/leaderboard_service.dart';
 import '../services/reward_service.dart';
 import '../services/daily_knowledge_service.dart';
 import '../config/enhanced_app_themes.dart'; // 🎨 NEW
+import '../widgets/wb/wb_emoji_icon.dart';
 // 📱 NEW
 // ✨ NEW
 
@@ -344,7 +345,7 @@ class _EnhancedProfileScreenState extends State<EnhancedProfileScreen> {
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          Text(icon, style: const TextStyle(fontSize: 32)),
+          WBEmojiIcon(icon, size: 32),
           const SizedBox(height: 8),
           Text(
             value,
@@ -431,7 +432,7 @@ class _EnhancedProfileScreenState extends State<EnhancedProfileScreen> {
               color: _getRarityColor(achievement.rarity).withValues(alpha: 0.2),
               borderRadius: BorderRadius.circular(12),
             ),
-            child: Text(achievement.icon, style: const TextStyle(fontSize: 32)),
+            child: WBEmojiIcon(achievement.icon, size: 32),
           ),
 
           const SizedBox(width: 16),
@@ -541,7 +542,7 @@ class _EnhancedProfileScreenState extends State<EnhancedProfileScreen> {
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          Text(reward.icon, style: const TextStyle(fontSize: 32)),
+          WBEmojiIcon(reward.icon, size: 32),
           const SizedBox(height: 8),
           Text(
             reward.title,

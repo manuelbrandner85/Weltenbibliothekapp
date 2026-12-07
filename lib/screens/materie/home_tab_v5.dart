@@ -600,10 +600,7 @@ class _MaterieHomeTabV5State extends State<MaterieHomeTabV5>
             ],
           ),
           child: Center(
-            child: Text(
-              _profile?.avatarEmoji ?? '🌍',
-              style: const TextStyle(fontSize: 24),
-            ),
+            child: WBEmojiIcon(_profile?.avatarEmoji ?? '🌍', size: 24),
           ),
         ),
       ),

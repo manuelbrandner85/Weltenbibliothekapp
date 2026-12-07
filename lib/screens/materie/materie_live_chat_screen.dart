@@ -96,6 +96,7 @@ import '../../widgets/chat_animated_background.dart';
 import '../../widgets/live_room_banner.dart';
 import '../../theme/wb_cinematic_tokens.dart';
 import '../../widgets/cinematic/wb_glass_app_bar.dart';
+import '../../widgets/wb/wb_emoji_icon.dart';
 
 /// MATERIE-WELT LIVE-CHAT - Cloudflare Edition
 class MaterieLiveChatScreen extends StatefulWidget {
@@ -1682,10 +1683,7 @@ class _MaterieLiveChatScreenState extends State<MaterieLiveChatScreen>
               Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Text(
-                    _materieRooms[_selectedRoom]?['icon'] ?? '💬',
-                    style: const TextStyle(fontSize: 18),
-                  ),
+                  WBEmojiIcon(_materieRooms[_selectedRoom]?['icon'] ?? '💬', size: 18),
                   const SizedBox(width: 8),
                   Flexible(
                     child: Text(
@@ -2161,8 +2159,7 @@ class _MaterieLiveChatScreenState extends State<MaterieLiveChatScreen>
                     Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        Text(roomData['icon'] ?? '💬',
-                            style: TextStyle(fontSize: isSelected ? 16 : 14)),
+                        WBEmojiIcon(roomData['icon'] ?? '💬', size: isSelected ? 16 : 14),
                         const SizedBox(width: 5),
                         Text(
                           (roomData['name'] as String)
@@ -3749,8 +3746,7 @@ class _MaterieLiveChatScreenState extends State<MaterieLiveChatScreen>
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Text(roomData['icon'] ?? '💬',
-                  style: const TextStyle(fontSize: 48)),
+              WBEmojiIcon(roomData['icon'] ?? '💬', size: 48),
               const SizedBox(height: 10),
               Text(
                 roomData['name'] ?? roomId,

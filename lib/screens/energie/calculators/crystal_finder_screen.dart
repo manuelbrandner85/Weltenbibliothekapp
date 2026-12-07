@@ -12,6 +12,7 @@ import '../../../widgets/cinematic/wb_glass_app_bar.dart';
 import '../../../widgets/cinematic/wb_vignette.dart';
 import '../../../theme/wb_cinematic_tokens.dart';
 import 'crystal_ritual_screen.dart';
+import '../../../widgets/wb/wb_emoji_icon.dart';
 
 class CrystalFinderScreen extends StatefulWidget {
   const CrystalFinderScreen({super.key});
@@ -186,7 +187,7 @@ class _CrystalFinderScreenState extends State<CrystalFinderScreen> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(emoji, style: const TextStyle(fontSize: 22)),
+                      WBEmojiIcon(emoji, size: 22),
                       const SizedBox(height: 4),
                       Text(label,
                           style: const TextStyle(
@@ -370,7 +371,7 @@ class _CrystalFinderScreenState extends State<CrystalFinderScreen> {
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      Text(emoji, style: const TextStyle(fontSize: 30)),
+                      WBEmojiIcon(emoji, size: 30),
                       const SizedBox(height: 6),
                       Text(name,
                           style: const TextStyle(
@@ -507,7 +508,7 @@ class _CrystalFinderScreenState extends State<CrystalFinderScreen> {
                             fontWeight: FontWeight.w900)),
                   ),
                   const SizedBox(width: 10),
-                  Text(c.emoji, style: const TextStyle(fontSize: 24)),
+                  WBEmojiIcon(c.emoji, size: 24, art: c.art),
                   const SizedBox(width: 8),
                   Expanded(
                     child: Column(

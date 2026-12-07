@@ -18,6 +18,7 @@ import '../../theme/wb_cinematic_tokens.dart';
 import '../../widgets/cinematic/wb_ambient_particles.dart';
 import '../../widgets/cinematic/wb_glass_app_bar.dart';
 import '../../widgets/cinematic/wb_vignette.dart';
+import '../../widgets/wb/wb_emoji_icon.dart';
 
 // ---------------------------------------------------------------------------
 // Domain models
@@ -742,7 +743,7 @@ class _LastResultPill extends StatelessWidget {
             child: Row(
               mainAxisSize: MainAxisSize.min,
               children: <Widget>[
-                Text(info.emoji, style: const TextStyle(fontSize: 16)),
+                WBEmojiIcon(info.emoji, size: 16),
                 const SizedBox(width: 8),
                 Text(
                   'Zuletzt: ${info.name} ($label)',
@@ -1026,10 +1027,7 @@ class _ResultView extends StatelessWidget {
                     ],
                   ),
                   alignment: Alignment.center,
-                  child: Text(
-                    info.emoji,
-                    style: const TextStyle(fontSize: 96),
-                  ),
+                  child: WBEmojiIcon(info.emoji, size: 96),
                 ),
               ),
             ),
@@ -1151,7 +1149,7 @@ class _AffinityBar extends StatelessWidget {
         children: <Widget>[
           Row(
             children: <Widget>[
-              Text(info.emoji, style: const TextStyle(fontSize: 16)),
+              WBEmojiIcon(info.emoji, size: 16),
               const SizedBox(width: 8),
               Expanded(
                 child: Text(

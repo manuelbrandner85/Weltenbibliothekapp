@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 import '../../services/cross_world_topics_service.dart';
+import '../../widgets/wb/wb_emoji_icon.dart';
 
 class VierLinsenScreen extends StatelessWidget {
   final CrossWorldTopic topic;
@@ -72,7 +73,7 @@ class VierLinsenScreen extends StatelessWidget {
   Widget _buildHeader() {
     return Column(
       children: [
-        Text(topic.emoji ?? '🔆', style: const TextStyle(fontSize: 48)),
+        WBEmojiIcon(topic.emoji ?? '🔆', size: 48),
         const SizedBox(height: 12),
         Text(
           topic.title,

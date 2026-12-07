@@ -11,6 +11,7 @@ import '../services/storage_service.dart';
 import '../widgets/wb_empty_state.dart';
 
 import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
+import '../widgets/wb/wb_emoji_icon.dart';
 
 class BookmarkCollectionsScreen extends StatefulWidget {
   const BookmarkCollectionsScreen({super.key});
@@ -318,8 +319,7 @@ class _CollectionCard extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text(collection.icon ?? '📁',
-                  style: const TextStyle(fontSize: 32)),
+              WBEmojiIcon(collection.icon ?? '📁', size: 32),
               Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -359,7 +359,7 @@ class _CollectionDetailScreen extends StatelessWidget {
         backgroundColor: Colors.transparent,
         title: Row(
           children: [
-            Text(collection.icon ?? '📁', style: const TextStyle(fontSize: 20)),
+            WBEmojiIcon(collection.icon ?? '📁', size: 20),
             const SizedBox(width: 8),
             Text(collection.name, style: const TextStyle(color: Colors.white)),
           ],

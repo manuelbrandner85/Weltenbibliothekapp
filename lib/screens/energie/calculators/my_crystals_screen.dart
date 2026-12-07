@@ -15,6 +15,7 @@ import '../../../widgets/cinematic/wb_vignette.dart';
 import 'crystal_ritual_screen.dart';
 
 import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
+import '../../../widgets/wb/wb_emoji_icon.dart';
 
 class MyCrystalsScreen extends StatefulWidget {
   const MyCrystalsScreen({super.key});
@@ -209,7 +210,7 @@ class _MyCrystalsScreenState extends State<MyCrystalsScreen> {
               border: Border.all(color: c.displayColor.withValues(alpha: 0.4)),
             ),
             child: Row(children: [
-              Text(c.emoji, style: const TextStyle(fontSize: 32)),
+              WBEmojiIcon(c.emoji, size: 32, art: c.art),
               const SizedBox(width: 12),
               Expanded(
                 child: Column(

@@ -93,6 +93,11 @@ def tick():
         if state["want"]:
             if not os.path.exists(state["want"]):
                 state["tries"] += 1
+                if state["tries"] == 12:  # cancelled once (stray Esc): try again
+                    log("RETRY " + state["want"])
+                    w = bpy.context.window_manager.windows[0]
+                    with bpy.context.temp_override(window=w, screen=w.screen):
+                        bpy.ops.render.render("INVOKE_DEFAULT", animation=True)
                 if state["tries"] > 40:
                     log("STOPPED " + state["want"])
                     return None

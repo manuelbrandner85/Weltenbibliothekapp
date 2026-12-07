@@ -5,6 +5,7 @@ import '../../widgets/cinematic/wb_glass_app_bar.dart';
 import '../../widgets/cinematic/wb_vignette.dart';
 
 import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
+import '../../widgets/wb/wb_emoji_icon.dart';
 
 /// 🔔 Push Preferences Screen
 ///
@@ -292,7 +293,7 @@ class _PushPreferencesScreenState extends State<PushPreferencesScreen> {
         padding: const EdgeInsets.symmetric(vertical: WbDesign.space8),
         child: Row(
           children: [
-            Text(icon, style: const TextStyle(fontSize: 22)),
+            WBEmojiIcon(icon, size: 22),
             const SizedBox(width: WbDesign.space12),
             Expanded(
               child: Column(

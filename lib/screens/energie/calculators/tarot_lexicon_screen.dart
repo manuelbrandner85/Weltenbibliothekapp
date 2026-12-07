@@ -11,6 +11,8 @@ import '../../../theme/wb_cinematic_tokens.dart';
 import '../../../widgets/cinematic/wb_ambient_particles.dart';
 import '../../../widgets/cinematic/wb_glass_app_bar.dart';
 import '../../../widgets/cinematic/wb_vignette.dart';
+import '../../../widgets/wb/wb_tarot_card.dart';
+import '../../../widgets/wb/wb_emoji_icon.dart';
 
 // Wir spiegeln die Major-Arcana hier als TarotCard-Liste, damit das
 // Lexikon ohne Refactor des bestehenden tarot_oracle_screen funktioniert.
@@ -424,7 +426,7 @@ class _TarotLexiconScreenState extends State<TarotLexiconScreen> {
             ),
             child: Row(
               children: [
-                Text(c.emoji, style: const TextStyle(fontSize: 32)),
+                WBTarotCard(c.fullId, height: 84, fallback: WBEmojiIcon(c.emoji, size: 32)),
                 const SizedBox(width: 14),
                 Expanded(
                   child: Column(
@@ -522,7 +524,7 @@ class _CardDetailSheet extends StatelessWidget {
                 ),
                 const SizedBox(height: 20),
                 Center(
-                  child: Text(card.emoji, style: const TextStyle(fontSize: 70)),
+                  child: WBTarotCard(card.fullId, height: 300, semanticLabel: card.name, fallback: WBEmojiIcon(card.emoji, size: 70)),
                 ),
                 const SizedBox(height: 16),
                 Center(

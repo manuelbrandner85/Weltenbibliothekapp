@@ -10,6 +10,7 @@ import '../services/haptic_service.dart';
 import '../theme/wb_cinematic_tokens.dart';
 import '../widgets/cinematic/wb_glass_app_bar.dart';
 import '../widgets/cinematic/wb_vignette.dart';
+import '../widgets/wb/wb_emoji_icon.dart';
 
 class AchievementsScreen extends StatefulWidget {
   const AchievementsScreen({super.key});
@@ -141,10 +142,7 @@ class _AchievementsScreenState extends State<AchievementsScreen>
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    Text(
-                      _getCategoryIcon(category),
-                      style: const TextStyle(fontSize: 18),
-                    ),
+                    WBEmojiIcon(_getCategoryIcon(category), size: 18),
                     const SizedBox(width: 8),
                     Text(
                       _getCategoryName(category),
@@ -486,14 +484,7 @@ class _AchievementsScreenState extends State<AchievementsScreen>
                 ),
               ),
               child: Center(
-                child: Text(
-                  achievement.icon,
-                  style: TextStyle(
-                    fontSize: 40,
-                    color:
-                        isUnlocked ? null : Colors.white.withValues(alpha: 0.3),
-                  ),
-                ),
+                child: Opacity(opacity: isUnlocked ? 1 : 0.3, child: WBEmojiIcon(achievement.icon, size: 40)),
               ),
             ),
 
@@ -614,10 +605,7 @@ class _AchievementsScreenState extends State<AchievementsScreen>
         content: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Text(
-              achievement.icon,
-              style: const TextStyle(fontSize: 64),
-            ),
+            WBEmojiIcon(achievement.icon, size: 64),
             const SizedBox(height: 16),
             Text(
               achievement.name,

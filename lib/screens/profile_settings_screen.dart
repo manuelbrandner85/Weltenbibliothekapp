@@ -26,6 +26,7 @@ import '../services/gamification_service.dart';
 import '../widgets/cross_world_overview_card.dart';
 
 import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
+import '../widgets/wb/wb_emoji_icon.dart';
 
 /// **PROFIL-EINSTELLUNGEN**
 ///
@@ -681,8 +682,7 @@ class _ProfileSettingsScreenState extends State<ProfileSettingsScreen> {
                                     valueColor:
                                         AlwaysStoppedAnimation(Colors.white)),
                               )
-                            : Text(avatarEmoji,
-                                style: const TextStyle(fontSize: 28)),
+                            : WBEmojiIcon(avatarEmoji, size: 28),
                       ),
                     ),
                     Positioned(

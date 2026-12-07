@@ -10,6 +10,7 @@ import '../../services/wikimedia_service.dart';
 import '../../utils/map_clustering_helper.dart';
 import '../../widgets/wb_cached_image.dart';
 import '../../widgets/youtube_player_inline.dart';
+import '../../widgets/wb/wb_emoji_icon.dart';
 
 // dart2js-Bug-Workaround: Named Records kompilieren nicht zuverlaessig.
 class _CategoryInfo {
@@ -303,8 +304,7 @@ class _UrsprungMapTabState extends State<UrsprungMapTab>
                       child: Row(
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          Text(e.value.emoji,
-                              style: const TextStyle(fontSize: 13)),
+                          WBEmojiIcon(e.value.emoji, size: 13),
                           const SizedBox(width: 5),
                           Text(
                             e.value.label,

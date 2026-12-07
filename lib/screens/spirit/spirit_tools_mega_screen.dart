@@ -10,6 +10,7 @@ import '../../models/spirit_tools_models.dart';
 import '../../services/achievement_service.dart';
 import '../../theme/wb_cinematic_tokens.dart';
 import '../../widgets/cinematic/wb_glass_app_bar.dart';
+import '../../widgets/wb/wb_emoji_icon.dart';
 
 // ========================================
 // 📔 TRAUMTAGEBUCH SCREEN
@@ -307,11 +308,7 @@ class _RuneOracleScreenState extends State<RuneOracleScreen> {
                     children: [
                       Row(
                         children: [
-                          Text(
-                            rune.symbol,
-                            style: const TextStyle(
-                                fontSize: 40, color: Colors.white),
-                          ),
+                          WBEmojiIcon(rune.symbol, size: 40),
                           const SizedBox(width: 16),
                           Expanded(
                             child: Column(

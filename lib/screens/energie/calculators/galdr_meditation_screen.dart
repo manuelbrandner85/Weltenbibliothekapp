@@ -11,6 +11,7 @@ import '../../../widgets/cinematic/wb_ambient_particles.dart';
 import '../../../widgets/cinematic/wb_glass_app_bar.dart';
 import '../../../widgets/cinematic/wb_vignette.dart';
 import '../../../theme/wb_cinematic_tokens.dart';
+import '../../../widgets/wb/wb_emoji_icon.dart';
 
 class _GaldrRune {
   final String glyph;
@@ -241,8 +242,7 @@ class _GaldrMeditationScreenState extends State<GaldrMeditationScreen>
             border: Border.all(color: _gold.withValues(alpha: 0.3)),
           ),
           child: Row(children: [
-            Text(_selected.glyph,
-                style: const TextStyle(fontSize: 36, color: _gold)),
+            WBEmojiIcon(_selected.glyph, size: 36),
             const SizedBox(width: 14),
             Expanded(
               child: Column(
@@ -376,16 +376,7 @@ class _GaldrMeditationScreenState extends State<GaldrMeditationScreen>
                         ),
                       ),
                     ),
-                    Text(
-                      _selected.glyph,
-                      style: TextStyle(
-                        fontSize: 140 * s,
-                        color: Colors.white,
-                        shadows: [
-                          Shadow(color: _gold, blurRadius: 30),
-                        ],
-                      ),
-                    ),
+                    Text(_selected.glyph, style: TextStyle(fontSize: 140 * s, color: Colors.white, shadows: [Shadow(color: _gold, blurRadius: 30)])),
                   ],
                 ),
               );

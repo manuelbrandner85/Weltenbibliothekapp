@@ -7,6 +7,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../../services/streak_tracking_service.dart';
 import 'frequency_generator_screen.dart';
 import 'chakra_history_screen.dart';
+import '../../widgets/wb/wb_emoji_icon.dart';
 
 /// 💎 Chakra-Assessment — Fragebogen-basierte Energieanalyse
 class ChakraScanScreen extends StatefulWidget {
@@ -431,8 +432,7 @@ class _ChakraScanScreenState extends State<ChakraScanScreen>
                         color: color.withValues(alpha: 0.4), width: 2),
                   ),
                   child: Center(
-                    child: Text(chakra['emoji'] as String,
-                        style: const TextStyle(fontSize: 32)),
+                    child: WBEmojiIcon(chakra['emoji'] as String, size: 32),
                   ),
                 ),
                 const SizedBox(height: 24),
@@ -812,8 +812,7 @@ class _ChakraResultCardState extends State<_ChakraResultCard> {
               padding: const EdgeInsets.all(14),
               child: Row(
                 children: [
-                  Text(s.chakra['emoji'] as String,
-                      style: const TextStyle(fontSize: 24)),
+                  WBEmojiIcon(s.chakra['emoji'] as String, size: 24),
                   const SizedBox(width: 12),
                   Expanded(
                     child: Column(

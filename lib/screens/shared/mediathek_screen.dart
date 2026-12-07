@@ -9,6 +9,7 @@ import 'package:youtube_player_flutter/youtube_player_flutter.dart';
 import '../../services/archive_video_service.dart';
 
 import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
+import '../../widgets/wb/wb_emoji_icon.dart';
 // ── Category chip definition (no Record types) ──────────────────────────────
 
 class _CategoryChip {
@@ -306,7 +307,7 @@ class _MediathekScreenState extends State<MediathekScreen> {
           mainAxisSize: MainAxisSize.min,
           children: [
             if (emoji != null) ...[
-              Text(emoji, style: const TextStyle(fontSize: 12)),
+              WBEmojiIcon(emoji, size: 12),
               const SizedBox(width: 4),
             ],
             Text(

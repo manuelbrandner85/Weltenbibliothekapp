@@ -5,6 +5,7 @@
 import 'package:flutter/material.dart';
 
 import '../services/ambient_service.dart';
+import 'wb/wb_emoji_icon.dart';
 
 class DailyPathWidget extends StatefulWidget {
   const DailyPathWidget({super.key});
@@ -122,8 +123,7 @@ class _DailyPathWidgetState extends State<DailyPathWidget> {
               ),
               child: Row(
                 children: [
-                  Text(_weatherIcon(cond),
-                      style: const TextStyle(fontSize: 22)),
+                  WBEmojiIcon(_weatherIcon(cond), size: 22),
                   const SizedBox(width: 10),
                   Expanded(
                     child: Text(
@@ -265,7 +265,7 @@ class _ActivityCard extends StatelessWidget {
           children: [
             Row(
               children: [
-                Text(activity.icon, style: const TextStyle(fontSize: 20)),
+                WBEmojiIcon(activity.icon, size: 20),
                 const SizedBox(width: 8),
                 Expanded(
                   child: Text(

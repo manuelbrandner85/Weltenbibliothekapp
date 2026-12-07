@@ -98,6 +98,7 @@ import '../../widgets/live/message_bar_v2.dart';
 import '../live/live_replay_library_screen.dart';
 import '../../theme/wb_cinematic_tokens.dart';
 import '../../widgets/cinematic/wb_glass_app_bar.dart';
+import '../../widgets/wb/wb_emoji_icon.dart';
 // 📷 Image Picker
 
 /// ✅ EINFACHER ENERGIE LIVE CHAT - MIT ALLEN 11 FEATURES!
@@ -1555,10 +1556,7 @@ class _EnergieLiveChatScreenState extends State<EnergieLiveChatScreen>
         backgroundColor: const Color(0xFF1A1A2E),
         title: Row(
           children: [
-            Text(
-              room['icon'],
-              style: const TextStyle(fontSize: 32),
-            ),
+            WBEmojiIcon(room['icon'], size: 32),
             const SizedBox(width: 12),
             Expanded(
               child: Column(
@@ -1661,7 +1659,7 @@ class _EnergieLiveChatScreenState extends State<EnergieLiveChatScreen>
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(icon, style: const TextStyle(fontSize: 20)),
+          WBEmojiIcon(icon, size: 20),
           const SizedBox(width: 12),
           Expanded(
             child: Column(
@@ -1725,10 +1723,7 @@ class _EnergieLiveChatScreenState extends State<EnergieLiveChatScreen>
               Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Text(
-                    _rooms[_selectedRoom]?['icon'] ?? '💬',
-                    style: const TextStyle(fontSize: 18),
-                  ),
+                  WBEmojiIcon(_rooms[_selectedRoom]?['icon'] ?? '💬', size: 18),
                   const SizedBox(width: 8),
                   Flexible(
                     child: Text(
@@ -3771,7 +3766,7 @@ class _EnergieLiveChatScreenState extends State<EnergieLiveChatScreen>
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Text(room['icon'] ?? '💬', style: const TextStyle(fontSize: 48)),
+              WBEmojiIcon(room['icon'] ?? '💬', size: 48),
               const SizedBox(height: 10),
               Text(
                 room['name'] ?? roomId,
@@ -4973,8 +4968,7 @@ class _EnergieLiveChatScreenState extends State<EnergieLiveChatScreen>
                     Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        Text(room['icon'] ?? '💬',
-                            style: TextStyle(fontSize: isSelected ? 16 : 14)),
+                        WBEmojiIcon(room['icon'] ?? '💬', size: isSelected ? 16 : 14),
                         const SizedBox(width: 5),
                         Text(
                           (room['name'] as String)

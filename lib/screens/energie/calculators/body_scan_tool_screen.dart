@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
+import '../../../widgets/wb/wb_emoji_icon.dart';
 // ─────────────────────────────────────────────────────────────────────────────
 // BodyScanToolScreen – 3 Tabs
 //   Tab 0: Scan    (Symptome wählen → Chakra-Score berechnen)
@@ -1051,8 +1052,7 @@ class _InfoTab extends StatelessWidget {
                     border: Border.all(color: color),
                   ),
                   alignment: Alignment.center,
-                  child: Text(c['emoji'] as String,
-                      style: const TextStyle(fontSize: 22)),
+                  child: WBEmojiIcon(c['emoji'] as String, size: 22),
                 ),
                 const SizedBox(width: 12),
                 Expanded(

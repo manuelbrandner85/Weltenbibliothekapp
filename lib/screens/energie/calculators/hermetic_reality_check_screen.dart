@@ -6,6 +6,7 @@
 // Gesetzmäßigkeit + konkretem Praxis-Vorschlag.
 
 import 'package:flutter/material.dart';
+import '../../../widgets/wb/wb_emoji_icon.dart';
 
 class _HermeticCheck {
   final String prinzip;
@@ -275,7 +276,7 @@ class _HermeticRealityCheckScreenState
         children: [
           Row(
             children: [
-              Text(c.emoji, style: const TextStyle(fontSize: 22)),
+              WBEmojiIcon(c.emoji, size: 22),
               const SizedBox(width: 8),
               Text(
                 c.prinzip,
@@ -431,7 +432,7 @@ class _HermeticRealityCheckScreenState
         children: [
           Row(
             children: [
-              Text(c.emoji, style: const TextStyle(fontSize: 28)),
+              WBEmojiIcon(c.emoji, size: 28),
               const SizedBox(width: 10),
               Expanded(
                 child: Column(

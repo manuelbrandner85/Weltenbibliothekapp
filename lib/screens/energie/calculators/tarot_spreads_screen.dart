@@ -6,6 +6,8 @@
 import 'dart:math';
 
 import 'package:flutter/material.dart';
+import '../../../widgets/wb/wb_tarot_card.dart';
+import '../../../widgets/wb/wb_emoji_icon.dart';
 
 class TarotSpreadsScreen extends StatefulWidget {
   const TarotSpreadsScreen({super.key});
@@ -157,7 +159,7 @@ class _TarotSpreadsScreenState extends State<TarotSpreadsScreen> {
           child: Padding(
             padding: const EdgeInsets.all(14),
             child: Row(children: [
-              Text(s.emoji, style: const TextStyle(fontSize: 32)),
+              WBEmojiIcon(s.emoji, size: 32),
               const SizedBox(width: 14),
               Expanded(
                 child: Column(
@@ -252,7 +254,7 @@ class _SpreadViewState extends State<_SpreadView> {
           onPressed: widget.onBack,
         ),
         title: Row(children: [
-          Text(widget.spread.emoji, style: const TextStyle(fontSize: 22)),
+          WBEmojiIcon(widget.spread.emoji, size: 22),
           const SizedBox(width: 10),
           Text(widget.spread.name,
               style:
@@ -285,7 +287,7 @@ class _SpreadViewState extends State<_SpreadView> {
               border: Border.all(color: _accent.withValues(alpha: 0.4)),
             ),
             child: Row(children: [
-              Container(
+              WBTarotCard('major_${c.number}', height: 104, semanticLabel: c.name, fallback: Container(
                 width: 64,
                 height: 96,
                 alignment: Alignment.center,
@@ -298,8 +300,8 @@ class _SpreadViewState extends State<_SpreadView> {
                   borderRadius: BorderRadius.circular(8),
                   border: Border.all(color: Colors.amber, width: 1.5),
                 ),
-                child: Text(c.emoji, style: const TextStyle(fontSize: 32)),
-              ),
+                child: WBEmojiIcon(c.emoji, size: 32),
+              )),
               const SizedBox(width: 14),
               Expanded(
                 child: Column(

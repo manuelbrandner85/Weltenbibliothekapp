@@ -16,6 +16,7 @@ import 'advanced_search_delegate.dart';
 import '../../widgets/cinematic/wb_glass_app_bar.dart';
 
 import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
+import '../../widgets/wb/wb_emoji_icon.dart';
 // ─────────────────────────────────────────────────────────────────────────────
 // CINEMATIC WISSEN-TAB  ·  Weltenbibliothek
 // ─────────────────────────────────────────────────────────────────────────────
@@ -666,8 +667,7 @@ class _UnifiedKnowledgeTabState extends State<UnifiedKnowledgeTab>
                 children: [
                   Row(
                     children: [
-                      Text(t.emoji ?? '🔆',
-                          style: const TextStyle(fontSize: 22)),
+                      WBEmojiIcon(t.emoji ?? '🔆', size: 22),
                       const Spacer(),
                       // Four small world dots hint at the four lenses.
                       ...[

@@ -787,10 +787,7 @@ class _EnergieHomeTabV5State extends State<EnergieHomeTabV5>
             ],
           ),
           child: Center(
-            child: Text(
-              _profile?.avatarEmoji ?? '✨',
-              style: const TextStyle(fontSize: 24),
-            ),
+            child: WBEmojiIcon(_profile?.avatarEmoji ?? '✨', size: 24),
           ),
         ),
       ),
@@ -1342,7 +1339,7 @@ class _EnergieHomeTabV5State extends State<EnergieHomeTabV5>
   Widget _sunRow(String emoji, String label, String value) {
     return Row(
       children: [
-        Text(emoji, style: const TextStyle(fontSize: 12)),
+        WBEmojiIcon(emoji, size: 12),
         const SizedBox(width: 4),
         Text(
           label,
@@ -1499,10 +1496,7 @@ class _EnergieHomeTabV5State extends State<EnergieHomeTabV5>
                     animation: _orbitCtrl,
                     builder: (_, __) => Transform.rotate(
                       angle: _orbitCtrl.value * math.pi * 2 * 0.1,
-                      child: Text(
-                        _moonEmoji,
-                        style: TextStyle(fontSize: 36 + _auraCtrl.value * 4),
-                      ),
+                      child: WBEmojiIcon(_moonEmoji, size: 36 + _auraCtrl.value * 4),
                     ),
                   ),
                   const SizedBox(width: 14),

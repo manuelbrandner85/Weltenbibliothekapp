@@ -21,6 +21,7 @@ import '../../../widgets/cinematic/wb_glass_app_bar.dart';
 import '../../../widgets/cinematic/wb_vignette.dart';
 
 import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
+import '../../../widgets/wb/wb_emoji_icon.dart';
 
 class EuParliamentTrackerScreen extends StatefulWidget {
   const EuParliamentTrackerScreen({super.key});
@@ -528,7 +529,7 @@ class _EuParliamentTrackerScreenState extends State<EuParliamentTrackerScreen>
                   ? (value > 0 ? Colors.green : Colors.red)
                   : Colors.white12),
         ),
-        child: Text(emoji, style: const TextStyle(fontSize: 14)),
+        child: WBEmojiIcon(emoji, size: 14),
       ),
     );
   }

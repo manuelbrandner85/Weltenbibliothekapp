@@ -10,6 +10,7 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_tts/flutter_tts.dart';
+import '../../../widgets/wb/wb_emoji_icon.dart';
 
 class _Meditation {
   final String emoji;
@@ -258,7 +259,7 @@ class _AudioMeditationScreenState extends State<AudioMeditationScreen> {
                   padding: const EdgeInsets.all(14),
                   child: Row(
                     children: [
-                      Text(m.emoji, style: const TextStyle(fontSize: 36)),
+                      WBEmojiIcon(m.emoji, size: 36),
                       const SizedBox(width: 14),
                       Expanded(
                         child: Column(
@@ -318,7 +319,7 @@ class _AudioMeditationScreenState extends State<AudioMeditationScreen> {
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      Text(m.emoji, style: const TextStyle(fontSize: 80)),
+                      WBEmojiIcon(m.emoji, size: 80),
                       const SizedBox(height: 18),
                       Text(
                         'Schritt ${_stepIdx + 1} / ${m.script.length}',

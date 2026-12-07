@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
+import '../../../widgets/wb/wb_emoji_icon.dart';
 // ─────────────────────────────────────────────────────────────────────────────
 // ShamanicJourneyToolScreen – 3 Tabs
 //   Tab 0: Neu        (Reise starten: Guide wählen, Intention, Timer, Journal)
@@ -1924,7 +1925,7 @@ class _DrumLibraryTab extends StatelessWidget {
                 color: const Color(0xFF8E5AE2).withValues(alpha: 0.3)),
           ),
           child: Row(children: [
-            Text(d.emoji, style: const TextStyle(fontSize: 30)),
+            WBEmojiIcon(d.emoji, size: 30),
             const SizedBox(width: 14),
             Expanded(
               child: Column(
@@ -2143,7 +2144,7 @@ class _PowerAnimalsTab extends StatelessWidget {
             builder: (_) => Padding(
               padding: const EdgeInsets.all(24),
               child: Column(mainAxisSize: MainAxisSize.min, children: [
-                Text(a.emoji, style: const TextStyle(fontSize: 72)),
+                WBEmojiIcon(a.emoji, size: 72),
                 const SizedBox(height: 12),
                 Text(a.name,
                     style: const TextStyle(
@@ -2177,7 +2178,7 @@ class _PowerAnimalsTab extends StatelessWidget {
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                Text(a.emoji, style: const TextStyle(fontSize: 32)),
+                WBEmojiIcon(a.emoji, size: 32),
                 const SizedBox(height: 6),
                 Text(a.name,
                     style: const TextStyle(

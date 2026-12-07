@@ -7,6 +7,7 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_tts/flutter_tts.dart';
+import '../../../widgets/wb/wb_emoji_icon.dart';
 
 // dart2js-Bug-Workaround: Named Records kompilieren nicht zuverlaessig.
 class _BodyScanStep {
@@ -246,7 +247,7 @@ class _AudioBodyScanScreenState extends State<AudioBodyScanScreen> {
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      Text(s.emoji, style: const TextStyle(fontSize: 96)),
+                      WBEmojiIcon(s.emoji, size: 96),
                       const SizedBox(height: 18),
                       Text(s.body,
                           textAlign: TextAlign.center,
