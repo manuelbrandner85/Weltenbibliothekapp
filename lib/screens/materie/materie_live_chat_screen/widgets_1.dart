@@ -273,7 +273,7 @@ extension _Widgets1 on _MaterieLiveChatScreenState {
             }
             // Feature #17: generate smart reply suggestions
             if (mounted) {
-              setState(() => _smartReplies = _generateSmartReplies(text));
+              setState(() => _smartReplies = _MaterieLiveChatScreenState._generateSmartReplies(text));
             }
           }
           _scrollToBottomIfAtEnd();
