@@ -41,8 +41,8 @@ class TextAnalysis {
         if (m is Map &&
             _plain('${m['quote'] ?? ''}').isNotEmpty &&
             text.contains(_plain('${m['quote']}')))
-          TextMeans('${m['name'] ?? ''}', '${m['quote']}',
-              '${m['effect'] ?? ''}'),
+          TextMeans(
+              '${m['name'] ?? ''}', '${m['quote']}', '${m['effect'] ?? ''}'),
     ]);
   }
 }
@@ -224,7 +224,8 @@ class _PropagandaCompareScreenState extends State<PropagandaCompareScreen> {
           ])),
           if (_error != null)
             _card(Text(_error!,
-                style: const TextStyle(color: Color(0xFFFFB4A9), fontSize: 15))),
+                style:
+                    const TextStyle(color: Color(0xFFFFB4A9), fontSize: 15))),
           if (_difference.isNotEmpty && _results.length == 2)
             _card(Text(_difference,
                 style:

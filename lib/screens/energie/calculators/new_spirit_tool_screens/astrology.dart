@@ -573,8 +573,7 @@ class _AstrologyCalculatorScreenState extends State<AstrologyCalculatorScreen> {
             const SizedBox(height: 16),
             _buildHoroscopeSection('Karriere', _todayHoroscope!['career']!),
             const SizedBox(height: 16),
-            _buildHoroscopeSection(
-                'Gesundheit', _todayHoroscope!['health']!),
+            _buildHoroscopeSection('Gesundheit', _todayHoroscope!['health']!),
           ],
         ),
       ),

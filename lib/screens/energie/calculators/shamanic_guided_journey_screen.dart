@@ -722,8 +722,8 @@ class _ShamanicGuidedJourneyScreenState
               onPressed: _save,
               icon: const Icon(Icons.bookmark_added_rounded, size: 18),
               label: const Text('In Akasha speichern',
-                  style: TextStyle(
-                      fontWeight: FontWeight.bold, letterSpacing: 0)),
+                  style:
+                      TextStyle(fontWeight: FontWeight.bold, letterSpacing: 0)),
               style: ElevatedButton.styleFrom(
                 backgroundColor: _gold,
                 foregroundColor: Colors.black,

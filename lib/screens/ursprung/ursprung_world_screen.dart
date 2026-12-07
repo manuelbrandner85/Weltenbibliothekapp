@@ -119,7 +119,6 @@ class _UrsprungWorldScreenState extends ConsumerState<UrsprungWorldScreen>
         ),
         body: Stack(
           children: [
-
             // Ambient particles
             const Positioned.fill(
               child: WBAmbientParticles(world: WBWorld.ursprung, count: 35),

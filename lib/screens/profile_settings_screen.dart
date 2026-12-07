@@ -310,8 +310,7 @@ class _ProfileSettingsScreenState extends State<ProfileSettingsScreen> {
                         const SizedBox(height: 32),
 
                         // A2: CROSS-WORLD-UEBERSICHT
-                        _buildSectionHeader(
-                            'Welten-Fortschritt', Colors.amber),
+                        _buildSectionHeader('Welten-Fortschritt', Colors.amber),
                         const SizedBox(height: 12),
                         const CrossWorldOverviewCard(),
                         for (final w in const [
@@ -324,8 +323,8 @@ class _ProfileSettingsScreenState extends State<ProfileSettingsScreen> {
                             accent: context.wb.palette(w).primary,
                             link: WBTodayLink(
                               icon: Icons.insights_rounded,
-                              label: w.name[0].toUpperCase() +
-                                  w.name.substring(1),
+                              label:
+                                  w.name[0].toUpperCase() + w.name.substring(1),
                               sub: 'Stufe, Beiträge und Tage in Folge',
                               onTap: () => Navigator.push<void>(
                                 context,
@@ -368,8 +367,7 @@ class _ProfileSettingsScreenState extends State<ProfileSettingsScreen> {
                         const SizedBox(height: 32),
 
                         // 🛡️ D3 Privacy-Mode für OSINT-Tools
-                        _buildSectionHeader(
-                            'Privacy', const Color(0xFF00D4AA)),
+                        _buildSectionHeader('Privacy', const Color(0xFF00D4AA)),
                         const SizedBox(height: 12),
                         const _PrivacyModeCard(),
 
@@ -777,8 +775,7 @@ class _ProfileSettingsScreenState extends State<ProfileSettingsScreen> {
                   ),
                   if (_energieProfile!.birthTime != null) ...[
                     const SizedBox(height: 8),
-                    _buildInfoRow(
-                        'Geburtszeit', _energieProfile!.birthTime!),
+                    _buildInfoRow('Geburtszeit', _energieProfile!.birthTime!),
                   ],
                   const SizedBox(height: 8),
                   _buildInfoRow('Geburtsort', _energieProfile!.birthPlace),

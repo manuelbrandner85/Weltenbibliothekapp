@@ -546,8 +546,8 @@ class _PhotoProgressScreenState extends State<PhotoProgressScreen>
               onPressed: _requestAiReflection,
               icon: const Icon(Icons.auto_awesome_rounded),
               label: const Text('KI-Transformations-Reflexion',
-                  style: TextStyle(
-                      fontWeight: FontWeight.bold, letterSpacing: 0)),
+                  style:
+                      TextStyle(fontWeight: FontWeight.bold, letterSpacing: 0)),
               style: ElevatedButton.styleFrom(
                 backgroundColor: _accent,
                 foregroundColor: Colors.white,

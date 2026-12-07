@@ -118,7 +118,6 @@ class _MaterieWorldScreenState extends ConsumerState<MaterieWorldScreen>
         ),
         body: Stack(
           children: [
-
             // Ambient particles (Phase 6)
             const Positioned.fill(
               child: WBAmbientParticles(world: WBWorld.materie, count: 35),

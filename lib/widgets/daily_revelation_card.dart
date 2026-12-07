@@ -44,8 +44,7 @@ class DailyRevelationCard extends StatelessWidget {
     ),
     Principle(
       title: 'Resonanz',
-      body:
-          'Gleiche Frequenzen verstärken sich. Was du innerlich kultivierst, '
+      body: 'Gleiche Frequenzen verstärken sich. Was du innerlich kultivierst, '
           'zieht im Außen Entsprechendes an: Schwingung sucht Schwingung.',
     ),
     Principle(
@@ -96,8 +95,7 @@ class DailyRevelationCard extends StatelessWidget {
     ),
     Principle(
       title: 'Rede nie mehr als nötig',
-      body:
-          'Wer viel sagt, sagt Banales: und gibt Angriffsfläche. Schweigen '
+      body: 'Wer viel sagt, sagt Banales: und gibt Angriffsfläche. Schweigen '
           'wirkt machtvoller und lässt andere sich offenbaren.',
     ),
     Principle(
@@ -157,8 +155,7 @@ class DailyRevelationCard extends StatelessWidget {
     ),
     Principle(
       title: 'Das Gesetz der Verknappung von Lob',
-      body:
-          'Selten verteiltes Lob wiegt schwerer. Wer ständig lobt, entwertet '
+      body: 'Selten verteiltes Lob wiegt schwerer. Wer ständig lobt, entwertet '
           'die eigene Anerkennung.',
     ),
   ];

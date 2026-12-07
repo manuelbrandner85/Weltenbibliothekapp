@@ -1146,8 +1146,8 @@ class _VideoManagerTabState extends State<_VideoManagerTab> {
           ElevatedButton(
               onPressed: () => Navigator.pop(ctx, true),
               style: ElevatedButton.styleFrom(backgroundColor: Colors.red),
-              child: const Text('Löschen',
-                  style: TextStyle(color: Colors.white))),
+              child:
+                  const Text('Löschen', style: TextStyle(color: Colors.white))),
         ],
       ),
     );

@@ -541,8 +541,7 @@ class _BiorhythmScreenState extends State<BiorhythmScreen> {
           if (_biorhythm != null) ...[
             _buildRhythmCard('Physisch', _biorhythm!.physical, Colors.red),
             const SizedBox(height: 12),
-            _buildRhythmCard(
-                'Emotional', _biorhythm!.emotional, Colors.blue),
+            _buildRhythmCard('Emotional', _biorhythm!.emotional, Colors.blue),
             const SizedBox(height: 12),
             _buildRhythmCard(
                 'Intellektuell', _biorhythm!.intellectual, Colors.green),

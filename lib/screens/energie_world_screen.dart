@@ -142,7 +142,6 @@ class _EnergieWorldScreenState extends ConsumerState<EnergieWorldScreen>
         ),
         body: Stack(
           children: [
-
             // Ambient particles (Phase 6)
             const Positioned.fill(
               child: WBAmbientParticles(world: WBWorld.energie, count: 35),

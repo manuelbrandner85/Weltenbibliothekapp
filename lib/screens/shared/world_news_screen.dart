@@ -253,7 +253,8 @@ class _WorldNewsScreenState extends State<WorldNewsScreen> {
           )
         else
           for (final a in _articles)
-            _ArticleRow(article: a, accent: accent, onTap: () => _openArticle(a)),
+            _ArticleRow(
+                article: a, accent: accent, onTap: () => _openArticle(a)),
         const SizedBox(height: 28),
         const WbSectionHeader(label: 'Themen zum Nachforschen'),
         const SizedBox(height: 12),

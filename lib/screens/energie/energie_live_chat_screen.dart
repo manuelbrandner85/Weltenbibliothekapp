@@ -2421,8 +2421,7 @@ class _EnergieLiveChatScreenState extends State<EnergieLiveChatScreen>
           });
           ScaffoldMessenger.of(context).showSnackBar(
             const SnackBar(
-              content:
-                  Text('Löschen fehlgeschlagen. Bitte erneut versuchen.'),
+              content: Text('Löschen fehlgeschlagen. Bitte erneut versuchen.'),
               backgroundColor: Colors.red,
               duration: Duration(seconds: 3),
             ),

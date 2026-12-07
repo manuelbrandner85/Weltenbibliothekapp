@@ -1202,8 +1202,8 @@ class _AuditLogTabState extends State<_AuditLogTab> {
     final ok = await WorldAdminServiceV162.undoAuditEntry(entryId);
     if (mounted) {
       ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-        content: Text(
-            ok ? '↩️ Aktion rückgängig gemacht' : '❌ Undo fehlgeschlagen'),
+        content:
+            Text(ok ? '↩️ Aktion rückgängig gemacht' : '❌ Undo fehlgeschlagen'),
         backgroundColor: ok ? Colors.green : Colors.red,
       ));
       if (ok) _load();

@@ -589,8 +589,8 @@ class _PagePainter extends BoxPainter {
   @override
   void paint(Canvas canvas, Offset offset, ImageConfiguration configuration) {
     if (!WBMaterialImages.enabled) return;
-    canvas.drawRect(offset & configuration.size!,
-        Paint()..color = wbPageTone(world));
+    canvas.drawRect(
+        offset & configuration.size!, Paint()..color = wbPageTone(world));
   }
 }
 

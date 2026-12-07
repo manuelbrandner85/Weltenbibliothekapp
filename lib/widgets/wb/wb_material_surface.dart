@@ -16,7 +16,8 @@ class WBMaterialSurface extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => ConstrainedBox(
-        constraints: const BoxConstraints(minWidth: minSize, minHeight: minSize),
+        constraints:
+            const BoxConstraints(minWidth: minSize, minHeight: minSize),
         child: DecoratedBox(
           decoration: switch (material) {
             WBMaterial.brassFrame => const WBFrameDecoration(radius: 16),

@@ -1297,8 +1297,7 @@ class _AddCrystalDialogState extends State<_AddCrystalDialog> {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content:
-                Text('Etwas ist schiefgelaufen. Bitte erneut versuchen.'),
+            content: Text('Etwas ist schiefgelaufen. Bitte erneut versuchen.'),
             backgroundColor: Colors.red,
           ),
         );

@@ -25,8 +25,8 @@ class _Branch {
 
 const _vorhang = [
   _Branch('Machtpsychologie', 'Machtpsychologie', Icons.psychology_outlined),
-  _Branch('Manipulationserkennung', 'Manipulation erkennen',
-      Icons.shield_outlined),
+  _Branch(
+      'Manipulationserkennung', 'Manipulation erkennen', Icons.shield_outlined),
   _Branch('Verhandlung & Überzeugung', 'Verhandlung und Überzeugung',
       Icons.handshake_outlined),
   _Branch('Körpersprache & Nonverbales', 'Körpersprache',

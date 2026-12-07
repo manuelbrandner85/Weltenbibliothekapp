@@ -1461,8 +1461,7 @@ class _ReplayDetailScreenState extends State<_ReplayDetailScreen> {
       _positionTimer =
           Timer.periodic(const Duration(seconds: 5), (_) => _persistPosition());
     } catch (e) {
-      setState(
-          () => _videoError = 'Player nicht verfügbar: ${wbErrorText(e)}');
+      setState(() => _videoError = 'Player nicht verfügbar: ${wbErrorText(e)}');
     }
   }
 

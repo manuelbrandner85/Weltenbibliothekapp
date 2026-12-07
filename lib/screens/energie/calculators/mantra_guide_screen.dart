@@ -63,9 +63,7 @@ class _MantraGuideScreenState extends State<MantraGuideScreen>
             labelColor: Colors.white,
             unselectedLabelColor: Colors.white60,
             labelStyle: const TextStyle(
-                fontSize: 11.5,
-                fontWeight: FontWeight.w800,
-                letterSpacing: 0),
+                fontSize: 11.5, fontWeight: FontWeight.w800, letterSpacing: 0),
             tabs: const [
               Tab(text: 'Start'),
               Tab(text: 'Wirkung'),

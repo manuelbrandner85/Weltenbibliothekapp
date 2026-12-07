@@ -468,8 +468,8 @@ class _IChingOracleScreenState extends State<IChingOracleScreen>
               onPressed: _throwAll,
               icon: const Text('🪙', style: TextStyle(fontSize: 20)),
               label: const Text('Münzen werfen · 6 Linien',
-                  style: TextStyle(
-                      fontWeight: FontWeight.w800, letterSpacing: 0)),
+                  style:
+                      TextStyle(fontWeight: FontWeight.w800, letterSpacing: 0)),
               style: ElevatedButton.styleFrom(
                 backgroundColor: _accent,
                 foregroundColor: Colors.white,

@@ -101,7 +101,8 @@ class _WorldLearnHomeState extends State<WorldLearnHome> {
               world: widget.world,
               title: 'Dein Tag',
               children: [
-                DailyRevelationCard(world: widget.world, principle: widget.today),
+                DailyRevelationCard(
+                    world: widget.world, principle: widget.today),
                 const SizedBox(height: 14),
                 DailyPracticeCard(
                   world: widget.world,

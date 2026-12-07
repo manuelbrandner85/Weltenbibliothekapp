@@ -82,8 +82,7 @@ class _PollWidgetState extends State<PollWidget> {
         setState(() => _isVoting = false);
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content:
-                Text('Etwas ist schiefgelaufen. Bitte erneut versuchen.'),
+            content: Text('Etwas ist schiefgelaufen. Bitte erneut versuchen.'),
             backgroundColor: Colors.red,
           ),
         );
@@ -358,8 +357,7 @@ class _CreatePollDialogState extends State<CreatePollDialog> {
         setState(() => _isCreating = false);
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content:
-                Text('Etwas ist schiefgelaufen. Bitte erneut versuchen.'),
+            content: Text('Etwas ist schiefgelaufen. Bitte erneut versuchen.'),
             backgroundColor: Colors.red,
           ),
         );

@@ -118,7 +118,6 @@ class _VorhangWorldScreenState extends ConsumerState<VorhangWorldScreen>
         ),
         body: Stack(
           children: [
-
             // Ambient particles
             const Positioned.fill(
               child: WBAmbientParticles(world: WBWorld.vorhang, count: 35),

@@ -188,8 +188,7 @@ class _FrequencyAudioPlayerState extends State<FrequencyAudioPlayer>
 
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content:
-              Text('Frequenz-Session beendet (${widget.frequencyHz} Hz)'),
+          content: Text('Frequenz-Session beendet (${widget.frequencyHz} Hz)'),
           backgroundColor: Colors.green,
           duration: const Duration(seconds: 3),
         ),

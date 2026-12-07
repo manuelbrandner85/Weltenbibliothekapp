@@ -666,9 +666,7 @@ class _UrsprungLessonScreenState extends State<UrsprungLessonScreen> {
             label: const Text(
               'Erneut versuchen',
               style: TextStyle(
-                  color: _gold,
-                  fontWeight: FontWeight.w700,
-                  letterSpacing: 0),
+                  color: _gold, fontWeight: FontWeight.w700, letterSpacing: 0),
             ),
             style: OutlinedButton.styleFrom(
               side: BorderSide(color: _gold.withValues(alpha: 0.6)),

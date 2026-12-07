@@ -130,8 +130,7 @@ class _EnergieDayScreenState extends State<EnergieDayScreen> {
     final now = DateTime.now();
     String two(int n) => n.toString().padLeft(2, '0');
     final name = StorageService().getEnergieProfile()?.username ?? 'anon';
-    final seed =
-        '$name-${now.year}-${two(now.month)}-${two(now.day)}'.hashCode;
+    final seed = '$name-${now.year}-${two(now.month)}-${two(now.day)}'.hashCode;
     final all = [...tarotMajorArcana, ...tarotMinorArcana];
     final card = all[seed.abs() % all.length];
     final reversed = (seed >> 8).isOdd;

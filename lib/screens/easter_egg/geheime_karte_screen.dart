@@ -144,8 +144,7 @@ const List<_MysticPlace> _kPlaces = <_MysticPlace>[
     emoji: '🔺',
     name: 'Pyramiden von Gizeh',
     region: 'Aegypten',
-    description:
-        '2.3 Mio Steinblöcke über 2.5t - Bautechnik bis heute Rätsel',
+    description: '2.3 Mio Steinblöcke über 2.5t - Bautechnik bis heute Rätsel',
     lat: 29.9792,
     lng: 31.1342,
     category: _Category.antik,
@@ -173,8 +172,7 @@ const List<_MysticPlace> _kPlaces = <_MysticPlace>[
     emoji: '🗿',
     name: 'Göbekli Tepe',
     region: 'Türkei',
-    description:
-        'Ältester Tempel der Welt, 11.500 Jahre - älter als Ackerbau',
+    description: 'Ältester Tempel der Welt, 11.500 Jahre - älter als Ackerbau',
     lat: 37.2231,
     lng: 38.9224,
     category: _Category.antik,
@@ -278,8 +276,7 @@ const List<_MysticPlace> _kPlaces = <_MysticPlace>[
     emoji: '🌊',
     name: 'Yonaguni Monument',
     region: 'Japan',
-    description:
-        'Versunkene Stein-Strukturen, möglicherweise 10.000 Jahre alt',
+    description: 'Versunkene Stein-Strukturen, möglicherweise 10.000 Jahre alt',
     lat: 24.4338,
     lng: 123.0117,
     category: _Category.raetselhaft,

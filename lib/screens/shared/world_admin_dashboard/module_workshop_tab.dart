@@ -726,8 +726,7 @@ class _ModuleWorkshopTabState extends State<_ModuleWorkshopTab>
             child: TextField(
               controller: _hintCtrl,
               style: const TextStyle(color: Colors.white),
-              decoration:
-                  _inputDeco('Stichwort für KI-Vorschläge (optional)'),
+              decoration: _inputDeco('Stichwort für KI-Vorschläge (optional)'),
             ),
           ),
           const SizedBox(width: 8),
@@ -1332,9 +1331,8 @@ class _ModuleWorkshopTabState extends State<_ModuleWorkshopTab>
       moduleCode: code,
     );
     if (!mounted) return;
-    _snack(deleted
-        ? 'Modul gelöscht'
-        : 'Löschen fehlgeschlagen (nur Root-Admin)');
+    _snack(
+        deleted ? 'Modul gelöscht' : 'Löschen fehlgeschlagen (nur Root-Admin)');
     if (deleted) await _loadExisting();
   }
 

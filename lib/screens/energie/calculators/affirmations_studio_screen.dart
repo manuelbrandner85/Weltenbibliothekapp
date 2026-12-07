@@ -638,8 +638,7 @@ class _AffirmationsStudioScreenState extends State<AffirmationsStudioScreen>
                                         ClipboardData(text: _affirmations[i]));
                                     ScaffoldMessenger.of(context)
                                         .showSnackBar(SnackBar(
-                                      content:
-                                          const Text('In Zwischenablage'),
+                                      content: const Text('In Zwischenablage'),
                                       backgroundColor: _selected.accent,
                                       duration: const Duration(seconds: 2),
                                     ));

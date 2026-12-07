@@ -271,8 +271,7 @@ class _GatewayRoomScreenState extends State<GatewayRoomScreen>
               Text(
                 level.subtitle,
                 textAlign: TextAlign.center,
-                style:
-                    TextStyle(color: _cyan, fontSize: 12, letterSpacing: 0),
+                style: TextStyle(color: _cyan, fontSize: 12, letterSpacing: 0),
               ),
               const SizedBox(height: 12),
               Text(

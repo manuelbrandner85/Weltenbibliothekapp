@@ -2780,8 +2780,8 @@ class _GodModeTabState extends State<_GodModeTab>
         TextButton.icon(
           onPressed: _confirmClearDone,
           icon: const Icon(Icons.delete_sweep_outlined, size: 15),
-          label: const Text('Erledigte löschen',
-              style: TextStyle(fontSize: 11.5)),
+          label:
+              const Text('Erledigte löschen', style: TextStyle(fontSize: 11.5)),
           style: TextButton.styleFrom(
             foregroundColor: Colors.white38,
             padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),

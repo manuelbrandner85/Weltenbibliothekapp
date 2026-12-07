@@ -68,8 +68,7 @@ class NightSkyScreen extends StatelessWidget {
       surface: _kUrSurface,
       background: _kUrBg,
       endpoint: '/api/intel/starsky',
-      sourceText:
-          'Aktuell sichtbare Planeten und Himmelskörper am Nachthimmel '
+      sourceText: 'Aktuell sichtbare Planeten und Himmelskörper am Nachthimmel '
           '(Standard-Standort Mitteleuropa). Höhe = Winkel über dem '
           'Horizont. Naturvölker nutzten den Sternenhimmel seit jeher als '
           'Kalender und Orientierung.',

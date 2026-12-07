@@ -438,8 +438,7 @@ extension _Widgets1 on _EnergieLiveChatScreenState {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content:
-                Text('Sprachnachricht gesendet (${duration.inSeconds}s)'),
+            content: Text('Sprachnachricht gesendet (${duration.inSeconds}s)'),
             backgroundColor: Colors.green,
           ),
         );

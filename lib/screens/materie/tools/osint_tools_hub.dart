@@ -53,7 +53,8 @@ class MaterieTool {
 }
 
 class MaterieToolTile {
-  const MaterieToolTile(this.photo, this.icon, this.label, this.sub, this.tools);
+  const MaterieToolTile(
+      this.photo, this.icon, this.label, this.sub, this.tools);
 
   /// Name in assets/images/tools, without the world.
   final String photo;
@@ -618,8 +619,7 @@ class _MaterieToolHistoryScreenState extends State<MaterieToolHistoryScreen> {
                       'Hier stehen deine Suchen, sobald du ein Werkzeug '
                       'benutzt hast. Sie bleiben auf diesem Gerät.',
                       textAlign: TextAlign.center,
-                      style:
-                          TextStyle(color: _ink, fontSize: 16, height: 1.45),
+                      style: TextStyle(color: _ink, fontSize: 16, height: 1.45),
                     ),
                   ),
                 )

@@ -523,7 +523,9 @@ class _InvestigationBoardScreenState extends State<InvestigationBoardScreen> {
             ClipboardData(text: 'Board-Export: ${bytes.length} Bytes'));
         if (!mounted) return;
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Im Browser kann das Bild nicht gespeichert werden.')),
+          const SnackBar(
+              content:
+                  Text('Im Browser kann das Bild nicht gespeichert werden.')),
         );
         return;
       }

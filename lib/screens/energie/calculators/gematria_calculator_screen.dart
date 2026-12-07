@@ -1008,8 +1008,8 @@ class _GematriaCalculatorScreenState extends State<GematriaCalculatorScreen>
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          _buildSectionTitle('Namens-Varianten',
-              'Verschiedene Schreibweisen & ihre Energie'),
+          _buildSectionTitle(
+              'Namens-Varianten', 'Verschiedene Schreibweisen & ihre Energie'),
           const SizedBox(height: 16),
           Container(
             padding: const EdgeInsets.all(16),
@@ -1134,8 +1134,7 @@ class _GematriaCalculatorScreenState extends State<GematriaCalculatorScreen>
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          _buildSectionTitle(
-              'Zahlen-Lexikon', 'Bedeutungen wichtiger Zahlen'),
+          _buildSectionTitle('Zahlen-Lexikon', 'Bedeutungen wichtiger Zahlen'),
           const SizedBox(height: 20),
           ...importantNumbers.map((numItem) => Padding(
                 padding: const EdgeInsets.only(bottom: 12),
@@ -1171,8 +1170,7 @@ class _GematriaCalculatorScreenState extends State<GematriaCalculatorScreen>
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          _buildSectionTitle(
-              'Namens-Statistik', 'Analyse deiner Buchstaben'),
+          _buildSectionTitle('Namens-Statistik', 'Analyse deiner Buchstaben'),
           const SizedBox(height: 20),
           Container(
             padding: const EdgeInsets.all(20),
