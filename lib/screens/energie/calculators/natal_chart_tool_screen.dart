@@ -10,11 +10,13 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import '../../../data/spirit_tables.dart';
 
 import '../../../services/natal_astrology_service.dart';
+import '../../../services/birth_chart_texts.dart';
 import '../../../services/storage_service.dart';
 import '../../../services/timezone_helper.dart';
 
 import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
 import '../../../widgets/wb/wb_emoji_icon.dart';
+import '../../../widgets/spirit_for_you.dart';
 import '../../../utils/wb_error_text.dart';
 import '../../../widgets/wb_empty_text.dart';
 // ─────────────────────────────────────────────────────────────────────────────
@@ -35,7 +37,10 @@ const _kBorder = Color(0xFF201B24);
 final _db = Supabase.instance.client;
 
 class NatalChartToolScreen extends StatefulWidget {
-  const NatalChartToolScreen({super.key});
+  const NatalChartToolScreen({super.key, this.initialTab = 0});
+
+  /// 0 Neu, 1 Verlauf, 2 Lexikon.
+  final int initialTab;
 
   @override
   State<NatalChartToolScreen> createState() => _NatalChartToolScreenState();
@@ -49,7 +54,11 @@ class _NatalChartToolScreenState extends State<NatalChartToolScreen>
   @override
   void initState() {
     super.initState();
-    _tabs = TabController(length: 4, vsync: this);
+    _tabs = TabController(
+      length: 3,
+      initialIndex: widget.initialTab,
+      vsync: this,
+    );
     _bgCtrl = AnimationController(
       vsync: this,
       duration: const Duration(seconds: 8),
@@ -95,7 +104,6 @@ class _NatalChartToolScreenState extends State<NatalChartToolScreen>
             Tab(icon: Icon(Icons.auto_awesome), text: 'Neu'),
             Tab(icon: Icon(Icons.history), text: 'Verlauf'),
             Tab(icon: Icon(Icons.menu_book), text: 'Lexikon'),
-            Tab(icon: Icon(Icons.public), text: 'Himmel heute'),
           ],
         ),
       ),
@@ -140,7 +148,6 @@ class _NatalChartToolScreenState extends State<NatalChartToolScreen>
             _NewChartTab(),
             _HistoryTab(),
             _LexiconTab(),
-            _TransitTodayTab(),
           ],
         ),
       ),
@@ -167,7 +174,7 @@ class _NewChartTabState extends State<_NewChartTab> {
   final _tzCtrl = TextEditingController();
   double? _storedOffset;
 
-  DateTime _birthDate = DateTime(1990, 1, 1);
+  DateTime? _birthDate;
   TimeOfDay? _birthTime;
   bool _timeUnknown = false;
   bool _saving = false;
@@ -249,7 +256,7 @@ class _NewChartTabState extends State<_NewChartTab> {
   Future<void> _pickDate() async {
     final picked = await showDatePicker(
       context: context,
-      initialDate: _birthDate,
+      initialDate: _birthDate ?? DateTime(1990),
       firstDate: DateTime(1900),
       lastDate: DateTime(2100),
       builder: (ctx, child) => Theme(
@@ -259,7 +266,11 @@ class _NewChartTabState extends State<_NewChartTab> {
         child: child!,
       ),
     );
-    if (picked != null) setState(() => _birthDate = picked);
+    if (picked == null) return;
+    setState(() {
+      _birthDate = picked;
+      _result = null;
+    });
   }
 
   Future<void> _pickTime() async {
@@ -273,15 +284,23 @@ class _NewChartTabState extends State<_NewChartTab> {
         child: child!,
       ),
     );
-    if (picked != null) setState(() => _birthTime = picked);
+    if (picked == null) return;
+    setState(() {
+      _birthTime = picked;
+      _result = null;
+    });
   }
+
+  String get _dateText =>
+      '${_birthDate!.day}.${_birthDate!.month}.${_birthDate!.year}';
 
   DateTime get _birthLocal {
     final t = _timeUnknown ? null : _birthTime;
+    final d = _birthDate!;
     return DateTime(
-      _birthDate.year,
-      _birthDate.month,
-      _birthDate.day,
+      d.year,
+      d.month,
+      d.day,
       t?.hour ?? 12,
       t?.minute ?? 0,
     );
@@ -296,6 +315,11 @@ class _NewChartTabState extends State<_NewChartTab> {
         storedOffsetHours: _storedOffset,
       );
 
+  bool get _timeKnown => !_timeUnknown && _birthTime != null;
+
+  /// Not certain without a birth time.
+  int? get _moonSign => _timeKnown ? _result!.planets['moon']!.sign : null;
+
   void _compute() {
     final lat = double.tryParse(_latCtrl.text.replaceAll(',', '.'));
     final lng = double.tryParse(_lngCtrl.text.replaceAll(',', '.'));
@@ -303,8 +327,7 @@ class _NewChartTabState extends State<_NewChartTab> {
     final utc = DateTime.utc(l.year, l.month, l.day, l.hour, l.minute)
         .subtract(Duration(minutes: (_offsetHours * 60).round()));
 
-    final hasTimeAndPlace =
-        !_timeUnknown && _birthTime != null && lat != null && lng != null;
+    final hasTimeAndPlace = _timeKnown && lat != null && lng != null;
 
     final result = NatalAstrology.compute(
       birthDateUtc: utc,
@@ -326,8 +349,7 @@ class _NewChartTabState extends State<_NewChartTab> {
       final row = {
         'label':
             _labelCtrl.text.trim().isEmpty ? 'Chart' : _labelCtrl.text.trim(),
-        'birth_date':
-            '${_birthDate.year.toString().padLeft(4, "0")}-${_birthDate.month.toString().padLeft(2, "0")}-${_birthDate.day.toString().padLeft(2, "0")}',
+        'birth_date': _birthLocal.toIso8601String().substring(0, 10),
         'birth_time': (_timeUnknown || _birthTime == null)
             ? null
             : '${_birthTime!.hour.toString().padLeft(2, "0")}:${_birthTime!.minute.toString().padLeft(2, "0")}:00',
@@ -380,7 +402,7 @@ class _NewChartTabState extends State<_NewChartTab> {
         _section('Geburtsdatum'),
         _pickerTile(
           icon: Icons.calendar_today,
-          label: '${_birthDate.day}.${_birthDate.month}.${_birthDate.year}',
+          label: _birthDate == null ? 'Geburtsdatum wählen' : _dateText,
           onTap: _pickDate,
         ),
         const SizedBox(height: 12),
@@ -402,7 +424,10 @@ class _NewChartTabState extends State<_NewChartTab> {
         ),
         CheckboxListTile(
           value: _timeUnknown,
-          onChanged: (v) => setState(() => _timeUnknown = v ?? false),
+          onChanged: (v) => setState(() {
+            _timeUnknown = v ?? false;
+            _result = null;
+          }),
           title: const Text(
             'Zeit unbekannt',
             style: TextStyle(color: Colors.white70),
@@ -442,7 +467,7 @@ class _NewChartTabState extends State<_NewChartTab> {
           children: [
             Expanded(
               child: ElevatedButton.icon(
-                onPressed: _compute,
+                onPressed: _birthDate == null ? null : _compute,
                 icon: const Icon(Icons.auto_awesome),
                 label: const Text('Berechnen'),
                 style: ElevatedButton.styleFrom(
@@ -479,11 +504,21 @@ class _NewChartTabState extends State<_NewChartTab> {
         ),
         const SizedBox(height: 24),
         if (_result != null) ...[
-          _ChartResultCard(result: _result!),
+          _ChartResultCard(result: _result!, timeKnown: _timeKnown),
+          const SizedBox(height: 12),
+          SpiritForYou(
+            meaning: natalMeaning(
+              _result!.planets['sun']!.sign,
+              moon: _moonSign,
+              ascendant: _result!.ascendant?.sign,
+            ),
+            today: natalStep(_result!.planets['sun']!.sign, moon: _moonSign),
+            question: natalQuestion,
+            source: 'Geburtshoroskop',
+          ),
           SpiritPdfButton(
             title: 'Geburtshoroskop ${_labelCtrl.text.trim()}',
-            subtitle:
-                '${_birthDate.day}.${_birthDate.month}.${_birthDate.year} ${_placeCtrl.text}',
+            subtitle: '$_dateText ${_placeCtrl.text}',
             sections: () => natalSections(_result!),
           ),
         ],
@@ -567,7 +602,8 @@ class _NewChartTabState extends State<_NewChartTab> {
 
 class _ChartResultCard extends StatelessWidget {
   final NatalChartResult result;
-  const _ChartResultCard({required this.result});
+  final bool timeKnown;
+  const _ChartResultCard({required this.result, required this.timeKnown});
 
   @override
   Widget build(BuildContext context) {
@@ -621,9 +657,12 @@ class _ChartResultCard extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 4),
-          const Text(
-            'Zeichen-Positionen (Tropischer Zodiak, geozentrische Länge)',
-            style: TextStyle(color: Colors.white54, fontSize: 14),
+          Text(
+            timeKnown
+                ? 'So standen die Planeten bei der Geburt.'
+                : 'Ohne Geburtszeit für 12 Uhr mittags gerechnet. Vor allem '
+                    'der Mond kann in einem anderen Zeichen stehen.',
+            style: const TextStyle(color: Colors.white54, fontSize: 14),
           ),
           const SizedBox(height: 12),
           ...rows,
@@ -809,7 +848,7 @@ class _HistoryCard extends StatelessWidget {
           Row(
             children: [
               Expanded(
-                child: Text(
+                child: PlainText(
                   label,
                   style: const TextStyle(
                     color: Colors.white,
@@ -826,7 +865,7 @@ class _HistoryCard extends StatelessWidget {
             ],
           ),
           const SizedBox(height: 2),
-          Text(
+          PlainText(
             '$date${place.isNotEmpty ? "  ·  $place" : ""}',
             style: const TextStyle(color: Colors.white54, fontSize: 14),
           ),
@@ -883,7 +922,7 @@ class _HistoryCard extends StatelessWidget {
           'Horoskop löschen?',
           style: TextStyle(color: Colors.white),
         ),
-        content: Text(
+        content: PlainText(
           'Möchtest du "${data['label']}" wirklich entfernen?',
           style: const TextStyle(color: Colors.white70),
         ),
@@ -960,6 +999,10 @@ class _ChartDetailView extends StatelessWidget {
         ),
       );
     }
+    final sun = data['sun_sign'] as int?;
+    // Not certain without a birth time.
+    final moon =
+        data['birth_time'] == null ? null : data['moon_sign'] as int?;
     final mcSign = data['mc_sign'] as int?;
     final mcDeg = (data['mc_degree'] as num?)?.toDouble();
     if (mcSign != null && mcDeg != null) {
@@ -995,7 +1038,7 @@ class _ChartDetailView extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 16),
-          Text(
+          PlainText(
             data['label'] as String? ?? 'Chart',
             style: const TextStyle(
               color: Colors.white,
@@ -1004,7 +1047,7 @@ class _ChartDetailView extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 4),
-          Text(
+          PlainText(
             '${data['birth_date'] ?? ''}'
             '${data['birth_time'] != null ? "  ·  ${data['birth_time']}" : ""}'
             '${(data['birth_place'] as String?)?.isNotEmpty == true ? "\n${data['birth_place']}" : ""}',
@@ -1012,6 +1055,15 @@ class _ChartDetailView extends StatelessWidget {
           ),
           const SizedBox(height: 20),
           ...rows,
+          if (sun != null) ...[
+            const SizedBox(height: 12),
+            SpiritForYou(
+              meaning: natalMeaning(sun, moon: moon, ascendant: ascSign),
+              today: natalStep(sun, moon: moon),
+              question: natalQuestion,
+              source: 'Geburtshoroskop',
+            ),
+          ],
           if ((data['notes'] as String?)?.isNotEmpty == true) ...[
             const SizedBox(height: 20),
             const Text(
@@ -1019,7 +1071,7 @@ class _ChartDetailView extends StatelessWidget {
               style: TextStyle(color: _kIndigo, fontWeight: FontWeight.bold),
             ),
             const SizedBox(height: 6),
-            Text(
+            PlainText(
               data['notes'] as String,
               style: const TextStyle(color: Colors.white70),
             ),
@@ -1414,206 +1466,4 @@ class _CineOrb extends StatelessWidget {
           ),
         ),
       );
-}
-
-// ═══════════════════════════════════════════════════════════
-// 🪐 TRANSIT-HEUTE · aktuelle Planeten-Positionen
-// Nutzt PlanetCalculator aus planetary_transit_screen.dart.
-// Zeigt jeden klassischen Planeten mit aktueller Position + Sternzeichen.
-// ═══════════════════════════════════════════════════════════
-
-// dart2js-Bug-Workaround: Named Records kompilieren nicht zuverlaessig.
-class _SignInfo {
-  final String name;
-  final String emoji;
-  const _SignInfo({required this.name, required this.emoji});
-}
-
-class _TransitTodayTab extends StatelessWidget {
-  const _TransitTodayTab();
-
-  static const List<String> _planets = [
-    'Sonne',
-    'Mond',
-    'Merkur',
-    'Venus',
-    'Mars',
-    'Jupiter',
-    'Saturn',
-    'Uranus',
-    'Neptun',
-    'Pluto',
-  ];
-
-  static const Map<String, String> _planetEmoji = {
-    'Sonne': '☀️',
-    'Mond': '🌙',
-    'Merkur': '☿',
-    'Venus': '♀',
-    'Mars': '♂',
-    'Jupiter': '♃',
-    'Saturn': '♄',
-    'Uranus': '♅',
-    'Neptun': '♆',
-    'Pluto': '♇',
-  };
-
-  static const List<String> _signs = [
-    'Widder',
-    'Stier',
-    'Zwillinge',
-    'Krebs',
-    'Löwe',
-    'Jungfrau',
-    'Waage',
-    'Skorpion',
-    'Schütze',
-    'Steinbock',
-    'Wassermann',
-    'Fische',
-  ];
-
-  static const List<String> _signEmoji = [
-    '♈',
-    '♉',
-    '♊',
-    '♋',
-    '♌',
-    '♍',
-    '♎',
-    '♏',
-    '♐',
-    '♑',
-    '♒',
-    '♓',
-  ];
-
-  // Geocentric longitudes from the Meeus engine (mean-motion heliocentric
-  // periods gave signs off by several houses and no retrogrades).
-  static const Map<String, String> _engineKey = {
-    'Sonne': 'sun',
-    'Mond': 'moon',
-    'Merkur': 'mercury',
-    'Venus': 'venus',
-    'Mars': 'mars',
-    'Jupiter': 'jupiter',
-    'Saturn': 'saturn',
-    'Uranus': 'uranus',
-    'Neptun': 'neptune',
-    'Pluto': 'pluto',
-  };
-
-  double _getLongitude(String planet, DateTime date) {
-    final jd = NatalAstrology.julianDayFromUtc(date.toUtc());
-    final lons = NatalAstrology.longitudesAtJd(jd);
-    return lons[_engineKey[planet] ?? 'sun'] ?? 0;
-  }
-
-  _SignInfo _signFor(double longitude) {
-    final idx = (longitude / 30).floor().clamp(0, 11);
-    return _SignInfo(name: _signs[idx], emoji: _signEmoji[idx]);
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final today = DateTime.now().toUtc();
-    return ListView.builder(
-      padding: const EdgeInsets.all(16),
-      itemCount: _planets.length + 1,
-      itemBuilder: (_, i) {
-        if (i == 0) {
-          return Container(
-            margin: const EdgeInsets.only(bottom: 14),
-            padding: const EdgeInsets.all(14),
-            decoration: WBBoxDecoration(
-              world: WBWorld.energie,
-              gradient: const LinearGradient(
-                colors: [Color(0xFF1A237E), Color(0xFF7C4DFF)],
-              ),
-              borderRadius: BorderRadius.circular(14),
-            ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                const Text(
-                  'Planeten-Transite heute',
-                  style: TextStyle(
-                    color: Colors.white70,
-                    fontSize: 14,
-                    letterSpacing: 0,
-                    fontWeight: FontWeight.bold,
-                  ),
-                ),
-                const SizedBox(height: 4),
-                Text(
-                  '${today.day}.${today.month}.${today.year}',
-                  style: const TextStyle(
-                    color: Colors.white,
-                    fontSize: 20,
-                    fontWeight: FontWeight.bold,
-                  ),
-                ),
-                const SizedBox(height: 8),
-                const Text(
-                  'Heutige Position der Hauptplaneten in den Sternzeichen. '
-                  'Genauigkeit ±1 Grad — für tiefe Analyse die Ephemeride im Geburts-Tab nutzen.',
-                  style: TextStyle(
-                    color: Colors.white,
-                    fontSize: 14,
-                    height: 1.5,
-                  ),
-                ),
-              ],
-            ),
-          );
-        }
-        final p = _planets[i - 1];
-        final lon = _getLongitude(p, today);
-        final degInSign = (lon % 30);
-        final sign = _signFor(lon);
-        return Container(
-          margin: const EdgeInsets.only(bottom: 8),
-          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
-          decoration: WBBoxDecoration(
-            world: WBWorld.energie,
-            color: const Color(0xFF0D0B0F),
-            borderRadius: BorderRadius.circular(12),
-            border: Border.all(color: _kSecondary.withValues(alpha: 0.3)),
-          ),
-          child: Row(
-            children: [
-              SizedBox(
-                width: 36,
-                child: WBEmojiIcon(_planetEmoji[p] ?? '🪐', size: 26),
-              ),
-              const SizedBox(width: 8),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      p,
-                      style: const TextStyle(
-                        color: Colors.white,
-                        fontSize: 16,
-                        fontWeight: FontWeight.bold,
-                      ),
-                    ),
-                    Text(
-                      '${degInSign.toStringAsFixed(1)}° in ${sign.name}',
-                      style: const TextStyle(
-                        color: Colors.white70,
-                        fontSize: 14,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-              WBEmojiIcon(sign.emoji, size: 28),
-            ],
-          ),
-        );
-      },
-    );
-  }
 }

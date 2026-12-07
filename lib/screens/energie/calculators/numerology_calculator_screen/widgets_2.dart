@@ -404,59 +404,6 @@ extension _Widgets2 on _NumerologyCalculatorScreenState {
     );
   }
 
-  Widget _buildFrequencyCard() {
-    return HoverGlowCard(
-      glowColor: const Color(0xFFC79AFF),
-      child: Container(
-        padding: const EdgeInsets.all(24),
-        decoration: WBBoxDecoration(
-          world: WBWorld.energie,
-          gradient: const LinearGradient(
-            colors: [Color(0xFFA855F7), Color(0xFF4A148C)],
-          ),
-          borderRadius: BorderRadius.circular(20),
-          border: Border.all(
-            color: const Color(0xFFC79AFF).withValues(alpha: 0.4),
-            width: 2,
-          ),
-        ),
-        child: Column(
-          children: [
-            const Icon(Icons.graphic_eq, color: Color(0xFFC79AFF), size: 48),
-            const SizedBox(height: 16),
-            Text(
-              '${_coreFrequency?.toStringAsFixed(2) ?? '0.00'} Hz',
-              style: const TextStyle(
-                fontSize: 48,
-                fontWeight: FontWeight.bold,
-                color: Color(0xFFC79AFF),
-              ),
-            ),
-            const SizedBox(height: 8),
-            const Text(
-              'Deine Kernfrequenz',
-              style: TextStyle(
-                fontSize: 14,
-                color: Colors.white,
-                fontWeight: FontWeight.w600,
-                letterSpacing: 0,
-              ),
-            ),
-            const SizedBox(height: 12),
-            Text(
-              'Die Durchschnittsschwingung deiner wichtigsten Zahlen',
-              style: TextStyle(
-                fontSize: 14,
-                color: Colors.white.withValues(alpha: 0.7),
-              ),
-              textAlign: TextAlign.center,
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-
   Widget _build9YearCycleCard() {
     final year = _personalYear ?? 1;
     return HoverGlowCard(

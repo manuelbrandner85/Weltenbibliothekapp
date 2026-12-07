@@ -7,14 +7,17 @@ import 'package:weltenbibliothek/widgets/profile/birth_place_autocomplete.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import '../../../data/hd_coaching.dart';
 import '../../../data/spirit_tables.dart';
 
 import '../../../services/human_design_service.dart';
+import '../../../services/birth_chart_texts.dart';
 import '../../../services/storage_service.dart';
 import '../../../services/timezone_helper.dart';
 
 import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
 import '../../../widgets/wb/wb_emoji_icon.dart';
+import '../../../widgets/spirit_for_you.dart';
 import '../../../utils/wb_error_text.dart';
 import '../../../widgets/wb_empty_text.dart';
 // ─────────────────────────────────────────────────────────────────────────────
@@ -35,7 +38,10 @@ const _kBorder = Color(0xFF1E1922);
 final _db = Supabase.instance.client;
 
 class HumanDesignToolScreen extends StatefulWidget {
-  const HumanDesignToolScreen({super.key});
+  const HumanDesignToolScreen({super.key, this.initialTab = 0});
+
+  /// 0 Neu, 1 Verlauf, 2 Lexikon, 3 Coaching.
+  final int initialTab;
 
   @override
   State<HumanDesignToolScreen> createState() => _HumanDesignToolScreenState();
@@ -49,7 +55,11 @@ class _HumanDesignToolScreenState extends State<HumanDesignToolScreen>
   @override
   void initState() {
     super.initState();
-    _tabs = TabController(length: 4, vsync: this);
+    _tabs = TabController(
+      length: 4,
+      initialIndex: widget.initialTab,
+      vsync: this,
+    );
     _bgCtrl = AnimationController(
       vsync: this,
       duration: const Duration(seconds: 8),
@@ -164,7 +174,7 @@ class _NewHdTabState extends State<_NewHdTab> {
   double? _profileLng;
   double? _storedOffset;
 
-  DateTime _birthDate = DateTime(1990, 1, 1);
+  DateTime? _birthDate;
   TimeOfDay? _birthTime;
   bool _timeUnknown = false;
   bool _saving = false;
@@ -242,7 +252,7 @@ class _NewHdTabState extends State<_NewHdTab> {
   Future<void> _pickDate() async {
     final picked = await showDatePicker(
       context: context,
-      initialDate: _birthDate,
+      initialDate: _birthDate ?? DateTime(1990),
       firstDate: DateTime(1900),
       lastDate: DateTime(2100),
       builder: (_, c) => Theme(
@@ -252,7 +262,11 @@ class _NewHdTabState extends State<_NewHdTab> {
         child: c!,
       ),
     );
-    if (picked != null) setState(() => _birthDate = picked);
+    if (picked == null) return;
+    setState(() {
+      _birthDate = picked;
+      _result = null;
+    });
   }
 
   Future<void> _pickTime() async {
@@ -266,15 +280,23 @@ class _NewHdTabState extends State<_NewHdTab> {
         child: c!,
       ),
     );
-    if (picked != null) setState(() => _birthTime = picked);
+    if (picked == null) return;
+    setState(() {
+      _birthTime = picked;
+      _result = null;
+    });
   }
+
+  String get _dateText =>
+      '${_birthDate!.day}.${_birthDate!.month}.${_birthDate!.year}';
 
   DateTime get _birthLocal {
     final t = _timeUnknown ? null : _birthTime;
+    final d = _birthDate!;
     return DateTime(
-      _birthDate.year,
-      _birthDate.month,
-      _birthDate.day,
+      d.year,
+      d.month,
+      d.day,
       t?.hour ?? 12,
       t?.minute ?? 0,
     );
@@ -312,8 +334,7 @@ class _NewHdTabState extends State<_NewHdTab> {
         'label': _labelCtrl.text.trim().isEmpty
             ? 'HD-Chart'
             : _labelCtrl.text.trim(),
-        'birth_date':
-            '${_birthDate.year.toString().padLeft(4, "0")}-${_birthDate.month.toString().padLeft(2, "0")}-${_birthDate.day.toString().padLeft(2, "0")}',
+        'birth_date': _birthLocal.toIso8601String().substring(0, 10),
         'birth_time': (_timeUnknown || _birthTime == null)
             ? null
             : '${_birthTime!.hour.toString().padLeft(2, "0")}:${_birthTime!.minute.toString().padLeft(2, "0")}:00',
@@ -363,7 +384,7 @@ class _NewHdTabState extends State<_NewHdTab> {
         _section('Geburtsdatum'),
         _pickerTile(
           icon: Icons.calendar_today,
-          label: '${_birthDate.day}.${_birthDate.month}.${_birthDate.year}',
+          label: _birthDate == null ? 'Geburtsdatum wählen' : _dateText,
           onTap: _pickDate,
         ),
         const SizedBox(height: 12),
@@ -379,7 +400,10 @@ class _NewHdTabState extends State<_NewHdTab> {
         ),
         CheckboxListTile(
           value: _timeUnknown,
-          onChanged: (v) => setState(() => _timeUnknown = v ?? false),
+          onChanged: (v) => setState(() {
+            _timeUnknown = v ?? false;
+            _result = null;
+          }),
           title: const Text(
             'Zeit unbekannt',
             style: TextStyle(color: Colors.white70),
@@ -415,7 +439,7 @@ class _NewHdTabState extends State<_NewHdTab> {
           children: [
             Expanded(
               child: ElevatedButton.icon(
-                onPressed: _compute,
+                onPressed: _birthDate == null ? null : _compute,
                 icon: const Icon(Icons.auto_awesome),
                 label: const Text('Berechnen'),
                 style: ElevatedButton.styleFrom(
@@ -453,10 +477,16 @@ class _NewHdTabState extends State<_NewHdTab> {
         const SizedBox(height: 24),
         if (_result != null) ...[
           _HdResultCard(result: _result!),
+          const SizedBox(height: 12),
+          SpiritForYou(
+            meaning: hdMeaning(_result!.type, _result!.authority),
+            today: hdStep(_result!.type),
+            question: hdQuestion,
+            source: 'Human Design',
+          ),
           SpiritPdfButton(
             title: 'Human Design ${_labelCtrl.text.trim()}',
-            subtitle:
-                '${_birthDate.day}.${_birthDate.month}.${_birthDate.year} ${_placeCtrl.text}',
+            subtitle: '$_dateText ${_placeCtrl.text}',
             sections: () => humanDesignSections(_result!),
           ),
         ],
@@ -870,7 +900,7 @@ class _HdHistoryCard extends StatelessWidget {
             Row(
               children: [
                 Expanded(
-                  child: Text(
+                  child: PlainText(
                     label,
                     style: const TextStyle(
                       color: Colors.white,
@@ -927,7 +957,7 @@ class _HdHistoryCard extends StatelessWidget {
           'Karte löschen?',
           style: TextStyle(color: Colors.white),
         ),
-        content: Text(
+        content: PlainText(
           'Möchtest du "${data['label']}" wirklich entfernen?',
           style: const TextStyle(color: Colors.white70),
         ),
@@ -1009,7 +1039,7 @@ class _HdChartDetailView extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 16),
-          Text(
+          PlainText(
             data['label'] as String? ?? 'HD-Chart',
             style: const TextStyle(
               color: Colors.white,
@@ -1018,7 +1048,7 @@ class _HdChartDetailView extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 2),
-          Text(
+          PlainText(
             '${data['birth_date'] ?? ''}'
             '${data['birth_time'] != null ? "  ·  ${data['birth_time']}" : ""}'
             '${(data['birth_place'] as String?)?.isNotEmpty == true ? "\n${data['birth_place']}" : ""}',
@@ -1029,6 +1059,16 @@ class _HdChartDetailView extends StatelessWidget {
           _row('Profil', profile),
           _row('Strategie', kHdStrategyLabels[strategy] ?? strategy),
           _row('Autorität', kHdAuthorityLabels[auth] ?? auth),
+          if (kHdTypeLabels.containsKey(type) &&
+              kHdAuthorityLabels.containsKey(auth)) ...[
+            const SizedBox(height: 12),
+            SpiritForYou(
+              meaning: hdMeaning(type, auth),
+              today: hdStep(type),
+              question: hdQuestion,
+              source: 'Human Design',
+            ),
+          ],
           const SizedBox(height: 20),
           const Text(
             'Zentren',
@@ -1481,95 +1521,17 @@ class _CineOrb extends StatelessWidget {
       );
 }
 
-class _HdType {
-  final String typ;
-  final String emoji;
-  final String strategie;
-  final String autoritaet;
-  final List<String> uebungen;
-  const _HdType({
-    required this.typ,
-    required this.emoji,
-    required this.strategie,
-    required this.autoritaet,
-    required this.uebungen,
-  });
-}
-
 // ═══════════════════════════════════════════════════════════
 // 💪 HD-COACHING · Strategie & Autorität pro Typ üben
 // ═══════════════════════════════════════════════════════════
 class _HdCoachingTab extends StatelessWidget {
   const _HdCoachingTab();
 
-  static final List<_HdType> _types = [
-    _HdType(
-      typ: 'Generator',
-      emoji: '⚡',
-      strategie: 'Reagieren auf das, was auftaucht',
-      autoritaet: 'Sakrale Autorität (Bauchgefühl, "uh-huh" / "uh-uh")',
-      uebungen: [
-        'Heute 3x: vor einer Entscheidung warten, bis Bauch ein "Ja" oder "Nein" signalisiert',
-        'Spüre den Sakralen Klang in Konversationen — antworte mit "mhh" statt schnellem Wort',
-        'Abends: 3 Dinge notieren, die heute Frustration vs. Befriedigung gebracht haben',
-        'Tu eine Sache nur, weil du Lust hast — ohne Begründung',
-      ],
-    ),
-    _HdType(
-      typ: 'Manifesting Generator',
-      emoji: '🔥',
-      strategie: 'Reagieren UND Informieren',
-      autoritaet: 'Sakral + Schnelligkeit zwischen Schritten',
-      uebungen: [
-        'Vor einem Sprung in neue Tätigkeit: Bezugspersonen kurz informieren',
-        'Erlaube dir Multi-Tasking ohne schlechtes Gewissen',
-        'Frage dich: "Bin ich noch dran an dem ursprünglichen Thema oder bin ich abgesprungen?"',
-        'Lass eine Sache mitten drin liegen — das ist okay',
-      ],
-    ),
-    _HdType(
-      typ: 'Manifestor',
-      emoji: '🚀',
-      strategie: 'Informieren BEVOR du handelst',
-      autoritaet: 'Emotional ODER Splenisch',
-      uebungen: [
-        'Heute 1x klar informieren, was du als nächstes tust (auch wenn niemand fragt)',
-        'Spüre nach: wo erlaubt der Körper, wo zieht er sich zusammen',
-        'Praktiziere "Ich initiiere" — ohne Schuldgefühl wenn andere zucken',
-        'Schaffe heute 30 Min reine Ruhepausen (Manifestoren brauchen mehr Pause als sie denken)',
-      ],
-    ),
-    _HdType(
-      typ: 'Projector',
-      emoji: '🎯',
-      strategie: 'Auf Einladung warten',
-      autoritaet: 'Splenisch / Emotional / Ego / Self-Projected',
-      uebungen: [
-        'Heute mindestens 1x: NICHT von dir aus initiieren, sondern eingeladen werden',
-        'Beobachte Energien anderer — du siehst Muster, die sie selbst nicht sehen',
-        '2 Stunden Energie-Sparen pro Tag aktiv einplanen (Projektoren erschöpfen schnell)',
-        'Frage: "Wem wurde ich heute eingeladen, einen Spiegel zu sein?"',
-      ],
-    ),
-    _HdType(
-      typ: 'Reflector',
-      emoji: '🌙',
-      strategie: 'Mondzyklus abwarten (28 Tage) bei großen Entscheidungen',
-      autoritaet: 'Lunar (Mondzyklus-Reflexion)',
-      uebungen: [
-        'Notiere heute: welche Umgebung lädt dich auf, welche entzieht?',
-        'Bei wichtiger Entscheidung: warte einen kompletten Mondzyklus, beobachte das Bild',
-        'Lass dich heute von einem unerwarteten Ort/Mensch überraschen',
-        'Du spiegelst die Umgebung — was siehst du gerade in dir, was nicht "deins" ist?',
-      ],
-    ),
-  ];
-
   @override
   Widget build(BuildContext context) {
     return ListView.builder(
       padding: const EdgeInsets.all(16),
-      itemCount: _types.length + 1,
+      itemCount: hdCoaching.length + 1,
       itemBuilder: (_, i) {
         if (i == 0) {
           return Container(
@@ -1594,7 +1556,7 @@ class _HdCoachingTab extends StatelessWidget {
             ),
           );
         }
-        final t = _types[i - 1];
+        final t = hdCoaching[i - 1];
         return ExpansionTile(
           tilePadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 4),
           childrenPadding: const EdgeInsets.fromLTRB(14, 0, 14, 14),

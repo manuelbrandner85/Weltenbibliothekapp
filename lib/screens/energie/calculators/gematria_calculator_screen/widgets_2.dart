@@ -20,8 +20,8 @@ extension _Widgets2 on _GematriaCalculatorScreenState {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Expanded(
-                child: Text(
-                  calc['name'] ?? '',
+                child: PlainText(
+                  '${calc['name'] ?? ''}',
                   style: const TextStyle(
                     color: Colors.white,
                     fontSize: 20,
@@ -34,8 +34,6 @@ extension _Widgets2 on _GematriaCalculatorScreenState {
                 onPressed: () => _deleteCalculation(calc['id']),
                 icon: const Icon(Icons.delete_outline,
                     color: Colors.red, size: 20),
-                padding: EdgeInsets.zero,
-                constraints: const BoxConstraints(),
               ),
             ],
           ),
@@ -44,11 +42,11 @@ extension _Widgets2 on _GematriaCalculatorScreenState {
             spacing: 8,
             runSpacing: 8,
             children: [
-              _buildValueChip('${calc['hebrew']}', const Color(0xFFC79AFF)),
-              _buildValueChip('${calc['latin']}', const Color(0xFFA855F7)),
-              _buildValueChip('${calc['english']}', const Color(0xFF00BCD4)),
+              _buildValueChip('Hebräisch ${calc['hebrew']}', const Color(0xFFC79AFF)),
+              _buildValueChip('Lateinisch ${calc['latin']}', const Color(0xFFA855F7)),
+              _buildValueChip('Englisch ${calc['english']}', const Color(0xFF00BCD4)),
               _buildValueChip(
-                  '${calc['pythagorean']}', const Color(0xFFA855F7)),
+                  'Pythagoreisch ${calc['pythagorean']}', const Color(0xFFA855F7)),
             ],
           ),
           const SizedBox(height: 8),
@@ -84,19 +82,24 @@ extension _Widgets2 on _GematriaCalculatorScreenState {
   Widget _buildCalculatorResults() {
     return Column(
       children: [
-        _buildResultCard(
-            'HEBRÄISCH (Standard)', _calcHebrew, const Color(0xFFC79AFF), '🔯'),
+        _buildResultCard('Hebräisch', _hebrewMethod, _calcHebrew,
+            const Color(0xFFC79AFF), '🔯'),
+        const SizedBox(height: 12),
+        _buildResultCard('Lateinisch', _latinMethod, _calcLatin,
+            const Color(0xFFA855F7), '📝'),
+        const SizedBox(height: 12),
+        _buildResultCard('Englisch', 'Der lateinische Wert mal 6.',
+            _calcEnglish, const Color(0xFF00BCD4), '🔤'),
         const SizedBox(height: 12),
         _buildResultCard(
-            'LATEINISCH (Simple)', _calcLatin, const Color(0xFFA855F7), '📝'),
+            'Pythagoreisch',
+            'Die Ziffern des lateinischen Werts zusammengezählt, bis eine '
+                'Ziffer oder 11, 22, 33 bleibt.',
+            _calcPythagorean,
+            const Color(0xFFA855F7),
+            '🔢'),
         const SizedBox(height: 12),
-        _buildResultCard(
-            'ENGLISCH (Gematria)', _calcEnglish, const Color(0xFF00BCD4), '🔤'),
-        const SizedBox(height: 12),
-        _buildResultCard(
-            'Pythagoreisch', _calcPythagorean, const Color(0xFFA855F7), '🔢'),
-        const SizedBox(height: 12),
-        Text(
+        PlainText(
           'Hebräische Umschrift: ${GematriaEngine.toHebrew(_calcName)}\n'
           'Buchstabe für Buchstabe übertragen. Eine andere Schreibweise ergibt einen anderen Wert.',
           style:
@@ -106,7 +109,8 @@ extension _Widgets2 on _GematriaCalculatorScreenState {
     );
   }
 
-  Widget _buildResultCard(String label, int value, Color color, String icon) {
+  Widget _buildResultCard(
+      String label, String method, int value, Color color, String icon) {
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: WBBoxDecoration(
@@ -118,22 +122,29 @@ extension _Widgets2 on _GematriaCalculatorScreenState {
         border: Border.all(color: color.withValues(alpha: 0.5)),
       ),
       child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          Row(
-            children: [
-              WBEmojiIcon(icon, size: 24),
-              const SizedBox(width: 12),
-              Text(
-                label,
-                style: TextStyle(
-                  color: color,
-                  fontSize: 14,
-                  fontWeight: FontWeight.bold,
+          WBEmojiIcon(icon, size: 24),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  label,
+                  style: TextStyle(
+                    color: color,
+                    fontSize: 14,
+                    fontWeight: FontWeight.bold,
+                  ),
                 ),
-              ),
-            ],
+                Text(
+                  method,
+                  style: const TextStyle(color: Colors.white70, fontSize: 14),
+                ),
+              ],
+            ),
           ),
+          const SizedBox(width: 12),
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
             decoration: WBBoxDecoration(
@@ -162,7 +173,7 @@ extension _Widgets2 on _GematriaCalculatorScreenState {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           _buildSectionTitle('Namens-Kompatibilität',
-              'Berechne die Harmonie zwischen zwei Namen'),
+              'Was zwei Namen verbindet und was sie unterscheidet'),
           const SizedBox(height: 20),
           TextField(
             controller: _name1Controller,
@@ -206,55 +217,73 @@ extension _Widgets2 on _GematriaCalculatorScreenState {
                 ),
               ),
               child: const Text(
-                'Kompatibilität berechnen',
+                'Namen vergleichen',
                 style: TextStyle(fontSize: 14, fontWeight: FontWeight.bold),
               ),
             ),
           ),
-          if (_compatibilityScore > 0 && _compatibilityDetails != null) ...[
+          if (_pair case final pair?) ...[
             const SizedBox(height: 24),
-            _buildCompatibilityResult(),
-
-            // Details anzeigen
-            const SizedBox(height: 16),
-            Container(
-              padding: const EdgeInsets.all(16),
-              decoration: WBBoxDecoration(
-                world: WBWorld.energie,
-                color: const Color(0xFF1E1E1E),
-                borderRadius: BorderRadius.circular(12),
-                border: Border.all(
-                    color: const Color(0xFFA855F7).withValues(alpha: 0.3)),
-              ),
+            WBPanel(
+              world: WBWorld.energie,
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const Text(
-                    'Detaillierte Analyse',
-                    style: TextStyle(
-                      color: Color(0xFFC79AFF),
-                      fontSize: 14,
-                      fontWeight: FontWeight.bold,
-                    ),
+                  _buildDetailRow('Erster Name',
+                      '${pair.valueA}, Grundzahl ${gematriaDigit(pair.valueA)}'),
+                  _buildDetailRow('Zweiter Name',
+                      '${pair.valueB}, Grundzahl ${gematriaDigit(pair.valueB)}'),
+                  _buildDetailRow('Gemeinsame Buchstaben',
+                      pair.letters.isEmpty ? 'keine' : pair.letters.join(', ')),
+                  const SizedBox(height: 8),
+                  Text(
+                    '${pair.differenceText}\n\n'
+                    'Zum ersten Namen: ${wordMatchText(pair.valueA)}\n\n'
+                    'Zum zweiten Namen: ${wordMatchText(pair.valueB)}\n\n'
+                    'Lateinisch gerechnet. $_latinMethod Ob zwei Menschen '
+                    'zusammenpassen, kann keine Zahl sagen.',
+                    style: const TextStyle(
+                        color: Colors.white70, fontSize: 14, height: 1.5),
                   ),
-                  const SizedBox(height: 12),
-                  _buildDetailRow('Gematria-Wert 1:',
-                      '${_compatibilityDetails!['name1Value']}'),
-                  _buildDetailRow('Gematria-Wert 2:',
-                      '${_compatibilityDetails!['name2Value']}'),
-                  _buildDetailRow(
-                      'Seelenzahl 1:', '${_compatibilityDetails!['soul1']}'),
-                  _buildDetailRow(
-                      'Seelenzahl 2:', '${_compatibilityDetails!['soul2']}'),
-                  _buildDetailRow(
-                      'Resonanz:', '${_compatibilityDetails!['resonance']}/10'),
-                  _buildDetailRow('Gemeinsame Buchstaben:',
-                      '${_compatibilityDetails!['commonLetters']}'),
-                  _buildDetailRow('Harmonie-Bonus:',
-                      '+${_compatibilityDetails!['harmonyBonus']}%'),
                 ],
               ),
             ),
+            const SizedBox(height: 16),
+            _forYou(
+              pair.valueA,
+              meaning: pair.meaning,
+              today: 'Sag dem anderen Menschen heute eine Sache, die du an '
+                  'ihm schätzt.',
+              question: 'Was könnt ihr voneinander lernen?',
+              tool: 'Ihr zwei',
+            ),
+          ],
+          if (_compatibilityHistory.isNotEmpty) ...[
+            const SizedBox(height: 32),
+            _buildSectionTitle(
+                'Letzte Vergleiche', 'Tippe auf ein Paar, um es neu zu sehen'),
+            const SizedBox(height: 12),
+            for (final e in _compatibilityHistory)
+              Padding(
+                padding: const EdgeInsets.only(bottom: 8),
+                child: WBPanel(
+                  world: WBWorld.energie,
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+                  onTap: () {
+                    _name1Controller.text = '${e['name1']}';
+                    _name2Controller.text = '${e['name2']}';
+                    _compareNames();
+                  },
+                  child: SizedBox(
+                    width: double.infinity,
+                    child: PlainText(
+                      '${e['name1']} und ${e['name2']}',
+                      style: const TextStyle(color: Colors.white, fontSize: 16),
+                    ),
+                  ),
+                ),
+              ),
           ],
         ],
       ),
@@ -265,78 +294,24 @@ extension _Widgets2 on _GematriaCalculatorScreenState {
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 4),
       child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(
-            label,
-            style: const TextStyle(color: Colors.white70, fontSize: 14),
-          ),
-          Text(
-            value,
-            style: const TextStyle(
-              color: Color(0xFFA855F7),
-              fontSize: 14,
-              fontWeight: FontWeight.bold,
+          Expanded(
+            child: Text(
+              label,
+              style: const TextStyle(color: Colors.white70, fontSize: 14),
             ),
           ),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildCompatibilityResult() {
-    Color scoreColor;
-    String scoreLabel;
-    String scoreIcon;
-
-    if (_compatibilityScore >= 80) {
-      scoreColor = const Color(0xFF4CAF50);
-      scoreLabel = 'PERFEKTE HARMONIE';
-      scoreIcon = '💚';
-    } else if (_compatibilityScore >= 60) {
-      scoreColor = const Color(0xFFFFEB3B);
-      scoreLabel = 'GUTE VERBINDUNG';
-      scoreIcon = '💛';
-    } else if (_compatibilityScore >= 40) {
-      scoreColor = const Color(0xFFFF9800);
-      scoreLabel = 'AUSGEGLICHEN';
-      scoreIcon = '🧡';
-    } else {
-      scoreColor = const Color(0xFFF44336);
-      scoreLabel = 'HERAUSFORDERND';
-      scoreIcon = '❤️';
-    }
-
-    return Container(
-      padding: const EdgeInsets.all(24),
-      decoration: WBBoxDecoration(
-        world: WBWorld.energie,
-        gradient: LinearGradient(
-          colors: [scoreColor.withValues(alpha: 0.2), const Color(0xFF1E1E1E)],
-        ),
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: scoreColor),
-      ),
-      child: Column(
-        children: [
-          WBEmojiIcon(scoreIcon, size: 48),
-          const SizedBox(height: 16),
-          Text(
-            '$_compatibilityScore%',
-            style: TextStyle(
-              fontSize: 48,
-              fontWeight: FontWeight.bold,
-              color: scoreColor,
-            ),
-          ),
-          const SizedBox(height: 8),
-          Text(
-            scoreLabel,
-            style: TextStyle(
-              fontSize: 16,
-              fontWeight: FontWeight.bold,
-              color: scoreColor,
-              letterSpacing: 0,
+          const SizedBox(width: 12),
+          Expanded(
+            child: Text(
+              value,
+              textAlign: TextAlign.end,
+              style: const TextStyle(
+                color: Color(0xFFC79AFF),
+                fontSize: 14,
+                fontWeight: FontWeight.bold,
+              ),
             ),
           ),
         ],
@@ -362,38 +337,49 @@ extension _Widgets2 on _GematriaCalculatorScreenState {
             children: [
               WBEmojiIcon(icon, size: 24),
               const SizedBox(width: 12),
-              Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    label,
-                    style: const TextStyle(
-                      color: Color(0xFFC79AFF),
-                      fontSize: 14,
-                      fontWeight: FontWeight.bold,
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      label,
+                      style: const TextStyle(
+                        color: Color(0xFFC79AFF),
+                        fontSize: 14,
+                        fontWeight: FontWeight.bold,
+                      ),
                     ),
-                  ),
-                  Text(
-                    name,
-                    style: const TextStyle(
-                      color: Colors.white,
-                      fontSize: 16,
-                      fontWeight: FontWeight.w600,
+                    PlainText(
+                      name,
+                      style: const TextStyle(
+                        color: Colors.white,
+                        fontSize: 16,
+                        fontWeight: FontWeight.w600,
+                      ),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
             ],
           ),
           const SizedBox(height: 12),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
             children: [
-              _buildValueChip('$hebrew', const Color(0xFFC79AFF)),
-              _buildValueChip('$latin', const Color(0xFFA855F7)),
-              _buildValueChip('$soul', const Color(0xFFA855F7)),
+              _buildValueChip('Hebräisch $hebrew', const Color(0xFFC79AFF)),
+              _buildValueChip('Lateinisch $latin', const Color(0xFFC79AFF)),
+              _buildValueChip('Reduziert $soul', const Color(0xFFC79AFF)),
             ],
           ),
+          if (latin > 0) ...[
+            const SizedBox(height: 8),
+            Text(
+              'Grundzahl ${gematriaDigit(latin)} aus dem lateinischen Wert: '
+              '${numberMeaning(latin).theme}',
+              style: const TextStyle(color: Colors.white70, fontSize: 14),
+            ),
+          ],
         ],
       ),
     );
@@ -509,6 +495,8 @@ extension _Widgets2 on _GematriaCalculatorScreenState {
               '📅',
               'Summe: $day + $month + $year = ${day + month + year} → $todayValue'),
           const SizedBox(height: 12),
+          _dayForYou(_digit(todayValue)),
+          const SizedBox(height: 12),
           _buildTimeCard('Monats-Energie', 'Monat $month / $year', monthValue,
               '🌙', 'Summe: $month + $year = ${month + year} → $monthValue'),
           const SizedBox(height: 12),
@@ -516,6 +504,18 @@ extension _Widgets2 on _GematriaCalculatorScreenState {
               'Quersumme: ${yearDigits.join(' + ')} = ${yearDigits.reduce((a, b) => a + b)} → $yearValue'),
         ],
       ),
+    );
+  }
+
+  Widget _dayForYou(int number) {
+    final step = spiritDaySteps[number - 1];
+    return _forYou(
+      number,
+      meaning: 'Der Tag hat die Grundzahl $number, '
+          '${numberMeaning(number).theme}. ${spiritDayTexts[number - 1]}',
+      today: DateUtils.isSameDay(_selectedDate, DateTime.now())
+          ? step
+          : 'Trag dir für den gewählten Tag ein: $step',
     );
   }
 
@@ -538,25 +538,27 @@ extension _Widgets2 on _GematriaCalculatorScreenState {
             children: [
               WBEmojiIcon(icon, size: 32),
               const SizedBox(width: 12),
-              Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    label,
-                    style: const TextStyle(
-                      color: Color(0xFFC79AFF),
-                      fontSize: 14,
-                      fontWeight: FontWeight.bold,
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      label,
+                      style: const TextStyle(
+                        color: Color(0xFFC79AFF),
+                        fontSize: 14,
+                        fontWeight: FontWeight.bold,
+                      ),
                     ),
-                  ),
-                  Text(
-                    dateStr,
-                    style: const TextStyle(
-                      color: Colors.white,
-                      fontSize: 16,
+                    Text(
+                      dateStr,
+                      style: const TextStyle(
+                        color: Colors.white,
+                        fontSize: 16,
+                      ),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
             ],
           ),
@@ -612,6 +614,12 @@ extension _Widgets2 on _GematriaCalculatorScreenState {
         children: [
           _buildSectionTitle(
               'Gematria Encoder', 'Verschlüssle Nachrichten mit Zahlen'),
+          const SizedBox(height: 8),
+          const Text(
+            'Jedes Wort wird zu seinem lateinischen Wert. $_latinMethod Zurück '
+            'in Worte geht es nicht, denn viele Worte haben denselben Wert.',
+            style: TextStyle(color: Colors.white70, fontSize: 14, height: 1.5),
+          ),
           const SizedBox(height: 20),
           TextField(
             controller: _encoderController,
@@ -633,6 +641,8 @@ extension _Widgets2 on _GematriaCalculatorScreenState {
               onPressed: () {
                 setState(() {
                   _encodedMessage = _encodeMessage(_encoderController.text);
+                  _encodedValue = GematriaEngine.calculateLatinGematria(
+                      _encoderController.text);
                 });
               },
               style: ElevatedButton.styleFrom(
@@ -682,6 +692,19 @@ extension _Widgets2 on _GematriaCalculatorScreenState {
                 ],
               ),
             ),
+            if (_encodedValue > 0) ...[
+              const SizedBox(height: 16),
+              _forYou(
+                _encodedValue,
+                meaning: 'Deine Nachricht hat zusammen den Wert '
+                    '$_encodedValue und die Grundzahl ${_digit(_encodedValue)}, '
+                    '${_meaningOf(_encodedValue).theme}. '
+                    '${wordMatchText(_encodedValue)}',
+                today: 'Schreib die Zahlen auf einen Zettel und leg ihn '
+                    'dorthin, wo du ihn heute noch einmal siehst.',
+                question: 'Was ist dir an dieser Nachricht wichtig?',
+              ),
+            ],
           ],
         ],
       ),
@@ -796,6 +819,23 @@ extension _Widgets2 on _GematriaCalculatorScreenState {
         ),
       );
     }
+  }
+
+  Widget _journalForYou() {
+    final value = _journalEntries.isEmpty
+        ? 0
+        : (_journalEntries.first['totalVibration'] as num? ?? 0).toInt();
+    final number = value > 0
+        ? _digit(value)
+        : spiritDayNumber(_profile, DateTime.now()) ?? _digit(_personalYear);
+    final text = value > 0
+        ? 'Dein letzter Eintrag hat den Wert $value und die Grundzahl $number'
+        : 'Deine Zahl für heute ist die $number';
+    return SpiritForYou(
+      meaning: '$text. Sie steht für ${numberMeaning(number).theme}.',
+      today: 'Beantworte oben in zwei Sätzen: '
+          '${numberMeaning(number).question}',
+    );
   }
 
   Widget _buildJournalTab() {
@@ -918,6 +958,10 @@ extension _Widgets2 on _GematriaCalculatorScreenState {
               ],
             ),
           ),
+
+          const SizedBox(height: 24),
+
+          _journalForYou(),
 
           const SizedBox(height: 24),
 
@@ -1049,7 +1093,7 @@ extension _Widgets2 on _GematriaCalculatorScreenState {
                             ],
                           ),
                           const SizedBox(height: 12),
-                          Text(
+                          PlainText(
                             entry['text'],
                             style: const TextStyle(
                               color: Colors.white,

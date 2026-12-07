@@ -1,10 +1,11 @@
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
-import 'dart:async';
 import 'dart:convert';
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 import 'package:http/http.dart' as http;
+import 'package:url_launcher/url_launcher.dart';
 
 import '../../widgets/restriction_gate.dart';
+import '../../widgets/spirit_for_you.dart';
 import '../../widgets/wb_empty_text.dart';
 
 // ═══════════════════════════════════════════════════════════════════════════
@@ -16,12 +17,14 @@ class _BookResult {
   final String author;
   final int? year;
   final String? key;
+  final bool english;
 
   const _BookResult({
     required this.title,
     required this.author,
     this.year,
     this.key,
+    this.english = false,
   });
 
   String get openLibUrl => key != null ? 'https://openlibrary.org$key' : '';
@@ -129,6 +132,127 @@ const Map<String, String> _spiritualContexts = {
           'Strategien und Autoritäten zur bewussten Lebensführung.',
 };
 
+/// What the topic means for the user, a step for today and the fitting tool.
+const _topicSteps = {
+  'meditation': [
+    'Du brauchst dafür kein Vorwissen. Ein paar ruhige Minuten reichen.',
+    'Setz dich drei Minuten hin und zähl deine Atemzüge.',
+    'Meditation',
+  ],
+  'manifestation': [
+    'Ein klarer Wunsch hilft dir, die passenden Schritte zu sehen.',
+    'Schreib einen Wunsch auf und dazu einen ersten kleinen Schritt.',
+    'Affirmationen',
+  ],
+  'karma': [
+    'Was du tust, wirkt weiter. Darauf hast du jeden Tag Einfluss.',
+    'Tu jemandem etwas Gutes, ohne es weiterzuerzählen.',
+  ],
+  'chakren': [
+    'Die Chakren geben dir eine einfache Landkarte, um in dich hineinzuspüren.',
+    'Leg eine Hand auf die Brust und atme zehnmal ruhig dorthin.',
+    'Chakren',
+  ],
+  'akasha': [
+    'Du kannst dein eigenes Gedächtnis pflegen, indem du aufschreibst, was dich bewegt.',
+    'Schreib einen Eintrag über etwas, das du heute verstanden hast.',
+    'Akasha-Chronik',
+  ],
+  'astralreise': [
+    'Viele nähern sich dem Thema über ihre Träume. Das geht ganz in Ruhe.',
+    'Leg Stift und Papier ans Bett und schreib morgen früh deinen Traum auf.',
+    'Traumdeutung',
+  ],
+  'mondphasen': [
+    'Der Mond kann dir einen Rhythmus geben: anfangen, wachsen lassen, loslassen.',
+    'Schau heute Abend, wie der Mond steht.',
+    'Mondkalender',
+  ],
+  'heilung': [
+    'Ruhe und Zuwendung können guttun. Bei Beschwerden gehört eine Ärztin oder ein Arzt dazu.',
+    'Nimm dir zehn Minuten Ruhe und spür nach, was dir gerade guttut.',
+    'Körperscan',
+  ],
+  'quantenbewusstsein': [
+    'Was Bewusstsein ist, weiß noch niemand sicher. Dein eigenes kannst du aber beobachten.',
+    'Schau eine Minute lang deinen Gedanken zu, ohne ihnen zu folgen.',
+    'Meditation',
+  ],
+  'dreifältige göttin': [
+    'Jede Lebensphase hat ihre eigene Kraft, auch deine jetzige.',
+    'Sag oder schreib einer Frau Danke, von der du viel gelernt hast.',
+    'Götter-Orakel',
+  ],
+  'reiki': [
+    'Ruhig aufgelegte Hände empfinden viele als wohltuend. Das kannst du bei dir selbst probieren.',
+    'Leg dir fünf Minuten lang die Hände auf den Bauch und atme ruhig.',
+    'Chakren',
+  ],
+  'schamanismus': [
+    'Im Schamanismus ist die Natur ein Gegenüber. Du kannst ihr heute zuhören.',
+    'Geh raus und such einen Stein oder Zweig, der dir auffällt.',
+    'Schamanen-Reise',
+  ],
+  'numerologie': [
+    'Deine Zahlen geben dir Stichworte, über die du nachdenken kannst.',
+    'Zähl die Ziffern deines Geburtsdatums zusammen, bis eine Zahl übrig bleibt.',
+    'Numerologie',
+  ],
+  'astrologie': [
+    'Dein Horoskop ist ein Bild, mit dem du über dich nachdenken kannst.',
+    'Frag in deiner Familie nach deiner genauen Geburtszeit.',
+    'Geburtshoroskop 360°',
+  ],
+  'tarot': [
+    'Die Karten stellen dir Fragen. Die Antworten kommen von dir.',
+    'Zieh eine Karte und schau das Bild eine Minute an, bevor du den Text liest.',
+    'Tarot-Orakel',
+  ],
+  'kristalle': [
+    'Ein Stein in der Hand kann dich daran erinnern, kurz innezuhalten.',
+    'Nimm einen Stein in die Hand und spür, wie er langsam warm wird.',
+    'Kristalle',
+  ],
+  'kabbala': [
+    'Der Lebensbaum ordnet große Themen. Such dir davon erst einmal eines aus.',
+    'Überleg, was du gerade mehr brauchst: Milde oder Strenge.',
+    'Kabbala',
+  ],
+  'hermetik': [
+    '„Wie oben, so unten“ heißt für dich: Im Kleinen zeigt sich oft das Große.',
+    'Räum eine kleine Ecke auf und achte darauf, wie du dich danach fühlst.',
+    'Hermetik',
+  ],
+  'yoga': [
+    'Yoga beginnt mit Atem und Aufmerksamkeit, nicht mit Gelenkigkeit.',
+    'Streck dich einmal lang nach oben und atme fünfmal tief durch.',
+    'Yoga Asanas',
+  ],
+  'human design': [
+    'Human Design lädt dich ein, deine eigene Art zu entscheiden ernst zu nehmen.',
+    'Triff eine kleine Entscheidung erst morgen und achte auf dein Bauchgefühl.',
+    'Human Design',
+  ],
+};
+
+/// Key of the built-in text that fits the search, or null.
+String? spiritTopic(String query) {
+  final q = query.trim().toLowerCase();
+  for (final key in _spiritualContexts.keys) {
+    if (q.contains(key) || (q.length >= 4 && key.contains(q))) return key;
+  }
+  // Other forms of the word, such as "Chakra" or "Schamane".
+  for (final word in q.split(' ')) {
+    if (word.length < 6) continue;
+    for (final key in _spiritualContexts.keys) {
+      if (!key.contains(' ') && key.startsWith(word.substring(0, 5))) {
+        return key;
+      }
+    }
+  }
+  return null;
+}
+
 // ═══════════════════════════════════════════════════════════════════════════
 // ENERGIE RECHERCHE SCREEN
 // ═══════════════════════════════════════════════════════════════════════════
@@ -149,14 +273,14 @@ class _EnergieRechercheScreenState extends State<EnergieRechercheScreen>
 
   // ── State ────────────────────────────────────────────────────────────────
   final _searchCtrl = TextEditingController();
-  final _scrollCtrl = ScrollController();
   bool _isLoading = false;
   String? _currentQuery;
 
   List<_BookResult> _books = [];
   List<_WikiResult> _wikiResults = [];
   List<_PubMedResult> _pubmedResults = [];
-  String? _spiritualContext;
+  String? _topic;
+  int _failed = 0;
   String? _error;
 
   // ── Farben ───────────────────────────────────────────────────────────────
@@ -208,7 +332,6 @@ class _EnergieRechercheScreenState extends State<EnergieRechercheScreen>
     _bgCtrl.dispose();
     _entryCtrl.dispose();
     _searchCtrl.dispose();
-    _scrollCtrl.dispose();
     super.dispose();
   }
 
@@ -222,65 +345,76 @@ class _EnergieRechercheScreenState extends State<EnergieRechercheScreen>
       _books = [];
       _wikiResults = [];
       _pubmedResults = [];
-      _spiritualContext = null;
+      _topic = spiritTopic(query);
+      _failed = 0;
       _error = null;
     });
 
-    try {
-      await Future.wait([
-        _searchOpenLibrary(query),
-        _searchWikipedia(query),
-        _searchPubMed(query),
-      ]);
-      _findSpiritualContext(query);
-    } catch (e) {
-      if (mounted) {
-        setState(() =>
-            _error = 'Fehler beim Laden: Bitte Internetverbindung prüfen.');
+    await Future.wait([
+      _searchOpenLibrary(query.trim()),
+      _searchWikipedia(query.trim()),
+      _searchPubMed(query.trim()),
+    ]);
+    if (!mounted) return;
+    setState(() {
+      _isLoading = false;
+      if (_failed == 3) {
+        _error = 'Gerade keine Verbindung zum Internet. Bücher, Wikipedia und '
+            'Studien findest du, sobald du wieder online bist.';
       }
-    } finally {
-      if (mounted) setState(() => _isLoading = false);
-    }
-
-    // Sanft nach unten scrollen
-    await Future.delayed(const Duration(milliseconds: 400));
-    if (_scrollCtrl.hasClients) {
-      await _scrollCtrl.animateTo(
-        _scrollCtrl.position.maxScrollExtent * 0.3,
-        duration: const Duration(milliseconds: 600),
-        curve: Curves.easeOutCubic,
-      );
-    }
+    });
   }
+
+  Future<void> _open(String url) async {
+    var opened = false;
+    try {
+      opened = await launchUrl(Uri.parse(url),
+          mode: LaunchMode.externalApplication);
+    } catch (_) {}
+    if (opened || !mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
+        content: Text('Die Seite lässt sich gerade nicht öffnen.')));
+  }
+
+  Widget _link(String url, Widget card) => url.isEmpty
+      ? card
+      : Semantics(
+          link: true,
+          child: GestureDetector(onTap: () => _open(url), child: card),
+        );
 
   Future<void> _searchOpenLibrary(String query) async {
     try {
-      final encoded = Uri.encodeComponent('$query spirituality');
-      final uri =
-          Uri.parse('https://openlibrary.org/search.json?q=$encoded&limit=5');
-      final resp = await http.get(uri).timeout(const Duration(seconds: 8));
-      if (resp.statusCode == 200) {
-        final data = json.decode(resp.body) as Map<String, dynamic>;
-        final docs = (data['docs'] as List<dynamic>?) ?? [];
-        if (mounted) {
-          setState(() {
-            _books = docs.take(5).map((d) {
-              final doc = d as Map<String, dynamic>;
-              final authors =
-                  (doc['author_name'] as List<dynamic>?)?.cast<String>() ?? [];
-              return _BookResult(
-                title: (doc['title'] as String?) ?? 'Unbekannter Titel',
-                author: authors.isNotEmpty ? authors.first : 'Unbekannt',
-                year: doc['first_publish_year'] as int?,
-                key: doc['key'] as String?,
-              );
-            }).toList();
-          });
-        }
+      var books = await _loadBooks('$query language:ger');
+      if (books.isEmpty) {
+        books = await _loadBooks('$query spirituality', english: true);
       }
+      if (mounted) setState(() => _books = books);
     } catch (_) {
-      // Fehler ignorieren — andere Quellen laufen weiter
+      _failed++;
     }
+  }
+
+  Future<List<_BookResult>> _loadBooks(String query,
+      {bool english = false}) async {
+    final uri = Uri.parse('https://openlibrary.org/search.json'
+        '?q=${Uri.encodeComponent(query)}&limit=5');
+    final resp = await http.get(uri).timeout(const Duration(seconds: 8));
+    if (resp.statusCode != 200) return const [];
+    final data = json.decode(resp.body) as Map<String, dynamic>;
+    final docs = (data['docs'] as List<dynamic>?) ?? [];
+    return docs.take(5).map((d) {
+      final doc = d as Map<String, dynamic>;
+      final authors =
+          (doc['author_name'] as List<dynamic>?)?.cast<String>() ?? [];
+      return _BookResult(
+        title: (doc['title'] as String?) ?? 'Unbekannter Titel',
+        author: authors.isNotEmpty ? authors.first : 'Unbekannt',
+        year: doc['first_publish_year'] as int?,
+        key: doc['key'] as String?,
+        english: english,
+      );
+    }).toList();
   }
 
   Future<void> _searchWikipedia(String query) async {
@@ -326,7 +460,9 @@ class _EnergieRechercheScreenState extends State<EnergieRechercheScreen>
         }
         if (mounted) setState(() => _wikiResults = results);
       }
-    } catch (_) {}
+    } catch (_) {
+      _failed++;
+    }
   }
 
   Future<void> _searchPubMed(String query) async {
@@ -371,29 +507,30 @@ class _EnergieRechercheScreenState extends State<EnergieRechercheScreen>
           }
         }
       }
-    } catch (_) {}
+    } catch (_) {
+      _failed++;
+    }
   }
 
-  void _findSpiritualContext(String query) {
-    final q = query.toLowerCase();
-    String? found;
-    for (final key in _spiritualContexts.keys) {
-      if (q.contains(key) || key.contains(q)) {
-        found = _spiritualContexts[key];
-        break;
-      }
+  Widget _forYou() {
+    final step = _topicSteps[_topic];
+    if (step == null) {
+      return SpiritForYou(
+        meaning: 'Zu „$_currentQuery“ gibt es etwas zu lesen. Du musst nicht '
+            'alles wissen, ein guter Gedanke reicht.',
+        today: 'Lies einen Beitrag und schreib einen Satz auf, der dir '
+            'weiterhilft.',
+        question: 'Was nimmst du daraus mit?',
+        source: 'Spirituelle Recherche',
+      );
     }
-    // Fuzzy: erstes Wort des Querys
-    if (found == null) {
-      final firstWord = q.split(' ').first;
-      for (final key in _spiritualContexts.keys) {
-        if (key.contains(firstWord) || firstWord.contains(key)) {
-          found = _spiritualContexts[key];
-          break;
-        }
-      }
-    }
-    if (mounted) setState(() => _spiritualContext = found);
+    return SpiritForYou(
+      meaning: step[0],
+      today: step[1],
+      question: 'Was interessiert dich daran?',
+      source: 'Spirituelle Recherche',
+      tool: step.length > 2 ? step[2] : null,
+    );
   }
 
   // ── Build ─────────────────────────────────────────────────────────────────
@@ -433,8 +570,8 @@ class _EnergieRechercheScreenState extends State<EnergieRechercheScreen>
             GestureDetector(
               onTap: () => Navigator.pop(context),
               child: Container(
-                width: 36,
-                height: 36,
+                width: 44,
+                height: 44,
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
                   color: Colors.white.withValues(alpha: 0.08),
@@ -446,11 +583,13 @@ class _EnergieRechercheScreenState extends State<EnergieRechercheScreen>
               ),
             ),
             const SizedBox(width: 12),
-            const Text('Spirituelle Recherche',
-                style: TextStyle(
-                    color: Colors.white,
-                    fontSize: 20,
-                    fontWeight: FontWeight.bold)),
+            const Expanded(
+              child: Text('Spirituelle Recherche',
+                  style: TextStyle(
+                      color: Colors.white,
+                      fontSize: 20,
+                      fontWeight: FontWeight.bold)),
+            ),
           ]),
           const SizedBox(height: 14),
           // Suchfeld
@@ -511,7 +650,7 @@ class _EnergieRechercheScreenState extends State<EnergieRechercheScreen>
           const SizedBox(height: 12),
           // Vorschlags-Chips
           SizedBox(
-            height: 36,
+            height: 44,
             child: ListView.builder(
               scrollDirection: Axis.horizontal,
               physics: const BouncingScrollPhysics(),
@@ -524,7 +663,7 @@ class _EnergieRechercheScreenState extends State<EnergieRechercheScreen>
                 child: Container(
                   margin: const EdgeInsets.only(right: 8),
                   padding:
-                      const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+                      const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
                   decoration: WBBoxDecoration(
                     world: WBWorld.energie,
                     color: Colors.white.withValues(alpha: 0.06),
@@ -548,7 +687,8 @@ class _EnergieRechercheScreenState extends State<EnergieRechercheScreen>
   // ── Leerer Zustand ────────────────────────────────────────────────────────
   Widget _buildEmptyState() {
     return Center(
-      child: AnimatedBuilder(
+      child: SingleChildScrollView(
+          child: AnimatedBuilder(
         animation: _bgCtrl,
         builder: (_, __) => Column(
           mainAxisAlignment: MainAxisAlignment.center,
@@ -582,18 +722,18 @@ class _EnergieRechercheScreenState extends State<EnergieRechercheScreen>
                     fontSize: 16,
                     fontWeight: FontWeight.bold)),
             const SizedBox(height: 8),
-            const Text('Bücher, Wikipedia, Wissenschaft & mehr',
-                style: TextStyle(color: Colors.white38, fontSize: 14)),
+            const Text('Bücher, Wikipedia und Studien zu deinem Thema',
+                textAlign: TextAlign.center,
+                style: TextStyle(color: Colors.white60, fontSize: 14)),
           ],
         ),
-      ),
+      )),
     );
   }
 
   // ── Ergebnisse ────────────────────────────────────────────────────────────
   Widget _buildResults() {
     return ListView(
-      controller: _scrollCtrl,
       padding: const EdgeInsets.fromLTRB(16, 4, 16, 100),
       physics: const BouncingScrollPhysics(),
       children: [
@@ -601,28 +741,40 @@ class _EnergieRechercheScreenState extends State<EnergieRechercheScreen>
         Padding(
           padding: const EdgeInsets.only(bottom: 16),
           child: Row(children: [
-            Container(
-              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-              decoration: WBBoxDecoration(
-                world: WBWorld.energie,
-                color: _purple.withValues(alpha: 0.2),
-                borderRadius: BorderRadius.circular(14),
-                border: Border.all(color: _purple.withValues(alpha: 0.4)),
+            Flexible(
+              child: Container(
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                decoration: WBBoxDecoration(
+                  world: WBWorld.energie,
+                  color: _purple.withValues(alpha: 0.2),
+                  borderRadius: BorderRadius.circular(14),
+                  border: Border.all(color: _purple.withValues(alpha: 0.4)),
+                ),
+                child: PlainText('„$_currentQuery“',
+                    style: const TextStyle(
+                        color: Colors.white70,
+                        fontSize: 14,
+                        fontWeight: FontWeight.w500)),
               ),
-              child: Text('🔍 "$_currentQuery"',
-                  style: const TextStyle(
-                      color: Colors.white70,
-                      fontSize: 14,
-                      fontWeight: FontWeight.w500)),
             ),
           ]),
         ),
+
+        // Built-in text first: it needs no connection.
+        if (_topic != null) ...[
+          _buildSectionHeader('Überlieferung'),
+          _buildSpiritualCard(),
+          const SizedBox(height: 16),
+          _forYou(),
+          const SizedBox(height: 16),
+        ],
 
         // Loading Shimmer
         if (_isLoading) ...[
           _buildShimmerSection('Bücher & Texte'),
           _buildShimmerSection('Wikipedia'),
-          _buildShimmerSection('Wissenschaft'),
+          _buildShimmerSection('Studien'),
         ],
 
         // Fehler
@@ -630,18 +782,11 @@ class _EnergieRechercheScreenState extends State<EnergieRechercheScreen>
 
         // Ergebnisse (immer sichtbar, auch während Nachladen)
         if (!_isLoading) ...[
-          // Spirituelle Perspektive (zuoberst wenn vorhanden)
-          if (_spiritualContext != null) ...[
-            _buildSectionHeader('Geistige Perspektive'),
-            _buildSpiritualCard(),
-            const SizedBox(height: 16),
-          ],
-
           // Bücher
           if (_books.isNotEmpty) ...[
             _buildSectionHeader('Bücher & Texte'),
             ..._books.asMap().entries.map((e) => _AnimatedCard(
-                delay: e.key * 80, child: _buildBookCard(e.value))),
+                delay: e.key * 80, child: _link(e.value.openLibUrl, _buildBookCard(e.value)))),
             const SizedBox(height: 16),
           ],
 
@@ -649,24 +794,30 @@ class _EnergieRechercheScreenState extends State<EnergieRechercheScreen>
           if (_wikiResults.isNotEmpty) ...[
             _buildSectionHeader('Wikipedia'),
             ..._wikiResults.asMap().entries.map((e) => _AnimatedCard(
-                delay: e.key * 80, child: _buildWikiCard(e.value))),
+                delay: e.key * 80, child: _link(e.value.url, _buildWikiCard(e.value)))),
             const SizedBox(height: 16),
           ],
 
           // PubMed
           if (_pubmedResults.isNotEmpty) ...[
-            _buildSectionHeader('Wissenschaft & Spiritualität'),
+            _buildSectionHeader('Studien'),
             ..._pubmedResults.asMap().entries.map((e) => _AnimatedCard(
-                delay: e.key * 80, child: _buildPubMedCard(e.value))),
+                delay: e.key * 80, child: _link(e.value.url, _buildPubMedCard(e.value)))),
             const SizedBox(height: 16),
           ],
+
+          if (_topic == null &&
+              (_books.isNotEmpty ||
+                  _wikiResults.isNotEmpty ||
+                  _pubmedResults.isNotEmpty))
+            _forYou(),
 
           // Keine Ergebnisse
           if (_books.isEmpty &&
               _wikiResults.isEmpty &&
               _pubmedResults.isEmpty &&
-              _spiritualContext == null &&
-              !_isLoading)
+              _topic == null &&
+              _error == null)
             _buildNoResultsCard(),
         ],
       ],
@@ -723,7 +874,7 @@ class _EnergieRechercheScreenState extends State<EnergieRechercheScreen>
                     fontWeight: FontWeight.bold)),
           ]),
           const SizedBox(height: 10),
-          Text(_spiritualContext!,
+          Text(_spiritualContexts[_topic]!,
               style: const TextStyle(
                   color: Colors.white70,
                   fontSize: 14,
@@ -772,7 +923,8 @@ class _EnergieRechercheScreenState extends State<EnergieRechercheScreen>
                 overflow: TextOverflow.ellipsis),
             const SizedBox(height: 3),
             Text(
-                '${book.author}${book.year != null ? "  ·  ${book.year}" : ""}',
+                '${book.author}${book.year != null ? "  ·  ${book.year}" : ""}'
+                '${book.english ? "  ·  auf Englisch" : ""}',
                 style: const TextStyle(color: Colors.white38, fontSize: 14)),
           ]),
         ),
@@ -861,8 +1013,8 @@ class _EnergieRechercheScreenState extends State<EnergieRechercheScreen>
                 maxLines: 3,
                 overflow: TextOverflow.ellipsis),
             const SizedBox(height: 4),
-            Text('PubMed ID: ${study.pmid}',
-                style: const TextStyle(color: Colors.white38, fontSize: 12)),
+            const Text('Studie auf Englisch',
+                style: TextStyle(color: Colors.white60, fontSize: 14)),
           ]),
         ),
         const SizedBox(width: 8),
@@ -877,7 +1029,7 @@ class _EnergieRechercheScreenState extends State<EnergieRechercheScreen>
           child: const Text('Ansehen',
               style: TextStyle(
                   color: Color(0xFFC79AFF),
-                  fontSize: 12,
+                  fontSize: 14,
                   fontWeight: FontWeight.bold)),
         ),
       ]),

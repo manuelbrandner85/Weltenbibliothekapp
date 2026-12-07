@@ -1,11 +1,5 @@
-// ᚱ RUNEN-ORAKEL · Cinematic Casting + AI-Lesung + Bind-Rune-Generator
-//
-// 24 Elder Futhark Runen mit klassischer + reversed Bedeutung.
-// 3 Spreads: Tagesrune · Nornen (Urd/Verdandi/Skuld) · Asgard-Kreuz (5).
-// Cast-Animation: Runen fallen aus Beutel auf Tuch.
-// AI-Lesung via /api/mentor/chat (alchemist).
-// Bind-Rune-Generator: kombiniere 2-3 Runen zu Sigille.
-// History: SharedPreferences + spirit_readings.
+// Runes of the Elder Futhark: cast, texts for every place, bind rune. Every
+// cast is saved by itself. The AI reading is an extra.
 
 import 'package:weltenbibliothek/widgets/wb/wb_oracle_clip.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_result_scene.dart';
@@ -22,14 +16,18 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../../config/api_config.dart';
 import '../../../core/storage/unified_storage_service.dart';
+import '../../../data/elder_futhark_24.dart';
+import '../../../data/rune_sentences.dart';
 import '../../../services/spirit_reading_service.dart';
+import '../../../services/spirit_store.dart';
 import '../../../theme/wb_cinematic_tokens.dart';
 import '../../../widgets/cinematic/wb_ambient_particles.dart';
 import '../../../widgets/cinematic/wb_glass_app_bar.dart';
 import '../../../widgets/cinematic/wb_vignette.dart';
 import '../../../widgets/wb/wb_emoji_art_map.dart';
 import '../../../widgets/wb/wb_emoji_icon.dart';
-import '../../../utils/wb_error_text.dart';
+import '../../../widgets/lesson_series_screen.dart';
+import '../../../widgets/spirit_for_you.dart';
 
 class RunesOracleScreen extends StatefulWidget {
   const RunesOracleScreen({super.key});
@@ -63,7 +61,11 @@ class _RunesOracleScreenState extends State<RunesOracleScreen>
   /// False until the first rune lies on the leather.
   bool _landed = false;
   String? _aiReading;
+  String? _aiError;
   bool _loadingAi = false;
+
+  /// Diary row of the open cast.
+  String? _savedId;
   List<_RuneHistory> _history = [];
 
   // Bind-Rune
@@ -121,18 +123,26 @@ class _RunesOracleScreenState extends State<RunesOracleScreen>
       _drawn = picks;
       _landed = false;
       _aiReading = null;
+      _aiError = null;
+      _savedId = null;
       _focusIndex = 0;
       _phase = _Phase.revealing;
     });
+    _saveReading();
   }
 
   Future<void> _requestAiReading() async {
     HapticFeedback.selectionClick();
-    setState(() => _loadingAi = true);
+    setState(() {
+      _loadingAi = true;
+      _aiError = null;
+    });
+    final drawn = _drawn;
+    var answer = '';
     try {
       final runesText = _drawn
           .map((d) => '${d.position}: ${d.rune.name} (${d.rune.glyph})'
-              '${d.reversed ? " — umgekehrt/merkstave" : ""} — ${d.rune.meaning}')
+              '${d.reversed ? " — umgekehrt/merkstave" : ""}: ${d.reversed ? d.rune.reversedMeaning : d.rune.meaning}')
           .join('\n');
       final prompt = StringBuffer()
         ..writeln('Lies dieses Runen-Wurf in der Tradition des Elder Futhark:')
@@ -165,81 +175,78 @@ class _RunesOracleScreenState extends State<RunesOracleScreen>
           .timeout(const Duration(seconds: 40));
       if (res.statusCode == 200) {
         final data = jsonDecode(res.body) as Map<String, dynamic>;
-        final answer = ((data['reply'] ??
-                data['answer'] ??
-                data['response'] ??
-                data['message'] ??
-                '') as String)
+        answer = '${data['reply'] ?? data['answer'] ?? data['response'] ?? data['message'] ?? ''}'
             .trim();
-        if (answer.isNotEmpty) {
-          if (mounted) {
-            setState(() {
-              _aiReading = answer;
-              _loadingAi = false;
-            });
-          }
-          return;
-        }
       }
-      if (mounted) {
-        setState(() {
-          _aiReading =
-              'Die KI-Lesung ist gerade nicht verfügbar. Die Bedeutung deiner Runen steht oben.';
-          _loadingAi = false;
-        });
-      }
-    } catch (e) {
-      if (mounted) {
-        setState(() {
-          _aiReading = wbErrorText(e);
-          _loadingAi = false;
-        });
-      }
+    } catch (_) {
+      // Handled below: the texts of the runes stay.
     }
+    // Other runes were cast meanwhile.
+    if (!mounted || !identical(drawn, _drawn)) return;
+    setState(() {
+      _loadingAi = false;
+      if (answer.isEmpty) {
+        _aiError = 'Die ausführliche Deutung ist gerade nicht erreichbar. Die '
+            'Texte zu deinen Runen stehen oben.';
+      } else {
+        _aiReading = answer;
+      }
+    });
+    if (answer.isNotEmpty) await _saveReading();
   }
 
   Future<void> _saveReading() async {
-    if (_drawn.isEmpty) return;
-    final username = UnifiedStorageService().getUsername('energie');
+    final drawn = _drawn;
+    final result = {
+      'spread': _spread.code,
+      'question': _question,
+      'runes': [
+        for (final d in drawn)
+          {
+            'glyph': d.rune.glyph,
+            'name': d.rune.name,
+            'reversed': d.reversed,
+            'position': d.position,
+          },
+      ],
+      'text': [
+        for (final d in drawn) '${d.position}: ${d.title}. ${d.sentence}',
+      ].join('\n'),
+      'ai_reading': _aiReading,
+    };
+    final id = _savedId;
+    if (id != null) {
+      try {
+        await SpiritStore.of('spirit_readings').update(id, {'result': result});
+      } catch (_) {
+        // The entry was deleted in the diary meanwhile.
+      }
+      return;
+    }
+    final spread = _spread;
+    final question = _question;
     final userId = await UnifiedStorageService().getCurrentUserId() ?? 'anonym';
     final saved = await SpiritReadingService.instance.save(
       userId: userId,
-      username: username,
+      username: UnifiedStorageService().getUsername('energie'),
       tool: 'runes',
-      summary: '${_spread.icon} ${_spread.name}: '
-          '${_drawn.map((d) => d.rune.glyph).join(" ")}',
-      result: {
-        'spread': _spread.code,
-        'question': _question,
-        'runes': _drawn
-            .map((d) => {
-                  'glyph': d.rune.glyph,
-                  'name': d.rune.name,
-                  'reversed': d.reversed,
-                  'position': d.position,
-                })
-            .toList(),
-        'ai_reading': _aiReading,
-      },
+      summary: '${spread.name}: ${drawn.map((d) => d.rune.name).join(", ")}',
+      result: result,
     );
-    _history.insert(
-        0,
-        _RuneHistory(
-          spread: _spread.code,
-          question: _question,
-          glyphs: _drawn.map((d) => d.rune.glyph).toList(),
-          createdAt: DateTime.now().toIso8601String(),
-        ));
-    if (_history.length > 30) _history = _history.sublist(0, 30);
+    _history = [
+      _RuneHistory(
+        spread: spread.code,
+        question: question,
+        glyphs: drawn.map((d) => d.rune.glyph).toList(),
+        createdAt: DateTime.now().toIso8601String(),
+      ),
+      ..._history.take(29),
+    ];
     await _persistHistory();
     if (!mounted) return;
-    setState(() {});
-    ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-      content: Text(saved != null
-          ? 'ᚷ Wyrd-Lesung im Akasha-Tagebuch + lokaler Verlauf'
-          : 'ᚷ Lokal gespeichert (Cloud offline)'),
-      backgroundColor: _primary,
-    ));
+    setState(() {
+      if (identical(drawn, _drawn)) _savedId = saved?.id;
+    });
   }
 
   void _reset() {
@@ -247,6 +254,9 @@ class _RunesOracleScreenState extends State<RunesOracleScreen>
       _phase = _Phase.pickSpread;
       _drawn = [];
       _aiReading = null;
+      _aiError = null;
+      _loadingAi = false;
+      _savedId = null;
       _question = '';
       _bindMode = false;
       _bindSelection.clear();
@@ -289,18 +299,12 @@ class _RunesOracleScreenState extends State<RunesOracleScreen>
               tooltip: _bindMode ? 'Bind-Modus aus' : 'Bind-Rune erstellen',
               onPressed: _toggleBindRune,
             ),
-          if (_phase == _Phase.revealing && _drawn.isNotEmpty) ...[
-            IconButton(
-              icon: const Icon(Icons.bookmark_added_rounded, color: _gold),
-              tooltip: 'Speichern',
-              onPressed: _saveReading,
-            ),
+          if (_phase == _Phase.revealing && _drawn.isNotEmpty)
             IconButton(
               icon: const Icon(Icons.refresh_rounded, color: Colors.white),
               tooltip: 'Neuer Wurf',
               onPressed: _reset,
             ),
-          ],
           if (_phase == _Phase.pickSpread && _history.isNotEmpty)
             IconButton(
               icon: const Icon(Icons.history_rounded, color: Colors.white),
@@ -470,6 +474,8 @@ class _RunesOracleScreenState extends State<RunesOracleScreen>
     if (_bindMode) return _bindRuneView();
 
     final focused = _drawn[_focusIndex];
+    final single = _drawn.length == 1;
+    final main = _drawn[_spread.main];
     return Column(children: [
       // Runen-Reihe
       if (_drawn.length > 1)
@@ -518,7 +524,7 @@ class _RunesOracleScreenState extends State<RunesOracleScreen>
             const SizedBox(height: 14),
             _afterLanding(Column(children: [
               Text(
-                '${focused.rune.name}${focused.reversed ? ", umgekehrt" : ""}',
+                focused.title,
                 style: const TextStyle(
                     color: Colors.white,
                     fontSize: 20,
@@ -529,7 +535,28 @@ class _RunesOracleScreenState extends State<RunesOracleScreen>
                   style: const TextStyle(
                       color: _accent, fontSize: 14, letterSpacing: 0)),
               const SizedBox(height: 8),
+              Text(
+                single
+                    ? runePositionTexts[focused.position]!
+                    : '${runePositionTexts[focused.position]} '
+                        '${focused.sentence}',
+                style: const TextStyle(
+                    color: Colors.white70, fontSize: 16, height: 1.5),
+                textAlign: TextAlign.center,
+              ),
+              const SizedBox(height: 14),
+              SpiritForYou(
+                meaning: single
+                    ? main.sentence
+                    : 'Schau besonders auf „${main.position}“. Dort liegt '
+                        '${main.title}. ${main.sentence}',
+                today: runeSentences[main.rune.name]![2]!,
+                question: main.lesson.reflection.replaceAll(' — ', ', '),
+                source: 'Runen',
+              ),
+              const SizedBox(height: 14),
               Container(
+                width: double.infinity,
                 padding: const EdgeInsets.all(14),
                 decoration: WBBoxDecoration(
                   world: WBWorld.energie,
@@ -540,8 +567,10 @@ class _RunesOracleScreenState extends State<RunesOracleScreen>
                 child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
+                      _kv('Überliefert', focused.lesson.meaning),
+                      const SizedBox(height: 8),
                       _kv(
-                          'Bedeutung',
+                          'Stichworte',
                           focused.reversed
                               ? focused.rune.reversedMeaning
                               : focused.rune.meaning),
@@ -552,6 +581,14 @@ class _RunesOracleScreenState extends State<RunesOracleScreen>
                     ]),
               ),
               const SizedBox(height: 18),
+              if (_aiError != null)
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 12),
+                  child: Text(_aiError!,
+                      style: const TextStyle(
+                          color: Colors.white70, fontSize: 14, height: 1.4),
+                      textAlign: TextAlign.center),
+                ),
               if (_aiReading == null && !_loadingAi)
                 ElevatedButton.icon(
                   onPressed: _requestAiReading,
@@ -643,7 +680,7 @@ class _RunesOracleScreenState extends State<RunesOracleScreen>
                         color: _gold, size: 16),
                     const SizedBox(width: 8),
                     Expanded(
-                      child: Text('"$_question"',
+                      child: PlainText('„$_question“',
                           style: const TextStyle(
                               color: Colors.white70,
                               fontSize: 14,
@@ -651,6 +688,10 @@ class _RunesOracleScreenState extends State<RunesOracleScreen>
                     ),
                   ]),
                 ),
+              const SizedBox(height: 12),
+              const Text('Dieser Wurf steht auch in deinem Tagebuch.',
+                  style: TextStyle(color: Colors.white54, fontSize: 14),
+                  textAlign: TextAlign.center),
             ])),
           ]),
         ),
@@ -853,7 +894,7 @@ class _RunesOracleScreenState extends State<RunesOracleScreen>
                           ]),
                           if (h.question.isNotEmpty) ...[
                             const SizedBox(height: 4),
-                            Text('"${h.question}"',
+                            PlainText('„${h.question}“',
                                 style: const TextStyle(
                                     color: Colors.white70,
                                     fontSize: 14,
@@ -888,8 +929,12 @@ class _Spread {
   final String icon;
   final int count;
   final List<String> positions;
+
+  /// Index of the rune that gives the advice.
+  final int main;
   const _Spread(this.code, this.name, this.tagline, this.icon, this.count,
-      this.positions);
+      this.positions,
+      {this.main = 0});
 }
 
 const List<_Spread> _spreads = [
@@ -904,15 +949,16 @@ const List<_Spread> _spreads = [
   _Spread(
     'norns',
     'Nornen-Wurf',
-    'Urd · Verdandi · Skuld — Vergangenheit/Gegenwart/Zukunft.',
+    'Drei Runen für gestern, heute und morgen.',
     'ᚦ',
     3,
     ['Urd (Vergangenheit)', 'Verdandi (Gegenwart)', 'Skuld (Zukunft)'],
+    main: 1,
   ),
   _Spread(
     'asgard',
     'Asgard-Kreuz',
-    'Tiefer 5-Runen-Wurf für komplexe Fragen.',
+    'Fünf Runen für große Fragen.',
     'ᚹ',
     5,
     [
@@ -922,6 +968,7 @@ const List<_Spread> _spreads = [
       'Empfohlene Tat',
       'Endergebnis',
     ],
+    main: 3,
   ),
 ];
 
@@ -1163,6 +1210,13 @@ class _DrawnRune {
   final String position;
   const _DrawnRune(
       {required this.rune, required this.reversed, required this.position});
+
+  String get title => '${rune.name}${reversed ? ", umgekehrt" : ""}';
+  String get sentence => runeSentences[rune.name]![reversed ? 1 : 0]!;
+
+  /// The entry of the lesson series; both lists have the same order.
+  LessonSeriesEntry get lesson =>
+      elderFutharkPath24[_elderFuthark.indexOf(rune)];
 }
 
 class _RuneHistory {
@@ -1189,8 +1243,6 @@ class _RuneHistory {
         createdAt: j['createdAt'] as String? ?? '',
       );
 }
-
-// ── PAINTER: 3 CineOrbs (Dark Green/Ice/Gold) ──────────────────────────────
 
 // ── PAINTER: Bind-Rune ──────────────────────────────────────────────────────
 class _BindRunePainter extends CustomPainter {

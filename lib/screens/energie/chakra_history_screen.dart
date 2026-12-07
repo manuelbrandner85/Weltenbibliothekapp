@@ -5,12 +5,16 @@
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:convert';
 
+import 'package:flutter/foundation.dart' show mapEquals;
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../widgets/cinematic/wb_ambient_particles.dart';
 import '../../widgets/cinematic/wb_glass_app_bar.dart';
 import '../../widgets/cinematic/wb_vignette.dart';
+import '../../services/spirit_self.dart';
+import '../../widgets/spirit_for_you.dart';
+import 'chakra_scan_screen.dart';
 
 import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
 
@@ -38,6 +42,7 @@ class ChakraHistoryScreen extends StatefulWidget {
 
 class _ChakraHistoryScreenState extends State<ChakraHistoryScreen> {
   List<_ChakraScanEntry> _scans = [];
+  ChakraScan? _latest;
   bool _loading = true;
   _ChakraScanEntry? _compareA;
   _ChakraScanEntry? _compareB;
@@ -83,9 +88,18 @@ class _ChakraHistoryScreenState extends State<ChakraHistoryScreen> {
           })
           .whereType<_ChakraScanEntry>()
           .toList();
+      // Older versions saved one scan several times in a row.
+      for (var i = entries.length - 1; i > 0; i--) {
+        if (mapEquals(entries[i].scores, entries[i - 1].scores) &&
+            entries[i].ts.difference(entries[i - 1].ts).inHours.abs() < 1) {
+          entries.removeAt(i - 1);
+        }
+      }
+      final latest = await loadLatestChakraScan();
       if (!mounted) return;
       setState(() {
         _scans = entries;
+        _latest = latest;
         _loading = false;
       });
     } catch (_) {
@@ -119,6 +133,16 @@ class _ChakraHistoryScreenState extends State<ChakraHistoryScreen> {
                         children: [
                           _statsHeader(),
                           const SizedBox(height: 14),
+                          if (_latest != null) ...[
+                            SpiritForYou(
+                              meaning: '${_change()}${_latest!.meaning}',
+                              today: _latest!.help.today,
+                              question: _latest!.help.question,
+                              source: 'Chakren',
+                              tool: _latest!.help.tool,
+                            ),
+                            const SizedBox(height: 14),
+                          ],
                           _trendChart(),
                           const SizedBox(height: 14),
                           if (_compareA != null && _compareB != null) ...[
@@ -134,6 +158,33 @@ class _ChakraHistoryScreenState extends State<ChakraHistoryScreen> {
     );
   }
 
+  /// Größte Veränderung seit dem Scan davor.
+  String _change() {
+    if (_scans.length < 2) return '';
+    var name = '';
+    var points = 0;
+    _scans[0].scores.forEach((k, v) {
+      final before = _scans[1].scores[k];
+      if (before == null) return;
+      final diff = ((v - before) * 100).round();
+      if (diff.abs() > points.abs()) {
+        name = k;
+        points = diff;
+      }
+    });
+    if (points == 0) return 'Seit dem Scan davor ist alles gleich geblieben. ';
+    return 'Seit dem Scan davor hat sich dein $name am meisten verändert '
+        '(${points.abs()} Punkte ${points > 0 ? 'mehr' : 'weniger'}). ';
+  }
+
+  Future<void> _openScan() async {
+    await Navigator.push(
+      context,
+      MaterialPageRoute<void>(builder: (_) => const ChakraScanScreen()),
+    );
+    if (mounted) await _load();
+  }
+
   Widget _emptyState() {
     return Center(
       child: Padding(
@@ -145,10 +196,21 @@ class _ChakraHistoryScreenState extends State<ChakraHistoryScreen> {
                 size: 80, color: Colors.white.withValues(alpha: 0.2)),
             const SizedBox(height: 18),
             const Text(
-              'Noch keine Chakra-Scans.\nMache deinen ersten Scan!',
+              'Noch keine Chakra-Scans.',
               textAlign: TextAlign.center,
               style:
                   TextStyle(color: Colors.white60, fontSize: 14, height: 1.5),
+            ),
+            const SizedBox(height: 16),
+            ElevatedButton.icon(
+              onPressed: _openScan,
+              icon: const Icon(Icons.play_arrow_rounded),
+              label: const Text('Chakra-Scan starten'),
+              style: ElevatedButton.styleFrom(
+                backgroundColor: const Color(0xFFA855F7),
+                foregroundColor: Colors.white,
+                minimumSize: const Size(0, 48),
+              ),
             ),
           ],
         ),
@@ -270,7 +332,7 @@ class _ChakraHistoryScreenState extends State<ChakraHistoryScreen> {
             child: CustomPaint(
               size: Size.infinite,
               painter: _TrendChartPainter(
-                scans: _scans.reversed.take(20).toList().reversed.toList(),
+                scans: _scans.take(20).toList().reversed.toList(),
                 chakraOrder: _chakraOrder,
                 colors: _chakraColors,
               ),

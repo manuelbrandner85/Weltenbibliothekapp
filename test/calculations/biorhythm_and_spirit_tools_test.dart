@@ -1,18 +1,7 @@
 import 'dart:math' as math;
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:weltenbibliothek/models/energie_profile.dart';
 import 'package:weltenbibliothek/models/spirit_tools_models.dart';
-import 'package:weltenbibliothek/services/spirit_calculations/all_spirit_tools_engine.dart';
-
-EnergieProfile profile(String first, String last, DateTime birth) =>
-    EnergieProfile(
-      username: 'tester',
-      firstName: first,
-      lastName: last,
-      birthDate: birth,
-      birthPlace: 'Wien',
-    );
 
 void main() {
   group('BiorhythmData.calculate', () {
@@ -73,47 +62,5 @@ void main() {
         }
       }
     });
-  });
-
-  group('AllSpiritToolsEngine', () {
-    test('cycles: 7-year cycle and Saturn phase follow the age', () {
-      final now = DateTime.now();
-      // Born on Jan 1 -> completed age is exactly 29 for the whole year.
-      final p = profile('Anna', 'Schmidt', DateTime(now.year - 29, 1, 1));
-      final r = AllSpiritToolsEngine.calculateCycles(p);
-      expect(r.cycle7Year, 29 % 7 + 1);
-      expect(r.saturnPhase, 'Erster Return');
-      expect(r.cycleAlignment, inInclusiveRange(0.0, 100.0));
-      expect(r.profileName, 'Anna Schmidt');
-    });
-
-    test('cycles: young profile is before the Saturn return', () {
-      final now = DateTime.now();
-      final p = profile('Max', 'Muster', DateTime(now.year - 20, 1, 1));
-      final r = AllSpiritToolsEngine.calculateCycles(p);
-      expect(r.saturnPhase, 'Vor-Return');
-      expect(r.cycle7Year, 20 % 7 + 1);
-    });
-
-    test('energy field works for a regular name', () {
-      final p = profile('Anna', 'Schmidt', DateTime(1985, 3, 15));
-      final r = AllSpiritToolsEngine.calculateEnergyField(p);
-      expect(r.overallFieldStrength, inInclusiveRange(0.0, 100.0));
-      expect(r.coherence, inInclusiveRange(0.0, 100.0));
-    });
-
-    test(
-      'energy field does not crash for a name without a/e/i/o/u',
-      () {
-        // "Glynn Wynn" is a real name containing no a/e/i/o/u/ae/oe/ue.
-        // _calculateSoulNumber filters the vowels and then calls
-        // Iterable.reduce on an empty iterable -> StateError("No element").
-        final p = profile('Glynn', 'Wynn', DateTime(1985, 3, 15));
-        expect(
-          () => AllSpiritToolsEngine.calculateEnergyField(p),
-          returnsNormally,
-        );
-      },
-    );
   });
 }

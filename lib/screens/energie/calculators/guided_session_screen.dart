@@ -5,7 +5,10 @@ import 'package:flutter_tts/flutter_tts.dart';
 import 'package:just_audio/just_audio.dart';
 
 import '../../../data/guided_sessions.dart';
+import '../../../data/spirit_practice.dart';
+import '../../../services/practice_audio.dart';
 import '../../../widgets/cinematic/wb_remote_asset.dart';
+import '../../../widgets/spirit_for_you.dart';
 import '../../../widgets/wb/wb_ambient.dart';
 import '../../../widgets/wb/wb_box_decoration.dart';
 import '../../../widgets/wb/wb_remote_picture.dart';
@@ -31,13 +34,13 @@ class GuidedSessionScreen extends StatefulWidget {
 class _GuidedSessionScreenState extends State<GuidedSessionScreen> {
   final AudioPlayer _voice = AudioPlayer();
   final FlutterTts _tts = FlutterTts();
-  final WBAmbient _ambient = WBAmbient();
+  final PracticeAudio _audio = PracticeAudio();
   WBSound _sound = WBSound.stille;
   Timer? _ticker;
   bool _running = false;
   bool _finished = false;
   int _step = 0;
-  int _left = 0;
+  PracticeClock _clock = PracticeClock(Duration.zero);
 
   /// Goes up with every step, so a slow download never talks into the next.
   int _turn = 0;
@@ -50,13 +53,13 @@ class _GuidedSessionScreenState extends State<GuidedSessionScreen> {
     _ticker?.cancel();
     _voice.dispose().ignore();
     _tts.stop().ignore();
-    _ambient.dispose();
+    _audio.dispose();
     super.dispose();
   }
 
   Future<void> _playSound(WBSound sound) async {
     // Struck and drummed sounds stay below the voice.
-    final ok = await _ambient.play(
+    final ok = await _audio.loop(
       sound,
       volume: sound == WBSound.trommel ? 0.3 : 0.5,
     );
@@ -71,6 +74,7 @@ class _GuidedSessionScreenState extends State<GuidedSessionScreen> {
   }
 
   void _start() {
+    _audio.begin();
     _playSound(_sound);
     _go(0);
   }
@@ -85,13 +89,13 @@ class _GuidedSessionScreenState extends State<GuidedSessionScreen> {
       _running = true;
       _finished = false;
       _step = step;
-      _left = _s.stepSeconds;
+      _clock = PracticeClock(Duration(seconds: _s.stepSeconds))..start();
     });
-    _ticker = Timer.periodic(const Duration(seconds: 1), (_) {
-      if (_left <= 1) {
+    _ticker = Timer.periodic(const Duration(milliseconds: 500), (_) {
+      if (_clock.secondsLeft() == 0) {
         _go(_step + 1);
       } else {
-        setState(() => _left--);
+        setState(() {});
       }
     });
     _speak(step);
@@ -131,9 +135,13 @@ class _GuidedSessionScreenState extends State<GuidedSessionScreen> {
   void _end({bool finished = false}) {
     _turn++;
     _ticker?.cancel();
-    if (!finished) _voice.stop().ignore();
+    _voice.stop().ignore();
     _tts.stop().ignore();
-    _ambient.stop().ignore();
+    if (finished) {
+      _audio.finish().ignore();
+    } else {
+      _audio.hush();
+    }
     setState(() {
       _running = false;
       _finished = finished;
@@ -145,7 +153,7 @@ class _GuidedSessionScreenState extends State<GuidedSessionScreen> {
   Widget build(BuildContext context) {
     final step = _s.steps[_step];
     final last = _step == _s.steps.length - 1;
-    final time = '${_left ~/ 60}:${(_left % 60).toString().padLeft(2, '0')}';
+    final words = guidedWords[_s.key];
     const grey = TextStyle(color: Colors.white60, fontSize: 14);
     return WBSubPage(
       world: WBWorld.energie,
@@ -175,26 +183,36 @@ class _GuidedSessionScreenState extends State<GuidedSessionScreen> {
           ),
         ),
         const SizedBox(height: 8),
-        Text(
-          _running
-              ? step.text
-              : '${_s.minutes} Minuten, ${_s.steps.length} Schritte. Mach es '
-                  'dir bequem und hör einfach zu.',
-          style: const TextStyle(
-            color: Colors.white70,
-            fontSize: 16,
-            height: 1.5,
+        if (_finished && words != null)
+          SpiritForYou(
+            meaning: words.meaning,
+            today: words.today,
+            question: words.question,
+            source: _s.title,
+          )
+        else
+          Text(
+            _running
+                ? step.text
+                : '${_s.minutes} Minuten, ${_s.steps.length} Schritte. Mach '
+                    'es dir bequem und hör einfach zu. Ein Gong sagt dir, '
+                    'wann es vorbei ist.',
+            style: const TextStyle(
+              color: Colors.white70,
+              fontSize: 16,
+              height: 1.5,
+            ),
           ),
-        ),
         const SizedBox(height: 24),
         if (_running) ...[
           LinearProgressIndicator(
-            value: (_step + 1 - _left / _s.stepSeconds) / _s.steps.length,
+            value: (_step + _clock.progress()) / _s.steps.length,
             backgroundColor: Colors.white12,
           ),
           const SizedBox(height: 8),
           Text(
-            'Schritt ${_step + 1} von ${_s.steps.length}, noch $time',
+            'Schritt ${_step + 1} von ${_s.steps.length}, '
+            'noch ${clockText(_clock.secondsLeft())}',
             style: grey,
           ),
           const SizedBox(height: 16),

@@ -19,6 +19,8 @@ import 'package:permission_handler/permission_handler.dart';
 
 import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
 
+import '../../../widgets/spirit_for_you.dart';
+
 class VoiceAffirmationScreen extends StatefulWidget {
   const VoiceAffirmationScreen({super.key});
 
@@ -254,15 +256,33 @@ class _VoiceAffirmationScreenState extends State<VoiceAffirmationScreen> {
                         ? _buildEmpty()
                         : ListView.builder(
                             padding: const EdgeInsets.fromLTRB(16, 16, 16, 16),
-                            itemCount: _affirmations.length,
-                            itemBuilder: (_, i) =>
-                                _buildAffCard(_affirmations[i]),
+                            itemCount: _affirmations.length + 1,
+                            itemBuilder: (_, i) => i < _affirmations.length
+                                ? _buildAffCard(_affirmations[i])
+                                : _buildForYou(),
                           ),
                   ),
                   _buildRecordPanel(),
                 ],
               ),
       ),
+    );
+  }
+
+  Widget _buildForYou() {
+    final n = _affirmations.length;
+    return SpiritForYou(
+      meaning: n == 1
+          ? 'Du hast einen Satz in deiner eigenen Stimme. Einer genügt, wenn '
+              'du ihn oft hörst.'
+          : 'Du hast $n Sätze in deiner eigenen Stimme. Nimm für diese Woche '
+              'nur einen davon.',
+      today: 'Hör ihn heute vor dem Schlafen dreimal und sprich beim letzten '
+          'Mal leise mit.',
+      question: 'Wie klingt deine Stimme, wenn sie dir Gutes sagt?',
+      source: 'Voice-Affirmation',
+      tool: 'Affirmationen',
+      toolLabel: 'Neue Sätze finden',
     );
   }
 
@@ -324,7 +344,7 @@ class _VoiceAffirmationScreenState extends State<VoiceAffirmationScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(a.title,
+              PlainText(a.title,
                   style: const TextStyle(
                       color: Colors.white,
                       fontSize: 14,

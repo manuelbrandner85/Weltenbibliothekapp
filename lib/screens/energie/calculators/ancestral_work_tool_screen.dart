@@ -1,19 +1,24 @@
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:weltenbibliothek/services/spirit_store.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
+import 'package:flutter/services.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../../data/spirit_tables.dart';
+import '../../../services/ancestor_tree.dart';
 import '../../../utils/wb_error_text.dart';
 
 import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
+import '../../../widgets/spirit_for_you.dart';
 import '../../../widgets/wb/wb_emoji_icon.dart';
+import '../../../widgets/wb/wb_panel.dart';
 import '../../../widgets/wb_empty_text.dart';
 // ─────────────────────────────────────────────────────────────────────────────
-// AncestralWorkToolScreen – 3 Tabs
+// AncestralWorkToolScreen – 4 Tabs
 //   Tab 0: Ahnen   (eingetragene Ahnen, hinzufügen/bearbeiten)
 //   Tab 1: Muster  (Familien-/Generationsmuster, hinzufügen/bearbeiten)
 //   Tab 2: Rituale (8 öffentliche Rituale aus verschiedenen Traditionen)
+//   Tab 3: Stammbaum (same people as Ahnen, by generation)
 // ─────────────────────────────────────────────────────────────────────────────
 
 const _kAmber = Color(0xFFD4A24C);
@@ -41,7 +46,7 @@ class _AncestralWorkToolScreenState extends State<AncestralWorkToolScreen>
   @override
   void initState() {
     super.initState();
-    _tabs = TabController(length: 3, vsync: this);
+    _tabs = TabController(length: 4, vsync: this);
     _bgCtrl = AnimationController(
       vsync: this,
       duration: const Duration(seconds: 8),
@@ -72,10 +77,13 @@ class _AncestralWorkToolScreenState extends State<AncestralWorkToolScreen>
           indicatorColor: _kAmber,
           labelColor: _kAmber,
           unselectedLabelColor: Colors.white54,
+          isScrollable: true,
+          tabAlignment: TabAlignment.start,
           tabs: const [
             Tab(icon: Icon(Icons.family_restroom), text: 'Ahnen'),
             Tab(icon: Icon(Icons.hub_outlined), text: 'Muster'),
             Tab(icon: Icon(Icons.auto_stories), text: 'Rituale'),
+            Tab(icon: Icon(Icons.account_tree), text: 'Stammbaum'),
           ],
         ),
       ),
@@ -114,6 +122,7 @@ class _AncestralWorkToolScreenState extends State<AncestralWorkToolScreen>
             _AncestorsTab(),
             _PatternsTab(),
             _RitualsTab(),
+            _TreeTab(),
           ],
         ),
       ),
@@ -146,6 +155,7 @@ class _CineOrb extends StatelessWidget {
 // ─────────────────────────────────────────────────────────────────────────────
 
 const Map<String, String> _kRelations = {
+  'self': 'Ich',
   'mother': 'Mutter',
   'father': 'Vater',
   'grandmother_mat': 'Großmutter (mütterl.)',
@@ -183,6 +193,7 @@ class _AncestorsTabState extends State<_AncestorsTab> {
       _error = null;
     });
     try {
+      await migrateFamilyTree();
       final rows = await SpiritStore.of('ancestors').rows();
       if (!mounted) return;
       setState(() {
@@ -339,7 +350,7 @@ class _AncestorsTabState extends State<_AncestorsTab> {
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Text(r['name'] as String? ?? '—',
+                            PlainText(r['name'] as String? ?? '',
                                 style: const TextStyle(
                                     color: Colors.white,
                                     fontSize: 16,
@@ -366,7 +377,7 @@ class _AncestorsTabState extends State<_AncestorsTab> {
                         runSpacing: 6,
                         children: traits
                             .map((t) => Chip(
-                                  label: Text(t,
+                                  label: PlainText(t,
                                       style: const TextStyle(
                                           color: Colors.white70, fontSize: 14)),
                                   backgroundColor: _kBorder,
@@ -379,7 +390,7 @@ class _AncestorsTabState extends State<_AncestorsTab> {
                     ],
                     if ((r['story'] as String?)?.isNotEmpty ?? false) ...[
                       const SizedBox(height: 8),
-                      Text(r['story'] as String,
+                      PlainText(r['story'] as String,
                           maxLines: 2,
                           overflow: TextOverflow.ellipsis,
                           style: const TextStyle(
@@ -396,9 +407,228 @@ class _AncestorsTabState extends State<_AncestorsTab> {
   }
 }
 
+class _TreeTab extends StatefulWidget {
+  const _TreeTab();
+  @override
+  State<_TreeTab> createState() => _TreeTabState();
+}
+
+class _TreeTabState extends State<_TreeTab> {
+  List<Map<String, dynamic>>? _rows;
+  String? _error;
+
+  @override
+  void initState() {
+    super.initState();
+    _load();
+  }
+
+  Future<void> _load() async {
+    try {
+      await migrateFamilyTree();
+      final rows = await SpiritStore.of('ancestors').rows();
+      if (!mounted) return;
+      setState(() {
+        _rows = rows;
+        _error = null;
+      });
+    } catch (e) {
+      if (mounted) setState(() => _error = wbErrorText(e));
+    }
+  }
+
+  Future<void> _edit(String relation, [Map<String, dynamic>? person]) async {
+    final saved = await showModalBottomSheet<bool>(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: Colors.transparent,
+      builder: (_) =>
+          _AncestorEditorSheet(existing: person, relation: relation),
+    );
+    if (saved == true) await _load();
+  }
+
+  Future<void> _copy() async {
+    final messenger = ScaffoldMessenger.of(context);
+    await Clipboard.setData(ClipboardData(
+      text: [
+        for (final r in _rows!)
+          [
+            '${_kRelations[r['relation']] ?? r['relation']}: ${r['name']}',
+            (r['known_traits'] as List? ?? const []).join(', '),
+            r['story'] ?? '',
+          ].where((t) => '$t'.isNotEmpty).join('\n'),
+      ].join('\n\n'),
+    ));
+    messenger.showSnackBar(const SnackBar(
+        content: Text('Dein Stammbaum ist kopiert. Du kannst ihn jetzt in '
+            'eine Notiz einfügen.')));
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final rows = _rows;
+    if (_error != null) {
+      return Center(
+        child: TextButton(
+          onPressed: _load,
+          child: Text('$_error\nErneut versuchen', textAlign: TextAlign.center),
+        ),
+      );
+    }
+    if (rows == null) return const WBLoading(world: WBWorld.energie);
+    final themes = repeatedThemes(rows);
+    final words = themes.values.take(3).join(', ');
+    const placed = {
+      'self', 'mother', 'father', 'great_grandmother', 'great_grandfather', //
+      'grandmother_mat', 'grandfather_mat', 'grandmother_pat',
+      'grandfather_pat',
+    };
+    const head = TextStyle(color: _kAmber, fontSize: 14);
+    Widget slot(String relation) => _slot(relation, rows, themes);
+    Widget pair(List<Widget> left, List<Widget> right) => Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Expanded(child: Column(children: left)),
+            const SizedBox(width: 8),
+            Expanded(child: Column(children: right)),
+          ],
+        );
+    return ListView(
+      padding: const EdgeInsets.fromLTRB(16, 16, 16, 40),
+      children: [
+        const Text('Urgroßeltern', style: head),
+        const SizedBox(height: 8),
+        pair([slot('great_grandmother')], [slot('great_grandfather')]),
+        const SizedBox(height: 8),
+        pair([
+          const Text('Seite der Mutter', style: head),
+          const SizedBox(height: 8),
+          slot('grandmother_mat'),
+          slot('grandfather_mat'),
+          slot('mother'),
+        ], [
+          const Text('Seite des Vaters', style: head),
+          const SizedBox(height: 8),
+          slot('grandmother_pat'),
+          slot('grandfather_pat'),
+          slot('father'),
+        ]),
+        slot('self'),
+        const SizedBox(height: 8),
+        SpiritForYou(
+          meaning: rows.isEmpty
+              ? 'Dein Stammbaum ist noch leer. Ein einziger Name reicht für '
+                  'den Anfang.'
+              : themes.isEmpty
+                  ? 'Noch wiederholt sich kein Thema. Schreib bei zwei '
+                      'Generationen Eigenschaften dazu, dann siehst du, was '
+                      'weitergegeben wurde.'
+                  : 'Das kommt in mehreren Generationen vor: $words. Du darfst '
+                      'davon behalten, was dir guttut.',
+          today: themes.isEmpty
+              ? 'Frag jemanden aus der Familie nach einer Geschichte über '
+                  'deine Großeltern und trag sie hier ein.'
+              : 'Zünde eine Kerze an und sag: Danke für das Gute. Das andere '
+                  'darf bei euch bleiben.',
+          question: themes.isEmpty
+              ? 'Welche Geschichte aus deiner Familie kennst du noch?'
+              : 'Was davon möchtest du weitergeben und was nicht?',
+          source: 'Ahnenarbeit',
+        ),
+        const SizedBox(height: 16),
+        if (rows.any((r) => !placed.contains(r['relation']))) ...[
+          const Text('Weitere', style: head),
+          const SizedBox(height: 8),
+          for (final r in rows)
+            if (!placed.contains(r['relation'])) _person(r, themes),
+        ],
+        const Text(
+          'Was du früher im Stammbaum eingetragen hast, bleibt nur auf diesem '
+          'Gerät. Neue Einträge werden mit deinem Konto gesichert, wenn du '
+          'angemeldet bist.',
+          style: TextStyle(color: Colors.white60, fontSize: 14, height: 1.5),
+        ),
+        if (rows.isNotEmpty)
+          TextButton.icon(
+            style: TextButton.styleFrom(minimumSize: const Size(0, 48)),
+            onPressed: _copy,
+            icon: const Icon(Icons.copy),
+            label: const Text('Als Text kopieren'),
+          ),
+      ],
+    );
+  }
+
+  Widget _slot(String relation, List<Map<String, dynamic>> rows,
+      Map<String, String> themes) {
+    final people = [
+      for (final r in rows)
+        if (r['relation'] == relation) r,
+    ];
+    if (people.isNotEmpty) {
+      return Column(children: [for (final r in people) _person(r, themes)]);
+    }
+    return _card(
+      onTap: () => _edit(relation),
+      children: [
+        Text(_kRelations[relation]!,
+            style: const TextStyle(color: Colors.white60, fontSize: 14)),
+        const SizedBox(height: 4),
+        const Icon(Icons.add, color: _kAmber, size: 20),
+      ],
+    );
+  }
+
+  Widget _person(Map<String, dynamic> r, Map<String, String> themes) {
+    final shared = [
+      for (final w in ancestorWords(r).entries)
+        if (themes.containsKey(w.key)) w.value,
+    ];
+    return _card(
+      onTap: () => _edit(r['relation'] as String? ?? 'other', r),
+      children: [
+        Text(_kRelations[r['relation']] ?? '',
+            style: const TextStyle(color: Colors.white60, fontSize: 14)),
+        const SizedBox(height: 4),
+        PlainText(r['name'] as String? ?? '',
+            style: const TextStyle(
+                color: Colors.white,
+                fontSize: 16,
+                fontWeight: FontWeight.w600)),
+        if (shared.isNotEmpty) ...[
+          const SizedBox(height: 4),
+          PlainText('Wiederholt sich: ${shared.join(', ')}',
+              style: const TextStyle(color: _kAmber, fontSize: 14)),
+        ],
+      ],
+    );
+  }
+
+  Widget _card({required VoidCallback onTap, required List<Widget> children}) =>
+      Padding(
+        padding: const EdgeInsets.only(bottom: 8),
+        child: WBPanel(
+          world: WBWorld.energie,
+          padding: const EdgeInsets.all(12),
+          onTap: onTap,
+          child: SizedBox(
+            width: double.infinity,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: children,
+            ),
+          ),
+        ),
+      );
+}
+
 class _AncestorEditorSheet extends StatefulWidget {
   final Map<String, dynamic>? existing;
-  const _AncestorEditorSheet({this.existing});
+
+  /// Preselected for a new person.
+  final String relation;
+  const _AncestorEditorSheet({this.existing, this.relation = 'mother'});
   @override
   State<_AncestorEditorSheet> createState() => _AncestorEditorSheetState();
 }
@@ -412,7 +642,7 @@ class _AncestorEditorSheetState extends State<_AncestorEditorSheet> {
   final _giftsCtrl = TextEditingController();
   final _healingCtrl = TextEditingController();
   final _intentionCtrl = TextEditingController();
-  String _relation = 'mother';
+  late String _relation = widget.relation;
   bool _saving = false;
 
   @override

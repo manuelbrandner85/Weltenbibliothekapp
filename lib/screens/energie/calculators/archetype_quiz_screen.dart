@@ -5,6 +5,8 @@
 
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
+import '../../../services/spirit_self.dart';
+import '../../../widgets/spirit_for_you.dart';
 import '../../../widgets/wb/wb_emoji_icon.dart';
 
 // dart2js-Bug-Workaround: Named/positional Records kompilieren nicht zuverlaessig.
@@ -235,6 +237,20 @@ class _ArchetypeQuizScreenState extends State<ArchetypeQuizScreen> {
       return;
     }
     setState(() => _submitted = true);
+    saveArchetypeResult(_result());
+  }
+
+  /// Gleichstand wird als Mischtyp gezeigt.
+  ArchetypeResult _result() {
+    final scores = _scores();
+    final best = scores.reduce((a, b) => a > b ? a : b);
+    return ArchetypeResult(
+      [
+        for (var i = 0; i < scores.length; i++)
+          if (scores[i] == best) i,
+      ],
+      DateTime.now(),
+    );
   }
 
   @override
@@ -266,15 +282,15 @@ class _ArchetypeQuizScreenState extends State<ArchetypeQuizScreen> {
           child: const Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text('Pearson-12-Archetypen-Test',
+              Text('Welcher Archetyp bist du?',
                   style: TextStyle(
                       color: Colors.white,
                       fontSize: 16,
                       fontWeight: FontWeight.bold)),
               SizedBox(height: 4),
               Text(
-                '12 Szenario-Fragen → dein dominanter Pearson-Archetyp. '
-                'Beantworte spontan, nicht "wie sollte ich sein".',
+                '12 kurze Fragen nach den Typen von Carol Pearson. Antworte '
+                'spontan, so wie du bist und nicht, wie du sein solltest.',
                 style:
                     TextStyle(color: Colors.white70, fontSize: 14, height: 1.5),
               ),
@@ -369,15 +385,15 @@ class _ArchetypeQuizScreenState extends State<ArchetypeQuizScreen> {
   Widget _buildResult() {
     final scores = _scores();
     // Top-3 Archetypen
+    final result = _result();
     final indexed = List.generate(scores.length, (i) => MapEntry(i, scores[i]));
-    indexed.sort((a, b) => b.value.compareTo(a.value));
+    // Bei Gleichstand bleibt die Reihenfolge, damit der erste Typ zum
+    // gespeicherten Ergebnis passt.
+    indexed.sort((a, b) =>
+        b.value != a.value ? b.value.compareTo(a.value) : a.key - b.key);
     final top3 = indexed.take(3).toList();
-    final dominant = _archetypes[top3[0].key];
-    // Gleichstand wird als Mischtyp gezeigt.
-    final tied = [
-      for (final e in indexed)
-        if (e.value == top3[0].value) _archetypes[e.key].name,
-    ];
+    final dominant = _archetypes[result.index];
+    final tied = [for (final i in result.tied) _archetypes[i].name];
 
     return ListView(
       padding: const EdgeInsets.fromLTRB(16, 16, 16, 40),
@@ -439,6 +455,19 @@ class _ArchetypeQuizScreenState extends State<ArchetypeQuizScreen> {
               ),
             ],
           ),
+        ),
+        const SizedBox(height: 18),
+        SpiritForYou(
+          meaning: tied.length == 1
+              ? 'In deinen Antworten steckt am meisten von diesem Typ: '
+                  '${result.name}. ${result.about}'
+              : 'Bei dir sind mehrere Typen gleich stark: ${result.name}. '
+                  'Der erste davon: ${result.about}',
+          today: result.today,
+          question: result.question,
+          source: 'Archetypen-Quiz',
+          tool: 'Archetypen',
+          toolLabel: 'Alle 12 Archetypen',
         ),
         const SizedBox(height: 18),
         const Text('Sekundäre Einflüsse',
@@ -543,7 +572,7 @@ class _ArchetypeQuizScreenState extends State<ArchetypeQuizScreen> {
           child: Text('$score',
               textAlign: TextAlign.right,
               style: TextStyle(
-                  color: a.color, fontSize: 12, fontWeight: FontWeight.bold)),
+                  color: a.color, fontSize: 14, fontWeight: FontWeight.bold)),
         ),
       ]),
     );

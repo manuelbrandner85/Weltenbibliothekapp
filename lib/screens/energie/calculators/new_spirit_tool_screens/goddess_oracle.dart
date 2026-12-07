@@ -229,10 +229,65 @@ class _GoddessOracleScreenState extends State<GoddessOracleScreen> {
     },
   ];
 
-  void _drawCard() {
-    setState(() {
-      _selectedDeity = _deities[math.Random().nextInt(_deities.length)];
-    });
+  static const _prefsKey = 'goddess_oracle_day';
+
+  static String get _today {
+    final now = DateTime.now();
+    return '${now.year}-${now.month}-${now.day}';
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    _loadToday();
+  }
+
+  @override
+  void dispose() {
+    GodOracleChatScreen.openWith = null;
+    super.dispose();
+  }
+
+  /// Shows the card if one was already drawn today.
+  Future<bool> _loadToday() async {
+    final saved =
+        (await SharedPreferences.getInstance()).getStringList(_prefsKey);
+    if (saved == null || saved.length != 2 || saved[0] != _today) return false;
+    for (final d in _deities) {
+      if (d['name'] == saved[1]) {
+        _show(d);
+        return true;
+      }
+    }
+    return false;
+  }
+
+  void _show(Map<String, dynamic> deity) {
+    if (!mounted) return;
+    GodOracleChatScreen.openWith = deityName(deity['name'] as String);
+    setState(() => _selectedDeity = deity);
+  }
+
+  Future<void> _drawCard() async {
+    if (await _loadToday()) return;
+    final deity = _deities[math.Random().nextInt(_deities.length)];
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setStringList(_prefsKey, [_today, deity['name'] as String]);
+    _show(deity);
+  }
+
+  Widget _forYou(Map<String, dynamic> deity) {
+    final name = deityName(deity['name'] as String);
+    final question = deityQuestions[name]!;
+    return SpiritForYou(
+      meaning: '${deity['name']} steht für ${deity['domain']}. Dieses Thema '
+          'darf heute Platz in deinem Tag haben.',
+      today: question[1],
+      question: question[0],
+      source: 'Götter-Orakel',
+      tool: 'Götter-Dialog',
+      toolLabel: goddesses.contains(name) ? 'Mit ihr schreiben' : 'Mit ihm schreiben',
+    );
   }
 
   @override
@@ -276,7 +331,7 @@ class _GoddessOracleScreenState extends State<GoddessOracleScreen> {
                   ),
                   SizedBox(height: 8),
                   Text(
-                    'Empfange eine Botschaft von den göttlichen Archetypen',
+                    'Jeden Tag eine Göttin oder ein Gott mit einer Botschaft für dich.',
                     textAlign: TextAlign.center,
                     style: TextStyle(color: Colors.white70),
                   ),
@@ -287,7 +342,8 @@ class _GoddessOracleScreenState extends State<GoddessOracleScreen> {
             SizedBox(height: 24),
 
             // Draw Button
-            Center(
+            if (_selectedDeity == null)
+              Center(
               child: ElevatedButton(
                 onPressed: _drawCard,
                 style: ElevatedButton.styleFrom(
@@ -304,10 +360,8 @@ class _GoddessOracleScreenState extends State<GoddessOracleScreen> {
               ),
             ),
 
-            SizedBox(height: 24),
-
             // Selected Deity Card
-            if (_selectedDeity != null)
+            if (_selectedDeity != null) ...[
               Container(
                 padding: EdgeInsets.all(24),
                 decoration: WBBoxDecoration(
@@ -337,6 +391,7 @@ class _GoddessOracleScreenState extends State<GoddessOracleScreen> {
                     SizedBox(height: 8),
                     Text(
                       '${_selectedDeity!['culture']} • ${_selectedDeity!['domain']}',
+                      textAlign: TextAlign.center,
                       style: TextStyle(
                         fontSize: 14,
                         color: Colors.white70,
@@ -364,12 +419,21 @@ class _GoddessOracleScreenState extends State<GoddessOracleScreen> {
                   ],
                 ),
               ),
+              SizedBox(height: 16),
+              _forYou(_selectedDeity!),
+              SizedBox(height: 12),
+              Text(
+                'Das ist deine Karte für heute. Morgen wartet eine neue.',
+                textAlign: TextAlign.center,
+                style: TextStyle(color: Colors.white70, fontSize: 14),
+              ),
+            ],
 
             SizedBox(height: 24),
 
             // Available Deities
             Text(
-              'Verfügbare Gottheiten',
+              'Alle Göttinnen und Götter',
               style: TextStyle(
                 fontSize: 20,
                 fontWeight: FontWeight.bold,
@@ -433,7 +497,3 @@ class _GoddessOracleScreenState extends State<GoddessOracleScreen> {
     );
   }
 }
-
-// ═══════════════════════════════════════════════════════════
-// 🆕 16. 📅 MOON CALENDAR SCREEN (30-DAY VIEW)
-// ═══════════════════════════════════════════════════════════

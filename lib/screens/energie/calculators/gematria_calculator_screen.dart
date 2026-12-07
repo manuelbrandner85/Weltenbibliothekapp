@@ -8,21 +8,31 @@ import 'package:path_provider/path_provider.dart';
 import 'package:share_plus/share_plus.dart';
 
 import '../../../models/energie_profile.dart';
+import '../../../services/spirit_day.dart';
+import '../../../services/spirit_self.dart';
 import '../../../services/storage_service.dart';
 import '../../../services/spirit_calculations/gematria_engine.dart';
+import '../../../services/spirit_calculations/gematria_meaning.dart';
 import '../../../services/spirit_calculations/letter_normalizer.dart';
 import '../../../utils/wb_error_text.dart';
 import '../../../widgets/profile_required_widget.dart';
+import '../../../widgets/spirit_for_you.dart';
 import '../../../widgets/wb_empty_text.dart';
 import '../../../services/spirit_calculations/numerology_engine.dart';
 import '../../../services/cloudflare_api_service.dart';
 
 import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
 import '../../../widgets/wb/wb_emoji_icon.dart';
+import '../../../widgets/wb/wb_panel.dart';
 
 part 'gematria_calculator_screen/widgets_1.dart';
 part 'gematria_calculator_screen/widgets_2.dart';
 part 'gematria_calculator_screen/widgets_3.dart';
+
+const _hebrewMethod =
+    'Der Name wird Buchstabe für Buchstabe ins Hebräische übertragen. Jeder '
+    'hebräische Buchstabe hat einen Wert von 1 bis 400.';
+const _latinMethod = 'A zählt 1, B zählt 2 und so weiter bis Z mit 26.';
 
 /// 🔢 GEMATRIA LEBENS-READING
 /// Vollständige Lebensanalyse basierend auf der numerischen Schwingung des Namens
@@ -42,19 +52,10 @@ class _GematriaCalculatorScreenState extends State<GematriaCalculatorScreen>
 
   // Cinema background
   late AnimationController _bgCtrl;
-  late AnimationController _pulseCtrl;
 
   // Gematria Berechnungen
   int _hebrewFullName = 0;
   int _latinFullName = 0;
-  // ignore: unused_field
-  int _hebrewFirstName = 0; // ⚠️ UNUSED - Reserved for detailed name analysis
-  // ignore: unused_field
-  int _hebrewLastName = 0; // ⚠️ UNUSED - Reserved for detailed name analysis
-  // ignore: unused_field
-  int _latinFirstName = 0; // ⚠️ UNUSED - Reserved for detailed name analysis
-  // ignore: unused_field
-  int _latinLastName = 0; // ⚠️ UNUSED - Reserved for detailed name analysis
   int _soulNumber = 0;
   int _destinyNumber = 0;
 
@@ -82,18 +83,17 @@ class _GematriaCalculatorScreenState extends State<GematriaCalculatorScreen>
     _bgCtrl =
         AnimationController(vsync: this, duration: const Duration(seconds: 8))
           ..repeat(reverse: true);
-    _pulseCtrl =
-        AnimationController(vsync: this, duration: const Duration(seconds: 3))
-          ..repeat(reverse: true);
   }
 
   @override
   void dispose() {
     _bgCtrl.dispose();
-    _pulseCtrl.dispose();
     _tabController.dispose();
-    // Controllers disposed in their respective sections
     _journalController.dispose();
+    _calculatorController.dispose();
+    _name1Controller.dispose();
+    _name2Controller.dispose();
+    _encoderController.dispose();
     super.dispose();
   }
 
@@ -128,6 +128,38 @@ class _GematriaCalculatorScreenState extends State<GematriaCalculatorScreen>
     }
     return number;
   }
+
+  /// Base number 1 to 9. Names without Latin letters have no value, then the
+  /// life path counts.
+  int _digit(int number) =>
+      gematriaDigit(number > 0 ? number : _lifePathNumber);
+
+  NumberMeaning _meaningOf(int number) => numberMeaning(_digit(number));
+
+  int get _nextYear => _digit(_personalYear) % 9 + 1;
+
+  int get _age {
+    final now = DateTime.now();
+    final b = _profile!.birthDate;
+    final hadBirthday =
+        now.month > b.month || (now.month == b.month && now.day >= b.day);
+    return now.year - b.year - (hadBirthday ? 0 : 1);
+  }
+
+  Widget _forYou(
+    int number, {
+    required String meaning,
+    String? today,
+    String? question,
+    String? tool,
+  }) =>
+      SpiritForYou(
+        meaning: meaning,
+        today: today ?? _meaningOf(number).step,
+        question: question ?? _meaningOf(number).question,
+        source: 'Gematria',
+        tool: tool,
+      );
 
   @override
   Widget build(BuildContext context) {
@@ -237,7 +269,7 @@ class _GematriaCalculatorScreenState extends State<GematriaCalculatorScreen>
     final String karmaInsight = _getKarmaInsight(_lifePathNumber);
     final String soulOrigin = _getSoulOrigin(_soulNumber);
     final String pastLifePattern =
-        _getPastLifePattern(vibration, _destinyNumber);
+        _getPastLifePattern(_soulNumber);
 
     return '$name, dein Name trägt die Schwingung $vibration – ${_getVibrationQuality(vibration)}. Diese Frequenz ist dein kosmischer Fingerabdruck, eingeprägt seit Äonen.\n\n$soulOrigin\n\n$pastLifePattern\n\n$karmaInsight\n\nAls Kind spürtest du wahrscheinlich manchmal, dass du "anders" bist. ${_getChildhoodMemoryPattern(_personalityNumber)} Das ist die Erinnerung deiner Seele. Dein Name ruft diese alte Weisheit wach.';
   }
@@ -246,50 +278,50 @@ class _GematriaCalculatorScreenState extends State<GematriaCalculatorScreen>
     final String soulLessons = _getSoulNumberChildhoodLessons(number);
     final String earlyTraits = _getEarlyPersonalityTraits(_personalityNumber);
     final String familyDynamics =
-        _getFamilyKarmaPattern(_lifePathNumber, number);
+        _getFamilyKarmaPattern(number);
 
     return '$name, deine Kindheit wurde von der Seelen-Zahl $number geprägt – ${_getNumberQuality(number)}. Diese Phase war fundamental.\n\n$soulLessons\n\n$earlyTraits\n\n$familyDynamics\n\nSchau zurück: Erkennst du das Muster? Jede Freude, jeder Schmerz formte dich genau so, wie du sein solltest.';
   }
 
   String _getYoungAdultText(String name, int number) {
     final String destinyUnfolding =
-        _getDestinyUnfoldingPattern(number, _expressionNumber);
+        _getDestinyUnfoldingPattern(number);
     final String relationshipKarma =
-        _getRelationshipKarmaPattern(_soulNumber, _destinyNumber);
+        _getRelationshipKarmaPattern(_soulNumber);
     final String careerSeeds =
-        _getCareerSeedsPattern(_lifePathNumber, _personalYear);
+        _getCareerSeedsPattern(_lifePathNumber);
 
     return '$name, zwischen 21 und 35 Jahren begann deine Schicksals-Zahl $number sich zu manifestieren – ${_getNumberQuality(number)}. Dies war deine Experimentier-Phase.\n\n$destinyUnfolding\n\n$relationshipKarma\n\n$careerSeeds\n\nALLES war Teil des Plans. Jeder "Fehler" war ein notwendiger Schritt.';
   }
 
   String _getPresentStoryText(String name, int age, int vibration) {
     final String currentPhaseEnergy =
-        _getCurrentPhaseEnergy(age, _personalYear);
+        _getCurrentPhaseEnergy(_personalYear);
     final String activationCode =
         _getActivationCode(_soulNumber, _destinyNumber, _lifePathNumber);
     final String nowMoment =
-        _getNowMomentGuidance(_expressionNumber, _personalityNumber);
+        _getNowMomentGuidance(_expressionNumber);
 
     return '$name, JETZT – mit $age Jahren stehst du an einem kraftvollen Punkt. ${_getAgeWisdomInsight(age)} Du trägst die Weisheit deiner Vergangenheit in dir.\n\n$currentPhaseEnergy\n\n$activationCode\n\n$nowMoment\n\nDie Gegenwart ist der einzige Moment mit Macht. JETZT ist ein Geschenk. Das Universum bereitet dich auf etwas Größeres vor.';
   }
 
   String _getCurrentMissionText(String name, int soul, int destiny) {
     final String missionBlueprint =
-        _getMissionBluedebugPrint(soul, destiny, _lifePathNumber);
+        _getMissionBlueprint(soul, destiny, _lifePathNumber);
     final String uniqueGift =
-        _getUniqueGiftPattern(_expressionNumber, _personalYear);
-    final String worldImpact = _getWorldImpactVision(soul, destiny);
+        _getUniqueGiftPattern(_expressionNumber);
+    final String worldImpact = _getWorldImpactVision(destiny);
 
     return '$name, deine Lebensaufgabe ist in den Zahlen kodiert: Seelen-Zahl $soul (${_getNumberQuality(soul)}) + Schicksals-Zahl $destiny (${_getNumberQuality(destiny)}) = deine Mission.\n\n$missionBlueprint\n\n$uniqueGift\n\n$worldImpact\n\nHöre auf, dich klein zu machen – es ist Zeit, zu strahlen!';
   }
 
   String _getHiddenTalentsText(String name, int vibration) {
     final String dormantAbilities =
-        _getDormantAbilities(_expressionNumber, _personalityNumber);
+        _getDormantAbilities(_personalityNumber);
     final String intuitiveGifts =
-        _getIntuitiveGifts(_soulNumber, _lifePathNumber);
+        _getIntuitiveGifts(_soulNumber);
     final String creativeChannels =
-        _getCreativeChannels(vibration, _personalYear);
+        _getCreativeChannels(_soulNumber);
 
     return '$name, tief in dir schlummern Fähigkeiten. Die Gematria-Zahl $vibration (${_getVibrationQuality(vibration)}) ist dein Tresorschlüssel.\n\n$dormantAbilities\n\n$intuitiveGifts\n\n$creativeChannels\n\nHör auf deine Intuition – sie wird dich zu deinen verborgenen Talenten führen.';
   }
@@ -298,9 +330,9 @@ class _GematriaCalculatorScreenState extends State<GematriaCalculatorScreen>
     final String timelineVision =
         _getTimelineVision(_personalYear, _lifePathNumber);
     final String upcomingLessons =
-        _getUpcomingLessons(_destinyNumber, _soulNumber);
+        _getUpcomingLessons(_destinyNumber);
     final String manifestationPath =
-        _getManifestationPath(vibration, _expressionNumber);
+        _getManifestationPath(_expressionNumber);
 
     return '$name, die Zukunft ist ein Feld unendlicher Möglichkeiten. Dein Name (Schwingung $vibration) ist dein Kompass.\n\n$timelineVision\n\n$upcomingLessons\n\n$manifestationPath\n\nDeine größte Zeit liegt noch vor dir. Was kommt, ist die Erfüllung. Das Beste ist noch nicht geschehen!';
   }
@@ -309,7 +341,7 @@ class _GematriaCalculatorScreenState extends State<GematriaCalculatorScreen>
     final String peakExpression = _getPeakExpression(soul, _expressionNumber);
     final String fulfilledVision =
         _getFulfilledVision(_destinyNumber, _lifePathNumber);
-    final String evolutionPath = _getEvolutionPath(soul, _personalYear);
+    final String evolutionPath = _getEvolutionPath(soul);
 
     return '$name, wenn du dein volles Potenzial lebst – die Essenz der Seelen-Zahl $soul (${_getNumberQuality(soul)}) verkörperst – wirst du unstoppbar sein.\n\n$peakExpression\n\n$fulfilledVision\n\n$evolutionPath\n\nDu KANNST werden, wer du sein sollst. Jeder mutige Moment bringt dich näher.';
   }
@@ -442,18 +474,22 @@ class _GematriaCalculatorScreenState extends State<GematriaCalculatorScreen>
     }
   }
 
-  String _getPastLifePattern(int vibration, int destiny) {
-    final combo = (vibration % 7) + (destiny % 3);
-    if (combo <= 2) {
-      return 'Die Kombination deiner Zahlen zeigt: In früheren Leben warst du oft allein – ein Einsiedler, ein Pionier. Du musstest lernen, dein eigenes Licht zu sein.';
+  String _getPastLifePattern(int number) {
+    switch (_digit(number)) {
+      case 1:
+      case 7:
+        return 'Die Kombination deiner Zahlen zeigt: In früheren Leben warst du oft allein – ein Einsiedler, ein Pionier. Du musstest lernen, dein eigenes Licht zu sein.';
+      case 2:
+      case 4:
+      case 6:
+        return 'Deine Zahlenmuster deuten an: Du warst oft Teil von Gemeinschaften – Orden, Gilden, Stämme. Du kennst die Kraft des Kollektivs.';
+      case 5:
+      case 8:
+        return 'Deine Zahlen zeigen: Du warst oft ein Krieger – nicht im Krieg, sondern ein Kämpfer für Wahrheit und Gerechtigkeit.';
+      case 3:
+      default:
+        return 'Die Gematria enthüllt: Du hattest viele Leben als Lehrender – Weisen, Professoren, Guides. Wissen weiterzugeben ist dir vertraut.';
     }
-    if (combo <= 5) {
-      return 'Deine Zahlenmuster deuten an: Du warst oft Teil von Gemeinschaften – Orden, Gilden, Stämme. Du kennst die Kraft des Kollektivs.';
-    }
-    if (combo <= 8) {
-      return 'Die Gematria enthüllt: Du hattest viele Leben als Lehrender – Weisen, Professoren, Guides. Wissen weiterzugeben ist dir vertraut.';
-    }
-    return 'Deine Zahlen zeigen: Du warst oft ein Krieger – nicht im Krieg, sondern ein Kämpfer für Wahrheit und Gerechtigkeit.';
   }
 
   String _getChildhoodMemoryPattern(int personalityNumber) {
@@ -531,18 +567,22 @@ class _GematriaCalculatorScreenState extends State<GematriaCalculatorScreen>
     }
   }
 
-  String _getFamilyKarmaPattern(int lifePath, int soul) {
-    final combined = lifePath + soul;
-    if (combined <= 5) {
-      return 'Deine Familie war vermutlich Teil deiner Karma-Lektionen – nicht immer einfach, aber notwendig für dein Wachstum.';
+  String _getFamilyKarmaPattern(int number) {
+    switch (_digit(number)) {
+      case 4:
+      case 8:
+        return 'Deine Familie war vermutlich Teil deiner Karma-Lektionen – nicht immer einfach, aber notwendig für dein Wachstum.';
+      case 1:
+      case 5:
+        return 'Deine Familie war wahrscheinlich dein erstes Übungsfeld – hier lerntest du, wer du NICHT sein willst.';
+      case 3:
+      case 6:
+        return 'Deine Familie war wahrscheinlich ein Geschenk – sie unterstützte deine Seelen-Mission von Anfang an.';
+      case 2:
+      case 7:
+      default:
+        return 'Deine Familie brachte dir vermutlich wichtige Spiegel – in ihnen sahst du deine eigenen Themen.';
     }
-    if (combined <= 10) {
-      return 'Deine Familie war wahrscheinlich dein erstes Übungsfeld – hier lerntest du, wer du NICHT sein willst.';
-    }
-    if (combined <= 15) {
-      return 'Deine Familie brachte dir vermutlich wichtige Spiegel – in ihnen sahst du deine eigenen Themen.';
-    }
-    return 'Deine Familie war wahrscheinlich ein Geschenk – sie unterstützte deine Seelen-Mission von Anfang an.';
   }
 
   // ===== DYNAMISCHE TEXT-GENERATOREN BASIEREND AUF BERECHNUNGEN =====
@@ -565,78 +605,29 @@ class _GematriaCalculatorScreenState extends State<GematriaCalculatorScreen>
     return qualities[number] ?? 'Transformation';
   }
 
-  // switch (lifePathNumber) {
-  // case 1: return 'Als geborener Pionier wagst du, was andere nicht trauen.';
-  // case 2: return 'Deine Diplomatie bringt Menschen zusammen.';
-  // case 3: return 'Deine kreative Energie ist ansteckend.';
-  // case 4: return 'Du baust solide Fundamente für die Zukunft.';
-  // case 5: return 'Freiheit ist dir heilig - du lebst authentisch.';
-  // case 6: return 'Dein Herz für andere macht dich besonders.';
-  // case 7: return 'Du suchst Wahrheit hinter den Illusionen.';
-  // case 8: return 'Erfolg und Fülle sind dein Geburtsrecht.';
-  // case 9: return 'Du dienst einem größeren Ganzen.';
-  // case 11: return 'Deine spirituelle Intuition ist außergewöhnlich.';
-  // case 22: return 'Du kannst Träume in Realität manifestieren.';
-  // case 33: return 'Bedingungslose Liebe ist deine Essenz.';
-  // default: return 'Du trägst eine einzigartige Energie.';
-  // }
-  // }
-
-  // switch (soulNumber) {
-  // case 1: return 'Tief in dir brennt Unabhängigkeit.';
-  // case 2: return 'Du sehnst dich nach tiefer Verbundenheit.';
-  // case 3: return 'Freude und Selbstausdruck nähren deine Seele.';
-  // case 4: return 'Sicherheit und Ordnung geben dir Frieden.';
-  // case 5: return 'Abenteuer und Vielfalt begeistern dich.';
-  // case 6: return 'Liebe und Harmonie sind dir heilig.';
-  // case 7: return 'Wahrheit zu verstehen ist deine Sehnsucht.';
-  // case 8: return 'Erfolg und Anerkennung motivieren dich.';
-  // case 9: return 'Ein höheres Ideal leitet dein Herz.';
-  // default: return 'Deine Seele trägt besondere Wünsche.';
-  // }
-  // }
-
-  // final ratio = hebrewValue / (latinValue > 0 ? latinValue : 1);
-  // if (ratio > 2) {
-  // return 'Deine hebräische Schwingung ist VIEL stärker - du trägst alte Weisheit in dir.';
-  // } else if (ratio < 0.5) {
-  // return 'Deine lateinische Schwingung dominiert - du bist ein moderner Wegbereiter.';
-  // } else {
-  // return 'Deine hebräische und lateinische Schwingung sind ausgeglichen - du vereinst Alt und Neu.';
-  // }
-  // }
-
-  // if (age < 7) return 'In diesen frühen Jahren bist du wie ein Schwamm - du absorbierst alles.';
-  // if (age < 14) return 'Diese Jahre formen deine Grundpersönlichkeit.';
-  // if (age < 21) return 'Jetzt entdeckst du, wer du WIRKLICH bist.';
-  // if (age < 28) return 'Du experimentierst und findest deinen Weg.';
-  // if (age < 35) return 'Jetzt legst du die Fundamente für dein Leben.';
-  // if (age < 42) return 'Dies sind deine kraftvollsten Jahre.';
-  // if (age < 56) return 'Du stehst in voller Meisterschaft.';
-  // if (age < 63) return 'Weisheit reift in dir.';
-  // return 'Du bist ein lebendiger Schatz an Erfahrung.';
-  // }
-
   // ===== NOCH MEHR INTELLIGENTE HELFER FÜR STORYTELLING =====
 
-  String _getDestinyUnfoldingPattern(int destiny, int expression) {
-    final combined = destiny + expression;
-    if (combined <= 5) {
-      return 'Zwischen 21 und 35 begann sich dein Schicksal zu entfalten – langsam, aber sicher. Du musstest Geduld lernen.';
+  String _getDestinyUnfoldingPattern(int number) {
+    switch (_digit(number)) {
+      case 2:
+      case 4:
+      case 7:
+        return 'Zwischen 21 und 35 begann sich dein Schicksal zu entfalten – langsam, aber sicher. Du musstest Geduld lernen.';
+      case 1:
+      case 5:
+        return 'Dein Schicksal kam plötzlich – wie ein Blitz. Große Veränderungen in kurzer Zeit.';
+      case 8:
+        return 'Diese Phase war turbulent – dein Schicksal forderte dich heraus, dich zu transformieren.';
+      case 3:
+      case 6:
+      default:
+        return 'In dieser Phase zeigte sich dein Schicksal deutlich – durch Menschen, Orte, Ereignisse. Alles fügte sich.';
     }
-    if (combined <= 10) {
-      return 'In dieser Phase zeigte sich dein Schicksal deutlich – durch Menschen, Orte, Ereignisse. Alles fügte sich.';
-    }
-    if (combined <= 15) {
-      return 'Dein Schicksal kam plötzlich – wie ein Blitz. Große Veränderungen in kurzer Zeit.';
-    }
-    return 'Diese Phase war turbulent – dein Schicksal forderte dich heraus, dich zu transformieren.';
   }
 
-  String _getRelationshipKarmaPattern(int soul, int destiny) {
-    final pattern = (soul * 3 + destiny * 2) % 9;
-    switch (pattern) {
-      case 0:
+  String _getRelationshipKarmaPattern(int number) {
+    switch (_digit(number)) {
+      case 8:
         return 'Deine Beziehungen in dieser Zeit waren Spiegel – jede Person zeigte dir Teile von dir selbst.';
       case 1:
         return 'Du musstest lernen, dass nicht jeder bleiben sollte. Loslassen war deine Lektion.';
@@ -657,29 +648,29 @@ class _GematriaCalculatorScreenState extends State<GematriaCalculatorScreen>
     }
   }
 
-  String _getCareerSeedsPattern(int lifePath, int year) {
-    final seed = (lifePath + year) % 7;
-    switch (seed) {
-      case 0:
+  String _getCareerSeedsPattern(int number) {
+    switch (_digit(number)) {
+      case 3:
         return 'Die ersten Karriere-Samen wurden gesät – oft unbewusst, durch Hobbys oder Interessen.';
       case 1:
         return 'Du fandest früh deine Berufung – vielleicht noch nicht den Job, aber die Richtung.';
       case 2:
+      case 6:
         return 'Deine Karriere entwickelte sich durch Menschen – Mentoren, die an dich glaubten.';
-      case 3:
-        return 'Du musstest viele "falsche" Jobs machen – um zu lernen, was du NICHT willst.';
       case 4:
         return 'Dein Weg war gradlinig – du wusstest früh, was du werden wolltest.';
       case 5:
         return 'Deine Karriere war ein Abenteuer – viele Richtungswechsel, alle richtig.';
-      default:
+      case 8:
         return 'Du baust noch – die Ernte deiner Karriere kommt später.';
+      case 7:
+      default:
+        return 'Du musstest viele "falsche" Jobs machen – um zu lernen, was du NICHT willst.';
     }
   }
 
-  String _getCurrentPhaseEnergy(int age, int year) {
-    final energy = (age + year) % 9 + 1;
-    switch (energy) {
+  String _getCurrentPhaseEnergy(int number) {
+    switch (_digit(number)) {
       case 1:
         return 'Die Energie JETZT ist: Neuanfang. Ein neues Kapitel beginnt. Initiere!';
       case 2:
@@ -702,18 +693,24 @@ class _GematriaCalculatorScreenState extends State<GematriaCalculatorScreen>
   }
 
   String _getActivationCode(int soul, int destiny, int lifePath) {
-    return 'Dein Aktivierungs-Code ist ${soul + destiny + lifePath} – die Summe deiner Kern-Zahlen. Wenn du fühlst, dass Türen sich öffnen, wenn Synchronizitäten häufen, dann ist dieser Code aktiv. Du bist in Alignment mit deinem höheren Pfad.';
+    return 'Dein Aktivierungs-Code ist ${soul + destiny + lifePath} – die Summe deiner Kern-Zahlen. Die Grundzahl davon ist ${_digit(soul + destiny + lifePath)}: ${_meaningOf(soul + destiny + lifePath).theme}. Wenn du fühlst, dass Türen sich öffnen, wenn Synchronizitäten häufen, dann ist dieser Code aktiv. Du bist in Alignment mit deinem höheren Pfad.';
   }
 
-  String _getNowMomentGuidance(int expression, int personality) {
-    final combined = expression + personality;
-    if (combined <= 6) {
-      return 'JETZT ist deine Zeit, leise zu sein – beobachte, lerne, sammle Information.';
+  String _getNowMomentGuidance(int number) {
+    switch (_digit(number)) {
+      case 2:
+      case 4:
+      case 7:
+        return 'JETZT ist deine Zeit, leise zu sein – beobachte, lerne, sammle Information.';
+      case 1:
+      case 5:
+      case 8:
+        return 'JETZT ist deine Zeit zu handeln – setze um, was du lange geplant hast.';
+      case 3:
+      case 6:
+      default:
+        return 'JETZT ist deine Zeit zu lehren – teile, was du weißt. Andere brauchen deine Weisheit.';
     }
-    if (combined <= 12) {
-      return 'JETZT ist deine Zeit zu handeln – setze um, was du lange geplant hast.';
-    }
-    return 'JETZT ist deine Zeit zu lehren – teile, was du weißt. Andere brauchen deine Weisheit.';
   }
 
   String _getAgeWisdomInsight(int age) {
@@ -729,13 +726,12 @@ class _GematriaCalculatorScreenState extends State<GematriaCalculatorScreen>
     return 'Mit $age Jahren bist du ein Weiser – deine Erfahrung ist Gold wert.';
   }
 
-  String _getMissionBluedebugPrint(int soul, int destiny, int lifePath) {
-    return 'Deine Mission ist kodiert in der Formel: Seele ($soul) + Schicksal ($destiny) + Lebensweg ($lifePath) = ${soul + destiny + lifePath}. Diese Zahl ist dein Blueprint. Sie zeigt: ${_getNumberQuality(soul)} trifft ${_getNumberQuality(destiny)} auf dem Pfad von ${_getNumberQuality(lifePath)}. Das ist deine einzigartige Aufgabe.';
+  String _getMissionBlueprint(int soul, int destiny, int lifePath) {
+    return 'Deine Mission ist kodiert in der Formel: Seele ($soul) + Schicksal ($destiny) + Lebensweg ($lifePath) = ${soul + destiny + lifePath}. Diese Zahl ist dein Blueprint, ihre Grundzahl ${_digit(soul + destiny + lifePath)} steht für ${_meaningOf(soul + destiny + lifePath).theme}. Sie zeigt: ${_getNumberQuality(soul)} trifft ${_getNumberQuality(destiny)} auf dem Pfad von ${_getNumberQuality(lifePath)}. Das ist deine einzigartige Aufgabe.';
   }
 
-  String _getUniqueGiftPattern(int expression, int year) {
-    final gift = (expression + year) % 9 + 1;
-    switch (gift) {
+  String _getUniqueGiftPattern(int number) {
+    switch (_digit(number)) {
       case 1:
         return 'Dein einzigartiges Geschenk ist: Mut. Du inspirierst andere, ihren eigenen Weg zu gehen.';
       case 2:
@@ -757,10 +753,9 @@ class _GematriaCalculatorScreenState extends State<GematriaCalculatorScreen>
     }
   }
 
-  String _getWorldImpactVision(int soul, int destiny) {
-    final impact = (soul * 7 + destiny * 3) % 9;
-    switch (impact) {
-      case 0:
+  String _getWorldImpactVision(int number) {
+    switch (_digit(number)) {
+      case 8:
         return 'Dein Weltimpact: Du veränderst das System von innen. Strukturen transformieren sich durch dich.';
       case 1:
         return 'Dein Weltimpact: Du bist ein Pionier. Neue Wege werden durch dich geebnet.';
@@ -781,13 +776,11 @@ class _GematriaCalculatorScreenState extends State<GematriaCalculatorScreen>
     }
   }
 
-  String _getDormantAbilities(int expression, int personality) {
-    final abilities = (expression * 2 + personality) % 7;
-    switch (abilities) {
-      case 0:
-        return 'In dir schlummert: Die Fähigkeit zu führen. Du könntest Massen bewegen, wenn du es wählst.';
+  String _getDormantAbilities(int number) {
+    switch (_digit(number)) {
       case 1:
-        return 'In dir schlummert: Die Gabe der Heilung. Deine Hände, deine Worte, deine Energie heilen.';
+      case 8:
+        return 'In dir schlummert: Die Fähigkeit zu führen. Du könntest Massen bewegen, wenn du es wählst.';
       case 2:
         return 'In dir schlummert: Hellsichtigkeit. Du könntest sehen, was andere nicht sehen.';
       case 3:
@@ -796,101 +789,115 @@ class _GematriaCalculatorScreenState extends State<GematriaCalculatorScreen>
         return 'In dir schlummert: Architektonisches Verständnis. Du könntest Großes bauen.';
       case 5:
         return 'In dir schlummert: Schamanische Kräfte. Du könntest zwischen Welten wandeln.';
-      default:
+      case 7:
         return 'In dir schlummert: Prophetische Vision. Du könntest Zukünfte sehen.';
+      case 6:
+      default:
+        return 'In dir schlummert: Die Gabe der Heilung. Deine Hände, deine Worte, deine Energie heilen.';
     }
   }
 
-  String _getIntuitiveGifts(int soul, int lifePath) {
-    final gift = (soul + lifePath) % 6;
-    switch (gift) {
-      case 0:
+  String _getIntuitiveGifts(int number) {
+    switch (_digit(number)) {
+      case 7:
         return 'Deine Intuition spricht durch: Träume. Achte auf nächtliche Botschaften.';
-      case 1:
+      case 4:
+      case 8:
         return 'Deine Intuition spricht durch: Körperempfindungen. Dein Bauchgefühl ist weise.';
-      case 2:
+      case 5:
         return 'Deine Intuition spricht durch: Synchronizitäten. "Zufälle" sind Zeichen.';
+      case 1:
       case 3:
         return 'Deine Intuition spricht durch: Plötzliche Eingebungen. Flash-Momente der Klarheit.';
-      case 4:
-        return 'Deine Intuition spricht durch: Natur. Tiere, Pflanzen, Elemente senden Botschaften.';
-      default:
+      case 2:
+      case 6:
         return 'Deine Intuition spricht durch: Andere Menschen. Du hörst Wahrheit zwischen den Worten.';
+      default:
+        return 'Deine Intuition spricht durch: Natur. Tiere, Pflanzen, Elemente senden Botschaften.';
     }
   }
 
-  String _getCreativeChannels(int vibration, int year) {
-    final channel = (vibration + year) % 8;
-    switch (channel) {
-      case 0:
-        return 'Dein kreativer Kanal: Schreiben. Worte fließen durch dich – nutze sie!';
-      case 1:
-        return 'Dein kreativer Kanal: Musik. Klänge sind deine Sprache – sing, spiele!';
-      case 2:
-        return 'Dein kreativer Kanal: Bildende Kunst. Farben und Formen warten auf dich.';
+  String _getCreativeChannels(int number) {
+    switch (_digit(number)) {
       case 3:
+      case 7:
+        return 'Dein kreativer Kanal: Schreiben. Worte fließen durch dich – nutze sie!';
+      case 2:
+        return 'Dein kreativer Kanal: Musik. Klänge sind deine Sprache – sing, spiele!';
+      case 1:
+        return 'Dein kreativer Kanal: Bildende Kunst. Farben und Formen warten auf dich.';
+      case 5:
         return 'Dein kreativer Kanal: Tanz/Bewegung. Dein Körper ist dein Ausdruck.';
       case 4:
         return 'Dein kreativer Kanal: Handwerk. Deine Hände erschaffen Schönheit.';
-      case 5:
-        return 'Dein kreativer Kanal: Lehren. Wissen weitergeben ist deine Kunst.';
       case 6:
         return 'Dein kreativer Kanal: Kochen/Alchemie. Du transformierst Zutaten in Magie.';
-      default:
+      case 8:
         return 'Dein kreativer Kanal: Gärtnern/Erschaffen. Du lässt Dinge wachsen.';
+      default:
+        return 'Dein kreativer Kanal: Lehren. Wissen weitergeben ist deine Kunst.';
     }
   }
 
   String _getTimelineVision(int year, int lifePath) {
-    return 'Dein persönliches Jahr ist $year, dein Lebensweg $lifePath – zusammen zeigen sie: Die kommenden 1-3 Jahre werden ${_getTimelinePrediction(year, lifePath)}. Bereite dich vor!';
+    return 'Dein persönliches Jahr ist $year, dein Lebensweg $lifePath – dein Jahr zeigt: Jetzt ist ${_getTimelinePrediction(year)}. Bereite dich vor!';
   }
 
-  String _getTimelinePrediction(int year, int lifePath) {
-    final combined = year + lifePath;
-    if (combined <= 5) {
-      return 'eine Zeit der Konsolidierung – sammle Kraft, bereite vor';
-    }
-    if (combined <= 10) {
-      return 'eine Zeit des Aufbruchs – große Veränderungen kommen';
-    }
-    if (combined <= 15) {
-      return 'eine Zeit der Ernte – du wirst ernten, was du gesät hast';
-    }
-    return 'eine Zeit der Transformation – nichts wird so bleiben wie es ist';
-  }
-
-  String _getUpcomingLessons(int destiny, int soul) {
-    final lesson = (destiny * 2 + soul * 3) % 7;
-    switch (lesson) {
-      case 0:
-        return 'Die kommende Lektion: Vertrauen. Das Universum wird dich lehren, loszulassen und zu vertrauen.';
+  String _getTimelinePrediction(int number) {
+    switch (_digit(number)) {
+      case 2:
+      case 4:
+      case 7:
+        return 'eine Zeit der Konsolidierung – sammle Kraft, bereite vor';
       case 1:
+      case 5:
+        return 'eine Zeit des Aufbruchs – große Veränderungen kommen';
+      case 3:
+      case 6:
+      case 8:
+        return 'eine Zeit der Ernte – du wirst ernten, was du gesät hast';
+      default:
+        return 'eine Zeit der Transformation – nichts wird so bleiben wie es ist';
+    }
+  }
+
+  String _getUpcomingLessons(int number) {
+    switch (_digit(number)) {
+      case 4:
+      case 7:
+        return 'Die kommende Lektion: Vertrauen. Das Universum wird dich lehren, loszulassen und zu vertrauen.';
+      case 6:
         return 'Die kommende Lektion: Selbstliebe. Du wirst lernen, dich selbst so zu lieben wie andere.';
       case 2:
         return 'Die kommende Lektion: Grenzen. Du wirst lernen, Nein zu sagen ohne Schuld.';
       case 3:
         return 'Die kommende Lektion: Authentizität. Die Maske fällt – du wirst DU sein.';
-      case 4:
+      case 1:
         return 'Die kommende Lektion: Geduld. Nicht alles kommt sofort – der Weg IST das Ziel.';
       case 5:
         return 'Die kommende Lektion: Mut. Du wirst aufgefordert, über deinen Schatten zu springen.';
+      case 8:
       default:
         return 'Die kommende Lektion: Loslassen. Was nicht mehr dient, muss gehen.';
     }
   }
 
-  String _getManifestationPath(int vibration, int expression) {
-    final path = (vibration % 9) + (expression % 3);
-    if (path <= 3) {
-      return 'Dein Manifestations-Weg: Durch Taten. Was du erschaffen willst, musst du MACHEN.';
+  String _getManifestationPath(int number) {
+    switch (_digit(number)) {
+      case 1:
+      case 4:
+      case 8:
+        return 'Dein Manifestations-Weg: Durch Taten. Was du erschaffen willst, musst du MACHEN.';
+      case 3:
+      case 7:
+        return 'Dein Manifestations-Weg: Durch Gedanken. Visualisiere, und es wird Realität.';
+      case 2:
+      case 6:
+        return 'Dein Manifestations-Weg: Durch Gefühle. Fühle es bereits, und es kommt.';
+      case 5:
+      default:
+        return 'Dein Manifestations-Weg: Durch Hingabe. Lass das Universum arbeiten, vertraue.';
     }
-    if (path <= 6) {
-      return 'Dein Manifestations-Weg: Durch Gedanken. Visualisiere, und es wird Realität.';
-    }
-    if (path <= 9) {
-      return 'Dein Manifestations-Weg: Durch Gefühle. Fühle es bereits, und es kommt.';
-    }
-    return 'Dein Manifestations-Weg: Durch Hingabe. Lass das Universum arbeiten, vertraue.';
   }
 
   String _getPeakExpression(int soul, int expression) {
@@ -901,9 +908,8 @@ class _GematriaCalculatorScreenState extends State<GematriaCalculatorScreen>
     return 'Deine erfüllte Vision: Schicksals-Zahl $destiny (${_getNumberQuality(destiny)}) trifft auf Lebensweg $lifePath (${_getNumberQuality(lifePath)}) – das ist deine höchste Manifestation. In dieser Version von dir ist alles möglich.';
   }
 
-  String _getEvolutionPath(int soul, int year) {
-    final next = (soul + year) % 9 + 1;
-    return 'Dein Evolutions-Pfad führt dich von Seelen-Zahl $soul zu ${_getNumberQuality(next)} – das ist deine nächste Stufe. Jedes Jahr, jede Erfahrung bringt dich dieser Version näher.';
+  String _getEvolutionPath(int soul) {
+    return 'Dein Evolutions-Pfad führt dich mit der Seelen-Zahl $soul in dein nächstes persönliches Jahr, die $_nextYear: ${_getNumberQuality(_nextYear)} – das ist deine nächste Stufe. Jedes Jahr, jede Erfahrung bringt dich dieser Version näher.';
   }
 
   // ═══════════════════════════════════════════════════════════
@@ -924,9 +930,7 @@ class _GematriaCalculatorScreenState extends State<GematriaCalculatorScreen>
 
   final TextEditingController _name1Controller = TextEditingController();
   final TextEditingController _name2Controller = TextEditingController();
-  int _compatibilityScore = 0;
-  Map<String, dynamic>? _compatibilityDetails;
-  // ignore: unused_field
+  NamePair? _pair;
   List<Map<String, dynamic>> _compatibilityHistory = [];
 
   // ═══════════════════════════════════════════════════════════
@@ -1030,6 +1034,17 @@ class _GematriaCalculatorScreenState extends State<GematriaCalculatorScreen>
             ),
           ),
           const SizedBox(height: 20),
+          _forYou(
+            _latinFirstName,
+            meaning: 'Dein Vorname allein führt zur ${_digit(_latinFirstName)}, '
+                '${_meaningOf(_latinFirstName).theme}. Dein voller Name führt '
+                'zur ${_digit(_latinFullName)}, '
+                '${_meaningOf(_latinFullName).theme}.',
+            today: 'Sag beide Fassungen einmal laut. Stell dich heute mit der '
+                'vor, die sich mehr nach dir anfühlt.',
+            question: 'Welche Form deines Namens fühlt sich nach dir an?',
+          ),
+          const SizedBox(height: 20),
           ...variants.map((variant) => Padding(
                 padding: const EdgeInsets.only(bottom: 12),
                 child: _buildVariantCard(
@@ -1045,6 +1060,9 @@ class _GematriaCalculatorScreenState extends State<GematriaCalculatorScreen>
       ),
     );
   }
+
+  int get _latinFirstName =>
+      GematriaEngine.calculateLatinGematria(_profile!.firstName);
 
   String _removeVowels(String text) {
     return text
@@ -1065,6 +1083,7 @@ class _GematriaCalculatorScreenState extends State<GematriaCalculatorScreen>
 
   final TextEditingController _encoderController = TextEditingController();
   String _encodedMessage = '';
+  int _encodedValue = 0;
 
   String _encodeMessage(String message) {
     if (message.isEmpty) return '';
@@ -1136,11 +1155,19 @@ class _GematriaCalculatorScreenState extends State<GematriaCalculatorScreen>
         children: [
           _buildSectionTitle('Zahlen-Lexikon', 'Bedeutungen wichtiger Zahlen'),
           const SizedBox(height: 20),
+          _forYou(
+            _destinyNumber,
+            meaning: 'Deine Grundzahl ist die ${_digit(_destinyNumber)}. Sie '
+                'steht für ${_meaningOf(_destinyNumber).theme}. '
+                '${_meaningOf(_destinyNumber).sentence}',
+          ),
+          const SizedBox(height: 20),
           ...importantNumbers.map((numItem) => Padding(
                 padding: const EdgeInsets.only(bottom: 12),
                 child: _buildLexiconCard(
                   numItem['number'] as int,
-                  numItem['meaning'] as String,
+                  '${numItem['meaning']}. '
+                  '${numberMeaning(numItem['number'] as int).sentence}',
                   numItem['icon'] as String,
                 ),
               )),
@@ -1229,21 +1256,16 @@ class _GematriaCalculatorScreenState extends State<GematriaCalculatorScreen>
                                     borderRadius: BorderRadius.circular(8),
                                   ),
                                 ),
-                                Container(
-                                  height: 30,
-                                  width: (entry.value /
-                                          sortedLetters.first.value *
-                                          200)
-                                      .clamp(0, 200),
-                                  decoration: WBBoxDecoration(
-                                    world: WBWorld.energie,
-                                    gradient: const LinearGradient(
-                                      colors: [
-                                        Color(0xFFA855F7),
-                                        Color(0xFFA855F7)
-                                      ],
+                                FractionallySizedBox(
+                                  widthFactor:
+                                      entry.value / sortedLetters.first.value,
+                                  child: Container(
+                                    height: 30,
+                                    decoration: WBBoxDecoration(
+                                      world: WBWorld.energie,
+                                      color: const Color(0xFFA855F7),
+                                      borderRadius: BorderRadius.circular(8),
                                     ),
-                                    borderRadius: BorderRadius.circular(8),
                                   ),
                                 ),
                               ],
@@ -1264,8 +1286,22 @@ class _GematriaCalculatorScreenState extends State<GematriaCalculatorScreen>
               ],
             ),
           ),
+          if (sortedLetters.isNotEmpty) ...[
+            const SizedBox(height: 20),
+            _letterForYou(sortedLetters.first.key, sortedLetters.first.value),
+          ],
         ],
       ),
+    );
+  }
+
+  Widget _letterForYou(String letter, int count) {
+    final value = GematriaEngine.calculateLatinGematria(letter);
+    return _forYou(
+      value,
+      meaning: 'Kein Buchstabe kommt in deinem Namen öfter vor als das '
+          '$letter ($count-mal). Es hat den Wert $value und die Grundzahl '
+          '${_digit(value)}, ${_meaningOf(value).theme}.',
     );
   }
 
@@ -1471,9 +1507,11 @@ class _GematriaCalculatorScreenState extends State<GematriaCalculatorScreen>
         return timeB.compareTo(timeA);
       });
 
+      if (!mounted) return;
       setState(() {
-        _calculationHistory =
-            entries.take(10).toList().cast<Map<String, dynamic>>();
+        _calculationHistory = [
+          for (final e in entries.take(10)) Map<String, dynamic>.from(e as Map),
+        ];
       });
     } catch (e) {
       if (kDebugMode) debugPrint('❌ Error loading calculation history: $e');
@@ -1495,9 +1533,11 @@ class _GematriaCalculatorScreenState extends State<GematriaCalculatorScreen>
         return timeB.compareTo(timeA);
       });
 
+      if (!mounted) return;
       setState(() {
-        _compatibilityHistory =
-            entries.take(10).toList().cast<Map<String, dynamic>>();
+        _compatibilityHistory = [
+          for (final e in entries.take(10)) Map<String, dynamic>.from(e as Map),
+        ];
       });
     } catch (e) {
       if (kDebugMode) debugPrint('❌ Error loading compatibility history: $e');

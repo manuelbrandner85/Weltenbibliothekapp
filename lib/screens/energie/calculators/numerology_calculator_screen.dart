@@ -15,6 +15,8 @@ import '../../../services/activity_log_service.dart';
 import '../../../services/numerology_pdf_service.dart';
 import '../../../services/spirit_calculations/cross_system_engine.dart';
 import '../../../services/spirit_calculations/numerology_engine.dart';
+import '../../../services/spirit_day.dart';
+import '../../../services/spirit_numbers.dart';
 import '../../../services/storage_service.dart';
 import '../../../services/streak_tracking_service.dart';
 import '../../../widgets/cinematic/wb_ambient_particles.dart';
@@ -22,6 +24,9 @@ import '../../../widgets/cinematic/wb_glass_app_bar.dart';
 import '../../../widgets/cinematic/wb_vignette.dart';
 import '../../../widgets/micro_interactions.dart';
 import '../../../widgets/profile_required_widget.dart';
+import '../../../widgets/spirit_for_you.dart';
+import '../../../widgets/wb/wb_panel.dart';
+import '../pair_screen.dart';
 
 import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
 
@@ -44,7 +49,6 @@ class _NumerologyCalculatorScreenState extends State<NumerologyCalculatorScreen>
     with TickerProviderStateMixin {
   late TabController _tabController;
   EnergieProfile? _profile;
-  EnergieProfile? _partnerProfile; // 🆕 Partner-Profil
 
   // System-Toggle (Verbesserung 1): false = pythagoraeisch, true = chaldaeisch
   bool _chaldeanMode = false;
@@ -61,20 +65,11 @@ class _NumerologyCalculatorScreenState extends State<NumerologyCalculatorScreen>
   int? _personalYear;
   int? _personalMonth;
   int? _personalDay;
-  double? _coreFrequency;
   List<Map<String, dynamic>>? _lifeCycles;
   List<Map<String, dynamic>>? _pinnacles;
   List<Map<String, dynamic>>? _challenges;
   List<int>? _masterNumbers;
   List<int>? _karmaNumbers;
-
-  // 🆕 Partner-Kompatibilität
-  int? _partnerLifePath;
-  int? _partnerSoul;
-  int? _partnerExpression;
-  int? _compatibilityScore;
-  List<String>? _harmonicAspects;
-  List<String>? _challengingAspects;
 
   // 🚀 PERSONAL YEAR JOURNEY MAP (v44.1.0)
   Map<String, dynamic>? _currentYearJourney;
@@ -297,7 +292,7 @@ class _NumerologyCalculatorScreenState extends State<NumerologyCalculatorScreen>
                   _buildPersonalYearJourneyTab(),
                   _buildCyclesTab(),
                   _buildSpecialNumbersTab(),
-                  _buildPartnerCompatibilityTab(),
+                  _buildPartnerTab(),
                   _buildKosmosTab(),
                 ],
               ),
@@ -576,11 +571,14 @@ class _NumerologyCalculatorScreenState extends State<NumerologyCalculatorScreen>
   }
 
   String _getPersonalMonthText(String name, int number) {
-    return '$name, dein persönlicher Monat mit der Energie $number färbt die kommenden Wochen. Diese Zahl zeigt die subtile Schwingung, die deine aktuellen Erfahrungen prägt.';
+    final month = _getMonthThemeAndEnergy(number);
+    return '$name, dein Thema in diesem Monat: ${month['theme']}. '
+        '${month['energy']}.';
   }
 
   String _getPersonalDayText(String name, int number) {
-    return '$name, heute trägst du die Energie der Zahl $number. Nutze diese Schwingung bewusst für deine heutigen Aktivitäten und Entscheidungen.';
+    if (number < 1 || number > 9) return '';
+    return '$name, heute ist dein Tag $number. ${spiritDayTexts[number - 1]}';
   }
 
   IconData _getCycleIcon(int cycle) {
@@ -1096,35 +1094,6 @@ class _NumerologyCalculatorScreenState extends State<NumerologyCalculatorScreen>
     }
   }
 
-  double _getEnergyLevel(int personalMonth) {
-    switch (personalMonth) {
-      case 1:
-        return 0.9; // Hohe Energie für Neubeginn
-      case 2:
-        return 0.5; // Mittlere Energie für Balance
-      case 3:
-        return 0.8; // Hohe kreative Energie
-      case 4:
-        return 0.6; // Solide, stabile Energie
-      case 5:
-        return 1.0; // Maximale Energie für Veränderung
-      case 6:
-        return 0.7; // Harmonische Energie
-      case 7:
-        return 0.4; // Niedrige, introspektive Energie
-      case 8:
-        return 0.95; // Sehr hohe Manifestationsenergie
-      case 9:
-        return 0.65; // Abschluss-Energie
-      case 11:
-        return 0.85; // Hohe spirituelle Energie
-      case 22:
-        return 0.9; // Sehr hohe Meisterenergie
-      default:
-        return 0.6;
-    }
-  }
-
   Color _getNumberColor(int number) {
     switch (number) {
       case 1:
@@ -1152,31 +1121,6 @@ class _NumerologyCalculatorScreenState extends State<NumerologyCalculatorScreen>
       default:
         return Colors.grey;
     }
-  }
-
-  // Partner-Profil Funktionen
-  void _loadPartnerProfile() {
-    // Zeige Dialog für Partner-Eingabe
-    showDialog(
-      context: context,
-      builder: (context) => _PartnerInputDialog(
-        onPartnerLoaded: (profile) {
-          setState(() {
-            _partnerProfile = profile;
-            _calculatePartnerCompatibility();
-          });
-        },
-      ),
-    );
-  }
-
-  String _getCompatibilityDescription(int score) {
-    if (score >= 9) return 'Außergewöhnliche Harmonie - Seelenverwandt';
-    if (score >= 8) return 'Sehr hohe Kompatibilität - Starke Verbindung';
-    if (score >= 7) return 'Gute Kompatibilität - Harmonische Beziehung';
-    if (score >= 6) return 'Ausgeglichene Beziehung - Arbeit lohnt sich';
-    if (score >= 5) return 'Herausfordernde Dynamik - Wachstumspotenzial';
-    return 'Gegensätze ziehen sich an - Viel Geduld nötig';
   }
 
   /// 🆕 Helper-Methoden für ausführliche Beschreibungen
@@ -1417,156 +1361,6 @@ class _CineOrb extends StatelessWidget {
           ]),
         ),
       );
-}
-
-// 🆕 PARTNER-EINGABE-DIALOG
-class _PartnerInputDialog extends StatefulWidget {
-  final Function(EnergieProfile) onPartnerLoaded;
-
-  const _PartnerInputDialog({required this.onPartnerLoaded});
-
-  @override
-  State<_PartnerInputDialog> createState() => _PartnerInputDialogState();
-}
-
-class _PartnerInputDialogState extends State<_PartnerInputDialog> {
-  final _firstNameController = TextEditingController();
-  final _lastNameController = TextEditingController();
-  DateTime _birthDate = DateTime.now();
-
-  @override
-  void dispose() {
-    _firstNameController.dispose();
-    _lastNameController.dispose();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return WBAlertDialog(
-      backgroundColor: const Color(0xFF1E1922),
-      title: Text(
-        'Partner-Profil eingeben',
-        style: TextStyle(color: Colors.white),
-      ),
-      content: SingleChildScrollView(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            TextField(
-              controller: _firstNameController,
-              style: TextStyle(color: Colors.white),
-              decoration: InputDecoration(
-                labelText: 'Vorname',
-                labelStyle: TextStyle(color: Colors.white70),
-                enabledBorder: UnderlineInputBorder(
-                  borderSide: BorderSide(color: Colors.white30),
-                ),
-                focusedBorder: UnderlineInputBorder(
-                  borderSide: BorderSide(color: Color(0xFFA855F7)),
-                ),
-              ),
-            ),
-            const SizedBox(height: 16),
-            TextField(
-              controller: _lastNameController,
-              style: TextStyle(color: Colors.white),
-              decoration: InputDecoration(
-                labelText: 'Nachname',
-                labelStyle: TextStyle(color: Colors.white70),
-                enabledBorder: UnderlineInputBorder(
-                  borderSide: BorderSide(color: Colors.white30),
-                ),
-                focusedBorder: UnderlineInputBorder(
-                  borderSide: BorderSide(color: Color(0xFFA855F7)),
-                ),
-              ),
-            ),
-            const SizedBox(height: 24),
-            ListTile(
-              contentPadding: EdgeInsets.zero,
-              leading: Icon(Icons.cake, color: Color(0xFFA855F7)),
-              title: Text(
-                'Geburtsdatum',
-                style: TextStyle(color: Colors.white70, fontSize: 14),
-              ),
-              subtitle: Text(
-                '${_birthDate.day}.${_birthDate.month}.${_birthDate.year}',
-                style: TextStyle(color: Colors.white, fontSize: 16),
-              ),
-              trailing: IconButton(
-                tooltip: 'Kalender',
-                icon: Icon(Icons.calendar_today, color: Colors.white),
-                onPressed: _selectDate,
-              ),
-            ),
-          ],
-        ),
-      ),
-      actions: [
-        TextButton(
-          onPressed: () => Navigator.pop(context),
-          child: Text('Abbrechen'),
-        ),
-        ElevatedButton(
-          onPressed: _savePartner,
-          style: ElevatedButton.styleFrom(
-            backgroundColor: Color(0xFFA855F7),
-          ),
-          child: Text('Laden'),
-        ),
-      ],
-    );
-  }
-
-  Future<void> _selectDate() async {
-    final picked = await showDatePicker(
-      context: context,
-      initialDate: _birthDate,
-      firstDate: DateTime(1900),
-      lastDate: DateTime.now(),
-      builder: (context, child) {
-        return Theme(
-          data: ThemeData.dark().copyWith(
-            colorScheme: ColorScheme.dark(
-              primary: Color(0xFFA855F7),
-              surface: Color(0xFF1E1922),
-            ),
-          ),
-          child: child!,
-        );
-      },
-    );
-
-    if (picked != null) {
-      setState(() => _birthDate = picked);
-    }
-  }
-
-  void _savePartner() {
-    if (_firstNameController.text.trim().isEmpty ||
-        _lastNameController.text.trim().isEmpty) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text('Bitte alle Felder ausfüllen'),
-          backgroundColor: Colors.red,
-        ),
-      );
-      return;
-    }
-
-    final profile = EnergieProfile(
-      username: 'partner', // Temporärer Username für Partner
-      firstName: _firstNameController.text.trim(),
-      lastName: _lastNameController.text.trim(),
-      birthDate: _birthDate,
-      birthPlace: 'Unbekannt', // Temporär, da nicht benötigt für Numerologie
-      birthTime: null,
-    );
-
-    widget.onPartnerLoaded(profile);
-    Navigator.pop(context);
-  }
 }
 
 // ══════════════════════════════════════════════════════════════════════

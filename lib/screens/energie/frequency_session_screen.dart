@@ -1,6 +1,5 @@
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
-// OpenClaw v2.0
 import 'dart:async';
 import '../../services/group_tools_service.dart';
 import '../../services/user_service.dart'; // 🆕 User Service für Auth
@@ -246,19 +245,22 @@ class _FrequencySessionScreenState extends State<FrequencySessionScreen> {
           borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
         ),
         child: SafeArea(
-          child: Column(
+          child: SingleChildScrollView(
+            child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
               // Header
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  Text(
-                    '${freqData['name']}',
-                    style: TextStyle(
-                      color: freqData['color'],
-                      fontSize: 20,
-                      fontWeight: FontWeight.bold,
+                  Expanded(
+                    child: Text(
+                      '${freqData['name']}',
+                      style: TextStyle(
+                        color: freqData['color'],
+                        fontSize: 20,
+                        fontWeight: FontWeight.bold,
+                      ),
                     ),
                   ),
                   IconButton(
@@ -289,6 +291,7 @@ class _FrequencySessionScreenState extends State<FrequencySessionScreen> {
 
               const SizedBox(height: 16),
             ],
+            ),
           ),
         ),
       ),
@@ -376,8 +379,9 @@ class _FrequencySessionScreenState extends State<FrequencySessionScreen> {
                   itemCount: _sessions.length,
                   itemBuilder: (context, index) {
                     final session = _sessions[index];
-                    final freq = session['frequency'] ?? '528';
-                    final freqData = _frequencies[freq] ?? _frequencies['528']!;
+                    final hz = '${session['frequency_hz'] ?? session['frequency']}';
+                    final freq = _frequencies.containsKey(hz) ? hz : '528';
+                    final freqData = _frequencies[freq]!;
 
                     return Card(
                       color: const Color(0xFF1E1922),

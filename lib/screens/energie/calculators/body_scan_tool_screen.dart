@@ -4,9 +4,11 @@ import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../../data/spirit_tables.dart';
+import '../../../services/spirit_self.dart';
 import '../../../utils/wb_error_text.dart';
 
 import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
+import '../../../widgets/spirit_for_you.dart';
 import '../../../widgets/wb/wb_emoji_icon.dart';
 import '../../../widgets/wb_empty_text.dart';
 // ─────────────────────────────────────────────────────────────────────────────
@@ -398,6 +400,21 @@ class _ScanTabState extends State<_ScanTab> {
     });
   }
 
+  Widget _forYou(int chakra) {
+    final help = ChakraHelp(chakra);
+    return SpiritForYou(
+      meaning: 'Was du angekreuzt hast, passt am meisten zum ${help.name}. '
+          'Dort geht es um ${help.theme}. Traditionell helfen dabei: '
+          '${_InfoTab._chakras[chakra - 1]['heal']}\n'
+          'Das ist eine Deutung, keine Diagnose. Wenn Beschwerden bleiben, '
+          'geh bitte zum Arzt.',
+      today: help.today,
+      question: help.question,
+      source: 'Körperscan',
+      tool: 'Audio-Körperscan',
+    );
+  }
+
   void _showResult() {
     if (_selected.isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
@@ -464,6 +481,8 @@ class _ScanTabState extends State<_ScanTab> {
                         .firstWhere((c) => c['chakra_number'] == primary),
                     score: scores[primary]!,
                   ),
+                  const SizedBox(height: 12),
+                  _forYou(primary),
                   const SizedBox(height: 20),
                 ],
                 const Text('Alle Chakren-Scores',
@@ -872,7 +891,7 @@ class _HistoryTabState extends State<_HistoryTab> {
                         borderRadius: BorderRadius.circular(8),
                         border: Border.all(
                             color: Colors.white.withValues(alpha: 0.15))),
-                    child: Text(notes,
+                    child: PlainText(notes,
                         style: const TextStyle(
                             color: Colors.white70, fontSize: 14)),
                   ),

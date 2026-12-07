@@ -28,6 +28,18 @@ class SpiritToolInfo {
   final String? leader;
 }
 
+/// Tools that now live in another one, for saved favourites.
+const kMovedSpiritTools = {
+  'Bio-Rhythmus': 'Biorhythmus',
+  'Biorhythmus-Kompat': 'Ihr zwei',
+  'Beziehungs-Numerologie': 'Ihr zwei',
+  'Synastrie-Chart': 'Ihr zwei',
+  'Horoskop-Lexikon': 'Geburtshoroskop 360°',
+  'HD-Lexikon': 'Human Design',
+  'Biometrie-Analyse': 'Spirit-Profil',
+  'Stammbaum': 'Ahnenarbeit',
+};
+
 /// Title of the tile that contains [title].
 String spiritToolLeader(String title) =>
     kSpiritToolInfo[title]?.leader ?? title;
@@ -138,29 +150,17 @@ const Map<String, SpiritToolInfo> kSpiritToolInfo = {
     leader: 'Mantras',
   ),
   'Biorhythmus': SpiritToolInfo(
-    subtitle: 'Deine Wellen über 90 Tage',
+    subtitle: 'Heute und die nächsten 90 Tage',
     help:
         'Die Wellen beginnen am Tag deiner Geburt. Oben heißt viel Kraft, unten heißt Ruhe. Der Biorhythmus ist eine Überlieferung und wissenschaftlich nicht bestätigt.',
-    words: 'körper gefühl geist energie müde',
-    tab: '90 Tage',
+    words: 'körper gefühl geist energie müde kraft',
   ),
-  'Bio-Rhythmus': SpiritToolInfo(
-    subtitle: 'Körper, Gefühl und Geist heute',
+  'Ihr zwei': SpiritToolInfo(
+    subtitle: 'Was euch verbindet und was diese Woche passt',
     help:
-        'Du siehst auf einen Blick, wo deine drei Wellen heute stehen. Grundlage ist dein Geburtsdatum.',
-    words: 'körper müde kraft',
-    name: 'Biorhythmus heute',
-    tab: 'Heute',
-    leader: 'Biorhythmus',
-  ),
-  'Biorhythmus-Kompat': SpiritToolInfo(
-    subtitle: 'Zwei Menschen vergleichen',
-    help:
-        'Gib das Geburtsdatum einer zweiten Person ein. Du siehst, welche Wellen bei euch gerade ähnlich verlaufen.',
-    words: 'partner liebe beziehung freund',
-    name: 'Biorhythmus zu zweit',
-    tab: 'Zu zweit',
-    leader: 'Biorhythmus',
+        'Wähle einen Menschen aus deiner Liste oder trage ihn ein. Du liest, was leicht läuft, worüber ihr reden könnt und was diese Woche passt. Unter „Mehr dazu“ findest du Horoskop, Zahlen und Biorhythmus zu zweit.',
+    words:
+        'liebe partner paar beziehung freund synastrie horoskop numerologie biorhythmus zu zweit',
   ),
   'Numerologie': SpiritToolInfo(
     subtitle: 'Die Zahlen deines Lebens',
@@ -175,14 +175,6 @@ const Map<String, SpiritToolInfo> kSpiritToolInfo = {
         'Gib eine Adresse, Telefonnummer oder ein Kennzeichen ein. Die Zahl dahinter wird für dich berechnet.',
     words: 'adresse haus wohnung auto telefon',
     tab: 'Alltag',
-    leader: 'Numerologie',
-  ),
-  'Beziehungs-Numerologie': SpiritToolInfo(
-    subtitle: 'Zwei Lebenszahlen vergleichen',
-    help:
-        'Gib das Geburtsdatum der zweiten Person ein. Du siehst, wie die beiden Lebenszahlen zusammen gedeutet werden.',
-    words: 'liebe partner paar beziehung',
-    tab: 'Zu zweit',
     leader: 'Numerologie',
   ),
   'Numerologie-Quiz': SpiritToolInfo(
@@ -215,22 +207,22 @@ const Map<String, SpiritToolInfo> kSpiritToolInfo = {
     words: 'energie herz körper blockade',
   ),
   'Kabbala': SpiritToolInfo(
-    subtitle: 'Lebensbaum mit 22 Pfaden',
+    subtitle: 'Deine Sephira im Lebensbaum',
     help:
-        'Der Lebensbaum hat zehn Sphären und 22 Pfade. Hier liest du, was sie für dich bedeuten können.',
+        'Zuerst siehst du die Sephira, die zu deinem Geburtsdatum gehört. Der Lebensbaum hat zehn Sphären und 22 Pfade. Hier liest du, was sie für dich bedeuten können.',
     words: 'baum juden mystik',
   ),
   'Hermetik': SpiritToolInfo(
-    subtitle: 'Die sieben hermetischen Gesetze',
+    subtitle: 'Jeden Tag ein Gesetz als kleine Aufgabe',
     help:
-        'Lies die sieben Gesetze und wie sie zu deinem Profil gedeutet werden.',
+        'Unter „Heute“ steht das Gesetz des Tages mit einer Aufgabe zum Abhaken. In den anderen Reitern liest du alle sieben Gesetze.',
     words: 'kybalion prinzipien weisheit',
     tab: 'Gesetze',
   ),
   'Reality-Check': SpiritToolInfo(
     subtitle: 'Die Gesetze auf deine Lage anwenden',
     help:
-        'Beschreibe kurz deine Situation. Danach gehst du sie mit den sieben Gesetzen durch.',
+        'Beschreibe kurz deine Situation. Die App sucht das passende Gesetz heraus und zeigt, was du damit tun kannst.',
     words: 'problem entscheidung situation hilfe',
     name: 'Meine Frage',
     tab: 'Meine Frage',
@@ -248,10 +240,11 @@ const Map<String, SpiritToolInfo> kSpiritToolInfo = {
     words: 'kurs lernen wissen',
   ),
   'Spirit-Profil': SpiritToolInfo(
-    subtitle: '10 Auswertungen in einem Bericht',
+    name: 'Dein Überblick',
+    subtitle: 'Zahlen, Sterne und Übung auf einer Seite',
     help:
-        'Dein Bericht fasst zehn Auswertungen aus deinem Profil zusammen. Fehlt etwas, ergänze dein Geburtsdatum im Profil.',
-    words: 'bericht überblick persönlichkeit',
+        'Hier steht zusammen, was die Werkzeuge über dich wissen, dazu ein Schritt für diese Woche. Fehlt etwas, führt dich ein Knopf dorthin.',
+    words: 'bericht profil persönlichkeit',
   ),
   'Tarot': SpiritToolInfo(
     subtitle: 'Deine Karte für heute',
@@ -298,9 +291,9 @@ const Map<String, SpiritToolInfo> kSpiritToolInfo = {
     leader: 'Kristalle',
   ),
   'Kristall-Kombi': SpiritToolInfo(
-    subtitle: 'Passen zwei Steine zusammen?',
+    subtitle: 'Welcher Stein passt zu deinem?',
     help:
-        'Wähle zwei Steine. Du liest, wie sie nach der Tradition zusammen wirken.',
+        'Wähle dein Ziel und einen Stein. Du bekommst einen passenden Partner und liest, wie man beide nach der Tradition benutzt.',
     words: 'stein edelstein zusammen',
     name: 'Steine kombinieren',
     tab: 'Kombinieren',
@@ -317,7 +310,7 @@ const Map<String, SpiritToolInfo> kSpiritToolInfo = {
   'Meine Kristalle': SpiritToolInfo(
     subtitle: 'Deine eigene Sammlung',
     help:
-        'Trage die Steine ein, die du besitzt. So hast du deine Sammlung immer dabei.',
+        'Trage die Steine ein, die du besitzt. Unter „Was brauchst du heute?“ wählt die App einen davon für dich aus.',
     words: 'stein edelstein besitz',
     tab: 'Meine',
     leader: 'Kristalle',
@@ -400,8 +393,9 @@ const Map<String, SpiritToolInfo> kSpiritToolInfo = {
     name: 'Vorher und nachher',
   ),
   'Heilige Symbole': SpiritToolInfo(
-    subtitle: 'Zeichen aus vielen Kulturen',
-    help: 'Tippe auf ein Symbol und lies Herkunft und Bedeutung.',
+    subtitle: 'Ein Zeichen für das, was du gerade brauchst',
+    help: 
+        'Wähle ein Thema wie Ruhe oder Schutz. Du bekommst ein passendes Zeichen mit Anleitung und einer Übung von zwei Minuten. Im zweiten Reiter stehen alle Symbole.',
     words: 'zeichen schutz kultur',
   ),
   'Yoga Asanas': SpiritToolInfo(
@@ -458,17 +452,8 @@ const Map<String, SpiritToolInfo> kSpiritToolInfo = {
   'Ahnenarbeit': SpiritToolInfo(
     subtitle: 'Ahnen, Muster und Rituale',
     help:
-        'Trage deine Ahnen ein und halte fest, was sich in der Familie wiederholt. Dazu findest du Rituale.',
-    words: 'familie eltern großeltern',
-    tab: 'Ahnen',
-  ),
-  'Stammbaum': SpiritToolInfo(
-    subtitle: 'Deine Familie über 3 Generationen',
-    help:
-        'Tippe auf ein Feld und trage einen Namen ein. Alles bleibt auf deinem Gerät.',
-    words: 'familie eltern großeltern',
-    tab: 'Stammbaum',
-    leader: 'Ahnenarbeit',
+        'Trage deine Ahnen ein und halte fest, was sich in der Familie wiederholt. Der Stammbaum zeigt alle auf einen Blick. Dazu findest du Rituale.',
+    words: 'familie eltern großeltern stammbaum',
   ),
   'Schamanen-Reise': SpiritToolInfo(
     subtitle: 'Geführte Reise in 3 Welten',
@@ -488,42 +473,15 @@ const Map<String, SpiritToolInfo> kSpiritToolInfo = {
   'Geburtshoroskop 360°': SpiritToolInfo(
     subtitle: 'Dein Himmel bei der Geburt',
     help:
-        'Das Rad zeigt, wo Sonne, Mond und Planeten bei deiner Geburt standen. Für den Aszendenten brauchst du Geburtszeit und Ort.',
-    words: 'sternzeichen aszendent astrologie planeten',
+        'Oben steht, was der Himmel heute für dich bedeutet. Das Rad zeigt, wo Sonne, Mond und Planeten bei deiner Geburt standen. Tippe auf einen Planeten, um mehr zu lesen. Für den Aszendenten brauchst du Geburtszeit und Ort.',
+    words: 'sternzeichen aszendent astrologie planeten nachschlagen lexikon',
     name: 'Geburtshoroskop',
-    tab: 'Horoskop',
-  ),
-  'Horoskop-Lexikon': SpiritToolInfo(
-    subtitle: 'Planeten und Zeichen erklärt',
-    help:
-        'Hier berechnest du ein Horoskop und liest nach, was Planeten und Zeichen bedeuten.',
-    words: 'sternzeichen astrologie nachschlagen',
-    tab: 'Lexikon',
-    leader: 'Geburtshoroskop 360°',
-  ),
-  'Synastrie-Chart': SpiritToolInfo(
-    subtitle: 'Zwei Horoskope vergleichen',
-    help:
-        'Gib die Geburtsdaten der zweiten Person ein. Du siehst, wie eure Planeten zueinander stehen.',
-    words: 'liebe partner paar beziehung',
-    name: 'Horoskop zu zweit',
-    tab: 'Zu zweit',
-    leader: 'Geburtshoroskop 360°',
   ),
   'Human Design': SpiritToolInfo(
     subtitle: 'Typ, Strategie und 9 Zentren',
     help:
         'Die Karte zeigt deinen Typ und deine Zentren. Sie braucht Geburtsdatum und eine möglichst genaue Geburtszeit.',
-    words: 'typ projektor generator manifestor',
-    tab: 'Meine Karte',
-  ),
-  'HD-Lexikon': SpiritToolInfo(
-    subtitle: 'Tore, Profile und Kanäle',
-    help: 'Hier liest du nach, was Tore, Profile und Kanäle bedeuten.',
-    words: 'human design nachschlagen',
-    name: 'Human-Design-Lexikon',
-    tab: 'Lexikon',
-    leader: 'Human Design',
+    words: 'typ projektor generator manifestor nachschlagen lexikon',
   ),
   'Runen-Orakel': SpiritToolInfo(
     subtitle: '24 alte Runen befragen',
@@ -563,12 +521,6 @@ const Map<String, SpiritToolInfo> kSpiritToolInfo = {
     tab: 'Aufnehmen',
     leader: 'Affirmationen',
   ),
-  'Biometrie-Analyse': SpiritToolInfo(
-    subtitle: 'Puls und Erholung als Kurve',
-    help:
-        'Die Kurven zeigen gemessene Werte deiner Sitzungen. Sie ersetzen keine Untersuchung.',
-    words: 'herz puls gesundheit messen',
-  ),
   'I-Ging Münzwurf': SpiritToolInfo(
     subtitle: '3 Münzen, 64 Zeichen',
     help:
@@ -576,9 +528,9 @@ const Map<String, SpiritToolInfo> kSpiritToolInfo = {
     words: 'china orakel frage wandlung',
   ),
   'Planeten & Transite': SpiritToolInfo(
-    subtitle: 'Wo die Planeten heute stehen',
+    subtitle: 'Was der Himmel heute für dich bedeutet',
     help:
-        'Du siehst die Stellung der Planeten von heute und was sie nach der Astrologie bedeutet.',
+        'Oben stehen die drei stärksten Einflüsse auf dein Geburtshoroskop. Darunter siehst du, wo die Planeten heute stehen.',
     words: 'astrologie merkur rückläufig',
   ),
   'Spirituelle Recherche': SpiritToolInfo(

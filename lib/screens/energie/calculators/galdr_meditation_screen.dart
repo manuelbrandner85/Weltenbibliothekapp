@@ -7,7 +7,11 @@ import 'dart:async';
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 import 'package:flutter/services.dart';
 
+import '../../../data/spirit_practice.dart';
+import '../../../services/practice_audio.dart';
 import '../../../services/streak_tracking_service.dart';
+import '../../../utils/wb_toast.dart';
+import '../../../widgets/spirit_for_you.dart';
 import '../../../widgets/cinematic/wb_ambient_particles.dart';
 import '../../../widgets/cinematic/wb_glass_app_bar.dart';
 import '../../../widgets/cinematic/wb_vignette.dart';
@@ -63,8 +67,12 @@ class _GaldrMeditationScreenState extends State<GaldrMeditationScreen>
   late final AnimationController _breath;
   late final AnimationController _glow;
   bool _running = false;
+  bool _done = false;
+  bool _aloud = true;
   int _selectedMinutes = 3;
-  int _remainingSec = 0;
+  final PracticeAudio _audio = PracticeAudio();
+  PracticeClock _clock = PracticeClock(Duration.zero);
+  int _breathsSpoken = 0;
   Timer? _timer;
 
   static const _gold = Color(0xFFC79AFF);
@@ -89,40 +97,57 @@ class _GaldrMeditationScreenState extends State<GaldrMeditationScreen>
     _breath.dispose();
     _glow.dispose();
     _timer?.cancel();
+    _audio.dispose();
     super.dispose();
+  }
+
+  Future<void> _speakRune() async {
+    if (await _audio.speak(galdrSpoken[_selected.name]!, rate: 0.25)) return;
+    if (!mounted) return;
+    setState(() => _aloud = false);
+    WBToast.info(context, 'Auf diesem Gerät gibt es keine Vorlesestimme.');
   }
 
   void _start() {
     setState(() {
       _running = true;
-      _remainingSec = _selectedMinutes * 60;
+      _breathsSpoken = 0;
+      _clock = PracticeClock(Duration(minutes: _selectedMinutes))..start();
     });
-    _breath.repeat();
+    _audio.begin();
+    _audio.strike().ignore();
+    _breath
+      ..value = 0
+      ..repeat();
     _timer?.cancel();
-    _timer = Timer.periodic(const Duration(seconds: 1), (_) {
-      if (!mounted) return;
-      setState(() {
-        _remainingSec--;
-      });
-      if (_remainingSec <= 0) _stop(completed: true);
+    _timer = Timer.periodic(const Duration(milliseconds: 500), (_) {
+      if (_clock.secondsLeft() == 0) {
+        _stop(completed: true);
+        return;
+      }
+      setState(() {});
+      // Once per breath, after breathing in.
+      final breaths = (_clock.elapsed() + 12) ~/ 16;
+      if (breaths > _breathsSpoken) {
+        _breathsSpoken = breaths;
+        if (_aloud) _speakRune();
+      }
     });
   }
 
   void _stop({bool completed = false}) {
     _timer?.cancel();
     _breath.stop();
-    setState(() => _running = false);
-    if (completed && mounted) {
+    setState(() {
+      _running = false;
+      _done = completed;
+    });
+    if (completed) {
+      _audio.finish().ignore();
       HapticFeedback.heavyImpact();
       StreakTrackingService().trackToolUsage('galdr_completed');
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(
-              '${_selected.name}-Meditation abgeschlossen · +${_selectedMinutes * 2} XP'),
-          backgroundColor: _norse,
-          duration: const Duration(seconds: 3),
-        ),
-      );
+    } else {
+      _audio.hush();
     }
   }
 
@@ -152,13 +177,43 @@ class _GaldrMeditationScreenState extends State<GaldrMeditationScreen>
           SafeArea(
             child: Padding(
               padding: const EdgeInsets.fromLTRB(20, 64, 20, 24),
-              child: _running ? _runningView() : _setupView(),
+              child: _running
+                  ? _runningView()
+                  : _done
+                      ? _doneView()
+                      : _setupView(),
             ),
           ),
         ],
       ),
     );
   }
+
+  Widget _doneView() => ListView(
+        children: [
+          Center(
+            child: Text(_selected.glyph,
+                style: const TextStyle(fontSize: 72, color: _gold)),
+          ),
+          const SizedBox(height: 16),
+          SpiritForYou(
+            meaning: 'Du hast $_selectedMinutes Minuten mit ${_selected.name} '
+                'getönt. Die Rune steht für: ${_selected.shortMeaning}. Langes '
+                'Tönen verlängert deinen Ausatem, darum fühlst du dich '
+                'vielleicht ruhiger.',
+            today: wishOfRunes([_selected.name])?.today ??
+                'Zeichne die Rune auf einen Zettel und leg ihn dorthin, wo du '
+                    'ihn heute siehst.',
+            question: 'Wo in deinem Körper hast du den Ton gespürt?',
+            source: 'Galdr-Meditation',
+          ),
+          const SizedBox(height: 16),
+          FilledButton(
+            onPressed: () => setState(() => _done = false),
+            child: const Text('Noch eine Rune'),
+          ),
+        ],
+      );
 
   Widget _setupView() {
     return Column(
@@ -171,69 +226,18 @@ class _GaldrMeditationScreenState extends State<GaldrMeditationScreen>
                 letterSpacing: 0.4)),
         const SizedBox(height: 12),
         Expanded(
-          child: GridView.builder(
-            gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-              crossAxisCount: 4,
-              mainAxisSpacing: 10,
-              crossAxisSpacing: 10,
-            ),
-            itemCount: _galdrRunes.length,
-            itemBuilder: (_, i) {
-              final r = _galdrRunes[i];
-              final sel = r.glyph == _selected.glyph;
-              return GestureDetector(
-                onTap: () => setState(() => _selected = r),
-                child: AnimatedContainer(
-                  duration: const Duration(milliseconds: 200),
-                  decoration: WBBoxDecoration(
-                    world: WBWorld.energie,
-                    gradient: LinearGradient(
-                      begin: Alignment.topLeft,
-                      end: Alignment.bottomRight,
-                      colors: sel
-                          ? [
-                              _gold.withValues(alpha: 0.25),
-                              _norse.withValues(alpha: 0.15),
-                            ]
-                          : [
-                              Colors.white.withValues(alpha: 0.05),
-                              Colors.white.withValues(alpha: 0.02),
-                            ],
-                    ),
-                    borderRadius: BorderRadius.circular(14),
-                    border: Border.all(
-                      color: sel ? _gold : Colors.white.withValues(alpha: 0.1),
-                      width: sel ? 1.6 : 1,
-                    ),
-                    boxShadow: sel
-                        ? [
-                            BoxShadow(
-                              color: _gold.withValues(alpha: 0.35),
-                              blurRadius: 14,
-                            ),
-                          ]
-                        : null,
-                  ),
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Text(r.glyph,
-                          style: TextStyle(
-                              fontSize: 28,
-                              color: sel ? _gold : Colors.white70,
-                              fontWeight: FontWeight.w700)),
-                      const SizedBox(height: 2),
-                      Text(r.name,
-                          style: TextStyle(
-                              fontSize: 12,
-                              color: sel ? Colors.white : Colors.white54,
-                              fontWeight: FontWeight.w600,
-                              letterSpacing: 0.4)),
-                    ],
-                  ),
-                ),
-              );
-            },
+          child: ListView(
+            padding: EdgeInsets.zero,
+            children: [
+              SwitchListTile(
+                contentPadding: EdgeInsets.zero,
+                title: const Text('Klang beim Üben vorsprechen',
+                    style: TextStyle(color: Colors.white, fontSize: 16)),
+                value: _aloud,
+                onChanged: (on) => setState(() => _aloud = on),
+              ),
+              _runeGrid(),
+            ],
           ),
         ),
         const SizedBox(height: 12),
@@ -263,6 +267,11 @@ class _GaldrMeditationScreenState extends State<GaldrMeditationScreen>
                           color: Colors.white70, fontSize: 14, height: 1.4)),
                 ],
               ),
+            ),
+            IconButton(
+              tooltip: 'Klang anhören',
+              icon: const Icon(Icons.volume_up_rounded, color: _gold),
+              onPressed: _speakRune,
             ),
           ]),
         ),
@@ -322,9 +331,76 @@ class _GaldrMeditationScreenState extends State<GaldrMeditationScreen>
     );
   }
 
+  Widget _runeGrid() => GridView.builder(
+            shrinkWrap: true,
+            physics: const NeverScrollableScrollPhysics(),
+            gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+              crossAxisCount: 4,
+              mainAxisSpacing: 10,
+              crossAxisSpacing: 10,
+            ),
+            itemCount: _galdrRunes.length,
+            itemBuilder: (_, i) {
+              final r = _galdrRunes[i];
+              final sel = r.glyph == _selected.glyph;
+              return GestureDetector(
+                onTap: () => setState(() => _selected = r),
+                child: AnimatedContainer(
+                  duration: const Duration(milliseconds: 200),
+                  decoration: WBBoxDecoration(
+                    world: WBWorld.energie,
+                    gradient: LinearGradient(
+                      begin: Alignment.topLeft,
+                      end: Alignment.bottomRight,
+                      colors: sel
+                          ? [
+                              _gold.withValues(alpha: 0.25),
+                              _norse.withValues(alpha: 0.15),
+                            ]
+                          : [
+                              Colors.white.withValues(alpha: 0.05),
+                              Colors.white.withValues(alpha: 0.02),
+                            ],
+                    ),
+                    borderRadius: BorderRadius.circular(14),
+                    border: Border.all(
+                      color: sel ? _gold : Colors.white.withValues(alpha: 0.1),
+                      width: sel ? 1.6 : 1,
+                    ),
+                    boxShadow: sel
+                        ? [
+                            BoxShadow(
+                              color: _gold.withValues(alpha: 0.35),
+                              blurRadius: 14,
+                            ),
+                          ]
+                        : null,
+                  ),
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Text(r.glyph,
+                          style: TextStyle(
+                              fontSize: 28,
+                              color: sel ? _gold : Colors.white70,
+                              fontWeight: FontWeight.w700)),
+                      const SizedBox(height: 2),
+                      FittedBox(
+                        child: Text(r.name,
+                          style: TextStyle(
+                              fontSize: 14,
+                              color: sel ? Colors.white : Colors.white70,
+                              fontWeight: FontWeight.w600,
+                              letterSpacing: 0)),
+                      ),
+                    ],
+                  ),
+                ),
+              );
+            },
+          );
+
   Widget _runningView() {
-    final mm = (_remainingSec ~/ 60).toString().padLeft(2, '0');
-    final ss = (_remainingSec % 60).toString().padLeft(2, '0');
     return Column(
       children: [
         const SizedBox(height: 20),
@@ -335,7 +411,7 @@ class _GaldrMeditationScreenState extends State<GaldrMeditationScreen>
                 fontWeight: FontWeight.w800,
                 letterSpacing: 0)),
         const SizedBox(height: 6),
-        Text('$mm:$ss',
+        Text(clockText(_clock.secondsLeft()),
             style: const TextStyle(
                 color: Colors.white,
                 fontSize: 16,

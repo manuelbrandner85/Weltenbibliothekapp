@@ -1,16 +1,10 @@
 import 'package:flutter/material.dart';
 
-import 'letter_normalizer.dart';
-
 /// 🌈 CHAKRA-ENGINE
 ///
 /// 7 HAUPT-CHAKREN System (Hinduistische Tradition)
 ///
-/// BERECHNUNG:
-/// - Basiert auf Numerologie-Zahlen + Geburtsdatum
-/// - Jedes Chakra erhält einen Aktivierungs-Score (0-100)
-/// - Dominantes Chakra: Basiert auf Lebenszahl
-/// - Blockiertes Chakra: Basiert auf Herausforderungszahl
+/// Die Punkte (0-100) kommen nur aus dem Chakra-Scan.
 ///
 /// CHAKREN (1-7):
 /// 1. Wurzel (Muladhara) - Rot - Sicherheit, Überleben
@@ -149,127 +143,6 @@ class ChakraEngine {
     },
   };
 
-  /// Berechne dominantes Chakra basierend auf Lebenszahl
-  static Map<String, dynamic> calculateDominantChakra(int lifePathNumber) {
-    // Reduziere Lebenszahl auf 1-7
-    final int chakraNumber = ((lifePathNumber - 1) % 7) + 1;
-    return _chakras[chakraNumber] ?? _chakras[1]!;
-  }
-
-  /// Chakra als Lernthema, symbolisch aus der Herausforderungszahl
-  static Map<String, dynamic> calculateBlockedChakra(int challengeNumber) {
-    final int chakraNumber = ((challengeNumber - 1) % 7) + 1;
-    return _chakras[chakraNumber] ?? _chakras[1]!;
-  }
-
-  /// Berechne Chakra-Aktivierungs-Scores für alle 7 Chakren
-  static Map<int, int> calculateChakraScores(
-    String firstName,
-    String lastName,
-    DateTime birthDate,
-    int lifePathNumber,
-  ) {
-    final scores = <int, int>{};
-
-    // Basis-Score für jedes Chakra: 50
-    for (int i = 1; i <= 7; i++) {
-      scores[i] = 50;
-    }
-
-    // Dominantes Chakra erhält Bonus
-    final int dominantChakra = ((lifePathNumber - 1) % 7) + 1;
-    scores[dominantChakra] = (scores[dominantChakra] ?? 50) + 25;
-
-    // Namen-Energie-Einfluss
-    final int nameSum = _calculateNameSum(firstName + lastName);
-    for (int i = 1; i <= 7; i++) {
-      final int influence = (nameSum + i * 13) % 20 - 10;
-      scores[i] = (scores[i] ?? 50) + influence;
-    }
-
-    // Geburtstag-Einfluss
-    final int birthDay = birthDate.day;
-    final int birthInfluence = ((birthDay - 1) % 7) + 1;
-    scores[birthInfluence] = (scores[birthInfluence] ?? 50) + 15;
-
-    // Normalisiere alle Scores auf 0-100
-    scores.forEach((key, value) {
-      scores[key] = value.clamp(0, 100);
-    });
-
-    return scores;
-  }
-
-  /// Berechne Namens-Summe (einfache Numerologie)
-  static int _calculateNameSum(String name) {
-    int sum = 0;
-    final letters = normalizeLetters(name);
-    for (int i = 0; i < letters.length; i++) {
-      final value = letters.codeUnitAt(i) - 64; // A=1 bis Z=26
-      if (value >= 1 && value <= 26) sum += value;
-    }
-    return sum;
-  }
-
-  /// Berechne Element-Verteilung basierend auf Chakra-Scores
-  static Map<String, int> calculateElementDistribution(
-      Map<int, int> chakraScores) {
-    final elements = <String, int>{
-      'Erde': chakraScores[1] ?? 50,
-      'Wasser': chakraScores[2] ?? 50,
-      'Feuer': chakraScores[3] ?? 50,
-      'Luft': chakraScores[4] ?? 50,
-      'Äther': chakraScores[5] ?? 50,
-      'Licht': chakraScores[6] ?? 50,
-      'Bewusstsein': chakraScores[7] ?? 50,
-    };
-    return elements;
-  }
-
-  /// Generiere Chakra-Balance-Empfehlungen
-  static List<String> generateBalanceRecommendations(
-    Map<int, int> chakraScores,
-    int dominantChakra,
-    int blockedChakra,
-  ) {
-    final recommendations = <String>[];
-
-    // Empfehlungen für dominantes Chakra
-    final dominant = _chakras[dominantChakra];
-    if (dominant != null) {
-      recommendations
-          .add('🌟 Stärke dein ${dominant['name']}: ${dominant['balanced']}');
-    }
-
-    // Empfehlungen für blockiertes Chakra
-    final blocked = _chakras[blockedChakra];
-    if (blocked != null) {
-      recommendations.add(
-          '⚠️ Arbeite an deinem ${blocked['name']}: ${blocked['blocked']}');
-      recommendations
-          .add('🧘 Mantra für ${blocked['name']}: ${blocked['mantra']}');
-      recommendations.add('💚 Affirmation: ${blocked['affirmation']}');
-    }
-
-    // Finde schwächstes Chakra
-    int weakestChakra = 1;
-    int lowestScore = 100;
-    chakraScores.forEach((chakra, score) {
-      if (score < lowestScore) {
-        lowestScore = score;
-        weakestChakra = chakra;
-      }
-    });
-
-    final weakest = _chakras[weakestChakra];
-    if (weakest != null && weakestChakra != blockedChakra) {
-      recommendations.add(
-          '💪 Stärke dein schwächstes Chakra (${weakest['name']}): Frequenz ${weakest['frequency']} Hz');
-    }
-
-    return recommendations;
-  }
-
   /// Berechne Gesamt-Chakra-Balance (0-100)
   static int calculateOverallBalance(Map<int, int> chakraScores) {
     // Berechne Durchschnitt
@@ -277,7 +150,7 @@ class ChakraEngine {
     chakraScores.forEach((_, score) {
       sum += score;
     });
-    final int average = (sum / 7).round();
+    final int average = (sum / chakraScores.length).round();
 
     // Berechne Varianz (niedrige Varianz = gute Balance)
     int variance = 0;
@@ -294,17 +167,5 @@ class ChakraEngine {
   /// Alle Chakren abrufen
   static Map<int, Map<String, dynamic>> getAllChakras() {
     return Map.from(_chakras);
-  }
-
-  /// Chakra-Farbe für Visualisierung
-  static Color getChakraColor(int chakraNumber) {
-    final chakra = _chakras[chakraNumber];
-    return (chakra?['color'] as Color?) ?? Colors.grey;
-  }
-
-  /// Chakra-Name
-  static String getChakraName(int chakraNumber) {
-    final chakra = _chakras[chakraNumber];
-    return chakra?['name'] as String? ?? 'Unbekannt';
   }
 }

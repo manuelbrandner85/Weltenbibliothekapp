@@ -63,6 +63,19 @@ class _MantraLibraryScreenState extends State<MantraLibraryScreen> {
 
             SizedBox(height: 24),
 
+            const MantraThemePicker(),
+
+            SizedBox(height: 28),
+            Text(
+              'Alle Mantras',
+              style: TextStyle(
+                fontSize: 20,
+                fontWeight: FontWeight.w600,
+                color: Colors.white,
+              ),
+            ),
+            SizedBox(height: 12),
+
             ..._getMantras().map((mantra) => _buildMantraCard(mantra)),
           ],
         ),
@@ -140,7 +153,27 @@ class _MantraLibraryScreenState extends State<MantraLibraryScreen> {
               ),
             ],
           ),
+          SizedBox(height: 12),
+          PractiseMantraButton(_entryOf(mantra)),
         ],
+      ),
+    );
+  }
+
+  /// The entry of the guide if it knows this mantra.
+  MantraEntry _entryOf(Map<String, String> mantra) {
+    final text = mantra['text']!;
+    return mantraLibrary.firstWhere(
+      (m) => m.translit.toUpperCase() == text,
+      orElse: () => MantraEntry(
+        id: text,
+        sanskrit: text,
+        translit: text,
+        pronunciation: text.toLowerCase(),
+        simpleTranslation: mantra['translation']!,
+        beginnerExplanation: mantra['meaning']!,
+        effects: const [],
+        situations: const [],
       ),
     );
   }

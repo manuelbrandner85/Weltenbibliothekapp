@@ -28,7 +28,7 @@ import 'core/app_navigator_key.dart'; // 🔑 Globaler Navigator-Key (geteilt)
 import 'screens/shared/livekit_group_call_screen.dart'; // 🎥 Live-Call-Screen (Deep-Link)
 import 'services/storage_service.dart'; // 👤 Profil für Deep-Link-Join
 import 'screens/energie_world_screen.dart'; // ✅ FIXED: Correct path
-import 'screens/energie/achievements_screen.dart';
+import 'screens/achievements_screen.dart';
 import 'screens/daily_challenges_screen.dart'; // 🎯 Daily Challenges
 import 'screens/leaderboard_screen.dart'; // 🏆 Leaderboard
 import 'screens/enhanced_profile_screen.dart'; // 👤 Enhanced Profile

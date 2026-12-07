@@ -7,7 +7,7 @@
 // Math: sin(2π · daysSinceBirth / cycleLength)
 //
 // 90-Tage Forecast als Line-Chart mit Critical-Days-Markern (Null-Durchgänge).
-// Heute-Wert prominent mit Energie-Empfehlung (Was tun heute?).
+// Oben der heutige Stand mit einem Tipp je Welle.
 // Mond-Phase als zusätzliches Overlay (subtile Welle).
 
 import 'package:weltenbibliothek/services/moon_calculator.dart';
@@ -19,18 +19,27 @@ import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 import 'package:flutter/services.dart';
 
 import '../../../core/storage/unified_storage_service.dart';
+import '../../../services/spirit_pair.dart';
 import '../../../services/spirit_reading_service.dart';
 import '../../../services/storage_service.dart';
 import '../../../theme/wb_cinematic_tokens.dart';
 import '../../../widgets/cinematic/wb_ambient_particles.dart';
 import '../../../widgets/cinematic/wb_glass_app_bar.dart';
 import '../../../widgets/cinematic/wb_vignette.dart';
+import '../../../widgets/spirit_for_you.dart';
 import '../../../widgets/wb/wb_emoji_icon.dart';
 
-/// Lebenstage in Kalendertagen. Mit UTC, damit die Sommerzeit keinen Tag kostet.
-int _daysSince(DateTime birth, [int offset = 0]) {
+/// Wellenwert [offset] Tage nach heute.
+double _wave(DateTime birth, int length, int offset) {
   final now = DateTime.now();
-  return DateTime.utc(now.year, now.month, now.day + offset)
+  return biorhythmWave(
+      birth, length, DateTime(now.year, now.month, now.day + offset));
+}
+
+/// Lebenstage in Kalendertagen. Mit UTC, damit die Sommerzeit keinen Tag kostet.
+int _daysSince(DateTime birth) {
+  final now = DateTime.now();
+  return DateTime.utc(now.year, now.month, now.day)
       .difference(DateTime.utc(birth.year, birth.month, birth.day))
       .inDays;
 }
@@ -57,18 +66,42 @@ class _BiorhythmChartScreenState extends State<BiorhythmChartScreen>
   static const Color _accent = Color(0xFFA855F7);
   static const Color _gold = Color(0xFFC79AFF);
 
-  DateTime _birthDate = DateTime(1990, 6, 21);
+  DateTime? _birthDate;
   int _windowDays = 90;
   int _focusOffset = 0; // 0 = heute, +i = i Tage in der Zukunft
   late final AnimationController _drawCtrl;
 
   static const List<_Cycle> _cycles = [
-    _Cycle('physical', 'Physisch', 23, Color(0xFFE53935), '💪'),
-    _Cycle('emotional', 'Emotional', 28, Color(0xFFEC407A), '💖'),
-    _Cycle('intellectual', 'Intellektuell', 33, Color(0xFF42A5F5), '🧠'),
-    _Cycle('intuitive', 'Intuition', 38, Color(0xFF7C4DFF), '🌌'),
-    _Cycle('aesthetic', 'Ästhetisch', 43, Color(0xFFFFB74D), '🎨'),
-    _Cycle('spiritual', 'Spirituell', 53, Color(0xFF66BB6A), '✨'),
+    _Cycle('physical', 'Physisch', 23, Color(0xFFE53935), '💪', [
+      'Dein Körper hat Kraft. Gut für Sport und Erledigungen.',
+      'Dein Körper will Pause. Geh früher schlafen.',
+      'Dein Körper stellt sich um. Lass es langsam angehen.',
+    ]),
+    _Cycle('emotional', 'Emotional', 28, Color(0xFFEC407A), '💖', [
+      'Du bist offen. Gut für Gespräche und Nähe.',
+      'Du bist empfindlicher. Sei sanft mit dir.',
+      'Deine Stimmung kann wechseln. Schlaf vor einer Antwort eine Nacht darüber.',
+    ]),
+    _Cycle('intellectual', 'Intellektuell', 33, Color(0xFF42A5F5), '🧠', [
+      'Dein Kopf ist klar. Gut zum Lernen und Planen.',
+      'Denken kostet mehr Mühe. Mach eins nach dem anderen.',
+      'Deine Gedanken springen. Schreib Wichtiges auf.',
+    ]),
+    _Cycle('intuitive', 'Intuition', 38, Color(0xFF7C4DFF), '🌌', [
+      'Dein erstes Gefühl ist deutlich. Nimm es ernst und prüf es dann.',
+      'Dein Bauchgefühl ist leise. Verlass dich mehr auf Fakten.',
+      'Dein Bauchgefühl schwankt. Warte noch ab.',
+    ]),
+    _Cycle('aesthetic', 'Ästhetisch', 43, Color(0xFFFFB74D), '🎨', [
+      'Du hast ein gutes Auge. Mach etwas Schönes.',
+      'Schönes kommt nicht auf Druck. Schau dir einfach etwas an.',
+      'Dein Geschmack ändert sich. Probier eine Kleinigkeit aus.',
+    ]),
+    _Cycle('spiritual', 'Spirituell', 53, Color(0xFF66BB6A), '✨', [
+      'Stille fällt dir leicht. Gut für eine Meditation.',
+      'Halt es einfach: drei ruhige Atemzüge reichen.',
+      'Neue Fragen tauchen auf. Schreib eine davon auf.',
+    ]),
   ];
 
   final Set<String> _enabled = {'physical', 'emotional', 'intellectual'};
@@ -81,15 +114,12 @@ class _BiorhythmChartScreenState extends State<BiorhythmChartScreen>
       duration: const Duration(milliseconds: 1500),
     );
     _drawCtrl.forward();
-    // Spirit-Audit-Fix: Geburtsdatum aus EnergieProfile statt hardcoded
-    // 1990-06-21. Biorhythmus haengt zu 100% am Geburtsdatum -- ohne
-    // korrekten Wert ist die Anzeige Nonsens.
     _prefillFromProfile();
   }
 
   Future<void> _prefillFromProfile() async {
     final p = (await StorageService().loadEnergieProfile())?.forCalculation;
-    if (p == null || !mounted) return;
+    if (p == null || !mounted || _birthDate != null) return;
     setState(() {
       _birthDate = p.birthDate;
     });
@@ -105,7 +135,7 @@ class _BiorhythmChartScreenState extends State<BiorhythmChartScreen>
     HapticFeedback.selectionClick();
     final d = await showDatePicker(
       context: context,
-      initialDate: _birthDate,
+      initialDate: _birthDate ?? DateTime(1990),
       firstDate: DateTime(1900),
       lastDate: DateTime.now(),
       builder: (ctx, child) => Theme(
@@ -134,10 +164,8 @@ class _BiorhythmChartScreenState extends State<BiorhythmChartScreen>
     });
   }
 
-  double _cycleValue(int cycleLength, int dayOffset) {
-    final daysSinceBirth = _daysSince(_birthDate, dayOffset);
-    return math.sin(2 * math.pi * daysSinceBirth / cycleLength);
-  }
+  double _cycleValue(int cycleLength, int dayOffset) =>
+      _wave(_birthDate!, cycleLength, dayOffset);
 
   double _moonPhase(int dayOffset) {
     // -1 (Neumond) bis +1 (Vollmond)
@@ -161,6 +189,8 @@ class _BiorhythmChartScreenState extends State<BiorhythmChartScreen>
   }
 
   Future<void> _save() async {
+    final birth = _birthDate;
+    if (birth == null) return;
     final username = UnifiedStorageService().getUsername('energie');
     final userId = await UnifiedStorageService().getCurrentUserId() ?? 'anonym';
     final today = <String, double>{};
@@ -171,9 +201,9 @@ class _BiorhythmChartScreenState extends State<BiorhythmChartScreen>
       userId: userId,
       username: username,
       tool: 'biorhythm',
-      summary: '📊 ${_fmtDate(_birthDate)} → heute',
+      summary: '📊 ${_fmtDate(birth)} → heute',
       result: {
-        'birth_date': _birthDate.toIso8601String(),
+        'birth_date': birth.toIso8601String(),
         'today': today,
         'moon': _moonPhase(0),
       },
@@ -194,24 +224,36 @@ class _BiorhythmChartScreenState extends State<BiorhythmChartScreen>
   String _fmtDate(DateTime d) =>
       '${d.day.toString().padLeft(2, '0')}.${d.month.toString().padLeft(2, '0')}.${d.year}';
 
-  String _energyAdvice() {
-    final phys = _cycleValue(23, _focusOffset);
-    final emo = _cycleValue(28, _focusOffset);
-    final intel = _cycleValue(33, _focusOffset);
-    final avg = (phys + emo + intel) / 3;
-    if (avg > 0.6) {
-      return '🚀 Hoch-Energie · Großes anpacken, körperlich fordernd, kreative Sprünge.';
-    }
-    if (avg > 0.2) {
-      return '⚡ Solider Tag · Routinen, Verabredungen, kleinere Schritte.';
-    }
-    if (avg > -0.2) {
-      return '🌿 Übergang · Geduldig sein, beobachten, nicht überfordern.';
-    }
-    if (avg > -0.6) {
-      return '🛌 Niedrige Phase · Erholung, lesen, planen, nicht performen.';
-    }
-    return '🌑 Tief · Tag der Stille. Was darf integriert werden?';
+  /// Always about today, also while the chart shows another day.
+  Widget _forYou() {
+    const steps = {
+      'Körper': 'Geh heute zwanzig Minuten an die frische Luft und lauf zügig.',
+      'Gefühl': 'Ruf heute einen Menschen an, der dir wichtig ist.',
+      'Geist': 'Erledige heute zuerst die Aufgabe, für die du einen klaren '
+          'Kopf brauchst.',
+    };
+    final waves = [
+      MapEntry('Körper', _cycleValue(23, 0)),
+      MapEntry('Gefühl', _cycleValue(28, 0)),
+      MapEntry('Geist', _cycleValue(33, 0)),
+    ]..sort((a, b) => b.value.compareTo(a.value));
+    final top = waves.first;
+    final strong = top.value >= 0.2;
+    return SpiritForYou(
+      meaning: !strong
+          ? 'Heute ist keine deiner drei Hauptwellen stark. Ein guter Tag für '
+              'kleine Schritte.'
+          : waves.last.value <= -0.2
+              ? 'Am meisten Kraft hat heute dein Bereich ${top.key}. Der '
+                  'Bereich ${waves.last.key} braucht eher Ruhe.'
+              : 'Am meisten Kraft hat heute dein Bereich ${top.key}. Die '
+                  'anderen Hauptwellen bremsen dich nicht.',
+      today: strong
+          ? steps[top.key]!
+          : 'Leg jetzt eine Pause für heute fest: zehn Minuten ohne Handy.',
+      question: 'Passt das zu dem, wie du dich heute fühlst?',
+      source: 'Biorhythmus',
+    );
   }
 
   @override
@@ -224,11 +266,12 @@ class _BiorhythmChartScreenState extends State<BiorhythmChartScreen>
         world: WBWorld.energie,
         title: 'Biorhythmus',
         actions: [
-          IconButton(
-            icon: const Icon(Icons.bookmark_added_rounded, color: _gold),
-            tooltip: 'Heute speichern',
-            onPressed: _save,
-          ),
+          if (_birthDate != null)
+            IconButton(
+              icon: const Icon(Icons.bookmark_added_rounded, color: _gold),
+              tooltip: 'Heute speichern',
+              onPressed: _save,
+            ),
         ],
       ),
       body: Stack(
@@ -251,15 +294,19 @@ class _BiorhythmChartScreenState extends State<BiorhythmChartScreen>
             child: ListView(
               padding: const EdgeInsets.fromLTRB(14, 8, 14, 28),
               children: [
+                if (_birthDate != null) ...[
+                  _todayCard(),
+                  const SizedBox(height: 12),
+                  _forYou(),
+                  const SizedBox(height: 12),
+                  _cycleToggleRow(),
+                  const SizedBox(height: 12),
+                  _chartCard(),
+                  const SizedBox(height: 12),
+                  _criticalDaysCard(),
+                  const SizedBox(height: 12),
+                ],
                 _birthDateCard(),
-                const SizedBox(height: 12),
-                _todayCard(),
-                const SizedBox(height: 12),
-                _cycleToggleRow(),
-                const SizedBox(height: 12),
-                _chartCard(),
-                const SizedBox(height: 12),
-                _criticalDaysCard(),
               ],
             ),
           ),
@@ -302,20 +349,23 @@ class _BiorhythmChartScreenState extends State<BiorhythmChartScreen>
                         ),
                       ),
                       Text(
-                        _fmtDate(_birthDate),
+                        _birthDate == null
+                            ? 'Tippe, um es zu wählen'
+                            : _fmtDate(_birthDate!),
                         style: const TextStyle(
                           color: Colors.white,
                           fontSize: 16,
                           fontWeight: FontWeight.bold,
                         ),
                       ),
-                      Text(
-                        '${_daysSince(_birthDate)} Tage gelebt',
-                        style: const TextStyle(
-                          color: Colors.white54,
-                          fontSize: 14,
+                      if (_birthDate != null)
+                        Text(
+                          '${_daysSince(_birthDate!)} Tage gelebt',
+                          style: const TextStyle(
+                            color: Colors.white54,
+                            fontSize: 14,
+                          ),
                         ),
-                      ),
                     ],
                   ),
                 ),
@@ -371,139 +421,76 @@ class _BiorhythmChartScreenState extends State<BiorhythmChartScreen>
                 ],
               ),
               const SizedBox(height: 10),
-              ..._cycles.where((c) => _enabled.contains(c.code)).map((c) {
-                final v = _cycleValue(c.length, offset);
-                return Padding(
-                  padding: const EdgeInsets.symmetric(vertical: 3),
-                  child: Row(
-                    children: [
-                      WBEmojiIcon(c.emoji, size: 14),
-                      const SizedBox(width: 6),
-                      SizedBox(
-                        width: 90,
-                        child: Text(
-                          c.label,
-                          style: const TextStyle(
-                            color: Colors.white,
-                            fontSize: 14,
-                            fontWeight: FontWeight.w600,
-                          ),
-                        ),
-                      ),
-                      Expanded(
-                        child: SizedBox(
-                          height: 10,
-                          child: Stack(
-                            children: [
-                              Container(
-                                decoration: WBBoxDecoration(
-                                  world: WBWorld.energie,
-                                  color: Colors.white.withValues(alpha: 0.06),
-                                  borderRadius: BorderRadius.circular(5),
-                                ),
-                              ),
-                              Align(
-                                alignment: Alignment.center,
-                                child: Container(
-                                  width: 1,
-                                  height: 10,
-                                  color: Colors.white24,
-                                ),
-                              ),
-                              // Wert-Balken
-                              FractionallySizedBox(
-                                alignment: v > 0
-                                    ? Alignment.centerLeft
-                                    : Alignment.centerRight,
-                                widthFactor: v.abs() * 0.5,
-                                child: Align(
-                                  alignment: v > 0
-                                      ? Alignment.centerLeft
-                                      : Alignment.centerRight,
-                                  child: Container(
-                                    margin: EdgeInsets.only(
-                                      left: v > 0
-                                          ? MediaQuery.of(context).size.width *
-                                              0.3
-                                          : 0,
-                                    ),
-                                  ),
-                                ),
-                              ),
-                              LayoutBuilder(
-                                builder: (_, c2) {
-                                  final mid = c2.maxWidth / 2;
-                                  final w = (c2.maxWidth / 2) * v.abs();
-                                  return Stack(
-                                    children: [
-                                      Positioned(
-                                        left: v > 0 ? mid : mid - w,
-                                        top: 1,
-                                        child: Container(
-                                          width: w,
-                                          height: 8,
-                                          decoration: WBBoxDecoration(
-                                            world: WBWorld.energie,
-                                            color: c.color,
-                                            borderRadius: BorderRadius.circular(
-                                              4,
-                                            ),
-                                            boxShadow: [
-                                              BoxShadow(
-                                                color: c.color.withValues(
-                                                  alpha: 0.5,
-                                                ),
-                                                blurRadius: 6,
-                                              ),
-                                            ],
-                                          ),
-                                        ),
-                                      ),
-                                    ],
-                                  );
-                                },
-                              ),
-                            ],
-                          ),
-                        ),
-                      ),
-                      const SizedBox(width: 8),
-                      SizedBox(
-                        width: 44,
-                        child: Text(
-                          '${(v * 100).round()}%',
-                          textAlign: TextAlign.end,
-                          style: TextStyle(
-                            color: c.color,
-                            fontSize: 14,
-                            fontWeight: FontWeight.bold,
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                );
-              }),
-              const SizedBox(height: 10),
-              Container(
-                padding: const EdgeInsets.all(10),
-                decoration: WBBoxDecoration(
-                  world: WBWorld.energie,
-                  color: Colors.white.withValues(alpha: 0.04),
-                  borderRadius: BorderRadius.circular(10),
-                ),
+              for (final c in _cycles.where((c) => _enabled.contains(c.code)))
+                _waveRow(c, _cycleValue(c.length, offset)),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _waveRow(_Cycle c, double v) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 6),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              WBEmojiIcon(c.emoji, size: 14),
+              const SizedBox(width: 6),
+              Expanded(
                 child: Text(
-                  _energyAdvice(),
+                  '${c.label}: ${biorhythmWord(v)}',
                   style: const TextStyle(
                     color: Colors.white,
-                    fontSize: 14,
-                    height: 1.5,
+                    fontSize: 16,
+                    fontWeight: FontWeight.w600,
                   ),
                 ),
               ),
             ],
           ),
-        ),
+          const SizedBox(height: 6),
+          Stack(
+            children: [
+              Container(
+                height: 8,
+                decoration: WBBoxDecoration(
+                  world: WBWorld.energie,
+                  color: Colors.white.withValues(alpha: 0.06),
+                  borderRadius: BorderRadius.circular(4),
+                ),
+              ),
+              LayoutBuilder(
+                builder: (_, box) {
+                  final mid = box.maxWidth / 2;
+                  final w = mid * v.abs();
+                  return Container(
+                    margin: EdgeInsets.only(left: v > 0 ? mid : mid - w),
+                    width: w,
+                    height: 8,
+                    decoration: WBBoxDecoration(
+                      world: WBWorld.energie,
+                      color: c.color,
+                      borderRadius: BorderRadius.circular(4),
+                    ),
+                  );
+                },
+              ),
+            ],
+          ),
+          const SizedBox(height: 6),
+          Text(
+            c.tip(v),
+            style: const TextStyle(
+              color: Colors.white,
+              fontSize: 14,
+              height: 1.4,
+            ),
+          ),
+        ],
       ),
     );
   }
@@ -636,7 +623,7 @@ class _BiorhythmChartScreenState extends State<BiorhythmChartScreen>
                     animation: _drawCtrl,
                     builder: (_, __) => CustomPaint(
                       painter: _BiorhythmChartPainter(
-                        birthDate: _birthDate,
+                        birthDate: _birthDate!,
                         cycles: _cycles
                             .where((c) => _enabled.contains(c.code))
                             .toList(),
@@ -675,7 +662,7 @@ class _BiorhythmChartScreenState extends State<BiorhythmChartScreen>
       for (final c in _cycles.where((c) => _enabled.contains(c.code))) {
         final v0 = _cycleValue(c.length, d - 1);
         final v1 = _cycleValue(c.length, d);
-        if (v0.sign != v1.sign) {
+        if ((v0 >= 0) != (v1 >= 0)) {
           criticals.add(_CriticalDay(d, c));
         }
       }
@@ -773,7 +760,13 @@ class _Cycle {
   final int length;
   final Color color;
   final String emoji;
-  const _Cycle(this.code, this.label, this.length, this.color, this.emoji);
+
+  /// Strong, calm, changing.
+  final List<String> tips;
+  const _Cycle(this.code, this.label, this.length, this.color, this.emoji,
+      this.tips);
+
+  String tip(double v) => tips[v.abs() < 0.2 ? 2 : (v > 0 ? 0 : 1)];
 }
 
 class _CriticalDay {
@@ -874,8 +867,7 @@ class _BiorhythmChartPainter extends CustomPainter {
 
       for (int i = 0; i < maxVisible && i <= windowDays; i++) {
         final dayOffset = startOffset + i;
-        final daysSinceBirth = _daysSince(birthDate, dayOffset);
-        final v = math.sin(2 * math.pi * daysSinceBirth / c.length);
+        final v = _wave(birthDate, c.length, dayOffset);
         final x = padX + (i / windowDays) * plotW;
         final y = centerY - (v * plotH / 2 * 0.9);
         if (i == 0) {
@@ -892,13 +884,9 @@ class _BiorhythmChartPainter extends CustomPainter {
       // Critical-Days (Null-Durchgänge) als kleine Punkte
       for (int i = 1; i < maxVisible && i <= windowDays; i++) {
         final dayOffset = startOffset + i;
-        final v0 = math.sin(
-          2 * math.pi * _daysSince(birthDate, dayOffset - 1) / c.length,
-        );
-        final v1 = math.sin(
-          2 * math.pi * _daysSince(birthDate, dayOffset) / c.length,
-        );
-        if (v0.sign != v1.sign) {
+        final v0 = _wave(birthDate, c.length, dayOffset - 1);
+        final v1 = _wave(birthDate, c.length, dayOffset);
+        if ((v0 >= 0) != (v1 >= 0)) {
           final x = padX + (i / windowDays) * plotW;
           canvas.drawCircle(Offset(x, centerY), 3, Paint()..color = gold);
           canvas.drawCircle(
@@ -938,4 +926,3 @@ class _BiorhythmChartPainter extends CustomPainter {
       old.cycles.length != cycles.length;
 }
 
-// ── PAINTER: Bio-Orbs ────────────────────────────────────────────────────────

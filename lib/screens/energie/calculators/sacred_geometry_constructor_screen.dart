@@ -1,26 +1,5 @@
-// 🔯 HEILIGE GEOMETRIE KONSTRUKTOR · Interaktiver Cinematic Touch-Editor
-//
-// Hyperrealistisch-cinematic im Stil der anderen aufgewerteten Spirit-Tools:
-// WBGlassAppBar mit ShaderMask-Titel, 6-Layer-BG (Radial-Nebula → CineOrbs →
-// 36 Ambient-Particles → Light-Beam → Vignette), BackdropFilter-Karten.
-//
-// 6 progressive Konstruktions-Stufen — jede baut auf der vorigen auf:
-//   1. Vesica Piscis (2 sich schneidende Kreise)
-//   2. Seed of Life (7 Kreise · Vesica × 6)
-//   3. Egg of Life (8 Kreise · 3D-Andeutung)
-//   4. Flower of Life (19 Kreise · klassische Form)
-//   5. Fruit of Life (13 Kreise · Verbindungs-Linien)
-//   6. Metatrons Würfel (Linien zwischen allen 13 Zentren)
-//
-// Touch-Interaktion:
-// - Tap: bewegt Zentrum
-// - Pan: skaliert Radius
-// - Long-Press: rotiert um 30°
-// - Slider unten: Stroke-Reveal-Animation 0–100%
-//
-// "Bedeutung" Bottom-Sheet pro Stufe mit Mythos + Meditation.
-// "Saven" speichert Snapshot in spirit_readings (tool: 'geometry').
-
+// Sacred geometry in six steps that build on each other. Tap moves the centre,
+// drag changes the size, long press turns by 30 degrees.
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:math' as math;
 import 'dart:ui';
@@ -35,6 +14,7 @@ import '../../../widgets/cinematic/wb_vignette.dart';
 import '../../../services/spirit_reading_service.dart';
 import '../../../core/storage/unified_storage_service.dart';
 import '../../../widgets/wb/wb_emoji_icon.dart';
+import '../geometry_gaze.dart';
 
 class SacredGeometryConstructorScreen extends StatefulWidget {
   const SacredGeometryConstructorScreen({super.key});
@@ -63,13 +43,19 @@ class _SacredGeometryConstructorScreenState
   // ── State ───────────────────────────────────────────────────────────────
   int _stage = 0; // 0..5
   Offset _center = const Offset(0.5, 0.5); // normiert 0..1
-  double _radius = 0.18; // normiert relativ zur kleineren Achse
+  double _radius = 0.16; // normiert relativ zur kleineren Achse
   double _rotation = 0.0; // in Radians
   final double _reveal = 1.0; // 0..1 — Stroke-Reveal-Animation
 
   late final AnimationController _glowCtrl;
   late final AnimationController _revealCtrl;
   bool _isMeditation = false;
+  final GlobalKey _picture = GlobalKey();
+
+  /// Keys of the closing words, by stage.
+  static const List<String> _shapes = [
+    'vesica', 'seed', 'egg', 'flower', 'fruit', 'metatron', //
+  ];
 
   static const List<_StageInfo> _stages = [
     _StageInfo(
@@ -166,6 +152,28 @@ class _SacredGeometryConstructorScreenState
     _replayReveal();
   }
 
+  void _gaze() => openShapeGaze(
+        context,
+        shape: _shapes[_stage],
+        title: _stages[_stage].name,
+        source: 'Heilige Geometrie',
+        picture: CustomPaint(
+          size: const Size.square(260),
+          painter: _SacredGeometryPainter(
+            stage: _stage,
+            center: const Offset(0.5, 0.5),
+            radius: 0.16,
+            rotation: _rotation,
+            reveal: 1,
+            glow: 1,
+            meditation: true,
+            primary: _primary,
+            accent: _accent,
+            gold: _gold,
+          ),
+        ),
+      );
+
   void _showInfo() {
     final info = _stages[_stage];
     showModalBottomSheet(
@@ -229,6 +237,8 @@ class _SacredGeometryConstructorScreenState
               'Stufe ${_stage + 1}/6',
               info.name == 'Metatron\'s Cube' ? '★ Vollendung' : '↑ Weiter',
             ]),
+            const SizedBox(height: 22),
+            shapeForYou(_shapes[_stage], 'Heilige Geometrie'),
             const SizedBox(height: 22),
             _sectionLabel('Mythos'),
             const SizedBox(height: 8),
@@ -312,8 +322,8 @@ class _SacredGeometryConstructorScreenState
     final ok = saved != null;
     ScaffoldMessenger.of(context).showSnackBar(SnackBar(
       content: Text(ok
-          ? '✨ ${info.name} im Akasha-Tagebuch gespeichert'
-          : '⚠️ Speichern fehlgeschlagen — versuch\'s erneut'),
+          ? '${info.name} gespeichert'
+          : 'Das Speichern hat nicht geklappt. Versuch es noch einmal.'),
       backgroundColor: ok ? _primary : Colors.redAccent,
       duration: const Duration(seconds: 3),
     ));
@@ -360,6 +370,11 @@ class _SacredGeometryConstructorScreenState
         world: WBWorld.energie,
         title: 'Geometrie-Konstruktor',
         actions: [
+          IconButton(
+            icon: const Icon(Icons.share_rounded, color: Colors.white),
+            tooltip: 'Bild speichern oder teilen',
+            onPressed: () => shareShape(context, _picture, info.name),
+          ),
           IconButton(
             icon: const Icon(Icons.info_outline_rounded, color: Colors.white),
             tooltip: 'Bedeutung',
@@ -486,7 +501,11 @@ class _SacredGeometryConstructorScreenState
                               onTapDown: (d) => _handleCanvasTap(d, size),
                               onPanUpdate: (d) => _handleCanvasPan(d, size),
                               onLongPress: _handleLongPress,
-                              child: Stack(children: [
+                              child: RepaintBoundary(
+                                key: _picture,
+                                child: ColoredBox(
+                                color: _bg(context),
+                                child: Stack(children: [
                                 // Glassmorpher Hintergrund des Canvases
                                 Container(
                                   decoration: WBBoxDecoration(
@@ -526,6 +545,8 @@ class _SacredGeometryConstructorScreenState
                                   ),
                                 ),
                               ]),
+                              ),
+                              ),
                             );
                           },
                         ),
@@ -554,7 +575,7 @@ class _SacredGeometryConstructorScreenState
                           children: [
                             // Stage-Auswahl als horizontale Pills
                             SizedBox(
-                              height: 38,
+                              height: 46,
                               child: ListView.builder(
                                 scrollDirection: Axis.horizontal,
                                 itemCount: _stages.length,
@@ -609,12 +630,20 @@ class _SacredGeometryConstructorScreenState
                             const SizedBox(height: 6),
                             const Text(
                               'Tippen: verschieben · Ziehen: Größe · Lange drücken: drehen',
+                              textAlign: TextAlign.center,
                               style: TextStyle(
-                                  color: Colors.white38,
-                                  fontSize: 12,
-                                  letterSpacing: 0.5),
+                                  color: Colors.white60, fontSize: 14),
                             ),
                             const SizedBox(height: 8),
+                            SizedBox(
+                              width: double.infinity,
+                              child: FilledButton(
+                                onPressed: _gaze,
+                                child:
+                                    const Text('2 Minuten schauen und atmen'),
+                              ),
+                            ),
+                            const SizedBox(height: 4),
                             Row(
                               children: [
                                 Expanded(

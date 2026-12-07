@@ -357,355 +357,52 @@ extension _Widgets3 on _NumerologyCalculatorScreenState {
               ],
             ),
           ),
-
-          // Energie-Level-Indikator
-          _buildEnergyLevelIndicator(personalMonth, textColor),
         ],
       ),
     );
   }
 
-  Widget _buildEnergyLevelIndicator(int personalMonth, Color textColor) {
-    final energyLevel = _getEnergyLevel(personalMonth);
-    final bars = (energyLevel * 5).round();
-
-    return Column(
-      children: [
-        Row(
-          children: List.generate(5, (index) {
-            return Container(
-              margin: const EdgeInsets.only(left: 2),
-              width: 4,
-              height: 20 - (index * 3),
-              decoration: WBBoxDecoration(
-                world: WBWorld.energie,
-                color: index < bars
-                    ? textColor.withValues(alpha: 0.8)
-                    : textColor.withValues(alpha: 0.2),
-                borderRadius: BorderRadius.circular(2),
-              ),
-            );
-          }),
-        ),
-        const SizedBox(height: 4),
-        Text(
-          '${(energyLevel * 100).toInt()}%',
-          style: TextStyle(
-            color: textColor.withValues(alpha: 0.7),
-            fontSize: 12,
-            fontWeight: FontWeight.bold,
-          ),
-        ),
-      ],
-    );
-  }
-
-  // 🆕 PARTNER-KOMPATIBILITÄTS-TAB
-  Widget _buildPartnerCompatibilityTab() {
+  Widget _buildPartnerTab() {
     return SingleChildScrollView(
       padding: EdgeInsets.fromLTRB(20, _topInset(context), 20, _bottomInset()),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          _buildSectionTitle('Partner-Kompatibilität'),
-          const SizedBox(height: 16),
-
-          // Partner auswählen/laden Button
-          if (_partnerProfile == null)
-            _buildLoadPartnerButton()
-          else
-            _buildPartnerInfoCard(),
-
-          const SizedBox(height: 24),
-
-          // Kompatibilitäts-Score
-          if (_compatibilityScore != null) ...[
-            _buildCompatibilityScoreCard(),
-            const SizedBox(height: 24),
-
-            // Harmonische Aspekte
-            _buildSectionTitle('Harmonische Aspekte'),
-            const SizedBox(height: 12),
-            if (_harmonicAspects != null)
-              ..._harmonicAspects!
-                  .map((aspect) => _buildAspectCard(aspect, true)),
-
-            const SizedBox(height: 24),
-
-            // Herausfordernde Aspekte
-            _buildSectionTitle('Herausfordernde Aspekte'),
-            const SizedBox(height: 12),
-            if (_challengingAspects != null)
-              ..._challengingAspects!
-                  .map((aspect) => _buildAspectCard(aspect, false)),
-          ],
-        ],
-      ),
-    );
-  }
-
-  Widget _buildLoadPartnerButton() {
-    return Container(
-      padding: const EdgeInsets.all(20),
-      decoration: WBBoxDecoration(
+      child: WBPanel(
         world: WBWorld.energie,
-        color: Colors.white.withValues(alpha: 0.05),
-        borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: Colors.white.withValues(alpha: 0.1)),
-      ),
-      child: Column(
-        children: [
-          Icon(Icons.favorite, size: 48, color: Color(0xFFA855F7)),
-          const SizedBox(height: 16),
-          Text(
-            'Partner-Profil laden',
-            style: TextStyle(
-              fontSize: 20,
-              fontWeight: FontWeight.bold,
-              color: Colors.white,
-            ),
-          ),
-          const SizedBox(height: 8),
-          Text(
-            'Lade ein zweites Profil, um die numerologische Kompatibilität zu berechnen',
-            textAlign: TextAlign.center,
-            style: TextStyle(
-              fontSize: 14,
-              color: Colors.white60,
-            ),
-          ),
-          const SizedBox(height: 16),
-          ElevatedButton.icon(
-            onPressed: _loadPartnerProfile,
-            icon: Icon(Icons.person_add),
-            label: Text('Partner laden'),
-            style: ElevatedButton.styleFrom(
-              backgroundColor: Color(0xFFA855F7),
-              padding: EdgeInsets.symmetric(horizontal: 24, vertical: 12),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildPartnerInfoCard() {
-    return Container(
-      padding: const EdgeInsets.all(16),
-      decoration: WBBoxDecoration(
-        world: WBWorld.energie,
-        gradient: LinearGradient(
-          colors: [Color(0xFFA855F7), Color(0xFFA855F7)],
-        ),
-        borderRadius: BorderRadius.circular(12),
-      ),
-      child: Row(
-        children: [
-          Icon(Icons.favorite, color: Colors.white, size: 32),
-          const SizedBox(width: 16),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  '${_partnerProfile!.firstName} ${_partnerProfile!.lastName}',
-                  style: TextStyle(
-                    fontSize: 20,
-                    fontWeight: FontWeight.bold,
-                    color: Colors.white,
-                  ),
-                ),
-                Text(
-                  'Lebenszahl: $_partnerLifePath',
-                  style: TextStyle(
-                    fontSize: 14,
-                    color: Colors.white70,
-                  ),
-                ),
-              ],
-            ),
-          ),
-          IconButton(
-            tooltip: 'Schließen',
-            onPressed: _clearPartnerProfile,
-            icon: Icon(Icons.close, color: Colors.white),
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildCompatibilityScoreCard() {
-    final percentage = _compatibilityScore ?? 0;
-    final score = (percentage / 10).round();
-    final scoreColor = score >= 8
-        ? Colors.green
-        : score >= 6
-            ? Colors.orange
-            : Colors.red;
-
-    return Container(
-      padding: const EdgeInsets.all(24),
-      decoration: WBBoxDecoration(
-        world: WBWorld.energie,
-        gradient: LinearGradient(
-          colors: [
-            scoreColor.withValues(alpha: 0.3),
-            scoreColor.withValues(alpha: 0.1)
-          ],
-        ),
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: scoreColor, width: 2),
-      ),
-      child: Column(
-        children: [
-          Text(
-            'Kompatibilitäts-Score',
-            style: TextStyle(
-              fontSize: 14,
-              fontWeight: FontWeight.bold,
-              color: Colors.white70,
-              letterSpacing: 0,
-            ),
-          ),
-          const SizedBox(height: 16),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            crossAxisAlignment: CrossAxisAlignment.end,
-            children: [
-              Text(
-                '$score',
-                style: TextStyle(
-                  fontSize: 72,
-                  fontWeight: FontWeight.bold,
-                  color: scoreColor,
-                ),
-              ),
-              Padding(
-                padding: const EdgeInsets.only(bottom: 16, left: 4),
-                child: Text(
-                  '/10',
-                  style: TextStyle(
-                    fontSize: 24,
-                    color: Colors.white60,
-                  ),
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(height: 8),
-          Text(
-            '$percentage% Kompatibilität',
-            style: TextStyle(
-              fontSize: 20,
-              color: Colors.white,
-            ),
-          ),
-          const SizedBox(height: 16),
-          Text(
-            _getCompatibilityDescription(score),
-            textAlign: TextAlign.center,
-            style: TextStyle(
-              fontSize: 14,
-              color: Colors.white70,
-              fontStyle: FontStyle.italic,
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildAspectCard(String aspect, bool isHarmonic) {
-    return Container(
-      margin: const EdgeInsets.only(bottom: 12),
-      padding: const EdgeInsets.all(16),
-      decoration: WBBoxDecoration(
-        world: WBWorld.energie,
-        color: isHarmonic
-            ? Colors.green.withValues(alpha: 0.1)
-            : Colors.orange.withValues(alpha: 0.1),
-        borderRadius: BorderRadius.circular(12),
-        border: Border.all(
-          color: isHarmonic ? Colors.green : Colors.orange,
-          width: 1,
-        ),
-      ),
-      child: Row(
-        children: [
-          Icon(
-            isHarmonic ? Icons.check_circle : Icons.warning,
-            color: isHarmonic ? Colors.green : Colors.orange,
-          ),
-          const SizedBox(width: 12),
-          Expanded(
-            child: Text(
-              aspect,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            const Text(
+              'Du und ein anderer Mensch',
               style: TextStyle(
-                fontSize: 14,
-                color: Colors.white,
+                color: Color(0xFFF3ECE0),
+                fontSize: 20,
+                fontWeight: FontWeight.w600,
               ),
             ),
-          ),
-        ],
+            const SizedBox(height: 8),
+            const Text(
+              'Auf der Seite „Ihr zwei“ siehst du, was zwischen euch leicht '
+              'läuft, worüber ihr reden solltet und was diese Woche passt.',
+              style: TextStyle(
+                  color: Color(0xFFF3ECE0), fontSize: 16, height: 1.5),
+            ),
+            const SizedBox(height: 16),
+            FilledButton(
+              style: FilledButton.styleFrom(
+                backgroundColor: const Color(0xFFC79AFF),
+                foregroundColor: Colors.black,
+                minimumSize: const Size(double.infinity, 48),
+              ),
+              onPressed: () => Navigator.push(
+                context,
+                MaterialPageRoute<void>(
+                    builder: (_) => const SpiritPairScreen()),
+              ),
+              child: const Text('Ihr zwei öffnen'),
+            ),
+          ],
+        ),
       ),
     );
-  }
-
-  void _clearPartnerProfile() {
-    setState(() {
-      _partnerProfile = null;
-      _partnerLifePath = null;
-      _partnerSoul = null;
-      _partnerExpression = null;
-      _compatibilityScore = null;
-      _harmonicAspects = null;
-      _challengingAspects = null;
-    });
-  }
-
-  void _calculatePartnerCompatibility() {
-    if (_partnerProfile == null || _profile == null) return;
-
-    // Partner-Zahlen berechnen
-    _partnerLifePath =
-        NumerologyEngine.calculateLifePath(_partnerProfile!.birthDate);
-    _partnerSoul = NumerologyEngine.calculateSoulNumber(
-      _partnerProfile!.firstName,
-      _partnerProfile!.lastName,
-    );
-    _partnerExpression = NumerologyEngine.calculateExpressionNumber(
-      _partnerProfile!.firstName,
-      _partnerProfile!.lastName,
-    );
-
-    // Gleiche Rechnung wie in der Beziehungs-Numerologie.
-    _harmonicAspects = [];
-    _challengingAspects = [];
-    void addAspect(String label, int a, int b) {
-      final pair = NumerologyEngine.calculateTrueCompatibility(a, b);
-      final text = '$label $a und $b: '
-          '${NumerologyEngine.getCompatibilityDescription(a, b)}';
-      if (pair >= 65) {
-        _harmonicAspects!.add(text);
-      } else {
-        _challengingAspects!.add(text);
-      }
-    }
-
-    addAspect('Lebenszahlen', _lifePath!, _partnerLifePath!);
-    addAspect('Seelenzahlen', _soul!, _partnerSoul!);
-    addAspect('Ausdruckszahlen', _expression!, _partnerExpression!);
-
-    final percent = NumerologyEngine.calculateWeightedCompatibility(
-      lifePathA: _lifePath!,
-      lifePathB: _partnerLifePath!,
-      soulA: _soul!,
-      soulB: _partnerSoul!,
-      expressionA: _expression!,
-      expressionB: _partnerExpression!,
-    );
-    setState(() => _compatibilityScore = percent);
   }
 
   /// Neue Personal Year Journey erstellen
@@ -759,8 +456,8 @@ extension _Widgets3 on _NumerologyCalculatorScreenState {
 
     final year = _currentYearJourney!['year'] as int;
     final personalYear = _currentYearJourney!['personalYear'] as int;
-    final monthlyEnergies =
-        _currentYearJourney!['monthlyEnergies'] as List<dynamic>;
+    // Computed fresh: the stored list keeps the month of its first day.
+    final monthlyEnergies = _calculateMonthlyEnergies();
 
     return SingleChildScrollView(
       padding: EdgeInsets.fromLTRB(20, _topInset(context), 20, _bottomInset()),
@@ -831,8 +528,7 @@ extension _Widgets3 on _NumerologyCalculatorScreenState {
           _buildSectionTitle('Monatliche Energien'),
           const SizedBox(height: 16),
 
-          ...monthlyEnergies
-              .map((monthData) => _buildMonthEnergyCard(monthData)),
+          ...monthlyEnergies.map(_buildMonthEnergyCard),
 
           const SizedBox(height: 24),
 

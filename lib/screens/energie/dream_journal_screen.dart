@@ -1,11 +1,14 @@
 import 'package:weltenbibliothek/widgets/wb/wb_emoji_icon.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
+import '../../services/dream_patterns.dart';
+import '../../services/dream_symbol_matcher.dart';
 import '../../services/group_tools_service.dart';
 import '../../services/journal_search_service.dart'; // 🔍 H3
 import '../../services/user_service.dart';
 
 import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
+import '../../widgets/spirit_for_you.dart';
 import '../../widgets/wb_empty_text.dart';
 
 /// 🌙 Traum-Tagebuch — Mit Jungianischer Symbolanalyse
@@ -143,10 +146,10 @@ class _DreamJournalScreenState extends State<DreamJournalScreen> {
     'uhr': {'de': 'Zeit, Vergänglichkeit, innerer Druck', 'arch': 'Der Weise'},
   };
 
-  List<String> _detectSymbols(String text) {
-    final lower = text.toLowerCase();
-    return _symbolDict.keys.where((k) => lower.contains(k)).toList();
-  }
+  static final _words =
+      DreamWordIndex({for (final k in _symbolDict.keys) k: [k]});
+
+  List<String> _detectSymbols(String text) => _words.match(text);
 
   @override
   Widget build(BuildContext context) {
@@ -286,7 +289,7 @@ class _DreamJournalScreenState extends State<DreamJournalScreen> {
                       size: 24),
                   const SizedBox(width: 10),
                   Expanded(
-                    child: Text(
+                    child: PlainText(
                       title,
                       style: const TextStyle(
                           color: Colors.white,
@@ -316,7 +319,7 @@ class _DreamJournalScreenState extends State<DreamJournalScreen> {
               ),
               if (desc.isNotEmpty) ...[
                 const SizedBox(height: 16),
-                Text(
+                PlainText(
                   desc,
                   style: TextStyle(
                       color: Colors.white.withValues(alpha: 0.8),
@@ -353,7 +356,7 @@ class _DreamJournalScreenState extends State<DreamJournalScreen> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          sym[0].toUpperCase() + sym.substring(1),
+                          _symbolName(sym),
                           style: TextStyle(
                               color: accent,
                               fontSize: 14,
@@ -374,6 +377,27 @@ class _DreamJournalScreenState extends State<DreamJournalScreen> {
                   );
                 }),
               ],
+              const SizedBox(height: 12),
+              if (symbols.isEmpty)
+                SpiritForYou(
+                  meaning: 'In diesem Traum steckt kein bekanntes Symbol. '
+                      'Wichtiger ist das Gefühl, mit dem man aufwacht.',
+                  today: dreamStep(null),
+                  question: 'Welches Bild aus dem Traum bleibt dir im Kopf?',
+                  source: 'Traum-Tagebuch',
+                  tool: 'Traumdeutung',
+                )
+              else
+                SpiritForYou(
+                  meaning: '„${_symbolName(symbols.first)}“ steht im Traum oft '
+                      'für: ${_symbolDict[symbols.first]!['de']}.',
+                  today: 'Achte heute einmal darauf, wo dir dieses Thema im '
+                      'Alltag begegnet. Schreib einen Satz dazu auf.',
+                  question: dreamQuestion(
+                      symbols.first, _symbolName(symbols.first)),
+                  source: 'Traum-Tagebuch',
+                  tool: 'Traumdeutung',
+                ),
             ],
           ),
         ),
@@ -387,7 +411,7 @@ class _DreamJournalScreenState extends State<DreamJournalScreen> {
     final descCtrl = TextEditingController();
     bool isLucid = false;
 
-    showModalBottomSheet(
+    showModalBottomSheet<void>(
       context: context,
       backgroundColor: Colors.transparent,
       isScrollControlled: true,
@@ -474,10 +498,8 @@ class _DreamJournalScreenState extends State<DreamJournalScreen> {
                       final title = titleCtrl.text.trim();
                       final desc = descCtrl.text.trim();
                       final lucid = isLucid;
-                      titleCtrl.dispose();
-                      descCtrl.dispose();
                       if (ctx.mounted) Navigator.pop(ctx);
-                      await _toolsService.createDream(
+                      final saved = await _toolsService.createDream(
                         roomId: widget.roomId,
                         userId: _userId,
                         username: _username,
@@ -485,6 +507,14 @@ class _DreamJournalScreenState extends State<DreamJournalScreen> {
                         description: desc,
                         lucid: lucid,
                       );
+                      if (!mounted) return;
+                      if (saved == null) {
+                        ScaffoldMessenger.of(context).showSnackBar(
+                            const SnackBar(
+                                content: Text('Der Traum konnte nicht '
+                                    'gespeichert werden. Bist du online?')));
+                        return;
+                      }
                       _loadDreams();
                     },
                     style: ElevatedButton.styleFrom(
@@ -507,6 +537,8 @@ class _DreamJournalScreenState extends State<DreamJournalScreen> {
     );
   }
 }
+
+String _symbolName(String key) => key[0].toUpperCase() + key.substring(1);
 
 class _DreamCard extends StatelessWidget {
   final Map<String, dynamic> dream;
@@ -554,7 +586,7 @@ class _DreamCard extends StatelessWidget {
                 ),
                 const SizedBox(width: 8),
                 Expanded(
-                  child: Text(
+                  child: PlainText(
                     title,
                     style: const TextStyle(
                       color: Colors.white,
@@ -575,14 +607,14 @@ class _DreamCard extends StatelessWidget {
                     child: const Text('Luzid',
                         style: TextStyle(
                             color: Color(0xFFFFB300),
-                            fontSize: 12,
+                            fontSize: 14,
                             fontWeight: FontWeight.bold)),
                   ),
               ],
             ),
             if (desc.isNotEmpty) ...[
               const SizedBox(height: 6),
-              Text(
+              PlainText(
                 desc,
                 maxLines: 2,
                 overflow: TextOverflow.ellipsis,
@@ -607,10 +639,10 @@ class _DreamCard extends StatelessWidget {
                             borderRadius: BorderRadius.circular(8),
                           ),
                           child: Text(
-                            sym,
+                            _symbolName(sym),
                             style: TextStyle(
                                 color: accent.withValues(alpha: 0.9),
-                                fontSize: 12),
+                                fontSize: 14),
                           ),
                         ))
                     .toList(),

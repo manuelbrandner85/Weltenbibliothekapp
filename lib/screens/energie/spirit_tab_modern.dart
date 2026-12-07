@@ -12,6 +12,7 @@ import '../../widgets/wb/wb_photo_tile.dart';
 import '../../widgets/wb/wb_remote_picture.dart';
 import 'spirit_diary_screen.dart';
 import 'spirit_people_screen.dart';
+import 'pair_screen.dart';
 import 'spirit_tool_host.dart';
 import 'spirit_tool_info.dart';
 import 'spirit_tool_photos.dart';
@@ -36,18 +37,14 @@ import 'calculators/lernreihen_index_screen.dart'; // 📚 Tagesweise Lernpfade 
 import 'calculators/hermetic_reality_check_screen.dart'; // ✨ Reality-Check
 import 'calculators/aura_quiz_screen.dart'; // 🌈 12-Fragen-Aura-Quiz
 import 'calculators/archetype_quiz_screen.dart'; // 🧠 Pearson-Archetypen-Quiz
-import 'calculators/relationship_numerology_screen.dart'; // 💕 Synastrie
-import 'calculators/biorhythm_compatibility_screen.dart'; // 📊 Bio-Kompat
 import 'calculators/god_oracle_chat_screen.dart'; // 🏛️ Götter-KI-Dialog
 import 'calculators/dream_pattern_analysis_screen.dart'; // 💭 Traum-Muster
-import 'calculators/family_tree_screen.dart'; // 🌳 Stammbaum
 // 🔮 Tarot-Legesysteme (alt)
 import 'calculators/tarot_oracle_screen.dart'; // 🔮 Cinematic mit AI-Lesung
 import 'calculators/tarot_lexicon_screen.dart'; // 📚 78-Karten-Lexikon
 import 'calculators/runes_oracle_screen.dart'; // ᚱ Elder Futhark Cinematic
 import 'calculators/pendulum_oracle_screen.dart'; // 🪀 Pendel Ja/Nein-Orakel
 import 'calculators/galdr_meditation_screen.dart'; // ᚠ Galdr-Gesang
-import 'calculators/synastry_chart_screen.dart'; // 💞 Astrologie-Synastrie
 import 'calculators/bind_rune_screen.dart'; // 🪬 Bind-Rune
 import 'calculators/crystal_finder_screen.dart'; // 💎 K2 Wizard
 import 'calculators/crystal_combiner_screen.dart'; // 💎 K3 Combiner
@@ -73,15 +70,12 @@ import 'calculators/new_spirit_tool_screens.dart';
 import '../../widgets/wb/wb_emoji_icon.dart';
 import '../../utils/wb_error_text.dart';
 import 'meditation_timer_screen.dart'; // MeditationTimerScreen (canonical, deduplicated)
-import 'biometrie_screen.dart'; // ❤️ Biometrie-Analyse (HR/HRV Charts)
 import 'calculators/moon_calendar_tool_screen.dart'; // 🌕 v19 Mondkalender
 import 'calculators/dream_interpretation_tool_screen.dart'; // 💭 v20 Traumdeutung
 import 'calculators/body_scan_tool_screen.dart'; // 🧘 v21 Körperscan
 import 'calculators/ancestral_work_tool_screen.dart'; // 🕯️ v23 Ahnenarbeit
 import 'calculators/shamanic_journey_tool_screen.dart'; // 🥁 v24 Schamanische Reise (Timer)
 import 'calculators/shamanic_guided_journey_screen.dart'; // 🥁 AI-Guided cinematic
-import 'calculators/natal_chart_tool_screen.dart'; // ♓ v25 Geburtshoroskop
-import 'calculators/human_design_tool_screen.dart'; // 🌀 v26 Human Design
 import 'frequency_generator_screen.dart'; // 🎵 FREQUENCY GENERATOR
 // 🆕 V115 MEGA UPDATE TOOLS
 import 'planetary_transit_screen.dart'; // 🪐 Planeten & Transite
@@ -144,8 +138,25 @@ class _SpiritTabModernState extends State<SpiritTabModern>
     _loadRecentTools();
   }
 
+  /// Favourites of merged tools go to the tool that replaced them.
+  Future<void> _moveFavorites() async {
+    for (final e in kMovedSpiritTools.entries) {
+      final old = FavoritesService.getFavoriteById('spirit_tool_${e.key}');
+      if (old == null) continue;
+      await FavoritesService.addFavorite(Favorite(
+        id: 'spirit_tool_${e.value}',
+        type: old.type,
+        title: kSpiritToolInfo[e.value]!.name ?? e.value,
+        description: kSpiritToolInfo[e.value]!.subtitle,
+        createdAt: old.createdAt,
+      ));
+      await FavoritesService.deleteFavorite(old.id);
+    }
+  }
+
   Future<void> _loadRecentTools() async {
     await RecentToolsService.instance.init();
+    await _moveFavorites();
     if (!mounted) return;
     setState(() => _recentToolIds = RecentToolsService.instance.recent);
   }
@@ -184,14 +195,6 @@ class _SpiritTabModernState extends State<SpiritTabModern>
         'category': 'meditation',
         'screen': const DailyMantraScreen(),
       },
-      {
-        'icon': Icons.favorite_rounded,
-        'iconEmoji': '💗',
-        'title': 'Bio-Rhythmus',
-        'color': const Color(0xFFE91E63),
-        'category': 'wissen',
-        'screen': const BiorhythmScreen(),
-      },
       // === KERN-TOOLS (6 Original-Calculators) ===
       {
         'icon': Icons.calculate,
@@ -218,15 +221,6 @@ class _SpiritTabModernState extends State<SpiritTabModern>
         'color': const Color(0xFF7C4DFF),
         'category': 'numerologie',
         'screen': const EverydayNumerologyScreen(),
-      },
-      // 💕 Beziehungs-Numerologie — Synastrie aus zwei Profilen
-      {
-        'icon': Icons.favorite,
-        'iconEmoji': '💕',
-        'title': 'Beziehungs-Numerologie',
-        'color': const Color(0xFFE91E63),
-        'category': 'numerologie',
-        'screen': const RelationshipNumerologyScreen(),
       },
       {
         'icon': Icons.psychology,
@@ -585,16 +579,6 @@ class _SpiritTabModernState extends State<SpiritTabModern>
         'screen': const AudioBodyScanScreen(),
       },
 
-      // 🌳 Stammbaum-Generator — 3 Generationen Ahnenarbeit
-      {
-        'icon': Icons.account_tree,
-        'iconEmoji': '🌳',
-        'title': 'Stammbaum',
-        'color': const Color(0xFFD4A24C),
-        'category': 'wissen',
-        'screen': const FamilyTreeScreen(),
-      },
-
       // 🔮 Tarot-Legesysteme — 1/3/5/10-Karten-Spreads
       {
         'icon': Icons.style,
@@ -652,15 +636,6 @@ class _SpiritTabModernState extends State<SpiritTabModern>
         'category': 'astro',
         'screen': const BirthChart360Screen(),
       },
-      // ♓ Geburtshoroskop klassisch (v25 – Meeus-Astrologie + Lexikon)
-      {
-        'icon': Icons.auto_awesome,
-        'iconEmoji': '♓',
-        'title': 'Horoskop-Lexikon',
-        'color': const Color(0xFF6C63FF),
-        'category': 'astro',
-        'screen': const NatalChartToolScreen(),
-      },
 
       // 🌀 Human Design — cinematic Body-Graph mit Visual-Zentren
       {
@@ -670,15 +645,6 @@ class _SpiritTabModernState extends State<SpiritTabModern>
         'color': const Color(0xFF00ACC1),
         'category': 'astro',
         'screen': const HumanDesignBodyGraphScreen(),
-      },
-      // 🌀 Human Design klassisch (Tabs mit Tor-Liste + Lexikon)
-      {
-        'icon': Icons.hub,
-        'iconEmoji': '🌀',
-        'title': 'HD-Lexikon',
-        'color': const Color(0xFF26C6DA),
-        'category': 'astro',
-        'screen': const HumanDesignToolScreen(),
       },
 
       // ᚱ Runen-Orakel cinematic — Cast-Animation, 3 Spreads, AI, Bind-Rune
@@ -746,16 +712,6 @@ class _SpiritTabModernState extends State<SpiritTabModern>
         'screen': const MyCrystalsScreen(),
       },
 
-      // 💞 Synastrie -- Astrologie Partner-Vergleich (v95)
-      {
-        'icon': Icons.favorite_border_rounded,
-        'iconEmoji': '💞',
-        'title': 'Synastrie-Chart',
-        'color': const Color(0xFFEC407A),
-        'category': 'astro',
-        'screen': const SynastryChartScreen(),
-      },
-
       // 💫 Affirmationen · Cinematic AI-Studio
       {
         'icon': Icons.format_quote,
@@ -775,6 +731,14 @@ class _SpiritTabModernState extends State<SpiritTabModern>
         'screen': const VoiceAffirmationScreen(),
       },
 
+      {
+        'icon': Icons.favorite,
+        'iconEmoji': '💞',
+        'title': 'Ihr zwei',
+        'color': const Color(0xFFE91E63),
+        'category': 'astro',
+        'screen': const SpiritPairScreen(),
+      },
       // 📊 Biorhythmus cinematic — 6 Zyklen, 90-Tage-Chart, Critical Days
       {
         'icon': Icons.show_chart,
@@ -783,25 +747,6 @@ class _SpiritTabModernState extends State<SpiritTabModern>
         'color': const Color(0xFF26C6DA),
         'category': 'astro',
         'screen': const BiorhythmChartScreen(),
-      },
-      // 📊 Biorhythmus-Kompatibilität — zwei Geburtsdaten vergleichen
-      {
-        'icon': Icons.compare_arrows,
-        'iconEmoji': '🔗',
-        'title': 'Biorhythmus-Kompat',
-        'color': const Color(0xFF00897B),
-        'category': 'astro',
-        'screen': const BiorhythmCompatibilityScreen(),
-      },
-
-      // ❤️ Biometrie-Analyse — HR/HRV Verlauf als Diagramme + Detailwerte
-      {
-        'icon': Icons.monitor_heart,
-        'iconEmoji': '❤️',
-        'title': 'Biometrie-Analyse',
-        'color': const Color(0xFFE53935),
-        'category': 'gesundheit',
-        'screen': const BiometrieScreen(),
       },
 
       // ☯ I-Ging Münzwurf-Orakel (cinematic) · Wandlung + AI + Verlauf

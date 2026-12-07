@@ -3,7 +3,10 @@ import 'package:weltenbibliothek/services/spirit_store.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import '../../../data/spirit_tables.dart';
+import '../../../services/dream_patterns.dart';
 import '../../../services/dream_symbol_matcher.dart';
+import '../../../services/spirit_diary.dart';
+import '../../../widgets/spirit_for_you.dart';
 
 import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
 import '../../../widgets/wb/wb_emoji_icon.dart';
@@ -135,15 +138,30 @@ class _NewDreamTab extends StatefulWidget {
   State<_NewDreamTab> createState() => _NewDreamTabState();
 }
 
-class _NewDreamTabState extends State<_NewDreamTab> {
+class _NewDreamTabState extends State<_NewDreamTab>
+    with AutomaticKeepAliveClientMixin {
+  // Keeps the typed dream while the user looks something up in the lexicon.
+  @override
+  bool get wantKeepAlive => true;
+
   final _titleCtrl = TextEditingController();
   final _descCtrl = TextEditingController();
   String _mood = 'neutral';
   bool _lucid = false;
   bool _recurring = false;
   bool _saving = false;
-  List<String> _detectedTags = [];
-  List<Map<String, dynamic>> _detectedSymbolDetails = [];
+  List<String> _found = [];
+  final _added = <String>[];
+  final _removed = <String>{};
+  final _answers = <String, TextEditingController>{};
+
+  /// The card shown after saving.
+  SpiritForYou? _result;
+
+  List<String> get _tags => [
+        for (final t in {..._found, ..._added})
+          if (!_removed.contains(t)) t,
+      ];
 
   static const _moods = [
     ('neutral', '😐', 'Neutral'),
@@ -157,13 +175,18 @@ class _NewDreamTabState extends State<_NewDreamTab> {
   @override
   void initState() {
     super.initState();
-    DreamSymbolMatcher.instance.preload();
+    DreamSymbolMatcher.instance.preload().then((_) {
+      if (mounted) _detectSymbols();
+    });
   }
 
   @override
   void dispose() {
     _titleCtrl.dispose();
     _descCtrl.dispose();
+    for (final c in _answers.values) {
+      c.dispose();
+    }
     super.dispose();
   }
 
@@ -176,31 +199,46 @@ class _NewDreamTabState extends State<_NewDreamTab> {
       return;
     }
     setState(() => _saving = true);
+    final lexicon = DreamSymbolMatcher.instance;
+    final tags = _tags;
+    final answers = [
+      for (final t in tags)
+        if (_answers[t]?.text.trim() case final String a when a.isNotEmpty)
+          '${dreamQuestion(t, lexicon.nameOf(t))}\n$a',
+    ];
     try {
-      await SpiritStore.of('dream_journal_v2').insert({
+      final dream = await SpiritStore.of('dream_journal_v2').insert({
         'title': _titleCtrl.text.trim().isEmpty ? null : _titleCtrl.text.trim(),
         'description': _descCtrl.text.trim(),
-        'symbol_tags': _detectedTags,
+        'symbol_tags': tags,
         'mood': _mood,
         'lucid': _lucid,
         'recurring': _recurring,
       });
+      if (answers.isNotEmpty) {
+        await SpiritDiary.saveNote(
+          ref: dream['id'] as String,
+          tool: 'Traumdeutung',
+          note: answers.join('\n\n'),
+        );
+      }
       if (!mounted) return;
+      final result = _resultCard(tags);
       _titleCtrl.clear();
       _descCtrl.clear();
+      for (final c in _answers.values) {
+        c.clear();
+      }
       setState(() {
+        _result = result;
         _mood = 'neutral';
         _lucid = false;
         _recurring = false;
-        _detectedTags = [];
+        _found = [];
+        _added.clear();
+        _removed.clear();
         _saving = false;
       });
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Traum gespeichert'),
-          backgroundColor: Color(0xFF4CAF50),
-        ),
-      );
     } catch (e) {
       if (!mounted) return;
       setState(() => _saving = false);
@@ -211,21 +249,199 @@ class _NewDreamTabState extends State<_NewDreamTab> {
     }
   }
 
-  void _detectSymbols(String text) {
-    final tags = DreamSymbolMatcher.instance.match(text);
-    if (tags.toString() == _detectedTags.toString()) return;
-    setState(() => _detectedTags = tags);
-    if (tags.isNotEmpty) {
-      DreamSymbolMatcher.instance.symbolsForKeys(tags).then((details) {
-        if (mounted) setState(() => _detectedSymbolDetails = details);
-      });
-    } else {
-      setState(() => _detectedSymbolDetails = []);
-    }
+  SpiritForYou _resultCard(List<String> tags) {
+    final lexicon = DreamSymbolMatcher.instance;
+    final names = [for (final t in tags.take(3)) '„${lexicon.nameOf(t)}“'];
+    final meanings = tags.isEmpty
+        ? null
+        : lexicon.symbol(tags.first)?['meanings'] as Map?;
+    final first = meanings?['spiritual'] ?? meanings?['jungian'];
+    return SpiritForYou(
+      meaning: [
+        if (names.isEmpty)
+          'Dein Traum hat keine bekannten Symbole. Wichtiger ist, was du dabei '
+              'gefühlt hast.'
+        else
+          'Das kam in deinem Traum vor: ${names.join(', ')}.',
+        if (first != null) '${names.first} wird oft so gedeutet: $first',
+        if (_recurring)
+          'Weil der Traum wiederkommt, lohnt es sich, ihn öfter aufzuschreiben.',
+      ].join(' '),
+      today: dreamStep(_mood),
+      question: tags.isEmpty
+          ? 'Welches Bild aus dem Traum ist dir am stärksten geblieben?'
+          : null,
+      source: 'Traumdeutung',
+      tool: 'Meditation',
+      toolLabel: 'In Ruhe nachspüren',
+    );
+  }
+
+  void _detectSymbols() {
+    final tags = DreamSymbolMatcher.instance.match(_descCtrl.text);
+    if (tags.join() != _found.join()) setState(() => _found = tags);
+  }
+
+  Future<void> _addSymbol() async {
+    final taken = _tags;
+    final free = [
+      for (final s in DreamSymbolMatcher.instance.symbols)
+        if (!taken.contains(s['symbol_key'])) s,
+    ];
+    final key = await showModalBottomSheet<String>(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: const Color(0xFF0E0B0F),
+      builder: (sheet) => SafeArea(
+        child: SizedBox(
+          height: MediaQuery.of(sheet).size.height * 0.7,
+          child: ListView.builder(
+            padding: const EdgeInsets.symmetric(vertical: 12),
+            itemCount: free.length,
+            itemBuilder: (_, i) => ListTile(
+              leading:
+                  WBEmojiIcon(free[i]['emoji'] as String? ?? '🔮', size: 28),
+              title: Text(free[i]['symbol_name'] as String? ?? '',
+                  style: const TextStyle(color: Colors.white, fontSize: 16)),
+              onTap: () =>
+                  Navigator.pop(sheet, free[i]['symbol_key'] as String),
+            ),
+          ),
+        ),
+      ),
+    );
+    if (key == null || !mounted) return;
+    setState(() {
+      _removed.remove(key);
+      if (!_added.contains(key)) _added.add(key);
+    });
+  }
+
+  List<Widget> _symbolSection() {
+    final lexicon = DreamSymbolMatcher.instance;
+    final tags = _tags;
+    return [
+      const Text('Symbole in deinem Traum',
+          style: TextStyle(
+              color: Colors.white70,
+              fontSize: 14,
+              fontWeight: FontWeight.w600)),
+      const SizedBox(height: 4),
+      Text(
+          tags.isEmpty
+              ? 'Noch keins erkannt. Du kannst selbst eins hinzufügen.'
+              : 'Passt etwas nicht? Tippe auf das Kreuz.',
+          style: const TextStyle(color: Colors.white54, fontSize: 14)),
+      const SizedBox(height: 8),
+      Wrap(
+        spacing: 8,
+        children: [
+          for (final t in tags)
+            InputChip(
+              label: Text(lexicon.nameOf(t)),
+              labelStyle: const TextStyle(color: Colors.white, fontSize: 14),
+              backgroundColor: _kPurple.withValues(alpha: 0.25),
+              side: BorderSide(color: _kPurple.withValues(alpha: 0.6)),
+              deleteIcon: const Icon(Icons.close, size: 18),
+              deleteIconColor: Colors.white70,
+              deleteButtonTooltipMessage: 'Entfernen',
+              onDeleted: () => setState(() {
+                _added.remove(t);
+                _removed.add(t);
+              }),
+            ),
+          ActionChip(
+            avatar: const Icon(Icons.add, size: 18, color: Colors.white70),
+            label: const Text('Symbol hinzufügen'),
+            labelStyle: const TextStyle(color: Colors.white70, fontSize: 14),
+            backgroundColor: Colors.white.withValues(alpha: 0.06),
+            side: BorderSide(color: Colors.white.withValues(alpha: 0.2)),
+            onPressed: _addSymbol,
+          ),
+        ],
+      ),
+      const SizedBox(height: 8),
+      for (final t in tags)
+        if (lexicon.symbol(t) case final Map<String, dynamic> sym)
+          Container(
+            key: ValueKey(t),
+            margin: const EdgeInsets.only(bottom: 8),
+            padding: const EdgeInsets.only(bottom: 12),
+            decoration: WBBoxDecoration(
+              world: WBWorld.energie,
+              color: Colors.white.withValues(alpha: 0.06),
+              borderRadius: BorderRadius.circular(10),
+              border: Border.all(color: _kTeal.withValues(alpha: 0.35)),
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                ListTile(
+                  leading:
+                      WBEmojiIcon(sym['emoji'] as String? ?? '🔮', size: 28),
+                  title: Text(lexicon.nameOf(t),
+                      style: const TextStyle(
+                          color: Colors.white,
+                          fontWeight: FontWeight.w600,
+                          fontSize: 16)),
+                  trailing: const Icon(Icons.info_outline,
+                      color: Colors.white54, size: 20),
+                  onTap: () =>
+                      _SymbolListTile(symbol: sym).showDetailFrom(context),
+                ),
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 16),
+                  child: Text(dreamQuestion(t, lexicon.nameOf(t)),
+                      style: const TextStyle(
+                          color: Colors.white70, fontSize: 15, height: 1.4)),
+                ),
+                const SizedBox(height: 8),
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 12),
+                  child: TextField(
+                    controller: _answers[t] ??= TextEditingController(),
+                    style: const TextStyle(color: Colors.white),
+                    minLines: 1,
+                    maxLines: 4,
+                    decoration: _inputDecoration(
+                        'Deine Antwort (wenn du magst)', Icons.edit),
+                  ),
+                ),
+              ],
+            ),
+          ),
+      const SizedBox(height: 8),
+    ];
   }
 
   @override
   Widget build(BuildContext context) {
+    super.build(context);
+    if (_result case final SpiritForYou result) {
+      return ListView(
+        padding: const EdgeInsets.all(16),
+        children: [
+          const Text('Dein Traum ist gespeichert.',
+              style: TextStyle(
+                  color: Colors.white,
+                  fontSize: 20,
+                  fontWeight: FontWeight.bold)),
+          const SizedBox(height: 16),
+          result,
+          const SizedBox(height: 16),
+          SizedBox(
+            height: 48,
+            child: OutlinedButton.icon(
+              style: OutlinedButton.styleFrom(
+                  foregroundColor: const Color(0xFFC79AFF)),
+              onPressed: () => setState(() => _result = null),
+              icon: const Icon(Icons.add),
+              label: const Text('Noch einen Traum aufschreiben'),
+            ),
+          ),
+        ],
+      );
+    }
     return SingleChildScrollView(
       padding: const EdgeInsets.all(16),
       child: Column(
@@ -291,7 +507,7 @@ class _NewDreamTabState extends State<_NewDreamTab> {
             controller: _descCtrl,
             style: const TextStyle(color: Colors.white),
             maxLines: 5,
-            onChanged: _detectSymbols,
+            onChanged: (_) => _detectSymbols(),
             decoration: _inputDecoration(
                 'Beschreibe deinen Traum…', Icons.edit_note,
                 helperText: 'Symbole werden automatisch erkannt'),
@@ -374,57 +590,7 @@ class _NewDreamTabState extends State<_NewDreamTab> {
           ),
           const SizedBox(height: 16),
 
-          // Erkannte Symbole – Glassmorphic Dream-Symbol-Karten
-          if (_detectedTags.isNotEmpty) ...[
-            const Text('Erkannte Symbole',
-                style: TextStyle(
-                    color: Colors.white70,
-                    fontSize: 14,
-                    fontWeight: FontWeight.w600)),
-            const SizedBox(height: 8),
-            ..._detectedSymbolDetails.map((sym) {
-              final meanings =
-                  Map<String, dynamic>.from(sym['meanings'] as Map? ?? {});
-              final preview = (meanings['jungian'] ??
-                  meanings['spiritual'] ??
-                  '') as String;
-              return Container(
-                margin: const EdgeInsets.only(bottom: 8),
-                decoration: WBBoxDecoration(
-                  world: WBWorld.energie,
-                  color: Colors.white.withValues(alpha: 0.06),
-                  borderRadius: BorderRadius.circular(10),
-                  border: Border.all(color: _kTeal.withValues(alpha: 0.35)),
-                  boxShadow: [
-                    BoxShadow(
-                        color: _kPurple.withValues(alpha: 0.08), blurRadius: 8),
-                  ],
-                ),
-                child: ListTile(
-                  leading: Text(sym['emoji'] as String? ?? '🔮',
-                      style: const TextStyle(fontSize: 24)),
-                  title: Text(sym['symbol_name'] as String? ?? '',
-                      style: const TextStyle(
-                          color: Colors.white,
-                          fontWeight: FontWeight.w600,
-                          fontSize: 14)),
-                  subtitle: preview.isNotEmpty
-                      ? Text(
-                          preview.length > 80
-                              ? '${preview.substring(0, 80)}…'
-                              : preview,
-                          style: const TextStyle(
-                              color: Colors.white54, fontSize: 14))
-                      : null,
-                  trailing: const Icon(Icons.info_outline,
-                      color: Colors.white38, size: 18),
-                  onTap: () =>
-                      _SymbolListTile(symbol: sym).showDetailFrom(context),
-                ),
-              );
-            }),
-            const SizedBox(height: 8),
-          ],
+          ..._symbolSection(),
 
           // Speichern
           SizedBox(
@@ -743,6 +909,9 @@ class _JournalTab extends StatefulWidget {
 
 class _JournalTabState extends State<_JournalTab> {
   List<Map<String, dynamic>> _entries = [];
+
+  /// Answers to the symbol questions: dream id to note row.
+  Map<String, Map<String, dynamic>> _notes = {};
   bool _loading = true;
 
   @override
@@ -754,8 +923,15 @@ class _JournalTabState extends State<_JournalTab> {
   Future<void> _load() async {
     try {
       final data = await SpiritStore.of('dream_journal_v2').rows();
+      final readings = await SpiritStore.of('spirit_readings').rows();
       if (!mounted) return;
       setState(() {
+        _notes = {
+          for (final r in readings)
+            if (r['tool'] == SpiritDiary.noteTool &&
+                (r['result'] as Map?)?['ref'] != null)
+              '${(r['result'] as Map)['ref']}': r,
+        };
         _entries = List<Map<String, dynamic>>.from(data);
         _loading = false;
       });
@@ -788,6 +964,10 @@ class _JournalTabState extends State<_JournalTab> {
     if (confirmed != true) return;
     try {
       await SpiritStore.of('dream_journal_v2').delete(id);
+      final note = _notes[id]?['id'] as String?;
+      if (note != null) {
+        await SpiritDiary.saveNote(noteId: note, ref: id, note: '');
+      }
       if (!mounted) return;
       setState(() => _entries.removeWhere((e) => e['id'] == id));
       ScaffoldMessenger.of(context).showSnackBar(
@@ -847,7 +1027,7 @@ class _JournalTabState extends State<_JournalTab> {
               children: [
                 Row(children: [
                   Expanded(
-                    child: Text(
+                    child: PlainText(
                         e['title'] as String? ??
                             (e['description'] as String? ?? '')
                                 .split(' ')
@@ -867,21 +1047,18 @@ class _JournalTabState extends State<_JournalTab> {
                   ),
                 ]),
                 const SizedBox(height: 4),
-                Text(
+                PlainText(
                     (e['description'] as String? ?? '').length > 120
                         ? '${(e['description'] as String).substring(0, 120)}…'
                         : (e['description'] as String? ?? ''),
                     style:
                         const TextStyle(color: Colors.white60, fontSize: 14)),
                 const SizedBox(height: 8),
-                Row(children: [
-                  if (lucid) ...[
+                Wrap(spacing: 6, runSpacing: 6, children: [
+                  if (lucid)
                     _pill('✨ Luzid', _kPurple.withValues(alpha: 0.35),
                         border: _kPurple),
-                    const SizedBox(width: 6),
-                  ],
                   _pill(_moodEmoji(mood), Colors.white.withValues(alpha: 0.07)),
-                  const Spacer(),
                   Text(e['dream_date'] as String? ?? '',
                       style:
                           const TextStyle(color: Colors.white38, fontSize: 14)),
@@ -893,10 +1070,24 @@ class _JournalTabState extends State<_JournalTab> {
                     runSpacing: 4,
                     children: tags
                         .map((t) => _pill(
-                            t, Colors.white.withValues(alpha: 0.06),
+                            DreamSymbolMatcher.instance.nameOf(t),
+                            Colors.white.withValues(alpha: 0.06),
                             border: _kTeal))
                         .toList(),
                   ),
+                ],
+                if ((_notes[e['id']]?['result'] as Map?)?['note']
+                    case final String note when note.isNotEmpty) ...[
+                  const SizedBox(height: 10),
+                  const Text('Deine Antworten',
+                      style: TextStyle(
+                          color: Color(0xFFC79AFF),
+                          fontSize: 14,
+                          fontWeight: FontWeight.w600)),
+                  const SizedBox(height: 4),
+                  PlainText(note,
+                      style: const TextStyle(
+                          color: Colors.white70, fontSize: 14, height: 1.4)),
                 ],
               ],
             ),
@@ -1049,7 +1240,7 @@ class _TagBar extends StatelessWidget {
         children: [
           Row(children: [
             Expanded(
-                child: Text(tag.tag,
+                child: Text(DreamSymbolMatcher.instance.nameOf(tag.tag),
                     style:
                         const TextStyle(color: Colors.white70, fontSize: 14))),
             Text('${tag.count}×',

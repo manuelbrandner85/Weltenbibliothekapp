@@ -2,11 +2,49 @@ import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:math' as math;
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 
+import '../../../services/spirit_diary.dart';
+import '../../../widgets/spirit_for_you.dart';
+
+/// What relief or disappointment about an answer says, and a step for it.
+const _feelings = {
+  'Ja': [
+    [
+      'Du hast dir das Ja gewünscht. Dein Gefühl ist klar.',
+      'Mach einen ersten kleinen Schritt in diese Richtung.',
+    ],
+    [
+      'Eigentlich hast du auf ein Nein gehofft. Nimm das ernst.',
+      'Schreib einen Grund auf, warum du lieber nicht willst.',
+    ],
+  ],
+  'Nein': [
+    [
+      'Du wolltest es im Grunde nicht. Das darf so sein.',
+      'Streich die Sache heute aus deinen Gedanken oder von deiner Liste.',
+    ],
+    [
+      'Du willst es trotz des Neins. Die Antwort war Zufall, dein Wunsch ist '
+          'keiner.',
+      'Schreib auf, was du brauchst, damit aus dem Wunsch ein Plan wird.',
+    ],
+  ],
+  'Vielleicht': [
+    [
+      'Du brauchst noch Zeit, und das ist in Ordnung.',
+      'Leg einen Tag fest, an dem du dich entscheidest.',
+    ],
+    [
+      'Du möchtest endlich Klarheit.',
+      'Sag die Antwort, die du hören wolltest, einmal laut.',
+    ],
+  ],
+};
+
 /// E-X10 -- Pendel-Orakel (Ja/Nein-Befragung)
 ///
 /// Geführte Pendel-Session: Frage eingeben, Pendel schwingt animiert aus und
-/// liefert Ja / Nein / Vielleicht. Die letzten Fragen werden (in-memory)
-/// protokolliert. Reines On-Device-Tool, keine Server-Anbindung.
+/// liefert Ja / Nein / Vielleicht. Danach zählt das Gefühl zur Antwort; es
+/// kommt ins Tagebuch. Reines On-Device-Tool, keine Server-Anbindung.
 class PendulumOracleScreen extends StatefulWidget {
   const PendulumOracleScreen({super.key});
 
@@ -30,6 +68,10 @@ class _PendulumOracleScreenState extends State<PendulumOracleScreen>
   // pi/4 = diagonal (Vielleicht). Bestimmt die Pendelrichtung.
   double _axis = math.pi / 2;
   String? _answer;
+  String _asked = '';
+
+  /// How the answer felt; null until the user has chosen.
+  bool? _relieved;
   final List<_PendulumEntry> _log = [];
 
   @override
@@ -54,6 +96,7 @@ class _PendulumOracleScreenState extends State<PendulumOracleScreen>
     setState(() {
       _running = true;
       _answer = null;
+      _relieved = null;
     });
     // Zufalls-Ergebnis bestimmt die Schwing-Achse.
     final roll = _rng.nextInt(100);
@@ -74,18 +117,78 @@ class _PendulumOracleScreenState extends State<PendulumOracleScreen>
       ..reset()
       ..repeat(reverse: true);
     await Future<void>.delayed(const Duration(milliseconds: 3000));
+    if (!mounted) return;
     _swing.stop();
     _swing.animateTo(0.5, duration: const Duration(milliseconds: 500));
-
-    if (!mounted) return;
     setState(() {
       _running = false;
       _answer = result;
+      _asked = q;
       if (q.isNotEmpty) {
         _log.insert(0, _PendulumEntry(question: q, answer: result));
         if (_log.length > 12) _log.removeLast();
       }
     });
+  }
+
+  Future<void> _feel(bool relieved) async {
+    final answer = _answer!;
+    final asked = _asked;
+    setState(() => _relieved = relieved);
+    try {
+      await SpiritDiary.saveNote(
+        tool: 'Pendel',
+        result: [
+          if (asked.isNotEmpty) 'Frage: $asked',
+          'Antwort: $answer',
+        ].join('\n'),
+        note: '${relieved ? 'Ich war erleichtert.' : 'Ich war enttäuscht.'} '
+            '${_feelings[answer]![relieved ? 0 : 1][0]}',
+      );
+    } catch (_) {
+      if (!mounted) return;
+      setState(() => _relieved = null);
+      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
+          content: Text('Das Speichern hat nicht geklappt. Tipp noch einmal '
+              'auf dein Gefühl.')));
+    }
+  }
+
+  List<Widget> _feelingPart() {
+    final relieved = _relieved;
+    if (relieved != null) {
+      final text = _feelings[_answer]![relieved ? 0 : 1];
+      return [
+        SpiritForYou(meaning: text[0], today: text[1]),
+        const SizedBox(height: 8),
+        const Text('Steht in deinem Tagebuch.',
+            textAlign: TextAlign.center,
+            style: TextStyle(color: Colors.white54, fontSize: 14)),
+      ];
+    }
+    return [
+      const Text('Bist du erleichtert oder enttäuscht?',
+          textAlign: TextAlign.center,
+          style: TextStyle(color: Color(0xFFF3ECE0), fontSize: 16)),
+      const SizedBox(height: 10),
+      Wrap(
+        alignment: WrapAlignment.center,
+        spacing: 12,
+        runSpacing: 8,
+        children: [
+          for (final r in const [true, false])
+            OutlinedButton(
+              style: OutlinedButton.styleFrom(
+                foregroundColor: _gold,
+                minimumSize: const Size(130, 48),
+                side: BorderSide(color: _gold.withValues(alpha: 0.5)),
+              ),
+              onPressed: () => _feel(r),
+              child: Text(r ? 'Erleichtert' : 'Enttäuscht'),
+            ),
+        ],
+      ),
+    ];
   }
 
   Color _answerColor(String a) {
@@ -171,7 +274,7 @@ class _PendulumOracleScreenState extends State<PendulumOracleScreen>
                 ),
               ),
               const SizedBox(height: 16),
-              if (_answer != null)
+              if (_answer != null) ...[
                 Container(
                   padding: const EdgeInsets.symmetric(vertical: 14),
                   decoration: WBBoxDecoration(
@@ -193,6 +296,9 @@ class _PendulumOracleScreenState extends State<PendulumOracleScreen>
                     ),
                   ),
                 ),
+                const SizedBox(height: 16),
+                ..._feelingPart(),
+              ],
               const SizedBox(height: 16),
               SizedBox(
                 width: double.infinity,
@@ -238,7 +344,7 @@ class _PendulumOracleScreenState extends State<PendulumOracleScreen>
                     child: Row(
                       children: [
                         Expanded(
-                          child: Text(e.question,
+                          child: PlainText(e.question,
                               maxLines: 2,
                               overflow: TextOverflow.ellipsis,
                               style: const TextStyle(

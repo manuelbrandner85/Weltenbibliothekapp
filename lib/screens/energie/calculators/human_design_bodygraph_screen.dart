@@ -2,7 +2,9 @@
 //
 // Klassischer HD-Körpergraph mit 9 Energie-Zentren an konventionellen Positionen,
 // definierte vs undefinierte Zentren visuell unterschieden.
-// Type/Authority/Strategy/Profile prominent + Erklärungstexte.
+// Type/Authority/Strategy/Profile prominent + Erklärungstexte und Übungen.
+// Lexicon, saved charts and charts for other people live in
+// HumanDesignToolScreen, linked at the end.
 
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:math' as math;
@@ -12,7 +14,11 @@ import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 import 'package:flutter/services.dart';
 
 import '../../../core/storage/unified_storage_service.dart';
+import '../../../data/hd_coaching.dart';
+import '../../../data/spirit_tables.dart';
+import '../../../services/birth_chart_texts.dart';
 import '../../../services/human_design_service.dart';
+import '../../../services/personal_transits.dart';
 import '../../../services/spirit_reading_service.dart';
 import '../../../services/storage_service.dart';
 import '../../../services/timezone_helper.dart';
@@ -20,7 +26,12 @@ import '../../../theme/wb_cinematic_tokens.dart';
 import '../../../widgets/cinematic/wb_ambient_particles.dart';
 import '../../../widgets/cinematic/wb_glass_app_bar.dart';
 import '../../../widgets/cinematic/wb_vignette.dart';
+import '../../../widgets/personal_transits_panel.dart';
+import '../../../widgets/spirit_for_you.dart';
 import '../../../widgets/wb/wb_emoji_icon.dart';
+import '../../../widgets/wb/wb_panel.dart';
+import '../../../widgets/wb/wb_world_home.dart';
+import 'human_design_tool_screen.dart';
 
 class HumanDesignBodyGraphScreen extends StatefulWidget {
   const HumanDesignBodyGraphScreen({super.key});
@@ -45,7 +56,9 @@ class _HumanDesignBodyGraphScreenState extends State<HumanDesignBodyGraphScreen>
   static const Color _accent = Color(0xFFA855F7);
   static const Color _gold = Color(0xFFC79AFF);
 
-  DateTime _birthDate = DateTime(1990, 6, 21, 12, 0);
+  /// Local time at the birth place, noon without a birth time.
+  DateTime? _birthDate;
+  bool _loaded = false;
   bool _hasTime = true;
   double? _lat;
   double? _lng;
@@ -60,33 +73,20 @@ class _HumanDesignBodyGraphScreenState extends State<HumanDesignBodyGraphScreen>
     super.initState();
     _revealCtrl = AnimationController(
         vsync: this, duration: const Duration(milliseconds: 2000));
-    // Spirit-Audit-Fix: Geburts-Daten aus EnergieProfile holen statt
-    // hardcoded 1990-06-21 12:00. Sonst sieht der User einen zufaelligen
-    // Body-Graph der nichts mit ihm zu tun hat.
     _prefillFromProfile();
   }
 
   Future<void> _prefillFromProfile() async {
     final p = (await StorageService().loadEnergieProfile())?.forCalculation;
-    if (p == null || !mounted) return;
-    final bd = p.birthDate;
-    int h = 12, m = 0;
-    bool hasTime = false;
-    if (p.birthTime != null &&
-        p.birthTime!.contains(':') &&
-        !p.birthTimeUnknown) {
-      final parts = p.birthTime!.split(':');
-      h = int.tryParse(parts[0]) ?? 12;
-      m = int.tryParse(parts[1]) ?? 0;
-      hasTime = true;
-    }
-    setState(() {
-      _birthDate = DateTime(bd.year, bd.month, bd.day, h, m);
-      _hasTime = hasTime;
-      _lat = p.birthLatitude;
-      _lng = p.birthLongitude;
-      _storedOffset = p.timezoneOffsetHours;
-    });
+    if (!mounted) return;
+    setState(() => _loaded = true);
+    if (p == null) return;
+    _birthDate = birthLocal(p);
+    _hasTime = birthTimeKnown(p);
+    _lat = p.birthLatitude;
+    _lng = p.birthLongitude;
+    _storedOffset = p.timezoneOffsetHours;
+    _compute();
   }
 
   @override
@@ -95,11 +95,43 @@ class _HumanDesignBodyGraphScreenState extends State<HumanDesignBodyGraphScreen>
     super.dispose();
   }
 
+  Future<TimeOfDay?> _askTime() => showTimePicker(
+        context: context,
+        helpText: 'Uhrzeit der Geburt',
+        initialTime:
+            TimeOfDay.fromDateTime(_birthDate ?? DateTime(1990, 1, 1, 12)),
+        builder: (ctx, child) => Theme(
+          data: Theme.of(ctx).copyWith(
+            colorScheme: const ColorScheme.dark(
+                primary: _primary, onPrimary: Colors.white),
+          ),
+          child: child!,
+        ),
+      );
+
+  void _setBirth(DateTime day, TimeOfDay? time) {
+    _hasTime = time != null;
+    _birthDate = DateTime(
+        day.year, day.month, day.day, time?.hour ?? 12, time?.minute ?? 0);
+    _compute();
+  }
+
+  Future<void> _switchTime(bool on) async {
+    final day = _birthDate;
+    if (day == null) {
+      setState(() => _hasTime = on);
+      return;
+    }
+    final time = on ? await _askTime() : null;
+    if (!mounted || (on && time == null)) return;
+    _setBirth(day, time);
+  }
+
   Future<void> _pickDate() async {
     HapticFeedback.selectionClick();
     final d = await showDatePicker(
       context: context,
-      initialDate: _birthDate,
+      initialDate: _birthDate ?? DateTime(1990),
       firstDate: DateTime(1900),
       lastDate: DateTime.now(),
       builder: (ctx, child) => Theme(
@@ -110,19 +142,10 @@ class _HumanDesignBodyGraphScreenState extends State<HumanDesignBodyGraphScreen>
         child: child!,
       ),
     );
-    if (d == null) return;
+    if (d == null || !mounted) return;
+    final time = _hasTime ? await _askTime() : null;
     if (!mounted) return;
-    if (_hasTime) {
-      final t = await showTimePicker(
-        context: context,
-        initialTime: TimeOfDay.fromDateTime(_birthDate),
-      );
-      _birthDate =
-          DateTime(d.year, d.month, d.day, t?.hour ?? 12, t?.minute ?? 0);
-    } else {
-      _birthDate = DateTime(d.year, d.month, d.day, 12, 0);
-    }
-    setState(() {});
+    _setBirth(d, time);
   }
 
   // v95: Tap auf ein Center oeffnet ein Info-Sheet mit der Deutung
@@ -168,7 +191,7 @@ class _HumanDesignBodyGraphScreenState extends State<HumanDesignBodyGraphScreen>
     HapticFeedback.mediumImpact();
     final result = HumanDesign.compute(
       birthDateUtc: TimezoneHelper.birthMomentUtc(
-        local: _birthDate,
+        local: _birthDate!,
         latitude: _lat,
         longitude: _lng,
         storedOffsetHours: _storedOffset,
@@ -188,7 +211,7 @@ class _HumanDesignBodyGraphScreenState extends State<HumanDesignBodyGraphScreen>
       tool: 'human_design',
       summary: '🌀 $_typeLabel · ${_hd!.profile} · $_authorityLabel',
       result: {
-        'birth_date': _birthDate.toIso8601String(),
+        'birth_date': _birthDate!.toIso8601String(),
         'type': _hd!.type,
         'authority': _hd!.authority,
         'strategy': _hd!.strategy,
@@ -229,26 +252,12 @@ class _HumanDesignBodyGraphScreenState extends State<HumanDesignBodyGraphScreen>
     }
   }
 
-  String _typeDescription(String type) {
-    switch (type) {
-      case 'manifestor':
-        return 'Du bist hier um zu initiieren — neue Welten zu eröffnen. ~9% der Menschheit. Strategie: Informieren bevor du handelst.';
-      case 'generator':
-        return 'Du bist die Lebenskraft des Planeten — gebaut um zu reagieren auf das was dich anzieht. ~37%. Strategie: Reagiere mit deiner Sakral-Antwort.';
-      case 'manifesting_generator':
-        return 'Hybrid aus Initiieren + Reagieren. Schnelle Multi-Passion-Wesen. ~33%. Strategie: Reagiere, dann informiere.';
-      case 'projector':
-        return 'Du bist der Lenker und Berater — wartest auf Einladung zum Lenken anderer. ~21%. Strategie: Warte auf die Einladung.';
-      case 'reflector':
-        return 'Du bist der Spiegel der Gemeinschaft — sehr selten. ~1%. Strategie: Warte einen lunaren Zyklus (29.5 Tage) vor wichtigen Entscheidungen.';
-      default:
-        return '';
-    }
-  }
-
-  String _fmtDate(DateTime dt) {
-    final d = dt.toLocal();
-    return '${d.day.toString().padLeft(2, '0')}.${d.month.toString().padLeft(2, '0')}.${d.year} ${d.hour.toString().padLeft(2, '0')}:${d.minute.toString().padLeft(2, '0')}';
+  String get _birthText {
+    final b = _birthDate;
+    if (b == null) return 'Geburtsdatum wählen';
+    String two(int n) => n.toString().padLeft(2, '0');
+    return '${two(b.day)}.${two(b.month)}.${b.year}'
+        '${_hasTime ? ' ${two(b.hour)}:${two(b.minute)}' : ''}';
   }
 
   @override
@@ -286,16 +295,34 @@ class _HumanDesignBodyGraphScreenState extends State<HumanDesignBodyGraphScreen>
           child: SingleChildScrollView(
             padding: const EdgeInsets.fromLTRB(14, 8, 14, 28),
             child: Column(children: [
+              if (_loaded && _hd == null) ...[
+                BirthDateHint(
+                  text: 'Trag es in dein Profil ein, dann ist deine Karte '
+                      'immer gleich da. Oder wähle unten ein Datum.',
+                  onReturn: _prefillFromProfile,
+                ),
+                const SizedBox(height: 12),
+              ],
               _birthCard(),
               const SizedBox(height: 12),
               if (_hd != null) ...[
                 _typeCard(),
                 const SizedBox(height: 12),
+                SpiritForYou(
+                  meaning: hdMeaning(_hd!.type, _hd!.authority),
+                  today: hdStep(_hd!.type),
+                  question: hdQuestion,
+                  source: 'Human Design',
+                ),
+                const SizedBox(height: 12),
                 _bodyGraphCard(),
                 const SizedBox(height: 12),
+                _meaningPanel(),
+                const SizedBox(height: 12),
                 _detailsCard(),
-              ] else
-                _empty(),
+                const SizedBox(height: 12),
+              ],
+              _linksPanel(),
             ]),
           ),
         ),
@@ -303,6 +330,81 @@ class _HumanDesignBodyGraphScreenState extends State<HumanDesignBodyGraphScreen>
       ]),
     );
   }
+
+  Widget _meaningPanel() {
+    Map<String, dynamic> row(String category, String key) =>
+        spiritTableFallback('hd_meanings', category: category)
+            .firstWhere((r) => r['key'] == key);
+    final type = row('type', _hd!.type);
+    final authority = row('authority', _hd!.authority);
+    final coaching = hdCoaching.firstWhere((c) => c.key == _hd!.type);
+    return WBPanel(
+      world: WBWorld.energie,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          _part('Dein Typ: $_typeLabel', [
+            type['deep_text'],
+            if (type['shadow_text'] != null) type['shadow_text'],
+          ]),
+          _part('Deine Autorität: $_authorityLabel', [authority['deep_text']]),
+          _part('Dein Profil: ${_hd!.profile}', [hdProfileText(_hd!.profile)]),
+          _part('Übungen für deinen Typ',
+              [for (final u in coaching.uebungen) '• $u']),
+        ],
+      ),
+    );
+  }
+
+  Widget _part(String title, List<Object?> texts) => Padding(
+        padding: const EdgeInsets.only(bottom: 12),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(title,
+                style: const TextStyle(
+                    color: _gold, fontSize: 16, fontWeight: FontWeight.w600)),
+            for (final t in texts)
+              Padding(
+                padding: const EdgeInsets.only(top: 4),
+                child: Text('$t',
+                    style: const TextStyle(
+                        color: Color(0xFFF3ECE0), fontSize: 16, height: 1.5)),
+              ),
+          ],
+        ),
+      );
+
+  Widget _linksPanel() => WBPanel(
+        world: WBWorld.energie,
+        padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 6),
+        child: Column(children: [
+          _link(Icons.menu_book, 'Nachschlagen', 'Alle Typen, Zentren und Tore',
+              2),
+          _link(Icons.fitness_center, 'Übungen für alle Typen',
+              'Auch für Familie und Freunde', 3),
+          _link(Icons.history, 'Gespeicherte Karten', 'Ansehen oder löschen',
+              1),
+          _link(Icons.person_add, 'Karte für jemand anderen',
+              'Mit Geburtsort, zum Speichern', 0),
+        ]),
+      );
+
+  WBLinkRow _link(IconData icon, String label, String sub, int tab) =>
+      WBLinkRow(
+        accent: _gold,
+        link: WBTodayLink(
+          icon: icon,
+          label: label,
+          sub: sub,
+          onTap: () => Navigator.push(
+            context,
+            MaterialPageRoute<void>(
+              builder: (_) => HumanDesignToolScreen(initialTab: tab),
+            ),
+          ),
+        ),
+      );
 
   Widget _birthCard() {
     return ClipRRect(
@@ -322,7 +424,7 @@ class _HumanDesignBodyGraphScreenState extends State<HumanDesignBodyGraphScreen>
             const Text('Geburtszeitpunkt',
                 style: TextStyle(
                     color: _gold,
-                    fontSize: 12,
+                    fontSize: 14,
                     letterSpacing: 0,
                     fontWeight: FontWeight.w700)),
             const SizedBox(height: 10),
@@ -340,7 +442,7 @@ class _HumanDesignBodyGraphScreenState extends State<HumanDesignBodyGraphScreen>
                   Icon(Icons.calendar_month_rounded, color: _gold, size: 16),
                   const SizedBox(width: 8),
                   Expanded(
-                    child: Text(_fmtDate(_birthDate),
+                    child: Text(_birthText,
                         style: const TextStyle(
                             color: Colors.white,
                             fontSize: 14,
@@ -352,33 +454,27 @@ class _HumanDesignBodyGraphScreenState extends State<HumanDesignBodyGraphScreen>
             ),
             const SizedBox(height: 8),
             Row(children: [
-              const Text('Genaue Geburtszeit?',
-                  style: TextStyle(color: Colors.white70, fontSize: 14)),
-              const Spacer(),
+              const Expanded(
+                child: Text('Genaue Geburtszeit bekannt',
+                    style: TextStyle(color: Colors.white70, fontSize: 14)),
+              ),
               Switch(
                 value: _hasTime,
-                onChanged: (v) => setState(() {
-                  _hasTime = v;
-                  if (!v) {
-                    _birthDate = DateTime(_birthDate.year, _birthDate.month,
-                        _birthDate.day, 12, 0);
-                  }
-                }),
+                onChanged: _switchTime,
                 activeColor: _primary,
-                materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
               ),
             ]),
-            const Text(
-                'Wichtig für HD! Profil + Linie können sich um 1 Stunde verschieben.',
-                style: TextStyle(
-                    color: Colors.white38,
-                    fontSize: 12,
-                    fontStyle: FontStyle.italic)),
+            Text(
+                _hasTime
+                    ? 'Schon eine Stunde Unterschied kann dein Profil ändern.'
+                    : 'Ohne Geburtszeit ist die Karte für 12 Uhr mittags '
+                        'berechnet. Typ und Profil können anders sein.',
+                style: const TextStyle(color: Colors.white70, fontSize: 14)),
             const SizedBox(height: 10),
             SizedBox(
               width: double.infinity,
               child: ElevatedButton.icon(
-                onPressed: _compute,
+                onPressed: _birthDate == null ? _pickDate : _compute,
                 icon: const Icon(Icons.auto_awesome_rounded, size: 16),
                 label: const Text('Body-Graph berechnen',
                     style: TextStyle(
@@ -393,27 +489,6 @@ class _HumanDesignBodyGraphScreenState extends State<HumanDesignBodyGraphScreen>
           ]),
         ),
       ),
-    );
-  }
-
-  Widget _empty() {
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 60),
-      child: Column(children: [
-        Icon(Icons.bubble_chart_rounded,
-            color: _primary.withValues(alpha: 0.4), size: 80),
-        const SizedBox(height: 16),
-        const Text('Wähle Geburtszeit + Berechnen',
-            style: TextStyle(color: Colors.white70, fontSize: 14),
-            textAlign: TextAlign.center),
-        const SizedBox(height: 4),
-        const Text('für deine persönliche Karte',
-            style: TextStyle(
-                color: Colors.white38,
-                fontSize: 14,
-                fontStyle: FontStyle.italic),
-            textAlign: TextAlign.center),
-      ]),
     );
   }
 
@@ -462,11 +537,6 @@ class _HumanDesignBodyGraphScreenState extends State<HumanDesignBodyGraphScreen>
                   _chip('${_hd!.definedGates.length} Tore', Colors.greenAccent),
                 ]),
             const SizedBox(height: 12),
-            Text(_typeDescription(_hd!.type),
-                style: const TextStyle(
-                    color: Colors.white, fontSize: 14, height: 1.6),
-                textAlign: TextAlign.center),
-            const SizedBox(height: 8),
             Container(
               padding: const EdgeInsets.all(10),
               decoration: WBBoxDecoration(
@@ -523,7 +593,7 @@ class _HumanDesignBodyGraphScreenState extends State<HumanDesignBodyGraphScreen>
             const Text('Body-Graph · 9 Zentren',
                 style: TextStyle(
                     color: _gold,
-                    fontSize: 12,
+                    fontSize: 14,
                     letterSpacing: 0,
                     fontWeight: FontWeight.w700)),
             const SizedBox(height: 10),
@@ -557,7 +627,7 @@ class _HumanDesignBodyGraphScreenState extends State<HumanDesignBodyGraphScreen>
               'Gefüllt = definiert (konsistente Energie) · Hohl = undefiniert (offen für Einflüsse)',
               style: TextStyle(
                   color: Colors.white54,
-                  fontSize: 12,
+                  fontSize: 14,
                   fontStyle: FontStyle.italic),
               textAlign: TextAlign.center,
             ),
@@ -585,7 +655,7 @@ class _HumanDesignBodyGraphScreenState extends State<HumanDesignBodyGraphScreen>
             const Text('Deine Definition',
                 style: TextStyle(
                     color: _gold,
-                    fontSize: 12,
+                    fontSize: 14,
                     letterSpacing: 0,
                     fontWeight: FontWeight.w700)),
             const SizedBox(height: 8),
@@ -609,7 +679,7 @@ class _HumanDesignBodyGraphScreenState extends State<HumanDesignBodyGraphScreen>
     return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
       Text(label,
           style: const TextStyle(
-              color: Colors.white60, fontSize: 12, letterSpacing: 0)),
+              color: Colors.white60, fontSize: 14, letterSpacing: 0)),
       const SizedBox(height: 2),
       Text(str.isEmpty ? '—' : str,
           style:

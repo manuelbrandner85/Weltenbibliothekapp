@@ -1,13 +1,14 @@
 import 'package:weltenbibliothek/widgets/cinematic/wb_turntable.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
-import 'dart:convert';
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 import 'package:flutter/services.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 import '../../../models/energie_profile.dart';
 import '../../../services/storage_service.dart';
 import '../../../services/spirit_calculations/chakra_engine.dart';
-import '../../../widgets/profile_required_widget.dart';
+import '../../../services/spirit_self.dart';
+import '../../../widgets/spirit_for_you.dart';
+import '../../../widgets/wb/wb_panel.dart';
+import '../chakra_scan_screen.dart';
 
 import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
 
@@ -25,12 +26,11 @@ class _ChakraCalculatorScreenState extends State<ChakraCalculatorScreen>
   EnergieProfile? _profile;
   bool _isLoading = true;
 
-  Map<int, int> _chakraScores = {};
-  int _overallBalance = 0;
+  Map<int, int> get _chakraScores => _scan?.scores ?? const {};
 
-  /// Datum des letzten Chakra-Scans. Null: Werte symbolisch aus dem Profil.
-  DateTime? _scanDate;
-  List<String> _recommendations = [];
+  /// Letzter echter Scan. Ohne Scan gibt es keine Werte.
+  ChakraScan? _scan;
+  int _overallBalance = 0;
 
   // Tagebuch-State
   List<Map<String, dynamic>> _journalEntries = [];
@@ -68,16 +68,15 @@ class _ChakraCalculatorScreenState extends State<ChakraCalculatorScreen>
 
   Future<void> _loadProfile() async {
     try {
-      final profile =
-          (await StorageService().loadEnergieProfile())?.forCalculation;
-      final scan = await _loadLatestScan();
+      final profile = await StorageService().loadEnergieProfile();
+      final scan = await loadLatestChakraScan();
       if (!mounted) return;
       setState(() {
         _profile = profile;
         _scan = scan;
-        if (_profile != null) {
-          _calculateChakras();
-        }
+        _overallBalance = scan == null
+            ? 0
+            : ChakraEngine.calculateOverallBalance(scan.scores);
         _isLoading = false;
       });
     } catch (e) {
@@ -86,66 +85,40 @@ class _ChakraCalculatorScreenState extends State<ChakraCalculatorScreen>
     }
   }
 
-  Map<int, int>? _scan;
-
-  /// Werte des letzten Chakra-Scans (1-7, in Prozent), falls vorhanden.
-  Future<Map<int, int>?> _loadLatestScan() async {
-    try {
-      final prefs = await SharedPreferences.getInstance();
-      final list = prefs.getStringList('chakra_scans_v1') ?? const <String>[];
-      if (list.isEmpty) return null;
-      final json = jsonDecode(list.first) as Map<String, dynamic>;
-      // Der Scan speichert die Chakren in der Reihenfolge 1 bis 7.
-      final values = (json['scores'] as Map).values.toList();
-      if (values.length != 7) return null;
-      _scanDate = DateTime.tryParse('${json['ts']}');
-      return {
-        for (var i = 0; i < 7; i++)
-          i + 1: ((values[i] as num) * 100).round().clamp(0, 100).toInt(),
-      };
-    } catch (_) {
-      return null;
-    }
+  Future<void> _openScan() async {
+    await Navigator.push(
+      context,
+      MaterialPageRoute<void>(builder: (_) => const ChakraScanScreen()),
+    );
+    if (mounted) await _loadProfile();
   }
 
-  void _calculateChakras() {
-    if (_profile == null) return;
-
-    final lifePathNumber = _profile!.birthDate.day +
-        _profile!.birthDate.month +
-        _profile!.birthDate.year;
-    final reducedLifePath = _reduceToSingleDigit(lifePathNumber);
-
-    _chakraScores = _scan ??
-        ChakraEngine.calculateChakraScores(
-          _profile!.firstName,
-          _profile!.lastName,
-          _profile!.birthDate,
-          reducedLifePath,
-        );
-
-    // Mit Scan zählen das stärkste und das schwächste Ergebnis, sonst die
-    // symbolische Zuordnung aus der Lebenszahl.
-    var dominant = ((reducedLifePath - 1) % 7) + 1;
-    var learning = ((reducedLifePath + 2) % 7) + 1;
-    if (_scan != null) {
-      final sorted = _chakraScores.keys.toList()
-        ..sort((a, b) => _chakraScores[a]!.compareTo(_chakraScores[b]!));
-      learning = sorted.first;
-      dominant = sorted.last;
-    }
-    _overallBalance = ChakraEngine.calculateOverallBalance(_chakraScores);
-    _recommendations = ChakraEngine.generateBalanceRecommendations(
-        _chakraScores, dominant, learning);
-  }
-
-  int _reduceToSingleDigit(int number) {
-    while (number > 9) {
-      number =
-          number.toString().split('').map(int.parse).reduce((a, b) => a + b);
-    }
-    return number;
-  }
+  /// Steht überall, wo ohne Scan keine Werte da sind.
+  Widget _buildScanHint() => WBPanel(
+        world: WBWorld.energie,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            const Text(
+              'Hier stehen deine eigenen Werte, sobald du den Chakra-Scan '
+              'gemacht hast. Du beantwortest dafür ein paar kurze Fragen.',
+              style: TextStyle(
+                  color: Color(0xFFF3ECE0), fontSize: 16, height: 1.5),
+            ),
+            const SizedBox(height: 12),
+            ElevatedButton.icon(
+              onPressed: _openScan,
+              icon: const Icon(Icons.play_arrow_rounded),
+              label: const Text('Chakra-Scan starten'),
+              style: ElevatedButton.styleFrom(
+                backgroundColor: const Color(0xFFA855F7),
+                foregroundColor: Colors.white,
+                minimumSize: const Size(0, 48),
+              ),
+            ),
+          ],
+        ),
+      );
 
   @override
   Widget build(BuildContext context) {
@@ -212,13 +185,7 @@ class _ChakraCalculatorScreenState extends State<ChakraCalculatorScreen>
               SafeArea(
                 child: _isLoading
                     ? const WBLoading(world: WBWorld.energie)
-                    : _profile == null
-                        ? ProfileRequiredWidget(
-                            worldType: 'energie',
-                            message: 'Energie-Profil erforderlich',
-                            onProfileCreated: _loadProfile,
-                          )
-                        : Column(
+                    : Column(
                             children: [
                               _buildChakraWheelHeader(),
                               _buildProfileHeader(),
@@ -295,24 +262,27 @@ class _ChakraCalculatorScreenState extends State<ChakraCalculatorScreen>
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
-                  '${_profile!.firstName} ${_profile!.lastName}',
+                PlainText(
+                  _profile == null
+                      ? 'Deine Chakren'
+                      : '${_profile!.firstName} ${_profile!.lastName}',
                   style: const TextStyle(
                       fontSize: 20,
                       fontWeight: FontWeight.bold,
                       color: Colors.white),
                 ),
-                Text(
+                if (_scan != null)
+                  Text(
                   'Balance: $_overallBalance/100',
                   style: TextStyle(
                       fontSize: 14, color: Colors.white.withValues(alpha: 0.6)),
                 ),
                 Text(
                   _scan == null
-                      ? 'Symbolische Werte aus Name und Geburtsdatum. Mit dem Chakra-Scan siehst du deine eigenen Antworten.'
-                      : _scanDate == null
+                      ? 'Noch kein Scan gemacht'
+                      : _scan!.at == null
                           ? 'Aus deinem letzten Chakra-Scan'
-                          : 'Aus deinem Chakra-Scan vom ${_formatFullDate(_scanDate!)}',
+                          : 'Aus deinem Chakra-Scan vom ${_formatFullDate(_scan!.at!)}. Das ist deine Einschätzung, keine Messung.',
                   style: TextStyle(
                       fontSize: 14, color: Colors.white.withValues(alpha: 0.6)),
                 ),
@@ -335,6 +305,8 @@ class _ChakraCalculatorScreenState extends State<ChakraCalculatorScreen>
       ),
       child: TabBar(
         controller: _tabController,
+        isScrollable: true,
+        tabAlignment: TabAlignment.start,
         indicator: WBBoxDecoration(
           world: WBWorld.energie,
           gradient: const LinearGradient(
@@ -345,7 +317,7 @@ class _ChakraCalculatorScreenState extends State<ChakraCalculatorScreen>
         unselectedLabelColor: Colors.white.withValues(alpha: 0.45),
         labelStyle: const TextStyle(fontSize: 14, fontWeight: FontWeight.bold),
         tabs: const [
-          Tab(text: 'Scores'),
+          Tab(text: 'Werte'),
           Tab(text: 'Balance'),
           Tab(text: 'Tracker'),
           Tab(text: 'Alle 7'),
@@ -356,10 +328,22 @@ class _ChakraCalculatorScreenState extends State<ChakraCalculatorScreen>
   }
 
   Widget _buildChakraScoresTab() {
+    final scan = _scan;
     return SingleChildScrollView(
       padding: const EdgeInsets.all(20),
-      child: Column(
-        children: _chakraScores.entries.map((entry) {
+      child: Column(children: [
+        if (scan == null)
+          _buildScanHint()
+        else
+          SpiritForYou(
+            meaning: scan.meaning,
+            today: scan.help.today,
+            question: scan.help.question,
+            source: 'Chakren',
+            tool: scan.help.tool,
+          ),
+        const SizedBox(height: 16),
+        ..._chakraScores.entries.map((entry) {
           final chakra = ChakraEngine.getAllChakras()[entry.key];
           if (chakra == null) return const SizedBox();
 
@@ -527,12 +511,35 @@ class _ChakraCalculatorScreenState extends State<ChakraCalculatorScreen>
               ],
             ),
           );
-        }).toList(),
-      ),
+        }),
+      ]),
     );
   }
 
+  List<String> _recommendations(ChakraScan scan) {
+    final all = ChakraEngine.getAllChakras();
+    final strong = all[scan.strongest]!;
+    final weak = all[scan.weakest]!;
+    final mantra = scan.help.mantra;
+    return [
+      'Am stärksten, ${strong['name']}: ${strong['balanced']}',
+      if (scan.weakest != scan.strongest)
+        'Am schwächsten, ${weak['name']}: ${weak['blocked']}',
+      mantra == null
+          ? 'Für das ${weak['name']}: Stille statt Mantra'
+          : 'Mantra für das ${weak['name']}: $mantra',
+      'Satz für das ${weak['name']}: ${weak['affirmation']}',
+    ];
+  }
+
   Widget _buildBalanceTab() {
+    final scan = _scan;
+    if (scan == null) {
+      return SingleChildScrollView(
+        padding: const EdgeInsets.all(20),
+        child: _buildScanHint(),
+      );
+    }
     return SingleChildScrollView(
       padding: const EdgeInsets.all(20),
       child: Column(
@@ -606,7 +613,7 @@ class _ChakraCalculatorScreenState extends State<ChakraCalculatorScreen>
                       letterSpacing: 0),
                 ),
                 const SizedBox(height: 16),
-                ..._recommendations.map((rec) => Padding(
+                ..._recommendations(scan).map((rec) => Padding(
                       padding: const EdgeInsets.only(bottom: 12),
                       child: Row(
                         crossAxisAlignment: CrossAxisAlignment.start,
@@ -856,11 +863,9 @@ class _ChakraCalculatorScreenState extends State<ChakraCalculatorScreen>
           const SizedBox(height: 12),
 
           // Schnell-Bewertung für jedes Chakra
-          ..._chakraScores.entries.map((entry) {
-            final chakra = ChakraEngine.getAllChakras()[entry.key];
-            if (chakra == null) return const SizedBox();
-            return _buildChakraQuickRating(entry.key, chakra);
-          }),
+          ...ChakraEngine.getAllChakras()
+              .entries
+              .map((e) => _buildChakraQuickRating(e.key, e.value)),
 
           const SizedBox(height: 16),
 
@@ -910,7 +915,7 @@ class _ChakraCalculatorScreenState extends State<ChakraCalculatorScreen>
 
   Widget _buildChakraQuickRating(int chakraIndex, Map<String, dynamic> chakra) {
     final chakraColor = chakra['color'] as Color;
-    // Aktueller Wert: erst gewählter Wert, sonst Quiz-Score, sonst 0
+    // Aktueller Wert: erst gewählter Wert, sonst letzter Scan, sonst 0
     final percent =
         _tempRatings[chakraIndex] ?? _chakraScores[chakraIndex] ?? 0;
     final current = (percent / 20).round(); // fünf Sterne = 100 %
@@ -946,7 +951,8 @@ class _ChakraCalculatorScreenState extends State<ChakraCalculatorScreen>
                 });
               },
               child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 2),
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 2, vertical: 11),
                 child: Icon(
                   filled ? Icons.star : Icons.star_border,
                   color: filled
@@ -1008,7 +1014,8 @@ class _ChakraCalculatorScreenState extends State<ChakraCalculatorScreen>
 
   Widget _buildProgressChart() {
     // Letzten 7 Tage Durchschnitts-Balance
-    final last7Days = _journalEntries.take(7).toList();
+    final last7Days =
+        _journalEntries.where((e) => e['balance'] is int).take(7).toList();
 
     return Container(
       padding: const EdgeInsets.all(20),
@@ -1040,7 +1047,7 @@ class _ChakraCalculatorScreenState extends State<ChakraCalculatorScreen>
               mainAxisAlignment: MainAxisAlignment.spaceEvenly,
               crossAxisAlignment: CrossAxisAlignment.end,
               children: last7Days.reversed.map((entry) {
-                final balance = entry['balance'] as int? ?? 50;
+                final balance = entry['balance'] as int;
                 final height = (balance / 100) * 120;
 
                 return Column(
@@ -1099,7 +1106,7 @@ class _ChakraCalculatorScreenState extends State<ChakraCalculatorScreen>
 
   Widget _buildJournalEntry(Map<String, dynamic> entry) {
     final date = entry['date'] as DateTime;
-    final balance = entry['balance'] as int? ?? 0;
+    final balance = entry['balance'] as int?;
     final note = entry['note'] as String? ?? '';
 
     return Container(
@@ -1136,7 +1143,8 @@ class _ChakraCalculatorScreenState extends State<ChakraCalculatorScreen>
                 ),
               ),
               const Spacer(),
-              Container(
+              if (balance != null)
+                Container(
                 padding:
                     const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
                 decoration: WBBoxDecoration(
@@ -1159,7 +1167,7 @@ class _ChakraCalculatorScreenState extends State<ChakraCalculatorScreen>
           ),
           if (note.isNotEmpty) ...[
             const SizedBox(height: 12),
-            Text(
+            PlainText(
               note,
               style: TextStyle(
                 color: Colors.white.withValues(alpha: 0.7),
@@ -1191,22 +1199,22 @@ class _ChakraCalculatorScreenState extends State<ChakraCalculatorScreen>
   }
 
   void _saveJournalEntry() {
-    if (_profile == null) return;
-
-    // Stern-Ratings überschreiben Quiz-Scores für diesen Eintrag (User-Input
-    // ist aktueller). Fehlende Ratings → Quiz-Wert behalten.
-    final mergedScores = <int, int>{};
-    for (final entry in _chakraScores.entries) {
-      mergedScores[entry.key] = _tempRatings[entry.key] ?? entry.value;
-    }
-    for (final entry in _tempRatings.entries) {
-      mergedScores.putIfAbsent(entry.key, () => entry.value);
+    // Stern-Ratings überschreiben Scan-Werte für diesen Eintrag (User-Input
+    // ist aktueller). Fehlende Ratings → Scan-Wert behalten.
+    final mergedScores = {..._chakraScores, ..._tempRatings};
+    if (mergedScores.isEmpty && _noteController.text.trim().isEmpty) {
+      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
+        content: Text('Vergib zuerst Sterne oder schreib eine Notiz.'),
+      ));
+      return;
     }
 
     final now = DateTime.now();
     final newEntry = <String, dynamic>{
       'date': now,
-      'balance': ChakraEngine.calculateOverallBalance(mergedScores),
+      'balance': mergedScores.isEmpty
+          ? null
+          : ChakraEngine.calculateOverallBalance(mergedScores),
       'note': _noteController.text,
       'chakraScores': mergedScores.map((k, v) => MapEntry(k.toString(), v)),
     };
@@ -1318,7 +1326,7 @@ class _ChakraCalculatorScreenState extends State<ChakraCalculatorScreen>
     if (mounted) {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
-          content: Text('Scores gespeichert!'),
+          content: Text('Werte gespeichert'),
           backgroundColor: Colors.green,
           duration: Duration(seconds: 2),
         ),
@@ -1414,7 +1422,7 @@ class _ChakraCalculatorScreenState extends State<ChakraCalculatorScreen>
                   ),
                 ] else ...[
                   const Text(
-                    'Noch keine Scores heute',
+                    'Heute noch nichts gespeichert',
                     style: TextStyle(
                       fontSize: 14,
                       fontWeight: FontWeight.bold,
@@ -1424,20 +1432,13 @@ class _ChakraCalculatorScreenState extends State<ChakraCalculatorScreen>
                   ),
                   const SizedBox(height: 12),
                   ElevatedButton.icon(
-                    onPressed: () {
-                      if (_chakraScores.isNotEmpty) {
-                        _saveTodayScores(_chakraScores);
-                      } else {
-                        ScaffoldMessenger.of(context).showSnackBar(
-                          const SnackBar(
-                            content: Text(
-                                'Bitte berechne zuerst deine Chakra-Scores im SCORES Tab'),
-                          ),
-                        );
-                      }
-                    },
-                    icon: const Icon(Icons.save),
-                    label: const Text('Heutige Scores speichern'),
+                    onPressed: _scan == null
+                        ? _openScan
+                        : () => _saveTodayScores(_chakraScores),
+                    icon: const Icon(Icons.check_circle),
+                    label: Text(_scan == null
+                        ? 'Chakra-Scan starten'
+                        : 'Heutige Werte speichern'),
                     style: ElevatedButton.styleFrom(
                       backgroundColor: const Color(0xFFA855F7),
                       foregroundColor: Colors.white,
@@ -1701,8 +1702,6 @@ class _ChakraCalculatorScreenState extends State<ChakraCalculatorScreen>
     );
   }
 }
-
-// ─── Chakra-Rad CustomPainter ─────────────────────────────────────────────────
 
 // ─── Cinematic Orb Widget ─────────────────────────────────────────────────────
 

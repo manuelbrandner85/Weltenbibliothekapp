@@ -1,6 +1,5 @@
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:convert';
-import 'dart:math' as math;
 
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 import 'package:http/http.dart' as http;
@@ -12,10 +11,11 @@ import '../../../theme/wb_cinematic_tokens.dart';
 import '../../../widgets/cinematic/wb_glass_app_bar.dart';
 import '../../../widgets/intel/intel_list_screen.dart' show IntelRow;
 import '../../../widgets/materie/osint_source_banner.dart';
+import '../../../widgets/spirit_for_you.dart';
 
 // ─────────────────────────────────────────────────────────────────────────────
-// Energie-Werkzeuge ohne Schlüssel. Mondphasen und Bio-Rhythmus werden auf dem
-// Gerät berechnet. Erd-Resonanz (NOAA) und Tages-Mantra (ZenQuotes) zeigen ohne
+// Energie-Werkzeuge ohne Schlüssel. Mondphasen werden auf dem Gerät
+// berechnet. Erd-Resonanz (NOAA) und Tages-Mantra (ZenQuotes) zeigen ohne
 // Netz ihren eingebauten Teil.
 // ─────────────────────────────────────────────────────────────────────────────
 
@@ -34,6 +34,8 @@ class _EnergieListScreen extends StatefulWidget {
     required this.sourceText,
     required this.localTitle,
     required this.localRows,
+    required this.forYou,
+    this.forYouAfter,
     this.sources = const [],
     this.endpoint,
     this.mapper,
@@ -47,6 +49,12 @@ class _EnergieListScreen extends StatefulWidget {
   final List<OsintSource> sources;
   final String localTitle;
   final List<IntelRow> localRows;
+
+  /// Builds the closing card from the newest live entry (null without one).
+  final SpiritForYou Function(Map<String, dynamic>? newest) forYou;
+
+  /// Number of local rows above the card. Null: it follows the newest live row.
+  final int? forYouAfter;
   final String? endpoint;
   final IntelRow Function(Map<String, dynamic>)? mapper;
   final String liveTitle;
@@ -59,6 +67,7 @@ class _EnergieListScreen extends StatefulWidget {
 class _EnergieListScreenState extends State<_EnergieListScreen> {
   bool _loading = false;
   List<IntelRow> _live = const [];
+  Map<String, dynamic>? _newest;
 
   @override
   void initState() {
@@ -71,6 +80,7 @@ class _EnergieListScreenState extends State<_EnergieListScreen> {
     final mapper = widget.mapper;
     if (endpoint == null || mapper == null) return;
     setState(() => _loading = true);
+    var items = const <Map<String, dynamic>>[];
     var rows = const <IntelRow>[];
     try {
       final resp = await http
@@ -78,10 +88,12 @@ class _EnergieListScreenState extends State<_EnergieListScreen> {
           .timeout(const Duration(seconds: 15));
       if (resp.statusCode == 200) {
         final data = jsonDecode(resp.body) as Map<String, dynamic>;
-        rows = [
+        final found = [
           for (final e in (data['items'] as List?) ?? const [])
-            if (e is Map) mapper(Map<String, dynamic>.from(e)),
+            if (e is Map) Map<String, dynamic>.from(e),
         ];
+        rows = found.map(mapper).toList();
+        items = found;
       }
     } catch (_) {
       // Ohne Netz bleibt der eingebaute Teil stehen.
@@ -89,6 +101,7 @@ class _EnergieListScreenState extends State<_EnergieListScreen> {
     if (!mounted) return;
     setState(() {
       _live = rows;
+      _newest = items.isEmpty ? null : items.first;
       _loading = false;
     });
   }
@@ -96,6 +109,11 @@ class _EnergieListScreenState extends State<_EnergieListScreen> {
   @override
   Widget build(BuildContext context) {
     final hasLive = widget.endpoint != null;
+    final after = widget.forYouAfter;
+    final forYou = Padding(
+      padding: const EdgeInsets.only(top: 4, bottom: 12),
+      child: widget.forYou(_newest),
+    );
     return WBScaffold(
       world: WBWorld.energie,
       backgroundColor: _kEnBg,
@@ -136,19 +154,25 @@ class _EnergieListScreenState extends State<_EnergieListScreen> {
                 child:
                     Center(child: CircularProgressIndicator(color: _kEnergie)),
               )
-            else if (_live.isEmpty)
+            else if (_live.isEmpty) ...[
               Padding(
                 padding: const EdgeInsets.only(bottom: 12, left: 2),
                 child: Text(widget.offlineText,
                     style: const TextStyle(
                         color: Colors.white70, fontSize: 14, height: 1.4)),
-              )
-            else
-              ..._live.map(_row),
+              ),
+              if (after == null) forYou,
+            ] else ...[
+              _row(_live.first),
+              if (after == null) forYou,
+              ..._live.skip(1).map(_row),
+            ],
             const SizedBox(height: 8),
           ],
           _heading(widget.localTitle),
-          ...widget.localRows.map(_row),
+          ...widget.localRows.take(after ?? 0).map(_row),
+          if (after != null) forYou,
+          ...widget.localRows.skip(after ?? 0).map(_row),
         ],
       ),
     );
@@ -206,6 +230,43 @@ class _EnergieListScreenState extends State<_EnergieListScreen> {
   }
 }
 
+/// Meaning and step for each moon phase.
+const _moonTexts = {
+  'new_moon': (
+    'Heute ist Neumond. Der Himmel ist dunkel, ein guter Moment für einen '
+        'leisen Anfang.',
+    'Schreib einen Wunsch für die nächsten vier Wochen auf einen Zettel.',
+  ),
+  'waxing_crescent': (
+    'Der Mond nimmt gerade erst zu. Jetzt darf etwas klein beginnen.',
+    'Mach den ersten kleinen Schritt für eine Sache, die dir wichtig ist.',
+  ),
+  'first_quarter': (
+    'Der Mond ist halb voll und nimmt zu. Das passt zu einer Entscheidung.',
+    'Triff heute eine Entscheidung, die du schon länger aufschiebst.',
+  ),
+  'waxing_gibbous': (
+    'Der Mond ist fast voll. Jetzt lohnt es sich, an etwas dranzubleiben.',
+    'Nimm dir eine angefangene Sache und arbeite zwanzig Minuten daran.',
+  ),
+  'full_moon': (
+    'Heute ist Vollmond. Ein guter Abend, um zu sehen, was schon da ist.',
+    'Geh heute Abend kurz hinaus und nenn drei Dinge, für die du dankbar bist.',
+  ),
+  'waning_gibbous': (
+    'Der Mond nimmt ab. Jetzt passt es, etwas weiterzugeben.',
+    'Erzähl jemandem, was du in letzter Zeit gelernt hast.',
+  ),
+  'last_quarter': (
+    'Der Mond ist halb voll und nimmt ab. Das passt zum Aufräumen.',
+    'Räum eine Schublade aus und gib weg, was du nicht mehr brauchst.',
+  ),
+  'waning_crescent': (
+    'Nur noch eine schmale Sichel ist zu sehen. Das passt zum Ausruhen.',
+    'Plan heute Abend eine halbe Stunde ohne Aufgaben ein.',
+  ),
+};
+
 /// Mondphasen, auf dem Gerät berechnet.
 class MoonPhaseScreen extends StatelessWidget {
   const MoonPhaseScreen({super.key});
@@ -225,6 +286,8 @@ class MoonPhaseScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final now = DateTime.now();
+    final today = _moonTexts[calculateMoonSnapshot(now.toUtc()).phaseKey] ??
+        _moonTexts['new_moon']!;
     final rows = <IntelRow>[];
     for (var i = 0; i < 8; i++) {
       final day = i == 0 ? now : DateTime(now.year, now.month, now.day + i, 12);
@@ -255,6 +318,8 @@ class MoonPhaseScreen extends StatelessWidget {
           'Neuanfänge, Vollmond für Fülle und Loslassen.',
       localTitle: 'Die Prozentzahl ist der beleuchtete Anteil',
       localRows: rows,
+      forYouAfter: 1,
+      forYou: (_) => SpiritForYou(meaning: today.$1, today: today.$2),
     );
   }
 }
@@ -279,10 +344,46 @@ class SchumannResonanceScreen extends StatelessWidget {
         icon: Icons.graphic_eq_rounded,
       );
 
+  static SpiritForYou _forYou(Map<String, dynamic>? newest) {
+    final kp = (newest?['kp'] as num?)?.toDouble() ?? -1.0;
+    final (meaning, today) = switch (kp) {
+      < 0 => (
+          'Gerade liegt kein Messwert vor. Wie es dir geht, weißt du auch ohne '
+              'ihn.',
+          'Stell dich ans offene Fenster und atme zehnmal ruhig ein und aus.',
+        ),
+      < 4 => (
+          'Das Erdmagnetfeld ist gerade ruhig. Von dort kommt heute nichts '
+              'Besonderes.',
+          'Geh zehn Minuten hinaus und achte nur auf das, was du hörst.',
+        ),
+      < 5 => (
+          'Das Erdmagnetfeld ist etwas lebhafter als sonst. Das kommt oft vor '
+              'und ist normal.',
+          'Mach heute eine Pause mehr als sonst und trink dabei ein Glas '
+              'Wasser.',
+        ),
+      < 7 => (
+          'Gerade läuft ein magnetischer Sturm. Das klingt größer, als es sich '
+              'anfühlt: Im Alltag merkst du davon normalerweise nichts.',
+          'Schau nach Einbruch der Dunkelheit nach Norden. Weiter im Norden '
+              'sind Polarlichter möglich.',
+        ),
+      _ => (
+          'Gerade läuft ein starker magnetischer Sturm. Du musst nichts tun. '
+              'Mit Glück gibt es etwas Schönes zu sehen.',
+          'Such dir heute Abend einen dunklen Platz mit freiem Blick nach '
+              'Norden. Vielleicht siehst du Polarlichter.',
+        ),
+    };
+    return SpiritForYou(meaning: meaning, today: today);
+  }
+
   @override
   Widget build(BuildContext context) {
     return _EnergieListScreen(
       title: 'Erd-Resonanz',
+      forYou: _forYou,
       icon: Icons.graphic_eq_rounded,
       sourceText: 'Der Kp-Index der NOAA misst, wie stark das Erdmagnetfeld '
           'gerade schwankt. In der spirituellen Deutung gelten Tage mit hohen '
@@ -338,6 +439,15 @@ class DailyMantraScreen extends StatelessWidget {
         icon: Icons.format_quote_rounded,
         badgeColor: _kEnergie,
       ),
+      forYouAfter: 3,
+      forYou: (_) => SpiritForYou(
+        meaning: 'Dein Mantra heute ist „${mantra.translit}“. Nimm es als '
+            'ruhigen Gedanken mit durch den Tag.',
+        today: 'Sprich es heute neunmal langsam, laut oder in Gedanken. Das '
+            'dauert etwa eine Minute.',
+        tool: 'Mantras',
+        toolLabel: 'Mantra üben',
+      ),
       localTitle: 'Dein Mantra für heute',
       localRows: [
         IntelRow(
@@ -356,191 +466,6 @@ class DailyMantraScreen extends StatelessWidget {
           icon: Icons.menu_book_rounded,
         ),
       ],
-    );
-  }
-}
-
-/// Bio-Rhythmus — lokale Berechnung (Koerper/Seele/Geist-Zyklen).
-class BiorhythmScreen extends StatefulWidget {
-  const BiorhythmScreen({super.key});
-
-  @override
-  State<BiorhythmScreen> createState() => _BiorhythmScreenState();
-}
-
-class _BiorhythmScreenState extends State<BiorhythmScreen> {
-  DateTime? _birth;
-
-  /// Kalendertage über UTC, damit die Sommerzeit keinen Tag kostet.
-  int get _daysAlive {
-    final birth = _birth;
-    if (birth == null) return 0;
-    final now = DateTime.now();
-    return DateTime.utc(now.year, now.month, now.day)
-        .difference(DateTime.utc(birth.year, birth.month, birth.day))
-        .inDays;
-  }
-
-  double _cycle(int period) =>
-      math.sin(2 * math.pi * (_daysAlive % period) / period);
-
-  Future<void> _pickDate() async {
-    final now = DateTime.now();
-    final picked = await showDatePicker(
-      context: context,
-      initialDate: _birth ?? DateTime(now.year - 30, now.month, now.day),
-      firstDate: DateTime(1920),
-      lastDate: now,
-      builder: (ctx, child) => Theme(
-        data: Theme.of(ctx).copyWith(
-          colorScheme: const ColorScheme.dark(
-            primary: _kEnergie,
-            surface: _kEnSurface,
-          ),
-        ),
-        child: child!,
-      ),
-    );
-    if (picked != null) setState(() => _birth = picked);
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final muted = Colors.white.withValues(alpha: 0.55);
-    return WBScaffold(
-      world: WBWorld.energie,
-      backgroundColor: _kEnBg,
-      appBar: WBGlassAppBar(
-        world: WBWorld.energie,
-        titleWidget: Row(children: const [
-          Icon(Icons.favorite_rounded,
-              color: const Color(0xFF9B78FF), size: 22),
-          SizedBox(width: 8),
-          Text('Bio-Rhythmus',
-              style:
-                  TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
-        ]),
-      ),
-      body: ListView(
-        padding: const EdgeInsets.all(16),
-        children: [
-          const OsintSourceBanner(
-            source:
-                'Bio-Rhythmus nach der klassischen Drei-Zyklen-Lehre: Körper '
-                '(23 Tage), Seele (28 Tage), Geist (33 Tage). Berechnet aus '
-                'deinem Geburtsdatum - rein lokal, keine Datenübertragung.',
-            accent: _kEnergie,
-          ),
-          GestureDetector(
-            onTap: _pickDate,
-            child: Container(
-              margin: const EdgeInsets.only(bottom: 16),
-              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 18),
-              decoration: WBBoxDecoration(
-                world: WBWorld.energie,
-                color: _kEnSurface,
-                borderRadius: BorderRadius.circular(12),
-                border: Border.all(color: _kEnergie.withValues(alpha: 0.4)),
-              ),
-              child: Row(children: [
-                const Icon(Icons.cake_rounded,
-                    color: Color(0xFF9B78FF), size: 22),
-                const SizedBox(width: 12),
-                Text(
-                  _birth == null
-                      ? 'Geburtsdatum wählen'
-                      : '${_birth!.day.toString().padLeft(2, '0')}.${_birth!.month.toString().padLeft(2, '0')}.${_birth!.year}',
-                  style: const TextStyle(
-                      color: Colors.white,
-                      fontSize: 16,
-                      fontWeight: FontWeight.w600),
-                ),
-                const Spacer(),
-                Icon(Icons.edit_calendar_rounded, color: muted, size: 18),
-              ]),
-            ),
-          ),
-          if (_birth != null) ...[
-            Padding(
-              padding: const EdgeInsets.only(bottom: 12, left: 2),
-              child: Text('$_daysAlive Tage gelebt',
-                  style: TextStyle(color: muted, fontSize: 14)),
-            ),
-            _cycleCard(
-                'Körper',
-                '23-Tage-Zyklus - Kraft, Ausdauer, Vitalität',
-                _cycle(23),
-                const Color(0xFFE53935),
-                Icons.fitness_center_rounded),
-            _cycleCard(
-                'Seele',
-                '28-Tage-Zyklus - Gefühle, Stimmung, Kreativität',
-                _cycle(28),
-                _kEnergie,
-                Icons.favorite_rounded),
-            _cycleCard('Geist', '33-Tage-Zyklus - Denken, Logik, Konzentration',
-                _cycle(33), const Color(0xFF00B0FF), Icons.psychology_rounded),
-          ],
-        ],
-      ),
-    );
-  }
-
-  Widget _cycleCard(
-      String title, String sub, double value, Color color, IconData icon) {
-    final pct = (value * 100).round();
-    final phase = value > 0.3
-        ? 'Hochphase'
-        : value < -0.3
-            ? 'Tiefphase'
-            : 'Wechselphase';
-    return Container(
-      margin: const EdgeInsets.only(bottom: 12),
-      padding: const EdgeInsets.all(16),
-      decoration: WBBoxDecoration(
-        world: WBWorld.energie,
-        color: _kEnSurface,
-        borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: color.withValues(alpha: 0.3)),
-      ),
-      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        Row(children: [
-          Icon(icon, color: color, size: 20),
-          const SizedBox(width: 10),
-          Text(title,
-              style: TextStyle(
-                  color: color, fontSize: 16, fontWeight: FontWeight.bold)),
-          const Spacer(),
-          Text('${pct > 0 ? '+' : ''}$pct%',
-              style: TextStyle(
-                  color: color, fontSize: 16, fontWeight: FontWeight.bold)),
-        ]),
-        const SizedBox(height: 4),
-        Text(sub,
-            style: TextStyle(
-                color: Colors.white.withValues(alpha: 0.55), fontSize: 14)),
-        const SizedBox(height: 10),
-        ClipRRect(
-          borderRadius: BorderRadius.circular(6),
-          child: Stack(children: [
-            Container(height: 8, color: Colors.white.withValues(alpha: 0.08)),
-            Align(
-              alignment: Alignment(value, 0),
-              child: Container(
-                width: 14,
-                height: 8,
-                decoration: WBBoxDecoration(
-                  world: WBWorld.energie,
-                  color: color,
-                  borderRadius: BorderRadius.circular(4),
-                ),
-              ),
-            ),
-          ]),
-        ),
-        const SizedBox(height: 6),
-        Text(phase, style: TextStyle(color: color, fontSize: 14)),
-      ]),
     );
   }
 }

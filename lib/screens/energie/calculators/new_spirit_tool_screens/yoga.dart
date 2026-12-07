@@ -10,6 +10,9 @@ class YogaAsanaGuideScreen extends StatefulWidget {
 class _YogaAsanaGuideScreenState extends State<YogaAsanaGuideScreen> {
   String? _selectedAsana;
 
+  /// Index in [yogaGoals], -1 = all poses.
+  int _goal = -1;
+
   final List<Map<String, String>> _asanas = [
     {
       'name': 'Tadasana',
@@ -456,19 +459,101 @@ class _YogaAsanaGuideScreenState extends State<YogaAsanaGuideScreen> {
                   ),
                   SizedBox(height: 8),
                   Text(
-                    'Tippe auf eine Asana für detaillierte Anleitung',
+                    'Wähl, was dir guttun soll. Tippe auf eine Haltung für '
+                    'die Anleitung.',
                     textAlign: TextAlign.center,
-                    style: TextStyle(color: Colors.white70),
+                    style: TextStyle(color: Colors.white70, fontSize: 16),
                   ),
                 ],
               ),
             ),
 
-            SizedBox(height: 24),
+            SizedBox(height: 16),
 
-            ..._asanas.map((asana) => _buildAsanaCard(asana)),
+            WBTabs(
+              world: WBWorld.energie,
+              labels: ['Alle', for (final g in yogaGoals) g.label],
+              selected: _goal + 1,
+              onSelected: (i) => setState(() => _goal = i - 1),
+            ),
+
+            SizedBox(height: 16),
+
+            if (_goal >= 0) ...[
+              _buildFlowPanel(yogaGoals[_goal]),
+              SizedBox(height: 16),
+            ],
+
+            ..._asanas
+                .where((a) =>
+                    _goal < 0 || yogaGoals[_goal].poses.contains(a['german']))
+                .map((asana) => _buildAsanaCard(asana)),
           ],
         ),
+      ),
+    );
+  }
+
+  List<PracticeStep> _steps(YogaGoal goal) => [
+        for (final name in goal.flow)
+          PracticeStep(
+            name,
+            [
+              _asanas.firstWhere((a) => a['german'] == name)['description']!,
+              if (yogaBothSides.contains(name))
+                'Nach der Hälfte der Zeit wechselst du die Seite.',
+            ].join(' '),
+            name == goal.flow.last
+                ? 90
+                : yogaBothSides.contains(name)
+                    ? 60
+                    : 45,
+          ),
+      ];
+
+  Widget _buildFlowPanel(YogaGoal goal) {
+    final steps = _steps(goal);
+    final minutes = (steps.fold(0, (s, e) => s + e.seconds) / 60).ceil();
+    return WBPanel(
+      world: WBWorld.energie,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Text(
+            'Kurze Folge, $minutes Minuten',
+            style: TextStyle(
+              color: Color(0xFFF3ECE0),
+              fontSize: 20,
+              fontWeight: FontWeight.w600,
+            ),
+          ),
+          SizedBox(height: 8),
+          Text(
+            '${goal.flow.join(', ')}.\n'
+            'Geh nur so weit, wie es sich gut anfühlt. Bei Schmerzen hörst '
+            'du auf.',
+            style: TextStyle(color: Colors.white70, fontSize: 16, height: 1.4),
+          ),
+          SizedBox(height: 12),
+          FilledButton.icon(
+            onPressed: () => Navigator.of(context).push(
+              MaterialPageRoute<void>(
+                builder: (_) => SpiritPracticeScreen(
+                  title: 'Yoga: ${goal.label}',
+                  steps: steps,
+                  closing: SpiritForYou(
+                    meaning: goal.words.meaning,
+                    today: goal.words.today,
+                    question: goal.words.question,
+                    source: 'Yoga Asanas',
+                  ),
+                ),
+              ),
+            ),
+            icon: Icon(Icons.play_arrow_rounded),
+            label: Text('Folge starten'),
+          ),
+        ],
       ),
     );
   }

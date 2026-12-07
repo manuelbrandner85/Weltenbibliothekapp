@@ -11,13 +11,6 @@ extension _Widgets1 on _GematriaCalculatorScreenState {
     // Gematria Berechnungen
     _hebrewFullName = GematriaEngine.calculateHebrewGematria(fullName);
     _latinFullName = GematriaEngine.calculateLatinGematria(fullName);
-    _hebrewFirstName =
-        GematriaEngine.calculateHebrewGematria(_profile!.firstName);
-    _hebrewLastName =
-        GematriaEngine.calculateHebrewGematria(_profile!.lastName);
-    _latinFirstName =
-        GematriaEngine.calculateLatinGematria(_profile!.firstName);
-    _latinLastName = GematriaEngine.calculateLatinGematria(_profile!.lastName);
     _soulNumber = _reduceToSingleDigit(_hebrewFullName);
     _destinyNumber = _reduceToSingleDigit(_latinFullName);
 
@@ -57,7 +50,7 @@ extension _Widgets1 on _GematriaCalculatorScreenState {
                   color: Color(0xFFC79AFF), size: 22),
               const SizedBox(width: 8),
               Expanded(
-                child: Text(
+                child: PlainText(
                   '${_profile!.firstName} ${_profile!.lastName}',
                   style: const TextStyle(
                     fontSize: 16,
@@ -95,7 +88,7 @@ extension _Widgets1 on _GematriaCalculatorScreenState {
           Text(label,
               style: TextStyle(
                 color: color,
-                fontSize: 12,
+                fontSize: 14,
                 fontWeight: FontWeight.w800,
                 letterSpacing: 0,
               )),
@@ -123,7 +116,7 @@ extension _Widgets1 on _GematriaCalculatorScreenState {
     final arabic = GematriaEngine.calculateArabicAbjad(arabicName);
     // Kompakte horizontale Chips-Zeile mit Tap-to-Info statt Block-Layout.
     return SizedBox(
-      height: 26,
+      height: 44,
       child: ListView(
         scrollDirection: Axis.horizontal,
         children: [
@@ -142,10 +135,12 @@ extension _Widgets1 on _GematriaCalculatorScreenState {
               context: context,
               builder: (_) => WBAlertDialog(
                 backgroundColor: const Color(0xFF1E1922),
-                title: const Text('Multi-Tradition-Gematria',
+                title: const Text('So wird gerechnet',
                     style: TextStyle(color: Colors.white, fontSize: 16)),
+                scrollable: true,
                 content: Text(
-                  'Hebräisch ist Standard-Mispar-Hechrachi.\n\n'
+                  'Hebräisch: $_hebrewMethod\n\n'
+                  'Lateinisch: $_latinMethod\n\n'
                   'Gadol nutzt erweiterte Endbuchstaben-Werte (Kaf-Sofit=500 statt 20 usw.).\n\n'
                   'Katan = reduzierter Wert (1-9).\n\n'
                   'Siduri = Ordinalwert (1-22).\n\n'
@@ -164,14 +159,14 @@ extension _Widgets1 on _GematriaCalculatorScreenState {
               ),
             ),
             child: Container(
-              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+              width: 44,
               decoration: WBBoxDecoration(
                 world: WBWorld.energie,
                 color: Colors.white.withValues(alpha: 0.1),
                 borderRadius: BorderRadius.circular(10),
               ),
               child: const Icon(Icons.info_outline,
-                  size: 14, color: Colors.white70),
+                  size: 20, color: Colors.white70),
             ),
           ),
         ],
@@ -194,7 +189,7 @@ extension _Widgets1 on _GematriaCalculatorScreenState {
           Text(label,
               style: TextStyle(
                 color: color,
-                fontSize: 12,
+                fontSize: 14,
                 fontWeight: FontWeight.w700,
               )),
           const SizedBox(width: 6),
@@ -206,30 +201,6 @@ extension _Widgets1 on _GematriaCalculatorScreenState {
               )),
         ],
       ),
-    );
-  }
-
-  Widget _buildHeaderNumber(String label, int value, Color color) {
-    return Column(
-      children: [
-        Text(
-          label,
-          style: TextStyle(
-            fontSize: 14,
-            color: Colors.white.withValues(alpha: 0.7),
-            letterSpacing: 0,
-          ),
-        ),
-        const SizedBox(height: 4),
-        Text(
-          '$value',
-          style: TextStyle(
-            fontSize: 28,
-            fontWeight: FontWeight.bold,
-            color: color,
-          ),
-        ),
-      ],
     );
   }
 
@@ -283,11 +254,25 @@ extension _Widgets1 on _GematriaCalculatorScreenState {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          _buildMysticIntro(),
+          _buildSoulDestinyCard(),
+          const SizedBox(height: 24),
+          _forYou(
+            _destinyNumber,
+            meaning: _latinFullName == 0
+                ? 'Deine Lebenszahl $_lifePathNumber steht für '
+                    '${_meaningOf(_lifePathNumber).theme}. '
+                    '${_meaningOf(_lifePathNumber).sentence}'
+                : 'Dein Name hat lateinisch den Wert $_latinFullName. Das '
+                    'führt zur Grundzahl ${_digit(_latinFullName)}, '
+                    '${_meaningOf(_latinFullName).theme}. '
+                    '${_meaningOf(_latinFullName).sentence} '
+                    '${wordMatchText(_latinFullName)}',
+            tool: 'Numerologie',
+          ),
           const SizedBox(height: 24),
           _buildNameVibrationsCard(),
           const SizedBox(height: 24),
-          _buildSoulDestinyCard(),
+          _buildMysticIntro(),
         ],
       ),
     );
@@ -316,13 +301,15 @@ extension _Widgets1 on _GematriaCalculatorScreenState {
             children: [
               Icon(Icons.menu_book, color: Color(0xFFC79AFF), size: 24),
               SizedBox(width: 12),
-              Text(
-                'Deine Namens-Saga',
-                style: TextStyle(
-                  fontSize: 14,
-                  fontWeight: FontWeight.bold,
-                  color: Color(0xFFC79AFF),
-                  letterSpacing: 0,
+              Expanded(
+                child: Text(
+                  'Deine Namens-Saga',
+                  style: TextStyle(
+                    fontSize: 14,
+                    fontWeight: FontWeight.bold,
+                    color: Color(0xFFC79AFF),
+                    letterSpacing: 0,
+                  ),
                 ),
               ),
             ],
@@ -359,13 +346,15 @@ extension _Widgets1 on _GematriaCalculatorScreenState {
             children: [
               Icon(Icons.vibration, color: Color(0xFFC79AFF), size: 24),
               SizedBox(width: 12),
-              Text(
-                'Die Schwingung deines Namens',
-                style: TextStyle(
-                  fontSize: 14,
-                  fontWeight: FontWeight.bold,
-                  color: Color(0xFFC79AFF),
-                  letterSpacing: 0,
+              Expanded(
+                child: Text(
+                  'Die Schwingung deines Namens',
+                  style: TextStyle(
+                    fontSize: 14,
+                    fontWeight: FontWeight.bold,
+                    color: Color(0xFFC79AFF),
+                    letterSpacing: 0,
+                  ),
                 ),
               ),
             ],
@@ -379,6 +368,11 @@ extension _Widgets1 on _GematriaCalculatorScreenState {
           const SizedBox(height: 12),
           _buildVibrationRow('Voller Name (Lebensauftrag)',
               '${_profile!.firstName} ${_profile!.lastName}', _hebrewFullName),
+          const SizedBox(height: 12),
+          const Text(
+            'Hebräisch: $_hebrewMethod\nLateinisch: $_latinMethod',
+            style: TextStyle(color: Colors.white70, fontSize: 14, height: 1.5),
+          ),
         ],
       ),
     );
@@ -407,7 +401,7 @@ extension _Widgets1 on _GematriaCalculatorScreenState {
                   ),
                 ),
                 const SizedBox(height: 4),
-                Text(
+                PlainText(
                   name,
                   style: const TextStyle(
                     fontSize: 16,
@@ -459,13 +453,15 @@ extension _Widgets1 on _GematriaCalculatorScreenState {
             children: [
               Icon(Icons.my_location, color: Color(0xFFC79AFF), size: 24),
               SizedBox(width: 12),
-              Text(
-                'Seelen-Zahl & Schicksals-Zahl',
-                style: TextStyle(
-                  fontSize: 14,
-                  fontWeight: FontWeight.bold,
-                  color: Color(0xFFC79AFF),
-                  letterSpacing: 0,
+              Expanded(
+                child: Text(
+                  'Seelen-Zahl & Schicksals-Zahl',
+                  style: TextStyle(
+                    fontSize: 14,
+                    fontWeight: FontWeight.bold,
+                    color: Color(0xFFC79AFF),
+                    letterSpacing: 0,
+                  ),
                 ),
               ),
             ],
@@ -562,6 +558,16 @@ extension _Widgets1 on _GematriaCalculatorScreenState {
             const Color(0xFFA855F7),
           ),
           const SizedBox(height: 24),
+          _forYou(
+            _soulNumber,
+            meaning: '${_hebrewFullName == 0 ? 'Deine Lebenszahl ist die $_lifePathNumber' : 'Deine Seelen-Zahl ist die $_soulNumber, aus dem hebräischen Wert $_hebrewFullName'}. '
+                'Sie steht für ${_meaningOf(_soulNumber).theme}. In der '
+                'Gematria begleitet dich das Thema von klein auf.',
+            today: 'Such ein altes Foto von dir heraus. Schreib auf, was du '
+                'heute noch von diesem Kind in dir hast.',
+            question: _meaningOf(_soulNumber).past,
+          ),
+          const SizedBox(height: 24),
           _buildStorySection(
             'KINDHEIT & PRÄGUNG (0-21 Jahre)',
             _getChildhoodText(name, _soulNumber),
@@ -580,7 +586,7 @@ extension _Widgets1 on _GematriaCalculatorScreenState {
 
   Widget _buildPresentTab() {
     final name = _profile!.firstName;
-    final currentAge = DateTime.now().year - _profile!.birthDate.year;
+    final currentAge = _age;
 
     return SingleChildScrollView(
       padding: const EdgeInsets.all(20),
@@ -591,6 +597,13 @@ extension _Widgets1 on _GematriaCalculatorScreenState {
             'Die Gegenwart - wo du jetzt stehst',
             _getPresentStoryText(name, currentAge, _latinFullName),
             const Color(0xFFC79AFF),
+          ),
+          const SizedBox(height: 24),
+          _forYou(
+            _personalYear,
+            meaning: 'Du bist im persönlichen Jahr $_personalYear. Das ist '
+                '${personalYearText(_personalYear)}.',
+            today: personalYearStep(_personalYear),
           ),
           const SizedBox(height: 24),
           _buildStorySection(
@@ -623,6 +636,15 @@ extension _Widgets1 on _GematriaCalculatorScreenState {
             const Color(0xFFA855F7),
           ),
           const SizedBox(height: 24),
+          _forYou(
+            _destinyNumber,
+            meaning: 'Deine Grundzahl ${_digit(_destinyNumber)} steht für '
+                '${_meaningOf(_destinyNumber).theme}. Dein nächstes '
+                'persönliches Jahr ist die $_nextYear, '
+                '${personalYearText(_nextYear)}.',
+            question: 'Was möchtest du in einem Jahr geschafft haben?',
+          ),
+          const SizedBox(height: 24),
           _buildStorySection(
             'Dein höchstes Potenzial',
             _getHighestPotentialText(name, _soulNumber),
@@ -648,14 +670,25 @@ extension _Widgets1 on _GematriaCalculatorScreenState {
   Widget _buildLifePhasesTab() {
     final name = _profile!.firstName;
     final birthYear = _profile!.birthDate.year;
-    final currentAge = DateTime.now().year - birthYear;
+    final currentAge = _age;
     final currentYear = DateTime.now().year;
+    final phaseNumber =
+        currentAge >= 28 && currentAge < 56 ? _destinyNumber : _soulNumber;
 
     return SingleChildScrollView(
       padding: const EdgeInsets.all(20),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
+          _forYou(
+            phaseNumber,
+            meaning: 'Du bist $currentAge. Das ist Jahr ${currentAge % 7 + 1} '
+                'von 7 in deinem ${currentAge ~/ 7 + 1}. Lebensabschnitt. '
+                'Deine Zahl für diese Zeit ist die ${_digit(phaseNumber)}, '
+                '${_meaningOf(phaseNumber).theme}.',
+            question: 'Welches Thema kehrt in deinem Leben immer wieder?',
+          ),
+          const SizedBox(height: 24),
           // Jugend-Phase (immer anzeigen)
           _buildPhaseCard(
             'Jugend-Phase',
@@ -797,10 +830,14 @@ extension _Widgets1 on _GematriaCalculatorScreenState {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          Wrap(
+            alignment: WrapAlignment.spaceBetween,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            spacing: 8,
+            runSpacing: 8,
             children: [
               Row(
+                mainAxisSize: MainAxisSize.min,
                 children: [
                   if (isActive)
                     Container(
@@ -817,7 +854,7 @@ extension _Widgets1 on _GematriaCalculatorScreenState {
                       child: const Text(
                         'Jetzt',
                         style: TextStyle(
-                          fontSize: 12,
+                          fontSize: 14,
                           fontWeight: FontWeight.bold,
                           color: Colors.white,
                           letterSpacing: 0,
@@ -888,6 +925,23 @@ extension _Widgets1 on _GematriaCalculatorScreenState {
     );
   }
 
+  Widget _calculatorForYou() {
+    final value = _calcLatin > 0 ? _calcLatin : _calcHebrew;
+    if (value == 0) {
+      return const Text(
+        'Gib mindestens einen Buchstaben ein.',
+        style: TextStyle(color: Colors.white70, fontSize: 14),
+      );
+    }
+    return _forYou(
+      value,
+      meaning: 'Das Wort hat den Wert $value und die Grundzahl '
+          '${_digit(value)}, ${_meaningOf(value).theme}.'
+          '${_calcLatin > 0 ? ' ${wordMatchText(value)}' : ''}',
+      question: 'Was verbindest du mit diesem Wort?',
+    );
+  }
+
   Widget _buildInteractiveCalculatorTab() {
     return SingleChildScrollView(
       padding: const EdgeInsets.all(20),
@@ -935,6 +989,8 @@ extension _Widgets1 on _GematriaCalculatorScreenState {
           if (_calcName.isNotEmpty) ...[
             const SizedBox(height: 24),
             _buildCalculatorResults(),
+            const SizedBox(height: 16),
+            _calculatorForYou(),
 
             // Save Button
             const SizedBox(height: 16),

@@ -1,16 +1,4 @@
-// 🦋 TRANSFORMATION-TRACKER · 5-Dimensions Daily Check-In + in Folges
-//
-// Tägliche Selbst-Bewertung auf 5 Dimensionen (jeweils 1-10 Slider):
-// • Körper · Geist · Seele · Beziehungen · Berufung
-//
-// Charts:
-// • 30-Tage Line-Chart pro Dimension (kombiniert)
-// • in Folge-Counter (aufeinanderfolgende Check-In-Tage)
-// • Korrelations-Hinweise (z.B. "Körper ↑ → Geist ↑")
-// • Gesamt-Score-Trend (Ø aller 5)
-//
-// Persistierung: SharedPreferences + spirit_readings (tool: 'transformation')
-
+// Daily check-in for five areas of life (1 to 10) with course over 30 days.
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:convert';
 import 'dart:math' as math;
@@ -21,6 +9,7 @@ import 'package:flutter/services.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../../core/storage/unified_storage_service.dart';
+import '../../../data/spirit_practice.dart';
 import '../../../services/spirit_reading_service.dart';
 import '../../../theme/wb_cinematic_tokens.dart';
 import '../../../widgets/cinematic/wb_ambient_particles.dart';
@@ -28,6 +17,7 @@ import '../../../widgets/cinematic/wb_glass_app_bar.dart';
 import '../../../widgets/cinematic/wb_vignette.dart';
 
 import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
+import '../../../widgets/spirit_for_you.dart';
 import '../../../widgets/wb/wb_emoji_icon.dart';
 
 class TransformationJourneyScreen extends StatefulWidget {
@@ -91,15 +81,10 @@ class _TransformationJourneyScreenState
       } catch (_) {}
     }
     out.sort((a, b) => b.date.compareTo(a.date));
-    // Vorbelegen Draft mit letztem Snap (falls heute noch keiner)
-    final today = _today();
-    final hasToday = out.any((s) => s.date.substring(0, 10) == today);
     if (mounted) {
       setState(() {
         _snaps = out;
-        if (!hasToday && out.isNotEmpty) {
-          _draft = Map.from(out.first.values);
-        }
+        if (out.isNotEmpty) _draft = Map.from(out.first.values);
         _loading = false;
       });
     }
@@ -121,6 +106,7 @@ class _TransformationJourneyScreenState
     final prefs = await SharedPreferences.getInstance();
     final list = _snaps.take(365).map((s) => jsonEncode(s.toJson())).toList();
     await prefs.setStringList(_kvKey, list);
+    if (mounted) setState(() {});
     // Cloud
     try {
       final username = UnifiedStorageService().getUsername('energie');
@@ -135,9 +121,8 @@ class _TransformationJourneyScreenState
       );
     } catch (_) {}
     if (!mounted) return;
-    setState(() {});
     ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-      content: Text('Eintrag gespeichert · $_streak Tage in Folge'),
+      content: Text('Eintrag gespeichert · ${daysText(_streak)} in Folge'),
       backgroundColor: _primary,
     ));
   }
@@ -248,6 +233,11 @@ class _TransformationJourneyScreenState
                     const SizedBox(height: 12),
                     _checkInCard(),
                     const SizedBox(height: 14),
+                    if (_snaps.isNotEmpty &&
+                        _snaps.first.date.startsWith(_today())) ...[
+                      _forYou(),
+                      const SizedBox(height: 14),
+                    ],
                     _chartCard(),
                     const SizedBox(height: 12),
                     _correlationsCard(),
@@ -256,6 +246,18 @@ class _TransformationJourneyScreenState
         ),
         const IgnorePointer(child: WBVignette()),
       ]),
+    );
+  }
+
+  Widget _forYou() {
+    final note = checkInNote(
+        _snaps.first.values, _snaps.length > 1 ? _snaps[1].values : null);
+    return SpiritForYou(
+      meaning: note.meaning,
+      today: note.today,
+      question: 'Was würde diesen Bereich um einen Punkt besser machen?',
+      source: 'Transformation',
+      tool: note.tool,
     );
   }
 
@@ -290,7 +292,7 @@ class _TransformationJourneyScreenState
               style: TextStyle(
                   color: color, fontSize: 20, fontWeight: FontWeight.bold)),
           Text(label,
-              style: const TextStyle(color: Colors.white60, fontSize: 12),
+              style: const TextStyle(color: Colors.white60, fontSize: 14),
               textAlign: TextAlign.center,
               maxLines: 2),
         ]),
@@ -319,7 +321,7 @@ class _TransformationJourneyScreenState
             const Text('Heute · Check-in',
                 style: TextStyle(
                     color: _gold,
-                    fontSize: 12,
+                    fontSize: 14,
                     letterSpacing: 0,
                     fontWeight: FontWeight.w700)),
             const SizedBox(height: 12),
@@ -447,7 +449,7 @@ class _TransformationJourneyScreenState
             const Text('Verlauf · Letzte 30 Tage',
                 style: TextStyle(
                     color: _gold,
-                    fontSize: 12,
+                    fontSize: 14,
                     letterSpacing: 0,
                     fontWeight: FontWeight.w700)),
             const SizedBox(height: 8),
@@ -487,7 +489,7 @@ class _TransformationJourneyScreenState
                           const SizedBox(width: 4),
                           Text(d.label,
                               style: const TextStyle(
-                                  color: Colors.white70, fontSize: 12)),
+                                  color: Colors.white70, fontSize: 14)),
                         ]),
                       ))
                   .toList(),
@@ -519,13 +521,13 @@ class _TransformationJourneyScreenState
             const Text('Korrelationen · 30 Tage',
                 style: TextStyle(
                     color: _gold,
-                    fontSize: 12,
+                    fontSize: 14,
                     letterSpacing: 0,
                     fontWeight: FontWeight.w700)),
             const SizedBox(height: 4),
             const Text(
                 'Wie bewegen sich Dimensionen zusammen? +1 = im Gleichschritt, −1 = gegenläufig.',
-                style: TextStyle(color: Colors.white54, fontSize: 12)),
+                style: TextStyle(color: Colors.white54, fontSize: 14)),
             const SizedBox(height: 10),
             ...corrs.map((p) {
               final pos = p.value > 0;

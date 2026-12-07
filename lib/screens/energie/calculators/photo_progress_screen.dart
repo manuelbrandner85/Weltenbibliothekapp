@@ -1,9 +1,5 @@
-// 📸 VOR/NACH-FOTO TRANSFORMATION · Cinematic + KI-Gedanke
-//
-// Datierte Foto-Einträge mit Body/Mind/Soul-Tags. Side-by-Side-Vergleich
-// auf Zeitachse mit KI-Gedanke über die Transformation zwischen den
-// beiden gewählten Snapshots. image_picker für Aufnahme.
-
+// Dated photos with notes, an own goal, the date of the next photo and a
+// comparison of two photos. Photos stay on the device.
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:convert';
 import 'dart:io' if (dart.library.html) '../../../stubs/dart_io_stub.dart';
@@ -19,10 +15,13 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../../config/api_config.dart';
+import '../../../data/spirit_practice.dart';
 import '../../../widgets/cinematic/wb_ambient_particles.dart';
 import '../../../widgets/cinematic/wb_glass_app_bar.dart';
 import '../../../widgets/cinematic/wb_vignette.dart';
 import '../../../widgets/local_file_image.dart';
+import '../../../widgets/spirit_for_you.dart';
+import '../../../widgets/wb/wb_panel.dart';
 
 import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
 import '../../../utils/wb_error_text.dart';
@@ -49,6 +48,11 @@ class _PhotoProgressScreenState extends State<PhotoProgressScreen>
   static const _accent = Color(0xFFA855F7);
   static const _gold = Color(0xFFC79AFF);
   static const _kvKey = 'photo_progress_v1';
+  static const _kGoal = 'photo_progress_goal_v1';
+  static const _kNext = 'photo_progress_next_v1';
+
+  String _goal = '';
+  DateTime? _next;
 
   List<_Snap> _snaps = [];
   bool _loading = true;
@@ -76,6 +80,8 @@ class _PhotoProgressScreenState extends State<PhotoProgressScreen>
 
   Future<void> _load() async {
     final prefs = await SharedPreferences.getInstance();
+    _goal = prefs.getString(_kGoal) ?? '';
+    _next = DateTime.tryParse(prefs.getString(_kNext) ?? '');
     final raw = prefs.getString(_kvKey);
     if (raw != null) {
       try {
@@ -98,7 +104,7 @@ class _PhotoProgressScreenState extends State<PhotoProgressScreen>
     if (kIsWeb) {
       ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
         content: Text(
-            'Foto-Aufnahme ist auf Web nicht verfügbar — bitte Mobile-App nutzen.'),
+            'Fotos gehen nur in der App auf dem Handy, nicht im Browser.'),
         backgroundColor: Colors.orange,
       ));
       return;
@@ -113,10 +119,12 @@ class _PhotoProgressScreenState extends State<PhotoProgressScreen>
     final newPath = '${dir.path}/$filename';
     await File(picked.path).copy(newPath);
 
+    if (!mounted) return;
     final tags = await _askTags();
-    if (tags == null) return;
+    if (tags == null || !mounted) return;
 
     setState(() {
+      if (_next != null) _next = _inFourWeeks();
       _snaps.insert(
           0,
           _Snap(
@@ -128,6 +136,140 @@ class _PhotoProgressScreenState extends State<PhotoProgressScreen>
           ));
     });
     await _save();
+    await _saveGoal();
+  }
+
+  DateTime _inFourWeeks() {
+    final now = DateTime.now();
+    return DateTime(now.year, now.month, now.day + 28);
+  }
+
+  Future<void> _saveGoal() async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString(_kGoal, _goal);
+    final next = _next;
+    if (next != null) await prefs.setString(_kNext, dayKey(next));
+  }
+
+  Future<void> _editGoal() async {
+    final text = TextEditingController(text: _goal);
+    var next = _next ?? _inFourWeeks();
+    final ok = await showDialog<bool>(
+      context: context,
+      builder: (dialog) => StatefulBuilder(
+        builder: (_, setDialog) => WBAlertDialog(
+          backgroundColor: _surface,
+          title: const Text('Dein Ziel',
+              style: TextStyle(color: Colors.white, fontSize: 20)),
+          content: SingleChildScrollView(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                _field('Was soll sich ändern?', text),
+                const SizedBox(height: 12),
+                TextButton.icon(
+                  icon: const Icon(Icons.event_rounded, color: _gold),
+                  label: Text('Nächstes Foto am ${_fmtDate(next)}',
+                      style: const TextStyle(color: _gold, fontSize: 16)),
+                  onPressed: () async {
+                    final now = DateTime.now();
+                    final today = DateTime(now.year, now.month, now.day);
+                    final day = await showDatePicker(
+                      context: dialog,
+                      initialDate: next.isBefore(today) ? today : next,
+                      firstDate: today,
+                      lastDate: DateTime(now.year + 2, now.month, now.day),
+                    );
+                    if (day != null && dialog.mounted) {
+                      setDialog(() => next = day);
+                    }
+                  },
+                ),
+              ],
+            ),
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(dialog, false),
+              child: const Text('Abbrechen',
+                  style: TextStyle(color: Colors.white70)),
+            ),
+            FilledButton(
+              onPressed: () => Navigator.pop(dialog, true),
+              child: const Text('Speichern'),
+            ),
+          ],
+        ),
+      ),
+    );
+    if (ok != true || !mounted) return;
+    setState(() {
+      _goal = text.text.trim();
+      _next = next;
+    });
+    await _saveGoal();
+  }
+
+  Widget _goalPanel() {
+    final next = _next;
+    final String when;
+    if (next == null) {
+      when = 'Schreib auf, was sich ändern soll, und wähl den Tag für dein '
+          'nächstes Foto.';
+    } else {
+      final days = daysBetween(DateTime.now(), next);
+      final n = days.abs();
+      when = 'Nächstes Foto am ${_fmtDate(next)}, ${days == 0 ? 'also heute' : days > 0 ? 'in $n ${n == 1 ? 'Tag' : 'Tagen'}' : 'seit $n ${n == 1 ? 'Tag' : 'Tagen'} dran'}.';
+    }
+    return WBPanel(
+      world: WBWorld.energie,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          const Text('Dein Ziel',
+              style: TextStyle(
+                  color: Color(0xFFF3ECE0),
+                  fontSize: 20,
+                  fontWeight: FontWeight.w600)),
+          if (_goal.isNotEmpty) ...[
+            const SizedBox(height: 6),
+            PlainText(_goal,
+                style: const TextStyle(color: Colors.white, fontSize: 16)),
+          ],
+          const SizedBox(height: 6),
+          Text(when,
+              style: const TextStyle(
+                  color: Colors.white70, fontSize: 16, height: 1.4)),
+          const SizedBox(height: 10),
+          OutlinedButton(
+            onPressed: _editGoal,
+            child: Text(next == null ? 'Ziel festlegen' : 'Ziel ändern'),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _listForYou() {
+    final age = daysBetween(_snaps.first.date, DateTime.now());
+    final next = _next;
+    final due = next != null && daysBetween(DateTime.now(), next) <= 0;
+    return SpiritForYou(
+      meaning: _snaps.length == 1
+          ? 'Dein Anfang ist festgehalten. Ab dem zweiten Foto kannst du '
+              'vergleichen.'
+          : 'Du hast ${_snaps.length} Fotos. Das neueste ist '
+              '${age == 0 ? 'von heute' : '${daysText(age)} alt'}.',
+      today: due
+          ? 'Mach heute dein nächstes Foto, am besten am selben Ort und bei '
+              'ähnlichem Licht.'
+          : next == null
+              ? 'Leg oben dein Ziel und den Tag für das nächste Foto fest.'
+              : 'Tu heute zehn Minuten etwas für dein Ziel.',
+      question: 'Woran wirst du merken, dass du vorankommst?',
+      source: 'Vor/Nach-Foto',
+    );
   }
 
   Future<_BodyMindSoulTags?> _askTags() async {
@@ -205,7 +347,13 @@ class _PhotoProgressScreenState extends State<PhotoProgressScreen>
       final f = File(s.path);
       if (await f.exists()) await f.delete();
     } catch (_) {}
-    setState(() => _snaps.removeAt(idx));
+    if (!mounted) return;
+    setState(() {
+      _snaps.removeAt(idx);
+      // The positions have moved.
+      _compareIdxA = -1;
+      _compareIdxB = -1;
+    });
     await _save();
   }
 
@@ -297,7 +445,7 @@ class _PhotoProgressScreenState extends State<PhotoProgressScreen>
       if (mounted) {
         setState(() {
           _compareReflection =
-              '⚠️ KI-Gedanke gerade nicht verfügbar (HTTP ${res.statusCode}).';
+              'Die KI antwortet gerade nicht. Versuch es später noch einmal.';
           _loadingReflection = false;
         });
       }
@@ -359,33 +507,45 @@ class _PhotoProgressScreenState extends State<PhotoProgressScreen>
   }
 
   Widget _buildEmpty() {
-    return const Center(
-      child: Padding(
-        padding: EdgeInsets.all(32),
-        child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
-          Text('📸', style: TextStyle(fontSize: 64)),
-          SizedBox(height: 16),
-          Text('Noch keine Fotos',
+    return ListView(
+        padding: const EdgeInsets.fromLTRB(16, 16, 16, 100),
+        children: [
+          _goalPanel(),
+          const SizedBox(height: 32),
+          const Text('Noch keine Fotos',
+              textAlign: TextAlign.center,
               style: TextStyle(
                   color: Colors.white,
                   fontSize: 16,
                   fontWeight: FontWeight.bold)),
-          SizedBox(height: 8),
-          Text(
-            'Tippe unten auf "Neues Foto" — Fotos bleiben rein lokal auf deinem Gerät.',
+          const SizedBox(height: 8),
+          const Text(
+            'Tippe unten auf „Neues Foto“. Die Bilder bleiben auf deinem Gerät.',
             textAlign: TextAlign.center,
-            style: TextStyle(color: Colors.white70, fontSize: 14, height: 1.5),
+            style: TextStyle(color: Colors.white70, fontSize: 16, height: 1.5),
           ),
-        ]),
-      ),
-    );
+        ]);
   }
 
   Widget _buildList() {
     return ListView.builder(
       padding: const EdgeInsets.fromLTRB(12, 12, 12, 100),
-      itemCount: _snaps.length,
-      itemBuilder: (_, i) {
+      itemCount: _snaps.length + 1,
+      itemBuilder: (_, n) {
+        if (n == 0) {
+          return Padding(
+            padding: const EdgeInsets.only(bottom: 16),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                _goalPanel(),
+                const SizedBox(height: 12),
+                _listForYou(),
+              ],
+            ),
+          );
+        }
+        final i = n - 1;
         final s = _snaps[i];
         final isCompA = _compareIdxA == i;
         final isCompB = _compareIdxB == i;
@@ -455,15 +615,15 @@ class _PhotoProgressScreenState extends State<PhotoProgressScreen>
                       ],
                     ),
                     if (s.bodyNote.isNotEmpty)
-                      Text('${s.bodyNote}',
+                      PlainText(s.bodyNote,
                           style: const TextStyle(
                               color: Colors.white70, fontSize: 14)),
                     if (s.mindNote.isNotEmpty)
-                      Text('${s.mindNote}',
+                      PlainText(s.mindNote,
                           style: const TextStyle(
                               color: Colors.white70, fontSize: 14)),
                     if (s.soulNote.isNotEmpty)
-                      Text('${s.soulNote}',
+                      PlainText(s.soulNote,
                           style: const TextStyle(
                               color: Colors.white70, fontSize: 14)),
                   ],
@@ -481,7 +641,7 @@ class _PhotoProgressScreenState extends State<PhotoProgressScreen>
     final b = _snaps[_compareIdxB];
     final earlier = a.date.isBefore(b.date) ? a : b;
     final later = a.date.isBefore(b.date) ? b : a;
-    final daysDiff = later.date.difference(earlier.date).inDays.abs();
+    final daysDiff = daysBetween(earlier.date, later.date);
     return SingleChildScrollView(
       padding: const EdgeInsets.fromLTRB(12, 8, 12, 100),
       child: Column(
@@ -503,7 +663,7 @@ class _PhotoProgressScreenState extends State<PhotoProgressScreen>
                   border: Border.all(color: _accent.withValues(alpha: 0.4)),
                 ),
                 child: Column(children: [
-                  Text('Vergleich · $daysDiff Tage',
+                  Text('Vergleich · ${daysText(daysDiff)}',
                       style: const TextStyle(
                           color: _gold,
                           fontSize: 14,
@@ -529,6 +689,20 @@ class _PhotoProgressScreenState extends State<PhotoProgressScreen>
                 Expanded(child: _compareSide(later, 'NACHHER')),
               ],
             ),
+          ),
+          const SizedBox(height: 14),
+          SpiritForYou(
+            meaning: daysDiff == 0
+                ? 'Beide Fotos sind vom selben Tag. Mit etwas Abstand siehst du '
+                    'mehr.'
+                : 'Zwischen den beiden Fotos '
+                    '${daysDiff == 1 ? 'liegt ein Tag' : 'liegen $daysDiff Tage'}. '
+                    'Schau zuerst auf deine Haltung und deinen Blick.',
+            today: 'Nenn eine Sache, auf die du seit dem ersten Foto stolz '
+                'bist, und sag sie laut.',
+            question: 'Was hat sich verändert, das man auf dem Foto nicht '
+                'sieht?',
+            source: 'Vor/Nach-Foto',
           ),
           const SizedBox(height: 14),
           if (_compareReflection == null && !_loadingReflection)
@@ -589,7 +763,7 @@ class _PhotoProgressScreenState extends State<PhotoProgressScreen>
                           const Text('Alchemist · Transformation',
                               style: TextStyle(
                                   color: _gold,
-                                  fontSize: 12,
+                                  fontSize: 14,
                                   letterSpacing: 0,
                                   fontWeight: FontWeight.w700)),
                         ]),
@@ -639,7 +813,7 @@ class _PhotoProgressScreenState extends State<PhotoProgressScreen>
                 textAlign: TextAlign.center,
                 style: const TextStyle(
                     color: Colors.black,
-                    fontSize: 12,
+                    fontSize: 14,
                     letterSpacing: 0,
                     fontWeight: FontWeight.bold)),
           ),

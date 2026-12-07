@@ -1,8 +1,5 @@
-// 💭 TRAUMDEUTUNG · KI-MUSTERANALYSE
-//
-// Liest die letzten 30 Traum-Einträge aus dream_journal_v2 und sendet
-// eine kompakte Symbol-Summary an den Mentor-Worker. KI analysiert
-// wiederkehrende Symbole, Emotionen, Themen-Cluster.
+// What the stored dreams have in common. The summary is counted on the device;
+// the AI reading of the dream texts is an extra.
 
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:convert';
@@ -13,6 +10,10 @@ import 'package:http/http.dart' as http;
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../../config/api_config.dart';
+import '../../../services/dream_patterns.dart';
+import '../../../services/dream_symbol_matcher.dart';
+import '../../../services/spirit_diary.dart';
+import '../../../widgets/spirit_for_you.dart';
 
 import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
 import '../../../utils/wb_error_text.dart';
@@ -33,18 +34,18 @@ class _DreamPatternAnalysisScreenState
   static const _accent = Color(0xFFA855F7);
   static const _accentLight = Color(0xFF7986CB);
 
-  final _supa = Supabase.instance.client;
-
-  List<Map<String, dynamic>> _entries = [];
+  DreamPatterns _patterns = DreamPatterns(const []);
   bool _loading = true;
   String? _analysis;
   bool _analyzing = false;
   String? _error;
 
-  // Lokale Auswertung
-  Map<String, int> _symbolFreq = {};
-  Map<String, int> _categoryFreq = {};
-  int _lucidCount = 0;
+  /// Text that is already in the diary.
+  String? _saved;
+
+  List<Map<String, dynamic>> get _entries => _patterns.rows;
+
+  String _name(String key) => DreamSymbolMatcher.instance.nameOf(key);
 
   @override
   void initState() {
@@ -57,60 +58,62 @@ class _DreamPatternAnalysisScreenState
       final data = await SpiritStore.of('dream_journal_v2').rows();
       if (!mounted) return;
       final list = data.take(60).toList();
-      _computeLocal(list);
       setState(() {
-        _entries = list;
+        _patterns = DreamPatterns(list);
         _loading = false;
       });
     } catch (e) {
       if (!mounted) return;
       setState(() {
         _loading = false;
-        _error = 'Konnte Traum-Einträge nicht laden: ${wbErrorText(e)}';
+        _error = 'Deine Träume konnten nicht geladen werden. ${wbErrorText(e)}';
       });
     }
   }
 
-  void _computeLocal(List<Map<String, dynamic>> list) {
-    final symbolFreq = <String, int>{};
-    final catFreq = <String, int>{};
-    var lucid = 0;
-    for (final e in list) {
-      final symbols = (e['symbol_tags'] as List?)?.cast<String>() ?? const [];
-      for (final s in symbols) {
-        symbolFreq[s] = (symbolFreq[s] ?? 0) + 1;
-      }
-      final cat = e['mood'] as String?;
-      if (cat != null) catFreq[cat] = (catFreq[cat] ?? 0) + 1;
-      if (e['lucid'] == true) lucid++;
+  Future<void> _save() async {
+    final text = [
+      ..._patterns.sentences(_name),
+      if (_analysis != null) '\n$_analysis',
+    ].join('\n');
+    if (text == _saved) return;
+    try {
+      await SpiritDiary.saveNote(
+          tool: 'Traum-Muster', result: text, note: '');
+      if (!mounted) return;
+      setState(() => _saved = text);
+      ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('Steht jetzt in deinem Tagebuch.')));
+    } catch (_) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
+          content: Text('Das Speichern hat nicht geklappt. Versuch es noch '
+              'einmal.')));
     }
-    _symbolFreq = symbolFreq;
-    _categoryFreq = catFreq;
-    _lucidCount = lucid;
   }
+
+  static const _offline =
+      'Die ausführliche Deutung ist gerade nicht erreichbar. Deine Auswertung '
+      'oben bleibt. Versuch es später noch einmal.';
 
   Future<void> _runAIAnalysis() async {
     if (_entries.isEmpty) return;
     setState(() {
       _analyzing = true;
       _analysis = null;
+      _error = null;
     });
 
     // Zusammenfassung MIT echten Traumtexten (User wollte konkrete statt
     // generische Deutung). Letzte 20 Traum-Beschreibungen werden gekuerzt
     // mitgeschickt — die KI hat dann Substanz statt nur Zaehl-Statistik.
-    final topSymbols = _symbolFreq.entries.toList()
-      ..sort((a, b) => b.value.compareTo(a.value));
-    final topCats = _categoryFreq.entries.toList()
-      ..sort((a, b) => b.value.compareTo(a.value));
-
     final summary = StringBuffer()
       ..writeln('Anzahl Träume gesamt: ${_entries.length}')
-      ..writeln('Davon Klarträume: $_lucidCount')
+      ..writeln('Davon Klarträume: ${_patterns.lucid}')
       ..writeln(
-          'Häufigste Symbole: ${topSymbols.take(15).map((e) => '${e.key} (${e.value}x)').join(', ')}')
+          'Häufigste Symbole: ${_patterns.symbols.entries.take(15).map((e) => '${_name(e.key)} (${e.value}x)').join(', ')}')
       ..writeln(
-          'Stimmungen: ${topCats.map((e) => '${e.key} (${e.value}x)').join(', ')}')
+          'Stimmungen: ${_patterns.moods.entries.map((e) => '${e.key} (${e.value}x)').join(', ')}')
       ..writeln('')
       ..writeln(
           '=== Letzte Traum-Einträge (chronologisch, neueste zuerst) ===');
@@ -134,7 +137,7 @@ class _DreamPatternAnalysisScreenState
         ..writeln(
             '[$date]${title.isNotEmpty ? " $title" : ""} (Stimmung: $mood)$lucid$recur')
         ..writeln(desc)
-        ..writeln(tags.isEmpty ? '' : 'Tags: ${tags.join(", ")}');
+        ..writeln(tags.isEmpty ? '' : 'Tags: ${tags.map(_name).join(", ")}');
     }
 
     final message = 'Analysiere diese konkreten Träume eines Users und erkenne '
@@ -149,8 +152,9 @@ class _DreamPatternAnalysisScreenState
         '${summary.toString()}';
 
     try {
-      final token = _supa.auth.currentSession?.accessToken ?? '';
-      final userId = _supa.auth.currentUser?.id ?? '';
+      final supa = Supabase.instance.client;
+      final token = supa.auth.currentSession?.accessToken ?? '';
+      final userId = supa.auth.currentUser?.id ?? '';
       final res = await http
           .post(
             Uri.parse('${ApiConfig.workerUrl}/api/mentor/chat'),
@@ -178,19 +182,21 @@ class _DreamPatternAnalysisScreenState
             }),
           )
           .timeout(const Duration(seconds: 60));
-      if (res.statusCode == 200) {
-        final data = jsonDecode(res.body) as Map<String, dynamic>;
-        final reply = (data['response'] as String?) ??
-            (data['message'] as String?) ??
-            (data['reply'] as String?) ??
-            'Antwort vorerst nicht verfügbar.';
-        setState(() => _analysis = reply);
-      } else {
-        setState(() => _error =
-            'Die Deutung ist gerade nicht erreichbar. Versuch es später noch einmal.');
-      }
-    } catch (e) {
-      setState(() => _error = 'Das hat nicht geklappt: ${wbErrorText(e)}');
+      if (!mounted) return;
+      final data = res.statusCode == 200
+          ? jsonDecode(res.body) as Map<String, dynamic>
+          : const <String, dynamic>{};
+      final reply =
+          '${data['response'] ?? data['message'] ?? data['reply'] ?? ''}'.trim();
+      setState(() {
+        if (reply.isEmpty) {
+          _error = _offline;
+        } else {
+          _analysis = reply;
+        }
+      });
+    } catch (_) {
+      if (mounted) setState(() => _error = _offline);
     } finally {
       if (mounted) setState(() => _analyzing = false);
     }
@@ -208,42 +214,48 @@ class _DreamPatternAnalysisScreenState
       ),
       body: _loading
           ? const WBLoading(world: WBWorld.energie)
-          : _error != null
-              ? Center(
-                  child: Text(_error!,
-                      style: const TextStyle(color: Colors.white70)))
-              : _entries.isEmpty
-                  ? _buildEmpty()
-                  : _buildContent(),
+          : _entries.isEmpty
+              ? _buildEmpty()
+              : _buildContent(),
     );
   }
 
   Widget _buildEmpty() {
-    return const Center(
-      child: Padding(
-        padding: EdgeInsets.all(32),
-        child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
-          Text('💭', style: TextStyle(fontSize: 64)),
-          SizedBox(height: 16),
-          WBEmptyText('Noch keine Traum-Einträge',
-              style: TextStyle(
+    return Center(
+      child: SingleChildScrollView(
+        padding: const EdgeInsets.all(32),
+        child: Column(children: [
+          const Text('💭', style: TextStyle(fontSize: 64)),
+          const SizedBox(height: 16),
+          WBEmptyText(_error ?? 'Noch keine Träume aufgeschrieben',
+              style: const TextStyle(
                   color: Colors.white,
                   fontSize: 16,
                   fontWeight: FontWeight.bold)),
-          SizedBox(height: 8),
-          Text(
-            'Trage erst einige Träume in der Traumdeutung ein, dann kommt die KI-Musteranalyse.',
+          const SizedBox(height: 8),
+          const Text(
+            'Schreib in der Traumdeutung ein paar Träume auf. Hier siehst du dann, was öfter vorkommt.',
             textAlign: TextAlign.center,
             style: TextStyle(color: Colors.white70, fontSize: 14, height: 1.5),
           ),
+          if (openSpiritTool case final open?)
+            Padding(
+              padding: const EdgeInsets.only(top: 12),
+              child: TextButton(
+                style: TextButton.styleFrom(
+                    foregroundColor: const Color(0xFFC79AFF),
+                    minimumSize: const Size(0, 44)),
+                onPressed: () => open(context, 'Traumdeutung'),
+                child: const Text('Zur Traumdeutung'),
+              ),
+            ),
         ]),
       ),
     );
   }
 
   Widget _buildContent() {
-    final topSymbols = _symbolFreq.entries.toList()
-      ..sort((a, b) => b.value.compareTo(a.value));
+    final symbol = _patterns.mainSymbol;
     return ListView(
       padding: const EdgeInsets.fromLTRB(16, 16, 16, 40),
       children: [
@@ -258,27 +270,36 @@ class _DreamPatternAnalysisScreenState
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const Text('Statistik',
+              const Text('Deine letzten Träume',
                   style: TextStyle(
                       color: Colors.white70,
                       fontSize: 14,
-                      letterSpacing: 0,
                       fontWeight: FontWeight.bold)),
-              const SizedBox(height: 8),
-              Text('${_entries.length} Träume · $_lucidCount Klarträume',
-                  style: const TextStyle(
-                      color: Colors.white,
-                      fontSize: 16,
-                      fontWeight: FontWeight.bold)),
-              const SizedBox(height: 4),
-              Text(
-                  '${_symbolFreq.length} verschiedene Symbole · ${_categoryFreq.length} Stimmungen',
-                  style: const TextStyle(color: Colors.white70, fontSize: 14)),
+              for (final s in _patterns.sentences(_name))
+                Padding(
+                  padding: const EdgeInsets.only(top: 8),
+                  child: Text(s,
+                      style: const TextStyle(
+                          color: Colors.white, fontSize: 16, height: 1.4)),
+                ),
             ],
           ),
         ),
+        const SizedBox(height: 12),
+        SpiritForYou(
+          meaning: symbol == null
+              ? 'Ein Muster zeigt sich meist erst nach einigen Träumen. Jeder '
+                  'neue Eintrag macht das Bild klarer.'
+              : '„${_name(symbol)}“ kommt in deinen Träumen immer wieder. Das '
+                  'Thema dahinter beschäftigt dich wahrscheinlich gerade.',
+          today: dreamStep(_patterns.mainMood),
+          question: symbol == null ? null : dreamQuestion(symbol, _name(symbol)),
+          source: 'Traum-Muster',
+          tool: 'Traumdeutung',
+          toolLabel: 'Traum aufschreiben',
+        ),
         const SizedBox(height: 18),
-        const Text('Top-Symbole',
+        const Text('Deine Symbole',
             style: TextStyle(
                 color: Colors.white70,
                 fontSize: 14,
@@ -286,7 +307,7 @@ class _DreamPatternAnalysisScreenState
                 fontWeight: FontWeight.bold)),
         const SizedBox(height: 8),
         Wrap(spacing: 6, runSpacing: 6, children: [
-          for (final s in topSymbols.take(20))
+          for (final s in _patterns.symbols.entries.take(20))
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
               decoration: WBBoxDecoration(
@@ -295,11 +316,22 @@ class _DreamPatternAnalysisScreenState
                 borderRadius: BorderRadius.circular(20),
                 border: Border.all(color: _accentLight.withValues(alpha: 0.4)),
               ),
-              child: Text('${s.key} · ${s.value}',
+              child: Text('${_name(s.key)} · ${s.value}',
                   style: const TextStyle(color: Colors.white, fontSize: 14)),
             ),
         ]),
         const SizedBox(height: 24),
+        SizedBox(
+          height: 48,
+          child: OutlinedButton.icon(
+            style: OutlinedButton.styleFrom(
+                foregroundColor: const Color(0xFFC79AFF)),
+            onPressed: _save,
+            icon: const Icon(Icons.bookmark),
+            label: const Text('Ins Tagebuch speichern'),
+          ),
+        ),
+        const SizedBox(height: 12),
         SizedBox(
           height: 52,
           child: ElevatedButton.icon(
@@ -312,7 +344,7 @@ class _DreamPatternAnalysisScreenState
                         strokeWidth: 2, color: Colors.white))
                 : const Icon(Icons.auto_awesome),
             label: Text(
-                _analyzing ? 'KI denkt nach…' : 'KI-MUSTERANALYSE STARTEN',
+                _analyzing ? 'Einen Moment…' : 'Ausführlich deuten lassen',
                 style: const TextStyle(
                     fontWeight: FontWeight.w800, letterSpacing: 0)),
             style: ElevatedButton.styleFrom(
@@ -322,6 +354,12 @@ class _DreamPatternAnalysisScreenState
             ),
           ),
         ),
+        if (_error != null) ...[
+          const SizedBox(height: 12),
+          Text(_error!,
+              style: const TextStyle(
+                  color: Colors.white70, fontSize: 14, height: 1.4)),
+        ],
         if (_analysis != null) ...[
           const SizedBox(height: 18),
           Container(
@@ -338,7 +376,7 @@ class _DreamPatternAnalysisScreenState
                 Row(children: [
                   const Icon(Icons.auto_awesome, color: _accentLight),
                   const SizedBox(width: 8),
-                  const Text('Jungianische Analyse',
+                  const Text('Ausführliche Deutung (KI)',
                       style: TextStyle(
                           color: _accentLight,
                           fontSize: 14,

@@ -8,51 +8,49 @@ class CrystalDatabaseScreen extends StatefulWidget {
 }
 
 class _CrystalDatabaseScreenState extends State<CrystalDatabaseScreen> {
-  final _storage = StorageService();
+  Set<String> _mine = {};
   String _searchQuery = '';
   String _filterChakra = 'Alle';
+
+  static const _displayNames = {
+    'Lapis Lazuli': 'Lapislazuli',
+    'Aventurin': 'Grüner Aventurin',
+  };
 
   @override
   void initState() {
     super.initState();
-    // Collection loaded via storage methods
+    _load();
   }
 
-  bool _isInCollection(String crystalName) {
-    return _storage.isCrystalInCollection(crystalName);
+  Future<void> _load() async {
+    final mine = await loadMyCrystals();
+    if (mounted) setState(() => _mine = {for (final c in mine) c.name});
   }
 
-  void _toggleCollection(String crystalName) {
-    if (_isInCollection(crystalName)) {
-      _storage.removeCrystalFromCollection(crystalName);
-    } else {
-      // Use proper CrystalCollection constructor
-      _storage.addCrystalToCollection(
-        CrystalCollection(
-          crystalName: crystalName,
-          addedDate: DateTime.now(),
-        ),
-      );
-    }
-    setState(() {});
+  Future<void> _toggle(CrystalEntry c) async {
+    await setMyCrystal(c, !_mine.contains(c.name));
+    await _load();
   }
+
+  String _name(CrystalEntry c) => _displayNames[c.name] ?? c.name;
+
+  String _chakra(CrystalEntry c) => switch (c.chakra) {
+        null => 'Alle Chakren',
+        'Solarplexus' => 'Solarplexus',
+        'Krone' => 'Kronenchakra',
+        final chakra => '${chakra}chakra',
+      };
 
   @override
   Widget build(BuildContext context) {
-    var crystals = _getCrystalDatabase();
-
-    // Filter by search
-    if (_searchQuery.isNotEmpty) {
-      crystals = crystals
-          .where((c) =>
-              c['name'].toLowerCase().contains(_searchQuery.toLowerCase()))
-          .toList();
-    }
-
-    // Filter by chakra
-    if (_filterChakra != 'Alle') {
-      crystals = crystals.where((c) => c['chakra'] == _filterChakra).toList();
-    }
+    final query = _searchQuery.toLowerCase();
+    final found = [
+      for (final c in crystals)
+        if (_name(c).toLowerCase().contains(query) &&
+            (_filterChakra == 'Alle' || _chakra(c) == _filterChakra))
+          c,
+    ];
 
     return WBScaffold(
       world: WBWorld.energie,
@@ -139,7 +137,7 @@ class _CrystalDatabaseScreenState extends State<CrystalDatabaseScreen> {
               ),
             // Crystal List
             Expanded(
-              child: crystals.isEmpty
+              child: found.isEmpty
                   ? Center(
                       child: Text(
                         'Kein passender Kristall gefunden.',
@@ -148,10 +146,9 @@ class _CrystalDatabaseScreenState extends State<CrystalDatabaseScreen> {
                     )
                   : ListView.builder(
                       padding: EdgeInsets.all(16),
-                      itemCount: crystals.length,
+                      itemCount: found.length,
                       itemBuilder: (context, index) {
-                        final crystal = crystals[index];
-                        return _buildCrystalCard(context, crystal);
+                        return _buildCrystalCard(found[index]);
                       },
                     ),
             ),
@@ -161,132 +158,87 @@ class _CrystalDatabaseScreenState extends State<CrystalDatabaseScreen> {
     );
   }
 
-  Widget _buildCrystalCard(BuildContext context, Map<String, dynamic> crystal) {
-    return Container(
-      margin: EdgeInsets.only(bottom: 16),
-      padding: EdgeInsets.all(16),
-      decoration: WBBoxDecoration(
+  Widget _buildCrystalCard(CrystalEntry c) {
+    final mine = _mine.contains(c.name);
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 16),
+      child: WBPanel(
         world: WBWorld.energie,
-        gradient: LinearGradient(
-          colors: [
-            crystal['color'].withValues(alpha: 0.3),
-            crystal['color'].withValues(alpha: 0.1),
+        padding: const EdgeInsets.all(16),
+        onTap: () => Navigator.push(
+          context,
+          MaterialPageRoute(builder: (_) => CrystalRitualScreen(crystal: c)),
+        ).then((_) => _load()),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                WBEmojiIcon(c.emoji, size: 48, art: c.art),
+                const SizedBox(width: 16),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        _name(c),
+                        style: const TextStyle(
+                          fontSize: 20,
+                          fontWeight: FontWeight.w600,
+                          color: Colors.white,
+                        ),
+                      ),
+                      const SizedBox(height: 4),
+                      Text(
+                        _chakra(c),
+                        style: const TextStyle(
+                            fontSize: 14, color: Colors.white70),
+                      ),
+                    ],
+                  ),
+                ),
+                IconButton(
+                  tooltip: mine ? 'Aus Meine Kristalle nehmen' : 'Habe ich',
+                  icon: Icon(
+                    mine ? Icons.star : Icons.star_border,
+                    color: mine ? const Color(0xFFC79AFF) : Colors.white54,
+                  ),
+                  onPressed: () => _toggle(c),
+                ),
+              ],
+            ),
+            _part('Wirkung', c.spiritualEffect),
+            _part('So nutzt du ihn', c.howToUse),
+            _part('Reinigen', c.cleansing),
+            _part('Achtung', c.careNote),
           ],
         ),
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(
-          color: crystal['color'].withValues(alpha: 0.5),
-          width: 1,
-        ),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            children: [
-              Container(
-                width: 60,
-                height: 60,
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  color: crystal['color'].withValues(alpha: 0.3),
-                ),
-                child: Center(
-                  child: WBEmojiIcon(crystal['symbol'], size: 30),
-                ),
-              ),
-              SizedBox(width: 16),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      crystal['name'],
-                      style: TextStyle(
-                        fontSize: 20,
-                        fontWeight: FontWeight.bold,
-                        color: Colors.white,
-                      ),
-                    ),
-                    SizedBox(height: 4),
-                    Text(
-                      crystal['chakra'],
-                      style: TextStyle(
-                        fontSize: 14,
-                        color: Colors.white70,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-              // Collection Toggle
-              IconButton(
-                icon: Icon(
-                  _isInCollection(crystal['name'])
-                      ? Icons.star
-                      : Icons.star_border,
-                  color: _isInCollection(crystal['name'])
-                      ? Color(0xFFC79AFF)
-                      : Colors.white54,
-                ),
-                onPressed: () => _toggleCollection(crystal['name']),
-              ),
-            ],
-          ),
-          SizedBox(height: 16),
-          Text(
-            'Wirkung',
-            style: TextStyle(
-              fontSize: 14,
-              fontWeight: FontWeight.bold,
-              color: crystal['color'],
-            ),
-          ),
-          SizedBox(height: 8),
-          Text(
-            crystal['effect'],
-            style: TextStyle(
-              fontSize: 14,
-              color: Colors.white,
-              height: 1.5,
-            ),
-          ),
-        ],
       ),
     );
   }
 
-  /// Namen, unter denen Steine hier angezeigt und in der Sammlung gespeichert
-  /// werden, wenn sie in der Bibliothek anders heißen.
-  static const _displayNames = {
-    'Türkis': 'Türkis',
-    'Hämatit': 'Hämatit',
-    'Lapis Lazuli': 'Lapislazuli',
-    'Aventurin': 'Grüner Aventurin',
-    'Achroit (Weißer Turmalin)': 'Achroit (Weißer Turmalin)',
-  };
-
-  List<Map<String, dynamic>> _getCrystalDatabase() {
-    return [
-      for (final c in crystalLibrary)
-        // Carneol ist nur eine andere Schreibweise von Karneol.
-        if (c.name != 'Carneol')
-          {
-            'name': _displayNames[c.name] ?? c.name,
-            'symbol': c.emoji,
-            'chakra': switch (c.chakra) {
-              null => 'Alle Chakren',
-              'Solarplexus' => 'Solarplexus',
-              'Krone' => 'Kronenchakra',
-              final chakra => '${chakra}chakra',
-            },
-            'color': c.displayColor,
-            'effect': c.spiritualEffect,
-          },
-    ];
-  }
+  Widget _part(String title, String text) => text.isEmpty
+      ? const SizedBox.shrink()
+      : Padding(
+          padding: const EdgeInsets.only(top: 12),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                title,
+                style: const TextStyle(
+                  fontSize: 14,
+                  fontWeight: FontWeight.w600,
+                  color: Color(0xFFC79AFF),
+                ),
+              ),
+              const SizedBox(height: 4),
+              Text(
+                text,
+                style: const TextStyle(
+                    fontSize: 14, color: Colors.white, height: 1.5),
+              ),
+            ],
+          ),
+        );
 }
-
-// ═══════════════════════════════════════════════════════════
-// 3.5. 🎴 THREE CARD SPREAD DIALOG
-// ═══════════════════════════════════════════════════════════

@@ -1,7 +1,4 @@
-// 🔯 ANIMIERTE HEILIGE GEOMETRIE
-//
-// 8 Sakralformen zeichnen sich live Stroke-für-Stroke nach. CustomPainter
-// mit Animation. Frei drehbar via Gesture-Detector. Meditatives Erleben.
+// Animated sacred geometry: shapes draw themselves and can be turned.
 // 3D mode: FreeCAD-exact solids rendered in Blender (tools/freecad,
 // tools/blender) shown as drag-to-spin turntables, incl. the five
 // platonic solids which only exist in 3D.
@@ -12,6 +9,7 @@ import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 
 import '../../../widgets/cinematic/wb_turntable.dart';
 import '../../../widgets/wb/wb_emoji_icon.dart';
+import '../geometry_gaze.dart';
 
 class AnimatedSacredGeometryScreen extends StatefulWidget {
   const AnimatedSacredGeometryScreen({super.key});
@@ -33,6 +31,7 @@ class _AnimatedSacredGeometryScreenState
   bool _autoRotate = false;
   double _userRotation = 0;
   bool _show3D = true;
+  final GlobalKey _picture = GlobalKey();
 
   bool get _in3D => _current.atlas != null && (_show3D || !_current.has2D);
 
@@ -62,6 +61,37 @@ class _AnimatedSacredGeometryScreenState
       ..reset()
       ..forward();
   }
+
+  void _gaze() => openShapeGaze(
+        context,
+        shape: _current.shape,
+        title: _current.title,
+        source: 'Animierte Geometrie',
+        picture: _in3D
+            ? _turntable(250)
+            : CustomPaint(
+                size: const Size.square(260),
+                painter: _GeometryPainter(
+                  pattern: _current,
+                  progress: 1,
+                  rotation: 0,
+                  color: _accent,
+                ),
+              ),
+      );
+
+  Widget _turntable(double size) => WBTurntable(
+        key: ValueKey(_current.atlas),
+        atlas: _current.atlas!,
+        frames: 36,
+        columns: 6,
+        size: size,
+        secondsPerTurn: 28,
+        semanticLabel: '3D-Modell ${_current.title}',
+        placeholder: const Center(
+          child: CircularProgressIndicator(color: _accent),
+        ),
+      );
 
   @override
   Widget build(BuildContext context) {
@@ -106,24 +136,18 @@ class _AnimatedSacredGeometryScreenState
         children: [
           Expanded(
             flex: 3,
-            child: _in3D
-                ? LayoutBuilder(
-                    builder: (_, c) => Center(
-                      child: WBTurntable(
-                        key: ValueKey(_current.atlas),
-                        atlas: _current.atlas!,
-                        frames: 36,
-                        columns: 6,
-                        size: math.min(c.maxWidth, c.maxHeight) * 0.94,
-                        secondsPerTurn: 28,
-                        semanticLabel: '3D-Modell ${_current.title}',
-                        placeholder: const Center(
-                          child: CircularProgressIndicator(color: _accent),
+            child: RepaintBoundary(
+              key: _picture,
+              child: ColoredBox(
+                color: _bg,
+                child: _in3D
+                    ? LayoutBuilder(
+                        builder: (_, c) => Center(
+                          child: _turntable(
+                              math.min(c.maxWidth, c.maxHeight) * 0.94),
                         ),
-                      ),
-                    ),
-                  )
-                : GestureDetector(
+                      )
+                    : GestureDetector(
                     onPanUpdate: (d) {
                       setState(() => _userRotation += d.delta.dx / 100);
                     },
@@ -143,6 +167,8 @@ class _AnimatedSacredGeometryScreenState
                       },
                     ),
                   ),
+              ),
+            ),
           ),
           Container(
             padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
@@ -162,13 +188,31 @@ class _AnimatedSacredGeometryScreenState
                 Text(_current.meaning,
                     style: const TextStyle(
                         color: Colors.white70, fontSize: 14, height: 1.4),
-                    maxLines: 2,
+                    maxLines: 4,
                     overflow: TextOverflow.ellipsis),
+                const SizedBox(height: 8),
+                Row(
+                  children: [
+                    Expanded(
+                      child: FilledButton(
+                        onPressed: _gaze,
+                        child: const Text('2 Minuten schauen und atmen'),
+                      ),
+                    ),
+                    IconButton(
+                      tooltip: 'Bild speichern oder teilen',
+                      icon: const Icon(Icons.share_rounded,
+                          color: Colors.white70),
+                      onPressed: () =>
+                          shareShape(context, _picture, _current.title),
+                    ),
+                  ],
+                ),
               ],
             ),
           ),
           SizedBox(
-            height: 92,
+            height: 62 + MediaQuery.textScalerOf(context).scale(26),
             child: ListView.builder(
               scrollDirection: Axis.horizontal,
               padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
@@ -179,7 +223,7 @@ class _AnimatedSacredGeometryScreenState
                 return GestureDetector(
                   onTap: () => _select(p),
                   child: Container(
-                    width: 70,
+                    width: 92,
                     margin: const EdgeInsets.symmetric(horizontal: 4),
                     decoration: WBBoxDecoration(
                       world: WBWorld.energie,
@@ -201,7 +245,7 @@ class _AnimatedSacredGeometryScreenState
                         Text(p.shortLabel,
                             style: TextStyle(
                               color: selected ? Colors.white : Colors.white70,
-                              fontSize: 12,
+                              fontSize: 14,
                             ),
                             textAlign: TextAlign.center,
                             maxLines: 1,
@@ -250,6 +294,17 @@ enum _Pattern {
     };
     return n == null ? null : 'assets/models/turntables/sacred_$n.webp';
   }
+
+  /// Key of the closing words.
+  String get shape => switch (this) {
+        _Pattern.flowerOfLife => 'flower',
+        _Pattern.vesicaPiscis => 'vesica',
+        _Pattern.metatronCube => 'metatron',
+        _Pattern.sriYantra => 'sri',
+        _Pattern.goldenSpiral => 'spiral',
+        _Pattern.hexahedron => 'cube',
+        _ => name,
+      };
 
   /// Platonic solids exist only as 3D models.
   bool get has2D => index < _Pattern.tetrahedron.index;
@@ -374,7 +429,7 @@ class _GeometryPainter extends CustomPainter {
       case _Pattern.dodecahedron:
         break; // 3D-only, rendered by WBTurntable
       case _Pattern.flowerOfLife:
-        _drawFlowerOfLife(canvas, center, radius, paint, glowPaint);
+        _drawFlowerOfLife(canvas, center, radius / 2, paint, glowPaint);
         break;
       case _Pattern.vesicaPiscis:
         _drawVesicaPiscis(canvas, center, radius, paint, glowPaint);
@@ -416,13 +471,13 @@ class _GeometryPainter extends CustomPainter {
   }
 
   void _drawFlowerOfLife(Canvas canvas, Offset c, double r, Paint p, Paint g) {
-    // 7 Kreise (Zentral + 6 Außen). Sequenz-Animation.
-    final circles = <Offset>[c];
-    for (var i = 0; i < 6; i++) {
-      final angle = i * math.pi / 3;
-      circles
-          .add(Offset(c.dx + r * math.cos(angle), c.dy + r * math.sin(angle)));
-    }
+    // 19 circles: centre, first ring of 6, outer ring of 12.
+    final circles = <Offset>[
+      c,
+      for (var i = 0; i < 6; i++) c + Offset.fromDirection(i * math.pi / 3, r),
+      for (var i = 0; i < 12; i++)
+        c + Offset.fromDirection(i * math.pi / 6, i.isEven ? 2 * r : r * math.sqrt(3)),
+    ];
     final perCircleProgress = 1.0 / circles.length;
     for (var i = 0; i < circles.length; i++) {
       final localProg = ((progress - i * perCircleProgress) / perCircleProgress)

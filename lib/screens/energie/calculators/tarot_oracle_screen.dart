@@ -1,9 +1,5 @@
-// 🔮 TAROT-ORAKEL · Cinematic Flip-Karten + AI-Lesung + Verlauf
-//
-// 3 Spreads: 1-Karte · 3-Karten (V/G/Z) · Keltisches Kreuz (10)
-// Reversed-Cards: 35% Wahrscheinlichkeit, gespiegelte Bedeutung
-// AI-Lesung: /api/mentor/chat (alchemist) verarbeitet die gezogenen Karten
-// Speichern in spirit_readings (tool: 'tarot') + lokale History (SharedPrefs)
+// Tarot spreads with all 78 cards. Every reading is saved by itself; the card
+// of the day is the one of the Spirit start page. The AI reading is an extra.
 
 import 'package:weltenbibliothek/widgets/wb/wb_oracle_clip.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
@@ -19,14 +15,18 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../../config/api_config.dart';
 import '../../../core/storage/unified_storage_service.dart';
+import '../../../data/tarot_minor_arcana.dart';
+import '../../../data/tarot_sentences.dart';
+import '../../../services/spirit_day.dart';
 import '../../../services/spirit_reading_service.dart';
+import '../../../services/spirit_store.dart';
 import '../../../theme/wb_cinematic_tokens.dart';
 import '../../../widgets/cinematic/wb_ambient_particles.dart';
 import '../../../widgets/cinematic/wb_glass_app_bar.dart';
 import '../../../widgets/cinematic/wb_vignette.dart';
 import '../../../widgets/wb/wb_tarot_card.dart';
 import '../../../widgets/wb/wb_emoji_icon.dart';
-import '../../../utils/wb_error_text.dart';
+import '../../../widgets/spirit_for_you.dart';
 
 class TarotOracleScreen extends StatefulWidget {
   const TarotOracleScreen({super.key});
@@ -60,7 +60,11 @@ class _TarotOracleScreenState extends State<TarotOracleScreen>
   /// False until the first card lies face up.
   bool _turned = false;
   String? _aiReading;
+  String? _aiError;
   bool _loadingAi = false;
+
+  /// Diary row of the open reading.
+  String? _savedId;
   List<_TarotHistoryEntry> _history = [];
 
   late final AnimationController _shuffleCtrl;
@@ -111,38 +115,66 @@ class _TarotOracleScreenState extends State<TarotOracleScreen>
     setState(() {
       _phase = _Phase.shuffling;
       _aiReading = null;
+      _aiError = null;
+      _savedId = null;
     });
     _shuffleCtrl.forward(from: 0);
-    final rand = math.Random();
-    final deck = List<int>.generate(_majorArcana.length, (i) => i)
-      ..shuffle(rand);
-    final picks = <_DrawnCard>[];
-    for (int i = 0; i < _spread.count; i++) {
-      final card = _majorArcana[deck[i]];
-      final reversed = rand.nextDouble() < 0.35;
-      picks.add(_DrawnCard(
-          card: card, reversed: reversed, position: _spread.positions[i]));
+    final List<_DrawnCard> picks;
+    if (_spread.code == 'daily') {
+      try {
+        picks = [
+          _DrawnCard(
+              card: await drawSpiritDayCard(),
+              reversed: false,
+              position: _spread.positions.first),
+        ];
+      } catch (_) {
+        if (!mounted) return;
+        setState(() => _phase = _Phase.pickSpread);
+        ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
+            content: Text('Die Karte konnte nicht gezogen werden. Versuch es '
+                'noch einmal.')));
+        return;
+      }
+    } else {
+      final rand = math.Random();
+      final deck = tarotDeck..shuffle(rand);
+      picks = [
+        for (var i = 0; i < _spread.count; i++)
+          _DrawnCard(
+              card: deck[i],
+              reversed: rand.nextDouble() < 0.35,
+              position: _spread.positions[i]),
+      ];
     }
-    WBOracleClip.preload('tarot_${picks.first.card.index}');
+    if (picks.first.hasClip) {
+      WBOracleClip.preload('tarot_${picks.first.card.index}');
+    }
     await Future.delayed(const Duration(milliseconds: 1600));
-    if (mounted) {
-      setState(() {
-        _drawn = picks;
-        _turned = false;
-        _focusIndex = 0;
-        _phase = _Phase.revealing;
-      });
-    }
+    if (!mounted) return;
+    setState(() {
+      _drawn = picks;
+      _turned = !picks.first.hasClip;
+      _focusIndex = 0;
+      _phase = _Phase.revealing;
+    });
     HapticFeedback.heavyImpact();
+    // The card of the day is already in the diary.
+    if (_spread.code != 'daily') await _saveReading();
   }
 
   Future<void> _requestAiReading() async {
     HapticFeedback.selectionClick();
-    setState(() => _loadingAi = true);
+    setState(() {
+      _loadingAi = true;
+      _aiError = null;
+    });
+    final drawn = _drawn;
+    var answer = '';
     try {
       final cardsText = _drawn
           .map((d) =>
-              '${d.position}: ${d.card.name}${d.reversed ? " (umgekehrt)" : ""} — ${d.card.meaning}')
+              '${d.position}: ${d.card.name}${d.reversed ? " (umgekehrt)" : ""}: ${d.reversed ? d.card.reversedMeaning : d.card.meaning}')
           .join('\n');
       final prompt = StringBuffer()
         ..writeln('Lies das folgende Tarot-Legesystem für die Frage:')
@@ -175,80 +207,79 @@ class _TarotOracleScreenState extends State<TarotOracleScreen>
           .timeout(const Duration(seconds: 40));
       if (res.statusCode == 200) {
         final data = jsonDecode(res.body) as Map<String, dynamic>;
-        final answer = (data['reply'] ??
-            data['answer'] ??
-            data['response'] ??
-            data['message'] ??
-            '') as String;
-        if (mounted) {
-          setState(() {
-            _aiReading = answer.trim();
-            _loadingAi = false;
-          });
-        }
-        return;
+        answer = '${data['reply'] ?? data['answer'] ?? data['response'] ?? data['message'] ?? ''}'
+            .trim();
       }
-      if (mounted) {
-        setState(() {
-          _aiReading =
-              '⚠️ KI-Deutung gerade nicht verfügbar (HTTP ${res.statusCode}). '
-              'Lies die Karten selbst — die Bedeutungen stehen oben.';
-          _loadingAi = false;
-        });
-      }
-    } catch (e) {
-      if (mounted) {
-        setState(() {
-          _aiReading = '⚠️ Das hat nicht geklappt: ${wbErrorText(e)}';
-          _loadingAi = false;
-        });
-      }
+    } catch (_) {
+      // Handled below: the texts of the cards stay.
     }
+    // Another reading was started meanwhile.
+    if (!mounted || !identical(drawn, _drawn)) return;
+    setState(() {
+      _loadingAi = false;
+      if (answer.isEmpty) {
+        _aiError = 'Die ausführliche Deutung ist gerade nicht erreichbar. Die '
+            'Texte zu deinen Karten stehen oben.';
+      } else {
+        _aiReading = answer;
+      }
+    });
+    if (answer.isNotEmpty) await _saveReading();
   }
 
   Future<void> _saveReading() async {
-    if (_drawn.isEmpty) return;
-    final username = UnifiedStorageService().getUsername('energie');
+    final drawn = _drawn;
+    final result = {
+      'spread': _spread.code,
+      'question': _question,
+      'cards': [
+        for (final d in drawn)
+          {
+            'index': d.card.index,
+            'id': d.card.fullId,
+            'name': d.card.name,
+            'reversed': d.reversed,
+            'position': d.position,
+          },
+      ],
+      'text': [
+        for (final d in drawn) '${d.position}: ${d.title}. ${d.sentence}',
+      ].join('\n'),
+      'ai_reading': _aiReading,
+    };
+    final id = _savedId;
+    if (id != null) {
+      try {
+        await SpiritStore.of('spirit_readings').update(id, {'result': result});
+      } catch (_) {
+        // The entry was deleted in the diary meanwhile.
+      }
+      return;
+    }
+    final spread = _spread;
+    final question = _question;
     final userId = await UnifiedStorageService().getCurrentUserId() ?? 'anonym';
     final saved = await SpiritReadingService.instance.save(
       userId: userId,
-      username: username,
+      username: UnifiedStorageService().getUsername('energie'),
       tool: 'tarot',
-      summary: '${_spread.icon} ${_spread.name}: '
-          '${_drawn.map((d) => d.card.name).join(", ")}',
-      result: {
-        'spread': _spread.code,
-        'question': _question,
-        'cards': _drawn
-            .map((d) => {
-                  'index': d.card.index,
-                  'name': d.card.name,
-                  'reversed': d.reversed,
-                  'position': d.position,
-                })
-            .toList(),
-        'ai_reading': _aiReading,
-      },
+      summary: '${spread.name}: ${drawn.map((d) => d.card.name).join(", ")}',
+      result: result,
     );
-    // Lokale History
-    _history.insert(
-        0,
-        _TarotHistoryEntry(
-          spread: _spread.code,
-          question: _question,
-          cardNames: _drawn.map((d) => d.card.name).toList(),
-          createdAt: DateTime.now().toIso8601String(),
-        ));
-    if (_history.length > 30) _history = _history.sublist(0, 30);
+    _history = [
+      _TarotHistoryEntry(
+        spread: spread.code,
+        question: question,
+        cardNames: drawn.map((d) => d.card.name).toList(),
+        createdAt: DateTime.now().toIso8601String(),
+      ),
+      ..._history.take(29),
+    ];
     await _persistHistory();
     if (!mounted) return;
-    setState(() {});
-    ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-      content: Text(saved != null
-          ? '🔮 Lesung im Akasha-Tagebuch + lokaler Verlauf'
-          : '🔮 Lokal gespeichert (Cloud offline)'),
-      backgroundColor: _primary,
-    ));
+    setState(() {
+      if (identical(drawn, _drawn)) _savedId = saved?.id;
+    });
   }
 
   void _reset() {
@@ -256,6 +287,9 @@ class _TarotOracleScreenState extends State<TarotOracleScreen>
       _phase = _Phase.pickSpread;
       _drawn = [];
       _aiReading = null;
+      _aiError = null;
+      _loadingAi = false;
+      _savedId = null;
       _question = '';
     });
   }
@@ -270,18 +304,12 @@ class _TarotOracleScreenState extends State<TarotOracleScreen>
         world: WBWorld.energie,
         title: 'Tarot-Orakel',
         actions: [
-          if (_phase == _Phase.revealing && _drawn.isNotEmpty) ...[
-            IconButton(
-              icon: const Icon(Icons.bookmark_added_rounded, color: _gold),
-              tooltip: 'Speichern',
-              onPressed: _saveReading,
-            ),
+          if (_phase == _Phase.revealing && _drawn.isNotEmpty)
             IconButton(
               icon: const Icon(Icons.refresh_rounded, color: Colors.white),
               tooltip: 'Neue Lesung',
               onPressed: _reset,
             ),
-          ],
           if (_phase == _Phase.pickSpread && _history.isNotEmpty)
             IconButton(
               icon: const Icon(Icons.history_rounded, color: Colors.white),
@@ -509,6 +537,8 @@ class _TarotOracleScreenState extends State<TarotOracleScreen>
   Widget _revealPhase() {
     if (_drawn.isEmpty) return const SizedBox.shrink();
     final focused = _drawn[_focusIndex];
+    final single = _drawn.length == 1;
+    final main = _drawn[_spread.main];
 
     return Column(children: [
       // Karten-Reihe (klein, scroll-bar)
@@ -564,18 +594,21 @@ class _TarotOracleScreenState extends State<TarotOracleScreen>
                     letterSpacing: 0,
                     fontWeight: FontWeight.w700)),
             const SizedBox(height: 8),
-            WBOracleClip(
-              'tarot_${focused.card.index}',
-              surface: 'wood',
-              reversed: focused.reversed,
-              semanticLabel: focused.card.name,
-              fallback: _cardFace(focused, mini: false),
-              onDone: _showMeaning,
-            ),
+            if (focused.hasClip)
+              WBOracleClip(
+                'tarot_${focused.card.index}',
+                surface: 'wood',
+                reversed: focused.reversed,
+                semanticLabel: focused.card.name,
+                fallback: _cardFace(focused, mini: false),
+                onDone: _showMeaning,
+              )
+            else
+              _cardFace(focused, mini: false),
             const SizedBox(height: 14),
             _afterTurn(Column(children: [
               Text(
-                '${focused.card.name}${focused.reversed ? ", umgekehrt" : ""}',
+                focused.title,
                 style: const TextStyle(
                     color: Colors.white,
                     fontSize: 20,
@@ -584,14 +617,34 @@ class _TarotOracleScreenState extends State<TarotOracleScreen>
               ),
               const SizedBox(height: 6),
               Text(
-                focused.reversed
-                    ? focused.card.reversedMeaning
-                    : focused.card.meaning,
+                single
+                    ? 'Das ist deine Karte für heute. Sie bleibt bis Mitternacht '
+                        'dieselbe.'
+                    : '${tarotPositionTexts[focused.position]} '
+                        '${focused.sentence}',
                 style: const TextStyle(
-                    color: Colors.white70, fontSize: 14, height: 1.5),
+                    color: Colors.white70, fontSize: 16, height: 1.5),
                 textAlign: TextAlign.center,
               ),
+              const SizedBox(height: 16),
+              SpiritForYou(
+                meaning: single
+                    ? main.sentence
+                    : 'Schau besonders auf „${main.position}“. Dort liegt '
+                        '${main.title}. ${main.sentence}',
+                today: main.card.step,
+                question: main.card.question,
+                source: 'Tarot',
+              ),
               const SizedBox(height: 18),
+              if (_aiError != null)
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 12),
+                  child: Text(_aiError!,
+                      style: const TextStyle(
+                          color: Colors.white70, fontSize: 14, height: 1.4),
+                      textAlign: TextAlign.center),
+                ),
               // AI-Lesung
               if (_aiReading == null && !_loadingAi)
                 ElevatedButton.icon(
@@ -685,7 +738,7 @@ class _TarotOracleScreenState extends State<TarotOracleScreen>
                         color: _gold, size: 16),
                     const SizedBox(width: 8),
                     Expanded(
-                      child: Text('"$_question"',
+                      child: PlainText('„$_question“',
                           style: const TextStyle(
                               color: Colors.white70,
                               fontSize: 14,
@@ -695,6 +748,9 @@ class _TarotOracleScreenState extends State<TarotOracleScreen>
                 ),
                 const SizedBox(height: 14),
               ],
+              const Text('Diese Karten stehen auch in deinem Tagebuch.',
+                  style: TextStyle(color: Colors.white54, fontSize: 14),
+                  textAlign: TextAlign.center),
             ])),
           ]),
         ),
@@ -782,11 +838,6 @@ class _TarotOracleScreenState extends State<TarotOracleScreen>
           WBEmojiIcon(d.card.emoji, size: mini ? 28 : 80),
           if (!mini) ...[
             const SizedBox(height: 10),
-            Text(d.card.romanNumeral,
-                style: const TextStyle(
-                    color: Color(0xFF6A1B9A),
-                    fontSize: 16,
-                    fontWeight: FontWeight.bold)),
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 10),
               child: Text(d.card.name,
@@ -815,10 +866,10 @@ class _TarotOracleScreenState extends State<TarotOracleScreen>
           ],
         ),
         child: WBTarotCard(
-          'major_${d.card.index}',
+          d.card.fullId,
           height: h,
           fallback: drawn,
-          semanticLabel: '${d.card.romanNumeral} ${d.card.name}',
+          semanticLabel: d.title,
         ),
       ),
     );
@@ -896,7 +947,7 @@ class _TarotOracleScreenState extends State<TarotOracleScreen>
                           ]),
                           if (h.question.isNotEmpty) ...[
                             const SizedBox(height: 4),
-                            Text('"${h.question}"',
+                            PlainText('„${h.question}“',
                                 style: const TextStyle(
                                     color: Colors.white60,
                                     fontSize: 14,
@@ -945,15 +996,19 @@ class _Spread {
   final String icon;
   final int count;
   final List<String> positions;
+
+  /// Index of the card that gives the advice.
+  final int main;
   const _Spread(this.code, this.name, this.tagline, this.icon, this.count,
-      this.positions);
+      this.positions,
+      {this.main = 0});
 }
 
 const List<_Spread> _spreads = [
   _Spread(
     'daily',
     'Tageskarte',
-    'Eine Karte, eine Botschaft für heute',
+    'Eine Karte für heute',
     '🌅',
     1,
     ['Heute'],
@@ -965,11 +1020,27 @@ const List<_Spread> _spreads = [
     '⚖️',
     3,
     ['Vergangenheit', 'Gegenwart', 'Zukunft'],
+    main: 1,
+  ),
+  _Spread(
+    'relationship',
+    'Beziehung',
+    '5 Karten für dich und einen anderen Menschen',
+    '💞',
+    5,
+    [
+      'Du',
+      'Der andere Mensch',
+      'Eure Verbindung',
+      'Was du brauchst',
+      'Was der andere braucht',
+    ],
+    main: 3,
   ),
   _Spread(
     'celtic',
     'Keltisches Kreuz',
-    'Tiefe 10-Karten-Lesung für komplexe Fragen',
+    '10 Karten für große Fragen',
     '✨',
     10,
     [
@@ -984,189 +1055,21 @@ const List<_Spread> _spreads = [
       'Hoffnung/Furcht',
       'Endergebnis',
     ],
+    main: 6,
   ),
 ];
 
-class _TarotCard {
-  final int index;
-  final String name;
-  final String emoji;
-  final String meaning;
-  final String reversedMeaning;
-  String get romanNumeral => _toRoman(index);
-  const _TarotCard(
-      this.index, this.name, this.emoji, this.meaning, this.reversedMeaning);
-}
-
-String _toRoman(int n) {
-  const names = [
-    '0',
-    'I',
-    'II',
-    'III',
-    'IV',
-    'V',
-    'VI',
-    'VII',
-    'VIII',
-    'IX',
-    'X',
-    'XI',
-    'XII',
-    'XIII',
-    'XIV',
-    'XV',
-    'XVI',
-    'XVII',
-    'XVIII',
-    'XIX',
-    'XX',
-    'XXI'
-  ];
-  return n >= 0 && n < names.length ? names[n] : n.toString();
-}
-
-const List<_TarotCard> _majorArcana = [
-  _TarotCard(
-      0,
-      'Der Narr',
-      '🃏',
-      'Neuer Anfang, naives Vertrauen, Sprung ins Unbekannte. Offenheit für das Leben.',
-      'Unverantwortlichkeit, Naivität ohne Erkenntnis, Vermeidung der Realität.'),
-  _TarotCard(
-      1,
-      'Der Magier',
-      '🪄',
-      'Willenskraft, Manifestation, alle 4 Werkzeuge liegen vor dir. Aktive Schöpfung.',
-      'Manipulation, fehlende Konzentration, Talente werden missbraucht.'),
-  _TarotCard(
-      2,
-      'Die Hohepriesterin',
-      '🌙',
-      'Intuition, verborgenes Wissen, Stille als Weisheits-Quelle. Der innere Mond.',
-      'Verdrängung der inneren Stimme, oberflächliche Antworten, Geheimnisse die schaden.'),
-  _TarotCard(
-      3,
-      'Die Herrscherin',
-      '👑',
-      'Fülle, Mutterprinzip, Schöpfung, sinnliche Lebenslust. Garten der Möglichkeiten.',
-      'Erstickende Fürsorge, materielle Anhaftung, Kreativitäts-Blockade.'),
-  _TarotCard(
-      4,
-      'Der Herrscher',
-      '🏛️',
-      'Struktur, Vaterprinzip, klare Grenzen, Verantwortung übernehmen.',
-      'Starre Tyrannei, Kontrollzwang, Machtmissbrauch.'),
-  _TarotCard(
-      5,
-      'Der Hierophant',
-      '🔑',
-      'Tradition, spirituelle Lehre, anerkannte Autorität, Initiation.',
-      'Dogmatismus, blinder Gehorsam, Konventionen zerstören Authentizität.'),
-  _TarotCard(
-      6,
-      'Die Liebenden',
-      '💞',
-      'Wahl aus dem Herzen, Vereinigung, Werte-Entscheidung mit Konsequenz.',
-      'Disharmonie, Bindungsangst, falsche Wahl aus Pflichtgefühl.'),
-  _TarotCard(
-      7,
-      'Der Wagen',
-      '🏎️',
-      'Willenstriumph, Vorwärtsbewegung, Beherrschung gegensätzlicher Kräfte.',
-      'Kontrollverlust, planlose Aggression, Streit der inneren Kräfte.'),
-  _TarotCard(
-      8,
-      'Die Kraft',
-      '🦁',
-      'Sanfte innere Stärke, Mut ohne Aggression, Tier in dir liebevoll führen.',
-      'Selbstzweifel, ungezähmte Wut, Schwäche durch falsche Bescheidenheit.'),
-  _TarotCard(
-      9,
-      'Der Eremit',
-      '🕯️',
-      'Rückzug zur Selbstfindung, innere Suche, Weisheit in der Stille.',
-      'Isolation, lebensferner Rückzug, Einsamkeit als Mauer.'),
-  _TarotCard(
-      10,
-      'Schicksalsrad',
-      '🎡',
-      'Zyklen, Wandel, das Rad dreht sich — Glück oder Lektion folgen.',
-      'Pech-Strähne als Vorwand, Verantwortung externalisieren, Stillstand.'),
-  _TarotCard(
-      11,
-      'Gerechtigkeit',
-      '⚖️',
-      'Karma, Wahrheit, Konsequenzen werden gewogen, kühle Klarheit.',
-      'Ungerechtigkeit, voreingenommenes Urteil, Wahrheit gemieden.'),
-  _TarotCard(
-      12,
-      'Der Gehängte',
-      '🙃',
-      'Hingabe, Perspektivwechsel, freiwillige Pause, Erkenntnis durch Umkehr.',
-      'Festhalten, Märtyrer-Komplex, sinnloses Aushalten ohne Erkenntnis.'),
-  _TarotCard(
-      13,
-      'Der Tod',
-      '💀',
-      'Transformation, das Alte stirbt damit Neues wachsen kann. Tor zwischen Welten.',
-      'Wandel verweigert, festhalten am Verstorbenen, Stagnation.'),
-  _TarotCard(
-      14,
-      'Die Mäßigung',
-      '🌈',
-      'Alchemie, Synthese, der Mittelweg. Zwei Gegensätze fließen zusammen.',
-      'Übertreibung, Disbalance, Extreme statt Synthese.'),
-  _TarotCard(
-      15,
-      'Der Teufel',
-      '😈',
-      'Anhaftung, selbstgewählte Ketten, materielle/emotionale Sucht erkennen.',
-      'Befreiung aus Bindung, Ketten lösen sich, Sucht durchschaut.'),
-  _TarotCard(
-      16,
-      'Der Turm',
-      '⚡',
-      'Plötzlicher Bruch, Erleuchtung durch Krise, falsche Strukturen fallen.',
-      'Bruch gemieden, langsame Erosion statt Befreiung, Krise eingedämmt.'),
-  _TarotCard(
-      17,
-      'Der Stern',
-      '⭐',
-      'Hoffnung, Inspiration, Heilung nach dem Sturm, Stille Klarheit.',
-      'Hoffnungslosigkeit, ausgetrocknete Quellen, Glaubensverlust.'),
-  _TarotCard(
-      18,
-      'Der Mond',
-      '🌑',
-      'Unbewusstes, Illusionen, Träume, alte Ängste tauchen auf.',
-      'Illusion durchschaut, Klarheit nach Unsicherheit, Träume entschlüsselt.'),
-  _TarotCard(
-      19,
-      'Die Sonne',
-      '☀️',
-      'Klarheit, Freude, vitale Lebenskraft, kindliche Begeisterung.',
-      'Verzögerte Freude, Erfolg gedämpft, Energie nicht voll ausgelebt.'),
-  _TarotCard(
-      20,
-      'Das Gericht',
-      '📯',
-      'Erwachen, Ruf zu höherem Selbst, Neubewertung des Lebens.',
-      'Selbsturteil, alte Reue, der Ruf wird nicht gehört.'),
-  _TarotCard(
-      21,
-      'Die Welt',
-      '🌍',
-      'Vollendung, Ganzheit, Zyklus abgeschlossen, Integration aller Erfahrungen.',
-      'Unvollendung, Loslassen schwierig, neuer Zyklus zögert.'),
-];
-
 class _DrawnCard {
-  final _TarotCard card;
+  final TarotCard card;
   final bool reversed;
   final String position;
   const _DrawnCard(
       {required this.card, required this.reversed, required this.position});
+
+  /// Only the major arcana are filmed being turned over.
+  bool get hasClip => card.suit == TarotSuit.major;
+  String get title => '${card.name}${reversed ? ", umgekehrt" : ""}';
+  String get sentence => card.sentence(reversed: reversed);
 }
 
 class _TarotHistoryEntry {
@@ -1194,5 +1097,3 @@ class _TarotHistoryEntry {
         createdAt: j['createdAt'] as String? ?? '',
       );
 }
-
-// ── PAINTER: Tarot CineOrbs (Lila/Magenta/Gold) ─────────────────────────────

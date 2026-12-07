@@ -86,12 +86,6 @@ class CrystalEntry {
   });
 }
 
-/// Saved names, with the spelling of earlier versions brought up to date.
-List<String> savedCrystalNames(List<dynamic> saved) => [
-      for (final n in saved.cast<String>())
-        switch (n) { 'Türkis' => 'Türkis', 'Hämatit' => 'Hämatit', _ => n },
-    ];
-
 const List<CrystalEntry> crystalLibrary = [
   // ── QUARZ-FAMILIE ──────────────────────────────────────────────────────
   CrystalEntry(

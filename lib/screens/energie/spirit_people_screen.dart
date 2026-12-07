@@ -7,6 +7,7 @@ import '../../widgets/profile/birth_place_autocomplete.dart';
 import '../../widgets/wb/wb_box_decoration.dart';
 import '../../widgets/wb/wb_kit.dart';
 import '../../widgets/wb/wb_material_surface.dart';
+import 'pair_screen.dart';
 
 const _ink = Color(0xFFF3ECE0);
 const _inkSoft = Color(0xFFC9BFB0);
@@ -46,7 +47,7 @@ class SpiritPersonButton extends StatelessWidget {
 class SpiritPeopleScreen extends StatefulWidget {
   const SpiritPeopleScreen({super.key, this.pick = false});
 
-  /// Return the tapped person instead of opening the form.
+  /// Return the tapped person instead of opening "Ihr zwei".
   final bool pick;
 
   @override
@@ -88,7 +89,8 @@ class _SpiritPeopleScreenState extends State<SpiritPeopleScreen> {
         children: [
           const Text(
             'Trag Familie und Freunde einmal ein. Danach wählst du sie in '
-            'jedem Werkzeug mit einem Tippen. Die Daten bleiben auf diesem '
+            'jedem Werkzeug mit einem Tippen. Tippe hier auf einen Namen und '
+            'du siehst, was euch zwei verbindet. Die Daten bleiben auf diesem '
             'Gerät.',
             style: TextStyle(color: _inkSoft, fontSize: 16, height: 1.45),
           ),
@@ -97,7 +99,18 @@ class _SpiritPeopleScreenState extends State<SpiritPeopleScreen> {
             Padding(
               padding: const EdgeInsets.only(bottom: 10),
               child: WBPressable(
-                onTap: () => widget.pick ? Navigator.pop(context, p) : _edit(p),
+                onTap: () => widget.pick
+                    ? Navigator.pop(context, p)
+                    : Navigator.push(
+                        context,
+                        MaterialPageRoute<void>(
+                          builder: (_) => SpiritPairScreen(person: p),
+                        ),
+                      ).then((_) {
+                        if (mounted) {
+                          setState(() => _people = SpiritPeople.all());
+                        }
+                      }),
                 child: WBMaterialSurface(
                   WBMaterial.slatePanel,
                   child: Padding(
@@ -108,7 +121,7 @@ class _SpiritPeopleScreenState extends State<SpiritPeopleScreen> {
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              Text(
+                              PlainText(
                                 p.fullName,
                                 style: const TextStyle(
                                   color: _ink,

@@ -3,10 +3,17 @@
 // Rune zentral ueberlagert (gleicher Stav-Punkt), ohne komplexe Linien-
 // Union-Algorithmen.
 
+import 'dart:convert';
+
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 import 'package:flutter/services.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
+import '../../../data/spirit_practice.dart';
+import '../../../utils/wb_toast.dart';
+import '../../../widgets/spirit_for_you.dart';
+import '../../../widgets/wb/wb_panel.dart';
 import '../../../services/spirit_reading_service.dart';
 import '../../../services/streak_tracking_service.dart';
 import '../../../core/storage/unified_storage_service.dart';
@@ -61,11 +68,70 @@ class _BindRuneScreenState extends State<BindRuneScreen> {
   final _intentionCtrl = TextEditingController();
   static const _gold = Color(0xFFC9A84C);
   static const _bg = Color(0xFF080609);
+  static const _kWeek = 'bind_rune_week_v1';
+
+  /// The rune worn for a week: start, glyphs, names, wish.
+  Map<String, dynamic>? _week;
+  String? _hint;
 
   @override
   void initState() {
     super.initState();
     StreakTrackingService().trackToolUsage('bind_rune');
+    _loadWeek();
+  }
+
+  Future<void> _loadWeek() async {
+    final prefs = await SharedPreferences.getInstance();
+    final raw = prefs.getString(_kWeek);
+    if (raw == null || !mounted) return;
+    try {
+      final week = jsonDecode(raw) as Map<String, dynamic>;
+      DateTime.parse(week['start'] as String);
+      setState(() => _week = week);
+    } catch (_) {
+      // Unreadable entry: as if no week was started.
+    }
+  }
+
+  Future<void> _wearWeek() async {
+    final runes = _selected.map((i) => _runes[i]);
+    final week = {
+      'start': dayKey(DateTime.now()),
+      'glyphs': runes.map((r) => r.glyph).join(' '),
+      'names': runes.map((r) => r.name).toList(),
+      'wish': _intentionCtrl.text.trim(),
+    };
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString(_kWeek, jsonEncode(week));
+    if (!mounted) return;
+    setState(() => _week = week);
+    WBToast.info(context, 'Heute ist Tag 1. Den Stand siehst du hier oben.');
+  }
+
+  Future<void> _endWeek() async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.remove(_kWeek);
+    if (mounted) setState(() => _week = null);
+  }
+
+  void _suggest() {
+    FocusScope.of(context).unfocus();
+    final names = runesForWish(_intentionCtrl.text);
+    setState(() {
+      if (names.isEmpty) {
+        _hint = _intentionCtrl.text.trim().isEmpty
+            ? 'Schreib zuerst auf, was du dir wünschst.'
+            : 'Dazu finde ich keine Rune. Versuch es mit einem Wort wie '
+                'Schutz, Mut, Liebe, Ruhe oder Neuanfang.';
+        return;
+      }
+      _selected
+        ..clear()
+        ..addAll(names.map((n) => _runes.indexWhere((r) => r.name == n)));
+      _hint = 'Vorschlag: ${names.join(', ')}. Deine Binderune siehst du '
+          'unter den Runen.';
+    });
   }
 
   @override
@@ -142,14 +208,45 @@ class _BindRuneScreenState extends State<BindRuneScreen> {
               padding: const EdgeInsets.fromLTRB(20, 64, 20, 24),
               child: Column(
                 children: [
-                  _previewCard(selected),
-                  const SizedBox(height: 14),
+                  if (_week != null) ...[
+                    _weekPanel(_week!),
+                    const SizedBox(height: 20),
+                  ],
                   _intentionField(),
+                  SizedBox(
+                    width: double.infinity,
+                    child: OutlinedButton(
+                      onPressed: _suggest,
+                      child: const Text('Passende Runen vorschlagen'),
+                    ),
+                  ),
+                  if (_hint != null) ...[
+                    const SizedBox(height: 8),
+                    Text(_hint!,
+                        style: const TextStyle(
+                            color: Colors.white, fontSize: 14, height: 1.4)),
+                  ],
                   const SizedBox(height: 14),
                   _gridLabel(),
                   const SizedBox(height: 8),
                   _runeGrid(),
                   const SizedBox(height: 16),
+                  _previewCard(selected),
+                  if (selected.length >= 2) ...[
+                    const SizedBox(height: 14),
+                    _forYou(selected),
+                    const SizedBox(height: 14),
+                    SizedBox(
+                      width: double.infinity,
+                      child: FilledButton(
+                        onPressed: _wearWeek,
+                        child: Text(_week == null
+                            ? 'Eine Woche tragen'
+                            : 'Ab heute diese Rune tragen'),
+                      ),
+                    ),
+                  ],
+                  const SizedBox(height: 14),
                   _saveButton(),
                 ],
               ),
@@ -157,6 +254,79 @@ class _BindRuneScreenState extends State<BindRuneScreen> {
           ),
         ],
       ),
+    );
+  }
+
+  Widget _forYou(List<_BindRune> runes) => SpiritForYou(
+        meaning: 'Deine Binderune verbindet '
+            '${runes.map((r) => '${r.name} (${r.shortPower})').join(', ')}. '
+            'Sie erinnert dich an deinen Wunsch. Den Weg dorthin gehst du '
+            'selbst.',
+        today: '${wishOfRunes(runes.map((r) => r.name))?.today ?? ''} Zeichne '
+                'die Rune dazu auf einen Zettel und steck ihn ein.'
+            .trim(),
+        question: 'Woran merkst du in einer Woche, dass sich etwas bewegt hat?',
+        source: 'Bind-Rune',
+      );
+
+  Widget _weekPanel(Map<String, dynamic> week) {
+    final day =
+        daysBetween(DateTime.parse(week['start'] as String), DateTime.now()) +
+            1;
+    final over = day > 7;
+    final wish = week['wish'] as String? ?? '';
+    final names = [for (final n in week['names'] as List? ?? []) '$n'];
+    const style = TextStyle(color: Colors.white70, fontSize: 16, height: 1.4);
+    return Column(
+      children: [
+        WBPanel(
+          world: WBWorld.energie,
+          child: SizedBox(
+            width: double.infinity,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  over
+                      ? 'Deine Woche mit der Rune ist um'
+                      : 'Du trägst deine Rune: Tag $day von 7',
+                  style: const TextStyle(
+                      color: Colors.white,
+                      fontSize: 16,
+                      fontWeight: FontWeight.w600),
+                ),
+                const SizedBox(height: 4),
+                Text('${week['glyphs']}  ${names.join(', ')}', style: style),
+                if (wish.isNotEmpty)
+                  PlainText('Dein Wunsch: $wish', style: style),
+                TextButton(
+                  onPressed: _endWeek,
+                  child: Text(over ? 'Abschließen' : 'Vorher beenden'),
+                ),
+              ],
+            ),
+          ),
+        ),
+        if (_selected.length < 2) ...[
+          const SizedBox(height: 12),
+          SpiritForYou(
+            meaning: over
+                ? 'Sieben Tage hast du an deinen Wunsch gedacht. Schau, was '
+                    'sich verändert hat, auch im Kleinen.'
+                : 'Die Rune erinnert dich jeden Tag an deinen Wunsch. Heute '
+                    'ist Tag $day.',
+            today: over
+                ? 'Bedank dich bei dir selbst und leg den Zettel weg oder '
+                    'behalte ihn.'
+                : wishOfRunes(names)?.today ??
+                    'Schau die Rune heute dreimal an und atme dabei ruhig.',
+            question: over
+                ? 'Was hat sich in dieser Woche bewegt?'
+                : 'Was hast du heute für deinen Wunsch getan?',
+            source: 'Bind-Rune',
+          ),
+        ],
+      ],
     );
   }
 
@@ -182,7 +352,7 @@ class _BindRuneScreenState extends State<BindRuneScreen> {
       child: selected.isEmpty
           ? const Center(
               child: Text(
-                'Wähle 2-3 Runen aus dem Raster unten.',
+                'Wähle oben zwei oder drei Runen.',
                 style: TextStyle(
                     color: Colors.white60,
                     fontSize: 14,
@@ -248,7 +418,7 @@ class _BindRuneScreenState extends State<BindRuneScreen> {
         ),
         contentPadding:
             const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
-        counterStyle: const TextStyle(color: Colors.white38, fontSize: 12),
+        counterStyle: const TextStyle(color: Colors.white60, fontSize: 14),
       ),
     );
   }
@@ -272,10 +442,10 @@ class _BindRuneScreenState extends State<BindRuneScreen> {
       shrinkWrap: true,
       physics: const NeverScrollableScrollPhysics(),
       gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-        crossAxisCount: 6,
+        crossAxisCount: 4,
         mainAxisSpacing: 6,
         crossAxisSpacing: 6,
-        childAspectRatio: 0.9,
+        childAspectRatio: 1.1,
       ),
       itemCount: _runes.length,
       itemBuilder: (_, i) {
@@ -314,11 +484,13 @@ class _BindRuneScreenState extends State<BindRuneScreen> {
                         color: sel ? _gold : Colors.white70,
                         fontWeight: FontWeight.w800)),
                 const SizedBox(height: 2),
-                Text(r.name,
-                    style: TextStyle(
-                        fontSize: 12,
-                        color: sel ? Colors.white : Colors.white54,
-                        fontWeight: FontWeight.w600)),
+                FittedBox(
+                  child: Text(r.name,
+                      style: TextStyle(
+                          fontSize: 14,
+                          color: sel ? Colors.white : Colors.white70,
+                          fontWeight: FontWeight.w600)),
+                ),
               ],
             ),
           ),

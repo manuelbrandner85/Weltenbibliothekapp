@@ -7,8 +7,17 @@ import 'package:sqflite/sqflite.dart'
     if (dart.library.html) '../../stubs/sqflite_stub.dart';
 import 'package:path/path.dart' as p;
 import 'package:intl/intl.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
+
+import '../../services/meditation_stats.dart' show daysInARow;
+import '../../services/practice_audio.dart';
+import '../../utils/wb_toast.dart';
+import '../../widgets/spirit_for_you.dart';
+import '../../widgets/wb/wb_ambient.dart';
+import '../../widgets/wb/wb_world_home.dart';
+
 // ---------------------------------------------------------------------------
 // Datenbank-Helfer
 // ---------------------------------------------------------------------------
@@ -442,6 +451,7 @@ double _getOrbScale(double progress, String pattern) {
   if (total == 0) {
     return 1.0 + 0.4 * math.sin(progress * math.pi * 2);
   }
+
   final t = progress * total;
   if (t < inhale) {
     return 1.0 + (t / inhale) * 0.8;
@@ -1689,31 +1699,12 @@ class _HistoryTab extends StatelessWidget {
     }).length;
   }
 
-  int get _streak {
-    if (sessions.isEmpty) return 0;
-    final dates = sessions
-        .map((m) {
-          final d = DateTime.tryParse(m['completed_at'] as String? ?? '');
-          if (d == null) return null;
-          return DateTime(d.year, d.month, d.day);
-        })
-        .whereType<DateTime>()
-        .toSet()
-        .toList()
-      ..sort((a, b) => b.compareTo(a));
-    if (dates.isEmpty) return 0;
-    int streak = 1;
-    for (int i = 1; i < dates.length; i++) {
-      final diff = dates[i - 1].difference(dates[i]).inDays;
-      if (diff == 1) {
-        streak++;
-      } else {
-        break;
-      }
-    }
-    return streak;
-  }
-
+  int get _streak => daysInARow(
+        sessions
+            .map((m) => DateTime.tryParse(m['completed_at'] as String? ?? ''))
+            .whereType<DateTime>(),
+        DateTime.now(),
+      );
   @override
   Widget build(BuildContext context) {
     if (isLoading) {
@@ -1968,133 +1959,237 @@ class _MeditationSessionScreenState extends State<_MeditationSessionScreen>
     with TickerProviderStateMixin {
   late AnimationController _breathCtrl;
   late AnimationController _orbPulse;
+  late final PracticeClock _clock =
+      PracticeClock(Duration(minutes: widget.durationMin));
+  final PracticeAudio _audio = PracticeAudio();
   Timer? _sessionTimer;
-  Timer? _stepTimer;
 
-  int _remainingSecs = 0;
-  int _currentStep = 0;
-  bool _isPaused = false;
-  // ignore: unused_field
+  WBSound _sound = WBSound.stille;
+  bool _bowl = false;
+  bool _aloud = false;
+
+  bool _started = false;
   bool _finished = false;
-  bool _stepFading = false;
+  bool _bowlDone = false;
+  int _currentStep = 0;
 
+  static const _kSound = 'meditation_sound_v1';
+  static const _kBowl = 'meditation_bowl_v1';
+  static const _kAloud = 'meditation_aloud_v1';
   @override
   void initState() {
     super.initState();
-    _remainingSecs = widget.durationMin * 60;
-
     // Atemanimation
     final parts = _parseBreathPattern(widget.breathPattern);
     final cycleSecs = parts.fold<int>(0, (s, v) => s + v);
     final cycleDuration = Duration(seconds: cycleSecs > 0 ? cycleSecs : 8);
 
-    _breathCtrl = AnimationController(vsync: this, duration: cycleDuration)
-      ..repeat();
-
+    _breathCtrl = AnimationController(vsync: this, duration: cycleDuration);
     _orbPulse = AnimationController(
       vsync: this,
       duration: const Duration(seconds: 4),
-    )..repeat(reverse: true);
-
-    _startTimer();
-    _startStepRotation();
+    );
+    _loadChoices();
   }
 
-  void _startTimer() {
+  Future<void> _loadChoices() async {
+    final prefs = await SharedPreferences.getInstance();
+    if (!mounted || _started) return;
+    setState(() {
+      _sound = WBSound.values.asNameMap()[prefs.getString(_kSound)] ??
+          WBSound.stille;
+      _bowl = prefs.getBool(_kBowl) ?? false;
+      _aloud = prefs.getBool(_kAloud) ?? false;
+    });
+  }
+
+  Future<void> _saveChoices() async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString(_kSound, _sound.name);
+    await prefs.setBool(_kBowl, _bowl);
+    await prefs.setBool(_kAloud, _aloud);
+  }
+
+  Future<void> _start() async {
+    _saveChoices().ignore();
+    setState(() => _started = true);
+    _run();
+    if (!await _audio.strike() && mounted) {
+      WBToast.info(context, 'Der Gong braucht beim ersten Mal Internet.');
+    }
+    // The gong first, then the voice.
+    await Future<void>.delayed(const Duration(seconds: 4));
+    if (_clock.running && _currentStep == 0) await _speakStep();
+  }
+
+  void _run() {
+    _audio.begin();
+    _audio.loop(_sound).ignore();
+    _breathCtrl.repeat();
+    _orbPulse.repeat(reverse: true);
+    setState(_clock.start);
     _sessionTimer?.cancel();
-    _sessionTimer = Timer.periodic(const Duration(seconds: 1), (_) {
-      if (_isPaused) return;
-      setState(() {
-        if (_remainingSecs > 0) {
-          _remainingSecs--;
-        } else {
-          _sessionTimer?.cancel();
-          _finish();
-        }
-      });
-    });
+    _sessionTimer =
+        Timer.periodic(const Duration(milliseconds: 500), (_) => _tick());
   }
 
-  void _startStepRotation() {
-    _stepTimer = Timer.periodic(const Duration(seconds: 30), (_) {
-      if (_isPaused || widget.steps.isEmpty) return;
-      setState(() {
-        _stepFading = true;
-      });
-      Future.delayed(const Duration(milliseconds: 300), () {
-        if (mounted) {
-          setState(() {
-            _currentStep = (_currentStep + 1) % widget.steps.length;
-            _stepFading = false;
-          });
-        }
-      });
-    });
+  void _tick() {
+    if (_clock.secondsLeft() == 0) {
+      _finish();
+      return;
+    }
+    final done = _clock.progress();
+    if (_bowl && !_bowlDone && done >= 0.5) {
+      _bowlDone = true;
+      _audio.strike(WBSound.klangschale).ignore();
+    }
+    final step = widget.steps.isEmpty
+        ? 0
+        : (done * widget.steps.length)
+            .floor()
+            .clamp(0, widget.steps.length - 1);
+    final next = step != _currentStep;
+    setState(() => _currentStep = step);
+    if (next) _speakStep();
+  }
+
+  Future<void> _speakStep() async {
+    if (!_aloud || widget.steps.isEmpty) return;
+    if (await _audio.speak(widget.steps[_currentStep]) || !mounted) return;
+    setState(() => _aloud = false);
+    WBToast.info(context, 'Auf diesem Gerät gibt es keine Vorlesestimme.');
   }
 
   void _togglePause() {
     HapticFeedback.selectionClick();
-    setState(() => _isPaused = !_isPaused);
-    if (_isPaused) {
-      _breathCtrl.stop();
-    } else {
-      _breathCtrl.repeat();
-    }
-  }
-
-  void _finish() {
-    _stepTimer?.cancel();
+    if (!_clock.running) return _run();
+    _sessionTimer?.cancel();
+    _audio.hush();
     _breathCtrl.stop();
     _orbPulse.stop();
-    setState(() => _finished = true);
-    HapticFeedback.heavyImpact();
-    _saveAndShowDialog();
+    setState(_clock.pause);
   }
 
-  Future<void> _saveAndShowDialog() async {
-    await _MeditationDb.insertSession(
-      meditationId: widget.meditationId,
-      title: widget.title,
-      durationMin: widget.durationMin,
-      isPersonal: widget.isPersonal,
-    );
-    if (mounted) {
-      unawaited(showDialog(
-        context: context,
-        barrierDismissible: false,
-        builder: (_) => _CompletionDialog(
-          title: widget.title,
-          durationMin: widget.durationMin,
-          color: widget.color,
-          onClose: () {
-            Navigator.pop(context); // Dialog
-            Navigator.pop(context); // Session screen
-          },
-        ),
-      ));
+  Future<void> _finish() async {
+    _sessionTimer?.cancel();
+    _breathCtrl.stop();
+    _orbPulse.stop();
+    _audio.finish().ignore();
+    HapticFeedback.heavyImpact();
+    setState(() {
+      _clock.pause();
+      _finished = true;
+    });
+    try {
+      await _MeditationDb.insertSession(
+        meditationId: widget.meditationId,
+        title: widget.title,
+        durationMin: widget.durationMin,
+        isPersonal: widget.isPersonal,
+      );
+    } catch (_) {
+      if (mounted) {
+        WBToast.error(
+            context, 'Diese Meditation konnte nicht gespeichert werden.');
+      }
     }
   }
 
   @override
   void dispose() {
     _sessionTimer?.cancel();
-    _stepTimer?.cancel();
+    _audio.dispose();
     _breathCtrl.dispose();
     _orbPulse.dispose();
     super.dispose();
   }
 
-  String get _timeStr {
-    final m = _remainingSecs ~/ 60;
-    final s = _remainingSecs % 60;
-    return '${m.toString().padLeft(2, '0')}:${s.toString().padLeft(2, '0')}';
-  }
+  String get _minutes =>
+      widget.durationMin == 1 ? '1 Minute' : '${widget.durationMin} Minuten';
 
-  double get _progress =>
-      1.0 - _remainingSecs / (widget.durationMin * 60).toDouble();
+  Widget _readyPage() => WBSubPage(
+        world: WBWorld.energie,
+        title: 'Meditation',
+        children: [
+          PlainText(widget.title, style: _titleStyle),
+          const SizedBox(height: 8),
+          Text(
+            '$_minutes. Ein Gong sagt dir Anfang und Ende an, auch wenn der '
+            'Bildschirm dunkel wird.',
+            style: _textStyle,
+          ),
+          const SizedBox(height: 20),
+          WBSoundPicker(
+            world: WBWorld.energie,
+            selected: _sound,
+            onSelected: (s) => setState(() => _sound = s),
+          ),
+          SwitchListTile(
+            contentPadding: EdgeInsets.zero,
+            title: const Text('Klangschale zur Halbzeit',
+                style: TextStyle(color: Colors.white, fontSize: 16)),
+            value: _bowl,
+            onChanged: (on) => setState(() => _bowl = on),
+          ),
+          if (widget.steps.isNotEmpty)
+            SwitchListTile(
+              contentPadding: EdgeInsets.zero,
+              title: const Text('Anleitung vorlesen',
+                  style: TextStyle(color: Colors.white, fontSize: 16)),
+              value: _aloud,
+              onChanged: (on) => setState(() => _aloud = on),
+            ),
+          const SizedBox(height: 16),
+          FilledButton(onPressed: _start, child: const Text('Starten')),
+        ],
+      );
+
+  Widget _finishedPage() => WBSubPage(
+        world: WBWorld.energie,
+        title: 'Meditation',
+        children: [
+          PlainText(widget.title, style: _titleStyle),
+          const SizedBox(height: 8),
+          const Text(
+            'Geschafft. Bleib noch einen Moment sitzen, beweg dann Finger und '
+            'Zehen.',
+            style: _textStyle,
+          ),
+          const SizedBox(height: 16),
+          SpiritForYou(
+            meaning: widget.durationMin <= 5
+                ? 'Du hast dir $_minutes nur für dich genommen. Kurz und oft '
+                    'hilft dir mehr als selten und lang.'
+                : widget.durationMin <= 15
+                    ? '$_minutes ohne Ablenkung sind heute selten. Merk dir, '
+                        'wie sich dein Atem jetzt anfühlt.'
+                    : '$_minutes sitzen zu bleiben braucht Geduld. Lass dir '
+                        'jetzt Zeit für den Übergang in den Alltag.',
+            today: widget.durationMin <= 15
+                ? 'Leg fest, wann du morgen wieder sitzt, am besten gleich '
+                    'nach etwas, das du sowieso jeden Tag tust.'
+                : 'Trink ein Glas Wasser und lass das Handy noch zehn Minuten '
+                    'liegen.',
+            question: 'Was ist dir in der Stille aufgefallen?',
+            source: 'Meditation',
+          ),
+          const SizedBox(height: 16),
+          FilledButton(
+            onPressed: () => Navigator.pop(context),
+            child: const Text('Fertig'),
+          ),
+        ],
+      );
+
+  static const _titleStyle = TextStyle(
+      color: Colors.white, fontSize: 20, fontWeight: FontWeight.w600);
+  static const _textStyle =
+      TextStyle(color: Colors.white70, fontSize: 16, height: 1.5);
 
   @override
   Widget build(BuildContext context) {
+    if (_finished) return _finishedPage();
+    if (!_started) return _readyPage();
     return WBScaffold(
       world: WBWorld.energie,
       backgroundColor: Colors.black,
@@ -2169,7 +2264,7 @@ class _MeditationSessionScreenState extends State<_MeditationSessionScreen>
                               ),
                             ),
                             child: Container(
-                              padding: const EdgeInsets.all(8),
+                              padding: const EdgeInsets.all(12),
                               decoration: BoxDecoration(
                                 color: Colors.white.withValues(alpha: 0.08),
                                 shape: BoxShape.circle,
@@ -2178,19 +2273,25 @@ class _MeditationSessionScreenState extends State<_MeditationSessionScreen>
                                 Icons.close_rounded,
                                 color: Colors.white70,
                                 size: 20,
+                                semanticLabel: 'Beenden',
                               ),
                             ),
                           ),
-                          const Spacer(),
-                          Text(
-                            widget.title,
-                            style: const TextStyle(
-                              color: Colors.white,
-                              fontSize: 16,
-                              fontWeight: FontWeight.w600,
+                          const SizedBox(width: 12),
+                          Expanded(
+                            child: PlainText(
+                              widget.title,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              textAlign: TextAlign.center,
+                              style: const TextStyle(
+                                color: Colors.white,
+                                fontSize: 16,
+                                fontWeight: FontWeight.w600,
+                              ),
                             ),
                           ),
-                          const Spacer(),
+                          const SizedBox(width: 12),
                           // Zeit
                           Container(
                             padding: const EdgeInsets.symmetric(
@@ -2203,7 +2304,7 @@ class _MeditationSessionScreenState extends State<_MeditationSessionScreen>
                                   color: widget.color.withValues(alpha: 0.4)),
                             ),
                             child: Text(
-                              _timeStr,
+                              clockText(_clock.secondsLeft()),
                               style: TextStyle(
                                 color: widget.color,
                                 fontSize: 14,
@@ -2223,7 +2324,7 @@ class _MeditationSessionScreenState extends State<_MeditationSessionScreen>
                       child: ClipRRect(
                         borderRadius: BorderRadius.circular(4),
                         child: LinearProgressIndicator(
-                          value: _progress,
+                          value: _clock.progress(),
                           backgroundColor: Colors.white.withValues(alpha: 0.1),
                           valueColor:
                               AlwaysStoppedAnimation<Color>(widget.color),
@@ -2231,7 +2332,12 @@ class _MeditationSessionScreenState extends State<_MeditationSessionScreen>
                         ),
                       ),
                     ),
-                    const Spacer(),
+                    Expanded(
+                      child: Center(
+                        child: SingleChildScrollView(
+                          clipBehavior: Clip.none,
+                          padding: const EdgeInsets.symmetric(vertical: 40),
+                          child: Column(children: [
                     // Atemkugel
                     Transform.scale(
                       scale: scale,
@@ -2272,23 +2378,26 @@ class _MeditationSessionScreenState extends State<_MeditationSessionScreen>
                     const SizedBox(height: 16),
                     // Aktueller Schritt
                     if (widget.steps.isNotEmpty)
-                      AnimatedOpacity(
-                        opacity: _stepFading ? 0.0 : 1.0,
-                        duration: const Duration(milliseconds: 300),
-                        child: Padding(
-                          padding: const EdgeInsets.symmetric(horizontal: 40),
+                      Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 32),
+                        child: AnimatedSwitcher(
+                          duration: const Duration(milliseconds: 300),
                           child: Text(
                             widget.steps[_currentStep],
+                            key: ValueKey(_currentStep),
                             textAlign: TextAlign.center,
                             style: const TextStyle(
-                              color: Colors.white60,
-                              fontSize: 14,
+                              color: Colors.white70,
+                              fontSize: 16,
                               height: 1.5,
                             ),
                           ),
                         ),
                       ),
-                    const Spacer(),
+                          ]),
+                        ),
+                      ),
+                    ),
                     // Stepper-Dots
                     if (widget.steps.isNotEmpty)
                       Row(
@@ -2323,11 +2432,13 @@ class _MeditationSessionScreenState extends State<_MeditationSessionScreen>
                               color: Colors.white.withValues(alpha: 0.2)),
                         ),
                         child: Icon(
-                          _isPaused
-                              ? Icons.play_arrow_rounded
-                              : Icons.pause_rounded,
+                          _clock.running
+                              ? Icons.pause_rounded
+                              : Icons.play_arrow_rounded,
                           color: Colors.white,
                           size: 32,
+                          semanticLabel:
+                              _clock.running ? 'Pause' : 'Fortsetzen',
                         ),
                       ),
                     ),
@@ -2343,120 +2454,3 @@ class _MeditationSessionScreenState extends State<_MeditationSessionScreen>
   }
 }
 
-class _CompletionDialog extends StatelessWidget {
-  final String title;
-  final int durationMin;
-  final Color color;
-  final VoidCallback onClose;
-
-  const _CompletionDialog({
-    required this.title,
-    required this.durationMin,
-    required this.color,
-    required this.onClose,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return Dialog(
-      backgroundColor: Colors.transparent,
-      child: Container(
-        padding: const EdgeInsets.all(28),
-        decoration: WBBoxDecoration(
-          world: WBWorld.energie,
-          color: const Color(0xFF0E0B0F),
-          borderRadius: BorderRadius.circular(24),
-          border: Border.all(color: color.withValues(alpha: 0.4), width: 1.5),
-          boxShadow: [
-            BoxShadow(
-              color: color.withValues(alpha: 0.3),
-              blurRadius: 30,
-            ),
-          ],
-        ),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Container(
-              width: 72,
-              height: 72,
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                gradient: RadialGradient(
-                  colors: [
-                    color.withValues(alpha: 0.4),
-                    color.withValues(alpha: 0.1),
-                  ],
-                ),
-                border: Border.all(color: color, width: 2),
-              ),
-              child: const Icon(Icons.check_rounded,
-                  color: Colors.white, size: 36),
-            ),
-            const SizedBox(height: 20),
-            const Text(
-              'Meditation abgeschlossen.',
-              style: TextStyle(
-                color: Colors.white,
-                fontSize: 20,
-                fontWeight: FontWeight.bold,
-              ),
-              textAlign: TextAlign.center,
-            ),
-            const SizedBox(height: 10),
-            Text(
-              '$title\n$durationMin Minuten Meditation',
-              textAlign: TextAlign.center,
-              style: const TextStyle(
-                  color: Colors.white60, fontSize: 14, height: 1.4),
-            ),
-            const SizedBox(height: 8),
-            Container(
-              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-              decoration: WBBoxDecoration(
-                world: WBWorld.energie,
-                color: color.withValues(alpha: 0.15),
-                borderRadius: BorderRadius.circular(12),
-              ),
-              child: Text(
-                '+$durationMin Minuten Erfahrung',
-                style: TextStyle(
-                  color: color,
-                  fontWeight: FontWeight.bold,
-                  fontSize: 14,
-                ),
-              ),
-            ),
-            const SizedBox(height: 20),
-            const Text(
-              'Nimm dir einen Moment um sanft ins Alltagsbewusstsein zurückzukehren.',
-              textAlign: TextAlign.center,
-              style:
-                  TextStyle(color: Colors.white38, fontSize: 14, height: 1.4),
-            ),
-            const SizedBox(height: 24),
-            SizedBox(
-              width: double.infinity,
-              child: ElevatedButton(
-                onPressed: onClose,
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: color,
-                  padding: const EdgeInsets.symmetric(vertical: 14),
-                  shape: WBSlabShape(borderRadius: BorderRadius.circular(14)),
-                ),
-                child: const Text(
-                  'Wunderbar',
-                  style: TextStyle(
-                    color: Colors.white,
-                    fontWeight: FontWeight.bold,
-                    fontSize: 16,
-                  ),
-                ),
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-}

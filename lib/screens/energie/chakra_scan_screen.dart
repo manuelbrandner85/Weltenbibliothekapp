@@ -5,9 +5,11 @@ import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 import 'package:flutter/services.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../../services/spirit_self.dart';
 import '../../services/streak_tracking_service.dart';
 import 'frequency_generator_screen.dart';
 import 'chakra_history_screen.dart';
+import '../../widgets/spirit_for_you.dart';
 import '../../widgets/wb/wb_emoji_icon.dart';
 
 /// 💎 Chakra-Assessment — Fragebogen-basierte Energieanalyse
@@ -204,6 +206,7 @@ class _ChakraScanScreenState extends State<ChakraScanScreen>
   }
 
   void _answer(int value) {
+    if (_step != 1) return; // second tap while the last question fades out
     HapticFeedback.lightImpact();
     final totalQ = _chakras.length * 3;
     setState(() {
@@ -214,6 +217,7 @@ class _ChakraScanScreenState extends State<ChakraScanScreen>
         _step = 2; // results
       }
     });
+    if (_step == 2) _persistScan(_scores);
   }
 
   void _restart() => setState(() {
@@ -519,10 +523,10 @@ class _ChakraScanScreenState extends State<ChakraScanScreen>
 
   Widget _buildResult(Color accent) {
     final sc = _scores;
-    // v95: Scan im SharedPrefs-History speichern (max 50 Eintraege).
-    // Best-effort, blockiert UI nicht.
-    _persistScan(sc);
-
+    final scan = ChakraScan(
+      {for (var i = 0; i < sc.length; i++) i + 1: (sc[i].score * 100).round()},
+      null,
+    );
     final weak = sc.where((s) => s.score < 0.5).toList();
 
     return Column(
@@ -556,6 +560,15 @@ class _ChakraScanScreenState extends State<ChakraScanScreen>
               // Chakra-Rad
               Center(child: _ChakraWheel(scores: sc, pulseCtrl: _pulseCtrl)),
               const SizedBox(height: 24),
+              SpiritForYou(
+                meaning: '${scan.meaning} Das ist deine eigene Einschätzung, '
+                    'keine Messung.',
+                today: scan.help.today,
+                question: scan.help.question,
+                source: 'Chakren',
+                tool: scan.help.tool,
+              ),
+              const SizedBox(height: 14),
               if (weak.isNotEmpty) ...[
                 _buildHarmonizeBanner(weak),
                 const SizedBox(height: 14),
@@ -629,7 +642,7 @@ class _ChakraScanScreenState extends State<ChakraScanScreen>
                     foregroundColor: Colors.white,
                     padding:
                         const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-                    minimumSize: const Size(0, 30),
+                    minimumSize: const Size(0, 44),
                     textStyle: const TextStyle(
                         fontSize: 14, fontWeight: FontWeight.w700),
                   ),
@@ -674,6 +687,7 @@ class _ChakraScanScreenState extends State<ChakraScanScreen>
     );
   }
 
+  /// Verlauf mit höchstens 50 Scans.
   Future<void> _persistScan(List<_ChakraScore> scores) async {
     try {
       final prefs = await SharedPreferences.getInstance();
@@ -687,7 +701,6 @@ class _ChakraScanScreenState extends State<ChakraScanScreen>
         },
       });
       final list = [entry, ...existing];
-      // Maximal 50 Eintraege behalten
       if (list.length > 50) list.removeRange(50, list.length);
       await prefs.setStringList(key, list);
       StreakTrackingService().trackToolUsage('chakra_scan_completed');

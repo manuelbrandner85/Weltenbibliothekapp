@@ -1,26 +1,20 @@
-// 🌟 SPIRIT-PROFIL — Konsolidierter Bericht aus 10 Analysen
-//
-// Ersetzt die früheren 10 separaten "Universal-Tool"-Karten (Energiefeld,
-// Polaritäten, Transformation, Unterbewusstsein, Innere Karten, Zyklen,
-// Orientierung, Meta-Spiegel, Wahrnehmung, Selbstbeobachtung). Alle nutzen
-// die gleichen Profil-Inputs und produzieren austauschbare Numerologie-
-// Prosa — daher ergibt EIN zusammengefasster Bericht mehr Sinn als 10
-// Einzel-Klicks.
+// "Dein Überblick": what the user really knows about himself, on one page.
 
-import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 
-import '../../../widgets/chat/chat_markdown_text.dart';
 import '../../../models/energie_profile.dart';
+import '../../../services/meditation_stats.dart';
 import '../../../services/mentor_service.dart';
-import '../../../services/spirit_calculations/all_spirit_tools_engine.dart';
-import 'journal_dates.dart';
+import '../../../services/spirit_calculations/gematria_meaning.dart';
+import '../../../services/spirit_calculations/numerology_engine.dart';
+import '../../../services/spirit_self.dart';
 import '../../../services/storage_service.dart';
 import '../../../widgets/profile_required_widget.dart';
+import '../../../widgets/spirit_for_you.dart';
+import '../../../widgets/wb/wb_kit.dart';
+import '../../../widgets/wb/wb_panel.dart';
+import '../../../widgets/wb/wb_world_home.dart';
 import '../../ursprung/mentor_session_screen.dart';
-
-import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
-import '../../../widgets/wb/wb_emoji_icon.dart';
 
 class SpiritProfileScreen extends StatefulWidget {
   const SpiritProfileScreen({super.key});
@@ -30,196 +24,218 @@ class SpiritProfileScreen extends StatefulWidget {
 }
 
 class _SpiritProfileScreenState extends State<SpiritProfileScreen> {
-  static const _bg = Color(0xFF070608);
-  static const _purple = Color(0xFFA855F7);
+  static const _accent = Color(0xFFC79AFF);
 
-  final _storage = StorageService();
   EnergieProfile? _profile;
-  List<DateTime> _journalDates = const [];
+  ChakraScan? _scan;
+  ArchetypeResult? _archetype;
+  MeditationStats? _meditation;
   bool _loading = true;
 
-  // Tab-Definitionen mit Engine-Call.
-  static final List<_TabDef> _tabs = [
-    _TabDef('Energiefeld', '⚡', const Color(0xFF00BCD4),
-        (p, _) => AllSpiritToolsEngine.calculateEnergyField(p).interpretation),
-    _TabDef('Polaritäten', '☯️', const Color(0xFFE91E63),
-        (p, _) => AllSpiritToolsEngine.calculatePolarity(p).interpretation),
-    _TabDef(
-        'Transformation',
-        '🦋',
-        const Color(0xFFA855F7),
-        (p, _) =>
-            AllSpiritToolsEngine.calculateTransformation(p).interpretation),
-    _TabDef('Schatten', '🌑', const Color(0xFF4CAF50),
-        (p, _) => AllSpiritToolsEngine.calculateUnconscious(p).interpretation),
-    _TabDef('Innere Karten', '🧭', const Color(0xFFFF9800),
-        (p, _) => AllSpiritToolsEngine.calculateInnerMaps(p).interpretation),
-    _TabDef('Zyklen', '🔄', const Color(0xFF673AB7),
-        (p, _) => AllSpiritToolsEngine.calculateCycles(p).interpretation),
-    _TabDef('Orientierung', '🌀', const Color(0xFF2196F3),
-        (p, _) => AllSpiritToolsEngine.calculateOrientation(p).interpretation),
-    _TabDef('Meta-Spiegel', '🔗', const Color(0xFFFFD700),
-        (p, _) => AllSpiritToolsEngine.calculateMetaMirror(p).interpretation),
-    _TabDef('Wahrnehmung', '👁️', const Color(0xFF00BCD4),
-        (p, _) => AllSpiritToolsEngine.calculatePerception(p).interpretation),
-    _TabDef(
-        'Selbstbeobachtung',
-        '🪞',
-        const Color(0xFFA855F7),
-        (p, dates) => AllSpiritToolsEngine.calculateSelfObservation(p,
-                journalDates: dates)
-            .interpretation),
-  ];
-
   @override
-  void initState() {
-    super.initState();
-    _load();
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    // Also runs when the user comes back from a tool.
+    if (ModalRoute.of(context)?.isCurrent ?? true) _load();
+  }
+
+  Future<T?> _try<T>(Future<T?> source) async {
+    try {
+      return await source;
+    } catch (_) {
+      return null;
+    }
   }
 
   Future<void> _load() async {
-    final p = (await _storage.loadEnergieProfile())?.forCalculation;
-    final dates = await loadJournalDates();
+    final profile = await _try(StorageService().loadEnergieProfile());
+    final scan = await _try(loadLatestChakraScan());
+    final archetype = await _try(loadArchetypeResult());
+    final meditation = await _try(loadMeditationStats());
     if (!mounted) return;
     setState(() {
-      _profile = p;
-      _journalDates = dates;
+      _profile = profile?.forCalculation;
+      _scan = scan;
+      _archetype = archetype;
+      _meditation = meditation;
       _loading = false;
     });
   }
 
-  @override
-  Widget build(BuildContext context) {
-    return DefaultTabController(
-      length: _tabs.length,
-      child: WBScaffold(
-        world: WBWorld.energie,
-        backgroundColor: _bg,
-        floatingActionButton: FloatingActionButton.extended(
-          backgroundColor: _purple,
-          foregroundColor: Colors.white,
-          icon: const Text('🧙', style: TextStyle(fontSize: 20)),
-          label: const Text('Mit Mentor sprechen',
-              style: TextStyle(fontWeight: FontWeight.bold)),
-          onPressed: () => Navigator.push(
-            context,
-            MaterialPageRoute(
-              builder: (_) => const MentorSessionScreen(
-                personality: MentorPersonality.alchemist,
-                world: 'energie',
-              ),
-            ),
-          ),
+  Widget _row(IconData icon, String label, String sub, String tool) =>
+      WBLinkRow(
+        accent: _accent,
+        link: WBTodayLink(
+          icon: icon,
+          label: label,
+          sub: sub,
+          onTap: () => openSpiritTool?.call(context, tool),
         ),
-        appBar: AppBar(
-          flexibleSpace: const WBAppBarWall(world: WBWorld.energie),
-          backgroundColor: const Color(0xFF0F0D11),
-          elevation: 0,
-          leading: IconButton(
-            tooltip: 'Zurück',
-            icon: const Icon(Icons.arrow_back, color: Colors.white),
-            onPressed: () => Navigator.pop(context),
-          ),
-          title: const Row(
-            children: [
-              Text('🌟', style: TextStyle(fontSize: 20)),
-              SizedBox(width: 10),
-              Text('Spirit-Profil',
-                  style: TextStyle(
-                      color: Colors.white,
-                      fontSize: 20,
-                      fontWeight: FontWeight.bold)),
-            ],
-          ),
-          bottom: TabBar(
-            isScrollable: true,
-            indicatorColor: _purple,
-            labelColor: Colors.white,
-            unselectedLabelColor: Colors.white60,
-            tabs: [
-              for (final t in _tabs)
-                Tab(
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      WBEmojiIcon(t.emoji, size: 16),
-                      const SizedBox(width: 6),
-                      Text(t.title,
-                          style: const TextStyle(
-                              fontSize: 14, fontWeight: FontWeight.w600)),
-                    ],
-                  ),
-                ),
-            ],
-          ),
-        ),
-        body: _loading
-            ? const WBLoading(world: WBWorld.energie)
-            : _profile == null
-                ? ProfileRequiredWidget(
-                    worldType: 'energie',
-                    message: 'Energie-Profil erforderlich',
-                    onProfileCreated: _load,
-                  )
-                : TabBarView(
-                    children: [
-                      for (final t in _tabs)
-                        _InterpretationView(
-                          accent: t.color,
-                          interpretation: t.interpret(_profile!, _journalDates),
-                        ),
-                    ],
-                  ),
+      );
+
+  List<Widget> _birthRows(EnergieProfile p, int year) {
+    final life = NumerologyEngine.calculateLifePath(p.birthDate);
+    final sun = birthSigns(p, 'sun');
+    final moon = birthSigns(p, 'moon');
+    return [
+      _row(Icons.tag, 'Lebenszahl $life', numberMeaning(life).theme,
+          'Numerologie'),
+      _row(Icons.calendar_today, 'Persönliches Jahr $year',
+          'Für dich ${personalYearText(year)}', 'Numerologie'),
+      _row(
+        Icons.wb_sunny,
+        'Sonne in ${sun.join(' oder ')}',
+        sun.length == 1
+            ? 'Dein Sternzeichen'
+            : 'Wechsel am Geburtstag. Trag deine genaue Uhrzeit ein.',
+        'Geburtshoroskop 360°',
       ),
+      _row(
+        Icons.nightlight_round,
+        'Mond in ${moon.join(' oder ')}',
+        moon.length == 1
+            ? 'So fühlst du in der Tradition der Astrologie'
+            : 'Nicht sicher. Dafür braucht es deine genaue Geburtszeit.',
+        'Geburtshoroskop 360°',
+      ),
+    ];
+  }
+
+  String _ago(DateTime? at) {
+    if (at == null) return '';
+    final days = DateTime.now().difference(at).inDays;
+    return switch (days) {
+      <= 0 => ' · heute',
+      1 => ' · gestern',
+      _ => ' · vor $days Tagen',
+    };
+  }
+
+  Widget _forYou(int? year) {
+    final scan = _scan;
+    final at = scan?.at;
+    final recent =
+        at != null && DateTime.now().difference(at).inDays <= 30;
+    if (scan != null && (recent || year == null)) {
+      return SpiritForYou(
+        meaning: scan.meaning,
+        today: 'Dein Schritt für diese Woche, fang heute an: '
+            '${scan.help.today}',
+        question: scan.help.question,
+        source: 'Dein Überblick',
+        tool: scan.help.tool,
+      );
+    }
+    if (year != null) {
+      return SpiritForYou(
+        meaning: 'Du bist im persönlichen Jahr $year. In der Numerologie ist '
+            'das ${personalYearText(year)}.',
+        today: personalYearStep(year),
+        question: 'Was soll am Ende dieser Woche anders sein?',
+        source: 'Dein Überblick',
+        tool: 'Chakren',
+        toolLabel: 'Chakra-Scan machen',
+      );
+    }
+    return const SpiritForYou(
+      meaning: 'Dein Überblick ist noch leer. Er füllt sich mit dem, was du '
+          'hier selbst herausfindest.',
+      today: 'Mach den Chakra-Scan. Er dauert nur ein paar Minuten.',
+      tool: 'Chakren',
+      toolLabel: 'Chakra-Scan machen',
     );
   }
-}
-
-class _TabDef {
-  final String title;
-  final String emoji;
-  final Color color;
-  final String Function(EnergieProfile, List<DateTime>) interpret;
-  const _TabDef(this.title, this.emoji, this.color, this.interpret);
-}
-
-class _InterpretationView extends StatelessWidget {
-  final Color accent;
-  final String interpretation;
-  const _InterpretationView({
-    required this.accent,
-    required this.interpretation,
-  });
 
   @override
   Widget build(BuildContext context) {
-    return SingleChildScrollView(
-      padding: const EdgeInsets.fromLTRB(20, 20, 20, 40),
-      child: Container(
-        padding: const EdgeInsets.all(20),
-        decoration: WBBoxDecoration(
-          world: WBWorld.energie,
-          gradient: LinearGradient(
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-            colors: [
-              accent.withValues(alpha: 0.18),
-              const Color(0xFF100D12),
-            ],
-          ),
-          borderRadius: BorderRadius.circular(18),
-          border: Border.all(color: accent.withValues(alpha: 0.35)),
-        ),
-        child: ChatMarkdownText(
-          interpretation,
-          style: const TextStyle(
-            color: Colors.white,
-            fontSize: 14,
-            height: 1.55,
-            letterSpacing: 0.1,
-          ),
-        ),
+    final p = _profile;
+    final year = p == null
+        ? null
+        : NumerologyEngine.calculatePersonalYear(p.birthDate, DateTime.now());
+    final scan = _scan;
+    final archetype = _archetype;
+    final meditation = _meditation;
+    final rows = [
+      if (p != null) ..._birthRows(p, year!),
+      _row(
+        Icons.spa,
+        'Letzter Chakra-Scan',
+        scan == null
+            ? 'Noch kein Scan. Tippe hier und mach deinen ersten.'
+            : 'Braucht Pflege: ${scan.help.name}${_ago(scan.at)}',
+        'Chakren',
       ),
+      archetype == null
+          ? _row(Icons.psychology, 'Dein Archetyp',
+              'Noch offen. Tippe hier und mach das Quiz.', 'Archetypen-Quiz')
+          : _row(Icons.psychology, 'Archetyp: ${archetype.name}',
+              'Aus deinem Quiz${_ago(archetype.at)}', 'Archetypen'),
+      _row(
+        Icons.self_improvement,
+        'Meditation',
+        meditation == null
+            ? 'Noch keine Sitzung. Tippe hier und fang mit fünf Minuten an.'
+            : '${meditation.minutes} Minuten insgesamt · '
+                '${meditation.daysInARow} '
+                '${meditation.daysInARow == 1 ? 'Tag' : 'Tage'} in Folge',
+        'Meditation',
+      ),
+    ];
+    return WBSubPage(
+      world: WBWorld.energie,
+      title: 'Dein Überblick',
+      onRefresh: _load,
+      children: _loading
+          ? const [
+              SizedBox(height: 240, child: WBLoading(world: WBWorld.energie)),
+            ]
+          : [
+              WBPanel(
+                world: WBWorld.energie,
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 18, vertical: 6),
+                child: Column(
+                  children: [
+                    for (final (i, row) in rows.indexed) ...[
+                      if (i > 0)
+                        const Divider(height: 1, color: Color(0x14FFFFFF)),
+                      row,
+                    ],
+                  ],
+                ),
+              ),
+              const SizedBox(height: 14),
+              _forYou(year),
+              if (p == null)
+                ProfileRequiredWidget(
+                  message: 'Für Lebenszahl und Sternzeichen fehlt dein '
+                      'Geburtsdatum',
+                  onProfileCreated: _load,
+                ),
+              const SizedBox(height: 14),
+              WBPanel(
+                world: WBWorld.energie,
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 18, vertical: 6),
+                child: WBLinkRow(
+                  accent: _accent,
+                  link: WBTodayLink(
+                    icon: Icons.forum,
+                    label: 'Mit dem Mentor sprechen',
+                    sub: 'Frag nach, was dich an deinem Überblick beschäftigt',
+                    onTap: () => Navigator.push(
+                      context,
+                      MaterialPageRoute<void>(
+                        builder: (_) => const MentorSessionScreen(
+                          personality: MentorPersonality.alchemist,
+                          world: 'energie',
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ],
     );
   }
 }

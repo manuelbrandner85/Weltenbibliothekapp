@@ -17,7 +17,6 @@ import 'package:weltenbibliothek/config/enhanced_app_themes.dart';
 import 'package:weltenbibliothek/screens/achievements_screen.dart' as s0;
 import 'package:weltenbibliothek/screens/cloudflare_notification_settings_screen.dart' as s2;
 import 'package:weltenbibliothek/screens/daily_challenges_screen.dart' as s3;
-import 'package:weltenbibliothek/screens/energie/achievements_screen.dart' as s4;
 import 'package:weltenbibliothek/screens/energie/astral_journal_screen.dart' as s5;
 import 'package:weltenbibliothek/screens/energie/calculators/affirmations_studio_screen.dart' as s6;
 import 'package:weltenbibliothek/screens/energie/calculators/akasha_chronicle_screen.dart' as s7;
@@ -41,7 +40,6 @@ import 'package:weltenbibliothek/screens/energie/calculators/dream_interpretatio
 import 'package:weltenbibliothek/screens/energie/calculators/dream_pattern_analysis_screen.dart' as s25;
 import 'package:weltenbibliothek/screens/energie/calculators/epigenetik_coach_screen.dart' as s26;
 import 'package:weltenbibliothek/screens/energie/calculators/everyday_numerology_screen.dart' as s27;
-import 'package:weltenbibliothek/screens/energie/calculators/family_tree_screen.dart' as s28;
 import 'package:weltenbibliothek/screens/energie/calculators/galdr_meditation_screen.dart' as s29;
 import 'package:weltenbibliothek/screens/energie/calculators/gematria_calculator_screen.dart' as s30;
 import 'package:weltenbibliothek/screens/energie/calculators/god_oracle_chat_screen.dart' as s31;
@@ -67,12 +65,10 @@ import 'package:weltenbibliothek/screens/energie/calculators/sacred_geometry_con
 import 'package:weltenbibliothek/screens/energie/calculators/sacred_symbols_screen.dart' as s51;
 import 'package:weltenbibliothek/screens/energie/calculators/shamanic_guided_journey_screen.dart' as s52;
 import 'package:weltenbibliothek/screens/energie/calculators/shamanic_journey_tool_screen.dart' as s53;
-import 'package:weltenbibliothek/screens/energie/calculators/soul_contract_tool_screen.dart' as s54;
 import 'package:weltenbibliothek/screens/energie/calculators/spirit_profile_screen.dart' as s55;
 import 'package:weltenbibliothek/screens/energie/calculators/synastry_chart_screen.dart' as s56;
 import 'package:weltenbibliothek/screens/energie/calculators/tarot_lexicon_screen.dart' as s57;
 import 'package:weltenbibliothek/screens/energie/calculators/tarot_oracle_screen.dart' as s58;
-import 'package:weltenbibliothek/screens/energie/calculators/tarot_spreads_screen.dart' as s59;
 import 'package:weltenbibliothek/screens/energie/calculators/transformation_journey_screen.dart' as s60;
 import 'package:weltenbibliothek/screens/energie/chakra_history_screen.dart' as s61;
 import 'package:weltenbibliothek/screens/energie/chakra_hub_screen.dart' as s62;
@@ -84,13 +80,14 @@ import 'package:weltenbibliothek/screens/energie/energie_karte_tab_pro.dart' as 
 import 'package:weltenbibliothek/screens/energie/energie_recherche_screen.dart' as s68;
 import 'package:weltenbibliothek/screens/energie/frequency_generator_screen.dart' as s69;
 import 'package:weltenbibliothek/screens/energie/meditation_timer_screen.dart' as s70;
-import 'package:weltenbibliothek/screens/energie/moon_journal_screen.dart' as s71;
 import 'package:weltenbibliothek/screens/energie/notification_settings_screen.dart' as s72;
 import 'package:weltenbibliothek/screens/energie/planetary_transit_screen.dart' as s73;
 import 'package:weltenbibliothek/screens/energie/spirit_tab_modern.dart' as s74;
 import 'package:weltenbibliothek/screens/energie/spirit_diary_screen.dart';
+import 'package:weltenbibliothek/screens/energie/pair_screen.dart';
 import 'package:weltenbibliothek/screens/energie/spirit_people_screen.dart';
 import 'package:weltenbibliothek/screens/energie/spirit_tool_host.dart';
+import 'package:weltenbibliothek/services/spirit_people.dart';
 import 'package:weltenbibliothek/screens/energie/tools/cosmic_energy_tools.dart' as s75;
 import 'package:weltenbibliothek/screens/enhanced_profile_screen.dart' as s76;
 import 'package:weltenbibliothek/screens/leaderboard_screen.dart' as s77;
@@ -159,7 +156,6 @@ import 'package:weltenbibliothek/screens/shared/onboarding_enhanced_screen.dart'
 import 'package:weltenbibliothek/screens/shared/onboarding_screen.dart' as s136;
 import 'package:weltenbibliothek/screens/shared/secret_library_screen.dart' as s137;
 import 'package:weltenbibliothek/screens/shared/update_history_screen.dart' as s138;
-import 'package:weltenbibliothek/screens/spirit/spirit_tools_mega_screen.dart' as s139;
 import 'package:weltenbibliothek/screens/ursprung/quantenphysik_screen.dart' as s140;
 import 'package:weltenbibliothek/screens/ursprung/tools/breath_hold_timer_screen.dart' as s141;
 import 'package:weltenbibliothek/screens/ursprung/tools/breathmaster_screen.dart' as s142;
@@ -198,7 +194,6 @@ void main() {
     'achievements': () => const s0.AchievementsScreen(),
     'cloudflare_notification_settings': () => const s2.CloudflareNotificationSettingsScreen(),
     'daily_challenges': () => const s3.DailyChallengesScreen(),
-    'achievements_achievementsscreen': () => const s4.AchievementsScreen(),
     'astral_journal': () => const s5.AstralJournalScreen(),
     'affirmations_studio': () => const s6.AffirmationsStudioScreen(),
     'akasha_chronicle': () => const s7.AkashaChronicleScreen(),
@@ -222,7 +217,6 @@ void main() {
     'dream_pattern_analysis': () => const s25.DreamPatternAnalysisScreen(),
     'epigenetik_coach': () => const s26.EpigenetikCoachScreen(),
     'everyday_numerology': () => const s27.EverydayNumerologyScreen(),
-    'family_tree': () => const s28.FamilyTreeScreen(),
     'galdr_meditation': () => const s29.GaldrMeditationScreen(),
     'gematria_calculator': () => const s30.GematriaCalculatorScreen(),
     'god_oracle_chat': () => const s31.GodOracleChatScreen(),
@@ -238,7 +232,6 @@ void main() {
     'moon_calendar_tool': () => const s41.MoonCalendarToolScreen(),
     'my_crystals': () => const s42.MyCrystalsScreen(),
     'natal_chart_tool': () => const s43.NatalChartToolScreen(),
-    'new_spirit_tool_screens_moonphasetrackerscreen': () => const s44.MoonPhaseTrackerScreen(),
     'numerology_calculator': () => const s45.NumerologyCalculatorScreen(),
     'numerology_quiz': () => const s46.NumerologyQuizScreen(),
     'pendulum_oracle': () => const s47.PendulumOracleScreen(),
@@ -251,12 +244,10 @@ void main() {
     'sacred_symbols': () => const s51.SacredSymbolsScreen(),
     'shamanic_guided_journey': () => const s52.ShamanicGuidedJourneyScreen(),
     'shamanic_journey_tool': () => const s53.ShamanicJourneyToolScreen(),
-    'soul_contract_tool': () => const s54.SoulContractToolScreen(),
     'spirit_profile': () => const s55.SpiritProfileScreen(),
     'synastry_chart': () => const s56.SynastryChartScreen(),
     'tarot_lexicon': () => const s57.TarotLexiconScreen(),
     'tarot_oracle': () => const s58.TarotOracleScreen(),
-    'tarot_spreads': () => const s59.TarotSpreadsScreen(),
     'transformation_journey': () => const s60.TransformationJourneyScreen(),
     'chakra_history': () => const s61.ChakraHistoryScreen(),
     'chakra_hub': () => const s62.ChakraHubScreen(),
@@ -268,19 +259,26 @@ void main() {
     'energie_recherche': () => const s68.EnergieRechercheScreen(),
     'frequency_generator': () => const s69.FrequencyGeneratorScreen(),
     'meditation_timer': () => const s70.MeditationTimerScreen(),
-    'moon_journal': () => const s71.MoonJournalScreen(),
     'notification_settings': () => const s72.NotificationSettingsScreen(),
     'planetary_transit': () => const s73.PlanetaryTransitScreen(),
     'spirit_tab_modern': () => const s74.SpiritTabModern(),
     'spirit_diary': () => const SpiritDiaryScreen(),
     'spirit_people': () => const SpiritPeopleScreen(),
+    'pair': () => SpiritPairScreen(
+        person: SpiritPerson(
+            id: 'p', firstName: 'Jonas', birthDate: DateTime(1988, 11, 3))),
+    'tarot_day': () => const s44.TarotDailyDrawScreen(),
+    'yoga': () => const s44.YogaAsanaGuideScreen(),
+    'grounding': () => const s44.GroundingExercisesScreen(),
+    'goddess_oracle': () => const s44.GoddessOracleScreen(),
+    'crystals': () => const s44.CrystalDatabaseScreen(),
+    'mantras': () => const s44.MantraLibraryScreen(),
     'spirit_host_synastry': () => SpiritToolHost(
-        title: 'Synastrie-Chart',
+        title: 'Tarot',
         screenOf: (_) => const s56.SynastryChartScreen()),
     'cosmic_energy_tools_moonphasescreen': () => const s75.MoonPhaseScreen(),
     'cosmic_energy_tools_schumannresonancescreen': () => const s75.SchumannResonanceScreen(),
     'cosmic_energy_tools_dailymantrascreen': () => const s75.DailyMantraScreen(),
-    'cosmic_energy_tools_biorhythmscreen': () => const s75.BiorhythmScreen(),
     'enhanced_profile': () => const s76.EnhancedProfileScreen(),
     'leaderboard': () => const s77.LeaderboardScreen(),
     'community_tab_modern_materiecommunitytabmodern': () => const s78.MaterieCommunityTabModern(),
@@ -347,11 +345,6 @@ void main() {
     'onboarding': () => const s136.OnboardingScreen(),
     'secret_library': () => const s137.SecretLibraryScreen(),
     'update_history': () => const s138.UpdateHistoryScreen(),
-    'spirit_tools_mega_dreamjournalscreen': () => const s139.DreamJournalScreen(),
-    'spirit_tools_mega_runeoraclescreen': () => const s139.RuneOracleScreen(),
-    'spirit_tools_mega_affirmationsscreen': () => const s139.AffirmationsScreen(),
-    'spirit_tools_mega_biorhythmscreen': () => const s139.BiorhythmScreen(),
-    'spirit_tools_mega_ichingscreen': () => const s139.IChingScreen(),
     'quantenphysik': () => const s140.QuantenphysikScreen(),
     'breath_hold_timer': () => const s141.BreathHoldTimerScreen(),
     'breathmaster': () => const s142.BreathmasterScreen(),
@@ -470,6 +463,27 @@ void main() {
           ..createSync(recursive: true)
           ..writeAsBytesSync(png!.buffer.asUint8List());
       });
+      if (const {
+        'pair', 'spirit_profile', 'birth_chart_360', 'planetary_transit',
+        'human_design_bodygraph', 'biorhythm_chart', 'numerology_calculator',
+        'gematria_calculator', 'chakra_calculator', 'kabbalah_calculator',
+        'archetype_calculator', 'hermetic_calculator', 'energie_day',
+      }.contains(name)) {
+        tester.view.physicalSize = const Size(1080, 6000);
+        for (var i = 0; i < 4; i++) {
+          await tester.runAsync(
+              () => Future<void>.delayed(const Duration(milliseconds: 250)));
+          await tester.pump(const Duration(milliseconds: 500));
+        }
+        await tester.runAsync(() async {
+          final box =
+              key.currentContext!.findRenderObject()! as RenderRepaintBoundary;
+          final png = await (await box.toImage())
+              .toByteData(format: ui.ImageByteFormat.png);
+          File('build/shots/tall_$name.png')
+              .writeAsBytesSync(png!.buffer.asUint8List());
+        });
+      }
       // Lays out what lies below the fold to find texts that do not fit.
       tester.view.physicalSize = const Size(1080, 12000);
       await tester.pump(const Duration(milliseconds: 500));

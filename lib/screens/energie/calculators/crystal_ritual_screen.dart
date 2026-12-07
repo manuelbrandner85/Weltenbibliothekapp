@@ -2,19 +2,20 @@
 // Bereich K5 -- Cleansing -> Aufladen -> Programmierung -> Anwendung -> Pflege.
 
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
-import 'dart:convert';
 import 'dart:ui';
 
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 import 'package:flutter/services.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../../data/crystal_library.dart';
+import '../../../services/crystal_match.dart';
+import '../../../services/my_crystals.dart';
 import '../../../services/streak_tracking_service.dart';
 import '../../../widgets/cinematic/wb_ambient_particles.dart';
 import '../../../widgets/cinematic/wb_glass_app_bar.dart';
 import '../../../widgets/cinematic/wb_vignette.dart';
 import '../../../theme/wb_cinematic_tokens.dart';
+import '../../../widgets/spirit_for_you.dart';
 import '../../../widgets/wb/wb_emoji_icon.dart';
 
 class CrystalRitualScreen extends StatefulWidget {
@@ -30,7 +31,6 @@ class _CrystalRitualScreenState extends State<CrystalRitualScreen> {
   bool _inCollection = false;
 
   static const _gold = Color(0xFFC79AFF);
-  static const _kStorageKey = 'my_crystals_v1';
 
   @override
   void initState() {
@@ -40,31 +40,17 @@ class _CrystalRitualScreenState extends State<CrystalRitualScreen> {
   }
 
   Future<void> _checkCollection() async {
-    final prefs = await SharedPreferences.getInstance();
-    final raw = prefs.getString(_kStorageKey);
-    if (raw == null) return;
-    try {
-      final list = savedCrystalNames(jsonDecode(raw) as List);
-      if (mounted && list.contains(widget.crystal.name)) {
-        setState(() => _inCollection = true);
-      }
-    } catch (_) {}
+    final mine = await loadMyCrystals();
+    if (mounted && mine.any((c) => c.name == widget.crystal.name)) {
+      setState(() => _inCollection = true);
+    }
   }
 
   Future<void> _toggleCollection() async {
     HapticFeedback.lightImpact();
-    final prefs = await SharedPreferences.getInstance();
-    final raw = prefs.getString(_kStorageKey);
-    final names =
-        raw == null ? <String>[] : savedCrystalNames(jsonDecode(raw) as List);
-    if (names.contains(widget.crystal.name)) {
-      names.remove(widget.crystal.name);
-    } else {
-      names.add(widget.crystal.name);
-    }
-    await prefs.setString(_kStorageKey, jsonEncode(names));
+    await setMyCrystal(widget.crystal, !_inCollection);
     if (!mounted) return;
-    setState(() => _inCollection = names.contains(widget.crystal.name));
+    setState(() => _inCollection = !_inCollection);
     ScaffoldMessenger.of(context).showSnackBar(SnackBar(
       content: Text(_inCollection
           ? '${widget.crystal.name} zu deiner Sammlung hinzugefügt'
@@ -96,8 +82,8 @@ class _CrystalRitualScreenState extends State<CrystalRitualScreen> {
         title: '3. Programmieren',
         subtitle: 'Deine Absicht festlegen',
         body: 'Nimm den Kristall in deine dominante Hand. Schließe die '
-            'Augen. Formuliere deine Absicht konkret und positiv -- '
-            'z.B. "Dieser ${c.name} schenkt mir ${c.intentions.isNotEmpty ? c.intentions.first.toLowerCase() : "Klarheit"}". '
+            'Augen. Formuliere deine Absicht konkret und positiv, '
+            'zum Beispiel: "Dieser ${c.name} schenkt mir ${crystalTraits(c).firstOrNull ?? "Klarheit"}". '
             'Sprich oder denke sie dreimal klar.',
         accent: const Color(0xFFC79AFF),
       ),
@@ -161,11 +147,23 @@ class _CrystalRitualScreenState extends State<CrystalRitualScreen> {
               padding: const EdgeInsets.fromLTRB(20, 60, 20, 24),
               child: Column(
                 children: [
-                  _hero(c),
-                  const SizedBox(height: 14),
-                  _stepIndicator(),
-                  const SizedBox(height: 14),
-                  Expanded(child: _stepCard(_steps[_step])),
+                  Expanded(
+                    child: ListView(
+                      key: ValueKey(_step),
+                      padding: EdgeInsets.zero,
+                      children: [
+                        _hero(c),
+                        const SizedBox(height: 14),
+                        _stepIndicator(),
+                        const SizedBox(height: 14),
+                        _stepCard(_steps[_step]),
+                        if (_step == _steps.length - 1) ...[
+                          const SizedBox(height: 14),
+                          _forYou(c),
+                        ],
+                      ],
+                    ),
+                  ),
                   const SizedBox(height: 10),
                   _navRow(),
                 ],
@@ -174,6 +172,18 @@ class _CrystalRitualScreenState extends State<CrystalRitualScreen> {
           ),
         ],
       ),
+    );
+  }
+
+  Widget _forYou(CrystalEntry c) {
+    final fits = crystalGoalOf(c);
+    final goal = fits ?? crystalGoals.first;
+    return SpiritForYou(
+      meaning: '${c.name} ist jetzt bereit. Er darf dich heute erinnern an: '
+          '${fits?.name ?? 'eine ruhige Pause'}.',
+      today: goal.step,
+      question: goal.question,
+      source: 'Kristall-Ritual',
     );
   }
 
@@ -292,13 +302,9 @@ class _CrystalRitualScreenState extends State<CrystalRitualScreen> {
                 ),
               ]),
               const SizedBox(height: 16),
-              Expanded(
-                child: SingleChildScrollView(
-                  child: Text(s.body,
-                      style: const TextStyle(
-                          color: Colors.white, fontSize: 14, height: 1.65)),
-                ),
-              ),
+              Text(s.body,
+                  style: const TextStyle(
+                      color: Colors.white, fontSize: 14, height: 1.65)),
             ],
           ),
         ),

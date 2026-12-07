@@ -28,7 +28,7 @@ import '../../../widgets/cinematic/wb_vignette.dart';
 
 import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
 import '../../../widgets/wb/wb_emoji_icon.dart';
-import '../../../utils/wb_error_text.dart';
+import '../../../widgets/spirit_for_you.dart';
 
 class AkashaChronicleScreen extends StatefulWidget {
   const AkashaChronicleScreen({super.key});
@@ -59,6 +59,9 @@ class _AkashaChronicleScreenState extends State<AkashaChronicleScreen>
   final _textCtrl = TextEditingController();
   bool _loading = true;
   String? _filterCat;
+
+  /// Entry written just now; the closing card belongs to it.
+  _JournalEntry? _latest;
 
   late final AnimationController _glowCtrl;
 
@@ -137,6 +140,7 @@ class _AkashaChronicleScreenState extends State<AkashaChronicleScreen>
     );
     setState(() {
       _entries.insert(0, entry);
+      _latest = entry;
       _textCtrl.clear();
     });
     await _persist();
@@ -215,10 +219,7 @@ class _AkashaChronicleScreenState extends State<AkashaChronicleScreen>
       } else {
         reflection = '';
       }
-      if (reflection.isEmpty) {
-        reflection =
-            'Die KI-Antwort ist gerade nicht verfügbar. Bitte später erneut versuchen.';
-      }
+      if (reflection.isEmpty) throw const FormatException('no answer');
       if (!mounted) return;
       setState(() {
         final i = _entries.indexWhere((e) => e.id == entry.id);
@@ -228,15 +229,18 @@ class _AkashaChronicleScreenState extends State<AkashaChronicleScreen>
         }
       });
       await _persist();
-    } catch (e) {
+    } catch (_) {
       if (!mounted) return;
       setState(() {
         final i = _entries.indexWhere((e) => e.id == entry.id);
         if (i >= 0) {
-          _entries[i] = _entries[i]
-              .copyWith(reflection: wbErrorText(e), reflectionLoading: false);
+          _entries[i] = _entries[i].copyWith(reflectionLoading: false);
         }
       });
+      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
+        content: Text('Die KI antwortet gerade nicht. Dein Eintrag ist '
+            'gespeichert. Versuch es später noch einmal.'),
+      ));
     }
   }
 
@@ -249,7 +253,7 @@ class _AkashaChronicleScreenState extends State<AkashaChronicleScreen>
             title: const Text('Eintrag löschen?',
                 style: TextStyle(color: Colors.white)),
             content: const Text(
-              'Lokal entfernt — bereits gespeicherte Cloud-Einträge bleiben im Akasha-Tagebuch.',
+              'Der Eintrag verschwindet von diesem Gerät. Eine schon gespeicherte Kopie in deinem Konto bleibt.',
               style: TextStyle(color: Colors.white70, fontSize: 14),
             ),
             actions: [
@@ -267,7 +271,10 @@ class _AkashaChronicleScreenState extends State<AkashaChronicleScreen>
         ) ??
         false;
     if (ok) {
-      setState(() => _entries.removeWhere((e) => e.id == entry.id));
+      setState(() {
+        _entries.removeWhere((e) => e.id == entry.id);
+        if (_latest?.id == entry.id) _latest = null;
+      });
       await _persist();
     }
   }
@@ -318,6 +325,11 @@ class _AkashaChronicleScreenState extends State<AkashaChronicleScreen>
       slivers: [
         SliverToBoxAdapter(child: _streakMoodHeader()),
         SliverToBoxAdapter(child: _entryComposer()),
+        if (_latest case final entry?)
+          SliverPadding(
+            padding: const EdgeInsets.fromLTRB(14, 8, 14, 0),
+            sliver: SliverToBoxAdapter(child: _closingCard(entry)),
+          ),
         SliverToBoxAdapter(child: _filterRow()),
         SliverPadding(
           padding: const EdgeInsets.fromLTRB(14, 4, 14, 28),
@@ -673,6 +685,20 @@ class _AkashaChronicleScreenState extends State<AkashaChronicleScreen>
     );
   }
 
+  Widget _closingCard(_JournalEntry entry) {
+    final text = _closing[entry.category] ?? _closing['insight']!;
+    final heavy = entry.mood <= 2;
+    return SpiritForYou(
+      meaning: heavy
+          ? '${text[0]} Heute ist es eher schwer. Auch das darf hier stehen.'
+          : text[0],
+      today: heavy
+          ? 'Erzähl einem Menschen, dem du vertraust, wie es dir gerade geht.'
+          : text[1],
+      tool: text.length > 2 ? text[2] : null,
+    );
+  }
+
   Widget _emptyHint() {
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 40),
@@ -765,7 +791,7 @@ class _AkashaChronicleScreenState extends State<AkashaChronicleScreen>
                           const Icon(Icons.auto_awesome_rounded,
                               color: _gold, size: 12),
                           const SizedBox(width: 4),
-                          Text('Alchemist · Reflexion',
+                          Text('Gedanken der KI',
                               style: TextStyle(
                                   color: _gold.withValues(alpha: 0.9),
                                   fontSize: 12,
@@ -790,7 +816,7 @@ class _AkashaChronicleScreenState extends State<AkashaChronicleScreen>
                             .withValues(alpha: 0.5 + 0.3 * _glowCtrl.value),
                         size: 14),
                     const SizedBox(width: 6),
-                    Text('Alchemist reflektiert…',
+                    Text('Die KI denkt nach …',
                         style: TextStyle(
                             color: Colors.white
                                 .withValues(alpha: 0.5 + 0.3 * _glowCtrl.value),
@@ -804,7 +830,7 @@ class _AkashaChronicleScreenState extends State<AkashaChronicleScreen>
                     onPressed: () => _requestReflection(entry),
                     icon: const Icon(Icons.auto_awesome_rounded,
                         color: _gold, size: 14),
-                    label: const Text('AI-Reflexion',
+                    label: const Text('Gedanken der KI holen',
                         style: TextStyle(
                             color: _gold,
                             fontSize: 14,
@@ -891,6 +917,40 @@ class _Category {
   const _Category(this.code, this.label, this.emoji, this.color);
 }
 
+/// What the entry is good for, a step for today and a fitting tool.
+const _closing = {
+  'insight': [
+    'Du hast etwas verstanden und festgehalten. So geht es nicht verloren.',
+    'Such dir eine Kleinigkeit, die du wegen dieser Erkenntnis anders machst.',
+  ],
+  'dream': [
+    'Dein Traum ist jetzt festgehalten. Träume verblassen sonst schnell.',
+    'Schau dir die Bilder aus dem Traum in der Traumdeutung genauer an.',
+    'Traumdeutung',
+  ],
+  'meditation': [
+    'Du hast deine Stille in Worte gefasst. So merkst du, was dir guttut.',
+    'Such dir schon jetzt eine feste Zeit für morgen aus.',
+    'Meditation',
+  ],
+  'question': [
+    'Eine gute Frage darf offen bleiben. Aufgeschrieben lässt sie dich leichter los.',
+    'Lies die Frage heute Abend noch einmal und schreib den ersten Gedanken dazu auf.',
+  ],
+  'vision': [
+    'Du hast ein Bild von dem, was möglich ist.',
+    'Mach heute den kleinsten Schritt in diese Richtung, höchstens zehn Minuten.',
+  ],
+  'synchro': [
+    'Dir ist ein Zufall aufgefallen, der dir etwas bedeutet.',
+    'Frag dich, woran du gerade gedacht hast, als es passiert ist.',
+  ],
+  'gratitude': [
+    'Du hast bemerkt, was gut ist. Das tut an grauen Tagen gut.',
+    'Sag heute einem Menschen Danke, der damit zu tun hat.',
+  ],
+};
+
 const List<_Category> _categories = [
   _Category('insight', 'Erkenntnis', '💡', Color(0xFFA855F7)),
   _Category('dream', 'Traum', '🌙', Color(0xFFA855F7)),
@@ -941,7 +1001,10 @@ class _JournalEntry {
         category: j['category'] as String? ?? 'insight',
         mood: (j['mood'] as int?) ?? 3,
         text: j['text'] as String? ?? '',
-        reflection: j['reflection'] as String?,
+        // Older versions stored this error text as if it were an answer.
+        reflection: '${j['reflection']}'.startsWith('Die KI-Antwort ist gerade')
+            ? null
+            : j['reflection'] as String?,
         createdAt:
             j['createdAt'] as String? ?? DateTime.now().toIso8601String(),
       );

@@ -1,17 +1,21 @@
-// 💕 BEZIEHUNGS-NUMEROLOGIE
-//
-// Synastrie-Analyse: zwei Profile (Vorname/Nachname/Geburtsdatum) →
-// Vergleich von Lebenszahl, Schicksalszahl (Expression) und Seelenzahl.
-// Score pro Achse + Gesamt-Kompatibilität.
+// Beziehungs-Numerologie: Lebenszahl, Seelenzahl und Ausdruckszahl von zwei
+// Menschen, je mit einer Frage an beide.
 
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:weltenbibliothek/screens/energie/spirit_people_screen.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 
 import '../../../services/spirit_calculations/numerology_engine.dart';
+import '../../../services/spirit_pair.dart';
+import '../../../services/spirit_people.dart';
+import '../../../services/storage_service.dart';
+import '../../../widgets/spirit_for_you.dart';
 
 class RelationshipNumerologyScreen extends StatefulWidget {
-  const RelationshipNumerologyScreen({super.key});
+  const RelationshipNumerologyScreen({super.key, this.other});
+
+  /// Fills person B; person A is the profile.
+  final SpiritPerson? other;
 
   @override
   State<RelationshipNumerologyScreen> createState() =>
@@ -34,6 +38,31 @@ class _RelationshipNumerologyScreenState
   DateTime? _bBirth;
 
   bool _submitted = false;
+
+  @override
+  void initState() {
+    super.initState();
+    final b = widget.other;
+    if (b != null) {
+      _bFirst.text = b.firstName;
+      _bLast.text = b.lastName;
+      _bBirth = b.birthDate;
+    }
+    _prefill();
+  }
+
+  Future<void> _prefill() async {
+    final me = spiritMe(await StorageService().loadEnergieProfile());
+    if (me == null || !mounted || _aBirth != null || _aFirst.text.isNotEmpty) {
+      return;
+    }
+    setState(() {
+      _aFirst.text = me.firstName;
+      _aLast.text = me.lastName;
+      _aBirth = me.birthDate;
+      _submitted = widget.other != null && _canSubmit;
+    });
+  }
 
   Future<void> _pickDate(bool a) async {
     final picked = await showDatePicker(
@@ -61,20 +90,10 @@ class _RelationshipNumerologyScreenState
   }
 
   bool get _canSubmit =>
-      _aFirst.text.isNotEmpty &&
-      _aLast.text.isNotEmpty &&
+      _aFirst.text.trim().isNotEmpty &&
       _aBirth != null &&
-      _bFirst.text.isNotEmpty &&
-      _bLast.text.isNotEmpty &&
+      _bFirst.text.trim().isNotEmpty &&
       _bBirth != null;
-
-  // Echte numerologische Kompatibilitaets-Matrix (Verbesserung 6).
-  // Delegiert an die Engine, gewichteter Gesamtscore separat berechnet.
-  int _scoreFor(int a, int b) =>
-      NumerologyEngine.calculateTrueCompatibility(a, b);
-
-  String _descriptionFor(int a, int b) =>
-      NumerologyEngine.getCompatibilityDescription(a, b);
 
   @override
   Widget build(BuildContext context) {
@@ -103,16 +122,17 @@ class _RelationshipNumerologyScreenState
             borderRadius: BorderRadius.circular(14),
           ),
           child: const Text(
-            'Vergleicht Lebenszahl, Seelen-Drang '
-            'und Schicksal/Ausdruck zweier Profile. Beide brauchen Namen + Geburtsdatum.',
+            'Vergleicht Lebenszahl, Seelenzahl und Ausdruckszahl von zwei '
+            'Menschen. Nötig sind Vorname und Geburtsdatum. Mit dem Nachnamen '
+            'wird es genauer.',
             style: TextStyle(color: Colors.white, fontSize: 14, height: 1.5),
           ),
         ),
         const SizedBox(height: 18),
-        _personBlock('🧍 PERSON A', _aFirst, _aLast, _aBirth,
+        _personBlock('Person A', _aFirst, _aLast, _aBirth,
             () => _pickDate(true), (d) => _aBirth = d),
         const SizedBox(height: 18),
-        _personBlock('🧍 PERSON B', _bFirst, _bLast, _bBirth,
+        _personBlock('Person B', _bFirst, _bLast, _bBirth,
             () => _pickDate(false), (d) => _bBirth = d),
         const SizedBox(height: 18),
         SizedBox(
@@ -177,7 +197,7 @@ class _RelationshipNumerologyScreenState
             controller: lastCtrl,
             onChanged: (_) => setState(() {}),
             style: const TextStyle(color: Colors.white),
-            decoration: _inputDecoration('Nachname'),
+            decoration: _inputDecoration('Nachname (freiwillig)'),
           ),
           const SizedBox(height: 10),
           GestureDetector(
@@ -237,134 +257,42 @@ class _RelationshipNumerologyScreenState
     final bExpr =
         NumerologyEngine.calculateExpressionNumber(_bFirst.text, _bLast.text);
 
-    final lifeScore = _scoreFor(aLife, bLife);
-    final soulScore = _scoreFor(aSoul, bSoul);
-    final exprScore = _scoreFor(aExpr, bExpr);
-    // Gewichteter Gesamtscore: Lebenszahl 40%, Seele 35%, Ausdruck 25%
-    final overall = NumerologyEngine.calculateWeightedCompatibility(
-      lifePathA: aLife,
-      lifePathB: bLife,
-      soulA: aSoul,
-      soulB: bSoul,
-      expressionA: aExpr,
-      expressionB: bExpr,
-    );
-    // Achsen mit Score sortieren, um Staerkste / Wachstumsfeld zu finden.
-    final axes = <Map<String, dynamic>>[
-      {'label': 'Lebenszahl', 'score': lifeScore, 'a': aLife, 'b': bLife},
-      {'label': 'Seelenzahl', 'score': soulScore, 'a': aSoul, 'b': bSoul},
-      {'label': 'Ausdruckszahl', 'score': exprScore, 'a': aExpr, 'b': bExpr},
-    ]..sort((x, y) => (y['score'] as int).compareTo(x['score'] as int));
-    final strongest = axes.first;
-    final weakest = axes.last;
+    final life = pairNumberTexts(aLife, bLife)!;
 
     return ListView(
       padding: const EdgeInsets.fromLTRB(16, 16, 16, 40),
       children: [
-        Container(
-          padding: const EdgeInsets.all(20),
-          decoration: WBBoxDecoration(
-            world: WBWorld.energie,
-            gradient: RadialGradient(
-                colors: [_accent, _accent.withValues(alpha: 0.3)]),
-            borderRadius: BorderRadius.circular(20),
-            boxShadow: [
-              BoxShadow(color: _accent.withValues(alpha: 0.5), blurRadius: 24)
-            ],
-          ),
-          child: Column(
-            children: [
-              const Text('Synastrie-Score',
-                  style: TextStyle(
-                      color: Colors.white70,
-                      fontSize: 14,
-                      letterSpacing: 0,
-                      fontWeight: FontWeight.bold)),
-              const SizedBox(height: 8),
-              Text('$overall%',
-                  style: const TextStyle(
-                      color: Colors.white,
-                      fontSize: 56,
-                      fontWeight: FontWeight.w900)),
-              Text(_overallLabel(overall),
-                  style: const TextStyle(
-                      color: Colors.white,
-                      fontSize: 14,
-                      fontStyle: FontStyle.italic)),
-              const SizedBox(height: 8),
-              Text(
-                '${_aFirst.text} ❤️ ${_bFirst.text}',
-                style: const TextStyle(
-                    color: Colors.white,
-                    fontSize: 16,
-                    fontWeight: FontWeight.bold),
-              ),
-            ],
-          ),
+        PlainText(
+          '${_aFirst.text} und ${_bFirst.text}',
+          textAlign: TextAlign.center,
+          style: const TextStyle(
+              color: Colors.white, fontSize: 24, fontWeight: FontWeight.w600),
         ),
-        const SizedBox(height: 18),
-        _axisCard(
-            '🌟 Lebenszahl',
-            'Grundenergie & Lebensthema (40% Gewichtung)',
-            aLife,
+        const SizedBox(height: 16),
+        _axisCard('Lebenszahl', 'Grundthema, aus dem Geburtsdatum', aLife,
             bLife,
-            lifeScore,
-            description: _descriptionFor(aLife, bLife)),
+            ask: false),
         const SizedBox(height: 10),
-        _axisCard(
-            '💞 Seelenzahl',
-            'Innere Sehnsucht aus Vokalen (35% Gewichtung)',
-            aSoul,
-            bSoul,
-            soulScore,
-            description: _descriptionFor(aSoul, bSoul)),
-        const SizedBox(height: 10),
-        _axisCard(
-            '🎯 Ausdruckszahl',
-            'Ausdruck & Talent aus vollem Namen (25% Gewichtung)',
-            aExpr,
-            bExpr,
-            exprScore,
-            description: _descriptionFor(aExpr, bExpr)),
+        SpiritForYou(
+          meaning: life.$1,
+          today: 'Stellt euch diese Frage heute gegenseitig. Jeder antwortet '
+              'zwei Minuten, der andere hört nur zu.',
+          question: life.$2,
+          source: 'Beziehungs-Numerologie',
+        ),
         const SizedBox(height: 18),
-        // Staerkste gemeinsame Achse
-        _highlightCard(
-          icon: Icons.star_rounded,
-          accent: Color(0xFFC79AFF),
-          title: 'Stärkste Achse: ${strongest['label']}',
-          body:
-              'Wert ${strongest['score']}%. Hier zieht ihr besonders gut an einem Strang.',
-        ),
-        const SizedBox(height: 8),
-        // Wachstumsfeld
-        _highlightCard(
-          icon: Icons.trending_up_rounded,
-          accent: Colors.orangeAccent,
-          title: 'Wachstumsfeld: ${weakest['label']}',
-          body:
-              'Wert ${weakest['score']}%. Hier liegt das größte Lernpotenzial - '
-              'bewusste Kommunikation und gegenseitiges Verständnis bringen euch weiter.',
-        ),
-        const SizedBox(height: 14),
-        Container(
-          padding: const EdgeInsets.all(14),
-          decoration: WBBoxDecoration(
-            world: WBWorld.energie,
-            color: _surface,
-            borderRadius: BorderRadius.circular(12),
-            border: Border.all(color: _accent.withValues(alpha: 0.3)),
-          ),
-          child: Text(_synastryNote(lifeScore, soulScore, exprScore),
-              style: const TextStyle(
-                  color: Colors.white, fontSize: 14, height: 1.6)),
-        ),
+        _axisCard('Seelenzahl', 'Innere Wünsche, aus den Vokalen des Namens',
+            aSoul, bSoul),
+        const SizedBox(height: 10),
+        _axisCard('Ausdruckszahl', 'Talente, aus dem ganzen Namen', aExpr,
+            bExpr),
         const SizedBox(height: 18),
         SizedBox(
           height: 48,
           child: OutlinedButton.icon(
             onPressed: () => setState(() => _submitted = false),
             icon: const Icon(Icons.refresh, color: Colors.white),
-            label: const Text('Neue Synastrie',
+            label: const Text('Neuer Vergleich',
                 style: TextStyle(color: Colors.white)),
             style: OutlinedButton.styleFrom(
               side: BorderSide(color: Colors.white.withValues(alpha: 0.3)),
@@ -375,48 +303,9 @@ class _RelationshipNumerologyScreenState
     );
   }
 
-  Widget _highlightCard({
-    required IconData icon,
-    required Color accent,
-    required String title,
-    required String body,
-  }) {
-    return Container(
-      padding: const EdgeInsets.all(12),
-      decoration: WBBoxDecoration(
-        world: WBWorld.energie,
-        color: accent.withValues(alpha: 0.08),
-        borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: accent.withValues(alpha: 0.4)),
-      ),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Icon(icon, color: accent, size: 20),
-          const SizedBox(width: 10),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(title,
-                    style: TextStyle(
-                        color: accent,
-                        fontSize: 14,
-                        fontWeight: FontWeight.w800)),
-                const SizedBox(height: 4),
-                Text(body,
-                    style: const TextStyle(
-                        color: Colors.white, fontSize: 14, height: 1.4)),
-              ],
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget _axisCard(String title, String desc, int a, int b, int score,
-      {String? description}) {
+  Widget _axisCard(String title, String desc, int a, int b,
+      {bool ask = true}) {
+    final question = ask ? pairNumberTexts(a, b)?.$2 : null;
     return Container(
       padding: const EdgeInsets.all(14),
       decoration: WBBoxDecoration(
@@ -428,56 +317,34 @@ class _RelationshipNumerologyScreenState
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Row(
-            children: [
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(title,
-                        style: const TextStyle(
-                            color: Colors.white,
-                            fontSize: 14,
-                            fontWeight: FontWeight.bold)),
-                    Text(desc,
-                        style: const TextStyle(
-                            color: Colors.white70, fontSize: 14)),
-                  ],
-                ),
-              ),
-              Text('$score%',
-                  style: TextStyle(
-                      color: const Color(0xFFEE5488),
-                      fontSize: 20,
-                      fontWeight: FontWeight.bold)),
-            ],
-          ),
+          Text(title,
+              style: const TextStyle(
+                  color: Colors.white,
+                  fontSize: 16,
+                  fontWeight: FontWeight.bold)),
+          Text(desc,
+              style: const TextStyle(color: Colors.white70, fontSize: 14)),
           const SizedBox(height: 10),
           Row(children: [
-            _numberChip(a, _aFirst.text),
-            const SizedBox(width: 8),
-            const Text('↔',
-                style: TextStyle(color: Colors.white54, fontSize: 20)),
-            const SizedBox(width: 8),
-            _numberChip(b, _bFirst.text),
+            Expanded(child: _numberChip(a, _aFirst.text)),
             const SizedBox(width: 12),
-            Expanded(
-              child: ClipRRect(
-                borderRadius: BorderRadius.circular(6),
-                child: LinearProgressIndicator(
-                  value: score / 100.0,
-                  minHeight: 8,
-                  backgroundColor: Colors.white.withValues(alpha: 0.08),
-                  valueColor: const AlwaysStoppedAnimation(_accent),
-                ),
-              ),
-            ),
+            Expanded(child: _numberChip(b, _bFirst.text)),
           ]),
-          if (description != null && description.isNotEmpty) ...[
+          const SizedBox(height: 10),
+          Text(NumerologyEngine.getCompatibilityDescription(a, b),
+              style: const TextStyle(
+                  color: Colors.white, fontSize: 14, height: 1.45)),
+          if (question != null) ...[
             const SizedBox(height: 10),
-            Text(description,
+            const Text('Frage an euch',
+                style: TextStyle(
+                    color: Color(0xFFC79AFF),
+                    fontSize: 14,
+                    fontWeight: FontWeight.w600)),
+            const SizedBox(height: 2),
+            Text(question,
                 style: const TextStyle(
-                    color: Colors.white, fontSize: 14, height: 1.45)),
+                    color: Colors.white, fontSize: 16, height: 1.45)),
           ],
         ],
       ),
@@ -503,35 +370,12 @@ class _RelationshipNumerologyScreenState
                   fontWeight: FontWeight.bold)),
         ),
         const SizedBox(height: 2),
-        Text(name,
-            style: const TextStyle(color: Colors.white60, fontSize: 12),
+        PlainText(name,
+            style: const TextStyle(color: Colors.white70, fontSize: 14),
+            maxLines: 1,
             overflow: TextOverflow.ellipsis),
       ],
     );
-  }
-
-  String _overallLabel(int s) => switch (s) {
-        >= 85 => 'Seelen-Verwandtschaft',
-        >= 70 => 'Starke Resonanz',
-        >= 55 => 'Gute Basis',
-        >= 40 => 'Lernfeld füreinander',
-        _ => 'Polare Energie',
-      };
-
-  String _synastryNote(int life, int soul, int expr) {
-    final lowest = [life, soul, expr].reduce((a, b) => a < b ? a : b);
-    final highest = [life, soul, expr].reduce((a, b) => a > b ? a : b);
-    return 'Eure Verbindung ist am stärksten in der Achse mit $highest% '
-        '(${_axisName(life, soul, expr, highest)}). Reibung entsteht eher in der Achse '
-        'mit $lowest% (${_axisName(life, soul, expr, lowest)}) — '
-        'genau hier liegt das gemeinsame Wachstumsfeld. Numerologische Synastrie ist '
-        'ein Modell, kein Schicksal: Bewusstsein verändert Resonanz.';
-  }
-
-  String _axisName(int life, int soul, int expr, int target) {
-    if (life == target) return 'Lebenszahl';
-    if (soul == target) return 'Seelenzahl';
-    return 'Schicksalszahl';
   }
 
   @override

@@ -7,12 +7,15 @@ import 'dart:ui';
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 
 import '../../../data/crystal_library.dart';
+import '../../../services/crystal_match.dart';
 import '../../../services/streak_tracking_service.dart';
 import '../../../widgets/cinematic/wb_ambient_particles.dart';
 import '../../../widgets/cinematic/wb_glass_app_bar.dart';
 import '../../../widgets/cinematic/wb_vignette.dart';
 import '../../../theme/wb_cinematic_tokens.dart';
 import 'crystal_ritual_screen.dart';
+import '../../../widgets/crystal_widgets.dart';
+import '../../../widgets/spirit_for_you.dart';
 import '../../../widgets/wb/wb_emoji_icon.dart';
 
 class CrystalFinderScreen extends StatefulWidget {
@@ -24,27 +27,12 @@ class CrystalFinderScreen extends StatefulWidget {
 
 class _CrystalFinderScreenState extends State<CrystalFinderScreen> {
   int _step = 0;
-  String? _intention;
+  CrystalGoal? _goal;
   String? _chakra;
   String? _element;
+  int _page = 0;
 
   static const _accent = Color(0xFFA855F7);
-
-  // 12 thematische Intentions als erste Frage.
-  static const _intentions = <(String, String, String)>[
-    ('Beruhigung', '🌊', 'Stress, Schlaf, Geduld'),
-    ('Mut', '🔥', 'Vor Auftritten, neuen Schritten'),
-    ('Liebe', '💗', 'Selbstliebe, Beziehung, Versöhnung'),
-    ('Schutz', '🛡️', 'Vor Energien, Stress, Streit'),
-    ('Erdung', '🌳', 'Bodenständigkeit, Ruhe im Sturm'),
-    ('Klarheit', '💎', 'Entscheidungen, klares Denken'),
-    ('Wohlstand', '💰', 'Geld, Erfolg, Manifestation'),
-    ('Kreativität', '🎨', 'Bei Blockaden, vor Erschaffung'),
-    ('Heilung', '🌿', 'Körperlich oder emotional'),
-    ('Konzentration', '📚', 'Lernen, Prüfungen, Büro'),
-    ('Spiritualität', '✨', 'Meditation, höhere Verbindung'),
-    ('Loslassen', '🍂', 'Trauer, Trennung, alte Muster'),
-  ];
 
   static const _chakras = <(String, Color)>[
     ('Wurzel', Color(0xFFE53935)),
@@ -70,28 +58,6 @@ class _CrystalFinderScreenState extends State<CrystalFinderScreen> {
     StreakTrackingService().trackToolUsage('crystal_finder');
   }
 
-  List<CrystalEntry> _results() {
-    var list = crystalLibrary.toList();
-    if (_intention != null) {
-      list = list
-          .where((c) =>
-              c.intentions.any(
-                  (i) => i.toLowerCase().contains(_intention!.toLowerCase())) ||
-              c.tags.any(
-                  (t) => t.toLowerCase().contains(_intention!.toLowerCase())))
-          .toList();
-    }
-    if (_chakra != null) {
-      final pref = list.where((c) => c.chakra == _chakra).toList();
-      if (pref.isNotEmpty) list = pref;
-    }
-    if (_element != null) {
-      final pref = list.where((c) => c.element == _element).toList();
-      if (pref.isNotEmpty) list = pref;
-    }
-    return list.take(3).toList();
-  }
-
   void _next() {
     if (_step < 3) setState(() => _step++);
   }
@@ -99,7 +65,8 @@ class _CrystalFinderScreenState extends State<CrystalFinderScreen> {
   void _reset() {
     setState(() {
       _step = 0;
-      _intention = null;
+      _goal = null;
+      _page = 0;
       _chakra = null;
       _element = null;
     });
@@ -166,12 +133,12 @@ class _CrystalFinderScreenState extends State<CrystalFinderScreen> {
               crossAxisSpacing: 10,
               childAspectRatio: 1.35,
             ),
-            itemCount: _intentions.length,
+            itemCount: crystalGoals.length,
             itemBuilder: (_, i) {
-              final (label, emoji, hint) = _intentions[i];
-              final sel = _intention == label;
+              final goal = crystalGoals[i];
+              final sel = _goal == goal;
               return GestureDetector(
-                onTap: () => setState(() => _intention = label),
+                onTap: () => setState(() => _goal = goal),
                 child: AnimatedContainer(
                   duration: const Duration(milliseconds: 180),
                   padding: const EdgeInsets.all(12),
@@ -190,19 +157,20 @@ class _CrystalFinderScreenState extends State<CrystalFinderScreen> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      WBEmojiIcon(emoji, size: 22),
+                      WBEmojiIcon(goal.emoji, size: 22),
                       const SizedBox(height: 4),
-                      Text(label,
+                      Text(goal.name,
                           style: const TextStyle(
                               color: Colors.white,
                               fontSize: 14,
                               fontWeight: FontWeight.w700)),
-                      const Spacer(),
-                      Text(hint,
-                          maxLines: 2,
-                          overflow: TextOverflow.ellipsis,
-                          style: const TextStyle(
-                              color: Colors.white54, fontSize: 14)),
+                      const SizedBox(height: 4),
+                      Expanded(
+                        child: Text(goal.hint,
+                            overflow: TextOverflow.fade,
+                            style: const TextStyle(
+                                color: Colors.white54, fontSize: 14)),
+                      ),
                     ],
                   ),
                 ),
@@ -214,7 +182,7 @@ class _CrystalFinderScreenState extends State<CrystalFinderScreen> {
         SizedBox(
           width: double.infinity,
           child: ElevatedButton(
-            onPressed: _intention != null ? _next : null,
+            onPressed: _goal != null ? _next : null,
             style: ElevatedButton.styleFrom(
               backgroundColor: _accent,
               foregroundColor: Colors.white,
@@ -412,48 +380,57 @@ class _CrystalFinderScreenState extends State<CrystalFinderScreen> {
   }
 
   Widget _resultsStep() {
-    final results = _results();
-    return Column(
+    final goal = _goal!;
+    final all = rankCrystals(goal, chakra: _chakra, element: _element);
+    final pages = (all.length / 3).ceil();
+    final first = _page % pages * 3;
+    final results = all.skip(first).take(3).toList();
+    final best = results.first;
+    return ListView(
       key: const ValueKey('result'),
-      crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Row(children: [
           IconButton(
-            tooltip: 'Aktualisieren',
+            tooltip: 'Neu anfangen',
             icon: const Icon(Icons.refresh_rounded, color: Colors.white60),
             onPressed: _reset,
           ),
           const SizedBox(width: 4),
-          const Text('Deine Empfehlungen',
-              style: TextStyle(
-                  color: Colors.white,
-                  fontSize: 20,
-                  fontWeight: FontWeight.w900)),
+          const Expanded(
+            child: Text('Deine Empfehlungen',
+                style: TextStyle(
+                    color: Colors.white,
+                    fontSize: 20,
+                    fontWeight: FontWeight.w900)),
+          ),
         ]),
         const SizedBox(height: 8),
         Wrap(spacing: 6, runSpacing: 4, children: [
-          if (_intention != null) _chip(_intention!),
+          _chip(goal.name),
           if (_chakra != null) _chip(_chakra!),
           if (_element != null) _chip(_element!),
         ]),
         const SizedBox(height: 14),
-        Expanded(
-          child: results.isEmpty
-              ? const Center(
-                  child: Text(
-                      'Keine perfekte Übereinstimmung.\n'
-                      'Versuche andere Kriterien.',
-                      textAlign: TextAlign.center,
-                      style: TextStyle(color: Colors.white60)),
-                )
-              : ListView.builder(
-                  itemCount: results.length,
-                  itemBuilder: (_, i) => Padding(
-                    padding: const EdgeInsets.only(bottom: 10),
-                    child: _resultCard(results[i], i + 1),
-                  ),
-                ),
+        _resultCard(best, first + 1),
+        const SizedBox(height: 10),
+        SpiritForYou(
+          meaning: 'Du suchst ${goal.name}. ${crystalWhy(best, goal)}',
+          today: goal.step,
+          question: goal.question,
+          source: 'Kristall-Finder',
+          tool: 'Meine Kristalle',
         ),
+        for (var i = 1; i < results.length; i++) ...[
+          const SizedBox(height: 10),
+          _resultCard(results[i], first + i + 1),
+        ],
+        if (pages > 1)
+          TextButton.icon(
+            style: TextButton.styleFrom(minimumSize: const Size(0, 48)),
+            onPressed: () => setState(() => _page++),
+            icon: const Icon(Icons.refresh),
+            label: const Text('Andere passende Steine'),
+          ),
       ],
     );
   }

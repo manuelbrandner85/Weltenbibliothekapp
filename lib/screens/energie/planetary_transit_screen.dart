@@ -4,7 +4,12 @@ import 'dart:math' as math;
 
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 
+import '../../data/transit_interpretations.dart';
 import '../../services/natal_astrology_service.dart';
+import '../../services/personal_transits.dart';
+import '../../services/storage_service.dart';
+import '../../widgets/personal_transits_panel.dart';
+import '../../widgets/spirit_for_you.dart';
 import '../../widgets/wb/wb_emoji_icon.dart';
 
 // ═══════════════════════════════════════════════════════════════════════════
@@ -192,6 +197,11 @@ class _PlanetaryTransitScreenState extends State<PlanetaryTransitScreen>
   int _tabIndex = 0; // 0=Planeten, 1=Transite, 2=Energie-Prognose
   final DateTime _today = DateTime.now();
 
+  /// Null while the profile loads and without a birth date.
+  List<PersonalTransit>? _personal;
+  bool _timeKnown = false;
+  bool _loaded = false;
+
   // ── Farben ───────────────────────────────────────────────────────────────
   static const _bg = Color(0xFF070608);
   static const _card = Color(0xFF0E0C10);
@@ -259,6 +269,50 @@ class _PlanetaryTransitScreenState extends State<PlanetaryTransitScreen>
       curve: Curves.easeOutCubic,
     );
     _entryCtrl.forward();
+    _loadPersonal();
+  }
+
+  Future<void> _loadPersonal() async {
+    final profile = await StorageService().loadEnergieProfile();
+    if (!mounted) return;
+    setState(() {
+      _personal = transitsForProfile(profile, _today);
+      _timeKnown = profile != null && birthTimeKnown(profile);
+      _loaded = true;
+    });
+  }
+
+  Widget _buildPersonal() {
+    final list = _personal;
+    if (!_loaded) return const SizedBox.shrink();
+    if (list == null) {
+      return Padding(
+        padding: const EdgeInsets.only(bottom: 16),
+        child: BirthDateHint(
+          text: 'Trag es in dein Profil ein. Dann siehst du hier, was die '
+              'Planeten heute für dich bedeuten.',
+          onReturn: _loadPersonal,
+        ),
+      );
+    }
+    final demanding = transitsDemanding(list);
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 16),
+      child: Column(
+        children: [
+          PersonalTransitsPanel(transits: list, timeKnown: _timeKnown),
+          const SizedBox(height: 12),
+          SpiritForYou(
+            meaning: transitMeaning(list),
+            today: transitStep(list),
+            question: 'Wo in deinem Alltag erkennst du das wieder?',
+            source: 'Planeten & Transite',
+            tool: demanding ? 'Meditation' : null,
+            toolLabel: demanding ? 'Kurz meditieren' : null,
+          ),
+        ],
+      ),
+    );
   }
 
   @override
@@ -856,9 +910,10 @@ class _PlanetaryTransitScreenState extends State<PlanetaryTransitScreen>
     return ListView.builder(
       padding: const EdgeInsets.fromLTRB(16, 0, 16, 100),
       physics: const BouncingScrollPhysics(),
-      itemCount: planetNames.length,
+      itemCount: planetNames.length + 1,
       itemBuilder: (_, i) {
-        final name = planetNames[i];
+        if (i == 0) return _buildPersonal();
+        final name = planetNames[i - 1];
         final degree = PlanetCalculator.getPlanetDegree(name, _today);
         final sign = PlanetCalculator.getZodiacSign(degree);
         final degStr = PlanetCalculator.getDegreeInSign(degree);
@@ -1245,7 +1300,9 @@ class _PlanetaryTransitScreenState extends State<PlanetaryTransitScreen>
                   ),
                 ),
                 Text(
-                  'im $sign — Rückblick & Revision',
+                  planet == 'Merkur'
+                      ? 'im $sign. ${transitInterpretations['mercury-retro']!.body}'
+                      : 'im $sign — Rückblick & Revision',
                   style: const TextStyle(color: Colors.white54, fontSize: 14),
                 ),
               ],
@@ -1555,13 +1612,14 @@ class _PlanetaryTransitScreenState extends State<PlanetaryTransitScreen>
   }
 
   String _getHerbTip(String moonSign) {
-    if (moonSign.contains('Stier') || moonSign.contains('Jungfrau')) {
+    bool isIn(List<String> signs) => signs.any(moonSign.contains);
+    if (isIn(const ['Stier', 'Jungfrau', 'Steinbock'])) {
       return 'Erd-Kräuter: Weihrauch, Myrthe, Rosmarin';
     }
-    if (moonSign.contains('Krebs') || moonSign.contains('Fische')) {
+    if (isIn(const ['Krebs', 'Skorpion', 'Fische'])) {
       return 'Wasser-Kräuter: Kamille, Lavendel, Jasmin';
     }
-    if (moonSign.contains('Widder') || moonSign.contains('Löwe')) {
+    if (isIn(const ['Widder', 'Löwe', 'Schütze'])) {
       return 'Feuer-Kräuter: Ingwer, Kardamom, Zimt';
     }
     return 'Luft-Kräuter: Pfefferminze, Salbei, Anis';

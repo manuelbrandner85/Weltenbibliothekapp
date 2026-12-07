@@ -1,19 +1,5 @@
-// 🌟 AFFIRMATIONEN-STUDIO · AI-Generator + Tageszeit + Combo-Sets + TTS
-//
-// Hyperrealistisch-cinematic: WBGlassAppBar mit ShaderMask, 5-Layer-BG,
-// BackdropFilter-Karten.
-//
-// Features:
-// - Tageszeit-Trigger: erkennt Morgens/Mittags/Abends, Vorschlag passend
-// - 9 Kategorien (Erfolg, Liebe, Gesundheit, Spirit, Fülle, Selbstliebe,
-//   Heilung, Mut, Frieden) jeweils mit eigenem Farb-Akkord
-// - AI-Generator via Worker /api/mentor/chat (alchemist persona, 5–7
-//   personalisierte Affirmationen pro Set)
-// - Fallback auf statische Liste (SpiritToolsData) wenn Worker offline
-// - Swipe-Cards 5–7 Affirmationen pro Set
-// - TTS-Aussprache pro Karte (langsam, klar)
-// - Speichern als Combo-Set in spirit_readings (tool: 'affirmation')
-
+// Affirmations: sentences for what is on the user's mind or for a category.
+// They work offline; the AI can write others on request.
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:convert';
 import 'dart:math' as math;
@@ -27,12 +13,15 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../../config/api_config.dart';
 import '../../../core/storage/unified_storage_service.dart';
+import '../../../data/spirit_practice.dart';
 import '../../../services/spirit_reading_service.dart';
 import '../../../theme/wb_cinematic_tokens.dart';
 import '../../../widgets/cinematic/wb_ambient_particles.dart';
 import '../../../widgets/cinematic/wb_glass_app_bar.dart';
 import '../../../widgets/cinematic/wb_vignette.dart';
+import '../../../widgets/spirit_for_you.dart';
 import '../../../widgets/wb/wb_emoji_icon.dart';
+import '../../../widgets/wb/wb_panel.dart';
 
 class AffirmationsStudioScreen extends StatefulWidget {
   const AffirmationsStudioScreen({super.key});
@@ -42,8 +31,7 @@ class AffirmationsStudioScreen extends StatefulWidget {
       _AffirmationsStudioScreenState();
 }
 
-class _AffirmationsStudioScreenState extends State<AffirmationsStudioScreen>
-    with TickerProviderStateMixin {
+class _AffirmationsStudioScreenState extends State<AffirmationsStudioScreen> {
   static const Color _bgDark = Color(0xFF070608);
 
   /// Theme-aware background. Light-Mode liefert helle `context.wb.bgVoid`,
@@ -57,15 +45,22 @@ class _AffirmationsStudioScreenState extends State<AffirmationsStudioScreen>
 
   late final FlutterTts _tts;
   late final PageController _pageCtrl;
-  late final AnimationController _glowCtrl;
 
   _Category _selected = _categories[0];
   List<String> _affirmations = [];
   int _currentIndex = 0;
   bool _generating = false;
   bool _speakingIndex = false;
-  String? _error;
   bool _aiUsed = false; // true wenn Worker geantwortet hat
+
+  final TextEditingController _concern = TextEditingController();
+
+  /// Found in the typed text; null = the sentences belong to [_selected].
+  AffirmationTopic? _topic;
+
+  /// Something was typed, but no topic fits it.
+  bool _noTopic = false;
+  bool _needsHelp = false;
 
   @override
   void initState() {
@@ -73,18 +68,16 @@ class _AffirmationsStudioScreenState extends State<AffirmationsStudioScreen>
     _tts = FlutterTts();
     _setupTts();
     _pageCtrl = PageController();
-    _glowCtrl = AnimationController(
-      vsync: this,
-      duration: const Duration(seconds: 4),
-    )..repeat(reverse: true);
+
     _autoSelectByTime();
   }
 
   @override
   void dispose() {
     _tts.stop();
+    _concern.dispose();
     _pageCtrl.dispose();
-    _glowCtrl.dispose();
+
     super.dispose();
   }
 
@@ -118,16 +111,39 @@ class _AffirmationsStudioScreenState extends State<AffirmationsStudioScreen>
     return 'Stille Stunde';
   }
 
-  Future<void> _generate() async {
-    HapticFeedback.mediumImpact();
+  /// Sentences for [concern], or for the chosen category if it is empty.
+  void _show(String concern) {
+    FocusScope.of(context).unfocus();
+    final help = needsHelpNow(concern);
+    final topics = affirmationsFor(concern);
+    final sentences = topics.isEmpty
+        ? ([..._selected.staticAffirmations]..shuffle(math.Random()))
+        : [for (final t in topics) ...t.sentences];
     setState(() {
-      _generating = true;
-      _error = null;
-      _affirmations = [];
-      _currentIndex = 0;
+      _needsHelp = help;
+      _topic = topics.isEmpty ? null : topics.first;
+      _noTopic = concern.isNotEmpty && topics.isEmpty;
       _aiUsed = false;
     });
-    // Versuch 1: AI über Worker
+    _setSentences(help ? [] : sentences.take(6).toList());
+  }
+
+  void _setSentences(List<String> sentences) {
+    _tts.stop();
+    setState(() {
+      _affirmations = sentences;
+      _currentIndex = 0;
+      _speakingIndex = false;
+    });
+    if (_pageCtrl.hasClients) _pageCtrl.jumpToPage(0);
+  }
+
+  Future<void> _generate() async {
+    HapticFeedback.mediumImpact();
+    final concern = _concern.text.trim();
+    _show(concern);
+    if (_needsHelp) return;
+    setState(() => _generating = true);
     try {
       final token =
           Supabase.instance.client.auth.currentSession?.accessToken ?? '';
@@ -140,8 +156,10 @@ class _AffirmationsStudioScreenState extends State<AffirmationsStudioScreen>
             },
             body: jsonEncode({
               'personality': 'alchemist',
-              'message': 'Erschaffe 6 kraftvolle deutsche Affirmationen im Bereich "${_selected.label}" '
-                  '(${_selected.code}). Jede Affirmation ist 1 Satz, beginnt mit "Ich". '
+              'message': 'Schreibe 6 deutsche Affirmationen '
+                  '${concern.isEmpty ? 'im Bereich "${_selected.label}"' : 'für einen Menschen, den das beschäftigt: "$concern"'}. '
+                  'Sie sind freundlich, glaubhaft und versprechen keine Heilung. '
+                  'Jede Affirmation ist 1 Satz, beginnt mit "Ich". '
                   'Verwende Gegenwartsform. Kein Disclaimer, keine Einleitung, '
                   'nur die 6 Sätze nummeriert 1. bis 6., jeweils auf einer Zeile.',
               'world': 'energie',
@@ -158,28 +176,24 @@ class _AffirmationsStudioScreenState extends State<AffirmationsStudioScreen>
             '') as String;
         final parsed = _parseAffirmations(answer);
         if (parsed.length >= 3) {
-          if (mounted) {
-            setState(() {
-              _affirmations = parsed;
-              _aiUsed = true;
-              _generating = false;
-            });
-          }
+          if (!mounted) return;
+          _setSentences(parsed);
+          setState(() {
+            _aiUsed = true;
+            _generating = false;
+          });
           return;
         }
       }
-    } catch (e) {
-      // fall through to static
+    } catch (_) {
+      // The sentences already shown stay.
     }
-    // Fallback: statisch
-    final list = [..._selected.staticAffirmations]..shuffle(math.Random());
-    if (mounted) {
-      setState(() {
-        _affirmations = list.take(6).toList();
-        _aiUsed = false;
-        _generating = false;
-      });
-    }
+    if (!mounted) return;
+    setState(() => _generating = false);
+    ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
+      content: Text('Die KI antwortet gerade nicht. Diese Sätze sind aus der '
+          'App.'),
+    ));
   }
 
   List<String> _parseAffirmations(String text) {
@@ -217,11 +231,12 @@ class _AffirmationsStudioScreenState extends State<AffirmationsStudioScreen>
       username: username,
       tool: 'affirmation',
       summary:
-          '${_selected.emoji} ${_selected.label} · ${_affirmations.length} Affirmationen',
+          '${_selected.emoji} ${_topic?.label ?? _selected.label} · ${_affirmations.length} Affirmationen',
       result: {
         'category_code': _selected.code,
         'category_label': _selected.label,
         'affirmations': _affirmations,
+        if (_topic != null) 'topic': _topic!.label,
         'ai_used': _aiUsed,
         'time_of_day': _greeting(),
       },
@@ -281,23 +296,61 @@ class _AffirmationsStudioScreenState extends State<AffirmationsStudioScreen>
 
           // Layer 4: Content
           SafeArea(
-            child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 14),
-              child: Column(
-                children: [
-                  const SizedBox(height: 4),
-                  _greetingCard(),
-                  const SizedBox(height: 12),
-                  _categoryPicker(),
-                  const SizedBox(height: 14),
-                  Expanded(
-                    child: hasResults ? _affirmationCards() : _idleState(),
+            child: ListView(
+              padding: const EdgeInsets.fromLTRB(14, 4, 14, 24),
+              children: [
+                _greetingCard(),
+                const SizedBox(height: 14),
+                TextField(
+                  controller: _concern,
+                  maxLength: 200,
+                  minLines: 1,
+                  maxLines: 3,
+                  style: const TextStyle(color: Colors.white, fontSize: 16),
+                  decoration: const InputDecoration(
+                    labelText: 'Was beschäftigt dich?',
+                    hintText: 'Zum Beispiel: Streit mit meiner Schwester',
+                    counterText: '',
                   ),
-                  const SizedBox(height: 8),
-                  _generateButton(),
-                  const SizedBox(height: 12),
-                ],
-              ),
+                ),
+                const SizedBox(height: 12),
+                _showButton(),
+                TextButton(
+                  onPressed: _generating ? null : _generate,
+                  child: Text(
+                    _generating
+                        ? 'Die KI schreibt …'
+                        : 'Von der KI schreiben lassen',
+                    style: const TextStyle(color: _gold, fontSize: 16),
+                  ),
+                ),
+                const SizedBox(height: 6),
+                const Text(
+                  'Oder wähl einen Bereich',
+                  style: TextStyle(color: Colors.white70, fontSize: 16),
+                ),
+                const SizedBox(height: 8),
+                _categoryPicker(),
+                const SizedBox(height: 14),
+                if (_needsHelp)
+                  WBPanel(
+                    world: WBWorld.energie,
+                    child: SelectableText(
+                      helpNowText,
+                      style: const TextStyle(
+                        color: Color(0xFFF3ECE0),
+                        fontSize: 16,
+                        height: 1.5,
+                      ),
+                    ),
+                  )
+                else if (hasResults) ...[
+                  _affirmationCards(),
+                  const SizedBox(height: 16),
+                  _forYou(),
+                ] else
+                  _idleState(),
+              ],
             ),
           ),
 
@@ -305,6 +358,29 @@ class _AffirmationsStudioScreenState extends State<AffirmationsStudioScreen>
           const IgnorePointer(child: WBVignette()),
         ],
       ),
+    );
+  }
+
+  Widget _forYou() {
+    final topic = _topic;
+    return SpiritForYou(
+      meaning: [
+        if (topic != null)
+          'Dein Thema ist gerade: ${topic.label}.'
+        else if (_noTopic && !_aiUsed)
+          'Zu deinen Worten habe ich kein Thema gefunden. Das sind Sätze aus '
+              '„${_selected.label}“.'
+        else if (!_noTopic)
+          'Du hast „${_selected.label}“ gewählt.',
+        'Nimm den Satz, den du dir am ehesten glaubst.',
+      ].join(' '),
+      today: topic?.today ??
+          'Sag deinen Satz heute dreimal laut: jetzt, am Mittag und vor dem '
+              'Schlafen.',
+      question: 'Welcher Satz passt zu dir, und warum?',
+      source: 'Affirmationen',
+      tool: 'Voice-Affirmation',
+      toolLabel: 'Selbst aufnehmen',
     );
   }
 
@@ -331,7 +407,7 @@ class _AffirmationsStudioScreenState extends State<AffirmationsStudioScreen>
                   Text(_greeting(),
                       style: TextStyle(
                           color: _gold.withValues(alpha: 0.9),
-                          fontSize: 12,
+                          fontSize: 14,
                           letterSpacing: 0,
                           fontWeight: FontWeight.w700)),
                   Text(_selected.label,
@@ -355,10 +431,10 @@ class _AffirmationsStudioScreenState extends State<AffirmationsStudioScreen>
                 child: const Row(mainAxisSize: MainAxisSize.min, children: [
                   Icon(Icons.auto_awesome, color: Colors.white, size: 11),
                   SizedBox(width: 3),
-                  Text('AI',
+                  Text('KI',
                       style: TextStyle(
                           color: Colors.white,
-                          fontSize: 12,
+                          fontSize: 14,
                           fontWeight: FontWeight.bold)),
                 ]),
               ),
@@ -370,7 +446,7 @@ class _AffirmationsStudioScreenState extends State<AffirmationsStudioScreen>
 
   Widget _categoryPicker() {
     return SizedBox(
-      height: 88,
+      height: 48 + MediaQuery.textScalerOf(context).scale(44),
       child: ListView.builder(
         scrollDirection: Axis.horizontal,
         itemCount: _categories.length,
@@ -380,17 +456,16 @@ class _AffirmationsStudioScreenState extends State<AffirmationsStudioScreen>
           return Padding(
             padding: const EdgeInsets.symmetric(horizontal: 4),
             child: GestureDetector(
-              onTap: () {
-                HapticFeedback.selectionClick();
-                setState(() {
-                  _selected = c;
-                  _affirmations = [];
-                  _aiUsed = false;
-                });
-              },
+              onTap: _generating
+                  ? null
+                  : () {
+                      HapticFeedback.selectionClick();
+                      _selected = c;
+                      _show('');
+                    },
               child: AnimatedContainer(
                 duration: const Duration(milliseconds: 250),
-                width: 80,
+                width: 100,
                 decoration: WBBoxDecoration(
                   world: WBWorld.energie,
                   gradient: sel
@@ -424,9 +499,8 @@ class _AffirmationsStudioScreenState extends State<AffirmationsStudioScreen>
                       child: Text(c.label,
                           style: TextStyle(
                               color: sel ? Colors.white : Colors.white70,
-                              fontSize: 12,
-                              fontWeight: FontWeight.w700,
-                              letterSpacing: 0.3),
+                              fontSize: 14,
+                              fontWeight: FontWeight.w700),
                           textAlign: TextAlign.center,
                           maxLines: 2,
                           overflow: TextOverflow.ellipsis),
@@ -442,48 +516,6 @@ class _AffirmationsStudioScreenState extends State<AffirmationsStudioScreen>
   }
 
   Widget _idleState() {
-    if (_generating) {
-      return Center(
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            AnimatedBuilder(
-              animation: _glowCtrl,
-              builder: (_, __) {
-                return Container(
-                  width: 100,
-                  height: 100,
-                  decoration: WBBoxDecoration(
-                    shape: BoxShape.circle,
-                    gradient: RadialGradient(
-                      colors: [
-                        _selected.primary
-                            .withValues(alpha: 0.4 + 0.4 * _glowCtrl.value),
-                        Colors.transparent,
-                      ],
-                    ),
-                  ),
-                  child: Center(
-                    child: Icon(Icons.auto_awesome,
-                        color: _gold, size: 40 + 10 * _glowCtrl.value),
-                  ),
-                );
-              },
-            ),
-            const SizedBox(height: 20),
-            Text('Affirmationen werden erschaffen…',
-                style: TextStyle(
-                    color: Colors.white.withValues(alpha: 0.8), fontSize: 14)),
-            const SizedBox(height: 6),
-            const Text('Der Alchemist destilliert deine Kraft-Sätze',
-                style: TextStyle(
-                    color: Colors.white38,
-                    fontSize: 14,
-                    fontStyle: FontStyle.italic)),
-          ],
-        ),
-      );
-    }
     return Center(
       child: Padding(
         padding: const EdgeInsets.all(20),
@@ -502,16 +534,11 @@ class _AffirmationsStudioScreenState extends State<AffirmationsStudioScreen>
                 textAlign: TextAlign.center),
             const SizedBox(height: 12),
             const Text(
-                'Tippe unten "Generieren" für 6 Sätze,\ndie zu dir passen.',
+                'Schreib oben ein paar Worte. Du bekommst Sätze, die dazu '
+                'passen.',
                 style:
-                    TextStyle(color: Colors.white54, fontSize: 14, height: 1.5),
+                    TextStyle(color: Colors.white70, fontSize: 14, height: 1.5),
                 textAlign: TextAlign.center),
-            if (_error != null) ...[
-              const SizedBox(height: 12),
-              Text(_error!,
-                  style: const TextStyle(color: Colors.redAccent, fontSize: 14),
-                  textAlign: TextAlign.center),
-            ],
           ],
         ),
       ),
@@ -521,14 +548,18 @@ class _AffirmationsStudioScreenState extends State<AffirmationsStudioScreen>
   Widget _affirmationCards() {
     return Column(
       children: [
-        Expanded(
+        SizedBox(
+          height: 380,
           child: PageView.builder(
             controller: _pageCtrl,
             itemCount: _affirmations.length,
             onPageChanged: (i) {
               HapticFeedback.selectionClick();
-              setState(() => _currentIndex = i);
               _tts.stop();
+              setState(() {
+                _currentIndex = i;
+                _speakingIndex = false;
+              });
             },
             itemBuilder: (_, i) {
               final selected = i == _currentIndex;
@@ -571,7 +602,7 @@ class _AffirmationsStudioScreenState extends State<AffirmationsStudioScreen>
                             Text('${i + 1} / ${_affirmations.length}',
                                 style: TextStyle(
                                     color: _gold.withValues(alpha: 0.7),
-                                    fontSize: 12,
+                                    fontSize: 14,
                                     letterSpacing: 0,
                                     fontWeight: FontWeight.w700)),
                             const SizedBox(height: 22),
@@ -580,15 +611,17 @@ class _AffirmationsStudioScreenState extends State<AffirmationsStudioScreen>
                             const SizedBox(height: 14),
                             Expanded(
                               child: Center(
-                                child: SelectableText(
-                                  _affirmations[i],
-                                  style: const TextStyle(
-                                    color: Colors.white,
-                                    fontSize: 20,
-                                    fontWeight: FontWeight.w600,
-                                    height: 1.55,
+                                child: SingleChildScrollView(
+                                  child: SelectableText(
+                                    _affirmations[i],
+                                    style: const TextStyle(
+                                      color: Colors.white,
+                                      fontSize: 20,
+                                      fontWeight: FontWeight.w600,
+                                      height: 1.55,
+                                    ),
+                                    textAlign: TextAlign.center,
                                   ),
-                                  textAlign: TextAlign.center,
                                 ),
                               ),
                             ),
@@ -668,39 +701,18 @@ class _AffirmationsStudioScreenState extends State<AffirmationsStudioScreen>
     );
   }
 
-  Widget _generateButton() {
-    return SizedBox(
-      height: 52,
-      width: double.infinity,
-      child: ElevatedButton.icon(
-        onPressed: _generating ? null : _generate,
-        icon: _generating
-            ? const SizedBox(
-                width: 20,
-                height: 20,
-                child: CircularProgressIndicator(
-                    strokeWidth: 2, color: Colors.white))
-            : const Icon(Icons.auto_awesome_rounded),
-        label: Text(
-          _generating
-              ? 'Generiere…'
-              : _affirmations.isEmpty
-                  ? 'AFFIRMATIONEN GENERIEREN'
-                  : 'NEUES SET GENERIEREN',
-          style: const TextStyle(
-              fontSize: 14, fontWeight: FontWeight.bold, letterSpacing: 0),
-        ),
-        style: ElevatedButton.styleFrom(
-          backgroundColor: _selected.primary,
-          foregroundColor: Colors.white,
-          shape: WBSlabShape(borderRadius: BorderRadius.circular(14)),
-          elevation: 0,
-        ),
+  Widget _showButton() {
+    return FilledButton(
+      onPressed: _generating ? null : () => _show(_concern.text.trim()),
+      style: FilledButton.styleFrom(
+        minimumSize: const Size.fromHeight(52),
+        backgroundColor: const Color(0xFFA855F7),
+        foregroundColor: Colors.white,
       ),
+      child: const Text('Passende Sätze zeigen', style: TextStyle(fontSize: 16)),
     );
   }
 }
-
 // ── Kategorien (9 mit eigenem Farb-Akkord) ──────────────────────────────────
 class _Category {
   final String code;

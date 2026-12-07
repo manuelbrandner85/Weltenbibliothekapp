@@ -9,7 +9,9 @@ import 'calculators/chakra_calculator_screen.dart';
 import 'chakra_scan_screen.dart';
 import 'chakra_history_screen.dart';
 import '../../data/chakra_program_7.dart';
+import '../../services/spirit_self.dart';
 import '../../widgets/lesson_series_screen.dart';
+import '../../widgets/spirit_for_you.dart';
 import '../../widgets/wb/wb_emoji_icon.dart';
 
 /// Intuitiver Einstiegs-Screen fuer das gesamte Chakren-System.
@@ -187,6 +189,14 @@ class _ChakraHubScreenState extends State<ChakraHubScreen>
       curve: Curves.easeOutCubic,
     );
     _entryCtrl.forward();
+    _loadScan();
+  }
+
+  ChakraScan? _scan;
+
+  Future<void> _loadScan() async {
+    final scan = await loadLatestChakraScan();
+    if (mounted) setState(() => _scan = scan);
   }
 
   @override
@@ -197,9 +207,11 @@ class _ChakraHubScreenState extends State<ChakraHubScreen>
     super.dispose();
   }
 
-  void _openScreen(Widget screen) {
+  Future<void> _openScreen(Widget screen) async {
     HapticFeedback.lightImpact();
-    Navigator.push(context, MaterialPageRoute(builder: (_) => screen));
+    await Navigator.push(
+        context, MaterialPageRoute<void>(builder: (_) => screen));
+    if (mounted) await _loadScan();
   }
 
   void _open7DayProgram() {
@@ -294,6 +306,19 @@ class _ChakraHubScreenState extends State<ChakraHubScreen>
                     ),
                     SliverToBoxAdapter(child: _buildBodyDiagram()),
                     SliverToBoxAdapter(child: _buildQuickActions()),
+                    if (_scan != null)
+                      SliverToBoxAdapter(
+                        child: Padding(
+                          padding: const EdgeInsets.fromLTRB(20, 16, 20, 0),
+                          child: SpiritForYou(
+                            meaning: 'Dein letzter Scan: ${_scan!.meaning}',
+                            today: _scan!.help.today,
+                            question: _scan!.help.question,
+                            source: 'Chakren',
+                            tool: _scan!.help.tool,
+                          ),
+                        ),
+                      ),
                     SliverToBoxAdapter(
                       child: Padding(
                         padding: const EdgeInsets.fromLTRB(20, 24, 20, 8),
@@ -393,7 +418,7 @@ class _ChakraHubScreenState extends State<ChakraHubScreen>
             index: 1,
             emoji: '🔢',
             label: 'Chakra-Analyse',
-            subtitle: 'Numerologie',
+            subtitle: 'Dein letzter Scan',
             color: const Color(0xFFA855F7),
             onTap: () => _openScreen(const ChakraCalculatorScreen()),
           ),

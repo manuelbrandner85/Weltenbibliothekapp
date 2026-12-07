@@ -5,7 +5,8 @@
 // Quadrat, Sextil) zwischen Planeten.
 //
 // Optional: Transit-Overlay (heutige Planetenpositionen als zweiter Ring).
-// Eingabe: Datum/Zeit/Ort. Math via NatalAstrology Service (existiert).
+// A tap on a planet opens its meaning. Lexicon, saved charts and charts for
+// other people live in NatalChartToolScreen, linked at the end.
 
 import 'package:weltenbibliothek/widgets/wb/wb_remote_picture.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
@@ -16,7 +17,11 @@ import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 import 'package:flutter/services.dart';
 
 import '../../../core/storage/unified_storage_service.dart';
+import '../../../data/astrology_houses.dart';
+import '../../../data/spirit_tables.dart';
+import '../../../services/birth_chart_texts.dart';
 import '../../../services/natal_astrology_service.dart';
+import '../../../services/personal_transits.dart';
 import '../../../services/spirit_reading_service.dart';
 import '../../../services/storage_service.dart';
 import '../../../services/timezone_helper.dart';
@@ -24,6 +29,11 @@ import '../../../theme/wb_cinematic_tokens.dart';
 import '../../../widgets/cinematic/wb_ambient_particles.dart';
 import '../../../widgets/cinematic/wb_glass_app_bar.dart';
 import '../../../widgets/cinematic/wb_vignette.dart';
+import '../../../widgets/personal_transits_panel.dart';
+import '../../../widgets/spirit_for_you.dart';
+import '../../../widgets/wb/wb_panel.dart';
+import '../../../widgets/wb/wb_world_home.dart';
+import 'natal_chart_tool_screen.dart';
 
 class BirthChart360Screen extends StatefulWidget {
   const BirthChart360Screen({super.key});
@@ -46,13 +56,22 @@ class _BirthChart360ScreenState extends State<BirthChart360Screen>
   static const Color _accent = Color(0xFFA855F7);
   static const Color _gold = Color(0xFFC79AFF);
 
-  DateTime _birthDate = DateTime(1990, 6, 21, 12, 0);
+  /// Local time at the birth place, noon without a birth time.
+  DateTime? _birthDate;
+  bool _loaded = false;
   // v95: Geburtsort-Koordinaten fuer Haeuser-Berechnung
   double? _profileLat;
   double? _profileLng;
   double? _profileOffset;
   bool _hasTime = true;
   NatalChartResult? _chart;
+  List<PersonalTransit> _today = const [];
+
+  /// Signs in which each planet can stand, see [possibleSigns].
+  Map<String, List<int>> _signs = const {};
+
+  /// Only with birth time and place.
+  Map<String, dynamic>? _houses;
   NatalChartResult? _transit;
   bool _showTransits = false;
 
@@ -68,26 +87,14 @@ class _BirthChart360ScreenState extends State<BirthChart360Screen>
 
   Future<void> _prefillFromProfile() async {
     final p = (await StorageService().loadEnergieProfile())?.forCalculation;
-    if (p == null || !mounted) return;
-    final bd = p.birthDate;
-    int h = 12, m = 0;
-    if (p.birthTime != null &&
-        p.birthTime!.contains(':') &&
-        !p.birthTimeUnknown) {
-      final parts = p.birthTime!.split(':');
-      h = int.tryParse(parts[0]) ?? 12;
-      m = int.tryParse(parts[1]) ?? 0;
-      _hasTime = true;
-    } else {
-      _hasTime = false;
-    }
-    setState(() {
-      _birthDate = DateTime(bd.year, bd.month, bd.day, h, m);
-      _profileLat = p.birthLatitude;
-      _profileLng = p.birthLongitude;
-      _profileOffset = p.timezoneOffsetHours;
-    });
-    // Auto-compute sobald Profil-Daten da sind
+    if (!mounted) return;
+    setState(() => _loaded = true);
+    if (p == null) return;
+    _birthDate = birthLocal(p);
+    _hasTime = birthTimeKnown(p);
+    _profileLat = p.birthLatitude;
+    _profileLng = p.birthLongitude;
+    _profileOffset = p.timezoneOffsetHours;
     _compute();
   }
 
@@ -97,11 +104,43 @@ class _BirthChart360ScreenState extends State<BirthChart360Screen>
     super.dispose();
   }
 
+  Future<TimeOfDay?> _askTime() => showTimePicker(
+        context: context,
+        helpText: 'Uhrzeit der Geburt',
+        initialTime:
+            TimeOfDay.fromDateTime(_birthDate ?? DateTime(1990, 1, 1, 12)),
+        builder: (ctx, child) => Theme(
+          data: Theme.of(ctx).copyWith(
+            colorScheme: const ColorScheme.dark(
+                primary: _accent, onPrimary: Colors.white),
+          ),
+          child: child!,
+        ),
+      );
+
+  void _setBirth(DateTime day, TimeOfDay? time) {
+    _hasTime = time != null;
+    _birthDate = DateTime(
+        day.year, day.month, day.day, time?.hour ?? 12, time?.minute ?? 0);
+    _compute();
+  }
+
+  Future<void> _switchTime(bool on) async {
+    final day = _birthDate;
+    if (day == null) {
+      setState(() => _hasTime = on);
+      return;
+    }
+    final time = on ? await _askTime() : null;
+    if (!mounted || (on && time == null)) return;
+    _setBirth(day, time);
+  }
+
   Future<void> _pickDate() async {
     HapticFeedback.selectionClick();
     final d = await showDatePicker(
       context: context,
-      initialDate: _birthDate,
+      initialDate: _birthDate ?? DateTime(1990),
       firstDate: DateTime(1900),
       lastDate: DateTime.now(),
       builder: (ctx, child) => Theme(
@@ -112,33 +151,14 @@ class _BirthChart360ScreenState extends State<BirthChart360Screen>
         child: child!,
       ),
     );
-    if (d == null) return;
+    if (d == null || !mounted) return;
+    final time = _hasTime ? await _askTime() : null;
     if (!mounted) return;
-    if (_hasTime) {
-      final t = await showTimePicker(
-        context: context,
-        initialTime: TimeOfDay.fromDateTime(_birthDate),
-        builder: (ctx, child) => Theme(
-          data: Theme.of(ctx).copyWith(
-            colorScheme: const ColorScheme.dark(
-                primary: _accent, onPrimary: Colors.white),
-          ),
-          child: child!,
-        ),
-      );
-      if (t != null) {
-        _birthDate = DateTime(d.year, d.month, d.day, t.hour, t.minute);
-      } else {
-        _birthDate = DateTime(d.year, d.month, d.day, 12, 0);
-      }
-    } else {
-      _birthDate = DateTime(d.year, d.month, d.day, 12, 0);
-    }
-    setState(() {});
+    _setBirth(d, time);
   }
 
   DateTime get _birthUtc => TimezoneHelper.birthMomentUtc(
-        local: _birthDate,
+        local: _birthDate!,
         latitude: _profileLat,
         longitude: _profileLng,
         storedOffsetHours: _profileOffset,
@@ -150,8 +170,25 @@ class _BirthChart360ScreenState extends State<BirthChart360Screen>
     final chart = NatalAstrology.compute(birthDateUtc: birth);
     final transit =
         NatalAstrology.compute(birthDateUtc: DateTime.now().toUtc());
+    final lat = _profileLat;
+    final lng = _profileLng;
     setState(() {
       _chart = chart;
+      _today = personalTransits(
+        birthUtc: birth,
+        timeKnown: _hasTime,
+        latitude: lat,
+        longitude: lng,
+        now: DateTime.now(),
+      );
+      _signs = {
+        for (final p in kPlanetNames)
+          p: possibleSigns(p, birth, timeKnown: _hasTime),
+      };
+      _houses = _hasTime && lat != null && lng != null
+          ? NatalAstrology.calculateHouses(
+              birthDateUtc: birth, latitude: lat, longitude: lng)
+          : null;
       _transit = transit;
     });
     _wheelCtrl.forward(from: 0);
@@ -166,9 +203,9 @@ class _BirthChart360ScreenState extends State<BirthChart360Screen>
       username: username,
       tool: 'birth_chart',
       summary:
-          '♓ ${_fmt(_birthDate)} · Sonne in ${_signName(_chart!.planets["sun"]!.sign)}',
+          '♓ $_birthText · Sonne in ${kZodiacSigns[_chart!.planets["sun"]!.sign]}',
       result: {
-        'birth_date': _birthDate.toIso8601String(),
+        'birth_date': _birthDate!.toIso8601String(),
         'planets': _chart!.planets.map((k, v) => MapEntry(k, v.toJson())),
       },
     );
@@ -181,70 +218,22 @@ class _BirthChart360ScreenState extends State<BirthChart360Screen>
     ));
   }
 
-  String _signName(int s) => const [
-        'Widder',
-        'Stier',
-        'Zwilling',
-        'Krebs',
-        'Löwe',
-        'Jungfrau',
-        'Waage',
-        'Skorpion',
-        'Schütze',
-        'Steinbock',
-        'Wassermann',
-        'Fische'
-      ][s % 12];
-
-  String _signGlyph(int s) => const [
-        '♈',
-        '♉',
-        '♊',
-        '♋',
-        '♌',
-        '♍',
-        '♎',
-        '♏',
-        '♐',
-        '♑',
-        '♒',
-        '♓'
-      ][s % 12];
-
-  String _planetGlyph(String p) =>
-      const {
-        'sun': '☉',
-        'moon': '☽',
-        'mercury': '☿',
-        'venus': '♀',
-        'mars': '♂',
-        'jupiter': '♃',
-        'saturn': '♄',
-        'uranus': '♅',
-        'neptune': '♆',
-        'pluto': '♇',
-      }[p] ??
-      '○';
-
-  String _planetLabel(String p) =>
-      const {
-        'sun': 'Sonne',
-        'moon': 'Mond',
-        'mercury': 'Merkur',
-        'venus': 'Venus',
-        'mars': 'Mars',
-        'jupiter': 'Jupiter',
-        'saturn': 'Saturn',
-        'uranus': 'Uranus',
-        'neptune': 'Neptun',
-        'pluto': 'Pluto',
-      }[p] ??
-      p;
-
-  String _fmt(DateTime dt) {
-    final d = dt.toLocal();
-    return '${d.day.toString().padLeft(2, '0')}.${d.month.toString().padLeft(2, '0')}.${d.year} ${d.hour.toString().padLeft(2, '0')}:${d.minute.toString().padLeft(2, '0')}';
+  String get _birthText {
+    final b = _birthDate;
+    if (b == null) return 'Geburtsdatum wählen';
+    String two(int n) => n.toString().padLeft(2, '0');
+    return '${two(b.day)}.${two(b.month)}.${b.year}'
+        '${_hasTime ? ' ${two(b.hour)}:${two(b.minute)}' : ''}';
   }
+
+  int? get _moonSign => _hasTime ? _chart!.planets['moon']!.sign : null;
+
+  /// "Stier", or "Stier oder Zwillinge" when the birth time is missing.
+  String _signText(String planet) =>
+      _signs[planet]!.map((s) => kZodiacSigns[s]).join(' oder ');
+
+  Map<String, int> get _planetHouses =>
+      (_houses?['planetHouses'] as Map?)?.cast<String, int>() ?? const {};
 
   @override
   Widget build(BuildContext context) {
@@ -298,16 +287,41 @@ class _BirthChart360ScreenState extends State<BirthChart360Screen>
             child: SingleChildScrollView(
               padding: const EdgeInsets.fromLTRB(14, 8, 14, 24),
               child: Column(children: [
+                if (_chart != null) ...[
+                  PersonalTransitsPanel(transits: _today, timeKnown: _hasTime),
+                  const SizedBox(height: 12),
+                ] else if (_loaded) ...[
+                  BirthDateHint(
+                    text: 'Trag es in dein Profil ein, dann ist dein Horoskop '
+                        'immer gleich da. Oder wähle unten ein Datum.',
+                    onReturn: _prefillFromProfile,
+                  ),
+                  const SizedBox(height: 12),
+                ],
                 _birthDateCard(),
                 const SizedBox(height: 12),
                 if (_chart != null) ...[
                   _chartWheel(),
                   const SizedBox(height: 14),
+                  SpiritForYou(
+                    meaning: natalMeaning(
+                      _chart!.planets['sun']!.sign,
+                      moon: _moonSign,
+                      ascendant:
+                          (_houses?['ascendant'] as PlanetPosition?)?.sign,
+                    ),
+                    today: natalStep(_chart!.planets['sun']!.sign,
+                        moon: _moonSign),
+                    question: natalQuestion,
+                    source: 'Geburtshoroskop',
+                  ),
+                  const SizedBox(height: 14),
                   _planetTable(),
                   const SizedBox(height: 14),
                   _housesCard(),
-                ] else
-                  _emptyState(),
+                  const SizedBox(height: 14),
+                ],
+                _linksPanel(),
               ]),
             ),
           ),
@@ -315,6 +329,119 @@ class _BirthChart360ScreenState extends State<BirthChart360Screen>
         ],
       ),
     );
+  }
+
+  Widget _linksPanel() => WBPanel(
+        world: WBWorld.energie,
+        padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 6),
+        child: Column(children: [
+          _link(Icons.menu_book, 'Nachschlagen',
+              'Was Zeichen und Planeten bedeuten', 2),
+          _link(Icons.history, 'Gespeicherte Horoskope', 'Ansehen oder löschen',
+              1),
+          _link(Icons.person_add, 'Horoskop für jemand anderen',
+              'Mit Geburtsort, zum Speichern', 0),
+        ]),
+      );
+
+  WBLinkRow _link(IconData icon, String label, String sub, int tab) =>
+      WBLinkRow(
+        accent: _gold,
+        link: WBTodayLink(
+          icon: icon,
+          label: label,
+          sub: sub,
+          onTap: () => Navigator.push(
+            context,
+            MaterialPageRoute<void>(
+              builder: (_) => NatalChartToolScreen(initialTab: tab),
+            ),
+          ),
+        ),
+      );
+
+  void _openPlanet(String planet) {
+    HapticFeedback.selectionClick();
+    Map<String, dynamic> row(String category, String key) =>
+        spiritTableFallback('astrology_meanings', category: category)
+            .firstWhere((r) => r['key'] == key);
+    String words(Map<String, dynamic> r) =>
+        (r['keywords'] as List).take(3).join(', ');
+    final p = row('planet', planet);
+    final label = kPlanetLabels[planet]!;
+    final signs = _signs[planet]!;
+    final house = houseFor(_planetHouses[planet] ?? 0);
+    showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      showDragHandle: true,
+      backgroundColor: const Color(0xFF141016),
+      constraints:
+          BoxConstraints(maxHeight: MediaQuery.sizeOf(context).height * 0.8),
+      builder: (_) => SafeArea(
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.fromLTRB(20, 0, 20, 24),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text('$label in ${_signText(planet)}',
+                  style: const TextStyle(
+                      color: Colors.white,
+                      fontSize: 20,
+                      fontWeight: FontWeight.w700)),
+              if (signs.length > 1)
+                _part(
+                    'Zwei Zeichen sind möglich',
+                    'An diesem Tag gab es einen Wechsel. Mit der Geburtszeit '
+                        'zeigt sich, welches Zeichen stimmt.'),
+              _part('Dafür steht: $label',
+                  '${p['short_text']} ${p['deep_text']}'),
+              for (final s in signs.map((s) => row('sign', '$s')))
+                _part(
+                  'Im Zeichen ${s['title']}',
+                  'Deine Themen hier: ${words(p)}. Du lebst sie mit: '
+                      '${words(s)}. '
+                      '${planet == 'sun' ? s['deep_text'] : s['short_text']}',
+                ),
+              if (house != null)
+                _part('Im Lebensbereich: ${house.name}', house.shortMeaning),
+              if (p['shadow_text'] != null)
+                _part('Darauf kannst du achten', '${p['shadow_text']}'),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _part(String title, String text) => Padding(
+        padding: const EdgeInsets.only(top: 14),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(title,
+                style: const TextStyle(
+                    color: _gold, fontSize: 14, fontWeight: FontWeight.w600)),
+            const SizedBox(height: 2),
+            Text(text,
+                style: const TextStyle(
+                    color: Color(0xFFF3ECE0), fontSize: 16, height: 1.5)),
+          ],
+        ),
+      );
+
+  void _tapWheel(Offset at, Size size) {
+    String? hit;
+    var best = 28.0;
+    for (final e in _chart!.planets.entries) {
+      final d =
+          (_ZodiacWheelPainter.planetAt(size, e.value.longitude) - at).distance;
+      if (d < best) {
+        best = d;
+        hit = e.key;
+      }
+    }
+    if (hit != null) _openPlanet(hit);
   }
 
   Widget _birthDateCard() {
@@ -335,7 +462,7 @@ class _BirthChart360ScreenState extends State<BirthChart360Screen>
             const Text('Geburtszeitpunkt',
                 style: TextStyle(
                     color: _gold,
-                    fontSize: 12,
+                    fontSize: 14,
                     letterSpacing: 0,
                     fontWeight: FontWeight.w700)),
             const SizedBox(height: 10),
@@ -356,11 +483,13 @@ class _BirthChart360ScreenState extends State<BirthChart360Screen>
                       Icon(Icons.calendar_month_rounded,
                           color: _gold, size: 16),
                       const SizedBox(width: 8),
-                      Text(_fmt(_birthDate),
-                          style: const TextStyle(
-                              color: Colors.white,
-                              fontSize: 14,
-                              fontWeight: FontWeight.w600)),
+                      Expanded(
+                        child: Text(_birthText,
+                            style: const TextStyle(
+                                color: Colors.white,
+                                fontSize: 14,
+                                fontWeight: FontWeight.w600)),
+                      ),
                     ]),
                   ),
                 ),
@@ -368,27 +497,21 @@ class _BirthChart360ScreenState extends State<BirthChart360Screen>
             ]),
             const SizedBox(height: 8),
             Row(children: [
-              const Text('Genaue Uhrzeit?',
-                  style: TextStyle(color: Colors.white70, fontSize: 14)),
-              const Spacer(),
+              const Expanded(
+                child: Text('Genaue Uhrzeit bekannt',
+                    style: TextStyle(color: Colors.white70, fontSize: 14)),
+              ),
               Switch(
                 value: _hasTime,
-                onChanged: (v) => setState(() {
-                  _hasTime = v;
-                  if (!v) {
-                    _birthDate = DateTime(_birthDate.year, _birthDate.month,
-                        _birthDate.day, 12, 0);
-                  }
-                }),
+                onChanged: _switchTime,
                 activeColor: _accent,
-                materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
               ),
             ]),
             const SizedBox(height: 8),
             SizedBox(
               width: double.infinity,
               child: ElevatedButton.icon(
-                onPressed: _compute,
+                onPressed: _birthDate == null ? _pickDate : _compute,
                 icon: const Icon(Icons.auto_awesome_rounded, size: 16),
                 label: const Text('Horoskop berechnen',
                     style: TextStyle(
@@ -403,27 +526,6 @@ class _BirthChart360ScreenState extends State<BirthChart360Screen>
           ]),
         ),
       ),
-    );
-  }
-
-  Widget _emptyState() {
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 60),
-      child: Column(children: [
-        Icon(Icons.brightness_2_rounded,
-            color: const Color(0xFF9D7FD1).withValues(alpha: 0.4), size: 80),
-        const SizedBox(height: 16),
-        const Text('Wähle dein Geburtsdatum und tippe Berechnen',
-            style: TextStyle(color: Colors.white70, fontSize: 14),
-            textAlign: TextAlign.center),
-        const SizedBox(height: 4),
-        const Text('Geburtszeit verbessert Genauigkeit (Aszendent + Häuser)',
-            style: TextStyle(
-                color: Colors.white38,
-                fontSize: 14,
-                fontStyle: FontStyle.italic),
-            textAlign: TextAlign.center),
-      ]),
     );
   }
 
@@ -461,15 +563,19 @@ class _BirthChart360ScreenState extends State<BirthChart360Screen>
                 padding: EdgeInsets.all(box.maxWidth * 0.035),
                 child: AnimatedBuilder(
                   animation: _wheelCtrl,
-                  builder: (_, __) => CustomPaint(
-                    painter: _ZodiacWheelPainter(
-                      chart: _chart!,
-                      transit: _showTransits ? _transit : null,
-                      reveal: _wheelCtrl.value,
-                      accent: _accent,
-                      gold: _gold,
+                  builder: (_, __) => GestureDetector(
+                    onTapUp: (d) => _tapWheel(
+                        d.localPosition, Size.square(box.maxWidth * 0.93)),
+                    child: CustomPaint(
+                      painter: _ZodiacWheelPainter(
+                        chart: _chart!,
+                        transit: _showTransits ? _transit : null,
+                        reveal: _wheelCtrl.value,
+                        accent: _accent,
+                        gold: _gold,
+                      ),
+                      child: const SizedBox.expand(),
                     ),
-                    child: const SizedBox.expand(),
                   ),
                 ),
               ),
@@ -483,12 +589,8 @@ class _BirthChart360ScreenState extends State<BirthChart360Screen>
   // v95: Haeuser-Card. Erfordert Geburtsort-Koordinaten -- ohne wird
   // ein erklaerender Hinweis statt der Haeuser angezeigt.
   Widget _housesCard() {
-    final birth = _birthUtc;
-    // Versuche, Koordinaten aus dem Profil zu holen
-    // (Light-Weight: wir nutzen 0/0 als Default und zeigen Hinweis).
-    final lat = _profileLat;
-    final lng = _profileLng;
-    if (lat == null || lng == null || !_hasTime) {
+    final houses = _houses;
+    if (houses == null) {
       return Container(
         padding: const EdgeInsets.all(14),
         decoration: WBBoxDecoration(
@@ -514,15 +616,8 @@ class _BirthChart360ScreenState extends State<BirthChart360Screen>
         ]),
       );
     }
-    final houses = NatalAstrology.calculateHouses(
-      birthDateUtc: birth,
-      latitude: lat,
-      longitude: lng,
-    );
-    if (houses == null) return const SizedBox.shrink();
     final asc = houses['ascendant'] as PlanetPosition;
     final mc = houses['midheaven'] as PlanetPosition;
-    final planetHouses = (houses['planetHouses'] as Map).cast<String, int>();
 
     return Container(
       padding: const EdgeInsets.all(14),
@@ -542,22 +637,22 @@ class _BirthChart360ScreenState extends State<BirthChart360Screen>
                   fontWeight: FontWeight.w800,
                   letterSpacing: 0)),
           const SizedBox(height: 10),
-          _angleRow('Aszendent', _signName(asc.sign),
+          _angleRow('Aszendent', kZodiacSigns[asc.sign],
               '${asc.degree.toStringAsFixed(1)}°'),
-          _angleRow('Medium Coeli', _signName(mc.sign),
+          _angleRow('Medium Coeli', kZodiacSigns[mc.sign],
               '${mc.degree.toStringAsFixed(1)}°'),
           const SizedBox(height: 10),
           const Text('Planeten in Häusern',
               style: TextStyle(
                   color: Colors.white60,
-                  fontSize: 12,
+                  fontSize: 14,
                   fontWeight: FontWeight.w700,
                   letterSpacing: 0)),
           const SizedBox(height: 6),
           Wrap(
             spacing: 8,
             runSpacing: 6,
-            children: planetHouses.entries.map((e) {
+            children: _planetHouses.entries.map((e) {
               return Container(
                 padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                 decoration: WBBoxDecoration(
@@ -566,7 +661,7 @@ class _BirthChart360ScreenState extends State<BirthChart360Screen>
                   borderRadius: BorderRadius.circular(8),
                 ),
                 child: Text(
-                  '${_planetDe(e.key)} → ${e.value}. Haus',
+                  '${kPlanetGlyphs[e.key]} ${kPlanetLabels[e.key]} → ${e.value}. Haus',
                   style: const TextStyle(
                       color: Colors.white,
                       fontSize: 14,
@@ -599,34 +694,7 @@ class _BirthChart360ScreenState extends State<BirthChart360Screen>
     );
   }
 
-  String _planetDe(String key) => switch (key) {
-        'sun' => '☉ Sonne',
-        'moon' => '☽ Mond',
-        'mercury' => '☿ Merkur',
-        'venus' => '♀ Venus',
-        'mars' => '♂ Mars',
-        'jupiter' => '♃ Jupiter',
-        'saturn' => '♄ Saturn',
-        'uranus' => '♅ Uranus',
-        'neptune' => '♆ Neptun',
-        'pluto' => '♇ Pluto',
-        _ => key,
-      };
-
   Widget _planetTable() {
-    final planets = _chart!.planets;
-    final order = [
-      'sun',
-      'moon',
-      'mercury',
-      'venus',
-      'mars',
-      'jupiter',
-      'saturn',
-      'uranus',
-      'neptune',
-      'pluto'
-    ];
     return ClipRRect(
       borderRadius: BorderRadius.circular(16),
       child: BackdropFilter(
@@ -640,48 +708,16 @@ class _BirthChart360ScreenState extends State<BirthChart360Screen>
             border: Border.all(color: Colors.white.withValues(alpha: 0.06)),
           ),
           child: Column(children: [
-            const Text('Planeten-Positionen',
+            const Text('Deine Planeten',
                 style: TextStyle(
                     color: _gold,
-                    fontSize: 12,
+                    fontSize: 14,
                     letterSpacing: 0,
                     fontWeight: FontWeight.w700)),
             const SizedBox(height: 8),
-            ...order.where((p) => planets.containsKey(p)).map((p) {
-              final pos = planets[p]!;
-              return Padding(
-                padding: const EdgeInsets.symmetric(vertical: 4),
-                child: Row(children: [
-                  Text(_planetGlyph(p),
-                      style: const TextStyle(
-                          color: _gold,
-                          fontSize: 20,
-                          fontWeight: FontWeight.bold)),
-                  const SizedBox(width: 10),
-                  SizedBox(
-                    width: 75,
-                    child: Text(_planetLabel(p),
-                        style: const TextStyle(
-                            color: Colors.white,
-                            fontSize: 14,
-                            fontWeight: FontWeight.w600)),
-                  ),
-                  Text(_signGlyph(pos.sign),
-                      style: const TextStyle(
-                          color: Color(0xFF9D7FD1), fontSize: 14)),
-                  const SizedBox(width: 6),
-                  Text(_signName(pos.sign),
-                      style:
-                          const TextStyle(color: Colors.white70, fontSize: 14)),
-                  const Spacer(),
-                  Text('${pos.degree.toStringAsFixed(1)}°',
-                      style: TextStyle(
-                          color: _gold.withValues(alpha: 0.9),
-                          fontSize: 14,
-                          fontFamily: 'monospace')),
-                ]),
-              );
-            }),
+            const Text('Tippe auf einen Planeten, hier oder im Rad.',
+                style: TextStyle(color: Colors.white70, fontSize: 14)),
+            for (final p in kPlanetNames) _planetRow(p),
             const SizedBox(height: 10),
             Text(
               _showTransits
@@ -689,7 +725,7 @@ class _BirthChart360ScreenState extends State<BirthChart360Screen>
                   : 'Tippe oben auf das Ebenen-Symbol, um die Planeten von heute zu sehen',
               style: const TextStyle(
                   color: Colors.white54,
-                  fontSize: 12,
+                  fontSize: 14,
                   fontStyle: FontStyle.italic),
               textAlign: TextAlign.center,
             ),
@@ -698,6 +734,35 @@ class _BirthChart360ScreenState extends State<BirthChart360Screen>
       ),
     );
   }
+
+  Widget _planetRow(String p) => Material(
+        type: MaterialType.transparency,
+        child: InkWell(
+          onTap: () => _openPlanet(p),
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(minHeight: 44),
+            child: Row(children: [
+              SizedBox(
+                width: 32,
+                child: Text(kPlanetGlyphs[p]!,
+                    style: const TextStyle(
+                        color: _gold,
+                        fontSize: 20,
+                        fontWeight: FontWeight.bold)),
+              ),
+              Expanded(
+                child: Text('${kPlanetLabels[p]} in ${_signText(p)}',
+                    style: const TextStyle(color: Colors.white, fontSize: 16)),
+              ),
+              // Without a birth time the moon can be several degrees off.
+              if (_hasTime || p != 'moon')
+                Text('${_chart!.planets[p]!.degree.toStringAsFixed(1)}°',
+                    style: const TextStyle(color: _gold, fontSize: 14)),
+              const Icon(Icons.chevron_right, color: Colors.white54, size: 20),
+            ]),
+          ),
+        ),
+      );
 }
 
 // ── PAINTER: Zodiac Wheel + Planeten + Aspekte ───────────────────────────────
@@ -734,42 +799,23 @@ class _ZodiacWheelPainter extends CustomPainter {
     Color(0xFF7C4DFF),
   ];
 
-  static const _planetGlyphs = {
-    'sun': '☉',
-    'moon': '☽',
-    'mercury': '☿',
-    'venus': '♀',
-    'mars': '♂',
-    'jupiter': '♃',
-    'saturn': '♄',
-    'uranus': '♅',
-    'neptune': '♆',
-    'pluto': '♇',
-  };
+  static double _radius(Size size) =>
+      math.min(size.width, size.height) / 2 - 8;
 
-  static const _zodiacGlyphs = [
-    '♈',
-    '♉',
-    '♊',
-    '♋',
-    '♌',
-    '♍',
-    '♎',
-    '♏',
-    '♐',
-    '♑',
-    '♒',
-    '♓'
-  ];
+  /// Middle of the disc of a planet at [longitude].
+  static Offset planetAt(Size size, double longitude) {
+    final angle = _degreeToAngle(longitude);
+    return size.center(Offset.zero) +
+        Offset(math.cos(angle), math.sin(angle)) * (_radius(size) * 0.78);
+  }
 
   @override
   void paint(Canvas canvas, Size size) {
     final center = Offset(size.width / 2, size.height / 2);
-    final maxR = math.min(size.width, size.height) / 2 - 8;
+    final maxR = _radius(size);
     final outerR = maxR;
     final signR = maxR - 16;
     final innerR = maxR * 0.7;
-    final planetR = maxR * 0.78;
     final transitR = maxR * 0.88;
 
     // 1. Außen-Ring: Zeichen-Sektoren als Tortenstücke
@@ -796,7 +842,7 @@ class _ZodiacWheelPainter extends CustomPainter {
           center + Offset(math.cos(glyphAngle), math.sin(glyphAngle)) * signR;
       final tp = TextPainter(
         text: TextSpan(
-            text: _zodiacGlyphs[i],
+            text: kZodiacGlyphs[i],
             style: TextStyle(
                 fontFamily: kWBSymbolFamily,
                 color: _ink.withValues(alpha: reveal),
@@ -882,8 +928,7 @@ class _ZodiacWheelPainter extends CustomPainter {
 
     // 4. Planeten an ihren Positionen
     for (final e in pos.entries) {
-      final angle = _degreeToAngle(e.value.longitude);
-      final pPos = center + Offset(math.cos(angle), math.sin(angle)) * planetR;
+      final pPos = planetAt(size, e.value.longitude);
       // Hintergrund-Disk
       canvas.drawCircle(pPos, 14,
           Paint()..color = const Color(0xFF1C1720).withValues(alpha: reveal));
@@ -897,7 +942,7 @@ class _ZodiacWheelPainter extends CustomPainter {
       // Glyph
       final tp = TextPainter(
         text: TextSpan(
-            text: _planetGlyphs[e.key] ?? '○',
+            text: kPlanetGlyphs[e.key] ?? '○',
             style: TextStyle(
                 fontFamily: kWBSymbolFamily,
                 color: gold.withValues(alpha: reveal),
@@ -925,7 +970,7 @@ class _ZodiacWheelPainter extends CustomPainter {
               ..color = Colors.white.withValues(alpha: reveal));
         final tp = TextPainter(
           text: TextSpan(
-              text: _planetGlyphs[e.key] ?? '○',
+              text: kPlanetGlyphs[e.key] ?? '○',
               style: TextStyle(
                   fontFamily: kWBSymbolFamily,
                   color: Colors.white.withValues(alpha: reveal),
@@ -967,7 +1012,7 @@ class _ZodiacWheelPainter extends CustomPainter {
     return _degreeToAngle(astroDeg);
   }
 
-  double _degreeToAngle(double astroDeg) {
+  static double _degreeToAngle(double astroDeg) {
     // Aszendent rechts (0° = 0 Uhrzeit-Position):
     // canvas: 0 = right, π/2 = down, π = left, 3π/2 = up
     // Wir wollen astro 0° = canvas π (links) und Bewegung gegen Uhr → +

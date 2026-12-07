@@ -27,7 +27,19 @@ import '../../../widgets/cinematic/wb_vignette.dart';
 import '../../../data/iching_kingwen_64.dart';
 import '../../../widgets/lesson_series_screen.dart';
 import '../../../widgets/wb/wb_emoji_icon.dart';
-import '../../../utils/wb_error_text.dart';
+import '../../../widgets/spirit_for_you.dart';
+
+/// One small thing to do for the upper half of a sign.
+const _steps = {
+  'Himmel': 'Beginne eine Sache, die du selbst in der Hand hast.',
+  'Erde': 'Hör jemandem zu, ohne gleich einen Rat zu geben.',
+  'Donner': 'Mach den ersten Schritt in den nächsten zehn Minuten.',
+  'Wasser': 'Schreib auf, was dir Sorgen macht. Schreib daneben, wer helfen kann.',
+  'Berg': 'Halte einmal bewusst inne, bevor du antwortest oder zusagst.',
+  'Wind': 'Mach einen sehr kleinen Schritt und wiederhole ihn morgen.',
+  'Feuer': 'Sprich eine Sache freundlich aus, die du klar siehst.',
+  'See': 'Tu etwas, das dir Freude macht, am besten mit jemandem zusammen.',
+};
 
 enum _Phase { idle, throwing, result, journal }
 
@@ -58,6 +70,7 @@ class _IChingOracleScreenState extends State<IChingOracleScreen>
   final List<int> _lineValues =
       []; // 6=alter Yin, 7=junges Yang, 8=junges Yin, 9=altes Yang
   String? _aiInterpretation;
+  String? _aiError;
   bool _aiLoading = false;
   List<_JournalEntry> _journal = [];
 
@@ -103,6 +116,8 @@ class _IChingOracleScreenState extends State<IChingOracleScreen>
       _currentLine = 0;
       _lineValues.clear();
       _aiInterpretation = null;
+      _aiError = null;
+      _aiLoading = false;
     });
     // 3 Münzen, jede 2 oder 3 (Yin/Yang) → Summe 6/7/8/9
     final rng = math.Random();
@@ -128,7 +143,7 @@ class _IChingOracleScreenState extends State<IChingOracleScreen>
       if (!mounted || _phase != _Phase.throwing) return;
     }
     await Future.delayed(const Duration(milliseconds: 400));
-    if (!mounted) return;
+    if (!mounted || _phase != _Phase.throwing) return;
     setState(() => _phase = _Phase.result);
     await _saveCurrentToJournal();
   }
@@ -251,7 +266,11 @@ class _IChingOracleScreenState extends State<IChingOracleScreen>
   }
 
   Future<void> _runAILesung() async {
-    setState(() => _aiLoading = true);
+    setState(() {
+      _aiLoading = true;
+      _aiError = null;
+    });
+    final lines = [..._lineValues];
     final primary = ichingKingWen64[_primaryHexIdx() - 1];
     final changing = _changingHexIdx() != null
         ? ichingKingWen64[_changingHexIdx()! - 1]
@@ -278,6 +297,7 @@ class _IChingOracleScreenState extends State<IChingOracleScreen>
           'mich konkret auf meine Frage. Strukturiere: 1) Was die Situation jetzt zeigt '
           '2) Die richtige Haltung 3) Konkrete nächste Handlung.');
 
+    var reply = '';
     try {
       final token =
           Supabase.instance.client.auth.currentSession?.accessToken ?? '';
@@ -306,24 +326,23 @@ class _IChingOracleScreenState extends State<IChingOracleScreen>
           .timeout(const Duration(seconds: 45));
       if (res.statusCode == 200) {
         final data = jsonDecode(res.body) as Map<String, dynamic>;
-        final reply = (data['response'] as String?) ??
-            (data['message'] as String?) ??
-            (data['reply'] as String?);
-        if (mounted) {
-          setState(() => _aiInterpretation = reply ?? '(keine Antwort)');
-        }
-      } else {
-        if (mounted) {
-          setState(() => _aiInterpretation = 'Worker-Fehler ${res.statusCode}');
-        }
+        reply = '${data['response'] ?? data['message'] ?? data['reply'] ?? ''}'
+            .trim();
       }
-    } catch (e) {
-      if (mounted)
-        setState(() =>
-            _aiInterpretation = 'Das hat nicht geklappt: ${wbErrorText(e)}');
-    } finally {
-      if (mounted) setState(() => _aiLoading = false);
+    } catch (_) {
+      // Handled below: the texts of the signs stay.
     }
+    // Other coins were thrown meanwhile.
+    if (!mounted || lines.join() != _lineValues.join()) return;
+    setState(() {
+      _aiLoading = false;
+      if (reply.isEmpty) {
+        _aiError = 'Die ausführliche Deutung ist gerade nicht erreichbar. Die '
+            'Texte zu deinen Zeichen stehen oben.';
+      } else {
+        _aiInterpretation = reply;
+      }
+    });
   }
 
   void _resetToIdle() {
@@ -332,6 +351,8 @@ class _IChingOracleScreenState extends State<IChingOracleScreen>
       _lineValues.clear();
       _currentLine = 0;
       _aiInterpretation = null;
+      _aiError = null;
+      _aiLoading = false;
     });
   }
 
@@ -407,7 +428,7 @@ class _IChingOracleScreenState extends State<IChingOracleScreen>
   }
 
   Widget _buildIdle() {
-    return Padding(
+    return SingleChildScrollView(
       padding: const EdgeInsets.fromLTRB(20, 16, 20, 40),
       child: Column(
         children: [
@@ -594,7 +615,7 @@ class _IChingOracleScreenState extends State<IChingOracleScreen>
                 borderRadius: BorderRadius.circular(10),
                 border: Border.all(color: Colors.white.withValues(alpha: 0.1)),
               ),
-              child: Text('"${_questionCtrl.text.trim()}"',
+              child: PlainText('„${_questionCtrl.text.trim()}“',
                   textAlign: TextAlign.center,
                   style: const TextStyle(
                       color: Colors.white,
@@ -660,8 +681,17 @@ class _IChingOracleScreenState extends State<IChingOracleScreen>
               ),
             ),
           ],
+          const SizedBox(height: 14),
+          _forYou(primary, changing),
           const SizedBox(height: 18),
-          // AI-Lesung
+          if (_aiError != null)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 12),
+              child: Text(_aiError!,
+                  textAlign: TextAlign.center,
+                  style: const TextStyle(
+                      color: Colors.white70, fontSize: 14, height: 1.4)),
+            ),
           if (_aiInterpretation == null && !_aiLoading)
             SizedBox(
               width: double.infinity,
@@ -731,6 +761,29 @@ class _IChingOracleScreenState extends State<IChingOracleScreen>
     );
   }
 
+  Widget _forYou(LessonSeriesEntry sign, LessonSeriesEntry? next) {
+    final moving = _lineValues.where((v) => v == 6 || v == 9).length;
+    final parts = sign.subtitle.split(' · ');
+    final name = '„${parts.first}“';
+    return SpiritForYou(
+      meaning: next == null
+          ? 'Dein Zeichen $name wandelt sich nicht. Die Lage ist gerade '
+              'beständig, du kannst dich in Ruhe darauf einstellen.'
+          : moving < 3
+              ? 'Aus $name wird „${next.subtitle.split(' · ').first}“. Ein '
+                  'Teil deiner Lage ist schon in Bewegung.'
+              : 'Aus $name wird „${next.subtitle.split(' · ').first}“. Vieles '
+                  'ändert sich zugleich. Lass dir Zeit und nimm eins nach dem '
+                  'anderen.',
+      today: _steps[parts.last.split('/').first] ?? _steps['Wind']!,
+      question: sign.reflection.replaceAll(' — ', ', '),
+      source: 'I-Ging',
+    );
+  }
+
+  /// The title without the day of the lesson series.
+  static String _title(LessonSeriesEntry hex) => hex.title.split(' — ').last;
+
   Widget _hexCard(String label, LessonSeriesEntry hex, List<int> lines,
       {required bool isChanging}) {
     final binaryYang = isChanging
@@ -774,7 +827,7 @@ class _IChingOracleScreenState extends State<IChingOracleScreen>
                     Shadow(color: Colors.black87, blurRadius: 14)
                   ])),
               const SizedBox(height: 8),
-              Text(hex.title,
+              Text(_title(hex),
                   style: const TextStyle(
                       color: Colors.white,
                       fontSize: 20,
@@ -877,13 +930,13 @@ class _IChingOracleScreenState extends State<IChingOracleScreen>
                                         color: const Color(0xFFC79AFF),
                                         fontSize: 14,
                                         fontWeight: FontWeight.w600)),
-                                Text(hex.title,
+                                Text(_title(hex),
                                     style: const TextStyle(
                                         color: Colors.white,
                                         fontSize: 14,
                                         fontWeight: FontWeight.bold)),
                                 if (e.question.isNotEmpty)
-                                  Text('"${e.question}"',
+                                  PlainText('„${e.question}“',
                                       style: const TextStyle(
                                           color: Colors.white70,
                                           fontSize: 14,
@@ -892,7 +945,7 @@ class _IChingOracleScreenState extends State<IChingOracleScreen>
                                       overflow: TextOverflow.ellipsis),
                                 if (e.changingHex != null)
                                   Text(
-                                      '→ ${ichingKingWen64[e.changingHex! - 1].title}',
+                                      '→ ${_title(ichingKingWen64[e.changingHex! - 1])}',
                                       style: TextStyle(
                                           color: _gold.withValues(alpha: 0.8),
                                           fontSize: 14)),

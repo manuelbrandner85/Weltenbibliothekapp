@@ -9,6 +9,7 @@ import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
+import 'spirit_for_you.dart';
 import 'wb/wb_emoji_icon.dart';
 
 class LessonSeriesEntry {
@@ -92,6 +93,7 @@ class _LessonSeriesScreenState extends State<LessonSeriesScreen> {
       ),
       builder: (_) => _EntryDetailSheet(
         entry: e,
+        answerKey: '${widget.storageKey}_answer_${e.code}',
         dayIndex: dayIndex,
         totalDays: widget.entries.length,
         accent: widget.accent,
@@ -274,8 +276,11 @@ class _LessonSeriesScreenState extends State<LessonSeriesScreen> {
   }
 }
 
-class _EntryDetailSheet extends StatelessWidget {
+class _EntryDetailSheet extends StatefulWidget {
   final LessonSeriesEntry entry;
+
+  /// Where the answer to the reflection question is stored.
+  final String answerKey;
   final int dayIndex;
   final int totalDays;
   final Color accent;
@@ -284,6 +289,7 @@ class _EntryDetailSheet extends StatelessWidget {
 
   const _EntryDetailSheet({
     required this.entry,
+    required this.answerKey,
     required this.dayIndex,
     required this.totalDays,
     required this.accent,
@@ -292,7 +298,39 @@ class _EntryDetailSheet extends StatelessWidget {
   });
 
   @override
+  State<_EntryDetailSheet> createState() => _EntryDetailSheetState();
+}
+
+class _EntryDetailSheetState extends State<_EntryDetailSheet> {
+  final _answer = TextEditingController();
+
+  @override
+  void initState() {
+    super.initState();
+    _loadAnswer();
+  }
+
+  @override
+  void dispose() {
+    _answer.dispose();
+    super.dispose();
+  }
+
+  Future<void> _loadAnswer() async {
+    final prefs = await SharedPreferences.getInstance();
+    final saved = prefs.getString(widget.answerKey);
+    if (mounted && saved != null) setState(() => _answer.text = saved);
+  }
+
+  Future<void> _saveAnswer(String text) async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString(widget.answerKey, text);
+  }
+
+  @override
   Widget build(BuildContext context) {
+    final entry = widget.entry;
+    final accent = widget.accent;
     return DraggableScrollableSheet(
       initialChildSize: 0.75,
       minChildSize: 0.4,
@@ -300,7 +338,8 @@ class _EntryDetailSheet extends StatelessWidget {
       expand: false,
       builder: (_, ctrl) => SingleChildScrollView(
         controller: ctrl,
-        padding: const EdgeInsets.all(20),
+        padding: EdgeInsets.fromLTRB(
+            20, 20, 20, 20 + MediaQuery.viewInsetsOf(context).bottom),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -327,7 +366,7 @@ class _EntryDetailSheet extends StatelessWidget {
                   color: accent.withValues(alpha: 0.2),
                   borderRadius: BorderRadius.circular(10),
                 ),
-                child: Text('Tag $dayIndex / $totalDays',
+                child: Text('Tag ${widget.dayIndex} / ${widget.totalDays}',
                     style: TextStyle(
                       color: accent,
                       fontSize: 14,
@@ -361,14 +400,46 @@ class _EntryDetailSheet extends StatelessWidget {
             const SizedBox(height: 22),
             _section('Bedeutung', entry.meaning, accent),
             const SizedBox(height: 16),
-            _section('Reflexion', entry.reflection, accent),
+            _section('Frage an dich', entry.reflection, accent),
+            const SizedBox(height: 10),
+            TextField(
+              controller: _answer,
+              onChanged: _saveAnswer,
+              minLines: 3,
+              maxLines: 8,
+              textCapitalization: TextCapitalization.sentences,
+              style: const TextStyle(
+                  color: Colors.white, fontSize: 16, height: 1.5),
+              decoration: InputDecoration(
+                hintText: 'Deine Antwort',
+                hintStyle:
+                    TextStyle(color: Colors.white.withValues(alpha: 0.5)),
+                helperText: 'Wird von selbst auf diesem Gerät gespeichert.',
+                helperMaxLines: 3,
+                helperStyle:
+                    const TextStyle(color: Colors.white60, fontSize: 14),
+                filled: true,
+                fillColor: Colors.white.withValues(alpha: 0.06),
+                border: WBInsetBorder(
+                  borderRadius: BorderRadius.circular(12),
+                  borderSide: BorderSide.none,
+                ),
+              ),
+            ),
+            const SizedBox(height: 16),
+            SpiritForYou(
+              meaning: 'Heute geht es um „${entry.title}“. Nimm dir davon nur '
+                  'einen Gedanken mit, das reicht.',
+              today: 'Achte im Alltag auf einen Moment, der dazu passt, und '
+                  'schreib ihn heute Abend zu deiner Antwort.',
+            ),
             const SizedBox(height: 24),
             SizedBox(
               width: double.infinity,
               child: ElevatedButton.icon(
-                onPressed: onToggle,
-                icon: Icon(isCompleted ? Icons.refresh : Icons.check),
-                label: Text(isCompleted
+                onPressed: widget.onToggle,
+                icon: Icon(widget.isCompleted ? Icons.refresh : Icons.check),
+                label: Text(widget.isCompleted
                     ? 'Wieder als offen markieren'
                     : 'Als abgeschlossen markieren'),
                 style: ElevatedButton.styleFrom(

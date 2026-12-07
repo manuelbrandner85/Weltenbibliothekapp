@@ -1,19 +1,18 @@
-// 🏛️ GÖTTER-ORAKEL · KI-DIALOG
-//
-// User wählt einen Gott/Göttin, dann Chat mit dieser Persona via
-// Cloudflare-Worker `/api/mentor/chat` mit Custom-systemPrompt.
-// 12 Olympier + 6 ergänzende Pantheons.
+// Chat with a deity, answered by the AI server in the deity's style. Every chat
+// stays on the device. Without a connection the deity asks a built-in question.
 
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:convert';
 
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 import 'package:http/http.dart' as http;
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../../config/api_config.dart';
+import '../../../data/deity_questions.dart';
 import '../../../widgets/god_aura_avatar.dart';
-import '../../../utils/wb_error_text.dart';
+import '../../../widgets/spirit_for_you.dart';
 
 /// ASCII-Slug fuer Asset-Dateinamen (assets/avatars/gods/god_<slug>.webp).
 String godAssetSlug(String name) {
@@ -61,6 +60,9 @@ Color godAccentColor(String name) {
 
 class GodOracleChatScreen extends StatefulWidget {
   const GodOracleChatScreen({super.key});
+
+  /// Deity whose chat opens at once; set while the oracle shows its card.
+  static String? openWith;
 
   @override
   State<GodOracleChatScreen> createState() => _GodOracleChatScreenState();
@@ -186,7 +188,99 @@ class _GodOracleChatScreenState extends State<GodOracleChatScreen> {
         'Maya/Azteken · Wind · Weisheit',
         'Du bist Quetzalcoatl, gefiederte Schlange, Bringer der Weisheit, Wind und Zivilisation. '
             'Sprich in Bildern aus Federn, Steinen, Sternen. Verbinde Erde und Himmel.'),
+    _God(
+        'Hera',
+        '👑',
+        'Griechisch · Ehe · Würde',
+        'Du bist Hera, Königin des Olymp und Schützerin der Ehe. '
+            'Sprich würdevoll und klar über Treue, Selbstachtung und gute Grenzen in Beziehungen.'),
+    _God(
+        'Poseidon',
+        '🔱',
+        'Griechisch · Meer · Gefühle',
+        'Du bist Poseidon, Herr der Meere. '
+            'Sprich in Bildern von Ebbe, Flut und Tiefe. Hilf, Gefühle zu verstehen, ohne in ihnen unterzugehen.'),
+    _God(
+        'Demeter',
+        '🌾',
+        'Griechisch · Ernte · Fürsorge',
+        'Du bist Demeter, Göttin der Ernte. '
+            'Sprich warm und erdverbunden über Geduld, Wachstum, Fürsorge und Abschied.'),
+    _God(
+        'Ares',
+        '🔥',
+        'Griechisch · Mut · Kraft',
+        'Du bist Ares, Gott des Kampfes. '
+            'Sprich kurz und direkt über Mut und Wut. Lenke Kraft immer auf ein gutes Ziel und nie gegen Menschen.'),
+    _God(
+        'Hephaistos',
+        '🔨',
+        'Griechisch · Feuer · Handwerk',
+        'Du bist Hephaistos, Schmied der Götter. '
+            'Sprich bodenständig über Arbeit, Fehler und das Schaffen mit dem, was da ist.'),
+    _God(
+        'Hekate',
+        '🌑',
+        'Griechisch · Wegkreuzung · Nacht',
+        'Du bist Hekate, Göttin der Wegkreuzungen. '
+            'Sprich ruhig und geheimnisvoll. Hilf bei Entscheidungen durch gute Gegenfragen, ohne Angst zu machen.'),
+    _God(
+        'Persephone',
+        '🌸',
+        'Griechisch · Frühling · Wandel',
+        'Du bist Persephone, die zwischen Unterwelt und Frühling lebt. '
+            'Sprich sanft über dunkle Zeiten und die Rückkehr des Lebens.'),
+    _God(
+        'Osiris',
+        '🌿',
+        'Ägyptisch · Wiederkehr · Erneuerung',
+        'Du bist Osiris, Herr der Wiederkehr. '
+            'Sprich feierlich und tröstlich über Enden und neue Anfänge.'),
+    _God(
+        'Bastet',
+        '🐱',
+        'Ägyptisch · Schutz · Lebensfreude',
+        'Du bist Bastet, die Katzengöttin. '
+            'Sprich verspielt, wach und warm über Zuhause, Schutz und Lebensfreude.'),
+    _God(
+        'Maat',
+        '🪶',
+        'Ägyptisch · Wahrheit · Gleichgewicht',
+        'Du bist Maat, Göttin der Wahrheit. '
+            'Sprich klar und gerecht. Hilf, ehrlich abzuwägen, damit das Herz leicht bleibt.'),
+    _God(
+        'Thor',
+        '⚡',
+        'Nordisch · Donner · Schutz',
+        'Du bist Thor, Beschützer der Menschen. '
+            'Sprich herzlich, kräftig und mit Humor über Mut, Freundschaft und Schutz.'),
+    _God(
+        'Frigg',
+        '🏠',
+        'Nordisch · Familie · Voraussicht',
+        'Du bist Frigg, Odins Frau, die vieles weiß und wenig sagt. '
+            'Sprich mütterlich und umsichtig über Familie und kluge Planung.'),
+    _God(
+        'Quan Yin',
+        '🪷',
+        'Chinesisch · Mitgefühl',
+        'Du bist Quan Yin, die den Kummer der Welt hört. '
+            'Sprich sehr sanft und tröstlich über Mitgefühl, auch mit sich selbst.'),
+    _God(
+        'Sarasvati',
+        '🎶',
+        'Hinduistisch · Wissen · Musik',
+        'Du bist Sarasvati, Göttin des Lernens und der Musik. '
+            'Sprich klar und ermutigend über Lernen, Sprache und Kunst.'),
   ];
+
+  @override
+  void initState() {
+    super.initState();
+    for (final g in _gods) {
+      if (g.name == GodOracleChatScreen.openWith) _selected = g;
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -216,8 +310,8 @@ class _GodOracleChatScreenState extends State<GodOracleChatScreen> {
               borderRadius: BorderRadius.circular(14),
             ),
             child: const Text(
-              'Wähle eine göttliche Persona — du chattest dann mit einer KI, die im Stil '
-              'des jeweiligen Gottes/der Göttin antwortet. Stelle deine Frage offen.',
+              'Such dir eine Göttin oder einen Gott aus und schreib los. Eine KI antwortet '
+              'in ihrem oder seinem Stil. Dein Gespräch bleibt auf diesem Gerät gespeichert.',
               style: TextStyle(color: Colors.white, fontSize: 14, height: 1.5),
             ),
           ),
@@ -355,16 +449,11 @@ class _GodOracleChatScreenState extends State<GodOracleChatScreen> {
                 _section('Ritual', extra.ritual),
                 const SizedBox(height: 16),
                 _section('Klassische Gaben', extra.offering),
-              ] else
-                const Center(
-                  child: Padding(
-                    padding: EdgeInsets.symmetric(vertical: 24),
-                    child: Text(
-                        'Mythos-Profil für diese Gottheit noch nicht hinterlegt.',
-                        style: TextStyle(color: Colors.white60),
-                        textAlign: TextAlign.center),
-                  ),
-                ),
+              ] else if (deityQuestions[g.name] case final List<String> q) ...[
+                _section('Frage an dich', q[0]),
+                const SizedBox(height: 16),
+                _section('Kleine Aufgabe', q[1]),
+              ],
               const SizedBox(height: 24),
               SizedBox(
                 width: double.infinity,
@@ -698,15 +787,83 @@ class _GodChatViewState extends State<_GodChatView> {
   final List<_ChatMsg> _messages = [];
   bool _loading = false;
 
-  Future<void> _send() async {
-    final text = _inputCtrl.text.trim();
+  late final _key = 'god_chat_${godAssetSlug(widget.god.name)}';
+
+  @override
+  void initState() {
+    super.initState();
+    _load();
+  }
+
+  Future<void> _load() async {
+    final raw = (await SharedPreferences.getInstance()).getString(_key);
+    if (raw == null) return;
+    final saved = <_ChatMsg>[];
+    try {
+      for (final m in jsonDecode(raw) as List) {
+        saved.add(_ChatMsg(role: '${m['role']}', content: '${m['content']}'));
+      }
+    } catch (_) {
+      return;
+    }
+    if (!mounted) return;
+    setState(() => _messages.insertAll(0, saved));
+    _scrollToBottom();
+  }
+
+  /// Keeps the last 100 messages.
+  Future<void> _store() async {
+    final from = _messages.length > 100 ? _messages.length - 100 : 0;
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString(
+        _key,
+        jsonEncode([
+          for (final m in _messages.skip(from))
+            {'role': m.role, 'content': m.content},
+        ]));
+  }
+
+  Future<void> _clear() async {
+    final sure = await showDialog<bool>(
+      context: context,
+      builder: (dialog) => WBAlertDialog(
+        backgroundColor: _surface,
+        title: const Text('Gespräch löschen?',
+            style: TextStyle(color: Colors.white)),
+        content: Text('Dein Gespräch mit ${widget.god.name} ist dann weg.',
+            style: const TextStyle(color: Colors.white70)),
+        actions: [
+          TextButton(
+              onPressed: () => Navigator.pop(dialog, false),
+              child: const Text('Abbrechen')),
+          TextButton(
+              onPressed: () => Navigator.pop(dialog, true),
+              child: const Text('Löschen',
+                  style: TextStyle(color: Colors.redAccent))),
+        ],
+      ),
+    );
+    if (sure != true) return;
+    await (await SharedPreferences.getInstance()).remove(_key);
+    if (mounted) setState(_messages.clear);
+  }
+
+  /// Sends the typed text, or the last message again after a failure.
+  Future<void> _send({bool again = false}) async {
+    final text = again ? _messages.last.content : _inputCtrl.text.trim();
     if (text.isEmpty || _loading) return;
     setState(() {
-      _messages.add(_ChatMsg(role: 'user', content: text));
+      if (!again) {
+        _messages.add(_ChatMsg(role: 'user', content: text));
+        _inputCtrl.clear();
+      }
       _loading = true;
-      _inputCtrl.clear();
     });
     _scrollToBottom();
+    final before = _messages.sublist(
+        _messages.length > 21 ? _messages.length - 21 : 0,
+        _messages.length - 1);
+    await _store();
 
     try {
       final token =
@@ -722,7 +879,7 @@ class _GodChatViewState extends State<_GodChatView> {
             body: jsonEncode({
               'personality': 'heiler',
               'message': text,
-              'conversationHistory': _messages
+              'conversationHistory': before
                   .map((m) => {'role': m.role, 'content': m.content})
                   .toList(),
               'world': 'energie',
@@ -735,32 +892,25 @@ class _GodChatViewState extends State<_GodChatView> {
           .timeout(const Duration(seconds: 30));
       if (res.statusCode == 200) {
         final data = jsonDecode(res.body) as Map<String, dynamic>;
-        final reply = (data['response'] as String?) ??
-            (data['message'] as String?) ??
-            (data['reply'] as String?) ??
-            'Antwort vorerst nicht verfügbar.';
-        setState(
-            () => _messages.add(_ChatMsg(role: 'assistant', content: reply)));
-      } else {
-        setState(() => _messages.add(_ChatMsg(
-              role: 'assistant',
-              content:
-                  '(Worker-Fehler ${res.statusCode} — bitte später probieren)',
-            )));
+        final reply =
+            '${data['response'] ?? data['message'] ?? data['reply'] ?? ''}'
+                .trim();
+        if (reply.isNotEmpty) {
+          _messages.add(_ChatMsg(role: 'assistant', content: reply));
+          await _store();
+        }
       }
-    } catch (e) {
-      setState(() => _messages.add(_ChatMsg(
-          role: 'assistant',
-          content: '(Das hat nicht geklappt: ${wbErrorText(e)})')));
-    } finally {
-      if (mounted) setState(() => _loading = false);
-      _scrollToBottom();
+    } catch (_) {
+      // The message stays unanswered; the list then offers to send it again.
     }
+    if (!mounted) return;
+    setState(() => _loading = false);
+    _scrollToBottom();
   }
 
   void _scrollToBottom() {
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (_scrollCtrl.hasClients) {
+      if (mounted && _scrollCtrl.hasClients) {
         _scrollCtrl.animateTo(
           _scrollCtrl.position.maxScrollExtent,
           duration: const Duration(milliseconds: 200),
@@ -792,10 +942,21 @@ class _GodChatViewState extends State<_GodChatView> {
             size: 38,
           ),
           const SizedBox(width: 10),
-          Text(widget.god.name,
-              style:
-                  const TextStyle(fontWeight: FontWeight.bold, fontSize: 20)),
+          Flexible(
+            child: Text(widget.god.name,
+                overflow: TextOverflow.ellipsis,
+                style:
+                    const TextStyle(fontWeight: FontWeight.bold, fontSize: 20)),
+          ),
         ]),
+        actions: [
+          if (_messages.isNotEmpty && !_loading)
+            IconButton(
+              tooltip: 'Gespräch löschen',
+              icon: const Icon(Icons.delete_outline),
+              onPressed: _clear,
+            ),
+        ],
       ),
       body: Column(
         children: [
@@ -805,10 +966,12 @@ class _GodChatViewState extends State<_GodChatView> {
                 : ListView.builder(
                     controller: _scrollCtrl,
                     padding: const EdgeInsets.all(16),
-                    itemCount: _messages.length + (_loading ? 1 : 0),
+                    itemCount: _messages.length + 1,
                     itemBuilder: (_, i) {
                       if (i == _messages.length) {
-                        return _buildBubble(role: 'assistant', content: '…');
+                        return _loading
+                            ? _buildBubble(role: 'assistant', content: '…')
+                            : _buildEnd();
                       }
                       final m = _messages[i];
                       return _buildBubble(role: m.role, content: m.content);
@@ -821,9 +984,40 @@ class _GodChatViewState extends State<_GodChatView> {
     );
   }
 
+  /// Last item of the list: what to take along, or why there is no answer.
+  Widget _buildEnd() {
+    final name = widget.god.name;
+    final open = _messages.last.role == 'user';
+    final question = deityQuestions[name]!;
+    return Padding(
+      padding: const EdgeInsets.only(top: 12),
+      child: Column(children: [
+        SpiritForYou(
+          meaning: open
+              ? '$name ist gerade nicht erreichbar. Deine Nachricht ist '
+                  'gespeichert. Bis dahin hat $name eine Frage an dich.'
+              : 'Nimm aus dem Gespräch mit $name den einen Satz mit, der dich '
+                  'am meisten berührt hat.',
+          today: question[1],
+          question: question[0],
+          source: 'Götter-Dialog',
+        ),
+        if (open)
+          TextButton.icon(
+            style: TextButton.styleFrom(
+                foregroundColor: const Color(0xFFC79AFF),
+                minimumSize: const Size(0, 48)),
+            onPressed: () => _send(again: true),
+            icon: const Icon(Icons.refresh),
+            label: const Text('Noch einmal senden'),
+          ),
+      ]),
+    );
+  }
+
   Widget _buildEmpty() {
     return Center(
-      child: Padding(
+      child: SingleChildScrollView(
         padding: const EdgeInsets.all(32),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
@@ -843,13 +1037,22 @@ class _GodChatViewState extends State<_GodChatView> {
                     fontSize: 14,
                     fontStyle: FontStyle.italic)),
             const SizedBox(height: 20),
-            const Text('Stelle deine Frage…',
+            Text(deityQuestions[widget.god.name]![0],
+                textAlign: TextAlign.center,
+                style: const TextStyle(
+                    color: Color(0xFFF3ECE0), fontSize: 18, height: 1.4)),
+            const SizedBox(height: 8),
+            const Text('Antworte darauf oder stell deine eigene Frage.',
+                textAlign: TextAlign.center,
                 style: TextStyle(color: Colors.white54, fontSize: 14)),
           ],
         ),
       ),
     );
   }
+
+  static const _bubbleText =
+      TextStyle(color: Colors.white, fontSize: 15, height: 1.5);
 
   Widget _buildBubble({required String role, required String content}) {
     final isUser = role == 'user';
@@ -867,9 +1070,9 @@ class _GodChatViewState extends State<_GodChatView> {
           border: Border.all(
               color: isUser ? _accent : _accent.withValues(alpha: 0.2)),
         ),
-        child: Text(content,
-            style: const TextStyle(
-                color: Colors.white, fontSize: 14, height: 1.5)),
+        child: isUser
+            ? PlainText(content, style: _bubbleText)
+            : Text(content, style: _bubbleText),
       ),
     );
   }
@@ -889,7 +1092,7 @@ class _GodChatViewState extends State<_GodChatView> {
             minLines: 1,
             maxLines: 4,
             decoration: InputDecoration(
-              hintText: 'Frage…',
+              hintText: 'Schreib etwas',
               hintStyle: TextStyle(color: Colors.white.withValues(alpha: 0.4)),
               filled: true,
               fillColor: Colors.black.withValues(alpha: 0.4),
@@ -906,6 +1109,7 @@ class _GodChatViewState extends State<_GodChatView> {
         ),
         const SizedBox(width: 6),
         IconButton(
+          tooltip: 'Senden',
           icon: _loading
               ? const SizedBox(
                   width: 20,

@@ -4,6 +4,9 @@ import 'package:audioplayers/audioplayers.dart'
     if (dart.library.html) '../stubs/audioplayers_stub.dart';
 import 'dart:async';
 
+import '../services/practice_audio.dart';
+import 'spirit_for_you.dart';
+
 /// 🎵 FREQUENCY AUDIO PLAYER WIDGET
 /// Plays healing frequency audio files (432 Hz, 528 Hz, etc.)
 class FrequencyAudioPlayer extends StatefulWidget {
@@ -28,22 +31,18 @@ class _FrequencyAudioPlayerState extends State<FrequencyAudioPlayer>
 
   bool _isPlaying = false;
   bool _isLoading = false;
-  Duration _currentPosition = Duration.zero; // ignore: unused_field
-  Duration _totalDuration = Duration.zero; // ignore: unused_field
+  bool _finished = false;
   double _volume = 0.7;
 
+  final PracticeAudio _awake = PracticeAudio();
   Timer? _sessionTimer;
-  int _remainingSeconds = 0;
+  late PracticeClock _clock = _newClock();
+
+  PracticeClock _newClock() =>
+      PracticeClock(Duration(minutes: widget.durationMinutes));
 
   late AnimationController _pulseController;
   late Animation<double> _pulseAnimation;
-
-  // 2026-06-07: StreamSubscriptions tracken, damit dispose() sie cancelt.
-  // Vorher .listen(...) ohne Referenz -> Memory-Leak bei wiederholtem
-  // Mount/Unmount.
-  StreamSubscription<Duration>? _durSub;
-  StreamSubscription<Duration>? _posSub;
-  StreamSubscription<void>? _completeSub;
 
   @override
   void initState() {
@@ -57,149 +56,82 @@ class _FrequencyAudioPlayerState extends State<FrequencyAudioPlayer>
     _pulseAnimation = Tween<double>(begin: 1.0, end: 1.2).animate(
       CurvedAnimation(parent: _pulseController, curve: Curves.easeInOut),
     );
-
-    // Audio player listeners -- subscriptions in dispose() canceln.
-    _durSub = _audioPlayer.onDurationChanged.listen((duration) {
-      if (mounted) {
-        setState(() => _totalDuration = duration);
-      }
-    });
-
-    _posSub = _audioPlayer.onPositionChanged.listen((position) {
-      if (mounted) {
-        setState(() => _currentPosition = position);
-      }
-    });
-
-    _completeSub = _audioPlayer.onPlayerComplete.listen((_) {
-      // Loop the audio
-      _audioPlayer.seek(Duration.zero);
-      _audioPlayer.resume();
-    });
-
-    // Initialize session timer
-    _remainingSeconds = widget.durationMinutes * 60;
   }
 
   @override
   void dispose() {
-    _durSub?.cancel();
-    _posSub?.cancel();
-    _completeSub?.cancel();
-    _audioPlayer.dispose();
     _sessionTimer?.cancel();
+    _audioPlayer.dispose();
+    _awake.dispose();
     _pulseController.dispose();
     super.dispose();
   }
 
   Future<void> _togglePlayPause() async {
-    if (_isPlaying) {
-      await _audioPlayer.pause();
-      _pulseController.stop();
-      _sessionTimer?.cancel();
-      setState(() => _isPlaying = false);
-    } else {
-      await _playFrequency();
-    }
+    if (!_isPlaying) return _playFrequency();
+    _sessionTimer?.cancel();
+    _pulseController.stop();
+    _awake.hush();
+    setState(() {
+      _clock.pause();
+      _isPlaying = false;
+    });
+    await _audioPlayer.pause();
   }
 
   Future<void> _playFrequency() async {
     setState(() => _isLoading = true);
-
     try {
-      // Map frequency to audio file (all Solfeggio frequencies)
-      String audioPath;
-      switch (widget.frequencyHz) {
-        case '396':
-          audioPath = 'assets/audio/frequency_396hz.mp3';
-          break;
-        case '417':
-          audioPath = 'assets/audio/frequency_417hz.mp3';
-          break;
-        case '432':
-          audioPath = 'assets/audio/frequency_432hz.mp3';
-          break;
-        case '528':
-          audioPath = 'assets/audio/frequency_528hz.mp3';
-          break;
-        case '639':
-          audioPath = 'assets/audio/frequency_639hz.mp3';
-          break;
-        case '741':
-          audioPath = 'assets/audio/frequency_741hz.mp3';
-          break;
-        case '852':
-          audioPath = 'assets/audio/frequency_852hz.mp3';
-          break;
-        case '963':
-          audioPath = 'assets/audio/frequency_963hz.mp3';
-          break;
-        default:
-          // Fallback to 432 Hz
-          audioPath = 'assets/audio/frequency_432hz.mp3';
-      }
-
       await _audioPlayer.setVolume(_volume);
       await _audioPlayer.setReleaseMode(ReleaseMode.loop);
       await _audioPlayer
-          .play(AssetSource(audioPath.replaceFirst('assets/', '')));
-
+          .play(AssetSource('audio/frequency_${widget.frequencyHz}hz.mp3'));
+      if (!mounted) return;
+      _awake.begin();
       _pulseController.repeat(reverse: true);
-
-      // Start session timer
-      _sessionTimer = Timer.periodic(const Duration(seconds: 1), (timer) {
-        if (mounted) {
-          setState(() {
-            _remainingSeconds--;
-            if (_remainingSeconds <= 0) {
-              _stopSession();
-            }
-          });
-        }
-      });
-
+      _sessionTimer?.cancel();
+      _sessionTimer =
+          Timer.periodic(const Duration(milliseconds: 500), (_) => _tick());
       setState(() {
+        _clock.start();
         _isPlaying = true;
         _isLoading = false;
+        _finished = false;
       });
     } catch (e) {
+      if (!mounted) return;
       setState(() => _isLoading = false);
-      if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text('Fehler beim Abspielen. Bitte erneut versuchen.'),
-            backgroundColor: Colors.red,
-          ),
-        );
-      }
-    }
-  }
-
-  Future<void> _stopSession() async {
-    await _audioPlayer.stop();
-    _sessionTimer?.cancel();
-    _pulseController.stop();
-
-    if (mounted) {
-      setState(() {
-        _isPlaying = false;
-        _remainingSeconds = widget.durationMinutes * 60;
-      });
-
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: Text('Frequenz-Session beendet (${widget.frequencyHz} Hz)'),
-          backgroundColor: Colors.green,
-          duration: const Duration(seconds: 3),
+          content: Text('Fehler beim Abspielen. Bitte erneut versuchen.'),
+          backgroundColor: Colors.red,
         ),
       );
     }
   }
 
-  String _formatDuration(int seconds) {
-    final minutes = seconds ~/ 60;
-    final secs = seconds % 60;
-    return '${minutes.toString().padLeft(2, '0')}:${secs.toString().padLeft(2, '0')}';
+  void _tick() {
+    final left = _clock.secondsLeft();
+    if (left == 0) {
+      _stopSession(finished: true);
+      return;
+    }
+    if (left < 15) {
+      _audioPlayer.setVolume(fadedVolume(_volume, left)).ignore();
+    }
+    setState(() {});
+  }
+
+  Future<void> _stopSession({bool finished = false}) async {
+    _sessionTimer?.cancel();
+    _pulseController.stop();
+    _awake.hush();
+    setState(() {
+      _isPlaying = false;
+      _finished = finished;
+      _clock = _newClock();
+    });
+    await _audioPlayer.stop();
   }
 
   @override
@@ -280,7 +212,7 @@ class _FrequencyAudioPlayerState extends State<FrequencyAudioPlayer>
                 Icon(Icons.timer, color: widget.accentColor, size: 20),
                 const SizedBox(width: 8),
                 Text(
-                  _formatDuration(_remainingSeconds),
+                  clockText(_clock.secondsLeft()),
                   style: TextStyle(
                     color: widget.accentColor,
                     fontSize: 20,
@@ -369,6 +301,18 @@ class _FrequencyAudioPlayerState extends State<FrequencyAudioPlayer>
               Icon(Icons.volume_up, color: widget.accentColor, size: 20),
             ],
           ),
+          if (_finished) ...[
+            const SizedBox(height: 16),
+            SpiritForYou(
+              meaning: 'Du hast ${widget.durationMinutes} Minuten lang '
+                  '${widget.frequencyHz} Hz gehört. Wichtig ist, ob es dir '
+                  'jetzt besser geht als vorher.',
+              today: 'Bleib noch eine Minute still sitzen, bevor du wieder '
+                  'zum Handy greifst.',
+              question: 'Was hat sich beim Zuhören verändert?',
+              source: 'Frequenzen',
+            ),
+          ],
         ],
       ),
     );

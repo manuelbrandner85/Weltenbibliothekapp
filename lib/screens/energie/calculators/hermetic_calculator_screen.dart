@@ -2,6 +2,12 @@ import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 import 'dart:math' as math;
 
+import 'package:shared_preferences/shared_preferences.dart';
+
+import '../../../data/hermetic_laws.dart';
+import '../../../widgets/spirit_for_you.dart';
+import '../../../widgets/wb/wb_panel.dart';
+
 /// ✨ Hermetischer Rechner – Die 7 Gesetze des Hermes Trismegistos (Kybalion)
 /// Cinema-Stil mit Metatron's Cube / Flower of Life Animation
 class HermeticCalculatorScreen extends StatefulWidget {
@@ -42,7 +48,8 @@ class _HermeticCalculatorScreenState extends State<HermeticCalculatorScreen>
       duration: const Duration(seconds: 4),
     )..repeat(reverse: true);
 
-    _tabCtrl = TabController(length: 4, vsync: this);
+    _tabCtrl = TabController(length: 5, vsync: this);
+    _loadDone();
   }
 
   @override
@@ -52,6 +59,24 @@ class _HermeticCalculatorScreenState extends State<HermeticCalculatorScreen>
     _breathCtrl.dispose();
     _tabCtrl.dispose();
     super.dispose();
+  }
+
+  static const _doneKey = 'hermetic_law_done';
+  String? _doneOn;
+
+  String get _today => DateTime.now().toIso8601String().substring(0, 10);
+
+  Future<void> _loadDone() async {
+    final prefs = await SharedPreferences.getInstance();
+    if (mounted) setState(() => _doneOn = prefs.getString(_doneKey));
+  }
+
+  Future<void> _toggleDone(bool done) async {
+    setState(() => _doneOn = done ? _today : null);
+    final prefs = await SharedPreferences.getInstance();
+    done
+        ? await prefs.setString(_doneKey, _today)
+        : await prefs.remove(_doneKey);
   }
 
   void _toggleMeditation() {
@@ -110,6 +135,7 @@ class _HermeticCalculatorScreenState extends State<HermeticCalculatorScreen>
               isScrollable: true,
               tabAlignment: TabAlignment.start,
               tabs: const [
+                Tab(text: 'Heute'),
                 Tab(text: 'Die 7 Gesetze'),
                 Tab(text: 'Alchemie'),
                 Tab(text: 'Meditation'),
@@ -121,6 +147,7 @@ class _HermeticCalculatorScreenState extends State<HermeticCalculatorScreen>
         body: TabBarView(
           controller: _tabCtrl,
           children: [
+            _buildTodayTab(),
             _buildLawsTab(),
             _buildAlchemyTab(),
             _buildMeditationTab(),
@@ -188,14 +215,64 @@ class _HermeticCalculatorScreenState extends State<HermeticCalculatorScreen>
     );
   }
 
+  Widget _buildTodayTab() {
+    final law = hermeticLawOfTheDay(DateTime.now());
+    const text = TextStyle(color: Colors.white70, fontSize: 16, height: 1.5);
+    return ListView(
+      padding: const EdgeInsets.fromLTRB(16, 16, 16, 80),
+      children: [
+        WBPanel(
+          world: WBWorld.energie,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const Text('Gesetz des Tages',
+                  style: TextStyle(color: Color(0xFFC79AFF), fontSize: 14)),
+              const SizedBox(height: 4),
+              Text(law.name,
+                  style: const TextStyle(
+                      color: Colors.white,
+                      fontSize: 20,
+                      fontWeight: FontWeight.w600)),
+              const SizedBox(height: 8),
+              Text(law.summary, style: text),
+              const SizedBox(height: 12),
+              Text(law.practice, style: text),
+            ],
+          ),
+        ),
+        const SizedBox(height: 12),
+        SpiritForYou(
+          meaning: law.plain,
+          today: law.taskFor('in deinem Alltag'),
+          question: law.question,
+          source: 'Hermetik',
+          tool: 'Reality-Check',
+          toolLabel: 'Auf meine Lage anwenden',
+        ),
+        const SizedBox(height: 12),
+        WBPanel(
+          world: WBWorld.energie,
+          padding: EdgeInsets.zero,
+          child: CheckboxListTile(
+            value: _doneOn == _today,
+            onChanged: (v) => _toggleDone(v ?? false),
+            title: const Text('Aufgabe heute erledigt',
+                style: TextStyle(color: Colors.white, fontSize: 16)),
+          ),
+        ),
+      ],
+    );
+  }
+
   // ── Tab 1: Die 7 Gesetze ─────────────────────────────────────────────────
 
   Widget _buildLawsTab() {
     return ListView.builder(
       padding: const EdgeInsets.fromLTRB(16, 16, 16, 80),
-      itemCount: _kLaws.length,
+      itemCount: hermeticLaws.length,
       itemBuilder: (context, i) => _LawCard(
-        law: _kLaws[i],
+        law: hermeticLaws[i],
         glowCtrl: _glowCtrl,
       ),
     );
@@ -520,7 +597,7 @@ class _SacredGeometryPainter extends CustomPainter {
 // ── Law Card Widget ───────────────────────────────────────────────────────────
 
 class _LawCard extends StatefulWidget {
-  final Map<String, dynamic> law;
+  final HermeticLaw law;
   final AnimationController glowCtrl;
 
   const _LawCard({required this.law, required this.glowCtrl});
@@ -564,7 +641,7 @@ class _LawCardState extends State<_LawCard> {
                     ),
                     child: Center(
                       child: Text(
-                        widget.law['number'] as String,
+                        widget.law.number,
                         style: TextStyle(
                           color: wbReadable(color),
                           fontSize: 20,
@@ -579,7 +656,7 @@ class _LawCardState extends State<_LawCard> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          widget.law['name'] as String,
+                          widget.law.name,
                           style: const TextStyle(
                             color: Colors.white,
                             fontSize: 14,
@@ -588,7 +665,7 @@ class _LawCardState extends State<_LawCard> {
                         ),
                         const SizedBox(height: 2),
                         Text(
-                          widget.law['latin'] as String,
+                          widget.law.latin,
                           style: TextStyle(
                             color: wbReadable(color).withValues(alpha: 0.7),
                             fontSize: 14,
@@ -613,7 +690,7 @@ class _LawCardState extends State<_LawCard> {
           Padding(
             padding: const EdgeInsets.fromLTRB(84, 0, 20, 16),
             child: Text(
-              widget.law['summary'] as String,
+              widget.law.summary,
               style: TextStyle(
                 color: Colors.white.withValues(alpha: 0.55),
                 fontSize: 14,
@@ -639,10 +716,10 @@ class _LawCardState extends State<_LawCard> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         _infoSection('Erklärung',
-                            widget.law['explanation'] as String, color),
+                            widget.law.explanation, color),
                         const SizedBox(height: 14),
                         _infoSection(
-                            'Praxis', widget.law['practice'] as String, color),
+                            'Praxis', widget.law.practice, color),
                         const SizedBox(height: 14),
                         Container(
                           padding: const EdgeInsets.all(14),
@@ -663,7 +740,7 @@ class _LawCardState extends State<_LawCard> {
                               const SizedBox(width: 8),
                               Expanded(
                                 child: Text(
-                                  widget.law['affirmation'] as String,
+                                  widget.law.affirmation,
                                   style: TextStyle(
                                     color: wbReadable(color)
                                         .withValues(alpha: 0.9),
@@ -817,98 +894,6 @@ class _AlchemyCard extends StatelessWidget {
 }
 
 // ── Daten ─────────────────────────────────────────────────────────────────────
-
-const List<Map<String, dynamic>> _kLaws = [
-  {
-    'number': 'I',
-    'name': 'Das Mentalismus-Gesetz',
-    'latin': 'Mens Omnia',
-    'color': Color(0xFFFFD54F),
-    'summary': 'Das All ist Geist; das Universum ist mental.',
-    'explanation':
-        'Alles, was existiert, ist eine Manifestation des universellen Geistes. Gedanken sind real und schöpferisch. Die physische Welt ist eine Projektion des Bewusstseins.',
-    'practice':
-        'Beobachte deine dominierenden Gedanken. Was du konstant denkst, manifestiert sich in deiner Realität. Wähle bewusst.',
-    'affirmation':
-        'Mein Geist ist schöpferisch. Ich gestalte meine Realität durch meine Gedanken.',
-  },
-  {
-    'number': 'II',
-    'name': 'Das Entsprechungs-Gesetz',
-    'latin': 'Analogia',
-    'color': Color(0xFFAB47BC),
-    'summary': 'Wie oben, so unten; wie innen, so außen.',
-    'explanation':
-        'Was im Kleinen gilt, gilt auch im Großen. Das Mikrokosmos spiegelt den Makrokosmos. Dein innerer Zustand zeigt sich in deiner äußeren Welt.',
-    'practice':
-        'Betrachte Probleme auf verschiedenen Ebenen: körperlich, emotional, mental, spirituell. Heilung auf einer Ebene heilt alle.',
-    'affirmation': 'Was ich in mir heile, heile ich in meiner Welt.',
-  },
-  {
-    'number': 'III',
-    'name': 'Das Schwingungsgesetz',
-    'latin': 'Vibratio',
-    'color': Color(0xFF26C6DA),
-    'summary': 'Nichts ruht; alles bewegt sich; alles schwingt.',
-    'explanation':
-        'Jedes Atom, jeder Gedanke, jede Emotion schwingt mit einer bestimmten Frequenz. Höhere Schwingung entspricht höherem Bewusstsein.',
-    'practice':
-        'Hebe deine Schwingung durch: Dankbarkeit, Freude, Liebe, Natur, Musik, Meditation.',
-    'affirmation': 'Ich erhöhe bewusst meine Frequenz durch Freude und Liebe.',
-  },
-  {
-    'number': 'IV',
-    'name': 'Das Polaritätsgesetz',
-    'latin': 'Polaritas',
-    'color': Color(0xFFEC407A),
-    'summary':
-        'Alles ist dual; alles hat zwei Pole; Gegensätze sind identisch.',
-    'explanation':
-        'Heiß und kalt, Licht und Dunkel, Liebe und Hass sind nur verschiedene Grade derselben Qualität. Durch mentale Transmutation kannst du Pole verschieben.',
-    'practice':
-        'Bei negativen Gedanken: Verschiebe bewusst zum positiven Pol. Ärger → Verständnis. Angst → Mut.',
-    'affirmation':
-        'Ich transmutiere das Negative in seiner eigenen Qualität in Positives.',
-  },
-  {
-    'number': 'V',
-    'name': 'Das Rhythmusgesetz',
-    'latin': 'Rhythmus',
-    'color': Color(0xFF66BB6A),
-    'summary': 'Alles fließt aus und ein; alles hat seine Gezeiten.',
-    'explanation':
-        'Wie das Pendel schwingt, so pendelt alles im Leben. Auf Expansion folgt Kontraktion, auf Freude Herausforderung. Widerstand gegen den Rhythmus erzeugt Leiden.',
-    'practice':
-        'Erkenne die Zyklen in deinem Leben. Nutze die Ebbe zum Reflektieren, die Flut zum Handeln.',
-    'affirmation': 'Ich vertraue den Zyklen des Lebens. Alles hat seine Zeit.',
-  },
-  {
-    'number': 'VI',
-    'name': 'Das Kausalitätsgesetz',
-    'latin': 'Causa et Effectus',
-    'color': Color(0xFFFF7043),
-    'summary': 'Jede Ursache hat ihre Wirkung; jede Wirkung ihre Ursache.',
-    'explanation':
-        'Es gibt keine Zufälle. Jedes Ereignis ist das Ergebnis einer Ursache. Indem du die Ursachen (Gedanken, Emotionen, Handlungen) gestaltest, gestaltest du die Wirkungen.',
-    'practice':
-        'Frage bei jeder Situation: Was habe ich durch meine Gedanken und Handlungen gesät?',
-    'affirmation': 'Ich säe bewusst, was ich ernten möchte.',
-  },
-  {
-    'number': 'VII',
-    'name': 'Das Geschlechtergesetz',
-    'latin': 'Genus',
-    'color': Color(0xFF7E57C2),
-    'summary':
-        'Geschlecht ist in allem; alles hat sein maskulines und feminines Prinzip.',
-    'explanation':
-        'Das maskuline Prinzip (Initiierung, Aktivität, Wille) und das feminine Prinzip (Empfang, Kreativität, Intuition) existieren in allem — in der Natur, im Menschen, im Kosmos.',
-    'practice':
-        'Kultiviere beide Prinzipien in dir. Wann bist du zu sehr im Tun (maskulin)? Wann zu sehr im Warten (feminin)?',
-    'affirmation':
-        'Ich integriere Aktion und Empfangen in harmonischer Balance.',
-  },
-];
 
 const List<Map<String, dynamic>> _kAlchemySymbols = [
   {

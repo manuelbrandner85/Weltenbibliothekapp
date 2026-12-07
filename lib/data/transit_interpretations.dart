@@ -1,5 +1,5 @@
 // Lookup-Tabelle fuer Transit-Aspekt-Deutungen.
-// Bereich B3 -- aus dem Natal-Chart-Service abfragbar.
+// Für alle anderen Paare baut services/personal_transits.dart den Text.
 //
 // Schluessel-Format: 'transit_planet-aspect-natal_planet'
 // (z.B. 'sun-conj-sun' = Solar Return)
@@ -17,7 +17,7 @@ const Map<String, TransitInterpretation> transitInterpretations = {
   // Sonne
   'sun-conj-sun': TransitInterpretation(
       'Solar Return',
-      'Dein persönliches Neujahr -- die Sonne kehrt an den Geburtsort zurück. '
+      'Dein persönliches Neujahr. Die Sonne steht wieder da, wo sie bei deiner Geburt stand. '
           'Energie-Reset, Vision-Setting und Selbstpositionierung.',
       'transform'),
   'sun-trine-moon': TransitInterpretation(
@@ -28,7 +28,7 @@ const Map<String, TransitInterpretation> transitInterpretations = {
   'sun-square-saturn': TransitInterpretation(
       'Sonne Quadrat Saturn',
       'Pflicht steht zwischen dir und deinem Lebensgefühl. Strukturieren statt '
-          'rebellieren -- das Limit testet, was wirklich tragfähig ist.',
+          'rebellieren. Das Limit testet, was wirklich tragfähig ist.',
       'tension'),
   'sun-conj-jupiter': TransitInterpretation(
       'Sonne Konjunktion Jupiter',
@@ -54,7 +54,7 @@ const Map<String, TransitInterpretation> transitInterpretations = {
       'harmonic'),
   'moon-square-mars': TransitInterpretation(
       'Mond Quadrat Mars',
-      'Emotionale Hitze -- Reizbarkeit möglich. Frust über Bewegung kanalisieren, '
+      'Emotionale Hitze, Reizbarkeit möglich. Frust über Bewegung kanalisieren, '
           'nicht über Streit.',
       'tension'),
 
@@ -91,14 +91,14 @@ const Map<String, TransitInterpretation> transitInterpretations = {
       'harmonic'),
   'venus-square-saturn': TransitInterpretation(
       'Venus Quadrat Saturn',
-      'Liebes-Prüfung. Mangel-Gefühl möglich -- aber auch Chance für reife '
+      'Liebes-Prüfung. Mangel-Gefühl möglich, aber auch Chance für reife '
           'Bindung statt Spielerei.',
       'tension'),
 
   // Mars
   'mars-conj-sun': TransitInterpretation(
       'Mars Konjunktion Sonne',
-      'Energie-Boost. Mut, Initiative, Sport-Tag. Kann auch hitzig werden -- '
+      'Energie-Boost. Mut, Initiative, Sport-Tag. Kann auch hitzig werden. '
           'Energie konstruktiv kanalisieren.',
       'tension'),
   'mars-square-sun': TransitInterpretation(
@@ -126,12 +126,12 @@ const Map<String, TransitInterpretation> transitInterpretations = {
   // Saturn
   'saturn-conj-sun': TransitInterpretation(
       'Saturn Konjunktion Sonne',
-      'Reife-Zyklus. Wer bin ich, wenn ich erwachsen werde? Verantwortung kommt -- '
+      'Reife-Zyklus. Wer bin ich, wenn ich erwachsen werde? Verantwortung kommt, '
           'aber auch eine festere Identität.',
       'transform'),
   'saturn-conj-moon': TransitInterpretation(
       'Saturn Konjunktion Mond',
-      'Emotionale Reifung. Es kann sich einsam anfühlen -- aber du baust '
+      'Emotionale Reifung. Es kann sich einsam anfühlen, aber du baust '
           'tragfähige Strukturen für dein Inneres.',
       'transform'),
   'saturn-square-sun': TransitInterpretation(
@@ -143,7 +143,7 @@ const Map<String, TransitInterpretation> transitInterpretations = {
   // Uranus
   'uranus-conj-sun': TransitInterpretation(
       'Uranus Konjunktion Sonne',
-      'Befreiung! Plietzliche Wende, Umbruch. Wandel zulassen statt '
+      'Befreiung! Plötzliche Wende, Umbruch. Wandel zulassen statt '
           'verkrampfen.',
       'transform'),
   'uranus-square-sun': TransitInterpretation(
@@ -171,10 +171,3 @@ const Map<String, TransitInterpretation> transitInterpretations = {
           'wieder geboren wirst? Macht-Themen kommen auf.',
       'transform'),
 };
-
-/// Sucht alle Interpretationen, deren Schluessel das Praefix matched.
-List<TransitInterpretation> interpretationsFor(String aspectKey) {
-  final exact = transitInterpretations[aspectKey];
-  if (exact != null) return [exact];
-  return [];
-}

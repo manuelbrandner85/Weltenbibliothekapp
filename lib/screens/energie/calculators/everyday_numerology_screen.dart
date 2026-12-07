@@ -8,10 +8,13 @@ import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 import 'package:flutter/services.dart';
 
 import '../../../services/spirit_calculations/numerology_engine.dart';
+import '../../../services/spirit_numbers.dart';
+import '../../../services/storage_service.dart';
 import '../../../services/streak_tracking_service.dart';
 import '../../../widgets/cinematic/wb_ambient_particles.dart';
 import '../../../widgets/cinematic/wb_glass_app_bar.dart';
 import '../../../widgets/cinematic/wb_vignette.dart';
+import '../../../widgets/spirit_for_you.dart';
 import '../../../theme/wb_cinematic_tokens.dart';
 import 'shared_calc_bg.dart';
 
@@ -32,10 +35,15 @@ class _EverydayNumerologyScreenState extends State<EverydayNumerologyScreen> {
   int? _phoneNumber;
   int? _plateNumber;
 
+  /// The card belongs to the number that was calculated last.
+  EverydayThing? _last;
+  int? _lifePath;
+
   @override
   void initState() {
     super.initState();
     StreakTrackingService().trackToolUsage('numerology_everyday');
+    _loadLifePath();
   }
 
   @override
@@ -46,19 +54,50 @@ class _EverydayNumerologyScreenState extends State<EverydayNumerologyScreen> {
     super.dispose();
   }
 
+  Future<void> _loadLifePath() async {
+    try {
+      final p = (await StorageService().loadEnergieProfile())?.forCalculation;
+      if (p == null || !mounted) return;
+      setState(
+          () => _lifePath = NumerologyEngine.calculateLifePath(p.birthDate));
+    } catch (_) {
+      // Without a profile the card works without the comparison.
+    }
+  }
+
+  /// Card for [thing], or nothing if another number was calculated last.
+  List<Widget> _forYou(EverydayThing thing, int? number) {
+    if (_last != thing || number == null) return const [];
+    final texts = everydayTexts(thing, number, _lifePath);
+    if (texts == null) return const [];
+    return [
+      const SizedBox(height: 14),
+      SpiritForYou(meaning: texts.$1, today: texts.$2),
+    ];
+  }
+
   void _calcAddress() {
     final n = NumerologyEngine.calculateAddressNumber(_addressCtrl.text);
-    setState(() => _addressNumber = n);
+    setState(() {
+      _addressNumber = n;
+      _last = EverydayThing.home;
+    });
   }
 
   void _calcPhone() {
     final n = NumerologyEngine.calculatePhoneNumber(_phoneCtrl.text);
-    setState(() => _phoneNumber = n);
+    setState(() {
+      _phoneNumber = n;
+      _last = EverydayThing.phone;
+    });
   }
 
   void _calcPlate() {
     final n = NumerologyEngine.calculateLicensePlate(_plateCtrl.text);
-    setState(() => _plateNumber = n);
+    setState(() {
+      _plateNumber = n;
+      _last = EverydayThing.plate;
+    });
   }
 
   @override
@@ -99,6 +138,7 @@ class _EverydayNumerologyScreenState extends State<EverydayNumerologyScreen> {
                         : NumerologyEngine.getAddressNumberMeaning(
                             _addressNumber!),
                   ),
+                  ..._forYou(EverydayThing.home, _addressNumber),
                   const SizedBox(height: 14),
                   _SectionCard(
                     title: 'Deine Telefonnummer',
@@ -115,6 +155,7 @@ class _EverydayNumerologyScreenState extends State<EverydayNumerologyScreen> {
                         ? null
                         : NumerologyEngine.getPhoneNumberMeaning(_phoneNumber!),
                   ),
+                  ..._forYou(EverydayThing.phone, _phoneNumber),
                   const SizedBox(height: 14),
                   _SectionCard(
                     title: 'Dein Kennzeichen',
@@ -133,6 +174,7 @@ class _EverydayNumerologyScreenState extends State<EverydayNumerologyScreen> {
                         : NumerologyEngine.getLicensePlateMeaning(
                             _plateNumber!),
                   ),
+                  ..._forYou(EverydayThing.plate, _plateNumber),
                 ],
               ),
             ),

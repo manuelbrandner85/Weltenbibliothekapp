@@ -1,16 +1,4 @@
-// 🕉️ MANTRA-PRAXIS · Audio-Aussprache + Mala-Counter + Tagesmantra
-//
-// Hyperrealistisch-cinematic: WBGlassAppBar mit ShaderMask-Titel, 6-Layer-BG
-// (Radial-Nebula → 3 CineOrbs → 42 Ambient-Particles → Light-Beam → Vignette),
-// BackdropFilter-glassmorphe Karten mit doppelten Shadows.
-//
-// Features:
-// - 8 klassische Mantras (Sanskrit + Transliteration + deutsche Bedeutung)
-// - TTS-Aussprache jedes Mantras (langsam, klar, mehrfach)
-// - 108-Mala-Counter (gross-tap-area, Haptic-Feedback alle 9 Perlen)
-// - Tagesmantra-Auswahl basierend auf Wochentag (klassische Hindu-Zuordnung)
-// - Verbindung zu 21-Tage-Mantra-Lernreihe (vorhanden)
-
+// Mantra practice: pronunciation, 108 bead counter and the days practised.
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:ui';
 
@@ -19,10 +7,14 @@ import 'package:flutter/services.dart';
 import 'package:flutter_tts/flutter_tts.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../../../data/mantras_extended.dart';
+import '../../../data/spirit_practice.dart';
+import '../../../services/daily_mantra_service.dart';
 import '../../../theme/wb_cinematic_tokens.dart';
 import '../../../widgets/cinematic/wb_ambient_particles.dart';
 import '../../../widgets/cinematic/wb_glass_app_bar.dart';
 import '../../../widgets/cinematic/wb_vignette.dart';
+import '../../../widgets/spirit_for_you.dart';
 
 class MantraPracticeScreen extends StatefulWidget {
   const MantraPracticeScreen({super.key});
@@ -46,6 +38,11 @@ class _MantraPracticeScreenState extends State<MantraPracticeScreen>
   static const Color _secondary = Color(0xFFC79AFF); // deep orange
   static const Color _accent = Color(0xFFA855F7); // magenta
   static const String _kvKey = 'mantra_counter_v1';
+  static const String _kDays = 'mantra_practice_days_v1';
+  static const String _kToday = 'mantra_today_v1';
+
+  /// From here on a day counts as practised.
+  static const int _dayGoal = 9;
 
   late final FlutterTts _tts;
   late final AnimationController _bgCtrl;
@@ -54,6 +51,13 @@ class _MantraPracticeScreenState extends State<MantraPracticeScreen>
   _Mantra? _selected;
   int _beadCount = 0;
   bool _speaking = false;
+  bool _loaded = false;
+  List<String> _days = [];
+  String _todayKey = '';
+  int _today = 0;
+
+  late final List<_Mantra> _all;
+  late final _Mantra _dayMantra;
 
   static final List<_Mantra> _mantras = [
     _Mantra(
@@ -133,17 +137,6 @@ class _MantraPracticeScreenState extends State<MantraPracticeScreen>
     ),
   ];
 
-  // Hindu-klassische Wochentag-Zuordnung
-  static const Map<int, String> _dayMantraId = {
-    DateTime.monday: 'omnamahshivaya',
-    DateTime.tuesday: 'ganapati',
-    DateTime.wednesday: 'ganapati',
-    DateTime.thursday: 'lokah',
-    DateTime.friday: 'shanti',
-    DateTime.saturday: 'soham',
-    DateTime.sunday: 'gayatri',
-  };
-
   @override
   void initState() {
     super.initState();
@@ -156,11 +149,19 @@ class _MantraPracticeScreenState extends State<MantraPracticeScreen>
         AnimationController(vsync: this, duration: const Duration(seconds: 2))
           ..repeat(reverse: true);
     _loadCounter();
-    // Auto-Select Tagesmantra
-    final id = _dayMantraId[DateTime.now().weekday] ?? 'om';
-    _selected =
-        _mantras.firstWhere((m) => m.id == id, orElse: () => _mantras.first);
+    final chosen = mantraToPractice;
+    mantraToPractice = null;
+    final known = {for (final m in _mantras) m.id};
+    _all = [
+      ..._mantras,
+      for (final m in [...mantraLibrary, if (chosen != null) chosen])
+        if (known.add(m.id)) _Mantra.of(m),
+    ];
+    _dayMantra = _byId(mantraOfTheDay().id);
+    _selected = chosen == null ? _dayMantra : _byId(chosen.id);
   }
+
+  _Mantra _byId(String id) => _all.firstWhere((m) => m.id == id);
 
   Future<void> _setupTts() async {
     await _tts
@@ -175,14 +176,23 @@ class _MantraPracticeScreenState extends State<MantraPracticeScreen>
 
   Future<void> _loadCounter() async {
     final prefs = await SharedPreferences.getInstance();
-    if (mounted) {
-      setState(() => _beadCount = prefs.getInt(_kvKey) ?? 0);
-    }
+    if (!mounted) return;
+    setState(() {
+      _beadCount = prefs.getInt(_kvKey) ?? 0;
+      _days = prefs.getStringList(_kDays) ?? [];
+      // "2026-12-07 27"
+      final today = (prefs.getString(_kToday) ?? '').split(' ');
+      _todayKey = dayKey(DateTime.now());
+      if (today.first == _todayKey) _today = int.tryParse(today.last) ?? 0;
+      _loaded = true;
+    });
   }
 
   Future<void> _saveCounter() async {
     final prefs = await SharedPreferences.getInstance();
     await prefs.setInt(_kvKey, _beadCount);
+    await prefs.setString(_kToday, '$_todayKey $_today');
+    await prefs.setStringList(_kDays, _days);
   }
 
   Future<void> _speak() async {
@@ -197,7 +207,17 @@ class _MantraPracticeScreenState extends State<MantraPracticeScreen>
   }
 
   Future<void> _tapBead() async {
-    setState(() => _beadCount++);
+    if (!_loaded) return;
+    setState(() {
+      _beadCount++;
+      final key = dayKey(DateTime.now());
+      if (key != _todayKey) {
+        _todayKey = key;
+        _today = 0;
+      }
+      _today++;
+      if (_today >= _dayGoal && !_days.contains(key)) _days = [..._days, key];
+    });
     // Haptik alle 9 (Mala-Sub-Cycle)
     if (_beadCount % 9 == 0) {
       await HapticFeedback.mediumImpact();
@@ -324,6 +344,10 @@ class _MantraPracticeScreenState extends State<MantraPracticeScreen>
                 const SizedBox(height: 18),
                 _buildMalaCounter(),
                 const SizedBox(height: 18),
+                if (_today >= _dayGoal) ...[
+                  _buildForYou(),
+                  const SizedBox(height: 18),
+                ],
                 _buildMantraGrid(),
               ],
             ),
@@ -333,12 +357,35 @@ class _MantraPracticeScreenState extends State<MantraPracticeScreen>
     );
   }
 
-  Widget _buildTagesmantraHeader() {
-    final day = DateTime.now().weekday;
-    final dayMantra = _mantras.firstWhere(
-      (m) => m.id == (_dayMantraId[day] ?? 'om'),
-      orElse: () => _mantras.first,
+  Widget _buildForYou() {
+    final streak = practiceStreak(_days, DateTime.now());
+    return SpiritForYou(
+      meaning: streak > 1
+          ? 'Du hast heute $_today-mal wiederholt und übst seit $streak Tagen '
+              'ohne Pause. So wird aus dem Mantra eine Gewohnheit.'
+          : 'Du hast heute $_today-mal wiederholt. Morgen noch einmal, und '
+              'deine Reihe beginnt.',
+      today: 'Nimm ${_selected!.translit} mit in den Tag: Denk es dreimal, '
+          'wenn du das nächste Mal irgendwo wartest.',
+      question: 'Wie fühlt sich dein Kopf jetzt an?',
+      source: 'Mantra-Praxis',
     );
+  }
+
+  /// "Heute 27, 3 Tage in Folge, 12 Tage insgesamt"
+  String get _daysLine {
+    final streak = practiceStreak(_days, DateTime.now());
+    return [
+      _today < _dayGoal
+          ? 'Heute $_today von $_dayGoal, dann zählt der Tag'
+          : 'Heute $_today',
+      if (streak > 0) '${daysText(streak)} in Folge',
+      if (_days.isNotEmpty) '${daysText(_days.length)} insgesamt',
+    ].join('\n');
+  }
+
+  Widget _buildTagesmantraHeader() {
+    final dayMantra = _dayMantra;
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
       decoration: WBBoxDecoration(
@@ -358,10 +405,10 @@ class _MantraPracticeScreenState extends State<MantraPracticeScreen>
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text('Tagesmantra · ${_weekdayName(day)}',
+                Text('Mantra des Tages',
                     style: TextStyle(
                         color: Colors.white70,
-                        fontSize: 12,
+                        fontSize: 14,
                         letterSpacing: 0,
                         fontWeight: FontWeight.bold)),
                 Text(dayMantra.translit,
@@ -377,10 +424,10 @@ class _MantraPracticeScreenState extends State<MantraPracticeScreen>
             style: OutlinedButton.styleFrom(
               side: BorderSide(color: _primary.withValues(alpha: 0.6)),
               padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-              minimumSize: const Size(60, 32),
+              minimumSize: const Size(60, 44),
             ),
             child: const Text('Wählen',
-                style: TextStyle(color: _primary, fontSize: 14)),
+                style: TextStyle(color: _secondary, fontSize: 14)),
           ),
         ],
       ),
@@ -433,12 +480,13 @@ class _MantraPracticeScreenState extends State<MantraPracticeScreen>
                 ).createShader(r),
                 child: Text(
                   m.sanskrit,
-                  style: const TextStyle(
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
                     color: Colors.white,
-                    fontSize: 42,
+                    fontSize: m.sanskrit.length > 24 ? 24 : 42,
                     fontWeight: FontWeight.bold,
                     letterSpacing: 0,
-                    shadows: [
+                    shadows: const [
                       Shadow(
                           color: Colors.black87,
                           blurRadius: 18,
@@ -449,6 +497,7 @@ class _MantraPracticeScreenState extends State<MantraPracticeScreen>
               ),
               const SizedBox(height: 8),
               Text(m.translit,
+                  textAlign: TextAlign.center,
                   style: const TextStyle(
                       color: Colors.white,
                       fontSize: 20,
@@ -459,12 +508,18 @@ class _MantraPracticeScreenState extends State<MantraPracticeScreen>
                   textAlign: TextAlign.center,
                   style: const TextStyle(
                       color: Colors.white70, fontSize: 14, height: 1.5)),
-              const SizedBox(height: 12),
-              Row(mainAxisAlignment: MainAxisAlignment.center, children: [
-                _chip('🌗 ${m.day}'),
-                const SizedBox(width: 6),
-                _chip('${_elementEmoji(m.element)} ${m.element}'),
-              ]),
+              if (m.day != null) ...[
+                const SizedBox(height: 12),
+                Wrap(
+                  alignment: WrapAlignment.center,
+                  spacing: 6,
+                  runSpacing: 6,
+                  children: [
+                    _chip('🌗 ${m.day}'),
+                    _chip('${_elementEmoji(m.element!)} ${m.element}'),
+                  ],
+                ),
+              ],
               const SizedBox(height: 16),
               SizedBox(
                 width: double.infinity,
@@ -520,14 +575,15 @@ class _MantraPracticeScreenState extends State<MantraPracticeScreen>
                   Text('108-Mala-Counter',
                       style: TextStyle(
                           color: wbReadable(_accent),
-                          fontSize: 12,
+                          fontSize: 14,
                           letterSpacing: 0,
                           fontWeight: FontWeight.bold)),
                   if (_beadCount > 0)
-                    GestureDetector(
-                      onTap: _resetCounter,
-                      child: Icon(Icons.refresh,
-                          color: Colors.white.withValues(alpha: 0.6), size: 18),
+                    IconButton(
+                      tooltip: 'Runde neu beginnen',
+                      onPressed: _resetCounter,
+                      icon: Icon(Icons.refresh,
+                          color: Colors.white.withValues(alpha: 0.6), size: 20),
                     ),
                 ],
               ),
@@ -576,10 +632,10 @@ class _MantraPracticeScreenState extends State<MantraPracticeScreen>
                                 fontSize: 14,
                                 fontWeight: FontWeight.w600)),
                         const SizedBox(height: 4),
-                        const Text('Tap',
+                        const Text('Tippen',
                             style: TextStyle(
-                                color: Colors.white60,
-                                fontSize: 12,
+                                color: Colors.white70,
+                                fontSize: 14,
                                 letterSpacing: 0)),
                       ],
                     ),
@@ -603,6 +659,13 @@ class _MantraPracticeScreenState extends State<MantraPracticeScreen>
                     : '$rounds vollständige Runde${rounds == 1 ? "" : "n"} abgeschlossen',
                 style: const TextStyle(color: Colors.white70, fontSize: 14),
               ),
+              const SizedBox(height: 10),
+              Text(
+                _daysLine,
+                textAlign: TextAlign.center,
+                style: const TextStyle(
+                    color: Colors.white, fontSize: 14, height: 1.5),
+              ),
             ],
           ),
         ),
@@ -614,10 +677,10 @@ class _MantraPracticeScreenState extends State<MantraPracticeScreen>
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text('Alle 8 Mantras',
+        Text('Alle Mantras',
             style: TextStyle(
                 color: Colors.white.withValues(alpha: 0.7),
-                fontSize: 12,
+                fontSize: 14,
                 letterSpacing: 0,
                 fontWeight: FontWeight.bold)),
         const SizedBox(height: 10),
@@ -625,12 +688,12 @@ class _MantraPracticeScreenState extends State<MantraPracticeScreen>
           spacing: 8,
           runSpacing: 8,
           children: [
-            for (final m in _mantras)
+            for (final m in _all)
               GestureDetector(
                 onTap: () => setState(() => _selected = m),
                 child: Container(
                   padding:
-                      const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                      const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
                   decoration: WBBoxDecoration(
                     world: WBWorld.energie,
                     color: _selected?.id == m.id
@@ -670,19 +733,9 @@ class _MantraPracticeScreenState extends State<MantraPracticeScreen>
         border: Border.all(color: Colors.white.withValues(alpha: 0.15)),
       ),
       child: Text(text,
-          style: const TextStyle(color: Colors.white70, fontSize: 12)),
+          style: const TextStyle(color: Colors.white70, fontSize: 14)),
     );
   }
-
-  String _weekdayName(int d) => switch (d) {
-        DateTime.monday => 'Montag',
-        DateTime.tuesday => 'Dienstag',
-        DateTime.wednesday => 'Mittwoch',
-        DateTime.thursday => 'Donnerstag',
-        DateTime.friday => 'Freitag',
-        DateTime.saturday => 'Samstag',
-        _ => 'Sonntag',
-      };
 
   String _elementEmoji(String e) => switch (e) {
         'Feuer' => '🔥',
@@ -698,18 +751,28 @@ class _Mantra {
   final String sanskrit;
   final String translit;
   final String meaning;
-  final String day;
-  final String element;
+  final String? day;
+  final String? element;
   final String ttsText;
   const _Mantra({
     required this.id,
     required this.sanskrit,
     required this.translit,
     required this.meaning,
-    required this.day,
-    required this.element,
+    this.day,
+    this.element,
     required this.ttsText,
   });
+
+  _Mantra.of(MantraEntry m)
+      : this(
+          id: m.id,
+          sanskrit: m.sanskrit,
+          translit: m.translit,
+          meaning: '${m.simpleTranslation}\n${m.beginnerExplanation}',
+          // Remarks in brackets are not spoken.
+          ttsText: m.pronunciation.split('(').first.trim(),
+        );
 }
 
 // Cinematic glowing orb

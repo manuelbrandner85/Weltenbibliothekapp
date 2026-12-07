@@ -21,6 +21,9 @@ class _GroundingExercisesScreenState extends State<GroundingExercisesScreen> {
   _WeatherSnapshot? _weather;
   bool _weatherLoading = true;
 
+  /// Without a location the weather of Berlin is shown.
+  bool _located = false;
+
   @override
   void initState() {
     super.initState();
@@ -42,6 +45,7 @@ class _GroundingExercisesScreenState extends State<GroundingExercisesScreen> {
         if (loc != null) {
           useLat = loc.lat;
           useLon = loc.lng;
+          _located = true;
         }
       } catch (_) {}
 
@@ -202,7 +206,8 @@ class _GroundingExercisesScreenState extends State<GroundingExercisesScreen> {
                   ),
                   SizedBox(height: 8),
                   Text(
-                    'Tippe auf eine Übung für detaillierte Anleitung',
+                    'Tippe auf eine Übung. Du kannst sie gleich mit Uhr und '
+                    'Gong machen.',
                     textAlign: TextAlign.center,
                     style: TextStyle(color: Colors.white70),
                   ),
@@ -341,7 +346,36 @@ class _GroundingExercisesScreenState extends State<GroundingExercisesScreen> {
             child: Text('Schließen',
                 style: TextStyle(color: Colors.brown.shade300)),
           ),
+          FilledButton(
+            onPressed: () {
+              Navigator.pop(context);
+              _startExercise(exercise);
+            },
+            child: Text('Übung starten'),
+          ),
         ],
+      ),
+    );
+  }
+
+  void _startExercise(Map<String, String> exercise) {
+    final name = exercise['name']!;
+    final words = groundingWords[name]!;
+    // "10-15 Min" starts with the shorter time.
+    final minutes =
+        int.parse(exercise['duration']!.split(RegExp('[- ]')).first);
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => SpiritPracticeScreen(
+          title: name,
+          steps: [PracticeStep(name, exercise['description']!, minutes * 60)],
+          closing: SpiritForYou(
+            meaning: words.meaning,
+            today: words.today,
+            question: words.question,
+            source: 'Erdung',
+          ),
+        ),
       ),
     );
   }
@@ -378,7 +412,8 @@ class _GroundingExercisesScreenState extends State<GroundingExercisesScreen> {
           SizedBox(width: 10),
           Expanded(
               child: Text(
-                  'Standort/Wetter nicht verfügbar — manuelle Übungs-Wahl',
+                  'Das Wetter ist gerade nicht abrufbar. Such dir einfach '
+                  'eine Übung aus.',
                   style: TextStyle(color: Colors.white70, fontSize: 14))),
         ]),
       );
@@ -409,7 +444,9 @@ class _GroundingExercisesScreenState extends State<GroundingExercisesScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text('${w.tempC.round()}°C · Wind ${w.windKmh.round()} km/h',
+              Text(
+                  '${_located ? '' : 'Wetter in Berlin: '}'
+                  '${w.tempC.round()}°C · Wind ${w.windKmh.round()} km/h',
                   style: const TextStyle(
                       color: Colors.white,
                       fontSize: 14,
@@ -427,7 +464,12 @@ class _GroundingExercisesScreenState extends State<GroundingExercisesScreen> {
             color: Colors.black.withValues(alpha: 0.3),
             borderRadius: BorderRadius.circular(10),
           ),
-          child: Text('${rating.score}%',
+          child: Text(
+              rating.score >= 70
+                  ? 'gut'
+                  : rating.score >= 40
+                      ? 'geht'
+                      : 'drinnen',
               style: TextStyle(
                   color: color, fontSize: 14, fontWeight: FontWeight.bold)),
         ),
@@ -466,6 +508,10 @@ class _GroundingExercisesScreenState extends State<GroundingExercisesScreen> {
     if (w.windKmh > 40) {
       score -= 15;
       msg = 'Stürmisch — drinnen erden, Wind-Praxis (Tag 7) anders nutzen.';
+    }
+    if (w.code >= 95) {
+      score = 0;
+      msg = 'Gewitter. Bleib drinnen und nimm eine Atemübung.';
     }
     return _GroundingRating(score: score.clamp(0, 100), recommendation: msg);
   }

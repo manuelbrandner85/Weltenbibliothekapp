@@ -15,12 +15,15 @@ import 'package:weltenbibliothek/services/spirit_store.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import '../../../data/moon_phase_advice.dart';
 import '../../../data/spirit_tables.dart';
 
 import '../../../services/moon_calculator.dart';
+import '../../../services/moon_journal_migration.dart';
 import '../../../services/moon_recommendations.dart';
 
 import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
+import '../../../widgets/spirit_for_you.dart';
 import '../../../widgets/wb/wb_emoji_icon.dart';
 import '../../../utils/wb_error_text.dart';
 import '../../../widgets/wb_empty_text.dart';
@@ -437,6 +440,7 @@ class _TodayTab extends StatelessWidget {
   Widget build(BuildContext context) {
     final tips = getDailyMoonTips(snapshot);
     final headline = buildMoonHeadline(snapshot);
+    final advice = moonPhaseAdvice[snapshot.phaseKey]!;
 
     return ListView(
       padding: const EdgeInsets.all(16),
@@ -444,6 +448,14 @@ class _TodayTab extends StatelessWidget {
         _MoonHeroCard(snapshot: snapshot, headline: headline),
         const SizedBox(height: 16),
         _FactsRow(snapshot: snapshot),
+        const SizedBox(height: 16),
+        SpiritForYou(
+          meaning: '${advice.meaning} Der Mond steht in '
+              '${snapshot.moonSignName}.',
+          today: advice.today,
+          question: advice.question,
+          source: 'Mondkalender',
+        ),
         const SizedBox(height: 20),
         const Padding(
           padding: EdgeInsets.only(left: 4, bottom: 8),
@@ -1322,6 +1334,7 @@ class _JournalTabState extends State<_JournalTab> {
   }
 
   Future<List<_JournalEntry>> _loadEntries() async {
+    await migrateMoonJournal();
     final rows = await SpiritStore.of('moon_journal').rows();
     return rows.map(_JournalEntry.fromRow).toList();
   }
@@ -1397,6 +1410,19 @@ class _JournalTabState extends State<_JournalTab> {
     }
   }
 
+  /// The answer belongs into this journal, so the card has no own question.
+  Widget _forYou() {
+    final advice = moonPhaseAdvice[widget.snapshot.phaseKey]!;
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 16),
+      child: SpiritForYou(
+        meaning: advice.meaning,
+        today: 'Tippe auf Eintrag und beantworte in zwei Sätzen: '
+            '${advice.question}',
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return Stack(
@@ -1443,15 +1469,14 @@ class _JournalTabState extends State<_JournalTab> {
               final entries = snap.data ?? const [];
               if (entries.isEmpty) {
                 return ListView(
-                  children: const [
-                    SizedBox(height: 80),
-                    Center(
+                  padding: const EdgeInsets.fromLTRB(16, 16, 16, 96),
+                  children: [
+                    _forYou(),
+                    const Center(
                       child: Padding(
-                        padding: EdgeInsets.symmetric(horizontal: 32),
+                        padding: EdgeInsets.symmetric(horizontal: 16),
                         child: Column(
                           children: [
-                            Text('📖', style: TextStyle(fontSize: 64)),
-                            SizedBox(height: 12),
                             Text(
                               'Dein Mond-Tagebuch ist noch leer.',
                               style: TextStyle(
@@ -1478,11 +1503,13 @@ class _JournalTabState extends State<_JournalTab> {
               }
               return ListView.builder(
                 padding: const EdgeInsets.fromLTRB(16, 16, 16, 96),
-                itemCount: entries.length,
-                itemBuilder: (_, i) => _JournalEntryCard(
-                  entry: entries[i],
-                  onDelete: () => _confirmDelete(entries[i]),
-                ),
+                itemCount: entries.length + 1,
+                itemBuilder: (_, i) => i == 0
+                    ? _forYou()
+                    : _JournalEntryCard(
+                        entry: entries[i - 1],
+                        onDelete: () => _confirmDelete(entries[i - 1]),
+                      ),
               );
             },
           ),
@@ -1597,7 +1624,7 @@ class _JournalEntryCard extends StatelessWidget {
             ],
           ),
           const SizedBox(height: 8),
-          Text(
+          PlainText(
             entry.content,
             style: const TextStyle(
               color: Colors.white,

@@ -1,8 +1,5 @@
-// 🥁 SCHAMANISCHE REISE · AI-Guided Multi-Phase Narrative + Drum-Pulse
-//
-// Komplement-Tool zum existierenden ShamanicJourneyToolScreen (Timer/Journal).
-// Hier: text-geführte 5-Phasen-Reise mit AI-Narration und visuellem
-// Theta-Drum-Pulse (~4 Hz, Trommel-Reise-Frequenz, ohne Audio-Asset).
+// Guided shamanic journey in five parts with drum, voice and return signal.
+// The texts are built in; the AI can write a journey for the question instead.
 //
 // Phasen:
 //   1. Eingang  — Tor öffnet sich zur gewählten Welt
@@ -16,6 +13,7 @@
 // Safety: "Zurück ins Hier"-Button immer sichtbar.
 
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
+import 'dart:async';
 import 'dart:convert';
 import 'dart:math' as math;
 import 'dart:ui';
@@ -28,13 +26,17 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../../config/api_config.dart';
 import '../../../core/storage/unified_storage_service.dart';
+import '../../../data/spirit_practice.dart';
+import '../../../services/practice_audio.dart';
 import '../../../services/spirit_reading_service.dart';
 import '../../../theme/wb_cinematic_tokens.dart';
 import '../../../widgets/cinematic/wb_ambient_particles.dart';
 import '../../../widgets/cinematic/wb_glass_app_bar.dart';
 import '../../../widgets/cinematic/wb_vignette.dart';
+import '../../../widgets/spirit_for_you.dart';
+import '../../../widgets/wb/wb_ambient.dart';
 import '../../../widgets/wb/wb_emoji_icon.dart';
-import '../../../utils/wb_error_text.dart';
+import '../../../utils/wb_toast.dart';
 
 class ShamanicGuidedJourneyScreen extends StatefulWidget {
   const ShamanicGuidedJourneyScreen({super.key});
@@ -63,9 +65,17 @@ class _ShamanicGuidedJourneyScreenState
   String _question = '';
   List<String> _narration = [];
   int _currentNarrationIndex = 0;
-  bool _loadingNarration = false;
-  String? _error;
   List<_JourneyHistory> _history = [];
+
+  /// Time for listening and looking around, before it goes on by itself.
+  static const _partTime = Duration(seconds: 90);
+  final PracticeAudio _audio = PracticeAudio();
+  bool _drum = true;
+  bool _aloud = true;
+  bool _ai = false;
+  PracticeClock? _clock;
+  Timer? _ticker;
+  int _request = 0;
 
   late final AnimationController _drumCtrl;
   late final AnimationController _ambientCtrl;
@@ -97,6 +107,8 @@ class _ShamanicGuidedJourneyScreenState
 
   @override
   void dispose() {
+    _ticker?.cancel();
+    _audio.dispose();
     _drumCtrl.dispose();
     _ambientCtrl.dispose();
     _fadeCtrl.dispose();
@@ -123,14 +135,90 @@ class _ShamanicGuidedJourneyScreenState
   }
 
   Future<void> _startJourney() async {
+    if (!mounted || _phase != _Phase.pickWorld) return;
     HapticFeedback.mediumImpact();
+    final builtIn = builtInJourneys[_world.code]!;
+    if (!_ai) {
+      _begin(builtIn);
+      return;
+    }
+    final request = ++_request;
+    setState(() => _phase = _Phase.generating);
+    final written = await _askAi();
+    // Left in the meantime.
+    if (!mounted || request != _request) return;
+    if (written == null) {
+      WBToast.info(context,
+          'Die KI ist gerade nicht erreichbar. Du reist mit dem festen Text.');
+    }
+    _begin(written ?? builtIn);
+  }
+
+  void _begin(List<String> narration) {
     setState(() {
-      _phase = _Phase.generating;
-      _error = null;
-      _narration = [];
+      _narration = narration;
       _currentNarrationIndex = 0;
-      _loadingNarration = true;
+      _phase = _Phase.journeying;
     });
+    _audio.begin();
+    _playPart();
+    _playDrum();
+  }
+
+  bool get _lastPart => _currentNarrationIndex == _narration.length - 1;
+
+  Future<void> _playDrum() async {
+    final bpm = _lastPart ? returnBpm : journeyBpm[_world.code]!;
+    final ok = await _audio.loop(
+      _drum ? WBSound.trommel : WBSound.stille,
+      volume: 0.35,
+      speed: bpm / WBAmbient.drumBpm,
+    );
+    if (!ok && mounted) {
+      WBToast.info(context, 'Die Trommel braucht beim ersten Mal Internet.');
+    }
+  }
+
+  /// Shows the current part and, if wanted, reads it and goes on by itself.
+  void _playPart() {
+    _fadeCtrl.forward(from: 0);
+    _ticker?.cancel();
+    _clock = null;
+    if (!_aloud) return;
+    final clock = _clock = PracticeClock(_partTime)..start();
+    _ticker = Timer.periodic(const Duration(milliseconds: 500), (_) {
+      if (clock.secondsLeft() == 0) {
+        _nextPhase();
+      } else {
+        setState(() {});
+      }
+    });
+    _speakPart();
+  }
+
+  Future<void> _speakPart() async {
+    final text = _narration[_currentNarrationIndex]
+        .replaceAll('#', '')
+        .replaceAll('*', '');
+    if (await _audio.speak(text) || !mounted) return;
+    _setAloud(false);
+    WBToast.info(context, 'Auf diesem Gerät gibt es keine Vorlesestimme.');
+  }
+
+  void _setAloud(bool on) {
+    setState(() => _aloud = on);
+    if (_phase != _Phase.journeying) return;
+    if (!on) _audio.silenceVoice();
+    _playPart();
+  }
+
+  void _setDrum(bool on) {
+    setState(() => _drum = on);
+    if (_phase == _Phase.journeying) _playDrum();
+  }
+
+  /// Null if the AI is not reachable.
+  Future<List<String>?> _askAi() async {
     try {
       final prompt = StringBuffer()
         ..writeln('Führe eine schamanische ${_world.label}-Reise in 5 Phasen.')
@@ -178,33 +266,12 @@ class _ShamanicGuidedJourneyScreenState
                 '') as String)
             .trim();
         final phases = _parsePhases(answer);
-        if (phases.length >= 3 && mounted) {
-          setState(() {
-            _narration = phases;
-            _loadingNarration = false;
-            _phase = _Phase.journeying;
-          });
-          _fadeCtrl.forward(from: 0);
-          return;
-        }
+        if (phases.length >= 3) return phases;
       }
-      if (mounted) {
-        setState(() {
-          _error =
-              'Die KI-Reise ist gerade nicht verfügbar. Bitte versuche es noch einmal.';
-          _loadingNarration = false;
-          _phase = _Phase.pickWorld;
-        });
-      }
-    } catch (e) {
-      if (mounted) {
-        setState(() {
-          _error = wbErrorText(e);
-          _loadingNarration = false;
-          _phase = _Phase.pickWorld;
-        });
-      }
+    } catch (_) {
+      // Offline: the built-in journey takes over.
     }
+    return null;
   }
 
   List<String> _parsePhases(String text) {
@@ -242,16 +309,23 @@ class _ShamanicGuidedJourneyScreenState
 
   void _nextPhase() {
     HapticFeedback.selectionClick();
-    if (_currentNarrationIndex < _narration.length - 1) {
+    _audio.silenceVoice();
+    if (!_lastPart) {
       setState(() => _currentNarrationIndex++);
-      _fadeCtrl.forward(from: 0);
+      if (_lastPart) _playDrum();
+      _playPart();
     } else {
+      _ticker?.cancel();
+      _audio.finish().ignore();
       setState(() => _phase = _Phase.complete);
     }
   }
 
   void _tagOut() {
     HapticFeedback.heavyImpact();
+    _request++;
+    _ticker?.cancel();
+    _audio.hush();
     setState(() {
       _phase = _Phase.pickWorld;
       _narration = [];
@@ -288,8 +362,8 @@ class _ShamanicGuidedJourneyScreenState
     setState(() {});
     ScaffoldMessenger.of(context).showSnackBar(SnackBar(
       content: Text(saved != null
-          ? '🥁 Reise im Akasha-Tagebuch + lokaler Verlauf'
-          : '🥁 Lokal gespeichert (Cloud offline)'),
+          ? 'Deine Reise ist gespeichert.'
+          : 'Deine Reise ist auf diesem Gerät gespeichert.'),
       backgroundColor: _world.color,
     ));
   }
@@ -397,7 +471,7 @@ class _ShamanicGuidedJourneyScreenState
                     const Text('Frage an den Geist',
                         style: TextStyle(
                             color: _gold,
-                            fontSize: 12,
+                            fontSize: 14,
                             letterSpacing: 0,
                             fontWeight: FontWeight.w700)),
                     const SizedBox(height: 8),
@@ -413,7 +487,7 @@ class _ShamanicGuidedJourneyScreenState
                         filled: true,
                         fillColor: Colors.white.withValues(alpha: 0.05),
                         counterStyle: const TextStyle(
-                            color: Colors.white24, fontSize: 12),
+                            color: Colors.white24, fontSize: 14),
                         border: WBInsetBorder(
                             borderRadius: BorderRadius.circular(12),
                             borderSide: BorderSide.none),
@@ -424,7 +498,12 @@ class _ShamanicGuidedJourneyScreenState
             ),
           ),
         ),
-        const SizedBox(height: 20),
+        const SizedBox(height: 12),
+        _switch('Trommel', _drum, _setDrum),
+        _switch('Vorlesen und von selbst weitergehen', _aloud, _setAloud),
+        _switch('Die KI schreibt die Reise zu deiner Frage (braucht Internet)',
+            _ai, (on) => setState(() => _ai = on)),
+        const SizedBox(height: 12),
         const Text('Wähle deine Welt',
             style: TextStyle(
                 color: _gold,
@@ -455,15 +534,18 @@ class _ShamanicGuidedJourneyScreenState
             ),
           ]),
         ),
-        if (_error != null) ...[
-          const SizedBox(height: 10),
-          Text(_error!,
-              style: const TextStyle(color: Colors.redAccent, fontSize: 14),
-              textAlign: TextAlign.center),
-        ],
       ],
     );
   }
+
+  Widget _switch(String label, bool value, ValueChanged<bool> onChanged) =>
+      SwitchListTile(
+        contentPadding: EdgeInsets.zero,
+        title: Text(label,
+            style: const TextStyle(color: Colors.white, fontSize: 16)),
+        value: value,
+        onChanged: onChanged,
+      );
 
   Widget _worldCard(_World w) {
     final sel = w.code == _world.code;
@@ -660,15 +742,24 @@ class _ShamanicGuidedJourneyScreenState
             ),
           ),
         ),
+        if (_clock != null) ...[
+          const SizedBox(height: 10),
+          Text('Geht in ${clockText(_clock!.secondsLeft())} von selbst weiter',
+              style: const TextStyle(color: Colors.white70, fontSize: 14)),
+        ],
+        const SizedBox(height: 12),
+        _switch('Trommel', _drum, _setDrum),
+        _switch('Vorlesen und von selbst weitergehen', _aloud, _setAloud),
       ]),
     );
   }
 
   Widget _completePhase() {
+    final words = journeyWords[_world.code]!;
     return Center(
-      child: Padding(
+      child: SingleChildScrollView(
         padding: const EdgeInsets.all(20),
-        child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
+        child: Column(children: [
           AnimatedBuilder(
             animation: _ambientCtrl,
             builder: (_, __) => Container(
@@ -705,13 +796,20 @@ class _ShamanicGuidedJourneyScreenState
                   fontSize: 14,
                   fontStyle: FontStyle.italic),
               textAlign: TextAlign.center),
-          const SizedBox(height: 24),
+          const SizedBox(height: 20),
+          SpiritForYou(
+            meaning: words.meaning,
+            today: words.today,
+            question: words.question,
+            source: 'Schamanen-Reise',
+          ),
+          const SizedBox(height: 20),
           SizedBox(
             width: double.infinity,
             child: ElevatedButton.icon(
               onPressed: _save,
               icon: const Icon(Icons.bookmark_added_rounded, size: 18),
-              label: const Text('In Akasha speichern',
+              label: const Text('Reise speichern',
                   style:
                       TextStyle(fontWeight: FontWeight.bold, letterSpacing: 0)),
               style: ElevatedButton.styleFrom(
@@ -723,13 +821,7 @@ class _ShamanicGuidedJourneyScreenState
           ),
           const SizedBox(height: 10),
           OutlinedButton.icon(
-            onPressed: () {
-              setState(() {
-                _phase = _Phase.pickWorld;
-                _narration = [];
-                _currentNarrationIndex = 0;
-              });
-            },
+            onPressed: _tagOut,
             icon: const Icon(Icons.replay_rounded),
             label: const Text('Neue Reise'),
             style: OutlinedButton.styleFrom(
@@ -813,11 +905,11 @@ class _ShamanicGuidedJourneyScreenState
                           const Spacer(),
                           Text(_fmt(h.createdAt),
                               style: const TextStyle(
-                                  color: Colors.white38, fontSize: 12)),
+                                  color: Colors.white38, fontSize: 14)),
                         ]),
                         if (h.question.isNotEmpty) ...[
                           const SizedBox(height: 4),
-                          Text('"${h.question}"',
+                          PlainText('„${h.question}“',
                               style: const TextStyle(
                                   color: Colors.white70,
                                   fontSize: 14,

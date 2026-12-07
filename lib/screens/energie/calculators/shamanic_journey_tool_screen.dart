@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:weltenbibliothek/services/spirit_store.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
@@ -5,7 +7,10 @@ import 'package:weltenbibliothek/widgets/wb/wb_ambient.dart';
 import 'package:weltenbibliothek/utils/wb_toast.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import '../../../data/spirit_practice.dart';
 import '../../../data/spirit_tables.dart';
+import '../../../services/practice_audio.dart';
+import '../../../widgets/spirit_for_you.dart';
 import '../../../utils/wb_error_text.dart';
 
 import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
@@ -398,15 +403,27 @@ class _JourneyTimerScreen extends StatefulWidget {
 }
 
 class _JourneyTimerScreenState extends State<_JourneyTimerScreen> {
-  late int _remaining;
-  late final DateTime _startedAt;
-  final WBAmbient _ambient = WBAmbient();
+  late final PracticeClock _clock =
+      PracticeClock(Duration(minutes: widget.duration));
+  final DateTime _startedAt = DateTime.now();
+  final PracticeAudio _audio = PracticeAudio();
+  Timer? _ticker;
   WBSound _sound = WBSound.trommel;
-  bool _running = true;
+  bool _calling = false;
+  bool _done = false;
+
+  /// "lower_world" in the saved journeys, "lower" in the texts.
+  String get _worldKey => widget.world.split('_').first;
 
   Future<void> _play(WBSound sound) async {
     setState(() => _sound = sound);
-    final ok = await _ambient.play(sound, volume: 0.8);
+    final drum = sound == WBSound.trommel;
+    final bpm = _calling ? returnBpm : journeyBpm[_worldKey]!;
+    final ok = await _audio.loop(
+      sound,
+      volume: 0.8,
+      speed: drum ? bpm / WBAmbient.drumBpm : 1,
+    );
     if (!ok && mounted) {
       WBToast.error(context, 'Der Klang braucht beim ersten Mal Internet.');
     }
@@ -418,25 +435,34 @@ class _JourneyTimerScreenState extends State<_JourneyTimerScreen> {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (mounted) _play(_sound);
     });
-    _remaining = widget.duration * 60;
-    _startedAt = DateTime.now();
-    _tick();
+    _audio.begin();
+    _clock.start();
+    _ticker = Timer.periodic(const Duration(milliseconds: 500), (_) => _tick());
   }
 
-  Future<void> _tick() async {
-    while (mounted && _running && _remaining > 0) {
-      await Future.delayed(const Duration(seconds: 1));
-      if (!mounted || !_running) return;
-      setState(() => _remaining--);
+  void _tick() {
+    final left = _clock.secondsLeft();
+    if (left == 0) {
+      _end();
+      return;
     }
-    if (mounted && _remaining == 0) _openJournal(completed: true);
+    if (left <= 60 && !_calling) {
+      _calling = true;
+      if (_sound == WBSound.trommel) _play(_sound);
+    }
+    setState(() {});
   }
 
-  Future<void> _openJournal({required bool completed}) async {
-    _running = false;
-    if (!mounted) return;
-    final elapsed = widget.duration * 60 - _remaining;
-    final minutesDone = (elapsed / 60).round().clamp(1, 999);
+  void _end() {
+    _ticker?.cancel();
+    _audio.finish().ignore();
+    setState(() {
+      _clock.pause();
+      _done = true;
+    });
+  }
+
+  Future<void> _openJournal() async {
     await Navigator.pushReplacement(
       context,
       MaterialPageRoute(
@@ -444,47 +470,129 @@ class _JourneyTimerScreenState extends State<_JourneyTimerScreen> {
           intention: widget.intention,
           world: widget.world,
           method: widget.method,
-          actualDuration: minutesDone,
+          actualDuration: (_clock.elapsed() / 60).round().clamp(1, 999),
           startedAt: _startedAt,
-          completed: completed,
+          completed: _clock.secondsLeft() == 0,
         ),
       ),
     );
   }
 
-  String _format(int sec) {
-    final m = (sec ~/ 60).toString().padLeft(2, '0');
-    final s = (sec % 60).toString().padLeft(2, '0');
-    return '$m:$s';
-  }
-
   @override
   void dispose() {
-    _running = false;
-    _ambient.dispose();
+    _ticker?.cancel();
+    _audio.dispose();
     super.dispose();
+  }
+
+  List<Widget> _runningPart() => [
+        Center(
+          child: SizedBox(
+            height: 220,
+            width: 220,
+            child: Stack(
+              alignment: Alignment.center,
+              children: [
+                SizedBox(
+                  width: 220,
+                  height: 220,
+                  child: CircularProgressIndicator(
+                    value: _clock.progress(),
+                    strokeWidth: 8,
+                    backgroundColor: _kBorder,
+                    color: _kDeep,
+                  ),
+                ),
+                Padding(
+                  padding: const EdgeInsets.all(24),
+                  child: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Text(clockText(_clock.secondsLeft()),
+                            style: const TextStyle(
+                                color: Colors.white,
+                                fontSize: 44,
+                                fontWeight: FontWeight.w300,
+                                letterSpacing: 0)),
+                        const SizedBox(height: 6),
+                        Text(
+                            '${_kWorldLabels[widget.world]} • '
+                            '${_kMethodLabels[widget.method]}',
+                            style: const TextStyle(
+                                color: Colors.white70, fontSize: 14)),
+                      ],
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+        const SizedBox(height: 24),
+        const Text(
+          'In der letzten Minute ruft dich die Trommel schneller zurück. Am '
+          'Ende klingt ein Gong, auch wenn der Bildschirm dunkel wird.',
+          style: TextStyle(color: Colors.white70, fontSize: 14, height: 1.4),
+        ),
+        const SizedBox(height: 16),
+        WBSoundPicker(
+          world: WBWorld.energie,
+          selected: _sound,
+          onSelected: _play,
+        ),
+        const SizedBox(height: 16),
+        OutlinedButton.icon(
+          onPressed: _end,
+          icon: const Icon(Icons.stop_circle_outlined),
+          label: const Text('Reise beenden'),
+          style: OutlinedButton.styleFrom(
+            foregroundColor: _kSecondary,
+            side: const BorderSide(color: _kDeep),
+            padding: const EdgeInsets.symmetric(vertical: 14),
+            shape: WBSlabShape(borderRadius: BorderRadius.circular(12)),
+          ),
+        ),
+      ];
+
+  List<Widget> _donePart() {
+    final words = journeyWords[_worldKey]!;
+    return [
+      const Text(
+        'Du bist zurück. Atme tief und beweg deine Finger und Zehen.',
+        style: TextStyle(color: Colors.white, fontSize: 16, height: 1.5),
+      ),
+      const SizedBox(height: 16),
+      SpiritForYou(meaning: words.meaning, today: words.today),
+      const SizedBox(height: 16),
+      FilledButton(
+        onPressed: _openJournal,
+        child: const Text('Reise aufschreiben'),
+      ),
+      TextButton(
+        onPressed: () => Navigator.pop(context),
+        child: const Text('Schließen, ohne zu schreiben'),
+      ),
+    ];
   }
 
   @override
   Widget build(BuildContext context) {
-    final total = widget.duration * 60;
-    final progress = 1.0 - (_remaining / total);
     return WBScaffold(
       world: WBWorld.energie,
       backgroundColor: _kDarkBg,
       appBar: AppBar(
         flexibleSpace: const WBAppBarWall(world: WBWorld.energie),
         backgroundColor: _kCardBg,
-        title: const Text('Reise läuft', style: TextStyle(color: Colors.white)),
+        title: Text(_done ? 'Reise beendet' : 'Reise läuft',
+            style: const TextStyle(color: Colors.white)),
         iconTheme: const IconThemeData(color: Colors.white),
         automaticallyImplyLeading: false,
       ),
-      body: Padding(
-        padding: const EdgeInsets.all(24),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
+      body: ListView(
+          padding: const EdgeInsets.all(24),
           children: [
-            const SizedBox(height: 20),
             Container(
               padding: const EdgeInsets.all(14),
               decoration: WBBoxDecoration(
@@ -503,69 +611,15 @@ class _JourneyTimerScreenState extends State<_JourneyTimerScreen> {
                           fontWeight: FontWeight.w700,
                           letterSpacing: 0)),
                   const SizedBox(height: 6),
-                  Text(widget.intention,
+                  PlainText(widget.intention,
                       style: const TextStyle(
                           color: Colors.white, fontSize: 16, height: 1.4)),
                 ],
               ),
             ),
-            const Spacer(),
-            SizedBox(
-              height: 220,
-              width: 220,
-              child: Stack(
-                alignment: Alignment.center,
-                children: [
-                  SizedBox(
-                    width: 220,
-                    height: 220,
-                    child: CircularProgressIndicator(
-                      value: progress,
-                      strokeWidth: 8,
-                      backgroundColor: _kBorder,
-                      color: _kDeep,
-                    ),
-                  ),
-                  Column(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Text(_format(_remaining),
-                          style: const TextStyle(
-                              color: Colors.white,
-                              fontSize: 44,
-                              fontWeight: FontWeight.w300,
-                              letterSpacing: 0)),
-                      const SizedBox(height: 6),
-                      Text(
-                          '${_kWorldLabels[widget.world]} • ${_kMethodLabels[widget.method]}',
-                          style: const TextStyle(
-                              color: Colors.white54, fontSize: 14)),
-                    ],
-                  ),
-                ],
-              ),
-            ),
-            const Spacer(),
-            WBSoundPicker(
-              world: WBWorld.energie,
-              selected: _sound,
-              onSelected: _play,
-            ),
-            const SizedBox(height: 16),
-            OutlinedButton.icon(
-              onPressed: () => _openJournal(completed: false),
-              icon: const Icon(Icons.stop_circle_outlined),
-              label: const Text('Reise beenden und aufschreiben'),
-              style: OutlinedButton.styleFrom(
-                foregroundColor: _kDeep,
-                side: const BorderSide(color: _kDeep),
-                padding: const EdgeInsets.symmetric(vertical: 14),
-                shape: WBSlabShape(borderRadius: BorderRadius.circular(12)),
-              ),
-            ),
-            const SizedBox(height: 20),
+            const SizedBox(height: 24),
+            ...(_done ? _donePart() : _runningPart()),
           ],
-        ),
       ),
     );
   }

@@ -1,6 +1,13 @@
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 
+import '../../../data/sephira_texts.dart';
+import '../../../services/spirit_calculations/kabbalah_engine.dart';
+import '../../../services/spirit_calculations/numerology_engine.dart';
+import '../../../services/storage_service.dart';
+import '../../../widgets/spirit_for_you.dart';
+import '../../../widgets/wb/wb_panel.dart';
+
 /// 🌳 Kabbala-Rechner – Interaktiver Lebensbaum mit 10 Sephiroth
 /// Cinema-Stil mit animiertem Tree of Life (CustomPainter)
 class KabbalahCalculatorScreen extends StatefulWidget {
@@ -18,6 +25,9 @@ class _KabbalahCalculatorScreenState extends State<KabbalahCalculatorScreen>
 
   int? _selectedSephira; // null = keiner ausgewählt
 
+  /// Life path 1 to 9, null without a birth date.
+  int? _lifePath;
+
   @override
   void initState() {
     super.initState();
@@ -26,7 +36,17 @@ class _KabbalahCalculatorScreenState extends State<KabbalahCalculatorScreen>
       duration: const Duration(seconds: 4),
     )..repeat(reverse: true);
 
-    _tabCtrl = TabController(length: 3, vsync: this);
+    _tabCtrl = TabController(length: 4, vsync: this);
+    _load();
+  }
+
+  Future<void> _load() async {
+    final p = (await StorageService().loadEnergieProfile())?.forCalculation;
+    if (!mounted) return;
+    setState(() => _lifePath = p == null
+        ? null
+        : NumerologyEngine.reduceMaster(
+            NumerologyEngine.calculateLifePath(p.birthDate)));
   }
 
   @override
@@ -79,7 +99,10 @@ class _KabbalahCalculatorScreenState extends State<KabbalahCalculatorScreen>
               indicatorColor: const Color(0xFF00BCD4),
               labelColor: const Color(0xFF00BCD4),
               unselectedLabelColor: Colors.white38,
+              isScrollable: true,
+              tabAlignment: TabAlignment.start,
               tabs: const [
+                Tab(text: 'Deine Sephira'),
                 Tab(text: 'Lebensbaum'),
                 Tab(text: 'Die 10 Sephiroth'),
                 Tab(text: 'Die 22 Pfade'),
@@ -90,12 +113,104 @@ class _KabbalahCalculatorScreenState extends State<KabbalahCalculatorScreen>
         body: TabBarView(
           controller: _tabCtrl,
           children: [
+            _buildMineTab(),
             _buildTreeTab(),
             _buildSephirothTab(),
             _buildPathsTab(),
           ],
         ),
       ),
+    );
+  }
+
+  Widget _buildMineTab() {
+    const text = TextStyle(color: Colors.white70, fontSize: 16, height: 1.5);
+    final lifePath = _lifePath;
+    if (lifePath == null) {
+      return ListView(
+        padding: const EdgeInsets.all(20),
+        children: [
+          const Text(
+            'Deine Sephira ergibt sich aus deinem Geburtsdatum. Trag es im '
+            'Profil ein, dann siehst du sie hier.',
+            style: text,
+          ),
+          const SizedBox(height: 16),
+          FilledButton.icon(
+            style: FilledButton.styleFrom(minimumSize: const Size(0, 48)),
+            onPressed: () async {
+              await Navigator.pushNamed(context, '/profile_settings');
+              await _load();
+            },
+            icon: const Icon(Icons.edit),
+            label: const Text('Geburtsdatum eintragen'),
+          ),
+        ],
+      );
+    }
+    final sephira = KabbalahEngine.calculatePersonalSephira(lifePath);
+    final own = sephiraTexts[lifePath - 1];
+    final path = kabbalahPathOfTheDay(own.name, DateTime.now());
+    return ListView(
+      padding: const EdgeInsets.fromLTRB(16, 16, 16, 80),
+      children: [
+        WBPanel(
+          world: WBWorld.energie,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text('Aus deiner Lebenszahl $lifePath',
+                  style:
+                      const TextStyle(color: Color(0xFFC79AFF), fontSize: 14)),
+              const SizedBox(height: 4),
+              Text('${sephira['name']}, ${sephira['germanName']}',
+                  style: const TextStyle(
+                      color: Colors.white,
+                      fontSize: 22,
+                      fontWeight: FontWeight.w600)),
+              const SizedBox(height: 8),
+              Text('${sephira['meaning']}. Tugend: ${sephira['virtue']}.',
+                  style: text),
+            ],
+          ),
+        ),
+        const SizedBox(height: 12),
+        SpiritForYou(
+          meaning: own.meaning,
+          today: own.step,
+          question: path.reflection.replaceAll(' — ', ', '),
+          source: 'Kabbala',
+        ),
+        const SizedBox(height: 12),
+        WBPanel(
+          world: WBWorld.energie,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const Text('Dein Pfad für heute',
+                  style: TextStyle(color: Color(0xFFC79AFF), fontSize: 14)),
+              const SizedBox(height: 4),
+              Text(path.title.replaceAll(' — ', ': '),
+                  style: const TextStyle(color: Colors.white, fontSize: 18)),
+              const SizedBox(height: 4),
+              Text(path.subtitle,
+                  style: const TextStyle(color: Colors.white60, fontSize: 14)),
+              const SizedBox(height: 8),
+              Text(path.meaning, style: text),
+            ],
+          ),
+        ),
+        const SizedBox(height: 12),
+        OutlinedButton.icon(
+          style: OutlinedButton.styleFrom(minimumSize: const Size(0, 48)),
+          onPressed: () {
+            setState(() => _selectedSephira = lifePath - 1);
+            _tabCtrl.animateTo(1);
+          },
+          icon: const Icon(Icons.account_tree_outlined),
+          label: const Text('Im Lebensbaum zeigen'),
+        ),
+      ],
     );
   }
 

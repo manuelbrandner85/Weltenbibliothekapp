@@ -1,13 +1,16 @@
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:async';
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
-// OpenClaw v2.0
-import 'package:flutter/foundation.dart';
+import '../../data/spirit_practice.dart';
 import '../../models/frequency_preset.dart';
-import '../../services/frequency_player_service.dart';
 import '../../services/haptic_service.dart';
+import '../../services/practice_audio.dart';
+import '../../services/tone_wav.dart';
+import '../../utils/wb_toast.dart';
+import '../../widgets/spirit_for_you.dart';
 import 'package:audioplayers/audioplayers.dart';
 import '../../widgets/wb/wb_emoji_icon.dart';
+import '../../widgets/wb/wb_tabs.dart';
 
 /// 🎵 FREQUENCY GENERATOR - Heilende Klänge & Frequenzen
 class FrequencyGeneratorScreen extends StatefulWidget {
@@ -31,8 +34,15 @@ class _FrequencyGeneratorScreenState extends State<FrequencyGeneratorScreen>
 
   // Real audio player for Solfeggio frequencies
   final AudioPlayer _audioPlayer = AudioPlayer();
-  final double _volume = 0.7;
-  StreamSubscription<bool>? _playStateSub;
+  static const double _volume = 0.7;
+  final PracticeAudio _awake = PracticeAudio();
+  int _request = 0;
+
+  /// Minutes until the tone fades out by itself.
+  static const _stops = [0, 5, 10, 20, 30];
+  int _stopAfter = 0;
+  PracticeClock? _clock;
+  Timer? _ticker;
 
   @override
   void initState() {
@@ -57,29 +67,16 @@ class _FrequencyGeneratorScreenState extends State<FrequencyGeneratorScreen>
       duration: const Duration(milliseconds: 1500),
       vsync: this,
     )..repeat(reverse: true);
-
-    // Listen to play state changes (cancel in dispose)
-    _playStateSub = FrequencyPlayerService.playStateStream.listen((isPlaying) {
-      if (mounted) {
-        setState(() {
-          _isPlaying = isPlaying;
-        });
-      }
-    });
   }
 
   @override
   void dispose() {
-    _playStateSub?.cancel();
+    _request++;
+    _ticker?.cancel();
     _pulseController.dispose();
     _searchController.dispose();
     _audioPlayer.dispose();
-    // Call stop without await (dispose must be synchronous)
-    FrequencyPlayerService.stop().then((_) {
-      if (kDebugMode) {
-        debugPrint('🎵 Frequency player stopped in dispose');
-      }
-    });
+    _awake.dispose();
     super.dispose();
   }
 
@@ -102,143 +99,110 @@ class _FrequencyGeneratorScreenState extends State<FrequencyGeneratorScreen>
     });
   }
 
+  void _chooseGoal(FrequencyGoal goal) {
+    final preset = FrequencyPreset.getById(goal.presetId)!;
+    _selectCategory(preset.category);
+    if (_activePreset?.id != preset.id || !_isPlaying) _playPreset(preset);
+  }
+
+  Source _sourceOf(FrequencyPreset preset) => switch (preset.category) {
+        'binaural' =>
+          BytesSource(binauralWav(preset.frequency), mimeType: 'audio/wav'),
+        'planetary' => AssetSource(
+            'audio/frequency_${preset.id.replaceAll('planet_', '')}_'
+            '${(preset.frequency * 100).round()}.mp3'),
+        _ => AssetSource('audio/frequency_${preset.frequency.round()}hz.mp3'),
+      };
+
   Future<void> _playPreset(FrequencyPreset preset) async {
-    // If same preset is playing, toggle pause/resume
     if (_activePreset?.id == preset.id && _isPlaying) {
       await _pausePlayback();
       return;
     }
-
-    // If different preset, stop current and play new
-    if (_activePreset != null) {
-      await _stopPlayback();
-    }
-
+    final request = ++_request;
     setState(() {
       _activePreset = preset;
-      _isPlaying = false; // Will be set to true after successful load
+      _isPlaying = false;
     });
-
-    // Check if we have real audio file for Solfeggio or Chakra or Planetary frequencies
-    if ((preset.category == 'solfeggio' ||
-            preset.category == 'chakra' ||
-            preset.category == 'planetary') &&
-        _hasAudioFile(preset)) {
-      await _playAudioFile(preset);
-    } else if (preset.category == 'binaural') {
-      // Binaural beats need base frequency
-      await FrequencyPlayerService.playBinaural(200.0, preset.frequency);
-      setState(() => _isPlaying = true);
-    } else {
-      await FrequencyPlayerService.play(preset.frequency);
-      setState(() => _isPlaying = true);
-    }
-
     HapticService.mediumImpact();
-
-    if (mounted && _isPlaying) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text('${preset.icon} ${preset.name} spielt jetzt'),
-          duration: const Duration(seconds: 2),
-          backgroundColor: _getCategoryColor(_selectedCategory),
-        ),
-      );
+    try {
+      await _audioPlayer.stop();
+      await _audioPlayer.setVolume(_volume);
+      await _audioPlayer.setReleaseMode(ReleaseMode.loop);
+      if (request != _request) return;
+      await _audioPlayer.play(_sourceOf(preset));
+      if (request != _request) return;
+      _awake.begin();
+      setState(() => _isPlaying = true);
+      _setStop(_stopAfter);
+    } catch (_) {
+      if (request != _request) return;
+      _awake.hush();
+      setState(() => _activePreset = null);
+      WBToast.error(
+          context, 'Der Ton konnte nicht geladen werden. Versuch es noch mal.');
     }
+  }
+
+  /// Starts the countdown anew.
+  void _setStop(int minutes) {
+    _ticker?.cancel();
+    _audioPlayer.setVolume(_volume).ignore();
+    setState(() {
+      _stopAfter = minutes;
+      _clock = minutes == 0 ? null : PracticeClock(Duration(minutes: minutes));
+    });
+    if (_isPlaying) _runClock();
+  }
+
+  void _runClock() {
+    final clock = _clock;
+    if (clock == null) return;
+    clock.start();
+    _ticker?.cancel();
+    _ticker = Timer.periodic(const Duration(milliseconds: 500), (_) {
+      final left = clock.secondsLeft();
+      if (left == 0) {
+        _pausePlayback();
+        _setStop(_stopAfter);
+        return;
+      }
+      _audioPlayer.setVolume(fadedVolume(_volume, left)).ignore();
+      setState(() {});
+    });
   }
 
   Future<void> _pausePlayback() async {
-    await _audioPlayer.pause();
-    await FrequencyPlayerService.stop();
-    setState(() => _isPlaying = false);
-    HapticService.lightImpact();
-  }
-
-  Future<void> _resumePlayback() async {
-    await _audioPlayer.resume();
-    setState(() => _isPlaying = true);
-    HapticService.lightImpact();
-  }
-
-  bool _hasAudioFile(FrequencyPreset preset) {
-    // Solfeggio & Chakra frequencies (use integer Hz)
-    if (preset.category == 'solfeggio' || preset.category == 'chakra') {
-      final freqInt = preset.frequency.round();
-      return [174, 285, 396, 417, 432, 528, 639, 741, 852, 963]
-          .contains(freqInt);
-    }
-
-    // Planetary frequencies (use planet ID)
-    if (preset.category == 'planetary') {
-      return [
-        'sun',
-        'moon',
-        'earth',
-        'mercury',
-        'venus',
-        'mars',
-        'jupiter',
-        'saturn'
-      ].any((planet) => preset.id.contains(planet));
-    }
-
-    return false;
-  }
-
-  Future<void> _playAudioFile(FrequencyPreset preset) async {
-    try {
-      String audioPath;
-
-      // Determine audio file path based on category
-      if (preset.category == 'planetary') {
-        // Extract planet name from ID (e.g., 'planet_sun' -> 'sun')
-        final planetName = preset.id.replaceAll('planet_', '');
-        final freqCode = (preset.frequency * 100).round();
-        audioPath = 'audio/frequency_${planetName}_$freqCode.mp3';
-      } else {
-        // Solfeggio & Chakra use integer Hz
-        final freqInt = preset.frequency.round();
-        audioPath = 'audio/frequency_${freqInt}hz.mp3';
-      }
-
-      // Stop any currently playing audio first
-      await _audioPlayer.stop();
-
-      await _audioPlayer.setVolume(_volume);
-      await _audioPlayer.setReleaseMode(ReleaseMode.loop);
-      await _audioPlayer.play(AssetSource(audioPath));
-
-      setState(() => _isPlaying = true);
-
-      if (kDebugMode) {
-        debugPrint('✅ Playing real audio: $audioPath');
-      }
-    } catch (e) {
-      if (kDebugMode) {
-        debugPrint('❌ Audio playback error: $e');
-      }
-      setState(() => _isPlaying = false);
-
-      if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text(
-                'Audio konnte nicht geladen werden. Bitte erneut versuchen.'),
-            backgroundColor: Colors.red,
-          ),
-        );
-      }
-    }
-  }
-
-  Future<void> _stopPlayback() async {
-    await _audioPlayer.stop();
-    await FrequencyPlayerService.stop();
+    _request++;
+    _ticker?.cancel();
+    _awake.hush();
     setState(() {
-      _activePreset = null;
+      _clock?.pause();
       _isPlaying = false;
     });
     HapticService.lightImpact();
+    await _audioPlayer.pause();
+  }
+
+  Future<void> _resumePlayback() async {
+    _awake.begin();
+    setState(() => _isPlaying = true);
+    _runClock();
+    HapticService.lightImpact();
+    await _audioPlayer.resume();
+  }
+
+  Future<void> _stopPlayback() async {
+    _request++;
+    _ticker?.cancel();
+    _awake.hush();
+    setState(() {
+      _activePreset = null;
+      _isPlaying = false;
+      _clock = null;
+    });
+    HapticService.lightImpact();
+    await _audioPlayer.stop();
   }
 
   Color _getCategoryColor(String category) {
@@ -280,25 +244,65 @@ class _FrequencyGeneratorScreenState extends State<FrequencyGeneratorScreen>
               // Header
               _buildHeader(),
 
-              // Search Bar
-              _buildSearchBar(),
-
-              // Category Tabs
-              _buildCategoryTabs(),
-
-              const SizedBox(height: 16),
-
-              // Active Preset Display
-              if (_activePreset != null) _buildActivePreset(),
-
-              // Preset List
               Expanded(
-                child: _buildPresetList(),
+                child: ListView(
+                  padding: const EdgeInsets.only(bottom: 24),
+                  children: [
+                    _buildGoals(),
+                    if (_activePreset != null) ...[
+                      _buildActivePreset(),
+                      Padding(
+                        padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+                        child: _forYou(_activePreset!),
+                      ),
+                    ],
+                    _buildSearchBar(),
+                    const SizedBox(height: 12),
+                    _buildCategoryTabs(),
+                    const SizedBox(height: 16),
+                    ..._buildPresets(),
+                  ],
+                ),
               ),
             ],
           ),
         ),
       ),
+    );
+  }
+
+  Widget _buildGoals() {
+    final active = frequencyGoals
+        .indexWhere((g) => g.presetId == _activePreset?.id);
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          const Text('Wofür möchtest du etwas hören?',
+              style: TextStyle(color: Colors.white, fontSize: 16)),
+          WBTabs(
+            world: WBWorld.energie,
+            labels: [for (final g in frequencyGoals) g.label],
+            selected: active,
+            onSelected: (i) => _chooseGoal(frequencyGoals[i]),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _forYou(FrequencyPreset preset) {
+    final goals = frequencyGoals.where((g) => g.presetId == preset.id);
+    final goal = goals.isEmpty ? null : goals.first;
+    return SpiritForYou(
+      meaning: '${goal?.habit ?? 'Du hörst gerade ${preset.name}.'} Ob dir der '
+          'Ton guttut, merkst du am besten selbst. Ist er dir unangenehm, '
+          'nimm einen anderen.',
+      today: goal?.today ??
+          'Hör fünf Minuten zu und achte darauf, wie sich dein Atem verändert.',
+      question: 'Wie ging es dir vorher und wie geht es dir danach?',
+      source: 'Frequenzen',
     );
   }
 
@@ -574,63 +578,57 @@ class _FrequencyGeneratorScreenState extends State<FrequencyGeneratorScreen>
             ),
             textAlign: TextAlign.center,
           ),
-          const SizedBox(height: 12),
-          Container(
-            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-            decoration: WBBoxDecoration(
-              world: WBWorld.energie,
-              color:
-                  _getCategoryColor(_selectedCategory).withValues(alpha: 0.2),
-              borderRadius: BorderRadius.circular(8),
+          if (_activePreset!.category == 'binaural') ...[
+            const SizedBox(height: 12),
+            const Text(
+              'Bitte mit Kopfhörern hören. Jedes Ohr bekommt einen eigenen '
+              'Ton.',
+              style: TextStyle(color: Colors.white, fontSize: 14, height: 1.4),
+              textAlign: TextAlign.center,
             ),
-            child: Text(
-              'Empfohlen: ${FrequencyPlayerService.getRecommendedDuration(_activePreset!.frequency)} Min',
-              style: const TextStyle(
-                color: Colors.white,
-                fontSize: 14,
-              ),
-            ),
+          ],
+          const SizedBox(height: 16),
+          Text(
+            _clock == null
+                ? 'Von selbst ausgehen'
+                : 'Geht in ${clockText(_clock!.secondsLeft())} leise aus',
+            style: const TextStyle(color: Colors.white, fontSize: 14),
+          ),
+          WBTabs(
+            world: WBWorld.energie,
+            labels: [for (final m in _stops) m == 0 ? 'Nie' : '$m Min'],
+            selected: _stops.indexOf(_stopAfter),
+            onSelected: (i) => _setStop(_stops[i]),
           ),
         ],
       ),
     );
   }
 
-  Widget _buildPresetList() {
+  List<Widget> _buildPresets() {
     if (_filteredPresets.isEmpty) {
-      return Center(
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Icon(
-              Icons.search_off,
-              size: 64,
-              color: Colors.white.withValues(alpha: 0.3),
-            ),
-            const SizedBox(height: 16),
-            Text(
-              'Keine Frequenzen gefunden',
-              style: TextStyle(
-                color: Colors.white.withValues(alpha: 0.5),
-                fontSize: 16,
-              ),
-            ),
-          ],
+      return const [
+        Padding(
+          padding: EdgeInsets.all(24),
+          child: Text(
+            'Nichts gefunden. Versuch es mit einem anderen Wort.',
+            textAlign: TextAlign.center,
+            style: TextStyle(color: Colors.white70, fontSize: 16),
+          ),
         ),
-      );
+      ];
     }
 
-    return ListView.builder(
-      padding: const EdgeInsets.all(16),
-      itemCount: _filteredPresets.length,
-      itemBuilder: (context, index) {
-        final preset = _filteredPresets[index];
+    return [for (final preset in _filteredPresets) _presetTile(preset)];
+  }
+
+  Widget _presetTile(FrequencyPreset preset) {
         final isActive = _activePreset?.id == preset.id;
 
         return GestureDetector(
           onTap: () => _playPreset(preset),
           child: Container(
-            margin: const EdgeInsets.only(bottom: 12),
+            margin: const EdgeInsets.fromLTRB(16, 0, 16, 12),
             padding: const EdgeInsets.all(16),
             decoration: WBBoxDecoration(
               world: WBWorld.energie,
@@ -722,13 +720,6 @@ class _FrequencyGeneratorScreenState extends State<FrequencyGeneratorScreen>
                         decoration: BoxDecoration(
                           shape: BoxShape.circle,
                           color: _getCategoryColor(preset.category),
-                          boxShadow: [
-                            BoxShadow(
-                              color: _getCategoryColor(preset.category),
-                              blurRadius: 8,
-                              spreadRadius: 2,
-                            ),
-                          ],
                         ),
                       ),
                   ],
@@ -737,7 +728,5 @@ class _FrequencyGeneratorScreenState extends State<FrequencyGeneratorScreen>
             ),
           ),
         );
-      },
-    );
   }
 }

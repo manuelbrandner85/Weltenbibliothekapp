@@ -2,17 +2,22 @@ import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:math' as math;
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 import '../../../models/energie_profile.dart';
+import '../../../services/spirit_self.dart';
 import '../../../services/storage_service.dart';
 import '../../../services/spirit_calculations/archetype_engine.dart';
 import '../../../widgets/profile_required_widget.dart';
 import '../../../services/spirit_calculations/numerology_engine.dart';
 import '../../../widgets/cinematic/wb_glass_app_bar.dart';
+import '../../../widgets/spirit_for_you.dart';
+import '../../../widgets/wb/wb_panel.dart';
+import 'archetype_quiz_screen.dart';
 
 import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
 
 /// 🎭 ARCHETYPEN-ANALYSE SCREEN
 ///
 /// Basiert auf C.G. Jung's 12 Archetypen
+/// - Ergebnis des Archetypen-Quiz
 /// - Primär-Archetyp (Lebenszahl)
 /// - Sekundär-Archetyp (Ausdruckszahl)
 /// - Schatten-Archetyp (Gegenüber)
@@ -29,6 +34,7 @@ class _ArchetypeCalculatorScreenState extends State<ArchetypeCalculatorScreen>
     with TickerProviderStateMixin {
   late TabController _tabController;
   EnergieProfile? _profile;
+  ArchetypeResult? _quiz;
   bool _isLoading = true;
 
   // Berechnete Daten
@@ -70,10 +76,12 @@ class _ArchetypeCalculatorScreenState extends State<ArchetypeCalculatorScreen>
     try {
       final profile =
           (await StorageService().loadEnergieProfile())?.forCalculation;
+      final quiz = await loadArchetypeResult();
       if (!mounted) return;
 
       setState(() {
         _profile = profile;
+        _quiz = quiz;
         _calculateArchetypes();
         _isLoading = false;
       });
@@ -270,11 +278,80 @@ class _ArchetypeCalculatorScreenState extends State<ArchetypeCalculatorScreen>
     );
   }
 
-  Widget _buildNoProfileView() {
-    return ProfileRequiredWidget(
-      worldType: 'energie',
-      message: 'Energie-Profil erforderlich',
-      onProfileCreated: _loadProfile,
+  Widget _buildNoProfileView() => ListView(
+        padding: const EdgeInsets.all(20),
+        children: [
+          _buildQuizResult(),
+          ProfileRequiredWidget(
+            worldType: 'energie',
+            message: 'Energie-Profil erforderlich',
+            onProfileCreated: _loadProfile,
+          ),
+        ],
+      );
+
+  Future<void> _openQuiz() async {
+    await Navigator.push(
+      context,
+      MaterialPageRoute<void>(builder: (_) => const ArchetypeQuizScreen()),
+    );
+    if (mounted) await _loadProfile();
+  }
+
+  /// Das eigene Quiz-Ergebnis kommt vor den berechneten Archetypen.
+  Widget _buildQuizResult() {
+    final quiz = _quiz;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        WBPanel(
+          world: WBWorld.energie,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const Text('Nach deinen Antworten',
+                  style: TextStyle(
+                      color: Color(0xFFC79AFF),
+                      fontSize: 14,
+                      fontWeight: FontWeight.w600)),
+              const SizedBox(height: 4),
+              Text(
+                quiz?.name ??
+                    'Mach das Quiz mit 12 kurzen Fragen. Dann steht hier, '
+                        'welcher Archetyp zu dir passt.',
+                style: TextStyle(
+                    color: const Color(0xFFF3ECE0),
+                    fontSize: quiz == null ? 16 : 24,
+                    height: 1.4),
+              ),
+              const SizedBox(height: 8),
+              TextButton.icon(
+                onPressed: _openQuiz,
+                style: TextButton.styleFrom(
+                  foregroundColor: const Color(0xFFC79AFF),
+                  minimumSize: const Size(0, 44),
+                  padding: const EdgeInsets.only(right: 12),
+                ),
+                icon: Icon(
+                    quiz == null ? Icons.play_arrow_rounded : Icons.refresh,
+                    size: 19),
+                label: Text(quiz == null ? 'Quiz starten' : 'Quiz nochmal'),
+              ),
+            ],
+          ),
+        ),
+        if (quiz != null) ...[
+          const SizedBox(height: 14),
+          SpiritForYou(
+            meaning: quiz.about,
+            today: quiz.today,
+            question: quiz.question,
+            source: 'Archetypen',
+            tool: 'Affirmationen',
+          ),
+        ],
+        const SizedBox(height: 20),
+      ],
     );
   }
 
@@ -311,7 +388,7 @@ class _ArchetypeCalculatorScreenState extends State<ArchetypeCalculatorScreen>
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
+                PlainText(
                   '${_profile!.firstName} ${_profile!.lastName}',
                   style: const TextStyle(
                     fontSize: 20,
@@ -374,7 +451,8 @@ class _ArchetypeCalculatorScreenState extends State<ArchetypeCalculatorScreen>
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          _buildArchetypeCard(_primaryArchetype!, 'PRIMÄR-ARCHETYP',
+          _buildQuizResult(),
+          _buildArchetypeCard(_primaryArchetype!, 'NACH DEINER LEBENSZAHL',
               isPrimary: true),
           const SizedBox(height: 20),
           _buildArchetypeCard(_activationArchetype!,
@@ -534,8 +612,6 @@ class _ArchetypeCalculatorScreenState extends State<ArchetypeCalculatorScreen>
     const archetypeColor = Color(0xFFC79AFF);
     final archetypeName = archetype['name'] as String;
 
-    // Stärken-Chips aus Stärken-Text ableiten (erste 3 Stichwörter als Chips)
-    final strengthText = _getPersonalizedStrength(archetypeName);
     final chipLabels = _extractStrengthChips(archetypeName);
 
     return Container(
@@ -680,11 +756,13 @@ class _ArchetypeCalculatorScreenState extends State<ArchetypeCalculatorScreen>
                       ),
                       const SizedBox(height: 16),
                       _buildDetailedInfoRow('Was dich antreibt',
-                          '${strengthText.substring(0, math.min(160, strengthText.length))}…'),
+                          _firstSentences(
+                              _getPersonalizedMotivation(archetypeName))),
                       _buildDetailedInfoRow('Was du fürchtest',
                           _getPersonalizedFear(archetypeName)),
                       _buildDetailedInfoRow('Deine Superkraft',
-                          '${_getPersonalizedStrength(archetypeName).substring(0, math.min(140, _getPersonalizedStrength(archetypeName).length))}…'),
+                          _firstSentences(
+                              _getPersonalizedStrength(archetypeName))),
                       _buildDetailedInfoRow('Deine Falle',
                           _getPersonalizedWeakness(archetypeName)),
                       _buildDetailedInfoRow(
@@ -699,6 +777,10 @@ class _ArchetypeCalculatorScreenState extends State<ArchetypeCalculatorScreen>
       ),
     );
   }
+
+  /// Die langen Texte werden nach zwei Sätzen beendet.
+  String _firstSentences(String text) =>
+      text.split(RegExp(r'(?<=[.!?]) ')).take(2).join(' ');
 
   /// Ableitung von 3 Stärken-Chips anhand des Archetyp-Namens
   List<String> _extractStrengthChips(String archetypeName) {
@@ -753,13 +835,13 @@ class _ArchetypeCalculatorScreenState extends State<ArchetypeCalculatorScreen>
     final name = _profile?.firstName ?? 'Du';
 
     if (isPrimary) {
-      return '$name, dein Kern-Archetyp ist der $archetypeName! Dies ist die tiefste Schicht deiner Persönlichkeit - das, wer du wirklich bist, wenn alle Masken fallen. Dieser Archetyp prägt deine gesamte Lebensreise.';
+      return '$name, zu deiner Lebenszahl gehört dieser Archetyp: $archetypeName. Er ist ein Bild für dein Lebensthema. Prüf selbst, was davon auf dich zutrifft.';
     } else if (isShadow) {
-      return '$name, dein Schatten-Archetyp ist der $archetypeName. Dies repräsentiert die ungelebten Seiten deiner Persönlichkeit - nicht negativ, sondern Potenzial, das darauf wartet, integriert zu werden. Wenn du diesen Schatten annimmst, wirst du ganz.';
+      return '$name, das ist dein Schatten-Archetyp: $archetypeName. Er steht für Seiten, die du selten zeigst. Sie sind nicht schlecht, sondern noch ungenutzt.';
     } else if (isActivation) {
-      return '$name, in diesem Jahr ${DateTime.now().year} ist der $archetypeName für dich aktiv! Diese Energie färbt deine aktuellen Erfahrungen und bietet dir besondere Chancen zur Entwicklung. Nutze diese Zeit bewusst!';
+      return '$name, zu deinem persönlichen Jahr ${DateTime.now().year} gehört dieser Archetyp: $archetypeName. Schau, wo er dir in diesem Jahr begegnet.';
     } else {
-      return '$name, der $archetypeName ist dein sekundärer Archetyp - die Art, wie du dich der Welt zeigst und deine Talente ausdrückst. Er ergänzt deinen Kern-Archetypen.';
+      return '$name, das ist dein zweiter Archetyp: $archetypeName. Er kommt aus deinem Namen und zeigt, wie du nach außen wirkst.';
     }
   }
 

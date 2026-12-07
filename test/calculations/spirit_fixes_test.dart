@@ -3,7 +3,6 @@ import 'package:weltenbibliothek/data/crystal_library.dart';
 import 'package:weltenbibliothek/data/spirit_tables.dart';
 import 'package:weltenbibliothek/data/tarot_major_arcana_22.dart';
 import 'package:weltenbibliothek/models/energie_profile.dart';
-import 'package:weltenbibliothek/services/spirit_calculations/all_spirit_tools_engine.dart';
 import 'package:weltenbibliothek/services/spirit_calculations/archetype_engine.dart';
 import 'package:weltenbibliothek/services/spirit_calculations/gematria_engine.dart';
 import 'package:weltenbibliothek/services/spirit_calculations/letter_normalizer.dart';
@@ -53,27 +52,6 @@ void main() {
         NumerologyEngine.calculateTrueCompatibility(2, 4));
     expect(NumerologyEngine.getCompatibilityDescription(33, 1),
         NumerologyEngine.getCompatibilityDescription(6, 1));
-  });
-
-  test('Energiefeld steht bei Meisterzahlen nicht immer auf 100 %', () {
-    // Lebenszahl 22 -> 4, Seelenzahl 11 -> 2, Ausdruckszahl 7.
-    final r = AllSpiritToolsEngine.calculateEnergyField(
-        _profile(DateTime(2000, 9, 29)));
-    expect(r.overallFieldStrength, closeTo(98 / 216 * 100, 0.01));
-  });
-
-  test('Selbstbeobachtung zählt nur echte Einträge', () {
-    final p = _profile(DateTime(1985, 3, 15));
-    expect(AllSpiritToolsEngine.calculateSelfObservation(p).totalEntries, 0);
-    final now = DateTime.now();
-    final r = AllSpiritToolsEngine.calculateSelfObservation(p, journalDates: [
-      now,
-      now,
-      now.subtract(const Duration(days: 3)),
-      now.subtract(const Duration(days: 90)),
-    ]);
-    expect(r.totalEntries, 4);
-    expect(r.metacognitiveLevel, closeTo(2 / 30 * 100, 0.01));
   });
 
   test('Platzhalter-Geburtsdaten werden nicht verrechnet', () {

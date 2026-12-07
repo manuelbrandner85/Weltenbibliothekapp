@@ -1,13 +1,13 @@
-// ✨ HERMETIK · REALITY-CHECK
-//
-// User beschreibt eine aktuelle Lebenssituation als Text. Tool fragt
-// passende Fragen aus den 7 hermetischen Prinzipien (Kybalion) und
-// gibt eine strukturierte Analyse zurück mit der vorherrschenden
-// Gesetzmäßigkeit + konkretem Praxis-Vorschlag.
+// Reality-Check: describe a situation, get the hermetic law that fits it and
+// a step for today.
 
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
+import '../../../data/hermetic_laws.dart';
+import '../../../services/spirit_ai_service.dart';
+import '../../../widgets/spirit_for_you.dart';
 import '../../../widgets/wb/wb_emoji_icon.dart';
+import '../../../widgets/wb/wb_panel.dart';
 
 class _HermeticCheck {
   final String prinzip;
@@ -120,37 +120,57 @@ class _HermeticRealityCheckScreenState
     ),
   ];
 
+  List<HermeticLaw> _laws = const [];
+  bool _asking = false;
+  String? _aiText;
+
   void _submit() {
-    if (_situation.text.trim().isEmpty || _answers.length < _checks.length) {
+    final text = _situation.text.trim();
+    final laws = matchHermeticLaws(text, _answers);
+    if (text.isEmpty || (laws.isEmpty && !needsRealHelp(text))) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content:
-              Text('Bitte Situation beschreiben und alle 7 Fragen beantworten'),
-          backgroundColor: Colors.redAccent,
+        SnackBar(
+          content: Text(text.isEmpty
+              ? 'Beschreibe zuerst kurz deine Situation.'
+              : 'Beantworte bitte noch ein paar Fragen, dann passt das '
+                  'Ergebnis besser.'),
         ),
       );
       return;
     }
-    setState(() => _submitted = true);
+    FocusScope.of(context).unfocus();
+    setState(() {
+      _laws = laws;
+      _submitted = true;
+    });
   }
 
   void _reset() {
     setState(() {
       _submitted = false;
+      _aiText = null;
       _answers.clear();
       _situation.clear();
     });
   }
 
-  // Liefert die 2 Prinzipien mit höchstem Score (= stärkste Wirkung).
-  List<int> _topPrinciples() {
-    final scored = <MapEntry<int, int>>[];
-    for (final e in _answers.entries) {
-      // Score = Antwort-Index 0..3. Score 3 = stärkste hermetische Wirkung.
-      scored.add(MapEntry(e.key, e.value));
-    }
-    scored.sort((a, b) => b.value.compareTo(a.value));
-    return scored.take(2).map((e) => e.key).toList();
+  Future<void> _askAi() async {
+    final situation = _situation.text.trim();
+    setState(() => _asking = true);
+    final text = await SpiritAIService.instance.synthesize([
+      SpiritInput(tool: 'Situation', summary: situation),
+      SpiritInput(tool: _laws.first.name, summary: _laws.first.practice),
+    ]);
+    if (!mounted) return;
+    setState(() {
+      _asking = false;
+      // The user may have started over while waiting.
+      if (_submitted && _situation.text.trim() == situation) {
+        _aiText = text == null || text.isEmpty
+            ? 'Die KI antwortet gerade nicht. Versuch es später noch einmal.'
+            : text;
+      }
+    });
   }
 
   @override
@@ -162,14 +182,8 @@ class _HermeticRealityCheckScreenState
         flexibleSpace: const WBAppBarWall(world: WBWorld.energie),
         backgroundColor: _accent.withValues(alpha: 0.9),
         foregroundColor: Colors.black,
-        title: const Row(
-          children: [
-            Text('✨', style: TextStyle(fontSize: 20)),
-            SizedBox(width: 10),
-            Text('Reality-Check',
-                style: TextStyle(fontWeight: FontWeight.bold, fontSize: 20)),
-          ],
-        ),
+        title: const Text('Meine Frage',
+            style: TextStyle(fontWeight: FontWeight.bold, fontSize: 20)),
       ),
       body: _submitted ? _buildResult() : _buildForm(),
     );
@@ -192,7 +206,7 @@ class _HermeticRealityCheckScreenState
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                'Hermetische Reality-Check',
+                'Was beschäftigt dich?',
                 style: TextStyle(
                     color: Colors.white,
                     fontSize: 16,
@@ -200,9 +214,10 @@ class _HermeticRealityCheckScreenState
               ),
               SizedBox(height: 6),
               Text(
-                'Beschreibe eine aktuelle Lebenssituation. Beantworte dann die 7 Fragen — '
-                'jede entspricht einem hermetischen Prinzip. Du erfährst, welche Gesetze gerade '
-                'am stärksten in deinem Leben wirken und wie du den Hebel ansetzen kannst.',
+                'Beschreibe deine Situation in ein paar Sätzen. Die Fragen darunter '
+                'sind freiwillig, machen das Ergebnis aber genauer. Du bekommst '
+                'das hermetische Gesetz, das am besten passt, und einen Schritt '
+                'für heute. Dein Text bleibt dabei auf dem Gerät.',
                 style:
                     TextStyle(color: Colors.white70, fontSize: 14, height: 1.5),
               ),
@@ -349,58 +364,14 @@ class _HermeticRealityCheckScreenState
   }
 
   Widget _buildResult() {
-    final top = _topPrinciples();
+    final situation = _situation.text.trim();
     return ListView(
       padding: const EdgeInsets.fromLTRB(16, 16, 16, 40),
       children: [
-        Container(
-          padding: const EdgeInsets.all(16),
-          decoration: WBBoxDecoration(
-            world: WBWorld.energie,
-            gradient: LinearGradient(
-                colors: [_accent, _accent.withValues(alpha: 0.5)]),
-            borderRadius: BorderRadius.circular(14),
-          ),
-          child: const Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                'Deine hermetische Analyse',
-                style: TextStyle(
-                  color: Colors.black,
-                  fontSize: 14,
-                  letterSpacing: 0,
-                  fontWeight: FontWeight.bold,
-                ),
-              ),
-              SizedBox(height: 4),
-              Text(
-                'Die 2 stärksten Prinzipien in deiner Situation',
-                style: TextStyle(
-                    color: Colors.black,
-                    fontSize: 16,
-                    fontWeight: FontWeight.bold),
-              ),
-            ],
-          ),
-        ),
-        const SizedBox(height: 16),
-        for (final i in top) _buildResultCard(_checks[i], _answers[i]!),
-        const SizedBox(height: 12),
-        Container(
-          padding: const EdgeInsets.all(14),
-          decoration: WBBoxDecoration(
-            world: WBWorld.energie,
-            color: _surface,
-            borderRadius: BorderRadius.circular(12),
-            border: Border.all(color: Colors.white.withValues(alpha: 0.1)),
-          ),
-          child: const Text(
-            'Tipp: Speichere die 2 Hinweise als Tagesfokus für die nächste Woche. '
-            'Eine konkrete Praxis pro Tag aus dem Hinweis ableiten. Reflexion abends.',
-            style: TextStyle(color: Colors.white70, fontSize: 14, height: 1.5),
-          ),
-        ),
+        if (needsRealHelp(situation))
+          ..._help()
+        else
+          ..._answer(situation, _laws.first),
         const SizedBox(height: 18),
         SizedBox(
           height: 48,
@@ -421,56 +392,124 @@ class _HermeticRealityCheckScreenState
     );
   }
 
-  Widget _buildResultCard(
-    _HermeticCheck c,
-    int answerIdx,
-  ) {
-    return Container(
-      margin: const EdgeInsets.only(bottom: 12),
-      padding: const EdgeInsets.all(14),
-      decoration: WBBoxDecoration(
+  static const _text =
+      TextStyle(color: Colors.white, fontSize: 16, height: 1.5);
+
+  List<Widget> _help() => const [
+        WBPanel(
+          world: WBWorld.energie,
+          child: Text(
+            'Das klingt sehr schwer. Damit musst du nicht allein bleiben.\n\n'
+            'Telefonseelsorge, Tag und Nacht, kostenlos und anonym: '
+            '0800 111 0 111\n\n'
+            'Hilfetelefon Gewalt gegen Frauen: 116 016\n\n'
+            'Bist du oder ist jemand gerade in Gefahr: 112 oder 110\n\n'
+            'Die Nummern gelten in Deutschland. In ganz Europa hilft die 112.',
+            style: _text,
+          ),
+        ),
+        SizedBox(height: 12),
+        SpiritForYou(
+          meaning: 'Hier hilft ein Mensch mehr als ein altes Gesetz. Es ist '
+              'gut, dass du es aufgeschrieben hast.',
+          today: 'Ruf jetzt eine der Nummern an oder sag einem Menschen, dem '
+              'du vertraust, wie es dir geht.',
+        ),
+      ];
+
+  List<Widget> _answer(String situation, HermeticLaw law) {
+    final area = hermeticArea(situation);
+    final words = hermeticHits(law, situation);
+    return [
+      WBPanel(
         world: WBWorld.energie,
-        color: _surface,
-        borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: _accent.withValues(alpha: 0.4)),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            const Text('Deine Situation', style: _small),
+            const SizedBox(height: 4),
+            PlainText(situation, style: _text),
+            if (words.isNotEmpty) ...[
+              const SizedBox(height: 8),
+              PlainText('Darauf achten wir: ${words.join(', ')}',
+                  style: const TextStyle(color: Colors.white60, fontSize: 14)),
+            ],
+          ],
+        ),
       ),
+      const SizedBox(height: 12),
+      _lawPanel('Das passt am besten', law),
+      const SizedBox(height: 12),
+      SpiritForYou(
+        meaning: law.plain,
+        today: [
+          law.taskFor(area),
+          if (area.endsWith('Gesundheit'))
+            'Bei Beschwerden geh bitte zum Arzt.',
+        ].join(' '),
+        question: law.question,
+        source: 'Meine Frage',
+        tool: 'Hermetik',
+      ),
+      if (_laws.length > 1) ...[
+        const SizedBox(height: 12),
+        _lawPanel('Das spielt auch mit', _laws[1]),
+      ],
+      const SizedBox(height: 12),
+      if (_aiText != null)
+        WBPanel(
+          world: WBWorld.energie,
+          child: PlainText(_aiText!, style: _text),
+        )
+      else
+        TextButton.icon(
+          style: TextButton.styleFrom(minimumSize: const Size(0, 48)),
+          onPressed: _asking ? null : _askAi,
+          icon: const Icon(Icons.chat_bubble_outline),
+          label: Text(_asking
+              ? 'Einen Moment…'
+              : 'KI dazu fragen (dein Text geht ins Internet)'),
+        ),
+    ];
+  }
+
+  static const _small = TextStyle(color: Color(0xFFC79AFF), fontSize: 14);
+
+  Widget _lawPanel(String title, HermeticLaw law) {
+    final i = hermeticLaws.indexOf(law);
+    final check = _checks[i];
+    final answer = _answers[i];
+    return WBPanel(
+      world: WBWorld.energie,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
+          Text(title, style: _small),
+          const SizedBox(height: 4),
           Row(
             children: [
-              WBEmojiIcon(c.emoji, size: 28),
+              WBEmojiIcon(check.emoji, size: 28),
               const SizedBox(width: 10),
               Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      'Prinzip des ${c.prinzip}',
-                      style: TextStyle(
-                        color: _accent,
-                        fontSize: 12,
-                        letterSpacing: 0,
-                        fontWeight: FontWeight.bold,
-                      ),
-                    ),
-                    Text(
-                      'Deine Antwort: ${c.antworten[answerIdx]}',
-                      style: const TextStyle(
+                child: Text(law.name,
+                    style: const TextStyle(
                         color: Colors.white,
-                        fontSize: 14,
-                        fontWeight: FontWeight.w600,
-                      ),
-                    ),
-                  ],
-                ),
+                        fontSize: 18,
+                        fontWeight: FontWeight.w600)),
               ),
             ],
           ),
-          const SizedBox(height: 10),
-          Text(c.hinweis,
+          if (answer != null) ...[
+            const SizedBox(height: 8),
+            Text('Deine Antwort: ${check.antworten[answer]}',
+                style: const TextStyle(color: Colors.white60, fontSize: 14)),
+          ],
+          const SizedBox(height: 8),
+          Text(law.practice, style: _text),
+          const SizedBox(height: 8),
+          Text(check.hinweis,
               style: const TextStyle(
-                  color: Colors.white, fontSize: 14, height: 1.6)),
+                  color: Colors.white70, fontSize: 14, height: 1.5)),
         ],
       ),
     );

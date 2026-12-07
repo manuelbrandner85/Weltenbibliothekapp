@@ -14,6 +14,7 @@ import '../../../services/streak_tracking_service.dart';
 import '../../../widgets/cinematic/wb_ambient_particles.dart';
 import '../../../widgets/cinematic/wb_glass_app_bar.dart';
 import '../../../widgets/cinematic/wb_vignette.dart';
+import '../../../widgets/spirit_for_you.dart';
 import '../../../theme/wb_cinematic_tokens.dart';
 import 'shared_calc_bg.dart';
 
@@ -49,6 +50,9 @@ class _NumerologyQuizScreenState extends State<NumerologyQuizScreen> {
   bool _revealed = false;
   bool _finished = false;
 
+  /// First question answered wrong: that is what the user can learn.
+  _QuizQuestion? _missed;
+
   late List<_QuizQuestion> _questions;
 
   @override
@@ -79,6 +83,8 @@ class _NumerologyQuizScreenState extends State<NumerologyQuizScreen> {
       if (correct) {
         _score++;
         _xp += _xpPerQuestion;
+      } else {
+        _missed ??= _questions[_index];
       }
     });
     // Echtzeit-Tagging: jede Antwort -> ActivityLog (XP serverseitig).
@@ -134,6 +140,7 @@ class _NumerologyQuizScreenState extends State<NumerologyQuizScreen> {
       _selected = null;
       _revealed = false;
       _finished = false;
+      _missed = null;
     });
   }
 
@@ -473,6 +480,28 @@ class _NumerologyQuizScreenState extends State<NumerologyQuizScreen> {
           ),
         ),
         const SizedBox(height: 24),
+        SpiritForYou(
+          meaning: _missed == null
+              ? 'Alles richtig. Du kannst Zahlen jetzt selbst deuten.'
+              : 'Das nimmst du mit: '
+                  '${_missed!.explanation.replaceAll('--', '–')}',
+          today: switch (_level) {
+            _QuizLevel.grundlagen =>
+              'Rechne die Lebenszahl eines Menschen aus, den du magst: '
+                  'Kürze Tag, Monat und Jahr einzeln auf eine Ziffer, zähl sie '
+                  'zusammen und kürze noch einmal. Nur 11, 22 und 33 bleiben '
+                  'stehen.',
+            _QuizLevel.fortgeschritten =>
+              'Schau dir deine Seelenzahl an und überleg, ob sie zu dem passt, '
+                  'was du dir gerade wünschst.',
+            _QuizLevel.experte =>
+              'Erklär heute jemandem in zwei Sätzen, wie die Lebenszahl '
+                  'entsteht. So merkst du sie dir am besten.',
+          },
+          tool: 'Numerologie',
+          toolLabel: 'Meine Zahlen ansehen',
+        ),
+        const SizedBox(height: 16),
         _statCard('XP verdient', '+$_xp XP', Icons.bolt_rounded),
         const SizedBox(height: 8),
         _statCard('Auszeichnung', medal, Icons.workspace_premium_rounded),

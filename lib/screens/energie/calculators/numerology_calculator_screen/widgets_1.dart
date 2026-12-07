@@ -29,14 +29,6 @@ extension _Widgets1 on _NumerologyCalculatorScreenState {
       _personalDay =
           NumerologyEngine.calculatePersonalDay(_profile!.birthDate, now);
 
-      // Kernfrequenz
-      _coreFrequency = NumerologyEngine.calculateCoreFrequency(
-        _lifePath!,
-        _soul!,
-        _expression!,
-        _personality!,
-      );
-
       // Zyklen
       _lifeCycles = NumerologyEngine.calculateLifeCycles(_profile!.birthDate);
       _pinnacles =
@@ -72,6 +64,7 @@ extension _Widgets1 on _NumerologyCalculatorScreenState {
         ? NumerologyEngine.calculateChaldeanPersonality(
             _profile!.firstName, _profile!.lastName)
         : (_personality ?? 0);
+    final path = lifePathTexts(_lifePath ?? 0);
 
     return SingleChildScrollView(
       padding: EdgeInsets.fromLTRB(20, _topInset(context), 20, _bottomInset()),
@@ -103,6 +96,16 @@ extension _Widgets1 on _NumerologyCalculatorScreenState {
                 : null,
           ),
           const SizedBox(height: 12),
+          if (path != null) ...[
+            SpiritForYou(
+              meaning: 'Mit der Lebenszahl $_lifePath brauchst du vor allem '
+                  '${path.$1}. Achte darauf, dass dafür im Alltag Platz ist.',
+              today: path.$2,
+              question: path.$3,
+              source: 'Numerologie',
+            ),
+            const SizedBox(height: 12),
+          ],
           _buildNumberCard(
             'Seelenzahl',
             soul,
@@ -181,13 +184,11 @@ extension _Widgets1 on _NumerologyCalculatorScreenState {
               ),
             ),
           ],
-          const SizedBox(height: 24),
           // Vergleichskarte: Geburtsname vs. aktueller Name (Verbesserung 2)
           if (_profile?.hasDifferentBirthName ?? false) ...[
-            _buildBirthNameComparisonCard(),
             const SizedBox(height: 24),
+            _buildBirthNameComparisonCard(),
           ],
-          _buildFrequencyCard(),
         ],
       ),
     );
@@ -472,6 +473,7 @@ extension _Widgets1 on _NumerologyCalculatorScreenState {
   }
 
   Widget _buildTimeNumbersTab() {
+    final day = _personalDay ?? 0;
     return SingleChildScrollView(
       padding: EdgeInsets.fromLTRB(20, _topInset(context), 20, _bottomInset()),
       child: Column(
@@ -502,6 +504,15 @@ extension _Widgets1 on _NumerologyCalculatorScreenState {
             const Color(0xFFC79AFF),
             Icons.today,
           ),
+          if (day >= 1 && day <= 9) ...[
+            const SizedBox(height: 12),
+            SpiritForYou(
+              meaning: '${spiritDayTexts[day - 1]} Dein Thema in diesem Monat: '
+                  '${_getMonthThemeAndEnergy(_personalMonth ?? 0)['theme']}.',
+              today: spiritDaySteps[day - 1],
+              source: 'Numerologie',
+            ),
+          ],
           const SizedBox(height: 24),
           _build9YearCycleCard(),
           const SizedBox(height: 24),
@@ -612,7 +623,7 @@ extension _Widgets1 on _NumerologyCalculatorScreenState {
             icon: Icons.graphic_eq_rounded,
             iconLabel: '${freq.toInt()} Hz',
             title: 'Solfeggio-Frequenz',
-            subtitle: 'Resonanz-Hz für Lebenszahl $lp',
+            subtitle: 'So ordnet die Überlieferung sie der $lp zu',
             body: freqEffect,
             accent: const Color(0xFF80FFE0),
           ),

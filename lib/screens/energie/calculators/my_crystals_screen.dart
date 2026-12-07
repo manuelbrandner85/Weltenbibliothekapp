@@ -1,22 +1,24 @@
-// Meine Kristall-Sammlung. Bereich K6.
-// Liest 'my_crystals_v1' aus SharedPrefs (befuellt vom CrystalRitualScreen
-// via Bookmark-Toggle).
+// Meine Kristalle: own stones and which of them fits today.
 
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
-import 'dart:convert';
 import 'dart:ui';
 
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../../data/crystal_library.dart';
+import '../../../services/crystal_match.dart';
+import '../../../services/my_crystals.dart';
 import '../../../widgets/cinematic/wb_ambient_particles.dart';
 import '../../../widgets/cinematic/wb_glass_app_bar.dart';
 import '../../../widgets/cinematic/wb_vignette.dart';
 import 'crystal_ritual_screen.dart';
 
 import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
+import '../../../widgets/crystal_widgets.dart';
+import '../../../widgets/spirit_choice.dart';
+import '../../../widgets/spirit_for_you.dart';
 import '../../../widgets/wb/wb_emoji_icon.dart';
+import '../../../widgets/wb/wb_panel.dart';
 
 class MyCrystalsScreen extends StatefulWidget {
   const MyCrystalsScreen({super.key});
@@ -26,9 +28,9 @@ class MyCrystalsScreen extends StatefulWidget {
 }
 
 class _MyCrystalsScreenState extends State<MyCrystalsScreen> {
-  static const _kStorageKey = 'my_crystals_v1';
   List<CrystalEntry> _mine = [];
   bool _loading = true;
+  CrystalGoal? _goal;
   static const _gold = Color(0xFFC79AFF);
 
   @override
@@ -38,33 +40,22 @@ class _MyCrystalsScreenState extends State<MyCrystalsScreen> {
   }
 
   Future<void> _load() async {
-    try {
-      final prefs = await SharedPreferences.getInstance();
-      final raw = prefs.getString(_kStorageKey);
-      if (raw == null) {
-        setState(() => _loading = false);
-        return;
-      }
-      final names = savedCrystalNames(jsonDecode(raw) as List);
-      final list = crystalLibrary.where((c) => names.contains(c.name)).toList();
-      if (!mounted) return;
-      setState(() {
-        _mine = list;
-        _loading = false;
-      });
-    } catch (_) {
-      if (mounted) setState(() => _loading = false);
-    }
+    final mine = await loadMyCrystals();
+    if (!mounted) return;
+    setState(() {
+      _mine = mine;
+      _loading = false;
+    });
   }
 
-  Future<void> _remove(CrystalEntry c) async {
-    final prefs = await SharedPreferences.getInstance();
-    final raw = prefs.getString(_kStorageKey);
-    if (raw == null) return;
-    final names = savedCrystalNames(jsonDecode(raw) as List);
-    names.remove(c.name);
-    await prefs.setString(_kStorageKey, jsonEncode(names));
-    _load();
+  Future<void> _set(CrystalEntry c, bool mine) async {
+    await setMyCrystal(c, mine);
+    await _load();
+  }
+
+  Future<void> _add() async {
+    final c = await pickCrystal(context, 'Welchen Stein hast du?');
+    if (c != null) await _set(c, true);
   }
 
   Map<String, int> get _byChakra {
@@ -87,9 +78,9 @@ class _MyCrystalsScreenState extends State<MyCrystalsScreen> {
         world: WBWorld.energie,
         actions: [
           IconButton(
-            tooltip: 'Aktualisieren',
-            icon: const Icon(Icons.refresh_rounded, color: Colors.white60),
-            onPressed: _load,
+            tooltip: 'Stein hinzufügen',
+            icon: const Icon(Icons.add, color: Colors.white),
+            onPressed: _add,
           ),
         ],
       ),
@@ -106,6 +97,10 @@ class _MyCrystalsScreenState extends State<MyCrystalsScreen> {
                     : ListView(
                         padding: const EdgeInsets.fromLTRB(20, 60, 20, 24),
                         children: [
+                          ..._today(),
+                          const SizedBox(height: 14),
+                          _addButton(),
+                          const SizedBox(height: 14),
                           _stats(),
                           const SizedBox(height: 14),
                           ..._mine.map((c) => Padding(
@@ -120,23 +115,90 @@ class _MyCrystalsScreenState extends State<MyCrystalsScreen> {
     );
   }
 
+  void _open(CrystalEntry c) => Navigator.push(
+        context,
+        MaterialPageRoute(builder: (_) => CrystalRitualScreen(crystal: c)),
+      ).then((_) => _load());
+
+  Widget _addButton() => OutlinedButton.icon(
+        style: OutlinedButton.styleFrom(minimumSize: const Size(0, 48)),
+        onPressed: _add,
+        icon: const Icon(Icons.add),
+        label: const Text('Stein hinzufügen'),
+      );
+
+  List<Widget> _today() {
+    final goal = _goal;
+    final fitting =
+        goal == null ? <CrystalEntry>[] : rankCrystals(goal, from: _mine);
+    return [
+      WBPanel(
+        world: WBWorld.energie,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            const Text('Was brauchst du heute?',
+                style: TextStyle(
+                    color: Colors.white,
+                    fontSize: 18,
+                    fontWeight: FontWeight.w600)),
+            const SizedBox(height: 8),
+            SpiritChoice(
+              labels: [for (final g in crystalGoals) g.name],
+              selected: goal?.name,
+              onSelected: (name) => setState(() =>
+                  _goal = crystalGoals.firstWhere((g) => g.name == name)),
+            ),
+          ],
+        ),
+      ),
+      if (fitting.isNotEmpty) ...[
+        const SizedBox(height: 10),
+        CrystalPanel(
+          crystal: fitting.first,
+          text: [
+            crystalWhy(fitting.first, goal!),
+            if (fitting.first.howToUse.isNotEmpty)
+              'So nutzt du ihn: ${fitting.first.howToUse}',
+          ].join('\n\n'),
+          onTap: () => _open(fitting.first),
+        ),
+      ],
+      if (goal != null) ...[
+        const SizedBox(height: 10),
+        SpiritForYou(
+          meaning: fitting.isEmpty
+              ? 'Von deinen Steinen steht keiner besonders für ${goal.name}. '
+                  'Nimm den, den du am liebsten in der Hand hast.'
+              : 'Aus deiner Sammlung passt heute ${fitting.first.name}. '
+                  'Er erinnert dich an: ${goal.name}.',
+          today: goal.step,
+          question: goal.question,
+          source: 'Meine Kristalle',
+          tool: fitting.isEmpty ? 'Kristall-Finder' : null,
+        ),
+      ],
+    ];
+  }
+
   Widget _empty() {
-    return Padding(
-      padding: const EdgeInsets.all(40),
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
+    return Center(
+      child: ListView(
+        shrinkWrap: true,
+        padding: const EdgeInsets.all(40),
         children: [
           Icon(Icons.bookmark_outline_rounded,
               size: 80, color: Colors.white.withValues(alpha: 0.2)),
           const SizedBox(height: 18),
           const Text(
               'Noch keine Kristalle gespeichert.\n\n'
-              'Tippe auf das Lesezeichen-Symbol\n'
-              'in einem Kristall-Ritual, um ihn zu deiner\n'
-              'Sammlung hinzuzufügen.',
+              'Füge die Steine hinzu, die du zu Hause hast. Dann siehst du '
+              'hier jeden Tag, welcher davon passt.',
               textAlign: TextAlign.center,
               style:
                   TextStyle(color: Colors.white60, fontSize: 14, height: 1.55)),
+          const SizedBox(height: 18),
+          _addButton(),
         ],
       ),
     );
@@ -159,11 +221,16 @@ class _MyCrystalsScreenState extends State<MyCrystalsScreen> {
             const Icon(Icons.collections_bookmark_rounded,
                 color: _gold, size: 22),
             const SizedBox(width: 10),
-            Text('${_mine.length} Kristalle in deiner Sammlung',
-                style: const TextStyle(
-                    color: Colors.white,
-                    fontSize: 16,
-                    fontWeight: FontWeight.w800)),
+            Expanded(
+              child: Text(
+                  '${_mine.length} '
+                  '${_mine.length == 1 ? 'Kristall' : 'Kristalle'} '
+                  'in deiner Sammlung',
+                  style: const TextStyle(
+                      color: Colors.white,
+                      fontSize: 16,
+                      fontWeight: FontWeight.w800)),
+            ),
           ]),
           if (byChakra.isNotEmpty) ...[
             const SizedBox(height: 10),
@@ -195,10 +262,7 @@ class _MyCrystalsScreenState extends State<MyCrystalsScreen> {
 
   Widget _crystalCard(CrystalEntry c) {
     return GestureDetector(
-      onTap: () => Navigator.push(
-        context,
-        MaterialPageRoute(builder: (_) => CrystalRitualScreen(crystal: c)),
-      ),
+      onTap: () => _open(c),
       child: ClipRRect(
         borderRadius: BorderRadius.circular(14),
         child: BackdropFilter(
@@ -243,10 +307,10 @@ class _MyCrystalsScreenState extends State<MyCrystalsScreen> {
                 ),
               ),
               IconButton(
-                tooltip: 'Löschen',
+                tooltip: 'Aus der Sammlung nehmen',
                 icon: const Icon(Icons.delete_outline_rounded,
                     color: Colors.white38, size: 18),
-                onPressed: () => _remove(c),
+                onPressed: () => _set(c, false),
               ),
             ]),
           ),

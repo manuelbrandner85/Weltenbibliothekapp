@@ -8,6 +8,7 @@ import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 
 import '../../../data/crystal_library.dart';
 import '../../../models/energie_profile.dart';
+import '../../../services/crystal_match.dart';
 import '../../../services/spirit_calculations/numerology_engine.dart';
 import '../../../services/storage_service.dart';
 import '../../../services/streak_tracking_service.dart';
@@ -17,6 +18,7 @@ import '../../../widgets/cinematic/wb_vignette.dart';
 import 'crystal_ritual_screen.dart';
 
 import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
+import '../../../widgets/spirit_for_you.dart';
 import '../../../widgets/wb/wb_emoji_icon.dart';
 
 class BirthstoneMatcherScreen extends StatefulWidget {
@@ -70,27 +72,31 @@ class _BirthstoneMatcherScreenState extends State<BirthstoneMatcherScreen> {
   int _lifePathDigit(DateTime birth) =>
       NumerologyEngine.reduceMaster(NumerologyEngine.calculateLifePath(birth));
 
-  /// Scoring: pro Treffer 1 Punkt. Sortiert nach Score, dann Name.
-  List<(CrystalEntry, int)> _scored() {
-    if (_profile == null) return [];
-    final bd = _profile!.birthDate;
-    final month = bd.month;
-    final zodiac = _zodiacFor(bd);
-    final lifePath = _lifePathDigit(bd);
+  /// What the stone shares with the birth date, at most three things.
+  List<String> _matchesOf(CrystalEntry c) {
+    final birth = _profile!.birthDate;
+    return [
+      if (c.birthMonths.contains(birth.month)) 'Geburtsmonat',
+      if (c.zodiac.contains(_zodiacFor(birth))) 'Sternzeichen',
+      if (c.lifePathNumber == _lifePathDigit(birth)) 'Lebenszahl',
+    ];
+  }
 
-    final scored = <(CrystalEntry, int)>[];
-    for (final c in crystalLibrary) {
-      int s = 0;
-      if (c.birthMonths.contains(month)) s += 3;
-      if (c.zodiac.contains(zodiac)) s += 2;
-      if (c.lifePathNumber == lifePath) s += 2;
-      if (s > 0) scored.add((c, s));
+  /// Most matches first, then stones of the birth month.
+  List<CrystalEntry> _best() {
+    int points(CrystalEntry c) {
+      final m = _matchesOf(c);
+      return m.length * 2 + (m.contains('Geburtsmonat') ? 1 : 0);
     }
-    scored.sort((a, b) {
-      if (a.$2 != b.$2) return b.$2.compareTo(a.$2);
-      return a.$1.name.compareTo(b.$1.name);
-    });
-    return scored.take(5).toList();
+
+    final fitting = [
+      for (final c in crystals)
+        if (points(c) > 0) c,
+    ]..sort((a, b) {
+        final byPoints = points(b).compareTo(points(a));
+        return byPoints != 0 ? byPoints : a.name.compareTo(b.name);
+      });
+    return fitting.take(5).toList();
   }
 
   @override
@@ -176,7 +182,8 @@ class _BirthstoneMatcherScreenState extends State<BirthstoneMatcherScreen> {
     final bd = _profile!.birthDate;
     final zodiac = _zodiacFor(bd);
     final lp = NumerologyEngine.calculateLifePath(bd);
-    final scored = _scored();
+    final best = _best();
+    final first = best.first;
     return ListView(
       children: [
         Container(
@@ -212,24 +219,29 @@ class _BirthstoneMatcherScreenState extends State<BirthstoneMatcherScreen> {
           ]),
         ),
         const SizedBox(height: 16),
-        if (scored.isEmpty)
-          const Padding(
-            padding: EdgeInsets.symmetric(vertical: 40),
-            child: Center(
-              child: Text('Keine perfekte Übereinstimmung gefunden.',
-                  style: TextStyle(color: Colors.white60)),
-            ),
-          )
-        else
-          ...scored.asMap().entries.map((e) => Padding(
-                padding: const EdgeInsets.only(bottom: 10),
-                child: _crystalCard(e.value.$1, e.value.$2, e.key + 1),
-              )),
+        _crystalCard(first, 1),
+        const SizedBox(height: 10),
+        SpiritForYou(
+          meaning: '${first.name} passt zu deinem Geburtsdatum in '
+              '${_matchesOf(first).length} von 3 Punkten: '
+              '${_matchesOf(first).join(', ')}. Er steht für '
+              '${crystalTraits(first).take(2).join(' und ')}.',
+          today: 'Such dir etwas in der Farbe dieses Steins und trag es heute '
+              'bei dir. Denk bei jedem Blick darauf an eine Stärke von dir.',
+          question: 'Welche Stärke hast du, seit du denken kannst?',
+          source: 'Geburtsstein',
+          tool: 'Meine Kristalle',
+        ),
+        for (var i = 1; i < best.length; i++) ...[
+          const SizedBox(height: 10),
+          _crystalCard(best[i], i + 1),
+        ],
       ],
     );
   }
 
-  Widget _crystalCard(CrystalEntry c, int score, int rank) {
+  Widget _crystalCard(CrystalEntry c, int rank) {
+    final matches = _matchesOf(c);
     return GestureDetector(
       onTap: () => Navigator.push(
         context,
@@ -305,10 +317,10 @@ class _BirthstoneMatcherScreenState extends State<BirthstoneMatcherScreen> {
                       color: _accent.withValues(alpha: 0.25),
                       borderRadius: BorderRadius.circular(10),
                     ),
-                    child: Text('$score Treffer',
+                    child: Text('${matches.length} von 3',
                         style: const TextStyle(
-                            color: _accent,
-                            fontSize: 12,
+                            color: Color(0xFFC79AFF),
+                            fontSize: 14,
                             fontWeight: FontWeight.w800)),
                   ),
                 ]),
@@ -321,12 +333,7 @@ class _BirthstoneMatcherScreenState extends State<BirthstoneMatcherScreen> {
                   spacing: 6,
                   runSpacing: 4,
                   children: [
-                    if (c.birthMonths.contains(_profile!.birthDate.month))
-                      _matchPill('Geburtsmonat'),
-                    if (c.zodiac.contains(_zodiacFor(_profile!.birthDate)))
-                      _matchPill('Sternzeichen'),
-                    if (c.lifePathNumber == _lifePathDigit(_profile!.birthDate))
-                      _matchPill('Lebenszahl'),
+                    for (final m in matches) _matchPill(m),
                   ],
                 ),
                 if (c.howToUse.isNotEmpty) ...[
@@ -372,7 +379,7 @@ class _BirthstoneMatcherScreenState extends State<BirthstoneMatcherScreen> {
           border:
               Border.all(color: const Color(0xFF66BB6A).withValues(alpha: 0.5)),
         ),
-        child: Text('$label',
+        child: Text(label,
             style: const TextStyle(
                 color: Color(0xFF81C784),
                 fontSize: 14,

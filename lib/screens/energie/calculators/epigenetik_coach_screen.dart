@@ -14,6 +14,8 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../../services/free_research_tools_service.dart';
+import '../../../widgets/spirit_for_you.dart';
+import '../../../widgets/wb/wb_panel.dart';
 
 import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
 import '../../../widgets/wb/wb_emoji_icon.dart';
@@ -31,14 +33,16 @@ class _EpigenetikCoachScreenState extends State<EpigenetikCoachScreen> {
   static const _accent = Color(0xFFA855F7);
   static const _accentLight = Color(0xFF4DB6AC);
 
-  // Set von Praktik-IDs, die heute schon "abgehakt" wurden.
-  // Persistiert lokal pro Tag via SharedPreferences.
-  Set<String> _doneToday = {};
+  // Abgehakte Praktiken je Tag, lokal gespeichert.
+  // Index 0 = heute, 1 = gestern, ..., 6 = vor 6 Tagen.
+  List<Set<String>> _days = List.generate(7, (_) => <String>{});
+  Set<String> get _doneToday => _days[0];
+  List<int> get _last7Days => [for (final d in _days) d.length];
   bool _loading = true;
 
-  // 7-Tage-Verlauf für Streak/Score-Berechnung.
-  // Index 0 = heute, 1 = gestern, ..., 6 = vor 6 Tagen.
-  List<int> _last7Days = List<int>.filled(7, 0);
+  /// Gewohnheit der Woche (id der Praktik).
+  String? _habit;
+  static const _habitKey = 'epigenetik_week_habit';
 
   static const _kvKey = 'epigenetik_done';
 
@@ -171,67 +175,40 @@ class _EpigenetikCoachScreenState extends State<EpigenetikCoachScreen> {
     _load();
   }
 
-  String _todayKey() {
-    final d = DateTime.now();
-    return '${d.year}-${d.month.toString().padLeft(2, '0')}-${d.day.toString().padLeft(2, '0')}';
+  static String _dayKey(int daysAgo) {
+    final now = DateTime.now();
+    final d = DateTime(now.year, now.month, now.day - daysAgo);
+    return '${_kvKey}_${d.year}-${d.month.toString().padLeft(2, '0')}-${d.day.toString().padLeft(2, '0')}';
   }
 
   Future<void> _load() async {
     final prefs = await SharedPreferences.getInstance();
-    final list = prefs.getStringList('${_kvKey}_${_todayKey()}') ?? const [];
-    _doneToday = list.toSet();
-    // 7-Tage-Verlauf laden
-    final now = DateTime.now();
-    final last7 = <int>[];
-    for (var i = 0; i < 7; i++) {
-      final d = now.subtract(Duration(days: i));
-      final key =
-          '${_kvKey}_${d.year}-${d.month.toString().padLeft(2, '0')}-${d.day.toString().padLeft(2, '0')}';
-      last7.add((prefs.getStringList(key) ?? const []).length);
-    }
-    _last7Days = last7;
+    _days = [
+      for (var i = 0; i < 7; i++)
+        {...prefs.getStringList(_dayKey(i)) ?? const <String>[]},
+    ];
+    final habit = prefs.getString(_habitKey);
+    if (_practices.any((p) => p.id == habit)) _habit = habit;
     if (mounted) setState(() => _loading = false);
   }
 
-  // Streak: aufeinanderfolgende Tage mit mindestens 1 Praktik.
-  int get _streakDays {
-    var streak = 0;
-    for (final count in _last7Days) {
-      if (count > 0) {
-        streak++;
-      } else {
-        break;
-      }
-    }
-    return streak;
-  }
+  // Aufeinanderfolgende Tage mit mindestens einer Praktik. Heute zählt erst,
+  // wenn etwas abgehakt ist.
+  int get _streakDays =>
+      _last7Days.skip(_doneToday.isEmpty ? 1 : 0).takeWhile((n) => n > 0).length;
 
-  // Bio-Alter-Schätzung: vereinfachte Heuristik basierend auf 7d-Erfüllung.
-  // 100% Erfüllung über 7 Tage → -5 Jahre vom chronologischen Alter.
-  // 0% Erfüllung → +0 Jahre Modifier (kein Negativ-Bonus, weil das ohnehin
-  // das Normal-Baseline ist).
-  double get _bioAgeOffset {
-    final total = _last7Days.fold<int>(0, (a, b) => a + b);
-    final maxPossible = _practices.length * 7;
-    final ratio = maxPossible == 0 ? 0.0 : total / maxPossible;
-    return -ratio * 5.0; // Negative Werte = "jünger"
-  }
-
-  Future<void> _toggle(String id) async {
-    setState(() {
-      if (_doneToday.contains(id)) {
-        _doneToday.remove(id);
-      } else {
-        _doneToday.add(id);
-      }
-      // Heute-Slot im 7-Tages-Chart live aktualisieren
-      _last7Days = [_doneToday.length, ..._last7Days.skip(1)];
-    });
+  Future<void> _toggle(String id, [int daysAgo = 0]) async {
+    final day = _days[daysAgo];
+    setState(() => day.contains(id) ? day.remove(id) : day.add(id));
     final prefs = await SharedPreferences.getInstance();
-    await prefs.setStringList(
-      '${_kvKey}_${_todayKey()}',
-      _doneToday.toList(),
-    );
+    await prefs.setStringList(_dayKey(daysAgo), day.toList());
+  }
+
+  Future<void> _chooseHabit(String? id) async {
+    if (id == null) return;
+    setState(() => _habit = id);
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString(_habitKey, id);
   }
 
   void _openDetails(_Practice p) {
@@ -270,6 +247,10 @@ class _EpigenetikCoachScreenState extends State<EpigenetikCoachScreen> {
           : ListView(
               padding: const EdgeInsets.fromLTRB(16, 16, 16, 40),
               children: [
+                _buildHabit(),
+                const SizedBox(height: 14),
+                _buildForYou(),
+                const SizedBox(height: 14),
                 _buildHeader(progress),
                 const SizedBox(height: 20),
                 for (final p in _practices) _buildPracticeCard(p),
@@ -278,9 +259,120 @@ class _EpigenetikCoachScreenState extends State<EpigenetikCoachScreen> {
     );
   }
 
+  Widget _buildHabit() {
+    final count = _days.where((d) => d.contains(_habit)).length;
+    final now = DateTime.now();
+    return WBPanel(
+      world: WBWorld.energie,
+      padding: const EdgeInsets.all(14),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          const Text('Deine Gewohnheit der Woche',
+              style: TextStyle(
+                  color: Colors.white,
+                  fontSize: 16,
+                  fontWeight: FontWeight.bold)),
+          DropdownButton<String>(
+            value: _habit,
+            isExpanded: true,
+            dropdownColor: _surface,
+            hint: const Text('Eine aussuchen',
+                style: TextStyle(color: Colors.white70, fontSize: 16)),
+            style: const TextStyle(color: Colors.white, fontSize: 16),
+            items: [
+              for (final p in _practices)
+                DropdownMenuItem(
+                  value: p.id,
+                  child: Text(p.title, overflow: TextOverflow.ellipsis),
+                ),
+            ],
+            onChanged: _chooseHabit,
+          ),
+          if (_habit != null) ...[
+            const SizedBox(height: 8),
+            Text('$count von 7 Tagen',
+                style: const TextStyle(
+                    color: _accentLight,
+                    fontSize: 20,
+                    fontWeight: FontWeight.bold)),
+            const SizedBox(height: 4),
+            Row(
+              children: [
+                for (var i = 6; i >= 0; i--)
+                  Expanded(
+                    child: _dayTick(
+                        i, DateTime(now.year, now.month, now.day - i).weekday),
+                  ),
+              ],
+            ),
+            const Text('Tippe auf einen Tag, um ihn abzuhaken.',
+                style: TextStyle(color: Colors.white70, fontSize: 14)),
+          ],
+        ],
+      ),
+    );
+  }
+
+  Widget _dayTick(int daysAgo, int weekday) {
+    final done = _days[daysAgo].contains(_habit);
+    const names = ['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'];
+    return Semantics(
+      button: true,
+      checked: done,
+      child: InkWell(
+        onTap: () => _toggle(_habit!, daysAgo),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(vertical: 8),
+          child: Column(children: [
+            Icon(done ? Icons.check_circle : Icons.radio_button_off,
+                color: done ? _accentLight : Colors.white38, size: 26),
+            const SizedBox(height: 4),
+            Text(names[weekday - 1],
+                style: TextStyle(
+                    color: daysAgo == 0 ? Colors.white : Colors.white70,
+                    fontWeight:
+                        daysAgo == 0 ? FontWeight.bold : FontWeight.normal,
+                    fontSize: 14)),
+          ]),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildForYou() {
+    if (_habit == null) {
+      return const SpiritForYou(
+        meaning: 'Eine einzige neue Gewohnheit bringt mehr als zwölf auf '
+            'einmal. Deshalb nimmst du dir hier für eine Woche nur eine vor.',
+        today: 'Such dir oben die Gewohnheit aus, die dir am leichtesten '
+            'fällt.',
+      );
+    }
+    final p = _practices.firstWhere((p) => p.id == _habit);
+    final count = _days.where((d) => d.contains(_habit)).length;
+    const careful = ['fasting', 'cold', 'sauna', 'hiit', 'strength'];
+    return SpiritForYou(
+      meaning: count == 0
+          ? 'Du hast dir „${p.title}“ ausgesucht. Jetzt zählt nur der erste Tag.'
+          : count < 5
+              ? '„${p.title}“ hat an $count von 7 Tagen geklappt. Jeder Tag '
+                  'zählt, auch nach einer Lücke.'
+              : '„${p.title}“ hat an $count von 7 Tagen geklappt. Das wird '
+                  'gerade zur Gewohnheit.',
+      today: _doneToday.contains(_habit)
+          ? 'Für heute ist es geschafft. Leg schon bereit, was du morgen dafür '
+              'brauchst.'
+          : 'Mach es heute einmal: ${p.shortDesc}'
+              '${careful.contains(p.id) ? ' Fang klein an. Wenn du krank oder schwanger bist, frag vorher deine Ärztin oder deinen Arzt.' : ''}',
+      question: 'Wann am Tag passt das am besten in dein Leben?',
+      source: 'Epigenetik',
+      tool: p.id == 'meditation' ? 'Meditation' : null,
+    );
+  }
+
   Widget _buildHeader(double progress) {
     final streak = _streakDays;
-    final bioOffset = _bioAgeOffset;
     return Container(
       padding: const EdgeInsets.all(20),
       decoration: WBBoxDecoration(
@@ -325,27 +417,11 @@ class _EpigenetikCoachScreenState extends State<EpigenetikCoachScreen> {
                   fontSize: 14,
                   fontWeight: FontWeight.bold)),
           const SizedBox(height: 14),
-          // Streak + Bio-Age Stats
-          Row(
-            children: [
-              Expanded(
-                child: _statBox(
-                  '🔥',
-                  '$streak',
-                  streak == 1 ? 'Tag in Folge' : 'Tage in Folge',
-                  const Color(0xFFFF6F00),
-                ),
-              ),
-              const SizedBox(width: 8),
-              Expanded(
-                child: _statBox(
-                  '🧬',
-                  bioOffset == 0 ? '±0' : bioOffset.toStringAsFixed(1),
-                  'Jahre bio-Modifier',
-                  _accentLight,
-                ),
-              ),
-            ],
+          _statBox(
+            '🔥',
+            '$streak',
+            streak == 1 ? 'Tag in Folge' : 'Tage in Folge',
+            const Color(0xFFFF6F00),
           ),
           const SizedBox(height: 12),
           // 7-Tage-Mini-Chart
@@ -373,15 +449,6 @@ class _EpigenetikCoachScreenState extends State<EpigenetikCoachScreen> {
                       fontSize: 12,
                       fontWeight: FontWeight.bold)),
             ],
-          ),
-          const SizedBox(height: 12),
-          Text(
-            _bioAgeNote(bioOffset),
-            style: TextStyle(
-                color: Colors.white.withValues(alpha: 0.6),
-                fontSize: 14,
-                fontStyle: FontStyle.italic,
-                height: 1.4),
           ),
         ],
       ),
@@ -412,7 +479,7 @@ class _EpigenetikCoachScreenState extends State<EpigenetikCoachScreen> {
                         fontWeight: FontWeight.bold)),
                 Text(label,
                     style: const TextStyle(
-                        color: Colors.white70, fontSize: 12, height: 1.3)),
+                        color: Colors.white70, fontSize: 14, height: 1.3)),
               ],
             ),
           ),
@@ -450,14 +517,6 @@ class _EpigenetikCoachScreenState extends State<EpigenetikCoachScreen> {
         ),
       ],
     );
-  }
-
-  String _bioAgeNote(double offset) {
-    if (offset.abs() < 0.5) {
-      return 'Praktiken aktivieren — Bio-Modifier passt sich an.';
-    }
-    return 'Schätzwert: dein Lebensstil entspricht einem ${offset.toStringAsFixed(1)}-Jahres-Modifier '
-        'vs. Baseline (keine Diagnose, vereinfachte Heuristik).';
   }
 
   Widget _buildPracticeCard(_Practice p) {
@@ -513,8 +572,8 @@ class _EpigenetikCoachScreenState extends State<EpigenetikCoachScreen> {
                 GestureDetector(
                   onTap: () => _toggle(p.id),
                   child: Container(
-                    width: 36,
-                    height: 36,
+                    width: 44,
+                    height: 44,
                     decoration: BoxDecoration(
                       shape: BoxShape.circle,
                       color: done ? _accentLight : Colors.transparent,

@@ -7,16 +7,16 @@ import 'dart:ui';
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 
 import '../../../data/tarot_minor_arcana.dart';
+import '../../../data/tarot_sentences.dart';
+import '../../../services/spirit_day.dart';
 import '../../../services/streak_tracking_service.dart';
 import '../../../theme/wb_cinematic_tokens.dart';
 import '../../../widgets/cinematic/wb_ambient_particles.dart';
 import '../../../widgets/cinematic/wb_glass_app_bar.dart';
 import '../../../widgets/cinematic/wb_vignette.dart';
+import '../../../widgets/spirit_for_you.dart';
 import '../../../widgets/wb/wb_tarot_card.dart';
 import '../../../widgets/wb/wb_emoji_icon.dart';
-
-// Wir spiegeln die Major-Arcana hier als TarotCard-Liste, damit das
-// Lexikon ohne Refactor des bestehenden tarot_oracle_screen funktioniert.
 
 class TarotLexiconScreen extends StatefulWidget {
   const TarotLexiconScreen({super.key});
@@ -354,10 +354,21 @@ class _CardDetailSheet extends StatelessWidget {
                           letterSpacing: 0.4)),
                 ),
                 const SizedBox(height: 24),
-                _section('Aufrechte Bedeutung', card.meaning, accent),
+                _section('Aufrecht', card.meaning, accent),
                 const SizedBox(height: 12),
-                _section('Umgekehrte Bedeutung', card.reversedMeaning,
+                _section(
+                    'Umgekehrt',
+                    '${card.sentence(reversed: true)}\n${card.reversedMeaning}',
                     Colors.orangeAccent),
+                const SizedBox(height: 12),
+                SpiritForYou(
+                  meaning: card.sentence(),
+                  today: card.step,
+                  question: card.question,
+                  source: 'Tarot-Lexikon',
+                  tool: 'Tarot-Orakel',
+                  toolLabel: 'Karten legen',
+                ),
                 if (card.keywords.isNotEmpty) ...[
                   const SizedBox(height: 16),
                   const Text('Schlüsselwörter',

@@ -18,14 +18,14 @@ extension _Widgets3 on _GematriaCalculatorScreenState {
             '$label: ',
             style: const TextStyle(
               color: Colors.white54,
-              fontSize: 12,
+              fontSize: 14,
             ),
           ),
           Text(
             '$value',
             style: const TextStyle(
               color: Color(0xFFA855F7),
-              fontSize: 12,
+              fontSize: 14,
               fontWeight: FontWeight.bold,
             ),
           ),
@@ -76,7 +76,7 @@ extension _Widgets3 on _GematriaCalculatorScreenState {
     }
   }
 
-  void _calculateCompatibility() {
+  NamePair? _compareNames() {
     final name1 = _name1Controller.text.trim();
     final name2 = _name2Controller.text.trim();
 
@@ -84,55 +84,38 @@ extension _Widgets3 on _GematriaCalculatorScreenState {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(content: Text('Bitte beide Namen eingeben')),
       );
-      return;
+      return null;
     }
 
-    // 🔥 ECHTE KOMPATIBILITÄTS-FORMEL
-    final value1 = GematriaEngine.calculateHebrewGematria(name1);
-    final value2 = GematriaEngine.calculateHebrewGematria(name2);
-    final soul1 = GematriaEngine.calculateReducedGematria(name1);
-    final soul2 = GematriaEngine.calculateReducedGematria(name2);
-
-    // Real compatibility calculation
-    final valueDiff = (value1 - value2).abs();
-    final baseScore = 100 - (valueDiff % 100);
-    final resonance = (soul1 + soul2) % 10;
-
-    // Letter frequency harmony
-    final freq1 = GematriaEngine.calculateLetterFrequency(name1);
-    final freq2 = GematriaEngine.calculateLetterFrequency(name2);
-    final commonLetters =
-        freq1.keys.toSet().intersection(freq2.keys.toSet()).length;
-    final harmonyBonus = (commonLetters * 5).clamp(0, 20);
-
-    final finalScore = ((baseScore + harmonyBonus) / 1.2).round().clamp(0, 100);
-
-    setState(() {
-      _compatibilityScore = finalScore;
-      _compatibilityDetails = {
-        'name1Value': value1,
-        'name2Value': value2,
-        'soul1': soul1,
-        'soul2': soul2,
-        'resonance': resonance,
-        'commonLetters': commonLetters,
-        'valueDiff': valueDiff,
-        'baseScore': baseScore,
-        'harmonyBonus': harmonyBonus,
-      };
-    });
-
-    _saveCompatibility(name1, name2, finalScore);
+    final pair = NamePair(name1, name2);
+    if (!pair.valid) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text(
+              'Bitte schreib beide Namen mit lateinischen Buchstaben.'),
+        ),
+      );
+      return null;
+    }
+    setState(() => _pair = pair);
+    return pair;
   }
 
-  Future<void> _saveCompatibility(String name1, String name2, int score) async {
+  void _calculateCompatibility() {
+    final pair = _compareNames();
+    if (pair == null) return;
+    _saveCompatibility(
+        _name1Controller.text.trim(), _name2Controller.text.trim(), pair);
+  }
+
+  Future<void> _saveCompatibility(
+      String name1, String name2, NamePair pair) async {
     try {
       final box = await StorageService().getBox('compatibility_analyses');
       final analysis = {
         'name1': name1,
         'name2': name2,
-        'score': score,
-        'details': _compatibilityDetails,
+        'details': {'name1Value': pair.valueA, 'name2Value': pair.valueB},
         'timestamp': DateTime.now().millisecondsSinceEpoch,
       };
 
@@ -142,7 +125,7 @@ extension _Widgets3 on _GematriaCalculatorScreenState {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(
-            content: Text('Kompatibilitäts-Analyse gespeichert!'),
+            content: Text('Vergleich gespeichert'),
             backgroundColor: Color(0xFF4CAF50),
             duration: Duration(seconds: 2),
           ),
@@ -166,6 +149,22 @@ extension _Widgets3 on _GematriaCalculatorScreenState {
         SnackBar(content: Text(wbErrorText(e))),
       );
     }
+  }
+
+  Widget _shareForYou() {
+    final most = _globalStats['mostPopularNumber'] ?? 0;
+    final number = _digit(most > 0 ? most : _destinyNumber);
+    final text = most > 0
+        ? 'In deinen Tagebuch-Einträgen kommt die $number am häufigsten vor'
+        : 'Deine Grundzahl ist die $number';
+    return _forYou(
+      number,
+      meaning: '$text. Sie steht für ${numberMeaning(number).theme}. '
+          '${numberMeaning(number).sentence}',
+      today: 'Lies diesen Satz einem Menschen vor, der dich gut kennt, '
+          'und frag ihn, ob er stimmt.',
+      question: 'Was sehen andere in dir, das du selbst übersiehst?',
+    );
   }
 
   Widget _buildCommunityTab() {
@@ -206,12 +205,14 @@ extension _Widgets3 on _GematriaCalculatorScreenState {
                   children: [
                     Icon(Icons.trending_up, color: Color(0xFFC79AFF), size: 24),
                     SizedBox(width: 12),
-                    Text(
-                      'Statistik auf diesem Gerät',
-                      style: TextStyle(
-                        color: Color(0xFFC79AFF),
-                        fontSize: 14,
-                        fontWeight: FontWeight.bold,
+                    Expanded(
+                      child: Text(
+                        'Statistik auf diesem Gerät',
+                        style: TextStyle(
+                          color: Color(0xFFC79AFF),
+                          fontSize: 14,
+                          fontWeight: FontWeight.bold,
+                        ),
                       ),
                     ),
                   ],
@@ -263,6 +264,10 @@ extension _Widgets3 on _GematriaCalculatorScreenState {
               ],
             ),
           ),
+
+          const SizedBox(height: 24),
+
+          _shareForYou(),
 
           const SizedBox(height: 24),
 
@@ -319,7 +324,8 @@ extension _Widgets3 on _GematriaCalculatorScreenState {
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        Row(
+                        Expanded(
+                            child: Row(
                           children: [
                             Container(
                               width: 40,
@@ -345,10 +351,11 @@ extension _Widgets3 on _GematriaCalculatorScreenState {
                               ),
                             ),
                             const SizedBox(width: 12),
-                            Column(
+                            Expanded(
+                                child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                Text(
+                                PlainText(
                                   share['user'],
                                   style: const TextStyle(
                                     color: Colors.white,
@@ -364,9 +371,9 @@ extension _Widgets3 on _GematriaCalculatorScreenState {
                                   ),
                                 ),
                               ],
-                            ),
+                            )),
                           ],
-                        ),
+                        )),
                         Container(
                           padding: const EdgeInsets.symmetric(
                               horizontal: 12, vertical: 6),
@@ -411,7 +418,7 @@ extension _Widgets3 on _GematriaCalculatorScreenState {
                       ],
                     ),
                     const SizedBox(height: 8),
-                    Text(
+                    PlainText(
                       share['insight'],
                       style: const TextStyle(
                         color: Colors.white70,
@@ -512,7 +519,7 @@ extension _Widgets3 on _GematriaCalculatorScreenState {
             textAlign: TextAlign.center,
             style: const TextStyle(
               color: Colors.white54,
-              fontSize: 12,
+              fontSize: 14,
             ),
           ),
         ],

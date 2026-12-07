@@ -1,25 +1,28 @@
 // Synastrie-Chart: Partner-Vergleich auf Astrologie-Ebene.
-// Bereich B2 -- nutzt NatalAstrology.calculateSynastry().
+// Rechnung und Texte: services/spirit_pair.dart.
 
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:ui';
 
 import 'package:weltenbibliothek/screens/energie/spirit_people_screen.dart';
+import 'package:weltenbibliothek/services/spirit_pair.dart';
 import 'package:weltenbibliothek/services/spirit_people.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 
-import '../../../services/natal_astrology_service.dart';
 import '../../../services/storage_service.dart';
 import '../../../services/streak_tracking_service.dart';
-import '../../../services/timezone_helper.dart';
 import '../../../widgets/cinematic/wb_ambient_particles.dart';
 import '../../../widgets/cinematic/wb_glass_app_bar.dart';
 import '../../../widgets/cinematic/wb_vignette.dart';
 import '../../../widgets/profile/birth_place_autocomplete.dart';
+import '../../../widgets/spirit_for_you.dart';
 import '../../../theme/wb_cinematic_tokens.dart';
 
 class SynastryChartScreen extends StatefulWidget {
-  const SynastryChartScreen({super.key});
+  const SynastryChartScreen({super.key, this.other});
+
+  /// Fills person B; person A is the profile.
+  final SpiritPerson? other;
 
   @override
   State<SynastryChartScreen> createState() => _SynastryChartScreenState();
@@ -39,17 +42,24 @@ class _SynastryChartScreenState extends State<SynastryChartScreen> {
   String _placeB = '';
   double? _offsetA;
 
-  NatalChartResult? _chartA;
-  NatalChartResult? _chartB;
-  Map<String, dynamic>? _synastry;
+  List<PairAspect>? _aspects;
 
   static const _accent = Color(0xFFA855F7);
-  static const _gold = Color(0xFFC79AFF);
 
   @override
   void initState() {
     super.initState();
     StreakTrackingService().trackToolUsage('synastry');
+    final b = widget.other;
+    if (b != null) {
+      _dateB = b.birthDate;
+      if (b.hour != null) {
+        _timeB = TimeOfDay(hour: b.hour!, minute: b.minute ?? 0);
+      }
+      _placeB = b.place;
+      _latBCtrl.text = b.latitude?.toStringAsFixed(4) ?? '';
+      _lngBCtrl.text = b.longitude?.toStringAsFixed(4) ?? '';
+    }
     _autofillFromProfile();
   }
 
@@ -75,6 +85,7 @@ class _SynastryChartScreenState extends State<SynastryChartScreen> {
         _lngACtrl.text = p.birthLongitude!.toStringAsFixed(4);
       }
     });
+    if (widget.other != null) _compute();
   }
 
   @override
@@ -91,40 +102,23 @@ class _SynastryChartScreenState extends State<SynastryChartScreen> {
 
   void _compute() {
     if (_dateA == null || _dateB == null) return;
-    final timeA = _timeA ?? const TimeOfDay(hour: 12, minute: 0);
-    final timeB = _timeB ?? const TimeOfDay(hour: 12, minute: 0);
-    final latA = _number(_latACtrl);
-    final lngA = _number(_lngACtrl);
-    final latB = _number(_latBCtrl);
-    final lngB = _number(_lngBCtrl);
-    final dtA = TimezoneHelper.birthMomentUtc(
-      local: DateTime(
-          _dateA!.year, _dateA!.month, _dateA!.day, timeA.hour, timeA.minute),
-      latitude: latA,
-      longitude: lngA,
-      storedOffsetHours: _offsetA,
-    );
-    final dtB = TimezoneHelper.birthMomentUtc(
-      local: DateTime(
-          _dateB!.year, _dateB!.month, _dateB!.day, timeB.hour, timeB.minute),
-      latitude: latB,
-      longitude: lngB,
-    );
-
-    // Ohne Geburtszeit kein Aszendent.
-    final a = NatalAstrology.compute(
-        birthDateUtc: dtA,
-        latitude: _timeA == null ? null : latA,
-        longitude: _timeA == null ? null : lngA);
-    final b = NatalAstrology.compute(
-        birthDateUtc: dtB,
-        latitude: _timeB == null ? null : latB,
-        longitude: _timeB == null ? null : lngB);
-    final s = NatalAstrology.calculateSynastry(chartA: a, chartB: b);
+    SpiritPerson person(DateTime date, TimeOfDay? time,
+            TextEditingController lat, TextEditingController lng) =>
+        SpiritPerson(
+          id: '',
+          firstName: '',
+          birthDate: date,
+          hour: time?.hour,
+          minute: time?.minute,
+          latitude: _number(lat),
+          longitude: _number(lng),
+        );
     setState(() {
-      _chartA = a;
-      _chartB = b;
-      _synastry = s;
+      _aspects = pairAspects(
+        pairChart(person(_dateA!, _timeA, _latACtrl, _lngACtrl),
+            storedOffsetHours: _offsetA),
+        pairChart(person(_dateB!, _timeB, _latBCtrl, _lngBCtrl)),
+      );
     });
   }
 
@@ -193,11 +187,11 @@ class _SynastryChartScreenState extends State<SynastryChartScreen> {
                     ),
                   ),
                 ),
-                if (_synastry != null) ...[
+                if (_aspects != null) ...[
                   const SizedBox(height: 22),
-                  _scoreCard(),
-                  const SizedBox(height: 14),
-                  _aspectsList(),
+                  _summary(_aspects!),
+                  const SizedBox(height: 18),
+                  _aspectsList(_aspects!),
                 ],
               ],
             ),
@@ -321,151 +315,87 @@ class _SynastryChartScreenState extends State<SynastryChartScreen> {
     );
   }
 
-  Widget _scoreCard() {
-    final score = (_synastry!['score'] as int);
-    final count = (_synastry!['count'] as int);
-    Color tone;
-    String label;
-    if (score >= 70) {
-      tone = const Color(0xFF66BB6A);
-      label = 'Stark harmonisch';
-    } else if (score >= 55) {
-      tone = _gold;
-      label = 'Überwiegend harmonisch';
-    } else if (score >= 45) {
-      tone = const Color(0xFFFFB300);
-      label = 'Gemischt';
-    } else {
-      tone = const Color(0xFFEF5350);
-      label = 'Wachstumsbeziehung';
+  Widget _summary(List<PairAspect> aspects) {
+    final easy = aspects.where((a) => a.easy).length;
+    final open = aspects.length - easy;
+    final tone = easy >= open
+        ? 'Vieles geht bei euch von selbst.'
+        : 'Ihr fordert euch heraus und könnt viel voneinander lernen.';
+    PairAspect? ask;
+    for (final a in aspects) {
+      if (!a.easy && a.personal) {
+        ask = a;
+        break;
+      }
     }
-
-    return Container(
-      padding: const EdgeInsets.all(20),
-      decoration: WBBoxDecoration(
-        world: WBWorld.energie,
-        gradient: RadialGradient(colors: [
-          tone.withValues(alpha: 0.35),
-          tone.withValues(alpha: 0.08),
-        ]),
-        borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: tone.withValues(alpha: 0.6), width: 1.4),
-        boxShadow: [
-          BoxShadow(color: tone.withValues(alpha: 0.35), blurRadius: 24),
-        ],
-      ),
-      child: Column(
-        children: [
-          Text('Synastrie-Score',
-              style: TextStyle(
-                  color: tone,
-                  fontSize: 14,
-                  fontWeight: FontWeight.w800,
-                  letterSpacing: 0)),
-          const SizedBox(height: 6),
-          Text('$score%',
-              style: const TextStyle(
-                  color: Colors.white,
-                  fontSize: 52,
-                  fontWeight: FontWeight.w900)),
-          const SizedBox(height: 2),
-          Text(label,
-              style: const TextStyle(
-                  color: Colors.white,
-                  fontSize: 14,
-                  fontStyle: FontStyle.italic,
-                  fontWeight: FontWeight.w500)),
-          const SizedBox(height: 6),
-          Text('$count Aspekte gefunden',
-              style: const TextStyle(color: Colors.white70, fontSize: 14)),
-        ],
-      ),
+    return SpiritForYou(
+      meaning: aspects.isEmpty
+          ? 'Zwischen euren Planeten gibt es keine enge Verbindung. Das ist '
+              'weder gut noch schlecht.'
+          : 'Zwischen euren Planeten gibt es $easy leichte '
+              '${easy == 1 ? 'Verbindung' : 'Verbindungen'} und $open, über '
+              'die ihr reden solltet. $tone',
+      today: ask == null
+          ? 'Sag diesem Menschen heute eine Sache, die du an ihm schätzt.'
+          : 'Stell diesem Menschen heute die Frage, die hier steht. Hör zu, '
+              'ohne gleich zu antworten.',
+      question: ask?.text,
+      source: 'Horoskop zu zweit',
     );
   }
 
-  Widget _aspectsList() {
-    final aspects =
-        (_synastry!['aspects'] as List).cast<Map<String, dynamic>>();
-    if (aspects.isEmpty) {
-      return const Center(
-        child: Text('Keine starken Aspekte gefunden.',
-            style: TextStyle(color: Colors.white60)),
-      );
-    }
-    // Sort by strongest (lowest orb)
-    aspects.sort((a, b) => (a['orb'] as double).compareTo(b['orb'] as double));
-    final top = aspects.take(15).toList();
+  Widget _aspectsList(List<PairAspect> aspects) {
+    if (aspects.isEmpty) return const SizedBox.shrink();
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const Text('Wichtigste Aspekte',
+        const Text('Eure engsten Verbindungen',
             style: TextStyle(
                 color: Color(0xFFC79AFF),
-                fontSize: 14,
-                fontWeight: FontWeight.w800,
-                letterSpacing: 0)),
+                fontSize: 16,
+                fontWeight: FontWeight.w600)),
+        const SizedBox(height: 4),
+        const Text(
+          'Zuerst steht der Planet von Person A, dann der von Person B. Wo '
+          'die Geburtszeit fehlt, lassen wir den Mond weg.',
+          style: TextStyle(color: Colors.white70, fontSize: 14, height: 1.4),
+        ),
         const SizedBox(height: 10),
-        ...top.map((a) {
-          final weight = a['weight'] as int;
-          final color = weight > 0
-              ? const Color(0xFF66BB6A)
-              : weight < 0
-                  ? const Color(0xFFEF5350)
-                  : const Color(0xFF4FC3F7);
-          return Padding(
-            padding: const EdgeInsets.only(bottom: 8),
-            child: Container(
-              padding: const EdgeInsets.all(12),
-              decoration: WBBoxDecoration(
-                world: WBWorld.energie,
-                color: color.withValues(alpha: 0.10),
-                borderRadius: BorderRadius.circular(12),
-                border: Border.all(color: color.withValues(alpha: 0.4)),
-              ),
-              child: Row(children: [
-                Container(
-                  width: 10,
-                  height: 10,
-                  decoration: BoxDecoration(
-                    shape: BoxShape.circle,
-                    color: color,
-                  ),
-                ),
-                const SizedBox(width: 10),
-                Expanded(
-                  child: Text(
-                    '${_dePlanet(a['planetA'] as String)} ${a['aspect']} '
-                    '${_dePlanet(a['planetB'] as String)}',
-                    style: const TextStyle(
-                        color: Colors.white,
-                        fontSize: 14,
-                        fontWeight: FontWeight.w700),
-                  ),
-                ),
-                Text('${(a['orb'] as double).toStringAsFixed(1)}°',
-                    style: TextStyle(
-                        color: color,
-                        fontSize: 14,
-                        fontWeight: FontWeight.w700)),
-              ]),
+        for (final a in aspects.take(15))
+          Container(
+            width: double.infinity,
+            margin: const EdgeInsets.only(bottom: 8),
+            padding: const EdgeInsets.all(12),
+            decoration: WBBoxDecoration(
+              world: WBWorld.energie,
+              color: Colors.white.withValues(alpha: 0.05),
+              borderRadius: BorderRadius.circular(12),
             ),
-          );
-        }),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  '${pairPlanetNames[a.planetA]}, ${a.aspect}, '
+                  '${pairPlanetNames[a.planetB]}',
+                  style: const TextStyle(
+                      color: Colors.white,
+                      fontSize: 14,
+                      fontWeight: FontWeight.w700),
+                ),
+                Text(
+                  '${a.easy ? 'Läuft leicht' : 'Darüber reden'}, '
+                  'Abweichung ${a.orb.toStringAsFixed(1).replaceAll('.', ',')}°',
+                  style:
+                      const TextStyle(color: Color(0xFFC79AFF), fontSize: 14),
+                ),
+                const SizedBox(height: 4),
+                Text(a.text,
+                    style: const TextStyle(
+                        color: Colors.white, fontSize: 16, height: 1.4)),
+              ],
+            ),
+          ),
       ],
     );
   }
-
-  String _dePlanet(String key) => switch (key) {
-        'sun' => 'Sonne',
-        'moon' => 'Mond',
-        'mercury' => 'Merkur',
-        'venus' => 'Venus',
-        'mars' => 'Mars',
-        'jupiter' => 'Jupiter',
-        'saturn' => 'Saturn',
-        'uranus' => 'Uranus',
-        'neptune' => 'Neptun',
-        'pluto' => 'Pluto',
-        _ => key,
-      };
 }

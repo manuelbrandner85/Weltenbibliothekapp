@@ -12,6 +12,8 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../../data/mantras_extended.dart';
 import '../../../services/streak_tracking_service.dart';
+import '../../../widgets/mantra_theme_picker.dart';
+import '../../../widgets/spirit_for_you.dart';
 import '../../../widgets/cinematic/wb_ambient_particles.dart';
 import '../../../widgets/cinematic/wb_glass_app_bar.dart';
 import '../../../widgets/cinematic/wb_vignette.dart';
@@ -158,8 +160,9 @@ class _IntroTab extends StatelessWidget {
     return ListView(
       padding: const EdgeInsets.fromLTRB(20, 16, 20, 24),
       children: [
-        const SizedBox(height: 8),
-        const Text('Erst lesen -- dann üben.',
+        const MantraThemePicker(),
+        const SizedBox(height: 28),
+        const Text('Gut zu wissen',
             style: TextStyle(
                 color: Colors.white,
                 fontSize: 20,
@@ -302,6 +305,8 @@ class _EffectsTabState extends State<_EffectsTab> {
               padding: const EdgeInsets.only(bottom: 10),
               child: _MantraCard(mantra: m),
             )),
+        if (_selected != null && filtered.isNotEmpty)
+          _forYou(_selected!, filtered.first),
       ],
     );
   }
@@ -417,6 +422,7 @@ class _SituationsTabState extends State<_SituationsTab> {
                 padding: const EdgeInsets.only(bottom: 10),
                 child: _MantraCard(mantra: m),
               )),
+          _forYou(_selected!, filtered.first),
         ],
       ],
     );
@@ -470,6 +476,9 @@ class _JourneyTabState extends State<_JourneyTab> {
   Widget build(BuildContext context) {
     if (_loading) return const WBLoading(world: WBWorld.energie);
     final completed = _done.length;
+    final open =
+        mantraJourney21Days.where((d) => !_done.contains(int.parse(d['day']!)));
+    final next = open.isEmpty ? null : open.first;
     return ListView(
       padding: const EdgeInsets.fromLTRB(20, 16, 20, 24),
       children: [
@@ -510,6 +519,17 @@ class _JourneyTabState extends State<_JourneyTab> {
                   style: const TextStyle(color: Colors.white70, fontSize: 14)),
             ],
           ),
+        ),
+        const SizedBox(height: 12),
+        SpiritForYou(
+          meaning: next == null
+              ? 'Du hast alle 21 Tage geschafft. Such dir das Mantra aus, das '
+                  'dir am meisten gegeben hat.'
+              : 'Als Nächstes kommt Tag ${next['day']}: ${next['focus']}.',
+          today: next == null
+              ? 'Sprich dein liebstes Mantra heute neunmal.'
+              : 'Sprich das Mantra von Tag ${next['day']} ${next['reps']}-mal '
+                  'und hake den Tag dann ab.',
         ),
         const SizedBox(height: 16),
         ...mantraJourney21Days.map((d) {
@@ -742,7 +762,7 @@ class _JournalTabState extends State<_JournalTab> {
             ]),
             if (note.isNotEmpty) ...[
               const SizedBox(height: 6),
-              Text(note,
+              PlainText(note,
                   style: const TextStyle(
                       color: Colors.white,
                       fontSize: 14,
@@ -857,6 +877,14 @@ class _JournalTabState extends State<_JournalTab> {
 // ══════════════════════════════════════════════════════════════════════
 // MANTRA-CARD (gemeinsam fuer Effects + Situations)
 // ══════════════════════════════════════════════════════════════════════
+Widget _forYou(String topic, MantraEntry m) => SpiritForYou(
+      meaning: 'Zu „$topic“ passt ${m.translit}. Es heißt: '
+          '${m.simpleTranslation.replaceFirst(' -- ', ', ')}.',
+      today: 'Sprich es heute neunmal, jedes Mal beim Ausatmen.',
+      question: 'Was verändert sich, wenn du es sprichst?',
+      source: 'Mantra-Guide',
+    );
+
 class _MantraCard extends StatefulWidget {
   final MantraEntry mantra;
   const _MantraCard({required this.mantra});
@@ -963,11 +991,13 @@ class _MantraCardState extends State<_MantraCard> {
                           child: Text(e,
                               style: const TextStyle(
                                   color: Color(0xFFC79AFF),
-                                  fontSize: 12,
+                                  fontSize: 14,
                                   fontWeight: FontWeight.w700)),
                         ))
                     .toList(),
               ),
+              const SizedBox(height: 12),
+              PractiseMantraButton(m),
             ],
           ],
         ),
@@ -993,7 +1023,7 @@ class _MantraCardState extends State<_MantraCard> {
             child: Text(value,
                 style: TextStyle(
                   color: sanskrit ? const Color(0xFFC79AFF) : Colors.white,
-                  fontSize: sanskrit ? 17 : 12.5,
+                  fontSize: sanskrit ? 17 : 14,
                   height: 1.4,
                 )),
           ),

@@ -1,17 +1,19 @@
-// 📊 BIORHYTHMUS-KOMPATIBILITÄT
-//
-// Zwei Geburtsdaten → heutige Kompatibilität auf 3 Zyklen:
-// Physisch (23d) · Emotional (28d) · Intellektuell (33d). Klassische
-// Biorhythmus-Theorie (Fliess/Swoboda) — Score basiert auf Sinus-Phase.
+// Biorhythmus zu zweit: die drei Wellen von zwei Menschen heute.
 
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
-import 'dart:math' as math;
-
 import 'package:weltenbibliothek/screens/energie/spirit_people_screen.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 
+import '../../../services/spirit_pair.dart';
+import '../../../services/spirit_people.dart';
+import '../../../services/storage_service.dart';
+import '../../../widgets/spirit_for_you.dart';
+
 class BiorhythmCompatibilityScreen extends StatefulWidget {
-  const BiorhythmCompatibilityScreen({super.key});
+  const BiorhythmCompatibilityScreen({super.key, this.other});
+
+  /// Fills person B; person A is the profile.
+  final SpiritPerson? other;
 
   @override
   State<BiorhythmCompatibilityScreen> createState() =>
@@ -25,27 +27,24 @@ class _BiorhythmCompatibilityScreenState
   static const _accent = Color(0xFFA855F7);
 
   DateTime? _birthA;
-  DateTime? _birthB;
+  late DateTime? _birthB = widget.other?.birthDate;
 
-  // Sinus-Wert eines Zyklus für ein Geburtsdatum am heutigen Tag.
-  double _wave(DateTime birth, int periodDays) {
-    final today = DateTime.now();
-    // UTC, damit die Sommerzeit keinen Tag kostet.
-    final days = DateTime.utc(today.year, today.month, today.day)
-        .difference(DateTime.utc(birth.year, birth.month, birth.day))
-        .inDays;
-    return math.sin(2 * math.pi * days / periodDays);
+  @override
+  void initState() {
+    super.initState();
+    _prefill();
   }
 
-  // Kompatibilität = 1 - |a-b|/2 → 0..1, Sinus geht von -1 bis 1.
-  int _compatScore(double a, double b) {
-    return (((1 - (a - b).abs() / 2) * 100)).round().clamp(0, 100);
+  Future<void> _prefill() async {
+    final me = spiritMe(await StorageService().loadEnergieProfile());
+    if (me == null || !mounted || _birthA != null) return;
+    setState(() => _birthA = me.birthDate);
   }
 
   Future<void> _pick(bool a) async {
     final picked = await showDatePicker(
       context: context,
-      initialDate: DateTime(1990, 1, 1),
+      initialDate: (a ? _birthA : _birthB) ?? DateTime(1990),
       firstDate: DateTime(1900),
       lastDate: DateTime.now(),
       builder: (ctx, child) => Theme(
@@ -83,18 +82,17 @@ class _BiorhythmCompatibilityScreenState
               borderRadius: BorderRadius.circular(14),
             ),
             child: const Text(
-              'Heutige Biorhythmus-Kompatibilität zweier Personen. 3 Zyklen — '
-              'physisch (23d), emotional (28d), intellektuell (33d). Klassisches '
-              'Modell nach Fliess/Swoboda, mit kritischem Realismus betrachten.',
+              'So stehen eure Wellen heute: Körper (23 Tage), Gefühl (28 Tage) '
+              'und Geist (33 Tage).',
               style: TextStyle(color: Colors.white, fontSize: 14, height: 1.5),
             ),
           ),
           const SizedBox(height: 18),
-          _personPicker('🧍 PERSON A', _birthA, () => _pick(true)),
+          _personPicker('Person A', _birthA, () => _pick(true)),
           SpiritPersonButton(
               onPicked: (p) => setState(() => _birthA = p.birthDate)),
           const SizedBox(height: 12),
-          _personPicker('🧍 PERSON B', _birthB, () => _pick(false)),
+          _personPicker('Person B', _birthB, () => _pick(false)),
           SpiritPersonButton(
               onPicked: (p) => setState(() => _birthB = p.birthDate)),
           const SizedBox(height: 24),
@@ -145,67 +143,34 @@ class _BiorhythmCompatibilityScreenState
   }
 
   Widget _buildResult() {
-    final aPhys = _wave(_birthA!, 23);
-    final bPhys = _wave(_birthB!, 23);
-    final aEmot = _wave(_birthA!, 28);
-    final bEmot = _wave(_birthB!, 28);
-    final aIntel = _wave(_birthA!, 33);
-    final bIntel = _wave(_birthB!, 33);
-
-    final physScore = _compatScore(aPhys, bPhys);
-    final emotScore = _compatScore(aEmot, bEmot);
-    final intelScore = _compatScore(aIntel, bIntel);
-    final overall = ((physScore + emotScore + intelScore) / 3).round();
-
+    final day = pairDayTexts[pairDay(_birthA!, _birthB!, DateTime.now())]!;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Container(
-          padding: const EdgeInsets.all(20),
-          decoration: WBBoxDecoration(
-            world: WBWorld.energie,
-            gradient: RadialGradient(
-                colors: [_accent, _accent.withValues(alpha: 0.3)]),
-            borderRadius: BorderRadius.circular(20),
-            boxShadow: [
-              BoxShadow(color: _accent.withValues(alpha: 0.4), blurRadius: 20)
-            ],
-          ),
-          child: Column(
-            children: [
-              const Text('Heutige Kompatibilität',
-                  style: TextStyle(
-                      color: Colors.white70,
-                      fontSize: 14,
-                      letterSpacing: 0,
-                      fontWeight: FontWeight.bold)),
-              const SizedBox(height: 6),
-              Text('$overall%',
-                  style: const TextStyle(
-                      color: Colors.white,
-                      fontSize: 56,
-                      fontWeight: FontWeight.w900)),
-              Text(_overallLabel(overall),
-                  style: const TextStyle(
-                      color: Colors.white,
-                      fontSize: 14,
-                      fontStyle: FontStyle.italic)),
-            ],
-          ),
-        ),
+        _cycleCard('Körper', 23, const [
+          'Ihr habt beide eher viel Kraft. Gut, um etwas zu unternehmen.',
+          'Ihr seid beide eher müde. Plant heute wenig.',
+          'Einer hat mehr Kraft als der andere. Sprecht euer Tempo ab.',
+        ]),
+        const SizedBox(height: 10),
+        _cycleCard('Gefühl', 28, const [
+          'Ihr seid beide eher offen und zugewandt.',
+          'Ihr seid beide eher empfindlich. Seid heute besonders freundlich.',
+          'Eure Stimmungen sind verschieden. Nehmt es nicht persönlich.',
+        ]),
+        const SizedBox(height: 10),
+        _cycleCard('Geist', 33, const [
+          'Ihr könnt beide eher klar denken. Gut, um etwas zu planen.',
+          'Kopfarbeit fällt euch beiden eher schwer. Große Fragen haben Zeit.',
+          'Einer ist heute wacher im Kopf. Erklärt euch Dinge in Ruhe.',
+        ]),
         const SizedBox(height: 18),
-        _cycleCard('💪 Physisch', '23-Tage-Zyklus · Energie & Körper', aPhys,
-            bPhys, physScore),
-        const SizedBox(height: 10),
-        _cycleCard('❤️ Emotional', '28-Tage-Zyklus · Gefühl & Empfindsamkeit',
-            aEmot, bEmot, emotScore),
-        const SizedBox(height: 10),
-        _cycleCard(
-            '🧠 Intellektuell',
-            '33-Tage-Zyklus · Denken & Konzentration',
-            aIntel,
-            bIntel,
-            intelScore),
+        SpiritForYou(
+          meaning: day.$2,
+          today: day.$3,
+          question: day.$4,
+          source: 'Biorhythmus zu zweit',
+        ),
         const SizedBox(height: 18),
         Container(
           padding: const EdgeInsets.all(14),
@@ -226,7 +191,11 @@ class _BiorhythmCompatibilityScreenState
     );
   }
 
-  Widget _cycleCard(String title, String desc, double a, double b, int score) {
+  /// [texts]: both up, both down, one up and one down.
+  Widget _cycleCard(String title, int period, List<String> texts) {
+    final now = DateTime.now();
+    final a = biorhythmWave(_birthA!, period, now);
+    final b = biorhythmWave(_birthB!, period, now);
     return Container(
       padding: const EdgeInsets.all(14),
       decoration: WBBoxDecoration(
@@ -238,39 +207,20 @@ class _BiorhythmCompatibilityScreenState
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Row(
-            children: [
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(title,
-                        style: const TextStyle(
-                            color: Colors.white,
-                            fontSize: 14,
-                            fontWeight: FontWeight.bold)),
-                    Text(desc,
-                        style: const TextStyle(
-                            color: Colors.white70, fontSize: 14)),
-                  ],
-                ),
-              ),
-              Text('$score%',
-                  style: TextStyle(
-                      color: const Color(0xFF299C90),
-                      fontSize: 20,
-                      fontWeight: FontWeight.bold)),
-            ],
-          ),
+          Text(title,
+              style: const TextStyle(
+                  color: Colors.white,
+                  fontSize: 16,
+                  fontWeight: FontWeight.bold)),
+          const SizedBox(height: 4),
+          Text(texts[(a > 0) != (b > 0) ? 2 : (a > 0 ? 0 : 1)],
+              style: const TextStyle(
+                  color: Colors.white, fontSize: 16, height: 1.4)),
           const SizedBox(height: 10),
           Row(children: [
-            Expanded(
-              child: _waveBar('A', a),
-            ),
+            Expanded(child: _waveBar('A', a)),
             const SizedBox(width: 12),
-            Expanded(
-              child: _waveBar('B', b),
-            ),
+            Expanded(child: _waveBar('B', b)),
           ]),
         ],
       ),
@@ -290,7 +240,7 @@ class _BiorhythmCompatibilityScreenState
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text('$label: ${(value * 100).toStringAsFixed(0)}%',
+        Text('$label: ${biorhythmWord(value)}',
             style: const TextStyle(color: Colors.white70, fontSize: 14)),
         const SizedBox(height: 4),
         ClipRRect(
@@ -305,12 +255,4 @@ class _BiorhythmCompatibilityScreenState
       ],
     );
   }
-
-  String _overallLabel(int s) => switch (s) {
-        >= 85 => 'Im Gleichklang',
-        >= 70 => 'Harmonisch',
-        >= 55 => 'Solide',
-        >= 40 => 'Wechselhaft',
-        _ => 'Gegensätzlich',
-      };
 }

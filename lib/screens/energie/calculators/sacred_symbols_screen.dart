@@ -1,17 +1,19 @@
-// 🔱 HEILIGE SYMBOLE — Multikulturelle Sakralsymbolik
-//
-// Ersetzt das frühere "Lichtsprache 30+ Lichtcodes"-Tool (esoterische
-// Static-Liste ohne Substanz) durch eine kuratierte Sammlung
-// dokumentierter Sakralsymbole aus 8 Traditionen mit echter
-// etymologischer / historischer Bedeutung via Wikipedia-API.
+// Signs from eight traditions: one that fits a theme, with a short exercise,
+// and all of them to look up.
 
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../../../data/symbol_themes.dart';
 import '../../../services/free_research_tools_service.dart';
+import '../../../widgets/spirit_choice.dart';
+import '../../../widgets/spirit_for_you.dart';
 import '../../../widgets/wb/wb_emoji_icon.dart';
+import '../../../widgets/wb/wb_panel.dart';
+import '../../../widgets/wb/wb_tabs.dart';
+import '../practice_screen.dart';
 
 class SacredSymbolsScreen extends StatefulWidget {
   const SacredSymbolsScreen({super.key});
@@ -192,16 +194,111 @@ class _SacredSymbolsScreenState extends State<SacredSymbolsScreen> {
         flexibleSpace: const WBAppBarWall(world: WBWorld.energie),
         backgroundColor: _accent.withValues(alpha: 0.9),
         foregroundColor: Colors.black,
-        title: const Row(
+        title: const Text('Heilige Symbole',
+            style: TextStyle(fontWeight: FontWeight.bold, fontSize: 20)),
+      ),
+      body: WBTabbedView(
+        world: WBWorld.energie,
+        labels: const ['Passend für mich', 'Alle Zeichen'],
+        pages: [_forMe(), _all()],
+      ),
+    );
+  }
+
+  SymbolTheme? _theme;
+  int _turn = 0;
+
+  Widget _forMe() {
+    final theme = _theme;
+    return ListView(
+      padding: const EdgeInsets.fromLTRB(20, 12, 20, 32),
+      children: [
+        const Text('Was brauchst du gerade?',
+            style: TextStyle(
+                color: Colors.white,
+                fontSize: 18,
+                fontWeight: FontWeight.w600)),
+        const SizedBox(height: 8),
+        SpiritChoice(
+          labels: [for (final t in symbolThemes) t.name],
+          selected: theme?.name,
+          onSelected: (name) => setState(() {
+            _theme = symbolThemes.firstWhere((t) => t.name == name);
+            _turn = DateTime.now().day;
+          }),
+        ),
+        if (theme != null) ..._sign(theme),
+      ],
+    );
+  }
+
+  List<Widget> _sign(SymbolTheme theme) {
+    final name = theme.signs[_turn % theme.signs.length];
+    final s = _symbols.firstWhere((s) => s.name == name);
+    final draw = symbolDrawing[name]!;
+    const text = TextStyle(color: Colors.white70, fontSize: 16, height: 1.5);
+    final forYou = SpiritForYou(
+      meaning: '$name steht für ${s.shortDesc}. Für dich heißt das heute: '
+          '${theme.sentence}',
+      today: theme.step,
+      question: theme.question,
+      source: 'Heilige Symbole',
+    );
+    return [
+      const SizedBox(height: 16),
+      WBPanel(
+        world: WBWorld.energie,
+        onTap: () => _openDetails(s),
+        child: Column(
           children: [
-            Text('🔱', style: TextStyle(fontSize: 20)),
-            SizedBox(width: 10),
-            Text('Heilige Symbole',
-                style: TextStyle(fontWeight: FontWeight.bold, fontSize: 20)),
+            WBEmojiIcon(s.glyph, size: 96),
+            const SizedBox(height: 12),
+            Text(name,
+                style: const TextStyle(
+                    color: Colors.white,
+                    fontSize: 20,
+                    fontWeight: FontWeight.w600)),
+            const SizedBox(height: 8),
+            Text('So zeichnest du es: $draw', style: text),
           ],
         ),
       ),
-      body: Column(
+      const SizedBox(height: 12),
+      FilledButton.icon(
+        style: FilledButton.styleFrom(minimumSize: const Size(0, 48)),
+        onPressed: () => Navigator.push(
+          context,
+          MaterialPageRoute(
+            builder: (_) => SpiritPracticeScreen(
+              title: name,
+              picture: Center(child: WBEmojiIcon(s.glyph, size: 200)),
+              steps: [
+                const PracticeStep('Ansehen',
+                    'Schau das Zeichen ruhig an. Folge den Linien mit den Augen.', 40),
+                PracticeStep('Nachzeichnen',
+                    'Zeichne es mit dem Finger in die Luft oder auf Papier. $draw', 40),
+                PracticeStep('Atmen',
+                    'Schließ die Augen und atme langsam. Denk beim Ausatmen: ${theme.sentence}', 40),
+              ],
+              closing: forYou,
+            ),
+          ),
+        ),
+        icon: const Icon(Icons.play_arrow_rounded),
+        label: const Text('2 Minuten mit dem Zeichen'),
+      ),
+      const SizedBox(height: 12),
+      forYou,
+      TextButton.icon(
+        style: TextButton.styleFrom(minimumSize: const Size(0, 48)),
+        onPressed: () => setState(() => _turn++),
+        icon: const Icon(Icons.refresh),
+        label: const Text('Anderes Zeichen'),
+      ),
+    ];
+  }
+
+  Widget _all() => Column(
         children: [
           Padding(
             padding: const EdgeInsets.fromLTRB(12, 10, 12, 4),
@@ -257,9 +354,7 @@ class _SacredSymbolsScreenState extends State<SacredSymbolsScreen> {
             ),
           ),
         ],
-      ),
-    );
-  }
+      );
 
   Widget _buildFilterChip(String t) {
     final selected = t == _filterTradition;

@@ -6,6 +6,9 @@
 
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
+import '../../../services/spirit_diary.dart';
+import '../../../services/spirit_self.dart';
+import '../../../widgets/spirit_for_you.dart';
 import '../../../widgets/wb/wb_emoji_icon.dart';
 
 class _AuraColor {
@@ -260,6 +263,16 @@ class _AuraQuizScreenState extends State<AuraQuizScreen> {
       return;
     }
     setState(() => _submitted = true);
+    final scores = _scores();
+    final best = scores[_dominantColorIndex()];
+    SpiritDiary.saveNote(
+      tool: 'Aura-Quiz',
+      result: [
+        for (var i = 0; i < _colors.length; i++)
+          if (scores[i] == best) '${_colors[i].name}: ${_colors[i].trait}',
+      ].join('\n'),
+      note: '',
+    );
   }
 
   @override
@@ -411,6 +424,7 @@ class _AuraQuizScreenState extends State<AuraQuizScreen> {
     final scores = _scores();
     final dominantIdx = _dominantColorIndex();
     final dominant = _colors[dominantIdx];
+    final help = ChakraHelp(dominantIdx + 1);
     final maxScore = scores.reduce((a, b) => a > b ? a : b);
     // Gleichstand wird als Mischung gezeigt.
     final tied = [
@@ -474,6 +488,17 @@ class _AuraQuizScreenState extends State<AuraQuizScreen> {
               ),
             ],
           ),
+        ),
+        const SizedBox(height: 18),
+        SpiritForYou(
+          meaning: 'In deinen Antworten ist ${dominant.name} '
+              '${tied.length == 1 ? 'am stärksten' : 'mit vorn'}. Die Farbe '
+              'gehört zum ${help.name}, dort geht es um ${help.theme}. Das '
+              'Ergebnis steht jetzt in deinem Tagebuch.',
+          today: help.today,
+          question: help.question,
+          source: 'Aura-Quiz',
+          tool: help.tool,
         ),
         const SizedBox(height: 18),
         Container(

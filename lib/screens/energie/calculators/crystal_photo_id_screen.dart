@@ -1,8 +1,4 @@
-// 💎 KRISTALL-FOTO-ERKENNUNG
-//
-// User fotografiert Kristall, App sendet Bild an Cloudflare Worker
-// /api/vision/identify-crystal (Workers AI Vision @cf/llava-1.5-7b-hf).
-// Fallback bei 404/Fehler: zeigt manuelle Stein-Datenbank zur Suche.
+// Photo of a stone: the server names it, the app opens its own entry.
 
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:convert';
@@ -14,8 +10,13 @@ import 'package:image_picker/image_picker.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../../config/api_config.dart';
-import '../../../widgets/local_file_image.dart';
+import '../../../data/crystal_library.dart';
+import '../../../services/crystal_match.dart';
 import '../../../utils/wb_error_text.dart';
+import '../../../widgets/crystal_widgets.dart';
+import '../../../widgets/local_file_image.dart';
+import '../../../widgets/spirit_for_you.dart';
+import 'crystal_ritual_screen.dart';
 
 class CrystalPhotoIdScreen extends StatefulWidget {
   const CrystalPhotoIdScreen({super.key});
@@ -31,7 +32,10 @@ class _CrystalPhotoIdScreenState extends State<CrystalPhotoIdScreen> {
 
   XFile? _picked;
   bool _analyzing = false;
+
+  /// What the server said, in plain words.
   String? _result;
+  CrystalEntry? _stone;
   String? _error;
 
   Future<void> _pickPhoto(ImageSource source) async {
@@ -42,6 +46,7 @@ class _CrystalPhotoIdScreenState extends State<CrystalPhotoIdScreen> {
     setState(() {
       _picked = p;
       _result = null;
+      _stone = null;
       _error = null;
     });
   }
@@ -51,6 +56,7 @@ class _CrystalPhotoIdScreenState extends State<CrystalPhotoIdScreen> {
     setState(() {
       _analyzing = true;
       _result = null;
+      _stone = null;
       _error = null;
     });
     try {
@@ -76,19 +82,20 @@ class _CrystalPhotoIdScreenState extends State<CrystalPhotoIdScreen> {
         final name = (data['name'] as String?) ?? 'Unbekannt';
         final conf = (data['confidence'] as num?)?.toDouble() ?? 0.0;
         final props = (data['properties'] as List?)?.cast<String>() ?? const [];
-        final confPct = (conf * 100).round();
-
-        final buf = StringBuffer()
-          ..writeln('🔮 $name')
-          ..writeln('')
-          ..writeln('Vertrauen: $confPct%');
-        if (props.isNotEmpty) {
-          buf
-            ..writeln('')
-            ..writeln('Eigenschaften:')
-            ..writeln(props.map((p) => '• $p').join('\n'));
-        }
-        setState(() => _result = buf.toString().trim());
+        final stone = findCrystal(name);
+        setState(() {
+          _stone = stone;
+          _result = [
+            stone == null
+                ? 'Die KI sagt: $name. Diesen Stein haben wir noch nicht in '
+                    'der Sammlung.'
+                : 'Das könnte ${stone.name} sein. Die KI ist sich '
+                    '${conf >= 0.7 ? 'recht sicher' : 'nicht sicher'}. '
+                    'Vergleiche Farbe und Glanz.',
+            if (stone == null && props.isNotEmpty)
+              'Eigenschaften: ${props.join(', ')}',
+          ].join('\n\n');
+        });
       } else if (res.statusCode == 503) {
         setState(() => _error =
             'Die Bilderkennung ist gerade ausgelastet. Bitte später noch einmal versuchen.');
@@ -102,6 +109,16 @@ class _CrystalPhotoIdScreenState extends State<CrystalPhotoIdScreen> {
     } finally {
       if (mounted) setState(() => _analyzing = false);
     }
+  }
+
+  Future<void> _choose() async {
+    final c = await pickCrystal(context, 'Welcher Stein ist es?');
+    if (c == null || !mounted) return;
+    setState(() {
+      _stone = c;
+      _result = 'Du hast ${c.name} ausgewählt.';
+      _error = null;
+    });
   }
 
   @override
@@ -129,8 +146,9 @@ class _CrystalPhotoIdScreenState extends State<CrystalPhotoIdScreen> {
                   borderRadius: BorderRadius.circular(14),
                 ),
                 child: const Text(
-                  'Fotografiere einen Kristall — KI-Vision identifiziert ihn anhand '
-                  'von Farbe, Glanz, Form und Bruch. Bei Unsicherheit: 2-3 Kandidaten.',
+                  'Fotografiere deinen Stein bei Tageslicht. Das Bild geht über '
+                  'das Internet an eine KI, die den Namen vorschlägt. Sie kann '
+                  'sich irren.',
                   style:
                       TextStyle(color: Colors.white, fontSize: 14, height: 1.5),
                 ),
@@ -212,7 +230,7 @@ class _CrystalPhotoIdScreenState extends State<CrystalPhotoIdScreen> {
                                 strokeWidth: 2, color: Colors.white))
                         : const Icon(Icons.auto_awesome),
                     label: Text(
-                        _analyzing ? 'KI analysiert…' : 'STEIN IDENTIFIZIEREN',
+                        _analyzing ? 'Einen Moment…' : 'Stein erkennen',
                         style: const TextStyle(
                             fontSize: 16,
                             fontWeight: FontWeight.bold,
@@ -244,9 +262,9 @@ class _CrystalPhotoIdScreenState extends State<CrystalPhotoIdScreen> {
                       const Row(children: [
                         Icon(Icons.auto_awesome, color: Color(0xFF7C4DFF)),
                         SizedBox(width: 8),
-                        Text('KI-Identifikation',
+                        Text('Dein Stein',
                             style: TextStyle(
-                                color: Color(0xFF7C4DFF),
+                                color: Color(0xFFC79AFF),
                                 fontSize: 14,
                                 letterSpacing: 0,
                                 fontWeight: FontWeight.bold)),
@@ -258,6 +276,7 @@ class _CrystalPhotoIdScreenState extends State<CrystalPhotoIdScreen> {
                     ],
                   ),
                 ),
+              if (_stone != null) ..._forStone(_stone!),
               if (_error != null)
                 Container(
                   padding: const EdgeInsets.all(14),
@@ -278,10 +297,42 @@ class _CrystalPhotoIdScreenState extends State<CrystalPhotoIdScreen> {
                     ),
                   ]),
                 ),
+              TextButton.icon(
+                style: TextButton.styleFrom(minimumSize: const Size(0, 48)),
+                onPressed: _choose,
+                icon: const Icon(Icons.search),
+                label: const Text('Stein selbst auswählen'),
+              ),
             ],
           ),
         ),
       ),
     );
+  }
+
+  List<Widget> _forStone(CrystalEntry c) {
+    final goal = crystalGoalOf(c) ?? crystalGoals.first;
+    return [
+      const SizedBox(height: 10),
+      CrystalPanel(
+        crystal: c,
+        text: 'Reinigen, aufladen, anwenden: alles zu diesem Stein.',
+        onTap: () => Navigator.push(
+          context,
+          MaterialPageRoute(builder: (_) => CrystalRitualScreen(crystal: c)),
+        ),
+        trailing:
+            const Icon(Icons.chevron_right_rounded, color: Colors.white60),
+      ),
+      const SizedBox(height: 10),
+      SpiritForYou(
+        meaning: crystalWhy(c, goal),
+        today: goal.step,
+        question: goal.question,
+        source: 'Kristall per Foto',
+        tool: 'Meine Kristalle',
+      ),
+      const SizedBox(height: 10),
+    ];
   }
 }

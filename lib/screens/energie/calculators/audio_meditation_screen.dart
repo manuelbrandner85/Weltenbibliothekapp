@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 
 import '../../../data/guided_sessions.dart';
 import '../../../widgets/wb/wb_box_decoration.dart';

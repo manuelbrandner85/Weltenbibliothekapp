@@ -30,7 +30,7 @@ void main() {
   });
 
   test('search understands everyday words and umlauts', () {
-    expect(searchSpiritTools('Liebe'), contains('Synastrie-Chart'));
+    expect(searchSpiritTools('Liebe'), contains('Ihr zwei'));
     expect(searchSpiritTools('schlaf'), contains('Traumdeutung'));
     expect(searchSpiritTools('Mond').first, startsWith('Mond'));
     expect(searchSpiritTools('goetter'), contains('Götter-Orakel'));
