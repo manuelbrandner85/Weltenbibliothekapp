@@ -16,7 +16,7 @@ class HudocCard extends StatelessWidget {
   final bool loading;
   const HudocCard({super.key, required this.items, required this.loading});
 
-  static const _accent = Color(0xFF66BB6A);
+  static const _accent = Color(0xFF3B82F6);
 
   @override
   Widget build(BuildContext context) {

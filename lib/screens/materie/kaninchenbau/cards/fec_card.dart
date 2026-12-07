@@ -16,7 +16,7 @@ class FecCard extends StatelessWidget {
   final bool loading;
   const FecCard({super.key, required this.items, required this.loading});
 
-  static const _accent = Color(0xFF1E88E5);
+  static const _accent = Color(0xFF3B82F6);
 
   @override
   Widget build(BuildContext context) {

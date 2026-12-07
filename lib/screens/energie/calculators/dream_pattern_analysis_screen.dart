@@ -30,7 +30,7 @@ class _DreamPatternAnalysisScreenState
     extends State<DreamPatternAnalysisScreen> {
   static const _bg = Color(0xFF070608);
   static const _surface = Color(0xFF1B171F);
-  static const _accent = Color(0xFF6F63B8);
+  static const _accent = Color(0xFFA855F7);
   static const _accentLight = Color(0xFF7986CB);
 
   final _supa = Supabase.instance.client;
@@ -204,12 +204,7 @@ class _DreamPatternAnalysisScreenState
       appBar: AppBar(
         flexibleSpace: const WBAppBarWall(world: WBWorld.energie),
         backgroundColor: _accent,
-        title: const Row(children: [
-          Text('💭', style: TextStyle(fontSize: 20)),
-          SizedBox(width: 10),
-          Text('Traum-Muster',
-              style: TextStyle(fontWeight: FontWeight.bold, fontSize: 20)),
-        ]),
+        title: const Text('Traum-Muster'),
       ),
       body: _loading
           ? const WBLoading(world: WBWorld.energie)

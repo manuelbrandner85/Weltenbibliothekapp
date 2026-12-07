@@ -31,7 +31,7 @@ class _TarotLexiconScreenState extends State<TarotLexiconScreen> {
   final _searchCtrl = TextEditingController();
   final Set<String> _viewed = {};
 
-  static const _gold = Color(0xFFFFD54F);
+  static const _gold = Color(0xFFC79AFF);
   static const _purple = Color(0xFF8E5AE2);
 
   @override
@@ -255,7 +255,7 @@ class _TarotLexiconScreenState extends State<TarotLexiconScreen> {
                           overflow: TextOverflow.ellipsis,
                           style: const TextStyle(
                               color: Colors.white70,
-                              fontSize: 12.5,
+                              fontSize: 14,
                               height: 1.4)),
                     ],
                   ),
@@ -384,7 +384,7 @@ class _CardDetailSheet extends StatelessWidget {
                               child: Text(k,
                                   style: TextStyle(
                                       color: accent,
-                                      fontSize: 11.5,
+                                      fontSize: 14,
                                       fontWeight: FontWeight.w700)),
                             ))
                         .toList(),

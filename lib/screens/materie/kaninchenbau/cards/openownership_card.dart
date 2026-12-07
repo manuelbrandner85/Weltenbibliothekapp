@@ -17,7 +17,7 @@ class OpenOwnershipCard extends StatelessWidget {
   const OpenOwnershipCard(
       {super.key, required this.items, required this.loading});
 
-  static const _accent = Color(0xFFAB47BC);
+  static const _accent = Color(0xFF3B82F6);
 
   @override
   Widget build(BuildContext context) {

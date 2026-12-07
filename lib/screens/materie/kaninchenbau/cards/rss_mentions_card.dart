@@ -149,7 +149,7 @@ class RssMentionsCard extends StatelessWidget {
                     _lensLabel(i.lens),
                     style: TextStyle(
                       color: lensColor.withValues(alpha: 0.9),
-                      fontSize: 8.5,
+                      fontSize: 12,
                       fontWeight: FontWeight.w600,
                       letterSpacing: 0.4,
                     ),

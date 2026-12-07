@@ -24,7 +24,7 @@ class AnimatedSacredGeometryScreen extends StatefulWidget {
 class _AnimatedSacredGeometryScreenState
     extends State<AnimatedSacredGeometryScreen> with TickerProviderStateMixin {
   static const _bg = Color(0xFF070608);
-  static const _accent = Color(0xFF00ACC1);
+  static const _accent = Color(0xFFA855F7);
 
   late AnimationController _draw;
   late AnimationController _rotate;
@@ -71,12 +71,7 @@ class _AnimatedSacredGeometryScreenState
       appBar: AppBar(
         flexibleSpace: const WBAppBarWall(world: WBWorld.energie),
         backgroundColor: _accent,
-        title: const Row(children: [
-          Text('🔯', style: TextStyle(fontSize: 20)),
-          SizedBox(width: 10),
-          Text('Heilige Geometrie',
-              style: TextStyle(fontWeight: FontWeight.bold, fontSize: 20)),
-        ]),
+        title: const Text('Heilige Geometrie'),
         actions: [
           if (_current.atlas != null && _current.has2D)
             IconButton(
@@ -166,7 +161,7 @@ class _AnimatedSacredGeometryScreenState
                 const SizedBox(height: 2),
                 Text(_current.meaning,
                     style: const TextStyle(
-                        color: Colors.white70, fontSize: 11.5, height: 1.4),
+                        color: Colors.white70, fontSize: 14, height: 1.4),
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis),
               ],

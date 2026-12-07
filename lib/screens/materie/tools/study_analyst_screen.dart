@@ -46,9 +46,9 @@ class _StudyAnalystScreenState extends State<StudyAnalystScreen>
     return wb?.bgVoid ?? _bgDark;
   }
 
-  static const Color _primary = Color(0xFF26C6DA);
-  static const Color _accent = Color(0xFF66BB6A);
-  static const Color _gold = Color(0xFFFFD54F);
+  static const Color _primary = Color(0xFF3B82F6);
+  static const Color _accent = Color(0xFF3B82F6);
+  static const Color _gold = Color(0xFF7DA7FF);
   static const String _kBibKey = 'study_bibliography_v1';
 
   final _searchCtrl = TextEditingController();

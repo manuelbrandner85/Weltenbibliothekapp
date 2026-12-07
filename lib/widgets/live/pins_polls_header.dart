@@ -191,7 +191,7 @@ class _PinsPollsHeaderState extends State<PinsPollsHeader>
                 style: TextStyle(
                   color: Colors.white.withValues(alpha: 0.92),
                   fontWeight: FontWeight.w700,
-                  fontSize: 12.5,
+                  fontSize: 14,
                   letterSpacing: 0.4,
                 ),
               ),
@@ -277,7 +277,7 @@ class _PinCard extends StatelessWidget {
                             style: const TextStyle(
                               color: Colors.white,
                               fontWeight: FontWeight.w700,
-                              fontSize: 11.5,
+                              fontSize: 14,
                             ),
                             overflow: TextOverflow.ellipsis,
                           ),
@@ -372,7 +372,7 @@ class _PollCard extends StatelessWidget {
                       style: const TextStyle(
                         color: Colors.white,
                         fontWeight: FontWeight.w700,
-                        fontSize: 12.5,
+                        fontSize: 14,
                       ),
                     ),
                   ),
@@ -439,7 +439,7 @@ class _PollCard extends StatelessWidget {
                                     opt.label,
                                     style: const TextStyle(
                                       color: Colors.white,
-                                      fontSize: 11.5,
+                                      fontSize: 14,
                                       fontWeight: FontWeight.w600,
                                     ),
                                     overflow: TextOverflow.ellipsis,

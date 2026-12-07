@@ -22,7 +22,7 @@ class _RelationshipNumerologyScreenState
     extends State<RelationshipNumerologyScreen> {
   static const _bg = Color(0xFF070608);
   static const _surface = Color(0xFF100D12);
-  static const _accent = Color(0xFFE91E63);
+  static const _accent = Color(0xFFA855F7);
 
   // Person A
   final _aFirst = TextEditingController();
@@ -84,12 +84,7 @@ class _RelationshipNumerologyScreenState
       appBar: AppBar(
         flexibleSpace: const WBAppBarWall(world: WBWorld.energie),
         backgroundColor: _accent,
-        title: const Row(children: [
-          Text('💕', style: TextStyle(fontSize: 20)),
-          SizedBox(width: 10),
-          Text('Beziehungs-Numerologie',
-              style: TextStyle(fontWeight: FontWeight.bold, fontSize: 20)),
-        ]),
+        title: const Text('Beziehungs-Numerologie'),
       ),
       body: _submitted ? _buildResult() : _buildForm(),
     );
@@ -411,7 +406,7 @@ class _RelationshipNumerologyScreenState
                 const SizedBox(height: 4),
                 Text(body,
                     style: const TextStyle(
-                        color: Colors.white, fontSize: 12.5, height: 1.4)),
+                        color: Colors.white, fontSize: 14, height: 1.4)),
               ],
             ),
           ),

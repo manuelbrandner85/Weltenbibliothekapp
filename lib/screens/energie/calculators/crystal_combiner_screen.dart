@@ -26,7 +26,7 @@ class _CrystalCombinerScreenState extends State<CrystalCombinerScreen> {
   CrystalEntry? _b;
   String _search = '';
   final _searchCtrl = TextEditingController();
-  static const _accent = Color(0xFF9C27B0);
+  static const _accent = Color(0xFFA855F7);
 
   @override
   void initState() {
@@ -316,7 +316,7 @@ class _CrystalCombinerScreenState extends State<CrystalCombinerScreen> {
         child: Text(t,
             style: const TextStyle(
                 color: Color(0xFFCE93D8),
-                fontSize: 10.5,
+                fontSize: 14,
                 fontWeight: FontWeight.w700)),
       );
 
@@ -385,7 +385,7 @@ class _CrystalCombinerScreenState extends State<CrystalCombinerScreen> {
                         style: TextStyle(
                             color: wbReadable(c.displayColor)
                                 .withValues(alpha: 0.9),
-                            fontSize: 10.5),
+                            fontSize: 14),
                       ),
                     ],
                   ),

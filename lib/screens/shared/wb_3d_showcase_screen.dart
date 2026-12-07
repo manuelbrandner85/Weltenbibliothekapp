@@ -120,7 +120,7 @@ class _Wb3DShowcaseScreenState extends State<Wb3DShowcaseScreen> {
                           _models[i].$1,
                           style: TextStyle(
                             color: sel ? c : Colors.white54,
-                            fontSize: 12.5,
+                            fontSize: 14,
                             fontWeight: sel ? FontWeight.w600 : FontWeight.w400,
                           ),
                         ),

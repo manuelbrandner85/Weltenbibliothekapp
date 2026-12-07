@@ -316,7 +316,7 @@ class _BindRuneScreenState extends State<BindRuneScreen> {
                 const SizedBox(height: 2),
                 Text(r.name,
                     style: TextStyle(
-                        fontSize: 8.5,
+                        fontSize: 12,
                         color: sel ? Colors.white : Colors.white54,
                         fontWeight: FontWeight.w600)),
               ],

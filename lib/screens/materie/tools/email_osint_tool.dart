@@ -15,7 +15,7 @@ import '../../../utils/osint_result_share.dart';
 
 const _kBg = Color(0xFF050606);
 const _kSurface = Color(0xFF0D0D0F);
-const _kAccent = Color(0xFFE53935);
+const _kAccent = Color(0xFF3B82F6);
 const _kSafe = Color(0xFF66BB6A);
 const _kText = Colors.white;
 const _kMuted = Color(0xFFB0A0A0);

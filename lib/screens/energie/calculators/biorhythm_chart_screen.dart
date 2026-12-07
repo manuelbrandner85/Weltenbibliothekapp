@@ -53,8 +53,8 @@ class _BiorhythmChartScreenState extends State<BiorhythmChartScreen>
     return wb?.bgVoid ?? _bgDark;
   }
 
-  static const Color _primary = Color(0xFF26C6DA);
-  static const Color _accent = Color(0xFFFF6F00);
+  static const Color _primary = Color(0xFFA855F7);
+  static const Color _accent = Color(0xFFA855F7);
   static const Color _gold = Color(0xFFFFD54F);
 
   DateTime _birthDate = DateTime(1990, 6, 21);

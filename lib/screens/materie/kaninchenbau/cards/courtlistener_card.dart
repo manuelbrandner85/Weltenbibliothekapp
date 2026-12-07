@@ -17,7 +17,7 @@ class CourtListenerCard extends StatelessWidget {
   const CourtListenerCard(
       {super.key, required this.items, required this.loading});
 
-  static const _accent = Color(0xFF7986CB);
+  static const _accent = Color(0xFF3B82F6);
 
   @override
   Widget build(BuildContext context) {

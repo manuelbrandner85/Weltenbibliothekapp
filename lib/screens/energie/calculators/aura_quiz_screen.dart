@@ -394,7 +394,7 @@ class _AuraQuizScreenState extends State<AuraQuizScreen> {
                         style: TextStyle(
                           color:
                               _answers[i] == j ? Colors.white : Colors.white70,
-                          fontSize: 12.5,
+                          fontSize: 14,
                         ),
                       ),
                     ),

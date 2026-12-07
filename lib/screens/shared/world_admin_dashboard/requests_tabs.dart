@@ -281,7 +281,7 @@ class _UsernameRequestsTabState extends ConsumerState<_UsernameRequestsTab> {
           child: Row(children: [
             const Text('📝', style: TextStyle(fontSize: 18)),
             const SizedBox(width: 8),
-            const Text('Username-Aenderungsantraege',
+            const Text('Anträge auf neuen Namen',
                 style: TextStyle(
                     color: Colors.white,
                     fontSize: 14,

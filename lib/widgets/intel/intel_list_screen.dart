@@ -245,7 +245,7 @@ class _IntelListScreenState extends State<IntelListScreen> {
             if (r.subtitle.isNotEmpty) ...[
               const SizedBox(height: 2),
               Text(r.subtitle,
-                  style: TextStyle(color: muted, fontSize: 11.5, height: 1.3)),
+                  style: TextStyle(color: muted, fontSize: 14, height: 1.3)),
             ],
           ]),
         ),
@@ -261,7 +261,7 @@ class _IntelListScreenState extends State<IntelListScreen> {
             child: Text(r.badge,
                 style: TextStyle(
                     color: badgeColor,
-                    fontSize: 11.5,
+                    fontSize: 14,
                     fontWeight: FontWeight.bold)),
           ),
         ],

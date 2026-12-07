@@ -27,7 +27,7 @@ class KeyPersonsCard extends StatelessWidget {
     required this.onTapPerson,
   });
 
-  static const _accent = Color(0xFFEC407A);
+  static const _accent = Color(0xFF3B82F6);
 
   @override
   Widget build(BuildContext context) {

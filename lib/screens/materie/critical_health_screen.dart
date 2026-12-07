@@ -28,7 +28,7 @@ class CriticalHealthScreen extends StatefulWidget {
 class _CriticalHealthScreenState extends State<CriticalHealthScreen>
     with SingleTickerProviderStateMixin {
   // ─── Theme ───────────────────────────────────────────────────────────────
-  static const Color _accent = Color(0xFFE53935);
+  static const Color _accent = Color(0xFF3B82F6);
   static const Color _bgDark = Color(0xFF070708);
 
   /// Theme-aware background. Light-Mode liefert helle `context.wb.bgVoid`,

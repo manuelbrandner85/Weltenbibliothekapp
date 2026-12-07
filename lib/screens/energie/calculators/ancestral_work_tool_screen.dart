@@ -20,8 +20,8 @@ const _kAmber = Color(0xFFD4A24C);
 const _kDarkBg = Color(0xFF070608);
 const _kCardBg = Color(0xFF1E1922);
 const _kBorder = Color(0xFF2A2A4E);
-const _kPrimary = Color(0xFF8D6E63);
-const _kSecondary = Color(0xFF66BB6A);
+const _kPrimary = Color(0xFFA855F7);
+const _kSecondary = Color(0xFFC79AFF);
 
 final _db = Supabase.instance.client;
 

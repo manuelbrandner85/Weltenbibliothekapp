@@ -62,7 +62,7 @@ class _MoonJournalScreenState extends State<MoonJournalScreen>
     return wb?.bgVoid ?? _bgDark;
   }
 
-  static const Color _accent = Color(0xFF9C6FFF);
+  static const Color _accent = Color(0xFFA855F7);
   static const Color _accentLight = Color(0xFFB99FFF);
   static const Color _teal = Color(0xFF4ECDC4);
 

@@ -165,7 +165,7 @@ class _EnergieRechercheScreenState extends State<EnergieRechercheScreen>
   static const _purple = Color(0xFFAB47BC);
   static const _purpleD = Color(0xFF4A148C);
   static const _teal = Color(0xFF26C6DA);
-  static const _gold = Color(0xFFFFD54F);
+  static const _gold = Color(0xFFC79AFF);
 
   static const _suggestions = [
     'Meditation',

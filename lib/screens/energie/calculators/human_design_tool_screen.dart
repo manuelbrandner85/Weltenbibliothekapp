@@ -24,8 +24,8 @@ import '../../../widgets/wb_empty_text.dart';
 //   Tab 2: Lexikon   (Types, Authorities, Centers, 64 Gates)
 // ─────────────────────────────────────────────────────────────────────────────
 
-const _kPrimary = Color(0xFF00BCD4); // Türkis
-const _kSecondary = Color(0xFF7C4DFF); // Lila
+const _kPrimary = Color(0xFFA855F7); // Türkis
+const _kSecondary = Color(0xFFC79AFF); // Lila
 // Legacy alias:
 const _kTeal = _kPrimary;
 const _kDarkBg = Color(0xFF070608);
@@ -1588,7 +1588,7 @@ class _HdCoachingTab extends StatelessWidget {
               '7 Tage Praxis = signifikante Erlebbarkeit der eigenen Energie.',
               style: TextStyle(
                 color: Colors.white,
-                fontSize: 12.5,
+                fontSize: 14,
                 height: 1.5,
               ),
             ),

@@ -174,7 +174,7 @@ class DocumentsCard extends StatelessWidget {
         archive,
         style: TextStyle(
           color: color,
-          fontSize: 9.5,
+          fontSize: 12,
           fontWeight: FontWeight.w700,
           letterSpacing: 0.6,
         ),

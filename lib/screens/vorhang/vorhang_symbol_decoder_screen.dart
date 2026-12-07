@@ -27,7 +27,7 @@ class VorhangSymbolDecoderScreen extends StatefulWidget {
 
 class _VorhangSymbolDecoderScreenState
     extends State<VorhangSymbolDecoderScreen> {
-  static const _gold = Color(0xFFC9A84C);
+  static const _gold = Color(0xFFE0C872);
   static const _bgBlack = Color(0xFF000000);
   static const _surface = Color(0xFF0F0809);
 
@@ -455,7 +455,7 @@ class _SymbolDetailSheet extends StatelessWidget {
   final VorhangSymbol symbol;
   const _SymbolDetailSheet({required this.symbol});
 
-  static const _gold = Color(0xFFC9A84C);
+  static const _gold = Color(0xFFE0C872);
   static const _surface = Color(0xFF0F0809);
 
   // Other-world accent colors for cross references.

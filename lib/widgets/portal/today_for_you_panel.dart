@@ -278,7 +278,7 @@ class _TodayCard extends StatelessWidget {
                 maxLines: titleMaxLines,
                 overflow: TextOverflow.ellipsis,
                 style: GoogleFonts.inter(
-                  fontSize: 14.5,
+                  fontSize: 14,
                   height: 1.25,
                   fontWeight: FontWeight.w700,
                   color: context.onBg,
@@ -291,7 +291,7 @@ class _TodayCard extends StatelessWidget {
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: GoogleFonts.inter(
-                    fontSize: 11.5,
+                    fontSize: 14,
                     color: context.onBgSecondary,
                   ),
                 ),

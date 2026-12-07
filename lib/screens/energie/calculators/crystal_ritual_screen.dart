@@ -29,7 +29,7 @@ class _CrystalRitualScreenState extends State<CrystalRitualScreen> {
   int _step = 0;
   bool _inCollection = false;
 
-  static const _gold = Color(0xFFC9A84C);
+  static const _gold = Color(0xFFC79AFF);
   static const _kStorageKey = 'my_crystals_v1';
 
   @override
@@ -285,7 +285,7 @@ class _CrystalRitualScreenState extends State<CrystalRitualScreen> {
                       Text(s.subtitle,
                           style: TextStyle(
                               color: Colors.white.withValues(alpha: 0.7),
-                              fontSize: 11.5,
+                              fontSize: 14,
                               fontWeight: FontWeight.w600)),
                     ],
                   ),
@@ -296,7 +296,7 @@ class _CrystalRitualScreenState extends State<CrystalRitualScreen> {
                 child: SingleChildScrollView(
                   child: Text(s.body,
                       style: const TextStyle(
-                          color: Colors.white, fontSize: 14.5, height: 1.65)),
+                          color: Colors.white, fontSize: 14, height: 1.65)),
                 ),
               ),
             ],

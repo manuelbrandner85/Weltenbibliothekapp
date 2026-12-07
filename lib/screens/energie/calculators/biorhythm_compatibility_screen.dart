@@ -22,7 +22,7 @@ class _BiorhythmCompatibilityScreenState
     extends State<BiorhythmCompatibilityScreen> {
   static const _bg = Color(0xFF070608);
   static const _surface = Color(0xFF100D12);
-  static const _accent = Color(0xFF00897B);
+  static const _accent = Color(0xFFA855F7);
 
   DateTime? _birthA;
   DateTime? _birthB;
@@ -69,12 +69,7 @@ class _BiorhythmCompatibilityScreenState
       appBar: AppBar(
         flexibleSpace: const WBAppBarWall(world: WBWorld.energie),
         backgroundColor: _accent,
-        title: const Row(children: [
-          Text('📊', style: TextStyle(fontSize: 20)),
-          SizedBox(width: 10),
-          Text('Biorhythmus zu zweit',
-              style: TextStyle(fontWeight: FontWeight.bold, fontSize: 20)),
-        ]),
+        title: const Text('Biorhythmus zu zweit'),
       ),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(16, 16, 16, 40),
@@ -92,7 +87,7 @@ class _BiorhythmCompatibilityScreenState
               'physisch (23d), emotional (28d), intellektuell (33d). Klassisches '
               'Modell nach Fliess/Swoboda, mit kritischem Realismus betrachten.',
               style:
-                  TextStyle(color: Colors.white, fontSize: 12.5, height: 1.5),
+                  TextStyle(color: Colors.white, fontSize: 14, height: 1.5),
             ),
           ),
           const SizedBox(height: 18),

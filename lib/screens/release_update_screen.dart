@@ -682,7 +682,7 @@ class _ReleaseUpdateScreenState extends State<ReleaseUpdateScreen> {
           textAlign: TextAlign.center,
           style: TextStyle(
               color: Colors.white.withValues(alpha: 0.45),
-              fontSize: 11.5,
+              fontSize: 14,
               height: 1.4),
         ),
         const SizedBox(height: 12),

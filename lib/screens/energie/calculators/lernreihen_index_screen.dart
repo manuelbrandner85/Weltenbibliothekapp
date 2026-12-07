@@ -98,7 +98,7 @@ class _LernreihenIndexScreenState extends State<LernreihenIndexScreen> {
                 // card content never overflows under larger accessibility text.
                 final cellExtent = MediaQuery.textScalerOf(
                   context,
-                ).scale(124).clamp(124.0, 220.0);
+                ).scale(148).clamp(148.0, 260.0);
                 return CustomScrollView(
                   slivers: [
                     SliverPadding(

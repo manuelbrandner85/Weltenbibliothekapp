@@ -1227,7 +1227,7 @@ class _CinematicBookReaderScreenState extends State<CinematicBookReaderScreen>
             block.text,
             base: TextStyle(
               color: Colors.white.withValues(alpha: 0.92),
-              fontSize: 15.5,
+              fontSize: 16,
               height: 1.65,
               letterSpacing: 0.1,
             ),

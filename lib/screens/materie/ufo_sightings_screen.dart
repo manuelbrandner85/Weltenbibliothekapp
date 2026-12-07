@@ -18,7 +18,7 @@ import '../../widgets/wb_empty_text.dart';
 // ─────────────────────────────────────────────────────────────────────────────
 // Design-Tokens (Materie – Rot)
 // ─────────────────────────────────────────────────────────────────────────────
-const _kAccent = Color(0xFFE53935);
+const _kAccent = Color(0xFF3B82F6);
 const _kAccentDim = Color(0xFFB71C1C);
 const _kBg = Color(0xFF070708);
 const _kSurface = Color(0xFF0B0C0D);

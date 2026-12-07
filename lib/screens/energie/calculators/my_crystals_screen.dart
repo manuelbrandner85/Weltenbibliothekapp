@@ -29,7 +29,7 @@ class _MyCrystalsScreenState extends State<MyCrystalsScreen> {
   static const _kStorageKey = 'my_crystals_v1';
   List<CrystalEntry> _mine = [];
   bool _loading = true;
-  static const _gold = Color(0xFFC9A84C);
+  static const _gold = Color(0xFFC79AFF);
 
   @override
   void initState() {

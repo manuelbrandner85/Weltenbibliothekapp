@@ -24,7 +24,7 @@ import '../../widgets/cinematic/wb_glass_app_bar.dart';
 
 import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
 
-const _kAccent = Color(0xFFE53935);
+const _kAccent = Color(0xFF3B82F6);
 const _kSurface = Color(0xFF0B0C0D);
 const _kMaxNodes = 50;
 
@@ -719,7 +719,7 @@ class _ConspiracyNetworkScreenState extends State<ConspiracyNetworkScreen> {
                   children: [
                     Icon(Icons.close, size: 12, color: Colors.white54),
                     SizedBox(width: 4),
-                    Text('Zuruecksetzen',
+                    Text('Zurücksetzen',
                         style: TextStyle(color: Colors.white54, fontSize: 14)),
                   ],
                 ),

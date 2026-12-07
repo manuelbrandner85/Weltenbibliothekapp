@@ -48,9 +48,9 @@ class _AkashaChronicleScreenState extends State<AkashaChronicleScreen>
     return wb?.bgVoid ?? _bgDark;
   }
 
-  static const Color _primary = Color(0xFF7C4DFF);
-  static const Color _accent = Color(0xFFFFC400);
-  static const Color _gold = Color(0xFFFFD54F);
+  static const Color _primary = Color(0xFFA855F7);
+  static const Color _accent = Color(0xFFA855F7);
+  static const Color _gold = Color(0xFFC79AFF);
   static const String _kvKey = 'akasha_chronicle_v1';
 
   List<_JournalEntry> _entries = [];

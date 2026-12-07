@@ -21,7 +21,7 @@ import '../../../../services/supabase_service.dart';
 
 import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
 
-const _accent = Color(0xFFE53935);
+const _accent = Color(0xFF3B82F6);
 const _bg = Color(0xFF0A0A0A);
 const _surface = Color(0xFF0B0C0D);
 const _canvas = Color(0xFF070708);

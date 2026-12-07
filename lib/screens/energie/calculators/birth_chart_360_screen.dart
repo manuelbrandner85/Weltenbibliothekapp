@@ -43,7 +43,7 @@ class _BirthChart360ScreenState extends State<BirthChart360Screen>
     return wb?.bgVoid ?? _bgDark;
   }
 
-  static const Color _accent = Color(0xFF7E57C2);
+  static const Color _accent = Color(0xFFA855F7);
   static const Color _gold = Color(0xFFFFD54F);
 
   DateTime _birthDate = DateTime(1990, 6, 21, 12, 0);
@@ -508,7 +508,7 @@ class _BirthChart360ScreenState extends State<BirthChart360Screen>
                       'im Profil aus der Vorschlagsliste.'
                   : 'Aszendent und Häuser brauchen deine genaue Geburtszeit.',
               style: const TextStyle(
-                  color: Colors.white, fontSize: 12.5, height: 1.45),
+                  color: Colors.white, fontSize: 14, height: 1.45),
             ),
           ),
         ]),
@@ -569,7 +569,7 @@ class _BirthChart360ScreenState extends State<BirthChart360Screen>
                   '${_planetDe(e.key)} → ${e.value}. Haus',
                   style: const TextStyle(
                       color: Colors.white,
-                      fontSize: 11.5,
+                      fontSize: 14,
                       fontWeight: FontWeight.w600),
                 ),
               );
@@ -593,7 +593,7 @@ class _BirthChart360ScreenState extends State<BirthChart360Screen>
           const Spacer(),
           Text('$sign · $deg',
               style: const TextStyle(
-                  color: _gold, fontSize: 12.5, fontWeight: FontWeight.w700)),
+                  color: _gold, fontSize: 14, fontWeight: FontWeight.w700)),
         ],
       ),
     );

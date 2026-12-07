@@ -164,7 +164,7 @@ class _NumerologyCalculatorScreenState extends State<NumerologyCalculatorScreen>
                   labelColor: secondaryColor,
                   unselectedLabelColor: Colors.white60,
                   labelStyle: const TextStyle(
-                    fontSize: 11.5,
+                    fontSize: 14,
                     fontWeight: FontWeight.w700,
                     letterSpacing: 0,
                   ),

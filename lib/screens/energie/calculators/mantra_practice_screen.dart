@@ -42,9 +42,9 @@ class _MantraPracticeScreenState extends State<MantraPracticeScreen>
     return wb?.bgVoid ?? _bgDark;
   }
 
-  static const Color _primary = Color(0xFFFFB300); // amber
-  static const Color _secondary = Color(0xFFFF6F00); // deep orange
-  static const Color _accent = Color(0xFFD500F9); // magenta
+  static const Color _primary = Color(0xFFA855F7); // amber
+  static const Color _secondary = Color(0xFFC79AFF); // deep orange
+  static const Color _accent = Color(0xFFA855F7); // magenta
   static const String _kvKey = 'mantra_counter_v1';
 
   late final FlutterTts _tts;
@@ -458,7 +458,7 @@ class _MantraPracticeScreenState extends State<MantraPracticeScreen>
               Text(m.meaning,
                   textAlign: TextAlign.center,
                   style: const TextStyle(
-                      color: Colors.white70, fontSize: 12.5, height: 1.5)),
+                      color: Colors.white70, fontSize: 14, height: 1.5)),
               const SizedBox(height: 12),
               Row(mainAxisAlignment: MainAxisAlignment.center, children: [
                 _chip('🌗 ${m.day}'),

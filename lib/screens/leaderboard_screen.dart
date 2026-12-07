@@ -88,22 +88,15 @@ class _LeaderboardScreenState extends State<LeaderboardScreen>
           preferredSize: const Size.fromHeight(46),
           child: TabBar(
             controller: _tabController,
+            isScrollable: true,
+            tabAlignment: TabAlignment.center,
             indicatorColor: Colors.amber,
             indicatorWeight: 3,
             labelColor: Colors.amber,
             unselectedLabelColor: Colors.white.withValues(alpha: 0.6),
             labelStyle: const TextStyle(fontWeight: FontWeight.bold),
             tabs: LeaderboardType.values.map((type) {
-              return Tab(
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Text(type.icon),
-                    const SizedBox(width: 4),
-                    Text(type.label),
-                  ],
-                ),
-              );
+              return Tab(text: type.label);
             }).toList(),
           ),
         ),

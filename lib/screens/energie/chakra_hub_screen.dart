@@ -511,7 +511,7 @@ class _BodyDiagramLabels extends StatelessWidget {
       children: [
         for (int i = 0; i < reversed.length; i++) ...[
           SizedBox(
-            height: 30,
+            height: 40,
             child: Row(
               children: [
                 WBEmojiIcon(reversed[i].emoji, size: 14),
@@ -540,7 +540,7 @@ class _BodyDiagramLabels extends StatelessWidget {
               ],
             ),
           ),
-          if (i < reversed.length - 1) const SizedBox(height: 22),
+          if (i < reversed.length - 1) const SizedBox(height: 12),
         ],
       ],
     );

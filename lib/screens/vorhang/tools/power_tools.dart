@@ -11,7 +11,7 @@ import '../../../widgets/materie/osint_source_banner.dart';
 // knowledge tools: power networks and a symbol database.
 // ─────────────────────────────────────────────────────────────────────────────
 
-const Color _kGold = Color(0xFFC9A84C);
+const Color _kGold = Color(0xFFE0C872);
 const Color _kVoSurface = Color(0xFF1A0E10);
 const Color _kVoBg = Color(0xFF0B0607);
 

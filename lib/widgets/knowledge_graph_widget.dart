@@ -298,7 +298,7 @@ class _KnowledgeGraphWidgetState extends State<KnowledgeGraphWidget>
                     overflow: TextOverflow.ellipsis,
                     style: TextStyle(
                       color: Colors.white.withValues(alpha: 0.85),
-                      fontSize: 9.5,
+                      fontSize: 12,
                       fontWeight: FontWeight.w500,
                       shadows: const [
                         Shadow(

@@ -27,7 +27,7 @@ import '../../widgets/wb/wb_emoji_icon.dart';
 // Constants
 // ---------------------------------------------------------------------------
 
-const _kAccent = Color(0xFFD4AF37);
+const _kAccent = Color(0xFFC9A84C);
 const _kBg = Color(0xFF070404);
 const _kSurface = Color(0xFF11090A);
 

@@ -260,7 +260,7 @@ class _AchievementsScreenState extends State<AchievementsScreen> {
                   crossAxisCount: 2,
                   crossAxisSpacing: 12,
                   mainAxisSpacing: 12,
-                  childAspectRatio: 1.0,
+                  childAspectRatio: 0.9,
                 ),
                 itemCount: _achievements.length,
                 itemBuilder: (context, index) {
@@ -319,7 +319,7 @@ class _AchievementsScreenState extends State<AchievementsScreen> {
                   textAlign: TextAlign.center,
                 ),
                 SizedBox(height: 4),
-                Text(
+                Flexible(child: Text(
                   achievement.description,
                   style: TextStyle(
                     fontSize: 14,
@@ -330,7 +330,7 @@ class _AchievementsScreenState extends State<AchievementsScreen> {
                   textAlign: TextAlign.center,
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
-                ),
+                )),
               ],
             ),
           ),

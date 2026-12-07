@@ -49,8 +49,8 @@ class _TransformationJourneyScreenState
     return wb?.bgVoid ?? _bgDark;
   }
 
-  static const Color _primary = Color(0xFFFF7043);
-  static const Color _accent = Color(0xFFAB47BC);
+  static const Color _primary = Color(0xFFA855F7);
+  static const Color _accent = Color(0xFFA855F7);
   static const Color _gold = Color(0xFFFFD54F);
   static const String _kvKey = 'transformation_tracker_v1';
 

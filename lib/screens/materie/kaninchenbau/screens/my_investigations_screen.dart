@@ -217,7 +217,7 @@ class _MyInvestigationsScreenState extends State<MyInvestigationsScreen> {
                 overflow: TextOverflow.ellipsis,
                 style: TextStyle(
                   color: Colors.white.withValues(alpha: 0.65),
-                  fontSize: 12.5,
+                  fontSize: 14,
                   height: 1.4,
                 ),
               ),

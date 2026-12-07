@@ -41,8 +41,8 @@ class _HumanDesignBodyGraphScreenState extends State<HumanDesignBodyGraphScreen>
     return wb?.bgVoid ?? _bgDark;
   }
 
-  static const Color _primary = Color(0xFF00ACC1);
-  static const Color _accent = Color(0xFFFFB300);
+  static const Color _primary = Color(0xFFA855F7);
+  static const Color _accent = Color(0xFFA855F7);
   static const Color _gold = Color(0xFFFFD54F);
 
   DateTime _birthDate = DateTime(1990, 6, 21, 12, 0);

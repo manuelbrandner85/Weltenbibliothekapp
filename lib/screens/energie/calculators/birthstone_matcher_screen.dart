@@ -30,7 +30,7 @@ class BirthstoneMatcherScreen extends StatefulWidget {
 class _BirthstoneMatcherScreenState extends State<BirthstoneMatcherScreen> {
   EnergieProfile? _profile;
   bool _loading = true;
-  static const _accent = Color(0xFFC9A84C);
+  static const _accent = Color(0xFFA855F7);
 
   @override
   void initState() {
@@ -375,7 +375,7 @@ class _BirthstoneMatcherScreenState extends State<BirthstoneMatcherScreen> {
         child: Text('$label',
             style: const TextStyle(
                 color: Color(0xFF81C784),
-                fontSize: 10.5,
+                fontSize: 14,
                 fontWeight: FontWeight.w700)),
       );
 }

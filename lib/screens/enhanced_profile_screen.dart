@@ -334,7 +334,9 @@ class _EnhancedProfileScreenState extends State<EnhancedProfileScreen> {
         borderRadius: BorderRadius.circular(16),
         border: Border.all(color: color.withValues(alpha: 0.3), width: 2),
       ),
-      child: Column(
+      child: FittedBox(
+        fit: BoxFit.scaleDown,
+        child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
           WBEmojiIcon(icon, size: 32),
@@ -357,7 +359,7 @@ class _EnhancedProfileScreenState extends State<EnhancedProfileScreen> {
             textAlign: TextAlign.center,
           ),
         ],
-      ),
+      ),),
     );
   }
 
@@ -378,7 +380,7 @@ class _EnhancedProfileScreenState extends State<EnhancedProfileScreen> {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              const Text(
+              const Expanded(child: Text(
                 'Deine besten Erfolge',
                 style: TextStyle(
                   color: Colors.white,
@@ -386,7 +388,7 @@ class _EnhancedProfileScreenState extends State<EnhancedProfileScreen> {
                   fontWeight: FontWeight.bold,
                   letterSpacing: 0,
                 ),
-              ),
+              )),
               TextButton(
                 onPressed: () {
                   Navigator.pushNamed(context, '/achievements');

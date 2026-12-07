@@ -346,7 +346,7 @@ class _CategoryBlock extends StatelessWidget {
                         item,
                         style: TextStyle(
                           color: Colors.white.withValues(alpha: 0.88),
-                          fontSize: 12.5,
+                          fontSize: 14,
                           height: 1.45,
                         ),
                       ),

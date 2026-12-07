@@ -348,7 +348,7 @@ class _NumerologyQuizScreenState extends State<NumerologyQuizScreen> {
                     textAlign: TextAlign.center,
                     style: TextStyle(
                       color: sel ? Colors.white : Colors.white60,
-                      fontSize: 10.5,
+                      fontSize: 14,
                       fontWeight: sel ? FontWeight.w800 : FontWeight.w500,
                     ),
                   ),
@@ -408,7 +408,7 @@ class _NumerologyQuizScreenState extends State<NumerologyQuizScreen> {
             child: Text(
               text,
               style: const TextStyle(
-                  color: Colors.white, fontSize: 12.5, height: 1.45),
+                  color: Colors.white, fontSize: 14, height: 1.45),
             ),
           ),
         ],

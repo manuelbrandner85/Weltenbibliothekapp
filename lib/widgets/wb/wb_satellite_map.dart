@@ -149,7 +149,7 @@ class WBMapPin extends StatelessWidget {
       duration: const Duration(milliseconds: 180),
       child: label.isEmpty
           ? Center(child: pin)
-          : Column(
+          : FittedBox(fit: BoxFit.scaleDown, child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
                 pin,
@@ -171,7 +171,7 @@ class WBMapPin extends StatelessWidget {
                   ),
                 ),
               ],
-            ),
+            ),),
     );
   }
 }

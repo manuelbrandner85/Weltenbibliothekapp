@@ -226,7 +226,7 @@ class _SherlockCardState extends State<SherlockCard> {
               h.platform,
               style: const TextStyle(
                 color: Colors.white,
-                fontSize: 11.5,
+                fontSize: 14,
                 fontWeight: FontWeight.w600,
               ),
             ),

@@ -28,7 +28,7 @@ class _CrystalFinderScreenState extends State<CrystalFinderScreen> {
   String? _chakra;
   String? _element;
 
-  static const _accent = Color(0xFF9C27B0);
+  static const _accent = Color(0xFFA855F7);
 
   // 12 thematische Intentions als erste Frage.
   static const _intentions = <(String, String, String)>[
@@ -164,7 +164,7 @@ class _CrystalFinderScreenState extends State<CrystalFinderScreen> {
               crossAxisCount: 2,
               mainAxisSpacing: 10,
               crossAxisSpacing: 10,
-              childAspectRatio: 1.6,
+              childAspectRatio: 1.35,
             ),
             itemCount: _intentions.length,
             itemBuilder: (_, i) {
@@ -202,7 +202,7 @@ class _CrystalFinderScreenState extends State<CrystalFinderScreen> {
                           maxLines: 2,
                           overflow: TextOverflow.ellipsis,
                           style: const TextStyle(
-                              color: Colors.white54, fontSize: 10.5)),
+                              color: Colors.white54, fontSize: 14)),
                     ],
                   ),
                 ),

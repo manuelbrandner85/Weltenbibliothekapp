@@ -455,7 +455,7 @@ class _HiddenFactsScreenState extends State<HiddenFactsScreen>
                               fact['fact'] ?? '',
                               style: TextStyle(
                                 color: Colors.white.withValues(alpha: 0.85),
-                                fontSize: 14.5,
+                                fontSize: 14,
                                 height: 1.55,
                               ),
                             ),

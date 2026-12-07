@@ -631,7 +631,7 @@ class _JournalSearchScreen extends StatefulWidget {
 }
 
 class _JournalSearchScreenState extends State<_JournalSearchScreen> {
-  static const _accent = Color(0xFF7C4DFF);
+  static const _accent = Color(0xFFA855F7);
   final _ctrl = TextEditingController();
   List<JournalEntry> _results = const [];
   Map<String, int> _tags = const {};

@@ -28,7 +28,7 @@ class EpigenetikCoachScreen extends StatefulWidget {
 class _EpigenetikCoachScreenState extends State<EpigenetikCoachScreen> {
   static const _bg = Color(0xFF070608);
   static const _surface = Color(0xFF100D12);
-  static const _accent = Color(0xFF00695C);
+  static const _accent = Color(0xFFA855F7);
   static const _accentLight = Color(0xFF4DB6AC);
 
   // Set von Praktik-IDs, die heute schon "abgehakt" wurden.
@@ -306,7 +306,7 @@ class _EpigenetikCoachScreenState extends State<EpigenetikCoachScreen> {
             'Lebensstil-Faktoren, die Genexpression modulieren. Tippe auf eine Karte '
             'für die Studienlage.',
             style:
-                TextStyle(color: Colors.white70, fontSize: 12.5, height: 1.5),
+                TextStyle(color: Colors.white70, fontSize: 14, height: 1.5),
           ),
           const SizedBox(height: 14),
           // Heute-Progress

@@ -709,7 +709,7 @@ class _UploadTabState extends State<_UploadTab> {
                       padding: const EdgeInsets.symmetric(vertical: 12)),
                   icon: const Icon(Icons.translate),
                   label:
-                      Text(_translatedText == null ? 'Uebersetzen' : 'Erneut'),
+                      Text(_translatedText == null ? 'Übersetzen' : 'Erneut'),
                   onPressed: _translating ? null : _translate,
                 ),
               ),

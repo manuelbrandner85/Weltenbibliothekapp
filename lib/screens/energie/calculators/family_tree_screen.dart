@@ -24,7 +24,7 @@ class FamilyTreeScreen extends StatefulWidget {
 class _FamilyTreeScreenState extends State<FamilyTreeScreen> {
   static const _bg = Color(0xFF070608);
   static const _surface = Color(0xFF1B161E);
-  static const _accent = Color(0xFFD4A24C);
+  static const _accent = Color(0xFFA855F7);
   static const _kvKey = 'family_tree_v1';
 
   Map<String, _Member> _members = {};
@@ -105,12 +105,7 @@ class _FamilyTreeScreenState extends State<FamilyTreeScreen> {
         flexibleSpace: const WBAppBarWall(world: WBWorld.energie),
         backgroundColor: _accent.withValues(alpha: 0.9),
         foregroundColor: Colors.black,
-        title: const Row(children: [
-          Text('🌳', style: TextStyle(fontSize: 20)),
-          SizedBox(width: 10),
-          Text('Stammbaum',
-              style: TextStyle(fontWeight: FontWeight.bold, fontSize: 20)),
-        ]),
+        title: const Text('Stammbaum'),
         actions: [
           IconButton(
             icon: const Icon(Icons.share),

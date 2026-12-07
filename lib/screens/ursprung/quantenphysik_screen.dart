@@ -628,13 +628,13 @@ class _QuantenphysikScreenState extends State<QuantenphysikScreen>
                   children: [
                     const Icon(Icons.tune, color: _cyan, size: 16),
                     const SizedBox(width: 8),
-                    Text(
+                    Expanded(child: Text(
                       'Voreinstellung wählen',
                       style: TextStyle(
                         color: Colors.white.withValues(alpha: 0.7),
                         fontSize: 14,
                       ),
-                    ),
+                    )),
                   ],
                 ),
                 items: [
@@ -659,20 +659,10 @@ class _QuantenphysikScreenState extends State<QuantenphysikScreen>
           ),
         ),
         const SizedBox(width: 12),
-        ElevatedButton.icon(
+        IconButton(
+          tooltip: 'Zurücksetzen',
           onPressed: onReset,
-          icon: const Icon(Icons.refresh, size: 18),
-          label: const Text('Zuruecksetzen'),
-          style: ElevatedButton.styleFrom(
-            backgroundColor: _cyan.withValues(alpha: 0.15),
-            foregroundColor: _cyan,
-            elevation: 0,
-            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
-            shape: WBSlabShape(
-              borderRadius: BorderRadius.circular(12),
-              side: BorderSide(color: _cyan.withValues(alpha: 0.4)),
-            ),
-          ),
+          icon: const Icon(Icons.refresh, color: _cyan),
         ),
       ],
     );
@@ -740,7 +730,7 @@ class _QuantenphysikScreenState extends State<QuantenphysikScreen>
                 ),
                 _helpRow(
                   Icons.refresh,
-                  'Zuruecksetzen',
+                  'Zurücksetzen',
                   'Stellt die Standardwerte des aktuellen Reiters wieder her.',
                 ),
                 const SizedBox(height: 8),

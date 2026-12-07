@@ -53,7 +53,7 @@ class _AffirmationsStudioScreenState extends State<AffirmationsStudioScreen>
     return wb?.bgVoid ?? _bgDark;
   }
 
-  static const Color _gold = Color(0xFFFFD54F);
+  static const Color _gold = Color(0xFFC79AFF);
 
   late final FlutterTts _tts;
   late final PageController _pageCtrl;

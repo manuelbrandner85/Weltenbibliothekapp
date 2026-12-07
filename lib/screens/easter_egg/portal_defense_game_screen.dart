@@ -1326,7 +1326,7 @@ class _PowerUpCard extends StatelessWidget {
                         option.description,
                         style: const TextStyle(
                           color: Color(0xCCFFFFFF),
-                          fontSize: 11.5,
+                          fontSize: 14,
                           letterSpacing: 0.3,
                           height: 1.3,
                         ),

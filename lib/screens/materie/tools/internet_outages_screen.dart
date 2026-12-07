@@ -15,7 +15,7 @@ import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
 // ─────────────────────────────────────────────────────────────────────────────
 
 const _kSurface = Color(0xFF0D0D0F);
-const _kAccent = Color(0xFF42A5F5);
+const _kAccent = Color(0xFF3B82F6);
 const _kText = Colors.white;
 const _kMuted = Color(0xFFB0A0A0);
 const _kBorder = Color(0x3342A5F5);

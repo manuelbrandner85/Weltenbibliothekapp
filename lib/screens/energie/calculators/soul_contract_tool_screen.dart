@@ -16,7 +16,7 @@ import '../../../widgets/wb_empty_text.dart';
 //   Tab 2: Zahlen (numerologisches Lexikon mit Kategorie-Filter)
 // ─────────────────────────────────────────────────────────────────────────────
 
-const _kGold = Color(0xFFFFD54F);
+const _kGold = Color(0xFFC79AFF);
 const _kGoldDeep = Color(0xFFFFB300);
 const _kLila = Color(0xFF9C27B0);
 const _kDarkBg = Color(0xFF070608);

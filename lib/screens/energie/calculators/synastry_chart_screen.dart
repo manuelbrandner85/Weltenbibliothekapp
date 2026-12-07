@@ -43,8 +43,8 @@ class _SynastryChartScreenState extends State<SynastryChartScreen> {
   NatalChartResult? _chartB;
   Map<String, dynamic>? _synastry;
 
-  static const _accent = Color(0xFF7C4DFF);
-  static const _gold = Color(0xFFC9A84C);
+  static const _accent = Color(0xFFA855F7);
+  static const _gold = Color(0xFFC79AFF);
 
   @override
   void initState() {

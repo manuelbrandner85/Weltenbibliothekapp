@@ -13,7 +13,7 @@ import '../../../widgets/wb/wb_box_decoration.dart';
 
 const _ink = Colors.white;
 const _inkSoft = Color(0xFFC4BCBC);
-const _accent = Color(0xFFE53935);
+const _accent = Color(0xFF3B82F6);
 const _minChars = 40;
 const _maxChars = 6000;
 

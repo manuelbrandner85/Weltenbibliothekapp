@@ -189,7 +189,7 @@ class WBToolTile extends StatelessWidget {
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
                     style: GoogleFonts.inter(
-                      fontSize: 12.5,
+                      fontSize: 14,
                       height: 1.3,
                       color: context.onBgSecondary,
                     ),

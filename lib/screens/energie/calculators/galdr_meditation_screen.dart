@@ -67,7 +67,7 @@ class _GaldrMeditationScreenState extends State<GaldrMeditationScreen>
   int _remainingSec = 0;
   Timer? _timer;
 
-  static const _gold = Color(0xFFC9A84C);
+  static const _gold = Color(0xFFC79AFF);
   static const _norse = Color(0xFF1B5E7F);
 
   @override

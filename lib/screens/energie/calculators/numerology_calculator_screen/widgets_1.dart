@@ -174,7 +174,7 @@ extension _Widgets1 on _NumerologyCalculatorScreenState {
                     child: Text(
                       NumerologyEngine.chaldeanSystemInfo,
                       style: TextStyle(
-                          color: Colors.white, fontSize: 11.5, height: 1.45),
+                          color: Colors.white, fontSize: 14, height: 1.45),
                     ),
                   ),
                 ],
@@ -443,7 +443,7 @@ extension _Widgets1 on _NumerologyCalculatorScreenState {
               Text(
                 cmp['shiftInterpretation'] as String,
                 style: const TextStyle(
-                    color: Colors.white, fontSize: 12.5, height: 1.45),
+                    color: Colors.white, fontSize: 14, height: 1.45),
               ),
             ],
           ),
@@ -705,7 +705,7 @@ extension _Widgets1 on _NumerologyCalculatorScreenState {
                     const SizedBox(height: 6),
                     Text(body,
                         style: const TextStyle(
-                            color: Colors.white, fontSize: 12.5, height: 1.45)),
+                            color: Colors.white, fontSize: 14, height: 1.45)),
                   ],
                 ),
               ),
@@ -903,7 +903,7 @@ extension _Widgets1 on _NumerologyCalculatorScreenState {
                           (b['interpretation'] as String?) ?? '',
                           style: const TextStyle(
                               color: Colors.white,
-                              fontSize: 12.5,
+                              fontSize: 14,
                               height: 1.45),
                         ),
                       ],

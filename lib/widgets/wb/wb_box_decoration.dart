@@ -601,7 +601,7 @@ class WBScaffold extends Scaffold {
     WBWorld? world,
     super.appBar,
     Widget? body,
-    super.floatingActionButton,
+    Widget? floatingActionButton,
     super.floatingActionButtonLocation,
     super.floatingActionButtonAnimator,
     super.persistentFooterButtons,
@@ -621,6 +621,9 @@ class WBScaffold extends Scaffold {
     super.endDrawerEnableOpenDragGesture,
     super.extendBodyBehindAppBar,
   }) : super(
+          floatingActionButton: floatingActionButton == null || world == null
+              ? floatingActionButton
+              : _WorldColors(world, floatingActionButton),
           body: body == null || backgroundColor == Colors.transparent
               ? body
               : SizedBox.expand(
@@ -856,15 +859,16 @@ class _WorldColors extends StatelessWidget {
     final theme = Theme.of(context);
     final color = theme.extension<WBCinematic>()?.palette(world).primary;
     if (color == null) return child;
+    final onColor =
+        ThemeData.estimateBrightnessForColor(color) == Brightness.dark
+            ? Colors.white
+            : Colors.black;
     return Theme(
       data: theme.copyWith(
-        colorScheme: theme.colorScheme.copyWith(
-          primary: color,
-          onPrimary:
-              ThemeData.estimateBrightnessForColor(color) == Brightness.dark
-                  ? Colors.white
-                  : Colors.black,
-        ),
+        colorScheme: theme.colorScheme
+            .copyWith(primary: color, onPrimary: onColor),
+        floatingActionButtonTheme: theme.floatingActionButtonTheme
+            .copyWith(backgroundColor: color, foregroundColor: onColor),
       ),
       child: child,
     );

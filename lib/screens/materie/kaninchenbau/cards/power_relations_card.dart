@@ -145,7 +145,7 @@ class PowerRelationsCard extends StatelessWidget {
                     r.relationType,
                     style: const TextStyle(
                       color: Color(0xFFFF8A65),
-                      fontSize: 9.5,
+                      fontSize: 12,
                       fontWeight: FontWeight.w700,
                       letterSpacing: 0.5,
                     ),
@@ -171,7 +171,7 @@ class PowerRelationsCard extends StatelessWidget {
                 maxLines: 2,
                 style: TextStyle(
                   color: Colors.white.withValues(alpha: 0.6),
-                  fontSize: 11.5,
+                  fontSize: 14,
                   height: 1.3,
                 ),
               ),

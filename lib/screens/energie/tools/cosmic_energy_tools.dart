@@ -522,7 +522,7 @@ class _BiorhythmScreenState extends State<BiorhythmScreen> {
         const SizedBox(height: 4),
         Text(sub,
             style: TextStyle(
-                color: Colors.white.withValues(alpha: 0.55), fontSize: 11.5)),
+                color: Colors.white.withValues(alpha: 0.55), fontSize: 14)),
         const SizedBox(height: 10),
         ClipRRect(
           borderRadius: BorderRadius.circular(6),

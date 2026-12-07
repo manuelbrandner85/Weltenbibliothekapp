@@ -39,7 +39,7 @@ class UrsprungModulesScreen extends StatefulWidget {
 
 class _UrsprungModulesScreenState extends State<UrsprungModulesScreen> {
   // Ursprung-Akzent: Cyan/Teal (matching world_color)
-  static const _gold = Color(0xFF00D4AA);
+  static const _gold = Color(0xFF40E8C0);
   static const _goldDim = Color(0xFF008B72);
   static const _bgBlack = Color(0xFF090705);
   static const _surface = Color(0xFF16110D);
@@ -825,7 +825,7 @@ class _BossTestCard extends StatelessWidget {
                     const SizedBox(height: 2),
                     const Text(
                       'Alle 5 Module geschafft — beweise dein Wissen!',
-                      style: TextStyle(color: Colors.white, fontSize: 12.5),
+                      style: TextStyle(color: Colors.white, fontSize: 14),
                     ),
                   ],
                 ),
@@ -850,7 +850,7 @@ class _BossTestScreen extends StatefulWidget {
 }
 
 class _BossTestScreenState extends State<_BossTestScreen> {
-  static const _gold = Color(0xFF00D4AA);
+  static const _gold = Color(0xFF40E8C0);
   final Map<int, int> _answers = {};
   bool _submitted = false;
   BossAttemptResult? _result;
@@ -995,7 +995,7 @@ class _BossTestScreenState extends State<_BossTestScreen> {
           Text(q.question,
               style: const TextStyle(
                 color: Colors.white,
-                fontSize: 14.5,
+                fontSize: 14,
                 fontWeight: FontWeight.w600,
               )),
           const SizedBox(height: 12),

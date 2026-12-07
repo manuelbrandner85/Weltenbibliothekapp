@@ -978,7 +978,7 @@ class _MentorChatScreenState extends State<MentorChatScreen>
           msg.content,
           style: TextStyle(
             color: Colors.white.withValues(alpha: 0.9),
-            fontSize: 14.5,
+            fontSize: 14,
             height: 1.5,
           ),
         ),

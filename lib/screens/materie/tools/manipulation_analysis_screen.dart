@@ -491,7 +491,7 @@ class _ManipulationAnalysisScreenState extends State<ManipulationAnalysisScreen>
   // ── Palette ────────────────────────────────────────────────────────────────
   static const _bg = Color(0xFF090A0B);
   static const _card = Color(0xFF131416);
-  static const _accent = Color(0xFFE91E63);
+  static const _accent = Color(0xFF3B82F6);
   static const _green = Color(0xFF00E676);
   static const _amber = Color(0xFFFFAB00);
   static const _red = Color(0xFFFF1744);
@@ -676,7 +676,7 @@ class _ManipulationAnalysisScreenState extends State<ManipulationAnalysisScreen>
             onPressed: () => Navigator.pop(context),
           ),
           const SizedBox(width: 4),
-          Column(
+          Expanded(child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               const Text(
@@ -694,34 +694,7 @@ class _ManipulationAnalysisScreenState extends State<ManipulationAnalysisScreen>
                     color: Colors.white.withValues(alpha: 0.45), fontSize: 14),
               ),
             ],
-          ),
-          const Spacer(),
-          Container(
-            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-            decoration: WBBoxDecoration(
-              world: WBWorld.materie,
-              color: _accent.withValues(alpha: 0.15),
-              borderRadius: BorderRadius.circular(20),
-              border: Border.all(color: _accent.withValues(alpha: 0.4)),
-            ),
-            child: const Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Icon(Icons.find_in_page_rounded,
-                    color: Color(0xFFE91E63), size: 12),
-                SizedBox(width: 5),
-                Text(
-                  'Logik',
-                  style: TextStyle(
-                    color: Color(0xFFE91E63),
-                    fontSize: 12,
-                    fontWeight: FontWeight.w700,
-                    letterSpacing: 0.5,
-                  ),
-                ),
-              ],
-            ),
-          ),
+          )),
         ],
       ),
     );

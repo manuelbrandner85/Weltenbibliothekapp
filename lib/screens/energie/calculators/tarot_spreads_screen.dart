@@ -20,7 +20,7 @@ class TarotSpreadsScreen extends StatefulWidget {
 class _TarotSpreadsScreenState extends State<TarotSpreadsScreen> {
   static const _bg = Color(0xFF070608);
   static const _surface = Color(0xFF161319);
-  static const _accent = Color(0xFF8E5AE2);
+  static const _accent = Color(0xFFA855F7);
 
   static const List<_TarotCard> _majorArcana = [
     _TarotCard(
@@ -78,12 +78,7 @@ class _TarotSpreadsScreenState extends State<TarotSpreadsScreen> {
       appBar: AppBar(
         flexibleSpace: const WBAppBarWall(world: WBWorld.energie),
         backgroundColor: _accent,
-        title: const Row(children: [
-          Text('🔮', style: TextStyle(fontSize: 20)),
-          SizedBox(width: 10),
-          Text('Tarot-Legesysteme',
-              style: TextStyle(fontWeight: FontWeight.bold, fontSize: 20)),
-        ]),
+        title: const Text('Tarot-Legesysteme'),
       ),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(16, 16, 16, 40),
@@ -231,7 +226,7 @@ class _SpreadView extends StatefulWidget {
 class _SpreadViewState extends State<_SpreadView> {
   static const _bg = Color(0xFF070608);
   static const _surface = Color(0xFF161319);
-  static const _accent = Color(0xFF8E5AE2);
+  static const _accent = Color(0xFFA855F7);
 
   List<_TarotCard> _drawn = [];
 

@@ -25,8 +25,8 @@ import '../../../widgets/wb/wb_emoji_icon.dart';
 import '../../../utils/wb_error_text.dart';
 import '../../../widgets/wb_empty_text.dart';
 
-const _kPrimary = Color(0xFF90CAF9); // Mondblau
-const _kSecondary = Color(0xFF7C4DFF); // Lila
+const _kPrimary = Color(0xFFA855F7); // Mondblau
+const _kSecondary = Color(0xFFC79AFF); // Lila
 
 // dart2js-Bug-Workaround: Named Records kompilieren nicht zuverlaessig.
 class _SignTrigon {

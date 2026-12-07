@@ -898,7 +898,7 @@ class _ModuleWorkshopTabState extends State<_ModuleWorkshopTab>
               child: OutlinedButton.icon(
                 onPressed: _generating ? null : () => _translateDraft(m),
                 icon: const Icon(Icons.translate, size: 16),
-                label: const Text('Uebersetzen'),
+                label: const Text('Übersetzen'),
                 style: OutlinedButton.styleFrom(
                   foregroundColor: Colors.amber,
                   side: BorderSide(color: Colors.amber.withValues(alpha: 0.5)),

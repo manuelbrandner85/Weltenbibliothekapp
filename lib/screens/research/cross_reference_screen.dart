@@ -25,7 +25,7 @@ class CrossReferenceScreen extends StatefulWidget {
 
 class _CrossReferenceScreenState extends State<CrossReferenceScreen> {
   static const _kHistoryKey = 'cross_ref_history_v1';
-  static const _accent = Color(0xFFE53935);
+  static const _accent = Color(0xFF3B82F6);
 
   final _searchCtrl = TextEditingController();
   CrossReferenceResult? _result;

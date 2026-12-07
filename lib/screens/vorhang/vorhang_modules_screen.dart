@@ -45,7 +45,7 @@ class VorhangModulesScreen extends StatefulWidget {
 
 class _VorhangModulesScreenState extends State<VorhangModulesScreen>
     with SingleTickerProviderStateMixin {
-  static const _gold = Color(0xFFC9A84C);
+  static const _gold = Color(0xFFE0C872);
   static const _goldDim = Color(0xFF8A7531);
   static const _bgBlack = Color(0xFF000000);
   static const _surface = Color(0xFF0F0809);
@@ -376,7 +376,7 @@ class _VorhangModulesScreenState extends State<VorhangModulesScreen>
         labelColor: _gold,
         unselectedLabelColor: Colors.white.withValues(alpha: 0.55),
         labelStyle: const TextStyle(
-          fontSize: 12.5,
+          fontSize: 14,
           fontWeight: FontWeight.w700,
           letterSpacing: 0.5,
         ),
@@ -975,7 +975,7 @@ class _BossTestCard extends StatelessWidget {
                     const SizedBox(height: 2),
                     const Text(
                       'Alle 5 Module geschafft — beweise dein Wissen!',
-                      style: TextStyle(color: Colors.white, fontSize: 12.5),
+                      style: TextStyle(color: Colors.white, fontSize: 14),
                     ),
                   ],
                 ),
@@ -1000,7 +1000,7 @@ class _BossTestScreen extends StatefulWidget {
 }
 
 class _BossTestScreenState extends State<_BossTestScreen> {
-  static const _gold = Color(0xFFC9A84C);
+  static const _gold = Color(0xFFE0C872);
   final Map<int, int> _answers = {};
   bool _submitted = false;
   BossAttemptResult? _result;
@@ -1155,7 +1155,7 @@ class _BossTestScreenState extends State<_BossTestScreen> {
             q.question,
             style: const TextStyle(
               color: Colors.white,
-              fontSize: 14.5,
+              fontSize: 14,
               fontWeight: FontWeight.w600,
             ),
           ),

@@ -23,7 +23,7 @@ class SacredSymbolsScreen extends StatefulWidget {
 class _SacredSymbolsScreenState extends State<SacredSymbolsScreen> {
   static const _bg = Color(0xFF070608);
   static const _surface = Color(0xFF1B171F);
-  static const _accent = Color(0xFFFDD835);
+  static const _accent = Color(0xFFA855F7);
 
   String _filterTradition = 'Alle';
   String _searchQuery = '';

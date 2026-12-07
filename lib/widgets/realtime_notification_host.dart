@@ -179,7 +179,7 @@ class _NotificationBannerState extends State<_NotificationBanner>
                             overflow: TextOverflow.ellipsis,
                             style: const TextStyle(
                               color: Colors.white,
-                              fontSize: 11.5,
+                              fontSize: 14,
                               height: 1.35,
                             ),
                           ),

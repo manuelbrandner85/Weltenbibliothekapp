@@ -44,8 +44,8 @@ class _VersionWatcherScreenState extends State<VersionWatcherScreen> {
     return wb?.bgVoid ?? _bgDark;
   }
 
-  static const Color _primary = Color(0xFFFF7043);
-  static const Color _accent = Color(0xFFFFD54F);
+  static const Color _primary = Color(0xFF3B82F6);
+  static const Color _accent = Color(0xFF3B82F6);
   static const Color _removed = Color(0xFFE53935);
   static const Color _added = Color(0xFF66BB6A);
   static const String _kWatchKey = 'version_watch_v1';

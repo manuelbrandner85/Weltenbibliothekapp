@@ -29,8 +29,8 @@ class MantraGuideScreen extends StatefulWidget {
 class _MantraGuideScreenState extends State<MantraGuideScreen>
     with TickerProviderStateMixin {
   late TabController _tabs;
-  static const _accent = Color(0xFF9C27B0);
-  static const _gold = Color(0xFFC9A84C);
+  static const _accent = Color(0xFFA855F7);
+  static const _gold = Color(0xFFC79AFF);
 
   @override
   void initState() {
@@ -63,7 +63,7 @@ class _MantraGuideScreenState extends State<MantraGuideScreen>
             labelColor: Colors.white,
             unselectedLabelColor: Colors.white60,
             labelStyle: const TextStyle(
-                fontSize: 11.5, fontWeight: FontWeight.w800, letterSpacing: 0),
+                fontSize: 14, fontWeight: FontWeight.w800, letterSpacing: 0),
             tabs: const [
               Tab(text: 'Start'),
               Tab(text: 'Wirkung'),
@@ -497,7 +497,7 @@ class _JourneyTabState extends State<_JourneyTab> {
                   'Mantra + ein Fokus. Steigerung von 9 auf 108 Wiederholungen '
                   'über 3 Wochen.',
                   style: TextStyle(
-                      color: Colors.white, fontSize: 12.5, height: 1.45)),
+                      color: Colors.white, fontSize: 14, height: 1.45)),
               const SizedBox(height: 8),
               LinearProgressIndicator(
                 value: completed / 21,
@@ -745,7 +745,7 @@ class _JournalTabState extends State<_JournalTab> {
               Text(note,
                   style: const TextStyle(
                       color: Colors.white,
-                      fontSize: 12.5,
+                      fontSize: 14,
                       height: 1.4,
                       fontStyle: FontStyle.italic)),
             ],
@@ -944,7 +944,7 @@ class _MantraCardState extends State<_MantraCard> {
                 ),
                 child: Text(m.beginnerExplanation,
                     style: const TextStyle(
-                        color: Colors.white, fontSize: 12.5, height: 1.55)),
+                        color: Colors.white, fontSize: 14, height: 1.55)),
               ),
               const SizedBox(height: 8),
               Wrap(

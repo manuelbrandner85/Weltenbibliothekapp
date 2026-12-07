@@ -45,7 +45,7 @@ class ArchetypeQuizScreen extends StatefulWidget {
 class _ArchetypeQuizScreenState extends State<ArchetypeQuizScreen> {
   static const _bg = Color(0xFF070608);
   static const _surface = Color(0xFF100D12);
-  static const _accent = Color(0xFF673AB7);
+  static const _accent = Color(0xFFA855F7);
 
   // 12 Archetypen-Indizes (0..11) korrespondierend zu archetypes_12.dart-Reihenfolge:
   // 0=Unschuldiger 1=Gewöhnlicher 2=Held 3=Fürsorger 4=Suchender 5=Liebender
@@ -245,12 +245,7 @@ class _ArchetypeQuizScreenState extends State<ArchetypeQuizScreen> {
       appBar: AppBar(
         flexibleSpace: const WBAppBarWall(world: WBWorld.energie),
         backgroundColor: _accent,
-        title: const Row(children: [
-          Text('🧠', style: TextStyle(fontSize: 20)),
-          SizedBox(width: 10),
-          Text('Archetypen-Quiz',
-              style: TextStyle(fontWeight: FontWeight.bold, fontSize: 20)),
-        ]),
+        title: const Text('Archetypen-Quiz'),
       ),
       body: _submitted ? _buildResult() : _buildQuiz(),
     );
@@ -360,7 +355,7 @@ class _ArchetypeQuizScreenState extends State<ArchetypeQuizScreen> {
                         style: TextStyle(
                           color:
                               _answers[i] == j ? Colors.white : Colors.white70,
-                          fontSize: 12.5,
+                          fontSize: 14,
                         )),
                   ),
                 ]),

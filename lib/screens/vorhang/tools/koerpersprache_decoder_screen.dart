@@ -11,7 +11,7 @@ import '../../../widgets/cinematic/wb_glass_app_bar.dart';
 import '../../../theme/wb_cinematic_tokens.dart';
 import '../../../widgets/wb/wb_emoji_icon.dart';
 
-const Color _kGold = Color(0xFFC9A84C);
+const Color _kGold = Color(0xFFE0C872);
 const Color _kBg = Color(0xFF000000);
 const Color _kSurface = Color(0xFF0F0809);
 

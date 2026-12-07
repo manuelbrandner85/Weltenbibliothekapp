@@ -18,8 +18,8 @@ import '../../../widgets/wb_empty_text.dart';
 //   Tab 2: Leitfäden  (6 öffentliche Guides)
 // ─────────────────────────────────────────────────────────────────────────────
 
-const _kPrimary = Color(0xFF795548); // Braun
-const _kSecondary = Color(0xFFFF7043); // Orange
+const _kPrimary = Color(0xFFA855F7); // Braun
+const _kSecondary = Color(0xFFC79AFF); // Orange
 // Legacy alias so inner widgets still compile unchanged:
 const _kDeep = _kPrimary;
 const _kDarkBg = Color(0xFF070608);

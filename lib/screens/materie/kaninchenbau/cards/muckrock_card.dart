@@ -16,7 +16,7 @@ class MuckRockCard extends StatelessWidget {
   final bool loading;
   const MuckRockCard({super.key, required this.items, required this.loading});
 
-  static const _accent = Color(0xFF8D6E63);
+  static const _accent = Color(0xFF3B82F6);
 
   @override
   Widget build(BuildContext context) {

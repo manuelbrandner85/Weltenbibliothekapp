@@ -24,7 +24,7 @@ class EventPredictorScreen extends StatefulWidget {
 
 class _EventPredictorScreenState extends State<EventPredictorScreen>
     with SingleTickerProviderStateMixin {
-  static const _accent = Color(0xFF2196F3);
+  static const _accent = Color(0xFF3B82F6);
   static const _bg = Color(0xFF0A0A0A);
 
   late final TabController _tab;
@@ -591,7 +591,7 @@ class _LiveIndicatorsTab extends StatefulWidget {
 
 class _LiveIndicatorsTabState extends State<_LiveIndicatorsTab>
     with SingleTickerProviderStateMixin {
-  static const _accent = Color(0xFF2196F3);
+  static const _accent = Color(0xFF3B82F6);
 
   late final TabController _sub;
   final _api = FreeApiService.instance;
