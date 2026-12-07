@@ -79,8 +79,8 @@ class _WorldPostsScreenState extends State<WorldPostsScreen> {
     try {
       final prefs = await SharedPreferences.getInstance();
       final posts = await _service.fetchPosts(worldType: _type);
-      final liked = await _service
-          .likedPosts([for (final p in posts) p.id]).catchError((_) => <String>{});
+      final liked = await _service.likedPosts(
+          [for (final p in posts) p.id]).catchError((_) => <String>{});
       if (!mounted) return;
       setState(() {
         _saved = (prefs.getStringList(_savedKey) ?? const []).toSet();
@@ -223,7 +223,8 @@ class _WorldPostsScreenState extends State<WorldPostsScreen> {
     if (sent) {
       WBToast.success(context, 'Danke, die Meldung ist angekommen.');
     } else {
-      WBToast.error(context, 'Die Meldung ging nicht durch. Versuch es erneut.');
+      WBToast.error(
+          context, 'Die Meldung ging nicht durch. Versuch es erneut.');
     }
   }
 
@@ -628,8 +629,7 @@ class _ComposerState extends State<_Composer> {
             const SizedBox(height: 12),
             ClipRRect(
               borderRadius: BorderRadius.circular(12),
-              child:
-                  Image.network(_photoUrl!, height: 160, fit: BoxFit.cover),
+              child: Image.network(_photoUrl!, height: 160, fit: BoxFit.cover),
             ),
           ],
           const SizedBox(height: 12),

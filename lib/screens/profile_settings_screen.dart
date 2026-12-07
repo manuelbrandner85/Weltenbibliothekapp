@@ -351,8 +351,7 @@ class _ProfileSettingsScreenState extends State<ProfileSettingsScreen> {
                         const SizedBox(height: 32),
 
                         // 📳 HAPTIC FEEDBACK EINSTELLUNGEN (NEU)
-                        _buildSectionHeader(
-                            'Vibration', Colors.orange),
+                        _buildSectionHeader('Vibration', Colors.orange),
                         const SizedBox(height: 12),
                         _buildHapticFeedbackCard(),
 
@@ -367,7 +366,8 @@ class _ProfileSettingsScreenState extends State<ProfileSettingsScreen> {
                         const SizedBox(height: 32),
 
                         // 🛡️ D3 Privacy-Mode für OSINT-Tools
-                        _buildSectionHeader('Privatsphäre', const Color(0xFF00D4AA)),
+                        _buildSectionHeader(
+                            'Privatsphäre', const Color(0xFF00D4AA)),
                         const SizedBox(height: 12),
                         const _PrivacyModeCard(),
 

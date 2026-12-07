@@ -31,9 +31,9 @@ class CommunityService {
           authorUsername: (r['author'] ?? r['username'] ?? 'Anonym').toString(),
           authorAvatar: r['author_avatar']?.toString(),
           content: r['content']?.toString() ?? '',
-          createdAt: DateTime.tryParse(r['created_at']?.toString() ?? '')
-                  ?.toLocal() ??
-              DateTime.now(),
+          createdAt:
+              DateTime.tryParse(r['created_at']?.toString() ?? '')?.toLocal() ??
+                  DateTime.now(),
           likes: (r['likes_count'] as num?)?.toInt() ?? 0,
           comments: (r['comments_count'] as num?)?.toInt() ?? 0,
           shares: (r['shares_count'] as num?)?.toInt() ?? 0,

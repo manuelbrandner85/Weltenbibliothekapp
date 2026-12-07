@@ -220,9 +220,7 @@ class _CinematicBookReaderScreenState extends State<CinematicBookReaderScreen>
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
         content: Text(
-          newState
-              ? 'Gespeichert'
-              : 'Nicht mehr gespeichert',
+          newState ? 'Gespeichert' : 'Nicht mehr gespeichert',
         ),
         backgroundColor: _palette.primary.withValues(alpha: 0.9),
         behavior: SnackBarBehavior.floating,

@@ -546,9 +546,8 @@ class _UnifiedKnowledgeTabState extends State<UnifiedKnowledgeTab>
               onPressed: () => _toggleSaved(e),
               icon: Icon(
                 saved ? Icons.bookmark : Icons.bookmark_border,
-                color: saved
-                    ? context.wb.palette(_world).primary
-                    : Colors.white38,
+                color:
+                    saved ? context.wb.palette(_world).primary : Colors.white38,
               ),
             ),
           ],

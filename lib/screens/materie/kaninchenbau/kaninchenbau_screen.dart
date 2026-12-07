@@ -1172,74 +1172,295 @@ class _KaninchenbauScreenState extends State<KaninchenbauScreen> {
   }
 
   List<KbSourceGroup> _groups(_ThreadState s) => [
-        KbSourceGroup(key: ValueKey('${s.topic} Einordnung'), title: 'Einordnung', sources: [
-KbSource('Kurz erklärt', AiInsightCard(insight: s.aiInsight, loading: s.aiLoading)),
-KbSource('Dossier', _buildDossierTab(s)),
-KbSource('Nachschlagen', DeepResearchCard(topic: s.topic)),
-KbSource('Videos', YoutubeCard(topic: s.topic)),
-]),
-        KbSourceGroup(key: ValueKey('${s.topic} Menschen'), title: 'Menschen', sources: [
-KbSource('Netzwerk', NetworkCard(nodes: s.networkNodes, edges: s.networkEdges, loading: s.networkLoading, onTapNode: _openThread, topic: s.topic, failed: s.networkFailed, onRetry: () => _retryNetwork(s))),
-KbSource('Personen', KeyPersonsCard(persons: s.keyPersons, loading: s.keyPersonsLoading, onTapPerson: _openThread), items: s.keyPersons, loading: s.keyPersonsLoading),
-KbSource('Abgeordnete', AbgeordneteCard(politicians: s.abgeordnete, loading: s.abgeordneteLoading), items: s.abgeordnete, loading: s.abgeordneteLoading),
-KbSource('Politiker weltweit', EveryPoliticianCard(items: s.everyPolitician, loading: s.everyPoliticianLoading), items: s.everyPolitician, loading: s.everyPoliticianLoading),
-]),
-        KbSourceGroup(key: ValueKey('${s.topic} Verbindungen'), title: 'Verbindungen', sources: [
-KbSource('Beziehungen', PowerRelationsCard(relations: s.powerRelations, loading: s.powerRelationsLoading), items: s.powerRelations, loading: s.powerRelationsLoading),
-KbSource('Vorstände', OcNetworkCard(items: s.ocNetwork, loading: s.ocNetworkLoading), items: s.ocNetwork, loading: s.ocNetworkLoading),
-KbSource('Beteiligungen', OpenOwnershipCard(items: s.openOwnership, loading: s.openOwnershipLoading), items: s.openOwnership, loading: s.openOwnershipLoading),
-KbSource('Einträge', LittleSisCard(items: s.littleSis, loading: s.littleSisLoading), items: s.littleSis, loading: s.littleSisLoading),
-]),
-        KbSourceGroup(key: ValueKey('${s.topic} Geld und Firmen'), title: 'Geld und Firmen', sources: [
-KbSource('Geldflüsse', MoneyFlowCard(flows: s.moneyFlows, loading: s.moneyLoading), items: s.moneyFlows, loading: s.moneyLoading),
-KbSource('Firmen', CompaniesCard(companies: s.companies, loading: s.companiesLoading), items: s.companies, loading: s.companiesLoading),
-KbSource('Offshore', OffshoreCard(entities: s.offshoreEntities, loading: s.offshoreLoading), items: s.offshoreEntities, loading: s.offshoreLoading),
-KbSource('Sanktionen', SanctionsCard(entries: s.sanctions, loading: s.sanctionsLoading), items: s.sanctions, loading: s.sanctionsLoading),
-KbSource('US-Aufträge', UsaSpendingCard(items: s.usaSpending, loading: s.usaSpendingLoading), items: s.usaSpending, loading: s.usaSpendingLoading),
-KbSource('Weltbank', WorldBankCard(items: s.worldBank, loading: s.worldBankLoading), items: s.worldBank, loading: s.worldBankLoading),
-KbSource('Haushalte', OpenSpendingCard(items: s.openSpending, loading: s.openSpendingLoading), items: s.openSpending, loading: s.openSpendingLoading),
-KbSource('Firmenskandale', CorpWatchCard(items: s.corpWatch, loading: s.corpWatchLoading), items: s.corpWatch, loading: s.corpWatchLoading),
-]),
-        KbSourceGroup(key: ValueKey('${s.topic} Politik'), title: 'Politik', sources: [
-KbSource('Lobbyregister', LobbyingCard(entries: s.lobbyEntries, loading: s.lobbyLoading), items: s.lobbyEntries, loading: s.lobbyLoading),
-KbSource('EU-Abstimmungen', EuVotesCard(votes: s.euVotes, loading: s.euVotesLoading), items: s.euVotes, loading: s.euVotesLoading),
-KbSource('US-Wahlen', FecCard(items: s.fec, loading: s.fecLoading), items: s.fec, loading: s.fecLoading),
-KbSource('US-Lobbying', OpenSecretsCard(items: s.openSecrets, loading: s.openSecretsLoading), items: s.openSecrets, loading: s.openSecretsLoading),
-]),
-        KbSourceGroup(key: ValueKey('${s.topic} Nachrichten'), title: 'Nachrichten', sources: [
-KbSource('Meldungen', RssMentionsCard(items: s.rssItems, loading: s.rssLoading), items: s.rssItems, loading: s.rssLoading),
-KbSource('Nach Datum', TimelineCard(entries: s.timelineEntries, loading: s.timelineLoading), items: s.timelineEntries, loading: s.timelineLoading),
-KbSource('Kritische Berichte', SkandaleCard(items: s.skandale, loading: s.skandaleLoading), items: s.skandale, loading: s.skandaleLoading),
-KbSource('Faktenchecks', FactCheckCard(checks: s.factChecks, loading: s.factCheckLoading), items: s.factChecks, loading: s.factCheckLoading),
-KbSource('Weltweit', GlobalImpactCard(impacts: s.globalImpacts, loading: s.globalLoading), items: s.globalImpacts, loading: s.globalLoading),
-KbSource('Wortwahl', PropagandaCard(analysis: s.propagandaAnalysis, loading: s.propagandaLoading)),
-KbSource('Medien einordnen', MediaCompassCard(points: s.compassPoints, mentioned: {for (final i in s.rssItems) if (i.source.isNotEmpty) i.source}, loading: s.compassLoading)),
-]),
-        KbSourceGroup(key: ValueKey('${s.topic} Studien und Artikel'), title: 'Studien und Artikel', sources: [
-KbSource('Alle Fächer', AcademicCard(papers: s.academicPapers, loading: s.academicLoading), items: s.academicPapers, loading: s.academicLoading),
-KbSource('Medizin', PubMedCard(papers: s.pubmedPapers, loading: s.pubmedLoading), items: s.pubmedPapers, loading: s.pubmedLoading),
-KbSource('Semantic Scholar', SemanticPapersCard(papers: s.semanticPapers, loading: s.semanticLoading), items: s.semanticPapers, loading: s.semanticLoading),
-KbSource('Guardian und CrossRef', SourcesCard(sources: s.sources, loading: s.sourcesLoading), items: s.sources, loading: s.sourcesLoading),
-]),
-        KbSourceGroup(key: ValueKey('${s.topic} Akten und Urteile'), title: 'Akten und Urteile', sources: [
-KbSource('Internet Archive', DocumentsCard(docs: s.documents, loading: s.documentsLoading), items: s.documents, loading: s.documentsLoading),
-KbSource('DocumentCloud', DocumentCloudCard(items: s.documentCloud, loading: s.documentCloudLoading), items: s.documentCloud, loading: s.documentCloudLoading),
-KbSource('WikiLeaks', WikiLeaksCard(items: s.wikiLeaks, loading: s.wikiLeaksLoading), items: s.wikiLeaks, loading: s.wikiLeaksLoading),
-KbSource('CIA', CiaCrestCard(items: s.ciaCrest, loading: s.ciaCrestLoading), items: s.ciaCrest, loading: s.ciaCrestLoading),
-KbSource('Snowden', SnowdenCard(items: s.snowden, loading: s.snowdenLoading), items: s.snowden, loading: s.snowdenLoading),
-KbSource('Behördenanfragen', MuckRockCard(items: s.muckRock, loading: s.muckRockLoading), items: s.muckRock, loading: s.muckRockLoading),
-KbSource('Menschenrechtsgericht', HudocCard(items: s.hudoc, loading: s.hudocLoading), items: s.hudoc, loading: s.hudocLoading),
-KbSource('EU-Gerichtshof', EuCuriaCard(items: s.euCuria, loading: s.euCuriaLoading), items: s.euCuria, loading: s.euCuriaLoading),
-KbSource('US-Gerichte', CourtListenerCard(items: s.courtListener, loading: s.courtListenerLoading), items: s.courtListener, loading: s.courtListenerLoading),
-KbSource('Aleph', AlephCard(documents: s.alephDocs, loading: s.alephLoading), items: s.alephDocs, loading: s.alephLoading),
-KbSource('Alte Webseiten', WaybackCard(snapshots: s.waybackSnapshots, loading: s.waybackLoading), items: s.waybackSnapshots, loading: s.waybackLoading),
-]),
-        KbSourceGroup(key: ValueKey('${s.topic} Weiterforschen'), title: 'Weiterforschen', sources: [
-KbSource('Nächste Spuren', RabbitHolePathsCard(paths: s.rabbitPaths, loading: s.rabbitLoading, onTap: _openThread), items: s.rabbitPaths, loading: s.rabbitLoading),
-KbSource('Verwandte Themen', RelatedPathsCard(topics: s.relatedTopics, loading: s.relatedLoading, onTap: _openThread), items: s.relatedTopics, loading: s.relatedLoading),
-KbSource('Benutzernamen', SherlockCard(topic: s.topic)),
-KbSource('Notizen', AnnotationsCard(topic: s.topic)),
-]),
+        KbSourceGroup(
+            key: ValueKey('${s.topic} Einordnung'),
+            title: 'Einordnung',
+            sources: [
+              KbSource('Kurz erklärt',
+                  AiInsightCard(insight: s.aiInsight, loading: s.aiLoading)),
+              KbSource('Dossier', _buildDossierTab(s)),
+              KbSource('Nachschlagen', DeepResearchCard(topic: s.topic)),
+              KbSource('Videos', YoutubeCard(topic: s.topic)),
+            ]),
+        KbSourceGroup(
+            key: ValueKey('${s.topic} Menschen'),
+            title: 'Menschen',
+            sources: [
+              KbSource(
+                  'Netzwerk',
+                  NetworkCard(
+                      nodes: s.networkNodes,
+                      edges: s.networkEdges,
+                      loading: s.networkLoading,
+                      onTapNode: _openThread,
+                      topic: s.topic,
+                      failed: s.networkFailed,
+                      onRetry: () => _retryNetwork(s))),
+              KbSource(
+                  'Personen',
+                  KeyPersonsCard(
+                      persons: s.keyPersons,
+                      loading: s.keyPersonsLoading,
+                      onTapPerson: _openThread),
+                  items: s.keyPersons,
+                  loading: s.keyPersonsLoading),
+              KbSource(
+                  'Abgeordnete',
+                  AbgeordneteCard(
+                      politicians: s.abgeordnete,
+                      loading: s.abgeordneteLoading),
+                  items: s.abgeordnete,
+                  loading: s.abgeordneteLoading),
+              KbSource(
+                  'Politiker weltweit',
+                  EveryPoliticianCard(
+                      items: s.everyPolitician,
+                      loading: s.everyPoliticianLoading),
+                  items: s.everyPolitician,
+                  loading: s.everyPoliticianLoading),
+            ]),
+        KbSourceGroup(
+            key: ValueKey('${s.topic} Verbindungen'),
+            title: 'Verbindungen',
+            sources: [
+              KbSource(
+                  'Beziehungen',
+                  PowerRelationsCard(
+                      relations: s.powerRelations,
+                      loading: s.powerRelationsLoading),
+                  items: s.powerRelations,
+                  loading: s.powerRelationsLoading),
+              KbSource(
+                  'Vorstände',
+                  OcNetworkCard(
+                      items: s.ocNetwork, loading: s.ocNetworkLoading),
+                  items: s.ocNetwork,
+                  loading: s.ocNetworkLoading),
+              KbSource(
+                  'Beteiligungen',
+                  OpenOwnershipCard(
+                      items: s.openOwnership, loading: s.openOwnershipLoading),
+                  items: s.openOwnership,
+                  loading: s.openOwnershipLoading),
+              KbSource(
+                  'Einträge',
+                  LittleSisCard(
+                      items: s.littleSis, loading: s.littleSisLoading),
+                  items: s.littleSis,
+                  loading: s.littleSisLoading),
+            ]),
+        KbSourceGroup(
+            key: ValueKey('${s.topic} Geld und Firmen'),
+            title: 'Geld und Firmen',
+            sources: [
+              KbSource('Geldflüsse',
+                  MoneyFlowCard(flows: s.moneyFlows, loading: s.moneyLoading),
+                  items: s.moneyFlows, loading: s.moneyLoading),
+              KbSource(
+                  'Firmen',
+                  CompaniesCard(
+                      companies: s.companies, loading: s.companiesLoading),
+                  items: s.companies,
+                  loading: s.companiesLoading),
+              KbSource(
+                  'Offshore',
+                  OffshoreCard(
+                      entities: s.offshoreEntities, loading: s.offshoreLoading),
+                  items: s.offshoreEntities,
+                  loading: s.offshoreLoading),
+              KbSource(
+                  'Sanktionen',
+                  SanctionsCard(
+                      entries: s.sanctions, loading: s.sanctionsLoading),
+                  items: s.sanctions,
+                  loading: s.sanctionsLoading),
+              KbSource(
+                  'US-Aufträge',
+                  UsaSpendingCard(
+                      items: s.usaSpending, loading: s.usaSpendingLoading),
+                  items: s.usaSpending,
+                  loading: s.usaSpendingLoading),
+              KbSource(
+                  'Weltbank',
+                  WorldBankCard(
+                      items: s.worldBank, loading: s.worldBankLoading),
+                  items: s.worldBank,
+                  loading: s.worldBankLoading),
+              KbSource(
+                  'Haushalte',
+                  OpenSpendingCard(
+                      items: s.openSpending, loading: s.openSpendingLoading),
+                  items: s.openSpending,
+                  loading: s.openSpendingLoading),
+              KbSource(
+                  'Firmenskandale',
+                  CorpWatchCard(
+                      items: s.corpWatch, loading: s.corpWatchLoading),
+                  items: s.corpWatch,
+                  loading: s.corpWatchLoading),
+            ]),
+        KbSourceGroup(
+            key: ValueKey('${s.topic} Politik'),
+            title: 'Politik',
+            sources: [
+              KbSource(
+                  'Lobbyregister',
+                  LobbyingCard(
+                      entries: s.lobbyEntries, loading: s.lobbyLoading),
+                  items: s.lobbyEntries,
+                  loading: s.lobbyLoading),
+              KbSource('EU-Abstimmungen',
+                  EuVotesCard(votes: s.euVotes, loading: s.euVotesLoading),
+                  items: s.euVotes, loading: s.euVotesLoading),
+              KbSource(
+                  'US-Wahlen', FecCard(items: s.fec, loading: s.fecLoading),
+                  items: s.fec, loading: s.fecLoading),
+              KbSource(
+                  'US-Lobbying',
+                  OpenSecretsCard(
+                      items: s.openSecrets, loading: s.openSecretsLoading),
+                  items: s.openSecrets,
+                  loading: s.openSecretsLoading),
+            ]),
+        KbSourceGroup(
+            key: ValueKey('${s.topic} Nachrichten'),
+            title: 'Nachrichten',
+            sources: [
+              KbSource('Meldungen',
+                  RssMentionsCard(items: s.rssItems, loading: s.rssLoading),
+                  items: s.rssItems, loading: s.rssLoading),
+              KbSource(
+                  'Nach Datum',
+                  TimelineCard(
+                      entries: s.timelineEntries, loading: s.timelineLoading),
+                  items: s.timelineEntries,
+                  loading: s.timelineLoading),
+              KbSource('Kritische Berichte',
+                  SkandaleCard(items: s.skandale, loading: s.skandaleLoading),
+                  items: s.skandale, loading: s.skandaleLoading),
+              KbSource(
+                  'Faktenchecks',
+                  FactCheckCard(
+                      checks: s.factChecks, loading: s.factCheckLoading),
+                  items: s.factChecks,
+                  loading: s.factCheckLoading),
+              KbSource(
+                  'Weltweit',
+                  GlobalImpactCard(
+                      impacts: s.globalImpacts, loading: s.globalLoading),
+                  items: s.globalImpacts,
+                  loading: s.globalLoading),
+              KbSource(
+                  'Wortwahl',
+                  PropagandaCard(
+                      analysis: s.propagandaAnalysis,
+                      loading: s.propagandaLoading)),
+              KbSource(
+                  'Medien einordnen',
+                  MediaCompassCard(
+                      points: s.compassPoints,
+                      mentioned: {
+                        for (final i in s.rssItems)
+                          if (i.source.isNotEmpty) i.source
+                      },
+                      loading: s.compassLoading)),
+            ]),
+        KbSourceGroup(
+            key: ValueKey('${s.topic} Studien und Artikel'),
+            title: 'Studien und Artikel',
+            sources: [
+              KbSource(
+                  'Alle Fächer',
+                  AcademicCard(
+                      papers: s.academicPapers, loading: s.academicLoading),
+                  items: s.academicPapers,
+                  loading: s.academicLoading),
+              KbSource('Medizin',
+                  PubMedCard(papers: s.pubmedPapers, loading: s.pubmedLoading),
+                  items: s.pubmedPapers, loading: s.pubmedLoading),
+              KbSource(
+                  'Semantic Scholar',
+                  SemanticPapersCard(
+                      papers: s.semanticPapers, loading: s.semanticLoading),
+                  items: s.semanticPapers,
+                  loading: s.semanticLoading),
+              KbSource('Guardian und CrossRef',
+                  SourcesCard(sources: s.sources, loading: s.sourcesLoading),
+                  items: s.sources, loading: s.sourcesLoading),
+            ]),
+        KbSourceGroup(
+            key: ValueKey('${s.topic} Akten und Urteile'),
+            title: 'Akten und Urteile',
+            sources: [
+              KbSource('Internet Archive',
+                  DocumentsCard(docs: s.documents, loading: s.documentsLoading),
+                  items: s.documents, loading: s.documentsLoading),
+              KbSource(
+                  'DocumentCloud',
+                  DocumentCloudCard(
+                      items: s.documentCloud, loading: s.documentCloudLoading),
+                  items: s.documentCloud,
+                  loading: s.documentCloudLoading),
+              KbSource(
+                  'WikiLeaks',
+                  WikiLeaksCard(
+                      items: s.wikiLeaks, loading: s.wikiLeaksLoading),
+                  items: s.wikiLeaks,
+                  loading: s.wikiLeaksLoading),
+              KbSource('CIA',
+                  CiaCrestCard(items: s.ciaCrest, loading: s.ciaCrestLoading),
+                  items: s.ciaCrest, loading: s.ciaCrestLoading),
+              KbSource('Snowden',
+                  SnowdenCard(items: s.snowden, loading: s.snowdenLoading),
+                  items: s.snowden, loading: s.snowdenLoading),
+              KbSource('Behördenanfragen',
+                  MuckRockCard(items: s.muckRock, loading: s.muckRockLoading),
+                  items: s.muckRock, loading: s.muckRockLoading),
+              KbSource('Menschenrechtsgericht',
+                  HudocCard(items: s.hudoc, loading: s.hudocLoading),
+                  items: s.hudoc, loading: s.hudocLoading),
+              KbSource('EU-Gerichtshof',
+                  EuCuriaCard(items: s.euCuria, loading: s.euCuriaLoading),
+                  items: s.euCuria, loading: s.euCuriaLoading),
+              KbSource(
+                  'US-Gerichte',
+                  CourtListenerCard(
+                      items: s.courtListener, loading: s.courtListenerLoading),
+                  items: s.courtListener,
+                  loading: s.courtListenerLoading),
+              KbSource('Aleph',
+                  AlephCard(documents: s.alephDocs, loading: s.alephLoading),
+                  items: s.alephDocs, loading: s.alephLoading),
+              KbSource(
+                  'Alte Webseiten',
+                  WaybackCard(
+                      snapshots: s.waybackSnapshots, loading: s.waybackLoading),
+                  items: s.waybackSnapshots,
+                  loading: s.waybackLoading),
+            ]),
+        KbSourceGroup(
+            key: ValueKey('${s.topic} Weiterforschen'),
+            title: 'Weiterforschen',
+            sources: [
+              KbSource(
+                  'Nächste Spuren',
+                  RabbitHolePathsCard(
+                      paths: s.rabbitPaths,
+                      loading: s.rabbitLoading,
+                      onTap: _openThread),
+                  items: s.rabbitPaths,
+                  loading: s.rabbitLoading),
+              KbSource(
+                  'Verwandte Themen',
+                  RelatedPathsCard(
+                      topics: s.relatedTopics,
+                      loading: s.relatedLoading,
+                      onTap: _openThread),
+                  items: s.relatedTopics,
+                  loading: s.relatedLoading),
+              KbSource('Benutzernamen', SherlockCard(topic: s.topic)),
+              KbSource('Notizen', AnnotationsCard(topic: s.topic)),
+            ]),
       ];
 
   Widget _buildScrollContent(_ThreadState s) {
@@ -1347,9 +1568,14 @@ KbSource('Notizen', AnnotationsCard(topic: s.topic)),
           const Text('Selbst nachprüfen', style: _groupTitle),
           tool(Icons.hub_outlined, 'Machtnetz', 'Verbindungen zu ${s.topic}',
               PowerNetworkExplorerScreen(query: s.topic)),
-          tool(Icons.science_outlined, 'Studien prüfen',
-              'Was die Forschung dazu sagt', StudyAnalystScreen(query: s.topic)),
-          tool(Icons.insights_outlined, 'Medien-Ton',
+          tool(
+              Icons.science_outlined,
+              'Studien prüfen',
+              'Was die Forschung dazu sagt',
+              StudyAnalystScreen(query: s.topic)),
+          tool(
+              Icons.insights_outlined,
+              'Medien-Ton',
               'Wie die Weltpresse darüber schreibt',
               GdeltToneScreen(query: s.topic)),
           tool(Icons.build_outlined, 'Alle Werkzeuge',
@@ -1363,7 +1589,6 @@ KbSource('Notizen', AnnotationsCard(topic: s.topic)),
         delay: Duration(milliseconds: ms),
         child: child,
       );
-
 }
 
 // ═══════════════════════════════════════════════════════════════════════════

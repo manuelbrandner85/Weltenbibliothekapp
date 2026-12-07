@@ -242,8 +242,7 @@ class _CommentSheetState extends State<_CommentSheet> {
                   ? const WBLoading()
                   : _comments.isEmpty
                       ? const Center(
-                          child: WBEmptyText(
-                              'Noch keine Kommentare.',
+                          child: WBEmptyText('Noch keine Kommentare.',
                               textAlign: TextAlign.center,
                               style: TextStyle(color: Colors.white38)))
                       : ListView.builder(

@@ -436,7 +436,6 @@ BEWEISE: Unabhängigkeitserklärung 4. Juli 1776 (Originalurkunde in Washington 
     ],
   ),
 
-
   MaterieLocationDetail(
     name: 'Erster Weltkrieg Beginn',
     description:
@@ -2381,7 +2380,6 @@ Bohemian Grove ist ein okkultes Elite-Ritual-Zentrum, wo die Mächtigsten der We
 
   // UFO-Hotspots
 
-
   // Deep State
   MaterieLocationDetail(
     name: 'Pentagon - Arlington',
@@ -2757,7 +2755,6 @@ CERN experimentiert mit gefährlichen Technologien, die das Universum bedrohen k
 
   // ⚔️ KRIEGE & KONFLIKTE (10+ neue Marker)
 
-
   MaterieLocationDetail(
     name: 'Pearl Harbor Angriff - Hawaii',
     description:
@@ -2804,8 +2801,6 @@ Roosevelt wusste von Angriff, ließ ihn geschehen um USA in Krieg zu ziehen: 1) 
       'Gordon Prange: "At Dawn We Slept" (1981) - 873 Seiten, Standardwerk',
     ],
   ),
-
-
 
   // 🌍 GEOPOLITIK & MACHTKÄMPFE (15+ neue Marker)
 
@@ -2858,9 +2853,7 @@ Schattenregierung: Die echten Machthaber treffen sich bei Bilderberg - nicht bei
     ],
   ),
 
-
   // 🔥 KATASTROPHEN & MYSTERIEN (20 neue Marker)
-
 
   MaterieLocationDetail(
     name: 'Bermuda-Dreieck - Atlantik',
@@ -2968,7 +2961,6 @@ Schattenregierung: Die echten Machthaber treffen sich bei Bilderberg - nicht bei
       'Al Bielek Testimonies (1980s-1990s)',
     ],
   ),
-
 
   // 🏛️ ANTIKE MYSTERIEN (15 neue Marker)
 
