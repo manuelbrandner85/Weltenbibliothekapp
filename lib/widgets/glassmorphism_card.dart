@@ -1,3 +1,4 @@
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:flutter/material.dart';
 import 'dart:ui';
 
@@ -32,7 +33,7 @@ class GlassmorphismCard extends StatelessWidget {
         filter: ImageFilter.blur(sigmaX: blur, sigmaY: blur),
         child: Container(
           padding: padding ?? const EdgeInsets.all(16),
-          decoration: BoxDecoration(
+          decoration: WBBoxDecoration(
             gradient: gradientColors != null
                 ? LinearGradient(
                     colors: gradientColors!,

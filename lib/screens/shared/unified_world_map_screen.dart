@@ -6,6 +6,7 @@
 // opens it with its own layer active by default; the others can be toggled on
 // to compare across worlds.
 
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -89,7 +90,7 @@ class _UnifiedWorldMapScreenState extends State<UnifiedWorldMapScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    return WBScaffold(
       backgroundColor: const Color(0xFF04060A),
       appBar: AppBar(
         backgroundColor: const Color(0xFF04060A),
@@ -168,7 +169,7 @@ class _UnifiedWorldMapScreenState extends State<UnifiedWorldMapScreen> {
           child: AnimatedContainer(
             duration: const Duration(milliseconds: 200),
             padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-            decoration: BoxDecoration(
+            decoration: WBBoxDecoration(
               borderRadius: BorderRadius.circular(22),
               color: active
                   ? layer.color.withValues(alpha: 0.22)
@@ -212,7 +213,7 @@ class _UnifiedWorldMapScreenState extends State<UnifiedWorldMapScreen> {
       right: 16,
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
-        decoration: BoxDecoration(
+        decoration: WBBoxDecoration(
           color: Colors.black.withValues(alpha: 0.65),
           borderRadius: BorderRadius.circular(20),
           border: Border.all(color: _accent.withValues(alpha: 0.4)),

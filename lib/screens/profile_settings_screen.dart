@@ -1,3 +1,4 @@
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/foundation.dart' show kDebugMode, debugPrint;
 import 'package:url_launcher/url_launcher.dart';
@@ -255,7 +256,7 @@ class _ProfileSettingsScreenState extends State<ProfileSettingsScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    return WBScaffold(
       backgroundColor: const Color(0xFF000004),
       appBar: const WBGlassAppBar(
         title: 'Profil-Einstellungen',
@@ -375,7 +376,7 @@ class _ProfileSettingsScreenState extends State<ProfileSettingsScreen> {
   /// v117: Konto-Verwaltung -- Einspruch gegen Sperre + Selbst-Loeschung.
   Widget _buildAccountCard() {
     return Container(
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(
         color: const Color(0xFF12101C),
         borderRadius: BorderRadius.circular(16),
         border: Border.all(color: Colors.redAccent.withValues(alpha: 0.25)),
@@ -477,7 +478,7 @@ class _ProfileSettingsScreenState extends State<ProfileSettingsScreen> {
               const SizedBox(height: 14),
               Container(
                 padding: const EdgeInsets.all(10),
-                decoration: BoxDecoration(
+                decoration: WBBoxDecoration(
                   color: Colors.amber.withValues(alpha: 0.08),
                   borderRadius: BorderRadius.circular(8),
                   border:
@@ -596,7 +597,7 @@ class _ProfileSettingsScreenState extends State<ProfileSettingsScreen> {
 
     return Container(
       padding: const EdgeInsets.all(20),
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(
         gradient: LinearGradient(
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
@@ -850,7 +851,7 @@ class _ProfileSettingsScreenState extends State<ProfileSettingsScreen> {
   Widget _buildMaterieProfileCard() {
     return Container(
       padding: const EdgeInsets.all(20),
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(
         gradient: LinearGradient(
           colors: [
             WbDesign.materieBlue.withValues(alpha: 0.1),
@@ -1038,7 +1039,7 @@ class _ProfileSettingsScreenState extends State<ProfileSettingsScreen> {
 
     return Container(
       padding: const EdgeInsets.all(20),
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(
         gradient: LinearGradient(
           colors: [
             WbDesign.energiePurple.withValues(alpha: 0.1),
@@ -1252,7 +1253,7 @@ class _ProfileSettingsScreenState extends State<ProfileSettingsScreen> {
   }) {
     return Container(
       padding: const EdgeInsets.all(24),
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(
         color: Colors.white.withValues(alpha: 0.03),
         borderRadius: BorderRadius.circular(16),
         border: Border.all(
@@ -1304,7 +1305,7 @@ class _ProfileSettingsScreenState extends State<ProfileSettingsScreen> {
   Widget _buildPrivacyNotice() {
     return Container(
       padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(
         color: Colors.white.withValues(alpha: 0.03),
         borderRadius: BorderRadius.circular(12),
         border: Border.all(
@@ -1343,7 +1344,7 @@ class _ProfileSettingsScreenState extends State<ProfileSettingsScreen> {
   Widget _buildCloudSyncCard() {
     return Container(
       padding: const EdgeInsets.all(20),
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(
         gradient: LinearGradient(
           colors: [
             Colors.cyan.withValues(alpha: 0.1),
@@ -1564,7 +1565,7 @@ class _ProfileSettingsScreenState extends State<ProfileSettingsScreen> {
 
         return Container(
           padding: const EdgeInsets.all(20),
-          decoration: BoxDecoration(
+          decoration: WBBoxDecoration(
             gradient: LinearGradient(
               colors: [
                 Colors.orange.withValues(alpha: 0.1),
@@ -1737,7 +1738,7 @@ class _ProfileSettingsScreenState extends State<ProfileSettingsScreen> {
       borderRadius: BorderRadius.circular(8),
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-        decoration: BoxDecoration(
+        decoration: WBBoxDecoration(
           color: color.withValues(alpha: 0.2),
           borderRadius: BorderRadius.circular(8),
           border: Border.all(
@@ -1781,7 +1782,7 @@ class _ProfileSettingsScreenState extends State<ProfileSettingsScreen> {
       },
       child: Container(
         padding: const EdgeInsets.all(16),
-        decoration: BoxDecoration(
+        decoration: WBBoxDecoration(
           gradient: LinearGradient(
             colors: unlocked
                 ? [gold.withValues(alpha: 0.25), gold.withValues(alpha: 0.08)]
@@ -1860,7 +1861,7 @@ class _ProfileSettingsScreenState extends State<ProfileSettingsScreen> {
     const teal = Color(0xFF26A69A);
     return Container(
       padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(
         gradient: LinearGradient(
           colors: [teal.withValues(alpha: 0.18), teal.withValues(alpha: 0.06)],
           begin: Alignment.topLeft,
@@ -2006,7 +2007,7 @@ class _PrivacyModeCardState extends State<_PrivacyModeCard> {
     }
     final enabled = PrivacyModeService.instance.enabled;
     return Container(
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(
         color: const Color(0xFF12121E),
         borderRadius: BorderRadius.circular(14),
         border: Border.all(

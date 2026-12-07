@@ -1,3 +1,4 @@
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:flutter/material.dart';
 
 /// Follow-Up Questions Widget
@@ -80,7 +81,7 @@ class FollowUpQuestionsWidget extends StatelessWidget {
             horizontal: 12,
             vertical: 12,
           ),
-          decoration: BoxDecoration(
+          decoration: WBBoxDecoration(
             color: Colors.blue.withValues(alpha: 0.1),
             border: Border.all(
               color: Colors.blue.withValues(alpha: 0.3),
@@ -129,7 +130,7 @@ class QuerySuggestionsWidget extends StatelessWidget {
     if (suggestions.isEmpty) return const SizedBox.shrink();
 
     return Container(
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(
         color: const Color(0xFF1A1A1A),
         border: Border.all(
           color: Colors.grey[800]!,

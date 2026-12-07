@@ -1,3 +1,4 @@
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:flutter/material.dart';
 
 /// V5: Tägliche Praxis-Challenge.
@@ -69,7 +70,7 @@ class _DailyPracticeCardState extends State<DailyPracticeCard> {
     final accent = widget.accent;
     return Container(
       padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(
         gradient: LinearGradient(
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,

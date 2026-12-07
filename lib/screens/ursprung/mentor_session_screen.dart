@@ -15,6 +15,7 @@
 ///   - MentorSessionModel  fuer Avatar-Zustand
 library;
 
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:async';
 import 'dart:math' as math;
 
@@ -399,7 +400,7 @@ class _MentorSessionScreenState extends State<MentorSessionScreen>
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    return WBScaffold(world: WBWorld.ursprung, 
       backgroundColor: _bg,
       body: SafeArea(
         child: Column(
@@ -664,7 +665,7 @@ class _MentorSessionScreenState extends State<MentorSessionScreen>
                           horizontal: 12,
                           vertical: 8,
                         ),
-                        decoration: BoxDecoration(
+                        decoration: WBBoxDecoration(world: WBWorld.ursprung, 
                           color: isUser
                               ? Colors.white.withValues(alpha: 0.08)
                               : _accent.withValues(alpha: 0.1),

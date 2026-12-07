@@ -1255,7 +1255,7 @@ class _GodModeTabState extends State<_GodModeTab>
         padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 10),
         constraints:
             BoxConstraints(maxWidth: MediaQuery.of(context).size.width * 0.78),
-        decoration: BoxDecoration(
+        decoration: WBBoxDecoration(
           color: isUser ? _a.withValues(alpha: 0.30) : const Color(0xFF15151F),
           borderRadius: BorderRadius.only(
             topLeft: const Radius.circular(14),
@@ -1297,7 +1297,7 @@ class _GodModeTabState extends State<_GodModeTab>
       child: Container(
         margin: const EdgeInsets.symmetric(vertical: 5),
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
-        decoration: BoxDecoration(
+        decoration: WBBoxDecoration(
           color: const Color(0xFF15151F),
           borderRadius: BorderRadius.circular(14),
           border: Border.all(color: Colors.white10),
@@ -1320,7 +1320,7 @@ class _GodModeTabState extends State<_GodModeTab>
     return Container(
       margin: const EdgeInsets.fromLTRB(12, 4, 12, 4),
       padding: const EdgeInsets.all(13),
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(
         color: _a.withValues(alpha: 0.12),
         borderRadius: BorderRadius.circular(14),
         border: Border.all(color: _ab.withValues(alpha: 0.5)),
@@ -1503,7 +1503,7 @@ class _GodModeTabState extends State<_GodModeTab>
                 child: Container(
                   alignment: Alignment.center,
                   padding: const EdgeInsets.symmetric(horizontal: 10),
-                  decoration: BoxDecoration(
+                  decoration: WBBoxDecoration(
                     color: Colors.white.withValues(alpha: 0.05),
                     borderRadius: BorderRadius.circular(14),
                     border: Border.all(color: Colors.white12),
@@ -1664,7 +1664,7 @@ class _GodModeTabState extends State<_GodModeTab>
               child: Container(
                 alignment: Alignment.center,
                 padding: const EdgeInsets.symmetric(horizontal: 10),
-                decoration: BoxDecoration(
+                decoration: WBBoxDecoration(
                   color: sel
                       ? _ab.withValues(alpha: 0.18)
                       : Colors.white.withValues(alpha: 0.04),
@@ -1703,7 +1703,7 @@ class _GodModeTabState extends State<_GodModeTab>
   Widget _buildLearnedBanner() {
     return Container(
       padding: const EdgeInsets.all(11),
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(
         color: Colors.tealAccent.withValues(alpha: 0.07),
         borderRadius: BorderRadius.circular(12),
         border: Border.all(color: Colors.tealAccent.withValues(alpha: 0.25)),
@@ -1764,7 +1764,7 @@ class _GodModeTabState extends State<_GodModeTab>
               child: Container(
                 alignment: Alignment.center,
                 padding: const EdgeInsets.symmetric(horizontal: 12),
-                decoration: BoxDecoration(
+                decoration: WBBoxDecoration(
                   color: sel
                       ? _ab.withValues(alpha: 0.18)
                       : Colors.white.withValues(alpha: 0.04),
@@ -1804,7 +1804,7 @@ class _GodModeTabState extends State<_GodModeTab>
               child: Container(
                 alignment: Alignment.center,
                 padding: const EdgeInsets.symmetric(horizontal: 12),
-                decoration: BoxDecoration(
+                decoration: WBBoxDecoration(
                   color: sel
                       ? _ab.withValues(alpha: 0.18)
                       : Colors.white.withValues(alpha: 0.04),
@@ -1828,7 +1828,7 @@ class _GodModeTabState extends State<_GodModeTab>
     return Container(
       margin: const EdgeInsets.only(top: 12),
       padding: const EdgeInsets.all(14),
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(
         color: Colors.white.withValues(alpha: 0.04),
         borderRadius: BorderRadius.circular(14),
         border: Border.all(color: Color(t.colorValue).withValues(alpha: 0.30)),
@@ -1889,7 +1889,7 @@ class _GodModeTabState extends State<_GodModeTab>
           const SizedBox(height: 8),
           Container(
             padding: const EdgeInsets.all(9),
-            decoration: BoxDecoration(
+            decoration: WBBoxDecoration(
               color: Colors.white.withValues(alpha: 0.03),
               borderRadius: BorderRadius.circular(9),
               border: Border(
@@ -2044,7 +2044,7 @@ class _GodModeTabState extends State<_GodModeTab>
     return Container(
       margin: const EdgeInsets.only(bottom: 9),
       padding: const EdgeInsets.fromLTRB(13, 11, 8, 11),
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(
         color: const Color(0xFF12121E),
         borderRadius: BorderRadius.circular(12),
         border: Border.all(color: Colors.white10),
@@ -2289,7 +2289,7 @@ class _GodModeTabState extends State<_GodModeTab>
     return Container(
       margin: const EdgeInsets.only(bottom: 12),
       padding: const EdgeInsets.all(13),
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(
         color: Colors.red.withValues(alpha: 0.06),
         borderRadius: BorderRadius.circular(12),
         border: Border.all(color: Colors.red.withValues(alpha: 0.22)),
@@ -2370,7 +2370,7 @@ class _GodModeTabState extends State<_GodModeTab>
     return Container(
       margin: const EdgeInsets.only(bottom: 12),
       padding: const EdgeInsets.all(13),
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(
         color: Colors.white.withValues(alpha: 0.04),
         borderRadius: BorderRadius.circular(12),
         border: Border.all(color: Colors.white10),
@@ -2453,7 +2453,7 @@ class _GodModeTabState extends State<_GodModeTab>
     return Container(
       margin: const EdgeInsets.only(bottom: 12),
       padding: const EdgeInsets.all(13),
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(
         gradient: LinearGradient(
           colors: [
             _a.withValues(alpha: 0.16),
@@ -2524,7 +2524,7 @@ class _GodModeTabState extends State<_GodModeTab>
     return Container(
       margin: const EdgeInsets.only(bottom: 12),
       padding: const EdgeInsets.all(12),
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(
         color: Colors.white.withValues(alpha: 0.04),
         borderRadius: BorderRadius.circular(12),
         border: Border.all(color: Colors.white10),
@@ -2553,7 +2553,7 @@ class _GodModeTabState extends State<_GodModeTab>
               final c = on ? Colors.greenAccent : Colors.white24;
               return Container(
                 padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-                decoration: BoxDecoration(
+                decoration: WBBoxDecoration(
                   color: c.withValues(alpha: 0.15),
                   borderRadius: BorderRadius.circular(8),
                   border: Border.all(color: c.withValues(alpha: 0.4)),
@@ -2594,7 +2594,7 @@ class _GodModeTabState extends State<_GodModeTab>
               child: Container(
                 margin: const EdgeInsets.only(bottom: 6),
                 padding: const EdgeInsets.all(10),
-                decoration: BoxDecoration(
+                decoration: WBBoxDecoration(
                   color: Colors.white.withValues(alpha: 0.04),
                   borderRadius: BorderRadius.circular(10),
                   border: Border.all(color: Colors.white10),
@@ -2666,7 +2666,7 @@ class _GodModeTabState extends State<_GodModeTab>
               child: Container(
                 alignment: Alignment.center,
                 padding: const EdgeInsets.symmetric(horizontal: 12),
-                decoration: BoxDecoration(
+                decoration: WBBoxDecoration(
                   color: sel
                       ? _ab.withValues(alpha: 0.18)
                       : Colors.white.withValues(alpha: 0.04),
@@ -2885,7 +2885,7 @@ class _GodModeTabState extends State<_GodModeTab>
       child: Container(
         margin: const EdgeInsets.only(bottom: 10),
         padding: const EdgeInsets.all(13),
-        decoration: BoxDecoration(
+        decoration: WBBoxDecoration(
           color: const Color(0xFF12121E),
           borderRadius: BorderRadius.circular(14),
           border: Border.all(color: Colors.white10),
@@ -3133,7 +3133,7 @@ class _GodModeTabState extends State<_GodModeTab>
               const SizedBox(height: 14),
               Container(
                 padding: const EdgeInsets.all(11),
-                decoration: BoxDecoration(
+                decoration: WBBoxDecoration(
                   color: Colors.red.withValues(alpha: 0.08),
                   borderRadius: BorderRadius.circular(10),
                   border: Border.all(color: Colors.red.withValues(alpha: 0.25)),
@@ -3319,7 +3319,7 @@ class _GodModeTabState extends State<_GodModeTab>
     final c = Color(t.colorValue);
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(
         color: c.withValues(alpha: 0.16),
         borderRadius: BorderRadius.circular(8),
         border: Border.all(color: c.withValues(alpha: 0.4)),
@@ -3332,7 +3332,7 @@ class _GodModeTabState extends State<_GodModeTab>
 
   Widget _miniBadge(String label, Color border) => Container(
         padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 3),
-        decoration: BoxDecoration(
+        decoration: WBBoxDecoration(
           color: Colors.white.withValues(alpha: 0.05),
           borderRadius: BorderRadius.circular(7),
           border: Border.all(color: border),
@@ -3374,7 +3374,7 @@ class _GodModeTabState extends State<_GodModeTab>
 
   Widget _card({required Widget child}) => Container(
         padding: const EdgeInsets.all(16),
-        decoration: BoxDecoration(
+        decoration: WBBoxDecoration(
           color: const Color(0xFF12121E),
           borderRadius: BorderRadius.circular(16),
           border: Border.all(color: Colors.white.withValues(alpha: 0.06)),
@@ -3384,7 +3384,7 @@ class _GodModeTabState extends State<_GodModeTab>
 
   Widget _infoBox(String text) => Container(
         padding: const EdgeInsets.all(12),
-        decoration: BoxDecoration(
+        decoration: WBBoxDecoration(
           color: _a.withValues(alpha: 0.08),
           borderRadius: BorderRadius.circular(12),
           border: Border.all(color: _a.withValues(alpha: 0.2)),

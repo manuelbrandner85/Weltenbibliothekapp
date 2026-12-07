@@ -1,6 +1,7 @@
 // Birthstone-Matcher: Kristall-Empfehlungen aus Geburtsmonat,
 // Sternzeichen UND Lebenszahl. Bereich K4.
 
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:ui';
 
 import 'package:flutter/material.dart';
@@ -94,7 +95,7 @@ class _BirthstoneMatcherScreenState extends State<BirthstoneMatcherScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    return WBScaffold(world: WBWorld.energie, 
       backgroundColor: const Color(0xFF06040F),
       extendBodyBehindAppBar: true,
       appBar: const WBGlassAppBar(
@@ -179,7 +180,7 @@ class _BirthstoneMatcherScreenState extends State<BirthstoneMatcherScreen> {
       children: [
         Container(
           padding: const EdgeInsets.all(14),
-          decoration: BoxDecoration(
+          decoration: WBBoxDecoration(world: WBWorld.energie, 
             color: _accent.withValues(alpha: 0.12),
             borderRadius: BorderRadius.circular(14),
             border: Border.all(color: _accent.withValues(alpha: 0.4)),
@@ -238,7 +239,7 @@ class _BirthstoneMatcherScreenState extends State<BirthstoneMatcherScreen> {
           filter: ImageFilter.blur(sigmaX: 12, sigmaY: 12),
           child: Container(
             padding: const EdgeInsets.all(14),
-            decoration: BoxDecoration(
+            decoration: WBBoxDecoration(world: WBWorld.energie, 
               gradient: LinearGradient(
                 colors: [
                   c.displayColor.withValues(alpha: 0.22),
@@ -359,7 +360,7 @@ class _BirthstoneMatcherScreenState extends State<BirthstoneMatcherScreen> {
 
   Widget _matchPill(String label) => Container(
         padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-        decoration: BoxDecoration(
+        decoration: WBBoxDecoration(world: WBWorld.energie, 
           color: const Color(0xFF66BB6A).withValues(alpha: 0.18),
           borderRadius: BorderRadius.circular(10),
           border:

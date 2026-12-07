@@ -1,3 +1,4 @@
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -82,6 +83,7 @@ class _VorhangWorldScreenState extends ConsumerState<VorhangWorldScreen>
 
   @override
   Widget build(BuildContext context) {
+    WBMaterialImages.current = WBWorld.vorhang;
     final adminState = ref.watch(adminStateProvider('vorhang'));
 
     final tabs = [
@@ -98,7 +100,7 @@ class _VorhangWorldScreenState extends ConsumerState<VorhangWorldScreen>
 
     return Theme(
       data: WbDesign.themeFor(context, 'vorhang'),
-      child: Scaffold(
+      child: WBScaffold(world: WBWorld.vorhang, 
         extendBody: true,
         backgroundColor: const Color(0xFF000000),
         appBar: WBGlassAppBar(

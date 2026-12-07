@@ -1,3 +1,4 @@
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:flutter/material.dart';
 // OpenClaw v2.0
 import 'package:flutter/foundation.dart';
@@ -142,7 +143,7 @@ class _NotificationSettingsScreenState
       );
     }
 
-    return Scaffold(
+    return WBScaffold(
       backgroundColor: const Color(0xFF000004),
       appBar: WBGlassAppBar(
         title: 'Benachrichtigungen',

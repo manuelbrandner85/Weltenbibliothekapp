@@ -4,6 +4,7 @@
 /// Zeigt chronologische Abfolge von Ereignissen mit Kontext und Quellen
 library;
 
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
@@ -241,7 +242,7 @@ class _TimelineVisualisierungWidgetState
       },
       child: Container(
         padding: const EdgeInsets.all(16),
-        decoration: BoxDecoration(
+        decoration: WBBoxDecoration(
           color: Colors.black.withValues(alpha: 0.5),
           borderRadius: BorderRadius.circular(12),
           border: Border.all(

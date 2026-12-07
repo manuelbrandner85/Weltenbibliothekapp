@@ -2,6 +2,7 @@
 /// Professional error handling with retry functionality
 library;
 
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:flutter/material.dart';
 
 class ErrorDisplayWidget extends StatelessWidget {
@@ -132,7 +133,7 @@ class ErrorDisplayWidget extends StatelessWidget {
               const SizedBox(height: 16),
               Container(
                 padding: const EdgeInsets.all(12),
-                decoration: BoxDecoration(
+                decoration: WBBoxDecoration(
                   color: Colors.orange.withValues(alpha: 0.1),
                   borderRadius: BorderRadius.circular(8),
                   border: Border.all(

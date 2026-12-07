@@ -1,3 +1,4 @@
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
@@ -298,7 +299,7 @@ class _GuildChallengeScreenState extends State<GuildChallengeScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    return WBScaffold(
       backgroundColor: _bg,
       appBar: AppBar(
         backgroundColor: _card,
@@ -398,7 +399,7 @@ class _GuildChallengeScreenState extends State<GuildChallengeScreen> {
             Container(
               width: double.infinity,
               padding: const EdgeInsets.all(20),
-              decoration: BoxDecoration(
+              decoration: WBBoxDecoration(
                 color: _card,
                 borderRadius: BorderRadius.circular(16),
                 border: Border.all(color: typeColor.withAlpha(80)),
@@ -412,7 +413,7 @@ class _GuildChallengeScreenState extends State<GuildChallengeScreen> {
                       Container(
                         padding: const EdgeInsets.symmetric(
                             horizontal: 10, vertical: 5),
-                        decoration: BoxDecoration(
+                        decoration: WBBoxDecoration(
                           color: typeColor.withAlpha(40),
                           borderRadius: BorderRadius.circular(20),
                           border: Border.all(color: typeColor.withAlpha(120)),
@@ -438,7 +439,7 @@ class _GuildChallengeScreenState extends State<GuildChallengeScreen> {
                       Container(
                         padding: const EdgeInsets.symmetric(
                             horizontal: 10, vertical: 5),
-                        decoration: BoxDecoration(
+                        decoration: WBBoxDecoration(
                           color: const Color(0xFFF9A825).withAlpha(30),
                           borderRadius: BorderRadius.circular(20),
                           border: Border.all(
@@ -535,7 +536,7 @@ class _GuildChallengeScreenState extends State<GuildChallengeScreen> {
             Container(
               width: double.infinity,
               padding: const EdgeInsets.all(16),
-              decoration: BoxDecoration(
+              decoration: WBBoxDecoration(
                 color: _card,
                 borderRadius: BorderRadius.circular(14),
                 border: myCompleted
@@ -561,7 +562,7 @@ class _GuildChallengeScreenState extends State<GuildChallengeScreen> {
                         Container(
                           padding: const EdgeInsets.symmetric(
                               horizontal: 8, vertical: 3),
-                          decoration: BoxDecoration(
+                          decoration: WBBoxDecoration(
                             color: const Color(0xFF4CAF50).withAlpha(40),
                             borderRadius: BorderRadius.circular(12),
                             border: Border.all(
@@ -668,7 +669,7 @@ class _GuildChallengeScreenState extends State<GuildChallengeScreen> {
     return Container(
       margin: const EdgeInsets.only(bottom: 8),
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(
         color: _card,
         borderRadius: BorderRadius.circular(12),
         border: isMe ? Border.all(color: _accent.withAlpha(100)) : null,

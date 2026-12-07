@@ -10,6 +10,7 @@
 // Heute-Wert prominent mit Energie-Empfehlung (Was tun heute?).
 // Mond-Phase als zusätzliches Overlay (subtile Welle).
 
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:math' as math;
 import 'dart:ui';
 
@@ -224,7 +225,7 @@ class _BiorhythmChartScreenState extends State<BiorhythmChartScreen>
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    return WBScaffold(world: WBWorld.energie, 
       backgroundColor: _bg(context),
       extendBodyBehindAppBar: true,
       appBar: WBGlassAppBar(
@@ -304,7 +305,7 @@ class _BiorhythmChartScreenState extends State<BiorhythmChartScreen>
         filter: ImageFilter.blur(sigmaX: 10, sigmaY: 10),
         child: Container(
           padding: const EdgeInsets.all(14),
-          decoration: BoxDecoration(
+          decoration: WBBoxDecoration(world: WBWorld.energie, 
             color: Colors.white.withValues(alpha: 0.05),
             borderRadius: BorderRadius.circular(16),
             border: Border.all(color: Colors.white.withValues(alpha: 0.08)),
@@ -363,7 +364,7 @@ class _BiorhythmChartScreenState extends State<BiorhythmChartScreen>
         filter: ImageFilter.blur(sigmaX: 10, sigmaY: 10),
         child: Container(
           padding: const EdgeInsets.all(14),
-          decoration: BoxDecoration(
+          decoration: WBBoxDecoration(world: WBWorld.energie, 
             gradient: LinearGradient(
               colors: [
                 _primary.withValues(alpha: 0.2),
@@ -549,7 +550,7 @@ class _BiorhythmChartScreenState extends State<BiorhythmChartScreen>
                   horizontal: 10,
                   vertical: 6,
                 ),
-                decoration: BoxDecoration(
+                decoration: WBBoxDecoration(world: WBWorld.energie, 
                   color: sel
                       ? c.color.withValues(alpha: 0.3)
                       : Colors.white.withValues(alpha: 0.04),
@@ -593,7 +594,7 @@ class _BiorhythmChartScreenState extends State<BiorhythmChartScreen>
         filter: ImageFilter.blur(sigmaX: 10, sigmaY: 10),
         child: Container(
           padding: const EdgeInsets.all(12),
-          decoration: BoxDecoration(
+          decoration: WBBoxDecoration(world: WBWorld.energie, 
             color: Colors.white.withValues(alpha: 0.04),
             borderRadius: BorderRadius.circular(16),
             border: Border.all(color: Colors.white.withValues(alpha: 0.06)),
@@ -615,7 +616,7 @@ class _BiorhythmChartScreenState extends State<BiorhythmChartScreen>
                             horizontal: 8,
                             vertical: 3,
                           ),
-                          decoration: BoxDecoration(
+                          decoration: WBBoxDecoration(world: WBWorld.energie, 
                             color: sel
                                 ? _primary.withValues(alpha: 0.3)
                                 : Colors.white.withValues(alpha: 0.04),
@@ -708,7 +709,7 @@ class _BiorhythmChartScreenState extends State<BiorhythmChartScreen>
         filter: ImageFilter.blur(sigmaX: 10, sigmaY: 10),
         child: Container(
           padding: const EdgeInsets.all(12),
-          decoration: BoxDecoration(
+          decoration: WBBoxDecoration(world: WBWorld.energie, 
             color: Colors.white.withValues(alpha: 0.04),
             borderRadius: BorderRadius.circular(16),
             border: Border.all(color: Colors.white.withValues(alpha: 0.06)),

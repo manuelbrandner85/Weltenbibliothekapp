@@ -7,6 +7,7 @@
 //
 // Route: '/global_profile'
 
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:flutter/material.dart';
 
 import '../../services/achievement_service.dart';
@@ -96,7 +97,7 @@ class _GlobalProfileDashboardState extends State<GlobalProfileDashboard> {
         ? 1.0
         : ((totalXp - xpForLevel) / (xpForNext - xpForLevel)).clamp(0.0, 1.0);
 
-    return Scaffold(
+    return WBScaffold(
       backgroundColor: const Color(0xFF06060C),
       appBar: AppBar(
         backgroundColor: Colors.transparent,
@@ -109,7 +110,7 @@ class _GlobalProfileDashboardState extends State<GlobalProfileDashboard> {
           // ── Hero: globales Level + Gesamt-XP ──
           Container(
             padding: const EdgeInsets.all(20),
-            decoration: BoxDecoration(
+            decoration: WBBoxDecoration(
               gradient: const LinearGradient(
                 colors: [Color(0xFF1A1438), Color(0xFF0A0A1A)],
               ),
@@ -177,7 +178,7 @@ class _GlobalProfileDashboardState extends State<GlobalProfileDashboard> {
             borderRadius: BorderRadius.circular(16),
             child: Container(
               padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
-              decoration: BoxDecoration(
+              decoration: WBBoxDecoration(
                 color: const Color(0xFF14122A),
                 borderRadius: BorderRadius.circular(16),
                 border: Border.all(color: Colors.white.withValues(alpha: 0.08)),
@@ -245,7 +246,7 @@ class _GlobalProfileDashboardState extends State<GlobalProfileDashboard> {
             Container(
               width: double.infinity,
               padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
-              decoration: BoxDecoration(
+              decoration: WBBoxDecoration(
                 color: Colors.white.withValues(alpha: 0.04),
                 borderRadius: BorderRadius.circular(14),
                 border: Border.all(color: Colors.white.withValues(alpha: 0.08)),
@@ -309,7 +310,7 @@ class _GlobalProfileDashboardState extends State<GlobalProfileDashboard> {
   }) {
     return Container(
       padding: const EdgeInsets.symmetric(vertical: 16),
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(
         color: color.withValues(alpha: 0.08),
         borderRadius: BorderRadius.circular(16),
         border: Border.all(color: color.withValues(alpha: 0.3)),
@@ -333,7 +334,7 @@ class _GlobalProfileDashboardState extends State<GlobalProfileDashboard> {
     return Container(
       margin: const EdgeInsets.only(bottom: 10),
       padding: const EdgeInsets.all(14),
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(
         color: meta.color.withValues(alpha: 0.06),
         borderRadius: BorderRadius.circular(14),
         border: Border.all(color: meta.color.withValues(alpha: 0.25)),
@@ -394,7 +395,7 @@ class _GlobalProfileDashboardState extends State<GlobalProfileDashboard> {
     return Container(
       width: 76,
       padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 6),
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(
         color: Colors.white.withValues(alpha: 0.04),
         borderRadius: BorderRadius.circular(12),
         border:

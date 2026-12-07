@@ -1,3 +1,4 @@
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:flutter/material.dart';
 
 import '../config/wb_design.dart';
@@ -118,7 +119,7 @@ class VorhangModulScreen extends StatelessWidget {
       data: WbDesign.themeFor(context, 'vorhang'),
       child: DefaultTabController(
         length: tabs.length,
-        child: Scaffold(
+        child: WBScaffold(world: WBWorld.vorhang, 
           backgroundColor: _bgBlack,
           appBar: AppBar(
             backgroundColor: _bgBlack,
@@ -243,7 +244,7 @@ class _BranchCard extends StatelessWidget {
         onTap: () => _openModules(context),
         child: Container(
           padding: EdgeInsets.all(context.rw(14)),
-          decoration: BoxDecoration(
+          decoration: WBBoxDecoration(world: WBWorld.vorhang, 
             borderRadius: BorderRadius.circular(context.rw(14)),
             border: Border.all(color: _gold.withValues(alpha: 0.25)),
           ),

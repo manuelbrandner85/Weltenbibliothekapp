@@ -17,13 +17,18 @@ import photoreal as pr  # noqa: E402
 import wb_common as wb  # noqa: E402
 from spirit_scenes import area  # noqa: E402
 
-# name: width, height, corner radius in px (3 px = 1 dp), surface
-SCENES = {
-    "frame": (540, 660, 60, "frame"),
-    "chip_stone": (420, 132, 60, "slate"),
-    "chip_amethyst": (420, 132, 60, "amethyst"),
-    "panel": (1080, 390, 60, "slate"),
+# kind: width, height, corner radius in px (3 px = 1 dp)
+KINDS = {"frame": (540, 660, 60), "chip": (420, 132, 60), "active": (420, 132, 60), "panel": (1080, 390, 60)}
+# world: panel slab, slab of the active button, its brightness (white text must
+# stay readable), metal of the rim, roughness, colour of the second light
+WORLDS = {
+    "energie": ("slate", "amethyst", 0.3, "#A89068", 0.34, "#B79BFF"),
+    "materie": ("basalt", "lapis", 0.8, "#8E969E", 0.30, "#A9C6F2"),
+    "vorhang": ("velvet", "bronze", 0.55, "#B08D4F", 0.30, "#FFC98A"),
+    "ursprung": ("wood", "malachite", 0.6, "#7C7350", 0.42, "#A8E0C4"),
+    "neutral": ("leather", "tigereye", 0.8, "#A89068", 0.34, "#FFE2BE"),
 }
+SCENES = {f"{w}_{k}": None for w in WORLDS for k in KINDS}
 PX = 0.01
 
 
@@ -60,12 +65,15 @@ def slab(w, h, r, depth, bevel, name, hole=0.0):
 
 def main():
     out, name, *rest = wb.argv()
-    w, h, r, kind = SCENES[name]
+    world, part = name.split("_")
+    w, h, r = KINDS[part]
+    base, gem, gem_value, metal, metal_rough, light = WORLDS[world]
+    kind = {"frame": "frame", "active": gem}.get(part, base)
     sc = pr.setup(hdri="brown_photostudio_02.hdr", samples=int(rest[0]) if rest else 256, strength=0.5)
     sc.view_settings.look = "AgX - Medium High Contrast"
     W, H, R = w * PX, h * PX, r * PX
     pad = 2 * PX
-    brass = pr.metal("Brass", "#A89068", rough=0.34, brushed=False)
+    brass = pr.metal("Rim", metal, rough=metal_rough, brushed=False)
     rim = slab(W - pad, H - pad, R, 0.05, 0.028, "Rim", hole=0.075)
     wb.assign(rim, brass)
     if kind != "frame":
@@ -84,13 +92,13 @@ def main():
         l.new(tc.outputs["Object"], mp.inputs["Vector"])
         l.new(mp.outputs["Vector"], im.inputs["Vector"])
         hs = n.new("ShaderNodeHueSaturation")  # white text must stay readable on it
-        hs.inputs["Value"].default_value = 1.0 if kind == "slate" else 0.3
+        hs.inputs["Value"].default_value = gem_value if part == "active" else 1.0
         l.new(im.outputs["Color"], hs.inputs["Color"])
         l.new(hs.outputs["Color"], bs.inputs["Base Color"])
-        bs.inputs["Roughness"].default_value = 0.45 if kind == "slate" else 0.15
+        bs.inputs["Roughness"].default_value = {"velvet": 0.95, "wood": 0.6, "leather": 0.55}.get(kind, 0.15 if part == "active" else 0.45)
         wb.assign(face, m)
     area((-W * 0.5, H * 0.5 + 3, 4), (0, 0, 0), 2.5, 420, "#FFD9B0")
-    area((W * 0.5 + 3, -H * 0.5, 3), (0, 0, 0), 2.0, 160, "#B79BFF")
+    area((W * 0.5 + 3, -H * 0.5, 3), (0, 0, 0), 2.0, 160, light)
     bpy.ops.object.camera_add(location=(0, 0, 10))
     cam = bpy.context.active_object
     cam.data.type = "ORTHO"

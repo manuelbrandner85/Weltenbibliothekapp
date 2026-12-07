@@ -1,3 +1,4 @@
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import '../../../data/spirit_tables.dart';
@@ -49,7 +50,7 @@ class _DreamInterpretationToolScreenState
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    return WBScaffold(world: WBWorld.energie, 
       backgroundColor: const Color(0xFF06040F),
       appBar: AppBar(
         backgroundColor: Colors.white.withValues(alpha: 0.05),
@@ -239,7 +240,7 @@ class _NewDreamTabState extends State<_NewDreamTab> {
           // Header – Glassmorphism card with Lila-Teal glow border
           Container(
             padding: const EdgeInsets.all(16),
-            decoration: BoxDecoration(
+            decoration: WBBoxDecoration(world: WBWorld.energie, 
               gradient: LinearGradient(
                 colors: [
                   _kPurple.withValues(alpha: 0.15),
@@ -319,7 +320,7 @@ class _NewDreamTabState extends State<_NewDreamTab> {
                 child: Container(
                   padding:
                       const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-                  decoration: BoxDecoration(
+                  decoration: WBBoxDecoration(world: WBWorld.energie, 
                     color: selected
                         ? _kPurple.withValues(alpha: 0.3)
                         : Colors.white.withValues(alpha: 0.06),
@@ -345,7 +346,7 @@ class _NewDreamTabState extends State<_NewDreamTab> {
 
           // Toggles – Glassmorphism container
           Container(
-            decoration: BoxDecoration(
+            decoration: WBBoxDecoration(world: WBWorld.energie, 
               color: Colors.white.withValues(alpha: 0.05),
               borderRadius: BorderRadius.circular(12),
               border: Border.all(color: Colors.white.withValues(alpha: 0.12)),
@@ -392,7 +393,7 @@ class _NewDreamTabState extends State<_NewDreamTab> {
                   '') as String;
               return Container(
                 margin: const EdgeInsets.only(bottom: 8),
-                decoration: BoxDecoration(
+                decoration: WBBoxDecoration(world: WBWorld.energie, 
                   color: Colors.white.withValues(alpha: 0.06),
                   borderRadius: BorderRadius.circular(10),
                   border: Border.all(color: _kTeal.withValues(alpha: 0.35)),
@@ -623,7 +624,7 @@ class _SymbolListTile extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       margin: const EdgeInsets.only(bottom: 8),
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(world: WBWorld.energie, 
         color: Colors.white.withValues(alpha: 0.05),
         borderRadius: BorderRadius.circular(12),
         border: Border.all(color: _kTeal.withValues(alpha: 0.25)),
@@ -660,7 +661,7 @@ class _SymbolListTile extends StatelessWidget {
       shape: const RoundedRectangleBorder(
           borderRadius: BorderRadius.vertical(top: Radius.circular(20))),
       builder: (_) => Container(
-        decoration: BoxDecoration(
+        decoration: WBBoxDecoration(world: WBWorld.energie, 
           color: const Color(0xFF0D0A1A),
           borderRadius: const BorderRadius.vertical(top: Radius.circular(20)),
           border: Border.all(color: _kPurple.withValues(alpha: 0.3), width: 1),
@@ -855,7 +856,7 @@ class _JournalTabState extends State<_JournalTab> {
           return Container(
             margin: const EdgeInsets.only(bottom: 10),
             padding: const EdgeInsets.all(14),
-            decoration: BoxDecoration(
+            decoration: WBBoxDecoration(world: WBWorld.energie, 
               color: Colors.white.withValues(alpha: 0.05),
               borderRadius: BorderRadius.circular(12),
               border: Border.all(color: _kPurple.withValues(alpha: 0.25)),
@@ -926,7 +927,7 @@ class _JournalTabState extends State<_JournalTab> {
 
   Widget _pill(String label, Color bg, {Color? border}) => Container(
         padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-        decoration: BoxDecoration(
+        decoration: WBBoxDecoration(world: WBWorld.energie, 
           color: bg,
           borderRadius: BorderRadius.circular(10),
           border: Border.all(
@@ -1119,7 +1120,7 @@ class _MoodBubble extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(world: WBWorld.energie, 
         color: Colors.white.withValues(alpha: 0.06),
         borderRadius: BorderRadius.circular(12),
         border: Border.all(color: _kPurple.withValues(alpha: 0.3)),

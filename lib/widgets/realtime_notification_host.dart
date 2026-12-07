@@ -2,6 +2,7 @@
 // Wird einmal um die MaterialApp.builder gewickelt und horcht auf
 // RealtimeNotificationService.instance.stream.
 
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -127,7 +128,7 @@ class _NotificationBannerState extends State<_NotificationBanner>
             borderRadius: BorderRadius.circular(14),
             child: Container(
               padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
-              decoration: BoxDecoration(
+              decoration: WBBoxDecoration(
                 color: const Color(0xFF0F0B1F).withValues(alpha: 0.94),
                 borderRadius: BorderRadius.circular(14),
                 border: Border.all(

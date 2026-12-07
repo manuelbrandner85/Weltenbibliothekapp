@@ -2,6 +2,7 @@
 //
 // Zeigt den heutigen ambient Pfad: Wetter + Insight + 3 Aktivitäten + Mood-Picker.
 
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:flutter/material.dart';
 
 import '../services/ambient_service.dart';
@@ -116,7 +117,7 @@ class _DailyPathWidgetState extends State<DailyPathWidget> {
           if (city.isNotEmpty || temp != null)
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
-              decoration: BoxDecoration(
+              decoration: WBBoxDecoration(
                 color: Colors.white.withValues(alpha: 0.05),
                 borderRadius: BorderRadius.circular(14),
                 border: Border.all(color: Colors.white.withValues(alpha: 0.08)),
@@ -147,7 +148,7 @@ class _DailyPathWidgetState extends State<DailyPathWidget> {
             const SizedBox(height: 10),
             Container(
               padding: const EdgeInsets.all(14),
-              decoration: BoxDecoration(
+              decoration: WBBoxDecoration(
                 gradient: LinearGradient(
                   colors: [
                     Colors.white.withValues(alpha: 0.06),
@@ -248,7 +249,7 @@ class _ActivityCard extends StatelessWidget {
       child: Container(
         width: 220,
         padding: const EdgeInsets.all(12),
-        decoration: BoxDecoration(
+        decoration: WBBoxDecoration(
           color: Colors.white.withValues(alpha: 0.04),
           borderRadius: BorderRadius.circular(14),
           border: Border.all(color: color.withValues(alpha: 0.45), width: 1.2),
@@ -356,7 +357,7 @@ class _MoodPicker extends StatelessWidget {
           child: AnimatedContainer(
             duration: const Duration(milliseconds: 200),
             padding: const EdgeInsets.all(10),
-            decoration: BoxDecoration(
+            decoration: WBBoxDecoration(
               color: isSelected
                   ? Colors.amber.withValues(alpha: 0.18)
                   : Colors.white.withValues(alpha: 0.04),
@@ -422,7 +423,7 @@ class _ErrorView extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
       child: Container(
         padding: const EdgeInsets.all(14),
-        decoration: BoxDecoration(
+        decoration: WBBoxDecoration(
           color: Colors.white.withValues(alpha: 0.04),
           borderRadius: BorderRadius.circular(14),
           border: Border.all(color: Colors.white.withValues(alpha: 0.08)),

@@ -1,6 +1,7 @@
 // Erweiterung 2 "Vier Linsen": shows a single topic through all four worlds.
 // Pure presentation -- one colored panel per world with its perspective.
 
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
@@ -40,7 +41,7 @@ class VierLinsenScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final entries = _worldOrder.where((w) => topic.lenses[w] != null).toList();
-    return Scaffold(
+    return WBScaffold(
       backgroundColor: const Color(0xFF050505),
       appBar: AppBar(
         backgroundColor: const Color(0xFF050505),
@@ -114,7 +115,7 @@ class VierLinsenScreen extends StatelessWidget {
     final color = _worldColors[world] ?? Colors.white;
     return Container(
       padding: const EdgeInsets.all(18),
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(
         borderRadius: BorderRadius.circular(16),
         gradient: LinearGradient(
           begin: Alignment.topLeft,

@@ -1,3 +1,4 @@
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:async';
 import 'package:flutter/material.dart';
 
@@ -250,7 +251,7 @@ class _BreathmasterScreenState extends State<BreathmasterScreen>
     final pattern = _patterns[_patternIdx];
     final step = _running ? pattern.steps[_stepIdx] : null;
 
-    return Scaffold(
+    return WBScaffold(world: WBWorld.ursprung, 
       backgroundColor: _bgDeep,
       appBar: AppBar(
         backgroundColor: _bgDeep,
@@ -371,7 +372,7 @@ class _BreathmasterScreenState extends State<BreathmasterScreen>
                       onTap: () => setState(() => _patternIdx = i),
                       child: Container(
                         padding: const EdgeInsets.all(14),
-                        decoration: BoxDecoration(
+                        decoration: WBBoxDecoration(world: WBWorld.ursprung, 
                           color: isSel
                               ? p.color.withValues(alpha: 0.15)
                               : Colors.white.withValues(alpha: 0.04),

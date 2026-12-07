@@ -1,3 +1,4 @@
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -20,7 +21,7 @@ class InAppPdfViewer extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       margin: const EdgeInsets.only(bottom: 16),
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(
         color: Colors.grey[900],
         borderRadius: BorderRadius.circular(16),
         border: Border.all(color: Colors.red.withValues(alpha: 0.3)),
@@ -240,7 +241,7 @@ class PdfFullscreenViewer extends StatelessWidget {
     final viewerUrl =
         'https://docs.google.com/viewer?url=${Uri.encodeComponent(pdfUrl)}&embedded=true';
 
-    return Scaffold(
+    return WBScaffold(
       backgroundColor: Colors.black,
       appBar: AppBar(
         backgroundColor: Colors.black,

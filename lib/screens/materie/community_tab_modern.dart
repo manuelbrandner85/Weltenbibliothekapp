@@ -1,3 +1,4 @@
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -278,7 +279,7 @@ class _MaterieCommunityTabModernState extends State<MaterieCommunityTabModern>
     }
 
     // postsOnly: eigenständiger Beiträge-Feed mit zurück-navigierbarer AppBar.
-    return Scaffold(
+    return WBScaffold(world: WBWorld.materie, 
       backgroundColor: _mBg,
       appBar: AppBar(
         backgroundColor: _mBg,
@@ -488,7 +489,7 @@ class _MaterieCommunityTabModernState extends State<MaterieCommunityTabModern>
   Widget _buildHeroPost(CommunityPost post) {
     return Container(
       margin: const EdgeInsets.fromLTRB(16, 0, 16, 8),
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(world: WBWorld.materie, 
         gradient: LinearGradient(
           colors: [
             const Color(0xFF1A237E).withValues(alpha: 0.6),
@@ -511,7 +512,7 @@ class _MaterieCommunityTabModernState extends State<MaterieCommunityTabModern>
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-            decoration: BoxDecoration(
+            decoration: WBBoxDecoration(world: WBWorld.materie, 
               color: Colors.orange.withValues(alpha: 0.15),
               borderRadius: BorderRadius.circular(8),
               border: Border.all(color: Colors.orange.withValues(alpha: 0.4)),
@@ -817,7 +818,7 @@ class _MaterieCommunityTabModernState extends State<MaterieCommunityTabModern>
     return Container(
       margin: const EdgeInsets.fromLTRB(16, 0, 16, 16),
       padding: const EdgeInsets.symmetric(vertical: 12),
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(world: WBWorld.materie, 
         color: _mCardB,
         borderRadius: BorderRadius.circular(18),
         border: Border.all(color: Colors.white.withValues(alpha: 0.05)),
@@ -883,7 +884,7 @@ class _MaterieCommunityTabModernState extends State<MaterieCommunityTabModern>
         ])),
         Container(
           padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 5),
-          decoration: BoxDecoration(
+          decoration: WBBoxDecoration(world: WBWorld.materie, 
             color: _mBlue.withValues(alpha: 0.1),
             borderRadius: BorderRadius.circular(18),
             border: Border.all(color: _mBlue.withValues(alpha: 0.28)),
@@ -903,7 +904,7 @@ class _MaterieCommunityTabModernState extends State<MaterieCommunityTabModern>
       child: AnimatedContainer(
         duration: const Duration(milliseconds: 200),
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 9),
-        decoration: BoxDecoration(
+        decoration: WBBoxDecoration(world: WBWorld.materie, 
           color: isSelected
               ? color.withValues(alpha: 0.15)
               : Colors.white.withValues(alpha: 0.04),
@@ -977,7 +978,7 @@ class _MaterieCommunityTabModernState extends State<MaterieCommunityTabModern>
                 margin: const EdgeInsets.only(right: 10),
                 padding:
                     const EdgeInsets.symmetric(horizontal: 14, vertical: 9),
-                decoration: BoxDecoration(
+                decoration: WBBoxDecoration(world: WBWorld.materie, 
                   color: c.withValues(alpha: 0.1),
                   borderRadius: BorderRadius.circular(20),
                   border: Border.all(color: c.withValues(alpha: 0.3)),
@@ -1001,7 +1002,7 @@ class _MaterieCommunityTabModernState extends State<MaterieCommunityTabModern>
 
     return Container(
       margin: const EdgeInsets.only(bottom: 12),
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(world: WBWorld.materie, 
         color: _mCard,
         borderRadius: BorderRadius.circular(18),
         border: Border.all(color: _mBlue.withValues(alpha: 0.13)),
@@ -1198,7 +1199,7 @@ class _MaterieCommunityTabModernState extends State<MaterieCommunityTabModern>
 
   Widget _badge(String label, Color color) => Container(
         padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
-        decoration: BoxDecoration(
+        decoration: WBBoxDecoration(world: WBWorld.materie, 
           color: color.withValues(alpha: 0.15),
           borderRadius: BorderRadius.circular(6),
           border: Border.all(color: color.withValues(alpha: 0.4)),
@@ -1221,7 +1222,7 @@ class _MaterieCommunityTabModernState extends State<MaterieCommunityTabModern>
               duration: const Duration(milliseconds: 200),
               margin: const EdgeInsets.only(right: 6),
               padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-              decoration: BoxDecoration(
+              decoration: WBBoxDecoration(world: WBWorld.materie, 
                 color: count > 0
                     ? _mBlue.withValues(alpha: 0.18)
                     : Colors.white.withValues(alpha: 0.04),
@@ -1267,7 +1268,7 @@ class _MaterieCommunityTabModernState extends State<MaterieCommunityTabModern>
 
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(world: WBWorld.materie, 
         color: tagColor.withValues(alpha: 0.2),
         borderRadius: BorderRadius.circular(12),
         border: Border.all(

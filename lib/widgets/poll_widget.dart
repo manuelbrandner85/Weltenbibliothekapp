@@ -1,3 +1,4 @@
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/foundation.dart';
 import '../services/cloudflare_api_service.dart';
@@ -115,7 +116,7 @@ class _PollWidgetState extends State<PollWidget> {
     return Container(
       margin: const EdgeInsets.symmetric(vertical: 8, horizontal: 16),
       padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(
         color: const Color(0xFF1A1A2E),
         borderRadius: BorderRadius.circular(12),
         border: Border.all(
@@ -172,7 +173,7 @@ class _PollWidgetState extends State<PollWidget> {
               child: Container(
                 margin: const EdgeInsets.only(bottom: 8),
                 padding: const EdgeInsets.all(12),
-                decoration: BoxDecoration(
+                decoration: WBBoxDecoration(
                   color: isSelected
                       ? widget.worldColor.withValues(alpha: 0.3)
                       : Colors.black26,

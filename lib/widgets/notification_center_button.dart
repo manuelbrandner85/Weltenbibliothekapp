@@ -6,6 +6,7 @@
 // Zustand — das ist bekannt und wird mit dem Auth-Refactor behoben
 // (CLAUDE.md TODO #1).
 
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:async';
 import 'package:flutter/foundation.dart' show kDebugMode, debugPrint;
 
@@ -90,7 +91,7 @@ class _NotificationCenterButtonState extends State<NotificationCenterButton> {
               child: Container(
                 padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 1),
                 constraints: const BoxConstraints(minWidth: 16, minHeight: 16),
-                decoration: BoxDecoration(
+                decoration: WBBoxDecoration(
                   color: Colors.red,
                   borderRadius: BorderRadius.circular(8),
                   border:

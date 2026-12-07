@@ -1,3 +1,4 @@
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:convert';
 import 'package:flutter/foundation.dart' show kDebugMode, debugPrint;
 
@@ -273,7 +274,7 @@ class _VorhangLessonScreenState extends State<VorhangLessonScreen> {
   Widget build(BuildContext context) {
     return DefaultTabController(
       length: 6,
-      child: Scaffold(
+      child: WBScaffold(world: WBWorld.vorhang, 
         extendBodyBehindAppBar: true,
         backgroundColor: _bgBlack,
         appBar: WBGlassAppBar(
@@ -471,7 +472,7 @@ class _VorhangLessonScreenState extends State<VorhangLessonScreen> {
             const SizedBox(height: 10),
             // Collapsible TOC
             Container(
-              decoration: BoxDecoration(
+              decoration: WBBoxDecoration(world: WBWorld.vorhang, 
                 borderRadius: BorderRadius.circular(12),
                 color: _gold.withValues(alpha: 0.05),
                 border: Border.all(color: _gold.withValues(alpha: 0.2)),
@@ -590,7 +591,7 @@ class _VorhangLessonScreenState extends State<VorhangLessonScreen> {
       children: [
         Container(
           padding: const EdgeInsets.all(20),
-          decoration: BoxDecoration(
+          decoration: WBBoxDecoration(world: WBWorld.vorhang, 
             borderRadius: BorderRadius.circular(16),
             gradient: LinearGradient(
               begin: Alignment.topLeft,
@@ -629,7 +630,7 @@ class _VorhangLessonScreenState extends State<VorhangLessonScreen> {
               const SizedBox(height: 20),
               Container(
                 padding: const EdgeInsets.all(12),
-                decoration: BoxDecoration(
+                decoration: WBBoxDecoration(world: WBWorld.vorhang, 
                   color: _gold.withValues(alpha: 0.08),
                   borderRadius: BorderRadius.circular(10),
                   border: Border.all(color: _gold.withValues(alpha: 0.25)),
@@ -684,7 +685,7 @@ class _VorhangLessonScreenState extends State<VorhangLessonScreen> {
         // Header
         Container(
           padding: const EdgeInsets.all(16),
-          decoration: BoxDecoration(
+          decoration: WBBoxDecoration(world: WBWorld.vorhang, 
             borderRadius: BorderRadius.circular(14),
             color: _surface.withValues(alpha: 0.6),
             border: Border.all(color: _gold.withValues(alpha: 0.3)),
@@ -732,7 +733,7 @@ class _VorhangLessonScreenState extends State<VorhangLessonScreen> {
                 const SizedBox(height: 14),
                 Container(
                   padding: const EdgeInsets.all(12),
-                  decoration: BoxDecoration(
+                  decoration: WBBoxDecoration(world: WBWorld.vorhang, 
                     color: _quizPassed
                         ? const Color(0xFF1B5E20).withValues(alpha: 0.4)
                         : const Color(0xFF8B0000).withValues(alpha: 0.4),
@@ -871,7 +872,7 @@ class _VorhangLessonScreenState extends State<VorhangLessonScreen> {
     return Container(
       margin: const EdgeInsets.only(bottom: 12),
       padding: const EdgeInsets.all(14),
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(world: WBWorld.vorhang, 
         borderRadius: BorderRadius.circular(12),
         color: _surface.withValues(alpha: 0.5),
         border: Border.all(color: _gold.withValues(alpha: 0.15)),
@@ -924,7 +925,7 @@ class _VorhangLessonScreenState extends State<VorhangLessonScreen> {
             const SizedBox(height: 8),
             Container(
               padding: const EdgeInsets.all(10),
-              decoration: BoxDecoration(
+              decoration: WBBoxDecoration(world: WBWorld.vorhang, 
                 color: _gold.withValues(alpha: 0.08),
                 borderRadius: BorderRadius.circular(8),
                 border: Border.all(color: _gold.withValues(alpha: 0.2)),
@@ -999,7 +1000,7 @@ class _VorhangLessonScreenState extends State<VorhangLessonScreen> {
         child: Container(
           margin: const EdgeInsets.only(bottom: 6),
           padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
-          decoration: BoxDecoration(
+          decoration: WBBoxDecoration(world: WBWorld.vorhang, 
             color: bgColor,
             borderRadius: BorderRadius.circular(8),
             border: Border.all(color: borderColor, width: 1),
@@ -1128,7 +1129,7 @@ class _VorhangLessonScreenState extends State<VorhangLessonScreen> {
         },
         child: Container(
           margin: const EdgeInsets.only(bottom: 12),
-          decoration: BoxDecoration(
+          decoration: WBBoxDecoration(world: WBWorld.vorhang, 
             borderRadius: BorderRadius.circular(12),
             color: _surface.withValues(alpha: 0.5),
             border: Border.all(color: _gold.withValues(alpha: 0.18)),
@@ -1363,7 +1364,7 @@ class _VorhangLessonScreenState extends State<VorhangLessonScreen> {
             padding: const EdgeInsets.only(bottom: 16),
             child: Container(
               padding: const EdgeInsets.all(14),
-              decoration: BoxDecoration(
+              decoration: WBBoxDecoration(world: WBWorld.vorhang, 
                 borderRadius: BorderRadius.circular(12),
                 color: _gold.withValues(alpha: 0.06),
                 border: Border.all(color: _gold.withValues(alpha: 0.25)),
@@ -1700,7 +1701,7 @@ class _QuickReviewScreenState extends State<_QuickReviewScreen> {
         ? options[correctIndex].toString()
         : '';
 
-    return Scaffold(
+    return WBScaffold(world: WBWorld.vorhang, 
       backgroundColor: _bg,
       appBar: AppBar(
         backgroundColor: _bg,
@@ -1732,7 +1733,7 @@ class _QuickReviewScreenState extends State<_QuickReviewScreen> {
                   child: Container(
                     width: double.infinity,
                     padding: const EdgeInsets.all(24),
-                    decoration: BoxDecoration(
+                    decoration: WBBoxDecoration(world: WBWorld.vorhang, 
                       gradient: LinearGradient(
                         begin: Alignment.topLeft,
                         end: Alignment.bottomRight,
@@ -1911,7 +1912,7 @@ class _ModuleRatingCardState extends State<_ModuleRatingCard> {
     if (!_loaded) return const SizedBox.shrink();
     return Container(
       padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(world: WBWorld.vorhang, 
         borderRadius: BorderRadius.circular(14),
         color: const Color(0xFF160C24).withValues(alpha: 0.6),
         border: Border.all(color: widget.accent.withValues(alpha: 0.3)),

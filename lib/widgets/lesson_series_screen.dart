@@ -4,6 +4,7 @@
 // und I-Ging (64 Hexagramm-Tage). Jeder Eintrag = 1 Tag mit Symbol,
 // Bedeutung, Reflexionsfrage. Fortschritt persistiert via SharedPreferences.
 
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -108,7 +109,7 @@ class _LessonSeriesScreenState extends State<LessonSeriesScreen> {
     final progress = widget.entries.isEmpty
         ? 0.0
         : _completed.length / widget.entries.length;
-    return Scaffold(
+    return WBScaffold(
       backgroundColor: _bg,
       appBar: AppBar(
         backgroundColor: widget.accent.withValues(alpha: 0.9),
@@ -139,7 +140,7 @@ class _LessonSeriesScreenState extends State<LessonSeriesScreen> {
     return Container(
       margin: const EdgeInsets.fromLTRB(16, 16, 16, 8),
       padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(
         gradient: LinearGradient(
           colors: [widget.accent.withValues(alpha: 0.35), _surface],
           begin: Alignment.topLeft,
@@ -199,7 +200,7 @@ class _LessonSeriesScreenState extends State<LessonSeriesScreen> {
         final done = _completed.contains(e.code);
         return Container(
           margin: const EdgeInsets.only(bottom: 8),
-          decoration: BoxDecoration(
+          decoration: WBBoxDecoration(
             color: done ? widget.accent.withValues(alpha: 0.18) : _surface,
             borderRadius: BorderRadius.circular(12),
             border: Border.all(
@@ -386,7 +387,7 @@ class _EntryDetailSheet extends StatelessWidget {
   Widget _section(String label, String body, Color accent) {
     return Container(
       padding: const EdgeInsets.all(14),
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(
         color: Colors.white.withValues(alpha: 0.04),
         borderRadius: BorderRadius.circular(12),
         border: Border.all(color: Colors.white.withValues(alpha: 0.08)),

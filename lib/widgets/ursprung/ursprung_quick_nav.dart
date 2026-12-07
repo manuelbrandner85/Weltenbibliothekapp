@@ -1,3 +1,4 @@
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:flutter/material.dart';
 
 import '../animations/wb_tap_scale.dart';
@@ -58,7 +59,7 @@ class UrsprungQuickNav extends StatelessWidget {
                   horizontal: 14,
                   vertical: 8,
                 ),
-                decoration: BoxDecoration(
+                decoration: WBBoxDecoration(world: WBWorld.ursprung, 
                   color: accent.withValues(alpha: 0.08),
                   borderRadius: BorderRadius.circular(20),
                   border: Border.all(color: accent.withValues(alpha: 0.35)),

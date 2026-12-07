@@ -1,3 +1,4 @@
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:flutter/material.dart';
 import 'dart:math' as math;
 
@@ -247,7 +248,7 @@ class _SimpleLineChartState extends State<SimpleLineChart>
         Container(
           height: widget.height,
           padding: const EdgeInsets.all(16),
-          decoration: BoxDecoration(
+          decoration: WBBoxDecoration(
             color: isDark ? Colors.grey[900] : Colors.grey[50],
             borderRadius: BorderRadius.circular(16),
             border: Border.all(
@@ -575,7 +576,7 @@ class _AnimatedCounterCardState extends State<AnimatedCounterCard>
 
     return Container(
       padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(
         gradient: LinearGradient(
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
@@ -669,7 +670,7 @@ class CategoryPieChart extends StatelessWidget {
     return Container(
       height: 220,
       padding: const EdgeInsets.all(32),
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(
         color: isDark ? Colors.grey[900] : Colors.grey[50],
         borderRadius: BorderRadius.circular(16),
         border: Border.all(
@@ -759,7 +760,7 @@ class ReadingProgressChart extends StatelessWidget {
     return Container(
       height: 200,
       padding: const EdgeInsets.all(32),
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(
         color: isDark ? Colors.grey[900] : Colors.grey[50],
         borderRadius: BorderRadius.circular(16),
         border: Border.all(

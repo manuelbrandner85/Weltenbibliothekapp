@@ -1,3 +1,4 @@
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -83,6 +84,7 @@ class _UrsprungWorldScreenState extends ConsumerState<UrsprungWorldScreen>
 
   @override
   Widget build(BuildContext context) {
+    WBMaterialImages.current = WBWorld.ursprung;
     final adminState = ref.watch(adminStateProvider('ursprung'));
 
     final tabs = [
@@ -99,7 +101,7 @@ class _UrsprungWorldScreenState extends ConsumerState<UrsprungWorldScreen>
 
     return Theme(
       data: WbDesign.themeFor(context, 'ursprung'),
-      child: Scaffold(
+      child: WBScaffold(world: WBWorld.ursprung, 
         extendBody: true,
         backgroundColor: const Color(0xFF050510),
         appBar: WBGlassAppBar(

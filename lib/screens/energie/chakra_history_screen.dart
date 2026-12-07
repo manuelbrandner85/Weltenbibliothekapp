@@ -2,6 +2,7 @@
 // 'chakra_scans_v1' und zeigt Liste + Trend-Chart + Vergleichs-Modus.
 // Bereich E2 -- erweitert chakra_scan_screen.dart.
 
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
@@ -94,7 +95,7 @@ class _ChakraHistoryScreenState extends State<ChakraHistoryScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    return WBScaffold(world: WBWorld.energie, 
       backgroundColor: const Color(0xFF06040F),
       extendBodyBehindAppBar: true,
       appBar: const WBGlassAppBar(
@@ -157,7 +158,7 @@ class _ChakraHistoryScreenState extends State<ChakraHistoryScreen> {
   Widget _statsHeader() {
     return Container(
       padding: const EdgeInsets.all(14),
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(world: WBWorld.energie, 
         color: Colors.white.withValues(alpha: 0.05),
         borderRadius: BorderRadius.circular(14),
         border:
@@ -246,7 +247,7 @@ class _ChakraHistoryScreenState extends State<ChakraHistoryScreen> {
   Widget _trendChart() {
     return Container(
       padding: const EdgeInsets.all(14),
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(world: WBWorld.energie, 
         color: Colors.black.withValues(alpha: 0.35),
         borderRadius: BorderRadius.circular(14),
         border: Border.all(color: Colors.white.withValues(alpha: 0.1)),
@@ -307,7 +308,7 @@ class _ChakraHistoryScreenState extends State<ChakraHistoryScreen> {
     final b = _compareB!;
     return Container(
       padding: const EdgeInsets.all(14),
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(world: WBWorld.energie, 
         color: const Color(0xFF7C4DFF).withValues(alpha: 0.1),
         borderRadius: BorderRadius.circular(14),
         border:
@@ -413,7 +414,7 @@ class _ChakraHistoryScreenState extends State<ChakraHistoryScreen> {
               child: AnimatedContainer(
                 duration: const Duration(milliseconds: 180),
                 padding: const EdgeInsets.all(12),
-                decoration: BoxDecoration(
+                decoration: WBBoxDecoration(world: WBWorld.energie, 
                   color: selected
                       ? const Color(0xFF7C4DFF).withValues(alpha: 0.18)
                       : Colors.white.withValues(alpha: 0.04),

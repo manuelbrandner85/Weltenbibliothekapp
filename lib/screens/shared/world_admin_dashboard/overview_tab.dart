@@ -130,7 +130,7 @@ class _OverviewTabState extends State<_OverviewTab> {
           // Header banner
           Container(
             padding: const EdgeInsets.all(16),
-            decoration: BoxDecoration(
+            decoration: WBBoxDecoration(
               gradient: LinearGradient(
                 begin: Alignment.topLeft,
                 end: Alignment.bottomRight,
@@ -191,7 +191,7 @@ class _OverviewTabState extends State<_OverviewTab> {
             const SizedBox(height: 12),
             Container(
               padding: const EdgeInsets.all(12),
-              decoration: BoxDecoration(
+              decoration: WBBoxDecoration(
                 color: Colors.orange.withValues(alpha: 0.1),
                 borderRadius: BorderRadius.circular(12),
                 border: Border.all(color: Colors.orange.withValues(alpha: 0.4)),
@@ -229,7 +229,7 @@ class _OverviewTabState extends State<_OverviewTab> {
             ).then((_) => _load()),
             child: Container(
               padding: const EdgeInsets.all(16),
-              decoration: BoxDecoration(
+              decoration: WBBoxDecoration(
                 gradient: LinearGradient(
                   colors: _openReports > 0
                       ? [
@@ -507,7 +507,7 @@ class _RoleGuideCardState extends State<_RoleGuideCard> {
       orElse: () => _roles[3], // fallback: admin
     );
     return Container(
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(
         color: Colors.white.withValues(alpha: 0.04),
         borderRadius: BorderRadius.circular(16),
         border: Border.all(color: widget.accent.withValues(alpha: 0.2)),
@@ -581,7 +581,7 @@ class _RoleGuideCardState extends State<_RoleGuideCard> {
     return Container(
       margin: const EdgeInsets.only(top: 10),
       padding: const EdgeInsets.all(12),
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(
         color: isCurrent
             ? widget.accent.withValues(alpha: 0.10)
             : Colors.white.withValues(alpha: 0.03),

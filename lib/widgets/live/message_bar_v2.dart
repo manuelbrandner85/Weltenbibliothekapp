@@ -13,6 +13,7 @@
 //   * dart2js-safe (kein Record-Pattern, keine const-Maps mit Records)
 //   * Keine externen Pakete ausser Material + dart:ui + services
 
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:math' as math;
 import 'dart:ui';
 
@@ -272,7 +273,7 @@ class _MessageBarV2State extends State<MessageBarV2>
         filter: ImageFilter.blur(sigmaX: 10, sigmaY: 10),
         child: Container(
           constraints: const BoxConstraints(minHeight: 44, maxHeight: 140),
-          decoration: BoxDecoration(
+          decoration: WBBoxDecoration(
             color: Colors.white.withOpacity(0.06),
             borderRadius: BorderRadius.circular(22),
             border: Border.all(
@@ -353,7 +354,7 @@ class _MessageBarV2State extends State<MessageBarV2>
           child: Container(
             height: 52,
             padding: const EdgeInsets.symmetric(horizontal: 8),
-            decoration: BoxDecoration(
+            decoration: WBBoxDecoration(
               color: Colors.red.withOpacity(0.12),
               borderRadius: BorderRadius.circular(22),
               border: Border.all(
@@ -594,7 +595,7 @@ class _PlusTile extends StatelessWidget {
         },
         child: Container(
           padding: const EdgeInsets.all(12),
-          decoration: BoxDecoration(
+          decoration: WBBoxDecoration(
             color: Colors.white.withOpacity(0.05),
             borderRadius: BorderRadius.circular(18),
             border: Border.all(
@@ -719,7 +720,7 @@ class _SmartReplyChip extends StatelessWidget {
             onTap: onTap,
             child: Container(
               padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
-              decoration: BoxDecoration(
+              decoration: WBBoxDecoration(
                 color: Colors.white.withOpacity(0.05),
                 borderRadius: BorderRadius.circular(18),
                 border: Border.all(
@@ -768,7 +769,7 @@ class _MentionPicker extends StatelessWidget {
         child: BackdropFilter(
           filter: ImageFilter.blur(sigmaX: 10, sigmaY: 10),
           child: Container(
-            decoration: BoxDecoration(
+            decoration: WBBoxDecoration(
               color: tokens.surface.withOpacity(0.7),
               borderRadius: BorderRadius.circular(14),
               border: Border.all(

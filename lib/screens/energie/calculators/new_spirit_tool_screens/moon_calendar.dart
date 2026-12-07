@@ -13,7 +13,7 @@ class _MoonCalendarScreenState extends State<MoonCalendarScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    return WBScaffold(world: WBWorld.energie, 
       backgroundColor: const Color(0xFF0A0A0A),
       appBar: WBGlassAppBar(
         world: WBWorld.energie,
@@ -195,7 +195,7 @@ class _MoonCalendarScreenState extends State<MoonCalendarScreen> {
         });
       },
       child: Container(
-        decoration: BoxDecoration(
+        decoration: WBBoxDecoration(world: WBWorld.energie, 
           gradient: isSelected
               ? const LinearGradient(
                   colors: [Color(0xFF9C27B0), Color(0xFFE91E63)],
@@ -327,7 +327,7 @@ class _MoonCalendarScreenState extends State<MoonCalendarScreen> {
           if (moonPhase['icon'] == '🌕' || moonPhase['icon'] == '🌑') ...[
             Container(
               padding: const EdgeInsets.all(12),
-              decoration: BoxDecoration(
+              decoration: WBBoxDecoration(world: WBWorld.energie, 
                 color: Colors.amber.withValues(alpha: 0.2),
                 borderRadius: BorderRadius.circular(8),
                 border: Border.all(

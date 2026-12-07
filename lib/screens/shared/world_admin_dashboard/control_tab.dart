@@ -245,7 +245,7 @@ class _FeatureFlagsPanelState extends State<_FeatureFlagsPanel> {
             return Container(
               margin: const EdgeInsets.only(bottom: 8),
               padding: const EdgeInsets.all(12),
-              decoration: BoxDecoration(
+              decoration: WBBoxDecoration(
                 color: enabled
                     ? (isMaintenance ? Colors.red : widget.accent)
                         .withValues(alpha: 0.08)
@@ -544,7 +544,7 @@ class _AnnouncementsPanelState extends State<_AnnouncementsPanel> {
             return Container(
               margin: const EdgeInsets.only(bottom: 10),
               padding: const EdgeInsets.all(12),
-              decoration: BoxDecoration(
+              decoration: WBBoxDecoration(
                 color: sent
                     ? Colors.white.withValues(alpha: 0.03)
                     : widget.accent.withValues(alpha: 0.06),
@@ -735,7 +735,7 @@ class _ContentQueuePanelState extends State<_ContentQueuePanel> {
         return Container(
           margin: const EdgeInsets.only(bottom: 10),
           padding: const EdgeInsets.all(12),
-          decoration: BoxDecoration(
+          decoration: WBBoxDecoration(
             color: Colors.white.withValues(alpha: 0.04),
             borderRadius: BorderRadius.circular(12),
             border: Border.all(color: widget.accent.withValues(alpha: 0.2)),

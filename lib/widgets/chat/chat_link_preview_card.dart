@@ -1,3 +1,4 @@
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -68,7 +69,7 @@ class _ChatLinkPreviewCardState extends State<ChatLinkPreviewCard> {
       borderRadius: BorderRadius.circular(10),
       child: Container(
         margin: const EdgeInsets.only(top: 6),
-        decoration: BoxDecoration(
+        decoration: WBBoxDecoration(
           color: widget.backgroundColor,
           borderRadius: BorderRadius.circular(10),
           border: Border(
@@ -156,7 +157,7 @@ class _ChatLinkPreviewCardState extends State<ChatLinkPreviewCard> {
     return Container(
       margin: const EdgeInsets.only(top: 6),
       height: 60,
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(
         color: widget.backgroundColor,
         borderRadius: BorderRadius.circular(10),
         border: Border(left: BorderSide(color: widget.accent, width: 3)),

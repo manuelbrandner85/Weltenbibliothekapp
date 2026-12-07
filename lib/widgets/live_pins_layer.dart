@@ -4,6 +4,7 @@
 /// Stream-basiert via [LiveMapPinsService.streamPinsForWorld(world)].
 library;
 
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_map/flutter_map.dart';
 // hide Path: latlong2 hat eigenes Path-Objekt das Flutter's Canvas-Path
@@ -205,7 +206,7 @@ class _LivePinMarkerState extends State<_LivePinMarker>
             const SizedBox(height: 14),
             Container(
               padding: const EdgeInsets.all(14),
-              decoration: BoxDecoration(
+              decoration: WBBoxDecoration(
                 color: widget.accent.withValues(alpha: 0.08),
                 borderRadius: BorderRadius.circular(12),
                 border:

@@ -7,6 +7,7 @@
 // Optional: Transit-Overlay (heutige Planetenpositionen als zweiter Ring).
 // Eingabe: Datum/Zeit/Ort. Math via NatalAstrology Service (existiert).
 
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:math' as math;
 import 'dart:ui';
 
@@ -252,7 +253,7 @@ class _BirthChart360ScreenState extends State<BirthChart360Screen>
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    return WBScaffold(world: WBWorld.energie, 
       backgroundColor: _bg(context),
       extendBodyBehindAppBar: true,
       appBar: WBGlassAppBar(
@@ -343,7 +344,7 @@ class _BirthChart360ScreenState extends State<BirthChart360Screen>
         filter: ImageFilter.blur(sigmaX: 10, sigmaY: 10),
         child: Container(
           padding: const EdgeInsets.all(14),
-          decoration: BoxDecoration(
+          decoration: WBBoxDecoration(world: WBWorld.energie, 
             color: Colors.white.withValues(alpha: 0.05),
             borderRadius: BorderRadius.circular(16),
             border: Border.all(color: Colors.white.withValues(alpha: 0.08)),
@@ -364,7 +365,7 @@ class _BirthChart360ScreenState extends State<BirthChart360Screen>
                   child: Container(
                     padding: const EdgeInsets.symmetric(
                         horizontal: 12, vertical: 12),
-                    decoration: BoxDecoration(
+                    decoration: WBBoxDecoration(world: WBWorld.energie, 
                       color: Colors.white.withValues(alpha: 0.06),
                       borderRadius: BorderRadius.circular(10),
                       border: Border.all(color: _accent.withValues(alpha: 0.4)),
@@ -451,7 +452,7 @@ class _BirthChart360ScreenState extends State<BirthChart360Screen>
         animation: _wheelCtrl,
         builder: (_, __) => Container(
           padding: const EdgeInsets.all(8),
-          decoration: BoxDecoration(
+          decoration: WBBoxDecoration(world: WBWorld.energie, 
             borderRadius: BorderRadius.circular(20),
             gradient: RadialGradient(colors: [
               _primary.withValues(alpha: 0.15),
@@ -492,7 +493,7 @@ class _BirthChart360ScreenState extends State<BirthChart360Screen>
     if (lat == null || lng == null || !_hasTime) {
       return Container(
         padding: const EdgeInsets.all(14),
-        decoration: BoxDecoration(
+        decoration: WBBoxDecoration(world: WBWorld.energie, 
           color: Colors.amber.withValues(alpha: 0.08),
           borderRadius: BorderRadius.circular(14),
           border: Border.all(color: Colors.amber.withValues(alpha: 0.4)),
@@ -526,7 +527,7 @@ class _BirthChart360ScreenState extends State<BirthChart360Screen>
 
     return Container(
       padding: const EdgeInsets.all(14),
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(world: WBWorld.energie, 
         color: _gold.withValues(alpha: 0.08),
         borderRadius: BorderRadius.circular(14),
         border: Border.all(color: _gold.withValues(alpha: 0.35)),
@@ -631,7 +632,7 @@ class _BirthChart360ScreenState extends State<BirthChart360Screen>
         filter: ImageFilter.blur(sigmaX: 10, sigmaY: 10),
         child: Container(
           padding: const EdgeInsets.all(12),
-          decoration: BoxDecoration(
+          decoration: WBBoxDecoration(world: WBWorld.energie, 
             color: Colors.white.withValues(alpha: 0.04),
             borderRadius: BorderRadius.circular(16),
             border: Border.all(color: Colors.white.withValues(alpha: 0.06)),

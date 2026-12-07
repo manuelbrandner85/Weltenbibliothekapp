@@ -1,3 +1,4 @@
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
@@ -55,7 +56,7 @@ class _AncestralWorkToolScreenState extends State<AncestralWorkToolScreen>
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    return WBScaffold(world: WBWorld.energie, 
       backgroundColor: _kDarkBg,
       appBar: AppBar(
         backgroundColor: Colors.transparent,
@@ -265,7 +266,7 @@ class _AncestorsTabState extends State<_AncestorsTab> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    return WBScaffold(world: WBWorld.energie, 
       backgroundColor: Colors.transparent,
       floatingActionButton: FloatingActionButton.extended(
         backgroundColor: _kAmber,
@@ -830,7 +831,7 @@ class _PatternsTabState extends State<_PatternsTab> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    return WBScaffold(world: WBWorld.energie, 
       backgroundColor: Colors.transparent,
       floatingActionButton: FloatingActionButton.extended(
         backgroundColor: _kAmber,
@@ -938,7 +939,7 @@ class _PatternsTabState extends State<_PatternsTab> {
                               Container(
                                 padding: const EdgeInsets.symmetric(
                                     horizontal: 8, vertical: 3),
-                                decoration: BoxDecoration(
+                                decoration: WBBoxDecoration(world: WBWorld.energie, 
                                     color: statusColor.withValues(alpha: 0.2),
                                     borderRadius: BorderRadius.circular(10),
                                     border: Border.all(
@@ -1567,7 +1568,7 @@ class _RitualDetailSheet extends StatelessWidget {
                     const SizedBox(height: 16),
                     Container(
                       padding: const EdgeInsets.all(12),
-                      decoration: BoxDecoration(
+                      decoration: WBBoxDecoration(world: WBWorld.energie, 
                           color: _kAmber.withValues(alpha: 0.1),
                           borderRadius: BorderRadius.circular(10),
                           border: Border.all(

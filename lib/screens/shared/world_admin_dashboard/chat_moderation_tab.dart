@@ -402,7 +402,7 @@ class _ChatModerationTabState extends State<_ChatModerationTab> {
                 margin: const EdgeInsets.only(right: 8),
                 padding:
                     const EdgeInsets.symmetric(horizontal: 14, vertical: 0),
-                decoration: BoxDecoration(
+                decoration: WBBoxDecoration(
                   color: sel
                       ? widget.accent.withValues(alpha: 0.2)
                       : Colors.white.withValues(alpha: 0.05),

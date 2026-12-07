@@ -6,6 +6,7 @@
 // 3 ursprung). All data sources fail soft: a card hides or shows a calm
 // fallback instead of an error.
 
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -239,7 +240,7 @@ class _TodayCard extends StatelessWidget {
         child: Container(
           width: 216,
           padding: const EdgeInsets.all(WBSpace.md),
-          decoration: BoxDecoration(
+          decoration: WBBoxDecoration(
             borderRadius: BorderRadius.circular(WBRadius.lg),
             gradient: LinearGradient(
               begin: Alignment.topLeft,

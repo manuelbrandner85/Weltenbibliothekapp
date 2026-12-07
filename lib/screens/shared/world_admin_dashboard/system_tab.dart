@@ -266,7 +266,7 @@ class _SystemTabState extends State<_SystemTab> {
                 if (hasError)
                   Container(
                     padding: const EdgeInsets.all(10),
-                    decoration: BoxDecoration(
+                    decoration: WBBoxDecoration(
                       color: Colors.orange.withValues(alpha: 0.12),
                       borderRadius: BorderRadius.circular(8),
                       border: Border.all(
@@ -428,7 +428,7 @@ class _SystemTabState extends State<_SystemTab> {
             onTap: _checkAll,
             child: Container(
               padding: const EdgeInsets.all(18),
-              decoration: BoxDecoration(
+              decoration: WBBoxDecoration(
                 color: overallColor.withValues(alpha: 0.08),
                 borderRadius: BorderRadius.circular(18),
                 border: Border.all(color: overallColor.withValues(alpha: 0.4)),
@@ -665,7 +665,7 @@ class _SystemTabState extends State<_SystemTab> {
                   child: Container(
                     margin: const EdgeInsets.only(bottom: 10),
                     padding: const EdgeInsets.all(14),
-                    decoration: BoxDecoration(
+                    decoration: WBBoxDecoration(
                       color: Colors.white.withValues(alpha: 0.04),
                       borderRadius: BorderRadius.circular(14),
                       border: Border.all(

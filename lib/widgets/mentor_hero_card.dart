@@ -4,6 +4,7 @@
 // - 2-Zeilen-Headline: "Dein Mentor - <Name>" + Tageszeit-Anrede
 // - "NEU - Frag mich" Pulse-Pille (verschwindet nach erstem Tap pro Welt)
 
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -124,7 +125,7 @@ class _MentorHeroCardState extends State<MentorHeroCard>
           final auraScale = 1.0 + t * 0.12;
           return Container(
             padding: const EdgeInsets.fromLTRB(16, 14, 14, 14),
-            decoration: BoxDecoration(
+            decoration: WBBoxDecoration(
               borderRadius: BorderRadius.circular(20),
               gradient: LinearGradient(
                 begin: Alignment.topLeft,
@@ -287,7 +288,7 @@ class _PulsingNewBadge extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(
         color: color.withValues(alpha: 0.18 + t * 0.18),
         borderRadius: BorderRadius.circular(10),
         border: Border.all(

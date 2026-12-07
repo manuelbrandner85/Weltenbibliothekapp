@@ -1,3 +1,4 @@
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:async';
 import 'dart:convert';
 import 'package:flutter/material.dart';
@@ -157,7 +158,7 @@ class _BreathHoldTimerScreenState extends State<BreathHoldTimerScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    return WBScaffold(world: WBWorld.ursprung, 
       backgroundColor: _bgDeep,
       appBar: AppBar(
         backgroundColor: Colors.transparent,
@@ -277,7 +278,7 @@ class _BreathHoldTimerScreenState extends State<BreathHoldTimerScreen> {
                     margin: const EdgeInsets.only(bottom: 6),
                     padding: const EdgeInsets.symmetric(
                         horizontal: 14, vertical: 10),
-                    decoration: BoxDecoration(
+                    decoration: WBBoxDecoration(world: WBWorld.ursprung, 
                       color: _surface,
                       borderRadius: BorderRadius.circular(10),
                       border: Border.all(color: _cyan.withValues(alpha: 0.15)),
@@ -310,7 +311,7 @@ class _BreathHoldTimerScreenState extends State<BreathHoldTimerScreen> {
               const SizedBox(height: 16),
               Container(
                 padding: const EdgeInsets.all(14),
-                decoration: BoxDecoration(
+                decoration: WBBoxDecoration(world: WBWorld.ursprung, 
                   color: const Color(0xFFFFB300).withValues(alpha: 0.08),
                   borderRadius: BorderRadius.circular(10),
                   border: Border.all(
@@ -333,7 +334,7 @@ class _BreathHoldTimerScreenState extends State<BreathHoldTimerScreen> {
   Widget _statCard(String label, String value, IconData icon) {
     return Container(
       padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 8),
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(world: WBWorld.ursprung, 
         color: _surface,
         borderRadius: BorderRadius.circular(12),
         border: Border.all(color: _cyan.withValues(alpha: 0.2)),

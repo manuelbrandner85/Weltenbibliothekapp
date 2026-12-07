@@ -4,6 +4,7 @@
 /// Natur, Kosmos, Urvolk, Heilpflanzen, Tiergeister.
 library;
 
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -364,7 +365,7 @@ class _UrsprungLiveChatScreenState extends State<UrsprungLiveChatScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    return WBScaffold(world: WBWorld.ursprung, 
       backgroundColor: _kBg,
       appBar: WBGlassAppBar(
         title: 'Ursprung Live-Chat',
@@ -437,7 +438,7 @@ class _UrsprungLiveChatScreenState extends State<UrsprungLiveChatScreen> {
               duration: const Duration(milliseconds: 200),
               margin: const EdgeInsets.only(right: 8),
               padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
-              decoration: BoxDecoration(
+              decoration: WBBoxDecoration(world: WBWorld.ursprung, 
                 color: isSelected
                     ? _kAccent.withValues(alpha: 0.2)
                     : Colors.transparent,
@@ -598,7 +599,7 @@ class _UrsprungLiveChatScreenState extends State<UrsprungLiveChatScreen> {
       onTap: onTap,
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
-        decoration: BoxDecoration(
+        decoration: WBBoxDecoration(world: WBWorld.ursprung, 
           color: filled ? _kAccent.withValues(alpha: 0.85) : Colors.transparent,
           borderRadius: BorderRadius.circular(24),
           border: Border.all(
@@ -650,7 +651,7 @@ class _UrsprungLiveChatScreenState extends State<UrsprungLiveChatScreen> {
     return Container(
       margin: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
       padding: const EdgeInsets.all(12),
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(world: WBWorld.ursprung, 
         color:
             isOwn ? _kAccent.withValues(alpha: 0.15) : const Color(0xFF0A0F1E),
         borderRadius: BorderRadius.circular(12),
@@ -726,7 +727,7 @@ class _UrsprungLiveChatScreenState extends State<UrsprungLiveChatScreen> {
         children: [
           Expanded(
             child: Container(
-              decoration: BoxDecoration(
+              decoration: WBBoxDecoration(world: WBWorld.ursprung, 
                 color: _kBg,
                 borderRadius: BorderRadius.circular(24),
                 border: Border.all(

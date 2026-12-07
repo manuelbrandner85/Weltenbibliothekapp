@@ -1,3 +1,4 @@
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
@@ -124,7 +125,7 @@ class _IntelListScreenState extends State<IntelListScreen> {
   Widget build(BuildContext context) {
     final muted = Colors.white.withValues(alpha: 0.55);
     final border = widget.accent.withValues(alpha: 0.22);
-    return Scaffold(
+    return WBScaffold(
       backgroundColor: widget.background,
       appBar: WBGlassAppBar(
         world: widget.world,
@@ -203,7 +204,7 @@ class _IntelListScreenState extends State<IntelListScreen> {
   Widget _box(Color border, Widget child) => Container(
         margin: const EdgeInsets.only(bottom: 12),
         padding: const EdgeInsets.all(16),
-        decoration: BoxDecoration(
+        decoration: WBBoxDecoration(
           color: widget.surface,
           borderRadius: BorderRadius.circular(12),
           border: Border.all(color: border),
@@ -216,7 +217,7 @@ class _IntelListScreenState extends State<IntelListScreen> {
     return Container(
       margin: const EdgeInsets.only(bottom: 8),
       padding: const EdgeInsets.all(12),
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(
         color: widget.surface,
         borderRadius: BorderRadius.circular(10),
         border: Border.all(color: border),
@@ -252,7 +253,7 @@ class _IntelListScreenState extends State<IntelListScreen> {
           const SizedBox(width: 8),
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 5),
-            decoration: BoxDecoration(
+            decoration: WBBoxDecoration(
               color: badgeColor.withValues(alpha: 0.18),
               borderRadius: BorderRadius.circular(8),
               border: Border.all(color: badgeColor.withValues(alpha: 0.4)),

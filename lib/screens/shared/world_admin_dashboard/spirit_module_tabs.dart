@@ -173,7 +173,7 @@ class _SpiritStatsTabState extends State<_SpiritStatsTab> {
                   child: Container(
                     padding:
                         const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-                    decoration: BoxDecoration(
+                    decoration: WBBoxDecoration(world: WBWorld.energie, 
                       color: sel
                           ? widget.accent.withValues(alpha: 0.25)
                           : Colors.white.withValues(alpha: 0.05),
@@ -201,7 +201,7 @@ class _SpiritStatsTabState extends State<_SpiritStatsTab> {
           Container(
             height: 80,
             padding: const EdgeInsets.fromLTRB(8, 8, 8, 4),
-            decoration: BoxDecoration(
+            decoration: WBBoxDecoration(world: WBWorld.energie, 
               color: const Color(0xFF12121E),
               borderRadius: BorderRadius.circular(12),
               border: Border.all(color: Colors.white12),
@@ -287,7 +287,7 @@ class _MiniMetric extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Container(
         padding: const EdgeInsets.all(12),
-        decoration: BoxDecoration(
+        decoration: WBBoxDecoration(world: WBWorld.energie, 
           color: color.withValues(alpha: 0.10),
           borderRadius: BorderRadius.circular(12),
           border: Border.all(color: color.withValues(alpha: 0.3)),
@@ -333,7 +333,7 @@ class _SpiritToolBar extends StatelessWidget {
     return Container(
       margin: const EdgeInsets.only(bottom: 8),
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(world: WBWorld.energie, 
         color: const Color(0xFF12121E),
         borderRadius: BorderRadius.circular(12),
         border: Border.all(color: Colors.white12),
@@ -540,7 +540,7 @@ class _ProgressBranch extends StatelessWidget {
         children: [
           Container(
             padding: const EdgeInsets.all(14),
-            decoration: BoxDecoration(
+            decoration: WBBoxDecoration(world: WBWorld.energie, 
               gradient: LinearGradient(
                 colors: [
                   accent.withValues(alpha: 0.15),
@@ -593,7 +593,7 @@ class _ProgressBranch extends StatelessWidget {
               return Container(
                 margin: const EdgeInsets.only(bottom: 8),
                 padding: const EdgeInsets.all(12),
-                decoration: BoxDecoration(
+                decoration: WBBoxDecoration(world: WBWorld.energie, 
                   color: const Color(0xFF12121E),
                   borderRadius: BorderRadius.circular(12),
                   border: Border.all(color: Colors.white12),
@@ -620,7 +620,7 @@ class _ProgressBranch extends StatelessWidget {
                   Container(
                     padding:
                         const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-                    decoration: BoxDecoration(
+                    decoration: WBBoxDecoration(world: WBWorld.energie, 
                       color: rate >= 50
                           ? Colors.green.withValues(alpha: 0.2)
                           : Colors.orange.withValues(alpha: 0.18),
@@ -693,7 +693,7 @@ class _ModuleStatTile extends StatelessWidget {
     return Container(
       margin: const EdgeInsets.only(bottom: 8),
       padding: const EdgeInsets.all(12),
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(world: WBWorld.energie, 
         color: const Color(0xFF12121E),
         borderRadius: BorderRadius.circular(12),
         border: Border.all(color: Colors.white12),
@@ -753,7 +753,7 @@ class _ModuleStatTile extends StatelessWidget {
           ),
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-            decoration: BoxDecoration(
+            decoration: WBBoxDecoration(world: WBWorld.energie, 
               color: goodColor.withValues(alpha: 0.18),
               borderRadius: BorderRadius.circular(8),
               border: Border.all(color: goodColor.withValues(alpha: 0.5)),

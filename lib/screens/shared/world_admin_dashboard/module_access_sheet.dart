@@ -287,7 +287,7 @@ class _ModuleAccessSheetState extends State<_ModuleAccessSheet>
 
     return Container(
       margin: const EdgeInsets.only(bottom: 6),
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(
         color: Colors.white.withValues(alpha: 0.04),
         borderRadius: BorderRadius.circular(10),
         border: Border.all(
@@ -302,7 +302,7 @@ class _ModuleAccessSheetState extends State<_ModuleAccessSheet>
         leading: Container(
           width: 32,
           height: 32,
-          decoration: BoxDecoration(
+          decoration: WBBoxDecoration(
             color: isBoss
                 ? Colors.amber.withValues(alpha: 0.15)
                 : Colors.white.withValues(alpha: 0.05),
@@ -448,7 +448,7 @@ class _ModuleAccessSheetState extends State<_ModuleAccessSheet>
             child: Row(children: [
               Container(
                 padding: const EdgeInsets.all(8),
-                decoration: BoxDecoration(
+                decoration: WBBoxDecoration(
                   color: const Color(0xFF26C6DA).withValues(alpha: 0.15),
                   borderRadius: BorderRadius.circular(10),
                   border: Border.all(
@@ -553,7 +553,7 @@ class _ModuleAccessSheetState extends State<_ModuleAccessSheet>
             Container(
               margin: const EdgeInsets.symmetric(horizontal: 20, vertical: 6),
               padding: const EdgeInsets.all(8),
-              decoration: BoxDecoration(
+              decoration: WBBoxDecoration(
                 color: Colors.red.withValues(alpha: 0.12),
                 borderRadius: BorderRadius.circular(8),
                 border: Border.all(color: Colors.red.withValues(alpha: 0.4)),

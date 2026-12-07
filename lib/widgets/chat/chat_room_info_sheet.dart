@@ -1,3 +1,4 @@
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:flutter/material.dart';
 
 import '../../services/chat/presence_service.dart';
@@ -121,7 +122,7 @@ class _OnlineDot extends StatelessWidget {
         if (count <= 0) return const SizedBox.shrink();
         return Container(
           padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-          decoration: BoxDecoration(
+          decoration: WBBoxDecoration(
             color: color.withValues(alpha: 0.2),
             borderRadius: BorderRadius.circular(14),
             border: Border.all(color: color.withValues(alpha: 0.6)),

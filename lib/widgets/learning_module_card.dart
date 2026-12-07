@@ -5,6 +5,7 @@
 // affordance. Used in both the narrow (list) and wide (grid) layouts of
 // LernreihenIndexScreen, so it stays self-contained and fits a bounded cell.
 
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:flutter/material.dart';
 
 import '../services/learning_module_service.dart';
@@ -31,7 +32,7 @@ class LearningModuleCard extends StatelessWidget {
     final total = progress.total;
 
     return Container(
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(
         color: _surface,
         borderRadius: BorderRadius.circular(14),
         border: Border.all(color: accent.withValues(alpha: 0.3)),

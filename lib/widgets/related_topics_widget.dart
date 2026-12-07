@@ -1,3 +1,4 @@
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:flutter/material.dart';
 
 /// Related Topics Widget v7.5
@@ -23,7 +24,7 @@ class RelatedTopicsWidget extends StatelessWidget {
 
     return Container(
       margin: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(
         color: Colors.grey[900],
         borderRadius: BorderRadius.circular(16),
         border: Border.all(color: Colors.purple.withValues(alpha: 0.3)),
@@ -101,7 +102,7 @@ class RelatedTopicsWidget extends StatelessWidget {
       child: Container(
         constraints: const BoxConstraints(minWidth: 140),
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-        decoration: BoxDecoration(
+        decoration: WBBoxDecoration(
           color: Colors.grey[850],
           borderRadius: BorderRadius.circular(12),
           border: Border.all(

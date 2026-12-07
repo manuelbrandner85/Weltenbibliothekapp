@@ -1,3 +1,4 @@
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:flutter/material.dart';
 // OpenClaw v2.0
 import '../services/stats_service.dart';
@@ -22,7 +23,7 @@ class StatsDashboardScreen extends StatelessWidget {
     final achievements = statsService.achievements;
     final wb = context.wb;
 
-    return Scaffold(
+    return WBScaffold(
       backgroundColor: wb.bgDeep,
       extendBodyBehindAppBar: true,
       appBar: WBGlassAppBar(

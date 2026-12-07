@@ -1,3 +1,4 @@
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/foundation.dart';
 import '../../services/cloudflare_api_service.dart';
@@ -122,7 +123,7 @@ class _EnhancedProfileScreenState extends State<EnhancedProfileScreen>
   @override
   Widget build(BuildContext context) {
     if (_isLoading) {
-      return Scaffold(
+      return WBScaffold(
         extendBodyBehindAppBar: true,
         backgroundColor: const Color(0xFF0A0A0A),
         appBar: WBGlassAppBar(
@@ -138,7 +139,7 @@ class _EnhancedProfileScreenState extends State<EnhancedProfileScreen>
     final avatarUrl = _profileData?['avatar_url'];
     final bannerUrl = _profileData?['banner_url'];
 
-    return Scaffold(
+    return WBScaffold(
       body: NestedScrollView(
         headerSliverBuilder: (context, innerBoxIsScrolled) {
           return [

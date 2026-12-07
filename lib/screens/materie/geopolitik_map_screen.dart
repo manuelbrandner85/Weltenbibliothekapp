@@ -1,3 +1,4 @@
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/foundation.dart' show kDebugMode, debugPrint;
 import 'package:flutter_map/flutter_map.dart';
@@ -297,7 +298,7 @@ class _GeopolitikMapScreenState extends State<GeopolitikMapScreen>
                       Container(
                         padding: const EdgeInsets.symmetric(
                             horizontal: 10, vertical: 3),
-                        decoration: BoxDecoration(
+                        decoration: WBBoxDecoration(world: WBWorld.materie, 
                           color: color.withValues(alpha: 0.15),
                           borderRadius: BorderRadius.circular(8),
                           border:
@@ -451,7 +452,7 @@ class _GeopolitikMapScreenState extends State<GeopolitikMapScreen>
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    return WBScaffold(world: WBWorld.materie, 
       backgroundColor: _bgDark,
       appBar: _buildAppBar(),
       body: TabBarView(
@@ -788,7 +789,7 @@ class _GeopolitikMapScreenState extends State<GeopolitikMapScreen>
                 duration: const Duration(milliseconds: 200),
                 padding:
                     const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
-                decoration: BoxDecoration(
+                decoration: WBBoxDecoration(world: WBWorld.materie, 
                   color: isActive
                       ? _accentRed.withValues(alpha: 0.2)
                       : Colors.white.withValues(alpha: 0.04),
@@ -828,7 +829,7 @@ class _GeopolitikMapScreenState extends State<GeopolitikMapScreen>
     return Container(
       margin: const EdgeInsets.only(bottom: 12),
       padding: const EdgeInsets.all(14),
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(world: WBWorld.materie, 
         color: Colors.white.withValues(alpha: 0.04),
         borderRadius: BorderRadius.circular(16),
         border: Border.all(color: Colors.white.withValues(alpha: 0.06)),
@@ -884,7 +885,7 @@ class _GeopolitikMapScreenState extends State<GeopolitikMapScreen>
     return Container(
       margin: const EdgeInsets.only(bottom: 12),
       padding: const EdgeInsets.all(12),
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(world: WBWorld.materie, 
         color: _accentRed.withValues(alpha: 0.08),
         borderRadius: BorderRadius.circular(16),
         border: Border.all(color: _accentRed.withValues(alpha: 0.25)),
@@ -923,7 +924,7 @@ class _GeopolitikMapScreenState extends State<GeopolitikMapScreen>
 
     return Container(
       margin: const EdgeInsets.only(bottom: 10),
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(world: WBWorld.materie, 
         color: Colors.white.withValues(alpha: 0.05),
         borderRadius: BorderRadius.circular(16),
         border: Border.all(color: Colors.white.withValues(alpha: 0.08)),
@@ -1066,7 +1067,7 @@ class _GeopolitikMapScreenState extends State<GeopolitikMapScreen>
     return Container(
       margin: const EdgeInsets.only(bottom: 12),
       padding: const EdgeInsets.all(12),
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(world: WBWorld.materie, 
         color: Colors.orange.withValues(alpha: 0.08),
         borderRadius: BorderRadius.circular(16),
         border: Border.all(color: Colors.orange.withValues(alpha: 0.25)),
@@ -1109,7 +1110,7 @@ class _GeopolitikMapScreenState extends State<GeopolitikMapScreen>
 
     return Container(
       margin: const EdgeInsets.only(bottom: 10),
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(world: WBWorld.materie, 
         color: Colors.white.withValues(alpha: 0.05),
         borderRadius: BorderRadius.circular(16),
         border: Border.all(color: Colors.white.withValues(alpha: 0.08)),
@@ -1227,7 +1228,7 @@ class _GeopolitikMapScreenState extends State<GeopolitikMapScreen>
         final event = _ownEvents[i];
         return Container(
           margin: const EdgeInsets.only(bottom: 12),
-          decoration: BoxDecoration(
+          decoration: WBBoxDecoration(world: WBWorld.materie, 
             color: Colors.white.withValues(alpha: 0.05),
             borderRadius: BorderRadius.circular(16),
             border: Border.all(color: Colors.white.withValues(alpha: 0.08)),
@@ -1238,7 +1239,7 @@ class _GeopolitikMapScreenState extends State<GeopolitikMapScreen>
             leading: Container(
               width: 48,
               height: 48,
-              decoration: BoxDecoration(
+              decoration: WBBoxDecoration(world: WBWorld.materie, 
                 color: _accentRed.withValues(alpha: 0.15),
                 borderRadius: BorderRadius.circular(12),
                 border: Border.all(color: _accentRed.withValues(alpha: 0.4)),

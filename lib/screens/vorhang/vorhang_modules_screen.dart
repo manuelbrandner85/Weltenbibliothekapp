@@ -1,3 +1,4 @@
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -230,7 +231,7 @@ class _VorhangModulesScreenState extends State<VorhangModulesScreen>
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    return WBScaffold(world: WBWorld.vorhang, 
       extendBodyBehindAppBar: true,
       backgroundColor: _bgBlack,
       appBar: WBGlassAppBar(
@@ -353,14 +354,14 @@ class _VorhangModulesScreenState extends State<VorhangModulesScreen>
   Widget _buildTabBar() {
     return Container(
       margin: const EdgeInsets.fromLTRB(16, 12, 16, 4),
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(world: WBWorld.vorhang, 
         borderRadius: BorderRadius.circular(12),
         color: _surface.withValues(alpha: 0.55),
         border: Border.all(color: _gold.withValues(alpha: 0.2)),
       ),
       child: TabBar(
         controller: _tabController,
-        indicator: BoxDecoration(
+        indicator: WBBoxDecoration(world: WBWorld.vorhang, 
           borderRadius: BorderRadius.circular(10),
           color: _gold.withValues(alpha: 0.18),
           border: Border.all(color: _gold.withValues(alpha: 0.6)),
@@ -462,7 +463,7 @@ class _VorhangModulesScreenState extends State<VorhangModulesScreen>
     final next = _nextModule();
     return Container(
       padding: const EdgeInsets.all(20),
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(world: WBWorld.vorhang, 
         borderRadius: BorderRadius.circular(16),
         gradient: LinearGradient(
           begin: Alignment.topLeft,
@@ -605,7 +606,7 @@ class _VorhangModulesScreenState extends State<VorhangModulesScreen>
 
     return Container(
       margin: const EdgeInsets.only(bottom: 12),
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(world: WBWorld.vorhang, 
         borderRadius: BorderRadius.circular(14),
         color: _surface.withValues(alpha: 0.55),
         border: Border.all(
@@ -743,7 +744,7 @@ class _VorhangModulesScreenState extends State<VorhangModulesScreen>
       child: Container(
         margin: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
         padding: const EdgeInsets.all(12),
-        decoration: BoxDecoration(
+        decoration: WBBoxDecoration(world: WBWorld.vorhang, 
           borderRadius: BorderRadius.circular(10),
           color:
               isCompleted ? _gold.withValues(alpha: 0.06) : Colors.transparent,
@@ -930,7 +931,7 @@ class _BossTestCard extends StatelessWidget {
         borderRadius: BorderRadius.circular(14),
         child: Container(
           padding: const EdgeInsets.all(14),
-          decoration: BoxDecoration(
+          decoration: WBBoxDecoration(world: WBWorld.vorhang, 
             borderRadius: BorderRadius.circular(14),
             gradient: LinearGradient(
               colors: [
@@ -1059,7 +1060,7 @@ class _BossTestScreenState extends State<_BossTestScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    return WBScaffold(world: WBWorld.vorhang, 
       backgroundColor: const Color(0xFF000000),
       appBar: AppBar(
         backgroundColor: Colors.transparent,
@@ -1118,7 +1119,7 @@ class _BossTestScreenState extends State<_BossTestScreen> {
     return Container(
       margin: const EdgeInsets.only(bottom: 14),
       padding: const EdgeInsets.all(14),
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(world: WBWorld.vorhang, 
         color: const Color(0xFF0D0B00),
         borderRadius: BorderRadius.circular(14),
         border: Border.all(color: _gold.withValues(alpha: 0.25)),
@@ -1159,7 +1160,7 @@ class _BossTestScreenState extends State<_BossTestScreen> {
       child: Container(
         margin: const EdgeInsets.only(bottom: 6),
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
-        decoration: BoxDecoration(
+        decoration: WBBoxDecoration(world: WBWorld.vorhang, 
           color: selected
               ? _gold.withValues(alpha: 0.2)
               : Colors.white.withValues(alpha: 0.03),
@@ -1224,7 +1225,7 @@ class _BossTestScreenState extends State<_BossTestScreen> {
                   horizontal: 14,
                   vertical: 8,
                 ),
-                decoration: BoxDecoration(
+                decoration: WBBoxDecoration(world: WBWorld.vorhang, 
                   color: _gold.withValues(alpha: 0.2),
                   borderRadius: BorderRadius.circular(20),
                   border: Border.all(color: _gold),

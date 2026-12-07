@@ -5,6 +5,7 @@
 // grau = locked), rechts die Modul-Karte. Boss-Module bekommen einen
 // größeren Dot mit Krone.
 
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:flutter/material.dart';
 
 class VorhangBranchPath extends StatelessWidget {
@@ -161,7 +162,7 @@ class _PathRow extends StatelessWidget {
                   borderRadius: BorderRadius.circular(10),
                   child: Container(
                     padding: const EdgeInsets.all(11),
-                    decoration: BoxDecoration(
+                    decoration: WBBoxDecoration(world: WBWorld.vorhang, 
                       borderRadius: BorderRadius.circular(10),
                       color: isCompleted
                           ? accent.withValues(alpha: 0.08)

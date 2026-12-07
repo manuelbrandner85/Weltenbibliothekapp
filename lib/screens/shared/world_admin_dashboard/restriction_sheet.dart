@@ -293,7 +293,7 @@ class _RestrictionSheetState extends State<_RestrictionSheet> {
   Widget _buildAllToggle() {
     final active = _active.containsKey('all');
     return Container(
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(
         color:
             _all ? Colors.red.withValues(alpha: 0.14) : const Color(0xFF15111F),
         borderRadius: BorderRadius.circular(12),
@@ -328,7 +328,7 @@ class _RestrictionSheetState extends State<_RestrictionSheet> {
     final checked = _selected.contains(key);
     return Container(
       margin: const EdgeInsets.symmetric(vertical: 3),
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(
         color: active
             ? Colors.orange.withValues(alpha: 0.1)
             : const Color(0xFF12101C),

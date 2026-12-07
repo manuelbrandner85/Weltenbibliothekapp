@@ -15,6 +15,7 @@
 //
 // Safety: "Zurück ins Hier"-Button immer sichtbar.
 
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:convert';
 import 'dart:math' as math;
 import 'dart:ui';
@@ -295,7 +296,7 @@ class _ShamanicGuidedJourneyScreenState
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    return WBScaffold(world: WBWorld.energie, 
       backgroundColor: _bg(context),
       extendBodyBehindAppBar: true,
       appBar: WBGlassAppBar(
@@ -401,7 +402,7 @@ class _ShamanicGuidedJourneyScreenState
             filter: ImageFilter.blur(sigmaX: 10, sigmaY: 10),
             child: Container(
               padding: const EdgeInsets.all(14),
-              decoration: BoxDecoration(
+              decoration: WBBoxDecoration(world: WBWorld.energie, 
                 color: Colors.white.withValues(alpha: 0.05),
                 borderRadius: BorderRadius.circular(18),
                 border: Border.all(color: Colors.white.withValues(alpha: 0.08)),
@@ -452,7 +453,7 @@ class _ShamanicGuidedJourneyScreenState
         const SizedBox(height: 10),
         Container(
           padding: const EdgeInsets.all(12),
-          decoration: BoxDecoration(
+          decoration: WBBoxDecoration(world: WBWorld.energie, 
             color: Colors.redAccent.withValues(alpha: 0.08),
             borderRadius: BorderRadius.circular(12),
             border: Border.all(color: Colors.redAccent.withValues(alpha: 0.3)),
@@ -495,7 +496,7 @@ class _ShamanicGuidedJourneyScreenState
           child: AnimatedContainer(
             duration: const Duration(milliseconds: 250),
             padding: const EdgeInsets.all(14),
-            decoration: BoxDecoration(
+            decoration: WBBoxDecoration(world: WBWorld.energie, 
               gradient: sel
                   ? LinearGradient(colors: [
                       w.color.withValues(alpha: 0.35),
@@ -627,7 +628,7 @@ class _ShamanicGuidedJourneyScreenState
               filter: ImageFilter.blur(sigmaX: 12, sigmaY: 12),
               child: Container(
                 padding: const EdgeInsets.all(18),
-                decoration: BoxDecoration(
+                decoration: WBBoxDecoration(world: WBWorld.energie, 
                   gradient: LinearGradient(
                     begin: Alignment.topLeft,
                     end: Alignment.bottomRight,
@@ -803,7 +804,7 @@ class _ShamanicGuidedJourneyScreenState
                 return Container(
                   margin: const EdgeInsets.only(bottom: 8),
                   padding: const EdgeInsets.all(12),
-                  decoration: BoxDecoration(
+                  decoration: WBBoxDecoration(world: WBWorld.energie, 
                     color: Colors.white.withValues(alpha: 0.04),
                     borderRadius: BorderRadius.circular(12),
                     border: Border.all(color: w.color.withValues(alpha: 0.2)),

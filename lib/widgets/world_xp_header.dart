@@ -9,6 +9,7 @@
 // Verwendung:
 //   WorldXpHeader(world: 'vorhang', accent: gold)
 
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:flutter/material.dart';
 
 import '../services/gamification_service.dart';
@@ -62,7 +63,7 @@ class _WorldXpHeaderState extends State<WorldXpHeader> {
       child: Container(
         margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
         padding: const EdgeInsets.all(14),
-        decoration: BoxDecoration(
+        decoration: WBBoxDecoration(
           gradient: LinearGradient(
             colors: [
               widget.accent.withValues(alpha: 0.16),
@@ -134,7 +135,7 @@ class _WorldXpHeaderState extends State<WorldXpHeader> {
                   Container(
                     padding:
                         const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-                    decoration: BoxDecoration(
+                    decoration: WBBoxDecoration(
                       color: Colors.orange.withValues(alpha: 0.15),
                       borderRadius: BorderRadius.circular(12),
                       border: Border.all(

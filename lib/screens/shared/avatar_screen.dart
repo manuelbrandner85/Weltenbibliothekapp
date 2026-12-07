@@ -1,3 +1,4 @@
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:math';
 
 import 'package:flutter/material.dart';
@@ -182,7 +183,7 @@ class _AvatarScreenState extends State<AvatarScreen>
   @override
   Widget build(BuildContext context) {
     final int stage = _stageFromXp(_totalXp);
-    return Scaffold(
+    return WBScaffold(
       backgroundColor: _kBg,
       appBar: AppBar(
         backgroundColor: _kBg,
@@ -265,7 +266,7 @@ class _AvatarDisplay extends StatelessWidget {
     return Container(
       width: double.infinity,
       height: 300,
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(
         color: _kSurface,
         borderRadius: BorderRadius.circular(24),
         border: Border.all(
@@ -683,7 +684,7 @@ class _StageIndicator extends StatelessWidget {
 
     return Container(
       padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(
         color: _kSurface,
         borderRadius: BorderRadius.circular(16),
         border: Border.all(color: Colors.white.withAlpha(20)),
@@ -697,7 +698,7 @@ class _StageIndicator extends StatelessWidget {
                 width: 32,
                 height: 32,
                 alignment: Alignment.center,
-                decoration: BoxDecoration(
+                decoration: WBBoxDecoration(
                   color: _stageColor(stage).withAlpha(40),
                   borderRadius: BorderRadius.circular(8),
                   border: Border.all(color: _stageColor(stage).withAlpha(120)),
@@ -808,7 +809,7 @@ class _CustomTitleField extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(
         color: _kSurface,
         borderRadius: BorderRadius.circular(16),
         border: Border.all(color: Colors.white.withAlpha(20)),
@@ -892,7 +893,7 @@ class _CustomTitleField extends StatelessWidget {
                   child: Container(
                     padding:
                         const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-                    decoration: BoxDecoration(
+                    decoration: WBBoxDecoration(
                       color: _kEnergie.withAlpha(30),
                       borderRadius: BorderRadius.circular(8),
                       border: Border.all(color: _kEnergie.withAlpha(80)),
@@ -939,7 +940,7 @@ class _WorldBalanceBars extends StatelessWidget {
 
     return Container(
       padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(
         color: _kSurface,
         borderRadius: BorderRadius.circular(16),
         border: Border.all(color: Colors.white.withAlpha(20)),
@@ -1020,7 +1021,7 @@ class _EquippedArtifacts extends StatelessWidget {
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(
         color: _kSurface,
         borderRadius: BorderRadius.circular(16),
         border: Border.all(color: Colors.white.withAlpha(20)),
@@ -1054,7 +1055,7 @@ class _EquippedArtifacts extends StatelessWidget {
                     (name) => Container(
                       padding: const EdgeInsets.symmetric(
                           horizontal: 12, vertical: 6),
-                      decoration: BoxDecoration(
+                      decoration: WBBoxDecoration(
                         color: _kVorhang.withAlpha(25),
                         borderRadius: BorderRadius.circular(20),
                         border: Border.all(color: _kVorhang.withAlpha(80)),

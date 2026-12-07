@@ -21,6 +21,7 @@
 // "Bedeutung" Bottom-Sheet pro Stufe mit Mythos + Meditation.
 // "Saven" speichert Snapshot in spirit_readings (tool: 'geometry').
 
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:math' as math;
 import 'dart:ui';
 
@@ -244,7 +245,7 @@ class _SacredGeometryConstructorScreenState
             const SizedBox(height: 8),
             Container(
               padding: const EdgeInsets.all(14),
-              decoration: BoxDecoration(
+              decoration: WBBoxDecoration(world: WBWorld.energie, 
                 color: _accent.withValues(alpha: 0.1),
                 borderRadius: BorderRadius.circular(14),
                 border: Border.all(color: _accent.withValues(alpha: 0.3)),
@@ -270,7 +271,7 @@ class _SacredGeometryConstructorScreenState
             .map((c) => Container(
                   padding:
                       const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-                  decoration: BoxDecoration(
+                  decoration: WBBoxDecoration(world: WBWorld.energie, 
                     color: _primary.withValues(alpha: 0.15),
                     borderRadius: BorderRadius.circular(16),
                     border: Border.all(color: _primary.withValues(alpha: 0.4)),
@@ -354,7 +355,7 @@ class _SacredGeometryConstructorScreenState
   Widget build(BuildContext context) {
     final info = _stages[_stage];
 
-    return Scaffold(
+    return WBScaffold(world: WBWorld.energie, 
       backgroundColor: _bg(context),
       extendBodyBehindAppBar: true,
       appBar: WBGlassAppBar(
@@ -439,7 +440,7 @@ class _SacredGeometryConstructorScreenState
                       filter: ImageFilter.blur(sigmaX: 10, sigmaY: 10),
                       child: Container(
                         padding: const EdgeInsets.all(14),
-                        decoration: BoxDecoration(
+                        decoration: WBBoxDecoration(world: WBWorld.energie, 
                           color: Colors.white.withValues(alpha: 0.06),
                           borderRadius: BorderRadius.circular(18),
                           border: Border.all(
@@ -471,7 +472,7 @@ class _SacredGeometryConstructorScreenState
                             Container(
                               padding: const EdgeInsets.symmetric(
                                   horizontal: 10, vertical: 4),
-                              decoration: BoxDecoration(
+                              decoration: WBBoxDecoration(world: WBWorld.energie, 
                                 color: _gold.withValues(alpha: 0.15),
                                 borderRadius: BorderRadius.circular(12),
                                 border: Border.all(
@@ -509,7 +510,7 @@ class _SacredGeometryConstructorScreenState
                               child: Stack(children: [
                                 // Glassmorpher Hintergrund des Canvases
                                 Container(
-                                  decoration: BoxDecoration(
+                                  decoration: WBBoxDecoration(world: WBWorld.energie, 
                                     color: Colors.black.withValues(alpha: 0.35),
                                     borderRadius: BorderRadius.circular(20),
                                     border: Border.all(
@@ -562,7 +563,7 @@ class _SacredGeometryConstructorScreenState
                       filter: ImageFilter.blur(sigmaX: 12, sigmaY: 12),
                       child: Container(
                         padding: const EdgeInsets.fromLTRB(10, 10, 10, 12),
-                        decoration: BoxDecoration(
+                        decoration: WBBoxDecoration(world: WBWorld.energie, 
                           color: Colors.white.withValues(alpha: 0.05),
                           borderRadius: BorderRadius.circular(18),
                           border: Border.all(
@@ -588,7 +589,7 @@ class _SacredGeometryConstructorScreenState
                                             const Duration(milliseconds: 250),
                                         padding: const EdgeInsets.symmetric(
                                             horizontal: 12, vertical: 6),
-                                        decoration: BoxDecoration(
+                                        decoration: WBBoxDecoration(world: WBWorld.energie, 
                                           gradient: sel
                                               ? LinearGradient(
                                                   colors: [_primary, _accent])

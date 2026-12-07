@@ -1,3 +1,4 @@
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:flutter/material.dart';
 // OpenClaw v2.0
 import 'package:flutter/services.dart';
@@ -308,7 +309,7 @@ class _KnowledgeReaderModeState extends State<KnowledgeReaderMode> {
         ? const Color(0xFF2196F3)
         : const Color(0xFF9C27B0);
 
-    return Scaffold(
+    return WBScaffold(
       backgroundColor: isDark ? const Color(0xFF0A0A0A) : Colors.white,
       body: GestureDetector(
         onTap: () => setState(() => _showControls = !_showControls),
@@ -460,7 +461,7 @@ class _KnowledgeReaderModeState extends State<KnowledgeReaderMode> {
                     sliver: SliverToBoxAdapter(
                       child: Container(
                         padding: const EdgeInsets.all(16),
-                        decoration: BoxDecoration(
+                        decoration: WBBoxDecoration(
                           color: primaryColor.withValues(alpha: 0.1),
                           borderRadius: BorderRadius.circular(12),
                           border: Border.all(
@@ -653,7 +654,7 @@ class _KnowledgeReaderModeState extends State<KnowledgeReaderMode> {
         child: Container(
           margin: const EdgeInsets.symmetric(horizontal: 4),
           padding: const EdgeInsets.symmetric(vertical: 12),
-          decoration: BoxDecoration(
+          decoration: WBBoxDecoration(
             color: isSelected
                 ? primaryColor.withValues(alpha: 0.2)
                 : Colors.transparent,

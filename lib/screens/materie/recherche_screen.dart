@@ -6,6 +6,7 @@
 /// Tab 2: Statistiken -- fl_chart BarChart with 7 / 30-day toggle
 library;
 
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
 
@@ -525,7 +526,7 @@ class _StatsTabState extends State<_StatsTab> {
                 ),
                 // 7 / 30 toggle
                 Container(
-                  decoration: BoxDecoration(
+                  decoration: WBBoxDecoration(world: WBWorld.materie, 
                     color: _kSurface,
                     borderRadius: BorderRadius.circular(8),
                     border: Border.all(
@@ -859,7 +860,7 @@ class _MetricCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(world: WBWorld.materie, 
         color: _kSurface,
         borderRadius: BorderRadius.circular(12),
         border: Border.all(color: Colors.white.withValues(alpha: 0.07)),

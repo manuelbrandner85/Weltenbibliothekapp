@@ -434,7 +434,7 @@ class _UsersTabState extends State<_UsersTab> {
                     child: Container(
                       padding: const EdgeInsets.symmetric(
                           horizontal: 12, vertical: 7),
-                      decoration: BoxDecoration(
+                      decoration: WBBoxDecoration(
                         color: sel
                             ? Colors.blueGrey.withValues(alpha: 0.25)
                             : Colors.white.withValues(alpha: 0.05),
@@ -525,7 +525,7 @@ class _UsersTabState extends State<_UsersTab> {
           title: Row(children: [
             Container(
               padding: const EdgeInsets.all(7),
-              decoration: BoxDecoration(
+              decoration: WBBoxDecoration(
                 color: Colors.red.withValues(alpha: 0.2),
                 borderRadius: BorderRadius.circular(10),
                 border: Border.all(color: Colors.red.withValues(alpha: 0.4)),
@@ -572,7 +572,7 @@ class _UsersTabState extends State<_UsersTab> {
                       child: Container(
                         padding: const EdgeInsets.symmetric(
                             horizontal: 12, vertical: 7),
-                        decoration: BoxDecoration(
+                        decoration: WBBoxDecoration(
                           color: sel
                               ? (isPerm ? Colors.red : Colors.orange)
                                   .withValues(alpha: 0.2)
@@ -1298,7 +1298,7 @@ class _UsersTabState extends State<_UsersTab> {
                       child: Container(
                         padding: const EdgeInsets.symmetric(
                             horizontal: 12, vertical: 7),
-                        decoration: BoxDecoration(
+                        decoration: WBBoxDecoration(
                           color: sel
                               ? (neg ? Colors.red : const Color(0xFFFFC107))
                                   .withValues(alpha: 0.2)
@@ -1468,7 +1468,7 @@ class _UsersTabState extends State<_UsersTab> {
                     Container(
                       padding: const EdgeInsets.symmetric(
                           horizontal: 10, vertical: 4),
-                      decoration: BoxDecoration(
+                      decoration: WBBoxDecoration(
                         color: widget.accent.withValues(alpha: 0.12),
                         borderRadius: BorderRadius.circular(20),
                         border: Border.all(
@@ -1607,7 +1607,7 @@ class _UsersTabState extends State<_UsersTab> {
                           duration: const Duration(milliseconds: 200),
                           padding: const EdgeInsets.symmetric(
                               horizontal: 14, vertical: 8),
-                          decoration: BoxDecoration(
+                          decoration: WBBoxDecoration(
                             color: sel
                                 ? widget.accent.withValues(alpha: 0.2)
                                 : Colors.white.withValues(alpha: 0.06),
@@ -1644,7 +1644,7 @@ class _UsersTabState extends State<_UsersTab> {
                       duration: const Duration(milliseconds: 200),
                       padding: const EdgeInsets.symmetric(
                           horizontal: 14, vertical: 8),
-                      decoration: BoxDecoration(
+                      decoration: WBBoxDecoration(
                         color: _showBotSuspects
                             ? const Color(0xFFFF6F00).withValues(alpha: 0.18)
                             : Colors.white.withValues(alpha: 0.06),
@@ -1683,7 +1683,7 @@ class _UsersTabState extends State<_UsersTab> {
                     duration: const Duration(milliseconds: 200),
                     padding:
                         const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
-                    decoration: BoxDecoration(
+                    decoration: WBBoxDecoration(
                       color: _hideGhosts
                           ? Colors.orange.withValues(alpha: 0.15)
                           : Colors.white.withValues(alpha: 0.06),
@@ -1761,7 +1761,7 @@ class _UsersTabState extends State<_UsersTab> {
                 child: Container(
                   padding:
                       const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-                  decoration: BoxDecoration(
+                  decoration: WBBoxDecoration(
                     color: Colors.red.withValues(alpha: 0.08),
                     borderRadius: BorderRadius.circular(10),
                     border: Border.all(
@@ -1804,7 +1804,7 @@ class _UsersTabState extends State<_UsersTab> {
                 child: Container(
                   padding:
                       const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-                  decoration: BoxDecoration(
+                  decoration: WBBoxDecoration(
                     color: widget.accent.withValues(alpha: 0.10),
                     borderRadius: BorderRadius.circular(10),
                     border: Border.all(

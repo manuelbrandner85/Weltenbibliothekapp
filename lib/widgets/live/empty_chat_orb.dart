@@ -1,6 +1,7 @@
 // Empty-State fuer Live-Chat Raeume:
 // Atmender Welt-Orb (Materie rot / Energie lila) statt generisches Bubble-Icon.
 
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
 
@@ -148,7 +149,7 @@ class _EmptyChatOrbState extends State<EmptyChatOrb>
             const SizedBox(height: 14),
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-              decoration: BoxDecoration(
+              decoration: WBBoxDecoration(
                 color: Colors.white.withValues(alpha: 0.05),
                 borderRadius: BorderRadius.circular(99),
                 border: Border.all(

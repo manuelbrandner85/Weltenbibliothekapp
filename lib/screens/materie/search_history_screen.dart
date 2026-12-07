@@ -1,3 +1,4 @@
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:flutter/material.dart';
 // OpenClaw v2.0
 import '../../services/search_history_service.dart';
@@ -36,7 +37,7 @@ class _SearchHistoryScreenState extends State<SearchHistoryScreen> {
     final history = _filteredHistory;
     final stats = SearchHistoryService.getStatistics();
 
-    return Scaffold(
+    return WBScaffold(world: WBWorld.materie, 
       backgroundColor: const Color(0xFF04080F),
       appBar: WBGlassAppBar(
         world: WBWorld.materie,
@@ -102,7 +103,7 @@ class _SearchHistoryScreenState extends State<SearchHistoryScreen> {
             Container(
               margin: const EdgeInsets.all(16),
               padding: const EdgeInsets.all(16),
-              decoration: BoxDecoration(
+              decoration: WBBoxDecoration(world: WBWorld.materie, 
                 color: Colors.white.withValues(alpha: 0.1),
                 borderRadius: BorderRadius.circular(12),
                 border: Border.all(color: Colors.cyan.withValues(alpha: 0.3)),

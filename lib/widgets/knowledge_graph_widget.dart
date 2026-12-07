@@ -1,3 +1,4 @@
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:graphview/GraphView.dart';
@@ -439,7 +440,7 @@ class NodeDetailSheet extends StatelessWidget {
       constraints: BoxConstraints(
         maxHeight: MediaQuery.of(context).size.height * 0.65,
       ),
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(
         color: const Color(0xFF0D0D1E),
         borderRadius: const BorderRadius.vertical(top: Radius.circular(20)),
         border: Border.all(
@@ -582,7 +583,7 @@ class NodeDetailSheet extends StatelessWidget {
                         return Container(
                           padding: const EdgeInsets.symmetric(
                               horizontal: 10, vertical: 6),
-                          decoration: BoxDecoration(
+                          decoration: WBBoxDecoration(
                             color: cn.color.withValues(alpha: 0.15),
                             borderRadius: BorderRadius.circular(20),
                             border: Border.all(

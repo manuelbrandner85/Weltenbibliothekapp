@@ -2,6 +2,7 @@
 /// Weltenbibliothek v61 - mit Meditation-Stats + Moon Journal
 library;
 
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import 'package:speech_to_text/speech_to_text.dart' as stt;
@@ -56,7 +57,7 @@ class _MoonPhaseTrackerScreenState extends State<MoonPhaseTrackerScreen> {
   Widget build(BuildContext context) {
     final moonPhase = _getCurrentMoonPhase();
 
-    return Scaffold(
+    return WBScaffold(world: WBWorld.energie, 
       backgroundColor: const Color(0xFF06040F),
       appBar: WBGlassAppBar(
         world: WBWorld.energie,
@@ -227,7 +228,7 @@ class _MoonPhaseTrackerScreenState extends State<MoonPhaseTrackerScreen> {
       child: Container(
         margin: EdgeInsets.only(bottom: 12),
         padding: EdgeInsets.all(16),
-        decoration: BoxDecoration(
+        decoration: WBBoxDecoration(world: WBWorld.energie, 
           color: isSelected
               ? Colors.indigo.withValues(alpha: 0.3)
               : Colors.white.withValues(alpha: 0.05),

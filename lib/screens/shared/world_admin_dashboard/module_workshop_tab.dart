@@ -609,7 +609,7 @@ class _ModuleWorkshopTabState extends State<_ModuleWorkshopTab>
         borderRadius: BorderRadius.circular(10),
         child: Container(
           padding: const EdgeInsets.symmetric(vertical: 8),
-          decoration: BoxDecoration(
+          decoration: WBBoxDecoration(
             color: active
                 ? widget.accentBright.withValues(alpha: 0.16)
                 : Colors.white.withValues(alpha: 0.04),
@@ -661,7 +661,7 @@ class _ModuleWorkshopTabState extends State<_ModuleWorkshopTab>
       borderRadius: BorderRadius.circular(20),
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
-        decoration: BoxDecoration(
+        decoration: WBBoxDecoration(
           color: active
               ? widget.accentBright.withValues(alpha: 0.18)
               : Colors.white.withValues(alpha: 0.04),
@@ -688,7 +688,7 @@ class _ModuleWorkshopTabState extends State<_ModuleWorkshopTab>
     return Container(
       margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
       padding: const EdgeInsets.all(8),
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(
         color: Colors.amber.withValues(alpha: 0.08),
         borderRadius: BorderRadius.circular(8),
         border: Border.all(color: Colors.amber.withValues(alpha: 0.25)),
@@ -848,7 +848,7 @@ class _ModuleWorkshopTabState extends State<_ModuleWorkshopTab>
     final m = _draftModule!;
     return Container(
       padding: const EdgeInsets.all(14),
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(
         color: Colors.white.withValues(alpha: 0.04),
         borderRadius: BorderRadius.circular(12),
         border: Border.all(color: widget.accent.withValues(alpha: 0.4)),
@@ -982,7 +982,7 @@ class _ModuleWorkshopTabState extends State<_ModuleWorkshopTab>
 
     return Container(
       padding: const EdgeInsets.all(10),
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(
         color: Colors.white.withValues(alpha: 0.03),
         borderRadius: BorderRadius.circular(10),
         border: Border.all(color: widget.accent.withValues(alpha: 0.25)),
@@ -1092,7 +1092,7 @@ class _ModuleWorkshopTabState extends State<_ModuleWorkshopTab>
 
     return Container(
       padding: const EdgeInsets.all(10),
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(
         color: Colors.white.withValues(alpha: 0.03),
         borderRadius: BorderRadius.circular(10),
         border: Border.all(color: widget.accent.withValues(alpha: 0.25)),
@@ -1547,7 +1547,7 @@ class _ModuleWorkshopTabState extends State<_ModuleWorkshopTab>
     return Container(
       margin: const EdgeInsets.only(bottom: 10),
       padding: const EdgeInsets.all(12),
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(
         color: Colors.white.withValues(alpha: 0.04),
         borderRadius: BorderRadius.circular(12),
         border: Border.all(color: badgeColor.withValues(alpha: 0.35)),
@@ -1585,7 +1585,7 @@ class _ModuleWorkshopTabState extends State<_ModuleWorkshopTab>
                       !_existingBranches.contains(branch));
               return Container(
                 padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-                decoration: BoxDecoration(
+                decoration: WBBoxDecoration(
                   color: (isNewTheme ? Colors.purpleAccent : Colors.white24)
                       .withValues(alpha: 0.15),
                   borderRadius: BorderRadius.circular(10),
@@ -1966,7 +1966,7 @@ class _ModulePreviewSheet extends StatelessWidget {
 
   Widget _chip(String label, Color c) => Container(
         padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-        decoration: BoxDecoration(
+        decoration: WBBoxDecoration(
           color: c.withValues(alpha: 0.12),
           borderRadius: BorderRadius.circular(12),
           border: Border.all(color: c.withValues(alpha: 0.4)),
@@ -2481,7 +2481,7 @@ class _FunctionWorkshopState extends State<_FunctionWorkshop>
     return Container(
       margin: const EdgeInsets.only(bottom: 6),
       padding: const EdgeInsets.all(10),
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(
         color: Colors.white.withValues(alpha: 0.03),
         borderRadius: BorderRadius.circular(10),
         border: Border.all(color: Colors.white10),
@@ -2626,7 +2626,7 @@ class _FunctionWorkshopState extends State<_FunctionWorkshop>
       children: [
         Container(
           padding: const EdgeInsets.all(10),
-          decoration: BoxDecoration(
+          decoration: WBBoxDecoration(
             color: Colors.amber.withValues(alpha: 0.08),
             borderRadius: BorderRadius.circular(8),
             border: Border.all(color: Colors.amber.withValues(alpha: 0.25)),
@@ -2767,7 +2767,7 @@ class _FunctionWorkshopState extends State<_FunctionWorkshop>
           const SizedBox(height: 14),
           Container(
             padding: const EdgeInsets.all(12),
-            decoration: BoxDecoration(
+            decoration: WBBoxDecoration(
               color: Colors.green.withValues(alpha: 0.1),
               borderRadius: BorderRadius.circular(10),
               border: Border.all(color: Colors.green.withValues(alpha: 0.4)),
@@ -2893,7 +2893,7 @@ class _FunctionWorkshopState extends State<_FunctionWorkshop>
     return Container(
       margin: const EdgeInsets.only(bottom: 8),
       padding: const EdgeInsets.all(10),
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(
         color: Colors.amber.withValues(alpha: 0.06),
         borderRadius: BorderRadius.circular(10),
         border: Border.all(color: Colors.amber.withValues(alpha: 0.3)),
@@ -3009,7 +3009,7 @@ class _FunctionWorkshopState extends State<_FunctionWorkshop>
     return Container(
       margin: const EdgeInsets.only(bottom: 8),
       padding: const EdgeInsets.all(10),
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(
         color: Colors.white.withValues(alpha: 0.04),
         borderRadius: BorderRadius.circular(10),
         border: Border.all(color: Colors.greenAccent.withValues(alpha: 0.25)),

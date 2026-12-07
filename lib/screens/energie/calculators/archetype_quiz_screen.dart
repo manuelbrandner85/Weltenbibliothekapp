@@ -3,6 +3,7 @@
 // 12 Multiple-Choice-Szenario-Fragen. Antworten mappen auf einen der
 // 12 Pearson-Archetypen. Dominanter Archetyp = höchster Score.
 
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:flutter/material.dart';
 import '../../../widgets/wb/wb_emoji_icon.dart';
 
@@ -238,7 +239,7 @@ class _ArchetypeQuizScreenState extends State<ArchetypeQuizScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    return WBScaffold(world: WBWorld.energie, 
       backgroundColor: _bg,
       appBar: AppBar(
         backgroundColor: _accent,
@@ -309,7 +310,7 @@ class _ArchetypeQuizScreenState extends State<ArchetypeQuizScreen> {
     return Container(
       margin: const EdgeInsets.only(bottom: 10),
       padding: const EdgeInsets.all(12),
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(world: WBWorld.energie, 
         color: _surface,
         borderRadius: BorderRadius.circular(12),
         border: Border.all(color: Colors.white.withValues(alpha: 0.08)),
@@ -330,7 +331,7 @@ class _ArchetypeQuizScreenState extends State<ArchetypeQuizScreen> {
                 margin: const EdgeInsets.only(bottom: 4),
                 padding:
                     const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
-                decoration: BoxDecoration(
+                decoration: WBBoxDecoration(world: WBWorld.energie, 
                   color: _answers[i] == j
                       ? _accent.withValues(alpha: 0.25)
                       : Colors.transparent,
@@ -482,7 +483,7 @@ class _ArchetypeQuizScreenState extends State<ArchetypeQuizScreen> {
     return Container(
       margin: const EdgeInsets.only(bottom: 8),
       padding: const EdgeInsets.all(12),
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(world: WBWorld.energie, 
         color: _surface,
         borderRadius: BorderRadius.circular(12),
         border: Border.all(color: a.color.withValues(alpha: 0.4)),

@@ -5,6 +5,7 @@
 // Erscheint NUR wenn wirklich ein Download läuft (phase == downloading),
 // für checking kurz, für done/error sofort wieder weg.
 
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -67,7 +68,7 @@ class _PatchDownloadIndicatorState extends State<PatchDownloadIndicator>
         opacity: _fadeAnim,
         child: Container(
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
-          decoration: BoxDecoration(
+          decoration: WBBoxDecoration(
             color: const Color(0xFF0A1020).withValues(alpha: 0.95),
             borderRadius: BorderRadius.circular(16),
             border: Border.all(

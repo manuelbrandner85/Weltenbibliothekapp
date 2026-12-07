@@ -5,6 +5,7 @@
 // Nachricht + Count. Tap navigiert zu... der Chat-Tab muss extern
 // geöffnet werden (nicht von hier — wir bieten nur Callback).
 
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -182,7 +183,7 @@ class _TrendingCard extends StatelessWidget {
         child: Container(
           width: 220,
           padding: const EdgeInsets.all(12),
-          decoration: BoxDecoration(
+          decoration: WBBoxDecoration(
             borderRadius: BorderRadius.circular(14),
             gradient: LinearGradient(
               colors: [

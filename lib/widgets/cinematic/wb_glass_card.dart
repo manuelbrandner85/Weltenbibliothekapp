@@ -1,3 +1,4 @@
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:ui';
 import 'package:flutter/material.dart';
 import '../../theme/wb_cinematic_tokens.dart';
@@ -89,7 +90,8 @@ class WBGlassCard extends StatelessWidget {
           filter:
               ImageFilter.blur(sigmaX: wb.blurMedium, sigmaY: wb.blurMedium),
           child: DecoratedBox(
-            decoration: BoxDecoration(
+            decoration: WBBoxDecoration(
+              world: world == WBWorld.neutral ? null : world,
               color: bg,
               borderRadius: BorderRadius.circular(radius),
               border: Border.all(color: wb.glassStroke, width: 1),

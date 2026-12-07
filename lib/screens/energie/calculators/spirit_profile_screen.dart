@@ -7,6 +7,7 @@
 // Prosa — daher ergibt EIN zusammengefasster Bericht mehr Sinn als 10
 // Einzel-Klicks.
 
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:flutter/material.dart';
 
 import '../../../widgets/chat/chat_markdown_text.dart';
@@ -91,7 +92,7 @@ class _SpiritProfileScreenState extends State<SpiritProfileScreen> {
   Widget build(BuildContext context) {
     return DefaultTabController(
       length: _tabs.length,
-      child: Scaffold(
+      child: WBScaffold(world: WBWorld.energie, 
         backgroundColor: _bg,
         floatingActionButton: FloatingActionButton.extended(
           backgroundColor: _purple,
@@ -194,7 +195,7 @@ class _InterpretationView extends StatelessWidget {
       padding: const EdgeInsets.fromLTRB(20, 20, 20, 40),
       child: Container(
         padding: const EdgeInsets.all(20),
-        decoration: BoxDecoration(
+        decoration: WBBoxDecoration(world: WBWorld.energie, 
           gradient: LinearGradient(
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,

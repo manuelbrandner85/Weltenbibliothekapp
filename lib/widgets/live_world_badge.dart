@@ -5,6 +5,7 @@
 // poll-fallback alle 30s. Bei 0 aktiven Sessions: unsichtbar (kein Platz
 // verschwendet auf inaktive Welten).
 
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:async';
 import 'package:flutter/foundation.dart' show kDebugMode, debugPrint;
 
@@ -92,7 +93,7 @@ class _LiveWorldBadgeState extends State<LiveWorldBadge>
         final alpha = 0.5 + 0.5 * _pulse.value;
         return Container(
           padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-          decoration: BoxDecoration(
+          decoration: WBBoxDecoration(
             color: Colors.red.withValues(alpha: 0.18 * alpha),
             borderRadius: BorderRadius.circular(10),
             border: Border.all(

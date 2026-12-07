@@ -11,6 +11,7 @@
 // - Level Progress
 // =====================================================================
 
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:flutter/material.dart';
 import '../theme/wb_cinematic_tokens.dart';
 // OpenClaw v2.0
@@ -62,7 +63,7 @@ class _EnhancedProfileScreenState extends State<EnhancedProfileScreen> {
     final rewards = _rewardService.unlockedRewards;
     final streak = _dailyService.getCurrentStreak();
 
-    return Scaffold(
+    return WBScaffold(
       backgroundColor: const Color(0xFF0A0E21),
       body: CustomScrollView(
         slivers: [
@@ -337,7 +338,7 @@ class _EnhancedProfileScreenState extends State<EnhancedProfileScreen> {
   Widget _buildStatCard(String icon, String value, String label, Color color) {
     return Container(
       padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(
         color: const Color(0xFF1D1E33),
         borderRadius: BorderRadius.circular(16),
         border: Border.all(color: color.withValues(alpha: 0.3), width: 2),
@@ -415,7 +416,7 @@ class _EnhancedProfileScreenState extends State<EnhancedProfileScreen> {
     return Container(
       margin: const EdgeInsets.only(bottom: 12),
       padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(
         color: const Color(0xFF1D1E33),
         borderRadius: BorderRadius.circular(12),
         border: Border.all(

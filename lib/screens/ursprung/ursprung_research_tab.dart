@@ -2,6 +2,7 @@
 // (Erweiterung 4). Dynamic topics from Supabase with a local fallback; the
 // header/search/card/detail scaffolding is provided by the shared module.
 
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:flutter/material.dart';
 
 import '../../services/mentor_service.dart';
@@ -82,7 +83,7 @@ class UrsprungResearchTab extends StatelessWidget {
             child: Container(
               width: double.infinity,
               padding: const EdgeInsets.all(16),
-              decoration: BoxDecoration(
+              decoration: WBBoxDecoration(world: WBWorld.ursprung, 
                 gradient: LinearGradient(
                   colors: [_surface, _cyan.withValues(alpha: 0.12)],
                   begin: Alignment.topLeft,

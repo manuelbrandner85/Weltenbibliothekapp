@@ -1,3 +1,4 @@
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
@@ -325,7 +326,7 @@ class _KnowledgeGraphScreenState extends State<KnowledgeGraphScreen>
             filteredIds.contains(e.targetId))
         .toList();
 
-    return Scaffold(
+    return WBScaffold(
       backgroundColor: _bg,
       appBar: WBGlassAppBar(
         title: 'Wissensgraph',

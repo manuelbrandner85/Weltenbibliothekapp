@@ -131,7 +131,7 @@ class _ThreeCardSpreadDialogState extends State<ThreeCardSpreadDialog> {
               fallback: Container(
                 width: 90,
                 height: 140,
-                decoration: BoxDecoration(
+                decoration: WBBoxDecoration(world: WBWorld.energie, 
                   gradient: _isRevealed
                       ? LinearGradient(
                           colors: [

@@ -1,3 +1,4 @@
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -82,6 +83,7 @@ class _MaterieWorldScreenState extends ConsumerState<MaterieWorldScreen>
 
   @override
   Widget build(BuildContext context) {
+    WBMaterialImages.current = WBWorld.materie;
     final adminState = ref.watch(adminStateProvider('materie'));
 
     final tabs = [
@@ -98,7 +100,7 @@ class _MaterieWorldScreenState extends ConsumerState<MaterieWorldScreen>
 
     return Theme(
       data: WbDesign.themeFor(context, 'materie'),
-      child: Scaffold(
+      child: WBScaffold(world: WBWorld.materie, 
         extendBody: true,
         backgroundColor: const Color(0xFF000004),
         appBar: WBGlassAppBar(

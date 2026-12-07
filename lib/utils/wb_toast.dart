@@ -10,6 +10,7 @@
 //   WBToast.error(context, 'Hat nicht geklappt');
 //   WBToast.info(context, 'Synchronisiert');
 
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/foundation.dart' show kDebugMode, debugPrint;
 
@@ -127,7 +128,7 @@ class _ToastViewState extends State<_ToastView>
                   padding:
                       const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
                   constraints: const BoxConstraints(maxWidth: 320),
-                  decoration: BoxDecoration(
+                  decoration: WBBoxDecoration(
                     color: const Color(0xFF0D0D1A).withValues(alpha: 0.96),
                     borderRadius: BorderRadius.circular(24),
                     border: Border.all(color: _color.withValues(alpha: 0.6)),

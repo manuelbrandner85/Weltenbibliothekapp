@@ -1,3 +1,4 @@
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:flutter/material.dart';
 import '../../config/wb_design.dart';
 import '../../services/push_preferences_service.dart';
@@ -45,7 +46,7 @@ class _PushPreferencesScreenState extends State<PushPreferencesScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    return WBScaffold(
       backgroundColor: const Color(0xFF000004),
       appBar: const WBGlassAppBar(
         title: 'Benachrichtigungen',
@@ -247,7 +248,7 @@ class _PushPreferencesScreenState extends State<PushPreferencesScreen> {
         horizontal: WbDesign.space16,
         vertical: WbDesign.space8,
       ),
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(
         color: const Color(0xFF150E25),
         borderRadius: BorderRadius.circular(WbDesign.radiusCard),
         border: Border.all(color: WbDesign.borderSubtle),
@@ -333,7 +334,7 @@ class _PushPreferencesScreenState extends State<PushPreferencesScreen> {
   Widget _buildHint() {
     return Container(
       padding: const EdgeInsets.all(WbDesign.space12),
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(
         color: const Color(0xFF00E5FF).withValues(alpha: 0.08),
         borderRadius: BorderRadius.circular(WbDesign.radiusMedium),
         border:

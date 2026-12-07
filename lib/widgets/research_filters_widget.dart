@@ -1,3 +1,4 @@
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:flutter/material.dart';
 
 /// Research Filters Widget v7.5
@@ -31,7 +32,7 @@ class _ResearchFiltersWidgetState extends State<ResearchFiltersWidget> {
   Widget build(BuildContext context) {
     return Container(
       margin: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(
         color: Colors.grey[900],
         borderRadius: BorderRadius.circular(16),
         border: Border.all(color: Colors.cyan.withValues(alpha: 0.3)),
@@ -380,7 +381,7 @@ class _ResearchFiltersWidgetState extends State<ResearchFiltersWidget> {
       onTap: onTap,
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-        decoration: BoxDecoration(
+        decoration: WBBoxDecoration(
           color: isSelected ? color : color.withValues(alpha: 0.2),
           borderRadius: BorderRadius.circular(20),
           border: Border.all(

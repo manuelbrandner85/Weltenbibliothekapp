@@ -8,6 +8,7 @@
 //
 // Wikipedia-API: REST v1 summary (kostenlos, kein Key) via FreeResearchToolsService.
 
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -259,7 +260,7 @@ class _EpigenetikCoachScreenState extends State<EpigenetikCoachScreen> {
   Widget build(BuildContext context) {
     final progress =
         _practices.isEmpty ? 0.0 : _doneToday.length / _practices.length;
-    return Scaffold(
+    return WBScaffold(world: WBWorld.energie, 
       backgroundColor: _bg,
       appBar: AppBar(
         backgroundColor: _accent,
@@ -290,7 +291,7 @@ class _EpigenetikCoachScreenState extends State<EpigenetikCoachScreen> {
     final bioOffset = _bioAgeOffset;
     return Container(
       padding: const EdgeInsets.all(20),
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(world: WBWorld.energie, 
         gradient: LinearGradient(
           colors: [_accent.withValues(alpha: 0.4), _surface],
           begin: Alignment.topLeft,
@@ -398,7 +399,7 @@ class _EpigenetikCoachScreenState extends State<EpigenetikCoachScreen> {
   Widget _statBox(String emoji, String value, String label, Color color) {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(world: WBWorld.energie, 
         color: Colors.black.withValues(alpha: 0.3),
         borderRadius: BorderRadius.circular(12),
         border: Border.all(color: color.withValues(alpha: 0.4)),
@@ -468,7 +469,7 @@ class _EpigenetikCoachScreenState extends State<EpigenetikCoachScreen> {
     final done = _doneToday.contains(p.id);
     return Container(
       margin: const EdgeInsets.only(bottom: 10),
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(world: WBWorld.energie, 
         color: done ? _accent.withValues(alpha: 0.2) : _surface,
         borderRadius: BorderRadius.circular(14),
         border: Border.all(
@@ -663,7 +664,7 @@ class _PracticeDetailSheetState extends State<_PracticeDetailSheet> {
             else if (_wiki != null) ...[
               Container(
                 padding: const EdgeInsets.all(14),
-                decoration: BoxDecoration(
+                decoration: WBBoxDecoration(world: WBWorld.energie, 
                   color: Colors.white.withValues(alpha: 0.05),
                   borderRadius: BorderRadius.circular(12),
                   border:

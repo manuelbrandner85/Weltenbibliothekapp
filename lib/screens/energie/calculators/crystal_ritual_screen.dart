@@ -1,6 +1,7 @@
 // Crystal-Ritual: Schritt-fuer-Schritt-Anleitung pro Kristall.
 // Bereich K5 -- Cleansing -> Aufladen -> Programmierung -> Anwendung -> Pflege.
 
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:convert';
 import 'dart:ui';
 
@@ -129,7 +130,7 @@ class _CrystalRitualScreenState extends State<CrystalRitualScreen> {
   @override
   Widget build(BuildContext context) {
     final c = widget.crystal;
-    return Scaffold(
+    return WBScaffold(world: WBWorld.energie, 
       backgroundColor: const Color(0xFF06040F),
       extendBodyBehindAppBar: true,
       appBar: WBGlassAppBar(
@@ -178,7 +179,7 @@ class _CrystalRitualScreenState extends State<CrystalRitualScreen> {
   Widget _hero(CrystalEntry c) {
     return Container(
       padding: const EdgeInsets.all(14),
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(world: WBWorld.energie, 
         gradient: LinearGradient(colors: [
           c.displayColor.withValues(alpha: 0.3),
           c.displayColor.withValues(alpha: 0.06),
@@ -248,7 +249,7 @@ class _CrystalRitualScreenState extends State<CrystalRitualScreen> {
         filter: ImageFilter.blur(sigmaX: 12, sigmaY: 12),
         child: Container(
           padding: const EdgeInsets.all(18),
-          decoration: BoxDecoration(
+          decoration: WBBoxDecoration(world: WBWorld.energie, 
             color: s.accent.withValues(alpha: 0.12),
             borderRadius: BorderRadius.circular(16),
             border: Border.all(color: s.accent.withValues(alpha: 0.5)),

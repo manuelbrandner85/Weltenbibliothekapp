@@ -1,3 +1,4 @@
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:audioplayers/audioplayers.dart';
@@ -75,7 +76,7 @@ class _FrequencyGeneratorScreenState extends State<FrequencyGeneratorScreen>
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    return WBScaffold(world: WBWorld.ursprung, 
       backgroundColor: _bgDeep,
       appBar: AppBar(
         backgroundColor: _bgDeep,
@@ -94,7 +95,7 @@ class _FrequencyGeneratorScreenState extends State<FrequencyGeneratorScreen>
             children: [
               Container(
                 padding: const EdgeInsets.all(24),
-                decoration: BoxDecoration(
+                decoration: WBBoxDecoration(world: WBWorld.ursprung, 
                   borderRadius: BorderRadius.circular(20),
                   gradient: LinearGradient(
                     colors: [
@@ -185,7 +186,7 @@ class _FrequencyGeneratorScreenState extends State<FrequencyGeneratorScreen>
                         horizontal: 12,
                         vertical: 10,
                       ),
-                      decoration: BoxDecoration(
+                      decoration: WBBoxDecoration(world: WBWorld.ursprung, 
                         color: isSel
                             ? p.color.withValues(alpha: 0.20)
                             : Colors.white.withValues(alpha: 0.04),

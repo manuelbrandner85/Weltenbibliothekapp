@@ -1,3 +1,4 @@
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:async';
 import 'dart:convert';
 import 'dart:math' as math;
@@ -418,7 +419,7 @@ class _EnergieRechercheScreenState extends State<EnergieRechercheScreen>
   @override
   Widget build(BuildContext context) {
     // v119: Recherche-Tools koennen vom Admin komplett gesperrt werden.
-    return Scaffold(
+    return WBScaffold(world: WBWorld.energie, 
       backgroundColor: _bg,
       body: RestrictionGate(
         scope: 'research_tools',
@@ -491,7 +492,7 @@ class _EnergieRechercheScreenState extends State<EnergieRechercheScreen>
           AnimatedBuilder(
             animation: _bgCtrl,
             builder: (_, __) => Container(
-              decoration: BoxDecoration(
+              decoration: WBBoxDecoration(world: WBWorld.energie, 
                 gradient: LinearGradient(colors: [
                   _purple.withValues(alpha: 0.15 + _bgCtrl.value * 0.05),
                   _teal.withValues(alpha: 0.08),
@@ -557,7 +558,7 @@ class _EnergieRechercheScreenState extends State<EnergieRechercheScreen>
                   margin: const EdgeInsets.only(right: 8),
                   padding:
                       const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
-                  decoration: BoxDecoration(
+                  decoration: WBBoxDecoration(world: WBWorld.energie, 
                     color: Colors.white.withValues(alpha: 0.06),
                     borderRadius: BorderRadius.circular(18),
                     border:
@@ -634,7 +635,7 @@ class _EnergieRechercheScreenState extends State<EnergieRechercheScreen>
           child: Row(children: [
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-              decoration: BoxDecoration(
+              decoration: WBBoxDecoration(world: WBWorld.energie, 
                 color: _purple.withValues(alpha: 0.2),
                 borderRadius: BorderRadius.circular(14),
                 border: Border.all(color: _purple.withValues(alpha: 0.4)),
@@ -721,7 +722,7 @@ class _EnergieRechercheScreenState extends State<EnergieRechercheScreen>
       animation: _bgCtrl,
       builder: (_, __) => Container(
         padding: const EdgeInsets.all(18),
-        decoration: BoxDecoration(
+        decoration: WBBoxDecoration(world: WBWorld.energie, 
           gradient: LinearGradient(
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
@@ -767,7 +768,7 @@ class _EnergieRechercheScreenState extends State<EnergieRechercheScreen>
     return Container(
       margin: const EdgeInsets.only(bottom: 8),
       padding: const EdgeInsets.all(14),
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(world: WBWorld.energie, 
         color: _card,
         borderRadius: BorderRadius.circular(16),
         border:
@@ -777,7 +778,7 @@ class _EnergieRechercheScreenState extends State<EnergieRechercheScreen>
         Container(
           width: 44,
           height: 44,
-          decoration: BoxDecoration(
+          decoration: WBBoxDecoration(world: WBWorld.energie, 
             borderRadius: BorderRadius.circular(10),
             color: const Color(0xFFFFD54F).withValues(alpha: 0.12),
             border: Border.all(
@@ -814,7 +815,7 @@ class _EnergieRechercheScreenState extends State<EnergieRechercheScreen>
     return Container(
       margin: const EdgeInsets.only(bottom: 8),
       padding: const EdgeInsets.all(14),
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(world: WBWorld.energie, 
         color: _card,
         borderRadius: BorderRadius.circular(16),
         border: Border.all(color: _teal.withValues(alpha: 0.2)),
@@ -856,7 +857,7 @@ class _EnergieRechercheScreenState extends State<EnergieRechercheScreen>
     return Container(
       margin: const EdgeInsets.only(bottom: 8),
       padding: const EdgeInsets.all(14),
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(world: WBWorld.energie, 
         color: _card,
         borderRadius: BorderRadius.circular(16),
         border: Border.all(color: _purple.withValues(alpha: 0.2)),
@@ -865,7 +866,7 @@ class _EnergieRechercheScreenState extends State<EnergieRechercheScreen>
         Container(
           width: 44,
           height: 44,
-          decoration: BoxDecoration(
+          decoration: WBBoxDecoration(world: WBWorld.energie, 
             borderRadius: BorderRadius.circular(10),
             color: _purple.withValues(alpha: 0.12),
             border: Border.all(color: _purple.withValues(alpha: 0.3)),
@@ -892,7 +893,7 @@ class _EnergieRechercheScreenState extends State<EnergieRechercheScreen>
         const SizedBox(width: 8),
         Container(
           padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-          decoration: BoxDecoration(
+          decoration: WBBoxDecoration(world: WBWorld.energie, 
             color: _purple.withValues(alpha: 0.2),
             borderRadius: BorderRadius.circular(10),
             border: Border.all(color: _purple.withValues(alpha: 0.4)),
@@ -926,7 +927,7 @@ class _EnergieRechercheScreenState extends State<EnergieRechercheScreen>
     return Container(
       margin: const EdgeInsets.only(bottom: 16),
       padding: const EdgeInsets.all(14),
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(world: WBWorld.energie, 
         color: const Color(0xFFB71C1C).withValues(alpha: 0.12),
         borderRadius: BorderRadius.circular(14),
         border:
@@ -946,7 +947,7 @@ class _EnergieRechercheScreenState extends State<EnergieRechercheScreen>
   Widget _buildNoResultsCard() {
     return Container(
       padding: const EdgeInsets.all(24),
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(world: WBWorld.energie, 
         color: _card,
         borderRadius: BorderRadius.circular(18),
         border: Border.all(color: Colors.white.withValues(alpha: 0.08)),
@@ -1075,7 +1076,7 @@ class _ShimmerCardState extends State<_ShimmerCard>
       builder: (_, __) => Container(
         margin: const EdgeInsets.only(bottom: 8),
         height: 64,
-        decoration: BoxDecoration(
+        decoration: WBBoxDecoration(world: WBWorld.energie, 
           color: Colors.white.withValues(alpha: 0.04 + _anim.value * 0.03),
           borderRadius: BorderRadius.circular(14),
           border: Border.all(color: Colors.white.withValues(alpha: 0.06)),

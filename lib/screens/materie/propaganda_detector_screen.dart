@@ -1,3 +1,4 @@
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:flutter/material.dart';
 // OpenClaw v2.0
 import '../../services/ai_service.dart';
@@ -79,7 +80,7 @@ class _PropagandaDetectorScreenState extends State<PropagandaDetectorScreen>
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    return WBScaffold(world: WBWorld.materie, 
       backgroundColor: const Color(0xFF0A0A0A),
       body: Container(
         decoration: const BoxDecoration(
@@ -159,7 +160,7 @@ class _PropagandaDetectorScreenState extends State<PropagandaDetectorScreen>
                       // Info Box
                       Container(
                         padding: const EdgeInsets.all(16),
-                        decoration: BoxDecoration(
+                        decoration: WBBoxDecoration(world: WBWorld.materie, 
                           color: Colors.blue.withValues(alpha: 0.1),
                           borderRadius: BorderRadius.circular(12),
                           border: Border.all(
@@ -188,7 +189,7 @@ class _PropagandaDetectorScreenState extends State<PropagandaDetectorScreen>
 
                       // Input Field
                       Container(
-                        decoration: BoxDecoration(
+                        decoration: WBBoxDecoration(world: WBWorld.materie, 
                           color: Colors.white.withValues(alpha: 0.05),
                           borderRadius: BorderRadius.circular(16),
                           border: Border.all(
@@ -305,7 +306,7 @@ class _PropagandaDetectorScreenState extends State<PropagandaDetectorScreen>
           builder: (context, child) {
             return Container(
               padding: const EdgeInsets.all(24),
-              decoration: BoxDecoration(
+              decoration: WBBoxDecoration(world: WBWorld.materie, 
                 gradient: LinearGradient(
                   colors: [
                     verdictColor.withValues(
@@ -427,7 +428,7 @@ class _PropagandaDetectorScreenState extends State<PropagandaDetectorScreen>
         ...items.map((item) => Container(
               margin: const EdgeInsets.only(bottom: 8),
               padding: const EdgeInsets.all(16),
-              decoration: BoxDecoration(
+              decoration: WBBoxDecoration(world: WBWorld.materie, 
                 color: color.withValues(alpha: 0.1),
                 borderRadius: BorderRadius.circular(12),
                 border: Border.all(

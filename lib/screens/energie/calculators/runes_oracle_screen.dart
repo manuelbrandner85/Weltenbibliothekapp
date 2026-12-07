@@ -7,6 +7,7 @@
 // Bind-Rune-Generator: kombiniere 2-3 Runen zu Sigille.
 // History: SharedPreferences + spirit_readings.
 
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:convert';
 import 'dart:math' as math;
 import 'dart:ui';
@@ -284,7 +285,7 @@ class _RunesOracleScreenState extends State<RunesOracleScreen>
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    return WBScaffold(world: WBWorld.energie, 
       backgroundColor: _bg(context),
       extendBodyBehindAppBar: true,
       appBar: WBGlassAppBar(
@@ -379,7 +380,7 @@ class _RunesOracleScreenState extends State<RunesOracleScreen>
             filter: ImageFilter.blur(sigmaX: 10, sigmaY: 10),
             child: Container(
               padding: const EdgeInsets.all(16),
-              decoration: BoxDecoration(
+              decoration: WBBoxDecoration(world: WBWorld.energie, 
                 gradient: LinearGradient(colors: [
                   _primary.withValues(alpha: 0.3),
                   _accent.withValues(alpha: 0.08)
@@ -443,7 +444,7 @@ class _RunesOracleScreenState extends State<RunesOracleScreen>
                 child: AnimatedContainer(
                   duration: const Duration(milliseconds: 250),
                   padding: const EdgeInsets.all(14),
-                  decoration: BoxDecoration(
+                  decoration: WBBoxDecoration(world: WBWorld.energie, 
                     gradient: sel
                         ? LinearGradient(colors: [
                             _primary.withValues(alpha: 0.4),
@@ -478,7 +479,7 @@ class _RunesOracleScreenState extends State<RunesOracleScreen>
                     Container(
                       padding: const EdgeInsets.symmetric(
                           horizontal: 10, vertical: 5),
-                      decoration: BoxDecoration(
+                      decoration: WBBoxDecoration(world: WBWorld.energie, 
                         color: _gold.withValues(alpha: 0.18),
                         borderRadius: BorderRadius.circular(10),
                         border: Border.all(color: _gold.withValues(alpha: 0.4)),
@@ -586,7 +587,7 @@ class _RunesOracleScreenState extends State<RunesOracleScreen>
             const SizedBox(height: 8),
             Container(
               padding: const EdgeInsets.all(14),
-              decoration: BoxDecoration(
+              decoration: WBBoxDecoration(world: WBWorld.energie, 
                 color: Colors.white.withValues(alpha: 0.04),
                 borderRadius: BorderRadius.circular(12),
                 border: Border.all(color: Colors.white12),
@@ -650,7 +651,7 @@ class _RunesOracleScreenState extends State<RunesOracleScreen>
                   filter: ImageFilter.blur(sigmaX: 10, sigmaY: 10),
                   child: Container(
                     padding: const EdgeInsets.all(16),
-                    decoration: BoxDecoration(
+                    decoration: WBBoxDecoration(world: WBWorld.energie, 
                       color: _accent.withValues(alpha: 0.12),
                       borderRadius: BorderRadius.circular(16),
                       border: Border.all(color: _accent.withValues(alpha: 0.4)),
@@ -683,7 +684,7 @@ class _RunesOracleScreenState extends State<RunesOracleScreen>
             if (_question.isNotEmpty)
               Container(
                 padding: const EdgeInsets.all(12),
-                decoration: BoxDecoration(
+                decoration: WBBoxDecoration(world: WBWorld.energie, 
                   color: Colors.white.withValues(alpha: 0.04),
                   borderRadius: BorderRadius.circular(10),
                   border: Border.all(color: Colors.white12),
@@ -712,7 +713,7 @@ class _RunesOracleScreenState extends State<RunesOracleScreen>
       Container(
         padding: const EdgeInsets.all(14),
         margin: const EdgeInsets.fromLTRB(16, 8, 16, 8),
-        decoration: BoxDecoration(
+        decoration: WBBoxDecoration(world: WBWorld.energie, 
           color: _gold.withValues(alpha: 0.12),
           borderRadius: BorderRadius.circular(14),
           border: Border.all(color: _gold.withValues(alpha: 0.4)),
@@ -807,7 +808,7 @@ class _RunesOracleScreenState extends State<RunesOracleScreen>
     return Container(
       width: w,
       height: h,
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(world: WBWorld.energie, 
         gradient: const LinearGradient(
           colors: [Color(0xFF3E2723), Color(0xFF5D4037), Color(0xFF8D6E63)],
           begin: Alignment.topLeft,
@@ -906,7 +907,7 @@ class _RunesOracleScreenState extends State<RunesOracleScreen>
               ..._history.map((h) => Container(
                     margin: const EdgeInsets.only(bottom: 8),
                     padding: const EdgeInsets.all(12),
-                    decoration: BoxDecoration(
+                    decoration: WBBoxDecoration(world: WBWorld.energie, 
                       color: Colors.white.withValues(alpha: 0.04),
                       borderRadius: BorderRadius.circular(12),
                       border: Border.all(color: Colors.white12),

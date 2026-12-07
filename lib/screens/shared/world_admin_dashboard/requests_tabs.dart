@@ -291,7 +291,7 @@ class _UsernameRequestsTabState extends ConsumerState<_UsernameRequestsTab> {
             const SizedBox(width: 8),
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-              decoration: BoxDecoration(
+              decoration: WBBoxDecoration(
                 color: widget.accent.withValues(alpha: 0.18),
                 borderRadius: BorderRadius.circular(10),
                 border: Border.all(color: widget.accent.withValues(alpha: 0.4)),
@@ -366,7 +366,7 @@ class _UsernameRequestsTabState extends ConsumerState<_UsernameRequestsTab> {
 
     return Container(
       margin: const EdgeInsets.symmetric(vertical: 6),
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(
         borderRadius: BorderRadius.circular(16),
         border: Border.all(color: widget.accent.withValues(alpha: 0.18)),
       ),
@@ -419,7 +419,7 @@ class _UsernameRequestsTabState extends ConsumerState<_UsernameRequestsTab> {
                         Container(
                           padding: const EdgeInsets.symmetric(
                               horizontal: 6, vertical: 1),
-                          decoration: BoxDecoration(
+                          decoration: WBBoxDecoration(
                             color: Colors.amber.withValues(alpha: 0.18),
                             borderRadius: BorderRadius.circular(6),
                             border: Border.all(

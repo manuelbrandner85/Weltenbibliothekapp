@@ -6,6 +6,7 @@
 /// - Vollständiger Zugriff auf die Epstein Document Library
 library;
 
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:flutter/material.dart';
 // OpenClaw v2.0
 import 'package:flutter/foundation.dart';
@@ -379,7 +380,7 @@ class _EpsteinFilesSimpleScreenState extends State<EpsteinFilesSimpleScreen>
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    return WBScaffold(
       backgroundColor: const Color(0xFF0A0A0A),
       appBar: WBGlassAppBar(
         world: WBWorld.neutral,

@@ -1,3 +1,4 @@
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
@@ -273,7 +274,7 @@ class _PlanetaryTransitScreenState extends State<PlanetaryTransitScreen>
   // ── Build ────────────────────────────────────────────────────────────────
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    return WBScaffold(world: WBWorld.energie, 
       backgroundColor: _bg,
       body: Stack(
         children: [
@@ -448,7 +449,7 @@ class _PlanetaryTransitScreenState extends State<PlanetaryTransitScreen>
         '$weekday, ${_today.day}. ${months[_today.month - 1]} ${_today.year}';
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 7),
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(world: WBWorld.energie, 
         color: _purple.withValues(alpha: 0.18),
         borderRadius: BorderRadius.circular(20),
         border: Border.all(color: _purple.withValues(alpha: 0.4)),
@@ -479,7 +480,7 @@ class _PlanetaryTransitScreenState extends State<PlanetaryTransitScreen>
                 duration: const Duration(milliseconds: 220),
                 margin: EdgeInsets.only(right: i < 3 ? 8 : 0),
                 padding: const EdgeInsets.symmetric(vertical: 10),
-                decoration: BoxDecoration(
+                decoration: WBBoxDecoration(world: WBWorld.energie, 
                   gradient: selected
                       ? LinearGradient(
                           colors: [
@@ -725,7 +726,7 @@ class _PlanetaryTransitScreenState extends State<PlanetaryTransitScreen>
           return Container(
             margin: const EdgeInsets.only(bottom: 16),
             padding: const EdgeInsets.all(16),
-            decoration: BoxDecoration(
+            decoration: WBBoxDecoration(world: WBWorld.energie, 
               gradient: LinearGradient(
                 colors: [
                   _purple.withValues(alpha: 0.25),
@@ -767,7 +768,7 @@ class _PlanetaryTransitScreenState extends State<PlanetaryTransitScreen>
         return Container(
           margin: const EdgeInsets.only(bottom: 10),
           padding: const EdgeInsets.all(14),
-          decoration: BoxDecoration(
+          decoration: WBBoxDecoration(world: WBWorld.energie, 
             color: Colors.white.withValues(alpha: 0.04),
             borderRadius: BorderRadius.circular(14),
             border: Border.all(color: color.withValues(alpha: 0.3)),
@@ -866,7 +867,7 @@ class _PlanetaryTransitScreenState extends State<PlanetaryTransitScreen>
           opacity: _entryAnim,
           child: Container(
             margin: const EdgeInsets.only(bottom: 10),
-            decoration: BoxDecoration(
+            decoration: WBBoxDecoration(world: WBWorld.energie, 
               color: _card,
               borderRadius: BorderRadius.circular(18),
               border: Border.all(
@@ -967,7 +968,7 @@ class _PlanetaryTransitScreenState extends State<PlanetaryTransitScreen>
   Widget _buildRetroGrade() {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(world: WBWorld.energie, 
         color: _retroRed.withValues(alpha: 0.18),
         borderRadius: BorderRadius.circular(10),
         border: Border.all(color: _retroRed.withValues(alpha: 0.5)),
@@ -1040,7 +1041,7 @@ class _PlanetaryTransitScreenState extends State<PlanetaryTransitScreen>
     final illumination = (1 - math.cos(2 * math.pi * phase)) / 2 * 100;
     return Container(
       padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(world: WBWorld.energie, 
         gradient: LinearGradient(
           colors: [
             const Color(0xFF1A1A2E),
@@ -1130,7 +1131,7 @@ class _PlanetaryTransitScreenState extends State<PlanetaryTransitScreen>
     return Container(
       margin: const EdgeInsets.only(bottom: 8),
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(world: WBWorld.energie, 
         color: _card,
         borderRadius: BorderRadius.circular(14),
         border: Border.all(color: aspect.color.withValues(alpha: 0.3)),
@@ -1209,7 +1210,7 @@ class _PlanetaryTransitScreenState extends State<PlanetaryTransitScreen>
     return Container(
       margin: const EdgeInsets.only(bottom: 8),
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(world: WBWorld.energie, 
         color: _card,
         borderRadius: BorderRadius.circular(14),
         border: Border.all(color: _retroRed.withValues(alpha: 0.4)),
@@ -1243,7 +1244,7 @@ class _PlanetaryTransitScreenState extends State<PlanetaryTransitScreen>
           ),
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-            decoration: BoxDecoration(
+            decoration: WBBoxDecoration(world: WBWorld.energie, 
               color: _retroRed.withValues(alpha: 0.18),
               borderRadius: BorderRadius.circular(10),
               border: Border.all(color: _retroRed.withValues(alpha: 0.5)),
@@ -1266,7 +1267,7 @@ class _PlanetaryTransitScreenState extends State<PlanetaryTransitScreen>
     return Container(
       margin: const EdgeInsets.only(bottom: 8),
       padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(world: WBWorld.energie, 
         color: _card,
         borderRadius: BorderRadius.circular(14),
         border: Border.all(color: Colors.white.withValues(alpha: 0.08)),
@@ -1380,7 +1381,7 @@ class _PlanetaryTransitScreenState extends State<PlanetaryTransitScreen>
       animation: _pulseCtrl,
       builder: (_, __) => Container(
         padding: const EdgeInsets.all(20),
-        decoration: BoxDecoration(
+        decoration: WBBoxDecoration(world: WBWorld.energie, 
           gradient: LinearGradient(
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
@@ -1453,7 +1454,7 @@ class _PlanetaryTransitScreenState extends State<PlanetaryTransitScreen>
   Widget _buildForecastBadge(String label, Color color) {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(world: WBWorld.energie, 
         color: color.withValues(alpha: 0.15),
         borderRadius: BorderRadius.circular(12),
         border: Border.all(color: color.withValues(alpha: 0.4)),
@@ -1481,7 +1482,7 @@ class _PlanetaryTransitScreenState extends State<PlanetaryTransitScreen>
           (e) => Container(
             margin: const EdgeInsets.only(bottom: 8),
             padding: const EdgeInsets.all(14),
-            decoration: BoxDecoration(
+            decoration: WBBoxDecoration(world: WBWorld.energie, 
               color: _card,
               borderRadius: BorderRadius.circular(16),
               border: Border.all(color: _purple.withValues(alpha: 0.18)),
@@ -1579,7 +1580,7 @@ class _PlanetaryTransitScreenState extends State<PlanetaryTransitScreen>
             (r) => Container(
               margin: const EdgeInsets.only(bottom: 8),
               padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-              decoration: BoxDecoration(
+              decoration: WBBoxDecoration(world: WBWorld.energie, 
                 color: _card,
                 borderRadius: BorderRadius.circular(14),
                 border: Border.all(color: _teal.withValues(alpha: 0.2)),

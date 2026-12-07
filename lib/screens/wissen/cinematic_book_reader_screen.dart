@@ -12,6 +12,7 @@
 // RegEx-basierten Custom-Renderer fuer H1/H2/H3, Blockquotes, Bullet-Lists,
 // Bold (**...**) und Italic (*...*). Reicht fuer Buch-Inhalte vollkommen.
 
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:math' as math;
 import 'dart:ui';
 
@@ -422,7 +423,7 @@ class _CinematicBookReaderScreenState extends State<CinematicBookReaderScreen>
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    return WBScaffold(
       backgroundColor: _palette.bg,
       extendBodyBehindAppBar: true,
       appBar: _state == _ReaderState.reading
@@ -618,7 +619,7 @@ class _CinematicBookReaderScreenState extends State<CinematicBookReaderScreen>
                       horizontal: 10,
                       vertical: 4,
                     ),
-                    decoration: BoxDecoration(
+                    decoration: WBBoxDecoration(
                       color: Colors.white.withValues(alpha: 0.06),
                       borderRadius: BorderRadius.circular(12),
                       border: Border.all(
@@ -705,7 +706,7 @@ class _CinematicBookReaderScreenState extends State<CinematicBookReaderScreen>
     return Container(
       width: 220,
       height: 320,
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(
         gradient: LinearGradient(
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
@@ -954,7 +955,7 @@ class _CinematicBookReaderScreenState extends State<CinematicBookReaderScreen>
         if (widget.book.description.isNotEmpty)
           Container(
             padding: const EdgeInsets.all(16),
-            decoration: BoxDecoration(
+            decoration: WBBoxDecoration(
               color: Colors.white.withValues(alpha: 0.04),
               borderRadius: BorderRadius.circular(10),
               border: Border(
@@ -977,7 +978,7 @@ class _CinematicBookReaderScreenState extends State<CinematicBookReaderScreen>
   Widget _buildNotePreview() {
     return Container(
       padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(
         gradient: LinearGradient(
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
@@ -1032,7 +1033,7 @@ class _CinematicBookReaderScreenState extends State<CinematicBookReaderScreen>
         filter: ImageFilter.blur(sigmaX: 14, sigmaY: 14),
         child: Container(
           padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
-          decoration: BoxDecoration(
+          decoration: WBBoxDecoration(
             color: Colors.black.withValues(alpha: 0.55),
             borderRadius: BorderRadius.circular(28),
             border: Border.all(
@@ -1158,7 +1159,7 @@ class _CinematicBookReaderScreenState extends State<CinematicBookReaderScreen>
           padding: const EdgeInsets.symmetric(vertical: 14),
           child: Container(
             padding: const EdgeInsets.fromLTRB(18, 14, 14, 14),
-            decoration: BoxDecoration(
+            decoration: WBBoxDecoration(
               color: _palette.primary.withValues(alpha: 0.08),
               border: Border(
                 left: BorderSide(color: _palette.primary, width: 4),
@@ -1540,7 +1541,7 @@ class _QuoteCardsOverlayState extends State<_QuoteCardsOverlay> {
   @override
   Widget build(BuildContext context) {
     final p = widget.palette;
-    return Scaffold(
+    return WBScaffold(
       backgroundColor: Colors.transparent,
       body: Stack(
         children: [
@@ -1732,7 +1733,7 @@ class _QuoteCardsOverlayState extends State<_QuoteCardsOverlay> {
         borderRadius: BorderRadius.circular(14),
         child: Container(
           padding: const EdgeInsets.symmetric(vertical: 14),
-          decoration: BoxDecoration(
+          decoration: WBBoxDecoration(
             borderRadius: BorderRadius.circular(14),
             border: filled
                 ? null

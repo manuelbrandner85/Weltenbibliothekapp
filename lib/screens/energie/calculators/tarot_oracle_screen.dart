@@ -5,6 +5,7 @@
 // AI-Lesung: /api/mentor/chat (alchemist) verarbeitet die gezogenen Karten
 // Speichern in spirit_readings (tool: 'tarot') + lokale History (SharedPrefs)
 
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:convert';
 import 'dart:math' as math;
 import 'dart:ui';
@@ -262,7 +263,7 @@ class _TarotOracleScreenState extends State<TarotOracleScreen>
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    return WBScaffold(world: WBWorld.energie, 
       backgroundColor: _bg(context),
       extendBodyBehindAppBar: true,
       appBar: WBGlassAppBar(
@@ -354,7 +355,7 @@ class _TarotOracleScreenState extends State<TarotOracleScreen>
             filter: ImageFilter.blur(sigmaX: 10, sigmaY: 10),
             child: Container(
               padding: const EdgeInsets.all(16),
-              decoration: BoxDecoration(
+              decoration: WBBoxDecoration(world: WBWorld.energie, 
                 gradient: LinearGradient(colors: [
                   _primary.withValues(alpha: 0.25),
                   _accent.withValues(alpha: 0.08)
@@ -436,7 +437,7 @@ class _TarotOracleScreenState extends State<TarotOracleScreen>
           child: AnimatedContainer(
             duration: const Duration(milliseconds: 250),
             padding: const EdgeInsets.all(14),
-            decoration: BoxDecoration(
+            decoration: WBBoxDecoration(world: WBWorld.energie, 
               gradient: sel
                   ? LinearGradient(colors: [
                       _primary.withValues(alpha: 0.3),
@@ -469,7 +470,7 @@ class _TarotOracleScreenState extends State<TarotOracleScreen>
               Container(
                 padding:
                     const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-                decoration: BoxDecoration(
+                decoration: WBBoxDecoration(world: WBWorld.energie, 
                   color: _gold.withValues(alpha: 0.15),
                   borderRadius: BorderRadius.circular(10),
                   border: Border.all(color: _gold.withValues(alpha: 0.4)),
@@ -653,7 +654,7 @@ class _TarotOracleScreenState extends State<TarotOracleScreen>
                   filter: ImageFilter.blur(sigmaX: 10, sigmaY: 10),
                   child: Container(
                     padding: const EdgeInsets.all(16),
-                    decoration: BoxDecoration(
+                    decoration: WBBoxDecoration(world: WBWorld.energie, 
                       color: _primary.withValues(alpha: 0.15),
                       borderRadius: BorderRadius.circular(16),
                       border:
@@ -688,7 +689,7 @@ class _TarotOracleScreenState extends State<TarotOracleScreen>
             if (_question.isNotEmpty) ...[
               Container(
                 padding: const EdgeInsets.all(12),
-                decoration: BoxDecoration(
+                decoration: WBBoxDecoration(world: WBWorld.energie, 
                   color: Colors.white.withValues(alpha: 0.04),
                   borderRadius: BorderRadius.circular(10),
                   border: Border.all(color: Colors.white12),
@@ -724,7 +725,7 @@ class _TarotOracleScreenState extends State<TarotOracleScreen>
     return Container(
       width: width,
       height: height,
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(world: WBWorld.energie, 
         gradient: const LinearGradient(
           colors: [Color(0xFF311B92), Color(0xFF4527A0), Color(0xFF1A0A2E)],
           begin: Alignment.topLeft,
@@ -753,7 +754,7 @@ class _TarotOracleScreenState extends State<TarotOracleScreen>
     final drawn = Container(
       width: w,
       height: h,
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(world: WBWorld.energie, 
         gradient: LinearGradient(
           colors: [
             const Color(0xFFF5E6D3),
@@ -866,7 +867,7 @@ class _TarotOracleScreenState extends State<TarotOracleScreen>
               ..._history.map((h) => Container(
                     margin: const EdgeInsets.only(bottom: 8),
                     padding: const EdgeInsets.all(12),
-                    decoration: BoxDecoration(
+                    decoration: WBBoxDecoration(world: WBWorld.energie, 
                       color: Colors.white.withValues(alpha: 0.04),
                       borderRadius: BorderRadius.circular(12),
                       border: Border.all(color: Colors.white12),

@@ -1,3 +1,4 @@
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:flutter/material.dart';
 
 import '../../../theme/wb_cinematic_tokens.dart';
@@ -239,7 +240,7 @@ class _CuratedListScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    return WBScaffold(world: WBWorld.vorhang, 
       backgroundColor: _kVoBg,
       appBar: WBGlassAppBar(
         world: WBWorld.vorhang,
@@ -264,7 +265,7 @@ class _CuratedListScreen extends StatelessWidget {
   Widget _card(_Entry e) {
     return Container(
       margin: const EdgeInsets.only(bottom: 10),
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(world: WBWorld.vorhang, 
         color: _kVoSurface,
         borderRadius: BorderRadius.circular(12),
         border: Border.all(color: _kGold.withValues(alpha: 0.25)),

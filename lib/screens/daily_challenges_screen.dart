@@ -9,6 +9,7 @@
 // - Bonus-XP Anzeige
 // =====================================================================
 
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:flutter/material.dart';
 // OpenClaw v2.0
 import '../services/daily_challenges_service.dart';
@@ -51,7 +52,7 @@ class _DailyChallengesScreenState extends State<DailyChallengesScreen>
     final totalCount = _challengesService.totalChallenges;
     final completionPercent = _challengesService.completionPercent;
 
-    return Scaffold(
+    return WBScaffold(
       backgroundColor: const Color(0xFF000004),
       appBar: const WBGlassAppBar(
         title: 'Tägliche Herausforderungen',
@@ -257,7 +258,7 @@ class _DailyChallengesScreenState extends State<DailyChallengesScreen>
       child: Container(
         margin: const EdgeInsets.only(bottom: 16),
         padding: const EdgeInsets.all(20),
-        decoration: BoxDecoration(
+        decoration: WBBoxDecoration(
           color: isCompleted
               ? Colors.green.shade900.withValues(alpha: 0.3)
               : const Color(0xFF1D1E33),
@@ -375,7 +376,7 @@ class _DailyChallengesScreenState extends State<DailyChallengesScreen>
                     horizontal: 12,
                     vertical: 6,
                   ),
-                  decoration: BoxDecoration(
+                  decoration: WBBoxDecoration(
                     color: Colors.amber.withValues(alpha: 0.2),
                     borderRadius: BorderRadius.circular(20),
                     border: Border.all(

@@ -16,7 +16,7 @@ class _DnaActivationTrackerScreenState
   Widget build(BuildContext context) {
     final activatedCount = _activatedStrands.where((s) => s).length;
 
-    return Scaffold(
+    return WBScaffold(world: WBWorld.energie, 
       backgroundColor: Color(0xFF0A0A0A),
       appBar: WBGlassAppBar(
         world: WBWorld.energie,
@@ -104,7 +104,7 @@ class _DnaActivationTrackerScreenState
     return Container(
       margin: EdgeInsets.only(bottom: 12),
       padding: EdgeInsets.all(16),
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(world: WBWorld.energie, 
         color: isActivated
             ? Color(0xFF00897B).withValues(alpha: 0.3)
             : Colors.white.withValues(alpha: 0.05),

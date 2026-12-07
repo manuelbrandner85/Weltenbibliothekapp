@@ -1,3 +1,4 @@
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -651,7 +652,7 @@ class _MentorChatScreenState extends State<MentorChatScreen>
   Widget build(BuildContext context) {
     final mentorName = mentorDisplayName(widget.personality);
 
-    return Scaffold(
+    return WBScaffold(
       backgroundColor: _bgColor,
       appBar: AppBar(
         backgroundColor: _bgColor,
@@ -955,7 +956,7 @@ class _MentorChatScreenState extends State<MentorChatScreen>
           right: isUser ? 0 : 48,
         ),
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-        decoration: BoxDecoration(
+        decoration: WBBoxDecoration(
           color: isUser
               ? Colors.white.withValues(alpha: 0.1)
               : _primaryColor.withValues(alpha: 0.1),
@@ -1001,7 +1002,7 @@ class _MentorChatScreenState extends State<MentorChatScreen>
     return Container(
       margin: const EdgeInsets.only(top: 4, bottom: 4, right: 24),
       padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(
         color: _primaryColor.withValues(alpha: 0.08),
         borderRadius: BorderRadius.circular(16),
         border: Border.all(color: _primaryColor.withValues(alpha: 0.2)),
@@ -1029,7 +1030,7 @@ class _MentorChatScreenState extends State<MentorChatScreen>
                   horizontal: 10,
                   vertical: 4,
                 ),
-                decoration: BoxDecoration(
+                decoration: WBBoxDecoration(
                   color: verdictColor.withValues(alpha: 0.2),
                   borderRadius: BorderRadius.circular(12),
                   border: Border.all(
@@ -1142,7 +1143,7 @@ class _MentorChatScreenState extends State<MentorChatScreen>
       },
       child: Container(
         width: 200,
-        decoration: BoxDecoration(
+        decoration: WBBoxDecoration(
           color: Colors.white.withValues(alpha: 0.06),
           borderRadius: BorderRadius.circular(12),
           border: Border.all(

@@ -8,6 +8,7 @@
 // Animation läuft global synchron, damit mehrere Skeletons im selben
 // Frame pulsieren — wirkt ruhiger als unabhängige Phasen.
 
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:flutter/material.dart';
 
 class WBSkeleton extends StatefulWidget {
@@ -68,7 +69,7 @@ class _WBSkeletonState extends State<WBSkeleton>
         return Container(
           width: widget.width,
           height: widget.height,
-          decoration: BoxDecoration(
+          decoration: WBBoxDecoration(
             borderRadius: radius,
             gradient: LinearGradient(
               begin: Alignment(-1 + 2 * t, 0),

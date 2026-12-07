@@ -1,6 +1,7 @@
 // Research-Timeline (R1): dynamische Events aus Supabase mit Suche,
 // Kategorie-Filter, Pull-to-Refresh, Pagination, FAB "Event vorschlagen".
 
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -104,7 +105,7 @@ class _ResearchTimelineScreenState extends State<ResearchTimelineScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    return WBScaffold(
       backgroundColor: _bg,
       floatingActionButton: FloatingActionButton.extended(
         backgroundColor: _accent,
@@ -292,7 +293,7 @@ class _ResearchTimelineScreenState extends State<ResearchTimelineScreen> {
             child: Container(
               margin: const EdgeInsets.only(bottom: 20),
               padding: const EdgeInsets.all(14),
-              decoration: BoxDecoration(
+              decoration: WBBoxDecoration(
                 color: _surface,
                 borderRadius: BorderRadius.circular(12),
                 border: Border.all(color: event.color.withValues(alpha: 0.3)),
@@ -544,7 +545,7 @@ class _SuggestEventFormState extends State<_SuggestEventForm> {
             onTap: _pickDate,
             child: Container(
               padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 14),
-              decoration: BoxDecoration(
+              decoration: WBBoxDecoration(
                 color: _surface,
                 border: Border.all(color: _accent.withValues(alpha: 0.3)),
                 borderRadius: BorderRadius.circular(10),

@@ -1,3 +1,4 @@
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:flutter/material.dart';
 import 'dart:math' as math;
 
@@ -76,7 +77,7 @@ class _HermeticCalculatorScreenState extends State<HermeticCalculatorScreen>
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    return WBScaffold(world: WBWorld.energie, 
       backgroundColor: const Color(0xFF06040F),
       body: NestedScrollView(
         headerSliverBuilder: (context, innerBoxIsScrolled) => [
@@ -333,7 +334,7 @@ class _HermeticCalculatorScreenState extends State<HermeticCalculatorScreen>
           // Geführter Meditationstext
           Container(
             padding: const EdgeInsets.all(20),
-            decoration: BoxDecoration(
+            decoration: WBBoxDecoration(world: WBWorld.energie, 
               color: Colors.white.withValues(alpha: 0.06),
               borderRadius: BorderRadius.circular(16),
               border: Border.all(
@@ -397,7 +398,7 @@ class _HermeticCalculatorScreenState extends State<HermeticCalculatorScreen>
         return Container(
           margin: const EdgeInsets.only(bottom: 16),
           padding: const EdgeInsets.all(20),
-          decoration: BoxDecoration(
+          decoration: WBBoxDecoration(world: WBWorld.energie, 
             color: Colors.white.withValues(alpha: 0.06),
             borderRadius: BorderRadius.circular(16),
             border: Border.all(
@@ -531,7 +532,7 @@ class _LawCardState extends State<_LawCard> {
     final color = widget.law['color'] as Color;
     return Container(
       margin: const EdgeInsets.only(bottom: 16),
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(world: WBWorld.energie, 
         color: Colors.white.withValues(alpha: 0.06),
         borderRadius: BorderRadius.circular(20),
         border: Border.all(color: color.withValues(alpha: 0.3)),
@@ -639,7 +640,7 @@ class _LawCardState extends State<_LawCard> {
                         const SizedBox(height: 14),
                         Container(
                           padding: const EdgeInsets.all(14),
-                          decoration: BoxDecoration(
+                          decoration: WBBoxDecoration(world: WBWorld.energie, 
                             color: color.withValues(alpha: 0.1),
                             borderRadius: BorderRadius.circular(12),
                             border:
@@ -713,7 +714,7 @@ class _AlchemyCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final color = symbol['color'] as Color;
     return Container(
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(world: WBWorld.energie, 
         color: Colors.white.withValues(alpha: 0.06),
         borderRadius: BorderRadius.circular(16),
         border: Border.all(color: color.withValues(alpha: 0.3)),

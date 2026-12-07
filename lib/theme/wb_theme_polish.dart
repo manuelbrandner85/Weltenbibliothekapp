@@ -149,6 +149,31 @@ class WBPageTransitionsBuilder extends PageTransitionsBuilder {
   }
 }
 
+/// Raised key for all buttons, whatever their colour: lit upper edge, shaded
+/// lower edge; turned round while pressed, so the key sinks in.
+Widget wbKeyRelief(
+    BuildContext context, Set<WidgetState> states, Widget? child) {
+  if (states.contains(WidgetState.disabled)) {
+    return child ?? const SizedBox.shrink();
+  }
+  final down = states.contains(WidgetState.pressed);
+  const light = Color(0x38FFFFFF);
+  const dark = Color(0x52000000);
+  return DecoratedBox(
+    decoration: BoxDecoration(
+      gradient: LinearGradient(
+        begin: Alignment.topCenter,
+        end: Alignment.bottomCenter,
+        colors: down
+            ? const [dark, Color(0x1F000000), Color(0x14FFFFFF)]
+            : const [light, Color(0x00FFFFFF), Color(0x00000000), dark],
+        stops: down ? const [0, 0.5, 1] : const [0, 0.22, 0.6, 1],
+      ),
+    ),
+    child: child,
+  );
+}
+
 /// Applies the shared component layer (chips, list tiles, switches, sliders,
 /// tabs, progress, tooltips, menus, transitions, tap targets) on top of a
 /// base theme so every screen gets a consistent premium look without being
@@ -172,6 +197,10 @@ ThemeData wbPolishTheme(ThemeData base) {
   );
 
   return base.copyWith(
+    elevatedButtonTheme: ElevatedButtonThemeData(
+      style: (base.elevatedButtonTheme.style ?? const ButtonStyle())
+          .copyWith(backgroundBuilder: wbKeyRelief),
+    ),
     pageTransitionsTheme: pageTransitions,
     // P5: guarantee 48dp touch targets for Material controls.
     materialTapTargetSize: MaterialTapTargetSize.padded,
@@ -266,6 +295,7 @@ ThemeData wbPolishTheme(ThemeData base) {
     ),
     filledButtonTheme: FilledButtonThemeData(
       style: FilledButton.styleFrom(
+        backgroundBuilder: wbKeyRelief,
         minimumSize: const Size(64, 48),
         padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 14),
         shape: RoundedRectangleBorder(

@@ -54,7 +54,7 @@ class _CrystalDatabaseScreenState extends State<CrystalDatabaseScreen> {
       crystals = crystals.where((c) => c['chakra'] == _filterChakra).toList();
     }
 
-    return Scaffold(
+    return WBScaffold(world: WBWorld.energie, 
       backgroundColor: Color(0xFF0A0A0A),
       appBar: WBGlassAppBar(
         world: WBWorld.energie,
@@ -163,7 +163,7 @@ class _CrystalDatabaseScreenState extends State<CrystalDatabaseScreen> {
     return Container(
       margin: EdgeInsets.only(bottom: 16),
       padding: EdgeInsets.all(16),
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(world: WBWorld.energie, 
         gradient: LinearGradient(
           colors: [
             crystal['color'].withValues(alpha: 0.3),

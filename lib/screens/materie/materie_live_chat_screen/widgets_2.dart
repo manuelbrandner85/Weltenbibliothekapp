@@ -440,7 +440,7 @@ extension _Widgets2 on _MaterieLiveChatScreenState {
                         return Container(
                           margin: const EdgeInsets.only(bottom: 8),
                           padding: const EdgeInsets.all(12),
-                          decoration: BoxDecoration(
+                          decoration: WBBoxDecoration(world: WBWorld.materie, 
                             color:
                                 const Color(0xFFE53935).withValues(alpha: 0.1),
                             borderRadius: BorderRadius.circular(12),
@@ -530,7 +530,7 @@ extension _Widgets2 on _MaterieLiveChatScreenState {
                       child: Container(
                         padding: const EdgeInsets.symmetric(
                             horizontal: 14, vertical: 7),
-                        decoration: BoxDecoration(
+                        decoration: WBBoxDecoration(world: WBWorld.materie, 
                           color: accentColor.withValues(alpha: 0.12),
                           borderRadius: BorderRadius.circular(20),
                           border: Border.all(
@@ -556,7 +556,7 @@ extension _Widgets2 on _MaterieLiveChatScreenState {
     return Container(
       padding: const EdgeInsets.all(12),
       margin: const EdgeInsets.only(bottom: 8, left: 16, right: 16),
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(world: WBWorld.materie, 
         color: Colors.grey[850],
         borderRadius: BorderRadius.circular(12),
         border: const Border(
@@ -618,7 +618,7 @@ extension _Widgets2 on _MaterieLiveChatScreenState {
     return Container(
       margin: const EdgeInsets.only(bottom: 6),
       padding: const EdgeInsets.fromLTRB(8, 5, 8, 5),
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(world: WBWorld.materie, 
         color: Colors.black.withValues(alpha: 0.3),
         borderRadius: BorderRadius.circular(8),
         border: Border(left: BorderSide(color: color, width: 3)),
@@ -682,7 +682,7 @@ extension _Widgets2 on _MaterieLiveChatScreenState {
           const SizedBox(width: 8),
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
-            decoration: BoxDecoration(
+            decoration: WBBoxDecoration(world: WBWorld.materie, 
               color: color.withValues(alpha: 0.12),
               borderRadius: BorderRadius.circular(12),
               border: Border.all(color: color.withValues(alpha: 0.3)),
@@ -852,7 +852,7 @@ extension _Widgets2 on _MaterieLiveChatScreenState {
               width: 32,
               height: 32,
               margin: const EdgeInsets.only(right: 6),
-              decoration: BoxDecoration(
+              decoration: WBBoxDecoration(world: WBWorld.materie, 
                 color: const Color(0xFF0A1020),
                 borderRadius: BorderRadius.circular(16),
                 border: Border.all(color: Colors.grey.withValues(alpha: 0.3)),
@@ -870,7 +870,7 @@ extension _Widgets2 on _MaterieLiveChatScreenState {
                   width: 32,
                   height: 32,
                   margin: const EdgeInsets.only(right: 6),
-                  decoration: BoxDecoration(
+                  decoration: WBBoxDecoration(world: WBWorld.materie, 
                     color: _myMood == e
                         ? const Color(0xFF1A2A4A)
                         : const Color(0xFF0A1020),

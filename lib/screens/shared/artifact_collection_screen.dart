@@ -1,3 +1,4 @@
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:flutter/material.dart';
 
 import '../../config/wb_design.dart';
@@ -100,7 +101,7 @@ class _ArtifactCollectionScreenState extends State<ArtifactCollectionScreen>
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    return WBScaffold(
       backgroundColor: _bg,
       appBar: AppBar(
         backgroundColor: Colors.transparent,
@@ -322,7 +323,7 @@ class _ArtifactCollectionScreenState extends State<ArtifactCollectionScreen>
           isEquipped: isEquipped,
           userArtifactId: userArtifactId),
       child: Container(
-        decoration: BoxDecoration(
+        decoration: WBBoxDecoration(
           borderRadius: BorderRadius.circular(16),
           gradient: LinearGradient(
             begin: Alignment.topCenter,
@@ -432,7 +433,7 @@ class _ArtifactCollectionScreenState extends State<ArtifactCollectionScreen>
                 child: Container(
                   padding:
                       const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
-                  decoration: BoxDecoration(
+                  decoration: WBBoxDecoration(
                     borderRadius: BorderRadius.circular(8),
                     color: rarityCol.withValues(alpha: 0.3),
                     border: Border.all(color: rarityCol.withValues(alpha: 0.6)),
@@ -498,7 +499,7 @@ class _ArtifactCollectionScreenState extends State<ArtifactCollectionScreen>
       isScrollControlled: true,
       builder: (ctx) => Container(
         padding: const EdgeInsets.fromLTRB(24, 16, 24, 32),
-        decoration: BoxDecoration(
+        decoration: WBBoxDecoration(
           color: _bg,
           borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
           border: Border(
@@ -535,7 +536,7 @@ class _ArtifactCollectionScreenState extends State<ArtifactCollectionScreen>
             // Rarity
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
-              decoration: BoxDecoration(
+              decoration: WBBoxDecoration(
                 borderRadius: BorderRadius.circular(12),
                 color: rarityCol.withValues(alpha: 0.2),
                 border: Border.all(color: rarityCol.withValues(alpha: 0.5)),
@@ -617,7 +618,7 @@ class _ArtifactCollectionScreenState extends State<ArtifactCollectionScreen>
   Widget _statChip(String text, Color color) {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(
         borderRadius: BorderRadius.circular(10),
         color: color.withValues(alpha: 0.12),
         border: Border.all(color: color.withValues(alpha: 0.3)),

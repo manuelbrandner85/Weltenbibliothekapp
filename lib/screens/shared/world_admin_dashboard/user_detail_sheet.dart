@@ -209,7 +209,7 @@ class _UserDetailSheetState extends State<_UserDetailSheet> {
             return Container(
               margin: const EdgeInsets.only(bottom: 6),
               padding: const EdgeInsets.all(10),
-              decoration: BoxDecoration(
+              decoration: WBBoxDecoration(
                 color: Colors.orange.withValues(alpha: 0.07),
                 borderRadius: BorderRadius.circular(10),
                 border: Border.all(color: Colors.orange.withValues(alpha: 0.2)),
@@ -323,7 +323,7 @@ class _DetailStat extends StatelessWidget {
   Widget build(BuildContext context) => Expanded(
         child: Container(
           padding: const EdgeInsets.all(12),
-          decoration: BoxDecoration(
+          decoration: WBBoxDecoration(
             color: color.withValues(alpha: 0.08),
             borderRadius: BorderRadius.circular(12),
             border: Border.all(color: color.withValues(alpha: 0.2)),

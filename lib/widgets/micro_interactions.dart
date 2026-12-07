@@ -1,3 +1,4 @@
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'dart:math' as math;
@@ -38,7 +39,7 @@ class _HoverGlowCardState extends State<HoverGlowCard> {
         child: AnimatedContainer(
           duration: const Duration(milliseconds: 200),
           padding: widget.padding ?? const EdgeInsets.all(16),
-          decoration: BoxDecoration(
+          decoration: WBBoxDecoration(
             color: Colors.white.withValues(alpha: 0.05),
             borderRadius: widget.borderRadius ?? BorderRadius.circular(12),
             border: Border.all(
@@ -524,7 +525,7 @@ class _RainbowBorderAnimationState extends State<RainbowBorderAnimation>
       animation: _controller,
       builder: (context, child) {
         return Container(
-          decoration: BoxDecoration(
+          decoration: WBBoxDecoration(
             borderRadius: widget.borderRadius ?? BorderRadius.circular(12),
             border: Border.all(
               width: widget.borderWidth,

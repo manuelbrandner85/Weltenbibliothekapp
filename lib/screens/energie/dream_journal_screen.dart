@@ -1,3 +1,4 @@
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:flutter/material.dart';
 import '../../services/group_tools_service.dart';
 import '../../services/journal_search_service.dart'; // 🔍 H3
@@ -158,7 +159,7 @@ class _DreamJournalScreenState extends State<DreamJournalScreen>
     const accent = Color(0xFF7C4DFF);
     const bg = Color(0xFF0A0A14);
 
-    return Scaffold(
+    return WBScaffold(world: WBWorld.energie, 
       backgroundColor: bg,
       body: CustomScrollView(
         slivers: [
@@ -319,7 +320,7 @@ class _DreamJournalScreenState extends State<DreamJournalScreen>
                     Container(
                       padding: const EdgeInsets.symmetric(
                           horizontal: 8, vertical: 4),
-                      decoration: BoxDecoration(
+                      decoration: WBBoxDecoration(world: WBWorld.energie, 
                         color: const Color(0xFFFFB300).withValues(alpha: 0.15),
                         borderRadius: BorderRadius.circular(8),
                         border: Border.all(
@@ -363,7 +364,7 @@ class _DreamJournalScreenState extends State<DreamJournalScreen>
                   return Container(
                     margin: const EdgeInsets.only(bottom: 8),
                     padding: const EdgeInsets.all(12),
-                    decoration: BoxDecoration(
+                    decoration: WBBoxDecoration(world: WBWorld.energie, 
                       color: accent.withValues(alpha: 0.08),
                       borderRadius: BorderRadius.circular(12),
                       border: Border.all(color: accent.withValues(alpha: 0.2)),
@@ -551,7 +552,7 @@ class _DreamCard extends StatelessWidget {
       child: Container(
         margin: const EdgeInsets.fromLTRB(12, 0, 12, 10),
         padding: const EdgeInsets.all(14),
-        decoration: BoxDecoration(
+        decoration: WBBoxDecoration(world: WBWorld.energie, 
           color: Colors.white.withValues(alpha: 0.04),
           borderRadius: BorderRadius.circular(16),
           border: Border.all(color: Colors.white.withValues(alpha: 0.07)),
@@ -697,7 +698,7 @@ class _JournalSearchScreenState extends State<_JournalSearchScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    return WBScaffold(world: WBWorld.energie, 
       backgroundColor: const Color(0xFF06040F),
       appBar: AppBar(
         backgroundColor: Colors.transparent,
@@ -819,7 +820,7 @@ class _JournalSearchScreenState extends State<_JournalSearchScreen> {
                                   child: Container(
                                     padding: const EdgeInsets.symmetric(
                                         horizontal: 10, vertical: 5),
-                                    decoration: BoxDecoration(
+                                    decoration: WBBoxDecoration(world: WBWorld.energie, 
                                       color: _accent.withValues(
                                           alpha: 0.1 + weight * 0.4),
                                       borderRadius: BorderRadius.circular(20),

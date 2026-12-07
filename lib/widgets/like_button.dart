@@ -1,3 +1,4 @@
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import '../services/community_interaction_service.dart';
@@ -151,7 +152,7 @@ class _LikeButtonState extends State<LikeButton>
       borderRadius: BorderRadius.circular(20),
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-        decoration: BoxDecoration(
+        decoration: WBBoxDecoration(
           color: _isLiked
               ? EnhancedAppThemes.energiePrimary.withValues(alpha: 0.15)
               : EnhancedAppThemes.darkSurface.withValues(alpha: 0.5),

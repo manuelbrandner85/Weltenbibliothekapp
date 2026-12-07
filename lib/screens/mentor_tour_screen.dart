@@ -8,6 +8,7 @@
 // Trigger via MentorTour.maybeShow(context) — guard ist in dem Helper,
 // damit der Aufrufer nichts wissen muss.
 
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/foundation.dart' show kDebugMode, debugPrint;
 import 'package:shared_preferences/shared_preferences.dart';
@@ -102,7 +103,7 @@ class _MentorTourScreenState extends State<MentorTourScreen>
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    return WBScaffold(
       backgroundColor: const Color(0xFF050310),
       body: SafeArea(
         child: Stack(
@@ -359,7 +360,7 @@ class _ChoiceCard extends StatelessWidget {
         borderRadius: BorderRadius.circular(14),
         child: Container(
           padding: const EdgeInsets.all(14),
-          decoration: BoxDecoration(
+          decoration: WBBoxDecoration(
             borderRadius: BorderRadius.circular(14),
             gradient: LinearGradient(
               colors: [

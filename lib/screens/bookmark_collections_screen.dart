@@ -4,6 +4,7 @@
 // Bookmarks selbst werden weiterhin im bestehenden BookmarksScreen
 // gepflegt — dieser Screen ist die Organisations-Ebene darüber.
 
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:flutter/material.dart';
 
 import '../services/bookmark_collection_service.dart';
@@ -132,7 +133,7 @@ class _BookmarkCollectionsScreenState extends State<BookmarkCollectionsScreen> {
                       child: Container(
                         width: 38,
                         height: 38,
-                        decoration: BoxDecoration(
+                        decoration: WBBoxDecoration(
                           color: selectedIcon == e
                               ? _accent.withValues(alpha: 0.25)
                               : Colors.white.withValues(alpha: 0.04),
@@ -232,7 +233,7 @@ class _BookmarkCollectionsScreenState extends State<BookmarkCollectionsScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    return WBScaffold(
       backgroundColor: const Color(0xFF050310),
       appBar: AppBar(
         backgroundColor: Colors.transparent,
@@ -303,7 +304,7 @@ class _CollectionCard extends StatelessWidget {
         borderRadius: BorderRadius.circular(14),
         child: Container(
           padding: const EdgeInsets.all(14),
-          decoration: BoxDecoration(
+          decoration: WBBoxDecoration(
             borderRadius: BorderRadius.circular(14),
             gradient: LinearGradient(
               begin: Alignment.topLeft,
@@ -353,7 +354,7 @@ class _CollectionDetailScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    return WBScaffold(
       backgroundColor: const Color(0xFF050310),
       appBar: AppBar(
         backgroundColor: Colors.transparent,

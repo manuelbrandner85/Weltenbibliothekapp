@@ -1,4 +1,5 @@
 // 📖 Book Detail Screen — Geheime Bibliothek
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/foundation.dart' show kDebugMode, debugPrint;
 import 'package:url_launcher/url_launcher.dart';
@@ -31,7 +32,7 @@ class BookDetailScreen extends StatelessWidget {
     final difficulty = book['difficulty']?.toString();
     final id = (book['id'] as String?) ?? title;
 
-    return Scaffold(
+    return WBScaffold(
       backgroundColor: const Color(0xFF1A0F00),
       body: CustomScrollView(
         slivers: [
@@ -48,7 +49,7 @@ class BookDetailScreen extends StatelessWidget {
                     child: Container(
                       padding: const EdgeInsets.symmetric(
                           horizontal: 10, vertical: 4),
-                      decoration: BoxDecoration(
+                      decoration: WBBoxDecoration(
                         color: Colors.black.withValues(alpha: 0.35),
                         borderRadius: BorderRadius.circular(20),
                         border: Border.all(
@@ -186,7 +187,7 @@ class BookDetailScreen extends StatelessWidget {
                       return Container(
                         padding: const EdgeInsets.symmetric(
                             horizontal: 12, vertical: 6),
-                        decoration: BoxDecoration(
+                        decoration: WBBoxDecoration(
                           color:
                               const Color(0xFFC9A84C).withValues(alpha: 0.15),
                           borderRadius: BorderRadius.circular(16),

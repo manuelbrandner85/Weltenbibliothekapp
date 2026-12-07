@@ -1,3 +1,4 @@
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:flutter/material.dart';
 import '../core/responsive.dart';
 
@@ -130,7 +131,7 @@ class _PillSegment extends StatelessWidget {
             horizontal: context.rw(16),
             vertical: context.rw(9),
           ),
-          decoration: BoxDecoration(
+          decoration: WBBoxDecoration(
             color: selected
                 ? accent.withValues(alpha: 0.15)
                 : Colors.white.withValues(alpha: 0.04),

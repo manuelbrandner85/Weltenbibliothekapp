@@ -1,3 +1,4 @@
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:math';
 
 import 'package:flutter/material.dart';
@@ -62,7 +63,7 @@ class _DestinyCardScreenState extends State<DestinyCardScreen>
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    return WBScaffold(
       backgroundColor: WbDesign.bgNeutral,
       appBar: AppBar(
         backgroundColor: Colors.transparent,
@@ -131,7 +132,7 @@ class _DestinyCardScreenState extends State<DestinyCardScreen>
     return Container(
       width: 260,
       height: 380,
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(
         borderRadius: BorderRadius.circular(20),
         gradient: const LinearGradient(
           begin: Alignment.topLeft,
@@ -221,7 +222,7 @@ class _DestinyCardScreenState extends State<DestinyCardScreen>
     return Container(
       width: 260,
       height: 380,
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(
         borderRadius: BorderRadius.circular(20),
         gradient: LinearGradient(
           begin: Alignment.topCenter,
@@ -251,7 +252,7 @@ class _DestinyCardScreenState extends State<DestinyCardScreen>
             // Type Badge
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
-              decoration: BoxDecoration(
+              decoration: WBBoxDecoration(
                 borderRadius: BorderRadius.circular(12),
                 color: typeColor.withValues(alpha: 0.2),
                 border: Border.all(color: typeColor.withValues(alpha: 0.5)),
@@ -314,7 +315,7 @@ class _DestinyCardScreenState extends State<DestinyCardScreen>
       child: Container(
         width: double.infinity,
         padding: const EdgeInsets.symmetric(vertical: 16),
-        decoration: BoxDecoration(
+        decoration: WBBoxDecoration(
           borderRadius: BorderRadius.circular(16),
           gradient: LinearGradient(
             colors: [
@@ -364,7 +365,7 @@ class _DestinyCardScreenState extends State<DestinyCardScreen>
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(
         borderRadius: BorderRadius.circular(16),
         color: typeColor.withValues(alpha: 0.06),
         border: Border.all(color: typeColor.withValues(alpha: 0.2)),
@@ -439,7 +440,7 @@ class _DestinyCardScreenState extends State<DestinyCardScreen>
       padding: const EdgeInsets.only(bottom: 8),
       child: Container(
         padding: const EdgeInsets.all(12),
-        decoration: BoxDecoration(
+        decoration: WBBoxDecoration(
           borderRadius: BorderRadius.circular(12),
           color: typeColor.withValues(alpha: 0.05),
           border: Border.all(color: typeColor.withValues(alpha: 0.15)),

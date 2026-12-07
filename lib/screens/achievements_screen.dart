@@ -2,6 +2,7 @@
 /// Version: 1.0.0
 library;
 
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 // OpenClaw v2.0
@@ -124,7 +125,7 @@ class _AchievementsScreenState extends State<AchievementsScreen>
     final totalCount = _achievementService.getTotalCount();
     final completionPercent = (unlockedCount / totalCount * 100).round();
 
-    return Scaffold(
+    return WBScaffold(
       backgroundColor: const Color(0xFF000004),
       appBar: WBGlassAppBar(
         title: 'Achievements',
@@ -316,7 +317,7 @@ class _AchievementsScreenState extends State<AchievementsScreen>
               // Completion Badge
               Container(
                 padding: const EdgeInsets.all(12),
-                decoration: BoxDecoration(
+                decoration: WBBoxDecoration(
                   color: Colors.blue.withValues(alpha: 0.2),
                   borderRadius: BorderRadius.circular(12),
                   border: Border.all(
@@ -442,7 +443,7 @@ class _AchievementsScreenState extends State<AchievementsScreen>
         _showAchievementDetails(achievement, progress);
       },
       child: Container(
-        decoration: BoxDecoration(
+        decoration: WBBoxDecoration(
           gradient: LinearGradient(
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,

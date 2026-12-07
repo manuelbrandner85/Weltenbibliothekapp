@@ -1,3 +1,4 @@
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -87,7 +88,7 @@ class _WBGlowButtonState extends State<WBGlowButton> {
         textColor = Colors.white;
         break;
       case WBGlowButtonVariant.secondary:
-        deco = BoxDecoration(
+        deco = WBBoxDecoration(
           color: wb.glassBase,
           borderRadius: BorderRadius.circular(WBRadius.md),
           border: Border.all(

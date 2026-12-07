@@ -2,6 +2,7 @@
 // Inline YouTube playback via youtube_player_flutter.
 // Category chips for filtering, search field over youtube_title + raw_title.
 
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:cached_network_image/cached_network_image.dart';
@@ -161,7 +162,7 @@ class _MediathekScreenState extends State<MediathekScreen> {
         ],
       );
     }
-    return Scaffold(
+    return WBScaffold(
       backgroundColor: const Color(0xFF0A0A0A),
       appBar: AppBar(
         backgroundColor: const Color(0xFF0A0A0A),
@@ -235,7 +236,7 @@ class _MediathekScreenState extends State<MediathekScreen> {
       padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
       child: Container(
         height: 42,
-        decoration: BoxDecoration(
+        decoration: WBBoxDecoration(
           color: const Color(0xFF111827),
           borderRadius: BorderRadius.circular(12),
           border: Border.all(color: _primary.withValues(alpha: 0.2)),
@@ -295,7 +296,7 @@ class _MediathekScreenState extends State<MediathekScreen> {
         duration: const Duration(milliseconds: 200),
         margin: const EdgeInsets.only(right: 8),
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
-        decoration: BoxDecoration(
+        decoration: WBBoxDecoration(
           borderRadius: BorderRadius.circular(20),
           color: selected
               ? _primary.withValues(alpha: 0.2)
@@ -386,7 +387,7 @@ class _VideoCard extends StatelessWidget {
     return GestureDetector(
       onTap: onTap,
       child: Container(
-        decoration: BoxDecoration(
+        decoration: WBBoxDecoration(
           borderRadius: BorderRadius.circular(16),
           color: const Color(0xFF0B0D1A),
           border: Border.all(color: primary.withValues(alpha: 0.25)),
@@ -522,7 +523,7 @@ class _VideoPlayerScreenState extends State<_VideoPlayerScreen> {
         showVideoProgressIndicator: true,
         progressIndicatorColor: widget.primary,
       ),
-      builder: (context, player) => Scaffold(
+      builder: (context, player) => WBScaffold(
         backgroundColor: Colors.black,
         appBar: AppBar(
           backgroundColor: Colors.black,

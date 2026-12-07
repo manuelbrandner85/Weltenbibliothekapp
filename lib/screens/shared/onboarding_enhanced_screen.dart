@@ -1,3 +1,4 @@
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:flutter/material.dart';
 // OpenClaw v2.0
 import 'package:shared_preferences/shared_preferences.dart';
@@ -131,7 +132,7 @@ class _OnboardingEnhancedScreenState extends State<OnboardingEnhancedScreen>
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    return WBScaffold(
       body: Stack(
         children: [
           // Phase-1: cosmic mood still as the shared onboarding backdrop.
@@ -428,7 +429,7 @@ class _OnboardingEnhancedScreenState extends State<OnboardingEnhancedScreen>
                   ),
                   child: Container(
                     padding: const EdgeInsets.all(20),
-                    decoration: BoxDecoration(
+                    decoration: WBBoxDecoration(
                       color: Colors.white.withValues(alpha: 0.15),
                       borderRadius: BorderRadius.circular(20),
                       border: Border.all(

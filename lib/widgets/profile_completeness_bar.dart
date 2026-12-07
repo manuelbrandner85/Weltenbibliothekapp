@@ -8,6 +8,7 @@
 // Der Editor-Save selber kann später bei Completion-Increase einen
 // GamificationService.addXp() absetzen.
 
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:flutter/material.dart';
 
 class ProfileField {
@@ -58,7 +59,7 @@ class ProfileCompletenessBar extends StatelessWidget {
     return Container(
       margin: const EdgeInsets.only(bottom: 16),
       padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(
         borderRadius: BorderRadius.circular(14),
         gradient: LinearGradient(
           begin: Alignment.topLeft,
@@ -134,7 +135,7 @@ class ProfileCompletenessBar extends StatelessWidget {
                   .map((f) => Container(
                         padding: const EdgeInsets.symmetric(
                             horizontal: 8, vertical: 3),
-                        decoration: BoxDecoration(
+                        decoration: WBBoxDecoration(
                           color: Colors.white.withValues(alpha: 0.05),
                           borderRadius: BorderRadius.circular(10),
                           border: Border.all(

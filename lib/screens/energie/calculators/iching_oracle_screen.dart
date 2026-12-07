@@ -6,6 +6,7 @@
 //   3. RESULT: Hexagramm + ggf. Wandlungs-Hexagramm + AI-Lesung
 //   4. JOURNAL: Verlaufs-Liste aller Befragungen (lokal SharedPreferences)
 
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:async';
 import 'dart:convert';
 import 'dart:math' as math;
@@ -331,7 +332,7 @@ class _IChingOracleScreenState extends State<IChingOracleScreen>
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    return WBScaffold(world: WBWorld.energie, 
       backgroundColor: _bg,
       extendBodyBehindAppBar: true,
       appBar: WBGlassAppBar(
@@ -436,7 +437,7 @@ class _IChingOracleScreenState extends State<IChingOracleScreen>
               filter: ImageFilter.blur(sigmaX: 18, sigmaY: 18),
               child: Container(
                 padding: const EdgeInsets.all(14),
-                decoration: BoxDecoration(
+                decoration: WBBoxDecoration(world: WBWorld.energie, 
                   color: Colors.black.withValues(alpha: 0.4),
                   border: Border.all(color: _accent.withValues(alpha: 0.35)),
                   borderRadius: BorderRadius.circular(16),
@@ -641,7 +642,7 @@ class _IChingOracleScreenState extends State<IChingOracleScreen>
             Container(
               padding: const EdgeInsets.all(12),
               margin: const EdgeInsets.only(bottom: 12),
-              decoration: BoxDecoration(
+              decoration: WBBoxDecoration(world: WBWorld.energie, 
                 color: Colors.white.withValues(alpha: 0.04),
                 borderRadius: BorderRadius.circular(10),
                 border: Border.all(color: Colors.white.withValues(alpha: 0.1)),
@@ -661,7 +662,7 @@ class _IChingOracleScreenState extends State<IChingOracleScreen>
               child: Container(
                 padding:
                     const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-                decoration: BoxDecoration(
+                decoration: WBBoxDecoration(world: WBWorld.energie, 
                   color: _gold.withValues(alpha: 0.15),
                   borderRadius: BorderRadius.circular(12),
                   border: Border.all(color: _gold.withValues(alpha: 0.5)),
@@ -680,7 +681,7 @@ class _IChingOracleScreenState extends State<IChingOracleScreen>
             const SizedBox(height: 12),
             Container(
               padding: const EdgeInsets.all(12),
-              decoration: BoxDecoration(
+              decoration: WBBoxDecoration(world: WBWorld.energie, 
                 color: _gold.withValues(alpha: 0.08),
                 borderRadius: BorderRadius.circular(10),
                 border: Border.all(color: _gold.withValues(alpha: 0.3)),
@@ -741,7 +742,7 @@ class _IChingOracleScreenState extends State<IChingOracleScreen>
           if (_aiInterpretation != null) ...[
             Container(
               padding: const EdgeInsets.all(14),
-              decoration: BoxDecoration(
+              decoration: WBBoxDecoration(world: WBWorld.energie, 
                 gradient: LinearGradient(colors: [
                   _gold.withValues(alpha: 0.15),
                   _accent.withValues(alpha: 0.08)
@@ -801,7 +802,7 @@ class _IChingOracleScreenState extends State<IChingOracleScreen>
         filter: ImageFilter.blur(sigmaX: 16, sigmaY: 16),
         child: Container(
           padding: const EdgeInsets.all(16),
-          decoration: BoxDecoration(
+          decoration: WBBoxDecoration(world: WBWorld.energie, 
             color: Colors.black.withValues(alpha: 0.4),
             border: Border.all(color: _accent.withValues(alpha: 0.4)),
             borderRadius: BorderRadius.circular(18),
@@ -912,7 +913,7 @@ class _IChingOracleScreenState extends State<IChingOracleScreen>
                       return Container(
                         margin: const EdgeInsets.only(bottom: 8),
                         padding: const EdgeInsets.all(12),
-                        decoration: BoxDecoration(
+                        decoration: WBBoxDecoration(world: WBWorld.energie, 
                           color: Colors.white.withValues(alpha: 0.04),
                           borderRadius: BorderRadius.circular(12),
                           border:

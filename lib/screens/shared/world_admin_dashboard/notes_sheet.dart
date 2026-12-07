@@ -130,7 +130,7 @@ class _NotesSheetState extends State<_NotesSheet> {
                             final n = _notes[i];
                             return Container(
                               padding: const EdgeInsets.all(12),
-                              decoration: BoxDecoration(
+                              decoration: WBBoxDecoration(
                                 color: Colors.white.withValues(alpha: 0.04),
                                 borderRadius: BorderRadius.circular(12),
                                 border: Border.all(

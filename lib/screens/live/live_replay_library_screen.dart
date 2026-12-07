@@ -11,6 +11,7 @@
 // drop-in addition without further wiring.
 // =========================================================================
 
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:async';
 import 'dart:convert';
 import 'dart:math' as math;
@@ -434,7 +435,7 @@ class _LiveReplayLibraryScreenState extends State<LiveReplayLibraryScreen> {
     final filtered = _visibleRecordings;
     final hasAnyData = _recordings.isNotEmpty;
 
-    return Scaffold(
+    return WBScaffold(
       backgroundColor: Colors.black,
       extendBodyBehindAppBar: true,
       appBar: WBGlassAppBar(
@@ -541,7 +542,7 @@ class _LiveReplayLibraryScreenState extends State<LiveReplayLibraryScreen> {
         child: BackdropFilter(
           filter: ImageFilter.blur(sigmaX: 18, sigmaY: 18),
           child: Container(
-            decoration: BoxDecoration(
+            decoration: WBBoxDecoration(
               color: Colors.white.withValues(alpha: 0.05),
               borderRadius: BorderRadius.circular(WBRadius.md),
               border: Border.all(
@@ -697,7 +698,7 @@ class _FilterChip extends StatelessWidget {
         duration: WBMotion.press,
         curve: WBMotion.enterCurve,
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-        decoration: BoxDecoration(
+        decoration: WBBoxDecoration(
           color: selected
               ? theme.primary.withValues(alpha: 0.22)
               : Colors.white.withValues(alpha: 0.05),
@@ -747,7 +748,7 @@ class _GlassPanel extends StatelessWidget {
         filter: ImageFilter.blur(sigmaX: 18, sigmaY: 18),
         child: Container(
           padding: padding,
-          decoration: BoxDecoration(
+          decoration: WBBoxDecoration(
             color: fill ?? Colors.white.withValues(alpha: 0.05),
             borderRadius: BorderRadius.circular(radius),
             border: Border.all(
@@ -1257,7 +1258,7 @@ class _EmptyState extends StatelessWidget {
               Container(
                 padding:
                     const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-                decoration: BoxDecoration(
+                decoration: WBBoxDecoration(
                   color: Colors.red.withValues(alpha: 0.10),
                   borderRadius: BorderRadius.circular(8),
                   border: Border.all(
@@ -1605,7 +1606,7 @@ class _ReplayDetailScreenState extends State<_ReplayDetailScreen> {
     final theme = widget.theme;
     final rec = widget.recording;
 
-    return Scaffold(
+    return WBScaffold(
       backgroundColor: Colors.black,
       extendBodyBehindAppBar: true,
       appBar: WBGlassAppBar(

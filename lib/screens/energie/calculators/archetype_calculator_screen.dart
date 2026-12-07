@@ -1,3 +1,4 @@
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import '../../../models/energie_profile.dart';
@@ -130,7 +131,7 @@ class _ArchetypeCalculatorScreenState extends State<ArchetypeCalculatorScreen>
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    return WBScaffold(world: WBWorld.energie, 
       backgroundColor: const Color(0xFF06040F),
       extendBodyBehindAppBar: true,
       appBar: WBGlassAppBar(
@@ -282,7 +283,7 @@ class _ArchetypeCalculatorScreenState extends State<ArchetypeCalculatorScreen>
     return Container(
       margin: const EdgeInsets.fromLTRB(20, 0, 20, 12),
       padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(world: WBWorld.energie, 
         color: Colors.white.withValues(alpha: 0.06),
         borderRadius: BorderRadius.circular(16),
         border: Border.all(color: Colors.white.withValues(alpha: 0.12)),
@@ -334,7 +335,7 @@ class _ArchetypeCalculatorScreenState extends State<ArchetypeCalculatorScreen>
   Widget _buildTabBar() {
     return Container(
       margin: const EdgeInsets.symmetric(horizontal: 20),
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(world: WBWorld.energie, 
         color: Colors.white.withValues(alpha: 0.06),
         borderRadius: BorderRadius.circular(12),
         border: Border.all(color: Colors.white.withValues(alpha: 0.10)),
@@ -442,7 +443,7 @@ class _ArchetypeCalculatorScreenState extends State<ArchetypeCalculatorScreen>
             return Container(
               margin: const EdgeInsets.only(bottom: 12),
               padding: const EdgeInsets.all(16),
-              decoration: BoxDecoration(
+              decoration: WBBoxDecoration(world: WBWorld.energie, 
                 color: Colors.white.withValues(alpha: 0.06),
                 borderRadius: BorderRadius.circular(12),
                 border: Border.all(
@@ -535,7 +536,7 @@ class _ArchetypeCalculatorScreenState extends State<ArchetypeCalculatorScreen>
     final chipLabels = _extractStrengthChips(archetypeName);
 
     return Container(
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(world: WBWorld.energie, 
         color: Colors.white.withValues(alpha: 0.06),
         borderRadius: BorderRadius.circular(16),
         border: Border.all(
@@ -622,7 +623,7 @@ class _ArchetypeCalculatorScreenState extends State<ArchetypeCalculatorScreen>
                       .map((chip) => Container(
                             padding: const EdgeInsets.symmetric(
                                 horizontal: 12, vertical: 5),
-                            decoration: BoxDecoration(
+                            decoration: WBBoxDecoration(world: WBWorld.energie, 
                               color: archetypeColor.withValues(alpha: 0.20),
                               borderRadius: BorderRadius.circular(20),
                               border: Border.all(
@@ -651,7 +652,7 @@ class _ArchetypeCalculatorScreenState extends State<ArchetypeCalculatorScreen>
               children: [
                 Container(
                   padding: const EdgeInsets.all(16),
-                  decoration: BoxDecoration(
+                  decoration: WBBoxDecoration(world: WBWorld.energie, 
                     color: Colors.black.withValues(alpha: 0.25),
                     borderRadius: BorderRadius.circular(12),
                     border:
@@ -890,7 +891,7 @@ class _ArchetypeCalculatorScreenState extends State<ArchetypeCalculatorScreen>
   Widget _buildIntegrationScoreCard() {
     return Container(
       padding: const EdgeInsets.all(20),
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(world: WBWorld.energie, 
         color: Colors.white.withValues(alpha: 0.06),
         borderRadius: BorderRadius.circular(16),
         border:
@@ -972,7 +973,7 @@ class _ArchetypeCalculatorScreenState extends State<ArchetypeCalculatorScreen>
   Widget _buildElementDistributionCard() {
     return Container(
       padding: const EdgeInsets.all(20),
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(world: WBWorld.energie, 
         color: Colors.white.withValues(alpha: 0.06),
         borderRadius: BorderRadius.circular(16),
         border: Border.all(color: Colors.white.withValues(alpha: 0.12)),
@@ -1053,7 +1054,7 @@ class _ArchetypeCalculatorScreenState extends State<ArchetypeCalculatorScreen>
   Widget _buildRecommendationsCard() {
     return Container(
       padding: const EdgeInsets.all(20),
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(world: WBWorld.energie, 
         color: Colors.white.withValues(alpha: 0.06),
         borderRadius: BorderRadius.circular(16),
         border: Border.all(color: Colors.white.withValues(alpha: 0.12)),

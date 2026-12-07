@@ -247,7 +247,7 @@ class _AdminHubState extends State<_AdminHub> {
           onTap: widget.onOpenGlobalSearch,
           child: Container(
             padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 14),
-            decoration: BoxDecoration(
+            decoration: WBBoxDecoration(
               borderRadius: BorderRadius.circular(14),
               border:
                   Border.all(color: widget.accentBright.withValues(alpha: 0.5)),
@@ -351,7 +351,7 @@ class _AdminHubState extends State<_AdminHub> {
         onTap: onTap,
         child: Container(
           padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
-          decoration: BoxDecoration(
+          decoration: WBBoxDecoration(
             color: base.withValues(alpha: 0.12),
             borderRadius: BorderRadius.circular(20),
             border: Border.all(color: base.withValues(alpha: 0.4)),
@@ -376,7 +376,7 @@ class _AdminHubState extends State<_AdminHub> {
         onTap: () => widget.onOpen(area.section),
         child: Container(
           padding: const EdgeInsets.all(16),
-          decoration: BoxDecoration(
+          decoration: WBBoxDecoration(
             color: const Color(0xFF14141F),
             borderRadius: BorderRadius.circular(16),
             border: Border.all(color: widget.accent.withValues(alpha: 0.2)),

@@ -1,3 +1,4 @@
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:audioplayers/audioplayers.dart';
@@ -178,7 +179,7 @@ class _GatewayRoomScreenState extends State<GatewayRoomScreen>
     final progress =
         _isRunning ? _elapsedSeconds / (_durationMinutes * 60) : 0.0;
 
-    return Scaffold(
+    return WBScaffold(world: WBWorld.ursprung, 
       backgroundColor: _bgDeep,
       appBar: AppBar(
         backgroundColor: _bgDeep,
@@ -297,7 +298,7 @@ class _GatewayRoomScreenState extends State<GatewayRoomScreen>
                           horizontal: 14,
                           vertical: 10,
                         ),
-                        decoration: BoxDecoration(
+                        decoration: WBBoxDecoration(world: WBWorld.ursprung, 
                           color: isSel
                               ? _levels[i].color.withValues(alpha: 0.18)
                               : Colors.white.withValues(alpha: 0.04),
@@ -333,7 +334,7 @@ class _GatewayRoomScreenState extends State<GatewayRoomScreen>
                           onTap: () => setState(() => _durationMinutes = m),
                           child: Container(
                             padding: const EdgeInsets.symmetric(vertical: 14),
-                            decoration: BoxDecoration(
+                            decoration: WBBoxDecoration(world: WBWorld.ursprung, 
                               color: isSel
                                   ? _cyan.withValues(alpha: 0.18)
                                   : Colors.white.withValues(alpha: 0.04),
@@ -366,7 +367,7 @@ class _GatewayRoomScreenState extends State<GatewayRoomScreen>
                   child: Container(
                     padding: const EdgeInsets.symmetric(
                         horizontal: 14, vertical: 12),
-                    decoration: BoxDecoration(
+                    decoration: WBBoxDecoration(world: WBWorld.ursprung, 
                       color: Colors.white.withValues(alpha: 0.04),
                       borderRadius: BorderRadius.circular(12),
                       border: Border.all(
@@ -467,7 +468,7 @@ class _GatewayRoomScreenState extends State<GatewayRoomScreen>
                       key: ValueKey(_currentPrompt()),
                       padding: const EdgeInsets.symmetric(
                           horizontal: 20, vertical: 16),
-                      decoration: BoxDecoration(
+                      decoration: WBBoxDecoration(world: WBWorld.ursprung, 
                         color: level.color.withValues(alpha: 0.08),
                         borderRadius: BorderRadius.circular(14),
                         border: Border.all(
@@ -641,7 +642,7 @@ class _GatewayHistoryScreenState extends State<_GatewayHistoryScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    return WBScaffold(world: WBWorld.ursprung, 
       backgroundColor: _bgDeep,
       appBar: AppBar(
         backgroundColor: _bgDeep,
@@ -701,7 +702,7 @@ class _GatewayHistoryScreenState extends State<_GatewayHistoryScreen> {
                             (s['duration_minutes'] as num?)?.toInt() ?? 0;
                         return Container(
                           padding: const EdgeInsets.all(14),
-                          decoration: BoxDecoration(
+                          decoration: WBBoxDecoration(world: WBWorld.ursprung, 
                             color: const Color(0xFF080818),
                             borderRadius: BorderRadius.circular(14),
                             border: Border.all(

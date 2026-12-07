@@ -1,3 +1,4 @@
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:flutter/material.dart';
 
 /// 🎨 GRADIENT ICON - Premium Icons mit Gradient-Effekt
@@ -215,7 +216,7 @@ class FeatureIconButton extends StatelessWidget {
       borderRadius: BorderRadius.circular(12),
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-        decoration: BoxDecoration(
+        decoration: WBBoxDecoration(
           gradient: isActive
               ? LinearGradient(
                   colors: gradientColors,

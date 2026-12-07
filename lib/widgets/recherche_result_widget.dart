@@ -9,6 +9,7 @@
 /// also live here so the screen can sort the results by category.
 library;
 
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:flutter/material.dart';
 
 import '../models/search_history.dart';
@@ -94,7 +95,7 @@ class RechercheResultTile extends StatelessWidget {
         onDelete: onDelete,
       ),
       child: Container(
-        decoration: BoxDecoration(
+        decoration: WBBoxDecoration(
           color: _kSurface,
           borderRadius: BorderRadius.circular(14),
           border: Border.all(color: Colors.white.withValues(alpha: 0.07)),

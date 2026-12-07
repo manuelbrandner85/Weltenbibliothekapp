@@ -341,7 +341,7 @@ class _PushBroadcastTabState extends State<_PushBroadcastTab> {
             'Push-Nachrichten zugestellt werden koennen.';
     return Container(
       padding: const EdgeInsets.all(12),
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(
         color: color.withValues(alpha: 0.12),
         borderRadius: BorderRadius.circular(12),
         border: Border.all(color: color.withValues(alpha: 0.5)),
@@ -484,7 +484,7 @@ class _PushBroadcastTabState extends State<_PushBroadcastTab> {
 
           Container(
             padding: const EdgeInsets.all(16),
-            decoration: BoxDecoration(
+            decoration: WBBoxDecoration(
               gradient: LinearGradient(colors: [
                 widget.accent.withValues(alpha: 0.35),
                 widget.accent.withValues(alpha: 0.1)
@@ -574,7 +574,7 @@ class _PushBroadcastTabState extends State<_PushBroadcastTab> {
           // ── Direktnachricht an einzelnen Nutzer ───────────────────
           Container(
             padding: const EdgeInsets.all(16),
-            decoration: BoxDecoration(
+            decoration: WBBoxDecoration(
               color: Colors.white.withValues(alpha: 0.04),
               borderRadius: BorderRadius.circular(14),
               border: Border.all(
@@ -688,7 +688,7 @@ class _PushBroadcastTabState extends State<_PushBroadcastTab> {
     return Container(
       margin: const EdgeInsets.only(bottom: 8),
       padding: const EdgeInsets.all(12),
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(
         color: Colors.white.withValues(alpha: 0.04),
         borderRadius: BorderRadius.circular(10),
         border: Border.all(color: widget.accent.withValues(alpha: 0.2)),
@@ -771,7 +771,7 @@ class _PushStatCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Container(
         padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 8),
-        decoration: BoxDecoration(
+        decoration: WBBoxDecoration(
           color: color.withValues(alpha: 0.07),
           borderRadius: BorderRadius.circular(12),
           border: Border.all(color: color.withValues(alpha: 0.2)),

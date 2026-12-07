@@ -9,6 +9,7 @@
 // haben Read-Policies für authentifizierte User). Wenn der User nicht
 // angemeldet ist, werden leere Resultate angezeigt.
 
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:async';
 
 import 'package:flutter/foundation.dart' show kDebugMode, debugPrint;
@@ -216,7 +217,7 @@ class _GlobalSearchViewState extends State<_GlobalSearchView> {
           child: Container(
             width: maxWidth,
             constraints: BoxConstraints(maxHeight: maxHeight),
-            decoration: BoxDecoration(
+            decoration: WBBoxDecoration(
               color: const Color(0xFF0D0D1A),
               borderRadius: BorderRadius.circular(16),
               border: Border.all(

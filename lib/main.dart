@@ -80,6 +80,7 @@ import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'widgets/wb_offline_banner.dart';
 import 'services/server_status.dart';
+import 'widgets/wb/wb_box_decoration.dart';
 import 'widgets/update_gate.dart'; // 🔔 In-App Update-Meldungen (Release + OTA-Patch)
 import 'widgets/realtime_notification_host.dart'; // 🔔 v95 In-App Activity Banner
 // 🔔 v95
@@ -565,6 +566,8 @@ class _WeltenbibliothekAppState extends State<WeltenbibliothekApp>
           // Mini-Bar für aktiven Sprach-Anruf wird ÜBER allen Screens injiziert
           // Auf Web: keine LiveKit Mini-Bar (WebRTC nicht unterstützt)
           builder: (context, child) {
+            WBMaterialImages.enabled =
+                Theme.of(context).brightness == Brightness.dark;
             // RealtimeNotificationHost umhuellt alles -- in-app Banner
             // werden ueber allen Screens gezeigt.
             final hosted = RealtimeNotificationHost(

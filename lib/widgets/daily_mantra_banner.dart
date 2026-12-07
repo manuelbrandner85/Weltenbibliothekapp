@@ -1,5 +1,6 @@
 // DailyMantraBanner — Glass-Banner mit Tages-Mantra (F1).
 
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
@@ -41,7 +42,7 @@ class _DailyMantraBannerState extends State<DailyMantraBanner> {
       child: Container(
         margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
         padding: const EdgeInsets.all(16),
-        decoration: BoxDecoration(
+        decoration: WBBoxDecoration(
           borderRadius: BorderRadius.circular(14),
           gradient: LinearGradient(
             begin: Alignment.topLeft,

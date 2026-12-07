@@ -7,6 +7,7 @@
 // Lokal + spirit_readings persistiert
 // Streak-Counter für tägliches Schreiben
 
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:convert';
 import 'dart:math' as math;
 import 'dart:ui';
@@ -284,7 +285,7 @@ class _AkashaChronicleScreenState extends State<AkashaChronicleScreen>
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    return WBScaffold(world: WBWorld.energie, 
       backgroundColor: _bg(context),
       extendBodyBehindAppBar: true,
       appBar: WBGlassAppBar(
@@ -366,7 +367,7 @@ class _AkashaChronicleScreenState extends State<AkashaChronicleScreen>
           filter: ImageFilter.blur(sigmaX: 12, sigmaY: 12),
           child: Container(
             padding: const EdgeInsets.all(14),
-            decoration: BoxDecoration(
+            decoration: WBBoxDecoration(world: WBWorld.energie, 
               gradient: LinearGradient(
                 colors: [
                   _primary.withValues(alpha: 0.2),
@@ -504,7 +505,7 @@ class _AkashaChronicleScreenState extends State<AkashaChronicleScreen>
           filter: ImageFilter.blur(sigmaX: 12, sigmaY: 12),
           child: Container(
             padding: const EdgeInsets.all(14),
-            decoration: BoxDecoration(
+            decoration: WBBoxDecoration(world: WBWorld.energie, 
               color: Colors.white.withValues(alpha: 0.05),
               borderRadius: BorderRadius.circular(18),
               border: Border.all(color: Colors.white.withValues(alpha: 0.08)),
@@ -532,7 +533,7 @@ class _AkashaChronicleScreenState extends State<AkashaChronicleScreen>
                             child: Container(
                               padding: const EdgeInsets.symmetric(
                                   horizontal: 10, vertical: 6),
-                              decoration: BoxDecoration(
+                              decoration: WBBoxDecoration(world: WBWorld.energie, 
                                 gradient: sel
                                     ? LinearGradient(colors: [
                                         c.color.withValues(alpha: 0.6),
@@ -672,7 +673,7 @@ class _AkashaChronicleScreenState extends State<AkashaChronicleScreen>
         onTap: () => setState(() => _filterCat = code),
         child: Container(
           padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-          decoration: BoxDecoration(
+          decoration: WBBoxDecoration(world: WBWorld.energie, 
             color: sel
                 ? _primary.withValues(alpha: 0.3)
                 : Colors.white.withValues(alpha: 0.04),
@@ -719,7 +720,7 @@ class _AkashaChronicleScreenState extends State<AkashaChronicleScreen>
           filter: ImageFilter.blur(sigmaX: 8, sigmaY: 8),
           child: Container(
             padding: const EdgeInsets.all(14),
-            decoration: BoxDecoration(
+            decoration: WBBoxDecoration(world: WBWorld.energie, 
               color: Colors.white.withValues(alpha: 0.05),
               borderRadius: BorderRadius.circular(16),
               border: Border.all(color: cat.color.withValues(alpha: 0.3)),
@@ -730,7 +731,7 @@ class _AkashaChronicleScreenState extends State<AkashaChronicleScreen>
                 Container(
                   padding:
                       const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-                  decoration: BoxDecoration(
+                  decoration: WBBoxDecoration(world: WBWorld.energie, 
                     color: cat.color.withValues(alpha: 0.2),
                     borderRadius: BorderRadius.circular(10),
                     border: Border.all(color: cat.color.withValues(alpha: 0.5)),
@@ -766,7 +767,7 @@ class _AkashaChronicleScreenState extends State<AkashaChronicleScreen>
               if (entry.reflection != null) ...[
                 Container(
                   padding: const EdgeInsets.all(10),
-                  decoration: BoxDecoration(
+                  decoration: WBBoxDecoration(world: WBWorld.energie, 
                     color: _primary.withValues(alpha: 0.1),
                     borderRadius: BorderRadius.circular(10),
                     border: Border.all(color: _primary.withValues(alpha: 0.3)),

@@ -1,3 +1,4 @@
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/foundation.dart' show kDebugMode, debugPrint;
 
@@ -68,7 +69,7 @@ class _UrsprungWorldWrapperState extends State<UrsprungWorldWrapper> {
   @override
   Widget build(BuildContext context) {
     if (_isLoading) {
-      return Scaffold(
+      return WBScaffold(world: WBWorld.ursprung, 
         backgroundColor: const Color(0xFF050510),
         appBar: WBGlassAppBar(
           world: WBWorld.ursprung,

@@ -1,3 +1,4 @@
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -219,7 +220,7 @@ class _UrsprungModulesScreenState extends State<UrsprungModulesScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    return WBScaffold(world: WBWorld.ursprung, 
       extendBodyBehindAppBar: true,
       backgroundColor: _bgBlack,
       appBar: WBGlassAppBar(
@@ -303,7 +304,7 @@ class _UrsprungModulesScreenState extends State<UrsprungModulesScreen> {
           // Overall progress card
           Container(
             padding: const EdgeInsets.all(20),
-            decoration: BoxDecoration(
+            decoration: WBBoxDecoration(world: WBWorld.ursprung, 
               borderRadius: BorderRadius.circular(16),
               gradient: LinearGradient(
                 begin: Alignment.topLeft,
@@ -467,7 +468,7 @@ class _UrsprungModulesScreenState extends State<UrsprungModulesScreen> {
 
     return Container(
       margin: const EdgeInsets.only(bottom: 12),
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(world: WBWorld.ursprung, 
         borderRadius: BorderRadius.circular(14),
         color: _surface.withValues(alpha: 0.55),
         border: Border.all(
@@ -602,7 +603,7 @@ class _UrsprungModulesScreenState extends State<UrsprungModulesScreen> {
       child: Container(
         margin: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
         padding: const EdgeInsets.all(12),
-        decoration: BoxDecoration(
+        decoration: WBBoxDecoration(world: WBWorld.ursprung, 
           borderRadius: BorderRadius.circular(10),
           color:
               isCompleted ? _gold.withValues(alpha: 0.06) : Colors.transparent,
@@ -779,7 +780,7 @@ class _BossTestCard extends StatelessWidget {
         borderRadius: BorderRadius.circular(14),
         child: Container(
           padding: const EdgeInsets.all(14),
-          decoration: BoxDecoration(
+          decoration: WBBoxDecoration(world: WBWorld.ursprung, 
             borderRadius: BorderRadius.circular(14),
             gradient: LinearGradient(
               colors: [
@@ -906,7 +907,7 @@ class _BossTestScreenState extends State<_BossTestScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    return WBScaffold(world: WBWorld.ursprung, 
       backgroundColor: const Color(0xFF050510),
       appBar: AppBar(
         backgroundColor: Colors.transparent,
@@ -961,7 +962,7 @@ class _BossTestScreenState extends State<_BossTestScreen> {
     return Container(
       margin: const EdgeInsets.only(bottom: 14),
       padding: const EdgeInsets.all(14),
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(world: WBWorld.ursprung, 
         color: const Color(0xFF001A14),
         borderRadius: BorderRadius.circular(14),
         border: Border.all(color: _gold.withValues(alpha: 0.25)),
@@ -1000,7 +1001,7 @@ class _BossTestScreenState extends State<_BossTestScreen> {
       child: Container(
         margin: const EdgeInsets.only(bottom: 6),
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
-        decoration: BoxDecoration(
+        decoration: WBBoxDecoration(world: WBWorld.ursprung, 
           color: selected
               ? _gold.withValues(alpha: 0.2)
               : Colors.white.withValues(alpha: 0.03),
@@ -1061,7 +1062,7 @@ class _BossTestScreenState extends State<_BossTestScreen> {
               Container(
                 padding:
                     const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
-                decoration: BoxDecoration(
+                decoration: WBBoxDecoration(world: WBWorld.ursprung, 
                   color: _gold.withValues(alpha: 0.2),
                   borderRadius: BorderRadius.circular(20),
                   border: Border.all(color: _gold),

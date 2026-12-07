@@ -1,3 +1,4 @@
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:async' show Timer, unawaited;
 
 import 'package:flutter/material.dart';
@@ -1185,7 +1186,7 @@ class _ProfileEditorScreenState extends ConsumerState<ProfileEditorScreen> {
           Navigator.of(context).pop();
         }
       },
-      child: Scaffold(
+      child: WBScaffold(
         backgroundColor: const Color(0xFF0A0A0A),
         appBar: WBGlassAppBar(
           world: WBWorld.neutral,
@@ -1336,7 +1337,7 @@ class _ProfileEditorScreenState extends ConsumerState<ProfileEditorScreen> {
                           // Read-only Anzeige
                           Container(
                             padding: const EdgeInsets.all(14),
-                            decoration: BoxDecoration(
+                            decoration: WBBoxDecoration(
                               color: isDark
                                   ? Colors.white.withValues(alpha: 0.04)
                                   : Colors.grey.withValues(alpha: 0.08),
@@ -1372,7 +1373,7 @@ class _ProfileEditorScreenState extends ConsumerState<ProfileEditorScreen> {
                           if (_pendingUsernameRequest) ...[
                             Container(
                               padding: const EdgeInsets.all(12),
-                              decoration: BoxDecoration(
+                              decoration: WBBoxDecoration(
                                 color: const Color(0xFFFFA726)
                                     .withValues(alpha: 0.12),
                                 borderRadius: BorderRadius.circular(10),
@@ -1473,7 +1474,7 @@ class _ProfileEditorScreenState extends ConsumerState<ProfileEditorScreen> {
                         if (_isWeltenbibliothek) ...[
                           const SizedBox(height: 16),
                           Container(
-                            decoration: BoxDecoration(
+                            decoration: WBBoxDecoration(
                               color: Colors.amber.withValues(alpha: 0.1),
                               border: Border.all(color: Colors.amber, width: 2),
                               borderRadius: BorderRadius.circular(12),
@@ -2077,7 +2078,7 @@ class _ProfileEditorScreenState extends ConsumerState<ProfileEditorScreen> {
                         Navigator.pop(context);
                       },
                       child: Container(
-                        decoration: BoxDecoration(
+                        decoration: WBBoxDecoration(
                           color: isSelected
                               ? (widget.world == 'materie'
                                       ? const Color(0xFF1E88E5)

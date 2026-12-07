@@ -3,6 +3,7 @@
 // Zeigt die längste aktive Streak über alle 4 Welten in der Portal-AppBar.
 // 🔥-Icon pulsiert wenn Streak ≥ 3 Tage. Tap → Stats-Dashboard.
 
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/foundation.dart' show kDebugMode, debugPrint;
 
@@ -69,7 +70,7 @@ class _DailyStreakIndicatorState extends State<DailyStreakIndicator>
           return Container(
             margin: const EdgeInsets.only(right: 6),
             padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 4),
-            decoration: BoxDecoration(
+            decoration: WBBoxDecoration(
               color: const Color(0xFFFF6B35).withValues(alpha: 0.18 * alpha),
               borderRadius: BorderRadius.circular(14),
               border: Border.all(

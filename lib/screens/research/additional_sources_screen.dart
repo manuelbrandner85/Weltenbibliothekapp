@@ -2,6 +2,7 @@
 // Lesezeichen-System (SharedPreferences) und optionaler Auto-Translation
 // via Google Translate Wrapper.
 
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -433,7 +434,7 @@ class _AdditionalSourcesScreenState extends State<AdditionalSourcesScreen> {
   @override
   Widget build(BuildContext context) {
     final filtered = _filtered;
-    return Scaffold(
+    return WBScaffold(
       backgroundColor: _bg,
       body: Column(
         children: [
@@ -574,7 +575,7 @@ class _SourceCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(
         color: _surface,
         borderRadius: BorderRadius.circular(16),
         border: Border.all(color: source.color.withValues(alpha: 0.3)),
@@ -717,7 +718,7 @@ class _SourceWebViewScreenState extends State<_SourceWebViewScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    return WBScaffold(
       backgroundColor: _bg,
       appBar: AppBar(
         backgroundColor: _surface,

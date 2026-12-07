@@ -2,6 +2,7 @@
 /// Weltenbibliothek v61
 library;
 
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:flutter/material.dart';
 // OpenClaw v2.0
 import '../../services/storage_service.dart';
@@ -142,7 +143,7 @@ class _AchievementsScreenState extends State<AchievementsScreen> {
     final progress =
         _achievements.isEmpty ? 0.0 : _unlockedCount / _achievements.length;
 
-    return Scaffold(
+    return WBScaffold(world: WBWorld.energie, 
       backgroundColor: const Color(0xFF06040F),
       appBar: WBGlassAppBar(
         world: WBWorld.energie,
@@ -167,7 +168,7 @@ class _AchievementsScreenState extends State<AchievementsScreen> {
               // Progress Card
               Container(
                 padding: EdgeInsets.all(20),
-                decoration: BoxDecoration(
+                decoration: WBBoxDecoration(world: WBWorld.energie, 
                   gradient: LinearGradient(
                     colors: [
                       Color(0xFFFFD700).withValues(alpha: 0.3),
@@ -275,7 +276,7 @@ class _AchievementsScreenState extends State<AchievementsScreen> {
 
   Widget _buildAchievementCard(AchievementData achievement) {
     return Container(
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(world: WBWorld.energie, 
         gradient: LinearGradient(
           colors: achievement.isUnlocked
               ? [

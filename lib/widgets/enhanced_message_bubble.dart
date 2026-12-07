@@ -1,3 +1,4 @@
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:ui' show ImageFilter; // v5.44.7 Glassmorphism BackdropFilter
 import 'package:flutter/material.dart';
 import 'package:flutter/foundation.dart';
@@ -251,7 +252,7 @@ class _EnhancedMessageBubbleState extends State<EnhancedMessageBubble> {
                     filter: ImageFilter.blur(sigmaX: 8, sigmaY: 8),
                     child: Container(
                       padding: const EdgeInsets.all(12),
-                      decoration: BoxDecoration(
+                      decoration: WBBoxDecoration(
                         gradient: LinearGradient(
                           begin: Alignment.topLeft,
                           end: Alignment.bottomRight,
@@ -433,7 +434,7 @@ class _EnhancedMessageBubbleState extends State<EnhancedMessageBubble> {
                               horizontal: 6,
                               vertical: 2,
                             ),
-                            decoration: BoxDecoration(
+                            decoration: WBBoxDecoration(
                               color: widget.worldColor.withValues(alpha: 0.2),
                               borderRadius: BorderRadius.circular(12),
                               border: Border.all(
@@ -513,7 +514,7 @@ class _EnhancedMessageBubbleState extends State<EnhancedMessageBubble> {
     return Container(
       margin: const EdgeInsets.only(bottom: 4),
       padding: const EdgeInsets.fromLTRB(10, 6, 10, 6),
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(
         color: Colors.black.withValues(alpha: 0.35),
         borderRadius: BorderRadius.circular(10),
         border: Border(
@@ -696,7 +697,7 @@ class _EnhancedMessageBubbleState extends State<EnhancedMessageBubble> {
       return Container(
         margin: const EdgeInsets.only(bottom: 8),
         padding: const EdgeInsets.all(12),
-        decoration: BoxDecoration(
+        decoration: WBBoxDecoration(
           color: Colors.black26,
           borderRadius: BorderRadius.circular(8),
           border: Border.all(

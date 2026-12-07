@@ -8,6 +8,7 @@
 /// fuer die Session ab (Schutz schwacher Geraete, keine Oszillation).
 library;
 
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:ui' as ui;
 
 import 'package:flutter/foundation.dart';
@@ -204,7 +205,7 @@ class CinemaQualityChip extends StatelessWidget {
           ],
           child: Container(
             padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-            decoration: BoxDecoration(
+            decoration: WBBoxDecoration(
               color: Colors.black.withValues(alpha: 0.45),
               borderRadius: BorderRadius.circular(20),
               border: Border.all(color: accent.withValues(alpha: 0.3)),

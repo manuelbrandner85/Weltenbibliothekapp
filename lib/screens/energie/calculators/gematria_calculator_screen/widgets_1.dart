@@ -83,7 +83,7 @@ extension _Widgets1 on _GematriaCalculatorScreenState {
   Widget _miniNumber(String label, int value, Color color) {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(world: WBWorld.energie, 
         color: color.withValues(alpha: 0.18),
         borderRadius: BorderRadius.circular(8),
         border: Border.all(color: color.withValues(alpha: 0.55)),
@@ -179,7 +179,7 @@ extension _Widgets1 on _GematriaCalculatorScreenState {
   Widget _traditionChip(String label, int value, Color color) {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(world: WBWorld.energie, 
         color: color.withValues(alpha: 0.18),
         borderRadius: BorderRadius.circular(10),
         border: Border.all(color: color.withValues(alpha: 0.5)),
@@ -291,7 +291,7 @@ extension _Widgets1 on _GematriaCalculatorScreenState {
     final name = _profile!.firstName;
     return Container(
       padding: const EdgeInsets.all(20),
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(world: WBWorld.energie, 
         gradient: LinearGradient(
           colors: [
             const Color(0xFFFFD700).withValues(alpha: 0.1),
@@ -337,7 +337,7 @@ extension _Widgets1 on _GematriaCalculatorScreenState {
   Widget _buildNameVibrationsCard() {
     return Container(
       padding: const EdgeInsets.all(20),
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(world: WBWorld.energie, 
         gradient: const LinearGradient(
           colors: [Color(0xFF673AB7), Color(0xFF1E1E1E)],
         ),
@@ -434,7 +434,7 @@ extension _Widgets1 on _GematriaCalculatorScreenState {
   Widget _buildSoulDestinyCard() {
     return Container(
       padding: const EdgeInsets.all(20),
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(world: WBWorld.energie, 
         gradient: const LinearGradient(
           colors: [Color(0xFFE91E63), Color(0xFF1E1E1E)],
         ),
@@ -701,7 +701,7 @@ extension _Widgets1 on _GematriaCalculatorScreenState {
   Widget _buildStorySection(String title, String content, Color color) {
     return Container(
       padding: const EdgeInsets.all(20),
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(world: WBWorld.energie, 
         gradient: LinearGradient(
           colors: [
             color.withValues(alpha: 0.2),
@@ -757,7 +757,7 @@ extension _Widgets1 on _GematriaCalculatorScreenState {
       {bool isActive = false, bool isPast = false, bool isFuture = false}) {
     return Container(
       padding: const EdgeInsets.all(20),
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(world: WBWorld.energie, 
         gradient: LinearGradient(
           colors: [
             color.withValues(alpha: isActive ? 0.5 : (isPast ? 0.2 : 0.3)),
@@ -822,7 +822,7 @@ extension _Widgets1 on _GematriaCalculatorScreenState {
               Container(
                 padding:
                     const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-                decoration: BoxDecoration(
+                decoration: WBBoxDecoration(world: WBWorld.energie, 
                   color: color.withValues(alpha: isActive ? 0.5 : 0.3),
                   borderRadius: BorderRadius.circular(8),
                   border: Border.all(color: color),

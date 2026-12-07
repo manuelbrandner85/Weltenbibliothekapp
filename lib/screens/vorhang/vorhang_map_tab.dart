@@ -1,3 +1,4 @@
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:latlong2/latlong.dart';
@@ -303,7 +304,7 @@ class _VorhangMapTabState extends State<VorhangMapTab>
                     child: Container(
                       padding: const EdgeInsets.symmetric(
                           horizontal: 12, vertical: 6),
-                      decoration: BoxDecoration(
+                      decoration: WBBoxDecoration(world: WBWorld.vorhang, 
                         color: active
                             ? _gold.withValues(alpha: 0.9)
                             : _gold.withValues(alpha: 0.1),
@@ -398,7 +399,7 @@ class _VorhangMapTabState extends State<VorhangMapTab>
                 children: [
                   Container(
                     padding: const EdgeInsets.all(10),
-                    decoration: BoxDecoration(
+                    decoration: WBBoxDecoration(world: WBWorld.vorhang, 
                       color: accent.withValues(alpha: 0.18),
                       borderRadius: BorderRadius.circular(12),
                       border: Border.all(color: accent.withValues(alpha: 0.5)),
@@ -512,7 +513,7 @@ class _VorhangMapTabState extends State<VorhangMapTab>
       onTap: () => setState(() => _detailTabIndex = index),
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
-        decoration: BoxDecoration(
+        decoration: WBBoxDecoration(world: WBWorld.vorhang, 
           color: active ? accent.withValues(alpha: 0.22) : Colors.transparent,
           borderRadius: BorderRadius.circular(16),
           border: Border.all(color: active ? accent : Colors.white24),
@@ -554,7 +555,7 @@ class _VorhangMapTabState extends State<VorhangMapTab>
           children: [
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-              decoration: BoxDecoration(
+              decoration: WBBoxDecoration(world: WBWorld.vorhang, 
                 color: accent.withValues(alpha: 0.18),
                 borderRadius: BorderRadius.circular(8),
                 border: Border.all(color: accent.withValues(alpha: 0.5)),
@@ -617,7 +618,7 @@ class _VorhangMapTabState extends State<VorhangMapTab>
                 .map((x) => Container(
                       padding: const EdgeInsets.symmetric(
                           horizontal: 10, vertical: 4),
-                      decoration: BoxDecoration(
+                      decoration: WBBoxDecoration(world: WBWorld.vorhang, 
                         color: accent.withValues(alpha: 0.1),
                         borderRadius: BorderRadius.circular(20),
                         border:

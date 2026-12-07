@@ -1,3 +1,4 @@
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
@@ -276,7 +277,7 @@ class _RvTrainerScreenState extends State<RvTrainerScreen> {
     return Expanded(
       child: Container(
         padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 8),
-        decoration: BoxDecoration(
+        decoration: WBBoxDecoration(world: WBWorld.ursprung, 
           borderRadius: BorderRadius.circular(16),
           border: Border.all(color: _cyan.withValues(alpha: 0.25)),
           gradient: LinearGradient(
@@ -359,7 +360,7 @@ class _RvTrainerScreenState extends State<RvTrainerScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    return WBScaffold(world: WBWorld.ursprung, 
       backgroundColor: _bgDeep,
       appBar: AppBar(
         backgroundColor: _bgDeep,
@@ -414,7 +415,7 @@ class _RvTrainerScreenState extends State<RvTrainerScreen> {
         children: [
           Container(
             padding: const EdgeInsets.all(20),
-            decoration: BoxDecoration(
+            decoration: WBBoxDecoration(world: WBWorld.ursprung, 
               borderRadius: BorderRadius.circular(20),
               border: Border.all(color: _cyan.withValues(alpha: 0.30)),
               gradient: LinearGradient(
@@ -511,7 +512,7 @@ class _RvTrainerScreenState extends State<RvTrainerScreen> {
           children: [
             Container(
               padding: const EdgeInsets.all(20),
-              decoration: BoxDecoration(
+              decoration: WBBoxDecoration(world: WBWorld.ursprung, 
                 borderRadius: BorderRadius.circular(20),
                 border: Border.all(color: _cyan.withValues(alpha: 0.40)),
                 gradient: LinearGradient(
@@ -699,7 +700,7 @@ class _RvTrainerScreenState extends State<RvTrainerScreen> {
       padding: const EdgeInsets.only(top: 12),
       child: Container(
         padding: const EdgeInsets.all(12),
-        decoration: BoxDecoration(
+        decoration: WBBoxDecoration(world: WBWorld.ursprung, 
           color: Colors.white.withValues(alpha: 0.03),
           borderRadius: BorderRadius.circular(10),
           border: Border.all(color: _cyan.withValues(alpha: 0.15)),

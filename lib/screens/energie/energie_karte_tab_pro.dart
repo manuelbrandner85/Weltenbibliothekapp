@@ -1,3 +1,4 @@
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:math' as math;
 import 'dart:ui';
 import 'package:flutter/material.dart';
@@ -167,7 +168,7 @@ class _EnergieKarteTabProState extends State<EnergieKarteTabPro>
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    return WBScaffold(world: WBWorld.energie, 
       backgroundColor: const Color(0xFF06040F),
       body: Stack(
         children: [
@@ -237,7 +238,7 @@ class _EnergieKarteTabProState extends State<EnergieKarteTabPro>
               right: 24,
               child: Container(
                 padding: const EdgeInsets.all(16),
-                decoration: BoxDecoration(
+                decoration: WBBoxDecoration(world: WBWorld.energie, 
                   color: const Color(0xFF1A0F2E).withValues(alpha: 0.92),
                   borderRadius: BorderRadius.circular(16),
                   border: Border.all(
@@ -341,7 +342,7 @@ class _EnergieKarteTabProState extends State<EnergieKarteTabPro>
                                   height: 32,
                                   padding: const EdgeInsets.symmetric(
                                       horizontal: 16),
-                                  decoration: BoxDecoration(
+                                  decoration: WBBoxDecoration(world: WBWorld.energie, 
                                     color: Colors.black.withValues(alpha: 0.45),
                                     borderRadius: BorderRadius.circular(20),
                                     border: Border.all(
@@ -398,7 +399,7 @@ class _EnergieKarteTabProState extends State<EnergieKarteTabPro>
           filter: ImageFilter.blur(sigmaX: 24, sigmaY: 24),
           child: Container(
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-            decoration: BoxDecoration(
+            decoration: WBBoxDecoration(world: WBWorld.energie, 
               color: const Color(0xB31A0F2E),
               borderRadius: BorderRadius.circular(20),
               border: Border.all(
@@ -533,7 +534,7 @@ class _EnergieKarteTabProState extends State<EnergieKarteTabPro>
         duration: const Duration(milliseconds: 220),
         curve: Curves.easeOutCubic,
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 9),
-        decoration: BoxDecoration(
+        decoration: WBBoxDecoration(world: WBWorld.energie, 
           gradient: isSelected
               ? LinearGradient(
                   colors: [
@@ -830,7 +831,7 @@ class _EnergieKarteTabProState extends State<EnergieKarteTabPro>
               constraints: BoxConstraints(
                 maxHeight: MediaQuery.of(context).size.height * 0.6,
               ),
-              decoration: BoxDecoration(
+              decoration: WBBoxDecoration(world: WBWorld.energie, 
                 color: Colors.black.withValues(alpha: 0.75),
                 borderRadius:
                     const BorderRadius.vertical(top: Radius.circular(24)),
@@ -965,7 +966,7 @@ class _EnergieKarteTabProState extends State<EnergieKarteTabPro>
           Container(
             margin: const EdgeInsets.only(bottom: 16),
             padding: const EdgeInsets.all(16),
-            decoration: BoxDecoration(
+            decoration: WBBoxDecoration(world: WBWorld.energie, 
               color: Colors.white.withAlpha((0.05 * 255).round()),
               borderRadius: BorderRadius.circular(12),
               border: Border.all(
@@ -1025,7 +1026,7 @@ class _EnergieKarteTabProState extends State<EnergieKarteTabPro>
           const SizedBox(height: 16),
           Container(
             padding: const EdgeInsets.all(16),
-            decoration: BoxDecoration(
+            decoration: WBBoxDecoration(world: WBWorld.energie, 
               color: Colors.white.withAlpha((0.05 * 255).round()),
               borderRadius: BorderRadius.circular(12),
               border: Border.all(color: Colors.white12),
@@ -1051,7 +1052,7 @@ class _EnergieKarteTabProState extends State<EnergieKarteTabPro>
               return Container(
                 padding:
                     const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-                decoration: BoxDecoration(
+                decoration: WBBoxDecoration(world: WBWorld.energie, 
                   color: location.category.color.withAlpha((0.2 * 255).round()),
                   borderRadius: BorderRadius.circular(12),
                   border: Border.all(
@@ -1340,7 +1341,7 @@ class _EnergieKarteTabProState extends State<EnergieKarteTabPro>
         onTap: () => setState(() => _ytPlaying = isPlaying ? null : video),
         child: Container(
           margin: const EdgeInsets.only(bottom: 12),
-          decoration: BoxDecoration(
+          decoration: WBBoxDecoration(world: WBWorld.energie, 
             borderRadius: BorderRadius.circular(12),
             border: Border.all(
               color: isPlaying
@@ -1404,7 +1405,7 @@ class _EnergieKarteTabProState extends State<EnergieKarteTabPro>
                           margin: const EdgeInsets.only(left: 4),
                           padding: const EdgeInsets.symmetric(
                               horizontal: 5, vertical: 2),
-                          decoration: BoxDecoration(
+                          decoration: WBBoxDecoration(world: WBWorld.energie, 
                             color: Colors.blue.withValues(alpha: 0.2),
                             borderRadius: BorderRadius.circular(4),
                             border: Border.all(
@@ -1875,7 +1876,7 @@ class _PulsingIconContainerState extends State<_PulsingIconContainer>
       scale: _scale,
       child: Container(
         padding: const EdgeInsets.all(12),
-        decoration: BoxDecoration(
+        decoration: WBBoxDecoration(world: WBWorld.energie, 
           color: widget.color.withValues(alpha: 0.2),
           borderRadius: BorderRadius.circular(12),
           border: Border.all(color: widget.color.withValues(alpha: 0.5)),
@@ -1958,7 +1959,7 @@ class _FullscreenImageViewerState extends State<_FullscreenImageViewer>
               setState(() => _dragOffset = 0);
             }
           },
-          child: Scaffold(
+          child: WBScaffold(world: WBWorld.energie, 
             backgroundColor: Colors.black,
             body: Stack(
               children: [

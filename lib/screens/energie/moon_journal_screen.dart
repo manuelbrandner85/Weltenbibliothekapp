@@ -1,3 +1,4 @@
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:math' as math;
 import 'dart:ui' as ui;
 import 'package:flutter/material.dart';
@@ -244,7 +245,7 @@ class _MoonJournalScreenState extends State<MoonJournalScreen>
     final daysToFull = nextFull.difference(DateTime.now()).inDays;
     final daysToNew = nextNew.difference(DateTime.now()).inDays;
 
-    return Scaffold(
+    return WBScaffold(world: WBWorld.energie, 
       backgroundColor: _bg(context),
       body: Stack(
         children: [
@@ -400,7 +401,7 @@ class _MoonJournalScreenState extends State<MoonJournalScreen>
     final daysSinceNew = (pct * 29.53).round();
     return Container(
       padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(world: WBWorld.energie, 
         color: Colors.white.withValues(alpha: 0.06),
         borderRadius: BorderRadius.circular(16),
         border: Border.all(color: Colors.white.withValues(alpha: 0.12)),
@@ -492,7 +493,7 @@ class _MoonJournalScreenState extends State<MoonJournalScreen>
                 duration: const Duration(milliseconds: 200),
                 padding:
                     const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-                decoration: BoxDecoration(
+                decoration: WBBoxDecoration(world: WBWorld.energie, 
                   color: selected
                       ? _accent.withValues(alpha: 0.3)
                       : Colors.white.withValues(alpha: 0.06),
@@ -532,7 +533,7 @@ class _MoonJournalScreenState extends State<MoonJournalScreen>
   Widget _buildJournalInput() {
     return Container(
       padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(world: WBWorld.energie, 
         color: Colors.white.withValues(alpha: 0.06),
         borderRadius: BorderRadius.circular(16),
         border: Border.all(color: Colors.white.withValues(alpha: 0.12)),
@@ -578,7 +579,7 @@ class _MoonJournalScreenState extends State<MoonJournalScreen>
                 child: Container(
                   padding:
                       const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-                  decoration: BoxDecoration(
+                  decoration: WBBoxDecoration(world: WBWorld.energie, 
                     color: _accent.withValues(alpha: 0.15),
                     borderRadius: BorderRadius.circular(12),
                     border: Border.all(color: _accent.withValues(alpha: 0.3)),
@@ -1003,7 +1004,7 @@ class _CountdownTile extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(world: WBWorld.energie, 
         color: color.withValues(alpha: 0.08),
         borderRadius: BorderRadius.circular(12),
         border: Border.all(color: color.withValues(alpha: 0.2)),
@@ -1099,7 +1100,7 @@ class _EntryCard extends StatelessWidget {
       onDismissed: (_) => onDelete(),
       child: Container(
         padding: const EdgeInsets.all(14),
-        decoration: BoxDecoration(
+        decoration: WBBoxDecoration(world: WBWorld.energie, 
           color: Colors.white.withValues(alpha: 0.05),
           borderRadius: BorderRadius.circular(14),
           border: Border.all(color: Colors.white.withValues(alpha: 0.10)),

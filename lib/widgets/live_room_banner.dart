@@ -5,6 +5,7 @@
 /// Tip auf den Banner → direkt dem Anruf beitreten.
 library;
 
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -185,7 +186,7 @@ class _LiveRoomBannerState extends State<LiveRoomBanner>
                 Container(
                   padding:
                       const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-                  decoration: BoxDecoration(
+                  decoration: WBBoxDecoration(
                     color: accent.withValues(alpha: 0.25),
                     borderRadius: BorderRadius.circular(12),
                     border: Border.all(

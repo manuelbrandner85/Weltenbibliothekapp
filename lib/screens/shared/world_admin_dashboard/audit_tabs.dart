@@ -212,7 +212,7 @@ class _ReportsInboxTabState extends State<_ReportsInboxTab> {
     final c = _sevColor(sev);
     return Container(
       padding: const EdgeInsets.all(8),
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(
         color: c.withValues(alpha: 0.08),
         borderRadius: BorderRadius.circular(8),
         border: Border.all(color: c.withValues(alpha: 0.4)),
@@ -596,7 +596,7 @@ class _ReportsInboxTabState extends State<_ReportsInboxTab> {
     return Container(
       padding:
           EdgeInsets.symmetric(horizontal: big ? 10 : 6, vertical: big ? 5 : 2),
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(
         color: color.withValues(alpha: 0.18),
         borderRadius: BorderRadius.circular(big ? 10 : 6),
         border: Border.all(color: color.withValues(alpha: 0.45)),
@@ -668,7 +668,7 @@ class _ReportsInboxTabState extends State<_ReportsInboxTab> {
     }
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(
         color: color.withValues(alpha: 0.15),
         borderRadius: BorderRadius.circular(8),
         border: Border.all(color: color.withValues(alpha: 0.4)),
@@ -699,7 +699,7 @@ class _ReportsInboxTabState extends State<_ReportsInboxTab> {
       child: Container(
         margin: const EdgeInsets.only(right: 6),
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-        decoration: BoxDecoration(
+        decoration: WBBoxDecoration(
           color: sel
               ? widget.accent.withValues(alpha: 0.25)
               : Colors.white.withValues(alpha: 0.04),
@@ -896,7 +896,7 @@ class _ReportsInboxTabState extends State<_ReportsInboxTab> {
                                   onTap: () => _showDetail(r),
                                   child: Container(
                                     padding: const EdgeInsets.all(12),
-                                    decoration: BoxDecoration(
+                                    decoration: WBBoxDecoration(
                                       color: const Color(0xFF12121E),
                                       borderRadius: BorderRadius.circular(12),
                                       border: Border.all(color: Colors.white12),
@@ -1358,7 +1358,7 @@ class _AuditLogTabState extends State<_AuditLogTab> {
         Container(
           margin: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
           padding: const EdgeInsets.all(10),
-          decoration: BoxDecoration(
+          decoration: WBBoxDecoration(
             color: widget.accent.withValues(alpha: 0.06),
             borderRadius: BorderRadius.circular(10),
             border: Border.all(color: widget.accent.withValues(alpha: 0.15)),
@@ -1549,7 +1549,7 @@ class _AuditLogTabState extends State<_AuditLogTab> {
     return Container(
       margin: const EdgeInsets.only(bottom: 6),
       padding: const EdgeInsets.all(10),
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(
         color: Colors.white.withValues(alpha: 0.04),
         borderRadius: BorderRadius.circular(10),
         border: Border.all(color: color.withValues(alpha: 0.3)),

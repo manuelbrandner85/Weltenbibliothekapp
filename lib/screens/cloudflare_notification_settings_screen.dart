@@ -1,3 +1,4 @@
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:flutter/material.dart';
 // OpenClaw v2.0
 import '../services/cloudflare_push_service.dart';
@@ -98,7 +99,7 @@ class _CloudflareNotificationSettingsScreenState
       );
     }
 
-    return Scaffold(
+    return WBScaffold(
       backgroundColor: const Color(0xFF050310),
       appBar: WBGlassAppBar(
         world: WBWorld.neutral,
@@ -195,7 +196,7 @@ class _CloudflareNotificationSettingsScreenState
   Widget _buildMainToggle() {
     return Container(
       padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(
         color: const Color(0xFF1A1A1A),
         borderRadius: BorderRadius.circular(12),
         border: Border.all(color: const Color(0xFF2A2A2A)),
@@ -264,7 +265,7 @@ class _CloudflareNotificationSettingsScreenState
           return Container(
             margin: const EdgeInsets.only(bottom: 8),
             padding: const EdgeInsets.all(12),
-            decoration: BoxDecoration(
+            decoration: WBBoxDecoration(
               color: const Color(0xFF1A1A1A),
               borderRadius: BorderRadius.circular(12),
               border: Border.all(
@@ -349,7 +350,7 @@ class _CloudflareNotificationSettingsScreenState
             return Container(
               margin: const EdgeInsets.only(bottom: 8),
               padding: const EdgeInsets.all(16),
-              decoration: BoxDecoration(
+              decoration: WBBoxDecoration(
                 color: const Color(0xFF1A1A1A),
                 borderRadius: BorderRadius.circular(12),
                 border: Border.all(color: const Color(0xFF2A2A2A)),

@@ -1,3 +1,4 @@
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:flutter/material.dart';
 import 'dart:math' as math;
 import 'dart:async';
@@ -267,7 +268,7 @@ class _PortalDefenseMiniGameState extends State<PortalDefenseMiniGame> {
                         Container(
                           padding: const EdgeInsets.symmetric(
                               horizontal: 16, vertical: 8),
-                          decoration: BoxDecoration(
+                          decoration: WBBoxDecoration(
                             color: Colors.black.withValues(alpha: 0.5),
                             borderRadius: BorderRadius.circular(20),
                             border: Border.all(color: const Color(0xFFFFD700)),
@@ -285,7 +286,7 @@ class _PortalDefenseMiniGameState extends State<PortalDefenseMiniGame> {
                         Container(
                           padding: const EdgeInsets.symmetric(
                               horizontal: 16, vertical: 8),
-                          decoration: BoxDecoration(
+                          decoration: WBBoxDecoration(
                             color: Colors.black.withValues(alpha: 0.5),
                             borderRadius: BorderRadius.circular(20),
                             border: Border.all(color: const Color(0xFFFF5722)),
@@ -320,7 +321,7 @@ class _PortalDefenseMiniGameState extends State<PortalDefenseMiniGame> {
             Center(
               child: Container(
                 padding: const EdgeInsets.all(32),
-                decoration: BoxDecoration(
+                decoration: WBBoxDecoration(
                   color: Colors.black.withValues(alpha: 0.9),
                   borderRadius: BorderRadius.circular(20),
                   border: Border.all(color: const Color(0xFFFFD700), width: 2),

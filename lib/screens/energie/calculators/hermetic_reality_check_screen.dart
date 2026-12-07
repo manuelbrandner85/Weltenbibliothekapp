@@ -5,6 +5,7 @@
 // gibt eine strukturierte Analyse zurück mit der vorherrschenden
 // Gesetzmäßigkeit + konkretem Praxis-Vorschlag.
 
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:flutter/material.dart';
 import '../../../widgets/wb/wb_emoji_icon.dart';
 
@@ -154,7 +155,7 @@ class _HermeticRealityCheckScreenState
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    return WBScaffold(world: WBWorld.energie, 
       backgroundColor: _bg,
       appBar: AppBar(
         backgroundColor: _accent.withValues(alpha: 0.9),
@@ -178,7 +179,7 @@ class _HermeticRealityCheckScreenState
       children: [
         Container(
           padding: const EdgeInsets.all(16),
-          decoration: BoxDecoration(
+          decoration: WBBoxDecoration(world: WBWorld.energie, 
             gradient: LinearGradient(
                 colors: [_accent.withValues(alpha: 0.35), _surface]),
             borderRadius: BorderRadius.circular(14),
@@ -266,7 +267,7 @@ class _HermeticRealityCheckScreenState
     return Container(
       margin: const EdgeInsets.only(bottom: 12),
       padding: const EdgeInsets.all(14),
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(world: WBWorld.energie, 
         color: _surface,
         borderRadius: BorderRadius.circular(12),
         border: Border.all(color: _accent.withValues(alpha: 0.2)),
@@ -303,7 +304,7 @@ class _HermeticRealityCheckScreenState
                 margin: const EdgeInsets.only(bottom: 4),
                 padding:
                     const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
-                decoration: BoxDecoration(
+                decoration: WBBoxDecoration(world: WBWorld.energie, 
                   color: _answers[i] == j
                       ? _accent.withValues(alpha: 0.2)
                       : Colors.transparent,
@@ -383,7 +384,7 @@ class _HermeticRealityCheckScreenState
         const SizedBox(height: 12),
         Container(
           padding: const EdgeInsets.all(14),
-          decoration: BoxDecoration(
+          decoration: WBBoxDecoration(world: WBWorld.energie, 
             color: _surface,
             borderRadius: BorderRadius.circular(12),
             border: Border.all(color: Colors.white.withValues(alpha: 0.1)),
@@ -422,7 +423,7 @@ class _HermeticRealityCheckScreenState
     return Container(
       margin: const EdgeInsets.only(bottom: 12),
       padding: const EdgeInsets.all(14),
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(world: WBWorld.energie, 
         color: _surface,
         borderRadius: BorderRadius.circular(14),
         border: Border.all(color: _accent.withValues(alpha: 0.4)),

@@ -6,6 +6,7 @@
 // tools/blender) shown as drag-to-spin turntables, incl. the five
 // platonic solids which only exist in 3D.
 
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
 
@@ -64,7 +65,7 @@ class _AnimatedSacredGeometryScreenState
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    return WBScaffold(world: WBWorld.energie, 
       backgroundColor: _bg,
       appBar: AppBar(
         backgroundColor: _accent,
@@ -183,7 +184,7 @@ class _AnimatedSacredGeometryScreenState
                   child: Container(
                     width: 70,
                     margin: const EdgeInsets.symmetric(horizontal: 4),
-                    decoration: BoxDecoration(
+                    decoration: WBBoxDecoration(world: WBWorld.energie, 
                       color: selected
                           ? _accent.withValues(alpha: 0.3)
                           : const Color(0xFF1A1A2E),

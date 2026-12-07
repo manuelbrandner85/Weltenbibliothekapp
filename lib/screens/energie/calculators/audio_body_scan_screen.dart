@@ -4,6 +4,7 @@
 // Aufmerksamkeit von Füßen zum Kopf wandern, jede Region beobachten ohne zu
 // verändern. Mit Atem-Bridges zwischen den Regionen.
 
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_tts/flutter_tts.dart';
@@ -223,7 +224,7 @@ class _AudioBodyScanScreenState extends State<AudioBodyScanScreen> {
   Widget build(BuildContext context) {
     final s = _steps[_stepIdx];
     final progress = (_stepIdx + 1) / _steps.length;
-    return Scaffold(
+    return WBScaffold(world: WBWorld.energie, 
       backgroundColor: _bg,
       appBar: AppBar(
         backgroundColor: _accent,

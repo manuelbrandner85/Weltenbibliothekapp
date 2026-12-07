@@ -158,7 +158,7 @@ class _GroundingExercisesScreenState extends State<GroundingExercisesScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    return WBScaffold(world: WBWorld.energie, 
       backgroundColor: Color(0xFF0A0A0A),
       appBar: WBGlassAppBar(
         world: WBWorld.energie,
@@ -229,7 +229,7 @@ class _GroundingExercisesScreenState extends State<GroundingExercisesScreen> {
       child: Container(
         margin: EdgeInsets.only(bottom: 12),
         padding: EdgeInsets.all(20),
-        decoration: BoxDecoration(
+        decoration: WBBoxDecoration(world: WBWorld.energie, 
           color: isSelected
               ? Colors.brown.withValues(alpha: 0.3)
               : Colors.white.withValues(alpha: 0.05),
@@ -387,7 +387,7 @@ class _GroundingExercisesScreenState extends State<GroundingExercisesScreen> {
             : const Color(0xFFE53935);
     return Container(
       padding: const EdgeInsets.all(14),
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(world: WBWorld.energie, 
         gradient: LinearGradient(colors: [
           color.withValues(alpha: 0.4),
           color.withValues(alpha: 0.1)

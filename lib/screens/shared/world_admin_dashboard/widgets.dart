@@ -69,7 +69,7 @@ class _ToggleChip extends StatelessWidget {
       child: AnimatedContainer(
         duration: const Duration(milliseconds: 180),
         padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-        decoration: BoxDecoration(
+        decoration: WBBoxDecoration(
           color: selected
               ? accent.withValues(alpha: 0.18)
               : Colors.white.withValues(alpha: 0.05),
@@ -103,7 +103,7 @@ class _MiniPill extends StatelessWidget {
   Widget build(BuildContext context) {
     final pill = Container(
       padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(
         color: color.withValues(alpha: 0.15),
         borderRadius: BorderRadius.circular(6),
         border: Border.all(color: color.withValues(alpha: 0.4)),
@@ -133,7 +133,7 @@ class _ErrorBanner extends StatelessWidget {
   Widget build(BuildContext context) => Container(
         margin: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
         padding: const EdgeInsets.all(14),
-        decoration: BoxDecoration(
+        decoration: WBBoxDecoration(
           color: Colors.red.withValues(alpha: 0.10),
           borderRadius: BorderRadius.circular(12),
           border: Border.all(color: Colors.red.withValues(alpha: 0.35)),
@@ -185,7 +185,7 @@ class _ClickableStatCard extends StatelessWidget {
         onTap: onTap,
         child: Container(
           padding: const EdgeInsets.all(16),
-          decoration: BoxDecoration(
+          decoration: WBBoxDecoration(
             color: color.withValues(alpha: 0.08),
             borderRadius: BorderRadius.circular(16),
             border: Border.all(color: color.withValues(alpha: 0.3)),
@@ -234,7 +234,7 @@ class _QuickActionBtn extends StatelessWidget {
         onTap: onTap,
         child: Container(
           padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
-          decoration: BoxDecoration(
+          decoration: WBBoxDecoration(
             color: color.withValues(alpha: 0.08),
             borderRadius: BorderRadius.circular(14),
             border: Border.all(color: color.withValues(alpha: 0.25)),
@@ -291,7 +291,7 @@ class _ActivityTile extends StatelessWidget {
     return Container(
       margin: const EdgeInsets.only(bottom: 8),
       padding: const EdgeInsets.all(12),
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(
         color: color.withValues(alpha: 0.06),
         borderRadius: BorderRadius.circular(14),
         border: Border.all(color: color.withValues(alpha: 0.18)),
@@ -419,7 +419,7 @@ class _UserTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Container(
         margin: const EdgeInsets.symmetric(horizontal: 12, vertical: 5),
-        decoration: BoxDecoration(
+        decoration: WBBoxDecoration(
           color: const Color(0xFF12121E),
           borderRadius: BorderRadius.circular(16),
           border: Border.all(color: Colors.white.withValues(alpha: 0.07)),
@@ -565,7 +565,7 @@ class _UserTile extends StatelessWidget {
                 child: Container(
                   padding:
                       const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-                  decoration: BoxDecoration(
+                  decoration: WBBoxDecoration(
                     color: _roleColor.withValues(alpha: 0.12),
                     borderRadius: BorderRadius.circular(10),
                     border:
@@ -586,7 +586,7 @@ class _UserTile extends StatelessWidget {
             else
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-                decoration: BoxDecoration(
+                decoration: WBBoxDecoration(
                   color: _roleColor.withValues(alpha: 0.12),
                   borderRadius: BorderRadius.circular(10),
                   border: Border.all(color: _roleColor.withValues(alpha: 0.3)),
@@ -737,7 +737,7 @@ class _ActionBtn extends StatelessWidget {
         onTap: onTap,
         child: Container(
           padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
-          decoration: BoxDecoration(
+          decoration: WBBoxDecoration(
             color: color.withValues(alpha: 0.1),
             borderRadius: BorderRadius.circular(10),
             border: Border.all(color: color.withValues(alpha: 0.35)),
@@ -788,7 +788,7 @@ class _BulkActionBar extends StatelessWidget {
       color: Colors.transparent,
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
-        decoration: BoxDecoration(
+        decoration: WBBoxDecoration(
           color: const Color(0xFF0B0817).withValues(alpha: 0.96),
           borderRadius: BorderRadius.circular(14),
           border: Border.all(
@@ -894,7 +894,7 @@ class _ChatMsgTile extends StatelessWidget {
     return Container(
       margin: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
       padding: const EdgeInsets.all(12),
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(
         color: const Color(0xFF12121E),
         borderRadius: BorderRadius.circular(14),
         border: Border.all(color: Colors.white.withValues(alpha: 0.06)),
@@ -981,7 +981,7 @@ class _ClickableServiceRow extends StatelessWidget {
         child: Container(
           margin: const EdgeInsets.only(bottom: 8),
           padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
-          decoration: BoxDecoration(
+          decoration: WBBoxDecoration(
             color: const Color(0xFF12121E),
             borderRadius: BorderRadius.circular(14),
             border: Border.all(color: Colors.white.withValues(alpha: 0.07)),
@@ -1041,7 +1041,7 @@ class _ClickableMetricCard extends StatelessWidget {
         onTap: onTap,
         child: Container(
           padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 10),
-          decoration: BoxDecoration(
+          decoration: WBBoxDecoration(
             color: color.withValues(alpha: 0.07),
             borderRadius: BorderRadius.circular(14),
             border: Border.all(color: color.withValues(alpha: 0.28)),
@@ -1269,7 +1269,7 @@ class _OnlineNowBlockState extends State<_OnlineNowBlock> {
     return Container(
       margin: const EdgeInsets.symmetric(vertical: 3),
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(
         color: Colors.white.withValues(alpha: 0.04),
         borderRadius: BorderRadius.circular(12),
         border: Border.all(
@@ -1318,7 +1318,7 @@ class _OnlineNowBlockState extends State<_OnlineNowBlock> {
         const SizedBox(width: 6),
         Container(
           padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
-          decoration: BoxDecoration(
+          decoration: WBBoxDecoration(
             color: worldColor.withValues(alpha: 0.15),
             borderRadius: BorderRadius.circular(6),
             border: Border.all(color: worldColor.withValues(alpha: 0.4)),
@@ -1340,7 +1340,7 @@ class _OnlineNowBlockState extends State<_OnlineNowBlock> {
     if (_loading) {
       return Container(
         height: 92,
-        decoration: BoxDecoration(
+        decoration: WBBoxDecoration(
           color: const Color(0xFF12121E),
           borderRadius: BorderRadius.circular(14),
           border: Border.all(color: Colors.white.withValues(alpha: 0.06)),
@@ -1373,7 +1373,7 @@ class _OnlineNowBlockState extends State<_OnlineNowBlock> {
       onTap: _showFullList,
       child: Container(
         padding: const EdgeInsets.all(14),
-        decoration: BoxDecoration(
+        decoration: WBBoxDecoration(
           gradient: LinearGradient(
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
@@ -1438,7 +1438,7 @@ class _OnlineNowBlockState extends State<_OnlineNowBlock> {
                     child: Container(
                       padding: const EdgeInsets.symmetric(
                           horizontal: 8, vertical: 4),
-                      decoration: BoxDecoration(
+                      decoration: WBBoxDecoration(
                         color: Colors.white.withValues(alpha: 0.06),
                         borderRadius: BorderRadius.circular(12),
                         border: Border.all(color: Colors.white12),
@@ -1533,7 +1533,7 @@ class _ActivityHeatmapBlockState extends State<_ActivityHeatmapBlock> {
 
     return Container(
       padding: const EdgeInsets.fromLTRB(12, 14, 12, 12),
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(
         color: const Color(0xFF12121E),
         borderRadius: BorderRadius.circular(14),
         border: Border.all(color: widget.accent.withValues(alpha: 0.18)),

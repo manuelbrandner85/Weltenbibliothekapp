@@ -4,6 +4,7 @@
 // dauerhaft lokal und kann sie loopable abspielen. Selbstsuggestion-Praxis
 // nach Emile Coué. Nutzt flutter_sound (bereits installiert), nicht record.
 
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io' if (dart.library.html) '../../../stubs/dart_io_stub.dart';
@@ -235,7 +236,7 @@ class _VoiceAffirmationScreenState extends State<VoiceAffirmationScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    return WBScaffold(world: WBWorld.energie, 
       backgroundColor: _bg,
       appBar: AppBar(
         backgroundColor: _accent,
@@ -297,7 +298,7 @@ class _VoiceAffirmationScreenState extends State<VoiceAffirmationScreen> {
     return Container(
       margin: const EdgeInsets.only(bottom: 10),
       padding: const EdgeInsets.all(14),
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(world: WBWorld.energie, 
         color: _surface,
         borderRadius: BorderRadius.circular(14),
         border: Border.all(color: _accent.withValues(alpha: 0.3)),

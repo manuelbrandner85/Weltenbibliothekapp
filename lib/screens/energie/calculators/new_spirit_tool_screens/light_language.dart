@@ -88,7 +88,7 @@ class _LightLanguageDecoderScreenState
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    return WBScaffold(world: WBWorld.energie, 
       backgroundColor: Color(0xFF0A0A0A),
       appBar: WBGlassAppBar(
         world: WBWorld.energie,
@@ -156,7 +156,7 @@ class _LightLanguageDecoderScreenState
       child: Container(
         margin: EdgeInsets.only(bottom: 12),
         padding: EdgeInsets.all(20),
-        decoration: BoxDecoration(
+        decoration: WBBoxDecoration(world: WBWorld.energie, 
           color: isSelected
               ? Colors.amber.withValues(alpha: 0.3)
               : Colors.white.withValues(alpha: 0.05),

@@ -1,3 +1,4 @@
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:flutter/material.dart';
 import 'package:audioplayers/audioplayers.dart'
     if (dart.library.html) '../stubs/audioplayers_stub.dart';
@@ -206,7 +207,7 @@ class _FrequencyAudioPlayerState extends State<FrequencyAudioPlayer>
   Widget build(BuildContext context) {
     return Container(
       padding: const EdgeInsets.all(20),
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(
         color: widget.accentColor.withValues(alpha: 0.1),
         borderRadius: BorderRadius.circular(16),
         border: Border.all(

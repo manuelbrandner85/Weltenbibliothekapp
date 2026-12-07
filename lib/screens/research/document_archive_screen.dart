@@ -2,6 +2,7 @@
 // research_documents), NEU LADEN (PDF via file_picker + syncfusion
 // Text-Extraktion + Google-Translator), QUELLEN (kuratierte PDF-Quellen).
 
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:async';
 
 import 'package:file_picker/file_picker.dart';
@@ -48,7 +49,7 @@ class _DocumentArchiveScreenState extends State<DocumentArchiveScreen>
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    return WBScaffold(
       backgroundColor: _bg,
       appBar: AppBar(
         backgroundColor: _surface,
@@ -214,7 +215,7 @@ class _ArchiveTabState extends State<_ArchiveTab> {
       borderRadius: BorderRadius.circular(12),
       child: Container(
         padding: const EdgeInsets.all(14),
-        decoration: BoxDecoration(
+        decoration: WBBoxDecoration(
           color: _surface,
           borderRadius: BorderRadius.circular(12),
           border: Border.all(color: _accent.withValues(alpha: 0.3)),
@@ -639,7 +640,7 @@ class _UploadTabState extends State<_UploadTab> {
         if (_status.isNotEmpty)
           Container(
             padding: const EdgeInsets.all(10),
-            decoration: BoxDecoration(
+            decoration: WBBoxDecoration(
               color: _surface,
               border: Border.all(color: _accent.withValues(alpha: 0.3)),
               borderRadius: BorderRadius.circular(8),
@@ -667,7 +668,7 @@ class _UploadTabState extends State<_UploadTab> {
           const SizedBox(height: 14),
           Container(
             padding: const EdgeInsets.all(12),
-            decoration: BoxDecoration(
+            decoration: WBBoxDecoration(
               color: _surface,
               border: Border.all(color: _accent.withValues(alpha: 0.3)),
               borderRadius: BorderRadius.circular(8),
@@ -726,7 +727,7 @@ class _UploadTabState extends State<_UploadTab> {
           const SizedBox(height: 14),
           Container(
             padding: const EdgeInsets.all(12),
-            decoration: BoxDecoration(
+            decoration: WBBoxDecoration(
               color: _surface,
               border: Border.all(color: _accent.withValues(alpha: 0.3)),
               borderRadius: BorderRadius.circular(8),
@@ -850,7 +851,7 @@ class _SourcesTab extends StatelessWidget {
       itemBuilder: (_, i) {
         final s = _sources[i];
         return Container(
-          decoration: BoxDecoration(
+          decoration: WBBoxDecoration(
             color: _surface,
             borderRadius: BorderRadius.circular(12),
             border: Border.all(color: _accent.withValues(alpha: 0.3)),

@@ -4,6 +4,7 @@
 // eine kompakte Symbol-Summary an den Mentor-Worker. KI analysiert
 // wiederkehrende Symbole, Emotionen, Themen-Cluster.
 
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
@@ -208,7 +209,7 @@ class _DreamPatternAnalysisScreenState
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    return WBScaffold(world: WBWorld.energie, 
       backgroundColor: _bg,
       appBar: AppBar(
         backgroundColor: _accent,
@@ -301,7 +302,7 @@ class _DreamPatternAnalysisScreenState
           for (final s in topSymbols.take(20))
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-              decoration: BoxDecoration(
+              decoration: WBBoxDecoration(world: WBWorld.energie, 
                 color: _accent.withValues(alpha: 0.25),
                 borderRadius: BorderRadius.circular(20),
                 border: Border.all(color: _accentLight.withValues(alpha: 0.4)),
@@ -338,7 +339,7 @@ class _DreamPatternAnalysisScreenState
           const SizedBox(height: 18),
           Container(
             padding: const EdgeInsets.all(16),
-            decoration: BoxDecoration(
+            decoration: WBBoxDecoration(world: WBWorld.energie, 
               color: _surface,
               borderRadius: BorderRadius.circular(14),
               border: Border.all(color: _accentLight.withValues(alpha: 0.4)),

@@ -1,3 +1,4 @@
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter/foundation.dart' show kDebugMode, debugPrint;
@@ -278,7 +279,7 @@ class _StatsDashboardScreenState extends State<StatsDashboardScreen> {
     final wbWorld =
         widget.world == 'materie' ? WBWorld.materie : WBWorld.energie;
 
-    return Scaffold(
+    return WBScaffold(
       backgroundColor: const Color(0xFF000004),
       appBar: WBGlassAppBar(
         world: wbWorld,

@@ -1,3 +1,4 @@
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:flutter/material.dart';
 import '../utils/responsive_utils.dart';
 import '../utils/responsive_text_styles.dart';
@@ -25,7 +26,7 @@ class MentionAutoComplete extends StatelessWidget {
     return Container(
       margin: EdgeInsets.only(bottom: utils.spacingXs),
       constraints: BoxConstraints(maxHeight: utils.spacingXl * 5),
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(
         color: Colors.black.withValues(alpha: 0.95),
         borderRadius: BorderRadius.circular(utils.borderRadiusMd),
         border: Border.all(

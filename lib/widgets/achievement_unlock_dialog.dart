@@ -2,6 +2,7 @@
 /// Version: 1.0.0
 library;
 
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:flutter/material.dart';
 import '../services/achievement_service.dart';
 import '../services/haptic_service.dart';
@@ -152,7 +153,7 @@ class _AchievementUnlockDialogState extends State<AchievementUnlockDialog>
                 opacity: _fadeAnimation.value,
                 child: Container(
                   padding: const EdgeInsets.all(24),
-                  decoration: BoxDecoration(
+                  decoration: WBBoxDecoration(
                     gradient: LinearGradient(
                       begin: Alignment.topLeft,
                       end: Alignment.bottomRight,
@@ -183,7 +184,7 @@ class _AchievementUnlockDialogState extends State<AchievementUnlockDialog>
                           horizontal: 16,
                           vertical: 8,
                         ),
-                        decoration: BoxDecoration(
+                        decoration: WBBoxDecoration(
                           color: rarityColor.withValues(alpha: 0.3),
                           borderRadius: BorderRadius.circular(20),
                           border: Border.all(
@@ -266,7 +267,7 @@ class _AchievementUnlockDialogState extends State<AchievementUnlockDialog>
                           horizontal: 12,
                           vertical: 4,
                         ),
-                        decoration: BoxDecoration(
+                        decoration: WBBoxDecoration(
                           color: rarityColor.withValues(alpha: 0.3),
                           borderRadius: BorderRadius.circular(12),
                           border: Border.all(
@@ -302,7 +303,7 @@ class _AchievementUnlockDialogState extends State<AchievementUnlockDialog>
                       // XP Reward
                       Container(
                         padding: const EdgeInsets.all(12),
-                        decoration: BoxDecoration(
+                        decoration: WBBoxDecoration(
                           color: Colors.amber.withValues(alpha: 0.2),
                           borderRadius: BorderRadius.circular(12),
                           border: Border.all(
@@ -459,7 +460,7 @@ class _AchievementToastState extends State<AchievementToast>
           color: Colors.transparent,
           child: Container(
             padding: const EdgeInsets.all(16),
-            decoration: BoxDecoration(
+            decoration: WBBoxDecoration(
               gradient: LinearGradient(
                 colors: [
                   const Color(0xFF1A237E).withValues(alpha: 0.95),

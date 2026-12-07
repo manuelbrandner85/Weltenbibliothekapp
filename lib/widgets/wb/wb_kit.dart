@@ -6,6 +6,7 @@
 // and the world palette, so a screen only says WHICH world it belongs to,
 // never which hex color to use.
 
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
@@ -135,7 +136,8 @@ class WBToolTile extends StatelessWidget {
         horizontal: WBSpace.md,
         vertical: dense ? WBSpace.sm : WBSpace.md,
       ),
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(
+        world: world == WBWorld.neutral ? null : world,
         borderRadius: BorderRadius.circular(WBRadius.md),
         gradient: LinearGradient(
           begin: Alignment.topLeft,
@@ -411,7 +413,7 @@ class WBStatPill extends StatelessWidget {
           horizontal: WBSpace.md,
           vertical: WBSpace.sm,
         ),
-        decoration: BoxDecoration(
+        decoration: WBBoxDecoration(
           borderRadius: BorderRadius.circular(WBRadius.pill),
           color: palette.primary.withValues(alpha: 0.14),
           border: Border.all(color: palette.primary.withValues(alpha: 0.4)),

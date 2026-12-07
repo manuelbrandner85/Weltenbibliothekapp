@@ -2,6 +2,7 @@
 // 5/10/20 XP pro Frage. Korrekte Antworten via NumerologyEngine berechnet
 // (Level 3) -- nie hardgecoded.
 
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:ui';
 
 import 'package:flutter/material.dart';
@@ -138,7 +139,7 @@ class _NumerologyQuizScreenState extends State<NumerologyQuizScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    return WBScaffold(world: WBWorld.energie, 
       backgroundColor: const Color(0xFF06040F),
       extendBodyBehindAppBar: true,
       appBar: const WBGlassAppBar(
@@ -229,7 +230,7 @@ class _NumerologyQuizScreenState extends State<NumerologyQuizScreen> {
                     child: AnimatedContainer(
                       duration: const Duration(milliseconds: 180),
                       padding: const EdgeInsets.all(14),
-                      decoration: BoxDecoration(
+                      decoration: WBBoxDecoration(world: WBWorld.energie, 
                         color: bg,
                         borderRadius: BorderRadius.circular(14),
                         border: Border.all(color: border, width: 1.4),
@@ -327,7 +328,7 @@ class _NumerologyQuizScreenState extends State<NumerologyQuizScreen> {
                 child: AnimatedContainer(
                   duration: const Duration(milliseconds: 200),
                   padding: const EdgeInsets.symmetric(vertical: 8),
-                  decoration: BoxDecoration(
+                  decoration: WBBoxDecoration(world: WBWorld.energie, 
                     color: sel
                         ? const Color(0xFF7C4DFF).withValues(alpha: 0.25)
                         : Colors.white.withValues(alpha: 0.05),
@@ -364,7 +365,7 @@ class _NumerologyQuizScreenState extends State<NumerologyQuizScreen> {
         filter: ImageFilter.blur(sigmaX: 14, sigmaY: 14),
         child: Container(
           padding: const EdgeInsets.all(16),
-          decoration: BoxDecoration(
+          decoration: WBBoxDecoration(world: WBWorld.energie, 
             color: Colors.white.withValues(alpha: 0.06),
             borderRadius: BorderRadius.circular(18),
             border: Border.all(
@@ -387,7 +388,7 @@ class _NumerologyQuizScreenState extends State<NumerologyQuizScreen> {
   Widget _explanationCard(String text) {
     return Container(
       padding: const EdgeInsets.all(12),
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(world: WBWorld.energie, 
         color: Colors.amberAccent.withValues(alpha: 0.10),
         borderRadius: BorderRadius.circular(12),
         border: Border.all(color: Colors.amberAccent.withValues(alpha: 0.4)),
@@ -508,7 +509,7 @@ class _NumerologyQuizScreenState extends State<NumerologyQuizScreen> {
   Widget _statCard(String label, String value, IconData icon) {
     return Container(
       padding: const EdgeInsets.all(14),
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(world: WBWorld.energie, 
         color: Colors.white.withValues(alpha: 0.05),
         borderRadius: BorderRadius.circular(14),
         border: Border.all(color: Colors.white.withValues(alpha: 0.1)),

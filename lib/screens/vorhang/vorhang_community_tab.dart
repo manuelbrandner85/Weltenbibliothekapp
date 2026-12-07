@@ -1,3 +1,4 @@
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -205,7 +206,7 @@ class _VorhangCommunityTabState extends State<VorhangCommunityTab> {
     }
 
     // postsOnly: eigenständiger Beiträge-Feed mit zurück-navigierbarer AppBar.
-    return Scaffold(
+    return WBScaffold(world: WBWorld.vorhang, 
       backgroundColor: _bg,
       appBar: AppBar(
         backgroundColor: _surface,
@@ -323,7 +324,7 @@ class _VorhangCommunityTabState extends State<VorhangCommunityTab> {
       child: AnimatedContainer(
         duration: const Duration(milliseconds: 200),
         padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 8),
-        decoration: BoxDecoration(
+        decoration: WBBoxDecoration(world: WBWorld.vorhang, 
           color: selected ? _gold : _gold.withValues(alpha: 0.1),
           borderRadius: BorderRadius.circular(20),
           border: Border.all(
@@ -344,7 +345,7 @@ class _VorhangCommunityTabState extends State<VorhangCommunityTab> {
   Widget _buildCard(CommunityPost post) {
     return Container(
       margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(world: WBWorld.vorhang, 
         color: _surface,
         borderRadius: BorderRadius.circular(12),
         border: const Border(left: BorderSide(color: _gold, width: 3)),

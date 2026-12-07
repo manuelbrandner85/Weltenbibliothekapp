@@ -1,3 +1,4 @@
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
@@ -96,7 +97,7 @@ class AppErrorWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      home: Scaffold(
+      home: WBScaffold(
         backgroundColor: const Color(0xFF0A0A0A),
         body: Center(
           child: Padding(
@@ -170,7 +171,7 @@ class AppErrorWidget extends StatelessWidget {
                   const SizedBox(height: 32),
                   Container(
                     padding: const EdgeInsets.all(16),
-                    decoration: BoxDecoration(
+                    decoration: WBBoxDecoration(
                       color: Colors.black.withValues(alpha: 0.5),
                       borderRadius: BorderRadius.circular(8),
                       border: Border.all(

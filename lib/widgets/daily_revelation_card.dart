@@ -6,6 +6,7 @@
 // Tag-des-Jahres gewaehlt -- so sieht jeder am gleichen Tag dasselbe,
 // und es wechselt zuverlaessig um Mitternacht.
 
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'wb/wb_emoji_icon.dart';
@@ -178,7 +179,7 @@ class DailyRevelationCard extends StatelessWidget {
     return Container(
       margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
       padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(
         gradient: LinearGradient(
           colors: [
             accent.withValues(alpha: 0.14),

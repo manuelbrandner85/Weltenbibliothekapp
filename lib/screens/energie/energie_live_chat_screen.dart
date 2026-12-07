@@ -1,3 +1,4 @@
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/foundation.dart'; // kDebugMode
@@ -712,7 +713,7 @@ class _EnergieLiveChatScreenState extends State<EnergieLiveChatScreen>
                   return GestureDetector(
                     onTap: () => Navigator.pop(context, avatar),
                     child: Container(
-                      decoration: BoxDecoration(
+                      decoration: WBBoxDecoration(world: WBWorld.energie, 
                         gradient: const LinearGradient(
                           colors: [Color(0xFF9B51E0), Color(0xFF6A5ACD)],
                         ),
@@ -806,7 +807,7 @@ class _EnergieLiveChatScreenState extends State<EnergieLiveChatScreen>
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    return WBScaffold(world: WBWorld.energie, 
       resizeToAvoidBottomInset: true, // 📱 Mobile: Keyboard doesn't cover input
       backgroundColor: const Color(0xFF06040F),
       appBar: WBGlassAppBar(
@@ -1242,7 +1243,7 @@ class _EnergieLiveChatScreenState extends State<EnergieLiveChatScreen>
                                                                       10,
                                                                   vertical: 3),
                                                           decoration:
-                                                              BoxDecoration(
+                                                              WBBoxDecoration(world: WBWorld.energie, 
                                                             color: const Color(
                                                                     0xFF9B51E0)
                                                                 .withValues(
@@ -2547,7 +2548,7 @@ class _EnergieLiveChatScreenState extends State<EnergieLiveChatScreen>
                           child: Container(
                             padding: const EdgeInsets.symmetric(
                                 horizontal: 16, vertical: 10),
-                            decoration: BoxDecoration(
+                            decoration: WBBoxDecoration(world: WBWorld.energie, 
                               color: const Color(0xFF9B51E0)
                                   .withValues(alpha: 0.15),
                               borderRadius: BorderRadius.circular(20),
@@ -2702,7 +2703,7 @@ class _EnergieLiveChatScreenState extends State<EnergieLiveChatScreen>
               borderRadius: BorderRadius.circular(16),
               child: Container(
                 padding: const EdgeInsets.all(12),
-                decoration: BoxDecoration(
+                decoration: WBBoxDecoration(world: WBWorld.energie, 
                   gradient: isOwn
                       ? const LinearGradient(
                           begin: Alignment.topLeft,

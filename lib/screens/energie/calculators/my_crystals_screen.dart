@@ -2,6 +2,7 @@
 // Liest 'my_crystals_v1' aus SharedPrefs (befuellt vom CrystalRitualScreen
 // via Bookmark-Toggle).
 
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:convert';
 import 'dart:ui';
 
@@ -77,7 +78,7 @@ class _MyCrystalsScreenState extends State<MyCrystalsScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    return WBScaffold(world: WBWorld.energie, 
       backgroundColor: const Color(0xFF06040F),
       extendBodyBehindAppBar: true,
       appBar: WBGlassAppBar(
@@ -144,7 +145,7 @@ class _MyCrystalsScreenState extends State<MyCrystalsScreen> {
     final byChakra = _byChakra;
     return Container(
       padding: const EdgeInsets.all(14),
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(world: WBWorld.energie, 
         color: _gold.withValues(alpha: 0.12),
         borderRadius: BorderRadius.circular(14),
         border: Border.all(color: _gold.withValues(alpha: 0.4)),
@@ -201,7 +202,7 @@ class _MyCrystalsScreenState extends State<MyCrystalsScreen> {
           filter: ImageFilter.blur(sigmaX: 12, sigmaY: 12),
           child: Container(
             padding: const EdgeInsets.all(12),
-            decoration: BoxDecoration(
+            decoration: WBBoxDecoration(world: WBWorld.energie, 
               gradient: LinearGradient(colors: [
                 c.displayColor.withValues(alpha: 0.18),
                 Colors.white.withValues(alpha: 0.03),

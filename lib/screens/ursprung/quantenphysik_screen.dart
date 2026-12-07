@@ -1,3 +1,4 @@
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
@@ -101,7 +102,7 @@ class _QuantenphysikScreenState extends State<QuantenphysikScreen>
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    return WBScaffold(world: WBWorld.ursprung, 
       backgroundColor: _bgDeep,
       appBar: WBGlassAppBar(
         world: WBWorld.ursprung,
@@ -472,7 +473,7 @@ class _QuantenphysikScreenState extends State<QuantenphysikScreen>
       formula: phenom.formula,
       badge: Container(
         padding: const EdgeInsets.all(14),
-        decoration: BoxDecoration(
+        decoration: WBBoxDecoration(world: WBWorld.ursprung, 
           borderRadius: BorderRadius.circular(12),
           color: _cyan.withValues(alpha: 0.12),
           border: Border.all(color: _cyan.withValues(alpha: 0.4)),
@@ -608,7 +609,7 @@ class _QuantenphysikScreenState extends State<QuantenphysikScreen>
           child: Container(
             height: 46,
             padding: const EdgeInsets.symmetric(horizontal: 14),
-            decoration: BoxDecoration(
+            decoration: WBBoxDecoration(world: WBWorld.ursprung, 
               borderRadius: BorderRadius.circular(12),
               color: _surface,
               border: Border.all(color: _cyan.withValues(alpha: 0.3)),
@@ -803,7 +804,7 @@ class _QuantenphysikScreenState extends State<QuantenphysikScreen>
 
   Widget _infoBox(String text) => Container(
         padding: const EdgeInsets.all(12),
-        decoration: BoxDecoration(
+        decoration: WBBoxDecoration(world: WBWorld.ursprung, 
           borderRadius: BorderRadius.circular(12),
           color: _surface,
           border: Border.all(color: _cyan.withValues(alpha: 0.2)),
@@ -821,7 +822,7 @@ class _QuantenphysikScreenState extends State<QuantenphysikScreen>
   /// Highlighted result chip shown above a canvas (e.g. tunneling probability).
   Widget _badgeBox({required IconData icon, required String text}) => Container(
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
-        decoration: BoxDecoration(
+        decoration: WBBoxDecoration(world: WBWorld.ursprung, 
           borderRadius: BorderRadius.circular(12),
           color: _cyan.withValues(alpha: 0.12),
           border: Border.all(color: _cyan.withValues(alpha: 0.4)),
@@ -847,7 +848,7 @@ class _QuantenphysikScreenState extends State<QuantenphysikScreen>
 
   Widget _buildCanvas(CustomPainter painter) => Container(
         height: 200,
-        decoration: BoxDecoration(
+        decoration: WBBoxDecoration(world: WBWorld.ursprung, 
           borderRadius: BorderRadius.circular(16),
           color: const Color(0xFF03030D),
           border: Border.all(color: _cyan.withValues(alpha: 0.3)),
@@ -919,7 +920,7 @@ class _QuantenphysikScreenState extends State<QuantenphysikScreen>
   Widget _formulaBox(String formula) => Container(
         width: double.infinity,
         padding: const EdgeInsets.all(14),
-        decoration: BoxDecoration(
+        decoration: WBBoxDecoration(world: WBWorld.ursprung, 
           borderRadius: BorderRadius.circular(12),
           color: _cyan.withValues(alpha: 0.07),
           border: Border.all(color: _cyan.withValues(alpha: 0.3)),
@@ -940,7 +941,7 @@ class _QuantenphysikScreenState extends State<QuantenphysikScreen>
       onTap: onTap,
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
-        decoration: BoxDecoration(
+        decoration: WBBoxDecoration(world: WBWorld.ursprung, 
           borderRadius: BorderRadius.circular(20),
           color: selected ? _cyan.withValues(alpha: 0.2) : Colors.transparent,
           border: Border.all(color: selected ? _cyan : Colors.white24),

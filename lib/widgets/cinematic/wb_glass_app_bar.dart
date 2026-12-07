@@ -2,6 +2,7 @@ import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../../theme/wb_cinematic_tokens.dart';
+import '../wb/wb_box_decoration.dart';
 import '../world_switcher_pill.dart';
 
 /// Glassmorphic Welt-AppBar mit subtiler Welt-Akzent-Linie unten.
@@ -77,6 +78,12 @@ class WBGlassAppBar extends StatelessWidget implements PreferredSizeWidget {
           decoration: BoxDecoration(color: wb.glassElevated),
           child: Stack(
             children: [
+              Positioned.fill(
+                child: DecoratedBox(
+                  decoration: WBPageDecoration(
+                      world == WBWorld.neutral ? null : world),
+                ),
+              ),
               SafeArea(
                 bottom: false,
                 child: Column(

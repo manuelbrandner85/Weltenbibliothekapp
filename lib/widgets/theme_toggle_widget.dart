@@ -1,3 +1,4 @@
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:flutter/material.dart';
 import '../services/theme_service.dart';
 import '../services/haptic_service.dart';
@@ -59,7 +60,7 @@ class _ThemeToggleWidgetState extends State<ThemeToggleWidget>
 
     return Container(
       margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(
         gradient: LinearGradient(
           colors: isDark
               ? [

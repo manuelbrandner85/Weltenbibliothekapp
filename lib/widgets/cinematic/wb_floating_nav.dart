@@ -1,3 +1,4 @@
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -55,7 +56,8 @@ class WBFloatingNav extends StatelessWidget {
               // Responsive Hoehe: kleine Phones / grosse System-Fonts wuerden
               // Icon + Label sonst clippen. Clamp haelt es kompakt.
               height: context.isSmallPhone ? 64 : context.rw(68),
-              decoration: BoxDecoration(
+              decoration: WBBoxDecoration(
+                world: world == WBWorld.neutral ? null : world,
                 color: wb.glassElevated,
                 borderRadius: BorderRadius.circular(WBRadius.xl),
                 border: Border.all(color: wb.glassStroke, width: 1),
@@ -119,7 +121,7 @@ class _NavTab extends StatelessWidget {
         curve: Curves.easeOutCubic,
         margin: const EdgeInsets.symmetric(horizontal: 4, vertical: 8),
         padding: EdgeInsets.symmetric(horizontal: active ? 10 : 6, vertical: 6),
-        decoration: BoxDecoration(
+        decoration: WBBoxDecoration(
           color: active
               ? palette.primary.withValues(alpha: 0.18)
               : Colors.transparent,

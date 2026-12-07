@@ -6,6 +6,7 @@
 //
 // Route: '/global_bookmarks'
 
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:flutter/material.dart';
 
 import '../../config/wb_design.dart';
@@ -78,7 +79,7 @@ class _GlobalBookmarksScreenState extends State<GlobalBookmarksScreen>
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    return WBScaffold(
       backgroundColor: const Color(0xFF06060C),
       appBar: AppBar(
         backgroundColor: Colors.transparent,
@@ -164,7 +165,7 @@ class _EntryCard extends StatelessWidget {
       borderRadius: BorderRadius.circular(14),
       child: Container(
         padding: const EdgeInsets.all(14),
-        decoration: BoxDecoration(
+        decoration: WBBoxDecoration(
           color: WbDesign.surface(entry.world),
           borderRadius: BorderRadius.circular(14),
           border: Border.all(color: accent.withValues(alpha: 0.25)),

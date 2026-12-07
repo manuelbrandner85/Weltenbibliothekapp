@@ -1,3 +1,4 @@
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:flutter/material.dart';
 // OpenClaw v2.0
 import 'dart:async';
@@ -148,7 +149,7 @@ class _FrequencySessionScreenState extends State<FrequencySessionScreen> {
                   final data = entry.value;
                   return Container(
                     margin: const EdgeInsets.only(bottom: 8),
-                    decoration: BoxDecoration(
+                    decoration: WBBoxDecoration(world: WBWorld.energie, 
                       color: selectedFrequency == freq
                           ? data['color'].withValues(alpha: 0.2)
                           : Colors.transparent,
@@ -326,7 +327,7 @@ class _FrequencySessionScreenState extends State<FrequencySessionScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    return WBScaffold(world: WBWorld.energie, 
       backgroundColor: const Color(0xFF06040F),
       appBar: WBGlassAppBar(
         world: WBWorld.energie,
@@ -383,7 +384,7 @@ class _FrequencySessionScreenState extends State<FrequencySessionScreen> {
                         leading: Container(
                           width: 50,
                           height: 50,
-                          decoration: BoxDecoration(
+                          decoration: WBBoxDecoration(world: WBWorld.energie, 
                             color: freqData['color'].withValues(alpha: 0.2),
                             borderRadius: BorderRadius.circular(8),
                             border:

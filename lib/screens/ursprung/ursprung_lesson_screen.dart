@@ -1,3 +1,4 @@
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:convert';
 import 'package:flutter/foundation.dart' show kDebugMode, debugPrint;
 
@@ -245,7 +246,7 @@ class _UrsprungLessonScreenState extends State<UrsprungLessonScreen> {
   Widget build(BuildContext context) {
     return DefaultTabController(
       length: 5,
-      child: Scaffold(
+      child: WBScaffold(world: WBWorld.ursprung, 
         extendBodyBehindAppBar: true,
         backgroundColor: _bgBlack,
         appBar: WBGlassAppBar(
@@ -378,7 +379,7 @@ class _UrsprungLessonScreenState extends State<UrsprungLessonScreen> {
       children: [
         Container(
           padding: const EdgeInsets.all(20),
-          decoration: BoxDecoration(
+          decoration: WBBoxDecoration(world: WBWorld.ursprung, 
             borderRadius: BorderRadius.circular(16),
             gradient: LinearGradient(
               begin: Alignment.topLeft,
@@ -417,7 +418,7 @@ class _UrsprungLessonScreenState extends State<UrsprungLessonScreen> {
               const SizedBox(height: 20),
               Container(
                 padding: const EdgeInsets.all(12),
-                decoration: BoxDecoration(
+                decoration: WBBoxDecoration(world: WBWorld.ursprung, 
                   color: _gold.withValues(alpha: 0.08),
                   borderRadius: BorderRadius.circular(10),
                   border: Border.all(color: _gold.withValues(alpha: 0.25)),
@@ -530,7 +531,7 @@ class _UrsprungLessonScreenState extends State<UrsprungLessonScreen> {
         // Header
         Container(
           padding: const EdgeInsets.all(16),
-          decoration: BoxDecoration(
+          decoration: WBBoxDecoration(world: WBWorld.ursprung, 
             borderRadius: BorderRadius.circular(14),
             color: _surface.withValues(alpha: 0.6),
             border: Border.all(color: _gold.withValues(alpha: 0.3)),
@@ -575,7 +576,7 @@ class _UrsprungLessonScreenState extends State<UrsprungLessonScreen> {
                 const SizedBox(height: 14),
                 Container(
                   padding: const EdgeInsets.all(12),
-                  decoration: BoxDecoration(
+                  decoration: WBBoxDecoration(world: WBWorld.ursprung, 
                     color: _quizPassed
                         ? const Color(0xFF1B5E20).withValues(alpha: 0.4)
                         : const Color(0xFF8B0000).withValues(alpha: 0.4),
@@ -682,7 +683,7 @@ class _UrsprungLessonScreenState extends State<UrsprungLessonScreen> {
     return Container(
       margin: const EdgeInsets.only(bottom: 12),
       padding: const EdgeInsets.all(14),
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(world: WBWorld.ursprung, 
         borderRadius: BorderRadius.circular(12),
         color: _surface.withValues(alpha: 0.5),
         border: Border.all(color: _gold.withValues(alpha: 0.15)),
@@ -730,7 +731,7 @@ class _UrsprungLessonScreenState extends State<UrsprungLessonScreen> {
             const SizedBox(height: 8),
             Container(
               padding: const EdgeInsets.all(10),
-              decoration: BoxDecoration(
+              decoration: WBBoxDecoration(world: WBWorld.ursprung, 
                 color: _gold.withValues(alpha: 0.08),
                 borderRadius: BorderRadius.circular(8),
                 border: Border.all(color: _gold.withValues(alpha: 0.2)),
@@ -802,7 +803,7 @@ class _UrsprungLessonScreenState extends State<UrsprungLessonScreen> {
         child: Container(
           margin: const EdgeInsets.only(bottom: 6),
           padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
-          decoration: BoxDecoration(
+          decoration: WBBoxDecoration(world: WBWorld.ursprung, 
             color: bgColor,
             borderRadius: BorderRadius.circular(8),
             border: Border.all(color: borderColor, width: 1),
@@ -928,7 +929,7 @@ class _UrsprungLessonScreenState extends State<UrsprungLessonScreen> {
         },
         child: Container(
           margin: const EdgeInsets.only(bottom: 12),
-          decoration: BoxDecoration(
+          decoration: WBBoxDecoration(world: WBWorld.ursprung, 
             borderRadius: BorderRadius.circular(12),
             color: _surface.withValues(alpha: 0.5),
             border: Border.all(color: _gold.withValues(alpha: 0.18)),
@@ -1129,7 +1130,7 @@ class _UrsprungLessonScreenState extends State<UrsprungLessonScreen> {
             padding: const EdgeInsets.only(bottom: 16),
             child: Container(
               padding: const EdgeInsets.all(14),
-              decoration: BoxDecoration(
+              decoration: WBBoxDecoration(world: WBWorld.ursprung, 
                 borderRadius: BorderRadius.circular(12),
                 color: _gold.withValues(alpha: 0.06),
                 border: Border.all(color: _gold.withValues(alpha: 0.25)),

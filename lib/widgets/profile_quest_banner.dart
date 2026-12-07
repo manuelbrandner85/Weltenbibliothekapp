@@ -6,6 +6,7 @@
 // vorher fuehrte der Banner zum welt-spezifischen Onboarding -- das
 // war verwirrend, weil der User EIN Profil hat das fuer alle Welten gilt.
 
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:flutter/material.dart';
 
 import '../screens/shared/profile_editor_screen.dart';
@@ -60,7 +61,7 @@ class _ProfileQuestBannerState extends State<ProfileQuestBanner> {
           },
           child: Container(
             padding: const EdgeInsets.all(14),
-            decoration: BoxDecoration(
+            decoration: WBBoxDecoration(
               borderRadius: BorderRadius.circular(14),
               gradient: LinearGradient(
                 colors: [

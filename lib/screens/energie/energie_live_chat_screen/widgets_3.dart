@@ -34,7 +34,7 @@ extension _Widgets3 on _EnergieLiveChatScreenState {
               width: 32,
               height: 32,
               margin: const EdgeInsets.only(right: 6),
-              decoration: BoxDecoration(
+              decoration: WBBoxDecoration(world: WBWorld.energie, 
                 color: const Color(0xFF1A0A2E),
                 borderRadius: BorderRadius.circular(16),
                 border: Border.all(color: Colors.grey.withValues(alpha: 0.3)),
@@ -52,7 +52,7 @@ extension _Widgets3 on _EnergieLiveChatScreenState {
                   width: 32,
                   height: 32,
                   margin: const EdgeInsets.only(right: 6),
-                  decoration: BoxDecoration(
+                  decoration: WBBoxDecoration(world: WBWorld.energie, 
                     color: _myMood == e
                         ? const Color(0xFF4A148C)
                         : const Color(0xFF1A0A2E),

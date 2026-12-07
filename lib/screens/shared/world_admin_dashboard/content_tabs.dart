@@ -383,7 +383,7 @@ class _ArticleManagerTabState extends State<_ArticleManagerTab> {
                             final featured = a['is_featured'] as bool? ?? false;
                             return Container(
                               margin: const EdgeInsets.only(bottom: 8),
-                              decoration: BoxDecoration(
+                              decoration: WBBoxDecoration(
                                 color: const Color(0xFF12121E),
                                 borderRadius: BorderRadius.circular(12),
                                 border: Border.all(
@@ -924,7 +924,7 @@ class _ModuleEditorTabState extends State<_ModuleEditorTab> {
                   child: Container(
                     padding:
                         const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-                    decoration: BoxDecoration(
+                    decoration: WBBoxDecoration(
                       color: sel
                           ? widget.accent.withValues(alpha: 0.25)
                           : Colors.white.withValues(alpha: 0.04),
@@ -987,7 +987,7 @@ class _ModuleEditorTabState extends State<_ModuleEditorTab> {
                           child: Container(
                             padding: const EdgeInsets.symmetric(
                                 horizontal: 12, vertical: 10),
-                            decoration: BoxDecoration(
+                            decoration: WBBoxDecoration(
                               color: const Color(0xFF12121E),
                               borderRadius: BorderRadius.circular(10),
                               border: Border.all(color: Colors.white12),
@@ -1232,7 +1232,7 @@ class _VideoManagerTabState extends State<_VideoManagerTab> {
                       child: Container(
                         padding: const EdgeInsets.symmetric(
                             horizontal: 12, vertical: 7),
-                        decoration: BoxDecoration(
+                        decoration: WBBoxDecoration(
                           color: sel
                               ? widget.accent.withValues(alpha: 0.25)
                               : Colors.white.withValues(alpha: 0.05),
@@ -1463,7 +1463,7 @@ class _VideoManagerTabState extends State<_VideoManagerTab> {
                                     : Colors.amber;
                             return Container(
                               margin: const EdgeInsets.only(bottom: 8),
-                              decoration: BoxDecoration(
+                              decoration: WBBoxDecoration(
                                 color: const Color(0xFF12121E),
                                 borderRadius: BorderRadius.circular(12),
                                 border: Border.all(
@@ -2814,7 +2814,7 @@ class _VideoSuggestionsSheetState extends State<_VideoSuggestionsSheet> {
     return Container(
       margin: const EdgeInsets.only(bottom: 10),
       padding: const EdgeInsets.all(10),
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(
         color: Colors.white.withValues(alpha: 0.04),
         borderRadius: BorderRadius.circular(12),
         border: Border.all(color: widget.accent.withValues(alpha: 0.25)),
@@ -2873,7 +2873,7 @@ class _VideoSuggestionsSheetState extends State<_VideoSuggestionsSheet> {
               final c = _scoreColor(score);
               return Container(
                 padding: const EdgeInsets.all(8),
-                decoration: BoxDecoration(
+                decoration: WBBoxDecoration(
                   color: c.withValues(alpha: 0.08),
                   borderRadius: BorderRadius.circular(8),
                   border: Border.all(color: c.withValues(alpha: 0.4)),

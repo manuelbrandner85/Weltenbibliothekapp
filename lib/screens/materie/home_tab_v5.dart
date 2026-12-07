@@ -1,3 +1,4 @@
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:async';
 import 'package:flutter/foundation.dart' show kDebugMode, debugPrint;
 import '../../widgets/cinematic/wb_adaptive_backdrop.dart';
@@ -429,7 +430,7 @@ class _MaterieHomeTabV5State extends State<MaterieHomeTabV5>
             letterSpacing: 0.1,
             height: 1.25,
           ),
-          child: Scaffold(
+          child: WBScaffold(world: WBWorld.materie, 
             backgroundColor: Colors.transparent,
             body: Column(
               children: [
@@ -675,7 +676,7 @@ class _MaterieHomeTabV5State extends State<MaterieHomeTabV5>
         child: Container(
           width: 44,
           height: 44,
-          decoration: BoxDecoration(
+          decoration: WBBoxDecoration(world: WBWorld.materie, 
             color: _worldSubscribed
                 ? _blue.withValues(alpha: 0.2)
                 : Colors.white.withValues(alpha: 0.17),
@@ -709,7 +710,7 @@ class _MaterieHomeTabV5State extends State<MaterieHomeTabV5>
           Container(
             width: 44,
             height: 44,
-            decoration: BoxDecoration(
+            decoration: WBBoxDecoration(world: WBWorld.materie, 
               color: Colors.white.withValues(alpha: 0.17),
               borderRadius: BorderRadius.circular(14),
               border: Border.all(color: Colors.white.withValues(alpha: 0.30)),
@@ -759,7 +760,7 @@ class _MaterieHomeTabV5State extends State<MaterieHomeTabV5>
     return Container(
       height: 46,
       padding: const EdgeInsets.symmetric(horizontal: 14),
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(world: WBWorld.materie, 
         color: Colors.white.withValues(alpha: 0.15),
         borderRadius: BorderRadius.circular(14),
         border: Border.all(color: Colors.white.withValues(alpha: 0.26)),
@@ -790,7 +791,7 @@ class _MaterieHomeTabV5State extends State<MaterieHomeTabV5>
           onTap: _submitSearch,
           child: Container(
             padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-            decoration: BoxDecoration(
+            decoration: WBBoxDecoration(world: WBWorld.materie, 
               color: _blue.withValues(alpha: 0.18),
               borderRadius: BorderRadius.circular(8),
               border: Border.all(color: _blue.withValues(alpha: 0.35)),
@@ -838,7 +839,7 @@ class _MaterieHomeTabV5State extends State<MaterieHomeTabV5>
           child: Container(
             margin: const EdgeInsets.fromLTRB(16, 0, 16, 0),
             padding: const EdgeInsets.symmetric(vertical: 14),
-            decoration: BoxDecoration(
+            decoration: WBBoxDecoration(world: WBWorld.materie, 
               color: _cardB,
               borderRadius: BorderRadius.circular(20),
               border: Border.all(color: Colors.white.withValues(alpha: 0.06)),
@@ -1188,7 +1189,7 @@ class _MaterieHomeTabV5State extends State<MaterieHomeTabV5>
             onTap: _openRechercheTab,
             child: Container(
               padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-              decoration: BoxDecoration(
+              decoration: WBBoxDecoration(world: WBWorld.materie, 
                 color: _blue.withValues(alpha: 0.1),
                 borderRadius: BorderRadius.circular(20),
                 border: Border.all(color: _blue.withValues(alpha: 0.3)),
@@ -1266,7 +1267,7 @@ class _MaterieHomeTabV5State extends State<MaterieHomeTabV5>
                         child: Container(
                           padding: const EdgeInsets.symmetric(
                               horizontal: 12, vertical: 6),
-                          decoration: BoxDecoration(
+                          decoration: WBBoxDecoration(world: WBWorld.materie, 
                             color: Colors.white.withValues(alpha: 0.06),
                             borderRadius: BorderRadius.circular(18),
                             border: Border.all(
@@ -1344,7 +1345,7 @@ class _MaterieHomeTabV5State extends State<MaterieHomeTabV5>
                 margin: const EdgeInsets.only(right: 10),
                 padding:
                     const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
-                decoration: BoxDecoration(
+                decoration: WBBoxDecoration(world: WBWorld.materie, 
                   color: c.withValues(alpha: 0.1),
                   borderRadius: BorderRadius.circular(22),
                   border: Border.all(color: c.withValues(alpha: 0.3)),
@@ -1390,7 +1391,7 @@ class _MaterieHomeTabV5State extends State<MaterieHomeTabV5>
           child: Container(
             margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
             padding: const EdgeInsets.all(28),
-            decoration: BoxDecoration(
+            decoration: WBBoxDecoration(world: WBWorld.materie, 
               color: _card,
               borderRadius: BorderRadius.circular(18),
               border: Border.all(color: _blue.withValues(alpha: 0.15)),
@@ -1453,7 +1454,7 @@ class _MaterieHomeTabV5State extends State<MaterieHomeTabV5>
           onTap: () => _go(const StatsDashboardScreen(world: 'materie')),
           child: Container(
             padding: const EdgeInsets.all(20),
-            decoration: BoxDecoration(
+            decoration: WBBoxDecoration(world: WBWorld.materie, 
               gradient: LinearGradient(
                 begin: Alignment.topLeft,
                 end: Alignment.bottomRight,
@@ -1491,7 +1492,7 @@ class _MaterieHomeTabV5State extends State<MaterieHomeTabV5>
               Container(
                 padding:
                     const EdgeInsets.symmetric(horizontal: 14, vertical: 9),
-                decoration: BoxDecoration(
+                decoration: WBBoxDecoration(world: WBWorld.materie, 
                   color: Colors.white.withValues(alpha: 0.15),
                   borderRadius: BorderRadius.circular(12),
                   border:
@@ -1680,7 +1681,7 @@ class _FeaturedArticleCard extends StatelessWidget {
       onTap: onTap,
       child: Container(
         padding: const EdgeInsets.all(18),
-        decoration: BoxDecoration(
+        decoration: WBBoxDecoration(world: WBWorld.materie, 
           gradient: LinearGradient(
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
@@ -1705,7 +1706,7 @@ class _FeaturedArticleCard extends StatelessWidget {
             Row(children: [
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-                decoration: BoxDecoration(
+                decoration: WBBoxDecoration(world: WBWorld.materie, 
                   color: accent.withValues(alpha: 0.15),
                   borderRadius: BorderRadius.circular(8),
                   border: Border.all(color: accent.withValues(alpha: 0.3)),
@@ -1832,7 +1833,7 @@ class _ArticleCard extends StatelessWidget {
       onTap: onTap,
       child: Container(
         padding: const EdgeInsets.all(13),
-        decoration: BoxDecoration(
+        decoration: WBBoxDecoration(world: WBWorld.materie, 
           color: const Color(0xFF0A1020),
           borderRadius: BorderRadius.circular(16),
           border: Border.all(color: Colors.white.withValues(alpha: 0.06)),
@@ -1841,7 +1842,7 @@ class _ArticleCard extends StatelessWidget {
           Container(
             width: 46,
             height: 46,
-            decoration: BoxDecoration(
+            decoration: WBBoxDecoration(world: WBWorld.materie, 
               color: accent.withValues(alpha: 0.1),
               borderRadius: BorderRadius.circular(12),
               border: Border.all(color: accent.withValues(alpha: 0.18)),

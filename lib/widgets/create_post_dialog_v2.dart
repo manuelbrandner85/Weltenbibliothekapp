@@ -1,3 +1,4 @@
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:flutter/material.dart';
 import '../services/storage_service.dart';
 import 'package:flutter/services.dart';
@@ -927,7 +928,7 @@ class _CreatePostDialogV2State extends State<CreatePostDialogV2>
                   Container(
                     width: 60,
                     height: 60,
-                    decoration: BoxDecoration(
+                    decoration: WBBoxDecoration(
                       borderRadius: BorderRadius.circular(12),
                       border: Border.all(
                           color: Colors.white.withValues(alpha: 0.3)),
@@ -1132,7 +1133,7 @@ class _CreatePostDialogV2State extends State<CreatePostDialogV2>
   Widget _buildVisibilitySelector() {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(
         border: Border.all(color: Colors.white.withValues(alpha: 0.2)),
         borderRadius: BorderRadius.circular(8),
       ),
@@ -1206,7 +1207,7 @@ class _CreatePostDialogV2State extends State<CreatePostDialogV2>
     return Container(
       margin: const EdgeInsets.only(top: 8),
       padding: const EdgeInsets.all(12),
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(
         border: Border.all(color: Colors.white.withValues(alpha: 0.2)),
         borderRadius: BorderRadius.circular(12),
       ),
@@ -1296,7 +1297,7 @@ class _CreatePostDialogV2State extends State<CreatePostDialogV2>
           const SizedBox(height: 8),
           Container(
             padding: const EdgeInsets.all(12),
-            decoration: BoxDecoration(
+            decoration: WBBoxDecoration(
               color: Colors.black.withValues(alpha: 0.3),
               borderRadius: BorderRadius.circular(8),
               border: Border.all(color: Colors.white.withValues(alpha: 0.2)),
@@ -1317,7 +1318,7 @@ class _CreatePostDialogV2State extends State<CreatePostDialogV2>
                       child: Container(
                         padding: const EdgeInsets.symmetric(
                             horizontal: 12, vertical: 6),
-                        decoration: BoxDecoration(
+                        decoration: WBBoxDecoration(
                           color: _primaryColor.withValues(alpha: 0.1),
                           borderRadius: BorderRadius.circular(16),
                           border: Border.all(
@@ -1353,7 +1354,7 @@ class _CreatePostDialogV2State extends State<CreatePostDialogV2>
     return Container(
       margin: const EdgeInsets.only(top: 8),
       padding: const EdgeInsets.all(8),
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(8),
         border: Border.all(color: Colors.white.withValues(alpha: 0.2)),
@@ -1383,7 +1384,7 @@ class _CreatePostDialogV2State extends State<CreatePostDialogV2>
     return Container(
       margin: const EdgeInsets.only(top: 12),
       padding: const EdgeInsets.all(12),
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(
         border: Border.all(color: Colors.white.withValues(alpha: 0.2)),
         borderRadius: BorderRadius.circular(8),
       ),
@@ -1474,7 +1475,7 @@ class _CreatePostDialogV2State extends State<CreatePostDialogV2>
 
   Widget _buildPostPreview() {
     return Container(
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(12),
         border: Border.all(color: Colors.white.withValues(alpha: 0.2)),
@@ -1545,7 +1546,7 @@ class _CreatePostDialogV2State extends State<CreatePostDialogV2>
                     return Container(
                       margin: const EdgeInsets.only(bottom: 6),
                       padding: const EdgeInsets.all(10),
-                      decoration: BoxDecoration(
+                      decoration: WBBoxDecoration(
                         border: Border.all(
                             color: Colors.white.withValues(alpha: 0.2)),
                         borderRadius: BorderRadius.circular(8),
@@ -1766,7 +1767,7 @@ class _ImageEditorDialogState extends State<_ImageEditorDialog> {
                     child: Container(
                       width: 70,
                       margin: const EdgeInsets.only(right: 12),
-                      decoration: BoxDecoration(
+                      decoration: WBBoxDecoration(
                         border: Border.all(
                           color: isSelected
                               ? primaryColor

@@ -1,3 +1,4 @@
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:flutter/material.dart';
 
 import '../../config/wb_design.dart';
@@ -100,7 +101,7 @@ class _SkillTreeScreenState extends State<SkillTreeScreen>
     final definitions = worldSkillDefinitions[widget.world] ?? [];
     final unlockedKeys = {for (final s in _unlockedSkills) s.skillKey: s};
 
-    return Scaffold(
+    return WBScaffold(
       backgroundColor: _bg,
       appBar: AppBar(
         backgroundColor: Colors.transparent,
@@ -159,7 +160,7 @@ class _SkillTreeScreenState extends State<SkillTreeScreen>
   Widget _buildLevelBadge() {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(
         borderRadius: BorderRadius.circular(16),
         gradient: LinearGradient(
           colors: [
@@ -288,7 +289,7 @@ class _SkillTreeScreenState extends State<SkillTreeScreen>
                   canUnlock && !isUnlocked ? _pulseAnim.value * 0.3 : 0.0;
               return Container(
                 padding: const EdgeInsets.all(16),
-                decoration: BoxDecoration(
+                decoration: WBBoxDecoration(
                   borderRadius: BorderRadius.circular(16),
                   gradient: LinearGradient(
                     begin: Alignment.topLeft,

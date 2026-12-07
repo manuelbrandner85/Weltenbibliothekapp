@@ -4,6 +4,7 @@
 // Name, Beruf, Pers-Notiz, vermutete Muster. Lokal in SharedPreferences,
 // JSON-Format, exportierbar.
 
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
@@ -97,7 +98,7 @@ class _FamilyTreeScreenState extends State<FamilyTreeScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    return WBScaffold(world: WBWorld.energie, 
       backgroundColor: _bg,
       appBar: AppBar(
         backgroundColor: _accent.withValues(alpha: 0.9),
@@ -205,7 +206,7 @@ class _FamilyTreeScreenState extends State<FamilyTreeScreen> {
       child: Container(
         padding: const EdgeInsets.all(10),
         height: 110,
-        decoration: BoxDecoration(
+        decoration: WBBoxDecoration(world: WBWorld.energie, 
           color: filled ? _accent.withValues(alpha: 0.15) : _surface,
           borderRadius: BorderRadius.circular(12),
           border: Border.all(

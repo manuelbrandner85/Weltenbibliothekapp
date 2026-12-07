@@ -1,3 +1,4 @@
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:flutter/material.dart';
 import 'package:photo_view/photo_view.dart';
 import 'package:photo_view/photo_view_gallery.dart';
@@ -26,7 +27,7 @@ class InAppImageGallery extends StatelessWidget {
 
     return Container(
       margin: const EdgeInsets.only(bottom: 16),
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(
         color: Colors.grey[900],
         borderRadius: BorderRadius.circular(16),
         border: Border.all(color: Colors.blue.withValues(alpha: 0.3)),
@@ -99,7 +100,7 @@ class InAppImageGallery extends StatelessWidget {
                   child: Hero(
                     tag: 'image_$index',
                     child: Container(
-                      decoration: BoxDecoration(
+                      decoration: WBBoxDecoration(
                         color: Colors.grey[800],
                         borderRadius: BorderRadius.circular(8),
                         border: Border.all(
@@ -232,7 +233,7 @@ class _ImageGalleryFullscreenState extends State<ImageGalleryFullscreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    return WBScaffold(
       backgroundColor: Colors.black,
       appBar: AppBar(
         backgroundColor: Colors.black,

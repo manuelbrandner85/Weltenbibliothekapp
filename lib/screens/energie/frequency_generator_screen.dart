@@ -1,3 +1,4 @@
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:async';
 import 'package:flutter/material.dart';
 // OpenClaw v2.0
@@ -257,7 +258,7 @@ class _FrequencyGeneratorScreenState extends State<FrequencyGeneratorScreen>
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    return WBScaffold(world: WBWorld.energie, 
       backgroundColor: const Color(0xFF0A0A0A),
       body: Container(
         decoration: BoxDecoration(
@@ -423,7 +424,7 @@ class _FrequencyGeneratorScreenState extends State<FrequencyGeneratorScreen>
             child: Container(
               margin: const EdgeInsets.only(right: 12),
               padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
-              decoration: BoxDecoration(
+              decoration: WBBoxDecoration(world: WBWorld.energie, 
                 gradient: isActive
                     ? LinearGradient(
                         colors: [
@@ -468,7 +469,7 @@ class _FrequencyGeneratorScreenState extends State<FrequencyGeneratorScreen>
     return Container(
       margin: const EdgeInsets.all(16),
       padding: const EdgeInsets.all(20),
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(world: WBWorld.energie, 
         gradient: LinearGradient(
           colors: [
             _getCategoryColor(_selectedCategory).withValues(alpha: 0.3),
@@ -626,7 +627,7 @@ class _FrequencyGeneratorScreenState extends State<FrequencyGeneratorScreen>
           child: Container(
             margin: const EdgeInsets.only(bottom: 12),
             padding: const EdgeInsets.all(16),
-            decoration: BoxDecoration(
+            decoration: WBBoxDecoration(world: WBWorld.energie, 
               gradient: isActive
                   ? LinearGradient(
                       colors: [

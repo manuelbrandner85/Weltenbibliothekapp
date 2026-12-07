@@ -1,3 +1,4 @@
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
 
@@ -105,7 +106,7 @@ class _PendulumOracleScreenState extends State<PendulumOracleScreen>
     const maxAngle = 0.5; // Radiant Auslenkung
     final swingAngle = phase * maxAngle;
 
-    return Scaffold(
+    return WBScaffold(world: WBWorld.energie, 
       backgroundColor: _bg,
       appBar: AppBar(
         backgroundColor: Colors.transparent,
@@ -179,7 +180,7 @@ class _PendulumOracleScreenState extends State<PendulumOracleScreen>
               if (_answer != null)
                 Container(
                   padding: const EdgeInsets.symmetric(vertical: 14),
-                  decoration: BoxDecoration(
+                  decoration: WBBoxDecoration(world: WBWorld.energie, 
                     color: _answerColor(_answer!).withValues(alpha: 0.12),
                     borderRadius: BorderRadius.circular(12),
                     border: Border.all(
@@ -234,7 +235,7 @@ class _PendulumOracleScreenState extends State<PendulumOracleScreen>
                     margin: const EdgeInsets.only(bottom: 6),
                     padding: const EdgeInsets.symmetric(
                         horizontal: 14, vertical: 10),
-                    decoration: BoxDecoration(
+                    decoration: WBBoxDecoration(world: WBWorld.energie, 
                       color: _surface,
                       borderRadius: BorderRadius.circular(10),
                       border: Border.all(color: _purple.withValues(alpha: 0.2)),

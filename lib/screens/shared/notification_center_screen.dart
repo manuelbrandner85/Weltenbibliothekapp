@@ -1,3 +1,4 @@
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:async';
 import 'package:flutter/foundation.dart' show kDebugMode, debugPrint;
 import 'package:flutter/material.dart';
@@ -380,7 +381,7 @@ class _NotificationCenterScreenState extends State<NotificationCenterScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    return WBScaffold(
       backgroundColor: const Color(0xFF000004),
       appBar: WBGlassAppBar(
         world: WBWorld.neutral,
@@ -508,7 +509,7 @@ class _NotificationCenterScreenState extends State<NotificationCenterScreen> {
         child: AnimatedContainer(
           duration: const Duration(milliseconds: 250),
           margin: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
-          decoration: BoxDecoration(
+          decoration: WBBoxDecoration(
             color: read ? _card : _card.withValues(alpha: 1.0),
             borderRadius: BorderRadius.circular(16),
             border: Border.all(

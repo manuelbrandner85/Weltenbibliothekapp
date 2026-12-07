@@ -4,6 +4,7 @@
 // nachgebaute Chat-Bubble mit aktuellem Avatar/Username/Beispieltext.
 // Aktualisiert sich automatisch wenn der User die Felder ändert.
 
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:flutter/material.dart';
 
 class ProfileChatPreview extends StatelessWidget {
@@ -32,7 +33,7 @@ class ProfileChatPreview extends StatelessWidget {
     return Container(
       margin: const EdgeInsets.only(bottom: 16),
       padding: const EdgeInsets.all(14),
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(
         borderRadius: BorderRadius.circular(14),
         color: const Color(0xFF0D0D1A),
         border: Border.all(color: Colors.white.withValues(alpha: 0.08)),
@@ -85,7 +86,7 @@ class ProfileChatPreview extends StatelessWidget {
                 child: Container(
                   padding:
                       const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-                  decoration: BoxDecoration(
+                  decoration: WBBoxDecoration(
                     color: Colors.white.withValues(alpha: 0.05),
                     borderRadius: const BorderRadius.only(
                       topLeft: Radius.circular(4),

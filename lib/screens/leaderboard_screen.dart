@@ -10,6 +10,7 @@
 // - Smooth Animations
 // =====================================================================
 
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:flutter/material.dart';
 // OpenClaw v2.0
 import '../services/leaderboard_service.dart';
@@ -77,7 +78,7 @@ class _LeaderboardScreenState extends State<LeaderboardScreen>
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    return WBScaffold(
       backgroundColor: const Color(0xFF000004),
       appBar: WBGlassAppBar(
         title: 'Bestenliste',
@@ -341,7 +342,7 @@ class _LeaderboardScreenState extends State<LeaderboardScreen>
           // Podium
           Container(
             height: height,
-            decoration: BoxDecoration(
+            decoration: WBBoxDecoration(
               gradient: LinearGradient(
                 colors: [
                   color.withValues(alpha: 0.6),
@@ -392,7 +393,7 @@ class _LeaderboardScreenState extends State<LeaderboardScreen>
       child: Container(
         margin: const EdgeInsets.only(bottom: 8),
         padding: const EdgeInsets.all(16),
-        decoration: BoxDecoration(
+        decoration: WBBoxDecoration(
           color: entry.isCurrentUser
               ? Colors.purple.shade900.withValues(alpha: 0.3)
               : const Color(0xFF1D1E33),

@@ -14,6 +14,7 @@
 //     child: CircleAvatar(...),
 //   )
 
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
@@ -114,7 +115,7 @@ class XpAvatarRing extends StatelessWidget {
               bottom: -1,
               child: Container(
                 padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
-                decoration: BoxDecoration(
+                decoration: WBBoxDecoration(
                   gradient: LinearGradient(
                     colors: [accent, accent.withValues(alpha: 0.7)],
                   ),

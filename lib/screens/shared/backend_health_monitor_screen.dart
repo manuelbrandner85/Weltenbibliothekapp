@@ -8,6 +8,7 @@
 /// - Detail-Infos (Version, Message)
 library;
 
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:flutter/material.dart';
 // OpenClaw v2.0
 import '../../services/backend_health_service.dart';
@@ -71,7 +72,7 @@ class _BackendHealthMonitorScreenState
         _healthStatuses.values.where((s) => s.isHealthy).length;
     final totalCount = _healthStatuses.length;
 
-    return Scaffold(
+    return WBScaffold(
       backgroundColor: const Color(0xFF050310),
       appBar: WBGlassAppBar(
         world: WBWorld.neutral,
@@ -174,7 +175,7 @@ class _BackendHealthMonitorScreenState
               Container(
                 padding:
                     const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-                decoration: BoxDecoration(
+                decoration: WBBoxDecoration(
                   color: color.withValues(alpha: 0.2),
                   borderRadius: BorderRadius.circular(WBRadius.pill),
                   border: Border.all(color: color, width: 1),
@@ -231,7 +232,7 @@ class _BackendHealthMonitorScreenState
                 Container(
                   padding:
                       const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-                  decoration: BoxDecoration(
+                  decoration: WBBoxDecoration(
                     color: color.withValues(alpha: 0.2),
                     borderRadius: BorderRadius.circular(WBRadius.sm),
                     border: Border.all(color: color, width: 1),

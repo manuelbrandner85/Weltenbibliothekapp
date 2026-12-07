@@ -1,3 +1,4 @@
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/foundation.dart' show kDebugMode, debugPrint;
 
@@ -55,7 +56,7 @@ class _MaterieWorldWrapperState extends State<MaterieWorldWrapper> {
   @override
   Widget build(BuildContext context) {
     if (_isLoading) {
-      return Scaffold(
+      return WBScaffold(world: WBWorld.materie, 
         backgroundColor: const Color(0xFF04080F),
         appBar: WBGlassAppBar(
           world: WBWorld.materie,

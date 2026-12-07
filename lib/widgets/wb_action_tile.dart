@@ -10,6 +10,7 @@
 /// - featured: gradient card with glow, for a section's hero/core tool
 library;
 
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:flutter/material.dart';
 import 'wb/wb_emoji_icon.dart';
 
@@ -56,7 +57,7 @@ class WbActionTile extends StatelessWidget {
         onTap: onTap,
         child: Container(
           padding: EdgeInsets.all(featured ? 18 : 14),
-          decoration: BoxDecoration(
+          decoration: WBBoxDecoration(
             borderRadius: BorderRadius.circular(radius),
             color: featured ? null : surface,
             gradient: featured
@@ -128,7 +129,7 @@ class WbActionTile extends StatelessWidget {
       width: box,
       height: box,
       alignment: Alignment.center,
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(
         shape: featured ? BoxShape.circle : BoxShape.rectangle,
         borderRadius: featured ? null : BorderRadius.circular(12),
         color: accent.withValues(alpha: featured ? 0.15 : 0.12),

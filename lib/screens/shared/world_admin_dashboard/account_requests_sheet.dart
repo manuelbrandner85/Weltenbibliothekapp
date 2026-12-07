@@ -157,7 +157,7 @@ class _AccountRequestsSheetState extends State<_AccountRequestsSheet> {
         return Container(
           margin: const EdgeInsets.symmetric(vertical: 5),
           padding: const EdgeInsets.all(12),
-          decoration: BoxDecoration(
+          decoration: WBBoxDecoration(
             color: const Color(0xFF12101C),
             borderRadius: BorderRadius.circular(12),
             border: Border.all(color: Colors.white10),
@@ -245,7 +245,7 @@ class _AccountRequestsSheetState extends State<_AccountRequestsSheet> {
         return Container(
           margin: const EdgeInsets.symmetric(vertical: 5),
           padding: const EdgeInsets.all(12),
-          decoration: BoxDecoration(
+          decoration: WBBoxDecoration(
             color: const Color(0xFF12101C),
             borderRadius: BorderRadius.circular(12),
             border: Border.all(color: Colors.white10),

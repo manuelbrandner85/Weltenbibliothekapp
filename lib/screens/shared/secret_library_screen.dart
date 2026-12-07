@@ -2,6 +2,7 @@
 //
 // Zugang ab Global-Level 10. Zeigt Bücher in 6 Kategorien.
 
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:convert';
 import 'dart:math' as math;
 
@@ -61,7 +62,7 @@ class _SecretLibraryScreenState extends State<SecretLibraryScreen>
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    return WBScaffold(
       backgroundColor: const Color(0xFF1A0F00),
       body: Stack(
         children: [
@@ -396,7 +397,7 @@ class _BookCard extends StatelessWidget {
         tag: 'book_cover_$id',
         child: Container(
           padding: const EdgeInsets.all(12),
-          decoration: BoxDecoration(
+          decoration: WBBoxDecoration(
             gradient: LinearGradient(
               colors: [_coverColor, _coverColor.withValues(alpha: 0.75)],
               begin: Alignment.topLeft,
@@ -500,7 +501,7 @@ class _ShimmerGridState extends State<_ShimmerGrid>
           animation: _c,
           builder: (_, __) {
             return Container(
-              decoration: BoxDecoration(
+              decoration: WBBoxDecoration(
                 color: const Color(0xFF3A2410)
                     .withValues(alpha: 0.4 + _c.value * 0.25),
                 borderRadius: BorderRadius.circular(12),

@@ -8,6 +8,7 @@
 // Konsolidiert die frühere separate UserProfileSheet — es gibt jetzt nur
 // noch dieses eine Sheet für alle Chat-Profil-Previews.
 
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
@@ -374,7 +375,7 @@ class _QuickProfileContentState extends State<_QuickProfileContent> {
   Widget _chip(String label, Color color) {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 5),
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(
         color: color.withValues(alpha: 0.15),
         borderRadius: BorderRadius.circular(20),
         border: Border.all(color: color.withValues(alpha: 0.45)),

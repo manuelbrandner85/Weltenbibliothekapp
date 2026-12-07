@@ -5,6 +5,7 @@
 // kann Welt öffnen (Callback). Versteckt sich wenn keine Challenges
 // für heute angelegt sind.
 
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:flutter/material.dart';
 
 import '../services/gamification_extended_service.dart';
@@ -140,7 +141,7 @@ class _ChallengeCard extends StatelessWidget {
           child: Container(
             width: 200,
             padding: const EdgeInsets.all(12),
-            decoration: BoxDecoration(
+            decoration: WBBoxDecoration(
               borderRadius: BorderRadius.circular(14),
               gradient: LinearGradient(
                 begin: Alignment.topLeft,

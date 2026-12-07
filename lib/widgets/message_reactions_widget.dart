@@ -1,3 +1,4 @@
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:flutter/material.dart';
 
 /// Message Reactions Widget
@@ -32,7 +33,7 @@ class MessageReactionsWidget extends StatelessWidget {
           onTap: () => onReact(emoji),
           child: Container(
             padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-            decoration: BoxDecoration(
+            decoration: WBBoxDecoration(
               color: hasReacted
                   ? const Color(0xFF9B51E0).withValues(alpha: 0.3)
                   : Colors.black.withValues(alpha: 0.2),
@@ -145,7 +146,7 @@ class ReactionPickerSheet extends StatelessWidget {
                   Navigator.pop(context);
                 },
                 child: Container(
-                  decoration: BoxDecoration(
+                  decoration: WBBoxDecoration(
                     color: Colors.black.withValues(alpha: 0.3),
                     borderRadius: BorderRadius.circular(12),
                     border: Border.all(

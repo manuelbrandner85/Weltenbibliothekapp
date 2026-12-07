@@ -1,6 +1,7 @@
 // Cross-Reference-Screen (R7).
 // Parallel-Suche ueber 10 Quellen mit collapsible Sektionen + Verlauf.
 
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -91,7 +92,7 @@ class _CrossReferenceScreenState extends State<CrossReferenceScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    return WBScaffold(
       backgroundColor: const Color(0xFF0A0606),
       extendBodyBehindAppBar: true,
       appBar: const WBGlassAppBar(
@@ -126,7 +127,7 @@ class _CrossReferenceScreenState extends State<CrossReferenceScreen> {
 
   Widget _searchField() {
     return Container(
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(
         color: Colors.white.withValues(alpha: 0.05),
         borderRadius: BorderRadius.circular(14),
         border: Border.all(color: _accent.withValues(alpha: 0.4)),
@@ -160,7 +161,7 @@ class _CrossReferenceScreenState extends State<CrossReferenceScreen> {
             },
             child: Container(
               padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-              decoration: BoxDecoration(
+              decoration: WBBoxDecoration(
                 color: Colors.white.withValues(alpha: 0.05),
                 borderRadius: BorderRadius.circular(12),
                 border: Border.all(color: Colors.white.withValues(alpha: 0.12)),
@@ -226,7 +227,7 @@ class _CrossReferenceScreenState extends State<CrossReferenceScreen> {
                     horizontal: 12,
                     vertical: 6,
                   ),
-                  decoration: BoxDecoration(
+                  decoration: WBBoxDecoration(
                     color: sel
                         ? _accent.withValues(alpha: 0.25)
                         : Colors.white.withValues(alpha: 0.04),
@@ -447,7 +448,7 @@ class _CrossReferenceScreenState extends State<CrossReferenceScreen> {
     return Padding(
       padding: const EdgeInsets.only(bottom: 8),
       child: Container(
-        decoration: BoxDecoration(
+        decoration: WBBoxDecoration(
           color: Colors.white.withValues(alpha: 0.03),
           borderRadius: BorderRadius.circular(12),
           border: Border.all(color: _accent.withValues(alpha: 0.25)),

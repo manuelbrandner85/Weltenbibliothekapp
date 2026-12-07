@@ -1,3 +1,4 @@
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/foundation.dart' show kDebugMode, debugPrint;
 import 'package:supabase_flutter/supabase_flutter.dart';
@@ -559,7 +560,7 @@ class _GuildDetailScreenState extends State<GuildDetailScreen>
   @override
   Widget build(BuildContext context) {
     if (_loadingGuild) {
-      return Scaffold(
+      return WBScaffold(
         backgroundColor: _bg,
         appBar: AppBar(
             backgroundColor: _bg,
@@ -569,7 +570,7 @@ class _GuildDetailScreenState extends State<GuildDetailScreen>
     }
 
     if (_error != null || _guild == null) {
-      return Scaffold(
+      return WBScaffold(
         backgroundColor: _bg,
         appBar: AppBar(
             backgroundColor: _bg,
@@ -608,7 +609,7 @@ class _GuildDetailScreenState extends State<GuildDetailScreen>
     final emblColor =
         _parseEmblemColor(guild['emblem_color']?.toString(), accentColor);
 
-    return Scaffold(
+    return WBScaffold(
       backgroundColor: _bg,
       body: NestedScrollView(
         headerSliverBuilder: (context, innerBoxIsScrolled) => [
@@ -766,7 +767,7 @@ class _GuildDetailScreenState extends State<GuildDetailScreen>
                     Container(
                       padding: const EdgeInsets.symmetric(
                           horizontal: 8, vertical: 3),
-                      decoration: BoxDecoration(
+                      decoration: WBBoxDecoration(
                         color: accentColor.withAlpha(40),
                         borderRadius: BorderRadius.circular(12),
                         border: Border.all(color: accentColor.withAlpha(120)),
@@ -934,7 +935,7 @@ class _GuildDetailScreenState extends State<GuildDetailScreen>
     return Container(
       margin: const EdgeInsets.only(bottom: 8),
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(
         color: _card,
         borderRadius: BorderRadius.circular(12),
         border: isMe ? Border.all(color: accentColor.withAlpha(120)) : null,
@@ -995,7 +996,7 @@ class _GuildDetailScreenState extends State<GuildDetailScreen>
     final color = _roleColor(role, accentColor);
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(
         color: color.withAlpha(30),
         borderRadius: BorderRadius.circular(10),
         border: Border.all(color: color.withAlpha(100)),
@@ -1102,7 +1103,7 @@ class _GuildDetailScreenState extends State<GuildDetailScreen>
       child: Container(
         margin: const EdgeInsets.only(bottom: 10),
         padding: const EdgeInsets.all(14),
-        decoration: BoxDecoration(
+        decoration: WBBoxDecoration(
           color: _card,
           borderRadius: BorderRadius.circular(14),
           border: Border.all(color: typeColor.withAlpha(60)),
@@ -1117,7 +1118,7 @@ class _GuildDetailScreenState extends State<GuildDetailScreen>
                 Container(
                   padding:
                       const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-                  decoration: BoxDecoration(
+                  decoration: WBBoxDecoration(
                     color: typeColor.withAlpha(35),
                     borderRadius: BorderRadius.circular(20),
                     border: Border.all(color: typeColor.withAlpha(100)),

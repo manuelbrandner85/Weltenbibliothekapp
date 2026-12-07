@@ -6,7 +6,7 @@ extension _Widgets2 on _GematriaCalculatorScreenState {
   Widget _buildHistoryCard(Map<String, dynamic> calc) {
     return Container(
       padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(world: WBWorld.energie, 
         color: const Color(0xFF1E1E1E),
         borderRadius: BorderRadius.circular(12),
         border:
@@ -63,7 +63,7 @@ extension _Widgets2 on _GematriaCalculatorScreenState {
   Widget _buildValueChip(String label, Color color) {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(world: WBWorld.energie, 
         color: color.withValues(alpha: 0.2),
         borderRadius: BorderRadius.circular(8),
         border: Border.all(color: color.withValues(alpha: 0.5)),
@@ -107,7 +107,7 @@ extension _Widgets2 on _GematriaCalculatorScreenState {
   Widget _buildResultCard(String label, int value, Color color, String icon) {
     return Container(
       padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(world: WBWorld.energie, 
         gradient: LinearGradient(
           colors: [color.withValues(alpha: 0.2), const Color(0xFF1E1E1E)],
         ),
@@ -215,7 +215,7 @@ extension _Widgets2 on _GematriaCalculatorScreenState {
             const SizedBox(height: 16),
             Container(
               padding: const EdgeInsets.all(16),
-              decoration: BoxDecoration(
+              decoration: WBBoxDecoration(world: WBWorld.energie, 
                 color: const Color(0xFF1E1E1E),
                 borderRadius: BorderRadius.circular(12),
                 border: Border.all(
@@ -304,7 +304,7 @@ extension _Widgets2 on _GematriaCalculatorScreenState {
 
     return Container(
       padding: const EdgeInsets.all(24),
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(world: WBWorld.energie, 
         gradient: LinearGradient(
           colors: [scoreColor.withValues(alpha: 0.2), const Color(0xFF1E1E1E)],
         ),
@@ -342,7 +342,7 @@ extension _Widgets2 on _GematriaCalculatorScreenState {
       String icon, String label, String name, int hebrew, int latin, int soul) {
     return Container(
       padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(world: WBWorld.energie, 
         color: const Color(0xFF1E1E1E),
         borderRadius: BorderRadius.circular(12),
         border:
@@ -417,7 +417,7 @@ extension _Widgets2 on _GematriaCalculatorScreenState {
           // Date Picker Card
           Container(
             padding: const EdgeInsets.all(16),
-            decoration: BoxDecoration(
+            decoration: WBBoxDecoration(world: WBWorld.energie, 
               color: const Color(0xFF1E1E1E),
               borderRadius: BorderRadius.circular(12),
               border: Border.all(color: const Color(0xFF673AB7)),
@@ -515,7 +515,7 @@ extension _Widgets2 on _GematriaCalculatorScreenState {
       String calculation) {
     return Container(
       padding: const EdgeInsets.all(20),
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(world: WBWorld.energie, 
         gradient: const LinearGradient(
           colors: [Color(0xFF673AB7), Color(0xFF1E1E1E)],
         ),
@@ -643,7 +643,7 @@ extension _Widgets2 on _GematriaCalculatorScreenState {
             const SizedBox(height: 24),
             Container(
               padding: const EdgeInsets.all(20),
-              decoration: BoxDecoration(
+              decoration: WBBoxDecoration(world: WBWorld.energie, 
                 color: const Color(0xFF1E1E1E),
                 borderRadius: BorderRadius.circular(12),
                 border: Border.all(color: const Color(0xFFFFD700)),
@@ -680,7 +680,7 @@ extension _Widgets2 on _GematriaCalculatorScreenState {
   Widget _buildLexiconCard(int number, String meaning, String icon) {
     return Container(
       padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(world: WBWorld.energie, 
         color: const Color(0xFF1E1E1E),
         borderRadius: BorderRadius.circular(12),
         border:
@@ -809,7 +809,7 @@ extension _Widgets2 on _GematriaCalculatorScreenState {
           // Journal Input Form
           Container(
             padding: const EdgeInsets.all(20),
-            decoration: BoxDecoration(
+            decoration: WBBoxDecoration(world: WBWorld.energie, 
               gradient: const LinearGradient(
                 colors: [Color(0xFF673AB7), Color(0xFF1E1E1E)],
               ),
@@ -911,7 +911,7 @@ extension _Widgets2 on _GematriaCalculatorScreenState {
           if (_journalEntries.isEmpty)
             Container(
               padding: const EdgeInsets.all(32),
-              decoration: BoxDecoration(
+              decoration: WBBoxDecoration(world: WBWorld.energie, 
                 color: const Color(0xFF1E1E1E),
                 borderRadius: BorderRadius.circular(16),
                 border: Border.all(
@@ -956,7 +956,7 @@ extension _Widgets2 on _GematriaCalculatorScreenState {
                 ...(_journalEntries.map((entry) => Container(
                       margin: const EdgeInsets.only(bottom: 12),
                       padding: const EdgeInsets.all(16),
-                      decoration: BoxDecoration(
+                      decoration: WBBoxDecoration(world: WBWorld.energie, 
                         color: const Color(0xFF1E1E1E),
                         borderRadius: BorderRadius.circular(12),
                         border: Border.all(

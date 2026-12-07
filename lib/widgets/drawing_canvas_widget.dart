@@ -1,3 +1,4 @@
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:flutter/material.dart';
 import 'dart:ui' as ui;
 import 'dart:typed_data';
@@ -138,7 +139,7 @@ class _DrawingCanvasWidgetState extends State<DrawingCanvasWidget> {
           // Canvas
           Container(
             height: 300,
-            decoration: BoxDecoration(
+            decoration: WBBoxDecoration(
               color: Colors.black,
               borderRadius: BorderRadius.circular(16),
               border: Border.all(
@@ -272,7 +273,7 @@ class _DrawingCanvasWidgetState extends State<DrawingCanvasWidget> {
                     child: Container(
                       width: 40,
                       height: 40,
-                      decoration: BoxDecoration(
+                      decoration: WBBoxDecoration(
                         color: isSelected
                             ? Colors.blue.withValues(alpha: 0.3)
                             : Colors.white.withValues(alpha: 0.1),

@@ -1,3 +1,4 @@
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:async';
 import 'package:flutter/material.dart';
 // OpenClaw v2.0
@@ -99,7 +100,7 @@ class _ProfileOnboardingScreenState extends State<ProfileOnboardingScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    return WBScaffold(
       backgroundColor: Colors.black,
       // 🔙 Back-Button — vorher fehlte AppBar komplett, User saß fest.
       appBar: AppBar(
@@ -198,7 +199,7 @@ class _ProfileOnboardingScreenState extends State<ProfileOnboardingScreen> {
   Widget _buildInfoCard() {
     return Container(
       padding: const EdgeInsets.all(20),
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(
         gradient: LinearGradient(
           colors: _isMaterie
               ? [
@@ -546,7 +547,7 @@ class _ProfileOnboardingScreenState extends State<ProfileOnboardingScreen> {
       },
       child: Container(
         padding: const EdgeInsets.all(16),
-        decoration: BoxDecoration(
+        decoration: WBBoxDecoration(
           color: Colors.white.withValues(alpha: 0.05),
           borderRadius: BorderRadius.circular(12),
           border: Border.all(

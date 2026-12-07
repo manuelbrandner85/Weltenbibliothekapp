@@ -4,6 +4,7 @@
 /// Zeigt Machtindex-Analysen mit Charts und Statistiken
 library;
 
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:flutter/material.dart';
 import 'package:fl_chart/fl_chart.dart';
 
@@ -353,7 +354,7 @@ class _MachtindexChartWidgetState extends State<MachtindexChartWidget> {
           child: Container(
             margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
             padding: const EdgeInsets.all(16),
-            decoration: BoxDecoration(
+            decoration: WBBoxDecoration(
               color: Colors.black.withValues(alpha: 0.5),
               borderRadius: BorderRadius.circular(12),
               border: Border.all(

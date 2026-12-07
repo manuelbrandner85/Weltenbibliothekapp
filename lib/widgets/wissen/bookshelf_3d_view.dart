@@ -11,6 +11,7 @@
 // - Title text rendered vertically (RotatedBox quarterTurns: 3) along the
 //   leather spine for the classic library look.
 
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:math' as math;
 import 'dart:ui';
 
@@ -408,7 +409,7 @@ class _BookSpineState extends State<_BookSpine>
         return Container(
           width: _width,
           height: _height,
-          decoration: BoxDecoration(
+          decoration: WBBoxDecoration(
             borderRadius: radius,
             // Leather spine gradient.
             gradient: LinearGradient(
@@ -587,7 +588,7 @@ class _DecorativeFillerSpine extends StatelessWidget {
       child: Container(
         width: w,
         height: h,
-        decoration: BoxDecoration(
+        decoration: WBBoxDecoration(
           borderRadius: BorderRadius.circular(3),
           gradient: LinearGradient(
             begin: Alignment.centerLeft,

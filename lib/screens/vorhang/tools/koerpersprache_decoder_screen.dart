@@ -2,6 +2,7 @@
 // Interactive curated catalog of nonverbal signals with categories, search,
 // and a context-based interpretation helper.
 
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
@@ -378,7 +379,7 @@ class _KoerperspracheDecoderScreenState
   @override
   Widget build(BuildContext context) {
     final filtered = _filtered;
-    return Scaffold(
+    return WBScaffold(world: WBWorld.vorhang, 
       backgroundColor: _kBg,
       appBar: WBGlassAppBar(
         world: WBWorld.vorhang,
@@ -411,7 +412,7 @@ class _KoerperspracheDecoderScreenState
     return Container(
       margin: const EdgeInsets.fromLTRB(16, 12, 16, 0),
       padding: const EdgeInsets.all(14),
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(world: WBWorld.vorhang, 
         borderRadius: BorderRadius.circular(14),
         gradient: LinearGradient(
           begin: Alignment.topLeft,
@@ -565,7 +566,7 @@ class _KoerperspracheDecoderScreenState
         borderRadius: BorderRadius.circular(14),
         child: Container(
           padding: const EdgeInsets.all(14),
-          decoration: BoxDecoration(
+          decoration: WBBoxDecoration(world: WBWorld.vorhang, 
             borderRadius: BorderRadius.circular(14),
             gradient: LinearGradient(
               begin: Alignment.topLeft,
@@ -818,7 +819,7 @@ class _SignalDetailSheet extends StatelessWidget {
   }) =>
       Container(
         padding: const EdgeInsets.all(14),
-        decoration: BoxDecoration(
+        decoration: WBBoxDecoration(world: WBWorld.vorhang, 
           borderRadius: BorderRadius.circular(12),
           color: color.withValues(alpha: 0.08),
           border: Border.all(color: color.withValues(alpha: 0.35)),

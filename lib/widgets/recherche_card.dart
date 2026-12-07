@@ -5,6 +5,7 @@
 /// search; swipe-left dismisses (delete).
 library;
 
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:flutter/material.dart';
 
 import '../models/search_history.dart';
@@ -330,7 +331,7 @@ class _DetailSheet extends StatelessWidget {
                       Container(
                         width: double.infinity,
                         padding: const EdgeInsets.all(12),
-                        decoration: BoxDecoration(
+                        decoration: WBBoxDecoration(
                           color: _kBg,
                           borderRadius: BorderRadius.circular(10),
                           border: Border.all(

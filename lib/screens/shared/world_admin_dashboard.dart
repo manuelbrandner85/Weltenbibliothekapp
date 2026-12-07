@@ -1,3 +1,4 @@
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:async';
 import 'dart:convert';
 import 'dart:ui' show ImageFilter;
@@ -336,7 +337,7 @@ class _WorldAdminDashboardState extends ConsumerState<WorldAdminDashboard>
     // below). The legacy TabBar/TabController wiring is intentionally no longer
     // built here; _availableTabs/_ensureTabController/_buildTabBody remain in
     // the file (unused by build) to avoid touching unrelated references.
-    return Scaffold(
+    return WBScaffold(
       backgroundColor: const Color(0xFF0A0A0A),
       appBar: WBGlassAppBar(
         world: WBWorld.neutral,
@@ -371,7 +372,7 @@ class _WorldAdminDashboardState extends ConsumerState<WorldAdminDashboard>
           Container(
             margin: const EdgeInsets.symmetric(vertical: 10, horizontal: 2),
             padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-            decoration: BoxDecoration(
+            decoration: WBBoxDecoration(
               color: admin.backendVerified
                   ? Colors.green.withValues(alpha: 0.15)
                   : Colors.orange.withValues(alpha: 0.15),
@@ -599,7 +600,7 @@ class _WorldAdminDashboardState extends ConsumerState<WorldAdminDashboard>
     }
   }
 
-  Widget _loadingScaffold() => Scaffold(
+  Widget _loadingScaffold() => WBScaffold(
         backgroundColor: const Color(0xFF08080F),
         body: Center(
           child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
@@ -621,7 +622,7 @@ class _WorldAdminDashboardState extends ConsumerState<WorldAdminDashboard>
         ),
       );
 
-  Widget _accessDeniedScaffold({String? reason}) => Scaffold(
+  Widget _accessDeniedScaffold({String? reason}) => WBScaffold(
         backgroundColor: const Color(0xFF08080F),
         appBar: WBGlassAppBar(
           world: WBWorld.neutral,

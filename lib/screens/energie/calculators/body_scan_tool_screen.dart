@@ -1,3 +1,4 @@
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
@@ -62,7 +63,7 @@ class _BodyScanToolScreenState extends State<BodyScanToolScreen>
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    return WBScaffold(world: WBWorld.energie, 
       backgroundColor: const Color(0xFF06040F),
       appBar: AppBar(
         backgroundColor: Colors.white.withValues(alpha: 0.05),
@@ -250,7 +251,7 @@ class _ScanTabState extends State<_ScanTab> {
                       _parseColor(first['chakra_color'] as String?);
                   return Container(
                     margin: const EdgeInsets.only(bottom: 8),
-                    decoration: BoxDecoration(
+                    decoration: WBBoxDecoration(world: WBWorld.energie, 
                       color: Colors.white.withValues(alpha: 0.05),
                       borderRadius: BorderRadius.circular(12),
                       border:
@@ -422,7 +423,7 @@ class _ScanTabState extends State<_ScanTab> {
           borderRadius: BorderRadius.vertical(top: Radius.circular(20))),
       builder: (sheetCtx) => StatefulBuilder(
         builder: (sheetCtx2, setSheet) => Container(
-          decoration: BoxDecoration(
+          decoration: WBBoxDecoration(world: WBWorld.energie, 
             color: const Color(0xFF0D0A1A),
             borderRadius: const BorderRadius.vertical(top: Radius.circular(20)),
             border: Border.all(color: _kPink.withValues(alpha: 0.3), width: 1),
@@ -617,7 +618,7 @@ class _PrimaryChakraCard extends StatelessWidget {
     final color = Color(int.parse('FF$cleaned', radix: 16));
     return Container(
       padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(world: WBWorld.energie, 
         gradient: LinearGradient(
           colors: [
             color.withValues(alpha: 0.25),
@@ -830,7 +831,7 @@ class _HistoryTabState extends State<_HistoryTab> {
           return Container(
             margin: const EdgeInsets.only(bottom: 8),
             padding: const EdgeInsets.all(14),
-            decoration: BoxDecoration(
+            decoration: WBBoxDecoration(world: WBWorld.energie, 
               color: Colors.white.withValues(alpha: 0.05),
               borderRadius: BorderRadius.circular(12),
               border: Border.all(color: color.withValues(alpha: 0.3)),
@@ -874,7 +875,7 @@ class _HistoryTabState extends State<_HistoryTab> {
                   const SizedBox(height: 8),
                   Container(
                     padding: const EdgeInsets.all(10),
-                    decoration: BoxDecoration(
+                    decoration: WBBoxDecoration(world: WBWorld.energie, 
                         color: Colors.white.withValues(alpha: 0.05),
                         borderRadius: BorderRadius.circular(8),
                         border: Border.all(
@@ -1029,7 +1030,7 @@ class _InfoTab extends StatelessWidget {
         final color = _parseColor(c['color'] as String);
         return Container(
           margin: const EdgeInsets.only(bottom: 10),
-          decoration: BoxDecoration(
+          decoration: WBBoxDecoration(world: WBWorld.energie, 
             color: Colors.white.withValues(alpha: 0.05),
             borderRadius: BorderRadius.circular(14),
             border: Border.all(color: color.withValues(alpha: 0.4)),
@@ -1144,7 +1145,7 @@ class _InfoBlock extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       padding: const EdgeInsets.all(10),
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(world: WBWorld.energie, 
           color: color.withValues(alpha: 0.07),
           borderRadius: BorderRadius.circular(10),
           border: Border.all(color: color.withValues(alpha: 0.4))),

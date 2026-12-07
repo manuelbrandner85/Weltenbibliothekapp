@@ -1,3 +1,4 @@
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:flutter/material.dart';
 import '../screens/shared/profile_editor_screen.dart';
 
@@ -38,7 +39,7 @@ class ProfileRequiredWidget extends StatelessWidget {
       child: Container(
         margin: const EdgeInsets.all(24),
         padding: const EdgeInsets.all(28),
-        decoration: BoxDecoration(
+        decoration: WBBoxDecoration(
           gradient: LinearGradient(
             colors: [
               primaryColor.withValues(alpha: 0.1),

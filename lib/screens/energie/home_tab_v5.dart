@@ -1,3 +1,4 @@
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:async';
 import 'dart:math' as math;
 import '../../widgets/cinematic/wb_adaptive_backdrop.dart';
@@ -487,7 +488,7 @@ class _EnergieHomeTabV5State extends State<EnergieHomeTabV5>
           onTap: _openSpiritTab,
           child: Container(
             padding: const EdgeInsets.all(16),
-            decoration: BoxDecoration(
+            decoration: WBBoxDecoration(world: WBWorld.energie, 
               gradient: LinearGradient(
                 begin: Alignment.topLeft,
                 end: Alignment.bottomRight,
@@ -596,7 +597,7 @@ class _EnergieHomeTabV5State extends State<EnergieHomeTabV5>
             letterSpacing: 0.1,
             height: 1.25,
           ),
-          child: Scaffold(
+          child: WBScaffold(world: WBWorld.energie, 
             backgroundColor: Colors.transparent,
             body: Column(
               children: [
@@ -873,7 +874,7 @@ class _EnergieHomeTabV5State extends State<EnergieHomeTabV5>
         child: Container(
           width: 44,
           height: 44,
-          decoration: BoxDecoration(
+          decoration: WBBoxDecoration(world: WBWorld.energie, 
             color: _worldSubscribed
                 ? _purple.withValues(alpha: 0.2)
                 : Colors.white.withValues(alpha: 0.17),
@@ -906,7 +907,7 @@ class _EnergieHomeTabV5State extends State<EnergieHomeTabV5>
           Container(
             width: 44,
             height: 44,
-            decoration: BoxDecoration(
+            decoration: WBBoxDecoration(world: WBWorld.energie, 
               color: Colors.white.withValues(alpha: 0.17),
               borderRadius: BorderRadius.circular(14),
               border: Border.all(color: Colors.white.withValues(alpha: 0.30)),
@@ -950,7 +951,7 @@ class _EnergieHomeTabV5State extends State<EnergieHomeTabV5>
       child: Container(
         height: 46,
         padding: const EdgeInsets.symmetric(horizontal: 14),
-        decoration: BoxDecoration(
+        decoration: WBBoxDecoration(world: WBWorld.energie, 
           color: Colors.white.withValues(alpha: 0.15),
           borderRadius: BorderRadius.circular(14),
           border: Border.all(color: Colors.white.withValues(alpha: 0.26)),
@@ -974,7 +975,7 @@ class _EnergieHomeTabV5State extends State<EnergieHomeTabV5>
             ),
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-              decoration: BoxDecoration(
+              decoration: WBBoxDecoration(world: WBWorld.energie, 
                 color: _purple.withValues(alpha: 0.18),
                 borderRadius: BorderRadius.circular(8),
                 border: Border.all(color: _purple.withValues(alpha: 0.3)),
@@ -1007,7 +1008,7 @@ class _EnergieHomeTabV5State extends State<EnergieHomeTabV5>
                     animation: _auraCtrl,
                     builder: (_, __) => Container(
                       padding: const EdgeInsets.all(16),
-                      decoration: BoxDecoration(
+                      decoration: WBBoxDecoration(world: WBWorld.energie, 
                         gradient: LinearGradient(
                           begin: Alignment.topLeft,
                           end: Alignment.bottomRight,
@@ -1129,7 +1130,7 @@ class _EnergieHomeTabV5State extends State<EnergieHomeTabV5>
       animation: _auraCtrl,
       builder: (_, __) => Container(
         padding: const EdgeInsets.all(14),
-        decoration: BoxDecoration(
+        decoration: WBBoxDecoration(world: WBWorld.energie, 
           gradient: LinearGradient(
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
@@ -1251,7 +1252,7 @@ class _EnergieHomeTabV5State extends State<EnergieHomeTabV5>
     final moon = _moonPhaseData ?? _freeApi.calcMoonPhase();
     return Container(
       padding: const EdgeInsets.all(14),
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(world: WBWorld.energie, 
         color: _card,
         borderRadius: BorderRadius.circular(16),
         border: Border.all(color: _purpleL.withValues(alpha: 0.15)),
@@ -1297,7 +1298,7 @@ class _EnergieHomeTabV5State extends State<EnergieHomeTabV5>
   Widget _buildSunCard() {
     return Container(
       padding: const EdgeInsets.all(14),
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(world: WBWorld.energie, 
         color: _card,
         borderRadius: BorderRadius.circular(16),
         border: Border.all(color: _gold.withValues(alpha: 0.2)),
@@ -1370,7 +1371,7 @@ class _EnergieHomeTabV5State extends State<EnergieHomeTabV5>
       animation: _auraCtrl,
       builder: (_, __) => Container(
         padding: const EdgeInsets.all(14),
-        decoration: BoxDecoration(
+        decoration: WBBoxDecoration(world: WBWorld.energie, 
           gradient: LinearGradient(
             colors: [
               Colors.orange.withValues(alpha: 0.12 + _auraCtrl.value * 0.06),
@@ -1465,7 +1466,7 @@ class _EnergieHomeTabV5State extends State<EnergieHomeTabV5>
             animation: _auraCtrl,
             builder: (_, __) => Container(
               padding: const EdgeInsets.all(16),
-              decoration: BoxDecoration(
+              decoration: WBBoxDecoration(world: WBWorld.energie, 
                 gradient: LinearGradient(
                   begin: Alignment.topLeft,
                   end: Alignment.bottomRight,
@@ -1620,7 +1621,7 @@ class _EnergieHomeTabV5State extends State<EnergieHomeTabV5>
           child: Container(
             margin: const EdgeInsets.fromLTRB(16, 14, 16, 0),
             padding: const EdgeInsets.symmetric(vertical: 14),
-            decoration: BoxDecoration(
+            decoration: WBBoxDecoration(world: WBWorld.energie, 
               color: _cardB,
               borderRadius: BorderRadius.circular(20),
               border: Border.all(color: Colors.white.withValues(alpha: 0.05)),
@@ -1707,7 +1708,7 @@ class _EnergieHomeTabV5State extends State<EnergieHomeTabV5>
           ),
           child: Container(
             padding: const EdgeInsets.all(14),
-            decoration: BoxDecoration(
+            decoration: WBBoxDecoration(world: WBWorld.energie, 
               gradient: LinearGradient(
                 begin: Alignment.topLeft,
                 end: Alignment.bottomRight,
@@ -1773,7 +1774,7 @@ class _EnergieHomeTabV5State extends State<EnergieHomeTabV5>
                                 horizontal: 6,
                                 vertical: 1,
                               ),
-                              decoration: BoxDecoration(
+                              decoration: WBBoxDecoration(world: WBWorld.energie, 
                                 color: Colors.orange.withValues(alpha: 0.2),
                                 borderRadius: BorderRadius.circular(10),
                                 border: Border.all(
@@ -2337,7 +2338,7 @@ class _EnergieHomeTabV5State extends State<EnergieHomeTabV5>
                   horizontal: 12,
                   vertical: 6,
                 ),
-                decoration: BoxDecoration(
+                decoration: WBBoxDecoration(world: WBWorld.energie, 
                   color: _purple.withValues(alpha: 0.1),
                   borderRadius: BorderRadius.circular(20),
                   border: Border.all(color: _purple.withValues(alpha: 0.3)),
@@ -2421,7 +2422,7 @@ class _EnergieHomeTabV5State extends State<EnergieHomeTabV5>
                             horizontal: 12,
                             vertical: 6,
                           ),
-                          decoration: BoxDecoration(
+                          decoration: WBBoxDecoration(world: WBWorld.energie, 
                             color: Colors.white.withValues(alpha: 0.06),
                             borderRadius: BorderRadius.circular(18),
                             border: Border.all(
@@ -2511,7 +2512,7 @@ class _EnergieHomeTabV5State extends State<EnergieHomeTabV5>
                   horizontal: 16,
                   vertical: 10,
                 ),
-                decoration: BoxDecoration(
+                decoration: WBBoxDecoration(world: WBWorld.energie, 
                   color: c.withValues(alpha: 0.1),
                   borderRadius: BorderRadius.circular(22),
                   border: Border.all(color: c.withValues(alpha: 0.3)),
@@ -2558,7 +2559,7 @@ class _EnergieHomeTabV5State extends State<EnergieHomeTabV5>
           child: Container(
             margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
             padding: const EdgeInsets.all(28),
-            decoration: BoxDecoration(
+            decoration: WBBoxDecoration(world: WBWorld.energie, 
               color: _card,
               borderRadius: BorderRadius.circular(18),
               border: Border.all(color: _purple.withValues(alpha: 0.15)),
@@ -2637,7 +2638,7 @@ class _EnergieHomeTabV5State extends State<EnergieHomeTabV5>
             animation: _auraCtrl,
             builder: (_, __) => Container(
               padding: const EdgeInsets.all(20),
-              decoration: BoxDecoration(
+              decoration: WBBoxDecoration(world: WBWorld.energie, 
                 gradient: LinearGradient(
                   begin: Alignment.topLeft,
                   end: Alignment.bottomRight,
@@ -2692,7 +2693,7 @@ class _EnergieHomeTabV5State extends State<EnergieHomeTabV5>
                       horizontal: 14,
                       vertical: 9,
                     ),
-                    decoration: BoxDecoration(
+                    decoration: WBBoxDecoration(world: WBWorld.energie, 
                       color: Colors.white.withValues(alpha: 0.12),
                       borderRadius: BorderRadius.circular(12),
                       border: Border.all(

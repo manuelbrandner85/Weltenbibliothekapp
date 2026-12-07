@@ -1,3 +1,4 @@
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:math' as math;
 import 'dart:ui';
 import 'package:flutter/material.dart';
@@ -168,7 +169,7 @@ class _UnifiedKnowledgeTabState extends State<UnifiedKnowledgeTab>
   Widget build(BuildContext context) {
     if (_isLoading) return _buildSkeleton();
 
-    return Scaffold(
+    return WBScaffold(
       backgroundColor: const Color(0xFF0A0A0A),
       body: Column(
         children: [
@@ -355,7 +356,7 @@ class _UnifiedKnowledgeTabState extends State<UnifiedKnowledgeTab>
                 curve: Curves.easeOutCubic,
                 margin: const EdgeInsets.symmetric(horizontal: 3),
                 padding: const EdgeInsets.symmetric(vertical: 9),
-                decoration: BoxDecoration(
+                decoration: WBBoxDecoration(
                   borderRadius: BorderRadius.circular(12),
                   color: active
                       ? _primary.withValues(alpha: 0.18)
@@ -463,7 +464,7 @@ class _UnifiedKnowledgeTabState extends State<UnifiedKnowledgeTab>
             child: AnimatedContainer(
               duration: const Duration(milliseconds: 200),
               padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 7),
-              decoration: BoxDecoration(
+              decoration: WBBoxDecoration(
                 borderRadius: BorderRadius.circular(22),
                 color: active
                     ? _primary.withValues(alpha: 0.20)
@@ -654,7 +655,7 @@ class _UnifiedKnowledgeTabState extends State<UnifiedKnowledgeTab>
             child: Container(
               width: 168,
               padding: const EdgeInsets.all(14),
-              decoration: BoxDecoration(
+              decoration: WBBoxDecoration(
                 borderRadius: BorderRadius.circular(16),
                 color: const Color(0xFF0B0D1A),
                 border: Border.all(color: _primary.withValues(alpha: 0.3)),
@@ -740,7 +741,7 @@ class _UnifiedKnowledgeTabState extends State<UnifiedKnowledgeTab>
             },
             child: Container(
               width: 168,
-              decoration: BoxDecoration(
+              decoration: WBBoxDecoration(
                 borderRadius: BorderRadius.circular(16),
                 color: const Color(0xFF0B0D1A),
                 border: Border.all(color: _primary.withValues(alpha: 0.3)),
@@ -851,7 +852,7 @@ class _UnifiedKnowledgeTabState extends State<UnifiedKnowledgeTab>
       },
       child: Container(
         width: 100,
-        decoration: BoxDecoration(
+        decoration: WBBoxDecoration(
           borderRadius: BorderRadius.circular(16),
           color: const Color(0xFF0B0D1A),
           border: Border.all(color: _primary.withValues(alpha: 0.3)),
@@ -1030,7 +1031,7 @@ class _UnifiedKnowledgeTabState extends State<UnifiedKnowledgeTab>
   }
 
   Widget _buildSkeleton() {
-    return Scaffold(
+    return WBScaffold(
       backgroundColor: _deep,
       body: Column(children: [
         SizedBox(
@@ -1078,7 +1079,7 @@ class _FeaturedCard extends StatelessWidget {
       onTap: onTap,
       child: Container(
         width: 210,
-        decoration: BoxDecoration(
+        decoration: WBBoxDecoration(
           borderRadius: BorderRadius.circular(18),
           gradient: LinearGradient(
             begin: Alignment.topLeft,
@@ -1120,7 +1121,7 @@ class _FeaturedCard extends StatelessWidget {
               // Category chip
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 3),
-                decoration: BoxDecoration(
+                decoration: WBBoxDecoration(
                   color: catColor.withValues(alpha: 0.16),
                   borderRadius: BorderRadius.circular(8),
                   border: Border.all(color: catColor.withValues(alpha: 0.45)),
@@ -1183,7 +1184,7 @@ class _CinematicCard extends StatelessWidget {
     return GestureDetector(
       onTap: onTap,
       child: Container(
-        decoration: BoxDecoration(
+        decoration: WBBoxDecoration(
           borderRadius: BorderRadius.circular(16),
           color: const Color(0xFF0B0D1A),
           border: Border(left: BorderSide(color: catColor, width: 3)),
@@ -1221,7 +1222,7 @@ class _CinematicCard extends StatelessWidget {
                 Container(
                   padding:
                       const EdgeInsets.symmetric(horizontal: 7, vertical: 3),
-                  decoration: BoxDecoration(
+                  decoration: WBBoxDecoration(
                     color: catColor.withValues(alpha: 0.14),
                     borderRadius: BorderRadius.circular(7),
                     border: Border.all(color: catColor.withValues(alpha: 0.40)),
@@ -1297,7 +1298,7 @@ class _CinematicCard extends StatelessWidget {
                     .map((t) => Container(
                           padding: const EdgeInsets.symmetric(
                               horizontal: 5, vertical: 2),
-                          decoration: BoxDecoration(
+                          decoration: WBBoxDecoration(
                             color: Colors.white.withValues(alpha: 0.05),
                             borderRadius: BorderRadius.circular(5),
                             border: Border.all(
@@ -1344,7 +1345,7 @@ class _ListCard extends StatelessWidget {
           filter: ImageFilter.blur(sigmaX: 12, sigmaY: 12),
           child: Container(
             padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
-            decoration: BoxDecoration(
+            decoration: WBBoxDecoration(
               color: const Color(0xFF0C0E1C),
               borderRadius: BorderRadius.circular(14),
               border: Border(left: BorderSide(color: catColor, width: 3)),
@@ -1424,7 +1425,7 @@ class _StatPill extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 4),
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(
         color: color.withValues(alpha: 0.12),
         borderRadius: BorderRadius.circular(20),
         border: Border.all(color: color.withValues(alpha: 0.35)),
@@ -1702,7 +1703,7 @@ class _KnowledgeDetailScreenState extends State<KnowledgeDetailScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    return WBScaffold(
       backgroundColor: const Color(0xFF050310),
       appBar: WBGlassAppBar(
         world: WBWorld.neutral,
@@ -1781,7 +1782,7 @@ class _ViewModeChip extends StatelessWidget {
         child: AnimatedContainer(
           duration: const Duration(milliseconds: 200),
           padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-          decoration: BoxDecoration(
+          decoration: WBBoxDecoration(
             color: selected
                 ? primary.withValues(alpha: 0.25)
                 : Colors.white.withValues(alpha: 0.04),

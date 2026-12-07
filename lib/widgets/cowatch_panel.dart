@@ -5,6 +5,7 @@
 /// Alle anderen Teilnehmer empfangen Sync-Events und folgen automatisch.
 library;
 
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:async';
 import 'package:flutter/foundation.dart' show kDebugMode, debugPrint;
 import 'dart:ui';
@@ -157,7 +158,7 @@ class _CoWatchPanelState extends State<CoWatchPanel> {
       child: BackdropFilter(
         filter: ImageFilter.blur(sigmaX: 10, sigmaY: 10),
         child: Container(
-          decoration: BoxDecoration(
+          decoration: WBBoxDecoration(
             color: Colors.black.withValues(alpha: 0.92),
             borderRadius: BorderRadius.circular(16),
             border: Border.all(color: accent.withValues(alpha: 0.3), width: 1),
@@ -679,7 +680,7 @@ class _SearchResultTile extends StatelessWidget {
       borderRadius: BorderRadius.circular(10),
       child: Container(
         padding: const EdgeInsets.all(8),
-        decoration: BoxDecoration(
+        decoration: WBBoxDecoration(
           color: Colors.white.withValues(alpha: 0.04),
           borderRadius: BorderRadius.circular(10),
           border: Border.all(color: Colors.white.withValues(alpha: 0.06)),

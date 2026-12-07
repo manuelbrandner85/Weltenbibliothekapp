@@ -4,6 +4,7 @@
 // Physisch (23d) · Emotional (28d) · Intellektuell (33d). Klassische
 // Biorhythmus-Theorie (Fliess/Swoboda) — Score basiert auf Sinus-Phase.
 
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
@@ -61,7 +62,7 @@ class _BiorhythmCompatibilityScreenState
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    return WBScaffold(world: WBWorld.energie, 
       backgroundColor: _bg,
       appBar: AppBar(
         backgroundColor: _accent,
@@ -106,7 +107,7 @@ class _BiorhythmCompatibilityScreenState
       onTap: onTap,
       child: Container(
         padding: const EdgeInsets.all(14),
-        decoration: BoxDecoration(
+        decoration: WBBoxDecoration(world: WBWorld.energie, 
           color: _surface,
           borderRadius: BorderRadius.circular(14),
           border: Border.all(color: _accent.withValues(alpha: 0.3)),
@@ -204,7 +205,7 @@ class _BiorhythmCompatibilityScreenState
         const SizedBox(height: 18),
         Container(
           padding: const EdgeInsets.all(14),
-          decoration: BoxDecoration(
+          decoration: WBBoxDecoration(world: WBWorld.energie, 
             color: _surface,
             borderRadius: BorderRadius.circular(12),
             border: Border.all(color: Colors.white.withValues(alpha: 0.1)),
@@ -223,7 +224,7 @@ class _BiorhythmCompatibilityScreenState
   Widget _cycleCard(String title, String desc, double a, double b, int score) {
     return Container(
       padding: const EdgeInsets.all(14),
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(world: WBWorld.energie, 
         color: _surface,
         borderRadius: BorderRadius.circular(14),
         border: Border.all(color: _accent.withValues(alpha: 0.3)),

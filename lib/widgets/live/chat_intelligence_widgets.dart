@@ -10,6 +10,7 @@
 /// Bewusst in EINER Datei damit der Import in den Chat-Screens schlank bleibt.
 library;
 
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:async';
 import 'dart:convert';
 import 'dart:ui';
@@ -370,7 +371,7 @@ class _CatchupCardState extends State<CatchupCard>
             child: BackdropFilter(
               filter: ImageFilter.blur(sigmaX: 14, sigmaY: 14),
               child: Container(
-                decoration: BoxDecoration(
+                decoration: WBBoxDecoration(
                   color: Colors.black.withValues(alpha: 0.42),
                   borderRadius: BorderRadius.circular(18),
                   border: Border.all(
@@ -465,7 +466,7 @@ class _CatchupCardState extends State<CatchupCard>
                       const SizedBox(height: 6),
                       Container(
                         padding: const EdgeInsets.all(12),
-                        decoration: BoxDecoration(
+                        decoration: WBBoxDecoration(
                           color: accent.withValues(alpha: 0.12),
                           borderRadius: BorderRadius.circular(12),
                           border: Border.all(
@@ -666,7 +667,7 @@ class _TopicChip extends StatelessWidget {
             borderRadius: BorderRadius.circular(20),
             child: Container(
               padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-              decoration: BoxDecoration(
+              decoration: WBBoxDecoration(
                 color: Colors.white.withValues(alpha: 0.08),
                 borderRadius: BorderRadius.circular(20),
                 border: Border.all(

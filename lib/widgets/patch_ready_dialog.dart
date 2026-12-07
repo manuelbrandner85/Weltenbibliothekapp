@@ -11,6 +11,7 @@
 //   - "Später"-TextButton erlaubt Schließen ohne Restart
 //   - barrierDismissible:false + PopScope canPop:false → User muss aktiv entscheiden
 
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:io' if (dart.library.html) '../stubs/dart_io_stub.dart';
 
 import 'package:flutter/foundation.dart' show kIsWeb;
@@ -140,7 +141,7 @@ class _PatchReadyDialogState extends State<PatchReadyDialog> {
                   padding: const EdgeInsets.only(top: 18),
                   child: Container(
                     padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
-                    decoration: BoxDecoration(
+                    decoration: WBBoxDecoration(
                       color: const Color(0xFF00E5FF).withValues(alpha: 0.06),
                       borderRadius: BorderRadius.circular(14),
                       border: Border.all(
@@ -194,7 +195,7 @@ class _PatchReadyDialogState extends State<PatchReadyDialog> {
                 child: Container(
                   padding:
                       const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
-                  decoration: BoxDecoration(
+                  decoration: WBBoxDecoration(
                     color: const Color(0xFF00E5FF).withValues(alpha: 0.12),
                     borderRadius: BorderRadius.circular(20),
                     border: Border.all(
@@ -368,7 +369,7 @@ class _ChangelogSkeleton extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       padding: const EdgeInsets.all(14),
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(
         color: const Color(0xFF00E5FF).withValues(alpha: 0.07),
         borderRadius: BorderRadius.circular(12),
         border:
