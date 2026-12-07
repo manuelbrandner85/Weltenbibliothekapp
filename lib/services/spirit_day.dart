@@ -61,7 +61,7 @@ const _majorSteps = [
   'Verzichte bis morgen auf eine Gewohnheit, die dich festhält.',
   'Schreib auf, was nach einem Umbruch in deinem Leben besser wurde.',
   'Schreib einen Wunsch auf und einen kleinen Schritt dorthin.',
-  'Prüf eine Sorge: Was weißt du sicher, was vermutest du nur?',
+  'Schreib zu einer Sorge auf, was du sicher weißt und was du nur vermutest.',
   'Geh zehn Minuten ins Tageslicht und nimm jemanden mit.',
   'Verzeih dir einen Fehler und schreib auf, was du daraus gelernt hast.',
   'Feiere etwas, das du geschafft hast, mit einer kleinen Belohnung.',
