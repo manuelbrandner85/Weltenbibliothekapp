@@ -45,9 +45,11 @@ binding = "AI"
 binding     = "R2_BUCKET"
 bucket_name = "weltenbibliothek-media"
 
-# Uploads per IP address and minute
-[[ratelimits]]
+# Uploads per IP address and minute. The deploy uses Wrangler 3, which does not
+# know [[ratelimits]].
+[[unsafe.bindings]]
 name         = "UPLOAD_LIMITER"
+type         = "ratelimit"
 namespace_id = "1001"
 simple       = { limit = 10, period = 60 }
 

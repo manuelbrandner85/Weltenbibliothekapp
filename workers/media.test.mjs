@@ -1,11 +1,13 @@
 // Run: node --test workers/media.test.mjs
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { USER_QUOTA_BYTES, detectType, handleUpload, serveMedia } from './media.mjs';
+import { USER_QUOTA_BYTES, detectType, handleUpload, rateLimitKey, serveMedia } from './media.mjs';
 
 const USER = { role: 'authenticated', sub: '11111111-2222-3333-4444-555555555555' };
 const PNG = Buffer.from('\x89PNG\r\n\x1a\nrest-of-file', 'latin1');
 const M4A = Buffer.from('\0\0\0\x18ftypisomrest-of-file', 'latin1');
+
+const limit = (success) => ({ limit: async () => ({ success }) });
 
 function fakeBucket(stored = []) {
   return {
@@ -17,7 +19,7 @@ function fakeBucket(stored = []) {
   };
 }
 
-async function upload(bytes, { bucket = fakeBucket(), user = USER, folder = 'media', length, limiter } = {}) {
+async function upload(bytes, { bucket = fakeBucket(), user = USER, folder = 'media', length, limiter = limit(true) } = {}) {
   const form = new FormData();
   form.set('file', new Blob([bytes]), '../../evil.html');
   const raw = new Response(form);
@@ -57,7 +59,8 @@ test('rejects bad uploads without storing anything', async () => {
     [415, Buffer.from('<html><script>alert(1)</script>'), {}],
     [415, PNG, { folder: 'voice' }],
     [429, PNG, { bucket: full }],
-    [429, PNG, { limiter: { limit: async () => ({ success: false }) } }],
+    [429, PNG, { limiter: limit(false) }],
+    [503, PNG, { limiter: null }],
     [503, PNG, { bucket: null }],
   ];
   for (const [expected, bytes, options] of cases) {
@@ -65,6 +68,12 @@ test('rejects bad uploads without storing anything', async () => {
     assert.equal(status, expected);
     assert.equal(bucket?.puts.length ?? 0, 0);
   }
+});
+
+test('groups IPv6 addresses by network', () => {
+  assert.equal(rateLimitKey('203.0.113.7'), '203.0.113.7');
+  assert.equal(rateLimitKey('2001:db8:1:2:3:4:5:6'), '2001:db8:1:2');
+  assert.equal(rateLimitKey('2001:db8::6'), '2001:db8:0:0');
 });
 
 test('does not treat HEIC photos as video', () => {

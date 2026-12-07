@@ -46,6 +46,14 @@ export function detectType(bytes, voice = false) {
   return null;
 }
 
+/** One IPv6 connection owns a whole /64 network, so use only that part. */
+export function rateLimitKey(ip) {
+  if (!ip.includes(':')) return ip;
+  const [head, tail] = ip.split('::').map((part) => (part ? part.split(':') : []));
+  const gap = tail ? Array(8 - head.length - tail.length).fill('0') : [];
+  return [...head, ...gap, ...(tail || [])].slice(0, 4).join(':');
+}
+
 async function assertQuota(bucket, prefix, size) {
   const stored = await bucket.list({ prefix });
   const used = stored.objects.reduce((sum, object) => sum + object.size, 0);
@@ -70,8 +78,9 @@ async function storeUpload(request, bucket, user, folder, limiter) {
     throw new UploadError('Anmeldung erforderlich. Bitte App aktualisieren oder neu starten.', 401);
   }
   // Anonymous accounts are free to create, so the user quota alone is no cap.
-  const ip = request.headers.get('CF-Connecting-IP') || 'unknown';
-  if (limiter && !(await limiter.limit({ key: ip })).success) {
+  if (!limiter) throw new UploadError('Upload-Limit nicht konfiguriert', 503);
+  const key = rateLimitKey(request.headers.get('CF-Connecting-IP') || 'unknown');
+  if (!(await limiter.limit({ key })).success) {
     throw new UploadError('Zu viele Uploads. Bitte kurz warten.', 429);
   }
   const voice = folder === 'voice';
@@ -91,9 +100,9 @@ async function storeUpload(request, bucket, user, folder, limiter) {
 
   const prefix = `${folder}/${user.sub}/`;
   await assertQuota(bucket, prefix, file.size);
-  const key = `${prefix}${crypto.randomUUID()}.${type.ext}`;
-  await bucket.put(key, file.stream(), { httpMetadata: { contentType: type.mime } });
-  return key;
+  const objectKey = `${prefix}${crypto.randomUUID()}.${type.ext}`;
+  await bucket.put(objectKey, file.stream(), { httpMetadata: { contentType: type.mime } });
+  return objectKey;
 }
 
 /** Runs an upload and maps the result to { status, body }. */
