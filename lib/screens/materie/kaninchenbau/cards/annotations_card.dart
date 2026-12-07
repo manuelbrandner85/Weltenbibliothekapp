@@ -9,6 +9,7 @@ import 'package:flutter/services.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../services/saved_threads_service.dart';
 import '../widgets/kb_design.dart';
+import '../../../../widgets/wb_empty_text.dart';
 
 class AnnotationsCard extends StatefulWidget {
   final String topic;
@@ -113,7 +114,7 @@ class _AnnotationsCardState extends State<AnnotationsCard> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
-            Text(
+            WBEmptyText(
               'Noch keine Hinweise zu diesem Thema.',
               style: TextStyle(color: Colors.white.withValues(alpha: 0.45)),
             ),

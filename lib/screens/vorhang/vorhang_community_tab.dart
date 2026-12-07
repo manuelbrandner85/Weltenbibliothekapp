@@ -6,6 +6,7 @@ import '../../models/community_post.dart';
 import '../../services/community_service.dart';
 import '../../widgets/community_actions_bar.dart';
 import '../../widgets/wb_skeleton.dart';
+import '../../widgets/wb_empty_text.dart';
 import 'vorhang_live_chat_screen.dart'; // 💬 LIVE-CHAT INTEGRATION
 
 /// Community-Tab der VORHANG-Welt.
@@ -249,7 +250,7 @@ class _VorhangCommunityTabState extends State<VorhangCommunityTab> {
                       Icon(Icons.article_outlined,
                           size: 48, color: _gold.withValues(alpha: 0.4)),
                       const SizedBox(height: 12),
-                      const Text(
+                      const WBEmptyText(
                         'Noch keine Posts — sei der Erste!',
                         style: TextStyle(color: Colors.white70),
                       ),

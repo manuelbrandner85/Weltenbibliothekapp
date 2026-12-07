@@ -9,6 +9,7 @@ import '../../services/ursprung_timeline_service.dart';
 import '../../services/haptic_service.dart';
 
 import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
+import '../../widgets/wb_empty_text.dart';
 
 class UrsprungTimelineScreen extends StatefulWidget {
   const UrsprungTimelineScreen({super.key});
@@ -159,7 +160,7 @@ class _UrsprungTimelineScreenState extends State<UrsprungTimelineScreen> {
     final items = _filtered;
     if (items.isEmpty) {
       return Center(
-        child: Text(
+        child: WBEmptyText(
           'Keine Eintraege gefunden.',
           style: TextStyle(color: Colors.white.withValues(alpha: 0.6)),
         ),

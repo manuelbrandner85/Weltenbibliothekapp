@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
+import '../../widgets/wb_empty_text.dart';
 
 class UrsprungChatTab extends StatefulWidget {
   const UrsprungChatTab({super.key});
@@ -191,7 +192,7 @@ class _UrsprungChatTabState extends State<UrsprungChatTab> {
             Icon(Icons.chat_bubble_outline,
                 size: 48, color: _cyan.withValues(alpha: 0.3)),
             const SizedBox(height: 12),
-            Text(
+            WBEmptyText(
               'Noch keine Nachrichten.\nSei der Erste!',
               textAlign: TextAlign.center,
               style: TextStyle(

@@ -19,6 +19,7 @@ import '../../widgets/wb_cached_image.dart';
 import 'vorhang_page_route.dart';
 
 import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
+import '../../widgets/wb_empty_text.dart';
 
 /// 🎭 VORHANG Lesson Screen
 ///
@@ -1096,7 +1097,7 @@ class _VorhangLessonScreenState extends State<VorhangLessonScreen> {
                   size: 48,
                 ),
                 const SizedBox(height: 12),
-                Text(
+                WBEmptyText(
                   'Keine Videos verfügbar.',
                   style: TextStyle(color: Colors.white.withValues(alpha: 0.5)),
                 ),

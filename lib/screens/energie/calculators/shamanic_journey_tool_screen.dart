@@ -3,6 +3,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
 import '../../../widgets/wb/wb_emoji_icon.dart';
+import '../../../widgets/wb_empty_text.dart';
 // ─────────────────────────────────────────────────────────────────────────────
 // ShamanicJourneyToolScreen – 3 Tabs
 //   Tab 0: Neu        (Reise starten: Guide wählen, Intention, Timer, Journal)
@@ -900,7 +901,7 @@ class _JourneysSubTabState extends State<_JourneysSubTab> {
           child: Column(mainAxisSize: MainAxisSize.min, children: [
             Icon(Icons.nightlight_round, color: _kDeep, size: 48),
             SizedBox(height: 12),
-            Text(
+            WBEmptyText(
                 'Noch keine Reisen dokumentiert.\nStarte deine erste im Neu-Tab.',
                 style: TextStyle(color: Colors.white54),
                 textAlign: TextAlign.center),
@@ -1130,7 +1131,7 @@ class _PowerAnimalsSubTabState extends State<_PowerAnimalsSubTab> {
           child: Column(mainAxisSize: MainAxisSize.min, children: [
             Icon(Icons.pets, color: _kDeep, size: 48),
             SizedBox(height: 12),
-            Text(
+            WBEmptyText(
                 'Noch keine Krafttiere eingetragen.\nFüge dein erstes Krafttier hinzu.',
                 style: TextStyle(color: Colors.white54),
                 textAlign: TextAlign.center),

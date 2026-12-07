@@ -22,6 +22,7 @@ import '../../../widgets/cinematic/wb_vignette.dart';
 
 import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
 import '../../../widgets/wb/wb_emoji_icon.dart';
+import '../../../widgets/wb_empty_text.dart';
 
 class EuParliamentTrackerScreen extends StatefulWidget {
   const EuParliamentTrackerScreen({super.key});
@@ -407,7 +408,7 @@ class _EuParliamentTrackerScreenState extends State<EuParliamentTrackerScreen>
     }
     if (_filteredVotes.isEmpty) {
       return const Center(
-          child: Text('Keine Abstimmungen gefunden.',
+          child: WBEmptyText('Keine Abstimmungen gefunden.',
               style: TextStyle(color: Colors.white54)));
     }
     return ListView.builder(

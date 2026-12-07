@@ -5,6 +5,7 @@ import '../services/user_service.dart';
 
 import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
 import '../utils/wb_error_text.dart';
+import 'wb_empty_text.dart';
 
 /// 💬 ECHTES Kommentar-Dialog mit Backend-Integration
 class CommentsDialog extends StatefulWidget {
@@ -168,12 +169,12 @@ class _CommentsDialogState extends State<CommentsDialog> {
                                   Icon(Icons.comment_outlined,
                                       size: 64, color: Colors.white24),
                                   SizedBox(height: 16),
-                                  Text(
+                                  WBEmptyText(
                                     'Noch keine Kommentare',
                                     style: TextStyle(color: Colors.white54),
                                   ),
                                   SizedBox(height: 8),
-                                  Text(
+                                  WBEmptyText.hint(
                                     'Sei der Erste, der kommentiert!',
                                     style: TextStyle(
                                         color: Colors.white38, fontSize: 12),

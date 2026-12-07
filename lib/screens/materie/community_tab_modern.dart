@@ -13,6 +13,7 @@ import '../../widgets/article_like_button.dart'; // 👍 NEW: Like Button
 import '../../widgets/article_comments_widget.dart'; // 💬 NEW: Comments Widget
 import 'materie_live_chat_screen.dart'; // 💬 LIVE-CHAT INTEGRATION
 import 'package:share_plus/share_plus.dart';
+import '../../widgets/wb_empty_text.dart';
 
 /// Modernes Community-Tab für MATERIE-Welt - Social-Media-Style
 ///
@@ -408,7 +409,7 @@ class _MaterieCommunityTabModernState extends State<MaterieCommunityTabModern>
                             Icon(Icons.forum_rounded, color: _mRed, size: 40),
                       ),
                       const SizedBox(height: 20),
-                      const Text(
+                      const WBEmptyText(
                         'Noch keine Beiträge',
                         style: TextStyle(
                           color: Colors.white,
@@ -418,7 +419,7 @@ class _MaterieCommunityTabModernState extends State<MaterieCommunityTabModern>
                         ),
                       ),
                       const SizedBox(height: 8),
-                      Text(
+                      WBEmptyText.hint(
                         _selectedView == 'alle'
                             ? 'Sei der Erste und teile eine Recherche, einen Fakt oder eine Beobachtung mit der Community.'
                             : 'In dieser Kategorie gibt es noch nichts.\nWähle "Alle" oder erstelle den ersten Beitrag.',

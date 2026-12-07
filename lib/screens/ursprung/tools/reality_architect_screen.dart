@@ -5,6 +5,7 @@ import '../../../services/manifestation_service.dart'; // 🌀 J4 Tracker
 import '../../../services/storage_service.dart';
 
 import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
+import '../../../widgets/wb_empty_text.dart';
 
 /// 🏗️ Realitäts-Architekt — 6-Schritt Patterning / Manifestation Tool
 ///
@@ -655,7 +656,7 @@ class _ManifestationsTrackerState extends State<_ManifestationsTracker> {
                       children: [
                         const Text('🌀', style: TextStyle(fontSize: 64)),
                         const SizedBox(height: 14),
-                        Text(
+                        WBEmptyText(
                           'Noch keine Manifestationen.\nTippe unten + um zu beginnen.',
                           textAlign: TextAlign.center,
                           style: TextStyle(

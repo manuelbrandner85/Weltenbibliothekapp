@@ -17,6 +17,7 @@ import '../../services/supabase_service.dart';
 
 import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
 import '../../utils/wb_error_text.dart';
+import '../../widgets/wb_empty_text.dart';
 
 const _accent = Color(0xFFE53935);
 const _bg = Color(0xFF0A0A0A);
@@ -183,7 +184,7 @@ class _ArchiveTabState extends State<_ArchiveTab> {
                   ? Center(
                       child: Padding(
                         padding: const EdgeInsets.all(24),
-                        child: Text(
+                        child: WBEmptyText(
                           'Noch keine Dokumente.\nLade ein PDF im Tab NEU LADEN.',
                           textAlign: TextAlign.center,
                           style: TextStyle(

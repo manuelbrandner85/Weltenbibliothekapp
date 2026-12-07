@@ -4,6 +4,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import '../../models/community_post.dart';
 import '../../widgets/community_actions_bar.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
+import '../../widgets/wb_empty_text.dart';
 import 'ursprung_live_chat_screen.dart'; // 💬 LIVE-CHAT INTEGRATION
 
 /// Community-Tab der URSPRUNG-Welt.
@@ -237,7 +238,7 @@ class _UrsprungCommunityTabState extends State<UrsprungCommunityTab> {
                       Icon(Icons.article_outlined,
                           size: 48, color: _cyan.withValues(alpha: 0.4)),
                       const SizedBox(height: 12),
-                      const Text(
+                      const WBEmptyText(
                         'Noch keine Posts — sei der Erste!',
                         style: TextStyle(color: Colors.white70),
                       ),

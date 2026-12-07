@@ -21,6 +21,7 @@ import 'vorhang_page_route.dart';
 import '../vorhang_modul_screen.dart';
 
 import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
+import '../../widgets/wb_empty_text.dart';
 
 /// 🎭 VORHANG Modules Screen
 ///
@@ -426,7 +427,7 @@ class _VorhangModulesScreenState extends State<VorhangModulesScreen>
               : Padding(
                   padding: const EdgeInsets.symmetric(vertical: 32),
                   child: Center(
-                    child: Text(
+                    child: WBEmptyText(
                       'Noch keine Module geladen',
                       style:
                           TextStyle(color: Colors.white.withValues(alpha: 0.5)),

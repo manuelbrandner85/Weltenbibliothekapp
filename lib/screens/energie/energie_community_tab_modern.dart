@@ -7,6 +7,7 @@ import '../../services/storage_service.dart';
 import 'package:flutter/foundation.dart' show kDebugMode, debugPrint;
 import '../../models/community_post.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
+import '../../widgets/wb_empty_text.dart';
 import '../../services/community_service.dart'; // ✅ Cloudflare API
 // 🔐 PROFIL-DATEN
 import '../../widgets/create_post_dialog_v2.dart'; // ✅ Post-Dialog
@@ -347,13 +348,13 @@ class _EnergieCommunityTabModernState extends State<EnergieCommunityTabModern>
                                   size: 64,
                                   color: Colors.white.withValues(alpha: 0.3)),
                               const SizedBox(height: 16),
-                              Text('Keine Beiträge',
+                              WBEmptyText('Keine Beiträge',
                                   style: TextStyle(
                                       color:
                                           Colors.white.withValues(alpha: 0.7),
                                       fontSize: 16)),
                               const SizedBox(height: 8),
-                              Text('Sei der Erste und erstelle einen Beitrag!',
+                              WBEmptyText.hint('Sei der Erste und erstelle einen Beitrag!',
                                   style: TextStyle(
                                       color:
                                           Colors.white.withValues(alpha: 0.5),

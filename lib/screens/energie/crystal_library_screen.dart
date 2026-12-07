@@ -7,6 +7,7 @@ import '../../widgets/cinematic/wb_turntable.dart';
 import '../../services/user_service.dart';
 import '../../widgets/wb/wb_emoji_icon.dart';
 import '../../utils/wb_error_text.dart';
+import '../../widgets/wb_empty_text.dart';
 
 /// 💠 Kristall-Bibliothek Screen
 /// Gemeinsame Kristall-Sammlung & Erfahrungen
@@ -411,13 +412,13 @@ class _CrystalLibraryScreenState extends State<CrystalLibraryScreen>
                               const Icon(Icons.diamond,
                                   size: 64, color: Colors.purple),
                               const SizedBox(height: 16),
-                              const Text(
+                              const WBEmptyText(
                                 'Noch keine Kristalle',
                                 style: TextStyle(
                                     color: Colors.white70, fontSize: 18),
                               ),
                               const SizedBox(height: 8),
-                              const Text(
+                              const WBEmptyText.hint(
                                 'Sei der Erste und füge einen Kristall hinzu!',
                                 style: TextStyle(color: Colors.white38),
                               ),

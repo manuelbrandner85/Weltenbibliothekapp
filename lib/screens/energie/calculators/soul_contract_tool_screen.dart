@@ -4,6 +4,7 @@ import '../../../services/soul_numerology_service.dart';
 
 import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
 import '../../../utils/wb_error_text.dart';
+import '../../../widgets/wb_empty_text.dart';
 // ─────────────────────────────────────────────────────────────────────────────
 // SoulContractToolScreen – 3 Tabs
 //   Tab 0: Neu    (Name + Geburtsdatum → Seelenvertrag berechnen)
@@ -749,7 +750,7 @@ class _HistoryTabState extends State<_HistoryTab> {
       return const Center(
         child: Padding(
           padding: EdgeInsets.all(24),
-          child: Text(
+          child: WBEmptyText(
               'Noch keine Seelenverträge gespeichert.\nErstelle deinen ersten Vertrag im Neu-Tab.',
               style: TextStyle(color: Colors.white54),
               textAlign: TextAlign.center),

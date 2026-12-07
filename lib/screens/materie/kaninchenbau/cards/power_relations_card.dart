@@ -8,6 +8,7 @@ import 'package:flutter/services.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../models/thread.dart';
 import '../widgets/kb_design.dart';
+import '../../../../widgets/wb_empty_text.dart';
 
 class PowerRelationsCard extends StatelessWidget {
   final List<PowerRelation> relations;
@@ -87,7 +88,7 @@ class PowerRelationsCard extends StatelessWidget {
 
   Widget _buildEmpty() => Padding(
         padding: const EdgeInsets.all(20),
-        child: Text(
+        child: WBEmptyText(
           'Keine LittleSis-Beziehungen gefunden.\n'
           'Tipp: funktioniert am besten bei US-Personen/Organisationen.',
           style: TextStyle(

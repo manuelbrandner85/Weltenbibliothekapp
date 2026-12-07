@@ -12,6 +12,7 @@ import 'package:flutter/services.dart';
 
 import '../config/wb_design.dart';
 import '../services/incall_chat_service.dart';
+import 'wb_empty_text.dart';
 
 class InCallChatPanel extends StatefulWidget {
   final String world;
@@ -138,7 +139,7 @@ class _InCallChatPanelState extends State<InCallChatPanel> {
                                     .withValues(alpha: 0.4),
                                 size: 36),
                             const SizedBox(height: 10),
-                            Text(
+                            WBEmptyText(
                               'Noch keine Nachrichten.\nSchreib etwas!',
                               textAlign: TextAlign.center,
                               style: TextStyle(

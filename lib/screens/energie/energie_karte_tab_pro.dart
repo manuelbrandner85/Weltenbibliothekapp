@@ -11,6 +11,7 @@ import '../../services/wikimedia_service.dart';
 import '../../widgets/live_pins_layer.dart'; // 📍 B9: Live-Pins-Marker
 import '../../widgets/youtube_player_inline.dart';
 import '../../widgets/wb_cached_image.dart';
+import '../../widgets/wb_empty_text.dart';
 import '../../widgets/wb_segmented_tabs.dart'; // 🧭 Unified Tab-Bar
 import '../../data/energie_extra_locations.dart'; // 📍 +25 Marker (Phase 2)
 
@@ -1322,7 +1323,7 @@ class _EnergieKarteTabProState extends State<EnergieKarteTabPro>
         child: Column(mainAxisSize: MainAxisSize.min, children: [
           Icon(Icons.videocam_off, color: Colors.white24, size: 40),
           SizedBox(height: 8),
-          Text('Keine Videos verfügbar',
+          WBEmptyText('Keine Videos verfügbar',
               style: TextStyle(color: Colors.white38, fontSize: 13)),
         ]),
       );

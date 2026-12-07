@@ -4,6 +4,7 @@ import '../../../services/dream_symbol_matcher.dart';
 
 import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
 import '../../../widgets/wb/wb_emoji_icon.dart';
+import '../../../widgets/wb_empty_text.dart';
 // ─────────────────────────────────────────────────────────────────────────────
 // DreamInterpretationToolScreen – 4 Tabs
 //   Tab 0: Neuer Traum      (_NewDreamTab)
@@ -831,7 +832,7 @@ class _JournalTabState extends State<_JournalTab> {
           children: [
             const Text('💭', style: TextStyle(fontSize: 48)),
             const SizedBox(height: 12),
-            const Text('Noch keine Träume aufgezeichnet.',
+            const WBEmptyText('Noch keine Träume aufgezeichnet.',
                 style: TextStyle(color: Colors.white54)),
             const SizedBox(height: 8),
             TextButton(

@@ -7,6 +7,7 @@ import '../../services/free_api_service.dart';
 import '../../widgets/cinematic/wb_glass_app_bar.dart';
 
 import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
+import '../../widgets/wb_empty_text.dart';
 
 /// 💚 Alternative Heilmethoden + PubMed Wissenschafts-Studien
 class AlternativeHealingScreen extends StatefulWidget {
@@ -199,7 +200,7 @@ class _AlternativeHealingScreenState extends State<AlternativeHealingScreen>
           children: [
             const Icon(Icons.healing, size: 64, color: Colors.white24),
             const SizedBox(height: 16),
-            const Text('Noch keine Heilmethoden',
+            const WBEmptyText('Noch keine Heilmethoden',
                 style: TextStyle(color: Colors.white54)),
             const SizedBox(height: 8),
             const Text('Schau dir wissenschaftliche Studien im PubMed-Tab an!',
@@ -367,7 +368,7 @@ class _AlternativeHealingScreenState extends State<AlternativeHealingScreen>
         children: [
           const Icon(Icons.wifi_off, size: 48, color: Colors.white24),
           const SizedBox(height: 12),
-          const Text('Keine Studien gefunden',
+          const WBEmptyText('Keine Studien gefunden',
               style: TextStyle(color: Colors.white54)),
           const SizedBox(height: 6),
           const Text('Versuche einen anderen Suchbegriff',

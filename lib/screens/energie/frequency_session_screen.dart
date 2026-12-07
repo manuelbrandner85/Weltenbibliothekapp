@@ -7,6 +7,7 @@ import '../../widgets/frequency_audio_player.dart';
 import '../../widgets/cinematic/wb_glass_app_bar.dart';
 
 import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
+import '../../widgets/wb_empty_text.dart';
 
 /// 🎵 FREQUENZ-SESSIONS SCREEN
 /// Gemeinsame Heilfrequenz-Sessions mit Timer
@@ -348,7 +349,7 @@ class _FrequencySessionScreenState extends State<FrequencySessionScreen> {
                       const Icon(Icons.music_note,
                           size: 64, color: Colors.white24),
                       const SizedBox(height: 16),
-                      const Text(
+                      const WBEmptyText(
                         'Keine Sessions vorhanden',
                         style: TextStyle(color: Colors.white54, fontSize: 16),
                       ),

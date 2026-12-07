@@ -7,6 +7,7 @@ import '../../theme/wb_cinematic_tokens.dart';
 import '../../widgets/cinematic/wb_glass_app_bar.dart';
 
 import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
+import '../../widgets/wb_empty_text.dart';
 
 /// Kritische Gesundheits-Recherche — Materie-Welt (Rot)
 /// Tab 1: OpenFDA Nebenwirkungen
@@ -1507,7 +1508,7 @@ class _EmptyState extends StatelessWidget {
           children: [
             Icon(Icons.search_off, color: accent.withAlpha(120), size: 48),
             const SizedBox(height: 16),
-            Text(
+            WBEmptyText(
               message,
               textAlign: TextAlign.center,
               style: const TextStyle(

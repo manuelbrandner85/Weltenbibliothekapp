@@ -10,6 +10,7 @@ import '../../services/free_api_service.dart';
 import '../../services/supabase_service.dart';
 
 import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
+import '../../widgets/wb_empty_text.dart';
 
 class EventPredictorScreen extends StatefulWidget {
   const EventPredictorScreen({super.key});
@@ -312,7 +313,7 @@ class _EventPredictorScreenState extends State<EventPredictorScreen>
               ? const WBLoading(world: WBWorld.materie)
               : (_filteredPredictions?.isEmpty ?? true)
                   ? Center(
-                      child: Text('Keine Vorhersagen gefunden',
+                      child: WBEmptyText('Keine Vorhersagen gefunden',
                           style: TextStyle(
                               color: Colors.white.withValues(alpha: 0.5))),
                     )
@@ -885,7 +886,7 @@ class _CommunityVotingTabState extends State<_CommunityVotingTab> {
                   Icon(Icons.how_to_vote_outlined,
                       color: Colors.white.withValues(alpha: 0.3), size: 64),
                   const SizedBox(height: 12),
-                  Text('Noch keine Votes.',
+                  WBEmptyText('Noch keine Votes.',
                       style: TextStyle(
                           color: Colors.white.withValues(alpha: 0.5),
                           fontSize: 14)),
@@ -1024,7 +1025,7 @@ class _ArchivTabState extends State<_ArchivTab> {
                   Icon(Icons.archive_outlined,
                       color: Colors.white.withValues(alpha: 0.3), size: 64),
                   const SizedBox(height: 12),
-                  Text('Noch keine aufgeloeste Vorhersagen.',
+                  WBEmptyText('Noch keine aufgeloeste Vorhersagen.',
                       style: TextStyle(
                           color: Colors.white.withValues(alpha: 0.5),
                           fontSize: 14)),

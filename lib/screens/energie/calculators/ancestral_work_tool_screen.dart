@@ -3,6 +3,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
 import '../../../widgets/wb/wb_emoji_icon.dart';
+import '../../../widgets/wb_empty_text.dart';
 // ─────────────────────────────────────────────────────────────────────────────
 // AncestralWorkToolScreen – 3 Tabs
 //   Tab 0: Ahnen   (eingetragene Ahnen, hinzufügen/bearbeiten)
@@ -307,7 +308,7 @@ class _AncestorsTabState extends State<_AncestorsTab> {
             children: const [
               Icon(Icons.family_restroom, color: _kAmber, size: 48),
               SizedBox(height: 12),
-              Text(
+              WBEmptyText(
                   'Noch keine Ahnen eingetragen.\nTippe unten + Ahn_in, um zu beginnen.',
                   style: TextStyle(color: Colors.white54),
                   textAlign: TextAlign.center),
@@ -872,7 +873,7 @@ class _PatternsTabState extends State<_PatternsTab> {
             children: const [
               Icon(Icons.hub_outlined, color: _kAmber, size: 48),
               SizedBox(height: 12),
-              Text(
+              WBEmptyText(
                   'Noch keine Muster erkannt.\nTippe unten + Muster, um zu beginnen.',
                   style: TextStyle(color: Colors.white54),
                   textAlign: TextAlign.center),

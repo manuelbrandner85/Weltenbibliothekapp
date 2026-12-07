@@ -11,6 +11,9 @@ class WBOfflineBanner extends StatefulWidget {
 
   final Widget child;
 
+  /// True while the strip is shown.
+  static final ValueNotifier<bool> offline = ValueNotifier(false);
+
   /// Network state, replaceable in tests.
   final Stream<bool>? online;
 
@@ -33,13 +36,17 @@ class _WBOfflineBannerState extends State<WBOfflineBanner> {
   void _onChange(bool online) {
     _delay?.cancel();
     if (online) {
-      if (_offline) setState(() => _offline = false);
+      _set(false);
       return;
     }
     // Switching between Wi-Fi and mobile reports a short gap: wait it out.
-    _delay = Timer(const Duration(seconds: 2), () {
-      if (mounted) setState(() => _offline = true);
-    });
+    _delay = Timer(const Duration(seconds: 2), () => _set(true));
+  }
+
+  void _set(bool offline) {
+    if (!mounted || offline == _offline) return;
+    setState(() => _offline = offline);
+    WBOfflineBanner.offline.value = offline;
   }
 
   @override

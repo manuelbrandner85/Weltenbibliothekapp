@@ -10,6 +10,7 @@ import '../../services/archive_video_service.dart';
 
 import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
 import '../../widgets/wb/wb_emoji_icon.dart';
+import '../../widgets/wb_empty_text.dart';
 // ── Category chip definition (no Record types) ──────────────────────────────
 
 class _CategoryChip {
@@ -335,7 +336,7 @@ class _MediathekScreenState extends State<MediathekScreen> {
             Icon(Icons.videocam_off_rounded,
                 size: 48, color: Colors.white.withValues(alpha: 0.2)),
             const SizedBox(height: 12),
-            Text(
+            WBEmptyText(
               'Keine Videos gefunden',
               style: TextStyle(
                   color: Colors.white.withValues(alpha: 0.5), fontSize: 14),

@@ -13,6 +13,7 @@ import '../../widgets/cinematic/wb_glass_app_bar.dart';
 import '../../widgets/cinematic/wb_vignette.dart';
 import '../../utils/changelog_translator.dart';
 import '../../widgets/wb/wb_emoji_icon.dart';
+import '../../widgets/wb_empty_text.dart';
 
 class UpdateHistoryScreen extends StatefulWidget {
   const UpdateHistoryScreen({super.key});
@@ -140,7 +141,7 @@ class _UpdateHistoryScreenState extends State<UpdateHistoryScreen> {
               Icon(Icons.history,
                   size: 56, color: Colors.white.withValues(alpha: 0.15)),
               const SizedBox(height: 16),
-              Text(
+              WBEmptyText(
                 'Noch keine Einträge',
                 style: TextStyle(
                   color: Colors.white.withValues(alpha: 0.6),

@@ -14,6 +14,7 @@ import '../../widgets/cinematic/cinematic_settings.dart';
 import '../../widgets/restriction_gate.dart';
 
 import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
+import '../../widgets/wb_empty_text.dart';
 
 /// One research entry, normalized across worlds. Plain Dart class (no records).
 class ResearchItem {
@@ -355,7 +356,7 @@ class _ResearchModuleState extends State<ResearchModule> {
       return SliverToBoxAdapter(
         child: Padding(
           padding: const EdgeInsets.symmetric(vertical: 40, horizontal: 20),
-          child: Text(
+          child: WBEmptyText(
             'Keine Eintraege gefunden.',
             textAlign: TextAlign.center,
             style: TextStyle(

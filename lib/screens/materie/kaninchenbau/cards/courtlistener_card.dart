@@ -6,6 +6,7 @@ import 'package:flutter/services.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../models/thread.dart';
 import '../widgets/kb_design.dart';
+import '../../../../widgets/wb_empty_text.dart';
 
 class CourtListenerCard extends StatelessWidget {
   final List<CourtListenerCase> items;
@@ -53,7 +54,7 @@ class CourtListenerCard extends StatelessWidget {
         else if (items.isEmpty)
           Padding(
               padding: const EdgeInsets.all(20),
-              child: Text('Keine Gerichtsentscheidungen gefunden.',
+              child: WBEmptyText('Keine Gerichtsentscheidungen gefunden.',
                   style: TextStyle(color: Colors.white.withValues(alpha: 0.4))))
         else
           ...items.take(8).map(_buildItem),

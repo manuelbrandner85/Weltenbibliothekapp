@@ -4,6 +4,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
 import '../../../utils/wb_network_image.dart';
+import '../../../widgets/wb_empty_text.dart';
 
 /// 👁️ RV Trainer — Controlled Remote Viewing nach Ingo Swann
 ///
@@ -236,7 +237,7 @@ class _RvTrainerScreenState extends State<RvTrainerScreen> {
                 style: TextStyle(color: Colors.white.withValues(alpha: 0.6)),
               )
             else if (count == 0)
-              Text(
+              WBEmptyText(
                 'Noch keine RV-Sessions. Schliesse einen Durchgang ab, '
                 'um deine Trefferquote zu verfolgen.',
                 style: TextStyle(

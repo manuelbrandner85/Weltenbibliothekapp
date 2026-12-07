@@ -12,6 +12,7 @@ import '../services/community_service.dart';
 import '../services/user_service.dart';
 
 import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
+import 'wb_empty_text.dart';
 
 class CommunityActionsBar extends StatefulWidget {
   final CommunityPost post;
@@ -229,7 +230,7 @@ class _CommentSheetState extends State<_CommentSheet> {
                   ? const WBLoading()
                   : _comments.isEmpty
                       ? const Center(
-                          child: Text('Noch keine Kommentare.\nSei der Erste!',
+                          child: WBEmptyText('Noch keine Kommentare.\nSei der Erste!',
                               textAlign: TextAlign.center,
                               style: TextStyle(color: Colors.white38)))
                       : ListView.builder(

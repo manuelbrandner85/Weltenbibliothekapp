@@ -11,6 +11,7 @@ import '../../utils/map_clustering_helper.dart';
 import '../../widgets/wb_cached_image.dart';
 import '../../widgets/youtube_player_inline.dart';
 import '../../widgets/wb/wb_emoji_icon.dart';
+import '../../widgets/wb_empty_text.dart';
 
 // dart2js-Bug-Workaround: Named Records kompilieren nicht zuverlaessig.
 class _CategoryInfo {
@@ -645,7 +646,7 @@ class _VorhangMapTabState extends State<VorhangMapTab>
       return Padding(
         padding: const EdgeInsets.all(32),
         child: Center(
-          child: Text('Keine Bilder gefunden',
+          child: WBEmptyText('Keine Bilder gefunden',
               style: TextStyle(color: Colors.white.withValues(alpha: 0.4))),
         ),
       );
@@ -681,7 +682,7 @@ class _VorhangMapTabState extends State<VorhangMapTab>
       return Padding(
         padding: const EdgeInsets.all(32),
         child: Center(
-          child: Text('Keine Videos gefunden',
+          child: WBEmptyText('Keine Videos gefunden',
               style: TextStyle(color: Colors.white.withValues(alpha: 0.4))),
         ),
       );

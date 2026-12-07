@@ -8,6 +8,7 @@ import 'package:flutter/services.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../models/thread.dart';
 import '../widgets/kb_design.dart';
+import '../../../../widgets/wb_empty_text.dart';
 
 class SanctionsCard extends StatelessWidget {
   final List<SanctionEntry> entries;
@@ -87,7 +88,7 @@ class SanctionsCard extends StatelessWidget {
 
   Widget _buildEmpty() => Padding(
         padding: const EdgeInsets.all(20),
-        child: Text(
+        child: WBEmptyText(
           'Keine Sanktionseinträge gefunden — gut so?',
           style: TextStyle(color: Colors.white.withValues(alpha: 0.4)),
         ),

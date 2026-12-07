@@ -12,6 +12,7 @@ import 'package:http/http.dart' as http;
 import '../../config/api_config.dart';
 import '../../services/gamification_service.dart';
 import 'book_detail_screen.dart';
+import '../../widgets/wb_empty_text.dart';
 
 class SecretLibraryScreen extends StatefulWidget {
   const SecretLibraryScreen({super.key});
@@ -331,7 +332,7 @@ class _BookGridState extends State<_BookGrid>
     final books = _books ?? const [];
     if (books.isEmpty) {
       return const Center(
-        child: Text(
+        child: WBEmptyText(
           'Noch keine Bücher in dieser Kategorie.',
           style: TextStyle(color: Color(0xFFE0C872)),
         ),

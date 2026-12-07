@@ -12,6 +12,7 @@ import '../../widgets/cinematic/wb_glass_app_bar.dart';
 
 import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
 import '../../utils/wb_error_text.dart';
+import '../../widgets/wb_empty_text.dart';
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Design-Tokens (Materie – Rot)
@@ -621,7 +622,7 @@ class _UfoSightingsScreenState extends State<UfoSightingsScreen>
         if (_filteredFireballs.isEmpty)
           const SliverFillRemaining(
             child: Center(
-              child: Text('Keine Ergebnisse für diese Suche.',
+              child: WBEmptyText('Keine Ergebnisse für diese Suche.',
                   style: TextStyle(color: _kTextMuted)),
             ),
           )
@@ -1177,11 +1178,11 @@ class _UfoSightingsScreenState extends State<UfoSightingsScreen>
           children: [
             Icon(icon, color: _kTextMuted, size: 52),
             const SizedBox(height: 16),
-            Text(title,
+            WBEmptyText(title,
                 style: const TextStyle(
                     color: _kText, fontWeight: FontWeight.bold, fontSize: 16)),
             const SizedBox(height: 8),
-            Text(subtitle,
+            WBEmptyText.hint(subtitle,
                 textAlign: TextAlign.center,
                 style: const TextStyle(color: _kTextMuted, fontSize: 13)),
           ],

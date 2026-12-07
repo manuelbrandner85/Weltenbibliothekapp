@@ -6,6 +6,7 @@ import 'package:flutter/services.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../models/thread.dart';
 import '../widgets/kb_design.dart';
+import '../../../../widgets/wb_empty_text.dart';
 
 class CompaniesCard extends StatelessWidget {
   final List<CompanyEntry> companies;
@@ -68,7 +69,7 @@ class CompaniesCard extends StatelessWidget {
 
   Widget _buildEmpty() => Padding(
         padding: const EdgeInsets.all(20),
-        child: Text('Keine Firmenregistrierung gefunden.',
+        child: WBEmptyText('Keine Firmenregistrierung gefunden.',
             style: TextStyle(color: Colors.white.withValues(alpha: 0.4))),
       );
 

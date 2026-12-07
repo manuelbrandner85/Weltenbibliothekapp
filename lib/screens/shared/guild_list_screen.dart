@@ -5,6 +5,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 import './guild_detail_screen.dart';
 import '../../utils/wb_error_text.dart';
+import '../../widgets/wb_empty_text.dart';
 
 // ---------------------------------------------------------------------------
 // World helpers
@@ -379,7 +380,7 @@ class _GuildListScreenState extends State<GuildListScreen>
           children: [
             const Icon(Icons.shield_outlined, color: Colors.white24, size: 72),
             const SizedBox(height: 16),
-            const Text(
+            const WBEmptyText(
               'Keine Gilden gefunden',
               style: TextStyle(
                 color: Colors.white70,
@@ -388,7 +389,7 @@ class _GuildListScreenState extends State<GuildListScreen>
               ),
             ),
             const SizedBox(height: 8),
-            const Text(
+            const WBEmptyText.hint(
               'Sei der Erste und gründe eine Gilde!',
               style: TextStyle(color: Colors.white38, fontSize: 14),
               textAlign: TextAlign.center,

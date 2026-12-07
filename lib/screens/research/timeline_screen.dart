@@ -7,6 +7,7 @@ import 'package:url_launcher/url_launcher.dart';
 import '../../services/research_timeline_service.dart';
 
 import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
+import '../../widgets/wb_empty_text.dart';
 
 class ResearchTimelineScreen extends StatefulWidget {
   const ResearchTimelineScreen({super.key});
@@ -149,7 +150,7 @@ class _ResearchTimelineScreenState extends State<ResearchTimelineScreen> {
                 child: Center(
                   child: Padding(
                     padding: const EdgeInsets.all(24),
-                    child: Text(
+                    child: WBEmptyText(
                       'Keine Events gefunden.',
                       style: TextStyle(
                           color: Colors.white.withValues(alpha: 0.5),

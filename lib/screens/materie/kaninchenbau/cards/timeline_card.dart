@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../models/thread.dart';
 import '../widgets/kb_design.dart';
+import '../../../../widgets/wb_empty_text.dart';
 
 class TimelineCard extends StatelessWidget {
   final List<TimelineEntry> entries;
@@ -52,7 +53,7 @@ class TimelineCard extends StatelessWidget {
             Padding(
               padding: const EdgeInsets.all(20),
               child: Center(
-                child: Text(
+                child: WBEmptyText(
                   'Keine Zeitstrahl-Einträge gefunden',
                   style: TextStyle(color: Colors.white.withValues(alpha: 0.4)),
                 ),

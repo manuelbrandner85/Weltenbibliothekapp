@@ -4,6 +4,7 @@ import '../../services/journal_search_service.dart'; // 🔍 H3
 import '../../services/user_service.dart';
 
 import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
+import '../../widgets/wb_empty_text.dart';
 
 /// 🌙 Traum-Tagebuch — Mit Jungianischer Symbolanalyse
 class DreamJournalScreen extends StatefulWidget {
@@ -222,7 +223,7 @@ class _DreamJournalScreenState extends State<DreamJournalScreen>
                   children: [
                     const Text('🌙', style: TextStyle(fontSize: 64)),
                     const SizedBox(height: 16),
-                    const Text(
+                    const WBEmptyText(
                       'Noch keine Träume',
                       style: TextStyle(
                           color: Colors.white,

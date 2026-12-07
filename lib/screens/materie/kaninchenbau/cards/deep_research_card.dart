@@ -15,6 +15,7 @@ import 'package:url_launcher/url_launcher.dart';
 import '../../../../config/api_config.dart';
 import '../widgets/kb_design.dart';
 import '../../../../utils/wb_network_image.dart';
+import '../../../../widgets/wb_empty_text.dart';
 
 class DeepResearchCard extends StatefulWidget {
   final String topic;
@@ -481,7 +482,7 @@ class _DeepResearchCardState extends State<DeepResearchCard> {
 
   Widget _emptyBox(String text) => Padding(
         padding: const EdgeInsets.all(16),
-        child: Text(
+        child: WBEmptyText(
           text,
           style: TextStyle(color: Colors.white.withValues(alpha: 0.4)),
         ),

@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 
 import '../../widgets/restriction_gate.dart';
+import '../../widgets/wb_empty_text.dart';
 
 // ═══════════════════════════════════════════════════════════════════════════
 // MODELLE
@@ -953,7 +954,7 @@ class _EnergieRechercheScreenState extends State<EnergieRechercheScreen>
       child: const Column(children: [
         Text('🌌', style: TextStyle(fontSize: 40)),
         SizedBox(height: 12),
-        Text('Keine Ergebnisse gefunden',
+        WBEmptyText('Keine Ergebnisse gefunden',
             style: TextStyle(
                 color: Colors.white70,
                 fontSize: 14,

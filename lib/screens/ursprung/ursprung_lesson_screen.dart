@@ -18,6 +18,7 @@ import 'tools/reality_architect_screen.dart';
 import 'tools/rv_trainer_screen.dart';
 
 import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
+import '../../widgets/wb_empty_text.dart';
 
 /// 🌀 URSPRUNG Lesson Screen
 ///
@@ -896,7 +897,7 @@ class _UrsprungLessonScreenState extends State<UrsprungLessonScreen> {
                 Icon(Icons.video_library_outlined,
                     color: _gold.withValues(alpha: 0.4), size: 48),
                 const SizedBox(height: 12),
-                Text(
+                WBEmptyText(
                   'Keine Videos verfügbar.',
                   style: TextStyle(color: Colors.white.withValues(alpha: 0.5)),
                 ),

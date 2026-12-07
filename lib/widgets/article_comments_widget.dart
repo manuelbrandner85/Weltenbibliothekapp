@@ -4,6 +4,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import '../services/cloudflare_api_service.dart';
 
 import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
+import 'wb_empty_text.dart';
 
 /// Article Comments Widget - Zeigt und verwaltet Kommentare
 class ArticleCommentsWidget extends StatefulWidget {
@@ -240,7 +241,7 @@ class _ArticleCommentsWidgetState extends State<ArticleCommentsWidget> {
             Padding(
               padding: const EdgeInsets.all(16),
               child: Center(
-                child: Text(
+                child: WBEmptyText(
                   'Noch keine Kommentare.\nSei der Erste!',
                   textAlign: TextAlign.center,
                   style: TextStyle(

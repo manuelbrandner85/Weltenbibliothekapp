@@ -5,6 +5,7 @@ import './guild_challenge_screen.dart';
 
 import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
 import '../../utils/wb_network_image.dart';
+import '../../widgets/wb_empty_text.dart';
 // ═══════════════════════════════════════════════════════════════════════════
 // 🛡️ GUILD DETAIL SCREEN — Vollständige Gilde-Detailansicht (AUFGABE 8C)
 // Tabs: Mitglieder | Challenges
@@ -895,7 +896,7 @@ class _GuildDetailScreenState extends State<GuildDetailScreen>
           children: [
             Icon(Icons.group_off, color: Colors.white24, size: 48),
             SizedBox(height: 12),
-            Text(
+            WBEmptyText(
               'Noch keine Mitglieder',
               style: TextStyle(color: Colors.white38),
             ),
@@ -1030,7 +1031,7 @@ class _GuildDetailScreenState extends State<GuildDetailScreen>
             const Icon(Icons.emoji_events_outlined,
                 color: Colors.white24, size: 48),
             const SizedBox(height: 12),
-            const Text(
+            const WBEmptyText(
               'Noch keine Challenges',
               style: TextStyle(color: Colors.white38),
             ),

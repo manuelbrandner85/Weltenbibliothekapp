@@ -7,6 +7,7 @@ import '../../../services/storage_service.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
 import '../../../widgets/wb/wb_emoji_icon.dart';
 import '../../../utils/wb_error_text.dart';
+import '../../../widgets/wb_empty_text.dart';
 // ─────────────────────────────────────────────────────────────────────────────
 // NatalChartToolScreen – Geburtshoroskop (Tool 1)
 //   Tab 0: Neu       (Geburtsdaten eingeben → berechnen → speichern)
@@ -718,7 +719,7 @@ class _HistoryTabState extends State<_HistoryTab> {
                 Center(
                   child: Padding(
                     padding: EdgeInsets.symmetric(horizontal: 32),
-                    child: Text(
+                    child: WBEmptyText(
                       'Noch keine Charts gespeichert.\nGehe zu "Neu", um dein Geburtshoroskop zu berechnen.',
                       textAlign: TextAlign.center,
                       style: TextStyle(color: Colors.white54),
@@ -1102,7 +1103,7 @@ class _LexiconTabState extends State<_LexiconTab> {
               final items = snap.data ?? [];
               if (items.isEmpty) {
                 return const Center(
-                  child: Text(
+                  child: WBEmptyText(
                     'Keine Einträge.',
                     style: TextStyle(color: Colors.white54),
                   ),

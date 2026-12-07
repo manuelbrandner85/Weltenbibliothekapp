@@ -20,6 +20,7 @@ import '../services/youtube_service.dart';
 
 import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
 import '../utils/wb_network_image.dart';
+import 'wb_empty_text.dart';
 
 class CoWatchPanel extends StatefulWidget {
   final String videoId;
@@ -629,7 +630,7 @@ class _CoWatchPickerDialogState extends State<_CoWatchPickerDialog> {
                 else if (_results != null && _results!.isEmpty)
                   Padding(
                     padding: const EdgeInsets.symmetric(vertical: 16),
-                    child: Text(
+                    child: WBEmptyText(
                       'Keine Videos gefunden. YouTube API Key nötig oder anderes Thema versuchen.',
                       style:
                           TextStyle(color: WbDesign.textTertiary, fontSize: 12),

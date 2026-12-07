@@ -7,6 +7,7 @@ import '../../widgets/cinematic/wb_glass_app_bar.dart';
 import '../../widgets/cinematic/wb_vignette.dart';
 import '../../theme/wb_cinematic_tokens.dart';
 import '../../widgets/wb/wb_emoji_icon.dart';
+import '../../widgets/wb_empty_text.dart';
 
 // ═══════════════════════════════════════════════════════════════════════════
 // 🕸️ KNOWLEDGE GRAPH SCREEN — Interaktiver Wissensgraph
@@ -496,7 +497,7 @@ class _KnowledgeGraphScreenState extends State<KnowledgeGraphScreen>
             Icon(Icons.search_off,
                 size: 56, color: _accent.withValues(alpha: 0.3)),
             const SizedBox(height: 16),
-            Text(
+            WBEmptyText(
               'Keine Ergebnisse',
               style: TextStyle(
                 color: Colors.white.withValues(alpha: 0.5),

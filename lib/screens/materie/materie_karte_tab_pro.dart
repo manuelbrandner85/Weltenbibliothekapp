@@ -16,6 +16,7 @@ import '../../services/wikimedia_service.dart';
 import '../../widgets/live_pins_layer.dart'; // 📍 B7: Live-Pins-Marker
 import '../../widgets/youtube_player_inline.dart';
 import '../../widgets/wb_cached_image.dart';
+import '../../widgets/wb_empty_text.dart';
 
 class MaterieKarteTabPro extends StatefulWidget {
   const MaterieKarteTabPro({super.key});
@@ -1158,7 +1159,7 @@ class _MaterieKarteTabProState extends State<MaterieKarteTabPro>
           children: [
             const Icon(Icons.videocam_off, color: Colors.white24, size: 40),
             const SizedBox(height: 8),
-            Text(
+            WBEmptyText(
               'Keine Videos verfügbar',
               style: TextStyle(
                   color: Colors.white.withValues(alpha: 0.4), fontSize: 13),

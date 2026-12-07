@@ -4,6 +4,7 @@ import 'package:audioplayers/audioplayers.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
+import '../../../widgets/wb_empty_text.dart';
 
 /// Gateway-Kammer -- CIA Hemi-Sync Meditation Trainer
 ///
@@ -675,7 +676,7 @@ class _GatewayHistoryScreenState extends State<_GatewayHistoryScreen> {
                             Icon(Icons.self_improvement,
                                 color: _cyan.withValues(alpha: 0.5), size: 56),
                             const SizedBox(height: 16),
-                            Text(
+                            WBEmptyText(
                               'Noch keine Gateway-Sessions.\n'
                               'Öffne dein erstes Gateway, um den Verlauf zu starten.',
                               textAlign: TextAlign.center,

@@ -2,6 +2,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../../services/free_api_service.dart';
+import '../../widgets/wb_empty_text.dart';
 
 /// 📚 Forschungs-Archiv — OpenAlex (250M+ Papers, kein API-Key)
 class ResearchArchiveScreen extends StatefulWidget {
@@ -204,7 +205,7 @@ class _ResearchArchiveScreenState extends State<ResearchArchiveScreen> {
                     Icon(Icons.find_in_page_outlined,
                         size: 64, color: Colors.white.withValues(alpha: 0.2)),
                     const SizedBox(height: 16),
-                    Text('Keine Ergebnisse für "$_query"',
+                    WBEmptyText('Keine Ergebnisse für "$_query"',
                         style: TextStyle(
                             color: Colors.white.withValues(alpha: 0.5))),
                   ],

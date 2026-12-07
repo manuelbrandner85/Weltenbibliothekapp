@@ -14,6 +14,7 @@ import '../../../config/api_config.dart';
 
 import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
 import '../../../utils/wb_error_text.dart';
+import '../../../widgets/wb_empty_text.dart';
 
 class DreamPatternAnalysisScreen extends StatefulWidget {
   const DreamPatternAnalysisScreen({super.key});
@@ -237,7 +238,7 @@ class _DreamPatternAnalysisScreenState
         child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
           Text('💭', style: TextStyle(fontSize: 64)),
           SizedBox(height: 16),
-          Text('Noch keine Traum-Einträge',
+          WBEmptyText('Noch keine Traum-Einträge',
               style: TextStyle(
                   color: Colors.white,
                   fontSize: 17,

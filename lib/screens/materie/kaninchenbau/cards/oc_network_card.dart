@@ -8,6 +8,7 @@ import 'package:url_launcher/url_launcher.dart';
 import '../models/thread.dart';
 import '../widgets/kb_design.dart';
 import 'network_card.dart';
+import '../../../../widgets/wb_empty_text.dart';
 
 class OcNetworkCard extends StatefulWidget {
   final List<OcNetworkOfficer> items;
@@ -160,7 +161,7 @@ class _OcNetworkCardState extends State<OcNetworkCard> {
         else if (items.isEmpty)
           Padding(
               padding: const EdgeInsets.all(20),
-              child: Text('Keine Vorstands-Verflechtungen zum Thema gefunden.',
+              child: WBEmptyText('Keine Vorstands-Verflechtungen zum Thema gefunden.',
                   style: TextStyle(color: Colors.white.withValues(alpha: 0.4))))
         else
           ...items.take(10).map(_buildItem),

@@ -3,6 +3,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
 import '../../../widgets/wb/wb_emoji_icon.dart';
+import '../../../widgets/wb_empty_text.dart';
 // ─────────────────────────────────────────────────────────────────────────────
 // BodyScanToolScreen – 3 Tabs
 //   Tab 0: Scan    (Symptome wählen → Chakra-Score berechnen)
@@ -800,7 +801,7 @@ class _HistoryTabState extends State<_HistoryTab> {
       return const Center(
         child: Padding(
           padding: EdgeInsets.all(24),
-          child: Text(
+          child: WBEmptyText(
               'Noch keine Scans gespeichert.\nFühre deinen ersten Körperscan durch.',
               style: TextStyle(color: Colors.white54),
               textAlign: TextAlign.center),

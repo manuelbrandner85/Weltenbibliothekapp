@@ -13,6 +13,7 @@ import '../services/kaninchenbau_service.dart';
 import '../widgets/kb_design.dart';
 import '../widgets/network_3d_view.dart';
 import '../../../../utils/wb_network_image.dart';
+import '../../../../widgets/wb_empty_text.dart';
 
 class NetworkCard extends StatefulWidget {
   final List<NetworkNode> nodes;
@@ -249,7 +250,7 @@ class _NetworkCardState extends State<NetworkCard>
             Icon(Icons.hub,
                 color: Colors.white.withValues(alpha: 0.18), size: 36),
             const SizedBox(height: 10),
-            Text(
+            WBEmptyText(
               'Keine Wikidata-Verbindungen gefunden',
               style: TextStyle(color: Colors.white.withValues(alpha: 0.4)),
             ),

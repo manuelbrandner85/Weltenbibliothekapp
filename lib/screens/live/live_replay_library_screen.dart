@@ -31,6 +31,7 @@ import '../../widgets/cinematic/wb_glass_app_bar.dart';
 import '../../widgets/cinematic/wb_vignette.dart';
 import '../../widgets/wb_cached_image.dart';
 import '../../utils/wb_error_text.dart';
+import '../../widgets/wb_empty_text.dart';
 
 // =========================================================================
 // MODELS
@@ -1231,7 +1232,7 @@ class _EmptyState extends StatelessWidget {
               style: TextStyle(fontSize: 96),
             ),
             const SizedBox(height: 16),
-            Text(
+            WBEmptyText(
               'Noch keine Aufzeichnungen',
               textAlign: TextAlign.center,
               style: GoogleFonts.inter(
