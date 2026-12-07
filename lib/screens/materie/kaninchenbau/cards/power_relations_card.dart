@@ -7,7 +7,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../models/thread.dart';
+import '../services/kb_result.dart';
 import '../widgets/kb_design.dart';
+import '../widgets/kb_result_list.dart';
 import '../../../../widgets/wb_empty_text.dart';
 
 class PowerRelationsCard extends StatelessWidget {
@@ -44,7 +46,7 @@ class PowerRelationsCard extends StatelessWidget {
               const Spacer(),
               if (relations.isNotEmpty)
                 Text(
-                  '${relations.length} Verbindungen',
+                  '${kbCount(relations)} Verbindungen',
                   style: TextStyle(
                     color: Colors.white.withValues(alpha: 0.4),
                     fontSize: 11,
@@ -63,10 +65,12 @@ class PowerRelationsCard extends StatelessWidget {
           const SizedBox(height: 14),
           if (loading)
             _buildLoading()
-          else if (relations.isEmpty)
-            _buildEmpty()
           else
-            ...relations.map((r) => _buildRelation(context, r)),
+            KbResultList(
+              items: relations,
+              builder: (r) => _buildRelation(context, r),
+              empty: _buildEmpty(),
+            ),
         ],
       ),
     );
@@ -120,8 +124,6 @@ class PowerRelationsCard extends StatelessWidget {
                 Expanded(
                   child: Text(
                     r.entity1,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
                     style: const TextStyle(
                       color: Colors.white,
                       fontSize: 13,
@@ -149,8 +151,6 @@ class PowerRelationsCard extends StatelessWidget {
                 Expanded(
                   child: Text(
                     r.entity2,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
                     textAlign: TextAlign.right,
                     style: const TextStyle(
                       color: Colors.white,
@@ -163,10 +163,8 @@ class PowerRelationsCard extends StatelessWidget {
             ),
             if (r.description.isNotEmpty) ...[
               const SizedBox(height: 6),
-              Text(
-                r.description,
+              KbExpandableText(r.description,
                 maxLines: 2,
-                overflow: TextOverflow.ellipsis,
                 style: TextStyle(
                   color: Colors.white.withValues(alpha: 0.6),
                   fontSize: 11.5,
@@ -177,7 +175,7 @@ class PowerRelationsCard extends StatelessWidget {
             if (r.amount != null && r.amount! > 0) ...[
               const SizedBox(height: 4),
               Text(
-                _fmtAmount(r.amount!.toDouble()),
+                kbMoney(r.amount!, r.currency),
                 style: TextStyle(
                   color: KbDesign.goldAccent,
                   fontSize: 11,
@@ -190,12 +188,6 @@ class PowerRelationsCard extends StatelessWidget {
         ),
       ),
     );
-  }
-
-  String _fmtAmount(double usd) {
-    if (usd >= 1e6) return '\$${(usd / 1e6).toStringAsFixed(1)}M';
-    if (usd >= 1e3) return '\$${(usd / 1e3).toStringAsFixed(1)}K';
-    return '\$${usd.toStringAsFixed(0)}';
   }
 
   Future<void> _open(String url) async {

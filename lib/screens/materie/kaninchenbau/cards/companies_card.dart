@@ -5,7 +5,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../models/thread.dart';
+import '../services/kb_result.dart';
 import '../widgets/kb_design.dart';
+import '../widgets/kb_result_list.dart';
 import '../../../../widgets/wb_empty_text.dart';
 
 class CompaniesCard extends StatelessWidget {
@@ -36,22 +38,24 @@ class CompaniesCard extends StatelessWidget {
                     fontWeight: FontWeight.bold)),
             const Spacer(),
             if (companies.isNotEmpty)
-              Text('${companies.length}',
+              Text(kbCount(companies),
                   style: TextStyle(
                       color: Colors.white.withValues(alpha: 0.5),
                       fontSize: 11)),
           ]),
           const SizedBox(height: 4),
-          Text('OpenCorporates · GLEIF LEI · 200M+ globale Registrierungen',
+          Text('GLEIF · weltweites Register der Firmenkennungen (LEI)',
               style: TextStyle(
                   color: Colors.white.withValues(alpha: 0.45), fontSize: 11)),
           const SizedBox(height: 14),
           if (loading)
             _buildLoading()
-          else if (companies.isEmpty)
-            _buildEmpty()
           else
-            ...companies.take(8).map(_buildEntry),
+            KbResultList(
+              items: companies,
+              builder: _buildEntry,
+              empty: _buildEmpty(),
+            ),
         ],
       ),
     );
@@ -109,9 +113,7 @@ class CompaniesCard extends StatelessWidget {
                     style: const TextStyle(
                         color: Colors.white,
                         fontSize: 13,
-                        fontWeight: FontWeight.w700),
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis),
+                        fontWeight: FontWeight.w700)),
               ),
               _sourceBadge(c.source),
             ]),
@@ -135,7 +137,7 @@ class CompaniesCard extends StatelessWidget {
                 ),
               if (c.lei != null)
                 _chip(
-                    'LEI: ${c.lei!.substring(0, 8)}…', const Color(0xFF7986CB)),
+                    'LEI: ${c.lei}', const Color(0xFF7986CB)),
             ]),
             if (c.registered != null && c.registered!.isNotEmpty) ...[
               const SizedBox(height: 4),

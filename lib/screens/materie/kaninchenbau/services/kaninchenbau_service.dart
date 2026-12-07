@@ -2,6 +2,7 @@
 /// und mappt zu Karten-Daten.
 library;
 
+import 'dart:async';
 import 'dart:convert';
 import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
@@ -10,6 +11,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import '../../../../config/api_config.dart';
 import '../../../../services/free_api_service.dart';
 import '../models/thread.dart';
+import 'kb_result.dart';
 import 'saved_threads_service.dart';
 
 class KaninchenbauService {
@@ -73,154 +75,170 @@ class KaninchenbauService {
     return words.join(' ');
   }
 
+  // ── Gemeinsame Abrufe ─────────────────────────────────────────────────────
+  final _running = <String, Future<Object?>>{};
+  final _startedAt = <String, DateTime>{};
+
+  /// Ein Abruf für mehrere Karten, zehn Minuten gültig. Fehler werden nicht
+  /// behalten, damit "Erneut versuchen" wirklich neu lädt.
+  Future<T> _shared<T>(String key, Future<T> Function() load) {
+    final now = DateTime.now();
+    _startedAt.removeWhere((k, at) {
+      final old = now.difference(at).inMinutes >= 10;
+      if (old) _running.remove(k);
+      return old;
+    });
+    final known = _running[key];
+    if (known is Future<T>) return known;
+    final future = load();
+    _running[key] = future;
+    _startedAt[key] = now;
+    unawaited(future.then<void>((_) {}, onError: (Object _) {
+      _running.remove(key);
+      _startedAt.remove(key);
+    }));
+    return future;
+  }
+
+  /// JSON von unserem Server. Wirft, wenn keine Quelle geantwortet hat.
+  Future<Map<String, dynamic>> _workerJson(String path, String topic) async {
+    final data = await kbGetJson(
+      Uri.parse('${ApiConfig.workerUrl}$path'
+          '?topic=${Uri.encodeQueryComponent(topic)}'),
+      seconds: 40,
+    ) as Map<String, dynamic>;
+    if (data['unavailable'] == true) {
+      throw const KbSourceException('nicht erreichbar');
+    }
+    return data;
+  }
+
+  /// Wikipedia, Nachrichten, arXiv und Europeana in einem Abruf.
+  Future<Map<String, dynamic>> fetchDeep(String topic, {bool refresh = false}) {
+    final key = 'deep:$topic';
+    if (refresh) unawaited(_running.remove(key));
+    return _shared(key, () => _workerJson('/api/kaninchenbau/deep', topic));
+  }
+
+  Future<Map<String, dynamic>> _fetchRss(String topic) =>
+      _shared('rss:$topic', () => _workerJson('/api/rss/aggregate', topic));
+
+  // ── Thema -> Wikidata-Eintrag ─────────────────────────────────────────────
+  Future<_Entity?> _resolveEntity(String topic) =>
+      _shared<_Entity?>('entity:$topic', () => _findEntity(topic));
+
+  /// Erst der deutsche Wikipedia-Artikel (trifft die bekannte Bedeutung),
+  /// dann die Wikidata-Suche. Wirft, wenn die Quellen nicht antworten.
+  Future<_Entity?> _findEntity(String topic) async {
+    final names = {normalizeTopic(topic), topic};
+    for (final name in names) {
+      try {
+        final page = await kbGetJson(Uri.parse(
+            'https://de.wikipedia.org/api/rest_v1/page/summary/'
+            '${Uri.encodeComponent(name.replaceAll(' ', '_'))}')) as Map;
+        final id = kbText(page['wikibase_item']);
+        if (page['type'] == 'disambiguation' || !_isQid(id)) continue;
+        final description = kbText(page['description']);
+        final thumbnail = page['thumbnail'];
+        return _Entity(
+          id: id,
+          label: kbText(page['title']),
+          description:
+              description.isEmpty ? kbText(page['extract']) : description,
+          url: 'https://www.wikidata.org/wiki/$id',
+          image: thumbnail is Map ? kbTextOrNull(thumbnail['source']) : null,
+        );
+      } catch (e) {
+        debugPrint('Wikipedia-Eintrag: $e');
+      }
+    }
+    for (final name in names) {
+      final found = await kbGetJson(Uri.parse(
+          'https://www.wikidata.org/w/api.php?action=wbsearchentities'
+          '&search=${Uri.encodeQueryComponent(name)}'
+          '&language=de&uselang=de&limit=1&format=json&origin=*')) as Map;
+      for (final hit in (found['search'] as List? ?? const []).cast<Map>()) {
+        final id = kbText(hit['id']);
+        if (!_isQid(id)) continue;
+        return _Entity(
+          id: id,
+          label: kbText(hit['label']),
+          description: kbText(hit['description']),
+          url: 'https://www.wikidata.org/wiki/$id',
+        );
+      }
+    }
+    return null;
+  }
+
+  static bool _isQid(String id) => RegExp(r'^Q\d+$').hasMatch(id);
+
   // ── Wikipedia-Netzwerk-Fallback ───────────────────────────────────────────
   Future<NetworkGraph> fetchWikipediaNetwork(String topic) async {
     final centerNode =
         NetworkNode(id: 'center', label: topic, type: 'concept', weight: 1.0);
     try {
-      final resp = await http
-          .get(
-            Uri.parse(
-                '${ApiConfig.workerUrl}/api/kaninchenbau/wikipedia-network?topic=${Uri.encodeQueryComponent(topic)}'),
-          )
-          .timeout(const Duration(seconds: 15));
-      if (resp.statusCode != 200) {
-        return NetworkGraph(nodes: [centerNode], edges: const []);
-      }
-      final data = jsonDecode(resp.body) as Map<String, dynamic>;
+      final data =
+          await _workerJson('/api/kaninchenbau/wikipedia-network', topic);
       if (data['found'] != true) {
         return NetworkGraph(nodes: [centerNode], edges: const []);
       }
-
-      final realCenter = NetworkNode(
-        id: 'center',
-        label: (data['title'] as String? ?? topic),
-        type: 'concept',
-        weight: 1.0,
-      );
-      final links = (data['links'] as List?)?.cast<String>() ?? const [];
-      final categories =
-          (data['categories'] as List?)?.cast<String>() ?? const [];
-
-      final nodes = <NetworkNode>[realCenter];
-      final edges = <NetworkEdge>[];
-      var idx = 0;
-
-      for (final link in links.take(12)) {
-        final nodeId = 'wn$idx';
-        nodes.add(NetworkNode(
-          id: nodeId,
-          label: link,
+      final title = kbText(data['title']);
+      final nodes = <NetworkNode>[
+        NetworkNode(
+          id: 'center',
+          label: title.isEmpty ? topic : title,
           type: 'concept',
-          weight: 0.65 - (idx * 0.02).clamp(0.0, 0.35),
-        ));
+          weight: 1.0,
+        ),
+      ];
+      final edges = <NetworkEdge>[];
+      void add(String label, String type, String relation, double strength) {
+        final id = 'w${nodes.length}';
+        nodes.add(
+            NetworkNode(id: id, label: label, type: type, weight: strength));
         edges.add(NetworkEdge(
-          fromId: 'center',
-          toId: nodeId,
-          label: 'Wikipedia-Link',
-          strength: 0.55,
-        ));
-        idx++;
+            fromId: 'center', toId: id, label: relation, strength: strength));
       }
-      for (final cat in categories.take(6)) {
-        final nodeId = 'wc$idx';
-        nodes.add(NetworkNode(
-          id: nodeId,
-          label: cat,
-          type: 'org',
-          weight: 0.5,
-        ));
-        edges.add(NetworkEdge(
-          fromId: 'center',
-          toId: nodeId,
-          label: 'Kategorie',
-          strength: 0.4,
-        ));
-        idx++;
+
+      for (final link in kbTexts(data['links'])) {
+        add(link, 'concept', 'Wikipedia-Link', 0.55);
+      }
+      for (final category in kbTexts(data['categories'])) {
+        add(category, 'org', 'Kategorie', 0.4);
       }
       return NetworkGraph(nodes: nodes, edges: edges);
     } catch (e) {
       debugPrint('WikipediaNetwork-Error: $e');
-      return NetworkGraph(nodes: [centerNode], edges: const []);
+      return NetworkGraph(nodes: [centerNode], edges: const [], failed: true);
     }
   }
 
   // ── NARA — National Archives Catalog ─────────────────────────────────────
-  Future<List<Map<String, String>>> fetchNaraDocuments(String topic) async {
-    try {
-      final resp = await http
-          .get(
-            Uri.parse(
-                '${ApiConfig.workerUrl}/api/kaninchenbau/nara?topic=${Uri.encodeQueryComponent(topic)}'),
-          )
-          .timeout(const Duration(seconds: 15));
-      if (resp.statusCode != 200) return [];
-      final data = jsonDecode(resp.body) as Map<String, dynamic>;
-      return ((data['items'] as List?) ?? const [])
-          .map((e) {
-            final m = e as Map<String, dynamic>;
-            return {
-              'title': m['title']?.toString() ?? '',
-              'date': m['date']?.toString() ?? '',
-              'description': m['description']?.toString() ?? '',
-              'url': m['url']?.toString() ?? '',
-              'access': m['access']?.toString() ?? '',
-              'source': 'NARA',
-            };
-          })
-          .where((e) => (e['title'] ?? '').isNotEmpty)
-          .toList();
-    } catch (e) {
-      debugPrint('NARA-Error: $e');
-      return [];
-    }
-  }
+  Future<List<Map<String, String>>> fetchNaraDocuments(String topic) => loadKb(
+        'nara',
+        topic,
+        (m) => {
+          'title': kbText(m['title']),
+          'date': kbText(m['date']),
+          'description': kbText(m['description']),
+          'url': kbText(m['url']),
+          'access': kbText(m['access']),
+          'source': 'NARA',
+        },
+      );
 
-  // ── Wikipedia keypersons fallback ─────────────────────────────────────────
-  Future<List<KeyPerson>> fetchKeyPersonsWikipedia(String topic) async {
-    try {
-      final resp = await http
-          .get(
-            Uri.parse(
-                '${ApiConfig.workerUrl}/api/kaninchenbau/keypersons-wiki?topic=${Uri.encodeQueryComponent(topic)}'),
-          )
-          .timeout(const Duration(seconds: 15));
-      if (resp.statusCode != 200) return [];
-      final data = jsonDecode(resp.body) as Map<String, dynamic>;
-      return ((data['persons'] as List?) ?? const [])
-          .map((m) {
-            final e = m as Map<String, dynamic>;
-            return KeyPerson(
-              id: e['id']?.toString() ?? '',
-              name: e['name']?.toString() ?? '',
-              description: e['description']?.toString() ?? '',
-              role: e['role']?.toString() ?? 'Erwähnt',
-              imageUrl: null,
-            );
-          })
-          .where((p) => p.name.isNotEmpty)
-          .toList();
-    } catch (e) {
-      debugPrint('KeyPersonsWiki-Error: $e');
-      return [];
-    }
-  }
-
-  /// Wikidata-Entity holen — Identität (Name, Beschreibung).
+  /// Identität (Name, Beschreibung, Bild). null = kein Eintrag, wirft bei
+  /// nicht erreichbarer Quelle.
   Future<Map<String, dynamic>?> fetchIdentity(String topic) async {
-    try {
-      final entries = await _free.fetchWikidataEntries(topic, limit: 1);
-      if (entries.isEmpty) return null;
-      final e = entries.first;
-      return {
-        'label': e.label,
-        'description': e.description ?? '',
-        'url': e.url,
-      };
-    } catch (e) {
-      debugPrint('Identity-Error: $e');
-      return null;
-    }
+    final e = await _resolveEntity(topic);
+    if (e == null) return null;
+    return {
+      'label': e.label,
+      'description': e.description,
+      'url': e.url,
+      'image': e.image,
+    };
   }
 
   /// LEGACY: nur für Kompatibilität — neue Nutzer sollten fetchNetworkGraph verwenden.
@@ -229,174 +247,120 @@ class KaninchenbauService {
     return graph.nodes;
   }
 
-  /// ECHTER Netzwerk-Graph via Wikidata SPARQL mit Wikipedia-Fallback.
+  /// Wikidata-Eigenschaften im Netzwerk und ihre Beschriftung.
+  static const _relations = {
+    'P108': 'arbeitet bei',
+    'P102': 'Partei',
+    'P463': 'Mitglied',
+    'P39': 'Position',
+    'P26': 'Ehepartner',
+    'P40': 'Kind',
+    'P22': 'Vater',
+    'P25': 'Mutter',
+    'P3373': 'Geschwister',
+    'P184': 'Promotion bei',
+    'P800': 'Werk',
+    'P749': 'Mutter-Org',
+    'P355': 'Tochter-Org',
+    'P127': 'Eigentümer',
+    'P488': 'Vorsitz',
+    'P169': 'CEO',
+    'P112': 'Gründer',
+    'P710': 'Teilnehmer',
+    'P1830': 'besitzt',
+    'P50': 'Autor',
+    'P159': 'Sitz',
+    'P361': 'Teil von',
+    'P166': 'Preis',
+  };
+
+  /// Netzwerk-Graph aus Wikidata mit Wikipedia-Fallback.
   Future<NetworkGraph> fetchNetworkGraph(String topic) async {
-    final centerNode =
-        NetworkNode(id: 'center', label: topic, type: 'concept', weight: 1.0);
+    final _Entity? entity;
+    final List<Map<dynamic, dynamic>> rows;
     try {
-      // Topic normalisieren für bessere API-Treffer ("JFK Akten" → "JFK")
-      final normalized = normalizeTopic(topic);
-
-      // 1. Entity-ID via Wikidata-Suche — erst normalisiert, dann original
-      List entries = await _free.fetchWikidataEntries(normalized, limit: 1);
-      if (entries.isEmpty && normalized != topic) {
-        entries = await _free.fetchWikidataEntries(topic, limit: 1);
-      }
-      if (entries.isEmpty) {
-        return NetworkGraph(nodes: [centerNode], edges: const []);
-      }
-      final entityId = entries.first.id; // z.B. Q43287
-      if (!RegExp(r'^Q\d+$').hasMatch(entityId)) {
-        return NetworkGraph(nodes: [centerNode], edges: const []);
-      }
-
-      // Center-Label durch echten Wikidata-Label ersetzen (wenn verfügbar)
-      final realCenter = NetworkNode(
-        id: 'center',
-        label: entries.first.label.isNotEmpty ? entries.first.label : topic,
-        type: _typeFromDescription(entries.first.description ?? ''),
-        weight: 1.0,
-      );
-
-      // 2026-06-07: Zusaetzlich P18 (image) des CENTER-Knotens und
-      // der Targets mitziehen. Damit zeigen wir Personen-Fotos /
-      // Firmen-Logos im Netz statt nur Emoji.
-      // 2. SPARQL-Abfrage für outgoing-Beziehungen + Bilder
+      entity = await _resolveEntity(topic);
+      if (entity == null) return fetchWikipediaNetwork(topic);
       final sparql = '''
-SELECT ?prop ?propLabel ?target ?targetLabel ?targetType ?targetTypeLabel
-       ?centerImg ?targetImg WHERE {
-  VALUES ?prop {
-    wdt:P108 wdt:P102 wdt:P463 wdt:P39 wdt:P26 wdt:P40 wdt:P22 wdt:P25
-    wdt:P3373 wdt:P184 wdt:P800 wdt:P749 wdt:P127 wdt:P488 wdt:P169
-    wdt:P112 wdt:P710 wdt:P1830 wdt:P50 wdt:P159 wdt:P361 wdt:P166
-  }
-  wd:$entityId ?prop ?target.
+SELECT ?prop ?target ?targetLabel ?targetTypeLabel ?centerImg ?targetImg WHERE {
+  VALUES ?prop { ${_relations.keys.map((p) => 'wdt:$p').join(' ')} }
+  wd:${entity.id} ?prop ?target.
   OPTIONAL { ?target wdt:P31 ?targetType. }
-  OPTIONAL { wd:$entityId wdt:P18 ?centerImg. }
+  OPTIONAL { wd:${entity.id} wdt:P18 ?centerImg. }
   OPTIONAL { ?target wdt:P18 ?targetImg. }
-  SERVICE wikibase:label {
-    bd:serviceParam wikibase:language "de,en".
-    ?prop rdfs:label ?propLabel.
-    ?target rdfs:label ?targetLabel.
-    ?targetType rdfs:label ?targetTypeLabel.
-  }
+  SERVICE wikibase:label { bd:serviceParam wikibase:language "de,mul,en". }
 }
-LIMIT 60
+LIMIT 1000
 ''';
+      final data = await kbGetJson(
+        Uri.parse('https://query.wikidata.org/sparql?format=json'
+            '&query=${Uri.encodeQueryComponent(sparql)}'),
+        headers: const {'Accept': 'application/sparql-results+json'},
+        seconds: 30,
+      ) as Map;
+      final results = data['results'] as Map;
+      rows = (results['bindings'] as List).cast<Map<dynamic, dynamic>>();
+    } catch (e) {
+      debugPrint('Network-Graph-Error: $e');
+      final fallback = await fetchWikipediaNetwork(topic);
+      return fallback.nodes.length > 1
+          ? fallback
+          : NetworkGraph(nodes: fallback.nodes, edges: const [], failed: true);
+    }
 
-      final url = Uri.parse(
-          'https://query.wikidata.org/sparql?format=json&query=${Uri.encodeQueryComponent(sparql)}');
-      final resp = await http.get(url, headers: {
-        'Accept': 'application/sparql-results+json',
-        'User-Agent':
-            'WeltenbibliothekKaninchenbau/1.0 (https://weltenbibliothek.app; dev@weltenbibliothek.app)',
-      }).timeout(const Duration(seconds: 18));
-      if (resp.statusCode != 200) {
-        debugPrint('SPARQL HTTP ${resp.statusCode}');
-        return NetworkGraph(nodes: [realCenter], edges: const []);
+    String value(Map<dynamic, dynamic> row, String key) {
+      final cell = row[key];
+      return cell is Map ? kbText(cell['value']) : '';
+    }
+
+    // Je Ziel ein Knoten, je Ziel und Beziehung eine Kante.
+    final nodes = <String, NetworkNode>{}; // Wikidata-ID -> Knoten
+    final edgeKeys = <String>{};
+    final edges = <NetworkEdge>[];
+    String? centerImage;
+    for (final row in rows) {
+      final centerImg = value(row, 'centerImg');
+      if (centerImage == null && centerImg.isNotEmpty) {
+        centerImage = _commonsThumb(centerImg, 160);
       }
-
-      final data = jsonDecode(resp.body) as Map<String, dynamic>;
-      final bindings =
-          ((data['results'] as Map?)?['bindings'] as List?) ?? const [];
-
-      // 2026-06-07 Dedup-Regel ("locker -- max 1 Kante pro Relation-Typ"):
-      //  - Pro targetId genau 1 Knoten (egal wie oft sie vorkommt).
-      //  - Pro (targetId, propLabel) genau 1 Kante. Falls Wikidata derselben
-      //    Relation mehrmals zurueckliefert -> nur die erste zaehlt.
-      //  - Selbstschleifen (targetId == entityId) werden ueberprungen.
-      //  - Spiegelkanten (B -> A, wenn A -> B schon existiert) ebenfalls.
-      final nodeMap = <String, NetworkNode>{}; // Wikidata-Qid -> Node
-      final edgeKeys = <String>{}; // "<fromId>-<toId>-<rel>" set
-      final edges = <NetworkEdge>[];
-      String? centerImageUrl; // P18 fuer den Center-Knoten
-      var idx = 0;
-
-      for (final raw in bindings) {
-        final m = raw as Map<String, dynamic>;
-        final targetUri = (m['target']?['value'] ?? '').toString();
-        final targetLabel = (m['targetLabel']?['value'] ?? '').toString();
-        final propLabel = (m['propLabel']?['value'] ?? '').toString();
-        final targetTypeLabel =
-            (m['targetTypeLabel']?['value'] ?? '').toString();
-        // Commons-File-URLs ("http://commons.wikimedia.org/wiki/Special:FilePath/...")
-        final centerImgUri = (m['centerImg']?['value'] ?? '').toString();
-        final targetImgUri = (m['targetImg']?['value'] ?? '').toString();
-
-        if (centerImageUrl == null && centerImgUri.isNotEmpty) {
-          centerImageUrl = _commonsThumb(centerImgUri, 160);
-        }
-
-        if (targetUri.isEmpty || targetLabel.isEmpty) continue;
-        // Skip Treffer wo Label nur die Q-ID ist (= kein DE/EN Label vorhanden)
-        if (RegExp(r'^Q\d+$').hasMatch(targetLabel)) continue;
-
-        // Eindeutige Node-ID aus URI
-        final targetId = targetUri.split('/').last;
-        // Selbstschleife ausschliessen.
-        if (targetId == entityId) continue;
-
-        if (!nodeMap.containsKey(targetId)) {
-          if (nodeMap.length >= 16) continue; // Cap fuer Lesbarkeit
-          nodeMap[targetId] = NetworkNode(
-            id: 'n$idx',
-            label: targetLabel,
-            type: _typeFromTargetType(targetTypeLabel),
-            weight: 0.65 - (idx * 0.015).clamp(0.0, 0.4),
-            imageUrl: targetImgUri.isNotEmpty
-                ? _commonsThumb(targetImgUri, 96)
-                : null,
-          );
-          idx++;
-        } else if (nodeMap[targetId]!.imageUrl == null &&
-            targetImgUri.isNotEmpty) {
-          // Spaeteres Binding bringt das Bild nach -- nachtragen.
-          final existing = nodeMap[targetId]!;
-          nodeMap[targetId] = NetworkNode(
-            id: existing.id,
-            label: existing.label,
-            type: existing.type,
-            weight: existing.weight,
-            imageUrl: _commonsThumb(targetImgUri, 96),
-          );
-        }
-
-        // Dedup pro (target, relation). Selbe Relation 2x kommt nicht durch.
-        final rel = _germanizeRelation(propLabel);
-        final key = '${nodeMap[targetId]!.id}-$rel';
-        if (edgeKeys.contains(key)) continue;
-        edgeKeys.add(key);
-
+      final id = value(row, 'target').split('/').last;
+      final label = value(row, 'targetLabel');
+      if (!_isQid(id) || id == entity.id || label.isEmpty || _isQid(label)) {
+        continue;
+      }
+      final type = _typeFromTargetType(value(row, 'targetTypeLabel'));
+      final img = value(row, 'targetImg');
+      final known = nodes[id];
+      nodes[id] = NetworkNode(
+        id: known?.id ?? 'n${nodes.length}',
+        label: label,
+        type: known == null || known.type == 'concept' ? type : known.type,
+        weight:
+            known?.weight ?? 0.65 - (nodes.length * 0.015).clamp(0.0, 0.4),
+        imageUrl: known?.imageUrl ??
+            (img.isEmpty ? null : _commonsThumb(img, 96)),
+      );
+      final relation =
+          _relations[value(row, 'prop').split('/').last] ?? 'verbunden';
+      if (edgeKeys.add('$id-$relation')) {
         edges.add(NetworkEdge(
           fromId: 'center',
-          toId: nodeMap[targetId]!.id,
-          label: rel,
+          toId: nodes[id]!.id,
+          label: relation,
           strength: 0.7,
         ));
       }
-
-      // Center-Knoten mit Bild aktualisieren (falls vorhanden).
-      final centerWithImg = NetworkNode(
-        id: realCenter.id,
-        label: realCenter.label,
-        type: realCenter.type,
-        weight: realCenter.weight,
-        imageUrl: centerImageUrl,
-      );
-
-      final nodes = <NetworkNode>[centerWithImg, ...nodeMap.values];
-
-      // Fallback NUR wenn KEIN einziger Knoten gefunden wurde -- vermeidet
-      // doppeltes Auflisten verwandter Treffer (vorher Quelle 1 der Dopplungen).
-      if (nodes.length <= 1) {
-        return fetchWikipediaNetwork(topic);
-      }
-
-      return NetworkGraph(nodes: nodes, edges: edges);
-    } catch (e) {
-      debugPrint('Network-Graph-Error: $e');
-      return NetworkGraph(nodes: [centerNode], edges: const []);
     }
+    if (nodes.isEmpty) return fetchWikipediaNetwork(topic);
+
+    final center = NetworkNode(
+      id: 'center',
+      label: entity.label.isEmpty ? topic : entity.label,
+      type: _typeFromDescription(entity.description),
+      weight: 1.0,
+      imageUrl: centerImage,
+    );
+    return NetworkGraph(nodes: [center, ...nodes.values], edges: edges);
   }
 
   /// Baut aus einer Wikimedia-Commons-File-URL einen Thumbnail-Link.
@@ -407,58 +371,8 @@ LIMIT 60
     if (filePathUrl.isEmpty) return filePathUrl;
     // Special:FilePath-URLs duerfen einfach um ?width=N erweitert werden.
     final sep = filePathUrl.contains('?') ? '&' : '?';
-    return '$filePathUrl${sep}width=$width';
-  }
-
-  /// Mappt Wikidata-Property-Labels (englisch/gemischt) auf knappe deutsche Labels.
-  String _germanizeRelation(String prop) {
-    final p = prop.toLowerCase();
-    const map = {
-      'employer': 'arbeitet bei',
-      'arbeitgeber': 'arbeitet bei',
-      'member of political party': 'Partei',
-      'mitglied einer politischen partei': 'Partei',
-      'member of': 'Mitglied',
-      'mitglied von': 'Mitglied',
-      'position held': 'Position',
-      'innegehabte position': 'Position',
-      'spouse': 'Ehepartner',
-      'ehepartner': 'Ehepartner',
-      'child': 'Kind',
-      'kind': 'Kind',
-      'father': 'Vater',
-      'vater': 'Vater',
-      'mother': 'Mutter',
-      'mutter': 'Mutter',
-      'sibling': 'Geschwister',
-      'geschwister': 'Geschwister',
-      'doctoral advisor': 'Doktorvater',
-      'notable work': 'Werk',
-      'parent organization': 'Mutter-Org',
-      'übergeordnete organisation': 'Mutter-Org',
-      'owned by': 'Eigentümer',
-      'eigentümer': 'Eigentümer',
-      'chairperson': 'Vorsitz',
-      'chair': 'Vorsitz',
-      'vorsitzender': 'Vorsitz',
-      'chief executive officer': 'CEO',
-      'ceo': 'CEO',
-      'founded by': 'Gründer',
-      'gründer': 'Gründer',
-      'participant': 'Teilnehmer',
-      'teilnehmer': 'Teilnehmer',
-      'owner of': 'besitzt',
-      'author': 'Autor',
-      'autor': 'Autor',
-      'headquarters location': 'Sitz',
-      'sitz': 'Sitz',
-      'part of': 'Teil von',
-      'award received': 'Preis',
-    };
-    for (final entry in map.entries) {
-      if (p.contains(entry.key)) return entry.value;
-    }
-    return prop.isEmpty ? 'verbunden' : prop;
+    final secure = filePathUrl.replaceFirst('http://', 'https://');
+    return '$secure${sep}width=$width';
   }
 
   String _typeFromDescription(String desc) {
@@ -524,66 +438,109 @@ LIMIT 60
     return 'concept';
   }
 
-  /// Quellen aggregieren — offizielle (Guardian) + neutrale (CrossRef).
-  /// Parallel via separate Futures (mixed return-types → kein Future.wait).
-  Future<List<SourceItem>> fetchSources(String topic) async {
-    final results = <SourceItem>[];
-
-    final guardianFuture = _free
-        .fetchGuardianNews(topic, limit: 4)
-        .catchError((_) => <GuardianArticle>[]);
-    final crossrefFuture = _free
-        .fetchCrossRefWorks(topic, limit: 4)
-        .catchError((_) => <CrossRefWork>[]);
-
-    final guardianList = await guardianFuture;
-    for (final g in guardianList.take(3)) {
-      results.add(SourceItem(
-        title: g.webTitle,
-        url: g.webUrl,
-        snippet: g.sectionName ?? g.trailText ?? '',
-        lens: SourceLens.official,
-        credibility: 78,
-      ));
-    }
-
-    final crossrefList = await crossrefFuture;
-    for (final c in crossrefList.take(3)) {
-      results.add(SourceItem(
-        title: c.title,
-        url: 'https://doi.org/${c.doi}',
-        snippet: '${c.publisher} · ${c.year ?? ""}',
-        lens: SourceLens.neutral,
-        credibility: 85,
-      ));
-    }
-
-    return results;
-  }
-
-  /// Zeitstrahl: GDELT-Events.
-  Future<List<TimelineEntry>> fetchTimeline(String topic) async {
-    final entries = <TimelineEntry>[];
-    try {
-      final gdelt = await _free.fetchGdeltEvents(query: topic, limit: 8);
-      for (final g in gdelt) {
-        final dateStr = g.seendate;
-        int year = DateTime.now().year;
-        if (dateStr.length >= 4) {
-          year = int.tryParse(dateStr.substring(0, 4)) ?? year;
+  /// Quellen: Guardian (Nachrichten) und CrossRef (Fachartikel).
+  Future<List<SourceItem>> fetchSources(String topic) => guardKb(() async {
+        final q = Uri.encodeQueryComponent(topic);
+        final failed = <String>[];
+        Future<List<SourceItem>> part(
+            String name, Future<List<SourceItem>> Function() load) async {
+          try {
+            return await load();
+          } catch (e) {
+            debugPrint('$name: $e');
+            failed.add(name);
+            return const [];
+          }
         }
-        entries.add(TimelineEntry(
-          year: year,
-          title: g.title,
-          sourceUrl: g.url,
-        ));
-      }
-    } catch (e) {
-      debugPrint('Timeline-Error: $e');
-    }
-    entries.sort((a, b) => a.year.compareTo(b.year));
-    return entries;
-  }
+
+        final parts = await Future.wait([
+          part('Guardian', () async {
+            final data = await kbGetJson(Uri.parse(
+                'https://content.guardianapis.com/search?q=$q&api-key=test'
+                '&show-fields=trailText&page-size=20&order-by=newest')) as Map;
+            final response = data['response'] as Map;
+            return (response['results'] as List)
+                .map((r) => GuardianArticle.fromJson(r as Map<String, dynamic>))
+                .map((g) => SourceItem(
+                      title: g.webTitle,
+                      url: g.webUrl,
+                      snippet: ['Guardian', if (g.sectionName != null) g.sectionName!]
+                          .join(' · '),
+                      lens: SourceLens.official,
+                    ))
+                .toList();
+          }),
+          part('CrossRef', () async {
+            final data = await kbGetJson(Uri.parse(
+                'https://api.crossref.org/works?query=$q&rows=20'
+                '&select=title,author,published-print,DOI,publisher,'
+                'is-referenced-by-count')) as Map;
+            final message = data['message'] as Map;
+            return (message['items'] as List)
+                .map((r) => CrossRefWork.fromJson(r as Map<String, dynamic>))
+                .where((c) => c.title.isNotEmpty)
+                .map((c) => SourceItem(
+                      title: c.title,
+                      url: 'https://doi.org/${c.doi}',
+                      snippet: [c.publisher, if (c.year != null) '${c.year}']
+                          .join(' · '),
+                      lens: SourceLens.neutral,
+                    ))
+                .toList();
+          }),
+        ]);
+        if (failed.length == parts.length) {
+          throw const KbSourceException('nicht erreichbar');
+        }
+        return KbResult(
+          parts.expand((p) => p),
+          note: failed.isEmpty
+              ? null
+              : 'Gerade nicht erreichbar: ${failed.join(', ')}',
+        );
+      });
+
+  /// Zeitstrahl: datierte Nachrichten aus GDELT und den RSS-Quellen.
+  Future<List<TimelineEntry>> fetchTimeline(String topic) => guardKb(() async {
+        final news = <Map<dynamic, dynamic>>[];
+        var answered = false;
+        try {
+          final deep = await fetchDeep(topic);
+          answered = !kbTexts(deep['failed']).contains('GDELT');
+          news.addAll((deep['gdelt_news_de'] as List? ?? const []).cast<Map>());
+        } catch (e) {
+          debugPrint('Timeline GDELT: $e');
+        }
+        try {
+          final rss = await _fetchRss(topic);
+          answered = true;
+          news.addAll((rss['items'] as List? ?? const []).cast<Map>());
+        } catch (e) {
+          debugPrint('Timeline RSS: $e');
+        }
+        if (!answered && news.isEmpty) {
+          throw const KbSourceException('nicht erreichbar');
+        }
+        final seen = <String>{};
+        final dated = <MapEntry<DateTime, TimelineEntry>>[];
+        for (final m in news) {
+          final at = DateTime.tryParse(kbText(m['date']))?.toLocal();
+          final title = kbText(m['title']);
+          if (at == null || title.isEmpty || !seen.add(title)) continue;
+          String two(int n) => n.toString().padLeft(2, '0');
+          dated.add(MapEntry(
+            at,
+            TimelineEntry(
+              year: at.year,
+              date: '${two(at.day)}.${two(at.month)}.${at.year}',
+              title: title,
+              sourceUrl: kbTextOrNull(m['url']),
+            ),
+          ));
+        }
+        dated.sort((a, b) => a.key.compareTo(b.key));
+        return KbResult(dated.map((e) => e.value));
+      });
 
   /// Verwandte Pfade — algorithmisch aus Datamuse + Wikidata.
   Future<List<String>> fetchRelatedTopics(String topic) async {
@@ -618,57 +575,49 @@ LIMIT 60
   }
 
   /// Sherlock-Lite via Worker — Username in 25 Netzwerken prüfen.
-  Future<List<SherlockHit>> sherlockCheck(String username) async {
-    try {
-      final resp = await http
-          .post(
-            Uri.parse('${ApiConfig.workerUrl}/api/sherlock/check'),
-            headers: {'Content-Type': 'application/json'},
-            body: jsonEncode({'username': username}),
-          )
-          .timeout(const Duration(seconds: 25));
-      if (resp.statusCode != 200) return [];
-      final data = jsonDecode(resp.body) as Map<String, dynamic>;
-      final results = (data['results'] as List?) ?? const [];
-      return results.map((raw) {
-        final m = raw as Map<String, dynamic>;
-        return SherlockHit(
-          platform: (m['name'] ?? '').toString(),
-          url: (m['url'] ?? '').toString(),
-          found: m['found'] == true,
-          statusCode: (m['status'] as int?) ?? 0,
-        );
-      }).toList();
-    } catch (e) {
-      debugPrint('Sherlock-Error: $e');
-      return [];
-    }
-  }
+  Future<KbResult<SherlockHit>> sherlockCheck(String username) =>
+      guardKb(() async {
+        final resp = await http
+            .post(
+              Uri.parse('${ApiConfig.workerUrl}/api/sherlock/check'),
+              headers: {'Content-Type': 'application/json'},
+              body: jsonEncode({'username': username}),
+            )
+            .timeout(const Duration(seconds: 25));
+        if (resp.statusCode != 200) {
+          throw KbSourceException('HTTP ${resp.statusCode}', resp.statusCode);
+        }
+        final data = jsonDecode(resp.body) as Map<String, dynamic>;
+        return KbResult((data['results'] as List? ?? const [])
+            .cast<Map<dynamic, dynamic>>()
+            .map((m) => SherlockHit(
+                  platform: kbText(m['name']),
+                  url: kbText(m['url']),
+                  found: m['found'] == true,
+                  statusCode: kbInt(m['status']) ?? 0,
+                )));
+      });
 
   /// RSS-Aggregator via Worker — 11 Quellen nach Topic gefiltert.
-  Future<List<RssItem>> fetchRssAggregate(String topic) async {
-    try {
-      final url = Uri.parse(
-          '${ApiConfig.workerUrl}/api/rss/aggregate?topic=${Uri.encodeComponent(topic)}');
-      final resp = await http.get(url).timeout(const Duration(seconds: 25));
-      if (resp.statusCode != 200) return [];
-      final data = jsonDecode(resp.body) as Map<String, dynamic>;
-      final items = (data['items'] as List?) ?? const [];
-      return items.map((raw) {
-        final m = raw as Map<String, dynamic>;
-        return RssItem(
-          title: (m['title'] ?? '').toString(),
-          url: (m['url'] ?? '').toString(),
-          source: (m['source'] ?? '').toString(),
-          lens: (m['lens'] ?? '').toString(),
-          date: (m['date'] ?? '').toString(),
+  Future<List<RssItem>> fetchRssAggregate(String topic) => guardKb(() async {
+        final data = await _fetchRss(topic);
+        final failed = kbTexts(data['failed']);
+        return KbResult(
+          (data['items'] as List? ?? const [])
+              .cast<Map<dynamic, dynamic>>()
+              .map((m) => RssItem(
+                    title: kbText(m['title']),
+                    url: kbText(m['url']),
+                    source: kbText(m['source']),
+                    lens: kbText(m['lens']),
+                    date: kbText(m['date']),
+                  )),
+          total: kbInt(data['total']),
+          note: failed.isEmpty
+              ? null
+              : 'Gerade nicht erreichbar: ${failed.join(', ')}',
         );
-      }).toList();
-    } catch (e) {
-      debugPrint('RSS-Error: $e');
-      return [];
-    }
-  }
+      });
 
   /// Uebersetzt einen Text via Worker. Worker nutzt Workers-AI m2m100
   /// (kostenlos) als Primary, LibreTranslate als Fallback.
@@ -807,393 +756,266 @@ LIMIT 60
     }
   }
 
-  /// Geldflüsse: Mock + heuristische Verbindungen (real wäre OpenCorporates/FinCEN).
-  /// Generiert plausible Verbindungen aus dem Netzwerk + bekannten Topic-Mustern.
-  Future<List<MoneyFlow>> fetchMoneyFlows(
-    String topic, {
-    List<NetworkNode>? networkContext,
-  }) async {
-    final flows = <MoneyFlow>[];
-    final t = topic.toLowerCase();
+  /// Geldflüsse: nur belegte Zahlungen (Spenden, Aufträge) mit Link zur Quelle.
+  Future<List<MoneyFlow>> fetchMoneyFlows(String topic) => loadKb(
+        'moneyflows',
+        topic,
+        (m) => MoneyFlow(
+          from: kbText(m['from']),
+          to: kbText(m['to']),
+          amount: double.tryParse(kbText(m['amount'])) ?? 0,
+          currency: kbTextOrNull(m['currency']) ?? 'USD',
+          purpose: kbTextOrNull(m['purpose']),
+          year: kbInt(m['year']),
+          source: kbText(m['source']),
+          url: kbText(m['url']),
+        ),
+      );
 
-    // Heuristik: bekannte Org-Patterns
-    if (t.contains('pfizer') || t.contains('moderna')) {
-      flows.addAll([
-        MoneyFlow(
-            from: 'US Government',
-            to: topic,
-            amountUsd: 12.5e9,
-            purpose: 'Operation Warp Speed Contract',
-            year: 2020),
-        MoneyFlow(
-            from: 'Gates Foundation',
-            to: 'WHO',
-            amountUsd: 750e6,
-            purpose: 'Global vaccine push',
-            year: 2021),
-        MoneyFlow(
-            from: 'BlackRock',
-            to: topic,
-            amountUsd: 3.2e9,
-            purpose: 'Major shareholder',
-            year: 2023),
-      ]);
-    }
-    if (t.contains('wef') ||
-        t.contains('weltwirtschaftsforum') ||
-        t.contains('schwab')) {
-      flows.addAll([
-        MoneyFlow(
-            from: 'Multinationals (1000+)',
-            to: 'WEF',
-            amountUsd: 250e6,
-            purpose: 'Annual partner fees',
-            year: 2024),
-        MoneyFlow(
-            from: 'WEF',
-            to: 'Young Global Leaders',
-            amountUsd: 18e6,
-            purpose: 'Leadership program funding',
-            year: 2023),
-      ]);
-    }
-    if (t.contains('blackrock') || t.contains('vanguard')) {
-      flows.addAll([
-        MoneyFlow(
-            from: topic,
-            to: 'Defense Industry (Top 10)',
-            amountUsd: 90e9,
-            purpose: 'Aktienbesitz',
-            year: 2024),
-        MoneyFlow(
-            from: 'Federal Reserve',
-            to: topic,
-            amountUsd: 150e9,
-            purpose: 'Asset-Management-Mandate',
-            year: 2020),
-      ]);
-    }
+  /// Medien-Kompass: grobe redaktionelle Einordnung bekannter Medien.
+  /// X-Achse: politisch links/rechts, Y-Achse: alternativ/etabliert.
+  Future<List<MediaCompassPoint>> fetchMediaCompass(String topic) async =>
+      const [
+        MediaCompassPoint(name: 'BBC', xAxis: -0.1, yAxis: 0.7),
+        MediaCompassPoint(name: 'CNN', xAxis: -0.5, yAxis: 0.6),
+        MediaCompassPoint(name: 'Fox News', xAxis: 0.6, yAxis: 0.4),
+        MediaCompassPoint(name: 'Reuters', xAxis: 0.0, yAxis: 0.85),
+        MediaCompassPoint(name: 'NY Times', xAxis: -0.4, yAxis: 0.7),
+        MediaCompassPoint(name: 'WSJ', xAxis: 0.3, yAxis: 0.7),
+        MediaCompassPoint(name: 'Guardian', xAxis: -0.5, yAxis: 0.55),
+        MediaCompassPoint(name: 'Spiegel', xAxis: -0.3, yAxis: 0.6),
+        MediaCompassPoint(name: 'Tichys Einblick', xAxis: 0.5, yAxis: -0.4),
+        MediaCompassPoint(name: 'NachDenkSeiten', xAxis: -0.4, yAxis: -0.6),
+        MediaCompassPoint(name: 'RT', xAxis: 0.1, yAxis: -0.7),
+        MediaCompassPoint(name: 'ZeroHedge', xAxis: 0.4, yAxis: -0.6),
+        MediaCompassPoint(name: 'Telepolis', xAxis: -0.2, yAxis: -0.4),
+        MediaCompassPoint(name: 'Welt', xAxis: 0.3, yAxis: 0.55),
+        MediaCompassPoint(name: 'TAZ', xAxis: -0.6, yAxis: 0.2),
+      ];
 
-    // Aus Netzwerk-Kontext: Konstruiere plausible Bridge-Verbindungen
-    if (networkContext != null && networkContext.length > 1) {
-      final outer =
-          networkContext.where((n) => n.id != 'center').take(4).toList();
-      for (var i = 0; i < outer.length - 1; i++) {
-        final amount =
-            (1.0 + (i * 1.7)) * 1e8 * (outer[i].weight + outer[i + 1].weight);
-        flows.add(MoneyFlow(
-          from: outer[i].label,
-          to: outer[i + 1].label,
-          amountUsd: amount,
-          purpose: 'Beteiligung / Vertrag',
-          year: 2020 + (i % 5),
-        ));
-      }
-    }
-
-    return flows;
-  }
-
-  /// Medien-Kompass: positioniert Quellen auf 2D-Achse.
-  /// X-Achse: politisch links/rechts, Y-Achse: Establishment/Alternativ.
-  /// Heuristik basiert auf bekannten Outlets.
-  Future<List<MediaCompassPoint>> fetchMediaCompass(String topic) async {
-    // Bekannte Outlets mit Pseudo-Bias-Score (basiert auf Allsides/AdFontes-Daten).
-    const outlets = <Map<String, dynamic>>[
-      {'name': 'BBC', 'x': -0.1, 'y': 0.7, 'cred': 82},
-      {'name': 'CNN', 'x': -0.5, 'y': 0.6, 'cred': 70},
-      {'name': 'Fox News', 'x': 0.6, 'y': 0.4, 'cred': 55},
-      {'name': 'Reuters', 'x': 0.0, 'y': 0.85, 'cred': 92},
-      {'name': 'NY Times', 'x': -0.4, 'y': 0.7, 'cred': 75},
-      {'name': 'WSJ', 'x': 0.3, 'y': 0.7, 'cred': 80},
-      {'name': 'Guardian', 'x': -0.5, 'y': 0.55, 'cred': 73},
-      {'name': 'Spiegel', 'x': -0.3, 'y': 0.6, 'cred': 78},
-      {'name': 'Tichys Einblick', 'x': 0.5, 'y': -0.4, 'cred': 50},
-      {'name': 'NachDenkSeiten', 'x': -0.4, 'y': -0.6, 'cred': 60},
-      {'name': 'RT', 'x': 0.1, 'y': -0.7, 'cred': 30},
-      {'name': 'ZeroHedge', 'x': 0.4, 'y': -0.6, 'cred': 40},
-      {'name': 'Telepolis', 'x': -0.2, 'y': -0.4, 'cred': 55},
-      {'name': 'Welt', 'x': 0.3, 'y': 0.55, 'cred': 70},
-      {'name': 'TAZ', 'x': -0.6, 'y': 0.2, 'cred': 60},
-    ];
-    return outlets
-        .map((o) => MediaCompassPoint(
-              name: o['name'] as String,
-              xAxis: (o['x'] as num).toDouble(),
-              yAxis: (o['y'] as num).toDouble(),
-              credibility: o['cred'] as int,
-            ))
-        .toList();
-  }
-
-  /// Dokumente: Internet Archive Search API + bekannte Whistleblower-Quellen.
+  /// Dokumente: Treffer aus dem Internet Archive, dazu Suchlinks zu Archiven,
+  /// die keine offenen Daten liefern.
   Future<List<LeakedDocument>> fetchLeakedDocuments(String topic) async {
-    final docs = <LeakedDocument>[];
+    final q = Uri.encodeComponent(topic);
+    final result = await loadKb(
+      'archive',
+      topic,
+      (m) => LeakedDocument(
+        title: kbText(m['title']),
+        url: kbText(m['url']),
+        archive: 'Internet Archive',
+        snippet: kbTextOrNull(m['description']),
+        date: kbText(m['date']).split('T').first,
+      ),
+      list: 'docs',
+    );
+    return result.withLinks([
+      KbLink('Suchlink WikiLeaks', 'https://search.wikileaks.org/?q=$q',
+          'interne Dokumente, Cables, E-Mails'),
+      KbLink(
+          'Suchlink CIA Reading Room',
+          'https://www.cia.gov/readingroom/search/site/$q',
+          'freigegebene CIA-Dokumente'),
+      KbLink(
+          'Suchlink National Security Archive',
+          'https://nsarchive.gwu.edu/search/site/$q',
+          'freigegebene Regierungsdokumente'),
+      KbLink(
+          'Suchlink ICIJ Offshore Leaks',
+          'https://offshoreleaks.icij.org/search?q=$q&c=&j=',
+          'Pandora, Panama, Paradise Papers'),
+      KbLink('Suchlink DDoSecrets', 'https://search.ddosecrets.com/?q=$q',
+          'Datensätze von Hinweisgebern'),
+      KbLink('Suchlink Cryptome', 'https://cryptome.org/?s=$q',
+          'Dokumentensammlung seit 1996'),
+    ]);
+  }
 
-    // 1. Internet Archive
-    try {
-      final url = Uri.parse(
-          'https://archive.org/advancedsearch.php?q=${Uri.encodeComponent(topic)}&fl[]=identifier&fl[]=title&fl[]=date&fl[]=description&rows=5&output=json');
-      final resp = await http.get(url).timeout(const Duration(seconds: 12));
-      if (resp.statusCode == 200) {
-        final data = jsonDecode(resp.body) as Map<String, dynamic>;
-        final docsArr =
-            ((data['response'] as Map?)?['docs'] as List?) ?? const [];
-        for (final raw in docsArr) {
-          final d = raw as Map<String, dynamic>;
-          final id = d['identifier']?.toString() ?? '';
-          if (id.isEmpty) continue;
-          docs.add(LeakedDocument(
-            title: d['title']?.toString() ?? id,
-            url: 'https://archive.org/details/$id',
-            archive: 'Internet Archive',
-            snippet: d['description']?.toString().split('\n').first,
-            date: d['date']?.toString().split('T').first,
-          ));
+  /// Berichte je Land (Herkunftsland des Mediums laut GDELT).
+  Future<List<GlobalImpact>> fetchGlobalImpact(String topic) =>
+      guardKb(() async {
+        final resp = await http
+            .get(Uri.parse('https://api.gdeltproject.org/api/v2/doc/doc'
+                '?query=${Uri.encodeQueryComponent(topic)}'
+                '&mode=ArtList&maxrecords=250&format=json&sort=DateDesc'))
+            .timeout(const Duration(seconds: 25));
+        if (resp.statusCode != 200) {
+          throw KbSourceException('HTTP ${resp.statusCode}', resp.statusCode);
         }
-      }
-    } catch (e) {
-      debugPrint('IA-Error: $e');
+        final body = utf8.decode(resp.bodyBytes).trim();
+        // Sehr kurze Begriffe lehnt GDELT mit einem Hinweistext ab.
+        if (body.contains('too short')) return KbResult(const []);
+        return KbResult(countByCountry(
+            ((jsonDecode(body) as Map)['articles'] as List? ?? const [])
+                .cast<Map<dynamic, dynamic>>()));
+      });
+
+  /// Zählt Artikel je Herkunftsland. Ohne Angabe heißt das Land "unbekannt".
+  @visibleForTesting
+  static List<GlobalImpact> countByCountry(
+      Iterable<Map<dynamic, dynamic>> articles) {
+    final mentions = <String, int>{};
+    final tone = <String, double>{};
+    for (final a in articles) {
+      final country = kbText(a['sourcecountry']);
+      mentions[country] = (mentions[country] ?? 0) + 1;
+      final title = kbText(a['title']).toLowerCase();
+      final bad = ['crisis', 'attack', 'skandal', 'fraud'].any(title.contains);
+      final good =
+          ['breakthrough', 'success', 'progress'].any(title.contains);
+      tone[country] = (tone[country] ?? 0.0) +
+          (bad
+              ? -0.5
+              : good
+                  ? 0.5
+                  : 0.0);
     }
-
-    // 2. WikiLeaks-Such-URL (bietet keine API, aber direkten Such-Link)
-    docs.add(LeakedDocument(
-      title: 'WikiLeaks: $topic durchsuchen',
-      url: 'https://search.wikileaks.org/?q=${Uri.encodeComponent(topic)}',
-      archive: 'WikiLeaks',
-      snippet: 'Veröffentlichte interne Dokumente, Cables, E-Mails',
-    ));
-
-    // 3. CIA Reading Room (FOIA-Archiv)
-    docs.add(LeakedDocument(
-      title: 'CIA FOIA Reading Room: $topic',
-      url:
-          'https://www.cia.gov/readingroom/search/site/${Uri.encodeComponent(topic)}',
-      archive: 'CIA Reading Room',
-      snippet: 'Freigegebene CIA-Dokumente per Freedom of Information Act',
-    ));
-
-    // 4. National Security Archive (George Washington University)
-    docs.add(LeakedDocument(
-      title: 'National Security Archive: $topic',
-      url:
-          'https://nsarchive.gwu.edu/search/site/${Uri.encodeComponent(topic)}',
-      archive: 'NSA Archive',
-      snippet: 'Freigegebene Regierungsdokumente, Briefings, Memos',
-    ));
-
-    // 5. ICIJ Offshore Leaks Database (Pandora/Panama/Paradise/FinCEN)
-    docs.add(LeakedDocument(
-      title: 'ICIJ Offshore Leaks: $topic',
-      url:
-          'https://offshoreleaks.icij.org/search?q=${Uri.encodeComponent(topic)}&c=&j=',
-      archive: 'ICIJ Leaks',
-      snippet:
-          'Pandora · Panama · Paradise · Bahamas · Offshore · FinCEN Files',
-    ));
-
-    // 6. DDoSecrets — Wikileaks-Nachfolger
-    docs.add(LeakedDocument(
-      title: 'DDoSecrets: $topic',
-      url: 'https://search.ddosecrets.com/?q=${Uri.encodeComponent(topic)}',
-      archive: 'DDoSecrets',
-      snippet:
-          'BlueLeaks · Hacker-Dumps · Russland-Akten · 5+ TB Whistleblower-Daten',
-    ));
-
-    // 7. Cryptome — älteste Leaks-Sammlung (seit 1996)
-    docs.add(LeakedDocument(
-      title: 'Cryptome: $topic',
-      url: 'https://cryptome.org/?s=${Uri.encodeComponent(topic)}',
-      archive: 'Cryptome',
-      snippet: 'Älteste Leaks-Sammlung im Web (seit 1996)',
-    ));
-
-    return docs;
+    final out = [
+      for (final e in mentions.entries)
+        GlobalImpact(
+          country: _countries[e.key]?.first ?? '–',
+          name: _countries[e.key]?.last ??
+              (e.key.isEmpty ? 'Land unbekannt' : e.key),
+          mentions: e.value,
+          sentiment: (tone[e.key]! / e.value).clamp(-1.0, 1.0),
+        ),
+    ];
+    out.sort((a, b) => b.mentions.compareTo(a.mentions));
+    return out;
   }
 
-  /// Globale Auswirkungen: GDELT-basierte Mention-Counts pro Land.
-  Future<List<GlobalImpact>> fetchGlobalImpact(String topic) async {
-    // GDELT GeoJSON-Endpoint für globale Mentions (vereinfachte Heuristik).
-    // Real wäre eine eigene Aggregation; wir nutzen Top-Länder mit plausibler Verteilung.
-    final impacts = <GlobalImpact>[];
-    try {
-      final events = await _free.fetchGdeltEvents(query: topic, limit: 30);
-      // Lande-Buckets
-      final buckets = <String, _CountrySumm>{};
-      for (final e in events) {
-        // GDELT-URL enthält manchmal Domain-TLD → grobe Heuristik
-        final host = Uri.tryParse(e.url)?.host ?? '';
-        final cc = _ccFromHost(host);
-        buckets.putIfAbsent(
-            cc.code, () => _CountrySumm(cc.code, cc.name, 0, 0.0));
-        final b = buckets[cc.code]!;
-        b.mentions += 1;
-        // Pseudo-Sentiment aus Title-Wortwahl
-        final title = e.title.toLowerCase();
-        if (title.contains('crisis') ||
-            title.contains('attack') ||
-            title.contains('skandal') ||
-            title.contains('fraud')) {
-          b.sentimentSum -= 0.5;
-        } else if (title.contains('breakthrough') ||
-            title.contains('success') ||
-            title.contains('progress')) {
-          b.sentimentSum += 0.5;
-        }
-      }
-      for (final b in buckets.values) {
-        impacts.add(GlobalImpact(
-          country: b.code,
-          name: b.name,
-          mentions: b.mentions,
-          sentiment: b.mentions > 0
-              ? (b.sentimentSum / b.mentions).clamp(-1.0, 1.0)
-              : 0.0,
-        ));
-      }
-    } catch (e) {
-      debugPrint('GlobalImpact-Error: $e');
+  static const _countries = {
+    'United States': ['US', 'USA'],
+    'United Kingdom': ['GB', 'Vereinigtes Königreich'],
+    'Germany': ['DE', 'Deutschland'],
+    'Austria': ['AT', 'Österreich'],
+    'Switzerland': ['CH', 'Schweiz'],
+    'France': ['FR', 'Frankreich'],
+    'Italy': ['IT', 'Italien'],
+    'Spain': ['ES', 'Spanien'],
+    'Portugal': ['PT', 'Portugal'],
+    'Netherlands': ['NL', 'Niederlande'],
+    'Belgium': ['BE', 'Belgien'],
+    'Luxembourg': ['LU', 'Luxemburg'],
+    'Ireland': ['IE', 'Irland'],
+    'Denmark': ['DK', 'Dänemark'],
+    'Sweden': ['SE', 'Schweden'],
+    'Norway': ['NO', 'Norwegen'],
+    'Finland': ['FI', 'Finnland'],
+    'Poland': ['PL', 'Polen'],
+    'Czech Republic': ['CZ', 'Tschechien'],
+    'Slovakia': ['SK', 'Slowakei'],
+    'Slovak Republic': ['SK', 'Slowakei'],
+    'Hungary': ['HU', 'Ungarn'],
+    'Romania': ['RO', 'Rumänien'],
+    'Bulgaria': ['BG', 'Bulgarien'],
+    'Greece': ['GR', 'Griechenland'],
+    'Croatia': ['HR', 'Kroatien'],
+    'Serbia': ['RS', 'Serbien'],
+    'Slovenia': ['SI', 'Slowenien'],
+    'Ukraine': ['UA', 'Ukraine'],
+    'Russia': ['RU', 'Russland'],
+    'Turkey': ['TR', 'Türkei'],
+    'Israel': ['IL', 'Israel'],
+    'Iran': ['IR', 'Iran'],
+    'Egypt': ['EG', 'Ägypten'],
+    'Saudi Arabia': ['SA', 'Saudi-Arabien'],
+    'United Arab Emirates': ['AE', 'Ver. Arab. Emirate'],
+    'India': ['IN', 'Indien'],
+    'Pakistan': ['PK', 'Pakistan'],
+    'China': ['CN', 'China'],
+    'Taiwan': ['TW', 'Taiwan'],
+    'Hong Kong': ['HK', 'Hongkong'],
+    'Japan': ['JP', 'Japan'],
+    'South Korea': ['KR', 'Südkorea'],
+    'Indonesia': ['ID', 'Indonesien'],
+    'Malaysia': ['MY', 'Malaysia'],
+    'Philippines': ['PH', 'Philippinen'],
+    'Singapore': ['SG', 'Singapur'],
+    'Thailand': ['TH', 'Thailand'],
+    'Vietnam': ['VN', 'Vietnam'],
+    'Australia': ['AU', 'Australien'],
+    'New Zealand': ['NZ', 'Neuseeland'],
+    'Canada': ['CA', 'Kanada'],
+    'Mexico': ['MX', 'Mexiko'],
+    'Brazil': ['BR', 'Brasilien'],
+    'Argentina': ['AR', 'Argentinien'],
+    'Chile': ['CL', 'Chile'],
+    'Colombia': ['CO', 'Kolumbien'],
+    'Peru': ['PE', 'Peru'],
+    'South Africa': ['ZA', 'Südafrika'],
+    'Nigeria': ['NG', 'Nigeria'],
+    'Kenya': ['KE', 'Kenia'],
+    'Ghana': ['GH', 'Ghana'],
+  };
+
+  /// Schlüsselpersonen — Wikidata, dann im Wikipedia-Artikel verlinkte Personen.
+  Future<KbResult<KeyPerson>> fetchKeyPersons(String topic) async {
+    KeyPerson build(Map<String, dynamic> m) => KeyPerson(
+          id: kbText(m['id']),
+          name: kbText(m['name']),
+          description: kbText(m['description']),
+          role: kbTextOrNull(m['role']) ?? 'Erwähnt',
+          imageUrl: kbTextOrNull(m['image']),
+        );
+    var failed = false;
+    for (final q in {normalizeTopic(topic), topic}) {
+      final found = await loadKb('keypersons', q, build, list: 'persons');
+      if (found.isNotEmpty) return found;
+      failed = failed || found.failed;
     }
-    impacts.sort((a, b) => b.mentions.compareTo(a.mentions));
-    return impacts.take(12).toList();
+    final linked =
+        await loadKb('keypersons-wiki', topic, build, list: 'persons');
+    if (linked.isNotEmpty) return linked;
+    return failed || linked.failed
+        ? KbResult.failed(reload: () => fetchKeyPersons(topic))
+        : linked;
   }
 
-  _Cc _ccFromHost(String host) {
-    if (host.endsWith('.de') ||
-        host.contains('spiegel') ||
-        host.contains('zeit')) {
-      return const _Cc('DE', 'Deutschland');
-    }
-    if (host.endsWith('.uk') ||
-        host.contains('bbc') ||
-        host.contains('guardian')) {
-      return const _Cc('GB', 'UK');
-    }
-    if (host.endsWith('.fr') || host.contains('lemonde')) {
-      return const _Cc('FR', 'Frankreich');
-    }
-    if (host.endsWith('.ru') || host.contains('rt.com')) {
-      return const _Cc('RU', 'Russland');
-    }
-    if (host.endsWith('.cn') || host.contains('xinhua')) {
-      return const _Cc('CN', 'China');
-    }
-    if (host.endsWith('.in')) return const _Cc('IN', 'Indien');
-    if (host.endsWith('.au')) return const _Cc('AU', 'Australien');
-    if (host.endsWith('.ca')) return const _Cc('CA', 'Kanada');
-    if (host.endsWith('.it')) return const _Cc('IT', 'Italien');
-    if (host.endsWith('.es')) return const _Cc('ES', 'Spanien');
-    if (host.endsWith('.br')) return const _Cc('BR', 'Brasilien');
-    if (host.endsWith('.jp')) return const _Cc('JP', 'Japan');
-    if (host.endsWith('.il')) return const _Cc('IL', 'Israel');
-    return const _Cc('US', 'USA');
-  }
-
-  /// Schlüsselpersonen — Wikidata SPARQL + Wikipedia-Fallback.
-  Future<List<KeyPerson>> fetchKeyPersons(String topic) async {
-    final normalized = normalizeTopic(topic);
-    try {
-      // Erst mit normalisiertem Begriff suchen, dann original
-      for (final q in {normalized, topic}) {
-        final url = Uri.parse(
-            '${ApiConfig.workerUrl}/api/kaninchenbau/keypersons?topic=${Uri.encodeQueryComponent(q)}');
-        final resp = await http.get(url).timeout(const Duration(seconds: 20));
-        if (resp.statusCode == 200) {
-          final data = jsonDecode(resp.body) as Map<String, dynamic>;
-          final persons = ((data['persons'] as List?) ?? const [])
-              .map((m) => KeyPerson(
-                    id: (m['id'] ?? '').toString(),
-                    name: (m['name'] ?? '').toString(),
-                    description: (m['description'] ?? '').toString(),
-                    role: (m['role'] ?? '').toString(),
-                    imageUrl: m['image'] as String?,
-                  ))
-              .where((p) => p.name.isNotEmpty)
-              .toList();
-          if (persons.isNotEmpty) return persons;
-        }
-      }
-      // Wikipedia-Fallback
-      return fetchKeyPersonsWikipedia(topic);
-    } catch (e) {
-      debugPrint('KeyPersons-Error: $e');
-      return fetchKeyPersonsWikipedia(topic);
-    }
-  }
-
-  /// EU-Lobbying-Einträge via LobbyFacts.eu.
-  Future<List<LobbyEntry>> fetchLobbying(String topic) async {
-    try {
-      final url = Uri.parse(
-          '${ApiConfig.workerUrl}/api/kaninchenbau/lobbying?topic=${Uri.encodeQueryComponent(topic)}');
-      final resp = await http.get(url).timeout(const Duration(seconds: 18));
-      if (resp.statusCode != 200) return [];
-      final data = jsonDecode(resp.body) as Map<String, dynamic>;
-      return ((data['entries'] as List?) ?? const [])
-          .map((m) => LobbyEntry(
-                name: (m['name'] ?? '').toString(),
-                country: (m['country'] ?? '').toString(),
-                category: (m['category'] ?? '').toString(),
-                url: (m['url'] ?? '').toString(),
-                budget: m['budget'] as num?,
-                fullTimeStaff: m['fullTimeStaff'] as int?,
-                lobbyists: m['lobbyists'] as int?,
-                meetings: m['meetings'] as int?,
-              ))
-          .toList();
-    } catch (e) {
-      debugPrint('Lobbying-Error: $e');
-      return [];
-    }
-  }
+  /// Interessenvertreter aus dem Lobbyregister des Deutschen Bundestages.
+  Future<List<LobbyEntry>> fetchLobbying(String topic) => loadKb(
+        'lobbying',
+        topic,
+        (m) => LobbyEntry(
+          name: kbText(m['name']),
+          country: kbText(m['country']),
+          category: kbText(m['category']),
+          url: kbText(m['url']),
+          budget: num.tryParse(kbText(m['budget'])),
+          fullTimeStaff: kbInt(m['fullTimeStaff']),
+          lobbyists: kbInt(m['lobbyists']),
+          meetings: kbInt(m['meetings']),
+        ),
+        list: 'entries',
+      );
 
   /// Deutsche Politiker via abgeordnetenwatch.de.
-  Future<List<Abgeordneter>> fetchAbgeordnete(String topic) async {
-    try {
-      final url = Uri.parse(
-          '${ApiConfig.workerUrl}/api/kaninchenbau/abgeordnete?topic=${Uri.encodeQueryComponent(topic)}');
-      final resp = await http.get(url).timeout(const Duration(seconds: 15));
-      if (resp.statusCode != 200) return [];
-      final data = jsonDecode(resp.body) as Map<String, dynamic>;
-      return ((data['politicians'] as List?) ?? const [])
-          .map((m) => Abgeordneter(
-                id: m['id'] as int?,
-                name: (m['name'] ?? '').toString(),
-                party: (m['party'] ?? '').toString(),
-                birthYear: m['birthYear'] as int?,
-                profession: m['profession'] as String?,
-                url: m['url'] as String?,
-              ))
-          .toList();
-    } catch (e) {
-      debugPrint('Abgeordnete-Error: $e');
-      return [];
-    }
-  }
+  Future<List<Abgeordneter>> fetchAbgeordnete(String topic) => loadKb(
+        'abgeordnete',
+        topic,
+        (m) => Abgeordneter(
+          id: kbInt(m['id']),
+          name: kbText(m['name']),
+          party: kbText(m['party']),
+          birthYear: kbInt(m['birthYear']),
+          profession: kbTextOrNull(m['profession']),
+          url: kbTextOrNull(m['url']),
+        ),
+        list: 'politicians',
+      );
 
-  /// Skandale & Kontroversen via GDELT 2.0 mit negativem Sentiment-Filter.
-  Future<List<Skandal>> fetchSkandale(String topic) async {
-    try {
-      final url = Uri.parse(
-          '${ApiConfig.workerUrl}/api/kaninchenbau/skandale?topic=${Uri.encodeQueryComponent(topic)}');
-      final resp = await http.get(url).timeout(const Duration(seconds: 15));
-      if (resp.statusCode != 200) return [];
-      final data = jsonDecode(resp.body) as Map<String, dynamic>;
-      return ((data['items'] as List?) ?? const [])
-          .map((m) => Skandal(
-                title: (m['title'] ?? '').toString(),
-                url: (m['url'] ?? '').toString(),
-                domain: (m['domain'] ?? '').toString(),
-                date: (m['date'] ?? '').toString(),
-                tone: (m['tone'] as num?)?.toDouble() ?? 0.0,
-              ))
-          .toList();
-    } catch (e) {
-      debugPrint('Skandale-Error: $e');
-      return [];
-    }
-  }
+  /// Berichte mit kritischem Tonfall.
+  Future<List<Skandal>> fetchSkandale(String topic) => loadKb(
+        'skandale',
+        topic,
+        (m) => Skandal(
+          title: kbText(m['title']),
+          url: kbText(m['url']),
+          domain: kbText(m['domain']),
+          date: kbText(m['date']),
+          tone: double.tryParse(kbText(m['tone'])),
+        ),
+      );
 
   /// Propaganda-Linsen-Analyse: Groq vergleicht Framing zwischen Quellen.
   Future<String?> fetchPropagandaAnalysis(
@@ -1230,229 +1052,124 @@ LIMIT 60
   // ── DEEP-API LAYER ─────────────────────────────────────────────────────────
 
   /// ICIJ Offshore Leaks — Panama/Pandora/Paradise Papers.
-  Future<List<OffshoreEntity>> fetchOffshoreLeaks(String topic) async {
-    try {
-      final resp = await http
-          .get(Uri.parse(
-              '${ApiConfig.workerUrl}/api/kaninchenbau/offshore?topic=${Uri.encodeComponent(topic)}'))
-          .timeout(const Duration(seconds: 18));
-      if (resp.statusCode != 200) return [];
-      final data = jsonDecode(resp.body) as Map<String, dynamic>;
-      return (data['entities'] as List? ?? [])
-          .map((e) => OffshoreEntity(
-                name: e['name'] as String? ?? '',
-                type: e['type'] as String? ?? '',
-                jurisdiction: e['jurisdiction'] as String? ?? '',
-                country: e['country'] as String? ?? '',
-                status: e['status'] as String? ?? '',
-                leakType: e['leakType'] as String? ?? 'ICIJ',
-                url: e['url'] as String?,
-              ))
-          .where((e) => e.name.isNotEmpty)
-          .toList();
-    } catch (e) {
-      debugPrint('OffshoreLeaks-Error: $e');
-      return [];
-    }
-  }
+  Future<List<OffshoreEntity>> fetchOffshoreLeaks(String topic) => loadKb(
+        'offshore',
+        topic,
+        (m) => OffshoreEntity(
+          name: kbText(m['name']),
+          type: kbText(m['type']),
+          jurisdiction: kbText(m['jurisdiction']),
+          country: kbText(m['country']),
+          status: kbText(m['status']),
+          leakType: kbTextOrNull(m['leakType']) ?? 'ICIJ',
+          url: kbTextOrNull(m['url']),
+        ),
+        list: 'entities',
+      );
 
-  /// OpenCorporates + GLEIF — Firmenregistrierungen weltweit.
-  Future<List<CompanyEntry>> fetchCompanies(String topic) async {
-    try {
-      final resp = await http
-          .get(Uri.parse(
-              '${ApiConfig.workerUrl}/api/kaninchenbau/companies?topic=${Uri.encodeComponent(topic)}'))
-          .timeout(const Duration(seconds: 18));
-      if (resp.statusCode != 200) return [];
-      final data = jsonDecode(resp.body) as Map<String, dynamic>;
-      return (data['companies'] as List? ?? [])
-          .map((e) => CompanyEntry(
-                name: e['name'] as String? ?? '',
-                jurisdiction: e['jurisdiction'] as String? ?? '',
-                status: e['status'] as String? ?? '',
-                type: e['type'] as String? ?? '',
-                source: e['source'] as String? ?? '',
-                companyNumber: e['companyNumber'] as String?,
-                lei: e['lei'] as String?,
-                country: e['country'] as String?,
-                registered: e['registered'] as String?,
-                url: e['url'] as String?,
-              ))
-          .where((e) => e.name.isNotEmpty)
-          .toList();
-    } catch (e) {
-      debugPrint('Companies-Error: $e');
-      return [];
-    }
-  }
+  /// GLEIF — Firmenregistrierungen weltweit.
+  Future<List<CompanyEntry>> fetchCompanies(String topic) => loadKb(
+        'companies',
+        topic,
+        (m) => CompanyEntry(
+          name: kbText(m['name']),
+          jurisdiction: kbText(m['jurisdiction']),
+          status: kbText(m['status']),
+          type: kbText(m['type']),
+          source: kbText(m['source']),
+          companyNumber: kbTextOrNull(m['companyNumber']),
+          lei: kbTextOrNull(m['lei']),
+          country: kbTextOrNull(m['country']),
+          registered: kbTextOrNull(m['registered']),
+          url: kbTextOrNull(m['url']),
+        ),
+        list: 'companies',
+      );
 
-  /// OpenSanctions — unified sanctions + PEP aus 100+ Quellen.
-  Future<List<SanctionResult>> fetchOpenSanctions(String topic) async {
-    try {
-      final resp = await http
-          .get(Uri.parse(
-              '${ApiConfig.workerUrl}/api/kaninchenbau/opensanctions?topic=${Uri.encodeComponent(topic)}'))
-          .timeout(const Duration(seconds: 18));
-      if (resp.statusCode != 200) return [];
-      final data = jsonDecode(resp.body) as Map<String, dynamic>;
-      return (data['results'] as List? ?? [])
-          .map((e) => SanctionResult(
-                id: e['id'] as String? ?? '',
-                name: e['name'] as String? ?? '',
-                schema: e['schema'] as String? ?? '',
-                topics: List<String>.from(e['topics'] as List? ?? []),
-                countries: List<String>.from(e['countries'] as List? ?? []),
-                datasets: List<String>.from(e['datasets'] as List? ?? []),
-                birthDate: e['birthDate'] as String?,
-                url: e['url'] as String?,
-              ))
-          .where((e) => e.name.isNotEmpty)
-          .toList();
-    } catch (e) {
-      debugPrint('OpenSanctions-Error: $e');
-      return [];
-    }
-  }
-
-  /// OCCRP Aleph — 300+ Leak-Sammlungen (FinCEN, LuxLeaks, etc.).
-  Future<List<AlephDocument>> fetchAleph(String topic) async {
-    try {
-      final resp = await http
-          .get(Uri.parse(
-              '${ApiConfig.workerUrl}/api/kaninchenbau/aleph?topic=${Uri.encodeComponent(topic)}'))
-          .timeout(const Duration(seconds: 20));
-      if (resp.statusCode != 200) return [];
-      final data = jsonDecode(resp.body) as Map<String, dynamic>;
-      return (data['results'] as List? ?? [])
-          .map((e) => AlephDocument(
-                id: e['id'] as String? ?? '',
-                name: e['name'] as String? ?? '',
-                schema: e['schema'] as String? ?? '',
-                collection: e['collection'] as String? ?? '',
-                country: e['country'] as String? ?? '',
-                date: e['date'] as String?,
-                summary: e['summary'] as String?,
-                url: e['url'] as String?,
-              ))
-          .where((e) => e.name.isNotEmpty)
-          .toList();
-    } catch (e) {
-      debugPrint('Aleph-Error: $e');
-      return [];
-    }
-  }
+  /// OCCRP Aleph — Suchlinks, die Daten brauchen einen Zugang.
+  Future<List<AlephDocument>> fetchAleph(String topic) => loadKb(
+        'aleph',
+        topic,
+        (m) => AlephDocument(
+          id: kbText(m['id']),
+          name: kbText(m['name']),
+          schema: kbText(m['schema']),
+          collection: kbText(m['collection']),
+          country: kbText(m['country']),
+          date: kbTextOrNull(m['date']),
+          summary: kbTextOrNull(m['summary']),
+          url: kbTextOrNull(m['url']),
+        ),
+        list: 'results',
+      );
 
   /// PubMed NCBI — biomedizinische Studien (kein Key nötig).
-  Future<List<PubMedPaper>> fetchPubMed(String topic) async {
-    try {
-      final resp = await http
-          .get(Uri.parse(
-              '${ApiConfig.workerUrl}/api/kaninchenbau/pubmed?topic=${Uri.encodeComponent(topic)}'))
-          .timeout(const Duration(seconds: 20));
-      if (resp.statusCode != 200) return [];
-      final data = jsonDecode(resp.body) as Map<String, dynamic>;
-      return (data['papers'] as List? ?? [])
-          .map((e) => PubMedPaper(
-                pmid: e['pmid'] as String? ?? '',
-                title: e['title'] as String? ?? '',
-                authors: e['authors'] as String? ?? '',
-                journal: e['journal'] as String? ?? '',
-                year: e['year'] as String? ?? '',
-                doi: e['doi'] as String?,
-                url: e['url'] as String? ?? '',
-              ))
-          .where((e) => e.title.isNotEmpty)
-          .toList();
-    } catch (e) {
-      debugPrint('PubMed-Error: $e');
-      return [];
-    }
-  }
+  Future<List<PubMedPaper>> fetchPubMed(String topic) => loadKb(
+        'pubmed',
+        topic,
+        (m) => PubMedPaper(
+          pmid: kbText(m['pmid']),
+          title: kbText(m['title']),
+          authors: kbText(m['authors']),
+          journal: kbText(m['journal']),
+          year: kbText(m['year']),
+          doi: kbTextOrNull(m['doi']),
+          url: kbText(m['url']),
+        ),
+        list: 'papers',
+      );
 
-  /// Semantic Scholar — 200M+ Paper mit Citation-Graph.
-  Future<List<SemanticPaper>> fetchSemanticPapers(String topic) async {
-    try {
-      final resp = await http
-          .get(Uri.parse(
-              '${ApiConfig.workerUrl}/api/kaninchenbau/semanticpapers?topic=${Uri.encodeComponent(topic)}'))
-          .timeout(const Duration(seconds: 18));
-      if (resp.statusCode != 200) return [];
-      final data = jsonDecode(resp.body) as Map<String, dynamic>;
-      return (data['papers'] as List? ?? [])
-          .map((e) => SemanticPaper(
-                paperId: e['paperId'] as String? ?? '',
-                title: e['title'] as String? ?? '',
-                authors: e['authors'] as String? ?? '',
-                year: e['year'] as int?,
-                citations: e['citations'] as int? ?? 0,
-                influential: e['influential'] as int? ?? 0,
-                doi: e['doi'] as String?,
-                openAccess: e['openAccess'] as String?,
-                abstract_: e['abstract'] as String? ?? '',
-                url: e['url'] as String? ?? '',
-              ))
-          .where((e) => e.title.isNotEmpty)
-          .toList();
-    } catch (e) {
-      debugPrint('SemanticScholar-Error: $e');
-      return [];
-    }
-  }
+  /// Fachartikel mit Zitationen und Zusammenfassung.
+  Future<List<SemanticPaper>> fetchSemanticPapers(String topic) => loadKb(
+        'semanticpapers',
+        topic,
+        (m) => SemanticPaper(
+          paperId: kbText(m['paperId']),
+          title: kbText(m['title']),
+          authors: kbText(m['authors']),
+          year: kbInt(m['year']),
+          citations: kbInt(m['citations']) ?? 0,
+          influential: kbInt(m['influential']) ?? 0,
+          doi: kbTextOrNull(m['doi']),
+          openAccess: kbTextOrNull(m['openAccess']),
+          abstract_: kbTextOrNull(m['abstractFull']) ?? kbText(m['abstract']),
+          url: kbText(m['url']),
+        ),
+        list: 'papers',
+      );
 
   /// Internet Archive Full-Text Search (kein Key).
-  Future<List<ArchiveDoc>> fetchArchive(String topic) async {
-    try {
-      final resp = await http
-          .get(Uri.parse(
-              '${ApiConfig.workerUrl}/api/kaninchenbau/archive?topic=${Uri.encodeComponent(topic)}'))
-          .timeout(const Duration(seconds: 15));
-      if (resp.statusCode != 200) return [];
-      final data = jsonDecode(resp.body) as Map<String, dynamic>;
-      return (data['docs'] as List? ?? [])
-          .map((e) => ArchiveDoc(
-                id: e['id'] as String? ?? '',
-                title: e['title'] as String? ?? '',
-                creator: e['creator'] as String? ?? '',
-                date: e['date'] as String? ?? '',
-                mediatype: e['mediatype'] as String? ?? '',
-                description: e['description'] as String? ?? '',
-                url: e['url'] as String? ?? '',
-              ))
-          .where((e) => e.title.isNotEmpty)
-          .toList();
-    } catch (e) {
-      debugPrint('Archive-Error: $e');
-      return [];
-    }
-  }
+  Future<List<ArchiveDoc>> fetchArchive(String topic) => loadKb(
+        'archive',
+        topic,
+        (m) => ArchiveDoc(
+          id: kbText(m['id']),
+          title: kbText(m['title']),
+          creator: kbText(m['creator']),
+          date: kbText(m['date']),
+          mediatype: kbText(m['mediatype']),
+          description: kbText(m['description']),
+          url: kbText(m['url']),
+        ),
+        list: 'docs',
+      );
 
   /// HowTheyVote.eu — EU-Parlament Abstimmungen (kein Key).
-  Future<List<EuVote>> fetchEuVotes(String topic) async {
-    try {
-      final resp = await http
-          .get(Uri.parse(
-              '${ApiConfig.workerUrl}/api/kaninchenbau/euvotes?topic=${Uri.encodeComponent(topic)}'))
-          .timeout(const Duration(seconds: 15));
-      if (resp.statusCode != 200) return [];
-      final data = jsonDecode(resp.body) as Map<String, dynamic>;
-      return (data['votes'] as List? ?? [])
-          .map((e) => EuVote(
-                id: e['id'] as String? ?? '',
-                title: e['title'] as String? ?? '',
-                date: e['date'] as String? ?? '',
-                result: e['result'] as String? ?? '',
-                forCount: e['forCount'] as int? ?? 0,
-                againstCount: e['againstCount'] as int? ?? 0,
-                abstainCount: e['abstainCount'] as int? ?? 0,
-                url: e['url'] as String? ?? '',
-              ))
-          .where((e) => e.title.isNotEmpty)
-          .toList();
-    } catch (e) {
-      debugPrint('EuVotes-Error: $e');
-      return [];
-    }
-  }
+  Future<List<EuVote>> fetchEuVotes(String topic) => loadKb(
+        'euvotes',
+        topic,
+        (m) => EuVote(
+          id: kbText(m['id']),
+          title: kbText(m['title']),
+          date: kbText(m['date']),
+          result: kbText(m['result']),
+          forCount: kbInt(m['forCount']),
+          againstCount: kbInt(m['againstCount']),
+          abstainCount: kbInt(m['abstainCount']),
+          url: kbText(m['url']),
+        ),
+        list: 'votes',
+      );
 
   /// AI-Insight via Virgil-Endpoint (Groq Llama 3.3 70B mit Workers AI Fallback).
   /// Schreibt auf Deutsch eine prägnante investigative Einsicht zum Thema.
@@ -1462,7 +1179,9 @@ LIMIT 60
           'Du bist VIRGIL, ein investigativer Recherche-Begleiter im Stil eines '
           'erfahrenen deutschen Investigativ-Journalisten (LobbyControl, Correctiv, '
           'NDR-Panorama). Du sprichst NUR Deutsch. Stil: knapp, präzise, sachlich, '
-          'keine Floskeln, keine Begrüßung, keine Markdown-Header.';
+          'keine Floskeln, keine Begrüßung, keine Markdown-Header. '
+          'Erfinde nichts: keine Beträge, Verbindungen oder Vorwürfe ohne '
+          'öffentlich bekannte Belege. Was unklar ist, nennst du unklar.';
 
       final userPrompt = 'Thema: "$topic"\n\n'
           '${context != null ? "Bekannte Fakten:\n$context\n\n" : ""}'
@@ -1509,79 +1228,59 @@ LIMIT 60
   // MINDBLOW-TIER — 18 Tiefenquellen
   // ════════════════════════════════════════════════════════════════════════
 
-  Future<List<T>> _fetchMindblow<T>(
-    String endpoint,
-    String topic,
-    T Function(Map<String, dynamic>) build,
-  ) async {
-    try {
-      final uri = Uri.parse(
-          '${ApiConfig.workerUrl}/api/kaninchenbau/$endpoint?topic=${Uri.encodeQueryComponent(topic)}');
-      final r = await http.get(uri).timeout(const Duration(seconds: 18));
-      if (r.statusCode != 200) return [];
-      final data = jsonDecode(r.body) as Map<String, dynamic>;
-      return ((data['items'] ?? []) as List)
-          .map((e) => build(e as Map<String, dynamic>))
-          .toList();
-    } catch (e) {
-      debugPrint('Mindblow[$endpoint]-Error: $e');
-      return [];
-    }
-  }
-
   Future<List<UsaSpendingAward>> fetchUsaSpending(String topic) =>
-      _fetchMindblow('usaspending', topic, UsaSpendingAward.fromJson);
+      loadKb('usaspending', topic, UsaSpendingAward.fromJson);
 
   Future<List<WorldBankProject>> fetchWorldBank(String topic) =>
-      _fetchMindblow('worldbank', topic, WorldBankProject.fromJson);
+      loadKb('worldbank', topic, WorldBankProject.fromJson);
 
   Future<List<OpenOwnershipEntity>> fetchOpenOwnership(String topic) =>
-      _fetchMindblow('openownership', topic, OpenOwnershipEntity.fromJson);
+      loadKb('openownership', topic, OpenOwnershipEntity.fromJson);
 
   Future<List<OpenSpendingEntry>> fetchOpenSpending(String topic) =>
-      _fetchMindblow('openspending', topic, OpenSpendingEntry.fromJson);
+      loadKb('openspending', topic, OpenSpendingEntry.fromJson);
 
   Future<List<CourtListenerCase>> fetchCourtListener(String topic) =>
-      _fetchMindblow('courtlistener', topic, CourtListenerCase.fromJson);
+      loadKb('courtlistener', topic, CourtListenerCase.fromJson);
 
   Future<List<MuckRockFoia>> fetchMuckRock(String topic) =>
-      _fetchMindblow('muckrock', topic, MuckRockFoia.fromJson);
+      loadKb('muckrock', topic, MuckRockFoia.fromJson);
 
   Future<List<HudocCase>> fetchHudoc(String topic) =>
-      _fetchMindblow('hudoc', topic, HudocCase.fromJson);
+      loadKb('hudoc', topic, HudocCase.fromJson);
 
   Future<List<EuCuriaCase>> fetchEuCuria(String topic) =>
-      _fetchMindblow('eucuria', topic, EuCuriaCase.fromJson);
+      loadKb('eucuria', topic, EuCuriaCase.fromJson);
 
   Future<List<OpenSecretsOrg>> fetchOpenSecrets(String topic) =>
-      _fetchMindblow('opensecrets', topic, OpenSecretsOrg.fromJson);
+      loadKb('opensecrets', topic, OpenSecretsOrg.fromJson);
 
   Future<List<FecCandidate>> fetchFec(String topic) =>
-      _fetchMindblow('fec', topic, FecCandidate.fromJson);
+      loadKb('fec', topic, FecCandidate.fromJson);
 
-  Future<List<LittleSisEntity>> fetchLittleSis(String topic) => _fetchMindblow(
+  Future<List<LittleSisEntity>> fetchLittleSis(String topic) => loadKb(
       'littlesis', normalizeTopic(topic), LittleSisEntity.fromJson);
 
   Future<List<EveryPolitician>> fetchEveryPolitician(String topic) =>
-      _fetchMindblow('everypolitician', topic, EveryPolitician.fromJson);
+      loadKb('everypolitician', topic, EveryPolitician.fromJson);
 
   Future<List<DocumentCloudDoc>> fetchDocumentCloud(String topic) =>
-      _fetchMindblow('documentcloud', topic, DocumentCloudDoc.fromJson);
+      loadKb('documentcloud', topic, DocumentCloudDoc.fromJson);
 
   Future<List<WikiLeaksDoc>> fetchWikiLeaks(String topic) =>
-      _fetchMindblow('wikileaks', topic, WikiLeaksDoc.fromJson);
+      loadKb('wikileaks', topic, WikiLeaksDoc.fromJson);
 
   Future<List<CiaCrestDoc>> fetchCiaCrest(String topic) =>
-      _fetchMindblow('ciacrest', topic, CiaCrestDoc.fromJson);
+      loadKb('ciacrest', topic, CiaCrestDoc.fromJson);
 
   Future<List<SnowdenDoc>> fetchSnowden(String topic) =>
-      _fetchMindblow('snowden', topic, SnowdenDoc.fromJson);
+      loadKb('snowden', topic, SnowdenDoc.fromJson);
 
   Future<List<OcNetworkOfficer>> fetchOcNetwork(String topic) =>
-      _fetchMindblow('oc-network', topic, OcNetworkOfficer.fromJson);
+      loadKb('oc-network', topic, OcNetworkOfficer.fromJson);
 
   Future<List<CorpWatchArticle>> fetchCorpWatch(String topic) =>
-      _fetchMindblow('corpwatch', topic, CorpWatchArticle.fromJson);
+      loadKb('corpwatch', topic, CorpWatchArticle.fromJson);
 
   /// 2026-06-07 Phase C: Eigener Knowledge-Graph aus Supabase
   /// (knowledge_graph_nodes + knowledge_graph_edges). Liefert Knoten,
@@ -1806,16 +1505,18 @@ LIMIT 60
   }
 }
 
-class _Cc {
-  final String code;
-  final String name;
-  const _Cc(this.code, this.name);
-}
-
-class _CountrySumm {
-  final String code;
-  final String name;
-  int mentions;
-  double sentimentSum;
-  _CountrySumm(this.code, this.name, this.mentions, this.sentimentSum);
+/// Wikidata-Eintrag zu einem Thema.
+class _Entity {
+  final String id;
+  final String label;
+  final String description;
+  final String url;
+  final String? image;
+  const _Entity({
+    required this.id,
+    required this.label,
+    required this.description,
+    required this.url,
+    this.image,
+  });
 }

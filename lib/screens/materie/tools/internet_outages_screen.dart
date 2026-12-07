@@ -4,6 +4,7 @@ import 'package:http/http.dart' as http;
 import '../../../config/api_config.dart';
 import '../../../widgets/cinematic/wb_glass_app_bar.dart';
 import '../../../widgets/materie/osint_source_banner.dart';
+import '../kaninchenbau/widgets/kb_result_list.dart';
 
 import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
 // ─────────────────────────────────────────────────────────────────────────────
@@ -28,7 +29,7 @@ class InternetOutagesScreen extends StatefulWidget {
 class _InternetOutagesScreenState extends State<InternetOutagesScreen> {
   bool _loading = false;
   bool _keyMissing = false;
-  String? _error;
+  bool _failed = false;
   List<Map<String, dynamic>> _outages = [];
 
   @override
@@ -40,29 +41,29 @@ class _InternetOutagesScreenState extends State<InternetOutagesScreen> {
   Future<void> _load() async {
     setState(() {
       _loading = true;
-      _error = null;
+      _failed = false;
       _keyMissing = false;
     });
     try {
       final uri =
-          Uri.parse('${ApiConfig.workerUrl}/api/intel/outages?limit=40');
-      final resp = await http.get(uri).timeout(const Duration(seconds: 20));
+          Uri.parse('${ApiConfig.workerUrl}/api/intel/outages?limit=100');
+      final resp = await http.get(uri).timeout(const Duration(seconds: 40));
       if (resp.statusCode != 200) throw Exception('HTTP ${resp.statusCode}');
       final data = jsonDecode(resp.body) as Map<String, dynamic>;
       if (data['key_missing'] == true) {
         if (mounted) setState(() => _keyMissing = true);
         return;
       }
-      final list = (data['outages'] as List?) ?? const [];
+      if (data['unavailable'] == true) throw Exception(data['error']);
+      final list = data['outages'] as List;
       if (!mounted) return;
       setState(() => _outages = list
           .whereType<Map>()
           .map((e) => Map<String, dynamic>.from(e))
           .toList());
-    } catch (_) {
-      if (mounted)
-        setState(
-            () => _error = 'Abruf fehlgeschlagen. Bitte erneut versuchen.');
+    } catch (e) {
+      debugPrint('Internet-Ausfälle: $e');
+      if (mounted) setState(() => _failed = true);
     } finally {
       if (mounted) setState(() => _loading = false);
     }
@@ -106,7 +107,7 @@ class _InternetOutagesScreenState extends State<InternetOutagesScreen> {
         titleWidget: Row(children: const [
           Icon(Icons.wifi_off_rounded, color: _kAccent, size: 22),
           SizedBox(width: 8),
-          Text('Internet-Ausfaelle',
+          Text('Internet-Ausfälle',
               style: TextStyle(color: _kText, fontWeight: FontWeight.bold)),
         ]),
         actions: [
@@ -122,12 +123,13 @@ class _InternetOutagesScreenState extends State<InternetOutagesScreen> {
         child:
             Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
           const OsintSourceBanner(
-            source: 'Dokumentierte Internet-Ausfaelle und Traffic-Anomalien '
-                'nach Land, Region oder Netz-Provider. Indikator fuer staatliche '
-                'Internetsperren, grosse Infrastruktur-Stoerungen oder Angriffe.',
+            source: 'Dokumentierte Internet-Ausfälle und Traffic-Anomalien '
+                'nach Land, Region oder Netz-Provider. Indikator für staatliche '
+                'Internetsperren, große Infrastruktur-Störungen oder Angriffe.',
             accent: _kAccent,
             sources: [
-              OsintSource('Cloudflare Radar', 'https://radar.cloudflare.com')
+              OsintSource('IODA, Georgia Tech', 'https://ioda.live'),
+              OsintSource('Cloudflare Radar', 'https://radar.cloudflare.com'),
             ],
           ),
           if (_keyMissing)
@@ -145,7 +147,7 @@ class _InternetOutagesScreenState extends State<InternetOutagesScreen> {
               const SizedBox(height: 8),
               const Text(
                 'Cloudflare Radar API Token im Cloudflare-Dashboard erstellen '
-                '(kostenloser CF-Account genuegt), dann als Wrangler-Secret setzen:\n\n'
+                '(kostenloser CF-Account genügt), dann als Wrangler-Secret setzen:\n\n'
                 'npx wrangler secret put CLOUDFLARE_RADAR_API_TOKEN\n\n'
                 'Berechtigungen: Radar Read.',
                 style: TextStyle(color: _kMuted, fontSize: 12, height: 1.5),
@@ -156,19 +158,18 @@ class _InternetOutagesScreenState extends State<InternetOutagesScreen> {
               padding: EdgeInsets.symmetric(vertical: 48),
               child: WBLoading(world: WBWorld.materie),
             )
-          else if (_error != null)
-            _card(Row(children: [
-              const Icon(Icons.error_outline, color: _kAccent, size: 18),
-              const SizedBox(width: 8),
-              Expanded(
-                  child: Text(_error!,
-                      style: const TextStyle(color: _kAccent, fontSize: 13))),
-            ]))
+          else if (_failed)
+            _card(KbUnavailable(onRetry: _load))
           else if (_outages.isEmpty)
-            _card(const Text('Keine aktuellen Ausfaelle gemeldet.',
+            _card(const Text('Keine Ausfälle in den letzten 7 Tagen gemeldet.',
                 style: TextStyle(color: _kMuted, fontSize: 13)))
           else
-            ..._outages.map(_outageCard),
+            KbResultList(
+              items: _outages,
+              first: 20,
+              builder: _outageCard,
+              empty: const SizedBox.shrink(),
+            ),
         ]),
       ),
     );
@@ -234,8 +235,8 @@ class _InternetOutagesScreenState extends State<InternetOutagesScreen> {
       ],
       if (desc.isNotEmpty) ...[
         const SizedBox(height: 6),
-        Text(
-          desc.length > 180 ? '${desc.substring(0, 180)}...' : desc,
+        KbExpandableText(
+          desc,
           style: const TextStyle(color: _kMuted, fontSize: 12, height: 1.4),
         ),
       ],

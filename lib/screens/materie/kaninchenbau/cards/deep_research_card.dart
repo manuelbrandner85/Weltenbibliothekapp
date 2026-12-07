@@ -7,13 +7,13 @@
 ///   • Europeana (EU-Kulturarchiv, 50M+ Objekte)
 library;
 
-import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:http/http.dart' as http;
 import 'package:url_launcher/url_launcher.dart';
-import '../../../../config/api_config.dart';
+import '../services/kaninchenbau_service.dart';
+import '../services/kb_result.dart';
 import '../widgets/kb_design.dart';
+import '../widgets/kb_result_list.dart';
 import '../../../../utils/wb_network_image.dart';
 import '../../../../widgets/wb_empty_text.dart';
 
@@ -51,23 +51,49 @@ class _DeepResearchCardState extends State<DeepResearchCard> {
     }
   }
 
-  Future<void> _load() async {
+  Future<void> _load({bool refresh = false}) async {
+    final topic = widget.topic;
+    Map<String, dynamic>? data;
     try {
-      final url = Uri.parse(
-          '${ApiConfig.workerUrl}/api/kaninchenbau/deep?topic=${Uri.encodeComponent(widget.topic)}');
-      final resp = await http.get(url).timeout(const Duration(seconds: 20));
-      if (!mounted) return;
-      if (resp.statusCode == 200) {
-        setState(() {
-          _data = jsonDecode(resp.body) as Map<String, dynamic>;
-          _loading = false;
-        });
-      } else {
-        setState(() => _loading = false);
-      }
-    } catch (_) {
-      if (mounted) setState(() => _loading = false);
+      data = await KaninchenbauService().fetchDeep(topic, refresh: refresh);
+    } catch (e) {
+      debugPrint('Tiefen-Recherche: $e');
     }
+    if (!mounted || topic != widget.topic) return;
+    setState(() {
+      _data = data;
+      _loading = false;
+    });
+  }
+
+  void _retry() {
+    setState(() => _loading = true);
+    _load(refresh: true);
+  }
+
+  bool _failed(String source) => kbTexts(_data!['failed']).contains(source);
+
+  /// Anzahl für den Reiter, "–" wenn die Quelle nicht geantwortet hat.
+  String _count(String source, String key) {
+    final n = (_data![key] as List? ?? const []).length;
+    if (n == 0 && _failed(source)) return '–';
+    final totals = _data!['totals'];
+    final total = totals is Map ? kbInt(totals[key]) : null;
+    return '${total != null && total > n ? total : n}';
+  }
+
+  Widget _list(String source, String key, String empty,
+      Widget Function(Map<String, dynamic> m) row) {
+    final items = _data![key] as List? ?? const [];
+    if (items.isEmpty && _failed(source)) {
+      return KbUnavailable(onRetry: _retry);
+    }
+    return KbResultList<dynamic>(
+      key: ValueKey(key),
+      items: items,
+      builder: (raw) => row(raw as Map<String, dynamic>),
+      empty: _emptyBox(empty),
+    );
   }
 
   Future<void> _open(String url) async {
@@ -152,20 +178,21 @@ class _DeepResearchCardState extends State<DeepResearchCard> {
     return '$n Treffer';
   }
 
-  Widget _buildEmpty() => Padding(
-        padding: const EdgeInsets.symmetric(vertical: 20),
-        child: Text(
-          'Keine deutschen Quellen verfügbar — ggf. Worker-Endpoint nicht deployed.',
-          style: TextStyle(color: Colors.white.withValues(alpha: 0.4)),
-        ),
-      );
+  Widget _buildEmpty() => KbUnavailable(onRetry: _retry);
 
   Widget _buildTabBar() {
     final tabs = [
-      ('Wikipedia', _data!['wikipedia_de'] != null ? 1 : 0),
-      ('GDELT-News', (_data!['gdelt_news_de'] as List?)?.length ?? 0),
-      ('arXiv', (_data!['arxiv'] as List?)?.length ?? 0),
-      ('Europeana', (_data!['europeana'] as List?)?.length ?? 0),
+      (
+        'Wikipedia',
+        _data!['wikipedia_de'] != null
+            ? '1'
+            : _failed('Wikipedia')
+                ? '–'
+                : '0'
+      ),
+      ('GDELT-News', _count('GDELT', 'gdelt_news_de')),
+      ('arXiv', _count('arXiv', 'arxiv')),
+      ('Europeana', _count('Europeana', 'europeana')),
     ];
     return SingleChildScrollView(
       scrollDirection: Axis.horizontal,
@@ -215,7 +242,7 @@ class _DeepResearchCardState extends State<DeepResearchCard> {
                         borderRadius: BorderRadius.circular(4),
                       ),
                       child: Text(
-                        '${tabs[i].$2}',
+                        tabs[i].$2,
                         style: const TextStyle(
                             color: Colors.white,
                             fontSize: 9,
@@ -250,7 +277,9 @@ class _DeepResearchCardState extends State<DeepResearchCard> {
   Widget _buildWikipedia() {
     final w = _data!['wikipedia_de'] as Map<String, dynamic>?;
     if (w == null) {
-      return _emptyBox('Kein Wikipedia-Eintrag (DE) gefunden.');
+      return _failed('Wikipedia')
+          ? KbUnavailable(onRetry: _retry)
+          : _emptyBox('Kein Wikipedia-Eintrag (DE) gefunden.');
     }
     return InkWell(
       onTap: w['url'] != null ? () => _open(w['url'] as String) : null,
@@ -311,13 +340,7 @@ class _DeepResearchCardState extends State<DeepResearchCard> {
   }
 
   Widget _buildGdelt() {
-    final items = (_data!['gdelt_news_de'] as List?) ?? [];
-    if (items.isEmpty) {
-      return _emptyBox('Keine deutschen GDELT-News gefunden.');
-    }
-    return Column(
-      children: items.map<Widget>((raw) {
-        final m = raw as Map<String, dynamic>;
+    return _list('GDELT', 'gdelt_news_de', 'Keine deutschen Nachrichten gefunden.', (m) {
         return Padding(
           padding: const EdgeInsets.only(bottom: 8),
           child: InkWell(
@@ -356,8 +379,6 @@ class _DeepResearchCardState extends State<DeepResearchCard> {
                         color: Colors.white,
                         fontSize: 12,
                       ),
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
                     ),
                   ),
                 ],
@@ -365,16 +386,11 @@ class _DeepResearchCardState extends State<DeepResearchCard> {
             ),
           ),
         );
-      }).toList(),
-    );
+    });
   }
 
   Widget _buildArxiv() {
-    final items = (_data!['arxiv'] as List?) ?? [];
-    if (items.isEmpty) return _emptyBox('Keine arXiv-Publikationen gefunden.');
-    return Column(
-      children: items.map<Widget>((raw) {
-        final m = raw as Map<String, dynamic>;
+    return _list('arXiv', 'arxiv', 'Keine arXiv-Publikationen gefunden.', (m) {
         return Padding(
           padding: const EdgeInsets.only(bottom: 10),
           child: InkWell(
@@ -400,15 +416,13 @@ class _DeepResearchCardState extends State<DeepResearchCard> {
                   ),
                   if (m['summary'] != null) ...[
                     const SizedBox(height: 4),
-                    Text(
-                      m['summary'] as String,
+                    KbExpandableText(
+                      kbText(m['summaryFull'] ?? m['summary']),
                       style: TextStyle(
                         color: Colors.white.withValues(alpha: 0.55),
                         fontSize: 10,
                         height: 1.4,
                       ),
-                      maxLines: 3,
-                      overflow: TextOverflow.ellipsis,
                     ),
                   ],
                 ],
@@ -416,18 +430,11 @@ class _DeepResearchCardState extends State<DeepResearchCard> {
             ),
           ),
         );
-      }).toList(),
-    );
+    });
   }
 
   Widget _buildEuropeana() {
-    final items = (_data!['europeana'] as List?) ?? [];
-    if (items.isEmpty) {
-      return _emptyBox('Keine Europeana-Kulturobjekte gefunden.');
-    }
-    return Column(
-      children: items.map<Widget>((raw) {
-        final m = raw as Map<String, dynamic>;
+    return _list('Europeana', 'europeana', 'Keine Europeana-Kulturobjekte gefunden.', (m) {
         return Padding(
           padding: const EdgeInsets.only(bottom: 8),
           child: InkWell(
@@ -453,8 +460,6 @@ class _DeepResearchCardState extends State<DeepResearchCard> {
                             fontSize: 11,
                             fontWeight: FontWeight.w600,
                           ),
-                          maxLines: 2,
-                          overflow: TextOverflow.ellipsis,
                         ),
                         if (m['provider'] != null || m['year'] != null) ...[
                           const SizedBox(height: 3),
@@ -476,8 +481,7 @@ class _DeepResearchCardState extends State<DeepResearchCard> {
             ),
           ),
         );
-      }).toList(),
-    );
+    });
   }
 
   Widget _emptyBox(String text) => Padding(

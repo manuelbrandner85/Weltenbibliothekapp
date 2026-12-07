@@ -11,6 +11,7 @@ import 'package:flutter/services.dart';
 import '../models/thread.dart';
 import '../services/kaninchenbau_service.dart';
 import '../widgets/kb_design.dart';
+import '../widgets/kb_result_list.dart';
 import '../widgets/network_3d_view.dart';
 import '../../../../utils/wb_network_image.dart';
 import '../../../../widgets/wb_empty_text.dart';
@@ -25,6 +26,10 @@ class NetworkCard extends StatefulWidget {
   // Saved-Threads umschalten. Bleibt der Toggle versteckt.
   final String? topic;
 
+  /// Wikidata hat nicht geantwortet.
+  final bool failed;
+  final VoidCallback? onRetry;
+
   const NetworkCard({
     super.key,
     required this.nodes,
@@ -32,6 +37,8 @@ class NetworkCard extends StatefulWidget {
     required this.loading,
     required this.onTapNode,
     this.topic,
+    this.failed = false,
+    this.onRetry,
   });
 
   @override
@@ -56,6 +63,17 @@ class _NetworkCardState extends State<NetworkCard>
       _sourceMode == 'wd' ? widget.nodes : (_extraNodes ?? widget.nodes);
   List<NetworkEdge> get _effectiveEdges =>
       _sourceMode == 'wd' ? widget.edges : (_extraEdges ?? widget.edges);
+
+  /// Höchstens 16 Knoten im Bild, sonst ist nichts mehr lesbar. Alle stehen
+  /// in der Liste darunter. Eigene Notizen und Threads haben Vorrang.
+  List<NetworkNode> get _drawnNodes {
+    final all = _effectiveNodes;
+    if (all.length <= 17) return all;
+    final own = all.where((n) => n.id.startsWith('g')).take(8).toList();
+    final rest =
+        all.where((n) => !n.id.startsWith('g')).take(17 - own.length);
+    return [...rest, ...own];
+  }
 
   Future<void> _loadSource(String mode) async {
     final topic = widget.topic?.trim() ?? '';
@@ -117,13 +135,13 @@ class _NetworkCardState extends State<NetworkCard>
 
   /// Gruppiert Outer-Nodes nach Beziehungs-Label (basierend auf edges).
   /// Returnt: { 'Mitglied': [n1, n3], 'Vorsitz': [n2], … }
-  Map<String, List<NetworkNode>> _clusterByRelation() {
+  Map<String, List<NetworkNode>> _clusterByRelation(List<NetworkNode> nodes) {
     final clusters = <String, List<NetworkNode>>{};
     final edgeByTo = <String, NetworkEdge>{};
     for (final e in _effectiveEdges) {
       edgeByTo[e.toId] = e; // letzte Edge pro Knoten gewinnt
     }
-    for (final n in _effectiveNodes.where((n) => n.id != 'center')) {
+    for (final n in nodes.where((n) => n.id != 'center')) {
       final edge = edgeByTo[n.id];
       final key = edge?.label ?? 'verwandt';
       clusters.putIfAbsent(key, () => []).add(n);
@@ -160,7 +178,7 @@ class _NetworkCardState extends State<NetworkCard>
                     Navigator.of(context).push(
                       MaterialPageRoute(
                         builder: (_) => Network3DView(
-                          nodes: _effectiveNodes,
+                          nodes: _drawnNodes,
                           edges: _effectiveEdges,
                           onTapNode: widget.onTapNode,
                         ),
@@ -199,7 +217,7 @@ class _NetworkCardState extends State<NetworkCard>
                 ),
               const SizedBox(width: 8),
               Text(
-                '${_effectiveNodes.length - 1} Verbindungen',
+                '${math.max(0, _effectiveNodes.length - 1)} Verbindungen',
                 style: TextStyle(
                   color: Colors.white.withValues(alpha: 0.4),
                   fontSize: 11,
@@ -237,26 +255,51 @@ class _NetworkCardState extends State<NetworkCard>
               _effectiveEdges.isNotEmpty) ...[
             const SizedBox(height: 12),
             _buildLegend(),
+            KbResultList(
+              items: _effectiveNodes.where((n) => n.id != 'center').toList(),
+              first: 0,
+              builder: _buildRow,
+              empty: const SizedBox.shrink(),
+            ),
           ],
         ],
       ),
     );
   }
 
+  Widget _buildRow(NetworkNode n) => ListTile(
+        dense: true,
+        contentPadding: EdgeInsets.zero,
+        onTap: () {
+          HapticFeedback.mediumImpact();
+          widget.onTapNode(n.label);
+        },
+        title: Text(n.label,
+            style: const TextStyle(color: Colors.white, fontSize: 13)),
+        subtitle: Text(
+            _effectiveEdges
+                .where((e) => e.toId == n.id)
+                .map((e) => e.label)
+                .join(', '),
+            style: const TextStyle(color: Colors.white70, fontSize: 12)),
+      );
+
   Widget _buildEmpty() => Center(
-        child: Column(
+        child: widget.failed && _sourceMode == 'wd'
+            ? KbUnavailable(onRetry: widget.onRetry)
+            : Column(
           mainAxisSize: MainAxisSize.min,
           children: [
             Icon(Icons.hub,
                 color: Colors.white.withValues(alpha: 0.18), size: 36),
             const SizedBox(height: 10),
             WBEmptyText(
-              'Keine Wikidata-Verbindungen gefunden',
+              'Keine Verbindungen gefunden',
               style: TextStyle(color: Colors.white.withValues(alpha: 0.4)),
             ),
             const SizedBox(height: 4),
             Text(
-              'Thema ist evtl. zu vage oder neu',
+              'Vielleicht hilft ein genauerer Name',
               style: TextStyle(
                   color: Colors.white.withValues(alpha: 0.25), fontSize: 11),
             ),
@@ -278,7 +321,7 @@ class _NetworkCardState extends State<NetworkCard>
             ),
             const SizedBox(height: 10),
             Text(
-              'SPARQL-Abfrage läuft …',
+              'Verbindungen werden geladen …',
               style: TextStyle(
                   color: Colors.white.withValues(alpha: 0.4), fontSize: 11),
             ),
@@ -346,7 +389,7 @@ class _NetworkCardState extends State<NetworkCard>
         final centerX = w / 2;
         final centerY = h / 2;
 
-        final renderNodes = _effectiveNodes;
+        final renderNodes = _drawnNodes;
         final renderEdges = _effectiveEdges;
         final center = renderNodes.firstWhere(
           (n) => n.id == 'center',
@@ -354,7 +397,7 @@ class _NetworkCardState extends State<NetworkCard>
         );
 
         // Cluster nach Beziehungstyp
-        final clusters = _clusterByRelation();
+        final clusters = _clusterByRelation(renderNodes);
         final clusterKeys = clusters.keys.toList();
         final radius = math.min(w, h) * 0.36;
 
@@ -471,7 +514,7 @@ class _NetworkCardState extends State<NetworkCard>
   }
 
   Widget _buildLegend() {
-    final clusters = _clusterByRelation();
+    final clusters = _clusterByRelation(_effectiveNodes);
     return Wrap(
       spacing: 6,
       runSpacing: 6,

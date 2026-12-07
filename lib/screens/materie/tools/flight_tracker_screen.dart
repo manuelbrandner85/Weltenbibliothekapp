@@ -1,13 +1,13 @@
-import 'dart:convert';
 import 'package:flutter/material.dart';
-import 'package:http/http.dart' as http;
 import '../../../widgets/cinematic/wb_glass_app_bar.dart';
 import '../../../widgets/materie/osint_source_banner.dart';
+import '../kaninchenbau/services/kb_result.dart';
+import '../kaninchenbau/widgets/kb_result_list.dart';
 
 import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
 // ─────────────────────────────────────────────────────────────────────────────
 // R-X5 — Live-Flugverfolgung
-// Flugzeuge in einer Region live ueber das oeffentliche OpenSky-Network.
+// Flugzeuge in einer Region live über das öffentliche OpenSky-Network.
 // Kostenlos, ohne API-Key (anonyme Abfrage, begrenztes Rate-Limit).
 // ─────────────────────────────────────────────────────────────────────────────
 
@@ -71,22 +71,17 @@ class _FlightTrackerScreenState extends State<FlightTrackerScreen> {
   }
 
   Future<void> _load() async {
-    final r = _regions[_regionIdx];
+    final region = _regionIdx;
+    final r = _regions[region];
     setState(() {
       _loading = true;
       _error = null;
     });
     try {
-      final uri = Uri.parse(
-          'https://opensky-network.org/api/states/all?lamin=${r.laMin}&lomin=${r.loMin}&lamax=${r.laMax}&lomax=${r.loMax}');
-      final resp = await http.get(uri).timeout(const Duration(seconds: 25));
-      if (resp.statusCode == 429) {
-        throw Exception('rate');
-      }
-      if (resp.statusCode != 200) {
-        throw Exception('HTTP ${resp.statusCode}');
-      }
-      final data = jsonDecode(resp.body) as Map<String, dynamic>;
+      final data = await kbGetJson(
+          kbSourceUri(
+              'https://opensky-network.org/api/states/all?lamin=${r.laMin}&lomin=${r.loMin}&lamax=${r.laMax}&lomax=${r.loMax}'),
+          seconds: 25) as Map<String, dynamic>;
       final states = (data['states'] as List?) ?? const [];
       final out = <_Flight>[];
       for (final s in states) {
@@ -103,16 +98,17 @@ class _FlightTrackerScreenState extends State<FlightTrackerScreen> {
         ));
       }
       out.sort((a, b) => (b.altitude ?? 0).compareTo(a.altitude ?? 0));
-      if (!mounted) return;
+      if (!mounted || region != _regionIdx) return;
       setState(() => _flights = out);
     } catch (e) {
-      if (mounted) {
-        setState(() => _error = e.toString().contains('rate')
+      debugPrint('OpenSky: $e');
+      if (mounted && region == _regionIdx) {
+        setState(() => _error = e is KbSourceException && e.status == 429
             ? 'OpenSky-Limit erreicht. Bitte in 1-2 Minuten erneut versuchen.'
-            : 'Abruf fehlgeschlagen. Bitte erneut versuchen.');
+            : 'Quelle gerade nicht erreichbar.');
       }
     } finally {
-      if (mounted) setState(() => _loading = false);
+      if (mounted && region == _regionIdx) setState(() => _loading = false);
     }
   }
 
@@ -154,6 +150,7 @@ class _FlightTrackerScreenState extends State<FlightTrackerScreen> {
                 for (var i = 0; i < _regions.length; i++)
                   GestureDetector(
                     onTap: () {
+                      if (_regionIdx == i) return;
                       setState(() => _regionIdx = i);
                       _load();
                     },
@@ -182,7 +179,7 @@ class _FlightTrackerScreenState extends State<FlightTrackerScreen> {
           ])),
           const OsintSourceBanner(
             source: 'Live-Positionen von Flugzeugen mit ADS-B-Transponder. '
-                'Militaerische oder staatliche Maschinen sind oft nicht oder '
+                'Militärische oder staatliche Maschinen sind oft nicht oder '
                 'nur teilweise sichtbar.',
             accent: _kAccent,
             sources: [
@@ -201,6 +198,8 @@ class _FlightTrackerScreenState extends State<FlightTrackerScreen> {
               Expanded(
                   child: Text(_error!,
                       style: const TextStyle(color: _kAccent, fontSize: 13))),
+              TextButton(
+                  onPressed: _load, child: const Text('Erneut versuchen')),
             ]))
           else ...[
             Padding(
@@ -208,7 +207,13 @@ class _FlightTrackerScreenState extends State<FlightTrackerScreen> {
               child: Text('${_flights.length} Flugzeuge erfasst',
                   style: const TextStyle(color: _kMuted, fontSize: 12)),
             ),
-            ..._flights.take(60).map(_flightCard),
+            KbResultList<_Flight>(
+              items: _flights,
+              first: 60,
+              builder: _flightCard,
+              empty: _card(const Text('Gerade keine Flugzeuge erfasst.',
+                  style: TextStyle(color: _kMuted, fontSize: 13))),
+            ),
           ],
         ]),
       ),

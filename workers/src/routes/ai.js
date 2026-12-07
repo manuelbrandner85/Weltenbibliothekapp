@@ -1,6 +1,20 @@
 import { aiText, runWorkersAiVision } from '../lib/ai.js';
 import { NO_MATCH } from '../lib/dispatch.js';
 import { errorResponse, jsonResponse } from '../lib/http.js';
+import { fetchSource, parseFeed, parseTagesschau, USER_AGENT } from '../lib/research.js';
+
+// Hosts behind /api/osint/proxy with the seconds an answer is kept.
+const PROXY_HOSTS = {
+  'export.arxiv.org': 3600,
+  'ssd-api.jpl.nasa.gov': 3600,
+  'feodotracker.abuse.ch': 1800,
+  'www.ransomware.live': 1800,
+  'cadataapi.state.gov': 3600,
+  'travel.state.gov': 3600,
+  'www.gdacs.org': 900,
+  'opensky-network.org': 60,
+  'web.archive.org': 3600,
+};
 
 // Route group moved verbatim from the fetch() if-chain in api-worker.js.
 // Returns NO_MATCH when none of its routes matched so the caller continues
@@ -143,51 +157,50 @@ export async function handleAiRoutes(request, env, ctx, url, path, method) {
       }
     }
 
-    // ── OSINT-Proxy (D3 Privacy-Mode) ─────────────────────────
+    // ── Recherche-Weiterleitung ───────────────────────────────
     // GET /api/osint/proxy?url=<encoded>
-    // Leitet eine GET-Anfrage mit anonymisiertem User-Agent weiter und
-    // entfernt Referrer. Cookies werden NICHT durchgereicht. Nur
-    // HTTPS-Targets. Response-Body wird transparent zurückgegeben.
+    // Reicht die öffentlichen Quellen durch, die ein Browser nicht direkt
+    // lesen darf. Cookies und Referrer werden nicht weitergegeben.
     if (path === '/api/osint/proxy' && method === 'GET') {
+      let target;
+      try { target = new URL(url.searchParams.get('url') || ''); } catch (_) {
+        return errorResponse('Ungültige URL', 400);
+      }
+      const allowed = (u) => u.protocol === 'https:' && !u.port && !u.username && Object.hasOwn(PROXY_HOSTS, u.hostname);
+      if (!allowed(target)) return errorResponse('Diese Quelle wird nicht unterstützt', 403);
+      const cache = typeof caches !== 'undefined' ? caches.default : null;
+      const cacheKey = `https://cache.invalid/proxy1/${encodeURIComponent(target.href)}`;
+      const cached = cache ? await cache.match(cacheKey).catch(() => null) : null;
+      if (cached) return new Response(cached.body, cached);
+      const ttl = PROXY_HOSTS[target.hostname];
       try {
-        const target = url.searchParams.get('url');
-        if (!target) return errorResponse('url-Parameter fehlt', 400);
-        let parsed;
-        try { parsed = new URL(target); } catch (_) {
-          return errorResponse('Ungültige URL', 400);
+        let res;
+        for (let hop = 0; ; hop++) {
+          res = await fetch(target.href, {
+            headers: { 'User-Agent': USER_AGENT, Accept: '*/*' },
+            redirect: 'manual',
+            signal: AbortSignal.timeout(25000),
+          });
+          const location = res.headers.get('location');
+          if (res.status < 300 || res.status > 399 || !location) break;
+          target = new URL(location, target);
+          if (hop >= 4 || !allowed(target)) return errorResponse('Quelle gerade nicht erreichbar', 424);
         }
-        if (parsed.protocol !== 'https:') {
-          return errorResponse('Nur HTTPS erlaubt', 400);
-        }
-        // Block-List für lokale Subnets / Cloud-Metadaten:
-        const host = parsed.hostname;
-        const blocked = [
-          '127.0.0.1', '0.0.0.0', '169.254.169.254', 'localhost',
-        ];
-        if (blocked.includes(host) || host.startsWith('192.168.')
-            || host.startsWith('10.') || host.startsWith('172.16.')) {
-          return errorResponse('Privates Netz nicht erlaubt', 403);
-        }
-        const res = await fetch(parsed.toString(), {
-          headers: {
-            'User-Agent': 'Mozilla/5.0 (Anonymous; OSINT-Proxy)',
-            'Accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
-            'Accept-Language': 'de-DE,de;q=0.9,en;q=0.8',
-          },
-          cf: { cacheTtl: 30, cacheEverything: false },
-          redirect: 'follow',
-        });
-        const body = await res.text();
-        return new Response(body, {
+        if (res.status >= 500) return errorResponse('Quelle gerade nicht erreichbar', 424);
+        const type = res.headers.get('content-type') || '';
+        const out = new Response(await res.text(), {
           status: res.status,
           headers: {
-            'Content-Type': res.headers.get('content-type') || 'text/plain',
-            'X-Proxy': 'wb-osint',
+            'Content-Type': /json/.test(type) ? 'application/json; charset=utf-8' : 'text/plain; charset=utf-8',
+            'X-Content-Type-Options': 'nosniff',
             'Access-Control-Allow-Origin': '*',
+            'Cache-Control': `public, max-age=${ttl}`,
           },
         });
-      } catch (e) {
-        return errorResponse(`Proxy-Fehler: ${e.message}`, 502);
+        if (cache && res.status === 200) ctx.waitUntil(cache.put(cacheKey, out.clone()).catch(() => {}));
+        return out;
+      } catch (_) {
+        return errorResponse('Quelle gerade nicht erreichbar', 424);
       }
     }
 
@@ -398,58 +411,36 @@ export async function handleAiRoutes(request, env, ctx, url, path, method) {
 
     // ── RSS-Aggregator: 20+ Quellen, gefiltert nach Topic ──
     if (path === '/api/rss/aggregate' && method === 'GET') {
-      try {
-        const topic = (url.searchParams.get('topic') || '').toLowerCase().trim();
-        if (!topic) return errorResponse('topic fehlt', 400);
-        const feeds = [
-          { name: 'Spiegel', url: 'https://www.spiegel.de/index.rss', lens: 'establishment-left' },
-          { name: 'FAZ', url: 'https://www.faz.net/rss/aktuell/politik/', lens: 'establishment-right' },
-          { name: 'Welt', url: 'https://www.welt.de/feeds/section/politik.rss', lens: 'establishment-right' },
-          { name: 'Tichys', url: 'https://www.tichyseinblick.de/feed/', lens: 'alt-right' },
-          { name: 'NachDenkSeiten', url: 'https://www.nachdenkseiten.de/?feed=rss2', lens: 'alt-left' },
-          { name: 'Telepolis', url: 'https://www.telepolis.de/news-atom.xml', lens: 'alt' },
-          { name: 'Multipolar', url: 'https://multipolar-magazin.de/artikel.atom', lens: 'alt' },
-          { name: 'BBC', url: 'http://feeds.bbci.co.uk/news/world/rss.xml', lens: 'establishment' },
-          { name: 'Guardian', url: 'https://www.theguardian.com/world/rss', lens: 'establishment-left' },
-          { name: 'RT DE', url: 'https://de.rt.com/feeds/all.rss', lens: 'state-russia' },
-          { name: 'Reuters World', url: 'https://feeds.reuters.com/reuters/worldNews', lens: 'wire' },
-        ];
-
-        const all = [];
-        await Promise.allSettled(feeds.map(async (f) => {
-          try {
-            const r = await fetch(f.url, {
-              signal: AbortSignal.timeout(8000),
-              headers: { 'User-Agent': 'WeltenbibliothekKaninchenbau/1.0' },
-            });
-            if (!r.ok) return;
-            const xml = await r.text();
-            // Simple Item-Parser (kein DOMParser in Workers, RegEx-basiert)
-            const items = [...xml.matchAll(/<(item|entry)[\s\S]*?<\/\1>/g)];
-            for (const m of items.slice(0, 30)) {
-              const block = m[0];
-              const title = (block.match(/<title[^>]*>([\s\S]*?)<\/title>/) || [])[1] || '';
-              const link = (block.match(/<link[^>]*?>([\s\S]*?)<\/link>/) || block.match(/<link[^>]*href="([^"]+)"/) || [])[1] || '';
-              const date = (block.match(/<(pubDate|published|updated)[^>]*>([\s\S]*?)<\/\1>/) || [])[2] || '';
-              const cleanTitle = title.replace(/<!\[CDATA\[|\]\]>/g, '').replace(/<[^>]+>/g, '').trim();
-              if (cleanTitle.toLowerCase().includes(topic)) {
-                all.push({
-                  title: cleanTitle,
-                  url: link.replace(/<!\[CDATA\[|\]\]>/g, '').trim(),
-                  date,
-                  source: f.name,
-                  lens: f.lens,
-                });
-              }
-            }
-          } catch (_) {}
-        }));
-
-        all.sort((a, b) => (b.date || '').localeCompare(a.date || ''));
-        return jsonResponse({ topic, count: all.length, items: all.slice(0, 50) });
-      } catch (e) {
-        return errorResponse(`RSS-Fehler: ${e.message}`);
-      }
+      const topic = (url.searchParams.get('topic') || '').trim();
+      if (!topic) return errorResponse('topic fehlt', 400);
+      const feeds = [
+        { name: 'Spiegel', url: 'https://www.spiegel.de/schlagzeilen/index.rss', lens: 'establishment-left' },
+        { name: 'FAZ', url: 'https://www.faz.net/rss/aktuell/', lens: 'establishment-right' },
+        { name: 'Welt', url: 'https://www.welt.de/feeds/latest.rss', lens: 'establishment-right' },
+        { name: 'Tichys', url: 'https://www.tichyseinblick.de/feed/', lens: 'alt-right' },
+        { name: 'NachDenkSeiten', url: 'https://www.nachdenkseiten.de/?feed=rss2', lens: 'alt-left' },
+        { name: 'Telepolis', url: 'https://www.telepolis.de/news-atom.xml', lens: 'alt' },
+        { name: 'Multipolar', url: 'https://multipolar-magazin.de/atom-feed.php', lens: 'alt' },
+        { name: 'BBC', url: 'https://feeds.bbci.co.uk/news/world/rss.xml', lens: 'establishment' },
+        { name: 'Guardian', url: 'https://www.theguardian.com/world/rss', lens: 'establishment-left' },
+        { name: 'RT DE', url: 'https://de.rt.com/feeds/all.rss', lens: 'state-russia' },
+      ];
+      // The feeds only hold the latest headlines; tagesschau can be searched.
+      const loaders = [
+        ...feeds.map((f) => async () => parseFeed(await fetchSource(f.url, { as: 'text', timeout: 8000, ttl: 900 }), topic, f)),
+        async () => parseTagesschau(await fetchSource(
+          `https://www.tagesschau.de/api2u/search/?searchText=${encodeURIComponent(topic)}&pageSize=30&resultPage=0`, { ttl: 900 },
+        ), 1, 30).items.map((i) => ({ ...i, source: 'Tagesschau', lens: 'establishment' })),
+      ];
+      const names = [...feeds.map((f) => f.name), 'Tagesschau'];
+      const results = await Promise.allSettled(loaders.map((load) => load()));
+      const failed = names.filter((_, i) => results[i].status === 'rejected');
+      const items = results.flatMap((r) => r.value || []).sort((a, b) => b.date.localeCompare(a.date));
+      const unavailable = failed.length === names.length;
+      return jsonResponse({
+        topic, count: items.length, total: items.length, items, failed,
+        ...(unavailable ? { unavailable, error: 'Quelle gerade nicht erreichbar' } : {}),
+      });
     }
 
     // ── Batch-Übersetzung Englisch→Deutsch ──

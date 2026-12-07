@@ -5,7 +5,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../models/thread.dart';
+import '../services/kb_result.dart';
 import '../widgets/kb_design.dart';
+import '../widgets/kb_result_list.dart';
 import '../../../../widgets/wb_empty_text.dart';
 
 class HudocCard extends StatelessWidget {
@@ -32,7 +34,7 @@ class HudocCard extends StatelessWidget {
                   fontWeight: FontWeight.bold)),
           const Spacer(),
           if (items.isNotEmpty)
-            Text('${items.length}',
+            Text(kbCount(items),
                 style: TextStyle(
                     color: Colors.white.withValues(alpha: 0.5), fontSize: 11)),
         ]),
@@ -50,13 +52,15 @@ class HudocCard extends StatelessWidget {
                       height: 28,
                       child: CircularProgressIndicator(
                           color: _accent, strokeWidth: 2))))
-        else if (items.isEmpty)
-          Padding(
+        else
+          KbResultList(
+            items: items,
+            builder: _buildItem,
+            empty: Padding(
               padding: const EdgeInsets.all(20),
               child: WBEmptyText('Keine EGMR-Urteile zum Thema gefunden.',
-                  style: TextStyle(color: Colors.white.withValues(alpha: 0.4))))
-        else
-          ...items.take(8).map(_buildItem),
+                  style: TextStyle(color: Colors.white.withValues(alpha: 0.4)))),
+          ),
       ]),
     );
   }
@@ -91,9 +95,7 @@ class HudocCard extends StatelessWidget {
                       style: const TextStyle(
                           color: Colors.white,
                           fontSize: 12,
-                          fontWeight: FontWeight.w600),
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis)),
+                          fontWeight: FontWeight.w600))),
             ]),
             const SizedBox(height: 6),
             Wrap(spacing: 6, runSpacing: 4, children: [

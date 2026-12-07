@@ -5,7 +5,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../models/thread.dart';
+import '../services/kb_result.dart';
 import '../widgets/kb_design.dart';
+import '../widgets/kb_result_list.dart';
 
 class PubMedCard extends StatelessWidget {
   final List<PubMedPaper> papers;
@@ -34,7 +36,7 @@ class PubMedCard extends StatelessWidget {
                     fontWeight: FontWeight.bold)),
             const Spacer(),
             if (papers.isNotEmpty)
-              Text('${papers.length}',
+              Text(kbCount(papers),
                   style: TextStyle(
                       color: Colors.white.withValues(alpha: 0.5),
                       fontSize: 11)),
@@ -46,10 +48,13 @@ class PubMedCard extends StatelessWidget {
           const SizedBox(height: 14),
           if (loading)
             _buildLoading()
-          else if (papers.isEmpty)
-            _buildEmpty()
           else
-            ...papers.take(6).map(_buildPaper),
+            KbResultList(
+              items: papers,
+              first: 6,
+              builder: _buildPaper,
+              empty: _buildEmpty(),
+            ),
         ],
       ),
     );
@@ -111,9 +116,7 @@ class PubMedCard extends StatelessWidget {
                     style: const TextStyle(
                         color: Colors.white,
                         fontSize: 12,
-                        fontWeight: FontWeight.w600),
-                    maxLines: 3,
-                    overflow: TextOverflow.ellipsis),
+                        fontWeight: FontWeight.w600)),
               ),
             ]),
             const SizedBox(height: 6),
@@ -124,9 +127,7 @@ class PubMedCard extends StatelessWidget {
                 child: Text(p.authors,
                     style: TextStyle(
                         color: Colors.white.withValues(alpha: 0.45),
-                        fontSize: 10),
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis),
+                        fontSize: 10)),
               ),
             ]),
             const SizedBox(height: 3),
@@ -137,9 +138,7 @@ class PubMedCard extends StatelessWidget {
                 child: Text(p.journal,
                     style: TextStyle(
                         color: Colors.white.withValues(alpha: 0.4),
-                        fontSize: 10),
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis),
+                        fontSize: 10)),
               ),
               const SizedBox(width: 8),
               Text(p.year,
@@ -152,9 +151,7 @@ class PubMedCard extends StatelessWidget {
               const SizedBox(height: 3),
               Text('DOI: ${p.doi}',
                   style: TextStyle(
-                      color: Colors.white.withValues(alpha: 0.25), fontSize: 9),
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis),
+                      color: Colors.white.withValues(alpha: 0.25), fontSize: 9)),
             ],
           ]),
         ),

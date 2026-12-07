@@ -2,6 +2,7 @@ import { fetchNewsRss } from '../lib/ai.js';
 import { NO_MATCH } from '../lib/dispatch.js';
 import { errorResponse, jsonResponse } from '../lib/http.js';
 import { proxyToSupabase } from '../lib/supabase.js';
+import { fetchSource, parseGdelt, parseIodaEvents } from '../lib/research.js';
 
 // Route group moved verbatim from the fetch() if-chain in api-worker.js.
 // Returns NO_MATCH when none of its routes matched so the caller continues
@@ -46,7 +47,7 @@ export async function handleIntelRoutes(request, env, ctx, url, path, method) {
           const r = await fetch(`https://api.acleddata.com/acled/read?${params}`, {
             signal: AbortSignal.timeout(10000),
           });
-          if (!r.ok) return jsonResponse({ error: `ACLED HTTP ${r.status}`, events: [] });
+          if (!r.ok) return jsonResponse({ error: `ACLED HTTP ${r.status}`, unavailable: true, events: [] });
           const data = await r.json();
           return jsonResponse({ events: data.data || [], count: data.count || 0 });
         } catch (e) {
@@ -54,42 +55,38 @@ export async function handleIntelRoutes(request, env, ctx, url, path, method) {
         }
       }
 
-      // Free fallback: GDELT DOC API (kein API-Key noetig)
+      // Free fallback: news reports from GDELT, then Google News
+      const classify = (title) => {
+        const t = title.toLowerCase();
+        if (/explos|bomb|rakete|missile|airstrike|luftangriff|drohne|drone/.test(t)) return 'Explosion/Remote violence';
+        if (/(battle|fighting|war)|gefecht|kämpfe|krieg/.test(t)) return 'Battle';
+        if (/protest|demonstr/.test(t)) return 'Protests';
+        if (/riots?|unruhen|aufstand/.test(t)) return 'Riots';
+        if (/attack|angriff|gewalt|violence|shooting|schüsse/.test(t)) return 'Violence against civilians';
+        return 'Meldung';
+      };
+      const toEvent = (a) => ({
+        event_type: classify(a.title),
+        sub_event_type: a.domain,
+        location: country || a.country || '',
+        event_date: a.date,
+        fatalities: 0,
+        notes: a.title,
+        url: a.url,
+      });
       try {
-        const q = country
-          ? `${country} conflict violence protest riot attack`
-          : 'conflict violence war protest';
-        const r = await fetch(
-          `https://api.gdeltproject.org/api/v2/doc/doc?query=${encodeURIComponent(q)}&mode=artlist&maxrecords=${limit}&format=json`,
-          { signal: AbortSignal.timeout(12000) }
-        );
-        if (!r.ok) return jsonResponse({ events: [], count: 0 });
-        const data = await r.json();
-        const articles = Array.isArray(data.articles) ? data.articles : [];
-        const events = articles.map(a => {
-          const raw = a.seendate || '';
-          const event_date = raw.length >= 8
-            ? `${raw.slice(0, 4)}-${raw.slice(4, 6)}-${raw.slice(6, 8)}`
-            : new Date().toISOString().slice(0, 10);
-          const t = (a.title || '').toLowerCase();
-          let event_type = 'Meldung';
-          if (/\b(battle|gefecht|kampf|krieg|war)\b/.test(t)) event_type = 'Battle';
-          else if (/\b(explos|bomben|rakete|missile|airstrike)\b/.test(t)) event_type = 'Explosion/Remote violence';
-          else if (/\b(protest|demonst|march)\b/.test(t)) event_type = 'Protests';
-          else if (/\b(riot|unruhen|aufstand)\b/.test(t)) event_type = 'Riots';
-          else if (/\b(attack|angriff|gewalt|violence|shooting|schusswaf)\b/.test(t)) event_type = 'Violence against civilians';
-          return {
-            event_type,
-            sub_event_type: a.domain || '',
-            location: country || a.sourcecountry || '',
-            event_date,
-            fatalities: 0,
-            notes: a.title || '',
-          };
-        });
-        return jsonResponse({ events, count: events.length, source: 'GDELT' });
+        const q = `${country ? `"${country.replace(/"/g, '')}" ` : ''}(conflict OR violence OR war OR protest)`;
+        const { items } = parseGdelt(await fetchSource(
+          `https://api.gdeltproject.org/api/v2/doc/doc?query=${encodeURIComponent(q)}&mode=artlist&maxrecords=${limit}&format=json&timespan=7d`,
+          { timeout: 8000, ttl: 900 },
+        ));
+        if (!items.length) throw new Error('ohne Treffer');
+        return jsonResponse({ events: items.map(toEvent), count: items.length, source: 'GDELT' });
       } catch (e) {
-        return jsonResponse({ events: [], count: 0, error: `GDELT: ${e.message}` });
+        const news = await fetchNewsRss(`${country} Krieg OR Angriff OR Protest OR Unruhen when:7d`.trim(), { max: limit });
+        return jsonResponse(news.length
+          ? { events: news.map(toEvent), count: news.length, source: 'Google News' }
+          : { events: [], count: 0, unavailable: true, error: `GDELT: ${e.message}` });
       }
     }
 
@@ -241,7 +238,7 @@ export async function handleIntelRoutes(request, env, ctx, url, path, method) {
             },
             signal: AbortSignal.timeout(10000),
           });
-          if (!r.ok) return jsonResponse({ error: `CF Radar HTTP ${r.status}`, outages: [] });
+          if (!r.ok) return jsonResponse({ error: `CF Radar HTTP ${r.status}`, unavailable: true, outages: [] });
           const data = await r.json();
           const outages = (data.result?.annotations || []).map(a => ({
             id: a.id,
@@ -261,47 +258,18 @@ export async function handleIntelRoutes(request, env, ctx, url, path, method) {
         }
       }
 
-      // Free fallback: IODA API (Internet Outage Detection and Analysis, CAIDA/Georgia Tech)
-      // Kein API-Key noetig. Erkennt BGP-Routing-Anomalien als Proxy fuer Ausfaelle.
+      // Free fallback: IODA (Internet Outage Detection and Analysis, Georgia Tech)
       try {
-        const now = Math.floor(Date.now() / 1000);
-        const from = now - 7 * 24 * 3600; // letzte 7 Tage
-        const r = await fetch(
-          `https://api.ioda.caida.org/v2/outages/alerts?from=${from}&until=${now}&limit=${limit}`,
-          {
-            headers: { 'Accept': 'application/json' },
-            signal: AbortSignal.timeout(10000),
-          }
+        // Full hours keep the address stable, so that the answer can be cached.
+        const until = Math.floor(Date.now() / 3600000) * 3600;
+        const d = await fetchSource(
+          `https://api.ioda.inetintel.cc.gatech.edu/v2/outages/events?entityType=country&from=${until - 7 * 86400}&until=${until}&limit=${limit}`,
+          { timeout: 25000, ttl: 3600 },
         );
-        if (!r.ok) return jsonResponse({ outages: [], count: 0 });
-        const body = await r.json();
-        // IODA gibt entweder ein Array oder { data: [...] } zurueck
-        const alerts = Array.isArray(body) ? body
-          : Array.isArray(body.data) ? body.data
-          : Array.isArray(body.alerts) ? body.alerts
-          : [];
-        const outages = alerts.map(a => {
-          const entity = a.entity || {};
-          const type = entity.type || a.type || 'country';
-          const name = entity.name || a.name || entity.code || '';
-          const fromTs = a.from || a.time || now;
-          const untilTs = a.until || (fromTs + 3600);
-          return {
-            id: `${type}-${entity.code || name}-${fromTs}`,
-            asn: 0,
-            asnName: type === 'asn' ? name : '',
-            location: name,
-            country: type === 'country' ? name : (entity.code || ''),
-            startDate: new Date(fromTs * 1000).toISOString().slice(0, 10),
-            endDate: new Date(untilTs * 1000).toISOString().slice(0, 10),
-            description: `${a.datasource || 'bgp'}: Score ${(+(a.value || 0)).toFixed(1)}`,
-            scope: type,
-            eventType: a.condition || 'outage',
-          };
-        });
-        return jsonResponse({ outages, count: outages.length, source: 'IODA/CAIDA' });
+        const outages = parseIodaEvents(d);
+        return jsonResponse({ outages, count: outages.length, source: 'IODA, Georgia Tech' });
       } catch (e) {
-        return jsonResponse({ outages: [], count: 0, error: `IODA: ${e.message}` });
+        return jsonResponse({ outages: [], count: 0, unavailable: true, error: `IODA: ${e.message}` });
       }
     }
 

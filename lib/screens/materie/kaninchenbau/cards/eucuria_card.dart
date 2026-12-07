@@ -5,7 +5,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../models/thread.dart';
+import '../services/kb_result.dart';
 import '../widgets/kb_design.dart';
+import '../widgets/kb_result_list.dart';
 import '../../../../widgets/wb_empty_text.dart';
 
 class EuCuriaCard extends StatelessWidget {
@@ -32,12 +34,12 @@ class EuCuriaCard extends StatelessWidget {
                   fontWeight: FontWeight.bold)),
           const Spacer(),
           if (items.isNotEmpty)
-            Text('${items.length}',
+            Text(kbCount(items),
                 style: TextStyle(
                     color: Colors.white.withValues(alpha: 0.5), fontSize: 11)),
         ]),
         const SizedBox(height: 4),
-        Text('CrossRef · EU-Court-Rulings & juristische Fachartikel',
+        Text('Gerichtshof der Europäischen Union · Entscheidungen',
             style: TextStyle(
                 color: Colors.white.withValues(alpha: 0.45), fontSize: 11)),
         const SizedBox(height: 14),
@@ -50,13 +52,15 @@ class EuCuriaCard extends StatelessWidget {
                       height: 28,
                       child: CircularProgressIndicator(
                           color: _accent, strokeWidth: 2))))
-        else if (items.isEmpty)
-          Padding(
-              padding: const EdgeInsets.all(20),
-              child: WBEmptyText('Keine EU-Rechtsartikel zum Thema gefunden.',
-                  style: TextStyle(color: Colors.white.withValues(alpha: 0.4))))
         else
-          ...items.take(8).map(_buildItem),
+          KbResultList(
+            items: items,
+            builder: _buildItem,
+            empty: Padding(
+              padding: const EdgeInsets.all(20),
+              child: WBEmptyText('Keine EU-Entscheidungen zum Thema gefunden.',
+                  style: TextStyle(color: Colors.white.withValues(alpha: 0.4)))),
+          ),
       ]),
     );
   }
@@ -91,9 +95,7 @@ class EuCuriaCard extends StatelessWidget {
                       style: const TextStyle(
                           color: Colors.white,
                           fontSize: 12,
-                          fontWeight: FontWeight.w600),
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis)),
+                          fontWeight: FontWeight.w600))),
             ]),
             const SizedBox(height: 6),
             Wrap(spacing: 6, runSpacing: 4, children: [
@@ -106,9 +108,7 @@ class EuCuriaCard extends StatelessWidget {
                 Text(c.journal,
                     style: TextStyle(
                         color: Colors.white.withValues(alpha: 0.4),
-                        fontSize: 10),
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis),
+                        fontSize: 10)),
               if (c.year.isNotEmpty)
                 Text(c.year,
                     style: TextStyle(

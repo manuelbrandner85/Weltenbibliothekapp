@@ -24,8 +24,10 @@ import '../tools/world_event_radar_screen.dart';
 import 'cards/abgeordnete_card.dart';
 import 'cards/academic_card.dart';
 import 'cards/ai_insight_card.dart';
+import 'cards/aleph_card.dart';
 import 'cards/annotations_card.dart';
 import 'cards/archive_card.dart';
+import 'cards/companies_card.dart';
 import 'cards/court_cases_card.dart';
 import 'cards/deep_research_card.dart';
 import 'cards/documents_card.dart';
@@ -38,7 +40,9 @@ import 'cards/lobbying_card.dart';
 import 'cards/media_compass_card.dart';
 import 'cards/money_flow_card.dart';
 import 'cards/network_card.dart';
+import 'cards/offshore_card.dart';
 import 'cards/power_relations_card.dart';
+import 'cards/propaganda_card.dart';
 import 'cards/pubmed_card.dart';
 import 'cards/rabbit_hole_paths_card.dart';
 import 'cards/related_paths_card.dart';
@@ -46,6 +50,7 @@ import 'cards/rss_mentions_card.dart';
 import 'cards/sanctions_card.dart';
 import 'cards/semantic_papers_card.dart';
 import 'cards/sherlock_card.dart';
+import 'cards/skandale_card.dart';
 import 'cards/sources_card.dart';
 import 'cards/timeline_card.dart';
 import 'cards/wayback_card.dart';
@@ -73,6 +78,7 @@ import 'services/osint_apis.dart';
 import 'services/saved_threads_service.dart';
 import 'models/thread.dart';
 import 'services/kaninchenbau_service.dart';
+import 'services/kb_result.dart';
 import 'widgets/breadcrumb_bar.dart';
 import 'widgets/cinematic_intro.dart';
 import '../../../widgets/cinematic/cinematic_post_process.dart';
@@ -156,15 +162,49 @@ class _KaninchenbauScreenState extends State<KaninchenbauScreen> {
     _loadCards(state);
   }
 
+  Future<void> _loadIdentity(_ThreadState s) async {
+    Map<String, dynamic>? data;
+    var failed = false;
+    try {
+      data = await _service.fetchIdentity(s.topic);
+    } catch (e) {
+      debugPrint('Identität: $e');
+      failed = true;
+    }
+    if (!mounted || s.disposed) return;
+    setState(() {
+      s.identityData = data;
+      s.identityFailed = failed;
+      s.identityLoading = false;
+    });
+  }
+
+  void _retryIdentity(_ThreadState s) {
+    setState(() => s.identityLoading = true);
+    _loadIdentity(s);
+  }
+
+  Future<void> _loadNetwork(_ThreadState s) async {
+    final graph = await _service.fetchNetworkGraph(s.topic);
+    if (!mounted || s.disposed) return;
+    setState(() {
+      s.networkNodes = graph.nodes;
+      s.networkEdges = graph.edges;
+      s.networkFailed = graph.failed;
+      s.networkLoading = false;
+    });
+  }
+
+  void _retryNetwork(_ThreadState s) {
+    setState(() => s.networkLoading = true);
+    _loadNetwork(s);
+  }
+
   Future<void> _loadCards(_ThreadState s) async {
     // Identity — sobald geladen, Overlay nach kurzer Transition ausblenden
-    _service.fetchIdentity(s.topic).then((d) {
+    _loadIdentity(s).then((_) {
       if (!mounted || s.disposed) return;
-      setState(() {
-        s.identityData = d;
-        s.identityLoading = false;
-        s.loadedApiCount++;
-      });
+      setState(() => s.loadedApiCount++);
       Future.delayed(const Duration(milliseconds: 600), () {
         if (mounted && !s.disposed) {
           setState(() => s.showLoadingOverlay = false);
@@ -172,14 +212,9 @@ class _KaninchenbauScreenState extends State<KaninchenbauScreen> {
       });
     });
 
-    _service.fetchNetworkGraph(s.topic).then((graph) {
+    _loadNetwork(s).then((_) {
       if (!mounted || s.disposed) return;
-      setState(() {
-        s.networkNodes = graph.nodes;
-        s.networkEdges = graph.edges;
-        s.networkLoading = false;
-        s.loadedApiCount++;
-      });
+      setState(() => s.loadedApiCount++);
     });
 
     _service.fetchSources(s.topic).then((src) {
@@ -219,17 +254,12 @@ class _KaninchenbauScreenState extends State<KaninchenbauScreen> {
       });
     });
 
-    Future.delayed(const Duration(milliseconds: 600), () {
+    _service.fetchMoneyFlows(s.topic).then((flows) {
       if (!mounted || s.disposed) return;
-      _service
-          .fetchMoneyFlows(s.topic, networkContext: s.networkNodes)
-          .then((flows) {
-        if (!mounted || s.disposed) return;
-        setState(() {
-          s.moneyFlows = flows;
-          s.moneyLoading = false;
-          s.loadedApiCount++;
-        });
+      setState(() {
+        s.moneyFlows = flows;
+        s.moneyLoading = false;
+        s.loadedApiCount++;
       });
     });
 
@@ -381,15 +411,6 @@ class _KaninchenbauScreenState extends State<KaninchenbauScreen> {
       setState(() {
         s.companies = companies;
         s.companiesLoading = false;
-        s.loadedApiCount++;
-      });
-    });
-
-    _service.fetchOpenSanctions(s.topic).then((results) {
-      if (!mounted || s.disposed) return;
-      setState(() {
-        s.openSanctions = results;
-        s.openSanctionsLoading = false;
         s.loadedApiCount++;
       });
     });
@@ -656,9 +677,23 @@ class _KaninchenbauScreenState extends State<KaninchenbauScreen> {
               })
           .toList(),
       aiInsight: s.aiInsight,
-      documents: const <Map<String, dynamic>>[],
-      sanctions: const <Map<String, dynamic>>[],
-      moneyFlow: const <Map<String, dynamic>>[],
+      documents: s.documents
+          .map((d) => <String, dynamic>{'title': d.title, 'url': d.url})
+          .toList(),
+      sanctions: s.sanctions
+          .map((e) => <String, dynamic>{
+                'name': e.name,
+                'program': 'UN-Sanktionsliste',
+              })
+          .toList(),
+      moneyFlow: s.moneyFlows
+          .map((f) => <String, dynamic>{
+                'from': f.from,
+                'to': f.to,
+                'amount': '${kbMoney(f.amount, f.currency)}, '
+                    '${f.source}: ${f.url}',
+              })
+          .toList(),
     );
     if (!mounted) return;
     await showModalBottomSheet<void>(
@@ -770,7 +805,7 @@ class _KaninchenbauScreenState extends State<KaninchenbauScreen> {
                         key: const ValueKey('loading'),
                         topic: s.topic,
                         loadedCount: s.loadedApiCount,
-                        totalCount: 47,
+                        totalCount: 46,
                       )
                     : CinematicPostProcess(
                         key: const ValueKey('content'),
@@ -932,7 +967,7 @@ class _KaninchenbauScreenState extends State<KaninchenbauScreen> {
       _DossierItem('Nachrichten', s.rssItems.length, Icons.feed_rounded),
       _DossierItem(
         'Sanktionen',
-        s.sanctions.length + s.openSanctions.length,
+        s.sanctions.length,
         Icons.gavel_rounded,
       ),
       _DossierItem(
@@ -1199,6 +1234,8 @@ class _KaninchenbauScreenState extends State<KaninchenbauScreen> {
                         topic: s.topic,
                         data: s.identityData,
                         loading: s.identityLoading,
+                        failed: s.identityFailed,
+                        onRetry: () => _retryIdentity(s),
                       )),
                   _gap(),
                   _stag(80, DeepResearchCard(topic: s.topic)),
@@ -1229,6 +1266,8 @@ class _KaninchenbauScreenState extends State<KaninchenbauScreen> {
                         // der Quellen-Toggle (Wikidata / Notizen /
                         // Saved-Threads / Alle) live nachladen kann.
                         topic: s.topic,
+                        failed: s.networkFailed,
+                        onRetry: () => _retryNetwork(s),
                       )),
                   _gap(),
                   _stag(
@@ -1293,9 +1332,29 @@ class _KaninchenbauScreenState extends State<KaninchenbauScreen> {
                   ),
                   const SizedBox(height: 16),
                   _StaggeredCard(
+                    delay: const Duration(milliseconds: 380),
+                    child: SkandaleCard(
+                      items: s.skandale,
+                      loading: s.skandaleLoading,
+                    ),
+                  ),
+                  const SizedBox(height: 16),
+                  _StaggeredCard(
+                    delay: const Duration(milliseconds: 390),
+                    child: PropagandaCard(
+                      analysis: s.propagandaAnalysis,
+                      loading: s.propagandaLoading,
+                    ),
+                  ),
+                  const SizedBox(height: 16),
+                  _StaggeredCard(
                     delay: const Duration(milliseconds: 400),
                     child: MediaCompassCard(
                       points: s.compassPoints,
+                      mentioned: {
+                        for (final i in s.rssItems)
+                          if (i.source.isNotEmpty) i.source,
+                      },
                       loading: s.compassLoading,
                     ),
                   ),
@@ -1497,6 +1556,17 @@ class _KaninchenbauScreenState extends State<KaninchenbauScreen> {
                   _stag(910,
                       SnowdenCard(items: s.snowden, loading: s.snowdenLoading)),
                   _gap(),
+                  _stag(
+                      912,
+                      OffshoreCard(
+                          entities: s.offshoreEntities,
+                          loading: s.offshoreLoading)),
+                  _gap(),
+                  _stag(
+                      914,
+                      AlephCard(
+                          documents: s.alephDocs, loading: s.alephLoading)),
+                  _gap(),
 
                   // ── MINDBLOW: UNTERNEHMENS-VERFLECHTUNGEN ───────────────
                   const _SectionHeader(
@@ -1504,6 +1574,12 @@ class _KaninchenbauScreenState extends State<KaninchenbauScreen> {
                     icon: Icons.business_center,
                     color: Color(0xFF26A69A),
                   ),
+                  _stag(
+                      916,
+                      CompaniesCard(
+                          companies: s.companies,
+                          loading: s.companiesLoading)),
+                  _gap(),
                   _stag(
                       920,
                       OcNetworkCard(
@@ -1553,7 +1629,7 @@ class _KaninchenbauScreenState extends State<KaninchenbauScreen> {
           () => const PowerNetworkExplorerScreen()),
       _BottomTool(Icons.biotech_rounded, 'Studien-Analyst',
           const Color(0xFF26C6DA), () => const StudyAnalystScreen()),
-      _BottomTool(Icons.history_rounded, 'Versions-Waechter',
+      _BottomTool(Icons.history_rounded, 'Versions-Wächter',
           const Color(0xFFFF7043), () => const VersionWatcherScreen()),
       _BottomTool(Icons.how_to_vote_rounded, 'EU-Parlament',
           const Color(0xFF2196F3), () => const EuParliamentTrackerScreen()),
@@ -1715,31 +1791,30 @@ class _ResearchLoadingOverlayState extends State<_ResearchLoadingOverlay>
   static const _msgs = [
     'Wikidata wird befragt …',
     'Netzwerk-Verbindungen kartiert …',
-    '46 Quellen werden analysiert …',
+    '46 Abfragen laufen …',
     'Historische Events durchsucht …',
     'Sanktionslisten geprüft …',
     'Lobbying-Register abgefragt …',
     'OCCRP Aleph durchsucht …',
     'Offshore-Leaks überprüft …',
     'Firmenregister abgefragt …',
-    'OpenSanctions gecheckt …',
     'PubMed Studien geladen …',
     'Internet Archive durchsucht …',
     'EU-Abstimmungen abgerufen …',
     'Akademische Paper durchsucht …',
-    'Propaganda-Linsen kalibriert …',
+    'Schlagzeilen verglichen …',
     'Vergangene Snapshots geladen …',
     'USASpending durchsucht …',
     'Weltbank-Projekte geladen …',
-    'OpenOwnership geprüft …',
+    'Eigentümer geprüft …',
     'CourtListener durchsucht …',
-    'MuckRock FOIA-Anfragen …',
+    'FOIA-Dokumente durchsucht …',
     'EGMR-Urteile geladen …',
     'OpenSecrets analysiert …',
     'LittleSis-Netzwerk …',
     'DocumentCloud durchsucht …',
     'WikiLeaks-Archiv …',
-    'CIA-CREST gecheckt …',
+    'CIA-Dokumente durchsucht …',
     'Snowden-Files …',
     'Vorstands-Verflechtungen …',
     'Virgil denkt nach …',
@@ -2137,10 +2212,12 @@ class _ThreadState {
 
   Map<String, dynamic>? identityData;
   bool identityLoading = true;
+  bool identityFailed = false;
 
   List<NetworkNode> networkNodes = const [];
   List<NetworkEdge> networkEdges = const [];
   bool networkLoading = true;
+  bool networkFailed = false;
 
   List<SourceItem> sources = const [];
   bool sourcesLoading = true;
@@ -2271,9 +2348,6 @@ class _ThreadState {
 
   List<CompanyEntry> companies = const [];
   bool companiesLoading = true;
-
-  List<SanctionResult> openSanctions = const [];
-  bool openSanctionsLoading = true;
 
   List<AlephDocument> alephDocs = const [];
   bool alephLoading = true;

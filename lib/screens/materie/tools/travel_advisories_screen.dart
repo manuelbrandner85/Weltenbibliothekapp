@@ -1,14 +1,15 @@
 import 'package:flutter/material.dart';
-import 'package:http/http.dart' as http;
 import 'package:url_launcher/url_launcher.dart';
 import 'package:xml/xml.dart' as xml;
 import '../../../widgets/cinematic/wb_glass_app_bar.dart';
 import '../../../widgets/materie/osint_source_banner.dart';
+import '../kaninchenbau/services/kb_result.dart';
+import '../kaninchenbau/widgets/kb_result_list.dart';
 
 import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
 // ─────────────────────────────────────────────────────────────────────────────
 // R-X7 — Reisewarnungen & Sicherheits-Advisories
-// Offizielle Laender-Sicherheitseinstufungen (Level 1-4) des US-Aussen-
+// Offizielle Länder-Sicherheitseinstufungen (Level 1-4) des US-Außen-
 // ministeriums via RSS. Kostenlos, ohne API-Key.
 // ─────────────────────────────────────────────────────────────────────────────
 
@@ -64,10 +65,9 @@ class _TravelAdvisoriesScreenState extends State<TravelAdvisoriesScreen> {
       _error = null;
     });
     try {
-      final uri = Uri.parse('https://travel.state.gov/_res/rss/TAsTWs.xml');
-      final resp = await http.get(uri).timeout(const Duration(seconds: 25));
-      if (resp.statusCode != 200) throw Exception('HTTP ${resp.statusCode}');
-      final doc = xml.XmlDocument.parse(resp.body);
+      final doc = xml.XmlDocument.parse(await kbGetText(
+          kbSourceUri('https://travel.state.gov/_res/rss/TAsTWs.xml'),
+          seconds: 30));
       final out = <_Advisory>[];
       for (final item in doc.findAllElements('item')) {
         final title = item.getElement('title')?.innerText.trim() ?? '';
@@ -87,7 +87,7 @@ class _TravelAdvisoriesScreenState extends State<TravelAdvisoriesScreen> {
     } catch (_) {
       if (mounted)
         setState(
-            () => _error = 'Abruf fehlgeschlagen. Bitte erneut versuchen.');
+            () => _error = 'Quelle gerade nicht erreichbar.');
     } finally {
       if (mounted) setState(() => _loading = false);
     }
@@ -128,9 +128,9 @@ class _TravelAdvisoriesScreenState extends State<TravelAdvisoriesScreen> {
       case 4:
         return 'NICHT REISEN';
       case 3:
-        return 'REISE UEBERDENKEN';
+        return 'REISE ÜBERDENKEN';
       case 2:
-        return 'ERHOEHTE VORSICHT';
+        return 'ERHÖHTE VORSICHT';
       case 1:
         return 'NORMALE VORSICHT';
       default:
@@ -231,7 +231,7 @@ class _TravelAdvisoriesScreenState extends State<TravelAdvisoriesScreen> {
             ),
           ])),
           const OsintSourceBanner(
-            source: 'Offizielle Reise-Sicherheitseinstufungen des US-Aussen'
+            source: 'Offizielle Reise-Sicherheitseinstufungen des US-Außen'
                 'ministeriums (Level 1 = normal bis Level 4 = nicht reisen). '
                 'Spiegelt auch politische Perspektive der Quelle.',
             accent: _kAccent,
@@ -251,9 +251,11 @@ class _TravelAdvisoriesScreenState extends State<TravelAdvisoriesScreen> {
               Expanded(
                   child: Text(_error!,
                       style: const TextStyle(color: _kAccent, fontSize: 13))),
+              TextButton(
+                  onPressed: _load, child: const Text('Erneut versuchen')),
             ]))
           else if (list.isEmpty)
-            _card(const Text('Keine passenden Eintraege.',
+            _card(const Text('Keine passenden Einträge.',
                 style: TextStyle(color: _kMuted, fontSize: 13)))
           else
             ...list.map(_advisoryCard),
@@ -312,10 +314,8 @@ class _TravelAdvisoriesScreenState extends State<TravelAdvisoriesScreen> {
         ]),
         if (a.summary.isNotEmpty) ...[
           const SizedBox(height: 8),
-          Text(
-            a.summary.length > 160
-                ? '${a.summary.substring(0, 160)}...'
-                : a.summary,
+          KbExpandableText(
+            a.summary,
             style: const TextStyle(color: _kMuted, fontSize: 12, height: 1.4),
           ),
         ],

@@ -9,9 +9,9 @@ import '../../../utils/osint_result_share.dart';
 import '../../../utils/wb_network_image.dart';
 
 // ─────────────────────────────────────────────────────────────────────────────
-// M-X1 — Person / Entitaets-Recherche (oeffentliche Wissensquellen)
+// M-X1 — Person / Entitäts-Recherche (öffentliche Wissensquellen)
 // Datenquelle: Wikipedia (Search + REST-Summary), kostenlos, kein API-Key.
-// Bewusst auf oeffentliche/notable Eintraege beschraenkt -- kein Doxxing.
+// Bewusst auf öffentliche/notable Einträge beschränkt -- kein Doxxing.
 // ─────────────────────────────────────────────────────────────────────────────
 
 const _kBg = Color(0xFF0D0000);
@@ -58,40 +58,50 @@ class _PersonOsintToolState extends State<PersonOsintTool> {
       // 1) Suche nach dem besten Artikel-Titel.
       final searchUri = Uri.parse(
         'https://de.wikipedia.org/w/api.php?action=query&list=search'
-        '&srsearch=${Uri.encodeQueryComponent(q)}&format=json&srlimit=5&origin=*',
+        '&srsearch=${Uri.encodeQueryComponent(q)}&format=json&srlimit=20&origin=*',
       );
       final searchResp =
           await http.get(searchUri).timeout(const Duration(seconds: 20));
+      if (searchResp.statusCode != 200) {
+        throw http.ClientException('HTTP ${searchResp.statusCode}', searchUri);
+      }
       final searchData = jsonDecode(searchResp.body) as Map<String, dynamic>;
+      if (!mounted) return;
       final hits = ((searchData['query']?['search']) as List?)
               ?.cast<Map<String, dynamic>>() ??
           const [];
       if (hits.isEmpty) {
         setState(() => _error =
-            'Kein oeffentlicher Eintrag gefunden. Nur bekannte Personen, '
+            'Kein öffentlicher Eintrag gefunden. Nur bekannte Personen, '
                 'Organisationen und Begriffe sind erfasst.');
         return;
       }
 
       final topTitle = hits.first['title'].toString();
-      // 2) REST-Summary fuer den Top-Treffer.
+      // 2) REST-Summary für den Top-Treffer.
       final sumUri = Uri.parse(
         'https://de.wikipedia.org/api/rest_v1/page/summary/'
         '${Uri.encodeComponent(topTitle.replaceAll(' ', '_'))}',
       );
       final sumResp =
           await http.get(sumUri).timeout(const Duration(seconds: 20));
+      if (sumResp.statusCode != 200) {
+        throw http.ClientException('HTTP ${sumResp.statusCode}', sumUri);
+      }
       final summary = jsonDecode(sumResp.body) as Map<String, dynamic>;
+      if (!mounted) return;
 
       setState(() {
         _summary = summary;
         _otherHits = hits.skip(1).toList();
       });
     } catch (e) {
-      setState(
-          () => _error = 'Abfrage fehlgeschlagen. Bitte erneut versuchen.');
+      if (mounted) {
+        setState(() => _error =
+            'Quelle gerade nicht erreichbar. Bitte erneut versuchen.');
+      }
     } finally {
-      setState(() => _loading = false);
+      if (mounted) setState(() => _loading = false);
     }
   }
 
@@ -255,7 +265,7 @@ class _PersonOsintToolState extends State<PersonOsintTool> {
               if (isDisambig) ...[
                 const SizedBox(height: 10),
                 const Text(
-                  'Mehrdeutiger Begriff - bitte praezisieren.',
+                  'Mehrdeutiger Begriff - bitte präzisieren.',
                   style: TextStyle(color: Color(0xFFFFB300), fontSize: 12),
                 ),
               ],
@@ -270,7 +280,7 @@ class _PersonOsintToolState extends State<PersonOsintTool> {
                 OutlinedButton.icon(
                   onPressed: () => _open(pageUrl),
                   icon: const Icon(Icons.open_in_new, size: 16),
-                  label: const Text('Auf Wikipedia oeffnen'),
+                  label: const Text('Auf Wikipedia öffnen'),
                   style: OutlinedButton.styleFrom(
                     foregroundColor: _kAccent,
                     side: BorderSide(color: _kAccent.withValues(alpha: 0.5)),

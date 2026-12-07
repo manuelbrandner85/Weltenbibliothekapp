@@ -1,243 +1,109 @@
-// Power-Network-Service: Aggregiert Entitäts-Treffer aus OpenSanctions + Aleph.
-// Beide APIs sind ohne API-Key öffentlich (rate-limited).
-//
-// OpenSanctions: https://api.opensanctions.org/search/default?q=...
-//   → Sanktionslisten EU/UN/OFAC, PEPs, Adverse-Media.
-//
-// Aleph OCCRP: https://aleph.occrp.org/api/2/entities?q=...
-//   → Panama Papers, FinCEN Files, LuxLeaks, Pandora Papers, Suisse Secrets.
+// Sucht eine Person oder Firma in der UN-Sanktionsliste, in den ICIJ Offshore
+// Leaks und bei LittleSis. Alle drei Quellen laufen über den eigenen Server.
 
-import 'dart:async';
-import 'dart:convert';
-import 'dart:math' as math;
-
-import 'package:flutter/foundation.dart' show kDebugMode, debugPrint;
-import 'package:http/http.dart' as http;
+import '../screens/materie/kaninchenbau/services/kb_result.dart';
 
 class PowerNetworkHit {
   final String id;
-  final String source; // 'opensanctions' | 'aleph'
+  final String source; // 'sanctions' | 'offshore' | 'relations'
   final String name;
-  final String? alias;
-  final List<String> tags; // type-tags: 'PEP', 'Sanctioned', 'Company'…
+  final List<String> tags;
   final String? country;
-  final String? schema; // Person/Company/Organization
-  final Map<String, dynamic> raw;
-  // 0..1 — wie viele "rote Flaggen" (Sanktion = 1.0, PEP = 0.6, Adverse-Media = 0.4)
-  final double riskScore;
+  final String? schema; // Art des Eintrags
+  final Map<String, String> details;
   final String? sourceUrl;
 
   const PowerNetworkHit({
     required this.id,
     required this.source,
     required this.name,
-    this.alias,
-    required this.tags,
+    this.tags = const [],
     this.country,
     this.schema,
-    required this.raw,
-    required this.riskScore,
+    this.details = const {},
     this.sourceUrl,
   });
 
-  String get sourceLabel =>
-      source == 'opensanctions' ? 'OpenSanctions' : 'Aleph OCCRP';
+  String get sourceLabel => PowerNetworkService.labels[source] ?? source;
 }
 
 class PowerNetworkService {
-  static const String _osBase = 'https://api.opensanctions.org';
-  static const String _alephBase = 'https://aleph.occrp.org';
+  static const Map<String, String> labels = {
+    'sanctions': 'UN-Sanktionsliste',
+    'offshore': 'ICIJ Offshore Leaks',
+    'relations': 'LittleSis',
+  };
 
-  static const Duration _timeout = Duration(seconds: 15);
-
-  /// Sucht parallel in beiden Datenbanken. Kombiniert + dedupliziert Treffer
-  /// nach (Name + Country)-Heuristik.
-  Future<List<PowerNetworkHit>> search(String query, {int limit = 20}) async {
-    final q = query.trim();
-    if (q.isEmpty) return const [];
+  /// Ergebnis je Quelle. Ein Ausfall steht als ausgefallenes Ergebnis darin.
+  Future<Map<String, KbResult<PowerNetworkHit>>> search(String query) async {
     final results = await Future.wait([
-      _searchOpenSanctions(q, limit: limit),
-      _searchAleph(q, limit: limit),
+      loadKb('opensanctions', query, sanctionHit, list: 'results'),
+      loadKb('offshore', query, offshoreHit, list: 'entities'),
+      loadKb('relations', query, relationHit),
     ]);
-    final all = [...results[0], ...results[1]];
-    // Sort: höchster Risk first, dann nach Name
-    all.sort((a, b) {
-      final r = b.riskScore.compareTo(a.riskScore);
-      if (r != 0) return r;
-      return a.name.compareTo(b.name);
-    });
-    return all;
+    return {
+      'sanctions': results[0],
+      'offshore': results[1],
+      'relations': results[2],
+    };
   }
 
-  Future<List<PowerNetworkHit>> _searchOpenSanctions(String q,
-      {int limit = 20}) async {
-    try {
-      final uri = Uri.parse('$_osBase/search/default')
-          .replace(queryParameters: {'q': q, 'limit': '$limit'});
-      final res = await http.get(uri,
-          headers: const {'Accept': 'application/json'}).timeout(_timeout);
-      if (res.statusCode != 200) {
-        if (kDebugMode) debugPrint('OpenSanctions ${res.statusCode}');
-        return const [];
-      }
-      final data = jsonDecode(res.body) as Map<String, dynamic>;
-      final results = (data['results'] as List?) ?? const [];
-      return results.map((r) {
-        final m = r as Map<String, dynamic>;
-        final props =
-            (m['properties'] as Map?)?.cast<String, dynamic>() ?? const {};
-        final topics = ((props['topics'] as List?) ?? const []).cast<String>();
-        final country =
-            ((props['country'] as List?) ?? const []).cast<String>();
-        final alias = ((props['alias'] as List?) ?? const []).cast<String>();
+  static Map<String, String> _details(Map<String, Object?> values) => {
+        for (final e in values.entries)
+          if (kbText(e.value).isNotEmpty) e.key: kbText(e.value),
+      };
 
-        // Risk-Score: Sanktioniert (1.0), PEP (0.6), Adverse-Media (0.4)
-        double risk = 0.0;
-        for (final t in topics) {
-          if (t == 'sanction') {
-            risk = 1.0;
-          } else if (t == 'role.pep' && risk < 0.7)
-            risk = 0.7;
-          else if (t == 'mil' && risk < 0.5)
-            risk = 0.5;
-          else if (t == 'crime' && risk < 0.6)
-            risk = 0.6;
-          else if (t == 'media') risk = math.max(risk, 0.4);
-        }
+  static String _key(Map<String, dynamic> m) => kbText(m['url']).isEmpty
+      ? kbText(m['name'])
+      : '${m['url']}#${m['name']}';
 
-        final tagList = <String>[];
-        if (topics.contains('sanction')) tagList.add('🚨 Sanktioniert');
-        if (topics.contains('role.pep')) tagList.add('🏛️ PEP');
-        if (topics.contains('crime')) tagList.add('⚖️ Crime');
-        if (topics.contains('mil')) tagList.add('⚔️ Military');
-        if (topics.contains('media')) tagList.add('📰 Adverse Media');
-
-        return PowerNetworkHit(
-          id: 'os:${m['id']}',
-          source: 'opensanctions',
-          name:
-              (m['caption'] as String?) ?? (m['id'] as String? ?? 'Unbekannt'),
-          alias: alias.isNotEmpty ? alias.first : null,
-          tags: tagList,
-          country: country.isNotEmpty ? country.first.toUpperCase() : null,
-          schema: m['schema'] as String?,
-          raw: m,
-          riskScore: risk,
-          sourceUrl: 'https://www.opensanctions.org/entities/${m['id']}/',
-        );
-      }).toList();
-    } catch (e) {
-      if (kDebugMode) debugPrint('OpenSanctions search error: $e');
-      return const [];
-    }
+  static PowerNetworkHit sanctionHit(Map<String, dynamic> m) {
+    final countries = kbTexts(m['countries']).join(', ');
+    return PowerNetworkHit(
+      id: 'un:${_key(m)}',
+      source: 'sanctions',
+      name: kbText(m['name']),
+      tags: const ['Sanktionsliste'],
+      country: kbTextOrNull(countries),
+      schema: kbTextOrNull(m['schema']),
+      details: _details({'Länder': countries, 'Angaben': m['notes']}),
+      sourceUrl: kbTextOrNull(m['url']),
+    );
   }
 
-  Future<List<PowerNetworkHit>> _searchAleph(String q, {int limit = 20}) async {
-    try {
-      final uri = Uri.parse('$_alephBase/api/2/entities')
-          .replace(queryParameters: {'q': q, 'limit': '$limit'});
-      final res = await http.get(uri,
-          headers: const {'Accept': 'application/json'}).timeout(_timeout);
-      if (res.statusCode != 200) {
-        if (kDebugMode) debugPrint('Aleph ${res.statusCode}');
-        return const [];
-      }
-      final data = jsonDecode(res.body) as Map<String, dynamic>;
-      final results = (data['results'] as List?) ?? const [];
-      return results.take(limit).map((r) {
-        final m = r as Map<String, dynamic>;
-        final props =
-            (m['properties'] as Map?)?.cast<String, dynamic>() ?? const {};
-        final collection = (m['collection'] as Map?)?.cast<String, dynamic>();
-        final collectionLabel = (collection?['label'] as String?) ?? '';
-        final schema = m['schema'] as String?;
-        final country = ((props['country'] as List?) ?? const [])
-            .cast<dynamic>()
-            .map((e) => e.toString())
-            .toList();
+  static PowerNetworkHit offshoreHit(Map<String, dynamic> m) => PowerNetworkHit(
+        id: 'icij:${_key(m)}',
+        source: 'offshore',
+        name: kbText(m['name']),
+        tags: [if (kbText(m['leakType']).isNotEmpty) kbText(m['leakType'])],
+        country: kbTextOrNull(m['country']),
+        schema: kbTextOrNull(m['type']),
+        details: _details({
+          'Rechtsraum': m['jurisdiction'],
+          'Land': m['country'],
+          'Status': m['status'],
+          'Datensatz': m['leakType'],
+        }),
+        sourceUrl: kbTextOrNull(m['url']),
+      );
 
-        final tags = <String>[];
-        if (collectionLabel.toLowerCase().contains('panama')) {
-          tags.add('📂 Panama Papers');
-        }
-        if (collectionLabel.toLowerCase().contains('pandora')) {
-          tags.add('📂 Pandora Papers');
-        }
-        if (collectionLabel.toLowerCase().contains('fincen')) {
-          tags.add('📂 FinCEN');
-        }
-        if (collectionLabel.toLowerCase().contains('luxleaks')) {
-          tags.add('📂 LuxLeaks');
-        }
-        if (collectionLabel.toLowerCase().contains('suisse')) {
-          tags.add('📂 Suisse Secrets');
-        }
-        if (collectionLabel.toLowerCase().contains('offshore')) {
-          tags.add('📂 Offshore Leaks');
-        }
-        if (tags.isEmpty && collectionLabel.isNotEmpty) {
-          tags.add('📂 $collectionLabel');
-        }
-
-        return PowerNetworkHit(
-          id: 'aleph:${m['id']}',
-          source: 'aleph',
-          name: ((m['caption'] as String?) ?? '').trim().isEmpty
-              ? ((m['id'] as String?) ?? 'Unbekannt')
-              : (m['caption'] as String),
-          alias: null,
-          tags: tags,
-          country: country.isNotEmpty ? country.first.toUpperCase() : null,
-          schema: schema,
-          raw: m,
-          riskScore:
-              0.5, // Aleph-Treffer = "in einem Leak gelistet" = mittelstark
-          sourceUrl: 'https://aleph.occrp.org/entities/${m['id']}',
-        );
-      }).toList();
-    } catch (e) {
-      if (kDebugMode) debugPrint('Aleph search error: $e');
-      return const [];
-    }
-  }
-
-  /// Hole verbundene Entitäten für einen Aleph-Treffer (1-Hop Netzwerk).
-  Future<List<PowerNetworkHit>> getRelated(String alephEntityId) async {
-    try {
-      final id = alephEntityId.startsWith('aleph:')
-          ? alephEntityId.substring(6)
-          : alephEntityId;
-      final uri = Uri.parse('$_alephBase/api/2/entities/$id/expand')
-          .replace(queryParameters: {'limit': '15'});
-      final res = await http.get(uri,
-          headers: const {'Accept': 'application/json'}).timeout(_timeout);
-      if (res.statusCode != 200) return const [];
-      final data = jsonDecode(res.body) as Map<String, dynamic>;
-      final results = (data['results'] as List?) ?? const [];
-      return results
-          .map((r) {
-            final m = r as Map<String, dynamic>;
-            final entityList = (m['entities'] as List?) ?? const [];
-            if (entityList.isEmpty) return null;
-            final e = entityList.first as Map<String, dynamic>;
-            return PowerNetworkHit(
-              id: 'aleph:${e['id']}',
-              source: 'aleph',
-              name: (e['caption'] as String?) ?? 'Verbunden',
-              alias: null,
-              tags: const [],
-              country: null,
-              schema: e['schema'] as String?,
-              raw: e,
-              riskScore: 0.3,
-              sourceUrl: 'https://aleph.occrp.org/entities/${e['id']}',
-            );
-          })
-          .whereType<PowerNetworkHit>()
-          .toList();
-    } catch (e) {
-      if (kDebugMode) debugPrint('Aleph expand error: $e');
-      return const [];
-    }
+  static PowerNetworkHit relationHit(Map<String, dynamic> m) {
+    final amount = m['amount'];
+    return PowerNetworkHit(
+      id: 'ls:${m['id']}',
+      source: 'relations',
+      name: '${m['entity1']} → ${m['entity2']}',
+      tags: [kbText(m['relationType'])],
+      schema: kbTextOrNull(m['role']),
+      details: _details({
+        'Beschreibung': m['description'],
+        'Betrag': amount is num && amount > 0
+            ? kbMoney(amount, kbText(m['currency']))
+            : null,
+        'Beginn': m['startDate'],
+        'Ende': m['endDate'],
+      }),
+      sourceUrl: kbTextOrNull(m['url']),
+    );
   }
 }

@@ -7,7 +7,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../models/thread.dart';
+import '../services/kb_result.dart';
 import '../widgets/kb_design.dart';
+import '../widgets/kb_result_list.dart';
 
 class AbgeordneteCard extends StatelessWidget {
   final List<Abgeordneter> politicians;
@@ -45,7 +47,7 @@ class AbgeordneteCard extends StatelessWidget {
               const Spacer(),
               if (politicians.isNotEmpty)
                 Text(
-                  '${politicians.length}',
+                  kbCount(politicians),
                   style: TextStyle(
                       color: Colors.white.withValues(alpha: 0.5), fontSize: 11),
                 ),
@@ -60,10 +62,12 @@ class AbgeordneteCard extends StatelessWidget {
           const SizedBox(height: 14),
           if (loading)
             _buildLoading()
-          else if (politicians.isEmpty)
-            _buildEmpty()
           else
-            ...politicians.map(_buildEntry),
+            KbResultList(
+              items: politicians,
+              builder: _buildEntry,
+              empty: _buildEmpty(),
+            ),
         ],
       ),
     );
@@ -139,8 +143,6 @@ class AbgeordneteCard extends StatelessWidget {
                         fontSize: 13,
                         fontWeight: FontWeight.w700,
                       ),
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
                     ),
                     const SizedBox(height: 2),
                     Wrap(

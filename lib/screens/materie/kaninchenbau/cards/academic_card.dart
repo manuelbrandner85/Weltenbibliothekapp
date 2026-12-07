@@ -7,7 +7,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../models/thread.dart';
+import '../services/kb_result.dart';
 import '../widgets/kb_design.dart';
+import '../widgets/kb_result_list.dart';
 
 class AcademicCard extends StatelessWidget {
   final List<AcademicPaper> papers;
@@ -43,7 +45,7 @@ class AcademicCard extends StatelessWidget {
               const Spacer(),
               if (papers.isNotEmpty)
                 Text(
-                  '${papers.length} Publikationen',
+                  '${kbCount(papers)} Publikationen',
                   style: TextStyle(
                     color: Colors.white.withValues(alpha: 0.4),
                     fontSize: 11,
@@ -62,10 +64,12 @@ class AcademicCard extends StatelessWidget {
           const SizedBox(height: 14),
           if (loading)
             _buildLoading()
-          else if (papers.isEmpty)
-            _buildEmpty()
           else
-            ...papers.map((p) => _buildPaper(context, p)),
+            KbResultList(
+              items: papers,
+              builder: (p) => _buildPaper(context, p),
+              empty: _buildEmpty(),
+            ),
         ],
       ),
     );
@@ -116,8 +120,6 @@ class AcademicCard extends StatelessWidget {
                 Expanded(
                   child: Text(
                     p.title,
-                    maxLines: 3,
-                    overflow: TextOverflow.ellipsis,
                     style: const TextStyle(
                       color: Colors.white,
                       fontSize: 13,
@@ -137,8 +139,6 @@ class AcademicCard extends StatelessWidget {
             if (p.authors.isNotEmpty)
               Text(
                 p.authors.join(', '),
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
                 style: TextStyle(
                   color: Colors.white.withValues(alpha: 0.55),
                   fontSize: 11,

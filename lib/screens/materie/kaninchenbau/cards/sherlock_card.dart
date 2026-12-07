@@ -9,7 +9,9 @@ import 'package:flutter/services.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../models/thread.dart';
 import '../services/kaninchenbau_service.dart';
+import '../services/kb_result.dart';
 import '../widgets/kb_design.dart';
+import '../widgets/kb_result_list.dart';
 
 class SherlockCard extends StatefulWidget {
   /// Vorausgefüllter Username aus dem Thema (wird normalisiert: lowercase, ohne Leerzeichen).
@@ -24,7 +26,7 @@ class SherlockCard extends StatefulWidget {
 class _SherlockCardState extends State<SherlockCard> {
   final _service = KaninchenbauService();
   final _ctrl = TextEditingController();
-  List<SherlockHit> _hits = const [];
+  KbResult<SherlockHit> _hits = KbResult(const []);
   bool _loading = false;
   bool _searched = false;
 
@@ -63,6 +65,11 @@ class _SherlockCardState extends State<SherlockCard> {
   @override
   Widget build(BuildContext context) {
     final found = _hits.where((h) => h.found).toList();
+    // Gesperrt oder keine Antwort: Das sagt nichts über das Profil aus.
+    final unclear = _hits
+        .where((h) => !h.found && h.statusCode != 404 && h.statusCode != 410)
+        .map((h) => h.platform)
+        .toList();
     return Container(
       decoration: KbDesign.glassBox(tint: const Color(0xFF4DD0E1)),
       padding: const EdgeInsets.all(20),
@@ -83,7 +90,7 @@ class _SherlockCardState extends State<SherlockCard> {
                 ),
               ),
               const Spacer(),
-              if (_searched && !_loading)
+              if (_searched && !_loading && !_hits.failed)
                 Text(
                   '${found.length} / ${_hits.length} Treffer',
                   style: TextStyle(
@@ -156,7 +163,9 @@ class _SherlockCardState extends State<SherlockCard> {
           ),
           if (_searched && !_loading) ...[
             const SizedBox(height: 14),
-            if (found.isEmpty)
+            if (_hits.failed)
+              KbUnavailable(onRetry: _check)
+            else if (found.isEmpty)
               Padding(
                 padding: const EdgeInsets.symmetric(vertical: 14),
                 child: Text(
@@ -170,6 +179,16 @@ class _SherlockCardState extends State<SherlockCard> {
                 runSpacing: 8,
                 children: found.map((h) => _buildHit(h)).toList(),
               ),
+            if (unclear.isNotEmpty) ...[
+              const SizedBox(height: 10),
+              Text(
+                'Nicht prüfbar: ${unclear.join(', ')}',
+                style: TextStyle(
+                  color: Colors.white.withValues(alpha: 0.6),
+                  fontSize: 12,
+                ),
+              ),
+            ],
           ],
         ],
       ),

@@ -1,8 +1,7 @@
-import 'dart:convert';
 import 'package:flutter/material.dart';
-import 'package:http/http.dart' as http;
 import '../../../widgets/cinematic/wb_glass_app_bar.dart';
 import '../../../widgets/materie/osint_source_banner.dart';
+import '../kaninchenbau/services/kb_result.dart';
 import '../../../utils/osint_result_share.dart';
 
 import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
@@ -61,7 +60,7 @@ const _indicators = [
   _Indicator('NY.GDP.MKTP.CD', 'BIP', 'USD', fractionDigits: 0),
   _Indicator('NY.GDP.PCAP.CD', 'BIP pro Kopf', 'USD', fractionDigits: 0),
   _Indicator('SL.UEM.TOTL.ZS', 'Arbeitslosigkeit', '%'),
-  _Indicator('SP.POP.TOTL', 'Bevoelkerung', '', fractionDigits: 0),
+  _Indicator('SP.POP.TOTL', 'Bevölkerung', '', fractionDigits: 0),
   _Indicator('SP.DYN.LE00.IN', 'Lebenserwartung', 'Jahre'),
 ];
 
@@ -87,45 +86,50 @@ class _EconomicIndicatorsScreenState extends State<EconomicIndicatorsScreen> {
   }
 
   Future<void> _load() async {
+    final country = _country;
     setState(() {
       _loading = true;
       _error = null;
       _values.clear();
     });
-    try {
-      final fetches = _indicators.map((ind) => _fetchOne(ind)).toList();
-      await Future.wait(fetches);
-      if (!mounted) return;
-      if (_values.isEmpty) {
-        setState(() => _error = 'Keine Daten fuer dieses Land verfuegbar.');
+    final reached =
+        await Future.wait(_indicators.map((ind) => _fetchOne(country, ind)));
+    if (!mounted || country != _country) return;
+    final failed = reached.where((ok) => !ok).length;
+    setState(() {
+      _loading = false;
+      if (failed == reached.length) {
+        _error = 'Quelle gerade nicht erreichbar. Bitte erneut versuchen.';
+      } else if (failed > 0) {
+        _error = '$failed von ${reached.length} Werten sind gerade nicht '
+            'abrufbar. Bitte erneut versuchen.';
+      } else if (_values.isEmpty) {
+        _error = 'Die Weltbank hat keine Daten für dieses Land.';
       }
-    } catch (_) {
-      if (mounted)
-        setState(
-            () => _error = 'Abruf fehlgeschlagen. Bitte erneut versuchen.');
-    } finally {
-      if (mounted) setState(() => _loading = false);
-    }
+    });
   }
 
-  Future<void> _fetchOne(_Indicator ind) async {
+  /// false = Quelle nicht erreichbar. Ein fehlender Wert ist kein Fehler.
+  Future<bool> _fetchOne(_Country country, _Indicator ind) async {
     try {
-      final uri = Uri.parse(
-          'https://api.worldbank.org/v2/country/${_country.iso2}/indicator/${ind.code}?format=json&mrv=8');
-      final resp = await http.get(uri).timeout(const Duration(seconds: 20));
-      if (resp.statusCode != 200) return;
-      final decoded = jsonDecode(resp.body);
-      if (decoded is! List || decoded.length < 2 || decoded[1] is! List) return;
-      for (final row in decoded[1] as List) {
-        if (row is! Map) continue;
+      final body = await kbGetJson(Uri.parse(
+          'https://api.worldbank.org/v2/country/${country.iso2}/indicator/${ind.code}?format=json&mrnev=1'));
+      final rows = body is List && body.length > 1 && body[1] is List
+          ? body[1] as List
+          : const [];
+      for (final row in rows.whereType<Map>()) {
         final v = row['value'];
-        if (v is num) {
+        if (v is num && country == _country) {
           _values[ind.label] =
-              (_format(v.toDouble(), ind), (row['date'] ?? '').toString());
-          return; // most recent non-null
+              (_format(v.toDouble(), ind), kbText(row['date']));
+          break;
         }
       }
-    } catch (_) {/* skip indicator */}
+      return true;
+    } catch (e) {
+      debugPrint('Weltbank ${ind.code}: $e');
+      return false;
+    }
   }
 
   String _format(double v, _Indicator ind) {
@@ -214,8 +218,8 @@ class _EconomicIndicatorsScreenState extends State<EconomicIndicatorsScreen> {
           ])),
           const OsintSourceBanner(
             source: 'Offizielle Entwicklungs-Indikatoren der Weltbank. Werte '
-                'sind die jeweils aktuellsten verfuegbaren Jahresdaten - je '
-                'nach Land mit Verzoegerung.',
+                'sind die jeweils aktuellsten verfügbaren Jahresdaten - je '
+                'nach Land mit Verzögerung.',
             accent: _kAccent,
             sources: [OsintSource('World Bank', 'https://data.worldbank.org')],
           ),
@@ -224,17 +228,20 @@ class _EconomicIndicatorsScreenState extends State<EconomicIndicatorsScreen> {
               padding: EdgeInsets.symmetric(vertical: 48),
               child: WBLoading(world: WBWorld.materie),
             )
-          else if (_error != null)
-            _card(Row(children: [
-              const Icon(Icons.error_outline, color: _kAccent, size: 18),
-              const SizedBox(width: 8),
-              Expanded(
-                  child: Text(_error!,
-                      style: const TextStyle(color: _kAccent, fontSize: 13))),
-            ]))
-          else
+          else ...[
+            if (_error != null)
+              _card(Row(children: [
+                const Icon(Icons.error_outline, color: _kAccent, size: 18),
+                const SizedBox(width: 8),
+                Expanded(
+                    child: Text(_error!,
+                        style: const TextStyle(color: _kAccent, fontSize: 13))),
+                TextButton(
+                    onPressed: _load, child: const Text('Erneut versuchen')),
+              ])),
             for (final ind in _indicators)
               if (_values.containsKey(ind.label)) _valueCard(ind),
+          ],
         ]),
       ),
     );

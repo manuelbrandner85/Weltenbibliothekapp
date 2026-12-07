@@ -5,7 +5,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../models/thread.dart';
+import '../services/kb_result.dart';
 import '../widgets/kb_design.dart';
+import '../widgets/kb_result_list.dart';
 import '../../../../widgets/wb_empty_text.dart';
 
 class OpenOwnershipCard extends StatelessWidget {
@@ -33,12 +35,12 @@ class OpenOwnershipCard extends StatelessWidget {
                   fontWeight: FontWeight.bold)),
           const Spacer(),
           if (items.isNotEmpty)
-            Text('${items.length}',
+            Text(kbCount(items),
                 style: TextStyle(
                     color: Colors.white.withValues(alpha: 0.5), fontSize: 11)),
         ]),
         const SizedBox(height: 4),
-        Text('OpenOwnership · Globales Register der wahren Eigentümer',
+        Text('LittleSis · Eigentümer und Beteiligungen',
             style: TextStyle(
                 color: Colors.white.withValues(alpha: 0.45), fontSize: 11)),
         const SizedBox(height: 14),
@@ -51,13 +53,15 @@ class OpenOwnershipCard extends StatelessWidget {
                       height: 28,
                       child: CircularProgressIndicator(
                           color: _accent, strokeWidth: 2))))
-        else if (items.isEmpty)
-          Padding(
+        else
+          KbResultList(
+            items: items,
+            builder: _buildItem,
+            empty: Padding(
               padding: const EdgeInsets.all(20),
               child: WBEmptyText('Keine Eigentums-Verflechtungen gefunden.',
-                  style: TextStyle(color: Colors.white.withValues(alpha: 0.4))))
-        else
-          ...items.take(8).map(_buildItem),
+                  style: TextStyle(color: Colors.white.withValues(alpha: 0.4)))),
+          ),
       ]),
     );
   }
@@ -94,9 +98,7 @@ class OpenOwnershipCard extends StatelessWidget {
                       style: const TextStyle(
                           color: Colors.white,
                           fontSize: 12,
-                          fontWeight: FontWeight.w600),
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis)),
+                          fontWeight: FontWeight.w600))),
             ]),
             if (e.jurisdiction.isNotEmpty) ...[
               const SizedBox(height: 6),
@@ -107,13 +109,12 @@ class OpenOwnershipCard extends StatelessWidget {
             ],
             if (e.controlChain.isNotEmpty) ...[
               const SizedBox(height: 4),
-              Text(e.controlChain,
+              KbExpandableText(e.controlChain,
                   style: TextStyle(
                       color: Colors.white.withValues(alpha: 0.55),
                       fontSize: 11,
                       height: 1.4),
-                  maxLines: 3,
-                  overflow: TextOverflow.ellipsis),
+                  maxLines: 3),
             ],
           ]),
         ),

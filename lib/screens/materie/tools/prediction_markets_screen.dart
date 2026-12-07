@@ -1,13 +1,14 @@
 import 'dart:convert';
 import 'package:flutter/material.dart';
-import 'package:http/http.dart' as http;
 import 'package:url_launcher/url_launcher.dart';
 import '../../../widgets/cinematic/wb_glass_app_bar.dart';
 import '../../../widgets/materie/osint_source_banner.dart';
+import '../kaninchenbau/services/kb_result.dart';
+import '../kaninchenbau/widgets/kb_result_list.dart';
 
 import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
 // ─────────────────────────────────────────────────────────────────────────────
-// R-X3 — Prognose-Maerkte
+// R-X3 — Prognose-Märkte
 // Was wettet die Crowd auf geopolitische Ereignisse? Live-Wahrscheinlichkeiten
 // und Handelsvolumen aus Polymarket. Kostenlos, ohne API-Key.
 // ─────────────────────────────────────────────────────────────────────────────
@@ -59,17 +60,14 @@ class _PredictionMarketsScreenState extends State<PredictionMarketsScreen> {
       _error = null;
     });
     try {
-      final uri = Uri.parse(
-          'https://gamma-api.polymarket.com/markets?closed=false&active=true&order=volume&ascending=false&limit=40');
-      final resp = await http.get(uri).timeout(const Duration(seconds: 25));
-      if (resp.statusCode != 200) {
-        throw Exception('HTTP ${resp.statusCode}');
-      }
-      final decoded = jsonDecode(resp.body);
-      final list = decoded is List ? decoded : const [];
+      final list = await kbGetJson(
+          Uri.parse(
+              'https://gamma-api.polymarket.com/markets?closed=false&order=volumeNum&ascending=false&limit=100'),
+          seconds: 25) as List;
       final out = <_Market>[];
       for (final m in list) {
         if (m is! Map) continue;
+        final events = m['events'];
         final outcomes = _decodeStringList(m['outcomes']);
         final prices = _decodeStringList(m['outcomePrices']);
         if (outcomes.isEmpty || prices.isEmpty) continue;
@@ -88,7 +86,10 @@ class _PredictionMarketsScreenState extends State<PredictionMarketsScreen> {
           topOutcome: outcomes[bestIdx],
           topProb: bestProb,
           volume: double.tryParse((m['volume'] ?? '0').toString()) ?? 0,
-          slug: (m['slug'] ?? '').toString(),
+          slug: kbTextOrNull(events is List && events.isNotEmpty
+                  ? (events.first as Map)['slug']
+                  : null) ??
+              kbText(m['slug']),
         ));
       }
       if (!mounted) return;
@@ -96,7 +97,7 @@ class _PredictionMarketsScreenState extends State<PredictionMarketsScreen> {
     } catch (_) {
       if (mounted)
         setState(
-            () => _error = 'Abruf fehlgeschlagen. Bitte erneut versuchen.');
+            () => _error = 'Quelle gerade nicht erreichbar.');
     } finally {
       if (mounted) setState(() => _loading = false);
     }
@@ -138,7 +139,7 @@ class _PredictionMarketsScreenState extends State<PredictionMarketsScreen> {
         titleWidget: Row(children: const [
           Icon(Icons.trending_up_rounded, color: _kAccent, size: 22),
           SizedBox(width: 8),
-          Text('Prognose-Maerkte',
+          Text('Prognose-Märkte',
               style: TextStyle(color: _kText, fontWeight: FontWeight.bold)),
         ]),
         actions: [
@@ -154,9 +155,9 @@ class _PredictionMarketsScreenState extends State<PredictionMarketsScreen> {
         child:
             Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
           const OsintSourceBanner(
-            source: 'Aktive Wett-Maerkte nach Handelsvolumen sortiert. Die '
+            source: 'Aktive Wett-Märkte nach Handelsvolumen sortiert. Die '
                 'Wahrscheinlichkeit ergibt sich aus dem Marktpreis - sie ist '
-                'eine Crowd-Schaetzung, keine Gewissheit.',
+                'eine Crowd-Schätzung, keine Gewissheit.',
             accent: _kAccent,
             sources: [OsintSource('Polymarket', 'https://polymarket.com')],
           ),
@@ -172,12 +173,17 @@ class _PredictionMarketsScreenState extends State<PredictionMarketsScreen> {
               Expanded(
                   child: Text(_error!,
                       style: const TextStyle(color: _kAccent, fontSize: 13))),
+              TextButton(
+                  onPressed: _load, child: const Text('Erneut versuchen')),
             ]))
-          else if (_markets.isEmpty)
-            _card(const Text('Keine aktiven Maerkte gefunden.',
-                style: TextStyle(color: _kMuted, fontSize: 13)))
           else
-            ..._markets.map(_marketCard),
+            KbResultList<_Market>(
+              items: _markets,
+              first: 30,
+              builder: _marketCard,
+              empty: _card(const Text('Keine aktiven Märkte gefunden.',
+                  style: TextStyle(color: _kMuted, fontSize: 13))),
+            ),
         ]),
       ),
     );

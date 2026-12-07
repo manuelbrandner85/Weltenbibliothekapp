@@ -1,13 +1,14 @@
-import 'dart:convert';
 import 'package:flutter/material.dart';
-import 'package:http/http.dart' as http;
+import 'package:xml/xml.dart' as xml;
 import '../../../widgets/cinematic/wb_glass_app_bar.dart';
 import '../../../widgets/materie/osint_source_banner.dart';
+import '../kaninchenbau/services/kb_result.dart';
+import '../kaninchenbau/widgets/kb_result_list.dart';
 
 import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
 // ─────────────────────────────────────────────────────────────────────────────
 // R-X4 — Cyber-Bedrohungs-Feed
-// Aktuelle Ransomware-Opfer (ransomware.live) und aktive C2-/Botnet-Server
+// Aktuelle Ransomware-Opfer (ransomware.live) und C2-/Botnet-Server
 // (abuse.ch Feodo Tracker). Beide Quellen kostenlos, ohne API-Key.
 // ─────────────────────────────────────────────────────────────────────────────
 
@@ -16,6 +17,29 @@ const _kAccent = Color(0xFFE53935);
 const _kText = Colors.white;
 const _kMuted = Color(0xFFB0A0A0);
 const _kBorder = Color(0x33E53935);
+
+/// Liest die Opferliste aus dem Feed von ransomware.live.
+@visibleForTesting
+List<Map<String, dynamic>> parseRansomwareFeed(String body) {
+  final title =
+      RegExp(r'^\W*(.+?) has just published a new victim\s*:\s*(.+)$');
+  Map<String, dynamic> read(xml.XmlElement item) {
+    String text(String name) => item.getElement(name)?.innerText.trim() ?? '';
+    final m = title.firstMatch(text('title'));
+    return {
+      'victim': m?[2] ?? text('title'),
+      'group': m?[1] ?? '',
+      'country': text('category'),
+      'published': kbDay(kbFeedDate(text('pubDate'))),
+      'description': text('description')
+          .replaceAll(RegExp(r'<[^>]*>'), ' ')
+          .replaceAll(RegExp(r'\s+'), ' ')
+          .trim(),
+    };
+  }
+
+  return xml.XmlDocument.parse(body).findAllElements('item').map(read).toList();
+}
 
 class CyberThreatFeedScreen extends StatefulWidget {
   const CyberThreatFeedScreen({super.key});
@@ -26,11 +50,10 @@ class CyberThreatFeedScreen extends StatefulWidget {
 
 class _CyberThreatFeedScreenState extends State<CyberThreatFeedScreen> {
   bool _loading = false;
-  String? _error;
   int _tab = 0; // 0 = Ransomware, 1 = C2-Server
 
-  List<Map<String, dynamic>> _victims = [];
-  List<Map<String, dynamic>> _c2 = [];
+  List<Map<String, dynamic>> _victims = const [];
+  List<Map<String, dynamic>> _c2 = const [];
 
   @override
   void initState() {
@@ -39,62 +62,24 @@ class _CyberThreatFeedScreenState extends State<CyberThreatFeedScreen> {
   }
 
   Future<void> _load() async {
+    setState(() => _loading = true);
+    final results = await Future.wait([
+      guardKb(() async => KbResult(parseRansomwareFeed(await kbGetText(
+          kbSourceUri('https://www.ransomware.live/rss.xml', always: true),
+          seconds: 30)))),
+      guardKb(() async => KbResult((await kbGetJson(
+              kbSourceUri(
+                  'https://feodotracker.abuse.ch/downloads/ipblocklist.json'),
+              seconds: 25) as List)
+          .whereType<Map>()
+          .map((e) => Map<String, dynamic>.from(e)))),
+    ]);
+    if (!mounted) return;
     setState(() {
-      _loading = true;
-      _error = null;
+      _victims = results[0];
+      _c2 = results[1];
+      _loading = false;
     });
-    try {
-      final results = await Future.wait([
-        _loadVictims(),
-        _loadC2(),
-      ]);
-      if (!mounted) return;
-      setState(() {
-        _victims = results[0];
-        _c2 = results[1];
-      });
-    } catch (_) {
-      if (mounted)
-        setState(
-            () => _error = 'Abruf fehlgeschlagen. Bitte erneut versuchen.');
-    } finally {
-      if (mounted) setState(() => _loading = false);
-    }
-  }
-
-  Future<List<Map<String, dynamic>>> _loadVictims() async {
-    try {
-      final uri = Uri.parse('https://api.ransomware.live/v2/recentvictims');
-      final resp = await http.get(uri).timeout(const Duration(seconds: 25));
-      if (resp.statusCode != 200) return [];
-      final decoded = jsonDecode(resp.body);
-      final list = decoded is List ? decoded : const [];
-      return list
-          .whereType<Map>()
-          .map((e) => Map<String, dynamic>.from(e))
-          .take(40)
-          .toList();
-    } catch (_) {
-      return [];
-    }
-  }
-
-  Future<List<Map<String, dynamic>>> _loadC2() async {
-    try {
-      final uri =
-          Uri.parse('https://feodotracker.abuse.ch/downloads/ipblocklist.json');
-      final resp = await http.get(uri).timeout(const Duration(seconds: 25));
-      if (resp.statusCode != 200) return [];
-      final decoded = jsonDecode(resp.body);
-      final list = decoded is List ? decoded : const [];
-      return list
-          .whereType<Map>()
-          .map((e) => Map<String, dynamic>.from(e))
-          .take(50)
-          .toList();
-    } catch (_) {
-      return [];
-    }
   }
 
   String _str(Map<String, dynamic> m, List<String> keys) {
@@ -131,8 +116,9 @@ class _CyberThreatFeedScreenState extends State<CyberThreatFeedScreen> {
             Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
           const OsintSourceBanner(
             source: 'Aktuelle Ransomware-Opfer (von den Erpresser-Leak-Seiten '
-                'gesammelt) und aktive Command-and-Control-Server bekannter '
-                'Botnetze. Reine Beobachtungsdaten, keine Handlungsempfehlung.',
+                'gesammelt) und Command-and-Control-Server bekannter '
+                'Botnetze mit Status. Die Opferliste beruht auf Angaben der '
+                'Erpresser. Reine Beobachtungsdaten, keine Handlungsempfehlung.',
             accent: _kAccent,
             sources: [
               OsintSource('ransomware.live', 'https://www.ransomware.live'),
@@ -146,37 +132,28 @@ class _CyberThreatFeedScreenState extends State<CyberThreatFeedScreen> {
               padding: EdgeInsets.symmetric(vertical: 48),
               child: WBLoading(world: WBWorld.materie),
             )
-          else if (_error != null)
-            _card(Row(children: [
-              const Icon(Icons.error_outline, color: _kAccent, size: 18),
-              const SizedBox(width: 8),
-              Expanded(
-                  child: Text(_error!,
-                      style: const TextStyle(color: _kAccent, fontSize: 13))),
-            ]))
-          else if (_tab == 0)
-            ...(_victims.isEmpty
-                ? [
-                    _card(const Text('Keine aktuellen Eintraege.',
-                        style: TextStyle(color: _kMuted, fontSize: 13)))
-                  ]
-                : _victims.map(_victimCard))
           else
-            ...(_c2.isEmpty
-                ? [
-                    _card(const Text('Keine aktuellen Eintraege.',
-                        style: TextStyle(color: _kMuted, fontSize: 13)))
-                  ]
-                : _c2.map(_c2Card)),
+            KbResultList<Map<String, dynamic>>(
+              key: ValueKey(_tab),
+              items: _tab == 0 ? _victims : _c2,
+              first: 30,
+              builder: _tab == 0 ? _victimCard : _c2Card,
+              empty: _card(const Text('Keine aktuellen Einträge.',
+                  style: TextStyle(color: _kMuted, fontSize: 13))),
+            ),
         ]),
       ),
     );
   }
 
+  /// Eine ausgefallene Quelle zählt nicht als 0.
+  String _count(List<Object?> items) =>
+      _loading || (items is KbResult && items.failed) ? '–' : kbCount(items);
+
   Widget _tabs() {
     final labels = [
-      'Ransomware-Opfer (${_victims.length})',
-      'C2-Server (${_c2.length})'
+      'Ransomware-Opfer (${_count(_victims)})',
+      'C2-Server (${_count(_c2)})'
     ];
     return Row(
       children: [
@@ -230,6 +207,7 @@ class _CyberThreatFeedScreenState extends State<CyberThreatFeedScreen> {
     final country = _str(v, ['country']);
     final date = _str(v, ['attackdate', 'discovered', 'published']);
     final activity = _str(v, ['activity', 'sector']);
+    final about = _str(v, ['description']);
     return _card(
         Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
       Row(children: [
@@ -254,9 +232,14 @@ class _CyberThreatFeedScreenState extends State<CyberThreatFeedScreen> {
       ]),
       const SizedBox(height: 6),
       Text(
-        [activity, country, date].where((e) => e.isNotEmpty).join('  -  '),
+        [activity, country, date].where((e) => e.isNotEmpty).join(' · '),
         style: const TextStyle(color: _kMuted, fontSize: 11),
       ),
+      if (about.isNotEmpty) ...[
+        const SizedBox(height: 6),
+        KbExpandableText(about,
+            style: const TextStyle(color: _kMuted, fontSize: 12, height: 1.4)),
+      ],
     ]));
   }
 
@@ -266,18 +249,21 @@ class _CyberThreatFeedScreenState extends State<CyberThreatFeedScreen> {
     final country = _str(c, ['country']);
     final asName = _str(c, ['as_name']);
     final port = _str(c, ['port']);
+    final status = _str(c, ['status']);
+    final last = kbDay(DateTime.tryParse(_str(c, ['last_online'])));
     return _card(
         Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
       Row(children: [
         const Icon(Icons.dns_rounded, color: _kAccent, size: 16),
         const SizedBox(width: 8),
-        Text(port.isEmpty ? ip : '$ip:$port',
-            style: const TextStyle(
-                color: _kText,
-                fontSize: 14,
-                fontWeight: FontWeight.w600,
-                fontFamily: 'monospace')),
-        const Spacer(),
+        Expanded(
+          child: Text(port.isEmpty ? ip : '$ip:$port',
+              style: const TextStyle(
+                  color: _kText,
+                  fontSize: 14,
+                  fontWeight: FontWeight.w600,
+                  fontFamily: 'monospace')),
+        ),
         if (malware.isNotEmpty)
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
@@ -294,7 +280,12 @@ class _CyberThreatFeedScreenState extends State<CyberThreatFeedScreen> {
       ]),
       const SizedBox(height: 6),
       Text(
-        [asName, country].where((e) => e.isNotEmpty).join('  -  '),
+        [
+          status,
+          if (last.isNotEmpty) 'zuletzt online $last',
+          asName,
+          country,
+        ].where((e) => e.isNotEmpty).join(' · '),
         style: const TextStyle(color: _kMuted, fontSize: 11),
       ),
     ]));

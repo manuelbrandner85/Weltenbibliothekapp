@@ -20,6 +20,7 @@ import '../../../theme/wb_cinematic_tokens.dart';
 import '../../../widgets/cinematic/wb_ambient_particles.dart';
 import '../../../widgets/cinematic/wb_glass_app_bar.dart';
 import '../../../widgets/cinematic/wb_vignette.dart';
+import '../kaninchenbau/widgets/kb_result_list.dart';
 
 class VersionWatcherScreen extends StatefulWidget {
   const VersionWatcherScreen({super.key});
@@ -53,7 +54,9 @@ class _VersionWatcherScreenState extends State<VersionWatcherScreen>
   List<DiffLine>? _diff;
   bool _loadingSnaps = false;
   bool _loadingDiff = false;
-  String? _error;
+
+  /// Gesetzt, wenn das Internet Archive nicht geantwortet hat.
+  VoidCallback? _retry;
   String _currentUrl = '';
   Map<String, String> _watchlist = {}; // url → lastKnownDigest
 
@@ -116,7 +119,7 @@ class _VersionWatcherScreenState extends State<VersionWatcherScreen>
     HapticFeedback.mediumImpact();
     setState(() {
       _loadingSnaps = true;
-      _error = null;
+      _retry = null;
       _snaps = [];
       _selectedA = null;
       _selectedB = null;
@@ -138,9 +141,10 @@ class _VersionWatcherScreenState extends State<VersionWatcherScreen>
         }
       }
     } catch (e) {
+      debugPrint('Versions-Wächter: $e');
       if (mounted) {
         setState(() {
-          _error = '$e';
+          _retry = _search;
           _loadingSnaps = false;
         });
       }
@@ -151,6 +155,7 @@ class _VersionWatcherScreenState extends State<VersionWatcherScreen>
     HapticFeedback.selectionClick();
     setState(() {
       _diff = null;
+      _retry = null;
       if (_selectedA?.timestamp == s.timestamp) {
         _selectedA = null;
       } else if (_selectedB?.timestamp == s.timestamp) {
@@ -169,7 +174,10 @@ class _VersionWatcherScreenState extends State<VersionWatcherScreen>
   Future<void> _runDiff() async {
     if (_selectedA == null || _selectedB == null) return;
     HapticFeedback.mediumImpact();
-    setState(() => _loadingDiff = true);
+    setState(() {
+      _loadingDiff = true;
+      _retry = null;
+    });
     try {
       // Sortiere: alt → neu
       final older = _selectedA!.timestamp.compareTo(_selectedB!.timestamp) < 0
@@ -182,18 +190,7 @@ class _VersionWatcherScreenState extends State<VersionWatcherScreen>
         _service.getSnapshotText(older),
         _service.getSnapshotText(newer),
       ]);
-      final oldText = results[0] ?? '';
-      final newText = results[1] ?? '';
-      if (oldText.isEmpty && newText.isEmpty) {
-        if (mounted) {
-          setState(() {
-            _loadingDiff = false;
-            _error = 'Konnte Snapshot-Inhalt nicht laden.';
-          });
-        }
-        return;
-      }
-      final d = _service.diff(oldText, newText);
+      final d = _service.diff(results[0], results[1]);
       if (mounted) {
         setState(() {
           _diff = d;
@@ -201,9 +198,10 @@ class _VersionWatcherScreenState extends State<VersionWatcherScreen>
         });
       }
     } catch (e) {
+      debugPrint('Versions-Wächter: $e');
       if (mounted) {
         setState(() {
-          _error = '$e';
+          _retry = _runDiff;
           _loadingDiff = false;
         });
       }
@@ -421,15 +419,7 @@ class _VersionWatcherScreenState extends State<VersionWatcherScreen>
   }
 
   Widget _body() {
-    if (_error != null) {
-      return Center(
-          child: Padding(
-        padding: const EdgeInsets.all(24),
-        child: Text(_error!,
-            style: const TextStyle(color: Colors.redAccent, fontSize: 13),
-            textAlign: TextAlign.center),
-      ));
-    }
+    if (_retry != null) return Center(child: KbUnavailable(onRetry: _retry));
     if (_diff != null) return _diffView();
     if (_snaps.isEmpty) return _emptyState();
     return _snapsList();
@@ -451,7 +441,7 @@ class _VersionWatcherScreenState extends State<VersionWatcherScreen>
               textAlign: TextAlign.center),
           const SizedBox(height: 4),
           const Text(
-              'Vergleicht beliebige zwei Snapshots zeigt was geändert/gelöscht wurde',
+              'Zwei Snapshots auswählen und sehen, was geändert oder gelöscht wurde',
               style: TextStyle(
                   color: Colors.white38,
                   fontSize: 12,
@@ -510,7 +500,9 @@ class _VersionWatcherScreenState extends State<VersionWatcherScreen>
             Icon(Icons.archive_rounded, color: _accent, size: 16),
             const SizedBox(width: 8),
             Expanded(
-                child: Text('${_snaps.length} unique Snapshots',
+                child: Text(_snaps.length >= 100
+                        ? 'Die 100 neuesten Fassungen'
+                        : '${_snaps.length} verschiedene Fassungen',
                     style: const TextStyle(
                         color: Colors.white,
                         fontSize: 12,
@@ -664,13 +656,12 @@ class _VersionWatcherScreenState extends State<VersionWatcherScreen>
                   letterSpacing: 2,
                   fontWeight: FontWeight.w700)),
           const SizedBox(height: 6),
-          ...removed.take(50).map((d) => _diffLine(d, _removed)),
-          if (removed.length > 50)
-            Text('... +${removed.length - 50} weitere entfernte Zeilen',
-                style: TextStyle(
-                    color: _removed.withValues(alpha: 0.6),
-                    fontSize: 11,
-                    fontStyle: FontStyle.italic)),
+          KbResultList(
+            items: removed,
+            first: 50,
+            builder: (d) => _diffLine(d, _removed),
+            empty: const SizedBox.shrink(),
+          ),
           const SizedBox(height: 14),
         ],
         if (added.isNotEmpty) ...[
@@ -681,13 +672,12 @@ class _VersionWatcherScreenState extends State<VersionWatcherScreen>
                   letterSpacing: 2,
                   fontWeight: FontWeight.w700)),
           const SizedBox(height: 6),
-          ...added.take(50).map((d) => _diffLine(d, _added)),
-          if (added.length > 50)
-            Text('... +${added.length - 50} weitere hinzugefügte Zeilen',
-                style: TextStyle(
-                    color: _added.withValues(alpha: 0.6),
-                    fontSize: 11,
-                    fontStyle: FontStyle.italic)),
+          KbResultList(
+            items: added,
+            first: 50,
+            builder: (d) => _diffLine(d, _added),
+            empty: const SizedBox.shrink(),
+          ),
         ],
       ],
     );

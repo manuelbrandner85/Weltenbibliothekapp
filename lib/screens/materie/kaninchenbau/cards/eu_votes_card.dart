@@ -5,7 +5,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../models/thread.dart';
+import '../services/kb_result.dart';
 import '../widgets/kb_design.dart';
+import '../widgets/kb_result_list.dart';
 import '../../../../widgets/wb_empty_text.dart';
 
 class EuVotesCard extends StatelessWidget {
@@ -35,7 +37,7 @@ class EuVotesCard extends StatelessWidget {
                     fontWeight: FontWeight.bold)),
             const Spacer(),
             if (votes.isNotEmpty)
-              Text('${votes.length}',
+              Text(kbCount(votes),
                   style: TextStyle(
                       color: Colors.white.withValues(alpha: 0.5),
                       fontSize: 11)),
@@ -47,10 +49,13 @@ class EuVotesCard extends StatelessWidget {
           const SizedBox(height: 14),
           if (loading)
             _buildLoading()
-          else if (votes.isEmpty)
-            _buildEmpty()
           else
-            ...votes.take(6).map(_buildVote),
+            KbResultList(
+              items: votes,
+              first: 6,
+              builder: _buildVote,
+              empty: _buildEmpty(),
+            ),
         ],
       ),
     );
@@ -73,12 +78,13 @@ class EuVotesCard extends StatelessWidget {
       );
 
   Widget _buildVote(EuVote v) {
-    final total = v.forCount + v.againstCount + v.abstainCount;
-    final forPct = total > 0 ? v.forCount / total : 0.0;
-    final againstPct = total > 0 ? v.againstCount / total : 0.0;
-    final passed = v.result.toLowerCase().contains('adopt') ||
-        v.result.toLowerCase().contains('pass') ||
-        v.forCount > v.againstCount;
+    final yes = v.forCount ?? 0;
+    final no = v.againstCount ?? 0;
+    final abstain = v.abstainCount ?? 0;
+    final total = yes + no + abstain;
+    // Ohne Angabe der Quelle bleibt das Ergebnis offen.
+    final known = v.result == 'ADOPTED' || v.result == 'REJECTED';
+    final passed = v.result == 'ADOPTED';
 
     return Padding(
       padding: const EdgeInsets.only(bottom: 8),
@@ -106,11 +112,10 @@ class EuVotesCard extends StatelessWidget {
                     style: const TextStyle(
                         color: Colors.white,
                         fontSize: 12,
-                        fontWeight: FontWeight.w600),
-                    maxLines: 3,
-                    overflow: TextOverflow.ellipsis),
+                        fontWeight: FontWeight.w600)),
               ),
               const SizedBox(width: 8),
+              if (known)
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 3),
                 decoration: BoxDecoration(
@@ -132,12 +137,16 @@ class EuVotesCard extends StatelessWidget {
               ),
             ]),
             const SizedBox(height: 8),
-            _buildVoteBar(forPct, againstPct),
-            const SizedBox(height: 4),
+            if (total > 0) ...[
+              _buildVoteBar(yes / total, no / total),
+              const SizedBox(height: 4),
+            ],
             Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-              _voteCount('✓ ${v.forCount}', Colors.greenAccent),
-              _voteCount('✗ ${v.againstCount}', Colors.redAccent),
-              _voteCount('○ ${v.abstainCount}', Colors.white38),
+              if (total > 0) ...[
+                _voteCount('✓ $yes', Colors.greenAccent),
+                _voteCount('✗ $no', Colors.redAccent),
+                _voteCount('○ $abstain', Colors.white60),
+              ],
               Text(v.date.length > 10 ? v.date.substring(0, 10) : v.date,
                   style: TextStyle(
                       color: Colors.white.withValues(alpha: 0.35),

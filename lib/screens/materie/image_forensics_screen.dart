@@ -9,7 +9,7 @@ import '../../utils/wb_error_text.dart';
 
 // ═══════════════════════════════════════════════════════════════════════════
 // IMAGE FORENSICS SCREEN v2.0
-// Echte KI-Bildanalyse via Hugging Face (kostenlos) + lokale Forensik
+// Lokale Forensik, mit Token zusätzlich KI-Bildanalyse via Hugging Face
 // ═══════════════════════════════════════════════════════════════════════════
 
 class ImageForensicsScreen extends StatefulWidget {
@@ -141,7 +141,7 @@ class _ImageForensicsScreenState extends State<ImageForensicsScreen>
       await Future.delayed(const Duration(milliseconds: 200));
 
       // Schritt 2: KI-Analyse
-      setState(() => _analysisStatus = '🤖 Hugging Face KI lädt…');
+      setState(() => _analysisStatus = 'Bilddaten auswerten…');
 
       final result = await ImageAnalysisService.analyzeImage(_imageBytes!);
 
@@ -161,7 +161,7 @@ class _ImageForensicsScreenState extends State<ImageForensicsScreen>
       if (isAI) {
         _showSuccess('✅ KI-Analyse mit Hugging Face abgeschlossen');
       } else {
-        _showWarning('⚠️ KI-API nicht verfügbar – lokale Analyse durchgeführt');
+        _showWarning('Lokale Analyse abgeschlossen. KI-Erkennung nicht verfügbar.');
       }
     } catch (e) {
       if (!mounted) return;
@@ -270,7 +270,7 @@ class _ImageForensicsScreenState extends State<ImageForensicsScreen>
                       fontSize: 18,
                       fontWeight: FontWeight.w700,
                       letterSpacing: -0.3)),
-              Text('Echtheit & KI-Erkennung',
+              Text('Metadaten & Dateispuren',
                   style: TextStyle(
                       color: Colors.white.withValues(alpha: 0.45),
                       fontSize: 11)),
@@ -287,9 +287,9 @@ class _ImageForensicsScreenState extends State<ImageForensicsScreen>
             child: const Row(
               mainAxisSize: MainAxisSize.min,
               children: [
-                Icon(Icons.auto_awesome, color: Color(0xFF00E676), size: 12),
+                Icon(Icons.computer, color: Color(0xFF00E676), size: 12),
                 SizedBox(width: 5),
-                Text('KI-gestützt',
+                Text('Lokale Analyse',
                     style: TextStyle(
                         color: Color(0xFF00E676),
                         fontSize: 10,
@@ -316,8 +316,9 @@ class _ImageForensicsScreenState extends State<ImageForensicsScreen>
           SizedBox(width: 10),
           Expanded(
             child: Text(
-              'Kostenlose KI-Bildanalyse via Hugging Face + lokale EXIF-Forensik. '
-              'Erkennt: KI-generierte Bilder, Manipulation, Deep Fakes.',
+              'Prüft Metadaten, Kompression und Dateistruktur direkt auf dem '
+              'Gerät und findet Spuren von Bearbeitung. KI-generierte Bilder '
+              'und Deep Fakes lassen sich so nicht sicher erkennen.',
               style:
                   TextStyle(color: Colors.white60, fontSize: 11, height: 1.45),
             ),
@@ -515,8 +516,8 @@ class _ImageForensicsScreenState extends State<ImageForensicsScreen>
     Color verdictColor;
     IconData verdictIcon;
     if (score == 0) {
-      verdictColor = _green;
-      verdictIcon = Icons.verified_rounded;
+      verdictColor = isAI ? _green : _blue;
+      verdictIcon = isAI ? Icons.verified_rounded : Icons.info_outline_rounded;
     } else if (score < 25) {
       verdictColor = Colors.lightGreen;
       verdictIcon = Icons.check_circle_outline;
@@ -547,12 +548,14 @@ class _ImageForensicsScreenState extends State<ImageForensicsScreen>
                 children: [
                   Icon(verdictIcon, color: verdictColor, size: 28),
                   const SizedBox(width: 10),
-                  Text(verdict,
-                      style: TextStyle(
-                          color: verdictColor,
-                          fontSize: 18,
-                          fontWeight: FontWeight.w800,
-                          letterSpacing: 0.5)),
+                  Flexible(
+                    child: Text(verdict,
+                        style: TextStyle(
+                            color: verdictColor,
+                            fontSize: 18,
+                            fontWeight: FontWeight.w800,
+                            letterSpacing: 0.5)),
+                  ),
                 ],
               ),
               const SizedBox(height: 12),

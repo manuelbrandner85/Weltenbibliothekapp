@@ -1,18 +1,16 @@
-import 'dart:convert';
 import 'dart:math' as math;
 import 'dart:typed_data';
 import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
 import 'dart:io' if (dart.library.html) '../../../stubs/dart_io_stub.dart';
-import 'package:http/http.dart' as http;
 import 'package:crypto/crypto.dart';
 import '../../../utils/wb_error_text.dart';
 
 // =============================================================================
 // MANIPULATIONSANALYSE SCREEN
 // Erkennt Bildbearbeitung, Fotofilter, Kopierstempel, Kompression und
-// Objekt-Einmontage via lokaler Artefakt-Analyse + Hugging Face KI.
+// Objekt-Einmontage via lokaler Artefakt-Analyse.
 // =============================================================================
 
 // ─── Result model (plain class, no named records) ────────────────────────────
@@ -34,15 +32,11 @@ class _ManipResult {
   final int overallScore; // 0-100
   final String verdict;
   final List<_ManipFinding> findings;
-  final String? aiCaption;
-  final bool isAiAnalysis;
   final String analysisSource;
   const _ManipResult({
     required this.overallScore,
     required this.verdict,
     required this.findings,
-    this.aiCaption,
-    required this.isAiAnalysis,
     required this.analysisSource,
   });
 }
@@ -50,8 +44,6 @@ class _ManipResult {
 // ─── Analysis logic ──────────────────────────────────────────────────────────
 
 class _ManipAnalyzer {
-  static const String _hfBase = 'https://api-inference.huggingface.co/models';
-
   static Future<_ManipResult> analyze(Uint8List bytes) async {
     final findings = <_ManipFinding>[];
 
@@ -62,34 +54,6 @@ class _ManipAnalyzer {
     _checkColorUniformity(bytes, findings);
     _checkFileConsistency(bytes, findings);
 
-    // 2. Remote HF analysis (best-effort)
-    String? aiCaption;
-    bool isAi = false;
-    String aiSource = 'Lokale Analyse';
-
-    try {
-      final b64 = base64Encode(bytes);
-      final hfResult = await _hfAnalyze(b64);
-      if (hfResult != null) {
-        aiCaption = hfResult['caption'] as String?;
-        final aiDetected = hfResult['aiGenerated'] as bool? ?? false;
-        if (aiDetected) {
-          findings.add(const _ManipFinding(
-            category: 'KI-Generierung',
-            title: 'Moegliches KI-generiertes Bild erkannt',
-            detail: 'Das Klassifikationsmodell stuft dieses Bild als '
-                'moeglicherweise KI-generiert ein (GAN/Diffusion). '
-                'Pruefen Sie die Quelle sorgfaeltig.',
-            severity: 2,
-          ));
-        }
-        isAi = true;
-        aiSource = 'Lokale Analyse + Hugging Face KI';
-      }
-    } catch (_) {
-      // silently fall back to local-only
-    }
-
     // Compute overall score from findings
     final score = _computeScore(findings);
     final verdict = _verdictText(score);
@@ -98,9 +62,7 @@ class _ManipAnalyzer {
       overallScore: score,
       verdict: verdict,
       findings: findings,
-      aiCaption: aiCaption,
-      isAiAnalysis: isAi,
-      analysisSource: aiSource,
+      analysisSource: 'Lokale Analyse',
     );
   }
 
@@ -124,10 +86,10 @@ class _ManipAnalyzer {
     if (app1Count > 1) {
       out.add(_ManipFinding(
         category: 'Dateistruktur',
-        title: 'Mehrfache Metadaten-Bloecke ($app1Count APP1-Marker)',
-        detail: 'Das Bild enthaelt $app1Count APP1-Metadaten-Bloecke. '
+        title: 'Mehrfache Metadaten-Blöcke ($app1Count APP1-Marker)',
+        detail: 'Das Bild enthält $app1Count APP1-Metadaten-Blöcke. '
             'Authentische Kamera-JPEGs haben normalerweise nur einen. '
-            'Mehrere Bloecke deuten auf ein Respeichern in einer '
+            'Mehrere Blöcke deuten auf ein Respeichern in einer '
             'Bildbearbeitungssoftware hin.',
         severity: 1,
       ));
@@ -136,7 +98,7 @@ class _ManipAnalyzer {
     if (dqtCount > 2) {
       out.add(_ManipFinding(
         category: 'Kompression',
-        title: 'Ungewoehnliche Anzahl Quantisierungstabellen ($dqtCount DQT)',
+        title: 'Ungewöhnliche Anzahl Quantisierungstabellen ($dqtCount DQT)',
         detail: 'Standard-JPEGs nutzen 2 Quantisierungstabellen. '
             '$dqtCount Tabellen deuten auf mehrfaches Neu-Komprimieren hin, '
             'wie es bei Bildbearbeitung und Wiederholung passiert.',
@@ -155,9 +117,9 @@ class _ManipAnalyzer {
       // Large JPEG without restart markers is a soft flag
       out.add(const _ManipFinding(
         category: 'Dateistruktur',
-        title: 'Keine Restart-Marker in grosser Datei',
-        detail: 'Grosse JPEG-Dateien aus Kamerasystemen enthalten '
-            'typischerweise Restart-Marker fuer Fehlertoleranz. '
+        title: 'Keine Restart-Marker in großer Datei',
+        detail: 'Große JPEG-Dateien aus Kamerasystemen enthalten '
+            'typischerweise Restart-Marker für Fehlertoleranz. '
             'Ihr Fehlen kann auf Nachbearbeitung hinweisen.',
         severity: 0,
       ));
@@ -176,9 +138,9 @@ class _ManipAnalyzer {
       out.add(const _ManipFinding(
         category: 'Metadaten',
         title: 'Keine Kamera-Metadaten (EXIF fehlt)',
-        detail: 'Das Bild enthaelt keine EXIF-Metadaten. '
-            'Authentische Kamera-Fotos haben fast immer EXIF (Geraet, '
-            'Belichtung, GPS). Fehlende Metadaten koennen auf '
+        detail: 'Das Bild enthält keine EXIF-Metadaten. '
+            'Authentische Kamera-Fotos haben fast immer EXIF (Gerät, '
+            'Belichtung, GPS). Fehlende Metadaten können auf '
             'Screenshot, Social-Media-Download oder bewusstes Entfernen '
             'der Daten hinweisen.',
         severity: 1,
@@ -189,9 +151,9 @@ class _ManipAnalyzer {
       out.add(const _ManipFinding(
         category: 'Metadaten',
         title: 'XMP + EXIF parallel vorhanden',
-        detail: 'Das Bild enthaelt sowohl XMP- als auch EXIF-Metadaten. '
+        detail: 'Das Bild enthält sowohl XMP- als auch EXIF-Metadaten. '
             'XMP wird von Adobe-Produkten (Lightroom, Photoshop) beim '
-            'Exportieren hinzugefuegt. Dies ist ein starkes Signal fuer '
+            'Exportieren hinzugefügt. Dies ist ein starkes Signal für '
             'Nachbearbeitung mit Adobe-Software.',
         severity: 2,
       ));
@@ -199,9 +161,9 @@ class _ManipAnalyzer {
       out.add(const _ManipFinding(
         category: 'Metadaten',
         title: 'Adobe XMP-Metadaten enthalten',
-        detail: 'Das Bild enthaelt XMP-Metadaten, die typischerweise '
+        detail: 'Das Bild enthält XMP-Metadaten, die typischerweise '
             'von Adobe Lightroom oder Photoshop beim Speichern '
-            'eingefuegt werden. Deutet auf Bearbeitung hin.',
+            'eingefügt werden. Deutet auf Bearbeitung hin.',
         severity: 2,
       ));
     }
@@ -214,8 +176,8 @@ class _ManipAnalyzer {
       String detail = 'Software-Tag gefunden: "$softwareTag". ';
       if (lower.contains('photoshop') || lower.contains('adobe')) {
         sev = 3;
-        detail += 'Adobe Photoshop wurde fuer dieses Bild verwendet. '
-            'Das ist ein sicherer Beweis fuer Nachbearbeitung.';
+        detail += 'Adobe Photoshop wurde für dieses Bild verwendet. '
+            'Das ist ein sicherer Beweis für Nachbearbeitung.';
       } else if (lower.contains('gimp') ||
           lower.contains('pixelmator') ||
           lower.contains('affinity') ||
@@ -230,11 +192,11 @@ class _ManipAnalyzer {
           lower.contains('nikon') ||
           lower.contains('sony')) {
         sev = 0;
-        detail += 'Kamera- oder Geraete-Software erkannt. '
-            'Kein Anzeichen fuer nachtraegliche Bearbeitung.';
+        detail += 'Kamera- oder Geräte-Software erkannt. '
+            'Kein Anzeichen für nachträgliche Bearbeitung.';
       } else {
         sev = 1;
-        detail += 'Unbekannte Software. Koennte auf Bearbeitung hinweisen.';
+        detail += 'Unbekannte Software. Könnte auf Bearbeitung hinweisen.';
       }
       out.add(_ManipFinding(
         category: 'Software',
@@ -275,9 +237,9 @@ class _ManipAnalyzer {
         detail: 'Verschiedene Bildbereiche zeigen stark unterschiedliche '
             'Kompressionslevels (Entropie-Standardabweichung: '
             '${stddev.toStringAsFixed(2)}). '
-            'Bei eingefuegten oder kopierten Bildteilen ist das '
+            'Bei eingefügten oder kopierten Bildteilen ist das '
             'Kompressionsrauschen anders als beim Originalhintergrund. '
-            'Dies ist ein klassischer ELA-Befund fuer Montagen.',
+            'Dies ist ein klassischer ELA-Befund für Montagen.',
         severity: stddev > 2.5 ? 2 : 1,
       ));
     }
@@ -287,10 +249,10 @@ class _ManipAnalyzer {
     if (minEntropy < 1.5 && bytes.length > 50000) {
       out.add(_ManipFinding(
         category: 'Pixelstruktur',
-        title: 'Auffaellig gleichmaessiger Bildbereich',
+        title: 'Auffällig gleichmäßiger Bildbereich',
         detail: 'Ein Bereich im Bild zeigt sehr geringe '
             'Bildinformation (Entropie: ${minEntropy.toStringAsFixed(2)}). '
-            'Koennte auf kuenstliche Hintergrundfuellung, '
+            'Könnte auf künstliche Hintergrundfüllung, '
             'Content-Aware-Fill oder Stempel-Werkzeug hinweisen.',
         severity: 1,
       ));
@@ -319,11 +281,11 @@ class _ManipAnalyzer {
     if (zeroBins > 80) {
       out.add(_ManipFinding(
         category: 'Farbverteilung',
-        title: 'Ungewoehnliche Farbwerteverteilung ($zeroBins leere Bins)',
+        title: 'Ungewöhnliche Farbwerteverteilung ($zeroBins leere Bins)',
         detail: 'Das Helligkeitshistogramm zeigt $zeroBins leere '
             'Wertebereiche im mittleren Spektrum. '
             'Starke Nachbearbeitung, Tonwertspreizung oder '
-            'extreme Filter veraendern die Farbverteilung auf '
+            'extreme Filter verändern die Farbverteilung auf '
             'diese Weise.',
         severity: 1,
       ));
@@ -337,9 +299,9 @@ class _ManipAnalyzer {
       out.add(_ManipFinding(
         category: 'Farbverteilung',
         title: 'Extreme Helligkeitswerte (${(extremeRatio * 100).toInt()}%)',
-        detail: 'Ein grosser Anteil der Pixelwerte liegt an den Extremen '
-            '(fast schwarz oder fast weiss). '
-            'Starke Kontrastfilter, Ueberbelichtungs-Korrekturen oder '
+        detail: 'Ein großer Anteil der Pixelwerte liegt an den Extremen '
+            '(fast schwarz oder fast weiß). '
+            'Starke Kontrastfilter, Überbelichtungs-Korrekturen oder '
             'HDR-Effekte hinterlassen diese Signatur.',
         severity: 1,
       ));
@@ -357,10 +319,10 @@ class _ManipAnalyzer {
         if (!endsCorrectly) {
           out.add(const _ManipFinding(
             category: 'Dateistruktur',
-            title: 'Unvollstaendiger oder beschaedigter JPEG-Abschluss',
+            title: 'Unvollständiger oder beschädigter JPEG-Abschluss',
             detail: 'Der JPEG-Dateiabschluss (EOI-Marker FF D9) fehlt oder '
                 'ist an falscher Position. Dies kann auf abgeschnittene '
-                'Daten, nachtraegliche Dateimanipulation oder beschaedigte '
+                'Daten, nachträgliche Dateimanipulation oder beschädigte '
                 'Downloads hinweisen.',
             severity: 1,
           ));
@@ -384,7 +346,7 @@ class _ManipAnalyzer {
                     '$hiddenBytes Bytes extra Daten. '
                     'Dies kann auf versteckte Nutzlast, '
                     'Steganographie oder Software-spezifische '
-                    'Anhaenge hinweisen.',
+                    'Anhänge hinweisen.',
                 severity: hiddenBytes > 1024 ? 2 : 1,
               ));
             }
@@ -403,74 +365,13 @@ class _ManipAnalyzer {
       out.add(const _ManipFinding(
         category: 'Dateiformat',
         title: 'PNG-Format erkannt',
-        detail: 'PNGs sind verlustfrei und werden haeufig fuer '
+        detail: 'PNGs sind verlustfrei und werden häufig für '
             'Screenshots oder bearbeitete Bilder genutzt, '
             'da sie keine JPEG-Kompressionsartefakte erzeugen. '
             'Der Originalnachweis ist schwieriger als bei JPEG.',
         severity: 0,
       ));
     }
-  }
-
-  // ── HF remote analysis ──────────────────────────────────────────────────────
-  static Future<Map<String, dynamic>?> _hfAnalyze(String b64) async {
-    final responses = await Future.wait([
-      _hfCaption(b64),
-      _hfAiDetect(b64),
-    ], eagerError: false);
-
-    final caption = responses[0] as String?;
-    final aiGenerated = responses[1] as bool? ?? false;
-
-    if (caption == null) return null;
-    return {'caption': caption, 'aiGenerated': aiGenerated};
-  }
-
-  static Future<String?> _hfCaption(String b64) async {
-    try {
-      final resp = await http
-          .post(
-            Uri.parse('$_hfBase/Salesforce/blip-image-captioning-base'),
-            headers: const {'Content-Type': 'application/json'},
-            body: jsonEncode({'inputs': b64}),
-          )
-          .timeout(const Duration(seconds: 30));
-      if (resp.statusCode == 200) {
-        final data = jsonDecode(resp.body);
-        if (data is List && (data as List).isNotEmpty) {
-          return (data as List).first['generated_text'] as String?;
-        }
-      }
-    } catch (_) {}
-    return null;
-  }
-
-  static Future<bool?> _hfAiDetect(String b64) async {
-    try {
-      final resp = await http
-          .post(
-            Uri.parse('$_hfBase/umm-maybe/AI-image-detector'),
-            headers: const {'Content-Type': 'application/json'},
-            body: jsonEncode({'inputs': b64}),
-          )
-          .timeout(const Duration(seconds: 25));
-      if (resp.statusCode == 200) {
-        final data = jsonDecode(resp.body);
-        if (data is List) {
-          for (final item in data as List) {
-            final label = (item['label'] as String? ?? '').toLowerCase();
-            final score = (item['score'] as num?)?.toDouble() ?? 0.0;
-            if ((label.contains('artif') ||
-                    label.contains('ai') ||
-                    label.contains('fake')) &&
-                score > 0.6) {
-              return true;
-            }
-          }
-        }
-      }
-    } catch (_) {}
-    return false;
   }
 
   // ── Helpers ─────────────────────────────────────────────────────────────────
@@ -551,8 +452,8 @@ class _ManipAnalyzer {
   }
 
   static String _verdictText(int score) {
-    if (score == 0) return 'Keine Manipulation erkannt';
-    if (score < 20) return 'Geringfuegige Hinweise';
+    if (score == 0) return 'Keine Auffälligkeiten gefunden';
+    if (score < 20) return 'Geringfügige Hinweise';
     if (score < 45) return 'Bearbeitung wahrscheinlich';
     if (score < 70) return 'Deutliche Manipulations-Zeichen';
     return 'Starke Manipulation erkannt';
@@ -664,7 +565,7 @@ class _ManipulationAnalysisScreenState extends State<ManipulationAnalysisScreen>
       setState(() => _status = 'Dateistruktur analysieren...');
       await Future.delayed(const Duration(milliseconds: 100));
 
-      setState(() => _status = 'Metadaten und EXIF pruefen...');
+      setState(() => _status = 'Metadaten und EXIF prüfen...');
       await Future.delayed(const Duration(milliseconds: 100));
 
       setState(() => _status = 'Kompressionsartefakte auswerten...');
@@ -680,11 +581,7 @@ class _ManipulationAnalysisScreenState extends State<ManipulationAnalysisScreen>
         _status = 'Analyse abgeschlossen';
       });
 
-      if (result.isAiAnalysis) {
-        _snack('Analyse mit Hugging Face KI abgeschlossen', _green);
-      } else {
-        _snack('Lokale Analyse abgeschlossen (KI offline)', _amber);
-      }
+      _snack('Analyse abgeschlossen', _green);
     } catch (e) {
       if (!mounted) return;
       setState(() {
@@ -790,7 +687,7 @@ class _ManipulationAnalysisScreenState extends State<ManipulationAnalysisScreen>
                 ),
               ),
               Text(
-                'Bildbearbeitung & Faelschungen erkennen',
+                'Bildbearbeitung & Fälschungen erkennen',
                 style: TextStyle(
                     color: Colors.white.withValues(alpha: 0.45), fontSize: 11),
               ),
@@ -841,7 +738,7 @@ class _ManipulationAnalysisScreenState extends State<ManipulationAnalysisScreen>
           SizedBox(width: 10),
           Expanded(
             child: Text(
-              'Lokale Forensik-Analyse + optionale Hugging Face KI. '
+              'Lokale Forensik-Analyse auf dem Gerät. '
               'Erkennt: Photoshop-Bearbeitung, EXIF-Anomalien, '
               'Kompressionsartefakte, Farb-Filter und eingebettete Daten.',
               style:
@@ -1002,8 +899,8 @@ class _ManipulationAnalysisScreenState extends State<ManipulationAnalysisScreen>
                       const SizedBox(width: 8),
                       Text(
                         _file == null
-                            ? 'Zuerst Bild auswaehlen'
-                            : 'Manipulation pruefen',
+                            ? 'Zuerst Bild auswählen'
+                            : 'Manipulation prüfen',
                         style: TextStyle(
                           color: canAnalyze ? Colors.white : Colors.white38,
                           fontSize: 15,
@@ -1027,8 +924,8 @@ class _ManipulationAnalysisScreenState extends State<ManipulationAnalysisScreen>
     Color scoreColor;
     IconData scoreIcon;
     if (score == 0) {
-      scoreColor = _green;
-      scoreIcon = Icons.verified_rounded;
+      scoreColor = _blue;
+      scoreIcon = Icons.info_outline_rounded;
     } else if (score < 20) {
       scoreColor = Colors.lightGreen;
       scoreIcon = Icons.check_circle_outline_rounded;
@@ -1097,31 +994,25 @@ class _ManipulationAnalysisScreenState extends State<ManipulationAnalysisScreen>
                 padding:
                     const EdgeInsets.symmetric(horizontal: 12, vertical: 5),
                 decoration: BoxDecoration(
-                  color: r.isAiAnalysis
-                      ? _green.withValues(alpha: 0.1)
-                      : Colors.white.withValues(alpha: 0.05),
+                  color: Colors.white.withValues(alpha: 0.05),
                   borderRadius: BorderRadius.circular(20),
                   border: Border.all(
-                    color: r.isAiAnalysis
-                        ? _green.withValues(alpha: 0.3)
-                        : Colors.white.withValues(alpha: 0.1),
+                    color: Colors.white.withValues(alpha: 0.1),
                   ),
                 ),
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     Icon(
-                      r.isAiAnalysis
-                          ? Icons.cloud_done_rounded
-                          : Icons.computer_rounded,
-                      color: r.isAiAnalysis ? _green : Colors.white38,
+                      Icons.computer_rounded,
+                      color: Colors.white38,
                       size: 12,
                     ),
                     const SizedBox(width: 5),
                     Text(
                       r.analysisSource,
                       style: TextStyle(
-                        color: r.isAiAnalysis ? _green : Colors.white38,
+                        color: Colors.white38,
                         fontSize: 10,
                         fontWeight: FontWeight.w600,
                       ),
@@ -1132,31 +1023,6 @@ class _ManipulationAnalysisScreenState extends State<ManipulationAnalysisScreen>
             ],
           ),
         ),
-
-        // ── AI Caption ────────────────────────────────────────────────────────
-        if (r.aiCaption != null) ...[
-          const SizedBox(height: 16),
-          _sectionLabel(
-              Icons.auto_stories_rounded, 'KI-Bildbeschreibung', _blue),
-          const SizedBox(height: 8),
-          Container(
-            padding: const EdgeInsets.all(14),
-            decoration: BoxDecoration(
-              color: _blue.withValues(alpha: 0.06),
-              borderRadius: BorderRadius.circular(12),
-              border: Border.all(color: _blue.withValues(alpha: 0.15)),
-            ),
-            child: Text(
-              '"${r.aiCaption}"',
-              style: const TextStyle(
-                color: Colors.white70,
-                fontSize: 13,
-                fontStyle: FontStyle.italic,
-                height: 1.5,
-              ),
-            ),
-          ),
-        ],
 
         // ── Suspicious findings ───────────────────────────────────────────────
         if (suspiciousFindings.isNotEmpty) ...[
@@ -1188,13 +1054,14 @@ class _ManipulationAnalysisScreenState extends State<ManipulationAnalysisScreen>
             ),
             child: const Row(
               children: [
-                Icon(Icons.verified_rounded,
+                Icon(Icons.info_outline_rounded,
                     color: Color(0xFF00E676), size: 22),
                 SizedBox(width: 12),
                 Expanded(
                   child: Text(
                     'Keine Manipulations-Indikatoren gefunden. '
-                    'Das Bild sieht unveraendert aus.',
+                    'Das ist kein Echtheitsbeweis: KI-generierte Bilder erkennt '
+                    'diese Prüfung nicht.',
                     style: TextStyle(
                         color: Colors.white70, fontSize: 13, height: 1.4),
                   ),
@@ -1215,8 +1082,8 @@ class _ManipulationAnalysisScreenState extends State<ManipulationAnalysisScreen>
           ),
           child: const Text(
             'Hinweis: Diese Analyse ersetzt keine professionelle forensische '
-            'Untersuchung. Technische Indikatoren koennen bei unbeschaetigten '
-            'Bildern auftreten. Kombinieren Sie mehrere Ergebnisse fuer ein '
+            'Untersuchung. Technische Indikatoren können bei unbeschädigten '
+            'Bildern auftreten. Kombinieren Sie mehrere Ergebnisse für ein '
             'belastbares Urteil.',
             style: TextStyle(color: Colors.white38, fontSize: 10, height: 1.45),
           ),

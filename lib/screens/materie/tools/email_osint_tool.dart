@@ -19,6 +19,25 @@ const _kText = Colors.white;
 const _kMuted = Color(0xFFB0A0A0);
 const _kBorder = Color(0x33E53935);
 
+/// Nur 404 oder die Antwort "Not found" heißt "keine bekannten Lecks". Alles
+/// andere ohne Trefferliste (Sperre, Störung) wirft.
+@visibleForTesting
+List<String> parseBreaches(int status, String body) {
+  if (status == 404) return const [];
+  final data = status == 200 ? jsonDecode(body) : null;
+  if (data is Map) {
+    final outer = data['breaches'];
+    if (outer is List) {
+      return [
+        for (final b in outer)
+          if (b is List) ...b.map((e) => e.toString()) else b.toString(),
+      ]..sort();
+    }
+    if (data['Error'] == 'Not found') return const [];
+  }
+  throw http.ClientException('HTTP $status');
+}
+
 class EmailOsintTool extends StatefulWidget {
   const EmailOsintTool({super.key});
 
@@ -45,7 +64,7 @@ class _EmailOsintToolState extends State<EmailOsintTool> {
     final email = _emailCtrl.text.trim();
     if (email.isEmpty) return;
     if (!_emailRe.hasMatch(email)) {
-      setState(() => _error = 'Bitte eine gueltige E-Mail-Adresse eingeben.');
+      setState(() => _error = 'Bitte eine gültige E-Mail-Adresse eingeben.');
       return;
     }
     setState(() {
@@ -58,22 +77,8 @@ class _EmailOsintToolState extends State<EmailOsintTool> {
           'https://api.xposedornot.com/v1/check-email/${Uri.encodeComponent(email)}');
       final resp = await http.get(uri).timeout(const Duration(seconds: 20));
 
-      // 404 / "Not found" = keine bekannten Leaks (kein Fehler).
-      final breaches = <String>[];
-      try {
-        final data = jsonDecode(resp.body);
-        if (data is Map && data['breaches'] is List) {
-          final outer = data['breaches'] as List;
-          if (outer.isNotEmpty && outer.first is List) {
-            for (final b in (outer.first as List)) {
-              breaches.add(b.toString());
-            }
-          }
-        }
-      } catch (_) {
-        // Body nicht parsebar -> als "keine Treffer" behandeln.
-      }
-      breaches.sort();
+      final breaches = parseBreaches(resp.statusCode, resp.body);
+      if (!mounted) return;
       setState(() {
         _result = {
           'email': email,
@@ -82,10 +87,13 @@ class _EmailOsintToolState extends State<EmailOsintTool> {
         };
       });
     } catch (e) {
-      setState(
-          () => _error = 'Abfrage fehlgeschlagen. Bitte erneut versuchen.');
+      debugPrint('E-Mail-Leak-Check: ${e.runtimeType}');
+      if (mounted) {
+        setState(() => _error = 'Quelle gerade nicht erreichbar. Es wurde '
+            'nichts geprüft. Bitte später noch einmal versuchen.');
+      }
     } finally {
-      setState(() => _loading = false);
+      if (mounted) setState(() => _loading = false);
     }
   }
 
@@ -169,7 +177,7 @@ class _EmailOsintToolState extends State<EmailOsintTool> {
                         child: CircularProgressIndicator(
                             strokeWidth: 2, color: Colors.white))
                     : const Icon(Icons.shield_outlined, size: 18),
-                label: const Text('Auf Datenlecks pruefen'),
+                label: const Text('Auf Datenlecks prüfen'),
                 style: ElevatedButton.styleFrom(
                   backgroundColor: _kAccent,
                   foregroundColor: Colors.white,
@@ -181,7 +189,7 @@ class _EmailOsintToolState extends State<EmailOsintTool> {
             ),
           ])),
           const OsintSourceBanner(
-            source: 'Abgleich gegen oeffentlich bekannte Datenlecks ueber '
+            source: 'Abgleich gegen öffentlich bekannte Datenlecks über '
                 'XposedOrNot. Negativ-Ergebnis ist keine Garantie.',
             accent: _kAccent,
             sources: [OsintSource('XposedOrNot', 'https://xposedornot.com')],
@@ -222,7 +230,7 @@ class _EmailOsintToolState extends State<EmailOsintTool> {
                   Expanded(
                     child: Text(
                       'In $count bekannten Datenleck(s) gefunden. '
-                      'Passwoerter dieser Dienste aendern.',
+                      'Passwörter dieser Dienste ändern.',
                       style: const TextStyle(
                           color: _kAccent,
                           fontSize: 14,

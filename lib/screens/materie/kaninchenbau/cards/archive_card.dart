@@ -5,7 +5,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../models/thread.dart';
+import '../services/kb_result.dart';
 import '../widgets/kb_design.dart';
+import '../widgets/kb_result_list.dart';
 
 class ArchiveCard extends StatelessWidget {
   final List<ArchiveDoc> docs;
@@ -34,7 +36,7 @@ class ArchiveCard extends StatelessWidget {
                     fontWeight: FontWeight.bold)),
             const Spacer(),
             if (docs.isNotEmpty)
-              Text('${docs.length}',
+              Text(kbCount(docs),
                   style: TextStyle(
                       color: Colors.white.withValues(alpha: 0.5),
                       fontSize: 11)),
@@ -47,10 +49,13 @@ class ArchiveCard extends StatelessWidget {
           const SizedBox(height: 14),
           if (loading)
             _buildLoading()
-          else if (docs.isEmpty)
-            _buildEmpty()
           else
-            ...docs.take(6).map(_buildDoc),
+            KbResultList(
+              items: docs,
+              first: 6,
+              builder: _buildDoc,
+              empty: _buildEmpty(),
+            ),
         ],
       ),
     );
@@ -111,9 +116,7 @@ class ArchiveCard extends StatelessWidget {
                         style: const TextStyle(
                             color: Colors.white,
                             fontSize: 12,
-                            fontWeight: FontWeight.w600),
-                        maxLines: 2,
-                        overflow: TextOverflow.ellipsis),
+                            fontWeight: FontWeight.w600)),
                     const SizedBox(height: 3),
                     Row(children: [
                       _typeBadge(d.mediatype),
@@ -123,9 +126,7 @@ class ArchiveCard extends StatelessWidget {
                           child: Text(d.creator,
                               style: TextStyle(
                                   color: Colors.white.withValues(alpha: 0.4),
-                                  fontSize: 9),
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis),
+                                  fontSize: 9)),
                         ),
                       ],
                       if (d.date.isNotEmpty) ...[
@@ -142,13 +143,12 @@ class ArchiveCard extends StatelessWidget {
                     ]),
                     if (d.description.isNotEmpty) ...[
                       const SizedBox(height: 3),
-                      Text(d.description,
+                      KbExpandableText(d.description,
                           style: TextStyle(
                               color: Colors.white.withValues(alpha: 0.4),
                               fontSize: 10,
                               height: 1.3),
-                          maxLines: 2,
-                          overflow: TextOverflow.ellipsis),
+                          maxLines: 2),
                     ],
                   ]),
             ),

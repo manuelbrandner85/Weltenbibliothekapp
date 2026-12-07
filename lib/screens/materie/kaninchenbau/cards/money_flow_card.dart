@@ -1,12 +1,16 @@
 /// 💰 GELDFLUSS-CARD — Sankey-ähnliche Flussvisualisierung.
 ///
 /// Zeigt finanzielle Verbindungen rund um das Thema mit Beträgen.
-/// Quelle: Heuristik aus Network + bekannten Pattern (Pfizer, WEF, BlackRock…).
+/// Nur belegte Zahlungen: LittleSis (Spenden, Geschäfte) und USAspending
+/// (US-Staatsaufträge), jede mit Link zur Quelle.
 library;
 
 import 'package:flutter/material.dart';
 import '../models/thread.dart';
+import '../services/kb_result.dart';
 import '../widgets/kb_design.dart';
+import '../widgets/kb_result_list.dart';
+import '../../../../widgets/wb_empty_text.dart';
 
 class MoneyFlowCard extends StatelessWidget {
   final List<MoneyFlow> flows;
@@ -38,7 +42,7 @@ class MoneyFlowCard extends StatelessWidget {
               const Spacer(),
               if (flows.isNotEmpty)
                 Text(
-                  '${flows.length} Verbindungen',
+                  '${kbCount(flows)} Verbindungen',
                   style: TextStyle(
                     color: Colors.white.withValues(alpha: 0.4),
                     fontSize: 11,
@@ -47,18 +51,14 @@ class MoneyFlowCard extends StatelessWidget {
             ],
           ),
           const SizedBox(height: 14),
-          // Glaubwuerdigkeit: Betraege sind heuristisch/illustrativ, nicht belegt.
-          if (!loading && flows.isNotEmpty)
-            KbDesign.estimateBanner(
-              'Betraege sind heuristische Schaetzungen aus Mustern & Netzwerk - '
-              'keine belegten Transaktionsdaten.',
-            ),
           if (loading)
             _buildLoading()
-          else if (flows.isEmpty)
-            _buildEmpty()
           else
-            ...flows.map(_buildFlow),
+            KbResultList(
+              items: flows,
+              builder: _buildFlow,
+              empty: _buildEmpty(),
+            ),
         ],
       ),
     );
@@ -80,9 +80,8 @@ class MoneyFlowCard extends StatelessWidget {
 
   Widget _buildEmpty() => Padding(
         padding: const EdgeInsets.all(20),
-        child: Text(
-          'Keine direkten Geldflüsse rekonstruierbar.\n'
-          'Tipp: Versuche bekannte Org-Namen (Pfizer, WEF, BlackRock).',
+        child: WBEmptyText(
+          'Keine belegten Zahlungen zu diesem Thema gefunden.',
           style: TextStyle(
             color: Colors.white.withValues(alpha: 0.4),
             fontSize: 13,
@@ -92,8 +91,11 @@ class MoneyFlowCard extends StatelessWidget {
       );
 
   Widget _buildFlow(MoneyFlow f) {
-    final amountText = _fmtAmount(f.amountUsd);
-    return Container(
+    final amountText = kbMoney(f.amount, f.currency);
+    return InkWell(
+      onTap: f.url.isEmpty ? null : () => openKbUrl(f.url),
+      borderRadius: BorderRadius.circular(KbDesign.radiusSm),
+      child: Container(
       margin: const EdgeInsets.only(bottom: 10),
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
@@ -172,7 +174,7 @@ class MoneyFlowCard extends StatelessWidget {
           ),
           if (f.purpose != null) ...[
             const SizedBox(height: 6),
-            Text(
+            KbExpandableText(
               f.purpose!,
               style: TextStyle(
                 color: Colors.white.withValues(alpha: 0.6),
@@ -181,15 +183,19 @@ class MoneyFlowCard extends StatelessWidget {
               ),
             ),
           ],
+          if (f.source.isNotEmpty) ...[
+            const SizedBox(height: 6),
+            Text(
+              'Quelle: ${f.source}',
+              style: TextStyle(
+                color: Colors.white.withValues(alpha: 0.6),
+                fontSize: 11,
+              ),
+            ),
+          ],
         ],
       ),
+      ),
     );
-  }
-
-  String _fmtAmount(double usd) {
-    if (usd >= 1e9) return '\$${(usd / 1e9).toStringAsFixed(1)}B';
-    if (usd >= 1e6) return '\$${(usd / 1e6).toStringAsFixed(1)}M';
-    if (usd >= 1e3) return '\$${(usd / 1e3).toStringAsFixed(1)}K';
-    return '\$${usd.toStringAsFixed(0)}';
   }
 }

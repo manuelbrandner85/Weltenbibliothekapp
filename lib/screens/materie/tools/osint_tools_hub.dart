@@ -83,11 +83,11 @@ class _OsintToolsHubState extends State<OsintToolsHub> {
     _DbDef(
       icon: Icons.hub_rounded,
       label: 'Power-Network',
-      sub: 'OpenSanctions + 6 Leaks parallel',
+      sub: 'Sanktionen, Offshore-Leaks, Verbindungen',
       color: const Color(0xFFE53935),
       url: '',
       description:
-          'Eine Suche → 2 Datenbanken parallel: OpenSanctions (EU/UN/OFAC, PEP) + Aleph OCCRP (Panama/Pandora/FinCEN/LuxLeaks/Suisse Secrets/Offshore Leaks). Mit Risk-Score, Watchlist, Detail-Drill-down.',
+          'Eine Suche, drei Quellen: UN-Sanktionsliste, ICIJ Offshore Leaks und LittleSis. Mit Merkliste und Einzelansicht.',
       customScreenBuilder: () => const PowerNetworkExplorerScreen(),
     ),
     _DbDef(
@@ -274,8 +274,7 @@ class _OsintToolsHubState extends State<OsintToolsHub> {
       url: '',
       description:
           'Bewaffnete Konflikte, Proteste und zivile Unruhen weltweit nach Land '
-          'filtern. Daten vom Armed Conflict Location & Event Data Project (ACLED). '
-          'Benoetigt ACLED_ACCESS_TOKEN + ACLED_EMAIL als Wrangler-Secrets.',
+          'filtern. Daten vom Armed Conflict Location & Event Data Project (ACLED).',
       customScreenBuilder: () => const ConflictDatabaseScreen(),
     ),
     _DbDef(
@@ -287,7 +286,7 @@ class _OsintToolsHubState extends State<OsintToolsHub> {
       description:
           'Dokumentierte Internet-Ausfaelle und Traffic-Anomalien nach Land und '
           'Provider. Indikator fuer staatliche Sperren oder grosse Infrastruktur-'
-          'Stoerungen. Benoetigt CLOUDFLARE_RADAR_API_TOKEN als Wrangler-Secret.',
+          'Stoerungen.',
       customScreenBuilder: () => const InternetOutagesScreen(),
     ),
     // ── Gruppe C: Manuelle OSINT-Einzelabfragen ──────────────────────────────

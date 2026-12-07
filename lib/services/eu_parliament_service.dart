@@ -6,7 +6,6 @@
 import 'dart:async';
 import 'dart:convert';
 
-import 'package:flutter/foundation.dart' show kDebugMode, debugPrint;
 import 'package:http/http.dart' as http;
 
 class EuVote {
@@ -37,7 +36,7 @@ class EuVote {
   bool get isAdopted => result.toUpperCase() == 'ADOPTED';
   String get resultLabel => isAdopted
       ? '✅ ANGENOMMEN'
-      : (result.toUpperCase() == 'REJECTED' ? '❌ ABGELEHNT' : '⚖️ $result');
+      : (result.toUpperCase() == 'REJECTED' ? '❌ ABGELEHNT' : (result.isEmpty ? 'OHNE ERGEBNIS' : result));
   String get resultColor => isAdopted
       ? 'green'
       : (result.toUpperCase() == 'REJECTED' ? 'red' : 'amber');
@@ -82,119 +81,122 @@ class EuMep {
   String get fullName => '$firstName $lastName'.trim();
 }
 
+/// Eine Seite der Abstimmungsliste.
+class EuVotePage {
+  final List<EuVote> votes;
+  final int total;
+  final bool hasNext;
+  const EuVotePage({
+    required this.votes,
+    required this.total,
+    required this.hasNext,
+  });
+}
+
+/// Alle Methoden werfen, wenn die Quelle nicht antwortet. Eine leere Liste
+/// heißt: wirklich keine Treffer.
 class EuParliamentService {
-  static const String _base = 'https://howtheyvote.eu/api';
-  static const Duration _timeout = Duration(seconds: 18);
+  static const String _site = 'https://howtheyvote.eu';
+  static const Duration _timeout = Duration(seconds: 25);
 
-  Future<List<EuVote>> getRecentVotes({int limit = 30}) async {
-    try {
-      final uri = Uri.parse('$_base/votes')
-          .replace(queryParameters: {'limit': '$limit'});
-      final res = await http.get(uri,
-          headers: const {'Accept': 'application/json'}).timeout(_timeout);
-      if (res.statusCode != 200) {
-        if (kDebugMode) debugPrint('HowTheyVote ${res.statusCode}');
-        return const [];
-      }
-      final data = jsonDecode(res.body) as Map<String, dynamic>;
-      final results =
-          (data['results'] as List?) ?? (data['data'] as List?) ?? const [];
-      return results.map(_parseVote).whereType<EuVote>().toList();
-    } catch (e) {
-      if (kDebugMode) debugPrint('HowTheyVote votes error: $e');
-      return const [];
+  Future<Map<String, dynamic>> _get(String path,
+      [Map<String, String>? query]) async {
+    final res = await http.get(
+      Uri.parse('$_site/api/$path').replace(queryParameters: query),
+      headers: const {'Accept': 'application/json'},
+    ).timeout(_timeout);
+    if (res.statusCode != 200) {
+      throw http.ClientException('HowTheyVote HTTP ${res.statusCode}');
     }
+    return jsonDecode(utf8.decode(res.bodyBytes)) as Map<String, dynamic>;
   }
 
-  Future<List<EuVote>> searchVotes(String query, {int limit = 20}) async {
-    try {
-      final uri = Uri.parse('$_base/votes')
-          .replace(queryParameters: {'q': query, 'limit': '$limit'});
-      final res = await http.get(uri,
-          headers: const {'Accept': 'application/json'}).timeout(_timeout);
-      if (res.statusCode != 200) return const [];
-      final data = jsonDecode(res.body) as Map<String, dynamic>;
-      final results =
-          (data['results'] as List?) ?? (data['data'] as List?) ?? const [];
-      return results.map(_parseVote).whereType<EuVote>().toList();
-    } catch (e) {
-      if (kDebugMode) debugPrint('HowTheyVote search error: $e');
-      return const [];
-    }
+  /// Neueste Abstimmungen, mit [query] die Suche in den (englischen) Titeln.
+  Future<EuVotePage> getVotes({
+    String query = '',
+    int page = 1,
+    int pageSize = 50,
+  }) async =>
+      parseVotePage(await _get(query.isEmpty ? 'votes' : 'votes/search', {
+        if (query.isNotEmpty) 'q': query,
+        'page': '$page',
+        'page_size': '$pageSize',
+      }));
+
+  /// Abstimmung mit Stimmenzahlen. Die Liste nennt nur das Ergebnis.
+  Future<EuVote> getVoteDetail(int voteId) async =>
+      parseVote(await _get('votes/$voteId'));
+
+  /// Abgeordnete, wie sie in der neuesten Abstimmung geführt werden.
+  Future<List<EuMep>> getMembers() async {
+    final newest = await getVotes(pageSize: 1);
+    if (newest.votes.isEmpty) return const [];
+    return parseMembers(await _get('votes/${newest.votes.first.id}'));
   }
 
-  Future<EuVote?> getVoteDetail(int voteId) async {
-    try {
-      final uri = Uri.parse('$_base/votes/$voteId');
-      final res = await http.get(uri,
-          headers: const {'Accept': 'application/json'}).timeout(_timeout);
-      if (res.statusCode != 200) return null;
-      final data = jsonDecode(res.body) as Map<String, dynamic>;
-      return _parseVote(data);
-    } catch (e) {
-      if (kDebugMode) debugPrint('HowTheyVote detail error: $e');
-      return null;
-    }
-  }
-
-  Future<List<EuMep>> getMembers({int limit = 200}) async {
-    try {
-      final uri = Uri.parse('$_base/members')
-          .replace(queryParameters: {'limit': '$limit'});
-      final res = await http.get(uri,
-          headers: const {'Accept': 'application/json'}).timeout(_timeout);
-      if (res.statusCode != 200) return const [];
-      final data = jsonDecode(res.body) as Map<String, dynamic>;
-      final results =
-          (data['results'] as List?) ?? (data['data'] as List?) ?? const [];
-      return results.map((r) {
-        final m = r as Map<String, dynamic>;
-        final country = (m['country'] as Map?)?.cast<String, dynamic>();
-        final group = (m['group'] as Map?)?.cast<String, dynamic>();
-        return EuMep(
-          id: (m['id'] as num?)?.toInt() ?? 0,
-          firstName: (m['first_name'] as String?) ?? '',
-          lastName: (m['last_name'] as String?) ?? '',
-          country: country?['label'] as String? ?? country?['code'] as String?,
-          group: group?['short_label'] as String? ?? group?['label'] as String?,
-          imageUrl: m['photo_url'] as String?,
-        );
-      }).toList();
-    } catch (e) {
-      if (kDebugMode) debugPrint('HowTheyVote members error: $e');
-      return const [];
-    }
-  }
-
-  EuVote? _parseVote(dynamic raw) {
-    if (raw is! Map<String, dynamic>) return null;
-    DateTime? date;
-    final dateStr = raw['date'] as String? ?? raw['timestamp'] as String?;
-    if (dateStr != null) {
-      try {
-        date = DateTime.parse(dateStr);
-      } catch (e) {
-        if (kDebugMode) debugPrint('eu_parliament_service: silent catch -> $e');
-      }
-    }
-    final stats = (raw['stats'] as Map?)?.cast<String, dynamic>();
-    final categories = ((raw['geo_areas'] as List?) ?? const [])
-        .map((c) => ((c as Map<String, dynamic>)['label'] as String?) ?? '')
-        .where((s) => s.isNotEmpty)
+  static EuVotePage parseVotePage(Map<String, dynamic> data) {
+    final votes = (data['results'] as List)
+        .cast<Map<String, dynamic>>()
+        .map(parseVote)
         .toList();
-    return EuVote(
-      id: (raw['id'] as num?)?.toInt() ?? 0,
-      title: (raw['display_title'] as String?) ??
-          (raw['title'] as String?) ??
-          'Abstimmung',
-      description: raw['description'] as String?,
-      date: date,
-      result: (raw['result'] as String?) ?? 'unknown',
-      forVotes: (stats?['for'] as num?)?.toInt(),
-      againstVotes: (stats?['against'] as num?)?.toInt(),
-      abstainVotes: (stats?['abstention'] as num?)?.toInt(),
-      categories: categories,
-      referenceText: raw['reference'] as String?,
+    return EuVotePage(
+      votes: votes,
+      total: _int(data['total']) ?? votes.length,
+      hasNext: data['has_next'] == true,
     );
   }
+
+  static List<EuMep> parseMembers(Map<String, dynamic> vote) {
+    final out = [
+      for (final v in (vote['member_votes'] as List? ?? const []))
+        if (v is Map && v['member'] is Map) _parseMember(v['member'] as Map),
+    ];
+    out.sort((a, b) => a.lastName.compareTo(b.lastName));
+    return out;
+  }
+
+  static EuMep _parseMember(Map<dynamic, dynamic> m) {
+    final country = m['country'];
+    final group = m['group'];
+    final photo = m['photo_url']?.toString() ?? '';
+    return EuMep(
+      id: _int(m['id']) ?? 0,
+      firstName: m['first_name']?.toString() ?? '',
+      lastName: m['last_name']?.toString() ?? '',
+      country: country is Map ? country['label']?.toString() : null,
+      group: group is Map
+          ? (group['short_label'] ?? group['label'])?.toString()
+          : null,
+      imageUrl: photo.isEmpty
+          ? null
+          : photo.startsWith('/')
+              ? '$_site$photo'
+              : photo,
+    );
+  }
+
+  static EuVote parseVote(Map<String, dynamic> raw) {
+    final stats = raw['stats'];
+    final total = stats is Map ? stats['total'] : null;
+    final counts = total is Map ? total : const <dynamic, dynamic>{};
+    return EuVote(
+      id: _int(raw['id']) ?? 0,
+      title: (raw['display_title'] ?? raw['title'] ?? 'Abstimmung').toString(),
+      description: raw['description']?.toString(),
+      date: DateTime.tryParse((raw['timestamp'] ?? raw['date'] ?? '').toString()),
+      result: raw['result']?.toString() ?? '',
+      forVotes: _int(counts['FOR']),
+      againstVotes: _int(counts['AGAINST']),
+      abstainVotes: _int(counts['ABSTENTION']),
+      categories: [
+        for (final key in const ['topics', 'geo_areas'])
+          for (final c in (raw[key] as List? ?? const []))
+            if (c is Map && c['label'] != null) c['label'].toString(),
+      ],
+      referenceText: raw['reference']?.toString(),
+    );
+  }
+
+  static int? _int(Object? v) =>
+      v is num ? v.toInt() : int.tryParse(v?.toString() ?? '');
 }

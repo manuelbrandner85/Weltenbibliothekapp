@@ -102,13 +102,34 @@ class StudyPaper {
 class StudyAnalystService {
   static const Duration _timeout = Duration(seconds: 18);
 
+  /// Quellen, die bei der letzten Suche nicht geantwortet haben.
+  List<String> failedSources = const [];
+
+  /// Wirft nur, wenn keine Quelle antwortet.
   Future<List<StudyPaper>> search(String query, {int limit = 20}) async {
     final q = query.trim();
     if (q.isEmpty) return const [];
+    failedSources = const [];
+    final failed = <String>[];
+    Object? lastError;
+    Future<List<StudyPaper>> guard(
+        String name, Future<List<StudyPaper>> request) async {
+      try {
+        return await request;
+      } catch (e) {
+        if (kDebugMode) debugPrint('$name: $e');
+        failed.add(name);
+        lastError = e;
+        return const [];
+      }
+    }
+
     final results = await Future.wait([
-      _searchSemantic(q, limit: limit),
-      _searchPubMed(q, limit: limit),
+      guard('Semantic Scholar', _searchSemantic(q, limit: limit)),
+      guard('PubMed', _searchPubMed(q, limit: limit)),
     ]);
+    if (failed.length == results.length) throw lastError!;
+    failedSources = failed;
     final all = [...results[0], ...results[1]];
     // Dedup grob über DOI oder Title-Lowercase
     final seen = <String>{};
@@ -128,7 +149,6 @@ class StudyAnalystService {
   }
 
   Future<List<StudyPaper>> _searchSemantic(String q, {int limit = 20}) async {
-    try {
       final uri =
           Uri.parse('https://api.semanticscholar.org/graph/v1/paper/search')
               .replace(queryParameters: {
@@ -140,8 +160,7 @@ class StudyAnalystService {
       final res = await http.get(uri,
           headers: const {'Accept': 'application/json'}).timeout(_timeout);
       if (res.statusCode != 200) {
-        if (kDebugMode) debugPrint('SemanticScholar ${res.statusCode}');
-        return const [];
+        throw http.ClientException('HTTP ${res.statusCode}', uri);
       }
       final data = jsonDecode(res.body) as Map<String, dynamic>;
       final papers = (data['data'] as List?) ?? const [];
@@ -194,14 +213,9 @@ class StudyAnalystService {
           raw: m,
         );
       }).toList();
-    } catch (e) {
-      if (kDebugMode) debugPrint('SemanticScholar error: $e');
-      return const [];
-    }
   }
 
   Future<List<StudyPaper>> _searchPubMed(String q, {int limit = 20}) async {
-    try {
       // 1. ESearch: get IDs
       final searchUri = Uri.parse(
               'https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi')
@@ -214,7 +228,9 @@ class StudyAnalystService {
       });
       final searchRes = await http.get(searchUri,
           headers: const {'Accept': 'application/json'}).timeout(_timeout);
-      if (searchRes.statusCode != 200) return const [];
+      if (searchRes.statusCode != 200) {
+        throw http.ClientException('HTTP ${searchRes.statusCode}', searchUri);
+      }
       final searchData = jsonDecode(searchRes.body) as Map<String, dynamic>;
       final esr =
           (searchData['esearchresult'] as Map?)?.cast<String, dynamic>();
@@ -231,7 +247,9 @@ class StudyAnalystService {
       });
       final sumRes = await http.get(sumUri,
           headers: const {'Accept': 'application/json'}).timeout(_timeout);
-      if (sumRes.statusCode != 200) return const [];
+      if (sumRes.statusCode != 200) {
+        throw http.ClientException('HTTP ${sumRes.statusCode}', sumUri);
+      }
       final sumData = jsonDecode(sumRes.body) as Map<String, dynamic>;
       final result =
           (sumData['result'] as Map?)?.cast<String, dynamic>() ?? const {};
@@ -284,10 +302,6 @@ class StudyAnalystService {
           })
           .whereType<StudyPaper>()
           .toList();
-    } catch (e) {
-      if (kDebugMode) debugPrint('PubMed error: $e');
-      return const [];
-    }
   }
 
   // Detect study type from text (title + abstract + pubtypes)

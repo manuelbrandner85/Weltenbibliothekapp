@@ -121,7 +121,7 @@ class KeyPerson {
   });
 }
 
-/// EU-Lobbying-Eintrag (LobbyFacts.eu).
+/// Eintrag im Lobbyregister des Deutschen Bundestages.
 class LobbyEntry {
   final String name;
   final String country;
@@ -167,13 +167,13 @@ class Skandal {
   final String url;
   final String domain;
   final String date;
-  final double tone;
+  final double? tone;
   const Skandal({
     required this.title,
     required this.url,
     required this.domain,
     required this.date,
-    required this.tone,
+    this.tone,
   });
 }
 
@@ -181,50 +181,63 @@ class Skandal {
 class NetworkGraph {
   final List<NetworkNode> nodes;
   final List<NetworkEdge> edges;
-  const NetworkGraph({required this.nodes, required this.edges});
+
+  /// Die Quelle hat nicht geantwortet. Das ist kein leeres Netzwerk.
+  final bool failed;
+  const NetworkGraph({
+    required this.nodes,
+    required this.edges,
+    this.failed = false,
+  });
 }
 
 /// Zeitstrahl-Eintrag.
 class TimelineEntry {
   final int year;
+  final String? date; // TT.MM.JJJJ
   final String title;
   final String? sourceUrl;
   const TimelineEntry({
     required this.year,
+    this.date,
     required this.title,
     this.sourceUrl,
   });
 }
 
-/// Quelle mit Glaubwürdigkeits-Score.
+/// Quelle mit Einordnung.
 class SourceItem {
   final String title;
   final String url;
   final String snippet;
   final SourceLens lens; // official | critical | neutral
-  final int credibility; // 0..100
   const SourceItem({
     required this.title,
     required this.url,
     required this.snippet,
     required this.lens,
-    this.credibility = 70,
   });
 }
 
 enum SourceLens { official, critical, neutral }
 
-/// Geldfluss-Eintrag.
+/// Belegte Zahlung mit Quelle.
 class MoneyFlow {
   final String from;
   final String to;
-  final double amountUsd;
+  final double amount;
+  final String currency;
   final String? purpose;
   final int? year;
+  final String source;
+  final String url;
   const MoneyFlow({
     required this.from,
     required this.to,
-    required this.amountUsd,
+    required this.amount,
+    required this.source,
+    required this.url,
+    this.currency = 'USD',
     this.purpose,
     this.year,
   });
@@ -266,12 +279,10 @@ class MediaCompassPoint {
   final String name;
   final double xAxis; // -1 (links) bis +1 (rechts)
   final double yAxis; // -1 (alternativ) bis +1 (Establishment)
-  final int credibility; // 0..100
   const MediaCompassPoint({
     required this.name,
     required this.xAxis,
     required this.yAxis,
-    required this.credibility,
   });
 }
 
@@ -340,7 +351,8 @@ class PowerRelation {
   final String
       relationType; // 'donation', 'board', 'family', 'employment', 'ownership'
   final String description;
-  final int? amount; // bei donations in USD
+  final int? amount; // bei Spenden
+  final String currency;
   final String? url;
   const PowerRelation({
     required this.entity1,
@@ -348,6 +360,7 @@ class PowerRelation {
     required this.relationType,
     required this.description,
     this.amount,
+    this.currency = 'USD',
     this.url,
   });
 }
@@ -592,18 +605,19 @@ class EuVote {
   final String id;
   final String title;
   final String date;
-  final int forCount;
-  final int againstCount;
-  final int abstainCount;
+  // null = die Quelle nennt keine Stimmenzahl.
+  final int? forCount;
+  final int? againstCount;
+  final int? abstainCount;
   final String result;
   final String url;
   const EuVote(
       {required this.id,
       required this.title,
       required this.date,
-      required this.forCount,
-      required this.againstCount,
-      required this.abstainCount,
+      this.forCount,
+      this.againstCount,
+      this.abstainCount,
       required this.result,
       required this.url});
 }

@@ -1,13 +1,16 @@
-/// 🏛️ LOBBYING & EU-EINFLUSS — wer beeinflusst Brüssel?
+/// 🏛️ LOBBYING — wer vertritt Interessen gegenüber dem Bundestag?
 ///
-/// Quelle: LobbyFacts.eu (EU Transparency Register, frei, ohne Key)
+/// Quelle: Lobbyregister des Deutschen Bundestages (frei, ohne Schlüssel)
 library;
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../models/thread.dart';
+import '../services/kb_result.dart';
 import '../widgets/kb_design.dart';
+import '../widgets/kb_result_list.dart';
+import '../../../../widgets/wb_empty_text.dart';
 
 class LobbyingCard extends StatelessWidget {
   final List<LobbyEntry> entries;
@@ -34,7 +37,7 @@ class LobbyingCard extends StatelessWidget {
               const Icon(Icons.attach_money, color: _accent, size: 18),
               const SizedBox(width: 8),
               const Text(
-                'LOBBYING · EU-EINFLUSS',
+                'LOBBYING · BUNDESTAG',
                 style: TextStyle(
                   color: Colors.white70,
                   fontSize: 11,
@@ -45,7 +48,7 @@ class LobbyingCard extends StatelessWidget {
               const Spacer(),
               if (entries.isNotEmpty)
                 Text(
-                  '${entries.length} Akteure',
+                  '${kbCount(entries)} Akteure',
                   style: TextStyle(
                       color: Colors.white.withValues(alpha: 0.5), fontSize: 11),
                 ),
@@ -53,17 +56,19 @@ class LobbyingCard extends StatelessWidget {
           ),
           const SizedBox(height: 4),
           Text(
-            'EU-Transparenzregister · LobbyFacts.eu',
+            'Lobbyregister des Deutschen Bundestages',
             style: TextStyle(
                 color: Colors.white.withValues(alpha: 0.45), fontSize: 11),
           ),
           const SizedBox(height: 14),
           if (loading)
             _buildLoading()
-          else if (entries.isEmpty)
-            _buildEmpty()
           else
-            ...entries.take(8).map(_buildEntry),
+            KbResultList(
+              items: entries,
+              builder: _buildEntry,
+              empty: _buildEmpty(),
+            ),
         ],
       ),
     );
@@ -82,8 +87,8 @@ class LobbyingCard extends StatelessWidget {
 
   Widget _buildEmpty() => Padding(
         padding: const EdgeInsets.all(20),
-        child: Text(
-          'Kein Eintrag im EU-Transparenzregister.',
+        child: WBEmptyText(
+          'Kein Eintrag im Lobbyregister gefunden.',
           style: TextStyle(color: Colors.white.withValues(alpha: 0.4)),
         ),
       );
@@ -122,8 +127,6 @@ class LobbyingCard extends StatelessWidget {
                         fontSize: 13,
                         fontWeight: FontWeight.w700,
                       ),
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
                     ),
                   ),
                   if (e.country.isNotEmpty)
@@ -167,7 +170,7 @@ class LobbyingCard extends StatelessWidget {
                     _stat('Vollzeit', '${e.fullTimeStaff}'),
                   if (e.lobbyists != null)
                     _stat('Lobbyisten', '${e.lobbyists}'),
-                  if (e.meetings != null) _stat('EU-Treffen', '${e.meetings}'),
+                  if (e.meetings != null) _stat('Treffen', '${e.meetings}'),
                 ],
               ),
             ],

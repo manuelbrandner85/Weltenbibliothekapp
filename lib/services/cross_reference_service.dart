@@ -27,6 +27,9 @@ class CrossReferenceResult {
   final int totalCount;
   final Duration searchDuration;
 
+  /// Sources that could not be reached.
+  final int failedSources;
+
   const CrossReferenceResult({
     required this.wikidataEntries,
     required this.wikipediaArticles,
@@ -42,6 +45,7 @@ class CrossReferenceResult {
     required this.openLibraryBooks,
     required this.totalCount,
     required this.searchDuration,
+    this.failedSources = 0,
   });
 
   bool get isEmpty => totalCount == 0;
@@ -55,41 +59,81 @@ class CrossReferenceService {
     final sw = Stopwatch()..start();
     final api = FreeApiService.instance;
 
+    var failed = 0;
     // Alle 12 Quellen parallel anstossen.
-    final results = await Future.wait<dynamic>([
+    final results = await runZoned(
+      () => Future.wait<dynamic>([
       api
-          .fetchWikidataEntries(query, limit: 8)
-          .catchError((_) => <WikidataEntry>[]),
+          .fetchWikidataEntries(query, limit: 20)
+          .catchError((Object _) {
+            failed++;
+            return <WikidataEntry>[];
+          }),
       api
-          .fetchWikipediaArticles(query, limit: 8)
-          .catchError((_) => <WikiSearchEntry>[]),
+          .fetchWikipediaArticles(query, limit: 20)
+          .catchError((Object _) {
+            failed++;
+            return <WikiSearchEntry>[];
+          }),
       api
-          .fetchOpenAlexWorks(query, limit: 8)
-          .catchError((_) => <OpenAlexWork>[]),
+          .fetchOpenAlexWorks(query, limit: 20)
+          .catchError((Object _) {
+            failed++;
+            return <OpenAlexWork>[];
+          }),
       api
-          .fetchPubMedStudies(query, limit: 6)
-          .catchError((_) => <PubMedStudy>[]),
+          .fetchPubMedStudies(query, limit: 20)
+          .catchError((Object _) {
+            failed++;
+            return <PubMedStudy>[];
+          }),
       api
-          .fetchGdeltEvents(query: query, limit: 8)
-          .catchError((_) => <GdeltArticle>[]),
+          .fetchGdeltEvents(query: query, limit: 20)
+          .catchError((Object _) {
+            failed++;
+            return <GdeltArticle>[];
+          }),
       api
-          .fetchGuardianNews(query, limit: 6)
-          .catchError((_) => <GuardianArticle>[]),
+          .fetchGuardianNews(query, limit: 20)
+          .catchError((Object _) {
+            failed++;
+            return <GuardianArticle>[];
+          }),
       api
-          .fetchCrossRefWorks(query, limit: 8)
-          .catchError((_) => <CrossRefWork>[]),
-      api.fetchArxivPapers(query, limit: 6).catchError((_) => <ArxivEntry>[]),
+          .fetchCrossRefWorks(query, limit: 20)
+          .catchError((Object _) {
+            failed++;
+            return <CrossRefWork>[];
+          }),
+      api.fetchArxivPapers(query, limit: 20).catchError((Object _) {
+            failed++;
+            return <ArxivEntry>[];
+          }),
       api
-          .fetchInternetArchiveDocs(query, limit: 6)
-          .catchError((_) => <InternetArchiveDoc>[]),
-      _searchTimeline(query),
+          .fetchInternetArchiveDocs(query, limit: 20)
+          .catchError((Object _) {
+            failed++;
+            return <InternetArchiveDoc>[];
+          }),
+      _searchTimeline(query).catchError((Object _) {
+        failed++;
+        return <TimelineEventV2>[];
+      }),
       api
-          .fetchSemanticScholarPapers(query, limit: 6)
-          .catchError((_) => <SemanticScholarPaper>[]),
+          .fetchSemanticScholarPapers(query, limit: 20)
+          .catchError((Object _) {
+            failed++;
+            return <SemanticScholarPaper>[];
+          }),
       api
-          .fetchOpenLibraryBooks(query, limit: 6)
-          .catchError((_) => <OpenLibraryBook>[]),
-    ]);
+          .fetchOpenLibraryBooks(query, limit: 20)
+          .catchError((Object _) {
+            failed++;
+            return <OpenLibraryBook>[];
+          }),
+    ]),
+      zoneValues: {FreeApiService.onUnreachable: () => failed++},
+    );
 
     sw.stop();
 
@@ -134,6 +178,7 @@ class CrossReferenceService {
       openLibraryBooks: openLibrary,
       totalCount: total,
       searchDuration: sw.elapsed,
+      failedSources: failed,
     );
   }
 
@@ -156,7 +201,7 @@ class CrossReferenceService {
           .toList();
     } catch (e) {
       if (kDebugMode) debugPrint('⚠️ Timeline-Search: $e');
-      return [];
+      rethrow;
     }
   }
 }

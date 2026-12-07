@@ -8,6 +8,7 @@ import 'package:flutter/services.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../models/thread.dart';
 import '../widgets/kb_design.dart';
+import '../widgets/kb_result_list.dart';
 import '../../../../widgets/wb_empty_text.dart';
 
 class FactCheckCard extends StatelessWidget {
@@ -54,10 +55,12 @@ class FactCheckCard extends StatelessWidget {
           const SizedBox(height: 14),
           if (loading)
             _buildLoading()
-          else if (checks.isEmpty)
-            _buildEmpty()
           else
-            ...checks.map((c) => _buildCheck(context, c)),
+            KbResultList(
+              items: checks,
+              builder: (c) => _buildCheck(context, c),
+              empty: _buildEmpty(),
+            ),
         ],
       ),
     );
@@ -140,8 +143,6 @@ class FactCheckCard extends StatelessWidget {
             const SizedBox(height: 6),
             Text(
               c.claim,
-              maxLines: 3,
-              overflow: TextOverflow.ellipsis,
               style: const TextStyle(
                 color: Colors.white,
                 fontSize: 13,

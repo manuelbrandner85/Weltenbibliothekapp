@@ -1,13 +1,15 @@
 /// ⚖️ GERICHTSAKTEN — US-Klagen, Urteile, Schiedsverfahren.
 ///
-/// Quelle: CourtListener API (Read-only, kein Key).
+/// Quelle: CourtListener. Die Daten brauchen einen Zugang, daher Suchlinks.
 library;
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../models/thread.dart';
+import '../services/kb_result.dart';
 import '../widgets/kb_design.dart';
+import '../widgets/kb_result_list.dart';
 import '../../../../widgets/wb_empty_text.dart';
 
 class CourtCasesCard extends StatelessWidget {
@@ -44,7 +46,7 @@ class CourtCasesCard extends StatelessWidget {
               const Spacer(),
               if (cases.isNotEmpty)
                 Text(
-                  '${cases.length} Fälle',
+                  '${kbCount(cases)} Fälle',
                   style: TextStyle(
                     color: Colors.white.withValues(alpha: 0.4),
                     fontSize: 11,
@@ -63,10 +65,12 @@ class CourtCasesCard extends StatelessWidget {
           const SizedBox(height: 14),
           if (loading)
             _buildLoading()
-          else if (cases.isEmpty)
-            _buildEmpty()
           else
-            ...cases.map((c) => _buildCase(context, c)),
+            KbResultList(
+              items: cases,
+              builder: (c) => _buildCase(context, c),
+              empty: _buildEmpty(),
+            ),
         ],
       ),
     );
@@ -116,8 +120,6 @@ class CourtCasesCard extends StatelessWidget {
                 Expanded(
                   child: Text(
                     c.caseName,
-                    maxLines: 2,
-                    overflow: TextOverflow.ellipsis,
                     style: const TextStyle(
                       color: Colors.white,
                       fontSize: 14,
@@ -164,10 +166,8 @@ class CourtCasesCard extends StatelessWidget {
             ),
             if (c.snippet != null && c.snippet!.isNotEmpty) ...[
               const SizedBox(height: 6),
-              Text(
-                c.snippet!,
+              KbExpandableText(c.snippet!,
                 maxLines: 3,
-                overflow: TextOverflow.ellipsis,
                 style: TextStyle(
                   color: Colors.white.withValues(alpha: 0.6),
                   fontSize: 12,

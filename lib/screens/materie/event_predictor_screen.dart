@@ -1,5 +1,5 @@
 // Event-Predictor (R4): 4 Tabs - Klassik (hardcoded Fallback), Live-
-// Indikatoren (GDELT/USGS/DONKI/Guardian), Community-Voting
+// Indikatoren (GDELT/USGS/NOAA/Guardian), Community-Voting
 // (prediction_votes-Tabelle), Archiv (prediction_outcomes verifiziert).
 
 import 'package:flutter/foundation.dart';
@@ -11,6 +11,8 @@ import '../../services/supabase_service.dart';
 
 import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
 import '../../widgets/wb_empty_text.dart';
+import 'kaninchenbau/services/kb_result.dart';
+import 'kaninchenbau/widgets/kb_result_list.dart';
 
 class EventPredictorScreen extends StatefulWidget {
   const EventPredictorScreen({super.key});
@@ -612,10 +614,10 @@ class _LiveIndicatorsTabState extends State<_LiveIndicatorsTab>
   late final TabController _sub;
   final _api = FreeApiService.instance;
 
-  List<GdeltArticle> _gdelt = [];
-  List<Earthquake> _quakes = [];
-  List<DonkiEvent> _donki = [];
-  List<GuardianArticle> _news = [];
+  KbResult<GdeltArticle>? _gdelt;
+  KbResult<Earthquake>? _quakes;
+  KbResult<Map<String, dynamic>>? _flares;
+  KbResult<GuardianArticle>? _news;
   bool _loading = true;
 
   @override
@@ -633,25 +635,37 @@ class _LiveIndicatorsTabState extends State<_LiveIndicatorsTab>
 
   Future<void> _load() async {
     setState(() => _loading = true);
-    final results = await Future.wait<dynamic>([
-      _api
-          .fetchGdeltEvents(query: 'crisis OR election OR conflict')
-          .catchError((_) => <GdeltArticle>[]),
-      _api.fetchEarthquakes(period: 'week').catchError((_) => <Earthquake>[]),
-      _api.fetchDonkiEvents(daysBack: 7).catchError((_) => <DonkiEvent>[]),
-      _api
-          .fetchGuardianNews('forecast', limit: 10)
-          .catchError((_) => <GuardianArticle>[]),
-    ]);
+    final gdelt = guardKb<GdeltArticle>(() async => KbResult(
+        await _api.fetchGdeltEvents(
+            query: '(crisis OR election OR conflict)',
+            limit: 50,
+            strict: true)));
+    final quakes = guardKb<Earthquake>(
+        () async => KbResult(await _api.fetchEarthquakes(strict: true)));
+    final flares = guardKb<Map<String, dynamic>>(() async {
+      final data = await kbGetJson(Uri.parse(
+          'https://services.swpc.noaa.gov/json/goes/primary/xray-flares-7-day.json')) as List;
+      return KbResult(
+          data.whereType<Map<String, dynamic>>().toList().reversed);
+    });
+    final news = guardKb<GuardianArticle>(() async => KbResult(
+        await _api.fetchGuardianNews('forecast', limit: 50, strict: true)));
+    final gdeltResult = await gdelt;
+    final quakeResult = await quakes;
+    final flareResult = await flares;
+    final newsResult = await news;
     if (!mounted) return;
     setState(() {
-      _gdelt = (results[0] as List).cast<GdeltArticle>();
-      _quakes = (results[1] as List).cast<Earthquake>();
-      _donki = (results[2] as List).cast<DonkiEvent>();
-      _news = (results[3] as List).cast<GuardianArticle>();
+      _gdelt = gdeltResult;
+      _quakes = quakeResult;
+      _flares = flareResult;
+      _news = newsResult;
       _loading = false;
     });
   }
+
+  static String _count(KbResult<Object?>? items) =>
+      items == null || items.failed ? '–' : kbCount(items);
 
   @override
   Widget build(BuildContext context) {
@@ -668,10 +682,10 @@ class _LiveIndicatorsTabState extends State<_LiveIndicatorsTab>
             labelStyle:
                 const TextStyle(fontSize: 11, fontWeight: FontWeight.bold),
             tabs: [
-              Tab(text: 'GDELT (${_gdelt.length})'),
-              Tab(text: 'BEBEN (${_quakes.length})'),
-              Tab(text: 'SONNE (${_donki.length})'),
-              Tab(text: 'GUARDIAN (${_news.length})'),
+              Tab(text: 'GDELT (${_count(_gdelt)})'),
+              Tab(text: 'BEBEN (${_count(_quakes)})'),
+              Tab(text: 'SONNE (${_count(_flares)})'),
+              Tab(text: 'GUARDIAN (${_count(_news)})'),
             ],
           ),
         ),
@@ -685,7 +699,7 @@ class _LiveIndicatorsTabState extends State<_LiveIndicatorsTab>
               children: [
                 _gdeltList(),
                 _quakeList(),
-                _donkiList(),
+                _flareList(),
                 _newsList(),
               ],
             ),
@@ -695,31 +709,40 @@ class _LiveIndicatorsTabState extends State<_LiveIndicatorsTab>
     );
   }
 
-  Widget _gdeltList() {
-    if (_gdelt.isEmpty) return _empty('Keine GDELT-Daten.');
-    return ListView.builder(
-      padding: const EdgeInsets.all(12),
-      itemCount: _gdelt.length,
-      itemBuilder: (_, i) {
-        final a = _gdelt[i];
-        return _tile(
+  Widget _list<T>(
+    KbResult<T>? items,
+    String empty,
+    Widget Function(T item) builder,
+  ) =>
+      ListView(
+        padding: const EdgeInsets.all(12),
+        physics: const AlwaysScrollableScrollPhysics(),
+        children: [
+          if (items != null)
+            KbResultList<T>(
+              items: items,
+              first: 20,
+              builder: builder,
+              empty: _empty(empty),
+            ),
+        ],
+      );
+
+  Widget _gdeltList() => _list<GdeltArticle>(
+        _gdelt,
+        'Keine GDELT-Meldungen.',
+        (a) => _tile(
             title: a.title,
             subtitle: '${a.domain} - ${a.seendate}',
             url: a.url,
             icon: Icons.public,
-            color: Colors.orange);
-      },
-    );
-  }
+            color: Colors.orange),
+      );
 
-  Widget _quakeList() {
-    if (_quakes.isEmpty) return _empty('Keine signifikanten Beben.');
-    return ListView.builder(
-      padding: const EdgeInsets.all(12),
-      itemCount: _quakes.length,
-      itemBuilder: (_, i) {
-        final q = _quakes[i];
-        return _tile(
+  Widget _quakeList() => _list<Earthquake>(
+        _quakes,
+        'Keine signifikanten Beben in den letzten 7 Tagen.',
+        (q) => _tile(
             title: '${q.magnitudeLabel} M${q.magnitude.toStringAsFixed(1)}',
             subtitle:
                 '${q.place} - ${q.time.toIso8601String().substring(0, 16)}',
@@ -729,46 +752,34 @@ class _LiveIndicatorsTabState extends State<_LiveIndicatorsTab>
                 ? Colors.red
                 : q.magnitude >= 6
                     ? Colors.orange
-                    : Colors.yellow);
-      },
-    );
-  }
+                    : Colors.yellow),
+      );
 
-  Widget _donkiList() {
-    if (_donki.isEmpty) return _empty('Keine Weltraumwetter-Events.');
-    return ListView.builder(
-      padding: const EdgeInsets.all(12),
-      itemCount: _donki.length,
-      itemBuilder: (_, i) {
-        final e = _donki[i];
-        return _tile(
-            title: e.activityId ?? 'Solar Event',
-            subtitle: '${e.startTime ?? ""} - ${e.instruments.join(", ")}',
-            url: e.link,
+  Widget _flareList() => _list<Map<String, dynamic>>(
+        _flares,
+        'Keine Sonneneruptionen in den letzten 7 Tagen.',
+        (f) => _tile(
+            title: 'Sonneneruption Klasse ${f['max_class'] ?? 'unbekannt'}',
+            subtitle: '${kbText(f['begin_time']).replaceFirst('T', ' ')}'
+                ' - NOAA GOES-${f['satellite'] ?? ''}',
+            url: 'https://www.swpc.noaa.gov/products/goes-x-ray-flux',
             icon: Icons.wb_sunny,
-            color: Colors.amber);
-      },
-    );
-  }
+            color: Colors.amber),
+      );
 
-  Widget _newsList() {
-    if (_news.isEmpty) return _empty('Keine Guardian-Artikel.');
-    return ListView.builder(
-      padding: const EdgeInsets.all(12),
-      itemCount: _news.length,
-      itemBuilder: (_, i) {
-        final a = _news[i];
-        final date = a.webPublicationDate;
-        return _tile(
+  Widget _newsList() => _list<GuardianArticle>(
+        _news,
+        'Keine Guardian-Artikel.',
+        (a) => _tile(
             title: a.webTitle,
-            subtitle:
-                '${a.sectionName ?? ""} - ${date != null && date.length >= 10 ? date.substring(0, 10) : ""}',
+            subtitle: [
+              a.sectionName ?? '',
+              kbDay(DateTime.tryParse(a.webPublicationDate ?? '')),
+            ].where((t) => t.isNotEmpty).join(' - '),
             url: a.webUrl,
             icon: Icons.article,
-            color: Colors.cyan);
-      },
-    );
-  }
+            color: Colors.cyan),
+      );
 
   Widget _tile({
     required String title,
@@ -891,7 +902,7 @@ class _CommunityVotingTabState extends State<_CommunityVotingTab> {
                           color: Colors.white.withValues(alpha: 0.5),
                           fontSize: 14)),
                   const SizedBox(height: 6),
-                  Text('Stimme im Klassik-Tab fuer eine Vorhersage ab.',
+                  Text('Stimme im Klassik-Tab für eine Vorhersage ab.',
                       style: TextStyle(
                           color: Colors.white.withValues(alpha: 0.4),
                           fontSize: 12)),

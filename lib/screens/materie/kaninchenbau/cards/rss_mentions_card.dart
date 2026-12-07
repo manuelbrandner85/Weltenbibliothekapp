@@ -8,7 +8,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../models/thread.dart';
+import '../services/kb_result.dart';
 import '../widgets/kb_design.dart';
+import '../widgets/kb_result_list.dart';
 
 class RssMentionsCard extends StatelessWidget {
   final List<RssItem> items;
@@ -44,7 +46,7 @@ class RssMentionsCard extends StatelessWidget {
               const Spacer(),
               if (items.isNotEmpty)
                 Text(
-                  '${items.length} Artikel',
+                  '${kbCount(items)} Artikel',
                   style: TextStyle(
                     color: Colors.white.withValues(alpha: 0.4),
                     fontSize: 11,
@@ -54,7 +56,7 @@ class RssMentionsCard extends StatelessWidget {
           ),
           const SizedBox(height: 4),
           Text(
-            'Live-RSS aus 11 Quellen — Spiegel/FAZ/Tichy/NDS/RT/Reuters/...',
+            'Live-Nachrichten aus 11 Quellen, von Tagesschau bis NachDenkSeiten',
             style: TextStyle(
               color: Colors.white.withValues(alpha: 0.45),
               fontSize: 11,
@@ -63,10 +65,13 @@ class RssMentionsCard extends StatelessWidget {
           const SizedBox(height: 14),
           if (loading)
             _buildLoading()
-          else if (items.isEmpty)
-            _buildEmpty()
           else
-            ...items.take(15).map((i) => _buildItem(context, i)),
+            KbResultList(
+              items: items,
+              first: 15,
+              builder: (i) => _buildItem(context, i),
+              empty: _buildEmpty(),
+            ),
         ],
       ),
     );
@@ -155,8 +160,6 @@ class RssMentionsCard extends StatelessWidget {
             const SizedBox(height: 4),
             Text(
               i.title,
-              maxLines: 2,
-              overflow: TextOverflow.ellipsis,
               style: const TextStyle(
                 color: Colors.white,
                 fontSize: 13,

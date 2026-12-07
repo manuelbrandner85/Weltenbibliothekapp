@@ -301,8 +301,16 @@ class _CrossReferenceScreenState extends State<CrossReferenceScreen> {
     }
     final r = _result!;
     if (r.isEmpty) {
-      return const Center(
-        child: Text('Keine Treffer.', style: TextStyle(color: Colors.white60)),
+      return Center(
+        child: Text(
+          r.failedSources > 0
+              ? 'Keine Treffer. ${r.failedSources} von 12 Quellen sind gerade '
+                  'nicht erreichbar.
+Bitte später noch einmal suchen.'
+              : 'Keine Treffer.',
+          textAlign: TextAlign.center,
+          style: const TextStyle(color: Colors.white60),
+        ),
       );
     }
     return ListView(
@@ -310,7 +318,8 @@ class _CrossReferenceScreenState extends State<CrossReferenceScreen> {
         Padding(
           padding: const EdgeInsets.symmetric(vertical: 6),
           child: Text(
-            '${r.totalCount} Treffer in ${r.searchDuration.inMilliseconds} ms aus 12 Quellen',
+            '${r.totalCount} Treffer aus ${12 - r.failedSources} Quellen'
+            '${r.failedSources > 0 ? ' (${r.failedSources} gerade nicht erreichbar)' : ''}',
             style: const TextStyle(color: Colors.white60, fontSize: 12),
           ),
         ),

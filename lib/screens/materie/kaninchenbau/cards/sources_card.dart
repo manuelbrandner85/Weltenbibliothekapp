@@ -5,8 +5,10 @@ import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../models/thread.dart';
 import '../widgets/kb_design.dart';
+import '../widgets/kb_result_list.dart';
 import '../../../../models/favorite.dart';
 import '../../../../widgets/favorite_button.dart';
+import '../../../../widgets/wb_empty_text.dart';
 
 class SourcesCard extends StatefulWidget {
   final List<SourceItem> sources;
@@ -57,7 +59,17 @@ class _SourcesCardState extends State<SourcesCard> {
               child: CircularProgressIndicator(strokeWidth: 2),
             ))
           else
-            ..._filteredSources().map((s) => _SourceTile(item: s)),
+            KbResultList(
+              items: _filteredSources(),
+              builder: (s) => _SourceTile(item: s),
+              empty: Padding(
+                padding: const EdgeInsets.all(20),
+                child: WBEmptyText(
+                  'Keine Quellen gefunden.',
+                  style: TextStyle(color: Colors.white.withValues(alpha: 0.6)),
+                ),
+              ),
+            ),
         ],
       ),
     );
@@ -65,7 +77,7 @@ class _SourcesCardState extends State<SourcesCard> {
 
   List<SourceItem> _filteredSources() {
     final bias = _bias;
-    return widget.sources.where((s) {
+    final filtered = widget.sources.where((s) {
       switch (s.lens) {
         case SourceLens.official:
           return bias < 0.66;
@@ -75,6 +87,8 @@ class _SourcesCardState extends State<SourcesCard> {
           return true;
       }
     }).toList();
+    // Ungefiltert bleiben Hinweise und "Erneut versuchen" der Quelle erhalten.
+    return filtered.length == widget.sources.length ? widget.sources : filtered;
   }
 
   Widget _buildBiasSlider() {
@@ -179,22 +193,6 @@ class _SourceTile extends StatelessWidget {
                     ),
                   ),
                   const Spacer(),
-                  Icon(
-                    item.credibility >= 80
-                        ? Icons.verified
-                        : Icons.info_outlined,
-                    size: 13,
-                    color: _credColor(item.credibility),
-                  ),
-                  const SizedBox(width: 4),
-                  Text(
-                    '${item.credibility}',
-                    style: TextStyle(
-                      color: _credColor(item.credibility),
-                      fontSize: 11,
-                      fontWeight: FontWeight.bold,
-                    ),
-                  ),
                   // M1: Quelle als Lesezeichen speichern
                   FavoriteButton(
                     itemId: 'kb_source_${item.url}',
@@ -254,11 +252,5 @@ class _SourceTile extends StatelessWidget {
       case SourceLens.neutral:
         return 'NEUTRAL';
     }
-  }
-
-  Color _credColor(int v) {
-    if (v >= 80) return KbDesign.credGold;
-    if (v >= 60) return KbDesign.credSilver;
-    return KbDesign.credAlert;
   }
 }

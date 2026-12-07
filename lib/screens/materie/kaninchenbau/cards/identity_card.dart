@@ -4,17 +4,22 @@ library;
 import 'package:flutter/material.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import '../widgets/kb_design.dart';
+import '../widgets/kb_result_list.dart';
 
 class IdentityCard extends StatelessWidget {
   final String topic;
   final Map<String, dynamic>? data;
   final bool loading;
+  final bool failed;
+  final VoidCallback? onRetry;
 
   const IdentityCard({
     super.key,
     required this.topic,
     required this.data,
     required this.loading,
+    this.failed = false,
+    this.onRetry,
   });
 
   @override
@@ -136,13 +141,16 @@ class IdentityCard extends StatelessWidget {
               ),
             ),
             const SizedBox(height: 6),
-            Text(
-              'Keine Wikidata-Treffer — andere Quellen werden geladen.',
-              style: TextStyle(
-                color: Colors.white.withValues(alpha: 0.45),
-                fontSize: 13,
+            if (failed)
+              KbUnavailable(onRetry: onRetry)
+            else
+              Text(
+                'Kein Eintrag in Wikipedia oder Wikidata gefunden.',
+                style: TextStyle(
+                  color: Colors.white.withValues(alpha: 0.6),
+                  fontSize: 13,
+                ),
               ),
-            ),
           ],
         ),
       );

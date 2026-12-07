@@ -7,7 +7,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../models/thread.dart';
+import '../services/kb_result.dart';
 import '../widgets/kb_design.dart';
+import '../widgets/kb_result_list.dart';
 
 class OpenSanctionsCard extends StatelessWidget {
   final List<SanctionResult> results;
@@ -37,7 +39,7 @@ class OpenSanctionsCard extends StatelessWidget {
                     fontWeight: FontWeight.bold)),
             const Spacer(),
             if (results.isNotEmpty)
-              Text('${results.length} Treffer',
+              Text('${kbCount(results)} Treffer',
                   style: TextStyle(
                       color: Colors.white.withValues(alpha: 0.5),
                       fontSize: 11)),
@@ -49,10 +51,12 @@ class OpenSanctionsCard extends StatelessWidget {
           const SizedBox(height: 14),
           if (loading)
             _buildLoading()
-          else if (results.isEmpty)
-            _buildEmpty()
           else
-            ...results.take(8).map(_buildResult),
+            KbResultList(
+              items: results,
+              builder: _buildResult,
+              empty: _buildEmpty(),
+            ),
         ],
       ),
     );
@@ -104,9 +108,7 @@ class OpenSanctionsCard extends StatelessWidget {
                     style: const TextStyle(
                         color: Colors.white,
                         fontSize: 13,
-                        fontWeight: FontWeight.w700),
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis),
+                        fontWeight: FontWeight.w700)),
               ),
               _schemaBadge(r.schema),
             ]),
@@ -126,9 +128,7 @@ class OpenSanctionsCard extends StatelessWidget {
               const SizedBox(height: 4),
               Text('Quellen: ${r.datasets.take(3).join(', ')}',
                   style: TextStyle(
-                      color: Colors.white.withValues(alpha: 0.35), fontSize: 9),
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis),
+                      color: Colors.white.withValues(alpha: 0.35), fontSize: 9)),
             ],
           ]),
         ),

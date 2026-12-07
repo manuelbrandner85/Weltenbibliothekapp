@@ -1,8 +1,7 @@
-// 🔗 POWER-NETWORK-EXPLORER · OpenSanctions + Aleph + ICIJ kombiniert
+// POWER-NETWORK-EXPLORER
 //
-// Statt 3 separate WebView-Suchen: eine unified Suche über alle 3
-// Datenbanken parallel. Risk-Score, Source-Badges, Detail-Sheet,
-// Watch-List (lokal, alarmiert wenn Entity in neuer Liste auftaucht).
+// Eine Suche über UN-Sanktionsliste, ICIJ Offshore Leaks und LittleSis, mit
+// Detailansicht und lokaler Merkliste.
 
 import 'dart:async';
 import 'dart:math' as math;
@@ -19,6 +18,8 @@ import '../../../widgets/cinematic/wb_ambient_particles.dart';
 import '../../../widgets/cinematic/wb_glass_app_bar.dart';
 import '../../../widgets/cinematic/wb_vignette.dart';
 import '../../../utils/wb_error_text.dart';
+import '../kaninchenbau/services/kb_result.dart';
+import '../kaninchenbau/widgets/kb_result_list.dart';
 
 class PowerNetworkExplorerScreen extends StatefulWidget {
   const PowerNetworkExplorerScreen({super.key});
@@ -47,12 +48,12 @@ class _PowerNetworkExplorerScreenState extends State<PowerNetworkExplorerScreen>
   final _searchCtrl = TextEditingController();
   final _service = PowerNetworkService();
 
-  List<PowerNetworkHit> _results = [];
+  Map<String, KbResult<PowerNetworkHit>> _results = const {};
   bool _loading = false;
   String? _error;
   String _query = '';
   Set<String> _watchlist = {};
-  String _filterSource = 'all'; // all | opensanctions | aleph
+  String _filterSource = 'all'; // all oder Schlüssel aus _results
 
   late final AnimationController _ambientCtrl;
 
@@ -106,7 +107,7 @@ class _PowerNetworkExplorerScreenState extends State<PowerNetworkExplorerScreen>
       _query = q;
     });
     try {
-      final hits = await _service.search(q, limit: 25);
+      final hits = await _service.search(q);
       if (mounted) {
         setState(() {
           _results = hits;
@@ -121,11 +122,6 @@ class _PowerNetworkExplorerScreenState extends State<PowerNetworkExplorerScreen>
         });
       }
     }
-  }
-
-  List<PowerNetworkHit> get _filtered {
-    if (_filterSource == 'all') return _results;
-    return _results.where((h) => h.source == _filterSource).toList();
   }
 
   Future<void> _openExternal(String url) async {
@@ -158,8 +154,6 @@ class _PowerNetworkExplorerScreenState extends State<PowerNetworkExplorerScreen>
   }
 
   Widget _detailContent(PowerNetworkHit h, ScrollController scroll) {
-    final props =
-        (h.raw['properties'] as Map?)?.cast<String, dynamic>() ?? const {};
     final isWatched = _watchlist.contains('${h.id}|${h.name}');
     return ListView(
       controller: scroll,
@@ -175,7 +169,7 @@ class _PowerNetworkExplorerScreenState extends State<PowerNetworkExplorerScreen>
         ),
         const SizedBox(height: 14),
         Row(children: [
-          _riskBadge(h.riskScore, big: true),
+          _sourceIcon(h, size: 26),
           const SizedBox(width: 10),
           Expanded(
             child: Text(h.name,
@@ -185,23 +179,15 @@ class _PowerNetworkExplorerScreenState extends State<PowerNetworkExplorerScreen>
                     fontWeight: FontWeight.bold)),
           ),
         ]),
-        if (h.alias != null) ...[
-          const SizedBox(height: 4),
-          Text('aka ${h.alias}',
-              style: const TextStyle(
-                  color: Colors.white60,
-                  fontSize: 12,
-                  fontStyle: FontStyle.italic)),
-        ],
         const SizedBox(height: 10),
         Wrap(spacing: 6, runSpacing: 6, children: [
           _chip(h.sourceLabel, _accent),
           if (h.schema != null) _chip(h.schema!, Colors.white24),
-          if (h.country != null) _chip('🌍 ${h.country}', Colors.cyan),
+          if (h.country != null) _chip(h.country!, Colors.cyan),
           ...h.tags.map((t) => _chip(t, _primary)),
         ]),
         const SizedBox(height: 16),
-        if (props.isNotEmpty) ...[
+        if (h.details.isNotEmpty) ...[
           const Text('DETAILS',
               style: TextStyle(
                   color: _gold,
@@ -209,22 +195,7 @@ class _PowerNetworkExplorerScreenState extends State<PowerNetworkExplorerScreen>
                   letterSpacing: 2,
                   fontWeight: FontWeight.w700)),
           const SizedBox(height: 6),
-          ...props.entries
-              .where((e) {
-                final v = e.value;
-                return v != null &&
-                    !['id', 'caption', 'topics'].contains(e.key) &&
-                    (v is List ? v.isNotEmpty : v.toString().trim().isNotEmpty);
-              })
-              .take(20)
-              .map((e) {
-                final v = e.value;
-                final str = v is List ? v.join(', ') : v.toString();
-                if (str.length > 200) {
-                  return _kv(e.key, '${str.substring(0, 200)}…');
-                }
-                return _kv(e.key, str);
-              }),
+          ...h.details.entries.map((e) => _kv(e.key, e.value)),
         ],
         const SizedBox(height: 18),
         Row(children: [
@@ -285,30 +256,14 @@ class _PowerNetworkExplorerScreenState extends State<PowerNetworkExplorerScreen>
                 color: color, fontSize: 10, fontWeight: FontWeight.bold)),
       );
 
-  Widget _riskBadge(double risk, {bool big = false}) {
-    final percent = (risk * 100).round();
-    final color = risk >= 0.8
-        ? Colors.red
-        : risk >= 0.5
-            ? Colors.orange
-            : risk > 0.2
-                ? Colors.amber
-                : Colors.greenAccent;
-    return Container(
-      padding:
-          EdgeInsets.symmetric(horizontal: big ? 12 : 8, vertical: big ? 6 : 3),
-      decoration: BoxDecoration(
-        color: color.withValues(alpha: 0.2),
-        borderRadius: BorderRadius.circular(big ? 12 : 8),
-        border: Border.all(color: color.withValues(alpha: 0.5)),
-      ),
-      child: Text('$percent%',
-          style: TextStyle(
-              color: color,
-              fontSize: big ? 16 : 11,
-              fontWeight: FontWeight.bold)),
-    );
-  }
+  Widget _sourceIcon(PowerNetworkHit h, {double size = 20}) => Icon(
+      switch (h.source) {
+        'sanctions' => Icons.gavel_rounded,
+        'offshore' => Icons.folder_zip_rounded,
+        _ => Icons.hub_rounded,
+      },
+      color: h.source == 'sanctions' ? _primary : _accent,
+      size: size);
 
   @override
   Widget build(BuildContext context) {
@@ -425,7 +380,7 @@ class _PowerNetworkExplorerScreenState extends State<PowerNetworkExplorerScreen>
                           onPressed: () {
                             _searchCtrl.clear();
                             setState(() {
-                              _results = [];
+                              _results = const {};
                               _query = '';
                             });
                           },
@@ -450,8 +405,8 @@ class _PowerNetworkExplorerScreenState extends State<PowerNetworkExplorerScreen>
                       : const Icon(Icons.travel_explore_rounded, size: 18),
                   label: Text(
                       _loading
-                          ? 'Durchsuche 2 Datenbanken…'
-                          : 'IN 2 DATENBANKEN SUCHEN',
+                          ? 'Durchsuche 3 Quellen…'
+                          : 'IN 3 QUELLEN SUCHEN',
                       style: const TextStyle(
                           fontWeight: FontWeight.bold, letterSpacing: 1.5)),
                   style: ElevatedButton.styleFrom(
@@ -463,7 +418,7 @@ class _PowerNetworkExplorerScreenState extends State<PowerNetworkExplorerScreen>
               ),
               const SizedBox(height: 4),
               const Text(
-                'OpenSanctions · Aleph OCCRP (Panama/Pandora/FinCEN/LuxLeaks/Suisse)',
+                'UN-Sanktionsliste · ICIJ Offshore Leaks · LittleSis',
                 style: TextStyle(color: Colors.white38, fontSize: 10),
                 textAlign: TextAlign.center,
               ),
@@ -474,25 +429,23 @@ class _PowerNetworkExplorerScreenState extends State<PowerNetworkExplorerScreen>
     );
   }
 
-  Widget _filterRow() {
-    final all = _results.length;
-    final os = _results.where((h) => h.source == 'opensanctions').length;
-    final aleph = _results.where((h) => h.source == 'aleph').length;
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(14, 4, 14, 4),
-      child: SizedBox(
-        height: 36,
-        child: ListView(
-          scrollDirection: Axis.horizontal,
-          children: [
-            _filterPill('Alle · $all', 'all'),
-            _filterPill('🚨 Sanktionen · $os', 'opensanctions'),
-            _filterPill('📂 Leaks · $aleph', 'aleph'),
-          ],
+  Widget _filterRow() => Padding(
+        padding: const EdgeInsets.fromLTRB(14, 4, 14, 4),
+        child: SizedBox(
+          height: 36,
+          child: ListView(
+            scrollDirection: Axis.horizontal,
+            children: [
+              _filterPill('Alle', 'all'),
+              for (final e in _results.entries)
+                _filterPill(
+                    '${PowerNetworkService.labels[e.key]} · '
+                    '${e.value.failed ? '–' : kbCount(e.value)}',
+                    e.key),
+            ],
+          ),
         ),
-      ),
-    );
-  }
+      );
 
   Widget _filterPill(String label, String value) {
     final sel = _filterSource == value;
@@ -532,18 +485,34 @@ class _PowerNetworkExplorerScreenState extends State<PowerNetworkExplorerScreen>
     if (_results.isEmpty && _query.isEmpty) {
       return _emptyState();
     }
-    if (_filtered.isEmpty) {
-      return Center(
-          child: Text(
-              _query.isEmpty
-                  ? 'Suche nach einer Entität.'
-                  : 'Keine Treffer für "$_query" in dieser Quelle.',
-              style: const TextStyle(color: Colors.white54, fontSize: 13)));
-    }
-    return ListView.builder(
+    return ListView(
       padding: const EdgeInsets.fromLTRB(12, 4, 12, 24),
-      itemCount: _filtered.length,
-      itemBuilder: (_, i) => _hitCard(_filtered[i]),
+      children: [
+        for (final e in _results.entries)
+          if (_filterSource == 'all' || _filterSource == e.key) ...[
+            Padding(
+              padding: const EdgeInsets.fromLTRB(4, 10, 4, 8),
+              child: Text(PowerNetworkService.labels[e.key] ?? e.key,
+                  style: const TextStyle(
+                      color: _gold, fontSize: 13, fontWeight: FontWeight.w700)),
+            ),
+            KbResultList<PowerNetworkHit>(
+              key: ValueKey(e.key),
+              items: e.value,
+              builder: _hitCard,
+              empty: Text('Keine Treffer für "$_query" in dieser Quelle.',
+                  style: const TextStyle(color: Colors.white54, fontSize: 13)),
+            ),
+          ],
+        const Padding(
+          padding: EdgeInsets.fromLTRB(4, 14, 4, 0),
+          child: Text(
+            'Ein Eintrag ist kein Schuldnachweis. Gleiche Namen können '
+            'verschiedene Personen oder Firmen meinen.',
+            style: TextStyle(color: Colors.white54, fontSize: 12),
+          ),
+        ),
+      ],
     );
   }
 
@@ -562,7 +531,7 @@ class _PowerNetworkExplorerScreenState extends State<PowerNetworkExplorerScreen>
                   fontWeight: FontWeight.w600)),
           const SizedBox(height: 4),
           const Text(
-              'Alle Treffer aus OpenSanctions + 6 Leak-Datenbanken parallel',
+              'UN-Sanktionsliste, ICIJ Offshore Leaks und LittleSis in einer Suche',
               style: TextStyle(
                   color: Colors.white38,
                   fontSize: 12,
@@ -608,7 +577,7 @@ class _PowerNetworkExplorerScreenState extends State<PowerNetworkExplorerScreen>
               color: Colors.white.withValues(alpha: 0.04),
               borderRadius: BorderRadius.circular(14),
               border: Border.all(
-                color: h.riskScore >= 0.8
+                color: h.source == 'sanctions'
                     ? _primary.withValues(alpha: 0.6)
                     : Colors.white12,
               ),
@@ -616,7 +585,7 @@ class _PowerNetworkExplorerScreenState extends State<PowerNetworkExplorerScreen>
             child:
                 Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                _riskBadge(h.riskScore),
+                _sourceIcon(h),
                 const SizedBox(width: 10),
                 Expanded(
                   child: Column(
@@ -627,7 +596,7 @@ class _PowerNetworkExplorerScreenState extends State<PowerNetworkExplorerScreen>
                                 color: Colors.white,
                                 fontSize: 14,
                                 fontWeight: FontWeight.bold),
-                            maxLines: 2,
+                            maxLines: 4,
                             overflow: TextOverflow.ellipsis),
                         if (h.country != null || h.schema != null) ...[
                           const SizedBox(height: 2),
@@ -649,7 +618,7 @@ class _PowerNetworkExplorerScreenState extends State<PowerNetworkExplorerScreen>
                     spacing: 4,
                     runSpacing: 4,
                     children:
-                        h.tags.take(4).map((t) => _chip(t, _primary)).toList()),
+                        h.tags.map((t) => _chip(t, _primary)).toList()),
               ],
               const SizedBox(height: 4),
               Text(h.sourceLabel,
@@ -711,7 +680,9 @@ class _PowerNetworkExplorerScreenState extends State<PowerNetworkExplorerScreen>
                   border: Border.all(color: Colors.white12),
                 ),
                 child: Row(children: [
-                  Icon(id.startsWith('os:') ? Icons.gavel : Icons.folder_zip,
+                  Icon(
+                      id.startsWith('os:') || id.startsWith('un:')
+                          ? Icons.gavel : Icons.folder_zip,
                       color: _accent, size: 16),
                   const SizedBox(width: 8),
                   Expanded(

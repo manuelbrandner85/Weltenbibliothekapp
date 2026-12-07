@@ -8,7 +8,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../models/thread.dart';
+import '../services/kb_result.dart';
 import '../widgets/kb_design.dart';
+import '../widgets/kb_result_list.dart';
 import '../../../../widgets/wb_empty_text.dart';
 
 class DocumentsCard extends StatelessWidget {
@@ -41,7 +43,7 @@ class DocumentsCard extends StatelessWidget {
               const Spacer(),
               if (docs.isNotEmpty)
                 Text(
-                  '${docs.length} Quellen',
+                  '${kbCount(docs)} Quellen',
                   style: TextStyle(
                     color: Colors.white.withValues(alpha: 0.4),
                     fontSize: 11,
@@ -60,10 +62,12 @@ class DocumentsCard extends StatelessWidget {
           const SizedBox(height: 14),
           if (loading)
             _buildLoading()
-          else if (docs.isEmpty)
-            _buildEmpty()
           else
-            ...docs.map((d) => _buildDoc(context, d)),
+            KbResultList(
+              items: docs,
+              builder: (d) => _buildDoc(context, d),
+              empty: _buildEmpty(),
+            ),
         ],
       ),
     );
@@ -129,8 +133,6 @@ class DocumentsCard extends StatelessWidget {
             const SizedBox(height: 6),
             Text(
               d.title,
-              maxLines: 2,
-              overflow: TextOverflow.ellipsis,
               style: const TextStyle(
                 color: Colors.white,
                 fontSize: 14,
@@ -140,10 +142,8 @@ class DocumentsCard extends StatelessWidget {
             ),
             if (d.snippet != null && d.snippet!.isNotEmpty) ...[
               const SizedBox(height: 6),
-              Text(
-                d.snippet!,
+              KbExpandableText(d.snippet!,
                 maxLines: 2,
-                overflow: TextOverflow.ellipsis,
                 style: TextStyle(
                   color: Colors.white.withValues(alpha: 0.55),
                   fontSize: 12,

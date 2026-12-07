@@ -6,9 +6,7 @@ import 'package:flutter/foundation.dart' show kDebugMode, debugPrint;
 
 /// 🔬 IMAGE ANALYSIS SERVICE v2.0
 ///
-/// Nutzt echte kostenlose KI-APIs für Bildanalyse:
-///
-/// 1. Hugging Face Inference API (kostenlos, kein API-Key nötig für viele Modelle)
+/// 1. Hugging Face Inference API (nur mit eigenem Token)
 ///    - microsoft/resnet-50 → Bildklassifikation
 ///    - umm-maybe/AI-image-detector → KI-Bild-Erkennung
 ///    - Salesforce/blip-image-captioning-base → Bildbeschreibung
@@ -16,17 +14,15 @@ import 'package:flutter/foundation.dart' show kDebugMode, debugPrint;
 ///
 /// 2. Cloudflare AI Worker (falls konfiguriert) → Analyse-Proxy
 ///
-/// 3. Lokale EXIF + Byte-Analyse als Fallback
+/// 3. Lokale EXIF + Byte-Analyse, läuft immer
 class ImageAnalysisService {
   static const String _hfApiBase =
-      'https://api-inference.huggingface.co/models';
+      'https://router.huggingface.co/hf-inference/models';
 
-  // Hugging Face Free Token (public, nur für Rate-Limiting)
-  // Ohne Token: 30 req/min (ausreichend für gelegentliche Nutzung)
-  // Mit eigenem kostenlosen HF Token: höhere Rate möglich
+  // Ohne Token bleibt es bei der lokalen Analyse.
   static const String _hfToken = String.fromEnvironment(
     'HF_TOKEN',
-    defaultValue: '', // Leer = public, funktioniert trotzdem
+    defaultValue: '',
   );
 
   static Map<String, String> get _hfHeaders => {
@@ -52,7 +48,6 @@ class ImageAnalysisService {
     String aiSource = 'lokal';
 
     try {
-      // Versuche Hugging Face API (kein API-Key nötig)
       aiResults = await _analyzeWithHuggingFace(imageBytes);
       aiSuccess = aiResults['success'] == true;
       if (aiSuccess) aiSource = 'Hugging Face AI';
@@ -76,6 +71,7 @@ class ImageAnalysisService {
 
   static Future<Map<String, dynamic>> _analyzeWithHuggingFace(
       Uint8List imageBytes) async {
+    if (_hfToken.isEmpty) return {'success': false};
     final base64Image = base64Encode(imageBytes);
 
     // Parallele Anfragen an mehrere kostenlose HF-Modelle
@@ -538,7 +534,8 @@ class ImageAnalysisService {
         tests['caption'] = captionData;
       }
     } else {
-      warnings.add('⚠️ KI-API nicht verfügbar – nur lokale Analyse');
+      warnings.add('KI-Erkennung nicht verfügbar, nur lokale Analyse. '
+          'KI-generierte Bilder werden so nicht erkannt.');
     }
 
     // ── Gesamturteil ─────────────────────
@@ -546,10 +543,13 @@ class ImageAnalysisService {
     int confidence;
 
     if (manipulationScore == 0) {
-      verdict = 'AUTHENTISCH';
+      verdict =
+          isAIGenerated == null ? 'KEINE AUFFÄLLIGKEITEN' : 'AUTHENTISCH';
       confidence = aiResults != null ? 90 : 65;
     } else if (manipulationScore < 20) {
-      verdict = 'ÜBERWIEGEND AUTHENTISCH';
+      verdict = isAIGenerated == null
+          ? 'GERINGE AUFFÄLLIGKEITEN'
+          : 'ÜBERWIEGEND AUTHENTISCH';
       confidence = 75;
     } else if (manipulationScore < 40) {
       verdict = 'VERDÄCHTIG';

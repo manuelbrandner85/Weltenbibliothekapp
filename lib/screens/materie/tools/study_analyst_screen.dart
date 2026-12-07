@@ -19,6 +19,7 @@ import 'package:url_launcher/url_launcher.dart';
 import '../../../config/api_config.dart';
 import '../../../services/study_analyst_service.dart';
 import '../../../theme/wb_cinematic_tokens.dart';
+import '../../../utils/wb_error_text.dart';
 import '../../../widgets/cinematic/wb_ambient_particles.dart';
 import '../../../widgets/cinematic/wb_glass_app_bar.dart';
 import '../../../widgets/cinematic/wb_vignette.dart';
@@ -131,7 +132,7 @@ class _StudyAnalystScreenState extends State<StudyAnalystScreen>
       _query = q;
     });
     try {
-      final hits = await _service.search(q, limit: 20);
+      final hits = await _service.search(q, limit: 50);
       if (mounted) {
         setState(() {
           _results = hits;
@@ -141,7 +142,7 @@ class _StudyAnalystScreenState extends State<StudyAnalystScreen>
     } catch (e) {
       if (mounted) {
         setState(() {
-          _error = '$e';
+          _error = 'Studienquellen gerade nicht erreichbar. ${wbErrorText(e)}';
           _loading = false;
         });
       }
@@ -312,7 +313,6 @@ class _StudyAnalystScreenState extends State<StudyAnalystScreen>
                       spacing: 4,
                       runSpacing: 4,
                       children: p.fields
-                          .take(5)
                           .map((f) => _chip(f, Colors.white24))
                           .toList()),
                 ],
@@ -697,22 +697,42 @@ class _StudyAnalystScreenState extends State<StudyAnalystScreen>
       return Center(
           child: Padding(
         padding: const EdgeInsets.all(24),
-        child: Text(_error!,
-            style: const TextStyle(color: Colors.redAccent, fontSize: 13),
-            textAlign: TextAlign.center),
+        child: Column(mainAxisSize: MainAxisSize.min, children: [
+          Text(_error!,
+              style: const TextStyle(color: Colors.redAccent, fontSize: 13),
+              textAlign: TextAlign.center),
+          TextButton(
+              onPressed: _search, child: const Text('Erneut versuchen')),
+        ]),
       ));
     }
     if (_results.isEmpty && _query.isEmpty) return _emptyState();
-    if (_filtered.isEmpty) {
-      return Center(
-          child: Text('Keine Studien in diesem Filter.',
-              style: const TextStyle(color: Colors.white54, fontSize: 13)));
-    }
-    return ListView.builder(
-      padding: const EdgeInsets.fromLTRB(12, 4, 12, 24),
-      itemCount: _filtered.length,
-      itemBuilder: (_, i) => _paperCard(_filtered[i]),
-    );
+    final failed = _service.failedSources;
+    return Column(children: [
+      if (failed.isNotEmpty)
+        Wrap(
+          crossAxisAlignment: WrapCrossAlignment.center,
+          alignment: WrapAlignment.center,
+          children: [
+            Text('Gerade nicht erreichbar: ${failed.join(', ')}',
+                style: const TextStyle(color: Color(0xFFFFB74D), fontSize: 12)),
+            TextButton(
+                onPressed: _loading ? null : _search,
+                child: const Text('Erneut versuchen')),
+          ],
+        ),
+      Expanded(
+        child: _filtered.isEmpty
+            ? const Center(
+                child: Text('Keine Studien gefunden.',
+                    style: TextStyle(color: Colors.white54, fontSize: 13)))
+            : ListView.builder(
+                padding: const EdgeInsets.fromLTRB(12, 4, 12, 24),
+                itemCount: _filtered.length,
+                itemBuilder: (_, i) => _paperCard(_filtered[i]),
+              ),
+      ),
+    ]);
   }
 
   Widget _emptyState() {

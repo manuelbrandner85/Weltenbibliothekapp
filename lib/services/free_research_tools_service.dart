@@ -19,8 +19,7 @@ import 'package:http/http.dart' as http;
 ///10. NewsAPI.org (kostenlos)  – Aktuelle Nachrichten (100 req/day free tier)
 
 class FreeResearchToolsService {
-  static const String _userAgent =
-      'Weltenbibliothek/5.28 (manuelbrandner85@github)';
+  static const String _userAgent = 'Weltenbibliothek/5.28';
   static const Duration _timeout = Duration(seconds: 15);
 
   // ─────────────────────────────────────────────

@@ -6,7 +6,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../models/thread.dart';
+import '../services/kb_result.dart';
 import '../widgets/kb_design.dart';
+import '../widgets/kb_result_list.dart';
 import 'network_card.dart';
 import '../../../../widgets/wb_empty_text.dart';
 
@@ -122,13 +124,13 @@ class _OcNetworkCardState extends State<OcNetworkCard> {
           if (items.length > 1) _modeToggle(),
           if (items.isNotEmpty) ...[
             const SizedBox(width: 6),
-            Text('${items.length}',
+            Text(kbCount(items),
                 style: TextStyle(
                     color: Colors.white.withValues(alpha: 0.5), fontSize: 11)),
           ],
         ]),
         const SizedBox(height: 4),
-        Text('OpenCorporates · Wer sitzt in welchem Vorstand?',
+        Text('LittleSis · Wer sitzt in welchem Vorstand?',
             style: TextStyle(
                 color: Colors.white.withValues(alpha: 0.45), fontSize: 11)),
         const SizedBox(height: 14),
@@ -158,14 +160,17 @@ class _OcNetworkCardState extends State<OcNetworkCard> {
                       height: 28,
                       child: CircularProgressIndicator(
                           color: _accent, strokeWidth: 2))))
-        else if (items.isEmpty)
-          Padding(
+        else
+          KbResultList(
+            items: items,
+            first: 10,
+            builder: _buildItem,
+            empty: Padding(
               padding: const EdgeInsets.all(20),
               child: WBEmptyText(
                   'Keine Vorstands-Verflechtungen zum Thema gefunden.',
-                  style: TextStyle(color: Colors.white.withValues(alpha: 0.4))))
-        else
-          ...items.take(10).map(_buildItem),
+                  style: TextStyle(color: Colors.white.withValues(alpha: 0.4)))),
+          ),
       ]),
     );
   }
@@ -239,9 +244,7 @@ class _OcNetworkCardState extends State<OcNetworkCard> {
                       style: const TextStyle(
                           color: Colors.white,
                           fontSize: 12,
-                          fontWeight: FontWeight.w600),
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis)),
+                          fontWeight: FontWeight.w600))),
             ]),
             const SizedBox(height: 6),
             Wrap(spacing: 6, runSpacing: 4, children: [
@@ -256,16 +259,12 @@ class _OcNetworkCardState extends State<OcNetworkCard> {
                         style: const TextStyle(
                             color: _accent,
                             fontSize: 9,
-                            fontWeight: FontWeight.w700),
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis)),
+                            fontWeight: FontWeight.w700))),
               if (o.companyName.isNotEmpty)
                 Text('@ ${o.companyName}',
                     style: TextStyle(
                         color: Colors.white.withValues(alpha: 0.55),
-                        fontSize: 10),
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis),
+                        fontSize: 10)),
               if (o.startDate.isNotEmpty)
                 Text(
                     'seit ${o.startDate.length > 10 ? o.startDate.substring(0, 10) : o.startDate}',

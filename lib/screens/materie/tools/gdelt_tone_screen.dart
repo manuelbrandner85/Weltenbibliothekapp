@@ -1,16 +1,17 @@
 import 'dart:convert';
 import 'package:flutter/material.dart';
-import 'package:http/http.dart' as http;
 import 'package:url_launcher/url_launcher.dart';
 import '../../../theme/wb_cinematic_tokens.dart';
 import '../../../widgets/cinematic/wb_glass_app_bar.dart';
 import '../../../widgets/materie/osint_source_banner.dart';
+import '../kaninchenbau/services/kb_result.dart';
+import '../kaninchenbau/widgets/kb_result_list.dart';
 import '../../../utils/osint_result_share.dart';
 
 // ─────────────────────────────────────────────────────────────────────────────
-// R-X2 — GDELT Medien-Tonalitaet
+// R-X2 — GDELT Medien-Tonalität
 // Weltweite Nachrichten-Ereignisse zu einem Thema, plus durchschnittliche
-// Tonalitaet (positiv/negativ). Quelle: GDELT 2.0 Doc API, kostenlos ohne Key.
+// Tonalität (positiv/negativ). Quelle: GDELT 2.0 Doc API, kostenlos ohne Key.
 // ─────────────────────────────────────────────────────────────────────────────
 
 const _kBg = Color(0xFF0D0000);
@@ -32,6 +33,8 @@ class _GdeltToneScreenState extends State<GdeltToneScreen> {
   bool _loading = false;
   String? _error;
   double? _avgTone;
+  String? _toneNote;
+  int _run = 0;
   List<Map<String, dynamic>> _articles = [];
 
   @override
@@ -40,74 +43,93 @@ class _GdeltToneScreenState extends State<GdeltToneScreen> {
     super.dispose();
   }
 
+  /// null = GDELT lehnt den Begriff als zu kurz oder zu allgemein ab.
+  Future<Map<String, dynamic>?> _gdelt(String query, String mode) async {
+    final uri = Uri.parse('https://api.gdeltproject.org/api/v2/doc/doc'
+        '?query=${Uri.encodeQueryComponent(query)}&mode=$mode&format=json');
+    final body = (await kbGetText(uri, seconds: 25)).trim();
+    if (body.contains(RegExp('too (short|common|long)'))) return null;
+    return jsonDecode(body) as Map<String, dynamic>;
+  }
+
   Future<void> _search() async {
     final q = _queryCtrl.text.trim();
     if (q.isEmpty) return;
+    final run = ++_run;
+    bool current() => mounted && run == _run;
     setState(() {
       _loading = true;
       _error = null;
       _articles = [];
       _avgTone = null;
+      _toneNote = null;
     });
     try {
-      final enc = Uri.encodeQueryComponent(q);
-      final artUri = Uri.parse(
-          'https://api.gdeltproject.org/api/v2/doc/doc?query=$enc&mode=ArtList&format=json&maxrecords=30&sort=DateDesc');
-      final toneUri = Uri.parse(
-          'https://api.gdeltproject.org/api/v2/doc/doc?query=$enc&mode=ToneChart&format=json');
-      final resp = await Future.wait([
-        http.get(artUri).timeout(const Duration(seconds: 25)),
-        http.get(toneUri).timeout(const Duration(seconds: 25)),
-      ]);
-
-      final articles = <Map<String, dynamic>>[];
-      if (resp[0].statusCode == 200 && resp[0].body.trim().startsWith('{')) {
-        final data = jsonDecode(resp[0].body) as Map<String, dynamic>;
-        for (final a in (data['articles'] as List?) ?? const []) {
-          if (a is Map) articles.add(Map<String, dynamic>.from(a));
+      final data = await _gdelt(q, 'ArtList&maxrecords=250&sort=DateDesc');
+      if (!current()) return;
+      final articles = [
+        for (final a in (data?['articles'] as List? ?? const []))
+          if (a is Map) Map<String, dynamic>.from(a),
+      ];
+      setState(() {
+        _loading = false;
+        _articles = articles;
+        if (data == null) {
+          _error = 'Der Begriff ist zu kurz oder zu allgemein. Bitte genauer '
+              'eingeben.';
+        } else if (articles.isEmpty) {
+          _error = 'Keine Treffer. Anderes Stichwort versuchen.';
+        } else {
+          _toneNote = 'Tonalität wird ermittelt …';
         }
-      }
-
-      double? avg;
-      if (resp[1].statusCode == 200 && resp[1].body.trim().startsWith('{')) {
-        final data = jsonDecode(resp[1].body) as Map<String, dynamic>;
-        final bins = (data['tonechart'] as List?) ?? const [];
-        double sum = 0, count = 0;
-        for (final b in bins) {
-          if (b is! Map) continue;
-          final bin = (b['bin'] as num?)?.toDouble();
-          final c = (b['count'] as num?)?.toDouble();
-          if (bin != null && c != null) {
-            sum += bin * c;
-            count += c;
-          }
-        }
-        if (count > 0) avg = sum / count;
-      }
-
-      if (!mounted) return;
-      if (articles.isEmpty) {
-        setState(() => _error = 'Keine Treffer. Anderes Stichwort versuchen.');
-      } else {
+      });
+      if (articles.isEmpty) return;
+    } catch (e) {
+      debugPrint('GDELT: $e');
+      if (current()) {
         setState(() {
-          _articles = articles;
-          _avgTone = avg;
+          _loading = false;
+          _error = 'Quelle gerade nicht erreichbar. Bitte in einer Minute '
+              'erneut versuchen.';
         });
       }
-    } catch (_) {
-      if (mounted)
-        setState(
-            () => _error = 'Abfrage fehlgeschlagen. Bitte erneut versuchen.');
-    } finally {
-      if (mounted) setState(() => _loading = false);
+      return;
     }
+
+    // GDELT erlaubt eine Anfrage alle fünf Sekunden.
+    await Future<void>.delayed(const Duration(seconds: 6));
+    if (!current()) return;
+    double? avg;
+    try {
+      final bins = (await _gdelt(q, 'ToneChart'))?['tonechart'] as List?;
+      double sum = 0, count = 0;
+      for (final b in (bins ?? const []).whereType<Map>()) {
+        final bin = (b['bin'] as num?)?.toDouble();
+        final c = (b['count'] as num?)?.toDouble();
+        if (bin != null && c != null) {
+          sum += bin * c;
+          count += c;
+        }
+      }
+      if (count > 0) avg = sum / count;
+    } catch (e) {
+      debugPrint('GDELT Tonalität: $e');
+    }
+    if (!current()) return;
+    setState(() {
+      _avgTone = avg;
+      _toneNote = avg == null
+          ? 'Die Tonalität ist gerade nicht abrufbar. Bitte später erneut '
+              'analysieren.'
+          : null;
+    });
   }
 
   Map<String, dynamic>? get _shareResult {
     if (_articles.isEmpty) return null;
     return {
       'Thema': _queryCtrl.text.trim(),
-      'Durchschnitts-Tonalitaet':
+      'Durchschnitts-Tonalität':
           _avgTone != null ? _avgTone!.toStringAsFixed(2) : 'n/a',
       'Bewertung': _toneLabel(_avgTone),
       'Artikel-Anzahl': _articles.length,
@@ -160,13 +182,13 @@ class _GdeltToneScreenState extends State<GdeltToneScreen> {
         titleWidget: Row(children: const [
           Icon(Icons.insights_rounded, color: _kAccent, size: 22),
           SizedBox(width: 8),
-          Text('Medien-Tonalitaet',
+          Text('Medien-Tonalität',
               style: TextStyle(color: _kText, fontWeight: FontWeight.bold)),
         ]),
         actions: [
           OsintResultShare.actionButton(
             context,
-            toolName: 'GDELT-Tonalitaet',
+            toolName: 'GDELT-Tonalität',
             query: _queryCtrl.text,
             result: _shareResult,
             color: _kAccent,
@@ -227,9 +249,9 @@ class _GdeltToneScreenState extends State<GdeltToneScreen> {
             ),
           ])),
           const OsintSourceBanner(
-            source: 'Weltweite Nachrichten und ihre Tonalitaet aus der GDELT-'
-                'Datenbank (ueberwacht Medien in 100+ Sprachen in Echtzeit). '
-                'Tonalitaet von negativ bis positiv gemittelt.',
+            source: 'Weltweite Nachrichten und ihre Tonalität aus der GDELT-'
+                'Datenbank (überwacht Medien in 100+ Sprachen in Echtzeit). '
+                'Tonalität von negativ bis positiv gemittelt.',
             accent: _kAccent,
             sources: [
               OsintSource('GDELT Project', 'https://www.gdeltproject.org')
@@ -246,7 +268,7 @@ class _GdeltToneScreenState extends State<GdeltToneScreen> {
           if (_avgTone != null)
             _card(
                 Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              const Text('DURCHSCHNITTS-TONALITAET',
+              const Text('DURCHSCHNITTS-TONALITÄT',
                   style: TextStyle(
                       color: _kMuted,
                       fontSize: 10,
@@ -278,7 +300,16 @@ class _GdeltToneScreenState extends State<GdeltToneScreen> {
               const Text('Skala: -10 (sehr negativ) bis +10 (sehr positiv)',
                   style: TextStyle(color: _kMuted, fontSize: 11)),
             ])),
-          for (final a in _articles) _articleCard(a),
+          if (_toneNote != null)
+            _card(Text(_toneNote!,
+                style: const TextStyle(color: _kMuted, fontSize: 13))),
+          if (_articles.isNotEmpty)
+            KbResultList<Map<String, dynamic>>(
+              items: _articles,
+              first: 30,
+              builder: _articleCard,
+              empty: const SizedBox.shrink(),
+            ),
         ]),
       ),
     );

@@ -7,6 +7,8 @@ library;
 import 'package:flutter/material.dart';
 import '../models/thread.dart';
 import '../widgets/kb_design.dart';
+import '../widgets/kb_result_list.dart';
+import '../../../../widgets/wb_empty_text.dart';
 
 class GlobalImpactCard extends StatelessWidget {
   final List<GlobalImpact> impacts;
@@ -54,18 +56,20 @@ class GlobalImpactCard extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 14),
-          // Glaubwuerdigkeit: Sentiment ist eine Stichwort-Heuristik, kein NLP.
           if (!loading && impacts.isNotEmpty)
             KbDesign.estimateBanner(
-              'Sentiment wird per Stichwort-Heuristik geschaetzt - '
-              'nur grobe Tendenz, keine belegte Analyse.',
+              'Gezählt werden die neuesten Berichte (höchstens 250) nach '
+              'Herkunftsland des Mediums. Die Stimmung ist nur grob aus '
+              'Stichwörtern in den Titeln geschätzt.',
             ),
           if (loading)
             _buildLoading()
-          else if (impacts.isEmpty)
-            _buildEmpty()
           else
-            ...impacts.map((i) => _buildRow(i, maxMentions)),
+            KbResultList(
+              items: impacts,
+              builder: (i) => _buildRow(i, maxMentions),
+              empty: _buildEmpty(),
+            ),
         ],
       ),
     );
@@ -87,7 +91,7 @@ class GlobalImpactCard extends StatelessWidget {
 
   Widget _buildEmpty() => Padding(
         padding: const EdgeInsets.all(20),
-        child: Text(
+        child: WBEmptyText(
           'Keine internationalen Berichte zu diesem Thema gefunden.',
           style: TextStyle(color: Colors.white.withValues(alpha: 0.4)),
         ),

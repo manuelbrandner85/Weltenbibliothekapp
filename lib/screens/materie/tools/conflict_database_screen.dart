@@ -4,6 +4,7 @@ import 'package:http/http.dart' as http;
 import '../../../config/api_config.dart';
 import '../../../widgets/cinematic/wb_glass_app_bar.dart';
 import '../../../widgets/materie/osint_source_banner.dart';
+import '../kaninchenbau/widgets/kb_result_list.dart';
 
 import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
 // ─────────────────────────────────────────────────────────────────────────────
@@ -50,9 +51,9 @@ class _ConflictDatabaseScreenState extends State<ConflictDatabaseScreen> {
   String _country = 'Ukraine';
   bool _loading = false;
   bool _keyMissing = false;
-  String? _error;
+  bool _failed = false;
+  String _source = '';
   List<Map<String, dynamic>> _events = [];
-  int _total = 0;
 
   @override
   void initState() {
@@ -63,34 +64,36 @@ class _ConflictDatabaseScreenState extends State<ConflictDatabaseScreen> {
   Future<void> _load() async {
     setState(() {
       _loading = true;
-      _error = null;
+      _failed = false;
       _keyMissing = false;
     });
+    final country = _country;
     try {
       final uri = Uri.parse(
-          '${ApiConfig.workerUrl}/api/intel/conflict?country=${Uri.encodeComponent(_country)}&limit=50');
-      final resp = await http.get(uri).timeout(const Duration(seconds: 20));
+          '${ApiConfig.workerUrl}/api/intel/conflict?country=${Uri.encodeComponent(country)}&limit=100');
+      final resp = await http.get(uri).timeout(const Duration(seconds: 30));
       if (resp.statusCode != 200) throw Exception('HTTP ${resp.statusCode}');
       final data = jsonDecode(resp.body) as Map<String, dynamic>;
+      // Inzwischen wurde ein anderes Land gewählt.
+      if (!mounted || country != _country) return;
       if (data['key_missing'] == true) {
         if (mounted) setState(() => _keyMissing = true);
         return;
       }
-      final list = (data['events'] as List?) ?? const [];
-      if (!mounted) return;
+      if (data['unavailable'] == true) throw Exception(data['error']);
+      final list = data['events'] as List;
       setState(() {
         _events = list
             .whereType<Map>()
             .map((e) => Map<String, dynamic>.from(e))
             .toList();
-        _total = data['count'] as int? ?? _events.length;
+        _source = data['source']?.toString() ?? 'ACLED';
       });
-    } catch (_) {
-      if (mounted)
-        setState(
-            () => _error = 'Abruf fehlgeschlagen. Bitte erneut versuchen.');
+    } catch (e) {
+      debugPrint('Konflikte: $e');
+      if (mounted && country == _country) setState(() => _failed = true);
     } finally {
-      if (mounted) setState(() => _loading = false);
+      if (mounted && country == _country) setState(() => _loading = false);
     }
   }
 
@@ -161,11 +164,14 @@ class _ConflictDatabaseScreenState extends State<ConflictDatabaseScreen> {
             ),
           ])),
           const OsintSourceBanner(
-            source: 'Bewaffnete Konflikte, Proteste und Unruhen aus dem '
-                'Armed Conflict Location & Event Data Project (ACLED). '
-                'Echtzeitdaten von akademischen Analysten weltweit.',
+            source: 'Bewaffnete Konflikte, Proteste und Unruhen. Ohne '
+                'ACLED-Zugang stehen hier aktuelle Nachrichten der letzten '
+                '7 Tage, grob nach Stichwörtern sortiert.',
             accent: _kAccent,
-            sources: [OsintSource('ACLED', 'https://acleddata.com')],
+            sources: [
+              OsintSource('ACLED', 'https://acleddata.com'),
+              OsintSource('GDELT', 'https://www.gdeltproject.org'),
+            ],
           ),
           if (_keyMissing)
             _card(
@@ -181,8 +187,8 @@ class _ConflictDatabaseScreenState extends State<ConflictDatabaseScreen> {
               ]),
               const SizedBox(height: 8),
               const Text(
-                'Fuer diese Funktion werden kostenlose ACLED-Researcher-Keys '
-                'benoetigt. Setze ACLED_ACCESS_TOKEN und ACLED_EMAIL als '
+                'Für diese Funktion werden kostenlose ACLED-Researcher-Keys '
+                'benötigt. Setze ACLED_ACCESS_TOKEN und ACLED_EMAIL als '
                 'Wrangler-Secrets:\n\n'
                 'npx wrangler secret put ACLED_ACCESS_TOKEN\n'
                 'npx wrangler secret put ACLED_EMAIL\n\n'
@@ -195,22 +201,22 @@ class _ConflictDatabaseScreenState extends State<ConflictDatabaseScreen> {
               padding: EdgeInsets.symmetric(vertical: 48),
               child: WBLoading(world: WBWorld.materie),
             )
-          else if (_error != null)
-            _card(Row(children: [
-              const Icon(Icons.error_outline, color: _kAccent, size: 18),
-              const SizedBox(width: 8),
-              Expanded(
-                  child: Text(_error!,
-                      style: const TextStyle(color: _kAccent, fontSize: 13))),
-            ]))
+          else if (_failed)
+            _card(KbUnavailable(onRetry: _load))
           else ...[
-            if (_total > 0)
+            if (_events.isNotEmpty)
               Padding(
                 padding: const EdgeInsets.only(bottom: 8, left: 2),
-                child: Text('$_total Ereignisse gefunden (letzte 50)',
+                child: Text('${_events.length} Meldungen · Quelle: $_source',
                     style: const TextStyle(color: _kMuted, fontSize: 12)),
               ),
-            ..._events.map(_eventCard),
+            KbResultList(
+              items: _events,
+              first: 20,
+              builder: _eventCard,
+              empty: _card(const Text('Keine Meldungen für dieses Land.',
+                  style: TextStyle(color: _kMuted, fontSize: 13))),
+            ),
           ],
         ]),
       ),
@@ -235,6 +241,7 @@ class _ConflictDatabaseScreenState extends State<ConflictDatabaseScreen> {
     final date = (e['event_date'] ?? '').toString();
     final fat = e['fatalities']?.toString() ?? '0';
     final notes = (e['notes'] ?? '').toString();
+    final url = (e['url'] ?? '').toString();
     final c = _typeColor(type);
     return _card(
         Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -275,11 +282,17 @@ class _ConflictDatabaseScreenState extends State<ConflictDatabaseScreen> {
       ]),
       if (notes.isNotEmpty) ...[
         const SizedBox(height: 6),
-        Text(
-          notes.length > 200 ? '${notes.substring(0, 200)}...' : notes,
+        KbExpandableText(
+          notes,
           style: const TextStyle(color: _kMuted, fontSize: 12, height: 1.4),
         ),
       ],
+      if (url.isNotEmpty)
+        TextButton.icon(
+          onPressed: () => openKbUrl(url),
+          icon: const Icon(Icons.open_in_new, size: 14),
+          label: const Text('Bericht öffnen'),
+        ),
     ]));
   }
 }

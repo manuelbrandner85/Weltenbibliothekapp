@@ -2,8 +2,7 @@
 //
 // Statt nur Link auf europarl.europa.eu: tatsächlich lesbarer Live-Feed der
 // letzten Plenar-Votes mit Result + Stimmen-Verteilung, MEP-Liste mit Country/
-// Group-Filter, und persönlicher "Werte-Match"-Modus (markiere Votes mit
-// 👍/👎 → App berechnet welche Fraktionen am häufigsten so abgestimmt haben).
+// Group-Filter, und eigene 👍/👎-Markierungen, die auf dem Gerät bleiben.
 
 import 'dart:convert';
 import 'package:flutter/foundation.dart' show kDebugMode, debugPrint;
@@ -23,6 +22,7 @@ import '../../../widgets/cinematic/wb_vignette.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
 import '../../../widgets/wb/wb_emoji_icon.dart';
 import '../../../widgets/wb_empty_text.dart';
+import '../kaninchenbau/widgets/kb_result_list.dart';
 
 class EuParliamentTrackerScreen extends StatefulWidget {
   const EuParliamentTrackerScreen({super.key});
@@ -52,7 +52,15 @@ class _EuParliamentTrackerScreenState extends State<EuParliamentTrackerScreen>
 
   List<EuVote> _votes = [];
   bool _loading = true;
-  String? _error;
+  bool _failed = false;
+  bool _moreFailed = false;
+  bool _loadingMore = false;
+  bool _hasNext = false;
+  int _total = 0;
+  int _page = 1;
+  String _query = '';
+  int _request = 0;
+  final Set<int> _loadingCounts = {};
   String _filter = 'all'; // all | adopted | rejected
   // Vote-Alignments (voteId → +1 für 'yes' | -1 für 'no' | 0 für unmarked)
   Map<int, int> _alignments = {};
@@ -60,6 +68,7 @@ class _EuParliamentTrackerScreenState extends State<EuParliamentTrackerScreen>
   int _tab = 0; // 0 = Votes, 1 = MEPs
   List<EuMep> _meps = [];
   bool _loadingMeps = false;
+  bool _mepsFailed = false;
   String _mepCountryFilter = 'all';
 
   @override
@@ -69,7 +78,7 @@ class _EuParliamentTrackerScreenState extends State<EuParliamentTrackerScreen>
         AnimationController(vsync: this, duration: const Duration(seconds: 13))
           ..repeat();
     _loadAlignments();
-    _loadRecentVotes();
+    _loadVotes();
   }
 
   @override
@@ -101,72 +110,99 @@ class _EuParliamentTrackerScreenState extends State<EuParliamentTrackerScreen>
         jsonEncode(_alignments.map((k, v) => MapEntry(k.toString(), v))));
   }
 
-  Future<void> _loadRecentVotes() async {
+  Future<void> _loadVotes() async {
+    final request = ++_request;
     setState(() {
       _loading = true;
-      _error = null;
+      _loadingMore = false;
+      _failed = _moreFailed = false;
     });
+    EuVotePage? result;
     try {
-      final votes = await _service.getRecentVotes(limit: 50);
-      if (mounted) {
-        setState(() {
-          _votes = votes;
-          _loading = false;
-        });
-      }
+      result = await _service.getVotes(query: _query);
     } catch (e) {
-      if (mounted) {
-        setState(() {
-          _error = '$e';
-          _loading = false;
-        });
-      }
+      debugPrint('EU-Abstimmungen: $e');
     }
+    if (!mounted || request != _request) return;
+    setState(() {
+      _loading = false;
+      _failed = result == null;
+      _votes = result?.votes ?? [];
+      _total = result?.total ?? 0;
+      _hasNext = result?.hasNext ?? false;
+      _page = 1;
+    });
   }
 
-  Future<void> _searchVotes() async {
-    final q = _searchCtrl.text.trim();
-    if (q.isEmpty) {
-      _loadRecentVotes();
-      return;
-    }
-    HapticFeedback.mediumImpact();
-    setState(() {
-      _loading = true;
-      _error = null;
-    });
+  Future<void> _loadMore() async {
+    final request = _request;
+    setState(() => _loadingMore = true);
+    EuVotePage? result;
     try {
-      final votes = await _service.searchVotes(q, limit: 30);
-      if (mounted) {
-        setState(() {
-          _votes = votes;
-          _loading = false;
-        });
-      }
+      result = await _service.getVotes(query: _query, page: _page + 1);
     } catch (e) {
-      if (mounted) {
-        setState(() {
-          _error = '$e';
-          _loading = false;
-        });
+      debugPrint('EU-Abstimmungen: $e');
+    }
+    if (!mounted || request != _request) return;
+    setState(() {
+      _loadingMore = false;
+      _moreFailed = result == null;
+      if (result == null) return;
+      _votes = [..._votes, ...result.votes];
+      _hasNext = result.hasNext;
+      _page++;
+    });
+  }
+
+  void _searchVotes() {
+    HapticFeedback.mediumImpact();
+    _query = _searchCtrl.text.trim();
+    _loadVotes();
+  }
+
+  /// Die Liste nennt nur das Ergebnis, die Stimmenzahlen stehen im Detail.
+  Future<void> _loadCounts(EuVote v) async {
+    setState(() => _loadingCounts.add(v.id));
+    EuVote? detail;
+    try {
+      detail = await _service.getVoteDetail(v.id);
+    } catch (e) {
+      debugPrint('EU-Stimmen: $e');
+    }
+    if (!mounted) return;
+    setState(() {
+      _loadingCounts.remove(v.id);
+      if (detail != null) {
+        _votes = [for (final o in _votes) o.id == v.id ? detail : o];
       }
+    });
+    if (detail?.total == null) {
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+        content: Text(detail == null
+            ? 'Quelle gerade nicht erreichbar. Bitte noch einmal versuchen.'
+            : 'Für diese Abstimmung nennt die Quelle keine Stimmenzahlen.'),
+      ));
     }
   }
 
   Future<void> _loadMeps() async {
-    if (_meps.isNotEmpty) return;
-    setState(() => _loadingMeps = true);
+    if (_meps.isNotEmpty || _loadingMeps) return;
+    setState(() {
+      _loadingMeps = true;
+      _mepsFailed = false;
+    });
+    List<EuMep>? meps;
     try {
-      final meps = await _service.getMembers(limit: 250);
-      if (mounted) {
-        setState(() {
-          _meps = meps;
-          _loadingMeps = false;
-        });
-      }
+      meps = await _service.getMembers();
     } catch (e) {
-      if (mounted) setState(() => _loadingMeps = false);
+      debugPrint('EU-Abgeordnete: $e');
     }
+    if (!mounted) return;
+    setState(() {
+      _meps = meps ?? [];
+      _mepsFailed = meps == null;
+      _loadingMeps = false;
+    });
   }
 
   void _setAlignment(int voteId, int value) {
@@ -339,7 +375,7 @@ class _EuParliamentTrackerScreenState extends State<EuParliamentTrackerScreen>
           style: const TextStyle(color: Colors.white, fontSize: 13),
           onSubmitted: (_) => _searchVotes(),
           decoration: InputDecoration(
-            hintText: 'Suche Vote-Titel (z.B. Klima, KI, Migration)',
+            hintText: 'Titel auf Englisch suchen, z. B. climate, migration',
             hintStyle: TextStyle(color: Colors.white.withValues(alpha: 0.4)),
             filled: true,
             fillColor: Colors.white.withValues(alpha: 0.05),
@@ -358,7 +394,7 @@ class _EuParliamentTrackerScreenState extends State<EuParliamentTrackerScreen>
             scrollDirection: Axis.horizontal,
             padding: const EdgeInsets.symmetric(horizontal: 14),
             children: [
-              _filterPill('Alle · ${_votes.length}', 'all'),
+              _filterPill('Alle · $_total', 'all'),
               _filterPill('✅ Angenommen', 'adopted'),
               _filterPill('❌ Abgelehnt', 'rejected'),
             ],
@@ -397,25 +433,35 @@ class _EuParliamentTrackerScreenState extends State<EuParliamentTrackerScreen>
     if (_loading) {
       return const WBLoading(world: WBWorld.materie);
     }
-    if (_error != null) {
-      return Center(
-          child: Padding(
-        padding: const EdgeInsets.all(24),
-        child: Text(_error!,
-            style: const TextStyle(color: Colors.redAccent, fontSize: 13),
-            textAlign: TextAlign.center),
-      ));
+    if (_failed) {
+      return Center(child: KbUnavailable(onRetry: _loadVotes));
     }
-    if (_filteredVotes.isEmpty) {
+    final votes = _filteredVotes;
+    if (votes.isEmpty && !_hasNext) {
       return const Center(
           child: WBEmptyText('Keine Abstimmungen gefunden.',
               style: TextStyle(color: Colors.white54)));
     }
     return ListView.builder(
       padding: const EdgeInsets.fromLTRB(12, 4, 12, 24),
-      itemCount: _filteredVotes.length,
-      itemBuilder: (_, i) => _voteCard(_filteredVotes[i]),
+      itemCount: votes.length + 1,
+      itemBuilder: (_, i) => i < votes.length ? _voteCard(votes[i]) : _footer(),
     );
+  }
+
+  Widget _footer() {
+    return Column(children: [
+      const SizedBox(height: 6),
+      Text('${_votes.length} von $_total Abstimmungen geladen',
+          style: const TextStyle(color: Colors.white60, fontSize: 12)),
+      if (_moreFailed)
+        KbUnavailable(onRetry: _loadMore, busy: _loadingMore)
+      else if (_hasNext)
+        TextButton(
+          onPressed: _loadingMore ? null : _loadMore,
+          child: Text(_loadingMore ? 'Lädt …' : 'Weitere laden'),
+        ),
+    ]);
   }
 
   Widget _voteCard(EuVote v) {
@@ -464,20 +510,24 @@ class _EuParliamentTrackerScreenState extends State<EuParliamentTrackerScreen>
                   color: Colors.white,
                   fontSize: 13,
                   fontWeight: FontWeight.w600,
-                  height: 1.4),
-              maxLines: 3,
-              overflow: TextOverflow.ellipsis),
+                  height: 1.4)),
           if (v.total != null) ...[
             const SizedBox(height: 8),
             _voteBar(v),
-          ],
+          ] else
+            TextButton(
+              onPressed:
+                  _loadingCounts.contains(v.id) ? null : () => _loadCounts(v),
+              child: Text(_loadingCounts.contains(v.id)
+                  ? 'Lädt …'
+                  : 'Stimmen anzeigen'),
+            ),
           if (v.categories.isNotEmpty) ...[
             const SizedBox(height: 6),
             Wrap(
                 spacing: 4,
                 runSpacing: 4,
                 children: v.categories
-                    .take(3)
                     .map((c) => Container(
                           padding: const EdgeInsets.symmetric(
                               horizontal: 6, vertical: 2),
@@ -589,6 +639,9 @@ class _EuParliamentTrackerScreenState extends State<EuParliamentTrackerScreen>
     if (_loadingMeps) {
       return const WBLoading(world: WBWorld.materie);
     }
+    if (_mepsFailed) {
+      return Center(child: KbUnavailable(onRetry: _loadMeps));
+    }
     if (_meps.isEmpty) {
       return Center(
           child: Padding(
@@ -639,13 +692,14 @@ class _EuParliamentTrackerScreenState extends State<EuParliamentTrackerScreen>
                   CircleAvatar(
                     radius: 18,
                     backgroundColor: _primary.withValues(alpha: 0.2),
-                    backgroundImage:
+                    foregroundImage:
                         m.imageUrl != null ? NetworkImage(m.imageUrl!) : null,
-                    child: m.imageUrl == null
-                        ? Text(m.firstName.isNotEmpty ? m.firstName[0] : '?',
-                            style: const TextStyle(
-                                color: Colors.white, fontSize: 14))
-                        : null,
+                    // Bleibt sichtbar, wenn das Foto nicht lädt.
+                    onForegroundImageError:
+                        m.imageUrl != null ? (_, __) {} : null,
+                    child: Text(m.firstName.isNotEmpty ? m.firstName[0] : '?',
+                        style:
+                            const TextStyle(color: Colors.white, fontSize: 14)),
                   ),
                   const SizedBox(width: 10),
                   Expanded(
@@ -761,8 +815,7 @@ class _EuParliamentTrackerScreenState extends State<EuParliamentTrackerScreen>
             ]),
             const SizedBox(height: 18),
             const Text(
-              'Markiere mehr Votes mit 👍/👎 um deine Werte-Karte zu schärfen. '
-              'Beim nächsten Update kann die App MEPs nach Übereinstimmung scoren.',
+              'Deine 👍/👎-Markierungen bleiben auf diesem Gerät.',
               style: TextStyle(
                   color: Colors.white70,
                   fontSize: 11,

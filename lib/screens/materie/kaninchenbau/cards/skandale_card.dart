@@ -9,7 +9,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../models/thread.dart';
+import '../services/kb_result.dart';
 import '../widgets/kb_design.dart';
+import '../widgets/kb_result_list.dart';
 
 class SkandaleCard extends StatelessWidget {
   final List<Skandal> items;
@@ -47,7 +49,7 @@ class SkandaleCard extends StatelessWidget {
               const Spacer(),
               if (items.isNotEmpty)
                 Text(
-                  '${items.length}',
+                  kbCount(items),
                   style: TextStyle(
                       color: Colors.white.withValues(alpha: 0.5), fontSize: 11),
                 ),
@@ -55,17 +57,19 @@ class SkandaleCard extends StatelessWidget {
           ),
           const SizedBox(height: 4),
           Text(
-            'GDELT · DE Berichte mit negativem Tonfall · 180 Tage',
+            'Berichte zu Vorwürfen, Skandalen und Ermittlungen',
             style: TextStyle(
                 color: Colors.white.withValues(alpha: 0.45), fontSize: 11),
           ),
           const SizedBox(height: 14),
           if (loading)
             _buildLoading()
-          else if (items.isEmpty)
-            _buildEmpty()
           else
-            ...items.take(8).map(_buildItem),
+            KbResultList(
+              items: items,
+              builder: _buildItem,
+              empty: _buildEmpty(),
+            ),
         ],
       ),
     );
@@ -85,14 +89,14 @@ class SkandaleCard extends StatelessWidget {
   Widget _buildEmpty() => Padding(
         padding: const EdgeInsets.all(20),
         child: Text(
-          'Keine kontroversen Berichte gefunden — ggf. weniger negative '
-          'Berichterstattung als erwartet.',
+          'Keine kontroversen Berichte gefunden.',
           style: TextStyle(color: Colors.white.withValues(alpha: 0.4)),
         ),
       );
 
   Widget _buildItem(Skandal s) {
-    final intensity = (-s.tone / 10).clamp(0.0, 1.0);
+    final tone = s.tone ?? 0.0;
+    final intensity = (-tone / 10).clamp(0.0, 1.0);
     return Padding(
       padding: const EdgeInsets.only(bottom: 8),
       child: InkWell(
@@ -136,8 +140,6 @@ class SkandaleCard extends StatelessWidget {
                           color: Colors.white,
                           fontSize: 12,
                           fontWeight: FontWeight.w600),
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
                     ),
                     const SizedBox(height: 4),
                     Row(
@@ -150,7 +152,7 @@ class SkandaleCard extends StatelessWidget {
                               fontWeight: FontWeight.w700),
                         ),
                         const SizedBox(width: 8),
-                        if (s.tone < 0)
+                        if (tone < 0)
                           Container(
                             padding: const EdgeInsets.symmetric(
                                 horizontal: 4, vertical: 1),
@@ -159,7 +161,7 @@ class SkandaleCard extends StatelessWidget {
                               borderRadius: BorderRadius.circular(3),
                             ),
                             child: Text(
-                              'Tonfall ${s.tone.toStringAsFixed(1)}',
+                              'Tonfall ${tone.toStringAsFixed(1)}',
                               style: const TextStyle(
                                 color: _accent,
                                 fontSize: 9,

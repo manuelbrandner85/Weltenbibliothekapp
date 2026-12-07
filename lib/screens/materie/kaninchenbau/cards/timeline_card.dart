@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../models/thread.dart';
 import '../widgets/kb_design.dart';
+import '../widgets/kb_result_list.dart';
 import '../../../../widgets/wb_empty_text.dart';
 
 class TimelineCard extends StatelessWidget {
@@ -49,17 +50,7 @@ class TimelineCard extends StatelessWidget {
                 child: CircularProgressIndicator(strokeWidth: 2),
               ),
             )
-          else if (entries.isEmpty)
-            Padding(
-              padding: const EdgeInsets.all(20),
-              child: Center(
-                child: WBEmptyText(
-                  'Keine Zeitstrahl-Einträge gefunden',
-                  style: TextStyle(color: Colors.white.withValues(alpha: 0.4)),
-                ),
-              ),
-            )
-          else
+          else if (entries.isNotEmpty)
             SizedBox(
               height: 150,
               child: ListView.builder(
@@ -68,10 +59,37 @@ class TimelineCard extends StatelessWidget {
                 itemBuilder: (_, i) => _TimelineNode(entry: entries[i]),
               ),
             ),
+          // Aufgeklappt stehen alle Meldungen mit ganzem Titel da.
+          if (!loading)
+            KbResultList(
+              items: entries,
+              first: 0,
+              builder: _buildRow,
+              empty: Padding(
+                padding: const EdgeInsets.all(20),
+                child: Center(
+                  child: WBEmptyText(
+                    'Keine Zeitstrahl-Einträge gefunden',
+                    style:
+                        TextStyle(color: Colors.white.withValues(alpha: 0.4)),
+                  ),
+                ),
+              ),
+            ),
         ],
       ),
     );
   }
+
+  Widget _buildRow(TimelineEntry e) => ListTile(
+        dense: true,
+        contentPadding: EdgeInsets.zero,
+        onTap: e.sourceUrl == null ? null : () => openKbUrl(e.sourceUrl!),
+        title: Text(e.title,
+            style: const TextStyle(color: Colors.white, fontSize: 13)),
+        subtitle: Text(e.date ?? '${e.year}',
+            style: TextStyle(color: KbDesign.goldAccent, fontSize: 12)),
+      );
 }
 
 class _TimelineNode extends StatelessWidget {
@@ -97,7 +115,7 @@ class _TimelineNode extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                '${entry.year}',
+                entry.date ?? '${entry.year}',
                 style: TextStyle(
                   color: KbDesign.goldAccent,
                   fontSize: 22,

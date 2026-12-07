@@ -1,9 +1,9 @@
-import 'dart:convert';
 import 'package:flutter/material.dart';
-import 'package:http/http.dart' as http;
 import 'package:xml/xml.dart' as xml;
 import '../../../widgets/cinematic/wb_glass_app_bar.dart';
 import '../../../widgets/materie/osint_source_banner.dart';
+import '../kaninchenbau/services/kb_result.dart';
+import '../kaninchenbau/widgets/kb_result_list.dart';
 
 import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
 // ─────────────────────────────────────────────────────────────────────────────
@@ -45,12 +45,11 @@ class WorldEventRadarScreen extends StatefulWidget {
 
 class _WorldEventRadarScreenState extends State<WorldEventRadarScreen> {
   bool _loading = false;
-  String? _error;
   int _tab = 0; // 0 = Erdbeben, 1 = Katastrophen, 2 = Naturereignisse
 
-  List<_WorldEvent> _quakes = [];
-  List<_WorldEvent> _disasters = [];
-  List<_WorldEvent> _natural = [];
+  List<_WorldEvent> _quakes = const [];
+  List<_WorldEvent> _disasters = const [];
+  List<_WorldEvent> _natural = const [];
 
   @override
   void initState() {
@@ -59,38 +58,25 @@ class _WorldEventRadarScreenState extends State<WorldEventRadarScreen> {
   }
 
   Future<void> _loadAll() async {
+    setState(() => _loading = true);
+    final results = await Future.wait([
+      guardKb(() async => KbResult(await _loadQuakes())),
+      guardKb(() async => KbResult(await _loadDisasters())),
+      guardKb(() async => KbResult(await _loadNatural())),
+    ]);
+    if (!mounted) return;
     setState(() {
-      _loading = true;
-      _error = null;
+      _quakes = results[0];
+      _disasters = results[1];
+      _natural = results[2];
+      _loading = false;
     });
-    try {
-      final results = await Future.wait([
-        _loadQuakes(),
-        _loadDisasters(),
-        _loadNatural(),
-      ]);
-      if (!mounted) return;
-      setState(() {
-        _quakes = results[0];
-        _disasters = results[1];
-        _natural = results[2];
-      });
-    } catch (_) {
-      if (mounted)
-        setState(
-            () => _error = 'Abruf fehlgeschlagen. Bitte erneut versuchen.');
-    } finally {
-      if (mounted) setState(() => _loading = false);
-    }
   }
 
   Future<List<_WorldEvent>> _loadQuakes() async {
-    try {
-      final uri = Uri.parse(
-          'https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/4.5_day.geojson');
-      final resp = await http.get(uri).timeout(const Duration(seconds: 20));
-      if (resp.statusCode != 200) return [];
-      final data = jsonDecode(resp.body) as Map<String, dynamic>;
+      final data = await kbGetJson(Uri.parse(
+              'https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/4.5_day.geojson'))
+          as Map<String, dynamic>;
       final feats = (data['features'] as List?) ?? const [];
       final out = <_WorldEvent>[];
       for (final f in feats) {
@@ -119,17 +105,12 @@ class _WorldEventRadarScreenState extends State<WorldEventRadarScreen> {
         ));
       }
       return out;
-    } catch (_) {
-      return [];
-    }
   }
 
   Future<List<_WorldEvent>> _loadDisasters() async {
-    try {
-      final uri = Uri.parse('https://www.gdacs.org/xml/rss.xml');
-      final resp = await http.get(uri).timeout(const Duration(seconds: 20));
-      if (resp.statusCode != 200) return [];
-      final doc = xml.XmlDocument.parse(resp.body);
+      final doc = xml.XmlDocument.parse(await kbGetText(
+          kbSourceUri('https://www.gdacs.org/xml/rss.xml'),
+          seconds: 25));
       final items = doc.findAllElements('item');
       final out = <_WorldEvent>[];
       for (final item in items) {
@@ -143,22 +124,17 @@ class _WorldEventRadarScreenState extends State<WorldEventRadarScreen> {
           severity: _gdacsLabel(level),
           severityColor: _gdacsColor(level),
           category: _gdacsType(type),
-          when: _parseRssDate(pub),
+          when: kbFeedDate(pub),
         ));
       }
       return out;
-    } catch (_) {
-      return [];
-    }
   }
 
   Future<List<_WorldEvent>> _loadNatural() async {
-    try {
-      final uri = Uri.parse(
-          'https://eonet.gsfc.nasa.gov/api/v3/events?status=open&limit=50');
-      final resp = await http.get(uri).timeout(const Duration(seconds: 20));
-      if (resp.statusCode != 200) return [];
-      final data = jsonDecode(resp.body) as Map<String, dynamic>;
+      final data = await kbGetJson(
+          Uri.parse(
+              'https://eonet.gsfc.nasa.gov/api/v3/events?status=open&limit=200'),
+          seconds: 30) as Map<String, dynamic>;
       final events = (data['events'] as List?) ?? const [];
       final out = <_WorldEvent>[];
       for (final e in events) {
@@ -189,9 +165,6 @@ class _WorldEventRadarScreenState extends State<WorldEventRadarScreen> {
         ));
       }
       return out;
-    } catch (_) {
-      return [];
-    }
   }
 
   // Finds first child element by local name (ignores namespace prefix).
@@ -210,7 +183,7 @@ class _WorldEventRadarScreenState extends State<WorldEventRadarScreen> {
       case 'orange':
         return 'ORANGE';
       default:
-        return 'GRUEN';
+        return 'GRÜN';
     }
   }
 
@@ -236,21 +209,11 @@ class _WorldEventRadarScreenState extends State<WorldEventRadarScreen> {
       case 'VO':
         return 'Vulkan';
       case 'DR':
-        return 'Duerre';
+        return 'Dürre';
       case 'WF':
         return 'Waldbrand';
       default:
         return 'Katastrophe';
-    }
-  }
-
-  DateTime? _parseRssDate(String? s) {
-    if (s == null || s.isEmpty) return null;
-    try {
-      return DateTime.parse(s);
-    } catch (_) {
-      // RFC-822 fallback: strip weekday + timezone abbreviation
-      return null;
     }
   }
 
@@ -307,29 +270,30 @@ class _WorldEventRadarScreenState extends State<WorldEventRadarScreen> {
               padding: EdgeInsets.symmetric(vertical: 48),
               child: WBLoading(world: WBWorld.materie),
             )
-          else if (_error != null)
-            _card(Row(children: [
-              const Icon(Icons.error_outline, color: _kAccent, size: 18),
-              const SizedBox(width: 8),
-              Expanded(
-                  child: Text(_error!,
-                      style: const TextStyle(color: _kAccent, fontSize: 13))),
-            ]))
-          else if (_current.isEmpty)
-            _card(const Text('Aktuell keine Ereignisse in dieser Kategorie.',
-                style: TextStyle(color: _kMuted, fontSize: 13)))
           else
-            ..._current.map(_eventCard),
+            KbResultList<_WorldEvent>(
+              key: ValueKey(_tab),
+              items: _current,
+              first: 30,
+              builder: _eventCard,
+              empty: _card(const Text(
+                  'Aktuell keine Ereignisse in dieser Kategorie.',
+                  style: TextStyle(color: _kMuted, fontSize: 13))),
+            ),
         ]),
       ),
     );
   }
 
+  /// Eine ausgefallene Quelle zählt nicht als 0.
+  String _count(List<Object?> items) =>
+      _loading || (items is KbResult && items.failed) ? '–' : kbCount(items);
+
   Widget _tabs() {
     final labels = [
-      'Erdbeben (${_quakes.length})',
-      'Katastrophen (${_disasters.length})',
-      'Natur (${_natural.length})'
+      'Erdbeben (${_count(_quakes)})',
+      'Katastrophen (${_count(_disasters)})',
+      'Natur (${_count(_natural)})'
     ];
     return Row(
       children: [

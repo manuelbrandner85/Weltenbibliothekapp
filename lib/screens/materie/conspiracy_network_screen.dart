@@ -311,7 +311,7 @@ class _ConspiracyNetworkScreenState extends State<ConspiracyNetworkScreen> {
         description: r.description,
         url: r.url,
       ));
-      _typeMap[synthId] = _ltSisToType(r.category);
+      _typeMap[synthId] = r.targetType == 'person' ? 'person' : 'organisation';
       _allRelations.add(WikidataRelation(
         sourceId: sourceQid,
         targetId: synthId,
@@ -339,13 +339,6 @@ class _ConspiracyNetworkScreenState extends State<ConspiracyNetworkScreen> {
         propertyLabel: r.propertyLabel,
       ));
     }
-  }
-
-  static String _ltSisToType(String? cat) {
-    if (cat == null) return 'organisation';
-    final c = cat.toLowerCase();
-    if (c.contains('family') || c.contains('member')) return 'person';
-    return 'organisation';
   }
 
   static String _shortenLs(String desc) {

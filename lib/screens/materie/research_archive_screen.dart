@@ -3,6 +3,8 @@ import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../../services/free_api_service.dart';
 import '../../widgets/wb_empty_text.dart';
+import 'kaninchenbau/services/kb_result.dart';
+import 'kaninchenbau/widgets/kb_result_list.dart';
 
 /// 📚 Forschungs-Archiv — OpenAlex (250M+ Papers, kein API-Key)
 class ResearchArchiveScreen extends StatefulWidget {
@@ -17,7 +19,7 @@ class _ResearchArchiveScreenState extends State<ResearchArchiveScreen> {
   final _api = FreeApiService.instance;
   final _searchCtrl = TextEditingController();
 
-  List<OpenAlexWork> _works = [];
+  KbResult<OpenAlexWork> _works = KbResult(const []);
   bool _loading = false;
   String _query = '';
   Timer? _debounce;
@@ -51,8 +53,9 @@ class _ResearchArchiveScreenState extends State<ResearchArchiveScreen> {
       _loading = true;
       _query = q;
     });
-    final results = await _api.fetchOpenAlexWorks(q, limit: 20);
-    if (mounted) {
+    final results = await guardKb<OpenAlexWork>(() async =>
+        KbResult(await _api.fetchOpenAlexWorks(q, limit: 100, strict: true)));
+    if (mounted && q == _query) {
       setState(() {
         _works = results;
         _loading = false;
@@ -196,7 +199,7 @@ class _ResearchArchiveScreenState extends State<ResearchArchiveScreen> {
                 ),
               ),
             )
-          else if (_works.isEmpty)
+          else if (_works.isEmpty && !_works.failed)
             SliverFillRemaining(
               child: Center(
                 child: Column(
@@ -213,24 +216,28 @@ class _ResearchArchiveScreenState extends State<ResearchArchiveScreen> {
               ),
             )
           else
-            SliverList(
-              delegate: SliverChildBuilderDelegate(
-                (_, i) {
-                  if (i == 0) {
-                    return Padding(
+            SliverToBoxAdapter(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  if (!_works.failed)
+                    Padding(
                       padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
                       child: Text(
-                        '${_works.length} Open-Access Studien · OpenAlex',
+                        '${_works.length} Open-Access-Studien · OpenAlex',
                         style: TextStyle(
                           color: Colors.white.withValues(alpha: 0.4),
                           fontSize: 12,
                         ),
                       ),
-                    );
-                  }
-                  return _WorkCard(work: _works[i - 1], accent: accent);
-                },
-                childCount: _works.length + 1,
+                    ),
+                  KbResultList<OpenAlexWork>(
+                    items: _works,
+                    first: 20,
+                    builder: (w) => _WorkCard(work: w, accent: accent),
+                    empty: const WBEmptyText('Keine Ergebnisse'),
+                  ),
+                ],
               ),
             ),
         ],
@@ -261,7 +268,7 @@ class _WorkCard extends StatelessWidget {
           borderRadius: BorderRadius.circular(16),
           onTap: () {
             final url = work.openAccessUrl ??
-                (work.doi != null ? 'https://doi.org/${work.doi}' : null);
+                (work.doi != null ? 'https://doi.org/${work.doi!.replaceFirst('https://doi.org/', '')}' : null);
             if (url != null) {
               launchUrl(Uri.parse(url), mode: LaunchMode.externalApplication);
             }
@@ -316,19 +323,19 @@ class _WorkCard extends StatelessWidget {
                 ],
                 if (work.abstract.isNotEmpty) ...[
                   const SizedBox(height: 8),
-                  Text(
+                  KbExpandableText(
                     work.abstract,
                     style: TextStyle(
                       color: Colors.white.withValues(alpha: 0.75),
                       fontSize: 12,
                       height: 1.5,
                     ),
-                    maxLines: 3,
-                    overflow: TextOverflow.ellipsis,
                   ),
                 ],
                 const SizedBox(height: 10),
-                Row(
+                Wrap(
+                  crossAxisAlignment: WrapCrossAlignment.center,
+                  runSpacing: 4,
                   children: [
                     if (work.citedBy > 0) ...[
                       Icon(Icons.format_quote_rounded,
@@ -357,8 +364,7 @@ class _WorkCard extends StatelessWidget {
                         ),
                       ),
                     ],
-                    const Spacer(),
-                    ...work.concepts.take(2).map((c) => Container(
+                    ...work.concepts.map((c) => Container(
                           margin: const EdgeInsets.only(left: 4),
                           padding: const EdgeInsets.symmetric(
                               horizontal: 6, vertical: 2),

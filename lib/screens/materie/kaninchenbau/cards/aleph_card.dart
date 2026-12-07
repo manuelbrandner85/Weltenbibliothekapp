@@ -8,7 +8,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../models/thread.dart';
+import '../services/kb_result.dart';
 import '../widgets/kb_design.dart';
+import '../widgets/kb_result_list.dart';
 
 class AlephCard extends StatelessWidget {
   final List<AlephDocument> documents;
@@ -37,7 +39,7 @@ class AlephCard extends StatelessWidget {
                     fontWeight: FontWeight.bold)),
             const Spacer(),
             if (documents.isNotEmpty)
-              Text('${documents.length}',
+              Text(kbCount(documents),
                   style: TextStyle(
                       color: Colors.white.withValues(alpha: 0.5),
                       fontSize: 11)),
@@ -50,10 +52,12 @@ class AlephCard extends StatelessWidget {
           const SizedBox(height: 14),
           if (loading)
             _buildLoading()
-          else if (documents.isEmpty)
-            _buildEmpty()
           else
-            ...documents.take(8).map(_buildDoc),
+            KbResultList(
+              items: documents,
+              builder: _buildDoc,
+              empty: _buildEmpty(),
+            ),
         ],
       ),
     );
@@ -106,9 +110,7 @@ class AlephCard extends StatelessWidget {
                     style: const TextStyle(
                         color: Colors.white,
                         fontSize: 12,
-                        fontWeight: FontWeight.w600),
-                    maxLines: 2,
-                    overflow: TextOverflow.ellipsis),
+                        fontWeight: FontWeight.w600)),
               ),
             ]),
             const SizedBox(height: 6),
@@ -125,9 +127,7 @@ class AlephCard extends StatelessWidget {
                       style: const TextStyle(
                           color: _accent,
                           fontSize: 9,
-                          fontWeight: FontWeight.w700),
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis),
+                          fontWeight: FontWeight.w700)),
                 ),
                 const SizedBox(width: 6),
               ],
@@ -146,13 +146,12 @@ class AlephCard extends StatelessWidget {
             ]),
             if (d.summary != null && d.summary!.isNotEmpty) ...[
               const SizedBox(height: 4),
-              Text(d.summary!,
+              KbExpandableText(d.summary!,
                   style: TextStyle(
                       color: Colors.white.withValues(alpha: 0.55),
                       fontSize: 11,
                       height: 1.4),
-                  maxLines: 2,
-                  overflow: TextOverflow.ellipsis),
+                  maxLines: 2),
             ],
           ]),
         ),

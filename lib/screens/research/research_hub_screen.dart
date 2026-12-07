@@ -3,7 +3,9 @@
 import 'package:flutter/material.dart';
 
 import '../../widgets/restriction_gate.dart';
+import '../materie/critical_health_screen.dart';
 import '../materie/kaninchenbau/screens/investigation_board_screen.dart';
+import '../materie/research_archive_screen.dart';
 import 'additional_sources_screen.dart';
 import 'cross_reference_screen.dart';
 import 'document_archive_screen.dart';
@@ -91,6 +93,22 @@ class ResearchHubScreen extends StatelessWidget {
               subtitle: 'Live + Community + Archiv',
               color: const Color(0xFFE91E63),
               routeName: '/event-predictor',
+            ),
+            _toolCard(
+              context,
+              icon: Icons.auto_stories_outlined,
+              title: 'Forschungs-Archiv',
+              subtitle: 'Freie Studien aus OpenAlex',
+              color: const Color(0xFF26A69A),
+              screen: const ResearchArchiveScreen(roomId: 'recherche'),
+            ),
+            _toolCard(
+              context,
+              icon: Icons.health_and_safety_outlined,
+              title: 'Kritische Gesundheit',
+              subtitle: 'Nebenwirkungen & zurückgezogene Studien',
+              color: const Color(0xFFEF5350),
+              screen: const CriticalHealthScreen(),
             ),
           ],
         ),

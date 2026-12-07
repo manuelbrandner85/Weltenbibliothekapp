@@ -8,8 +8,11 @@ library;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import '../models/thread.dart';
+import '../services/kb_result.dart';
 import '../widgets/kb_design.dart';
+import '../widgets/kb_result_list.dart';
 import '../../../../widgets/wb_cached_image.dart';
+import '../../../../widgets/wb_empty_text.dart';
 
 class KeyPersonsCard extends StatelessWidget {
   final List<KeyPerson> persons;
@@ -49,7 +52,7 @@ class KeyPersonsCard extends StatelessWidget {
               const Spacer(),
               if (persons.isNotEmpty)
                 Text(
-                  '${persons.length}',
+                  kbCount(persons),
                   style: TextStyle(
                       color: Colors.white.withValues(alpha: 0.5), fontSize: 11),
                 ),
@@ -64,9 +67,7 @@ class KeyPersonsCard extends StatelessWidget {
           const SizedBox(height: 14),
           if (loading)
             _buildLoading()
-          else if (persons.isEmpty)
-            _buildEmpty()
-          else
+          else if (persons.isNotEmpty)
             SizedBox(
               height: 200,
               child: ListView.separated(
@@ -82,10 +83,33 @@ class KeyPersonsCard extends StatelessWidget {
                 ),
               ),
             ),
+          // Aufgeklappt stehen alle Namen mit ganzer Beschreibung da.
+          if (!loading)
+            KbResultList(
+              items: persons,
+              first: 0,
+              builder: _buildRow,
+              empty: _buildEmpty(),
+            ),
         ],
       ),
     );
   }
+
+  Widget _buildRow(KeyPerson p) => ListTile(
+        dense: true,
+        contentPadding: EdgeInsets.zero,
+        onTap: () {
+          HapticFeedback.lightImpact();
+          onTapPerson(p.name);
+        },
+        title: Text('${p.name} · ${p.role}',
+            style: const TextStyle(color: Colors.white, fontSize: 13)),
+        subtitle: p.description.isEmpty
+            ? null
+            : Text(p.description,
+                style: const TextStyle(color: Colors.white70, fontSize: 12)),
+      );
 
   Widget _buildLoading() => const Center(
         child: Padding(
@@ -100,7 +124,7 @@ class KeyPersonsCard extends StatelessWidget {
 
   Widget _buildEmpty() => Padding(
         padding: const EdgeInsets.all(20),
-        child: Text(
+        child: WBEmptyText(
           'Keine Schlüsselpersonen in Wikidata erfasst.',
           style: TextStyle(color: Colors.white.withValues(alpha: 0.4)),
         ),

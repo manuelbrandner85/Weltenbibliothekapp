@@ -1,5 +1,11 @@
 import { NO_MATCH } from '../lib/dispatch.js';
 import { errorResponse, jsonResponse } from '../lib/http.js';
+import { USER_AGENT } from '../lib/research.js';
+
+// Tools that this group answers before the table tools of the media group.
+export const OSINT_TOOL_PATHS = new Set(
+  ['image-analysis', 'crypto', 'domain', 'phone', 'ai-detect', 'geo'].map((n) => `/api/tools/${n}`),
+);
 
 // Route group moved verbatim from the fetch() if-chain in api-worker.js.
 // Returns NO_MATCH when none of its routes matched so the caller continues
@@ -32,7 +38,7 @@ export async function handleOsintToolRoutes(request, env, ctx, url, path, method
         try {
           const exifResp = await fetch(
             `https://exif.tools/api?url=${encodeURIComponent(imageUrl)}`,
-            { headers: { 'User-Agent': 'WeltenbibliothekOSINT/1.0' } }
+            { headers: { 'User-Agent': USER_AGENT } }
           );
           if (exifResp.ok) {
             const exifJson = await exifResp.json();
@@ -55,7 +61,7 @@ export async function handleOsintToolRoutes(request, env, ctx, url, path, method
           exif: exifData,
         });
       } catch (e) {
-        return errorResponse(`Bildanalyse-Fehler: ${e.message}`);
+        return errorResponse(`Bildanalyse-Fehler: ${e.message}`, 424);
       }
     }
 
@@ -67,7 +73,7 @@ export async function handleOsintToolRoutes(request, env, ctx, url, path, method
 
         const resp = await fetch(
           `https://api.proxynova.com/comb?search=${encodeURIComponent(email)}&start=0&limit=20`,
-          { headers: { 'User-Agent': 'WeltenbibliothekOSINT/1.0' } }
+          { headers: { 'User-Agent': USER_AGENT } }
         );
         if (!resp.ok) {
           return jsonResponse({ count: 0, samples: [], message: 'Datenbank nicht erreichbar' });
@@ -96,13 +102,13 @@ export async function handleOsintToolRoutes(request, env, ctx, url, path, method
         if (isBtc) {
           const r = await fetch(
             `https://blockchain.info/rawaddr/${address}?limit=10`,
-            { headers: { 'User-Agent': 'WeltenbibliothekOSINT/1.0' } }
+            { headers: { 'User-Agent': USER_AGENT } }
           );
-          if (!r.ok) return errorResponse('BTC-API nicht erreichbar', 502);
+          if (!r.ok) return errorResponse('BTC-API nicht erreichbar', 424);
           const d = await r.json();
           const satoshi = d.final_balance || 0;
           const btc = (satoshi / 1e8).toFixed(8);
-          const txs = (d.txs || []).slice(0, 5).map(tx => {
+          const txs = (d.txs || []).map(tx => {
             const myOut = (tx.out || []).filter(o => o.addr === address).reduce((s, o) => s + o.value, 0);
             const myIn  = (tx.inputs || []).filter(i => i.prev_out?.addr === address).reduce((s, i) => s + i.prev_out.value, 0);
             const net = (myOut - myIn) / 1e8;
@@ -124,16 +130,16 @@ export async function handleOsintToolRoutes(request, env, ctx, url, path, method
         } else if (isEth) {
           const [addrResp, txResp] = await Promise.all([
             fetch(`https://eth.blockscout.com/api/v2/addresses/${address}`,
-              { headers: { 'User-Agent': 'WeltenbibliothekOSINT/1.0' } }),
+              { headers: { 'User-Agent': USER_AGENT } }),
             fetch(`https://eth.blockscout.com/api/v2/addresses/${address}/transactions?filter=to%20%7C%20from&limit=5`,
-              { headers: { 'User-Agent': 'WeltenbibliothekOSINT/1.0' } }),
+              { headers: { 'User-Agent': USER_AGENT } }),
           ]);
-          if (!addrResp.ok) return errorResponse('ETH-API nicht erreichbar', 502);
+          if (!addrResp.ok) return errorResponse('ETH-API nicht erreichbar', 424);
           const addrData = await addrResp.json();
           const txData   = txResp.ok ? await txResp.json() : { items: [] };
           const weiBalance = BigInt(addrData.coin_balance || '0');
           const ethBalance = (Number(weiBalance) / 1e18).toFixed(6);
-          const txs = (txData.items || []).slice(0, 5).map(tx => ({
+          const txs = (txData.items || []).map(tx => ({
             hash: (tx.hash || '').slice(0, 16) + '…',
             amount: `${tx.from?.hash?.toLowerCase() === address.toLowerCase() ? '-' : '+'}${(Number(tx.value || '0') / 1e18).toFixed(6)} ETH`,
             date: tx.timestamp ? tx.timestamp.split('T')[0] : null,
@@ -151,19 +157,19 @@ export async function handleOsintToolRoutes(request, env, ctx, url, path, method
           return errorResponse('Adresse nicht erkannt (BTC oder ETH erwartet)', 400);
         }
       } catch (e) {
-        return errorResponse(`Krypto-Fehler: ${e.message}`);
+        return errorResponse(`Krypto-Fehler: ${e.message}`, 424);
       }
     }
 
     // D — Domain-OSINT: RDAP + Cloudflare DNS (A, MX, TXT)
     if (path === '/api/tools/domain' && method === 'GET') {
       try {
-        const domain = url.searchParams.get('domain') || '';
+        const domain = (url.searchParams.get('domain') || '').trim().toLowerCase();
         if (!domain || !/^[a-z0-9._-]{2,253}$/.test(domain)) return errorResponse('Ungültige Domain', 400);
 
         const [rdapResp, dnsAResp, dnsMxResp, dnsTxtResp] = await Promise.all([
           fetch(`https://rdap.org/domain/${encodeURIComponent(domain)}`,
-            { headers: { 'User-Agent': 'WeltenbibliothekOSINT/1.0' } }),
+            { headers: { 'User-Agent': USER_AGENT } }),
           fetch(`https://cloudflare-dns.com/dns-query?name=${encodeURIComponent(domain)}&type=A&ct=application/dns-json`,
             { headers: { 'Accept': 'application/dns-json' } }),
           fetch(`https://cloudflare-dns.com/dns-query?name=${encodeURIComponent(domain)}&type=MX&ct=application/dns-json`,
@@ -202,6 +208,8 @@ export async function handleOsintToolRoutes(request, env, ctx, url, path, method
         return jsonResponse({
           domain,
           whois,
+          whoisAvailable: rdapResp.ok,
+          dnsAvailable: dnsAResp.ok && dnsMxResp.ok && dnsTxtResp.ok,
           dns: {
             a:   parseAnswers(dnsA,  1),
             mx:  parseAnswers(dnsMx, 15),
@@ -209,7 +217,7 @@ export async function handleOsintToolRoutes(request, env, ctx, url, path, method
           },
         });
       } catch (e) {
-        return errorResponse(`Domain-OSINT-Fehler: ${e.message}`);
+        return errorResponse(`Domain-OSINT-Fehler: ${e.message}`, 424);
       }
     }
 
@@ -291,9 +299,11 @@ export async function handleOsintToolRoutes(request, env, ctx, url, path, method
           if (COUNTRY_DB[prefix]) { match = { ...COUNTRY_DB[prefix], callingCode: prefix }; break; }
         }
 
-        // Leitungstyp-Heuristik (sehr grob, anhand Nummernlänge)
-        const localPart = normalized.slice(match?.callingCode?.length || 2);
-        const lineType = localPart.length <= 7 ? 'Festnetz (wahrscheinlich)' : 'Mobilfunk (wahrscheinlich)';
+        // Leitungstyp nur dort, wo die Vorwahl ihn eindeutig verrät
+        const localPart = normalized.slice(match?.callingCode?.length || 2).replace(/^0/, '');
+        const MOBILE_PREFIX = { '+49': /^1[567]/, '+43': /^6[5-9]/, '+41': /^7[4-9]/ };
+        const mobile = MOBILE_PREFIX[match?.callingCode];
+        const lineType = !mobile ? 'Aus der Vorwahl nicht erkennbar' : mobile.test(localPart) ? 'Mobilfunk' : 'Festnetz oder Sondernummer';
 
         // Formatierte Darstellung
         const formatted = match
@@ -388,9 +398,9 @@ export async function handleOsintToolRoutes(request, env, ctx, url, path, method
         // Nominatim Geocoding
         const nomResp = await fetch(
           `https://nominatim.openstreetmap.org/search?q=${encodeURIComponent(q)}&format=json&limit=1&addressdetails=1`,
-          { headers: { 'User-Agent': 'WeltenbibliothekOSINT/1.0 (kontakt@weltenbibliothek.app)' } }
+          { headers: { 'User-Agent': USER_AGENT } }
         );
-        if (!nomResp.ok) return errorResponse('Geocoding nicht erreichbar', 502);
+        if (!nomResp.ok) return errorResponse('Geocoding nicht erreichbar', 424);
         const nomData = await nomResp.json();
         if (!nomData || nomData.length === 0) return errorResponse('Ort nicht gefunden', 404);
 
@@ -403,11 +413,11 @@ export async function handleOsintToolRoutes(request, env, ctx, url, path, method
         const [weatherResp, wikiResp] = await Promise.all([
           fetch(
             `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,wind_speed_10m,precipitation&timezone=auto`,
-            { headers: { 'User-Agent': 'WeltenbibliothekOSINT/1.0' } }
+            { headers: { 'User-Agent': USER_AGENT } }
           ),
           fetch(
-            `https://en.wikipedia.org/w/api.php?action=query&list=geosearch&gscoord=${lat}|${lon}&gsradius=10000&gslimit=5&format=json&origin=*`,
-            { headers: { 'User-Agent': 'WeltenbibliothekOSINT/1.0' } }
+            `https://de.wikipedia.org/w/api.php?action=query&list=geosearch&gscoord=${lat}%7C${lon}&gsradius=10000&gslimit=50&format=json&origin=*`,
+            { headers: { 'User-Agent': USER_AGENT } }
           ),
         ]);
 
@@ -446,7 +456,7 @@ export async function handleOsintToolRoutes(request, env, ctx, url, path, method
           wikipedia,
         });
       } catch (e) {
-        return errorResponse(`Geo-Analyse-Fehler: ${e.message}`);
+        return errorResponse(`Geo-Analyse-Fehler: ${e.message}`, 424);
       }
     }
 
@@ -456,7 +466,7 @@ export async function handleOsintToolRoutes(request, env, ctx, url, path, method
       if (!q) return jsonResponse({ images: [] });
       try {
         const apiUrl = `https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrnamespace=6&gsrwhat=text&gsrsearch=${encodeURIComponent(q)}&gsrlimit=10&prop=imageinfo&iiprop=url|mime&iiurlwidth=800&format=json&origin=*`;
-        const r = await fetch(apiUrl, { headers: { 'User-Agent': 'WeltenbibliothekApp/1.0' }, signal: AbortSignal.timeout(8000) });
+        const r = await fetch(apiUrl, { headers: { 'User-Agent': USER_AGENT }, signal: AbortSignal.timeout(8000) });
         if (!r.ok) return jsonResponse({ images: [] });
         const data = await r.json();
         const pages = Object.values(data?.query?.pages || {});
@@ -482,7 +492,7 @@ export async function handleOsintToolRoutes(request, env, ctx, url, path, method
         const pipedQ = encodeURIComponent(`${q} deutsch`);
         const pr = await fetch(
           `https://pipedapi.kavin.rocks/search?q=${pipedQ}&filter=videos`,
-          { headers: { 'User-Agent': 'WeltenbibliothekApp/1.0' }, signal: AbortSignal.timeout(8000) }
+          { headers: { 'User-Agent': USER_AGENT }, signal: AbortSignal.timeout(8000) }
         );
         if (pr.ok) {
           const pd = await pr.json();

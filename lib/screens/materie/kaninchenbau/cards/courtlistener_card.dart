@@ -5,7 +5,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../models/thread.dart';
+import '../services/kb_result.dart';
 import '../widgets/kb_design.dart';
+import '../widgets/kb_result_list.dart';
 import '../../../../widgets/wb_empty_text.dart';
 
 class CourtListenerCard extends StatelessWidget {
@@ -33,7 +35,7 @@ class CourtListenerCard extends StatelessWidget {
                   fontWeight: FontWeight.bold)),
           const Spacer(),
           if (items.isNotEmpty)
-            Text('${items.length}',
+            Text(kbCount(items),
                 style: TextStyle(
                     color: Colors.white.withValues(alpha: 0.5), fontSize: 11)),
         ]),
@@ -51,13 +53,15 @@ class CourtListenerCard extends StatelessWidget {
                       height: 28,
                       child: CircularProgressIndicator(
                           color: _accent, strokeWidth: 2))))
-        else if (items.isEmpty)
-          Padding(
+        else
+          KbResultList(
+            items: items,
+            builder: _buildItem,
+            empty: Padding(
               padding: const EdgeInsets.all(20),
               child: WBEmptyText('Keine Gerichtsentscheidungen gefunden.',
-                  style: TextStyle(color: Colors.white.withValues(alpha: 0.4))))
-        else
-          ...items.take(8).map(_buildItem),
+                  style: TextStyle(color: Colors.white.withValues(alpha: 0.4)))),
+          ),
       ]),
     );
   }
@@ -92,9 +96,7 @@ class CourtListenerCard extends StatelessWidget {
                       style: const TextStyle(
                           color: Colors.white,
                           fontSize: 12,
-                          fontWeight: FontWeight.w600),
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis)),
+                          fontWeight: FontWeight.w600))),
             ]),
             const SizedBox(height: 6),
             Wrap(spacing: 6, runSpacing: 4, children: [
@@ -126,13 +128,12 @@ class CourtListenerCard extends StatelessWidget {
             ]),
             if (c.snippet.isNotEmpty) ...[
               const SizedBox(height: 4),
-              Text(c.snippet,
+              KbExpandableText(c.snippet,
                   style: TextStyle(
                       color: Colors.white.withValues(alpha: 0.55),
                       fontSize: 11,
                       height: 1.4),
-                  maxLines: 3,
-                  overflow: TextOverflow.ellipsis),
+                  maxLines: 3),
             ],
           ]),
         ),

@@ -4,8 +4,10 @@
 import 'dart:async';
 import 'dart:convert';
 
-import 'package:flutter/foundation.dart' show kDebugMode, debugPrint;
 import 'package:http/http.dart' as http;
+
+import '../screens/materie/kaninchenbau/services/kb_result.dart'
+    show kbSourceUri;
 
 class WaybackSnapshot {
   final String urlKey;
@@ -58,64 +60,54 @@ class DiffLine {
   const DiffLine(this.text, this.kind);
 }
 
+/// Beide Abrufe werfen, wenn das Internet Archive nicht antwortet. Eine leere
+/// Liste heißt: wirklich keine Snapshots.
 class VersionWatcherService {
-  static const Duration _timeout = Duration(seconds: 20);
+  static const Duration _timeout = Duration(seconds: 40);
+
+  Future<String> _get(Uri uri) async {
+    final res = await http.get(kbSourceUri(uri.toString())).timeout(_timeout);
+    if (res.statusCode != 200) {
+      throw http.ClientException('Internet Archive HTTP ${res.statusCode}');
+    }
+    return utf8.decode(res.bodyBytes, allowMalformed: true);
+  }
 
   Future<List<WaybackSnapshot>> getSnapshots(String url,
       {int limit = 100}) async {
-    try {
-      final uri = Uri.parse('https://web.archive.org/cdx/search/cdx')
-          .replace(queryParameters: {
-        'url': url,
-        'output': 'json',
-        'limit': '$limit',
-        'fl': 'urlkey,timestamp,original,mimetype,statuscode,digest,length',
-        'collapse': 'digest', // gleiche Inhalte einklappen
-      });
-      final res = await http.get(uri,
-          headers: const {'Accept': 'application/json'}).timeout(_timeout);
-      if (res.statusCode != 200) {
-        if (kDebugMode) debugPrint('Wayback CDX ${res.statusCode}');
-        return const [];
-      }
-      final data = jsonDecode(res.body) as List;
-      if (data.isEmpty) return const [];
-      // First row = headers
-      final rows = data.skip(1).toList();
-      return rows
-          .map((r) {
-            final list = r as List;
-            if (list.length < 7) return null;
-            return WaybackSnapshot(
-              urlKey: list[0].toString(),
-              timestamp: list[1].toString(),
-              originalUrl: list[2].toString(),
-              mimeType: list[3].toString(),
-              statusCode: int.tryParse(list[4].toString()) ?? 0,
-              digest: list[5].toString(),
-              length: int.tryParse(list[6].toString()) ?? 0,
-            );
-          })
-          .whereType<WaybackSnapshot>()
-          .toList()
-        ..sort((a, b) => b.timestamp.compareTo(a.timestamp));
-    } catch (e) {
-      if (kDebugMode) debugPrint('CDX error: $e');
-      return const [];
-    }
+    final uri = Uri.parse('https://web.archive.org/cdx/search/cdx')
+        .replace(queryParameters: {
+      'url': url,
+      'output': 'json',
+      'limit': '-$limit', // negativ = die neuesten
+      'fl': 'urlkey,timestamp,original,mimetype,statuscode,digest,length',
+      'collapse': 'digest', // gleiche Inhalte einklappen
+    });
+    return parseSnapshots(await _get(uri));
   }
 
-  Future<String?> getSnapshotText(WaybackSnapshot snap) async {
-    try {
-      final res = await http.get(Uri.parse(snap.rawUrl),
-          headers: const {'Accept': 'text/html,text/plain'}).timeout(_timeout);
-      if (res.statusCode != 200) return null;
-      return _htmlToText(res.body);
-    } catch (e) {
-      if (kDebugMode) debugPrint('Snapshot fetch: $e');
-      return null;
-    }
+  /// Erste Zeile der Antwort = Spaltennamen, neueste zuerst zurück.
+  static List<WaybackSnapshot> parseSnapshots(String body) {
+    if (body.trim().isEmpty) return const [];
+    final out = [
+      for (final r in (jsonDecode(body) as List).skip(1))
+        if (r is List && r.length >= 7)
+          WaybackSnapshot(
+            urlKey: r[0].toString(),
+            timestamp: r[1].toString(),
+            originalUrl: r[2].toString(),
+            mimeType: r[3].toString(),
+            statusCode: int.tryParse(r[4].toString()) ?? 0,
+            digest: r[5].toString(),
+            length: int.tryParse(r[6].toString()) ?? 0,
+          ),
+    ];
+    out.sort((a, b) => b.timestamp.compareTo(a.timestamp));
+    return out;
   }
+
+  Future<String> getSnapshotText(WaybackSnapshot snap) async =>
+      _htmlToText(await _get(Uri.parse(snap.rawUrl)));
 
   String _htmlToText(String html) {
     // Sehr einfach: Tags raus, Whitespace normalisieren

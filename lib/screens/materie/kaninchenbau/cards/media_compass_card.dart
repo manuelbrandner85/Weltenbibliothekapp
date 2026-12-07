@@ -2,9 +2,10 @@
 ///
 /// X-Achse: politisch links (-1) ↔ rechts (+1)
 /// Y-Achse: alternativ (-1) ↔ Establishment (+1)
-/// Punktgröße = Glaubwürdigkeit
+/// Hervorgehoben = Medium kommt im Nachrichten-Abruf zum Thema vor
 library;
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import '../models/thread.dart';
 import '../widgets/kb_design.dart';
@@ -13,9 +14,13 @@ class MediaCompassCard extends StatelessWidget {
   final List<MediaCompassPoint> points;
   final bool loading;
 
+  /// Quellennamen aus dem Nachrichten-Abruf zum Thema.
+  final Set<String> mentioned;
+
   const MediaCompassCard({
     super.key,
     required this.points,
+    this.mentioned = const {},
     required this.loading,
   });
 
@@ -51,11 +56,10 @@ class MediaCompassCard extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 14),
-          // Glaubwuerdigkeit: Bias-Positionen sind feste Richtwerte, kein Live-Score.
           if (!loading)
             KbDesign.estimateBanner(
-              'Positionen sind feste Richtwerte (angelehnt an AdFontes/Allsides) - '
-              'keine themenspezifische Live-Analyse.',
+              'Grobe redaktionelle Einordnung, keine Messung. Golden sind '
+              'Medien, die gerade über dieses Thema berichten.',
             ),
           if (loading)
             _buildLoading()
@@ -63,7 +67,7 @@ class MediaCompassCard extends StatelessWidget {
             AspectRatio(
               aspectRatio: 1,
               child: CustomPaint(
-                painter: _CompassPainter(points: points),
+                painter: _CompassPainter(points: points, mentioned: mentioned),
               ),
             ),
           const SizedBox(height: 8),
@@ -109,7 +113,11 @@ class MediaCompassCard extends StatelessWidget {
 
 class _CompassPainter extends CustomPainter {
   final List<MediaCompassPoint> points;
-  _CompassPainter({required this.points});
+  final Set<String> mentioned;
+  _CompassPainter({required this.points, required this.mentioned});
+
+  bool _isMentioned(String name) =>
+      mentioned.any((m) => m.startsWith(name) || name.startsWith(m));
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -164,8 +172,9 @@ class _CompassPainter extends CustomPainter {
     for (final p in points) {
       final px = cx + (p.xAxis * maxR);
       final py = cy - (p.yAxis * maxR);
-      final radius = 4 + (p.credibility / 100.0) * 8;
-      final color = _colorForCred(p.credibility);
+      final active = _isMentioned(p.name);
+      final radius = active ? 10.0 : 7.0;
+      final color = active ? KbDesign.credGold : KbDesign.credSilver;
 
       // Glow
       canvas.drawCircle(
@@ -205,13 +214,7 @@ class _CompassPainter extends CustomPainter {
     }
   }
 
-  Color _colorForCred(int cred) {
-    if (cred >= 80) return KbDesign.credGold;
-    if (cred >= 60) return KbDesign.credSilver;
-    if (cred >= 40) return Colors.orange;
-    return KbDesign.credAlert;
-  }
-
   @override
-  bool shouldRepaint(covariant _CompassPainter old) => old.points != points;
+  bool shouldRepaint(covariant _CompassPainter old) =>
+      old.points != points || !setEquals(old.mentioned, mentioned);
 }

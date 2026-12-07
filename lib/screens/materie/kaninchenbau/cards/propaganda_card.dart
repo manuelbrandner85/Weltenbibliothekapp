@@ -64,7 +64,7 @@ class PropagandaCard extends StatelessWidget {
           ),
           const SizedBox(height: 4),
           Text(
-            'Framing-Analyse · Llama 3.3 · 20 Quellen vergleicht',
+            'KI-Einschätzung anhand der Schlagzeilen, keine geprüfte Analyse',
             style: TextStyle(
                 color: Colors.white.withValues(alpha: 0.45), fontSize: 11),
           ),
@@ -106,8 +106,8 @@ class PropagandaCard extends StatelessWidget {
   Widget _buildEmpty() => Padding(
         padding: const EdgeInsets.all(20),
         child: Text(
-          'Noch zu wenig RSS-Treffer für Framing-Analyse — sobald Mainstream-'
-          'und Alt-Quellen geladen sind, läuft die Analyse automatisch.',
+          'Keine Analyse verfügbar. Sie braucht aktuelle Schlagzeilen zum '
+          'Thema und eine Antwort der KI.',
           style: TextStyle(color: Colors.white.withValues(alpha: 0.4)),
         ),
       );

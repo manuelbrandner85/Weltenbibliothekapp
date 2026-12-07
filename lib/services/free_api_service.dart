@@ -21,6 +21,11 @@ import 'dart:math' as math;
 import 'package:flutter/foundation.dart' show kDebugMode, debugPrint;
 import 'package:http/http.dart' as http;
 
+import '../config/api_config.dart';
+import '../screens/materie/kaninchenbau/services/kb_result.dart';
+
+/// Mit `strict: true` werfen Abrufe bei einem Ausfall, sonst liefern sie eine
+/// leere Liste.
 class FreeApiService {
   FreeApiService._();
   static final FreeApiService instance = FreeApiService._();
@@ -31,11 +36,21 @@ class FreeApiService {
   // 1. GDELT — Geopolitische Ereignisse
   // ─────────────────────────────────────────────────────────────────────────
 
+  /// Zone key for a callback that learns about unreachable sources. Callers
+  /// without it simply get an empty list.
+  static const onUnreachable = #freeApiUnreachable;
+
+  static List<T> _unreachable<T>() {
+    (Zone.current[onUnreachable] as void Function()?)?.call();
+    return <T>[];
+  }
+
   /// Liefert bis zu [limit] aktuelle geopolitische Artikel von GDELT.
   /// [query] z.B. 'geopolitics conflict war'
   Future<List<GdeltArticle>> fetchGdeltEvents({
     String query = 'geopolitics conflict crisis',
     int limit = 20,
+    bool strict = false,
   }) async {
     final url = Uri.parse(
       'https://api.gdeltproject.org/api/v2/doc/doc'
@@ -45,7 +60,9 @@ class FreeApiService {
     );
     try {
       final res = await http.get(url).timeout(_timeout);
-      if (res.statusCode != 200) return [];
+      if (res.statusCode != 200) {
+        throw http.ClientException('HTTP ${res.statusCode}', url);
+      }
       final data = jsonDecode(res.body) as Map<String, dynamic>;
       final articles = (data['articles'] as List? ?? []);
       return articles
@@ -53,7 +70,8 @@ class FreeApiService {
           .toList();
     } catch (e) {
       if (kDebugMode) debugPrint('⚠️ GDELT: $e');
-      return [];
+      if (strict) rethrow;
+      return _unreachable();
     }
   }
 
@@ -62,7 +80,10 @@ class FreeApiService {
   // ─────────────────────────────────────────────────────────────────────────
 
   /// Liefert signifikante Erdbeben der letzten 7 Tage (USGS GeoJSON).
-  Future<List<Earthquake>> fetchEarthquakes({String period = 'week'}) async {
+  Future<List<Earthquake>> fetchEarthquakes({
+    String period = 'week',
+    bool strict = false,
+  }) async {
     // Optionen: hour, day, week, month
     final url = Uri.parse(
       'https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary'
@@ -70,7 +91,9 @@ class FreeApiService {
     );
     try {
       final res = await http.get(url).timeout(_timeout);
-      if (res.statusCode != 200) return [];
+      if (res.statusCode != 200) {
+        throw http.ClientException('HTTP ${res.statusCode}', url);
+      }
       final data = jsonDecode(res.body) as Map<String, dynamic>;
       final features = (data['features'] as List? ?? []);
       return features
@@ -78,6 +101,7 @@ class FreeApiService {
           .toList();
     } catch (e) {
       if (kDebugMode) debugPrint('⚠️ USGS: $e');
+      if (strict) rethrow;
       return [];
     }
   }
@@ -89,7 +113,7 @@ class FreeApiService {
   /// Liefert bestätigte Feuerball-/Bolid-Ereignisse der NASA.
   /// Ideal für UFO-Screen als "Offizielle Atmosphären-Ereignisse".
   Future<List<NasaFireball>> fetchFireballs({int limit = 30}) async {
-    final url = Uri.parse(
+    final url = kbSourceUri(
       'https://ssd-api.jpl.nasa.gov/fireball.api?limit=$limit&sort=-date',
     );
     try {
@@ -129,7 +153,7 @@ class FreeApiService {
         '&retmode=json&retmax=$limit&sort=relevance',
       );
       final searchRes = await http.get(searchUrl).timeout(_timeout);
-      if (searchRes.statusCode != 200) return [];
+      if (searchRes.statusCode != 200) return _unreachable();
       final searchData = jsonDecode(searchRes.body) as Map<String, dynamic>;
       final ids = List<String>.from(
         (searchData['esearchresult']?['idlist'] as List? ?? []),
@@ -142,7 +166,7 @@ class FreeApiService {
         '?db=pubmed&id=${ids.join(',')}&retmode=json',
       );
       final summaryRes = await http.get(summaryUrl).timeout(_timeout);
-      if (summaryRes.statusCode != 200) return [];
+      if (summaryRes.statusCode != 200) return _unreachable();
       final summaryData = jsonDecode(summaryRes.body) as Map<String, dynamic>;
       final result = summaryData['result'] as Map<String, dynamic>? ?? {};
 
@@ -155,7 +179,7 @@ class FreeApiService {
           .toList();
     } catch (e) {
       if (kDebugMode) debugPrint('⚠️ PubMed: $e');
-      return [];
+      return _unreachable();
     }
   }
 
@@ -167,6 +191,7 @@ class FreeApiService {
   Future<List<GuardianArticle>> fetchGuardianNews(
     String query, {
     int limit = 10,
+    bool strict = false,
   }) async {
     final url = Uri.parse(
       'https://content.guardianapis.com/search'
@@ -178,7 +203,9 @@ class FreeApiService {
     );
     try {
       final res = await http.get(url).timeout(_timeout);
-      if (res.statusCode != 200) return [];
+      if (res.statusCode != 200) {
+        throw http.ClientException('HTTP ${res.statusCode}', url);
+      }
       final data = jsonDecode(res.body) as Map<String, dynamic>;
       final results = (data['response']?['results'] as List? ?? []);
       return results
@@ -186,7 +213,8 @@ class FreeApiService {
           .toList();
     } catch (e) {
       if (kDebugMode) debugPrint('⚠️ Guardian: $e');
-      return [];
+      if (strict) rethrow;
+      return _unreachable();
     }
   }
 
@@ -210,7 +238,7 @@ class FreeApiService {
     );
     try {
       final res = await http.get(url).timeout(_timeout);
-      if (res.statusCode != 200) return [];
+      if (res.statusCode != 200) return _unreachable();
       final data = jsonDecode(res.body) as Map<String, dynamic>;
       final search = (data['search'] as List? ?? []);
       return search
@@ -218,7 +246,7 @@ class FreeApiService {
           .toList();
     } catch (e) {
       if (kDebugMode) debugPrint('⚠️ Wikidata: $e');
-      return [];
+      return _unreachable();
     }
   }
 
@@ -466,40 +494,20 @@ class FreeApiService {
     int limit = 10,
   }) async {
     if (name.trim().isEmpty) return [];
-    // Step 1: search → entity-ID.
-    final searchUrl = Uri.parse(
-      'https://littlesis.org/api/entities/search'
-      '?q=${Uri.encodeComponent(name)}&num=1',
-    );
     try {
-      final searchRes = await http.get(searchUrl).timeout(_timeout);
-      if (searchRes.statusCode != 200) return [];
-      final searchData = jsonDecode(searchRes.body) as Map<String, dynamic>;
-      final results = searchData['data'] as List? ?? [];
-      if (results.isEmpty) return [];
-      final entity = results.first as Map<String, dynamic>;
-      final entityId = entity['id'];
-      if (entityId == null) return [];
-      final entityName =
-          (entity['attributes'] as Map?)?['name']?.toString() ?? name;
-
-      // Step 2: relationships fuer diese Entity.
-      final relUrl = Uri.parse(
-        'https://littlesis.org/api/entities/$entityId/relationships'
-        '?page_size=$limit',
-      );
-      final relRes = await http.get(relUrl).timeout(_timeout);
-      if (relRes.statusCode != 200) return [];
-      final relData = jsonDecode(relRes.body) as Map<String, dynamic>;
-      final rels = relData['data'] as List? ?? [];
-      return rels
-          .map(
-            (r) => LittleSisRelation.fromJson(
-              r as Map<String, dynamic>,
-              entityName,
-            ),
-          )
+      final data = await kbGetJson(
+        Uri.parse('${ApiConfig.workerUrl}/api/kaninchenbau/relations'
+            '?topic=${Uri.encodeQueryComponent(name)}'),
+        seconds: 40,
+      ) as Map<String, dynamic>;
+      final entity = data['entity'];
+      if (entity is! Map) return [];
+      final id = kbText(entity['id']);
+      return (data['items'] as List? ?? [])
+          .whereType<Map<String, dynamic>>()
+          .map((r) => LittleSisRelation.fromJson(r, id, kbText(entity['name'])))
           .where((r) => r.targetName.isNotEmpty)
+          .take(limit)
           .toList();
     } catch (e) {
       if (kDebugMode) debugPrint('LittleSis: $e');
@@ -751,6 +759,7 @@ SELECT DISTINCT ?propLabel ?targetLabel WHERE {
   Future<List<OpenAlexWork>> fetchOpenAlexWorks(
     String query, {
     int limit = 15,
+    bool strict = false,
   }) async {
     final url = Uri.parse(
       'https://api.openalex.org/works'
@@ -763,7 +772,9 @@ SELECT DISTINCT ?propLabel ?targetLabel WHERE {
     try {
       final res = await http.get(url,
           headers: {'User-Agent': 'Weltenbibliothek/1.0'}).timeout(_timeout);
-      if (res.statusCode != 200) return [];
+      if (res.statusCode != 200) {
+        throw http.ClientException('HTTP ${res.statusCode}', url);
+      }
       final data = jsonDecode(res.body) as Map<String, dynamic>;
       final results = (data['results'] as List? ?? []);
       return results
@@ -772,7 +783,8 @@ SELECT DISTINCT ?propLabel ?targetLabel WHERE {
           .toList();
     } catch (e) {
       if (kDebugMode) debugPrint('⚠️ OpenAlex: $e');
-      return [];
+      if (strict) rethrow;
+      return _unreachable();
     }
   }
 
@@ -863,7 +875,7 @@ SELECT DISTINCT ?propLabel ?targetLabel WHERE {
     try {
       final res = await http.get(url,
           headers: {'User-Agent': 'Weltenbibliothek/1.0'}).timeout(_timeout);
-      if (res.statusCode != 200) return [];
+      if (res.statusCode != 200) return _unreachable();
       final data = jsonDecode(res.body) as Map<String, dynamic>;
       final items = (data['message']?['items'] as List? ?? []);
       return items
@@ -871,7 +883,7 @@ SELECT DISTINCT ?propLabel ?targetLabel WHERE {
           .toList();
     } catch (e) {
       if (kDebugMode) debugPrint('⚠️ CrossRef: $e');
-      return [];
+      return _unreachable();
     }
   }
 
@@ -902,7 +914,7 @@ SELECT DISTINCT ?propLabel ?targetLabel WHERE {
     String query, {
     int limit = 8,
   }) async {
-    final url = Uri.parse(
+    final url = kbSourceUri(
       'https://export.arxiv.org/api/query'
       '?search_query=all:${Uri.encodeComponent(query)}'
       '&max_results=$limit'
@@ -912,11 +924,11 @@ SELECT DISTINCT ?propLabel ?targetLabel WHERE {
     try {
       final res = await http.get(url,
           headers: {'User-Agent': 'Weltenbibliothek/1.0'}).timeout(_timeout);
-      if (res.statusCode != 200) return [];
+      if (res.statusCode != 200) return _unreachable();
       return _parseArxivXml(res.body);
     } catch (e) {
       if (kDebugMode) debugPrint('arXiv: $e');
-      return [];
+      return _unreachable();
     }
   }
 
@@ -974,7 +986,7 @@ SELECT DISTINCT ?propLabel ?targetLabel WHERE {
     );
     try {
       final res = await http.get(url).timeout(_timeout);
-      if (res.statusCode != 200) return [];
+      if (res.statusCode != 200) return _unreachable();
       final data = jsonDecode(res.body) as Map<String, dynamic>;
       final hits = (data['query']?['search'] as List? ?? []);
       return hits
@@ -982,7 +994,7 @@ SELECT DISTINCT ?propLabel ?targetLabel WHERE {
           .toList();
     } catch (e) {
       if (kDebugMode) debugPrint('Wikipedia: $e');
-      return [];
+      return _unreachable();
     }
   }
 
@@ -1003,7 +1015,7 @@ SELECT DISTINCT ?propLabel ?targetLabel WHERE {
     );
     try {
       final res = await http.get(url).timeout(_timeout);
-      if (res.statusCode != 200) return [];
+      if (res.statusCode != 200) return _unreachable();
       final data = jsonDecode(res.body) as Map<String, dynamic>;
       final docs = (data['response']?['docs'] as List? ?? []);
       return docs
@@ -1011,7 +1023,7 @@ SELECT DISTINCT ?propLabel ?targetLabel WHERE {
           .toList();
     } catch (e) {
       if (kDebugMode) debugPrint('Internet Archive: $e');
-      return [];
+      return _unreachable();
     }
   }
 
@@ -1038,7 +1050,7 @@ SELECT DISTINCT ?propLabel ?targetLabel WHERE {
           'User-Agent': 'Weltenbibliothek/1.0 (app@weltenbibliothek.de)',
         },
       ).timeout(_timeout);
-      if (res.statusCode != 200) return [];
+      if (res.statusCode != 200) return _unreachable();
       final data = jsonDecode(res.body) as Map<String, dynamic>;
       final papers = (data['data'] as List? ?? []);
       return papers
@@ -1047,7 +1059,7 @@ SELECT DISTINCT ?propLabel ?targetLabel WHERE {
           .toList();
     } catch (e) {
       if (kDebugMode) debugPrint('SemanticScholar: $e');
-      return [];
+      return _unreachable();
     }
   }
 
@@ -1069,7 +1081,7 @@ SELECT DISTINCT ?propLabel ?targetLabel WHERE {
     );
     try {
       final res = await http.get(url).timeout(_timeout);
-      if (res.statusCode != 200) return [];
+      if (res.statusCode != 200) return _unreachable();
       final data = jsonDecode(res.body) as Map<String, dynamic>;
       final docs = (data['docs'] as List? ?? []);
       return docs
@@ -1078,7 +1090,7 @@ SELECT DISTINCT ?propLabel ?targetLabel WHERE {
           .toList();
     } catch (e) {
       if (kDebugMode) debugPrint('OpenLibrary: $e');
-      return [];
+      return _unreachable();
     }
   }
 
@@ -1536,7 +1548,6 @@ class OpenAlexWork {
       });
       final sortedKeys = words.keys.toList()..sort();
       abstract = sortedKeys.map((k) => words[k]).join(' ');
-      if (abstract.length > 300) abstract = '${abstract.substring(0, 300)}…';
     }
     return OpenAlexWork(
       id: j['id'] as String? ?? '',
@@ -1658,29 +1669,31 @@ class LittleSisRelation {
   final String sourceName;
   final String targetName;
   final String description; // z.B. 'Board member of', 'Donated $5,000 to'
-  final String? category; // 'position', 'donation', 'family', 'membership', ...
+  final String targetType; // 'person' | 'org'
   final String url;
   const LittleSisRelation({
     required this.sourceName,
     required this.targetName,
     required this.description,
     required this.url,
-    this.category,
+    required this.targetType,
   });
 
   factory LittleSisRelation.fromJson(
     Map<String, dynamic> j,
+    String sourceId,
     String sourceName,
   ) {
-    final attrs = j['attributes'] as Map<String, dynamic>? ?? {};
+    final target = kbText(j['entity1Id']) == sourceId ? '2' : '1';
+    final texts = [j['role'], j['description'], j['relationType']]
+        .map(kbText)
+        .where((t) => t.isNotEmpty);
     return LittleSisRelation(
       sourceName: sourceName,
-      targetName:
-          (attrs['entity2_name'] ?? attrs['entity1_name'] ?? '').toString(),
-      description: (attrs['description'] ?? attrs['category'] ?? '').toString(),
-      category: attrs['category']?.toString(),
-      url: (j['links'] as Map?)?['self']?.toString() ??
-          'https://littlesis.org/relationships/${j['id']}',
+      targetName: kbText(j['entity$target']),
+      description: texts.isEmpty ? '' : texts.first,
+      targetType: kbText(j['entity${target}Type']),
+      url: kbText(j['url']),
     );
   }
 }

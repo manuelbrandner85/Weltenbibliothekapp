@@ -1,14 +1,13 @@
-import 'dart:convert';
 import 'package:flutter/material.dart';
-import 'package:http/http.dart' as http;
 import '../../../theme/wb_cinematic_tokens.dart';
 import '../../../widgets/cinematic/wb_glass_app_bar.dart';
 import '../../../widgets/materie/osint_source_banner.dart';
+import '../kaninchenbau/services/kb_result.dart';
 import '../../../utils/osint_result_share.dart';
 
 // ─────────────────────────────────────────────────────────────────────────────
-// M-X7 — Laender-Vergleich (Bevoelkerung, Flaeche, Gini, Sprachen, Waehrung)
-// Datenquelle: restcountries.com v3.1 (kostenlos, kein API-Key).
+// M-X7 — Länder-Vergleich (Bevölkerung, Fläche, Gini, Sprachen, Währung)
+// Datenquellen: mledoze/countries und Weltbank (kostenlos, kein API-Key).
 // ─────────────────────────────────────────────────────────────────────────────
 
 const _kBg = Color(0xFF0D0000);
@@ -17,6 +16,43 @@ const _kAccent = Color(0xFFE53935);
 const _kText = Colors.white;
 const _kMuted = Color(0xFFB0A0A0);
 const _kBorder = Color(0x33E53935);
+
+/// Findet ein Land über den deutschen oder englischen Namen oder den
+/// Ländercode.
+@visibleForTesting
+Map<String, dynamic>? findCountry(
+    List<Map<String, dynamic>> countries, String query) {
+  final q = query.trim().toLowerCase();
+  if (q.isEmpty) return null;
+  List<String> names(Map<String, dynamic> c) {
+    final name = c['name'] as Map?;
+    final german = (c['translations'] as Map?)?['deu'] as Map?;
+    return [
+      name?['common'],
+      german?['common'],
+      name?['official'],
+      german?['official'],
+    ].map((e) => kbText(e).toLowerCase()).toList();
+  }
+
+  bool byCode(Map<String, dynamic> c) => [
+        c['cca2'],
+        c['cca3'],
+        ...?(c['altSpellings'] as List?),
+      ].any((e) => kbText(e).toLowerCase() == q);
+
+  for (final test in <bool Function(Map<String, dynamic>)>[
+    (c) => names(c).contains(q),
+    byCode,
+    if (q.length > 2) (c) => names(c).any((n) => n.startsWith(q)),
+    if (q.length > 3) (c) => names(c).any((n) => n.contains(q)),
+  ]) {
+    for (final c in countries) {
+      if (test(c)) return c;
+    }
+  }
+  return null;
+}
 
 class CountryCompareTool extends StatefulWidget {
   const CountryCompareTool({super.key});
@@ -40,18 +76,35 @@ class _CountryCompareToolState extends State<CountryCompareTool> {
     super.dispose();
   }
 
-  Future<Map<String, dynamic>> _fetch(String name) async {
-    final uri = Uri.parse(
-        'https://restcountries.com/v3.1/name/${Uri.encodeComponent(name)}'
-        '?fields=name,population,area,capital,region,subregion,flags,'
-        'currencies,languages,gini,timezones');
-    final resp = await http.get(uri).timeout(const Duration(seconds: 20));
-    if (resp.statusCode != 200) {
-      throw Exception('Land "$name" nicht gefunden');
+  static List<Map<String, dynamic>>? _countries;
+
+  Future<List<Map<String, dynamic>>> _loadCountries() async =>
+      _countries ??= (await kbGetJson(
+              Uri.parse(
+                  'https://raw.githubusercontent.com/mledoze/countries/master/countries.json'),
+              seconds: 30) as List)
+          .whereType<Map>()
+          .map((e) => Map<String, dynamic>.from(e))
+          .toList();
+
+  /// Neuester Weltbank-Wert je Land (ISO-2) mit "value" und "date", null =
+  /// Weltbank nicht erreichbar.
+  Future<Map<String, Map<dynamic, dynamic>>?> _worldBank(
+      Set<String> codes, String indicator) async {
+    try {
+      final body = await kbGetJson(Uri.parse(
+          'https://api.worldbank.org/v2/country/${codes.join(';')}/indicator/$indicator?format=json&mrnev=1'));
+      final rows = body is List && body.length > 1 && body[1] is List
+          ? body[1] as List
+          : const [];
+      return {
+        for (final r in rows.whereType<Map>())
+          if (r['value'] is num) kbText((r['country'] as Map?)?['id']): r,
+      };
+    } catch (e) {
+      debugPrint('Weltbank $indicator: $e');
+      return null;
     }
-    final list = jsonDecode(resp.body) as List;
-    if (list.isEmpty) throw Exception('Land "$name" nicht gefunden');
-    return (list.first as Map<String, dynamic>);
   }
 
   Future<void> _compare() async {
@@ -65,41 +118,78 @@ class _CountryCompareToolState extends State<CountryCompareTool> {
       _b = null;
     });
     try {
-      final results = await Future.wait([_fetch(a), _fetch(b)]);
+      final countries = await _loadCountries();
+      final first = findCountry(countries, a);
+      final second = findCountry(countries, b);
+      if (first == null || second == null) {
+        if (mounted) {
+          setState(() => _error =
+              'Land „${first == null ? a : b}“ nicht gefunden. Bitte die '
+              'Schreibweise prüfen.');
+        }
+        return;
+      }
+      final codes = {kbText(first['cca2']), kbText(second['cca2'])};
+      final bank = await Future.wait([
+        _worldBank(codes, 'SP.POP.TOTL'),
+        _worldBank(codes, 'SI.POV.GINI'),
+      ]);
+      Map<String, dynamic> merge(Map<String, dynamic> c) {
+        final people = bank[0]?[c['cca2']];
+        final gini = bank[1]?[c['cca2']];
+        return {
+          ...c,
+          if (people != null) 'population': people['value'],
+          if (people != null) 'populationYear': people['date'],
+          if (gini != null) 'gini': {kbText(gini['date']): gini['value']},
+        };
+      }
+
+      if (!mounted) return;
       setState(() {
-        _a = results[0];
-        _b = results[1];
+        _a = merge(first);
+        _b = merge(second);
+        if (bank.contains(null)) {
+          _error = 'Die Weltbank ist gerade nicht erreichbar. Einwohnerzahl '
+              'oder Gini-Index fehlen deshalb. Bitte später erneut vergleichen.';
+        }
       });
     } catch (e) {
-      setState(() => _error = 'Ein Land wurde nicht gefunden. Englischer '
-          'Name funktioniert am besten (z.B. "Germany").');
+      debugPrint('Ländervergleich: $e');
+      if (mounted) {
+        setState(() => _error =
+            'Quelle gerade nicht erreichbar. Bitte erneut versuchen.');
+      }
     } finally {
-      setState(() => _loading = false);
+      if (mounted) setState(() => _loading = false);
     }
   }
 
   // ── Feld-Extraktoren ──────────────────────────────────────────────────────
   String _commonName(Map<String, dynamic>? c) =>
-      (c?['name'] as Map?)?['common']?.toString() ?? '-';
+      kbTextOrNull(((c?['translations'] as Map?)?['deu'] as Map?)?['common']) ??
+      kbTextOrNull((c?['name'] as Map?)?['common']) ??
+      '-';
 
-  String _flagEmoji(Map<String, dynamic>? c) =>
-      (c?['flags'] as Map?)?['emoji']?.toString() ?? '';
+  String _flagEmoji(Map<String, dynamic>? c) => kbText(c?['flag']);
 
   String _population(Map<String, dynamic>? c) {
     final p = c?['population'];
-    return p is num ? _grouped(p.toInt()) : '-';
+    return p is num
+        ? '${_grouped(p.toInt())} (${kbText(c?['populationYear'])})'
+        : '-';
   }
 
   String _area(Map<String, dynamic>? c) {
     final a = c?['area'];
-    return a is num ? '${_grouped(a.round())} km2' : '-';
+    return a is num && a > 0 ? '${_grouped(a.round())} km²' : '-';
   }
 
   String _density(Map<String, dynamic>? c) {
     final p = c?['population'];
     final a = c?['area'];
     if (p is num && a is num && a > 0) {
-      return '${(p / a).toStringAsFixed(1)} /km2';
+      return '${(p / a).toStringAsFixed(1)} /km²';
     }
     return '-';
   }
@@ -134,7 +224,7 @@ class _CountryCompareToolState extends State<CountryCompareTool> {
   String _gini(Map<String, dynamic>? c) {
     final g = c?['gini'];
     if (g is! Map || g.isEmpty) return '-';
-    // Neuestes verfuegbares Jahr.
+    // Neuestes verfügbares Jahr.
     final years = g.keys.map((k) => k.toString()).toList()..sort();
     final latest = years.last;
     return '${g[latest]} (${latest})';
@@ -154,16 +244,16 @@ class _CountryCompareToolState extends State<CountryCompareTool> {
     if (_a == null || _b == null) return null;
     return {
       _commonName(_a): {
-        'Bevoelkerung': _population(_a),
-        'Flaeche': _area(_a),
+        'Bevölkerung': _population(_a),
+        'Fläche': _area(_a),
         'Dichte': _density(_a),
         'Hauptstadt': _capital(_a),
         'Region': _region(_a),
         'Gini': _gini(_a),
       },
       _commonName(_b): {
-        'Bevoelkerung': _population(_b),
-        'Flaeche': _area(_b),
+        'Bevölkerung': _population(_b),
+        'Fläche': _area(_b),
         'Dichte': _density(_b),
         'Hauptstadt': _capital(_b),
         'Region': _region(_b),
@@ -245,13 +335,13 @@ class _CountryCompareToolState extends State<CountryCompareTool> {
         titleWidget: Row(children: [
           const Icon(Icons.public_rounded, color: _kAccent, size: 22),
           const SizedBox(width: 8),
-          const Text('Laender-Vergleich',
+          const Text('Länder-Vergleich',
               style: TextStyle(color: _kText, fontWeight: FontWeight.bold)),
         ]),
         actions: [
           OsintResultShare.actionButton(
             context,
-            toolName: 'Laender-Vergleich',
+            toolName: 'Länder-Vergleich',
             query: '${_aCtrl.text} vs ${_bCtrl.text}',
             result: _shareResult,
             color: _kAccent,
@@ -263,17 +353,17 @@ class _CountryCompareToolState extends State<CountryCompareTool> {
         child:
             Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
           _card(Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            const Text('Zwei Laender vergleichen',
+            const Text('Zwei Länder vergleichen',
                 style: TextStyle(color: _kMuted, fontSize: 12)),
             const SizedBox(height: 10),
             Row(children: [
-              Expanded(child: _input(_aCtrl, 'Germany')),
+              Expanded(child: _input(_aCtrl, 'Deutschland')),
               const Padding(
                 padding: EdgeInsets.symmetric(horizontal: 8),
                 child:
                     Text('vs', style: TextStyle(color: _kMuted, fontSize: 12)),
               ),
-              Expanded(child: _input(_bCtrl, 'France')),
+              Expanded(child: _input(_bCtrl, 'Frankreich')),
             ]),
             const SizedBox(height: 12),
             SizedBox(
@@ -299,11 +389,14 @@ class _CountryCompareToolState extends State<CountryCompareTool> {
             ),
           ])),
           const OsintSourceBanner(
-            source: 'Faktendaten (Bevoelkerung, Flaeche, Gini-Index, Sprachen, '
-                'Waehrung) ueber restcountries.com.',
+            source: 'Stammdaten (Fläche, Hauptstadt, Sprachen, Währung) aus dem '
+                'offenen Länderverzeichnis, Einwohnerzahl und Gini-Index von '
+                'der Weltbank.',
             accent: _kAccent,
             sources: [
-              OsintSource('restcountries.com', 'https://restcountries.com')
+              OsintSource(
+                  'Länderverzeichnis', 'https://github.com/mledoze/countries'),
+              OsintSource('Weltbank', 'https://data.worldbank.org'),
             ],
           ),
           if (_error != null)
@@ -348,13 +441,13 @@ class _CountryCompareToolState extends State<CountryCompareTool> {
                 ),
               ]),
               const SizedBox(height: 12),
-              _compareRow('Bevoelkerung', _population(_a), _population(_b)),
-              _compareRow('Flaeche', _area(_a), _area(_b)),
+              _compareRow('Bevölkerung', _population(_a), _population(_b)),
+              _compareRow('Fläche', _area(_a), _area(_b)),
               _compareRow('Dichte', _density(_a), _density(_b)),
               _compareRow('Hauptstadt', _capital(_a), _capital(_b)),
               _compareRow('Region', _region(_a), _region(_b)),
               _compareRow('Gini-Index', _gini(_a), _gini(_b)),
-              _compareRow('Waehrung', _currencies(_a), _currencies(_b)),
+              _compareRow('Währung', _currencies(_a), _currencies(_b)),
               _compareRow('Sprachen', _languages(_a), _languages(_b)),
             ])),
         ]),

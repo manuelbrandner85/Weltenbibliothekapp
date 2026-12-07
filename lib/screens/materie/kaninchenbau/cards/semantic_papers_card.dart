@@ -5,7 +5,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../models/thread.dart';
+import '../services/kb_result.dart';
 import '../widgets/kb_design.dart';
+import '../widgets/kb_result_list.dart';
 
 class SemanticPapersCard extends StatelessWidget {
   final List<SemanticPaper> papers;
@@ -35,7 +37,7 @@ class SemanticPapersCard extends StatelessWidget {
                     fontWeight: FontWeight.bold)),
             const Spacer(),
             if (papers.isNotEmpty)
-              Text('${papers.length}',
+              Text(kbCount(papers),
                   style: TextStyle(
                       color: Colors.white.withValues(alpha: 0.5),
                       fontSize: 11)),
@@ -47,10 +49,13 @@ class SemanticPapersCard extends StatelessWidget {
           const SizedBox(height: 14),
           if (loading)
             _buildLoading()
-          else if (papers.isEmpty)
-            _buildEmpty()
           else
-            ...papers.take(6).map(_buildPaper),
+            KbResultList(
+              items: papers,
+              first: 6,
+              builder: _buildPaper,
+              empty: _buildEmpty(),
+            ),
         ],
       ),
     );
@@ -99,9 +104,7 @@ class SemanticPapersCard extends StatelessWidget {
                     style: const TextStyle(
                         color: Colors.white,
                         fontSize: 12,
-                        fontWeight: FontWeight.w600),
-                    maxLines: 3,
-                    overflow: TextOverflow.ellipsis),
+                        fontWeight: FontWeight.w600)),
               ),
               if (p.openAccess != null)
                 Container(
@@ -127,9 +130,7 @@ class SemanticPapersCard extends StatelessWidget {
                 child: Text(p.authors,
                     style: TextStyle(
                         color: Colors.white.withValues(alpha: 0.45),
-                        fontSize: 10),
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis),
+                        fontSize: 10)),
               ),
               if (p.year != null) ...[
                 const SizedBox(width: 8),
@@ -150,13 +151,12 @@ class SemanticPapersCard extends StatelessWidget {
             ]),
             if ((p.abstract_ ?? '').isNotEmpty) ...[
               const SizedBox(height: 4),
-              Text(p.abstract_!,
+              KbExpandableText(p.abstract_!,
                   style: TextStyle(
                       color: Colors.white.withValues(alpha: 0.45),
                       fontSize: 10,
                       height: 1.4),
-                  maxLines: 2,
-                  overflow: TextOverflow.ellipsis),
+                  maxLines: 2),
             ],
           ]),
         ),

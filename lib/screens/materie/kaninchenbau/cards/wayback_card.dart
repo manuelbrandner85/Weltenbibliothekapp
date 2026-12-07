@@ -8,7 +8,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../models/thread.dart';
+import '../services/kb_result.dart';
 import '../widgets/kb_design.dart';
+import '../widgets/kb_result_list.dart';
 
 class WaybackCard extends StatelessWidget {
   final List<WaybackSnapshot> snapshots;
@@ -44,7 +46,7 @@ class WaybackCard extends StatelessWidget {
               const Spacer(),
               if (snapshots.isNotEmpty)
                 Text(
-                  '${snapshots.length} Snapshots',
+                  '${kbCount(snapshots)} Snapshots',
                   style: TextStyle(
                     color: Colors.white.withValues(alpha: 0.4),
                     fontSize: 11,
@@ -63,10 +65,12 @@ class WaybackCard extends StatelessWidget {
           const SizedBox(height: 14),
           if (loading)
             _buildLoading()
-          else if (snapshots.isEmpty)
-            _buildEmpty()
           else
-            ...snapshots.map((s) => _buildSnapshot(context, s)),
+            KbResultList(
+              items: snapshots,
+              builder: (s) => _buildSnapshot(context, s),
+              empty: _buildEmpty(),
+            ),
         ],
       ),
     );
@@ -133,8 +137,6 @@ class WaybackCard extends StatelessWidget {
             Expanded(
               child: Text(
                 s.url,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
                 style: const TextStyle(
                   color: Colors.white,
                   fontSize: 12,

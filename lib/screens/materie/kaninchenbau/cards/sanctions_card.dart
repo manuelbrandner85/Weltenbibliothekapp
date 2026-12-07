@@ -1,13 +1,15 @@
-/// 🚫 SANKTIONEN — OFAC, EU, UK, UN Listen.
+/// 🚫 SANKTIONEN — Sanktionsliste der Vereinten Nationen.
 ///
-/// Quelle: OpenSanctions API (kein Key).
+/// Quelle: UN Security Council Consolidated List. EU, USA und UK als Suchlinks.
 library;
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../models/thread.dart';
+import '../services/kb_result.dart';
 import '../widgets/kb_design.dart';
+import '../widgets/kb_result_list.dart';
 import '../../../../widgets/wb_empty_text.dart';
 
 class SanctionsCard extends StatelessWidget {
@@ -44,7 +46,7 @@ class SanctionsCard extends StatelessWidget {
               const Spacer(),
               if (entries.isNotEmpty)
                 Text(
-                  '${entries.length} Treffer',
+                  '${kbCount(entries)} Treffer',
                   style: TextStyle(
                     color: Colors.white.withValues(alpha: 0.4),
                     fontSize: 11,
@@ -54,7 +56,7 @@ class SanctionsCard extends StatelessWidget {
           ),
           const SizedBox(height: 4),
           Text(
-            'OFAC · EU · UK · UN — wer ist gelistet?',
+            'Sanktionsliste der Vereinten Nationen',
             style: TextStyle(
               color: Colors.white.withValues(alpha: 0.45),
               fontSize: 11,
@@ -63,10 +65,12 @@ class SanctionsCard extends StatelessWidget {
           const SizedBox(height: 14),
           if (loading)
             _buildLoading()
-          else if (entries.isEmpty)
-            _buildEmpty()
           else
-            ...entries.map((e) => _buildEntry(context, e)),
+            KbResultList(
+              items: entries,
+              builder: (e) => _buildEntry(context, e),
+              empty: _buildEmpty(),
+            ),
         ],
       ),
     );
@@ -89,7 +93,7 @@ class SanctionsCard extends StatelessWidget {
   Widget _buildEmpty() => Padding(
         padding: const EdgeInsets.all(20),
         child: WBEmptyText(
-          'Keine Sanktionseinträge gefunden — gut so?',
+          'Kein Eintrag auf der UN-Liste. Andere Listen sind damit nicht geprüft.',
           style: TextStyle(color: Colors.white.withValues(alpha: 0.4)),
         ),
       );
@@ -116,8 +120,6 @@ class SanctionsCard extends StatelessWidget {
                 Expanded(
                   child: Text(
                     e.name,
-                    maxLines: 2,
-                    overflow: TextOverflow.ellipsis,
                     style: const TextStyle(
                       color: Colors.white,
                       fontSize: 14,
@@ -146,10 +148,8 @@ class SanctionsCard extends StatelessWidget {
             ),
             if (e.reason != null && e.reason!.isNotEmpty) ...[
               const SizedBox(height: 6),
-              Text(
-                e.reason!,
+              KbExpandableText(e.reason!,
                 maxLines: 2,
-                overflow: TextOverflow.ellipsis,
                 style: TextStyle(
                   color: Colors.white.withValues(alpha: 0.6),
                   fontSize: 12,

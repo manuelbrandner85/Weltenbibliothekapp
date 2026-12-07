@@ -4,6 +4,7 @@ import 'package:http/http.dart' as http;
 import '../../../theme/wb_cinematic_tokens.dart';
 import '../../../widgets/cinematic/wb_glass_app_bar.dart';
 import '../../../widgets/materie/osint_source_banner.dart';
+import '../kaninchenbau/services/kb_result.dart';
 import '../../../utils/osint_result_share.dart';
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -51,13 +52,23 @@ class _IpOsintToolState extends State<IpOsintTool> {
       final resp = await http.get(uri).timeout(const Duration(seconds: 20));
       final data = jsonDecode(resp.body) as Map<String, dynamic>;
       if (data['success'] == false) {
-        throw Exception(data['message']?.toString() ?? 'IP nicht gefunden');
+        final message = kbText(data['message']).toLowerCase();
+        throw KbSourceException(message.contains('invalid')
+            ? 'Keine gültige IP-Adresse oder Domain.'
+            : message.contains('reserved')
+                ? 'Diese IP-Adresse ist privat oder reserviert. Dazu gibt es '
+                    'keine öffentlichen Daten.'
+                : 'Quelle gerade nicht erreichbar. Bitte erneut versuchen.');
       }
-      setState(() => _result = data);
+      if (mounted) setState(() => _result = data);
     } catch (e) {
-      setState(() => _error = 'Abfrage fehlgeschlagen. Bitte IP pruefen.');
+      if (mounted) {
+        setState(() => _error = e is KbSourceException
+            ? e.message
+            : 'Quelle gerade nicht erreichbar. Bitte erneut versuchen.');
+      }
     } finally {
-      setState(() => _loading = false);
+      if (mounted) setState(() => _loading = false);
     }
   }
 
@@ -169,7 +180,7 @@ class _IpOsintToolState extends State<IpOsintTool> {
             ),
           ])),
           const OsintSourceBanner(
-            source: 'Live-Geolokalisierung, ISP und ASN ueber ipwho.is. '
+            source: 'Live-Geolokalisierung, ISP und ASN über ipwho.is. '
                 'Standort ist auf Stadt-/Provider-Ebene genau, nicht hausgenau.',
             accent: _kAccent,
             sources: [OsintSource('ipwho.is', 'https://ipwho.is')],

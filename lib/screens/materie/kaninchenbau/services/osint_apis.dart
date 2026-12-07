@@ -1,14 +1,13 @@
-/// 🕵️ OSINT-API-Layer — alle externen kostenlosen Datenquellen.
+/// 🕵️ OSINT-Quellen für die Recherche-Karten, alle ohne eigenen Schlüssel.
 ///
-/// Quellen (alle key-frei):
-///  • OpenAlex            — 240M Wissenschaftspaper + Citations
-///  • OpenSanctions       — OFAC/EU/UK/UN Sanktionslisten
-///  • SEC EDGAR           — US-Firmen-Filings (10-K, 13F)
-///  • OpenCorporates      — 200M+ Firmen weltweit (Free-Tier ohne Key)
-///  • LittleSis           — Power-Broker-Datenbank
-///  • Wayback Machine CDX — alle historischen Web-Snapshots
-///  • CourtListener       — US-Gerichtsakten + Urteile
-///  • Google Fact Check   — globale Fakten-Checks (optional Key)
+///  • OpenAlex            — wissenschaftliche Arbeiten
+///  • UN-Sanktionsliste   — Personen und Organisationen
+///  • SEC EDGAR           — US-Firmen-Filings
+///  • OpenCorporates      — Firmen (nur mit Zugang, sonst leer)
+///  • LittleSis           — Beziehungen zwischen Personen und Firmen
+///  • Wayback Machine     — archivierte Fassungen
+///  • CourtListener       — Suchlinks zu US-Gerichtsakten
+///  • Faktenchecks        — über unseren Server, sonst Suchlinks
 library;
 
 import 'dart:convert';
@@ -17,151 +16,60 @@ import 'package:http/http.dart' as http;
 
 import '../../../../config/api_config.dart';
 import '../models/thread.dart';
+import 'kb_result.dart';
 
 class OsintApis {
   static final OsintApis instance = OsintApis._();
   OsintApis._();
 
-  // ═══════════════════════════════════════════════════════════════
-  // 1. OPENALEX — wissenschaftliche Papers (kein API-Key)
-  // ═══════════════════════════════════════════════════════════════
-  Future<List<AcademicPaper>> fetchOpenAlexPapers(String topic,
-      {int limit = 6}) async {
-    try {
-      // Über Worker-Proxy damit Titel auf Deutsch übersetzt werden
-      final resp = await http
-          .get(
-            Uri.parse(
-                '${ApiConfig.workerUrl}/api/kaninchenbau/openalex?topic=${Uri.encodeComponent(topic)}&limit=$limit'),
-          )
-          .timeout(const Duration(seconds: 18));
-      if (resp.statusCode == 200) {
-        final data = jsonDecode(resp.body) as Map<String, dynamic>;
-        final results = (data['results'] as List?) ?? const [];
-        return results.map((raw) {
-          final m = raw as Map<String, dynamic>;
-          return AcademicPaper(
-            title: (m['title'] ?? '').toString(),
-            doi: (m['doi'] ?? '').toString(),
-            authors: ((m['authors'] as List?) ?? const []).cast<String>(),
-            year: m['year'] as int?,
-            citations: (m['citations'] as int?) ?? 0,
-            url: (m['url'] ?? '').toString(),
-            source: 'OpenAlex',
-          );
-        }).toList();
-      }
-    } catch (e) {
-      if (kDebugMode) debugPrint('osint_apis: silent catch -> $e');
-    }
-
-    // Direkter Fallback wenn Worker nicht erreichbar
-    try {
-      final resp2 = await http.get(
-        Uri.parse(
-            'https://api.openalex.org/works?search=${Uri.encodeComponent(topic)}&per_page=$limit&sort=cited_by_count:desc'),
-        headers: {
-          'User-Agent':
-              'WeltenbibliothekKaninchenbau/1.0 (mailto:dev@weltenbibliothek.app)'
-        },
-      ).timeout(const Duration(seconds: 12));
-      if (resp2.statusCode != 200) return [];
-      final data = jsonDecode(resp2.body) as Map<String, dynamic>;
-      final results = (data['results'] as List?) ?? const [];
-      return results.map((raw) {
-        final m = raw as Map<String, dynamic>;
-        final authorships = (m['authorships'] as List?) ?? const [];
-        final authors = authorships
-            .take(4)
-            .map((a) => (a['author']?['display_name'] ?? '').toString())
-            .where((s) => s.isNotEmpty)
-            .toList();
-        return AcademicPaper(
-          title: (m['title'] ?? m['display_name'] ?? '').toString(),
-          doi: (m['doi'] ?? '').toString().replaceFirst('https://doi.org/', ''),
-          authors: authors,
-          year: m['publication_year'] as int?,
-          citations: (m['cited_by_count'] as int?) ?? 0,
-          url: (m['doi'] ?? m['id'] ?? '').toString(),
+  Future<List<AcademicPaper>> fetchOpenAlexPapers(String topic) => loadKb(
+        'openalex',
+        topic,
+        (m) => AcademicPaper(
+          title: kbText(m['title']),
+          doi: kbText(m['doi']),
+          authors: kbTexts(m['authors']),
+          year: kbInt(m['year']),
+          citations: kbInt(m['citations']) ?? 0,
+          url: kbText(m['url']),
           source: 'OpenAlex',
-        );
-      }).toList();
-    } catch (e) {
-      debugPrint('OpenAlex-Error: $e');
-      return [];
-    }
-  }
+        ),
+        list: 'results',
+      );
 
-  // ═══════════════════════════════════════════════════════════════
-  // 2. OPENSANCTIONS — Sanktionslisten (kein API-Key)
-  // ═══════════════════════════════════════════════════════════════
-  Future<List<SanctionEntry>> fetchSanctions(String topic,
-      {int limit = 5}) async {
-    try {
-      final url = Uri.parse(
-          'https://api.opensanctions.org/search/default?q=${Uri.encodeComponent(topic)}&limit=$limit');
-      final resp = await http.get(url).timeout(const Duration(seconds: 12));
-      if (resp.statusCode != 200) return [];
-      final data = jsonDecode(resp.body) as Map<String, dynamic>;
-      final results = (data['results'] as List?) ?? const [];
-      return results.map((raw) {
-        final m = raw as Map<String, dynamic>;
-        final props = (m['properties'] as Map?) ?? {};
-        final datasets = (m['datasets'] as List?)?.cast<String>() ?? [];
-        return SanctionEntry(
-          name: ((m['caption'] ?? m['name']) ?? '').toString(),
-          type: (m['schema'] ?? '').toString(),
-          sanctioningAuthorities:
-              datasets.map((d) => _prettyDataset(d)).toSet().toList(),
-          country: ((props['country'] as List?)?.firstOrNull ?? '').toString(),
-          reason: ((props['notes'] as List?)?.firstOrNull ?? '').toString(),
-          url: 'https://www.opensanctions.org/entities/${m['id']}',
-        );
-      }).toList();
-    } catch (e) {
-      debugPrint('OpenSanctions-Error: $e');
-      return [];
-    }
-  }
+  /// Geprüft wird die UN-Liste. Für EU, USA und UK gibt es Suchlinks.
+  Future<List<SanctionEntry>> fetchSanctions(String topic) => loadKb(
+        'opensanctions',
+        topic,
+        (m) => SanctionEntry(
+          name: kbText(m['name']),
+          type: kbText(m['schema']),
+          sanctioningAuthorities: const ['UN'],
+          country: kbTexts(m['countries']).join(', '),
+          reason: kbText(m['notes']),
+          url: kbTextOrNull(m['url']),
+        ),
+        list: 'results',
+      );
 
-  String _prettyDataset(String d) {
-    if (d.contains('ofac')) return 'OFAC';
-    if (d.contains('eu_')) return 'EU';
-    if (d.contains('gb_') || d.contains('uk_')) return 'UK';
-    if (d.contains('un_sc')) return 'UN';
-    if (d.contains('ch_')) return 'CH';
-    return d.split('_').first.toUpperCase();
-  }
-
-  // ═══════════════════════════════════════════════════════════════
-  // 3. SEC EDGAR — US-Firmen-Filings (kein API-Key)
-  // Search-Endpoint via efts.sec.gov (full-text)
-  // ═══════════════════════════════════════════════════════════════
   Future<List<Shareholding>> fetchSecHoldings(String topic,
       {int limit = 5}) async {
     try {
       // Full-text search von EDGAR (gibt Filings-Treffer zurück)
-      final url = Uri.parse(
-          'https://efts.sec.gov/LATEST/search-index?q=${Uri.encodeComponent(topic)}&forms=13F-HR&hits=$limit');
-      final resp = await http.get(url, headers: {
-        'User-Agent': 'WeltenbibliothekKaninchenbau dev@weltenbibliothek.app',
-      }).timeout(const Duration(seconds: 12));
-      if (resp.statusCode != 200) return [];
-      final data = jsonDecode(resp.body) as Map<String, dynamic>;
+      final data = await kbGetJson(Uri.parse(
+              'https://efts.sec.gov/LATEST/search-index?q=${Uri.encodeComponent(topic)}&forms=13F-HR&hits=$limit'))
+          as Map<String, dynamic>;
       final hits = ((data['hits'] as Map?)?['hits'] as List?) ?? const [];
       return hits.map((raw) {
         final m = raw as Map<String, dynamic>;
         final src = (m['_source'] as Map?) ?? {};
-        final displayNames = ((src['display_names'] as List?) ?? const [])
-            .map((e) => e.toString())
-            .toList();
-        final holder = displayNames.isNotEmpty ? displayNames.first : 'Unknown';
+        final displayNames = kbTexts(src['display_names']);
         return Shareholding(
-          holder: holder,
+          holder: displayNames.isNotEmpty ? displayNames.first : 'Unknown',
           company: topic,
           source: 'SEC EDGAR',
           url:
-              'https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=${src['ciks']?.first ?? ''}',
+              'https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=${kbTexts(src['ciks']).firstOrNull ?? ''}',
         );
       }).toList();
     } catch (e) {
@@ -170,9 +78,6 @@ class OsintApis {
     }
   }
 
-  // ═══════════════════════════════════════════════════════════════
-  // 4. OPENCORPORATES — Firmen weltweit (Free Tier ohne Key)
-  // ═══════════════════════════════════════════════════════════════
   Future<List<Map<String, dynamic>>> fetchOpenCorporates(String topic,
       {int limit = 5}) async {
     try {
@@ -200,201 +105,102 @@ class OsintApis {
     }
   }
 
-  // ═══════════════════════════════════════════════════════════════
-  // 5. LITTLESIS — Power-Broker-Beziehungen (kein API-Key)
-  // ═══════════════════════════════════════════════════════════════
-  Future<List<PowerRelation>> fetchLittleSisRelations(String topic,
-      {int limit = 6}) async {
-    try {
-      // 1. Entity-ID suchen
-      final searchUrl = Uri.parse(
-          'https://littlesis.org/api/entities/search?q=${Uri.encodeComponent(topic)}');
-      final searchResp =
-          await http.get(searchUrl).timeout(const Duration(seconds: 10));
-      if (searchResp.statusCode != 200) return [];
-      final searchData = jsonDecode(searchResp.body) as Map<String, dynamic>;
-      final dataList = (searchData['data'] as List?) ?? const [];
-      if (dataList.isEmpty) return [];
-      final entityId = (dataList.first as Map)['id'];
+  Future<List<PowerRelation>> fetchLittleSisRelations(String topic) => loadKb(
+        'relations',
+        topic,
+        (m) => PowerRelation(
+          entity1: kbText(m['entity1']),
+          entity2: kbText(m['entity2']),
+          relationType: kbText(m['relationType']),
+          description: kbText(m['description']),
+          amount: kbInt(m['amount']),
+          currency: kbTextOrNull(m['currency']) ?? 'USD',
+          url: kbTextOrNull(m['url']),
+        ),
+      );
 
-      // 2. Beziehungen holen
-      final relUrl = Uri.parse(
-          'https://littlesis.org/api/entities/$entityId/relationships?per_page=$limit');
-      final relResp =
-          await http.get(relUrl).timeout(const Duration(seconds: 10));
-      if (relResp.statusCode != 200) return [];
-      final relData = jsonDecode(relResp.body) as Map<String, dynamic>;
-      final rels = (relData['data'] as List?) ?? const [];
-
-      return rels.map((raw) {
-        final m = raw as Map;
-        final r = (m['attributes'] as Map?) ?? {};
-        return PowerRelation(
-          entity1: (r['entity1_label'] ?? '').toString(),
-          entity2: (r['entity2_label'] ?? '').toString(),
-          relationType: _categorizeLittleSis((r['category_id'] as int?) ?? 0),
-          description: (r['description'] ?? '').toString(),
-          amount: r['amount'] as int?,
-          url: 'https://littlesis.org/relationships/${m['id']}',
-        );
-      }).toList();
-    } catch (e) {
-      debugPrint('LittleSis-Error: $e');
-      return [];
-    }
-  }
-
-  String _categorizeLittleSis(int catId) {
-    // LittleSis Category IDs (vereinfacht)
-    switch (catId) {
-      case 1:
-        return 'Position';
-      case 3:
-        return 'Mitgliedschaft';
-      case 4:
-        return 'Familie';
-      case 5:
-        return 'Spende';
-      case 6:
-        return 'Transaktion';
-      case 10:
-        return 'Eigentum';
-      case 11:
-        return 'Hedge';
-      case 12:
-        return 'Berufliche Beziehung';
-      default:
-        return 'Verbindung';
-    }
-  }
-
-  // ═══════════════════════════════════════════════════════════════
-  // 6. WAYBACK MACHINE CDX — historische Snapshots (kein Key)
-  // ═══════════════════════════════════════════════════════════════
+  /// Archivierte Fassungen des deutschen Wikipedia-Artikels, neueste zuerst.
   Future<List<WaybackSnapshot>> fetchWaybackSnapshots(String topic,
-      {int limit = 12}) async {
-    try {
-      // Erst URL aus Topic ableiten — primäre Suche via Wikipedia-URL
-      final probeUrl = 'wikipedia.org/wiki/${Uri.encodeComponent(topic)}';
-      final url = Uri.parse(
-          'https://web.archive.org/cdx/search/cdx?url=$probeUrl&output=json&limit=$limit&filter=statuscode:200');
-      final resp = await http.get(url).timeout(const Duration(seconds: 12));
-      if (resp.statusCode != 200) return [];
-      final data = jsonDecode(resp.body) as List;
-      if (data.isEmpty) return [];
-      // Erste Zeile = Header, Rest = Daten
-      final header = (data.first as List).map((e) => e.toString()).toList();
-      final urlIdx = header.indexOf('original');
-      final tsIdx = header.indexOf('timestamp');
-      final statusIdx = header.indexOf('statuscode');
-      final snapshots = <WaybackSnapshot>[];
-      for (var i = 1; i < data.length; i++) {
-        final row = (data[i] as List).map((e) => e.toString()).toList();
-        if (row.length < header.length) continue;
-        final origUrl = row[urlIdx];
-        final ts = row[tsIdx];
-        snapshots.add(WaybackSnapshot(
-          url: origUrl,
-          archiveUrl: 'https://web.archive.org/web/$ts/$origUrl',
-          timestamp: ts,
-          statusCode: int.tryParse(row[statusIdx]) ?? 200,
-        ));
-      }
-      // Sort newest first
-      snapshots.sort((a, b) => b.timestamp.compareTo(a.timestamp));
-      return snapshots.take(limit).toList();
-    } catch (e) {
-      debugPrint('Wayback-Error: $e');
-      return [];
-    }
-  }
-
-  // ═══════════════════════════════════════════════════════════════
-  // 7. COURTLISTENER — US-Gerichtsakten (Read-only ohne Key)
-  // ═══════════════════════════════════════════════════════════════
-  Future<List<CourtCase>> fetchCourtCases(String topic, {int limit = 6}) async {
-    try {
-      // 2026-06-07: REST v3 ist EOL, v4 ist aktuelle stabile Version.
-      final url = Uri.parse(
-          'https://www.courtlistener.com/api/rest/v4/search/?q=${Uri.encodeComponent(topic)}&type=o&order_by=score+desc&format=json');
-      final resp = await http.get(url).timeout(const Duration(seconds: 12));
-      if (resp.statusCode != 200) return [];
-      final data = jsonDecode(resp.body) as Map<String, dynamic>;
-      final results = (data['results'] as List?) ?? const [];
-      return results.take(limit).map((raw) {
-        final m = raw as Map<String, dynamic>;
-        return CourtCase(
-          caseName: (m['caseName'] ?? m['caseNameShort'] ?? '').toString(),
-          court: (m['court'] ?? '').toString(),
-          snippet: (m['snippet'] ?? '').toString(),
-          date: (m['dateFiled'] ?? '').toString(),
-          url: m['absolute_url'] != null
-              ? 'https://www.courtlistener.com${m['absolute_url']}'
-              : null,
+          {int limit = 100}) =>
+      guardKb(() async {
+        final page =
+            'de.wikipedia.org/wiki/${Uri.encodeComponent(topic.trim().replaceAll(' ', '_'))}';
+        // Ein negatives Limit liefert die neuesten Einträge.
+        final data = await kbGetJson(
+          kbSourceUri('https://web.archive.org/cdx/search/cdx'
+              '?url=${Uri.encodeQueryComponent(page)}&output=json'
+              '&limit=-$limit&filter=statuscode:200'
+              '&fl=timestamp,original,statuscode'),
+          seconds: 30,
+        ) as List;
+        final rows = data.skip(1).map(kbTexts).where((r) => r.length >= 3);
+        final snapshots = [
+          for (final row in rows)
+            WaybackSnapshot(
+              url: row[1],
+              archiveUrl: 'https://web.archive.org/web/${row[0]}/${row[1]}',
+              timestamp: row[0],
+              statusCode: int.tryParse(row[2]) ?? 200,
+            ),
+        ]..sort((a, b) => b.timestamp.compareTo(a.timestamp));
+        return KbResult(
+          snapshots,
+          links: [
+            KbLink('Alle Fassungen im Archiv',
+                'https://web.archive.org/web/*/https://$page'),
+          ],
         );
-      }).toList();
-    } catch (e) {
-      debugPrint('CourtListener-Error: $e');
-      return [];
-    }
-  }
+      });
 
-  // ═══════════════════════════════════════════════════════════════
-  // 8. GOOGLE FACT CHECK TOOLS — via Worker-Proxy (Key bleibt server-side)
-  // Falls Worker keinen Key hat: Fallback zu Snopes/Politifact/Correctiv-Links.
-  // ═══════════════════════════════════════════════════════════════
-  Future<List<FactCheck>> fetchFactChecks(String topic, {int limit = 6}) async {
-    final fallbackLinks = [
-      FactCheck(
-        claim: 'Snopes durchsuchen: $topic',
-        verdict: 'Externes Archiv',
-        publisher: 'Snopes',
-        url: 'https://www.snopes.com/?s=${Uri.encodeComponent(topic)}',
-      ),
-      FactCheck(
-        claim: 'Politifact durchsuchen: $topic',
-        verdict: 'Externes Archiv',
-        publisher: 'Politifact',
-        url:
-            'https://www.politifact.com/search/?q=${Uri.encodeComponent(topic)}',
-      ),
-      FactCheck(
-        claim: 'Correctiv durchsuchen: $topic',
-        verdict: 'Externes Archiv',
-        publisher: 'Correctiv',
-        url: 'https://correctiv.org/?s=${Uri.encodeComponent(topic)}',
-      ),
+  Future<List<CourtCase>> fetchCourtCases(String topic) => loadKb(
+        'courtlistener',
+        topic,
+        (m) => CourtCase(
+          caseName: kbText(m['caseName']),
+          court: kbText(m['court']),
+          snippet: kbText(m['snippet']),
+          date: kbText(m['dateFiled']),
+          url: kbTextOrNull(m['url']),
+        ),
+      );
+
+  /// Faktenchecks über unseren Server. Ohne Datenzugang bleiben Suchlinks.
+  Future<List<FactCheck>> fetchFactChecks(String topic) {
+    final q = Uri.encodeQueryComponent(topic);
+    final links = [
+      KbLink('Suchlink Correctiv', 'https://correctiv.org/?s=$q'),
+      KbLink('Suchlink Snopes', 'https://www.snopes.com/?s=$q'),
+      KbLink('Suchlink Politifact', 'https://www.politifact.com/search/?q=$q'),
     ];
-
-    try {
-      // Worker-Proxy aufrufen (API-Key bleibt server-side im Worker)
-      final url = Uri.parse(
-          '${ApiConfig.workerUrl}/api/factcheck/search?q=${Uri.encodeComponent(topic)}');
-      final resp = await http.get(url).timeout(const Duration(seconds: 12));
-      if (resp.statusCode != 200) return fallbackLinks;
-      final data = jsonDecode(resp.body) as Map<String, dynamic>;
-      if (data['fallback'] == true) return fallbackLinks;
-      final claims = (data['claims'] as List?) ?? const [];
-      final out = <FactCheck>[];
-      for (final raw in claims.take(limit)) {
-        final m = raw as Map<String, dynamic>;
-        final reviews = (m['claimReview'] as List?) ?? const [];
-        for (final r in reviews) {
-          final review = r as Map<String, dynamic>;
-          out.add(FactCheck(
-            claim: (m['text'] ?? '').toString(),
-            claimant: (m['claimant'] ?? '').toString(),
-            verdict: (review['textualRating'] ?? '').toString(),
-            publisher: (review['publisher']?['name'] ?? '').toString(),
-            url: (review['url'] ?? '').toString(),
-            date: (review['reviewDate'] ?? '').toString(),
-          ));
-        }
+    return guardKb<FactCheck>(() async {
+      final data = await kbGetJson(
+              Uri.parse('${ApiConfig.workerUrl}/api/factcheck/search?q=$q'))
+          as Map<String, dynamic>;
+      if (data['fallback'] == true) {
+        return KbResult(const [], linksOnly: true, links: links);
       }
-      return out.isEmpty ? fallbackLinks : out;
-    } catch (e) {
-      debugPrint('FactCheck-Error: $e');
-      return fallbackLinks;
-    }
+      final checks = [
+          for (final c in (data['claims'] as List? ?? const []).cast<Map>())
+            for (final r in (c['claimReview'] as List? ?? const []).cast<Map>())
+              FactCheck(
+                claim: kbText(c['text']),
+                claimant: kbText(c['claimant']),
+                verdict: kbText(r['textualRating']),
+                publisher: r['publisher'] is Map
+                    ? kbText((r['publisher'] as Map)['name'])
+                    : '',
+                url: kbTextOrNull(r['url']),
+                date: kbText(r['reviewDate']),
+              ),
+      ];
+      return KbResult(
+        checks,
+        note: checks.any((c) => c.publisher == 'KI-Analyse')
+            ? 'KI-Analyse: automatische Einschätzung ohne geprüfte Quelle. '
+                'Bitte selbst nachprüfen.'
+            : null,
+        links: links,
+      );
+    }, links: links);
   }
 }

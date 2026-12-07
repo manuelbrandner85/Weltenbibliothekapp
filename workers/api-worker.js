@@ -66,7 +66,7 @@ import { handleMediaRoutes } from './src/routes/media.js';
 import { handleMentorRoutes } from './src/routes/mentor.js';
 import { handleMiscRoutes } from './src/routes/misc.js';
 import { handleNotificationRoutes } from './src/routes/notifications.js';
-import { handleOsintToolRoutes } from './src/routes/osint-tools.js';
+import { handleOsintToolRoutes, OSINT_TOOL_PATHS } from './src/routes/osint-tools.js';
 import { handleProfileRoutes } from './src/routes/profile.js';
 import { handlePushRoutes } from './src/routes/push.js';
 import { handleRechercheRoutes } from './src/routes/recherche.js';
@@ -136,6 +136,11 @@ export default {
     // ── Admin Benutzer-Aktionen ───────────────────────────────
     if (path.startsWith('/api/admin/')) {
       return handleAdminRoutes(request, env, ctx, url, path, method);
+    }
+
+    if (OSINT_TOOL_PATHS.has(path)) {
+      const _r = await handleOsintToolRoutes(request, env, ctx, url, path, method);
+      if (_r !== NO_MATCH) return _r;
     }
 
     {

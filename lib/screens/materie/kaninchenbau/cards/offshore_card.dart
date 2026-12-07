@@ -7,7 +7,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../models/thread.dart';
+import '../services/kb_result.dart';
 import '../widgets/kb_design.dart';
+import '../widgets/kb_result_list.dart';
 
 class OffshoreCard extends StatelessWidget {
   final List<OffshoreEntity> entities;
@@ -37,7 +39,7 @@ class OffshoreCard extends StatelessWidget {
                     fontWeight: FontWeight.bold)),
             const Spacer(),
             if (entities.isNotEmpty)
-              Text('${entities.length}',
+              Text(kbCount(entities),
                   style: TextStyle(
                       color: Colors.white.withValues(alpha: 0.5),
                       fontSize: 11)),
@@ -49,10 +51,12 @@ class OffshoreCard extends StatelessWidget {
           const SizedBox(height: 14),
           if (loading)
             _buildLoading()
-          else if (entities.isEmpty)
-            _buildEmpty()
           else
-            ...entities.take(8).map(_buildEntity),
+            KbResultList(
+              items: entities,
+              builder: _buildEntity,
+              empty: _buildEmpty(),
+            ),
         ],
       ),
     );
@@ -115,9 +119,7 @@ class OffshoreCard extends StatelessWidget {
                         style: const TextStyle(
                             color: Colors.white,
                             fontSize: 12,
-                            fontWeight: FontWeight.w600),
-                        maxLines: 2,
-                        overflow: TextOverflow.ellipsis),
+                            fontWeight: FontWeight.w600)),
                     const SizedBox(height: 3),
                     Wrap(spacing: 6, children: [
                       if (e.type.isNotEmpty) _badge(e.type, _accent),

@@ -6,6 +6,8 @@ import '../../../config/api_config.dart';
 import '../../../theme/wb_cinematic_tokens.dart';
 import '../../../widgets/cinematic/wb_glass_app_bar.dart';
 import '../../../widgets/materie/osint_source_banner.dart';
+import '../../../utils/wb_error_text.dart';
+import '../kaninchenbau/services/kb_result.dart';
 import '../../../utils/osint_result_share.dart';
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -52,18 +54,27 @@ class _ImageAnalysisToolState extends State<ImageAnalysisTool> {
       );
       final resp = await http.get(uri).timeout(const Duration(seconds: 20));
       final data = jsonDecode(resp.body) as Map<String, dynamic>;
-      if (data['error'] != null) throw Exception(data['error'].toString());
+      if (data['error'] != null) {
+        throw KbSourceException(const [400, 404].contains(resp.statusCode)
+            ? data['error'].toString()
+            : 'Quelle gerade nicht erreichbar. Bitte erneut versuchen.');
+      }
+      if (!mounted) return;
       setState(() {
         _result = data;
       });
     } catch (e) {
-      setState(() {
-        _error = e.toString();
-      });
+      if (mounted) {
+        setState(() {
+          _error = e is KbSourceException ? e.message : wbErrorText(e);
+        });
+      }
     } finally {
-      setState(() {
-        _loading = false;
-      });
+      if (mounted) {
+        setState(() {
+          _loading = false;
+        });
+      }
     }
   }
 
@@ -228,7 +239,6 @@ class _ImageAnalysisToolState extends State<ImageAnalysisTool> {
                     const SizedBox(height: 8),
                     ...(_result!['exif'] as Map)
                         .entries
-                        .take(15)
                         .map((e) => _row(e.key.toString(), e.value.toString())),
                   ])),
 
