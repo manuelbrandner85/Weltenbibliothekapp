@@ -242,7 +242,7 @@ class _BindRuneScreenState extends State<BindRuneScreen> {
         hintStyle: const TextStyle(color: Colors.white38, fontSize: 12),
         filled: true,
         fillColor: Colors.white.withValues(alpha: 0.05),
-        border: OutlineInputBorder(
+        border: WBInsetBorder(
           borderRadius: BorderRadius.circular(12),
           borderSide: BorderSide.none,
         ),
@@ -339,7 +339,7 @@ class _BindRuneScreenState extends State<BindRuneScreen> {
           backgroundColor: _gold,
           foregroundColor: Colors.black,
           padding: const EdgeInsets.symmetric(vertical: 14),
-          shape: RoundedRectangleBorder(
+          shape: WBSlabShape(
             borderRadius: BorderRadius.circular(14),
           ),
           textStyle: const TextStyle(

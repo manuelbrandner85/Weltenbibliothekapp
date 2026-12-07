@@ -271,7 +271,7 @@ class _FrequencyAudioPlayerState extends State<FrequencyAudioPlayer>
           // Session Timer
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-            decoration: BoxDecoration(
+            decoration: WBBoxDecoration(
               color: Colors.black26,
               borderRadius: BorderRadius.circular(20),
             ),

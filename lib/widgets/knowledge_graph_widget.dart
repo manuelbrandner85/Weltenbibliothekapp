@@ -377,7 +377,7 @@ class KnowledgeGraphLegend extends StatelessWidget {
             Container(
               width: 24,
               height: 3,
-              decoration: BoxDecoration(
+              decoration: WBBoxDecoration(
                 color: item.$2,
                 borderRadius: BorderRadius.circular(2),
               ),
@@ -457,7 +457,7 @@ class NodeDetailSheet extends StatelessWidget {
               margin: const EdgeInsets.only(top: 12, bottom: 8),
               width: 36,
               height: 4,
-              decoration: BoxDecoration(
+              decoration: WBBoxDecoration(
                 color: Colors.white.withValues(alpha: 0.2),
                 borderRadius: BorderRadius.circular(2),
               ),
@@ -501,7 +501,7 @@ class NodeDetailSheet extends StatelessWidget {
                       Container(
                         padding: const EdgeInsets.symmetric(
                             horizontal: 8, vertical: 2),
-                        decoration: BoxDecoration(
+                        decoration: WBBoxDecoration(
                           color: node.color.withValues(alpha: 0.2),
                           borderRadius: BorderRadius.circular(6),
                         ),

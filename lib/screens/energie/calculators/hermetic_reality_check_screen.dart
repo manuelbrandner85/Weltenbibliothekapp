@@ -229,11 +229,11 @@ class _HermeticRealityCheckScreenState
             hintStyle: TextStyle(color: Colors.white.withValues(alpha: 0.3)),
             filled: true,
             fillColor: _surface,
-            border: OutlineInputBorder(
+            border: WBInsetBorder(
               borderRadius: BorderRadius.circular(12),
               borderSide: BorderSide(color: _accent.withValues(alpha: 0.3)),
             ),
-            focusedBorder: OutlineInputBorder(
+            focusedBorder: WBInsetBorder(
               borderRadius: BorderRadius.circular(12),
               borderSide: BorderSide(color: _accent, width: 2),
             ),
@@ -249,7 +249,7 @@ class _HermeticRealityCheckScreenState
             style: ElevatedButton.styleFrom(
               backgroundColor: _accent,
               foregroundColor: Colors.black,
-              shape: RoundedRectangleBorder(
+              shape: WBSlabShape(
                   borderRadius: BorderRadius.circular(14)),
             ),
             child: const Text(
@@ -355,7 +355,7 @@ class _HermeticRealityCheckScreenState
       children: [
         Container(
           padding: const EdgeInsets.all(16),
-          decoration: BoxDecoration(
+          decoration: WBBoxDecoration(world: WBWorld.energie, 
             gradient: LinearGradient(
                 colors: [_accent, _accent.withValues(alpha: 0.5)]),
             borderRadius: BorderRadius.circular(14),
@@ -412,7 +412,7 @@ class _HermeticRealityCheckScreenState
             ),
             style: OutlinedButton.styleFrom(
               side: BorderSide(color: _accent.withValues(alpha: 0.6)),
-              shape: RoundedRectangleBorder(
+              shape: WBSlabShape(
                   borderRadius: BorderRadius.circular(12)),
             ),
           ),

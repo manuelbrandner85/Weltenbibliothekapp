@@ -1,3 +1,4 @@
+import 'package:weltenbibliothek/widgets/wb/wb_satellite_map.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:math' as math;
 import 'dart:ui';
@@ -59,7 +60,7 @@ class _MaterieKarteTabProState extends State<MaterieKarteTabPro>
   String _wikiLocationName = '';
 
   // 🗺️ MAP LAYER STATE
-  String _currentMapLayer = 'street';
+  String _currentMapLayer = 'satellite';
 
   // Feature E: Radial layer menu
   bool _layerMenuOpen = false;
@@ -225,7 +226,10 @@ class _MaterieKarteTabProState extends State<MaterieKarteTabPro>
             ),
             children: [
               // 🗺️ DYNAMIC TILE LAYER (based on _currentMapLayer)
-              TileLayer(
+              if (_currentMapLayer == 'satellite')
+                ...wbSatelliteLayers(context)
+              else
+                TileLayer(
                 urlTemplate: _getMapLayerUrl(),
                 userAgentPackageName: 'com.dualrealms.knowledge',
                 maxZoom: 19,
@@ -261,8 +265,8 @@ class _MaterieKarteTabProState extends State<MaterieKarteTabPro>
                         _loadYoutubeForLocation(location.name);
                         _loadWikimediaForLocation(location.name);
                       },
-                      child: _PulsingMarkerMaterie(
-                        categoryColor: _getCategoryColor(location.category),
+                      child: WBMapPin(
+                        color: _getCategoryColor(location.category),
                         icon: _getCategoryIcon(location.category),
                         isSelected: isSelected,
                       ),
@@ -348,7 +352,7 @@ class _MaterieKarteTabProState extends State<MaterieKarteTabPro>
                       right: 0,
                       child: Container(
                         height: _headerCollapsed ? 0 : 120,
-                        decoration: BoxDecoration(
+                        decoration: WBBoxDecoration(world: WBWorld.materie, 
                           gradient: LinearGradient(
                             begin: Alignment.topCenter,
                             end: Alignment.bottomCenter,
@@ -659,7 +663,7 @@ class _MaterieKarteTabProState extends State<MaterieKarteTabPro>
                   margin: const EdgeInsets.only(top: 8, bottom: 12),
                   width: 40,
                   height: 4,
-                  decoration: BoxDecoration(
+                  decoration: WBBoxDecoration(world: WBWorld.materie, 
                     color: Colors.white.withValues(alpha: 0.3),
                     borderRadius: BorderRadius.circular(2),
                   ),
@@ -963,7 +967,7 @@ class _MaterieKarteTabProState extends State<MaterieKarteTabPro>
       return Container(
         height: 240,
         alignment: Alignment.center,
-        decoration: BoxDecoration(
+        decoration: WBBoxDecoration(world: WBWorld.materie, 
           gradient: LinearGradient(
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
@@ -1067,7 +1071,7 @@ class _MaterieKarteTabProState extends State<MaterieKarteTabPro>
                 child: Container(
                   padding:
                       const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-                  decoration: BoxDecoration(
+                  decoration: WBBoxDecoration(world: WBWorld.materie, 
                     color: Colors.black.withValues(alpha: 0.6),
                     borderRadius: BorderRadius.circular(12),
                   ),
@@ -1658,7 +1662,7 @@ class _MaterieKarteTabProState extends State<MaterieKarteTabPro>
       context: context,
       isScrollControlled: true,
       backgroundColor: const Color(0xFF0A1020),
-      shape: const RoundedRectangleBorder(
+      shape: const WBSlabShape(
         borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
       ),
       builder: (ctx) => Padding(
@@ -1676,7 +1680,7 @@ class _MaterieKarteTabProState extends State<MaterieKarteTabPro>
               width: 36,
               height: 4,
               alignment: Alignment.center,
-              decoration: BoxDecoration(
+              decoration: WBBoxDecoration(world: WBWorld.materie, 
                 color: Colors.white.withValues(alpha: 0.3),
                 borderRadius: BorderRadius.circular(2),
               ),
@@ -1719,15 +1723,15 @@ class _MaterieKarteTabProState extends State<MaterieKarteTabPro>
                 ),
                 filled: true,
                 fillColor: accent.withValues(alpha: 0.06),
-                border: OutlineInputBorder(
+                border: WBInsetBorder(
                   borderRadius: BorderRadius.circular(12),
                   borderSide: BorderSide(color: accent.withValues(alpha: 0.25)),
                 ),
-                focusedBorder: OutlineInputBorder(
+                focusedBorder: WBInsetBorder(
                   borderRadius: BorderRadius.circular(12),
                   borderSide: BorderSide(color: accent, width: 1.5),
                 ),
-                enabledBorder: OutlineInputBorder(
+                enabledBorder: WBInsetBorder(
                   borderRadius: BorderRadius.circular(12),
                   borderSide: BorderSide(color: accent.withValues(alpha: 0.25)),
                 ),
@@ -1758,7 +1762,7 @@ class _MaterieKarteTabProState extends State<MaterieKarteTabPro>
                       backgroundColor: accent,
                       foregroundColor: Colors.white,
                       padding: const EdgeInsets.symmetric(vertical: 12),
-                      shape: RoundedRectangleBorder(
+                      shape: WBSlabShape(
                         borderRadius: BorderRadius.circular(12),
                       ),
                     ),
@@ -1797,9 +1801,6 @@ class _MaterieKarteTabProState extends State<MaterieKarteTabPro>
     switch (_currentMapLayer) {
       case 'street':
         return 'https://tile.openstreetmap.org/{z}/{x}/{y}.png';
-      case 'satellite':
-        // Esri World Imagery (Satellite)
-        return 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}';
       case 'terrain':
         // OpenTopoMap (Terrain with contour lines)
         return 'https://tile.opentopomap.org/{z}/{x}/{y}.png';
@@ -1951,75 +1952,6 @@ class _MaterieKarteTabProState extends State<MaterieKarteTabPro>
 // ─────────────────────────────────────────────────────────────────────────────
 // Feature B: Animated pulsing marker (Materie)
 // ─────────────────────────────────────────────────────────────────────────────
-class _PulsingMarkerMaterie extends StatefulWidget {
-  final Color categoryColor;
-  final IconData icon;
-  final bool isSelected;
-
-  const _PulsingMarkerMaterie({
-    required this.categoryColor,
-    required this.icon,
-    required this.isSelected,
-  });
-
-  @override
-  State<_PulsingMarkerMaterie> createState() => _PulsingMarkerMaterieState();
-}
-
-class _PulsingMarkerMaterieState extends State<_PulsingMarkerMaterie>
-    with SingleTickerProviderStateMixin {
-  late AnimationController _ctrl;
-  late Animation<double> _anim;
-
-  @override
-  void initState() {
-    super.initState();
-    _ctrl = AnimationController(
-      vsync: this,
-      duration: const Duration(milliseconds: 2500),
-    )..repeat(reverse: true);
-    _anim = Tween<double>(begin: 0.0, end: 1.0).animate(_ctrl);
-  }
-
-  @override
-  void dispose() {
-    _ctrl.dispose();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return AnimatedBuilder(
-      animation: _anim,
-      builder: (context, _) {
-        final glowAlpha = 0.2 + 0.25 * _anim.value;
-        final blurR = 10.0 + 8.0 * _anim.value;
-        final scale = widget.isSelected ? 1.35 : 1.0;
-        return Transform.scale(
-          scale: scale,
-          child: Container(
-            width: 40,
-            height: 40,
-            decoration: BoxDecoration(
-              shape: BoxShape.circle,
-              color: widget.categoryColor,
-              border: Border.all(color: Colors.white, width: 2),
-              boxShadow: [
-                BoxShadow(
-                  color: widget.categoryColor.withValues(alpha: glowAlpha),
-                  blurRadius: blurR,
-                  spreadRadius: widget.isSelected ? 4 : 2,
-                ),
-              ],
-            ),
-            child: Icon(widget.icon, color: Colors.white, size: 20),
-          ),
-        );
-      },
-    );
-  }
-}
-
 // ─────────────────────────────────────────────────────────────────────────────
 // Feature A: Pulsing icon in panel header (Materie)
 // ─────────────────────────────────────────────────────────────────────────────

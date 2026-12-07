@@ -75,7 +75,7 @@ class _TarotSpreadsScreenState extends State<TarotSpreadsScreen> {
     return WBScaffold(
       world: WBWorld.energie,
       backgroundColor: _bg,
-      appBar: AppBar(
+      appBar: AppBar(flexibleSpace: const WBAppBarWall(world: WBWorld.energie), 
         backgroundColor: _accent,
         title: const Row(children: [
           Text('🔮', style: TextStyle(fontSize: 22)),
@@ -250,7 +250,7 @@ class _SpreadViewState extends State<_SpreadView> {
     return WBScaffold(
       world: WBWorld.energie,
       backgroundColor: _bg,
-      appBar: AppBar(
+      appBar: AppBar(flexibleSpace: const WBAppBarWall(world: WBWorld.energie), 
         backgroundColor: _accent,
         leading: IconButton(
           tooltip: 'Zurück',

@@ -310,7 +310,7 @@ class _ActivityCard extends StatelessWidget {
                   Container(
                     padding:
                         const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
-                    decoration: BoxDecoration(
+                    decoration: WBBoxDecoration(
                       color: color.withValues(alpha: 0.18),
                       borderRadius: BorderRadius.circular(6),
                     ),
@@ -384,7 +384,7 @@ class _SkeletonView extends StatelessWidget {
     Widget bar(double h, {double w = double.infinity}) => Container(
           height: h,
           width: w,
-          decoration: BoxDecoration(
+          decoration: WBBoxDecoration(
             color: Colors.white.withValues(alpha: 0.05),
             borderRadius: BorderRadius.circular(10),
           ),

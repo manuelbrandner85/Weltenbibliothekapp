@@ -87,7 +87,7 @@ class _CrystalDatabaseScreenState extends State<CrystalDatabaseScreen> {
         ],
       ),
       body: Container(
-        decoration: BoxDecoration(
+        decoration: WBBoxDecoration(world: WBWorld.energie, 
           gradient: LinearGradient(
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
@@ -107,7 +107,7 @@ class _CrystalDatabaseScreenState extends State<CrystalDatabaseScreen> {
                   prefixIcon: Icon(Icons.search, color: Colors.white70),
                   filled: true,
                   fillColor: Colors.white.withValues(alpha: 0.1),
-                  border: OutlineInputBorder(
+                  border: WBInsetBorder(
                     borderRadius: BorderRadius.circular(12),
                     borderSide: BorderSide.none,
                   ),

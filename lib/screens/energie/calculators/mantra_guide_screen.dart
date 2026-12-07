@@ -580,7 +580,7 @@ class _JourneyTabState extends State<_JourneyTab> {
                   Container(
                     padding:
                         const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-                    decoration: BoxDecoration(
+                    decoration: WBBoxDecoration(world: WBWorld.energie, 
                       color: Colors.white.withValues(alpha: 0.08),
                       borderRadius: BorderRadius.circular(10),
                     ),
@@ -726,7 +726,7 @@ class _JournalTabState extends State<_JournalTab> {
                         width: 12,
                         height: 6,
                         margin: const EdgeInsets.symmetric(horizontal: 1),
-                        decoration: BoxDecoration(
+                        decoration: WBBoxDecoration(world: WBWorld.energie, 
                           color: i < feeling
                               ? const Color(0xFFCE93D8)
                               : Colors.white.withValues(alpha: 0.1),
@@ -765,7 +765,7 @@ class _JournalTabState extends State<_JournalTab> {
       context: context,
       backgroundColor: const Color(0xFF0B0716),
       isScrollControlled: true,
-      shape: const RoundedRectangleBorder(
+      shape: const WBSlabShape(
         borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
       ),
       builder: (ctx) {
@@ -912,7 +912,7 @@ class _MantraCardState extends State<_MantraCard> {
                 Container(
                   padding:
                       const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-                  decoration: BoxDecoration(
+                  decoration: WBBoxDecoration(world: WBWorld.energie, 
                     color: const Color(0xFFC9A84C).withValues(alpha: 0.2),
                     borderRadius: BorderRadius.circular(10),
                   ),
@@ -936,7 +936,7 @@ class _MantraCardState extends State<_MantraCard> {
               const SizedBox(height: 8),
               Container(
                 padding: const EdgeInsets.all(12),
-                decoration: BoxDecoration(
+                decoration: WBBoxDecoration(world: WBWorld.energie, 
                   color: Colors.black.withValues(alpha: 0.35),
                   borderRadius: BorderRadius.circular(10),
                 ),
@@ -952,7 +952,7 @@ class _MantraCardState extends State<_MantraCard> {
                     .map((e) => Container(
                           padding: const EdgeInsets.symmetric(
                               horizontal: 7, vertical: 2),
-                          decoration: BoxDecoration(
+                          decoration: WBBoxDecoration(world: WBWorld.energie, 
                             color:
                                 const Color(0xFF9C27B0).withValues(alpha: 0.2),
                             borderRadius: BorderRadius.circular(8),

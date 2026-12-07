@@ -1,3 +1,4 @@
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
@@ -100,7 +101,7 @@ class _InternetOutagesScreenState extends State<InternetOutagesScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    return WBScaffold(world: WBWorld.materie, 
       backgroundColor: const Color(0xFF04080F),
       appBar: WBGlassAppBar(
         world: WBWorld.materie,
@@ -178,7 +179,7 @@ class _InternetOutagesScreenState extends State<InternetOutagesScreen> {
   Widget _card(Widget child) => Container(
         margin: const EdgeInsets.only(bottom: 12),
         padding: const EdgeInsets.all(16),
-        decoration: BoxDecoration(
+        decoration: WBBoxDecoration(world: WBWorld.materie, 
           color: _kSurface,
           borderRadius: BorderRadius.circular(12),
           border: Border.all(color: _kBorder),
@@ -200,7 +201,7 @@ class _InternetOutagesScreenState extends State<InternetOutagesScreen> {
       Row(children: [
         Container(
           padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-          decoration: BoxDecoration(
+          decoration: WBBoxDecoration(world: WBWorld.materie, 
             color: c.withValues(alpha: 0.18),
             borderRadius: BorderRadius.circular(6),
           ),

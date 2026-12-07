@@ -60,7 +60,7 @@ class _BookmarkCollectionsScreenState extends State<BookmarkCollectionsScreen> {
       context: context,
       isScrollControlled: true,
       backgroundColor: const Color(0xFF0D0D1A),
-      shape: const RoundedRectangleBorder(
+      shape: const WBSlabShape(
         borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
       ),
       builder: (ctx) => StatefulBuilder(
@@ -79,7 +79,7 @@ class _BookmarkCollectionsScreenState extends State<BookmarkCollectionsScreen> {
                 child: Container(
                   width: 38,
                   height: 4,
-                  decoration: BoxDecoration(
+                  decoration: WBBoxDecoration(
                     color: Colors.white.withValues(alpha: 0.25),
                     borderRadius: BorderRadius.circular(2),
                   ),
@@ -102,7 +102,7 @@ class _BookmarkCollectionsScreenState extends State<BookmarkCollectionsScreen> {
                       TextStyle(color: Colors.white.withValues(alpha: 0.6)),
                   filled: true,
                   fillColor: Colors.white.withValues(alpha: 0.05),
-                  border: OutlineInputBorder(
+                  border: WBInsetBorder(
                     borderRadius: BorderRadius.circular(10),
                     borderSide: BorderSide.none,
                   ),

@@ -93,7 +93,7 @@ class _MoonPhaseTrackerScreenState extends State<MoonPhaseTrackerScreen> {
         ],
       ),
       body: Container(
-        decoration: BoxDecoration(
+        decoration: WBBoxDecoration(world: WBWorld.energie, 
           gradient: LinearGradient(
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
@@ -110,7 +110,7 @@ class _MoonPhaseTrackerScreenState extends State<MoonPhaseTrackerScreen> {
             // Info Card
             Container(
               padding: EdgeInsets.all(16),
-              decoration: BoxDecoration(
+              decoration: WBBoxDecoration(world: WBWorld.energie, 
                 color: Colors.white.withValues(alpha: 0.1),
                 borderRadius: BorderRadius.circular(12),
               ),
@@ -147,7 +147,7 @@ class _MoonPhaseTrackerScreenState extends State<MoonPhaseTrackerScreen> {
   Widget _buildCurrentMoonCard(Map<String, dynamic> phase) {
     return Container(
       padding: EdgeInsets.all(24),
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(world: WBWorld.energie, 
         gradient: LinearGradient(
           colors: [Color(0xFF283593), Color(0xFF1A237E)],
         ),
@@ -199,7 +199,7 @@ class _MoonPhaseTrackerScreenState extends State<MoonPhaseTrackerScreen> {
 
           Container(
             padding: EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-            decoration: BoxDecoration(
+            decoration: WBBoxDecoration(world: WBWorld.energie, 
               color: Colors.white.withValues(alpha: 0.1),
               borderRadius: BorderRadius.circular(20),
             ),
@@ -358,7 +358,7 @@ class _MoonPhaseTrackerScreenState extends State<MoonPhaseTrackerScreen> {
 
     showDialog(
       context: context,
-      builder: (context) => AlertDialog(
+      builder: (context) => WBAlertDialog(
         backgroundColor: Color(0xFF1A1A2E),
         title: Row(
           children: [

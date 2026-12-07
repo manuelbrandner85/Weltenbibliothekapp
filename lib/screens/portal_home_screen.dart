@@ -1,3 +1,4 @@
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:flutter/material.dart';
 // OpenClaw v2.0
 import 'dart:math' as math;
@@ -320,9 +321,9 @@ class _PortalHomeScreenState extends State<PortalHomeScreen>
   void _showPortalColorPicker() {
     showDialog(
       context: context,
-      builder: (context) => AlertDialog(
+      builder: (context) => WBAlertDialog(
         backgroundColor: Colors.black.withValues(alpha: 0.95),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+        shape: WBSlabShape(borderRadius: BorderRadius.circular(20)),
         title: const Row(
           children: [
             Icon(Icons.palette, color: Color(0xFFFFD700)),
@@ -415,7 +416,7 @@ class _PortalHomeScreenState extends State<PortalHomeScreen>
       child: Container(
         margin: const EdgeInsets.symmetric(vertical: 8),
         padding: const EdgeInsets.all(16),
-        decoration: BoxDecoration(
+        decoration: WBBoxDecoration(
           borderRadius: BorderRadius.circular(12),
           gradient: LinearGradient(
             colors: [
@@ -476,9 +477,9 @@ class _PortalHomeScreenState extends State<PortalHomeScreen>
   void _showAboutPortal() {
     showDialog(
       context: context,
-      builder: (context) => AlertDialog(
+      builder: (context) => WBAlertDialog(
         backgroundColor: Colors.black.withValues(alpha: 0.95),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+        shape: WBSlabShape(borderRadius: BorderRadius.circular(20)),
         title: const Row(
           children: [
             Icon(Icons.info_outline, color: Color(0xFFFFD700)),
@@ -574,7 +575,7 @@ class _PortalHomeScreenState extends State<PortalHomeScreen>
   Widget _buildWorldDescription(String title, String description, Color color) {
     return Container(
       padding: const EdgeInsets.all(12),
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(
         borderRadius: BorderRadius.circular(8),
         color: color.withValues(alpha: 0.1),
         border: Border.all(color: color.withValues(alpha: 0.3)),
@@ -685,7 +686,7 @@ class _PortalHomeScreenState extends State<PortalHomeScreen>
             child: Container(
               width: double.infinity,
               height: double.infinity,
-              decoration: const BoxDecoration(
+              decoration: const WBBoxDecoration(
                 gradient: RadialGradient(
                   center: Alignment(0, 0.3),
                   radius: 1.4,
@@ -1430,7 +1431,7 @@ class _PortalHomeScreenState extends State<PortalHomeScreen>
                 // Chip + Titel + Subtitle + Badge-Row nicht clippen; Tablets dürfen
                 // moderat wachsen. Clamp hält es kompakt.
                 height: context.isSmallPhone ? 158 : context.rw(150),
-                decoration: BoxDecoration(
+                decoration: WBBoxDecoration(
                   borderRadius: BorderRadius.circular(18),
                   gradient: LinearGradient(
                     begin: Alignment.topLeft,
@@ -1509,7 +1510,7 @@ class _PortalHomeScreenState extends State<PortalHomeScreen>
                               horizontal: 8,
                               vertical: 2,
                             ),
-                            decoration: BoxDecoration(
+                            decoration: WBBoxDecoration(
                               color: primaryColor.withValues(alpha: 0.15),
                               borderRadius: BorderRadius.circular(16),
                               border: Border.all(
@@ -1643,9 +1644,9 @@ class _PortalHomeScreenState extends State<PortalHomeScreen>
       builder: (context) => StatefulBuilder(
         builder: (context, setState) {
           final fact = facts[currentFactIndex];
-          return AlertDialog(
+          return WBAlertDialog(
             backgroundColor: Colors.black.withValues(alpha: 0.95),
-            shape: RoundedRectangleBorder(
+            shape: WBSlabShape(
               borderRadius: BorderRadius.circular(20),
             ),
             title: Row(
@@ -1668,7 +1669,7 @@ class _PortalHomeScreenState extends State<PortalHomeScreen>
                       horizontal: 12,
                       vertical: 6,
                     ),
-                    decoration: BoxDecoration(
+                    decoration: WBBoxDecoration(
                       color: const Color(0xFF2196F3).withValues(alpha: 0.2),
                       borderRadius: BorderRadius.circular(12),
                     ),
@@ -1771,9 +1772,9 @@ class _PortalHomeScreenState extends State<PortalHomeScreen>
   void _showAchievements() {
     showDialog(
       context: context,
-      builder: (context) => AlertDialog(
+      builder: (context) => WBAlertDialog(
         backgroundColor: Colors.black.withValues(alpha: 0.95),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+        shape: WBSlabShape(borderRadius: BorderRadius.circular(20)),
         title: const Row(
           children: [
             Icon(Icons.emoji_events, color: Color(0xFFFFD700)),
@@ -1790,7 +1791,7 @@ class _PortalHomeScreenState extends State<PortalHomeScreen>
                 // Achievement Stats
                 Container(
                   padding: const EdgeInsets.all(16),
-                  decoration: BoxDecoration(
+                  decoration: WBBoxDecoration(
                     gradient: LinearGradient(
                       colors: [
                         const Color(0xFF2196F3).withValues(alpha: 0.2),
@@ -1829,7 +1830,7 @@ class _PortalHomeScreenState extends State<PortalHomeScreen>
                   return Container(
                     margin: const EdgeInsets.only(bottom: 12),
                     padding: const EdgeInsets.all(12),
-                    decoration: BoxDecoration(
+                    decoration: WBBoxDecoration(
                       color: isUnlocked
                           ? rarityColor.withValues(alpha: 0.15)
                           : Colors.white.withValues(alpha: 0.05),
@@ -1878,7 +1879,7 @@ class _PortalHomeScreenState extends State<PortalHomeScreen>
                               horizontal: 8,
                               vertical: 4,
                             ),
-                            decoration: BoxDecoration(
+                            decoration: WBBoxDecoration(
                               color: rarityColor.withValues(alpha: 0.2),
                               borderRadius: BorderRadius.circular(8),
                             ),
@@ -1923,9 +1924,9 @@ class _PortalHomeScreenState extends State<PortalHomeScreen>
 
     showDialog(
       context: context,
-      builder: (context) => AlertDialog(
+      builder: (context) => WBAlertDialog(
         backgroundColor: Colors.black.withValues(alpha: 0.95),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+        shape: WBSlabShape(borderRadius: BorderRadius.circular(20)),
         title: const Row(
           children: [
             Icon(Icons.stars, color: Color(0xFFFFD700)),
@@ -2019,9 +2020,9 @@ ${_goldenPortalUnlocked ? '• 👑 Goldenes Portal FREIGESCHALTET!' : ''}
     // Show share dialog (web-compatible)
     showDialog(
       context: context,
-      builder: (context) => AlertDialog(
+      builder: (context) => WBAlertDialog(
         backgroundColor: Colors.black.withValues(alpha: 0.95),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+        shape: WBSlabShape(borderRadius: BorderRadius.circular(20)),
         title: const Row(
           children: [
             Icon(Icons.share, color: Color(0xFFFFD700)),
@@ -2034,7 +2035,7 @@ ${_goldenPortalUnlocked ? '• 👑 Goldenes Portal FREIGESCHALTET!' : ''}
           children: [
             Container(
               padding: const EdgeInsets.all(16),
-              decoration: BoxDecoration(
+              decoration: WBBoxDecoration(
                 color: Colors.white.withValues(alpha: 0.05),
                 borderRadius: BorderRadius.circular(12),
                 border: Border.all(color: const Color(0xFF2196F3)),

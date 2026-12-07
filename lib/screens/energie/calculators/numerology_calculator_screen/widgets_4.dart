@@ -78,7 +78,7 @@ extension _Widgets4 on _NumerologyCalculatorScreenState {
                       Container(
                         padding: const EdgeInsets.symmetric(
                             horizontal: 8, vertical: 2),
-                        decoration: BoxDecoration(
+                        decoration: WBBoxDecoration(world: WBWorld.energie, 
                           color: const Color(0xFFFFD700),
                           borderRadius: BorderRadius.circular(12),
                         ),
@@ -205,7 +205,7 @@ extension _Widgets4 on _NumerologyCalculatorScreenState {
     return Container(
       margin: const EdgeInsets.only(bottom: 12),
       padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(world: WBWorld.energie, 
         color: const Color(0xFF2A2A2A),
         borderRadius: BorderRadius.circular(12),
       ),
@@ -255,7 +255,7 @@ extension _Widgets4 on _NumerologyCalculatorScreenState {
 
     showDialog(
       context: context,
-      builder: (context) => AlertDialog(
+      builder: (context) => WBAlertDialog(
         backgroundColor: const Color(0xFF2A2A2A),
         title: const Text(
           'Meilenstein hinzufügen',
@@ -334,7 +334,7 @@ extension _Widgets4 on _NumerologyCalculatorScreenState {
     showDialog(
       context: context,
       builder: (context) => StatefulBuilder(
-        builder: (context, setDialogState) => AlertDialog(
+        builder: (context, setDialogState) => WBAlertDialog(
           backgroundColor: const Color(0xFF2A2A2A),
           title: const Text(
             'Journal-Eintrag',

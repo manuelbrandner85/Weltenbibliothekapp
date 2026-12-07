@@ -894,7 +894,7 @@ class _AstralJournalScreenState extends State<AstralJournalScreen>
                 backgroundColor: _purple.withValues(alpha: 0.85),
                 foregroundColor: Colors.white,
                 padding: const EdgeInsets.symmetric(vertical: 14),
-                shape: RoundedRectangleBorder(
+                shape: WBSlabShape(
                   borderRadius: BorderRadius.circular(14),
                 ),
                 elevation: 0,
@@ -1158,7 +1158,7 @@ class _AstralEntryCard extends StatelessWidget {
       background: Container(
         alignment: Alignment.centerRight,
         padding: const EdgeInsets.only(right: 20),
-        decoration: BoxDecoration(
+        decoration: WBBoxDecoration(world: WBWorld.energie, 
           color: Colors.red.withValues(alpha: 0.15),
           borderRadius: BorderRadius.circular(16),
         ),
@@ -1230,7 +1230,7 @@ class _AstralEntryCard extends StatelessWidget {
                 Container(
                   padding:
                       const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-                  decoration: BoxDecoration(
+                  decoration: WBBoxDecoration(world: WBWorld.energie, 
                     color: purple.withValues(alpha: 0.15),
                     borderRadius: BorderRadius.circular(8),
                   ),

@@ -185,7 +185,7 @@ class _AvatarScreenState extends State<AvatarScreen>
     final int stage = _stageFromXp(_totalXp);
     return WBScaffold(
       backgroundColor: _kBg,
-      appBar: AppBar(
+      appBar: AppBar(flexibleSpace: const WBAppBarWall(), 
         backgroundColor: _kBg,
         foregroundColor: Colors.white,
         title: const Text(
@@ -839,11 +839,11 @@ class _CustomTitleField extends StatelessWidget {
                           horizontal: 12, vertical: 10),
                       filled: true,
                       fillColor: Colors.white.withAlpha(10),
-                      border: OutlineInputBorder(
+                      border: WBInsetBorder(
                         borderRadius: BorderRadius.circular(10),
                         borderSide: BorderSide(color: _kEnergie.withAlpha(120)),
                       ),
-                      focusedBorder: OutlineInputBorder(
+                      focusedBorder: WBInsetBorder(
                         borderRadius: BorderRadius.circular(10),
                         borderSide: const BorderSide(color: _kEnergie),
                       ),

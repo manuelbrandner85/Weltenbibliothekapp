@@ -1,6 +1,7 @@
 /// AI-Insight-Karte (Virgil): KI-erzeugte non-obvious Verbindungen.
 library;
 
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:flutter/material.dart';
 import '../widgets/kb_design.dart';
 
@@ -17,7 +18,7 @@ class AiInsightCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(world: WBWorld.materie, 
         borderRadius: BorderRadius.circular(KbDesign.radiusMd),
         gradient: LinearGradient(
           begin: Alignment.topLeft,

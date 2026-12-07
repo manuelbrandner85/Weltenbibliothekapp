@@ -42,7 +42,7 @@ class InAppImageGallery extends StatelessWidget {
               children: [
                 Container(
                   padding: const EdgeInsets.all(12),
-                  decoration: BoxDecoration(
+                  decoration: WBBoxDecoration(
                     color: Colors.blue.withValues(alpha: 0.2),
                     borderRadius: BorderRadius.circular(12),
                   ),
@@ -235,7 +235,7 @@ class _ImageGalleryFullscreenState extends State<ImageGalleryFullscreen> {
   Widget build(BuildContext context) {
     return WBScaffold(
       backgroundColor: Colors.black,
-      appBar: AppBar(
+      appBar: AppBar(flexibleSpace: const WBAppBarWall(), 
         backgroundColor: Colors.black,
         title: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -333,7 +333,7 @@ class _ImageGalleryFullscreenState extends State<ImageGalleryFullscreen> {
               child: Container(
                 padding:
                     const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-                decoration: BoxDecoration(
+                decoration: WBBoxDecoration(
                   color: Colors.black.withValues(alpha: 0.7),
                   borderRadius: BorderRadius.circular(20),
                 ),

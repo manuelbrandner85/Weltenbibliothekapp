@@ -218,7 +218,7 @@ class _ProfileEditorScreenState extends ConsumerState<ProfileEditorScreen> {
     final result = await showDialog<bool>(
       context: context,
       barrierDismissible: false,
-      builder: (ctx) => AlertDialog(
+      builder: (ctx) => WBAlertDialog(
         title: const Text('Ungespeicherte Änderungen'),
         content: const Text(
           'Du hast Änderungen am Profil vorgenommen. '
@@ -447,7 +447,7 @@ class _ProfileEditorScreenState extends ConsumerState<ProfileEditorScreen> {
       context: context,
       backgroundColor: Colors.transparent,
       builder: (context) => Container(
-        decoration: BoxDecoration(
+        decoration: WBBoxDecoration(
           color: Theme.of(context).brightness == Brightness.dark
               ? const Color(0xFF1E1E1E)
               : Colors.white,
@@ -461,7 +461,7 @@ class _ProfileEditorScreenState extends ConsumerState<ProfileEditorScreen> {
               Container(
                 width: 40,
                 height: 4,
-                decoration: BoxDecoration(
+                decoration: WBBoxDecoration(
                   color: Colors.grey[400],
                   borderRadius: BorderRadius.circular(2),
                 ),
@@ -607,7 +607,7 @@ class _ProfileEditorScreenState extends ConsumerState<ProfileEditorScreen> {
       context: context,
       isScrollControlled: true,
       backgroundColor: const Color(0xFF0A0A1A),
-      shape: const RoundedRectangleBorder(
+      shape: const WBSlabShape(
         borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
       ),
       builder: (ctx) => Padding(
@@ -644,7 +644,7 @@ class _ProfileEditorScreenState extends ConsumerState<ProfileEditorScreen> {
               filled: true,
               fillColor: Colors.white.withValues(alpha: 0.05),
               border:
-                  OutlineInputBorder(borderRadius: BorderRadius.circular(10)),
+                  WBInsetBorder(borderRadius: BorderRadius.circular(10)),
               helperText: '3-32 Zeichen, nur a-z A-Z 0-9 . _ -',
               helperStyle: const TextStyle(color: Colors.white38, fontSize: 11),
             ),
@@ -661,7 +661,7 @@ class _ProfileEditorScreenState extends ConsumerState<ProfileEditorScreen> {
               filled: true,
               fillColor: Colors.white.withValues(alpha: 0.05),
               border:
-                  OutlineInputBorder(borderRadius: BorderRadius.circular(10)),
+                  WBInsetBorder(borderRadius: BorderRadius.circular(10)),
               counterStyle: const TextStyle(color: Colors.white24, fontSize: 9),
             ),
           ),
@@ -1418,7 +1418,7 @@ class _ProfileEditorScreenState extends ConsumerState<ProfileEditorScreen> {
                               hintText: 'Dein Chat-Name',
                               prefixIcon: const Icon(Icons.person),
                               suffixIcon: _buildUsernameStatusIcon(),
-                              border: OutlineInputBorder(
+                              border: WBInsetBorder(
                                 borderRadius: BorderRadius.circular(12),
                               ),
                               filled: true,
@@ -1516,7 +1516,7 @@ class _ProfileEditorScreenState extends ConsumerState<ProfileEditorScreen> {
                                         ? 'Erforderlich für Root-Admin Rechte'
                                         : 'Erforderlich für Content-Editor Rechte',
                                     prefixIcon: const Icon(Icons.lock),
-                                    border: OutlineInputBorder(
+                                    border: WBInsetBorder(
                                       borderRadius: BorderRadius.circular(12),
                                     ),
                                     filled: true,
@@ -1559,7 +1559,7 @@ class _ProfileEditorScreenState extends ConsumerState<ProfileEditorScreen> {
                               labelText: 'Name (optional)',
                               hintText: 'Dein echter Name',
                               prefixIcon: const Icon(Icons.badge),
-                              border: OutlineInputBorder(
+                              border: WBInsetBorder(
                                 borderRadius: BorderRadius.circular(12),
                               ),
                               filled: true,
@@ -1580,7 +1580,7 @@ class _ProfileEditorScreenState extends ConsumerState<ProfileEditorScreen> {
                               labelText: 'Vorname',
                               hintText: 'Dein Vorname',
                               prefixIcon: const Icon(Icons.person_outline),
-                              border: OutlineInputBorder(
+                              border: WBInsetBorder(
                                 borderRadius: BorderRadius.circular(12),
                               ),
                               filled: true,
@@ -1604,7 +1604,7 @@ class _ProfileEditorScreenState extends ConsumerState<ProfileEditorScreen> {
                               labelText: 'Nachname',
                               hintText: 'Dein Nachname',
                               prefixIcon: const Icon(Icons.person_outline),
-                              border: OutlineInputBorder(
+                              border: WBInsetBorder(
                                 borderRadius: BorderRadius.circular(12),
                               ),
                               filled: true,
@@ -1677,7 +1677,7 @@ class _ProfileEditorScreenState extends ConsumerState<ProfileEditorScreen> {
                                     hintText: 'z.B. Maria',
                                     prefixIcon:
                                         const Icon(Icons.history_edu_outlined),
-                                    border: OutlineInputBorder(
+                                    border: WBInsetBorder(
                                       borderRadius: BorderRadius.circular(12),
                                     ),
                                     filled: true,
@@ -1694,7 +1694,7 @@ class _ProfileEditorScreenState extends ConsumerState<ProfileEditorScreen> {
                                     hintText: 'z.B. Anna Theresia',
                                     prefixIcon:
                                         const Icon(Icons.notes_outlined),
-                                    border: OutlineInputBorder(
+                                    border: WBInsetBorder(
                                       borderRadius: BorderRadius.circular(12),
                                     ),
                                     filled: true,
@@ -1711,7 +1711,7 @@ class _ProfileEditorScreenState extends ConsumerState<ProfileEditorScreen> {
                                     hintText: 'z.B. Maedchenname',
                                     prefixIcon:
                                         const Icon(Icons.account_tree_outlined),
-                                    border: OutlineInputBorder(
+                                    border: WBInsetBorder(
                                       borderRadius: BorderRadius.circular(12),
                                     ),
                                     filled: true,
@@ -1737,7 +1737,7 @@ class _ProfileEditorScreenState extends ConsumerState<ProfileEditorScreen> {
                                 onPressed: _selectBirthDate,
                                 tooltip: 'Kalender öffnen',
                               ),
-                              border: OutlineInputBorder(
+                              border: WBInsetBorder(
                                 borderRadius: BorderRadius.circular(12),
                               ),
                               filled: true,
@@ -1864,7 +1864,7 @@ class _ProfileEditorScreenState extends ConsumerState<ProfileEditorScreen> {
                                   : 'Geburtszeit (optional)',
                               hintText: 'HH:MM (z.B. 14:30)',
                               prefixIcon: const Icon(Icons.access_time),
-                              border: OutlineInputBorder(
+                              border: WBInsetBorder(
                                 borderRadius: BorderRadius.circular(12),
                               ),
                               filled: true,
@@ -1906,7 +1906,7 @@ class _ProfileEditorScreenState extends ConsumerState<ProfileEditorScreen> {
                             decoration: InputDecoration(
                               labelText: 'Geschlecht (optional)',
                               prefixIcon: const Icon(Icons.wc),
-                              border: OutlineInputBorder(
+                              border: WBInsetBorder(
                                 borderRadius: BorderRadius.circular(12),
                               ),
                               filled: true,
@@ -1944,7 +1944,7 @@ class _ProfileEditorScreenState extends ConsumerState<ProfileEditorScreen> {
                             labelText: 'Bio (optional)',
                             hintText: 'Erzähl etwas über dich...',
                             prefixIcon: const Icon(Icons.description),
-                            border: OutlineInputBorder(
+                            border: WBInsetBorder(
                               borderRadius: BorderRadius.circular(12),
                             ),
                             filled: true,
@@ -1962,7 +1962,7 @@ class _ProfileEditorScreenState extends ConsumerState<ProfileEditorScreen> {
                           style: ElevatedButton.styleFrom(
                             backgroundColor: worldColor,
                             padding: const EdgeInsets.symmetric(vertical: 16),
-                            shape: RoundedRectangleBorder(
+                            shape: WBSlabShape(
                               borderRadius: BorderRadius.circular(12),
                             ),
                           ),
@@ -2026,7 +2026,7 @@ class _ProfileEditorScreenState extends ConsumerState<ProfileEditorScreen> {
       context: context,
       backgroundColor: Colors.transparent,
       builder: (context) => Container(
-        decoration: BoxDecoration(
+        decoration: WBBoxDecoration(
           color: Theme.of(context).brightness == Brightness.dark
               ? const Color(0xFF1A1A1A)
               : Colors.white,
@@ -2042,7 +2042,7 @@ class _ProfileEditorScreenState extends ConsumerState<ProfileEditorScreen> {
                 margin: const EdgeInsets.symmetric(vertical: 12),
                 width: 40,
                 height: 4,
-                decoration: BoxDecoration(
+                decoration: WBBoxDecoration(
                   color: Colors.grey[400],
                   borderRadius: BorderRadius.circular(2),
                 ),

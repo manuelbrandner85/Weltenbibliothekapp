@@ -2,6 +2,7 @@
 /// Zeigt Avatar-Stack von Lesern unter eigenen Nachrichten
 library;
 
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:flutter/material.dart';
 import '../services/read_receipts_service.dart';
 
@@ -129,7 +130,7 @@ class _ReadReceiptsIndicatorState extends State<ReadReceiptsIndicator> {
   void _showReadersDialog(BuildContext context) {
     showDialog(
       context: context,
-      builder: (context) => AlertDialog(
+      builder: (context) => WBAlertDialog(
         backgroundColor: const Color(0xFF1A1A2E),
         title: Text(
           'Gelesen von ${_receipts.length} ${_receipts.length == 1 ? 'Person' : 'Personen'}',

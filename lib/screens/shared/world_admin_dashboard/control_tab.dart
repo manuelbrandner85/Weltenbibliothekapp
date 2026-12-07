@@ -134,10 +134,10 @@ class _FeatureFlagsPanelState extends State<_FeatureFlagsPanel> {
     final result = await showDialog<bool>(
       context: context,
       builder: (ctx) => StatefulBuilder(
-        builder: (ctx2, setDs) => AlertDialog(
+        builder: (ctx2, setDs) => WBAlertDialog(
           backgroundColor: const Color(0xFF12121E),
           shape:
-              RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+              WBSlabShape(borderRadius: BorderRadius.circular(16)),
           title: const Text('Neues Feature-Flag',
               style: TextStyle(color: Colors.white)),
           content: Column(mainAxisSize: MainAxisSize.min, children: [
@@ -215,7 +215,7 @@ class _FeatureFlagsPanelState extends State<_FeatureFlagsPanel> {
         hintStyle: const TextStyle(color: Colors.white30),
         filled: true,
         fillColor: Colors.white.withValues(alpha: 0.05),
-        border: OutlineInputBorder(
+        border: WBInsetBorder(
             borderRadius: BorderRadius.circular(10),
             borderSide: BorderSide.none),
       );
@@ -300,7 +300,7 @@ class _FeatureFlagsPanelState extends State<_FeatureFlagsPanel> {
                   Container(
                     padding:
                         const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-                    decoration: BoxDecoration(
+                    decoration: WBBoxDecoration(
                       color: enabled
                           ? Colors.green.withValues(alpha: 0.15)
                           : Colors.white10,
@@ -386,10 +386,10 @@ class _AnnouncementsPanelState extends State<_AnnouncementsPanel> {
     final ok = await showDialog<bool>(
       context: context,
       builder: (ctx) => StatefulBuilder(
-        builder: (ctx2, setDs) => AlertDialog(
+        builder: (ctx2, setDs) => WBAlertDialog(
           backgroundColor: const Color(0xFF12121E),
           shape:
-              RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+              WBSlabShape(borderRadius: BorderRadius.circular(16)),
           title: const Text('Neue Ankuendigung',
               style: TextStyle(color: Colors.white, fontSize: 16)),
           content: SingleChildScrollView(
@@ -521,7 +521,7 @@ class _AnnouncementsPanelState extends State<_AnnouncementsPanel> {
         hintStyle: const TextStyle(color: Colors.white30),
         filled: true,
         fillColor: Colors.white.withValues(alpha: 0.05),
-        border: OutlineInputBorder(
+        border: WBInsetBorder(
             borderRadius: BorderRadius.circular(10),
             borderSide: BorderSide.none),
       );
@@ -755,7 +755,7 @@ class _ContentQueuePanelState extends State<_ContentQueuePanel> {
               Container(
                 width: 80,
                 height: 56,
-                decoration: BoxDecoration(
+                decoration: WBBoxDecoration(
                     color: Colors.white10,
                     borderRadius: BorderRadius.circular(8)),
                 child: const Icon(Icons.play_circle_outline_rounded,

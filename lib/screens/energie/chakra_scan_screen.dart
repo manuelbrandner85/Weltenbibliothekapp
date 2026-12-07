@@ -333,7 +333,7 @@ class _ChakraScanScreenState extends State<ChakraScanScreen>
                     foregroundColor: Colors.white,
                     padding: const EdgeInsets.symmetric(
                         horizontal: 48, vertical: 16),
-                    shape: RoundedRectangleBorder(
+                    shape: WBSlabShape(
                       borderRadius: BorderRadius.circular(50),
                     ),
                   ),
@@ -903,7 +903,7 @@ class _ChakraResultCardState extends State<_ChakraResultCard> {
                     const SizedBox(height: 10),
                     Container(
                       padding: const EdgeInsets.all(10),
-                      decoration: BoxDecoration(
+                      decoration: WBBoxDecoration(world: WBWorld.energie, 
                         color: color.withValues(alpha: 0.1),
                         borderRadius: BorderRadius.circular(10),
                       ),

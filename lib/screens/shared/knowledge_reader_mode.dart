@@ -145,7 +145,7 @@ class _KnowledgeReaderModeState extends State<KnowledgeReaderMode> {
       context: context,
       backgroundColor: const Color(0xFF0D0D1A),
       isScrollControlled: true,
-      shape: const RoundedRectangleBorder(
+      shape: const WBSlabShape(
         borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
       ),
       builder: (ctx) => Padding(
@@ -164,7 +164,7 @@ class _KnowledgeReaderModeState extends State<KnowledgeReaderMode> {
                 child: Container(
                   width: 38,
                   height: 4,
-                  decoration: BoxDecoration(
+                  decoration: WBBoxDecoration(
                     color: Colors.white.withValues(alpha: 0.25),
                     borderRadius: BorderRadius.circular(2),
                   ),
@@ -179,7 +179,7 @@ class _KnowledgeReaderModeState extends State<KnowledgeReaderMode> {
               const SizedBox(height: 12),
               Container(
                 padding: const EdgeInsets.all(10),
-                decoration: BoxDecoration(
+                decoration: WBBoxDecoration(
                   color: Colors.white.withValues(alpha: 0.04),
                   borderRadius: BorderRadius.circular(10),
                 ),
@@ -227,7 +227,7 @@ class _KnowledgeReaderModeState extends State<KnowledgeReaderMode> {
                       TextStyle(color: Colors.white.withValues(alpha: 0.4)),
                   filled: true,
                   fillColor: Colors.white.withValues(alpha: 0.05),
-                  border: OutlineInputBorder(
+                  border: WBInsetBorder(
                     borderRadius: BorderRadius.circular(10),
                     borderSide: BorderSide.none,
                   ),
@@ -269,7 +269,7 @@ class _KnowledgeReaderModeState extends State<KnowledgeReaderMode> {
                   backgroundColor: _colorFor(color),
                   foregroundColor: Colors.black,
                   padding: const EdgeInsets.symmetric(vertical: 14),
-                  shape: RoundedRectangleBorder(
+                  shape: WBSlabShape(
                     borderRadius: BorderRadius.circular(12),
                   ),
                 ),
@@ -339,7 +339,7 @@ class _KnowledgeReaderModeState extends State<KnowledgeReaderMode> {
                       ),
                     ),
                     background: Container(
-                      decoration: BoxDecoration(
+                      decoration: WBBoxDecoration(
                         gradient: LinearGradient(
                           begin: Alignment.topCenter,
                           end: Alignment.bottomCenter,
@@ -554,7 +554,7 @@ class _KnowledgeReaderModeState extends State<KnowledgeReaderMode> {
   Widget _buildReaderControls(bool isDark, Color primaryColor) {
     return Container(
       padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(
         color: isDark
             ? Colors.black.withValues(alpha: 0.9)
             : Colors.white.withValues(alpha: 0.95),
@@ -636,7 +636,7 @@ class _KnowledgeReaderModeState extends State<KnowledgeReaderMode> {
       borderRadius: BorderRadius.circular(8),
       child: Container(
         padding: const EdgeInsets.all(8),
-        decoration: BoxDecoration(
+        decoration: WBBoxDecoration(
           color: color.withValues(alpha: 0.1),
           borderRadius: BorderRadius.circular(8),
         ),
@@ -703,7 +703,7 @@ class _KnowledgeReaderModeState extends State<KnowledgeReaderMode> {
         padding: EdgeInsets.only(
           bottom: MediaQuery.of(context).viewInsets.bottom,
         ),
-        decoration: BoxDecoration(
+        decoration: WBBoxDecoration(
           color: Theme.of(context).scaffoldBackgroundColor,
           borderRadius: const BorderRadius.vertical(top: Radius.circular(20)),
         ),
@@ -726,7 +726,7 @@ class _KnowledgeReaderModeState extends State<KnowledgeReaderMode> {
                 maxLines: 5,
                 decoration: InputDecoration(
                   hintText: 'Deine Gedanken zu diesem Artikel...',
-                  border: OutlineInputBorder(
+                  border: WBInsetBorder(
                     borderRadius: BorderRadius.circular(12),
                   ),
                 ),

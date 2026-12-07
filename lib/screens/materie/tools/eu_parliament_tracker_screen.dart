@@ -4,6 +4,7 @@
 // letzten Plenar-Votes mit Result + Stimmen-Verteilung, MEP-Liste mit Country/
 // Group-Filter, und eigene 👍/👎-Markierungen, die auf dem Gerät bleiben.
 
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:convert';
 import 'package:flutter/foundation.dart' show kDebugMode, debugPrint;
 import 'dart:math' as math;
@@ -253,7 +254,7 @@ class _EuParliamentTrackerScreenState extends State<EuParliamentTrackerScreen>
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    return WBScaffold(world: WBWorld.materie, 
       backgroundColor: _bg(context),
       extendBodyBehindAppBar: true,
       appBar: WBGlassAppBar(
@@ -283,7 +284,7 @@ class _EuParliamentTrackerScreenState extends State<EuParliamentTrackerScreen>
                 child: Container(
                   padding:
                       const EdgeInsets.symmetric(horizontal: 4, vertical: 1),
-                  decoration: BoxDecoration(
+                  decoration: WBBoxDecoration(world: WBWorld.materie, 
                       color: _primary, borderRadius: BorderRadius.circular(8)),
                   child: Text('${_alignments.length}',
                       style: const TextStyle(
@@ -297,7 +298,7 @@ class _EuParliamentTrackerScreenState extends State<EuParliamentTrackerScreen>
       ),
       body: Stack(fit: StackFit.expand, children: [
         Container(
-          decoration: const BoxDecoration(
+          decoration: const WBBoxDecoration(world: WBWorld.materie, 
             gradient: RadialGradient(
               center: Alignment(0, -0.3),
               radius: 1.5,
@@ -349,7 +350,7 @@ class _EuParliamentTrackerScreenState extends State<EuParliamentTrackerScreen>
       child: AnimatedContainer(
         duration: const Duration(milliseconds: 200),
         padding: const EdgeInsets.symmetric(vertical: 10),
-        decoration: BoxDecoration(
+        decoration: WBBoxDecoration(world: WBWorld.materie, 
           color: sel
               ? _primary.withValues(alpha: 0.3)
               : Colors.white.withValues(alpha: 0.04),
@@ -382,7 +383,7 @@ class _EuParliamentTrackerScreenState extends State<EuParliamentTrackerScreen>
             prefixIcon: const Icon(Icons.search_rounded,
                 color: Colors.white60, size: 18),
             isDense: true,
-            border: OutlineInputBorder(
+            border: WBInsetBorder(
                 borderRadius: BorderRadius.circular(10),
                 borderSide: BorderSide.none),
           ),
@@ -412,7 +413,7 @@ class _EuParliamentTrackerScreenState extends State<EuParliamentTrackerScreen>
         onTap: () => setState(() => _filter = value),
         child: Container(
           padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-          decoration: BoxDecoration(
+          decoration: WBBoxDecoration(world: WBWorld.materie, 
             color: sel
                 ? _primary.withValues(alpha: 0.25)
                 : Colors.white.withValues(alpha: 0.04),
@@ -470,7 +471,7 @@ class _EuParliamentTrackerScreenState extends State<EuParliamentTrackerScreen>
       padding: const EdgeInsets.only(bottom: 8),
       child: Container(
         padding: const EdgeInsets.all(12),
-        decoration: BoxDecoration(
+        decoration: WBBoxDecoration(world: WBWorld.materie, 
           color: Colors.white.withValues(alpha: 0.04),
           borderRadius: BorderRadius.circular(14),
           border: Border.all(
@@ -485,7 +486,7 @@ class _EuParliamentTrackerScreenState extends State<EuParliamentTrackerScreen>
           Row(children: [
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-              decoration: BoxDecoration(
+              decoration: WBBoxDecoration(world: WBWorld.materie, 
                 color: v.isAdopted
                     ? Colors.green.withValues(alpha: 0.2)
                     : Colors.red.withValues(alpha: 0.2),
@@ -531,7 +532,7 @@ class _EuParliamentTrackerScreenState extends State<EuParliamentTrackerScreen>
                     .map((c) => Container(
                           padding: const EdgeInsets.symmetric(
                               horizontal: 6, vertical: 2),
-                          decoration: BoxDecoration(
+                          decoration: WBBoxDecoration(world: WBWorld.materie, 
                             color: Colors.white.withValues(alpha: 0.06),
                             borderRadius: BorderRadius.circular(6),
                           ),
@@ -568,7 +569,7 @@ class _EuParliamentTrackerScreenState extends State<EuParliamentTrackerScreen>
       child: AnimatedContainer(
         duration: const Duration(milliseconds: 200),
         padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-        decoration: BoxDecoration(
+        decoration: WBBoxDecoration(world: WBWorld.materie, 
           color: selected
               ? (value > 0
                   ? Colors.green.withValues(alpha: 0.3)
@@ -615,7 +616,7 @@ class _EuParliamentTrackerScreenState extends State<EuParliamentTrackerScreen>
           Expanded(
               flex: f,
               child: Container(
-                  decoration: BoxDecoration(
+                  decoration: WBBoxDecoration(world: WBWorld.materie, 
                       color: Colors.green,
                       borderRadius: const BorderRadius.horizontal(
                           left: Radius.circular(3))))),
@@ -623,7 +624,7 @@ class _EuParliamentTrackerScreenState extends State<EuParliamentTrackerScreen>
           Expanded(
               flex: a,
               child: Container(
-                  decoration: BoxDecoration(
+                  decoration: WBBoxDecoration(world: WBWorld.materie, 
                       color: Colors.red,
                       borderRadius: const BorderRadius.horizontal(
                           right: Radius.circular(3))))),
@@ -683,7 +684,7 @@ class _EuParliamentTrackerScreenState extends State<EuParliamentTrackerScreen>
               padding: const EdgeInsets.only(bottom: 6),
               child: Container(
                 padding: const EdgeInsets.all(10),
-                decoration: BoxDecoration(
+                decoration: WBBoxDecoration(world: WBWorld.materie, 
                   color: Colors.white.withValues(alpha: 0.04),
                   borderRadius: BorderRadius.circular(10),
                   border: Border.all(color: Colors.white12),
@@ -740,7 +741,7 @@ class _EuParliamentTrackerScreenState extends State<EuParliamentTrackerScreen>
         onTap: () => setState(() => _mepCountryFilter = value),
         child: Container(
           padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-          decoration: BoxDecoration(
+          decoration: WBBoxDecoration(world: WBWorld.materie, 
             color: sel
                 ? _accent.withValues(alpha: 0.25)
                 : Colors.white.withValues(alpha: 0.04),
@@ -764,7 +765,7 @@ class _EuParliamentTrackerScreenState extends State<EuParliamentTrackerScreen>
       context: context,
       backgroundColor: const Color(0xFF0A1428),
       isScrollControlled: true,
-      shape: const RoundedRectangleBorder(
+      shape: const WBSlabShape(
         borderRadius: BorderRadius.vertical(top: Radius.circular(22)),
       ),
       builder: (ctx) => DraggableScrollableSheet(
@@ -780,7 +781,7 @@ class _EuParliamentTrackerScreenState extends State<EuParliamentTrackerScreen>
                 child: Container(
               width: 42,
               height: 4,
-              decoration: BoxDecoration(
+              decoration: WBBoxDecoration(world: WBWorld.materie, 
                   color: Colors.white24,
                   borderRadius: BorderRadius.circular(2)),
             )),
@@ -841,7 +842,7 @@ class _EuParliamentTrackerScreenState extends State<EuParliamentTrackerScreen>
               return Container(
                 margin: const EdgeInsets.only(bottom: 6),
                 padding: const EdgeInsets.all(10),
-                decoration: BoxDecoration(
+                decoration: WBBoxDecoration(world: WBWorld.materie, 
                   color: Colors.white.withValues(alpha: 0.04),
                   borderRadius: BorderRadius.circular(10),
                   border: Border.all(color: Colors.white12),

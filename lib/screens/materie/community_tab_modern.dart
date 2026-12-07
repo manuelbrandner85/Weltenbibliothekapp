@@ -134,7 +134,7 @@ class _MaterieCommunityTabModernState extends State<MaterieCommunityTabModern>
     String selectedReason = 'spam';
     final ok = await showDialog<bool>(
       context: context,
-      builder: (ctx) => AlertDialog(
+      builder: (ctx) => WBAlertDialog(
         backgroundColor: const Color(0xFF12121E),
         title:
             const Text('Beitrag melden', style: TextStyle(color: Colors.white)),
@@ -169,7 +169,7 @@ class _MaterieCommunityTabModernState extends State<MaterieCommunityTabModern>
                   hintStyle: TextStyle(color: Colors.white38),
                   filled: true,
                   fillColor: Color(0xFF1A1A2E),
-                  border: OutlineInputBorder(),
+                  border: WBInsetBorder(),
                 ),
               ),
             ],
@@ -282,7 +282,7 @@ class _MaterieCommunityTabModernState extends State<MaterieCommunityTabModern>
     return WBScaffold(
       world: WBWorld.materie,
       backgroundColor: _mBg,
-      appBar: AppBar(
+      appBar: AppBar(flexibleSpace: const WBAppBarWall(world: WBWorld.materie), 
         backgroundColor: _mBg,
         elevation: 0,
         title: const Text('Beiträge',
@@ -291,7 +291,7 @@ class _MaterieCommunityTabModernState extends State<MaterieCommunityTabModern>
       ),
       body: _buildPostsView(),
       floatingActionButton: Container(
-        decoration: BoxDecoration(
+        decoration: WBBoxDecoration(world: WBWorld.materie, 
           borderRadius: BorderRadius.circular(16),
           gradient: const LinearGradient(
             colors: [Color(0xFF1565C0), Color(0xFF2979FF)],
@@ -441,7 +441,7 @@ class _MaterieCommunityTabModernState extends State<MaterieCommunityTabModern>
                           backgroundColor: _mRed,
                           foregroundColor: Colors.white,
                           minimumSize: const Size(200, 48),
-                          shape: RoundedRectangleBorder(
+                          shape: WBSlabShape(
                             borderRadius: BorderRadius.circular(14),
                           ),
                         ),
@@ -689,7 +689,7 @@ class _MaterieCommunityTabModernState extends State<MaterieCommunityTabModern>
                 ),
               ),
               Container(
-                decoration: BoxDecoration(
+                decoration: WBBoxDecoration(world: WBWorld.materie, 
                   gradient: LinearGradient(
                     begin: Alignment.topCenter,
                     end: Alignment.bottomCenter,
@@ -1100,7 +1100,7 @@ class _MaterieCommunityTabModernState extends State<MaterieCommunityTabModern>
                   onPressed: () => showModalBottomSheet(
                     context: context,
                     backgroundColor: _mCardB,
-                    shape: const RoundedRectangleBorder(
+                    shape: const WBSlabShape(
                         borderRadius:
                             BorderRadius.vertical(top: Radius.circular(22))),
                     builder: (ctx) => SafeArea(

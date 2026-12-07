@@ -1,3 +1,4 @@
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
@@ -75,7 +76,7 @@ class _IpOsintToolState extends State<IpOsintTool> {
   Widget _card(Widget child) => Container(
         margin: const EdgeInsets.only(bottom: 12),
         padding: const EdgeInsets.all(16),
-        decoration: BoxDecoration(
+        decoration: WBBoxDecoration(world: WBWorld.materie, 
           color: _kSurface,
           borderRadius: BorderRadius.circular(12),
           border: Border.all(color: _kBorder),
@@ -105,7 +106,7 @@ class _IpOsintToolState extends State<IpOsintTool> {
     final conn = r?['connection'] as Map<String, dynamic>?;
     final tz = r?['timezone'] as Map<String, dynamic>?;
     final flag = r?['flag'] as Map<String, dynamic>?;
-    return Scaffold(
+    return WBScaffold(world: WBWorld.materie, 
       backgroundColor: const Color(0xFF04080F),
       appBar: WBGlassAppBar(
         world: WBWorld.materie,
@@ -144,13 +145,13 @@ class _IpOsintToolState extends State<IpOsintTool> {
                     const Icon(Icons.lan_rounded, color: _kMuted, size: 18),
                 filled: true,
                 fillColor: _kBg,
-                border: OutlineInputBorder(
+                border: WBInsetBorder(
                     borderRadius: BorderRadius.circular(8),
                     borderSide: const BorderSide(color: _kBorder)),
-                enabledBorder: OutlineInputBorder(
+                enabledBorder: WBInsetBorder(
                     borderRadius: BorderRadius.circular(8),
                     borderSide: const BorderSide(color: _kBorder)),
-                focusedBorder: OutlineInputBorder(
+                focusedBorder: WBInsetBorder(
                     borderRadius: BorderRadius.circular(8),
                     borderSide: const BorderSide(color: _kAccent)),
               ),
@@ -173,7 +174,7 @@ class _IpOsintToolState extends State<IpOsintTool> {
                   backgroundColor: _kAccent,
                   foregroundColor: Colors.white,
                   padding: const EdgeInsets.symmetric(vertical: 14),
-                  shape: RoundedRectangleBorder(
+                  shape: WBSlabShape(
                       borderRadius: BorderRadius.circular(8)),
                 ),
               ),

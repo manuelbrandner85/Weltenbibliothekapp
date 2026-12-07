@@ -155,10 +155,10 @@ class _ChatModerationTabState extends State<_ChatModerationTab> {
 
     final confirmed = await showDialog<bool>(
           context: context,
-          builder: (_) => AlertDialog(
+          builder: (_) => WBAlertDialog(
             backgroundColor: const Color(0xFF1A1A2E),
             shape:
-                RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+                WBSlabShape(borderRadius: BorderRadius.circular(20)),
             title: const Text('🗑️ Nachricht löschen',
                 style: TextStyle(
                     color: Colors.white, fontWeight: FontWeight.bold)),
@@ -172,7 +172,7 @@ class _ChatModerationTabState extends State<_ChatModerationTab> {
                   const SizedBox(height: 8),
                   Container(
                     padding: const EdgeInsets.all(10),
-                    decoration: BoxDecoration(
+                    decoration: WBBoxDecoration(
                       color: Colors.white.withValues(alpha: 0.05),
                       borderRadius: BorderRadius.circular(10),
                     ),
@@ -203,7 +203,7 @@ class _ChatModerationTabState extends State<_ChatModerationTab> {
                     style: TextStyle(color: Colors.white)),
                 style: ElevatedButton.styleFrom(
                   backgroundColor: Colors.red,
-                  shape: RoundedRectangleBorder(
+                  shape: WBSlabShape(
                       borderRadius: BorderRadius.circular(10)),
                 ),
               ),
@@ -243,10 +243,10 @@ class _ChatModerationTabState extends State<_ChatModerationTab> {
     final reasonCtrl = TextEditingController();
     final confirmed = await showDialog<bool>(
           context: context,
-          builder: (_) => AlertDialog(
+          builder: (_) => WBAlertDialog(
             backgroundColor: const Color(0xFF1A1A2E),
             shape:
-                RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+                WBSlabShape(borderRadius: BorderRadius.circular(20)),
             title: const Text('🚫 Sender sperren',
                 style: TextStyle(
                     color: Colors.white, fontWeight: FontWeight.bold)),
@@ -290,7 +290,7 @@ class _ChatModerationTabState extends State<_ChatModerationTab> {
                     style: TextStyle(color: Colors.white)),
                 style: ElevatedButton.styleFrom(
                   backgroundColor: Colors.red,
-                  shape: RoundedRectangleBorder(
+                  shape: WBSlabShape(
                       borderRadius: BorderRadius.circular(10)),
                 ),
               ),
@@ -349,7 +349,7 @@ class _ChatModerationTabState extends State<_ChatModerationTab> {
             onTap: _loadMessages,
             child: Container(
               padding: const EdgeInsets.all(6),
-              decoration: BoxDecoration(
+              decoration: WBBoxDecoration(
                 color: widget.accent.withValues(alpha: 0.1),
                 borderRadius: BorderRadius.circular(8),
               ),

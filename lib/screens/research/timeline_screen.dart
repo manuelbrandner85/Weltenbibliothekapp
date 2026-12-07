@@ -216,11 +216,11 @@ class _ResearchTimelineScreenState extends State<ResearchTimelineScreen> {
           fillColor: _surface,
           contentPadding:
               const EdgeInsets.symmetric(horizontal: 12, vertical: 0),
-          enabledBorder: OutlineInputBorder(
+          enabledBorder: WBInsetBorder(
             borderRadius: BorderRadius.circular(10),
             borderSide: BorderSide(color: _accent.withValues(alpha: 0.3)),
           ),
-          focusedBorder: OutlineInputBorder(
+          focusedBorder: WBInsetBorder(
             borderRadius: BorderRadius.circular(10),
             borderSide: const BorderSide(color: _accent),
           ),
@@ -347,7 +347,7 @@ class _ResearchTimelineScreenState extends State<ResearchTimelineScreen> {
                           child: Container(
                             padding: const EdgeInsets.symmetric(
                                 horizontal: 10, vertical: 5),
-                            decoration: BoxDecoration(
+                            decoration: WBBoxDecoration(
                               color: event.color.withValues(alpha: 0.18),
                               borderRadius: BorderRadius.circular(14),
                             ),
@@ -381,7 +381,7 @@ class _ResearchTimelineScreenState extends State<ResearchTimelineScreen> {
     final label = _categories[cat] ?? cat;
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(
         color: c.withValues(alpha: 0.15),
         borderRadius: BorderRadius.circular(4),
       ),
@@ -406,7 +406,7 @@ class _ResearchTimelineScreenState extends State<ResearchTimelineScreen> {
       context: context,
       isScrollControlled: true,
       backgroundColor: _surface,
-      shape: const RoundedRectangleBorder(
+      shape: const WBSlabShape(
           borderRadius: BorderRadius.vertical(top: Radius.circular(20))),
       builder: (ctx) => Padding(
         padding: EdgeInsets.only(
@@ -524,7 +524,7 @@ class _SuggestEventFormState extends State<_SuggestEventForm> {
               width: 40,
               height: 4,
               margin: const EdgeInsets.only(bottom: 16),
-              decoration: BoxDecoration(
+              decoration: WBBoxDecoration(
                 color: _accent.withValues(alpha: 0.4),
                 borderRadius: BorderRadius.circular(2),
               ),
@@ -624,11 +624,11 @@ class _SuggestEventFormState extends State<_SuggestEventForm> {
         fillColor: _surface,
         contentPadding:
             const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
-        enabledBorder: OutlineInputBorder(
+        enabledBorder: WBInsetBorder(
           borderRadius: BorderRadius.circular(10),
           borderSide: BorderSide(color: _accent.withValues(alpha: 0.3)),
         ),
-        focusedBorder: OutlineInputBorder(
+        focusedBorder: WBInsetBorder(
           borderRadius: BorderRadius.circular(10),
           borderSide: const BorderSide(color: _accent),
         ),

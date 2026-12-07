@@ -305,7 +305,7 @@ class _TarotOracleScreenState extends State<TarotOracleScreen>
         fit: StackFit.expand,
         children: [
           Container(
-            decoration: const BoxDecoration(
+            decoration: const WBBoxDecoration(world: WBWorld.energie, 
               gradient: RadialGradient(
                 center: Alignment(0, -0.4),
                 radius: 1.5,
@@ -387,7 +387,7 @@ class _TarotOracleScreenState extends State<TarotOracleScreen>
                         fillColor: Colors.white.withValues(alpha: 0.05),
                         counterStyle:
                             const TextStyle(color: Colors.white24, fontSize: 9),
-                        border: OutlineInputBorder(
+                        border: WBInsetBorder(
                             borderRadius: BorderRadius.circular(12),
                             borderSide: BorderSide.none),
                       ),
@@ -562,7 +562,7 @@ class _TarotOracleScreenState extends State<TarotOracleScreen>
                 child: AnimatedContainer(
                   duration: const Duration(milliseconds: 250),
                   width: 70,
-                  decoration: BoxDecoration(
+                  decoration: WBBoxDecoration(world: WBWorld.energie, 
                     borderRadius: BorderRadius.circular(8),
                     boxShadow: selected
                         ? [
@@ -809,7 +809,7 @@ class _TarotOracleScreenState extends State<TarotOracleScreen>
     return Transform.rotate(
       angle: d.reversed ? math.pi : 0,
       child: DecoratedBox(
-        decoration: BoxDecoration(
+        decoration: WBBoxDecoration(world: WBWorld.energie, 
           borderRadius: BorderRadius.circular(mini ? 4 : 10),
           boxShadow: [
             BoxShadow(
@@ -834,7 +834,7 @@ class _TarotOracleScreenState extends State<TarotOracleScreen>
       context: context,
       backgroundColor: const Color(0xFF0E0823),
       isScrollControlled: true,
-      shape: const RoundedRectangleBorder(
+      shape: const WBSlabShape(
         borderRadius: BorderRadius.vertical(top: Radius.circular(22)),
       ),
       builder: (ctx) => DraggableScrollableSheet(
@@ -850,7 +850,7 @@ class _TarotOracleScreenState extends State<TarotOracleScreen>
               child: Container(
                 width: 42,
                 height: 4,
-                decoration: BoxDecoration(
+                decoration: WBBoxDecoration(world: WBWorld.energie, 
                     color: Colors.white24,
                     borderRadius: BorderRadius.circular(2)),
               ),

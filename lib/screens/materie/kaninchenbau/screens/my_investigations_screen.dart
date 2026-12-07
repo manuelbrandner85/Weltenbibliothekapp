@@ -1,6 +1,7 @@
 /// 📋 MEINE ERMITTLUNGEN — gespeicherte Recherche-Threads.
 library;
 
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:intl/intl.dart';
@@ -41,7 +42,7 @@ class _MyInvestigationsScreenState extends State<MyInvestigationsScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    return WBScaffold(world: WBWorld.materie, 
       backgroundColor: const Color(0xFF04080F),
       appBar: WBGlassAppBar(
         world: WBWorld.materie,
@@ -137,7 +138,7 @@ class _MyInvestigationsScreenState extends State<MyInvestigationsScreen> {
                   Container(
                     padding:
                         const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
-                    decoration: BoxDecoration(
+                    decoration: WBBoxDecoration(world: WBWorld.materie, 
                       borderRadius: BorderRadius.circular(4),
                       color: KbDesign.goldAccent.withValues(alpha: 0.18),
                     ),
@@ -158,7 +159,7 @@ class _MyInvestigationsScreenState extends State<MyInvestigationsScreen> {
                   onPressed: () async {
                     final ok = await showDialog<bool>(
                       context: context,
-                      builder: (_) => AlertDialog(
+                      builder: (_) => WBAlertDialog(
                         backgroundColor: KbDesign.cardSurface,
                         title: const Text('Löschen?',
                             style: TextStyle(color: Colors.white)),
@@ -199,7 +200,7 @@ class _MyInvestigationsScreenState extends State<MyInvestigationsScreen> {
                     .map((p) => Container(
                           padding: const EdgeInsets.symmetric(
                               horizontal: 7, vertical: 2),
-                          decoration: BoxDecoration(
+                          decoration: WBBoxDecoration(world: WBWorld.materie, 
                             borderRadius: BorderRadius.circular(4),
                             color: Colors.white.withValues(alpha: 0.06),
                           ),

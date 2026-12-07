@@ -227,7 +227,7 @@ class _EnergieCommunityTabModernState extends State<EnergieCommunityTabModern>
     return WBScaffold(
       world: WBWorld.energie,
       backgroundColor: _kBg,
-      appBar: AppBar(
+      appBar: AppBar(flexibleSpace: const WBAppBarWall(world: WBWorld.energie), 
         backgroundColor: _kBg,
         elevation: 0,
         title: const Text('Beiträge',
@@ -236,7 +236,7 @@ class _EnergieCommunityTabModernState extends State<EnergieCommunityTabModern>
       ),
       body: _buildPostsView(),
       floatingActionButton: Container(
-        decoration: BoxDecoration(
+        decoration: WBBoxDecoration(world: WBWorld.energie, 
           borderRadius: BorderRadius.circular(16),
           gradient: const LinearGradient(
             colors: [Color(0xFF9C27B0), Color(0xFF7B1FA2)],
@@ -400,7 +400,7 @@ class _EnergieCommunityTabModernState extends State<EnergieCommunityTabModern>
                 ),
               ),
               Container(
-                decoration: BoxDecoration(
+                decoration: WBBoxDecoration(world: WBWorld.energie, 
                   gradient: LinearGradient(
                     begin: Alignment.topCenter,
                     end: Alignment.bottomCenter,
@@ -1171,7 +1171,7 @@ class _EnergieCommunityTabModernState extends State<EnergieCommunityTabModern>
     showModalBottomSheet(
       context: context,
       backgroundColor: _kCardB,
-      shape: const RoundedRectangleBorder(
+      shape: const WBSlabShape(
         borderRadius: BorderRadius.vertical(top: Radius.circular(22)),
       ),
       builder: (context) {
@@ -1268,7 +1268,7 @@ class _EnergieCommunityTabModernState extends State<EnergieCommunityTabModern>
       result = await showDialog<bool>(
             context: context,
             builder: (context) {
-              return AlertDialog(
+              return WBAlertDialog(
                 backgroundColor: _kCardB,
                 title: const Text('Beitrag bearbeiten',
                     style: TextStyle(color: Colors.white)),
@@ -1282,7 +1282,7 @@ class _EnergieCommunityTabModernState extends State<EnergieCommunityTabModern>
                       decoration: const InputDecoration(
                         labelText: 'Inhalt',
                         labelStyle: TextStyle(color: Colors.white70),
-                        border: OutlineInputBorder(),
+                        border: WBInsetBorder(),
                       ),
                     ),
                     const SizedBox(height: 16),
@@ -1292,7 +1292,7 @@ class _EnergieCommunityTabModernState extends State<EnergieCommunityTabModern>
                       decoration: const InputDecoration(
                         labelText: 'Tags (mit Komma trennen)',
                         labelStyle: TextStyle(color: Colors.white70),
-                        border: OutlineInputBorder(),
+                        border: WBInsetBorder(),
                       ),
                     ),
                   ],
@@ -1375,7 +1375,7 @@ class _EnergieCommunityTabModernState extends State<EnergieCommunityTabModern>
     final confirm = await showDialog<bool>(
       context: context,
       builder: (context) {
-        return AlertDialog(
+        return WBAlertDialog(
           backgroundColor: _kCardB,
           title: const Text('Beitrag löschen?',
               style: TextStyle(color: Colors.white)),

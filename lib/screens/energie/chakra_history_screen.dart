@@ -287,7 +287,7 @@ class _ChakraHistoryScreenState extends State<ChakraHistoryScreen> {
                         Container(
                           width: 10,
                           height: 4,
-                          decoration: BoxDecoration(
+                          decoration: WBBoxDecoration(world: WBWorld.energie, 
                             color: _chakraColors[c],
                             borderRadius: BorderRadius.circular(2),
                           ),
@@ -463,7 +463,7 @@ class _ChakraHistoryScreenState extends State<ChakraHistoryScreen> {
                             child: Container(
                               height: 8,
                               margin: const EdgeInsets.symmetric(horizontal: 1),
-                              decoration: BoxDecoration(
+                              decoration: WBBoxDecoration(world: WBWorld.energie, 
                                 color: (_chakraColors[c] ?? Colors.white)
                                     .withValues(alpha: v.clamp(0.15, 1.0)),
                                 borderRadius: BorderRadius.circular(2),

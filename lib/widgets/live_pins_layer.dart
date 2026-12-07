@@ -147,7 +147,7 @@ class _LivePinMarkerState extends State<_LivePinMarker>
     showModalBottomSheet(
       context: context,
       backgroundColor: const Color(0xFF0A1020),
-      shape: const RoundedRectangleBorder(
+      shape: const WBSlabShape(
         borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
       ),
       builder: (_) => Padding(
@@ -159,7 +159,7 @@ class _LivePinMarkerState extends State<_LivePinMarker>
             Container(
               width: 36,
               height: 4,
-              decoration: BoxDecoration(
+              decoration: WBBoxDecoration(
                 color: Colors.white.withValues(alpha: 0.3),
                 borderRadius: BorderRadius.circular(2),
               ),

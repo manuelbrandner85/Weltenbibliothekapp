@@ -278,7 +278,7 @@ class _AffirmationsStudioScreenState extends State<AffirmationsStudioScreen>
         children: [
           // Layer 1: Radial-Nebula passend zur Kategorie
           Container(
-            decoration: BoxDecoration(
+            decoration: WBBoxDecoration(world: WBWorld.energie, 
               gradient: RadialGradient(
                 center: const Alignment(0, -0.3),
                 radius: 1.4,
@@ -687,7 +687,7 @@ class _AffirmationsStudioScreenState extends State<AffirmationsStudioScreen>
               margin: const EdgeInsets.symmetric(horizontal: 3),
               width: sel ? 18 : 6,
               height: 6,
-              decoration: BoxDecoration(
+              decoration: WBBoxDecoration(world: WBWorld.energie, 
                 color: sel ? _selected.primary : Colors.white24,
                 borderRadius: BorderRadius.circular(3),
               ),
@@ -724,7 +724,7 @@ class _AffirmationsStudioScreenState extends State<AffirmationsStudioScreen>
           backgroundColor: _selected.primary,
           foregroundColor: Colors.white,
           shape:
-              RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+              WBSlabShape(borderRadius: BorderRadius.circular(14)),
           elevation: 0,
         ),
       ),

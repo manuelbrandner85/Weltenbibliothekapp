@@ -3,6 +3,7 @@
 /// Quelle: Google Fact Check Tools API (mit Key) oder Fallback-Such-Links.
 library;
 
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -96,7 +97,7 @@ class FactCheckCard extends StatelessWidget {
       child: Container(
         margin: const EdgeInsets.only(bottom: 10),
         padding: const EdgeInsets.all(12),
-        decoration: BoxDecoration(
+        decoration: WBBoxDecoration(world: WBWorld.materie, 
           borderRadius: BorderRadius.circular(KbDesign.radiusSm),
           color: Colors.white.withValues(alpha: 0.04),
           border: Border.all(
@@ -111,7 +112,7 @@ class FactCheckCard extends StatelessWidget {
                 Container(
                   padding:
                       const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-                  decoration: BoxDecoration(
+                  decoration: WBBoxDecoration(world: WBWorld.materie, 
                     borderRadius: BorderRadius.circular(4),
                     color: color.withValues(alpha: 0.18),
                   ),

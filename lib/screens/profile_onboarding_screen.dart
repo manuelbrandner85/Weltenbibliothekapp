@@ -115,7 +115,7 @@ class _ProfileOnboardingScreenState extends State<ProfileOnboardingScreen> {
       ),
       extendBodyBehindAppBar: true,
       body: Container(
-        decoration: BoxDecoration(
+        decoration: WBBoxDecoration(
           gradient: LinearGradient(
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
@@ -443,26 +443,26 @@ class _ProfileOnboardingScreenState extends State<ProfileOnboardingScreen> {
         ),
         filled: true,
         fillColor: Colors.white.withValues(alpha: 0.05),
-        border: OutlineInputBorder(
+        border: WBInsetBorder(
           borderRadius: BorderRadius.circular(12),
           borderSide: BorderSide(
             color: Colors.white.withValues(alpha: 0.2),
           ),
         ),
-        enabledBorder: OutlineInputBorder(
+        enabledBorder: WBInsetBorder(
           borderRadius: BorderRadius.circular(12),
           borderSide: BorderSide(
             color: Colors.white.withValues(alpha: 0.2),
           ),
         ),
-        focusedBorder: OutlineInputBorder(
+        focusedBorder: WBInsetBorder(
           borderRadius: BorderRadius.circular(12),
           borderSide: BorderSide(
             color: _isMaterie ? Colors.blue : Colors.purple,
             width: 2,
           ),
         ),
-        errorBorder: OutlineInputBorder(
+        errorBorder: WBInsetBorder(
           borderRadius: BorderRadius.circular(12),
           borderSide: const BorderSide(
             color: Colors.red,
@@ -588,7 +588,7 @@ class _ProfileOnboardingScreenState extends State<ProfileOnboardingScreen> {
         backgroundColor: _isMaterie ? Colors.blue : Colors.purple,
         foregroundColor: Colors.white,
         padding: const EdgeInsets.symmetric(vertical: 16),
-        shape: RoundedRectangleBorder(
+        shape: WBSlabShape(
           borderRadius: BorderRadius.circular(12),
         ),
         elevation: 8,
@@ -666,7 +666,7 @@ class _ProfileOnboardingScreenState extends State<ProfileOnboardingScreen> {
     final alreadyRequested = status == 'requested';
     final wantsRequest = await showDialog<bool>(
       context: context,
-      builder: (ctx) => AlertDialog(
+      builder: (ctx) => WBAlertDialog(
         backgroundColor: const Color(0xFF12101C),
         title:
             const Text('Konto gesperrt', style: TextStyle(color: Colors.white)),
@@ -871,7 +871,7 @@ class _ProfileOnboardingScreenState extends State<ProfileOnboardingScreen> {
       if (!backendOk && mounted) {
         final retry = await showDialog<bool>(
           context: context,
-          builder: (ctx) => AlertDialog(
+          builder: (ctx) => WBAlertDialog(
             backgroundColor: const Color(0xFF12101C),
             title: const Text('Cloud-Speicherung fehlgeschlagen',
                 style: TextStyle(color: Colors.white)),

@@ -1,3 +1,4 @@
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:flutter/material.dart';
 import '../../../services/ai_service.dart';
 import '../../../theme/wb_cinematic_tokens.dart';
@@ -113,7 +114,7 @@ class _PropagandaCompareScreenState extends State<PropagandaCompareScreen> {
   Widget _card(Widget child) => Container(
         margin: const EdgeInsets.only(bottom: 12),
         padding: const EdgeInsets.all(16),
-        decoration: BoxDecoration(
+        decoration: WBBoxDecoration(world: WBWorld.materie, 
           color: _kSurface,
           borderRadius: BorderRadius.circular(12),
           border: Border.all(color: _kBorder),
@@ -136,13 +137,13 @@ class _PropagandaCompareScreenState extends State<PropagandaCompareScreen> {
               hintStyle: TextStyle(color: _kMuted.withValues(alpha: 0.6)),
               filled: true,
               fillColor: _kBg,
-              border: OutlineInputBorder(
+              border: WBInsetBorder(
                   borderRadius: BorderRadius.circular(8),
                   borderSide: const BorderSide(color: _kBorder)),
-              enabledBorder: OutlineInputBorder(
+              enabledBorder: WBInsetBorder(
                   borderRadius: BorderRadius.circular(8),
                   borderSide: const BorderSide(color: _kBorder)),
-              focusedBorder: OutlineInputBorder(
+              focusedBorder: WBInsetBorder(
                   borderRadius: BorderRadius.circular(8),
                   borderSide: const BorderSide(color: _kAccent)),
             ),
@@ -156,7 +157,7 @@ class _PropagandaCompareScreenState extends State<PropagandaCompareScreen> {
     final techs = _techniques(r);
     return Container(
       padding: const EdgeInsets.all(12),
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(world: WBWorld.materie, 
         color: _kBg,
         borderRadius: BorderRadius.circular(10),
         border: Border.all(color: _levelColor(level).withValues(alpha: 0.4)),
@@ -171,7 +172,7 @@ class _PropagandaCompareScreenState extends State<PropagandaCompareScreen> {
           Row(children: [
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-              decoration: BoxDecoration(
+              decoration: WBBoxDecoration(world: WBWorld.materie, 
                 color: _levelColor(level).withValues(alpha: 0.18),
                 borderRadius: BorderRadius.circular(20),
               ),
@@ -221,7 +222,7 @@ class _PropagandaCompareScreenState extends State<PropagandaCompareScreen> {
       }
     }
 
-    return Scaffold(
+    return WBScaffold(world: WBWorld.materie, 
       backgroundColor: const Color(0xFF04080F),
       appBar: WBGlassAppBar(
         world: WBWorld.materie,
@@ -258,7 +259,7 @@ class _PropagandaCompareScreenState extends State<PropagandaCompareScreen> {
                   backgroundColor: _kAccent,
                   foregroundColor: Colors.white,
                   padding: const EdgeInsets.symmetric(vertical: 14),
-                  shape: RoundedRectangleBorder(
+                  shape: WBSlabShape(
                       borderRadius: BorderRadius.circular(8)),
                 ),
               ),

@@ -483,7 +483,7 @@ Bitte später noch einmal suchen.'
                       horizontal: 8,
                       vertical: 3,
                     ),
-                    decoration: BoxDecoration(
+                    decoration: WBBoxDecoration(
                       color: _accent.withValues(alpha: 0.2),
                       borderRadius: BorderRadius.circular(10),
                     ),
@@ -535,7 +535,7 @@ Bitte später noch einmal suchen.'
         borderRadius: BorderRadius.circular(10),
         child: Container(
           padding: const EdgeInsets.all(10),
-          decoration: BoxDecoration(
+          decoration: WBBoxDecoration(
             color: Colors.white.withValues(alpha: 0.04),
             borderRadius: BorderRadius.circular(10),
           ),

@@ -129,7 +129,7 @@ class _TutorialOverlayState extends State<TutorialOverlay>
             // Animated Background Gradient
             AnimatedContainer(
               duration: const Duration(milliseconds: 600),
-              decoration: BoxDecoration(
+              decoration: WBBoxDecoration(
                 gradient: RadialGradient(
                   center: Alignment.center,
                   radius: 1.0,
@@ -304,7 +304,7 @@ class _TutorialOverlayState extends State<TutorialOverlay>
                                         horizontal: 4),
                                     width: isActive ? 32 : 10,
                                     height: 10,
-                                    decoration: BoxDecoration(
+                                    decoration: WBBoxDecoration(
                                       color: isCompleted
                                           ? step.iconColor
                                           : isActive

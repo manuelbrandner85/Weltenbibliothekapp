@@ -264,7 +264,7 @@ class _ChakraCalculatorScreenState extends State<ChakraCalculatorScreen>
         children: [
           // Hintergrund-Gradient
           Container(
-            decoration: BoxDecoration(
+            decoration: WBBoxDecoration(world: WBWorld.energie, 
               gradient: LinearGradient(
                 begin: Alignment.topCenter,
                 end: Alignment.bottomCenter,
@@ -381,7 +381,7 @@ class _ChakraCalculatorScreenState extends State<ChakraCalculatorScreen>
       ),
       child: TabBar(
         controller: _tabController,
-        indicator: BoxDecoration(
+        indicator: WBBoxDecoration(world: WBWorld.energie, 
           gradient: const LinearGradient(
               colors: [Color(0xFF9C27B0), Color(0xFFE91E63)]),
           borderRadius: BorderRadius.circular(12),
@@ -506,7 +506,7 @@ class _ChakraCalculatorScreenState extends State<ChakraCalculatorScreen>
                       // Hintergrund-Track
                       Container(
                         height: 8,
-                        decoration: BoxDecoration(
+                        decoration: WBBoxDecoration(world: WBWorld.energie, 
                           color: Colors.white.withValues(alpha: 0.08),
                           borderRadius: BorderRadius.circular(4),
                         ),
@@ -515,7 +515,7 @@ class _ChakraCalculatorScreenState extends State<ChakraCalculatorScreen>
                       Container(
                         height: 8,
                         width: fillWidth,
-                        decoration: BoxDecoration(
+                        decoration: WBBoxDecoration(world: WBWorld.energie, 
                           gradient: LinearGradient(
                             colors: [
                               chakraColor.withValues(alpha: 0.6),
@@ -831,7 +831,7 @@ class _ChakraCalculatorScreenState extends State<ChakraCalculatorScreen>
       children: [
         Container(
           padding: const EdgeInsets.all(12),
-          decoration: BoxDecoration(
+          decoration: WBBoxDecoration(world: WBWorld.energie, 
             gradient: const LinearGradient(
               colors: [Color(0xFF9C27B0), Color(0xFFE91E63)],
             ),
@@ -916,7 +916,7 @@ class _ChakraCalculatorScreenState extends State<ChakraCalculatorScreen>
               hintStyle: TextStyle(color: Colors.white.withValues(alpha: 0.3)),
               filled: true,
               fillColor: Colors.black.withValues(alpha: 0.25),
-              border: OutlineInputBorder(
+              border: WBInsetBorder(
                 borderRadius: BorderRadius.circular(12),
                 borderSide: BorderSide.none,
               ),
@@ -935,7 +935,7 @@ class _ChakraCalculatorScreenState extends State<ChakraCalculatorScreen>
                 backgroundColor: const Color(0xFF9C27B0),
                 foregroundColor: Colors.white,
                 padding: const EdgeInsets.symmetric(vertical: 16),
-                shape: RoundedRectangleBorder(
+                shape: WBSlabShape(
                   borderRadius: BorderRadius.circular(12),
                 ),
               ),
@@ -1100,7 +1100,7 @@ class _ChakraCalculatorScreenState extends State<ChakraCalculatorScreen>
                     Container(
                       width: 30,
                       height: height,
-                      decoration: BoxDecoration(
+                      decoration: WBBoxDecoration(world: WBWorld.energie, 
                         gradient: const LinearGradient(
                           begin: Alignment.bottomCenter,
                           end: Alignment.topCenter,
@@ -1160,7 +1160,7 @@ class _ChakraCalculatorScreenState extends State<ChakraCalculatorScreen>
               Container(
                 padding:
                     const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-                decoration: BoxDecoration(
+                decoration: WBBoxDecoration(world: WBWorld.energie, 
                   gradient: const LinearGradient(
                     colors: [Color(0xFF9C27B0), Color(0xFFE91E63)],
                   ),
@@ -1618,7 +1618,7 @@ class _ChakraCalculatorScreenState extends State<ChakraCalculatorScreen>
                     children: [
                       Container(
                         height: 40,
-                        decoration: BoxDecoration(
+                        decoration: WBBoxDecoration(world: WBWorld.energie, 
                           gradient: LinearGradient(
                             colors: [
                               color,

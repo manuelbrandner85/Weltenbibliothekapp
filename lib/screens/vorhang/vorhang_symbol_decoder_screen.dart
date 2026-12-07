@@ -108,7 +108,7 @@ class _VorhangSymbolDecoderScreenState
     showModalBottomSheet<void>(
       context: context,
       backgroundColor: _surface,
-      shape: const RoundedRectangleBorder(
+      shape: const WBSlabShape(
         borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
       ),
       builder: (ctx) => SafeArea(
@@ -119,7 +119,7 @@ class _VorhangSymbolDecoderScreenState
             Container(
               width: 40,
               height: 4,
-              decoration: BoxDecoration(
+              decoration: WBBoxDecoration(world: WBWorld.vorhang, 
                 color: _gold.withValues(alpha: 0.4),
                 borderRadius: BorderRadius.circular(2),
               ),
@@ -164,7 +164,7 @@ class _VorhangSymbolDecoderScreenState
     return WBScaffold(
       world: WBWorld.vorhang,
       backgroundColor: _bgBlack,
-      appBar: AppBar(
+      appBar: AppBar(flexibleSpace: const WBAppBarWall(world: WBWorld.vorhang), 
         backgroundColor: _bgBlack,
         elevation: 0,
         iconTheme: const IconThemeData(color: _gold),
@@ -265,15 +265,15 @@ class _VorhangSymbolDecoderScreenState
               : null,
           filled: true,
           fillColor: _surface,
-          border: OutlineInputBorder(
+          border: WBInsetBorder(
             borderRadius: BorderRadius.circular(14),
             borderSide: BorderSide(color: _gold.withValues(alpha: 0.2)),
           ),
-          enabledBorder: OutlineInputBorder(
+          enabledBorder: WBInsetBorder(
             borderRadius: BorderRadius.circular(14),
             borderSide: BorderSide(color: _gold.withValues(alpha: 0.2)),
           ),
-          focusedBorder: OutlineInputBorder(
+          focusedBorder: WBInsetBorder(
             borderRadius: BorderRadius.circular(14),
             borderSide: BorderSide(color: _gold.withValues(alpha: 0.6)),
           ),
@@ -406,7 +406,7 @@ class _VorhangSymbolDecoderScreenState
                           Container(
                             padding: const EdgeInsets.symmetric(
                                 horizontal: 8, vertical: 2),
-                            decoration: BoxDecoration(
+                            decoration: WBBoxDecoration(world: WBWorld.vorhang, 
                               color: _gold.withValues(alpha: 0.15),
                               borderRadius: BorderRadius.circular(6),
                             ),
@@ -477,7 +477,7 @@ class _SymbolDetailSheet extends StatelessWidget {
       maxChildSize: 0.95,
       expand: false,
       builder: (_, controller) => Container(
-        decoration: const BoxDecoration(
+        decoration: const WBBoxDecoration(world: WBWorld.vorhang, 
           color: _surface,
           borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
         ),
@@ -489,7 +489,7 @@ class _SymbolDetailSheet extends StatelessWidget {
               child: Container(
                 width: 40,
                 height: 4,
-                decoration: BoxDecoration(
+                decoration: WBBoxDecoration(world: WBWorld.vorhang, 
                   color: _gold.withValues(alpha: 0.4),
                   borderRadius: BorderRadius.circular(2),
                 ),
@@ -628,7 +628,7 @@ class _SymbolDetailSheet extends StatelessWidget {
         children: [
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-            decoration: BoxDecoration(
+            decoration: WBBoxDecoration(world: WBWorld.vorhang, 
               color: color.withValues(alpha: 0.2),
               borderRadius: BorderRadius.circular(6),
             ),

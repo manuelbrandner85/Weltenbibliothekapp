@@ -112,7 +112,7 @@ class _LeaderboardScreenState extends State<LeaderboardScreen>
         children: [
           const Positioned.fill(
             child: DecoratedBox(
-              decoration: BoxDecoration(
+              decoration: WBBoxDecoration(
                 gradient: LinearGradient(
                   begin: Alignment.topCenter,
                   end: Alignment.bottomCenter,
@@ -177,7 +177,7 @@ class _LeaderboardScreenState extends State<LeaderboardScreen>
     return Container(
       margin: const EdgeInsets.all(16),
       padding: const EdgeInsets.all(20),
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(
         gradient: LinearGradient(
           colors: [
             Colors.purple.shade700,
@@ -456,7 +456,7 @@ class _LeaderboardScreenState extends State<LeaderboardScreen>
             // XP
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-              decoration: BoxDecoration(
+              decoration: WBBoxDecoration(
                 color: Colors.amber.withValues(alpha: 0.2),
                 borderRadius: BorderRadius.circular(20),
               ),
@@ -517,7 +517,7 @@ class _LeaderboardScreenState extends State<LeaderboardScreen>
   Widget _buildStatChip(String label, IconData icon) {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(
         color: Colors.white.withValues(alpha: 0.2),
         borderRadius: BorderRadius.circular(20),
       ),

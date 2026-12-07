@@ -249,7 +249,7 @@ class _EpigenetikCoachScreenState extends State<EpigenetikCoachScreen> {
       context: context,
       isScrollControlled: true,
       backgroundColor: _surface,
-      shape: const RoundedRectangleBorder(
+      shape: const WBSlabShape(
         borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
       ),
       builder: (_) => _PracticeDetailSheet(practice: p, accent: _accent),
@@ -263,7 +263,7 @@ class _EpigenetikCoachScreenState extends State<EpigenetikCoachScreen> {
     return WBScaffold(
       world: WBWorld.energie,
       backgroundColor: _bg,
-      appBar: AppBar(
+      appBar: AppBar(flexibleSpace: const WBAppBarWall(world: WBWorld.energie), 
         backgroundColor: _accent,
         title: const Row(
           children: [
@@ -439,7 +439,7 @@ class _EpigenetikCoachScreenState extends State<EpigenetikCoachScreen> {
         Container(
           width: 22,
           height: 32,
-          decoration: BoxDecoration(
+          decoration: WBBoxDecoration(world: WBWorld.energie, 
             color: Colors.black.withValues(alpha: 0.4),
             borderRadius: BorderRadius.circular(6),
           ),
@@ -447,7 +447,7 @@ class _EpigenetikCoachScreenState extends State<EpigenetikCoachScreen> {
           child: FractionallySizedBox(
             heightFactor: fullness > 0 ? fullness : 0.05,
             child: Container(
-              decoration: BoxDecoration(
+              decoration: WBBoxDecoration(world: WBWorld.energie, 
                 color: fullness > 0
                     ? (isToday ? _accentLight : _accent)
                     : Colors.white12,
@@ -618,7 +618,7 @@ class _PracticeDetailSheetState extends State<_PracticeDetailSheet> {
               child: Container(
                 width: 40,
                 height: 4,
-                decoration: BoxDecoration(
+                decoration: WBBoxDecoration(world: WBWorld.energie, 
                   color: Colors.white24,
                   borderRadius: BorderRadius.circular(2),
                 ),

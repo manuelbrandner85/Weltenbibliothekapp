@@ -24,7 +24,7 @@ class _DnaActivationTrackerScreenState
         title: '🧬 DNA-Aktivierung Tracker',
       ),
       body: Container(
-        decoration: BoxDecoration(
+        decoration: WBBoxDecoration(world: WBWorld.energie, 
           gradient: LinearGradient(
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
@@ -37,7 +37,7 @@ class _DnaActivationTrackerScreenState
             // Progress Card
             Container(
               padding: EdgeInsets.all(24),
-              decoration: BoxDecoration(
+              decoration: WBBoxDecoration(world: WBWorld.energie, 
                 gradient: LinearGradient(
                   colors: [Color(0xFF00897B), Color(0xFF00695C)],
                 ),

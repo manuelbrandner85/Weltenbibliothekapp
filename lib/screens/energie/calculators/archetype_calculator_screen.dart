@@ -228,7 +228,7 @@ class _ArchetypeCalculatorScreenState extends State<ArchetypeCalculatorScreen>
         children: [
           // Hintergrund-Gradient
           Container(
-            decoration: BoxDecoration(
+            decoration: WBBoxDecoration(world: WBWorld.energie, 
               gradient: LinearGradient(
                 begin: Alignment.topCenter,
                 end: Alignment.bottomCenter,
@@ -345,7 +345,7 @@ class _ArchetypeCalculatorScreenState extends State<ArchetypeCalculatorScreen>
       ),
       child: TabBar(
         controller: _tabController,
-        indicator: BoxDecoration(
+        indicator: WBBoxDecoration(world: WBWorld.energie, 
           gradient: const LinearGradient(
             colors: [Color(0xFF9C27B0), Color(0xFFE91E63)],
           ),
@@ -562,7 +562,7 @@ class _ArchetypeCalculatorScreenState extends State<ArchetypeCalculatorScreen>
           // Glassmorphischer Header-Bereich mit großem Emoji
           Container(
             padding: const EdgeInsets.symmetric(vertical: 24),
-            decoration: BoxDecoration(
+            decoration: WBBoxDecoration(world: WBWorld.energie, 
               gradient: LinearGradient(
                 begin: Alignment.topCenter,
                 end: Alignment.bottomCenter,

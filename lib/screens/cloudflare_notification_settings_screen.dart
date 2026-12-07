@@ -143,7 +143,7 @@ class _CloudflareNotificationSettingsScreenState
   Widget _buildHeader() {
     return Container(
       padding: const EdgeInsets.all(20),
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(
         gradient: const LinearGradient(
           colors: [Color(0xFF1A237E), Color(0xFF0D47A1)],
         ),
@@ -175,7 +175,7 @@ class _CloudflareNotificationSettingsScreenState
           const SizedBox(height: 12),
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-            decoration: BoxDecoration(
+            decoration: WBBoxDecoration(
               color: Colors.white.withValues(alpha: 0.2),
               borderRadius: BorderRadius.circular(8),
             ),
@@ -302,7 +302,7 @@ class _CloudflareNotificationSettingsScreenState
         backgroundColor: const Color(0xFF2196F3),
         foregroundColor: Colors.white,
         padding: const EdgeInsets.symmetric(vertical: 16),
-        shape: RoundedRectangleBorder(
+        shape: WBSlabShape(
           borderRadius: BorderRadius.circular(12),
         ),
       ),
@@ -327,7 +327,7 @@ class _CloudflareNotificationSettingsScreenState
         if (_notifications.isEmpty)
           Container(
             padding: const EdgeInsets.all(32),
-            decoration: BoxDecoration(
+            decoration: WBBoxDecoration(
               color: const Color(0xFF1A1A1A),
               borderRadius: BorderRadius.circular(12),
             ),

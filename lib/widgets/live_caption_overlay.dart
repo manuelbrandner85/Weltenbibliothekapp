@@ -2,6 +2,7 @@
 /// als schwebende semi-transparente Bar am unteren Bildschirmrand.
 library;
 
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:async';
 import 'dart:collection';
 
@@ -101,7 +102,7 @@ class _CaptionLine extends StatelessWidget {
     return Container(
       margin: const EdgeInsets.only(bottom: 4),
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(
         color: Colors.black.withValues(alpha: 0.72),
         borderRadius: BorderRadius.circular(10),
       ),

@@ -1385,7 +1385,7 @@ class _MaterieLiveChatScreenState extends State<MaterieLiveChatScreen>
     showModalBottomSheet(
       context: context,
       backgroundColor: const Color(0xFF1A1A1A),
-      shape: const RoundedRectangleBorder(
+      shape: const WBSlabShape(
         borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
       ),
       builder: (ctx) => SafeArea(
@@ -1471,7 +1471,7 @@ class _MaterieLiveChatScreenState extends State<MaterieLiveChatScreen>
     final selected = await showModalBottomSheet<String>(
       context: context,
       backgroundColor: const Color(0xFF1A1A1A),
-      shape: const RoundedRectangleBorder(
+      shape: const WBSlabShape(
         borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
       ),
       builder: (context) {
@@ -1757,7 +1757,7 @@ class _MaterieLiveChatScreenState extends State<MaterieLiveChatScreen>
     await showModalBottomSheet(
       context: context,
       backgroundColor: const Color(0xFF050310),
-      shape: const RoundedRectangleBorder(
+      shape: const WBSlabShape(
         borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
       ),
       builder: (context) => Container(
@@ -1769,7 +1769,7 @@ class _MaterieLiveChatScreenState extends State<MaterieLiveChatScreen>
               width: 40,
               height: 4,
               margin: const EdgeInsets.only(bottom: 20),
-              decoration: BoxDecoration(
+              decoration: WBBoxDecoration(world: WBWorld.materie, 
                 color: Colors.white.withValues(alpha: 0.3),
                 borderRadius: BorderRadius.circular(2),
               ),
@@ -1996,7 +1996,7 @@ class _MaterieLiveChatScreenState extends State<MaterieLiveChatScreen>
     showModalBottomSheet(
       context: context,
       backgroundColor: const Color(0xFF1A1A2E),
-      shape: const RoundedRectangleBorder(
+      shape: const WBSlabShape(
         borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
       ),
       builder: (context) => SafeArea(
@@ -2007,7 +2007,7 @@ class _MaterieLiveChatScreenState extends State<MaterieLiveChatScreen>
             Container(
               width: 40,
               height: 4,
-              decoration: BoxDecoration(
+              decoration: WBBoxDecoration(world: WBWorld.materie, 
                 color: Colors.grey[600],
                 borderRadius: BorderRadius.circular(2),
               ),
@@ -2044,7 +2044,7 @@ class _MaterieLiveChatScreenState extends State<MaterieLiveChatScreen>
         TextEditingController(text: msg['message']?.toString() ?? '');
     final newText = await showDialog<String>(
       context: context,
-      builder: (context) => AlertDialog(
+      builder: (context) => WBAlertDialog(
         backgroundColor: const Color(0xFF1A1A2E),
         title: const Text('Nachricht bearbeiten',
             style: TextStyle(color: Colors.white)),
@@ -2056,8 +2056,8 @@ class _MaterieLiveChatScreenState extends State<MaterieLiveChatScreen>
           decoration: InputDecoration(
             hintText: 'Nachricht eingeben...',
             hintStyle: TextStyle(color: Colors.grey[600]),
-            border: const OutlineInputBorder(),
-            focusedBorder: const OutlineInputBorder(
+            border: const WBInsetBorder(),
+            focusedBorder: const WBInsetBorder(
               borderSide: BorderSide(color: Colors.red, width: 2),
             ),
           ),
@@ -2135,7 +2135,7 @@ class _MaterieLiveChatScreenState extends State<MaterieLiveChatScreen>
       {bool isAdmin = false}) async {
     final confirm = await showDialog<bool>(
       context: context,
-      builder: (context) => AlertDialog(
+      builder: (context) => WBAlertDialog(
         backgroundColor: const Color(0xFF1A1A2E),
         title: const Text('Nachricht löschen?',
             style: TextStyle(color: Colors.white)),
@@ -2252,7 +2252,7 @@ class _MaterieLiveChatScreenState extends State<MaterieLiveChatScreen>
     showModalBottomSheet(
       context: context,
       backgroundColor: const Color(0xFF0A1020),
-      shape: const RoundedRectangleBorder(
+      shape: const WBSlabShape(
           borderRadius: BorderRadius.vertical(top: Radius.circular(20))),
       builder: (_) => SafeArea(
         child: Padding(
@@ -2328,7 +2328,7 @@ class _MaterieLiveChatScreenState extends State<MaterieLiveChatScreen>
     showModalBottomSheet(
       context: context,
       backgroundColor: const Color(0xFF0A1020),
-      shape: const RoundedRectangleBorder(
+      shape: const WBSlabShape(
           borderRadius: BorderRadius.vertical(top: Radius.circular(20))),
       builder: (_) => SafeArea(
         child: Padding(
@@ -2362,7 +2362,7 @@ class _MaterieLiveChatScreenState extends State<MaterieLiveChatScreen>
                     style: ElevatedButton.styleFrom(
                       backgroundColor: const Color(0xFFE53935),
                       foregroundColor: Colors.white,
-                      shape: RoundedRectangleBorder(
+                      shape: WBSlabShape(
                           borderRadius: BorderRadius.circular(12)),
                       padding: const EdgeInsets.symmetric(vertical: 14),
                     ),
@@ -2750,7 +2750,7 @@ class _MaterieLiveChatScreenState extends State<MaterieLiveChatScreen>
 
     showDialog(
       context: context,
-      builder: (context) => AlertDialog(
+      builder: (context) => WBAlertDialog(
         backgroundColor: const Color(0xFF1A1A2E),
         title:
             const Text('Inhalt melden', style: TextStyle(color: Colors.orange)),
@@ -2771,7 +2771,7 @@ class _MaterieLiveChatScreenState extends State<MaterieLiveChatScreen>
               decoration: const InputDecoration(
                 hintText: 'Grund der Meldung (optional)',
                 hintStyle: TextStyle(color: Colors.white38),
-                border: OutlineInputBorder(),
+                border: WBInsetBorder(),
               ),
               maxLines: 3,
             ),
@@ -2820,7 +2820,7 @@ class _MaterieLiveChatScreenState extends State<MaterieLiveChatScreen>
   Future<void> _adminDeleteMessage(Map<String, dynamic> msg) async {
     final confirmed = await showDialog<bool>(
       context: context,
-      builder: (context) => AlertDialog(
+      builder: (context) => WBAlertDialog(
         backgroundColor: const Color(0xFF1A1A2E),
         title: const Text('Nachricht löschen (Admin)',
             style: TextStyle(color: Colors.red)),
@@ -2887,7 +2887,7 @@ class _MaterieLiveChatScreenState extends State<MaterieLiveChatScreen>
     showDialog(
       context: context,
       builder: (context) => StatefulBuilder(
-        builder: (context, setState) => AlertDialog(
+        builder: (context, setState) => WBAlertDialog(
           backgroundColor: const Color(0xFF1A1A2E),
           title: const Text('User sperren',
               style: TextStyle(color: Colors.orange)),
@@ -2947,7 +2947,7 @@ class _MaterieLiveChatScreenState extends State<MaterieLiveChatScreen>
                 decoration: const InputDecoration(
                   hintText: 'Grund (optional)',
                   hintStyle: TextStyle(color: Colors.white38),
-                  border: OutlineInputBorder(),
+                  border: WBInsetBorder(),
                 ),
                 maxLines: 2,
               ),

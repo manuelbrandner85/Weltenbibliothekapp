@@ -1,3 +1,5 @@
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
+import 'package:weltenbibliothek/widgets/wb/wb_photo_tile.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart' show Clipboard, ClipboardData;
 import 'package:webview_flutter/webview_flutter.dart';
@@ -81,6 +83,7 @@ class _OsintToolsHubState extends State<OsintToolsHub> {
 
   static final _tools = [
     _DbDef(
+      photo: 'power_network',
       icon: Icons.hub_rounded,
       label: 'Power-Network',
       sub: 'Sanktionen, Offshore-Leaks, Verbindungen',
@@ -91,6 +94,7 @@ class _OsintToolsHubState extends State<OsintToolsHub> {
       customScreenBuilder: () => const PowerNetworkExplorerScreen(),
     ),
     _DbDef(
+      photo: 'studien',
       icon: Icons.biotech_rounded,
       label: 'Studien-Analyst',
       sub: 'PubMed + Semantic Scholar + AI',
@@ -101,6 +105,7 @@ class _OsintToolsHubState extends State<OsintToolsHub> {
       customScreenBuilder: () => const StudyAnalystScreen(),
     ),
     _DbDef(
+      photo: 'versionen',
       icon: Icons.history_rounded,
       label: 'Versions-Wächter',
       sub: 'Wayback-Diff + Watchlist',
@@ -111,6 +116,7 @@ class _OsintToolsHubState extends State<OsintToolsHub> {
       customScreenBuilder: () => const VersionWatcherScreen(),
     ),
     _DbDef(
+      photo: 'eu_parlament',
       icon: Icons.how_to_vote_rounded,
       label: 'EU-Parlament',
       sub: 'Live-Votes + Werte-Match',
@@ -121,6 +127,7 @@ class _OsintToolsHubState extends State<OsintToolsHub> {
       customScreenBuilder: () => const EuParliamentTrackerScreen(),
     ),
     _DbDef(
+      photo: 'ip',
       icon: Icons.travel_explore_rounded,
       label: 'IP / ASN-Lookup',
       sub: 'Geolocation, ISP, ASN',
@@ -132,6 +139,7 @@ class _OsintToolsHubState extends State<OsintToolsHub> {
       customScreenBuilder: () => const IpOsintTool(),
     ),
     _DbDef(
+      photo: 'email',
       icon: Icons.mark_email_unread_rounded,
       label: 'E-Mail Leak-Check',
       sub: 'Datenleck-Pruefung',
@@ -143,6 +151,7 @@ class _OsintToolsHubState extends State<OsintToolsHub> {
       customScreenBuilder: () => const EmailOsintTool(),
     ),
     _DbDef(
+      photo: 'laender',
       icon: Icons.public_rounded,
       label: 'Laender-Vergleich',
       sub: 'Bevoelkerung, Gini, Sprachen',
@@ -154,6 +163,7 @@ class _OsintToolsHubState extends State<OsintToolsHub> {
       customScreenBuilder: () => const CountryCompareTool(),
     ),
     _DbDef(
+      photo: 'personen',
       icon: Icons.person_search_rounded,
       label: 'Personen-Recherche',
       sub: 'Wikipedia / oeffentliche Quellen',
@@ -166,6 +176,7 @@ class _OsintToolsHubState extends State<OsintToolsHub> {
       customScreenBuilder: () => const PersonOsintTool(),
     ),
     _DbDef(
+      photo: 'propaganda',
       icon: Icons.compare_rounded,
       label: 'Propaganda-Vergleich',
       sub: 'Zwei Quellen gegenueberstellen',
@@ -178,6 +189,7 @@ class _OsintToolsHubState extends State<OsintToolsHub> {
     ),
     // ── R-X: WorldMonitor-Quellen (kostenlos, ohne API-Key) ──────────────────
     _DbDef(
+      photo: 'ereignisse',
       icon: Icons.public_rounded,
       label: 'Welt-Ereignis-Radar',
       sub: 'Erdbeben, Katastrophen, Naturereignisse',
@@ -189,6 +201,7 @@ class _OsintToolsHubState extends State<OsintToolsHub> {
       customScreenBuilder: () => const WorldEventRadarScreen(),
     ),
     _DbDef(
+      photo: 'medien',
       icon: Icons.insights_rounded,
       label: 'Medien-Tonalitaet',
       sub: 'GDELT: wie berichtet die Weltpresse',
@@ -201,6 +214,7 @@ class _OsintToolsHubState extends State<OsintToolsHub> {
       customScreenBuilder: () => const GdeltToneScreen(),
     ),
     _DbDef(
+      photo: 'prognosen',
       icon: Icons.trending_up_rounded,
       label: 'Prognose-Maerkte',
       sub: 'Polymarket: was wettet die Crowd',
@@ -212,6 +226,7 @@ class _OsintToolsHubState extends State<OsintToolsHub> {
       customScreenBuilder: () => const PredictionMarketsScreen(),
     ),
     _DbDef(
+      photo: 'cyber',
       icon: Icons.gpp_maybe_rounded,
       label: 'Cyber-Bedrohungen',
       sub: 'Ransomware-Opfer + C2-Server',
@@ -223,6 +238,7 @@ class _OsintToolsHubState extends State<OsintToolsHub> {
       customScreenBuilder: () => const CyberThreatFeedScreen(),
     ),
     _DbDef(
+      photo: 'fluege',
       icon: Icons.flight_rounded,
       label: 'Flugverfolgung',
       sub: 'Live-Flugzeuge via OpenSky',
@@ -234,6 +250,7 @@ class _OsintToolsHubState extends State<OsintToolsHub> {
       customScreenBuilder: () => const FlightTrackerScreen(),
     ),
     _DbDef(
+      photo: 'reise',
       icon: Icons.travel_explore_rounded,
       label: 'Reisewarnungen',
       sub: 'Sicherheits-Level pro Land',
@@ -245,6 +262,7 @@ class _OsintToolsHubState extends State<OsintToolsHub> {
       customScreenBuilder: () => const TravelAdvisoriesScreen(),
     ),
     _DbDef(
+      photo: 'wirtschaft',
       icon: Icons.query_stats_rounded,
       label: 'Wirtschafts-Indikatoren',
       sub: 'Inflation, BIP, Arbeitslosigkeit',
@@ -256,6 +274,7 @@ class _OsintToolsHubState extends State<OsintToolsHub> {
       customScreenBuilder: () => const EconomicIndicatorsScreen(),
     ),
     _DbDef(
+      photo: 'seekabel',
       icon: Icons.cable_rounded,
       label: 'Seekabel-Karte',
       sub: 'Kritische Internet-Infrastruktur',
@@ -267,6 +286,7 @@ class _OsintToolsHubState extends State<OsintToolsHub> {
     ),
     // ── Gruppe B (ueber Worker, mit Secrets) ─────────────────────────────────
     _DbDef(
+      photo: 'konflikte',
       icon: Icons.shield_outlined,
       label: 'Konflikt-Datenbank',
       sub: 'ACLED: Konflikte, Proteste, Unruhen',
@@ -278,6 +298,7 @@ class _OsintToolsHubState extends State<OsintToolsHub> {
       customScreenBuilder: () => const ConflictDatabaseScreen(),
     ),
     _DbDef(
+      photo: 'ausfaelle',
       icon: Icons.wifi_off_rounded,
       label: 'Internet-Ausfaelle',
       sub: 'Cloudflare Radar: Netz-Stoerungen',
@@ -291,6 +312,7 @@ class _OsintToolsHubState extends State<OsintToolsHub> {
     ),
     // ── Gruppe C: Manuelle OSINT-Einzelabfragen ──────────────────────────────
     _DbDef(
+      photo: 'domain',
       icon: Icons.domain_rounded,
       label: 'Domain-Recherche',
       sub: 'Registrar, Alter, DNS, Infos',
@@ -302,6 +324,7 @@ class _OsintToolsHubState extends State<OsintToolsHub> {
       customScreenBuilder: () => const DomainOsintTool(),
     ),
     _DbDef(
+      photo: 'telefon',
       icon: Icons.phone_rounded,
       label: 'Telefon-Recherche',
       sub: 'Land, Provider, Nummerntyp',
@@ -313,6 +336,7 @@ class _OsintToolsHubState extends State<OsintToolsHub> {
       customScreenBuilder: () => const PhoneOsintTool(),
     ),
     _DbDef(
+      photo: 'bild',
       icon: Icons.image_search_rounded,
       label: 'Bild-Analyse',
       sub: 'URL -> KI-Bild-Analyse',
@@ -324,6 +348,7 @@ class _OsintToolsHubState extends State<OsintToolsHub> {
       customScreenBuilder: () => const ImageAnalysisTool(),
     ),
     _DbDef(
+      photo: 'ki_detektor',
       icon: Icons.smart_toy_rounded,
       label: 'KI-Detektor',
       sub: 'Text auf KI-Generierung pruefen',
@@ -335,6 +360,7 @@ class _OsintToolsHubState extends State<OsintToolsHub> {
       customScreenBuilder: () => const AiDetectorTool(),
     ),
     _DbDef(
+      photo: 'geo',
       icon: Icons.location_on_rounded,
       label: 'Geo-Analyse',
       sub: 'Koordinaten, Karten, Geolocation',
@@ -346,6 +372,7 @@ class _OsintToolsHubState extends State<OsintToolsHub> {
       customScreenBuilder: () => const GeoAnalysisTool(),
     ),
     _DbDef(
+      photo: 'manipulation',
       icon: Icons.manage_search_rounded,
       label: 'Manipulationsanalyse',
       sub: 'Bildbearbeitung & Faelschungen',
@@ -358,6 +385,7 @@ class _OsintToolsHubState extends State<OsintToolsHub> {
       customScreenBuilder: () => const ManipulationAnalysisScreen(),
     ),
     _DbDef(
+      photo: 'krypto',
       icon: Icons.currency_bitcoin_rounded,
       label: 'Krypto-Tracker',
       sub: 'Blockchain-Adresse analysieren',
@@ -390,7 +418,7 @@ class _OsintToolsHubState extends State<OsintToolsHub> {
                     const ColoredBox(color: Color(0xFF0A1424)),
               ),
               const DecoratedBox(
-                decoration: BoxDecoration(
+                decoration: WBBoxDecoration(world: WBWorld.materie, 
                   gradient: LinearGradient(
                     begin: Alignment.topCenter,
                     end: Alignment.bottomCenter,
@@ -420,7 +448,7 @@ class _OsintToolsHubState extends State<OsintToolsHub> {
   }
 
   Widget build(BuildContext context) {
-    return Scaffold(
+    return WBScaffold(world: WBWorld.materie, 
       backgroundColor: const Color(0xFF04080F),
       appBar: WBGlassAppBar(
         world: WBWorld.materie,
@@ -479,7 +507,7 @@ class _OsintToolsHubState extends State<OsintToolsHub> {
     return Container(
       margin: const EdgeInsets.fromLTRB(12, 4, 12, 4),
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(world: WBWorld.materie, 
         color: _kSurface,
         borderRadius: BorderRadius.circular(10),
         border: Border.all(color: _kBorder),
@@ -530,7 +558,7 @@ class _OsintToolsHubState extends State<OsintToolsHub> {
                 child: Container(
                   padding:
                       const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-                  decoration: BoxDecoration(
+                  decoration: WBBoxDecoration(world: WBWorld.materie, 
                     color: Colors.amber.withValues(alpha: 0.1),
                     borderRadius: BorderRadius.circular(20),
                     border:
@@ -557,7 +585,12 @@ class _DbCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return GestureDetector(
+    return WBPhotoTile(
+      photo: wbToolPhoto('materie_${db.photo}'),
+      world: WBWorld.materie,
+      icon: db.icon,
+      label: db.label,
+      sub: db.sub,
       onTap: () {
         if (db.customScreenBuilder != null) {
           Navigator.push(
@@ -571,52 +604,6 @@ class _DbCard extends StatelessWidget {
           );
         }
       },
-      child: Container(
-        decoration: BoxDecoration(
-          color: _kSurface,
-          borderRadius: BorderRadius.circular(14),
-          border: Border.all(color: db.color.withValues(alpha: 0.3), width: 1),
-          gradient: LinearGradient(
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-            colors: [db.color.withValues(alpha: 0.1), _kSurface],
-          ),
-        ),
-        child: Padding(
-          padding: const EdgeInsets.all(14),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Container(
-                padding: const EdgeInsets.all(9),
-                decoration: BoxDecoration(
-                  color: db.color.withValues(alpha: 0.15),
-                  borderRadius: BorderRadius.circular(10),
-                  border: Border.all(color: db.color.withValues(alpha: 0.3)),
-                ),
-                child: Icon(db.icon, color: db.color, size: 20),
-              ),
-              const SizedBox(height: 10),
-              Text(db.label,
-                  style: const TextStyle(
-                      color: _kText,
-                      fontWeight: FontWeight.bold,
-                      fontSize: 13)),
-              const SizedBox(height: 3),
-              Text(db.sub,
-                  style: const TextStyle(color: _kMuted, fontSize: 10),
-                  overflow: TextOverflow.ellipsis,
-                  maxLines: 2),
-              const Spacer(),
-              Row(mainAxisAlignment: MainAxisAlignment.end, children: [
-                Icon(Icons.open_in_browser_rounded,
-                    color: db.color.withValues(alpha: 0.6), size: 13),
-              ]),
-            ],
-          ),
-        ),
-      ),
     );
   }
 }
@@ -657,7 +644,7 @@ class _OsintWebViewScreenState extends State<_OsintWebViewScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    return WBScaffold(world: WBWorld.materie, 
       backgroundColor: _kBg,
       appBar: WBGlassAppBar(
         world: WBWorld.materie,
@@ -702,6 +689,8 @@ class _OsintWebViewScreenState extends State<_OsintWebViewScreen> {
 }
 
 class _DbDef {
+  /// Name in assets/images/tools, without the world.
+  final String photo;
   final IconData icon;
   final String label;
   final String sub;
@@ -710,6 +699,7 @@ class _DbDef {
   final String description;
   final Widget Function()? customScreenBuilder;
   const _DbDef({
+    required this.photo,
     required this.icon,
     required this.label,
     required this.sub,
@@ -780,7 +770,7 @@ class _OsintHistoryScreenState extends State<_OsintHistoryScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    return WBScaffold(world: WBWorld.materie, 
       backgroundColor: const Color(0xFF04080F),
       appBar: AppBar(
         backgroundColor: Colors.transparent,

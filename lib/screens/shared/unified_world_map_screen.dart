@@ -6,6 +6,7 @@
 // opens it with its own layer active by default; the others can be toggled on
 // to compare across worlds.
 
+import 'package:weltenbibliothek/widgets/wb/wb_satellite_map.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_map/flutter_map.dart';
@@ -92,7 +93,7 @@ class _UnifiedWorldMapScreenState extends State<UnifiedWorldMapScreen> {
   Widget build(BuildContext context) {
     return WBScaffold(
       backgroundColor: const Color(0xFF04060A),
-      appBar: AppBar(
+      appBar: AppBar(flexibleSpace: const WBAppBarWall(), 
         backgroundColor: const Color(0xFF04060A),
         elevation: 0,
         iconTheme: IconThemeData(color: _accent),
@@ -117,13 +118,7 @@ class _UnifiedWorldMapScreenState extends State<UnifiedWorldMapScreen> {
               maxZoom: 16,
             ),
             children: [
-              TileLayer(
-                urlTemplate:
-                    'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png',
-                subdomains: const ['a', 'b', 'c'],
-                userAgentPackageName: 'com.weltenbibliothek.app',
-                retinaMode: RetinaMode.isHighDensity(context),
-              ),
+              ...wbSatelliteLayers(context),
               MapClusteringHelper.createClusterLayer(
                 markers: _buildMarkers(),
                 clusterColor: _accent.withValues(alpha: 0.85),
@@ -263,7 +258,7 @@ class _MarkerDetailSheet extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      decoration: const BoxDecoration(
+      decoration: const WBBoxDecoration(
         color: Color(0xFF0B0D12),
         borderRadius: BorderRadius.vertical(top: Radius.circular(22)),
       ),
@@ -276,7 +271,7 @@ class _MarkerDetailSheet extends StatelessWidget {
             child: Container(
               width: 40,
               height: 4,
-              decoration: BoxDecoration(
+              decoration: WBBoxDecoration(
                 color: layer.color.withValues(alpha: 0.5),
                 borderRadius: BorderRadius.circular(2),
               ),
@@ -327,7 +322,7 @@ class _MarkerDetailSheet extends StatelessWidget {
             const SizedBox(height: 14),
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-              decoration: BoxDecoration(
+              decoration: WBBoxDecoration(
                 color: layer.color.withValues(alpha: 0.12),
                 borderRadius: BorderRadius.circular(8),
               ),

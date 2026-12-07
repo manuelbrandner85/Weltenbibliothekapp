@@ -11,6 +11,7 @@
 /// den gewählten Settings.
 library;
 
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:ui';
 
 import 'package:flutter/material.dart';
@@ -348,7 +349,7 @@ class _LiveKitPreJoinScreenState extends State<LiveKitPreJoinScreen>
                     foregroundColor: Colors.white,
                     elevation: 8,
                     shadowColor: accent.withValues(alpha: 0.4),
-                    shape: RoundedRectangleBorder(
+                    shape: WBSlabShape(
                       borderRadius: BorderRadius.circular(WbDesign.radiusLarge),
                     ),
                   ),

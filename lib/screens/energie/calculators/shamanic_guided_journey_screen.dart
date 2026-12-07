@@ -336,7 +336,7 @@ class _ShamanicGuidedJourneyScreenState
       ),
       body: Stack(fit: StackFit.expand, children: [
         Container(
-          decoration: BoxDecoration(
+          decoration: WBBoxDecoration(world: WBWorld.energie, 
             gradient: RadialGradient(
               center: const Alignment(0, -0.2),
               radius: 1.5,
@@ -432,7 +432,7 @@ class _ShamanicGuidedJourneyScreenState
                         fillColor: Colors.white.withValues(alpha: 0.05),
                         counterStyle:
                             const TextStyle(color: Colors.white24, fontSize: 9),
-                        border: OutlineInputBorder(
+                        border: WBInsetBorder(
                             borderRadius: BorderRadius.circular(12),
                             borderSide: BorderSide.none),
                       ),
@@ -609,7 +609,7 @@ class _ShamanicGuidedJourneyScreenState
               margin: const EdgeInsets.symmetric(horizontal: 3),
               width: i == idx ? 24 : 8,
               height: 8,
-              decoration: BoxDecoration(
+              decoration: WBBoxDecoration(world: WBWorld.energie, 
                 color: active ? _world.color : Colors.white24,
                 borderRadius: BorderRadius.circular(4),
               ),
@@ -765,7 +765,7 @@ class _ShamanicGuidedJourneyScreenState
       context: context,
       backgroundColor: const Color(0xFF120608),
       isScrollControlled: true,
-      shape: const RoundedRectangleBorder(
+      shape: const WBSlabShape(
         borderRadius: BorderRadius.vertical(top: Radius.circular(22)),
       ),
       builder: (ctx) => DraggableScrollableSheet(
@@ -781,7 +781,7 @@ class _ShamanicGuidedJourneyScreenState
               child: Container(
                 width: 42,
                 height: 4,
-                decoration: BoxDecoration(
+                decoration: WBBoxDecoration(world: WBWorld.energie, 
                     color: Colors.white24,
                     borderRadius: BorderRadius.circular(2)),
               ),

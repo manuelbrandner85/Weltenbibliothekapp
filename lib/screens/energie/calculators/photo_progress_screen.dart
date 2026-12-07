@@ -142,7 +142,7 @@ class _PhotoProgressScreenState extends State<PhotoProgressScreen>
     final soul = TextEditingController();
     final result = await showDialog<bool>(
       context: context,
-      builder: (_) => AlertDialog(
+      builder: (_) => WBAlertDialog(
         backgroundColor: _surface,
         title: const Text('Wie geht es dir heute?',
             style: TextStyle(color: Colors.white, fontSize: 17)),
@@ -195,7 +195,7 @@ class _PhotoProgressScreenState extends State<PhotoProgressScreen>
                 const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
             filled: true,
             fillColor: Colors.black.withValues(alpha: 0.4),
-            border: OutlineInputBorder(
+            border: WBInsetBorder(
               borderRadius: BorderRadius.circular(8),
               borderSide: BorderSide(color: _accent.withValues(alpha: 0.3)),
             ),
@@ -349,7 +349,7 @@ class _PhotoProgressScreenState extends State<PhotoProgressScreen>
       ),
       body: Stack(fit: StackFit.expand, children: [
         Container(
-          decoration: const BoxDecoration(
+          decoration: const WBBoxDecoration(world: WBWorld.energie, 
             gradient: RadialGradient(
               center: Alignment(0, -0.3),
               radius: 1.5,

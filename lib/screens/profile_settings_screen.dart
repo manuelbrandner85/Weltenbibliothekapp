@@ -177,7 +177,7 @@ class _ProfileSettingsScreenState extends State<ProfileSettingsScreen> {
     if (!mounted) return;
     final confirmed = await showDialog<bool>(
       context: context,
-      builder: (context) => AlertDialog(
+      builder: (context) => WBAlertDialog(
         title: const Text('⚠️ Materie-Profil löschen?'),
         content: const Text(
           'Diese Aktion kann nicht rückgängig gemacht werden.\n\n'
@@ -219,7 +219,7 @@ class _ProfileSettingsScreenState extends State<ProfileSettingsScreen> {
     if (!mounted) return;
     final confirmed = await showDialog<bool>(
       context: context,
-      builder: (context) => AlertDialog(
+      builder: (context) => WBAlertDialog(
         title: const Text('⚠️ Energie-Profil löschen?'),
         content: const Text(
           'Diese Aktion kann nicht rückgängig gemacht werden.\n\n'
@@ -266,7 +266,7 @@ class _ProfileSettingsScreenState extends State<ProfileSettingsScreen> {
         children: [
           const Positioned.fill(
             child: DecoratedBox(
-              decoration: BoxDecoration(
+              decoration: WBBoxDecoration(
                 gradient: LinearGradient(
                   begin: Alignment.topCenter,
                   end: Alignment.bottomCenter,
@@ -412,7 +412,7 @@ class _ProfileSettingsScreenState extends State<ProfileSettingsScreen> {
     final ctrl = TextEditingController();
     final ok = await showDialog<bool>(
       context: context,
-      builder: (ctx) => AlertDialog(
+      builder: (ctx) => WBAlertDialog(
         backgroundColor: const Color(0xFF12101C),
         title: const Text('Einspruch einlegen',
             style: TextStyle(color: Colors.white)),
@@ -456,7 +456,7 @@ class _ProfileSettingsScreenState extends State<ProfileSettingsScreen> {
     final ctrl = TextEditingController();
     final ok = await showDialog<bool>(
       context: context,
-      builder: (ctx) => AlertDialog(
+      builder: (ctx) => WBAlertDialog(
         backgroundColor: const Color(0xFF12101C),
         title:
             const Text('Konto-Löschung', style: TextStyle(color: Colors.white)),
@@ -557,7 +557,7 @@ class _ProfileSettingsScreenState extends State<ProfileSettingsScreen> {
         Container(
           width: 4,
           height: 24,
-          decoration: BoxDecoration(
+          decoration: WBBoxDecoration(
             gradient: LinearGradient(
               colors: [color, color.withValues(alpha: 0.3)],
               begin: Alignment.topCenter,
@@ -749,7 +749,7 @@ class _ProfileSettingsScreenState extends State<ProfileSettingsScreen> {
             const SizedBox(height: 16),
             Container(
               padding: const EdgeInsets.all(12),
-              decoration: BoxDecoration(
+              decoration: WBBoxDecoration(
                 color: Colors.white.withValues(alpha: 0.05),
                 borderRadius: BorderRadius.circular(12),
               ),
@@ -813,7 +813,7 @@ class _ProfileSettingsScreenState extends State<ProfileSettingsScreen> {
     if (!mounted) return;
     final confirmed = await showDialog<bool>(
       context: context,
-      builder: (context) => AlertDialog(
+      builder: (context) => WBAlertDialog(
         title: const Text('⚠️ Profil löschen?'),
         content: const Text(
           'Alle Profildaten werden gelöscht.\n\n'
@@ -1159,7 +1159,7 @@ class _ProfileSettingsScreenState extends State<ProfileSettingsScreen> {
           // Geburtsdaten
           Container(
             padding: const EdgeInsets.all(12),
-            decoration: BoxDecoration(
+            decoration: WBBoxDecoration(
               color: Colors.white.withValues(alpha: 0.05),
               borderRadius: BorderRadius.circular(12),
             ),
@@ -1480,7 +1480,7 @@ class _ProfileSettingsScreenState extends State<ProfileSettingsScreen> {
     try {
       final confirmed = await showDialog<bool>(
         context: context,
-        builder: (context) => AlertDialog(
+        builder: (context) => WBAlertDialog(
           title: const Text('☁️ Aus Cloud wiederherstellen'),
           content: Column(
             mainAxisSize: MainAxisSize.min,
@@ -1491,7 +1491,7 @@ class _ProfileSettingsScreenState extends State<ProfileSettingsScreen> {
                 controller: usernameController,
                 decoration: const InputDecoration(
                   hintText: 'Username',
-                  border: OutlineInputBorder(),
+                  border: WBInsetBorder(),
                 ),
               ),
             ],
@@ -1695,7 +1695,7 @@ class _ProfileSettingsScreenState extends State<ProfileSettingsScreen> {
               // Info
               Container(
                 padding: const EdgeInsets.all(12),
-                decoration: BoxDecoration(
+                decoration: WBBoxDecoration(
                   color: Colors.white.withValues(alpha: 0.05),
                   borderRadius: BorderRadius.circular(8),
                 ),
@@ -1805,7 +1805,7 @@ class _ProfileSettingsScreenState extends State<ProfileSettingsScreen> {
           children: [
             Container(
               padding: const EdgeInsets.all(10),
-              decoration: BoxDecoration(
+              decoration: WBBoxDecoration(
                 color: unlocked
                     ? gold.withValues(alpha: 0.2)
                     : Colors.white.withValues(alpha: 0.06),
@@ -1877,7 +1877,7 @@ class _ProfileSettingsScreenState extends State<ProfileSettingsScreen> {
             children: [
               Container(
                 padding: const EdgeInsets.all(8),
-                decoration: BoxDecoration(
+                decoration: WBBoxDecoration(
                   color: teal.withValues(alpha: 0.25),
                   borderRadius: BorderRadius.circular(10),
                 ),
@@ -1922,7 +1922,7 @@ class _ProfileSettingsScreenState extends State<ProfileSettingsScreen> {
                 backgroundColor: teal,
                 foregroundColor: Colors.white,
                 padding: const EdgeInsets.symmetric(vertical: 12),
-                shape: RoundedRectangleBorder(
+                shape: WBSlabShape(
                   borderRadius: BorderRadius.circular(10),
                 ),
                 elevation: 0,

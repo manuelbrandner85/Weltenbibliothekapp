@@ -267,7 +267,7 @@ class _AuraQuizScreenState extends State<AuraQuizScreen> {
     return WBScaffold(
       world: WBWorld.energie,
       backgroundColor: _bg,
-      appBar: AppBar(
+      appBar: AppBar(flexibleSpace: const WBAppBarWall(world: WBWorld.energie), 
         backgroundColor: const Color(0xFFAD1457),
         title: const Row(
           children: [
@@ -288,7 +288,7 @@ class _AuraQuizScreenState extends State<AuraQuizScreen> {
       children: [
         Container(
           padding: const EdgeInsets.all(14),
-          decoration: BoxDecoration(
+          decoration: WBBoxDecoration(world: WBWorld.energie, 
             gradient: const LinearGradient(
                 colors: [Color(0xFFAD1457), Color(0xFF6A1B9A)]),
             borderRadius: BorderRadius.circular(14),
@@ -323,7 +323,7 @@ class _AuraQuizScreenState extends State<AuraQuizScreen> {
             style: ElevatedButton.styleFrom(
               backgroundColor: const Color(0xFFAD1457),
               foregroundColor: Colors.white,
-              shape: RoundedRectangleBorder(
+              shape: WBSlabShape(
                   borderRadius: BorderRadius.circular(14)),
             ),
             child: const Text(
@@ -422,7 +422,7 @@ class _AuraQuizScreenState extends State<AuraQuizScreen> {
       children: [
         Container(
           padding: const EdgeInsets.all(20),
-          decoration: BoxDecoration(
+          decoration: WBBoxDecoration(world: WBWorld.energie, 
             gradient: RadialGradient(
               colors: [dominant.color, dominant.color.withValues(alpha: 0.4)],
             ),
@@ -517,7 +517,7 @@ class _AuraQuizScreenState extends State<AuraQuizScreen> {
             ),
             style: OutlinedButton.styleFrom(
               side: BorderSide(color: Colors.white.withValues(alpha: 0.3)),
-              shape: RoundedRectangleBorder(
+              shape: WBSlabShape(
                   borderRadius: BorderRadius.circular(12)),
             ),
           ),

@@ -17,6 +17,7 @@
 /// versteckt während der Vollbild-Screen offen ist.
 library;
 
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -119,7 +120,7 @@ class _LiveKitFloatingButtonState extends ConsumerState<LiveKitFloatingButton>
     showModalBottomSheet<void>(
       context: sheetRootContext,
       backgroundColor: WbDesign.surface(world),
-      shape: const RoundedRectangleBorder(
+      shape: const WBSlabShape(
         borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
       ),
       builder: (sheetContext) {
@@ -131,7 +132,7 @@ class _LiveKitFloatingButtonState extends ConsumerState<LiveKitFloatingButton>
               Container(
                 width: 40,
                 height: 4,
-                decoration: BoxDecoration(
+                decoration: WBBoxDecoration(
                   color: Colors.white24,
                   borderRadius: BorderRadius.circular(2),
                 ),
@@ -406,7 +407,7 @@ class _FabVisual extends StatelessWidget {
                           vertical: 2,
                         ),
                         constraints: const BoxConstraints(minWidth: 20),
-                        decoration: BoxDecoration(
+                        decoration: WBBoxDecoration(
                           color: const Color(0xFFFF1744),
                           borderRadius: BorderRadius.circular(10),
                           border: Border.all(
@@ -434,7 +435,7 @@ class _FabVisual extends StatelessWidget {
           // Small duration pill: "Live · MM:SS".
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
-            decoration: BoxDecoration(
+            decoration: WBBoxDecoration(
               color: Colors.black.withValues(alpha: 0.55),
               borderRadius: BorderRadius.circular(10),
               border: Border.all(

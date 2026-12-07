@@ -2,6 +2,7 @@
 // Zeigt dem User dass sein Zugangsantrag noch geprüft wird.
 // Prüft alle 30 Sekunden ob er freigeschaltet wurde.
 
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:async';
 import 'package:flutter/foundation.dart' show kDebugMode, debugPrint;
 import 'package:flutter/material.dart';
@@ -97,7 +98,7 @@ class _WebWaitingApprovalScreenState extends State<WebWaitingApprovalScreen>
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    return WBScaffold(
       backgroundColor: _bg(context),
       body: Center(
         child: Container(
@@ -163,7 +164,7 @@ class _WebWaitingApprovalScreenState extends State<WebWaitingApprovalScreen>
               Container(
                 padding:
                     const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
-                decoration: BoxDecoration(
+                decoration: WBBoxDecoration(
                   color: const Color(0xFF141414),
                   borderRadius: BorderRadius.circular(8),
                   border: Border.all(color: const Color(0xFF2A2A2A)),

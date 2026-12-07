@@ -4,6 +4,7 @@
 /// Quelle: Wayback Machine CDX API.
 library;
 
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -108,7 +109,7 @@ class WaybackCard extends StatelessWidget {
       child: Container(
         margin: const EdgeInsets.only(bottom: 8),
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
-        decoration: BoxDecoration(
+        decoration: WBBoxDecoration(world: WBWorld.materie, 
           borderRadius: BorderRadius.circular(KbDesign.radiusSm),
           color: Colors.white.withValues(alpha: 0.04),
           border: Border.all(
@@ -119,7 +120,7 @@ class WaybackCard extends StatelessWidget {
           children: [
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-              decoration: BoxDecoration(
+              decoration: WBBoxDecoration(world: WBWorld.materie, 
                 borderRadius: BorderRadius.circular(6),
                 color: const Color(0xFF7E57C2).withValues(alpha: 0.18),
               ),

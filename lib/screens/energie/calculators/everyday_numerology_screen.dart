@@ -265,7 +265,7 @@ class _SectionCard extends StatelessWidget {
                   hintStyle: const TextStyle(color: Colors.white38),
                   filled: true,
                   fillColor: Colors.white.withValues(alpha: 0.05),
-                  border: OutlineInputBorder(
+                  border: WBInsetBorder(
                     borderRadius: BorderRadius.circular(12),
                     borderSide: BorderSide.none,
                   ),
@@ -285,7 +285,7 @@ class _SectionCard extends StatelessWidget {
                     backgroundColor: accent,
                     foregroundColor: Colors.white,
                     padding: const EdgeInsets.symmetric(vertical: 12),
-                    shape: RoundedRectangleBorder(
+                    shape: WBSlabShape(
                       borderRadius: BorderRadius.circular(12),
                     ),
                   ),

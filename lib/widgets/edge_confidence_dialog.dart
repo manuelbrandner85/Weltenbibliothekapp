@@ -5,6 +5,7 @@
 //     world: 'materie', nodeA: 'CIA', nodeB: 'Mockingbird',
 //     userId: '...');
 
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:flutter/material.dart';
 
 import '../services/edge_confidence_service.dart';
@@ -100,7 +101,7 @@ class _DialogContentState extends State<_DialogContent> {
   Widget build(BuildContext context) {
     return Dialog(
       backgroundColor: const Color(0xFF0D0D1A),
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+      shape: WBSlabShape(borderRadius: BorderRadius.circular(16)),
       child: Padding(
         padding: const EdgeInsets.all(20),
         child: Column(
@@ -156,7 +157,7 @@ class _DialogContentState extends State<_DialogContent> {
               Container(
                 padding:
                     const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-                decoration: BoxDecoration(
+                decoration: WBBoxDecoration(
                   color: widget.accent.withValues(alpha: 0.1),
                   borderRadius: BorderRadius.circular(10),
                 ),

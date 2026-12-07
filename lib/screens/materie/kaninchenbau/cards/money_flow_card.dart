@@ -5,6 +5,7 @@
 /// (US-Staatsaufträge), jede mit Link zur Quelle.
 library;
 
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:flutter/material.dart';
 import '../models/thread.dart';
 import '../services/kb_result.dart';
@@ -98,7 +99,7 @@ class MoneyFlowCard extends StatelessWidget {
       child: Container(
       margin: const EdgeInsets.only(bottom: 10),
       padding: const EdgeInsets.all(12),
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(world: WBWorld.materie, 
         borderRadius: BorderRadius.circular(KbDesign.radiusSm),
         gradient: LinearGradient(
           colors: [
@@ -146,7 +147,7 @@ class MoneyFlowCard extends StatelessWidget {
             children: [
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-                decoration: BoxDecoration(
+                decoration: WBBoxDecoration(world: WBWorld.materie, 
                   borderRadius: BorderRadius.circular(6),
                   color: KbDesign.goldAccent.withValues(alpha: 0.15),
                 ),

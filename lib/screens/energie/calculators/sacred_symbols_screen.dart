@@ -176,7 +176,7 @@ class _SacredSymbolsScreenState extends State<SacredSymbolsScreen> {
       context: context,
       isScrollControlled: true,
       backgroundColor: _surface,
-      shape: const RoundedRectangleBorder(
+      shape: const WBSlabShape(
         borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
       ),
       builder: (_) => _SymbolDetailSheet(symbol: s, accent: _accent),
@@ -218,11 +218,11 @@ class _SacredSymbolsScreenState extends State<SacredSymbolsScreen> {
                     const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
                 filled: true,
                 fillColor: _surface,
-                border: OutlineInputBorder(
+                border: WBInsetBorder(
                   borderRadius: BorderRadius.circular(12),
                   borderSide: BorderSide(color: _accent.withValues(alpha: 0.2)),
                 ),
-                focusedBorder: OutlineInputBorder(
+                focusedBorder: WBInsetBorder(
                   borderRadius: BorderRadius.circular(12),
                   borderSide: BorderSide(color: _accent.withValues(alpha: 0.5)),
                 ),
@@ -424,7 +424,7 @@ class _SymbolDetailSheetState extends State<_SymbolDetailSheet> {
               child: Container(
                 width: 40,
                 height: 4,
-                decoration: BoxDecoration(
+                decoration: WBBoxDecoration(world: WBWorld.energie, 
                   color: Colors.white24,
                   borderRadius: BorderRadius.circular(2),
                 ),
@@ -448,7 +448,7 @@ class _SymbolDetailSheetState extends State<_SymbolDetailSheet> {
               child: Container(
                 padding:
                     const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
-                decoration: BoxDecoration(
+                decoration: WBBoxDecoration(world: WBWorld.energie, 
                   color: widget.accent.withValues(alpha: 0.2),
                   borderRadius: BorderRadius.circular(12),
                 ),

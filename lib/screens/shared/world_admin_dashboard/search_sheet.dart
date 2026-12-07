@@ -36,7 +36,7 @@ Future<void> showGlobalAdminSearch(
     context: context,
     isScrollControlled: true,
     backgroundColor: const Color(0xFF0E0E18),
-    shape: const RoundedRectangleBorder(
+    shape: const WBSlabShape(
       borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
     ),
     builder: (ctx) {
@@ -260,7 +260,7 @@ class _GlobalSearchSheetState extends State<_GlobalSearchSheet> {
         Container(
           width: 40,
           height: 4,
-          decoration: BoxDecoration(
+          decoration: WBBoxDecoration(
             color: Colors.white24,
             borderRadius: BorderRadius.circular(2),
           ),
@@ -302,17 +302,17 @@ class _GlobalSearchSheetState extends State<_GlobalSearchSheet> {
                       : null),
               filled: true,
               fillColor: const Color(0xFF14141F),
-              border: OutlineInputBorder(
+              border: WBInsetBorder(
                 borderRadius: BorderRadius.circular(14),
                 borderSide:
                     BorderSide(color: widget.accent.withValues(alpha: 0.2)),
               ),
-              enabledBorder: OutlineInputBorder(
+              enabledBorder: WBInsetBorder(
                 borderRadius: BorderRadius.circular(14),
                 borderSide:
                     BorderSide(color: widget.accent.withValues(alpha: 0.2)),
               ),
-              focusedBorder: OutlineInputBorder(
+              focusedBorder: WBInsetBorder(
                 borderRadius: BorderRadius.circular(14),
                 borderSide: BorderSide(color: widget.accentBright, width: 1.5),
               ),

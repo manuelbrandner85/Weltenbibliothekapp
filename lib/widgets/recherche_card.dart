@@ -28,7 +28,7 @@ void showRechercheDetailSheet(
   showModalBottomSheet<void>(
     context: context,
     backgroundColor: _kSurface,
-    shape: const RoundedRectangleBorder(
+    shape: const WBSlabShape(
       borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
     ),
     isScrollControlled: true,
@@ -75,7 +75,7 @@ class RechercheCard extends StatelessWidget {
         child: Card(
           color: _kSurface,
           margin: const EdgeInsets.only(bottom: 10),
-          shape: RoundedRectangleBorder(
+          shape: WBSlabShape(
             borderRadius: BorderRadius.circular(14),
             side: BorderSide(color: Colors.white.withValues(alpha: 0.07)),
           ),
@@ -251,7 +251,7 @@ class _DetailSheet extends StatelessWidget {
               child: Container(
                 width: 40,
                 height: 4,
-                decoration: BoxDecoration(
+                decoration: WBBoxDecoration(
                   color: Colors.white24,
                   borderRadius: BorderRadius.circular(2),
                 ),
@@ -423,7 +423,7 @@ class _Badge extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(
         color: color.withValues(alpha: 0.15),
         borderRadius: BorderRadius.circular(8),
       ),
@@ -447,7 +447,7 @@ class _TagChip extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 3),
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(
         color: Colors.white.withValues(alpha: 0.08),
         borderRadius: BorderRadius.circular(6),
       ),
@@ -464,7 +464,7 @@ class _SwipeDeleteBg extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       margin: const EdgeInsets.only(bottom: 10),
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(
         color: Colors.redAccent.withValues(alpha: 0.18),
         borderRadius: BorderRadius.circular(14),
       ),

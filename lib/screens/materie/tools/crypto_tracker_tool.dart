@@ -1,3 +1,4 @@
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
@@ -94,7 +95,7 @@ class _CryptoTrackerToolState extends State<CryptoTrackerTool> {
   Widget _card(Widget child) => Container(
         margin: const EdgeInsets.only(bottom: 12),
         padding: const EdgeInsets.all(16),
-        decoration: BoxDecoration(
+        decoration: WBBoxDecoration(world: WBWorld.materie, 
           color: _kSurface,
           borderRadius: BorderRadius.circular(12),
           border: Border.all(color: _kBorder),
@@ -128,7 +129,7 @@ class _CryptoTrackerToolState extends State<CryptoTrackerTool> {
     final txs =
         (_result?['transactions'] as List?)?.cast<Map<String, dynamic>>() ?? [];
 
-    return Scaffold(
+    return WBScaffold(world: WBWorld.materie, 
       backgroundColor: const Color(0xFF04080F),
       appBar: WBGlassAppBar(
         world: WBWorld.materie,
@@ -161,7 +162,7 @@ class _CryptoTrackerToolState extends State<CryptoTrackerTool> {
                 Container(
                   padding:
                       const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
-                  decoration: BoxDecoration(
+                  decoration: WBBoxDecoration(world: WBWorld.materie, 
                     color: coinColor.withValues(alpha: 0.15),
                     borderRadius: BorderRadius.circular(4),
                     border: Border.all(color: coinColor.withValues(alpha: 0.4)),
@@ -183,13 +184,13 @@ class _CryptoTrackerToolState extends State<CryptoTrackerTool> {
                 hintStyle: TextStyle(color: _kMuted.withValues(alpha: 0.6)),
                 filled: true,
                 fillColor: _kBg,
-                border: OutlineInputBorder(
+                border: WBInsetBorder(
                     borderRadius: BorderRadius.circular(8),
                     borderSide: const BorderSide(color: _kBorder)),
-                enabledBorder: OutlineInputBorder(
+                enabledBorder: WBInsetBorder(
                     borderRadius: BorderRadius.circular(8),
                     borderSide: const BorderSide(color: _kBorder)),
-                focusedBorder: OutlineInputBorder(
+                focusedBorder: WBInsetBorder(
                     borderRadius: BorderRadius.circular(8),
                     borderSide: const BorderSide(color: _kAccent)),
               ),
@@ -216,7 +217,7 @@ class _CryptoTrackerToolState extends State<CryptoTrackerTool> {
                   backgroundColor: _kAccent,
                   foregroundColor: Colors.white,
                   padding: const EdgeInsets.symmetric(vertical: 14),
-                  shape: RoundedRectangleBorder(
+                  shape: WBSlabShape(
                       borderRadius: BorderRadius.circular(8)),
                 ),
               ),
@@ -277,7 +278,7 @@ class _CryptoTrackerToolState extends State<CryptoTrackerTool> {
                     ...txs.map((tx) => Container(
                           margin: const EdgeInsets.only(bottom: 6),
                           padding: const EdgeInsets.all(10),
-                          decoration: BoxDecoration(
+                          decoration: WBBoxDecoration(world: WBWorld.materie, 
                             color: _kBg,
                             borderRadius: BorderRadius.circular(8),
                             border: Border.all(color: _kBorder),

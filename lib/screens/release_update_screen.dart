@@ -15,6 +15,7 @@
 //   einen Notausgang ("App trotzdem weiter nutzen"). Sonst säße ein User
 //   mit alter Debug-Key-APK in einer Endlosschleife fest.
 
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:async';
 import 'dart:io' if (dart.library.html) '../stubs/dart_io_stub.dart';
 
@@ -230,7 +231,7 @@ class _ReleaseUpdateScreenState extends State<ReleaseUpdateScreen> {
 
     return PopScope(
       canPop: canPop,
-      child: Scaffold(
+      child: WBScaffold(
         backgroundColor: _bg(context),
         body: SafeArea(
           child: SingleChildScrollView(
@@ -269,7 +270,7 @@ class _ReleaseUpdateScreenState extends State<ReleaseUpdateScreen> {
         Container(
           width: 96,
           height: 96,
-          decoration: BoxDecoration(
+          decoration: WBBoxDecoration(
             gradient: LinearGradient(
               begin: Alignment.topLeft,
               end: Alignment.bottomRight,
@@ -343,7 +344,7 @@ class _ReleaseUpdateScreenState extends State<ReleaseUpdateScreen> {
       {bool highlight = false}) {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(
         color: bg,
         borderRadius: BorderRadius.circular(14),
         border:
@@ -369,7 +370,7 @@ class _ReleaseUpdateScreenState extends State<ReleaseUpdateScreen> {
   Widget _buildChangelog() {
     return Container(
       padding: const EdgeInsets.all(18),
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(
         color: _card,
         borderRadius: BorderRadius.circular(16),
         border: Border.all(color: Colors.white.withValues(alpha: 0.08)),
@@ -433,7 +434,7 @@ class _ReleaseUpdateScreenState extends State<ReleaseUpdateScreen> {
             style: ElevatedButton.styleFrom(
               backgroundColor: _blue,
               foregroundColor: Colors.white,
-              shape: RoundedRectangleBorder(
+              shape: WBSlabShape(
                   borderRadius: BorderRadius.circular(14)),
               elevation: 0,
             ),
@@ -455,7 +456,7 @@ class _ReleaseUpdateScreenState extends State<ReleaseUpdateScreen> {
 
     return Container(
       padding: const EdgeInsets.all(18),
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(
         color: _card,
         borderRadius: BorderRadius.circular(16),
         border: Border.all(color: _blue.withValues(alpha: 0.35)),
@@ -516,7 +517,7 @@ class _ReleaseUpdateScreenState extends State<ReleaseUpdateScreen> {
   Widget _buildInstallingInfo() {
     return Container(
       padding: const EdgeInsets.all(18),
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(
         color: _green.withValues(alpha: 0.1),
         borderRadius: BorderRadius.circular(16),
         border: Border.all(color: _green.withValues(alpha: 0.4)),
@@ -564,7 +565,7 @@ class _ReleaseUpdateScreenState extends State<ReleaseUpdateScreen> {
     final showEscape = _installAttempts >= 2 && !widget.info.isForced;
     return Container(
       padding: const EdgeInsets.all(18),
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(
         color: _red.withValues(alpha: 0.12),
         borderRadius: BorderRadius.circular(16),
         border: Border.all(color: _red.withValues(alpha: 0.4)),
@@ -598,7 +599,7 @@ class _ReleaseUpdateScreenState extends State<ReleaseUpdateScreen> {
             // Countdown: APK noch nicht fertig, automatischer Retry
             Container(
               padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 14),
-              decoration: BoxDecoration(
+              decoration: WBBoxDecoration(
                 color: Colors.white.withValues(alpha: 0.05),
                 borderRadius: BorderRadius.circular(12),
               ),
@@ -646,7 +647,7 @@ class _ReleaseUpdateScreenState extends State<ReleaseUpdateScreen> {
                 backgroundColor: _red,
                 foregroundColor: Colors.white,
                 padding: const EdgeInsets.symmetric(vertical: 14),
-                shape: RoundedRectangleBorder(
+                shape: WBSlabShape(
                     borderRadius: BorderRadius.circular(12)),
               ),
             ),

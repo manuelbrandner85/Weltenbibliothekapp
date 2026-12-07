@@ -178,7 +178,7 @@ class _SacredGeometryConstructorScreenState
       context: context,
       backgroundColor: const Color(0xFF0E0823),
       isScrollControlled: true,
-      shape: const RoundedRectangleBorder(
+      shape: const WBSlabShape(
         borderRadius: BorderRadius.vertical(top: Radius.circular(26)),
       ),
       builder: (_) => DraggableScrollableSheet(
@@ -194,7 +194,7 @@ class _SacredGeometryConstructorScreenState
               child: Container(
                 width: 44,
                 height: 4,
-                decoration: BoxDecoration(
+                decoration: WBBoxDecoration(world: WBWorld.energie, 
                   color: Colors.white24,
                   borderRadius: BorderRadius.circular(2),
                 ),
@@ -400,7 +400,7 @@ class _SacredGeometryConstructorScreenState
         children: [
           // Layer 1: Radial-Nebula-BG
           Container(
-            decoration: BoxDecoration(
+            decoration: WBBoxDecoration(world: WBWorld.energie, 
               gradient: RadialGradient(
                 center: Alignment(_center.dx * 2 - 1, _center.dy * 2 - 1),
                 radius: 1.4,

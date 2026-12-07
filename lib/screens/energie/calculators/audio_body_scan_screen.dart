@@ -227,7 +227,7 @@ class _AudioBodyScanScreenState extends State<AudioBodyScanScreen> {
     return WBScaffold(
       world: WBWorld.energie,
       backgroundColor: _bg,
-      appBar: AppBar(
+      appBar: AppBar(flexibleSpace: const WBAppBarWall(world: WBWorld.energie), 
         backgroundColor: _accent,
         title: const Row(children: [
           Text('🧘', style: TextStyle(fontSize: 22)),
@@ -262,7 +262,7 @@ class _AudioBodyScanScreenState extends State<AudioBodyScanScreen> {
                       Container(
                         padding: const EdgeInsets.symmetric(
                             horizontal: 10, vertical: 4),
-                        decoration: BoxDecoration(
+                        decoration: WBBoxDecoration(world: WBWorld.energie, 
                           color: _accent.withValues(alpha: 0.2),
                           borderRadius: BorderRadius.circular(10),
                         ),
@@ -364,7 +364,7 @@ class _AudioBodyScanScreenState extends State<AudioBodyScanScreen> {
                     style: ElevatedButton.styleFrom(
                       backgroundColor: _accent,
                       foregroundColor: Colors.white,
-                      shape: RoundedRectangleBorder(
+                      shape: WBSlabShape(
                           borderRadius: BorderRadius.circular(16)),
                     ),
                   ),

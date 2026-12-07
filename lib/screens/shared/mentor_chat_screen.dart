@@ -225,7 +225,7 @@ class _MentorChatScreenState extends State<MentorChatScreen>
     final claimCtrl = TextEditingController();
     final claim = await showDialog<String>(
       context: context,
-      builder: (ctx) => AlertDialog(
+      builder: (ctx) => WBAlertDialog(
         backgroundColor: _bgColor.withValues(alpha: 0.95),
         title: Text(
           'Faktencheck',
@@ -238,13 +238,13 @@ class _MentorChatScreenState extends State<MentorChatScreen>
           decoration: InputDecoration(
             hintText: 'Behauptung eingeben...',
             hintStyle: TextStyle(color: Colors.white.withValues(alpha: 0.4)),
-            enabledBorder: OutlineInputBorder(
+            enabledBorder: WBInsetBorder(
               borderSide: BorderSide(
                 color: _primaryColor.withValues(alpha: 0.3),
               ),
               borderRadius: BorderRadius.circular(12),
             ),
-            focusedBorder: OutlineInputBorder(
+            focusedBorder: WBInsetBorder(
               borderSide: BorderSide(color: _primaryColor),
               borderRadius: BorderRadius.circular(12),
             ),
@@ -332,7 +332,7 @@ class _MentorChatScreenState extends State<MentorChatScreen>
     final queryCtrl = TextEditingController();
     final query = await showDialog<String>(
       context: context,
-      builder: (ctx) => AlertDialog(
+      builder: (ctx) => WBAlertDialog(
         backgroundColor: _bgColor.withValues(alpha: 0.95),
         title: Text(
           'YouTube-Suche',
@@ -344,13 +344,13 @@ class _MentorChatScreenState extends State<MentorChatScreen>
           decoration: InputDecoration(
             hintText: 'Suchbegriff...',
             hintStyle: TextStyle(color: Colors.white.withValues(alpha: 0.4)),
-            enabledBorder: OutlineInputBorder(
+            enabledBorder: WBInsetBorder(
               borderSide: BorderSide(
                 color: _primaryColor.withValues(alpha: 0.3),
               ),
               borderRadius: BorderRadius.circular(12),
             ),
-            focusedBorder: OutlineInputBorder(
+            focusedBorder: WBInsetBorder(
               borderSide: BorderSide(color: _primaryColor),
               borderRadius: BorderRadius.circular(12),
             ),
@@ -452,7 +452,7 @@ class _MentorChatScreenState extends State<MentorChatScreen>
     final result = await showDialog<Map<String, String>>(
       context: context,
       builder: (ctx) => StatefulBuilder(
-        builder: (ctx, setDialogState) => AlertDialog(
+        builder: (ctx, setDialogState) => WBAlertDialog(
           backgroundColor: _bgColor.withValues(alpha: 0.95),
           title: Text(
             'Tiefenrecherche',
@@ -469,13 +469,13 @@ class _MentorChatScreenState extends State<MentorChatScreen>
                   hintStyle: TextStyle(
                     color: Colors.white.withValues(alpha: 0.4),
                   ),
-                  enabledBorder: OutlineInputBorder(
+                  enabledBorder: WBInsetBorder(
                     borderSide: BorderSide(
                       color: _primaryColor.withValues(alpha: 0.3),
                     ),
                     borderRadius: BorderRadius.circular(12),
                   ),
-                  focusedBorder: OutlineInputBorder(
+                  focusedBorder: WBInsetBorder(
                     borderSide: BorderSide(color: _primaryColor),
                     borderRadius: BorderRadius.circular(12),
                   ),
@@ -611,7 +611,7 @@ class _MentorChatScreenState extends State<MentorChatScreen>
   Future<void> _clearChat() async {
     final confirmed = await showDialog<bool>(
       context: context,
-      builder: (ctx) => AlertDialog(
+      builder: (ctx) => WBAlertDialog(
         backgroundColor: _bgColor.withValues(alpha: 0.95),
         title: const Text(
           'Chat löschen?',
@@ -654,7 +654,7 @@ class _MentorChatScreenState extends State<MentorChatScreen>
 
     return WBScaffold(
       backgroundColor: _bgColor,
-      appBar: AppBar(
+      appBar: AppBar(flexibleSpace: const WBAppBarWall(), 
         backgroundColor: _bgColor,
         elevation: 0,
         leading: IconButton(
@@ -819,7 +819,7 @@ class _MentorChatScreenState extends State<MentorChatScreen>
                         horizontal: 16,
                         vertical: 12,
                       ),
-                      border: OutlineInputBorder(
+                      border: WBInsetBorder(
                         borderRadius: BorderRadius.circular(24),
                         borderSide: BorderSide.none,
                       ),
@@ -1200,7 +1200,7 @@ class _MentorChatScreenState extends State<MentorChatScreen>
       child: Container(
         margin: const EdgeInsets.only(top: 4, bottom: 4, right: 120),
         padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
-        decoration: BoxDecoration(
+        decoration: WBBoxDecoration(
           color: _primaryColor.withValues(alpha: 0.1),
           borderRadius: const BorderRadius.only(
             topLeft: Radius.circular(18),

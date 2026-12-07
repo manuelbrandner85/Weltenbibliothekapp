@@ -1,3 +1,4 @@
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:qr_flutter/qr_flutter.dart';
@@ -20,7 +21,7 @@ class QrCodeShareDialog extends StatelessWidget {
   Widget build(BuildContext context) {
     return Dialog(
       backgroundColor: Colors.grey[900],
-      shape: RoundedRectangleBorder(
+      shape: WBSlabShape(
         borderRadius: BorderRadius.circular(20),
       ),
       child: Container(
@@ -56,7 +57,7 @@ class QrCodeShareDialog extends StatelessWidget {
             // QR Code
             Container(
               padding: const EdgeInsets.all(16),
-              decoration: BoxDecoration(
+              decoration: WBBoxDecoration(
                 color: Colors.white,
                 borderRadius: BorderRadius.circular(12),
               ),

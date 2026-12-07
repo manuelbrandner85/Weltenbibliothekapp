@@ -3,6 +3,7 @@
 // Tabs: Ausstehend / Freigegeben / Abgelehnt
 // Aktionen: Freischalten, Ablehnen, Zugang entziehen, Reaktivieren
 
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
@@ -126,7 +127,7 @@ class _WebAdminPanelState extends State<WebAdminPanel>
   Future<void> _delete(String id, String name) async {
     final confirm = await showDialog<bool>(
       context: context,
-      builder: (ctx) => AlertDialog(
+      builder: (ctx) => WBAlertDialog(
         backgroundColor: _surface,
         title: const Text('Eintrag löschen',
             style: TextStyle(color: Colors.white)),
@@ -183,9 +184,9 @@ class _WebAdminPanelState extends State<WebAdminPanel>
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    return WBScaffold(
       backgroundColor: _bg(context),
-      appBar: AppBar(
+      appBar: AppBar(flexibleSpace: const WBAppBarWall(), 
         backgroundColor: _surface,
         title: const Row(
           children: [
@@ -307,7 +308,7 @@ class _WebAdminPanelState extends State<WebAdminPanel>
 
   Widget _badge(int count, Color color) => Container(
         padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
-        decoration: BoxDecoration(
+        decoration: WBBoxDecoration(
           color: color,
           borderRadius: BorderRadius.circular(10),
         ),
@@ -459,7 +460,7 @@ class _UserCard extends StatelessWidget {
 
     return Container(
       padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(
         color: _surface,
         borderRadius: BorderRadius.circular(12),
         border: Border.all(color: _border),
@@ -514,7 +515,7 @@ class _UserCard extends StatelessWidget {
                         backgroundColor: _gold,
                         foregroundColor: Colors.black,
                         padding: const EdgeInsets.symmetric(vertical: 8),
-                        shape: RoundedRectangleBorder(
+                        shape: WBSlabShape(
                             borderRadius: BorderRadius.circular(8)),
                         elevation: 0,
                       ),
@@ -534,7 +535,7 @@ class _UserCard extends StatelessWidget {
                         side: BorderSide(
                             color: Colors.red.withValues(alpha: 0.4)),
                         padding: const EdgeInsets.symmetric(vertical: 8),
-                        shape: RoundedRectangleBorder(
+                        shape: WBSlabShape(
                             borderRadius: BorderRadius.circular(8)),
                       ),
                       child: Text(secondaryLabel,

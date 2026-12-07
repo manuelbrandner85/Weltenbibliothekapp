@@ -147,7 +147,7 @@ class WBGlassAppBar extends StatelessWidget implements PreferredSizeWidget {
                   height: 1,
                   child: IgnorePointer(
                     child: Container(
-                      decoration: BoxDecoration(
+                      decoration: WBBoxDecoration(
                         gradient: LinearGradient(
                           colors: [
                             palette.primary.withValues(alpha: 0.0),

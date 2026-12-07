@@ -56,7 +56,7 @@ class _WBGlowButtonState extends State<WBGlowButton> {
 
     switch (widget.variant) {
       case WBGlowButtonVariant.primary:
-        deco = BoxDecoration(
+        deco = WBBoxDecoration(
           gradient: LinearGradient(
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
@@ -106,7 +106,7 @@ class _WBGlowButtonState extends State<WBGlowButton> {
         textColor = palette.label;
         break;
       case WBGlowButtonVariant.ghost:
-        deco = BoxDecoration(
+        deco = WBBoxDecoration(
           color: _pressed ? palette.primary.withValues(alpha: 0.10) : null,
           borderRadius: BorderRadius.circular(WBRadius.md),
         );

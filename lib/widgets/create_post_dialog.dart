@@ -266,7 +266,7 @@ class _CreatePostDialogState extends State<CreatePostDialog> {
   @override
   Widget build(BuildContext context) {
     return Dialog(
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+      shape: WBSlabShape(borderRadius: BorderRadius.circular(20)),
       child: Container(
         constraints: const BoxConstraints(maxWidth: 500),
         padding: const EdgeInsets.all(24),
@@ -312,7 +312,7 @@ class _CreatePostDialogState extends State<CreatePostDialog> {
               maxLength: 500,
               decoration: const InputDecoration(
                 hintText: 'Was möchtest du teilen?',
-                border: OutlineInputBorder(),
+                border: WBInsetBorder(),
                 filled: true,
               ),
             ),
@@ -370,7 +370,7 @@ class _CreatePostDialogState extends State<CreatePostDialog> {
                   else if (_selectedMedia != null)
                     Container(
                       padding: const EdgeInsets.all(12),
-                      decoration: BoxDecoration(
+                      decoration: WBBoxDecoration(
                         color: Colors.grey.withValues(alpha: 0.1),
                         borderRadius: BorderRadius.circular(8),
                       ),
@@ -475,7 +475,7 @@ class _CreatePostDialogState extends State<CreatePostDialog> {
                 labelText: 'Tags (mit Komma getrennt)',
                 hintText: 'z.B. Forschung, Geopolitik',
                 prefixIcon: Icon(Icons.tag),
-                border: OutlineInputBorder(),
+                border: WBInsetBorder(),
               ),
             ),
             const SizedBox(height: 24),

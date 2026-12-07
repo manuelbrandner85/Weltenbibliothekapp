@@ -62,7 +62,7 @@ class _PushBroadcastTabState extends State<_PushBroadcastTab> {
     };
     final confirmed = await showDialog<bool>(
           context: context,
-          builder: (ctx) => AlertDialog(
+          builder: (ctx) => WBAlertDialog(
             backgroundColor: const Color(0xFF12121E),
             title: Text(titles[scope] ?? 'Loeschen',
                 style: const TextStyle(color: Colors.white)),
@@ -142,9 +142,9 @@ class _PushBroadcastTabState extends State<_PushBroadcastTab> {
   Future<void> _clearHistory() async {
     final confirm = await showDialog<bool>(
       context: context,
-      builder: (_) => AlertDialog(
+      builder: (_) => WBAlertDialog(
         backgroundColor: const Color(0xFF1A1A2E),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+        shape: WBSlabShape(borderRadius: BorderRadius.circular(16)),
         title: const Text('Verlauf leeren',
             style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
         content: const Text(
@@ -723,7 +723,7 @@ class _PushBroadcastTabState extends State<_PushBroadcastTab> {
 
   Widget _stat(String icon, int n, Color c) => Container(
         padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
-        decoration: BoxDecoration(
+        decoration: WBBoxDecoration(
             color: c.withValues(alpha: 0.15),
             borderRadius: BorderRadius.circular(8)),
         child: Text('$icon $n',
@@ -737,7 +737,7 @@ class _PushBroadcastTabState extends State<_PushBroadcastTab> {
         isDense: true,
         filled: true,
         fillColor: Colors.black.withValues(alpha: 0.4),
-        border: OutlineInputBorder(
+        border: WBInsetBorder(
             borderRadius: BorderRadius.circular(10),
             borderSide: BorderSide.none),
         counterStyle: const TextStyle(color: Colors.white38, fontSize: 10),

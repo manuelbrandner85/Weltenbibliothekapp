@@ -310,7 +310,7 @@ class _GaldrMeditationScreenState extends State<GaldrMeditationScreen>
               backgroundColor: _gold,
               foregroundColor: Colors.black,
               padding: const EdgeInsets.symmetric(vertical: 16),
-              shape: RoundedRectangleBorder(
+              shape: WBSlabShape(
                 borderRadius: BorderRadius.circular(14),
               ),
               textStyle: const TextStyle(
@@ -410,7 +410,7 @@ class _GaldrMeditationScreenState extends State<GaldrMeditationScreen>
               foregroundColor: Colors.white70,
               padding: const EdgeInsets.symmetric(vertical: 14),
               side: BorderSide(color: Colors.white.withValues(alpha: 0.3)),
-              shape: RoundedRectangleBorder(
+              shape: WBSlabShape(
                 borderRadius: BorderRadius.circular(14),
               ),
             ),

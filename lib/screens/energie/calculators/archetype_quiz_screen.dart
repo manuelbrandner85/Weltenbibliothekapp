@@ -242,7 +242,7 @@ class _ArchetypeQuizScreenState extends State<ArchetypeQuizScreen> {
     return WBScaffold(
       world: WBWorld.energie,
       backgroundColor: _bg,
-      appBar: AppBar(
+      appBar: AppBar(flexibleSpace: const WBAppBarWall(world: WBWorld.energie), 
         backgroundColor: _accent,
         title: const Row(children: [
           Text('🧠', style: TextStyle(fontSize: 22)),
@@ -261,7 +261,7 @@ class _ArchetypeQuizScreenState extends State<ArchetypeQuizScreen> {
       children: [
         Container(
           padding: const EdgeInsets.all(14),
-          decoration: BoxDecoration(
+          decoration: WBBoxDecoration(world: WBWorld.energie, 
             gradient: LinearGradient(
                 colors: [_accent, _accent.withValues(alpha: 0.5)]),
             borderRadius: BorderRadius.circular(14),
@@ -294,7 +294,7 @@ class _ArchetypeQuizScreenState extends State<ArchetypeQuizScreen> {
             style: ElevatedButton.styleFrom(
               backgroundColor: _accent,
               foregroundColor: Colors.white,
-              shape: RoundedRectangleBorder(
+              shape: WBSlabShape(
                   borderRadius: BorderRadius.circular(14)),
             ),
             child: const Text('AUSWERTEN',
@@ -388,7 +388,7 @@ class _ArchetypeQuizScreenState extends State<ArchetypeQuizScreen> {
       children: [
         Container(
           padding: const EdgeInsets.all(20),
-          decoration: BoxDecoration(
+          decoration: WBBoxDecoration(world: WBWorld.energie, 
             gradient: LinearGradient(colors: [
               dominant.color,
               dominant.color.withValues(alpha: 0.3)
@@ -431,7 +431,7 @@ class _ArchetypeQuizScreenState extends State<ArchetypeQuizScreen> {
               Container(
                 padding:
                     const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-                decoration: BoxDecoration(
+                decoration: WBBoxDecoration(world: WBWorld.energie, 
                   color: Colors.black.withValues(alpha: 0.3),
                   borderRadius: BorderRadius.circular(8),
                 ),

@@ -72,7 +72,7 @@ class _DailyChallengesBannerState extends State<DailyChallengesBanner> {
                 Container(
                   padding:
                       const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
-                  decoration: BoxDecoration(
+                  decoration: WBBoxDecoration(
                     color: Colors.white.withValues(alpha: 0.08),
                     borderRadius: BorderRadius.circular(8),
                   ),
@@ -162,7 +162,7 @@ class _ChallengeCard extends StatelessWidget {
                     Container(
                       padding: const EdgeInsets.symmetric(
                           horizontal: 6, vertical: 2),
-                      decoration: BoxDecoration(
+                      decoration: WBBoxDecoration(
                         color: color.withValues(alpha: 0.25),
                         borderRadius: BorderRadius.circular(6),
                       ),

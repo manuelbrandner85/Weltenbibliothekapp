@@ -183,7 +183,7 @@ class RechercheResultTile extends StatelessWidget {
                       horizontal: 6,
                       vertical: 2,
                     ),
-                    decoration: BoxDecoration(
+                    decoration: WBBoxDecoration(
                       color: _kAccent.withValues(alpha: 0.15),
                       borderRadius: BorderRadius.circular(8),
                     ),

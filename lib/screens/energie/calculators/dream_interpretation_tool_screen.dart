@@ -53,7 +53,7 @@ class _DreamInterpretationToolScreenState
     return WBScaffold(
       world: WBWorld.energie,
       backgroundColor: const Color(0xFF06040F),
-      appBar: AppBar(
+      appBar: AppBar(flexibleSpace: const WBAppBarWall(world: WBWorld.energie), 
         backgroundColor: Colors.white.withValues(alpha: 0.05),
         title: const Text('💭 Traumdeutung',
             style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
@@ -450,7 +450,7 @@ class _NewDreamTabState extends State<_NewDreamTab> {
                 backgroundColor: _kPurple,
                 foregroundColor: Colors.white,
                 padding: const EdgeInsets.symmetric(vertical: 14),
-                shape: RoundedRectangleBorder(
+                shape: WBSlabShape(
                     borderRadius: BorderRadius.circular(12)),
               ),
             ),
@@ -470,13 +470,13 @@ class _NewDreamTabState extends State<_NewDreamTab> {
       prefixIcon: Icon(icon, color: Colors.white38),
       filled: true,
       fillColor: Colors.white.withValues(alpha: 0.06),
-      border: OutlineInputBorder(
+      border: WBInsetBorder(
           borderRadius: BorderRadius.circular(12),
           borderSide: BorderSide(color: Colors.white.withValues(alpha: 0.2))),
-      enabledBorder: OutlineInputBorder(
+      enabledBorder: WBInsetBorder(
           borderRadius: BorderRadius.circular(12),
           borderSide: BorderSide(color: Colors.white.withValues(alpha: 0.2))),
-      focusedBorder: OutlineInputBorder(
+      focusedBorder: WBInsetBorder(
           borderRadius: BorderRadius.circular(12),
           borderSide: const BorderSide(color: _kPurple)),
     );
@@ -562,7 +562,7 @@ class _LexiconTabState extends State<_LexiconTab> {
               prefixIcon: const Icon(Icons.search, color: Colors.white38),
               filled: true,
               fillColor: Colors.white.withValues(alpha: 0.07),
-              border: OutlineInputBorder(
+              border: WBInsetBorder(
                   borderRadius: BorderRadius.circular(12),
                   borderSide: BorderSide.none),
             ),
@@ -664,7 +664,7 @@ class _SymbolListTile extends StatelessWidget {
       context: context,
       isScrollControlled: true,
       backgroundColor: Colors.transparent,
-      shape: const RoundedRectangleBorder(
+      shape: const WBSlabShape(
           borderRadius: BorderRadius.vertical(top: Radius.circular(20))),
       builder: (_) => Container(
         decoration: WBBoxDecoration(
@@ -686,7 +686,7 @@ class _SymbolListTile extends StatelessWidget {
                 child: Container(
                   width: 40,
                   height: 4,
-                  decoration: BoxDecoration(
+                  decoration: WBBoxDecoration(world: WBWorld.energie, 
                     color: Colors.white24,
                     borderRadius: BorderRadius.circular(2),
                   ),
@@ -785,7 +785,7 @@ class _JournalTabState extends State<_JournalTab> {
   Future<void> _delete(String id) async {
     final confirmed = await showDialog<bool>(
       context: context,
-      builder: (_) => AlertDialog(
+      builder: (_) => WBAlertDialog(
         backgroundColor: const Color(0xFF0D0A1A),
         title:
             const Text('Traum löschen?', style: TextStyle(color: Colors.white)),

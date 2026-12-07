@@ -1,3 +1,4 @@
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -87,7 +88,7 @@ class _CoachmarksDialog extends StatelessWidget {
   Widget build(BuildContext context) {
     return Dialog(
       backgroundColor: const Color(0xFF0C0C14),
-      shape: RoundedRectangleBorder(
+      shape: WBSlabShape(
         borderRadius: BorderRadius.circular(24),
         side: BorderSide(color: accent.withValues(alpha: 0.35)),
       ),
@@ -133,7 +134,7 @@ class _CoachmarksDialog extends StatelessWidget {
                   backgroundColor: accent,
                   foregroundColor: Colors.black,
                   padding: const EdgeInsets.symmetric(vertical: 14),
-                  shape: RoundedRectangleBorder(
+                  shape: WBSlabShape(
                     borderRadius: BorderRadius.circular(14),
                   ),
                 ),
@@ -162,7 +163,7 @@ class _CoachmarksDialog extends StatelessWidget {
           Container(
             width: 38,
             height: 38,
-            decoration: BoxDecoration(
+            decoration: WBBoxDecoration(
               color: accent.withValues(alpha: 0.14),
               borderRadius: BorderRadius.circular(10),
             ),

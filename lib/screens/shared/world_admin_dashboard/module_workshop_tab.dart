@@ -421,7 +421,7 @@ class _ModuleWorkshopTabState extends State<_ModuleWorkshopTab>
       context: context,
       isScrollControlled: true,
       backgroundColor: const Color(0xFF0E0E18),
-      shape: const RoundedRectangleBorder(
+      shape: const WBSlabShape(
           borderRadius: BorderRadius.vertical(top: Radius.circular(20))),
       builder: (_) => _ModulePreviewSheet(m: m, accent: widget.accentBright),
     );
@@ -440,7 +440,7 @@ class _ModuleWorkshopTabState extends State<_ModuleWorkshopTab>
   Future<void> _showErrorDialog(String title, String body) async {
     await showDialog<void>(
       context: context,
-      builder: (ctx) => AlertDialog(
+      builder: (ctx) => WBAlertDialog(
         backgroundColor: const Color(0xFF1A1A30),
         title: Text(title, style: const TextStyle(color: Colors.white)),
         content: SingleChildScrollView(
@@ -1030,7 +1030,7 @@ class _ModuleWorkshopTabState extends State<_ModuleWorkshopTab>
     return Container(
       margin: const EdgeInsets.only(top: 8),
       padding: const EdgeInsets.all(8),
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(
         color: Colors.black.withValues(alpha: 0.25),
         borderRadius: BorderRadius.circular(8),
       ),
@@ -1243,7 +1243,7 @@ class _ModuleWorkshopTabState extends State<_ModuleWorkshopTab>
               return Container(
                 key: ValueKey(code.isNotEmpty ? code : 'mod_$i'),
                 margin: const EdgeInsets.only(bottom: 4),
-                decoration: BoxDecoration(
+                decoration: WBBoxDecoration(
                   color: Colors.white.withValues(alpha: 0.03),
                   borderRadius: BorderRadius.circular(8),
                 ),
@@ -1306,7 +1306,7 @@ class _ModuleWorkshopTabState extends State<_ModuleWorkshopTab>
     if (code.isEmpty) return;
     final ok = await showDialog<bool>(
           context: context,
-          builder: (ctx) => AlertDialog(
+          builder: (ctx) => WBAlertDialog(
             backgroundColor: const Color(0xFF1A1A30),
             title: Text('Modul $code loeschen?',
                 style: const TextStyle(color: Colors.white)),
@@ -1356,7 +1356,7 @@ class _ModuleWorkshopTabState extends State<_ModuleWorkshopTab>
   Future<void> _showEditConfirmDialog(String code) async {
     final ok = await showDialog<bool>(
       context: context,
-      builder: (ctx) => AlertDialog(
+      builder: (ctx) => WBAlertDialog(
         backgroundColor: const Color(0xFF1A1A30),
         title: Text('Modul $code editieren',
             style: const TextStyle(color: Colors.white)),
@@ -1718,7 +1718,7 @@ class _ModuleWorkshopTabState extends State<_ModuleWorkshopTab>
     final descCtrl = TextEditingController();
     final submitted = await showDialog<bool>(
       context: context,
-      builder: (ctx) => AlertDialog(
+      builder: (ctx) => WBAlertDialog(
         backgroundColor: const Color(0xFF1A1A30),
         title: const Text('Neues interaktives Tool anfragen',
             style: TextStyle(color: Colors.white, fontSize: 16)),
@@ -1797,7 +1797,7 @@ class _ModuleWorkshopTabState extends State<_ModuleWorkshopTab>
   Future<void> _showInfoDialog(String title, String body) async {
     await showDialog<void>(
       context: context,
-      builder: (ctx) => AlertDialog(
+      builder: (ctx) => WBAlertDialog(
         backgroundColor: const Color(0xFF1A1A30),
         title: Text(title, style: const TextStyle(color: Colors.white)),
         content: SingleChildScrollView(
@@ -1831,7 +1831,7 @@ class _ModuleWorkshopTabState extends State<_ModuleWorkshopTab>
         hintStyle: const TextStyle(color: Colors.white24, fontSize: 12),
         filled: true,
         fillColor: Colors.white.withValues(alpha: 0.05),
-        border: OutlineInputBorder(
+        border: WBInsetBorder(
           borderRadius: BorderRadius.circular(10),
           borderSide: BorderSide.none,
         ),
@@ -1895,7 +1895,7 @@ class _ModulePreviewSheet extends StatelessWidget {
             child: Container(
               width: 40,
               height: 4,
-              decoration: BoxDecoration(
+              decoration: WBBoxDecoration(
                 color: Colors.white24,
                 borderRadius: BorderRadius.circular(2),
               ),
@@ -1982,7 +1982,7 @@ class _ModulePreviewSheet extends StatelessWidget {
     return Container(
       margin: const EdgeInsets.only(top: 8),
       padding: const EdgeInsets.all(10),
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(
         color: Colors.white.withValues(alpha: 0.04),
         borderRadius: BorderRadius.circular(8),
       ),
@@ -2400,7 +2400,7 @@ class _FunctionWorkshopState extends State<_FunctionWorkshop>
         Container(
           padding: const EdgeInsets.all(8),
           margin: const EdgeInsets.only(bottom: 8),
-          decoration: BoxDecoration(
+          decoration: WBBoxDecoration(
             color: widget.accent.withValues(alpha: 0.08),
             borderRadius: BorderRadius.circular(8),
           ),
@@ -2499,7 +2499,7 @@ class _FunctionWorkshopState extends State<_FunctionWorkshop>
             ),
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
-              decoration: BoxDecoration(
+              decoration: WBBoxDecoration(
                 color: statusColor.withValues(alpha: 0.15),
                 borderRadius: BorderRadius.circular(6),
               ),
@@ -2570,7 +2570,7 @@ class _FunctionWorkshopState extends State<_FunctionWorkshop>
         TextEditingController(text: t?['description']?.toString() ?? '');
     final saved = await showDialog<bool>(
       context: context,
-      builder: (ctx) => AlertDialog(
+      builder: (ctx) => WBAlertDialog(
         backgroundColor: const Color(0xFF1A1A30),
         title: Text(t == null ? 'Tool eintragen' : 'Tool bearbeiten',
             style: const TextStyle(color: Colors.white, fontSize: 15)),
@@ -2903,7 +2903,7 @@ class _FunctionWorkshopState extends State<_FunctionWorkshop>
         Row(children: [
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
-            decoration: BoxDecoration(
+            decoration: WBBoxDecoration(
               color: Colors.amber.withValues(alpha: 0.22),
               borderRadius: BorderRadius.circular(4),
             ),
@@ -2919,7 +2919,7 @@ class _FunctionWorkshopState extends State<_FunctionWorkshop>
         Row(children: [
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
-            decoration: BoxDecoration(
+            decoration: WBBoxDecoration(
               color: Colors.amber.withValues(alpha: 0.18),
               borderRadius: BorderRadius.circular(4),
             ),
@@ -2933,7 +2933,7 @@ class _FunctionWorkshopState extends State<_FunctionWorkshop>
           const SizedBox(width: 6),
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
-            decoration: BoxDecoration(
+            decoration: WBBoxDecoration(
               color: Colors.white.withValues(alpha: 0.08),
               borderRadius: BorderRadius.circular(4),
             ),
@@ -3019,7 +3019,7 @@ class _FunctionWorkshopState extends State<_FunctionWorkshop>
         Row(children: [
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
-            decoration: BoxDecoration(
+            decoration: WBBoxDecoration(
               color: Colors.greenAccent.withValues(alpha: 0.15),
               borderRadius: BorderRadius.circular(4),
             ),
@@ -3114,7 +3114,7 @@ class _FunctionWorkshopState extends State<_FunctionWorkshop>
     return Container(
       margin: const EdgeInsets.only(bottom: 6),
       padding: const EdgeInsets.all(10),
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(
         color: Colors.white.withValues(alpha: 0.03),
         borderRadius: BorderRadius.circular(8),
       ),
@@ -3131,7 +3131,7 @@ class _FunctionWorkshopState extends State<_FunctionWorkshop>
         ),
         Container(
           padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-          decoration: BoxDecoration(
+          decoration: WBBoxDecoration(
               color: color.withValues(alpha: 0.15),
               borderRadius: BorderRadius.circular(8)),
           child: Text(label,
@@ -3237,7 +3237,7 @@ class _FunctionWorkshopState extends State<_FunctionWorkshop>
   Widget _buildRowTile(Map<String, dynamic> r) {
     return Container(
       margin: const EdgeInsets.only(bottom: 4),
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(
         color: Colors.white.withValues(alpha: 0.03),
         borderRadius: BorderRadius.circular(8),
       ),
@@ -3271,7 +3271,7 @@ class _FunctionWorkshopState extends State<_FunctionWorkshop>
     }
     final ok = await showDialog<bool>(
       context: context,
-      builder: (ctx) => AlertDialog(
+      builder: (ctx) => WBAlertDialog(
         backgroundColor: const Color(0xFF1A1A30),
         title: const Text('Eintrag loeschen?',
             style: TextStyle(color: Colors.white)),
@@ -3310,7 +3310,7 @@ class _FunctionWorkshopState extends State<_FunctionWorkshop>
       context: context,
       isScrollControlled: true,
       backgroundColor: const Color(0xFF12121E),
-      shape: const RoundedRectangleBorder(
+      shape: const WBSlabShape(
           borderRadius: BorderRadius.vertical(top: Radius.circular(20))),
       builder: (ctx) => Padding(
         padding: EdgeInsets.only(bottom: MediaQuery.of(ctx).viewInsets.bottom),
@@ -3392,7 +3392,7 @@ class _FunctionWorkshopState extends State<_FunctionWorkshop>
         hintStyle: const TextStyle(color: Colors.white24, fontSize: 12),
         filled: true,
         fillColor: Colors.white.withValues(alpha: 0.05),
-        border: OutlineInputBorder(
+        border: WBInsetBorder(
             borderRadius: BorderRadius.circular(10),
             borderSide: BorderSide.none),
         isDense: true,

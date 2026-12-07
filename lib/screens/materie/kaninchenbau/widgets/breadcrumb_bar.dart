@@ -1,6 +1,7 @@
 /// Smarte Breadcrumb-Bar oben — zeigt Recherche-Pfad.
 library;
 
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'kb_design.dart';
@@ -74,7 +75,7 @@ class BreadcrumbBar extends StatelessWidget {
                       child: Container(
                         padding: const EdgeInsets.symmetric(
                             horizontal: 10, vertical: 6),
-                        decoration: BoxDecoration(
+                        decoration: WBBoxDecoration(world: WBWorld.materie, 
                           color: i == path.length - 1
                               ? KbDesign.neonRed.withValues(alpha: 0.18)
                               : Colors.transparent,

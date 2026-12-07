@@ -382,7 +382,7 @@ class _SkillTreeScreenState extends State<SkillTreeScreen>
                                 Container(
                                   padding: const EdgeInsets.symmetric(
                                       horizontal: 8, vertical: 2),
-                                  decoration: BoxDecoration(
+                                  decoration: WBBoxDecoration(
                                     borderRadius: BorderRadius.circular(8),
                                     color: _accent.withValues(alpha: 0.2),
                                   ),
@@ -467,9 +467,9 @@ class _SkillTreeScreenState extends State<SkillTreeScreen>
     final action = isUnlocked ? 'upgraden' : 'freischalten';
     final confirmed = await showDialog<bool>(
       context: context,
-      builder: (ctx) => AlertDialog(
+      builder: (ctx) => WBAlertDialog(
         backgroundColor: _bg,
-        shape: RoundedRectangleBorder(
+        shape: WBSlabShape(
           borderRadius: BorderRadius.circular(16),
           side: BorderSide(color: _accent.withValues(alpha: 0.3)),
         ),
@@ -491,7 +491,7 @@ class _SkillTreeScreenState extends State<SkillTreeScreen>
             style: ElevatedButton.styleFrom(
               backgroundColor: _accent.withValues(alpha: 0.3),
               foregroundColor: _accent,
-              shape: RoundedRectangleBorder(
+              shape: WBSlabShape(
                   borderRadius: BorderRadius.circular(12)),
             ),
             onPressed: () => Navigator.pop(ctx, true),
@@ -516,7 +516,7 @@ class _SkillTreeScreenState extends State<SkillTreeScreen>
                   : '${def.iconEmoji} ${def.nameDe} freigeschaltet!'),
               backgroundColor: _accent.withValues(alpha: 0.8),
               behavior: SnackBarBehavior.floating,
-              shape: RoundedRectangleBorder(
+              shape: WBSlabShape(
                   borderRadius: BorderRadius.circular(12)),
             ),
           );

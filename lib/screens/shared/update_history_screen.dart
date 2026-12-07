@@ -4,6 +4,7 @@
 // Jeder Eintrag zeigt: Typ (Release/Patch), Version, Datum, Changelog.
 // Pull-to-Refresh + Skeleton-Loading + freundlicher Leer-/Fehler-Zustand.
 
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/foundation.dart' show kDebugMode, debugPrint;
 import 'package:supabase_flutter/supabase_flutter.dart';
@@ -70,7 +71,7 @@ class _UpdateHistoryScreenState extends State<UpdateHistoryScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    return WBScaffold(
       backgroundColor: const Color(0xFF000004),
       appBar: const WBGlassAppBar(
         title: 'Update-Verlauf',
@@ -80,7 +81,7 @@ class _UpdateHistoryScreenState extends State<UpdateHistoryScreen> {
         children: [
           const Positioned.fill(
             child: DecoratedBox(
-              decoration: BoxDecoration(
+              decoration: WBBoxDecoration(
                 gradient: LinearGradient(
                   begin: Alignment.topCenter,
                   end: Alignment.bottomCenter,
@@ -232,7 +233,7 @@ class _UpdateHistoryScreenState extends State<UpdateHistoryScreen> {
 
     return Container(
       margin: const EdgeInsets.only(bottom: 12),
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(
         color: _card,
         borderRadius: BorderRadius.circular(14),
         border: Border.all(color: color.withValues(alpha: 0.25)),
@@ -247,7 +248,7 @@ class _UpdateHistoryScreenState extends State<UpdateHistoryScreen> {
                 Container(
                   padding:
                       const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-                  decoration: BoxDecoration(
+                  decoration: WBBoxDecoration(
                     color: color.withValues(alpha: 0.15),
                     borderRadius: BorderRadius.circular(20),
                     border: Border.all(color: color.withValues(alpha: 0.4)),
@@ -344,7 +345,7 @@ class _SkeletonCardState extends State<_SkeletonCard>
         return Container(
           margin: const EdgeInsets.only(bottom: 12),
           padding: const EdgeInsets.all(16),
-          decoration: BoxDecoration(
+          decoration: WBBoxDecoration(
             color: const Color(0xFF0A1020),
             borderRadius: BorderRadius.circular(14),
             border: Border.all(color: Colors.white.withValues(alpha: 0.06)),
@@ -373,7 +374,7 @@ class _SkeletonCardState extends State<_SkeletonCard>
   Widget _pill(double w, double h, Color c) => Container(
         width: w,
         height: h,
-        decoration: BoxDecoration(
+        decoration: WBBoxDecoration(
           color: c,
           borderRadius: BorderRadius.circular(6),
         ),

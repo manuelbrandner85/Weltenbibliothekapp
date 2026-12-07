@@ -1,3 +1,4 @@
+import 'package:weltenbibliothek/widgets/wb/wb_satellite_map.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:math' as math;
 import 'dart:ui';
@@ -36,7 +37,7 @@ class _EnergieKarteTabProState extends State<EnergieKarteTabPro>
   bool _showLeyLines = true;
 
   // Map Layer State
-  String _currentMapLayer = 'street';
+  String _currentMapLayer = 'satellite';
 
   // Feature E: Radial layer menu
   bool _layerMenuOpen = false;
@@ -200,7 +201,10 @@ class _EnergieKarteTabProState extends State<EnergieKarteTabPro>
                   _showLivePinModal(context, latlng),
             ),
             children: [
-              TileLayer(
+              if (_currentMapLayer == 'satellite')
+                ...wbSatelliteLayers(context)
+              else
+                TileLayer(
                 urlTemplate: _getMapLayerUrl(),
                 userAgentPackageName: 'com.weltenbibliothek.app',
                 maxZoom: 19,
@@ -294,7 +298,7 @@ class _EnergieKarteTabProState extends State<EnergieKarteTabPro>
                       right: 0,
                       child: Container(
                         height: _headerCollapsed ? 0 : 120,
-                        decoration: BoxDecoration(
+                        decoration: WBBoxDecoration(world: WBWorld.energie, 
                           gradient: LinearGradient(
                             begin: Alignment.topCenter,
                             end: Alignment.bottomCenter,
@@ -606,8 +610,8 @@ class _EnergieKarteTabProState extends State<EnergieKarteTabPro>
             _loadYoutubeForLocation(location.name);
             _loadWikimediaForLocation(location.name);
           },
-          child: _PulsingMarker(
-            categoryColor: location.category.color,
+          child: WBMapPin(
+            color: location.category.color,
             icon: location.category.icon,
             isSelected: isSelected,
             label: location.category.label,
@@ -861,7 +865,7 @@ class _EnergieKarteTabProState extends State<EnergieKarteTabPro>
                     margin: const EdgeInsets.only(top: 8, bottom: 12),
                     width: 40,
                     height: 4,
-                    decoration: BoxDecoration(
+                    decoration: WBBoxDecoration(world: WBWorld.energie, 
                       color: Colors.white.withValues(alpha: 0.3),
                       borderRadius: BorderRadius.circular(2),
                     ),
@@ -1135,7 +1139,7 @@ class _EnergieKarteTabProState extends State<EnergieKarteTabPro>
       return Container(
         height: 240,
         alignment: Alignment.center,
-        decoration: BoxDecoration(
+        decoration: WBBoxDecoration(world: WBWorld.energie, 
           gradient: LinearGradient(
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
@@ -1240,7 +1244,7 @@ class _EnergieKarteTabProState extends State<EnergieKarteTabPro>
                 child: Container(
                   padding:
                       const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-                  decoration: BoxDecoration(
+                  decoration: WBBoxDecoration(world: WBWorld.energie, 
                     color: Colors.black.withValues(alpha: 0.6),
                     borderRadius: BorderRadius.circular(12),
                   ),
@@ -1443,8 +1447,6 @@ class _EnergieKarteTabProState extends State<EnergieKarteTabPro>
     switch (_currentMapLayer) {
       case 'street':
         return 'https://tile.openstreetmap.org/{z}/{x}/{y}.png';
-      case 'satellite':
-        return 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}';
       case 'terrain':
         return 'https://tile.opentopomap.org/{z}/{x}/{y}.png';
       case 'topo':
@@ -1610,7 +1612,7 @@ class _EnergieKarteTabProState extends State<EnergieKarteTabPro>
       context: context,
       isScrollControlled: true,
       backgroundColor: const Color(0xFF100B1E),
-      shape: const RoundedRectangleBorder(
+      shape: const WBSlabShape(
         borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
       ),
       builder: (ctx) => Padding(
@@ -1628,7 +1630,7 @@ class _EnergieKarteTabProState extends State<EnergieKarteTabPro>
               child: Container(
                 width: 36,
                 height: 4,
-                decoration: BoxDecoration(
+                decoration: WBBoxDecoration(world: WBWorld.energie, 
                   color: Colors.white.withValues(alpha: 0.3),
                   borderRadius: BorderRadius.circular(2),
                 ),
@@ -1672,15 +1674,15 @@ class _EnergieKarteTabProState extends State<EnergieKarteTabPro>
                 ),
                 filled: true,
                 fillColor: accent.withValues(alpha: 0.06),
-                border: OutlineInputBorder(
+                border: WBInsetBorder(
                   borderRadius: BorderRadius.circular(12),
                   borderSide: BorderSide(color: accent.withValues(alpha: 0.25)),
                 ),
-                focusedBorder: OutlineInputBorder(
+                focusedBorder: WBInsetBorder(
                   borderRadius: BorderRadius.circular(12),
                   borderSide: const BorderSide(color: accent, width: 1.5),
                 ),
-                enabledBorder: OutlineInputBorder(
+                enabledBorder: WBInsetBorder(
                   borderRadius: BorderRadius.circular(12),
                   borderSide: BorderSide(color: accent.withValues(alpha: 0.25)),
                 ),
@@ -1711,7 +1713,7 @@ class _EnergieKarteTabProState extends State<EnergieKarteTabPro>
                       backgroundColor: accent,
                       foregroundColor: Colors.white,
                       padding: const EdgeInsets.symmetric(vertical: 12),
-                      shape: RoundedRectangleBorder(
+                      shape: WBSlabShape(
                         borderRadius: BorderRadius.circular(12),
                       ),
                     ),
@@ -1749,103 +1751,6 @@ class _EnergieKarteTabProState extends State<EnergieKarteTabPro>
 // ─────────────────────────────────────────────────────────────────────────────
 // Feature B: Animated pulsing marker
 // ─────────────────────────────────────────────────────────────────────────────
-class _PulsingMarker extends StatefulWidget {
-  final Color categoryColor;
-  final IconData icon;
-  final bool isSelected;
-  final String label;
-
-  const _PulsingMarker({
-    required this.categoryColor,
-    required this.icon,
-    required this.isSelected,
-    this.label = '',
-  });
-
-  @override
-  State<_PulsingMarker> createState() => _PulsingMarkerState();
-}
-
-class _PulsingMarkerState extends State<_PulsingMarker>
-    with SingleTickerProviderStateMixin {
-  late AnimationController _ctrl;
-  late Animation<double> _anim;
-
-  @override
-  void initState() {
-    super.initState();
-    _ctrl = AnimationController(
-      vsync: this,
-      duration: const Duration(milliseconds: 2500),
-    )..repeat(reverse: true);
-    _anim = Tween<double>(begin: 0.0, end: 1.0).animate(_ctrl);
-  }
-
-  @override
-  void dispose() {
-    _ctrl.dispose();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return AnimatedBuilder(
-      animation: _anim,
-      builder: (context, _) {
-        final glowAlpha = 0.2 + 0.25 * _anim.value;
-        final blurR = 10.0 + 8.0 * _anim.value;
-        final scale = widget.isSelected ? 1.35 : 1.0;
-        return Transform.scale(
-          scale: scale,
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Container(
-                width: 40,
-                height: 40,
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  color: widget.categoryColor,
-                  border: Border.all(color: Colors.white, width: 2),
-                  boxShadow: [
-                    BoxShadow(
-                      color: widget.categoryColor.withValues(alpha: glowAlpha),
-                      blurRadius: blurR,
-                      spreadRadius: widget.isSelected ? 4 : 2,
-                    ),
-                  ],
-                ),
-                child: Icon(widget.icon, color: Colors.white, size: 20),
-              ),
-              if (widget.label.isNotEmpty) ...[
-                const SizedBox(height: 2),
-                Container(
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 5, vertical: 2),
-                  decoration: BoxDecoration(
-                    color: widget.categoryColor.withValues(alpha: 0.85),
-                    borderRadius: BorderRadius.circular(8),
-                  ),
-                  child: Text(
-                    widget.label.length > 10
-                        ? '${widget.label.substring(0, 9)}…'
-                        : widget.label,
-                    style: const TextStyle(
-                      color: Colors.white,
-                      fontSize: 8,
-                      fontWeight: FontWeight.w600,
-                    ),
-                  ),
-                ),
-              ],
-            ],
-          ),
-        );
-      },
-    );
-  }
-}
-
 // ─────────────────────────────────────────────────────────────────────────────
 // Feature A: Pulsing icon in panel header
 // ─────────────────────────────────────────────────────────────────────────────

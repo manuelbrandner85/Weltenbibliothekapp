@@ -4,6 +4,7 @@
 // erfolgreich aktiviert wurde. Animiert von oben ein, verschwindet nach 4s.
 // Tapping schließt es sofort.
 
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:flutter/material.dart';
 
 import '../services/update_confirmation_service.dart';
@@ -78,7 +79,7 @@ class _UpdateSuccessBannerState extends State<UpdateSuccessBanner>
             onTap: _dismiss,
             child: Container(
               padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-              decoration: BoxDecoration(
+              decoration: WBBoxDecoration(
                 color: const Color(0xFF0D2E1A),
                 borderRadius: BorderRadius.circular(14),
                 border: Border.all(

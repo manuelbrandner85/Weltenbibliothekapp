@@ -63,7 +63,7 @@ class _AncestralWorkToolScreenState extends State<AncestralWorkToolScreen>
         backgroundColor: Colors.transparent,
         elevation: 0,
         flexibleSpace: Container(
-          decoration: BoxDecoration(
+          decoration: WBBoxDecoration(world: WBWorld.energie, 
             gradient: LinearGradient(
               colors: [
                 _kPrimary.withValues(alpha: 0.85),
@@ -224,7 +224,7 @@ class _AncestorsTabState extends State<_AncestorsTab> {
   Future<void> _delete(String id) async {
     final ok = await showDialog<bool>(
       context: context,
-      builder: (ctx) => AlertDialog(
+      builder: (ctx) => WBAlertDialog(
         backgroundColor: _kCardBg,
         title: const Text('Ahn_in löschen?',
             style: TextStyle(color: Colors.white)),
@@ -339,7 +339,7 @@ class _AncestorsTabState extends State<_AncestorsTab> {
           return Card(
             color: _kCardBg,
             margin: const EdgeInsets.only(bottom: 10),
-            shape: RoundedRectangleBorder(
+            shape: WBSlabShape(
                 borderRadius: BorderRadius.circular(14),
                 side: BorderSide(color: _kAmber.withValues(alpha: 0.3))),
             child: InkWell(
@@ -537,7 +537,7 @@ class _AncestorEditorSheetState extends State<_AncestorEditorSheet> {
         minChildSize: 0.5,
         maxChildSize: 0.95,
         builder: (_, scrollCtrl) => Container(
-          decoration: const BoxDecoration(
+          decoration: const WBBoxDecoration(world: WBWorld.energie, 
             color: _kDarkBg,
             borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
           ),
@@ -547,7 +547,7 @@ class _AncestorEditorSheetState extends State<_AncestorEditorSheet> {
                 margin: const EdgeInsets.only(top: 8),
                 width: 40,
                 height: 4,
-                decoration: BoxDecoration(
+                decoration: WBBoxDecoration(world: WBWorld.energie, 
                     color: Colors.white24,
                     borderRadius: BorderRadius.circular(2)),
               ),
@@ -633,7 +633,7 @@ class _AncestorEditorSheetState extends State<_AncestorEditorSheet> {
                         style: ElevatedButton.styleFrom(
                           backgroundColor: _kAmber,
                           foregroundColor: Colors.black,
-                          shape: RoundedRectangleBorder(
+                          shape: WBSlabShape(
                               borderRadius: BorderRadius.circular(12)),
                         ),
                       ),
@@ -661,13 +661,13 @@ class _AncestorEditorSheetState extends State<_AncestorEditorSheet> {
         prefixIcon: Icon(icon, color: _kAmber),
         filled: true,
         fillColor: _kCardBg,
-        border: OutlineInputBorder(
+        border: WBInsetBorder(
             borderRadius: BorderRadius.circular(12),
             borderSide: const BorderSide(color: _kBorder)),
-        enabledBorder: OutlineInputBorder(
+        enabledBorder: WBInsetBorder(
             borderRadius: BorderRadius.circular(12),
             borderSide: const BorderSide(color: _kBorder)),
-        focusedBorder: OutlineInputBorder(
+        focusedBorder: WBInsetBorder(
             borderRadius: BorderRadius.circular(12),
             borderSide: const BorderSide(color: _kAmber)),
       ),
@@ -686,13 +686,13 @@ class _AncestorEditorSheetState extends State<_AncestorEditorSheet> {
         prefixIcon: const Icon(Icons.account_tree_outlined, color: _kAmber),
         filled: true,
         fillColor: _kCardBg,
-        border: OutlineInputBorder(
+        border: WBInsetBorder(
             borderRadius: BorderRadius.circular(12),
             borderSide: const BorderSide(color: _kBorder)),
-        enabledBorder: OutlineInputBorder(
+        enabledBorder: WBInsetBorder(
             borderRadius: BorderRadius.circular(12),
             borderSide: const BorderSide(color: _kBorder)),
-        focusedBorder: OutlineInputBorder(
+        focusedBorder: WBInsetBorder(
             borderRadius: BorderRadius.circular(12),
             borderSide: const BorderSide(color: _kAmber)),
       ),
@@ -790,7 +790,7 @@ class _PatternsTabState extends State<_PatternsTab> {
   Future<void> _delete(String id) async {
     final ok = await showDialog<bool>(
       context: context,
-      builder: (ctx) => AlertDialog(
+      builder: (ctx) => WBAlertDialog(
         backgroundColor: _kCardBg,
         title: const Text('Muster löschen?',
             style: TextStyle(color: Colors.white)),
@@ -903,7 +903,7 @@ class _PatternsTabState extends State<_PatternsTab> {
           return Card(
             color: _kCardBg,
             margin: const EdgeInsets.only(bottom: 10),
-            shape: RoundedRectangleBorder(
+            shape: WBSlabShape(
                 borderRadius: BorderRadius.circular(14),
                 side: BorderSide(color: _kAmber.withValues(alpha: 0.3))),
             child: InkWell(
@@ -929,7 +929,7 @@ class _PatternsTabState extends State<_PatternsTab> {
                               Container(
                                 padding: const EdgeInsets.symmetric(
                                     horizontal: 8, vertical: 3),
-                                decoration: BoxDecoration(
+                                decoration: WBBoxDecoration(world: WBWorld.energie, 
                                     color: _kBorder,
                                     borderRadius: BorderRadius.circular(10)),
                                 child: Text(_kPatternTypes[pType] ?? pType,
@@ -1095,7 +1095,7 @@ class _PatternEditorSheetState extends State<_PatternEditorSheet> {
         minChildSize: 0.5,
         maxChildSize: 0.95,
         builder: (_, scrollCtrl) => Container(
-          decoration: const BoxDecoration(
+          decoration: const WBBoxDecoration(world: WBWorld.energie, 
             color: _kDarkBg,
             borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
           ),
@@ -1105,7 +1105,7 @@ class _PatternEditorSheetState extends State<_PatternEditorSheet> {
                 margin: const EdgeInsets.only(top: 8),
                 width: 40,
                 height: 4,
-                decoration: BoxDecoration(
+                decoration: WBBoxDecoration(world: WBWorld.energie, 
                     color: Colors.white24,
                     borderRadius: BorderRadius.circular(2)),
               ),
@@ -1171,7 +1171,7 @@ class _PatternEditorSheetState extends State<_PatternEditorSheet> {
                         style: ElevatedButton.styleFrom(
                           backgroundColor: _kAmber,
                           foregroundColor: Colors.black,
-                          shape: RoundedRectangleBorder(
+                          shape: WBSlabShape(
                               borderRadius: BorderRadius.circular(12)),
                         ),
                       ),
@@ -1198,13 +1198,13 @@ class _PatternEditorSheetState extends State<_PatternEditorSheet> {
         prefixIcon: Icon(icon, color: _kAmber),
         filled: true,
         fillColor: _kCardBg,
-        border: OutlineInputBorder(
+        border: WBInsetBorder(
             borderRadius: BorderRadius.circular(12),
             borderSide: const BorderSide(color: _kBorder)),
-        enabledBorder: OutlineInputBorder(
+        enabledBorder: WBInsetBorder(
             borderRadius: BorderRadius.circular(12),
             borderSide: const BorderSide(color: _kBorder)),
-        focusedBorder: OutlineInputBorder(
+        focusedBorder: WBInsetBorder(
             borderRadius: BorderRadius.circular(12),
             borderSide: const BorderSide(color: _kAmber)),
       ),
@@ -1223,13 +1223,13 @@ class _PatternEditorSheetState extends State<_PatternEditorSheet> {
         prefixIcon: const Icon(Icons.category_outlined, color: _kAmber),
         filled: true,
         fillColor: _kCardBg,
-        border: OutlineInputBorder(
+        border: WBInsetBorder(
             borderRadius: BorderRadius.circular(12),
             borderSide: const BorderSide(color: _kBorder)),
-        enabledBorder: OutlineInputBorder(
+        enabledBorder: WBInsetBorder(
             borderRadius: BorderRadius.circular(12),
             borderSide: const BorderSide(color: _kBorder)),
-        focusedBorder: OutlineInputBorder(
+        focusedBorder: WBInsetBorder(
             borderRadius: BorderRadius.circular(12),
             borderSide: const BorderSide(color: _kAmber)),
       ),
@@ -1258,13 +1258,13 @@ class _PatternEditorSheetState extends State<_PatternEditorSheet> {
         prefixIcon: const Icon(Icons.flag_outlined, color: _kAmber),
         filled: true,
         fillColor: _kCardBg,
-        border: OutlineInputBorder(
+        border: WBInsetBorder(
             borderRadius: BorderRadius.circular(12),
             borderSide: const BorderSide(color: _kBorder)),
-        enabledBorder: OutlineInputBorder(
+        enabledBorder: WBInsetBorder(
             borderRadius: BorderRadius.circular(12),
             borderSide: const BorderSide(color: _kBorder)),
-        focusedBorder: OutlineInputBorder(
+        focusedBorder: WBInsetBorder(
             borderRadius: BorderRadius.circular(12),
             borderSide: const BorderSide(color: _kAmber)),
       ),
@@ -1403,7 +1403,7 @@ class _RitualsTabState extends State<_RitualsTab> {
         selectedColor: _kAmber,
         checkmarkColor: Colors.black,
         side: BorderSide(color: selected ? _kAmber : _kBorder, width: 1),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+        shape: WBSlabShape(borderRadius: BorderRadius.circular(20)),
         onSelected: (_) => setState(() => _filter = key),
       ),
     );
@@ -1424,7 +1424,7 @@ class _RitualCard extends StatelessWidget {
     return Card(
       color: _kCardBg,
       margin: const EdgeInsets.only(bottom: 10),
-      shape: RoundedRectangleBorder(
+      shape: WBSlabShape(
           borderRadius: BorderRadius.circular(14),
           side: BorderSide(color: _kAmber.withValues(alpha: 0.3))),
       child: InkWell(
@@ -1452,7 +1452,7 @@ class _RitualCard extends StatelessWidget {
                         Container(
                           padding: const EdgeInsets.symmetric(
                               horizontal: 8, vertical: 3),
-                          decoration: BoxDecoration(
+                          decoration: WBBoxDecoration(world: WBWorld.energie, 
                               color: _kAmber.withValues(alpha: 0.15),
                               borderRadius: BorderRadius.circular(10)),
                           child: Text(_kTraditionLabels[tradition] ?? tradition,
@@ -1513,7 +1513,7 @@ class _RitualDetailSheet extends StatelessWidget {
       minChildSize: 0.5,
       maxChildSize: 0.95,
       builder: (_, scrollCtrl) => Container(
-        decoration: const BoxDecoration(
+        decoration: const WBBoxDecoration(world: WBWorld.energie, 
           color: _kDarkBg,
           borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
         ),
@@ -1523,7 +1523,7 @@ class _RitualDetailSheet extends StatelessWidget {
               margin: const EdgeInsets.only(top: 8),
               width: 40,
               height: 4,
-              decoration: BoxDecoration(
+              decoration: WBBoxDecoration(world: WBWorld.energie, 
                   color: Colors.white24,
                   borderRadius: BorderRadius.circular(2)),
             ),

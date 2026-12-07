@@ -2,6 +2,7 @@
 /// 2026-06-07: Liste/Graph-Toggle (Phase B der Verflechtungs-Konsolidierung).
 library;
 
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -194,7 +195,7 @@ class _OcNetworkCardState extends State<OcNetworkCard> {
       borderRadius: BorderRadius.circular(6),
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-        decoration: BoxDecoration(
+        decoration: WBBoxDecoration(world: WBWorld.materie, 
           color: active
               ? _accent.withValues(alpha: 0.22)
               : Colors.white.withValues(alpha: 0.04),
@@ -230,7 +231,7 @@ class _OcNetworkCardState extends State<OcNetworkCard> {
         borderRadius: BorderRadius.circular(10),
         child: Container(
           padding: const EdgeInsets.all(12),
-          decoration: BoxDecoration(
+          decoration: WBBoxDecoration(world: WBWorld.materie, 
               color: Colors.white.withValues(alpha: 0.03),
               borderRadius: BorderRadius.circular(10),
               border: Border.all(color: _accent.withValues(alpha: 0.22))),
@@ -252,7 +253,7 @@ class _OcNetworkCardState extends State<OcNetworkCard> {
                 Container(
                     padding:
                         const EdgeInsets.symmetric(horizontal: 5, vertical: 2),
-                    decoration: BoxDecoration(
+                    decoration: WBBoxDecoration(world: WBWorld.materie, 
                         color: _accent.withValues(alpha: 0.16),
                         borderRadius: BorderRadius.circular(4)),
                     child: Text(o.position,

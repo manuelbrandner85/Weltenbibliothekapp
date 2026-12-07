@@ -8,6 +8,7 @@
 /// - Performance-optimiert
 library;
 
+import 'package:weltenbibliothek/widgets/wb/wb_satellite_map.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:flutter_map_marker_cluster/flutter_map_marker_cluster.dart';
@@ -33,28 +34,10 @@ class MapClusteringHelper {
 
         // Cluster-Builder: Zeigt Anzahl der Marker
         builder: (context, markers) {
-          return Container(
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(20),
-              color: clusterColor ?? Colors.blue.withValues(alpha: 0.8),
-              boxShadow: [
-                BoxShadow(
-                  color: Colors.black.withValues(alpha: 0.3),
-                  blurRadius: 8,
-                  spreadRadius: 1,
-                ),
-              ],
-            ),
-            child: Center(
-              child: Text(
-                markers.length.toString(),
-                style: TextStyle(
-                  color: textColor ?? Colors.white,
-                  fontWeight: FontWeight.bold,
-                  fontSize: 16,
-                ),
-              ),
-            ),
+          return WBMapPin(
+            color: clusterColor ?? Colors.blue,
+            text: markers.length.toString(),
+            textColor: textColor,
           );
         },
 

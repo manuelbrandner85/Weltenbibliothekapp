@@ -12,6 +12,7 @@
 // Quellen (unveraendert): Wikidata P361/P463/P108/P39/P127/P749/P159,
 //   LittleSis, DBpedia. Hard cap: 50 Nodes.
 
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:async';
 import 'package:flutter/foundation.dart' show kDebugMode, debugPrint;
 import 'package:flutter/material.dart';
@@ -445,7 +446,7 @@ class _ConspiracyNetworkScreenState extends State<ConspiracyNetworkScreen> {
       context: context,
       backgroundColor: _kSurface,
       isScrollControlled: true,
-      shape: const RoundedRectangleBorder(
+      shape: const WBSlabShape(
         borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
       ),
       builder: (ctx) => DraggableScrollableSheet(
@@ -475,7 +476,7 @@ class _ConspiracyNetworkScreenState extends State<ConspiracyNetworkScreen> {
       context: context,
       backgroundColor: _kSurface,
       isScrollControlled: true,
-      shape: const RoundedRectangleBorder(
+      shape: const WBSlabShape(
         borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
       ),
       builder: (ctx) => _FilterSheet(
@@ -519,7 +520,7 @@ class _ConspiracyNetworkScreenState extends State<ConspiracyNetworkScreen> {
       context: context,
       backgroundColor: _kSurface,
       isScrollControlled: true,
-      shape: const RoundedRectangleBorder(
+      shape: const WBSlabShape(
         borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
       ),
       builder: (_) => _StatsSheet(
@@ -538,7 +539,7 @@ class _ConspiracyNetworkScreenState extends State<ConspiracyNetworkScreen> {
   @override
   Widget build(BuildContext context) {
     final hasFilter = _typeFilter.isNotEmpty || _propertyFilter.isNotEmpty;
-    return Scaffold(
+    return WBScaffold(world: WBWorld.materie, 
       backgroundColor: const Color(0xFF04080F),
       appBar: WBGlassAppBar(
         world: WBWorld.materie,
@@ -606,7 +607,7 @@ class _ConspiracyNetworkScreenState extends State<ConspiracyNetworkScreen> {
           prefixIcon: const Icon(Icons.search, color: _kAccent),
           filled: true,
           fillColor: _kSurface,
-          border: OutlineInputBorder(
+          border: WBInsetBorder(
             borderRadius: BorderRadius.circular(12),
             borderSide: BorderSide.none,
           ),
@@ -638,7 +639,7 @@ class _ConspiracyNetworkScreenState extends State<ConspiracyNetworkScreen> {
             child: AnimatedContainer(
               duration: const Duration(milliseconds: 200),
               padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 4),
-              decoration: BoxDecoration(
+              decoration: WBBoxDecoration(world: WBWorld.materie, 
                 color: active ? _kAccent : _kSurface,
                 borderRadius: BorderRadius.circular(20),
                 border: Border.all(color: active ? _kAccent : Colors.white12),
@@ -692,7 +693,7 @@ class _ConspiracyNetworkScreenState extends State<ConspiracyNetworkScreen> {
               }),
               child: Container(
                 padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-                decoration: BoxDecoration(
+                decoration: WBBoxDecoration(world: WBWorld.materie, 
                   color: Colors.white10,
                   borderRadius: BorderRadius.circular(20),
                 ),
@@ -948,7 +949,7 @@ class _GraphNode extends StatelessWidget {
       child: Container(
         width: width,
         height: height,
-        decoration: BoxDecoration(
+        decoration: WBBoxDecoration(world: WBWorld.materie, 
           color: _kSurface,
           borderRadius: BorderRadius.circular(20),
           border: Border.all(color: color, width: 1.2 + sizeRatio * 0.8),
@@ -1001,7 +1002,7 @@ class _ListCard extends StatelessWidget {
     return GestureDetector(
       onTap: onTap,
       child: Container(
-        decoration: BoxDecoration(
+        decoration: WBBoxDecoration(world: WBWorld.materie, 
           color: _kSurface,
           borderRadius: BorderRadius.circular(14),
           border: Border.all(color: color.withValues(alpha: 0.4)),
@@ -1034,7 +1035,7 @@ class _ListCard extends StatelessWidget {
                   Container(
                     padding:
                         const EdgeInsets.symmetric(horizontal: 5, vertical: 2),
-                    decoration: BoxDecoration(
+                    decoration: WBBoxDecoration(world: WBWorld.materie, 
                       color: color.withValues(alpha: 0.15),
                       borderRadius: BorderRadius.circular(8),
                     ),
@@ -1099,7 +1100,7 @@ class _GroupedListTile extends StatelessWidget {
       child: Container(
         margin: const EdgeInsets.only(bottom: 6),
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
-        decoration: BoxDecoration(
+        decoration: WBBoxDecoration(world: WBWorld.materie, 
           color: _kSurface,
           borderRadius: BorderRadius.circular(10),
           border: Border.all(color: color.withValues(alpha: 0.25)),
@@ -1202,7 +1203,7 @@ class _FilterSheetState extends State<_FilterSheet> {
             child: Container(
               width: 40,
               height: 4,
-              decoration: BoxDecoration(
+              decoration: WBBoxDecoration(world: WBWorld.materie, 
                 color: Colors.white24,
                 borderRadius: BorderRadius.circular(2),
               ),
@@ -1349,7 +1350,7 @@ class _StatsSheet extends StatelessWidget {
             child: Container(
               width: 40,
               height: 4,
-              decoration: BoxDecoration(
+              decoration: WBBoxDecoration(world: WBWorld.materie, 
                 color: Colors.white24,
                 borderRadius: BorderRadius.circular(2),
               ),
@@ -1447,7 +1448,7 @@ class _StatsSheet extends StatelessWidget {
                     Container(
                       padding: const EdgeInsets.symmetric(
                           horizontal: 6, vertical: 2),
-                      decoration: BoxDecoration(
+                      decoration: WBBoxDecoration(world: WBWorld.materie, 
                         color: _kAccent.withValues(alpha: 0.15),
                         borderRadius: BorderRadius.circular(6),
                       ),
@@ -1502,7 +1503,7 @@ class _StatTile extends StatelessWidget {
     return Expanded(
       child: Container(
         padding: const EdgeInsets.symmetric(vertical: 12),
-        decoration: BoxDecoration(
+        decoration: WBBoxDecoration(world: WBWorld.materie, 
           color: Colors.white.withValues(alpha: 0.05),
           borderRadius: BorderRadius.circular(10),
           border: Border.all(color: Colors.white12),
@@ -1563,7 +1564,7 @@ class _NodeDetailSheet extends StatelessWidget {
             child: Container(
               width: 40,
               height: 4,
-              decoration: BoxDecoration(
+              decoration: WBBoxDecoration(world: WBWorld.materie, 
                 color: Colors.white24,
                 borderRadius: BorderRadius.circular(2),
               ),
@@ -1596,7 +1597,7 @@ class _NodeDetailSheet extends StatelessWidget {
                     Container(
                       padding: const EdgeInsets.symmetric(
                           horizontal: 6, vertical: 2),
-                      decoration: BoxDecoration(
+                      decoration: WBBoxDecoration(world: WBWorld.materie, 
                         color: color.withValues(alpha: 0.15),
                         borderRadius: BorderRadius.circular(4),
                       ),
@@ -1763,7 +1764,7 @@ class _StatPill extends StatelessWidget {
     return Expanded(
       child: Container(
         padding: const EdgeInsets.symmetric(vertical: 8),
-        decoration: BoxDecoration(
+        decoration: WBBoxDecoration(world: WBWorld.materie, 
           color: Colors.white.withValues(alpha: 0.04),
           borderRadius: BorderRadius.circular(8),
           border: Border.all(color: Colors.white10),

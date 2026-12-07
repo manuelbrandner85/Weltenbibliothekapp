@@ -13,6 +13,7 @@ library;
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:flutter/material.dart';
 import 'wb/wb_emoji_icon.dart';
+import 'wb/wb_remote_picture.dart';
 
 class WbActionTile extends StatelessWidget {
   /// Leading glyph as an emoji string. Provide either [emoji] or [icon].
@@ -20,6 +21,9 @@ class WbActionTile extends StatelessWidget {
 
   /// Leading glyph as a Material icon. Provide either [emoji] or [icon].
   final IconData? icon;
+
+  /// Photo asset; replaces the glyph.
+  final String? photo;
 
   final String title;
   final String subtitle;
@@ -38,6 +42,7 @@ class WbActionTile extends StatelessWidget {
     super.key,
     this.emoji,
     this.icon,
+    this.photo,
     required this.title,
     required this.subtitle,
     required this.onTap,
@@ -124,6 +129,29 @@ class WbActionTile extends StatelessWidget {
   }
 
   Widget _leading(bool featured) {
+    final photo = this.photo;
+    if (photo == null) return _glyph(featured);
+    return SizedBox(
+      width: 64,
+      height: 64,
+      child: DecoratedBox(
+        position: DecorationPosition.foreground,
+        decoration: const WBFrameDecoration(null, radius: 12),
+        child: ClipRRect(
+          borderRadius: BorderRadius.circular(12),
+          child: WBRemotePicture(
+            photo,
+            width: 64,
+            height: 64,
+            fit: BoxFit.cover,
+            fallback: _glyph(featured),
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _glyph(bool featured) {
     final double box = featured ? 52 : 46;
     return Container(
       width: box,

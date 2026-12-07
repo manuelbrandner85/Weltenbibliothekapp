@@ -92,7 +92,7 @@ class _AccountRequestsSheetState extends State<_AccountRequestsSheet> {
       maxChildSize: 0.95,
       expand: false,
       builder: (ctx, scroll) => Container(
-        decoration: const BoxDecoration(
+        decoration: const WBBoxDecoration(
           color: Color(0xFF0B0817),
           borderRadius: BorderRadius.vertical(top: Radius.circular(22)),
         ),
@@ -102,7 +102,7 @@ class _AccountRequestsSheetState extends State<_AccountRequestsSheet> {
             Container(
               width: 40,
               height: 4,
-              decoration: BoxDecoration(
+              decoration: WBBoxDecoration(
                 color: Colors.white24,
                 borderRadius: BorderRadius.circular(2),
               ),

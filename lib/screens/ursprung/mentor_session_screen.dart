@@ -494,7 +494,7 @@ class _MentorSessionScreenState extends State<MentorSessionScreen>
   Future<void> _confirmClearHistory() async {
     final ok = await showDialog<bool>(
       context: context,
-      builder: (ctx) => AlertDialog(
+      builder: (ctx) => WBAlertDialog(
         backgroundColor: const Color(0xFF14141F),
         title: const Text('Verlauf loeschen?',
             style: TextStyle(color: Colors.white, fontSize: 16)),
@@ -778,7 +778,7 @@ class _MentorSessionScreenState extends State<MentorSessionScreen>
                   horizontal: 14,
                   vertical: 10,
                 ),
-                border: OutlineInputBorder(
+                border: WBInsetBorder(
                   borderRadius: BorderRadius.circular(20),
                   borderSide: BorderSide.none,
                 ),

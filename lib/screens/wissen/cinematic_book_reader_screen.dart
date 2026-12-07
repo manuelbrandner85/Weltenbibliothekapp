@@ -302,17 +302,17 @@ class _CinematicBookReaderScreenState extends State<CinematicBookReaderScreen>
                         ),
                         filled: true,
                         fillColor: Colors.white.withValues(alpha: 0.06),
-                        border: OutlineInputBorder(
+                        border: WBInsetBorder(
                           borderRadius: BorderRadius.circular(12),
                           borderSide: BorderSide(
                             color: _palette.primary.withValues(alpha: 0.4),
                           ),
                         ),
-                        focusedBorder: OutlineInputBorder(
+                        focusedBorder: WBInsetBorder(
                           borderRadius: BorderRadius.circular(12),
                           borderSide: BorderSide(color: _palette.primary),
                         ),
-                        enabledBorder: OutlineInputBorder(
+                        enabledBorder: WBInsetBorder(
                           borderRadius: BorderRadius.circular(12),
                           borderSide: BorderSide(
                             color: _palette.primary.withValues(alpha: 0.3),
@@ -339,7 +339,7 @@ class _CinematicBookReaderScreenState extends State<CinematicBookReaderScreen>
                               backgroundColor: _palette.primary,
                               foregroundColor: Colors.white,
                               padding: const EdgeInsets.symmetric(vertical: 14),
-                              shape: RoundedRectangleBorder(
+                              shape: WBSlabShape(
                                 borderRadius: BorderRadius.circular(12),
                               ),
                             ),
@@ -464,7 +464,7 @@ class _CinematicBookReaderScreenState extends State<CinematicBookReaderScreen>
         children: [
           // World-tinted background gradient
           Container(
-            decoration: BoxDecoration(
+            decoration: WBBoxDecoration(
               gradient: RadialGradient(
                 center: Alignment.topCenter,
                 radius: 1.4,
@@ -677,7 +677,7 @@ class _CinematicBookReaderScreenState extends State<CinematicBookReaderScreen>
     return Container(
       width: 220,
       height: 320,
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(
         borderRadius: BorderRadius.circular(10),
         boxShadow: [
           BoxShadow(
@@ -769,7 +769,7 @@ class _CinematicBookReaderScreenState extends State<CinematicBookReaderScreen>
           onTap: _startReading,
           child: Container(
             padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 16),
-            decoration: BoxDecoration(
+            decoration: WBBoxDecoration(
               gradient: LinearGradient(
                 colors: [
                   _palette.primary,
@@ -1547,7 +1547,7 @@ class _QuoteCardsOverlayState extends State<_QuoteCardsOverlay> {
         children: [
           Positioned.fill(
             child: Container(
-              decoration: BoxDecoration(
+              decoration: WBBoxDecoration(
                 gradient: RadialGradient(
                   center: Alignment.center,
                   radius: 1.2,
@@ -1699,7 +1699,7 @@ class _QuoteCardsOverlayState extends State<_QuoteCardsOverlay> {
                         margin: const EdgeInsets.symmetric(horizontal: 3),
                         width: active ? 22 : 6,
                         height: 6,
-                        decoration: BoxDecoration(
+                        decoration: WBBoxDecoration(
                           color: active
                               ? p.primary
                               : Colors.white.withValues(alpha: 0.2),

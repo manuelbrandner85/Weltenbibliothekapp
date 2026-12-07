@@ -56,7 +56,7 @@ class _PushPreferencesScreenState extends State<PushPreferencesScreen> {
         children: [
           const Positioned.fill(
             child: DecoratedBox(
-              decoration: BoxDecoration(
+              decoration: WBBoxDecoration(
                 gradient: LinearGradient(
                   begin: Alignment.topCenter,
                   end: Alignment.bottomCenter,
@@ -172,7 +172,7 @@ class _PushPreferencesScreenState extends State<PushPreferencesScreen> {
   Widget _buildMasterCard() {
     return Container(
       padding: const EdgeInsets.all(WbDesign.space16),
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(
         gradient: WbDesign.updateAccent,
         borderRadius: BorderRadius.circular(WbDesign.radiusLarge),
         boxShadow: [
@@ -188,7 +188,7 @@ class _PushPreferencesScreenState extends State<PushPreferencesScreen> {
           Container(
             width: 52,
             height: 52,
-            decoration: BoxDecoration(
+            decoration: WBBoxDecoration(
               color: Colors.white.withValues(alpha: 0.2),
               borderRadius: BorderRadius.circular(WbDesign.radiusMedium),
             ),

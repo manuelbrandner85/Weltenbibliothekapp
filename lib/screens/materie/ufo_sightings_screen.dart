@@ -231,9 +231,9 @@ class _UfoSightingsScreenState extends State<UfoSightingsScreen>
     await showDialog<void>(
       context: context,
       builder: (ctx) => StatefulBuilder(
-        builder: (ctx, setDlgState) => AlertDialog(
+        builder: (ctx, setDlgState) => WBAlertDialog(
           backgroundColor: _kSurface,
-          shape: RoundedRectangleBorder(
+          shape: WBSlabShape(
             borderRadius: BorderRadius.circular(16),
             side: const BorderSide(color: _kBorder),
           ),
@@ -266,7 +266,7 @@ class _UfoSightingsScreenState extends State<UfoSightingsScreen>
               style: ElevatedButton.styleFrom(
                 backgroundColor: _kAccent,
                 foregroundColor: Colors.white,
-                shape: RoundedRectangleBorder(
+                shape: WBSlabShape(
                     borderRadius: BorderRadius.circular(10)),
               ),
               onPressed: submitting
@@ -331,15 +331,15 @@ class _UfoSightingsScreenState extends State<UfoSightingsScreen>
         prefixIcon: Icon(icon, color: _kAccent, size: 18),
         filled: true,
         fillColor: _kSurfaceAlt,
-        border: OutlineInputBorder(
+        border: WBInsetBorder(
           borderRadius: BorderRadius.circular(10),
           borderSide: const BorderSide(color: _kBorder),
         ),
-        enabledBorder: OutlineInputBorder(
+        enabledBorder: WBInsetBorder(
           borderRadius: BorderRadius.circular(10),
           borderSide: const BorderSide(color: _kBorder),
         ),
-        focusedBorder: OutlineInputBorder(
+        focusedBorder: WBInsetBorder(
           borderRadius: BorderRadius.circular(10),
           borderSide: const BorderSide(color: _kAccent, width: 1.5),
         ),
@@ -364,7 +364,7 @@ class _UfoSightingsScreenState extends State<UfoSightingsScreen>
           children: [
             Container(
               padding: const EdgeInsets.all(6),
-              decoration: BoxDecoration(
+              decoration: WBBoxDecoration(world: WBWorld.materie, 
                 color: _kAccent.withAlpha(30),
                 borderRadius: BorderRadius.circular(8),
               ),
@@ -525,7 +525,7 @@ class _UfoSightingsScreenState extends State<UfoSightingsScreen>
               children: [
                 Container(
                   padding: const EdgeInsets.all(8),
-                  decoration: BoxDecoration(
+                  decoration: WBBoxDecoration(world: WBWorld.materie, 
                     color: _kAccent.withAlpha(25),
                     borderRadius: BorderRadius.circular(10),
                   ),
@@ -721,13 +721,13 @@ class _UfoSightingsScreenState extends State<UfoSightingsScreen>
           fillColor: _kSurface,
           contentPadding:
               const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
-          border: OutlineInputBorder(
+          border: WBInsetBorder(
               borderRadius: BorderRadius.circular(10),
               borderSide: const BorderSide(color: _kBorder)),
-          enabledBorder: OutlineInputBorder(
+          enabledBorder: WBInsetBorder(
               borderRadius: BorderRadius.circular(10),
               borderSide: const BorderSide(color: _kBorder)),
-          focusedBorder: OutlineInputBorder(
+          focusedBorder: WBInsetBorder(
               borderRadius: BorderRadius.circular(10),
               borderSide: const BorderSide(color: _kAccent, width: 1.5)),
         ),
@@ -976,7 +976,7 @@ class _UfoSightingsScreenState extends State<UfoSightingsScreen>
                 backgroundColor: _kAccent,
                 foregroundColor: Colors.white,
                 padding: const EdgeInsets.symmetric(vertical: 13),
-                shape: RoundedRectangleBorder(
+                shape: WBSlabShape(
                     borderRadius: BorderRadius.circular(10)),
               ),
               icon: _loadingRadar
@@ -1018,13 +1018,13 @@ class _UfoSightingsScreenState extends State<UfoSightingsScreen>
             prefixIcon: Icon(icon, color: _kAccent, size: 16),
             filled: true,
             fillColor: _kSurface,
-            border: OutlineInputBorder(
+            border: WBInsetBorder(
                 borderRadius: BorderRadius.circular(10),
                 borderSide: const BorderSide(color: _kBorder)),
-            enabledBorder: OutlineInputBorder(
+            enabledBorder: WBInsetBorder(
                 borderRadius: BorderRadius.circular(10),
                 borderSide: const BorderSide(color: _kBorder)),
-            focusedBorder: OutlineInputBorder(
+            focusedBorder: WBInsetBorder(
                 borderRadius: BorderRadius.circular(10),
                 borderSide: const BorderSide(color: _kAccent, width: 1.5)),
             contentPadding:

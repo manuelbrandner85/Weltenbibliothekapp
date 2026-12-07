@@ -38,7 +38,7 @@ class TelegramChannelsWidget extends StatelessWidget {
               children: [
                 Container(
                   padding: const EdgeInsets.all(12),
-                  decoration: BoxDecoration(
+                  decoration: WBBoxDecoration(
                     color: Colors.cyan.withValues(alpha: 0.2),
                     borderRadius: BorderRadius.circular(12),
                   ),
@@ -111,7 +111,7 @@ class TelegramChannelsWidget extends StatelessWidget {
       leading: Container(
         width: 48,
         height: 48,
-        decoration: BoxDecoration(
+        decoration: WBBoxDecoration(
           color: _getTypeColor(type).withValues(alpha: 0.2),
           borderRadius: BorderRadius.circular(12),
         ),

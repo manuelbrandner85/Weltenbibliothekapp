@@ -146,7 +146,7 @@ class _ModuleAccessSheetState extends State<_ModuleAccessSheet>
     final label = isGranted ? 'freischalten' : 'sperren';
     final confirmed = await showDialog<bool>(
       context: context,
-      builder: (ctx) => AlertDialog(
+      builder: (ctx) => WBAlertDialog(
         backgroundColor: const Color(0xFF1A1A30),
         title: Text(
           'Alle Module ${isGranted ? "freischalten" : "sperren"}?',
@@ -356,7 +356,7 @@ class _ModuleAccessSheetState extends State<_ModuleAccessSheet>
                     strokeWidth: 2, color: Colors.white38))
             : PopupMenuButton<String>(
                 color: const Color(0xFF1A1A30),
-                shape: RoundedRectangleBorder(
+                shape: WBSlabShape(
                     borderRadius: BorderRadius.circular(12)),
                 tooltip: 'Zugang steuern',
                 itemBuilder: (_) => [
@@ -409,7 +409,7 @@ class _ModuleAccessSheetState extends State<_ModuleAccessSheet>
                 child: Container(
                   padding:
                       const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-                  decoration: BoxDecoration(
+                  decoration: WBBoxDecoration(
                     color: Colors.white.withValues(alpha: 0.06),
                     borderRadius: BorderRadius.circular(8),
                   ),
@@ -436,7 +436,7 @@ class _ModuleAccessSheetState extends State<_ModuleAccessSheet>
             child: Container(
               width: 40,
               height: 4,
-              decoration: BoxDecoration(
+              decoration: WBBoxDecoration(
                 color: Colors.white24,
                 borderRadius: BorderRadius.circular(2),
               ),

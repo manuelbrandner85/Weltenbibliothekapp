@@ -151,7 +151,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                           margin: const EdgeInsets.symmetric(horizontal: 4),
                           height: 8,
                           width: _currentPage == index ? 24 : 8,
-                          decoration: BoxDecoration(
+                          decoration: WBBoxDecoration(
                             color: _currentPage == index
                                 ? Colors.white
                                 : Colors.white.withValues(alpha: 0.4),

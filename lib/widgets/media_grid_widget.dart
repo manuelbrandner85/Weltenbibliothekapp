@@ -37,7 +37,7 @@ class MediaGridWidget extends StatelessWidget {
         // Header
         Container(
           padding: const EdgeInsets.all(16),
-          decoration: BoxDecoration(
+          decoration: WBBoxDecoration(
             gradient: LinearGradient(
               colors: [
                 Colors.purple.withValues(alpha: 0.3),
@@ -270,7 +270,7 @@ class MediaGridWidget extends StatelessWidget {
   ) {
     showDialog(
       context: context,
-      builder: (context) => AlertDialog(
+      builder: (context) => WBAlertDialog(
         backgroundColor: const Color(0xFF1A1A2E),
         title: Row(
           children: [

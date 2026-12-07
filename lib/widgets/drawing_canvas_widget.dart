@@ -323,7 +323,7 @@ class _DrawingCanvasWidgetState extends State<DrawingCanvasWidget> {
                 backgroundColor: const Color(0xFF4CAF50),
                 foregroundColor: Colors.white,
                 padding: const EdgeInsets.symmetric(vertical: 16),
-                shape: RoundedRectangleBorder(
+                shape: WBSlabShape(
                   borderRadius: BorderRadius.circular(12),
                 ),
               ),

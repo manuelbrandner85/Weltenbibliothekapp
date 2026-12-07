@@ -1,3 +1,4 @@
+import 'package:weltenbibliothek/widgets/wb/wb_satellite_map.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/foundation.dart' show kDebugMode, debugPrint;
@@ -154,7 +155,7 @@ class _GeopolitikMapScreenState extends State<GeopolitikMapScreen>
     showModalBottomSheet(
       context: context,
       backgroundColor: _surface,
-      shape: const RoundedRectangleBorder(
+      shape: const WBSlabShape(
         borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
       ),
       builder: (_) => Padding(
@@ -239,7 +240,7 @@ class _GeopolitikMapScreenState extends State<GeopolitikMapScreen>
                   style: ElevatedButton.styleFrom(
                     backgroundColor: Colors.orange,
                     foregroundColor: Colors.black,
-                    shape: RoundedRectangleBorder(
+                    shape: WBSlabShape(
                         borderRadius: BorderRadius.circular(12)),
                   ),
                 ),
@@ -259,7 +260,7 @@ class _GeopolitikMapScreenState extends State<GeopolitikMapScreen>
     showModalBottomSheet(
       context: context,
       backgroundColor: _surface,
-      shape: const RoundedRectangleBorder(
+      shape: const WBSlabShape(
         borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
       ),
       builder: (_) => Padding(
@@ -337,7 +338,7 @@ class _GeopolitikMapScreenState extends State<GeopolitikMapScreen>
                 style: ElevatedButton.styleFrom(
                   backgroundColor: _accentRed,
                   foregroundColor: Colors.white,
-                  shape: RoundedRectangleBorder(
+                  shape: WBSlabShape(
                       borderRadius: BorderRadius.circular(12)),
                 ),
               ),
@@ -372,9 +373,9 @@ class _GeopolitikMapScreenState extends State<GeopolitikMapScreen>
 
     showDialog(
       context: context,
-      builder: (ctx) => AlertDialog(
+      builder: (ctx) => WBAlertDialog(
         backgroundColor: const Color(0xFF1A1A2E),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+        shape: WBSlabShape(borderRadius: BorderRadius.circular(20)),
         title: const Text('Geopolitisches Ereignis',
             style: TextStyle(color: _accentRed)),
         content: Column(
@@ -607,12 +608,7 @@ class _GeopolitikMapScreenState extends State<GeopolitikMapScreen>
             ),
             children: [
               // CartoDB Dark Matter – dunkle Karte passend zum Materie-Thema
-              TileLayer(
-                urlTemplate:
-                    'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png',
-                subdomains: const ['a', 'b', 'c', 'd'],
-                userAgentPackageName: 'com.myapp.mobile',
-              ),
+              ...wbSatelliteLayers(context),
               MarkerLayer(markers: eqMarkers),
               MarkerLayer(markers: conflictMarkers),
             ],
@@ -749,15 +745,15 @@ class _GeopolitikMapScreenState extends State<GeopolitikMapScreen>
           hintStyle: const TextStyle(color: Colors.white38, fontSize: 13),
           filled: true,
           fillColor: Colors.white.withValues(alpha: 0.05),
-          border: OutlineInputBorder(
+          border: WBInsetBorder(
             borderRadius: BorderRadius.circular(12),
             borderSide: BorderSide(color: Colors.white.withValues(alpha: 0.08)),
           ),
-          enabledBorder: OutlineInputBorder(
+          enabledBorder: WBInsetBorder(
             borderRadius: BorderRadius.circular(12),
             borderSide: BorderSide(color: Colors.white.withValues(alpha: 0.08)),
           ),
-          focusedBorder: OutlineInputBorder(
+          focusedBorder: WBInsetBorder(
             borderRadius: BorderRadius.circular(12),
             borderSide: BorderSide(color: _accentRed.withValues(alpha: 0.5)),
           ),
@@ -844,7 +840,7 @@ class _GeopolitikMapScreenState extends State<GeopolitikMapScreen>
           Container(
             height: 14,
             width: double.infinity,
-            decoration: BoxDecoration(
+            decoration: WBBoxDecoration(world: WBWorld.materie, 
               color: Colors.white.withValues(alpha: 0.08),
               borderRadius: BorderRadius.circular(6),
             ),
@@ -853,7 +849,7 @@ class _GeopolitikMapScreenState extends State<GeopolitikMapScreen>
           Container(
             height: 14,
             width: 220,
-            decoration: BoxDecoration(
+            decoration: WBBoxDecoration(world: WBWorld.materie, 
               color: Colors.white.withValues(alpha: 0.06),
               borderRadius: BorderRadius.circular(6),
             ),
@@ -864,7 +860,7 @@ class _GeopolitikMapScreenState extends State<GeopolitikMapScreen>
               Container(
                 height: 10,
                 width: 100,
-                decoration: BoxDecoration(
+                decoration: WBBoxDecoration(world: WBWorld.materie, 
                   color: Colors.white.withValues(alpha: 0.05),
                   borderRadius: BorderRadius.circular(4),
                 ),
@@ -873,7 +869,7 @@ class _GeopolitikMapScreenState extends State<GeopolitikMapScreen>
               Container(
                 height: 24,
                 width: 70,
-                decoration: BoxDecoration(
+                decoration: WBBoxDecoration(world: WBWorld.materie, 
                   color: Colors.white.withValues(alpha: 0.05),
                   borderRadius: BorderRadius.circular(12),
                 ),
@@ -998,7 +994,7 @@ class _GeopolitikMapScreenState extends State<GeopolitikMapScreen>
                     Container(
                       padding: const EdgeInsets.symmetric(
                           horizontal: 8, vertical: 3),
-                      decoration: BoxDecoration(
+                      decoration: WBBoxDecoration(world: WBWorld.materie, 
                         color: Colors.white.withValues(alpha: 0.06),
                         borderRadius: BorderRadius.circular(8),
                       ),

@@ -2,6 +2,7 @@
 /// Shows install prompt for Progressive Web App
 library;
 
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/foundation.dart' show kIsWeb;
 import '../services/haptic_feedback_service.dart';
@@ -99,9 +100,9 @@ class _PWAInstallPromptState extends State<PWAInstallPrompt>
     if (mounted) {
       showDialog(
         context: context,
-        builder: (context) => AlertDialog(
+        builder: (context) => WBAlertDialog(
           backgroundColor: const Color(0xFF1A1A2E),
-          shape: RoundedRectangleBorder(
+          shape: WBSlabShape(
             borderRadius: BorderRadius.circular(20),
           ),
           title: const Row(
@@ -233,7 +234,7 @@ class _PWAInstallPromptState extends State<PWAInstallPrompt>
           borderRadius: BorderRadius.circular(16),
           child: Container(
             padding: const EdgeInsets.all(16),
-            decoration: BoxDecoration(
+            decoration: WBBoxDecoration(
               gradient: const LinearGradient(
                 colors: [
                   Color(0xFF667eea),

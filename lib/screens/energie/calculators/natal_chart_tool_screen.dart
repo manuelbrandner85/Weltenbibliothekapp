@@ -65,7 +65,7 @@ class _NatalChartToolScreenState extends State<NatalChartToolScreen>
       backgroundColor: _kDarkBg,
       appBar: AppBar(
         flexibleSpace: Container(
-          decoration: const BoxDecoration(
+          decoration: const WBBoxDecoration(world: WBWorld.energie, 
             gradient: LinearGradient(
               colors: [Color(0xFF1A237E), Color(0xFF0D0D3A)],
               begin: Alignment.centerLeft,
@@ -475,11 +475,11 @@ class _NewChartTabState extends State<_NewChartTab> {
         hintStyle: const TextStyle(color: Colors.white38),
         filled: true,
         fillColor: _kCardBg,
-        enabledBorder: OutlineInputBorder(
+        enabledBorder: WBInsetBorder(
           borderRadius: BorderRadius.circular(10),
           borderSide: const BorderSide(color: _kBorder),
         ),
-        focusedBorder: OutlineInputBorder(
+        focusedBorder: WBInsetBorder(
           borderRadius: BorderRadius.circular(10),
           borderSide: const BorderSide(color: _kIndigo),
         ),
@@ -846,7 +846,7 @@ class _HistoryCard extends StatelessWidget {
   void _confirmDelete(BuildContext context) {
     showDialog<void>(
       context: context,
-      builder: (ctx) => AlertDialog(
+      builder: (ctx) => WBAlertDialog(
         backgroundColor: _kCardBg,
         title: const Text(
           'Chart löschen?',
@@ -943,7 +943,7 @@ class _ChartDetailView extends StatelessWidget {
     }
 
     return Container(
-      decoration: const BoxDecoration(
+      decoration: const WBBoxDecoration(world: WBWorld.energie, 
         color: _kDarkBg,
         borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
       ),
@@ -955,7 +955,7 @@ class _ChartDetailView extends StatelessWidget {
             child: Container(
               width: 40,
               height: 4,
-              decoration: BoxDecoration(
+              decoration: WBBoxDecoration(world: WBWorld.energie, 
                 color: Colors.white24,
                 borderRadius: BorderRadius.circular(2),
               ),
@@ -1218,7 +1218,7 @@ class _LexiconCard extends StatelessWidget {
                                 horizontal: 8,
                                 vertical: 3,
                               ),
-                              decoration: BoxDecoration(
+                              decoration: WBBoxDecoration(world: WBWorld.energie, 
                                 color: _kIndigo.withValues(alpha: 0.12),
                                 borderRadius: BorderRadius.circular(10),
                               ),
@@ -1254,7 +1254,7 @@ class _LexiconCard extends StatelessWidget {
         minChildSize: 0.4,
         maxChildSize: 0.95,
         builder: (_, ctrl) => Container(
-          decoration: const BoxDecoration(
+          decoration: const WBBoxDecoration(world: WBWorld.energie, 
             color: _kDarkBg,
             borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
           ),
@@ -1266,7 +1266,7 @@ class _LexiconCard extends StatelessWidget {
                 child: Container(
                   width: 40,
                   height: 4,
-                  decoration: BoxDecoration(
+                  decoration: WBBoxDecoration(world: WBWorld.energie, 
                     color: Colors.white24,
                     borderRadius: BorderRadius.circular(2),
                   ),
@@ -1489,7 +1489,7 @@ class _TransitTodayTab extends StatelessWidget {
           return Container(
             margin: const EdgeInsets.only(bottom: 14),
             padding: const EdgeInsets.all(14),
-            decoration: BoxDecoration(
+            decoration: WBBoxDecoration(world: WBWorld.energie, 
               gradient: const LinearGradient(
                 colors: [Color(0xFF1A237E), Color(0xFF7C4DFF)],
               ),

@@ -328,7 +328,7 @@ class _AstrologyCalculatorScreenState extends State<AstrologyCalculatorScreen> {
         title: '♈ Astrologie-Rechner',
       ),
       body: Container(
-        decoration: const BoxDecoration(
+        decoration: const WBBoxDecoration(world: WBWorld.energie, 
           gradient: LinearGradient(
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,

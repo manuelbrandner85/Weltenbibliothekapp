@@ -1,3 +1,4 @@
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'dart:math' as math;
@@ -321,7 +322,7 @@ class _SmoothExpandableCardState extends State<SmoothExpandableCard>
     return AnimatedContainer(
       duration: const Duration(milliseconds: 300),
       margin: const EdgeInsets.symmetric(vertical: 8),
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(
         color: widget.backgroundColor,
         borderRadius: BorderRadius.circular(16),
         boxShadow: [
@@ -492,7 +493,7 @@ class _LoadingSkeletonState extends State<LoadingSkeleton>
         return Container(
           width: widget.width,
           height: widget.height,
-          decoration: BoxDecoration(
+          decoration: WBBoxDecoration(
             borderRadius: widget.borderRadius ?? BorderRadius.circular(8),
             gradient: LinearGradient(
               begin: Alignment(-1.0 - _controller.value * 2, 0),

@@ -63,7 +63,7 @@ class _DailyChallengesScreenState extends State<DailyChallengesScreen>
         children: [
           const Positioned.fill(
             child: DecoratedBox(
-              decoration: BoxDecoration(
+              decoration: WBBoxDecoration(
                 gradient: LinearGradient(
                   begin: Alignment.topCenter,
                   end: Alignment.bottomCenter,
@@ -121,7 +121,7 @@ class _DailyChallengesScreenState extends State<DailyChallengesScreen>
     return Container(
       margin: const EdgeInsets.all(16),
       padding: const EdgeInsets.all(24),
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(
         gradient: LinearGradient(
           colors: [
             Colors.purple.shade700,
@@ -287,7 +287,7 @@ class _DailyChallengesScreenState extends State<DailyChallengesScreen>
                 // Category Icon
                 Container(
                   padding: const EdgeInsets.all(12),
-                  decoration: BoxDecoration(
+                  decoration: WBBoxDecoration(
                     color: _getCategoryColor(challenge.category)
                         .withValues(alpha: 0.2),
                     borderRadius: BorderRadius.circular(12),

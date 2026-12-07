@@ -83,7 +83,7 @@ class _EnhancedProfileScreenState extends State<EnhancedProfileScreen> {
                 ),
               ),
               background: Container(
-                decoration: BoxDecoration(
+                decoration: WBBoxDecoration(
                   gradient: LinearGradient(
                     colors: [
                       EnhancedAppThemes.energieGradientStart, // 🎨 NEW
@@ -159,7 +159,7 @@ class _EnhancedProfileScreenState extends State<EnhancedProfileScreen> {
     return Container(
       margin: const EdgeInsets.all(16),
       padding: const EdgeInsets.all(24),
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(
         gradient: LinearGradient(
           colors: [
             Colors.amber.shade700,
@@ -177,7 +177,7 @@ class _EnhancedProfileScreenState extends State<EnhancedProfileScreen> {
           // Level Badge
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
-            decoration: BoxDecoration(
+            decoration: WBBoxDecoration(
               color: Colors.white.withValues(alpha: 0.2),
               borderRadius: BorderRadius.circular(30),
             ),
@@ -251,7 +251,7 @@ class _EnhancedProfileScreenState extends State<EnhancedProfileScreen> {
           // Total XP
           Container(
             padding: const EdgeInsets.all(12),
-            decoration: BoxDecoration(
+            decoration: WBBoxDecoration(
               color: Colors.white.withValues(alpha: 0.2),
               borderRadius: BorderRadius.circular(12),
             ),
@@ -429,7 +429,7 @@ class _EnhancedProfileScreenState extends State<EnhancedProfileScreen> {
           // Icon
           Container(
             padding: const EdgeInsets.all(12),
-            decoration: BoxDecoration(
+            decoration: WBBoxDecoration(
               color: _getRarityColor(achievement.rarity).withValues(alpha: 0.2),
               borderRadius: BorderRadius.circular(12),
             ),
@@ -466,7 +466,7 @@ class _EnhancedProfileScreenState extends State<EnhancedProfileScreen> {
           // XP
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-            decoration: BoxDecoration(
+            decoration: WBBoxDecoration(
               color: Colors.amber.withValues(alpha: 0.2),
               borderRadius: BorderRadius.circular(20),
             ),
@@ -527,7 +527,7 @@ class _EnhancedProfileScreenState extends State<EnhancedProfileScreen> {
       width: 100,
       margin: const EdgeInsets.only(right: 12),
       padding: const EdgeInsets.all(12),
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(
         gradient: LinearGradient(
           colors: [
             Colors.purple.shade700,
@@ -584,7 +584,7 @@ class _EnhancedProfileScreenState extends State<EnhancedProfileScreen> {
           Container(
             height: 200,
             padding: const EdgeInsets.all(20),
-            decoration: BoxDecoration(
+            decoration: WBBoxDecoration(
               color: const Color(0xFF1D1E33),
               borderRadius: BorderRadius.circular(16),
             ),

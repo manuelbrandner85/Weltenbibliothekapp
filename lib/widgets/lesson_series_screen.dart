@@ -87,7 +87,7 @@ class _LessonSeriesScreenState extends State<LessonSeriesScreen> {
       context: context,
       isScrollControlled: true,
       backgroundColor: _surface,
-      shape: const RoundedRectangleBorder(
+      shape: const WBSlabShape(
         borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
       ),
       builder: (_) => _EntryDetailSheet(
@@ -111,7 +111,7 @@ class _LessonSeriesScreenState extends State<LessonSeriesScreen> {
         : _completed.length / widget.entries.length;
     return WBScaffold(
       backgroundColor: _bg,
-      appBar: AppBar(
+      appBar: AppBar(flexibleSpace: const WBAppBarWall(), 
         backgroundColor: widget.accent.withValues(alpha: 0.9),
         title: Row(
           children: [
@@ -307,7 +307,7 @@ class _EntryDetailSheet extends StatelessWidget {
               child: Container(
                 width: 40,
                 height: 4,
-                decoration: BoxDecoration(
+                decoration: WBBoxDecoration(
                   color: Colors.white24,
                   borderRadius: BorderRadius.circular(2),
                 ),
@@ -322,7 +322,7 @@ class _EntryDetailSheet extends StatelessWidget {
               child: Container(
                 padding:
                     const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-                decoration: BoxDecoration(
+                decoration: WBBoxDecoration(
                   color: accent.withValues(alpha: 0.2),
                   borderRadius: BorderRadius.circular(10),
                 ),

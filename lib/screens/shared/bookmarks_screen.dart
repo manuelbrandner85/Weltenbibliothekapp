@@ -182,7 +182,7 @@ class _BookmarksScreenState extends State<BookmarksScreen> {
         children: [
           const Positioned.fill(
             child: DecoratedBox(
-              decoration: BoxDecoration(
+              decoration: WBBoxDecoration(
                 gradient: LinearGradient(
                   begin: Alignment.topCenter,
                   end: Alignment.bottomCenter,
@@ -215,7 +215,7 @@ class _BookmarksScreenState extends State<BookmarksScreen> {
                             },
                           )
                         : null,
-                    border: OutlineInputBorder(
+                    border: WBInsetBorder(
                       borderRadius: BorderRadius.circular(12),
                     ),
                     filled: true,
@@ -365,7 +365,7 @@ class _BookmarksScreenState extends State<BookmarksScreen> {
                       horizontal: 8,
                       vertical: 4,
                     ),
-                    decoration: BoxDecoration(
+                    decoration: WBBoxDecoration(
                       color: _getCategoryColor(bookmark.category),
                       borderRadius: BorderRadius.circular(4),
                     ),
@@ -458,7 +458,7 @@ class _BookmarksScreenState extends State<BookmarksScreen> {
 
     showDialog(
       context: context,
-      builder: (context) => AlertDialog(
+      builder: (context) => WBAlertDialog(
         title: const Text('📊 Bookmark Statistiken'),
         content: Column(
           mainAxisSize: MainAxisSize.min,

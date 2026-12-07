@@ -1,3 +1,4 @@
+import 'package:weltenbibliothek/widgets/wb/wb_photo_tile.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:async';
 import 'dart:math' as math;
@@ -505,7 +506,7 @@ class _EnergieHomeTabV5State extends State<EnergieHomeTabV5>
               children: [
                 Container(
                   padding: const EdgeInsets.all(12),
-                  decoration: BoxDecoration(
+                  decoration: WBBoxDecoration(world: WBWorld.energie, 
                     color: purple.withValues(alpha: 0.2),
                     borderRadius: BorderRadius.circular(14),
                   ),
@@ -586,7 +587,8 @@ class _EnergieHomeTabV5State extends State<EnergieHomeTabV5>
         Positioned.fill(
           child: WbAdaptiveBackdrop(
             fallbackImage: 'assets/backdrops/world_energie.webp',
-            videoAsset: 'assets/videos/world_energie_loop.mp4',
+            remoteStill: 'assets/worlds/wt_energie.webp',
+            videoAsset: 'assets/worlds/wt_load_energie.mp4',
             overlayColor: _bg.withValues(alpha: 0.5),
           ),
         ),
@@ -723,7 +725,7 @@ class _EnergieHomeTabV5State extends State<EnergieHomeTabV5>
               ),
               // Fade to bg
               Container(
-                decoration: BoxDecoration(
+                decoration: WBBoxDecoration(world: WBWorld.energie, 
                   gradient: LinearGradient(
                     begin: Alignment.topCenter,
                     end: Alignment.bottomCenter,
@@ -1414,7 +1416,7 @@ class _EnergieHomeTabV5State extends State<EnergieHomeTabV5>
                     horizontal: 8,
                     vertical: 3,
                   ),
-                  decoration: BoxDecoration(
+                  decoration: WBBoxDecoration(world: WBWorld.energie, 
                     color: Colors.orange.withValues(alpha: 0.15),
                     borderRadius: BorderRadius.circular(8),
                   ),
@@ -1458,7 +1460,7 @@ class _EnergieHomeTabV5State extends State<EnergieHomeTabV5>
       animation: _auraCtrl,
       builder: (_, __) => Container(
         height: height,
-        decoration: BoxDecoration(
+        decoration: WBBoxDecoration(world: WBWorld.energie, 
           color: _card.withValues(alpha: 0.5 + _auraCtrl.value * 0.2),
           borderRadius: BorderRadius.circular(16),
         ),
@@ -1563,7 +1565,7 @@ class _EnergieHomeTabV5State extends State<EnergieHomeTabV5>
                       horizontal: 14,
                       vertical: 9,
                     ),
-                    decoration: BoxDecoration(
+                    decoration: WBBoxDecoration(world: WBWorld.energie, 
                       gradient: const LinearGradient(
                         colors: [Color(0xFF6A1B9A), Color(0xFFAB47BC)],
                       ),
@@ -2109,11 +2111,7 @@ class _EnergieHomeTabV5State extends State<EnergieHomeTabV5>
         icon: Icons.self_improvement_rounded,
         label: 'Üben & Spirit',
         sub: 'Tools · Meditation · Chakras',
-        gradient: [
-          const Color(0xFF3E0D6B),
-          const Color(0xFF6A1B9A),
-          const Color(0xFFAB47BC),
-        ],
+        photo: 'assets/images/spirit/meditation.webp',
         badge: 0,
         onTap: _openSpiritTab,
       ),
@@ -2121,11 +2119,7 @@ class _EnergieHomeTabV5State extends State<EnergieHomeTabV5>
         icon: Icons.forum_rounded,
         label: 'Live Chat',
         sub: 'Spiritueller Austausch',
-        gradient: [
-          const Color(0xFF004D40),
-          const Color(0xFF00796B),
-          const Color(0xFF26C6DA),
-        ],
+        photo: wbToolPhoto('energie_chat'),
         badge: _notifs,
         onTap: () => _go(const EnergieLiveChatScreen()),
       ),
@@ -2133,11 +2127,7 @@ class _EnergieHomeTabV5State extends State<EnergieHomeTabV5>
         icon: Icons.spa_rounded,
         label: 'Chakras',
         sub: 'Energie & Balance',
-        gradient: [
-          const Color(0xFF880E4F),
-          const Color(0xFFC2185B),
-          const Color(0xFFEC407A),
-        ],
+        photo: 'assets/images/spirit/chakren.webp',
         badge: 0,
         onTap: () => _go(const ChakraHubScreen()),
       ),
@@ -2145,11 +2135,7 @@ class _EnergieHomeTabV5State extends State<EnergieHomeTabV5>
         icon: Icons.collections_bookmark_rounded,
         label: 'Gespeichert',
         sub: 'Deine Weisheiten',
-        gradient: [
-          const Color(0xFF4A3B00),
-          const Color(0xFF827717),
-          const Color(0xFFFFD54F),
-        ],
+        photo: wbToolPhoto('energie_gespeichert'),
         badge: _bookmarks > 0 ? _bookmarks : 0,
         onTap: () => _go(const BookmarksScreen()),
       ),
@@ -2158,11 +2144,7 @@ class _EnergieHomeTabV5State extends State<EnergieHomeTabV5>
         icon: Icons.dynamic_feed_rounded,
         label: 'Beiträge',
         sub: 'Community-Feed lesen & teilen',
-        gradient: [
-          const Color(0xFF4A148C),
-          const Color(0xFF7B1FA2),
-          const Color(0xFFAB47BC),
-        ],
+        photo: wbToolPhoto('energie_beitraege'),
         badge: 0,
         onTap: () => _go(const EnergiePostsScreen()),
       ),
@@ -2207,109 +2189,16 @@ class _EnergieHomeTabV5State extends State<EnergieHomeTabV5>
 
   Widget _buildActionTile(_TileDef t) {
     return Expanded(
-      child: GestureDetector(
-        onTap: t.onTap,
-        child: Container(
-          // Responsive Hoehe: kleine Phones / grosse System-Fonts brauchen
-          // mehr Platz fuer Label + Sub, damit nichts abgeschnitten wird.
-          height: context.isSmallPhone ? 116 : context.rw(108),
-          decoration: BoxDecoration(
-            gradient: LinearGradient(
-              begin: Alignment.topLeft,
-              end: Alignment.bottomRight,
-              colors: t.gradient,
-            ),
-            borderRadius: BorderRadius.circular(22),
-            boxShadow: [
-              BoxShadow(
-                color: t.gradient.last.withValues(alpha: 0.25),
-                blurRadius: 20,
-                offset: const Offset(0, 8),
-              ),
-            ],
-          ),
-          child: ClipRRect(
-            borderRadius: BorderRadius.circular(22),
-            child: Stack(
-              children: [
-                // Decorative circles
-                Positioned(
-                  right: -16,
-                  bottom: -16,
-                  child: Container(
-                    width: 72,
-                    height: 72,
-                    decoration: BoxDecoration(
-                      shape: BoxShape.circle,
-                      color: Colors.white.withValues(alpha: 0.06),
-                    ),
-                  ),
-                ),
-                // Content
-                Padding(
-                  padding: const EdgeInsets.all(14),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Container(
-                        padding: const EdgeInsets.all(6),
-                        decoration: BoxDecoration(
-                          color: Colors.white.withValues(alpha: 0.15),
-                          borderRadius: BorderRadius.circular(10),
-                        ),
-                        child: Icon(t.icon, color: Colors.white, size: 20),
-                      ),
-                      const Spacer(),
-                      Text(
-                        t.label,
-                        maxLines: 2,
-                        overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(
-                          color: Colors.white,
-                          fontSize: 13,
-                          fontWeight: FontWeight.bold,
-                        ),
-                      ),
-                      const SizedBox(height: 1),
-                      Text(
-                        t.sub,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: TextStyle(
-                          color: Colors.white.withValues(alpha: 0.7),
-                          fontSize: 10,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-                // Badge
-                if (t.badge > 0)
-                  Positioned(
-                    right: 10,
-                    top: 10,
-                    child: Container(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 7,
-                        vertical: 3,
-                      ),
-                      decoration: BoxDecoration(
-                        color: Colors.white,
-                        borderRadius: BorderRadius.circular(10),
-                      ),
-                      child: Text(
-                        t.badge > 9 ? '9+' : '${t.badge}',
-                        style: TextStyle(
-                          fontSize: 9,
-                          fontWeight: FontWeight.bold,
-                          color: t.gradient.last,
-                        ),
-                      ),
-                    ),
-                  ),
-              ],
-            ),
-          ),
+      child: SizedBox(
+        height: context.isSmallPhone ? 122 : context.rw(126),
+        child: WBPhotoTile(
+          photo: t.photo,
+          world: WBWorld.energie,
+          icon: t.icon,
+          label: t.label,
+          sub: t.sub,
+          badge: t.badge,
+          onTap: t.onTap,
         ),
       ),
     );

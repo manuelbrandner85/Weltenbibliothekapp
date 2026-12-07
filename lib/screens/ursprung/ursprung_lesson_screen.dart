@@ -504,7 +504,7 @@ class _UrsprungLessonScreenState extends State<UrsprungLessonScreen> {
             backgroundColor: _gold,
             foregroundColor: Colors.black,
             padding: const EdgeInsets.symmetric(vertical: 14),
-            shape: RoundedRectangleBorder(
+            shape: WBSlabShape(
               borderRadius: BorderRadius.circular(12),
             ),
           ),
@@ -702,7 +702,7 @@ class _UrsprungLessonScreenState extends State<UrsprungLessonScreen> {
             children: [
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-                decoration: BoxDecoration(
+                decoration: WBBoxDecoration(world: WBWorld.ursprung, 
                   color: _gold.withValues(alpha: 0.15),
                   borderRadius: BorderRadius.circular(4),
                 ),
@@ -965,7 +965,7 @@ class _UrsprungLessonScreenState extends State<UrsprungLessonScreen> {
                         ),
                       ),
                       Container(
-                        decoration: BoxDecoration(
+                        decoration: WBBoxDecoration(world: WBWorld.ursprung, 
                           gradient: LinearGradient(
                             begin: Alignment.topCenter,
                             end: Alignment.bottomCenter,

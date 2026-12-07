@@ -8,6 +8,7 @@
 /// Adopted from the clean Vorhang/Ursprung `_sectionLabel` style (Feature A1).
 library;
 
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:flutter/material.dart';
 
 class WbSectionHeader extends StatelessWidget {
@@ -40,7 +41,7 @@ class WbSectionHeader extends StatelessWidget {
         Container(
           width: 3,
           height: 13,
-          decoration: BoxDecoration(
+          decoration: WBBoxDecoration(
             gradient: LinearGradient(
               begin: Alignment.topCenter,
               end: Alignment.bottomCenter,

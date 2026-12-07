@@ -164,7 +164,7 @@ class _OverviewTabState extends State<_OverviewTab> {
                 onTap: _load,
                 child: Container(
                   padding: const EdgeInsets.all(8),
-                  decoration: BoxDecoration(
+                  decoration: WBBoxDecoration(
                     color: widget.accent.withValues(alpha: 0.1),
                     borderRadius: BorderRadius.circular(10),
                   ),
@@ -222,7 +222,7 @@ class _OverviewTabState extends State<_OverviewTab> {
               context: context,
               backgroundColor: const Color(0xFF12121E),
               isScrollControlled: true,
-              shape: const RoundedRectangleBorder(
+              shape: const WBSlabShape(
                 borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
               ),
               builder: (_) => _ModerationSheet(accent: widget.accent),
@@ -251,7 +251,7 @@ class _OverviewTabState extends State<_OverviewTab> {
               child: Row(children: [
                 Container(
                   padding: const EdgeInsets.all(10),
-                  decoration: BoxDecoration(
+                  decoration: WBBoxDecoration(
                     color: (_openReports > 0 ? Colors.redAccent : widget.accent)
                         .withValues(alpha: 0.15),
                     borderRadius: BorderRadius.circular(12),
@@ -523,7 +523,7 @@ class _RoleGuideCardState extends State<_RoleGuideCard> {
               child: Row(children: [
                 Container(
                   padding: const EdgeInsets.all(8),
-                  decoration: BoxDecoration(
+                  decoration: WBBoxDecoration(
                     color: widget.accent.withValues(alpha: 0.15),
                     borderRadius: BorderRadius.circular(10),
                   ),
@@ -606,7 +606,7 @@ class _RoleGuideCardState extends State<_RoleGuideCard> {
               const SizedBox(width: 8),
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
-                decoration: BoxDecoration(
+                decoration: WBBoxDecoration(
                   color: widget.accent.withValues(alpha: 0.25),
                   borderRadius: BorderRadius.circular(6),
                 ),

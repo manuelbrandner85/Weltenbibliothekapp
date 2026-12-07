@@ -96,7 +96,7 @@ class _LightLanguageDecoderScreenState
         title: '🌟 Lichtsprache Decoder',
       ),
       body: Container(
-        decoration: BoxDecoration(
+        decoration: WBBoxDecoration(world: WBWorld.energie, 
           gradient: LinearGradient(
             colors: [Color(0xFFFFA000), Color(0xFF000000)],
             begin: Alignment.topCenter,
@@ -109,7 +109,7 @@ class _LightLanguageDecoderScreenState
             // Info Card
             Container(
               padding: EdgeInsets.all(20),
-              decoration: BoxDecoration(
+              decoration: WBBoxDecoration(world: WBWorld.energie, 
                 color: Colors.white.withValues(alpha: 0.1),
                 borderRadius: BorderRadius.circular(16),
               ),
@@ -173,7 +173,7 @@ class _LightLanguageDecoderScreenState
             Container(
               width: 60,
               height: 60,
-              decoration: BoxDecoration(
+              decoration: WBBoxDecoration(world: WBWorld.energie, 
                 color: Colors.amber.withValues(alpha: 0.2),
                 borderRadius: BorderRadius.circular(12),
               ),
@@ -219,14 +219,14 @@ class _LightLanguageDecoderScreenState
   void _showCodeDetails(Map<String, String> code) {
     showDialog(
       context: context,
-      builder: (context) => AlertDialog(
+      builder: (context) => WBAlertDialog(
         backgroundColor: Color(0xFF1A1A2E),
         title: Row(
           children: [
             Container(
               width: 48,
               height: 48,
-              decoration: BoxDecoration(
+              decoration: WBBoxDecoration(world: WBWorld.energie, 
                 color: Colors.amber.withValues(alpha: 0.2),
                 borderRadius: BorderRadius.circular(8),
               ),

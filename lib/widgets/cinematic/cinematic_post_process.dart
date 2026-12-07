@@ -180,7 +180,7 @@ class CinemaQualityChip extends StatelessWidget {
           tooltip: 'Cinema-Effekte',
           color: const Color(0xFF14141F),
           shape:
-              RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+              WBSlabShape(borderRadius: BorderRadius.circular(12)),
           initialValue: q,
           onSelected: (val) => KbCinemaSettings.instance.set(val),
           itemBuilder: (_) => [

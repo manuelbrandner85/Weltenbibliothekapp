@@ -7,6 +7,7 @@
 // wurde ab v5.36.0 entfernt. Patch-Benachrichtigungen laufen jetzt über
 // den prominenten [PatchReadyDialog] in patch_ready_dialog.dart.
 
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -44,7 +45,7 @@ class ReleaseUpdateDialog extends StatelessWidget {
 
     return Dialog(
       backgroundColor: const Color(0xFF0A1020),
-      shape: RoundedRectangleBorder(
+      shape: WBSlabShape(
         borderRadius: BorderRadius.circular(20),
         side: const BorderSide(color: Color(0xFF2979FF), width: 1),
       ),
@@ -58,7 +59,7 @@ class ReleaseUpdateDialog extends StatelessWidget {
               children: [
                 Container(
                   padding: const EdgeInsets.all(10),
-                  decoration: BoxDecoration(
+                  decoration: WBBoxDecoration(
                     color: const Color(0xFF2979FF).withValues(alpha: 0.15),
                     borderRadius: BorderRadius.circular(12),
                     border: Border.all(
@@ -103,7 +104,7 @@ class ReleaseUpdateDialog extends StatelessWidget {
               const SizedBox(height: 6),
               Container(
                 padding: const EdgeInsets.all(12),
-                decoration: BoxDecoration(
+                decoration: WBBoxDecoration(
                   color: Colors.white.withValues(alpha: 0.04),
                   borderRadius: BorderRadius.circular(10),
                 ),
@@ -121,7 +122,7 @@ class ReleaseUpdateDialog extends StatelessWidget {
               Container(
                 padding:
                     const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
-                decoration: BoxDecoration(
+                decoration: WBBoxDecoration(
                   color: const Color(0xFFE53935).withValues(alpha: 0.12),
                   borderRadius: BorderRadius.circular(10),
                   border: Border.all(
@@ -166,7 +167,7 @@ class ReleaseUpdateDialog extends StatelessWidget {
                     foregroundColor: Colors.white,
                     padding: const EdgeInsets.symmetric(
                         horizontal: 18, vertical: 12),
-                    shape: RoundedRectangleBorder(
+                    shape: WBSlabShape(
                         borderRadius: BorderRadius.circular(10)),
                   ),
                 ),
@@ -217,7 +218,7 @@ class _VersionRow extends StatelessWidget {
     return Expanded(
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
-        decoration: BoxDecoration(
+        decoration: WBBoxDecoration(
           color: bg,
           borderRadius: BorderRadius.circular(10),
         ),

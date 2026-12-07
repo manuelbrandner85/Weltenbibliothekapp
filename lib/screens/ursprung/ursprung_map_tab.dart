@@ -1,3 +1,4 @@
+import 'package:weltenbibliothek/widgets/wb/wb_satellite_map.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_map/flutter_map.dart';
@@ -198,12 +199,7 @@ class _UrsprungMapTabState extends State<UrsprungMapTab>
             },
           ),
           children: [
-            TileLayer(
-              urlTemplate:
-                  'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png',
-              subdomains: const ['a', 'b', 'c', 'd'],
-              userAgentPackageName: 'com.myapp.mobile',
-            ),
+            ...wbSatelliteLayers(context),
             MapClusteringHelper.createClusterLayer(
               markers: _visibleSites.map((s) {
                 final sel = _selected?.name == s.name;
@@ -213,7 +209,7 @@ class _UrsprungMapTabState extends State<UrsprungMapTab>
                   height: 52,
                   child: GestureDetector(
                     onTap: () => _select(s),
-                    child: _PulsingMarker(
+                    child: WBMapPin(
                       color: _accentFor(s.category),
                       icon: _iconFor(s.category),
                       isSelected: sel,
@@ -358,7 +354,7 @@ class _UrsprungMapTabState extends State<UrsprungMapTab>
     return SizedBox(
       height: screenH * 0.60,
       child: Container(
-        decoration: BoxDecoration(
+        decoration: WBBoxDecoration(world: WBWorld.ursprung, 
           color: _surface,
           borderRadius: const BorderRadius.vertical(top: Radius.circular(20)),
           boxShadow: [
@@ -377,7 +373,7 @@ class _UrsprungMapTabState extends State<UrsprungMapTab>
                 width: 40,
                 height: 4,
                 margin: const EdgeInsets.only(top: 12, bottom: 10),
-                decoration: BoxDecoration(
+                decoration: WBBoxDecoration(world: WBWorld.ursprung, 
                   color: _cyan.withValues(alpha: 0.4),
                   borderRadius: BorderRadius.circular(2),
                 ),
@@ -563,7 +559,7 @@ class _UrsprungMapTabState extends State<UrsprungMapTab>
             const SizedBox(width: 8),
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-              decoration: BoxDecoration(
+              decoration: WBBoxDecoration(world: WBWorld.ursprung, 
                 color: s.status.startsWith('Aktiv')
                     ? Colors.green.withValues(alpha: 0.15)
                     : Colors.orange.withValues(alpha: 0.15),
@@ -727,70 +723,3 @@ class _UrsprungMapTabState extends State<UrsprungMapTab>
 // ---------------------------------------------------------------------------
 // Pulsing animated marker — matches Materie/Energie style
 // ---------------------------------------------------------------------------
-class _PulsingMarker extends StatefulWidget {
-  final Color color;
-  final IconData icon;
-  final bool isSelected;
-
-  const _PulsingMarker({
-    required this.color,
-    required this.icon,
-    required this.isSelected,
-  });
-
-  @override
-  State<_PulsingMarker> createState() => _PulsingMarkerState();
-}
-
-class _PulsingMarkerState extends State<_PulsingMarker>
-    with SingleTickerProviderStateMixin {
-  late AnimationController _ctrl;
-  late Animation<double> _anim;
-
-  @override
-  void initState() {
-    super.initState();
-    _ctrl = AnimationController(
-      vsync: this,
-      duration: const Duration(milliseconds: 2500),
-    )..repeat(reverse: true);
-    _anim = Tween<double>(begin: 0.0, end: 1.0).animate(_ctrl);
-  }
-
-  @override
-  void dispose() {
-    _ctrl.dispose();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return AnimatedBuilder(
-      animation: _anim,
-      builder: (_, __) {
-        final glow = 0.2 + 0.25 * _anim.value;
-        final blur = 10.0 + 8.0 * _anim.value;
-        return Transform.scale(
-          scale: widget.isSelected ? 1.35 : 1.0,
-          child: Container(
-            width: 40,
-            height: 40,
-            decoration: BoxDecoration(
-              shape: BoxShape.circle,
-              color: widget.color,
-              border: Border.all(color: Colors.white, width: 2),
-              boxShadow: [
-                BoxShadow(
-                  color: widget.color.withValues(alpha: glow),
-                  blurRadius: blur,
-                  spreadRadius: widget.isSelected ? 4 : 2,
-                ),
-              ],
-            ),
-            child: Icon(widget.icon, color: Colors.white, size: 20),
-          ),
-        );
-      },
-    );
-  }
-}

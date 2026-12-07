@@ -20,7 +20,7 @@ class SocialMediaShareWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(
         color: Colors.grey[850],
         borderRadius: BorderRadius.circular(12),
       ),
@@ -195,7 +195,7 @@ class EmbedCodeWidget extends StatelessWidget {
 
     return Container(
       padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(
         color: Colors.grey[850],
         borderRadius: BorderRadius.circular(12),
       ),

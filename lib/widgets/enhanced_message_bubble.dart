@@ -469,7 +469,7 @@ class _EnhancedMessageBubbleState extends State<EnhancedMessageBubble> {
                   Container(
                     margin: const EdgeInsets.only(top: 4),
                     padding: const EdgeInsets.all(8),
-                    decoration: BoxDecoration(
+                    decoration: WBBoxDecoration(
                       color: const Color(0xFF2A2A2A),
                       borderRadius: BorderRadius.circular(8),
                     ),
@@ -653,7 +653,7 @@ class _EnhancedMessageBubbleState extends State<EnhancedMessageBubble> {
       return Container(
         margin: const EdgeInsets.only(bottom: 8),
         padding: const EdgeInsets.all(8),
-        decoration: BoxDecoration(
+        decoration: WBBoxDecoration(
           color: Colors.black26,
           borderRadius: BorderRadius.circular(8),
         ),

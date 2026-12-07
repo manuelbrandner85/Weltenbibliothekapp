@@ -140,17 +140,17 @@ class _PendulumOracleScreenState extends State<PendulumOracleScreen>
                       TextStyle(color: Colors.white.withValues(alpha: 0.4)),
                   filled: true,
                   fillColor: _surface,
-                  border: OutlineInputBorder(
+                  border: WBInsetBorder(
                     borderRadius: BorderRadius.circular(12),
                     borderSide:
                         BorderSide(color: _purple.withValues(alpha: 0.4)),
                   ),
-                  enabledBorder: OutlineInputBorder(
+                  enabledBorder: WBInsetBorder(
                     borderRadius: BorderRadius.circular(12),
                     borderSide:
                         BorderSide(color: _purple.withValues(alpha: 0.4)),
                   ),
-                  focusedBorder: OutlineInputBorder(
+                  focusedBorder: WBInsetBorder(
                     borderRadius: BorderRadius.circular(12),
                     borderSide: const BorderSide(color: _gold),
                   ),
@@ -218,7 +218,7 @@ class _PendulumOracleScreenState extends State<PendulumOracleScreen>
                     backgroundColor: _gold,
                     foregroundColor: Colors.black,
                     padding: const EdgeInsets.symmetric(vertical: 14),
-                    shape: RoundedRectangleBorder(
+                    shape: WBSlabShape(
                         borderRadius: BorderRadius.circular(10)),
                   ),
                 ),

@@ -506,7 +506,7 @@ class _LiveReplayLibraryScreenState extends State<LiveReplayLibraryScreen> {
 
   Widget _buildBackdrop() {
     return Container(
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(
         gradient: RadialGradient(
           center: const Alignment(-0.2, -0.5),
           radius: 1.4,
@@ -935,7 +935,7 @@ class _Thumbnail extends StatelessWidget {
       child: Container(
         width: 80,
         height: 80,
-        decoration: BoxDecoration(
+        decoration: WBBoxDecoration(
           gradient: LinearGradient(
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
@@ -971,7 +971,7 @@ class _Thumbnail extends StatelessWidget {
               bottom: 4,
               child: Container(
                 padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
-                decoration: BoxDecoration(
+                decoration: WBBoxDecoration(
                   color: Colors.black.withValues(alpha: 0.6),
                   borderRadius: BorderRadius.circular(6),
                 ),
@@ -1193,7 +1193,7 @@ class _ShimmerBox extends StatelessWidget {
     return Container(
       width: width,
       height: height,
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(
         color: Colors.white.withValues(alpha: alpha),
         borderRadius: BorderRadius.circular(6),
         gradient: LinearGradient(
@@ -1344,7 +1344,7 @@ class _GlowButton extends StatelessWidget {
       behavior: HitTestBehavior.opaque,
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 12),
-        decoration: BoxDecoration(
+        decoration: WBBoxDecoration(
           gradient: LinearGradient(
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
@@ -1625,7 +1625,7 @@ class _ReplayDetailScreenState extends State<_ReplayDetailScreen> {
         fit: StackFit.expand,
         children: [
           Container(
-            decoration: BoxDecoration(
+            decoration: WBBoxDecoration(
               gradient: LinearGradient(
                 begin: Alignment.topCenter,
                 end: Alignment.bottomCenter,

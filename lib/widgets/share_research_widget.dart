@@ -40,7 +40,7 @@ class ShareResearchWidget extends StatelessWidget {
     showModalBottomSheet(
       context: context,
       backgroundColor: Colors.grey[900],
-      shape: const RoundedRectangleBorder(
+      shape: const WBSlabShape(
         borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
       ),
       builder: (context) => Container(
@@ -52,7 +52,7 @@ class ShareResearchWidget extends StatelessWidget {
             Container(
               width: 40,
               height: 4,
-              decoration: BoxDecoration(
+              decoration: WBBoxDecoration(
                 color: Colors.grey[700],
                 borderRadius: BorderRadius.circular(2),
               ),
@@ -180,7 +180,7 @@ class ShareResearchWidget extends StatelessWidget {
           children: [
             Container(
               padding: const EdgeInsets.all(12),
-              decoration: BoxDecoration(
+              decoration: WBBoxDecoration(
                 color: color.withValues(alpha: 0.2),
                 borderRadius: BorderRadius.circular(10),
               ),
@@ -516,7 +516,7 @@ class ShareResearchWidget extends StatelessWidget {
     showModalBottomSheet(
       context: context,
       backgroundColor: Colors.grey[900],
-      shape: const RoundedRectangleBorder(
+      shape: const WBSlabShape(
         borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
       ),
       builder: (context) => Container(
@@ -528,7 +528,7 @@ class ShareResearchWidget extends StatelessWidget {
             Container(
               width: 40,
               height: 4,
-              decoration: BoxDecoration(
+              decoration: WBBoxDecoration(
                 color: Colors.grey[700],
                 borderRadius: BorderRadius.circular(2),
               ),
@@ -555,7 +555,7 @@ class ShareResearchWidget extends StatelessWidget {
       context: context,
       backgroundColor: Colors.grey[900],
       isScrollControlled: true,
-      shape: const RoundedRectangleBorder(
+      shape: const WBSlabShape(
         borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
       ),
       builder: (context) => Container(
@@ -567,7 +567,7 @@ class ShareResearchWidget extends StatelessWidget {
             Container(
               width: 40,
               height: 4,
-              decoration: BoxDecoration(
+              decoration: WBBoxDecoration(
                 color: Colors.grey[700],
                 borderRadius: BorderRadius.circular(2),
               ),

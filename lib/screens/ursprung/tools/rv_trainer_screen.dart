@@ -184,7 +184,7 @@ class _RvTrainerScreenState extends State<RvTrainerScreen> {
       context: context,
       backgroundColor: _bgDeep,
       isScrollControlled: true,
-      shape: const RoundedRectangleBorder(
+      shape: const WBSlabShape(
         borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
       ),
       builder: (_) => _buildStatsSheet(sessions, loadError),
@@ -215,7 +215,7 @@ class _RvTrainerScreenState extends State<RvTrainerScreen> {
               child: Container(
                 width: 40,
                 height: 4,
-                decoration: BoxDecoration(
+                decoration: WBBoxDecoration(world: WBWorld.ursprung, 
                   color: _cyan.withValues(alpha: 0.4),
                   borderRadius: BorderRadius.circular(2),
                 ),
@@ -341,7 +341,7 @@ class _RvTrainerScreenState extends State<RvTrainerScreen> {
           const Spacer(),
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-            decoration: BoxDecoration(
+            decoration: WBBoxDecoration(world: WBWorld.ursprung, 
               color: scoreColor.withValues(alpha: 0.15),
               borderRadius: BorderRadius.circular(8),
             ),
@@ -364,7 +364,7 @@ class _RvTrainerScreenState extends State<RvTrainerScreen> {
     return WBScaffold(
       world: WBWorld.ursprung,
       backgroundColor: _bgDeep,
-      appBar: AppBar(
+      appBar: AppBar(flexibleSpace: const WBAppBarWall(world: WBWorld.ursprung), 
         backgroundColor: _bgDeep,
         elevation: 0,
         iconTheme: const IconThemeData(color: _cyan),
@@ -491,7 +491,7 @@ class _RvTrainerScreenState extends State<RvTrainerScreen> {
               backgroundColor: _cyan,
               foregroundColor: _bgDeep,
               padding: const EdgeInsets.symmetric(vertical: 16),
-              shape: RoundedRectangleBorder(
+              shape: WBSlabShape(
                 borderRadius: BorderRadius.circular(14),
               ),
             ),
@@ -660,15 +660,15 @@ class _RvTrainerScreenState extends State<RvTrainerScreen> {
               ),
               filled: true,
               fillColor: Colors.white.withValues(alpha: 0.04),
-              border: OutlineInputBorder(
+              border: WBInsetBorder(
                 borderRadius: BorderRadius.circular(12),
                 borderSide: BorderSide(color: _cyan.withValues(alpha: 0.20)),
               ),
-              enabledBorder: OutlineInputBorder(
+              enabledBorder: WBInsetBorder(
                 borderRadius: BorderRadius.circular(12),
                 borderSide: BorderSide(color: _cyan.withValues(alpha: 0.20)),
               ),
-              focusedBorder: OutlineInputBorder(
+              focusedBorder: WBInsetBorder(
                 borderRadius: BorderRadius.circular(12),
                 borderSide: BorderSide(color: _cyan.withValues(alpha: 0.6)),
               ),
@@ -682,7 +682,7 @@ class _RvTrainerScreenState extends State<RvTrainerScreen> {
             backgroundColor: _cyan,
             foregroundColor: _bgDeep,
             padding: const EdgeInsets.symmetric(vertical: 14),
-            shape: RoundedRectangleBorder(
+            shape: WBSlabShape(
               borderRadius: BorderRadius.circular(12),
             ),
           ),

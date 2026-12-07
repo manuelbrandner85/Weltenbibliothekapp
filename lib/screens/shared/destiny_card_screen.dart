@@ -283,7 +283,7 @@ class _DestinyCardScreenState extends State<DestinyCardScreen>
             Container(
               width: 40,
               height: 2,
-              decoration: BoxDecoration(
+              decoration: WBBoxDecoration(
                 borderRadius: BorderRadius.circular(1),
                 color: typeColor.withValues(alpha: 0.5),
               ),
@@ -474,7 +474,7 @@ class _DestinyCardScreenState extends State<DestinyCardScreen>
             ),
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
-              decoration: BoxDecoration(
+              decoration: WBBoxDecoration(
                 borderRadius: BorderRadius.circular(8),
                 color: typeColor.withValues(alpha: 0.15),
               ),

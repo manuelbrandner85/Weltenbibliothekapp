@@ -156,7 +156,7 @@ class _RestrictionSheetState extends State<_RestrictionSheet> {
       maxChildSize: 0.95,
       expand: false,
       builder: (ctx, scroll) => Container(
-        decoration: const BoxDecoration(
+        decoration: const WBBoxDecoration(
           color: Color(0xFF0B0817),
           borderRadius: BorderRadius.vertical(top: Radius.circular(22)),
         ),
@@ -171,7 +171,7 @@ class _RestrictionSheetState extends State<_RestrictionSheet> {
                       width: 40,
                       height: 4,
                       margin: const EdgeInsets.only(bottom: 14),
-                      decoration: BoxDecoration(
+                      decoration: WBBoxDecoration(
                         color: Colors.white24,
                         borderRadius: BorderRadius.circular(2),
                       ),
@@ -227,7 +227,7 @@ class _RestrictionSheetState extends State<_RestrictionSheet> {
                         isDense: true,
                         filled: true,
                         fillColor: const Color(0xFF15111F),
-                        border: OutlineInputBorder(
+                        border: WBInsetBorder(
                           borderRadius: BorderRadius.circular(10),
                           borderSide: BorderSide.none,
                         ),

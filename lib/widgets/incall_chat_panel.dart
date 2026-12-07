@@ -4,6 +4,7 @@
 /// Eigene Nachrichten rechts (Welt-Akzent), andere links (grau).
 library;
 
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:async';
 import 'dart:ui';
 
@@ -86,7 +87,7 @@ class _InCallChatPanelState extends State<InCallChatPanel> {
       child: BackdropFilter(
         filter: ImageFilter.blur(sigmaX: 14, sigmaY: 14),
         child: Container(
-          decoration: BoxDecoration(
+          decoration: WBBoxDecoration(
             color: WbDesign.surface(widget.world).withValues(alpha: 0.94),
             borderRadius: BorderRadius.circular(18),
             border: Border.all(color: accent.withValues(alpha: 0.28), width: 1),
@@ -97,7 +98,7 @@ class _InCallChatPanelState extends State<InCallChatPanel> {
               Container(
                 height: 46,
                 padding: const EdgeInsets.symmetric(horizontal: 14),
-                decoration: BoxDecoration(
+                decoration: WBBoxDecoration(
                   color:
                       WbDesign.surfaceAlt(widget.world).withValues(alpha: 0.8),
                   borderRadius:
@@ -164,7 +165,7 @@ class _InCallChatPanelState extends State<InCallChatPanel> {
               // ── Eingabe ──────────────────────────────────────────────────
               Container(
                 padding: const EdgeInsets.fromLTRB(10, 6, 6, 10),
-                decoration: BoxDecoration(
+                decoration: WBBoxDecoration(
                   color:
                       WbDesign.surfaceAlt(widget.world).withValues(alpha: 0.6),
                   borderRadius:
@@ -191,7 +192,7 @@ class _InCallChatPanelState extends State<InCallChatPanel> {
                               color: WbDesign.textTertiary, fontSize: 14),
                           filled: true,
                           fillColor: Colors.white.withValues(alpha: 0.06),
-                          border: OutlineInputBorder(
+                          border: WBInsetBorder(
                             borderRadius: BorderRadius.circular(12),
                             borderSide: BorderSide.none,
                           ),
@@ -280,7 +281,7 @@ class _MessageBubble extends StatelessWidget {
             ),
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-            decoration: BoxDecoration(
+            decoration: WBBoxDecoration(
               color: isLocal
                   ? accent.withValues(alpha: 0.22)
                   : Colors.white.withValues(alpha: 0.08),

@@ -345,7 +345,7 @@ class _ParticipantTileState extends State<_ParticipantTile>
                     final t = _pulseAnim.value;
                     final auraColor = Color.lerp(c1, c2, t) ?? widget.accent;
                     return DecoratedBox(
-                      decoration: BoxDecoration(
+                      decoration: WBBoxDecoration(
                         borderRadius:
                             BorderRadius.circular(WbDesign.radiusCard + 4),
                         boxShadow: [
@@ -384,7 +384,7 @@ class _ParticipantTileState extends State<_ParticipantTile>
     // B1 Glassmorphism: ClipRRect + BackdropFilter für echten Glaseffekt
     // (nur ohne Video — Video füllt sowieso die ganze Tile).
     final inner = Container(
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(
         gradient: hasVideo
             ? null
             : LinearGradient(
@@ -584,7 +584,7 @@ class _ParticipantTileState extends State<_ParticipantTile>
                 Container(
                   padding:
                       const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-                  decoration: BoxDecoration(
+                  decoration: WBBoxDecoration(
                     color: widget.micEnabled
                         ? widget.accent.withValues(alpha: 0.15)
                         : Colors.white.withValues(alpha: 0.06),
@@ -657,7 +657,7 @@ class _ParticipantTileState extends State<_ParticipantTile>
           // Cinematic vignette (dark corners, film-like depth).
           IgnorePointer(
             child: DecoratedBox(
-              decoration: BoxDecoration(
+              decoration: WBBoxDecoration(
                 gradient: RadialGradient(
                   center: Alignment.center,
                   radius: 1.0,
@@ -677,7 +677,7 @@ class _ParticipantTileState extends State<_ParticipantTile>
                   child: AnimatedBuilder(
                     animation: _pulseAnim,
                     builder: (_, __) => DecoratedBox(
-                      decoration: BoxDecoration(
+                      decoration: WBBoxDecoration(
                         borderRadius:
                             BorderRadius.circular(WbDesign.radiusCard),
                         border: Border.all(
@@ -699,7 +699,7 @@ class _ParticipantTileState extends State<_ParticipantTile>
               left: 8,
               child: Container(
                 padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 3),
-                decoration: BoxDecoration(
+                decoration: WBBoxDecoration(
                   color: Colors.black.withValues(alpha: 0.55),
                   borderRadius: BorderRadius.circular(6),
                 ),
@@ -721,7 +721,7 @@ class _ParticipantTileState extends State<_ParticipantTile>
             bottom: 0,
             child: Container(
               padding: const EdgeInsets.fromLTRB(10, 20, 10, 8),
-              decoration: BoxDecoration(
+              decoration: WBBoxDecoration(
                 gradient: LinearGradient(
                   begin: Alignment.topCenter,
                   end: Alignment.bottomCenter,

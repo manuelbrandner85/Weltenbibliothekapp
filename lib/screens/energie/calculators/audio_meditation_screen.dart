@@ -210,7 +210,7 @@ class _AudioMeditationScreenState extends State<AudioMeditationScreen> {
     return WBScaffold(
       world: WBWorld.energie,
       backgroundColor: _bg,
-      appBar: AppBar(
+      appBar: AppBar(flexibleSpace: const WBAppBarWall(world: WBWorld.energie), 
         backgroundColor: _accent,
         title: const Row(
           children: [
@@ -231,7 +231,7 @@ class _AudioMeditationScreenState extends State<AudioMeditationScreen> {
             return Container(
               margin: const EdgeInsets.only(bottom: 14),
               padding: const EdgeInsets.all(14),
-              decoration: BoxDecoration(
+              decoration: WBBoxDecoration(world: WBWorld.energie, 
                 gradient: LinearGradient(
                     colors: [_accent, _accent.withValues(alpha: 0.4)]),
                 borderRadius: BorderRadius.circular(14),
@@ -303,7 +303,7 @@ class _AudioMeditationScreenState extends State<AudioMeditationScreen> {
     return WBScaffold(
       world: WBWorld.energie,
       backgroundColor: _bg,
-      appBar: AppBar(
+      appBar: AppBar(flexibleSpace: const WBAppBarWall(world: WBWorld.energie), 
         backgroundColor: _accent,
         leading: IconButton(
             tooltip: 'Schließen',

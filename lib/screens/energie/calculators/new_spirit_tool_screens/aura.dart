@@ -20,7 +20,7 @@ class _AuraColorReaderScreenState extends State<AuraColorReaderScreen> {
         title: '🌈 Aura-Farben Reader',
       ),
       body: Container(
-        decoration: BoxDecoration(
+        decoration: WBBoxDecoration(world: WBWorld.energie, 
           gradient: LinearGradient(
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
@@ -54,7 +54,7 @@ class _AuraColorReaderScreenState extends State<AuraColorReaderScreen> {
               style: ElevatedButton.styleFrom(
                 backgroundColor: Color(0xFFE91E63),
                 padding: EdgeInsets.symmetric(horizontal: 48, vertical: 16),
-                shape: RoundedRectangleBorder(
+                shape: WBSlabShape(
                   borderRadius: BorderRadius.circular(30),
                 ),
               ),
@@ -122,7 +122,7 @@ class _AuraColorReaderScreenState extends State<AuraColorReaderScreen> {
 
         Container(
           padding: EdgeInsets.all(20),
-          decoration: BoxDecoration(
+          decoration: WBBoxDecoration(world: WBWorld.energie, 
             color: Colors.white.withValues(alpha: 0.05),
             borderRadius: BorderRadius.circular(16),
           ),
@@ -157,7 +157,7 @@ class _AuraColorReaderScreenState extends State<AuraColorReaderScreen> {
           style: ElevatedButton.styleFrom(
             backgroundColor: Color(0xFFE91E63),
             padding: EdgeInsets.symmetric(vertical: 16),
-            shape: RoundedRectangleBorder(
+            shape: WBSlabShape(
               borderRadius: BorderRadius.circular(12),
             ),
           ),

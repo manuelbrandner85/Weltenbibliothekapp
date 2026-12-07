@@ -10,7 +10,7 @@ extension _Widgets2 on _EnergieLiveChatScreenState {
     showModalBottomSheet(
       context: context,
       backgroundColor: const Color(0xFF1A0D2E),
-      shape: const RoundedRectangleBorder(
+      shape: const WBSlabShape(
         borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
       ),
       builder: (ctx) => SafeArea(
@@ -297,7 +297,7 @@ extension _Widgets2 on _EnergieLiveChatScreenState {
   void _showProfileRequiredDialog() {
     showDialog(
       context: context,
-      builder: (BuildContext dialogContext) => AlertDialog(
+      builder: (BuildContext dialogContext) => WBAlertDialog(
         title: const Row(
           children: [
             Icon(Icons.warning_amber_rounded, color: Colors.orange, size: 28),
@@ -418,7 +418,7 @@ extension _Widgets2 on _EnergieLiveChatScreenState {
       context: context,
       backgroundColor: const Color(0xFF1A1A2E),
       isScrollControlled: true,
-      shape: const RoundedRectangleBorder(
+      shape: const WBSlabShape(
           borderRadius: BorderRadius.vertical(top: Radius.circular(20))),
       builder: (_) => DraggableScrollableSheet(
         initialChildSize: 0.55,
@@ -431,7 +431,7 @@ extension _Widgets2 on _EnergieLiveChatScreenState {
             Container(
                 width: 40,
                 height: 4,
-                decoration: BoxDecoration(
+                decoration: WBBoxDecoration(world: WBWorld.energie, 
                     color: Colors.white24,
                     borderRadius: BorderRadius.circular(2))),
             const SizedBox(height: 12),

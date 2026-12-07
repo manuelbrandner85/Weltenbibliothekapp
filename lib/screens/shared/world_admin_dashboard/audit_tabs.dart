@@ -90,7 +90,7 @@ class _AuditReportsWrapperState extends State<_AuditReportsWrapper>
                     child: Container(
                       padding: const EdgeInsets.symmetric(
                           horizontal: 4, vertical: 1),
-                      decoration: BoxDecoration(
+                      decoration: WBBoxDecoration(
                         color: Colors.amberAccent,
                         borderRadius: BorderRadius.circular(8),
                       ),
@@ -354,7 +354,7 @@ class _ReportsInboxTabState extends State<_ReportsInboxTab> {
   Future<void> _clearReports() async {
     final confirmed = await showDialog<bool>(
           context: context,
-          builder: (ctx) => AlertDialog(
+          builder: (ctx) => WBAlertDialog(
             backgroundColor: const Color(0xFF12121E),
             title: const Text('Meldungen leeren',
                 style: TextStyle(color: Colors.white)),
@@ -396,7 +396,7 @@ class _ReportsInboxTabState extends State<_ReportsInboxTab> {
       context: context,
       backgroundColor: const Color(0xFF0A0A18),
       isScrollControlled: true,
-      shape: const RoundedRectangleBorder(
+      shape: const WBSlabShape(
         borderRadius: BorderRadius.vertical(top: Radius.circular(22)),
       ),
       builder: (ctx) => DraggableScrollableSheet(
@@ -412,7 +412,7 @@ class _ReportsInboxTabState extends State<_ReportsInboxTab> {
                 child: Container(
               width: 42,
               height: 4,
-              decoration: BoxDecoration(
+              decoration: WBBoxDecoration(
                   color: Colors.white24,
                   borderRadius: BorderRadius.circular(2)),
             )),
@@ -438,7 +438,7 @@ class _ReportsInboxTabState extends State<_ReportsInboxTab> {
               const SizedBox(height: 14),
               Container(
                 padding: const EdgeInsets.all(12),
-                decoration: BoxDecoration(
+                decoration: WBBoxDecoration(
                   color: Colors.white.withValues(alpha: 0.04),
                   borderRadius: BorderRadius.circular(10),
                 ),
@@ -485,11 +485,11 @@ class _ReportsInboxTabState extends State<_ReportsInboxTab> {
                 hintStyle: const TextStyle(color: Colors.white38),
                 filled: true,
                 fillColor: Colors.white.withValues(alpha: 0.04),
-                border: OutlineInputBorder(
+                border: WBInsetBorder(
                   borderRadius: BorderRadius.circular(10),
                   borderSide: const BorderSide(color: Colors.white12),
                 ),
-                enabledBorder: OutlineInputBorder(
+                enabledBorder: WBInsetBorder(
                   borderRadius: BorderRadius.circular(10),
                   borderSide: const BorderSide(color: Colors.white12),
                 ),
@@ -632,7 +632,7 @@ class _ReportsInboxTabState extends State<_ReportsInboxTab> {
     }
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(
         color: color.withValues(alpha: 0.15),
         borderRadius: BorderRadius.circular(8),
       ),
@@ -716,7 +716,7 @@ class _ReportsInboxTabState extends State<_ReportsInboxTab> {
             const SizedBox(width: 6),
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 1),
-              decoration: BoxDecoration(
+              decoration: WBBoxDecoration(
                 color: Colors.white.withValues(alpha: 0.12),
                 borderRadius: BorderRadius.circular(8),
               ),
@@ -1176,9 +1176,9 @@ class _AuditLogTabState extends State<_AuditLogTab> {
     if (entryId.isEmpty) return;
     final confirmed = await showDialog<bool>(
       context: context,
-      builder: (ctx) => AlertDialog(
+      builder: (ctx) => WBAlertDialog(
         backgroundColor: const Color(0xFF12121E),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+        shape: WBSlabShape(borderRadius: BorderRadius.circular(16)),
         title: const Text('Aktion rueckgaengig?',
             style: TextStyle(color: Colors.white)),
         content: Text(
@@ -1239,7 +1239,7 @@ class _AuditLogTabState extends State<_AuditLogTab> {
   Future<void> _clearAll() async {
     final confirmed = await showDialog<bool>(
           context: context,
-          builder: (ctx) => AlertDialog(
+          builder: (ctx) => WBAlertDialog(
             backgroundColor: const Color(0xFF12121E),
             title: const Text('Audit-Log leeren',
                 style: TextStyle(color: Colors.white)),
@@ -1348,7 +1348,7 @@ class _AuditLogTabState extends State<_AuditLogTab> {
               fillColor: Colors.white.withValues(alpha: 0.05),
               contentPadding:
                   const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
-              border: OutlineInputBorder(
+              border: WBInsetBorder(
                   borderRadius: BorderRadius.circular(10),
                   borderSide: BorderSide.none),
             ),
@@ -1389,7 +1389,7 @@ class _AuditLogTabState extends State<_AuditLogTab> {
                             children: [
                               Container(
                                 height: (dayCounts[i] / maxCount) * 28,
-                                decoration: BoxDecoration(
+                                decoration: WBBoxDecoration(
                                   color: dayCounts[i] > 0
                                       ? widget.accent
                                       : widget.accent.withValues(alpha: 0.15),

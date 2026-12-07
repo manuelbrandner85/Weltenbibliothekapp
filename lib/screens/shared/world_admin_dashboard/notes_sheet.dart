@@ -181,7 +181,7 @@ class _NotesSheetState extends State<_NotesSheet> {
                     counterText: '',
                     filled: true,
                     fillColor: Colors.white.withValues(alpha: 0.05),
-                    border: OutlineInputBorder(
+                    border: WBInsetBorder(
                       borderRadius: BorderRadius.circular(12),
                       borderSide: BorderSide.none,
                     ),

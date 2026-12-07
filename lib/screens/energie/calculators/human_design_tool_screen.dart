@@ -65,7 +65,7 @@ class _HumanDesignToolScreenState extends State<HumanDesignToolScreen>
       backgroundColor: _kDarkBg,
       appBar: AppBar(
         flexibleSpace: Container(
-          decoration: const BoxDecoration(
+          decoration: const WBBoxDecoration(world: WBWorld.energie, 
             gradient: LinearGradient(
               colors: [Color(0xFF006064), Color(0xFF311B92)],
               begin: Alignment.centerLeft,
@@ -437,11 +437,11 @@ class _NewHdTabState extends State<_NewHdTab> {
         hintStyle: const TextStyle(color: Colors.white38),
         filled: true,
         fillColor: _kCardBg,
-        enabledBorder: OutlineInputBorder(
+        enabledBorder: WBInsetBorder(
           borderRadius: BorderRadius.circular(10),
           borderSide: const BorderSide(color: _kBorder),
         ),
-        focusedBorder: OutlineInputBorder(
+        focusedBorder: WBInsetBorder(
           borderRadius: BorderRadius.circular(10),
           borderSide: const BorderSide(color: _kTeal),
         ),
@@ -879,7 +879,7 @@ class _HdHistoryCard extends StatelessWidget {
   void _confirmDelete(BuildContext context) {
     showDialog<void>(
       context: context,
-      builder: (ctx) => AlertDialog(
+      builder: (ctx) => WBAlertDialog(
         backgroundColor: _kCardBg,
         title: const Text(
           'Chart löschen?',
@@ -946,7 +946,7 @@ class _HdChartDetailView extends StatelessWidget {
     final strategy = (data['strategy'] as String?) ?? '';
 
     return Container(
-      decoration: const BoxDecoration(
+      decoration: const WBBoxDecoration(world: WBWorld.energie, 
         color: _kDarkBg,
         borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
       ),
@@ -958,7 +958,7 @@ class _HdChartDetailView extends StatelessWidget {
             child: Container(
               width: 40,
               height: 4,
-              decoration: BoxDecoration(
+              decoration: WBBoxDecoration(world: WBWorld.energie, 
                 color: Colors.white24,
                 borderRadius: BorderRadius.circular(2),
               ),
@@ -1045,7 +1045,7 @@ class _HdChartDetailView extends StatelessWidget {
                       horizontal: 8,
                       vertical: 3,
                     ),
-                    decoration: BoxDecoration(
+                    decoration: WBBoxDecoration(world: WBWorld.energie, 
                       color: _kTeal.withValues(alpha: 0.15),
                       borderRadius: BorderRadius.circular(10),
                     ),
@@ -1271,7 +1271,7 @@ class _HdLexiconCard extends StatelessWidget {
                                 horizontal: 8,
                                 vertical: 2,
                               ),
-                              decoration: BoxDecoration(
+                              decoration: WBBoxDecoration(world: WBWorld.energie, 
                                 color: _kTeal.withValues(alpha: 0.12),
                                 borderRadius: BorderRadius.circular(10),
                               ),
@@ -1307,7 +1307,7 @@ class _HdLexiconCard extends StatelessWidget {
         minChildSize: 0.4,
         maxChildSize: 0.95,
         builder: (_, ctrl) => Container(
-          decoration: const BoxDecoration(
+          decoration: const WBBoxDecoration(world: WBWorld.energie, 
             color: _kDarkBg,
             borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
           ),
@@ -1319,7 +1319,7 @@ class _HdLexiconCard extends StatelessWidget {
                 child: Container(
                   width: 40,
                   height: 4,
-                  decoration: BoxDecoration(
+                  decoration: WBBoxDecoration(world: WBWorld.energie, 
                     color: Colors.white24,
                     borderRadius: BorderRadius.circular(2),
                   ),
@@ -1527,7 +1527,7 @@ class _HdCoachingTab extends StatelessWidget {
           return Container(
             margin: const EdgeInsets.only(bottom: 14),
             padding: const EdgeInsets.all(14),
-            decoration: BoxDecoration(
+            decoration: WBBoxDecoration(world: WBWorld.energie, 
               gradient: const LinearGradient(
                 colors: [Color(0xFF0288D1), Color(0xFF26C6DA)],
               ),

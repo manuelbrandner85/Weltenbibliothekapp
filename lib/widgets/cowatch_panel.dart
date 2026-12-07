@@ -169,7 +169,7 @@ class _CoWatchPanelState extends State<CoWatchPanel> {
               Container(
                 height: 44,
                 padding: const EdgeInsets.symmetric(horizontal: 14),
-                decoration: BoxDecoration(
+                decoration: WBBoxDecoration(
                   color: WbDesign.surface(widget.world).withValues(alpha: 0.9),
                   borderRadius: const BorderRadius.vertical(
                     top: Radius.circular(16),
@@ -192,7 +192,7 @@ class _CoWatchPanelState extends State<CoWatchPanel> {
                       Container(
                         padding: const EdgeInsets.symmetric(
                             horizontal: 6, vertical: 2),
-                        decoration: BoxDecoration(
+                        decoration: WBBoxDecoration(
                           color: accent.withValues(alpha: 0.2),
                           borderRadius: BorderRadius.circular(4),
                         ),
@@ -284,7 +284,7 @@ class _CoWatchPanelState extends State<CoWatchPanel> {
                           child: Container(
                             padding: const EdgeInsets.symmetric(
                                 horizontal: 10, vertical: 4),
-                            decoration: BoxDecoration(
+                            decoration: WBBoxDecoration(
                               color: Colors.black.withValues(alpha: 0.6),
                               borderRadius: BorderRadius.circular(20),
                             ),
@@ -483,7 +483,7 @@ class _CoWatchPickerDialogState extends State<_CoWatchPickerDialog> {
       filter: ImageFilter.blur(sigmaX: 12, sigmaY: 12),
       child: Dialog(
         backgroundColor: WbDesign.surface(widget.world),
-        shape: RoundedRectangleBorder(
+        shape: WBSlabShape(
           borderRadius: BorderRadius.circular(WbDesign.radiusLarge),
           side: BorderSide(color: _accent.withValues(alpha: 0.3)),
         ),
@@ -544,12 +544,12 @@ class _CoWatchPickerDialogState extends State<_CoWatchPickerDialog> {
                     hintStyle: TextStyle(color: WbDesign.textTertiary),
                     filled: true,
                     fillColor: Colors.white.withValues(alpha: 0.07),
-                    border: OutlineInputBorder(
+                    border: WBInsetBorder(
                       borderRadius:
                           BorderRadius.circular(WbDesign.radiusMedium),
                       borderSide: BorderSide.none,
                     ),
-                    focusedBorder: OutlineInputBorder(
+                    focusedBorder: WBInsetBorder(
                       borderRadius:
                           BorderRadius.circular(WbDesign.radiusMedium),
                       borderSide:
@@ -595,7 +595,7 @@ class _CoWatchPickerDialogState extends State<_CoWatchPickerDialog> {
                         style: FilledButton.styleFrom(
                           backgroundColor: _accent,
                           foregroundColor: Colors.white,
-                          shape: RoundedRectangleBorder(
+                          shape: WBSlabShape(
                             borderRadius:
                                 BorderRadius.circular(WbDesign.radiusMedium),
                           ),

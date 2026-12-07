@@ -214,9 +214,9 @@ class _GuildChallengeScreenState extends State<GuildChallengeScreen> {
 
     await showDialog<void>(
       context: context,
-      builder: (ctx) => AlertDialog(
+      builder: (ctx) => WBAlertDialog(
         backgroundColor: _card,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+        shape: WBSlabShape(borderRadius: BorderRadius.circular(16)),
         title: const Text(
           'Fortschritt melden',
           style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
@@ -239,15 +239,15 @@ class _GuildChallengeScreenState extends State<GuildChallengeScreen> {
                 hintStyle: const TextStyle(color: Colors.white38),
                 filled: true,
                 fillColor: const Color(0xFF0D0D1A),
-                border: OutlineInputBorder(
+                border: WBInsetBorder(
                   borderRadius: BorderRadius.circular(10),
                   borderSide: BorderSide(color: _accent.withAlpha(100)),
                 ),
-                enabledBorder: OutlineInputBorder(
+                enabledBorder: WBInsetBorder(
                   borderRadius: BorderRadius.circular(10),
                   borderSide: BorderSide(color: _accent.withAlpha(80)),
                 ),
-                focusedBorder: OutlineInputBorder(
+                focusedBorder: WBInsetBorder(
                   borderRadius: BorderRadius.circular(10),
                   borderSide: const BorderSide(color: _accent),
                 ),
@@ -265,7 +265,7 @@ class _GuildChallengeScreenState extends State<GuildChallengeScreen> {
             style: ElevatedButton.styleFrom(
               backgroundColor: _accent,
               foregroundColor: Colors.white,
-              shape: RoundedRectangleBorder(
+              shape: WBSlabShape(
                   borderRadius: BorderRadius.circular(10)),
             ),
             onPressed: () {
@@ -301,7 +301,7 @@ class _GuildChallengeScreenState extends State<GuildChallengeScreen> {
   Widget build(BuildContext context) {
     return WBScaffold(
       backgroundColor: _bg,
-      appBar: AppBar(
+      appBar: AppBar(flexibleSpace: const WBAppBarWall(), 
         backgroundColor: _card,
         foregroundColor: Colors.white,
         title: Text(
@@ -331,7 +331,7 @@ class _GuildChallengeScreenState extends State<GuildChallengeScreen> {
                     backgroundColor: _accent,
                     foregroundColor: Colors.white,
                     minimumSize: const Size(double.infinity, 50),
-                    shape: RoundedRectangleBorder(
+                    shape: WBSlabShape(
                         borderRadius: BorderRadius.circular(14)),
                   ),
                   onPressed: _showProgressDialog,
@@ -501,7 +501,7 @@ class _GuildChallengeScreenState extends State<GuildChallengeScreen> {
               Container(
                 width: double.infinity,
                 padding: const EdgeInsets.all(16),
-                decoration: BoxDecoration(
+                decoration: WBBoxDecoration(
                   color: _card,
                   borderRadius: BorderRadius.circular(14),
                 ),

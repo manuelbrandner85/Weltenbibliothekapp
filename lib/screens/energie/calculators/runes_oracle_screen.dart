@@ -334,7 +334,7 @@ class _RunesOracleScreenState extends State<RunesOracleScreen>
         fit: StackFit.expand,
         children: [
           Container(
-            decoration: const BoxDecoration(
+            decoration: const WBBoxDecoration(world: WBWorld.energie, 
               gradient: RadialGradient(
                 center: Alignment(0, -0.3),
                 radius: 1.4,
@@ -412,7 +412,7 @@ class _RunesOracleScreenState extends State<RunesOracleScreen>
                         fillColor: Colors.white.withValues(alpha: 0.05),
                         counterStyle:
                             const TextStyle(color: Colors.white24, fontSize: 9),
-                        border: OutlineInputBorder(
+                        border: WBInsetBorder(
                             borderRadius: BorderRadius.circular(12),
                             borderSide: BorderSide.none),
                       ),
@@ -772,7 +772,7 @@ class _RunesOracleScreenState extends State<RunesOracleScreen>
             child: AnimatedBuilder(
               animation: _glowCtrl,
               builder: (_, __) => Container(
-                decoration: BoxDecoration(
+                decoration: WBBoxDecoration(world: WBWorld.energie, 
                   borderRadius: BorderRadius.circular(20),
                   gradient: RadialGradient(colors: [
                     _gold.withValues(alpha: 0.15 + 0.1 * _glowCtrl.value),
@@ -875,7 +875,7 @@ class _RunesOracleScreenState extends State<RunesOracleScreen>
       context: context,
       backgroundColor: const Color(0xFF0A1A12),
       isScrollControlled: true,
-      shape: const RoundedRectangleBorder(
+      shape: const WBSlabShape(
         borderRadius: BorderRadius.vertical(top: Radius.circular(22)),
       ),
       builder: (ctx) => DraggableScrollableSheet(
@@ -891,7 +891,7 @@ class _RunesOracleScreenState extends State<RunesOracleScreen>
               child: Container(
                 width: 42,
                 height: 4,
-                decoration: BoxDecoration(
+                decoration: WBBoxDecoration(world: WBWorld.energie, 
                     color: Colors.white24,
                     borderRadius: BorderRadius.circular(2)),
               ),

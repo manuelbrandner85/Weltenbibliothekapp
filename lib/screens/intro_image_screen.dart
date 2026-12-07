@@ -1,3 +1,4 @@
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:flutter/material.dart';
 // OpenClaw v2.0
 import 'package:shared_preferences/shared_preferences.dart';
@@ -117,7 +118,7 @@ class _IntroImageScreenState extends State<IntroImageScreen>
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    return WBScaffold(
       backgroundColor: Colors.black,
       body: GestureDetector(
         onTap: () {
@@ -189,7 +190,7 @@ class _IntroImageScreenState extends State<IntroImageScreen>
                           horizontal: 24,
                           vertical: 12,
                         ),
-                        decoration: BoxDecoration(
+                        decoration: WBBoxDecoration(
                           color: Colors.black.withValues(alpha: 0.5),
                           borderRadius: BorderRadius.circular(25),
                           border: Border.all(

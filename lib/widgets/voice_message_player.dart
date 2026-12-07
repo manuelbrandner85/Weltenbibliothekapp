@@ -278,7 +278,7 @@ class _WaveformBarState extends State<_WaveformBar>
                   child: Center(
                     child: Container(
                       height: height,
-                      decoration: BoxDecoration(
+                      decoration: WBBoxDecoration(
                         color: played
                             ? widget.accentColor
                             : widget.accentColor.withValues(alpha: 0.25),

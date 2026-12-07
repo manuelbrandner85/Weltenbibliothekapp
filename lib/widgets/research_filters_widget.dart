@@ -52,7 +52,7 @@ class _ResearchFiltersWidgetState extends State<ResearchFiltersWidget> {
                 children: [
                   Container(
                     padding: const EdgeInsets.all(8),
-                    decoration: BoxDecoration(
+                    decoration: WBBoxDecoration(
                       color: Colors.cyan.withValues(alpha: 0.2),
                       borderRadius: BorderRadius.circular(8),
                     ),
@@ -120,7 +120,7 @@ class _ResearchFiltersWidgetState extends State<ResearchFiltersWidget> {
 
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(
         color: Colors.cyan,
         borderRadius: BorderRadius.circular(12),
       ),

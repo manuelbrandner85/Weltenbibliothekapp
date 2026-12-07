@@ -152,7 +152,7 @@ class _ModerationQueueScreenState extends State<_ModerationQueueScreen> {
             const SizedBox(height: 6),
             Container(
               padding: const EdgeInsets.all(10),
-              decoration: BoxDecoration(
+              decoration: WBBoxDecoration(
                 color: Colors.white.withValues(alpha: 0.04),
                 borderRadius: BorderRadius.circular(8),
               ),

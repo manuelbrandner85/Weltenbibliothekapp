@@ -538,7 +538,7 @@ class _VorhangModulesScreenState extends State<VorhangModulesScreen>
                   backgroundColor: _gold,
                   foregroundColor: _bgBlack,
                   padding: const EdgeInsets.symmetric(vertical: 12),
-                  shape: RoundedRectangleBorder(
+                  shape: WBSlabShape(
                     borderRadius: BorderRadius.circular(10),
                   ),
                 ),
@@ -582,15 +582,15 @@ class _VorhangModulesScreenState extends State<VorhangModulesScreen>
             : null,
         filled: true,
         fillColor: Colors.white.withValues(alpha: 0.04),
-        border: OutlineInputBorder(
+        border: WBInsetBorder(
           borderRadius: BorderRadius.circular(12),
           borderSide: BorderSide(color: _gold.withValues(alpha: 0.2)),
         ),
-        enabledBorder: OutlineInputBorder(
+        enabledBorder: WBInsetBorder(
           borderRadius: BorderRadius.circular(12),
           borderSide: BorderSide(color: _gold.withValues(alpha: 0.2)),
         ),
-        focusedBorder: OutlineInputBorder(
+        focusedBorder: WBInsetBorder(
           borderRadius: BorderRadius.circular(12),
           borderSide: BorderSide(color: _gold.withValues(alpha: 0.6)),
         ),
@@ -776,7 +776,7 @@ class _VorhangModulesScreenState extends State<VorhangModulesScreen>
                           horizontal: 6,
                           vertical: 2,
                         ),
-                        decoration: BoxDecoration(
+                        decoration: WBBoxDecoration(world: WBWorld.vorhang, 
                           color: _gold.withValues(alpha: 0.15),
                           borderRadius: BorderRadius.circular(4),
                         ),
@@ -797,7 +797,7 @@ class _VorhangModulesScreenState extends State<VorhangModulesScreen>
                             horizontal: 6,
                             vertical: 2,
                           ),
-                          decoration: BoxDecoration(
+                          decoration: WBBoxDecoration(world: WBWorld.vorhang, 
                             gradient: LinearGradient(
                               colors: [_gold, _gold.withValues(alpha: 0.7)],
                             ),
@@ -822,7 +822,7 @@ class _VorhangModulesScreenState extends State<VorhangModulesScreen>
                             horizontal: 6,
                             vertical: 2,
                           ),
-                          decoration: BoxDecoration(
+                          decoration: WBBoxDecoration(world: WBWorld.vorhang, 
                             color: const Color(0xFF4CAF50),
                             borderRadius: BorderRadius.circular(4),
                           ),
@@ -1104,7 +1104,7 @@ class _BossTestScreenState extends State<_BossTestScreen> {
                     style: ElevatedButton.styleFrom(
                       backgroundColor: _gold,
                       foregroundColor: Colors.black,
-                      shape: RoundedRectangleBorder(
+                      shape: WBSlabShape(
                         borderRadius: BorderRadius.circular(14),
                       ),
                     ),
@@ -1261,7 +1261,7 @@ class _BossTestScreenState extends State<_BossTestScreen> {
                   horizontal: 28,
                   vertical: 14,
                 ),
-                shape: RoundedRectangleBorder(
+                shape: WBSlabShape(
                   borderRadius: BorderRadius.circular(12),
                 ),
               ),

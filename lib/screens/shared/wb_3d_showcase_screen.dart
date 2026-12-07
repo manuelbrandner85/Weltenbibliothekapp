@@ -1,3 +1,4 @@
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:flutter/material.dart';
 
 import '../../widgets/cinematic/wb_turntable.dart';
@@ -70,7 +71,7 @@ class _Wb3DShowcaseScreenState extends State<Wb3DShowcaseScreen> {
   @override
   Widget build(BuildContext context) {
     final m = _models[_i];
-    return Scaffold(
+    return WBScaffold(
       backgroundColor: const Color(0xFF000004),
       appBar: AppBar(
         backgroundColor: Colors.transparent,
@@ -108,7 +109,7 @@ class _Wb3DShowcaseScreenState extends State<Wb3DShowcaseScreen> {
                         padding: const EdgeInsets.symmetric(horizontal: 16),
                         height: 38,
                         alignment: Alignment.center,
-                        decoration: BoxDecoration(
+                        decoration: WBBoxDecoration(
                           color: sel
                               ? c.withValues(alpha: 0.20)
                               : Colors.white.withValues(alpha: 0.04),

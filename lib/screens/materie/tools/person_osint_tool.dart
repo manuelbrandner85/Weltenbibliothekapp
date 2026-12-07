@@ -1,3 +1,4 @@
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
@@ -126,7 +127,7 @@ class _PersonOsintToolState extends State<PersonOsintTool> {
   Widget _card(Widget child) => Container(
         margin: const EdgeInsets.only(bottom: 12),
         padding: const EdgeInsets.all(16),
-        decoration: BoxDecoration(
+        decoration: WBBoxDecoration(world: WBWorld.materie, 
           color: _kSurface,
           borderRadius: BorderRadius.circular(12),
           border: Border.all(color: _kBorder),
@@ -140,7 +141,7 @@ class _PersonOsintToolState extends State<PersonOsintTool> {
     final thumb = (s?['thumbnail']?['source'])?.toString();
     final pageUrl = (s?['content_urls']?['desktop']?['page'])?.toString();
     final isDisambig = (s?['type']?.toString() ?? '') == 'disambiguation';
-    return Scaffold(
+    return WBScaffold(world: WBWorld.materie, 
       backgroundColor: const Color(0xFF04080F),
       appBar: WBGlassAppBar(
         world: WBWorld.materie,
@@ -178,13 +179,13 @@ class _PersonOsintToolState extends State<PersonOsintTool> {
                     const Icon(Icons.search_rounded, color: _kMuted, size: 18),
                 filled: true,
                 fillColor: _kBg,
-                border: OutlineInputBorder(
+                border: WBInsetBorder(
                     borderRadius: BorderRadius.circular(8),
                     borderSide: const BorderSide(color: _kBorder)),
-                enabledBorder: OutlineInputBorder(
+                enabledBorder: WBInsetBorder(
                     borderRadius: BorderRadius.circular(8),
                     borderSide: const BorderSide(color: _kBorder)),
-                focusedBorder: OutlineInputBorder(
+                focusedBorder: WBInsetBorder(
                     borderRadius: BorderRadius.circular(8),
                     borderSide: const BorderSide(color: _kAccent)),
               ),
@@ -207,7 +208,7 @@ class _PersonOsintToolState extends State<PersonOsintTool> {
                   backgroundColor: _kAccent,
                   foregroundColor: Colors.white,
                   padding: const EdgeInsets.symmetric(vertical: 14),
-                  shape: RoundedRectangleBorder(
+                  shape: WBSlabShape(
                       borderRadius: BorderRadius.circular(8)),
                 ),
               ),

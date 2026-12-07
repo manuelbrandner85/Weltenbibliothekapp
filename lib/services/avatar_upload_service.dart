@@ -9,6 +9,7 @@
 /// - Avatar management
 library;
 
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:convert';
 import 'dart:io' if (dart.library.html) '../stubs/dart_io_stub.dart';
 import 'package:flutter/foundation.dart';
@@ -269,7 +270,7 @@ class AvatarUploadService {
       BuildContext context) async {
     return showDialog<ImageSource>(
       context: context,
-      builder: (context) => AlertDialog(
+      builder: (context) => WBAlertDialog(
         title: const Text('Profilbild auswählen'),
         content: Column(
           mainAxisSize: MainAxisSize.min,

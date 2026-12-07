@@ -1,3 +1,4 @@
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
@@ -207,7 +208,7 @@ class _ImageForensicsScreenState extends State<ImageForensicsScreen>
   Widget build(BuildContext context) {
     return DefaultTextStyle.merge(
       style: const TextStyle(decoration: TextDecoration.none),
-      child: Scaffold(
+      child: WBScaffold(world: WBWorld.materie, 
         backgroundColor: _bg,
         body: SafeArea(
           child: Column(
@@ -279,7 +280,7 @@ class _ImageForensicsScreenState extends State<ImageForensicsScreen>
           const Spacer(),
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-            decoration: BoxDecoration(
+            decoration: WBBoxDecoration(world: WBWorld.materie, 
               color: _green.withValues(alpha: 0.15),
               borderRadius: BorderRadius.circular(20),
               border: Border.all(color: _green.withValues(alpha: 0.4)),
@@ -305,7 +306,7 @@ class _ImageForensicsScreenState extends State<ImageForensicsScreen>
   Widget _buildInfoBanner() {
     return Container(
       padding: const EdgeInsets.all(14),
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(world: WBWorld.materie, 
         color: _blue.withValues(alpha: 0.08),
         borderRadius: BorderRadius.circular(14),
         border: Border.all(color: _blue.withValues(alpha: 0.2)),
@@ -356,7 +357,7 @@ class _ImageForensicsScreenState extends State<ImageForensicsScreen>
     final sizeKB = (_imageBytes?.length ?? 0) / 1024;
     return Container(
       padding: const EdgeInsets.all(12),
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(world: WBWorld.materie, 
         color: _card,
         borderRadius: BorderRadius.circular(16),
         border: Border.all(color: Colors.white.withValues(alpha: 0.08)),
@@ -407,7 +408,7 @@ class _ImageForensicsScreenState extends State<ImageForensicsScreen>
             }),
             child: Container(
               padding: const EdgeInsets.all(6),
-              decoration: BoxDecoration(
+              decoration: WBBoxDecoration(world: WBWorld.materie, 
                 color: Colors.white.withValues(alpha: 0.06),
                 borderRadius: BorderRadius.circular(8),
               ),
@@ -427,7 +428,7 @@ class _ImageForensicsScreenState extends State<ImageForensicsScreen>
         child: Container(
           width: double.infinity,
           height: 54,
-          decoration: BoxDecoration(
+          decoration: WBBoxDecoration(world: WBWorld.materie, 
             gradient: _isAnalyzing
                 ? null
                 : LinearGradient(
@@ -536,7 +537,7 @@ class _ImageForensicsScreenState extends State<ImageForensicsScreen>
         Container(
           width: double.infinity,
           padding: const EdgeInsets.all(18),
-          decoration: BoxDecoration(
+          decoration: WBBoxDecoration(world: WBWorld.materie, 
             color: verdictColor.withValues(alpha: 0.08),
             borderRadius: BorderRadius.circular(20),
             border: Border.all(color: verdictColor.withValues(alpha: 0.35)),
@@ -582,7 +583,7 @@ class _ImageForensicsScreenState extends State<ImageForensicsScreen>
               Container(
                 padding:
                     const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-                decoration: BoxDecoration(
+                decoration: WBBoxDecoration(world: WBWorld.materie, 
                   color: isAI
                       ? _green.withValues(alpha: 0.1)
                       : Colors.white.withValues(alpha: 0.05),
@@ -626,7 +627,7 @@ class _ImageForensicsScreenState extends State<ImageForensicsScreen>
             color: _blue,
             child: Container(
               padding: const EdgeInsets.all(14),
-              decoration: BoxDecoration(
+              decoration: WBBoxDecoration(world: WBWorld.materie, 
                 color: _blue.withValues(alpha: 0.06),
                 borderRadius: BorderRadius.circular(12),
                 border: Border.all(color: _blue.withValues(alpha: 0.15)),
@@ -652,7 +653,7 @@ class _ImageForensicsScreenState extends State<ImageForensicsScreen>
             color: a['isAIGenerated'] == true ? _red : _green,
             child: Container(
               padding: const EdgeInsets.all(14),
-              decoration: BoxDecoration(
+              decoration: WBBoxDecoration(world: WBWorld.materie, 
                 color: (a['isAIGenerated'] == true ? _red : _green)
                     .withValues(alpha: 0.07),
                 borderRadius: BorderRadius.circular(12),
@@ -708,7 +709,7 @@ class _ImageForensicsScreenState extends State<ImageForensicsScreen>
             color: Colors.teal,
             child: Container(
               padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
-              decoration: BoxDecoration(
+              decoration: WBBoxDecoration(world: WBWorld.materie, 
                 color: Colors.teal.withValues(alpha: 0.07),
                 borderRadius: BorderRadius.circular(12),
                 border: Border.all(color: Colors.teal.withValues(alpha: 0.2)),
@@ -773,7 +774,7 @@ class _ImageForensicsScreenState extends State<ImageForensicsScreen>
         if (a['format'] != null) ...[
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-            decoration: BoxDecoration(
+            decoration: WBBoxDecoration(world: WBWorld.materie, 
               color: Colors.white.withValues(alpha: 0.04),
               borderRadius: BorderRadius.circular(12),
               border: Border.all(color: Colors.white.withValues(alpha: 0.07)),
@@ -846,7 +847,7 @@ class _PickerButton extends StatelessWidget {
       onTap: onTap,
       child: Container(
         height: 52,
-        decoration: BoxDecoration(
+        decoration: WBBoxDecoration(world: WBWorld.materie, 
           color: color.withValues(alpha: 0.1),
           borderRadius: BorderRadius.circular(16),
           border: Border.all(color: color.withValues(alpha: 0.3)),
@@ -900,7 +901,7 @@ class _EvidenceItem extends StatelessWidget {
     return Container(
       margin: const EdgeInsets.only(bottom: 6),
       padding: const EdgeInsets.all(10),
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(world: WBWorld.materie, 
         color: color.withValues(alpha: 0.07),
         borderRadius: BorderRadius.circular(10),
         border: Border.all(color: color.withValues(alpha: 0.2)),
@@ -924,7 +925,7 @@ class _TestResultCard extends StatelessWidget {
 
     return Container(
       padding: const EdgeInsets.all(12),
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(world: WBWorld.materie, 
         color: color.withValues(alpha: 0.06),
         borderRadius: BorderRadius.circular(12),
         border: Border.all(color: color.withValues(alpha: 0.18)),
@@ -977,7 +978,7 @@ class _Tag extends StatelessWidget {
     return Container(
       margin: const EdgeInsets.only(right: 6, top: 4),
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(world: WBWorld.materie, 
         color: color.withValues(alpha: 0.15),
         borderRadius: BorderRadius.circular(6),
       ),

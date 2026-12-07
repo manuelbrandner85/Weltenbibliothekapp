@@ -1,20 +1,14 @@
 /// 🐇 RABBIT-HOLE-PORTAL — Cinematic Entry zum Kaninchenbau.
 ///
-/// Mehrschichtige Tiefenanimation:
-///   1. Deep Starfield (langsam rotierende Hintergrund-Sterne)
-///   2. Nebula Clouds (3 farbige Glow-Orbe, parallaktisch)
-///   3. Tunnel-Spirale (perspektivische Ringe ziehen sich zur Mitte)
-///   4. Foreground Sparks (gold/rote Funken die nach außen fliegen)
-///   5. Glow-Suchring (pulsierender Portalrand)
-///   6. Virgil-Typewriter ("Was möchtest du erforschen?")
-///   7. Vorgeschlagene Themen (Hot Topics als Chips)
-///
-/// Beim Submit: Suchring kollabiert, Portal-Tunnel schießt nach vorne, dann fade.
+/// Man sinkt in einen echten Schacht (KbShaft), dann erscheinen Virgils Frage,
+/// das Suchfeld, vorgeschlagene Themen und die Werkzeuge. Beim Absenden
+/// stürzt man hinab und blendet aus.
 library;
 
-import 'dart:math' as math;
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:weltenbibliothek/widgets/wb/wb_photo_tile.dart';
 import '../../tools/country_compare_tool.dart';
 import '../../tools/eu_parliament_tracker_screen.dart';
 import '../../tools/gdelt_tone_screen.dart';
@@ -29,18 +23,19 @@ import '../../tools/world_event_radar_screen.dart';
 import '../screens/my_investigations_screen.dart';
 import '../services/kb_history_service.dart';
 import 'kb_design.dart';
+import 'kb_shaft.dart';
 
 class _OsintToolDef {
   final IconData icon;
   final String title;
   final String subtitle;
-  final Color color;
+  final String photo;
   final Widget Function() screenBuilder;
   const _OsintToolDef({
     required this.icon,
     required this.title,
     required this.subtitle,
-    required this.color,
+    required this.photo,
     required this.screenBuilder,
   });
 }
@@ -56,7 +51,6 @@ class CinematicIntro extends StatefulWidget {
 class _CinematicIntroState extends State<CinematicIntro>
     with TickerProviderStateMixin {
   late final AnimationController _intro; // 0→1 Aufbau-Animation
-  late final AnimationController _ambient; // Endlos-Loop für Sterne/Nebel
   late final AnimationController _portal; // Pulsierender Suchring
   late final AnimationController _collapse; // Submit → Portal-Kollaps
 
@@ -91,10 +85,6 @@ class _CinematicIntroState extends State<CinematicIntro>
       vsync: this,
       duration: const Duration(milliseconds: 2400),
     );
-    _ambient = AnimationController(
-      vsync: this,
-      duration: const Duration(seconds: 22),
-    )..repeat();
     _portal = AnimationController(
       vsync: this,
       duration: const Duration(seconds: 4),
@@ -130,7 +120,6 @@ class _CinematicIntroState extends State<CinematicIntro>
   @override
   void dispose() {
     _intro.dispose();
-    _ambient.dispose();
     _portal.dispose();
     _collapse.dispose();
     _ctrl.dispose();
@@ -169,10 +158,10 @@ class _CinematicIntroState extends State<CinematicIntro>
       child: Container(
         color: KbDesign.voidBlack,
         child: AnimatedBuilder(
-          animation: Listenable.merge([_intro, _ambient, _portal, _collapse]),
-          builder: (_, __) {
+          animation: Listenable.merge([_intro, _portal, _collapse]),
+          child: const KbShaft(),
+          builder: (context, child) {
             final p = _intro.value;
-            final ambient = _ambient.value;
             final portal = _portal.value;
             final collapse = _collapse.value;
 
@@ -187,40 +176,17 @@ class _CinematicIntroState extends State<CinematicIntro>
                 child: Stack(
                   fit: StackFit.expand,
                   children: [
-                    // 1. Deep Starfield (immer da)
-                    CustomPaint(
-                      painter: _DeepStarfieldPainter(
-                        progress: p,
-                        rotation: ambient * 2 * math.pi,
+                    // Beim Eintritt sinkt man schnell, danach ruhig.
+                    Opacity(
+                      opacity: Curves.easeOut.transform(p),
+                      child: Transform.scale(
+                        scale: 1 + 0.5 * Curves.easeOutCubic.transform(p),
+                        child: child,
                       ),
                     ),
-                    // 2. Nebula Clouds
-                    CustomPaint(
-                      painter: _NebulaPainter(
-                        progress: p,
-                        time: ambient,
-                      ),
-                    ),
-                    // 3. Tunnel-Spirale
-                    CustomPaint(
-                      painter: _TunnelPainter(
-                        progress: p,
-                        time: ambient,
-                        collapse: collapse,
-                      ),
-                    ),
-                    // 4. Foreground Sparks
-                    if (p > 0.4)
-                      CustomPaint(
-                        painter: _SparksPainter(
-                          progress: p,
-                          time: ambient,
-                        ),
-                      ),
                     // 5. Portal-Center: Glow-Ring oder Suchfeld
                     Center(
-                      child:
-                          _ready ? _buildPrompt(portal) : _buildPortalRing(p),
+                      child: _ready ? _buildPrompt(portal) : null,
                     ),
                     // Close-Button
                     if (_ready && collapse < 0.05)
@@ -291,33 +257,6 @@ class _CinematicIntroState extends State<CinematicIntro>
     );
   }
 
-  /// Vor-Bereitschafts-Animation: leuchtender Punkt → Portal-Ring
-  Widget _buildPortalRing(double p) {
-    final size = 30 + p * 240;
-    return Container(
-      width: size,
-      height: size,
-      decoration: BoxDecoration(
-        shape: BoxShape.circle,
-        gradient: RadialGradient(
-          colors: [
-            KbDesign.neonRedSoft.withValues(alpha: 0.0),
-            KbDesign.neonRed.withValues(alpha: 0.0),
-            KbDesign.neonRed.withValues(alpha: 0.85 * p),
-          ],
-          stops: const [0.0, 0.78, 1.0],
-        ),
-        boxShadow: [
-          BoxShadow(
-            color: KbDesign.neonRed.withValues(alpha: 0.5 * p),
-            blurRadius: 30 + p * 80,
-            spreadRadius: 4,
-          ),
-        ],
-      ),
-    );
-  }
-
   /// Bereitschafts-Prompt: Virgil-Text + Glas-Suchring + Suggestion-Chips
   Widget _buildPrompt(double portalT) {
     final pulse = 0.85 + 0.15 * portalT;
@@ -331,36 +270,7 @@ class _CinematicIntroState extends State<CinematicIntro>
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
           const SizedBox(height: 40),
-          // Virgil-Logo / Rabbit-Hole-Marker
-          Container(
-            width: 86,
-            height: 86,
-            decoration: BoxDecoration(
-              shape: BoxShape.circle,
-              gradient: RadialGradient(
-                colors: [
-                  KbDesign.neonRedSoft.withValues(alpha: 0.95 * pulse),
-                  KbDesign.neonRed.withValues(alpha: 0.7 * pulse),
-                  Colors.transparent,
-                ],
-                stops: const [0.0, 0.55, 1.0],
-              ),
-              boxShadow: [
-                BoxShadow(
-                  color: KbDesign.neonRed.withValues(alpha: 0.5 * pulse),
-                  blurRadius: 40 + 20 * pulse,
-                  spreadRadius: 4,
-                ),
-              ],
-              border: Border.all(
-                color: Colors.white.withValues(alpha: 0.4 * pulse),
-                width: 1.2,
-              ),
-            ),
-            child: const Center(
-              child: Text('🐇', style: TextStyle(fontSize: 44)),
-            ),
-          ),
+          const KbHare(),
           const SizedBox(height: 26),
           // Virgil-Label
           Row(
@@ -415,7 +325,7 @@ class _CinematicIntroState extends State<CinematicIntro>
             duration: const Duration(milliseconds: 400),
             opacity: _typewriterDone ? 1.0 : 0.0,
             child: Container(
-              decoration: BoxDecoration(
+              decoration: WBBoxDecoration(world: WBWorld.materie, 
                 borderRadius: BorderRadius.circular(16),
                 gradient: const LinearGradient(
                   begin: Alignment.topCenter,
@@ -426,12 +336,12 @@ class _CinematicIntroState extends State<CinematicIntro>
                   ],
                 ),
                 border: Border.all(
-                  color: const Color(0xFF6AB2FF).withValues(alpha: 0.55),
+                  color: const Color(0xFFB08A4C).withValues(alpha: 0.55),
                   width: 1.5,
                 ),
                 boxShadow: [
                   BoxShadow(
-                    color: const Color(0xFF2196F3)
+                    color: const Color(0xFF8A6A34)
                         .withValues(alpha: 0.18 + 0.08 * pulse),
                     blurRadius: 32,
                   ),
@@ -594,71 +504,71 @@ class _CinematicIntroState extends State<CinematicIntro>
     _OsintToolDef(
       icon: Icons.hub,
       title: 'Power-Network',
-      subtitle: 'OpenSanctions + 6 Leaks',
-      color: const Color(0xFFE53935),
+      subtitle: 'Sanktionen, Leaks, Netz',
+      photo: 'power_network',
       screenBuilder: () => const PowerNetworkExplorerScreen(),
     ),
     _OsintToolDef(
       icon: Icons.biotech,
       title: 'Studien-Analyst',
       subtitle: 'PubMed + Semantic + AI',
-      color: const Color(0xFF26C6DA),
+      photo: 'studien',
       screenBuilder: () => const StudyAnalystScreen(),
     ),
     _OsintToolDef(
       icon: Icons.history,
       title: 'Versions-Waechter',
       subtitle: 'Wayback-Diff + Watchlist',
-      color: const Color(0xFFFF7043),
+      photo: 'versionen',
       screenBuilder: () => const VersionWatcherScreen(),
     ),
     _OsintToolDef(
       icon: Icons.how_to_vote,
       title: 'EU-Parlament',
       subtitle: 'Live-Votes + MEP-Browser',
-      color: const Color(0xFF2196F3),
+      photo: 'eu_parlament',
       screenBuilder: () => const EuParliamentTrackerScreen(),
     ),
     _OsintToolDef(
       icon: Icons.travel_explore_rounded,
       title: 'IP / ASN-Lookup',
       subtitle: 'Geolocation, ISP, ASN',
-      color: const Color(0xFFE53935),
+      photo: 'ip',
       screenBuilder: () => const IpOsintTool(),
     ),
     _OsintToolDef(
       icon: Icons.person_search_rounded,
       title: 'Personen-Recherche',
       subtitle: 'Wikipedia / oeffentlich',
-      color: const Color(0xFFAB47BC),
+      photo: 'personen',
       screenBuilder: () => const PersonOsintTool(),
     ),
     _OsintToolDef(
       icon: Icons.compare_rounded,
       title: 'Propaganda-Vergleich',
       subtitle: 'Zwei Quellen gegenueber',
-      color: const Color(0xFFFF7043),
+      photo: 'propaganda',
       screenBuilder: () => const PropagandaCompareScreen(),
     ),
     _OsintToolDef(
       icon: Icons.public_rounded,
       title: 'Welt-Radar',
       subtitle: 'Erdbeben, Katastrophen live',
-      color: const Color(0xFFEF5350),
+      photo: 'ereignisse',
       screenBuilder: () => const WorldEventRadarScreen(),
     ),
     _OsintToolDef(
       icon: Icons.insights_rounded,
       title: 'Medien-Tonalitaet',
       subtitle: 'GDELT: Weltpresse-Stimmung',
-      color: const Color(0xFFFF8F00),
+      photo: 'medien',
       screenBuilder: () => const GdeltToneScreen(),
     ),
     _OsintToolDef(
       icon: Icons.public_rounded,
       title: 'Laender-Vergleich',
       subtitle: 'Bevoelkerung, Gini, Sprachen',
-      color: const Color(0xFF26C6DA),
+      photo: 'laender',
       screenBuilder: () => const CountryCompareTool(),
     ),
   ];
@@ -693,13 +603,14 @@ class _CinematicIntroState extends State<CinematicIntro>
           physics: const NeverScrollableScrollPhysics(),
           mainAxisSpacing: 10,
           crossAxisSpacing: 10,
-          childAspectRatio: 2.8,
+          childAspectRatio: 1.25,
           children: _osintTools
-              .map((t) => _OsintToolTile(
+              .map((t) => WBPhotoTile(
+                    photo: wbToolPhoto('materie_${t.photo}'),
+                    world: WBWorld.materie,
                     icon: t.icon,
-                    title: t.title,
-                    subtitle: t.subtitle,
-                    accentColor: t.color,
+                    label: t.title,
+                    sub: t.subtitle,
                     onTap: () {
                       HapticFeedback.selectionClick();
                       Navigator.push(context,
@@ -719,7 +630,7 @@ class _CinematicIntroState extends State<CinematicIntro>
           child: Container(
             width: double.infinity,
             padding: const EdgeInsets.symmetric(vertical: 10),
-            decoration: BoxDecoration(
+            decoration: WBBoxDecoration(world: WBWorld.materie, 
               borderRadius: BorderRadius.circular(10),
               border: Border.all(
                   color: KbDesign.neonRedSoft.withValues(alpha: 0.35)),
@@ -733,7 +644,7 @@ class _CinematicIntroState extends State<CinematicIntro>
                     color: KbDesign.neonRedSoft.withValues(alpha: 0.8)),
                 const SizedBox(width: 6),
                 Text(
-                  'Alle Werkzeuge anzeigen (29 gesamt)',
+                  'Alle Werkzeuge anzeigen',
                   style: TextStyle(
                     color: Colors.white.withValues(alpha: 0.6),
                     fontSize: 11,
@@ -750,97 +661,6 @@ class _CinematicIntroState extends State<CinematicIntro>
 
   // _showOsintSearch entfernt: OSINT-Tools navigieren jetzt direkt
   // in eigene Cinematic-Screens statt einen Such-Dialog zu oeffnen.
-}
-
-class _OsintToolTile extends StatefulWidget {
-  final IconData icon;
-  final String title;
-  final String subtitle;
-  final Color accentColor;
-  final VoidCallback onTap;
-
-  const _OsintToolTile({
-    required this.icon,
-    required this.title,
-    required this.subtitle,
-    required this.accentColor,
-    required this.onTap,
-  });
-
-  @override
-  State<_OsintToolTile> createState() => _OsintToolTileState();
-}
-
-class _OsintToolTileState extends State<_OsintToolTile> {
-  bool _pressed = false;
-
-  @override
-  Widget build(BuildContext context) {
-    return GestureDetector(
-      onTapDown: (_) => setState(() => _pressed = true),
-      onTapUp: (_) {
-        setState(() => _pressed = false);
-        widget.onTap();
-      },
-      onTapCancel: () => setState(() => _pressed = false),
-      child: AnimatedContainer(
-        duration: const Duration(milliseconds: 120),
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(12),
-          color: _pressed
-              ? widget.accentColor.withValues(alpha: 0.15)
-              : const Color(0xFF0E0E1A),
-          border: Border.all(
-            color: _pressed
-                ? widget.accentColor.withValues(alpha: 0.7)
-                : widget.accentColor.withValues(alpha: 0.25),
-            width: 1.2,
-          ),
-          boxShadow: _pressed
-              ? [
-                  BoxShadow(
-                      color: widget.accentColor.withValues(alpha: 0.2),
-                      blurRadius: 12)
-                ]
-              : [],
-        ),
-        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
-        child: Row(
-          children: [
-            Icon(widget.icon, color: widget.accentColor, size: 18),
-            const SizedBox(width: 8),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Text(
-                    widget.title,
-                    style: const TextStyle(
-                      color: Colors.white,
-                      fontSize: 11,
-                      fontWeight: FontWeight.w600,
-                    ),
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                  ),
-                  Text(
-                    widget.subtitle,
-                    style: TextStyle(
-                      color: Colors.white.withValues(alpha: 0.4),
-                      fontSize: 9,
-                    ),
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                  ),
-                ],
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
 }
 
 class _SuggestionChip extends StatefulWidget {
@@ -869,7 +689,7 @@ class _SuggestionChipState extends State<_SuggestionChip> {
         child: AnimatedContainer(
           duration: const Duration(milliseconds: 200),
           padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
-          decoration: BoxDecoration(
+          decoration: WBBoxDecoration(world: WBWorld.materie, 
             borderRadius: BorderRadius.circular(20),
             color: _hover
                 ? KbDesign.neonRed.withValues(alpha: 0.18)
@@ -909,181 +729,3 @@ class _SuggestionChipState extends State<_SuggestionChip> {
 // PAINTERS
 // ═══════════════════════════════════════════════════════════════
 
-class _DeepStarfieldPainter extends CustomPainter {
-  final double progress;
-  final double rotation;
-  _DeepStarfieldPainter({required this.progress, required this.rotation});
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final center = size.center(Offset.zero);
-    canvas.save();
-    canvas.translate(center.dx, center.dy);
-    canvas.rotate(rotation * 0.06);
-    canvas.translate(-center.dx, -center.dy);
-
-    final rng = math.Random(42);
-    final paint = Paint();
-    for (var i = 0; i < 280; i++) {
-      final x = rng.nextDouble() * size.width;
-      final y = rng.nextDouble() * size.height;
-      final r = rng.nextDouble() * 1.6 + 0.3;
-      final twinkle = 0.5 + 0.5 * math.sin(rotation * 4 + i * 1.7);
-      final alpha = (rng.nextDouble() * 0.65 + 0.15) * progress * twinkle;
-      paint.color = Colors.white.withValues(alpha: alpha);
-      canvas.drawCircle(Offset(x, y), r, paint);
-    }
-    canvas.restore();
-  }
-
-  @override
-  bool shouldRepaint(covariant _DeepStarfieldPainter old) =>
-      old.progress != progress || old.rotation != rotation;
-}
-
-class _NebulaPainter extends CustomPainter {
-  final double progress;
-  final double time;
-  _NebulaPainter({required this.progress, required this.time});
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final orbs = [
-      _NebulaOrb(
-        color: KbDesign.neonRed,
-        baseX: 0.18,
-        baseY: 0.22,
-        radius: size.shortestSide * 0.55,
-        speed: 1.0,
-      ),
-      _NebulaOrb(
-        color: const Color(0xFF7C4DFF),
-        baseX: 0.82,
-        baseY: 0.30,
-        radius: size.shortestSide * 0.45,
-        speed: -0.7,
-      ),
-      _NebulaOrb(
-        color: KbDesign.goldAccent,
-        baseX: 0.5,
-        baseY: 0.85,
-        radius: size.shortestSide * 0.5,
-        speed: 0.5,
-      ),
-    ];
-
-    for (final orb in orbs) {
-      final angle = time * 2 * math.pi * orb.speed;
-      final dx = orb.baseX * size.width + math.cos(angle) * 30;
-      final dy = orb.baseY * size.height + math.sin(angle) * 20;
-      final paint = Paint()
-        ..shader = RadialGradient(
-          colors: [
-            orb.color.withValues(alpha: 0.18 * progress),
-            orb.color.withValues(alpha: 0.0),
-          ],
-          stops: const [0.0, 1.0],
-        ).createShader(
-          Rect.fromCircle(center: Offset(dx, dy), radius: orb.radius),
-        );
-      canvas.drawCircle(Offset(dx, dy), orb.radius, paint);
-    }
-  }
-
-  @override
-  bool shouldRepaint(covariant _NebulaPainter old) =>
-      old.progress != progress || old.time != time;
-}
-
-class _NebulaOrb {
-  final Color color;
-  final double baseX;
-  final double baseY;
-  final double radius;
-  final double speed;
-  _NebulaOrb({
-    required this.color,
-    required this.baseX,
-    required this.baseY,
-    required this.radius,
-    required this.speed,
-  });
-}
-
-class _TunnelPainter extends CustomPainter {
-  final double progress;
-  final double time;
-  final double collapse;
-  _TunnelPainter({
-    required this.progress,
-    required this.time,
-    required this.collapse,
-  });
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final center = size.center(Offset.zero);
-    final maxR = size.shortestSide * 0.95;
-
-    // Perspektivische Ringe ziehen sich zur Mitte
-    for (var i = 0; i < 14; i++) {
-      // i=0 = innerster Ring, i=13 = äußerster
-      final base = i / 14.0;
-      // Ringe bewegen sich kontinuierlich nach innen (vorwärts-Tiefenfahrt)
-      final t = (base - time) % 1.0;
-      final radius = maxR * (0.05 + t * 1.0);
-      // Beim Kollaps: alle Ringe nach außen schießen
-      final collapsedR = radius + collapse * maxR * 1.4;
-      final fade = (1.0 - t) * progress * (1.0 - collapse * 0.7);
-      if (fade <= 0) continue;
-
-      final paint = Paint()
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = 1.0 + (1.0 - t) * 1.5
-        ..color = KbDesign.neonRed.withValues(alpha: 0.18 * fade);
-      canvas.drawCircle(center, collapsedR, paint);
-
-      // Innerer Glow-Ring (heller)
-      final glowPaint = Paint()
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = 0.8
-        ..color = KbDesign.neonRedSoft.withValues(alpha: 0.35 * fade * (1 - t));
-      canvas.drawCircle(center, collapsedR, glowPaint);
-    }
-  }
-
-  @override
-  bool shouldRepaint(covariant _TunnelPainter old) =>
-      old.progress != progress || old.time != time || old.collapse != collapse;
-}
-
-class _SparksPainter extends CustomPainter {
-  final double progress;
-  final double time;
-  _SparksPainter({required this.progress, required this.time});
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final center = size.center(Offset.zero);
-    final rng = math.Random(123);
-    final paint = Paint();
-
-    for (var i = 0; i < 40; i++) {
-      final angle = rng.nextDouble() * 2 * math.pi;
-      final speed = 0.4 + rng.nextDouble() * 0.6;
-      // Funken fliegen vom Zentrum nach außen
-      final t = (time * speed + rng.nextDouble()) % 1.0;
-      final dist = t * size.shortestSide * 0.6;
-      final dx = center.dx + math.cos(angle) * dist;
-      final dy = center.dy + math.sin(angle) * dist;
-      final fade = (1.0 - t) * progress;
-      final color = rng.nextBool() ? KbDesign.neonRedSoft : KbDesign.goldAccent;
-      paint.color = color.withValues(alpha: fade * 0.8);
-      canvas.drawCircle(Offset(dx, dy), 1.4, paint);
-    }
-  }
-
-  @override
-  bool shouldRepaint(covariant _SparksPainter old) =>
-      old.progress != progress || old.time != time;
-}

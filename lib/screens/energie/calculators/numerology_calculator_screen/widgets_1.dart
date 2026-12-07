@@ -335,7 +335,7 @@ extension _Widgets1 on _NumerologyCalculatorScreenState {
       child: AnimatedContainer(
         duration: const Duration(milliseconds: 200),
         padding: const EdgeInsets.symmetric(vertical: 12),
-        decoration: BoxDecoration(
+        decoration: WBBoxDecoration(world: WBWorld.energie, 
           color: active
               ? const Color(0xFF7C4DFF).withValues(alpha: 0.32)
               : Colors.transparent,
@@ -427,7 +427,7 @@ extension _Widgets1 on _NumerologyCalculatorScreenState {
               Container(
                 padding:
                     const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-                decoration: BoxDecoration(
+                decoration: WBBoxDecoration(world: WBWorld.energie, 
                   color: const Color(0xFFC9A84C).withValues(alpha: 0.18),
                   borderRadius: BorderRadius.circular(20),
                 ),

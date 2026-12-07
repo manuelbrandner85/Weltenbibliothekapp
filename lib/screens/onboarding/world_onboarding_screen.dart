@@ -168,7 +168,7 @@ class _WorldOnboardingScreenState extends State<WorldOnboardingScreen>
               animation: _glow,
               builder: (_, __) => Positioned.fill(
                 child: DecoratedBox(
-                  decoration: BoxDecoration(
+                  decoration: WBBoxDecoration(
                     gradient: RadialGradient(
                       center: Alignment.topCenter,
                       radius: 1.5,
@@ -222,7 +222,7 @@ class _WorldOnboardingScreenState extends State<WorldOnboardingScreen>
                         margin: const EdgeInsets.symmetric(horizontal: 4),
                         width: active ? 28 : 8,
                         height: 8,
-                        decoration: BoxDecoration(
+                        decoration: WBBoxDecoration(
                           color: active
                               ? widget.accent
                               : widget.accent.withValues(alpha: 0.3),
@@ -245,7 +245,7 @@ class _WorldOnboardingScreenState extends State<WorldOnboardingScreen>
                         foregroundColor: Colors.black,
                         elevation: 8,
                         shadowColor: widget.accent.withValues(alpha: 0.6),
-                        shape: RoundedRectangleBorder(
+                        shape: WBSlabShape(
                           borderRadius: BorderRadius.circular(28),
                         ),
                         textStyle: const TextStyle(

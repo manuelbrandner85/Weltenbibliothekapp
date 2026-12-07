@@ -102,7 +102,7 @@ class _UrsprungCommunityTabState extends State<UrsprungCommunityTab> {
       context: context,
       isScrollControlled: true,
       backgroundColor: _surface,
-      shape: const RoundedRectangleBorder(
+      shape: const WBSlabShape(
           borderRadius: BorderRadius.vertical(top: Radius.circular(20))),
       builder: (ctx) => Padding(
         padding: EdgeInsets.only(
@@ -132,7 +132,7 @@ class _UrsprungCommunityTabState extends State<UrsprungCommunityTab> {
                     TextStyle(color: Colors.white.withValues(alpha: 0.4)),
                 filled: true,
                 fillColor: const Color(0xFF0F0F28),
-                border: OutlineInputBorder(
+                border: WBInsetBorder(
                   borderRadius: BorderRadius.circular(12),
                   borderSide: BorderSide.none,
                 ),
@@ -145,7 +145,7 @@ class _UrsprungCommunityTabState extends State<UrsprungCommunityTab> {
                 style: ElevatedButton.styleFrom(
                   backgroundColor: _cyan,
                   foregroundColor: Colors.black,
-                  shape: RoundedRectangleBorder(
+                  shape: WBSlabShape(
                       borderRadius: BorderRadius.circular(12)),
                 ),
                 onPressed: () async {
@@ -206,7 +206,7 @@ class _UrsprungCommunityTabState extends State<UrsprungCommunityTab> {
     return WBScaffold(
       world: WBWorld.ursprung,
       backgroundColor: _bg,
-      appBar: AppBar(
+      appBar: AppBar(flexibleSpace: const WBAppBarWall(world: WBWorld.ursprung), 
         backgroundColor: _surface,
         elevation: 0,
         title: const Text('Beiträge',

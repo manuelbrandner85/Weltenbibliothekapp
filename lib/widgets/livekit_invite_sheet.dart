@@ -7,6 +7,7 @@
 /// Dark glassmorphic styling, accent passed in by the caller.
 library;
 
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:ui';
 
 import 'package:flutter/material.dart';
@@ -145,7 +146,7 @@ class _InviteSheetState extends State<_InviteSheet> {
           constraints: BoxConstraints(
             maxHeight: MediaQuery.of(context).size.height * 0.8,
           ),
-          decoration: BoxDecoration(
+          decoration: WBBoxDecoration(
             color: const Color(0xFF121212).withValues(alpha: 0.96),
             borderRadius: const BorderRadius.vertical(top: Radius.circular(20)),
             border: Border(
@@ -161,7 +162,7 @@ class _InviteSheetState extends State<_InviteSheet> {
                 Container(
                   width: 40,
                   height: 4,
-                  decoration: BoxDecoration(
+                  decoration: WBBoxDecoration(
                     color: Colors.white.withValues(alpha: 0.25),
                     borderRadius: BorderRadius.circular(2),
                   ),
@@ -200,7 +201,7 @@ class _InviteSheetState extends State<_InviteSheet> {
                         backgroundColor: accent.withValues(alpha: 0.18),
                         foregroundColor: accent,
                         padding: const EdgeInsets.symmetric(vertical: 14),
-                        shape: RoundedRectangleBorder(
+                        shape: WBSlabShape(
                           borderRadius: BorderRadius.circular(12),
                           side: BorderSide(
                             color: accent.withValues(alpha: 0.4),
@@ -236,7 +237,7 @@ class _InviteSheetState extends State<_InviteSheet> {
                           : null,
                       filled: true,
                       fillColor: Colors.white.withValues(alpha: 0.07),
-                      border: OutlineInputBorder(
+                      border: WBInsetBorder(
                         borderRadius: BorderRadius.circular(12),
                         borderSide: BorderSide.none,
                       ),
@@ -356,7 +357,7 @@ class _InviteSheetState extends State<_InviteSheet> {
                         backgroundColor: accent,
                         foregroundColor: Colors.black,
                         padding: const EdgeInsets.symmetric(vertical: 14),
-                        shape: RoundedRectangleBorder(
+                        shape: WBSlabShape(
                           borderRadius: BorderRadius.circular(12),
                         ),
                       ),

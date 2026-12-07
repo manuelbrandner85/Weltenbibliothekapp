@@ -9,6 +9,7 @@
 /// - Smooth Transition zu echtem Content
 library;
 
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:flutter/material.dart';
 import 'package:shimmer/shimmer.dart';
 
@@ -35,7 +36,7 @@ class LoadingSkeletons {
     return Container(
       width: width,
       height: height,
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(borderRadius),
       ),

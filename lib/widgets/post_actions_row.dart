@@ -1,3 +1,4 @@
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:supabase_flutter/supabase_flutter.dart';
@@ -127,7 +128,7 @@ class _PostActionsRowState extends State<PostActionsRow> {
         if (mounted) {
           showDialog(
             context: context,
-            builder: (context) => AlertDialog(
+            builder: (context) => WBAlertDialog(
               title: const Text('Beitrag teilen'),
               content: SelectableText(shareText),
               actions: [

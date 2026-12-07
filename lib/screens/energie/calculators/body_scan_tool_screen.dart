@@ -66,7 +66,7 @@ class _BodyScanToolScreenState extends State<BodyScanToolScreen>
     return WBScaffold(
       world: WBWorld.energie,
       backgroundColor: const Color(0xFF06040F),
-      appBar: AppBar(
+      appBar: AppBar(flexibleSpace: const WBAppBarWall(world: WBWorld.energie), 
         backgroundColor: Colors.white.withValues(alpha: 0.05),
         title: const Text('🧘 Körperscan',
             style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
@@ -330,7 +330,7 @@ class _ScanTabState extends State<_ScanTab> {
                   disabledBackgroundColor: Colors.white.withValues(alpha: 0.1),
                   disabledForegroundColor: Colors.white38,
                   padding: const EdgeInsets.symmetric(vertical: 14),
-                  shape: RoundedRectangleBorder(
+                  shape: WBSlabShape(
                       borderRadius: BorderRadius.circular(12))),
             ),
           ),
@@ -421,7 +421,7 @@ class _ScanTabState extends State<_ScanTab> {
       context: context,
       isScrollControlled: true,
       backgroundColor: Colors.transparent,
-      shape: const RoundedRectangleBorder(
+      shape: const WBSlabShape(
           borderRadius: BorderRadius.vertical(top: Radius.circular(20))),
       builder: (sheetCtx) => StatefulBuilder(
         builder: (sheetCtx2, setSheet) => Container(
@@ -444,7 +444,7 @@ class _ScanTabState extends State<_ScanTab> {
                   child: Container(
                     width: 40,
                     height: 4,
-                    decoration: BoxDecoration(
+                    decoration: WBBoxDecoration(world: WBWorld.energie, 
                         color: Colors.white24,
                         borderRadius: BorderRadius.circular(2)),
                   ),
@@ -527,17 +527,17 @@ class _ScanTabState extends State<_ScanTab> {
                         const TextStyle(color: Colors.white38, fontSize: 13),
                     filled: true,
                     fillColor: Colors.white.withValues(alpha: 0.06),
-                    border: OutlineInputBorder(
+                    border: WBInsetBorder(
                       borderRadius: BorderRadius.circular(12),
                       borderSide: BorderSide(
                           color: Colors.white.withValues(alpha: 0.2)),
                     ),
-                    enabledBorder: OutlineInputBorder(
+                    enabledBorder: WBInsetBorder(
                       borderRadius: BorderRadius.circular(12),
                       borderSide: BorderSide(
                           color: Colors.white.withValues(alpha: 0.2)),
                     ),
-                    focusedBorder: OutlineInputBorder(
+                    focusedBorder: WBInsetBorder(
                       borderRadius: BorderRadius.circular(12),
                       borderSide: const BorderSide(color: _kPink),
                     ),
@@ -591,7 +591,7 @@ class _ScanTabState extends State<_ScanTab> {
                             : Colors.white.withValues(alpha: 0.1),
                         disabledForegroundColor: Colors.white70,
                         padding: const EdgeInsets.symmetric(vertical: 14),
-                        shape: RoundedRectangleBorder(
+                        shape: WBSlabShape(
                             borderRadius: BorderRadius.circular(12))),
                   ),
                 ),
@@ -736,7 +736,7 @@ class _HistoryTabState extends State<_HistoryTab> {
   Future<void> _deleteScan(String id) async {
     final ok = await showDialog<bool>(
       context: context,
-      builder: (ctx) => AlertDialog(
+      builder: (ctx) => WBAlertDialog(
         backgroundColor: const Color(0xFF0D0A1A),
         title:
             const Text('Scan löschen?', style: TextStyle(color: Colors.white)),

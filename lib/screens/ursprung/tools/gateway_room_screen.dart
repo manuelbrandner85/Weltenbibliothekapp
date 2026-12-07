@@ -182,7 +182,7 @@ class _GatewayRoomScreenState extends State<GatewayRoomScreen>
     return WBScaffold(
       world: WBWorld.ursprung,
       backgroundColor: _bgDeep,
-      appBar: AppBar(
+      appBar: AppBar(flexibleSpace: const WBAppBarWall(world: WBWorld.ursprung), 
         backgroundColor: _bgDeep,
         elevation: 0,
         iconTheme: const IconThemeData(color: _cyan),
@@ -428,7 +428,7 @@ class _GatewayRoomScreenState extends State<GatewayRoomScreen>
                     backgroundColor: _cyan,
                     foregroundColor: _bgDeep,
                     padding: const EdgeInsets.symmetric(vertical: 16),
-                    shape: RoundedRectangleBorder(
+                    shape: WBSlabShape(
                       borderRadius: BorderRadius.circular(14),
                     ),
                   ),
@@ -650,7 +650,7 @@ class _GatewayHistoryScreenState extends State<_GatewayHistoryScreen> {
     return WBScaffold(
       world: WBWorld.ursprung,
       backgroundColor: _bgDeep,
-      appBar: AppBar(
+      appBar: AppBar(flexibleSpace: const WBAppBarWall(world: WBWorld.ursprung), 
         backgroundColor: _bgDeep,
         elevation: 0,
         iconTheme: const IconThemeData(color: _cyan),
@@ -719,7 +719,7 @@ class _GatewayHistoryScreenState extends State<_GatewayHistoryScreen> {
                             children: [
                               Container(
                                 padding: const EdgeInsets.all(10),
-                                decoration: BoxDecoration(
+                                decoration: WBBoxDecoration(world: WBWorld.ursprung, 
                                   color: _cyan.withValues(alpha: 0.12),
                                   borderRadius: BorderRadius.circular(10),
                                 ),

@@ -2,6 +2,7 @@
 /// Interactive 5-step tutorial for new users
 library;
 
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:flutter/material.dart';
 // OpenClaw v2.0
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -75,7 +76,7 @@ class _OnboardingScreenState extends State<OnboardingScreen>
 
         return Material(
           child: Container(
-            decoration: BoxDecoration(
+            decoration: WBBoxDecoration(
               gradient: LinearGradient(
                 begin: Alignment.topLeft,
                 end: Alignment.bottomRight,
@@ -127,7 +128,7 @@ class _OnboardingScreenState extends State<OnboardingScreen>
                                   margin: const EdgeInsets.only(right: 8),
                                   width: 30,
                                   height: 4,
-                                  decoration: BoxDecoration(
+                                  decoration: WBBoxDecoration(
                                     color: index <= onboarding.currentStep
                                         ? Colors.white
                                         : Colors.white.withValues(alpha: 0.3),
@@ -235,7 +236,7 @@ class _OnboardingScreenState extends State<OnboardingScreen>
                                         vertical: 16),
                                     side:
                                         const BorderSide(color: Colors.white38),
-                                    shape: RoundedRectangleBorder(
+                                    shape: WBSlabShape(
                                       borderRadius: BorderRadius.circular(12),
                                     ),
                                   ),
@@ -274,7 +275,7 @@ class _OnboardingScreenState extends State<OnboardingScreen>
                                       : const Color(0xFF9C27B0),
                                   padding:
                                       const EdgeInsets.symmetric(vertical: 16),
-                                  shape: RoundedRectangleBorder(
+                                  shape: WBSlabShape(
                                     borderRadius: BorderRadius.circular(12),
                                   ),
                                 ),

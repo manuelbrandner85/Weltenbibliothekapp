@@ -140,19 +140,19 @@ class _MessageEditWidgetState extends State<MessageEditWidget> {
               hintStyle: const TextStyle(color: Colors.white38),
               filled: true,
               fillColor: Colors.black.withValues(alpha: 0.3),
-              border: OutlineInputBorder(
+              border: WBInsetBorder(
                 borderRadius: BorderRadius.circular(8),
                 borderSide: BorderSide(
                   color: Colors.white.withValues(alpha: 0.2),
                 ),
               ),
-              enabledBorder: OutlineInputBorder(
+              enabledBorder: WBInsetBorder(
                 borderRadius: BorderRadius.circular(8),
                 borderSide: BorderSide(
                   color: Colors.white.withValues(alpha: 0.2),
                 ),
               ),
-              focusedBorder: OutlineInputBorder(
+              focusedBorder: WBInsetBorder(
                 borderRadius: BorderRadius.circular(8),
                 borderSide: const BorderSide(
                   color: Color(0xFF9B51E0),
@@ -183,7 +183,7 @@ class _MessageEditWidgetState extends State<MessageEditWidget> {
                 style: ElevatedButton.styleFrom(
                   backgroundColor: const Color(0xFF9B51E0),
                   foregroundColor: Colors.white,
-                  shape: RoundedRectangleBorder(
+                  shape: WBSlabShape(
                     borderRadius: BorderRadius.circular(8),
                   ),
                 ),

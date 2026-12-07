@@ -18,6 +18,7 @@
 // Pure Dart -- no new dependencies. Wire actual asset paths in once the
 // Higgsfield assets are generated (see docs/motion/PHASE1_ASSETS.md).
 
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:video_player/video_player.dart';
@@ -293,7 +294,7 @@ class _WbAdaptiveBackdropState extends State<WbAdaptiveBackdrop>
         // Optional scrim for text legibility.
         if (widget.overlayGradient != null)
           DecoratedBox(
-            decoration: BoxDecoration(gradient: widget.overlayGradient),
+            decoration: WBBoxDecoration(gradient: widget.overlayGradient),
           )
         else if (widget.overlayColor != null)
           ColoredBox(color: widget.overlayColor!),

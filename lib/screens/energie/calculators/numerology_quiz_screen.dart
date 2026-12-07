@@ -290,7 +290,7 @@ class _NumerologyQuizScreenState extends State<NumerologyQuizScreen> {
                       backgroundColor: const Color(0xFF7C4DFF),
                       foregroundColor: Colors.white,
                       padding: const EdgeInsets.symmetric(vertical: 14),
-                      shape: RoundedRectangleBorder(
+                      shape: WBSlabShape(
                         borderRadius: BorderRadius.circular(12),
                       ),
                     ),
@@ -490,7 +490,7 @@ class _NumerologyQuizScreenState extends State<NumerologyQuizScreen> {
               backgroundColor: const Color(0xFF7C4DFF),
               foregroundColor: Colors.white,
               padding: const EdgeInsets.symmetric(vertical: 14),
-              shape: RoundedRectangleBorder(
+              shape: WBSlabShape(
                 borderRadius: BorderRadius.circular(12),
               ),
             ),

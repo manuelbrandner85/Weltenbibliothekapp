@@ -111,7 +111,7 @@ class _SpiritProfileScreenState extends State<SpiritProfileScreen> {
             ),
           ),
         ),
-        appBar: AppBar(
+        appBar: AppBar(flexibleSpace: const WBAppBarWall(world: WBWorld.energie), 
           backgroundColor: const Color(0xFF0D0D1A),
           elevation: 0,
           leading: IconButton(

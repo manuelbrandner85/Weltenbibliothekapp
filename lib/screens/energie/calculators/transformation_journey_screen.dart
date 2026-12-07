@@ -242,7 +242,7 @@ class _TransformationJourneyScreenState
       ),
       body: Stack(fit: StackFit.expand, children: [
         Container(
-          decoration: const BoxDecoration(
+          decoration: const WBBoxDecoration(world: WBWorld.energie, 
             gradient: RadialGradient(
               center: Alignment(0, -0.3),
               radius: 1.5,
@@ -496,7 +496,7 @@ class _TransformationJourneyScreenState
                   .map((d) => Container(
                         padding: const EdgeInsets.symmetric(
                             horizontal: 6, vertical: 2),
-                        decoration: BoxDecoration(
+                        decoration: WBBoxDecoration(world: WBWorld.energie, 
                           color: d.color.withValues(alpha: 0.15),
                           borderRadius: BorderRadius.circular(6),
                         ),

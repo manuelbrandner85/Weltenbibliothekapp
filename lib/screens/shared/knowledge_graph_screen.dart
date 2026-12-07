@@ -354,7 +354,7 @@ class _KnowledgeGraphScreenState extends State<KnowledgeGraphScreen>
           // Hintergrund-Gradient
           Positioned.fill(
             child: DecoratedBox(
-              decoration: BoxDecoration(
+              decoration: WBBoxDecoration(
                 gradient: LinearGradient(
                   begin: Alignment.topCenter,
                   end: Alignment.bottomCenter,
@@ -423,11 +423,11 @@ class _KnowledgeGraphScreenState extends State<KnowledgeGraphScreen>
               : null,
           filled: true,
           fillColor: Colors.white.withValues(alpha: 0.07),
-          border: OutlineInputBorder(
+          border: WBInsetBorder(
             borderRadius: BorderRadius.circular(12),
             borderSide: BorderSide.none,
           ),
-          focusedBorder: OutlineInputBorder(
+          focusedBorder: WBInsetBorder(
             borderRadius: BorderRadius.circular(12),
             borderSide: BorderSide(color: _accent.withValues(alpha: 0.5)),
           ),
@@ -584,7 +584,7 @@ class _KnowledgeGraphScreenState extends State<KnowledgeGraphScreen>
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (ctx) => StatefulBuilder(
-        builder: (ctx, setDialogState) => AlertDialog(
+        builder: (ctx, setDialogState) => WBAlertDialog(
           backgroundColor: const Color(0xFF0D0D1E),
           title: Text(
             'Neuen Knoten erstellen',
@@ -760,7 +760,7 @@ class _NodeListTile extends StatelessWidget {
     return Card(
       margin: const EdgeInsets.only(bottom: 10),
       color: Colors.white.withValues(alpha: 0.05),
-      shape: RoundedRectangleBorder(
+      shape: WBSlabShape(
         borderRadius: BorderRadius.circular(12),
         side: BorderSide(
           color: node.color.withValues(alpha: 0.25),
@@ -810,7 +810,7 @@ class _NodeListTile extends StatelessWidget {
             // Typ-Badge
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 3),
-              decoration: BoxDecoration(
+              decoration: WBBoxDecoration(
                 color: node.color.withValues(alpha: 0.15),
                 borderRadius: BorderRadius.circular(6),
               ),

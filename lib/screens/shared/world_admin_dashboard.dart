@@ -344,7 +344,7 @@ class _WorldAdminDashboardState extends ConsumerState<WorldAdminDashboard>
         titleWidget: Row(children: [
           Container(
             padding: const EdgeInsets.all(7),
-            decoration: BoxDecoration(
+            decoration: WBBoxDecoration(
               gradient: LinearGradient(colors: [_primary, _accent]),
               borderRadius: BorderRadius.circular(10),
             ),
@@ -406,7 +406,7 @@ class _WorldAdminDashboardState extends ConsumerState<WorldAdminDashboard>
             Container(
               margin: const EdgeInsets.symmetric(vertical: 10, horizontal: 4),
               padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-              decoration: BoxDecoration(
+              decoration: WBBoxDecoration(
                 gradient: LinearGradient(
                     colors: [Colors.amber.shade700, Colors.orange.shade600]),
                 borderRadius: BorderRadius.circular(20),

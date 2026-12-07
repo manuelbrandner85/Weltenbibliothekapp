@@ -547,7 +547,7 @@ class _CrystalFinderScreenState extends State<CrystalFinderScreen> {
                   const SizedBox(height: 8),
                   Container(
                     padding: const EdgeInsets.all(10),
-                    decoration: BoxDecoration(
+                    decoration: WBBoxDecoration(world: WBWorld.energie, 
                       color: Colors.black.withValues(alpha: 0.35),
                       borderRadius: BorderRadius.circular(10),
                     ),
@@ -585,7 +585,7 @@ class _CrystalFinderScreenState extends State<CrystalFinderScreen> {
           padding: const EdgeInsets.symmetric(horizontal: 2),
           child: Container(
             height: 4,
-            decoration: BoxDecoration(
+            decoration: WBBoxDecoration(world: WBWorld.energie, 
               color: active ? _accent : Colors.white.withValues(alpha: 0.15),
               borderRadius: BorderRadius.circular(2),
             ),

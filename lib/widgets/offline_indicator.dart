@@ -3,6 +3,7 @@
 /// Features: Network status, sync progress, pending actions count
 library;
 
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:flutter/material.dart';
 import '../services/offline_sync_service.dart';
 
@@ -110,7 +111,7 @@ class _OfflineIndicatorState extends State<OfflineIndicator>
                 Container(
                   padding:
                       const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
-                  decoration: BoxDecoration(
+                  decoration: WBBoxDecoration(
                     color: Colors.white.withValues(alpha: 0.2),
                     borderRadius: BorderRadius.circular(10),
                   ),
@@ -180,7 +181,7 @@ class _OfflineIndicatorState extends State<OfflineIndicator>
   void _showSyncDetails() {
     showDialog(
       context: context,
-      builder: (context) => AlertDialog(
+      builder: (context) => WBAlertDialog(
         title: Row(
           children: [
             Icon(

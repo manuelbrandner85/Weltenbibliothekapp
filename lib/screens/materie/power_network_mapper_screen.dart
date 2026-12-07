@@ -868,7 +868,7 @@ class _PowerNetworkMapperScreenState extends State<PowerNetworkMapperScreen>
       world: WBWorld.materie,
       backgroundColor: const Color(0xFF0A0A0A),
       body: Container(
-        decoration: const BoxDecoration(
+        decoration: const WBBoxDecoration(world: WBWorld.materie, 
           gradient: LinearGradient(
             colors: [Color(0xFF0D47A1), Color(0xFF1A1A1A), Color(0xFF000000)],
           ),
@@ -926,7 +926,7 @@ class _PowerNetworkMapperScreenState extends State<PowerNetworkMapperScreen>
                             Container(
                               padding: const EdgeInsets.symmetric(
                                   horizontal: 8, vertical: 4),
-                              decoration: BoxDecoration(
+                              decoration: WBBoxDecoration(world: WBWorld.materie, 
                                 color: const Color(0xFFF44336),
                                 borderRadius: BorderRadius.circular(6),
                               ),
@@ -962,7 +962,7 @@ class _PowerNetworkMapperScreenState extends State<PowerNetworkMapperScreen>
                                   filled: true,
                                   fillColor:
                                       Colors.white.withValues(alpha: 0.1),
-                                  border: OutlineInputBorder(
+                                  border: WBInsetBorder(
                                     borderRadius: BorderRadius.circular(12),
                                     borderSide: BorderSide.none,
                                   ),
@@ -1352,7 +1352,7 @@ class _PowerNetworkMapperScreenState extends State<PowerNetworkMapperScreen>
                           Container(
                             padding: const EdgeInsets.symmetric(
                                 horizontal: 6, vertical: 3),
-                            decoration: BoxDecoration(
+                            decoration: WBBoxDecoration(world: WBWorld.materie, 
                               color: other.color.withValues(alpha: 0.2),
                               borderRadius: BorderRadius.circular(6),
                             ),

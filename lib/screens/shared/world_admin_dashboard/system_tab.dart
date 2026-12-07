@@ -70,9 +70,9 @@ class _SystemTabState extends State<_SystemTab> {
 
     final saved = await showDialog<bool>(
       context: context,
-      builder: (ctx) => AlertDialog(
+      builder: (ctx) => WBAlertDialog(
         backgroundColor: const Color(0xFF12121E),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+        shape: WBSlabShape(borderRadius: BorderRadius.circular(20)),
         title: Row(children: [
           Icon(Icons.system_update_rounded, color: widget.accent, size: 20),
           const SizedBox(width: 8),
@@ -157,11 +157,11 @@ class _SystemTabState extends State<_SystemTab> {
         prefixIcon: Icon(icon, color: Colors.white38, size: 16),
         filled: true,
         fillColor: Colors.white.withValues(alpha: 0.05),
-        border: OutlineInputBorder(
+        border: WBInsetBorder(
           borderRadius: BorderRadius.circular(10),
           borderSide: const BorderSide(color: Colors.white12),
         ),
-        enabledBorder: OutlineInputBorder(
+        enabledBorder: WBInsetBorder(
           borderRadius: BorderRadius.circular(10),
           borderSide: const BorderSide(color: Colors.white12),
         ),
@@ -245,7 +245,7 @@ class _SystemTabState extends State<_SystemTab> {
     final hasError = adminUsers != null && adminUsers['ok'] != true;
     await showDialog<void>(
       context: context,
-      builder: (ctx) => AlertDialog(
+      builder: (ctx) => WBAlertDialog(
         backgroundColor: const Color(0xFF12121E),
         title: Row(children: [
           Icon(
@@ -340,7 +340,7 @@ class _SystemTabState extends State<_SystemTab> {
     if (!mounted) return;
     showDialog<void>(
       context: context,
-      builder: (ctx) => AlertDialog(
+      builder: (ctx) => WBAlertDialog(
         backgroundColor: const Color(0xFF12121E),
         title: Text(title, style: const TextStyle(color: Colors.white)),
         content: Text(body,
@@ -522,9 +522,9 @@ class _SystemTabState extends State<_SystemTab> {
                   onTap: () {
                     showDialog(
                       context: context,
-                      builder: (_) => AlertDialog(
+                      builder: (_) => WBAlertDialog(
                         backgroundColor: const Color(0xFF1A1A2E),
-                        shape: RoundedRectangleBorder(
+                        shape: WBSlabShape(
                             borderRadius: BorderRadius.circular(20)),
                         title: Text(e.key,
                             style: TextStyle(
@@ -570,7 +570,7 @@ class _SystemTabState extends State<_SystemTab> {
               style: ElevatedButton.styleFrom(
                 backgroundColor: widget.accent,
                 padding: const EdgeInsets.symmetric(vertical: 16),
-                shape: RoundedRectangleBorder(
+                shape: WBSlabShape(
                     borderRadius: BorderRadius.circular(14)),
                 elevation: 0,
               ),
@@ -674,7 +674,7 @@ class _SystemTabState extends State<_SystemTab> {
                     child: Row(children: [
                       Container(
                         padding: const EdgeInsets.all(8),
-                        decoration: BoxDecoration(
+                        decoration: WBBoxDecoration(
                           color: widget.accent.withValues(alpha: 0.12),
                           borderRadius: BorderRadius.circular(10),
                         ),

@@ -185,7 +185,7 @@ class _PathRow extends StatelessWidget {
                             Container(
                               padding: const EdgeInsets.symmetric(
                                   horizontal: 6, vertical: 2),
-                              decoration: BoxDecoration(
+                              decoration: WBBoxDecoration(world: WBWorld.vorhang, 
                                 color: accent.withValues(alpha: 0.15),
                                 borderRadius: BorderRadius.circular(4),
                               ),
@@ -204,7 +204,7 @@ class _PathRow extends StatelessWidget {
                               Container(
                                 padding: const EdgeInsets.symmetric(
                                     horizontal: 6, vertical: 2),
-                                decoration: BoxDecoration(
+                                decoration: WBBoxDecoration(world: WBWorld.vorhang, 
                                   gradient: LinearGradient(colors: [
                                     accent,
                                     accent.withValues(alpha: 0.7),

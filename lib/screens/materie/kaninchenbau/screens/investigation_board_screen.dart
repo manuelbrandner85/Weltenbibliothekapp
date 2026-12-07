@@ -2,6 +2,7 @@
 // Verbindungen via CustomPainter, RepaintBoundary-Export als PNG.
 // Persistenz ueber investigation_boards (JSONB items + connections).
 
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:async';
 import 'dart:ui' as ui;
 
@@ -342,7 +343,7 @@ class _InvestigationBoardScreenState extends State<InvestigationBoardScreen> {
       context: context,
       backgroundColor: _surface,
       isScrollControlled: true,
-      shape: const RoundedRectangleBorder(
+      shape: const WBSlabShape(
           borderRadius: BorderRadius.vertical(top: Radius.circular(20))),
       builder: (ctx) => Padding(
         padding: EdgeInsets.only(bottom: MediaQuery.of(ctx).viewInsets.bottom),
@@ -358,7 +359,7 @@ class _InvestigationBoardScreenState extends State<InvestigationBoardScreen> {
                     width: 40,
                     height: 4,
                     margin: const EdgeInsets.only(bottom: 16),
-                    decoration: BoxDecoration(
+                    decoration: WBBoxDecoration(world: WBWorld.materie, 
                       color: _accent.withValues(alpha: 0.4),
                       borderRadius: BorderRadius.circular(2),
                     ),
@@ -470,11 +471,11 @@ class _InvestigationBoardScreenState extends State<InvestigationBoardScreen> {
         fillColor: _canvas,
         contentPadding:
             const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
-        enabledBorder: OutlineInputBorder(
+        enabledBorder: WBInsetBorder(
           borderRadius: BorderRadius.circular(10),
           borderSide: BorderSide(color: _accent.withValues(alpha: 0.3)),
         ),
-        focusedBorder: OutlineInputBorder(
+        focusedBorder: WBInsetBorder(
           borderRadius: BorderRadius.circular(10),
           borderSide: const BorderSide(color: _accent),
         ),
@@ -520,7 +521,7 @@ class _InvestigationBoardScreenState extends State<InvestigationBoardScreen> {
     final descCtrl = TextEditingController(text: _description ?? '');
     final ok = await showDialog<bool>(
       context: context,
-      builder: (ctx) => AlertDialog(
+      builder: (ctx) => WBAlertDialog(
         backgroundColor: _surface,
         title: const Text('Investigation', style: TextStyle(color: _accent)),
         content: Column(
@@ -565,9 +566,9 @@ class _InvestigationBoardScreenState extends State<InvestigationBoardScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    return WBScaffold(world: WBWorld.materie, 
       backgroundColor: _bg,
-      appBar: AppBar(
+      appBar: AppBar(flexibleSpace: const WBAppBarWall(world: WBWorld.materie), 
         backgroundColor: _surface,
         title: GestureDetector(
           onTap: _editTitle,
@@ -641,7 +642,7 @@ class _InvestigationBoardScreenState extends State<InvestigationBoardScreen> {
                     child: Container(
                       padding: const EdgeInsets.symmetric(
                           horizontal: 12, vertical: 8),
-                      decoration: BoxDecoration(
+                      decoration: WBBoxDecoration(world: WBWorld.materie, 
                         color: _accent.withValues(alpha: 0.2),
                         border: Border.all(color: _accent),
                         borderRadius: BorderRadius.circular(8),
@@ -772,7 +773,7 @@ class _BoardItemWidget extends StatelessWidget {
         onDoubleTap: onDoubleTap,
         onPanUpdate: (d) => onDrag(d.delta),
         child: Container(
-          decoration: BoxDecoration(
+          decoration: WBBoxDecoration(world: WBWorld.materie, 
             color: _surface,
             borderRadius: BorderRadius.circular(10),
             border: Border.all(

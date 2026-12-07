@@ -119,7 +119,7 @@ class ErrorDisplayWidget extends StatelessWidget {
                       horizontal: 32,
                       vertical: 16,
                     ),
-                    shape: RoundedRectangleBorder(
+                    shape: WBSlabShape(
                       borderRadius: BorderRadius.circular(12),
                     ),
                     elevation: 4,
@@ -377,7 +377,7 @@ class EmptyStateWidget extends StatelessWidget {
                     horizontal: 32,
                     vertical: 16,
                   ),
-                  shape: RoundedRectangleBorder(
+                  shape: WBSlabShape(
                     borderRadius: BorderRadius.circular(12),
                   ),
                 ),

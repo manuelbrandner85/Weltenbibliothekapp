@@ -1,6 +1,7 @@
 /// Quellen-Karte: Multi-Perspektive (Offiziell ↔ Kritisch) mit Slider.
 library;
 
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../models/thread.dart';
@@ -94,7 +95,7 @@ class _SourcesCardState extends State<SourcesCard> {
   Widget _buildBiasSlider() {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(world: WBWorld.materie, 
         color: KbDesign.cardSurfaceAlt,
         borderRadius: BorderRadius.circular(12),
       ),
@@ -163,7 +164,7 @@ class _SourceTile extends StatelessWidget {
         },
         child: Container(
           padding: const EdgeInsets.all(12),
-          decoration: BoxDecoration(
+          decoration: WBBoxDecoration(world: WBWorld.materie, 
             color: KbDesign.cardSurfaceAlt,
             borderRadius: BorderRadius.circular(KbDesign.radiusSm),
             border: Border(
@@ -178,7 +179,7 @@ class _SourceTile extends StatelessWidget {
                   Container(
                     padding:
                         const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
-                    decoration: BoxDecoration(
+                    decoration: WBBoxDecoration(world: WBWorld.materie, 
                       color: color.withValues(alpha: 0.18),
                       borderRadius: BorderRadius.circular(4),
                     ),

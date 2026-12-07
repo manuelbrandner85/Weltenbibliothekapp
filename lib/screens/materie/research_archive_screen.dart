@@ -1,3 +1,4 @@
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -73,7 +74,7 @@ class _ResearchArchiveScreenState extends State<ResearchArchiveScreen> {
     const accent = Color(0xFFE53935);
     const bg = Color(0xFF0D0505);
 
-    return Scaffold(
+    return WBScaffold(world: WBWorld.materie, 
       backgroundColor: bg,
       body: CustomScrollView(
         slivers: [
@@ -85,7 +86,7 @@ class _ResearchArchiveScreenState extends State<ResearchArchiveScreen> {
               title: const Text('Forschungs-Archiv',
                   style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
               background: Container(
-                decoration: BoxDecoration(
+                decoration: WBBoxDecoration(world: WBWorld.materie, 
                   gradient: LinearGradient(
                     begin: Alignment.topLeft,
                     end: Alignment.bottomRight,
@@ -129,7 +130,7 @@ class _ResearchArchiveScreenState extends State<ResearchArchiveScreen> {
                     filled: true,
                     fillColor: Colors.white.withValues(alpha: 0.08),
                     contentPadding: const EdgeInsets.symmetric(vertical: 8),
-                    border: OutlineInputBorder(
+                    border: WBInsetBorder(
                       borderRadius: BorderRadius.circular(12),
                       borderSide: BorderSide.none,
                     ),
@@ -157,7 +158,7 @@ class _ResearchArchiveScreenState extends State<ResearchArchiveScreen> {
                     child: Container(
                       padding: const EdgeInsets.symmetric(
                           horizontal: 14, vertical: 6),
-                      decoration: BoxDecoration(
+                      decoration: WBBoxDecoration(world: WBWorld.materie, 
                         color: active
                             ? accent.withValues(alpha: 0.25)
                             : Colors.white.withValues(alpha: 0.07),
@@ -256,7 +257,7 @@ class _WorkCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       margin: const EdgeInsets.fromLTRB(12, 0, 12, 10),
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(world: WBWorld.materie, 
         color: Colors.white.withValues(alpha: 0.05),
         borderRadius: BorderRadius.circular(16),
         border: Border.all(color: Colors.white.withValues(alpha: 0.08)),
@@ -296,7 +297,7 @@ class _WorkCard extends StatelessWidget {
                     Container(
                       padding: const EdgeInsets.symmetric(
                           horizontal: 8, vertical: 3),
-                      decoration: BoxDecoration(
+                      decoration: WBBoxDecoration(world: WBWorld.materie, 
                         color: accent.withValues(alpha: 0.15),
                         borderRadius: BorderRadius.circular(8),
                       ),
@@ -368,7 +369,7 @@ class _WorkCard extends StatelessWidget {
                           margin: const EdgeInsets.only(left: 4),
                           padding: const EdgeInsets.symmetric(
                               horizontal: 6, vertical: 2),
-                          decoration: BoxDecoration(
+                          decoration: WBBoxDecoration(world: WBWorld.materie, 
                             color: accent.withValues(alpha: 0.1),
                             borderRadius: BorderRadius.circular(6),
                           ),

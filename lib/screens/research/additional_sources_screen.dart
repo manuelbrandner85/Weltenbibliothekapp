@@ -490,11 +490,11 @@ class _AdditionalSourcesScreenState extends State<AdditionalSourcesScreen> {
             horizontal: 12,
             vertical: 0,
           ),
-          enabledBorder: OutlineInputBorder(
+          enabledBorder: WBInsetBorder(
             borderRadius: BorderRadius.circular(10),
             borderSide: BorderSide(color: _accent.withValues(alpha: 0.3)),
           ),
-          focusedBorder: OutlineInputBorder(
+          focusedBorder: WBInsetBorder(
             borderRadius: BorderRadius.circular(10),
             borderSide: const BorderSide(color: _accent),
           ),
@@ -591,7 +591,7 @@ class _SourceCard extends StatelessWidget {
               children: [
                 Container(
                   padding: const EdgeInsets.all(14),
-                  decoration: BoxDecoration(
+                  decoration: WBBoxDecoration(
                     color: source.color.withValues(alpha: 0.2),
                     borderRadius: BorderRadius.circular(12),
                   ),
@@ -619,7 +619,7 @@ class _SourceCard extends StatelessWidget {
                               horizontal: 6,
                               vertical: 2,
                             ),
-                            decoration: BoxDecoration(
+                            decoration: WBBoxDecoration(
                               color: source.color.withValues(alpha: 0.15),
                               borderRadius: BorderRadius.circular(4),
                             ),
@@ -720,7 +720,7 @@ class _SourceWebViewScreenState extends State<_SourceWebViewScreen> {
   Widget build(BuildContext context) {
     return WBScaffold(
       backgroundColor: _bg,
-      appBar: AppBar(
+      appBar: AppBar(flexibleSpace: const WBAppBarWall(), 
         backgroundColor: _surface,
         title: Text(
           widget.source.title,

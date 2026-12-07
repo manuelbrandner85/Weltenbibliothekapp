@@ -1,3 +1,4 @@
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter/foundation.dart' show kDebugMode, debugPrint;
@@ -235,7 +236,7 @@ class _CriticalHealthScreenState extends State<CriticalHealthScreen>
   // ─── Build ────────────────────────────────────────────────────────────────
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    return WBScaffold(world: WBWorld.materie, 
       backgroundColor: const Color(0xFF04080F),
       appBar: WBGlassAppBar(
         world: WBWorld.materie,
@@ -243,7 +244,7 @@ class _CriticalHealthScreenState extends State<CriticalHealthScreen>
           children: [
             Container(
               padding: const EdgeInsets.all(6),
-              decoration: BoxDecoration(
+              decoration: WBBoxDecoration(world: WBWorld.materie, 
                 color: _accent.withAlpha(30),
                 borderRadius: BorderRadius.circular(8),
                 border: Border.all(color: _accent.withAlpha(80)),
@@ -426,7 +427,7 @@ class _FdaTab extends StatelessWidget {
                           Icon(Icons.search, color: textMuted, size: 20),
                       filled: true,
                       fillColor: surfaceLight,
-                      border: OutlineInputBorder(
+                      border: WBInsetBorder(
                         borderRadius: BorderRadius.circular(10),
                         borderSide: BorderSide.none,
                       ),
@@ -442,7 +443,7 @@ class _FdaTab extends StatelessWidget {
                   onTap: () => onSearch(searchCtrl.text.trim()),
                   child: Container(
                     padding: const EdgeInsets.all(10),
-                    decoration: BoxDecoration(
+                    decoration: WBBoxDecoration(world: WBWorld.materie, 
                       color: accent,
                       borderRadius: BorderRadius.circular(10),
                     ),
@@ -563,7 +564,7 @@ class _FdaReactionCard extends StatelessWidget {
     return Container(
       margin: const EdgeInsets.only(bottom: 8),
       padding: const EdgeInsets.all(12),
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(world: WBWorld.materie, 
         color: surface,
         borderRadius: BorderRadius.circular(10),
         border: Border.all(
@@ -609,7 +610,7 @@ class _FdaReactionCard extends StatelessWidget {
               // Severity chip
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 3),
-                decoration: BoxDecoration(
+                decoration: WBBoxDecoration(world: WBWorld.materie, 
                   color: severityColor.withAlpha(30),
                   borderRadius: BorderRadius.circular(5),
                   border:
@@ -646,7 +647,7 @@ class _FdaReactionCard extends StatelessWidget {
                         widthFactor: barFraction,
                         child: Container(
                           height: 8,
-                          decoration: BoxDecoration(
+                          decoration: WBBoxDecoration(world: WBWorld.materie, 
                             color: severityColor,
                             borderRadius: BorderRadius.circular(4),
                           ),
@@ -749,7 +750,7 @@ class _RetractTab extends StatelessWidget {
                           Icon(Icons.search, color: textMuted, size: 20),
                       filled: true,
                       fillColor: surfaceLight,
-                      border: OutlineInputBorder(
+                      border: WBInsetBorder(
                         borderRadius: BorderRadius.circular(10),
                         borderSide: BorderSide.none,
                       ),
@@ -765,7 +766,7 @@ class _RetractTab extends StatelessWidget {
                   onTap: () => onSearch(searchCtrl.text.trim()),
                   child: Container(
                     padding: const EdgeInsets.all(10),
-                    decoration: BoxDecoration(
+                    decoration: WBBoxDecoration(world: WBWorld.materie, 
                       color: accent,
                       borderRadius: BorderRadius.circular(10),
                     ),
@@ -871,7 +872,7 @@ class _RetractedPaperCard extends StatelessWidget {
       onTap: onTap,
       child: Container(
         margin: const EdgeInsets.only(bottom: 10),
-        decoration: BoxDecoration(
+        decoration: WBBoxDecoration(world: WBWorld.materie, 
           color: surface,
           borderRadius: BorderRadius.circular(12),
           border: Border.all(
@@ -885,7 +886,7 @@ class _RetractedPaperCard extends StatelessWidget {
             // Header with retracted badge
             Container(
               padding: const EdgeInsets.fromLTRB(12, 10, 12, 8),
-              decoration: BoxDecoration(
+              decoration: WBBoxDecoration(world: WBWorld.materie, 
                 color: accent.withAlpha(20),
                 borderRadius:
                     const BorderRadius.vertical(top: Radius.circular(12)),
@@ -895,7 +896,7 @@ class _RetractedPaperCard extends StatelessWidget {
                   Container(
                     padding:
                         const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-                    decoration: BoxDecoration(
+                    decoration: WBBoxDecoration(world: WBWorld.materie, 
                       color: accent,
                       borderRadius: BorderRadius.circular(5),
                     ),
@@ -982,7 +983,7 @@ class _RetractedPaperCard extends StatelessWidget {
                     Container(
                       padding: const EdgeInsets.symmetric(
                           horizontal: 8, vertical: 4),
-                      decoration: BoxDecoration(
+                      decoration: WBBoxDecoration(world: WBWorld.materie, 
                         color: surfaceLight,
                         borderRadius: BorderRadius.circular(5),
                       ),
@@ -1031,7 +1032,7 @@ class _CmsTab extends StatelessWidget {
       padding: const EdgeInsets.all(16),
       child: Container(
         padding: const EdgeInsets.all(20),
-        decoration: BoxDecoration(
+        decoration: WBBoxDecoration(world: WBWorld.materie, 
           color: surface,
           borderRadius: BorderRadius.circular(14),
           border: Border.all(color: accent.withAlpha(80)),
@@ -1094,7 +1095,7 @@ class _ErrorCard extends StatelessWidget {
         padding: const EdgeInsets.all(24),
         child: Container(
           padding: const EdgeInsets.all(20),
-          decoration: BoxDecoration(
+          decoration: WBBoxDecoration(world: WBWorld.materie, 
             color: surface,
             borderRadius: BorderRadius.circular(14),
             border: Border.all(color: accent.withAlpha(80)),

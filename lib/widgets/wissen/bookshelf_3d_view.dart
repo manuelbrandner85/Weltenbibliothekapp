@@ -68,7 +68,7 @@ class Bookshelf3DView extends StatelessWidget {
     }
 
     return DecoratedBox(
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(
         // Soft cinematic backdrop: world glow + dark vignette.
         gradient: RadialGradient(
           center: const Alignment(0, -0.4),
@@ -453,7 +453,7 @@ class _BookSpineState extends State<_BookSpine>
                 // Subtle vertical highlight (leather sheen).
                 Positioned.fill(
                   child: DecoratedBox(
-                    decoration: BoxDecoration(
+                    decoration: WBBoxDecoration(
                       gradient: LinearGradient(
                         begin: Alignment.centerLeft,
                         end: Alignment.centerRight,
@@ -555,7 +555,7 @@ class _BookSpineState extends State<_BookSpine>
   Widget _goldBand() {
     return Container(
       height: 1.2,
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(
         gradient: LinearGradient(
           colors: [
             const Color(0xFFB8860B).withValues(alpha: 0.0),
@@ -616,7 +616,7 @@ class _EmptyShelfState extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return DecoratedBox(
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(
         gradient: RadialGradient(
           center: Alignment.center,
           radius: 1.0,

@@ -262,7 +262,7 @@ class _FrequencyGeneratorScreenState extends State<FrequencyGeneratorScreen>
       world: WBWorld.energie,
       backgroundColor: const Color(0xFF0A0A0A),
       body: Container(
-        decoration: BoxDecoration(
+        decoration: WBBoxDecoration(world: WBWorld.energie, 
           gradient: LinearGradient(
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
@@ -393,7 +393,7 @@ class _FrequencyGeneratorScreenState extends State<FrequencyGeneratorScreen>
               : null,
           filled: true,
           fillColor: Colors.white.withValues(alpha: 0.1),
-          border: OutlineInputBorder(
+          border: WBInsetBorder(
             borderRadius: BorderRadius.circular(12),
             borderSide: BorderSide.none,
           ),
@@ -576,7 +576,7 @@ class _FrequencyGeneratorScreenState extends State<FrequencyGeneratorScreen>
           const SizedBox(height: 12),
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-            decoration: BoxDecoration(
+            decoration: WBBoxDecoration(world: WBWorld.energie, 
               color:
                   _getCategoryColor(_selectedCategory).withValues(alpha: 0.2),
               borderRadius: BorderRadius.circular(8),

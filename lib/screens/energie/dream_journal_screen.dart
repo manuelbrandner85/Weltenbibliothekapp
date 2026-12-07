@@ -174,7 +174,7 @@ class _DreamJournalScreenState extends State<DreamJournalScreen>
               background: AnimatedBuilder(
                 animation: _moonCtrl,
                 builder: (_, __) => Container(
-                  decoration: BoxDecoration(
+                  decoration: WBBoxDecoration(world: WBWorld.energie, 
                     gradient: LinearGradient(
                       begin: Alignment.topLeft,
                       end: Alignment.bottomRight,
@@ -282,7 +282,7 @@ class _DreamJournalScreenState extends State<DreamJournalScreen>
         initialChildSize: 0.75,
         maxChildSize: 0.95,
         builder: (_, ctrl) => Container(
-          decoration: const BoxDecoration(
+          decoration: const WBBoxDecoration(world: WBWorld.energie, 
             color: Color(0xFF12121F),
             borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
           ),
@@ -294,7 +294,7 @@ class _DreamJournalScreenState extends State<DreamJournalScreen>
                 child: Container(
                   width: 40,
                   height: 4,
-                  decoration: BoxDecoration(
+                  decoration: WBBoxDecoration(world: WBWorld.energie, 
                     color: Colors.white24,
                     borderRadius: BorderRadius.circular(2),
                   ),
@@ -419,7 +419,7 @@ class _DreamJournalScreenState extends State<DreamJournalScreen>
         child: StatefulBuilder(
           builder: (ctx, setLocal) => Container(
             padding: const EdgeInsets.all(20),
-            decoration: const BoxDecoration(
+            decoration: const WBBoxDecoration(world: WBWorld.energie, 
               color: Color(0xFF12121F),
               borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
             ),
@@ -431,7 +431,7 @@ class _DreamJournalScreenState extends State<DreamJournalScreen>
                   child: Container(
                     width: 40,
                     height: 4,
-                    decoration: BoxDecoration(
+                    decoration: WBBoxDecoration(world: WBWorld.energie, 
                         color: Colors.white24,
                         borderRadius: BorderRadius.circular(2)),
                   ),
@@ -452,7 +452,7 @@ class _DreamJournalScreenState extends State<DreamJournalScreen>
                         TextStyle(color: Colors.white.withValues(alpha: 0.4)),
                     filled: true,
                     fillColor: Colors.white.withValues(alpha: 0.07),
-                    border: OutlineInputBorder(
+                    border: WBInsetBorder(
                         borderRadius: BorderRadius.circular(12),
                         borderSide: BorderSide.none),
                   ),
@@ -468,7 +468,7 @@ class _DreamJournalScreenState extends State<DreamJournalScreen>
                         TextStyle(color: Colors.white.withValues(alpha: 0.4)),
                     filled: true,
                     fillColor: Colors.white.withValues(alpha: 0.07),
-                    border: OutlineInputBorder(
+                    border: WBInsetBorder(
                         borderRadius: BorderRadius.circular(12),
                         borderSide: BorderSide.none),
                   ),
@@ -511,7 +511,7 @@ class _DreamJournalScreenState extends State<DreamJournalScreen>
                     style: ElevatedButton.styleFrom(
                       backgroundColor: accent,
                       padding: const EdgeInsets.symmetric(vertical: 14),
-                      shape: RoundedRectangleBorder(
+                      shape: WBSlabShape(
                           borderRadius: BorderRadius.circular(14)),
                     ),
                     child: const Text('Traum speichern',
@@ -588,7 +588,7 @@ class _DreamCard extends StatelessWidget {
                   Container(
                     padding:
                         const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
-                    decoration: BoxDecoration(
+                    decoration: WBBoxDecoration(world: WBWorld.energie, 
                       color: const Color(0xFFFFB300).withValues(alpha: 0.15),
                       borderRadius: BorderRadius.circular(6),
                     ),
@@ -621,7 +621,7 @@ class _DreamCard extends StatelessWidget {
                     .map((sym) => Container(
                           padding: const EdgeInsets.symmetric(
                               horizontal: 7, vertical: 2),
-                          decoration: BoxDecoration(
+                          decoration: WBBoxDecoration(world: WBWorld.energie, 
                             color: accent.withValues(alpha: 0.12),
                             borderRadius: BorderRadius.circular(8),
                           ),
@@ -727,7 +727,7 @@ class _JournalSearchScreenState extends State<_JournalSearchScreen> {
                     TextStyle(color: Colors.white.withValues(alpha: 0.4)),
                 filled: true,
                 fillColor: Colors.white.withValues(alpha: 0.05),
-                border: OutlineInputBorder(
+                border: WBInsetBorder(
                   borderRadius: BorderRadius.circular(12),
                   borderSide: BorderSide.none,
                 ),

@@ -1,3 +1,4 @@
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_sound/flutter_sound.dart';
 import 'package:permission_handler/permission_handler.dart';
@@ -214,7 +215,7 @@ class _AndroidVoiceRecorderState extends State<AndroidVoiceRecorder>
   Widget build(BuildContext context) {
     return Container(
       padding: const EdgeInsets.all(20),
-      decoration: const BoxDecoration(
+      decoration: const WBBoxDecoration(
         color: Color(0xFF1A1A2E),
         borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
       ),
@@ -226,7 +227,7 @@ class _AndroidVoiceRecorderState extends State<AndroidVoiceRecorder>
             width: 40,
             height: 4,
             margin: const EdgeInsets.only(bottom: 20),
-            decoration: BoxDecoration(
+            decoration: WBBoxDecoration(
               color: Colors.white.withValues(alpha: 0.3),
               borderRadius: BorderRadius.circular(2),
             ),
@@ -262,7 +263,7 @@ class _AndroidVoiceRecorderState extends State<AndroidVoiceRecorder>
                         width: 6,
                         height: height,
                         margin: const EdgeInsets.symmetric(horizontal: 3),
-                        decoration: BoxDecoration(
+                        decoration: WBBoxDecoration(
                           color: Colors.red,
                           borderRadius: BorderRadius.circular(3),
                         ),

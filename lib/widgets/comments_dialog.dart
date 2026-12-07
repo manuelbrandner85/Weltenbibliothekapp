@@ -108,7 +108,7 @@ class _CommentsDialogState extends State<CommentsDialog> {
   Widget build(BuildContext context) {
     return Dialog(
       backgroundColor: const Color(0xFF1A1A2E),
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+      shape: WBSlabShape(borderRadius: BorderRadius.circular(16)),
       child: Container(
         constraints: const BoxConstraints(maxWidth: 500, maxHeight: 600),
         padding: const EdgeInsets.all(20),
@@ -207,7 +207,7 @@ class _CommentsDialogState extends State<CommentsDialog> {
                       hintStyle: const TextStyle(color: Colors.white38),
                       filled: true,
                       fillColor: Colors.white.withValues(alpha: 0.05),
-                      border: OutlineInputBorder(
+                      border: WBInsetBorder(
                         borderRadius: BorderRadius.circular(12),
                         borderSide: BorderSide.none,
                       ),
@@ -221,7 +221,7 @@ class _CommentsDialogState extends State<CommentsDialog> {
                 ),
                 const SizedBox(width: 12),
                 Container(
-                  decoration: BoxDecoration(
+                  decoration: WBBoxDecoration(
                     gradient: const LinearGradient(
                       colors: [Color(0xFF9B51E0), Color(0xFF6A5ACD)],
                     ),
@@ -284,7 +284,7 @@ class _CommentsDialogState extends State<CommentsDialog> {
               Container(
                 width: 32,
                 height: 32,
-                decoration: BoxDecoration(
+                decoration: WBBoxDecoration(
                   gradient: const LinearGradient(
                     colors: [Color(0xFF9B51E0), Color(0xFF6A5ACD)],
                   ),

@@ -60,7 +60,7 @@ class _PatchReadyDialogState extends State<PatchReadyDialog> {
     return Dialog(
       backgroundColor: const Color(0xFF0A1020),
       insetPadding: const EdgeInsets.symmetric(horizontal: 24, vertical: 32),
-      shape: RoundedRectangleBorder(
+      shape: WBSlabShape(
         borderRadius: BorderRadius.circular(24),
         side: const BorderSide(color: Color(0xFF00E5FF), width: 1.5),
       ),
@@ -75,7 +75,7 @@ class _PatchReadyDialogState extends State<PatchReadyDialog> {
               child: Container(
                 width: 84,
                 height: 84,
-                decoration: BoxDecoration(
+                decoration: WBBoxDecoration(
                   gradient: const LinearGradient(
                     begin: Alignment.topLeft,
                     end: Alignment.bottomRight,
@@ -238,7 +238,7 @@ class _PatchReadyDialogState extends State<PatchReadyDialog> {
                   backgroundColor: const Color(0xFF00E5FF),
                   foregroundColor: const Color(0xFF04080F),
                   elevation: 0,
-                  shape: RoundedRectangleBorder(
+                  shape: WBSlabShape(
                     borderRadius: BorderRadius.circular(14),
                   ),
                 ),
@@ -310,7 +310,7 @@ class _CategoryBlock extends StatelessWidget {
               const SizedBox(width: 6),
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 1),
-                decoration: BoxDecoration(
+                decoration: WBBoxDecoration(
                   color: category.color.withValues(alpha: 0.15),
                   borderRadius: BorderRadius.circular(8),
                 ),
@@ -386,14 +386,14 @@ class _ChangelogSkeleton extends StatelessWidget {
                       Container(
                           width: 14,
                           height: 14,
-                          decoration: BoxDecoration(
+                          decoration: WBBoxDecoration(
                               color: Colors.white.withValues(alpha: 0.1),
                               borderRadius: BorderRadius.circular(7))),
                       const SizedBox(width: 8),
                       Container(
                         height: 12,
                         width: 140.0 - i * 20,
-                        decoration: BoxDecoration(
+                        decoration: WBBoxDecoration(
                           color: Colors.white.withValues(alpha: 0.08),
                           borderRadius: BorderRadius.circular(6),
                         ),

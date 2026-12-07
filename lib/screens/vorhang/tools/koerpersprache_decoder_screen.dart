@@ -480,15 +480,15 @@ class _KoerperspracheDecoderScreenState
               : null,
           filled: true,
           fillColor: _kSurface,
-          border: OutlineInputBorder(
+          border: WBInsetBorder(
             borderRadius: BorderRadius.circular(14),
             borderSide: BorderSide(color: _kGold.withValues(alpha: 0.2)),
           ),
-          enabledBorder: OutlineInputBorder(
+          enabledBorder: WBInsetBorder(
             borderRadius: BorderRadius.circular(14),
             borderSide: BorderSide(color: _kGold.withValues(alpha: 0.2)),
           ),
-          focusedBorder: OutlineInputBorder(
+          focusedBorder: WBInsetBorder(
             borderRadius: BorderRadius.circular(14),
             borderSide: BorderSide(color: _kGold.withValues(alpha: 0.6)),
           ),
@@ -611,7 +611,7 @@ class _KoerperspracheDecoderScreenState
                         Container(
                           padding: const EdgeInsets.symmetric(
                               horizontal: 8, vertical: 2),
-                          decoration: BoxDecoration(
+                          decoration: WBBoxDecoration(world: WBWorld.vorhang, 
                             color: _kGold.withValues(alpha: 0.15),
                             borderRadius: BorderRadius.circular(6),
                           ),
@@ -664,7 +664,7 @@ class _SignalDetailSheet extends StatelessWidget {
       maxChildSize: 0.95,
       expand: false,
       builder: (_, controller) => Container(
-        decoration: const BoxDecoration(
+        decoration: const WBBoxDecoration(world: WBWorld.vorhang, 
           color: _kSurface,
           borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
         ),
@@ -677,7 +677,7 @@ class _SignalDetailSheet extends StatelessWidget {
               child: Container(
                 width: 40,
                 height: 4,
-                decoration: BoxDecoration(
+                decoration: WBBoxDecoration(world: WBWorld.vorhang, 
                   color: _kGold.withValues(alpha: 0.4),
                   borderRadius: BorderRadius.circular(2),
                 ),
@@ -715,7 +715,7 @@ class _SignalDetailSheet extends StatelessWidget {
                       Container(
                         padding: const EdgeInsets.symmetric(
                             horizontal: 8, vertical: 3),
-                        decoration: BoxDecoration(
+                        decoration: WBBoxDecoration(world: WBWorld.vorhang, 
                           color: _kGold.withValues(alpha: 0.18),
                           borderRadius: BorderRadius.circular(6),
                         ),

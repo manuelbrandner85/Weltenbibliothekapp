@@ -324,7 +324,7 @@ class _KabbalahCalculatorScreenState extends State<KabbalahCalculatorScreen>
                   Container(
                     padding:
                         const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-                    decoration: BoxDecoration(
+                    decoration: WBBoxDecoration(world: WBWorld.energie, 
                       color: color.withValues(alpha: 0.1),
                       borderRadius: BorderRadius.circular(8),
                     ),
@@ -471,7 +471,7 @@ class _KabbalahCalculatorScreenState extends State<KabbalahCalculatorScreen>
                         Container(
                           padding: const EdgeInsets.symmetric(
                               horizontal: 8, vertical: 2),
-                          decoration: BoxDecoration(
+                          decoration: WBBoxDecoration(world: WBWorld.energie, 
                             color:
                                 const Color(0xFFAB47BC).withValues(alpha: 0.15),
                             borderRadius: BorderRadius.circular(8),

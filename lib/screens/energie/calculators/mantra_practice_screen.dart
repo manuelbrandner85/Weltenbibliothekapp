@@ -254,7 +254,7 @@ class _MantraPracticeScreenState extends State<MantraPracticeScreen>
             // Layer 1: Radial Nebula
             Positioned.fill(
               child: DecoratedBox(
-                decoration: BoxDecoration(
+                decoration: WBBoxDecoration(world: WBWorld.energie, 
                   gradient: RadialGradient(
                     center: Alignment(
                         0.3 - _bgCtrl.value * 0.4, -0.5 + _bgCtrl.value * 0.3),
@@ -306,7 +306,7 @@ class _MantraPracticeScreenState extends State<MantraPracticeScreen>
                     alignment: Alignment(0, -0.6 + _bgCtrl.value * 1.2),
                     child: Container(
                       height: 1.2,
-                      decoration: BoxDecoration(
+                      decoration: WBBoxDecoration(world: WBWorld.energie, 
                         gradient: LinearGradient(colors: [
                           Colors.transparent,
                           _primary.withValues(alpha: 0.5),
@@ -489,7 +489,7 @@ class _MantraPracticeScreenState extends State<MantraPracticeScreen>
                     backgroundColor: _primary,
                     foregroundColor: Colors.black,
                     padding: const EdgeInsets.symmetric(vertical: 14),
-                    shape: RoundedRectangleBorder(
+                    shape: WBSlabShape(
                         borderRadius: BorderRadius.circular(14)),
                   ),
                 ),

@@ -193,7 +193,7 @@ class _ShimmerLoadingCardState extends State<ShimmerLoadingCard>
         return Container(
           height: widget.height,
           width: widget.width,
-          decoration: BoxDecoration(
+          decoration: WBBoxDecoration(
             borderRadius: widget.borderRadius ?? BorderRadius.circular(12),
             gradient: LinearGradient(
               colors: [

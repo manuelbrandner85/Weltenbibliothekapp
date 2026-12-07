@@ -20,7 +20,7 @@ class _MantraLibraryScreenState extends State<MantraLibraryScreen> {
         title: '🕉️ Mantra-Bibliothek',
       ),
       body: Container(
-        decoration: BoxDecoration(
+        decoration: WBBoxDecoration(world: WBWorld.energie, 
           gradient: LinearGradient(
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
@@ -33,7 +33,7 @@ class _MantraLibraryScreenState extends State<MantraLibraryScreen> {
             // Info Card
             Container(
               padding: EdgeInsets.all(20),
-              decoration: BoxDecoration(
+              decoration: WBBoxDecoration(world: WBWorld.energie, 
                 color: Colors.white.withValues(alpha: 0.1),
                 borderRadius: BorderRadius.circular(16),
               ),

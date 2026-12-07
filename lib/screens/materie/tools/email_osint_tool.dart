@@ -1,3 +1,4 @@
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
@@ -100,7 +101,7 @@ class _EmailOsintToolState extends State<EmailOsintTool> {
   Widget _card(Widget child, {Color? border}) => Container(
         margin: const EdgeInsets.only(bottom: 12),
         padding: const EdgeInsets.all(16),
-        decoration: BoxDecoration(
+        decoration: WBBoxDecoration(world: WBWorld.materie, 
           color: _kSurface,
           borderRadius: BorderRadius.circular(12),
           border: Border.all(color: border ?? _kBorder),
@@ -113,7 +114,7 @@ class _EmailOsintToolState extends State<EmailOsintTool> {
     final r = _result;
     final count = (r?['breach_count'] as int?) ?? 0;
     final breaches = (r?['breaches'] as List?)?.cast<String>() ?? const [];
-    return Scaffold(
+    return WBScaffold(world: WBWorld.materie, 
       backgroundColor: const Color(0xFF04080F),
       appBar: WBGlassAppBar(
         world: WBWorld.materie,
@@ -153,13 +154,13 @@ class _EmailOsintToolState extends State<EmailOsintTool> {
                     color: _kMuted, size: 18),
                 filled: true,
                 fillColor: _kBg,
-                border: OutlineInputBorder(
+                border: WBInsetBorder(
                     borderRadius: BorderRadius.circular(8),
                     borderSide: const BorderSide(color: _kBorder)),
-                enabledBorder: OutlineInputBorder(
+                enabledBorder: WBInsetBorder(
                     borderRadius: BorderRadius.circular(8),
                     borderSide: const BorderSide(color: _kBorder)),
-                focusedBorder: OutlineInputBorder(
+                focusedBorder: WBInsetBorder(
                     borderRadius: BorderRadius.circular(8),
                     borderSide: const BorderSide(color: _kAccent)),
               ),
@@ -182,7 +183,7 @@ class _EmailOsintToolState extends State<EmailOsintTool> {
                   backgroundColor: _kAccent,
                   foregroundColor: Colors.white,
                   padding: const EdgeInsets.symmetric(vertical: 14),
-                  shape: RoundedRectangleBorder(
+                  shape: WBSlabShape(
                       borderRadius: BorderRadius.circular(8)),
                 ),
               ),
@@ -254,7 +255,7 @@ class _EmailOsintToolState extends State<EmailOsintTool> {
                         Container(
                           padding: const EdgeInsets.symmetric(
                               horizontal: 10, vertical: 5),
-                          decoration: BoxDecoration(
+                          decoration: WBBoxDecoration(world: WBWorld.materie, 
                             color: _kAccent.withValues(alpha: 0.12),
                             borderRadius: BorderRadius.circular(20),
                             border: Border.all(

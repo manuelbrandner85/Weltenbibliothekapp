@@ -892,7 +892,7 @@ class _VorhangLessonScreenState extends State<VorhangLessonScreen> {
             children: [
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-                decoration: BoxDecoration(
+                decoration: WBBoxDecoration(world: WBWorld.vorhang, 
                   color: _gold.withValues(alpha: 0.15),
                   borderRadius: BorderRadius.circular(4),
                 ),
@@ -1170,7 +1170,7 @@ class _VorhangLessonScreenState extends State<VorhangLessonScreen> {
                         ),
                       ),
                       Container(
-                        decoration: BoxDecoration(
+                        decoration: WBBoxDecoration(world: WBWorld.vorhang, 
                           gradient: LinearGradient(
                             begin: Alignment.topCenter,
                             end: Alignment.bottomCenter,
@@ -1529,7 +1529,7 @@ class _LessonNotesTabState extends State<_LessonNotesTab> {
     if (!mounted) return;
     showDialog(
       context: context,
-      builder: (_) => AlertDialog(
+      builder: (_) => WBAlertDialog(
         backgroundColor: const Color(0xFF0D0B00),
         title: const Text(
           'Alle Notizen exportiert',
@@ -1605,14 +1605,14 @@ class _LessonNotesTabState extends State<_LessonNotesTab> {
                 filled: true,
                 fillColor: Colors.white.withValues(alpha: 0.04),
                 contentPadding: const EdgeInsets.all(14),
-                border: OutlineInputBorder(
+                border: WBInsetBorder(
                   borderRadius: BorderRadius.circular(12),
                   borderSide: BorderSide(
                     color: _gold.withValues(alpha: 0.2),
                     width: 1,
                   ),
                 ),
-                focusedBorder: OutlineInputBorder(
+                focusedBorder: WBInsetBorder(
                   borderRadius: BorderRadius.circular(12),
                   borderSide: const BorderSide(color: _gold, width: 1.5),
                 ),
@@ -1715,7 +1715,7 @@ class _QuickReviewScreenState extends State<_QuickReviewScreen> {
     return WBScaffold(
       world: WBWorld.vorhang,
       backgroundColor: _bg,
-      appBar: AppBar(
+      appBar: AppBar(flexibleSpace: const WBAppBarWall(world: WBWorld.vorhang), 
         backgroundColor: _bg,
         elevation: 0,
         iconTheme: IconThemeData(color: accent),
@@ -1853,7 +1853,7 @@ class _QuickReviewScreenState extends State<_QuickReviewScreen> {
                     backgroundColor: accent,
                     foregroundColor: Colors.black,
                     padding: const EdgeInsets.symmetric(vertical: 14),
-                    shape: RoundedRectangleBorder(
+                    shape: WBSlabShape(
                       borderRadius: BorderRadius.circular(12),
                     ),
                   ),

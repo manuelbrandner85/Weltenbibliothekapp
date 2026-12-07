@@ -86,9 +86,9 @@ class _UsernameRequestsTabState extends ConsumerState<_UsernameRequestsTab> {
     final result = await showDialog<bool>(
       context: context,
       barrierDismissible: false,
-      builder: (_) => AlertDialog(
+      builder: (_) => WBAlertDialog(
         backgroundColor: const Color(0xFF1A1A2E),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+        shape: WBSlabShape(borderRadius: BorderRadius.circular(20)),
         title: Text(title,
             style: const TextStyle(
                 color: Colors.white,
@@ -107,7 +107,7 @@ class _UsernameRequestsTabState extends ConsumerState<_UsernameRequestsTab> {
             onPressed: () => Navigator.pop(context, true),
             style: ElevatedButton.styleFrom(
               backgroundColor: confirmColor ?? widget.accent,
-              shape: RoundedRectangleBorder(
+              shape: WBSlabShape(
                   borderRadius: BorderRadius.circular(10)),
             ),
             child: const Text('Bestaetigen',
@@ -173,9 +173,9 @@ class _UsernameRequestsTabState extends ConsumerState<_UsernameRequestsTab> {
     final ok = await showDialog<bool>(
       context: context,
       barrierDismissible: false,
-      builder: (_) => AlertDialog(
+      builder: (_) => WBAlertDialog(
         backgroundColor: const Color(0xFF1A1A2E),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+        shape: WBSlabShape(borderRadius: BorderRadius.circular(20)),
         title: const Text('Antrag ablehnen',
             style: TextStyle(
                 color: Colors.white,
@@ -195,7 +195,7 @@ class _UsernameRequestsTabState extends ConsumerState<_UsernameRequestsTab> {
               hintStyle: const TextStyle(color: Colors.white38, fontSize: 12),
               filled: true,
               fillColor: const Color(0xFF0D0D1A),
-              border: OutlineInputBorder(
+              border: WBInsetBorder(
                   borderRadius: BorderRadius.circular(10),
                   borderSide: BorderSide.none),
             ),
@@ -211,7 +211,7 @@ class _UsernameRequestsTabState extends ConsumerState<_UsernameRequestsTab> {
             onPressed: () => Navigator.pop(context, true),
             style: ElevatedButton.styleFrom(
               backgroundColor: Colors.red,
-              shape: RoundedRectangleBorder(
+              shape: WBSlabShape(
                   borderRadius: BorderRadius.circular(10)),
             ),
             child:
@@ -443,7 +443,7 @@ class _UsernameRequestsTabState extends ConsumerState<_UsernameRequestsTab> {
                 Container(
                   padding:
                       const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
-                  decoration: BoxDecoration(
+                  decoration: WBBoxDecoration(
                     color: Colors.white.withValues(alpha: 0.04),
                     borderRadius: BorderRadius.circular(8),
                   ),
@@ -465,7 +465,7 @@ class _UsernameRequestsTabState extends ConsumerState<_UsernameRequestsTab> {
                     style: OutlinedButton.styleFrom(
                       side: BorderSide(
                           color: Colors.redAccent.withValues(alpha: 0.4)),
-                      shape: RoundedRectangleBorder(
+                      shape: WBSlabShape(
                           borderRadius: BorderRadius.circular(10)),
                       padding: const EdgeInsets.symmetric(vertical: 10),
                     ),
@@ -481,7 +481,7 @@ class _UsernameRequestsTabState extends ConsumerState<_UsernameRequestsTab> {
                     style: ElevatedButton.styleFrom(
                       backgroundColor: Colors.green.shade700,
                       foregroundColor: Colors.white,
-                      shape: RoundedRectangleBorder(
+                      shape: WBSlabShape(
                           borderRadius: BorderRadius.circular(10)),
                       padding: const EdgeInsets.symmetric(vertical: 10),
                     ),

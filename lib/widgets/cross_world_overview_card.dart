@@ -45,7 +45,7 @@ class CrossWorldOverviewCard extends StatelessWidget {
             children: [
               Container(
                 padding: const EdgeInsets.all(10),
-                decoration: BoxDecoration(
+                decoration: WBBoxDecoration(
                   color: Colors.amber.withValues(alpha: 0.18),
                   borderRadius: BorderRadius.circular(12),
                 ),

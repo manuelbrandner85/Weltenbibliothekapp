@@ -122,7 +122,7 @@ class _RealityArchitectScreenState extends State<RealityArchitectScreen> {
     return WBScaffold(
       world: WBWorld.ursprung,
       backgroundColor: _bgDeep,
-      appBar: AppBar(
+      appBar: AppBar(flexibleSpace: const WBAppBarWall(world: WBWorld.ursprung), 
         backgroundColor: _bgDeep,
         elevation: 0,
         iconTheme: const IconThemeData(color: _cyan),
@@ -192,7 +192,7 @@ class _RealityArchitectScreenState extends State<RealityArchitectScreen> {
                         backgroundColor: _cyan,
                         foregroundColor: _bgDeep,
                         padding: const EdgeInsets.symmetric(vertical: 14),
-                        shape: RoundedRectangleBorder(
+                        shape: WBSlabShape(
                           borderRadius: BorderRadius.circular(12),
                         ),
                       ),
@@ -435,15 +435,15 @@ class _RealityArchitectScreenState extends State<RealityArchitectScreen> {
         hintStyle: TextStyle(color: Colors.white.withValues(alpha: 0.35)),
         filled: true,
         fillColor: Colors.white.withValues(alpha: 0.04),
-        border: OutlineInputBorder(
+        border: WBInsetBorder(
           borderRadius: BorderRadius.circular(12),
           borderSide: BorderSide(color: _cyan.withValues(alpha: 0.15)),
         ),
-        enabledBorder: OutlineInputBorder(
+        enabledBorder: WBInsetBorder(
           borderRadius: BorderRadius.circular(12),
           borderSide: BorderSide(color: _cyan.withValues(alpha: 0.15)),
         ),
-        focusedBorder: OutlineInputBorder(
+        focusedBorder: WBInsetBorder(
           borderRadius: BorderRadius.circular(12),
           borderSide: BorderSide(color: _cyan.withValues(alpha: 0.6)),
         ),
@@ -500,7 +500,7 @@ class _ManifestationsTrackerState extends State<_ManifestationsTracker> {
       context: context,
       isScrollControlled: true,
       backgroundColor: _bgDeep,
-      shape: const RoundedRectangleBorder(
+      shape: const WBSlabShape(
         borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
       ),
       builder: (ctx) => StatefulBuilder(
@@ -519,7 +519,7 @@ class _ManifestationsTrackerState extends State<_ManifestationsTracker> {
                 child: Container(
                   width: 38,
                   height: 4,
-                  decoration: BoxDecoration(
+                  decoration: WBBoxDecoration(world: WBWorld.ursprung, 
                     color: Colors.white.withValues(alpha: 0.25),
                     borderRadius: BorderRadius.circular(2),
                   ),
@@ -542,7 +542,7 @@ class _ManifestationsTrackerState extends State<_ManifestationsTracker> {
                       TextStyle(color: Colors.white.withValues(alpha: 0.6)),
                   filled: true,
                   fillColor: Colors.white.withValues(alpha: 0.05),
-                  border: OutlineInputBorder(
+                  border: WBInsetBorder(
                     borderRadius: BorderRadius.circular(10),
                     borderSide: BorderSide.none,
                   ),
@@ -559,7 +559,7 @@ class _ManifestationsTrackerState extends State<_ManifestationsTracker> {
                       TextStyle(color: Colors.white.withValues(alpha: 0.6)),
                   filled: true,
                   fillColor: Colors.white.withValues(alpha: 0.05),
-                  border: OutlineInputBorder(
+                  border: WBInsetBorder(
                     borderRadius: BorderRadius.circular(10),
                     borderSide: BorderSide.none,
                   ),
@@ -636,7 +636,7 @@ class _ManifestationsTrackerState extends State<_ManifestationsTracker> {
     return WBScaffold(
       world: WBWorld.ursprung,
       backgroundColor: _bgDeep,
-      appBar: AppBar(
+      appBar: AppBar(flexibleSpace: const WBAppBarWall(world: WBWorld.ursprung), 
         backgroundColor: _bgDeep,
         elevation: 0,
         iconTheme: const IconThemeData(color: _cyan),

@@ -43,7 +43,7 @@ class _TransformationTrackerScreenState
         title: '🦋 Transformation-Tracker',
       ),
       body: Container(
-        decoration: BoxDecoration(
+        decoration: WBBoxDecoration(world: WBWorld.energie, 
           gradient: LinearGradient(
             colors: [Color(0xFF00796B), Color(0xFF000000)],
           ),
@@ -54,7 +54,7 @@ class _TransformationTrackerScreenState
             // Info Card
             Container(
               padding: EdgeInsets.all(20),
-              decoration: BoxDecoration(
+              decoration: WBBoxDecoration(world: WBWorld.energie, 
                 color: Colors.white.withValues(alpha: 0.1),
                 borderRadius: BorderRadius.circular(16),
               ),
@@ -184,7 +184,7 @@ class _TransformationTrackerScreenState
     final result = await showDialog<Map<String, dynamic>>(
       context: context,
       builder: (ctx) => StatefulBuilder(
-        builder: (ctx, setLocal) => AlertDialog(
+        builder: (ctx, setLocal) => WBAlertDialog(
           backgroundColor: const Color(0xFF1A1A2E),
           title: const Text('Neuer Meilenstein',
               style: TextStyle(color: Colors.white)),

@@ -310,7 +310,7 @@ class _SynastryChartScreenState extends State<SynastryChartScreen> {
         hintStyle: const TextStyle(color: Colors.white38, fontSize: 12),
         filled: true,
         fillColor: Colors.white.withValues(alpha: 0.06),
-        border: OutlineInputBorder(
+        border: WBInsetBorder(
           borderRadius: BorderRadius.circular(10),
           borderSide: BorderSide.none,
         ),

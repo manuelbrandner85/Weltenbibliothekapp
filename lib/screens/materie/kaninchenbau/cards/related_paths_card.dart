@@ -1,6 +1,7 @@
 /// Verwandte-Pfade-Karte: Bento-Grid mit nächsten Themen.
 library;
 
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import '../widgets/kb_design.dart';
@@ -96,7 +97,7 @@ class _ChipTile extends StatelessWidget {
       onTap: onTap,
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
-        decoration: BoxDecoration(
+        decoration: WBBoxDecoration(world: WBWorld.materie, 
           gradient: LinearGradient(
             colors: [
               KbDesign.cardSurfaceAlt,

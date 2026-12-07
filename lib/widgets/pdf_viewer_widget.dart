@@ -36,7 +36,7 @@ class InAppPdfViewer extends StatelessWidget {
               children: [
                 Container(
                   padding: const EdgeInsets.all(12),
-                  decoration: BoxDecoration(
+                  decoration: WBBoxDecoration(
                     color: Colors.red.withValues(alpha: 0.2),
                     borderRadius: BorderRadius.circular(12),
                   ),
@@ -119,7 +119,7 @@ class InAppPdfViewer extends StatelessWidget {
     return Container(
       height: 200,
       margin: const EdgeInsets.symmetric(horizontal: 16),
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(
         color: Colors.black,
         borderRadius: BorderRadius.circular(12),
       ),
@@ -137,7 +137,7 @@ class InAppPdfViewer extends StatelessWidget {
 
           // Overlay mit Info
           Container(
-            decoration: BoxDecoration(
+            decoration: WBBoxDecoration(
               borderRadius: BorderRadius.circular(12),
               gradient: LinearGradient(
                 begin: Alignment.topCenter,
@@ -168,7 +168,7 @@ class InAppPdfViewer extends StatelessWidget {
                   Container(
                     padding:
                         const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-                    decoration: BoxDecoration(
+                    decoration: WBBoxDecoration(
                       color: Colors.black87,
                       borderRadius: BorderRadius.circular(8),
                     ),
@@ -243,7 +243,7 @@ class PdfFullscreenViewer extends StatelessWidget {
 
     return WBScaffold(
       backgroundColor: Colors.black,
-      appBar: AppBar(
+      appBar: AppBar(flexibleSpace: const WBAppBarWall(), 
         backgroundColor: Colors.black,
         title: Text(
           title,

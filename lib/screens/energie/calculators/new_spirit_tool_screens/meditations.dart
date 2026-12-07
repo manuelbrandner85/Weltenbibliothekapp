@@ -242,7 +242,7 @@ class _GuidedMeditationsScreenState extends State<GuidedMeditationsScreen> {
         ],
       ),
       body: Container(
-        decoration: const BoxDecoration(
+        decoration: const WBBoxDecoration(world: WBWorld.energie, 
           gradient: LinearGradient(
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
@@ -330,7 +330,7 @@ class _GuidedMeditationsScreenState extends State<GuidedMeditationsScreen> {
           leading: Container(
             width: 60,
             height: 60,
-            decoration: BoxDecoration(
+            decoration: WBBoxDecoration(world: WBWorld.energie, 
               color: Color(session['color']),
               borderRadius: BorderRadius.circular(12),
             ),
@@ -373,7 +373,7 @@ class _GuidedMeditationsScreenState extends State<GuidedMeditationsScreen> {
                   Container(
                     padding:
                         const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
-                    decoration: BoxDecoration(
+                    decoration: WBBoxDecoration(world: WBWorld.energie, 
                       color: Color(session['color']).withValues(alpha: 0.3),
                       borderRadius: BorderRadius.circular(8),
                     ),
@@ -517,7 +517,7 @@ class _MeditationSessionPlayerState extends State<MeditationSessionPlayer> {
     // Show completion dialog
     showDialog(
       context: context,
-      builder: (context) => AlertDialog(
+      builder: (context) => WBAlertDialog(
         backgroundColor: const Color(0xFF1E1E1E),
         title: const Text(
           '🎉 Session Abgeschlossen!',
@@ -552,7 +552,7 @@ class _MeditationSessionPlayerState extends State<MeditationSessionPlayer> {
         titleWidget: Text(widget.session['title']),
       ),
       body: Container(
-        decoration: BoxDecoration(
+        decoration: WBBoxDecoration(world: WBWorld.energie, 
           gradient: LinearGradient(
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,

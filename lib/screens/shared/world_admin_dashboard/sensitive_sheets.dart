@@ -33,7 +33,7 @@ Future<void> showImpersonationSheet(
     context: context,
     isScrollControlled: true,
     backgroundColor: const Color(0xFF0E0E18),
-    shape: const RoundedRectangleBorder(
+    shape: const WBSlabShape(
       borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
     ),
     builder: (ctx) {
@@ -118,7 +118,7 @@ class _ImpersonationViewState extends State<_ImpersonationView> {
           margin: const EdgeInsets.symmetric(vertical: 10),
           width: 40,
           height: 4,
-          decoration: BoxDecoration(
+          decoration: WBBoxDecoration(
             color: Colors.white24,
             borderRadius: BorderRadius.circular(2),
           ),
@@ -235,7 +235,7 @@ class _ImpersonationViewState extends State<_ImpersonationView> {
             return Container(
               margin: const EdgeInsets.only(bottom: 4),
               padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
-              decoration: BoxDecoration(
+              decoration: WBBoxDecoration(
                 color: const Color(0xFF14141F),
                 borderRadius: BorderRadius.circular(8),
               ),
@@ -353,7 +353,7 @@ Future<void> showLinkedAccountsSheet(
     context: context,
     isScrollControlled: true,
     backgroundColor: const Color(0xFF0E0E18),
-    shape: const RoundedRectangleBorder(
+    shape: const WBSlabShape(
       borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
     ),
     builder: (ctx) {
@@ -428,7 +428,7 @@ class _LinkedAccountsViewState extends State<_LinkedAccountsView> {
         margin: const EdgeInsets.symmetric(vertical: 10),
         width: 40,
         height: 4,
-        decoration: BoxDecoration(
+        decoration: WBBoxDecoration(
           color: Colors.white24,
           borderRadius: BorderRadius.circular(2),
         ),
@@ -607,7 +607,7 @@ class _LinkedTile extends StatelessWidget {
                 Container(
                   padding:
                       const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
-                  decoration: BoxDecoration(
+                  decoration: WBBoxDecoration(
                     color: accent.withValues(alpha: 0.18),
                     borderRadius: BorderRadius.circular(4),
                   ),

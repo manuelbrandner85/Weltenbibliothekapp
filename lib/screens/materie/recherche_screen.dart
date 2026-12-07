@@ -206,7 +206,7 @@ class _HistoryTabState extends State<_HistoryTab> {
                   vertical: 10,
                   horizontal: 12,
                 ),
-                border: OutlineInputBorder(
+                border: WBInsetBorder(
                   borderRadius: BorderRadius.circular(10),
                   borderSide: BorderSide.none,
                 ),
@@ -377,7 +377,7 @@ class _HistoryTabState extends State<_HistoryTab> {
     final messenger = ScaffoldMessenger.of(context);
     final ok = await showDialog<bool>(
       context: context,
-      builder: (ctx) => AlertDialog(
+      builder: (ctx) => WBAlertDialog(
         backgroundColor: _kSurface,
         title: const Text(
           'Verlauf loeschen',
@@ -716,7 +716,7 @@ class _StatsTabState extends State<_StatsTab> {
               width: 24,
               height: 24,
               alignment: Alignment.center,
-              decoration: BoxDecoration(
+              decoration: WBBoxDecoration(world: WBWorld.materie, 
                 color: rank == 1
                     ? _kAccent.withValues(alpha: 0.25)
                     : Colors.white10,
@@ -770,7 +770,7 @@ class _DayToggleBtn extends StatelessWidget {
       child: AnimatedContainer(
         duration: const Duration(milliseconds: 160),
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-        decoration: BoxDecoration(
+        decoration: WBBoxDecoration(world: WBWorld.materie, 
           color:
               selected ? _kAccent.withValues(alpha: 0.18) : Colors.transparent,
           borderRadius: BorderRadius.circular(7),
@@ -817,7 +817,7 @@ class _CategoryHeader extends StatelessWidget {
           Container(
             width: 4,
             height: 14,
-            decoration: BoxDecoration(
+            decoration: WBBoxDecoration(world: WBWorld.materie, 
               color: _kAccent,
               borderRadius: BorderRadius.circular(2),
             ),

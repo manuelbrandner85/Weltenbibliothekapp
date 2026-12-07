@@ -86,7 +86,7 @@ class _StatusView extends StatelessWidget {
                   backgroundColor: accent,
                   foregroundColor: Colors.white,
                   minimumSize: const Size(180, 48),
-                  shape: RoundedRectangleBorder(
+                  shape: WBSlabShape(
                     borderRadius: BorderRadius.circular(WbDesign.radiusMedium),
                   ),
                 ),
@@ -232,7 +232,7 @@ class _AudioWaveform extends StatelessWidget {
     return Container(
       width: 3.5,
       height: height * heightFactor,
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(
         color: color,
         borderRadius: BorderRadius.circular(2),
         boxShadow: [
@@ -398,7 +398,7 @@ void _showParticipantSheet(
   showModalBottomSheet(
     context: context,
     backgroundColor: const Color(0xFF0D0D1A),
-    shape: const RoundedRectangleBorder(
+    shape: const WBSlabShape(
       borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
     ),
     builder: (_) => Padding(
@@ -409,7 +409,7 @@ void _showParticipantSheet(
           Container(
             width: 36,
             height: 4,
-            decoration: BoxDecoration(
+            decoration: WBBoxDecoration(
               color: Colors.white.withValues(alpha: 0.3),
               borderRadius: BorderRadius.circular(2),
             ),

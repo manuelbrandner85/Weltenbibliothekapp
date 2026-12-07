@@ -164,7 +164,7 @@ extension _Widgets2 on _MaterieLiveChatScreenState {
                       hintStyle: TextStyle(color: Colors.grey[600]),
                       filled: true,
                       fillColor: const Color(0xFF2A2A2A),
-                      border: OutlineInputBorder(
+                      border: WBInsetBorder(
                         borderRadius: BorderRadius.circular(20),
                         borderSide: BorderSide.none,
                       ),
@@ -186,7 +186,7 @@ extension _Widgets2 on _MaterieLiveChatScreenState {
 
                 // ➤ SEND / MIC BUTTON (swap bei Text-Eingabe)
                 Container(
-                  decoration: BoxDecoration(
+                  decoration: WBBoxDecoration(world: WBWorld.materie, 
                     gradient: LinearGradient(
                       colors: _hasText
                           ? [Colors.red, const Color(0xFFE53935)]
@@ -227,7 +227,7 @@ extension _Widgets2 on _MaterieLiveChatScreenState {
     showModalBottomSheet(
       context: context,
       backgroundColor: const Color(0xFF0A1020),
-      shape: const RoundedRectangleBorder(
+      shape: const WBSlabShape(
         borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
       ),
       builder: (ctx) => SafeArea(
@@ -316,7 +316,7 @@ extension _Widgets2 on _MaterieLiveChatScreenState {
     // ✅ NEU: Profil-Popup statt Username-Dialog
     showDialog(
       context: context,
-      builder: (BuildContext dialogContext) => AlertDialog(
+      builder: (BuildContext dialogContext) => WBAlertDialog(
         title: const Row(
           children: [
             Icon(Icons.warning_amber_rounded, color: Colors.orange, size: 28),
@@ -387,7 +387,7 @@ extension _Widgets2 on _MaterieLiveChatScreenState {
       context: context,
       backgroundColor: const Color(0xFF0A1020),
       isScrollControlled: true,
-      shape: const RoundedRectangleBorder(
+      shape: const WBSlabShape(
           borderRadius: BorderRadius.vertical(top: Radius.circular(20))),
       builder: (_) => DraggableScrollableSheet(
         initialChildSize: 0.55,
@@ -400,7 +400,7 @@ extension _Widgets2 on _MaterieLiveChatScreenState {
             Container(
                 width: 40,
                 height: 4,
-                decoration: BoxDecoration(
+                decoration: WBBoxDecoration(world: WBWorld.materie, 
                     color: Colors.white24,
                     borderRadius: BorderRadius.circular(2))),
             const SizedBox(height: 12),

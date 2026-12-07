@@ -163,7 +163,7 @@ class _TopBar extends StatelessWidget {
             constraints: BoxConstraints(
               maxHeight: MediaQuery.of(context).size.height * 0.85,
             ),
-            decoration: BoxDecoration(
+            decoration: WBBoxDecoration(
               color: WbDesign.surface(world).withValues(alpha: 0.96),
               borderRadius:
                   const BorderRadius.vertical(top: Radius.circular(20)),
@@ -179,7 +179,7 @@ class _TopBar extends StatelessWidget {
                 Container(
                   width: 40,
                   height: 4,
-                  decoration: BoxDecoration(
+                  decoration: WBBoxDecoration(
                     color: WbDesign.textTertiary.withValues(alpha: 0.4),
                     borderRadius: BorderRadius.circular(2),
                   ),
@@ -465,7 +465,7 @@ class _TopBar extends StatelessWidget {
           child: BackdropFilter(
             filter: ImageFilter.blur(sigmaX: 20, sigmaY: 20),
             child: Container(
-              decoration: BoxDecoration(
+              decoration: WBBoxDecoration(
                 color: WbDesign.surface(world).withValues(alpha: 0.96),
                 borderRadius:
                     const BorderRadius.vertical(top: Radius.circular(20)),
@@ -481,7 +481,7 @@ class _TopBar extends StatelessWidget {
                   Container(
                     width: 40,
                     height: 4,
-                    decoration: BoxDecoration(
+                    decoration: WBBoxDecoration(
                       color: WbDesign.textTertiary.withValues(alpha: 0.4),
                       borderRadius: BorderRadius.circular(2),
                     ),
@@ -520,7 +520,7 @@ class _TopBar extends StatelessWidget {
                             horizontal: 16, vertical: 3),
                         padding: const EdgeInsets.symmetric(
                             horizontal: 16, vertical: 12),
-                        decoration: BoxDecoration(
+                        decoration: WBBoxDecoration(
                           color: isCurrent
                               ? accent.withValues(alpha: 0.18)
                               : Colors.transparent,
@@ -536,7 +536,7 @@ class _TopBar extends StatelessWidget {
                             Container(
                               width: 40,
                               height: 40,
-                              decoration: BoxDecoration(
+                              decoration: WBBoxDecoration(
                                 color: isCurrent
                                     ? accent.withValues(alpha: 0.20)
                                     : Colors.white.withValues(alpha: 0.07),
@@ -600,7 +600,7 @@ class _TopBar extends StatelessWidget {
         child: BackdropFilter(
           filter: ImageFilter.blur(sigmaX: 20, sigmaY: 20),
           child: Container(
-            decoration: BoxDecoration(
+            decoration: WBBoxDecoration(
               color: WbDesign.surface(world).withValues(alpha: 0.95),
               borderRadius:
                   const BorderRadius.vertical(top: Radius.circular(20)),
@@ -616,7 +616,7 @@ class _TopBar extends StatelessWidget {
                 Container(
                   width: 40,
                   height: 4,
-                  decoration: BoxDecoration(
+                  decoration: WBBoxDecoration(
                     color: WbDesign.textTertiary.withValues(alpha: 0.4),
                     borderRadius: BorderRadius.circular(2),
                   ),
@@ -671,7 +671,7 @@ class _TopBar extends StatelessWidget {
                           margin: const EdgeInsets.symmetric(vertical: 3),
                           padding: const EdgeInsets.symmetric(
                               horizontal: 16, vertical: 12),
-                          decoration: BoxDecoration(
+                          decoration: WBBoxDecoration(
                             color: isSelected
                                 ? accent.withValues(alpha: 0.18)
                                 : Colors.transparent,
@@ -909,7 +909,7 @@ class _TopBar extends StatelessWidget {
                     margin: const EdgeInsets.only(right: 6),
                     padding:
                         const EdgeInsets.symmetric(horizontal: 9, vertical: 5),
-                    decoration: BoxDecoration(
+                    decoration: WBBoxDecoration(
                       color: const Color(0xFFFF1744).withValues(alpha: 0.18),
                       borderRadius: BorderRadius.circular(WbDesign.radiusPill),
                       border: Border.all(
@@ -943,7 +943,7 @@ class _TopBar extends StatelessWidget {
                     horizontal: 10,
                     vertical: 5,
                   ),
-                  decoration: BoxDecoration(
+                  decoration: WBBoxDecoration(
                     color: accent.withValues(alpha: 0.15),
                     borderRadius: BorderRadius.circular(WbDesign.radiusPill),
                     border: Border.all(color: accent.withValues(alpha: 0.25)),
@@ -1063,7 +1063,7 @@ class _MoreOptionTile extends StatelessWidget {
             Container(
               width: 44,
               height: 44,
-              decoration: BoxDecoration(
+              decoration: WBBoxDecoration(
                 color: active
                     ? accent.withValues(alpha: 0.18)
                     : WbDesign.borderMedium.withValues(alpha: 0.15),

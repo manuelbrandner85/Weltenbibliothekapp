@@ -1,3 +1,4 @@
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
@@ -34,7 +35,7 @@ class VideoPreviewWidget extends StatelessWidget {
           Container(
             width: 60,
             height: 60,
-            decoration: BoxDecoration(
+            decoration: WBBoxDecoration(
               gradient: const LinearGradient(
                 colors: [Color(0xFFE91E63), Color(0xFF9C27B0)],
                 begin: Alignment.topLeft,
@@ -210,7 +211,7 @@ class _GifPickerWidgetState extends State<GifPickerWidget> {
               prefixIcon: const Icon(Icons.search, color: Colors.white),
               filled: true,
               fillColor: Colors.white.withValues(alpha: 0.1),
-              border: OutlineInputBorder(
+              border: WBInsetBorder(
                 borderRadius: BorderRadius.circular(12),
                 borderSide: BorderSide.none,
               ),
@@ -239,7 +240,7 @@ class _GifPickerWidgetState extends State<GifPickerWidget> {
                     child: Container(
                       padding: const EdgeInsets.symmetric(
                           horizontal: 16, vertical: 8),
-                      decoration: BoxDecoration(
+                      decoration: WBBoxDecoration(
                         gradient: isSelected
                             ? const LinearGradient(
                                 colors: [Color(0xFF00BCD4), Color(0xFF3F51B5)],
@@ -438,7 +439,7 @@ class MultiImageGalleryWidget extends StatelessWidget {
                         child: Container(
                           padding: const EdgeInsets.symmetric(
                               horizontal: 6, vertical: 2),
-                          decoration: BoxDecoration(
+                          decoration: WBBoxDecoration(
                             color: Colors.black.withValues(alpha: 0.6),
                             borderRadius: BorderRadius.circular(8),
                           ),

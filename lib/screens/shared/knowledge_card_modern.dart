@@ -149,7 +149,7 @@ class KnowledgeCardModern extends StatelessWidget {
                                 horizontal: 12,
                                 vertical: 6,
                               ),
-                              decoration: BoxDecoration(
+                              decoration: WBBoxDecoration(
                                 color: categoryColor.withValues(alpha: 0.2),
                                 borderRadius: BorderRadius.circular(12),
                               ),
@@ -169,7 +169,7 @@ class KnowledgeCardModern extends StatelessWidget {
                               horizontal: 12,
                               vertical: 6,
                             ),
-                            decoration: BoxDecoration(
+                            decoration: WBBoxDecoration(
                               color: isDark
                                   ? Colors.white.withValues(alpha: 0.1)
                                   : Colors.black.withValues(alpha: 0.05),

@@ -668,7 +668,7 @@ class _QuantenphysikScreenState extends State<QuantenphysikScreen>
             foregroundColor: _cyan,
             elevation: 0,
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
-            shape: RoundedRectangleBorder(
+            shape: WBSlabShape(
               borderRadius: BorderRadius.circular(12),
               side: BorderSide(color: _cyan.withValues(alpha: 0.4)),
             ),
@@ -683,7 +683,7 @@ class _QuantenphysikScreenState extends State<QuantenphysikScreen>
     showModalBottomSheet<void>(
       context: context,
       backgroundColor: _surface,
-      shape: const RoundedRectangleBorder(
+      shape: const WBSlabShape(
         borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
       ),
       builder: (context) {
@@ -698,7 +698,7 @@ class _QuantenphysikScreenState extends State<QuantenphysikScreen>
                   child: Container(
                     width: 40,
                     height: 4,
-                    decoration: BoxDecoration(
+                    decoration: WBBoxDecoration(world: WBWorld.ursprung, 
                       color: Colors.white24,
                       borderRadius: BorderRadius.circular(2),
                     ),

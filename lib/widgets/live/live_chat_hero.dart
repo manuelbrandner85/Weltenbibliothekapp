@@ -255,7 +255,7 @@ class _LiveChatHeroState extends State<LiveChatHero>
 
           return Container(
             constraints: const BoxConstraints(minHeight: 140, maxHeight: 180),
-            decoration: BoxDecoration(
+            decoration: WBBoxDecoration(
               borderRadius: BorderRadius.circular(WBRadius.xl),
               boxShadow: [
                 BoxShadow(
@@ -781,7 +781,7 @@ class _PrimaryButton extends StatelessWidget {
         borderRadius: BorderRadius.circular(WBRadius.pill),
         child: Container(
           padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
-          decoration: BoxDecoration(
+          decoration: WBBoxDecoration(
             gradient: LinearGradient(
               begin: Alignment.topLeft,
               end: Alignment.bottomRight,

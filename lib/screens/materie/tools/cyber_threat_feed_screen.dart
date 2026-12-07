@@ -1,3 +1,4 @@
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:flutter/material.dart';
 import 'package:xml/xml.dart' as xml;
 import '../../../widgets/cinematic/wb_glass_app_bar.dart';
@@ -92,7 +93,7 @@ class _CyberThreatFeedScreenState extends State<CyberThreatFeedScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    return WBScaffold(world: WBWorld.materie, 
       backgroundColor: const Color(0xFF04080F),
       appBar: WBGlassAppBar(
         world: WBWorld.materie,
@@ -165,7 +166,7 @@ class _CyberThreatFeedScreenState extends State<CyberThreatFeedScreen> {
                 onTap: () => setState(() => _tab = i),
                 child: Container(
                   padding: const EdgeInsets.symmetric(vertical: 10),
-                  decoration: BoxDecoration(
+                  decoration: WBBoxDecoration(world: WBWorld.materie, 
                     color: _tab == i
                         ? _kAccent.withValues(alpha: 0.18)
                         : _kSurface,
@@ -193,7 +194,7 @@ class _CyberThreatFeedScreenState extends State<CyberThreatFeedScreen> {
   Widget _card(Widget child) => Container(
         margin: const EdgeInsets.only(bottom: 12),
         padding: const EdgeInsets.all(16),
-        decoration: BoxDecoration(
+        decoration: WBBoxDecoration(world: WBWorld.materie, 
           color: _kSurface,
           borderRadius: BorderRadius.circular(12),
           border: Border.all(color: _kBorder),
@@ -219,7 +220,7 @@ class _CyberThreatFeedScreenState extends State<CyberThreatFeedScreen> {
         if (group.isNotEmpty)
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-            decoration: BoxDecoration(
+            decoration: WBBoxDecoration(world: WBWorld.materie, 
               color: _kAccent.withValues(alpha: 0.18),
               borderRadius: BorderRadius.circular(6),
             ),
@@ -267,7 +268,7 @@ class _CyberThreatFeedScreenState extends State<CyberThreatFeedScreen> {
         if (malware.isNotEmpty)
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-            decoration: BoxDecoration(
+            decoration: WBBoxDecoration(world: WBWorld.materie, 
               color: const Color(0xFFFF9800).withValues(alpha: 0.18),
               borderRadius: BorderRadius.circular(6),
             ),

@@ -80,7 +80,7 @@ class _RelationshipNumerologyScreenState
     return WBScaffold(
       world: WBWorld.energie,
       backgroundColor: _bg,
-      appBar: AppBar(
+      appBar: AppBar(flexibleSpace: const WBAppBarWall(world: WBWorld.energie), 
         backgroundColor: _accent,
         title: const Row(children: [
           Text('💕', style: TextStyle(fontSize: 22)),
@@ -99,7 +99,7 @@ class _RelationshipNumerologyScreenState
       children: [
         Container(
           padding: const EdgeInsets.all(14),
-          decoration: BoxDecoration(
+          decoration: WBBoxDecoration(world: WBWorld.energie, 
             gradient: LinearGradient(
                 colors: [_accent.withValues(alpha: 0.4), _surface]),
             borderRadius: BorderRadius.circular(14),
@@ -126,7 +126,7 @@ class _RelationshipNumerologyScreenState
               backgroundColor: _accent,
               foregroundColor: Colors.white,
               disabledBackgroundColor: Colors.white12,
-              shape: RoundedRectangleBorder(
+              shape: WBSlabShape(
                   borderRadius: BorderRadius.circular(14)),
             ),
             child: const Text('SYNASTRIE BERECHNEN',
@@ -210,7 +210,7 @@ class _RelationshipNumerologyScreenState
             const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
         filled: true,
         fillColor: Colors.black.withValues(alpha: 0.3),
-        border: OutlineInputBorder(
+        border: WBInsetBorder(
           borderRadius: BorderRadius.circular(10),
           borderSide: BorderSide(color: Colors.white.withValues(alpha: 0.1)),
         ),
@@ -254,7 +254,7 @@ class _RelationshipNumerologyScreenState
       children: [
         Container(
           padding: const EdgeInsets.all(20),
-          decoration: BoxDecoration(
+          decoration: WBBoxDecoration(world: WBWorld.energie, 
             gradient: RadialGradient(
                 colors: [_accent, _accent.withValues(alpha: 0.3)]),
             borderRadius: BorderRadius.circular(20),

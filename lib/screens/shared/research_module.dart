@@ -162,7 +162,7 @@ class _ResearchModuleState extends State<ResearchModule> {
       context: context,
       isScrollControlled: true,
       backgroundColor: widget.surface,
-      shape: const RoundedRectangleBorder(
+      shape: const WBSlabShape(
           borderRadius: BorderRadius.vertical(top: Radius.circular(20))),
       builder: (_) => _ResearchDetailSheet(item: item, accent: widget.accent),
     );
@@ -292,11 +292,11 @@ class _ResearchModuleState extends State<ResearchModule> {
           fillColor: widget.surface,
           contentPadding:
               const EdgeInsets.symmetric(horizontal: 12, vertical: 0),
-          enabledBorder: OutlineInputBorder(
+          enabledBorder: WBInsetBorder(
             borderRadius: BorderRadius.circular(10),
             borderSide: BorderSide(color: widget.accent.withValues(alpha: 0.3)),
           ),
-          focusedBorder: OutlineInputBorder(
+          focusedBorder: WBInsetBorder(
             borderRadius: BorderRadius.circular(10),
             borderSide: BorderSide(color: widget.accent),
           ),
@@ -482,7 +482,7 @@ class _ResearchDetailSheet extends StatelessWidget {
                 width: 40,
                 height: 4,
                 margin: const EdgeInsets.only(bottom: 20),
-                decoration: BoxDecoration(
+                decoration: WBBoxDecoration(
                   color: accent.withValues(alpha: 0.4),
                   borderRadius: BorderRadius.circular(2),
                 ),
@@ -519,7 +519,7 @@ class _ResearchDetailSheet extends StatelessWidget {
                   side: BorderSide(color: accent),
                   padding:
                       const EdgeInsets.symmetric(vertical: 12, horizontal: 18),
-                  shape: RoundedRectangleBorder(
+                  shape: WBSlabShape(
                       borderRadius: BorderRadius.circular(12)),
                 ),
                 onPressed: _openSource,

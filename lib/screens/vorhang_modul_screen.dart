@@ -122,7 +122,7 @@ class VorhangModulScreen extends StatelessWidget {
         child: WBScaffold(
           world: WBWorld.vorhang,
           backgroundColor: _bgBlack,
-          appBar: AppBar(
+          appBar: AppBar(flexibleSpace: const WBAppBarWall(world: WBWorld.vorhang), 
             backgroundColor: _bgBlack,
             elevation: 0,
             iconTheme: const IconThemeData(color: _gold),
@@ -254,7 +254,7 @@ class _BranchCard extends StatelessWidget {
             children: [
               Container(
                 padding: EdgeInsets.all(context.rw(10)),
-                decoration: BoxDecoration(
+                decoration: WBBoxDecoration(world: WBWorld.vorhang, 
                   color: _gold.withValues(alpha: 0.12),
                   borderRadius: BorderRadius.circular(context.rw(10)),
                 ),

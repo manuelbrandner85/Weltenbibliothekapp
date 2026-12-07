@@ -1,3 +1,4 @@
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:flutter/material.dart';
 import '../../../../services/youtube_service.dart';
 import '../../../../widgets/youtube_player_inline.dart';
@@ -55,7 +56,7 @@ class _YoutubeCardState extends State<YoutubeCard> {
   Widget build(BuildContext context) {
     return Container(
       margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(world: WBWorld.materie, 
         borderRadius: BorderRadius.circular(18),
         gradient: LinearGradient(
           begin: Alignment.topLeft,
@@ -80,7 +81,7 @@ class _YoutubeCardState extends State<YoutubeCard> {
               children: [
                 Container(
                   padding: const EdgeInsets.all(6),
-                  decoration: BoxDecoration(
+                  decoration: WBBoxDecoration(world: WBWorld.materie, 
                     color: Colors.red.withValues(alpha: 0.15),
                     borderRadius: BorderRadius.circular(8),
                   ),
@@ -185,7 +186,7 @@ class _VideoTile extends StatelessWidget {
       onTap: onTap,
       child: Container(
         width: 160,
-        decoration: BoxDecoration(
+        decoration: WBBoxDecoration(world: WBWorld.materie, 
           borderRadius: BorderRadius.circular(12),
           border: Border.all(
             color: playing ? Colors.red : Colors.white.withValues(alpha: 0.1),
@@ -228,7 +229,7 @@ class _VideoTile extends StatelessWidget {
                   Positioned.fill(
                     child: Center(
                       child: Container(
-                        decoration: BoxDecoration(
+                        decoration: WBBoxDecoration(world: WBWorld.materie, 
                           color: Colors.black54,
                           borderRadius: BorderRadius.circular(24),
                         ),
@@ -285,7 +286,7 @@ class _SkeletonList extends StatelessWidget {
           width: 160,
           height: 130,
           margin: const EdgeInsets.only(right: 10),
-          decoration: BoxDecoration(
+          decoration: WBBoxDecoration(world: WBWorld.materie, 
             borderRadius: BorderRadius.circular(12),
             color: Colors.white.withValues(alpha: 0.05),
           ),

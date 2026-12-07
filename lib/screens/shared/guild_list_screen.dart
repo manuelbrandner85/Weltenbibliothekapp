@@ -213,7 +213,7 @@ class _GuildListScreenState extends State<GuildListScreen>
   Widget build(BuildContext context) {
     return WBScaffold(
       backgroundColor: const Color(0xFF0D0D1A),
-      appBar: AppBar(
+      appBar: AppBar(flexibleSpace: const WBAppBarWall(), 
         backgroundColor: const Color(0xFF0D0D1A),
         elevation: 0,
         title: const Row(
@@ -668,7 +668,7 @@ class _SkeletonCard extends StatelessWidget {
                   Container(
                     height: 14,
                     width: 140,
-                    decoration: BoxDecoration(
+                    decoration: WBBoxDecoration(
                       color: Colors.white12,
                       borderRadius: BorderRadius.circular(4),
                     ),
@@ -677,7 +677,7 @@ class _SkeletonCard extends StatelessWidget {
                   Container(
                     height: 10,
                     width: 80,
-                    decoration: BoxDecoration(
+                    decoration: WBBoxDecoration(
                       color: Colors.white12,
                       borderRadius: BorderRadius.circular(4),
                     ),
@@ -685,7 +685,7 @@ class _SkeletonCard extends StatelessWidget {
                   const SizedBox(height: 8),
                   Container(
                     height: 10,
-                    decoration: BoxDecoration(
+                    decoration: WBBoxDecoration(
                       color: Colors.white12,
                       borderRadius: BorderRadius.circular(4),
                     ),
@@ -694,7 +694,7 @@ class _SkeletonCard extends StatelessWidget {
                   Container(
                     height: 10,
                     width: 180,
-                    decoration: BoxDecoration(
+                    decoration: WBBoxDecoration(
                       color: Colors.white12,
                       borderRadius: BorderRadius.circular(4),
                     ),
@@ -813,7 +813,7 @@ class _CreateGuildSheetState extends State<_CreateGuildSheet> {
 
     return Container(
       margin: const EdgeInsets.fromLTRB(0, 60, 0, 0),
-      decoration: const BoxDecoration(
+      decoration: const WBBoxDecoration(
         color: Color(0xFF131328),
         borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
       ),
@@ -825,7 +825,7 @@ class _CreateGuildSheetState extends State<_CreateGuildSheet> {
             margin: const EdgeInsets.only(top: 12),
             width: 40,
             height: 4,
-            decoration: BoxDecoration(
+            decoration: WBBoxDecoration(
               color: Colors.white24,
               borderRadius: BorderRadius.circular(2),
             ),
@@ -1046,7 +1046,7 @@ class _CreateGuildSheetState extends State<_CreateGuildSheet> {
                           foregroundColor: Colors.white,
                           disabledBackgroundColor: wColor.withOpacity(0.4),
                           padding: const EdgeInsets.symmetric(vertical: 14),
-                          shape: RoundedRectangleBorder(
+                          shape: WBSlabShape(
                             borderRadius: BorderRadius.circular(12),
                           ),
                         ),
@@ -1096,23 +1096,23 @@ class _CreateGuildSheetState extends State<_CreateGuildSheet> {
       hintStyle: const TextStyle(color: Colors.white38),
       filled: true,
       fillColor: const Color(0xFF0D0D1A),
-      border: OutlineInputBorder(
+      border: WBInsetBorder(
         borderRadius: BorderRadius.circular(10),
         borderSide: const BorderSide(color: Colors.white24),
       ),
-      enabledBorder: OutlineInputBorder(
+      enabledBorder: WBInsetBorder(
         borderRadius: BorderRadius.circular(10),
         borderSide: const BorderSide(color: Colors.white24),
       ),
-      focusedBorder: OutlineInputBorder(
+      focusedBorder: WBInsetBorder(
         borderRadius: BorderRadius.circular(10),
         borderSide: const BorderSide(color: Color(0xFF7C4DFF)),
       ),
-      errorBorder: OutlineInputBorder(
+      errorBorder: WBInsetBorder(
         borderRadius: BorderRadius.circular(10),
         borderSide: const BorderSide(color: Color(0xFFE53935)),
       ),
-      focusedErrorBorder: OutlineInputBorder(
+      focusedErrorBorder: WBInsetBorder(
         borderRadius: BorderRadius.circular(10),
         borderSide: const BorderSide(color: Color(0xFFE53935)),
       ),

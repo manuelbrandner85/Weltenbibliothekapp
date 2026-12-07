@@ -179,7 +179,7 @@ class _VoiceAffirmationScreenState extends State<VoiceAffirmationScreen> {
     final ctrl = TextEditingController();
     return showDialog<String>(
       context: context,
-      builder: (_) => AlertDialog(
+      builder: (_) => WBAlertDialog(
         backgroundColor: _surface,
         title: const Text('Affirmation benennen',
             style: TextStyle(color: Colors.white)),
@@ -239,7 +239,7 @@ class _VoiceAffirmationScreenState extends State<VoiceAffirmationScreen> {
     return WBScaffold(
       world: WBWorld.energie,
       backgroundColor: _bg,
-      appBar: AppBar(
+      appBar: AppBar(flexibleSpace: const WBAppBarWall(world: WBWorld.energie), 
         backgroundColor: _accent,
         title: const Row(children: [
           Text('💫', style: TextStyle(fontSize: 22)),

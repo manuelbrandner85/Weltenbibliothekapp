@@ -160,7 +160,7 @@ class _LessonBadge extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(
         color: accent.withValues(alpha: 0.15),
         borderRadius: BorderRadius.circular(8),
       ),

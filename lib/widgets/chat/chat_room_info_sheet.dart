@@ -36,7 +36,7 @@ class ChatRoomInfoSheet extends StatelessWidget {
     return showModalBottomSheet<void>(
       context: context,
       backgroundColor: const Color(0xFF1A1A2E),
-      shape: const RoundedRectangleBorder(
+      shape: const WBSlabShape(
         borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
       ),
       builder: (ctx) => ChatRoomInfoSheet(
@@ -63,7 +63,7 @@ class ChatRoomInfoSheet extends StatelessWidget {
               child: Container(
                 width: 38,
                 height: 4,
-                decoration: BoxDecoration(
+                decoration: WBBoxDecoration(
                   color: Colors.white24,
                   borderRadius: BorderRadius.circular(2),
                 ),

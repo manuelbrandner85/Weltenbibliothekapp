@@ -29,7 +29,7 @@ class ShareDialog extends StatelessWidget {
 
     return Container(
       height: MediaQuery.of(context).size.height * 0.75,
-      decoration: const BoxDecoration(
+      decoration: const WBBoxDecoration(
         color: Color(0xFF1A1A1A),
         borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
       ),
@@ -40,7 +40,7 @@ class ShareDialog extends StatelessWidget {
             margin: const EdgeInsets.symmetric(vertical: 12),
             width: 40,
             height: 4,
-            decoration: BoxDecoration(
+            decoration: WBBoxDecoration(
               color: Colors.grey.shade700,
               borderRadius: BorderRadius.circular(2),
             ),
@@ -131,7 +131,7 @@ class ShareDialog extends StatelessWidget {
           // QR Code
           Container(
             padding: const EdgeInsets.all(16),
-            decoration: BoxDecoration(
+            decoration: WBBoxDecoration(
               color: Colors.white,
               borderRadius: BorderRadius.circular(12),
             ),
@@ -194,7 +194,7 @@ class ShareDialog extends StatelessWidget {
                     horizontal: 12,
                     vertical: 10,
                   ),
-                  decoration: BoxDecoration(
+                  decoration: WBBoxDecoration(
                     color: const Color(0xFF1A1A1A),
                     borderRadius: BorderRadius.circular(8),
                   ),
@@ -341,7 +341,7 @@ class ShareDialog extends StatelessWidget {
       style: ElevatedButton.styleFrom(
         backgroundColor: Colors.cyan,
         padding: const EdgeInsets.symmetric(vertical: 16),
-        shape: RoundedRectangleBorder(
+        shape: WBSlabShape(
           borderRadius: BorderRadius.circular(12),
         ),
       ),

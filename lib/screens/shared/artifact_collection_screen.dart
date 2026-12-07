@@ -213,7 +213,7 @@ class _ArtifactCollectionScreenState extends State<ArtifactCollectionScreen>
                     ? color.withValues(alpha: 0.8)
                     : color.withValues(alpha: 0.2),
               ),
-              shape: RoundedRectangleBorder(
+              shape: WBSlabShape(
                   borderRadius: BorderRadius.circular(12)),
               onSelected: (_) => setState(() => _selectedRarity = r.$1),
             ),
@@ -380,7 +380,7 @@ class _ArtifactCollectionScreenState extends State<ArtifactCollectionScreen>
                   Container(
                     padding:
                         const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
-                    decoration: BoxDecoration(
+                    decoration: WBBoxDecoration(
                       borderRadius: BorderRadius.circular(8),
                       color: rarityCol.withValues(alpha: 0.2),
                     ),
@@ -452,7 +452,7 @@ class _ArtifactCollectionScreenState extends State<ArtifactCollectionScreen>
             if (!isOwned)
               Positioned.fill(
                 child: Container(
-                  decoration: BoxDecoration(
+                  decoration: WBBoxDecoration(
                     borderRadius: BorderRadius.circular(16),
                     color: Colors.black.withValues(alpha: 0.4),
                   ),
@@ -513,7 +513,7 @@ class _ArtifactCollectionScreenState extends State<ArtifactCollectionScreen>
             Container(
               width: 40,
               height: 4,
-              decoration: BoxDecoration(
+              decoration: WBBoxDecoration(
                 color: Colors.white.withValues(alpha: 0.2),
                 borderRadius: BorderRadius.circular(2),
               ),
@@ -588,7 +588,7 @@ class _ArtifactCollectionScreenState extends State<ArtifactCollectionScreen>
                         : rarityCol.withValues(alpha: 0.3),
                     foregroundColor: isEquipped ? Colors.white70 : rarityCol,
                     padding: const EdgeInsets.symmetric(vertical: 14),
-                    shape: RoundedRectangleBorder(
+                    shape: WBSlabShape(
                         borderRadius: BorderRadius.circular(14)),
                   ),
                   icon: Icon(

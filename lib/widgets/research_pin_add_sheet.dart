@@ -3,6 +3,7 @@
 // Aufruf: ResearchPinAddSheet.show(context, lat, lng, world).
 // Speichert via ResearchPinService und zeigt Toast-Feedback.
 
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:flutter/material.dart';
 
 import '../services/research_pin_service.dart';
@@ -21,7 +22,7 @@ class ResearchPinAddSheet {
       context: context,
       backgroundColor: const Color(0xFF0D0D1A),
       isScrollControlled: true,
-      shape: const RoundedRectangleBorder(
+      shape: const WBSlabShape(
         borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
       ),
       builder: (_) =>
@@ -118,7 +119,7 @@ class _PinFormState extends State<_PinForm> {
             child: Container(
               width: 36,
               height: 4,
-              decoration: BoxDecoration(
+              decoration: WBBoxDecoration(
                 color: Colors.white.withValues(alpha: 0.25),
                 borderRadius: BorderRadius.circular(2),
               ),
@@ -155,7 +156,7 @@ class _PinFormState extends State<_PinForm> {
               labelStyle: TextStyle(color: Colors.white.withValues(alpha: 0.6)),
               filled: true,
               fillColor: Colors.white.withValues(alpha: 0.05),
-              border: OutlineInputBorder(
+              border: WBInsetBorder(
                 borderRadius: BorderRadius.circular(10),
                 borderSide: BorderSide.none,
               ),
@@ -171,7 +172,7 @@ class _PinFormState extends State<_PinForm> {
               labelStyle: TextStyle(color: Colors.white.withValues(alpha: 0.6)),
               filled: true,
               fillColor: Colors.white.withValues(alpha: 0.05),
-              border: OutlineInputBorder(
+              border: WBInsetBorder(
                 borderRadius: BorderRadius.circular(10),
                 borderSide: BorderSide.none,
               ),
@@ -195,7 +196,7 @@ class _PinFormState extends State<_PinForm> {
               backgroundColor: widget.accent,
               foregroundColor: Colors.white,
               padding: const EdgeInsets.symmetric(vertical: 14),
-              shape: RoundedRectangleBorder(
+              shape: WBSlabShape(
                 borderRadius: BorderRadius.circular(12),
               ),
             ),

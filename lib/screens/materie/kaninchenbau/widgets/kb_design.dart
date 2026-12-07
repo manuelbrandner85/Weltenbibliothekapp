@@ -1,6 +1,7 @@
-/// Design-Tokens für Kaninchenbau (Cyberpunk-Neon × Apple Vision).
+/// Design-Tokens für Kaninchenbau (Materie: Stein, Stahl, Messing).
 library;
 
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:flutter/material.dart';
 
 class KbDesign {
@@ -10,9 +11,9 @@ class KbDesign {
   static const Color cardSurfaceAlt = Color(0xFF14141F);
 
   // Akzent-Glow (Materie-Welt)
-  static const Color neonRed = Color(0xFFFF1744);
-  static const Color neonRedSoft = Color(0xFFFF5277);
-  static const Color goldAccent = Color(0xFFFFC857);
+  static const Color neonRed = Color(0xFFB3382F);
+  static const Color neonRedSoft = Color(0xFFD9695C);
+  static const Color goldAccent = Color(0xFFD9B26A);
 
   // Glaubwürdigkeits-Farben
   static const Color credGold = Color(0xFFFFD700);
@@ -37,7 +38,7 @@ class KbDesign {
     double opacity = 0.06,
     double radius = radiusMd,
   }) =>
-      BoxDecoration(
+      WBBoxDecoration(world: WBWorld.materie, 
         borderRadius: BorderRadius.circular(radius),
         gradient: LinearGradient(
           begin: Alignment.topLeft,
@@ -66,7 +67,7 @@ class KbDesign {
       );
 
   /// Hero-Decoration für Identitäts-Karte.
-  static BoxDecoration heroBox() => BoxDecoration(
+  static BoxDecoration heroBox() => WBBoxDecoration(world: WBWorld.materie, 
         borderRadius: BorderRadius.circular(radiusLg),
         gradient: const LinearGradient(
           begin: Alignment.topLeft,
@@ -94,7 +95,7 @@ class KbDesign {
   static Widget estimateBanner([String? note]) => Container(
         margin: const EdgeInsets.only(bottom: 12),
         padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
-        decoration: BoxDecoration(
+        decoration: WBBoxDecoration(world: WBWorld.materie, 
           borderRadius: BorderRadius.circular(radiusSm),
           color: const Color(0xFFFFB300).withValues(alpha: 0.10),
           border: Border.all(

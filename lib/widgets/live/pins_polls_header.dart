@@ -403,7 +403,7 @@ class _PollCard extends StatelessWidget {
                       children: [
                         Container(
                           height: 28,
-                          decoration: BoxDecoration(
+                          decoration: WBBoxDecoration(
                             color: Colors.white.withValues(alpha: 0.05),
                             borderRadius: BorderRadius.circular(8),
                           ),
@@ -412,7 +412,7 @@ class _PollCard extends StatelessWidget {
                           widthFactor: pct.clamp(0.0, 1.0),
                           child: Container(
                             height: 28,
-                            decoration: BoxDecoration(
+                            decoration: WBBoxDecoration(
                               color: isUserChoice
                                   ? primary.withValues(alpha: 0.45)
                                   : primary.withValues(alpha: 0.22),

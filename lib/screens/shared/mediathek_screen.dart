@@ -164,7 +164,7 @@ class _MediathekScreenState extends State<MediathekScreen> {
     }
     return WBScaffold(
       backgroundColor: const Color(0xFF0A0A0A),
-      appBar: AppBar(
+      appBar: AppBar(flexibleSpace: const WBAppBarWall(), 
         backgroundColor: const Color(0xFF0A0A0A),
         elevation: 0,
         leading: IconButton(
@@ -204,7 +204,7 @@ class _MediathekScreenState extends State<MediathekScreen> {
           Container(
             width: 3,
             height: 18,
-            decoration: BoxDecoration(
+            decoration: WBBoxDecoration(
               color: _primary,
               borderRadius: BorderRadius.circular(2),
               boxShadow: [BoxShadow(color: _primary, blurRadius: 8)],
@@ -439,7 +439,7 @@ class _VideoCard extends StatelessWidget {
                         child: Container(
                           padding: const EdgeInsets.symmetric(
                               horizontal: 6, vertical: 2),
-                          decoration: BoxDecoration(
+                          decoration: WBBoxDecoration(
                             color: Colors.black.withValues(alpha: 0.65),
                             borderRadius: BorderRadius.circular(6),
                           ),
@@ -525,7 +525,7 @@ class _VideoPlayerScreenState extends State<_VideoPlayerScreen> {
       ),
       builder: (context, player) => WBScaffold(
         backgroundColor: Colors.black,
-        appBar: AppBar(
+        appBar: AppBar(flexibleSpace: const WBAppBarWall(), 
           backgroundColor: Colors.black,
           elevation: 0,
           leading: IconButton(

@@ -160,7 +160,7 @@ class _AchievementsScreenState extends State<AchievementsScreen>
         children: [
           const Positioned.fill(
             child: DecoratedBox(
-              decoration: BoxDecoration(
+              decoration: WBBoxDecoration(
                 gradient: LinearGradient(
                   begin: Alignment.topCenter,
                   end: Alignment.bottomCenter,
@@ -230,7 +230,7 @@ class _AchievementsScreenState extends State<AchievementsScreen>
                   horizontal: 16,
                   vertical: 8,
                 ),
-                decoration: BoxDecoration(
+                decoration: WBBoxDecoration(
                   gradient: const LinearGradient(
                     colors: [Colors.amber, Colors.orange],
                   ),
@@ -545,7 +545,7 @@ class _AchievementsScreenState extends State<AchievementsScreen>
                   horizontal: 8,
                   vertical: 4,
                 ),
-                decoration: BoxDecoration(
+                decoration: WBBoxDecoration(
                   color: Colors.amber.withValues(alpha: 0.2),
                   borderRadius: BorderRadius.circular(8),
                 ),
@@ -564,7 +564,7 @@ class _AchievementsScreenState extends State<AchievementsScreen>
                   horizontal: 8,
                   vertical: 4,
                 ),
-                decoration: BoxDecoration(
+                decoration: WBBoxDecoration(
                   color: Colors.white.withValues(alpha: 0.05),
                   borderRadius: BorderRadius.circular(8),
                 ),
@@ -600,9 +600,9 @@ class _AchievementsScreenState extends State<AchievementsScreen>
 
     showDialog(
       context: context,
-      builder: (context) => AlertDialog(
+      builder: (context) => WBAlertDialog(
         backgroundColor: const Color(0xFF1A237E),
-        shape: RoundedRectangleBorder(
+        shape: WBSlabShape(
           borderRadius: BorderRadius.circular(20),
         ),
         content: Column(
@@ -632,7 +632,7 @@ class _AchievementsScreenState extends State<AchievementsScreen>
               const SizedBox(height: 16),
               Container(
                 padding: const EdgeInsets.all(12),
-                decoration: BoxDecoration(
+                decoration: WBBoxDecoration(
                   color: Colors.amber.withValues(alpha: 0.2),
                   borderRadius: BorderRadius.circular(12),
                 ),

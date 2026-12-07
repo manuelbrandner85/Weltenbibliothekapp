@@ -6,7 +6,7 @@ extension _Widgets3 on _GematriaCalculatorScreenState {
   Widget _buildVibeChip(String label, int value) {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(world: WBWorld.energie, 
         color: const Color(0xFF0D0D0D).withValues(alpha: 0.5),
         borderRadius: BorderRadius.circular(6),
       ),
@@ -276,7 +276,7 @@ extension _Widgets3 on _GematriaCalculatorScreenState {
                 style: ElevatedButton.styleFrom(
                   backgroundColor: const Color(0xFF9C27B0),
                   padding: const EdgeInsets.symmetric(vertical: 16),
-                  shape: RoundedRectangleBorder(
+                  shape: WBSlabShape(
                     borderRadius: BorderRadius.circular(12),
                   ),
                 ),
@@ -369,7 +369,7 @@ extension _Widgets3 on _GematriaCalculatorScreenState {
                         Container(
                           padding: const EdgeInsets.symmetric(
                               horizontal: 12, vertical: 6),
-                          decoration: BoxDecoration(
+                          decoration: WBBoxDecoration(world: WBWorld.energie, 
                             color:
                                 const Color(0xFFE91E63).withValues(alpha: 0.2),
                             borderRadius: BorderRadius.circular(6),
@@ -391,7 +391,7 @@ extension _Widgets3 on _GematriaCalculatorScreenState {
                         Container(
                           padding: const EdgeInsets.symmetric(
                               horizontal: 8, vertical: 4),
-                          decoration: BoxDecoration(
+                          decoration: WBBoxDecoration(world: WBWorld.energie, 
                             color:
                                 const Color(0xFF673AB7).withValues(alpha: 0.3),
                             borderRadius: BorderRadius.circular(6),
@@ -470,7 +470,7 @@ extension _Widgets3 on _GematriaCalculatorScreenState {
                     side: const BorderSide(color: Color(0xFF9C27B0)),
                     padding: const EdgeInsets.symmetric(
                         horizontal: 20, vertical: 12),
-                    shape: RoundedRectangleBorder(
+                    shape: WBSlabShape(
                       borderRadius: BorderRadius.circular(12),
                     ),
                   ),
@@ -486,7 +486,7 @@ extension _Widgets3 on _GematriaCalculatorScreenState {
   Widget _buildStatCard(String icon, String value, String label) {
     return Container(
       padding: const EdgeInsets.all(12),
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(world: WBWorld.energie, 
         color: const Color(0xFF0D0D0D).withValues(alpha: 0.5),
         borderRadius: BorderRadius.circular(12),
       ),

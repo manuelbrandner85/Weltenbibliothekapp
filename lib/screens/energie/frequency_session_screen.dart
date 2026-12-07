@@ -130,7 +130,7 @@ class _FrequencySessionScreenState extends State<FrequencySessionScreen> {
     showDialog(
       context: context,
       builder: (context) => StatefulBuilder(
-        builder: (context, setDialogState) => AlertDialog(
+        builder: (context, setDialogState) => WBAlertDialog(
           backgroundColor: const Color(0xFF050310),
           title: const Text('🎵 Neue Frequenz-Session',
               style: TextStyle(color: Colors.amber)),
@@ -240,7 +240,7 @@ class _FrequencySessionScreenState extends State<FrequencySessionScreen> {
       isScrollControlled: true,
       builder: (context) => Container(
         padding: const EdgeInsets.all(24),
-        decoration: const BoxDecoration(
+        decoration: const WBBoxDecoration(world: WBWorld.energie, 
           color: Color(0xFF1A1A2E),
           borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
         ),

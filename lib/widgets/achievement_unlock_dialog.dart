@@ -345,7 +345,7 @@ class _AchievementUnlockDialogState extends State<AchievementUnlockDialog>
                             backgroundColor: rarityColor,
                             foregroundColor: Colors.white,
                             padding: const EdgeInsets.symmetric(vertical: 16),
-                            shape: RoundedRectangleBorder(
+                            shape: WBSlabShape(
                               borderRadius: BorderRadius.circular(12),
                             ),
                           ),
@@ -486,7 +486,7 @@ class _AchievementToastState extends State<AchievementToast>
                 Container(
                   width: 48,
                   height: 48,
-                  decoration: BoxDecoration(
+                  decoration: WBBoxDecoration(
                     color: Colors.amber.withValues(alpha: 0.2),
                     borderRadius: BorderRadius.circular(12),
                   ),
@@ -542,7 +542,7 @@ class _AchievementToastState extends State<AchievementToast>
                     horizontal: 8,
                     vertical: 4,
                   ),
-                  decoration: BoxDecoration(
+                  decoration: WBBoxDecoration(
                     color: Colors.amber.withValues(alpha: 0.2),
                     borderRadius: BorderRadius.circular(8),
                   ),

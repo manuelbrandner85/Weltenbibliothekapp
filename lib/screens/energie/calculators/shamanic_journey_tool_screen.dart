@@ -62,7 +62,7 @@ class _ShamanicJourneyToolScreenState extends State<ShamanicJourneyToolScreen>
       backgroundColor: _kDarkBg,
       appBar: AppBar(
         flexibleSpace: Container(
-          decoration: const BoxDecoration(
+          decoration: const WBBoxDecoration(world: WBWorld.energie, 
             gradient: LinearGradient(
               colors: [_kPrimary, Color(0xFF4E342E)],
               begin: Alignment.centerLeft,
@@ -260,13 +260,13 @@ class _NewJourneyTabState extends State<_NewJourneyTab> {
               prefixIcon: const Icon(Icons.flag_outlined, color: _kDeep),
               filled: true,
               fillColor: _kCardBg,
-              border: OutlineInputBorder(
+              border: WBInsetBorder(
                   borderRadius: BorderRadius.circular(12),
                   borderSide: const BorderSide(color: _kBorder)),
-              enabledBorder: OutlineInputBorder(
+              enabledBorder: WBInsetBorder(
                   borderRadius: BorderRadius.circular(12),
                   borderSide: const BorderSide(color: _kBorder)),
-              focusedBorder: OutlineInputBorder(
+              focusedBorder: WBInsetBorder(
                   borderRadius: BorderRadius.circular(12),
                   borderSide: const BorderSide(color: _kDeep)),
             ),
@@ -365,7 +365,7 @@ class _NewJourneyTabState extends State<_NewJourneyTab> {
               style: ElevatedButton.styleFrom(
                 backgroundColor: _kDeep,
                 foregroundColor: Colors.white,
-                shape: RoundedRectangleBorder(
+                shape: WBSlabShape(
                     borderRadius: BorderRadius.circular(14)),
               ),
             ),
@@ -454,7 +454,7 @@ class _JourneyTimerScreenState extends State<_JourneyTimerScreen> {
     return WBScaffold(
       world: WBWorld.energie,
       backgroundColor: _kDarkBg,
-      appBar: AppBar(
+      appBar: AppBar(flexibleSpace: const WBAppBarWall(world: WBWorld.energie), 
         backgroundColor: _kCardBg,
         title: const Text('Reise läuft', style: TextStyle(color: Colors.white)),
         iconTheme: const IconThemeData(color: Colors.white),
@@ -535,7 +535,7 @@ class _JourneyTimerScreenState extends State<_JourneyTimerScreen> {
                 foregroundColor: _kDeep,
                 side: const BorderSide(color: _kDeep),
                 padding: const EdgeInsets.symmetric(vertical: 14),
-                shape: RoundedRectangleBorder(
+                shape: WBSlabShape(
                     borderRadius: BorderRadius.circular(12)),
               ),
             ),
@@ -638,7 +638,7 @@ class _JourneyJournalScreenState extends State<_JourneyJournalScreen> {
     return WBScaffold(
       world: WBWorld.energie,
       backgroundColor: _kDarkBg,
-      appBar: AppBar(
+      appBar: AppBar(flexibleSpace: const WBAppBarWall(world: WBWorld.energie), 
         backgroundColor: _kCardBg,
         title:
             const Text('Reise-Journal', style: TextStyle(color: Colors.white)),
@@ -702,7 +702,7 @@ class _JourneyJournalScreenState extends State<_JourneyJournalScreen> {
               style: ElevatedButton.styleFrom(
                 backgroundColor: _kDeep,
                 foregroundColor: Colors.white,
-                shape: RoundedRectangleBorder(
+                shape: WBSlabShape(
                     borderRadius: BorderRadius.circular(12)),
               ),
             ),
@@ -725,13 +725,13 @@ class _JourneyJournalScreenState extends State<_JourneyJournalScreen> {
         prefixIcon: Icon(icon, color: _kDeep),
         filled: true,
         fillColor: _kCardBg,
-        border: OutlineInputBorder(
+        border: WBInsetBorder(
             borderRadius: BorderRadius.circular(12),
             borderSide: const BorderSide(color: _kBorder)),
-        enabledBorder: OutlineInputBorder(
+        enabledBorder: WBInsetBorder(
             borderRadius: BorderRadius.circular(12),
             borderSide: const BorderSide(color: _kBorder)),
-        focusedBorder: OutlineInputBorder(
+        focusedBorder: WBInsetBorder(
             borderRadius: BorderRadius.circular(12),
             borderSide: const BorderSide(color: _kDeep)),
       ),
@@ -848,7 +848,7 @@ class _JourneysSubTabState extends State<_JourneysSubTab> {
   Future<void> _delete(String id) async {
     final ok = await showDialog<bool>(
       context: context,
-      builder: (ctx) => AlertDialog(
+      builder: (ctx) => WBAlertDialog(
         backgroundColor: _kCardBg,
         title:
             const Text('Reise löschen?', style: TextStyle(color: Colors.white)),
@@ -934,7 +934,7 @@ class _JourneysSubTabState extends State<_JourneysSubTab> {
           return Card(
             color: _kCardBg,
             margin: const EdgeInsets.only(bottom: 10),
-            shape: RoundedRectangleBorder(
+            shape: WBSlabShape(
                 borderRadius: BorderRadius.circular(14),
                 side: BorderSide(color: _kDeep.withValues(alpha: 0.3))),
             child: Padding(
@@ -1022,7 +1022,7 @@ class _JourneysSubTabState extends State<_JourneysSubTab> {
 
   Widget _chip(String text) => Container(
         padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-        decoration: BoxDecoration(
+        decoration: WBBoxDecoration(world: WBWorld.energie, 
             color: _kBorder, borderRadius: BorderRadius.circular(10)),
         child: Text(text,
             style: const TextStyle(color: Colors.white70, fontSize: 11)),
@@ -1165,7 +1165,7 @@ class _PowerAnimalsSubTabState extends State<_PowerAnimalsSubTab> {
           return Card(
             color: _kCardBg,
             margin: const EdgeInsets.only(bottom: 10),
-            shape: RoundedRectangleBorder(
+            shape: WBSlabShape(
                 borderRadius: BorderRadius.circular(14),
                 side: BorderSide(
                     color: active ? _kDeep.withValues(alpha: 0.4) : _kBorder)),
@@ -1340,7 +1340,7 @@ class _PowerAnimalEditorSheetState extends State<_PowerAnimalEditorSheet> {
         minChildSize: 0.5,
         maxChildSize: 0.95,
         builder: (_, scrollCtrl) => Container(
-          decoration: const BoxDecoration(
+          decoration: const WBBoxDecoration(world: WBWorld.energie, 
             color: _kDarkBg,
             borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
           ),
@@ -1349,7 +1349,7 @@ class _PowerAnimalEditorSheetState extends State<_PowerAnimalEditorSheet> {
               margin: const EdgeInsets.only(top: 8),
               width: 40,
               height: 4,
-              decoration: BoxDecoration(
+              decoration: WBBoxDecoration(world: WBWorld.energie, 
                   color: Colors.white24,
                   borderRadius: BorderRadius.circular(2)),
             ),
@@ -1420,7 +1420,7 @@ class _PowerAnimalEditorSheetState extends State<_PowerAnimalEditorSheet> {
                       style: ElevatedButton.styleFrom(
                         backgroundColor: _kDeep,
                         foregroundColor: Colors.white,
-                        shape: RoundedRectangleBorder(
+                        shape: WBSlabShape(
                             borderRadius: BorderRadius.circular(12)),
                       ),
                     ),
@@ -1446,13 +1446,13 @@ class _PowerAnimalEditorSheetState extends State<_PowerAnimalEditorSheet> {
         prefixIcon: Icon(icon, color: _kDeep),
         filled: true,
         fillColor: _kCardBg,
-        border: OutlineInputBorder(
+        border: WBInsetBorder(
             borderRadius: BorderRadius.circular(12),
             borderSide: const BorderSide(color: _kBorder)),
-        enabledBorder: OutlineInputBorder(
+        enabledBorder: WBInsetBorder(
             borderRadius: BorderRadius.circular(12),
             borderSide: const BorderSide(color: _kBorder)),
-        focusedBorder: OutlineInputBorder(
+        focusedBorder: WBInsetBorder(
             borderRadius: BorderRadius.circular(12),
             borderSide: const BorderSide(color: _kDeep)),
       ),
@@ -1528,7 +1528,7 @@ class _GuidesTabState extends State<_GuidesTab> {
           return Card(
             color: _kCardBg,
             margin: const EdgeInsets.only(bottom: 10),
-            shape: RoundedRectangleBorder(
+            shape: WBSlabShape(
                 borderRadius: BorderRadius.circular(14),
                 side: BorderSide(color: _kDeep.withValues(alpha: 0.3))),
             child: InkWell(
@@ -1557,7 +1557,7 @@ class _GuidesTabState extends State<_GuidesTab> {
                               Container(
                                 padding: const EdgeInsets.symmetric(
                                     horizontal: 8, vertical: 3),
-                                decoration: BoxDecoration(
+                                decoration: WBBoxDecoration(world: WBWorld.energie, 
                                     color: _kDeep.withValues(alpha: 0.15),
                                     borderRadius: BorderRadius.circular(10)),
                                 child: Text(
@@ -1621,7 +1621,7 @@ class _GuideDetailSheet extends StatelessWidget {
       minChildSize: 0.5,
       maxChildSize: 0.95,
       builder: (_, scrollCtrl) => Container(
-        decoration: const BoxDecoration(
+        decoration: const WBBoxDecoration(world: WBWorld.energie, 
           color: _kDarkBg,
           borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
         ),
@@ -1630,7 +1630,7 @@ class _GuideDetailSheet extends StatelessWidget {
             margin: const EdgeInsets.only(top: 8),
             width: 40,
             height: 4,
-            decoration: BoxDecoration(
+            decoration: WBBoxDecoration(world: WBWorld.energie, 
                 color: Colors.white24, borderRadius: BorderRadius.circular(2)),
           ),
           Padding(
@@ -1890,7 +1890,7 @@ class _DrumLibraryTab extends StatelessWidget {
           return Container(
             margin: const EdgeInsets.only(bottom: 12),
             padding: const EdgeInsets.all(14),
-            decoration: BoxDecoration(
+            decoration: WBBoxDecoration(world: WBWorld.energie, 
               gradient: const LinearGradient(
                   colors: [Color(0xFF3E1F70), Color(0xFF1A0D3A)]),
               borderRadius: BorderRadius.circular(14),
@@ -1931,7 +1931,7 @@ class _DrumLibraryTab extends StatelessWidget {
                     Container(
                       padding: const EdgeInsets.symmetric(
                           horizontal: 8, vertical: 2),
-                      decoration: BoxDecoration(
+                      decoration: WBBoxDecoration(world: WBWorld.energie, 
                         color: const Color(0xFF8E5AE2).withValues(alpha: 0.3),
                         borderRadius: BorderRadius.circular(10),
                       ),
@@ -2128,7 +2128,7 @@ class _PowerAnimalsTab extends StatelessWidget {
           onTap: () => showModalBottomSheet(
             context: context,
             backgroundColor: const Color(0xFF1F1A35),
-            shape: const RoundedRectangleBorder(
+            shape: const WBSlabShape(
               borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
             ),
             builder: (_) => Padding(

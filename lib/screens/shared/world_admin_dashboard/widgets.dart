@@ -12,7 +12,7 @@ class _SectionLabel extends StatelessWidget {
   Widget build(BuildContext context) => Row(children: [
         Container(
           padding: const EdgeInsets.all(5),
-          decoration: BoxDecoration(
+          decoration: WBBoxDecoration(
             color: accent.withValues(alpha: 0.12),
             borderRadius: BorderRadius.circular(7),
           ),
@@ -195,7 +195,7 @@ class _ClickableStatCard extends StatelessWidget {
             Row(children: [
               Container(
                 padding: const EdgeInsets.all(7),
-                decoration: BoxDecoration(
+                decoration: WBBoxDecoration(
                   color: color.withValues(alpha: 0.15),
                   borderRadius: BorderRadius.circular(10),
                 ),
@@ -536,7 +536,7 @@ class _UserTile extends StatelessWidget {
               PopupMenuButton<String>(
                 tooltip: 'Rolle aendern',
                 color: const Color(0xFF12121E),
-                shape: RoundedRectangleBorder(
+                shape: WBSlabShape(
                   borderRadius: BorderRadius.circular(12),
                   side: BorderSide(color: accent.withValues(alpha: 0.25)),
                 ),
@@ -806,7 +806,7 @@ class _BulkActionBar extends StatelessWidget {
           child: Row(mainAxisSize: MainAxisSize.min, children: [
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-              decoration: BoxDecoration(
+              decoration: WBBoxDecoration(
                 color: accentBright.withValues(alpha: 0.18),
                 borderRadius: BorderRadius.circular(8),
               ),
@@ -1000,7 +1000,7 @@ class _ClickableServiceRow extends StatelessWidget {
                         const TextStyle(color: Colors.white70, fontSize: 13))),
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-              decoration: BoxDecoration(
+              decoration: WBBoxDecoration(
                 color: statusColor.withValues(alpha: 0.1),
                 borderRadius: BorderRadius.circular(8),
               ),
@@ -1192,7 +1192,7 @@ class _OnlineNowBlockState extends State<_OnlineNowBlock> {
       context: context,
       backgroundColor: const Color(0xFF0A0A18),
       isScrollControlled: true,
-      shape: const RoundedRectangleBorder(
+      shape: const WBSlabShape(
         borderRadius: BorderRadius.vertical(top: Radius.circular(22)),
       ),
       builder: (_) => DraggableScrollableSheet(
@@ -1208,7 +1208,7 @@ class _OnlineNowBlockState extends State<_OnlineNowBlock> {
               child: Container(
                 width: 42,
                 height: 4,
-                decoration: BoxDecoration(
+                decoration: WBBoxDecoration(
                   color: Colors.white24,
                   borderRadius: BorderRadius.circular(2),
                 ),
@@ -1519,7 +1519,7 @@ class _ActivityHeatmapBlockState extends State<_ActivityHeatmapBlock> {
       return Container(
         height: 200,
         padding: const EdgeInsets.all(24),
-        decoration: BoxDecoration(
+        decoration: WBBoxDecoration(
           color: const Color(0xFF12121E),
           borderRadius: BorderRadius.circular(14),
         ),
@@ -1617,7 +1617,7 @@ class _ActivityHeatmapBlockState extends State<_ActivityHeatmapBlock> {
                               height: 22,
                               margin:
                                   const EdgeInsets.symmetric(horizontal: 0.5),
-                              decoration: BoxDecoration(
+                              decoration: WBBoxDecoration(
                                 color: _worldColors[w]!.withValues(
                                     alpha: 0.08 + (intensity * 0.85)),
                                 borderRadius: BorderRadius.circular(2),

@@ -193,7 +193,7 @@ class _PollWidgetState extends State<PollWidget> {
                           widthFactor:
                               totalVotes > 0 ? voteCount / totalVotes : 0,
                           child: Container(
-                            decoration: BoxDecoration(
+                            decoration: WBBoxDecoration(
                               color: widget.worldColor.withValues(alpha: 0.2),
                               borderRadius: BorderRadius.circular(6),
                             ),
@@ -378,7 +378,7 @@ class _CreatePollDialogState extends State<CreatePollDialog> {
 
   @override
   Widget build(BuildContext context) {
-    return AlertDialog(
+    return WBAlertDialog(
       backgroundColor: const Color(0xFF1A1A2E),
       title: Row(
         children: [
@@ -400,13 +400,13 @@ class _CreatePollDialogState extends State<CreatePollDialog> {
               decoration: InputDecoration(
                 labelText: 'Frage',
                 labelStyle: const TextStyle(color: Colors.white70),
-                border: OutlineInputBorder(
+                border: WBInsetBorder(
                   borderSide: BorderSide(color: widget.worldColor),
                 ),
-                enabledBorder: OutlineInputBorder(
+                enabledBorder: WBInsetBorder(
                   borderSide: BorderSide(color: Colors.grey[700]!),
                 ),
-                focusedBorder: OutlineInputBorder(
+                focusedBorder: WBInsetBorder(
                   borderSide: BorderSide(color: widget.worldColor, width: 2),
                 ),
               ),
@@ -433,13 +433,13 @@ class _CreatePollDialogState extends State<CreatePollDialog> {
                         decoration: InputDecoration(
                           labelText: 'Option ${index + 1}',
                           labelStyle: const TextStyle(color: Colors.white70),
-                          border: OutlineInputBorder(
+                          border: WBInsetBorder(
                             borderSide: BorderSide(color: widget.worldColor),
                           ),
-                          enabledBorder: OutlineInputBorder(
+                          enabledBorder: WBInsetBorder(
                             borderSide: BorderSide(color: Colors.grey[700]!),
                           ),
-                          focusedBorder: OutlineInputBorder(
+                          focusedBorder: WBInsetBorder(
                             borderSide:
                                 BorderSide(color: widget.worldColor, width: 2),
                           ),

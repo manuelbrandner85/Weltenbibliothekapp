@@ -582,7 +582,7 @@ class _CreatePostDialogV2State extends State<CreatePostDialogV2>
   Widget build(BuildContext context) {
     return Dialog(
       backgroundColor: Colors.transparent,
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
+      shape: WBSlabShape(borderRadius: BorderRadius.circular(24)),
       child: GlassmorphismCard(
         blur: 20,
         opacity: 0.15,
@@ -674,7 +674,7 @@ class _CreatePostDialogV2State extends State<CreatePostDialogV2>
             },
             child: Container(
               padding: const EdgeInsets.all(8),
-              decoration: BoxDecoration(
+              decoration: WBBoxDecoration(
                 color: _showPreview
                     ? _primaryColor.withValues(alpha: 0.2)
                     : Colors.white.withValues(alpha: 0.05),
@@ -695,7 +695,7 @@ class _CreatePostDialogV2State extends State<CreatePostDialogV2>
             },
             child: Container(
               padding: const EdgeInsets.all(8),
-              decoration: BoxDecoration(
+              decoration: WBBoxDecoration(
                 color: Colors.white.withValues(alpha: 0.05),
                 borderRadius: BorderRadius.circular(12),
               ),
@@ -779,7 +779,7 @@ class _CreatePostDialogV2State extends State<CreatePostDialogV2>
       maxLength: 500,
       decoration: InputDecoration(
         hintText: 'Was möchtest du teilen?',
-        border: const OutlineInputBorder(),
+        border: const WBInsetBorder(),
         filled: true,
         fillColor: Colors.black.withValues(alpha: 0.3),
       ),
@@ -798,7 +798,7 @@ class _CreatePostDialogV2State extends State<CreatePostDialogV2>
           maxLines: 2,
           decoration: const InputDecoration(
             hintText: 'Frage eingeben...',
-            border: OutlineInputBorder(),
+            border: WBInsetBorder(),
           ),
         ),
         const SizedBox(height: 12),
@@ -816,7 +816,7 @@ class _CreatePostDialogV2State extends State<CreatePostDialogV2>
                     controller: controller,
                     decoration: InputDecoration(
                       hintText: 'Option ${index + 1}',
-                      border: const OutlineInputBorder(),
+                      border: const WBInsetBorder(),
                       isDense: true,
                     ),
                   ),
@@ -876,7 +876,7 @@ class _CreatePostDialogV2State extends State<CreatePostDialogV2>
 
     await showDialog(
       context: context,
-      builder: (context) => AlertDialog(
+      builder: (context) => WBAlertDialog(
         title: const Text('Umfrage läuft ab nach'),
         content: Column(
           mainAxisSize: MainAxisSize.min,
@@ -1080,7 +1080,7 @@ class _CreatePostDialogV2State extends State<CreatePostDialogV2>
               hintStyle: TextStyle(color: Colors.white.withValues(alpha: 0.5)),
               filled: true,
               fillColor: Colors.white.withValues(alpha: 0.05),
-              border: OutlineInputBorder(
+              border: WBInsetBorder(
                 borderRadius: BorderRadius.circular(12),
                 borderSide: BorderSide.none,
               ),
@@ -1225,7 +1225,7 @@ class _CreatePostDialogV2State extends State<CreatePostDialogV2>
                 onTap: () => _insertEmoji(emoji),
                 child: Container(
                   padding: const EdgeInsets.all(8),
-                  decoration: BoxDecoration(
+                  decoration: WBBoxDecoration(
                     color: Colors.black.withValues(alpha: 0.4),
                     borderRadius: BorderRadius.circular(8),
                   ),
@@ -1283,7 +1283,7 @@ class _CreatePostDialogV2State extends State<CreatePostDialogV2>
             labelText: 'Tags',
             hintText: 'z.B. Forschung, Geopolitik',
             prefixIcon: const Icon(Icons.tag),
-            border: const OutlineInputBorder(),
+            border: const WBInsetBorder(),
             suffixIcon: IconButton(
               icon: Icon(_showHashtagSuggestions
                   ? Icons.expand_less
@@ -1520,7 +1520,7 @@ class _CreatePostDialogV2State extends State<CreatePostDialogV2>
             Container(
               margin: const EdgeInsets.all(12),
               height: 200,
-              decoration: BoxDecoration(
+              decoration: WBBoxDecoration(
                 color: Colors.black.withValues(alpha: 0.5),
                 borderRadius: BorderRadius.circular(8),
               ),
@@ -1584,7 +1584,7 @@ class _CreatePostDialogV2State extends State<CreatePostDialogV2>
                   return Container(
                     padding:
                         const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-                    decoration: BoxDecoration(
+                    decoration: WBBoxDecoration(
                       color: _primaryColor.withValues(alpha: 0.1),
                       borderRadius: BorderRadius.circular(12),
                     ),
@@ -1742,7 +1742,7 @@ class _ImageEditorDialogState extends State<_ImageEditorDialog> {
             const SizedBox(height: 20),
             Expanded(
               child: Container(
-                decoration: BoxDecoration(
+                decoration: WBBoxDecoration(
                   color: Colors.black.withValues(alpha: 0.5),
                   borderRadius: BorderRadius.circular(12),
                 ),

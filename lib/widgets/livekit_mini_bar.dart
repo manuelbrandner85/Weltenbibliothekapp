@@ -12,6 +12,7 @@
 /// jedem Screen liegt.
 library;
 
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -138,7 +139,7 @@ class _MiniBarContent extends StatelessWidget {
             child: Container(
               height: 52,
               padding: const EdgeInsets.symmetric(horizontal: 12),
-              decoration: BoxDecoration(
+              decoration: WBBoxDecoration(
                 color: WbDesign.surface(world).withValues(alpha: 0.96),
                 borderRadius: BorderRadius.circular(14),
                 border: Border.all(

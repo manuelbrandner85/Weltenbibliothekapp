@@ -335,7 +335,7 @@ class _TarotLexiconScreenState extends State<TarotLexiconScreen> {
               ),
         filled: true,
         fillColor: Colors.white.withValues(alpha: 0.06),
-        border: OutlineInputBorder(
+        border: WBInsetBorder(
           borderRadius: BorderRadius.circular(14),
           borderSide: BorderSide.none,
         ),
@@ -521,7 +521,7 @@ class _CardDetailSheet extends StatelessWidget {
                   child: Container(
                     width: 50,
                     height: 4,
-                    decoration: BoxDecoration(
+                    decoration: WBBoxDecoration(world: WBWorld.energie, 
                       color: Colors.white24,
                       borderRadius: BorderRadius.circular(2),
                     ),

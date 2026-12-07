@@ -135,7 +135,7 @@ class _HermeticCalculatorScreenState extends State<HermeticCalculatorScreen>
 
   Widget _buildAnimatedHeader() {
     return Container(
-      decoration: const BoxDecoration(
+      decoration: const WBBoxDecoration(world: WBWorld.energie, 
         gradient: LinearGradient(
           colors: [Color(0xFF1A0A2E), Color(0xFF06040F)],
           begin: Alignment.topCenter,
@@ -311,7 +311,7 @@ class _HermeticCalculatorScreenState extends State<HermeticCalculatorScreen>
             child: Container(
               width: 140,
               height: 48,
-              decoration: BoxDecoration(
+              decoration: WBBoxDecoration(world: WBWorld.energie, 
                 borderRadius: BorderRadius.circular(24),
                 gradient: const LinearGradient(
                   colors: [Color(0xFFFFD54F), Color(0xFFAB47BC)],
@@ -769,7 +769,7 @@ class _AlchemyCard extends StatelessWidget {
           // Element Badge
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-            decoration: BoxDecoration(
+            decoration: WBBoxDecoration(world: WBWorld.energie, 
               color: color.withValues(alpha: 0.1),
               borderRadius: BorderRadius.circular(8),
             ),

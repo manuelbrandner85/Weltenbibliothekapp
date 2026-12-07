@@ -204,7 +204,7 @@ class _NumerologyCalculatorScreenState extends State<NumerologyCalculatorScreen>
             // ── 1. Tiefster Layer: Nebula-Gradient ─────────────────
             Positioned.fill(
               child: DecoratedBox(
-                decoration: BoxDecoration(
+                decoration: WBBoxDecoration(world: WBWorld.energie, 
                   gradient: RadialGradient(
                     center: Alignment(
                       -0.4 + _bgCtrl.value * 0.8,
@@ -271,7 +271,7 @@ class _NumerologyCalculatorScreenState extends State<NumerologyCalculatorScreen>
                     child: Container(
                       height: 1.2,
                       width: double.infinity,
-                      decoration: BoxDecoration(
+                      decoration: WBBoxDecoration(world: WBWorld.energie, 
                         gradient: LinearGradient(
                           colors: [
                             Colors.transparent,
@@ -1455,7 +1455,7 @@ class _PartnerInputDialogState extends State<_PartnerInputDialog> {
 
   @override
   Widget build(BuildContext context) {
-    return AlertDialog(
+    return WBAlertDialog(
       backgroundColor: const Color(0xFF1A1A2E),
       title: Text(
         'Partner-Profil eingeben',

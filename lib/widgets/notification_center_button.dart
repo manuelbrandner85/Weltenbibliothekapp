@@ -120,7 +120,7 @@ class _NotificationSheet {
       context: context,
       backgroundColor: const Color(0xFF0D0D1A),
       isScrollControlled: true,
-      shape: const RoundedRectangleBorder(
+      shape: const WBSlabShape(
         borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
       ),
       builder: (_) => _NotificationListView(accent: accent),
@@ -215,7 +215,7 @@ class _NotificationListViewState extends State<_NotificationListView> {
           Container(
             width: 36,
             height: 4,
-            decoration: BoxDecoration(
+            decoration: WBBoxDecoration(
               color: Colors.white.withValues(alpha: 0.25),
               borderRadius: BorderRadius.circular(2),
             ),

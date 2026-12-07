@@ -3,6 +3,7 @@
 // Eine Suche über UN-Sanktionsliste, ICIJ Offshore Leaks und LittleSis, mit
 // Detailansicht und lokaler Merkliste.
 
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:async';
 import 'dart:math' as math;
 import 'dart:ui';
@@ -140,7 +141,7 @@ class _PowerNetworkExplorerScreenState extends State<PowerNetworkExplorerScreen>
       context: context,
       backgroundColor: const Color(0xFF12081E),
       isScrollControlled: true,
-      shape: const RoundedRectangleBorder(
+      shape: const WBSlabShape(
         borderRadius: BorderRadius.vertical(top: Radius.circular(22)),
       ),
       builder: (ctx) => DraggableScrollableSheet(
@@ -163,7 +164,7 @@ class _PowerNetworkExplorerScreenState extends State<PowerNetworkExplorerScreen>
           child: Container(
             width: 42,
             height: 4,
-            decoration: BoxDecoration(
+            decoration: WBBoxDecoration(world: WBWorld.materie, 
                 color: Colors.white24, borderRadius: BorderRadius.circular(2)),
           ),
         ),
@@ -246,7 +247,7 @@ class _PowerNetworkExplorerScreenState extends State<PowerNetworkExplorerScreen>
 
   Widget _chip(String label, Color color) => Container(
         padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-        decoration: BoxDecoration(
+        decoration: WBBoxDecoration(world: WBWorld.materie, 
           color: color.withValues(alpha: 0.2),
           borderRadius: BorderRadius.circular(8),
           border: Border.all(color: color.withValues(alpha: 0.4)),
@@ -267,7 +268,7 @@ class _PowerNetworkExplorerScreenState extends State<PowerNetworkExplorerScreen>
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    return WBScaffold(world: WBWorld.materie, 
       backgroundColor: _bg(context),
       extendBodyBehindAppBar: true,
       appBar: WBGlassAppBar(
@@ -297,7 +298,7 @@ class _PowerNetworkExplorerScreenState extends State<PowerNetworkExplorerScreen>
                 child: Container(
                   padding:
                       const EdgeInsets.symmetric(horizontal: 4, vertical: 1),
-                  decoration: BoxDecoration(
+                  decoration: WBBoxDecoration(world: WBWorld.materie, 
                     color: Colors.redAccent,
                     borderRadius: BorderRadius.circular(8),
                   ),
@@ -313,7 +314,7 @@ class _PowerNetworkExplorerScreenState extends State<PowerNetworkExplorerScreen>
       ),
       body: Stack(fit: StackFit.expand, children: [
         Container(
-          decoration: const BoxDecoration(
+          decoration: const WBBoxDecoration(world: WBWorld.materie, 
             gradient: RadialGradient(
               center: Alignment(0, -0.3),
               radius: 1.5,
@@ -353,7 +354,7 @@ class _PowerNetworkExplorerScreenState extends State<PowerNetworkExplorerScreen>
           filter: ImageFilter.blur(sigmaX: 10, sigmaY: 10),
           child: Container(
             padding: const EdgeInsets.all(12),
-            decoration: BoxDecoration(
+            decoration: WBBoxDecoration(world: WBWorld.materie, 
               color: Colors.white.withValues(alpha: 0.05),
               borderRadius: BorderRadius.circular(16),
               border: Border.all(color: Colors.white.withValues(alpha: 0.08)),
@@ -385,7 +386,7 @@ class _PowerNetworkExplorerScreenState extends State<PowerNetworkExplorerScreen>
                             });
                           },
                         ),
-                  border: OutlineInputBorder(
+                  border: WBInsetBorder(
                     borderRadius: BorderRadius.circular(10),
                     borderSide: BorderSide.none,
                   ),
@@ -455,7 +456,7 @@ class _PowerNetworkExplorerScreenState extends State<PowerNetworkExplorerScreen>
         onTap: () => setState(() => _filterSource = value),
         child: Container(
           padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-          decoration: BoxDecoration(
+          decoration: WBBoxDecoration(world: WBWorld.materie, 
             color: sel
                 ? _accent.withValues(alpha: 0.3)
                 : Colors.white.withValues(alpha: 0.04),
@@ -573,7 +574,7 @@ class _PowerNetworkExplorerScreenState extends State<PowerNetworkExplorerScreen>
           onTap: () => _showDetail(h),
           child: Container(
             padding: const EdgeInsets.all(12),
-            decoration: BoxDecoration(
+            decoration: WBBoxDecoration(world: WBWorld.materie, 
               color: Colors.white.withValues(alpha: 0.04),
               borderRadius: BorderRadius.circular(14),
               border: Border.all(
@@ -638,7 +639,7 @@ class _PowerNetworkExplorerScreenState extends State<PowerNetworkExplorerScreen>
       context: context,
       backgroundColor: const Color(0xFF12081E),
       isScrollControlled: true,
-      shape: const RoundedRectangleBorder(
+      shape: const WBSlabShape(
         borderRadius: BorderRadius.vertical(top: Radius.circular(22)),
       ),
       builder: (ctx) => DraggableScrollableSheet(
@@ -654,7 +655,7 @@ class _PowerNetworkExplorerScreenState extends State<PowerNetworkExplorerScreen>
                 child: Container(
               width: 42,
               height: 4,
-              decoration: BoxDecoration(
+              decoration: WBBoxDecoration(world: WBWorld.materie, 
                   color: Colors.white24,
                   borderRadius: BorderRadius.circular(2)),
             )),
@@ -674,7 +675,7 @@ class _PowerNetworkExplorerScreenState extends State<PowerNetworkExplorerScreen>
               return Container(
                 margin: const EdgeInsets.only(bottom: 6),
                 padding: const EdgeInsets.all(12),
-                decoration: BoxDecoration(
+                decoration: WBBoxDecoration(world: WBWorld.materie, 
                   color: Colors.white.withValues(alpha: 0.04),
                   borderRadius: BorderRadius.circular(10),
                   border: Border.all(color: Colors.white12),

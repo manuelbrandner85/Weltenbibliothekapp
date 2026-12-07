@@ -177,7 +177,7 @@ class _SpiritUniversalToolScreenState extends State<SpiritUniversalToolScreen>
         flexibleSpace: AnimatedBuilder(
           animation: _bgCtrl,
           builder: (_, __) => Container(
-            decoration: BoxDecoration(
+            decoration: WBBoxDecoration(world: WBWorld.energie, 
               gradient: LinearGradient(
                 colors: [
                   widget.toolColor.withValues(alpha: 0.85),
@@ -288,7 +288,7 @@ class _SpiritUniversalToolScreenState extends State<SpiritUniversalToolScreen>
                           children: [
                             Container(
                               padding: const EdgeInsets.all(16),
-                              decoration: BoxDecoration(
+                              decoration: WBBoxDecoration(world: WBWorld.energie, 
                                 color: widget.toolColor.withValues(alpha: 0.2),
                                 borderRadius: BorderRadius.circular(12),
                               ),
@@ -443,7 +443,7 @@ class _SpiritUniversalToolScreenState extends State<SpiritUniversalToolScreen>
                                   backgroundColor: widget.toolColor,
                                   padding:
                                       const EdgeInsets.symmetric(vertical: 16),
-                                  shape: RoundedRectangleBorder(
+                                  shape: WBSlabShape(
                                     borderRadius: BorderRadius.circular(12),
                                   ),
                                 ),
@@ -487,7 +487,7 @@ class _SpiritUniversalToolScreenState extends State<SpiritUniversalToolScreen>
                             style: OutlinedButton.styleFrom(
                               side: BorderSide(color: widget.toolColor),
                               padding: const EdgeInsets.symmetric(vertical: 12),
-                              shape: RoundedRectangleBorder(
+                              shape: WBSlabShape(
                                 borderRadius: BorderRadius.circular(12),
                               ),
                             ),

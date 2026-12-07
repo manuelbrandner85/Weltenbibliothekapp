@@ -1,3 +1,4 @@
+import 'package:weltenbibliothek/widgets/wb/wb_photo_tile.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -169,7 +170,8 @@ class _VorhangHomeTabState extends State<VorhangHomeTab> {
         Positioned.fill(
           child: WbAdaptiveBackdrop(
             fallbackImage: 'assets/backdrops/world_vorhang.webp',
-            videoAsset: 'assets/videos/world_vorhang_loop.mp4',
+            remoteStill: 'assets/worlds/wt_vorhang.webp',
+            videoAsset: 'assets/worlds/wt_load_vorhang.mp4',
             overlayColor: _bgBlack.withValues(alpha: 0.5),
           ),
         ),
@@ -220,6 +222,7 @@ class _VorhangHomeTabState extends State<VorhangHomeTab> {
                 const SizedBox(height: 12),
                 _buildToolTile(
                   context,
+                  photo: 'beitraege',
                   emoji: '📝',
                   title: 'Beiträge',
                   subtitle: 'Community-Feed - Erkenntnisse teilen & lesen.',
@@ -238,6 +241,7 @@ class _VorhangHomeTabState extends State<VorhangHomeTab> {
                 const SizedBox(height: 12),
                 _buildToolTile(
                   context,
+                  photo: 'livestream',
                   emoji: '🎙️',
                   title: 'Livestream',
                   subtitle: 'Live-Chat & Sprachräume',
@@ -246,6 +250,7 @@ class _VorhangHomeTabState extends State<VorhangHomeTab> {
                 const SizedBox(height: 10),
                 _buildToolTile(
                   context,
+                  photo: 'lobby',
                   emoji: '🏛️',
                   title: 'Lobby-Radar',
                   subtitle: 'Konzern-Einfluss auf Politik - Live-Medien.',
@@ -254,6 +259,7 @@ class _VorhangHomeTabState extends State<VorhangHomeTab> {
                 const SizedBox(height: 10),
                 _buildToolTile(
                   context,
+                  photo: 'leaks',
                   emoji: '🔓',
                   title: 'Leaks-Suche',
                   subtitle: 'Enthüllungen & Whistleblower weltweit.',
@@ -262,6 +268,7 @@ class _VorhangHomeTabState extends State<VorhangHomeTab> {
                 const SizedBox(height: 10),
                 _buildToolTile(
                   context,
+                  photo: 'netzwerke',
                   emoji: '🕸️',
                   title: 'Macht-Netzwerke',
                   subtitle: 'Einflussreiche Netzwerke - Wissens-Datenbank.',
@@ -270,6 +277,7 @@ class _VorhangHomeTabState extends State<VorhangHomeTab> {
                 const SizedBox(height: 10),
                 _buildToolTile(
                   context,
+                  photo: 'symbole',
                   emoji: '🔺',
                   title: 'Symbol-Datenbank',
                   subtitle: 'Historische Symbole & ihre Bedeutung.',
@@ -278,6 +286,7 @@ class _VorhangHomeTabState extends State<VorhangHomeTab> {
                 const SizedBox(height: 10),
                 _buildToolTile(
                   context,
+                  photo: 'koerpersprache',
                   emoji: '🤝',
                   title: 'Koerpersprache-Decoder',
                   subtitle: 'Nonverbale Signale entschluesseln & verstehen.',
@@ -516,12 +525,14 @@ class _VorhangHomeTabState extends State<VorhangHomeTab> {
   // (Feature A2). Keeps existing call-sites unchanged.
   Widget _buildToolTile(
     BuildContext context, {
+    required String photo,
     required String emoji,
     required String title,
     required String subtitle,
     required WidgetBuilder builder,
   }) {
     return WbActionTile(
+      photo: wbToolPhoto('vorhang_$photo'),
       emoji: emoji,
       title: title,
       subtitle: subtitle,
@@ -797,7 +808,7 @@ class _VorhangHomeTabState extends State<VorhangHomeTab> {
                     Container(
                       padding: const EdgeInsets.symmetric(
                           horizontal: 8, vertical: 3),
-                      decoration: BoxDecoration(
+                      decoration: WBBoxDecoration(world: WBWorld.vorhang, 
                         color: _gold.withValues(alpha: 0.2),
                         borderRadius: BorderRadius.circular(4),
                       ),
@@ -816,7 +827,7 @@ class _VorhangHomeTabState extends State<VorhangHomeTab> {
                       Container(
                         padding: const EdgeInsets.symmetric(
                             horizontal: 6, vertical: 2),
-                        decoration: BoxDecoration(
+                        decoration: WBBoxDecoration(world: WBWorld.vorhang, 
                           gradient: const LinearGradient(
                             colors: [_gold, Color(0xFFFFD700)],
                           ),
@@ -1001,7 +1012,7 @@ class _VorhangHomeTabState extends State<VorhangHomeTab> {
   Widget _buildCompletionCard() {
     return Container(
       padding: const EdgeInsets.all(20),
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(world: WBWorld.vorhang, 
         borderRadius: BorderRadius.circular(18),
         gradient: const LinearGradient(
           colors: [_gold, Color(0xFFFFD700)],

@@ -21,7 +21,7 @@ class _MoonCalendarScreenState extends State<MoonCalendarScreen> {
         title: '📅 Mondphasen-Kalender',
       ),
       body: Container(
-        decoration: const BoxDecoration(
+        decoration: const WBBoxDecoration(world: WBWorld.energie, 
           gradient: LinearGradient(
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
@@ -120,7 +120,7 @@ class _MoonCalendarScreenState extends State<MoonCalendarScreen> {
 
     return Container(
       padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(world: WBWorld.energie, 
         color: Colors.white.withValues(alpha: 0.05),
         borderRadius: BorderRadius.circular(16),
       ),
@@ -247,7 +247,7 @@ class _MoonCalendarScreenState extends State<MoonCalendarScreen> {
 
     return Container(
       padding: const EdgeInsets.all(20),
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(world: WBWorld.energie, 
         gradient: const LinearGradient(
           colors: [Color(0xFF283593), Color(0xFF1A237E)],
         ),
@@ -298,7 +298,7 @@ class _MoonCalendarScreenState extends State<MoonCalendarScreen> {
           const SizedBox(height: 20),
           Container(
             padding: const EdgeInsets.all(12),
-            decoration: BoxDecoration(
+            decoration: WBBoxDecoration(world: WBWorld.energie, 
               color: Colors.white.withValues(alpha: 0.1),
               borderRadius: BorderRadius.circular(8),
             ),

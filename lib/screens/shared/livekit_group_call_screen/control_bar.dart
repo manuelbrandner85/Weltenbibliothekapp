@@ -35,7 +35,7 @@ class _ControlBar extends StatelessWidget {
             child: BackdropFilter(
               filter: ImageFilter.blur(sigmaX: 20, sigmaY: 20),
               child: Container(
-                decoration: BoxDecoration(
+                decoration: WBBoxDecoration(
                   color: WbDesign.surface(world).withValues(alpha: 0.96),
                   borderRadius:
                       const BorderRadius.vertical(top: Radius.circular(24)),
@@ -51,7 +51,7 @@ class _ControlBar extends StatelessWidget {
                     Container(
                       width: 40,
                       height: 4,
-                      decoration: BoxDecoration(
+                      decoration: WBBoxDecoration(
                         color: WbDesign.textTertiary.withValues(alpha: 0.4),
                         borderRadius: BorderRadius.circular(2),
                       ),
@@ -284,7 +284,7 @@ class _ControlBar extends StatelessWidget {
                                       horizontal: 6, vertical: 2),
                                   constraints: const BoxConstraints(
                                       minWidth: 18, minHeight: 18),
-                                  decoration: BoxDecoration(
+                                  decoration: WBBoxDecoration(
                                     color: const Color(0xFFFF1744),
                                     borderRadius: BorderRadius.circular(9),
                                     border: Border.all(
@@ -435,7 +435,7 @@ class _MoreActionTile extends StatelessWidget {
                   duration: const Duration(milliseconds: 200),
                   width: 48,
                   height: 48,
-                  decoration: BoxDecoration(
+                  decoration: WBBoxDecoration(
                     color: active
                         ? accent.withValues(alpha: 0.20)
                         : Colors.white.withValues(alpha: 0.07),
@@ -470,7 +470,7 @@ class _MoreActionTile extends StatelessWidget {
                     child: Container(
                       padding: const EdgeInsets.symmetric(
                           horizontal: 5, vertical: 1),
-                      decoration: BoxDecoration(
+                      decoration: WBBoxDecoration(
                         color: const Color(0xFFFF1744),
                         borderRadius: BorderRadius.circular(8),
                         border: Border.all(color: Colors.black, width: 1.5),
@@ -571,7 +571,7 @@ void _showReactionsPicker(
               Container(
                 width: 36,
                 height: 4,
-                decoration: BoxDecoration(
+                decoration: WBBoxDecoration(
                   color: WbDesign.textTertiary.withValues(alpha: 0.4),
                   borderRadius: BorderRadius.circular(2),
                 ),
@@ -634,7 +634,7 @@ class _ReactionEmojiBtn extends StatelessWidget {
         child: Container(
           width: 56,
           height: 56,
-          decoration: BoxDecoration(
+          decoration: WBBoxDecoration(
             color: accent.withValues(alpha: 0.10),
             borderRadius: BorderRadius.circular(16),
             border: Border.all(color: accent.withValues(alpha: 0.30)),

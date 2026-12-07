@@ -1,6 +1,7 @@
 /// A1: KI-Kaninchenbau-Pfade — reiche Pfade mit Typ, Aufhaenger, Suchbegriff.
 library;
 
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import '../models/thread.dart';
@@ -116,7 +117,7 @@ class _PathTile extends StatelessWidget {
       onTap: onTap,
       child: Container(
         padding: const EdgeInsets.all(14),
-        decoration: BoxDecoration(
+        decoration: WBBoxDecoration(world: WBWorld.materie, 
           gradient: LinearGradient(
             colors: [KbDesign.cardSurfaceAlt, KbDesign.cardSurface],
           ),
@@ -131,7 +132,7 @@ class _PathTile extends StatelessWidget {
           children: [
             Container(
               padding: const EdgeInsets.all(8),
-              decoration: BoxDecoration(
+              decoration: WBBoxDecoration(world: WBWorld.materie, 
                 color: KbDesign.neonRed.withValues(alpha: 0.12),
                 borderRadius: BorderRadius.circular(10),
               ),

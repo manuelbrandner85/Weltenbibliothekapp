@@ -90,7 +90,7 @@ class _SimplePieChartState extends State<SimplePieChart>
                 Container(
                   width: 16,
                   height: 16,
-                  decoration: BoxDecoration(
+                  decoration: WBBoxDecoration(
                     color: widget.colors[entry.key] ?? Colors.grey,
                     borderRadius: BorderRadius.circular(4),
                   ),
@@ -459,7 +459,7 @@ class ActivityHeatmap extends StatelessWidget {
             return Tooltip(
               message: '${day.date}\n${day.articlesRead} Artikel',
               child: Container(
-                decoration: BoxDecoration(
+                decoration: WBBoxDecoration(
                   color: intensity > 0
                       ? activeColor.withValues(alpha: intensity)
                       : (isDark ? Colors.grey[800] : Colors.grey[200]),
@@ -486,7 +486,7 @@ class ActivityHeatmap extends StatelessWidget {
                 width: 16,
                 height: 16,
                 margin: const EdgeInsets.only(right: 4),
-                decoration: BoxDecoration(
+                decoration: WBBoxDecoration(
                   color: activeColor.withValues(alpha: (index + 1) / 5),
                   borderRadius: BorderRadius.circular(3),
                 ),
@@ -858,7 +858,7 @@ class StreakHeatmap extends StatelessWidget {
                         width: 14,
                         height: 14,
                         margin: const EdgeInsets.only(bottom: 4),
-                        decoration: BoxDecoration(
+                        decoration: WBBoxDecoration(
                           color: intensity > 0
                               ? worldColor.withValues(alpha: intensity)
                               : (isDark ? Colors.grey[800] : Colors.grey[200]),
@@ -891,7 +891,7 @@ class StreakHeatmap extends StatelessWidget {
                 width: 14,
                 height: 14,
                 margin: const EdgeInsets.only(right: 4),
-                decoration: BoxDecoration(
+                decoration: WBBoxDecoration(
                   color: worldColor.withValues(alpha: (index + 1) / 5),
                   borderRadius: BorderRadius.circular(3),
                 ),

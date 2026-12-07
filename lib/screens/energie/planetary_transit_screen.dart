@@ -356,7 +356,7 @@ class _PlanetaryTransitScreenState extends State<PlanetaryTransitScreen>
           ),
           // Gradient-Fade unten
           Container(
-            decoration: BoxDecoration(
+            decoration: WBBoxDecoration(world: WBWorld.energie, 
               gradient: LinearGradient(
                 begin: Alignment.topCenter,
                 end: Alignment.bottomCenter,

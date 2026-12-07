@@ -4,6 +4,7 @@
 /// Sentiment-Bar rot (negativ) → grün (positiv).
 library;
 
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:flutter/material.dart';
 import '../models/thread.dart';
 import '../widgets/kb_design.dart';
@@ -109,7 +110,7 @@ class GlobalImpactCard extends StatelessWidget {
               Container(
                 width: 36,
                 padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
-                decoration: BoxDecoration(
+                decoration: WBBoxDecoration(world: WBWorld.materie, 
                   borderRadius: BorderRadius.circular(4),
                   color: Colors.white.withValues(alpha: 0.08),
                 ),
@@ -157,7 +158,7 @@ class GlobalImpactCard extends StatelessWidget {
                 child: FractionallySizedBox(
                   widthFactor: pct.clamp(0.02, 1.0),
                   child: Container(
-                    decoration: BoxDecoration(
+                    decoration: WBBoxDecoration(world: WBWorld.materie, 
                       gradient: LinearGradient(
                         colors: [
                           _sentColor(i.sentiment).withValues(alpha: 0.7),

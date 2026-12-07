@@ -162,7 +162,7 @@ class _EnhancedProfileScreenState extends State<EnhancedProfileScreen>
 
                     // Gradient overlay
                     Container(
-                      decoration: BoxDecoration(
+                      decoration: WBBoxDecoration(
                         gradient: LinearGradient(
                           begin: Alignment.topCenter,
                           end: Alignment.bottomCenter,
@@ -318,7 +318,7 @@ class _EnhancedProfileScreenState extends State<EnhancedProfileScreen>
 
   Widget _defaultBanner() {
     return Container(
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(
         gradient: LinearGradient(
           colors: [Colors.blue[700]!, Colors.purple[700]!],
           begin: Alignment.topLeft,

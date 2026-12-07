@@ -1,3 +1,4 @@
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:convert';
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
@@ -103,7 +104,7 @@ class _AiDetectorToolState extends State<AiDetectorTool> {
   Widget _card(Widget child) => Container(
         margin: const EdgeInsets.only(bottom: 12),
         padding: const EdgeInsets.all(16),
-        decoration: BoxDecoration(
+        decoration: WBBoxDecoration(world: WBWorld.materie, 
           color: _kSurface,
           borderRadius: BorderRadius.circular(12),
           border: Border.all(color: _kBorder),
@@ -118,7 +119,7 @@ class _AiDetectorToolState extends State<AiDetectorTool> {
     final verdict = _result?['verdict'] as String?;
     final scoreColor = _scoreColor(score);
 
-    return Scaffold(
+    return WBScaffold(world: WBWorld.materie, 
       backgroundColor: const Color(0xFF04080F),
       appBar: WBGlassAppBar(
         world: WBWorld.materie,
@@ -164,13 +165,13 @@ class _AiDetectorToolState extends State<AiDetectorTool> {
                 filled: true,
                 fillColor: _kBg,
                 alignLabelWithHint: true,
-                border: OutlineInputBorder(
+                border: WBInsetBorder(
                     borderRadius: BorderRadius.circular(8),
                     borderSide: const BorderSide(color: _kBorder)),
-                enabledBorder: OutlineInputBorder(
+                enabledBorder: WBInsetBorder(
                     borderRadius: BorderRadius.circular(8),
                     borderSide: const BorderSide(color: _kBorder)),
-                focusedBorder: OutlineInputBorder(
+                focusedBorder: WBInsetBorder(
                     borderRadius: BorderRadius.circular(8),
                     borderSide: const BorderSide(color: _kAccent)),
               ),
@@ -192,7 +193,7 @@ class _AiDetectorToolState extends State<AiDetectorTool> {
                   backgroundColor: _kAccent,
                   foregroundColor: Colors.white,
                   padding: const EdgeInsets.symmetric(vertical: 14),
-                  shape: RoundedRectangleBorder(
+                  shape: WBSlabShape(
                       borderRadius: BorderRadius.circular(8)),
                 ),
               ),
@@ -257,7 +258,7 @@ class _AiDetectorToolState extends State<AiDetectorTool> {
                           .map((ind) => Container(
                                 padding: const EdgeInsets.symmetric(
                                     horizontal: 10, vertical: 5),
-                                decoration: BoxDecoration(
+                                decoration: WBBoxDecoration(world: WBWorld.materie, 
                                   color: scoreColor.withValues(alpha: 0.1),
                                   borderRadius: BorderRadius.circular(20),
                                   border: Border.all(

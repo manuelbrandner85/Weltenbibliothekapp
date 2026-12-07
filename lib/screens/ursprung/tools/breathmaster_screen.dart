@@ -148,7 +148,7 @@ class _BreathmasterScreenState extends State<BreathmasterScreen>
     showModalBottomSheet<void>(
       context: context,
       backgroundColor: const Color(0xFF080818),
-      shape: const RoundedRectangleBorder(
+      shape: const WBSlabShape(
         borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
       ),
       builder: (ctx) => Padding(
@@ -159,7 +159,7 @@ class _BreathmasterScreenState extends State<BreathmasterScreen>
             Container(
               width: 40,
               height: 4,
-              decoration: BoxDecoration(
+              decoration: WBBoxDecoration(world: WBWorld.ursprung, 
                 color: Colors.white.withValues(alpha: 0.2),
                 borderRadius: BorderRadius.circular(2),
               ),
@@ -186,7 +186,7 @@ class _BreathmasterScreenState extends State<BreathmasterScreen>
             const SizedBox(height: 16),
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
-              decoration: BoxDecoration(
+              decoration: WBBoxDecoration(world: WBWorld.ursprung, 
                 color: pattern.color.withValues(alpha: 0.12),
                 borderRadius: BorderRadius.circular(10),
               ),
@@ -208,7 +208,7 @@ class _BreathmasterScreenState extends State<BreathmasterScreen>
                   backgroundColor: pattern.color,
                   foregroundColor: _bgDeep,
                   padding: const EdgeInsets.symmetric(vertical: 14),
-                  shape: RoundedRectangleBorder(
+                  shape: WBSlabShape(
                     borderRadius: BorderRadius.circular(12),
                   ),
                 ),
@@ -254,7 +254,7 @@ class _BreathmasterScreenState extends State<BreathmasterScreen>
     return WBScaffold(
       world: WBWorld.ursprung,
       backgroundColor: _bgDeep,
-      appBar: AppBar(
+      appBar: AppBar(flexibleSpace: const WBAppBarWall(world: WBWorld.ursprung), 
         backgroundColor: _bgDeep,
         elevation: 0,
         iconTheme: const IconThemeData(color: _cyan),
@@ -432,7 +432,7 @@ class _BreathmasterScreenState extends State<BreathmasterScreen>
                     backgroundColor: _cyan,
                     foregroundColor: _bgDeep,
                     padding: const EdgeInsets.symmetric(vertical: 16),
-                    shape: RoundedRectangleBorder(
+                    shape: WBSlabShape(
                       borderRadius: BorderRadius.circular(14),
                     ),
                   ),

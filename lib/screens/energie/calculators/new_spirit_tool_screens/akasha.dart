@@ -22,7 +22,7 @@ class _AkashaChronicleJournalScreenState
         title: '🌌 Akasha-Chronik Journal',
       ),
       body: Container(
-        decoration: BoxDecoration(
+        decoration: WBBoxDecoration(world: WBWorld.energie, 
           gradient: LinearGradient(
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
@@ -86,7 +86,7 @@ class _AkashaChronicleJournalScreenState
   Widget _buildInfoCard() {
     return Container(
       padding: EdgeInsets.all(20),
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(world: WBWorld.energie, 
         gradient: LinearGradient(
           colors: [Color(0xFF4527A0), Color(0xFF311B92)],
         ),
@@ -251,7 +251,7 @@ class _AkashaEntryDialogState extends State<_AkashaEntryDialog> {
 
   @override
   Widget build(BuildContext context) {
-    return AlertDialog(
+    return WBAlertDialog(
       backgroundColor: const Color(0xFF1A1A1A),
       title: const Text('Neuer Eintrag', style: TextStyle(color: Colors.white)),
       content: SingleChildScrollView(
@@ -278,7 +278,7 @@ class _AkashaEntryDialogState extends State<_AkashaEntryDialog> {
               decoration: InputDecoration(
                 labelText: 'Inhalt',
                 labelStyle: const TextStyle(color: Colors.white70),
-                enabledBorder: const OutlineInputBorder(
+                enabledBorder: const WBInsetBorder(
                   borderSide: BorderSide(color: Colors.white24),
                 ),
                 suffixIcon: IconButton(

@@ -78,7 +78,7 @@ class ProfileCompletenessBar extends StatelessWidget {
             children: [
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-                decoration: BoxDecoration(
+                decoration: WBBoxDecoration(
                   color: _barColor.withValues(alpha: 0.2),
                   borderRadius: BorderRadius.circular(20),
                 ),

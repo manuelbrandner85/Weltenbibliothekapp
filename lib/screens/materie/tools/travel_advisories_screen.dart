@@ -1,3 +1,4 @@
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:xml/xml.dart' as xml;
@@ -158,7 +159,7 @@ class _TravelAdvisoriesScreenState extends State<TravelAdvisoriesScreen> {
   @override
   Widget build(BuildContext context) {
     final list = _filtered;
-    return Scaffold(
+    return WBScaffold(world: WBWorld.materie, 
       backgroundColor: const Color(0xFF04080F),
       appBar: WBGlassAppBar(
         world: WBWorld.materie,
@@ -192,13 +193,13 @@ class _TravelAdvisoriesScreenState extends State<TravelAdvisoriesScreen> {
                     const Icon(Icons.search_rounded, color: _kMuted, size: 18),
                 filled: true,
                 fillColor: _kBg,
-                border: OutlineInputBorder(
+                border: WBInsetBorder(
                     borderRadius: BorderRadius.circular(8),
                     borderSide: const BorderSide(color: _kBorder)),
-                enabledBorder: OutlineInputBorder(
+                enabledBorder: WBInsetBorder(
                     borderRadius: BorderRadius.circular(8),
                     borderSide: const BorderSide(color: _kBorder)),
-                focusedBorder: OutlineInputBorder(
+                focusedBorder: WBInsetBorder(
                     borderRadius: BorderRadius.circular(8),
                     borderSide: const BorderSide(color: _kAccent)),
               ),
@@ -213,7 +214,7 @@ class _TravelAdvisoriesScreenState extends State<TravelAdvisoriesScreen> {
                     child: Container(
                       padding: const EdgeInsets.symmetric(
                           horizontal: 12, vertical: 6),
-                      decoration: BoxDecoration(
+                      decoration: WBBoxDecoration(world: WBWorld.materie, 
                         color: _minLevel == l
                             ? _kAccent.withValues(alpha: 0.2)
                             : _kBg,
@@ -267,7 +268,7 @@ class _TravelAdvisoriesScreenState extends State<TravelAdvisoriesScreen> {
   Widget _card(Widget child) => Container(
         margin: const EdgeInsets.only(bottom: 12),
         padding: const EdgeInsets.all(16),
-        decoration: BoxDecoration(
+        decoration: WBBoxDecoration(world: WBWorld.materie, 
           color: _kSurface,
           borderRadius: BorderRadius.circular(12),
           border: Border.all(color: _kBorder),
@@ -286,7 +287,7 @@ class _TravelAdvisoriesScreenState extends State<TravelAdvisoriesScreen> {
             width: 34,
             height: 34,
             alignment: Alignment.center,
-            decoration: BoxDecoration(
+            decoration: WBBoxDecoration(world: WBWorld.materie, 
               color: c.withValues(alpha: 0.18),
               borderRadius: BorderRadius.circular(8),
               border: Border.all(color: c.withValues(alpha: 0.5)),

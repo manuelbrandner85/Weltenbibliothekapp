@@ -1,3 +1,4 @@
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:flutter/material.dart';
 
 /// iMessage-style animated typing bubble with 3 bouncing dots.
@@ -38,7 +39,7 @@ class _BouncingDotsBubbleState extends State<BouncingDotsBubble>
   Widget build(BuildContext context) {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(
         color: widget.bgColor,
         borderRadius: const BorderRadius.only(
           topLeft: Radius.circular(16),

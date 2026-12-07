@@ -173,7 +173,7 @@ class _WorldXpHeaderState extends State<WorldXpHeader> {
                     widthFactor: pct,
                     child: Container(
                       height: 8,
-                      decoration: BoxDecoration(
+                      decoration: WBBoxDecoration(
                         gradient: LinearGradient(
                           colors: [
                             widget.accent,

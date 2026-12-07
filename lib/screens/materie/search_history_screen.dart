@@ -91,7 +91,7 @@ class _SearchHistoryScreenState extends State<SearchHistoryScreen> {
                     : null,
                 filled: true,
                 fillColor: Colors.white.withValues(alpha: 0.1),
-                border: OutlineInputBorder(
+                border: WBInsetBorder(
                   borderRadius: BorderRadius.circular(12),
                   borderSide: BorderSide.none,
                 ),
@@ -197,7 +197,7 @@ class _SearchHistoryScreenState extends State<SearchHistoryScreen> {
     return Card(
       margin: const EdgeInsets.only(bottom: 12),
       color: Colors.white.withValues(alpha: 0.05),
-      shape: RoundedRectangleBorder(
+      shape: WBSlabShape(
         borderRadius: BorderRadius.circular(12),
         side: BorderSide(color: Colors.cyan.withValues(alpha: 0.2)),
       ),
@@ -267,7 +267,7 @@ class _SearchHistoryScreenState extends State<SearchHistoryScreen> {
   void _showClearAllDialog() {
     showDialog(
       context: context,
-      builder: (context) => AlertDialog(
+      builder: (context) => WBAlertDialog(
         backgroundColor: const Color(0xFF1A1A1A),
         title: const Text(
           '⚠️ Gesamte Historie löschen?',

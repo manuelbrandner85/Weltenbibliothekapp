@@ -89,7 +89,7 @@ class _AlternativeHealingScreenState extends State<AlternativeHealingScreen>
 
     showDialog(
       context: context,
-      builder: (ctx) => AlertDialog(
+      builder: (ctx) => WBAlertDialog(
         backgroundColor: const Color(0xFF1A1A30),
         title: const Text('🌿 Heilmethode hinzufügen',
             style: TextStyle(color: Color(0xFF7C4DFF))),
@@ -311,7 +311,7 @@ class _AlternativeHealingScreenState extends State<AlternativeHealingScreen>
                 hintStyle: const TextStyle(color: Colors.white38, fontSize: 13),
                 filled: true,
                 fillColor: const Color(0xFF1A1A30),
-                border: OutlineInputBorder(
+                border: WBInsetBorder(
                   borderRadius: BorderRadius.circular(10),
                   borderSide: BorderSide.none,
                 ),
@@ -389,7 +389,7 @@ class _AlternativeHealingScreenState extends State<AlternativeHealingScreen>
     return Card(
       color: Color(0xFF1A1A30),
       margin: const EdgeInsets.only(bottom: 10),
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+      shape: WBSlabShape(borderRadius: BorderRadius.circular(10)),
       child: InkWell(
         borderRadius: BorderRadius.circular(10),
         onTap: () async {

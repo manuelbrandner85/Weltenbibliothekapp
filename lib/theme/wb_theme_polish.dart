@@ -1,3 +1,4 @@
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:flutter/cupertino.dart' show CupertinoPageTransitionsBuilder;
 import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
@@ -255,7 +256,8 @@ ThemeData wbPolishTheme(ThemeData base) {
       inactiveTrackColor: accent.withValues(alpha: 0.18),
       thumbColor: accent,
       overlayColor: accent.withValues(alpha: 0.14),
-      trackHeight: 4,
+      trackHeight: 5,
+      thumbShape: const WBKnobShape(),
     ),
     progressIndicatorTheme: ProgressIndicatorThemeData(
       color: accent,
@@ -287,7 +289,7 @@ ThemeData wbPolishTheme(ThemeData base) {
       color: isDark ? tokens.bgSurface : Colors.white,
       surfaceTintColor: Colors.transparent,
       elevation: 8,
-      shape: RoundedRectangleBorder(
+      shape: WBSlabShape(
         borderRadius: BorderRadius.circular(WBRadius.md),
         side: BorderSide(color: stroke),
       ),
@@ -298,7 +300,7 @@ ThemeData wbPolishTheme(ThemeData base) {
         backgroundBuilder: wbKeyRelief,
         minimumSize: const Size(64, 48),
         padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 14),
-        shape: RoundedRectangleBorder(
+        shape: WBSlabShape(
           borderRadius: BorderRadius.circular(14),
         ),
         textStyle: GoogleFonts.inter(
@@ -313,7 +315,7 @@ ThemeData wbPolishTheme(ThemeData base) {
         minimumSize: const Size(64, 48),
         padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
         side: BorderSide(color: stroke, width: 1.2),
-        shape: RoundedRectangleBorder(
+        shape: WBSlabShape(
           borderRadius: BorderRadius.circular(14),
         ),
         textStyle: GoogleFonts.inter(fontSize: 14, fontWeight: FontWeight.w600),

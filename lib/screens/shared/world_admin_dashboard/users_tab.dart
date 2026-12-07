@@ -243,9 +243,9 @@ class _UsersTabState extends State<_UsersTab> {
     final result = await showDialog<bool>(
       context: context,
       barrierDismissible: false,
-      builder: (_) => AlertDialog(
+      builder: (_) => WBAlertDialog(
         backgroundColor: const Color(0xFF1A1A2E),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+        shape: WBSlabShape(borderRadius: BorderRadius.circular(20)),
         title: Text(title,
             style: const TextStyle(
                 color: Colors.white,
@@ -264,7 +264,7 @@ class _UsersTabState extends State<_UsersTab> {
             onPressed: () => Navigator.pop(context, true),
             style: ElevatedButton.styleFrom(
               backgroundColor: confirmColor ?? Colors.red,
-              shape: RoundedRectangleBorder(
+              shape: WBSlabShape(
                   borderRadius: BorderRadius.circular(10)),
             ),
             child:
@@ -400,10 +400,10 @@ class _UsersTabState extends State<_UsersTab> {
     final result = await showDialog<int>(
       context: context,
       builder: (ctx) => StatefulBuilder(
-        builder: (ctx2, setDs) => AlertDialog(
+        builder: (ctx2, setDs) => WBAlertDialog(
           backgroundColor: const Color(0xFF12121E),
           shape:
-              RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+              WBSlabShape(borderRadius: BorderRadius.circular(20)),
           title: const Row(children: [
             Icon(Icons.volume_off_rounded, color: Colors.blueGrey, size: 20),
             SizedBox(width: 8),
@@ -459,7 +459,7 @@ class _UsersTabState extends State<_UsersTab> {
                   hintStyle: const TextStyle(color: Colors.white30),
                   filled: true,
                   fillColor: Colors.white.withValues(alpha: 0.05),
-                  border: OutlineInputBorder(
+                  border: WBInsetBorder(
                       borderRadius: BorderRadius.circular(10),
                       borderSide: BorderSide.none),
                 ),
@@ -518,10 +518,10 @@ class _UsersTabState extends State<_UsersTab> {
       context: context,
       barrierDismissible: false,
       builder: (ctx) => StatefulBuilder(
-        builder: (ctx2, setDs) => AlertDialog(
+        builder: (ctx2, setDs) => WBAlertDialog(
           backgroundColor: const Color(0xFF12121E),
           shape:
-              RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+              WBSlabShape(borderRadius: BorderRadius.circular(20)),
           title: Row(children: [
             Container(
               padding: const EdgeInsets.all(7),
@@ -614,15 +614,15 @@ class _UsersTabState extends State<_UsersTab> {
                         const TextStyle(color: Colors.white24, fontSize: 10),
                     filled: true,
                     fillColor: Colors.white.withValues(alpha: 0.05),
-                    border: OutlineInputBorder(
+                    border: WBInsetBorder(
                       borderRadius: BorderRadius.circular(10),
                       borderSide: const BorderSide(color: Colors.white12),
                     ),
-                    enabledBorder: OutlineInputBorder(
+                    enabledBorder: WBInsetBorder(
                       borderRadius: BorderRadius.circular(10),
                       borderSide: const BorderSide(color: Colors.white12),
                     ),
-                    focusedBorder: OutlineInputBorder(
+                    focusedBorder: WBInsetBorder(
                       borderRadius: BorderRadius.circular(10),
                       borderSide: BorderSide(
                           color: Colors.redAccent.withValues(alpha: 0.6)),
@@ -668,7 +668,7 @@ class _UsersTabState extends State<_UsersTab> {
                   const Text('Sperren', style: TextStyle(color: Colors.white)),
               style: ElevatedButton.styleFrom(
                 backgroundColor: Colors.redAccent,
-                shape: RoundedRectangleBorder(
+                shape: WBSlabShape(
                     borderRadius: BorderRadius.circular(10)),
               ),
             ),
@@ -716,9 +716,9 @@ class _UsersTabState extends State<_UsersTab> {
           builder: (ctx) {
             String? errorText;
             return StatefulBuilder(
-              builder: (ctx2, setDs) => AlertDialog(
+              builder: (ctx2, setDs) => WBAlertDialog(
                 backgroundColor: const Color(0xFF12121E),
-                shape: RoundedRectangleBorder(
+                shape: WBSlabShape(
                     borderRadius: BorderRadius.circular(20)),
                 title: Row(children: [
                   const Icon(Icons.warning_amber_rounded,
@@ -776,7 +776,7 @@ class _UsersTabState extends State<_UsersTab> {
                         style: TextStyle(color: Colors.white)),
                     style: ElevatedButton.styleFrom(
                       backgroundColor: Colors.orange.shade800,
-                      shape: RoundedRectangleBorder(
+                      shape: WBSlabShape(
                           borderRadius: BorderRadius.circular(10)),
                     ),
                   ),
@@ -855,7 +855,7 @@ class _UsersTabState extends State<_UsersTab> {
       context: context,
       backgroundColor: const Color(0xFF12121E),
       isScrollControlled: true,
-      shape: const RoundedRectangleBorder(
+      shape: const WBSlabShape(
         borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
       ),
       builder: (ctx) => _NotesSheet(
@@ -871,7 +871,7 @@ class _UsersTabState extends State<_UsersTab> {
       context: context,
       backgroundColor: const Color(0xFF12121E),
       isScrollControlled: true,
-      shape: const RoundedRectangleBorder(
+      shape: const WBSlabShape(
         borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
       ),
       builder: (ctx) => _ModuleAccessSheet(
@@ -976,7 +976,7 @@ class _UsersTabState extends State<_UsersTab> {
     final picked = await showModalBottomSheet<String>(
       context: context,
       backgroundColor: const Color(0xFF12121E),
-      shape: const RoundedRectangleBorder(
+      shape: const WBSlabShape(
         borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
       ),
       builder: (ctx) => SafeArea(
@@ -987,7 +987,7 @@ class _UsersTabState extends State<_UsersTab> {
             Container(
               width: 40,
               height: 4,
-              decoration: BoxDecoration(
+              decoration: WBBoxDecoration(
                 color: Colors.white24,
                 borderRadius: BorderRadius.circular(2),
               ),
@@ -1083,7 +1083,7 @@ class _UsersTabState extends State<_UsersTab> {
       builder: (ctx) {
         bool _acknowledged = false;
         return StatefulBuilder(
-          builder: (ctx, setDialogState) => AlertDialog(
+          builder: (ctx, setDialogState) => WBAlertDialog(
             backgroundColor: const Color(0xFF12121E),
             title: const Row(children: [
               Icon(Icons.delete_forever_rounded, color: Colors.redAccent),
@@ -1117,7 +1117,7 @@ class _UsersTabState extends State<_UsersTab> {
                       filled: true,
                       fillColor: const Color(0xFF1A1A26),
                       counterStyle: const TextStyle(color: Colors.white38),
-                      border: OutlineInputBorder(
+                      border: WBInsetBorder(
                         borderRadius: BorderRadius.circular(8),
                         borderSide: const BorderSide(color: Colors.white24),
                       ),
@@ -1137,7 +1137,7 @@ class _UsersTabState extends State<_UsersTab> {
                       hintStyle: const TextStyle(color: Colors.white24),
                       filled: true,
                       fillColor: const Color(0xFF1A1A26),
-                      border: OutlineInputBorder(
+                      border: WBInsetBorder(
                         borderRadius: BorderRadius.circular(8),
                         borderSide: BorderSide(
                             color: Colors.redAccent.withValues(alpha: 0.4)),
@@ -1246,14 +1246,14 @@ class _UsersTabState extends State<_UsersTab> {
     final result = await showDialog<Map<String, Object>>(
       context: context,
       builder: (dialogCtx) => StatefulBuilder(
-        builder: (ctx, setDialogState) => AlertDialog(
+        builder: (ctx, setDialogState) => WBAlertDialog(
           backgroundColor: const Color(0xFF12121E),
           shape:
-              RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+              WBSlabShape(borderRadius: BorderRadius.circular(20)),
           title: Row(children: [
             Container(
               padding: const EdgeInsets.all(7),
-              decoration: BoxDecoration(
+              decoration: WBBoxDecoration(
                 gradient: const LinearGradient(
                     colors: [Color(0xFFFFC107), Color(0xFFFF9800)]),
                 borderRadius: BorderRadius.circular(10),
@@ -1337,15 +1337,15 @@ class _UsersTabState extends State<_UsersTab> {
                     labelStyle: const TextStyle(color: Colors.white54),
                     filled: true,
                     fillColor: Colors.white.withValues(alpha: 0.05),
-                    border: OutlineInputBorder(
+                    border: WBInsetBorder(
                       borderRadius: BorderRadius.circular(10),
                       borderSide: const BorderSide(color: Colors.white12),
                     ),
-                    enabledBorder: OutlineInputBorder(
+                    enabledBorder: WBInsetBorder(
                       borderRadius: BorderRadius.circular(10),
                       borderSide: const BorderSide(color: Colors.white12),
                     ),
-                    focusedBorder: OutlineInputBorder(
+                    focusedBorder: WBInsetBorder(
                       borderRadius: BorderRadius.circular(10),
                       borderSide: BorderSide(color: widget.accent),
                     ),
@@ -1364,15 +1364,15 @@ class _UsersTabState extends State<_UsersTab> {
                     fillColor: Colors.white.withValues(alpha: 0.05),
                     counterStyle:
                         const TextStyle(color: Colors.white24, fontSize: 10),
-                    border: OutlineInputBorder(
+                    border: WBInsetBorder(
                       borderRadius: BorderRadius.circular(10),
                       borderSide: const BorderSide(color: Colors.white12),
                     ),
-                    enabledBorder: OutlineInputBorder(
+                    enabledBorder: WBInsetBorder(
                       borderRadius: BorderRadius.circular(10),
                       borderSide: const BorderSide(color: Colors.white12),
                     ),
-                    focusedBorder: OutlineInputBorder(
+                    focusedBorder: WBInsetBorder(
                       borderRadius: BorderRadius.circular(10),
                       borderSide: BorderSide(color: widget.accent),
                     ),
@@ -1412,7 +1412,7 @@ class _UsersTabState extends State<_UsersTab> {
                   const Text('Vergeben', style: TextStyle(color: Colors.white)),
               style: ElevatedButton.styleFrom(
                 backgroundColor: const Color(0xFFFFC107),
-                shape: RoundedRectangleBorder(
+                shape: WBSlabShape(
                     borderRadius: BorderRadius.circular(10)),
               ),
             ),
@@ -1563,14 +1563,14 @@ class _UsersTabState extends State<_UsersTab> {
                       : null,
                   filled: true,
                   fillColor: Colors.white.withValues(alpha: 0.06),
-                  border: OutlineInputBorder(
+                  border: WBInsetBorder(
                       borderRadius: BorderRadius.circular(14),
                       borderSide: BorderSide.none),
-                  enabledBorder: OutlineInputBorder(
+                  enabledBorder: WBInsetBorder(
                       borderRadius: BorderRadius.circular(14),
                       borderSide: BorderSide(
                           color: Colors.white.withValues(alpha: 0.08))),
-                  focusedBorder: OutlineInputBorder(
+                  focusedBorder: WBInsetBorder(
                       borderRadius: BorderRadius.circular(14),
                       borderSide: BorderSide(
                           color: widget.accent.withValues(alpha: 0.4))),
@@ -1712,7 +1712,7 @@ class _UsersTabState extends State<_UsersTab> {
                 Container(
                   padding:
                       const EdgeInsets.symmetric(horizontal: 10, vertical: 2),
-                  decoration: BoxDecoration(
+                  decoration: WBBoxDecoration(
                     color: Colors.white.withValues(alpha: 0.06),
                     borderRadius: BorderRadius.circular(20),
                   ),
@@ -2045,9 +2045,9 @@ class _UsersTabState extends State<_UsersTab> {
     final reasonCtrl = TextEditingController(text: 'Regelverstoß (Bulk)');
     final reason = await showDialog<String>(
       context: context,
-      builder: (ctx) => AlertDialog(
+      builder: (ctx) => WBAlertDialog(
         backgroundColor: const Color(0xFF12121E),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+        shape: WBSlabShape(borderRadius: BorderRadius.circular(16)),
         title: Text('${targets.length} Nutzer verwarnen',
             style: const TextStyle(color: Colors.white)),
         content: TextField(
@@ -2058,7 +2058,7 @@ class _UsersTabState extends State<_UsersTab> {
             hintStyle: const TextStyle(color: Colors.white30),
             filled: true,
             fillColor: Colors.white.withValues(alpha: 0.05),
-            border: OutlineInputBorder(
+            border: WBInsetBorder(
                 borderRadius: BorderRadius.circular(10),
                 borderSide: BorderSide.none),
           ),
@@ -2110,9 +2110,9 @@ class _UsersTabState extends State<_UsersTab> {
     final roles = AppRoles.rolesForPromotion(widget.admin.role);
     newRole = await showDialog<String>(
       context: context,
-      builder: (ctx) => AlertDialog(
+      builder: (ctx) => WBAlertDialog(
         backgroundColor: const Color(0xFF12121E),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+        shape: WBSlabShape(borderRadius: BorderRadius.circular(16)),
         title: Text('${targets.length} Nutzer: Rolle setzen',
             style: const TextStyle(color: Colors.white)),
         content: Column(

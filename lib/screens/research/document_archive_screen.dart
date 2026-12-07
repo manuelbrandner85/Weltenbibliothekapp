@@ -51,7 +51,7 @@ class _DocumentArchiveScreenState extends State<DocumentArchiveScreen>
   Widget build(BuildContext context) {
     return WBScaffold(
       backgroundColor: _bg,
-      appBar: AppBar(
+      appBar: AppBar(flexibleSpace: const WBAppBarWall(), 
         backgroundColor: _surface,
         title: const Text('DOKUMENTEN-ARCHIV',
             style: TextStyle(
@@ -167,11 +167,11 @@ class _ArchiveTabState extends State<_ArchiveTab> {
               fillColor: _surface,
               contentPadding:
                   const EdgeInsets.symmetric(horizontal: 12, vertical: 0),
-              enabledBorder: OutlineInputBorder(
+              enabledBorder: WBInsetBorder(
                 borderRadius: BorderRadius.circular(10),
                 borderSide: BorderSide(color: _accent.withValues(alpha: 0.3)),
               ),
-              focusedBorder: OutlineInputBorder(
+              focusedBorder: WBInsetBorder(
                 borderRadius: BorderRadius.circular(10),
                 borderSide: const BorderSide(color: _accent),
               ),
@@ -237,7 +237,7 @@ class _ArchiveTabState extends State<_ArchiveTab> {
                 Container(
                   padding:
                       const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
-                  decoration: BoxDecoration(
+                  decoration: WBBoxDecoration(
                     color: _accent.withValues(alpha: 0.15),
                     borderRadius: BorderRadius.circular(4),
                   ),
@@ -279,7 +279,7 @@ class _ArchiveTabState extends State<_ArchiveTab> {
       context: context,
       backgroundColor: _surface,
       isScrollControlled: true,
-      shape: const RoundedRectangleBorder(
+      shape: const WBSlabShape(
           borderRadius: BorderRadius.vertical(top: Radius.circular(20))),
       builder: (ctx) => DraggableScrollableSheet(
         expand: false,
@@ -321,7 +321,7 @@ class _DocDetailSheetState extends State<_DocDetailSheet> {
               width: 40,
               height: 4,
               margin: const EdgeInsets.only(bottom: 18),
-              decoration: BoxDecoration(
+              decoration: WBBoxDecoration(
                 color: _accent.withValues(alpha: 0.4),
                 borderRadius: BorderRadius.circular(2),
               ),
@@ -769,11 +769,11 @@ class _UploadTabState extends State<_UploadTab> {
         fillColor: _surface,
         contentPadding:
             const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
-        enabledBorder: OutlineInputBorder(
+        enabledBorder: WBInsetBorder(
           borderRadius: BorderRadius.circular(10),
           borderSide: BorderSide(color: _accent.withValues(alpha: 0.3)),
         ),
-        focusedBorder: OutlineInputBorder(
+        focusedBorder: WBInsetBorder(
           borderRadius: BorderRadius.circular(10),
           borderSide: const BorderSide(color: _accent),
         ),

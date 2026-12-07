@@ -35,7 +35,7 @@ extension _Widgets1 on _GematriaCalculatorScreenState {
     return Container(
       margin: const EdgeInsets.fromLTRB(16, 12, 16, 8),
       padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(world: WBWorld.energie, 
         gradient: const LinearGradient(
           colors: [Color(0xFF673AB7), Color(0xFF9C27B0), Color(0xFF4A148C)],
         ),
@@ -139,7 +139,7 @@ extension _Widgets1 on _GematriaCalculatorScreenState {
           GestureDetector(
             onTap: () => showDialog(
               context: context,
-              builder: (_) => AlertDialog(
+              builder: (_) => WBAlertDialog(
                 backgroundColor: const Color(0xFF1A1A2E),
                 title: const Text('Multi-Tradition-Gematria',
                     style: TextStyle(color: Colors.white, fontSize: 16)),
@@ -164,7 +164,7 @@ extension _Widgets1 on _GematriaCalculatorScreenState {
             ),
             child: Container(
               padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-              decoration: BoxDecoration(
+              decoration: WBBoxDecoration(world: WBWorld.energie, 
                 color: Colors.white.withValues(alpha: 0.1),
                 borderRadius: BorderRadius.circular(10),
               ),
@@ -234,14 +234,14 @@ extension _Widgets1 on _GematriaCalculatorScreenState {
   Widget _buildTabBar() {
     return Container(
       margin: const EdgeInsets.symmetric(horizontal: 20),
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(world: WBWorld.energie, 
         color: const Color(0xFF1E1E1E),
         borderRadius: BorderRadius.circular(12),
       ),
       child: TabBar(
         controller: _tabController,
         isScrollable: true,
-        indicator: BoxDecoration(
+        indicator: WBBoxDecoration(world: WBWorld.energie, 
           gradient: const LinearGradient(
             colors: [Color(0xFF673AB7), Color(0xFFE91E63)],
           ),
@@ -383,7 +383,7 @@ extension _Widgets1 on _GematriaCalculatorScreenState {
   Widget _buildVibrationRow(String label, String name, int value) {
     return Container(
       padding: const EdgeInsets.all(12),
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(world: WBWorld.energie, 
         color: const Color(0xFF0D0D0D).withValues(alpha: 0.5),
         borderRadius: BorderRadius.circular(8),
       ),
@@ -415,7 +415,7 @@ extension _Widgets1 on _GematriaCalculatorScreenState {
           ),
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-            decoration: BoxDecoration(
+            decoration: WBBoxDecoration(world: WBWorld.energie, 
               gradient: const LinearGradient(
                 colors: [Color(0xFF673AB7), Color(0xFFE91E63)],
               ),
@@ -481,7 +481,7 @@ extension _Widgets1 on _GematriaCalculatorScreenState {
           const SizedBox(height: 16),
           Container(
             padding: const EdgeInsets.all(12),
-            decoration: BoxDecoration(
+            decoration: WBBoxDecoration(world: WBWorld.energie, 
               color: const Color(0xFF0D0D0D).withValues(alpha: 0.5),
               borderRadius: BorderRadius.circular(8),
             ),
@@ -725,7 +725,7 @@ extension _Widgets1 on _GematriaCalculatorScreenState {
               Container(
                 width: 4,
                 height: 24,
-                decoration: BoxDecoration(
+                decoration: WBBoxDecoration(world: WBWorld.energie, 
                   color: color,
                   borderRadius: BorderRadius.circular(2),
                 ),
@@ -799,7 +799,7 @@ extension _Widgets1 on _GematriaCalculatorScreenState {
                       margin: const EdgeInsets.only(right: 8),
                       padding: const EdgeInsets.symmetric(
                           horizontal: 8, vertical: 4),
-                      decoration: BoxDecoration(
+                      decoration: WBBoxDecoration(world: WBWorld.energie, 
                         gradient: LinearGradient(
                           colors: [color, color.withValues(alpha: 0.7)],
                         ),
@@ -898,15 +898,15 @@ extension _Widgets1 on _GematriaCalculatorScreenState {
               hintStyle: TextStyle(color: Colors.white.withValues(alpha: 0.5)),
               filled: true,
               fillColor: const Color(0xFF1E1E1E),
-              border: OutlineInputBorder(
+              border: WBInsetBorder(
                 borderRadius: BorderRadius.circular(12),
                 borderSide: const BorderSide(color: Color(0xFF673AB7)),
               ),
-              enabledBorder: OutlineInputBorder(
+              enabledBorder: WBInsetBorder(
                 borderRadius: BorderRadius.circular(12),
                 borderSide: const BorderSide(color: Color(0xFF673AB7)),
               ),
-              focusedBorder: OutlineInputBorder(
+              focusedBorder: WBInsetBorder(
                 borderRadius: BorderRadius.circular(12),
                 borderSide:
                     const BorderSide(color: Color(0xFFE91E63), width: 2),
@@ -937,7 +937,7 @@ extension _Widgets1 on _GematriaCalculatorScreenState {
                   backgroundColor: const Color(0xFF4CAF50),
                   padding:
                       const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
-                  shape: RoundedRectangleBorder(
+                  shape: WBSlabShape(
                     borderRadius: BorderRadius.circular(12),
                   ),
                 ),

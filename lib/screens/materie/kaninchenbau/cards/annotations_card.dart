@@ -4,6 +4,7 @@
 /// Up/Downvotes via thread_annotation_votes.
 library;
 
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -136,7 +137,7 @@ class _AnnotationsCardState extends State<AnnotationsCard> {
     return Container(
       margin: const EdgeInsets.only(bottom: 10),
       padding: const EdgeInsets.all(12),
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(world: WBWorld.materie, 
         borderRadius: BorderRadius.circular(KbDesign.radiusSm),
         color: Colors.white.withValues(alpha: 0.04),
         border: Border.all(
@@ -251,7 +252,7 @@ class _AnnotationsCardState extends State<AnnotationsCard> {
             : Colors.white54;
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(world: WBWorld.materie, 
         borderRadius: BorderRadius.circular(4),
         color: color.withValues(alpha: 0.18),
       ),
@@ -273,7 +274,7 @@ class _AnnotationsCardState extends State<AnnotationsCard> {
       borderRadius: BorderRadius.circular(6),
       child: Container(
         padding: const EdgeInsets.all(6),
-        decoration: BoxDecoration(
+        decoration: WBBoxDecoration(world: WBWorld.materie, 
           borderRadius: BorderRadius.circular(6),
           color: Colors.white.withValues(alpha: 0.05),
         ),
@@ -320,7 +321,7 @@ class _AddAnnotationDialogState extends State<_AddAnnotationDialog> {
 
   @override
   Widget build(BuildContext context) {
-    return AlertDialog(
+    return WBAlertDialog(
       backgroundColor: KbDesign.cardSurface,
       title: Row(
         children: [
@@ -348,7 +349,7 @@ class _AddAnnotationDialogState extends State<_AddAnnotationDialog> {
               decoration: const InputDecoration(
                 hintText: 'Was möchtest du dazu sagen?',
                 hintStyle: TextStyle(color: Colors.white38),
-                border: OutlineInputBorder(),
+                border: WBInsetBorder(),
               ),
             ),
             const SizedBox(height: 10),
@@ -359,7 +360,7 @@ class _AddAnnotationDialogState extends State<_AddAnnotationDialog> {
                 hintText: 'Quelle/Beleg-URL (optional)',
                 hintStyle: TextStyle(color: Colors.white38),
                 prefixIcon: Icon(Icons.link, color: Colors.white38),
-                border: OutlineInputBorder(),
+                border: WBInsetBorder(),
               ),
             ),
             const SizedBox(height: 8),

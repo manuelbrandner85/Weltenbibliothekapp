@@ -71,7 +71,7 @@ class _LernreihenIndexScreenState extends State<LernreihenIndexScreen> {
     return WBScaffold(
       world: WBWorld.energie,
       backgroundColor: _bg,
-      appBar: AppBar(
+      appBar: AppBar(flexibleSpace: const WBAppBarWall(world: WBWorld.energie), 
         backgroundColor: const Color(0xFF1A1530),
         title: const Row(
           children: [

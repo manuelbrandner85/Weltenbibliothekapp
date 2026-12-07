@@ -1,3 +1,4 @@
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/foundation.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
@@ -171,7 +172,7 @@ class _ArticleCommentsWidgetState extends State<ArticleCommentsWidget> {
           // Add Comment Input
           Container(
             padding: const EdgeInsets.all(16),
-            decoration: BoxDecoration(
+            decoration: WBBoxDecoration(
               color: Colors.white.withValues(alpha: 0.05),
               borderRadius: BorderRadius.circular(12),
             ),
@@ -185,17 +186,17 @@ class _ArticleCommentsWidgetState extends State<ArticleCommentsWidget> {
                     hintText: 'Schreibe einen Kommentar...',
                     hintStyle:
                         TextStyle(color: Colors.white.withValues(alpha: 0.5)),
-                    border: OutlineInputBorder(
+                    border: WBInsetBorder(
                       borderRadius: BorderRadius.circular(8),
                       borderSide: BorderSide(
                           color: Colors.white.withValues(alpha: 0.3)),
                     ),
-                    enabledBorder: OutlineInputBorder(
+                    enabledBorder: WBInsetBorder(
                       borderRadius: BorderRadius.circular(8),
                       borderSide: BorderSide(
                           color: Colors.white.withValues(alpha: 0.3)),
                     ),
-                    focusedBorder: OutlineInputBorder(
+                    focusedBorder: WBInsetBorder(
                       borderRadius: BorderRadius.circular(8),
                       borderSide:
                           const BorderSide(color: Colors.blueAccent, width: 2),
@@ -222,7 +223,7 @@ class _ArticleCommentsWidgetState extends State<ArticleCommentsWidget> {
                       foregroundColor: Colors.white,
                       padding: const EdgeInsets.symmetric(
                           horizontal: 20, vertical: 12),
-                      shape: RoundedRectangleBorder(
+                      shape: WBSlabShape(
                         borderRadius: BorderRadius.circular(8),
                       ),
                     ),
@@ -274,7 +275,7 @@ class _ArticleCommentsWidgetState extends State<ArticleCommentsWidget> {
     return Container(
       margin: const EdgeInsets.only(bottom: 12),
       padding: const EdgeInsets.all(12),
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(
         color: Colors.white.withValues(alpha: 0.05),
         borderRadius: BorderRadius.circular(8),
       ),

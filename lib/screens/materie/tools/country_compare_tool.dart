@@ -1,3 +1,4 @@
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:flutter/material.dart';
 import '../../../theme/wb_cinematic_tokens.dart';
 import '../../../widgets/cinematic/wb_glass_app_bar.dart';
@@ -265,7 +266,7 @@ class _CountryCompareToolState extends State<CountryCompareTool> {
   Widget _card(Widget child) => Container(
         margin: const EdgeInsets.only(bottom: 12),
         padding: const EdgeInsets.all(16),
-        decoration: BoxDecoration(
+        decoration: WBBoxDecoration(world: WBWorld.materie, 
           color: _kSurface,
           borderRadius: BorderRadius.circular(12),
           border: Border.all(color: _kBorder),
@@ -282,13 +283,13 @@ class _CountryCompareToolState extends State<CountryCompareTool> {
           isDense: true,
           filled: true,
           fillColor: _kBg,
-          border: OutlineInputBorder(
+          border: WBInsetBorder(
               borderRadius: BorderRadius.circular(8),
               borderSide: const BorderSide(color: _kBorder)),
-          enabledBorder: OutlineInputBorder(
+          enabledBorder: WBInsetBorder(
               borderRadius: BorderRadius.circular(8),
               borderSide: const BorderSide(color: _kBorder)),
-          focusedBorder: OutlineInputBorder(
+          focusedBorder: WBInsetBorder(
               borderRadius: BorderRadius.circular(8),
               borderSide: const BorderSide(color: _kAccent)),
         ),
@@ -328,7 +329,7 @@ class _CountryCompareToolState extends State<CountryCompareTool> {
   @override
   Widget build(BuildContext context) {
     final ready = _a != null && _b != null;
-    return Scaffold(
+    return WBScaffold(world: WBWorld.materie, 
       backgroundColor: const Color(0xFF04080F),
       appBar: WBGlassAppBar(
         world: WBWorld.materie,
@@ -382,7 +383,7 @@ class _CountryCompareToolState extends State<CountryCompareTool> {
                   backgroundColor: _kAccent,
                   foregroundColor: Colors.white,
                   padding: const EdgeInsets.symmetric(vertical: 14),
-                  shape: RoundedRectangleBorder(
+                  shape: WBSlabShape(
                       borderRadius: BorderRadius.circular(8)),
                 ),
               ),

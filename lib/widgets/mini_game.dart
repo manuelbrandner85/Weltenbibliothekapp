@@ -141,7 +141,7 @@ class _PortalDefenseMiniGameState extends State<PortalDefenseMiniGame> {
         children: [
           // Background
           Container(
-            decoration: const BoxDecoration(
+            decoration: const WBBoxDecoration(
               gradient: RadialGradient(
                 colors: [
                   Color(0xFF1A237E),

@@ -1,3 +1,4 @@
+import 'package:weltenbibliothek/widgets/wb/wb_photo_tile.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:async';
 import 'package:flutter/foundation.dart' show kDebugMode, debugPrint;
@@ -418,7 +419,8 @@ class _MaterieHomeTabV5State extends State<MaterieHomeTabV5>
         Positioned.fill(
           child: WbAdaptiveBackdrop(
             fallbackImage: 'assets/backdrops/world_materie.webp',
-            videoAsset: 'assets/videos/world_materie_loop.mp4',
+            remoteStill: 'assets/worlds/wt_materie.webp',
+            videoAsset: 'assets/worlds/wt_load_materie.mp4',
             overlayColor: _bg.withValues(alpha: 0.5),
           ),
         ),
@@ -532,7 +534,7 @@ class _MaterieHomeTabV5State extends State<MaterieHomeTabV5>
               ),
               // Gradient overlay
               Container(
-                decoration: const BoxDecoration(
+                decoration: const WBBoxDecoration(world: WBWorld.materie, 
                   gradient: LinearGradient(
                     begin: Alignment.topCenter,
                     end: Alignment.bottomCenter,
@@ -934,11 +936,7 @@ class _MaterieHomeTabV5State extends State<MaterieHomeTabV5>
         icon: Icons.auto_stories_rounded,
         label: 'Recherche starten',
         sub: 'Thema -> automatisches Dossier',
-        gradient: [
-          const Color(0xFF0D47A1),
-          const Color(0xFF1565C0),
-          const Color(0xFF2979FF)
-        ],
+        photo: wbToolPhoto('materie_recherche'),
         badge: 0,
         onTap: _openRechercheTab,
       ),
@@ -946,11 +944,7 @@ class _MaterieHomeTabV5State extends State<MaterieHomeTabV5>
         icon: Icons.forum_rounded,
         label: 'Live Chat',
         sub: 'Jetzt diskutieren',
-        gradient: [
-          const Color(0xFF006064),
-          const Color(0xFF00838F),
-          const Color(0xFF00E5FF)
-        ],
+        photo: wbToolPhoto('materie_chat'),
         badge: _notifs,
         onTap: () => _go(const MaterieLiveChatScreen()),
       ),
@@ -958,11 +952,7 @@ class _MaterieHomeTabV5State extends State<MaterieHomeTabV5>
         icon: Icons.hub_rounded,
         label: 'Verflechtungs-Netz',
         sub: 'Wer haengt mit wem zusammen?',
-        gradient: [
-          const Color(0xFF1B5E20),
-          const Color(0xFF2E7D32),
-          const Color(0xFF43A047)
-        ],
+        photo: wbToolPhoto('materie_netz'),
         badge: 0,
         onTap: () =>
             _go(const ConspiracyNetworkScreen(roomId: 'materie-recherche')),
@@ -971,11 +961,7 @@ class _MaterieHomeTabV5State extends State<MaterieHomeTabV5>
         icon: Icons.collections_bookmark_rounded,
         label: 'Lesezeichen',
         sub: 'Deine Sammlung',
-        gradient: [
-          const Color(0xFFE65100),
-          const Color(0xFFF57C00),
-          const Color(0xFFFFAB00)
-        ],
+        photo: wbToolPhoto('materie_lesezeichen'),
         badge: _bookmarks > 0 ? _bookmarks : 0,
         onTap: () => _go(const BookmarksScreen()),
       ),
@@ -983,11 +969,7 @@ class _MaterieHomeTabV5State extends State<MaterieHomeTabV5>
         icon: Icons.manage_search_rounded,
         label: 'Recherche-Werkzeuge',
         sub: 'Einzeln & manuell bedienen',
-        gradient: [
-          const Color(0xFF4A0000),
-          const Color(0xFF7B0000),
-          const Color(0xFFE53935)
-        ],
+        photo: wbToolPhoto('materie_werkzeuge'),
         badge: 0,
         onTap: () => _go(const OsintToolsHub()),
       ),
@@ -995,11 +977,7 @@ class _MaterieHomeTabV5State extends State<MaterieHomeTabV5>
         icon: Icons.folder_special_rounded,
         label: 'Meine Fälle',
         sub: 'Gespeicherte Recherchen',
-        gradient: [
-          const Color(0xFF311B92),
-          const Color(0xFF512DA8),
-          const Color(0xFF7C4DFF)
-        ],
+        photo: wbToolPhoto('materie_faelle'),
         badge: 0,
         onTap: () => _go(const MyInvestigationsScreen()),
       ),
@@ -1008,11 +986,7 @@ class _MaterieHomeTabV5State extends State<MaterieHomeTabV5>
         icon: Icons.dynamic_feed_rounded,
         label: 'Beiträge',
         sub: 'Community-Feed lesen & teilen',
-        gradient: [
-          const Color(0xFF01579B),
-          const Color(0xFF0277BD),
-          const Color(0xFF29B6F6)
-        ],
+        photo: wbToolPhoto('materie_beitraege'),
         badge: 0,
         onTap: () => _go(const MateriePostsScreen()),
       ),
@@ -1059,112 +1033,16 @@ class _MaterieHomeTabV5State extends State<MaterieHomeTabV5>
 
   Widget _buildActionTile(_TileDef t) {
     return Expanded(
-      // WbTapScale: Scale-on-Press + Haptik (reduce-motion-bewusst).
-      child: WbTapScale(
-        onTap: t.onTap,
-        child: Container(
-          // Responsive Hoehe: kleine Phones / grosse System-Fonts brauchen
-          // mehr Platz fuer Label + Sub, damit nichts abgeschnitten wird.
-          height: context.isSmallPhone ? 116 : context.rw(108),
-          decoration: BoxDecoration(
-            gradient: LinearGradient(
-              begin: Alignment.topLeft,
-              end: Alignment.bottomRight,
-              colors: t.gradient,
-            ),
-            borderRadius: BorderRadius.circular(22),
-            boxShadow: [
-              BoxShadow(
-                  color: t.gradient.last.withValues(alpha: 0.3),
-                  blurRadius: 20,
-                  offset: const Offset(0, 8)),
-            ],
-          ),
-          child: ClipRRect(
-            borderRadius: BorderRadius.circular(22),
-            child: Stack(
-              children: [
-                // Decorative background circles
-                Positioned(
-                  right: -16,
-                  bottom: -16,
-                  child: Container(
-                    width: 72,
-                    height: 72,
-                    decoration: BoxDecoration(
-                      shape: BoxShape.circle,
-                      color: Colors.white.withValues(alpha: 0.07),
-                    ),
-                  ),
-                ),
-                Positioned(
-                  right: -4,
-                  top: -20,
-                  child: Container(
-                    width: 40,
-                    height: 40,
-                    decoration: BoxDecoration(
-                      shape: BoxShape.circle,
-                      color: Colors.white.withValues(alpha: 0.04),
-                    ),
-                  ),
-                ),
-                // Content
-                Padding(
-                  padding: const EdgeInsets.all(14),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Container(
-                        padding: const EdgeInsets.all(6),
-                        decoration: BoxDecoration(
-                          color: Colors.white.withValues(alpha: 0.15),
-                          borderRadius: BorderRadius.circular(10),
-                        ),
-                        child: Icon(t.icon, color: Colors.white, size: 20),
-                      ),
-                      const Spacer(),
-                      Text(t.label,
-                          maxLines: 2,
-                          overflow: TextOverflow.ellipsis,
-                          style: const TextStyle(
-                              color: Colors.white,
-                              fontSize: 13,
-                              fontWeight: FontWeight.bold)),
-                      const SizedBox(height: 1),
-                      Text(t.sub,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: TextStyle(
-                              color: Colors.white.withValues(alpha: 0.7),
-                              fontSize: 10)),
-                    ],
-                  ),
-                ),
-                // Badge
-                if (t.badge > 0)
-                  Positioned(
-                    right: 10,
-                    top: 10,
-                    child: Container(
-                      padding: const EdgeInsets.symmetric(
-                          horizontal: 7, vertical: 3),
-                      decoration: BoxDecoration(
-                        color: Colors.white,
-                        borderRadius: BorderRadius.circular(10),
-                      ),
-                      child: Text(
-                        t.badge > 9 ? '9+' : '${t.badge}',
-                        style: TextStyle(
-                            fontSize: 9,
-                            fontWeight: FontWeight.bold,
-                            color: t.gradient.last),
-                      ),
-                    ),
-                  ),
-              ],
-            ),
-          ),
+      child: SizedBox(
+        height: context.isSmallPhone ? 122 : context.rw(126),
+        child: WBPhotoTile(
+          photo: t.photo,
+          world: WBWorld.materie,
+          icon: t.icon,
+          label: t.label,
+          sub: t.sub,
+          badge: t.badge,
+          onTap: t.onTap,
         ),
       ),
     );
@@ -1609,7 +1487,7 @@ class _AdminBadge extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Container(
         padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-        decoration: BoxDecoration(
+        decoration: WBBoxDecoration(world: WBWorld.materie, 
           gradient: LinearGradient(
               colors: isRoot
                   ? [Colors.amber.shade700, Colors.orange.shade500]
@@ -1646,14 +1524,14 @@ class _RoomMeta {
 class _TileDef {
   final IconData icon;
   final String label, sub;
-  final List<Color> gradient;
+  final String photo;
   final int badge;
   final VoidCallback onTap;
   const _TileDef(
       {required this.icon,
       required this.label,
       required this.sub,
-      required this.gradient,
+      required this.photo,
       required this.badge,
       required this.onTap});
 }
@@ -1665,7 +1543,7 @@ class _Shimmer extends StatelessWidget {
   Widget build(BuildContext context) => Container(
         width: w,
         height: h,
-        decoration: BoxDecoration(
+        decoration: WBBoxDecoration(world: WBWorld.materie, 
           color: Colors.white.withValues(alpha: 0.05),
           borderRadius: BorderRadius.circular(r),
         ),
@@ -1782,7 +1660,7 @@ class _FeaturedArticleCard extends StatelessWidget {
                     margin: const EdgeInsets.only(left: 6),
                     padding:
                         const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-                    decoration: BoxDecoration(
+                    decoration: WBBoxDecoration(world: WBWorld.materie, 
                       color: Colors.white.withValues(alpha: 0.06),
                       borderRadius: BorderRadius.circular(8),
                     ),
@@ -1793,7 +1671,7 @@ class _FeaturedArticleCard extends StatelessWidget {
               const SizedBox(width: 8),
               Container(
                 padding: const EdgeInsets.all(6),
-                decoration: BoxDecoration(
+                decoration: WBBoxDecoration(world: WBWorld.materie, 
                   color: accent.withValues(alpha: 0.15),
                   borderRadius: BorderRadius.circular(8),
                 ),

@@ -261,9 +261,9 @@ class _GuildDetailScreenState extends State<GuildDetailScreen>
 
     final confirmed = await showDialog<bool>(
       context: context,
-      builder: (ctx) => AlertDialog(
+      builder: (ctx) => WBAlertDialog(
         backgroundColor: _card,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+        shape: WBSlabShape(borderRadius: BorderRadius.circular(16)),
         title: const Text(
           'Gilde verlassen',
           style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
@@ -348,10 +348,10 @@ class _GuildDetailScreenState extends State<GuildDetailScreen>
     await showDialog<void>(
       context: context,
       builder: (ctx) => StatefulBuilder(
-        builder: (ctx, setDialogState) => AlertDialog(
+        builder: (ctx, setDialogState) => WBAlertDialog(
           backgroundColor: _card,
           shape:
-              RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+              WBSlabShape(borderRadius: BorderRadius.circular(16)),
           title: const Text(
             'Neue Challenge',
             style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
@@ -375,11 +375,11 @@ class _GuildDetailScreenState extends State<GuildDetailScreen>
                     labelStyle: const TextStyle(color: Colors.white54),
                     filled: true,
                     fillColor: const Color(0xFF0D0D1A),
-                    border: OutlineInputBorder(
+                    border: WBInsetBorder(
                       borderRadius: BorderRadius.circular(10),
                       borderSide: BorderSide(color: _accentColor.withAlpha(80)),
                     ),
-                    enabledBorder: OutlineInputBorder(
+                    enabledBorder: WBInsetBorder(
                       borderRadius: BorderRadius.circular(10),
                       borderSide: BorderSide(color: _accentColor.withAlpha(60)),
                     ),
@@ -526,15 +526,15 @@ class _GuildDetailScreenState extends State<GuildDetailScreen>
         prefixIcon: Icon(icon, color: Colors.white38, size: 18),
         filled: true,
         fillColor: const Color(0xFF0D0D1A),
-        border: OutlineInputBorder(
+        border: WBInsetBorder(
           borderRadius: BorderRadius.circular(10),
           borderSide: BorderSide(color: color.withAlpha(80)),
         ),
-        enabledBorder: OutlineInputBorder(
+        enabledBorder: WBInsetBorder(
           borderRadius: BorderRadius.circular(10),
           borderSide: BorderSide(color: color.withAlpha(60)),
         ),
-        focusedBorder: OutlineInputBorder(
+        focusedBorder: WBInsetBorder(
           borderRadius: BorderRadius.circular(10),
           borderSide: BorderSide(color: color),
         ),
@@ -562,7 +562,7 @@ class _GuildDetailScreenState extends State<GuildDetailScreen>
     if (_loadingGuild) {
       return WBScaffold(
         backgroundColor: _bg,
-        appBar: AppBar(
+        appBar: AppBar(flexibleSpace: const WBAppBarWall(), 
             backgroundColor: _bg,
             iconTheme: const IconThemeData(color: Colors.white)),
         body: const WBLoading(),
@@ -572,7 +572,7 @@ class _GuildDetailScreenState extends State<GuildDetailScreen>
     if (_error != null || _guild == null) {
       return WBScaffold(
         backgroundColor: _bg,
-        appBar: AppBar(
+        appBar: AppBar(flexibleSpace: const WBAppBarWall(), 
             backgroundColor: _bg,
             iconTheme: const IconThemeData(color: Colors.white)),
         body: Center(
@@ -709,7 +709,7 @@ class _GuildDetailScreenState extends State<GuildDetailScreen>
     required Color emblemColor,
   }) {
     return Container(
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(
         gradient: LinearGradient(
           begin: Alignment.topCenter,
           end: Alignment.bottomCenter,
@@ -842,7 +842,7 @@ class _GuildDetailScreenState extends State<GuildDetailScreen>
                   foregroundColor: Colors.red,
                   side: const BorderSide(color: Colors.red),
                   minimumSize: const Size(double.infinity, 50),
-                  shape: RoundedRectangleBorder(
+                  shape: WBSlabShape(
                       borderRadius: BorderRadius.circular(14)),
                 ),
                 onPressed: _actionLoading ? null : _leaveGuild,
@@ -864,7 +864,7 @@ class _GuildDetailScreenState extends State<GuildDetailScreen>
                   backgroundColor: accentColor,
                   foregroundColor: Colors.white,
                   minimumSize: const Size(double.infinity, 50),
-                  shape: RoundedRectangleBorder(
+                  shape: WBSlabShape(
                       borderRadius: BorderRadius.circular(14)),
                 ),
                 onPressed: _actionLoading ? null : _joinGuild,
@@ -1144,7 +1144,7 @@ class _GuildDetailScreenState extends State<GuildDetailScreen>
                 Container(
                   padding:
                       const EdgeInsets.symmetric(horizontal: 6, vertical: 3),
-                  decoration: BoxDecoration(
+                  decoration: WBBoxDecoration(
                     color: isActive
                         ? const Color(0xFF4CAF50).withAlpha(30)
                         : Colors.white12,
@@ -1165,7 +1165,7 @@ class _GuildDetailScreenState extends State<GuildDetailScreen>
                 Container(
                   padding:
                       const EdgeInsets.symmetric(horizontal: 6, vertical: 3),
-                  decoration: BoxDecoration(
+                  decoration: WBBoxDecoration(
                     color: const Color(0xFFF9A825).withAlpha(25),
                     borderRadius: BorderRadius.circular(8),
                   ),

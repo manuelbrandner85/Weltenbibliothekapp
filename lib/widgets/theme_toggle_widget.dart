@@ -152,7 +152,7 @@ class _ThemeToggleWidgetState extends State<ThemeToggleWidget>
                     horizontal: 12,
                     vertical: 6,
                   ),
-                  decoration: BoxDecoration(
+                  decoration: WBBoxDecoration(
                     color: theme.colorScheme.primary.withValues(alpha: 0.2),
                     borderRadius: BorderRadius.circular(12),
                   ),

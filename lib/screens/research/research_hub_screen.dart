@@ -1,5 +1,6 @@
 // Research-Hub: zentrale Startseite fuer alle R1-R8 Recherche-Tools.
 
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:flutter/material.dart';
 
 import '../../widgets/restriction_gate.dart';
@@ -20,9 +21,9 @@ class ResearchHubScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    return WBScaffold(
       backgroundColor: _bg,
-      appBar: AppBar(
+      appBar: AppBar(flexibleSpace: const WBAppBarWall(), 
         backgroundColor: _surface,
         title: const Text(
           'RECHERCHE-TOOLS',
@@ -136,7 +137,7 @@ class ResearchHubScreen extends StatelessWidget {
       },
       child: Container(
         padding: const EdgeInsets.all(16),
-        decoration: BoxDecoration(
+        decoration: WBBoxDecoration(
           color: _surface,
           borderRadius: BorderRadius.circular(16),
           border: Border.all(color: color.withValues(alpha: 0.35)),

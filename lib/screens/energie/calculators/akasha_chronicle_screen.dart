@@ -248,10 +248,10 @@ class _AkashaChronicleScreenState extends State<AkashaChronicleScreen>
   Future<void> _deleteEntry(_JournalEntry entry) async {
     final ok = await showDialog<bool>(
           context: context,
-          builder: (ctx) => AlertDialog(
+          builder: (ctx) => WBAlertDialog(
             backgroundColor: const Color(0xFF1A1428),
             shape:
-                RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+                WBSlabShape(borderRadius: BorderRadius.circular(16)),
             title: const Text('Eintrag löschen?',
                 style: TextStyle(color: Colors.white)),
             content: const Text(
@@ -308,7 +308,7 @@ class _AkashaChronicleScreenState extends State<AkashaChronicleScreen>
         children: [
           // Layer 1: Cosmic gradient
           Container(
-            decoration: const BoxDecoration(
+            decoration: const WBBoxDecoration(world: WBWorld.energie, 
               gradient: RadialGradient(
                 center: Alignment(0, -0.4),
                 radius: 1.5,
@@ -416,7 +416,7 @@ class _AkashaChronicleScreenState extends State<AkashaChronicleScreen>
                         padding: const EdgeInsets.symmetric(horizontal: 1),
                         child: Container(
                           height: h,
-                          decoration: BoxDecoration(
+                          decoration: WBBoxDecoration(world: WBWorld.energie, 
                             color: col,
                             borderRadius: const BorderRadius.vertical(
                                 top: Radius.circular(2)),
@@ -616,7 +616,7 @@ class _AkashaChronicleScreenState extends State<AkashaChronicleScreen>
                   fillColor: Colors.white.withValues(alpha: 0.04),
                   counterStyle:
                       const TextStyle(color: Colors.white24, fontSize: 9),
-                  border: OutlineInputBorder(
+                  border: WBInsetBorder(
                       borderRadius: BorderRadius.circular(12),
                       borderSide: BorderSide.none),
                 ),
@@ -847,7 +847,7 @@ class _AkashaChronicleScreenState extends State<AkashaChronicleScreen>
     showModalBottomSheet(
       context: context,
       backgroundColor: const Color(0xFF1A0E2E),
-      shape: const RoundedRectangleBorder(
+      shape: const WBSlabShape(
         borderRadius: BorderRadius.vertical(top: Radius.circular(18)),
       ),
       builder: (ctx) => SafeArea(

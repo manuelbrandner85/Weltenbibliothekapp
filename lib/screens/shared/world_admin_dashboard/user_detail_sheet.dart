@@ -70,7 +70,7 @@ class _UserDetailSheetState extends State<_UserDetailSheet> {
       minChildSize: 0.4,
       maxChildSize: 0.95,
       builder: (ctx, scroll) => Container(
-        decoration: const BoxDecoration(
+        decoration: const WBBoxDecoration(
           color: Color(0xFF12121E),
           borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
         ),
@@ -80,7 +80,7 @@ class _UserDetailSheetState extends State<_UserDetailSheet> {
             margin: const EdgeInsets.symmetric(vertical: 10),
             width: 40,
             height: 4,
-            decoration: BoxDecoration(
+            decoration: WBBoxDecoration(
               color: Colors.white24,
               borderRadius: BorderRadius.circular(2),
             ),

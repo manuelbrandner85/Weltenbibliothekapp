@@ -49,7 +49,7 @@ class WBGlassCard extends StatelessWidget {
           height: radius + 2,
           child: IgnorePointer(
             child: DecoratedBox(
-              decoration: BoxDecoration(
+              decoration: WBBoxDecoration(
                 borderRadius:
                     BorderRadius.vertical(top: Radius.circular(radius)),
                 gradient: LinearGradient(
@@ -69,7 +69,7 @@ class WBGlassCard extends StatelessWidget {
 
     // Shadows live OUTSIDE the clip, otherwise ClipRRect cuts them away.
     final card = DecoratedBox(
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(
         borderRadius: BorderRadius.circular(radius),
         boxShadow: [
           BoxShadow(

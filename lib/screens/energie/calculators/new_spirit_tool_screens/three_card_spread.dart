@@ -40,7 +40,7 @@ class _ThreeCardSpreadDialogState extends State<ThreeCardSpreadDialog> {
       backgroundColor: Colors.transparent,
       child: Container(
         padding: const EdgeInsets.all(20),
-        decoration: BoxDecoration(
+        decoration: WBBoxDecoration(world: WBWorld.energie, 
           gradient: const LinearGradient(
             colors: [Color(0xFF4A148C), Color(0xFF000000)],
           ),
@@ -185,7 +185,7 @@ class _ThreeCardSpreadDialogState extends State<ThreeCardSpreadDialog> {
   void _showCardDetails(Map<String, dynamic> card) {
     showDialog(
       context: context,
-      builder: (context) => AlertDialog(
+      builder: (context) => WBAlertDialog(
         title: Text('${card['symbol']} ${card['name']}'),
         content: Text(card['meaning']),
         actions: [

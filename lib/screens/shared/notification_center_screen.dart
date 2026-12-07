@@ -231,7 +231,7 @@ class _NotificationCenterScreenState extends State<NotificationCenterScreen> {
     if (uid == null) return;
     final confirmed = await showDialog<bool>(
       context: context,
-      builder: (ctx) => AlertDialog(
+      builder: (ctx) => WBAlertDialog(
         backgroundColor: _card,
         title:
             const Text('Alle loeschen?', style: TextStyle(color: Colors.white)),
@@ -402,7 +402,7 @@ class _NotificationCenterScreenState extends State<NotificationCenterScreen> {
               const SizedBox(width: 10),
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-                decoration: BoxDecoration(
+                decoration: WBBoxDecoration(
                   color: _accent,
                   borderRadius: BorderRadius.circular(10),
                 ),
@@ -440,7 +440,7 @@ class _NotificationCenterScreenState extends State<NotificationCenterScreen> {
         children: [
           const Positioned.fill(
             child: DecoratedBox(
-              decoration: BoxDecoration(
+              decoration: WBBoxDecoration(
                 gradient: LinearGradient(
                   begin: Alignment.topCenter,
                   end: Alignment.bottomCenter,
@@ -592,7 +592,7 @@ class _NotificationCenterScreenState extends State<NotificationCenterScreen> {
                           Container(
                             padding: const EdgeInsets.symmetric(
                                 horizontal: 8, vertical: 3),
-                            decoration: BoxDecoration(
+                            decoration: WBBoxDecoration(
                               color: color.withValues(alpha: 0.1),
                               borderRadius: BorderRadius.circular(6),
                             ),
@@ -633,7 +633,7 @@ class _NotificationCenterScreenState extends State<NotificationCenterScreen> {
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
         child: Container(
           height: 86,
-          decoration: BoxDecoration(
+          decoration: WBBoxDecoration(
             color: _card,
             borderRadius: BorderRadius.circular(16),
           ),
@@ -656,7 +656,7 @@ class _NotificationCenterScreenState extends State<NotificationCenterScreen> {
                   Container(
                       height: 12,
                       width: 160,
-                      decoration: BoxDecoration(
+                      decoration: WBBoxDecoration(
                         color: Colors.white.withValues(alpha: 0.06),
                         borderRadius: BorderRadius.circular(6),
                       )),
@@ -664,7 +664,7 @@ class _NotificationCenterScreenState extends State<NotificationCenterScreen> {
                   Container(
                       height: 10,
                       width: 220,
-                      decoration: BoxDecoration(
+                      decoration: WBBoxDecoration(
                         color: Colors.white.withValues(alpha: 0.04),
                         borderRadius: BorderRadius.circular(6),
                       )),

@@ -185,9 +185,9 @@ class _ArticleManagerTabState extends State<_ArticleManagerTab> {
         TextEditingController(text: article['content'] as String? ?? '');
     final saved = await showDialog<bool>(
       context: context,
-      builder: (ctx) => AlertDialog(
+      builder: (ctx) => WBAlertDialog(
         backgroundColor: const Color(0xFF12121E),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+        shape: WBSlabShape(borderRadius: BorderRadius.circular(20)),
         title: Row(children: [
           Icon(Icons.edit_rounded, color: widget.accent, size: 18),
           const SizedBox(width: 8),
@@ -207,7 +207,7 @@ class _ArticleManagerTabState extends State<_ArticleManagerTab> {
                   labelStyle: const TextStyle(color: Colors.white54),
                   filled: true,
                   fillColor: Colors.white.withValues(alpha: 0.05),
-                  border: OutlineInputBorder(
+                  border: WBInsetBorder(
                       borderRadius: BorderRadius.circular(10),
                       borderSide: const BorderSide(color: Colors.white12)),
                 ),
@@ -222,7 +222,7 @@ class _ArticleManagerTabState extends State<_ArticleManagerTab> {
                   labelStyle: const TextStyle(color: Colors.white54),
                   filled: true,
                   fillColor: Colors.white.withValues(alpha: 0.05),
-                  border: OutlineInputBorder(
+                  border: WBInsetBorder(
                       borderRadius: BorderRadius.circular(10),
                       borderSide: const BorderSide(color: Colors.white12)),
                 ),
@@ -262,7 +262,7 @@ class _ArticleManagerTabState extends State<_ArticleManagerTab> {
       context: context,
       isScrollControlled: true,
       backgroundColor: const Color(0xFF12121E),
-      shape: const RoundedRectangleBorder(
+      shape: const WBSlabShape(
           borderRadius: BorderRadius.vertical(top: Radius.circular(20))),
       builder: (_) => _ArticleWorkshopSheet(
         accent: widget.accent,
@@ -609,7 +609,7 @@ class _ModuleEditorTabState extends State<_ModuleEditorTab> {
       context: context,
       backgroundColor: const Color(0xFF0A0A18),
       isScrollControlled: true,
-      shape: const RoundedRectangleBorder(
+      shape: const WBSlabShape(
         borderRadius: BorderRadius.vertical(top: Radius.circular(22)),
       ),
       builder: (ctx) => StatefulBuilder(
@@ -626,7 +626,7 @@ class _ModuleEditorTabState extends State<_ModuleEditorTab> {
                   child: Container(
                 width: 42,
                 height: 4,
-                decoration: BoxDecoration(
+                decoration: WBBoxDecoration(
                     color: Colors.white24,
                     borderRadius: BorderRadius.circular(2)),
               )),
@@ -635,7 +635,7 @@ class _ModuleEditorTabState extends State<_ModuleEditorTab> {
                 Container(
                   padding:
                       const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-                  decoration: BoxDecoration(
+                  decoration: WBBoxDecoration(
                     color: widget.accent.withValues(alpha: 0.2),
                     borderRadius: BorderRadius.circular(6),
                   ),
@@ -649,7 +649,7 @@ class _ModuleEditorTabState extends State<_ModuleEditorTab> {
                 Container(
                   padding:
                       const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-                  decoration: BoxDecoration(
+                  decoration: WBBoxDecoration(
                     color: Colors.white.withValues(alpha: 0.08),
                     borderRadius: BorderRadius.circular(6),
                   ),
@@ -816,15 +816,15 @@ class _ModuleEditorTabState extends State<_ModuleEditorTab> {
           isDense: true,
           filled: true,
           fillColor: Colors.white.withValues(alpha: 0.04),
-          border: OutlineInputBorder(
+          border: WBInsetBorder(
             borderRadius: BorderRadius.circular(10),
             borderSide: const BorderSide(color: Colors.white12),
           ),
-          enabledBorder: OutlineInputBorder(
+          enabledBorder: WBInsetBorder(
             borderRadius: BorderRadius.circular(10),
             borderSide: const BorderSide(color: Colors.white12),
           ),
-          focusedBorder: OutlineInputBorder(
+          focusedBorder: WBInsetBorder(
             borderRadius: BorderRadius.circular(10),
             borderSide: BorderSide(color: widget.accent),
           ),
@@ -896,7 +896,7 @@ class _ModuleEditorTabState extends State<_ModuleEditorTab> {
               isDense: true,
               filled: true,
               fillColor: Colors.white.withValues(alpha: 0.05),
-              border: OutlineInputBorder(
+              border: WBInsetBorder(
                   borderRadius: BorderRadius.circular(10),
                   borderSide: BorderSide.none),
               suffixIcon: _search.isEmpty
@@ -996,7 +996,7 @@ class _ModuleEditorTabState extends State<_ModuleEditorTab> {
                               Container(
                                 padding: const EdgeInsets.symmetric(
                                     horizontal: 6, vertical: 2),
-                                decoration: BoxDecoration(
+                                decoration: WBBoxDecoration(
                                   color: type == 'vorhang'
                                       ? Colors.purple.withValues(alpha: 0.2)
                                       : Colors.teal.withValues(alpha: 0.2),
@@ -1132,7 +1132,7 @@ class _VideoManagerTabState extends State<_VideoManagerTab> {
     if (id.isEmpty) return;
     final confirmed = await showDialog<bool>(
       context: context,
-      builder: (ctx) => AlertDialog(
+      builder: (ctx) => WBAlertDialog(
         backgroundColor: const Color(0xFF12121E),
         title: const Text('Video loeschen?',
             style: TextStyle(color: Colors.white, fontSize: 15)),
@@ -1192,10 +1192,10 @@ class _VideoManagerTabState extends State<_VideoManagerTab> {
     final saved = await showDialog<bool>(
       context: context,
       builder: (ctx) => StatefulBuilder(
-        builder: (ctx, setLocal) => AlertDialog(
+        builder: (ctx, setLocal) => WBAlertDialog(
           backgroundColor: const Color(0xFF12121E),
           shape:
-              RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
+              WBSlabShape(borderRadius: BorderRadius.circular(18)),
           title: const Text('Video bearbeiten',
               style: TextStyle(color: Colors.white, fontSize: 16)),
           content: SingleChildScrollView(
@@ -1260,13 +1260,13 @@ class _VideoManagerTabState extends State<_VideoManagerTab> {
                     labelStyle: const TextStyle(color: Colors.white54),
                     filled: true,
                     fillColor: Colors.white.withValues(alpha: 0.05),
-                    border: OutlineInputBorder(
+                    border: WBInsetBorder(
                         borderRadius: BorderRadius.circular(10),
                         borderSide: const BorderSide(color: Colors.white12)),
-                    enabledBorder: OutlineInputBorder(
+                    enabledBorder: WBInsetBorder(
                         borderRadius: BorderRadius.circular(10),
                         borderSide: const BorderSide(color: Colors.white12)),
-                    focusedBorder: OutlineInputBorder(
+                    focusedBorder: WBInsetBorder(
                         borderRadius: BorderRadius.circular(10),
                         borderSide: BorderSide(color: widget.accent)),
                   ),
@@ -1314,7 +1314,7 @@ class _VideoManagerTabState extends State<_VideoManagerTab> {
                             color: Colors.white38, fontSize: 11),
                         filled: true,
                         fillColor: Colors.white.withValues(alpha: 0.05),
-                        border: OutlineInputBorder(
+                        border: WBInsetBorder(
                             borderRadius: BorderRadius.circular(10),
                             borderSide:
                                 const BorderSide(color: Colors.white12)),
@@ -1691,7 +1691,7 @@ class _VideoManagerTabState extends State<_VideoManagerTab> {
   Future<void> _batch(String action) async {
     final confirmed = await showDialog<bool>(
       context: context,
-      builder: (ctx) => AlertDialog(
+      builder: (ctx) => WBAlertDialog(
         backgroundColor: const Color(0xFF12121E),
         title: Text(
             action == 'confirm'
@@ -1747,7 +1747,7 @@ class _VideoManagerTabState extends State<_VideoManagerTab> {
       context: context,
       isScrollControlled: true,
       backgroundColor: const Color(0xFF12121E),
-      shape: const RoundedRectangleBorder(
+      shape: const WBSlabShape(
           borderRadius: BorderRadius.vertical(top: Radius.circular(20))),
       builder: (_) => _VideoSuggestionsSheet(
         accent: widget.accent,
@@ -1954,9 +1954,9 @@ class _AddVideoDialogState extends State<_AddVideoDialog> {
 
   @override
   Widget build(BuildContext context) {
-    return AlertDialog(
+    return WBAlertDialog(
       backgroundColor: const Color(0xFF12121E),
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+      shape: WBSlabShape(borderRadius: BorderRadius.circular(20)),
       title: Row(children: [
         Icon(Icons.add_circle_outline_rounded, color: widget.accent, size: 18),
         const SizedBox(width: 8),
@@ -2016,7 +2016,7 @@ class _AddVideoDialogState extends State<_AddVideoDialog> {
           hintStyle: const TextStyle(color: Colors.white24, fontSize: 12),
           filled: true,
           fillColor: Colors.white.withValues(alpha: 0.05),
-          border: OutlineInputBorder(
+          border: WBInsetBorder(
             borderRadius: BorderRadius.circular(10),
             borderSide: const BorderSide(color: Colors.white12),
           ),
@@ -2182,7 +2182,7 @@ class _AddVideoDialogState extends State<_AddVideoDialog> {
             hintStyle: const TextStyle(color: Colors.white24),
             filled: true,
             fillColor: Colors.white.withValues(alpha: 0.05),
-            border: OutlineInputBorder(
+            border: WBInsetBorder(
               borderRadius: BorderRadius.circular(10),
               borderSide: const BorderSide(color: Colors.white12),
             ),
@@ -2527,7 +2527,7 @@ class _ArticleWorkshopSheetState extends State<_ArticleWorkshopSheet> {
         labelStyle: const TextStyle(color: Colors.white54, fontSize: 12),
         filled: true,
         fillColor: Colors.white.withValues(alpha: 0.05),
-        border: OutlineInputBorder(
+        border: WBInsetBorder(
             borderRadius: BorderRadius.circular(10),
             borderSide: BorderSide.none),
         isDense: true,

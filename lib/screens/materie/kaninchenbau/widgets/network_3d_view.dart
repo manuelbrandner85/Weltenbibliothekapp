@@ -5,6 +5,7 @@
 /// Reine Custom-Painter-Implementierung — kein 3D-Plugin nötig.
 library;
 
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:async';
 import 'dart:math' as math;
 import 'dart:ui' as ui;
@@ -128,7 +129,7 @@ class _Network3DViewState extends State<Network3DView>
       );
     }
 
-    return Scaffold(
+    return WBScaffold(world: WBWorld.materie, 
       backgroundColor: KbDesign.voidBlack,
       body: SafeArea(
         child: Stack(
@@ -189,7 +190,7 @@ class _Network3DViewState extends State<Network3DView>
                   Container(
                     padding:
                         const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-                    decoration: BoxDecoration(
+                    decoration: WBBoxDecoration(world: WBWorld.materie, 
                       borderRadius: BorderRadius.circular(6),
                       color: Colors.white.withValues(alpha: 0.06),
                     ),
@@ -213,7 +214,7 @@ class _Network3DViewState extends State<Network3DView>
                 child: Container(
                   padding:
                       const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
-                  decoration: BoxDecoration(
+                  decoration: WBBoxDecoration(world: WBWorld.materie, 
                     borderRadius: BorderRadius.circular(20),
                     color: Colors.black.withValues(alpha: 0.5),
                     border: Border.all(

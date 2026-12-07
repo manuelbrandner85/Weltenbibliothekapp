@@ -261,7 +261,7 @@ class _MoonJournalScreenState extends State<MoonJournalScreen>
           // ── Nebel-Gradient ──
           Positioned.fill(
             child: DecoratedBox(
-              decoration: BoxDecoration(
+              decoration: WBBoxDecoration(world: WBWorld.energie, 
                 gradient: RadialGradient(
                   center: const Alignment(-0.4, -0.6),
                   radius: 0.8,
@@ -610,7 +610,7 @@ class _MoonJournalScreenState extends State<MoonJournalScreen>
                 foregroundColor: Colors.white,
                 disabledBackgroundColor: _accent.withValues(alpha: 0.3),
                 padding: const EdgeInsets.symmetric(vertical: 13),
-                shape: RoundedRectangleBorder(
+                shape: WBSlabShape(
                   borderRadius: BorderRadius.circular(12),
                 ),
                 elevation: 0,
@@ -651,7 +651,7 @@ class _MoonJournalScreenState extends State<MoonJournalScreen>
         const Spacer(),
         Container(
           padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
-          decoration: BoxDecoration(
+          decoration: WBBoxDecoration(world: WBWorld.energie, 
             color: _accent.withValues(alpha: 0.2),
             borderRadius: BorderRadius.circular(10),
           ),
@@ -1096,7 +1096,7 @@ class _EntryCard extends StatelessWidget {
       background: Container(
         alignment: Alignment.centerRight,
         padding: const EdgeInsets.only(right: 20),
-        decoration: BoxDecoration(
+        decoration: WBBoxDecoration(world: WBWorld.energie, 
           color: Colors.red.withValues(alpha: 0.2),
           borderRadius: BorderRadius.circular(14),
         ),

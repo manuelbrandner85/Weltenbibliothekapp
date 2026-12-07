@@ -1,6 +1,7 @@
 // 🚪 WEB LOGOUT BUTTON
 // Nur auf Web sichtbar. Löscht SharedPreferences und kehrt zum Login zurück.
 
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -13,9 +14,9 @@ class WebLogoutButton extends StatelessWidget {
   Future<void> _logout(BuildContext context) async {
     final confirm = await showDialog<bool>(
       context: context,
-      builder: (ctx) => AlertDialog(
+      builder: (ctx) => WBAlertDialog(
         backgroundColor: const Color(0xFF141414),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+        shape: WBSlabShape(borderRadius: BorderRadius.circular(16)),
         title: const Text('Ausloggen?',
             style: TextStyle(color: Colors.white, fontSize: 18)),
         content: const Text(

@@ -6,6 +6,7 @@
 // 🔐 SICHERHEIT: Admin-Passwort wird server-seitig im Worker validiert
 // (env.ROOT_ADMIN_PASSWORD). KEIN hardcoded Passwort im Client mehr.
 
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:convert';
 
 import 'package:flutter/foundation.dart' show kIsWeb, kDebugMode, debugPrint;
@@ -345,7 +346,7 @@ class _WebLoginScreenState extends State<WebLoginScreen>
   Widget build(BuildContext context) {
     assert(kIsWeb, 'WebLoginScreen ist nur für Web.');
 
-    return Scaffold(
+    return WBScaffold(
       backgroundColor: _bg(context),
       body: Center(
         child: SingleChildScrollView(
@@ -382,7 +383,7 @@ class _WebLoginScreenState extends State<WebLoginScreen>
                 const SizedBox(height: 48),
                 Container(
                   padding: const EdgeInsets.all(28),
-                  decoration: BoxDecoration(
+                  decoration: WBBoxDecoration(
                     color: _surface,
                     borderRadius: BorderRadius.circular(16),
                     border: Border.all(color: _border),
@@ -463,7 +464,7 @@ class _WebLoginScreenState extends State<WebLoginScreen>
                       if (_errorMessage != null) ...[
                         Container(
                           padding: const EdgeInsets.all(12),
-                          decoration: BoxDecoration(
+                          decoration: WBBoxDecoration(
                             color: Colors.red.withValues(alpha: 0.08),
                             borderRadius: BorderRadius.circular(8),
                             border: Border.all(
@@ -492,7 +493,7 @@ class _WebLoginScreenState extends State<WebLoginScreen>
                       if (_successMessage != null) ...[
                         Container(
                           padding: const EdgeInsets.all(12),
-                          decoration: BoxDecoration(
+                          decoration: WBBoxDecoration(
                             color: Colors.green.withValues(alpha: 0.08),
                             borderRadius: BorderRadius.circular(8),
                             border: Border.all(
@@ -540,7 +541,7 @@ class _WebLoginScreenState extends State<WebLoginScreen>
                                 foregroundColor: Colors.black,
                                 padding:
                                     const EdgeInsets.symmetric(vertical: 14),
-                                shape: RoundedRectangleBorder(
+                                shape: WBSlabShape(
                                     borderRadius: BorderRadius.circular(10)),
                                 elevation: 0,
                               ),
@@ -560,7 +561,7 @@ class _WebLoginScreenState extends State<WebLoginScreen>
                                       const BorderSide(color: _gold, width: 1),
                                   padding:
                                       const EdgeInsets.symmetric(vertical: 14),
-                                  shape: RoundedRectangleBorder(
+                                  shape: WBSlabShape(
                                       borderRadius: BorderRadius.circular(10)),
                                 ),
                                 child: const Text(
@@ -625,15 +626,15 @@ class _WebLoginScreenState extends State<WebLoginScreen>
           fillColor: const Color(0xFF1E1E1E),
           contentPadding:
               const EdgeInsets.symmetric(vertical: 14, horizontal: 16),
-          border: OutlineInputBorder(
+          border: WBInsetBorder(
             borderRadius: BorderRadius.circular(10),
             borderSide: const BorderSide(color: Color(0xFF2A2A2A)),
           ),
-          enabledBorder: OutlineInputBorder(
+          enabledBorder: WBInsetBorder(
             borderRadius: BorderRadius.circular(10),
             borderSide: const BorderSide(color: Color(0xFF2A2A2A)),
           ),
-          focusedBorder: OutlineInputBorder(
+          focusedBorder: WBInsetBorder(
             borderRadius: BorderRadius.circular(10),
             borderSide: const BorderSide(color: _gold, width: 1.5),
           ),

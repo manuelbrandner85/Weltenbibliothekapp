@@ -1,3 +1,4 @@
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -43,7 +44,7 @@ class _EnhancedSourceCardState extends State<EnhancedSourceCard> {
     return Card(
       margin: const EdgeInsets.symmetric(vertical: 8, horizontal: 16),
       elevation: 3,
-      shape: RoundedRectangleBorder(
+      shape: WBSlabShape(
         borderRadius: BorderRadius.circular(12),
       ),
       child: Padding(
@@ -95,7 +96,7 @@ class _EnhancedSourceCardState extends State<EnhancedSourceCard> {
                 Container(
                   padding:
                       const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-                  decoration: BoxDecoration(
+                  decoration: WBBoxDecoration(
                     color: _getCategoryColor(category)
                         .withAlpha((0.2 * 255).round()),
                     borderRadius: BorderRadius.circular(12),

@@ -115,7 +115,7 @@ class _MentorTourScreenState extends State<MentorTourScreen>
                 builder: (_, __) {
                   final t = _bgCtrl.value;
                   return DecoratedBox(
-                    decoration: BoxDecoration(
+                    decoration: WBBoxDecoration(
                       gradient: RadialGradient(
                         center: Alignment(
                           -0.3 + 0.6 * t,
@@ -241,7 +241,7 @@ class _MentorTourScreenState extends State<MentorTourScreen>
               style: ElevatedButton.styleFrom(
                 backgroundColor: const Color(0xFFC9A84C),
                 foregroundColor: Colors.black,
-                shape: RoundedRectangleBorder(
+                shape: WBSlabShape(
                   borderRadius: BorderRadius.circular(14),
                 ),
                 elevation: 10,

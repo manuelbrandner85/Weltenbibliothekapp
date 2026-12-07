@@ -105,7 +105,7 @@ class _VorhangCommunityTabState extends State<VorhangCommunityTab> {
       context: context,
       isScrollControlled: true,
       backgroundColor: _surface,
-      shape: const RoundedRectangleBorder(
+      shape: const WBSlabShape(
           borderRadius: BorderRadius.vertical(top: Radius.circular(20))),
       builder: (ctx) => Padding(
         padding: EdgeInsets.only(
@@ -135,7 +135,7 @@ class _VorhangCommunityTabState extends State<VorhangCommunityTab> {
                     TextStyle(color: Colors.white.withValues(alpha: 0.4)),
                 filled: true,
                 fillColor: const Color(0xFF1A1500),
-                border: OutlineInputBorder(
+                border: WBInsetBorder(
                   borderRadius: BorderRadius.circular(12),
                   borderSide: BorderSide.none,
                 ),
@@ -148,7 +148,7 @@ class _VorhangCommunityTabState extends State<VorhangCommunityTab> {
                 style: ElevatedButton.styleFrom(
                   backgroundColor: _gold,
                   foregroundColor: Colors.black,
-                  shape: RoundedRectangleBorder(
+                  shape: WBSlabShape(
                       borderRadius: BorderRadius.circular(12)),
                 ),
                 onPressed: () async {
@@ -209,7 +209,7 @@ class _VorhangCommunityTabState extends State<VorhangCommunityTab> {
     return WBScaffold(
       world: WBWorld.vorhang,
       backgroundColor: _bg,
-      appBar: AppBar(
+      appBar: AppBar(flexibleSpace: const WBAppBarWall(world: WBWorld.vorhang), 
         backgroundColor: _surface,
         elevation: 0,
         title: const Text('Beiträge',

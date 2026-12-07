@@ -33,7 +33,7 @@ class UserQuickProfileSheet {
     return showModalBottomSheet(
       context: context,
       backgroundColor: const Color(0xFF0D0D1A),
-      shape: const RoundedRectangleBorder(
+      shape: const WBSlabShape(
         borderRadius: BorderRadius.vertical(top: Radius.circular(22)),
       ),
       builder: (_) => _QuickProfileContent(
@@ -228,7 +228,7 @@ class _QuickProfileContentState extends State<_QuickProfileContent> {
           Container(
             width: 38,
             height: 4,
-            decoration: BoxDecoration(
+            decoration: WBBoxDecoration(
               color: Colors.white.withValues(alpha: 0.25),
               borderRadius: BorderRadius.circular(2),
             ),
@@ -338,7 +338,7 @@ class _QuickProfileContentState extends State<_QuickProfileContent> {
                   backgroundColor: widget.accent,
                   foregroundColor: Colors.black,
                   padding: const EdgeInsets.symmetric(vertical: 12),
-                  shape: RoundedRectangleBorder(
+                  shape: WBSlabShape(
                     borderRadius: BorderRadius.circular(12),
                   ),
                 ),
@@ -360,7 +360,7 @@ class _QuickProfileContentState extends State<_QuickProfileContent> {
                   foregroundColor: widget.accent,
                   side: BorderSide(color: widget.accent.withValues(alpha: 0.5)),
                   padding: const EdgeInsets.symmetric(vertical: 12),
-                  shape: RoundedRectangleBorder(
+                  shape: WBSlabShape(
                     borderRadius: BorderRadius.circular(12),
                   ),
                 ),

@@ -634,7 +634,7 @@ class _GodModeTabState extends State<_GodModeTab>
       context: context,
       isScrollControlled: true,
       backgroundColor: const Color(0xFF12121E),
-      shape: const RoundedRectangleBorder(
+      shape: const WBSlabShape(
         borderRadius: BorderRadius.vertical(top: Radius.circular(18)),
       ),
       builder: (ctx) => DraggableScrollableSheet(
@@ -702,7 +702,7 @@ class _GodModeTabState extends State<_GodModeTab>
       context: context,
       isScrollControlled: true,
       backgroundColor: const Color(0xFF12121E),
-      shape: const RoundedRectangleBorder(
+      shape: const WBSlabShape(
         borderRadius: BorderRadius.vertical(top: Radius.circular(18)),
       ),
       builder: (ctx) => Padding(
@@ -838,7 +838,7 @@ class _GodModeTabState extends State<_GodModeTab>
       context: context,
       isScrollControlled: true,
       backgroundColor: const Color(0xFF12121E),
-      shape: const RoundedRectangleBorder(
+      shape: const WBSlabShape(
         borderRadius: BorderRadius.vertical(top: Radius.circular(18)),
       ),
       builder: (ctx) => DraggableScrollableSheet(
@@ -967,7 +967,7 @@ class _GodModeTabState extends State<_GodModeTab>
         hintStyle: const TextStyle(color: Colors.white30, fontSize: 12),
         filled: true,
         fillColor: Colors.white.withValues(alpha: 0.05),
-        border: OutlineInputBorder(
+        border: WBInsetBorder(
           borderRadius: BorderRadius.circular(10),
           borderSide: BorderSide.none,
         ),
@@ -991,7 +991,7 @@ class _GodModeTabState extends State<_GodModeTab>
       context: context,
       isScrollControlled: true,
       backgroundColor: const Color(0xFF12121E),
-      shape: const RoundedRectangleBorder(
+      shape: const WBSlabShape(
         borderRadius: BorderRadius.vertical(top: Radius.circular(18)),
       ),
       builder: (ctx) => DraggableScrollableSheet(
@@ -1075,7 +1075,7 @@ class _GodModeTabState extends State<_GodModeTab>
   Future<bool?> _confirmDuplicate(BuildContext ctx, GodModeRequest dup) {
     return showDialog<bool>(
       context: ctx,
-      builder: (dctx) => AlertDialog(
+      builder: (dctx) => WBAlertDialog(
         backgroundColor: const Color(0xFF14141F),
         title: const Text('Aehnlicher Auftrag laeuft',
             style: TextStyle(color: Colors.white, fontSize: 16)),
@@ -1169,7 +1169,7 @@ class _GodModeTabState extends State<_GodModeTab>
         ),
         Container(
           padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-          decoration: BoxDecoration(
+          decoration: WBBoxDecoration(
             color: _a.withValues(alpha: 0.25),
             borderRadius: BorderRadius.circular(20),
           ),
@@ -1406,7 +1406,7 @@ class _GodModeTabState extends State<_GodModeTab>
                 fillColor: Colors.white.withValues(alpha: 0.05),
                 contentPadding:
                     const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
-                border: OutlineInputBorder(
+                border: WBInsetBorder(
                     borderRadius: BorderRadius.circular(22),
                     borderSide: BorderSide.none),
               ),
@@ -1577,7 +1577,7 @@ class _GodModeTabState extends State<_GodModeTab>
             style: OutlinedButton.styleFrom(
               padding: const EdgeInsets.symmetric(vertical: 12),
               side: BorderSide(color: _a.withValues(alpha: 0.6)),
-              shape: RoundedRectangleBorder(
+              shape: WBSlabShape(
                   borderRadius: BorderRadius.circular(12)),
             ),
           ),
@@ -1726,7 +1726,7 @@ class _GodModeTabState extends State<_GodModeTab>
             children: _learnedFromLast.map((t) {
               return Container(
                 padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 4),
-                decoration: BoxDecoration(
+                decoration: WBBoxDecoration(
                   color: Colors.tealAccent.withValues(alpha: 0.12),
                   borderRadius: BorderRadius.circular(8),
                 ),
@@ -1943,7 +1943,7 @@ class _GodModeTabState extends State<_GodModeTab>
                 foregroundColor: Colors.white38,
                 side: const BorderSide(color: Colors.white12),
                 padding: const EdgeInsets.symmetric(vertical: 9),
-                shape: RoundedRectangleBorder(
+                shape: WBSlabShape(
                     borderRadius: BorderRadius.circular(10)),
               ),
             ),
@@ -1958,7 +1958,7 @@ class _GodModeTabState extends State<_GodModeTab>
                 backgroundColor: _a.withValues(alpha: 0.25),
                 foregroundColor: _ab,
                 padding: const EdgeInsets.symmetric(vertical: 9),
-                shape: RoundedRectangleBorder(
+                shape: WBSlabShape(
                     borderRadius: BorderRadius.circular(10)),
               ),
             ),
@@ -2140,7 +2140,7 @@ class _GodModeTabState extends State<_GodModeTab>
     final ctrl = TextEditingController(text: t.label);
     final newLabel = await showDialog<String>(
       context: context,
-      builder: (ctx) => AlertDialog(
+      builder: (ctx) => WBAlertDialog(
         backgroundColor: const Color(0xFF1A1A2E),
         title: const Text('Bereich umbenennen',
             style: TextStyle(color: Colors.white, fontSize: 16)),
@@ -2180,7 +2180,7 @@ class _GodModeTabState extends State<_GodModeTab>
     final target = await showModalBottomSheet<GodModeTopic>(
       context: context,
       backgroundColor: const Color(0xFF12121E),
-      shape: const RoundedRectangleBorder(
+      shape: const WBSlabShape(
         borderRadius: BorderRadius.vertical(top: Radius.circular(18)),
       ),
       builder: (ctx) => SafeArea(
@@ -2707,7 +2707,7 @@ class _GodModeTabState extends State<_GodModeTab>
       context: context,
       isScrollControlled: true,
       backgroundColor: const Color(0xFF12121E),
-      shape: const RoundedRectangleBorder(
+      shape: const WBSlabShape(
         borderRadius: BorderRadius.vertical(top: Radius.circular(18)),
       ),
       builder: (ctx) => DraggableScrollableSheet(
@@ -2797,7 +2797,7 @@ class _GodModeTabState extends State<_GodModeTab>
   Future<void> _confirmClearDone() async {
     final ok = await showDialog<bool>(
       context: context,
-      builder: (_) => AlertDialog(
+      builder: (_) => WBAlertDialog(
         backgroundColor: const Color(0xFF1A1A2E),
         title: const Text('Erledigte loeschen?',
             style: TextStyle(color: Colors.white, fontSize: 15)),
@@ -2833,7 +2833,7 @@ class _GodModeTabState extends State<_GodModeTab>
   Future<void> _deleteRequest(GodModeRequest r) async {
     final ok = await showDialog<bool>(
       context: context,
-      builder: (_) => AlertDialog(
+      builder: (_) => WBAlertDialog(
         backgroundColor: const Color(0xFF1A1A2E),
         title: const Text('Eintrag loeschen?',
             style: TextStyle(color: Colors.white, fontSize: 15)),
@@ -2904,7 +2904,7 @@ class _GodModeTabState extends State<_GodModeTab>
             const SizedBox(width: 8),
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-              decoration: BoxDecoration(
+              decoration: WBBoxDecoration(
                 color: st.color.withValues(alpha: 0.18),
                 borderRadius: BorderRadius.circular(8),
               ),
@@ -2938,7 +2938,7 @@ class _GodModeTabState extends State<_GodModeTab>
             const SizedBox(height: 6),
             Container(
               padding: const EdgeInsets.all(8),
-              decoration: BoxDecoration(
+              decoration: WBBoxDecoration(
                 color: Colors.red.withValues(alpha: 0.08),
                 borderRadius: BorderRadius.circular(8),
               ),
@@ -3065,7 +3065,7 @@ class _GodModeTabState extends State<_GodModeTab>
       context: context,
       isScrollControlled: true,
       backgroundColor: const Color(0xFF12121E),
-      shape: const RoundedRectangleBorder(
+      shape: const WBSlabShape(
         borderRadius: BorderRadius.vertical(top: Radius.circular(18)),
       ),
       builder: (ctx) => DraggableScrollableSheet(
@@ -3081,7 +3081,7 @@ class _GodModeTabState extends State<_GodModeTab>
                 width: 38,
                 height: 4,
                 margin: const EdgeInsets.only(bottom: 14),
-                decoration: BoxDecoration(
+                decoration: WBBoxDecoration(
                     color: Colors.white24,
                     borderRadius: BorderRadius.circular(2)),
               ),
@@ -3097,7 +3097,7 @@ class _GodModeTabState extends State<_GodModeTab>
               const SizedBox(width: 8),
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 4),
-                decoration: BoxDecoration(
+                decoration: WBBoxDecoration(
                   color: st.color.withValues(alpha: 0.18),
                   borderRadius: BorderRadius.circular(8),
                 ),
@@ -3349,7 +3349,7 @@ class _GodModeTabState extends State<_GodModeTab>
         borderRadius: BorderRadius.circular(8),
         child: Container(
           padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-          decoration: BoxDecoration(
+          decoration: WBBoxDecoration(
             color: _a.withValues(alpha: 0.14),
             borderRadius: BorderRadius.circular(8),
           ),
@@ -3417,13 +3417,13 @@ class _GodModeTabState extends State<_GodModeTab>
         hintStyle: const TextStyle(color: Colors.white24, fontSize: 12.5),
         filled: true,
         fillColor: Colors.white.withValues(alpha: 0.05),
-        border: OutlineInputBorder(
+        border: WBInsetBorder(
             borderRadius: BorderRadius.circular(10),
             borderSide: const BorderSide(color: Colors.white12)),
-        enabledBorder: OutlineInputBorder(
+        enabledBorder: WBInsetBorder(
             borderRadius: BorderRadius.circular(10),
             borderSide: const BorderSide(color: Colors.white12)),
-        focusedBorder: OutlineInputBorder(
+        focusedBorder: WBInsetBorder(
             borderRadius: BorderRadius.circular(10),
             borderSide: BorderSide(color: _ab)),
       );

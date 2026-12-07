@@ -5,6 +5,7 @@
 // Kommentar-Button der ein Bottom-Sheet mit Kommentaren oeffnet.
 // Wiederverwendbar in allen 4 Welten.
 
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:flutter/material.dart';
 
 import '../models/community_post.dart';
@@ -63,7 +64,7 @@ class _CommunityActionsBarState extends State<CommunityActionsBar> {
       context: context,
       backgroundColor: const Color(0xFF12121E),
       isScrollControlled: true,
-      shape: const RoundedRectangleBorder(
+      shape: const WBSlabShape(
         borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
       ),
       builder: (_) => _CommentSheet(
@@ -213,7 +214,7 @@ class _CommentSheetState extends State<_CommentSheet> {
             Container(
               width: 40,
               height: 4,
-              decoration: BoxDecoration(
+              decoration: WBBoxDecoration(
                 color: Colors.white24,
                 borderRadius: BorderRadius.circular(2),
               ),
@@ -280,7 +281,7 @@ class _CommentSheetState extends State<_CommentSheet> {
                         hintStyle: const TextStyle(color: Colors.white38),
                         filled: true,
                         fillColor: Colors.white.withValues(alpha: 0.06),
-                        border: OutlineInputBorder(
+                        border: WBInsetBorder(
                           borderRadius: BorderRadius.circular(24),
                           borderSide: BorderSide.none,
                         ),

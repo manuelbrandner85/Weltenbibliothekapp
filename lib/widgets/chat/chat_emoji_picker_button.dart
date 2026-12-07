@@ -1,3 +1,4 @@
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:flutter/material.dart';
 
 /// Kleiner Emoji-Picker-Button fürs Chat-Input.
@@ -30,7 +31,7 @@ class ChatEmojiPickerButton extends StatelessWidget {
         final emoji = await showModalBottomSheet<String>(
           context: context,
           backgroundColor: const Color(0xFF13132A),
-          shape: const RoundedRectangleBorder(
+          shape: const WBSlabShape(
             borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
           ),
           builder: (_) => const _ChatEmojiSheet(),
@@ -312,7 +313,7 @@ class _ChatEmojiSheetState extends State<_ChatEmojiSheet> {
               height: 4,
               width: 40,
               margin: const EdgeInsets.only(bottom: 12),
-              decoration: BoxDecoration(
+              decoration: WBBoxDecoration(
                 color: Colors.white24,
                 borderRadius: BorderRadius.circular(2),
               ),

@@ -4,6 +4,7 @@
 /// User gibt Username ein → Worker prüft 25 Plattformen parallel via HEAD-Requests.
 library;
 
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -113,7 +114,7 @@ class _SherlockCardState extends State<SherlockCard> {
             children: [
               Expanded(
                 child: Container(
-                  decoration: BoxDecoration(
+                  decoration: WBBoxDecoration(world: WBWorld.materie, 
                     borderRadius: BorderRadius.circular(10),
                     color: Colors.white.withValues(alpha: 0.05),
                     border: Border.all(
@@ -144,7 +145,7 @@ class _SherlockCardState extends State<SherlockCard> {
                   foregroundColor: Colors.black,
                   padding:
                       const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
-                  shape: RoundedRectangleBorder(
+                  shape: WBSlabShape(
                     borderRadius: BorderRadius.circular(10),
                   ),
                 ),
@@ -207,7 +208,7 @@ class _SherlockCardState extends State<SherlockCard> {
       borderRadius: BorderRadius.circular(8),
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-        decoration: BoxDecoration(
+        decoration: WBBoxDecoration(world: WBWorld.materie, 
           borderRadius: BorderRadius.circular(8),
           color: const Color(0xFF4DD0E1).withValues(alpha: 0.12),
           border: Border.all(

@@ -1,6 +1,7 @@
 /// 🏢 FIRMEN-REGISTER — OpenCorporates (200M) + GLEIF LEI (100% kostenlos)
 library;
 
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -100,7 +101,7 @@ class CompaniesCard extends StatelessWidget {
         borderRadius: BorderRadius.circular(10),
         child: Container(
           padding: const EdgeInsets.all(12),
-          decoration: BoxDecoration(
+          decoration: WBBoxDecoration(world: WBWorld.materie, 
             color: Colors.white.withValues(alpha: 0.03),
             borderRadius: BorderRadius.circular(10),
             border: Border.all(color: _accent.withValues(alpha: 0.2)),
@@ -125,7 +126,7 @@ class CompaniesCard extends StatelessWidget {
                 Container(
                   padding:
                       const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
-                  decoration: BoxDecoration(
+                  decoration: WBBoxDecoration(world: WBWorld.materie, 
                     color: statusColor.withValues(alpha: 0.14),
                     borderRadius: BorderRadius.circular(4),
                   ),
@@ -154,7 +155,7 @@ class CompaniesCard extends StatelessWidget {
 
   Widget _sourceBadge(String source) => Container(
         padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 2),
-        decoration: BoxDecoration(
+        decoration: WBBoxDecoration(world: WBWorld.materie, 
           color: _accent.withValues(alpha: 0.2),
           borderRadius: BorderRadius.circular(4),
         ),
@@ -168,7 +169,7 @@ class CompaniesCard extends StatelessWidget {
 
   Widget _chip(String label, Color color) => Container(
         padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 2),
-        decoration: BoxDecoration(
+        decoration: WBBoxDecoration(world: WBWorld.materie, 
           color: color.withValues(alpha: 0.12),
           borderRadius: BorderRadius.circular(4),
         ),

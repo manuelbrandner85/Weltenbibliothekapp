@@ -1,3 +1,4 @@
+import 'package:weltenbibliothek/widgets/wb/wb_photo_tile.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -215,7 +216,8 @@ class _UrsprungHomeTabState extends State<UrsprungHomeTab> {
         Positioned.fill(
           child: WbAdaptiveBackdrop(
             fallbackImage: 'assets/backdrops/world_ursprung.webp',
-            videoAsset: 'assets/videos/world_ursprung_loop.mp4',
+            remoteStill: 'assets/worlds/wt_ursprung.webp',
+            videoAsset: 'assets/worlds/wt_load_ursprung.mp4',
             overlayColor: _bgDeep.withValues(alpha: 0.5),
           ),
         ),
@@ -307,6 +309,7 @@ class _UrsprungHomeTabState extends State<UrsprungHomeTab> {
                 const SizedBox(height: 12),
                 _buildToolCard(
                   context: context,
+                  photo: 'beitraege',
                   emoji: '📝',
                   title: 'Beiträge',
                   subtitle: 'Community-Feed - Erfahrungen teilen & lesen.',
@@ -325,6 +328,7 @@ class _UrsprungHomeTabState extends State<UrsprungHomeTab> {
                 const SizedBox(height: 12),
                 _buildToolCard(
                   context: context,
+                  photo: 'gateway',
                   emoji: '🚪',
                   title: 'Gateway-Kammer',
                   subtitle: 'Hemi-Sync Meditation · F10/F12/F15/F21',
@@ -333,6 +337,7 @@ class _UrsprungHomeTabState extends State<UrsprungHomeTab> {
                 const SizedBox(height: 10),
                 _buildToolCard(
                   context: context,
+                  photo: 'frequenz',
                   emoji: '🎵',
                   title: 'Frequenz-Generator',
                   subtitle: '1–40 Hz Slider · 7 Presets (Schumann 7.83 Hz)',
@@ -341,6 +346,7 @@ class _UrsprungHomeTabState extends State<UrsprungHomeTab> {
                 const SizedBox(height: 10),
                 _buildToolCard(
                   context: context,
+                  photo: 'atem',
                   emoji: '🌬️',
                   title: 'Atemmeister',
                   subtitle: 'Resonant Tuning · Coherent · Energy · Click-Out',
@@ -349,6 +355,7 @@ class _UrsprungHomeTabState extends State<UrsprungHomeTab> {
                 const SizedBox(height: 10),
                 _buildToolCard(
                   context: context,
+                  photo: 'co2',
                   emoji: '🫁',
                   title: 'CO2-Toleranz-Timer',
                   subtitle: 'Atemhalte-Training · Bestzeit · Verlauf',
@@ -357,6 +364,7 @@ class _UrsprungHomeTabState extends State<UrsprungHomeTab> {
                 const SizedBox(height: 10),
                 _buildToolCard(
                   context: context,
+                  photo: 'realitaet',
                   emoji: '🏗️',
                   title: 'Realitäts-Architekt',
                   subtitle: '6-Schritt Patterning · CIA McDonnell-Protokoll',
@@ -365,6 +373,7 @@ class _UrsprungHomeTabState extends State<UrsprungHomeTab> {
                 const SizedBox(height: 10),
                 _buildToolCard(
                   context: context,
+                  photo: 'rv',
                   emoji: '👁️',
                   title: 'RV Trainer',
                   subtitle: '50 Targets · CRV 3-Stage · Ingo Swann',
@@ -373,6 +382,7 @@ class _UrsprungHomeTabState extends State<UrsprungHomeTab> {
                 const SizedBox(height: 10),
                 _buildToolCard(
                   context: context,
+                  photo: 'quanten',
                   emoji: '⚛️',
                   title: 'Quantenphysik-Simulator',
                   subtitle:
@@ -394,6 +404,7 @@ class _UrsprungHomeTabState extends State<UrsprungHomeTab> {
                     children: [
                       _buildToolCard(
                         context: context,
+                        photo: 'livestream',
                         emoji: '🎙️',
                         title: 'Livestream',
                         subtitle: 'Live-Chat & Sprachraeume',
@@ -402,6 +413,7 @@ class _UrsprungHomeTabState extends State<UrsprungHomeTab> {
                       const SizedBox(height: 10),
                       _buildToolCard(
                         context: context,
+                        photo: 'arten',
                         emoji: '🐾',
                         title: 'Artenvielfalt',
                         subtitle: 'Biodiversität weltweit · GBIF Live-Daten',
@@ -410,6 +422,7 @@ class _UrsprungHomeTabState extends State<UrsprungHomeTab> {
                       const SizedBox(height: 10),
                       _buildToolCard(
                         context: context,
+                        photo: 'sterne',
                         emoji: '✨',
                         title: 'Sternenhimmel heute',
                         subtitle: 'Sichtbare Planeten · Himmelskalender',
@@ -418,6 +431,7 @@ class _UrsprungHomeTabState extends State<UrsprungHomeTab> {
                       const SizedBox(height: 10),
                       _buildToolCard(
                         context: context,
+                        photo: 'natur',
                         emoji: '🌍',
                         title: 'Naturphänomene',
                         subtitle: 'Stürme, Eis, Dürre weltweit · NASA EONET',
@@ -426,6 +440,7 @@ class _UrsprungHomeTabState extends State<UrsprungHomeTab> {
                       const SizedBox(height: 10),
                       _buildToolCard(
                         context: context,
+                        photo: 'sprachen',
                         emoji: '🗣️',
                         title: 'Indigene Sprachen',
                         subtitle: 'Naturvölker & ihr Wissen · Datenbank',
@@ -842,12 +857,14 @@ class _UrsprungHomeTabState extends State<UrsprungHomeTab> {
   // "ÖFFNEN" badge before).
   Widget _buildToolCard({
     required BuildContext context,
+    required String photo,
     required String emoji,
     required String title,
     required String subtitle,
     required WidgetBuilder builder,
   }) {
     return WbActionTile(
+      photo: wbToolPhoto('ursprung_$photo'),
       emoji: emoji,
       title: title,
       subtitle: subtitle,
@@ -1051,7 +1068,7 @@ class _UrsprungHomeTabState extends State<UrsprungHomeTab> {
                         horizontal: 8,
                         vertical: 3,
                       ),
-                      decoration: BoxDecoration(
+                      decoration: WBBoxDecoration(world: WBWorld.ursprung, 
                         color: _cyan.withValues(alpha: 0.2),
                         borderRadius: BorderRadius.circular(4),
                       ),
@@ -1072,7 +1089,7 @@ class _UrsprungHomeTabState extends State<UrsprungHomeTab> {
                           horizontal: 6,
                           vertical: 2,
                         ),
-                        decoration: BoxDecoration(
+                        decoration: WBBoxDecoration(world: WBWorld.ursprung, 
                           gradient: const LinearGradient(
                             colors: [_cyan, _cyanAccent],
                           ),
@@ -1270,7 +1287,7 @@ class _UrsprungHomeTabState extends State<UrsprungHomeTab> {
   Widget _buildCompletionCard() {
     return Container(
       padding: const EdgeInsets.all(20),
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(world: WBWorld.ursprung, 
         borderRadius: BorderRadius.circular(18),
         gradient: const LinearGradient(colors: [_cyan, _cyanAccent]),
       ),

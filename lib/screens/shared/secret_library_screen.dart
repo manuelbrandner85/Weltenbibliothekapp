@@ -73,7 +73,7 @@ class _SecretLibraryScreenState extends State<SecretLibraryScreen>
               final t = _candleCtrl.value;
               return Positioned.fill(
                 child: DecoratedBox(
-                  decoration: BoxDecoration(
+                  decoration: WBBoxDecoration(
                     gradient: RadialGradient(
                       center: const Alignment(0, -0.6),
                       radius: 1.2 + math.sin(t * math.pi * 2) * 0.05,

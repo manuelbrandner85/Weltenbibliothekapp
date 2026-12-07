@@ -1,3 +1,4 @@
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 // OpenClaw v2.0
@@ -321,7 +322,7 @@ class AdvancedSearchDelegate extends SearchDelegate<KnowledgeEntry?> {
       leading: Container(
         width: 40,
         height: 40,
-        decoration: BoxDecoration(
+        decoration: WBBoxDecoration(
           color: _getCategoryColor(entry.category).withValues(alpha: 0.2),
           borderRadius: BorderRadius.circular(8),
         ),
@@ -365,7 +366,7 @@ class AdvancedSearchDelegate extends SearchDelegate<KnowledgeEntry?> {
               const SizedBox(width: 12),
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
-                decoration: BoxDecoration(
+                decoration: WBBoxDecoration(
                   color:
                       _getCategoryColor(entry.category).withValues(alpha: 0.2),
                   borderRadius: BorderRadius.circular(4),
@@ -508,7 +509,7 @@ class AdvancedSearchDelegate extends SearchDelegate<KnowledgeEntry?> {
       builder: (context) {
         return StatefulBuilder(
           builder: (context, setState) {
-            return AlertDialog(
+            return WBAlertDialog(
               title: const Text('Kategorien filtern'),
               content: Column(
                 mainAxisSize: MainAxisSize.min,

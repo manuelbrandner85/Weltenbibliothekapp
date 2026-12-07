@@ -49,7 +49,7 @@ class _TarotDailyDrawScreenState extends State<TarotDailyDrawScreen>
         ],
       ),
       body: Container(
-        decoration: BoxDecoration(
+        decoration: WBBoxDecoration(world: WBWorld.energie, 
           gradient: LinearGradient(
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
@@ -101,7 +101,7 @@ class _TarotDailyDrawScreenState extends State<TarotDailyDrawScreen>
       child: Container(
         width: 300,
         padding: EdgeInsets.all(20),
-        decoration: BoxDecoration(
+        decoration: WBBoxDecoration(world: WBWorld.energie, 
           gradient: LinearGradient(
             colors: [Color(0xFF6A1B9A), Color(0xFF4A148C)],
           ),
@@ -150,7 +150,7 @@ class _TarotDailyDrawScreenState extends State<TarotDailyDrawScreen>
     final readings = _storage.getAllTarotReadings();
     showDialog(
       context: context,
-      builder: (context) => AlertDialog(
+      builder: (context) => WBAlertDialog(
         title: Text('Meine Legungen'),
         content: SizedBox(
           width: double.maxFinite,
@@ -202,7 +202,7 @@ class _TarotDailyDrawScreenState extends State<TarotDailyDrawScreen>
                     fallback: Container(
                       height: 280,
                       margin: EdgeInsets.all(20),
-                      decoration: BoxDecoration(
+                      decoration: WBBoxDecoration(world: WBWorld.energie, 
                         gradient: LinearGradient(
                           colors: [Color(0xFF6A1B9A), Color(0xFF4A148C)],
                         ),
@@ -229,7 +229,7 @@ class _TarotDailyDrawScreenState extends State<TarotDailyDrawScreen>
                     semanticLabel: _drawnCard!['name'] as String,
                     fallback: Container(
                       height: 280,
-                      decoration: BoxDecoration(
+                      decoration: WBBoxDecoration(world: WBWorld.energie, 
                         gradient: LinearGradient(
                           colors: [Color(0xFF6A1B9A), Color(0xFF4A148C)],
                         ),
@@ -266,7 +266,7 @@ class _TarotDailyDrawScreenState extends State<TarotDailyDrawScreen>
             // Bedeutung
             Container(
               padding: EdgeInsets.all(20),
-              decoration: BoxDecoration(
+              decoration: WBBoxDecoration(world: WBWorld.energie, 
                 color: Colors.white.withValues(alpha: 0.05),
                 borderRadius: BorderRadius.circular(16),
               ),
@@ -305,7 +305,7 @@ class _TarotDailyDrawScreenState extends State<TarotDailyDrawScreen>
               style: ElevatedButton.styleFrom(
                 backgroundColor: Color(0xFF6A1B9A),
                 padding: EdgeInsets.symmetric(vertical: 16),
-                shape: RoundedRectangleBorder(
+                shape: WBSlabShape(
                   borderRadius: BorderRadius.circular(12),
                 ),
               ),

@@ -1,3 +1,4 @@
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -81,7 +82,7 @@ class _InAppVideoPlayerState extends State<InAppVideoPlayer> {
     }
 
     return Container(
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(
         color: Colors.black,
         borderRadius: BorderRadius.circular(16),
       ),
@@ -243,7 +244,7 @@ class _InAppVideoPlayerState extends State<InAppVideoPlayer> {
                 Container(
                   padding:
                       const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-                  decoration: BoxDecoration(
+                  decoration: WBBoxDecoration(
                     color: Colors.black87,
                     borderRadius: BorderRadius.circular(8),
                   ),
@@ -333,7 +334,7 @@ class FullscreenVideoPlayer extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.black,
-      appBar: AppBar(
+      appBar: AppBar(flexibleSpace: const WBAppBarWall(), 
         backgroundColor: Colors.black,
         title: Text(title),
         leading: IconButton(

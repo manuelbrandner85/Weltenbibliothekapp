@@ -72,7 +72,7 @@ class _FamilyTreeScreenState extends State<FamilyTreeScreen> {
       context: context,
       isScrollControlled: true,
       backgroundColor: _surface,
-      shape: const RoundedRectangleBorder(
+      shape: const WBSlabShape(
         borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
       ),
       builder: (_) => _MemberEditSheet(
@@ -125,7 +125,7 @@ class _FamilyTreeScreenState extends State<FamilyTreeScreen> {
               children: [
                 Container(
                   padding: const EdgeInsets.all(14),
-                  decoration: BoxDecoration(
+                  decoration: WBBoxDecoration(world: WBWorld.energie, 
                     gradient: LinearGradient(
                         colors: [_accent.withValues(alpha: 0.4), _surface]),
                     borderRadius: BorderRadius.circular(14),
@@ -182,7 +182,7 @@ class _FamilyTreeScreenState extends State<FamilyTreeScreen> {
                 const SizedBox(height: 24),
                 Container(
                   padding: const EdgeInsets.all(12),
-                  decoration: BoxDecoration(
+                  decoration: WBBoxDecoration(world: WBWorld.energie, 
                     color: Colors.white.withValues(alpha: 0.04),
                     borderRadius: BorderRadius.circular(10),
                   ),
@@ -334,7 +334,7 @@ class _MemberEditSheetState extends State<_MemberEditSheet> {
               child: Container(
                 width: 40,
                 height: 4,
-                decoration: BoxDecoration(
+                decoration: WBBoxDecoration(world: WBWorld.energie, 
                   color: Colors.white24,
                   borderRadius: BorderRadius.circular(2),
                 ),
@@ -408,12 +408,12 @@ class _MemberEditSheetState extends State<_MemberEditSheet> {
                 const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
             filled: true,
             fillColor: Colors.black.withValues(alpha: 0.4),
-            border: OutlineInputBorder(
+            border: WBInsetBorder(
               borderRadius: BorderRadius.circular(10),
               borderSide:
                   BorderSide(color: widget.accent.withValues(alpha: 0.3)),
             ),
-            focusedBorder: OutlineInputBorder(
+            focusedBorder: WBInsetBorder(
               borderRadius: BorderRadius.circular(10),
               borderSide: BorderSide(color: widget.accent),
             ),

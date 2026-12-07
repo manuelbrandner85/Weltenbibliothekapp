@@ -1,3 +1,4 @@
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:flutter/material.dart';
 
 /// Globales Cinemascope-Vignette-Overlay.
@@ -34,7 +35,7 @@ class _VignetteImpl extends StatelessWidget {
         isLight ? const Color(0xFFFFFFFF) : const Color(0xFF000000);
     return IgnorePointer(
       child: DecoratedBox(
-        decoration: BoxDecoration(
+        decoration: WBBoxDecoration(
           gradient: RadialGradient(
             center: Alignment.center,
             radius: 1.05,

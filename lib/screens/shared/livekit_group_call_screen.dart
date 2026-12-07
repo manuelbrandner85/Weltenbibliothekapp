@@ -11,6 +11,7 @@
 ///   - `_StatusView` — Connecting / Error / Disconnected State
 library;
 
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:async';
 import 'dart:math' as math;
 import 'dart:ui';
@@ -246,9 +247,9 @@ class _LiveKitGroupCallScreenState extends ConsumerState<LiveKitGroupCallScreen>
       barrierColor: Colors.black.withValues(alpha: 0.75),
       builder: (ctx) => BackdropFilter(
         filter: ImageFilter.blur(sigmaX: 10, sigmaY: 10),
-        child: AlertDialog(
+        child: WBAlertDialog(
           backgroundColor: WbDesign.surface(widget.world),
-          shape: RoundedRectangleBorder(
+          shape: WBSlabShape(
             borderRadius: BorderRadius.circular(WbDesign.radiusLarge),
             side: BorderSide(color: WbDesign.borderMedium),
           ),
@@ -277,7 +278,7 @@ class _LiveKitGroupCallScreenState extends ConsumerState<LiveKitGroupCallScreen>
               style: FilledButton.styleFrom(
                 backgroundColor: const Color(0xFFFF1744),
                 foregroundColor: Colors.white,
-                shape: RoundedRectangleBorder(
+                shape: WBSlabShape(
                   borderRadius: BorderRadius.circular(WbDesign.radiusMedium),
                 ),
               ),

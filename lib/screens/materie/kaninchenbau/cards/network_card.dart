@@ -5,6 +5,7 @@
 /// (z.B. „Mitglied", „Vorsitz", „Ehepartner").
 library;
 
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -189,7 +190,7 @@ class _NetworkCardState extends State<NetworkCard>
                   child: Container(
                     padding:
                         const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-                    decoration: BoxDecoration(
+                    decoration: WBBoxDecoration(world: WBWorld.materie, 
                       borderRadius: BorderRadius.circular(8),
                       color: KbDesign.neonRed.withValues(alpha: 0.18),
                       border: Border.all(
@@ -353,7 +354,7 @@ class _NetworkCardState extends State<NetworkCard>
         borderRadius: BorderRadius.circular(6),
         child: Container(
           padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-          decoration: BoxDecoration(
+          decoration: WBBoxDecoration(world: WBWorld.materie, 
             color: active
                 ? KbDesign.neonRed.withValues(alpha: 0.22)
                 : Colors.white.withValues(alpha: 0.04),
@@ -521,7 +522,7 @@ class _NetworkCardState extends State<NetworkCard>
       children: clusters.entries.map((e) {
         return Container(
           padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-          decoration: BoxDecoration(
+          decoration: WBBoxDecoration(world: WBWorld.materie, 
             color: Colors.white.withValues(alpha: 0.05),
             borderRadius: BorderRadius.circular(10),
             border: Border.all(color: KbDesign.neonRed.withValues(alpha: 0.2)),
@@ -672,7 +673,7 @@ class _NodeBadge extends StatelessWidget {
           Container(
             constraints: BoxConstraints(maxWidth: size + 14),
             padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
-            decoration: BoxDecoration(
+            decoration: WBBoxDecoration(world: WBWorld.materie, 
               color: Colors.black.withValues(alpha: 0.55),
               borderRadius: BorderRadius.circular(8),
               border:

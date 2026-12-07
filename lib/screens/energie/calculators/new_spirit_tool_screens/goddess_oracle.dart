@@ -245,7 +245,7 @@ class _GoddessOracleScreenState extends State<GoddessOracleScreen> {
         title: '🌺 Göttinnen & Götter Orakel',
       ),
       body: Container(
-        decoration: BoxDecoration(
+        decoration: WBBoxDecoration(world: WBWorld.energie, 
           gradient: LinearGradient(
             colors: [Color(0xFFE91E63), Color(0xFF000000)],
           ),
@@ -256,7 +256,7 @@ class _GoddessOracleScreenState extends State<GoddessOracleScreen> {
             // Info Card
             Container(
               padding: EdgeInsets.all(20),
-              decoration: BoxDecoration(
+              decoration: WBBoxDecoration(world: WBWorld.energie, 
                 color: Colors.white.withValues(alpha: 0.1),
                 borderRadius: BorderRadius.circular(16),
               ),
@@ -291,7 +291,7 @@ class _GoddessOracleScreenState extends State<GoddessOracleScreen> {
                 style: ElevatedButton.styleFrom(
                   backgroundColor: Color(0xFFE91E63),
                   padding: EdgeInsets.symmetric(horizontal: 40, vertical: 16),
-                  shape: RoundedRectangleBorder(
+                  shape: WBSlabShape(
                     borderRadius: BorderRadius.circular(16),
                   ),
                 ),
@@ -343,7 +343,7 @@ class _GoddessOracleScreenState extends State<GoddessOracleScreen> {
                     SizedBox(height: 20),
                     Container(
                       padding: EdgeInsets.all(16),
-                      decoration: BoxDecoration(
+                      decoration: WBBoxDecoration(world: WBWorld.energie, 
                         color: Colors.white.withValues(alpha: 0.1),
                         borderRadius: BorderRadius.circular(12),
                       ),

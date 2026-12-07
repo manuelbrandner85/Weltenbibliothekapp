@@ -1,3 +1,4 @@
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:flutter/material.dart';
 
 import '../../services/chat/unread_tracker_service.dart';
@@ -30,7 +31,7 @@ class ChatUnreadBadge extends StatelessWidget {
         return Container(
           constraints: BoxConstraints(minWidth: size, minHeight: size),
           padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 2),
-          decoration: BoxDecoration(
+          decoration: WBBoxDecoration(
             color: background,
             borderRadius: BorderRadius.circular(12),
           ),

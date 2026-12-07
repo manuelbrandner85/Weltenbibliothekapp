@@ -270,7 +270,7 @@ class _CrystalLibraryScreenState extends State<CrystalLibraryScreen>
 
   Widget _buildAnimatedCrystalHeader() {
     return Container(
-      decoration: const BoxDecoration(
+      decoration: const WBBoxDecoration(world: WBWorld.energie, 
         gradient: LinearGradient(
           colors: [Color(0xFF1A0A2E), Color(0xFF06040F)],
           begin: Alignment.topCenter,
@@ -344,7 +344,7 @@ class _CrystalLibraryScreenState extends State<CrystalLibraryScreen>
         // Search Bar
         Container(
           padding: const EdgeInsets.all(16),
-          decoration: BoxDecoration(
+          decoration: WBBoxDecoration(world: WBWorld.energie, 
             gradient: LinearGradient(
               colors: [
                 const Color(0xFF4A148C).withValues(alpha: 0.2),
@@ -373,7 +373,7 @@ class _CrystalLibraryScreenState extends State<CrystalLibraryScreen>
                   : null,
               filled: true,
               fillColor: Colors.white.withValues(alpha: 0.1),
-              border: OutlineInputBorder(
+              border: WBInsetBorder(
                 borderRadius: BorderRadius.circular(30),
                 borderSide: BorderSide.none,
               ),
@@ -453,7 +453,7 @@ class _CrystalLibraryScreenState extends State<CrystalLibraryScreen>
           return Container(
             margin: const EdgeInsets.only(bottom: 16),
             height: 120,
-            decoration: BoxDecoration(
+            decoration: WBBoxDecoration(world: WBWorld.energie, 
               borderRadius: BorderRadius.circular(16),
               gradient: LinearGradient(
                 begin: Alignment(-1.0 + shimmerPos * 2, 0),
@@ -497,7 +497,7 @@ class _CrystalLibraryScreenState extends State<CrystalLibraryScreen>
                   : null,
               filled: true,
               fillColor: const Color(0xFF1A1A2E),
-              border: OutlineInputBorder(
+              border: WBInsetBorder(
                 borderRadius: BorderRadius.circular(30),
                 borderSide: BorderSide.none,
               ),
@@ -534,7 +534,7 @@ class _CrystalLibraryScreenState extends State<CrystalLibraryScreen>
     return Card(
       color: const Color(0xFF1A1A2E),
       margin: const EdgeInsets.only(bottom: 10),
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+      shape: WBSlabShape(borderRadius: BorderRadius.circular(14)),
       child: ExpansionTile(
         tilePadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
         childrenPadding: const EdgeInsets.fromLTRB(14, 0, 14, 14),
@@ -563,7 +563,7 @@ class _CrystalLibraryScreenState extends State<CrystalLibraryScreen>
             style: const TextStyle(color: Colors.white54, fontSize: 12)),
         trailing: Container(
           padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-          decoration: BoxDecoration(
+          decoration: WBBoxDecoration(world: WBWorld.energie, 
             color: Colors.purple.withValues(alpha: 0.15),
             borderRadius: BorderRadius.circular(8),
           ),
@@ -744,7 +744,7 @@ class _CrystalLibraryScreenState extends State<CrystalLibraryScreen>
                       Container(
                         padding: const EdgeInsets.symmetric(
                             horizontal: 12, vertical: 6),
-                        decoration: BoxDecoration(
+                        decoration: WBBoxDecoration(world: WBWorld.energie, 
                           color: Colors.purple.withValues(alpha: 0.18),
                           borderRadius: BorderRadius.circular(20),
                         ),
@@ -1306,7 +1306,7 @@ class _AddCrystalDialogState extends State<_AddCrystalDialog> {
   Widget build(BuildContext context) {
     return Dialog(
       backgroundColor: const Color(0xFF1A1A2E),
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+      shape: WBSlabShape(borderRadius: BorderRadius.circular(20)),
       child: SingleChildScrollView(
         child: Padding(
           padding: const EdgeInsets.all(24),
@@ -1363,7 +1363,7 @@ class _AddCrystalDialogState extends State<_AddCrystalDialog> {
                         TextStyle(color: Colors.white.withValues(alpha: 0.3)),
                     filled: true,
                     fillColor: Colors.white.withValues(alpha: 0.05),
-                    border: OutlineInputBorder(
+                    border: WBInsetBorder(
                       borderRadius: BorderRadius.circular(12),
                       borderSide: BorderSide.none,
                     ),
@@ -1390,7 +1390,7 @@ class _AddCrystalDialogState extends State<_AddCrystalDialog> {
                         TextStyle(color: Colors.white.withValues(alpha: 0.3)),
                     filled: true,
                     fillColor: Colors.white.withValues(alpha: 0.05),
-                    border: OutlineInputBorder(
+                    border: WBInsetBorder(
                       borderRadius: BorderRadius.circular(12),
                       borderSide: BorderSide.none,
                     ),
@@ -1417,7 +1417,7 @@ class _AddCrystalDialogState extends State<_AddCrystalDialog> {
                               color: Colors.white.withValues(alpha: 0.3)),
                           filled: true,
                           fillColor: Colors.white.withValues(alpha: 0.05),
-                          border: OutlineInputBorder(
+                          border: WBInsetBorder(
                             borderRadius: BorderRadius.circular(12),
                             borderSide: BorderSide.none,
                           ),
@@ -1466,7 +1466,7 @@ class _AddCrystalDialogState extends State<_AddCrystalDialog> {
                         TextStyle(color: Colors.white.withValues(alpha: 0.3)),
                     filled: true,
                     fillColor: Colors.white.withValues(alpha: 0.05),
-                    border: OutlineInputBorder(
+                    border: WBInsetBorder(
                       borderRadius: BorderRadius.circular(12),
                       borderSide: BorderSide.none,
                     ),
@@ -1492,7 +1492,7 @@ class _AddCrystalDialogState extends State<_AddCrystalDialog> {
                         backgroundColor: const Color(0xFF9C27B0),
                         padding: const EdgeInsets.symmetric(
                             horizontal: 24, vertical: 12),
-                        shape: RoundedRectangleBorder(
+                        shape: WBSlabShape(
                           borderRadius: BorderRadius.circular(12),
                         ),
                       ),
@@ -1553,7 +1553,7 @@ class _CrystalDetailsDialog extends StatelessWidget {
 
     return Dialog(
       backgroundColor: const Color(0xFF1A1A2E),
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+      shape: WBSlabShape(borderRadius: BorderRadius.circular(20)),
       child: SingleChildScrollView(
         child: Padding(
           padding: const EdgeInsets.all(24),
@@ -1668,7 +1668,7 @@ class _CrystalDetailsDialog extends StatelessWidget {
               // Footer
               Container(
                 padding: const EdgeInsets.all(16),
-                decoration: BoxDecoration(
+                decoration: WBBoxDecoration(world: WBWorld.energie, 
                   color: Colors.white.withValues(alpha: 0.05),
                   borderRadius: BorderRadius.circular(12),
                 ),

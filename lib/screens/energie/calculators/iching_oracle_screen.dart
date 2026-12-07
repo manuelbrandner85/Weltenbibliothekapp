@@ -362,7 +362,7 @@ class _IChingOracleScreenState extends State<IChingOracleScreen>
           children: [
             Positioned.fill(
                 child: DecoratedBox(
-              decoration: BoxDecoration(
+              decoration: WBBoxDecoration(world: WBWorld.energie, 
                 gradient: RadialGradient(
                   center: Alignment(
                       0.4 - _bgCtrl.value * 0.5, -0.4 + _bgCtrl.value * 0.3),
@@ -473,7 +473,7 @@ class _IChingOracleScreenState extends State<IChingOracleScreen>
                 backgroundColor: _accent,
                 foregroundColor: Colors.white,
                 padding: const EdgeInsets.symmetric(vertical: 16),
-                shape: RoundedRectangleBorder(
+                shape: WBSlabShape(
                     borderRadius: BorderRadius.circular(14)),
               ),
             ),
@@ -732,7 +732,7 @@ class _IChingOracleScreenState extends State<IChingOracleScreen>
                   backgroundColor: _gold,
                   foregroundColor: Colors.black,
                   padding: const EdgeInsets.symmetric(vertical: 14),
-                  shape: RoundedRectangleBorder(
+                  shape: WBSlabShape(
                       borderRadius: BorderRadius.circular(14)),
                 ),
               ),

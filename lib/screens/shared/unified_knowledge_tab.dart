@@ -219,7 +219,7 @@ class _UnifiedKnowledgeTabState extends State<UnifiedKnowledgeTab>
           // Deep gradient overlay (bottom fade to bg)
           Positioned.fill(
             child: DecoratedBox(
-              decoration: BoxDecoration(
+              decoration: WBBoxDecoration(
                 gradient: LinearGradient(
                   begin: Alignment.topCenter,
                   end: Alignment.bottomCenter,
@@ -246,7 +246,7 @@ class _UnifiedKnowledgeTabState extends State<UnifiedKnowledgeTab>
                     Container(
                       width: 3,
                       height: 12,
-                      decoration: BoxDecoration(
+                      decoration: WBBoxDecoration(
                         color: _primary,
                         borderRadius: BorderRadius.circular(2),
                         boxShadow: [BoxShadow(color: _primary, blurRadius: 8)],
@@ -794,7 +794,7 @@ class _UnifiedKnowledgeTabState extends State<UnifiedKnowledgeTab>
                               child: Container(
                                 padding: const EdgeInsets.symmetric(
                                     horizontal: 5, vertical: 2),
-                                decoration: BoxDecoration(
+                                decoration: WBBoxDecoration(
                                   color: Colors.black.withValues(alpha: 0.65),
                                   borderRadius: BorderRadius.circular(5),
                                 ),
@@ -975,7 +975,7 @@ class _UnifiedKnowledgeTabState extends State<UnifiedKnowledgeTab>
         Container(
           width: 3,
           height: 14,
-          decoration: BoxDecoration(
+          decoration: WBBoxDecoration(
             color: _primary,
             borderRadius: BorderRadius.circular(2),
             boxShadow: [BoxShadow(color: _primary, blurRadius: 8)],
@@ -1045,7 +1045,7 @@ class _UnifiedKnowledgeTabState extends State<UnifiedKnowledgeTab>
             itemBuilder: (_, __) => Container(
               height: 80,
               margin: const EdgeInsets.only(bottom: 10),
-              decoration: BoxDecoration(
+              decoration: WBBoxDecoration(
                 borderRadius: BorderRadius.circular(14),
                 color: Colors.white.withValues(alpha: 0.04),
               ),

@@ -166,7 +166,7 @@ class _GroundingExercisesScreenState extends State<GroundingExercisesScreen> {
         title: '🌍 Erdung-Übungen',
       ),
       body: Container(
-        decoration: BoxDecoration(
+        decoration: WBBoxDecoration(world: WBWorld.energie, 
           gradient: LinearGradient(
             colors: [Color(0xFF6D4C41), Color(0xFF000000)],
             begin: Alignment.topCenter,
@@ -182,7 +182,7 @@ class _GroundingExercisesScreenState extends State<GroundingExercisesScreen> {
             // Info Card
             Container(
               padding: EdgeInsets.all(20),
-              decoration: BoxDecoration(
+              decoration: WBBoxDecoration(world: WBWorld.energie, 
                 color: Colors.white.withValues(alpha: 0.1),
                 borderRadius: BorderRadius.circular(16),
               ),
@@ -278,7 +278,7 @@ class _GroundingExercisesScreenState extends State<GroundingExercisesScreen> {
   void _showExerciseDetails(Map<String, String> exercise) {
     showDialog(
       context: context,
-      builder: (context) => AlertDialog(
+      builder: (context) => WBAlertDialog(
         backgroundColor: Color(0xFF1A1A2E),
         title: Row(
           children: [
@@ -348,7 +348,7 @@ class _GroundingExercisesScreenState extends State<GroundingExercisesScreen> {
     if (_weatherLoading) {
       return Container(
         height: 70,
-        decoration: BoxDecoration(
+        decoration: WBBoxDecoration(world: WBWorld.energie, 
           color: Colors.white.withValues(alpha: 0.06),
           borderRadius: BorderRadius.circular(14),
         ),
@@ -365,7 +365,7 @@ class _GroundingExercisesScreenState extends State<GroundingExercisesScreen> {
     if (_weather == null) {
       return Container(
         padding: const EdgeInsets.all(14),
-        decoration: BoxDecoration(
+        decoration: WBBoxDecoration(world: WBWorld.energie, 
           color: Colors.white.withValues(alpha: 0.06),
           borderRadius: BorderRadius.circular(14),
         ),
@@ -418,7 +418,7 @@ class _GroundingExercisesScreenState extends State<GroundingExercisesScreen> {
         ),
         Container(
           padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-          decoration: BoxDecoration(
+          decoration: WBBoxDecoration(world: WBWorld.energie, 
             color: Colors.black.withValues(alpha: 0.3),
             borderRadius: BorderRadius.circular(10),
           ),

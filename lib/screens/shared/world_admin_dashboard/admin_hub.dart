@@ -221,17 +221,17 @@ class _AdminHubState extends State<_AdminHub> {
             fillColor: const Color(0xFF14141F),
             contentPadding:
                 const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
-            border: OutlineInputBorder(
+            border: WBInsetBorder(
               borderRadius: BorderRadius.circular(14),
               borderSide:
                   BorderSide(color: widget.accent.withValues(alpha: 0.3)),
             ),
-            enabledBorder: OutlineInputBorder(
+            enabledBorder: WBInsetBorder(
               borderRadius: BorderRadius.circular(14),
               borderSide:
                   BorderSide(color: widget.accent.withValues(alpha: 0.2)),
             ),
-            focusedBorder: OutlineInputBorder(
+            focusedBorder: WBInsetBorder(
               borderRadius: BorderRadius.circular(14),
               borderSide: BorderSide(color: widget.accentBright, width: 1.5),
             ),
@@ -388,7 +388,7 @@ class _AdminHubState extends State<_AdminHub> {
               children: [
                 Container(
                   padding: const EdgeInsets.all(10),
-                  decoration: BoxDecoration(
+                  decoration: WBBoxDecoration(
                     gradient: LinearGradient(colors: [
                       widget.accent.withValues(alpha: 0.25),
                       widget.accentBright.withValues(alpha: 0.15),
@@ -417,7 +417,7 @@ class _AdminHubState extends State<_AdminHub> {
                 child: Container(
                   padding:
                       const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-                  decoration: BoxDecoration(
+                  decoration: WBBoxDecoration(
                     color: Colors.redAccent,
                     borderRadius: BorderRadius.circular(12),
                   ),
@@ -543,10 +543,10 @@ Future<String?> showAdminConfirm(
     context: context,
     builder: (ctx) {
       return StatefulBuilder(builder: (ctx, setLocal) {
-        return AlertDialog(
+        return WBAlertDialog(
           backgroundColor: const Color(0xFF14141F),
           shape:
-              RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+              WBSlabShape(borderRadius: BorderRadius.circular(16)),
           title: Text(title,
               style: const TextStyle(
                   color: Colors.white, fontWeight: FontWeight.bold)),
@@ -569,17 +569,17 @@ Future<String?> showAdminConfirm(
                         const TextStyle(color: Colors.white38, fontSize: 13),
                     filled: true,
                     fillColor: const Color(0xFF0A0A0A),
-                    border: OutlineInputBorder(
+                    border: WBInsetBorder(
                       borderRadius: BorderRadius.circular(10),
                       borderSide:
                           BorderSide(color: accent.withValues(alpha: 0.3)),
                     ),
-                    enabledBorder: OutlineInputBorder(
+                    enabledBorder: WBInsetBorder(
                       borderRadius: BorderRadius.circular(10),
                       borderSide:
                           BorderSide(color: accent.withValues(alpha: 0.3)),
                     ),
-                    focusedBorder: OutlineInputBorder(
+                    focusedBorder: WBInsetBorder(
                       borderRadius: BorderRadius.circular(10),
                       borderSide: BorderSide(color: accent, width: 1.5),
                     ),

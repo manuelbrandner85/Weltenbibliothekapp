@@ -1,3 +1,4 @@
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:flutter/material.dart';
 import '../services/chat_notification_service.dart';
 import '../utils/responsive_utils.dart';
@@ -34,7 +35,7 @@ class UnreadBadge extends StatelessWidget {
             horizontal: utils.spacingXs / 2,
             vertical: utils.spacingXs / 4,
           ),
-          decoration: BoxDecoration(
+          decoration: WBBoxDecoration(
             gradient: LinearGradient(
               colors: [
                 color,

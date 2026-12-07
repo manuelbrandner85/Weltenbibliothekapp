@@ -501,7 +501,7 @@ class _WeltenbibliothekAppState extends State<WeltenbibliothekApp>
               backgroundColor: Colors.amber,
               duration: const Duration(seconds: 4),
               behavior: SnackBarBehavior.floating,
-              shape: RoundedRectangleBorder(
+              shape: WBSlabShape(
                 borderRadius: BorderRadius.circular(12),
               ),
             ),

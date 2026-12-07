@@ -1,3 +1,4 @@
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:flutter/material.dart';
 import 'package:xml/xml.dart' as xml;
 import '../../../widgets/cinematic/wb_glass_app_bar.dart';
@@ -230,7 +231,7 @@ class _WorldEventRadarScreenState extends State<WorldEventRadarScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    return WBScaffold(world: WBWorld.materie, 
       backgroundColor: const Color(0xFF04080F),
       appBar: WBGlassAppBar(
         world: WBWorld.materie,
@@ -305,7 +306,7 @@ class _WorldEventRadarScreenState extends State<WorldEventRadarScreen> {
                 onTap: () => setState(() => _tab = i),
                 child: Container(
                   padding: const EdgeInsets.symmetric(vertical: 10),
-                  decoration: BoxDecoration(
+                  decoration: WBBoxDecoration(world: WBWorld.materie, 
                     color: _tab == i
                         ? _kAccent.withValues(alpha: 0.18)
                         : _kSurface,
@@ -333,7 +334,7 @@ class _WorldEventRadarScreenState extends State<WorldEventRadarScreen> {
   Widget _card(Widget child) => Container(
         margin: const EdgeInsets.only(bottom: 12),
         padding: const EdgeInsets.all(16),
-        decoration: BoxDecoration(
+        decoration: WBBoxDecoration(world: WBWorld.materie, 
           color: _kSurface,
           borderRadius: BorderRadius.circular(12),
           border: Border.all(color: _kBorder),
@@ -346,7 +347,7 @@ class _WorldEventRadarScreenState extends State<WorldEventRadarScreen> {
           Row(children: [
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-              decoration: BoxDecoration(
+              decoration: WBBoxDecoration(world: WBWorld.materie, 
                 color: e.severityColor.withValues(alpha: 0.18),
                 borderRadius: BorderRadius.circular(6),
                 border:

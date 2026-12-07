@@ -1,3 +1,4 @@
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
@@ -92,7 +93,7 @@ class _DomainOsintToolState extends State<DomainOsintTool> {
       Container(
         margin: const EdgeInsets.only(bottom: 12),
         padding: const EdgeInsets.all(16),
-        decoration: BoxDecoration(
+        decoration: WBBoxDecoration(world: WBWorld.materie, 
           color: _kSurface,
           borderRadius: BorderRadius.circular(12),
           border: Border.all(color: _kBorder),
@@ -148,7 +149,7 @@ class _DomainOsintToolState extends State<DomainOsintTool> {
     final whois = _result?['whois'] as Map<String, dynamic>?;
     final dns = _result?['dns'] as Map<String, dynamic>?;
 
-    return Scaffold(
+    return WBScaffold(world: WBWorld.materie, 
       backgroundColor: const Color(0xFF04080F),
       appBar: WBGlassAppBar(
         world: WBWorld.materie,
@@ -175,7 +176,7 @@ class _DomainOsintToolState extends State<DomainOsintTool> {
           Container(
             margin: const EdgeInsets.only(bottom: 12),
             padding: const EdgeInsets.all(16),
-            decoration: BoxDecoration(
+            decoration: WBBoxDecoration(world: WBWorld.materie, 
               color: _kSurface,
               borderRadius: BorderRadius.circular(12),
               border: Border.all(color: _kBorder),
@@ -193,13 +194,13 @@ class _DomainOsintToolState extends State<DomainOsintTool> {
                   hintStyle: TextStyle(color: _kMuted.withValues(alpha: 0.6)),
                   filled: true,
                   fillColor: _kBg,
-                  border: OutlineInputBorder(
+                  border: WBInsetBorder(
                       borderRadius: BorderRadius.circular(8),
                       borderSide: const BorderSide(color: _kBorder)),
-                  enabledBorder: OutlineInputBorder(
+                  enabledBorder: WBInsetBorder(
                       borderRadius: BorderRadius.circular(8),
                       borderSide: const BorderSide(color: _kBorder)),
-                  focusedBorder: OutlineInputBorder(
+                  focusedBorder: WBInsetBorder(
                       borderRadius: BorderRadius.circular(8),
                       borderSide: const BorderSide(color: _kAccent)),
                 ),
@@ -222,7 +223,7 @@ class _DomainOsintToolState extends State<DomainOsintTool> {
                     backgroundColor: _kAccent,
                     foregroundColor: Colors.white,
                     padding: const EdgeInsets.symmetric(vertical: 14),
-                    shape: RoundedRectangleBorder(
+                    shape: WBSlabShape(
                         borderRadius: BorderRadius.circular(8)),
                   ),
                 ),
@@ -242,7 +243,7 @@ class _DomainOsintToolState extends State<DomainOsintTool> {
             Container(
               margin: const EdgeInsets.only(bottom: 12),
               padding: const EdgeInsets.all(16),
-              decoration: BoxDecoration(
+              decoration: WBBoxDecoration(world: WBWorld.materie, 
                   color: _kSurface,
                   borderRadius: BorderRadius.circular(12),
                   border: Border.all(color: _kBorder)),

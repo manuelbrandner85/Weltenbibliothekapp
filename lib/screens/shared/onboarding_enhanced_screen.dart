@@ -208,7 +208,7 @@ class _OnboardingEnhancedScreenState extends State<OnboardingEnhancedScreen>
                           margin: const EdgeInsets.symmetric(horizontal: 4),
                           height: 8,
                           width: _currentPage == index ? 32 : 8,
-                          decoration: BoxDecoration(
+                          decoration: WBBoxDecoration(
                             color: _currentPage == index
                                 ? Colors.white
                                 : Colors.white.withValues(alpha: 0.4),
@@ -225,7 +225,7 @@ class _OnboardingEnhancedScreenState extends State<OnboardingEnhancedScreen>
                       Container(
                         margin: const EdgeInsets.only(bottom: 16),
                         padding: const EdgeInsets.all(12),
-                        decoration: BoxDecoration(
+                        decoration: WBBoxDecoration(
                           color: Colors.black.withValues(alpha: 0.3),
                           borderRadius: BorderRadius.circular(12),
                         ),
@@ -263,7 +263,7 @@ class _OnboardingEnhancedScreenState extends State<OnboardingEnhancedScreen>
                         style: ElevatedButton.styleFrom(
                           backgroundColor: Colors.white,
                           foregroundColor: _pages[_currentPage].gradient[0],
-                          shape: RoundedRectangleBorder(
+                          shape: WBSlabShape(
                             borderRadius: BorderRadius.circular(16),
                           ),
                           elevation: 8,
@@ -303,7 +303,7 @@ class _OnboardingEnhancedScreenState extends State<OnboardingEnhancedScreen>
 
   Widget _buildPage(OnboardingPageData page, AnimationController controller) {
     return Container(
-      decoration: BoxDecoration(
+      decoration: WBBoxDecoration(
         // Translucent so the shared cosmic mood still shows through while each
         // page keeps its world color identity.
         gradient: LinearGradient(

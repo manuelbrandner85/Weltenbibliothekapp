@@ -364,7 +364,7 @@ class _HeatmapSection extends StatelessWidget {
     if (heatmap.isEmpty) {
       return Container(
         padding: const EdgeInsets.all(16),
-        decoration: BoxDecoration(
+        decoration: WBBoxDecoration(
           color: Colors.white.withValues(alpha: 0.04),
           borderRadius: BorderRadius.circular(12),
         ),
@@ -417,7 +417,7 @@ class _HeatmapSection extends StatelessWidget {
                     width: 10,
                     height: 10,
                     margin: const EdgeInsets.all(1),
-                    decoration: BoxDecoration(
+                    decoration: WBBoxDecoration(
                       color: accent.withValues(alpha: alpha),
                       borderRadius: BorderRadius.circular(2),
                     ),
@@ -434,7 +434,7 @@ class _HeatmapSection extends StatelessWidget {
                 width: 10,
                 height: 10,
                 margin: const EdgeInsets.symmetric(horizontal: 1),
-                decoration: BoxDecoration(
+                decoration: WBBoxDecoration(
                   color: accent.withValues(alpha: a),
                   borderRadius: BorderRadius.circular(2),
                 ),
@@ -528,7 +528,7 @@ class _WorldComparisonSection extends StatelessWidget {
 
   Widget _emptyCard(String msg) => Container(
         padding: const EdgeInsets.all(16),
-        decoration: BoxDecoration(
+        decoration: WBBoxDecoration(
             color: Colors.white.withValues(alpha: 0.04),
             borderRadius: BorderRadius.circular(12)),
         child: Text(msg,
@@ -581,7 +581,7 @@ class _TopContentSection extends StatelessWidget {
       if (topArticles.isEmpty && topVideos.isEmpty)
         Container(
           padding: const EdgeInsets.all(16),
-          decoration: BoxDecoration(
+          decoration: WBBoxDecoration(
               color: Colors.white.withValues(alpha: 0.04),
               borderRadius: BorderRadius.circular(12)),
           child: const Text('Noch keine Content-Statistiken verfuegbar',
@@ -675,7 +675,7 @@ class _TopItem extends StatelessWidget {
   Widget build(BuildContext context) => Container(
         margin: const EdgeInsets.only(bottom: 6),
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-        decoration: BoxDecoration(
+        decoration: WBBoxDecoration(
           color: Colors.white.withValues(alpha: 0.03),
           borderRadius: BorderRadius.circular(10),
         ),
@@ -724,7 +724,7 @@ class _MiniBarChart extends StatelessWidget {
                 const SizedBox(height: 2),
                 Container(
                   height: (40 * frac).clamp(2.0, 40.0),
-                  decoration: BoxDecoration(
+                  decoration: WBBoxDecoration(
                     color: accent.withValues(alpha: 0.7),
                     borderRadius: BorderRadius.circular(3),
                   ),

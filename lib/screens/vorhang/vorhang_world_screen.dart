@@ -231,7 +231,7 @@ class _VorhangWorldScreenState extends ConsumerState<VorhangWorldScreen>
     showModalBottomSheet<void>(
       context: context,
       backgroundColor: const Color(0xFF0C0C14),
-      shape: const RoundedRectangleBorder(
+      shape: const WBSlabShape(
         borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
       ),
       builder: (sheetContext) {
@@ -243,7 +243,7 @@ class _VorhangWorldScreenState extends ConsumerState<VorhangWorldScreen>
               Container(
                 width: 40,
                 height: 4,
-                decoration: BoxDecoration(
+                decoration: WBBoxDecoration(world: WBWorld.vorhang, 
                   color: Colors.white24,
                   borderRadius: BorderRadius.circular(2),
                 ),
@@ -309,7 +309,7 @@ class _CosmicBackground extends StatelessWidget {
         children: [
           // Tief-dunkler Gradient (Gold/Schwarz)
           const DecoratedBox(
-            decoration: BoxDecoration(
+            decoration: WBBoxDecoration(world: WBWorld.vorhang, 
               gradient: LinearGradient(
                 begin: Alignment.topCenter,
                 end: Alignment.bottomCenter,
@@ -323,7 +323,7 @@ class _CosmicBackground extends StatelessWidget {
           ),
           // Gold-Ambient (radial vom oberen Drittel)
           DecoratedBox(
-            decoration: BoxDecoration(
+            decoration: WBBoxDecoration(world: WBWorld.vorhang, 
               gradient: RadialGradient(
                 center: const Alignment(0, -0.7),
                 radius: 1.2,
@@ -357,7 +357,7 @@ class _DebugAdminBadge extends StatelessWidget {
       onPressed: () {
         showDialog(
           context: context,
-          builder: (context) => AlertDialog(
+          builder: (context) => WBAlertDialog(
             title: const Text('🐛 ADMIN STATUS'),
             content: Column(
               mainAxisSize: MainAxisSize.min,

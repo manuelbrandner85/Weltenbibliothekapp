@@ -1,3 +1,4 @@
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:flutter/material.dart';
 
 /// 🎨 WB SHIMMER — Geteilter Loading-Skelett-Effekt im Home-Tab-Stil.
@@ -88,7 +89,7 @@ class _WbShimmerState extends State<WbShimmer>
         return Container(
           width: widget.width,
           height: widget.height,
-          decoration: BoxDecoration(
+          decoration: WBBoxDecoration(
             color: Color.lerp(base, highlight, _ctrl.value),
             borderRadius: BorderRadius.circular(widget.radius),
           ),

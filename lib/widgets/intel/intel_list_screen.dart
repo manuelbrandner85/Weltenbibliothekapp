@@ -227,7 +227,7 @@ class _IntelListScreenState extends State<IntelListScreen> {
           width: 38,
           height: 38,
           alignment: Alignment.center,
-          decoration: BoxDecoration(
+          decoration: WBBoxDecoration(
             color: badgeColor.withValues(alpha: 0.14),
             borderRadius: BorderRadius.circular(10),
           ),

@@ -73,7 +73,7 @@ class BookDetailScreen extends StatelessWidget {
               background: Hero(
                 tag: 'book_cover_$id',
                 child: Container(
-                  decoration: BoxDecoration(
+                  decoration: WBBoxDecoration(
                     gradient: LinearGradient(
                       begin: Alignment.topCenter,
                       end: Alignment.bottomCenter,
@@ -230,7 +230,7 @@ class BookDetailScreen extends StatelessWidget {
                         backgroundColor: const Color(0xFFC9A84C),
                         foregroundColor: const Color(0xFF1A0F00),
                         padding: const EdgeInsets.symmetric(vertical: 14),
-                        shape: RoundedRectangleBorder(
+                        shape: WBSlabShape(
                           borderRadius: BorderRadius.circular(12),
                         ),
                       ),
