@@ -56,7 +56,8 @@ class _MaterieWorldWrapperState extends State<MaterieWorldWrapper> {
   @override
   Widget build(BuildContext context) {
     if (_isLoading) {
-      return WBScaffold(world: WBWorld.materie, 
+      return WBScaffold(
+        world: WBWorld.materie,
         backgroundColor: const Color(0xFF04080F),
         appBar: WBGlassAppBar(
           world: WBWorld.materie,

@@ -64,7 +64,8 @@ class _DreamJournalScreenState extends State<DreamJournalScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return WBScaffold(world: WBWorld.energie, 
+    return WBScaffold(
+      world: WBWorld.energie,
       backgroundColor: const Color(0xFF06040F),
       appBar: WBGlassAppBar(
         world: WBWorld.energie,
@@ -250,7 +251,8 @@ class _RuneOracleScreenState extends State<RuneOracleScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return WBScaffold(world: WBWorld.energie, 
+    return WBScaffold(
+      world: WBWorld.energie,
       backgroundColor: const Color(0xFF0A0A0A),
       appBar: WBGlassAppBar(
         world: WBWorld.energie,
@@ -396,7 +398,8 @@ class _AffirmationsScreenState extends State<AffirmationsScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return WBScaffold(world: WBWorld.energie, 
+    return WBScaffold(
+      world: WBWorld.energie,
       backgroundColor: const Color(0xFF0A0A0A),
       appBar: WBGlassAppBar(
         world: WBWorld.energie,
@@ -513,7 +516,8 @@ class _BiorhythmScreenState extends State<BiorhythmScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return WBScaffold(world: WBWorld.energie, 
+    return WBScaffold(
+      world: WBWorld.energie,
       backgroundColor: const Color(0xFF0A0A0A),
       appBar: WBGlassAppBar(
         world: WBWorld.energie,
@@ -597,7 +601,8 @@ class _IChingScreenState extends State<IChingScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return WBScaffold(world: WBWorld.energie, 
+    return WBScaffold(
+      world: WBWorld.energie,
       backgroundColor: const Color(0xFF0A0A0A),
       appBar: WBGlassAppBar(
         world: WBWorld.energie,

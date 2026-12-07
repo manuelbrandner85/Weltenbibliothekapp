@@ -237,7 +237,8 @@ class _GoddessOracleScreenState extends State<GoddessOracleScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return WBScaffold(world: WBWorld.energie, 
+    return WBScaffold(
+      world: WBWorld.energie,
       backgroundColor: Color(0xFF0A0A0A),
       appBar: WBGlassAppBar(
         world: WBWorld.energie,
@@ -307,7 +308,8 @@ class _GoddessOracleScreenState extends State<GoddessOracleScreen> {
             if (_selectedDeity != null)
               Container(
                 padding: EdgeInsets.all(24),
-                decoration: WBBoxDecoration(world: WBWorld.energie, 
+                decoration: WBBoxDecoration(
+                  world: WBWorld.energie,
                   gradient: LinearGradient(
                     colors: [
                       _selectedDeity!['color'].withValues(alpha: 0.3),
@@ -376,7 +378,8 @@ class _GoddessOracleScreenState extends State<GoddessOracleScreen> {
             ..._deities.map((deity) => Container(
                   margin: EdgeInsets.only(bottom: 8),
                   padding: EdgeInsets.all(12),
-                  decoration: WBBoxDecoration(world: WBWorld.energie, 
+                  decoration: WBBoxDecoration(
+                    world: WBWorld.energie,
                     color: Colors.white.withValues(alpha: 0.05),
                     borderRadius: BorderRadius.circular(12),
                     border: Border.all(

@@ -60,7 +60,8 @@ class _NatalChartToolScreenState extends State<NatalChartToolScreen>
 
   @override
   Widget build(BuildContext context) {
-    return WBScaffold(world: WBWorld.energie, 
+    return WBScaffold(
+      world: WBWorld.energie,
       backgroundColor: _kDarkBg,
       appBar: AppBar(
         flexibleSpace: Container(
@@ -496,7 +497,8 @@ class _NewChartTabState extends State<_NewChartTab> {
       borderRadius: BorderRadius.circular(10),
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 14),
-        decoration: WBBoxDecoration(world: WBWorld.energie, 
+        decoration: WBBoxDecoration(
+          world: WBWorld.energie,
           color: _kCardBg,
           borderRadius: BorderRadius.circular(10),
           border: Border.all(color: _kBorder),
@@ -553,7 +555,8 @@ class _ChartResultCard extends StatelessWidget {
 
     return Container(
       padding: const EdgeInsets.all(16),
-      decoration: WBBoxDecoration(world: WBWorld.energie, 
+      decoration: WBBoxDecoration(
+        world: WBWorld.energie,
         gradient: LinearGradient(
           colors: [_kPrimary.withValues(alpha: 0.18), _kCardBg],
           begin: Alignment.topLeft,
@@ -763,7 +766,8 @@ class _HistoryCard extends StatelessWidget {
     return Container(
       margin: const EdgeInsets.only(bottom: 12),
       padding: const EdgeInsets.all(14),
-      decoration: WBBoxDecoration(world: WBWorld.energie, 
+      decoration: WBBoxDecoration(
+        world: WBWorld.energie,
         color: _kCardBg,
         borderRadius: BorderRadius.circular(12),
         border: Border.all(color: _kBorder),
@@ -826,7 +830,8 @@ class _HistoryCard extends StatelessWidget {
   Widget _miniChip(String glyph, String sign, String signGlyph) {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-      decoration: WBBoxDecoration(world: WBWorld.energie, 
+      decoration: WBBoxDecoration(
+        world: WBWorld.energie,
         color: _kIndigo.withValues(alpha: 0.15),
         borderRadius: BorderRadius.circular(20),
         border: Border.all(color: _kIndigo.withValues(alpha: 0.3)),
@@ -1135,7 +1140,8 @@ class _LexiconTabState extends State<_LexiconTab> {
       borderRadius: BorderRadius.circular(20),
       child: Container(
         padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 14),
-        decoration: WBBoxDecoration(world: WBWorld.energie, 
+        decoration: WBBoxDecoration(
+          world: WBWorld.energie,
           color: active ? _kIndigo : _kCardBg,
           borderRadius: BorderRadius.circular(20),
           border: Border.all(color: active ? _kIndigo : _kBorder),
@@ -1171,7 +1177,8 @@ class _LexiconCard extends StatelessWidget {
       child: Container(
         margin: const EdgeInsets.only(bottom: 10),
         padding: const EdgeInsets.all(14),
-        decoration: WBBoxDecoration(world: WBWorld.energie, 
+        decoration: WBBoxDecoration(
+          world: WBWorld.energie,
           color: _kCardBg,
           borderRadius: BorderRadius.circular(12),
           border: Border.all(color: _kBorder),
@@ -1530,7 +1537,8 @@ class _TransitTodayTab extends StatelessWidget {
         return Container(
           margin: const EdgeInsets.only(bottom: 8),
           padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
-          decoration: WBBoxDecoration(world: WBWorld.energie, 
+          decoration: WBBoxDecoration(
+            world: WBWorld.energie,
             color: const Color(0xFF080D14),
             borderRadius: BorderRadius.circular(12),
             border: Border.all(color: _kSecondary.withValues(alpha: 0.3)),

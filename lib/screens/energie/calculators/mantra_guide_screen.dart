@@ -47,7 +47,8 @@ class _MantraGuideScreenState extends State<MantraGuideScreen>
 
   @override
   Widget build(BuildContext context) {
-    return WBScaffold(world: WBWorld.energie, 
+    return WBScaffold(
+      world: WBWorld.energie,
       backgroundColor: const Color(0xFF06040F),
       extendBodyBehindAppBar: true,
       appBar: WBGlassAppBar(
@@ -176,7 +177,8 @@ class _IntroTab extends StatelessWidget {
         const SizedBox(height: 12),
         Container(
           padding: const EdgeInsets.all(14),
-          decoration: WBBoxDecoration(world: WBWorld.energie, 
+          decoration: WBBoxDecoration(
+            world: WBWorld.energie,
             color: const Color(0xFFC9A84C).withValues(alpha: 0.12),
             borderRadius: BorderRadius.circular(14),
             border: Border.all(
@@ -217,7 +219,8 @@ class _IntroTab extends StatelessWidget {
         filter: ImageFilter.blur(sigmaX: 12, sigmaY: 12),
         child: Container(
           padding: const EdgeInsets.all(14),
-          decoration: WBBoxDecoration(world: WBWorld.energie, 
+          decoration: WBBoxDecoration(
+            world: WBWorld.energie,
             color: Colors.white.withValues(alpha: 0.06),
             borderRadius: BorderRadius.circular(14),
             border: Border.all(
@@ -311,7 +314,8 @@ class _EffectsTabState extends State<_EffectsTab> {
       child: AnimatedContainer(
         duration: const Duration(milliseconds: 180),
         padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-        decoration: WBBoxDecoration(world: WBWorld.energie, 
+        decoration: WBBoxDecoration(
+          world: WBWorld.energie,
           color: selected
               ? const Color(0xFF9C27B0).withValues(alpha: 0.28)
               : Colors.white.withValues(alpha: 0.05),
@@ -368,7 +372,8 @@ class _SituationsTabState extends State<_SituationsTab> {
               child: AnimatedContainer(
                 duration: const Duration(milliseconds: 180),
                 padding: const EdgeInsets.all(12),
-                decoration: WBBoxDecoration(world: WBWorld.energie, 
+                decoration: WBBoxDecoration(
+                  world: WBWorld.energie,
                   color: sel
                       ? const Color(0xFF9C27B0).withValues(alpha: 0.22)
                       : Colors.white.withValues(alpha: 0.04),
@@ -472,7 +477,8 @@ class _JourneyTabState extends State<_JourneyTab> {
       children: [
         Container(
           padding: const EdgeInsets.all(14),
-          decoration: WBBoxDecoration(world: WBWorld.energie, 
+          decoration: WBBoxDecoration(
+            world: WBWorld.energie,
             color: const Color(0xFFC9A84C).withValues(alpha: 0.12),
             borderRadius: BorderRadius.circular(14),
             border: Border.all(
@@ -520,7 +526,8 @@ class _JourneyTabState extends State<_JourneyTab> {
               onTap: () => _toggle(day),
               child: Container(
                 padding: const EdgeInsets.all(12),
-                decoration: WBBoxDecoration(world: WBWorld.energie, 
+                decoration: WBBoxDecoration(
+                  world: WBWorld.energie,
                   color: done
                       ? const Color(0xFF66BB6A).withValues(alpha: 0.15)
                       : Colors.white.withValues(alpha: 0.04),
@@ -685,7 +692,8 @@ class _JournalTabState extends State<_JournalTab> {
       padding: const EdgeInsets.only(bottom: 10),
       child: Container(
         padding: const EdgeInsets.all(12),
-        decoration: WBBoxDecoration(world: WBWorld.energie, 
+        decoration: WBBoxDecoration(
+          world: WBWorld.energie,
           color: Colors.white.withValues(alpha: 0.05),
           borderRadius: BorderRadius.circular(12),
           border:
@@ -868,7 +876,8 @@ class _MantraCardState extends State<_MantraCard> {
       child: AnimatedContainer(
         duration: const Duration(milliseconds: 220),
         padding: const EdgeInsets.all(14),
-        decoration: WBBoxDecoration(world: WBWorld.energie, 
+        decoration: WBBoxDecoration(
+          world: WBWorld.energie,
           color: Colors.white.withValues(alpha: 0.05),
           borderRadius: BorderRadius.circular(14),
           border: Border.all(

@@ -78,7 +78,8 @@ class _MyCrystalsScreenState extends State<MyCrystalsScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return WBScaffold(world: WBWorld.energie, 
+    return WBScaffold(
+      world: WBWorld.energie,
       backgroundColor: const Color(0xFF06040F),
       extendBodyBehindAppBar: true,
       appBar: WBGlassAppBar(
@@ -145,7 +146,8 @@ class _MyCrystalsScreenState extends State<MyCrystalsScreen> {
     final byChakra = _byChakra;
     return Container(
       padding: const EdgeInsets.all(14),
-      decoration: WBBoxDecoration(world: WBWorld.energie, 
+      decoration: WBBoxDecoration(
+        world: WBWorld.energie,
         color: _gold.withValues(alpha: 0.12),
         borderRadius: BorderRadius.circular(14),
         border: Border.all(color: _gold.withValues(alpha: 0.4)),
@@ -202,7 +204,8 @@ class _MyCrystalsScreenState extends State<MyCrystalsScreen> {
           filter: ImageFilter.blur(sigmaX: 12, sigmaY: 12),
           child: Container(
             padding: const EdgeInsets.all(12),
-            decoration: WBBoxDecoration(world: WBWorld.energie, 
+            decoration: WBBoxDecoration(
+              world: WBWorld.energie,
               gradient: LinearGradient(colors: [
                 c.displayColor.withValues(alpha: 0.18),
                 Colors.white.withValues(alpha: 0.03),

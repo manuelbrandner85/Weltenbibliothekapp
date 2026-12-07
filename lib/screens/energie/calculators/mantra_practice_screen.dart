@@ -226,7 +226,8 @@ class _MantraPracticeScreenState extends State<MantraPracticeScreen>
 
   @override
   Widget build(BuildContext context) {
-    return WBScaffold(world: WBWorld.energie, 
+    return WBScaffold(
+      world: WBWorld.energie,
       backgroundColor: _bg(context),
       extendBodyBehindAppBar: true,
       appBar: WBGlassAppBar(
@@ -351,7 +352,8 @@ class _MantraPracticeScreenState extends State<MantraPracticeScreen>
     );
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
-      decoration: WBBoxDecoration(world: WBWorld.energie, 
+      decoration: WBBoxDecoration(
+        world: WBWorld.energie,
         gradient: LinearGradient(colors: [
           _primary.withValues(alpha: 0.35),
           _accent.withValues(alpha: 0.15)
@@ -404,7 +406,8 @@ class _MantraPracticeScreenState extends State<MantraPracticeScreen>
         filter: ImageFilter.blur(sigmaX: 18, sigmaY: 18),
         child: Container(
           padding: const EdgeInsets.all(20),
-          decoration: WBBoxDecoration(world: WBWorld.energie, 
+          decoration: WBBoxDecoration(
+            world: WBWorld.energie,
             gradient: LinearGradient(
               begin: Alignment.topLeft,
               end: Alignment.bottomRight,
@@ -508,7 +511,8 @@ class _MantraPracticeScreenState extends State<MantraPracticeScreen>
         filter: ImageFilter.blur(sigmaX: 18, sigmaY: 18),
         child: Container(
           padding: const EdgeInsets.fromLTRB(16, 14, 16, 18),
-          decoration: WBBoxDecoration(world: WBWorld.energie, 
+          decoration: WBBoxDecoration(
+            world: WBWorld.energie,
             color: Colors.black.withValues(alpha: 0.45),
             border: Border.all(color: _accent.withValues(alpha: 0.3)),
             borderRadius: BorderRadius.circular(20),
@@ -639,7 +643,8 @@ class _MantraPracticeScreenState extends State<MantraPracticeScreen>
                 child: Container(
                   padding:
                       const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-                  decoration: WBBoxDecoration(world: WBWorld.energie, 
+                  decoration: WBBoxDecoration(
+                    world: WBWorld.energie,
                     color: _selected?.id == m.id
                         ? _primary.withValues(alpha: 0.3)
                         : Colors.white.withValues(alpha: 0.05),
@@ -670,7 +675,8 @@ class _MantraPracticeScreenState extends State<MantraPracticeScreen>
   Widget _chip(String text) {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-      decoration: WBBoxDecoration(world: WBWorld.energie, 
+      decoration: WBBoxDecoration(
+        world: WBWorld.energie,
         color: Colors.black.withValues(alpha: 0.3),
         borderRadius: BorderRadius.circular(10),
         border: Border.all(color: Colors.white.withValues(alpha: 0.15)),

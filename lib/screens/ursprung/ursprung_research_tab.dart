@@ -83,7 +83,8 @@ class UrsprungResearchTab extends StatelessWidget {
             child: Container(
               width: double.infinity,
               padding: const EdgeInsets.all(16),
-              decoration: WBBoxDecoration(world: WBWorld.ursprung, 
+              decoration: WBBoxDecoration(
+                world: WBWorld.ursprung,
                 gradient: LinearGradient(
                   colors: [_surface, _cyan.withValues(alpha: 0.12)],
                   begin: Alignment.topLeft,

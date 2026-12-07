@@ -415,7 +415,8 @@ class _YogaAsanaGuideScreenState extends State<YogaAsanaGuideScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return WBScaffold(world: WBWorld.energie, 
+    return WBScaffold(
+      world: WBWorld.energie,
       backgroundColor: Color(0xFF0A0A0A),
       appBar: WBGlassAppBar(
         world: WBWorld.energie,
@@ -483,7 +484,8 @@ class _YogaAsanaGuideScreenState extends State<YogaAsanaGuideScreen> {
       child: Container(
         margin: EdgeInsets.only(bottom: 12),
         padding: EdgeInsets.all(16),
-        decoration: WBBoxDecoration(world: WBWorld.energie, 
+        decoration: WBBoxDecoration(
+          world: WBWorld.energie,
           color: isSelected
               ? Colors.purple.withValues(alpha: 0.3)
               : Colors.white.withValues(alpha: 0.05),

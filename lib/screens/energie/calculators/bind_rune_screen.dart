@@ -123,7 +123,8 @@ class _BindRuneScreenState extends State<BindRuneScreen> {
   @override
   Widget build(BuildContext context) {
     final selected = _selected.map((i) => _runes[i]).toList();
-    return WBScaffold(world: WBWorld.energie, 
+    return WBScaffold(
+      world: WBWorld.energie,
       backgroundColor: _bg,
       extendBodyBehindAppBar: true,
       appBar: const WBGlassAppBar(
@@ -162,7 +163,8 @@ class _BindRuneScreenState extends State<BindRuneScreen> {
   Widget _previewCard(List<_BindRune> selected) {
     return Container(
       height: 280,
-      decoration: WBBoxDecoration(world: WBWorld.energie, 
+      decoration: WBBoxDecoration(
+        world: WBWorld.energie,
         borderRadius: BorderRadius.circular(20),
         gradient: const LinearGradient(
           begin: Alignment.topLeft,
@@ -208,7 +210,8 @@ class _BindRuneScreenState extends State<BindRuneScreen> {
                           .map((r) => Container(
                                 padding: const EdgeInsets.symmetric(
                                     horizontal: 8, vertical: 3),
-                                decoration: WBBoxDecoration(world: WBWorld.energie, 
+                                decoration: WBBoxDecoration(
+                                  world: WBWorld.energie,
                                   color: _gold.withValues(alpha: 0.16),
                                   borderRadius: BorderRadius.circular(10),
                                   border: Border.all(
@@ -282,7 +285,8 @@ class _BindRuneScreenState extends State<BindRuneScreen> {
           onTap: () => _toggle(i),
           child: AnimatedContainer(
             duration: const Duration(milliseconds: 180),
-            decoration: WBBoxDecoration(world: WBWorld.energie, 
+            decoration: WBBoxDecoration(
+              world: WBWorld.energie,
               color: sel
                   ? _gold.withValues(alpha: 0.25)
                   : Colors.white.withValues(alpha: 0.05),

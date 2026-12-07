@@ -100,7 +100,8 @@ class _MaterieWorldScreenState extends ConsumerState<MaterieWorldScreen>
 
     return Theme(
       data: WbDesign.themeFor(context, 'materie'),
-      child: WBScaffold(world: WBWorld.materie, 
+      child: WBScaffold(
+        world: WBWorld.materie,
         extendBody: true,
         backgroundColor: const Color(0xFF000004),
         appBar: WBGlassAppBar(

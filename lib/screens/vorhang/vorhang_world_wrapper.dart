@@ -69,7 +69,8 @@ class _VorhangWorldWrapperState extends State<VorhangWorldWrapper> {
   @override
   Widget build(BuildContext context) {
     if (_isLoading) {
-      return WBScaffold(world: WBWorld.vorhang, 
+      return WBScaffold(
+        world: WBWorld.vorhang,
         backgroundColor: const Color(0xFF000000),
         appBar: WBGlassAppBar(
           world: WBWorld.vorhang,

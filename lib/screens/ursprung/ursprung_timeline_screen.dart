@@ -73,7 +73,8 @@ class _UrsprungTimelineScreenState extends State<UrsprungTimelineScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return WBScaffold(world: WBWorld.ursprung, 
+    return WBScaffold(
+      world: WBWorld.ursprung,
       backgroundColor: _bgDeep,
       appBar: AppBar(
         backgroundColor: _bgDeep,
@@ -224,7 +225,8 @@ class _UrsprungTimelineScreenState extends State<UrsprungTimelineScreen> {
         borderRadius: BorderRadius.circular(14),
         child: Container(
           padding: const EdgeInsets.all(14),
-          decoration: WBBoxDecoration(world: WBWorld.ursprung, 
+          decoration: WBBoxDecoration(
+            world: WBWorld.ursprung,
             borderRadius: BorderRadius.circular(14),
             gradient: LinearGradient(
               begin: Alignment.topLeft,
@@ -449,7 +451,8 @@ class _TimelineDetailSheet extends StatelessWidget {
     return Container(
       margin: const EdgeInsets.only(bottom: 10),
       padding: const EdgeInsets.all(12),
-      decoration: WBBoxDecoration(world: WBWorld.ursprung, 
+      decoration: WBBoxDecoration(
+        world: WBWorld.ursprung,
         borderRadius: BorderRadius.circular(12),
         color: color.withValues(alpha: 0.08),
         border: Border.all(color: color.withValues(alpha: 0.35)),

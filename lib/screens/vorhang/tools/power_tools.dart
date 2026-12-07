@@ -240,7 +240,8 @@ class _CuratedListScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return WBScaffold(world: WBWorld.vorhang, 
+    return WBScaffold(
+      world: WBWorld.vorhang,
       backgroundColor: _kVoBg,
       appBar: WBGlassAppBar(
         world: WBWorld.vorhang,
@@ -265,7 +266,8 @@ class _CuratedListScreen extends StatelessWidget {
   Widget _card(_Entry e) {
     return Container(
       margin: const EdgeInsets.only(bottom: 10),
-      decoration: WBBoxDecoration(world: WBWorld.vorhang, 
+      decoration: WBBoxDecoration(
+        world: WBWorld.vorhang,
         color: _kVoSurface,
         borderRadius: BorderRadius.circular(12),
         border: Border.all(color: _kGold.withValues(alpha: 0.25)),

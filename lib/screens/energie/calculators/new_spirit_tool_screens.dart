@@ -57,7 +57,8 @@ class _MoonPhaseTrackerScreenState extends State<MoonPhaseTrackerScreen> {
   Widget build(BuildContext context) {
     final moonPhase = _getCurrentMoonPhase();
 
-    return WBScaffold(world: WBWorld.energie, 
+    return WBScaffold(
+      world: WBWorld.energie,
       backgroundColor: const Color(0xFF06040F),
       appBar: WBGlassAppBar(
         world: WBWorld.energie,
@@ -228,7 +229,8 @@ class _MoonPhaseTrackerScreenState extends State<MoonPhaseTrackerScreen> {
       child: Container(
         margin: EdgeInsets.only(bottom: 12),
         padding: EdgeInsets.all(16),
-        decoration: WBBoxDecoration(world: WBWorld.energie, 
+        decoration: WBBoxDecoration(
+          world: WBWorld.energie,
           color: isSelected
               ? Colors.indigo.withValues(alpha: 0.3)
               : Colors.white.withValues(alpha: 0.05),

@@ -294,7 +294,8 @@ class _UrsprungMapTabState extends State<UrsprungMapTab>
                     child: Container(
                       padding: const EdgeInsets.symmetric(
                           horizontal: 12, vertical: 6),
-                      decoration: WBBoxDecoration(world: WBWorld.ursprung, 
+                      decoration: WBBoxDecoration(
+                        world: WBWorld.ursprung,
                         color: active
                             ? _cyan.withValues(alpha: 0.9)
                             : _cyan.withValues(alpha: 0.1),
@@ -389,7 +390,8 @@ class _UrsprungMapTabState extends State<UrsprungMapTab>
                 children: [
                   Container(
                     padding: const EdgeInsets.all(10),
-                    decoration: WBBoxDecoration(world: WBWorld.ursprung, 
+                    decoration: WBBoxDecoration(
+                      world: WBWorld.ursprung,
                       color: accent.withValues(alpha: 0.18),
                       borderRadius: BorderRadius.circular(12),
                       border: Border.all(color: accent.withValues(alpha: 0.5)),
@@ -503,7 +505,8 @@ class _UrsprungMapTabState extends State<UrsprungMapTab>
       onTap: () => setState(() => _detailTabIndex = index),
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
-        decoration: WBBoxDecoration(world: WBWorld.ursprung, 
+        decoration: WBBoxDecoration(
+          world: WBWorld.ursprung,
           color: active ? accent.withValues(alpha: 0.22) : Colors.transparent,
           borderRadius: BorderRadius.circular(16),
           border: Border.all(color: active ? accent : Colors.white24),
@@ -545,7 +548,8 @@ class _UrsprungMapTabState extends State<UrsprungMapTab>
           children: [
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-              decoration: WBBoxDecoration(world: WBWorld.ursprung, 
+              decoration: WBBoxDecoration(
+                world: WBWorld.ursprung,
                 color: accent.withValues(alpha: 0.15),
                 borderRadius: BorderRadius.circular(8),
                 border: Border.all(color: accent.withValues(alpha: 0.5)),
@@ -622,7 +626,8 @@ class _UrsprungMapTabState extends State<UrsprungMapTab>
                 .map((r) => Container(
                       padding: const EdgeInsets.symmetric(
                           horizontal: 10, vertical: 4),
-                      decoration: WBBoxDecoration(world: WBWorld.ursprung, 
+                      decoration: WBBoxDecoration(
+                        world: WBWorld.ursprung,
                         color: accent.withValues(alpha: 0.1),
                         borderRadius: BorderRadius.circular(20),
                         border:

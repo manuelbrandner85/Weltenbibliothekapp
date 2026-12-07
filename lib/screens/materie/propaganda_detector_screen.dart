@@ -80,7 +80,8 @@ class _PropagandaDetectorScreenState extends State<PropagandaDetectorScreen>
 
   @override
   Widget build(BuildContext context) {
-    return WBScaffold(world: WBWorld.materie, 
+    return WBScaffold(
+      world: WBWorld.materie,
       backgroundColor: const Color(0xFF0A0A0A),
       body: Container(
         decoration: const BoxDecoration(
@@ -160,7 +161,8 @@ class _PropagandaDetectorScreenState extends State<PropagandaDetectorScreen>
                       // Info Box
                       Container(
                         padding: const EdgeInsets.all(16),
-                        decoration: WBBoxDecoration(world: WBWorld.materie, 
+                        decoration: WBBoxDecoration(
+                          world: WBWorld.materie,
                           color: Colors.blue.withValues(alpha: 0.1),
                           borderRadius: BorderRadius.circular(12),
                           border: Border.all(
@@ -189,7 +191,8 @@ class _PropagandaDetectorScreenState extends State<PropagandaDetectorScreen>
 
                       // Input Field
                       Container(
-                        decoration: WBBoxDecoration(world: WBWorld.materie, 
+                        decoration: WBBoxDecoration(
+                          world: WBWorld.materie,
                           color: Colors.white.withValues(alpha: 0.05),
                           borderRadius: BorderRadius.circular(16),
                           border: Border.all(
@@ -306,7 +309,8 @@ class _PropagandaDetectorScreenState extends State<PropagandaDetectorScreen>
           builder: (context, child) {
             return Container(
               padding: const EdgeInsets.all(24),
-              decoration: WBBoxDecoration(world: WBWorld.materie, 
+              decoration: WBBoxDecoration(
+                world: WBWorld.materie,
                 gradient: LinearGradient(
                   colors: [
                     verdictColor.withValues(
@@ -428,7 +432,8 @@ class _PropagandaDetectorScreenState extends State<PropagandaDetectorScreen>
         ...items.map((item) => Container(
               margin: const EdgeInsets.only(bottom: 8),
               padding: const EdgeInsets.all(16),
-              decoration: WBBoxDecoration(world: WBWorld.materie, 
+              decoration: WBBoxDecoration(
+                world: WBWorld.materie,
                 color: color.withValues(alpha: 0.1),
                 borderRadius: BorderRadius.circular(12),
                 border: Border.all(

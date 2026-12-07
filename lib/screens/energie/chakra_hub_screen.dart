@@ -221,7 +221,8 @@ class _ChakraHubScreenState extends State<ChakraHubScreen>
 
   @override
   Widget build(BuildContext context) {
-    return WBScaffold(world: WBWorld.energie, 
+    return WBScaffold(
+      world: WBWorld.energie,
       backgroundColor: _bg,
       extendBodyBehindAppBar: true,
       appBar: AppBar(
@@ -334,7 +335,8 @@ class _ChakraHubScreenState extends State<ChakraHubScreen>
     return Container(
       margin: const EdgeInsets.fromLTRB(20, 8, 20, 4),
       padding: const EdgeInsets.symmetric(vertical: 20),
-      decoration: WBBoxDecoration(world: WBWorld.energie, 
+      decoration: WBBoxDecoration(
+        world: WBWorld.energie,
         color: _card.withValues(alpha: 0.85),
         borderRadius: BorderRadius.circular(20),
         border: Border.all(color: Colors.white.withValues(alpha: 0.08)),
@@ -567,7 +569,8 @@ class _QuickActionButton extends StatelessWidget {
       child: WbTapScale(
         onTap: onTap,
         child: Container(
-          decoration: WBBoxDecoration(world: WBWorld.energie, 
+          decoration: WBBoxDecoration(
+            world: WBWorld.energie,
             color: color.withValues(alpha: 0.12),
             borderRadius: BorderRadius.circular(14),
             border: Border.all(color: color.withValues(alpha: 0.3)),
@@ -633,7 +636,8 @@ class _ChakraCard extends StatelessWidget {
       child: AnimatedContainer(
         duration: const Duration(milliseconds: 300),
         curve: Curves.easeOutCubic,
-        decoration: WBBoxDecoration(world: WBWorld.energie, 
+        decoration: WBBoxDecoration(
+          world: WBWorld.energie,
           color: isExpanded
               ? info.color.withValues(alpha: 0.12)
               : const Color(0xFF100B1E).withValues(alpha: 0.9),
@@ -804,7 +808,8 @@ class _ChakraCard extends StatelessWidget {
           // Affirmation
           Container(
             padding: const EdgeInsets.all(12),
-            decoration: WBBoxDecoration(world: WBWorld.energie, 
+            decoration: WBBoxDecoration(
+              world: WBWorld.energie,
               color: info.color.withValues(alpha: 0.08),
               borderRadius: BorderRadius.circular(10),
               border: Border.all(color: info.color.withValues(alpha: 0.2)),
@@ -864,7 +869,8 @@ class _MetaChip extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-      decoration: WBBoxDecoration(world: WBWorld.energie, 
+      decoration: WBBoxDecoration(
+        world: WBWorld.energie,
         color: color.withValues(alpha: 0.1),
         borderRadius: BorderRadius.circular(20),
         border: Border.all(color: color.withValues(alpha: 0.25)),
@@ -1003,7 +1009,8 @@ class _Chakra3DScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return WBScaffold(world: WBWorld.energie, 
+    return WBScaffold(
+      world: WBWorld.energie,
       backgroundColor: const Color(0xFF0A0612),
       appBar: AppBar(
         backgroundColor: Colors.transparent,

@@ -157,7 +157,8 @@ extension _Widgets1 on _NumerologyCalculatorScreenState {
             const SizedBox(height: 12),
             Container(
               padding: const EdgeInsets.all(12),
-              decoration: WBBoxDecoration(world: WBWorld.energie, 
+              decoration: WBBoxDecoration(
+                world: WBWorld.energie,
                 color: const Color(0xFFC9A84C).withValues(alpha: 0.08),
                 borderRadius: BorderRadius.circular(12),
                 border: Border.all(
@@ -207,7 +208,8 @@ extension _Widgets1 on _NumerologyCalculatorScreenState {
             '${p.birthDate.year}';
     return Container(
       padding: const EdgeInsets.all(14),
-      decoration: WBBoxDecoration(world: WBWorld.energie, 
+      decoration: WBBoxDecoration(
+        world: WBWorld.energie,
         gradient: LinearGradient(
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
@@ -275,7 +277,8 @@ extension _Widgets1 on _NumerologyCalculatorScreenState {
           ),
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-            decoration: WBBoxDecoration(world: WBWorld.energie, 
+            decoration: WBBoxDecoration(
+              world: WBWorld.energie,
               color: const Color(0xFF7C4DFF).withValues(alpha: 0.3),
               borderRadius: BorderRadius.circular(14),
               border: Border.all(
@@ -298,7 +301,8 @@ extension _Widgets1 on _NumerologyCalculatorScreenState {
   Widget _buildSystemToggle() {
     return Container(
       padding: const EdgeInsets.all(4),
-      decoration: WBBoxDecoration(world: WBWorld.energie, 
+      decoration: WBBoxDecoration(
+        world: WBWorld.energie,
         color: Colors.white.withValues(alpha: 0.05),
         borderRadius: BorderRadius.circular(24),
         border:
@@ -376,7 +380,8 @@ extension _Widgets1 on _NumerologyCalculatorScreenState {
         filter: ImageFilter.blur(sigmaX: 12, sigmaY: 12),
         child: Container(
           padding: const EdgeInsets.all(14),
-          decoration: WBBoxDecoration(world: WBWorld.energie, 
+          decoration: WBBoxDecoration(
+            world: WBWorld.energie,
             color: Colors.white.withValues(alpha: 0.05),
             borderRadius: BorderRadius.circular(16),
             border: Border.all(
@@ -628,7 +633,8 @@ extension _Widgets1 on _NumerologyCalculatorScreenState {
         filter: ImageFilter.blur(sigmaX: 12, sigmaY: 12),
         child: Container(
           padding: const EdgeInsets.all(14),
-          decoration: WBBoxDecoration(world: WBWorld.energie, 
+          decoration: WBBoxDecoration(
+            world: WBWorld.energie,
             gradient: LinearGradient(
               colors: [
                 accent.withValues(alpha: 0.14),
@@ -843,7 +849,8 @@ extension _Widgets1 on _NumerologyCalculatorScreenState {
                   filter: ImageFilter.blur(sigmaX: 12, sigmaY: 12),
                   child: Container(
                     padding: const EdgeInsets.all(14),
-                    decoration: WBBoxDecoration(world: WBWorld.energie, 
+                    decoration: WBBoxDecoration(
+                      world: WBWorld.energie,
                       color: Colors.white.withValues(alpha: 0.05),
                       borderRadius: BorderRadius.circular(16),
                       border: Border.all(

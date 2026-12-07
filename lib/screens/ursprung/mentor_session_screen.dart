@@ -400,7 +400,8 @@ class _MentorSessionScreenState extends State<MentorSessionScreen>
 
   @override
   Widget build(BuildContext context) {
-    return WBScaffold(world: WBWorld.ursprung, 
+    return WBScaffold(
+      world: WBWorld.ursprung,
       backgroundColor: _bg,
       body: SafeArea(
         child: Column(
@@ -665,7 +666,8 @@ class _MentorSessionScreenState extends State<MentorSessionScreen>
                           horizontal: 12,
                           vertical: 8,
                         ),
-                        decoration: WBBoxDecoration(world: WBWorld.ursprung, 
+                        decoration: WBBoxDecoration(
+                          world: WBWorld.ursprung,
                           color: isUser
                               ? Colors.white.withValues(alpha: 0.08)
                               : _accent.withValues(alpha: 0.1),

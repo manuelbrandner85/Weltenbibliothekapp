@@ -320,7 +320,8 @@ class _AstrologyCalculatorScreenState extends State<AstrologyCalculatorScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return WBScaffold(world: WBWorld.energie, 
+    return WBScaffold(
+      world: WBWorld.energie,
       backgroundColor: const Color(0xFF0A0A0A),
       appBar: WBGlassAppBar(
         world: WBWorld.energie,
@@ -363,7 +364,8 @@ class _AstrologyCalculatorScreenState extends State<AstrologyCalculatorScreen> {
       color: Colors.transparent,
       child: Container(
         padding: const EdgeInsets.all(20),
-        decoration: WBBoxDecoration(world: WBWorld.energie, 
+        decoration: WBBoxDecoration(
+          world: WBWorld.energie,
           gradient: LinearGradient(
             colors: [
               const Color(0xFF1976D2).withValues(alpha: 0.3),
@@ -457,7 +459,8 @@ class _AstrologyCalculatorScreenState extends State<AstrologyCalculatorScreen> {
       color: Colors.transparent,
       child: Container(
         padding: const EdgeInsets.all(20),
-        decoration: WBBoxDecoration(world: WBWorld.energie, 
+        decoration: WBBoxDecoration(
+          world: WBWorld.energie,
           gradient: LinearGradient(
             colors: [
               Color(details['color']).withValues(alpha: 0.3),
@@ -537,7 +540,8 @@ class _AstrologyCalculatorScreenState extends State<AstrologyCalculatorScreen> {
       color: Colors.transparent,
       child: Container(
         padding: const EdgeInsets.all(20),
-        decoration: WBBoxDecoration(world: WBWorld.energie, 
+        decoration: WBBoxDecoration(
+          world: WBWorld.energie,
           gradient: const LinearGradient(
             colors: [
               Color(0xFF6A1B9A),

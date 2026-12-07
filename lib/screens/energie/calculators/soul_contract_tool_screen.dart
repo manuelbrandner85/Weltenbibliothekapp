@@ -51,7 +51,8 @@ class _SoulContractToolScreenState extends State<SoulContractToolScreen>
 
   @override
   Widget build(BuildContext context) {
-    return WBScaffold(world: WBWorld.energie, 
+    return WBScaffold(
+      world: WBWorld.energie,
       backgroundColor: const Color(0xFF06040F),
       appBar: AppBar(
         backgroundColor: Colors.white.withValues(alpha: 0.05),
@@ -192,7 +193,8 @@ class _NewContractTabState extends State<_NewContractTab> {
             // Mystische Header-Karte mit goldener Atmosphäre
             Container(
               padding: const EdgeInsets.all(16),
-              decoration: WBBoxDecoration(world: WBWorld.energie, 
+              decoration: WBBoxDecoration(
+                world: WBWorld.energie,
                 gradient: LinearGradient(
                   colors: [
                     _kGold.withValues(alpha: 0.12),
@@ -256,7 +258,8 @@ class _NewContractTabState extends State<_NewContractTab> {
               child: Container(
                 padding:
                     const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
-                decoration: WBBoxDecoration(world: WBWorld.energie, 
+                decoration: WBBoxDecoration(
+                  world: WBWorld.energie,
                   color: Colors.white.withValues(alpha: 0.06),
                   borderRadius: BorderRadius.circular(12),
                   border:
@@ -375,7 +378,8 @@ class _NewContractTabState extends State<_NewContractTab> {
           borderRadius: BorderRadius.vertical(top: Radius.circular(20))),
       builder: (sheetCtx) => StatefulBuilder(
         builder: (sheetCtx2, setSheet) => Container(
-          decoration: WBBoxDecoration(world: WBWorld.energie, 
+          decoration: WBBoxDecoration(
+            world: WBWorld.energie,
             color: const Color(0xFF0D0A1A),
             borderRadius: const BorderRadius.vertical(top: Radius.circular(20)),
             border: Border.all(color: _kGold.withValues(alpha: 0.3), width: 1),
@@ -537,7 +541,8 @@ class _ResultPreview extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       padding: const EdgeInsets.all(16),
-      decoration: WBBoxDecoration(world: WBWorld.energie, 
+      decoration: WBBoxDecoration(
+        world: WBWorld.energie,
         gradient: LinearGradient(
           colors: [
             _kGold.withValues(alpha: 0.12),
@@ -771,7 +776,8 @@ class _HistoryTabState extends State<_HistoryTab> {
           return Container(
             margin: const EdgeInsets.only(bottom: 10),
             padding: const EdgeInsets.all(14),
-            decoration: WBBoxDecoration(world: WBWorld.energie, 
+            decoration: WBBoxDecoration(
+              world: WBWorld.energie,
               color: Colors.white.withValues(alpha: 0.05),
               borderRadius: BorderRadius.circular(14),
               border: Border.all(color: _kGold.withValues(alpha: 0.3)),
@@ -831,7 +837,8 @@ class _HistoryTabState extends State<_HistoryTab> {
                   const SizedBox(height: 10),
                   Container(
                     padding: const EdgeInsets.all(10),
-                    decoration: WBBoxDecoration(world: WBWorld.energie, 
+                    decoration: WBBoxDecoration(
+                        world: WBWorld.energie,
                         color: Colors.white.withValues(alpha: 0.05),
                         borderRadius: BorderRadius.circular(8),
                         border: Border.all(
@@ -859,7 +866,8 @@ class _NumBadge extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-      decoration: WBBoxDecoration(world: WBWorld.energie, 
+      decoration: WBBoxDecoration(
+          world: WBWorld.energie,
           color: _kGold.withValues(alpha: 0.07),
           borderRadius: BorderRadius.circular(20),
           border: Border.all(color: _kGold.withValues(alpha: 0.4)),
@@ -1002,7 +1010,8 @@ class _MeaningCard extends StatelessWidget {
     return Container(
       margin: const EdgeInsets.only(bottom: 14),
       padding: const EdgeInsets.all(14),
-      decoration: WBBoxDecoration(world: WBWorld.energie, 
+      decoration: WBBoxDecoration(
+        world: WBWorld.energie,
         color: Colors.white.withValues(alpha: 0.04),
         borderRadius: BorderRadius.circular(14),
         border: Border.all(color: accent.withValues(alpha: 0.4)),
@@ -1064,7 +1073,8 @@ class _MeaningCard extends StatelessWidget {
                   .map((k) => Container(
                         padding: const EdgeInsets.symmetric(
                             horizontal: 8, vertical: 3),
-                        decoration: WBBoxDecoration(world: WBWorld.energie, 
+                        decoration: WBBoxDecoration(
+                            world: WBWorld.energie,
                             color: accent.withValues(alpha: 0.1),
                             borderRadius: BorderRadius.circular(20),
                             border: Border.all(
@@ -1090,7 +1100,8 @@ class _MeaningCard extends StatelessWidget {
             const SizedBox(height: 10),
             Container(
               padding: const EdgeInsets.all(10),
-              decoration: WBBoxDecoration(world: WBWorld.energie, 
+              decoration: WBBoxDecoration(
+                  world: WBWorld.energie,
                   color: Colors.lightGreenAccent.withValues(alpha: 0.05),
                   borderRadius: BorderRadius.circular(10),
                   border: Border.all(

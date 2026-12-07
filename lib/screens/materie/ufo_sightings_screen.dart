@@ -355,7 +355,8 @@ class _UfoSightingsScreenState extends State<UfoSightingsScreen>
 
   @override
   Widget build(BuildContext context) {
-    return WBScaffold(world: WBWorld.materie, 
+    return WBScaffold(
+      world: WBWorld.materie,
       backgroundColor: const Color(0xFF04080F),
       appBar: WBGlassAppBar(
         world: WBWorld.materie,
@@ -460,7 +461,8 @@ class _UfoSightingsScreenState extends State<UfoSightingsScreen>
     return Container(
       margin: const EdgeInsets.fromLTRB(12, 12, 12, 0),
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-      decoration: WBBoxDecoration(world: WBWorld.materie, 
+      decoration: WBBoxDecoration(
+        world: WBWorld.materie,
         gradient: LinearGradient(
           colors: [_kAccent.withAlpha(40), _kSurface],
           begin: Alignment.centerLeft,
@@ -508,7 +510,8 @@ class _UfoSightingsScreenState extends State<UfoSightingsScreen>
 
     return Container(
       margin: const EdgeInsets.only(bottom: 10),
-      decoration: WBBoxDecoration(world: WBWorld.materie, 
+      decoration: WBBoxDecoration(
+        world: WBWorld.materie,
         color: _kSurface,
         borderRadius: BorderRadius.circular(14),
         border: Border.all(color: _kBorder),
@@ -645,7 +648,8 @@ class _UfoSightingsScreenState extends State<UfoSightingsScreen>
     return Container(
       margin: const EdgeInsets.fromLTRB(12, 12, 12, 0),
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-      decoration: WBBoxDecoration(world: WBWorld.materie, 
+      decoration: WBBoxDecoration(
+        world: WBWorld.materie,
         gradient: LinearGradient(
           colors: [Color(0xFF4A0000), _kSurface],
           begin: Alignment.centerLeft,
@@ -671,7 +675,8 @@ class _UfoSightingsScreenState extends State<UfoSightingsScreen>
             },
             child: Container(
               padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-              decoration: WBBoxDecoration(world: WBWorld.materie, 
+              decoration: WBBoxDecoration(
+                world: WBWorld.materie,
                 color: _kAccent.withAlpha(25),
                 borderRadius: BorderRadius.circular(6),
                 border: Border.all(color: _kBorder),
@@ -747,7 +752,8 @@ class _UfoSightingsScreenState extends State<UfoSightingsScreen>
 
     return Container(
       margin: const EdgeInsets.only(bottom: 10),
-      decoration: WBBoxDecoration(world: WBWorld.materie, 
+      decoration: WBBoxDecoration(
+        world: WBWorld.materie,
         color: _kSurface,
         borderRadius: BorderRadius.circular(14),
         border: Border.all(color: _kBorder),
@@ -761,7 +767,8 @@ class _UfoSightingsScreenState extends State<UfoSightingsScreen>
             Container(
               width: 52,
               padding: const EdgeInsets.symmetric(vertical: 6, horizontal: 4),
-              decoration: WBBoxDecoration(world: WBWorld.materie, 
+              decoration: WBBoxDecoration(
+                world: WBWorld.materie,
                 color: energyColor.withAlpha(25),
                 borderRadius: BorderRadius.circular(10),
                 border: Border.all(color: energyColor.withAlpha(80)),
@@ -836,7 +843,8 @@ class _UfoSightingsScreenState extends State<UfoSightingsScreen>
   Widget _infoChip(IconData icon, String label) {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 3),
-      decoration: WBBoxDecoration(world: WBWorld.materie, 
+      decoration: WBBoxDecoration(
+        world: WBWorld.materie,
         color: _kSurfaceAlt,
         borderRadius: BorderRadius.circular(6),
         border: Border.all(color: _kBorder),
@@ -900,7 +908,8 @@ class _UfoSightingsScreenState extends State<UfoSightingsScreen>
     return Container(
       margin: const EdgeInsets.fromLTRB(12, 12, 12, 0),
       padding: const EdgeInsets.all(14),
-      decoration: WBBoxDecoration(world: WBWorld.materie, 
+      decoration: WBBoxDecoration(
+        world: WBWorld.materie,
         color: _kSurface,
         borderRadius: BorderRadius.circular(12),
         border: Border.all(color: _kBorder),
@@ -1030,7 +1039,8 @@ class _UfoSightingsScreenState extends State<UfoSightingsScreen>
     return Container(
       margin: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
-      decoration: WBBoxDecoration(world: WBWorld.materie, 
+      decoration: WBBoxDecoration(
+        world: WBWorld.materie,
         color: _kAccentDim.withAlpha(30),
         borderRadius: BorderRadius.circular(10),
         border: Border.all(color: _kAccentDim),
@@ -1069,7 +1079,8 @@ class _UfoSightingsScreenState extends State<UfoSightingsScreen>
     return Container(
       margin: const EdgeInsets.only(bottom: 8),
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
-      decoration: WBBoxDecoration(world: WBWorld.materie, 
+      decoration: WBBoxDecoration(
+        world: WBWorld.materie,
         color: _kSurface,
         borderRadius: BorderRadius.circular(12),
         border: Border.all(color: _kBorder),
@@ -1128,7 +1139,8 @@ class _UfoSightingsScreenState extends State<UfoSightingsScreen>
   Widget _badge(IconData icon, String label) {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 3),
-      decoration: WBBoxDecoration(world: WBWorld.materie, 
+      decoration: WBBoxDecoration(
+        world: WBWorld.materie,
         color: _kSurfaceAlt,
         borderRadius: BorderRadius.circular(6),
         border: Border.all(color: _kBorder),

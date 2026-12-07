@@ -264,7 +264,8 @@ class _AuraQuizScreenState extends State<AuraQuizScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return WBScaffold(world: WBWorld.energie, 
+    return WBScaffold(
+      world: WBWorld.energie,
       backgroundColor: _bg,
       appBar: AppBar(
         backgroundColor: const Color(0xFFAD1457),
@@ -340,7 +341,8 @@ class _AuraQuizScreenState extends State<AuraQuizScreen> {
     return Container(
       margin: const EdgeInsets.only(bottom: 10),
       padding: const EdgeInsets.all(12),
-      decoration: WBBoxDecoration(world: WBWorld.energie, 
+      decoration: WBBoxDecoration(
+        world: WBWorld.energie,
         color: _surface,
         borderRadius: BorderRadius.circular(12),
         border: Border.all(color: Colors.white.withValues(alpha: 0.08)),
@@ -361,7 +363,8 @@ class _AuraQuizScreenState extends State<AuraQuizScreen> {
                 margin: const EdgeInsets.only(bottom: 4),
                 padding:
                     const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
-                decoration: WBBoxDecoration(world: WBWorld.energie, 
+                decoration: WBBoxDecoration(
+                  world: WBWorld.energie,
                   color: _answers[i] == j
                       ? const Color(0xFFAD1457).withValues(alpha: 0.25)
                       : Colors.transparent,
@@ -473,7 +476,8 @@ class _AuraQuizScreenState extends State<AuraQuizScreen> {
         const SizedBox(height: 18),
         Container(
           padding: const EdgeInsets.all(14),
-          decoration: WBBoxDecoration(world: WBWorld.energie, 
+          decoration: WBBoxDecoration(
+            world: WBWorld.energie,
             color: _surface,
             borderRadius: BorderRadius.circular(14),
             border: Border.all(color: dominant.color.withValues(alpha: 0.4)),

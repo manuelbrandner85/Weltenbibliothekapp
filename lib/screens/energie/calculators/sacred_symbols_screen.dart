@@ -185,7 +185,8 @@ class _SacredSymbolsScreenState extends State<SacredSymbolsScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return WBScaffold(world: WBWorld.energie, 
+    return WBScaffold(
+      world: WBWorld.energie,
       backgroundColor: _bg,
       appBar: AppBar(
         backgroundColor: _accent.withValues(alpha: 0.9),
@@ -265,7 +266,8 @@ class _SacredSymbolsScreenState extends State<SacredSymbolsScreen> {
       onTap: () => setState(() => _filterTradition = t),
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
-        decoration: WBBoxDecoration(world: WBWorld.energie, 
+        decoration: WBBoxDecoration(
+          world: WBWorld.energie,
           color: selected ? _accent : Colors.white.withValues(alpha: 0.06),
           borderRadius: BorderRadius.circular(20),
           border: Border.all(
@@ -294,7 +296,8 @@ class _SacredSymbolsScreenState extends State<SacredSymbolsScreen> {
         child: Stack(
           children: [
             Container(
-              decoration: WBBoxDecoration(world: WBWorld.energie, 
+              decoration: WBBoxDecoration(
+                world: WBWorld.energie,
                 color: _surface,
                 borderRadius: BorderRadius.circular(14),
                 border: Border.all(color: _accent.withValues(alpha: 0.25)),
@@ -482,7 +485,8 @@ class _SymbolDetailSheetState extends State<_SymbolDetailSheet> {
             else if (_wiki != null) ...[
               Container(
                 padding: const EdgeInsets.all(14),
-                decoration: WBBoxDecoration(world: WBWorld.energie, 
+                decoration: WBBoxDecoration(
+                  world: WBWorld.energie,
                   color: Colors.white.withValues(alpha: 0.05),
                   borderRadius: BorderRadius.circular(12),
                   border:

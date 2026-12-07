@@ -106,7 +106,8 @@ class _CrystalPhotoIdScreenState extends State<CrystalPhotoIdScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return WBScaffold(world: WBWorld.energie, 
+    return WBScaffold(
+      world: WBWorld.energie,
       backgroundColor: _bg,
       appBar: AppBar(
         backgroundColor: _accent,
@@ -142,7 +143,8 @@ class _CrystalPhotoIdScreenState extends State<CrystalPhotoIdScreen> {
               AspectRatio(
                 aspectRatio: 1,
                 child: Container(
-                  decoration: WBBoxDecoration(world: WBWorld.energie, 
+                  decoration: WBBoxDecoration(
+                    world: WBWorld.energie,
                     color: _surface,
                     borderRadius: BorderRadius.circular(16),
                     border: Border.all(color: _accent.withValues(alpha: 0.4)),
@@ -229,7 +231,8 @@ class _CrystalPhotoIdScreenState extends State<CrystalPhotoIdScreen> {
               if (_result != null)
                 Container(
                   padding: const EdgeInsets.all(14),
-                  decoration: WBBoxDecoration(world: WBWorld.energie, 
+                  decoration: WBBoxDecoration(
+                    world: WBWorld.energie,
                     gradient: LinearGradient(colors: [
                       const Color(0xFF7C4DFF).withValues(alpha: 0.3),
                       _surface
@@ -260,7 +263,8 @@ class _CrystalPhotoIdScreenState extends State<CrystalPhotoIdScreen> {
               if (_error != null)
                 Container(
                   padding: const EdgeInsets.all(14),
-                  decoration: WBBoxDecoration(world: WBWorld.energie, 
+                  decoration: WBBoxDecoration(
+                    world: WBWorld.energie,
                     color: Colors.redAccent.withValues(alpha: 0.15),
                     borderRadius: BorderRadius.circular(14),
                     border: Border.all(

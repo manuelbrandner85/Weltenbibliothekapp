@@ -351,7 +351,8 @@ class _VorhangHomeTabState extends State<VorhangHomeTab> {
   Widget _buildHeroSection() {
     final percent = _totalCount > 0 ? _completedCount / _totalCount : 0.0;
     return Container(
-      decoration: WBBoxDecoration(world: WBWorld.vorhang, 
+      decoration: WBBoxDecoration(
+        world: WBWorld.vorhang,
         borderRadius: BorderRadius.circular(20),
         gradient: LinearGradient(
           begin: Alignment.topLeft,
@@ -399,7 +400,8 @@ class _VorhangHomeTabState extends State<VorhangHomeTab> {
                       Container(
                         padding: const EdgeInsets.symmetric(
                             horizontal: 10, vertical: 4),
-                        decoration: WBBoxDecoration(world: WBWorld.vorhang, 
+                        decoration: WBBoxDecoration(
+                          world: WBWorld.vorhang,
                           color: _gold.withValues(alpha: 0.15),
                           borderRadius: BorderRadius.circular(20),
                           border:
@@ -542,7 +544,8 @@ class _VorhangHomeTabState extends State<VorhangHomeTab> {
         ),
         child: Container(
           padding: const EdgeInsets.all(18),
-          decoration: WBBoxDecoration(world: WBWorld.vorhang, 
+          decoration: WBBoxDecoration(
+            world: WBWorld.vorhang,
             borderRadius: BorderRadius.circular(18),
             gradient: LinearGradient(
               begin: Alignment.topLeft,
@@ -640,7 +643,8 @@ class _VorhangHomeTabState extends State<VorhangHomeTab> {
                 child: Container(
                   width: 150,
                   padding: const EdgeInsets.all(12),
-                  decoration: WBBoxDecoration(world: WBWorld.vorhang, 
+                  decoration: WBBoxDecoration(
+                    world: WBWorld.vorhang,
                     borderRadius: BorderRadius.circular(16),
                     gradient: LinearGradient(
                       begin: Alignment.topLeft,
@@ -763,7 +767,8 @@ class _VorhangHomeTabState extends State<VorhangHomeTab> {
           onTap: () => _openLesson(code),
           child: Container(
             padding: const EdgeInsets.all(20),
-            decoration: WBBoxDecoration(world: WBWorld.vorhang, 
+            decoration: WBBoxDecoration(
+              world: WBWorld.vorhang,
               borderRadius: BorderRadius.circular(18),
               gradient: LinearGradient(
                 begin: Alignment.topLeft,
@@ -929,7 +934,8 @@ class _VorhangHomeTabState extends State<VorhangHomeTab> {
         borderRadius: BorderRadius.circular(12),
         child: Container(
           padding: const EdgeInsets.all(12),
-          decoration: WBBoxDecoration(world: WBWorld.vorhang, 
+          decoration: WBBoxDecoration(
+            world: WBWorld.vorhang,
             borderRadius: BorderRadius.circular(12),
             color: _surface.withValues(alpha: 0.5),
             border: Border.all(color: _gold.withValues(alpha: 0.2)),
@@ -1042,7 +1048,8 @@ class _VorhangHomeTabState extends State<VorhangHomeTab> {
         separatorBuilder: (_, __) => const SizedBox(width: 12),
         itemBuilder: (_, __) => Container(
           width: 150,
-          decoration: WBBoxDecoration(world: WBWorld.vorhang, 
+          decoration: WBBoxDecoration(
+            world: WBWorld.vorhang,
             borderRadius: BorderRadius.circular(14),
             color: _surface.withValues(alpha: 0.4),
             border: Border.all(color: _gold.withValues(alpha: 0.1)),
@@ -1065,7 +1072,8 @@ class _VorhangHomeTabState extends State<VorhangHomeTab> {
   Widget _buildErrorCard(String err) {
     return Container(
       padding: const EdgeInsets.all(14),
-      decoration: WBBoxDecoration(world: WBWorld.vorhang, 
+      decoration: WBBoxDecoration(
+        world: WBWorld.vorhang,
         borderRadius: BorderRadius.circular(12),
         color: Colors.red.withValues(alpha: 0.1),
         border: Border.all(color: Colors.redAccent.withValues(alpha: 0.4)),

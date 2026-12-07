@@ -864,7 +864,8 @@ class _PowerNetworkMapperScreenState extends State<PowerNetworkMapperScreen>
 
   @override
   Widget build(BuildContext context) {
-    return WBScaffold(world: WBWorld.materie, 
+    return WBScaffold(
+      world: WBWorld.materie,
       backgroundColor: const Color(0xFF0A0A0A),
       body: Container(
         decoration: const BoxDecoration(
@@ -1005,7 +1006,8 @@ class _PowerNetworkMapperScreenState extends State<PowerNetworkMapperScreen>
                         Expanded(
                           child: Container(
                             padding: const EdgeInsets.all(12),
-                            decoration: WBBoxDecoration(world: WBWorld.materie, 
+                            decoration: WBBoxDecoration(
+                              world: WBWorld.materie,
                               color: Colors.blue.withValues(alpha: 0.1),
                               borderRadius: BorderRadius.circular(10),
                               border: Border.all(
@@ -1134,7 +1136,8 @@ class _PowerNetworkMapperScreenState extends State<PowerNetworkMapperScreen>
         child: SingleChildScrollView(
           child: Container(
             padding: const EdgeInsets.all(16),
-            decoration: WBBoxDecoration(world: WBWorld.materie, 
+            decoration: WBBoxDecoration(
+              world: WBWorld.materie,
               gradient: LinearGradient(
                 colors: [
                   node.color.withValues(alpha: 0.2),
@@ -1282,7 +1285,8 @@ class _PowerNetworkMapperScreenState extends State<PowerNetworkMapperScreen>
                     return Container(
                       margin: const EdgeInsets.only(bottom: 8),
                       padding: const EdgeInsets.all(12),
-                      decoration: WBBoxDecoration(world: WBWorld.materie, 
+                      decoration: WBBoxDecoration(
+                        world: WBWorld.materie,
                         color: Colors.black.withValues(alpha: 0.4),
                         borderRadius: BorderRadius.circular(10),
                         border: Border.all(
@@ -1645,7 +1649,8 @@ class _GlobeScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return WBScaffold(world: WBWorld.materie, 
+    return WBScaffold(
+      world: WBWorld.materie,
       backgroundColor: const Color(0xFF000004),
       appBar: AppBar(
         backgroundColor: Colors.transparent,

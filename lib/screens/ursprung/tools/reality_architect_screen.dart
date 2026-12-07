@@ -119,7 +119,8 @@ class _RealityArchitectScreenState extends State<RealityArchitectScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return WBScaffold(world: WBWorld.ursprung, 
+    return WBScaffold(
+      world: WBWorld.ursprung,
       backgroundColor: _bgDeep,
       appBar: AppBar(
         backgroundColor: _bgDeep,
@@ -232,7 +233,8 @@ class _RealityArchitectScreenState extends State<RealityArchitectScreen> {
                     horizontal: 14,
                     vertical: 10,
                   ),
-                  decoration: WBBoxDecoration(world: WBWorld.ursprung, 
+                  decoration: WBBoxDecoration(
+                    world: WBWorld.ursprung,
                     color: isSel
                         ? _cyan.withValues(alpha: 0.20)
                         : Colors.white.withValues(alpha: 0.04),
@@ -302,7 +304,8 @@ class _RealityArchitectScreenState extends State<RealityArchitectScreen> {
                         horizontal: 12,
                         vertical: 8,
                       ),
-                      decoration: WBBoxDecoration(world: WBWorld.ursprung, 
+                      decoration: WBBoxDecoration(
+                        world: WBWorld.ursprung,
                         color: isSel
                             ? _cyan.withValues(alpha: 0.20)
                             : Colors.white.withValues(alpha: 0.04),
@@ -630,7 +633,8 @@ class _ManifestationsTrackerState extends State<_ManifestationsTracker> {
 
   @override
   Widget build(BuildContext context) {
-    return WBScaffold(world: WBWorld.ursprung, 
+    return WBScaffold(
+      world: WBWorld.ursprung,
       backgroundColor: _bgDeep,
       appBar: AppBar(
         backgroundColor: _bgDeep,
@@ -683,7 +687,8 @@ class _ManifestationsTrackerState extends State<_ManifestationsTracker> {
     return Container(
       margin: const EdgeInsets.only(bottom: 12),
       padding: const EdgeInsets.all(14),
-      decoration: WBBoxDecoration(world: WBWorld.ursprung, 
+      decoration: WBBoxDecoration(
+        world: WBWorld.ursprung,
         color: const Color(0xFF080818),
         borderRadius: BorderRadius.circular(14),
         border: Border.all(

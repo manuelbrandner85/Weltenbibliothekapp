@@ -62,7 +62,8 @@ class _BiorhythmCompatibilityScreenState
 
   @override
   Widget build(BuildContext context) {
-    return WBScaffold(world: WBWorld.energie, 
+    return WBScaffold(
+      world: WBWorld.energie,
       backgroundColor: _bg,
       appBar: AppBar(
         backgroundColor: _accent,
@@ -107,7 +108,8 @@ class _BiorhythmCompatibilityScreenState
       onTap: onTap,
       child: Container(
         padding: const EdgeInsets.all(14),
-        decoration: WBBoxDecoration(world: WBWorld.energie, 
+        decoration: WBBoxDecoration(
+          world: WBWorld.energie,
           color: _surface,
           borderRadius: BorderRadius.circular(14),
           border: Border.all(color: _accent.withValues(alpha: 0.3)),
@@ -205,7 +207,8 @@ class _BiorhythmCompatibilityScreenState
         const SizedBox(height: 18),
         Container(
           padding: const EdgeInsets.all(14),
-          decoration: WBBoxDecoration(world: WBWorld.energie, 
+          decoration: WBBoxDecoration(
+            world: WBWorld.energie,
             color: _surface,
             borderRadius: BorderRadius.circular(12),
             border: Border.all(color: Colors.white.withValues(alpha: 0.1)),
@@ -224,7 +227,8 @@ class _BiorhythmCompatibilityScreenState
   Widget _cycleCard(String title, String desc, double a, double b, int score) {
     return Container(
       padding: const EdgeInsets.all(14),
-      decoration: WBBoxDecoration(world: WBWorld.energie, 
+      decoration: WBBoxDecoration(
+        world: WBWorld.energie,
         color: _surface,
         borderRadius: BorderRadius.circular(14),
         border: Border.all(color: _accent.withValues(alpha: 0.3)),

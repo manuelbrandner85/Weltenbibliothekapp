@@ -170,7 +170,8 @@ class _SpiritUniversalToolScreenState extends State<SpiritUniversalToolScreen>
 
   @override
   Widget build(BuildContext context) {
-    return WBScaffold(world: WBWorld.energie, 
+    return WBScaffold(
+      world: WBWorld.energie,
       backgroundColor: const Color(0xFF06040F),
       appBar: AppBar(
         flexibleSpace: AnimatedBuilder(
@@ -262,7 +263,8 @@ class _SpiritUniversalToolScreenState extends State<SpiritUniversalToolScreen>
                       // Header
                       Container(
                         padding: const EdgeInsets.all(20),
-                        decoration: WBBoxDecoration(world: WBWorld.energie, 
+                        decoration: WBBoxDecoration(
+                          world: WBWorld.energie,
                           gradient: LinearGradient(
                             colors: [
                               widget.toolColor.withValues(alpha: 0.22),
@@ -332,7 +334,8 @@ class _SpiritUniversalToolScreenState extends State<SpiritUniversalToolScreen>
                               Container(
                                 padding: const EdgeInsets.all(12),
                                 margin: const EdgeInsets.only(bottom: 12),
-                                decoration: WBBoxDecoration(world: WBWorld.energie, 
+                                decoration: WBBoxDecoration(
+                                  world: WBWorld.energie,
                                   color: Colors.black.withValues(alpha: 0.4),
                                   borderRadius: BorderRadius.circular(12),
                                   border: Border.all(
@@ -519,7 +522,8 @@ class _SpiritUniversalToolScreenState extends State<SpiritUniversalToolScreen>
         // Interpretation (hervorgehoben)
         Container(
           padding: const EdgeInsets.all(20),
-          decoration: WBBoxDecoration(world: WBWorld.energie, 
+          decoration: WBBoxDecoration(
+            world: WBWorld.energie,
             gradient: LinearGradient(
               colors: [
                 widget.toolColor.withValues(alpha: 0.2),
@@ -853,7 +857,8 @@ class _SpiritUniversalToolScreenState extends State<SpiritUniversalToolScreen>
     return Container(
       margin: const EdgeInsets.only(bottom: 12),
       padding: const EdgeInsets.all(16),
-      decoration: WBBoxDecoration(world: WBWorld.energie, 
+      decoration: WBBoxDecoration(
+        world: WBWorld.energie,
         color: Colors.white.withValues(alpha: 0.04),
         borderRadius: BorderRadius.circular(12),
         border: Border.all(color: widget.toolColor.withValues(alpha: 0.3)),
@@ -901,7 +906,8 @@ class _SpiritUniversalToolScreenState extends State<SpiritUniversalToolScreen>
     return Container(
       margin: const EdgeInsets.only(bottom: 12),
       padding: const EdgeInsets.all(16),
-      decoration: WBBoxDecoration(world: WBWorld.energie, 
+      decoration: WBBoxDecoration(
+        world: WBWorld.energie,
         color: Colors.white.withValues(alpha: 0.04),
         borderRadius: BorderRadius.circular(12),
         border: Border.all(color: widget.toolColor.withValues(alpha: 0.3)),

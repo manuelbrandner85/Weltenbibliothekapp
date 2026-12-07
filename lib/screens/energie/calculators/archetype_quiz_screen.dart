@@ -239,7 +239,8 @@ class _ArchetypeQuizScreenState extends State<ArchetypeQuizScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return WBScaffold(world: WBWorld.energie, 
+    return WBScaffold(
+      world: WBWorld.energie,
       backgroundColor: _bg,
       appBar: AppBar(
         backgroundColor: _accent,
@@ -310,7 +311,8 @@ class _ArchetypeQuizScreenState extends State<ArchetypeQuizScreen> {
     return Container(
       margin: const EdgeInsets.only(bottom: 10),
       padding: const EdgeInsets.all(12),
-      decoration: WBBoxDecoration(world: WBWorld.energie, 
+      decoration: WBBoxDecoration(
+        world: WBWorld.energie,
         color: _surface,
         borderRadius: BorderRadius.circular(12),
         border: Border.all(color: Colors.white.withValues(alpha: 0.08)),
@@ -331,7 +333,8 @@ class _ArchetypeQuizScreenState extends State<ArchetypeQuizScreen> {
                 margin: const EdgeInsets.only(bottom: 4),
                 padding:
                     const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
-                decoration: WBBoxDecoration(world: WBWorld.energie, 
+                decoration: WBBoxDecoration(
+                  world: WBWorld.energie,
                   color: _answers[i] == j
                       ? _accent.withValues(alpha: 0.25)
                       : Colors.transparent,
@@ -483,7 +486,8 @@ class _ArchetypeQuizScreenState extends State<ArchetypeQuizScreen> {
     return Container(
       margin: const EdgeInsets.only(bottom: 8),
       padding: const EdgeInsets.all(12),
-      decoration: WBBoxDecoration(world: WBWorld.energie, 
+      decoration: WBBoxDecoration(
+        world: WBWorld.energie,
         color: _surface,
         borderRadius: BorderRadius.circular(12),
         border: Border.all(color: a.color.withValues(alpha: 0.4)),

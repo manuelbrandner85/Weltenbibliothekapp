@@ -258,7 +258,8 @@ class _FrequencyGeneratorScreenState extends State<FrequencyGeneratorScreen>
 
   @override
   Widget build(BuildContext context) {
-    return WBScaffold(world: WBWorld.energie, 
+    return WBScaffold(
+      world: WBWorld.energie,
       backgroundColor: const Color(0xFF0A0A0A),
       body: Container(
         decoration: BoxDecoration(
@@ -424,7 +425,8 @@ class _FrequencyGeneratorScreenState extends State<FrequencyGeneratorScreen>
             child: Container(
               margin: const EdgeInsets.only(right: 12),
               padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
-              decoration: WBBoxDecoration(world: WBWorld.energie, 
+              decoration: WBBoxDecoration(
+                world: WBWorld.energie,
                 gradient: isActive
                     ? LinearGradient(
                         colors: [
@@ -469,7 +471,8 @@ class _FrequencyGeneratorScreenState extends State<FrequencyGeneratorScreen>
     return Container(
       margin: const EdgeInsets.all(16),
       padding: const EdgeInsets.all(20),
-      decoration: WBBoxDecoration(world: WBWorld.energie, 
+      decoration: WBBoxDecoration(
+        world: WBWorld.energie,
         gradient: LinearGradient(
           colors: [
             _getCategoryColor(_selectedCategory).withValues(alpha: 0.3),
@@ -627,7 +630,8 @@ class _FrequencyGeneratorScreenState extends State<FrequencyGeneratorScreen>
           child: Container(
             margin: const EdgeInsets.only(bottom: 12),
             padding: const EdgeInsets.all(16),
-            decoration: WBBoxDecoration(world: WBWorld.energie, 
+            decoration: WBBoxDecoration(
+              world: WBWorld.energie,
               gradient: isActive
                   ? LinearGradient(
                       colors: [

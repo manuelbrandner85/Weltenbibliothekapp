@@ -203,7 +203,8 @@ class _UrsprungCommunityTabState extends State<UrsprungCommunityTab> {
     }
 
     // postsOnly: eigenständiger Beiträge-Feed mit zurück-navigierbarer AppBar.
-    return WBScaffold(world: WBWorld.ursprung, 
+    return WBScaffold(
+      world: WBWorld.ursprung,
       backgroundColor: _bg,
       appBar: AppBar(
         backgroundColor: _surface,
@@ -312,7 +313,8 @@ class _UrsprungCommunityTabState extends State<UrsprungCommunityTab> {
       child: AnimatedContainer(
         duration: const Duration(milliseconds: 200),
         padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 8),
-        decoration: WBBoxDecoration(world: WBWorld.ursprung, 
+        decoration: WBBoxDecoration(
+          world: WBWorld.ursprung,
           color: selected ? _cyan : _cyan.withValues(alpha: 0.1),
           borderRadius: BorderRadius.circular(20),
           border: Border.all(
@@ -333,7 +335,8 @@ class _UrsprungCommunityTabState extends State<UrsprungCommunityTab> {
   Widget _buildCard(CommunityPost post) {
     return Container(
       margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
-      decoration: WBBoxDecoration(world: WBWorld.ursprung, 
+      decoration: WBBoxDecoration(
+        world: WBWorld.ursprung,
         color: _surface,
         borderRadius: BorderRadius.circular(12),
         border: const Border(left: BorderSide(color: _cyan, width: 3)),

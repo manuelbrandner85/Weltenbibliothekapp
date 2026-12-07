@@ -190,7 +190,8 @@ extension _Widgets3 on _GematriaCalculatorScreenState {
           // Global Stats
           Container(
             padding: const EdgeInsets.all(20),
-            decoration: WBBoxDecoration(world: WBWorld.energie, 
+            decoration: WBBoxDecoration(
+              world: WBWorld.energie,
               gradient: const LinearGradient(
                 colors: [Color(0xFFE91E63), Color(0xFF1E1E1E)],
               ),
@@ -304,7 +305,8 @@ extension _Widgets3 on _GematriaCalculatorScreenState {
           ...(_recentShares.map((share) => Container(
                 margin: const EdgeInsets.only(bottom: 12),
                 padding: const EdgeInsets.all(16),
-                decoration: WBBoxDecoration(world: WBWorld.energie, 
+                decoration: WBBoxDecoration(
+                  world: WBWorld.energie,
                   color: const Color(0xFF1E1E1E),
                   borderRadius: BorderRadius.circular(12),
                   border: Border.all(
@@ -423,7 +425,8 @@ extension _Widgets3 on _GematriaCalculatorScreenState {
           // Export Card
           Container(
             padding: const EdgeInsets.all(20),
-            decoration: WBBoxDecoration(world: WBWorld.energie, 
+            decoration: WBBoxDecoration(
+              world: WBWorld.energie,
               gradient: LinearGradient(
                 colors: [
                   const Color(0xFF9C27B0).withValues(alpha: 0.2),

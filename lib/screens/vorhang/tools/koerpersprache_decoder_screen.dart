@@ -379,7 +379,8 @@ class _KoerperspracheDecoderScreenState
   @override
   Widget build(BuildContext context) {
     final filtered = _filtered;
-    return WBScaffold(world: WBWorld.vorhang, 
+    return WBScaffold(
+      world: WBWorld.vorhang,
       backgroundColor: _kBg,
       appBar: WBGlassAppBar(
         world: WBWorld.vorhang,
@@ -412,7 +413,8 @@ class _KoerperspracheDecoderScreenState
     return Container(
       margin: const EdgeInsets.fromLTRB(16, 12, 16, 0),
       padding: const EdgeInsets.all(14),
-      decoration: WBBoxDecoration(world: WBWorld.vorhang, 
+      decoration: WBBoxDecoration(
+        world: WBWorld.vorhang,
         borderRadius: BorderRadius.circular(14),
         gradient: LinearGradient(
           begin: Alignment.topLeft,
@@ -566,7 +568,8 @@ class _KoerperspracheDecoderScreenState
         borderRadius: BorderRadius.circular(14),
         child: Container(
           padding: const EdgeInsets.all(14),
-          decoration: WBBoxDecoration(world: WBWorld.vorhang, 
+          decoration: WBBoxDecoration(
+            world: WBWorld.vorhang,
             borderRadius: BorderRadius.circular(14),
             gradient: LinearGradient(
               begin: Alignment.topLeft,
@@ -819,7 +822,8 @@ class _SignalDetailSheet extends StatelessWidget {
   }) =>
       Container(
         padding: const EdgeInsets.all(14),
-        decoration: WBBoxDecoration(world: WBWorld.vorhang, 
+        decoration: WBBoxDecoration(
+          world: WBWorld.vorhang,
           borderRadius: BorderRadius.circular(12),
           color: color.withValues(alpha: 0.08),
           border: Border.all(color: color.withValues(alpha: 0.35)),

@@ -135,7 +135,8 @@ class _GaldrMeditationScreenState extends State<GaldrMeditationScreen>
 
   @override
   Widget build(BuildContext context) {
-    return WBScaffold(world: WBWorld.energie, 
+    return WBScaffold(
+      world: WBWorld.energie,
       backgroundColor: const Color(0xFF030610),
       extendBodyBehindAppBar: true,
       appBar: const WBGlassAppBar(
@@ -184,7 +185,8 @@ class _GaldrMeditationScreenState extends State<GaldrMeditationScreen>
                 onTap: () => setState(() => _selected = r),
                 child: AnimatedContainer(
                   duration: const Duration(milliseconds: 200),
-                  decoration: WBBoxDecoration(world: WBWorld.energie, 
+                  decoration: WBBoxDecoration(
+                    world: WBWorld.energie,
                     gradient: LinearGradient(
                       begin: Alignment.topLeft,
                       end: Alignment.bottomRight,
@@ -237,7 +239,8 @@ class _GaldrMeditationScreenState extends State<GaldrMeditationScreen>
         const SizedBox(height: 12),
         Container(
           padding: const EdgeInsets.all(14),
-          decoration: WBBoxDecoration(world: WBWorld.energie, 
+          decoration: WBBoxDecoration(
+            world: WBWorld.energie,
             color: Colors.white.withValues(alpha: 0.04),
             borderRadius: BorderRadius.circular(14),
             border: Border.all(color: _gold.withValues(alpha: 0.3)),
@@ -276,7 +279,8 @@ class _GaldrMeditationScreenState extends State<GaldrMeditationScreen>
                   duration: const Duration(milliseconds: 180),
                   padding:
                       const EdgeInsets.symmetric(horizontal: 18, vertical: 10),
-                  decoration: WBBoxDecoration(world: WBWorld.energie, 
+                  decoration: WBBoxDecoration(
+                    world: WBWorld.energie,
                     color: sel
                         ? _gold.withValues(alpha: 0.25)
                         : Colors.white.withValues(alpha: 0.05),

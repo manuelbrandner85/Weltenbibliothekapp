@@ -236,7 +236,8 @@ class _VoiceAffirmationScreenState extends State<VoiceAffirmationScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return WBScaffold(world: WBWorld.energie, 
+    return WBScaffold(
+      world: WBWorld.energie,
       backgroundColor: _bg,
       appBar: AppBar(
         backgroundColor: _accent,
@@ -298,7 +299,8 @@ class _VoiceAffirmationScreenState extends State<VoiceAffirmationScreen> {
     return Container(
       margin: const EdgeInsets.only(bottom: 10),
       padding: const EdgeInsets.all(14),
-      decoration: WBBoxDecoration(world: WBWorld.energie, 
+      decoration: WBBoxDecoration(
+        world: WBWorld.energie,
         color: _surface,
         borderRadius: BorderRadius.circular(14),
         border: Border.all(color: _accent.withValues(alpha: 0.3)),

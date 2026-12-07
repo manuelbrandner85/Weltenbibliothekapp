@@ -107,7 +107,8 @@ class _CrystalFinderScreenState extends State<CrystalFinderScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return WBScaffold(world: WBWorld.energie, 
+    return WBScaffold(
+      world: WBWorld.energie,
       backgroundColor: const Color(0xFF06040F),
       extendBodyBehindAppBar: true,
       appBar: const WBGlassAppBar(
@@ -174,7 +175,8 @@ class _CrystalFinderScreenState extends State<CrystalFinderScreen> {
                 child: AnimatedContainer(
                   duration: const Duration(milliseconds: 180),
                   padding: const EdgeInsets.all(12),
-                  decoration: WBBoxDecoration(world: WBWorld.energie, 
+                  decoration: WBBoxDecoration(
+                    world: WBWorld.energie,
                     color: sel
                         ? _accent.withValues(alpha: 0.25)
                         : Colors.white.withValues(alpha: 0.05),
@@ -256,7 +258,8 @@ class _CrystalFinderScreenState extends State<CrystalFinderScreen> {
                   child: AnimatedContainer(
                     duration: const Duration(milliseconds: 180),
                     padding: const EdgeInsets.all(14),
-                    decoration: WBBoxDecoration(world: WBWorld.energie, 
+                    decoration: WBBoxDecoration(
+                      world: WBWorld.energie,
                       color: sel
                           ? color.withValues(alpha: 0.2)
                           : Colors.white.withValues(alpha: 0.05),
@@ -358,7 +361,8 @@ class _CrystalFinderScreenState extends State<CrystalFinderScreen> {
                 onTap: () => setState(() => _element = sel ? null : name),
                 child: AnimatedContainer(
                   duration: const Duration(milliseconds: 180),
-                  decoration: WBBoxDecoration(world: WBWorld.energie, 
+                  decoration: WBBoxDecoration(
+                    world: WBWorld.energie,
                     color: sel
                         ? _accent.withValues(alpha: 0.25)
                         : Colors.white.withValues(alpha: 0.05),
@@ -456,7 +460,8 @@ class _CrystalFinderScreenState extends State<CrystalFinderScreen> {
 
   Widget _chip(String text) => Container(
         padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-        decoration: WBBoxDecoration(world: WBWorld.energie, 
+        decoration: WBBoxDecoration(
+          world: WBWorld.energie,
           color: _accent.withValues(alpha: 0.2),
           borderRadius: BorderRadius.circular(12),
           border: Border.all(color: _accent.withValues(alpha: 0.5)),
@@ -480,7 +485,8 @@ class _CrystalFinderScreenState extends State<CrystalFinderScreen> {
           filter: ImageFilter.blur(sigmaX: 12, sigmaY: 12),
           child: Container(
             padding: const EdgeInsets.all(14),
-            decoration: WBBoxDecoration(world: WBWorld.energie, 
+            decoration: WBBoxDecoration(
+              world: WBWorld.energie,
               gradient: LinearGradient(
                 colors: [
                   c.displayColor.withValues(alpha: 0.22),

@@ -145,7 +145,8 @@ class _AlternativeHealingScreenState extends State<AlternativeHealingScreen>
 
   @override
   Widget build(BuildContext context) {
-    return WBScaffold(world: WBWorld.materie, 
+    return WBScaffold(
+      world: WBWorld.materie,
       backgroundColor: const Color(0xFF04080F),
       appBar: WBGlassAppBar(
         world: WBWorld.materie,
@@ -335,7 +336,8 @@ class _AlternativeHealingScreenState extends State<AlternativeHealingScreen>
     return Container(
       margin: const EdgeInsets.only(bottom: 12),
       padding: const EdgeInsets.all(12),
-      decoration: WBBoxDecoration(world: WBWorld.materie, 
+      decoration: WBBoxDecoration(
+        world: WBWorld.materie,
         color: Colors.teal.withValues(alpha: 0.1),
         borderRadius: BorderRadius.circular(12),
         border: Border.all(color: Colors.teal.withValues(alpha: 0.3)),

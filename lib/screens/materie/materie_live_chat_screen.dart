@@ -686,7 +686,8 @@ class _MaterieLiveChatScreenState extends State<MaterieLiveChatScreen>
 
   @override
   Widget build(BuildContext context) {
-    return WBScaffold(world: WBWorld.materie, 
+    return WBScaffold(
+      world: WBWorld.materie,
       resizeToAvoidBottomInset: true, // 📱 Mobile: Keyboard doesn't cover input
       backgroundColor: const Color(0xFF04080F),
       appBar: WBGlassAppBar(
@@ -1146,7 +1147,8 @@ class _MaterieLiveChatScreenState extends State<MaterieLiveChatScreen>
                 margin: const EdgeInsets.only(right: 6),
                 padding:
                     const EdgeInsets.symmetric(horizontal: 14, vertical: 4),
-                decoration: WBBoxDecoration(world: WBWorld.materie, 
+                decoration: WBBoxDecoration(
+                  world: WBWorld.materie,
                   gradient: isSelected
                       ? LinearGradient(colors: [
                           roomColor.withValues(alpha: 0.3),
@@ -1328,7 +1330,8 @@ class _MaterieLiveChatScreenState extends State<MaterieLiveChatScreen>
                   Container(
                     padding:
                         const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
-                    decoration: WBBoxDecoration(world: WBWorld.materie, 
+                    decoration: WBBoxDecoration(
+                      world: WBWorld.materie,
                       color: const Color(0xFFE53935).withValues(alpha: 0.15),
                       borderRadius: BorderRadius.circular(20),
                       border: Border.all(
@@ -1499,7 +1502,8 @@ class _MaterieLiveChatScreenState extends State<MaterieLiveChatScreen>
                   return GestureDetector(
                     onTap: () => Navigator.pop(context, avatar),
                     child: Container(
-                      decoration: WBBoxDecoration(world: WBWorld.materie, 
+                      decoration: WBBoxDecoration(
+                        world: WBWorld.materie,
                         gradient: const LinearGradient(
                           colors: [Colors.red, Color(0xFFE53935)],
                         ),
@@ -2295,7 +2299,8 @@ class _MaterieLiveChatScreenState extends State<MaterieLiveChatScreen>
                           child: Container(
                             padding: const EdgeInsets.symmetric(
                                 horizontal: 16, vertical: 10),
-                            decoration: WBBoxDecoration(world: WBWorld.materie, 
+                            decoration: WBBoxDecoration(
+                              world: WBWorld.materie,
                               color: const Color(0xFFE53935)
                                   .withValues(alpha: 0.15),
                               borderRadius: BorderRadius.circular(20),
@@ -2509,7 +2514,8 @@ class _MaterieLiveChatScreenState extends State<MaterieLiveChatScreen>
               borderRadius: BorderRadius.circular(16),
               child: Container(
                 padding: const EdgeInsets.all(12),
-                decoration: WBBoxDecoration(world: WBWorld.materie, 
+                decoration: WBBoxDecoration(
+                  world: WBWorld.materie,
                   gradient: isOwn
                       ? const LinearGradient(
                           begin: Alignment.topLeft,

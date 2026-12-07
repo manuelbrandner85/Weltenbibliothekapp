@@ -196,7 +196,8 @@ class _GodOracleChatScreenState extends State<GodOracleChatScreen> {
         onBack: () => setState(() => _selected = null),
       );
     }
-    return WBScaffold(world: WBWorld.energie, 
+    return WBScaffold(
+      world: WBWorld.energie,
       backgroundColor: _bg,
       appBar: AppBar(
         backgroundColor: _accent,
@@ -233,7 +234,8 @@ class _GodOracleChatScreenState extends State<GodOracleChatScreen> {
   Widget _buildGodCard(_God g) {
     return Container(
       margin: const EdgeInsets.only(bottom: 8),
-      decoration: WBBoxDecoration(world: WBWorld.energie, 
+      decoration: WBBoxDecoration(
+        world: WBWorld.energie,
         color: _surface,
         borderRadius: BorderRadius.circular(12),
         border: Border.all(color: _accent.withValues(alpha: 0.3)),
@@ -407,7 +409,8 @@ class _GodOracleChatScreenState extends State<GodOracleChatScreen> {
 
   Widget _chip(String text) => Container(
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-        decoration: WBBoxDecoration(world: WBWorld.energie, 
+        decoration: WBBoxDecoration(
+          world: WBWorld.energie,
           color: _accent.withValues(alpha: 0.2),
           borderRadius: BorderRadius.circular(16),
           border: Border.all(color: _accent.withValues(alpha: 0.5)),
@@ -422,7 +425,8 @@ class _GodOracleChatScreenState extends State<GodOracleChatScreen> {
   Widget _section(String label, String body) {
     return Container(
       padding: const EdgeInsets.all(14),
-      decoration: WBBoxDecoration(world: WBWorld.energie, 
+      decoration: WBBoxDecoration(
+        world: WBWorld.energie,
         color: Colors.white.withValues(alpha: 0.04),
         borderRadius: BorderRadius.circular(12),
         border: Border.all(color: Colors.white.withValues(alpha: 0.08)),
@@ -770,7 +774,8 @@ class _GodChatViewState extends State<_GodChatView> {
 
   @override
   Widget build(BuildContext context) {
-    return WBScaffold(world: WBWorld.energie, 
+    return WBScaffold(
+      world: WBWorld.energie,
       backgroundColor: _bg,
       appBar: AppBar(
         backgroundColor: _accent,
@@ -854,7 +859,8 @@ class _GodChatViewState extends State<_GodChatView> {
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
         constraints:
             BoxConstraints(maxWidth: MediaQuery.of(context).size.width * 0.78),
-        decoration: WBBoxDecoration(world: WBWorld.energie, 
+        decoration: WBBoxDecoration(
+          world: WBWorld.energie,
           color: isUser ? _accent.withValues(alpha: 0.7) : _surface,
           borderRadius: BorderRadius.circular(14),
           border: Border.all(

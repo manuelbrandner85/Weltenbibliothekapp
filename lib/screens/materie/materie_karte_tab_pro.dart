@@ -192,7 +192,8 @@ class _MaterieKarteTabProState extends State<MaterieKarteTabPro>
 
   @override
   Widget build(BuildContext context) {
-    return WBScaffold(world: WBWorld.materie, 
+    return WBScaffold(
+      world: WBWorld.materie,
       backgroundColor: const Color(0xFF04080F),
       body: Stack(
         children: [
@@ -286,7 +287,8 @@ class _MaterieKarteTabProState extends State<MaterieKarteTabPro>
               right: 24,
               child: Container(
                 padding: const EdgeInsets.all(16),
-                decoration: WBBoxDecoration(world: WBWorld.materie, 
+                decoration: WBBoxDecoration(
+                  world: WBWorld.materie,
                   color: const Color(0xFF04080F).withValues(alpha: 0.92),
                   borderRadius: BorderRadius.circular(16),
                   border: Border.all(
@@ -392,7 +394,8 @@ class _MaterieKarteTabProState extends State<MaterieKarteTabPro>
                                   height: 32,
                                   padding: const EdgeInsets.symmetric(
                                       horizontal: 16),
-                                  decoration: WBBoxDecoration(world: WBWorld.materie, 
+                                  decoration: WBBoxDecoration(
+                                    world: WBWorld.materie,
                                     color: Colors.black.withValues(alpha: 0.45),
                                     borderRadius: BorderRadius.circular(20),
                                     border: Border.all(
@@ -458,7 +461,8 @@ class _MaterieKarteTabProState extends State<MaterieKarteTabPro>
           filter: ImageFilter.blur(sigmaX: 24, sigmaY: 24),
           child: Container(
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
-            decoration: WBBoxDecoration(world: WBWorld.materie, 
+            decoration: WBBoxDecoration(
+              world: WBWorld.materie,
               color: const Color(0xB30C1022),
               borderRadius: BorderRadius.circular(20),
               border: Border.all(
@@ -628,7 +632,8 @@ class _MaterieKarteTabProState extends State<MaterieKarteTabPro>
           child: Container(
             constraints: BoxConstraints(
                 maxHeight: MediaQuery.of(context).size.height * 0.6),
-            decoration: WBBoxDecoration(world: WBWorld.materie, 
+            decoration: WBBoxDecoration(
+              world: WBWorld.materie,
               color: Colors.black.withValues(alpha: 0.75),
               borderRadius:
                   const BorderRadius.vertical(top: Radius.circular(24)),
@@ -884,7 +889,8 @@ class _MaterieKarteTabProState extends State<MaterieKarteTabPro>
                   horizontal: 12,
                   vertical: 6,
                 ),
-                decoration: WBBoxDecoration(world: WBWorld.materie, 
+                decoration: WBBoxDecoration(
+                  world: WBWorld.materie,
                   color: Colors.white.withValues(alpha: 0.1),
                   borderRadius: BorderRadius.circular(16),
                   border: Border.all(
@@ -1182,7 +1188,8 @@ class _MaterieKarteTabProState extends State<MaterieKarteTabPro>
         onTap: () => setState(() => _ytPlaying = isPlaying ? null : video),
         child: Container(
           margin: const EdgeInsets.only(bottom: 12),
-          decoration: WBBoxDecoration(world: WBWorld.materie, 
+          decoration: WBBoxDecoration(
+            world: WBWorld.materie,
             borderRadius: BorderRadius.circular(12),
             border: Border.all(
               color: isPlaying ? Colors.red : Colors.red.withValues(alpha: 0.3),
@@ -1260,7 +1267,8 @@ class _MaterieKarteTabProState extends State<MaterieKarteTabPro>
                               margin: const EdgeInsets.only(left: 4),
                               padding: const EdgeInsets.symmetric(
                                   horizontal: 5, vertical: 2),
-                              decoration: WBBoxDecoration(world: WBWorld.materie, 
+                              decoration: WBBoxDecoration(
+                                world: WBWorld.materie,
                                 color: Colors.blue.withValues(alpha: 0.2),
                                 borderRadius: BorderRadius.circular(4),
                                 border: Border.all(
@@ -1409,7 +1417,8 @@ class _MaterieKarteTabProState extends State<MaterieKarteTabPro>
     return Container(
       margin: const EdgeInsets.symmetric(horizontal: 16),
       padding: const EdgeInsets.all(16),
-      decoration: WBBoxDecoration(world: WBWorld.materie, 
+      decoration: WBBoxDecoration(
+        world: WBWorld.materie,
         gradient: LinearGradient(
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
@@ -1468,7 +1477,8 @@ class _MaterieKarteTabProState extends State<MaterieKarteTabPro>
           Center(
             child: Container(
               padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
-              decoration: WBBoxDecoration(world: WBWorld.materie, 
+              decoration: WBBoxDecoration(
+                world: WBWorld.materie,
                 color: const Color(0xFF2979FF).withValues(alpha: 0.2),
                 borderRadius: BorderRadius.circular(8),
                 border: Border.all(color: const Color(0xFF2979FF), width: 2),
@@ -1549,7 +1559,8 @@ class _MaterieKarteTabProState extends State<MaterieKarteTabPro>
       onTap: () => setState(() => _selectedYear = year),
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-        decoration: WBBoxDecoration(world: WBWorld.materie, 
+        decoration: WBBoxDecoration(
+          world: WBWorld.materie,
           color: const Color(0xFF2979FF).withValues(alpha: 0.15),
           borderRadius: BorderRadius.circular(20),
           border: Border.all(
@@ -2052,7 +2063,8 @@ class _PulsingIconContainerMaterieState
       scale: _scale,
       child: Container(
         padding: const EdgeInsets.all(12),
-        decoration: WBBoxDecoration(world: WBWorld.materie, 
+        decoration: WBBoxDecoration(
+          world: WBWorld.materie,
           color: widget.color.withValues(alpha: 0.2),
           borderRadius: BorderRadius.circular(12),
           border: Border.all(color: widget.color.withValues(alpha: 0.5)),
@@ -2134,7 +2146,8 @@ class _FullscreenImageViewerMaterieState
             setState(() => _dragOffset = 0);
           }
         },
-        child: WBScaffold(world: WBWorld.materie, 
+        child: WBScaffold(
+          world: WBWorld.materie,
           backgroundColor: Colors.black,
           body: Stack(
             children: [

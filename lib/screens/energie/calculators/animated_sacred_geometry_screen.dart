@@ -65,7 +65,8 @@ class _AnimatedSacredGeometryScreenState
 
   @override
   Widget build(BuildContext context) {
-    return WBScaffold(world: WBWorld.energie, 
+    return WBScaffold(
+      world: WBWorld.energie,
       backgroundColor: _bg,
       appBar: AppBar(
         backgroundColor: _accent,
@@ -184,7 +185,8 @@ class _AnimatedSacredGeometryScreenState
                   child: Container(
                     width: 70,
                     margin: const EdgeInsets.symmetric(horizontal: 4),
-                    decoration: WBBoxDecoration(world: WBWorld.energie, 
+                    decoration: WBBoxDecoration(
+                      world: WBWorld.energie,
                       color: selected
                           ? _accent.withValues(alpha: 0.3)
                           : const Color(0xFF1A1A2E),

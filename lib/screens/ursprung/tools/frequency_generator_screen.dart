@@ -76,7 +76,8 @@ class _FrequencyGeneratorScreenState extends State<FrequencyGeneratorScreen>
 
   @override
   Widget build(BuildContext context) {
-    return WBScaffold(world: WBWorld.ursprung, 
+    return WBScaffold(
+      world: WBWorld.ursprung,
       backgroundColor: _bgDeep,
       appBar: AppBar(
         backgroundColor: _bgDeep,
@@ -95,7 +96,8 @@ class _FrequencyGeneratorScreenState extends State<FrequencyGeneratorScreen>
             children: [
               Container(
                 padding: const EdgeInsets.all(24),
-                decoration: WBBoxDecoration(world: WBWorld.ursprung, 
+                decoration: WBBoxDecoration(
+                  world: WBWorld.ursprung,
                   borderRadius: BorderRadius.circular(20),
                   gradient: LinearGradient(
                     colors: [
@@ -186,7 +188,8 @@ class _FrequencyGeneratorScreenState extends State<FrequencyGeneratorScreen>
                         horizontal: 12,
                         vertical: 10,
                       ),
-                      decoration: WBBoxDecoration(world: WBWorld.ursprung, 
+                      decoration: WBBoxDecoration(
+                        world: WBWorld.ursprung,
                         color: isSel
                             ? p.color.withValues(alpha: 0.20)
                             : Colors.white.withValues(alpha: 0.04),

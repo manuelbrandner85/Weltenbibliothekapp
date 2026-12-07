@@ -101,7 +101,8 @@ class _UrsprungWorldScreenState extends ConsumerState<UrsprungWorldScreen>
 
     return Theme(
       data: WbDesign.themeFor(context, 'ursprung'),
-      child: WBScaffold(world: WBWorld.ursprung, 
+      child: WBScaffold(
+        world: WBWorld.ursprung,
         extendBody: true,
         backgroundColor: const Color(0xFF050510),
         appBar: WBGlassAppBar(

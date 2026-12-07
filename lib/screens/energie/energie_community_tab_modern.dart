@@ -224,7 +224,8 @@ class _EnergieCommunityTabModernState extends State<EnergieCommunityTabModern>
     }
 
     // postsOnly: eigenständiger Beiträge-Feed mit zurück-navigierbarer AppBar.
-    return WBScaffold(world: WBWorld.energie, 
+    return WBScaffold(
+      world: WBWorld.energie,
       backgroundColor: _kBg,
       appBar: AppBar(
         backgroundColor: _kBg,
@@ -557,7 +558,8 @@ class _EnergieCommunityTabModernState extends State<EnergieCommunityTabModern>
     return Container(
       margin: const EdgeInsets.fromLTRB(16, 0, 16, 16),
       padding: const EdgeInsets.symmetric(vertical: 12),
-      decoration: WBBoxDecoration(world: WBWorld.energie, 
+      decoration: WBBoxDecoration(
+        world: WBWorld.energie,
         color: _kCardB,
         borderRadius: BorderRadius.circular(18),
         border: Border.all(color: Colors.white.withValues(alpha: 0.05)),
@@ -651,7 +653,8 @@ class _EnergieCommunityTabModernState extends State<EnergieCommunityTabModern>
                   margin: const EdgeInsets.only(right: 10),
                   padding:
                       const EdgeInsets.symmetric(horizontal: 14, vertical: 9),
-                  decoration: WBBoxDecoration(world: WBWorld.energie, 
+                  decoration: WBBoxDecoration(
+                    world: WBWorld.energie,
                     color: c.withValues(alpha: 0.1),
                     borderRadius: BorderRadius.circular(20),
                     border: Border.all(color: c.withValues(alpha: 0.3)),
@@ -676,7 +679,8 @@ class _EnergieCommunityTabModernState extends State<EnergieCommunityTabModern>
 
     return Container(
       margin: const EdgeInsets.only(bottom: 12),
-      decoration: WBBoxDecoration(world: WBWorld.energie, 
+      decoration: WBBoxDecoration(
+        world: WBWorld.energie,
         color: _kCard,
         borderRadius: BorderRadius.circular(18),
         border: Border.all(color: _kPurple.withValues(alpha: 0.14)),
@@ -794,7 +798,8 @@ class _EnergieCommunityTabModernState extends State<EnergieCommunityTabModern>
           if (post.mediaUrl != null && post.mediaUrl!.isNotEmpty)
             Container(
               margin: const EdgeInsets.fromLTRB(14, 10, 14, 0),
-              decoration: WBBoxDecoration(world: WBWorld.energie, 
+              decoration: WBBoxDecoration(
+                world: WBWorld.energie,
                 borderRadius: BorderRadius.circular(12),
                 border: Border.all(color: _kPurple.withValues(alpha: 0.2)),
               ),
@@ -850,7 +855,8 @@ class _EnergieCommunityTabModernState extends State<EnergieCommunityTabModern>
 
   Widget _badge(String label, Color color) => Container(
         padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
-        decoration: WBBoxDecoration(world: WBWorld.energie, 
+        decoration: WBBoxDecoration(
+          world: WBWorld.energie,
           color: color.withValues(alpha: 0.15),
           borderRadius: BorderRadius.circular(6),
           border: Border.all(color: color.withValues(alpha: 0.4)),
@@ -873,7 +879,8 @@ class _EnergieCommunityTabModernState extends State<EnergieCommunityTabModern>
               duration: const Duration(milliseconds: 200),
               margin: const EdgeInsets.only(right: 6),
               padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-              decoration: WBBoxDecoration(world: WBWorld.energie, 
+              decoration: WBBoxDecoration(
+                world: WBWorld.energie,
                 color: count > 0
                     ? _kPurple.withValues(alpha: 0.18)
                     : Colors.white.withValues(alpha: 0.04),
@@ -933,7 +940,8 @@ class _EnergieCommunityTabModernState extends State<EnergieCommunityTabModern>
   Widget _buildHeroPost(CommunityPost post) {
     return Container(
       margin: const EdgeInsets.fromLTRB(16, 0, 16, 8),
-      decoration: WBBoxDecoration(world: WBWorld.energie, 
+      decoration: WBBoxDecoration(
+        world: WBWorld.energie,
         gradient: LinearGradient(
           colors: [
             _kPurpleD.withValues(alpha: 0.6),
@@ -957,7 +965,8 @@ class _EnergieCommunityTabModernState extends State<EnergieCommunityTabModern>
           Row(children: [
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-              decoration: WBBoxDecoration(world: WBWorld.energie, 
+              decoration: WBBoxDecoration(
+                world: WBWorld.energie,
                 color: Colors.orange.withValues(alpha: 0.2),
                 borderRadius: BorderRadius.circular(8),
                 border: Border.all(color: Colors.orange.withValues(alpha: 0.5)),
@@ -1131,7 +1140,8 @@ class _EnergieCommunityTabModernState extends State<EnergieCommunityTabModern>
 
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-      decoration: WBBoxDecoration(world: WBWorld.energie, 
+      decoration: WBBoxDecoration(
+        world: WBWorld.energie,
         color: tagColor.withValues(alpha: 0.2),
         borderRadius: BorderRadius.circular(12),
         border: Border.all(
@@ -1532,7 +1542,8 @@ class _EnergieCommunityTabModernState extends State<EnergieCommunityTabModern>
         ])),
         Container(
           padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 5),
-          decoration: WBBoxDecoration(world: WBWorld.energie, 
+          decoration: WBBoxDecoration(
+            world: WBWorld.energie,
             color: _kPurple.withValues(alpha: 0.1),
             borderRadius: BorderRadius.circular(18),
             border: Border.all(color: _kPurple.withValues(alpha: 0.28)),

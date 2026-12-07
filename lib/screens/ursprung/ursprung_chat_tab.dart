@@ -157,7 +157,8 @@ class _UrsprungChatTabState extends State<UrsprungChatTab> {
                   duration: const Duration(milliseconds: 200),
                   padding:
                       const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-                  decoration: WBBoxDecoration(world: WBWorld.ursprung, 
+                  decoration: WBBoxDecoration(
+                    world: WBWorld.ursprung,
                     color: selected ? _cyan : _cyan.withValues(alpha: 0.1),
                     borderRadius: BorderRadius.circular(20),
                     border: Border.all(

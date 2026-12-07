@@ -362,7 +362,8 @@ class _AstralJournalScreenState extends State<AstralJournalScreen>
   // ── Build ──────────────────────────────────────────────────
   @override
   Widget build(BuildContext context) {
-    return WBScaffold(world: WBWorld.energie, 
+    return WBScaffold(
+      world: WBWorld.energie,
       backgroundColor: _bg(context),
       body: Stack(
         children: [
@@ -509,7 +510,8 @@ class _AstralJournalScreenState extends State<AstralJournalScreen>
                   Container(
                     padding:
                         const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-                    decoration: WBBoxDecoration(world: WBWorld.energie, 
+                    decoration: WBBoxDecoration(
+                      world: WBWorld.energie,
                       color: _purple.withValues(alpha: 0.2),
                       borderRadius: BorderRadius.circular(12),
                       border: Border.all(color: _purple.withValues(alpha: 0.3)),
@@ -807,7 +809,8 @@ class _AstralJournalScreenState extends State<AstralJournalScreen>
                     duration: const Duration(milliseconds: 180),
                     padding:
                         const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-                    decoration: WBBoxDecoration(world: WBWorld.energie, 
+                    decoration: WBBoxDecoration(
+                      world: WBWorld.energie,
                       color: sel
                           ? t.color.withValues(alpha: 0.3)
                           : Colors.white.withValues(alpha: 0.06),
@@ -858,7 +861,8 @@ class _AstralJournalScreenState extends State<AstralJournalScreen>
                     duration: const Duration(milliseconds: 150),
                     padding:
                         const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-                    decoration: WBBoxDecoration(world: WBWorld.energie, 
+                    decoration: WBBoxDecoration(
+                      world: WBWorld.energie,
                       color: sel
                           ? _pink.withValues(alpha: 0.25)
                           : Colors.white.withValues(alpha: 0.05),
@@ -910,7 +914,8 @@ class _AstralJournalScreenState extends State<AstralJournalScreen>
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.all(12),
-      decoration: WBBoxDecoration(world: WBWorld.energie, 
+      decoration: WBBoxDecoration(
+        world: WBWorld.energie,
         color: Colors.white.withValues(alpha: 0.05),
         borderRadius: BorderRadius.circular(14),
         border: Border.all(color: Colors.white.withValues(alpha: 0.10)),
@@ -1164,7 +1169,8 @@ class _AstralEntryCard extends StatelessWidget {
       child: Container(
         margin: const EdgeInsets.only(bottom: 10),
         padding: const EdgeInsets.all(16),
-        decoration: WBBoxDecoration(world: WBWorld.energie, 
+        decoration: WBBoxDecoration(
+          world: WBWorld.energie,
           color: Colors.white.withValues(alpha: 0.05),
           borderRadius: BorderRadius.circular(16),
           border: Border.all(color: purple.withValues(alpha: 0.18)),
@@ -1279,7 +1285,8 @@ class _AstralEntryCard extends StatelessWidget {
                     .map((t) => Container(
                           padding: const EdgeInsets.symmetric(
                               horizontal: 7, vertical: 3),
-                          decoration: WBBoxDecoration(world: WBWorld.energie, 
+                          decoration: WBBoxDecoration(
+                            world: WBWorld.energie,
                             color:
                                 const Color(0xFFFF6B9D).withValues(alpha: 0.12),
                             borderRadius: BorderRadius.circular(8),
@@ -1358,7 +1365,8 @@ class _TechniqueCardState extends State<_TechniqueCard> {
       child: Container(
         margin: const EdgeInsets.only(bottom: 10),
         padding: const EdgeInsets.all(16),
-        decoration: WBBoxDecoration(world: WBWorld.energie, 
+        decoration: WBBoxDecoration(
+          world: WBWorld.energie,
           color: Colors.white.withValues(alpha: 0.05),
           borderRadius: BorderRadius.circular(16),
           border: Border.all(color: t.color.withValues(alpha: 0.25)),
@@ -1512,7 +1520,8 @@ class _SymbolCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       padding: const EdgeInsets.all(14),
-      decoration: WBBoxDecoration(world: WBWorld.energie, 
+      decoration: WBBoxDecoration(
+        world: WBWorld.energie,
         color: Colors.white.withValues(alpha: 0.05),
         borderRadius: BorderRadius.circular(16),
         border:

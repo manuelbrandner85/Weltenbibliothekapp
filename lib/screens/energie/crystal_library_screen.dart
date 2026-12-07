@@ -188,7 +188,8 @@ class _CrystalLibraryScreenState extends State<CrystalLibraryScreen>
 
   @override
   Widget build(BuildContext context) {
-    return WBScaffold(world: WBWorld.energie, 
+    return WBScaffold(
+      world: WBWorld.energie,
       backgroundColor: const Color(0xFF06040F),
       body: NestedScrollView(
         headerSliverBuilder: (context, innerBoxIsScrolled) => [
@@ -599,7 +600,8 @@ class _CrystalLibraryScreenState extends State<CrystalLibraryScreen>
                 .map((tag) => Container(
                       padding: const EdgeInsets.symmetric(
                           horizontal: 10, vertical: 4),
-                      decoration: WBBoxDecoration(world: WBWorld.energie, 
+                      decoration: WBBoxDecoration(
+                        world: WBWorld.energie,
                         color: m.displayColor.withValues(alpha: 0.12),
                         borderRadius: BorderRadius.circular(12),
                         border: Border.all(
@@ -679,7 +681,8 @@ class _CrystalLibraryScreenState extends State<CrystalLibraryScreen>
 
         return Container(
           margin: const EdgeInsets.only(bottom: 16),
-          decoration: WBBoxDecoration(world: WBWorld.energie, 
+          decoration: WBBoxDecoration(
+            world: WBWorld.energie,
             color: Colors.white.withValues(alpha: 0.06),
             borderRadius: BorderRadius.circular(16),
             border: Border.all(color: borderColor, width: 1.0),
@@ -771,7 +774,8 @@ class _CrystalLibraryScreenState extends State<CrystalLibraryScreen>
                         return Container(
                           padding: const EdgeInsets.symmetric(
                               horizontal: 10, vertical: 5),
-                          decoration: WBBoxDecoration(world: WBWorld.energie, 
+                          decoration: WBBoxDecoration(
+                            world: WBWorld.energie,
                             color: Colors.purple.withValues(alpha: 0.1),
                             borderRadius: BorderRadius.circular(20),
                             border: Border.all(
@@ -1624,7 +1628,8 @@ class _CrystalDetailsDialog extends StatelessWidget {
                     return Container(
                       padding: const EdgeInsets.symmetric(
                           horizontal: 16, vertical: 8),
-                      decoration: WBBoxDecoration(world: WBWorld.energie, 
+                      decoration: WBBoxDecoration(
+                        world: WBWorld.energie,
                         color: Colors.purple.withValues(alpha: 0.2),
                         borderRadius: BorderRadius.circular(20),
                         border: Border.all(

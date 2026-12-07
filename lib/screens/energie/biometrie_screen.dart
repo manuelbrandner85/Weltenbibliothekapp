@@ -71,7 +71,8 @@ class _BiometrieScreenState extends State<BiometrieScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return WBScaffold(world: WBWorld.energie, 
+    return WBScaffold(
+      world: WBWorld.energie,
       appBar: AppBar(title: const Text('Biometrie-Analyse'), centerTitle: true),
       body: RefreshIndicator(
         onRefresh: () => _load(forceRefresh: true),
@@ -429,7 +430,8 @@ class _BiometrieScreenState extends State<BiometrieScreen> {
     final isDark = Theme.of(context).brightness == Brightness.dark;
     return Container(
       padding: const EdgeInsets.all(16),
-      decoration: WBBoxDecoration(world: WBWorld.energie, 
+      decoration: WBBoxDecoration(
+        world: WBWorld.energie,
         color: isDark ? Colors.grey[900] : Colors.white,
         borderRadius: BorderRadius.circular(16),
         border: Border.all(color: color.withValues(alpha: 0.25)),

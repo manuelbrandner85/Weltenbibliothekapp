@@ -322,7 +322,8 @@ class _PhotoProgressScreenState extends State<PhotoProgressScreen>
 
   @override
   Widget build(BuildContext context) {
-    return WBScaffold(world: WBWorld.energie, 
+    return WBScaffold(
+      world: WBWorld.energie,
       backgroundColor: _bg,
       extendBodyBehindAppBar: true,
       appBar: WBGlassAppBar(
@@ -414,7 +415,8 @@ class _PhotoProgressScreenState extends State<PhotoProgressScreen>
         final isCompB = _compareIdxB == i;
         return Container(
           margin: const EdgeInsets.only(bottom: 10),
-          decoration: WBBoxDecoration(world: WBWorld.energie, 
+          decoration: WBBoxDecoration(
+            world: WBWorld.energie,
             color: _surface,
             borderRadius: BorderRadius.circular(12),
             border: Border.all(
@@ -515,7 +517,8 @@ class _PhotoProgressScreenState extends State<PhotoProgressScreen>
               filter: ImageFilter.blur(sigmaX: 10, sigmaY: 10),
               child: Container(
                 padding: const EdgeInsets.all(12),
-                decoration: WBBoxDecoration(world: WBWorld.energie, 
+                decoration: WBBoxDecoration(
+                  world: WBWorld.energie,
                   gradient: LinearGradient(colors: [
                     _accent.withValues(alpha: 0.3),
                     _gold.withValues(alpha: 0.15)
@@ -594,7 +597,8 @@ class _PhotoProgressScreenState extends State<PhotoProgressScreen>
                 filter: ImageFilter.blur(sigmaX: 10, sigmaY: 10),
                 child: Container(
                   padding: const EdgeInsets.all(14),
-                  decoration: WBBoxDecoration(world: WBWorld.energie, 
+                  decoration: WBBoxDecoration(
+                    world: WBWorld.energie,
                     color: _accent.withValues(alpha: 0.12),
                     borderRadius: BorderRadius.circular(14),
                     border: Border.all(color: _accent.withValues(alpha: 0.4)),
@@ -643,7 +647,8 @@ class _PhotoProgressScreenState extends State<PhotoProgressScreen>
 
   Widget _compareSide(_Snap s, String label) {
     return Container(
-      decoration: WBBoxDecoration(world: WBWorld.energie, 
+      decoration: WBBoxDecoration(
+        world: WBWorld.energie,
         color: _surface,
         borderRadius: BorderRadius.circular(12),
         border: Border.all(color: _accent),

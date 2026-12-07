@@ -131,7 +131,8 @@ class _NumerologyCalculatorScreenState extends State<NumerologyCalculatorScreen>
     const secondaryColor = Color(0xFFFFD700);
     const accentCyan = Color(0xFF40C4FF);
 
-    return WBScaffold(world: WBWorld.energie, 
+    return WBScaffold(
+      world: WBWorld.energie,
       extendBodyBehindAppBar: true,
       backgroundColor: const Color(0xFF050310),
       floatingActionButton: _profile != null
@@ -1691,7 +1692,8 @@ class _FormattedNumerologyText extends StatelessWidget {
           padding: const EdgeInsets.only(top: 10, bottom: 6),
           child: Container(
             padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-            decoration: WBBoxDecoration(world: WBWorld.energie, 
+            decoration: WBBoxDecoration(
+              world: WBWorld.energie,
               color: accent.withValues(alpha: 0.18),
               borderRadius: BorderRadius.circular(10),
               border: Border.all(color: accent.withValues(alpha: 0.5)),
@@ -1721,7 +1723,8 @@ class _FormattedNumerologyText extends StatelessWidget {
           padding: const EdgeInsets.only(top: 10),
           child: Container(
             padding: const EdgeInsets.all(12),
-            decoration: WBBoxDecoration(world: WBWorld.energie, 
+            decoration: WBBoxDecoration(
+              world: WBWorld.energie,
               color: const Color(0xFFFFD54F).withValues(alpha: 0.08),
               borderRadius: BorderRadius.circular(10),
               border: const Border(
@@ -1767,7 +1770,8 @@ class _FormattedNumerologyText extends StatelessWidget {
           padding: const EdgeInsets.only(top: 10),
           child: Container(
             padding: const EdgeInsets.all(12),
-            decoration: WBBoxDecoration(world: WBWorld.energie, 
+            decoration: WBBoxDecoration(
+              world: WBWorld.energie,
               color: Colors.orangeAccent.withValues(alpha: 0.08),
               borderRadius: BorderRadius.circular(10),
               border: const Border(

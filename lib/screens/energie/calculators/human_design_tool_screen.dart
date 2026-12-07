@@ -60,7 +60,8 @@ class _HumanDesignToolScreenState extends State<HumanDesignToolScreen>
 
   @override
   Widget build(BuildContext context) {
-    return WBScaffold(world: WBWorld.energie, 
+    return WBScaffold(
+      world: WBWorld.energie,
       backgroundColor: _kDarkBg,
       appBar: AppBar(
         flexibleSpace: Container(
@@ -458,7 +459,8 @@ class _NewHdTabState extends State<_NewHdTab> {
       borderRadius: BorderRadius.circular(10),
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 14),
-        decoration: WBBoxDecoration(world: WBWorld.energie, 
+        decoration: WBBoxDecoration(
+          world: WBWorld.energie,
           color: _kCardBg,
           borderRadius: BorderRadius.circular(10),
           border: Border.all(color: _kBorder),
@@ -496,7 +498,8 @@ class _HdResultCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       padding: const EdgeInsets.all(16),
-      decoration: WBBoxDecoration(world: WBWorld.energie, 
+      decoration: WBBoxDecoration(
+        world: WBWorld.energie,
         gradient: LinearGradient(
           colors: [
             _kPrimary.withValues(alpha: 0.15),
@@ -553,7 +556,8 @@ class _HdResultCard extends StatelessWidget {
                   horizontal: 10,
                   vertical: 5,
                 ),
-                decoration: WBBoxDecoration(world: WBWorld.energie, 
+                decoration: WBBoxDecoration(
+                  world: WBWorld.energie,
                   color: def ? _kTeal : _kCardBg,
                   borderRadius: BorderRadius.circular(14),
                   border: Border.all(
@@ -588,7 +592,8 @@ class _HdResultCard extends StatelessWidget {
                       horizontal: 8,
                       vertical: 3,
                     ),
-                    decoration: WBBoxDecoration(world: WBWorld.energie, 
+                    decoration: WBBoxDecoration(
+                      world: WBWorld.energie,
                       color: _kTeal.withValues(alpha: 0.15),
                       borderRadius: BorderRadius.circular(10),
                       border: Border.all(color: _kTeal.withValues(alpha: 0.4)),
@@ -811,7 +816,8 @@ class _HdHistoryCard extends StatelessWidget {
       child: Container(
         margin: const EdgeInsets.only(bottom: 12),
         padding: const EdgeInsets.all(14),
-        decoration: WBBoxDecoration(world: WBWorld.energie, 
+        decoration: WBBoxDecoration(
+          world: WBWorld.energie,
           color: _kCardBg,
           borderRadius: BorderRadius.circular(12),
           border: Border.all(color: _kBorder),
@@ -860,7 +866,8 @@ class _HdHistoryCard extends StatelessWidget {
 
   Widget _chip(String s) => Container(
         padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-        decoration: WBBoxDecoration(world: WBWorld.energie, 
+        decoration: WBBoxDecoration(
+          world: WBWorld.energie,
           color: _kTeal.withValues(alpha: 0.15),
           borderRadius: BorderRadius.circular(14),
           border: Border.all(color: _kTeal.withValues(alpha: 0.4)),
@@ -998,7 +1005,8 @@ class _HdChartDetailView extends StatelessWidget {
                   horizontal: 10,
                   vertical: 5,
                 ),
-                decoration: WBBoxDecoration(world: WBWorld.energie, 
+                decoration: WBBoxDecoration(
+                  world: WBWorld.energie,
                   color: def ? _kTeal : _kCardBg,
                   borderRadius: BorderRadius.circular(14),
                   border: Border.all(
@@ -1148,7 +1156,8 @@ class _HdLexiconTabState extends State<_HdLexiconTab> {
                     horizontal: 14,
                     vertical: 8,
                   ),
-                  decoration: WBBoxDecoration(world: WBWorld.energie, 
+                  decoration: WBBoxDecoration(
+                    world: WBWorld.energie,
                     color: active ? _kTeal : _kCardBg,
                     borderRadius: BorderRadius.circular(20),
                     border: Border.all(color: active ? _kTeal : _kBorder),
@@ -1221,7 +1230,8 @@ class _HdLexiconCard extends StatelessWidget {
       child: Container(
         margin: const EdgeInsets.only(bottom: 10),
         padding: const EdgeInsets.all(14),
-        decoration: WBBoxDecoration(world: WBWorld.energie, 
+        decoration: WBBoxDecoration(
+          world: WBWorld.energie,
           color: _kCardBg,
           borderRadius: BorderRadius.circular(12),
           border: Border.all(color: _kBorder),

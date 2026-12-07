@@ -227,7 +227,8 @@ class _ChakraScanScreenState extends State<ChakraScanScreen>
     const accent = Color(0xFF7C4DFF);
     const bg = Color(0xFF0D0D1A);
 
-    return WBScaffold(world: WBWorld.energie, 
+    return WBScaffold(
+      world: WBWorld.energie,
       backgroundColor: bg,
       body: SafeArea(
         child: AnimatedSwitcher(
@@ -458,7 +459,8 @@ class _ChakraScanScreenState extends State<ChakraScanScreen>
                       margin: const EdgeInsets.only(bottom: 10),
                       padding: const EdgeInsets.symmetric(
                           horizontal: 20, vertical: 14),
-                      decoration: WBBoxDecoration(world: WBWorld.energie, 
+                      decoration: WBBoxDecoration(
+                        world: WBWorld.energie,
                         color: isSelected
                             ? color.withValues(alpha: 0.25)
                             : Colors.white.withValues(alpha: 0.05),
@@ -567,7 +569,8 @@ class _ChakraScanScreenState extends State<ChakraScanScreen>
   Widget _buildHarmonizeBanner(List<_ChakraScore> weak) {
     return Container(
       padding: const EdgeInsets.all(14),
-      decoration: WBBoxDecoration(world: WBWorld.energie, 
+      decoration: WBBoxDecoration(
+        world: WBWorld.energie,
         color: const Color(0xFF7C4DFF).withValues(alpha: 0.12),
         borderRadius: BorderRadius.circular(14),
         border:
@@ -802,7 +805,8 @@ class _ChakraResultCardState extends State<_ChakraResultCard> {
       onTap: () => setState(() => _expanded = !_expanded),
       child: Container(
         margin: const EdgeInsets.only(bottom: 10),
-        decoration: WBBoxDecoration(world: WBWorld.energie, 
+        decoration: WBBoxDecoration(
+          world: WBWorld.energie,
           color: color.withValues(alpha: 0.07),
           borderRadius: BorderRadius.circular(16),
           border: Border.all(color: color.withValues(alpha: 0.25)),
@@ -840,7 +844,8 @@ class _ChakraResultCardState extends State<_ChakraResultCard> {
                   Container(
                     padding:
                         const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-                    decoration: WBBoxDecoration(world: WBWorld.energie, 
+                    decoration: WBBoxDecoration(
+                      world: WBWorld.energie,
                       color: s.labelColor.withValues(alpha: 0.15),
                       borderRadius: BorderRadius.circular(10),
                       border: Border.all(

@@ -207,7 +207,8 @@ class _AudioMeditationScreenState extends State<AudioMeditationScreen> {
   @override
   Widget build(BuildContext context) {
     if (_running) return _buildSession();
-    return WBScaffold(world: WBWorld.energie, 
+    return WBScaffold(
+      world: WBWorld.energie,
       backgroundColor: _bg,
       appBar: AppBar(
         backgroundColor: _accent,
@@ -246,7 +247,8 @@ class _AudioMeditationScreenState extends State<AudioMeditationScreen> {
           final m = _meditations[i - 1];
           return Container(
             margin: const EdgeInsets.only(bottom: 10),
-            decoration: WBBoxDecoration(world: WBWorld.energie, 
+            decoration: WBBoxDecoration(
+              world: WBWorld.energie,
               color: const Color(0xFF1A1530),
               borderRadius: BorderRadius.circular(14),
               border: Border.all(color: _accent.withValues(alpha: 0.3)),
@@ -298,7 +300,8 @@ class _AudioMeditationScreenState extends State<AudioMeditationScreen> {
   Widget _buildSession() {
     final m = _meditations[_meditationIdx];
     final progress = (_stepIdx + 1) / m.script.length;
-    return WBScaffold(world: WBWorld.energie, 
+    return WBScaffold(
+      world: WBWorld.energie,
       backgroundColor: _bg,
       appBar: AppBar(
         backgroundColor: _accent,

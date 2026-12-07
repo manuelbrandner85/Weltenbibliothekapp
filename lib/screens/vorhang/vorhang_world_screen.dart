@@ -100,7 +100,8 @@ class _VorhangWorldScreenState extends ConsumerState<VorhangWorldScreen>
 
     return Theme(
       data: WbDesign.themeFor(context, 'vorhang'),
-      child: WBScaffold(world: WBWorld.vorhang, 
+      child: WBScaffold(
+        world: WBWorld.vorhang,
         extendBody: true,
         backgroundColor: const Color(0xFF000000),
         appBar: WBGlassAppBar(

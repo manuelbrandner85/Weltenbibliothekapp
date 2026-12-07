@@ -68,7 +68,8 @@ class _LernreihenIndexScreenState extends State<LernreihenIndexScreen> {
   @override
   Widget build(BuildContext context) {
     final modules = _service.modules;
-    return WBScaffold(world: WBWorld.energie, 
+    return WBScaffold(
+      world: WBWorld.energie,
       backgroundColor: _bg,
       appBar: AppBar(
         backgroundColor: const Color(0xFF1A1530),
@@ -134,7 +135,8 @@ class _LernreihenIndexScreenState extends State<LernreihenIndexScreen> {
     final completed = _service.completedLessons(_progress);
     return Container(
       padding: const EdgeInsets.all(16),
-      decoration: WBBoxDecoration(world: WBWorld.energie, 
+      decoration: WBBoxDecoration(
+        world: WBWorld.energie,
         gradient: const LinearGradient(colors: [Color(0xFF1A1530), _surface]),
         borderRadius: BorderRadius.circular(14),
         border: Border.all(color: Colors.white.withValues(alpha: 0.1)),

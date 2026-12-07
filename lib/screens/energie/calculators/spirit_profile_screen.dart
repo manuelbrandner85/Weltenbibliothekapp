@@ -92,7 +92,8 @@ class _SpiritProfileScreenState extends State<SpiritProfileScreen> {
   Widget build(BuildContext context) {
     return DefaultTabController(
       length: _tabs.length,
-      child: WBScaffold(world: WBWorld.energie, 
+      child: WBScaffold(
+        world: WBWorld.energie,
         backgroundColor: _bg,
         floatingActionButton: FloatingActionButton.extended(
           backgroundColor: _purple,
@@ -195,7 +196,8 @@ class _InterpretationView extends StatelessWidget {
       padding: const EdgeInsets.fromLTRB(20, 20, 20, 40),
       child: Container(
         padding: const EdgeInsets.all(20),
-        decoration: WBBoxDecoration(world: WBWorld.energie, 
+        decoration: WBBoxDecoration(
+          world: WBWorld.energie,
           gradient: LinearGradient(
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,

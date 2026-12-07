@@ -526,7 +526,8 @@ class _StatsTabState extends State<_StatsTab> {
                 ),
                 // 7 / 30 toggle
                 Container(
-                  decoration: WBBoxDecoration(world: WBWorld.materie, 
+                  decoration: WBBoxDecoration(
+                    world: WBWorld.materie,
                     color: _kSurface,
                     borderRadius: BorderRadius.circular(8),
                     border: Border.all(
@@ -860,7 +861,8 @@ class _MetricCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      decoration: WBBoxDecoration(world: WBWorld.materie, 
+      decoration: WBBoxDecoration(
+        world: WBWorld.materie,
         color: _kSurface,
         borderRadius: BorderRadius.circular(12),
         border: Border.all(color: Colors.white.withValues(alpha: 0.07)),

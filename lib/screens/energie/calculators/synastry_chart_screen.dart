@@ -125,7 +125,8 @@ class _SynastryChartScreenState extends State<SynastryChartScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return WBScaffold(world: WBWorld.energie, 
+    return WBScaffold(
+      world: WBWorld.energie,
       backgroundColor: const Color(0xFF06040F),
       extendBodyBehindAppBar: true,
       appBar: const WBGlassAppBar(
@@ -206,7 +207,8 @@ class _SynastryChartScreenState extends State<SynastryChartScreen> {
         filter: ImageFilter.blur(sigmaX: 14, sigmaY: 14),
         child: Container(
           padding: const EdgeInsets.all(14),
-          decoration: WBBoxDecoration(world: WBWorld.energie, 
+          decoration: WBBoxDecoration(
+            world: WBWorld.energie,
             color: Colors.white.withValues(alpha: 0.06),
             borderRadius: BorderRadius.circular(16),
             border: Border.all(color: _accent.withValues(alpha: 0.35)),
@@ -284,7 +286,8 @@ class _SynastryChartScreenState extends State<SynastryChartScreen> {
   Widget _inputBox(String text) {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
-      decoration: WBBoxDecoration(world: WBWorld.energie, 
+      decoration: WBBoxDecoration(
+        world: WBWorld.energie,
         color: Colors.white.withValues(alpha: 0.06),
         borderRadius: BorderRadius.circular(10),
         border: Border.all(color: Colors.white.withValues(alpha: 0.12)),
@@ -338,7 +341,8 @@ class _SynastryChartScreenState extends State<SynastryChartScreen> {
 
     return Container(
       padding: const EdgeInsets.all(20),
-      decoration: WBBoxDecoration(world: WBWorld.energie, 
+      decoration: WBBoxDecoration(
+        world: WBWorld.energie,
         gradient: RadialGradient(colors: [
           tone.withValues(alpha: 0.35),
           tone.withValues(alpha: 0.08),
@@ -411,7 +415,8 @@ class _SynastryChartScreenState extends State<SynastryChartScreen> {
             padding: const EdgeInsets.only(bottom: 8),
             child: Container(
               padding: const EdgeInsets.all(12),
-              decoration: WBBoxDecoration(world: WBWorld.energie, 
+              decoration: WBBoxDecoration(
+                world: WBWorld.energie,
                 color: color.withValues(alpha: 0.10),
                 borderRadius: BorderRadius.circular(12),
                 border: Border.all(color: color.withValues(alpha: 0.4)),

@@ -364,7 +364,8 @@ class _VorhangLiveChatScreenState extends State<VorhangLiveChatScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return WBScaffold(world: WBWorld.vorhang, 
+    return WBScaffold(
+      world: WBWorld.vorhang,
       backgroundColor: _kBg,
       appBar: WBGlassAppBar(
         title: 'Vorhang Live-Chat',
@@ -437,7 +438,8 @@ class _VorhangLiveChatScreenState extends State<VorhangLiveChatScreen> {
               duration: const Duration(milliseconds: 200),
               margin: const EdgeInsets.only(right: 8),
               padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
-              decoration: WBBoxDecoration(world: WBWorld.vorhang, 
+              decoration: WBBoxDecoration(
+                world: WBWorld.vorhang,
                 color: isSelected
                     ? _kAccent.withValues(alpha: 0.2)
                     : Colors.transparent,
@@ -598,7 +600,8 @@ class _VorhangLiveChatScreenState extends State<VorhangLiveChatScreen> {
       onTap: onTap,
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
-        decoration: WBBoxDecoration(world: WBWorld.vorhang, 
+        decoration: WBBoxDecoration(
+          world: WBWorld.vorhang,
           color: filled ? _kAccent.withValues(alpha: 0.85) : Colors.transparent,
           borderRadius: BorderRadius.circular(24),
           border: Border.all(
@@ -650,7 +653,8 @@ class _VorhangLiveChatScreenState extends State<VorhangLiveChatScreen> {
     return Container(
       margin: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
       padding: const EdgeInsets.all(12),
-      decoration: WBBoxDecoration(world: WBWorld.vorhang, 
+      decoration: WBBoxDecoration(
+        world: WBWorld.vorhang,
         color:
             isOwn ? _kAccent.withValues(alpha: 0.15) : const Color(0xFF120D1A),
         borderRadius: BorderRadius.circular(12),
@@ -726,7 +730,8 @@ class _VorhangLiveChatScreenState extends State<VorhangLiveChatScreen> {
         children: [
           Expanded(
             child: Container(
-              decoration: WBBoxDecoration(world: WBWorld.vorhang, 
+              decoration: WBBoxDecoration(
+                world: WBWorld.vorhang,
                 color: _kBg,
                 borderRadius: BorderRadius.circular(24),
                 border: Border.all(

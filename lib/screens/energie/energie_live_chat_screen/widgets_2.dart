@@ -472,7 +472,8 @@ extension _Widgets2 on _EnergieLiveChatScreenState {
                         return Container(
                           margin: const EdgeInsets.only(bottom: 8),
                           padding: const EdgeInsets.all(12),
-                          decoration: WBBoxDecoration(world: WBWorld.energie, 
+                          decoration: WBBoxDecoration(
+                            world: WBWorld.energie,
                             color:
                                 const Color(0xFF9B51E0).withValues(alpha: 0.1),
                             borderRadius: BorderRadius.circular(12),
@@ -534,7 +535,8 @@ extension _Widgets2 on _EnergieLiveChatScreenState {
                       child: Container(
                         padding: const EdgeInsets.symmetric(
                             horizontal: 14, vertical: 7),
-                        decoration: WBBoxDecoration(world: WBWorld.energie, 
+                        decoration: WBBoxDecoration(
+                          world: WBWorld.energie,
                           color: accentColor.withValues(alpha: 0.12),
                           borderRadius: BorderRadius.circular(20),
                           border: Border.all(
@@ -560,7 +562,8 @@ extension _Widgets2 on _EnergieLiveChatScreenState {
     return Container(
       padding: const EdgeInsets.all(12),
       margin: const EdgeInsets.only(bottom: 8),
-      decoration: WBBoxDecoration(world: WBWorld.energie, 
+      decoration: WBBoxDecoration(
+        world: WBWorld.energie,
         color: const Color(0xFF2A2A3E),
         borderRadius: BorderRadius.circular(12),
         border: const Border(
@@ -622,7 +625,8 @@ extension _Widgets2 on _EnergieLiveChatScreenState {
     return Container(
       margin: const EdgeInsets.only(bottom: 6),
       padding: const EdgeInsets.fromLTRB(8, 5, 8, 5),
-      decoration: WBBoxDecoration(world: WBWorld.energie, 
+      decoration: WBBoxDecoration(
+        world: WBWorld.energie,
         color: Colors.black.withValues(alpha: 0.3),
         borderRadius: BorderRadius.circular(8),
         border: Border(left: BorderSide(color: color, width: 3)),
@@ -686,7 +690,8 @@ extension _Widgets2 on _EnergieLiveChatScreenState {
           const SizedBox(width: 8),
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
-            decoration: WBBoxDecoration(world: WBWorld.energie, 
+            decoration: WBBoxDecoration(
+              world: WBWorld.energie,
               color: color.withValues(alpha: 0.12),
               borderRadius: BorderRadius.circular(12),
               border: Border.all(color: color.withValues(alpha: 0.3)),
@@ -854,7 +859,8 @@ extension _Widgets2 on _EnergieLiveChatScreenState {
                 margin: const EdgeInsets.only(right: 6),
                 padding:
                     const EdgeInsets.symmetric(horizontal: 14, vertical: 4),
-                decoration: WBBoxDecoration(world: WBWorld.energie, 
+                decoration: WBBoxDecoration(
+                  world: WBWorld.energie,
                   gradient: isSelected
                       ? LinearGradient(colors: [
                           const Color(0xFF4A148C).withValues(alpha: 0.8),

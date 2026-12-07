@@ -72,7 +72,8 @@ class _TarotSpreadsScreenState extends State<TarotSpreadsScreen> {
         onBack: () => setState(() => _selected = null),
       );
     }
-    return WBScaffold(world: WBWorld.energie, 
+    return WBScaffold(
+      world: WBWorld.energie,
       backgroundColor: _bg,
       appBar: AppBar(
         backgroundColor: _accent,
@@ -147,7 +148,8 @@ class _TarotSpreadsScreenState extends State<TarotSpreadsScreen> {
   Widget _buildSpreadCard(_Spread s) {
     return Container(
       margin: const EdgeInsets.only(bottom: 10),
-      decoration: WBBoxDecoration(world: WBWorld.energie, 
+      decoration: WBBoxDecoration(
+        world: WBWorld.energie,
         color: _surface,
         borderRadius: BorderRadius.circular(14),
         border: Border.all(color: _accent.withValues(alpha: 0.3)),
@@ -245,7 +247,8 @@ class _SpreadViewState extends State<_SpreadView> {
 
   @override
   Widget build(BuildContext context) {
-    return WBScaffold(world: WBWorld.energie, 
+    return WBScaffold(
+      world: WBWorld.energie,
       backgroundColor: _bg,
       appBar: AppBar(
         backgroundColor: _accent,
@@ -278,7 +281,8 @@ class _SpreadViewState extends State<_SpreadView> {
           return Container(
             margin: const EdgeInsets.only(bottom: 12),
             padding: const EdgeInsets.all(14),
-            decoration: WBBoxDecoration(world: WBWorld.energie, 
+            decoration: WBBoxDecoration(
+              world: WBWorld.energie,
               gradient: LinearGradient(
                 colors: [_surface, _accent.withValues(alpha: 0.15)],
                 begin: Alignment.topLeft,
@@ -295,7 +299,8 @@ class _SpreadViewState extends State<_SpreadView> {
                     width: 64,
                     height: 96,
                     alignment: Alignment.center,
-                    decoration: WBBoxDecoration(world: WBWorld.energie, 
+                    decoration: WBBoxDecoration(
+                      world: WBWorld.energie,
                       gradient: const LinearGradient(
                         colors: [_accent, Color(0xFF4A148C)],
                         begin: Alignment.topCenter,

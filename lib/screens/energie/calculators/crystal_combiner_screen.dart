@@ -106,7 +106,8 @@ class _CrystalCombinerScreenState extends State<CrystalCombinerScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return WBScaffold(world: WBWorld.energie, 
+    return WBScaffold(
+      world: WBWorld.energie,
       backgroundColor: const Color(0xFF06040F),
       extendBodyBehindAppBar: true,
       appBar: const WBGlassAppBar(
@@ -159,7 +160,8 @@ class _CrystalCombinerScreenState extends State<CrystalCombinerScreen> {
     return Container(
       height: 90,
       padding: const EdgeInsets.all(10),
-      decoration: WBBoxDecoration(world: WBWorld.energie, 
+      decoration: WBBoxDecoration(
+        world: WBWorld.energie,
         gradient: empty
             ? null
             : LinearGradient(colors: [
@@ -249,7 +251,8 @@ class _CrystalCombinerScreenState extends State<CrystalCombinerScreen> {
         filter: ImageFilter.blur(sigmaX: 12, sigmaY: 12),
         child: Container(
           padding: const EdgeInsets.all(14),
-          decoration: WBBoxDecoration(world: WBWorld.energie, 
+          decoration: WBBoxDecoration(
+            world: WBWorld.energie,
             color: tone.withValues(alpha: 0.12),
             borderRadius: BorderRadius.circular(16),
             border: Border.all(color: tone.withValues(alpha: 0.5)),
@@ -303,7 +306,8 @@ class _CrystalCombinerScreenState extends State<CrystalCombinerScreen> {
 
   Widget _pill(String t) => Container(
         padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-        decoration: WBBoxDecoration(world: WBWorld.energie, 
+        decoration: WBBoxDecoration(
+          world: WBWorld.energie,
           color: _accent.withValues(alpha: 0.2),
           borderRadius: BorderRadius.circular(10),
           border: Border.all(color: _accent.withValues(alpha: 0.5)),
@@ -348,7 +352,8 @@ class _CrystalCombinerScreenState extends State<CrystalCombinerScreen> {
             onTap: () => _pick(c),
             child: Container(
               padding: const EdgeInsets.all(10),
-              decoration: WBBoxDecoration(world: WBWorld.energie, 
+              decoration: WBBoxDecoration(
+                world: WBWorld.energie,
                 color: selected
                     ? c.displayColor.withValues(alpha: 0.2)
                     : Colors.white.withValues(alpha: 0.04),

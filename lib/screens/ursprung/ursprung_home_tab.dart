@@ -521,7 +521,8 @@ class _UrsprungHomeTabState extends State<UrsprungHomeTab> {
       ).push(MaterialPageRoute(builder: (_) => const _MerkabaGatewayScreen())),
       child: Container(
         padding: const EdgeInsets.all(16),
-        decoration: WBBoxDecoration(world: WBWorld.ursprung, 
+        decoration: WBBoxDecoration(
+          world: WBWorld.ursprung,
           gradient: LinearGradient(
             colors: [
               _cyan.withValues(alpha: 0.16),
@@ -590,7 +591,8 @@ class _UrsprungHomeTabState extends State<UrsprungHomeTab> {
   Widget _buildHeroSection() {
     final percent = _totalCount > 0 ? _completedCount / _totalCount : 0.0;
     return Container(
-      decoration: WBBoxDecoration(world: WBWorld.ursprung, 
+      decoration: WBBoxDecoration(
+        world: WBWorld.ursprung,
         borderRadius: BorderRadius.circular(20),
         gradient: LinearGradient(
           begin: Alignment.topLeft,
@@ -633,7 +635,8 @@ class _UrsprungHomeTabState extends State<UrsprungHomeTab> {
                           horizontal: 10,
                           vertical: 4,
                         ),
-                        decoration: WBBoxDecoration(world: WBWorld.ursprung, 
+                        decoration: WBBoxDecoration(
+                          world: WBWorld.ursprung,
                           color: _cyan.withValues(alpha: 0.15),
                           borderRadius: BorderRadius.circular(20),
                           border: Border.all(
@@ -759,7 +762,8 @@ class _UrsprungHomeTabState extends State<UrsprungHomeTab> {
         ),
         child: Container(
           padding: const EdgeInsets.all(18),
-          decoration: WBBoxDecoration(world: WBWorld.ursprung, 
+          decoration: WBBoxDecoration(
+            world: WBWorld.ursprung,
             borderRadius: BorderRadius.circular(18),
             gradient: LinearGradient(
               begin: Alignment.topLeft,
@@ -883,7 +887,8 @@ class _UrsprungHomeTabState extends State<UrsprungHomeTab> {
                 child: Container(
                   width: 150,
                   padding: const EdgeInsets.all(12),
-                  decoration: WBBoxDecoration(world: WBWorld.ursprung, 
+                  decoration: WBBoxDecoration(
+                    world: WBWorld.ursprung,
                     borderRadius: BorderRadius.circular(16),
                     gradient: LinearGradient(
                       begin: Alignment.topLeft,
@@ -1012,7 +1017,8 @@ class _UrsprungHomeTabState extends State<UrsprungHomeTab> {
           onTap: () => _openLesson(code),
           child: Container(
             padding: const EdgeInsets.all(20),
-            decoration: WBBoxDecoration(world: WBWorld.ursprung, 
+            decoration: WBBoxDecoration(
+              world: WBWorld.ursprung,
               borderRadius: BorderRadius.circular(18),
               gradient: LinearGradient(
                 begin: Alignment.topLeft,
@@ -1187,7 +1193,8 @@ class _UrsprungHomeTabState extends State<UrsprungHomeTab> {
         borderRadius: BorderRadius.circular(12),
         child: Container(
           padding: const EdgeInsets.all(12),
-          decoration: WBBoxDecoration(world: WBWorld.ursprung, 
+          decoration: WBBoxDecoration(
+            world: WBWorld.ursprung,
             borderRadius: BorderRadius.circular(12),
             color: _surface.withValues(alpha: 0.5),
             border: Border.all(color: _cyan.withValues(alpha: 0.2)),
@@ -1309,7 +1316,8 @@ class _UrsprungHomeTabState extends State<UrsprungHomeTab> {
         separatorBuilder: (_, __) => const SizedBox(width: 12),
         itemBuilder: (_, __) => Container(
           width: 150,
-          decoration: WBBoxDecoration(world: WBWorld.ursprung, 
+          decoration: WBBoxDecoration(
+            world: WBWorld.ursprung,
             borderRadius: BorderRadius.circular(14),
             color: _surface.withValues(alpha: 0.4),
             border: Border.all(color: _cyan.withValues(alpha: 0.1)),
@@ -1332,7 +1340,8 @@ class _UrsprungHomeTabState extends State<UrsprungHomeTab> {
   Widget _buildErrorCard(String err) {
     return Container(
       padding: const EdgeInsets.all(14),
-      decoration: WBBoxDecoration(world: WBWorld.ursprung, 
+      decoration: WBBoxDecoration(
+        world: WBWorld.ursprung,
         borderRadius: BorderRadius.circular(12),
         color: Colors.red.withValues(alpha: 0.1),
         border: Border.all(color: Colors.redAccent.withValues(alpha: 0.4)),
@@ -1362,7 +1371,8 @@ class _UrsprungHomeTabState extends State<UrsprungHomeTab> {
   Widget _buildCiaFooter() {
     return Container(
       padding: const EdgeInsets.all(16),
-      decoration: WBBoxDecoration(world: WBWorld.ursprung, 
+      decoration: WBBoxDecoration(
+        world: WBWorld.ursprung,
         borderRadius: BorderRadius.circular(14),
         color: _surface.withValues(alpha: 0.5),
         border: Border.all(color: _cyan.withValues(alpha: 0.15)),
@@ -1425,7 +1435,8 @@ class _MerkabaGatewayScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return WBScaffold(world: WBWorld.ursprung, 
+    return WBScaffold(
+      world: WBWorld.ursprung,
       backgroundColor: const Color(0xFF000004),
       appBar: AppBar(
         backgroundColor: Colors.transparent,

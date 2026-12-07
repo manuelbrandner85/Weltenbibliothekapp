@@ -149,7 +149,8 @@ class _FrequencySessionScreenState extends State<FrequencySessionScreen> {
                   final data = entry.value;
                   return Container(
                     margin: const EdgeInsets.only(bottom: 8),
-                    decoration: WBBoxDecoration(world: WBWorld.energie, 
+                    decoration: WBBoxDecoration(
+                      world: WBWorld.energie,
                       color: selectedFrequency == freq
                           ? data['color'].withValues(alpha: 0.2)
                           : Colors.transparent,
@@ -327,7 +328,8 @@ class _FrequencySessionScreenState extends State<FrequencySessionScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return WBScaffold(world: WBWorld.energie, 
+    return WBScaffold(
+      world: WBWorld.energie,
       backgroundColor: const Color(0xFF06040F),
       appBar: WBGlassAppBar(
         world: WBWorld.energie,
@@ -384,7 +386,8 @@ class _FrequencySessionScreenState extends State<FrequencySessionScreen> {
                         leading: Container(
                           width: 50,
                           height: 50,
-                          decoration: WBBoxDecoration(world: WBWorld.energie, 
+                          decoration: WBBoxDecoration(
+                            world: WBWorld.energie,
                             color: freqData['color'].withValues(alpha: 0.2),
                             borderRadius: BorderRadius.circular(8),
                             border:

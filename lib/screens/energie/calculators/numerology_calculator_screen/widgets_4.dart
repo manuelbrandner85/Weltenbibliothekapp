@@ -14,7 +14,8 @@ extension _Widgets4 on _NumerologyCalculatorScreenState {
     return Container(
       margin: const EdgeInsets.only(bottom: 12),
       padding: const EdgeInsets.all(16),
-      decoration: WBBoxDecoration(world: WBWorld.energie, 
+      decoration: WBBoxDecoration(
+        world: WBWorld.energie,
         gradient: isCurrent
             ? LinearGradient(
                 colors: [
@@ -142,7 +143,8 @@ extension _Widgets4 on _NumerologyCalculatorScreenState {
     return Container(
       margin: const EdgeInsets.only(bottom: 12),
       padding: const EdgeInsets.all(16),
-      decoration: WBBoxDecoration(world: WBWorld.energie, 
+      decoration: WBBoxDecoration(
+        world: WBWorld.energie,
         color: const Color(0xFF2A2A2A),
         borderRadius: BorderRadius.circular(12),
         border: Border.all(
@@ -362,7 +364,8 @@ extension _Widgets4 on _NumerologyCalculatorScreenState {
                               setDialogState(() => selectedMood = mood),
                           child: Container(
                             padding: const EdgeInsets.all(8),
-                            decoration: WBBoxDecoration(world: WBWorld.energie, 
+                            decoration: WBBoxDecoration(
+                              world: WBWorld.energie,
                               color: selectedMood == mood
                                   ? const Color(0xFF9C27B0)
                                       .withValues(alpha: 0.3)

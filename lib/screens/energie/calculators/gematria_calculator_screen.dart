@@ -134,7 +134,8 @@ class _GematriaCalculatorScreenState extends State<GematriaCalculatorScreen>
     const Color primaryColor = Color(0xFF4CAF50);
     const Color secondaryColor = Color(0xFFFFD700);
 
-    return WBScaffold(world: WBWorld.energie, 
+    return WBScaffold(
+      world: WBWorld.energie,
       backgroundColor: const Color(0xFF06040F),
       extendBodyBehindAppBar: true,
       appBar: AppBar(
@@ -1023,7 +1024,8 @@ class _GematriaCalculatorScreenState extends State<GematriaCalculatorScreen>
           const SizedBox(height: 16),
           Container(
             padding: const EdgeInsets.all(16),
-            decoration: WBBoxDecoration(world: WBWorld.energie, 
+            decoration: WBBoxDecoration(
+              world: WBWorld.energie,
               color: const Color(0xFF1E1E1E).withValues(alpha: 0.5),
               borderRadius: BorderRadius.circular(12),
               border: Border.all(
@@ -1185,7 +1187,8 @@ class _GematriaCalculatorScreenState extends State<GematriaCalculatorScreen>
           const SizedBox(height: 20),
           Container(
             padding: const EdgeInsets.all(20),
-            decoration: WBBoxDecoration(world: WBWorld.energie, 
+            decoration: WBBoxDecoration(
+              world: WBWorld.energie,
               color: const Color(0xFF1E1E1E),
               borderRadius: BorderRadius.circular(16),
               border: Border.all(color: const Color(0xFF673AB7)),

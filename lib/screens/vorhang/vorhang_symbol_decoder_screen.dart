@@ -161,7 +161,8 @@ class _VorhangSymbolDecoderScreenState
 
   @override
   Widget build(BuildContext context) {
-    return WBScaffold(world: WBWorld.vorhang, 
+    return WBScaffold(
+      world: WBWorld.vorhang,
       backgroundColor: _bgBlack,
       appBar: AppBar(
         backgroundColor: _bgBlack,
@@ -217,7 +218,8 @@ class _VorhangSymbolDecoderScreenState
       child: Container(
         width: 56,
         height: 56,
-        decoration: WBBoxDecoration(world: WBWorld.vorhang, 
+        decoration: WBBoxDecoration(
+          world: WBWorld.vorhang,
           borderRadius: BorderRadius.circular(14),
           color: _gold.withValues(alpha: 0.12),
           border: Border.all(color: _gold.withValues(alpha: 0.5)),
@@ -357,7 +359,8 @@ class _VorhangSymbolDecoderScreenState
         borderRadius: BorderRadius.circular(14),
         child: Container(
           padding: const EdgeInsets.all(14),
-          decoration: WBBoxDecoration(world: WBWorld.vorhang, 
+          decoration: WBBoxDecoration(
+            world: WBWorld.vorhang,
             borderRadius: BorderRadius.circular(14),
             gradient: LinearGradient(
               begin: Alignment.topLeft,
@@ -614,7 +617,8 @@ class _SymbolDetailSheet extends StatelessWidget {
     return Container(
       margin: const EdgeInsets.only(bottom: 10),
       padding: const EdgeInsets.all(12),
-      decoration: WBBoxDecoration(world: WBWorld.vorhang, 
+      decoration: WBBoxDecoration(
+        world: WBWorld.vorhang,
         borderRadius: BorderRadius.circular(12),
         color: color.withValues(alpha: 0.08),
         border: Border.all(color: color.withValues(alpha: 0.35)),

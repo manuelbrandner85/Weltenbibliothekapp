@@ -225,7 +225,8 @@ class _GuidedMeditationsScreenState extends State<GuidedMeditationsScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return WBScaffold(world: WBWorld.energie, 
+    return WBScaffold(
+      world: WBWorld.energie,
       backgroundColor: const Color(0xFF050310),
       appBar: WBGlassAppBar(
         world: WBWorld.energie,
@@ -310,7 +311,8 @@ class _GuidedMeditationsScreenState extends State<GuidedMeditationsScreen> {
       margin: const EdgeInsets.only(bottom: 16),
       color: Colors.transparent,
       child: Container(
-        decoration: WBBoxDecoration(world: WBWorld.energie, 
+        decoration: WBBoxDecoration(
+          world: WBWorld.energie,
           gradient: LinearGradient(
             colors: [
               Color(session['color']).withValues(alpha: 0.3),
@@ -542,7 +544,8 @@ class _MeditationSessionPlayerState extends State<MeditationSessionPlayer> {
   Widget build(BuildContext context) {
     final steps = widget.session['steps'] as List;
 
-    return WBScaffold(world: WBWorld.energie, 
+    return WBScaffold(
+      world: WBWorld.energie,
       backgroundColor: const Color(0xFF0A0A0A),
       appBar: WBGlassAppBar(
         world: WBWorld.energie,

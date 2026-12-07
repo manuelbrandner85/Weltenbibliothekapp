@@ -96,7 +96,8 @@ class _EnergieListScreenState extends State<_EnergieListScreen> {
   @override
   Widget build(BuildContext context) {
     final hasLive = widget.endpoint != null;
-    return WBScaffold(world: WBWorld.energie, 
+    return WBScaffold(
+      world: WBWorld.energie,
       backgroundColor: _kEnBg,
       appBar: WBGlassAppBar(
         world: WBWorld.energie,
@@ -167,7 +168,8 @@ class _EnergieListScreenState extends State<_EnergieListScreen> {
     return Container(
       margin: const EdgeInsets.only(bottom: 8),
       padding: const EdgeInsets.all(12),
-      decoration: WBBoxDecoration(world: WBWorld.energie, 
+      decoration: WBBoxDecoration(
+        world: WBWorld.energie,
         color: _kEnSurface,
         borderRadius: BorderRadius.circular(10),
         border: Border.all(color: _kEnergie.withValues(alpha: 0.22)),
@@ -409,7 +411,8 @@ class _BiorhythmScreenState extends State<BiorhythmScreen> {
   @override
   Widget build(BuildContext context) {
     final muted = Colors.white.withValues(alpha: 0.55);
-    return WBScaffold(world: WBWorld.energie, 
+    return WBScaffold(
+      world: WBWorld.energie,
       backgroundColor: _kEnBg,
       appBar: WBGlassAppBar(
         world: WBWorld.energie,
@@ -436,7 +439,8 @@ class _BiorhythmScreenState extends State<BiorhythmScreen> {
             child: Container(
               margin: const EdgeInsets.only(bottom: 16),
               padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 18),
-              decoration: WBBoxDecoration(world: WBWorld.energie, 
+              decoration: WBBoxDecoration(
+                world: WBWorld.energie,
                 color: _kEnSurface,
                 borderRadius: BorderRadius.circular(12),
                 border: Border.all(color: _kEnergie.withValues(alpha: 0.4)),
@@ -495,7 +499,8 @@ class _BiorhythmScreenState extends State<BiorhythmScreen> {
     return Container(
       margin: const EdgeInsets.only(bottom: 12),
       padding: const EdgeInsets.all(16),
-      decoration: WBBoxDecoration(world: WBWorld.energie, 
+      decoration: WBBoxDecoration(
+        world: WBWorld.energie,
         color: _kEnSurface,
         borderRadius: BorderRadius.circular(12),
         border: Border.all(color: color.withValues(alpha: 0.3)),

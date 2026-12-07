@@ -80,8 +80,8 @@ class WBGlassAppBar extends StatelessWidget implements PreferredSizeWidget {
             children: [
               Positioned.fill(
                 child: DecoratedBox(
-                  decoration: WBPageDecoration(
-                      world == WBWorld.neutral ? null : world),
+                  decoration:
+                      WBPageDecoration(world == WBWorld.neutral ? null : world),
                 ),
               ),
               SafeArea(

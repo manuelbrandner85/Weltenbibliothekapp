@@ -162,7 +162,8 @@ class _PathRow extends StatelessWidget {
                   borderRadius: BorderRadius.circular(10),
                   child: Container(
                     padding: const EdgeInsets.all(11),
-                    decoration: WBBoxDecoration(world: WBWorld.vorhang, 
+                    decoration: WBBoxDecoration(
+                      world: WBWorld.vorhang,
                       borderRadius: BorderRadius.circular(10),
                       color: isCompleted
                           ? accent.withValues(alpha: 0.08)

@@ -57,7 +57,8 @@ class _ShamanicJourneyToolScreenState extends State<ShamanicJourneyToolScreen>
 
   @override
   Widget build(BuildContext context) {
-    return WBScaffold(world: WBWorld.energie, 
+    return WBScaffold(
+      world: WBWorld.energie,
       backgroundColor: _kDarkBg,
       appBar: AppBar(
         flexibleSpace: Container(
@@ -203,7 +204,8 @@ class _NewJourneyTabState extends State<_NewJourneyTab> {
         children: [
           Container(
             padding: const EdgeInsets.all(16),
-            decoration: WBBoxDecoration(world: WBWorld.energie, 
+            decoration: WBBoxDecoration(
+              world: WBWorld.energie,
               gradient: const LinearGradient(
                 colors: [Color(0xFF795548), Color(0xFF4E2B1A)],
                 begin: Alignment.topLeft,
@@ -449,7 +451,8 @@ class _JourneyTimerScreenState extends State<_JourneyTimerScreen> {
   Widget build(BuildContext context) {
     final total = widget.duration * 60;
     final progress = 1.0 - (_remaining / total);
-    return WBScaffold(world: WBWorld.energie, 
+    return WBScaffold(
+      world: WBWorld.energie,
       backgroundColor: _kDarkBg,
       appBar: AppBar(
         backgroundColor: _kCardBg,
@@ -465,7 +468,8 @@ class _JourneyTimerScreenState extends State<_JourneyTimerScreen> {
             const SizedBox(height: 20),
             Container(
               padding: const EdgeInsets.all(14),
-              decoration: WBBoxDecoration(world: WBWorld.energie, 
+              decoration: WBBoxDecoration(
+                world: WBWorld.energie,
                 color: _kCardBg,
                 borderRadius: BorderRadius.circular(12),
                 border: Border.all(color: _kDeep.withValues(alpha: 0.4)),
@@ -631,7 +635,8 @@ class _JourneyJournalScreenState extends State<_JourneyJournalScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return WBScaffold(world: WBWorld.energie, 
+    return WBScaffold(
+      world: WBWorld.energie,
       backgroundColor: _kDarkBg,
       appBar: AppBar(
         backgroundColor: _kCardBg,
@@ -644,7 +649,8 @@ class _JourneyJournalScreenState extends State<_JourneyJournalScreen> {
         children: [
           Container(
             padding: const EdgeInsets.all(12),
-            decoration: WBBoxDecoration(world: WBWorld.energie, 
+            decoration: WBBoxDecoration(
+                world: WBWorld.energie,
                 color: _kCardBg,
                 borderRadius: BorderRadius.circular(12),
                 border: Border.all(color: _kDeep.withValues(alpha: 0.3))),
@@ -986,7 +992,8 @@ class _JourneysSubTabState extends State<_JourneysSubTab> {
                     const SizedBox(height: 10),
                     Container(
                       padding: const EdgeInsets.all(10),
-                      decoration: WBBoxDecoration(world: WBWorld.energie, 
+                      decoration: WBBoxDecoration(
+                          world: WBWorld.energie,
                           color: _kDeep.withValues(alpha: 0.12),
                           borderRadius: BorderRadius.circular(10),
                           border:
@@ -1096,7 +1103,8 @@ class _PowerAnimalsSubTabState extends State<_PowerAnimalsSubTab> {
 
   @override
   Widget build(BuildContext context) {
-    return WBScaffold(world: WBWorld.energie, 
+    return WBScaffold(
+      world: WBWorld.energie,
       backgroundColor: Colors.transparent,
       floatingActionButton: FloatingActionButton.extended(
         backgroundColor: _kDeep,
@@ -1754,7 +1762,8 @@ class _GuideDetailSheet extends StatelessWidget {
   Widget _infoBox(String title, String body, IconData icon, Color color) {
     return Container(
       padding: const EdgeInsets.all(12),
-      decoration: WBBoxDecoration(world: WBWorld.energie, 
+      decoration: WBBoxDecoration(
+          world: WBWorld.energie,
           color: color.withValues(alpha: 0.1),
           borderRadius: BorderRadius.circular(10),
           border: Border.all(color: color.withValues(alpha: 0.3))),
@@ -1898,7 +1907,8 @@ class _DrumLibraryTab extends StatelessWidget {
         return Container(
           margin: const EdgeInsets.only(bottom: 10),
           padding: const EdgeInsets.all(14),
-          decoration: WBBoxDecoration(world: WBWorld.energie, 
+          decoration: WBBoxDecoration(
+            world: WBWorld.energie,
             color: const Color(0xFF1F1A35),
             borderRadius: BorderRadius.circular(12),
             border: Border.all(
@@ -2148,7 +2158,8 @@ class _PowerAnimalsTab extends StatelessWidget {
             ),
           ),
           child: Container(
-            decoration: WBBoxDecoration(world: WBWorld.energie, 
+            decoration: WBBoxDecoration(
+              world: WBWorld.energie,
               color: const Color(0xFF1F1A35),
               borderRadius: BorderRadius.circular(12),
               border: Border.all(

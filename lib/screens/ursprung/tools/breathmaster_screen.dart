@@ -251,7 +251,8 @@ class _BreathmasterScreenState extends State<BreathmasterScreen>
     final pattern = _patterns[_patternIdx];
     final step = _running ? pattern.steps[_stepIdx] : null;
 
-    return WBScaffold(world: WBWorld.ursprung, 
+    return WBScaffold(
+      world: WBWorld.ursprung,
       backgroundColor: _bgDeep,
       appBar: AppBar(
         backgroundColor: _bgDeep,
@@ -372,7 +373,8 @@ class _BreathmasterScreenState extends State<BreathmasterScreen>
                       onTap: () => setState(() => _patternIdx = i),
                       child: Container(
                         padding: const EdgeInsets.all(14),
-                        decoration: WBBoxDecoration(world: WBWorld.ursprung, 
+                        decoration: WBBoxDecoration(
+                          world: WBWorld.ursprung,
                           color: isSel
                               ? p.color.withValues(alpha: 0.15)
                               : Colors.white.withValues(alpha: 0.04),

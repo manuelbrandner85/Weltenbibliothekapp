@@ -216,7 +216,8 @@ class IndigenousLanguagesScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return WBScaffold(world: WBWorld.ursprung, 
+    return WBScaffold(
+      world: WBWorld.ursprung,
       backgroundColor: _kUrBg,
       appBar: WBGlassAppBar(
         world: WBWorld.ursprung,
@@ -247,7 +248,8 @@ class IndigenousLanguagesScreen extends StatelessWidget {
   Widget _card(_People p) {
     return Container(
       margin: const EdgeInsets.only(bottom: 10),
-      decoration: WBBoxDecoration(world: WBWorld.ursprung, 
+      decoration: WBBoxDecoration(
+        world: WBWorld.ursprung,
         color: _kUrSurface,
         borderRadius: BorderRadius.circular(12),
         border: Border.all(color: _kCyan.withValues(alpha: 0.25)),

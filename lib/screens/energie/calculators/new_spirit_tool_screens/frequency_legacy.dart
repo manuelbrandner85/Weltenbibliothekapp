@@ -15,7 +15,8 @@ class _FrequencyGeneratorScreenLegacyState
 
   @override
   Widget build(BuildContext context) {
-    return WBScaffold(world: WBWorld.energie, 
+    return WBScaffold(
+      world: WBWorld.energie,
       backgroundColor: Color(0xFF0A0A0A),
       appBar: WBGlassAppBar(
         world: WBWorld.energie,
@@ -124,7 +125,8 @@ class _FrequencyGeneratorScreenLegacyState
       child: Container(
         margin: EdgeInsets.only(bottom: 12),
         padding: EdgeInsets.all(20),
-        decoration: WBBoxDecoration(world: WBWorld.energie, 
+        decoration: WBBoxDecoration(
+          world: WBWorld.energie,
           gradient: isSelected
               ? LinearGradient(
                   colors: [
@@ -154,7 +156,8 @@ class _FrequencyGeneratorScreenLegacyState
             Container(
               width: 60,
               height: 60,
-              decoration: WBBoxDecoration(world: WBWorld.energie, 
+              decoration: WBBoxDecoration(
+                world: WBWorld.energie,
                 color: freq['color'].withValues(alpha: 0.2),
                 borderRadius: BorderRadius.circular(12),
                 border: Border.all(

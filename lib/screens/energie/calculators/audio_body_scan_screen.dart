@@ -224,7 +224,8 @@ class _AudioBodyScanScreenState extends State<AudioBodyScanScreen> {
   Widget build(BuildContext context) {
     final s = _steps[_stepIdx];
     final progress = (_stepIdx + 1) / _steps.length;
-    return WBScaffold(world: WBWorld.energie, 
+    return WBScaffold(
+      world: WBWorld.energie,
       backgroundColor: _bg,
       appBar: AppBar(
         backgroundColor: _accent,

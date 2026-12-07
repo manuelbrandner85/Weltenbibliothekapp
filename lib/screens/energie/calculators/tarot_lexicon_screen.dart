@@ -265,7 +265,8 @@ class _TarotLexiconScreenState extends State<TarotLexiconScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return WBScaffold(world: WBWorld.energie, 
+    return WBScaffold(
+      world: WBWorld.energie,
       backgroundColor: const Color(0xFF06040F),
       extendBodyBehindAppBar: true,
       appBar: const WBGlassAppBar(
@@ -369,7 +370,8 @@ class _TarotLexiconScreenState extends State<TarotLexiconScreen> {
                 duration: const Duration(milliseconds: 180),
                 padding:
                     const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-                decoration: WBBoxDecoration(world: WBWorld.energie, 
+                decoration: WBBoxDecoration(
+                  world: WBWorld.energie,
                   color: sel
                       ? _purple.withValues(alpha: 0.25)
                       : Colors.white.withValues(alpha: 0.06),
@@ -419,7 +421,8 @@ class _TarotLexiconScreenState extends State<TarotLexiconScreen> {
           filter: ImageFilter.blur(sigmaX: 12, sigmaY: 12),
           child: Container(
             padding: const EdgeInsets.all(14),
-            decoration: WBBoxDecoration(world: WBWorld.energie, 
+            decoration: WBBoxDecoration(
+              world: WBWorld.energie,
               color: Colors.white.withValues(alpha: 0.06),
               borderRadius: BorderRadius.circular(16),
               border:
@@ -570,7 +573,8 @@ class _CardDetailSheet extends StatelessWidget {
                         .map((k) => Container(
                               padding: const EdgeInsets.symmetric(
                                   horizontal: 10, vertical: 4),
-                              decoration: WBBoxDecoration(world: WBWorld.energie, 
+                              decoration: WBBoxDecoration(
+                                world: WBWorld.energie,
                                 color: accent.withValues(alpha: 0.15),
                                 borderRadius: BorderRadius.circular(12),
                                 border: Border.all(
@@ -597,7 +601,8 @@ class _CardDetailSheet extends StatelessWidget {
   Widget _section(String title, String body, Color color) {
     return Container(
       padding: const EdgeInsets.all(14),
-      decoration: WBBoxDecoration(world: WBWorld.energie, 
+      decoration: WBBoxDecoration(
+        world: WBWorld.energie,
         color: color.withValues(alpha: 0.08),
         borderRadius: BorderRadius.circular(14),
         border: Border.all(color: color.withValues(alpha: 0.35)),

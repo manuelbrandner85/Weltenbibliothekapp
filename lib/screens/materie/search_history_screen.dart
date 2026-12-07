@@ -37,7 +37,8 @@ class _SearchHistoryScreenState extends State<SearchHistoryScreen> {
     final history = _filteredHistory;
     final stats = SearchHistoryService.getStatistics();
 
-    return WBScaffold(world: WBWorld.materie, 
+    return WBScaffold(
+      world: WBWorld.materie,
       backgroundColor: const Color(0xFF04080F),
       appBar: WBGlassAppBar(
         world: WBWorld.materie,
@@ -103,7 +104,8 @@ class _SearchHistoryScreenState extends State<SearchHistoryScreen> {
             Container(
               margin: const EdgeInsets.all(16),
               padding: const EdgeInsets.all(16),
-              decoration: WBBoxDecoration(world: WBWorld.materie, 
+              decoration: WBBoxDecoration(
+                world: WBWorld.materie,
                 color: Colors.white.withValues(alpha: 0.1),
                 borderRadius: BorderRadius.circular(12),
                 border: Border.all(color: Colors.cyan.withValues(alpha: 0.3)),

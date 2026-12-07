@@ -59,7 +59,8 @@ class UrsprungQuickNav extends StatelessWidget {
                   horizontal: 14,
                   vertical: 8,
                 ),
-                decoration: WBBoxDecoration(world: WBWorld.ursprung, 
+                decoration: WBBoxDecoration(
+                  world: WBWorld.ursprung,
                   color: accent.withValues(alpha: 0.08),
                   borderRadius: BorderRadius.circular(20),
                   border: Border.all(color: accent.withValues(alpha: 0.35)),

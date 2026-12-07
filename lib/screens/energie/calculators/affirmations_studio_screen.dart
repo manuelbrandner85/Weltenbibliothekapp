@@ -245,7 +245,8 @@ class _AffirmationsStudioScreenState extends State<AffirmationsStudioScreen>
   Widget build(BuildContext context) {
     final hasResults = _affirmations.isNotEmpty;
 
-    return WBScaffold(world: WBWorld.energie, 
+    return WBScaffold(
+      world: WBWorld.energie,
       backgroundColor: _bg(context),
       extendBodyBehindAppBar: true,
       appBar: WBGlassAppBar(
@@ -344,7 +345,8 @@ class _AffirmationsStudioScreenState extends State<AffirmationsStudioScreen>
         filter: ImageFilter.blur(sigmaX: 10, sigmaY: 10),
         child: Container(
           padding: const EdgeInsets.fromLTRB(14, 10, 14, 10),
-          decoration: WBBoxDecoration(world: WBWorld.energie, 
+          decoration: WBBoxDecoration(
+            world: WBWorld.energie,
             color: Colors.white.withValues(alpha: 0.05),
             borderRadius: BorderRadius.circular(16),
             border: Border.all(color: Colors.white.withValues(alpha: 0.08)),
@@ -373,7 +375,8 @@ class _AffirmationsStudioScreenState extends State<AffirmationsStudioScreen>
             if (_aiUsed)
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 3),
-                decoration: WBBoxDecoration(world: WBWorld.energie, 
+                decoration: WBBoxDecoration(
+                  world: WBWorld.energie,
                   color: _selected.primary.withValues(alpha: 0.2),
                   borderRadius: BorderRadius.circular(10),
                   border: Border.all(
@@ -418,7 +421,8 @@ class _AffirmationsStudioScreenState extends State<AffirmationsStudioScreen>
               child: AnimatedContainer(
                 duration: const Duration(milliseconds: 250),
                 width: 80,
-                decoration: WBBoxDecoration(world: WBWorld.energie, 
+                decoration: WBBoxDecoration(
+                  world: WBWorld.energie,
                   gradient: sel
                       ? LinearGradient(
                           colors: [c.primary, c.accent],
@@ -570,7 +574,8 @@ class _AffirmationsStudioScreenState extends State<AffirmationsStudioScreen>
                       filter: ImageFilter.blur(sigmaX: 12, sigmaY: 12),
                       child: Container(
                         padding: const EdgeInsets.all(24),
-                        decoration: WBBoxDecoration(world: WBWorld.energie, 
+                        decoration: WBBoxDecoration(
+                          world: WBWorld.energie,
                           gradient: LinearGradient(
                             begin: Alignment.topLeft,
                             end: Alignment.bottomRight,

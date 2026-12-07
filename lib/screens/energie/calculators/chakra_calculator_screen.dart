@@ -159,7 +159,8 @@ class _ChakraCalculatorScreenState extends State<ChakraCalculatorScreen>
 
   @override
   Widget build(BuildContext context) {
-    return WBScaffold(world: WBWorld.energie, 
+    return WBScaffold(
+      world: WBWorld.energie,
       backgroundColor: const Color(0xFF06040F),
       extendBodyBehindAppBar: true,
       appBar: AppBar(
@@ -311,7 +312,8 @@ class _ChakraCalculatorScreenState extends State<ChakraCalculatorScreen>
     return Container(
       margin: const EdgeInsets.fromLTRB(20, 0, 20, 12),
       padding: const EdgeInsets.all(16),
-      decoration: WBBoxDecoration(world: WBWorld.energie, 
+      decoration: WBBoxDecoration(
+        world: WBWorld.energie,
         color: Colors.white.withValues(alpha: 0.06),
         borderRadius: BorderRadius.circular(16),
         border: Border.all(color: Colors.white.withValues(alpha: 0.12)),
@@ -371,7 +373,8 @@ class _ChakraCalculatorScreenState extends State<ChakraCalculatorScreen>
   Widget _buildTabBar() {
     return Container(
       margin: const EdgeInsets.symmetric(horizontal: 20),
-      decoration: WBBoxDecoration(world: WBWorld.energie, 
+      decoration: WBBoxDecoration(
+        world: WBWorld.energie,
         color: Colors.white.withValues(alpha: 0.06),
         borderRadius: BorderRadius.circular(12),
         border: Border.all(color: Colors.white.withValues(alpha: 0.10)),
@@ -411,7 +414,8 @@ class _ChakraCalculatorScreenState extends State<ChakraCalculatorScreen>
           return Container(
             margin: const EdgeInsets.only(bottom: 16),
             padding: const EdgeInsets.all(16),
-            decoration: WBBoxDecoration(world: WBWorld.energie, 
+            decoration: WBBoxDecoration(
+              world: WBWorld.energie,
               color: Colors.white.withValues(alpha: 0.06),
               borderRadius: BorderRadius.circular(16),
               border: Border.all(
@@ -578,7 +582,8 @@ class _ChakraCalculatorScreenState extends State<ChakraCalculatorScreen>
         children: [
           Container(
             padding: const EdgeInsets.all(20),
-            decoration: WBBoxDecoration(world: WBWorld.energie, 
+            decoration: WBBoxDecoration(
+              world: WBWorld.energie,
               color: Colors.white.withValues(alpha: 0.06),
               borderRadius: BorderRadius.circular(16),
               border: Border.all(
@@ -626,7 +631,8 @@ class _ChakraCalculatorScreenState extends State<ChakraCalculatorScreen>
           const SizedBox(height: 20),
           Container(
             padding: const EdgeInsets.all(20),
-            decoration: WBBoxDecoration(world: WBWorld.energie, 
+            decoration: WBBoxDecoration(
+              world: WBWorld.energie,
               color: Colors.white.withValues(alpha: 0.06),
               borderRadius: BorderRadius.circular(16),
               border: Border.all(color: Colors.white.withValues(alpha: 0.12)),
@@ -693,7 +699,8 @@ class _ChakraCalculatorScreenState extends State<ChakraCalculatorScreen>
             return Container(
               margin: const EdgeInsets.only(bottom: 12),
               padding: const EdgeInsets.all(16),
-              decoration: WBBoxDecoration(world: WBWorld.energie, 
+              decoration: WBBoxDecoration(
+                world: WBWorld.energie,
                 color: Colors.white.withValues(alpha: 0.06),
                 borderRadius: BorderRadius.circular(12),
                 border: Border.all(
@@ -863,7 +870,8 @@ class _ChakraCalculatorScreenState extends State<ChakraCalculatorScreen>
   Widget _buildAddEntryCard() {
     return Container(
       padding: const EdgeInsets.all(20),
-      decoration: WBBoxDecoration(world: WBWorld.energie, 
+      decoration: WBBoxDecoration(
+        world: WBWorld.energie,
         color: Colors.white.withValues(alpha: 0.06),
         borderRadius: BorderRadius.circular(16),
         border: Border.all(color: Colors.purple.withValues(alpha: 0.3)),
@@ -1006,7 +1014,8 @@ class _ChakraCalculatorScreenState extends State<ChakraCalculatorScreen>
   Widget _buildEmptyJournalState() {
     return Container(
       padding: const EdgeInsets.all(32),
-      decoration: WBBoxDecoration(world: WBWorld.energie, 
+      decoration: WBBoxDecoration(
+        world: WBWorld.energie,
         color: Colors.white.withValues(alpha: 0.06),
         borderRadius: BorderRadius.circular(16),
         border: Border.all(color: Colors.white.withValues(alpha: 0.10)),
@@ -1045,7 +1054,8 @@ class _ChakraCalculatorScreenState extends State<ChakraCalculatorScreen>
 
     return Container(
       padding: const EdgeInsets.all(20),
-      decoration: WBBoxDecoration(world: WBWorld.energie, 
+      decoration: WBBoxDecoration(
+        world: WBWorld.energie,
         color: Colors.white.withValues(alpha: 0.06),
         borderRadius: BorderRadius.circular(16),
         border:
@@ -1136,7 +1146,8 @@ class _ChakraCalculatorScreenState extends State<ChakraCalculatorScreen>
     return Container(
       margin: const EdgeInsets.only(bottom: 12),
       padding: const EdgeInsets.all(16),
-      decoration: WBBoxDecoration(world: WBWorld.energie, 
+      decoration: WBBoxDecoration(
+        world: WBWorld.energie,
         color: Colors.white.withValues(alpha: 0.06),
         borderRadius: BorderRadius.circular(12),
         border: Border.all(color: Colors.purple.withValues(alpha: 0.2)),
@@ -1168,7 +1179,8 @@ class _ChakraCalculatorScreenState extends State<ChakraCalculatorScreen>
               Container(
                 padding:
                     const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-                decoration: WBBoxDecoration(world: WBWorld.energie, 
+                decoration: WBBoxDecoration(
+                  world: WBWorld.energie,
                   color: _getBalanceColor(balance).withValues(alpha: 0.15),
                   borderRadius: BorderRadius.circular(8),
                   border: Border.all(
@@ -1368,7 +1380,8 @@ class _ChakraCalculatorScreenState extends State<ChakraCalculatorScreen>
           // Header Card
           Container(
             padding: const EdgeInsets.all(24),
-            decoration: WBBoxDecoration(world: WBWorld.energie, 
+            decoration: WBBoxDecoration(
+              world: WBWorld.energie,
               color: Colors.white.withValues(alpha: 0.06),
               borderRadius: BorderRadius.circular(16),
               border: Border.all(
@@ -1491,7 +1504,8 @@ class _ChakraCalculatorScreenState extends State<ChakraCalculatorScreen>
           if (_scoreHistory.isEmpty)
             Container(
               padding: const EdgeInsets.all(32),
-              decoration: WBBoxDecoration(world: WBWorld.energie, 
+              decoration: WBBoxDecoration(
+                world: WBWorld.energie,
                 color: Colors.white.withValues(alpha: 0.06),
                 borderRadius: BorderRadius.circular(12),
                 border: Border.all(color: Colors.white.withValues(alpha: 0.10)),
@@ -1536,7 +1550,8 @@ class _ChakraCalculatorScreenState extends State<ChakraCalculatorScreen>
     return Container(
       margin: const EdgeInsets.only(bottom: 12),
       padding: const EdgeInsets.all(16),
-      decoration: WBBoxDecoration(world: WBWorld.energie, 
+      decoration: WBBoxDecoration(
+        world: WBWorld.energie,
         color: Colors.white.withValues(alpha: 0.06),
         borderRadius: BorderRadius.circular(12),
         border: Border.all(
@@ -1566,7 +1581,8 @@ class _ChakraCalculatorScreenState extends State<ChakraCalculatorScreen>
               Container(
                 padding:
                     const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-                decoration: WBBoxDecoration(world: WBWorld.energie, 
+                decoration: WBBoxDecoration(
+                  world: WBWorld.energie,
                   color:
                       _getBalanceColor(overallBalance).withValues(alpha: 0.15),
                   borderRadius: BorderRadius.circular(12),
@@ -1659,7 +1675,8 @@ class _ChakraCalculatorScreenState extends State<ChakraCalculatorScreen>
 
     return Container(
       padding: const EdgeInsets.all(20),
-      decoration: WBBoxDecoration(world: WBWorld.energie, 
+      decoration: WBBoxDecoration(
+        world: WBWorld.energie,
         color: Colors.white.withValues(alpha: 0.06),
         borderRadius: BorderRadius.circular(12),
         border:
@@ -1691,7 +1708,8 @@ class _ChakraCalculatorScreenState extends State<ChakraCalculatorScreen>
       child: Container(
         margin: const EdgeInsets.symmetric(horizontal: 4),
         padding: const EdgeInsets.all(12),
-        decoration: WBBoxDecoration(world: WBWorld.energie, 
+        decoration: WBBoxDecoration(
+          world: WBWorld.energie,
           color: Colors.white.withValues(alpha: 0.06),
           borderRadius: BorderRadius.circular(8),
           border: Border.all(color: Colors.white.withValues(alpha: 0.08)),

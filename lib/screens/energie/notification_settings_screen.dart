@@ -27,7 +27,8 @@ class _NotificationSettingsScreenState
 
   @override
   Widget build(BuildContext context) {
-    return WBScaffold(world: WBWorld.energie, 
+    return WBScaffold(
+      world: WBWorld.energie,
       backgroundColor: const Color(0xFF06040F),
       appBar: WBGlassAppBar(
         world: WBWorld.energie,
@@ -50,7 +51,8 @@ class _NotificationSettingsScreenState
             // Info Card
             Container(
               padding: EdgeInsets.all(20),
-              decoration: WBBoxDecoration(world: WBWorld.energie, 
+              decoration: WBBoxDecoration(
+                world: WBWorld.energie,
                 gradient: LinearGradient(
                   colors: [
                     Color(0xFFFF9800).withValues(alpha: 0.3),
@@ -226,7 +228,8 @@ class _NotificationSettingsScreenState
   ) {
     return Container(
       padding: EdgeInsets.all(16),
-      decoration: WBBoxDecoration(world: WBWorld.energie, 
+      decoration: WBBoxDecoration(
+        world: WBWorld.energie,
         gradient: LinearGradient(
           colors: [
             Colors.white.withValues(alpha: 0.1),

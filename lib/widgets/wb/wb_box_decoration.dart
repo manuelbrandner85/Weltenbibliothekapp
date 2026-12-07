@@ -121,7 +121,8 @@ class WBBoxDecoration extends BoxDecoration {
       );
 
   @override
-  BoxDecoration? lerpFrom(Decoration? a, double t) => _wrap(super.lerpFrom(a, t));
+  BoxDecoration? lerpFrom(Decoration? a, double t) =>
+      _wrap(super.lerpFrom(a, t));
 
   @override
   BoxDecoration? lerpTo(Decoration? b, double t) => _wrap(super.lerpTo(b, t));
@@ -260,7 +261,8 @@ class _SlabPainter extends BoxPainter {
     }
 
     // Metal rim: only its straight parts are stretched.
-    final k = math.min(radius / 20, size.shortestSide * 3 / (2 * _corner + 4)) / 3;
+    final k =
+        math.min(radius / 20, size.shortestSide * 3 / (2 * _corner + 4)) / 3;
     canvas
       ..save()
       ..translate(rect.left, rect.top)

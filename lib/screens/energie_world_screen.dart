@@ -124,7 +124,8 @@ class _EnergieWorldScreenState extends ConsumerState<EnergieWorldScreen>
 
     return Theme(
       data: WbDesign.themeFor(context, 'energie'),
-      child: WBScaffold(world: WBWorld.energie, 
+      child: WBScaffold(
+        world: WBWorld.energie,
         extendBody: true,
         backgroundColor: const Color(0xFF000004),
         appBar: WBGlassAppBar(

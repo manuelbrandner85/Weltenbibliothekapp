@@ -209,7 +209,8 @@ class _DreamPatternAnalysisScreenState
 
   @override
   Widget build(BuildContext context) {
-    return WBScaffold(world: WBWorld.energie, 
+    return WBScaffold(
+      world: WBWorld.energie,
       backgroundColor: _bg,
       appBar: AppBar(
         backgroundColor: _accent,
@@ -302,7 +303,8 @@ class _DreamPatternAnalysisScreenState
           for (final s in topSymbols.take(20))
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-              decoration: WBBoxDecoration(world: WBWorld.energie, 
+              decoration: WBBoxDecoration(
+                world: WBWorld.energie,
                 color: _accent.withValues(alpha: 0.25),
                 borderRadius: BorderRadius.circular(20),
                 border: Border.all(color: _accentLight.withValues(alpha: 0.4)),
@@ -339,7 +341,8 @@ class _DreamPatternAnalysisScreenState
           const SizedBox(height: 18),
           Container(
             padding: const EdgeInsets.all(16),
-            decoration: WBBoxDecoration(world: WBWorld.energie, 
+            decoration: WBBoxDecoration(
+              world: WBWorld.energie,
               color: _surface,
               borderRadius: BorderRadius.circular(14),
               border: Border.all(color: _accentLight.withValues(alpha: 0.4)),
