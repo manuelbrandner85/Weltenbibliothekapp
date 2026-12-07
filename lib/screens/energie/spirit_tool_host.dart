@@ -3,6 +3,8 @@
 import 'package:flutter/material.dart';
 
 import '../../widgets/wb/wb_material_surface.dart';
+import '../../services/spirit_share.dart';
+import 'spirit_diary_screen.dart';
 import 'spirit_tool_info.dart';
 
 const _ink = Color(0xFFF3ECE0);
@@ -29,6 +31,9 @@ class _SpiritToolHostState extends State<SpiritToolHost> {
   late String _title = widget.title;
   late Widget _screen = widget.screenOf(widget.title);
   late final _tools = spiritToolGroup(widget.title);
+  final _picture = GlobalKey();
+
+  String get _name => kSpiritToolInfo[_title]?.name ?? _title;
 
   void _select(String title) {
     if (title == _title) return;
@@ -39,6 +44,28 @@ class _SpiritToolHostState extends State<SpiritToolHost> {
     });
     widget.onOpened?.call(title);
   }
+
+  Future<void> _remember() async {
+    final saved = await showSpiritNoteSheet(
+      context,
+      title: 'Ins Spirit-Tagebuch',
+      tool: _name,
+      result: visibleSpiritText(_picture.currentContext!),
+    );
+    if (saved && mounted) _say('Steht jetzt in deinem Spirit-Tagebuch.');
+  }
+
+  Future<void> _share() async {
+    try {
+      await shareSpiritImage(_picture, _name);
+    } catch (e) {
+      debugPrint('Spirit-Bild: $e');
+      if (mounted) _say('Das Bild konnte nicht geteilt werden.');
+    }
+  }
+
+  void _say(String text) => ScaffoldMessenger.of(context)
+      .showSnackBar(SnackBar(content: Text(text)));
 
   void _showHelp() {
     final info = kSpiritToolInfo[_title];
@@ -87,7 +114,10 @@ class _SpiritToolHostState extends State<SpiritToolHost> {
             child: MediaQuery.removePadding(
               context: context,
               removeBottom: bar,
-              child: KeyedSubtree(key: ValueKey(_title), child: _screen),
+              child: RepaintBoundary(
+                key: _picture,
+                child: KeyedSubtree(key: ValueKey(_title), child: _screen),
+              ),
             ),
           ),
           if (bar)
@@ -95,12 +125,13 @@ class _SpiritToolHostState extends State<SpiritToolHost> {
               top: false,
               child: Padding(
                 padding: const EdgeInsets.fromLTRB(12, 6, 12, 6),
-                child: Row(
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
                   children: [
-                    Expanded(
-                      child: _tools.length < 2
-                          ? const SizedBox.shrink()
-                          : SingleChildScrollView(
+                    if (_tools.length > 1)
+                      Padding(
+                        padding: const EdgeInsets.only(bottom: 6),
+                        child: SingleChildScrollView(
                               scrollDirection: Axis.horizontal,
                               child: Row(
                                 children: [
@@ -114,10 +145,15 @@ class _SpiritToolHostState extends State<SpiritToolHost> {
                                   ],
                                 ],
                               ),
-                            ),
+                        ),
+                      ),
+                    Row(
+                      children: [
+                        _action(Icons.bookmark_add_outlined, 'Merken', _remember),
+                        _action(Icons.ios_share, 'Teilen', _share),
+                        _action(Icons.help_outline, "So geht's", _showHelp),
+                      ],
                     ),
-                    const SizedBox(width: 8),
-                    _chip("So geht's", onTap: _showHelp),
                   ],
                 ),
               ),
@@ -126,6 +162,19 @@ class _SpiritToolHostState extends State<SpiritToolHost> {
       ),
     );
   }
+
+  Widget _action(IconData icon, String label, VoidCallback onTap) => Expanded(
+        child: TextButton.icon(
+          style: TextButton.styleFrom(
+            foregroundColor: _ink,
+            minimumSize: const Size(0, 44),
+            padding: EdgeInsets.zero,
+          ),
+          onPressed: onTap,
+          icon: Icon(icon, size: 19),
+          label: Text(label, maxLines: 1, overflow: TextOverflow.fade),
+        ),
+      );
 
   Widget _chip(String label, {bool? selected, required VoidCallback onTap}) {
     return WBPressable(

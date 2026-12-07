@@ -88,6 +88,9 @@ import 'package:weltenbibliothek/screens/energie/moon_journal_screen.dart' as s7
 import 'package:weltenbibliothek/screens/energie/notification_settings_screen.dart' as s72;
 import 'package:weltenbibliothek/screens/energie/planetary_transit_screen.dart' as s73;
 import 'package:weltenbibliothek/screens/energie/spirit_tab_modern.dart' as s74;
+import 'package:weltenbibliothek/screens/energie/spirit_diary_screen.dart';
+import 'package:weltenbibliothek/screens/energie/spirit_people_screen.dart';
+import 'package:weltenbibliothek/screens/energie/spirit_tool_host.dart';
 import 'package:weltenbibliothek/screens/energie/tools/cosmic_energy_tools.dart' as s75;
 import 'package:weltenbibliothek/screens/enhanced_profile_screen.dart' as s76;
 import 'package:weltenbibliothek/screens/leaderboard_screen.dart' as s77;
@@ -267,6 +270,11 @@ void main() {
     'notification_settings': () => const s72.NotificationSettingsScreen(),
     'planetary_transit': () => const s73.PlanetaryTransitScreen(),
     'spirit_tab_modern': () => const s74.SpiritTabModern(),
+    'spirit_diary': () => const SpiritDiaryScreen(),
+    'spirit_people': () => const SpiritPeopleScreen(),
+    'spirit_host_synastry': () => SpiritToolHost(
+        title: 'Synastrie-Chart',
+        screenOf: (_) => const s56.SynastryChartScreen()),
     'cosmic_energy_tools_moonphasescreen': () => const s75.MoonPhaseScreen(),
     'cosmic_energy_tools_schumannresonancescreen': () => const s75.SchumannResonanceScreen(),
     'cosmic_energy_tools_dailymantrascreen': () => const s75.DailyMantraScreen(),

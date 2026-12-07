@@ -7,6 +7,7 @@
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:convert';
 
+import 'package:weltenbibliothek/services/spirit_store.dart';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import 'package:supabase_flutter/supabase_flutter.dart';
@@ -52,23 +53,10 @@ class _DreamPatternAnalysisScreenState
   }
 
   Future<void> _load() async {
-    final uid = _supa.auth.currentUser?.id;
-    if (uid == null) {
-      setState(() {
-        _loading = false;
-        _error = 'Bitte zuerst einloggen.';
-      });
-      return;
-    }
     try {
-      final data = await _supa
-          .from('dream_journal_v2')
-          .select()
-          .eq('user_id', uid)
-          .order('dream_date', ascending: false)
-          .limit(60);
+      final data = await SpiritStore.of('dream_journal_v2').rows();
       if (!mounted) return;
-      final list = List<Map<String, dynamic>>.from(data);
+      final list = data.take(60).toList();
       _computeLocal(list);
       setState(() {
         _entries = list;
@@ -88,13 +76,13 @@ class _DreamPatternAnalysisScreenState
     final catFreq = <String, int>{};
     var lucid = 0;
     for (final e in list) {
-      final symbols = (e['symbols'] as List?)?.cast<String>() ?? const [];
+      final symbols = (e['symbol_tags'] as List?)?.cast<String>() ?? const [];
       for (final s in symbols) {
         symbolFreq[s] = (symbolFreq[s] ?? 0) + 1;
       }
-      final cat = e['category'] as String?;
+      final cat = e['mood'] as String?;
       if (cat != null) catFreq[cat] = (catFreq[cat] ?? 0) + 1;
-      if (e['is_lucid'] == true) lucid++;
+      if (e['lucid'] == true) lucid++;
     }
     _symbolFreq = symbolFreq;
     _categoryFreq = catFreq;
@@ -122,7 +110,7 @@ class _DreamPatternAnalysisScreenState
       ..writeln(
           'Häufigste Symbole: ${topSymbols.take(15).map((e) => '${e.key} (${e.value}x)').join(', ')}')
       ..writeln(
-          'Kategorien: ${topCats.map((e) => '${e.key} (${e.value}x)').join(', ')}')
+          'Stimmungen: ${topCats.map((e) => '${e.key} (${e.value}x)').join(', ')}')
       ..writeln('')
       ..writeln(
           '=== Letzte Traum-Einträge (chronologisch, neueste zuerst) ===');
@@ -198,7 +186,7 @@ class _DreamPatternAnalysisScreenState
             'Antwort vorerst nicht verfügbar.';
         setState(() => _analysis = reply);
       } else {
-        setState(() => _error = 'Worker-Fehler ${res.statusCode}');
+        setState(() => _error = 'Die Deutung ist gerade nicht erreichbar. Versuch es später noch einmal.');
       }
     } catch (e) {
       setState(() => _error = 'Das hat nicht geklappt: ${wbErrorText(e)}');
@@ -288,7 +276,7 @@ class _DreamPatternAnalysisScreenState
                       fontWeight: FontWeight.bold)),
               const SizedBox(height: 4),
               Text(
-                  '${_symbolFreq.length} verschiedene Symbole · ${_categoryFreq.length} Kategorien',
+                  '${_symbolFreq.length} verschiedene Symbole · ${_categoryFreq.length} Stimmungen',
                   style: const TextStyle(color: Colors.white70, fontSize: 12)),
             ],
           ),

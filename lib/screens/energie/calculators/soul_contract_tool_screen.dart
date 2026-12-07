@@ -1,4 +1,7 @@
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
+import 'package:weltenbibliothek/services/spirit_store.dart';
+import 'package:weltenbibliothek/data/spirit_tables.dart';
+import 'package:weltenbibliothek/screens/energie/spirit_people_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import '../../../services/soul_numerology_service.dart';
@@ -128,6 +131,9 @@ class _NewContractTabState extends State<_NewContractTab> {
   final _formKey = GlobalKey<FormState>();
   final _nameCtrl = TextEditingController();
   DateTime? _birthDate;
+
+  /// Name taken from "Meine Menschen".
+  String? _person;
   SoulNumerologyResult? _result;
 
   @override
@@ -237,6 +243,15 @@ class _NewContractTabState extends State<_NewContractTab> {
               ),
             ),
             const SizedBox(height: 24),
+            SpiritPersonButton(onPicked: (p) {
+              setState(() {
+                _nameCtrl.text = p.fullName;
+                _birthDate = p.birthDate;
+                _person = p.fullName;
+                _result = null;
+              });
+            }),
+            const SizedBox(height: 8),
             // Name
             TextFormField(
               controller: _nameCtrl,
@@ -333,8 +348,8 @@ class _NewContractTabState extends State<_NewContractTab> {
       [r.personality, 'personality'],
       ...r.karmicDebts.map((n) => [n, 'karmic_debt']),
     ];
-    final rows = await _db.from('soul_number_meanings').select(
-        'number, category, title, keywords, short_text, deep_text, practice_text');
+    final rows = await loadSpiritTable('soul_number_meanings',
+        () async => await _db.from('soul_number_meanings').select());
     final byKey = <String, Map<String, dynamic>>{
       for (final m in rows)
         '${m['number']}_${m['category']}': Map<String, dynamic>.from(m)
@@ -349,10 +364,7 @@ class _NewContractTabState extends State<_NewContractTab> {
   }
 
   Future<void> _saveContract(SoulNumerologyResult r, String notes) async {
-    final user = _db.auth.currentUser;
-    if (user == null) throw Exception('Nicht angemeldet');
-    await _db.from('soul_contracts').insert({
-      'user_id': user.id,
+    await SpiritStore.of('soul_contracts').insert({
       'full_name': _nameCtrl.text.trim(),
       'birth_date': _birthDate!.toIso8601String().split('T').first,
       'life_path': r.lifePath,
@@ -363,7 +375,7 @@ class _NewContractTabState extends State<_NewContractTab> {
       'karmic_debts': r.karmicDebts,
       'computation': r.computation,
       'notes': notes.trim().isEmpty ? null : notes.trim(),
-    });
+    }, onlyHere: _person == _nameCtrl.text.trim());
   }
 
   void _showDeepResult(SoulNumerologyResult r) {
@@ -660,20 +672,7 @@ class _HistoryTabState extends State<_HistoryTab> {
       _error = null;
     });
     try {
-      final user = _db.auth.currentUser;
-      if (user == null) {
-        if (!mounted) return;
-        setState(() {
-          _loading = false;
-          _error = 'Bitte zuerst anmelden';
-        });
-        return;
-      }
-      final rows = await _db
-          .from('soul_contracts')
-          .select()
-          .eq('user_id', user.id)
-          .order('computed_at', ascending: false);
+      final rows = await SpiritStore.of('soul_contracts').rows();
       if (!mounted) return;
       setState(() {
         _rows = List<Map<String, dynamic>>.from(rows);
@@ -710,7 +709,7 @@ class _HistoryTabState extends State<_HistoryTab> {
     );
     if (ok != true) return;
     try {
-      await _db.from('soul_contracts').delete().eq('id', id);
+      await SpiritStore.of('soul_contracts').delete(id);
       if (!mounted) return;
       setState(() => _rows.removeWhere((r) => r['id'] == id));
       ScaffoldMessenger.of(context)
@@ -922,7 +921,8 @@ class _NumbersGuideTabState extends State<_NumbersGuideTab> {
   Future<void> _load() async {
     try {
       final rows =
-          await _db.from('soul_number_meanings').select().order('sort_order');
+          await loadSpiritTable('soul_number_meanings', () async =>
+          await _db.from('soul_number_meanings').select().order('sort_order'));
       if (!mounted) return;
       setState(() {
         _all = List<Map<String, dynamic>>.from(rows);

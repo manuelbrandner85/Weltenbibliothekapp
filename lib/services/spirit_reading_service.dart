@@ -7,6 +7,8 @@ import 'package:flutter/foundation.dart' show kDebugMode, debugPrint;
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'achievement_service.dart';
+import 'spirit_diary.dart';
+import 'spirit_store.dart';
 
 class SpiritReading {
   final String id;
@@ -53,6 +55,7 @@ class SpiritReadingService {
   static final instance = SpiritReadingService._();
 
   SupabaseClient get _s => Supabase.instance.client;
+  SpiritStore get _store => SpiritStore.of('spirit_readings');
 
   Future<SpiritReading?> save({
     required String userId,
@@ -62,24 +65,19 @@ class SpiritReadingService {
     required Map<String, dynamic> result,
   }) async {
     try {
-      final res = await _s
-          .from('spirit_readings')
-          .insert({
-            'user_id': userId,
+      final res = await _store.insert({
             'username': username,
             'tool': tool,
             'summary': summary,
             'result': result,
-          })
-          .select()
-          .single();
+          });
       // Fire-and-forget XP-Award (10 XP pro Reading). Schoent das Konto
       // gegenueber Spam (1 Reading/Tool/Tag waere ideal, aber Idempotenz
       // braucht Datenbank-Logik. Hier nur einfacher Award.)
       _awardXp(userId, tool);
       // v5.44.4: Achievement-Tracking fire-and-forget
       _trackAchievements(tool);
-      return SpiritReading.fromJson(Map<String, dynamic>.from(res as Map));
+      return SpiritReading.fromJson(res);
     } catch (e) {
       if (kDebugMode) debugPrint('⚠️ Reading save: $e');
       return null;
@@ -189,16 +187,11 @@ class SpiritReadingService {
     int limit = 50,
   }) async {
     try {
-      final res = await _s
-          .from('spirit_readings')
-          .select()
-          .eq('user_id', userId)
-          .eq('tool', tool)
-          .order('created_at', ascending: false)
-          .limit(limit);
-      return (res as List)
-          .map((r) =>
-              SpiritReading.fromJson(Map<String, dynamic>.from(r as Map)))
+      final rows = await _store.rows();
+      return rows
+          .where((r) => r['tool'] == tool)
+          .take(limit)
+          .map(SpiritReading.fromJson)
           .toList();
     } catch (e) {
       if (kDebugMode) debugPrint('⚠️ Reading history: $e');
@@ -230,9 +223,7 @@ class SpiritReadingService {
 
   Future<bool> attachAudio(String readingId, String url) async {
     try {
-      await _s.from('spirit_readings').update({
-        'audio_url': url,
-      }).eq('id', readingId);
+      await _store.update(readingId, {'audio_url': url});
       return true;
     } catch (e) {
       if (kDebugMode) debugPrint('⚠️ Reading audio attach: $e');
@@ -247,15 +238,11 @@ class SpiritReadingService {
     int limit = 5,
   }) async {
     try {
-      final res = await _s
-          .from('spirit_readings')
-          .select()
-          .eq('user_id', userId)
-          .order('created_at', ascending: false)
-          .limit(limit);
-      return (res as List)
-          .map((r) =>
-              SpiritReading.fromJson(Map<String, dynamic>.from(r as Map)))
+      final rows = await _store.rows();
+      return rows
+          .where((r) => r['tool'] != SpiritDiary.noteTool)
+          .take(limit)
+          .map(SpiritReading.fromJson)
           .toList();
     } catch (e) {
       if (kDebugMode) debugPrint('⚠️ Reading recentAll: $e');

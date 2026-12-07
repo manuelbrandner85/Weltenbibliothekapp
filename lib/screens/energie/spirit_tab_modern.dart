@@ -9,6 +9,8 @@ import 'package:flutter/foundation.dart' show kDebugMode, debugPrint;
 import '../../widgets/favorite_button.dart';
 import '../../widgets/wb/wb_material_surface.dart';
 import '../../widgets/wb/wb_remote_picture.dart';
+import 'spirit_diary_screen.dart';
+import 'spirit_people_screen.dart';
 import 'spirit_tool_host.dart';
 import 'spirit_tool_info.dart';
 import 'spirit_tool_photos.dart';
@@ -955,6 +957,7 @@ class _SpiritTabModernState extends State<SpiritTabModern>
                               _buildSearchSliver(),
                               if (_query.trim().isEmpty) ...[
                                 _buildTodaySliver(),
+                                _buildOwnSliver(),
                                 _buildCategoryFilterSliver(),
                               ],
                               _buildToolsGrid(),
@@ -1328,6 +1331,54 @@ class _SpiritTabModernState extends State<SpiritTabModern>
               ],
             ),
           ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildOwnSliver() {
+    Widget tile(IconData icon, String label, Widget Function() screen) =>
+        Expanded(
+          child: WBPressable(
+            onTap: () async {
+              await Navigator.push(context,
+                  MaterialPageRoute<void>(builder: (_) => screen()));
+              if (mounted) setState(() {});
+            },
+            child: WBMaterialSurface(
+              WBMaterial.slateChip,
+              child: SizedBox(
+                height: 56,
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Icon(icon, color: _inkSoft, size: 20),
+                    const SizedBox(width: 10),
+                    Flexible(
+                      child: Text(
+                        label,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: const TextStyle(color: _ink, fontSize: 15),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        );
+    return SliverToBoxAdapter(
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(16, 4, 16, 8),
+        child: Row(
+          children: [
+            tile(Icons.menu_book_outlined, 'Tagebuch',
+                () => const SpiritDiaryScreen()),
+            const SizedBox(width: 10),
+            tile(Icons.people_outline, 'Meine Menschen',
+                () => const SpiritPeopleScreen()),
+          ],
         ),
       ),
     );

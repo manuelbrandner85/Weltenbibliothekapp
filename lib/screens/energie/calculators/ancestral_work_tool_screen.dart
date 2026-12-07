@@ -1,4 +1,5 @@
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
+import 'package:weltenbibliothek/services/spirit_store.dart';
 import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
@@ -182,20 +183,7 @@ class _AncestorsTabState extends State<_AncestorsTab> {
       _error = null;
     });
     try {
-      final user = _db.auth.currentUser;
-      if (user == null) {
-        if (!mounted) return;
-        setState(() {
-          _loading = false;
-          _error = 'Bitte zuerst anmelden';
-        });
-        return;
-      }
-      final rows = await _db
-          .from('ancestors')
-          .select()
-          .eq('user_id', user.id)
-          .order('created_at', ascending: false);
+      final rows = await SpiritStore.of('ancestors').rows();
       if (!mounted) return;
       setState(() {
         _rows = List<Map<String, dynamic>>.from(rows);
@@ -232,7 +220,7 @@ class _AncestorsTabState extends State<_AncestorsTab> {
     );
     if (ok != true) return;
     try {
-      await _db.from('ancestors').delete().eq('id', id);
+      await SpiritStore.of('ancestors').delete(id);
       if (!mounted) return;
       setState(() => _rows.removeWhere((r) => r['id'] == id));
       ScaffoldMessenger.of(context)
@@ -466,12 +454,6 @@ class _AncestorEditorSheetState extends State<_AncestorEditorSheet> {
           const SnackBar(content: Text('Name darf nicht leer sein')));
       return;
     }
-    final user = _db.auth.currentUser;
-    if (user == null) {
-      ScaffoldMessenger.of(context)
-          .showSnackBar(const SnackBar(content: Text('Bitte zuerst anmelden')));
-      return;
-    }
     setState(() => _saving = true);
     try {
       final traits = _traitsCtrl.text
@@ -495,15 +477,11 @@ class _AncestorEditorSheetState extends State<_AncestorEditorSheet> {
         'updated_at': DateTime.now().toIso8601String(),
       };
       if (widget.existing == null) {
-        await _db.from('ancestors').insert({
+        await SpiritStore.of('ancestors').insert({
           ...payload,
-          'user_id': user.id,
         });
       } else {
-        await _db
-            .from('ancestors')
-            .update(payload)
-            .eq('id', widget.existing!['id'] as String);
+        await SpiritStore.of('ancestors').update(widget.existing!['id'] as String, payload);
       }
       if (!mounted) return;
       Navigator.pop(context, true);
@@ -752,20 +730,7 @@ class _PatternsTabState extends State<_PatternsTab> {
       _error = null;
     });
     try {
-      final user = _db.auth.currentUser;
-      if (user == null) {
-        if (!mounted) return;
-        setState(() {
-          _loading = false;
-          _error = 'Bitte zuerst anmelden';
-        });
-        return;
-      }
-      final rows = await _db
-          .from('ancestor_patterns')
-          .select()
-          .eq('user_id', user.id)
-          .order('created_at', ascending: false);
+      final rows = await SpiritStore.of('ancestor_patterns').rows();
       if (!mounted) return;
       setState(() {
         _rows = List<Map<String, dynamic>>.from(rows);
@@ -802,7 +767,7 @@ class _PatternsTabState extends State<_PatternsTab> {
     );
     if (ok != true) return;
     try {
-      await _db.from('ancestor_patterns').delete().eq('id', id);
+      await SpiritStore.of('ancestor_patterns').delete(id);
       if (!mounted) return;
       setState(() => _rows.removeWhere((r) => r['id'] == id));
       ScaffoldMessenger.of(context)
@@ -1038,12 +1003,6 @@ class _PatternEditorSheetState extends State<_PatternEditorSheet> {
           const SnackBar(content: Text('Titel und Beschreibung sind Pflicht')));
       return;
     }
-    final user = _db.auth.currentUser;
-    if (user == null) {
-      ScaffoldMessenger.of(context)
-          .showSnackBar(const SnackBar(content: Text('Bitte zuerst anmelden')));
-      return;
-    }
     setState(() => _saving = true);
     try {
       final payload = {
@@ -1058,15 +1017,11 @@ class _PatternEditorSheetState extends State<_PatternEditorSheet> {
         'updated_at': DateTime.now().toIso8601String(),
       };
       if (widget.existing == null) {
-        await _db.from('ancestor_patterns').insert({
+        await SpiritStore.of('ancestor_patterns').insert({
           ...payload,
-          'user_id': user.id,
         });
       } else {
-        await _db
-            .from('ancestor_patterns')
-            .update(payload)
-            .eq('id', widget.existing!['id'] as String);
+        await SpiritStore.of('ancestor_patterns').update(widget.existing!['id'] as String, payload);
       }
       if (!mounted) return;
       Navigator.pop(context, true);

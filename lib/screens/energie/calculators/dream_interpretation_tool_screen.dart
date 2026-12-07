@@ -1,4 +1,5 @@
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
+import 'package:weltenbibliothek/services/spirit_store.dart';
 import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import '../../../data/spirit_tables.dart';
@@ -167,14 +168,6 @@ class _NewDreamTabState extends State<_NewDreamTab> {
   }
 
   Future<void> _save() async {
-    final uid = _db.auth.currentUser?.id;
-    if (uid == null) {
-      if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Bitte erst einloggen')),
-      );
-      return;
-    }
     if (_descCtrl.text.trim().isEmpty) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
@@ -184,8 +177,7 @@ class _NewDreamTabState extends State<_NewDreamTab> {
     }
     setState(() => _saving = true);
     try {
-      await _db.from('dream_journal_v2').insert({
-        'user_id': uid,
+      await SpiritStore.of('dream_journal_v2').insert({
         'title': _titleCtrl.text.trim().isEmpty ? null : _titleCtrl.text.trim(),
         'description': _descCtrl.text.trim(),
         'symbol_tags': _detectedTags,
@@ -760,18 +752,8 @@ class _JournalTabState extends State<_JournalTab> {
   }
 
   Future<void> _load() async {
-    final uid = _db.auth.currentUser?.id;
-    if (uid == null) {
-      setState(() => _loading = false);
-      return;
-    }
     try {
-      final data = await _db
-          .from('dream_journal_v2')
-          .select()
-          .eq('user_id', uid)
-          .order('dream_date', ascending: false)
-          .order('created_at', ascending: false);
+      final data = await SpiritStore.of('dream_journal_v2').rows();
       if (!mounted) return;
       setState(() {
         _entries = List<Map<String, dynamic>>.from(data);
@@ -805,7 +787,7 @@ class _JournalTabState extends State<_JournalTab> {
     );
     if (confirmed != true) return;
     try {
-      await _db.from('dream_journal_v2').delete().eq('id', id);
+      await SpiritStore.of('dream_journal_v2').delete(id);
       if (!mounted) return;
       setState(() => _entries.removeWhere((e) => e['id'] == id));
       ScaffoldMessenger.of(context).showSnackBar(
@@ -822,16 +804,6 @@ class _JournalTabState extends State<_JournalTab> {
   Widget build(BuildContext context) {
     if (_loading) {
       return const WBLoading(world: WBWorld.energie);
-    }
-    if (_db.auth.currentUser == null) {
-      return const Center(
-        child: Padding(
-          padding: EdgeInsets.all(24),
-          child: Text('Bitte einloggen um dein Traumtagebuch zu sehen.',
-              style: TextStyle(color: Colors.white54),
-              textAlign: TextAlign.center),
-        ),
-      );
     }
     if (_entries.isEmpty) {
       return Center(
@@ -984,16 +956,8 @@ class _PatternsTabState extends State<_PatternsTab> {
   }
 
   Future<void> _load() async {
-    final uid = _db.auth.currentUser?.id;
-    if (uid == null) {
-      setState(() => _loading = false);
-      return;
-    }
     try {
-      final data = await _db
-          .from('dream_journal_v2')
-          .select('symbol_tags, mood')
-          .eq('user_id', uid);
+      final data = await SpiritStore.of('dream_journal_v2').rows();
       final entries = List<Map<String, dynamic>>.from(data);
       final tagCount = <String, int>{};
       final moodCount = <String, int>{};
@@ -1023,11 +987,6 @@ class _PatternsTabState extends State<_PatternsTab> {
   @override
   Widget build(BuildContext context) {
     if (_loading) return const WBLoading(world: WBWorld.energie);
-    if (_db.auth.currentUser == null) {
-      return const Center(
-          child: Text('Bitte einloggen.',
-              style: TextStyle(color: Colors.white54)));
-    }
     if (_total == 0) {
       return const Center(
         child: Text('Noch keine Daten.\nZeichne Träume auf um Muster zu sehen.',

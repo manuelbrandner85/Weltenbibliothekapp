@@ -1,4 +1,5 @@
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
+import 'package:weltenbibliothek/services/spirit_store.dart';
 import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
@@ -587,12 +588,6 @@ class _JourneyJournalScreenState extends State<_JourneyJournalScreen> {
   }
 
   Future<void> _save() async {
-    final user = _db.auth.currentUser;
-    if (user == null) {
-      ScaffoldMessenger.of(context)
-          .showSnackBar(const SnackBar(content: Text('Bitte zuerst anmelden')));
-      return;
-    }
     setState(() => _saving = true);
     try {
       final beings = _beingsCtrl.text
@@ -605,8 +600,7 @@ class _JourneyJournalScreenState extends State<_JourneyJournalScreen> {
           .map((s) => s.trim())
           .where((s) => s.isNotEmpty)
           .toList();
-      await _db.from('shamanic_journeys').insert({
-        'user_id': user.id,
+      await SpiritStore.of('shamanic_journeys').insert({
         'world': widget.world,
         'intention': widget.intention,
         'method': widget.method,
@@ -819,19 +813,7 @@ class _JourneysSubTabState extends State<_JourneysSubTab> {
       _error = null;
     });
     try {
-      final user = _db.auth.currentUser;
-      if (user == null) {
-        setState(() {
-          _loading = false;
-          _error = 'Bitte zuerst anmelden';
-        });
-        return;
-      }
-      final rows = await _db
-          .from('shamanic_journeys')
-          .select()
-          .eq('user_id', user.id)
-          .order('journeyed_at', ascending: false);
+      final rows = await SpiritStore.of('shamanic_journeys').rows();
       if (!mounted) return;
       setState(() {
         _rows = List<Map<String, dynamic>>.from(rows);
@@ -868,7 +850,7 @@ class _JourneysSubTabState extends State<_JourneysSubTab> {
     );
     if (ok != true) return;
     try {
-      await _db.from('shamanic_journeys').delete().eq('id', id);
+      await SpiritStore.of('shamanic_journeys').delete(id);
       if (!mounted) return;
       setState(() => _rows.removeWhere((r) => r['id'] == id));
     } catch (e) {
@@ -1055,19 +1037,7 @@ class _PowerAnimalsSubTabState extends State<_PowerAnimalsSubTab> {
       _error = null;
     });
     try {
-      final user = _db.auth.currentUser;
-      if (user == null) {
-        setState(() {
-          _loading = false;
-          _error = 'Bitte zuerst anmelden';
-        });
-        return;
-      }
-      final rows = await _db
-          .from('shamanic_power_animals')
-          .select()
-          .eq('user_id', user.id)
-          .order('created_at', ascending: false);
+      final rows = await SpiritStore.of('shamanic_power_animals').rows();
       if (!mounted) return;
       setState(() {
         _rows = List<Map<String, dynamic>>.from(rows);
@@ -1094,7 +1064,7 @@ class _PowerAnimalsSubTabState extends State<_PowerAnimalsSubTab> {
 
   Future<void> _delete(String id) async {
     try {
-      await _db.from('shamanic_power_animals').delete().eq('id', id);
+      await SpiritStore.of('shamanic_power_animals').delete(id);
       if (!mounted) return;
       setState(() => _rows.removeWhere((r) => r['id'] == id));
     } catch (e) {
@@ -1293,8 +1263,6 @@ class _PowerAnimalEditorSheetState extends State<_PowerAnimalEditorSheet> {
           const SnackBar(content: Text('Name des Krafttiers fehlt')));
       return;
     }
-    final user = _db.auth.currentUser;
-    if (user == null) return;
     setState(() => _saving = true);
     try {
       final qualities = _qualitiesCtrl.text
@@ -1312,15 +1280,11 @@ class _PowerAnimalEditorSheetState extends State<_PowerAnimalEditorSheet> {
         'updated_at': DateTime.now().toIso8601String(),
       };
       if (widget.existing == null) {
-        await _db.from('shamanic_power_animals').insert({
+        await SpiritStore.of('shamanic_power_animals').insert({
           ...payload,
-          'user_id': user.id,
         });
       } else {
-        await _db
-            .from('shamanic_power_animals')
-            .update(payload)
-            .eq('id', widget.existing!['id'] as String);
+        await SpiritStore.of('shamanic_power_animals').update(widget.existing!['id'] as String, payload);
       }
       if (!mounted) return;
       Navigator.pop(context, true);

@@ -7,6 +7,7 @@
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:math' as math;
 
+import 'package:weltenbibliothek/screens/energie/spirit_people_screen.dart';
 import 'package:flutter/material.dart';
 
 class BiorhythmCompatibilityScreen extends StatefulWidget {
@@ -71,7 +72,7 @@ class _BiorhythmCompatibilityScreenState
         title: const Row(children: [
           Text('📊', style: TextStyle(fontSize: 22)),
           SizedBox(width: 10),
-          Text('Biorhythmus-Kompat',
+          Text('Biorhythmus zu zweit',
               style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18)),
         ]),
       ),
@@ -96,8 +97,12 @@ class _BiorhythmCompatibilityScreenState
           ),
           const SizedBox(height: 18),
           _personPicker('🧍 PERSON A', _birthA, () => _pick(true)),
+          SpiritPersonButton(
+              onPicked: (p) => setState(() => _birthA = p.birthDate)),
           const SizedBox(height: 12),
           _personPicker('🧍 PERSON B', _birthB, () => _pick(false)),
+          SpiritPersonButton(
+              onPicked: (p) => setState(() => _birthB = p.birthDate)),
           const SizedBox(height: 24),
           if (_birthA != null && _birthB != null) _buildResult(),
         ],

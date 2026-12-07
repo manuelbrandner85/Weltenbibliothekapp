@@ -1,4 +1,5 @@
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
+import 'package:weltenbibliothek/services/spirit_store.dart';
 import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
@@ -386,15 +387,10 @@ class _ScanTabState extends State<_ScanTab> {
     required int? primary,
     required String notes,
   }) async {
-    final user = _db.auth.currentUser;
-    if (user == null) {
-      throw Exception('Nicht angemeldet');
-    }
     final jsonScores = <String, int>{
       for (final e in scores.entries) e.key.toString(): e.value,
     };
-    await _db.from('body_scan_results').insert({
-      'user_id': user.id,
+    await SpiritStore.of('body_scan_results').insert({
       'selected_symptom_ids': _selected.toList(),
       'chakra_scores': jsonScores,
       'primary_blocked_chakra': primary,
@@ -698,15 +694,6 @@ class _HistoryTabState extends State<_HistoryTab> {
       _error = null;
     });
     try {
-      final user = _db.auth.currentUser;
-      if (user == null) {
-        if (!mounted) return;
-        setState(() {
-          _loading = false;
-          _error = 'Bitte zuerst anmelden';
-        });
-        return;
-      }
       // Namen und Farben der Chakren sind fest, dafür reicht die eingebaute
       // Tabelle.
       final metaRows = spiritTableFallback('chakra_symptoms');
@@ -715,11 +702,7 @@ class _HistoryTabState extends State<_HistoryTab> {
         final n = m['chakra_number'] as int;
         meta.putIfAbsent(n, () => m);
       }
-      final rows = await _db
-          .from('body_scan_results')
-          .select()
-          .eq('user_id', user.id)
-          .order('scanned_at', ascending: false);
+      final rows = await SpiritStore.of('body_scan_results').rows();
       if (!mounted) return;
       setState(() {
         _chakraMeta = meta;
@@ -758,7 +741,7 @@ class _HistoryTabState extends State<_HistoryTab> {
     );
     if (ok != true) return;
     try {
-      await _db.from('body_scan_results').delete().eq('id', id);
+      await SpiritStore.of('body_scan_results').delete(id);
       if (!mounted) return;
       setState(() => _rows.removeWhere((r) => r['id'] == id));
       ScaffoldMessenger.of(context)

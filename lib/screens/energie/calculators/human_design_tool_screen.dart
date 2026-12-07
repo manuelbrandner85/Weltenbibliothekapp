@@ -1,4 +1,9 @@
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
+import 'package:weltenbibliothek/services/spirit_store.dart';
+import 'package:weltenbibliothek/screens/energie/spirit_people_screen.dart';
+import 'package:weltenbibliothek/services/spirit_share.dart';
+import 'package:weltenbibliothek/services/spirit_people.dart';
+import 'package:weltenbibliothek/widgets/profile/birth_place_autocomplete.dart';
 import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
@@ -164,6 +169,12 @@ class _NewHdTabState extends State<_NewHdTab> {
   bool _timeUnknown = false;
   bool _saving = false;
   bool _prefilled = false;
+
+  /// Data of another person stays on this device.
+  bool _fromPeople = false;
+
+  /// Counts prefills so that the place field shows the new place.
+  int _filled = 0;
   HumanDesignResult? _result;
 
   @override
@@ -195,6 +206,7 @@ class _NewHdTabState extends State<_NewHdTab> {
       }
       _labelCtrl.text = p.firstName.isNotEmpty ? p.firstName : 'Ich';
       _prefilled = true;
+      _filled++;
     });
   }
 
@@ -204,6 +216,27 @@ class _NewHdTabState extends State<_NewHdTab> {
     _placeCtrl.dispose();
     _tzCtrl.dispose();
     super.dispose();
+  }
+
+  void _usePerson(SpiritPerson p) {
+    setState(() {
+      _labelCtrl.text = p.fullName;
+      _birthDate = p.birthDate;
+      _birthTime = p.hour == null
+          ? null
+          : TimeOfDay(hour: p.hour!, minute: p.minute ?? 0);
+      _timeUnknown = p.hour == null;
+      _placeCtrl.text = p.place;
+      _profilePlace = p.place;
+      _profileLat = p.latitude;
+      _profileLng = p.longitude;
+      _tzCtrl.clear();
+      _storedOffset = null;
+      _prefilled = false;
+      _fromPeople = true;
+      _filled++;
+      _result = null;
+    });
   }
 
   Future<void> _pickDate() async {
@@ -271,21 +304,11 @@ class _NewHdTabState extends State<_NewHdTab> {
 
   Future<void> _save() async {
     if (_result == null) return;
-    final user = _db.auth.currentUser;
-    if (user == null) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Bitte anmelden, um Karten zu speichern.'),
-        ),
-      );
-      return;
-    }
     setState(() => _saving = true);
     try {
       final tz = _offsetHours;
       final r = _result!;
       final row = {
-        'user_id': user.id,
         'label': _labelCtrl.text.trim().isEmpty
             ? 'HD-Chart'
             : _labelCtrl.text.trim(),
@@ -306,7 +329,7 @@ class _NewHdTabState extends State<_NewHdTab> {
         'defined_centers': r.definedCenters.toList(),
         'computation': r.computation,
       };
-      await _db.from('human_design_charts').insert(row);
+      await SpiritStore.of('human_design_charts').insert(row, onlyHere: _fromPeople);
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
@@ -332,6 +355,7 @@ class _NewHdTabState extends State<_NewHdTab> {
     return ListView(
       padding: const EdgeInsets.all(16),
       children: [
+        SpiritPersonButton(onPicked: _usePerson),
         _section('Person / Titel'),
         _textField(_labelCtrl, 'z. B. Ich'),
         const SizedBox(height: 20),
@@ -367,7 +391,21 @@ class _NewHdTabState extends State<_NewHdTab> {
         _section(
           _prefilled ? 'Ort + Zeitzone (aus deinem Profil)' : 'Ort + Zeitzone',
         ),
-        _textField(_placeCtrl, 'Stadt, Land'),
+        BirthPlaceAutocomplete(
+          key: ValueKey(_filled),
+          accentColor: _kTeal,
+          hintText: 'Stadt eintippen und auswählen',
+          initialPlace: _placeCtrl.text,
+          onSelected: (place, lat, lng) {
+            // Leaving the field unchanged keeps the known position.
+            if (lat == null && place.trim() == _placeCtrl.text.trim()) return;
+            _placeCtrl.text = place;
+            _storedOffset = null;
+            _profilePlace = place;
+            _profileLat = lat;
+            _profileLng = lng;
+          },
+        ),
         const SizedBox(height: 8),
         _textField(
             _tzCtrl, 'Zeitzone: leer = automatisch (sonst z. B. 1 oder 2)'),
@@ -412,7 +450,14 @@ class _NewHdTabState extends State<_NewHdTab> {
           ],
         ),
         const SizedBox(height: 24),
-        if (_result != null) _HdResultCard(result: _result!),
+        if (_result != null) ...[
+          _HdResultCard(result: _result!),
+          SpiritPdfButton(
+            title: 'Human Design ${_labelCtrl.text.trim()}',
+            subtitle: '${_birthDate.day}.${_birthDate.month}.${_birthDate.year} ${_placeCtrl.text}',
+            sections: () => humanDesignSections(_result!),
+          ),
+        ],
       ],
     );
   }
@@ -711,14 +756,8 @@ class _HdHistoryTabState extends State<_HdHistoryTab> {
   }
 
   Future<List<Map<String, dynamic>>> _load() async {
-    final user = _db.auth.currentUser;
-    if (user == null) return [];
-    final res = await _db
-        .from('human_design_charts')
-        .select()
-        .eq('user_id', user.id)
-        .order('computed_at', ascending: false);
-    return (res as List).cast<Map<String, dynamic>>();
+    final res = await SpiritStore.of('human_design_charts').rows();
+    return res;
   }
 
   Future<void> _refresh() async {
@@ -728,7 +767,7 @@ class _HdHistoryTabState extends State<_HdHistoryTab> {
 
   Future<void> _delete(String id) async {
     try {
-      await _db.from('human_design_charts').delete().eq('id', id);
+      await SpiritStore.of('human_design_charts').delete(id);
       await _refresh();
     } catch (e) {
       if (!mounted) return;

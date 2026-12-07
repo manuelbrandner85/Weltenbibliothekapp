@@ -4,6 +4,8 @@
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:ui';
 
+import 'package:weltenbibliothek/screens/energie/spirit_people_screen.dart';
+import 'package:weltenbibliothek/services/spirit_people.dart';
 import 'package:flutter/material.dart';
 
 import '../../../services/natal_astrology_service.dart';
@@ -33,6 +35,8 @@ class _SynastryChartScreenState extends State<SynastryChartScreen> {
   final _latBCtrl = TextEditingController();
   final _lngBCtrl = TextEditingController();
 
+  String _placeA = '';
+  String _placeB = '';
   double? _offsetA;
 
   NatalChartResult? _chartA;
@@ -55,6 +59,7 @@ class _SynastryChartScreenState extends State<SynastryChartScreen> {
     setState(() {
       _dateA = p.birthDate;
       _offsetA = p.timezoneOffsetHours;
+      _placeA = p.birthPlace;
       if (p.birthTime != null &&
           p.birthTime!.contains(':') &&
           !p.birthTimeUnknown) {
@@ -130,7 +135,7 @@ class _SynastryChartScreenState extends State<SynastryChartScreen> {
       backgroundColor: const Color(0xFF070608),
       extendBodyBehindAppBar: true,
       appBar: const WBGlassAppBar(
-        title: 'Synastrie',
+        title: 'Horoskop zu zweit',
         world: WBWorld.energie,
       ),
       body: Stack(
@@ -150,7 +155,12 @@ class _SynastryChartScreenState extends State<SynastryChartScreen> {
                     _latACtrl,
                     _lngACtrl,
                     (d) => setState(() => _dateA = d),
-                    (t) => setState(() => _timeA = t)),
+                    (t) => setState(() => _timeA = t),
+                    _placeA,
+                    (p) => setState(() {
+                      _placeA = p;
+                      _offsetA = null;
+                    })),
                 const SizedBox(height: 14),
                 _personBlock(
                     'Person B',
@@ -159,7 +169,11 @@ class _SynastryChartScreenState extends State<SynastryChartScreen> {
                     _latBCtrl,
                     _lngBCtrl,
                     (d) => setState(() => _dateB = d),
-                    (t) => setState(() => _timeB = t)),
+                    (t) => setState(() => _timeB = t),
+                    _placeB,
+                    (p) => setState(() {
+                      _placeB = p;
+                    })),
                 const SizedBox(height: 18),
                 SizedBox(
                   width: double.infinity,
@@ -167,7 +181,7 @@ class _SynastryChartScreenState extends State<SynastryChartScreen> {
                     onPressed:
                         (_dateA != null && _dateB != null) ? _compute : null,
                     icon: const Icon(Icons.calculate_rounded),
-                    label: const Text('Synastrie berechnen'),
+                    label: const Text('Vergleichen'),
                     style: ElevatedButton.styleFrom(
                       backgroundColor: _accent,
                       foregroundColor: Colors.white,
@@ -200,7 +214,9 @@ class _SynastryChartScreenState extends State<SynastryChartScreen> {
       TextEditingController lat,
       TextEditingController lng,
       ValueChanged<DateTime> onDate,
-      ValueChanged<TimeOfDay> onTime) {
+      ValueChanged<TimeOfDay?> onTime,
+      String place,
+      ValueChanged<String> onPlace) {
     return ClipRRect(
       borderRadius: BorderRadius.circular(16),
       child: BackdropFilter(
@@ -222,7 +238,15 @@ class _SynastryChartScreenState extends State<SynastryChartScreen> {
                       fontSize: 11,
                       fontWeight: FontWeight.w800,
                       letterSpacing: 2)),
-              const SizedBox(height: 8),
+              SpiritPersonButton(onPicked: (SpiritPerson p) {
+                onDate(p.birthDate);
+                onTime(p.hour == null
+                    ? null
+                    : TimeOfDay(hour: p.hour!, minute: p.minute ?? 0));
+                lat.text = p.latitude?.toStringAsFixed(4) ?? '';
+                lng.text = p.longitude?.toStringAsFixed(4) ?? '';
+                onPlace(p.place);
+              }),
               Row(children: [
                 Expanded(
                   child: GestureDetector(
@@ -250,25 +274,23 @@ class _SynastryChartScreenState extends State<SynastryChartScreen> {
                       if (picked != null) onTime(picked);
                     },
                     child: _inputBox(time == null
-                        ? 'Geburtszeit (opt.)'
+                        ? 'Geburtszeit (freiwillig)'
                         : '${time.hour.toString().padLeft(2, '0')}:${time.minute.toString().padLeft(2, '0')}'),
                   ),
                 ),
               ]),
               const SizedBox(height: 8),
-              Row(children: [
-                Expanded(child: _textField(lat, 'Breitengrad (opt.)')),
-                const SizedBox(width: 8),
-                Expanded(child: _textField(lng, 'Längengrad (opt.)')),
-              ]),
-              const SizedBox(height: 8),
               BirthPlaceAutocomplete(
+                key: ValueKey('$label$place'),
+                initialPlace: place,
                 accentColor: _accent,
-                label: 'Geburtsort suchen (opt.)',
-                onSelected: (place, la, lo) {
-                  if (la == null || lo == null) return;
-                  lat.text = la.toStringAsFixed(4);
-                  lng.text = lo.toStringAsFixed(4);
+                label: 'Geburtsort (freiwillig)',
+                onSelected: (name, la, lo) {
+                  // Leaving the field unchanged keeps the known position.
+                  if (la == null && name.trim() == place.trim()) return;
+                  lat.text = la?.toStringAsFixed(4) ?? '';
+                  lng.text = lo?.toStringAsFixed(4) ?? '';
+                  onPlace(name);
                 },
               ),
               const SizedBox(height: 6),
@@ -296,27 +318,6 @@ class _SynastryChartScreenState extends State<SynastryChartScreen> {
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
           style: const TextStyle(color: Colors.white, fontSize: 13)),
-    );
-  }
-
-  Widget _textField(TextEditingController c, String hint) {
-    return TextField(
-      controller: c,
-      keyboardType:
-          const TextInputType.numberWithOptions(decimal: true, signed: true),
-      style: const TextStyle(color: Colors.white, fontSize: 13),
-      decoration: InputDecoration(
-        hintText: hint,
-        hintStyle: const TextStyle(color: Colors.white38, fontSize: 12),
-        filled: true,
-        fillColor: Colors.white.withValues(alpha: 0.06),
-        border: WBInsetBorder(
-          borderRadius: BorderRadius.circular(10),
-          borderSide: BorderSide.none,
-        ),
-        contentPadding:
-            const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
-      ),
     );
   }
 

@@ -11,6 +11,7 @@
 library;
 
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
+import 'package:weltenbibliothek/services/spirit_store.dart';
 import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
@@ -1312,41 +1313,25 @@ class _JournalTab extends StatefulWidget {
 }
 
 class _JournalTabState extends State<_JournalTab> {
-  SupabaseClient get _db => Supabase.instance.client;
-
   Future<List<_JournalEntry>>? _future;
 
   @override
   void initState() {
     super.initState();
-    if (_db.auth.currentUser != null) {
-      _future = _loadEntries();
-    }
+    _future = _loadEntries();
   }
 
   Future<List<_JournalEntry>> _loadEntries() async {
-    final rows = await _db
-        .from('moon_journal')
-        .select('id,entry_date,moon_phase,moon_sign,content,ritual_completed')
-        .order('entry_date', ascending: false)
-        .limit(200);
-    return (rows as List)
-        .map((r) => _JournalEntry.fromRow(r as Map<String, dynamic>))
-        .toList();
+    final rows = await SpiritStore.of('moon_journal').rows();
+    return rows.map(_JournalEntry.fromRow).toList();
   }
 
   Future<void> _refresh() async {
-    if (_db.auth.currentUser == null) return;
     setState(() => _future = _loadEntries());
     await _future;
   }
 
   Future<void> _openNewEntrySheet() async {
-    final user = _db.auth.currentUser;
-    if (user == null) {
-      _showLoginRequired();
-      return;
-    }
 
     final saved = await showModalBottomSheet<bool>(
       context: context,
@@ -1373,7 +1358,7 @@ class _JournalTabState extends State<_JournalTab> {
           style: TextStyle(color: Colors.white),
         ),
         content: const Text(
-          'Dieser Tagebuch-Eintrag wird dauerhaft aus der Cloud gelöscht.',
+          'Dieser Tagebuch-Eintrag wird dauerhaft gelöscht.',
           style: TextStyle(color: Colors.white70),
         ),
         actions: [
@@ -1393,7 +1378,7 @@ class _JournalTabState extends State<_JournalTab> {
     if (confirmed != true) return;
 
     try {
-      await _db.from('moon_journal').delete().eq('id', entry.id);
+      await SpiritStore.of('moon_journal').delete(entry.id);
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
@@ -1413,23 +1398,8 @@ class _JournalTabState extends State<_JournalTab> {
     }
   }
 
-  void _showLoginRequired() {
-    ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(
-        content: Text('Bitte melde dich an, um das Mond-Tagebuch zu nutzen.'),
-        backgroundColor: Colors.redAccent,
-      ),
-    );
-  }
-
   @override
   Widget build(BuildContext context) {
-    final user = _db.auth.currentUser;
-
-    if (user == null) {
-      return const _JournalLoggedOut();
-    }
-
     return Stack(
       children: [
         RefreshIndicator(
@@ -1530,40 +1500,6 @@ class _JournalTabState extends State<_JournalTab> {
           ),
         ),
       ],
-    );
-  }
-}
-
-class _JournalLoggedOut extends StatelessWidget {
-  const _JournalLoggedOut();
-
-  @override
-  Widget build(BuildContext context) {
-    return Center(
-      child: Padding(
-        padding: const EdgeInsets.all(32),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            const Text('🔒', style: TextStyle(fontSize: 56)),
-            const SizedBox(height: 16),
-            const Text(
-              'Anmeldung erforderlich',
-              style: TextStyle(
-                color: Colors.white,
-                fontSize: 18,
-                fontWeight: FontWeight.w700,
-              ),
-            ),
-            const SizedBox(height: 8),
-            const Text(
-              'Das Mond-Tagebuch speichert deine Einträge verschlüsselt in deinem persönlichen Account.',
-              textAlign: TextAlign.center,
-              style: TextStyle(color: Colors.white54, fontSize: 13),
-            ),
-          ],
-        ),
-      ),
     );
   }
 }
@@ -1707,18 +1643,9 @@ class _NewEntrySheetState extends State<_NewEntrySheet> {
 
     setState(() => _saving = true);
 
-    final client = Supabase.instance.client;
-    final user = client.auth.currentUser;
-    if (user == null) {
-      if (!mounted) return;
-      Navigator.pop(context, false);
-      return;
-    }
-
     try {
       final today = DateTime.now();
-      await client.from('moon_journal').insert({
-        'user_id': user.id,
+      await SpiritStore.of('moon_journal').insert({
         'entry_date':
             '${today.year.toString().padLeft(4, '0')}-${today.month.toString().padLeft(2, '0')}-${today.day.toString().padLeft(2, '0')}',
         'moon_phase': widget.snapshot.phaseKey,

@@ -177,7 +177,7 @@ class _BirthPlaceAutocompleteState extends State<BirthPlaceAutocomplete>
         results = await _fallbackNominatimSearch(query);
       } catch (_) {
         errorMsg =
-            'Suche aktuell nicht verfuegbar - du kannst auch frei tippen';
+            'Suche aktuell nicht verfügbar. Du kannst auch frei tippen';
       }
     }
 
@@ -321,7 +321,7 @@ class _BirthPlaceAutocompleteState extends State<BirthPlaceAutocomplete>
                     size: 12, color: Colors.amber.withValues(alpha: 0.9)),
                 const SizedBox(width: 4),
                 Text(
-                  'Koordinaten zuruecksetzen?',
+                  'Wähle den Ort noch einmal aus der Liste',
                   style: TextStyle(
                     color: Colors.amber.withValues(alpha: 0.9),
                     fontSize: 11,
@@ -425,7 +425,7 @@ class _BirthPlaceAutocompleteState extends State<BirthPlaceAutocomplete>
         ),
         onPressed: _onClear,
         splashRadius: 18,
-        tooltip: 'Loeschen',
+        tooltip: 'Löschen',
       );
     }
     return null;
@@ -471,13 +471,13 @@ class _BirthPlaceAutocompleteState extends State<BirthPlaceAutocomplete>
         return _buildInfoRow(
           icon: Icons.search_rounded,
           color: accent,
-          text: 'Suche laeuft...',
+          text: 'Suche läuft …',
         );
       }
       return _buildInfoRow(
         icon: Icons.travel_explore_rounded,
         color: Colors.white.withValues(alpha: 0.7),
-        text: 'Keine Orte gefunden - tippe genauer oder waehle frei',
+        text: 'Kein Ort gefunden. Tippe genauer oder lass den Text so stehen',
       );
     }
 

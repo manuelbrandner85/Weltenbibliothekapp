@@ -5,6 +5,7 @@
 // Score pro Achse + Gesamt-Kompatibilität.
 
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
+import 'package:weltenbibliothek/screens/energie/spirit_people_screen.dart';
 import 'package:flutter/material.dart';
 
 import '../../../services/spirit_calculations/numerology_engine.dart';
@@ -107,17 +108,19 @@ class _RelationshipNumerologyScreenState
             borderRadius: BorderRadius.circular(14),
           ),
           child: const Text(
-            'Synastrie aus Pythagoräischer Numerologie. Vergleicht Lebenszahl, Seelen-Drang '
+            'Vergleicht Lebenszahl, Seelen-Drang '
             'und Schicksal/Ausdruck zweier Profile. Beide brauchen Namen + Geburtsdatum.',
             style: TextStyle(color: Colors.white, fontSize: 13, height: 1.5),
           ),
         ),
         const SizedBox(height: 18),
         _personBlock(
-            '🧍 PERSON A', _aFirst, _aLast, _aBirth, () => _pickDate(true)),
+            '🧍 PERSON A', _aFirst, _aLast, _aBirth, () => _pickDate(true),
+            (d) => _aBirth = d),
         const SizedBox(height: 18),
         _personBlock(
-            '🧍 PERSON B', _bFirst, _bLast, _bBirth, () => _pickDate(false)),
+            '🧍 PERSON B', _bFirst, _bLast, _bBirth, () => _pickDate(false),
+            (d) => _bBirth = d),
         const SizedBox(height: 18),
         SizedBox(
           height: 50,
@@ -130,7 +133,7 @@ class _RelationshipNumerologyScreenState
               disabledBackgroundColor: Colors.white12,
               shape: WBSlabShape(borderRadius: BorderRadius.circular(14)),
             ),
-            child: const Text('SYNASTRIE BERECHNEN',
+            child: const Text('VERGLEICHEN',
                 style:
                     TextStyle(fontWeight: FontWeight.w800, letterSpacing: 2)),
           ),
@@ -140,7 +143,8 @@ class _RelationshipNumerologyScreenState
   }
 
   Widget _personBlock(String title, TextEditingController firstCtrl,
-      TextEditingController lastCtrl, DateTime? birth, VoidCallback pickDate) {
+      TextEditingController lastCtrl, DateTime? birth, VoidCallback pickDate,
+      ValueChanged<DateTime> setBirth) {
     return Container(
       padding: const EdgeInsets.all(14),
       decoration: WBBoxDecoration(
@@ -158,7 +162,13 @@ class _RelationshipNumerologyScreenState
                   fontSize: 14,
                   fontWeight: FontWeight.bold,
                   letterSpacing: 1.5)),
-          const SizedBox(height: 10),
+          SpiritPersonButton(onPicked: (p) {
+            setState(() {
+              firstCtrl.text = p.firstName;
+              lastCtrl.text = p.lastName;
+              setBirth(p.birthDate);
+            });
+          }),
           TextField(
             controller: firstCtrl,
             onChanged: (_) => setState(() {}),
