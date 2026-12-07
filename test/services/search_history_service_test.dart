@@ -27,6 +27,15 @@ void main() {
     },
   );
 
+  test('every run of a topic is counted', () async {
+    await SearchHistoryService.addSearch(query: 'alpha');
+    await SearchHistoryService.addSearch(query: 'Alpha');
+    await SearchHistoryService.addSearch(query: 'beta');
+    expect(SearchHistoryService.getMostSearchedQueries(), ['Alpha', 'beta']);
+    final alpha = SearchHistoryService.searchHistory('alpha').single;
+    expect(SearchHistoryService.timesOf(alpha), hasLength(2));
+  });
+
   test('blank queries are ignored', () async {
     await SearchHistoryService.addSearch(query: '   ');
     expect(SearchHistoryService.getHistoryCount(), 0);

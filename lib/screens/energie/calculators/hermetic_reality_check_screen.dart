@@ -446,7 +446,7 @@ class _HermeticRealityCheckScreenState
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'Prinzip des ${c.prinzip.toUpperCase()}',
+                      'Prinzip des ${c.prinzip}',
                       style: TextStyle(
                         color: _accent,
                         fontSize: 10,

@@ -499,7 +499,7 @@ class _NetworkCardState extends State<NetworkCard>
                     child: SizedBox(
                       width: 100,
                       child: Text(
-                        clusterKeys[ci].toUpperCase(),
+                        clusterKeys[ci],
                         textAlign: TextAlign.center,
                         style: TextStyle(
                           color: KbDesign.neonRedSoft.withValues(alpha: 0.85),

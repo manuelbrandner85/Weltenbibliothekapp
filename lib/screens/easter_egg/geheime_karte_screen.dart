@@ -647,7 +647,7 @@ class _GeheimeKarteScreenState extends State<GeheimeKarteScreen>
         ),
         alignment: Alignment.center,
         child: Text(
-          label.toUpperCase(),
+          label,
           style: GoogleFonts.inter(
             fontSize: 10,
             fontWeight: FontWeight.w600,
@@ -793,7 +793,7 @@ class _PlaceCard extends StatelessWidget {
                         ),
                         const SizedBox(height: 2),
                         Text(
-                          place.region.toUpperCase(),
+                          place.region,
                           style: GoogleFonts.inter(
                             fontSize: 10,
                             fontWeight: FontWeight.w600,

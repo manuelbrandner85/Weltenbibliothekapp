@@ -112,7 +112,6 @@ class CommunityService {
 
   Future<void> commentOnPost(
     String postId,
-    String username,
     String comment,
   ) async {
     final user = userId;
@@ -120,7 +119,6 @@ class CommunityService {
     await _db.from('community_post_comments').insert({
       'post_id': postId,
       'user_id': user,
-      'username': username,
       'content': comment,
     }).timeout(_timeout);
   }

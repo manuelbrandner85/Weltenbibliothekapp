@@ -436,35 +436,6 @@ BEWEISE: Unabhängigkeitserklärung 4. Juli 1776 (Originalurkunde in Washington 
     ],
   ),
 
-  MaterieLocationDetail(
-    name: 'Gutenberg Druckerpresse',
-    description: 'Erfindung des Buchdrucks mit beweglichen Lettern (ca. 1440)',
-    detailedInfo:
-        '''OFFIZIELL: Johannes Gutenberg erfand um 1440 in Mainz den modernen Buchdruck mit beweglichen Metalllettern. Erste gedruckte Bibel (Gutenberg-Bibel, ca. 1455). Revolution der Informationsverbreitung. Wissen für Massen zugänglich. Voraussetzung für Reformation, Aufklärung, wissenschaftliche Revolution.
-
-TECHNOLOGIE: Kombination aus Metallguss, Druckerpresse (Weinpresse-Prinzip), ölbasierter Druckfarbe. Pro Tag 300-3.600 Seiten möglich (vs. Handschrift: 1-2 Seiten). Gutenberg-Bibel: 180 Exemplare (48 erhalten). Verbreitung in Europa innerhalb weniger Jahrzehnte.
-
-BEWEISE: Gutenberg-Bibel (ca. 1455, 48 erhaltene Exemplare); Straßburger Gerichtsakte (1439, Hinweis auf "Druckwerk"); Werkstatt-Inventar Mainz; technische Rekonstruktionen; 42-zeilige Bibel; historische Druckerpressen; UNESCO "Memory of the World" (2001).''',
-    position: const LatLng(50.0, 8.2711),
-    category: LocationCategory.technology,
-    keywords: ['Gutenberg', 'Buchdruck', 'Mainz', 'Revolution', 'Bibel'],
-    imageUrls: [
-      'https://www.genspark.ai/api/files/s/PxpY6FGn?cache_control=3600', // 🎨 HYPERREALISTISCH
-
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/e/e5/Gutenberg_Bible.jpg/800px-Gutenberg_Bible.jpg',
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/b/b4/Gutenberg_press.jpg/1200px-Gutenberg_press.jpg',
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/3/33/Gutenberg.jpg/800px-Gutenberg.jpg',
-    ],
-    videoUrls: ['tAqOHy1-FRs'], // Gutenberg Doku deutsch
-    sources: [
-      'Gutenberg-Bibel (ca. 1455) - 48 erhaltene Exemplare weltweit',
-      'Straßburger Gerichtsakte (1439) - Früheste Erwähnung',
-      'Elizabeth L. Eisenstein: "The Printing Press as an Agent of Change" Cambridge (1980)',
-      'Gutenberg-Museum Mainz: Technische Dokumentation',
-      'UNESCO Memory of the World Programme (2001) - Gutenberg-Bibel',
-      'Stephan Füssel: "Gutenberg and the Impact of Printing" Routledge (2005)',
-    ],
-  ),
 
   MaterieLocationDetail(
     name: 'Erster Weltkrieg Beginn',
@@ -1270,54 +1241,6 @@ US-Navy-Piloten beschrieben unglaubliche Flugmanöver: Objekte, die von 24.000 M
   ),
 
   // EVENT 41: PEARL HARBOR (1941)
-  MaterieLocationDetail(
-    name: 'Pearl Harbor Angriff - Hawaii',
-    description:
-        'Japanischer Überraschungsangriff auf US-Pazifikflotte (7. Dezember 1941) - USA Kriegseintritt WWII',
-    detailedInfo:
-        '''Am 7. Dezember 1941 um 7:48 Uhr griffen 353 japanische Flugzeuge die US-Marine-Basis Pearl Harbor auf Hawaii an. Der Überraschungsangriff tötete 2.403 Amerikaner, versenkte 4 Schlachtschiffe und zerstörte 188 Flugzeuge. Der Angriff führte zum Eintritt der USA in den Zweiten Weltkrieg.
-
-📘 OFFIZIELLE VERSION:
-Japan plante den Angriff wegen US-Wirtschaftssanktionen (Öl-Embargo) und territorialer Spannungen im Pazifik. Die USA wurden überrascht, obwohl es Warnungen gab. Der Angriff wurde in zwei Wellen durchgeführt: 1. Welle (7:48 Uhr) traf Schlachtschiffe, 2. Welle (8:40 Uhr) zielte auf Flugfelder und Infrastruktur. Am nächsten Tag erklärte Präsident Franklin D. Roosevelt Japan den Krieg mit der berühmten Rede: "A date which will live in infamy" (Ein Datum, das in Schande fortleben wird).
-
-🔍 ALTERNATIVE SICHTWEISE & VERSCHWÖRUNGSTHEORIEN:
-Mehrere Theorien behaupten, Roosevelt wusste vom Angriff im Voraus und ließ ihn geschehen, um die USA in den Krieg zu bringen: 1) McCollum Memo (8-Punkte-Plan, Oktober 1940) schlug Provokationen vor, um Japan zum Angriff zu bewegen. 2) US-Geheimdienste hatten japanische Codes geknackt (MAGIC) und wussten von Kriegsplänen. 3) Drei Flugzeugträger waren "zufällig" nicht in Pearl Harbor - sie wurden absichtlich in Sicherheit gebracht. 4) Admiral Husband Kimmel und General Walter Short wurden zu Sündenböcken gemacht - beide wurden degradiert, obwohl sie keine Vorwarnung erhielten. 5) 2000 rehabilitierte der US-Kongress beide posthum. 6) "Day of Deceit" (Robert Stinnett, 1999) dokumentiert 30+ Dokumente, die Roosevelts Vorwissen belegen.
-
-🔒 BEWEISE & QUELLEN:
-• 2.403 Tote (2.008 Navy, 218 Army, 109 Marines, 68 Zivilisten)
-• 4 Schlachtschiffe versenkt (Arizona, Oklahoma, California, West Virginia)
-• McCollum Memo (7. Oktober 1940) - 8-Punkte-Plan zur Provokation Japans
-• MAGIC-Entschlüsselung: USA knackten japanische Codes vor dem Angriff
-• Drei Flugzeugträger (Enterprise, Lexington, Saratoga) waren nicht in Pearl Harbor
-• Robert Stinnett: "Day of Deceit" (1999) - 30+ Dokumente über Roosevelts Vorwissen''',
-    position: LatLng(21.3677, -157.9447), // Pearl Harbor, Hawaii
-    category: LocationCategory.wars,
-    keywords: [
-      'Pearl Harbor',
-      'WWII',
-      'Japan',
-      'Roosevelt',
-      'USA',
-      'Kriegseintritt'
-    ],
-    date: DateTime(1941, 12, 7),
-    imageUrls: [
-      'https://www.genspark.ai/api/files/s/F91TV8h1?cache_control=3600', // 🎨 HYPERREALISTISCH
-
-      'https://upload.wikimedia.org/wikipedia/commons/0/09/The_USS_Arizona_%28BB-39%29_burning_after_the_Japanese_attack_on_Pearl_Harbor_-_NARA_195617_-_Edit.jpg',
-      'https://upload.wikimedia.org/wikipedia/commons/4/49/Battleship_row_USS_California_sinking.jpg',
-      'https://upload.wikimedia.org/wikipedia/commons/5/54/Pearl_Harbor_attack.jpg',
-    ],
-    videoUrls: ['pHxnNme78B4'], // ZDF History: Pearl Harbor (Deutsch)
-    sources: [
-      'McCollum Memo (7. Oktober 1940) - National Archives, declassified 1994',
-      'Robert B. Stinnett: "Day of Deceit: The Truth About FDR and Pearl Harbor" (1999) - 522 Seiten',
-      'Pearl Harbor Attack Hearings (1945-1946) - 40 Bände Zeugenaussagen',
-      'Gordon W. Prange: "At Dawn We Slept: The Untold Story of Pearl Harbor" (1981)',
-      'US Congress Joint Committee Investigation Report (1946)',
-      'MAGIC Diplomatic Summaries (declassified 1978) - NSA Archives',
-    ],
-  ),
 
   // EVENT 42: D-DAY (1944)
   MaterieLocationDetail(
@@ -2457,72 +2380,7 @@ Bohemian Grove ist ein okkultes Elite-Ritual-Zentrum, wo die Mächtigsten der We
   ),
 
   // UFO-Hotspots
-  MaterieLocationDetail(
-    name: 'Area 51 - Nevada',
-    description:
-        'Hochgeheime US-Militärbasis in der Wüste Nevadas - Zentrum der UFO-Mythen',
-    detailedInfo:
-        '''Area 51, offiziell als "Groom Lake" oder "Homey Airport" bekannt, ist eine der geheimnisvollsten Militärbasen der Welt. Die Anlage liegt in der abgelegenen Wüste Nevadas, etwa 150 km nordwestlich von Las Vegas. Der Luftraum ist gesperrt, Eindringlinge werden mit tödlicher Gewalt bedroht.
 
-📘 OFFIZIELLE VERSION (US Air Force):
-Area 51 ist ein Testgelände für experimentelle Flugzeuge und Waffensysteme der United States Air Force. Hier wurden geheime Spionageflugzeuge wie die U-2, SR-71 Blackbird und die F-117 Stealth-Bomber entwickelt und getestet. Die extreme Geheimhaltung dient dem Schutz militärischer Technologie vor ausländischen Geheimdiensten. Die CIA bestätigte 2013 erstmals offiziell die Existenz von Area 51, nachdem jahrzehntelang jede Verbindung geleugnet wurde. Die "UFO-Sichtungen" in der Region seien Verwechslungen mit experimentellen Flugzeugen gewesen.
-
-🔍 ALTERNATIVE SICHTWEISE:
-Area 51 beherbergt außerirdische Technologie und möglicherweise lebende oder tote Aliens. Nach dem berühmten Roswell-Zwischenfall 1947 sollen Wrackteile und Alien-Körper nach Area 51 gebracht worden sein. Whistleblower wie Bob Lazar behaupten, an "Reverse Engineering" außerirdischer Raumschiffe gearbeitet zu haben - Antigravitationstechnologie, Element 115 als Treibstoff. Die Basis arbeitet an geheimen Projekten wie Zeitreisen, Wetterkontrolle, Gedankenkontrolle und interdimensionalen Portalen. Die extreme Sicherheit und Geheimhaltung gehen weit über normale militärische Standards hinaus - was wird dort WIRKLICH versteckt?
-
-🔬 BEWEISE & INDIZIEN:
-• Bob Lazar (1989): Behauptet, an UFOs in S-4 (Sektor von Area 51) gearbeitet zu haben - Element 115, Antigravitation
-• Hunderte Augenzeugen berichten von unidentifizierten Flugobjekten über Area 51 - unmögliche Flugmanöver
-• CIA leugnete Existenz bis 2013 - warum 60+ Jahre totale Geheimhaltung?
-• "Deadly Force Authorized" Schilder - keine andere US-Basis mit diesem Level
-• Janet Airlines: Geheime Fluggesellschaft transportiert täglich Tausende Mitarbeiter - wohin genau?
-• Massive unterirdische Anlagen bestätigt - was ist dort unten?
-• Phil Schneider (Whistleblower, 1995 ermordet): Behauptete, unterirdische Alien-Basen gebaut zu haben
-• Area 51 niemals auf offiziellen Karten bis 2013 - systematische Vertuschung
-• Satellitenbilder zeigen riesige Hangars und mysteriöse Start-/Landebahnen''',
-    position: const LatLng(37.2350, -115.8111),
-    category: LocationCategory.ufo,
-    keywords: [
-      'Area 51',
-      'UFO',
-      'Roswell',
-      'Alien',
-      'USAF',
-      'Bob Lazar',
-      'Reverse Engineering',
-      'S-4',
-      'Janet Airlines'
-    ],
-    imageUrls: [
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/8/85/Groom_Lake_-_Area_51_-_Flickr_-_Cobatfor.jpg/1200px-Groom_Lake_-_Area_51_-_Flickr_-_Cobatfor.jpg',
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/2/28/Area_51_warning_sign.jpg/800px-Area_51_warning_sign.jpg',
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/d/d5/Groom_Lake_Road_%26_Mailbox_-_panoramio.jpg/1200px-Groom_Lake_Road_%26_Mailbox_-_panoramio.jpg',
-    ],
-    videoUrls: ['XVSRm80WzZk'], // Area 51 Documentary
-    sources: [
-      'CIA Declassified Documents (2013) - "Area 51 Officially Acknowledged", 408 Seiten, National Security Archive',
-      'Bob Lazar Interviews (1989) - KLAS-TV Las Vegas, S-4 Whistleblower-Aussagen zu Element 115 und Antigravitation',
-      'Freedom of Information Act (FOIA) Releases (1997-2013) - Hunderte freigegebene Area 51-Dokumente',
-      'Satellite Imagery Analysis - Google Earth, Terraserver (hochauflösende Aufnahmen der Basis)',
-      'Phil Schneider Lectures (1995) - "Deep Underground Military Bases" - 7 Vorträge vor seinem Tod',
-      'Annie Jacobsen: "Area 51: An Uncensored History" (2011) - 521 Seiten, 74 Interviews mit ehemaligen Mitarbeitern',
-    ],
-  ),
-
-  MaterieLocationDetail(
-    name: 'Roswell - New Mexico',
-    description: 'UFO-Absturz 1947',
-    detailedInfo:
-        '''Am 7. Juli 1947 stürzte angeblich ein UFO ab. Militär: Erst "fliegende Untertasse", dann "Wetterballon". Zeugenaussagen, Alien-Autopsie-Videos (umstritten), Vertuschungsvorwürfe.''',
-    position: const LatLng(33.3943, -104.5230),
-    category: LocationCategory.ufo,
-    keywords: ['Roswell', 'UFO-Absturz', '1947', 'Alien', 'Vertuschung'],
-    date: DateTime(1947, 7, 7),
-    imageUrls: [
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/8/83/Roswell_UFO_Museum.jpg/1200px-Roswell_UFO_Museum.jpg'
-    ],
-    videoUrls: ['NqRuEMbNMW8'],
-  ),
 
   // Deep State
   MaterieLocationDetail(
@@ -2823,25 +2681,6 @@ Das WEF ist die Schaltzentrale einer globalen Elite-Verschwörung zur Errichtung
   ),
 
   // Transparenz
-  MaterieLocationDetail(
-    name: 'WikiLeaks - (Symbolisch)',
-    description: 'Whistleblowing-Plattform',
-    detailedInfo:
-        '''Julian Assange. Collateral Murder Video, Afghanistan Papers, Cablegate, DNC-Leaks. Verfolgung, Auslieferung, Pressefreiheit-Debatte.''',
-    position: const LatLng(51.5074, -0.1278), // London (symbolisch)
-    category: LocationCategory.transparency,
-    keywords: [
-      'WikiLeaks',
-      'Assange',
-      'Whistleblowing',
-      'Cablegate',
-      'Pressefreiheit'
-    ],
-    imageUrls: [
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/4/4f/Julian_Assange_cropped_(Norway,_March_2010).jpg/800px-Julian_Assange_cropped_(Norway,_March_2010).jpg'
-    ],
-    videoUrls: ['FieaFTCHkUQ'],
-  ),
 
   // Alternative Medien
   MaterieLocationDetail(
@@ -2918,55 +2757,6 @@ CERN experimentiert mit gefährlichen Technologien, die das Universum bedrohen k
 
   // ⚔️ KRIEGE & KONFLIKTE (10+ neue Marker)
 
-  MaterieLocationDetail(
-    name: '9/11 World Trade Center - New York',
-    description:
-        'Terroranschläge auf das World Trade Center (11. September 2001) - 2.977 Tote, Inside Job?',
-    detailedInfo:
-        '''Am 11. September 2001 steuerten Terroristen zwei entführte Passagierflugzeuge in die Twin Towers des World Trade Centers in New York. Beide 110-stöckigen Türme stürzten innerhalb von Stunden ein. Ein drittes Flugzeug traf das Pentagon, ein viertes stürzte in Pennsylvania ab. 2.977 Menschen starben in den schwersten Terroranschlägen der Geschichte.
-
-📘 OFFIZIELLE VERSION:
-Al-Qaida-Terroristen unter Führung von Osama bin Laden kaperten 4 Flugzeuge. American Airlines Flug 11 und United Airlines Flug 175 trafen WTC. United Airlines Flug 77 traf Pentagon. United Airlines Flug 93 stürzte bei Shanksville ab, Passagiere kämpften gegen Entführer. Die Twin Towers stürzten aufgrund strukturellen Versagens durch Kerosin-Feuer ein. 9/11 Commission Report (2004): 19 Terroristen, Versagen von FBI & CIA.
-
-🔍 ALTERNATIVE: INSIDE JOB & FALSE FLAG THEORIEN:
-WTC 7 (47-stöckiges Gebäude) stürzte um 17:20 Uhr symmetrisch ein, OHNE von Flugzeug getroffen worden zu sein - kontrollierte Sprengung? BBC berichtete 20 Minuten VOR Einsturz über WTC 7 Zusammenbruch - Vorkenntnis? Nanothermit-Spuren: Dr. Niels Harrit fand Sprengstoff-Spuren in WTC-Staub. Pentagon: 6m Loch, aber 38m Flugzeug - wo sind Flugzeugtrümmer? Operation Northwoods (1962): CIA plante False-Flag-Angriffe - 9/11 als Vorwand für Irak/Afghanistan-Krieg? Put-Options auf American/United Airlines-Aktien VORHER gekauft - Insiderwissen? Larry Silverstein (WTC-Besitzer) abschloss 3 Monate vor 9/11 3,2 Milliarden Terror-Versicherung. Molten Steel: Feuer war nicht heiß genug um Stahl zu schmelzen (1.510°C), aber geschmolzener Stahl unter WTC gefunden. "Architects & Engineers for 9/11 Truth": 3.500+ Experten fordern neue Untersuchung.
-
-🔒 BEWEISE & QUELLEN:
-• 9/11 Commission Report (2004) - Offizielle Untersuchung, 567 Seiten
-• WTC 7 Einsturz: NIST Report (2008) - Kontroverse "Office-Feuer-Theorie"
-• Niels Harrit et al.: "Active Thermitic Material in WTC Dust" (Open Chemical Physics Journal, 2009)
-• Pentagon Surveillance Videos: 5 Frames veröffentlicht - Rest klassifiziert
-• "Architects & Engineers for 9/11 Truth" - 3.500+ Unterschriften von Experten
-• Operation Northwoods: Declassified CIA Documents (1997)''',
-    position:
-        LatLng(40.7127, -74.0134), // World Trade Center Ground Zero, New York
-    category: LocationCategory.falseFlags,
-    keywords: [
-      '9/11',
-      'World Trade Center',
-      'Twin Towers',
-      'Inside Job',
-      'Al-Qaida',
-      'Pentagon',
-      'WTC 7',
-      'False Flag'
-    ],
-    date: DateTime(2001, 9, 11),
-    imageUrls: [
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/0/05/WTC_smoking_on_9-11.jpeg/1200px-WTC_smoking_on_9-11.jpeg',
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/7/79/WTC_7_collapse_frames.png/1200px-WTC_7_collapse_frames.png',
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/8/88/Ground_Zero_Aerial_3.jpg/1200px-Ground_Zero_Aerial_3.jpg',
-    ],
-    videoUrls: ['hgrunnLcG9Q'], // 9/11 Doku deutsch
-    sources: [
-      '9/11 Commission Report (2004) - National Commission on Terrorist Attacks, 567 Seiten',
-      'NIST WTC 7 Investigation Report (2008) - National Institute of Standards and Technology',
-      'Niels Harrit: "Active Thermitic Material" Open Chemical Physics Journal (2009)',
-      'Architects & Engineers for 9/11 Truth - 3.500+ Unterschriften (www.ae911truth.org)',
-      'Operation Northwoods Declassified Documents (1997) - National Security Archive',
-      'Pentagon Security Camera Footage - 5 Frames veröffentlicht, Rest klassifiziert',
-    ],
-  ),
 
   MaterieLocationDetail(
     name: 'Pearl Harbor Angriff - Hawaii',
@@ -2989,7 +2779,7 @@ Roosevelt wusste von Angriff, ließ ihn geschehen um USA in Krieg zu ziehen: 1) 
 • Admiral Kimmel & General Short Court-Martial (1942): Als Sündenböcke entlassen
 • Robert Stinnett: "Day of Deceit" (2000) - LIHOP-Theorie mit Dokumenten''',
     position: LatLng(21.3652, -157.9530), // Pearl Harbor, Hawaii
-    category: LocationCategory.falseFlags,
+    category: LocationCategory.wars,
     keywords: [
       'Pearl Harbor',
       'Japan',
@@ -3015,102 +2805,7 @@ Roosevelt wusste von Angriff, ließ ihn geschehen um USA in Krieg zu ziehen: 1) 
     ],
   ),
 
-  MaterieLocationDetail(
-    name: 'JFK Attentat - Dallas',
-    description:
-        'Ermordung von Präsident John F. Kennedy (22. November 1963) - Oswald Einzeltäter oder Verschwörung?',
-    detailedInfo:
-        '''Am 22. November 1963 wurde US-Präsident John F. Kennedy während einer Autofahrt in Dallas, Texas, erschossen. Lee Harvey Oswald wurde als Täter verhaftet, aber 2 Tage später von Jack Ruby ermordet. Die Warren Commission erklärte Oswald zum Einzeltäter - aber zahlreiche Inkonsistenzen führten zu jahrzehntelangen Verschwörungstheorien.
 
-📘 OFFIZIELLE VERSION (WARREN COMMISSION 1964):
-Lee Harvey Oswald feuerte 3 Schüsse aus dem 6. Stock des Texas School Book Depository. 2 Schüsse trafen Kennedy, der tödliche Schuss traf seinen Kopf. Oswald war kommunistischer Einzeltäter, hatte in Sowjetunion gelebt, war frustrierter Marxist. Jack Ruby tötete Oswald aus Rache. Keine Verschwörung.
-
-🔍 ALTERNATIVE: CIA/MAFIA/MILITÄRISCH-INDUSTRIELLER KOMPLEX VERSCHWÖRUNG:
-Massive Inkonsistenzen: 1) "Magic Bullet Theory": Eine Kugel soll 7 Wunden verursacht haben - physikalisch unmöglich? 2) Zapruder-Film zeigt Kopfschuss von VORNE (Kennedy fällt nach hinten) - aber Oswald schoss von HINTEN. 3) Zweiter Schütze auf "Grassy Knoll" - 50+ Zeugen hörten Schuss von dort. 4) CIA-Beteiligung: JFK wollte CIA auflösen nach Schweinebucht-Desaster. CIA-Direktor Allen Dulles in Warren Commission - Interessenkonflikt! 5) Mafia-Hit: JFK & Bobby Kennedy verfolgten Mafia - Jack Ruby hatte Mafia-Verbindungen. 6) Militärisch-Industrieller Komplex: JFK wollte aus Vietnam-Krieg aussteigen - Rüstungsindustrie verliert Milliarden. 7) Federal Reserve: JFK's Executive Order 11110 wollte Federal Reserve entmachten. 8) Oswald als Sündenbock: CIA-Asset? Wurde geframed? 9) Jack Ruby tötet Oswald: Silencing des Zeugen. 10) 60+ Zeugen starben unter mysteriösen Umständen.
-
-🔒 BEWEISE & QUELLEN:
-• Zapruder-Film (22. November 1963): Zeigt Kopfschuss von vorne - widerspricht Oswald-Theorie
-• Warren Commission Report (1964): 888 Seiten - "Oswald allein"
-• House Select Committee on Assassinations (1979): Wahrscheinlich Verschwörung, zweiter Schütze
-• 50+ Zeugen: Grassy Knoll Schuss gehört - ignoriert von Warren Commission
-• CIA-Dulles in Warren Commission: Interessenkonflikt - Oswald CIA-Kontakte?
-• JFK Executive Order 11110 (4. Juni 1963): Federal Reserve entmachten - Motiv?''',
-    position: LatLng(32.7801, -96.8089), // Dealey Plaza, Dallas, Texas
-    category: LocationCategory.assassinations,
-    keywords: [
-      'JFK',
-      'Kennedy',
-      'Oswald',
-      'Dallas',
-      'Zapruder',
-      'CIA',
-      'Verschwörung',
-      'Grassy Knoll'
-    ],
-    date: DateTime(1963, 11, 22),
-    imageUrls: [
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/5/51/John_F._Kennedy%2C_White_House_color_photo_portrait.jpg/800px-John_F._Kennedy%2C_White_House_color_photo_portrait.jpg',
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/4/41/Zapruder_film_frame_313.jpg/1200px-Zapruder_film_frame_313.jpg',
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/Oswald_arrest_photo_front.jpg/800px-Oswald_arrest_photo_front.jpg',
-    ],
-    videoUrls: ['yBVNz8k0Vxs'], // JFK Doku deutsch
-    sources: [
-      'Warren Commission Report (1964) - 888 Seiten, "Oswald acted alone"',
-      'Zapruder Film (22. November 1963) - National Archives, Frame 313',
-      'House Select Committee on Assassinations Report (1979) - "Probably conspiracy"',
-      'Mark Lane: "Rush to Judgment" (1966) - Warren Commission kritisiert, 478 Seiten',
-      'Jim Marrs: "Crossfire: The Plot That Killed Kennedy" (1989) - 608 Seiten',
-      'JFK Executive Order 11110 (4. Juni 1963) - Federal Reserve Dokument',
-    ],
-  ),
-
-  MaterieLocationDetail(
-    name: 'Area 51 - Nevada',
-    description:
-        'Top-Secret US-Militärbasis (1955-heute) - UFO-Testgelände, Reverse Engineering außerirdischer Technologie?',
-    detailedInfo:
-        '''Area 51 ist eine hochgeheime US-Luftwaffenbasis in der Nevada-Wüste, etwa 130 km nordwestlich von Las Vegas. Die Basis existierte offiziell nicht bis 2013. Seit Jahrzehnten ranken sich Verschwörungstheorien um UFO-Tests, außerirdische Technologie und Geheimprojekte.
-
-📘 OFFIZIELLE VERSION:
-Area 51 ist eine Testbasis für experimentelle Flugzeuge und Waffensysteme. In den 1950er-60er Jahren wurden hier U-2 und SR-71 Blackbird Spionageflugzeuge entwickelt. F-117 Nighthawk Stealth-Bomber wurde hier getestet. Die Geheimhaltung diente dem Schutz vor sowjetischer Spionage. Area 51 existierte offiziell nicht bis CIA-Freigabe 2013. Keine Aliens - nur Flugzeugtechnologie.
-
-🔍 ALTERNATIVE: UFO-TESTGELÄNDE & REVERSE ENGINEERING ALIEN-TECH:
-Bob Lazar (1989): Behauptete, bei Area 51 (S-4 Sektor) an 9 außerirdischen Raumschiffen gearbeitet zu haben. Reverse Engineering von Alien-Technologie: Element 115 (Moscovium) als Antrieb. Lazar's Aussagen: Gravity Propulsion, Antimateriereaktor. Roswell-UFO-Absturz (1947): Wrackteile & Alien-Leichen nach Area 51 gebracht? Groom Lake: Unterirdische Anlagen mit 40+ Ebenen unter Area 51? Area 51 Raid (2019): 2 Millionen Facebook-Nutzer wollten "Storm Area 51" - Event abgesagt. Seltsame Lichter: Tausende Augenzeugen berichten über UFO-Sichtungen über Area 51. "They can't stop all of us": Warum so extreme Geheimhaltung? Tödliche Gewalt autorisiert gegen Eindringlinge. Cammo Dudes: Private Sicherheitstruppen patroullieren Perimeter. Was wird dort versteckt? Project Redlight, Galileo, Looking Glass?
-
-🔒 BEWEISE & QUELLEN:
-• CIA Declassified Documents (2013): Area 51 Existenz offiziell bestätigt
-• Bob Lazar Interview (1989): KLAS-TV Las Vegas - "Worked on alien spacecraft at S-4"
-• Element 115 (Moscovium): 2003 erstmals synthetisiert - Lazar behauptete 1989 davon
-• U-2 & SR-71 Entwicklung bei Area 51: CIA bestätigt
-• Area 51 Raid Facebook Event (2019): 2 Millionen Interessenten
-• Janet Airlines: Geheime Airline fliegt täglich Mitarbeiter nach Area 51 (Boeing 737)''',
-    position: LatLng(37.2350, -115.8111), // Area 51, Nevada (Groom Lake)
-    category: LocationCategory.ufo,
-    keywords: [
-      'Area 51',
-      'UFO',
-      'Bob Lazar',
-      'Aliens',
-      'Roswell',
-      'S-4',
-      'Element 115',
-      'Nevada'
-    ],
-    imageUrls: [
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/e/eb/Groom_Lake.jpg/1200px-Groom_Lake.jpg',
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Area_51_warning_sign.jpg/1200px-Area_51_warning_sign.jpg',
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/b/b8/Area_51_satellite_image.jpg/1200px-Area_51_satellite_image.jpg',
-    ],
-    videoUrls: ['4UjqFaQq_7I'], // Area 51 Bob Lazar Doku deutsch
-    sources: [
-      'CIA Declassified Area 51 Documents (2013) - George Washington University Archives',
-      'Bob Lazar KLAS-TV Interview (1989) - "I worked on alien spacecraft"',
-      'Element 115 (Moscovium) Discovery (2003) - Dubna Lab, Russia - 14 Jahre nach Lazar',
-      'Annie Jacobsen: "Area 51: An Uncensored History" (2011) - 544 Seiten',
-      'Area 51 Raid Facebook Event (2019): "Storm Area 51, They Can\'t Stop All of Us"',
-      'Janet Airlines Boeing 737 Flight Logs - Daily flights from Las Vegas to Groom Lake',
-    ],
-  ),
 
   // 🌍 GEOPOLITIK & MACHTKÄMPFE (15+ neue Marker)
 
@@ -3163,90 +2858,9 @@ Schattenregierung: Die echten Machthaber treffen sich bei Bilderberg - nicht bei
     ],
   ),
 
-  MaterieLocationDetail(
-    name: 'Bohemian Grove - Kalifornien',
-    description:
-        'Geheimer Eliten-Club im Wald (seit 1872) - Okkulte Rituale, "Cremation of Care" Zeremonie',
-    detailedInfo:
-        '''Bohemian Grove ist ein 1.100 Hektar großes Waldgebiet in Kalifornien, wo sich seit 1872 die Elite der USA zu geheimen Treffen versammelt. Mitglieder: US-Präsidenten, Industrielle, Medienmagnaten. Jeden Juli treffen sich ca. 2.000 mächtigste Männer für 2 Wochen. Bizarre okkulte Zeremonien vor 12 Meter hoher Eule.
-
-📘 OFFIZIELLE VERSION:
-Bohemian Grove ist ein privater Gentlemen's Club für Entspannung und Networking. Gegründet 1872 von San Francisco Künstlern und Journalisten. Mitglieder sind erfolgreiche Männer aus Politik, Wirtschaft, Kunst. "Weaving Spiders Come Not Here" - keine geschäftlichen Deals, nur Freundschaft. Theater-Aufführungen, Vorträge, Lagerfeuer-Gespräche. "Cremation of Care"-Zeremonie: Symbolische Verbrennung von Sorgen.
-
-🔍 ALTERNATIVE: OKKULTER ELITE-KULT & GEHEIME MACHTABSPRACHEN:
-Okkulte Zeremonie: "Cremation of Care" vor 12m hoher Moloch-Eule-Statue - Menschenopfer-Symbolik? Alex Jones (2000): Schlich sich ein, filmte Ritual - schwarze Roben, Fackelzug, Scheintote. Mitglieder: Reagan, Nixon, Bush Sr. & Jr., Kissinger, Cheney, Rumsfeld - was besprechen sie? Manhattan-Projekt: 1942 bei Bohemian Grove konzipiert - Atombombe. ECHTE Deals werden gemacht: "No weaving spiders" ist Tarnung. Elite-Netzwerk: Mitgliedschaft nur auf Einladung - 15+ Jahre Warteliste, 25.000 Dollar Gebühr. Alle-Männer-Club: Frauen verboten - archaisches Patriarchat. Prostitution: Berichte über Call-Girls aus San Francisco. Drogenkonsum: LSD, Kokain, Marihuana laut Augenzeugen. Child Sacrifice: Walter Cronkite scherzte über "Baby-Essen" - echte Andeutung? Owl of Bohemia: Moloch-Kult? Babylonische Gottheit forderte Kinderopfer.
-
-🔒 BEWEISE & QUELLEN:
-• Gründung 1872: San Francisco Bohemian Club - 130+ Jahre Geheimtreffen
-• Alex Jones Infiltration Video (2000): "Dark Secrets: Inside Bohemian Grove" - 2 Stunden
-• Mitgliederliste (teilweise bekannt): Reagan, Nixon, Bush Sr. & Jr., Kissinger, Cheney
-• Manhattan-Projekt Konzeption (1942): Ernest Lawrence diskutierte Atombombe bei Bohemian Grove
-• "Cremation of Care" Zeremonie: Jährlich am ersten Samstag im Juli - 40 Minuten langes Ritual
-• 12 Meter hohe Eule-Statue: "Owl of Bohemia" - Moloch-Symbolik?''',
-    position:
-        LatLng(38.6070, -123.0236), // Bohemian Grove, Monte Rio, Kalifornien
-    category: LocationCategory.secretSocieties,
-    keywords: [
-      'Bohemian Grove',
-      'Eule',
-      'Moloch',
-      'Ritual',
-      'Elite',
-      'Alex Jones',
-      'Okkult'
-    ],
-    imageUrls: [
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/e/e1/Bohemian_Grove_owl_shrine.jpg/1200px-Bohemian_Grove_owl_shrine.jpg',
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/2/2f/Bohemian_Grove_entrance.jpg/1200px-Bohemian_Grove_entrance.jpg',
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/a/a5/Bohemian_Club_logo.png/800px-Bohemian_Club_logo.png',
-    ],
-    videoUrls: ['FpKdSvwYsrE'], // Alex Jones Bohemian Grove Doku
-    sources: [
-      'Alex Jones: "Dark Secrets: Inside Bohemian Grove" (2000) - Video, 2 Stunden',
-      'Philip Weiss: "Masters of the Universe Go to Camp" (Spy Magazine, 1989)',
-      'Bohemian Club Membership List (teilweise): G. Edward Griffin Recherche',
-      'Ernest Lawrence Manhattan-Projekt Diskussion (1942) - Bohemian Grove',
-      'Walter Cronkite Kommentar über "Baby-Essen" - Dick Cheney Present',
-      'Jon Ronson: "Them: Adventures with Extremists" (2001) - Kapitel über Bohemian Grove',
-    ],
-  ),
 
   // 🔥 KATASTROPHEN & MYSTERIEN (20 neue Marker)
 
-  MaterieLocationDetail(
-    name: 'Tunguska-Ereignis - Sibirien',
-    description:
-        'Mysteriöse Explosion 1908 - 2.000 km² Wald zerstört, UFO oder Meteorit?',
-    detailedInfo:
-        '''Am 30. Juni 1908 explodierte etwas über der sibirischen Tunguska-Region mit der Kraft von 1.000 Hiroshima-Bomben. 80 Millionen Bäume auf 2.000 km² wurden umgeworfen, aber KEIN Krater gefunden. Was war es?
-
-📘 OFFIZIELLE VERSION: Meteoriten-Airburst in 5-10 km Höhe. Asteroid oder Komet explodierte vor Bodenaufprall. Schockwelle zerstörte Wald. Kleine Meteoritenfragmente gefunden.
-
-🔍 ALTERNATIVE: UFO-Absturz, Alien-Raumschiff-Explosion, Nikola Tesla's Todesstrahl-Experiment, Anti-Materie-Explosion, Mini-Schwarzes Loch. Augenzeugen sahen "leuchtende Kugel" am Himmel. Kein Krater = keine Einschlag. Radioaktive Anomalien gemessen.
-
-🔬 BEWEISE: 80 Mio. Bäume zerstört, Seismische Wellen weltweit registriert, Kein Krater trotz massiver Zerstörung, Magnetische Anomalien in der Region, Tesla's Wardenclyffe Tower-Experimente zeitgleich.''',
-    position: const LatLng(60.8858, 101.8939),
-    category: LocationCategory.disasters,
-    keywords: [
-      'Tunguska',
-      'Explosion',
-      'UFO',
-      'Meteorit',
-      'Mystery',
-      'Sibirien',
-      'Tesla'
-    ],
-    imageUrls: [
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/6/69/Tunguska_event_fallen_trees.jpg/1200px-Tunguska_event_fallen_trees.jpg',
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/2/20/Tunguska_event_epicentre.jpg/1200px-Tunguska_event_epicentre.jpg',
-    ],
-    videoUrls: ['3KiGwLJOgG0'], // Tunguska Mystery Documentary
-    sources: [
-      'Russian Academy of Sciences Expedition (1927) - Kulik Expedition Report',
-      'NASA Near-Earth Object Program - Tunguska Impact Study',
-      'Nature Magazine: "Tunguska Revisited" (2008)',
-    ],
-  ),
 
   MaterieLocationDetail(
     name: 'Bermuda-Dreieck - Atlantik',
@@ -3355,41 +2969,6 @@ Okkulte Zeremonie: "Cremation of Care" vor 12m hoher Moloch-Eule-Statue - Mensch
     ],
   ),
 
-  MaterieLocationDetail(
-    name: 'MH370 Verschwinden - Südchinesisches Meer',
-    description:
-        'Boeing 777 mit 239 Menschen spurlos verschwunden 2014 - Entführung, Cyberhacking, Alien?',
-    detailedInfo:
-        '''Am 8. März 2014 verschwand Malaysia Airlines Flug MH370 mit 239 Menschen an Bord auf dem Weg von Kuala Lumpur nach Peking spurlos. Größte Such-Aktion der Luftfahrtgeschichte fand fast nichts. Was geschah?
-
-📘 OFFIZIELLE VERSION: Pilot-Selbstmord oder Hypoxie. Kapitän Zaharie Ahmad Shah könnte Flugzeug absichtlich vom Kurs abgebracht, Passagiere/Crew durch Dekompression getötet und Flugzeug im Indischen Ozean versenkt haben. Alternative: Sauerstoffmangel führte zu Bewusstlosigkeit, Autopilot flog bis Treibstoff leer. Wenige Wrackteile (Flaperon) an Reunion-Insel gefunden.
-
-🔍 ALTERNATIVE THEORIEN: Entführung nach Diego Garcia (US-Militärbasis), Cyber-Hacking durch Unabomber-Stil-Attack, Patent-Diebstahl (4 chinesische Chip-Ingenieure an Bord, Freescale Semiconductor), Alien-Abduktion, Zeitwirbel, Schuss durch US-Navy (Militärübung), Flug nach Kazakhstan (Passagier Philip Wood's iPhone-Metadaten zeigen Diego Garcia). Passagiere mit gefälschten Pässen. Transponder manuell ausgeschaltet. Zig-Zag-Flugpfad = bewusste Navigation.
-
-🔬 BEWEISE: 239 Menschen an Bord (227 Passagiere + 12 Crew), Transponder um 01:21 Uhr manuell ausgeschaltet, 7 Stunden Flugzeit nach Verschwinden (Satellite Pings), Nur 3 Wrackteile in 3 Jahren gefunden (von 777), Philip Wood iPhone-Metadaten zeigen Diego Garcia GPS, 4 Freescale Semiconductor Ingenieure an Bord, 2 Passagiere mit gestohlenen Pässen, 160 Mio. \$ Such-Operation fand fast nichts.''',
-    position: const LatLng(6.9270, 103.6100),
-    category: LocationCategory.disasters,
-    keywords: [
-      'MH370',
-      'Verschwinden',
-      'Boeing 777',
-      'Malaysia Airlines',
-      'Entführung',
-      'Diego Garcia',
-      'Cyber-Hacking'
-    ],
-    imageUrls: [
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/2/2e/9M-MRO_Malaysia_Airlines_Boeing_777-200ER.jpg/1200px-9M-MRO_Malaysia_Airlines_Boeing_777-200ER.jpg',
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/d/d9/MH370_search_area.png/1200px-MH370_search_area.png',
-    ],
-    videoUrls: ['v5GDNN6Zvwg'], // MH370 Mystery Documentary
-    sources: [
-      'Malaysian ICAO Annex 13 Safety Investigation Report (2018) - 495 pages',
-      'Australian Transport Safety Bureau Final Report (2017)',
-      'Inmarsat Satellite Data Analysis',
-      'Ocean Infinity Search Mission Data (2018)',
-    ],
-  ),
 
   // 🏛️ ANTIKE MYSTERIEN (15 neue Marker)
 

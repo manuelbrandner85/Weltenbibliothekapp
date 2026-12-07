@@ -80,7 +80,7 @@ class _CoachmarksDialog extends StatelessWidget {
     _CoachHint(
       icon: Icons.menu_book,
       title: 'Wissen',
-      description: 'Kurse & Module zum Vertiefen.',
+      description: 'Bücher, Artikel und Übungen zum Vertiefen.',
     ),
   ];
 

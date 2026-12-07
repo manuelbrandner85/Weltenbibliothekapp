@@ -1,12 +1,4 @@
-/// 🐇 KANINCHENBAU — Ultimative Recherche-Erfahrung.
-///
-/// A — Onboarding: Vorschläge + Verlauf in CinematicIntro
-/// B — Cinematic Loading: Ticker + Glow-Ring beim ersten Laden
-/// C — Section-Headers: 3 thematische Gruppen
-/// D — Virgil als Chat-Begleiter: FloatingButton + Slide-Panel
-/// E — Quellen-Timeline: RSS + GDELT kombiniert (TimelineCard)
-/// F — Share & Export: Langer Druck → Clipboard-Kopie
-/// G — Bookmark & History: SQLite-Verlauf, Chips auf Intro
+/// Recherche zu einem Thema: Startseite, Ladeansicht und Ergebnis.
 library;
 
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
@@ -15,21 +7,16 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../../../utils/kaninchenbau_markdown_export.dart'; // 📄 C1
-import '../tools/eu_parliament_tracker_screen.dart';
+import '../tools/gdelt_tone_screen.dart';
 import '../tools/osint_tools_hub.dart';
 import '../tools/power_network_explorer_screen.dart';
-import '../tools/propaganda_compare_screen.dart';
 import '../tools/study_analyst_screen.dart';
-import '../tools/version_watcher_screen.dart';
-import '../tools/world_event_radar_screen.dart';
 import 'cards/abgeordnete_card.dart';
 import 'cards/academic_card.dart';
 import 'cards/ai_insight_card.dart';
 import 'cards/aleph_card.dart';
 import 'cards/annotations_card.dart';
-import 'cards/archive_card.dart';
 import 'cards/companies_card.dart';
-import 'cards/court_cases_card.dart';
 import 'cards/deep_research_card.dart';
 import 'cards/documents_card.dart';
 import 'cards/eu_votes_card.dart';
@@ -80,12 +67,15 @@ import 'services/saved_threads_service.dart';
 import 'models/thread.dart';
 import 'services/kaninchenbau_service.dart';
 import 'services/kb_result.dart';
+import '../../../widgets/wb/wb_world_home.dart';
 import 'widgets/breadcrumb_bar.dart';
 import 'widgets/cinematic_intro.dart';
 import '../../../widgets/cinematic/cinematic_post_process.dart';
 import '../../../widgets/cinematic/cinematic_settings.dart';
 import 'widgets/kb_design.dart';
+import 'widgets/kb_result_list.dart';
 import 'widgets/kb_shaft.dart';
+import 'widgets/kb_source_group.dart';
 import 'widgets/rote_faden_line.dart';
 import 'widgets/virgil_orb.dart';
 import 'widgets/virgil_panel.dart';
@@ -93,7 +83,14 @@ import 'widgets/youtube_card.dart';
 
 class KaninchenbauScreen extends StatefulWidget {
   final String? initialTopic;
-  const KaninchenbauScreen({super.key, this.initialTopic});
+
+  /// Shown inside the research tab, not as a page of its own.
+  final bool embedded;
+  const KaninchenbauScreen({
+    super.key,
+    this.initialTopic,
+    this.embedded = false,
+  });
 
   @override
   State<KaninchenbauScreen> createState() => _KaninchenbauScreenState();
@@ -105,15 +102,6 @@ class _DossierItem {
   final int count;
   final IconData icon;
   const _DossierItem(this.label, this.count, this.icon);
-}
-
-/// One tile in the bottom tools quick-access section.
-class _BottomTool {
-  final IconData icon;
-  final String title;
-  final Color color;
-  final Widget Function()? screenBuilder;
-  const _BottomTool(this.icon, this.title, this.color, this.screenBuilder);
 }
 
 class _KaninchenbauScreenState extends State<KaninchenbauScreen> {
@@ -328,15 +316,6 @@ class _KaninchenbauScreenState extends State<KaninchenbauScreen> {
       });
     });
 
-    _osint.fetchCourtCases(s.topic).then((cases) {
-      if (!mounted || s.disposed) return;
-      setState(() {
-        s.courtCases = cases;
-        s.courtLoading = false;
-        s.loadedApiCount++;
-      });
-    });
-
     _osint.fetchFactChecks(s.topic).then((fcs) {
       if (!mounted || s.disposed) return;
       setState(() {
@@ -440,15 +419,6 @@ class _KaninchenbauScreenState extends State<KaninchenbauScreen> {
       setState(() {
         s.semanticPapers = papers;
         s.semanticLoading = false;
-        s.loadedApiCount++;
-      });
-    });
-
-    _service.fetchArchive(s.topic).then((docs) {
-      if (!mounted || s.disposed) return;
-      setState(() {
-        s.archiveDocs = docs;
-        s.archiveLoading = false;
         s.loadedApiCount++;
       });
     });
@@ -769,7 +739,8 @@ class _KaninchenbauScreenState extends State<KaninchenbauScreen> {
   @override
   Widget build(BuildContext context) {
     return PopScope(
-      canPop: _stack.isEmpty,
+      // Behind another tab the back button belongs to that tab.
+      canPop: _stack.isEmpty || !TickerMode.of(context),
       onPopInvokedWithResult: (didPop, _) {
         if (!didPop && _stack.isNotEmpty) _close();
       },
@@ -777,7 +748,10 @@ class _KaninchenbauScreenState extends State<KaninchenbauScreen> {
         world: WBWorld.materie,
         backgroundColor: KbDesign.voidBlack,
         body: _stack.isEmpty
-            ? CinematicIntro(onSubmit: _openThread)
+            ? CinematicIntro(
+                onSubmit: _openThread,
+                showClose: !widget.embedded,
+              )
             : _buildThread(_stack.last),
       ),
     );
@@ -808,7 +782,7 @@ class _KaninchenbauScreenState extends State<KaninchenbauScreen> {
                         key: const ValueKey('loading'),
                         topic: s.topic,
                         loadedCount: s.loadedApiCount,
-                        totalCount: 46,
+                        totalCount: 44,
                       )
                     : CinematicPostProcess(
                         key: const ValueKey('content'),
@@ -863,9 +837,10 @@ class _KaninchenbauScreenState extends State<KaninchenbauScreen> {
       );
     } else {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Speichern fehlgeschlagen — eingeloggt?'),
-          backgroundColor: Colors.orange,
+        SnackBar(
+          content: Text(_saved.signedIn
+              ? 'Speichern hat nicht geklappt. Bitte noch einmal versuchen.'
+              : 'Zum Speichern bitte zuerst anmelden.'),
         ),
       );
     }
@@ -975,7 +950,7 @@ class _KaninchenbauScreenState extends State<KaninchenbauScreen> {
       ),
       _DossierItem(
         'Urteile',
-        s.courtCases.length + s.courtListener.length,
+        s.courtListener.length + s.hudoc.length + s.euCuria.length,
         Icons.account_balance_rounded,
       ),
       _DossierItem(
@@ -1071,39 +1046,25 @@ class _KaninchenbauScreenState extends State<KaninchenbauScreen> {
               );
             }).toList(),
           ),
-          const SizedBox(height: 12),
-          // A2: KI-Dossier-Generierung
-          SizedBox(
-            width: double.infinity,
-            child: OutlinedButton.icon(
-              onPressed: s.dossierGenerating ? null : () => _generateDossier(s),
-              icon: s.dossierGenerating
-                  ? const SizedBox(
-                      width: 14,
-                      height: 14,
-                      child: CircularProgressIndicator(
-                          strokeWidth: 2, color: KbDesign.neonRedSoft))
-                  : const Icon(Icons.auto_awesome, size: 16),
-              label: Text(s.dossierGenerating
-                  ? 'KI erstellt Dossier …'
-                  : (s.aiDossier == null
-                      ? 'KI-Dossier erstellen'
-                      : 'Dossier neu erstellen')),
-              style: OutlinedButton.styleFrom(
-                foregroundColor: KbDesign.neonRedSoft,
-                side:
-                    BorderSide(color: KbDesign.neonRed.withValues(alpha: 0.5)),
-              ),
-            ),
-          ),
-          if (s.aiDossier != null) ...[
-            const SizedBox(height: 12),
-            _buildAiDossier(s.aiDossier!),
-          ],
         ],
       ),
     );
   }
+
+  Widget _buildDossierTab(_ThreadState s) => Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          if (s.aiDossier != null) _buildAiDossier(s.aiDossier!),
+          TextButton(
+            onPressed: s.dossierGenerating ? null : () => _generateDossier(s),
+            child: Text(s.dossierGenerating
+                ? 'Die KI schreibt das Dossier …'
+                : s.aiDossier == null
+                    ? 'Ausführliches Dossier schreiben lassen'
+                    : 'Dossier neu schreiben lassen'),
+          ),
+        ],
+      );
 
   Future<void> _generateDossier(_ThreadState s) async {
     setState(() => s.dossierGenerating = true);
@@ -1197,20 +1158,92 @@ class _KaninchenbauScreenState extends State<KaninchenbauScreen> {
                 style: const TextStyle(
                     color: Colors.white, fontSize: 13, height: 1.4)),
           section(
-              'SCHLÜSSELAKTEURE',
+              'Wichtige Beteiligte',
               d.actors
                   .map((a) => bullet(
                       '${a.name}${a.role.isNotEmpty ? " — ${a.role}" : ""}'))
                   .toList()),
-          section('GELD & MACHT', d.money.map(bullet).toList()),
-          section('WIDERSPRÜCHE', d.contradictions.map(bullet).toList()),
-          section('OFFENE FRAGEN', d.openQuestions.map(bullet).toList()),
+          section('Geld und Macht', d.money.map(bullet).toList()),
+          section('Widersprüche', d.contradictions.map(bullet).toList()),
+          section('Offene Fragen', d.openQuestions.map(bullet).toList()),
         ],
       ),
     );
   }
 
+  List<KbSourceGroup> _groups(_ThreadState s) => [
+        KbSourceGroup(key: ValueKey('${s.topic} Einordnung'), title: 'Einordnung', sources: [
+KbSource('Kurz erklärt', AiInsightCard(insight: s.aiInsight, loading: s.aiLoading)),
+KbSource('Dossier', _buildDossierTab(s)),
+KbSource('Nachschlagen', DeepResearchCard(topic: s.topic)),
+KbSource('Videos', YoutubeCard(topic: s.topic)),
+]),
+        KbSourceGroup(key: ValueKey('${s.topic} Menschen'), title: 'Menschen', sources: [
+KbSource('Netzwerk', NetworkCard(nodes: s.networkNodes, edges: s.networkEdges, loading: s.networkLoading, onTapNode: _openThread, topic: s.topic, failed: s.networkFailed, onRetry: () => _retryNetwork(s))),
+KbSource('Personen', KeyPersonsCard(persons: s.keyPersons, loading: s.keyPersonsLoading, onTapPerson: _openThread), items: s.keyPersons, loading: s.keyPersonsLoading),
+KbSource('Abgeordnete', AbgeordneteCard(politicians: s.abgeordnete, loading: s.abgeordneteLoading), items: s.abgeordnete, loading: s.abgeordneteLoading),
+KbSource('Politiker weltweit', EveryPoliticianCard(items: s.everyPolitician, loading: s.everyPoliticianLoading), items: s.everyPolitician, loading: s.everyPoliticianLoading),
+]),
+        KbSourceGroup(key: ValueKey('${s.topic} Verbindungen'), title: 'Verbindungen', sources: [
+KbSource('Beziehungen', PowerRelationsCard(relations: s.powerRelations, loading: s.powerRelationsLoading), items: s.powerRelations, loading: s.powerRelationsLoading),
+KbSource('Vorstände', OcNetworkCard(items: s.ocNetwork, loading: s.ocNetworkLoading), items: s.ocNetwork, loading: s.ocNetworkLoading),
+KbSource('Beteiligungen', OpenOwnershipCard(items: s.openOwnership, loading: s.openOwnershipLoading), items: s.openOwnership, loading: s.openOwnershipLoading),
+KbSource('Einträge', LittleSisCard(items: s.littleSis, loading: s.littleSisLoading), items: s.littleSis, loading: s.littleSisLoading),
+]),
+        KbSourceGroup(key: ValueKey('${s.topic} Geld und Firmen'), title: 'Geld und Firmen', sources: [
+KbSource('Geldflüsse', MoneyFlowCard(flows: s.moneyFlows, loading: s.moneyLoading), items: s.moneyFlows, loading: s.moneyLoading),
+KbSource('Firmen', CompaniesCard(companies: s.companies, loading: s.companiesLoading), items: s.companies, loading: s.companiesLoading),
+KbSource('Offshore', OffshoreCard(entities: s.offshoreEntities, loading: s.offshoreLoading), items: s.offshoreEntities, loading: s.offshoreLoading),
+KbSource('Sanktionen', SanctionsCard(entries: s.sanctions, loading: s.sanctionsLoading), items: s.sanctions, loading: s.sanctionsLoading),
+KbSource('US-Aufträge', UsaSpendingCard(items: s.usaSpending, loading: s.usaSpendingLoading), items: s.usaSpending, loading: s.usaSpendingLoading),
+KbSource('Weltbank', WorldBankCard(items: s.worldBank, loading: s.worldBankLoading), items: s.worldBank, loading: s.worldBankLoading),
+KbSource('Haushalte', OpenSpendingCard(items: s.openSpending, loading: s.openSpendingLoading), items: s.openSpending, loading: s.openSpendingLoading),
+KbSource('Firmenskandale', CorpWatchCard(items: s.corpWatch, loading: s.corpWatchLoading), items: s.corpWatch, loading: s.corpWatchLoading),
+]),
+        KbSourceGroup(key: ValueKey('${s.topic} Politik'), title: 'Politik', sources: [
+KbSource('Lobbyregister', LobbyingCard(entries: s.lobbyEntries, loading: s.lobbyLoading), items: s.lobbyEntries, loading: s.lobbyLoading),
+KbSource('EU-Abstimmungen', EuVotesCard(votes: s.euVotes, loading: s.euVotesLoading), items: s.euVotes, loading: s.euVotesLoading),
+KbSource('US-Wahlen', FecCard(items: s.fec, loading: s.fecLoading), items: s.fec, loading: s.fecLoading),
+KbSource('US-Lobbying', OpenSecretsCard(items: s.openSecrets, loading: s.openSecretsLoading), items: s.openSecrets, loading: s.openSecretsLoading),
+]),
+        KbSourceGroup(key: ValueKey('${s.topic} Nachrichten'), title: 'Nachrichten', sources: [
+KbSource('Meldungen', RssMentionsCard(items: s.rssItems, loading: s.rssLoading), items: s.rssItems, loading: s.rssLoading),
+KbSource('Nach Datum', TimelineCard(entries: s.timelineEntries, loading: s.timelineLoading), items: s.timelineEntries, loading: s.timelineLoading),
+KbSource('Kritische Berichte', SkandaleCard(items: s.skandale, loading: s.skandaleLoading), items: s.skandale, loading: s.skandaleLoading),
+KbSource('Faktenchecks', FactCheckCard(checks: s.factChecks, loading: s.factCheckLoading), items: s.factChecks, loading: s.factCheckLoading),
+KbSource('Weltweit', GlobalImpactCard(impacts: s.globalImpacts, loading: s.globalLoading), items: s.globalImpacts, loading: s.globalLoading),
+KbSource('Wortwahl', PropagandaCard(analysis: s.propagandaAnalysis, loading: s.propagandaLoading)),
+KbSource('Medien einordnen', MediaCompassCard(points: s.compassPoints, mentioned: {for (final i in s.rssItems) if (i.source.isNotEmpty) i.source}, loading: s.compassLoading)),
+]),
+        KbSourceGroup(key: ValueKey('${s.topic} Studien und Artikel'), title: 'Studien und Artikel', sources: [
+KbSource('Alle Fächer', AcademicCard(papers: s.academicPapers, loading: s.academicLoading), items: s.academicPapers, loading: s.academicLoading),
+KbSource('Medizin', PubMedCard(papers: s.pubmedPapers, loading: s.pubmedLoading), items: s.pubmedPapers, loading: s.pubmedLoading),
+KbSource('Semantic Scholar', SemanticPapersCard(papers: s.semanticPapers, loading: s.semanticLoading), items: s.semanticPapers, loading: s.semanticLoading),
+KbSource('Guardian und CrossRef', SourcesCard(sources: s.sources, loading: s.sourcesLoading), items: s.sources, loading: s.sourcesLoading),
+]),
+        KbSourceGroup(key: ValueKey('${s.topic} Akten und Urteile'), title: 'Akten und Urteile', sources: [
+KbSource('Internet Archive', DocumentsCard(docs: s.documents, loading: s.documentsLoading), items: s.documents, loading: s.documentsLoading),
+KbSource('DocumentCloud', DocumentCloudCard(items: s.documentCloud, loading: s.documentCloudLoading), items: s.documentCloud, loading: s.documentCloudLoading),
+KbSource('WikiLeaks', WikiLeaksCard(items: s.wikiLeaks, loading: s.wikiLeaksLoading), items: s.wikiLeaks, loading: s.wikiLeaksLoading),
+KbSource('CIA', CiaCrestCard(items: s.ciaCrest, loading: s.ciaCrestLoading), items: s.ciaCrest, loading: s.ciaCrestLoading),
+KbSource('Snowden', SnowdenCard(items: s.snowden, loading: s.snowdenLoading), items: s.snowden, loading: s.snowdenLoading),
+KbSource('Behördenanfragen', MuckRockCard(items: s.muckRock, loading: s.muckRockLoading), items: s.muckRock, loading: s.muckRockLoading),
+KbSource('Menschenrechtsgericht', HudocCard(items: s.hudoc, loading: s.hudocLoading), items: s.hudoc, loading: s.hudocLoading),
+KbSource('EU-Gerichtshof', EuCuriaCard(items: s.euCuria, loading: s.euCuriaLoading), items: s.euCuria, loading: s.euCuriaLoading),
+KbSource('US-Gerichte', CourtListenerCard(items: s.courtListener, loading: s.courtListenerLoading), items: s.courtListener, loading: s.courtListenerLoading),
+KbSource('Aleph', AlephCard(documents: s.alephDocs, loading: s.alephLoading), items: s.alephDocs, loading: s.alephLoading),
+KbSource('Alte Webseiten', WaybackCard(snapshots: s.waybackSnapshots, loading: s.waybackLoading), items: s.waybackSnapshots, loading: s.waybackLoading),
+]),
+        KbSourceGroup(key: ValueKey('${s.topic} Weiterforschen'), title: 'Weiterforschen', sources: [
+KbSource('Nächste Spuren', RabbitHolePathsCard(paths: s.rabbitPaths, loading: s.rabbitLoading, onTap: _openThread), items: s.rabbitPaths, loading: s.rabbitLoading),
+KbSource('Verwandte Themen', RelatedPathsCard(topics: s.relatedTopics, loading: s.relatedLoading, onTap: _openThread), items: s.relatedTopics, loading: s.relatedLoading),
+KbSource('Benutzernamen', SherlockCard(topic: s.topic)),
+KbSource('Notizen', AnnotationsCard(topic: s.topic)),
+]),
+      ];
+
   Widget _buildScrollContent(_ThreadState s) {
+    final groups = _groups(s);
     return LayoutBuilder(
       builder: (_, c) {
         return Stack(
@@ -1227,13 +1260,7 @@ class _KaninchenbauScreenState extends State<KaninchenbauScreen> {
                 controller: _scroll,
                 padding: const EdgeInsets.only(top: 16, bottom: 130),
                 children: [
-                  if (!s.showLoadingOverlay) _buildDossierCard(s),
-                  // ── C: ABSCHNITT 1 — ÜBERSICHT ──────────────────────────
-                  const _SectionHeader(
-                    label: 'Übersicht',
-                    icon: Icons.search,
-                    color: Color(0xFFE53935),
-                  ),
+                  _buildDossierCard(s),
                   _stag(
                       0,
                       IdentityCard(
@@ -1243,380 +1270,10 @@ class _KaninchenbauScreenState extends State<KaninchenbauScreen> {
                         failed: s.identityFailed,
                         onRetry: () => _retryIdentity(s),
                       )),
-                  _gap(),
-                  _stag(80, DeepResearchCard(topic: s.topic)),
-                  _gap(),
-                  _stag(
-                      150,
-                      AiInsightCard(
-                        insight: s.aiInsight,
-                        loading: s.aiLoading,
-                      )),
-                  _gap(),
-                  _stag(200, YoutubeCard(topic: s.topic)),
-
-                  // ── C: ABSCHNITT 2 — NETZWERK & MACHT ──────────────────
-                  const _SectionHeader(
-                    label: 'Netzwerk & Macht',
-                    icon: Icons.hub,
-                    color: Color(0xFFFFB300),
-                  ),
-                  _stag(
-                      250,
-                      NetworkCard(
-                        nodes: s.networkNodes,
-                        edges: s.networkEdges,
-                        loading: s.networkLoading,
-                        onTapNode: _openThread,
-                        // 2026-06-07 Phase C+D: Topic durchreichen, damit
-                        // der Quellen-Toggle (Wikidata / Notizen /
-                        // Saved-Threads / Alle) live nachladen kann.
-                        topic: s.topic,
-                        failed: s.networkFailed,
-                        onRetry: () => _retryNetwork(s),
-                      )),
-                  _gap(),
-                  _stag(
-                      290,
-                      KeyPersonsCard(
-                        persons: s.keyPersons,
-                        loading: s.keyPersonsLoading,
-                        onTapPerson: _openThread,
-                      )),
-                  _gap(),
-                  _stag(
-                      310,
-                      PowerRelationsCard(
-                        relations: s.powerRelations,
-                        loading: s.powerRelationsLoading,
-                      )),
-                  _gap(),
-                  _stag(
-                      330,
-                      LobbyingCard(
-                        entries: s.lobbyEntries,
-                        loading: s.lobbyLoading,
-                      )),
-                  _gap(),
-                  _stag(
-                      350,
-                      AbgeordneteCard(
-                        politicians: s.abgeordnete,
-                        loading: s.abgeordneteLoading,
-                      )),
-                  _gap(),
-                  _stag(
-                      370,
-                      MoneyFlowCard(
-                        flows: s.moneyFlows,
-                        loading: s.moneyLoading,
-                      )),
-                  _gap(),
-                  _stag(
-                      390,
-                      SanctionsCard(
-                        entries: s.sanctions,
-                        loading: s.sanctionsLoading,
-                      )),
-
-                  // ── C: ABSCHNITT 3 — KRITIK & GEGENDARSTELLUNG ──────────
-                  // Echte Gegendarstellung: Faktenchecks, Medien-Einordnung und
-                  // Gegenquellen. Die Macht-/Sanktions-/Geldfluss-Karten stehen
-                  // bewusst NUR im Abschnitt "Netzwerk & Macht" (keine Dopplung).
-                  const _SectionHeader(
-                    label: 'Kritik & Gegendarstellung',
-                    icon: Icons.balance,
-                    color: Color(0xFFAB47BC),
-                  ),
-                  const SizedBox(height: 16),
-                  _StaggeredCard(
-                    delay: const Duration(milliseconds: 360),
-                    child: FactCheckCard(
-                      checks: s.factChecks,
-                      loading: s.factCheckLoading,
-                    ),
-                  ),
-                  const SizedBox(height: 16),
-                  _StaggeredCard(
-                    delay: const Duration(milliseconds: 380),
-                    child: SkandaleCard(
-                      items: s.skandale,
-                      loading: s.skandaleLoading,
-                    ),
-                  ),
-                  const SizedBox(height: 16),
-                  _StaggeredCard(
-                    delay: const Duration(milliseconds: 390),
-                    child: PropagandaCard(
-                      analysis: s.propagandaAnalysis,
-                      loading: s.propagandaLoading,
-                    ),
-                  ),
-                  const SizedBox(height: 16),
-                  _StaggeredCard(
-                    delay: const Duration(milliseconds: 400),
-                    child: MediaCompassCard(
-                      points: s.compassPoints,
-                      mentioned: {
-                        for (final i in s.rssItems)
-                          if (i.source.isNotEmpty) i.source,
-                      },
-                      loading: s.compassLoading,
-                    ),
-                  ),
-                  const SizedBox(height: 16),
-                  _StaggeredCard(
-                    delay: const Duration(milliseconds: 440),
-                    child: SourcesCard(
-                      sources: s.sources,
-                      loading: s.sourcesLoading,
-                    ),
-                  ),
-                  const SizedBox(height: 16),
-                  _StaggeredCard(
-                    delay: const Duration(milliseconds: 480),
-                    child: AcademicCard(
-                      papers: s.academicPapers,
-                      loading: s.academicLoading,
-                    ),
-                  ),
-                  const SizedBox(height: 16),
-                  _StaggeredCard(
-                    delay: const Duration(milliseconds: 600),
-                    child: TimelineCard(
-                      entries: s.timelineEntries,
-                      loading: s.timelineLoading,
-                    ),
-                  ),
-                  const SizedBox(height: 16),
-                  _StaggeredCard(
-                    delay: const Duration(milliseconds: 640),
-                    child: WaybackCard(
-                      snapshots: s.waybackSnapshots,
-                      loading: s.waybackLoading,
-                    ),
-                  ),
-                  const SizedBox(height: 16),
-                  _StaggeredCard(
-                    delay: const Duration(milliseconds: 670),
-                    child: GlobalImpactCard(
-                      impacts: s.globalImpacts,
-                      loading: s.globalLoading,
-                    ),
-                  ),
-                  const SizedBox(height: 16),
-                  _StaggeredCard(
-                    delay: const Duration(milliseconds: 700),
-                    child: CourtCasesCard(
-                      cases: s.courtCases,
-                      loading: s.courtLoading,
-                    ),
-                  ),
-                  const SizedBox(height: 16),
-                  _StaggeredCard(
-                    delay: const Duration(milliseconds: 740),
-                    child: DocumentsCard(
-                      docs: s.documents,
-                      loading: s.documentsLoading,
-                    ),
-                  ),
-                  const SizedBox(height: 16),
-                  _StaggeredCard(
-                    delay: const Duration(milliseconds: 770),
-                    child: RssMentionsCard(
-                      items: s.rssItems,
-                      loading: s.rssLoading,
-                    ),
-                  ),
-                  // NOTE: AnnotationsCard / SherlockCard / RelatedPathsCard
-                  // stehen gebuendelt am Ende des Threads (keine Dopplung hier).
-                  _stag(
-                      690,
-                      PubMedCard(
-                        papers: s.pubmedPapers,
-                        loading: s.pubmedLoading,
-                      )),
-                  _gap(),
-                  _stag(
-                      700,
-                      SemanticPapersCard(
-                        papers: s.semanticPapers,
-                        loading: s.semanticLoading,
-                      )),
-                  _gap(),
-                  _stag(
-                      710,
-                      ArchiveCard(
-                        docs: s.archiveDocs,
-                        loading: s.archiveLoading,
-                      )),
-                  _gap(),
-                  _stag(
-                      720,
-                      EuVotesCard(
-                        votes: s.euVotes,
-                        loading: s.euVotesLoading,
-                      )),
-                  _gap(),
-
-                  // ── MINDBLOW: GELDFLÜSSE & WIRTSCHAFTSMACHT ─────────────
-                  const _SectionHeader(
-                    label: 'Geldflüsse & Wirtschaftsmacht',
-                    icon: Icons.account_balance,
-                    color: Color(0xFFFFB300),
-                  ),
-                  _stag(
-                      760,
-                      UsaSpendingCard(
-                          items: s.usaSpending, loading: s.usaSpendingLoading)),
-                  _gap(),
-                  _stag(
-                      770,
-                      WorldBankCard(
-                          items: s.worldBank, loading: s.worldBankLoading)),
-                  _gap(),
-                  _stag(
-                      780,
-                      OpenOwnershipCard(
-                          items: s.openOwnership,
-                          loading: s.openOwnershipLoading)),
-                  _gap(),
-                  _stag(
-                      790,
-                      OpenSpendingCard(
-                          items: s.openSpending,
-                          loading: s.openSpendingLoading)),
-                  _gap(),
-
-                  // ── MINDBLOW: GERICHTSAKTEN & RECHTSDOKUMENTE ───────────
-                  const _SectionHeader(
-                    label: 'Gerichtsakten & Rechtsdokumente',
-                    icon: Icons.gavel,
-                    color: Color(0xFF7986CB),
-                  ),
-                  _stag(
-                      800,
-                      CourtListenerCard(
-                          items: s.courtListener,
-                          loading: s.courtListenerLoading)),
-                  _gap(),
-                  _stag(
-                      810,
-                      MuckRockCard(
-                          items: s.muckRock, loading: s.muckRockLoading)),
-                  _gap(),
-                  _stag(
-                      820, HudocCard(items: s.hudoc, loading: s.hudocLoading)),
-                  _gap(),
-                  _stag(830,
-                      EuCuriaCard(items: s.euCuria, loading: s.euCuriaLoading)),
-                  _gap(),
-
-                  // ── MINDBLOW: POLITISCHE FINANZIERUNG & NETZWERKE ───────
-                  const _SectionHeader(
-                    label: 'Politische Finanzierung & Netzwerke',
-                    icon: Icons.how_to_vote,
-                    color: Color(0xFFEC407A),
-                  ),
-                  _stag(
-                      840,
-                      OpenSecretsCard(
-                          items: s.openSecrets, loading: s.openSecretsLoading)),
-                  _gap(),
-                  _stag(850, FecCard(items: s.fec, loading: s.fecLoading)),
-                  _gap(),
-                  _stag(
-                      860,
-                      LittleSisCard(
-                          items: s.littleSis, loading: s.littleSisLoading)),
-                  _gap(),
-                  _stag(
-                      870,
-                      EveryPoliticianCard(
-                          items: s.everyPolitician,
-                          loading: s.everyPoliticianLoading)),
-                  _gap(),
-
-                  // ── MINDBLOW: INVESTIGATIVE DOKUMENTE & WHISTLEBLOWER ───
-                  const _SectionHeader(
-                    label: 'Investigative Dokumente & Whistleblower',
-                    icon: Icons.warning_amber,
-                    color: Color(0xFFFF7043),
-                  ),
-                  _stag(
-                      880,
-                      DocumentCloudCard(
-                          items: s.documentCloud,
-                          loading: s.documentCloudLoading)),
-                  _gap(),
-                  _stag(
-                      890,
-                      WikiLeaksCard(
-                          items: s.wikiLeaks, loading: s.wikiLeaksLoading)),
-                  _gap(),
-                  _stag(
-                      900,
-                      CiaCrestCard(
-                          items: s.ciaCrest, loading: s.ciaCrestLoading)),
-                  _gap(),
-                  _stag(910,
-                      SnowdenCard(items: s.snowden, loading: s.snowdenLoading)),
-                  _gap(),
-                  _stag(
-                      912,
-                      OffshoreCard(
-                          entities: s.offshoreEntities,
-                          loading: s.offshoreLoading)),
-                  _gap(),
-                  _stag(
-                      914,
-                      AlephCard(
-                          documents: s.alephDocs, loading: s.alephLoading)),
-                  _gap(),
-
-                  // ── MINDBLOW: UNTERNEHMENS-VERFLECHTUNGEN ───────────────
-                  const _SectionHeader(
-                    label: 'Unternehmens-Verflechtungen',
-                    icon: Icons.business_center,
-                    color: Color(0xFF26A69A),
-                  ),
-                  _stag(
-                      916,
-                      CompaniesCard(
-                          companies: s.companies, loading: s.companiesLoading)),
-                  _gap(),
-                  _stag(
-                      920,
-                      OcNetworkCard(
-                          items: s.ocNetwork, loading: s.ocNetworkLoading)),
-                  _gap(),
-                  _stag(
-                      930,
-                      CorpWatchCard(
-                          items: s.corpWatch, loading: s.corpWatchLoading)),
-                  _gap(),
-
-                  _stag(940, AnnotationsCard(topic: s.topic)),
-                  _gap(),
-                  _stag(950, SherlockCard(topic: s.topic)),
-                  _gap(),
-                  _stag(
-                      955,
-                      RabbitHolePathsCard(
-                        paths: s.rabbitPaths,
-                        loading: s.rabbitLoading,
-                        onTap: _openThread,
-                      )),
-                  _gap(),
-                  _stag(
-                      960,
-                      RelatedPathsCard(
-                        topics: s.relatedTopics,
-                        loading: s.relatedLoading,
-                        onTap: _openThread,
-                      )),
-                  const SizedBox(height: 24),
-                  _buildBottomToolsSection(),
+                  for (var i = 0; i < groups.length; i++)
+                    _stag(80 * (i + 1), groups[i]),
+                  _buildLinks(groups),
+                  _buildBottomToolsSection(s),
                 ],
               ),
             ),
@@ -1626,136 +1283,77 @@ class _KaninchenbauScreenState extends State<KaninchenbauScreen> {
     );
   }
 
-  Widget _buildBottomToolsSection() {
-    // Quick-access tools shown at the bottom of every research thread so the
-    // user can immediately pivot to a manual tool without scrolling back up.
-    final tools = <_BottomTool>[
-      _BottomTool(Icons.hub_rounded, 'Power-Network', const Color(0xFFE53935),
-          () => const PowerNetworkExplorerScreen()),
-      _BottomTool(Icons.biotech_rounded, 'Studien-Analyst',
-          const Color(0xFF26C6DA), () => const StudyAnalystScreen()),
-      _BottomTool(Icons.history_rounded, 'Versions-Wächter',
-          const Color(0xFFFF7043), () => const VersionWatcherScreen()),
-      _BottomTool(Icons.how_to_vote_rounded, 'EU-Parlament',
-          const Color(0xFF2196F3), () => const EuParliamentTrackerScreen()),
-      _BottomTool(Icons.compare_rounded, 'Propaganda-Vgl.',
-          const Color(0xFFFF7043), () => const PropagandaCompareScreen()),
-      _BottomTool(Icons.public_rounded, 'Welt-Radar', const Color(0xFFEF5350),
-          () => const WorldEventRadarScreen()),
-      _BottomTool(
-          Icons.insights_rounded, 'Medien-Ton', const Color(0xFFFF8F00), null),
-    ];
+  static const _groupTitle = TextStyle(
+    color: Colors.white,
+    fontSize: 20,
+    fontWeight: FontWeight.w600,
+  );
 
-    return Container(
-      decoration: WBBoxDecoration(
-        world: WBWorld.materie,
-        color: const Color(0xFF050606),
-        borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: Colors.white.withValues(alpha: 0.06)),
-      ),
-      padding: const EdgeInsets.all(14),
+  /// Sources without open data, once, as links to their own search.
+  Widget _buildLinks(List<KbSourceGroup> groups) {
+    final links = <String, KbLink>{
+      for (final g in groups)
+        for (final source in g.sources)
+          if (source.linksOnly)
+            for (final l in (source.items! as KbResult).links) l.url: l,
+    };
+    if (links.isEmpty) return const SizedBox.shrink();
+    return Padding(
+      padding: const EdgeInsets.only(top: 32),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Row(children: [
-            const Icon(Icons.manage_search_rounded,
-                size: 14, color: KbDesign.neonRed),
-            const SizedBox(width: 6),
-            const Text(
-              'Weiterforschen — Werkzeuge',
-              style: TextStyle(
-                color: KbDesign.neonRed,
-                fontSize: 10,
-                fontWeight: FontWeight.w700,
-                letterSpacing: 0,
+          const Text('Weiter suchen bei', style: _groupTitle),
+          const SizedBox(height: 6),
+          const Text(
+            'Diese Quellen geben ihre Daten nicht an Apps weiter. '
+            'Die Suche öffnet sich direkt dort.',
+            style: TextStyle(color: Colors.white60, fontSize: 14, height: 1.4),
+          ),
+          for (final l in links.values)
+            WBLinkRow(
+              accent: context.wb.palette(WBWorld.materie).primary,
+              link: WBTodayLink(
+                icon: Icons.open_in_new_rounded,
+                label: l.title.replaceFirst('Suchlink ', ''),
+                sub: l.description,
+                onTap: () => openKbUrl(l.url),
               ),
             ),
-          ]),
-          const SizedBox(height: 12),
-          GridView.count(
-            crossAxisCount: 2,
-            shrinkWrap: true,
-            physics: const NeverScrollableScrollPhysics(),
-            mainAxisSpacing: 8,
-            crossAxisSpacing: 8,
-            childAspectRatio: 3.0,
-            children: tools.map((t) {
-              return GestureDetector(
-                onTap: () {
-                  HapticFeedback.selectionClick();
-                  if (t.screenBuilder != null) {
-                    Navigator.push(context,
-                        MaterialPageRoute(builder: (_) => t.screenBuilder!()));
-                  } else {
-                    Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                            builder: (_) => const OsintToolsHub()));
-                  }
-                },
-                child: Container(
-                  decoration: WBBoxDecoration(
-                    world: WBWorld.materie,
-                    borderRadius: BorderRadius.circular(8),
-                    color: t.color.withValues(alpha: 0.06),
-                    border: Border.all(
-                        color: t.color.withValues(alpha: 0.25), width: 1),
-                  ),
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-                  child: Row(children: [
-                    Icon(t.icon, color: t.color, size: 16),
-                    const SizedBox(width: 8),
-                    Expanded(
-                      child: Text(
-                        t.title,
-                        style: const TextStyle(
-                          color: Colors.white70,
-                          fontSize: 11,
-                          fontWeight: FontWeight.w500,
-                        ),
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                      ),
-                    ),
-                  ]),
-                ),
-              );
-            }).toList(),
-          ),
-          const SizedBox(height: 10),
-          GestureDetector(
-            onTap: () {
-              HapticFeedback.lightImpact();
-              Navigator.push(context,
-                  MaterialPageRoute(builder: (_) => const OsintToolsHub()));
-            },
-            child: Container(
-              width: double.infinity,
-              padding: const EdgeInsets.symmetric(vertical: 8),
-              decoration: WBBoxDecoration(
-                world: WBWorld.materie,
-                borderRadius: BorderRadius.circular(8),
-                border:
-                    Border.all(color: KbDesign.neonRed.withValues(alpha: 0.3)),
-              ),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Icon(Icons.arrow_forward_rounded,
-                      size: 13, color: KbDesign.neonRed.withValues(alpha: 0.7)),
-                  const SizedBox(width: 6),
-                  Text(
-                    'Alle 29 Werkzeuge anzeigen',
-                    style: TextStyle(
-                      color: Colors.white.withValues(alpha: 0.5),
-                      fontSize: 11,
-                    ),
-                  ),
-                ],
-              ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildBottomToolsSection(_ThreadState s) {
+    Widget tool(IconData icon, String label, String sub, Widget screen) =>
+        WBLinkRow(
+          accent: context.wb.palette(WBWorld.materie).primary,
+          link: WBTodayLink(
+            icon: icon,
+            label: label,
+            sub: sub,
+            onTap: () => Navigator.push<void>(
+              context,
+              MaterialPageRoute(builder: (_) => screen),
             ),
           ),
+        );
+    return Padding(
+      padding: const EdgeInsets.only(top: 32),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          const Text('Selbst nachprüfen', style: _groupTitle),
+          tool(Icons.hub_outlined, 'Machtnetz', 'Verbindungen zu ${s.topic}',
+              PowerNetworkExplorerScreen(query: s.topic)),
+          tool(Icons.science_outlined, 'Studien prüfen',
+              'Was die Forschung dazu sagt', StudyAnalystScreen(query: s.topic)),
+          tool(Icons.insights_outlined, 'Medien-Ton',
+              'Wie die Weltpresse darüber schreibt',
+              GdeltToneScreen(query: s.topic)),
+          tool(Icons.build_outlined, 'Alle Werkzeuge',
+              'Einzelne Dinge selbst prüfen', const OsintToolsHub()),
         ],
       ),
     );
@@ -1766,7 +1364,6 @@ class _KaninchenbauScreenState extends State<KaninchenbauScreen> {
         child: child,
       );
 
-  Widget _gap() => const SizedBox(height: 14);
 }
 
 // ═══════════════════════════════════════════════════════════════════════════
@@ -1798,11 +1395,9 @@ class _ResearchLoadingOverlayState extends State<_ResearchLoadingOverlay>
   static const _msgs = [
     'Wikidata wird befragt …',
     'Netzwerk-Verbindungen kartiert …',
-    '46 Abfragen laufen …',
     'Historische Events durchsucht …',
     'Sanktionslisten geprüft …',
     'Lobbying-Register abgefragt …',
-    'OCCRP Aleph durchsucht …',
     'Offshore-Leaks überprüft …',
     'Firmenregister abgefragt …',
     'PubMed Studien geladen …',
@@ -1814,10 +1409,8 @@ class _ResearchLoadingOverlayState extends State<_ResearchLoadingOverlay>
     'USASpending durchsucht …',
     'Weltbank-Projekte geladen …',
     'Eigentümer geprüft …',
-    'CourtListener durchsucht …',
     'FOIA-Dokumente durchsucht …',
     'EGMR-Urteile geladen …',
-    'OpenSecrets analysiert …',
     'LittleSis-Netzwerk …',
     'DocumentCloud durchsucht …',
     'WikiLeaks-Archiv …',
@@ -1891,7 +1484,7 @@ class _ResearchLoadingOverlayState extends State<_ResearchLoadingOverlay>
                             color: KbDesign.goldAccent.withValues(alpha: 0.7)),
                         const SizedBox(width: 5),
                         Text(
-                          'Kaninchenbau Recherche',
+                          'Recherche läuft',
                           style: TextStyle(
                             color: KbDesign.goldAccent.withValues(alpha: 0.65),
                             fontSize: 10,
@@ -2019,162 +1612,6 @@ class _RingPainter extends CustomPainter {
 }
 
 // ═══════════════════════════════════════════════════════════════════════════
-// C — SECTION HEADER
-// ═══════════════════════════════════════════════════════════════════════════
-
-class _SectionHeader extends StatelessWidget {
-  final String label;
-  final IconData icon;
-  final Color color;
-
-  const _SectionHeader({
-    required this.label,
-    required this.icon,
-    required this.color,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.only(top: 28, bottom: 12),
-      child: Row(
-        children: [
-          Container(
-            padding: const EdgeInsets.all(5),
-            decoration: WBBoxDecoration(
-              world: WBWorld.materie,
-              color: color.withValues(alpha: 0.12),
-              borderRadius: BorderRadius.circular(6),
-              border: Border.all(color: color.withValues(alpha: 0.3), width: 1),
-            ),
-            child: Icon(icon, color: color, size: 12),
-          ),
-          const SizedBox(width: 10),
-          Text(
-            label,
-            style: TextStyle(
-              color: color.withValues(alpha: 0.85),
-              fontSize: 10,
-              letterSpacing: 0,
-              fontWeight: FontWeight.w700,
-            ),
-          ),
-          const SizedBox(width: 12),
-          Expanded(
-            child: Container(
-              height: 1,
-              decoration: WBBoxDecoration(
-                world: WBWorld.materie,
-                gradient: LinearGradient(
-                  colors: [
-                    color.withValues(alpha: 0.3),
-                    color.withValues(alpha: 0.0),
-                  ],
-                ),
-              ),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-// ═══════════════════════════════════════════════════════════════════════════
-// F — SHARE FAB
-// ═══════════════════════════════════════════════════════════════════════════
-
-class _ShareFab extends StatefulWidget {
-  final VoidCallback onTap;
-  const _ShareFab({required this.onTap});
-
-  @override
-  State<_ShareFab> createState() => _ShareFabState();
-}
-
-class _ShareFabState extends State<_ShareFab>
-    with SingleTickerProviderStateMixin {
-  late final AnimationController _c;
-  bool _expanded = false;
-
-  @override
-  void initState() {
-    super.initState();
-    _c = AnimationController(
-      vsync: this,
-      duration: const Duration(milliseconds: 200),
-    );
-  }
-
-  @override
-  void dispose() {
-    _c.dispose();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return GestureDetector(
-      onTap: () {
-        setState(() => _expanded = !_expanded);
-        if (_expanded) {
-          _c.forward();
-        } else {
-          _c.reverse();
-        }
-        HapticFeedback.lightImpact();
-        widget.onTap();
-      },
-      child: AnimatedContainer(
-        duration: const Duration(milliseconds: 200),
-        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
-        decoration: WBBoxDecoration(
-          world: WBWorld.materie,
-          borderRadius: BorderRadius.circular(22),
-          gradient: LinearGradient(
-            colors: [
-              Colors.white.withValues(alpha: 0.08),
-              Colors.white.withValues(alpha: 0.04),
-            ],
-          ),
-          border: Border.all(
-            color: Colors.white.withValues(alpha: 0.18),
-            width: 1,
-          ),
-          boxShadow: [
-            BoxShadow(
-              color: Colors.black.withValues(alpha: 0.3),
-              blurRadius: 12,
-              offset: const Offset(0, 4),
-            ),
-          ],
-        ),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Icon(
-              Icons.ios_share,
-              color: Colors.white.withValues(alpha: 0.7),
-              size: 16,
-            ),
-            const SizedBox(width: 6),
-            Text(
-              'Teilen',
-              style: TextStyle(
-                color: Colors.white.withValues(alpha: 0.6),
-                fontSize: 10,
-                letterSpacing: 0,
-                fontWeight: FontWeight.w600,
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-// ═══════════════════════════════════════════════════════════════════════════
 // THREAD STATE
 // ═══════════════════════════════════════════════════════════════════════════
 
@@ -2238,9 +1675,6 @@ class _ThreadState {
 
   List<WaybackSnapshot> waybackSnapshots = const [];
   bool waybackLoading = true;
-
-  List<CourtCase> courtCases = const [];
-  bool courtLoading = true;
 
   List<FactCheck> factChecks = const [];
   bool factCheckLoading = true;
@@ -2333,9 +1767,6 @@ class _ThreadState {
 
   List<SemanticPaper> semanticPapers = const [];
   bool semanticLoading = true;
-
-  List<ArchiveDoc> archiveDocs = const [];
-  bool archiveLoading = true;
 
   List<EuVote> euVotes = const [];
   bool euVotesLoading = true;

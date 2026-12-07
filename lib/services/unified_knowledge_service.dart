@@ -1,4 +1,5 @@
 import 'package:flutter/foundation.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'sqlite_storage_service.dart';
 import 'dart:async';
 import '../models/knowledge_extended_models.dart';
@@ -46,12 +47,27 @@ class UnifiedKnowledgeService {
     try {
       // Load initial data if empty
       await _loadInitialData();
+      await _importBookFavorites();
 
       _initialized = true;
       debugPrint('✅ UnifiedKnowledgeService initialized');
     } catch (e) {
       debugPrint('❌ UnifiedKnowledgeService init error: $e');
     }
+  }
+
+  /// Books used to keep their bookmarks in a list of their own.
+  Future<void> _importBookFavorites() async {
+    const key = 'wissen_favs_v1';
+    final prefs = await SharedPreferences.getInstance();
+    for (final id in prefs.getStringList(key) ?? const <String>[]) {
+      await SqliteStorageService.instance.put(
+        _favoritesBox,
+        id,
+        FavoriteEntry(knowledgeId: id, addedAt: DateTime.now()).toJson(),
+      );
+    }
+    await prefs.remove(key);
   }
 
   /// LOAD INITIAL DATA (from data files)

@@ -529,7 +529,7 @@ class _LichtspracheDecoderScreenState extends State<LichtspracheDecoderScreen>
                 ),
                 const SizedBox(height: 14),
                 Text(
-                  symbol.name.toUpperCase(),
+                  symbol.name,
                   style: const TextStyle(
                     color: _gold,
                     fontSize: 28,

@@ -138,6 +138,8 @@ class SavedThreadsService {
     }
   }
 
+  bool get signedIn => _client.auth.currentUser != null;
+
   Future<SavedThread?> saveThread({
     required String topic,
     required List<String> path,

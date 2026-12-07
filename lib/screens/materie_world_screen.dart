@@ -41,6 +41,7 @@ class MaterieWorldScreen extends ConsumerStatefulWidget {
 class _MaterieWorldScreenState extends ConsumerState<MaterieWorldScreen>
     with WidgetsBindingObserver {
   int _currentIndex = 0;
+  bool _researchOpened = false;
 
   @override
   void initState() {
@@ -83,6 +84,7 @@ class _MaterieWorldScreenState extends ConsumerState<MaterieWorldScreen>
   @override
   Widget build(BuildContext context) {
     WBMaterialImages.current = WBWorld.materie;
+    if (_currentIndex == 1) _researchOpened = true;
     final adminState = ref.watch(adminStateProvider('materie'));
 
     final tabs = [
@@ -90,7 +92,7 @@ class _MaterieWorldScreenState extends ConsumerState<MaterieWorldScreen>
         key: ValueKey('home_${adminState.username}_${adminState.role}'),
         onSwitchTab: (idx) => setState(() => _currentIndex = idx),
       ),
-      const RechercheScreen(),
+      const SizedBox.shrink(), // the research stays alive below
       const MaterieCommunityTabModern(),
       const WorldMapTab(world: WBWorld.materie, child: MaterieKarteTabPro()),
       const UnifiedKnowledgeTab(world: 'materie'),
@@ -133,9 +135,26 @@ class _MaterieWorldScreenState extends ConsumerState<MaterieWorldScreen>
                     world: 'materie',
                   ),
                   Expanded(
-                    child: WBTabSwitcher(
-                      index: _currentIndex,
-                      child: tabs[_currentIndex],
+                    child: Stack(
+                      fit: StackFit.expand,
+                      children: [
+                        Offstage(
+                          offstage: _currentIndex != 1,
+                          child: TickerMode(
+                            enabled: _currentIndex == 1,
+                            child: _researchOpened
+                                ? const RechercheScreen()
+                                : const SizedBox.shrink(),
+                          ),
+                        ),
+                        IgnorePointer(
+                          ignoring: _currentIndex == 1,
+                          child: WBTabSwitcher(
+                            index: _currentIndex,
+                            child: tabs[_currentIndex],
+                          ),
+                        ),
+                      ],
                     ),
                   ),
                 ],

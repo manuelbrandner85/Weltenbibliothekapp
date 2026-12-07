@@ -60,7 +60,7 @@ class _DailyChallengesBannerState extends State<DailyChallengesBanner> {
                 const Text('⚔️', style: TextStyle(fontSize: 14)),
                 const SizedBox(width: 6),
                 Text(
-                  'Tages-Aufgaben',
+                  'Aufgaben für heute',
                   style: TextStyle(
                     color: Colors.white.withValues(alpha: 0.55),
                     fontSize: 10,

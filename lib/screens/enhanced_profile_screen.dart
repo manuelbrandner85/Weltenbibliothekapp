@@ -379,7 +379,7 @@ class _EnhancedProfileScreenState extends State<EnhancedProfileScreen> {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               const Text(
-                'Top Achievements',
+                'Deine besten Erfolge',
                 style: TextStyle(
                   color: Colors.white,
                   fontSize: 18,
@@ -563,7 +563,7 @@ class _EnhancedProfileScreenState extends State<EnhancedProfileScreen> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           const Text(
-            'XP Verlauf',
+            'Punkte im Verlauf',
             style: TextStyle(
               color: Colors.white,
               fontSize: 18,

@@ -352,7 +352,7 @@ class _ProfileSettingsScreenState extends State<ProfileSettingsScreen> {
 
                         // 📳 HAPTIC FEEDBACK EINSTELLUNGEN (NEU)
                         _buildSectionHeader(
-                            'Vibration feedback', Colors.orange),
+                            'Vibration', Colors.orange),
                         const SizedBox(height: 12),
                         _buildHapticFeedbackCard(),
 
@@ -367,7 +367,7 @@ class _ProfileSettingsScreenState extends State<ProfileSettingsScreen> {
                         const SizedBox(height: 32),
 
                         // 🛡️ D3 Privacy-Mode für OSINT-Tools
-                        _buildSectionHeader('Privacy', const Color(0xFF00D4AA)),
+                        _buildSectionHeader('Privatsphäre', const Color(0xFF00D4AA)),
                         const SizedBox(height: 12),
                         const _PrivacyModeCard(),
 
@@ -1918,12 +1918,12 @@ class _PrivacyModeCardState extends State<_PrivacyModeCard> {
         ),
       ),
       child: SwitchListTile(
-        title: const Text('Privacy-Mode für OSINT-Tools',
+        title: const Text('Anonym recherchieren',
             style: TextStyle(color: Colors.white, fontWeight: FontWeight.w600)),
         subtitle: Text(
           enabled
-              ? 'Aktiv — Tool-Calls über Worker-Proxy, anonymer User-Agent.'
-              : 'Aus — Tools rufen Ziel-Server direkt an.',
+              ? 'An: Anfragen laufen über unseren Server, nicht über dein Gerät.'
+              : 'Aus: Werkzeuge fragen die Quellen direkt ab.',
           style: TextStyle(
               color: Colors.white.withValues(alpha: 0.6), fontSize: 12),
         ),

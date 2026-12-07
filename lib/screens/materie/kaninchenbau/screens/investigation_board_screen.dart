@@ -552,7 +552,7 @@ class _InvestigationBoardScreenState extends State<InvestigationBoardScreen> {
       context: context,
       builder: (ctx) => WBAlertDialog(
         backgroundColor: _surface,
-        title: const Text('Investigation',
+        title: const Text('Fall bearbeiten',
             style: TextStyle(color: const Color(0xFFEB6965))),
         content: Column(
           mainAxisSize: MainAxisSize.min,

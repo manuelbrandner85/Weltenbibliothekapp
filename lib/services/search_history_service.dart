@@ -86,9 +86,18 @@ class SearchHistoryService {
     query = trimmed;
     final lower = query.toLowerCase();
     // O(1) index check avoids a full scan when the query is new.
+    var times = <String>[];
     if (_queryIndex.contains(lower)) {
+      times = [
+        for (final e in _entries)
+          if (e.query.toLowerCase() == lower)
+            for (final t in timesOf(e)) t.toIso8601String(),
+      ];
       _entries.removeWhere((e) => e.query.toLowerCase() == lower);
     }
+
+    times.add(DateTime.now().toIso8601String());
+    if (times.length > 100) times = times.sublist(times.length - 100);
 
     final entry = SearchHistoryEntry(
       id: DateTime.now().millisecondsSinceEpoch.toString(),
@@ -97,7 +106,7 @@ class SearchHistoryService {
       resultCount: resultCount,
       summary: summary,
       tags: tags,
-      metadata: metadata,
+      metadata: {...?metadata, 'times': times},
     );
 
     // The new entry is the newest, so it belongs at the front. This keeps the
@@ -176,15 +185,24 @@ class SearchHistoryService {
 
   // ==================== STATS ====================
 
+  /// Every time the topic of [e] was searched.
+  static List<DateTime> timesOf(SearchHistoryEntry e) {
+    final raw = e.metadata?['times'];
+    final times = [
+      if (raw is List)
+        for (final t in raw)
+          if (DateTime.tryParse('$t') case final d?) d,
+    ];
+    return times.isEmpty ? [e.timestamp] : times;
+  }
+
   static List<String> getMostSearchedQueries({int limit = 10}) {
-    final queryCount = <String, int>{};
-    for (final e in _entries) {
-      final q = e.query.toLowerCase();
-      queryCount[q] = (queryCount[q] ?? 0) + 1;
-    }
-    final sorted = queryCount.entries.toList()
-      ..sort((a, b) => b.value.compareTo(a.value));
-    return sorted.take(limit).map((e) => e.key).toList();
+    final sorted = List.of(_entries)
+      ..sort((a, b) {
+        final n = timesOf(b).length.compareTo(timesOf(a).length);
+        return n != 0 ? n : b.timestamp.compareTo(a.timestamp);
+      });
+    return [for (final e in sorted.take(limit)) e.query];
   }
 
   static Map<String, dynamic> getStatistics() {

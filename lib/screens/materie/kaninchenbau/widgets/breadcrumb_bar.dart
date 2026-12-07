@@ -50,8 +50,6 @@ class BreadcrumbBar extends StatelessWidget {
             color: Colors.white70,
             onPressed: onClose,
           ),
-          const Text('🐇', style: TextStyle(fontSize: 22)),
-          const SizedBox(width: 8),
           Expanded(
             child: SingleChildScrollView(
               scrollDirection: Axis.horizontal,

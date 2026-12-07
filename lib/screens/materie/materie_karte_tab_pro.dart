@@ -167,7 +167,7 @@ class _MaterieKarteTabProState extends State<MaterieKarteTabPro>
     // 📅 TIMELINE-FILTER (±50 Jahre Toleranz)
     if (_showTimeline && _selectedYear != 2024) {
       locations = locations.where((loc) {
-        if (loc.date == null) return false; // Events ohne Datum ausblenden
+        if (loc.date == null) return true;
 
         final eventYear = loc.date!.year;
         const tolerance = 50.0;
@@ -549,13 +549,18 @@ class _MaterieKarteTabProState extends State<MaterieKarteTabPro>
     );
   }
 
+  static final _usedCategories = [
+    for (final c in LocationCategory.values)
+      if (allMaterieLocations.any((l) => l.category == c)) c,
+  ];
+
   Widget _buildCategoryFilters() {
     return Container(
       height: 50,
       margin: const EdgeInsets.symmetric(horizontal: 16),
       child: ListView.builder(
         scrollDirection: Axis.horizontal,
-        itemCount: LocationCategory.values.length + 1,
+        itemCount: _usedCategories.length + 1,
         itemBuilder: (context, index) {
           if (index == 0) {
             // "Alle" Button
@@ -585,7 +590,7 @@ class _MaterieKarteTabProState extends State<MaterieKarteTabPro>
             );
           }
 
-          final category = LocationCategory.values[index - 1];
+          final category = _usedCategories[index - 1];
           final count =
               allMaterieLocations.where((l) => l.category == category).length;
           final isSelected = _selectedCategory == category;

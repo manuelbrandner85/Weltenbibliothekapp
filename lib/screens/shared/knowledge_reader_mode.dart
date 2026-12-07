@@ -42,6 +42,7 @@ class _KnowledgeReaderModeState extends State<KnowledgeReaderMode> {
   String _fontFamily = 'Sans';
   double _readProgress = 0.0;
   bool _isFavorite = false;
+  bool _markedRead = false;
   String _userNote = '';
   bool _showControls = true;
 
@@ -68,11 +69,30 @@ class _KnowledgeReaderModeState extends State<KnowledgeReaderMode> {
     final isFav = await _knowledgeService.isFavorite(widget.entry.id);
     final note = await _knowledgeService.getNote(widget.entry.id);
 
+    if (!mounted) return;
     setState(() {
       _isFavorite = isFav;
-      _userNote = (note ?? '') as String;
+      _userNote = note?.content ?? '';
       _noteController.text = _userNote;
     });
+    // A text that fits on the screen is read without scrolling.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted &&
+          _scrollController.hasClients &&
+          _scrollController.position.maxScrollExtent <= 0) {
+        _markRead();
+      }
+    });
+  }
+
+  void _markRead() {
+    if (_markedRead) return;
+    _markedRead = true;
+    _knowledgeService.updateProgress(
+      widget.entry.id,
+      isRead: true,
+      progressPercent: 100,
+    );
   }
 
   void _updateProgress() {
@@ -83,10 +103,7 @@ class _KnowledgeReaderModeState extends State<KnowledgeReaderMode> {
     });
 
     // Mark as read when 80% scrolled
-    if (_readProgress >= 0.8) {
-      _knowledgeService.updateProgress(widget.entry.id,
-          isRead: true, progressPercent: 100);
-    }
+    if (_readProgress >= 0.8) _markRead();
   }
 
   void _adjustFontSize(double delta) {
@@ -113,9 +130,7 @@ class _KnowledgeReaderModeState extends State<KnowledgeReaderMode> {
     // ignore: use_build_context_synchronously
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
-        content: Text(_isFavorite
-            ? '⭐ Zu Favoriten hinzugefügt'
-            : '💔 Von Favoriten entfernt'),
+        content: Text(_isFavorite ? 'Gespeichert' : 'Nicht mehr gespeichert'),
         duration: const Duration(seconds: 2),
       ),
     );
@@ -297,7 +312,7 @@ class _KnowledgeReaderModeState extends State<KnowledgeReaderMode> {
 
   void _share() {
     Share.share(
-      '${widget.entry.title}\n\n${widget.entry.description}\n\n📚 Aus der Weltenbibliothek',
+      '${widget.entry.title}\n\n${widget.entry.description}\n\nAus der Weltenbibliothek',
       subject: widget.entry.title,
     );
   }
@@ -305,12 +320,14 @@ class _KnowledgeReaderModeState extends State<KnowledgeReaderMode> {
   @override
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
-    final primaryColor = widget.world == 'materie'
-        ? const Color(0xFF2196F3)
-        : const Color(0xFF9C27B0);
+    final world = WBWorld.values.firstWhere(
+      (w) => w.name == widget.world,
+      orElse: () => WBWorld.energie,
+    );
+    final primaryColor = context.wb.palette(world).primary;
 
     return WBScaffold(
-      backgroundColor: isDark ? const Color(0xFF0A0A0A) : Colors.white,
+      backgroundColor: isDark ? wbPageTone(world) : Colors.white,
       body: GestureDetector(
         onTap: () => setState(() => _showControls = !_showControls),
         child: Stack(
@@ -321,54 +338,26 @@ class _KnowledgeReaderModeState extends State<KnowledgeReaderMode> {
               slivers: [
                 // App Bar
                 SliverAppBar(
-                  expandedHeight: 200,
                   pinned: true,
-                  backgroundColor: primaryColor,
+                  backgroundColor: isDark ? wbPageTone(world) : Colors.white,
+                  foregroundColor: isDark ? Colors.white : Colors.black87,
                   leading: IconButton(
                     tooltip: 'Zurück',
-                    icon: const Icon(Icons.arrow_back, color: Colors.white),
+                    icon: const Icon(Icons.arrow_back),
                     onPressed: () => Navigator.pop(context),
-                  ),
-                  flexibleSpace: FlexibleSpaceBar(
-                    title: Text(
-                      widget.entry.title,
-                      style: const TextStyle(
-                        fontSize: 16,
-                        fontWeight: FontWeight.bold,
-                        color: Colors.white,
-                      ),
-                    ),
-                    background: Container(
-                      decoration: WBBoxDecoration(
-                        gradient: LinearGradient(
-                          begin: Alignment.topCenter,
-                          end: Alignment.bottomCenter,
-                          colors: [
-                            primaryColor,
-                            primaryColor.withValues(alpha: 0.7),
-                          ],
-                        ),
-                      ),
-                      child: Center(
-                        child: Icon(
-                          Icons.auto_stories,
-                          size: 80,
-                          color: Colors.white.withValues(alpha: 0.3),
-                        ),
-                      ),
-                    ),
                   ),
                   actions: [
                     IconButton(
+                      tooltip: _isFavorite ? 'Nicht mehr merken' : 'Merken',
                       icon: Icon(
-                        _isFavorite ? Icons.favorite : Icons.favorite_border,
-                        color: _isFavorite ? Colors.red : Colors.white,
+                        _isFavorite ? Icons.bookmark : Icons.bookmark_border,
+                        color: _isFavorite ? primaryColor : null,
                       ),
                       onPressed: _toggleFavorite,
                     ),
                     IconButton(
                       tooltip: 'Teilen',
-                      icon: const Icon(Icons.share, color: Colors.white),
+                      icon: const Icon(Icons.share),
                       onPressed: _share,
                     ),
                   ],
@@ -383,21 +372,28 @@ class _KnowledgeReaderModeState extends State<KnowledgeReaderMode> {
                   ),
                 ),
 
-                // Reading Time Badge
                 SliverToBoxAdapter(
-                  child: Container(
-                    padding: const EdgeInsets.all(16),
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
+                  child: Padding(
+                    padding: const EdgeInsets.fromLTRB(20, 16, 20, 0),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Icon(Icons.access_time, size: 16, color: primaryColor),
-                        const SizedBox(width: 8),
                         Text(
-                          '${widget.entry.readingTimeMinutes} Min Lesezeit • ${(_readProgress * 100).toInt()}% gelesen',
+                          widget.entry.title,
+                          style: TextStyle(
+                            fontSize: 20,
+                            height: 1.3,
+                            fontWeight: FontWeight.w600,
+                            color: isDark ? Colors.white : Colors.black87,
+                          ),
+                        ),
+                        const SizedBox(height: 4),
+                        Text(
+                          '${widget.entry.readingTimeMinutes} Min. Lesezeit, '
+                          '${(_readProgress * 100).toInt()} % gelesen',
                           style: TextStyle(
                             fontSize: 14,
-                            color: (isDark ? Colors.white : Colors.black87)
-                                .withValues(alpha: 0.6),
+                            color: isDark ? Colors.white60 : Colors.black54,
                           ),
                         ),
                       ],

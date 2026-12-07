@@ -128,7 +128,7 @@ class _TodayForYouPanelState extends State<TodayForYouPanel> {
         ),
       _TodayCard(
         world: _worlds[featureIdx],
-        eyebrow: 'Heute in ${_worldNames[featureIdx].toUpperCase()}',
+        eyebrow: 'Heute in ${_worldNames[featureIdx]}',
         emoji: _featureEmojis[featureIdx],
         title: _featureTitles[featureIdx],
         subtitle: _featureSubtitles[featureIdx],

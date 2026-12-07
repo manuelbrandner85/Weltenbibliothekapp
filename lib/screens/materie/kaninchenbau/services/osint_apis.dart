@@ -152,18 +152,6 @@ class OsintApis {
         );
       });
 
-  Future<List<CourtCase>> fetchCourtCases(String topic) => loadKb(
-        'courtlistener',
-        topic,
-        (m) => CourtCase(
-          caseName: kbText(m['caseName']),
-          court: kbText(m['court']),
-          snippet: kbText(m['snippet']),
-          date: kbText(m['dateFiled']),
-          url: kbTextOrNull(m['url']),
-        ),
-      );
-
   /// Faktenchecks über unseren Server. Ohne Datenzugang bleiben Suchlinks.
   Future<List<FactCheck>> fetchFactChecks(String topic) {
     final q = Uri.encodeQueryComponent(topic);

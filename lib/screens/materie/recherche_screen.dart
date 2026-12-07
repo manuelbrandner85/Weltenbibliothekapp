@@ -1,28 +1,26 @@
-/// Recherche-Hub -- tabbed overview screen for the Materie Recherche tab.
-///
-/// Tab 0: KaninchenbauScreen (deep research engine)
-/// Tab 1: Verlauf -- card list of recent search-history entries (swipe to
-///         delete, tap to replay)
-/// Tab 2: Statistiken -- fl_chart BarChart with 7 / 30-day toggle
-library;
-
-import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
-import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
 
 import '../../models/search_history.dart';
 import '../../services/search_history_service.dart';
-import '../../widgets/recherche_card.dart';
-import '../../widgets/recherche_result_widget.dart';
+import '../../widgets/wb/wb_box_decoration.dart';
+import '../../widgets/wb/wb_kit.dart';
+import '../../widgets/wb/wb_panel.dart';
+import '../../widgets/wb/wb_tabs.dart';
 import 'kaninchenbau/kaninchenbau_screen.dart';
+import 'kaninchenbau/services/kb_history_service.dart';
 
-import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
+const _bg = Color(0xFF070808);
+const _title = TextStyle(
+  color: Colors.white,
+  fontSize: 20,
+  fontWeight: FontWeight.w600,
+);
+const _body = TextStyle(color: Colors.white, fontSize: 16);
+const _note = TextStyle(color: Colors.white60, fontSize: 14, height: 1.4);
 
-// Materie accent / dark-background
-const _kAccent = Color(0xFF2979FF);
-const _kBg = Color(0xFF070808);
-const _kSurface = Color(0xFF0D0D0F);
+String _day(DateTime d) => '${d.day}.${d.month}.${d.year}';
 
+/// Research tab of Materie: search, history, statistics.
 class RechercheScreen extends StatefulWidget {
   const RechercheScreen({super.key});
 
@@ -30,110 +28,71 @@ class RechercheScreen extends StatefulWidget {
   State<RechercheScreen> createState() => _RechercheScreenState();
 }
 
-class _RechercheScreenState extends State<RechercheScreen>
-    with SingleTickerProviderStateMixin {
-  late final TabController _tabController;
-  bool _ready = false;
+class _RechercheScreenState extends State<RechercheScreen> {
+  int _index = 0;
 
-  // Replay support: key increments force KaninchenbauScreen rebuild so
-  // initState picks up the new initialTopic.
-  int _kaninchenbauKey = 0;
-  String? _replayTopic;
+  /// A new key starts the research anew with [_topic].
+  int _run = 0;
+  String? _topic;
 
-  @override
-  void initState() {
-    super.initState();
-    _tabController = TabController(length: 3, vsync: this);
-    _init();
+  Future<void> _select(int i) async {
+    if (i > 0) await KbHistoryService.load();
+    if (mounted) setState(() => _index = i);
   }
 
-  Future<void> _init() async {
-    await SearchHistoryService.init();
-    if (mounted) setState(() => _ready = true);
-  }
-
-  /// Switch to Tab 0 and replay [query] in the research engine.
-  void _replaySearch(String query) {
-    setState(() {
-      _replayTopic = query;
-      _kaninchenbauKey++;
-    });
-    _tabController.animateTo(0);
-  }
-
-  @override
-  void dispose() {
-    _tabController.dispose();
-    super.dispose();
-  }
+  void _replay(String query) => setState(() {
+        _topic = query;
+        _run++;
+        _index = 0;
+      });
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      children: [
-        // Tab bar
-        ColoredBox(
-          color: _kSurface,
-          child: TabBar(
-            controller: _tabController,
-            indicatorColor: _kAccent,
-            indicatorWeight: 3,
-            labelColor: _kAccent,
-            unselectedLabelColor: Colors.white54,
-            labelStyle: const TextStyle(
-              fontSize: 12,
-              fontWeight: FontWeight.w600,
+    return ColoredBox(
+      color: _bg,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 20),
+            child: WBTabs(
+              world: WBWorld.materie,
+              labels: const ['Recherche', 'Verlauf', 'Statistik'],
+              selected: _index,
+              onSelected: _select,
             ),
-            unselectedLabelStyle: const TextStyle(fontSize: 12),
-            tabs: const [
-              Tab(
-                icon: Icon(Icons.travel_explore, size: 18),
-                text: 'Recherche',
-              ),
-              Tab(icon: Icon(Icons.history, size: 18), text: 'Verlauf'),
-              Tab(
-                icon: Icon(Icons.analytics_outlined, size: 18),
-                text: 'Statistiken',
-              ),
-            ],
           ),
-        ),
-
-        // Tab content
-        Expanded(
-          child: TabBarView(
-            controller: _tabController,
-            // Swipe disabled to prevent gesture conflicts with KaninchenbauScreen.
-            physics: const NeverScrollableScrollPhysics(),
-            children: [
-              KaninchenbauScreen(
-                key: ValueKey(_kaninchenbauKey),
-                initialTopic: _replayTopic,
-              ),
-              _ready
-                  ? _HistoryTab(
-                      onTabSwitch: () => _tabController.animateTo(0),
-                      onReplay: _replaySearch,
-                    )
-                  : const _Loading(),
-              _ready ? const _StatsTab() : const _Loading(),
-            ],
+          Expanded(
+            child: Stack(
+              fit: StackFit.expand,
+              children: [
+                // A running research goes on while another tab is open.
+                Offstage(
+                  offstage: _index != 0,
+                  child: TickerMode(
+                    enabled: _index == 0,
+                    child: KaninchenbauScreen(
+                      key: ValueKey(_run),
+                      initialTopic: _topic,
+                      embedded: true,
+                    ),
+                  ),
+                ),
+                if (_index == 1) _HistoryTab(onReplay: _replay),
+                if (_index == 2) const _StatsTab(),
+              ],
+            ),
           ),
-        ),
-      ],
+        ],
+      ),
     );
   }
 }
 
-// ---------------------------------------------------------------------------
-// Tab 1 -- Verlauf (card list, swipe-to-delete, tap-to-replay)
-// ---------------------------------------------------------------------------
-
 class _HistoryTab extends StatefulWidget {
-  final VoidCallback onTabSwitch;
-  final void Function(String query) onReplay;
+  const _HistoryTab({required this.onReplay});
 
-  const _HistoryTab({required this.onTabSwitch, required this.onReplay});
+  final ValueChanged<String> onReplay;
 
   @override
   State<_HistoryTab> createState() => _HistoryTabState();
@@ -141,252 +100,19 @@ class _HistoryTab extends StatefulWidget {
 
 class _HistoryTabState extends State<_HistoryTab> {
   String _filter = '';
-  bool _sortAsc = false;
-  // Grid view groups results by category; list view keeps the swipe-to-delete
-  // card layout. Default to grid for the improved overview (issue #393).
-  bool _grid = true;
-  final TextEditingController _filterCtrl = TextEditingController();
+  bool _oldestFirst = false;
 
-  @override
-  void dispose() {
-    _filterCtrl.dispose();
-    super.dispose();
-  }
-
-  List<SearchHistoryEntry> get _rows {
-    var list = _filter.isEmpty
-        ? SearchHistoryService.getAllHistory()
-        : SearchHistoryService.searchHistory(_filter);
-    if (_sortAsc) list = list.reversed.toList();
-    return list;
-  }
-
-  List<String> get _recentChips => SearchHistoryService.getRecentHistory(
-        limit: 5,
-      ).map((e) => e.query).toList();
-
-  @override
-  Widget build(BuildContext context) {
-    final rows = _rows;
-    final chips = _recentChips;
-
-    return ColoredBox(
-      color: _kBg,
-      child: Column(
-        children: [
-          // Search filter
-          Padding(
-            padding: const EdgeInsets.fromLTRB(12, 12, 12, 6),
-            child: TextField(
-              controller: _filterCtrl,
-              style: const TextStyle(color: Colors.white, fontSize: 13),
-              decoration: InputDecoration(
-                hintText: 'Verlauf durchsuchen ...',
-                hintStyle: TextStyle(
-                  color: Colors.white.withValues(alpha: 0.45),
-                ),
-                prefixIcon: const Icon(Icons.search, color: _kAccent, size: 18),
-                suffixIcon: _filter.isNotEmpty
-                    ? IconButton(
-                        tooltip: 'Leeren',
-                        icon: const Icon(
-                          Icons.clear,
-                          size: 16,
-                          color: Colors.white54,
-                        ),
-                        onPressed: () {
-                          _filterCtrl.clear();
-                          setState(() => _filter = '');
-                        },
-                      )
-                    : null,
-                filled: true,
-                fillColor: const Color(0x66000000),
-                contentPadding: const EdgeInsets.symmetric(
-                  vertical: 10,
-                  horizontal: 12,
-                ),
-                border: WBInsetBorder(
-                  borderRadius: BorderRadius.circular(10),
-                  borderSide: BorderSide.none,
-                ),
-              ),
-              onChanged: (v) => setState(() => _filter = v),
-            ),
-          ),
-
-          // Recent-query chips (only shown when filter is empty)
-          if (_filter.isEmpty && chips.isNotEmpty)
-            SizedBox(
-              height: 34,
-              child: ListView.separated(
-                scrollDirection: Axis.horizontal,
-                padding: const EdgeInsets.symmetric(horizontal: 12),
-                itemCount: chips.length,
-                separatorBuilder: (_, __) => const SizedBox(width: 6),
-                itemBuilder: (_, i) => ActionChip(
-                  label: Text(
-                    chips[i],
-                    style: const TextStyle(color: Colors.white70, fontSize: 11),
-                    overflow: TextOverflow.ellipsis,
-                  ),
-                  backgroundColor: _kSurface,
-                  side: BorderSide(color: _kAccent.withValues(alpha: 0.35)),
-                  padding: const EdgeInsets.symmetric(horizontal: 4),
-                  onPressed: () => widget.onReplay(chips[i]),
-                ),
-              ),
-            ),
-
-          // Row count + sort toggle + delete-all
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 4),
-            child: Row(
-              children: [
-                Text(
-                  '${rows.length} Einträge',
-                  style: const TextStyle(color: Colors.white54, fontSize: 11),
-                ),
-                const Spacer(),
-                // Sort toggle
-                TextButton.icon(
-                  onPressed: () => setState(() => _sortAsc = !_sortAsc),
-                  icon: Icon(
-                    _sortAsc ? Icons.arrow_upward : Icons.arrow_downward,
-                    size: 14,
-                    color: _kAccent,
-                  ),
-                  label: Text(
-                    _sortAsc ? 'Älteste zuerst' : 'Neueste zuerst',
-                    style: const TextStyle(color: _kAccent, fontSize: 11),
-                  ),
-                  style: TextButton.styleFrom(padding: EdgeInsets.zero),
-                ),
-                // List / grid view toggle
-                IconButton(
-                  tooltip: _grid ? 'Listenansicht' : 'Rasteransicht',
-                  icon: Icon(
-                    _grid ? Icons.view_agenda_outlined : Icons.grid_view,
-                    color: _kAccent,
-                    size: 18,
-                  ),
-                  onPressed: () => setState(() => _grid = !_grid),
-                ),
-                if (rows.isNotEmpty)
-                  IconButton(
-                    tooltip: 'Gesamten Verlauf löschen',
-                    icon: const Icon(
-                      Icons.delete_sweep,
-                      color: Colors.redAccent,
-                      size: 18,
-                    ),
-                    onPressed: () => _confirmClearAll(context),
-                  ),
-              ],
-            ),
-          ),
-
-          // Results -- empty state, grouped grid, or swipe-to-delete list
-          Expanded(
-            child: rows.isEmpty
-                ? _EmptyState(
-                    icon: Icons.history_toggle_off,
-                    message: 'Noch keine Recherchen gespeichert.\n'
-                        'Starte eine Suche im Recherche-Tab.',
-                    actionLabel: 'Zur Recherche',
-                    onAction: widget.onTabSwitch,
-                  )
-                : (_grid ? _buildGrid(rows) : _buildList(rows)),
-          ),
-        ],
-      ),
-    );
-  }
-
-  Future<void> _deleteEntry(String id) async {
-    await SearchHistoryService.deleteEntry(id);
+  Future<void> _delete(SearchHistoryEntry e) async {
+    await SearchHistoryService.deleteEntry(e.id);
     if (mounted) setState(() {});
   }
 
-  // Swipe-to-delete card list.
-  Widget _buildList(List<SearchHistoryEntry> rows) {
-    return ListView.builder(
-      padding: const EdgeInsets.fromLTRB(12, 4, 12, 24),
-      itemCount: rows.length,
-      itemBuilder: (context, index) {
-        final entry = rows[index];
-        return RechercheCard(
-          key: ValueKey(entry.id),
-          entry: entry,
-          onReplay: () => widget.onReplay(entry.query),
-          onDelete: () => _deleteEntry(entry.id),
-        );
-      },
-    );
-  }
-
-  // Category-grouped grid: a sticky-less section header (SliverList) followed by
-  // a SliverGrid of compact result tiles per category.
-  Widget _buildGrid(List<SearchHistoryEntry> rows) {
-    final groups = groupRechercheByCategory(rows);
-    final slivers = <Widget>[];
-
-    for (final group in groups) {
-      slivers.add(
-        SliverToBoxAdapter(
-          child: _CategoryHeader(
-            label: group.category,
-            count: group.entries.length,
-          ),
-        ),
-      );
-      slivers.add(
-        SliverGrid(
-          gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
-            maxCrossAxisExtent: 220,
-            mainAxisSpacing: 10,
-            crossAxisSpacing: 10,
-            childAspectRatio: 0.92,
-          ),
-          delegate: SliverChildBuilderDelegate((context, index) {
-            final entry = group.entries[index];
-            return RechercheResultTile(
-              key: ValueKey(entry.id),
-              entry: entry,
-              onReplay: () => widget.onReplay(entry.query),
-              onDelete: () => _deleteEntry(entry.id),
-            );
-          }, childCount: group.entries.length),
-        ),
-      );
-    }
-
-    return CustomScrollView(
-      slivers: [
-        SliverPadding(
-          padding: const EdgeInsets.fromLTRB(12, 4, 12, 24),
-          sliver: SliverMainAxisGroup(slivers: slivers),
-        ),
-      ],
-    );
-  }
-
-  Future<void> _confirmClearAll(BuildContext context) async {
-    // Capture the messenger before the first await so we never read
-    // BuildContext across an async gap (use_build_context_synchronously).
-    final messenger = ScaffoldMessenger.of(context);
+  Future<void> _clear() async {
     final ok = await showDialog<bool>(
       context: context,
       builder: (ctx) => WBAlertDialog(
-        backgroundColor: _kSurface,
-        title: const Text(
-          'Verlauf löschen',
-          style: TextStyle(color: Colors.white),
-        ),
-        content: const Text(
-          'Wirklich den gesamten Recherche-Verlauf löschen?',
-          style: TextStyle(color: Colors.white70),
-        ),
+        title: const Text('Verlauf löschen'),
+        content: const Text('Wirklich alle Themen aus dem Verlauf löschen?'),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx, false),
@@ -394,32 +120,81 @@ class _HistoryTabState extends State<_HistoryTab> {
           ),
           TextButton(
             onPressed: () => Navigator.pop(ctx, true),
-            child: const Text(
-              'Löschen',
-              style: TextStyle(color: Colors.redAccent),
-            ),
+            child: const Text('Löschen'),
           ),
         ],
       ),
     );
-    if (!(ok ?? false) || !mounted) return;
+    if (ok != true) return;
     await SearchHistoryService.clearAllHistory();
-    if (!mounted) return;
-    setState(() {});
-    // Use the captured messenger -- no BuildContext after the await chain.
-    messenger.showSnackBar(
-      const SnackBar(
-        content: Text('Recherche-Verlauf gelöscht.'),
-        behavior: SnackBarBehavior.floating,
-        backgroundColor: _kSurface,
-      ),
+    if (mounted) setState(() {});
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final accent = context.wb.palette(WBWorld.materie).primary;
+    var rows = SearchHistoryService.searchHistory(_filter);
+    if (_oldestFirst) rows = rows.reversed.toList();
+    if (SearchHistoryService.getHistoryCount() == 0) {
+      return const Center(
+        child: Padding(
+          padding: EdgeInsets.all(32),
+          child: Text(
+            'Noch keine Themen. Alles, was du recherchierst, steht dann hier.',
+            textAlign: TextAlign.center,
+            style: _note,
+          ),
+        ),
+      );
+    }
+    return ListView(
+      padding: const EdgeInsets.fromLTRB(20, 12, 20, 40),
+      children: [
+        TextField(
+          style: _body,
+          decoration: const InputDecoration(
+            hintText: 'Verlauf durchsuchen',
+            prefixIcon: Icon(Icons.search, color: Colors.white60),
+          ),
+          onChanged: (v) => setState(() => _filter = v),
+        ),
+        Row(
+          children: [
+            TextButton(
+              onPressed: () => setState(() => _oldestFirst = !_oldestFirst),
+              child: Text(
+                _oldestFirst ? 'Älteste zuerst' : 'Neueste zuerst',
+                style: TextStyle(color: accent, fontSize: 14),
+              ),
+            ),
+            const Spacer(),
+            TextButton(
+              onPressed: _clear,
+              child: Text(
+                'Alles löschen',
+                style: TextStyle(color: accent, fontSize: 14),
+              ),
+            ),
+          ],
+        ),
+        if (rows.isEmpty) const Text('Kein Thema gefunden.', style: _note),
+        for (final e in rows)
+          ListTile(
+            key: ValueKey(e.id),
+            contentPadding: EdgeInsets.zero,
+            title: Text(e.query, style: _body),
+            subtitle: Text(_day(e.timestamp), style: _note),
+            trailing: IconButton(
+              tooltip: 'Aus dem Verlauf löschen',
+              icon: const Icon(Icons.close, color: Colors.white38, size: 20),
+              onPressed: () => _delete(e),
+            ),
+            onTap: () => widget.onReplay(e.query),
+          ),
+      ],
     );
   }
 }
-
-// ---------------------------------------------------------------------------
-// Tab 2 -- Statistiken (fl_chart BarChart with 7/30-day toggle)
-// ---------------------------------------------------------------------------
 
 class _StatsTab extends StatefulWidget {
   const _StatsTab();
@@ -431,531 +206,93 @@ class _StatsTab extends StatefulWidget {
 class _StatsTabState extends State<_StatsTab> {
   int _days = 7;
 
-  /// Counts searches per day for the last [days] days.
-  List<_DayCount> _dailyCounts(int days) {
-    final now = DateTime.now();
-    final history = SearchHistoryService.getAllHistory();
-
-    final result = <_DayCount>[];
-    for (int i = days - 1; i >= 0; i--) {
-      final day = DateTime(now.year, now.month, now.day - i);
-      final count = history.where((e) {
-        final d = e.timestamp;
-        return d.year == day.year && d.month == day.month && d.day == day.day;
-      }).length;
-      result.add(_DayCount(day, count));
-    }
-    return result;
-  }
-
   @override
   Widget build(BuildContext context) {
-    final stats = SearchHistoryService.getStatistics();
-    final counts = _dailyCounts(_days);
-    final maxCount = counts.fold<int>(0, (m, d) => d.count > m ? d.count : m);
-
-    return ColoredBox(
-      color: _kBg,
-      child: SingleChildScrollView(
-        padding: const EdgeInsets.fromLTRB(16, 16, 16, 32),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            // Summary metric cards
-            GridView.count(
-              crossAxisCount: 2,
-              shrinkWrap: true,
-              physics: const NeverScrollableScrollPhysics(),
-              crossAxisSpacing: 12,
-              mainAxisSpacing: 12,
-              childAspectRatio: 2.2,
-              children: [
-                _MetricCard(
-                  icon: Icons.search,
-                  label: 'Recherchen gesamt',
-                  value: '${stats['totalSearches']}',
-                ),
-                _MetricCard(
-                  icon: Icons.fingerprint,
-                  label: 'Einzigartige Suchen',
-                  value: '${stats['uniqueQueries']}',
-                ),
-                _MetricCard(
-                  icon: Icons.find_in_page,
-                  label: 'Oe Treffer / Suche',
-                  value: '${stats['averageResultCount']}',
-                ),
-                _MetricCard(
-                  icon: Icons.today,
-                  label: 'Aktiv seit',
-                  value: stats['oldestSearch'] != null
-                      ? _formatDate(stats['oldestSearch'] as DateTime)
-                      : '--',
-                  small: true,
-                ),
-              ],
-            ),
-
-            const SizedBox(height: 24),
-
-            // Section header + time-range toggle
-            Row(
-              children: [
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        'Recherchen der letzten $_days Tage',
-                        style: const TextStyle(
-                          color: Colors.white,
-                          fontSize: 14,
-                          fontWeight: FontWeight.w600,
-                        ),
-                      ),
-                      const SizedBox(height: 2),
-                      Text(
-                        'Anzahl gestarteter Suchanfragen pro Tag',
-                        style: TextStyle(
-                          color: Colors.white.withValues(alpha: 0.5),
-                          fontSize: 11,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-                // 7 / 30 toggle
-                Container(
-                  decoration: WBBoxDecoration(
-                    world: WBWorld.materie,
-                    color: _kSurface,
-                    borderRadius: BorderRadius.circular(8),
-                    border: Border.all(
-                      color: Colors.white.withValues(alpha: 0.1),
-                    ),
-                  ),
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      _DayToggleBtn(
-                        label: '7T',
-                        selected: _days == 7,
-                        onTap: () => setState(() => _days = 7),
-                      ),
-                      _DayToggleBtn(
-                        label: '30T',
-                        selected: _days == 30,
-                        onTap: () => setState(() => _days = 30),
-                      ),
-                    ],
-                  ),
-                ),
-              ],
-            ),
-            const SizedBox(height: 16),
-
-            // Bar chart
-            SizedBox(
-              height: 200,
-              child: maxCount == 0
-                  ? Center(
-                      child: Text(
-                        'Noch keine Daten für diesen Zeitraum.',
-                        style: TextStyle(
-                          color: Colors.white.withValues(alpha: 0.4),
-                          fontSize: 12,
-                        ),
-                      ),
-                    )
-                  : BarChart(
-                      BarChartData(
-                        alignment: BarChartAlignment.spaceAround,
-                        maxY: (maxCount + 1).toDouble(),
-                        barTouchData: BarTouchData(
-                          touchTooltipData: BarTouchTooltipData(
-                            getTooltipItem: (group, groupIndex, rod, rodIndex) {
-                              final label = counts[groupIndex].count;
-                              return BarTooltipItem(
-                                '$label Suche${label == 1 ? '' : 'n'}',
-                                const TextStyle(
-                                  color: Colors.white,
-                                  fontWeight: FontWeight.bold,
-                                ),
-                              );
-                            },
-                          ),
-                        ),
-                        titlesData: FlTitlesData(
-                          bottomTitles: AxisTitles(
-                            sideTitles: SideTitles(
-                              showTitles: true,
-                              reservedSize: 28,
-                              getTitlesWidget: (value, meta) {
-                                final idx = value.toInt();
-                                if (idx < 0 || idx >= counts.length) {
-                                  return const SizedBox.shrink();
-                                }
-                                // Show fewer labels for 30-day view to avoid overlap.
-                                if (_days == 30 && idx % 5 != 0) {
-                                  return const SizedBox.shrink();
-                                }
-                                final d = counts[idx].day;
-                                return Padding(
-                                  padding: const EdgeInsets.only(top: 6),
-                                  child: Text(
-                                    '${d.day}.${d.month}',
-                                    style: const TextStyle(
-                                      color: Colors.white54,
-                                      fontSize: 10,
-                                    ),
-                                  ),
-                                );
-                              },
-                            ),
-                          ),
-                          leftTitles: AxisTitles(
-                            sideTitles: SideTitles(
-                              showTitles: true,
-                              reservedSize: 28,
-                              getTitlesWidget: (value, meta) {
-                                if (value == value.floorToDouble() &&
-                                    value >= 0) {
-                                  return Text(
-                                    value.toInt().toString(),
-                                    style: const TextStyle(
-                                      color: Colors.white38,
-                                      fontSize: 10,
-                                    ),
-                                  );
-                                }
-                                return const SizedBox.shrink();
-                              },
-                            ),
-                          ),
-                          topTitles: const AxisTitles(
-                            sideTitles: SideTitles(showTitles: false),
-                          ),
-                          rightTitles: const AxisTitles(
-                            sideTitles: SideTitles(showTitles: false),
-                          ),
-                        ),
-                        gridData: FlGridData(
-                          show: true,
-                          drawVerticalLine: false,
-                          getDrawingHorizontalLine: (_) => FlLine(
-                            color: Colors.white.withValues(alpha: 0.07),
-                            strokeWidth: 1,
-                          ),
-                        ),
-                        borderData: FlBorderData(show: false),
-                        barGroups: List.generate(counts.length, (i) {
-                          final c = counts[i].count;
-                          return BarChartGroupData(
-                            x: i,
-                            barRods: [
-                              BarChartRodData(
-                                toY: c.toDouble(),
-                                color: c == 0
-                                    ? Colors.white12
-                                    : _kAccent.withValues(
-                                        alpha: 0.75 + 0.25 * c / maxCount,
-                                      ),
-                                // Thinner bars for 30-day view to fit.
-                                width: _days == 30 ? 8 : 20,
-                                borderRadius: const BorderRadius.vertical(
-                                  top: Radius.circular(4),
-                                ),
-                              ),
-                            ],
-                          );
-                        }),
-                      ),
-                    ),
-            ),
-
-            const SizedBox(height: 28),
-
-            // Top queries list
-            const Text(
-              'Häufigste Suchanfragen',
-              style: TextStyle(
-                color: Colors.white,
-                fontSize: 14,
-                fontWeight: FontWeight.w600,
-              ),
-            ),
-            const SizedBox(height: 12),
-            ..._topQueries(),
-          ],
-        ),
-      ),
-    );
-  }
-
-  List<Widget> _topQueries() {
-    final top = SearchHistoryService.getMostSearchedQueries(limit: 5);
-    if (top.isEmpty) {
-      return [
-        Text(
-          'Noch keine Daten vorhanden.',
-          style: TextStyle(
-            color: Colors.white.withValues(alpha: 0.4),
-            fontSize: 12,
-          ),
-        ),
-      ];
-    }
-    return top.asMap().entries.map((entry) {
-      final rank = entry.key + 1;
-      final query = entry.value;
-      return Padding(
-        padding: const EdgeInsets.only(bottom: 8),
-        child: Row(
-          children: [
-            Container(
-              width: 24,
-              height: 24,
-              alignment: Alignment.center,
-              decoration: WBBoxDecoration(
-                world: WBWorld.materie,
-                color: rank == 1
-                    ? _kAccent.withValues(alpha: 0.25)
-                    : Colors.white10,
-                borderRadius: BorderRadius.circular(6),
-              ),
-              child: Text(
-                '$rank',
-                style: TextStyle(
-                  color: rank == 1 ? _kAccent : Colors.white54,
-                  fontSize: 11,
-                  fontWeight: FontWeight.bold,
-                ),
-              ),
-            ),
-            const SizedBox(width: 10),
-            Expanded(
-              child: Text(
-                query,
-                style: const TextStyle(color: Colors.white70, fontSize: 12),
-                overflow: TextOverflow.ellipsis,
-              ),
-            ),
-          ],
-        ),
+    final accent = context.wb.palette(WBWorld.materie).primary;
+    final topics = SearchHistoryService.getAllHistory();
+    final times = [for (final e in topics) ...SearchHistoryService.timesOf(e)]
+      ..sort();
+    if (times.isEmpty) {
+      return const Center(
+        child: Text('Noch keine Recherche gestartet.', style: _note),
       );
-    }).toList();
-  }
+    }
+    final now = DateTime.now();
+    final days = [
+      for (var i = _days - 1; i >= 0; i--)
+        DateTime(now.year, now.month, now.day - i),
+    ];
+    final counts = [
+      for (final d in days)
+        times.where((t) => DateUtils.isSameDay(t, d)).length,
+    ];
+    final most = counts.reduce((a, b) => a > b ? a : b);
+    final top = SearchHistoryService.getMostSearchedQueries(limit: 5);
 
-  static String _formatDate(DateTime d) => '${d.day}.${d.month}.${d.year}';
-}
-
-// ---------------------------------------------------------------------------
-// Helper: 7T / 30T toggle button
-// ---------------------------------------------------------------------------
-
-class _DayToggleBtn extends StatelessWidget {
-  final String label;
-  final bool selected;
-  final VoidCallback onTap;
-
-  const _DayToggleBtn({
-    required this.label,
-    required this.selected,
-    required this.onTap,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return GestureDetector(
-      onTap: onTap,
-      child: AnimatedContainer(
-        duration: const Duration(milliseconds: 160),
-        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-        decoration: WBBoxDecoration(
+    return ListView(
+      padding: const EdgeInsets.fromLTRB(20, 16, 20, 40),
+      children: [
+        WBPanel(
           world: WBWorld.materie,
-          color:
-              selected ? _kAccent.withValues(alpha: 0.18) : Colors.transparent,
-          borderRadius: BorderRadius.circular(7),
-        ),
-        child: Text(
-          label,
-          style: TextStyle(
-            color: selected ? _kAccent : Colors.white54,
-            fontSize: 12,
-            fontWeight: selected ? FontWeight.w700 : FontWeight.normal,
+          child: Text(
+            '${times.length} Recherchen zu ${topics.length} Themen '
+            'seit dem ${_day(times.first)}',
+            style: _body,
           ),
         ),
-      ),
-    );
-  }
-}
-
-// ---------------------------------------------------------------------------
-// Plain helper class (not a Dart 3 record -- CLAUDE.md rule #8)
-// ---------------------------------------------------------------------------
-
-class _DayCount {
-  final DateTime day;
-  final int count;
-  const _DayCount(this.day, this.count);
-}
-
-// ---------------------------------------------------------------------------
-// Reusable sub-widgets
-// ---------------------------------------------------------------------------
-
-class _CategoryHeader extends StatelessWidget {
-  final String label;
-  final int count;
-
-  const _CategoryHeader({required this.label, required this.count});
-
-  @override
-  Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(2, 12, 2, 8),
-      child: Row(
-        children: [
-          Container(
-            width: 4,
-            height: 14,
-            decoration: WBBoxDecoration(
-              world: WBWorld.materie,
-              color: _kAccent,
-              borderRadius: BorderRadius.circular(2),
-            ),
-          ),
-          const SizedBox(width: 8),
-          Expanded(
-            child: Text(
-              label,
-              style: const TextStyle(
-                color: Colors.white,
-                fontSize: 13,
-                fontWeight: FontWeight.w700,
-              ),
-              overflow: TextOverflow.ellipsis,
-            ),
-          ),
-          const SizedBox(width: 8),
-          Text(
-            '$count',
-            style: const TextStyle(color: Colors.white38, fontSize: 11),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class _MetricCard extends StatelessWidget {
-  final IconData icon;
-  final String label;
-  final String value;
-  final bool small;
-
-  const _MetricCard({
-    required this.icon,
-    required this.label,
-    required this.value,
-    this.small = false,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      decoration: WBBoxDecoration(
-        world: WBWorld.materie,
-        color: _kSurface,
-        borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: Colors.white.withValues(alpha: 0.07)),
-      ),
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
-      child: Row(
-        children: [
-          Icon(icon, color: _kAccent, size: 22),
-          const SizedBox(width: 10),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              mainAxisAlignment: MainAxisAlignment.center,
+        const SizedBox(height: 28),
+        const Text('Recherchen pro Tag', style: _title),
+        WBTabs(
+          world: WBWorld.materie,
+          labels: const ['7 Tage', '30 Tage'],
+          selected: _days == 7 ? 0 : 1,
+          onSelected: (i) => setState(() => _days = i == 0 ? 7 : 30),
+        ),
+        const SizedBox(height: 16),
+        if (most == 0)
+          const Text('In dieser Zeit keine Recherche.', style: _note)
+        else ...[
+          SizedBox(
+            height: 140,
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.end,
               children: [
-                Text(
-                  label,
-                  style: TextStyle(
-                    color: Colors.white.withValues(alpha: 0.5),
-                    fontSize: 10,
+                for (var i = 0; i < counts.length; i++)
+                  Expanded(
+                    child: Tooltip(
+                      message: '${_day(days[i])}: ${counts[i]}',
+                      child: Container(
+                        height: 3 + 137 * counts[i] / most,
+                        margin: const EdgeInsets.symmetric(horizontal: 2),
+                        decoration: BoxDecoration(
+                          color: counts[i] == 0 ? Colors.white12 : accent,
+                          borderRadius: BorderRadius.circular(2),
+                        ),
+                      ),
+                    ),
                   ),
-                  overflow: TextOverflow.ellipsis,
-                ),
-                Text(
-                  value,
-                  style: TextStyle(
-                    color: Colors.white,
-                    fontSize: small ? 13 : 18,
-                    fontWeight: FontWeight.bold,
-                  ),
-                  overflow: TextOverflow.ellipsis,
-                ),
               ],
             ),
           ),
+          const SizedBox(height: 6),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Text(_day(days.first), style: _note),
+              Text('höchstens $most am Tag', style: _note),
+              const Text('heute', style: _note),
+            ],
+          ),
         ],
-      ),
-    );
-  }
-}
-
-class _EmptyState extends StatelessWidget {
-  final IconData icon;
-  final String message;
-  final String actionLabel;
-  final VoidCallback onAction;
-
-  const _EmptyState({
-    required this.icon,
-    required this.message,
-    required this.actionLabel,
-    required this.onAction,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return Center(
-      child: Padding(
-        padding: const EdgeInsets.all(32),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Icon(icon, size: 56, color: Colors.white24),
-            const SizedBox(height: 16),
-            Text(
-              message,
-              textAlign: TextAlign.center,
-              style: const TextStyle(color: Colors.white54, fontSize: 13),
-            ),
-            const SizedBox(height: 20),
-            FilledButton.icon(
-              onPressed: onAction,
-              style: FilledButton.styleFrom(backgroundColor: _kAccent),
-              icon: const Icon(Icons.search, size: 16),
-              label: Text(actionLabel),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-class _Loading extends StatelessWidget {
-  const _Loading();
-
-  @override
-  Widget build(BuildContext context) {
-    return const ColoredBox(
-      color: _kBg,
-      child: WBLoading(world: WBWorld.materie),
+        const SizedBox(height: 28),
+        const Text('Deine häufigsten Themen', style: _title),
+        const SizedBox(height: 8),
+        for (final q in top)
+          Padding(
+            padding: const EdgeInsets.symmetric(vertical: 6),
+            child: Text(q, style: _body),
+          ),
+      ],
     );
   }
 }

@@ -40,7 +40,27 @@ create policy community_post_comments_delete on public.community_post_comments
   for delete using (auth.uid() = user_id);
 
 grant select on public.community_post_comments to anon;
-grant select, insert, delete on public.community_post_comments to authenticated;
+revoke insert, update on public.community_post_comments from anon, authenticated;
+grant select, delete on public.community_post_comments to authenticated;
+grant insert (post_id, user_id, content) on public.community_post_comments to authenticated;
+
+-- Der Name kommt immer aus dem Profil, nie vom Geraet.
+create or replace function public.set_community_post_comment_name()
+returns trigger
+language plpgsql security definer set search_path = public, pg_temp as $$
+begin
+  new.username := coalesce(
+    (select nullif(trim(username), '') from public.profiles where id = new.user_id),
+    'Jemand'
+  );
+  return new;
+end;
+$$;
+
+drop trigger if exists trg_community_post_comment_name on public.community_post_comments;
+create trigger trg_community_post_comment_name
+  before insert on public.community_post_comments
+  for each row execute function public.set_community_post_comment_name();
 
 create or replace function public.notify_on_community_post_like()
 returns trigger

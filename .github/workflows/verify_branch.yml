@@ -55,7 +55,13 @@ jobs:
 
       - name: Tests
         if: ${{ !cancelled() }}
-        run: flutter test
+        shell: bash
+        run: |
+          flutter test --reporter expanded 2>&1 | tee test.txt && rc=0 || rc=$?
+          # Fehlgeschlagene Tests als Annotation, ohne Anmeldung lesbar
+          grep -A 12 -E '\[E\]' test.txt | head -n 40 | paste -sd '~' | sed 's/~/%0A/g; s/^/::error::/' || true
+          echo
+          exit $rc
 
       - name: Probe-Build Web (ohne Secrets, ohne Deploy)
         if: ${{ !cancelled() }}

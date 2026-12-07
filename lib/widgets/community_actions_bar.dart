@@ -5,7 +5,6 @@ import 'package:flutter/material.dart';
 
 import '../models/community_post.dart';
 import '../services/community_service.dart';
-import '../services/user_service.dart';
 import '../utils/wb_error_text.dart';
 import '../utils/wb_toast.dart';
 
@@ -198,10 +197,8 @@ class _CommentSheetState extends State<_CommentSheet> {
     final text = _ctrl.text.trim();
     if (text.isEmpty || _sending) return;
     setState(() => _sending = true);
-    final un = UserService.getCurrentUsername();
-    final username = un.isNotEmpty ? un : 'Anonym';
     try {
-      await _service.commentOnPost(widget.post.id, username, text);
+      await _service.commentOnPost(widget.post.id, text);
       _ctrl.clear();
       widget.onCommentAdded();
       await _load();

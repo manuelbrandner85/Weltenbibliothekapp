@@ -16,7 +16,8 @@ import '../../widgets/wb/wb_tabs.dart';
 import '../../widgets/wb/wb_world_home.dart';
 import '../materie/kaninchenbau/kaninchenbau_screen.dart';
 import '../materie/kaninchenbau/screens/my_investigations_screen.dart';
-import 'unified_knowledge_tab.dart';
+import '../wissen/cinematic_book_reader_screen.dart';
+import 'knowledge_reader_mode.dart';
 
 class WorldSavedScreen extends StatelessWidget {
   const WorldSavedScreen({super.key, required this.world});
@@ -127,7 +128,11 @@ class WorldSavedScreen extends StatelessWidget {
           sub: e.description,
           open: (context) => Navigator.push<void>(
             context,
-            MaterialPageRoute(builder: (_) => KnowledgeDetailScreen(entry: e)),
+            MaterialPageRoute(
+              builder: (_) => e.type == 'book'
+                  ? CinematicBookReaderScreen(book: e)
+                  : KnowledgeReaderMode(entry: e, world: e.world),
+            ),
           ),
           remove: () => service.removeFavorite(e.id),
         ),

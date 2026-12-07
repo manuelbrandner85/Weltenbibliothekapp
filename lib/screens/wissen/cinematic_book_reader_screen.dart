@@ -22,6 +22,7 @@ import 'package:share_plus/share_plus.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../models/knowledge_extended_models.dart';
+import '../../services/unified_knowledge_service.dart';
 import '../../widgets/cinematic/wb_ambient_particles.dart';
 import '../../widgets/cinematic/wb_glass_app_bar.dart';
 import '../../widgets/cinematic/wb_vignette.dart';
@@ -145,7 +146,8 @@ class _CinematicBookReaderScreenState extends State<CinematicBookReaderScreen>
   int _personalViewCount = 0;
   String? _personalNote;
 
-  static const String _favsKey = 'wissen_favs_v1';
+  final _knowledge = UnifiedKnowledgeService();
+  bool _markedRead = false;
 
   @override
   void initState() {
@@ -173,7 +175,7 @@ class _CinematicBookReaderScreenState extends State<CinematicBookReaderScreen>
 
   Future<void> _loadPersistedState() async {
     final prefs = await SharedPreferences.getInstance();
-    final favs = prefs.getStringList(_favsKey) ?? <String>[];
+    final favorite = await _knowledge.isFavorite(widget.book.id);
     final views = prefs.getInt('wissen_views_${widget.book.id}') ?? 0;
     final note = prefs.getString('wissen_note_${widget.book.id}');
     // fire-and-forget bump
@@ -181,7 +183,7 @@ class _CinematicBookReaderScreenState extends State<CinematicBookReaderScreen>
 
     if (!mounted) return;
     setState(() {
-      _isFavorite = favs.contains(widget.book.id);
+      _isFavorite = favorite;
       _personalViewCount = views + 1;
       _personalNote = note;
     });
@@ -192,6 +194,14 @@ class _CinematicBookReaderScreenState extends State<CinematicBookReaderScreen>
     final max = _scrollController.position.maxScrollExtent;
     if (max <= 0) return;
     final p = (_scrollController.position.pixels / max).clamp(0.0, 1.0);
+    if (p >= 0.8 && !_markedRead) {
+      _markedRead = true;
+      _knowledge.updateProgress(
+        widget.book.id,
+        isRead: true,
+        progressPercent: 100,
+      );
+    }
     if ((p - _progress).abs() > 0.005) {
       setState(() => _progress = p);
     }
@@ -199,24 +209,20 @@ class _CinematicBookReaderScreenState extends State<CinematicBookReaderScreen>
 
   Future<void> _toggleFavorite() async {
     HapticFeedback.lightImpact();
-    final prefs = await SharedPreferences.getInstance();
-    final favs = prefs.getStringList(_favsKey) ?? <String>[];
-    final bookId = widget.book.id;
-    final newState = !favs.contains(bookId);
+    final newState = !_isFavorite;
     if (newState) {
-      favs.add(bookId);
+      await _knowledge.addFavorite(widget.book.id);
     } else {
-      favs.remove(bookId);
+      await _knowledge.removeFavorite(widget.book.id);
     }
-    await prefs.setStringList(_favsKey, favs);
     if (!mounted) return;
     setState(() => _isFavorite = newState);
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
         content: Text(
           newState
-              ? 'Zu deinen Favoriten hinzugefügt'
-              : 'Aus Favoriten entfernt',
+              ? 'Gespeichert'
+              : 'Nicht mehr gespeichert',
         ),
         backgroundColor: _palette.primary.withValues(alpha: 0.9),
         behavior: SnackBarBehavior.floating,

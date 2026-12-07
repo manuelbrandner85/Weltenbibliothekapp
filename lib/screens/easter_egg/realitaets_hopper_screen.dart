@@ -1037,7 +1037,7 @@ class _ResultView extends StatelessWidget {
           FadeTransition(
             opacity: fade,
             child: Text(
-              info.name.toUpperCase(),
+              info.name,
               textAlign: TextAlign.center,
               style: GoogleFonts.inter(
                 color: info.color,
