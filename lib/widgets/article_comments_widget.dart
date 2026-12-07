@@ -95,7 +95,7 @@ class _ArticleCommentsWidgetState extends State<ArticleCommentsWidget> {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(
-            content: Text('✅ Kommentar hinzugefügt'),
+            content: Text('Kommentar hinzugefügt'),
             backgroundColor: Colors.green,
             duration: Duration(seconds: 2),
           ),

@@ -250,7 +250,7 @@ class WBTurntableStage extends StatelessWidget {
             'Zum Drehen wischen',
             style: TextStyle(
               fontSize: 12,
-              letterSpacing: 1.2,
+              letterSpacing: 0,
               color: Colors.white.withValues(alpha: 0.45),
             ),
           ),

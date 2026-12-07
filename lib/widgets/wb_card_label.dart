@@ -1,6 +1,4 @@
-/// Unified micro-label for cards (e.g. "TAGESKARTE", "TOP ARTIKEL",
-/// "KERN-TOOL"). Single source of truth so category labels share one weight
-/// and letter-spacing across all worlds (Feature A3).
+/// Small label above the title of a card.
 library;
 
 import 'package:flutter/material.dart';
@@ -14,12 +12,11 @@ class WbCardLabel extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Text(
-      text.toUpperCase(),
+      text,
       style: TextStyle(
         color: color,
-        fontSize: 10,
-        fontWeight: FontWeight.w700,
-        letterSpacing: 1.4,
+        fontSize: 13,
+        fontWeight: FontWeight.w500,
       ),
     );
   }

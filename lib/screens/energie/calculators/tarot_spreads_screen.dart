@@ -319,11 +319,11 @@ class _SpreadViewState extends State<_SpreadView> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(pos.toUpperCase(),
+                    Text(pos,
                         style: TextStyle(
                             color: const Color(0xFFA982E9),
                             fontSize: 10,
-                            letterSpacing: 2,
+                            letterSpacing: 0,
                             fontWeight: FontWeight.bold)),
                     const SizedBox(height: 2),
                     Text('${c.number}. ${c.name}',

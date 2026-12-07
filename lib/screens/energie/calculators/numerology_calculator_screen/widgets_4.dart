@@ -84,7 +84,7 @@ extension _Widgets4 on _NumerologyCalculatorScreenState {
                           borderRadius: BorderRadius.circular(12),
                         ),
                         child: const Text(
-                          'AKTUELL',
+                          'Aktuell',
                           style: TextStyle(
                             fontSize: 10,
                             fontWeight: FontWeight.bold,

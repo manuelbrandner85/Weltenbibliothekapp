@@ -75,7 +75,7 @@ String _labelFor(_Category c) {
     case _Category.natur:
       return 'Natur';
     case _Category.raetselhaft:
-      return 'Raetselhaft';
+      return 'Rätselhaft';
   }
 }
 
@@ -96,7 +96,7 @@ const List<_MysticPlace> _kPlaces = <_MysticPlace>[
     name: 'Externsteine',
     region: 'Deutschland',
     description:
-        'Heiliger Sandsteinfels der Germanen mit praezisem Sonnenwend-Loch',
+        'Heiliger Sandsteinfels der Germanen mit präzisem Sonnenwend-Loch',
     lat: 51.8689,
     lng: 8.9181,
     category: _Category.heilig,
@@ -105,7 +105,7 @@ const List<_MysticPlace> _kPlaces = <_MysticPlace>[
     emoji: '🏔️',
     name: 'Glastonbury Tor',
     region: 'England',
-    description: 'Huegel des Avalon-Mythos, Schnittpunkt von Ley-Linien',
+    description: 'Hügel des Avalon-Mythos, Schnittpunkt von Ley-Linien',
     lat: 51.1442,
     lng: -2.6989,
     category: _Category.heilig,
@@ -114,7 +114,7 @@ const List<_MysticPlace> _kPlaces = <_MysticPlace>[
     emoji: '⛰️',
     name: 'Mt Kailash',
     region: 'Tibet',
-    description: 'Heiligster Berg der Welt fuer 4 Religionen - nie bestiegen',
+    description: 'Heiligster Berg der Welt für 4 Religionen - nie bestiegen',
     lat: 31.0668,
     lng: 81.3119,
     category: _Category.heilig,
@@ -133,7 +133,7 @@ const List<_MysticPlace> _kPlaces = <_MysticPlace>[
     name: 'Uluru',
     region: 'Australien',
     description:
-        'Heiliger Monolith der Aborigines, aendert die Farbe mit der Sonne',
+        'Heiliger Monolith der Aborigines, ändert die Farbe mit der Sonne',
     lat: -25.3444,
     lng: 131.0369,
     category: _Category.heilig,
@@ -145,7 +145,7 @@ const List<_MysticPlace> _kPlaces = <_MysticPlace>[
     name: 'Pyramiden von Gizeh',
     region: 'Aegypten',
     description:
-        '2.3 Mio Steinbloecke ueber 2.5t - Bautechnik bis heute Raetsel',
+        '2.3 Mio Steinblöcke über 2.5t - Bautechnik bis heute Rätsel',
     lat: 29.9792,
     lng: 31.1342,
     category: _Category.antik,
@@ -154,7 +154,7 @@ const List<_MysticPlace> _kPlaces = <_MysticPlace>[
     emoji: '🏯',
     name: 'Machu Picchu',
     region: 'Peru',
-    description: 'Inka-Stadt 2400m hoch, ohne Moertel gebaut, erdbebensicher',
+    description: 'Inka-Stadt 2400m hoch, ohne Mörtel gebaut, erdbebensicher',
     lat: -13.1631,
     lng: -72.5450,
     category: _Category.antik,
@@ -171,10 +171,10 @@ const List<_MysticPlace> _kPlaces = <_MysticPlace>[
   ),
   _MysticPlace(
     emoji: '🗿',
-    name: 'Goebekli Tepe',
-    region: 'Tuerkei',
+    name: 'Göbekli Tepe',
+    region: 'Türkei',
     description:
-        'Aeltester Tempel der Welt, 11.500 Jahre - aelter als Ackerbau',
+        'Ältester Tempel der Welt, 11.500 Jahre - älter als Ackerbau',
     lat: 37.2231,
     lng: 38.9224,
     category: _Category.antik,
@@ -192,7 +192,7 @@ const List<_MysticPlace> _kPlaces = <_MysticPlace>[
     emoji: '🛕',
     name: 'Angkor Wat',
     region: 'Kambodscha',
-    description: 'Groesster religioeser Bau der Welt, exakte Stern-Ausrichtung',
+    description: 'Größter religiöser Bau der Welt, exakte Stern-Ausrichtung',
     lat: 13.4125,
     lng: 103.8670,
     category: _Category.antik,
@@ -203,7 +203,7 @@ const List<_MysticPlace> _kPlaces = <_MysticPlace>[
     emoji: '🛸',
     name: 'Nazca-Linien',
     region: 'Peru',
-    description: 'Geoglyphen nur aus der Luft erkennbar - von wem fuer wen?',
+    description: 'Geoglyphen nur aus der Luft erkennbar - von wem für wen?',
     lat: -14.7390,
     lng: -75.1300,
     category: _Category.natur,
@@ -212,14 +212,14 @@ const List<_MysticPlace> _kPlaces = <_MysticPlace>[
     emoji: '🪞',
     name: 'Salar de Uyuni',
     region: 'Bolivien',
-    description: 'Groesster Spiegel der Welt - Himmel zu Erde',
+    description: 'Größter Spiegel der Welt - Himmel zu Erde',
     lat: -20.1338,
     lng: -67.4891,
     category: _Category.natur,
   ),
   _MysticPlace(
     emoji: '🕳️',
-    name: 'Lichi Lava-Hoehlen',
+    name: 'Lichi Lava-Höhlen',
     region: 'Island',
     description: 'Tief im Erdinneren, Geothermal-Tunnel',
     lat: 64.1466,
@@ -239,7 +239,7 @@ const List<_MysticPlace> _kPlaces = <_MysticPlace>[
     emoji: '🏰',
     name: 'Bran Castle (Dracula)',
     region: 'Rumaenien',
-    description: 'Bram Stokers Vorlage thront ueber den Karpaten',
+    description: 'Bram Stokers Vorlage thront über den Karpaten',
     lat: 45.5149,
     lng: 25.3674,
     category: _Category.natur,
@@ -248,7 +248,7 @@ const List<_MysticPlace> _kPlaces = <_MysticPlace>[
     emoji: '💧',
     name: 'Plitvicka Jezera',
     region: 'Kroatien',
-    description: '16 Seen kaskadieren uebereinander in tuerkisem Wasser',
+    description: '16 Seen kaskadieren übereinander in türkisem Wasser',
     lat: 44.8654,
     lng: 15.5820,
     category: _Category.natur,
@@ -279,7 +279,7 @@ const List<_MysticPlace> _kPlaces = <_MysticPlace>[
     name: 'Yonaguni Monument',
     region: 'Japan',
     description:
-        'Versunkene Stein-Strukturen, moeglicherweise 10.000 Jahre alt',
+        'Versunkene Stein-Strukturen, möglicherweise 10.000 Jahre alt',
     lat: 24.4338,
     lng: 123.0117,
     category: _Category.raetselhaft,
@@ -297,7 +297,7 @@ const List<_MysticPlace> _kPlaces = <_MysticPlace>[
     emoji: '🪨',
     name: 'Carnac-Steine',
     region: 'Frankreich',
-    description: '3000 Megalithen in geraden Reihen, aelter als Stonehenge',
+    description: '3000 Megalithen in geraden Reihen, älter als Stonehenge',
     lat: 47.5827,
     lng: -3.0760,
     category: _Category.raetselhaft,
@@ -595,7 +595,7 @@ class _GeheimeKarteScreenState extends State<GeheimeKarteScreen>
           color: _kNaturColor,
           category: _Category.natur),
       _buildChip(
-          label: 'Raetselhaft',
+          label: 'Rätselhaft',
           color: _kRaetselColor,
           category: _Category.raetselhaft),
     ];

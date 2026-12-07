@@ -33,11 +33,11 @@ class DocumentsCard extends StatelessWidget {
               const Icon(Icons.folder_open, color: Color(0xFFFFB74D), size: 18),
               const SizedBox(width: 8),
               const Text(
-                'DOKUMENT-ARCHIV',
+                'Dokument-Archiv',
                 style: TextStyle(
                   color: Colors.white70,
                   fontSize: 11,
-                  letterSpacing: 2,
+                  letterSpacing: 0,
                   fontWeight: FontWeight.bold,
                 ),
               ),

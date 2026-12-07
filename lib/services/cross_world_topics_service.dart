@@ -81,14 +81,14 @@ class CrossWorldTopicsService {
       id: 'fallback-mond',
       slug: 'mond',
       title: 'Der Mond',
-      subtitle: 'Ein Himmelskoerper -- vier Perspektiven',
+      subtitle: 'Ein Himmelskörper -- vier Perspektiven',
       emoji: '🌙',
       sortOrder: 10,
       lenses: {
         'materie': 'Apollo-Missionen und offene Fragen zur Mondlandung.',
         'energie': 'Mondkalender, Mondphasen und ihr Einfluss auf Rhythmen.',
         'vorhang': 'Verborgene Mond-Symbolik in Logos, Wappen und Kulten.',
-        'ursprung': 'Schoepfungsmythen: der Mond als Urgottheit und Zeitgeber.',
+        'ursprung': 'Schöpfungsmythen: der Mond als Urgottheit und Zeitgeber.',
       },
     ),
   ];

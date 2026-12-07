@@ -70,7 +70,7 @@ class _BodyScanToolScreenState extends State<BodyScanToolScreen>
       appBar: AppBar(
         flexibleSpace: const WBAppBarWall(world: WBWorld.energie),
         backgroundColor: Colors.white.withValues(alpha: 0.05),
-        title: const Text('🧘 Körperscan',
+        title: const Text('Körperscan',
             style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
         iconTheme: const IconThemeData(color: Colors.white),
         bottom: TabBar(
@@ -448,7 +448,7 @@ class _ScanTabState extends State<_ScanTab> {
                   ),
                 ),
                 const SizedBox(height: 16),
-                const Text('🔮 Dein Ergebnis',
+                const Text('Dein Ergebnis',
                     style: TextStyle(
                         color: Colors.white,
                         fontSize: 20,
@@ -562,7 +562,7 @@ class _ScanTabState extends State<_ScanTab> {
                               });
                               ScaffoldMessenger.of(sheetCtx2).showSnackBar(
                                   const SnackBar(
-                                      content: Text('✅ Ergebnis gespeichert')));
+                                      content: Text('Ergebnis gespeichert')));
                             } catch (e) {
                               if (!sheetCtx2.mounted) return;
                               setSheet(() => saving = false);
@@ -1076,17 +1076,17 @@ class _InfoTab extends StatelessWidget {
                     label: 'Thema', value: c['theme'] as String, color: color),
                 const SizedBox(height: 8),
                 _InfoBlock(
-                    title: '✨ Im Gleichgewicht',
+                    title: 'Im Gleichgewicht',
                     text: c['balance'] as String,
                     color: color),
                 const SizedBox(height: 8),
                 _InfoBlock(
-                    title: '⚠️ Bei Blockade',
+                    title: 'Bei Blockade',
                     text: c['blockade'] as String,
                     color: Colors.orangeAccent),
                 const SizedBox(height: 8),
                 _InfoBlock(
-                    title: '🌱 Heilpraxis',
+                    title: 'Heilpraxis',
                     text: c['heal'] as String,
                     color: Colors.lightGreenAccent),
               ],

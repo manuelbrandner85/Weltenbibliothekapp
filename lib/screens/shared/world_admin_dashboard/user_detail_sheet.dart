@@ -291,7 +291,7 @@ class _UserDetailSheetState extends State<_UserDetailSheet> {
                 ),
                 icon: const Icon(Icons.devices_rounded,
                     color: Colors.amber, size: 16),
-                label: const Text('Verknuepfte Konten',
+                label: const Text('Verknüpfte Konten',
                     style: TextStyle(color: Colors.amber, fontSize: 12)),
                 onPressed: () => showLinkedAccountsSheet(
                   context,
@@ -304,7 +304,7 @@ class _UserDetailSheetState extends State<_UserDetailSheet> {
           ]),
           const SizedBox(height: 6),
           const Text(
-            'Jeder Klick wird im Audit-Log erfasst. Snapshot ist schreibgeschuetzt.',
+            'Jeder Klick wird im Audit-Log erfasst. Snapshot ist schreibgeschützt.',
             style: TextStyle(color: Colors.white38, fontSize: 10),
           ),
         ],

@@ -360,7 +360,7 @@ class _VoiceAffirmationScreenState extends State<VoiceAffirmationScreen> {
         mainAxisSize: MainAxisSize.min,
         children: [
           if (_recording)
-            Text('🔴 Aufnahme · ${_recordDuration.inSeconds}s / 60s',
+            Text('Aufnahme · ${_recordDuration.inSeconds}s / 60s',
                 style: const TextStyle(
                     color: Colors.redAccent,
                     fontSize: 13,

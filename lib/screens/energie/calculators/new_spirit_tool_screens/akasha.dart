@@ -19,7 +19,7 @@ class _AkashaChronicleJournalScreenState
       backgroundColor: Color(0xFF0A0A0A),
       appBar: WBGlassAppBar(
         world: WBWorld.energie,
-        title: '🌌 Akasha-Chronik Journal',
+        title: 'Akasha-Chronik Journal',
       ),
       body: Container(
         decoration: WBBoxDecoration(
@@ -296,7 +296,7 @@ class _AkashaEntryDialogState extends State<_AkashaEntryDialog> {
             if (_listening)
               const Padding(
                 padding: EdgeInsets.only(top: 6),
-                child: Text('🎙️ Höre zu… (Deutsch)',
+                child: Text('Höre zu… (Deutsch)',
                     style: TextStyle(color: Colors.redAccent, fontSize: 11)),
               ),
           ],

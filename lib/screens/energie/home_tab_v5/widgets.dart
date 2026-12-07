@@ -148,7 +148,7 @@ class _FeaturedArticleCard extends StatelessWidget {
                       ),
                       const SizedBox(width: 5),
                       Text(
-                        'TOP ARTIKEL',
+                        'Top Artikel',
                         style: TextStyle(
                           color: accent,
                           fontSize: 9,

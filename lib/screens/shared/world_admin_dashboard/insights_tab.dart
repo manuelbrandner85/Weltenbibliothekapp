@@ -325,7 +325,7 @@ class _GrowthSection extends StatelessWidget {
           iconColor: Colors.orangeAccent,
           title: '7-Tage-Retention',
           value: '${retention7d.toStringAsFixed(1)}%',
-          subtitle: 'Nutzer die nach 7 Tagen zurueckkamen',
+          subtitle: 'Nutzer die nach 7 Tagen zurückkamen',
           accent: accent,
         ),
       ],
@@ -368,7 +368,7 @@ class _HeatmapSection extends StatelessWidget {
           color: Colors.white.withValues(alpha: 0.04),
           borderRadius: BorderRadius.circular(12),
         ),
-        child: const Text('Keine Heatmap-Daten verfuegbar',
+        child: const Text('Keine Heatmap-Daten verfügbar',
             style: TextStyle(color: Colors.white38, fontSize: 12)),
       );
     }
@@ -459,7 +459,7 @@ class _WorldComparisonSection extends StatelessWidget {
   Widget build(BuildContext context) {
     final worlds = data['worlds'] as Map? ?? {};
     if (worlds.isEmpty) {
-      return _emptyCard('Keine Welten-Daten verfuegbar');
+      return _emptyCard('Keine Welten-Daten verfügbar');
     }
     return Column(
       children: worlds.entries.map((entry) {
@@ -584,7 +584,7 @@ class _TopContentSection extends StatelessWidget {
           decoration: WBBoxDecoration(
               color: Colors.white.withValues(alpha: 0.04),
               borderRadius: BorderRadius.circular(12)),
-          child: const Text('Noch keine Content-Statistiken verfuegbar',
+          child: const Text('Noch keine Content-Statistiken verfügbar',
               style: TextStyle(color: Colors.white38, fontSize: 12)),
         ),
     ]);

@@ -23,7 +23,7 @@ class NumerologyPdfService {
     List<String> affirmations = const [],
   }) async {
     final doc = pw.Document(
-      title: 'Numerologisches Seelenportraet',
+      title: 'Numerologisches Seelenporträt',
       author: 'Weltenbibliothek',
     );
 
@@ -43,7 +43,7 @@ class NumerologyPdfService {
             mainAxisAlignment: pw.MainAxisAlignment.spaceBetween,
             children: [
               pw.Text(
-                'Weltenbibliothek - Seelenportraet',
+                'Weltenbibliothek - Seelenporträt',
                 style: pw.TextStyle(
                   fontSize: 10,
                   color: purple,
@@ -144,7 +144,7 @@ class NumerologyPdfService {
                   ),
                   pw.SizedBox(height: 14),
                   pw.Text(
-                    'fuer ${profile.fullName}',
+                    'für ${profile.fullName}',
                     style: pw.TextStyle(fontSize: 16, color: purple),
                   ),
                   pw.SizedBox(height: 22),
@@ -202,7 +202,7 @@ class NumerologyPdfService {
           if (masterNumbers.isNotEmpty)
             _infoBox(
               title: 'Meisterzahlen',
-              body: 'Du traegst die Meisterzahlen ${masterNumbers.join(", ")} '
+              body: 'Du trägst die Meisterzahlen ${masterNumbers.join(", ")} '
                   '- besondere spirituelle Aufgaben.',
               accent: gold,
               dark: dark,
@@ -212,7 +212,7 @@ class NumerologyPdfService {
             _infoBox(
               title: 'Karma-Zahlen',
               body: 'Karma-Zahlen ${karmaNumbers.join(", ")} - Lektionen aus '
-                  'frueheren Leben warten auf Integration.',
+                  'früheren Leben warten auf Integration.',
               accent: purple,
               dark: dark,
             ),
@@ -234,7 +234,7 @@ class NumerologyPdfService {
                   fontSize: 20, fontWeight: pw.FontWeight.bold, color: dark)),
           pw.SizedBox(height: 14),
           _infoBox(
-            title: 'Persoenliches Jahr: $personalYear',
+            title: 'Persönliches Jahr: $personalYear',
             body: 'Dein aktuelles Jahr im 9-Jahres-Zyklus. '
                 'Die Themen entfalten sich rund um diese Schwingung.',
             accent: purple,
@@ -318,7 +318,7 @@ class NumerologyPdfService {
           if (dominant.isNotEmpty) ...[
             pw.SizedBox(height: 16),
             _infoBox(
-              title: 'Deine Staerken (dominante Zahlen)',
+              title: 'Deine Stärken (dominante Zahlen)',
               body: dominant.map((n) => 'Zahl $n').join(', '),
               accent: gold,
               dark: dark,
@@ -355,7 +355,7 @@ class NumerologyPdfService {
                   fontSize: 20, fontWeight: pw.FontWeight.bold, color: dark)),
           pw.SizedBox(height: 6),
           pw.Text(
-            'Die Bruecke zwischen zwei Kernzahlen zeigt, welche Energie '
+            'Die Brücke zwischen zwei Kernzahlen zeigt, welche Energie '
             'sie verbindet.',
             style: pw.TextStyle(fontSize: 11, color: dark),
           ),
@@ -363,7 +363,7 @@ class NumerologyPdfService {
           ...bridgeNumbers.map(
             (b) => _infoBox(
               title:
-                  '${b['labelA']} (${b['numberA']}) <-> ${b['labelB']} (${b['numberB']})  ·  Bruecke ${b['bridge']}',
+                  '${b['labelA']} (${b['numberA']}) <-> ${b['labelB']} (${b['numberB']})  ·  Brücke ${b['bridge']}',
               body: (b['interpretation'] as String?) ?? '',
               accent: purple,
               dark: dark,
@@ -383,7 +383,7 @@ class NumerologyPdfService {
           footer: pageFooter,
           build: (ctx) => [
             pw.SizedBox(height: 12),
-            pw.Text('Affirmationen fuer Lebenszahl $lifePath',
+            pw.Text('Affirmationen für Lebenszahl $lifePath',
                 style: pw.TextStyle(
                     fontSize: 20, fontWeight: pw.FontWeight.bold, color: dark)),
             pw.SizedBox(height: 14),

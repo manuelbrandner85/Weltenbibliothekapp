@@ -54,12 +54,12 @@ class _DocumentArchiveScreenState extends State<DocumentArchiveScreen>
       appBar: AppBar(
         flexibleSpace: const WBAppBarWall(),
         backgroundColor: _surface,
-        title: const Text('DOKUMENTEN-ARCHIV',
+        title: const Text('Dokumenten-Archiv',
             style: TextStyle(
                 color: Colors.white,
                 fontSize: 16,
                 fontWeight: FontWeight.bold,
-                letterSpacing: 2)),
+                letterSpacing: 0)),
         iconTheme: const IconThemeData(color: _accent),
         bottom: TabBar(
           controller: _tab,
@@ -67,11 +67,11 @@ class _DocumentArchiveScreenState extends State<DocumentArchiveScreen>
           labelColor: Colors.white,
           unselectedLabelColor: Colors.white60,
           labelStyle: const TextStyle(
-              fontSize: 12, fontWeight: FontWeight.bold, letterSpacing: 1),
+              fontSize: 12, fontWeight: FontWeight.bold, letterSpacing: 0),
           tabs: const [
-            Tab(text: 'ARCHIV'),
-            Tab(text: 'NEU LADEN'),
-            Tab(text: 'QUELLEN'),
+            Tab(text: 'Archiv'),
+            Tab(text: 'Neu laden'),
+            Tab(text: 'Quellen'),
           ],
         ),
       ),
@@ -160,7 +160,7 @@ class _ArchiveTabState extends State<_ArchiveTab> {
             onChanged: _onSearch,
             style: const TextStyle(color: Colors.white, fontSize: 14),
             decoration: InputDecoration(
-              hintText: 'Volltextsuche ueber Dokumente ...',
+              hintText: 'Volltextsuche über Dokumente ...',
               hintStyle: TextStyle(
                   color: Colors.white.withValues(alpha: 0.4), fontSize: 13),
               prefixIcon:
@@ -425,7 +425,7 @@ class _UploadTabState extends State<_UploadTab> {
   }
 
   Future<void> _pickFile() async {
-    setState(() => _status = 'Datei waehlen ...');
+    setState(() => _status = 'Datei wählen ...');
     try {
       final result = await FilePicker.platform.pickFiles(
         type: FileType.custom,
@@ -518,7 +518,7 @@ class _UploadTabState extends State<_UploadTab> {
     if (_extractedText == null || _extractedText!.isEmpty) return;
     setState(() {
       _translating = true;
-      _status = 'Uebersetzung ...';
+      _status = 'Übersetzung ...';
     });
     try {
       // Chunk because translator API has size limits.
@@ -539,12 +539,12 @@ class _UploadTabState extends State<_UploadTab> {
       setState(() {
         _translatedText = buf.toString();
         _translating = false;
-        _status = 'Uebersetzung fertig';
+        _status = 'Übersetzung fertig';
       });
     } catch (e) {
       setState(() {
         _translating = false;
-        _status = 'Uebersetzung fehlgeschlagen: ${wbErrorText(e)}';
+        _status = 'Übersetzung fehlgeschlagen: ${wbErrorText(e)}';
       });
     }
   }
@@ -686,7 +686,7 @@ class _UploadTabState extends State<_UploadTab> {
                         color: const Color(0xFFEB6965),
                         fontSize: 11,
                         fontWeight: FontWeight.bold,
-                        letterSpacing: 1)),
+                        letterSpacing: 0)),
                 const SizedBox(height: 8),
                 Text(
                   _extractedText!.length > 500
@@ -745,7 +745,7 @@ class _UploadTabState extends State<_UploadTab> {
                         color: const Color(0xFFEB6965),
                         fontSize: 11,
                         fontWeight: FontWeight.bold,
-                        letterSpacing: 1)),
+                        letterSpacing: 0)),
                 const SizedBox(height: 8),
                 Text(
                   _translatedText!.length > 500
@@ -822,7 +822,7 @@ class _SourcesTab extends StatelessWidget {
         icon: Icons.security),
     _PdfSource(
         title: 'Internet Archive Books',
-        description: 'Historische Dokumente und Buecher',
+        description: 'Historische Dokumente und Bücher',
         url: 'https://archive.org/details/texts',
         icon: Icons.library_books),
     _PdfSource(

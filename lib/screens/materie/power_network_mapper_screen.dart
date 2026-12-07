@@ -898,12 +898,12 @@ class _PowerNetworkMapperScreenState extends State<PowerNetworkMapperScreen>
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
                                   Text(
-                                    'POWER NETWORK MAPPER',
+                                    'Power Network Mapper',
                                     style: TextStyle(
                                       color: Colors.white,
                                       fontSize: 18,
                                       fontWeight: FontWeight.bold,
-                                      letterSpacing: 2,
+                                      letterSpacing: 0,
                                     ),
                                   ),
                                   SizedBox(height: 4),
@@ -933,7 +933,7 @@ class _PowerNetworkMapperScreenState extends State<PowerNetworkMapperScreen>
                                 borderRadius: BorderRadius.circular(6),
                               ),
                               child: Text(
-                                '${_allNodes.length} NODES',
+                                '${_allNodes.length} Nodes',
                                 style: const TextStyle(
                                   color: Colors.white,
                                   fontSize: 9,
@@ -1188,12 +1188,12 @@ class _PowerNetworkMapperScreenState extends State<PowerNetworkMapperScreen>
                             ),
                           ),
                           Text(
-                            node.type.toUpperCase(),
+                            node.type,
                             style: TextStyle(
                               color: node.color,
                               fontSize: 10,
                               fontWeight: FontWeight.bold,
-                              letterSpacing: 1,
+                              letterSpacing: 0,
                             ),
                           ),
                         ],
@@ -1228,7 +1228,7 @@ class _PowerNetworkMapperScreenState extends State<PowerNetworkMapperScreen>
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         const Text(
-                          'EINFLUSS',
+                          'Einfluss',
                           style: TextStyle(
                             color: Colors.white70,
                             fontSize: 10,
@@ -1267,7 +1267,7 @@ class _PowerNetworkMapperScreenState extends State<PowerNetworkMapperScreen>
                       Icon(Icons.link, color: node.color, size: 16),
                       const SizedBox(width: 8),
                       Text(
-                        'VERBINDUNGEN (${connections.length}):',
+                        'Verbindungen (${connections.length}):',
                         style: const TextStyle(
                           color: Colors.white70,
                           fontSize: 11,

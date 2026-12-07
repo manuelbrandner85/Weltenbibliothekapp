@@ -268,7 +268,7 @@ class _HumanDesignBodyGraphScreenState extends State<HumanDesignBodyGraphScreen>
                   color: Colors.white,
                   fontSize: 14,
                   fontWeight: FontWeight.w900,
-                  letterSpacing: 3)),
+                  letterSpacing: 0)),
         ),
         actions: [
           if (_hd != null)
@@ -329,11 +329,11 @@ class _HumanDesignBodyGraphScreenState extends State<HumanDesignBodyGraphScreen>
           ),
           child:
               Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            const Text('GEBURTSZEITPUNKT',
+            const Text('Geburtszeitpunkt',
                 style: TextStyle(
                     color: _gold,
                     fontSize: 10,
-                    letterSpacing: 3,
+                    letterSpacing: 0,
                     fontWeight: FontWeight.w700)),
             const SizedBox(height: 10),
             GestureDetector(
@@ -390,9 +390,9 @@ class _HumanDesignBodyGraphScreenState extends State<HumanDesignBodyGraphScreen>
               child: ElevatedButton.icon(
                 onPressed: _compute,
                 icon: const Icon(Icons.auto_awesome_rounded, size: 16),
-                label: const Text('BODY-GRAPH BERECHNEN',
+                label: const Text('Body-Graph berechnen',
                     style: TextStyle(
-                        fontWeight: FontWeight.bold, letterSpacing: 1.5)),
+                        fontWeight: FontWeight.bold, letterSpacing: 0)),
                 style: ElevatedButton.styleFrom(
                   backgroundColor: _primary,
                   foregroundColor: Colors.white,
@@ -452,13 +452,13 @@ class _HumanDesignBodyGraphScreenState extends State<HumanDesignBodyGraphScreen>
               shaderCallback: (r) =>
                   const LinearGradient(colors: [_gold, _primary])
                       .createShader(r),
-              child: Text(_typeLabel.toUpperCase(),
+              child: Text(_typeLabel,
                   textAlign: TextAlign.center,
                   style: const TextStyle(
                       color: Colors.white,
                       fontSize: 22,
                       fontWeight: FontWeight.w900,
-                      letterSpacing: 3)),
+                      letterSpacing: 0)),
             ),
             const SizedBox(height: 6),
             Wrap(
@@ -530,11 +530,11 @@ class _HumanDesignBodyGraphScreenState extends State<HumanDesignBodyGraphScreen>
             border: Border.all(color: Colors.white.withValues(alpha: 0.06)),
           ),
           child: Column(children: [
-            const Text('BODY-GRAPH · 9 ZENTREN',
+            const Text('Body-Graph · 9 Zentren',
                 style: TextStyle(
                     color: _gold,
                     fontSize: 10,
-                    letterSpacing: 2,
+                    letterSpacing: 0,
                     fontWeight: FontWeight.w700)),
             const SizedBox(height: 10),
             AspectRatio(
@@ -592,11 +592,11 @@ class _HumanDesignBodyGraphScreenState extends State<HumanDesignBodyGraphScreen>
           ),
           child:
               Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            const Text('DEINE DEFINITION',
+            const Text('Deine Definition',
                 style: TextStyle(
                     color: _gold,
                     fontSize: 10,
-                    letterSpacing: 2,
+                    letterSpacing: 0,
                     fontWeight: FontWeight.w700)),
             const SizedBox(height: 8),
             _detailRow('Definierte Zentren',
@@ -619,7 +619,7 @@ class _HumanDesignBodyGraphScreenState extends State<HumanDesignBodyGraphScreen>
     return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
       Text(label,
           style: const TextStyle(
-              color: Colors.white60, fontSize: 10, letterSpacing: 1.5)),
+              color: Colors.white60, fontSize: 10, letterSpacing: 0)),
       const SizedBox(height: 2),
       Text(str.isEmpty ? '—' : str,
           style:
@@ -1047,7 +1047,7 @@ class _CenterInfoSheet extends StatelessWidget {
                           color: statusColor,
                           fontSize: 10,
                           fontWeight: FontWeight.w800,
-                          letterSpacing: 1.5)),
+                          letterSpacing: 0)),
                 ),
               ]),
               const SizedBox(height: 14),

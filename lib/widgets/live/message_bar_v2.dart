@@ -536,11 +536,11 @@ class _PlusSheet extends StatelessWidget {
               ),
               const SizedBox(height: 14),
               Text(
-                'ANHANG & AKTIONEN',
+                'Anhang & Aktionen',
                 style: TextStyle(
                   color: tokens.primary.withOpacity(0.95),
                   fontSize: 11,
-                  letterSpacing: 2.0,
+                  letterSpacing: 0,
                   fontWeight: FontWeight.w700,
                 ),
               ),
@@ -549,7 +549,7 @@ class _PlusSheet extends StatelessWidget {
                 const Padding(
                   padding: EdgeInsets.symmetric(vertical: 24),
                   child: Text(
-                    'Keine Aktionen verfuegbar',
+                    'Keine Aktionen verfügbar',
                     style: TextStyle(color: Colors.white54),
                   ),
                 )
@@ -684,7 +684,7 @@ class _SmartReplyRow extends StatelessWidget {
           ),
           if (onDismiss != null)
             IconButton(
-              tooltip: 'Vorschlaege ausblenden',
+              tooltip: 'Vorschläge ausblenden',
               iconSize: 18,
               padding: EdgeInsets.zero,
               constraints: const BoxConstraints.tightFor(width: 32, height: 32),

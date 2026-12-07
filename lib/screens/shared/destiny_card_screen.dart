@@ -188,12 +188,12 @@ class _DestinyCardScreenState extends State<DestinyCardScreen>
                 ),
                 const SizedBox(height: 16),
                 Text(
-                  'SCHICKSAL',
+                  'Schicksal',
                   style: TextStyle(
                     color: const Color(0xFFFFD700).withValues(alpha: 0.7),
                     fontSize: 16,
                     fontWeight: FontWeight.w900,
-                    letterSpacing: 4,
+                    letterSpacing: 0,
                   ),
                 ),
                 const SizedBox(height: 4),

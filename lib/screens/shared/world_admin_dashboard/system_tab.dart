@@ -221,7 +221,7 @@ class _SystemTabState extends State<_SystemTab> {
     messenger.showSnackBar(SnackBar(
       content: Text(total > 0
           ? '✅ $total neue Profile synchronisiert (Auth: $totalInserted, Legacy: $legacySynced)'
-          : '✅ Alle Profile sind aktuell ($totalAuthSeen Auth-User geprueft)'),
+          : '✅ Alle Profile sind aktuell ($totalAuthSeen Auth-User geprüft)'),
       duration: const Duration(seconds: 3),
     ));
   }
@@ -275,7 +275,7 @@ class _SystemTabState extends State<_SystemTab> {
                     child: Text(
                       'Admin-Endpoint lieferte HTTP '
                       '${adminUsers['status']}. Probier "Reparieren" '
-                      'unten -- das laedt deine Rolle neu, leert den '
+                      'unten -- das lädt deine Rolle neu, leert den '
                       'Cache und versucht es nochmal.',
                       style: const TextStyle(
                           color: Colors.orangeAccent, fontSize: 12),
@@ -479,8 +479,8 @@ class _SystemTabState extends State<_SystemTab> {
                     color: _latencyColor(avgLatency),
                     onTap: () => _explainMetric(
                         'Ø Latenz',
-                        'Durchschnittliche Antwortzeit aller ueberwachten '
-                            'Dienste. Unter 300 ms = sehr gut, ueber 800 ms '
+                        'Durchschnittliche Antwortzeit aller überwachten '
+                            'Dienste. Unter 300 ms = sehr gut, über 800 ms '
                             '= langsam.'))),
             const SizedBox(width: 10),
             Expanded(
@@ -503,7 +503,7 @@ class _SystemTabState extends State<_SystemTab> {
                     onTap: () => _explainMetric(
                         'Uptime',
                         'Anteil der erfolgreichen Health-Checks seit App-'
-                            'Start. Ueber 95 % = stabil.'))),
+                            'Start. Über 95 % = stabil.'))),
           ]),
 
           const SizedBox(height: 20),
@@ -629,8 +629,8 @@ class _SystemTabState extends State<_SystemTab> {
           const SizedBox(height: 6),
           const Text(
             'Sync = fehlende Profile aus auth.users nachziehen. '
-            'Diagnose = Worker-Erreichbarkeit + HMAC pruefen. '
-            'Reparatur = Cache leeren + Rolle neu aufloesen.',
+            'Diagnose = Worker-Erreichbarkeit + HMAC prüfen. '
+            'Reparatur = Cache leeren + Rolle neu auflösen.',
             style: TextStyle(color: Colors.white38, fontSize: 11),
           ),
 
@@ -651,7 +651,7 @@ class _SystemTabState extends State<_SystemTab> {
                   'Fehler beim Laden. Zum Aktualisieren nach unten ziehen.')
             else if (_appConfigRows!.isEmpty)
               _EmptyHint(
-                  'Keine app_config-Eintraege gefunden.\nTabelle evtl. leer.')
+                  'Keine app_config-Einträge gefunden.\nTabelle evtl. leer.')
             else
               ..._appConfigRows!.map((row) {
                 final platform = row['platform'] as String? ?? '?';

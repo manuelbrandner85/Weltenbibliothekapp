@@ -148,12 +148,12 @@ class _DailyChallengesScreenState extends State<DailyChallengesScreen>
               Icon(Icons.emoji_events, color: Colors.amber, size: 32),
               SizedBox(width: 12),
               Text(
-                'HEUTE',
+                'Heute',
                 style: TextStyle(
                   color: Colors.white,
                   fontSize: 24,
                   fontWeight: FontWeight.bold,
-                  letterSpacing: 2,
+                  letterSpacing: 0,
                 ),
               ),
             ],

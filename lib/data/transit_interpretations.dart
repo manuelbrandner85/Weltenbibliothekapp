@@ -44,13 +44,13 @@ const Map<String, TransitInterpretation> transitInterpretations = {
   // Mond
   'moon-conj-moon': TransitInterpretation(
       'Mond Konjunktion Mond',
-      'Emotionaler Reset (Lunar Return). Spuere nach innen, was wirklich nährt. '
+      'Emotionaler Reset (Lunar Return). Spüre nach innen, was wirklich nährt. '
           'Setze einen Wunsch für den nächsten Monatszyklus.',
       'transform'),
   'moon-trine-venus': TransitInterpretation(
       'Mond Trigon Venus',
       'Herz und Ästhetik im Fluss. Wunderschöner Tag für Liebe, Genuss, '
-          'Kreativitaet.',
+          'Kreativität.',
       'harmonic'),
   'moon-square-mars': TransitInterpretation(
       'Mond Quadrat Mars',
@@ -78,7 +78,7 @@ const Map<String, TransitInterpretation> transitInterpretations = {
   'venus-conj-venus': TransitInterpretation(
       'Venus Konjunktion Venus',
       'Venus-Return: Liebes- und Werte-Check. Was ist dir heute wertvoll? '
-          'Schönheit und Beziehungen rueken in den Fokus.',
+          'Schönheit und Beziehungen rücken in den Fokus.',
       'transform'),
   'venus-trine-mars': TransitInterpretation(
       'Venus Trigon Mars',

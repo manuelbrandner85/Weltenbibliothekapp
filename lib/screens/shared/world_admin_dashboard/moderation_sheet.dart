@@ -96,7 +96,7 @@ class _ModerationSheetState extends State<_ModerationSheet> {
               children: [
                 for (final s in const [
                   ('open', 'Offen'),
-                  ('reviewing', 'In Pruefung'),
+                  ('reviewing', 'In Prüfung'),
                   ('resolved', 'Erledigt'),
                   ('dismissed', 'Verworfen'),
                   ('all', 'Alle'),

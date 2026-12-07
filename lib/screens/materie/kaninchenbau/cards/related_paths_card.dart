@@ -31,11 +31,11 @@ class RelatedPathsCard extends StatelessWidget {
               const Text('🐰', style: TextStyle(fontSize: 18)),
               const SizedBox(width: 8),
               const Text(
-                'TIEFER GRABEN',
+                'Tiefer graben',
                 style: TextStyle(
                   color: Colors.white70,
                   fontSize: 11,
-                  letterSpacing: 2,
+                  letterSpacing: 0,
                   fontWeight: FontWeight.bold,
                 ),
               ),

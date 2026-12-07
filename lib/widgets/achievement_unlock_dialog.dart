@@ -201,12 +201,12 @@ class _AchievementUnlockDialogState extends State<AchievementUnlockDialog>
                             ),
                             const SizedBox(width: 8),
                             Text(
-                              'ACHIEVEMENT FREIGESCHALTET',
+                              'Achievement freigeschaltet',
                               style: TextStyle(
                                 color: rarityColor,
                                 fontSize: 12,
                                 fontWeight: FontWeight.bold,
-                                letterSpacing: 1.5,
+                                letterSpacing: 0,
                               ),
                             ),
                             const SizedBox(width: 8),
@@ -281,7 +281,7 @@ class _AchievementUnlockDialogState extends State<AchievementUnlockDialog>
                             color: rarityColor,
                             fontSize: 12,
                             fontWeight: FontWeight.bold,
-                            letterSpacing: 1.2,
+                            letterSpacing: 0,
                           ),
                         ),
                       ),
@@ -350,11 +350,11 @@ class _AchievementUnlockDialogState extends State<AchievementUnlockDialog>
                             ),
                           ),
                           child: const Text(
-                            'WEITER',
+                            'Weiter',
                             style: TextStyle(
                               fontSize: 18,
                               fontWeight: FontWeight.bold,
-                              letterSpacing: 1.2,
+                              letterSpacing: 0,
                             ),
                           ),
                         ),

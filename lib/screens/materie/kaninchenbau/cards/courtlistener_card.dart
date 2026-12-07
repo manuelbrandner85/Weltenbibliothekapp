@@ -28,11 +28,11 @@ class CourtListenerCard extends StatelessWidget {
         Row(children: [
           const Icon(Icons.gavel, color: _accent, size: 18),
           const SizedBox(width: 8),
-          const Text('US-GERICHTSAKTEN',
+          const Text('US-Gerichtsakten',
               style: TextStyle(
                   color: Colors.white70,
                   fontSize: 11,
-                  letterSpacing: 2,
+                  letterSpacing: 0,
                   fontWeight: FontWeight.bold)),
           const Spacer(),
           if (items.isNotEmpty)

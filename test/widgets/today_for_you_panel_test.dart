@@ -24,9 +24,9 @@ void main() {
     ));
     await tester.pump(const Duration(seconds: 1));
     expect(tester.takeException(), isNull);
-    expect(find.text('MOND'), findsOneWidget);
+    expect(find.text('Mond'), findsOneWidget);
     expect(find.textContaining('HEUTE IN'), findsOneWidget);
-    await tester.tap(find.text('MOND'));
+    await tester.tap(find.text('Mond'));
     expect(opened, [1]);
   });
 }

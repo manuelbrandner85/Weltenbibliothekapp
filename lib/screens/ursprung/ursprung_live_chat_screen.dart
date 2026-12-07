@@ -60,7 +60,7 @@ class _UrsprungLiveChatScreenState extends State<UrsprungLiveChatScreen> {
   final Map<String, Map<String, dynamic>> _rooms = {
     'natur': {
       'name': '🌿 Natur & Naturgeister',
-      'description': 'Naturkraefte, Geister der Natur und Leben auf der Erde',
+      'description': 'Naturkräfte, Geister der Natur und Leben auf der Erde',
       'icon': '🌿',
     },
     'kosmos': {
@@ -72,13 +72,13 @@ class _UrsprungLiveChatScreenState extends State<UrsprungLiveChatScreen> {
     'urvolk': {
       'name': '🏛️ Ur-Kulturen & Ahnen',
       'description':
-          'Uraltes Wissen der Naturvoelker, Ahnenverbindung und Traditionen',
+          'Uraltes Wissen der Naturvölker, Ahnenverbindung und Traditionen',
       'icon': '🏛️',
     },
     'heilpflanzen': {
       'name': '🌱 Heilpflanzen & Natur-Medizin',
       'description':
-          'Pflanzenwissen, Kraeuterheilkunde und natuerliche Heilmethoden',
+          'Pflanzenwissen, Kräuterheilkunde und natürliche Heilmethoden',
       'icon': '🌱',
     },
     'tiergeister': {

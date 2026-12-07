@@ -70,7 +70,7 @@ class _CoachmarksDialog extends StatelessWidget {
     _CoachHint(
       icon: Icons.people,
       title: 'Community',
-      description: 'Live-Chat & Sprachraeume mit anderen.',
+      description: 'Live-Chat & Sprachräume mit anderen.',
     ),
     _CoachHint(
       icon: Icons.map,

@@ -54,7 +54,7 @@ class TelegramChannelsWidget extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        '📱 Telegram Kanäle',
+                        'Telegram Kanäle',
                         style: TextStyle(
                           fontSize: 20,
                           fontWeight: FontWeight.bold,

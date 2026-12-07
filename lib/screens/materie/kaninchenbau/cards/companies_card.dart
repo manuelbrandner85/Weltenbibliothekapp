@@ -31,11 +31,11 @@ class CompaniesCard extends StatelessWidget {
           Row(children: [
             const Icon(Icons.domain, color: _accent, size: 18),
             const SizedBox(width: 8),
-            const Text('FIRMEN-REGISTER',
+            const Text('Firmen-Register',
                 style: TextStyle(
                     color: Colors.white70,
                     fontSize: 11,
-                    letterSpacing: 2,
+                    letterSpacing: 0,
                     fontWeight: FontWeight.bold)),
             const Spacer(),
             if (companies.isNotEmpty)
@@ -166,7 +166,7 @@ class CompaniesCard extends StatelessWidget {
                 color: _accent,
                 fontSize: 8,
                 fontWeight: FontWeight.w800,
-                letterSpacing: 0.8)),
+                letterSpacing: 0)),
       );
 
   Widget _chip(String label, Color color) => Container(

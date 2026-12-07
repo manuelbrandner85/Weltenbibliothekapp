@@ -711,7 +711,7 @@ class _ManipulationAnalysisScreenState extends State<ManipulationAnalysisScreen>
                     color: Color(0xFFE91E63), size: 12),
                 SizedBox(width: 5),
                 Text(
-                  'LOGIK',
+                  'Logik',
                   style: TextStyle(
                     color: Color(0xFFE91E63),
                     fontSize: 10,

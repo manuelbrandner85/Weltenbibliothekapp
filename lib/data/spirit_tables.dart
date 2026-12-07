@@ -834,7 +834,7 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
         'shamanic':
             'Andere Welt, Heimat der Ahnen-Seelen. Meer-Tiere sind Krafttiere der Tiefe.',
         'germanic':
-            'Aegir\'s Reich. Im Meer zu schwimmen heißt, sich dem großen Schicksal zu überlassen.'
+            'Ägir\'s Reich. Im Meer zu schwimmen heißt, sich dem großen Schicksal zu überlassen.'
       },
       'sort_order': 11,
     },
@@ -1149,7 +1149,7 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
             'Bote der Sonne. Ein Adlertraum = Erinnerung an höhere Perspektive.',
         'shamanic':
             'Ober-Welt-Bote. Trägt Gebete zum Großen Geist. Adlerfeder = heiliger Gegenstand.',
-        'germanic': 'Hraesvelg — Windbringer, Adler am Yggdrasil. Weitsicht.'
+        'germanic': 'Hräsvelg — Windbringer, Adler am Yggdrasil. Weitsicht.'
       },
       'sort_order': 102,
     },

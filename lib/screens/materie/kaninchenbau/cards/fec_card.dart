@@ -27,11 +27,11 @@ class FecCard extends StatelessWidget {
         Row(children: [
           const Icon(Icons.how_to_reg, color: _accent, size: 18),
           const SizedBox(width: 8),
-          const Text('US-WAHLKAMPF-KANDIDATEN',
+          const Text('US-Wahlkampf-Kandidaten',
               style: TextStyle(
                   color: Colors.white70,
                   fontSize: 11,
-                  letterSpacing: 2,
+                  letterSpacing: 0,
                   fontWeight: FontWeight.bold)),
           const Spacer(),
           if (items.isNotEmpty)

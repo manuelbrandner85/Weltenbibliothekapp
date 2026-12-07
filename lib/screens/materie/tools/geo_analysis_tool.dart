@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import 'package:url_launcher/url_launcher.dart';
+import '../../../services/osint_history_service.dart';
 import '../../../config/api_config.dart';
 import '../../../theme/wb_cinematic_tokens.dart';
 import '../../../widgets/cinematic/wb_glass_app_bar.dart';
@@ -23,7 +24,10 @@ const _kMuted = Color(0xFFB0A0A0);
 const _kBorder = Color(0x33E53935);
 
 class GeoAnalysisTool extends StatefulWidget {
-  const GeoAnalysisTool({super.key});
+  const GeoAnalysisTool({super.key, this.query});
+
+  /// Searched at once when the tool opens.
+  final String? query;
 
   @override
   State<GeoAnalysisTool> createState() => _GeoAnalysisToolState();
@@ -36,6 +40,17 @@ class _GeoAnalysisToolState extends State<GeoAnalysisTool> {
   Map<String, dynamic>? _result;
 
   @override
+  void initState() {
+    super.initState();
+    if (widget.query != null) {
+      _queryCtrl.text = widget.query!;
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) _analyse();
+      });
+    }
+  }
+
+  @override
   void dispose() {
     _queryCtrl.dispose();
     super.dispose();
@@ -44,6 +59,7 @@ class _GeoAnalysisToolState extends State<GeoAnalysisTool> {
   Future<void> _analyse() async {
     final query = _queryCtrl.text.trim();
     if (query.isEmpty) return;
+    OsintHistoryService.instance.add('geo', query);
     setState(() {
       _loading = true;
       _error = null;
@@ -220,7 +236,7 @@ class _GeoAnalysisToolState extends State<GeoAnalysisTool> {
             ]),
           ),
           const OsintSourceBanner(
-            source: 'Geo-Koordinaten und Ortsinfos ueber den '
+            source: 'Geo-Koordinaten und Ortsinfos über den '
                 'Weltenbibliothek-Worker. Karten extern verlinkt.',
             accent: _kAccent,
             sources: [

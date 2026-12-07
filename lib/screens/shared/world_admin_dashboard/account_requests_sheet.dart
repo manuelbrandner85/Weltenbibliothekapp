@@ -80,7 +80,7 @@ class _AccountRequestsSheetState extends State<_AccountRequestsSheet> {
   String _typeLabel(String? t) => switch (t) {
         'reactivation' => '🔓 Reaktivierung',
         'appeal' => '⚖️ Einspruch',
-        'self_deletion' => '🗑️ Selbst-Loeschung',
+        'self_deletion' => '🗑️ Selbst-Löschung',
         _ => t ?? '?',
       };
 
@@ -111,7 +111,7 @@ class _AccountRequestsSheetState extends State<_AccountRequestsSheet> {
             Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                _tabChip('Antraege (${_requests.length})', 0),
+                _tabChip('Anträge (${_requests.length})', 0),
                 const SizedBox(width: 8),
                 _tabChip('Blacklist (${_blacklist.length})', 1),
               ],
@@ -143,7 +143,7 @@ class _AccountRequestsSheetState extends State<_AccountRequestsSheet> {
   Widget _buildRequests(ScrollController scroll) {
     if (_requests.isEmpty) {
       return const Center(
-        child: Text('Keine offenen Antraege.',
+        child: Text('Keine offenen Anträge.',
             style: TextStyle(color: Colors.white38)),
       );
     }

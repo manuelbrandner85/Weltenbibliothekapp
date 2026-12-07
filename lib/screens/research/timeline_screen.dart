@@ -128,12 +128,12 @@ class _ResearchTimelineScreenState extends State<ResearchTimelineScreen> {
               flexibleSpace: FlexibleSpaceBar(
                 titlePadding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
                 title: const Text(
-                  'RESEARCH-TIMELINE',
+                  'Research-Timeline',
                   style: TextStyle(
                     color: const Color(0xFFEB6965),
                     fontSize: 16,
                     fontWeight: FontWeight.bold,
-                    letterSpacing: 2.5,
+                    letterSpacing: 0,
                   ),
                 ),
               ),
@@ -391,7 +391,7 @@ class _ResearchTimelineScreenState extends State<ResearchTimelineScreen> {
               color: c.withValues(alpha: 0.85),
               fontSize: 9,
               fontWeight: FontWeight.bold,
-              letterSpacing: 0.8)),
+              letterSpacing: 0)),
     );
   }
 

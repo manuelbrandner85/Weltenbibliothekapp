@@ -27,11 +27,11 @@ class EuCuriaCard extends StatelessWidget {
         Row(children: [
           const Icon(Icons.policy, color: _accent, size: 18),
           const SizedBox(width: 8),
-          const Text('EU-RECHTSPRECHUNG',
+          const Text('EU-Rechtsprechung',
               style: TextStyle(
                   color: Colors.white70,
                   fontSize: 11,
-                  letterSpacing: 2,
+                  letterSpacing: 0,
                   fontWeight: FontWeight.bold)),
           const Spacer(),
           if (items.isNotEmpty)

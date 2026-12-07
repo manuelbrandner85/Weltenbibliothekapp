@@ -341,11 +341,11 @@ class _IChingOracleScreenState extends State<IChingOracleScreen>
         titleWidget: ShaderMask(
           shaderCallback: (r) =>
               const LinearGradient(colors: [_gold, _accent]).createShader(r),
-          child: const Text('I-GING ORAKEL',
+          child: const Text('I-Ging Orakel',
               style: TextStyle(
                   fontSize: 17,
                   fontWeight: FontWeight.w800,
-                  letterSpacing: 3.2,
+                  letterSpacing: 0,
                   color: Colors.white)),
         ),
         actions: [
@@ -431,7 +431,7 @@ class _IChingOracleScreenState extends State<IChingOracleScreen>
                   color: Colors.white,
                   fontSize: 22,
                   fontWeight: FontWeight.w600,
-                  letterSpacing: 1.5)),
+                  letterSpacing: 0)),
           const SizedBox(height: 12),
           ClipRRect(
             borderRadius: BorderRadius.circular(16),
@@ -467,9 +467,9 @@ class _IChingOracleScreenState extends State<IChingOracleScreen>
             child: ElevatedButton.icon(
               onPressed: _throwAll,
               icon: const Text('🪙', style: TextStyle(fontSize: 20)),
-              label: const Text('MÜNZEN WERFEN · 6 LINIEN',
+              label: const Text('Münzen werfen · 6 Linien',
                   style: TextStyle(
-                      fontWeight: FontWeight.w800, letterSpacing: 1.8)),
+                      fontWeight: FontWeight.w800, letterSpacing: 0)),
               style: ElevatedButton.styleFrom(
                 backgroundColor: _accent,
                 foregroundColor: Colors.white,
@@ -495,11 +495,11 @@ class _IChingOracleScreenState extends State<IChingOracleScreen>
       child: Column(
         children: [
           const SizedBox(height: 20),
-          Text('LINIE ${_currentLine + 1} VON 6',
+          Text('Linie ${_currentLine + 1} von 6',
               style: TextStyle(
                   color: _gold,
                   fontSize: 12,
-                  letterSpacing: 3,
+                  letterSpacing: 0,
                   fontWeight: FontWeight.bold)),
           const SizedBox(height: 6),
           const Text('Münzen fallen…',
@@ -675,7 +675,7 @@ class _IChingOracleScreenState extends State<IChingOracleScreen>
                     style: TextStyle(
                         color: _gold,
                         fontSize: 11,
-                        letterSpacing: 2,
+                        letterSpacing: 0,
                         fontWeight: FontWeight.bold)),
               ),
             ),
@@ -695,11 +695,11 @@ class _IChingOracleScreenState extends State<IChingOracleScreen>
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                      'SICH WANDELNDE LINIEN (${_lineValues.where((v) => v == 6 || v == 9).length})',
+                      'Sich wandelnde Linien (${_lineValues.where((v) => v == 6 || v == 9).length})',
                       style: const TextStyle(
                           color: _gold,
                           fontSize: 10,
-                          letterSpacing: 2,
+                          letterSpacing: 0,
                           fontWeight: FontWeight.bold)),
                   const SizedBox(height: 6),
                   for (var i = 0; i < _lineValues.length; i++)
@@ -725,9 +725,9 @@ class _IChingOracleScreenState extends State<IChingOracleScreen>
               child: ElevatedButton.icon(
                 onPressed: _runAILesung,
                 icon: const Icon(Icons.auto_awesome),
-                label: const Text('DEUTUNG DER KI',
+                label: const Text('Deutung der KI',
                     style: TextStyle(
-                        fontWeight: FontWeight.bold, letterSpacing: 1.5)),
+                        fontWeight: FontWeight.bold, letterSpacing: 0)),
                 style: ElevatedButton.styleFrom(
                   backgroundColor: _gold,
                   foregroundColor: Colors.black,
@@ -761,11 +761,11 @@ class _IChingOracleScreenState extends State<IChingOracleScreen>
                   const Row(children: [
                     Text('🪶', style: TextStyle(fontSize: 18)),
                     SizedBox(width: 6),
-                    Text('AI-LESUNG',
+                    Text('KI-Lesung',
                         style: TextStyle(
                             color: _gold,
                             fontSize: 11,
-                            letterSpacing: 2.5,
+                            letterSpacing: 0,
                             fontWeight: FontWeight.bold)),
                   ]),
                   const SizedBox(height: 10),
@@ -825,7 +825,7 @@ class _IChingOracleScreenState extends State<IChingOracleScreen>
                   style: TextStyle(
                       color: _gold,
                       fontSize: 10,
-                      letterSpacing: 2.5,
+                      letterSpacing: 0,
                       fontWeight: FontWeight.bold)),
               const SizedBox(height: 12),
               Text(hex.symbol,
@@ -899,11 +899,11 @@ class _IChingOracleScreenState extends State<IChingOracleScreen>
               icon: const Icon(Icons.arrow_back, color: Colors.white),
               onPressed: () => setState(() => _phase = _Phase.idle),
             ),
-            Text('VERLAUF · ${_journal.length} BEFRAGUNGEN',
+            Text('Verlauf · ${_journal.length} Befragungen',
                 style: TextStyle(
                     color: _gold,
                     fontSize: 12,
-                    letterSpacing: 2,
+                    letterSpacing: 0,
                     fontWeight: FontWeight.bold)),
           ]),
           Expanded(

@@ -83,7 +83,7 @@ class _CommentsDialogState extends State<CommentsDialog> {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(
-            content: Text('✅ Kommentar gepostet!'),
+            content: Text('Kommentar gepostet!'),
             backgroundColor: Colors.green,
             duration: Duration(seconds: 2),
           ),
@@ -94,7 +94,7 @@ class _CommentsDialogState extends State<CommentsDialog> {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content:
-                Text('❌ Etwas ist schiefgelaufen. Bitte erneut versuchen.'),
+                Text('Etwas ist schiefgelaufen. Bitte erneut versuchen.'),
             backgroundColor: Colors.red,
           ),
         );
@@ -121,7 +121,7 @@ class _CommentsDialogState extends State<CommentsDialog> {
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 const Text(
-                  '💬 Kommentare',
+                  'Kommentare',
                   style: TextStyle(
                     color: Colors.white,
                     fontSize: 20,

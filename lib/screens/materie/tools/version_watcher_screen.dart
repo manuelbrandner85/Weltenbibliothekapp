@@ -16,6 +16,7 @@ import 'package:flutter/services.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../../../services/osint_history_service.dart';
 import '../../../services/version_watcher_service.dart';
 import '../../../theme/wb_cinematic_tokens.dart';
 import '../../../widgets/cinematic/wb_ambient_particles.dart';
@@ -24,7 +25,10 @@ import '../../../widgets/cinematic/wb_vignette.dart';
 import '../kaninchenbau/widgets/kb_result_list.dart';
 
 class VersionWatcherScreen extends StatefulWidget {
-  const VersionWatcherScreen({super.key});
+  const VersionWatcherScreen({super.key, this.query});
+
+  /// Searched at once when the tool opens.
+  final String? query;
 
   @override
   State<VersionWatcherScreen> createState() => _VersionWatcherScreenState();
@@ -63,6 +67,12 @@ class _VersionWatcherScreenState extends State<VersionWatcherScreen> {
   @override
   void initState() {
     super.initState();
+    if (widget.query != null) {
+      _urlCtrl.text = widget.query!;
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) _search();
+      });
+    }
     _loadWatchlist();
   }
 
@@ -111,6 +121,7 @@ class _VersionWatcherScreenState extends State<VersionWatcherScreen> {
     if (url.isEmpty) return;
     if (!url.startsWith('http')) url = 'https://$url';
     HapticFeedback.mediumImpact();
+    OsintHistoryService.instance.add('versionen', url);
     setState(() {
       _loadingSnaps = true;
       _retry = null;
@@ -227,12 +238,12 @@ class _VersionWatcherScreenState extends State<VersionWatcherScreen> {
           shaderCallback: (r) => const LinearGradient(
             colors: [_accent, _primary],
           ).createShader(r),
-          child: const Text('VERSIONS-WÄCHTER',
+          child: const Text('Versions-Wächter',
               style: TextStyle(
                   color: Colors.white,
                   fontSize: 14,
                   fontWeight: FontWeight.w900,
-                  letterSpacing: 3)),
+                  letterSpacing: 0)),
         ),
         actions: [
           if (_currentUrl.isNotEmpty)
@@ -348,7 +359,7 @@ class _VersionWatcherScreenState extends State<VersionWatcherScreen> {
                           ? 'Lade Wayback-Snapshots…'
                           : 'WAYBACK-VERLAUF LADEN',
                       style: const TextStyle(
-                          fontWeight: FontWeight.bold, letterSpacing: 1.5)),
+                          fontWeight: FontWeight.bold, letterSpacing: 0)),
                   style: ElevatedButton.styleFrom(
                     backgroundColor: _primary,
                     foregroundColor: Colors.white,
@@ -396,7 +407,7 @@ class _VersionWatcherScreenState extends State<VersionWatcherScreen> {
                   : const Icon(Icons.compare_rounded, size: 16),
               label: Text(_loadingDiff ? 'Diff…' : 'DIFF',
                   style: const TextStyle(
-                      fontWeight: FontWeight.bold, letterSpacing: 1.2)),
+                      fontWeight: FontWeight.bold, letterSpacing: 0)),
               style: ElevatedButton.styleFrom(
                 backgroundColor: _accent,
                 foregroundColor: Colors.black,
@@ -516,7 +527,7 @@ class _VersionWatcherScreenState extends State<VersionWatcherScreen> {
                 style: const TextStyle(
                     color: _accent,
                     fontSize: 11,
-                    letterSpacing: 2,
+                    letterSpacing: 0,
                     fontWeight: FontWeight.w700)),
           ),
           ...byMonth[k]!.map(_snapTile),
@@ -645,11 +656,11 @@ class _VersionWatcherScreenState extends State<VersionWatcherScreen> {
         ),
         const SizedBox(height: 10),
         if (removed.isNotEmpty) ...[
-          const Text('🔴 ENTFERNT',
+          const Text('Entfernt',
               style: TextStyle(
                   color: const Color(0xFFEB6965),
                   fontSize: 10,
-                  letterSpacing: 2,
+                  letterSpacing: 0,
                   fontWeight: FontWeight.w700)),
           const SizedBox(height: 6),
           KbResultList(
@@ -661,11 +672,11 @@ class _VersionWatcherScreenState extends State<VersionWatcherScreen> {
           const SizedBox(height: 14),
         ],
         if (added.isNotEmpty) ...[
-          const Text('🟢 HINZUGEFÜGT',
+          const Text('Hinzugefügt',
               style: TextStyle(
                   color: _added,
                   fontSize: 10,
-                  letterSpacing: 2,
+                  letterSpacing: 0,
                   fontWeight: FontWeight.w700)),
           const SizedBox(height: 6),
           KbResultList(
@@ -733,11 +744,11 @@ class _VersionWatcherScreenState extends State<VersionWatcherScreen> {
                   borderRadius: BorderRadius.circular(2)),
             )),
             const SizedBox(height: 16),
-            Text('WATCHLIST · ${_watchlist.length}',
+            Text('Watchlist · ${_watchlist.length}',
                 style: const TextStyle(
                     color: _accent,
                     fontSize: 12,
-                    letterSpacing: 3,
+                    letterSpacing: 0,
                     fontWeight: FontWeight.w700),
                 textAlign: TextAlign.center),
             const SizedBox(height: 14),

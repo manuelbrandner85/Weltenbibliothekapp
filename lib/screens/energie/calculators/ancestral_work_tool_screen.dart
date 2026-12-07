@@ -64,7 +64,7 @@ class _AncestralWorkToolScreenState extends State<AncestralWorkToolScreen>
         backgroundColor: Colors.transparent,
         elevation: 0,
         flexibleSpace: const WBAppBarWall(world: WBWorld.energie),
-        title: const Text('🕯️ Ahnenarbeit',
+        title: const Text('Ahnenarbeit',
             style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
         iconTheme: const IconThemeData(color: Colors.white),
         bottom: TabBar(

@@ -18,7 +18,7 @@ import '../services/admin_api_client.dart';
 
 String friendlyError(Object? e,
     {String fallback =
-        'Etwas ist schiefgelaufen. Bitte spaeter erneut versuchen.'}) {
+        'Etwas ist schiefgelaufen. Bitte später erneut versuchen.'}) {
   if (e == null) return fallback;
 
   // Eigene typisierte Fehler haben schon gute Messages.
@@ -29,7 +29,7 @@ String friendlyError(Object? e,
   if (e is TimeoutException ||
       s.contains('timeout') ||
       s.contains('timed out')) {
-    return 'Zeitueberschreitung -- der Server antwortet gerade nicht. '
+    return 'Zeitüberschreitung -- der Server antwortet gerade nicht. '
         'Bitte erneut versuchen.';
   }
   if (e is SocketException ||
@@ -38,7 +38,7 @@ String friendlyError(Object? e,
       s.contains('network is unreachable') ||
       s.contains('connection refused') ||
       s.contains('connection closed')) {
-    return 'Keine Internetverbindung. Bitte WLAN/Mobilfunk pruefen.';
+    return 'Keine Internetverbindung. Bitte WLAN/Mobilfunk prüfen.';
   }
   if (s.contains('403') ||
       s.contains('forbidden') ||
@@ -56,7 +56,7 @@ String friendlyError(Object? e,
       s.contains('502') ||
       s.contains('503') ||
       s.contains('504')) {
-    return 'Server-Fehler. Bitte spaeter erneut versuchen.';
+    return 'Server-Fehler. Bitte später erneut versuchen.';
   }
   if (e is FormatException || s.contains('formatexception')) {
     return 'Daten konnten nicht verarbeitet werden.';

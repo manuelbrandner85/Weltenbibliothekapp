@@ -35,20 +35,20 @@ class DailyRevelationCard extends StatelessWidget {
   /// Bewusstseins-/Quanten-Impulse fuer die Ursprung-Welt.
   static const List<Principle> ursprungInsights = [
     Principle(
-      title: 'Beobachtung formt Realitaet',
+      title: 'Beobachtung formt Realität',
       body: 'In der Quantenphysik kollabiert die Wellenfunktion erst durch '
           'Messung. Deine Aufmerksamkeit ist kein passiver Akt -- sie '
           'gestaltet mit.',
     ),
     Principle(
-      title: 'Focus 10 -- Koerper schlaeft, Geist wach',
-      body: 'Der erste Gateway-Zustand: tiefe koerperliche Entspannung bei '
+      title: 'Focus 10 -- Körper schläft, Geist wach',
+      body: 'Der erste Gateway-Zustand: tiefe körperliche Entspannung bei '
           'voll wachem Bewusstsein. Das Tor zu allen weiteren Ebenen.',
     ),
     Principle(
       title: 'Resonanz',
       body:
-          'Gleiche Frequenzen verstaerken sich. Was du innerlich kultivierst, '
+          'Gleiche Frequenzen verstärken sich. Was du innerlich kultivierst, '
           'zieht im Aussen Entsprechendes an -- Schwingung sucht Schwingung.',
     ),
     Principle(
@@ -57,24 +57,24 @@ class DailyRevelationCard extends StatelessWidget {
           'bemerkt. In diesem Raum liegt deine eigentliche Freiheit.',
     ),
     Principle(
-      title: 'Nichtlokalitaet',
-      body: 'Verschraenkte Teilchen reagieren ueber jede Distanz hinweg '
-          'augenblicklich. Bewusstsein kennt moeglicherweise keinen Raum.',
+      title: 'Nichtlokalität',
+      body: 'Verschränkte Teilchen reagieren über jede Distanz hinweg '
+          'augenblicklich. Bewusstsein kennt möglicherweise keinen Raum.',
     ),
     Principle(
-      title: 'Kohaerenz von Herz und Hirn',
-      body: 'Ein ruhiger, gleichmaessiger Herzrhythmus synchronisiert die '
-          'Gehirnwellen. Kohaerenz ist messbar -- und trainierbar.',
+      title: 'Kohärenz von Herz und Hirn',
+      body: 'Ein ruhiger, gleichmäßiger Herzrhythmus synchronisiert die '
+          'Gehirnwellen. Kohärenz ist messbar -- und trainierbar.',
     ),
     Principle(
       title: 'Die Schwelle der Stille',
-      body: 'Zwischen zwei Gedanken liegt eine Luecke. Wer sie weitet, betritt '
+      body: 'Zwischen zwei Gedanken liegt eine Lücke. Wer sie weitet, betritt '
           'den Ursprungsraum, aus dem alle Form entsteht.',
     ),
     Principle(
       title: 'Intention als Saat',
       body: 'Klar formulierte Absicht wirkt wie ein Same im Feld der '
-          'Moeglichkeiten. Patterning macht aus Wunsch gerichtete Energie.',
+          'Möglichkeiten. Patterning macht aus Wunsch gerichtete Energie.',
     ),
     Principle(
       title: 'Theta -- das Tor zum Unbewussten',
@@ -82,9 +82,9 @@ class DailyRevelationCard extends StatelessWidget {
           'reorganisiert sich, was im Wachzustand verschlossen bleibt.',
     ),
     Principle(
-      title: 'Du bist mehr als dein Koerper',
+      title: 'Du bist mehr als dein Körper',
       body: 'Das Gateway-Experiment postuliert: Bewusstsein nutzt das Gehirn, '
-          'ist aber nicht darauf beschraenkt. Erfahre es selbst.',
+          'ist aber nicht darauf beschränkt. Erfahre es selbst.',
     ),
   ];
 
@@ -94,19 +94,19 @@ class DailyRevelationCard extends StatelessWidget {
     Principle(
       title: 'Verberge deine Absichten',
       body:
-          'Halte Menschen im Unklaren, und sie koennen sich nicht verteidigen. '
-          'Was sie nicht kommen sehen, koennen sie nicht abwehren.',
+          'Halte Menschen im Unklaren, und sie können sich nicht verteidigen. '
+          'Was sie nicht kommen sehen, können sie nicht abwehren.',
     ),
     Principle(
       title: 'Rede nie mehr als noetig',
       body:
-          'Wer viel sagt, sagt Banales -- und gibt Angriffsflaeche. Schweigen '
-          'wirkt machtvoller und laesst andere sich offenbaren.',
+          'Wer viel sagt, sagt Banales -- und gibt Angriffsfläche. Schweigen '
+          'wirkt machtvoller und lässt andere sich offenbaren.',
     ),
     Principle(
       title: 'Geben und Nehmen',
-      body: 'Ein kleiner Gefallen erzeugt das Beduerfnis, ihn zu erwidern. Wer '
-          'zuerst gibt, kontrolliert oft den naechsten Zug.',
+      body: 'Ein kleiner Gefallen erzeugt das Bedürfnis, ihn zu erwidern. Wer '
+          'zuerst gibt, kontrolliert oft den nächsten Zug.',
     ),
     Principle(
       title: 'Sozialer Beweis',
@@ -115,8 +115,8 @@ class DailyRevelationCard extends StatelessWidget {
     ),
     Principle(
       title: 'Knappheit',
-      body: 'Was selten ist, wirkt wertvoller. Verfuegbarkeit zu begrenzen '
-          'steigert Begehrlichkeit staerker als jedes Argument.',
+      body: 'Was selten ist, wirkt wertvoller. Verfügbarkeit zu begrenzen '
+          'steigert Begehrlichkeit stärker als jedes Argument.',
     ),
     Principle(
       title: 'Framing',
@@ -125,43 +125,43 @@ class DailyRevelationCard extends StatelessWidget {
     ),
     Principle(
       title: 'Ankereffekt',
-      body: 'Die erste Zahl im Raum praegt alle folgenden Urteile. Wer zuerst '
+      body: 'Die erste Zahl im Raum prägt alle folgenden Urteile. Wer zuerst '
           'ankert, verschiebt die gesamte Verhandlung.',
     ),
     Principle(
       title: 'Spiegle, um zu binden',
-      body: 'Subtiles Angleichen von Sprache und Koerperhaltung erzeugt '
-          'unbewusstes Vertrauen. Aehnlichkeit schafft Naehe.',
+      body: 'Subtiles Angleichen von Sprache und Körperhaltung erzeugt '
+          'unbewusstes Vertrauen. Ähnlichkeit schafft Nähe.',
     ),
     Principle(
       title: 'Lass andere die Arbeit tun',
-      body: 'Nutze fremde Kompetenz und Energie fuer deine Ziele -- aber sorge '
-          'dafuer, dass der Verdienst dir zugeschrieben wird.',
+      body: 'Nutze fremde Kompetenz und Energie für deine Ziele -- aber sorge '
+          'dafür, dass der Verdienst dir zugeschrieben wird.',
     ),
     Principle(
       title: 'Kenne das Spielfeld',
       body: 'Sun Tzu: Wer sich selbst und den Gegner kennt, muss hundert '
-          'Schlachten nicht fuerchten. Aufklaerung schlaegt Staerke.',
+          'Schlachten nicht fürchten. Aufklärung schlägt Stärke.',
     ),
     Principle(
       title: 'Kontrolliere die Optionen',
-      body: 'Lass andere waehlen -- aber zwischen Alternativen, die DU gesetzt '
+      body: 'Lass andere wählen -- aber zwischen Alternativen, die DU gesetzt '
           'hast. Die Illusion der Wahl ist machtvoller als Zwang.',
     ),
     Principle(
       title: 'Geduld als Waffe',
-      body: 'Wer warten kann, diktiert das Tempo. Ungeduld ist eine Schwaeche, '
+      body: 'Wer warten kann, diktiert das Tempo. Ungeduld ist eine Schwäche, '
           'die der Geduldige gegen den Hastigen ausspielt.',
     ),
     Principle(
-      title: 'Erzeuge Abhaengigkeit',
+      title: 'Erzeuge Abhängigkeit',
       body: 'Mache dich unverzichtbar. Solange andere dich brauchen, bist du '
-          'sicher -- Loyalitaet folgt dem Eigeninteresse.',
+          'sicher -- Loyalität folgt dem Eigeninteresse.',
     ),
     Principle(
       title: 'Das Gesetz der Verknappung von Lob',
       body:
-          'Selten verteiltes Lob wiegt schwerer. Wer staendig lobt, entwertet '
+          'Selten verteiltes Lob wiegt schwerer. Wer ständig lobt, entwertet '
           'die eigene Anerkennung.',
     ),
   ];
@@ -202,7 +202,7 @@ class DailyRevelationCard extends StatelessWidget {
                   color: accent,
                   fontSize: 11,
                   fontWeight: FontWeight.bold,
-                  letterSpacing: 2,
+                  letterSpacing: 0,
                 ),
               ),
               const Spacer(),

@@ -164,7 +164,7 @@ const List<_Template> _templates = [
     _Category.features,
   ),
   _Template(
-    ['chat delete', 'delete chat', 'nachricht löschen', 'nachricht loesch'],
+    ['chat delete', 'delete chat', 'nachricht löschen', 'nachricht lösch'],
     'Chat-Nachrichten löschen',
     _Category.features,
   ),

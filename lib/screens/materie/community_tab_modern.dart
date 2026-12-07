@@ -368,7 +368,7 @@ class _MaterieCommunityTabModernState extends State<MaterieCommunityTabModern>
             if (hero != null && _selectedView == 'alle')
               SliverToBoxAdapter(child: _buildHeroPost(hero)),
             SliverToBoxAdapter(
-              child: _buildSectionTitle('🔥 Neueste Beiträge',
+              child: _buildSectionTitle('Neueste Beiträge',
                   subtitle: 'Fakten & Recherchen'),
             ),
             if (_isLoading)
@@ -729,7 +729,7 @@ class _MaterieCommunityTabModernState extends State<MaterieCommunityTabModern>
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            const Text('🔍 Materie Community',
+                            const Text('Materie Community',
                                 style: TextStyle(
                                     color: Colors.white54,
                                     fontSize: 12,
@@ -881,7 +881,7 @@ class _MaterieCommunityTabModernState extends State<MaterieCommunityTabModern>
             borderRadius: BorderRadius.circular(18),
             border: Border.all(color: _mBlue.withValues(alpha: 0.28)),
           ),
-          child: const Text('Alle →',
+          child: const Text('Alle',
               style: TextStyle(
                   color: _mBlueL, fontSize: 10, fontWeight: FontWeight.w600)),
         ),
@@ -949,7 +949,7 @@ class _MaterieCommunityTabModernState extends State<MaterieCommunityTabModern>
           padding: const EdgeInsets.fromLTRB(20, 0, 20, 10),
           child:
               Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            const Text('🔥 Trending Topics',
+            const Text('Trending Topics',
                 style: TextStyle(
                     color: Colors.white,
                     fontSize: 16,

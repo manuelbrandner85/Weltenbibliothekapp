@@ -126,7 +126,7 @@ const _sources = <_Source>[
   ),
   _Source(
     title: 'EU Parliament',
-    description: 'Europaeisches Parlament - Dokumente & Anfragen',
+    description: 'Europäisches Parlament - Dokumente & Anfragen',
     url: 'https://www.europarl.europa.eu',
     icon: Icons.flag,
     color: Colors.blue,
@@ -142,7 +142,7 @@ const _sources = <_Source>[
   ),
   _Source(
     title: 'Council of Europe',
-    description: 'Europarat - Vertraege, Resolutionen',
+    description: 'Europarat - Verträge, Resolutionen',
     url: 'https://www.coe.int',
     icon: Icons.gavel_outlined,
     color: Colors.deepPurple,
@@ -160,7 +160,7 @@ const _sources = <_Source>[
   ),
   _Source(
     title: 'arXiv',
-    description: 'Preprint-Server fuer Physik, Math, CS',
+    description: 'Preprint-Server für Physik, Math, CS',
     url: 'https://arxiv.org',
     icon: Icons.science,
     color: Colors.lightBlue,
@@ -176,7 +176,7 @@ const _sources = <_Source>[
   ),
   _Source(
     title: 'OpenLibrary',
-    description: '20 Mio. Buecher frei zugaenglich (Open Library)',
+    description: '20 Mio. Bücher frei zugänglich (Open Library)',
     url: 'https://openlibrary.org',
     icon: Icons.menu_book,
     color: Colors.teal,
@@ -194,7 +194,7 @@ const _sources = <_Source>[
   // Science & Research
   _Source(
     title: 'Semantic Scholar',
-    description: 'KI-gestuetzte Suche in 200M wissenschaftlichen Papers',
+    description: 'KI-gestützte Suche in 200M wissenschaftlichen Papers',
     url: 'https://www.semanticscholar.org',
     icon: Icons.psychology,
     color: Colors.blue,
@@ -210,7 +210,7 @@ const _sources = <_Source>[
   ),
   _Source(
     title: 'OpenAlex',
-    description: '250M wissenschaftliche Werke, vollstaendig Open Access',
+    description: '250M wissenschaftliche Werke, vollständig Open Access',
     url: 'https://openalex.org',
     icon: Icons.auto_stories,
     color: Colors.lightBlue,
@@ -218,7 +218,7 @@ const _sources = <_Source>[
   ),
   _Source(
     title: 'PubChem',
-    description: 'Chemische Substanzen, biologische Aktivitaeten (NIH)',
+    description: 'Chemische Substanzen, biologische Aktivitäten (NIH)',
     url: 'https://pubchem.ncbi.nlm.nih.gov',
     icon: Icons.biotech,
     color: Colors.green,
@@ -235,8 +235,8 @@ const _sources = <_Source>[
 
   // Fact-Checking
   _Source(
-    title: 'CORRECTIV',
-    description: 'Deutsches gemeinnuetziges Recherchezentrum',
+    title: 'Correctiv',
+    description: 'Deutsches gemeinnütziges Recherchezentrum',
     url: 'https://correctiv.org',
     icon: Icons.fact_check,
     color: Colors.red,
@@ -252,7 +252,7 @@ const _sources = <_Source>[
   ),
   _Source(
     title: 'Snopes',
-    description: 'Fact-Checking-Plattform fuer Geruechte und Mythen',
+    description: 'Fact-Checking-Plattform für Gerüchte und Mythen',
     url: 'https://www.snopes.com',
     icon: Icons.search_off,
     color: Colors.amber,
@@ -260,7 +260,7 @@ const _sources = <_Source>[
   ),
   _Source(
     title: 'PolitiFact',
-    description: 'Unabhaengiger US-Faktencheck fuer politische Aussagen',
+    description: 'Unabhängiger US-Faktencheck für politische Aussagen',
     url: 'https://www.politifact.com',
     icon: Icons.how_to_vote,
     color: Colors.yellow,
@@ -268,7 +268,7 @@ const _sources = <_Source>[
   ),
   _Source(
     title: 'Full Fact (UK)',
-    description: 'Britische gemeinnuetzige Faktencheck-Organisation',
+    description: 'Britische gemeinnützige Faktencheck-Organisation',
     url: 'https://fullfact.org',
     icon: Icons.check_circle_outline,
     color: Colors.lightGreen,
@@ -328,7 +328,7 @@ const _sources = <_Source>[
   ),
   _Source(
     title: 'The Intercept',
-    description: 'Investigativer Journalismus zu Macht und Ueberwachung',
+    description: 'Investigativer Journalismus zu Macht und Überwachung',
     url: 'https://theintercept.com',
     icon: Icons.newspaper,
     color: Colors.red,
@@ -336,7 +336,7 @@ const _sources = <_Source>[
   ),
   _Source(
     title: 'Forbidden Stories',
-    description: 'Internationales Netzwerk fuer gefaehrdete Journalisten',
+    description: 'Internationales Netzwerk für gefährdete Journalisten',
     url: 'https://forbiddenstories.org',
     icon: Icons.crisis_alert,
     color: Colors.deepPurple,
@@ -344,7 +344,7 @@ const _sources = <_Source>[
   ),
   _Source(
     title: 'Organized Crime & Corruption (OCCRP)',
-    description: 'Investigative Berichte zu Korruption und Kriminalitaet',
+    description: 'Investigative Berichte zu Korruption und Kriminalität',
     url: 'https://www.occrp.org',
     icon: Icons.visibility,
     color: Colors.brown,
@@ -630,7 +630,7 @@ class _SourceCard extends StatelessWidget {
                                 color: source.color,
                                 fontSize: 9,
                                 fontWeight: FontWeight.bold,
-                                letterSpacing: 0.8,
+                                letterSpacing: 0,
                               ),
                             ),
                           ),
@@ -736,8 +736,8 @@ class _SourceWebViewScreenState extends State<_SourceWebViewScreen> {
               color: _translateEnabled ? _accent : Colors.white70,
             ),
             tooltip: _translateEnabled
-                ? 'Uebersetzung aus'
-                : 'Auf Deutsch uebersetzen',
+                ? 'Übersetzung aus'
+                : 'Auf Deutsch übersetzen',
             onPressed: _toggleTranslate,
           ),
           IconButton(

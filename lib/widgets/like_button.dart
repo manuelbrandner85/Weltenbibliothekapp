@@ -130,7 +130,7 @@ class _LikeButtonState extends State<LikeButton>
 
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(
-            content: Text('❌ Like fehlgeschlagen. Bitte erneut versuchen.'),
+            content: Text('Like fehlgeschlagen. Bitte erneut versuchen.'),
             backgroundColor: Colors.red,
             duration: Duration(seconds: 2),
           ),

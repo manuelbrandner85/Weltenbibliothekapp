@@ -114,11 +114,11 @@ class _OcNetworkCardState extends State<OcNetworkCard> {
         Row(children: [
           const Icon(Icons.groups_2, color: _accent, size: 18),
           const SizedBox(width: 8),
-          const Text('VORSTANDS-VERFLECHTUNGEN',
+          const Text('Vorstands-Verflechtungen',
               style: TextStyle(
                   color: Colors.white70,
                   fontSize: 11,
-                  letterSpacing: 2,
+                  letterSpacing: 0,
                   fontWeight: FontWeight.bold)),
           const Spacer(),
           // 2026-06-07: Liste/Graph-Toggle.

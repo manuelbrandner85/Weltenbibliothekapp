@@ -63,7 +63,7 @@ class _MoonPhaseTrackerScreenState extends State<MoonPhaseTrackerScreen> {
       backgroundColor: const Color(0xFF070608),
       appBar: WBGlassAppBar(
         world: WBWorld.energie,
-        title: '🌙 Mondphasen',
+        title: 'Mondphasen',
         actions: [
           // 🆕 "30-Tage Kalender" Button
           IconButton(

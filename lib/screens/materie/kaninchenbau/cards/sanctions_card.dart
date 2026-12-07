@@ -36,11 +36,11 @@ class SanctionsCard extends StatelessWidget {
               const Icon(Icons.gpp_bad, color: Color(0xFFEF5350), size: 18),
               const SizedBox(width: 8),
               const Text(
-                'SANKTIONEN',
+                'Sanktionen',
                 style: TextStyle(
                   color: Colors.white70,
                   fontSize: 11,
-                  letterSpacing: 2,
+                  letterSpacing: 0,
                   fontWeight: FontWeight.bold,
                 ),
               ),

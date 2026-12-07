@@ -196,7 +196,7 @@ class _PathRow extends StatelessWidget {
                                   color: accent,
                                   fontSize: 9,
                                   fontWeight: FontWeight.w700,
-                                  letterSpacing: 1.0,
+                                  letterSpacing: 0,
                                 ),
                               ),
                             ),
@@ -214,12 +214,12 @@ class _PathRow extends StatelessWidget {
                                   borderRadius: BorderRadius.circular(4),
                                 ),
                                 child: const Text(
-                                  'BOSS',
+                                  'Boss',
                                   style: TextStyle(
                                     color: Colors.black,
                                     fontSize: 9,
                                     fontWeight: FontWeight.w900,
-                                    letterSpacing: 1.0,
+                                    letterSpacing: 0,
                                   ),
                                 ),
                               ),

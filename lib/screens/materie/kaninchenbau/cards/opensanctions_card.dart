@@ -32,11 +32,11 @@ class OpenSanctionsCard extends StatelessWidget {
           Row(children: [
             const Icon(Icons.gavel, color: _accent, size: 18),
             const SizedBox(width: 8),
-            const Text('SANKTIONEN · PEP',
+            const Text('Sanktionen · PEP',
                 style: TextStyle(
                     color: Colors.white70,
                     fontSize: 11,
-                    letterSpacing: 2,
+                    letterSpacing: 0,
                     fontWeight: FontWeight.bold)),
             const Spacer(),
             if (results.isNotEmpty)
@@ -175,7 +175,7 @@ class OpenSanctionsCard extends StatelessWidget {
             ? Border.all(color: color.withValues(alpha: 0.4), width: 0.8)
             : null,
       ),
-      child: Text(topic.toUpperCase(),
+      child: Text(topic,
           style: TextStyle(
               color: color,
               fontSize: 9,

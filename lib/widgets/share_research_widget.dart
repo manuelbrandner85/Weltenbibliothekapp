@@ -417,7 +417,7 @@ class ShareResearchWidget extends StatelessWidget {
           pw.Header(
             level: 0,
             child: pw.Text(
-              'WELTENBIBLIOTHEK RECHERCHE',
+              'Weltenbibliothek Recherche',
               style: pw.TextStyle(
                 fontSize: 24,
                 fontWeight: pw.FontWeight.bold,
@@ -441,14 +441,14 @@ class ShareResearchWidget extends StatelessWidget {
           pw.SizedBox(height: 20),
 
           // Summary
-          pw.Header(level: 1, text: 'ZUSAMMENFASSUNG'),
+          pw.Header(level: 1, text: 'Zusammenfassung'),
           pw.SizedBox(height: 10),
           pw.Text(summary, textAlign: pw.TextAlign.justify),
           pw.SizedBox(height: 20),
 
           // Sources
           if (sources != null && sources!.isNotEmpty) ...[
-            pw.Header(level: 1, text: 'QUELLEN (${sources!.length})'),
+            pw.Header(level: 1, text: 'Quellen (${sources!.length})'),
             pw.SizedBox(height: 10),
             ...sources!.asMap().entries.map((entry) {
               final source = entry.value;

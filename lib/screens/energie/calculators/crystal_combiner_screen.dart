@@ -287,7 +287,7 @@ class _CrystalCombinerScreenState extends State<CrystalCombinerScreen> {
                         color: Colors.white54,
                         fontSize: 11,
                         fontWeight: FontWeight.w700,
-                        letterSpacing: 1)),
+                        letterSpacing: 0)),
                 const SizedBox(height: 6),
                 Wrap(
                   spacing: 6,

@@ -178,35 +178,12 @@ class _ConflictDatabaseScreenState extends State<ConflictDatabaseScreen> {
               OsintSource('UN News', 'https://news.un.org/en'),
             ],
           ),
-          if (_keyMissing)
-            _card(
-                Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              const Row(children: [
-                Icon(Icons.key_off_rounded, color: Color(0xFFFFB300), size: 18),
-                SizedBox(width: 8),
-                Text('API-Key nicht konfiguriert',
-                    style: TextStyle(
-                        color: Color(0xFFFFB300),
-                        fontWeight: FontWeight.bold,
-                        fontSize: 14)),
-              ]),
-              const SizedBox(height: 8),
-              const Text(
-                'Für diese Funktion werden kostenlose ACLED-Researcher-Keys '
-                'benötigt. Setze ACLED_ACCESS_TOKEN und ACLED_EMAIL als '
-                'Wrangler-Secrets:\n\n'
-                'npx wrangler secret put ACLED_ACCESS_TOKEN\n'
-                'npx wrangler secret put ACLED_EMAIL\n\n'
-                'Kostenlose Registrierung unter acleddata.com.',
-                style: TextStyle(color: _kMuted, fontSize: 12, height: 1.5),
-              ),
-            ]))
-          else if (_loading)
+          if (_loading)
             const Padding(
               padding: EdgeInsets.symmetric(vertical: 48),
               child: WBLoading(world: WBWorld.materie),
             )
-          else if (_failed)
+          else if (_failed || _keyMissing)
             _card(KbUnavailable(onRetry: _load))
           else ...[
             if (_events.isNotEmpty)

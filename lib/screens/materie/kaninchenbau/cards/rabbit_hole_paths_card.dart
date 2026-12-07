@@ -51,11 +51,11 @@ class RabbitHolePathsCard extends StatelessWidget {
               const Text('🐰', style: TextStyle(fontSize: 18)),
               const SizedBox(width: 8),
               const Text(
-                'KANINCHENBAU-PFADE',
+                'Kaninchenbau-Pfade',
                 style: TextStyle(
                   color: Colors.white70,
                   fontSize: 11,
-                  letterSpacing: 2,
+                  letterSpacing: 0,
                   fontWeight: FontWeight.bold,
                 ),
               ),

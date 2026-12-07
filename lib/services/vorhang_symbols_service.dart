@@ -137,18 +137,18 @@ class VorhangSymbolsService {
       emoji: '👁️',
       category: 'Okkult',
       shortMeaning:
-          'Auge in Dreieck/Strahlenkranz -- Symbol fuer Allwissenheit und Beobachtung.',
+          'Auge in Dreieck/Strahlenkranz -- Symbol für Allwissenheit und Beobachtung.',
       meanings: [
-        'Goettliche Vorsehung und Allwissenheit',
+        'Göttliche Vorsehung und Allwissenheit',
         'Wachsamkeit und Schutz',
-        'In Verschwoerungs-Narrativen: verborgene Kontrolle / Ueberwachung',
+        'In Verschwörungs-Narrativen: verborgene Kontrolle / Überwachung',
       ],
       origin:
           'Christliche Ikonografie (Auge der Vorsehung); aufgegriffen in Freimaurer-Symbolik.',
       crossWorldRefs: {
-        'materie': 'Ueberwachungsstaat und Panopticon',
+        'materie': 'Überwachungsstaat und Panopticon',
         'energie': 'Drittes Auge / Ajna-Chakra',
-        'ursprung': 'Auge des Ra / Horus in aegyptischer Mythologie',
+        'ursprung': 'Auge des Ra / Horus in ägyptischer Mythologie',
       },
       keywords: ['auge', 'vorsehung', 'dreieck', 'ueberwachung'],
     ),
@@ -165,11 +165,11 @@ class VorhangSymbolsService {
         'Einheit von Anfang und Ende',
         'Alchemistisches Symbol der Wandlung',
       ],
-      origin: 'Altaegypten und Antike; zentrales Bild der Alchemie.',
+      origin: 'Altägypten und Antike; zentrales Bild der Alchemie.',
       crossWorldRefs: {
         'materie': 'Geschlossene Systeme und Recycling',
         'energie': 'Karma und Wiedergeburt',
-        'ursprung': 'Schoepfung aus dem Chaos / Weltenschlange',
+        'ursprung': 'Schöpfung aus dem Chaos / Weltenschlange',
       },
       keywords: ['schlange', 'kreislauf', 'ewigkeit', 'alchemie'],
     ),

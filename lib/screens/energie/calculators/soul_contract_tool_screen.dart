@@ -60,7 +60,7 @@ class _SoulContractToolScreenState extends State<SoulContractToolScreen>
       appBar: AppBar(
         flexibleSpace: const WBAppBarWall(world: WBWorld.energie),
         backgroundColor: Colors.white.withValues(alpha: 0.05),
-        title: const Text('📜 Seelenvertrag',
+        title: const Text('Seelenvertrag',
             style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
         iconTheme: const IconThemeData(color: Colors.white),
         bottom: TabBar(
@@ -429,7 +429,7 @@ class _NewContractTabState extends State<_NewContractTab> {
                       ),
                     ),
                     const SizedBox(height: 16),
-                    const Text('📜 Deutung deines Seelenvertrags',
+                    const Text('Deutung deines Seelenvertrags',
                         style: TextStyle(
                             color: Colors.white,
                             fontSize: 20,
@@ -480,7 +480,7 @@ class _NewContractTabState extends State<_NewContractTab> {
                                   ScaffoldMessenger.of(sheetCtx2).showSnackBar(
                                       const SnackBar(
                                           content: Text(
-                                              '✅ Seelenvertrag gespeichert')));
+                                              'Seelenvertrag gespeichert')));
                                 } catch (e) {
                                   if (!sheetCtx2.mounted) return;
                                   setSheet(() => saving = false);
@@ -803,7 +803,7 @@ class _HistoryTabState extends State<_HistoryTab> {
                                 fontWeight: FontWeight.w600)),
                         const SizedBox(height: 2),
                         Text(
-                            '★ ${r['birth_date']}  •  ${_formatDate(r['computed_at'] as String)}',
+                            '${r['birth_date']}  •  ${_formatDate(r['computed_at'] as String)}',
                             style: const TextStyle(
                                 color: Colors.white54, fontSize: 11)),
                       ],
@@ -830,7 +830,7 @@ class _HistoryTabState extends State<_HistoryTab> {
                 ),
                 if (karmic.isNotEmpty) ...[
                   const SizedBox(height: 10),
-                  Text('⚖️ Karmische Schulden: ${karmic.join(", ")}',
+                  Text('Karmische Schulden: ${karmic.join(", ")}',
                       style: const TextStyle(
                           color: Colors.orangeAccent, fontSize: 12)),
                 ],
@@ -1114,7 +1114,7 @@ class _MeaningCard extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const Text('🌱 Praxis',
+                  const Text('Praxis',
                       style: TextStyle(
                           color: Colors.lightGreenAccent,
                           fontSize: 11,

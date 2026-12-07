@@ -69,14 +69,14 @@ class NightSkyScreen extends StatelessWidget {
       background: _kUrBg,
       endpoint: '/api/intel/starsky',
       sourceText:
-          'Aktuell sichtbare Planeten und Himmelskoerper am Nachthimmel '
-          '(Standard-Standort Mitteleuropa). Hoehe = Winkel ueber dem '
-          'Horizont. Naturvoelker nutzten den Sternenhimmel seit jeher als '
+          'Aktuell sichtbare Planeten und Himmelskörper am Nachthimmel '
+          '(Standard-Standort Mitteleuropa). Höhe = Winkel über dem '
+          'Horizont. Naturvölker nutzten den Sternenhimmel seit jeher als '
           'Kalender und Orientierung.',
       sources: const [
         OsintSource('visibleplanets.dev', 'https://visibleplanets.dev')
       ],
-      headerNote: 'Hoehe ueber 0 Grad = aktuell ueber dem Horizont sichtbar.',
+      headerNote: 'Höhe über 0 Grad = aktuell über dem Horizont sichtbar.',
       mapper: (e) {
         final alt = (e['altitude'] as num?)?.toDouble();
         final constellation = (e['constellation'] ?? '').toString();
@@ -86,7 +86,7 @@ class NightSkyScreen extends StatelessWidget {
           title: (e['name'] ?? '').toString(),
           subtitle: [
             if (constellation.isNotEmpty) 'Sternbild $constellation',
-            if (alt != null) 'Hoehe ${alt.toStringAsFixed(0)} Grad',
+            if (alt != null) 'Höhe ${alt.toStringAsFixed(0)} Grad',
             if (mag != null) 'Helligkeit $mag',
           ].join('  -  '),
           badge: visible ? 'sichtbar' : 'unter Horizont',
@@ -114,7 +114,7 @@ class NaturePhenomenaScreen extends StatelessWidget {
       endpoint: '/api/intel/naturevents',
       sourceText:
           'Laufende Naturereignisse weltweit aus dem NASA Earth Observatory '
-          '(EONET): Stuerme, Meereis, Duerren, Ueberschwemmungen und mehr. '
+          '(EONET): Stürme, Meereis, Dürren, Überschwemmungen und mehr. '
           'Der lebendige Planet in Echtzeit.',
       sources: const [OsintSource('NASA EONET', 'https://eonet.gsfc.nasa.gov')],
       mapper: (e) {
@@ -151,20 +151,20 @@ const List<_People> _peoples = [
       'Sentinelesen',
       'Nord-Sentinel-Insel (Indien)',
       'Sentinelesisch',
-      'Eines der letzten unkontaktierten Voelker der Erde. Lehnen jeden '
-          'Kontakt zur Aussenwelt ab; ihre Sprache ist voellig unklassifiziert.'),
+      'Eines der letzten unkontaktierten Völker der Erde. Lehnen jeden '
+          'Kontakt zur Aussenwelt ab; ihre Sprache ist völlig unklassifiziert.'),
   _People(
       'San (Khoisan)',
-      'Suedliches Afrika (Kalahari)',
+      'Südliches Afrika (Kalahari)',
       'Khoisan (Klick-Sprachen)',
-      'Eines der genetisch aeltesten Voelker der Menschheit. Ihre Sprachen '
+      'Eines der genetisch ältesten Völker der Menschheit. Ihre Sprachen '
           'nutzen einzigartige Klick-Laute. Traditionell Jaeger und Sammler.'),
   _People(
       'Yanomami',
       'Amazonas (Brasilien/Venezuela)',
       'Yanomami',
       'Grosses indigenes Volk des Regenwaldes, lebt halbnomadisch in '
-          'Gemeinschaftshaeusern (Shabono). Tiefes Wissen ueber Heilpflanzen.'),
+          'Gemeinschaftshäusern (Shabono). Tiefes Wissen über Heilpflanzen.'),
   _People(
       'Sami',
       'Sapmi (Nordskandinavien)',
@@ -174,39 +174,39 @@ const List<_People> _peoples = [
   _People(
       'Aborigines',
       'Australien',
-      'ueber 250 Sprachen',
-      'Aelteste durchgehende Kultur der Welt (ueber 65.000 Jahre). '
+      'über 250 Sprachen',
+      'Älteste durchgehende Kultur der Welt (über 65.000 Jahre). '
           '"Traumzeit" (Dreamtime) als Kosmologie. Songlines als Wissensspeicher.'),
   _People(
       'Inuit',
       'Arktis (Groenland/Kanada/Alaska)',
       'Inuktitut',
-      'Arktische Voelker mit tiefem Wissen ueber Eis, Jagd und Ueberleben '
-          'in extremer Kaelte. Bekannt fuer detaillierten Wortschatz fuer Schnee.'),
+      'Arktische Völker mit tiefem Wissen über Eis, Jagd und Überleben '
+          'in extremer Kälte. Bekannt für detaillierten Wortschatz für Schnee.'),
   _People(
       'Maori',
       'Neuseeland (Aotearoa)',
       'Te Reo Maori',
-      'Polynesisches Volk mit reicher muendlicher Tradition (Whakapapa = '
+      'Polynesisches Volk mit reicher mündlicher Tradition (Whakapapa = '
           'Genealogie). Haka als rituelle Performance. Sprache offiziell anerkannt.'),
   _People(
       'Quechua',
       'Anden (Peru/Bolivien/Ecuador)',
       'Quechua / Runasimi',
       'Nachkommen der Inka, groesste indigene Sprachfamilie Amerikas '
-          '(ueber 8 Mio. Sprecher). "Pachamama" (Mutter Erde) als zentrales Konzept.'),
+          '(über 8 Mio. Sprecher). "Pachamama" (Mutter Erde) als zentrales Konzept.'),
   _People(
       'Ainu',
       'Hokkaido (Japan)',
       'Ainu',
       'Indigenes Volk Nordjapans mit animistischer Religion (Kamuy = '
-          'Geister/Goetter). Sprache stark bedroht, eigenstaendige Sprachfamilie.'),
+          'Geister/Goetter). Sprache stark bedroht, eigenständige Sprachfamilie.'),
   _People(
       'Pirahã',
       'Amazonas (Brasilien)',
       'Pirahã',
-      'Kleines Volk mit einer Sprache ohne Zahlwoerter und (umstritten) ohne '
-          'Rekursion - bedeutsam fuer die Sprachwissenschaft. Fokus auf das '
+      'Kleines Volk mit einer Sprache ohne Zahlwörter und (umstritten) ohne '
+          'Rekursion - bedeutsam für die Sprachwissenschaft. Fokus auf das '
           'unmittelbar Erfahrbare.'),
 ];
 
@@ -233,9 +233,9 @@ class IndigenousLanguagesScreen extends StatelessWidget {
         padding: const EdgeInsets.all(16),
         children: [
           const OsintSourceBanner(
-            source: 'Kuratierte Wissens-Datenbank zu Naturvoelkern und ihren '
+            source: 'Kuratierte Wissens-Datenbank zu Naturvölkern und ihren '
                 'Sprachen. Viele dieser Sprachen sind vom Aussterben bedroht '
-                'und bewahren einzigartiges Wissen ueber Natur und Kosmos.',
+                'und bewahren einzigartiges Wissen über Natur und Kosmos.',
             accent: _kCyan,
             isDemo: true,
           ),

@@ -680,7 +680,7 @@ class _KnowledgeGraphScreenState extends State<KnowledgeGraphScreen>
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(
-            content: Text('✅ Knoten erstellt'),
+            content: Text('Knoten erstellt'),
             backgroundColor: Colors.green,
           ),
         );

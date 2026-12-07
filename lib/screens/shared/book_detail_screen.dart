@@ -62,7 +62,7 @@ class BookDetailScreen extends StatelessWidget {
                           color: Color(0xFFE0C872),
                           fontSize: 11,
                           fontWeight: FontWeight.w600,
-                          letterSpacing: 1.2,
+                          letterSpacing: 0,
                         ),
                       ),
                     ),
@@ -269,12 +269,12 @@ class BookDetailScreen extends StatelessWidget {
         ),
         const SizedBox(width: 10),
         Text(
-          label.toUpperCase(),
+          label,
           style: const TextStyle(
             color: Color(0xFFE0C872),
             fontSize: 13,
             fontWeight: FontWeight.w700,
-            letterSpacing: 2.2,
+            letterSpacing: 0,
           ),
         ),
       ],

@@ -36,11 +36,11 @@ class CourtCasesCard extends StatelessWidget {
               const Icon(Icons.gavel, color: Color(0xFFB39DDB), size: 18),
               const SizedBox(width: 8),
               const Text(
-                'GERICHTSAKTEN',
+                'Gerichtsakten',
                 style: TextStyle(
                   color: Colors.white70,
                   fontSize: 11,
-                  letterSpacing: 2,
+                  letterSpacing: 0,
                   fontWeight: FontWeight.bold,
                 ),
               ),

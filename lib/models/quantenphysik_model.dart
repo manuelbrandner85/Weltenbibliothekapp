@@ -69,8 +69,8 @@ const List<QuantumPhenomenon> kQuantumPhenomena = <QuantumPhenomenon>[
     title: 'Doppelspalt-Experiment',
     description:
         'Licht oder Elektronen treten durch zwei schmale Spalte und erzeugen '
-        'ein Interferenzmuster auf dem Schirm. Die Intensitaet I haengt von '
-        'Wellenlaenge lambda, Spaltbreite a und Spaltabstand d ab.',
+        'ein Interferenzmuster auf dem Schirm. Die Intensität I hängt von '
+        'Wellenlänge lambda, Spaltbreite a und Spaltabstand d ab.',
     formula: 'I = I₀ · sinc²(β) · cos²(δ)\n'
         'β = π a sin(θ) / λ\n'
         'δ = π d sin(θ) / λ',
@@ -92,7 +92,7 @@ const List<QuantumPhenomenon> kQuantumPhenomena = <QuantumPhenomenon>[
     title: 'Quanten-Tunneling',
     description:
         'Ein Teilchen kann eine Potenzialbarriere durchdringen, die es '
-        'klassisch nicht ueberwinden koennte. Die Tunnelwahrscheinlichkeit '
+        'klassisch nicht überwinden könnte. Die Tunnelwahrscheinlichkeit '
         'nimmt exponentiell mit der Barrierenbreite ab.',
     formula: 'T ≈ exp(-2κL)\n'
         'κ = √[2m(V - E)] / ℏ',
@@ -102,9 +102,9 @@ const List<QuantumPhenomenon> kQuantumPhenomena = <QuantumPhenomenon>[
     tabLabel: 'Unschaerfe',
     title: "Heisenberg'sche Unschaerferelation",
     description:
-        'Ort und Impuls eines Teilchens koennen nicht gleichzeitig beliebig '
-        'genau gemessen werden. Wenn Delta_x kleiner wird, waechst Delta_p '
-        'zwangslaeufig an.',
+        'Ort und Impuls eines Teilchens können nicht gleichzeitig beliebig '
+        'genau gemessen werden. Wenn Delta_x kleiner wird, wächst Delta_p '
+        'zwangsläufig an.',
     formula: 'Δx · Δp ≥ ℏ / 2\n'
         '(Heisenberg, 1927)',
   ),

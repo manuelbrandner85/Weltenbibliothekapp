@@ -128,7 +128,7 @@ class _KnowledgeReaderModeState extends State<KnowledgeReaderMode> {
     if (mounted) {
       Navigator.pop(context);
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('📝 Notiz gespeichert')),
+        const SnackBar(content: Text('Notiz gespeichert')),
       );
     }
   }
@@ -171,7 +171,7 @@ class _KnowledgeReaderModeState extends State<KnowledgeReaderMode> {
                 ),
               ),
               const SizedBox(height: 14),
-              const Text('🖍️ Highlight + Notiz',
+              const Text('Highlight + Notiz',
                   style: TextStyle(
                       color: Colors.white,
                       fontSize: 16,
@@ -433,7 +433,7 @@ class _KnowledgeReaderModeState extends State<KnowledgeReaderMode> {
                           buttonItems: [
                             ...editable.contextMenuButtonItems,
                             ContextMenuButtonItem(
-                              label: '🖍️ Notiz',
+                              label: 'Notiz',
                               onPressed: () {
                                 final sel = editable.textEditingValue.selection;
                                 final text = sel
@@ -714,7 +714,7 @@ class _KnowledgeReaderModeState extends State<KnowledgeReaderMode> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               const Text(
-                '📝 Notiz hinzufügen',
+                'Notiz hinzufügen',
                 style: TextStyle(
                   fontSize: 20,
                   fontWeight: FontWeight.bold,

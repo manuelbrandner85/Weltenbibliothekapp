@@ -677,7 +677,7 @@ class _IntroView extends StatelessWidget {
             child: Text(
               'Welche Welt\ngehört zu dir?',
               textAlign: TextAlign.center,
-              style: GoogleFonts.cormorantGaramond(
+              style: GoogleFonts.inter(
                 fontSize: 42,
                 height: 1.05,
                 fontWeight: FontWeight.w600,
@@ -816,7 +816,7 @@ class _QuizView extends StatelessWidget {
               child: Text(
                 question.prompt,
                 textAlign: TextAlign.center,
-                style: GoogleFonts.cormorantGaramond(
+                style: GoogleFonts.inter(
                   fontSize: 28,
                   height: 1.2,
                   fontWeight: FontWeight.w600,
@@ -1059,7 +1059,7 @@ class _ResultView extends StatelessWidget {
             child: Text(
               info.description,
               textAlign: TextAlign.center,
-              style: GoogleFonts.cormorantGaramond(
+              style: GoogleFonts.inter(
                 color: Colors.white.withValues(alpha: 0.88),
                 fontSize: 19,
                 height: 1.4,

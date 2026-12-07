@@ -95,7 +95,7 @@ class _OverviewTabState extends State<_OverviewTab> {
       if (mounted) {
         setState(() {
           _loading = false;
-          _loadError = 'Uebersicht konnte nicht geladen werden.\n'
+          _loadError = 'Übersicht konnte nicht geladen werden.\n'
               'Tipp: System > Wartung > Diagnose nutzen.';
         });
       }
@@ -276,7 +276,7 @@ class _OverviewTabState extends State<_OverviewTab> {
                             fontWeight: FontWeight.bold),
                       ),
                       const SizedBox(height: 2),
-                      const Text('User-Reports pruefen + bearbeiten',
+                      const Text('User-Reports prüfen + bearbeiten',
                           style:
                               TextStyle(color: Colors.white54, fontSize: 12)),
                     ],

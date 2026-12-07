@@ -44,11 +44,11 @@ extension _Widgets2 on _GematriaCalculatorScreenState {
             spacing: 8,
             runSpacing: 8,
             children: [
-              _buildValueChip('🔯 ${calc['hebrew']}', const Color(0xFFFFD700)),
-              _buildValueChip('📝 ${calc['latin']}', const Color(0xFF9C27B0)),
-              _buildValueChip('🔤 ${calc['english']}', const Color(0xFF00BCD4)),
+              _buildValueChip('${calc['hebrew']}', const Color(0xFFFFD700)),
+              _buildValueChip('${calc['latin']}', const Color(0xFF9C27B0)),
+              _buildValueChip('${calc['english']}', const Color(0xFF00BCD4)),
               _buildValueChip(
-                  '🔢 ${calc['pythagorean']}', const Color(0xFFE91E63)),
+                  '${calc['pythagorean']}', const Color(0xFFE91E63)),
             ],
           ),
           const SizedBox(height: 8),
@@ -94,7 +94,7 @@ extension _Widgets2 on _GematriaCalculatorScreenState {
             'ENGLISCH (Gematria)', _calcEnglish, const Color(0xFF00BCD4), '🔤'),
         const SizedBox(height: 12),
         _buildResultCard(
-            'PYTHAGORÄISCH', _calcPythagorean, const Color(0xFFE91E63), '🔢'),
+            'Pythagoräisch', _calcPythagorean, const Color(0xFFE91E63), '🔢'),
         const SizedBox(height: 12),
         Text(
           'Hebräische Umschrift: ${GematriaEngine.toHebrew(_calcName)}\n'
@@ -161,7 +161,7 @@ extension _Widgets2 on _GematriaCalculatorScreenState {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          _buildSectionTitle('💕 NAMENS-KOMPATIBILITÄT',
+          _buildSectionTitle('Namens-Kompatibilität',
               'Berechne die Harmonie zwischen zwei Namen'),
           const SizedBox(height: 20),
           TextField(
@@ -206,7 +206,7 @@ extension _Widgets2 on _GematriaCalculatorScreenState {
                 ),
               ),
               child: const Text(
-                'KOMPATIBILITÄT BERECHNEN',
+                'Kompatibilität berechnen',
                 style: TextStyle(fontSize: 14, fontWeight: FontWeight.bold),
               ),
             ),
@@ -230,7 +230,7 @@ extension _Widgets2 on _GematriaCalculatorScreenState {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   const Text(
-                    '📊 DETAILLIERTE ANALYSE',
+                    'Detaillierte Analyse',
                     style: TextStyle(
                       color: Color(0xFFFFD700),
                       fontSize: 14,
@@ -336,7 +336,7 @@ extension _Widgets2 on _GematriaCalculatorScreenState {
               fontSize: 16,
               fontWeight: FontWeight.bold,
               color: scoreColor,
-              letterSpacing: 1.5,
+              letterSpacing: 0,
             ),
           ),
         ],
@@ -389,9 +389,9 @@ extension _Widgets2 on _GematriaCalculatorScreenState {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              _buildValueChip('🔯 $hebrew', const Color(0xFFFFD700)),
-              _buildValueChip('📝 $latin', const Color(0xFF9C27B0)),
-              _buildValueChip('💫 $soul', const Color(0xFFE91E63)),
+              _buildValueChip('$hebrew', const Color(0xFFFFD700)),
+              _buildValueChip('$latin', const Color(0xFF9C27B0)),
+              _buildValueChip('$soul', const Color(0xFFE91E63)),
             ],
           ),
         ],
@@ -418,7 +418,7 @@ extension _Widgets2 on _GematriaCalculatorScreenState {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          _buildSectionTitle('⏰ ZEIT-ZYKLEN', 'Gematria von Datum & Zeit'),
+          _buildSectionTitle('Zeit-Zyklen', 'Gematria von Datum & Zeit'),
           const SizedBox(height: 20),
 
           // Date Picker Card
@@ -433,7 +433,7 @@ extension _Widgets2 on _GematriaCalculatorScreenState {
             child: Column(
               children: [
                 const Text(
-                  '📅 DATUM WÄHLEN',
+                  'Datum wählen',
                   style: TextStyle(
                     color: Color(0xFFFFD700),
                     fontSize: 14,
@@ -494,7 +494,7 @@ extension _Widgets2 on _GematriaCalculatorScreenState {
                     ),
                   ),
                   icon: const Icon(Icons.edit_calendar, size: 18),
-                  label: const Text('DATUM ÄNDERN'),
+                  label: const Text('Datum ändern'),
                 ),
               ],
             ),
@@ -503,16 +503,16 @@ extension _Widgets2 on _GematriaCalculatorScreenState {
           const SizedBox(height: 24),
 
           _buildTimeCard(
-              'TAGES-SCHWINGUNG',
+              'Tages-Schwingung',
               '$day.$month.$year',
               todayValue,
               '📅',
               'Summe: $day + $month + $year = ${day + month + year} → $todayValue'),
           const SizedBox(height: 12),
-          _buildTimeCard('MONATS-ENERGIE', 'Monat $month / $year', monthValue,
+          _buildTimeCard('Monats-Energie', 'Monat $month / $year', monthValue,
               '🌙', 'Summe: $month + $year = ${month + year} → $monthValue'),
           const SizedBox(height: 12),
-          _buildTimeCard('JAHRES-KRAFT', '$year', yearValue, '🌟',
+          _buildTimeCard('Jahres-Kraft', '$year', yearValue, '🌟',
               'Quersumme: ${yearDigits.join(' + ')} = ${yearDigits.reduce((a, b) => a + b)} → $yearValue'),
         ],
       ),
@@ -562,7 +562,7 @@ extension _Widgets2 on _GematriaCalculatorScreenState {
           ),
           const SizedBox(height: 12),
           Text(
-            '🧮 $calculation',
+            '$calculation',
             style: const TextStyle(
               color: Colors.white70,
               fontSize: 12,
@@ -574,7 +574,7 @@ extension _Widgets2 on _GematriaCalculatorScreenState {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               const Text(
-                'GEMATRIA-WERT:',
+                'Gematria-Wert:',
                 style: TextStyle(
                   color: Colors.white70,
                   fontSize: 14,
@@ -611,7 +611,7 @@ extension _Widgets2 on _GematriaCalculatorScreenState {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           _buildSectionTitle(
-              '🔐 GEMATRIA ENCODER', 'Verschlüssle Nachrichten mit Zahlen'),
+              'Gematria Encoder', 'Verschlüssle Nachrichten mit Zahlen'),
           const SizedBox(height: 20),
           TextField(
             controller: _encoderController,
@@ -644,7 +644,7 @@ extension _Widgets2 on _GematriaCalculatorScreenState {
                 ),
               ),
               child: const Text(
-                'VERSCHLÜSSELN',
+                'Verschlüsseln',
                 style: TextStyle(fontSize: 14, fontWeight: FontWeight.bold),
               ),
             ),
@@ -663,7 +663,7 @@ extension _Widgets2 on _GematriaCalculatorScreenState {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   const Text(
-                    '🔒 VERSCHLÜSSELTE NACHRICHT:',
+                    'Verschlüsselte Nachricht:',
                     style: TextStyle(
                       color: Color(0xFFFFD700),
                       fontSize: 12,
@@ -774,7 +774,7 @@ extension _Widgets2 on _GematriaCalculatorScreenState {
     if (mounted) {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
-          content: Text('✅ Tagebuch-Eintrag gespeichert!'),
+          content: Text('Tagebuch-Eintrag gespeichert!'),
           backgroundColor: Color(0xFF4CAF50),
           duration: Duration(seconds: 2),
         ),
@@ -790,7 +790,7 @@ extension _Widgets2 on _GematriaCalculatorScreenState {
     if (mounted) {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
-          content: Text('🗑️ Eintrag gelöscht'),
+          content: Text('Eintrag gelöscht'),
           backgroundColor: Color(0xFFF44336),
           duration: Duration(seconds: 2),
         ),
@@ -805,7 +805,7 @@ extension _Widgets2 on _GematriaCalculatorScreenState {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           _buildSectionTitle(
-              '📔 GEMATRIA TAGEBUCH', 'Tracke deine täglichen Schwingungen'),
+              'Gematria Tagebuch', 'Tracke deine täglichen Schwingungen'),
           const SizedBox(height: 12),
 
           Text(
@@ -834,7 +834,7 @@ extension _Widgets2 on _GematriaCalculatorScreenState {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 const Text(
-                  '✍️ NEUER EINTRAG',
+                  'Neuer Eintrag',
                   style: TextStyle(
                     color: Color(0xFFFFD700),
                     fontSize: 14,
@@ -905,7 +905,7 @@ extension _Widgets2 on _GematriaCalculatorScreenState {
                   child: ElevatedButton.icon(
                     onPressed: _saveJournalEntry,
                     icon: const Icon(Icons.save, size: 18),
-                    label: const Text('EINTRAG SPEICHERN'),
+                    label: const Text('Eintrag speichern'),
                     style: ElevatedButton.styleFrom(
                       backgroundColor: const Color(0xFFE91E63),
                       padding: const EdgeInsets.symmetric(vertical: 14),
@@ -960,7 +960,7 @@ extension _Widgets2 on _GematriaCalculatorScreenState {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  '📖 MEINE EINTRÄGE (${_journalEntries.length})',
+                  'Meine Einträge (${_journalEntries.length})',
                   style: const TextStyle(
                     color: Color(0xFFFFD700),
                     fontSize: 14,

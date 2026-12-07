@@ -709,7 +709,7 @@ class _ParticipantTileState extends State<_ParticipantTile>
                     color: Colors.white,
                     fontSize: 9,
                     fontWeight: FontWeight.w800,
-                    letterSpacing: 0.8,
+                    letterSpacing: 0,
                   ),
                 ),
               ),

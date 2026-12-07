@@ -1283,7 +1283,7 @@ class _MaterieKarteTabProState extends State<MaterieKarteTabPro>
                                     color: Colors.blue.withValues(alpha: 0.4),
                                     width: 0.8),
                               ),
-                              child: const Text('🇩🇪 UT',
+                              child: const Text('UT',
                                   style: TextStyle(
                                       color: Colors.lightBlueAccent,
                                       fontSize: 8,
@@ -1499,7 +1499,7 @@ class _MaterieKarteTabProState extends State<MaterieKarteTabPro>
                   color: Colors.white,
                   fontSize: 24,
                   fontWeight: FontWeight.bold,
-                  letterSpacing: 1.2,
+                  letterSpacing: 0,
                 ),
               ),
             ),
@@ -1793,7 +1793,7 @@ class _MaterieKarteTabProState extends State<MaterieKarteTabPro>
     if (mounted) {
       messenger.showSnackBar(
         SnackBar(
-          content: const Text('📍 Live-Pin gesendet — alle sehen ihn live'),
+          content: const Text('Live-Pin gesendet — alle sehen ihn live'),
           backgroundColor: accent,
           duration: const Duration(seconds: 2),
         ),

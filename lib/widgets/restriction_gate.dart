@@ -80,7 +80,7 @@ class _LockedView extends StatelessWidget {
             const SizedBox(height: 10),
             const Text(
               'Ein Administrator hat dir den Zugriff auf diesen Bereich '
-              'voruebergehend entzogen. Bei Fragen kannst du im Profil einen '
+              'vorübergehend entzogen. Bei Fragen kannst du im Profil einen '
               'Einspruch einreichen.',
               style:
                   TextStyle(color: Colors.white60, fontSize: 13, height: 1.4),

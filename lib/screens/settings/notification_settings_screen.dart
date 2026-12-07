@@ -209,7 +209,7 @@ class _NotificationSettingsScreenState
 
               // Topic subscriptions
               const Text(
-                '📚 Themen-Abonnements',
+                'Themen-Abonnements',
                 style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
               ),
               const SizedBox(height: 12),
@@ -243,7 +243,7 @@ class _NotificationSettingsScreenState
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   const Text(
-                    '📜 Benachrichtigungs-Verlauf',
+                    'Benachrichtigungs-Verlauf',
                     style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
                   ),
                   Text(

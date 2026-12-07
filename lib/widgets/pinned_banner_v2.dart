@@ -137,12 +137,12 @@ class _PinnedBannerV2State extends State<PinnedBannerV2> {
                     Row(
                       children: [
                         Text(
-                          'ANGEPINNT',
+                          'Angepinnt',
                           style: TextStyle(
                             color: widget.accent,
                             fontSize: 9,
                             fontWeight: FontWeight.w700,
-                            letterSpacing: 1.5,
+                            letterSpacing: 0,
                           ),
                         ),
                         if (_pins.length > 1) ...[

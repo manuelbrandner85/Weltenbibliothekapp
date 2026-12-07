@@ -102,7 +102,7 @@ class _RestrictionSheetState extends State<_RestrictionSheet> {
   Future<void> _applyNew() async {
     final scopes = _all ? ['all'] : _selected.toList();
     if (scopes.isEmpty) {
-      _toast('Keine Bereiche ausgewaehlt');
+      _toast('Keine Bereiche ausgewählt');
       return;
     }
     setState(() => _busy = true);
@@ -190,8 +190,8 @@ class _RestrictionSheetState extends State<_RestrictionSheet> {
                   ]),
                   const SizedBox(height: 4),
                   const Text(
-                    'Waehle einzelne Bereiche oder Vollsperrung. Bestehende '
-                    'Sperren werden mit Ablauf angezeigt und koennen aufgehoben '
+                    'Wähle einzelne Bereiche oder Vollsperrung. Bestehende '
+                    'Sperren werden mit Ablauf angezeigt und können aufgehoben '
                     'werden.',
                     style: TextStyle(color: Colors.white38, fontSize: 11),
                   ),
@@ -265,7 +265,7 @@ class _RestrictionSheetState extends State<_RestrictionSheet> {
                         icon: const Icon(Icons.lock_outline, size: 18),
                         label: Text(_all
                             ? 'Vollsperrung anwenden'
-                            : 'Ausgewaehlte sperren'),
+                            : 'Ausgewählte sperren'),
                         style: ElevatedButton.styleFrom(
                           backgroundColor: const Color(0xFFEF6C9A),
                           foregroundColor: Colors.white,
@@ -312,7 +312,7 @@ class _RestrictionSheetState extends State<_RestrictionSheet> {
         subtitle: Text(
           active
               ? 'Aktiv - ${_expiryLabel(_active['all']!)}'
-              : 'Sperrt saemtliche Funktionen (klassischer Ban)',
+              : 'Sperrt sämtliche Funktionen (klassischer Ban)',
           style: TextStyle(
               color: active ? Colors.redAccent : Colors.white38, fontSize: 11),
         ),

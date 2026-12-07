@@ -73,7 +73,7 @@ class _ShamanicJourneyToolScreenState extends State<ShamanicJourneyToolScreen>
           ),
         ),
         backgroundColor: Colors.transparent,
-        title: const Text('🥁 Schamanische Reise',
+        title: const Text('Schamanische Reise',
             style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
         iconTheme: const IconThemeData(color: Colors.white),
         bottom: TabBar(
@@ -485,7 +485,7 @@ class _JourneyTimerScreenState extends State<_JourneyTimerScreen> {
                           color: _kDeep,
                           fontSize: 11,
                           fontWeight: FontWeight.w700,
-                          letterSpacing: 1.2)),
+                          letterSpacing: 0)),
                   const SizedBox(height: 6),
                   Text(widget.intention,
                       style: const TextStyle(
@@ -518,7 +518,7 @@ class _JourneyTimerScreenState extends State<_JourneyTimerScreen> {
                               color: Colors.white,
                               fontSize: 44,
                               fontWeight: FontWeight.w300,
-                              letterSpacing: 2)),
+                              letterSpacing: 0)),
                       const SizedBox(height: 6),
                       Text(
                           '${_kWorldLabels[widget.world]} • ${_kMethodLabels[widget.method]}',
@@ -618,7 +618,7 @@ class _JourneyJournalScreenState extends State<_JourneyJournalScreen> {
       });
       if (!mounted) return;
       ScaffoldMessenger.of(context)
-          .showSnackBar(const SnackBar(content: Text('Reise gespeichert 🥁')));
+          .showSnackBar(const SnackBar(content: Text('Reise gespeichert')));
       Navigator.pop(context);
     } catch (e) {
       if (!mounted) return;
@@ -1753,7 +1753,7 @@ class _GuideDetailSheet extends StatelessWidget {
                       color: color,
                       fontSize: 11,
                       fontWeight: FontWeight.w700,
-                      letterSpacing: 1.1)),
+                      letterSpacing: 0)),
               const SizedBox(height: 4),
               Text(body,
                   style: const TextStyle(

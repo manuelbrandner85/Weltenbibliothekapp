@@ -633,7 +633,7 @@ class _PracticeDetailSheetState extends State<_PracticeDetailSheet> {
               ],
             ),
             const SizedBox(height: 18),
-            _sectionTitle('🎯 Tagesziel'),
+            _sectionTitle('Tagesziel'),
             const SizedBox(height: 4),
             Text(p.target,
                 style: TextStyle(
@@ -641,7 +641,7 @@ class _PracticeDetailSheetState extends State<_PracticeDetailSheet> {
                     fontSize: 15,
                     fontWeight: FontWeight.w600)),
             const SizedBox(height: 20),
-            _sectionTitle('🧬 Evidenz'),
+            _sectionTitle('Evidenz'),
             const SizedBox(height: 6),
             Text(p.evidence,
                 style: const TextStyle(
@@ -650,7 +650,7 @@ class _PracticeDetailSheetState extends State<_PracticeDetailSheet> {
                   height: 1.55,
                 )),
             const SizedBox(height: 24),
-            _sectionTitle('📖 Wikipedia'),
+            _sectionTitle('Wikipedia'),
             const SizedBox(height: 8),
             if (_wikiLoading)
               const Padding(
@@ -709,5 +709,5 @@ class _PracticeDetailSheetState extends State<_PracticeDetailSheet> {
           color: Colors.white70,
           fontSize: 12,
           fontWeight: FontWeight.w700,
-          letterSpacing: 2));
+          letterSpacing: 0));
 }

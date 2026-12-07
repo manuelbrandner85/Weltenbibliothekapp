@@ -343,10 +343,10 @@ class _ReportsInboxTabState extends State<_ReportsInboxTab> {
       setState(() => _reports.removeWhere((e) => e['id'] == id));
       widget.onChanged();
       ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
-          content: Text('Meldung geloescht'), backgroundColor: Colors.green));
+          content: Text('Meldung gelöscht'), backgroundColor: Colors.green));
     } else {
       ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
-          content: Text('Loeschen fehlgeschlagen'),
+          content: Text('Löschen fehlgeschlagen'),
           backgroundColor: Colors.redAccent));
     }
   }
@@ -360,8 +360,8 @@ class _ReportsInboxTabState extends State<_ReportsInboxTab> {
                 style: TextStyle(color: Colors.white)),
             content: Text(
                 _filterStatus == 'all'
-                    ? 'Wirklich ALLE Meldungen unwiderruflich loeschen?'
-                    : 'Wirklich alle Meldungen mit Status "$_filterStatus" loeschen?',
+                    ? 'Wirklich ALLE Meldungen unwiderruflich löschen?'
+                    : 'Wirklich alle Meldungen mit Status "$_filterStatus" löschen?',
                 style: const TextStyle(color: Colors.white70)),
             actions: [
               TextButton(
@@ -369,7 +369,7 @@ class _ReportsInboxTabState extends State<_ReportsInboxTab> {
                   child: const Text('Abbrechen')),
               TextButton(
                   onPressed: () => Navigator.pop(ctx, true),
-                  child: const Text('Loeschen',
+                  child: const Text('Löschen',
                       style: TextStyle(color: Colors.redAccent))),
             ],
           ),
@@ -557,7 +557,7 @@ class _ReportsInboxTabState extends State<_ReportsInboxTab> {
                     _deleteReport(r);
                   },
                   icon: const Icon(Icons.delete_forever_rounded, size: 16),
-                  label: const Text('Loeschen'),
+                  label: const Text('Löschen'),
                   style: ElevatedButton.styleFrom(
                       backgroundColor: Colors.red.shade900,
                       foregroundColor: Colors.white),
@@ -826,8 +826,8 @@ class _ReportsInboxTabState extends State<_ReportsInboxTab> {
                       size: 16, color: Colors.redAccent),
                   label: Text(
                       _filterStatus == 'all'
-                          ? 'Alle Meldungen loeschen'
-                          : 'Gefilterte loeschen',
+                          ? 'Alle Meldungen löschen'
+                          : 'Gefilterte löschen',
                       style: const TextStyle(
                           color: Colors.redAccent, fontSize: 12)),
                 ),
@@ -1162,7 +1162,7 @@ class _AuditLogTabState extends State<_AuditLogTab> {
     await Clipboard.setData(ClipboardData(text: buf.toString()));
     if (mounted) {
       ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-        content: Text('📋 ${rows.length} Eintraege als CSV kopiert'),
+        content: Text('📋 ${rows.length} Einträge als CSV kopiert'),
         backgroundColor: const Color(0xFF201B18),
       ));
     }
@@ -1179,7 +1179,7 @@ class _AuditLogTabState extends State<_AuditLogTab> {
       builder: (ctx) => WBAlertDialog(
         backgroundColor: const Color(0xFF161311),
         shape: WBSlabShape(borderRadius: BorderRadius.circular(16)),
-        title: const Text('Aktion rueckgaengig?',
+        title: const Text('Aktion rückgängig?',
             style: TextStyle(color: Colors.white)),
         content: Text(
           'Letzte Aktion: ${entry['action'] ?? '?'}\nZiel: ${entry['target_identity'] ?? entry['target_id'] ?? '?'}',
@@ -1203,7 +1203,7 @@ class _AuditLogTabState extends State<_AuditLogTab> {
     if (mounted) {
       ScaffoldMessenger.of(context).showSnackBar(SnackBar(
         content: Text(
-            ok ? '↩️ Aktion rueckgaengig gemacht' : '❌ Undo fehlgeschlagen'),
+            ok ? '↩️ Aktion rückgängig gemacht' : '❌ Undo fehlgeschlagen'),
         backgroundColor: ok ? Colors.green : Colors.red,
       ));
       if (ok) _load();
@@ -1221,7 +1221,7 @@ class _AuditLogTabState extends State<_AuditLogTab> {
   Future<void> _deleteEntry(Map<String, dynamic> l) async {
     final logId = (l['log_id'] as String?) ?? '';
     if (!logId.startsWith('audit_')) {
-      _toast('Dieser Eintrag (Chat-Historie) ist nicht loeschbar.',
+      _toast('Dieser Eintrag (Chat-Historie) ist nicht löschbar.',
           color: Colors.orange);
       return;
     }
@@ -1230,9 +1230,9 @@ class _AuditLogTabState extends State<_AuditLogTab> {
     if (!mounted) return;
     if (ok) {
       setState(() => _logs.removeWhere((e) => e['log_id'] == logId));
-      _toast('Eintrag geloescht', color: Colors.green);
+      _toast('Eintrag gelöscht', color: Colors.green);
     } else {
-      _toast('Loeschen fehlgeschlagen', color: Colors.red);
+      _toast('Löschen fehlgeschlagen', color: Colors.red);
     }
   }
 
@@ -1244,7 +1244,7 @@ class _AuditLogTabState extends State<_AuditLogTab> {
             title: const Text('Audit-Log leeren',
                 style: TextStyle(color: Colors.white)),
             content: const Text(
-                'Wirklich ALLE Audit-/Log-Eintraege unwiderruflich loeschen?',
+                'Wirklich ALLE Audit-/Log-Einträge unwiderruflich löschen?',
                 style: TextStyle(color: Colors.white70)),
             actions: [
               TextButton(
@@ -1252,7 +1252,7 @@ class _AuditLogTabState extends State<_AuditLogTab> {
                   child: const Text('Abbrechen')),
               TextButton(
                   onPressed: () => Navigator.pop(ctx, true),
-                  child: const Text('Alles loeschen',
+                  child: const Text('Alles löschen',
                       style: TextStyle(color: Colors.redAccent))),
             ],
           ),
@@ -1305,7 +1305,7 @@ class _AuditLogTabState extends State<_AuditLogTab> {
             // v123: Undo last action (root_admin only)
             if (widget.isRootAdmin && _lastUndoableEntry != null)
               IconButton(
-                tooltip: 'Letzte Aktion rueckgaengig',
+                tooltip: 'Letzte Aktion rückgängig',
                 icon:
                     const Icon(Icons.undo_rounded, color: Colors.orangeAccent),
                 onPressed: _undo,

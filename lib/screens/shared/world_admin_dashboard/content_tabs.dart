@@ -1113,7 +1113,7 @@ class _VideoManagerTabState extends State<_VideoManagerTab> {
     final id = v['id'] as String? ?? '';
     if (id.isEmpty) return;
     final ok = await WorldAdminServiceV162.confirmArchiveVideo(id);
-    _snack(ok ? 'Video bestaetigt (sichtbar)' : 'Fehler beim Bestaetigen',
+    _snack(ok ? 'Video bestätigt (sichtbar)' : 'Fehler beim Bestätigen',
         color: ok ? Colors.green : Colors.orange);
     if (ok) _load();
   }
@@ -1134,9 +1134,9 @@ class _VideoManagerTabState extends State<_VideoManagerTab> {
       context: context,
       builder: (ctx) => WBAlertDialog(
         backgroundColor: const Color(0xFF161311),
-        title: const Text('Video loeschen?',
+        title: const Text('Video löschen?',
             style: TextStyle(color: Colors.white, fontSize: 15)),
-        content: const Text('Das Video wird endgueltig entfernt.',
+        content: const Text('Das Video wird endgültig entfernt.',
             style: TextStyle(color: Colors.white70, fontSize: 13)),
         actions: [
           TextButton(
@@ -1146,14 +1146,14 @@ class _VideoManagerTabState extends State<_VideoManagerTab> {
           ElevatedButton(
               onPressed: () => Navigator.pop(ctx, true),
               style: ElevatedButton.styleFrom(backgroundColor: Colors.red),
-              child: const Text('Loeschen',
+              child: const Text('Löschen',
                   style: TextStyle(color: Colors.white))),
         ],
       ),
     );
     if (confirmed != true) return;
     final ok = await WorldAdminServiceV162.deleteArchiveVideo(id);
-    _snack(ok ? 'Video geloescht' : 'Fehler beim Loeschen',
+    _snack(ok ? 'Video gelöscht' : 'Fehler beim Löschen',
         color: ok ? Colors.green : Colors.orange);
     if (ok) _load();
   }
@@ -1337,7 +1337,7 @@ class _VideoManagerTabState extends State<_VideoManagerTab> {
               onPressed: () {
                 if (selectedWorlds.isEmpty) {
                   ScaffoldMessenger.of(ctx).showSnackBar(const SnackBar(
-                    content: Text('Mindestens eine Welt waehlen'),
+                    content: Text('Mindestens eine Welt wählen'),
                     backgroundColor: Colors.orange,
                   ));
                   return;
@@ -1593,7 +1593,7 @@ class _VideoManagerTabState extends State<_VideoManagerTab> {
                                                 Icons.delete_outline_rounded,
                                                 color: Colors.red,
                                                 size: 16),
-                                            tooltip: 'Loeschen',
+                                            tooltip: 'Löschen',
                                             onPressed: () => _delete(v),
                                             padding: EdgeInsets.zero,
                                             constraints: const BoxConstraints(
@@ -1923,7 +1923,7 @@ class _AddVideoDialogState extends State<_AddVideoDialog> {
     } else {
       setState(() {
         _saving = false;
-        _saveError = 'Einpflegen fehlgeschlagen -- URL oder ID pruefen.';
+        _saveError = 'Einpflegen fehlgeschlagen -- URL oder ID prüfen.';
       });
     }
   }
@@ -1970,7 +1970,7 @@ class _AddVideoDialogState extends State<_AddVideoDialog> {
             onPressed: _goBack,
             padding: EdgeInsets.zero,
             constraints: const BoxConstraints(),
-            tooltip: 'Zurueck zur Suche',
+            tooltip: 'Zurück zur Suche',
           ),
       ]),
       content: SizedBox(width: 500, child: _buildContent()),
@@ -1989,7 +1989,7 @@ class _AddVideoDialogState extends State<_AddVideoDialog> {
             child: Column(mainAxisSize: MainAxisSize.min, children: [
               CircularProgressIndicator(),
               SizedBox(height: 12),
-              Text('Suche laeuft...',
+              Text('Suche läuft...',
                   style: TextStyle(color: Colors.white54, fontSize: 13)),
             ]),
           ),
@@ -2031,7 +2031,7 @@ class _AddVideoDialogState extends State<_AddVideoDialog> {
         ),
       const SizedBox(height: 8),
       const Text(
-        'Tipp: Themennamen eingeben zum Suchen,\noder YouTube-URL direkt einfuegen.',
+        'Tipp: Themennamen eingeben zum Suchen,\noder YouTube-URL direkt einfügen.',
         style: TextStyle(color: Colors.white38, fontSize: 11),
       ),
     ]);
@@ -2132,7 +2132,7 @@ class _AddVideoDialogState extends State<_AddVideoDialog> {
             child: Text(
               'Vorschlag via '
               '${_suggestSource == 'heuristic' ? 'Keywords' : 'KI'}'
-              ' -- bitte pruefen',
+              ' -- bitte prüfen',
               style: TextStyle(color: widget.accentBright, fontSize: 11),
             ),
           ),

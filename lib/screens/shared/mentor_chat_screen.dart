@@ -731,7 +731,7 @@ class _MentorChatScreenState extends State<MentorChatScreen>
               color: Colors.white.withValues(alpha: 0.5),
             ),
             onPressed: _clearChat,
-            tooltip: 'Chat loeschen',
+            tooltip: 'Chat löschen',
           ),
         ],
       ),
@@ -1017,11 +1017,11 @@ class _MentorChatScreenState extends State<MentorChatScreen>
               const Icon(Icons.fact_check, color: Colors.white70, size: 18),
               const SizedBox(width: 8),
               const Text(
-                'FAKTENCHECK',
+                'Faktencheck',
                 style: TextStyle(
                   color: Colors.white54,
                   fontSize: 11,
-                  letterSpacing: 2,
+                  letterSpacing: 0,
                   fontWeight: FontWeight.w700,
                 ),
               ),

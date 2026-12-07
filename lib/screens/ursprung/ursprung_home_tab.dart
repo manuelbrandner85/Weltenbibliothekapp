@@ -276,7 +276,7 @@ class _UrsprungHomeTabState extends State<UrsprungHomeTab> {
                 // C: unified skeleton -- Mentor directly under the Hero
                 // (below the quick-nav) in every world. Header uses the
                 // shared WbSectionHeader; _mentorKey stays the anchor.
-                _sectionLabel('MENTOR', key: _mentorKey),
+                _sectionLabel('Mentor', key: _mentorKey),
                 const SizedBox(height: 12),
                 _buildMentorButton(context),
                 const SizedBox(height: 28),
@@ -289,7 +289,7 @@ class _UrsprungHomeTabState extends State<UrsprungHomeTab> {
                 DailyRevelationCard(
                   accent: _cyan,
                   emoji: '🌌',
-                  label: 'IMPULS DES TAGES',
+                  label: 'Impuls des Tages',
                   principles: DailyRevelationCard.ursprungInsights,
                 ),
                 const SizedBox(height: 12),
@@ -306,7 +306,7 @@ class _UrsprungHomeTabState extends State<UrsprungHomeTab> {
                 const SizedBox(height: 28),
 
                 // ── COMMUNITY: Beiträge-Feed ──
-                _sectionLabel('COMMUNITY'),
+                _sectionLabel('Community'),
                 const SizedBox(height: 12),
                 _buildToolCard(
                   context: context,
@@ -319,13 +319,13 @@ class _UrsprungHomeTabState extends State<UrsprungHomeTab> {
                 const SizedBox(height: 28),
 
                 // ── KERN-TOOL: Zeitleiste der Menschheitsursprünge ──
-                _sectionLabel('KERN-TOOL'),
+                _sectionLabel('Kern-Tool'),
                 const SizedBox(height: 12),
                 _buildTimelineCard(context),
                 const SizedBox(height: 28),
 
                 // ── INTERAKTIVE WERKZEUGE ──
-                _sectionLabel('WERKZEUGE', key: _toolsKey),
+                _sectionLabel('Werkzeuge', key: _toolsKey),
                 const SizedBox(height: 12),
                 _buildToolCard(
                   context: context,
@@ -387,7 +387,7 @@ class _UrsprungHomeTabState extends State<UrsprungHomeTab> {
                   emoji: '⚛️',
                   title: 'Quantenphysik-Simulator',
                   subtitle:
-                      'Doppelspalt - Wellenfunktion - Tunneling - Unschaerfe',
+                      'Doppelspalt - Wellenfunktion - Tunneling - Unschärfe',
                   builder: (_) => const QuantenphysikScreen(),
                 ),
                 const SizedBox(height: 28),
@@ -397,7 +397,7 @@ class _UrsprungHomeTabState extends State<UrsprungHomeTab> {
                 // anchor (_planetKey) stays on the section header.
                 WbCollapsibleSection(
                   key: _planetKey,
-                  label: 'LEBENDIGER PLANET',
+                  label: 'Lebendiger Planet',
                   accent: _cyan,
                   accentBright: _cyanAccent,
                   trailing: '5 Live-Tools',
@@ -408,7 +408,7 @@ class _UrsprungHomeTabState extends State<UrsprungHomeTab> {
                         photo: 'livestream',
                         emoji: '🎙️',
                         title: 'Livestream',
-                        subtitle: 'Live-Chat & Sprachraeume',
+                        subtitle: 'Live-Chat & Sprachräume',
                         builder: (_) => const UrsprungLiveChatScreen(),
                       ),
                       const SizedBox(height: 10),
@@ -477,11 +477,11 @@ class _UrsprungHomeTabState extends State<UrsprungHomeTab> {
                     onPressed: _openAllModules,
                     icon: const Icon(Icons.menu_book, color: _cyan),
                     label: Text(
-                      'ALLE $moduleCount MODULE',
+                      'Alle $moduleCount Module',
                       style: const TextStyle(
                         color: _cyan,
                         fontWeight: FontWeight.w700,
-                        letterSpacing: 2.0,
+                        letterSpacing: 0,
                       ),
                     ),
                     style: OutlinedButton.styleFrom(
@@ -524,8 +524,6 @@ class _UrsprungHomeTabState extends State<UrsprungHomeTab> {
       WbSectionHeader(
         key: key,
         label: s,
-        accent: _cyan,
-        accentBright: _cyanAccent,
         trailing: trailing,
       );
 
@@ -573,7 +571,7 @@ class _UrsprungHomeTabState extends State<UrsprungHomeTab> {
                     style: TextStyle(
                       color: _cyan,
                       fontSize: 10,
-                      letterSpacing: 2.0,
+                      letterSpacing: 0,
                       fontWeight: FontWeight.w700,
                     ),
                   ),
@@ -660,10 +658,10 @@ class _UrsprungHomeTabState extends State<UrsprungHomeTab> {
                           ),
                         ),
                         child: const Text(
-                          'WELT IV · CIA QUANTEN-CODE',
+                          'Welt IV · CIA Quanten-Code',
                           style: TextStyle(
                             fontSize: 9,
-                            letterSpacing: 3.0,
+                            letterSpacing: 0,
                             color: _cyan,
                             fontWeight: FontWeight.w700,
                           ),
@@ -685,11 +683,11 @@ class _UrsprungHomeTabState extends State<UrsprungHomeTab> {
                   ),
                   const SizedBox(height: 16),
                   Text(
-                    'URSPRUNG',
+                    'Ursprung',
                     style: GoogleFonts.inter(
                       fontWeight: FontWeight.w200,
                       fontSize: 36,
-                      letterSpacing: 10.0,
+                      letterSpacing: 0,
                       color: Colors.white,
                     ),
                   ),
@@ -700,7 +698,7 @@ class _UrsprungHomeTabState extends State<UrsprungHomeTab> {
                       fontSize: 14,
                       color: _cyan,
                       fontWeight: FontWeight.w400,
-                      letterSpacing: 2.0,
+                      letterSpacing: 0,
                     ),
                   ),
                   const SizedBox(height: 16),
@@ -750,7 +748,7 @@ class _UrsprungHomeTabState extends State<UrsprungHomeTab> {
         MentorHeroCard(
           world: 'ursprung',
           mentorName: 'Alchemist',
-          tagline: 'Bewusstsein - Quanten - Realitaet',
+          tagline: 'Bewusstsein - Quanten - Realität',
           icon: Icons.all_inclusive_rounded,
           onTap: () => Navigator.push(
             context,
@@ -830,8 +828,8 @@ class _UrsprungHomeTabState extends State<UrsprungHomeTab> {
                     ),
                     const SizedBox(height: 4),
                     Text(
-                      'Schoepfungsmythen, Urkulturen & offene Fragen -- '
-                      'interaktiv von den Anfaengen bis heute.',
+                      'Schöpfungsmythen, Urkulturen & offene Fragen -- '
+                      'interaktiv von den Anfängen bis heute.',
                       style: TextStyle(
                         color: Colors.white.withValues(alpha: 0.6),
                         fontSize: 12,
@@ -883,7 +881,7 @@ class _UrsprungHomeTabState extends State<UrsprungHomeTab> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        _sectionLabel('ZWEIGE', trailing: '5 Pfade · 25 Module'),
+        _sectionLabel('Zweige', trailing: '5 Pfade · 25 Module'),
         const SizedBox(height: 14),
         SizedBox(
           height: 130,
@@ -1029,7 +1027,7 @@ class _UrsprungHomeTabState extends State<UrsprungHomeTab> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        _sectionLabel('NÄCHSTES MODUL'),
+        _sectionLabel('Nächstes Modul'),
         const SizedBox(height: 14),
         GestureDetector(
           onTap: () => _openLesson(code),
@@ -1080,7 +1078,7 @@ class _UrsprungHomeTabState extends State<UrsprungHomeTab> {
                           color: _cyan,
                           fontSize: 10,
                           fontWeight: FontWeight.w800,
-                          letterSpacing: 1.5,
+                          letterSpacing: 0,
                         ),
                       ),
                     ),
@@ -1099,12 +1097,12 @@ class _UrsprungHomeTabState extends State<UrsprungHomeTab> {
                           borderRadius: BorderRadius.circular(4),
                         ),
                         child: const Text(
-                          'BOSS',
+                          'Boss',
                           style: TextStyle(
                             color: Colors.black,
                             fontSize: 9,
                             fontWeight: FontWeight.w900,
-                            letterSpacing: 1.0,
+                            letterSpacing: 0,
                           ),
                         ),
                       ),
@@ -1120,7 +1118,7 @@ class _UrsprungHomeTabState extends State<UrsprungHomeTab> {
                     color: _cyan.withValues(alpha: 0.85),
                     fontSize: 10,
                     fontWeight: FontWeight.w700,
-                    letterSpacing: 2.0,
+                    letterSpacing: 0,
                   ),
                 ),
                 const SizedBox(height: 4),
@@ -1163,12 +1161,12 @@ class _UrsprungHomeTabState extends State<UrsprungHomeTab> {
                     ),
                     const Spacer(),
                     Text(
-                      'Jetzt beginnen →',
+                      'Jetzt beginnen',
                       style: TextStyle(
                         color: _cyan.withValues(alpha: 0.9),
                         fontSize: 12,
                         fontWeight: FontWeight.w700,
-                        letterSpacing: 1.0,
+                        letterSpacing: 0,
                       ),
                     ),
                   ],
@@ -1189,7 +1187,7 @@ class _UrsprungHomeTabState extends State<UrsprungHomeTab> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        _sectionLabel('ZULETZT ABGESCHLOSSEN'),
+        _sectionLabel('Zuletzt abgeschlossen'),
         const SizedBox(height: 14),
         for (final m in list)
           Padding(
@@ -1250,7 +1248,7 @@ class _UrsprungHomeTabState extends State<UrsprungHomeTab> {
                             color: _cyan.withValues(alpha: 0.85),
                             fontSize: 10,
                             fontWeight: FontWeight.w800,
-                            letterSpacing: 1.5,
+                            letterSpacing: 0,
                           ),
                         ),
                         const SizedBox(width: 8),
@@ -1303,12 +1301,12 @@ class _UrsprungHomeTabState extends State<UrsprungHomeTab> {
               Icon(Icons.emoji_events, color: Colors.black, size: 28),
               SizedBox(width: 10),
               Text(
-                'URSPRUNG ERWACHT',
+                'Ursprung erwacht',
                 style: TextStyle(
                   color: Colors.black,
                   fontSize: 16,
                   fontWeight: FontWeight.w900,
-                  letterSpacing: 2.0,
+                  letterSpacing: 0,
                 ),
               ),
             ],
@@ -1411,11 +1409,11 @@ class _UrsprungHomeTabState extends State<UrsprungHomeTab> {
               const SizedBox(width: 8),
               Expanded(
                 child: Text(
-                  'BASIEREND AUF DEKLASSIFIZIERTEN CIA-DOKUMENTEN',
+                  'Basierend auf deklassifizierten CIA-Dokumenten',
                   style: TextStyle(
                     color: _cyan.withValues(alpha: 0.7),
                     fontSize: 9,
-                    letterSpacing: 2.0,
+                    letterSpacing: 0,
                     fontWeight: FontWeight.w700,
                   ),
                 ),

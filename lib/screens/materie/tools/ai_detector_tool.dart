@@ -202,8 +202,8 @@ class _AiDetectorToolState extends State<AiDetectorTool> {
             ),
           ])),
           OsintSourceBanner(
-            source: 'Wahrscheinlichkeits-Schaetzung ob Text KI-generiert '
-                'ist, ueber den Weltenbibliothek-Worker. Ergebnis ist '
+            source: 'Wahrscheinlichkeits-Schätzung ob Text KI-generiert '
+                'ist, über den Weltenbibliothek-Worker. Ergebnis ist '
                 'statistisch, kein Beweis. ',
             accent: _kAccent,
           ),

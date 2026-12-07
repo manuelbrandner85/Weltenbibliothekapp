@@ -183,7 +183,7 @@ class _QuantenphysikScreenState extends State<QuantenphysikScreen>
       ),
       presets: <_QuantumPreset>[
         _QuantumPreset(
-          'Rotes Licht (grosse Wellenlaenge)',
+          'Rotes Licht (grosse Wellenlänge)',
           () => setState(() {
             _wavelength = 0.45;
             _slitSeparation = 0.5;
@@ -191,7 +191,7 @@ class _QuantenphysikScreenState extends State<QuantenphysikScreen>
           }),
         ),
         _QuantumPreset(
-          'Blaues Licht (kleine Wellenlaenge)',
+          'Blaues Licht (kleine Wellenlänge)',
           () => setState(() {
             _wavelength = 0.1;
             _slitSeparation = 0.5;
@@ -222,7 +222,7 @@ class _QuantenphysikScreenState extends State<QuantenphysikScreen>
       }),
       controls: [
         _sliderRow(
-          'Wellenlaenge lambda',
+          'Wellenlänge lambda',
           _wavelength,
           0.05,
           0.5,
@@ -400,7 +400,7 @@ class _QuantenphysikScreenState extends State<QuantenphysikScreen>
           }),
         ),
         _QuantumPreset(
-          'Duenne Barriere (starkes Tunneln)',
+          'Dünne Barriere (starkes Tunneln)',
           () => setState(() {
             _barrierHeight = 2.5;
             _particleEnergy = 1.0;
@@ -431,7 +431,7 @@ class _QuantenphysikScreenState extends State<QuantenphysikScreen>
       }),
       controls: [
         _sliderRow(
-          'Barrierenhoehe V',
+          'Barrierenhöhe V',
           _barrierHeight,
           0.5,
           4.0,
@@ -496,8 +496,8 @@ class _QuantenphysikScreenState extends State<QuantenphysikScreen>
             const SizedBox(height: 4),
             Text(
               product <= 0.501
-                  ? 'Minimal-Unschaerfe (Grundzustand eines harmonischen Oszillators)'
-                  : 'Produkt liegt ueber der Unschaerfegrenze hbar/2',
+                  ? 'Minimal-Unschärfe (Grundzustand eines harmonischen Oszillators)'
+                  : 'Produkt liegt über der Unschärfegrenze hbar/2',
               style: TextStyle(
                 color: Colors.white.withValues(alpha: 0.6),
                 fontSize: 11,
@@ -521,7 +521,7 @@ class _QuantenphysikScreenState extends State<QuantenphysikScreen>
       onReset: () => setState(() => _sigmaX = _defSigmaX),
       controls: [
         _sliderRow(
-          'Ortsunschaerfe Delta_x',
+          'Ortsunschärfe Delta_x',
           _sigmaX,
           0.1,
           1.5,
@@ -629,7 +629,7 @@ class _QuantenphysikScreenState extends State<QuantenphysikScreen>
                     const Icon(Icons.tune, color: _cyan, size: 16),
                     const SizedBox(width: 8),
                     Text(
-                      'Voreinstellung waehlen',
+                      'Voreinstellung wählen',
                       style: TextStyle(
                         color: Colors.white.withValues(alpha: 0.7),
                         fontSize: 13,
@@ -718,18 +718,18 @@ class _QuantenphysikScreenState extends State<QuantenphysikScreen>
                 _helpRow(
                   Icons.tab,
                   'Reiter oben',
-                  'Wechsle zwischen den vier Quantenphaenomenen.',
+                  'Wechsle zwischen den vier Quantenphänomenen.',
                 ),
                 _helpRow(
                   Icons.tune,
                   'Voreinstellung',
-                  'Waehle ein fertiges Experiment - die Regler springen auf '
+                  'Wähle ein fertiges Experiment - die Regler springen auf '
                       'sinnvolle Werte.',
                 ),
                 _helpRow(
                   Icons.drag_handle,
                   'Regler',
-                  'Veraendere einzelne Parameter und beobachte die Wirkung '
+                  'Verändere einzelne Parameter und beobachte die Wirkung '
                       'sofort im Diagramm.',
                 ),
                 _helpRow(
@@ -1040,7 +1040,7 @@ class _DoppelspaltPainter extends CustomPainter {
         ..strokeCap = StrokeCap.round,
     );
 
-    _drawLabel(canvas, 'Intensitaet vs. Schirmposition', _cyan);
+    _drawLabel(canvas, 'Intensität vs. Schirmposition', _cyan);
   }
 
   void _drawAxes(Canvas canvas, Size size) {

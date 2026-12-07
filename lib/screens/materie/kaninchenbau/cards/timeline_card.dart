@@ -32,11 +32,11 @@ class TimelineCard extends StatelessWidget {
                   color: KbDesign.goldAccent, size: 18),
               const SizedBox(width: 8),
               const Text(
-                'ZEITSTRAHL',
+                'Zeitstrahl',
                 style: TextStyle(
                   color: Colors.white70,
                   fontSize: 11,
-                  letterSpacing: 2,
+                  letterSpacing: 0,
                   fontWeight: FontWeight.bold,
                 ),
               ),

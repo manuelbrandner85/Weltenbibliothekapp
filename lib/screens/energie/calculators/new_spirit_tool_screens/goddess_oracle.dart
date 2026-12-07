@@ -242,7 +242,7 @@ class _GoddessOracleScreenState extends State<GoddessOracleScreen> {
       backgroundColor: Color(0xFF0A0A0A),
       appBar: WBGlassAppBar(
         world: WBWorld.energie,
-        title: '🌺 Göttinnen & Götter Orakel',
+        title: 'Göttinnen & Götter Orakel',
       ),
       body: Container(
         decoration: WBBoxDecoration(

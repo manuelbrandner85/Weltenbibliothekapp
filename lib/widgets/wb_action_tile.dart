@@ -136,7 +136,7 @@ class WbActionTile extends StatelessWidget {
       height: 64,
       child: DecoratedBox(
         position: DecorationPosition.foreground,
-        decoration: const WBFrameDecoration(null, radius: 12),
+        decoration: const WBFrameDecoration(radius: 12),
         child: ClipRRect(
           borderRadius: BorderRadius.circular(12),
           child: WBRemotePicture(

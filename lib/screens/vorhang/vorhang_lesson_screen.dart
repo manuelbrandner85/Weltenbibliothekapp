@@ -233,7 +233,7 @@ class _VorhangLessonScreenState extends State<VorhangLessonScreen> {
           if (mounted) {
             ScaffoldMessenger.of(context).showSnackBar(
               SnackBar(
-                content: Text('🏆 +$xpAwarded XP – Modul abgeschlossen!'),
+                content: Text('+$xpAwarded XP – Modul abgeschlossen!'),
                 backgroundColor: _gold,
               ),
             );
@@ -302,7 +302,7 @@ class _VorhangLessonScreenState extends State<VorhangLessonScreen> {
                 labelStyle: TextStyle(
                   fontSize: 12,
                   fontWeight: FontWeight.w700,
-                  letterSpacing: 1.2,
+                  letterSpacing: 0,
                 ),
                 tabs: [
                   Tab(icon: Icon(Icons.menu_book, size: 18), text: 'Theorie'),
@@ -497,12 +497,12 @@ class _VorhangLessonScreenState extends State<VorhangLessonScreen> {
                           const SizedBox(width: 8),
                           const Expanded(
                             child: Text(
-                              'INHALTSVERZEICHNIS',
+                              'Inhaltsverzeichnis',
                               style: TextStyle(
                                 color: _gold,
                                 fontSize: 11,
                                 fontWeight: FontWeight.w700,
-                                letterSpacing: 2.0,
+                                letterSpacing: 0,
                               ),
                             ),
                           ),
@@ -612,12 +612,12 @@ class _VorhangLessonScreenState extends State<VorhangLessonScreen> {
                   const Icon(Icons.edit_note, color: _gold, size: 24),
                   const SizedBox(width: 10),
                   const Text(
-                    'PRAKTISCHE ÜBUNG',
+                    'Praktische Übung',
                     style: TextStyle(
                       color: _gold,
                       fontSize: 12,
                       fontWeight: FontWeight.w700,
-                      letterSpacing: 3.0,
+                      letterSpacing: 0,
                     ),
                   ),
                 ],
@@ -713,7 +713,7 @@ class _VorhangLessonScreenState extends State<VorhangLessonScreen> {
                       color: _gold,
                       fontSize: 12,
                       fontWeight: FontWeight.w800,
-                      letterSpacing: 3.0,
+                      letterSpacing: 0,
                     ),
                   ),
                   const Spacer(),
@@ -824,11 +824,11 @@ class _VorhangLessonScreenState extends State<VorhangLessonScreen> {
                   )
                 : const Icon(Icons.check, color: Colors.black),
             label: const Text(
-              'TEST ABGEBEN',
+              'Test abgeben',
               style: TextStyle(
                 color: Colors.black,
                 fontWeight: FontWeight.w800,
-                letterSpacing: 2.0,
+                letterSpacing: 0,
               ),
             ),
             style: ElevatedButton.styleFrom(
@@ -851,7 +851,7 @@ class _VorhangLessonScreenState extends State<VorhangLessonScreen> {
               style: TextStyle(
                 color: _gold,
                 fontWeight: FontWeight.w700,
-                letterSpacing: 1.5,
+                letterSpacing: 0,
               ),
             ),
             style: OutlinedButton.styleFrom(
@@ -1070,12 +1070,12 @@ class _VorhangLessonScreenState extends State<VorhangLessonScreen> {
               const Icon(Icons.play_circle_outline, color: _gold, size: 22),
               const SizedBox(width: 8),
               const Text(
-                'VERTIEFUNG · VIDEOS',
+                'Vertiefung · Videos',
                 style: TextStyle(
                   color: _gold,
                   fontSize: 12,
                   fontWeight: FontWeight.w700,
-                  letterSpacing: 3.0,
+                  letterSpacing: 0,
                 ),
               ),
               const Spacer(),
@@ -1392,7 +1392,7 @@ class _VorhangLessonScreenState extends State<VorhangLessonScreen> {
                       color: _gold.withValues(alpha: 0.85),
                       fontSize: 10,
                       fontWeight: FontWeight.w700,
-                      letterSpacing: 2.0,
+                      letterSpacing: 0,
                     ),
                   ),
                   const SizedBox(height: 6),
@@ -1725,7 +1725,7 @@ class _QuickReviewScreenState extends State<_QuickReviewScreen> {
         iconTheme: IconThemeData(color: accent),
         title: Text(
           'Quick-Review · ${_index + 1}/${widget.questions.length}',
-          style: TextStyle(color: accent, fontSize: 14, letterSpacing: 1.0),
+          style: TextStyle(color: accent, fontSize: 14, letterSpacing: 0),
         ),
       ),
       body: SafeArea(
@@ -1766,12 +1766,12 @@ class _QuickReviewScreenState extends State<_QuickReviewScreen> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          'FRAGE',
+                          'Frage',
                           style: TextStyle(
                             color: accent.withValues(alpha: 0.7),
                             fontSize: 10,
                             fontWeight: FontWeight.bold,
-                            letterSpacing: 2.0,
+                            letterSpacing: 0,
                           ),
                         ),
                         const SizedBox(height: 12),
@@ -1797,14 +1797,14 @@ class _QuickReviewScreenState extends State<_QuickReviewScreen> {
                               ),
                               const SizedBox(width: 8),
                               Text(
-                                'ANTWORT',
+                                'Antwort',
                                 style: TextStyle(
                                   color: Colors.greenAccent.withValues(
                                     alpha: 0.9,
                                   ),
                                   fontSize: 10,
                                   fontWeight: FontWeight.bold,
-                                  letterSpacing: 2.0,
+                                  letterSpacing: 0,
                                 ),
                               ),
                             ],
@@ -1867,7 +1867,7 @@ class _QuickReviewScreenState extends State<_QuickReviewScreen> {
                         : 'Fertig',
                     style: const TextStyle(
                       fontWeight: FontWeight.w700,
-                      letterSpacing: 1.0,
+                      letterSpacing: 0,
                     ),
                   ),
                 ),

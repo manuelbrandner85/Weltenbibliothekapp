@@ -92,7 +92,7 @@ class _CreatePostDialogState extends State<CreatePostDialog> {
         if (mounted) {
           ScaffoldMessenger.of(context).showSnackBar(
             const SnackBar(
-              content: Text('✅ Media erfolgreich hochgeladen!'),
+              content: Text('Media erfolgreich hochgeladen!'),
               backgroundColor: Colors.green,
               duration: Duration(seconds: 2),
             ),
@@ -109,7 +109,7 @@ class _CreatePostDialogState extends State<CreatePostDialog> {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text('❌ Upload fehlgeschlagen. Bitte erneut versuchen.'),
+            content: Text('Upload fehlgeschlagen. Bitte erneut versuchen.'),
             backgroundColor: Colors.red,
           ),
         );
@@ -139,12 +139,12 @@ class _CreatePostDialogState extends State<CreatePostDialog> {
   // style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
   // ),
   // const SizedBox(height: 16),
-  // const Text('🎯 Geplante Features:'),
+  // const Text('Geplante Features:'),
   // const SizedBox(height: 8),
-  // _buildFeatureItem('📸 Bilder direkt hochladen (JPG, PNG)'),
-  // _buildFeatureItem('🎥 Videos teilen (MP4, max 2 Min)'),
-  // _buildFeatureItem('✂️ Bild-Editor (Crop, Filter, Text)'),
-  // _buildFeatureItem('☁️ Cloudflare R2 Storage'),
+  // _buildFeatureItem('Bilder direkt hochladen (JPG, PNG)'),
+  // _buildFeatureItem('Videos teilen (MP4, max 2 Min)'),
+  // _buildFeatureItem('Bild-Editor (Crop, Filter, Text)'),
+  // _buildFeatureItem('Cloudflare R2 Storage'),
   // const SizedBox(height: 16),
   // Container(
   // padding: const EdgeInsets.all(12),
@@ -248,7 +248,7 @@ class _CreatePostDialogState extends State<CreatePostDialog> {
       if (mounted) {
         Navigator.of(context).pop(true); // Return true to indicate success
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('✅ Post erfolgreich erstellt!')),
+          const SnackBar(content: Text('Post erfolgreich erstellt!')),
         );
       }
     } catch (e) {
@@ -257,7 +257,7 @@ class _CreatePostDialogState extends State<CreatePostDialog> {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
               content:
-                  Text('❌ Etwas ist schiefgelaufen. Bitte erneut versuchen.')),
+                  Text('Etwas ist schiefgelaufen. Bitte erneut versuchen.')),
         );
       }
     }
@@ -415,7 +415,7 @@ class _CreatePostDialogState extends State<CreatePostDialog> {
                                       Padding(
                                         padding: const EdgeInsets.only(top: 4),
                                         child: Text(
-                                          '✅ Bereit zum Posten',
+                                          'Bereit zum Posten',
                                           style: TextStyle(
                                             fontSize: 11,
                                             color: Colors.green

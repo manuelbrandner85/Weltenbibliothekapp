@@ -621,7 +621,7 @@ class _AstralJournalScreenState extends State<AstralJournalScreen>
           const SizedBox(height: 16),
           // Beschreibung
           _buildFormCard(
-            label: 'ERFAHRUNG',
+            label: 'Erfahrung',
             child: TextField(
               controller: _descCtrl,
               maxLines: 4,
@@ -643,7 +643,7 @@ class _AstralJournalScreenState extends State<AstralJournalScreen>
             children: [
               Expanded(
                 child: _buildFormCard(
-                  label: 'DAUER',
+                  label: 'Dauer',
                   child: Row(
                     children: [
                       IconButton(
@@ -680,7 +680,7 @@ class _AstralJournalScreenState extends State<AstralJournalScreen>
               const SizedBox(width: 8),
               Expanded(
                 child: _buildFormCard(
-                  label: 'QUALITÄT',
+                  label: 'Qualität',
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: List.generate(5, (i) {
@@ -709,7 +709,7 @@ class _AstralJournalScreenState extends State<AstralJournalScreen>
           const SizedBox(height: 12),
           // Lebhaftigkeit + Kontrolle
           _buildFormCard(
-            label: 'LEBHAFTIGKEIT',
+            label: 'Lebhaftigkeit',
             child: Column(
               children: [
                 Row(
@@ -744,7 +744,7 @@ class _AstralJournalScreenState extends State<AstralJournalScreen>
           ),
           const SizedBox(height: 8),
           _buildFormCard(
-            label: 'KONTROLLE',
+            label: 'Kontrolle',
             child: Column(
               children: [
                 Row(
@@ -780,7 +780,7 @@ class _AstralJournalScreenState extends State<AstralJournalScreen>
           const SizedBox(height: 12),
           // Technik auswählen
           _buildFormCard(
-            label: 'VERWENDETE TECHNIK',
+            label: 'Verwendete Technik',
             child: Wrap(
               spacing: 6,
               runSpacing: 6,
@@ -828,7 +828,7 @@ class _AstralJournalScreenState extends State<AstralJournalScreen>
           const SizedBox(height: 12),
           // Besonderheiten-Tags
           _buildFormCard(
-            label: 'BESONDERHEITEN',
+            label: 'Besonderheiten',
             child: Wrap(
               spacing: 6,
               runSpacing: 6,
@@ -914,7 +914,7 @@ class _AstralJournalScreenState extends State<AstralJournalScreen>
               color: Colors.white.withValues(alpha: 0.4),
               fontSize: 10,
               fontWeight: FontWeight.w700,
-              letterSpacing: 1.2,
+              letterSpacing: 0,
             ),
           ),
           const SizedBox(height: 8),
@@ -1380,12 +1380,12 @@ class _TechniqueCardState extends State<_TechniqueCard> {
                     ),
                     const SizedBox(height: 10),
                     Text(
-                      'SCHRITTE',
+                      'Schritte',
                       style: TextStyle(
                         color: t.color,
                         fontSize: 10,
                         fontWeight: FontWeight.w700,
-                        letterSpacing: 1.2,
+                        letterSpacing: 0,
                       ),
                     ),
                     const SizedBox(height: 6),

@@ -27,11 +27,11 @@ class MuckRockCard extends StatelessWidget {
         Row(children: [
           const Icon(Icons.description, color: Color(0xFFA89188), size: 18),
           const SizedBox(width: 8),
-          const Text('FOIA-ANFRAGEN',
+          const Text('FOIA-Anfragen',
               style: TextStyle(
                   color: Colors.white70,
                   fontSize: 11,
-                  letterSpacing: 2,
+                  letterSpacing: 0,
                   fontWeight: FontWeight.bold)),
           const Spacer(),
           if (items.isNotEmpty)

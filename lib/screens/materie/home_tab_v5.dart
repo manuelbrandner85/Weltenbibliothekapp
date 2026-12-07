@@ -931,7 +931,7 @@ class _MaterieHomeTabV5State extends State<MaterieHomeTabV5>
       _TileDef(
         icon: Icons.hub_rounded,
         label: 'Verflechtungs-Netz',
-        sub: 'Wer haengt mit wem zusammen?',
+        sub: 'Wer hängt mit wem zusammen?',
         photo: wbToolPhoto('materie_netz'),
         badge: 0,
         onTap: () =>
@@ -1039,7 +1039,7 @@ class _MaterieHomeTabV5State extends State<MaterieHomeTabV5>
             child:
                 Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               WbSectionHeader(
-                  label: title, accent: _blue, accentBright: _blueL),
+                  label: title,),
               if (subtitle.isNotEmpty)
                 Padding(
                   padding: const EdgeInsets.only(top: 5, left: 13),
@@ -1059,7 +1059,7 @@ class _MaterieHomeTabV5State extends State<MaterieHomeTabV5>
                 borderRadius: BorderRadius.circular(20),
                 border: Border.all(color: _blue.withValues(alpha: 0.3)),
               ),
-              child: const Text('Alle →',
+              child: const Text('Alle',
                   style: TextStyle(
                       color: _blueL,
                       fontSize: 11,
@@ -1274,7 +1274,7 @@ class _MaterieHomeTabV5State extends State<MaterieHomeTabV5>
                       fontWeight: FontWeight.w600,
                       fontSize: 15)),
               const SizedBox(height: 6),
-              const Text('Zur Recherche →',
+              const Text('Zur Recherche',
                   style: TextStyle(
                       color: _blueL,
                       fontSize: 13,
@@ -1522,7 +1522,7 @@ class _FeaturedArticleCard extends StatelessWidget {
                         BoxDecoration(color: accent, shape: BoxShape.circle),
                   ),
                   const SizedBox(width: 5),
-                  Text('TOP ARTIKEL',
+                  Text('Top Artikel',
                       style: TextStyle(
                           color: accent,
                           fontSize: 9,

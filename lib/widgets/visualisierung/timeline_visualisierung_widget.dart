@@ -148,7 +148,7 @@ class _TimelineVisualisierungWidgetState
             padding: const EdgeInsets.only(right: 8),
             child: FilterChip(
               label: Text(
-                kategorie.toUpperCase(),
+                kategorie,
                 style: TextStyle(
                   color: isSelected ? Colors.black : Colors.white70,
                   fontSize: 12,

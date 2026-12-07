@@ -153,11 +153,11 @@ class _LessonSeriesScreenState extends State<LessonSeriesScreen> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text('${widget.entries.length}-TAGES-LERNREIHE',
+          Text('${widget.entries.length}-Tages-Lernreihe',
               style: TextStyle(
                 color: widget.accent,
                 fontSize: 11,
-                letterSpacing: 2,
+                letterSpacing: 0,
                 fontWeight: FontWeight.w700,
               )),
           const SizedBox(height: 6),
@@ -327,11 +327,11 @@ class _EntryDetailSheet extends StatelessWidget {
                   color: accent.withValues(alpha: 0.2),
                   borderRadius: BorderRadius.circular(10),
                 ),
-                child: Text('TAG $dayIndex / $totalDays',
+                child: Text('Tag $dayIndex / $totalDays',
                     style: TextStyle(
                       color: accent,
                       fontSize: 11,
-                      letterSpacing: 2,
+                      letterSpacing: 0,
                       fontWeight: FontWeight.bold,
                     )),
               ),
@@ -359,9 +359,9 @@ class _EntryDetailSheet extends StatelessWidget {
               ),
             ],
             const SizedBox(height: 22),
-            _section('📖 Bedeutung', entry.meaning, accent),
+            _section('Bedeutung', entry.meaning, accent),
             const SizedBox(height: 16),
-            _section('🪞 Reflexion', entry.reflection, accent),
+            _section('Reflexion', entry.reflection, accent),
             const SizedBox(height: 24),
             SizedBox(
               width: double.infinity,
@@ -400,7 +400,7 @@ class _EntryDetailSheet extends StatelessWidget {
               style: TextStyle(
                 color: accent,
                 fontSize: 11,
-                letterSpacing: 2,
+                letterSpacing: 0,
                 fontWeight: FontWeight.w700,
               )),
           const SizedBox(height: 8),

@@ -36,11 +36,11 @@ class RssMentionsCard extends StatelessWidget {
               const Icon(Icons.rss_feed, color: Color(0xFF90CAF9), size: 18),
               const SizedBox(width: 8),
               const Text(
-                'AKTUELLE MEDIEN',
+                'Aktuelle Medien',
                 style: TextStyle(
                   color: Colors.white70,
                   fontSize: 11,
-                  letterSpacing: 2,
+                  letterSpacing: 0,
                   fontWeight: FontWeight.bold,
                 ),
               ),

@@ -6,6 +6,7 @@ import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_photo_tile.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_remote_picture.dart';
 import 'dart:async';
+import 'dart:convert';
 import 'dart:ui' as ui;
 
 import 'package:flutter/foundation.dart';
@@ -13,6 +14,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:share_plus/share_plus.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../../../services/invisible_auth_service.dart';
 import '../../../../services/supabase_service.dart';
@@ -179,7 +181,7 @@ class _InvestigationBoardScreenState extends State<InvestigationBoardScreen> {
   final _canvasKey = GlobalKey();
 
   String? _boardId;
-  String _title = 'Neue Investigation';
+  String _title = 'Meine Pinnwand';
   String? _description;
   final List<_BoardItem> _items = [];
   final List<_BoardConnection> _connections = [];
@@ -195,11 +197,7 @@ class _InvestigationBoardScreenState extends State<InvestigationBoardScreen> {
   void initState() {
     super.initState();
     _boardId = widget.boardId;
-    if (_boardId != null) {
-      _load();
-    } else {
-      _loading = false;
-    }
+    _load();
   }
 
   @override
@@ -208,14 +206,24 @@ class _InvestigationBoardScreenState extends State<InvestigationBoardScreen> {
     super.dispose();
   }
 
+  static const _localKey = 'materie_board';
+
   Future<void> _load() async {
     try {
-      final client = supabase;
-      final res = await client
-          .from('investigation_boards')
-          .select()
-          .eq('id', _boardId!)
-          .maybeSingle();
+      Map<String, dynamic>? res;
+      if (_boardId == null) {
+        final prefs = await SharedPreferences.getInstance();
+        final raw = prefs.getString(_localKey);
+        if (raw != null) res = jsonDecode(raw) as Map<String, dynamic>;
+        _boardId = res?['id'] as String?;
+      } else {
+        res = await supabase
+            .from('investigation_boards')
+            .select()
+            .eq('id', _boardId!)
+            .maybeSingle();
+      }
+      if (!mounted) return;
       if (res == null) {
         setState(() => _loading = false);
         return;
@@ -230,7 +238,7 @@ class _InvestigationBoardScreenState extends State<InvestigationBoardScreen> {
           .toList();
       if (!mounted) return;
       setState(() {
-        _title = m['title'] as String? ?? 'Investigation';
+        _title = m['title'] as String? ?? 'Meine Pinnwand';
         _description = m['description'] as String?;
         _items
           ..clear()
@@ -251,30 +259,23 @@ class _InvestigationBoardScreenState extends State<InvestigationBoardScreen> {
   Future<void> _save() async {
     setState(() => _saving = true);
     try {
-      final client = supabase;
-      final legacy = InvisibleAuthService().legacyUserId;
-      final payload = {
+      final payload = <String, dynamic>{
         'title': _title,
         'description': _description,
         'items': _items.map((e) => e.toJson()).toList(),
         'connections': _connections.map((e) => e.toJson()).toList(),
         'updated_at': DateTime.now().toIso8601String(),
       };
-      if (_boardId == null) {
-        payload['user_id'] = client.auth.currentUser?.id;
-        payload['legacy_user_id'] =
-            client.auth.currentUser == null ? legacy : null;
-        final inserted = await client
-            .from('investigation_boards')
-            .insert(payload)
-            .select('id')
-            .single();
-        _boardId = inserted['id'] as String?;
-      } else {
-        await client
-            .from('investigation_boards')
-            .update(payload)
-            .eq('id', _boardId!);
+      final prefs = await SharedPreferences.getInstance();
+      Future<void> keep() =>
+          prefs.setString(_localKey, jsonEncode({...payload, 'id': _boardId}));
+      await keep();
+      try {
+        await _upload(payload);
+        await keep();
+      } catch (e) {
+        // The board is safe on the device; the next save tries again.
+        if (kDebugMode) debugPrint('⚠️ Board upload: $e');
       }
       if (!mounted) return;
       setState(() => _saving = false);
@@ -290,6 +291,29 @@ class _InvestigationBoardScreenState extends State<InvestigationBoardScreen> {
             content: Text('Speichern fehlgeschlagen. Bitte erneut versuchen.')),
       );
     }
+  }
+
+  Future<void> _upload(Map<String, dynamic> board) async {
+    final client = supabase;
+    if (_boardId != null) {
+      await client.from('investigation_boards').update(board).eq(
+            'id',
+            _boardId!,
+          );
+      return;
+    }
+    final uid = client.auth.currentUser?.id;
+    final inserted = await client
+        .from('investigation_boards')
+        .insert({
+          ...board,
+          'user_id': uid,
+          'legacy_user_id':
+              uid == null ? InvisibleAuthService().legacyUserId : null,
+        })
+        .select('id')
+        .single();
+    _boardId = inserted['id'] as String?;
   }
 
   void _addItem(_ItemKind kind) {
@@ -424,7 +448,7 @@ class _InvestigationBoardScreenState extends State<InvestigationBoardScreen> {
                             foregroundColor: Colors.redAccent,
                             side: const BorderSide(color: Colors.redAccent)),
                         icon: const Icon(Icons.delete_outline),
-                        label: const Text('Loeschen'),
+                        label: const Text('Löschen'),
                         onPressed: () => Navigator.pop(ctx, false),
                       ),
                     ),
@@ -499,16 +523,16 @@ class _InvestigationBoardScreenState extends State<InvestigationBoardScreen> {
             ClipboardData(text: 'Board-Export: ${bytes.length} Bytes'));
         if (!mounted) return;
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Auf Web: Export nicht moeglich.')),
+          const SnackBar(content: Text('Im Browser kann das Bild nicht gespeichert werden.')),
         );
         return;
       }
       final file = XFile.fromData(
         bytes,
-        name: 'investigation_$_title.png',
+        name: 'pinnwand.png',
         mimeType: 'image/png',
       );
-      await Share.shareXFiles([file], text: 'Investigation-Board: $_title');
+      await Share.shareXFiles([file], text: _title);
     } catch (e) {
       if (kDebugMode) debugPrint('⚠️ Export: $e');
       if (!mounted) return;
@@ -562,7 +586,7 @@ class _InvestigationBoardScreenState extends State<InvestigationBoardScreen> {
     );
     if (ok == true) {
       setState(() {
-        _title = ctrl.text.trim().isEmpty ? 'Investigation' : ctrl.text.trim();
+        _title = ctrl.text.trim().isEmpty ? 'Meine Pinnwand' : ctrl.text.trim();
         _description =
             descCtrl.text.trim().isEmpty ? null : descCtrl.text.trim();
       });
@@ -604,7 +628,7 @@ class _InvestigationBoardScreenState extends State<InvestigationBoardScreen> {
             onPressed: () {
               if (_selectedId == null) {
                 ScaffoldMessenger.of(context).showSnackBar(
-                  const SnackBar(content: Text('Erst ein Element auswaehlen.')),
+                  const SnackBar(content: Text('Tippe zuerst ein Element an.')),
                 );
                 return;
               }
@@ -615,7 +639,7 @@ class _InvestigationBoardScreenState extends State<InvestigationBoardScreen> {
           ),
           IconButton(
             icon: const Icon(Icons.center_focus_strong, color: Colors.white70),
-            tooltip: 'Ansicht zuruecksetzen',
+            tooltip: 'Ansicht zurücksetzen',
             onPressed: () => _transform.value = Matrix4.identity(),
           ),
           IconButton(
@@ -669,7 +693,7 @@ class _InvestigationBoardScreenState extends State<InvestigationBoardScreen> {
 
   Widget _buildAddMenu() {
     return PopupMenuButton<_ItemKind>(
-      tooltip: 'Element hinzufuegen',
+      tooltip: 'Element hinzufügen',
       icon: Container(
         width: 56,
         height: 56,

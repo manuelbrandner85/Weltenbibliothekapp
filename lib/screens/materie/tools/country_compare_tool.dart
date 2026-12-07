@@ -305,11 +305,11 @@ class _CountryCompareToolState extends State<CountryCompareTool> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(label.toUpperCase(),
+          Text(label,
               style: const TextStyle(
                   color: _kMuted,
                   fontSize: 10,
-                  letterSpacing: 1,
+                  letterSpacing: 0,
                   fontWeight: FontWeight.bold)),
           const SizedBox(height: 4),
           Row(crossAxisAlignment: CrossAxisAlignment.start, children: [

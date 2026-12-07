@@ -36,11 +36,11 @@ class WaybackCard extends StatelessWidget {
               const Icon(Icons.history, color: Color(0xFF7E57C2), size: 18),
               const SizedBox(width: 8),
               const Text(
-                'HISTORISCHE VERSIONEN',
+                'Historische Versionen',
                 style: TextStyle(
                   color: Colors.white70,
                   fontSize: 11,
-                  letterSpacing: 2,
+                  letterSpacing: 0,
                   fontWeight: FontWeight.bold,
                 ),
               ),

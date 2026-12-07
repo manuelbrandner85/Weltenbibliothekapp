@@ -28,11 +28,11 @@ class OpenOwnershipCard extends StatelessWidget {
         Row(children: [
           const Icon(Icons.account_tree, color: Color(0xFFBF73CC), size: 18),
           const SizedBox(width: 8),
-          const Text('WIRTSCHAFTLICH BERECHTIGTE',
+          const Text('Wirtschaftlich Berechtigte',
               style: TextStyle(
                   color: Colors.white70,
                   fontSize: 11,
-                  letterSpacing: 2,
+                  letterSpacing: 0,
                   fontWeight: FontWeight.bold)),
           const Spacer(),
           if (items.isNotEmpty)

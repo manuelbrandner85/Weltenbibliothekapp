@@ -524,9 +524,9 @@ class _GeopolitikMapScreenState extends State<GeopolitikMapScreen>
                 isScrollable: true,
                 tabAlignment: TabAlignment.start,
                 tabs: const [
-                  Tab(text: '🗺️ Weltkarte'),
-                  Tab(text: '📰 GDELT'),
-                  Tab(text: '🌍 Erdbeben'),
+                  Tab(text: 'Weltkarte'),
+                  Tab(text: 'GDELT'),
+                  Tab(text: 'Erdbeben'),
                   Tab(text: 'Community'),
                 ],
               ),

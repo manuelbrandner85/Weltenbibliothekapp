@@ -258,7 +258,7 @@ class _AudioBodyScanScreenState extends State<AudioBodyScanScreen> {
                               color: Colors.white,
                               fontSize: 28,
                               fontWeight: FontWeight.bold,
-                              letterSpacing: 2)),
+                              letterSpacing: 0)),
                       const SizedBox(height: 14),
                       Container(
                         padding: const EdgeInsets.symmetric(

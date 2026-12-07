@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import 'package:url_launcher/url_launcher.dart';
+import '../../../services/osint_history_service.dart';
 import '../../../config/api_config.dart';
 import '../../../theme/wb_cinematic_tokens.dart';
 import '../../../widgets/cinematic/wb_glass_app_bar.dart';
@@ -23,7 +24,10 @@ const _kMuted = Color(0xFFB0A0A0);
 const _kBorder = Color(0x33E53935);
 
 class ImageAnalysisTool extends StatefulWidget {
-  const ImageAnalysisTool({super.key});
+  const ImageAnalysisTool({super.key, this.query});
+
+  /// Searched at once when the tool opens.
+  final String? query;
 
   @override
   State<ImageAnalysisTool> createState() => _ImageAnalysisToolState();
@@ -36,6 +40,17 @@ class _ImageAnalysisToolState extends State<ImageAnalysisTool> {
   Map<String, dynamic>? _result;
 
   @override
+  void initState() {
+    super.initState();
+    if (widget.query != null) {
+      _urlCtrl.text = widget.query!;
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) _analyse();
+      });
+    }
+  }
+
+  @override
   void dispose() {
     _urlCtrl.dispose();
     super.dispose();
@@ -44,6 +59,7 @@ class _ImageAnalysisToolState extends State<ImageAnalysisTool> {
   Future<void> _analyse() async {
     final raw = _urlCtrl.text.trim();
     if (raw.isEmpty) return;
+    OsintHistoryService.instance.add('bild', raw);
     setState(() {
       _loading = true;
       _error = null;
@@ -191,7 +207,7 @@ class _ImageAnalysisToolState extends State<ImageAnalysisTool> {
           ])),
 
           OsintSourceBanner(
-            source: 'Bild-Metadaten und KI-/Manipulations-Hinweise ueber den '
+            source: 'Bild-Metadaten und KI-/Manipulations-Hinweise über den '
                 'Weltenbibliothek-Worker. Reverse-Suche extern verlinkt. ',
             accent: _kAccent,
             sources: [

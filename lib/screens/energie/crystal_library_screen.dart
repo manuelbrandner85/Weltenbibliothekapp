@@ -146,7 +146,7 @@ class _CrystalLibraryScreenState extends State<CrystalLibraryScreen>
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
           content: Text(
-              '⚠️ Bitte erstelle erst ein Profil im Energie- oder Materie-Tab'),
+              'Bitte erstelle erst ein Profil im Energie- oder Materie-Tab'),
           backgroundColor: Colors.orange,
         ),
       );
@@ -167,7 +167,7 @@ class _CrystalLibraryScreenState extends State<CrystalLibraryScreen>
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text('✅ ${result['crystal_name']} hinzugefügt!'),
+            content: Text('${result['crystal_name']} hinzugefügt!'),
             backgroundColor: Colors.green,
           ),
         );
@@ -323,10 +323,10 @@ class _CrystalLibraryScreenState extends State<CrystalLibraryScreen>
               Positioned(
                 bottom: 48,
                 child: Text(
-                  'KRISTALL-BIBLIOTHEK',
+                  'Kristall-Bibliothek',
                   style: TextStyle(
                     fontSize: 11,
-                    letterSpacing: 4,
+                    letterSpacing: 0,
                     color: Colors.white.withValues(alpha: 0.5),
                   ),
                 ),
@@ -1287,7 +1287,7 @@ class _AddCrystalDialogState extends State<_AddCrystalDialog> {
       } else if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(
-            content: Text('❌ Fehler beim Hinzufügen'),
+            content: Text('Fehler beim Hinzufügen'),
             backgroundColor: Colors.red,
           ),
         );
@@ -1298,7 +1298,7 @@ class _AddCrystalDialogState extends State<_AddCrystalDialog> {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content:
-                Text('❌ Etwas ist schiefgelaufen. Bitte erneut versuchen.'),
+                Text('Etwas ist schiefgelaufen. Bitte erneut versuchen.'),
             backgroundColor: Colors.red,
           ),
         );
@@ -1338,7 +1338,7 @@ class _AddCrystalDialogState extends State<_AddCrystalDialog> {
                     const SizedBox(width: 12),
                     const Expanded(
                       child: Text(
-                        '💠 Kristall hinzufügen',
+                        'Kristall hinzufügen',
                         style: TextStyle(
                           color: Colors.white,
                           fontSize: 20,

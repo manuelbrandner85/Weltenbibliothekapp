@@ -57,7 +57,7 @@ class _SacredGeometryScreenState extends State<SacredGeometryScreen> {
       backgroundColor: Color(0xFF0A0A0A),
       appBar: WBGlassAppBar(
         world: WBWorld.energie,
-        title: '🔯 Heilige Geometrie',
+        title: 'Heilige Geometrie',
       ),
       body: Container(
         decoration: WBBoxDecoration(

@@ -140,7 +140,7 @@ class _ResearchFiltersWidgetState extends State<ResearchFiltersWidget> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         const Text(
-          '📰 Quellen-Typ',
+          'Quellen-Typ',
           style: TextStyle(
             fontSize: 14,
             fontWeight: FontWeight.bold,
@@ -205,7 +205,7 @@ class _ResearchFiltersWidgetState extends State<ResearchFiltersWidget> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         const Text(
-          '📁 Medien-Typ',
+          'Medien-Typ',
           style: TextStyle(
             fontSize: 14,
             fontWeight: FontWeight.bold,
@@ -270,7 +270,7 @@ class _ResearchFiltersWidgetState extends State<ResearchFiltersWidget> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         const Text(
-          '📅 Zeitraum',
+          'Zeitraum',
           style: TextStyle(
             fontSize: 14,
             fontWeight: FontWeight.bold,
@@ -323,7 +323,7 @@ class _ResearchFiltersWidgetState extends State<ResearchFiltersWidget> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         const Text(
-          '🌍 Sprache',
+          'Sprache',
           style: TextStyle(
             fontSize: 14,
             fontWeight: FontWeight.bold,

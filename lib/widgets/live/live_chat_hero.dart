@@ -214,7 +214,7 @@ class _LiveChatHeroState extends State<LiveChatHero>
     if (!mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(
       const SnackBar(
-        content: Text('Live-Hosting bald verfuegbar'),
+        content: Text('Live-Hosting bald verfügbar'),
         duration: Duration(seconds: 2),
       ),
     );
@@ -330,8 +330,8 @@ class _LiveChatHeroState extends State<LiveChatHero>
     final runningLabel = minutes < 1
         ? 'gerade gestartet'
         : minutes < 60
-            ? 'laeuft seit $minutes min'
-            : 'laeuft seit ${(minutes / 60).floor()}h ${minutes % 60}min';
+            ? 'läuft seit $minutes min'
+            : 'läuft seit ${(minutes / 60).floor()}h ${minutes % 60}min';
 
     return Column(
       mainAxisSize: MainAxisSize.min,
@@ -342,7 +342,7 @@ class _LiveChatHeroState extends State<LiveChatHero>
             _PulsingLiveDot(controller: _pulseCtrl),
             const SizedBox(width: WBSpace.sm),
             Text(
-              'LIVE',
+              'Live',
               style: WBType.eyebrow.copyWith(
                 color: const Color(0xFFFF5252),
                 fontWeight: FontWeight.w700,
@@ -441,7 +441,7 @@ class _LiveChatHeroState extends State<LiveChatHero>
         ),
         const SizedBox(height: WBSpace.xs),
         Text(
-          'Naechster Live-Talk:',
+          'Nächster Live-Talk:',
           style: GoogleFonts.inter(
             fontSize: 11,
             color: Colors.white.withValues(alpha: 0.55),
@@ -464,7 +464,7 @@ class _LiveChatHeroState extends State<LiveChatHero>
         Row(
           children: [
             _PrimaryButton(
-              label: 'ERINNERN',
+              label: 'Erinnern',
               color: palette.primary,
               onTap: _handleRemind,
             ),
@@ -515,7 +515,7 @@ class _LiveChatHeroState extends State<LiveChatHero>
         Row(
           children: [
             _PrimaryButton(
-              label: 'LIVE STARTEN',
+              label: 'Live starten',
               color: palette.primary,
               onTap: _handleStartLive,
             ),
@@ -563,7 +563,7 @@ class _HeaderRow extends StatelessWidget {
             style: WBType.eyebrow.copyWith(
               color: palette.label,
               fontSize: 10,
-              letterSpacing: 3.0,
+              letterSpacing: 0,
             ),
           ),
         ),
@@ -805,7 +805,7 @@ class _PrimaryButton extends StatelessWidget {
               fontSize: 11,
               fontWeight: FontWeight.w700,
               color: Colors.white,
-              letterSpacing: 1.5,
+              letterSpacing: 0,
             ),
           ),
         ),

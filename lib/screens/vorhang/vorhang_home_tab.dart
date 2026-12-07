@@ -197,7 +197,7 @@ class _VorhangHomeTabState extends State<VorhangHomeTab> {
                 // C: unified skeleton -- Mentor directly under the Hero in
                 // every world (matches Materie/Energie). Header uses the shared
                 // WbSectionHeader via _sectionLabel.
-                _sectionLabel('MENTOR'),
+                _sectionLabel('Mentor'),
                 const SizedBox(height: 12),
                 _buildMentorButton(context),
                 const SizedBox(height: 28),
@@ -219,7 +219,7 @@ class _VorhangHomeTabState extends State<VorhangHomeTab> {
                 const SizedBox(height: 20),
 
                 // ── COMMUNITY: Beiträge-Feed (vom Community-Tab ausgelagert) ──
-                _sectionLabel('COMMUNITY'),
+                _sectionLabel('Community'),
                 const SizedBox(height: 12),
                 _buildToolTile(
                   context,
@@ -232,13 +232,13 @@ class _VorhangHomeTabState extends State<VorhangHomeTab> {
                 const SizedBox(height: 28),
 
                 // ── KERN-TOOL: Symbol- & Logo-Decoder (Vorhang-exklusiv) ──
-                _sectionLabel('KERN-TOOL'),
+                _sectionLabel('Kern-Tool'),
                 const SizedBox(height: 12),
                 _buildSymbolDecoderCard(context),
                 const SizedBox(height: 28),
 
                 // ── INTERAKTIVE WERKZEUGE (key-frei) ──
-                _sectionLabel('WERKZEUGE'),
+                _sectionLabel('Werkzeuge'),
                 const SizedBox(height: 12),
                 _buildToolTile(
                   context,
@@ -289,8 +289,8 @@ class _VorhangHomeTabState extends State<VorhangHomeTab> {
                   context,
                   photo: 'koerpersprache',
                   emoji: '🤝',
-                  title: 'Koerpersprache-Decoder',
-                  subtitle: 'Nonverbale Signale entschluesseln & verstehen.',
+                  title: 'Körpersprache-Decoder',
+                  subtitle: 'Nonverbale Signale entschlüsseln & verstehen.',
                   builder: (_) => const KoerperspracheDecoderScreen(),
                 ),
                 const SizedBox(height: 28),
@@ -317,11 +317,11 @@ class _VorhangHomeTabState extends State<VorhangHomeTab> {
                     onPressed: _openAllModules,
                     icon: const Icon(Icons.menu_book, color: _gold),
                     label: const Text(
-                      'ALLE 30 MODULE',
+                      'Alle 30 Module',
                       style: TextStyle(
                         color: _gold,
                         fontWeight: FontWeight.w700,
-                        letterSpacing: 2.0,
+                        letterSpacing: 0,
                       ),
                     ),
                     style: OutlinedButton.styleFrom(
@@ -353,8 +353,6 @@ class _VorhangHomeTabState extends State<VorhangHomeTab> {
   // (Feature A1). Keeps existing call-sites unchanged.
   Widget _sectionLabel(String s, {String? trailing}) => WbSectionHeader(
         label: s,
-        accent: _gold,
-        accentBright: const Color(0xFFE0C872),
         trailing: trailing,
       );
 
@@ -418,10 +416,10 @@ class _VorhangHomeTabState extends State<VorhangHomeTab> {
                               Border.all(color: _gold.withValues(alpha: 0.4)),
                         ),
                         child: const Text(
-                          'WELT VI',
+                          'Welt VI',
                           style: TextStyle(
                             fontSize: 9,
-                            letterSpacing: 3.0,
+                            letterSpacing: 0,
                             color: _gold,
                             fontWeight: FontWeight.w700,
                           ),
@@ -441,11 +439,11 @@ class _VorhangHomeTabState extends State<VorhangHomeTab> {
                   ),
                   const SizedBox(height: 16),
                   Text(
-                    'VORHANG',
+                    'Vorhang',
                     style: GoogleFonts.inter(
                       fontWeight: FontWeight.w200,
                       fontSize: 32,
-                      letterSpacing: 8.0,
+                      letterSpacing: 0,
                       color: Colors.white,
                     ),
                   ),
@@ -606,7 +604,7 @@ class _VorhangHomeTabState extends State<VorhangHomeTab> {
                     ),
                     const SizedBox(height: 4),
                     Text(
-                      'Symbole entschluesseln: Bedeutung, Herkunft & '
+                      'Symbole entschlüsseln: Bedeutung, Herkunft & '
                       'Querverweise in die anderen Welten.',
                       style: TextStyle(
                         color: Colors.white.withValues(alpha: 0.6),
@@ -634,7 +632,7 @@ class _VorhangHomeTabState extends State<VorhangHomeTab> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        _sectionLabel('BRANCHEN', trailing: '6 Pfade · 30 Module'),
+        _sectionLabel('Branchen', trailing: '6 Pfade · 30 Module'),
         const SizedBox(height: 14),
         SizedBox(
           height: 130,
@@ -773,7 +771,7 @@ class _VorhangHomeTabState extends State<VorhangHomeTab> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        _sectionLabel('NÄCHSTES MODUL'),
+        _sectionLabel('Nächstes Modul'),
         const SizedBox(height: 14),
         GestureDetector(
           onTap: () => _openLesson(code),
@@ -820,7 +818,7 @@ class _VorhangHomeTabState extends State<VorhangHomeTab> {
                           color: _gold,
                           fontSize: 10,
                           fontWeight: FontWeight.w800,
-                          letterSpacing: 1.5,
+                          letterSpacing: 0,
                         ),
                       ),
                     ),
@@ -837,12 +835,12 @@ class _VorhangHomeTabState extends State<VorhangHomeTab> {
                           borderRadius: BorderRadius.circular(4),
                         ),
                         child: const Text(
-                          'BOSS',
+                          'Boss',
                           style: TextStyle(
                             color: Colors.black,
                             fontSize: 9,
                             fontWeight: FontWeight.w900,
-                            letterSpacing: 1.0,
+                            letterSpacing: 0,
                           ),
                         ),
                       ),
@@ -858,7 +856,7 @@ class _VorhangHomeTabState extends State<VorhangHomeTab> {
                     color: _gold.withValues(alpha: 0.85),
                     fontSize: 10,
                     fontWeight: FontWeight.w700,
-                    letterSpacing: 2.0,
+                    letterSpacing: 0,
                   ),
                 ),
                 const SizedBox(height: 4),
@@ -898,12 +896,12 @@ class _VorhangHomeTabState extends State<VorhangHomeTab> {
                     ),
                     const Spacer(),
                     Text(
-                      'Jetzt beginnen →',
+                      'Jetzt beginnen',
                       style: TextStyle(
                         color: _gold.withValues(alpha: 0.9),
                         fontSize: 12,
                         fontWeight: FontWeight.w700,
-                        letterSpacing: 1.0,
+                        letterSpacing: 0,
                       ),
                     ),
                   ],
@@ -924,7 +922,7 @@ class _VorhangHomeTabState extends State<VorhangHomeTab> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        _sectionLabel('ZULETZT ABGESCHLOSSEN'),
+        _sectionLabel('Zuletzt abgeschlossen'),
         const SizedBox(height: 14),
         for (final m in list)
           Padding(
@@ -981,7 +979,7 @@ class _VorhangHomeTabState extends State<VorhangHomeTab> {
                             color: _gold.withValues(alpha: 0.85),
                             fontSize: 10,
                             fontWeight: FontWeight.w800,
-                            letterSpacing: 1.5,
+                            letterSpacing: 0,
                           ),
                         ),
                         const SizedBox(width: 8),
@@ -1030,12 +1028,12 @@ class _VorhangHomeTabState extends State<VorhangHomeTab> {
               Icon(Icons.emoji_events, color: Colors.black, size: 28),
               SizedBox(width: 10),
               Text(
-                'VORHANG GELÜFTET',
+                'Vorhang gelüftet',
                 style: TextStyle(
                   color: Colors.black,
                   fontSize: 16,
                   fontWeight: FontWeight.w900,
-                  letterSpacing: 2.0,
+                  letterSpacing: 0,
                 ),
               ),
             ],

@@ -64,7 +64,7 @@ class MentorSessionModel {
       case MentorAvatarState.idle:
         return 'Bereit';
       case MentorAvatarState.listening:
-        return 'Hoert zu ...';
+        return 'Hört zu ...';
       case MentorAvatarState.thinking:
         return 'Denkt nach ...';
       case MentorAvatarState.speaking:

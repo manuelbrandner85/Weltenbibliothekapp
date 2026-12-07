@@ -86,7 +86,7 @@ class _FrequencyGeneratorScreenState extends State<FrequencyGeneratorScreen>
         iconTheme: const IconThemeData(color: _cyan),
         title: const Text(
           'Frequenz-Generator',
-          style: TextStyle(color: _cyan, letterSpacing: 2.0, fontSize: 16),
+          style: TextStyle(color: _cyan, letterSpacing: 0, fontSize: 16),
         ),
       ),
       body: SafeArea(
@@ -114,7 +114,7 @@ class _FrequencyGeneratorScreenState extends State<FrequencyGeneratorScreen>
                       _waveName(_frequency),
                       style: const TextStyle(
                         color: _cyan,
-                        letterSpacing: 6.0,
+                        letterSpacing: 0,
                         fontSize: 11,
                         fontWeight: FontWeight.w700,
                       ),
@@ -126,7 +126,7 @@ class _FrequencyGeneratorScreenState extends State<FrequencyGeneratorScreen>
                         color: Colors.white,
                         fontSize: 64,
                         fontWeight: FontWeight.w200,
-                        letterSpacing: 2.0,
+                        letterSpacing: 0,
                       ),
                     ),
                     Text(
@@ -134,7 +134,7 @@ class _FrequencyGeneratorScreenState extends State<FrequencyGeneratorScreen>
                       style: TextStyle(
                         color: Colors.white.withValues(alpha: 0.5),
                         fontSize: 16,
-                        letterSpacing: 4.0,
+                        letterSpacing: 0,
                       ),
                     ),
                     const SizedBox(height: 16),
@@ -175,7 +175,7 @@ class _FrequencyGeneratorScreenState extends State<FrequencyGeneratorScreen>
                 ),
               ),
               const SizedBox(height: 8),
-              _sectionLabel('PRESETS'),
+              _sectionLabel('Presets'),
               const SizedBox(height: 8),
               Wrap(
                 spacing: 8,
@@ -234,7 +234,7 @@ class _FrequencyGeneratorScreenState extends State<FrequencyGeneratorScreen>
                   _playing ? 'STOPP' : 'TON ABSPIELEN',
                   style: const TextStyle(
                     fontWeight: FontWeight.w700,
-                    letterSpacing: 2.5,
+                    letterSpacing: 0,
                   ),
                 ),
                 style: ElevatedButton.styleFrom(
@@ -270,7 +270,7 @@ class _FrequencyGeneratorScreenState extends State<FrequencyGeneratorScreen>
         style: TextStyle(
           color: _cyan.withValues(alpha: 0.7),
           fontSize: 10,
-          letterSpacing: 3.0,
+          letterSpacing: 0,
           fontWeight: FontWeight.w700,
         ),
       );

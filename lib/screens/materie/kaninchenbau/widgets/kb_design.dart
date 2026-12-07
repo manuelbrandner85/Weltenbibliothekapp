@@ -113,8 +113,8 @@ class KbDesign {
             Expanded(
               child: Text(
                 note ??
-                    'Schaetzung / Illustration - keine belegten Zahlen. '
-                        'Dient nur zur Veranschaulichung moeglicher Zusammenhaenge.',
+                    'Schätzung / Illustration - keine belegten Zahlen. '
+                        'Dient nur zur Veranschaulichung möglicher Zusammenhänge.',
                 style: TextStyle(
                   color: const Color(0xFFFFB300).withValues(alpha: 0.95),
                   fontSize: 11,

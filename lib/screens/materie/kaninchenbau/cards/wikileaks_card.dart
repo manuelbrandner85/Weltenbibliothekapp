@@ -27,11 +27,11 @@ class WikiLeaksCard extends StatelessWidget {
         Row(children: [
           const Icon(Icons.lock_open, color: Color(0xFFEB6965), size: 18),
           const SizedBox(width: 8),
-          const Text('WIKILEAKS-ARCHIV',
+          const Text('WikiLeaks-Archiv',
               style: TextStyle(
                   color: Colors.white70,
                   fontSize: 11,
-                  letterSpacing: 2,
+                  letterSpacing: 0,
                   fontWeight: FontWeight.bold)),
           const Spacer(),
           if (items.isNotEmpty)

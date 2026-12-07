@@ -35,7 +35,7 @@ class VierLinsenScreen extends StatelessWidget {
     'materie': 'Das Sichtbare & Belegbare',
     'energie': 'Das Spirituelle & Energetische',
     'vorhang': 'Das Verborgene & Symbolische',
-    'ursprung': 'Das Urspruengliche & Mythische',
+    'ursprung': 'Das Ursprüngliche & Mythische',
   };
 
   @override
@@ -49,11 +49,11 @@ class VierLinsenScreen extends StatelessWidget {
         elevation: 0,
         iconTheme: const IconThemeData(color: Colors.white),
         title: Text(
-          'VIER LINSEN',
+          'Vier Linsen',
           style: GoogleFonts.inter(
             fontWeight: FontWeight.w300,
             fontSize: 16,
-            letterSpacing: 3.0,
+            letterSpacing: 0,
             color: Colors.white,
           ),
         ),
@@ -105,7 +105,7 @@ class VierLinsenScreen extends StatelessWidget {
           style: TextStyle(
             color: Colors.white.withValues(alpha: 0.4),
             fontSize: 11,
-            letterSpacing: 1.5,
+            letterSpacing: 0,
           ),
         ),
       ],
@@ -152,12 +152,12 @@ class VierLinsenScreen extends StatelessWidget {
               ),
               const SizedBox(width: 10),
               Text(
-                _worldLabels[world] ?? world.toUpperCase(),
+                _worldLabels[world] ?? world,
                 style: TextStyle(
                   color: color,
                   fontSize: 13,
                   fontWeight: FontWeight.w800,
-                  letterSpacing: 2.5,
+                  letterSpacing: 0,
                 ),
               ),
             ],

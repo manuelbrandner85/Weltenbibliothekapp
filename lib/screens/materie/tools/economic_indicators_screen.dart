@@ -27,7 +27,7 @@ class _Country {
 
 const _countries = [
   _Country('Deutschland', 'DE'),
-  _Country('Oesterreich', 'AT'),
+  _Country('Österreich', 'AT'),
   _Country('Schweiz', 'CH'),
   _Country('USA', 'US'),
   _Country('China', 'CN'),
@@ -35,11 +35,11 @@ const _countries = [
   _Country('Frankreich', 'FR'),
   _Country('Italien', 'IT'),
   _Country('Spanien', 'ES'),
-  _Country('Vereinigtes Koenigreich', 'GB'),
+  _Country('Vereinigtes Königreich', 'GB'),
   _Country('Japan', 'JP'),
   _Country('Indien', 'IN'),
   _Country('Brasilien', 'BR'),
-  _Country('Tuerkei', 'TR'),
+  _Country('Türkei', 'TR'),
   _Country('Ukraine', 'UA'),
   _Country('Polen', 'PL'),
   _Country('Niederlande', 'NL'),

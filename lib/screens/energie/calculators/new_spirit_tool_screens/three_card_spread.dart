@@ -51,7 +51,7 @@ class _ThreeCardSpreadDialogState extends State<ThreeCardSpreadDialog> {
           mainAxisSize: MainAxisSize.min,
           children: [
             const Text(
-              '🎴 3-Karten-Legung',
+              '3-Karten-Legung',
               style: TextStyle(
                 fontSize: 24,
                 fontWeight: FontWeight.bold,
@@ -86,11 +86,11 @@ class _ThreeCardSpreadDialogState extends State<ThreeCardSpreadDialog> {
                     style: ElevatedButton.styleFrom(
                       backgroundColor: const Color(0xFF6A1B9A),
                     ),
-                    child: const Text('AUFDECKEN'),
+                    child: const Text('Aufdecken'),
                   ),
                 ElevatedButton(
                   onPressed: () => Navigator.pop(context),
-                  child: const Text('SCHLIESSEN'),
+                  child: const Text('Schließen'),
                 ),
               ],
             ),

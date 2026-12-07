@@ -220,13 +220,13 @@ class _ImpersonationViewState extends State<_ImpersonationView> {
         const SizedBox(height: 18),
 
         // Activity (most recent first)
-        _SensSectionLabel('Aktivitaet (${activity.length})',
+        _SensSectionLabel('Aktivität (${activity.length})',
             Icons.timeline_rounded, widget.accentBright),
         const SizedBox(height: 8),
         if (activity.isEmpty)
           const Padding(
             padding: EdgeInsets.symmetric(vertical: 8),
-            child: Text('Keine Aktivitaeten.',
+            child: Text('Keine Aktivitäten.',
                 style: TextStyle(color: Colors.white38, fontSize: 12)),
           )
         else
@@ -468,7 +468,7 @@ class _LinkedAccountsViewState extends State<_LinkedAccountsView> {
           const SizedBox(width: 8),
           Expanded(
             child: Text(
-              'Verknuepfte Konten - @${widget.user.username}',
+              'Verknüpfte Konten - @${widget.user.username}',
               style: const TextStyle(
                   color: Colors.white,
                   fontSize: 14,
@@ -518,7 +518,7 @@ class _LinkedAccountsViewState extends State<_LinkedAccountsView> {
                 : linked.isEmpty
                     ? const Center(
                         child: Text(
-                          'Keine weiteren Konten mit gleichem Geraete-Fingerprint.',
+                          'Keine weiteren Konten mit gleichem Geräte-Fingerprint.',
                           style: TextStyle(color: Colors.white38, fontSize: 12),
                           textAlign: TextAlign.center,
                         ),

@@ -82,11 +82,11 @@ class _SherlockCardState extends State<SherlockCard> {
               const Icon(Icons.fingerprint, color: Color(0xFF4DD0E1), size: 18),
               const SizedBox(width: 8),
               const Text(
-                'DIGITALER FUSSABDRUCK',
+                'Digitaler Fußabdruck',
                 style: TextStyle(
                   color: Colors.white70,
                   fontSize: 11,
-                  letterSpacing: 2,
+                  letterSpacing: 0,
                   fontWeight: FontWeight.bold,
                 ),
               ),

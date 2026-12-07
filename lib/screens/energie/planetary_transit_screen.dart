@@ -395,7 +395,7 @@ class _PlanetaryTransitScreenState extends State<PlanetaryTransitScreen>
                       ),
                       const SizedBox(width: 12),
                       const Text(
-                        '🪐 Planeten & Transite',
+                        'Planeten & Transite',
                         style: TextStyle(
                           color: Colors.white,
                           fontSize: 18,
@@ -743,7 +743,7 @@ class _PlanetaryTransitScreenState extends State<PlanetaryTransitScreen>
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  '🌒 Finsternisse 2026-2030',
+                  'Finsternisse 2026-2030',
                   style: TextStyle(
                     color: Colors.white,
                     fontSize: 16,
@@ -831,7 +831,7 @@ class _PlanetaryTransitScreenState extends State<PlanetaryTransitScreen>
               ),
               const SizedBox(height: 8),
               Text(
-                '📍 ${e.region}',
+                '${e.region}',
                 style: const TextStyle(color: Colors.white60, fontSize: 11),
               ),
               const SizedBox(height: 4),
@@ -1006,12 +1006,12 @@ class _PlanetaryTransitScreenState extends State<PlanetaryTransitScreen>
       physics: const BouncingScrollPhysics(),
       children: [
         // Mondphase
-        _buildSectionHeader('🌙 Mondphase heute'),
+        _buildSectionHeader('Mondphase heute'),
         _buildMoonPhaseCard(moonPhase, moonPhaseName),
         const SizedBox(height: 16),
 
         // Planetare Aspekte
-        _buildSectionHeader('⚡ Aktuelle Aspekte'),
+        _buildSectionHeader('Aktuelle Aspekte'),
         if (aspects.isEmpty)
           _buildEmptyCard('Keine markanten Aspekte heute')
         else
@@ -1314,10 +1314,10 @@ class _PlanetaryTransitScreenState extends State<PlanetaryTransitScreen>
       children: [
         _buildForecastHero(forecast),
         const SizedBox(height: 16),
-        _buildSectionHeader('🌟 Tages-Energien'),
+        _buildSectionHeader('Tages-Energien'),
         ..._buildEnergyCards(moonPhase, moonSign),
         const SizedBox(height: 16),
-        _buildSectionHeader('💫 Empfehlungen für heute'),
+        _buildSectionHeader('Empfehlungen für heute'),
         _buildRecommendations(moonPhase),
       ],
     );
@@ -1447,10 +1447,10 @@ class _PlanetaryTransitScreenState extends State<PlanetaryTransitScreen>
             const SizedBox(height: 14),
             Row(
               children: [
-                _buildForecastBadge('☀️ ${forecast['sun_sign']}', _gold),
+                _buildForecastBadge('${forecast['sun_sign']}', _gold),
                 const SizedBox(width: 8),
                 _buildForecastBadge(
-                  '🌙 ${forecast['moon_sign']}',
+                  '${forecast['moon_sign']}',
                   const Color(0xFFE0E0E0),
                 ),
                 const SizedBox(width: 8),

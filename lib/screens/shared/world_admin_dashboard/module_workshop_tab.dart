@@ -84,7 +84,7 @@ class _ModuleWorkshopTabState extends State<_ModuleWorkshopTab>
     });
     _snack(ok
         ? (value ? 'Auto-Scan aktiviert' : 'Auto-Scan deaktiviert')
-        : 'Aenderung fehlgeschlagen');
+        : 'Änderung fehlgeschlagen');
   }
 
   @override
@@ -166,7 +166,7 @@ class _ModuleWorkshopTabState extends State<_ModuleWorkshopTab>
     }
     final c = (res['created'] as Map?) ?? const {};
     _snack(
-        'Scan fertig: ${c['new'] ?? 0} neu, ${c['improve'] ?? 0} Verbesserung(en), ${c['quality'] ?? 0} Qualitaets-Hinweis(e)');
+        'Scan fertig: ${c['new'] ?? 0} neu, ${c['improve'] ?? 0} Verbesserung(en), ${c['quality'] ?? 0} Qualitäts-Hinweis(e)');
     await _loadSuggestions();
   }
 
@@ -177,7 +177,7 @@ class _ModuleWorkshopTabState extends State<_ModuleWorkshopTab>
     setState(() => _suggestionBusy.remove(id));
     if (res['success'] == true) {
       _snack(
-          'Uebernommen: ${res['module_code'] ?? res['action'] ?? 'erledigt'}');
+          'Übernommen: ${res['module_code'] ?? res['action'] ?? 'erledigt'}');
       await _loadSuggestions();
       await _loadExisting();
     } else {
@@ -209,7 +209,7 @@ class _ModuleWorkshopTabState extends State<_ModuleWorkshopTab>
       _topicsLoading = false;
     });
     if (list.isEmpty) {
-      _snack('Keine Themenvorschlaege erhalten (KI evtl. nicht erreichbar)');
+      _snack('Keine Themenvorschläge erhalten (KI evtl. nicht erreichbar)');
     }
   }
 
@@ -291,7 +291,7 @@ class _ModuleWorkshopTabState extends State<_ModuleWorkshopTab>
       context: context,
       builder: (ctx) => SimpleDialog(
         backgroundColor: const Color(0xFF201C18),
-        title: const Text('In welche Sprache uebersetzen?',
+        title: const Text('In welche Sprache übersetzen?',
             style: TextStyle(color: Colors.white, fontSize: 15)),
         children: [
           for (final e in langs.entries)
@@ -321,8 +321,8 @@ class _ModuleWorkshopTabState extends State<_ModuleWorkshopTab>
       }
     });
     _snack(translated != null
-        ? 'Uebersetzt - als neues Modul speicherbar'
-        : 'Uebersetzung fehlgeschlagen');
+        ? 'Übersetzt - als neues Modul speicherbar'
+        : 'Übersetzung fehlgeschlagen');
   }
 
   // W3: Cover-Bereich (Bild + "per KI generieren").
@@ -387,7 +387,7 @@ class _ModuleWorkshopTabState extends State<_ModuleWorkshopTab>
       if (url != null) m['cover_image_url'] = url;
     });
     _snack(url != null
-        ? 'Cover generiert (wird beim Speichern uebernommen)'
+        ? 'Cover generiert (wird beim Speichern übernommen)'
         : 'Cover-Generierung fehlgeschlagen');
   }
 
@@ -411,7 +411,7 @@ class _ModuleWorkshopTabState extends State<_ModuleWorkshopTab>
       await _loadExisting();
       _tabs.animateTo(1);
     } else {
-      _snack('Keine fruehere Version vorhanden');
+      _snack('Keine frühere Version vorhanden');
     }
   }
 
@@ -527,8 +527,8 @@ class _ModuleWorkshopTabState extends State<_ModuleWorkshopTab>
             Tab(
               icon: const Icon(Icons.lightbulb_outline, size: 16),
               text: _kiSuggestions.isEmpty
-                  ? 'Vorschlaege'
-                  : 'Vorschlaege (${_kiSuggestions.length})',
+                  ? 'Vorschläge'
+                  : 'Vorschläge (${_kiSuggestions.length})',
             ),
           ],
         ),
@@ -698,7 +698,7 @@ class _ModuleWorkshopTabState extends State<_ModuleWorkshopTab>
         const SizedBox(width: 6),
         const Expanded(
           child: Text(
-            'Hier kannst du Text-Module (Theorie, Fallstudien, Uebungen) erstellen. '
+            'Hier kannst du Text-Module (Theorie, Fallstudien, Übungen) erstellen. '
             'Neue interaktive Tools oder Rechner brauchen ein App-Update durch den Entwickler.',
             style: TextStyle(color: Colors.amber, fontSize: 11),
           ),
@@ -713,7 +713,7 @@ class _ModuleWorkshopTabState extends State<_ModuleWorkshopTab>
     return ListView(
       padding: const EdgeInsets.all(16),
       children: [
-        _sectionHeader('1. Thema waehlen'),
+        _sectionHeader('1. Thema wählen'),
         const SizedBox(height: 8),
         TextField(
           controller: _topicCtrl,
@@ -727,7 +727,7 @@ class _ModuleWorkshopTabState extends State<_ModuleWorkshopTab>
               controller: _hintCtrl,
               style: const TextStyle(color: Colors.white),
               decoration:
-                  _inputDeco('Stichwort fuer KI-Vorschlaege (optional)'),
+                  _inputDeco('Stichwort für KI-Vorschläge (optional)'),
             ),
           ),
           const SizedBox(width: 8),
@@ -740,7 +740,7 @@ class _ModuleWorkshopTabState extends State<_ModuleWorkshopTab>
                     child: CircularProgressIndicator(
                         strokeWidth: 2, color: Colors.white))
                 : const Icon(Icons.auto_awesome, size: 14),
-            label: const Text('KI-Vorschlaege'),
+            label: const Text('KI-Vorschläge'),
             style: ElevatedButton.styleFrom(
               backgroundColor: widget.accent.withValues(alpha: 0.4),
               foregroundColor: Colors.white,
@@ -794,8 +794,8 @@ class _ModuleWorkshopTabState extends State<_ModuleWorkshopTab>
           controller: _themeCtrl,
           style: const TextStyle(color: Colors.white),
           decoration: _inputDeco(_newTheme
-              ? 'Name des neuen Bereichs (leer = KI waehlt)'
-              : 'Bereich waehlen — leer = automatisch passend einsortieren'),
+              ? 'Name des neuen Bereichs (leer = KI wählt)'
+              : 'Bereich wählen — leer = automatisch passend einsortieren'),
         ),
         if (!_newTheme && _existingBranches.isNotEmpty) ...[
           const SizedBox(height: 6),
@@ -928,7 +928,7 @@ class _ModuleWorkshopTabState extends State<_ModuleWorkshopTab>
                     : () => _saveDraft(editCode: _activeEditCode),
                 icon: const Icon(Icons.save, size: 16),
                 label: Text(_activeEditCode != null
-                    ? 'Aenderungen speichern'
+                    ? 'Änderungen speichern'
                     : 'Speichern und Veroeffentlichen'),
                 style: ElevatedButton.styleFrom(
                   backgroundColor: Colors.green.shade700,
@@ -948,7 +948,7 @@ class _ModuleWorkshopTabState extends State<_ModuleWorkshopTab>
                       height: 14,
                       child: CircularProgressIndicator(strokeWidth: 2))
                   : const Icon(Icons.undo, size: 16),
-              label: const Text('Letzte Aenderung rueckgaengig'),
+              label: const Text('Letzte Änderung rückgängig'),
               style: OutlinedButton.styleFrom(
                 foregroundColor: Colors.orangeAccent,
                 side: BorderSide(
@@ -1073,7 +1073,7 @@ class _ModuleWorkshopTabState extends State<_ModuleWorkshopTab>
             ]),
           Align(
             alignment: Alignment.centerRight,
-            child: Text('Gruener Punkt = richtige Antwort',
+            child: Text('Grüner Punkt = richtige Antwort',
                 style: TextStyle(
                     color: Colors.white.withValues(alpha: 0.3), fontSize: 9)),
           ),
@@ -1263,7 +1263,7 @@ class _ModuleWorkshopTabState extends State<_ModuleWorkshopTab>
                     IconButton(
                       icon: const Icon(Icons.delete_outline,
                           size: 18, color: Colors.redAccent),
-                      tooltip: 'Loeschen',
+                      tooltip: 'Löschen',
                       onPressed: () => _deleteExisting(m),
                     ),
                     Icon(Icons.chevron_right,
@@ -1308,10 +1308,10 @@ class _ModuleWorkshopTabState extends State<_ModuleWorkshopTab>
           context: context,
           builder: (ctx) => WBAlertDialog(
             backgroundColor: const Color(0xFF201C18),
-            title: Text('Modul $code loeschen?',
+            title: Text('Modul $code löschen?',
                 style: const TextStyle(color: Colors.white)),
             content: const Text(
-                'Das Modul wird endgueltig entfernt. Nutzer-Fortschritt dazu geht verloren.',
+                'Das Modul wird endgültig entfernt. Nutzer-Fortschritt dazu geht verloren.',
                 style: TextStyle(color: Colors.white70)),
             actions: [
               TextButton(
@@ -1321,7 +1321,7 @@ class _ModuleWorkshopTabState extends State<_ModuleWorkshopTab>
               ElevatedButton(
                   onPressed: () => Navigator.pop(ctx, true),
                   style: ElevatedButton.styleFrom(backgroundColor: Colors.red),
-                  child: const Text('Loeschen')),
+                  child: const Text('Löschen')),
             ],
           ),
         ) ??
@@ -1333,8 +1333,8 @@ class _ModuleWorkshopTabState extends State<_ModuleWorkshopTab>
     );
     if (!mounted) return;
     _snack(deleted
-        ? 'Modul geloescht'
-        : 'Loeschen fehlgeschlagen (nur Root-Admin)');
+        ? 'Modul gelöscht'
+        : 'Löschen fehlgeschlagen (nur Root-Admin)');
     if (deleted) await _loadExisting();
   }
 
@@ -1361,7 +1361,7 @@ class _ModuleWorkshopTabState extends State<_ModuleWorkshopTab>
         title: Text('Modul $code editieren',
             style: const TextStyle(color: Colors.white)),
         content: const Text(
-          'Du editierst ein veroeffentlichtes Modul. Aenderungen sind sofort fuer alle User sichtbar.',
+          'Du editierst ein veroeffentlichtes Modul. Änderungen sind sofort für alle User sichtbar.',
           style: TextStyle(color: Colors.white70),
         ),
         actions: [
@@ -1409,7 +1409,7 @@ class _ModuleWorkshopTabState extends State<_ModuleWorkshopTab>
                 const SizedBox(width: 6),
                 const Expanded(
                   child: Text(
-                    'KI prueft den Modul-Bestand und macht Vorschlaege. Du bestaetigst, was umgesetzt wird.',
+                    'KI prüft den Modul-Bestand und macht Vorschläge. Du bestätigst, was umgesetzt wird.',
                     style: TextStyle(color: Colors.white60, fontSize: 11),
                   ),
                 ),
@@ -1420,7 +1420,7 @@ class _ModuleWorkshopTabState extends State<_ModuleWorkshopTab>
                 const SizedBox(width: 6),
                 const Expanded(
                   child: Text(
-                      'Taeglicher Auto-Scan (KI schlaegt automatisch vor)',
+                      'Täglicher Auto-Scan (KI schlägt automatisch vor)',
                       style: TextStyle(color: Colors.white70, fontSize: 12)),
                 ),
                 Switch(
@@ -1435,7 +1435,7 @@ class _ModuleWorkshopTabState extends State<_ModuleWorkshopTab>
                 _scanChip('Verbesserungen', ['improve'], Icons.upgrade),
                 _scanChip('Qualitaets-Check', ['quality'], Icons.fact_check),
                 _scanChip(
-                    'Alles pruefen', ['new', 'improve', 'quality'], Icons.bolt),
+                    'Alles prüfen', ['new', 'improve', 'quality'], Icons.bolt),
               ]),
               const SizedBox(height: 8),
               // Vorschlag D: Tool anfragen (LOGIK-Modul)
@@ -1501,7 +1501,7 @@ class _ModuleWorkshopTabState extends State<_ModuleWorkshopTab>
         child: Padding(
           padding: EdgeInsets.all(24),
           child: Text(
-            'Noch keine Vorschlaege.\nTippe oben auf einen Scan-Button.',
+            'Noch keine Vorschläge.\nTippe oben auf einen Scan-Button.',
             textAlign: TextAlign.center,
             style: TextStyle(color: Colors.white38),
           ),
@@ -1728,7 +1728,7 @@ class _ModuleWorkshopTabState extends State<_ModuleWorkshopTab>
               alignment: Alignment.centerLeft,
               child: Text(
                 'Tools/Rechner/Spiele brauchen echten Code + App-Update. '
-                'Diese Anfrage erstellt ein GitHub-Issue fuer den Entwickler/Claude Code.',
+                'Diese Anfrage erstellt ein GitHub-Issue für den Entwickler/Claude Code.',
                 style: TextStyle(color: Colors.amber, fontSize: 11),
               ),
             ),
@@ -1743,7 +1743,7 @@ class _ModuleWorkshopTabState extends State<_ModuleWorkshopTab>
               controller: descCtrl,
               maxLines: 4,
               style: const TextStyle(color: Colors.white),
-              decoration: _inputDeco('Was soll das Tool koennen?'),
+              decoration: _inputDeco('Was soll das Tool können?'),
             ),
           ]),
         ),
@@ -1783,8 +1783,8 @@ class _ModuleWorkshopTabState extends State<_ModuleWorkshopTab>
         _snack('GitHub-Issue erstellt: ${res['issue_url']}');
       } else if (res['prefill_url'] != null) {
         await _showInfoDialog(
-          'Issue oeffnen',
-          'Tippe auf den Link, um das vorbefuellte GitHub-Issue zu oeffnen und abzuschicken:\n\n${res['prefill_url']}',
+          'Issue öffnen',
+          'Tippe auf den Link, um das vorbefüllte GitHub-Issue zu öffnen und abzuschicken:\n\n${res['prefill_url']}',
         );
       } else {
         _snack('Tool-Anfrage gespeichert');
@@ -2102,7 +2102,7 @@ class _FunctionWorkshopState extends State<_FunctionWorkshop>
     setState(() => _approvalBusy.remove(id));
     if (res['success'] == true) {
       _snack(approve
-          ? 'Freigegeben — Claude Code baut das Tool und oeffnet einen PR.'
+          ? 'Freigegeben — Claude Code baut das Tool und öffnet einen PR.'
           : 'Anfrage abgelehnt.');
       await _loadToolApprovals();
       await _loadToolRequests();
@@ -2129,7 +2129,7 @@ class _FunctionWorkshopState extends State<_FunctionWorkshop>
     final n = await WorldAdminServiceV162.scanTools(widget.world);
     if (!mounted) return;
     setState(() => _scanningTools = false);
-    _snack(n > 0 ? '$n neue Tool-Vorschlaege' : 'Keine neuen Vorschlaege');
+    _snack(n > 0 ? '$n neue Tool-Vorschläge' : 'Keine neuen Vorschläge');
     await _loadToolSuggestions();
   }
 
@@ -2200,7 +2200,7 @@ class _FunctionWorkshopState extends State<_FunctionWorkshop>
           'Ein Quiz: mehrere Fragen mit Auswahlantworten, am Ende ein ausgewertetes Ergebnis.\n'
               'Fragen: ...\nAuswertung: ...',
       'Tracker':
-          'Ein Tracker: der Nutzer erfasst regelmaessig Eintraege, das Tool zeigt Verlauf/Statistik.\n'
+          'Ein Tracker: der Nutzer erfasst regelmäßig Einträge, das Tool zeigt Verlauf/Statistik.\n'
               'Was wird erfasst: ...\nDarstellung: Liste + einfacher Verlaufsgraph.',
       'Generator':
           'Ein Generator: erzeugt auf Knopfdruck ein Ergebnis nach Regeln.\n'
@@ -2233,7 +2233,7 @@ class _FunctionWorkshopState extends State<_FunctionWorkshop>
     setState(() => _specBusy = false);
     if (spec != null && spec.isNotEmpty) {
       setState(() => _fnDesc.text = spec);
-      _snack('KI-Komplett-Spezifikation eingesetzt -- pruefen & anpassen.');
+      _snack('KI-Komplett-Spezifikation eingesetzt -- prüfen & anpassen.');
     } else {
       _snack('Keine Spezifikation erhalten (KI evtl. ausgelastet).',
           c: Colors.orange);
@@ -2294,8 +2294,8 @@ class _FunctionWorkshopState extends State<_FunctionWorkshop>
             ? (res['message']?.toString() ??
                 'Zur Freigabe an den Root-Admin gesendet. Das Tool wird nach Freigabe gebaut.')
             : res['auto_created'] == true
-                ? 'Anfrage erstellt — Claude Code baut die Funktion und oeffnet einen PR.'
-                : 'Anfrage vorbereitet — oeffne den Link und klicke "Submit".';
+                ? 'Anfrage erstellt — Claude Code baut die Funktion und öffnet einen PR.'
+                : 'Anfrage vorbereitet — öffne den Link und klicke "Submit".';
       });
       _fnTitle.clear();
       _fnDesc.clear();
@@ -2634,7 +2634,7 @@ class _FunctionWorkshopState extends State<_FunctionWorkshop>
           child: Text(
             '${widget.world == 'energie' ? 'Energie' : 'Materie'} hat interaktive Funktionen/Tools (kein Quiz). '
             'Beschreibe eine neue Funktion oder eine Erweiterung — die KI verfasst eine Spezifikation, '
-            'erstellt ein GitHub-Issue und Claude Code baut sie und oeffnet einen PR (du mergest, dann neues APK).',
+            'erstellt ein GitHub-Issue und Claude Code baut sie und öffnet einen PR (du mergest, dann neues APK).',
             style:
                 const TextStyle(color: Colors.amber, fontSize: 11, height: 1.4),
           ),
@@ -2742,7 +2742,7 @@ class _FunctionWorkshopState extends State<_FunctionWorkshop>
           style: const TextStyle(color: Colors.white),
           maxLines: 6,
           decoration: _deco(
-              'Was soll die Funktion koennen? Eingaben, Ausgaben, Ablauf …'),
+              'Was soll die Funktion können? Eingaben, Ausgaben, Ablauf …'),
         ),
         const SizedBox(height: 12),
         ElevatedButton.icon(
@@ -2838,7 +2838,7 @@ class _FunctionWorkshopState extends State<_FunctionWorkshop>
                       strokeWidth: 2, color: Colors.white))
               : const Icon(Icons.auto_awesome, size: 16),
           label: Text(
-              _scanningTools ? 'KI denkt nach …' : 'KI-Tool-Vorschlaege holen'),
+              _scanningTools ? 'KI denkt nach …' : 'KI-Tool-Vorschläge holen'),
           style: ElevatedButton.styleFrom(
             backgroundColor: widget.accentBright.withValues(alpha: 0.8),
             foregroundColor: Colors.white,
@@ -3149,7 +3149,7 @@ class _FunctionWorkshopState extends State<_FunctionWorkshop>
         child: Padding(
           padding: EdgeInsets.all(24),
           child: Text(
-            'Fuer diese Welt gibt es aktuell keine direkt editierbaren Inhalte.\n'
+            'Für diese Welt gibt es aktuell keine direkt editierbaren Inhalte.\n'
             'Nutze die Funktions-Werkstatt, um neue Tools/Inhalte bauen zu lassen.',
             textAlign: TextAlign.center,
             style: TextStyle(color: Colors.white38),
@@ -3171,7 +3171,7 @@ class _FunctionWorkshopState extends State<_FunctionWorkshop>
                   value: _activeTable,
                   isExpanded: true,
                   dropdownColor: const Color(0xFF201B18),
-                  hint: const Text('Auswaehlen …',
+                  hint: const Text('Auswählen …',
                       style: TextStyle(color: Colors.white38)),
                   style: const TextStyle(color: Colors.white, fontSize: 13),
                   items: [
@@ -3200,13 +3200,13 @@ class _FunctionWorkshopState extends State<_FunctionWorkshop>
         Expanded(
           child: _activeTable == null
               ? const Center(
-                  child: Text('Inhaltstyp waehlen',
+                  child: Text('Inhaltstyp wählen',
                       style: TextStyle(color: Colors.white38)))
               : _contentLoading
                   ? const WBLoading()
                   : _rows.isEmpty
                       ? const Center(
-                          child: Text('Keine Eintraege',
+                          child: Text('Keine Einträge',
                               style: TextStyle(color: Colors.white38)))
                       : ListView.builder(
                           padding: const EdgeInsets.all(12),
@@ -3266,14 +3266,14 @@ class _FunctionWorkshopState extends State<_FunctionWorkshop>
   Future<void> _deleteRow(Map<String, dynamic> r) async {
     final id = r['id'];
     if (id == null) {
-      _snack('Eintrag ohne id kann nicht geloescht werden');
+      _snack('Eintrag ohne id kann nicht gelöscht werden');
       return;
     }
     final ok = await showDialog<bool>(
       context: context,
       builder: (ctx) => WBAlertDialog(
         backgroundColor: const Color(0xFF201C18),
-        title: const Text('Eintrag loeschen?',
+        title: const Text('Eintrag löschen?',
             style: TextStyle(color: Colors.white)),
         content:
             Text(_rowTitle(r), style: const TextStyle(color: Colors.white70)),
@@ -3283,7 +3283,7 @@ class _FunctionWorkshopState extends State<_FunctionWorkshop>
               child: const Text('Abbrechen')),
           TextButton(
               onPressed: () => Navigator.pop(ctx, true),
-              child: const Text('Loeschen',
+              child: const Text('Löschen',
                   style: TextStyle(color: Colors.redAccent))),
         ],
       ),
@@ -3291,7 +3291,7 @@ class _FunctionWorkshopState extends State<_FunctionWorkshop>
     if (ok != true) return;
     final done = await WorldAdminServiceV162.deleteContentRow(
         world: widget.world, table: _activeTable!, id: id);
-    _snack(done ? 'Geloescht' : 'Loeschen fehlgeschlagen');
+    _snack(done ? 'Gelöscht' : 'Löschen fehlgeschlagen');
     if (done) _loadRows(_activeTable!);
   }
 

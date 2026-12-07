@@ -82,11 +82,11 @@ class _UrsprungTimelineScreenState extends State<UrsprungTimelineScreen> {
         elevation: 0,
         iconTheme: const IconThemeData(color: _cyan),
         title: Text(
-          'ZEITLEISTE',
+          'Zeitleiste',
           style: GoogleFonts.inter(
             fontWeight: FontWeight.w300,
             fontSize: 16,
-            letterSpacing: 3.0,
+            letterSpacing: 0,
             color: Colors.white,
           ),
         ),
@@ -105,7 +105,7 @@ class _UrsprungTimelineScreenState extends State<UrsprungTimelineScreen> {
     return Padding(
       padding: const EdgeInsets.fromLTRB(16, 4, 16, 8),
       child: Text(
-        'Von kosmischen Anfaengen ueber die ersten Hochkulturen bis zu den '
+        'Von kosmischen Anfängen über die ersten Hochkulturen bis zu den '
         'grossen offenen Fragen der Menschheit.',
         style: TextStyle(
           color: Colors.white.withValues(alpha: 0.55),
@@ -164,7 +164,7 @@ class _UrsprungTimelineScreenState extends State<UrsprungTimelineScreen> {
     if (items.isEmpty) {
       return Center(
         child: WBEmptyText(
-          'Keine Eintraege gefunden.',
+          'Keine Einträge gefunden.',
           style: TextStyle(color: Colors.white.withValues(alpha: 0.6)),
         ),
       );
@@ -249,7 +249,7 @@ class _UrsprungTimelineScreenState extends State<UrsprungTimelineScreen> {
                           color: color.withValues(alpha: 0.9),
                           fontSize: 11,
                           fontWeight: FontWeight.w700,
-                          letterSpacing: 1.0,
+                          letterSpacing: 0,
                         ),
                       ),
                     ),
@@ -376,7 +376,7 @@ class _TimelineDetailSheet extends StatelessWidget {
                   color: accent.withValues(alpha: 0.9),
                   fontSize: 12,
                   fontWeight: FontWeight.w700,
-                  letterSpacing: 1.0,
+                  letterSpacing: 0,
                 ),
               ),
             const SizedBox(height: 8),
@@ -404,7 +404,7 @@ class _TimelineDetailSheet extends StatelessWidget {
                   color: accent,
                   fontSize: 10,
                   fontWeight: FontWeight.w800,
-                  letterSpacing: 1.0,
+                  letterSpacing: 0,
                 ),
               ),
             ),
@@ -432,12 +432,12 @@ class _TimelineDetailSheet extends StatelessWidget {
             ],
             if (entry.crossWorldRefs.isNotEmpty) ...[
               Text(
-                'QUERVERWEISE IN DIE WELTEN',
+                'Querverweise in die Welten',
                 style: TextStyle(
                   color: accent,
                   fontSize: 11,
                   fontWeight: FontWeight.w700,
-                  letterSpacing: 3.0,
+                  letterSpacing: 0,
                 ),
               ),
               const SizedBox(height: 10),
@@ -478,7 +478,7 @@ class _TimelineDetailSheet extends StatelessWidget {
                 color: color,
                 fontSize: 10,
                 fontWeight: FontWeight.w800,
-                letterSpacing: 1.0,
+                letterSpacing: 0,
               ),
             ),
           ),

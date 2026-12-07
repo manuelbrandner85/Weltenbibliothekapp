@@ -162,7 +162,7 @@ class _DialogContentState extends State<_DialogContent> {
                   borderRadius: BorderRadius.circular(10),
                 ),
                 child: Text(
-                  'Community: ${_existing!.avgRating.toStringAsFixed(1)} ⭐ '
+                  'Community: ${_existing!.avgRating.toStringAsFixed(1)}'
                   '(${_existing!.voteCount} Stimmen)',
                   style: TextStyle(
                     color: widget.accent,

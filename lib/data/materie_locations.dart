@@ -928,7 +928,7 @@ Mehrere Theorien deuten auf Sabotage: 1) Anti-Nazi-Sabotage: Das Luftschiff war 
       'Herbert Morrison WLS Radio Reportage (6. Mai 1937) - "Oh, the humanity!" Original Audio',
       'US Commerce Department Hindenburg Disaster Report (1937) - Offizielle Untersuchung',
       'Addison Bain NASA Research (1997) - "Hindenburg\'s Skin: Fire-Resistant Fabric or Rocket Fuel?"',
-      'A.A. Hoehling: "Who Destroyed the Hindenburg?" (1962) - Sabotage-Theorie',
+      'A.A. Höhling: "Who Destroyed the Hindenburg?" (1962) - Sabotage-Theorie',
       'Harold G. Dick & Douglas H. Robinson: "The Golden Age of the Great Passenger Airships" (1985)',
       'British Pathé Newsreel Footage (6. Mai 1937) - Original Filmaufnahmen der Katastrophe',
     ],

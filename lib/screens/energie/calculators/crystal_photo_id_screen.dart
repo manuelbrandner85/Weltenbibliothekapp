@@ -221,7 +221,7 @@ class _CrystalPhotoIdScreenState extends State<CrystalPhotoIdScreen> {
                         style: const TextStyle(
                             fontSize: 15,
                             fontWeight: FontWeight.bold,
-                            letterSpacing: 1.5)),
+                            letterSpacing: 0)),
                     style: ElevatedButton.styleFrom(
                       backgroundColor: const Color(0xFF7C4DFF),
                       foregroundColor: Colors.white,
@@ -249,11 +249,11 @@ class _CrystalPhotoIdScreenState extends State<CrystalPhotoIdScreen> {
                       const Row(children: [
                         Icon(Icons.auto_awesome, color: Color(0xFF7C4DFF)),
                         SizedBox(width: 8),
-                        Text('KI-IDENTIFIKATION',
+                        Text('KI-Identifikation',
                             style: TextStyle(
                                 color: Color(0xFF7C4DFF),
                                 fontSize: 11,
-                                letterSpacing: 2,
+                                letterSpacing: 0,
                                 fontWeight: FontWeight.bold)),
                       ]),
                       const SizedBox(height: 10),

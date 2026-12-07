@@ -2,6 +2,7 @@ import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
+import '../../../services/osint_history_service.dart';
 import '../../../theme/wb_cinematic_tokens.dart';
 import '../../../widgets/cinematic/wb_glass_app_bar.dart';
 import '../../../widgets/materie/osint_source_banner.dart';
@@ -21,7 +22,10 @@ const _kMuted = Color(0xFFB0A0A0);
 const _kBorder = Color(0x33E53935);
 
 class IpOsintTool extends StatefulWidget {
-  const IpOsintTool({super.key});
+  const IpOsintTool({super.key, this.query});
+
+  /// Searched at once when the tool opens.
+  final String? query;
 
   @override
   State<IpOsintTool> createState() => _IpOsintToolState();
@@ -34,6 +38,17 @@ class _IpOsintToolState extends State<IpOsintTool> {
   Map<String, dynamic>? _result;
 
   @override
+  void initState() {
+    super.initState();
+    if (widget.query != null) {
+      _ipCtrl.text = widget.query!;
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) _lookup();
+      });
+    }
+  }
+
+  @override
   void dispose() {
     _ipCtrl.dispose();
     super.dispose();
@@ -42,6 +57,7 @@ class _IpOsintToolState extends State<IpOsintTool> {
   Future<void> _lookup() async {
     final ip = _ipCtrl.text.trim();
     if (ip.isEmpty) return;
+    OsintHistoryService.instance.add('ip', ip);
     setState(() {
       _loading = true;
       _error = null;

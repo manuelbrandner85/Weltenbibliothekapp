@@ -274,12 +274,12 @@ class _VorhangMapTabState extends State<VorhangMapTab>
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           const Text(
-            'MACHTZENTREN',
+            'Machtzentren',
             style: TextStyle(
                 color: _gold,
                 fontSize: 16,
                 fontWeight: FontWeight.bold,
-                letterSpacing: 3),
+                letterSpacing: 0),
           ),
           Text(
             '${_visibleCenters.length} von ${_centers.length} Standorten · Marker antippen',

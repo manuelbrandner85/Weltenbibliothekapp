@@ -97,7 +97,7 @@ extension _Widgets1 on _GematriaCalculatorScreenState {
                 color: color,
                 fontSize: 8,
                 fontWeight: FontWeight.w800,
-                letterSpacing: 1,
+                letterSpacing: 0,
               )),
           Text('$value',
               style: TextStyle(
@@ -217,7 +217,7 @@ extension _Widgets1 on _GematriaCalculatorScreenState {
           style: TextStyle(
             fontSize: 11,
             color: Colors.white.withValues(alpha: 0.7),
-            letterSpacing: 1.2,
+            letterSpacing: 0,
           ),
         ),
         const SizedBox(height: 4),
@@ -256,22 +256,22 @@ extension _Widgets1 on _GematriaCalculatorScreenState {
         labelStyle: const TextStyle(fontSize: 11, fontWeight: FontWeight.bold),
         tabs: const [
           // ✅ ORIGINAL 5 TABS (bleiben erhalten)
-          Tab(text: 'ÜBERSICHT'),
-          Tab(text: 'VERGANGENHEIT'),
-          Tab(text: 'GEGENWART'),
-          Tab(text: 'ZUKUNFT'),
-          Tab(text: 'LEBENSABSCHNITTE'),
+          Tab(text: 'Übersicht'),
+          Tab(text: 'Vergangenheit'),
+          Tab(text: 'Gegenwart'),
+          Tab(text: 'Zukunft'),
+          Tab(text: 'Lebensabschnitte'),
 
           // 🆕 NEUE 9 FEATURES
-          Tab(icon: Icon(Icons.calculate, size: 18), text: 'RECHNER'),
-          Tab(icon: Icon(Icons.favorite, size: 18), text: 'KOMPATIBILITÄT'),
-          Tab(icon: Icon(Icons.swap_horiz, size: 18), text: 'VARIANTEN'),
-          Tab(icon: Icon(Icons.access_time, size: 18), text: 'ZEITZYKLEN'),
-          Tab(icon: Icon(Icons.lock, size: 18), text: 'ENCODER'),
-          Tab(icon: Icon(Icons.book, size: 18), text: 'LEXIKON'),
-          Tab(icon: Icon(Icons.bar_chart, size: 18), text: 'CHARTS'),
-          Tab(icon: Icon(Icons.book_outlined, size: 18), text: 'TAGEBUCH'),
-          Tab(icon: Icon(Icons.people, size: 18), text: 'COMMUNITY'),
+          Tab(icon: Icon(Icons.calculate, size: 18), text: 'Rechner'),
+          Tab(icon: Icon(Icons.favorite, size: 18), text: 'Kompatibilität'),
+          Tab(icon: Icon(Icons.swap_horiz, size: 18), text: 'Varianten'),
+          Tab(icon: Icon(Icons.access_time, size: 18), text: 'Zeitzyklen'),
+          Tab(icon: Icon(Icons.lock, size: 18), text: 'Encoder'),
+          Tab(icon: Icon(Icons.book, size: 18), text: 'Lexikon'),
+          Tab(icon: Icon(Icons.bar_chart, size: 18), text: 'Charts'),
+          Tab(icon: Icon(Icons.book_outlined, size: 18), text: 'Tagebuch'),
+          Tab(icon: Icon(Icons.people, size: 18), text: 'Community'),
         ],
       ),
     );
@@ -317,12 +317,12 @@ extension _Widgets1 on _GematriaCalculatorScreenState {
               Icon(Icons.menu_book, color: Color(0xFFFFD700), size: 24),
               SizedBox(width: 12),
               Text(
-                'DEINE NAMENS-SAGA',
+                'Deine Namens-Saga',
                 style: TextStyle(
                   fontSize: 14,
                   fontWeight: FontWeight.bold,
                   color: Color(0xFFFFD700),
-                  letterSpacing: 1.5,
+                  letterSpacing: 0,
                 ),
               ),
             ],
@@ -360,12 +360,12 @@ extension _Widgets1 on _GematriaCalculatorScreenState {
               Icon(Icons.vibration, color: Color(0xFFCE93D8), size: 24),
               SizedBox(width: 12),
               Text(
-                'DIE SCHWINGUNG DEINES NAMENS',
+                'Die Schwingung deines Namens',
                 style: TextStyle(
                   fontSize: 14,
                   fontWeight: FontWeight.bold,
                   color: Color(0xFFCE93D8),
-                  letterSpacing: 1.2,
+                  letterSpacing: 0,
                 ),
               ),
             ],
@@ -460,12 +460,12 @@ extension _Widgets1 on _GematriaCalculatorScreenState {
               Icon(Icons.my_location, color: Color(0xFFFFD700), size: 24),
               SizedBox(width: 12),
               Text(
-                'SEELEN-ZAHL & SCHICKSALS-ZAHL',
+                'Seelen-Zahl & Schicksals-Zahl',
                 style: TextStyle(
                   fontSize: 14,
                   fontWeight: FontWeight.bold,
                   color: Color(0xFFFFD700),
-                  letterSpacing: 1.2,
+                  letterSpacing: 0,
                 ),
               ),
             ],
@@ -475,12 +475,12 @@ extension _Widgets1 on _GematriaCalculatorScreenState {
             children: [
               Expanded(
                 child: _buildNumberCircle(
-                    'SEELE', _soulNumber, const Color(0xFF9C27B0)),
+                    'Seele', _soulNumber, const Color(0xFF9C27B0)),
               ),
               const SizedBox(width: 16),
               Expanded(
                 child: _buildNumberCircle(
-                    'SCHICKSAL', _destinyNumber, const Color(0xFFE91E63)),
+                    'Schicksal', _destinyNumber, const Color(0xFFE91E63)),
               ),
             ],
           ),
@@ -542,7 +542,7 @@ extension _Widgets1 on _GematriaCalculatorScreenState {
             fontSize: 12,
             fontWeight: FontWeight.bold,
             color: color,
-            letterSpacing: 1.2,
+            letterSpacing: 0,
           ),
         ),
       ],
@@ -557,19 +557,19 @@ extension _Widgets1 on _GematriaCalculatorScreenState {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           _buildStorySection(
-            '🌙 DIE VERGANGENHEIT - WOHER DU KOMMST',
+            'Die Vergangenheit - woher du kommst',
             _getPastStoryText(name, _hebrewFullName),
             const Color(0xFF673AB7),
           ),
           const SizedBox(height: 24),
           _buildStorySection(
-            '👶 KINDHEIT & PRÄGUNG (0-21 Jahre)',
+            'KINDHEIT & PRÄGUNG (0-21 Jahre)',
             _getChildhoodText(name, _soulNumber),
             const Color(0xFF9C27B0),
           ),
           const SizedBox(height: 24),
           _buildStorySection(
-            '🌱 FRÜHE ERWACHSENENZEIT (21-35 Jahre)',
+            'FRÜHE ERWACHSENENZEIT (21-35 Jahre)',
             _getYoungAdultText(name, _destinyNumber),
             const Color(0xFF7B1FA2),
           ),
@@ -588,19 +588,19 @@ extension _Widgets1 on _GematriaCalculatorScreenState {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           _buildStorySection(
-            '⭐ DIE GEGENWART - WO DU JETZT STEHST',
+            'Die Gegenwart - wo du jetzt stehst',
             _getPresentStoryText(name, currentAge, _latinFullName),
             const Color(0xFFFFD700),
           ),
           const SizedBox(height: 24),
           _buildStorySection(
-            '🎯 DEINE AKTUELLE LEBENSAUFGABE',
+            'Deine aktuelle Lebensaufgabe',
             _getCurrentMissionText(name, _soulNumber, _destinyNumber),
             const Color(0xFFE91E63),
           ),
           const SizedBox(height: 24),
           _buildStorySection(
-            '💎 VERBORGENE TALENTE (JETZT AKTIVIEREN!)',
+            'Verborgene Talente (jetzt aktivieren!)',
             _getHiddenTalentsText(name, _hebrewFullName),
             const Color(0xFF00BCD4),
           ),
@@ -618,25 +618,25 @@ extension _Widgets1 on _GematriaCalculatorScreenState {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           _buildStorySection(
-            '🔮 DIE ZUKUNFT - WOHIN DU GEHST',
+            'Die Zukunft - wohin du gehst',
             _getFutureStoryText(name, _latinFullName),
             const Color(0xFF9C27B0),
           ),
           const SizedBox(height: 24),
           _buildStorySection(
-            '🌟 DEIN HÖCHSTES POTENZIAL',
+            'Dein höchstes Potenzial',
             _getHighestPotentialText(name, _soulNumber),
             const Color(0xFFFFD700),
           ),
           const SizedBox(height: 24),
           _buildStorySection(
-            '⚠️ WARNUNG VOR FALLSTRICKEN',
+            'Warnung vor Fallstricken',
             _getFutureWarningsText(name, _destinyNumber),
             const Color(0xFFE91E63),
           ),
           const SizedBox(height: 24),
           _buildStorySection(
-            '🏆 DEIN VERMÄCHTNIS',
+            'Dein Vermächtnis',
             _getLegacyText(name, _hebrewFullName),
             const Color(0xFF673AB7),
           ),
@@ -658,7 +658,7 @@ extension _Widgets1 on _GematriaCalculatorScreenState {
         children: [
           // Jugend-Phase (immer anzeigen)
           _buildPhaseCard(
-            'JUGEND-PHASE',
+            'Jugend-Phase',
             currentAge < 28
                 ? '$birthYear-$currentYear'
                 : '$birthYear-${birthYear + 28}',
@@ -671,7 +671,7 @@ extension _Widgets1 on _GematriaCalculatorScreenState {
           const SizedBox(height: 16),
           // Reife-Phase
           _buildPhaseCard(
-            'REIFE-PHASE',
+            'Reife-Phase',
             currentAge < 28
                 ? '${birthYear + 28}-${birthYear + 56}'
                 : (currentAge < 56
@@ -689,7 +689,7 @@ extension _Widgets1 on _GematriaCalculatorScreenState {
           const SizedBox(height: 16),
           // Weisheits-Phase
           _buildPhaseCard(
-            'WEISHEITS-PHASE',
+            'Weisheits-Phase',
             currentAge < 56
                 ? '${birthYear + 56}+'
                 : '${birthYear + 56}-$currentYear',
@@ -701,7 +701,7 @@ extension _Widgets1 on _GematriaCalculatorScreenState {
           ),
           const SizedBox(height: 24),
           _buildStorySection(
-            '♾️ DIE EWIGE WIEDERKEHR',
+            'Die ewige Wiederkehr',
             _getCyclicPatternText(name, _latinFullName, currentAge),
             const Color(0xFF673AB7),
           ),
@@ -746,7 +746,7 @@ extension _Widgets1 on _GematriaCalculatorScreenState {
                     fontSize: 13,
                     fontWeight: FontWeight.bold,
                     color: color,
-                    letterSpacing: 1.2,
+                    letterSpacing: 0,
                   ),
                 ),
               ),
@@ -815,12 +815,12 @@ extension _Widgets1 on _GematriaCalculatorScreenState {
                         borderRadius: BorderRadius.circular(6),
                       ),
                       child: const Text(
-                        'JETZT',
+                        'Jetzt',
                         style: TextStyle(
                           fontSize: 10,
                           fontWeight: FontWeight.bold,
                           color: Colors.white,
-                          letterSpacing: 1.2,
+                          letterSpacing: 0,
                         ),
                       ),
                     ),
@@ -830,7 +830,7 @@ extension _Widgets1 on _GematriaCalculatorScreenState {
                       fontSize: 14,
                       fontWeight: FontWeight.bold,
                       color: color,
-                      letterSpacing: 1.2,
+                      letterSpacing: 0,
                     ),
                   ),
                 ],
@@ -894,7 +894,7 @@ extension _Widgets1 on _GematriaCalculatorScreenState {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          _buildSectionTitle('🔢 INTERAKTIVER NAME-RECHNER',
+          _buildSectionTitle('Interaktiver Name-Rechner',
               'Berechne Gematria für beliebige Namen'),
           const SizedBox(height: 20),
 
@@ -951,7 +951,7 @@ extension _Widgets1 on _GematriaCalculatorScreenState {
                   ),
                 ),
                 icon: const Icon(Icons.save, size: 20),
-                label: const Text('BERECHNUNG SPEICHERN',
+                label: const Text('Berechnung speichern',
                     style:
                         TextStyle(fontSize: 14, fontWeight: FontWeight.bold)),
               ),
@@ -962,7 +962,7 @@ extension _Widgets1 on _GematriaCalculatorScreenState {
           if (_calculationHistory.isNotEmpty) ...[
             const SizedBox(height: 32),
             _buildSectionTitle(
-                '📜 LETZTE BERECHNUNGEN', 'Deine gespeicherten Gematria-Werte'),
+                'Letzte Berechnungen', 'Deine gespeicherten Gematria-Werte'),
             const SizedBox(height: 16),
             ..._calculationHistory.map((calc) => Padding(
                   padding: const EdgeInsets.only(bottom: 12),

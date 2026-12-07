@@ -55,8 +55,6 @@ class _WbCollapsibleSectionState extends State<WbCollapsibleSection> {
                 Expanded(
                   child: WbSectionHeader(
                     label: widget.label,
-                    accent: widget.accent,
-                    accentBright: widget.accentBright,
                     trailing: widget.trailing,
                   ),
                 ),

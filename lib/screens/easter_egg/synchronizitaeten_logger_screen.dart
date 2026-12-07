@@ -357,7 +357,7 @@ class _SynchronizitaetenLoggerScreenState
                 const Padding(
                     padding: EdgeInsets.symmetric(vertical: 30),
                     child: Center(
-                        child: Text('Noch keine Eintraege.',
+                        child: Text('Noch keine Einträge.',
                             style: TextStyle(color: Colors.white54))))
               else
                 ..._entries.take(30).map((e) {

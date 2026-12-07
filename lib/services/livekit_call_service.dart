@@ -689,7 +689,7 @@ class LiveKitCallService extends ChangeNotifier {
         final ok = await FlutterBackground.enableBackgroundExecution();
         if (kDebugMode) {
           debugPrint(ok
-              ? '🌙 Background-Service aktiviert -- Anruf laeuft auch minimiert und bei Standby'
+              ? '🌙 Background-Service aktiviert -- Anruf läuft auch minimiert und bei Standby'
               : '⚠️ Background-Service nicht aktivierbar (vermutl. Permission)');
         }
       } catch (e) {

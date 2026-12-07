@@ -29,11 +29,11 @@ class ArchiveCard extends StatelessWidget {
           Row(children: [
             const Icon(Icons.archive, color: _accent, size: 18),
             const SizedBox(width: 8),
-            const Text('INTERNET ARCHIVE',
+            const Text('Internet Archive',
                 style: TextStyle(
                     color: Colors.white70,
                     fontSize: 11,
-                    letterSpacing: 2,
+                    letterSpacing: 0,
                     fontWeight: FontWeight.bold)),
             const Spacer(),
             if (docs.isNotEmpty)
@@ -170,7 +170,7 @@ class ArchiveCard extends StatelessWidget {
         color: color.withValues(alpha: 0.15),
         borderRadius: BorderRadius.circular(4),
       ),
-      child: Text(type.toUpperCase(),
+      child: Text(type,
           style: TextStyle(
               color: color, fontSize: 8, fontWeight: FontWeight.w800)),
     );

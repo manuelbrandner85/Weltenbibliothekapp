@@ -223,7 +223,7 @@ class _FrequencyGeneratorScreenState extends State<FrequencyGeneratorScreen>
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text(
-                '❌ Audio konnte nicht geladen werden. Bitte erneut versuchen.'),
+                'Audio konnte nicht geladen werden. Bitte erneut versuchen.'),
             backgroundColor: Colors.red,
           ),
         );
@@ -317,12 +317,12 @@ class _FrequencyGeneratorScreenState extends State<FrequencyGeneratorScreen>
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'FREQUENCY GENERATOR',
+                  'Frequenz Generator',
                   style: TextStyle(
                     color: Colors.white,
                     fontSize: 20,
                     fontWeight: FontWeight.bold,
-                    letterSpacing: 2,
+                    letterSpacing: 0,
                   ),
                 ),
                 SizedBox(height: 4),
@@ -331,7 +331,7 @@ class _FrequencyGeneratorScreenState extends State<FrequencyGeneratorScreen>
                   style: TextStyle(
                     color: Colors.white54,
                     fontSize: 12,
-                    letterSpacing: 1,
+                    letterSpacing: 0,
                   ),
                 ),
               ],

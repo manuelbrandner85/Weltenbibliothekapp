@@ -16,6 +16,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../../../services/osint_history_service.dart';
 import '../../../config/api_config.dart';
 import '../../../services/study_analyst_service.dart';
 import '../../../theme/wb_cinematic_tokens.dart';
@@ -25,7 +26,10 @@ import '../../../widgets/cinematic/wb_glass_app_bar.dart';
 import '../../../widgets/cinematic/wb_vignette.dart';
 
 class StudyAnalystScreen extends StatefulWidget {
-  const StudyAnalystScreen({super.key});
+  const StudyAnalystScreen({super.key, this.query});
+
+  /// Searched at once when the tool opens.
+  final String? query;
 
   @override
   State<StudyAnalystScreen> createState() => _StudyAnalystScreenState();
@@ -64,6 +68,12 @@ class _StudyAnalystScreenState extends State<StudyAnalystScreen>
   @override
   void initState() {
     super.initState();
+    if (widget.query != null) {
+      _searchCtrl.text = widget.query!;
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) _search();
+      });
+    }
     _glowCtrl =
         AnimationController(vsync: this, duration: const Duration(seconds: 4))
           ..repeat(reverse: true);
@@ -121,6 +131,7 @@ class _StudyAnalystScreenState extends State<StudyAnalystScreen>
     final q = _searchCtrl.text.trim();
     if (q.isEmpty) return;
     HapticFeedback.mediumImpact();
+    OsintHistoryService.instance.add('studien', q);
     setState(() {
       _loading = true;
       _error = null;
@@ -319,7 +330,7 @@ class _StudyAnalystScreenState extends State<StudyAnalystScreen>
                       style: TextStyle(
                           color: _gold,
                           fontSize: 10,
-                          letterSpacing: 2,
+                          letterSpacing: 0,
                           fontWeight: FontWeight.w700)),
                   const SizedBox(height: 4),
                   Container(
@@ -337,11 +348,11 @@ class _StudyAnalystScreenState extends State<StudyAnalystScreen>
                   const SizedBox(height: 12),
                 ],
                 if (p.abstractText != null && p.abstractText!.isNotEmpty) ...[
-                  const Text('ABSTRACT',
+                  const Text('Abstract',
                       style: TextStyle(
                           color: _gold,
                           fontSize: 10,
-                          letterSpacing: 2,
+                          letterSpacing: 0,
                           fontWeight: FontWeight.w700)),
                   const SizedBox(height: 4),
                   SelectableText(p.abstractText!,
@@ -360,7 +371,7 @@ class _StudyAnalystScreenState extends State<StudyAnalystScreen>
                           }
                         : null,
                     icon: const Icon(Icons.auto_awesome_rounded, size: 16),
-                    label: const Text('AI-3-SATZ-ZUSAMMENFASSUNG'),
+                    label: const Text('KI-3-Satz-Zusammenfassung'),
                     style: ElevatedButton.styleFrom(
                       backgroundColor: _accent,
                       foregroundColor: Colors.white,
@@ -397,11 +408,11 @@ class _StudyAnalystScreenState extends State<StudyAnalystScreen>
                             Icon(Icons.auto_awesome_rounded,
                                 color: _accent, size: 14),
                             const SizedBox(width: 4),
-                            const Text('STRATEGE · AI-TLDR',
+                            const Text('Stratege · KI-Tldr',
                                 style: TextStyle(
                                     color: _accent,
                                     fontSize: 10,
-                                    letterSpacing: 2,
+                                    letterSpacing: 0,
                                     fontWeight: FontWeight.w700)),
                           ]),
                           const SizedBox(height: 6),
@@ -504,12 +515,12 @@ class _StudyAnalystScreenState extends State<StudyAnalystScreen>
           shaderCallback: (r) => const LinearGradient(
             colors: [_gold, _primary, _accent],
           ).createShader(r),
-          child: const Text('STUDIEN-ANALYST',
+          child: const Text('Studien-Analyst',
               style: TextStyle(
                   color: Colors.white,
                   fontSize: 14,
                   fontWeight: FontWeight.w900,
-                  letterSpacing: 3)),
+                  letterSpacing: 0)),
         ),
         actions: [
           if (_bibliography.isNotEmpty)
@@ -628,7 +639,7 @@ class _StudyAnalystScreenState extends State<StudyAnalystScreen>
                           ? 'PubMed + Semantic Scholar…'
                           : 'PUBMED + SEMANTIC SCHOLAR',
                       style: const TextStyle(
-                          fontWeight: FontWeight.bold, letterSpacing: 1.5)),
+                          fontWeight: FontWeight.bold, letterSpacing: 0)),
                   style: ElevatedButton.styleFrom(
                     backgroundColor: _primary,
                     foregroundColor: Colors.white,
@@ -840,7 +851,7 @@ class _StudyAnalystScreenState extends State<StudyAnalystScreen>
                 const SizedBox(height: 6),
                 Wrap(spacing: 4, runSpacing: 4, children: [
                   if ((p.citationCount ?? 0) > 0)
-                    Text('📊 ${p.citationCount} Zitate',
+                    Text('${p.citationCount} Zitate',
                         style: TextStyle(
                             color: Colors.cyan.shade300, fontSize: 10)),
                   if (p.sampleSize != null)
@@ -854,7 +865,7 @@ class _StudyAnalystScreenState extends State<StudyAnalystScreen>
                   style: TextStyle(
                       color: _primary.withValues(alpha: 0.8),
                       fontSize: 9,
-                      letterSpacing: 1)),
+                      letterSpacing: 0)),
             ]),
           ),
         ),
@@ -889,11 +900,11 @@ class _StudyAnalystScreenState extends State<StudyAnalystScreen>
                   borderRadius: BorderRadius.circular(2)),
             )),
             const SizedBox(height: 16),
-            Text('BIBLIOTHEK · ${_bibliography.length}',
+            Text('Bibliothek · ${_bibliography.length}',
                 style: const TextStyle(
                     color: _gold,
                     fontSize: 12,
-                    letterSpacing: 3,
+                    letterSpacing: 0,
                     fontWeight: FontWeight.w700),
                 textAlign: TextAlign.center),
             const SizedBox(height: 14),

@@ -200,7 +200,7 @@ class _ChakraHistoryScreenState extends State<ChakraHistoryScreen> {
                       color: Color(0xFFCE93D8),
                       fontSize: 16,
                       fontWeight: FontWeight.w800)),
-              const Text('Staerkstes',
+              const Text('Stärkstes',
                   style: TextStyle(color: Colors.white60, fontSize: 11)),
             ]),
           ),
@@ -263,7 +263,7 @@ class _ChakraHistoryScreenState extends State<ChakraHistoryScreen> {
                   color: Color(0xFFCE93D8),
                   fontSize: 11,
                   fontWeight: FontWeight.w800,
-                  letterSpacing: 2)),
+                  letterSpacing: 0)),
           const SizedBox(height: 12),
           SizedBox(
             height: 160,
@@ -323,12 +323,12 @@ class _ChakraHistoryScreenState extends State<ChakraHistoryScreen> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(children: [
-            const Text('VERGLEICH',
+            const Text('Vergleich',
                 style: TextStyle(
                     color: Color(0xFFCE93D8),
                     fontSize: 11,
                     fontWeight: FontWeight.w800,
-                    letterSpacing: 2)),
+                    letterSpacing: 0)),
             const Spacer(),
             IconButton(
               tooltip: 'Schließen',
@@ -401,12 +401,12 @@ class _ChakraHistoryScreenState extends State<ChakraHistoryScreen> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const Text('ALLE SCANS',
+        const Text('Alle Scans',
             style: TextStyle(
                 color: Color(0xFFCE93D8),
                 fontSize: 11,
                 fontWeight: FontWeight.w800,
-                letterSpacing: 2)),
+                letterSpacing: 0)),
         const SizedBox(height: 8),
         ..._scans.map((s) {
           final isA = _compareA == s;

@@ -18,7 +18,7 @@ class _MoonCalendarScreenState extends State<MoonCalendarScreen> {
       backgroundColor: const Color(0xFF0A0A0A),
       appBar: WBGlassAppBar(
         world: WBWorld.energie,
-        title: '📅 Mondphasen-Kalender',
+        title: 'Mondphasen-Kalender',
       ),
       body: Container(
         decoration: const WBBoxDecoration(
@@ -310,12 +310,12 @@ class _MoonCalendarScreenState extends State<MoonCalendarScreen> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 const Text(
-                  '🌟 ENERGIE',
+                  'Energie',
                   style: TextStyle(
                     color: Colors.amber,
                     fontSize: 12,
                     fontWeight: FontWeight.bold,
-                    letterSpacing: 1.2,
+                    letterSpacing: 0,
                   ),
                 ),
                 const SizedBox(height: 8),
@@ -349,12 +349,12 @@ class _MoonCalendarScreenState extends State<MoonCalendarScreen> {
                       Icon(Icons.auto_awesome, color: Colors.amber, size: 16),
                       SizedBox(width: 8),
                       Text(
-                        'RITUAL-EMPFEHLUNG',
+                        'Ritual-Empfehlung',
                         style: TextStyle(
                           color: Colors.amber,
                           fontSize: 12,
                           fontWeight: FontWeight.bold,
-                          letterSpacing: 1.2,
+                          letterSpacing: 0,
                         ),
                       ),
                     ],

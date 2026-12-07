@@ -257,7 +257,7 @@ class EmbedCodeWidget extends StatelessWidget {
                 Clipboard.setData(ClipboardData(text: embedCode));
                 ScaffoldMessenger.of(context).showSnackBar(
                   SnackBar(
-                    content: const Text('✅ Embed-Code kopiert'),
+                    content: const Text('Embed-Code kopiert'),
                     backgroundColor: Colors.green,
                     behavior: SnackBarBehavior.floating,
                   ),

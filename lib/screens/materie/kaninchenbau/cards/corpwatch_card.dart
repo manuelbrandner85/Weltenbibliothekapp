@@ -27,11 +27,11 @@ class CorpWatchCard extends StatelessWidget {
         Row(children: [
           const Icon(Icons.report_problem, color: Color(0xFFE17272), size: 18),
           const SizedBox(width: 8),
-          const Text('UNTERNEHMENS-SKANDALE',
+          const Text('Unternehmens-Skandale',
               style: TextStyle(
                   color: Colors.white70,
                   fontSize: 11,
-                  letterSpacing: 2,
+                  letterSpacing: 0,
                   fontWeight: FontWeight.bold)),
           const Spacer(),
           if (items.isNotEmpty)

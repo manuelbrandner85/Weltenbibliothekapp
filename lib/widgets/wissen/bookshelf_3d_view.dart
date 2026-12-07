@@ -656,7 +656,7 @@ class _EmptyShelfState extends StatelessWidget {
               ),
               const SizedBox(height: 24),
               Text(
-                'Hier entstehen neue Schaetze',
+                'Hier entstehen neue Schätze',
                 style: TextStyle(
                   color: theme.accent,
                   fontSize: 16,

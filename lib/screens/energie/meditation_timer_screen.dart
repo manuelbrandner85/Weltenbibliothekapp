@@ -660,12 +660,12 @@ class _MeditationTimerScreenState extends State<MeditationTimerScreen>
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   const Text(
-                    '🧘 Meditation',
+                    'Meditation',
                     style: TextStyle(
                       color: Color(0xFF7C4DFF),
                       fontSize: 13,
                       fontWeight: FontWeight.w600,
-                      letterSpacing: 2,
+                      letterSpacing: 0,
                     ),
                   ),
                   const SizedBox(height: 4),
@@ -2266,7 +2266,7 @@ class _MeditationSessionScreenState extends State<_MeditationSessionScreen>
                         color: widget.color,
                         fontSize: 22,
                         fontWeight: FontWeight.bold,
-                        letterSpacing: 1.5,
+                        letterSpacing: 0,
                       ),
                     ),
                     const SizedBox(height: 16),
@@ -2395,7 +2395,7 @@ class _CompletionDialog extends StatelessWidget {
             ),
             const SizedBox(height: 20),
             const Text(
-              'Meditation abgeschlossen. 🙏',
+              'Meditation abgeschlossen.',
               style: TextStyle(
                 color: Colors.white,
                 fontSize: 20,
@@ -2445,7 +2445,7 @@ class _CompletionDialog extends StatelessWidget {
                   shape: WBSlabShape(borderRadius: BorderRadius.circular(14)),
                 ),
                 child: const Text(
-                  'Wunderbar ✨',
+                  'Wunderbar',
                   style: TextStyle(
                     color: Colors.white,
                     fontWeight: FontWeight.bold,

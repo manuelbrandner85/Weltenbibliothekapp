@@ -446,7 +446,7 @@ class _EnergieRechercheScreenState extends State<EnergieRechercheScreen>
               ),
             ),
             const SizedBox(width: 12),
-            const Text('🔮 Spirituelle Recherche',
+            const Text('Spirituelle Recherche',
                 style: TextStyle(
                     color: Colors.white,
                     fontSize: 18,
@@ -620,9 +620,9 @@ class _EnergieRechercheScreenState extends State<EnergieRechercheScreen>
 
         // Loading Shimmer
         if (_isLoading) ...[
-          _buildShimmerSection('📖 Bücher & Texte'),
-          _buildShimmerSection('🌐 Wikipedia'),
-          _buildShimmerSection('🔬 Wissenschaft'),
+          _buildShimmerSection('Bücher & Texte'),
+          _buildShimmerSection('Wikipedia'),
+          _buildShimmerSection('Wissenschaft'),
         ],
 
         // Fehler
@@ -632,14 +632,14 @@ class _EnergieRechercheScreenState extends State<EnergieRechercheScreen>
         if (!_isLoading) ...[
           // Spirituelle Perspektive (zuoberst wenn vorhanden)
           if (_spiritualContext != null) ...[
-            _buildSectionHeader('✨ Geistige Perspektive'),
+            _buildSectionHeader('Geistige Perspektive'),
             _buildSpiritualCard(),
             const SizedBox(height: 16),
           ],
 
           // Bücher
           if (_books.isNotEmpty) ...[
-            _buildSectionHeader('📖 Bücher & Texte'),
+            _buildSectionHeader('Bücher & Texte'),
             ..._books.asMap().entries.map((e) => _AnimatedCard(
                 delay: e.key * 80, child: _buildBookCard(e.value))),
             const SizedBox(height: 16),
@@ -647,7 +647,7 @@ class _EnergieRechercheScreenState extends State<EnergieRechercheScreen>
 
           // Wikipedia
           if (_wikiResults.isNotEmpty) ...[
-            _buildSectionHeader('🌐 Wikipedia'),
+            _buildSectionHeader('Wikipedia'),
             ..._wikiResults.asMap().entries.map((e) => _AnimatedCard(
                 delay: e.key * 80, child: _buildWikiCard(e.value))),
             const SizedBox(height: 16),
@@ -655,7 +655,7 @@ class _EnergieRechercheScreenState extends State<EnergieRechercheScreen>
 
           // PubMed
           if (_pubmedResults.isNotEmpty) ...[
-            _buildSectionHeader('🔬 Wissenschaft & Spiritualität'),
+            _buildSectionHeader('Wissenschaft & Spiritualität'),
             ..._pubmedResults.asMap().entries.map((e) => _AnimatedCard(
                 delay: e.key * 80, child: _buildPubMedCard(e.value))),
             const SizedBox(height: 16),

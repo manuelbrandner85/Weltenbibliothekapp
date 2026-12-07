@@ -452,7 +452,7 @@ class _EnergieHomeTabV5State extends State<EnergieHomeTabV5>
       return _DailyRec(
         theme: 'Wachstum & Aufbau',
         tool: 'Chakren & Affirmationen',
-        hint: 'Zunehmender Mond -- Energie aufbauen und naehren.',
+        hint: 'Zunehmender Mond -- Energie aufbauen und nähren.',
         icon: Icons.spa_rounded,
       );
     }
@@ -460,7 +460,7 @@ class _EnergieHomeTabV5State extends State<EnergieHomeTabV5>
       return _DailyRec(
         theme: 'Manifestation & Klarheit',
         tool: 'Meditation & Frequenzen',
-        hint: 'Vollmond -- Hoehepunkt der Energie, ideal zum Manifestieren.',
+        hint: 'Vollmond -- Höhepunkt der Energie, ideal zum Manifestieren.',
         icon: Icons.brightness_7,
       );
     }
@@ -522,12 +522,12 @@ class _EnergieHomeTabV5State extends State<EnergieHomeTabV5>
                             style: const TextStyle(fontSize: 13),
                           ),
                           const Text(
-                            'TAGES-EMPFEHLUNG',
+                            'Tages-Empfehlung',
                             style: TextStyle(
                               color: Color(0xFFCE93D8),
                               fontSize: 10,
                               fontWeight: FontWeight.bold,
-                              letterSpacing: 1.5,
+                              letterSpacing: 0,
                             ),
                           ),
                         ],
@@ -1033,7 +1033,7 @@ class _EnergieHomeTabV5State extends State<EnergieHomeTabV5>
                                   color: _purpleL,
                                   fontSize: 11,
                                   fontWeight: FontWeight.w600,
-                                  letterSpacing: 0.8,
+                                  letterSpacing: 0,
                                 ),
                               ),
                             ],
@@ -1175,12 +1175,12 @@ class _EnergieHomeTabV5State extends State<EnergieHomeTabV5>
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   const Text(
-                    'TAGESENERGIE',
+                    'Tagesenergie',
                     style: TextStyle(
                       color: _gold,
                       fontSize: 10,
                       fontWeight: FontWeight.w700,
-                      letterSpacing: 1.2,
+                      letterSpacing: 0,
                     ),
                   ),
                   const SizedBox(height: 2),
@@ -1764,12 +1764,12 @@ class _EnergieHomeTabV5State extends State<EnergieHomeTabV5>
                       Row(
                         children: [
                           Text(
-                            'TAGESKARTE',
+                            'Tageskarte',
                             style: TextStyle(
                               color: accent.withValues(alpha: 0.9),
                               fontSize: 10,
                               fontWeight: FontWeight.w800,
-                              letterSpacing: 1.8,
+                              letterSpacing: 0,
                             ),
                           ),
                           const SizedBox(width: 6),
@@ -2207,8 +2207,6 @@ class _EnergieHomeTabV5State extends State<EnergieHomeTabV5>
                 children: [
                   WbSectionHeader(
                     label: title,
-                    accent: _purple,
-                    accentBright: _purpleL,
                   ),
                   if (subtitle.isNotEmpty)
                     Padding(
@@ -2238,7 +2236,7 @@ class _EnergieHomeTabV5State extends State<EnergieHomeTabV5>
                   border: Border.all(color: _purple.withValues(alpha: 0.3)),
                 ),
                 child: const Text(
-                  'Alle →',
+                  'Alle',
                   style: TextStyle(
                     color: _purpleL,
                     fontSize: 11,
@@ -2479,7 +2477,7 @@ class _EnergieHomeTabV5State extends State<EnergieHomeTabV5>
                 ),
                 const SizedBox(height: 6),
                 const Text(
-                  'Zum Spirit-Bereich →',
+                  'Zum Spirit-Bereich',
                   style: TextStyle(
                     color: _purpleL,
                     fontSize: 13,

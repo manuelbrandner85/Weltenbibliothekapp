@@ -32,12 +32,12 @@ extension _Widgets3 on _NumerologyCalculatorScreenState {
                 const Icon(Icons.school, color: Color(0xFFE91E63), size: 28),
                 const SizedBox(width: 12),
                 const Text(
-                  'KARMISCHE LERNAUFGABE',
+                  'Karmische Lernaufgabe',
                   style: TextStyle(
                     fontSize: 13,
                     color: Color(0xFFE91E63),
                     fontWeight: FontWeight.bold,
-                    letterSpacing: 1.2,
+                    letterSpacing: 0,
                   ),
                 ),
               ],
@@ -130,7 +130,7 @@ extension _Widgets3 on _NumerologyCalculatorScreenState {
         fontSize: 16,
         fontWeight: FontWeight.bold,
         color: Color(0xFFCE93D8),
-        letterSpacing: 1.5,
+        letterSpacing: 0,
       ),
     );
   }
@@ -182,12 +182,12 @@ extension _Widgets3 on _NumerologyCalculatorScreenState {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     const Text(
-                      'JAHRESPROGNOSE',
+                      'Jahresprognose',
                       style: TextStyle(
                         color: Colors.white70,
                         fontSize: 12,
                         fontWeight: FontWeight.bold,
-                        letterSpacing: 1.2,
+                        letterSpacing: 0,
                       ),
                     ),
                     const SizedBox(height: 4),
@@ -305,12 +305,12 @@ extension _Widgets3 on _NumerologyCalculatorScreenState {
                 Row(
                   children: [
                     Text(
-                      monthName.toUpperCase(),
+                      monthName,
                       style: TextStyle(
                         color: textColor,
                         fontSize: 14,
                         fontWeight: FontWeight.bold,
-                        letterSpacing: 1.0,
+                        letterSpacing: 0,
                       ),
                     ),
                     if (isCurrentMonth) ...[
@@ -326,7 +326,7 @@ extension _Widgets3 on _NumerologyCalculatorScreenState {
                           borderRadius: BorderRadius.circular(8),
                         ),
                         child: const Text(
-                          'JETZT',
+                          'Jetzt',
                           style: TextStyle(
                             color: Colors.amber,
                             fontSize: 10,
@@ -407,7 +407,7 @@ extension _Widgets3 on _NumerologyCalculatorScreenState {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          _buildSectionTitle('PARTNER-KOMPATIBILITÄT'),
+          _buildSectionTitle('Partner-Kompatibilität'),
           const SizedBox(height: 16),
 
           // Partner auswählen/laden Button
@@ -424,7 +424,7 @@ extension _Widgets3 on _NumerologyCalculatorScreenState {
             const SizedBox(height: 24),
 
             // Harmonische Aspekte
-            _buildSectionTitle('HARMONISCHE ASPEKTE ✨'),
+            _buildSectionTitle('Harmonische Aspekte'),
             const SizedBox(height: 12),
             if (_harmonicAspects != null)
               ..._harmonicAspects!
@@ -433,7 +433,7 @@ extension _Widgets3 on _NumerologyCalculatorScreenState {
             const SizedBox(height: 24),
 
             // Herausfordernde Aspekte
-            _buildSectionTitle('HERAUSFORDERNDE ASPEKTE ⚠️'),
+            _buildSectionTitle('Herausfordernde Aspekte'),
             const SizedBox(height: 12),
             if (_challengingAspects != null)
               ..._challengingAspects!
@@ -560,12 +560,12 @@ extension _Widgets3 on _NumerologyCalculatorScreenState {
       child: Column(
         children: [
           Text(
-            'KOMPATIBILITÄTS-SCORE',
+            'Kompatibilitäts-Score',
             style: TextStyle(
               fontSize: 14,
               fontWeight: FontWeight.bold,
               color: Colors.white70,
-              letterSpacing: 1.5,
+              letterSpacing: 0,
             ),
           ),
           const SizedBox(height: 16),
@@ -795,7 +795,7 @@ extension _Widgets3 on _NumerologyCalculatorScreenState {
                         color: Color(0xFFFFD700), size: 32),
                     const SizedBox(width: 12),
                     Text(
-                      'DEINE REISE $year',
+                      'Deine Reise $year',
                       style: const TextStyle(
                         fontSize: 24,
                         fontWeight: FontWeight.bold,
@@ -828,7 +828,7 @@ extension _Widgets3 on _NumerologyCalculatorScreenState {
           const SizedBox(height: 24),
 
           // Monatliche Energien
-          _buildSectionTitle('MONATLICHE ENERGIEN'),
+          _buildSectionTitle('Monatliche Energien'),
           const SizedBox(height: 16),
 
           ...monthlyEnergies
@@ -837,7 +837,7 @@ extension _Widgets3 on _NumerologyCalculatorScreenState {
           const SizedBox(height: 24),
 
           // Meilensteine
-          _buildSectionTitle('MEILENSTEINE'),
+          _buildSectionTitle('Meilensteine'),
           const SizedBox(height: 16),
 
           if (_milestones.isEmpty)
@@ -861,7 +861,7 @@ extension _Widgets3 on _NumerologyCalculatorScreenState {
           const SizedBox(height: 24),
 
           // Journal Einträge
-          _buildSectionTitle('JOURNAL'),
+          _buildSectionTitle('Journal'),
           const SizedBox(height: 16),
 
           if (_journalEntries.isEmpty)

@@ -21,7 +21,7 @@ class _DnaActivationTrackerScreenState
       backgroundColor: Color(0xFF0A0A0A),
       appBar: WBGlassAppBar(
         world: WBWorld.energie,
-        title: '🧬 DNA-Aktivierung Tracker',
+        title: 'DNA-Aktivierung Tracker',
       ),
       body: Container(
         decoration: WBBoxDecoration(

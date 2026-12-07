@@ -134,33 +134,12 @@ class _InternetOutagesScreenState extends State<InternetOutagesScreen> {
               OsintSource('Cloudflare Radar', 'https://radar.cloudflare.com'),
             ],
           ),
-          if (_keyMissing)
-            _card(
-                Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              const Row(children: [
-                Icon(Icons.key_off_rounded, color: Color(0xFFFFB300), size: 18),
-                SizedBox(width: 8),
-                Text('API-Token nicht konfiguriert',
-                    style: TextStyle(
-                        color: Color(0xFFFFB300),
-                        fontWeight: FontWeight.bold,
-                        fontSize: 14)),
-              ]),
-              const SizedBox(height: 8),
-              const Text(
-                'Cloudflare Radar API Token im Cloudflare-Dashboard erstellen '
-                '(kostenloser CF-Account genügt), dann als Wrangler-Secret setzen:\n\n'
-                'npx wrangler secret put CLOUDFLARE_RADAR_API_TOKEN\n\n'
-                'Berechtigungen: Radar Read.',
-                style: TextStyle(color: _kMuted, fontSize: 12, height: 1.5),
-              ),
-            ]))
-          else if (_loading)
+          if (_loading)
             const Padding(
               padding: EdgeInsets.symmetric(vertical: 48),
               child: WBLoading(world: WBWorld.materie),
             )
-          else if (_failed)
+          else if (_failed || _keyMissing)
             _card(KbUnavailable(onRetry: _load))
           else if (_outages.isEmpty)
             _card(const Text('Keine Ausfälle in den letzten 7 Tagen gemeldet.',

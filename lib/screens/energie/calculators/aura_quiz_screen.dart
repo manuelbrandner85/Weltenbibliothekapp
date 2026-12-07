@@ -328,8 +328,8 @@ class _AuraQuizScreenState extends State<AuraQuizScreen> {
               shape: WBSlabShape(borderRadius: BorderRadius.circular(14)),
             ),
             child: const Text(
-              'AURA BERECHNEN',
-              style: TextStyle(fontWeight: FontWeight.w800, letterSpacing: 2),
+              'Aura berechnen',
+              style: TextStyle(fontWeight: FontWeight.w800, letterSpacing: 0),
             ),
           ),
         ),
@@ -448,7 +448,7 @@ class _AuraQuizScreenState extends State<AuraQuizScreen> {
                 style: const TextStyle(
                   color: Colors.white70,
                   fontSize: 11,
-                  letterSpacing: 2.5,
+                  letterSpacing: 0,
                   fontWeight: FontWeight.bold,
                 ),
               ),
@@ -460,7 +460,7 @@ class _AuraQuizScreenState extends State<AuraQuizScreen> {
                   color: Colors.white,
                   fontSize: tied.length == 1 ? 32 : 22,
                   fontWeight: FontWeight.bold,
-                  letterSpacing: 4,
+                  letterSpacing: 0,
                 ),
               ),
               const SizedBox(height: 4),
@@ -492,11 +492,11 @@ class _AuraQuizScreenState extends State<AuraQuizScreen> {
         ),
         const SizedBox(height: 18),
         const Text(
-          'AURA-VERTEILUNG',
+          'Aura-Verteilung',
           style: TextStyle(
             color: Colors.white70,
             fontSize: 11,
-            letterSpacing: 2,
+            letterSpacing: 0,
             fontWeight: FontWeight.bold,
           ),
         ),

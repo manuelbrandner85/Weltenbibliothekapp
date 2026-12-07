@@ -103,7 +103,7 @@ class _EpsteinFilesSimpleScreenState extends State<EpsteinFilesSimpleScreen>
           'https://translate.google.com/translate?sl=en&tl=de&u=https://jmail.world/'));
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
-          content: Text('🌐 Übersetzung aktiviert - Seite wird übersetzt'),
+          content: Text('Übersetzung aktiviert - Seite wird übersetzt'),
           duration: Duration(seconds: 2),
           backgroundColor: Color(0xFF4CAF50),
         ),
@@ -112,7 +112,7 @@ class _EpsteinFilesSimpleScreenState extends State<EpsteinFilesSimpleScreen>
       _jmailWebViewController.loadRequest(Uri.parse('https://jmail.world/'));
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
-          content: Text('🌐 Übersetzung deaktiviert - Original-Seite'),
+          content: Text('Übersetzung deaktiviert - Original-Seite'),
           duration: Duration(seconds: 2),
           backgroundColor: Color(0xFF2196F3),
         ),
@@ -190,7 +190,7 @@ class _EpsteinFilesSimpleScreenState extends State<EpsteinFilesSimpleScreen>
                   ),
                 ),
                 SizedBox(width: 16),
-                Text('📥 PDF wird geladen...'),
+                Text('PDF wird geladen...'),
               ],
             ),
             duration: Duration(seconds: 3),
@@ -264,11 +264,11 @@ class _EpsteinFilesSimpleScreenState extends State<EpsteinFilesSimpleScreen>
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text('❌ Fehler beim PDF-Laden. Bitte erneut versuchen.'),
+            content: Text('Fehler beim PDF-Laden. Bitte erneut versuchen.'),
             backgroundColor: Colors.red,
             duration: const Duration(seconds: 5),
             action: SnackBarAction(
-              label: 'RETRY',
+              label: 'Retry',
               textColor: Colors.white,
               onPressed: () => _openPdfInApp(pdfUrl),
             ),
@@ -282,7 +282,7 @@ class _EpsteinFilesSimpleScreenState extends State<EpsteinFilesSimpleScreen>
     if (_extractedText == null || _extractedText!.trim().isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
-          content: Text('❌ Kein Text zum Übersetzen gefunden'),
+          content: Text('Kein Text zum Übersetzen gefunden'),
           backgroundColor: Colors.red,
         ),
       );
@@ -337,7 +337,7 @@ class _EpsteinFilesSimpleScreenState extends State<EpsteinFilesSimpleScreen>
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(
-            content: Text('✅ Übersetzung abgeschlossen!'),
+            content: Text('Übersetzung abgeschlossen!'),
             backgroundColor: Color(0xFF4CAF50),
             duration: Duration(seconds: 2),
           ),
@@ -351,10 +351,10 @@ class _EpsteinFilesSimpleScreenState extends State<EpsteinFilesSimpleScreen>
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text('❌ Übersetzungsfehler. Bitte erneut versuchen.'),
+            content: Text('Übersetzungsfehler. Bitte erneut versuchen.'),
             backgroundColor: Colors.red,
             action: SnackBarAction(
-              label: 'RETRY',
+              label: 'Retry',
               textColor: Colors.white,
               onPressed: _translatePdf,
             ),
@@ -386,7 +386,7 @@ class _EpsteinFilesSimpleScreenState extends State<EpsteinFilesSimpleScreen>
         world: WBWorld.neutral,
         titleWidget: Text(
           _showPdfViewer ? 'PDF ANSICHT' : 'GOVERNMENT RESEARCH',
-          style: const TextStyle(letterSpacing: 2),
+          style: const TextStyle(letterSpacing: 0),
         ),
         actions: [
           if (!_showPdfViewer) ...[
@@ -406,7 +406,7 @@ class _EpsteinFilesSimpleScreenState extends State<EpsteinFilesSimpleScreen>
                 _jmailWebViewController.reload();
                 ScaffoldMessenger.of(context).showSnackBar(
                   const SnackBar(
-                    content: Text('🔄 Seite wird neu geladen...'),
+                    content: Text('Seite wird neu geladen...'),
                     duration: Duration(seconds: 1),
                     backgroundColor: Color(0xFF4CAF50),
                   ),
@@ -433,7 +433,7 @@ class _EpsteinFilesSimpleScreenState extends State<EpsteinFilesSimpleScreen>
                 tabs: const [
                   Tab(
                     icon: Icon(Icons.folder_special),
-                    text: 'EPSTEIN FILES',
+                    text: 'Epstein Files',
                   ),
                 ],
               ),
@@ -469,7 +469,7 @@ class _EpsteinFilesSimpleScreenState extends State<EpsteinFilesSimpleScreen>
                         : 'INS DEUTSCHE'),
                 style: const TextStyle(
                   fontWeight: FontWeight.bold,
-                  letterSpacing: 1.5,
+                  letterSpacing: 0,
                 ),
               ),
             )
@@ -499,12 +499,12 @@ class _EpsteinFilesSimpleScreenState extends State<EpsteinFilesSimpleScreen>
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     const Text(
-                      'PDF GELADEN',
+                      'PDF geladen',
                       style: TextStyle(
                         color: Colors.white,
                         fontSize: 12,
                         fontWeight: FontWeight.bold,
-                        letterSpacing: 1.2,
+                        letterSpacing: 0,
                       ),
                     ),
                     const SizedBox(height: 4),
@@ -534,8 +534,8 @@ class _EpsteinFilesSimpleScreenState extends State<EpsteinFilesSimpleScreen>
                     labelColor: Colors.white,
                     unselectedLabelColor: Colors.white.withValues(alpha: 0.5),
                     tabs: const [
-                      Tab(text: 'ORIGINAL (ENGLISCH)'),
-                      Tab(text: 'ÜBERSETZUNG (DEUTSCH)'),
+                      Tab(text: 'Original (Englisch)'),
+                      Tab(text: 'Übersetzung (Deutsch)'),
                     ],
                   ),
                   Expanded(
@@ -558,7 +558,7 @@ class _EpsteinFilesSimpleScreenState extends State<EpsteinFilesSimpleScreen>
           const Expanded(
             child: Center(
               child: Text(
-                '❌ PDF enthält keinen extrahierbaren Text\n(möglicherweise gescannt)',
+                'PDF enthält keinen extrahierbaren Text\n(möglicherweise gescannt)',
                 textAlign: TextAlign.center,
                 style: TextStyle(color: Colors.white70),
               ),

@@ -162,11 +162,11 @@ class _NetworkCardState extends State<NetworkCard>
               Icon(Icons.hub, color: KbDesign.neonRedSoft, size: 18),
               const SizedBox(width: 8),
               const Text(
-                'NETZWERK',
+                'Netzwerk',
                 style: TextStyle(
                   color: Colors.white70,
                   fontSize: 11,
-                  letterSpacing: 2,
+                  letterSpacing: 0,
                   fontWeight: FontWeight.bold,
                 ),
               ),
@@ -209,7 +209,7 @@ class _NetworkCardState extends State<NetworkCard>
                             color: KbDesign.neonRedSoft,
                             fontSize: 10,
                             fontWeight: FontWeight.w700,
-                            letterSpacing: 1,
+                            letterSpacing: 0,
                           ),
                         ),
                       ],
@@ -504,7 +504,7 @@ class _NetworkCardState extends State<NetworkCard>
                         style: TextStyle(
                           color: KbDesign.neonRedSoft.withValues(alpha: 0.85),
                           fontSize: 9,
-                          letterSpacing: 1.3,
+                          letterSpacing: 0,
                           fontWeight: FontWeight.w700,
                         ),
                       ),

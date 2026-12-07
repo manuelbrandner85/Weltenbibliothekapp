@@ -228,12 +228,12 @@ class _ResearchModuleState extends State<ResearchModule> {
               color: widget.accent,
               fontSize: 18,
               fontWeight: FontWeight.bold,
-              letterSpacing: 3,
+              letterSpacing: 0,
             ),
           ),
           const SizedBox(height: 4),
           Text(
-            '${_all.length} Eintraege',
+            '${_all.length} Einträge',
             style: TextStyle(
                 color: Colors.white.withValues(alpha: 0.5), fontSize: 13),
           ),
@@ -358,7 +358,7 @@ class _ResearchModuleState extends State<ResearchModule> {
         child: Padding(
           padding: const EdgeInsets.symmetric(vertical: 40, horizontal: 20),
           child: WBEmptyText(
-            'Keine Eintraege gefunden.',
+            'Keine Einträge gefunden.',
             textAlign: TextAlign.center,
             style: TextStyle(
                 color: Colors.white.withValues(alpha: 0.5), fontSize: 13),
@@ -513,7 +513,7 @@ class _ResearchDetailSheet extends StatelessWidget {
               const SizedBox(height: 20),
               OutlinedButton.icon(
                 icon: const Icon(Icons.open_in_new, size: 18),
-                label: Text(item.sourceLabel ?? 'Quelle oeffnen'),
+                label: Text(item.sourceLabel ?? 'Quelle öffnen'),
                 style: OutlinedButton.styleFrom(
                   foregroundColor: accent,
                   side: BorderSide(color: accent),

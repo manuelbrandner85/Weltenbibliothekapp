@@ -199,7 +199,7 @@ class _UrsprungModulesScreenState extends State<UrsprungModulesScreen> {
       }
       if (titles.isNotEmpty) {
         ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-          content: Text('🔓 Neu freigeschaltet: ${titles.join(', ')}'),
+          content: Text('Neu freigeschaltet: ${titles.join(', ')}'),
           backgroundColor: const Color(0xFF4CAF50),
           duration: const Duration(seconds: 4),
         ));
@@ -227,7 +227,7 @@ class _UrsprungModulesScreenState extends State<UrsprungModulesScreen> {
       backgroundColor: _bgBlack,
       appBar: WBGlassAppBar(
         world: WBWorld.ursprung,
-        title: 'URSPRUNG MODULE',
+        title: 'Ursprung Module',
         leading: IconButton(
           tooltip: 'Zurück',
           icon: const Icon(Icons.arrow_back, color: _gold),
@@ -328,11 +328,11 @@ class _UrsprungModulesScreenState extends State<UrsprungModulesScreen> {
                     const Icon(Icons.auto_stories, color: _gold, size: 22),
                     const SizedBox(width: 10),
                     const Text(
-                      'GESAMTFORTSCHRITT',
+                      'Gesamtfortschritt',
                       style: TextStyle(
                         fontSize: 11,
                         fontWeight: FontWeight.w700,
-                        letterSpacing: 4.0,
+                        letterSpacing: 0,
                         color: _gold,
                       ),
                     ),
@@ -643,7 +643,7 @@ class _UrsprungModulesScreenState extends State<UrsprungModulesScreen> {
                             color: _gold,
                             fontSize: 9,
                             fontWeight: FontWeight.w700,
-                            letterSpacing: 1.0,
+                            letterSpacing: 0,
                           ),
                         ),
                       ),
@@ -661,12 +661,12 @@ class _UrsprungModulesScreenState extends State<UrsprungModulesScreen> {
                             borderRadius: BorderRadius.circular(4),
                           ),
                           child: const Text(
-                            'BOSS',
+                            'Boss',
                             style: TextStyle(
                               color: Colors.black,
                               fontSize: 9,
                               fontWeight: FontWeight.w900,
-                              letterSpacing: 1.0,
+                              letterSpacing: 0,
                             ),
                           ),
                         ),
@@ -683,7 +683,7 @@ class _UrsprungModulesScreenState extends State<UrsprungModulesScreen> {
                             borderRadius: BorderRadius.circular(4),
                           ),
                           child: const Text(
-                            '✨ NEU',
+                            'Neu',
                             style: TextStyle(
                               color: Colors.black,
                               fontSize: 9,
@@ -756,7 +756,7 @@ extension _BossTestActions on _UrsprungModulesScreenState {
     if (!mounted) return;
     if (test == null || test.questions.isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-        content: Text('🔒 Boss-Test für „$branch" noch nicht verfügbar'),
+        content: Text('Boss-Test für „$branch" noch nicht verfügbar'),
         backgroundColor: const Color(0xFF008B72),
       ));
       return;
@@ -814,12 +814,12 @@ class _BossTestCard extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'BOSS-TEST',
+                      'Boss-Test',
                       style: TextStyle(
                         color: accent,
                         fontSize: 11,
                         fontWeight: FontWeight.w800,
-                        letterSpacing: 2,
+                        letterSpacing: 0,
                       ),
                     ),
                     const SizedBox(height: 2),
@@ -904,7 +904,7 @@ class _BossTestScreenState extends State<_BossTestScreen> {
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
               content: Text(
-                  '⚠️ XP-Sync fehlgeschlagen. Werden beim nächsten Login nachgeholt.'),
+                  'XP-Sync fehlgeschlagen. Werden beim nächsten Login nachgeholt.'),
               backgroundColor: Colors.orange.shade800,
               duration: const Duration(seconds: 5),
             ),
@@ -959,7 +959,7 @@ class _BossTestScreenState extends State<_BossTestScreen> {
                       style: TextStyle(
                         fontWeight: FontWeight.w800,
                         fontSize: 15,
-                        letterSpacing: 1.5,
+                        letterSpacing: 0,
                       ),
                     ),
                   ),
@@ -988,7 +988,7 @@ class _BossTestScreenState extends State<_BossTestScreen> {
               color: _gold.withValues(alpha: 0.7),
               fontSize: 10,
               fontWeight: FontWeight.w700,
-              letterSpacing: 1.5,
+              letterSpacing: 0,
             ),
           ),
           const SizedBox(height: 6),
@@ -1062,7 +1062,7 @@ class _BossTestScreenState extends State<_BossTestScreen> {
                 color: passed ? _gold : Colors.white70,
                 fontSize: 24,
                 fontWeight: FontWeight.w900,
-                letterSpacing: 3,
+                letterSpacing: 0,
               ),
             ),
             const SizedBox(height: 12),

@@ -1538,7 +1538,7 @@ class _CreatePostDialogV2State extends State<CreatePostDialogV2>
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const Text('📊 Umfrage',
+                  const Text('Umfrage',
                       style:
                           TextStyle(fontWeight: FontWeight.bold, fontSize: 13)),
                   const SizedBox(height: 8),

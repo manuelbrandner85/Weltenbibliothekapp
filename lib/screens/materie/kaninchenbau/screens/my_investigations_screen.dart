@@ -145,12 +145,12 @@ class _MyInvestigationsScreenState extends State<MyInvestigationsScreen> {
                       color: KbDesign.goldAccent.withValues(alpha: 0.18),
                     ),
                     child: Text(
-                      'GETEILT',
+                      'Geteilt',
                       style: TextStyle(
                         color: KbDesign.goldAccent,
                         fontSize: 9,
                         fontWeight: FontWeight.w700,
-                        letterSpacing: 0.8,
+                        letterSpacing: 0,
                       ),
                     ),
                   ),

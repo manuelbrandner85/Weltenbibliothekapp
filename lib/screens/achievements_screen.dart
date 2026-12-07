@@ -253,12 +253,12 @@ class _AchievementsScreenState extends State<AchievementsScreen>
                     ),
                     const SizedBox(width: 8),
                     Text(
-                      'LEVEL ${userLevel.level}',
+                      'Level ${userLevel.level}',
                       style: const TextStyle(
                         color: Colors.white,
                         fontSize: 16,
                         fontWeight: FontWeight.bold,
-                        letterSpacing: 1.2,
+                        letterSpacing: 0,
                       ),
                     ),
                   ],
@@ -673,7 +673,7 @@ class _AchievementsScreenState extends State<AchievementsScreen>
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context),
-            child: const Text('SCHLIESSEN'),
+            child: const Text('Schließen'),
           ),
         ],
       ),

@@ -326,12 +326,12 @@ class _GlobalSearchViewState extends State<_GlobalSearchView> {
       Padding(
         padding: const EdgeInsets.fromLTRB(16, 12, 16, 4),
         child: Text(
-          title.toUpperCase(),
+          title,
           style: TextStyle(
             color: const Color(0xFFC9A84C).withValues(alpha: 0.7),
             fontSize: 10,
             fontWeight: FontWeight.w700,
-            letterSpacing: 1.5,
+            letterSpacing: 0,
           ),
         ),
       ),

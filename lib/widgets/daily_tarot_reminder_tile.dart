@@ -49,7 +49,7 @@ class _DailyTarotReminderTileState extends State<DailyTarotReminderTile> {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(value
-              ? 'Taegliche Tarot-Erinnerung aktiviert'
+              ? 'Tägliche Tarot-Erinnerung aktiviert'
               : 'Tarot-Erinnerung deaktiviert'),
           duration: const Duration(seconds: 2),
         ),
@@ -62,11 +62,11 @@ class _DailyTarotReminderTileState extends State<DailyTarotReminderTile> {
     return Card(
       child: SwitchListTile(
         title: const Text(
-          'Taegliche Tarot-Karte',
+          'Tägliche Tarot-Karte',
           style: TextStyle(fontWeight: FontWeight.bold),
         ),
         subtitle: const Text(
-          'Einmal taeglich eine Erinnerung zur Tageskarte',
+          'Einmal täglich eine Erinnerung zur Tageskarte',
         ),
         value: _enabled,
         onChanged: _busy ? null : _toggle,

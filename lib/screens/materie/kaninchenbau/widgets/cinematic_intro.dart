@@ -279,12 +279,12 @@ class _CinematicIntroState extends State<CinematicIntro>
               Icon(Icons.auto_awesome, size: 14, color: KbDesign.goldAccent),
               const SizedBox(width: 6),
               Text(
-                'VIRGIL',
+                'Virgil',
                 style: TextStyle(
                   color: KbDesign.goldAccent.withValues(alpha: 0.9),
                   fontSize: 11,
                   fontWeight: FontWeight.w700,
-                  letterSpacing: 3,
+                  letterSpacing: 0,
                 ),
               ),
             ],
@@ -453,11 +453,11 @@ class _CinematicIntroState extends State<CinematicIntro>
                         color: KbDesign.goldAccent.withValues(alpha: 0.7)),
                     const SizedBox(width: 6),
                     Text(
-                      'HEISSE PFADE',
+                      'Heiße Pfade',
                       style: TextStyle(
                         color: Colors.white.withValues(alpha: 0.4),
                         fontSize: 10,
-                        letterSpacing: 2,
+                        letterSpacing: 0,
                         fontWeight: FontWeight.w600,
                       ),
                     ),
@@ -491,7 +491,7 @@ class _CinematicIntroState extends State<CinematicIntro>
             style: TextStyle(
               color: Colors.white.withValues(alpha: 0.28),
               fontSize: 11,
-              letterSpacing: 1.4,
+              letterSpacing: 0,
             ),
           ),
         ],
@@ -540,7 +540,7 @@ class _CinematicIntroState extends State<CinematicIntro>
     _OsintToolDef(
       icon: Icons.person_search_rounded,
       title: 'Personen-Recherche',
-      subtitle: 'Wikipedia / oeffentlich',
+      subtitle: 'Wikipedia / öffentlich',
       photo: 'personen',
       screenBuilder: () => const PersonOsintTool(),
     ),
@@ -568,7 +568,7 @@ class _CinematicIntroState extends State<CinematicIntro>
     _OsintToolDef(
       icon: Icons.public_rounded,
       title: 'Laender-Vergleich',
-      subtitle: 'Bevoelkerung, Gini, Sprachen',
+      subtitle: 'Bevölkerung, Gini, Sprachen',
       photo: 'laender',
       screenBuilder: () => const CountryCompareTool(),
     ),
@@ -587,11 +587,11 @@ class _CinematicIntroState extends State<CinematicIntro>
                   size: 14, color: KbDesign.neonRedSoft.withValues(alpha: 0.8)),
               const SizedBox(width: 6),
               Text(
-                'RECHERCHE-WERKZEUGE',
+                'Recherche-Werkzeuge',
                 style: TextStyle(
                   color: Colors.white.withValues(alpha: 0.4),
                   fontSize: 10,
-                  letterSpacing: 2,
+                  letterSpacing: 0,
                   fontWeight: FontWeight.w600,
                 ),
               ),

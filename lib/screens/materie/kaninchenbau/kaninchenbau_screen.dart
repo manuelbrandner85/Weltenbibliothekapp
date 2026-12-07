@@ -857,14 +857,14 @@ class _KaninchenbauScreenState extends State<KaninchenbauScreen> {
       setState(() => _savedTopics.add(s.topic.toLowerCase()));
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
-          content: Text('🔖 Recherche gespeichert'),
+          content: Text('Recherche gespeichert'),
           duration: Duration(seconds: 2),
         ),
       );
     } else {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
-          content: Text('⚠️ Speichern fehlgeschlagen — eingeloggt?'),
+          content: Text('Speichern fehlgeschlagen — eingeloggt?'),
           backgroundColor: Colors.orange,
         ),
       );
@@ -1028,7 +1028,7 @@ class _KaninchenbauScreenState extends State<KaninchenbauScreen> {
                 color: KbDesign.neonRed,
                 fontSize: 11,
                 fontWeight: FontWeight.w700,
-                letterSpacing: 0.8,
+                letterSpacing: 0,
               ),
             ),
           ]),
@@ -1136,7 +1136,7 @@ class _KaninchenbauScreenState extends State<KaninchenbauScreen> {
                   color: KbDesign.neonRedSoft,
                   fontSize: 11,
                   fontWeight: FontWeight.bold,
-                  letterSpacing: 0.8)),
+                  letterSpacing: 0)),
           const SizedBox(height: 4),
           ...children,
         ],
@@ -1171,12 +1171,12 @@ class _KaninchenbauScreenState extends State<KaninchenbauScreen> {
                 color: KbDesign.neonRedSoft, size: 14),
             const SizedBox(width: 6),
             const Expanded(
-              child: Text('KI-DOSSIER',
+              child: Text('KI-Dossier',
                   style: TextStyle(
                       color: KbDesign.neonRedSoft,
                       fontSize: 11,
                       fontWeight: FontWeight.bold,
-                      letterSpacing: 1)),
+                      letterSpacing: 0)),
             ),
             IconButton(
               icon: const Icon(Icons.copy_rounded,
@@ -1230,7 +1230,7 @@ class _KaninchenbauScreenState extends State<KaninchenbauScreen> {
                   if (!s.showLoadingOverlay) _buildDossierCard(s),
                   // ── C: ABSCHNITT 1 — ÜBERSICHT ──────────────────────────
                   const _SectionHeader(
-                    label: 'ÜBERSICHT',
+                    label: 'Übersicht',
                     icon: Icons.search,
                     color: Color(0xFFE53935),
                   ),
@@ -1257,7 +1257,7 @@ class _KaninchenbauScreenState extends State<KaninchenbauScreen> {
 
                   // ── C: ABSCHNITT 2 — NETZWERK & MACHT ──────────────────
                   const _SectionHeader(
-                    label: 'NETZWERK & MACHT',
+                    label: 'Netzwerk & Macht',
                     icon: Icons.hub,
                     color: Color(0xFFFFB300),
                   ),
@@ -1324,7 +1324,7 @@ class _KaninchenbauScreenState extends State<KaninchenbauScreen> {
                   // Gegenquellen. Die Macht-/Sanktions-/Geldfluss-Karten stehen
                   // bewusst NUR im Abschnitt "Netzwerk & Macht" (keine Dopplung).
                   const _SectionHeader(
-                    label: 'KRITIK & GEGENDARSTELLUNG',
+                    label: 'Kritik & Gegendarstellung',
                     icon: Icons.balance,
                     color: Color(0xFFAB47BC),
                   ),
@@ -1461,7 +1461,7 @@ class _KaninchenbauScreenState extends State<KaninchenbauScreen> {
 
                   // ── MINDBLOW: GELDFLÜSSE & WIRTSCHAFTSMACHT ─────────────
                   const _SectionHeader(
-                    label: 'GELDFLÜSSE & WIRTSCHAFTSMACHT',
+                    label: 'Geldflüsse & Wirtschaftsmacht',
                     icon: Icons.account_balance,
                     color: Color(0xFFFFB300),
                   ),
@@ -1490,7 +1490,7 @@ class _KaninchenbauScreenState extends State<KaninchenbauScreen> {
 
                   // ── MINDBLOW: GERICHTSAKTEN & RECHTSDOKUMENTE ───────────
                   const _SectionHeader(
-                    label: 'GERICHTSAKTEN & RECHTSDOKUMENTE',
+                    label: 'Gerichtsakten & Rechtsdokumente',
                     icon: Icons.gavel,
                     color: Color(0xFF7986CB),
                   ),
@@ -1514,7 +1514,7 @@ class _KaninchenbauScreenState extends State<KaninchenbauScreen> {
 
                   // ── MINDBLOW: POLITISCHE FINANZIERUNG & NETZWERKE ───────
                   const _SectionHeader(
-                    label: 'POLITISCHE FINANZIERUNG & NETZWERKE',
+                    label: 'Politische Finanzierung & Netzwerke',
                     icon: Icons.how_to_vote,
                     color: Color(0xFFEC407A),
                   ),
@@ -1539,7 +1539,7 @@ class _KaninchenbauScreenState extends State<KaninchenbauScreen> {
 
                   // ── MINDBLOW: INVESTIGATIVE DOKUMENTE & WHISTLEBLOWER ───
                   const _SectionHeader(
-                    label: 'INVESTIGATIVE DOKUMENTE & WHISTLEBLOWER',
+                    label: 'Investigative Dokumente & Whistleblower',
                     icon: Icons.warning_amber,
                     color: Color(0xFFFF7043),
                   ),
@@ -1576,7 +1576,7 @@ class _KaninchenbauScreenState extends State<KaninchenbauScreen> {
 
                   // ── MINDBLOW: UNTERNEHMENS-VERFLECHTUNGEN ───────────────
                   const _SectionHeader(
-                    label: 'UNTERNEHMENS-VERFLECHTUNGEN',
+                    label: 'Unternehmens-Verflechtungen',
                     icon: Icons.business_center,
                     color: Color(0xFF26A69A),
                   ),
@@ -1662,12 +1662,12 @@ class _KaninchenbauScreenState extends State<KaninchenbauScreen> {
                 size: 14, color: KbDesign.neonRed),
             const SizedBox(width: 6),
             const Text(
-              'WEITERFORSCHEN — WERKZEUGE',
+              'Weiterforschen — Werkzeuge',
               style: TextStyle(
                 color: KbDesign.neonRed,
                 fontSize: 10,
                 fontWeight: FontWeight.w700,
-                letterSpacing: 1.2,
+                letterSpacing: 0,
               ),
             ),
           ]),
@@ -1873,12 +1873,12 @@ class _ResearchLoadingOverlayState extends State<_ResearchLoadingOverlay>
                   children: [
                     // Topic-Label
                     Text(
-                      widget.topic.toUpperCase(),
+                      widget.topic,
                       style: TextStyle(
                         color: Colors.white.withValues(alpha: 0.9),
                         fontSize: 22,
                         fontWeight: FontWeight.w700,
-                        letterSpacing: 3,
+                        letterSpacing: 0,
                       ),
                       textAlign: TextAlign.center,
                     ),
@@ -1891,11 +1891,11 @@ class _ResearchLoadingOverlayState extends State<_ResearchLoadingOverlay>
                             color: KbDesign.goldAccent.withValues(alpha: 0.7)),
                         const SizedBox(width: 5),
                         Text(
-                          'KANINCHENBAU RECHERCHE',
+                          'Kaninchenbau Recherche',
                           style: TextStyle(
                             color: KbDesign.goldAccent.withValues(alpha: 0.65),
                             fontSize: 10,
-                            letterSpacing: 2.5,
+                            letterSpacing: 0,
                             fontWeight: FontWeight.w600,
                           ),
                         ),
@@ -1956,7 +1956,7 @@ class _ResearchLoadingOverlayState extends State<_ResearchLoadingOverlay>
                       style: TextStyle(
                         color: Colors.white.withValues(alpha: 0.3),
                         fontSize: 11,
-                        letterSpacing: 1,
+                        letterSpacing: 0,
                       ),
                     ),
                   ],
@@ -2055,7 +2055,7 @@ class _SectionHeader extends StatelessWidget {
             style: TextStyle(
               color: color.withValues(alpha: 0.85),
               fontSize: 10,
-              letterSpacing: 2.5,
+              letterSpacing: 0,
               fontWeight: FontWeight.w700,
             ),
           ),
@@ -2159,11 +2159,11 @@ class _ShareFabState extends State<_ShareFab>
             ),
             const SizedBox(width: 6),
             Text(
-              'TEILEN',
+              'Teilen',
               style: TextStyle(
                 color: Colors.white.withValues(alpha: 0.6),
                 fontSize: 10,
-                letterSpacing: 1.5,
+                letterSpacing: 0,
                 fontWeight: FontWeight.w600,
               ),
             ),

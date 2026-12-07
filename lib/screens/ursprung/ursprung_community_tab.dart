@@ -270,12 +270,12 @@ class _UrsprungCommunityTabState extends State<UrsprungCommunityTab> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           const Text(
-            'URSPRUNG COMMUNITY',
+            'Ursprung Community',
             style: TextStyle(
               color: _cyan,
               fontSize: 18,
               fontWeight: FontWeight.bold,
-              letterSpacing: 3,
+              letterSpacing: 0,
             ),
           ),
           const SizedBox(height: 4),

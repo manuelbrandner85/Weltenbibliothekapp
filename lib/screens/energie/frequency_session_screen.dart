@@ -132,7 +132,7 @@ class _FrequencySessionScreenState extends State<FrequencySessionScreen> {
       builder: (context) => StatefulBuilder(
         builder: (context, setDialogState) => WBAlertDialog(
           backgroundColor: const Color(0xFF080609),
-          title: const Text('🎵 Neue Frequenz-Session',
+          title: const Text('Neue Frequenz-Session',
               style: TextStyle(color: Colors.amber)),
           content: SingleChildScrollView(
             child: Column(
@@ -254,7 +254,7 @@ class _FrequencySessionScreenState extends State<FrequencySessionScreen> {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   Text(
-                    '🎵 ${freqData['name']}',
+                    '${freqData['name']}',
                     style: TextStyle(
                       color: freqData['color'],
                       fontSize: 20,
@@ -309,7 +309,7 @@ class _FrequencySessionScreenState extends State<FrequencySessionScreen> {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: Text('✅ ${freqData['name']} Session gestartet!'),
+          content: Text('${freqData['name']} Session gestartet!'),
           backgroundColor: Colors.green,
         ),
       );
@@ -321,7 +321,7 @@ class _FrequencySessionScreenState extends State<FrequencySessionScreen> {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
             content:
-                Text('❌ Etwas ist schiefgelaufen. Bitte erneut versuchen.'),
+                Text('Etwas ist schiefgelaufen. Bitte erneut versuchen.'),
             backgroundColor: Colors.red),
       );
     }
@@ -334,7 +334,7 @@ class _FrequencySessionScreenState extends State<FrequencySessionScreen> {
       backgroundColor: const Color(0xFF070608),
       appBar: WBGlassAppBar(
         world: WBWorld.energie,
-        title: '🎵 Frequenz-Sessions',
+        title: 'Frequenz-Sessions',
         actions: [
           IconButton(
             tooltip: 'Aktualisieren',

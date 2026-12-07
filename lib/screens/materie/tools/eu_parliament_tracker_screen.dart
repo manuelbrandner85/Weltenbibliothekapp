@@ -257,12 +257,12 @@ class _EuParliamentTrackerScreenState extends State<EuParliamentTrackerScreen> {
           shaderCallback: (r) => const LinearGradient(
             colors: [_accent, _primary],
           ).createShader(r),
-          child: const Text('EU-PARLAMENT',
+          child: const Text('EU-Parlament',
               style: TextStyle(
                   color: Colors.white,
                   fontSize: 14,
                   fontWeight: FontWeight.w900,
-                  letterSpacing: 3)),
+                  letterSpacing: 0)),
         ),
         actions: [
           if (_alignments.isNotEmpty)
@@ -785,11 +785,11 @@ class _EuParliamentTrackerScreenState extends State<EuParliamentTrackerScreen> {
                   borderRadius: BorderRadius.circular(2)),
             )),
             const SizedBox(height: 16),
-            const Text('DEINE WERTE-MARKIERUNGEN',
+            const Text('Deine Werte-Markierungen',
                 style: TextStyle(
                     color: _accent,
                     fontSize: 12,
-                    letterSpacing: 3,
+                    letterSpacing: 0,
                     fontWeight: FontWeight.w700),
                 textAlign: TextAlign.center),
             const SizedBox(height: 12),
@@ -800,7 +800,7 @@ class _EuParliamentTrackerScreenState extends State<EuParliamentTrackerScreen> {
                         color: Colors.greenAccent,
                         fontSize: 32,
                         fontWeight: FontWeight.bold)),
-                const Text('👍 dafür',
+                const Text('dafür',
                     style: TextStyle(color: Colors.white60, fontSize: 11)),
               ]),
               Column(children: [
@@ -809,7 +809,7 @@ class _EuParliamentTrackerScreenState extends State<EuParliamentTrackerScreen> {
                         color: Colors.redAccent,
                         fontSize: 32,
                         fontWeight: FontWeight.bold)),
-                const Text('👎 dagegen',
+                const Text('dagegen',
                     style: TextStyle(color: Colors.white60, fontSize: 11)),
               ]),
             ]),
@@ -824,11 +824,11 @@ class _EuParliamentTrackerScreenState extends State<EuParliamentTrackerScreen> {
               textAlign: TextAlign.center,
             ),
             const SizedBox(height: 18),
-            const Text('MARKIERTE VOTES',
+            const Text('Markierte Votes',
                 style: TextStyle(
                     color: _accent,
                     fontSize: 10,
-                    letterSpacing: 2,
+                    letterSpacing: 0,
                     fontWeight: FontWeight.w700)),
             const SizedBox(height: 8),
             ..._alignments.entries.map((e) {

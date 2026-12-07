@@ -27,8 +27,8 @@ class OsintResultShare {
     _writeMap(buf, result, 0);
     buf.writeln('');
     buf.writeln('---');
-    buf.writeln('_Erstellt mit der Weltenbibliothek-App. Oeffentlich '
-        'zugaengliche Daten - bitte kritisch pruefen._');
+    buf.writeln('_Erstellt mit der Weltenbibliothek-App. Öffentlich '
+        'zugängliche Daten - bitte kritisch prüfen._');
     return buf.toString();
   }
 

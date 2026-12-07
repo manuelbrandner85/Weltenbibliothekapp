@@ -1,18 +1,12 @@
 // The app-wide material look.
 //
-// [WBBoxDecoration] is a drop-in [BoxDecoration]: cards with a rim are painted
-// as a real slab (stone, velvet, wood, leather) in a metal frame, small labels
-// as a slab without frame, strong colours as a raised key. The colours of the
-// plain card stay as a faint light on the material, so a selected card still
-// looks selected. Everything else (light theme, circles, scrims, bright fills
-// with dark text) is painted as before, and so is every card until its
-// pictures are loaded.
-//
-// Pictures: assets/images/materials/<world>_{tile,frame,page}.webp, 3 px = 1 dp
-// (tools/blender/ui_surfaces.py).
+// [WBBoxDecoration] is a drop-in [BoxDecoration]: dark cards and labels are
+// painted as one calm slab of honed stone in the tone of their world, with a
+// soft edge of light instead of a frame. Only a strong line (a selected card)
+// keeps its colour. Strong fills are raised keys. Everything else (light
+// theme, circles, scrims, bright fills with dark text) is painted as before.
 
 import 'dart:math' as math;
-import 'dart:typed_data';
 import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
@@ -22,7 +16,28 @@ import '../cinematic/wb_remote_asset.dart';
 
 export '../../theme/wb_cinematic_tokens.dart' show WBWorld;
 
-/// Decoded material pictures, shared by all painters.
+/// Tones of a world. The pages are one plain colour, so that a photo at the top
+/// can fade into them without a seam.
+const _pageTones = {
+  WBWorld.materie: Color(0xFF0D0F12),
+  WBWorld.energie: Color(0xFF0F0C15),
+  WBWorld.vorhang: Color(0xFF110E0C),
+  WBWorld.ursprung: Color(0xFF0A100E),
+  WBWorld.neutral: Color(0xFF0E0E10),
+};
+
+const _slabTones = {
+  WBWorld.materie: Color(0xFF1C2026),
+  WBWorld.energie: Color(0xFF211B2C),
+  WBWorld.vorhang: Color(0xFF241E1A),
+  WBWorld.ursprung: Color(0xFF18221F),
+  WBWorld.neutral: Color(0xFF1F1F23),
+};
+
+Color wbPageTone(WBWorld? world) =>
+    _pageTones[world ?? WBMaterialImages.current]!;
+
+/// The fine grain of the stone, shared by all painters.
 class WBMaterialImages {
   WBMaterialImages._();
 
@@ -32,39 +47,38 @@ class WBMaterialImages {
   /// Set from the app theme; the light theme keeps the plain look.
   static bool enabled = true;
 
-  static final Map<String, ui.Image> _images = {};
-  static final Map<String, DateTime> _tried = {};
+  static ui.Image? _grain;
+  static DateTime? _tried;
   static final Set<VoidCallback> _waiting = {};
 
-  static ui.Image? get(WBWorld world, String part, VoidCallback? onLoaded) {
-    final file = '${world.name}_$part';
-    final image = _images[file];
-    if (image != null) return image;
+  static ui.Image? grain(VoidCallback? onLoaded) {
+    if (_grain != null) return _grain;
     if (onLoaded != null) _waiting.add(onLoaded);
-    final last = _tried[file];
+    final last = _tried;
     if (last == null ||
         DateTime.now().difference(last) > const Duration(seconds: 30)) {
-      _tried[file] = DateTime.now();
-      _load(file);
+      _tried = DateTime.now();
+      _load();
     }
     return null;
   }
 
   static void forget(VoidCallback? onLoaded) => _waiting.remove(onLoaded);
 
-  static Future<void> _load(String file) async {
+  static Future<void> _load() async {
     try {
-      final Uint8List bytes =
-          await WBRemoteAsset.bytes('assets/images/materials/$file.webp');
+      final bytes =
+          await WBRemoteAsset.bytes('assets/images/materials/grain.webp');
       final codec = await ui.instantiateImageCodec(bytes);
-      _images[file] = (await codec.getNextFrame()).image;
+      _grain = (await codec.getNextFrame()).image;
       codec.dispose();
     } catch (_) {
-      return; // keeps the plain look
+      return; // the slab stays smooth
     }
     for (final cb in _waiting.toList()) {
       cb();
     }
+    _waiting.clear();
   }
 }
 
@@ -189,20 +203,6 @@ class WBBoxDecoration extends BoxDecoration {
       _radius != null &&
       _fill!.computeLuminance() < 0.5;
 
-  /// Card in a metal frame.
-  bool get isSlab => _hasMaterial && _radius != null;
-
-  /// Sheet that comes up from the lower edge of the screen.
-  bool get _isSheet {
-    final r = borderRadius;
-    return _hasMaterial &&
-        r is BorderRadius &&
-        r.topLeft.x >= 10 &&
-        r.topLeft == r.topRight &&
-        r.bottomLeft == Radius.zero &&
-        r.bottomRight == Radius.zero;
-  }
-
   /// Strong colour: a button or a selected item. It keeps its colour and is
   /// raised like a key.
   bool get _isKey {
@@ -229,7 +229,7 @@ class WBBoxDecoration extends BoxDecoration {
     final plain = super.createBoxPainter(onChanged);
     if (_isKey) return _KeyPainter(this, plain, onChanged);
     if (_hasMaterial) return _SlabPainter(this, plain, onChanged);
-    if (_isWall) return _WallPainter(this, plain, onChanged);
+    if (_isWall) return _WallPainter(this, plain);
     return _isWash ? _WashPainter(this, plain) : plain;
   }
 
@@ -266,7 +266,7 @@ class _WashPainter extends BoxPainter {
       return;
     }
     (_faint ??= BoxDecoration(
-      gradient: d.gradient!.scale(0.35),
+      gradient: d.gradient!.scale(0.12),
       shape: d.shape,
     ).createBoxPainter())
         .paint(canvas, offset, configuration);
@@ -280,22 +280,18 @@ class _WashPainter extends BoxPainter {
   }
 }
 
-/// Metal rim: only its straight parts are stretched.
-void _paintFrame(Canvas canvas, Rect rect, double radius, ui.Image frame) {
-  const corner = 63.0; // px in the frame picture
-  final k = math.min(radius / 20, rect.shortestSide * 3 / (2 * corner + 4)) / 3;
-  canvas
-    ..save()
-    ..translate(rect.left, rect.top)
-    ..scale(k)
-    ..drawImageNine(
-      frame,
-      Rect.fromLTRB(
-          corner, corner, frame.width - corner, frame.height - corner),
-      Rect.fromLTWH(0, 0, rect.width / k, rect.height / k),
-      Paint()..filterQuality = FilterQuality.medium,
-    )
-    ..restore();
+/// Edge of a slab: a hairline that catches light from above.
+void _paintEdge(Canvas canvas, RRect shape) {
+  canvas.drawRRect(
+    shape.deflate(0.5),
+    Paint()
+      ..style = PaintingStyle.stroke
+      ..shader = const LinearGradient(
+        begin: Alignment.topCenter,
+        end: Alignment.bottomCenter,
+        colors: [Color(0x2BFFFFFF), Color(0x0FFFFFFF)],
+      ).createShader(shape.outerRect),
+  );
 }
 
 class _SlabPainter extends BoxPainter {
@@ -307,139 +303,98 @@ class _SlabPainter extends BoxPainter {
   @override
   void paint(Canvas canvas, Offset offset, ImageConfiguration configuration) {
     final size = configuration.size!;
-    final world = d.world ?? WBMaterialImages.current;
-    final line = d.border?.top;
-    final sheet = d._isSheet;
-    // Progress bars and dots stay plain; small labels get no frame.
-    final framed = sheet ||
-        d._radius != null &&
-            size.shortestSide >= 40 &&
-            (line != null || size.width >= 100);
+    // Progress bars and dots stay plain.
     if (!WBMaterialImages.enabled ||
         size.shortestSide < 20 ||
         size.width < 36) {
       plain.paint(canvas, offset, configuration);
       return;
     }
-    final tile = WBMaterialImages.get(world, 'tile', onChanged);
-    final frame = WBMaterialImages.get(world, 'frame', onChanged);
-    if (tile == null || frame == null) {
-      plain.paint(canvas, offset, configuration);
-      return;
-    }
-
     final rect = offset & size;
-    final radius =
-        math.min(framed ? (d._radius ?? 18) : 0.0, size.shortestSide / 2);
-    final rr = (d.borderRadius! as BorderRadius).toRRect(rect).scaleRadii();
-    final fill = d._fill!;
+    final radius = d._radius;
+    // All cards have the same corners; pills and small labels keep theirs.
+    final rr = radius != null &&
+            radius >= 10 &&
+            radius <= 28 &&
+            size.width >= 140 &&
+            size.height >= 64
+        ? RRect.fromRectAndRadius(rect, const Radius.circular(16))
+        : (d.borderRadius! as BorderRadius).toRRect(rect).scaleRadii();
 
-    if (framed && (d.boxShadow?.isNotEmpty ?? false)) {
+    if ((d.boxShadow?.isNotEmpty ?? false) && size.shortestSide >= 40) {
       canvas.drawRRect(
-        rr.shift(const Offset(0, 4)),
+        rr.shift(const Offset(0, 5)),
         Paint()
-          ..color = const Color(0x73000000)
-          ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 6),
+          ..color = const Color(0x59000000)
+          ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 9),
       );
     }
 
-    // Slab at its natural size; the cut differs from card to card.
-    final cut = (size.width * 7 + size.height * 13) % 300;
-    final m = Matrix4.translationValues(rect.left - cut, rect.top - cut / 2, 0)
-      ..scaleByDouble(0.5, 0.5, 1, 1);
-    final body = framed ? rr.deflate(1) : rr;
-    canvas.drawRRect(
-      body,
-      Paint()
-        ..filterQuality = FilterQuality.medium
-        ..shader = ui.ImageShader(
-            tile, TileMode.mirror, TileMode.mirror, m.storage,
-            filterQuality: FilterQuality.medium),
-    );
+    final line = d.border?.top;
+    final selected = line != null &&
+        line.style != BorderStyle.none &&
+        line.color.a > 0.45 &&
+        HSVColor.fromColor(line.color).saturation > 0.3 &&
+        HSVColor.fromColor(line.color).value > 0.4;
 
-    // The card colour as light on the material.
+    canvas.drawRRect(
+        rr, Paint()..color = _slabTones[d.world ?? WBMaterialImages.current]!);
+    // A trace of the card colour; more of it on a selected card.
+    final fill = d._fill!;
     if (fill.computeLuminance() > 0.015) {
       canvas.drawRRect(
-        body,
+        rr,
         Paint()
           ..color = fill.withValues(
-              alpha: math.min(framed ? 0.30 : 0.42, fill.a * 0.5)),
+              alpha: math.min(selected ? 0.22 : 0.07, fill.a * 0.5)),
+      );
+    }
+    final grain = WBMaterialImages.grain(onChanged);
+    if (grain != null) {
+      final m = Matrix4.translationValues(rect.left, rect.top, 0)
+        ..scaleByDouble(0.5, 0.5, 1, 1);
+      canvas.drawRRect(
+        rr,
+        Paint()
+          ..blendMode = BlendMode.softLight
+          ..shader = ui.ImageShader(
+              grain, TileMode.repeated, TileMode.repeated, m.storage,
+              filterQuality: FilterQuality.medium),
       );
     }
     canvas.drawRRect(
-      body,
+      rr,
       Paint()
         ..shader = const LinearGradient(
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-          colors: [Color(0x14FFFFFF), Color(0x00FFFFFF), Color(0x2E000000)],
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          colors: [Color(0x0DFFFFFF), Color(0x00FFFFFF), Color(0x1A000000)],
         ).createShader(rect),
     );
-
-    if (!framed) {
-      final accent = line == null || line.style == BorderStyle.none
-          ? const Color(0x00000000)
-          : line.color;
-      canvas.drawRRect(
-        rr.deflate(0.6),
-        Paint()
-          ..style = PaintingStyle.stroke
-          ..strokeWidth = 1.2
-          ..shader = LinearGradient(
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
-            colors: [
-              Color.alphaBlend(accent, const Color(0x59FFFFFF)),
-              Color.alphaBlend(accent, const Color(0x73000000)),
-            ],
-          ).createShader(rect),
-      );
-      return;
-    }
-
-    if (sheet) {
-      // Only the upper rail; the rest of the frame lies outside the screen.
-      canvas
-        ..save()
-        ..clipRect(rect);
-      _paintFrame(
-          canvas,
-          Rect.fromLTRB(
-              rect.left - 3, rect.top, rect.right + 3, rect.bottom + 40),
-          math.min(d.borderRadius!.resolve(null).topLeft.x, 28),
-          frame);
-      canvas.restore();
-      return;
-    }
 
     final edge = d._edge;
     if (edge != null) {
       canvas
         ..save()
-        ..clipRRect(rr.deflate(2))
+        ..clipRRect(rr)
         ..drawRect(
-          Rect.fromLTWH(rect.left, rect.top, edge.width + 2, rect.height),
-          Paint()..color = edge.color.withValues(alpha: edge.color.a * 0.8),
+          Rect.fromLTWH(
+              rect.left, rect.top, math.min(edge.width, 3), rect.height),
+          Paint()..color = edge.color.withValues(alpha: edge.color.a * 0.7),
         )
         ..restore();
     }
-
-    // Groove inside the rim, in the accent colour of the card if it has one.
-    if (line != null && line.style != BorderStyle.none) {
-      final hsv = HSVColor.fromColor(line.color);
-      if (line.color.a > 0.3 && hsv.saturation > 0.3 && hsv.value > 0.4) {
-        canvas.drawRRect(
-          rr.deflate(3),
-          Paint()
-            ..style = PaintingStyle.stroke
-            ..strokeWidth = line.width
-            // A strong line marks a selected card.
-            ..color = line.color.withValues(
-                alpha: line.color.a * (line.color.a > 0.6 ? 0.95 : 0.45)),
-        );
-      }
+    if (selected && edge == null) {
+      canvas.drawRRect(
+        rr.deflate(0.75),
+        Paint()
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 1.5
+          ..color = line.color,
+      );
+    } else {
+      _paintEdge(canvas, rr);
     }
-    _paintFrame(canvas, rect, radius, frame);
   }
 
   @override
@@ -450,29 +405,14 @@ class _SlabPainter extends BoxPainter {
   }
 }
 
-/// Takes the neon out of a coloured key: less saturation and the grain of the
-/// material of the world. Bright keys stay bright enough for dark text.
-void _paintKeyFinish(
-    Canvas canvas, RRect shape, WBWorld world, VoidCallback? onChanged) {
-  canvas.drawRRect(
-    shape,
-    Paint()
-      ..blendMode = BlendMode.saturation
-      ..color = const Color(0x66808080),
-  );
-  final tile = WBMaterialImages.get(world, 'tile', onChanged);
-  if (tile == null) return;
-  final m = Matrix4.translationValues(shape.left, shape.top, 0)
-    ..scaleByDouble(0.5, 0.5, 1, 1);
-  canvas.drawRRect(
-    shape,
-    Paint()
-      ..blendMode = BlendMode.softLight
-      ..shader = ui.ImageShader(
-          tile, TileMode.mirror, TileMode.mirror, m.storage,
-          filterQuality: FilterQuality.medium),
-  );
-}
+/// Takes the neon out of a coloured key. Bright keys stay bright enough for
+/// dark text.
+void _paintKeyFinish(Canvas canvas, RRect shape) => canvas.drawRRect(
+      shape,
+      Paint()
+        ..blendMode = BlendMode.saturation
+        ..color = const Color(0x80808080),
+    );
 
 /// The same finish for the theme's buttons.
 class WBKeyFinish extends Decoration {
@@ -490,16 +430,7 @@ class _KeyFinishPainter extends BoxPainter {
   void paint(Canvas canvas, Offset offset, ImageConfiguration configuration) {
     if (!WBMaterialImages.enabled) return;
     _paintKeyFinish(
-        canvas,
-        RRect.fromRectXY(offset & configuration.size!, 0, 0),
-        WBMaterialImages.current,
-        onChanged);
-  }
-
-  @override
-  void dispose() {
-    WBMaterialImages.forget(onChanged);
-    super.dispose();
+        canvas, RRect.fromRectXY(offset & configuration.size!, 0, 0));
   }
 }
 
@@ -534,8 +465,7 @@ class _KeyPainter extends BoxPainter {
     final rect = offset & size;
     final shape = (d.borderRadius! as BorderRadius).toRRect(rect).scaleRadii();
     if (size.shortestSide >= 24) {
-      _paintKeyFinish(
-          canvas, shape, d.world ?? WBMaterialImages.current, onChanged);
+      _paintKeyFinish(canvas, shape);
     }
     canvas.drawRRect(
       shape,
@@ -544,10 +474,10 @@ class _KeyPainter extends BoxPainter {
           begin: Alignment.topCenter,
           end: Alignment.bottomCenter,
           colors: [
-            Color(0x40FFFFFF),
+            Color(0x1FFFFFFF),
             Color(0x00FFFFFF),
             Color(0x00000000),
-            Color(0x57000000),
+            Color(0x26000000),
           ],
           stops: [0, 0.24, 0.6, 1],
         ).createShader(rect),
@@ -563,7 +493,7 @@ class _KeyPainter extends BoxPainter {
 }
 
 class _WallPainter extends BoxPainter {
-  _WallPainter(this.d, this.plain, super.onChanged);
+  _WallPainter(this.d, this.plain);
 
   final WBBoxDecoration d;
   final BoxPainter plain;
@@ -571,84 +501,54 @@ class _WallPainter extends BoxPainter {
   @override
   void paint(Canvas canvas, Offset offset, ImageConfiguration configuration) {
     final size = configuration.size!;
-    plain.paint(canvas, offset, configuration);
     if (!WBMaterialImages.enabled || size.width < 300 || size.height < 100) {
+      plain.paint(canvas, offset, configuration);
       return;
     }
-    final image = WBMaterialImages.get(
-        d.world ?? WBMaterialImages.current, 'page', onChanged);
-    if (image == null) return;
-    final rect = offset & size;
-    paintImage(
-      canvas: canvas,
-      rect: rect,
-      image: image,
-      fit: BoxFit.cover,
-      alignment: Alignment.topCenter,
-      filterQuality: FilterQuality.medium,
-    );
-    // The page colour as a faint light on the wall.
-    canvas.drawRect(
-      rect,
-      Paint()..color = d._fill!.withValues(alpha: 0.16),
-    );
+    canvas.drawRect(offset & size, Paint()..color = wbPageTone(d.world));
   }
 
   @override
   void dispose() {
-    WBMaterialImages.forget(onChanged);
     plain.dispose();
     super.dispose();
   }
 }
 
-/// Metal frame of a world around a photo, with an optional [shade] inside.
+/// Edge of light around a photo, with an optional [shade] on it.
 class WBFrameDecoration extends Decoration {
-  const WBFrameDecoration(this.world, {required this.radius, this.shade});
+  const WBFrameDecoration({required this.radius, this.shade});
 
-  final WBWorld? world;
   final double radius;
   final Gradient? shade;
 
   @override
-  BoxPainter createBoxPainter([VoidCallback? onChanged]) =>
-      _FramePainter(this, onChanged);
+  BoxPainter createBoxPainter([VoidCallback? onChanged]) => _FramePainter(this);
 
   @override
   bool operator ==(Object other) =>
       other is WBFrameDecoration &&
-      other.world == world &&
       other.radius == radius &&
       other.shade == shade;
 
   @override
-  int get hashCode => Object.hash(world, radius, shade);
+  int get hashCode => Object.hash(radius, shade);
 }
 
 class _FramePainter extends BoxPainter {
-  _FramePainter(this.d, super.onChanged);
+  _FramePainter(this.d);
 
   final WBFrameDecoration d;
 
   @override
   void paint(Canvas canvas, Offset offset, ImageConfiguration configuration) {
     final rect = offset & configuration.size!;
+    final shape = RRect.fromRectAndRadius(rect, Radius.circular(d.radius));
     final shade = d.shade;
     if (shade != null) {
-      canvas.drawRRect(
-        RRect.fromRectAndRadius(rect.deflate(1), Radius.circular(d.radius)),
-        Paint()..shader = shade.createShader(rect),
-      );
+      canvas.drawRRect(shape, Paint()..shader = shade.createShader(rect));
     }
-    final frame = WBMaterialImages.get(
-        d.world ?? WBMaterialImages.current, 'frame', onChanged);
-    if (frame != null) _paintFrame(canvas, rect, d.radius, frame);
-  }
-
-  @override
-  void dispose() {
-    WBMaterialImages.forget(onChanged);
-    super.dispose();
+    _paintEdge(canvas, shape);
   }
 }
 
@@ -671,8 +571,7 @@ class WBPageDecoration extends Decoration {
   final WBWorld? world;
 
   @override
-  BoxPainter createBoxPainter([VoidCallback? onChanged]) =>
-      _PagePainter(world, onChanged);
+  BoxPainter createBoxPainter([VoidCallback? onChanged]) => _PagePainter(world);
 
   @override
   bool operator ==(Object other) =>
@@ -683,34 +582,19 @@ class WBPageDecoration extends Decoration {
 }
 
 class _PagePainter extends BoxPainter {
-  _PagePainter(this.world, super.onChanged);
+  _PagePainter(this.world);
 
   final WBWorld? world;
 
   @override
   void paint(Canvas canvas, Offset offset, ImageConfiguration configuration) {
     if (!WBMaterialImages.enabled) return;
-    final image = WBMaterialImages.get(
-        world ?? WBMaterialImages.current, 'page', onChanged);
-    if (image == null) return;
-    paintImage(
-      canvas: canvas,
-      rect: offset & configuration.size!,
-      image: image,
-      fit: BoxFit.cover,
-      alignment: Alignment.topCenter,
-      filterQuality: FilterQuality.medium,
-    );
-  }
-
-  @override
-  void dispose() {
-    WBMaterialImages.forget(onChanged);
-    super.dispose();
+    canvas.drawRect(offset & configuration.size!,
+        Paint()..color = wbPageTone(world));
   }
 }
 
-/// A [Scaffold] whose body stands in front of the material wall.
+/// A [Scaffold] on the page colour of its world.
 class WBScaffold extends Scaffold {
   WBScaffold({
     super.key,
@@ -748,8 +632,8 @@ class WBScaffold extends Scaffold {
         );
 }
 
-/// Rounded shape of dialogs, sheets, cards and buttons with the metal frame
-/// of the current world.
+/// Rounded shape of dialogs, sheets, cards and buttons with a soft
+/// edge of light.
 class WBSlabShape extends RoundedRectangleBorder {
   const WBSlabShape({super.side, super.borderRadius});
 
@@ -767,32 +651,12 @@ class WBSlabShape extends RoundedRectangleBorder {
 
   @override
   void paint(Canvas canvas, Rect rect, {TextDirection? textDirection}) {
-    final r = borderRadius.resolve(textDirection);
-    final sheet = r.topLeft.x >= 10 && r.bottomLeft == Radius.zero;
-    final frame = WBMaterialImages.enabled &&
-            rect.shortestSide >= 38 &&
-            (sheet || r.topLeft.x >= 6 && r == BorderRadius.all(r.topLeft))
-        ? WBMaterialImages.get(WBMaterialImages.current, 'frame', null)
-        : null;
-    if (frame == null) {
+    if (!WBMaterialImages.enabled) {
       super.paint(canvas, rect, textDirection: textDirection);
       return;
     }
-    if (!sheet) {
-      _paintFrame(
-          canvas, rect, math.min(r.topLeft.x, rect.shortestSide / 2), frame);
-      return;
-    }
-    canvas
-      ..save()
-      ..clipRect(rect);
-    _paintFrame(
-        canvas,
-        Rect.fromLTRB(
-            rect.left - 3, rect.top, rect.right + 3, rect.bottom + 40),
-        math.min(r.topLeft.x, 28),
-        frame);
-    canvas.restore();
+    _paintEdge(
+        canvas, borderRadius.resolve(textDirection).toRRect(rect).scaleRadii());
   }
 }
 

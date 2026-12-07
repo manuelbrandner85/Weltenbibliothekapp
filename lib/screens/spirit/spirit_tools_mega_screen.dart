@@ -56,7 +56,7 @@ class _DreamJournalScreenState extends State<DreamJournalScreen> {
 
     if (mounted) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('✅ Traum gespeichert!')),
+        const SnackBar(content: Text('Traum gespeichert!')),
       );
       _loadDreams();
     }
@@ -69,7 +69,7 @@ class _DreamJournalScreenState extends State<DreamJournalScreen> {
       backgroundColor: const Color(0xFF070608),
       appBar: WBGlassAppBar(
         world: WBWorld.energie,
-        title: '📔 Traumtagebuch',
+        title: 'Traumtagebuch',
       ),
       body: ListView(
         padding: const EdgeInsets.all(16),
@@ -153,7 +153,7 @@ class _DreamJournalScreenState extends State<DreamJournalScreen> {
 
           // Dream Symbols Database
           const Text(
-            '🔍 Traumsymbole',
+            'Traumsymbole',
             style: TextStyle(
                 color: Colors.white, fontSize: 20, fontWeight: FontWeight.bold),
           ),
@@ -256,7 +256,7 @@ class _RuneOracleScreenState extends State<RuneOracleScreen> {
       backgroundColor: const Color(0xFF0A0A0A),
       appBar: WBGlassAppBar(
         world: WBWorld.energie,
-        title: '🔮 Runen-Orakel',
+        title: 'Runen-Orakel',
       ),
       body: ListView(
         padding: const EdgeInsets.all(16),
@@ -289,7 +289,7 @@ class _RuneOracleScreenState extends State<RuneOracleScreen> {
           // Drawn Runes
           if (_drawnRunes != null) ...[
             const Text(
-              '✨ Deine Runen-Legung',
+              'Deine Runen-Legung',
               style: TextStyle(
                   color: Colors.white,
                   fontSize: 20,
@@ -403,7 +403,7 @@ class _AffirmationsScreenState extends State<AffirmationsScreen> {
       backgroundColor: const Color(0xFF0A0A0A),
       appBar: WBGlassAppBar(
         world: WBWorld.energie,
-        title: '🌟 Affirmationen',
+        title: 'Affirmationen',
       ),
       body: Padding(
         padding: const EdgeInsets.all(16),
@@ -522,7 +522,7 @@ class _BiorhythmScreenState extends State<BiorhythmScreen> {
       backgroundColor: const Color(0xFF0A0A0A),
       appBar: WBGlassAppBar(
         world: WBWorld.energie,
-        title: '📈 Biorhythmus',
+        title: 'Biorhythmus',
       ),
       body: ListView(
         padding: const EdgeInsets.all(16),
@@ -539,13 +539,13 @@ class _BiorhythmScreenState extends State<BiorhythmScreen> {
           ),
           const SizedBox(height: 24),
           if (_biorhythm != null) ...[
-            _buildRhythmCard('💪 Physisch', _biorhythm!.physical, Colors.red),
+            _buildRhythmCard('Physisch', _biorhythm!.physical, Colors.red),
             const SizedBox(height: 12),
             _buildRhythmCard(
-                '❤️ Emotional', _biorhythm!.emotional, Colors.blue),
+                'Emotional', _biorhythm!.emotional, Colors.blue),
             const SizedBox(height: 12),
             _buildRhythmCard(
-                '🧠 Intellektuell', _biorhythm!.intellectual, Colors.green),
+                'Intellektuell', _biorhythm!.intellectual, Colors.green),
           ],
         ],
       ),
@@ -607,7 +607,7 @@ class _IChingScreenState extends State<IChingScreen> {
       backgroundColor: const Color(0xFF0A0A0A),
       appBar: WBGlassAppBar(
         world: WBWorld.energie,
-        title: '📖 I-Ging Orakel',
+        title: 'I-Ging Orakel',
       ),
       body: Padding(
         padding: const EdgeInsets.all(16),

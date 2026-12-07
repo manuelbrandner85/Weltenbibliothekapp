@@ -37,11 +37,11 @@ class MediaCompassCard extends StatelessWidget {
               Icon(Icons.explore, color: KbDesign.lensOfficial, size: 18),
               const SizedBox(width: 8),
               const Text(
-                'MEDIEN-KOMPASS',
+                'Medien-Kompass',
                 style: TextStyle(
                   color: Colors.white70,
                   fontSize: 11,
-                  letterSpacing: 2,
+                  letterSpacing: 0,
                   fontWeight: FontWeight.bold,
                 ),
               ),
@@ -92,7 +92,7 @@ class MediaCompassCard extends StatelessWidget {
         style: TextStyle(
           color: color,
           fontSize: 10,
-          letterSpacing: 1,
+          letterSpacing: 0,
         ),
       );
 

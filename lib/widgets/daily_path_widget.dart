@@ -168,10 +168,10 @@ class _DailyPathWidgetState extends State<DailyPathWidget> {
                       Icon(Icons.auto_awesome, size: 14, color: Colors.amber),
                       SizedBox(width: 6),
                       Text(
-                        'HEUTIGER INSIGHT',
+                        'Heutiger Gedanke',
                         style: TextStyle(
                           fontSize: 10,
-                          letterSpacing: 2.5,
+                          letterSpacing: 0,
                           color: Colors.amber,
                           fontWeight: FontWeight.w600,
                         ),
@@ -222,7 +222,7 @@ class _DailyPathWidgetState extends State<DailyPathWidget> {
             style: TextStyle(
               color: Colors.white.withValues(alpha: 0.45),
               fontSize: 10.5,
-              letterSpacing: 1.6,
+              letterSpacing: 0,
             ),
           ),
         ],

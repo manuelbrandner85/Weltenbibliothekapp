@@ -161,7 +161,7 @@ class _AkashaChronicleScreenState extends State<AkashaChronicleScreen>
     if (!mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(SnackBar(
       content: Text(
-          '🌌 Eintrag in Akasha-Chronik gespeichert · $_currentStreak Tage in Folge'),
+          'Eintrag in Akasha-Chronik gespeichert · $_currentStreak Tage in Folge'),
       backgroundColor: _primary,
     ));
   }
@@ -289,12 +289,12 @@ class _AkashaChronicleScreenState extends State<AkashaChronicleScreen>
           shaderCallback: (r) => const LinearGradient(
             colors: [_gold, _primary, _accent],
           ).createShader(r),
-          child: const Text('AKASHA-CHRONIK',
+          child: const Text('Akasha-Chronik',
               style: TextStyle(
                   color: Colors.white,
                   fontSize: 14,
                   fontWeight: FontWeight.w900,
-                  letterSpacing: 3)),
+                  letterSpacing: 0)),
         ),
       ),
       body: Stack(
@@ -382,11 +382,11 @@ class _AkashaChronicleScreenState extends State<AkashaChronicleScreen>
                     '/ 5'),
               ]),
               const SizedBox(height: 12),
-              const Text('STIMMUNG · 30 TAGE',
+              const Text('Stimmung · 30 Tage',
                   style: TextStyle(
                       color: _gold,
                       fontSize: 9,
-                      letterSpacing: 2,
+                      letterSpacing: 0,
                       fontWeight: FontWeight.w700)),
               const SizedBox(height: 6),
               SizedBox(
@@ -615,9 +615,9 @@ class _AkashaChronicleScreenState extends State<AkashaChronicleScreen>
                 child: ElevatedButton.icon(
                   onPressed: _addEntry,
                   icon: const Icon(Icons.send_rounded, size: 16),
-                  label: const Text('IN AKASHA EINTRAGEN',
+                  label: const Text('In Akasha eintragen',
                       style: TextStyle(
-                          fontWeight: FontWeight.bold, letterSpacing: 1.5)),
+                          fontWeight: FontWeight.bold, letterSpacing: 0)),
                   style: ElevatedButton.styleFrom(
                     backgroundColor: _selectedCat.color,
                     foregroundColor: Colors.white,
@@ -636,9 +636,9 @@ class _AkashaChronicleScreenState extends State<AkashaChronicleScreen>
     return Padding(
       padding: const EdgeInsets.fromLTRB(14, 14, 14, 6),
       child: Row(children: [
-        const Text('FILTER',
+        const Text('Filter',
             style: TextStyle(
-                color: Colors.white38, fontSize: 9, letterSpacing: 2)),
+                color: Colors.white38, fontSize: 9, letterSpacing: 0)),
         const SizedBox(width: 8),
         Expanded(
           child: SizedBox(
@@ -775,11 +775,11 @@ class _AkashaChronicleScreenState extends State<AkashaChronicleScreen>
                           const Icon(Icons.auto_awesome_rounded,
                               color: _gold, size: 12),
                           const SizedBox(width: 4),
-                          Text('ALCHEMIST · REFLEXION',
+                          Text('Alchemist · Reflexion',
                               style: TextStyle(
                                   color: _gold.withValues(alpha: 0.9),
                                   fontSize: 8,
-                                  letterSpacing: 2,
+                                  letterSpacing: 0,
                                   fontWeight: FontWeight.w700)),
                         ]),
                         const SizedBox(height: 6),
@@ -858,7 +858,7 @@ class _AkashaChronicleScreenState extends State<AkashaChronicleScreen>
               Clipboard.setData(ClipboardData(text: entry.text));
               Navigator.pop(ctx);
               ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
-                content: Text('📋 Kopiert'),
+                content: Text('Kopiert'),
                 backgroundColor: _primary,
               ));
             },

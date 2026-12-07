@@ -81,7 +81,7 @@ class _HumanDesignToolScreenState extends State<HumanDesignToolScreen>
         ),
         backgroundColor: Colors.transparent,
         title: const Text(
-          '🌀 Human Design',
+          'Human Design',
           style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
         ),
         iconTheme: const IconThemeData(color: Colors.white),
@@ -1621,7 +1621,7 @@ class _HdCoachingTab extends StatelessWidget {
             Align(
               alignment: Alignment.centerLeft,
               child: Text(
-                'AUTORITÄT: ${t.autoritaet}',
+                'Autorität: ${t.autoritaet}',
                 style: const TextStyle(
                   color: Colors.white70,
                   fontSize: 11,

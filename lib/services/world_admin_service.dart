@@ -942,8 +942,8 @@ extension WorldAdminServiceV162 on WorldAdminService {
         PushNotificationHelper.instance.sendToUser(
           targetUserId: userId,
           type: 'admin_role_change',
-          title: 'Rolle geaendert',
-          body: 'Deine Rolle wurde zu "${_prettyRoleName(newRole)}" geaendert.',
+          title: 'Rolle geändert',
+          body: 'Deine Rolle wurde zu "${_prettyRoleName(newRole)}" geändert.',
           data: {
             'action': 'role_change',
             'new_role': newRole,
@@ -1147,7 +1147,7 @@ extension WorldAdminServiceV162 on WorldAdminService {
       }
       if (response.statusCode == 403) {
         return {
-          'error': 'Zugriff verweigert (403) -- ADMIN_AUTH_SECRET pruefen'
+          'error': 'Zugriff verweigert (403) -- ADMIN_AUTH_SECRET prüfen'
         };
       }
       return {'error': 'HTTP ${response.statusCode}'};

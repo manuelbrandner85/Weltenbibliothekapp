@@ -172,10 +172,10 @@ class _HermeticCalculatorScreenState extends State<HermeticCalculatorScreen>
                   ),
                   const SizedBox(height: 8),
                   Text(
-                    'KYBALION',
+                    'Kybalion',
                     style: TextStyle(
                       fontSize: 13,
-                      letterSpacing: 6,
+                      letterSpacing: 0,
                       color: Colors.white.withValues(alpha: 0.5),
                     ),
                   ),

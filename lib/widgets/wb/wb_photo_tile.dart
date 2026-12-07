@@ -1,4 +1,4 @@
-// Tile with the photo of a tool in the metal frame of its world.
+// Tile with the photo of a tool .
 
 import 'package:flutter/material.dart';
 
@@ -32,7 +32,7 @@ class WBPhotoTile extends StatelessWidget {
   final int badge;
   final VoidCallback onTap;
 
-  static const _radius = 18.0;
+  static const _radius = 16.0;
   static const _shadow = [Shadow(color: Color(0xE6000000), blurRadius: 6)];
 
   @override
@@ -58,9 +58,9 @@ class WBPhotoTile extends StatelessWidget {
               fit: StackFit.expand,
               children: [
                 Padding(
-                  padding: const EdgeInsets.all(1.5),
+                  padding: const EdgeInsets.zero,
                   child: ClipRRect(
-                    borderRadius: BorderRadius.circular(_radius - 1),
+                    borderRadius: BorderRadius.circular(_radius),
                     child: WBRemotePicture(
                       photo,
                       width: box.maxWidth,
@@ -76,7 +76,6 @@ class WBPhotoTile extends StatelessWidget {
                 // Only as dark as the label needs.
                 DecoratedBox(
                   decoration: WBFrameDecoration(
-                    world,
                     radius: _radius,
                     shade: const LinearGradient(
                       begin: Alignment.topCenter,
@@ -103,7 +102,7 @@ class WBPhotoTile extends StatelessWidget {
                         overflow: TextOverflow.ellipsis,
                         style: const TextStyle(
                           color: Color(0xFFF3EFE6),
-                          fontSize: 14,
+                          fontSize: 16,
                           height: 1.15,
                           fontWeight: FontWeight.w600,
                           shadows: _shadow,
@@ -112,11 +111,11 @@ class WBPhotoTile extends StatelessWidget {
                       const SizedBox(height: 2),
                       Text(
                         sub,
-                        maxLines: 1,
+                        maxLines: 2,
                         overflow: TextOverflow.ellipsis,
                         style: const TextStyle(
                           color: Color(0xFFC9C4B8),
-                          fontSize: 11,
+                          fontSize: 13,
                           shadows: _shadow,
                         ),
                       ),
@@ -146,6 +145,87 @@ class WBPhotoTile extends StatelessWidget {
                   ),
               ],
             ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Row of a list: small photo, name and one sentence that is never cut off.
+class WBPhotoRow extends StatelessWidget {
+  const WBPhotoRow({
+    super.key,
+    required this.photo,
+    required this.icon,
+    required this.label,
+    required this.sub,
+    required this.onTap,
+  });
+
+  final String photo;
+
+  /// Shown until the photo is there.
+  final IconData icon;
+  final String label;
+  final String sub;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return Semantics(
+      button: true,
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(12),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(vertical: 10),
+          child: Row(
+            children: [
+              ClipRRect(
+                borderRadius: BorderRadius.circular(12),
+                child: WBRemotePicture(
+                  photo,
+                  width: 64,
+                  height: 64,
+                  fit: BoxFit.cover,
+                  alignment: const Alignment(0, 0.4),
+                  fallback: ColoredBox(
+                    color: const Color(0xFF1A1B1F),
+                    child: Center(
+                      child: Icon(icon, color: Colors.white54, size: 24),
+                    ),
+                  ),
+                ),
+              ),
+              const SizedBox(width: 16),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      label,
+                      style: const TextStyle(
+                        color: Colors.white,
+                        fontSize: 16,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                    const SizedBox(height: 2),
+                    Text(
+                      sub,
+                      style: const TextStyle(
+                        color: Color(0xFFB9B6BE),
+                        fontSize: 14,
+                        height: 1.3,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(width: 8),
+              const Icon(Icons.chevron_right_rounded, color: Colors.white38),
+            ],
           ),
         ),
       ),

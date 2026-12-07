@@ -64,7 +64,6 @@ class WBGlassAppBar extends StatelessWidget implements PreferredSizeWidget {
   @override
   Widget build(BuildContext context) {
     final wb = context.wb;
-    final palette = wb.palette(world);
     final bottomHeight = bottom?.preferredSize.height ?? 0.0;
     // v5.44.6: theme-aware Title/Icon-Farbe. Im Dark-Mode weiss,
     // im Light-Mode dunkel (sonst unsichtbar auf weiss-frosted Glas).
@@ -114,9 +113,8 @@ class WBGlassAppBar extends StatelessWidget implements PreferredSizeWidget {
                                       : Text(
                                           title!,
                                           style: GoogleFonts.inter(
-                                            fontWeight: FontWeight.w400,
-                                            fontSize: 16,
-                                            letterSpacing: 0.4,
+                                            fontWeight: FontWeight.w600,
+                                            fontSize: 20,
                                             color: onGlassColor,
                                           ),
                                         )),
@@ -147,15 +145,7 @@ class WBGlassAppBar extends StatelessWidget implements PreferredSizeWidget {
                   height: 1,
                   child: IgnorePointer(
                     child: Container(
-                      decoration: WBBoxDecoration(
-                        gradient: LinearGradient(
-                          colors: [
-                            palette.primary.withValues(alpha: 0.0),
-                            palette.primary.withValues(alpha: 0.6),
-                            palette.primary.withValues(alpha: 0.0),
-                          ],
-                        ),
-                      ),
+                      color: onGlassColor.withValues(alpha: 0.07),
                     ),
                   ),
                 ),

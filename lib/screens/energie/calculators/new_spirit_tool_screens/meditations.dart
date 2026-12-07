@@ -230,7 +230,7 @@ class _GuidedMeditationsScreenState extends State<GuidedMeditationsScreen> {
       backgroundColor: const Color(0xFF080609),
       appBar: WBGlassAppBar(
         world: WBWorld.energie,
-        title: '🧘 Geführte Meditationen',
+        title: 'Geführte Meditationen',
         actions: [
           IconButton(
             tooltip: 'Favorit entfernen',
@@ -523,7 +523,7 @@ class _MeditationSessionPlayerState extends State<MeditationSessionPlayer> {
       builder: (context) => WBAlertDialog(
         backgroundColor: const Color(0xFF1E1E1E),
         title: const Text(
-          '🎉 Meditation abgeschlossen',
+          'Meditation abgeschlossen',
           style: TextStyle(color: Colors.white),
         ),
         content: Text(
@@ -536,7 +536,7 @@ class _MeditationSessionPlayerState extends State<MeditationSessionPlayer> {
               Navigator.pop(context);
               Navigator.pop(context);
             },
-            child: const Text('FERTIG'),
+            child: const Text('Fertig'),
           ),
         ],
       ),

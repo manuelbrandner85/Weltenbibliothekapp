@@ -86,7 +86,7 @@ class _BookmarkCollectionsScreenState extends State<BookmarkCollectionsScreen> {
                 ),
               ),
               const SizedBox(height: 14),
-              const Text('📁 Neue Sammlung',
+              const Text('Neue Sammlung',
                   style: TextStyle(
                       color: Colors.white,
                       fontSize: 16,

@@ -263,7 +263,7 @@ class _BirthChart360ScreenState extends State<BirthChart360Screen>
                   color: Colors.white,
                   fontSize: 13,
                   fontWeight: FontWeight.w900,
-                  letterSpacing: 2.5)),
+                  letterSpacing: 0)),
         ),
         actions: [
           if (_chart != null) ...[
@@ -342,11 +342,11 @@ class _BirthChart360ScreenState extends State<BirthChart360Screen>
           ),
           child:
               Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            const Text('GEBURTSZEITPUNKT',
+            const Text('Geburtszeitpunkt',
                 style: TextStyle(
                     color: _gold,
                     fontSize: 10,
-                    letterSpacing: 3,
+                    letterSpacing: 0,
                     fontWeight: FontWeight.w700)),
             const SizedBox(height: 10),
             Row(children: [
@@ -400,9 +400,9 @@ class _BirthChart360ScreenState extends State<BirthChart360Screen>
               child: ElevatedButton.icon(
                 onPressed: _compute,
                 icon: const Icon(Icons.auto_awesome_rounded, size: 16),
-                label: const Text('HOROSKOP BERECHNEN',
+                label: const Text('Horoskop berechnen',
                     style: TextStyle(
-                        fontWeight: FontWeight.bold, letterSpacing: 1.5)),
+                        fontWeight: FontWeight.bold, letterSpacing: 0)),
                 style: ElevatedButton.styleFrom(
                   backgroundColor: _accent,
                   foregroundColor: Colors.white,
@@ -545,12 +545,12 @@ class _BirthChart360ScreenState extends State<BirthChart360Screen>
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Text('HÄUSER (EQUAL-HOUSE)',
+          const Text('Häuser (Equal-House)',
               style: TextStyle(
                   color: _gold,
                   fontSize: 11,
                   fontWeight: FontWeight.w800,
-                  letterSpacing: 2)),
+                  letterSpacing: 0)),
           const SizedBox(height: 10),
           _angleRow('Aszendent', _signName(asc.sign),
               '${asc.degree.toStringAsFixed(1)}°'),
@@ -562,7 +562,7 @@ class _BirthChart360ScreenState extends State<BirthChart360Screen>
                   color: Colors.white60,
                   fontSize: 10,
                   fontWeight: FontWeight.w700,
-                  letterSpacing: 1.5)),
+                  letterSpacing: 0)),
           const SizedBox(height: 6),
           Wrap(
             spacing: 8,
@@ -650,11 +650,11 @@ class _BirthChart360ScreenState extends State<BirthChart360Screen>
             border: Border.all(color: Colors.white.withValues(alpha: 0.06)),
           ),
           child: Column(children: [
-            const Text('PLANETEN-POSITIONEN',
+            const Text('Planeten-Positionen',
                 style: TextStyle(
                     color: _gold,
                     fontSize: 10,
-                    letterSpacing: 3,
+                    letterSpacing: 0,
                     fontWeight: FontWeight.w700)),
             const SizedBox(height: 8),
             ...order.where((p) => planets.containsKey(p)).map((p) {

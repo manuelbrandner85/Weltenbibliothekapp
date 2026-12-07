@@ -188,7 +188,7 @@ class _PendulumOracleScreenState extends State<PendulumOracleScreen>
                         color: _answerColor(_answer!),
                         fontSize: 26,
                         fontWeight: FontWeight.bold,
-                        letterSpacing: 1,
+                        letterSpacing: 0,
                       ),
                     ),
                   ),
@@ -217,11 +217,11 @@ class _PendulumOracleScreenState extends State<PendulumOracleScreen>
               ),
               if (_log.isNotEmpty) ...[
                 const SizedBox(height: 28),
-                const Text('LETZTE FRAGEN',
+                const Text('Letzte Fragen',
                     style: TextStyle(
                         color: Colors.white54,
                         fontSize: 11,
-                        letterSpacing: 1.5,
+                        letterSpacing: 0,
                         fontWeight: FontWeight.bold)),
                 const SizedBox(height: 10),
                 for (final e in _log)

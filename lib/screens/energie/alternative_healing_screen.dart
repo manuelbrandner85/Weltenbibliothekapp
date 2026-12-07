@@ -91,7 +91,7 @@ class _AlternativeHealingScreenState extends State<AlternativeHealingScreen>
       context: context,
       builder: (ctx) => WBAlertDialog(
         backgroundColor: const Color(0xFF1E1922),
-        title: const Text('🌿 Heilmethode hinzufügen',
+        title: const Text('Heilmethode hinzufügen',
             style: TextStyle(color: Color(0xFF7C4DFF))),
         content: Column(
           mainAxisSize: MainAxisSize.min,
@@ -152,7 +152,7 @@ class _AlternativeHealingScreenState extends State<AlternativeHealingScreen>
       backgroundColor: const Color(0xFF070608),
       appBar: WBGlassAppBar(
         world: WBWorld.energie,
-        title: '🌿 Natürliche Heilmethoden',
+        title: 'Natürliche Heilmethoden',
         actions: [
           IconButton(
             tooltip: 'Aktualisieren',
@@ -170,7 +170,7 @@ class _AlternativeHealingScreenState extends State<AlternativeHealingScreen>
           unselectedLabelColor: Colors.white54,
           tabs: const [
             Tab(text: 'Community'),
-            Tab(text: '🔬 PubMed Studien'),
+            Tab(text: 'PubMed Studien'),
           ],
         ),
       ),

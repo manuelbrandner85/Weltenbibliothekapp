@@ -244,7 +244,7 @@ class _HistoryTabState extends State<_HistoryTab> {
             child: Row(
               children: [
                 Text(
-                  '${rows.length} Eintraege',
+                  '${rows.length} Einträge',
                   style: const TextStyle(color: Colors.white54, fontSize: 11),
                 ),
                 const Spacer(),
@@ -257,7 +257,7 @@ class _HistoryTabState extends State<_HistoryTab> {
                     color: _kAccent,
                   ),
                   label: Text(
-                    _sortAsc ? 'Aelteste zuerst' : 'Neueste zuerst',
+                    _sortAsc ? 'Älteste zuerst' : 'Neueste zuerst',
                     style: const TextStyle(color: _kAccent, fontSize: 11),
                   ),
                   style: TextButton.styleFrom(padding: EdgeInsets.zero),
@@ -274,7 +274,7 @@ class _HistoryTabState extends State<_HistoryTab> {
                 ),
                 if (rows.isNotEmpty)
                   IconButton(
-                    tooltip: 'Gesamten Verlauf loeschen',
+                    tooltip: 'Gesamten Verlauf löschen',
                     icon: const Icon(
                       Icons.delete_sweep,
                       color: Colors.redAccent,
@@ -380,11 +380,11 @@ class _HistoryTabState extends State<_HistoryTab> {
       builder: (ctx) => WBAlertDialog(
         backgroundColor: _kSurface,
         title: const Text(
-          'Verlauf loeschen',
+          'Verlauf löschen',
           style: TextStyle(color: Colors.white),
         ),
         content: const Text(
-          'Wirklich den gesamten Recherche-Verlauf loeschen?',
+          'Wirklich den gesamten Recherche-Verlauf löschen?',
           style: TextStyle(color: Colors.white70),
         ),
         actions: [
@@ -395,7 +395,7 @@ class _HistoryTabState extends State<_HistoryTab> {
           TextButton(
             onPressed: () => Navigator.pop(ctx, true),
             child: const Text(
-              'Loeschen',
+              'Löschen',
               style: TextStyle(color: Colors.redAccent),
             ),
           ),
@@ -409,7 +409,7 @@ class _HistoryTabState extends State<_HistoryTab> {
     // Use the captured messenger -- no BuildContext after the await chain.
     messenger.showSnackBar(
       const SnackBar(
-        content: Text('Recherche-Verlauf geloescht.'),
+        content: Text('Recherche-Verlauf gelöscht.'),
         behavior: SnackBarBehavior.floating,
         backgroundColor: _kSurface,
       ),
@@ -560,7 +560,7 @@ class _StatsTabState extends State<_StatsTab> {
               child: maxCount == 0
                   ? Center(
                       child: Text(
-                        'Noch keine Daten fuer diesen Zeitraum.',
+                        'Noch keine Daten für diesen Zeitraum.',
                         style: TextStyle(
                           color: Colors.white.withValues(alpha: 0.4),
                           fontSize: 12,
@@ -677,7 +677,7 @@ class _StatsTabState extends State<_StatsTab> {
 
             // Top queries list
             const Text(
-              'Haeufigste Suchanfragen',
+              'Häufigste Suchanfragen',
               style: TextStyle(
                 color: Colors.white,
                 fontSize: 14,

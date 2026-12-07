@@ -77,6 +77,7 @@ class OsintHistoryService {
         OsintHistoryEntry(
           query: query,
           timestamp: DateTime.now(),
+          starred: existing.any((e) => e.query == query && e.starred),
           resultPreview: resultPreview ?? const {},
         ),
       );

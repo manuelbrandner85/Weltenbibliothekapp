@@ -232,12 +232,12 @@ class _SynastryChartScreenState extends State<SynastryChartScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(label.toUpperCase(),
+              Text(label,
                   style: TextStyle(
                       color: const Color(0xFF9B78FF).withValues(alpha: 0.9),
                       fontSize: 11,
                       fontWeight: FontWeight.w800,
-                      letterSpacing: 2)),
+                      letterSpacing: 0)),
               SpiritPersonButton(onPicked: (SpiritPerson p) {
                 onDate(p.birthDate);
                 onTime(p.hour == null
@@ -356,12 +356,12 @@ class _SynastryChartScreenState extends State<SynastryChartScreen> {
       ),
       child: Column(
         children: [
-          Text('SYNASTRIE-SCORE',
+          Text('Synastrie-Score',
               style: TextStyle(
                   color: tone,
                   fontSize: 11,
                   fontWeight: FontWeight.w800,
-                  letterSpacing: 2.5)),
+                  letterSpacing: 0)),
           const SizedBox(height: 6),
           Text('$score%',
               style: const TextStyle(
@@ -398,12 +398,12 @@ class _SynastryChartScreenState extends State<SynastryChartScreen> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const Text('WICHTIGSTE ASPEKTE',
+        const Text('Wichtigste Aspekte',
             style: TextStyle(
                 color: Color(0xFFCE93D8),
                 fontSize: 12,
                 fontWeight: FontWeight.w800,
-                letterSpacing: 2)),
+                letterSpacing: 0)),
         const SizedBox(height: 10),
         ...top.map((a) {
           final weight = a['weight'] as int;

@@ -237,11 +237,11 @@ class _MantraPracticeScreenState extends State<MantraPracticeScreen>
             colors: [_primary, _accent],
           ).createShader(rect),
           child: const Text(
-            'MANTRA-PRAXIS',
+            'Mantra-Praxis',
             style: TextStyle(
               fontSize: 17,
               fontWeight: FontWeight.w800,
-              letterSpacing: 3.2,
+              letterSpacing: 0,
               color: Colors.white,
             ),
           ),
@@ -371,11 +371,11 @@ class _MantraPracticeScreenState extends State<MantraPracticeScreen>
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text('TAGESMANTRA · ${_weekdayName(day)}',
+                Text('Tagesmantra · ${_weekdayName(day)}',
                     style: TextStyle(
                         color: Colors.white70,
                         fontSize: 9,
-                        letterSpacing: 2,
+                        letterSpacing: 0,
                         fontWeight: FontWeight.bold)),
                 Text(dayMantra.translit,
                     style: const TextStyle(
@@ -450,7 +450,7 @@ class _MantraPracticeScreenState extends State<MantraPracticeScreen>
                     color: Colors.white,
                     fontSize: 42,
                     fontWeight: FontWeight.bold,
-                    letterSpacing: 2,
+                    letterSpacing: 0,
                     shadows: [
                       Shadow(
                           color: Colors.black87,
@@ -466,7 +466,7 @@ class _MantraPracticeScreenState extends State<MantraPracticeScreen>
                       color: Colors.white,
                       fontSize: 18,
                       fontWeight: FontWeight.w600,
-                      letterSpacing: 1.5)),
+                      letterSpacing: 0)),
               const SizedBox(height: 8),
               Text(m.meaning,
                   textAlign: TextAlign.center,
@@ -486,7 +486,7 @@ class _MantraPracticeScreenState extends State<MantraPracticeScreen>
                   icon: Icon(_speaking ? Icons.stop : Icons.volume_up),
                   label: Text(_speaking ? 'Stopp' : 'AUSSPRACHE HÖREN',
                       style: const TextStyle(
-                          fontWeight: FontWeight.bold, letterSpacing: 1.5)),
+                          fontWeight: FontWeight.bold, letterSpacing: 0)),
                   style: ElevatedButton.styleFrom(
                     backgroundColor: _primary,
                     foregroundColor: Colors.black,
@@ -530,11 +530,11 @@ class _MantraPracticeScreenState extends State<MantraPracticeScreen>
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  Text('108-MALA-COUNTER',
+                  Text('108-Mala-Counter',
                       style: TextStyle(
                           color: wbReadable(_accent),
                           fontSize: 10,
-                          letterSpacing: 2.5,
+                          letterSpacing: 0,
                           fontWeight: FontWeight.bold)),
                   if (_beadCount > 0)
                     GestureDetector(
@@ -589,11 +589,11 @@ class _MantraPracticeScreenState extends State<MantraPracticeScreen>
                                 fontSize: 14,
                                 fontWeight: FontWeight.w600)),
                         const SizedBox(height: 4),
-                        const Text('TAP',
+                        const Text('Tap',
                             style: TextStyle(
                                 color: Colors.white60,
                                 fontSize: 9,
-                                letterSpacing: 3)),
+                                letterSpacing: 0)),
                       ],
                     ),
                   ),
@@ -627,11 +627,11 @@ class _MantraPracticeScreenState extends State<MantraPracticeScreen>
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text('ALLE 8 MANTRAS',
+        Text('Alle 8 Mantras',
             style: TextStyle(
                 color: Colors.white.withValues(alpha: 0.7),
                 fontSize: 10,
-                letterSpacing: 2.5,
+                letterSpacing: 0,
                 fontWeight: FontWeight.bold)),
         const SizedBox(height: 10),
         Wrap(

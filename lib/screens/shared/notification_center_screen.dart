@@ -218,7 +218,7 @@ class _NotificationCenterScreenState extends State<NotificationCenterScreen> {
       setState(() => _notifs.removeWhere((n) => n['id'] == id));
     } else if (!ok && mounted) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Loeschen fehlgeschlagen.')),
+        const SnackBar(content: Text('Löschen fehlgeschlagen.')),
       );
     }
     return ok;
@@ -234,7 +234,7 @@ class _NotificationCenterScreenState extends State<NotificationCenterScreen> {
       builder: (ctx) => WBAlertDialog(
         backgroundColor: _card,
         title:
-            const Text('Alle loeschen?', style: TextStyle(color: Colors.white)),
+            const Text('Alle löschen?', style: TextStyle(color: Colors.white)),
         content: const Text(
           'Alle Benachrichtigungen werden unwiderruflich entfernt.',
           style: TextStyle(color: Colors.white70),
@@ -246,7 +246,7 @@ class _NotificationCenterScreenState extends State<NotificationCenterScreen> {
           ),
           TextButton(
             onPressed: () => Navigator.pop(ctx, true),
-            child: const Text('Loeschen', style: TextStyle(color: Colors.red)),
+            child: const Text('Löschen', style: TextStyle(color: Colors.red)),
           ),
         ],
       ),
@@ -258,7 +258,7 @@ class _NotificationCenterScreenState extends State<NotificationCenterScreen> {
       setState(() => _notifs = []);
     } else if (mounted) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Loeschen fehlgeschlagen.')),
+        const SnackBar(content: Text('Löschen fehlgeschlagen.')),
       );
     }
   }
@@ -429,7 +429,7 @@ class _NotificationCenterScreenState extends State<NotificationCenterScreen> {
             ),
           if (_notifs.isNotEmpty)
             IconButton(
-              tooltip: 'Alle loeschen',
+              tooltip: 'Alle löschen',
               onPressed: _deleteAll,
               icon: Icon(Icons.delete_sweep_outlined,
                   color: _accentLight, size: 20),

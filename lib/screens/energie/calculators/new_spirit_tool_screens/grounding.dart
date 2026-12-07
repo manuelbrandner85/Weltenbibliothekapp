@@ -163,7 +163,7 @@ class _GroundingExercisesScreenState extends State<GroundingExercisesScreen> {
       backgroundColor: Color(0xFF0A0A0A),
       appBar: WBGlassAppBar(
         world: WBWorld.energie,
-        title: '🌍 Erdung-Übungen',
+        title: 'Erdung-Übungen',
       ),
       body: Container(
         decoration: WBBoxDecoration(

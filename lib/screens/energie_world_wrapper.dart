@@ -60,7 +60,7 @@ class _EnergieWorldWrapperState extends State<EnergieWorldWrapper> {
         backgroundColor: const Color(0xFF070608),
         appBar: WBGlassAppBar(
           world: WBWorld.energie,
-          title: 'ENERGIE',
+          title: 'Energie',
           leading: IconButton(
             tooltip: 'Zurück',
             icon: const Icon(Icons.arrow_back, color: Colors.purple),

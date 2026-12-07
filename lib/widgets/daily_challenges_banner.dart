@@ -60,12 +60,12 @@ class _DailyChallengesBannerState extends State<DailyChallengesBanner> {
                 const Text('⚔️', style: TextStyle(fontSize: 14)),
                 const SizedBox(width: 6),
                 Text(
-                  'TAGES-CHALLENGES',
+                  'Tages-Aufgaben',
                   style: TextStyle(
                     color: Colors.white.withValues(alpha: 0.55),
                     fontSize: 10,
                     fontWeight: FontWeight.w700,
-                    letterSpacing: 2,
+                    letterSpacing: 0,
                   ),
                 ),
                 const SizedBox(width: 8),
@@ -167,12 +167,12 @@ class _ChallengeCard extends StatelessWidget {
                         borderRadius: BorderRadius.circular(6),
                       ),
                       child: Text(
-                        world.toUpperCase(),
+                        world,
                         style: TextStyle(
                           color: color,
                           fontSize: 8,
                           fontWeight: FontWeight.w700,
-                          letterSpacing: 1.2,
+                          letterSpacing: 0,
                         ),
                       ),
                     ),

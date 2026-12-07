@@ -35,20 +35,20 @@ class DailyPracticeCard extends StatefulWidget {
 
   /// Ursprung-Set: Mikro-Uebungen aus Bewusstsein, Atem & Wahrnehmung.
   static const List<String> ursprungPractices = [
-    'Nimm dir 3 Minuten fuer bewusste Resonanz-Atmung: 6 Sekunden ein, '
+    'Nimm dir 3 Minuten für bewusste Resonanz-Atmung: 6 Sekunden ein, '
         '6 Sekunden aus.',
-    'Schliesse die Augen und spuere bewusst deine Energie -- wo ist sie '
-        'heute am staerksten?',
-    'Stelle dir ein Ziel so lebendig vor, als waere es bereits Realitaet '
+    'Schliesse die Augen und spüre bewusst deine Energie -- wo ist sie '
+        'heute am stärksten?',
+    'Stelle dir ein Ziel so lebendig vor, als wäre es bereits Realität '
         '(Patterning).',
-    'Beobachte heute einen Moment voellig ohne Gedanken -- nur Wahrnehmung.',
-    'Uebe Remote-Wahrnehmung: Beschreibe einen Ort, an dem du nicht bist, '
-        'in Eindruecken statt Worten.',
+    'Beobachte heute einen Moment völlig ohne Gedanken -- nur Wahrnehmung.',
+    'Übe Remote-Wahrnehmung: Beschreibe einen Ort, an dem du nicht bist, '
+        'in Eindrücken statt Worten.',
     'Halte kurz inne und frage dich: Bin ich gerade Beobachter oder '
         'Reagierender?',
-    'Spuere beim Ausatmen, wie Anspannung den Koerper verlaesst (Click-Out).',
-    'Richte deine Aufmerksamkeit fuer eine Minute auf die Stille hinter '
-        'allen Geraeuschen.',
+    'Spüre beim Ausatmen, wie Anspannung den Körper verlässt (Click-Out).',
+    'Richte deine Aufmerksamkeit für eine Minute auf die Stille hinter '
+        'allen Geräuschen.',
   ];
 
   @override
@@ -90,12 +90,12 @@ class _DailyPracticeCardState extends State<DailyPracticeCard> {
               Icon(Icons.bolt_rounded, color: accent, size: 18),
               const SizedBox(width: 8),
               Text(
-                'HEUTIGE PRAXIS',
+                'Heutige Praxis',
                 style: TextStyle(
                   color: accent,
                   fontSize: 10,
                   fontWeight: FontWeight.bold,
-                  letterSpacing: 2.0,
+                  letterSpacing: 0,
                 ),
               ),
             ],

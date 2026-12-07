@@ -28,11 +28,11 @@ class DocumentCloudCard extends StatelessWidget {
         Row(children: [
           const Icon(Icons.picture_as_pdf, color: _accent, size: 18),
           const SizedBox(width: 8),
-          const Text('DOCUMENT CLOUD',
+          const Text('Document Cloud',
               style: TextStyle(
                   color: Colors.white70,
                   fontSize: 11,
-                  letterSpacing: 2,
+                  letterSpacing: 0,
                   fontWeight: FontWeight.bold)),
           const Spacer(),
           if (items.isNotEmpty)

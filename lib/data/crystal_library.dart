@@ -89,7 +89,7 @@ class CrystalEntry {
 /// Saved names, with the spelling of earlier versions brought up to date.
 List<String> savedCrystalNames(List<dynamic> saved) => [
       for (final n in saved.cast<String>())
-        switch (n) { 'Tuerkis' => 'Türkis', 'Haematit' => 'Hämatit', _ => n },
+        switch (n) { 'Türkis' => 'Türkis', 'Hämatit' => 'Hämatit', _ => n },
     ];
 
 const List<CrystalEntry> crystalLibrary = [
@@ -1044,7 +1044,7 @@ const List<CrystalEntry> crystalLibrary = [
       chakra: 'Herz',
       element: 'Wasser',
       tags: ['Liebe', 'Hingabe', 'Sanftheit', 'Spirituell'],
-      intentions: ['Selbstliebe', 'Goettliche-Liebe', 'Hingabe', 'Sanftheit'],
+      intentions: ['Selbstliebe', 'Göttliche-Liebe', 'Hingabe', 'Sanftheit'],
       emoji: '🌺',
       displayColor: Color(0xFFF8BBD0),
       careNote: 'Lichtempfindlich -- verblasst bei Sonne.',

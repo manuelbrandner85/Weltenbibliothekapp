@@ -306,12 +306,12 @@ class _ShamanicGuidedJourneyScreenState
           shaderCallback: (r) => LinearGradient(
             colors: [_gold, _world.color],
           ).createShader(r),
-          child: const Text('SCHAMANISCHE REISE',
+          child: const Text('Schamanische Reise',
               style: TextStyle(
                   color: Colors.white,
                   fontSize: 13,
                   fontWeight: FontWeight.w900,
-                  letterSpacing: 2.5)),
+                  letterSpacing: 0)),
         ),
         actions: [
           if (_phase == _Phase.complete)
@@ -404,11 +404,11 @@ class _ShamanicGuidedJourneyScreenState
               child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const Text('FRAGE AN DEN GEIST',
+                    const Text('Frage an den Geist',
                         style: TextStyle(
                             color: _gold,
                             fontSize: 10,
-                            letterSpacing: 3,
+                            letterSpacing: 0,
                             fontWeight: FontWeight.w700)),
                     const SizedBox(height: 8),
                     TextField(
@@ -435,11 +435,11 @@ class _ShamanicGuidedJourneyScreenState
           ),
         ),
         const SizedBox(height: 20),
-        const Text('WÄHLE DEINE WELT',
+        const Text('Wähle deine Welt',
             style: TextStyle(
                 color: _gold,
                 fontSize: 11,
-                letterSpacing: 3,
+                letterSpacing: 0,
                 fontWeight: FontWeight.w700),
             textAlign: TextAlign.center),
         const SizedBox(height: 14),
@@ -614,7 +614,7 @@ class _ShamanicGuidedJourneyScreenState
             style: TextStyle(
                 color: _gold,
                 fontSize: 11,
-                letterSpacing: 3,
+                letterSpacing: 0,
                 fontWeight: FontWeight.w800)),
         const SizedBox(height: 16),
         FadeTransition(
@@ -662,7 +662,7 @@ class _ShamanicGuidedJourneyScreenState
                     ? 'WEITER · NÄCHSTE PHASE'
                     : 'REISE BEENDEN',
                 style: const TextStyle(
-                    fontWeight: FontWeight.bold, letterSpacing: 1.5)),
+                    fontWeight: FontWeight.bold, letterSpacing: 0)),
             style: ElevatedButton.styleFrom(
               backgroundColor: _world.color,
               foregroundColor: Colors.white,
@@ -701,12 +701,12 @@ class _ShamanicGuidedJourneyScreenState
           ShaderMask(
             shaderCallback: (r) =>
                 LinearGradient(colors: [_gold, _world.color]).createShader(r),
-            child: const Text('REISE VOLLENDET',
+            child: const Text('Reise vollendet',
                 style: TextStyle(
                     color: Colors.white,
                     fontSize: 22,
                     fontWeight: FontWeight.w900,
-                    letterSpacing: 3)),
+                    letterSpacing: 0)),
           ),
           const SizedBox(height: 8),
           const Text('Du bist zurück. Atme tief, fühle den Boden unter dir.',
@@ -721,9 +721,9 @@ class _ShamanicGuidedJourneyScreenState
             child: ElevatedButton.icon(
               onPressed: _save,
               icon: const Icon(Icons.bookmark_added_rounded, size: 18),
-              label: const Text('IN AKASHA SPEICHERN',
+              label: const Text('In Akasha speichern',
                   style: TextStyle(
-                      fontWeight: FontWeight.bold, letterSpacing: 1.5)),
+                      fontWeight: FontWeight.bold, letterSpacing: 0)),
               style: ElevatedButton.styleFrom(
                 backgroundColor: _gold,
                 foregroundColor: Colors.black,
@@ -741,7 +741,7 @@ class _ShamanicGuidedJourneyScreenState
               });
             },
             icon: const Icon(Icons.replay_rounded),
-            label: const Text('NEUE REISE'),
+            label: const Text('Neue Reise'),
             style: OutlinedButton.styleFrom(
               foregroundColor: Colors.white70,
               side: BorderSide(color: Colors.white24),
@@ -781,11 +781,11 @@ class _ShamanicGuidedJourneyScreenState
               ),
             ),
             const SizedBox(height: 16),
-            const Text('REISE-VERLAUF',
+            const Text('Reise-Verlauf',
                 style: TextStyle(
                     color: _gold,
                     fontSize: 12,
-                    letterSpacing: 3,
+                    letterSpacing: 0,
                     fontWeight: FontWeight.w700),
                 textAlign: TextAlign.center),
             const SizedBox(height: 14),

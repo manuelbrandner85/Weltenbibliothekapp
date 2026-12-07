@@ -48,7 +48,7 @@ class IntelListScreen extends StatefulWidget {
     this.listKey = 'items',
     this.surface = const Color(0xFF151210),
     this.background = const Color(0xFF070605),
-    this.emptyText = 'Keine aktuellen Eintraege gefunden.',
+    this.emptyText = 'Keine aktuellen Einträge gefunden.',
     this.headerNote,
   });
 
@@ -190,7 +190,7 @@ class _IntelListScreenState extends State<IntelListScreen> {
               if (_source.isNotEmpty)
                 Padding(
                   padding: const EdgeInsets.only(bottom: 8, left: 2),
-                  child: Text('${_rows.length} Eintraege - Quelle: $_source',
+                  child: Text('${_rows.length} Einträge - Quelle: $_source',
                       style: TextStyle(color: muted, fontSize: 11)),
                 ),
               ..._rows.map((r) => _rowCard(r, border, muted)),

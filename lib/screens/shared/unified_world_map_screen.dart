@@ -99,11 +99,11 @@ class _UnifiedWorldMapScreenState extends State<UnifiedWorldMapScreen> {
         elevation: 0,
         iconTheme: IconThemeData(color: _accent),
         title: Text(
-          'VIER-WELTEN-KARTE',
+          'Vier-Welten-Karte',
           style: GoogleFonts.inter(
             fontWeight: FontWeight.w300,
             fontSize: 15,
-            letterSpacing: 2.5,
+            letterSpacing: 0,
             color: Colors.white,
           ),
         ),
@@ -311,7 +311,7 @@ class _MarkerDetailSheet extends StatelessWidget {
                         color: layer.color,
                         fontSize: 11,
                         fontWeight: FontWeight.w700,
-                        letterSpacing: 1.0,
+                        letterSpacing: 0,
                       ),
                     ),
                   ],

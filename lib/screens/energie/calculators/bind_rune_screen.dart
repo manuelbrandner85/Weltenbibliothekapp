@@ -262,7 +262,7 @@ class _BindRuneScreenState extends State<BindRuneScreen> {
             color: Color(0xFFC9A84C),
             fontSize: 11,
             fontWeight: FontWeight.w800,
-            letterSpacing: 2),
+            letterSpacing: 0),
       ),
     );
   }
@@ -343,7 +343,7 @@ class _BindRuneScreenState extends State<BindRuneScreen> {
             borderRadius: BorderRadius.circular(14),
           ),
           textStyle: const TextStyle(
-              fontSize: 14, fontWeight: FontWeight.w800, letterSpacing: 1),
+              fontSize: 14, fontWeight: FontWeight.w800, letterSpacing: 0),
         ),
       ),
     );

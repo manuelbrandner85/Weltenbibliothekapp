@@ -216,7 +216,7 @@ class _SecretLibraryScreenState extends State<SecretLibraryScreen>
             indicatorColor: const Color(0xFFC9A84C),
             indicatorWeight: 2.5,
             labelStyle: const TextStyle(
-                fontSize: 13, fontWeight: FontWeight.w600, letterSpacing: 0.8),
+                fontSize: 13, fontWeight: FontWeight.w600, letterSpacing: 0),
             tabs: _categories.map((c) => Tab(text: c.$1)).toList(),
           ),
         ),

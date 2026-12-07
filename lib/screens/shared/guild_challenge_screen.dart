@@ -508,12 +508,12 @@ class _GuildChallengeScreenState extends State<GuildChallengeScreen> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     const Text(
-                      'BESCHREIBUNG',
+                      'Beschreibung',
                       style: TextStyle(
                         color: Colors.white54,
                         fontSize: 11,
                         fontWeight: FontWeight.w600,
-                        letterSpacing: 1.0,
+                        letterSpacing: 0,
                       ),
                     ),
                     const SizedBox(height: 8),
@@ -548,12 +548,12 @@ class _GuildChallengeScreenState extends State<GuildChallengeScreen> {
                   Row(
                     children: [
                       const Text(
-                        'MEIN FORTSCHRITT',
+                        'Mein Fortschritt',
                         style: TextStyle(
                           color: Colors.white54,
                           fontSize: 11,
                           fontWeight: FontWeight.w600,
-                          letterSpacing: 1.0,
+                          letterSpacing: 0,
                         ),
                       ),
                       const Spacer(),
@@ -630,12 +630,12 @@ class _GuildChallengeScreenState extends State<GuildChallengeScreen> {
             // ── Gildenmitglieder-Fortschritt ───────────────────────────────
             if (_progress.isNotEmpty) ...[
               const Text(
-                'GILDEN-FORTSCHRITT',
+                'Gilden-Fortschritt',
                 style: TextStyle(
                   color: Colors.white54,
                   fontSize: 11,
                   fontWeight: FontWeight.w600,
-                  letterSpacing: 1.0,
+                  letterSpacing: 0,
                 ),
               ),
               const SizedBox(height: 8),

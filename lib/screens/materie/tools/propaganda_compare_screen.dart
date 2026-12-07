@@ -1,24 +1,51 @@
-import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
+// Shows the rhetorical means of one or two texts, each with the place in the
+// text. There is no score: a number would only pretend to be a measurement.
+
+import 'dart:convert';
+
 import 'package:flutter/material.dart';
-import '../../../services/ai_service.dart';
+import 'package:http/http.dart' as http;
+
+import '../../../config/api_config.dart';
 import '../../../theme/wb_cinematic_tokens.dart';
 import '../../../widgets/cinematic/wb_glass_app_bar.dart';
-import '../../../widgets/materie/osint_source_banner.dart';
+import '../../../widgets/wb/wb_box_decoration.dart';
 
-// ─────────────────────────────────────────────────────────────────────────────
-// M-X6 — Propaganda Quellen-Vergleich
-// Zwei Texte (Quelle A / Quelle B) zum selben Thema werden parallel durch die
-// bestehende Propaganda-Analyse geschickt und Seite an Seite verglichen.
-// Nutzt den vorhandenen /ai/propaganda-Endpoint (mit lokalem Fallback) -- kein
-// neuer Worker-Endpoint, um die Quota zu schonen.
-// ─────────────────────────────────────────────────────────────────────────────
+const _ink = Colors.white;
+const _inkSoft = Color(0xFFC4BCBC);
+const _accent = Color(0xFFE53935);
+const _minChars = 40;
+const _maxChars = 6000;
 
-const _kBg = Color(0xFF050606);
-const _kSurface = Color(0xFF0D0D0F);
-const _kAccent = Color(0xFFE53935);
-const _kText = Colors.white;
-const _kMuted = Color(0xFFB0A0A0);
-const _kBorder = Color(0x33E53935);
+class TextMeans {
+  const TextMeans(this.name, this.quote, this.effect);
+  final String name;
+  final String quote;
+  final String effect;
+}
+
+class TextAnalysis {
+  const TextAnalysis(this.core, this.means);
+  final String core;
+  final List<TextMeans> means;
+
+  static String _plain(String s) =>
+      s.toLowerCase().replaceAll(RegExp(r'[^a-zäöüß0-9]+'), ' ').trim();
+
+  /// Keeps only means whose quote really stands in [source].
+  static TextAnalysis? parse(Object? json, String source) {
+    if (json is! Map) return null;
+    final text = _plain(source);
+    return TextAnalysis('${json['core'] ?? ''}'.trim(), [
+      for (final m in json['means'] is List ? json['means'] as List : const [])
+        if (m is Map &&
+            _plain('${m['quote'] ?? ''}').isNotEmpty &&
+            text.contains(_plain('${m['quote']}')))
+          TextMeans('${m['name'] ?? ''}', '${m['quote']}',
+              '${m['effect'] ?? ''}'),
+    ]);
+  }
+}
 
 class PropagandaCompareScreen extends StatefulWidget {
   const PropagandaCompareScreen({super.key});
@@ -29,277 +56,187 @@ class PropagandaCompareScreen extends StatefulWidget {
 }
 
 class _PropagandaCompareScreenState extends State<PropagandaCompareScreen> {
-  final _aCtrl = TextEditingController();
-  final _bCtrl = TextEditingController();
+  final _a = TextEditingController();
+  final _b = TextEditingController();
   bool _loading = false;
   String? _error;
-  Map<String, dynamic>? _a;
-  Map<String, dynamic>? _b;
+  List<TextAnalysis> _results = const [];
+  String _difference = '';
 
   @override
   void dispose() {
-    _aCtrl.dispose();
-    _bCtrl.dispose();
+    _a.dispose();
+    _b.dispose();
     super.dispose();
   }
 
-  Future<void> _compare() async {
-    final a = _aCtrl.text.trim();
-    final b = _bCtrl.text.trim();
-    if (a.length < 40 || b.length < 40) {
+  Future<void> _run() async {
+    final texts = [
+      for (final c in [_a, _b])
+        if (c.text.trim().isNotEmpty) c.text.trim(),
+    ];
+    if (texts.isEmpty || texts.any((t) => t.length < _minChars)) {
       setState(() => _error =
-          'Bitte in beide Felder je einen laengeren Textausschnitt (min. '
-              '40 Zeichen) einfuegen.');
+          'Füge mindestens einen Text mit $_minChars oder mehr Zeichen ein.');
       return;
     }
+    FocusScope.of(context).unfocus();
     setState(() {
       _loading = true;
       _error = null;
-      _a = null;
-      _b = null;
+      _results = const [];
+      _difference = '';
     });
     try {
-      final results = await Future.wait([
-        AIService.analyzePropaganda(a),
-        AIService.analyzePropaganda(b),
-      ]);
+      final r = await http
+          .post(
+            Uri.parse('${ApiConfig.workerUrl}/api/kaninchenbau/compare'),
+            headers: {'Content-Type': 'application/json'},
+            body: jsonEncode({'texts': texts}),
+          )
+          .timeout(const Duration(seconds: 45));
+      final data = jsonDecode(utf8.decode(r.bodyBytes)) as Map;
+      final list = data['texts'] as List;
+      final results = [
+        for (var i = 0; i < texts.length; i++)
+          TextAnalysis.parse(list[i], texts[i])!,
+      ];
+      if (!mounted) return;
       setState(() {
-        _a = results[0];
-        _b = results[1];
+        _results = results;
+        _difference = '${data['difference'] ?? ''}'.trim();
       });
     } catch (e) {
-      setState(
-          () => _error = 'Analyse fehlgeschlagen. Bitte erneut versuchen.');
+      debugPrint('Textvergleich: $e');
+      if (mounted) {
+        setState(() => _error = 'Die Auswertung ist gerade nicht erreichbar. '
+            'Versuch es später noch einmal.');
+      }
     } finally {
-      setState(() => _loading = false);
-    }
-  }
-
-  // ── Normalisierung (Worker- und Fallback-Shape unterscheiden sich) ──────────
-  double? _score(Map<String, dynamic>? r) {
-    final v = r?['propaganda_score'] ?? r?['biasScore'];
-    return v is num ? v.toDouble() : null;
-  }
-
-  String _level(Map<String, dynamic>? r) {
-    final lv = r?['level']?.toString();
-    if (lv != null && lv.isNotEmpty) return lv;
-    final s = _score(r);
-    if (s == null) return '-';
-    return s > 70 ? 'HOCH' : (s > 40 ? 'MODERAT' : 'NIEDRIG');
-  }
-
-  List<String> _techniques(Map<String, dynamic>? r) {
-    final t = r?['techniques'];
-    if (t is List) return t.map((e) => e.toString()).toList();
-    if (t is Map) {
-      return t.entries.map((e) => '${e.key}: ${e.value}').toList();
-    }
-    return const [];
-  }
-
-  Color _levelColor(String level) {
-    switch (level.toUpperCase()) {
-      case 'HOCH':
-        return const Color(0xFFEF5350);
-      case 'MODERAT':
-        return const Color(0xFFFFB300);
-      case 'NIEDRIG':
-        return const Color(0xFF66BB6A);
-      default:
-        return _kMuted;
+      if (mounted) setState(() => _loading = false);
     }
   }
 
   Widget _card(Widget child) => Container(
+        width: double.infinity,
         margin: const EdgeInsets.only(bottom: 12),
         padding: const EdgeInsets.all(16),
         decoration: WBBoxDecoration(
           world: WBWorld.materie,
-          color: _kSurface,
+          color: const Color(0xFF0D0D0F),
           borderRadius: BorderRadius.circular(12),
-          border: Border.all(color: _kBorder),
+          border: Border.all(color: Colors.white12),
         ),
         child: child,
       );
 
-  Widget _input(TextEditingController c, String label) => Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(label, style: const TextStyle(color: _kMuted, fontSize: 12)),
-          const SizedBox(height: 6),
-          TextField(
-            controller: c,
-            style: const TextStyle(color: _kText, fontSize: 13),
-            minLines: 3,
-            maxLines: 6,
-            decoration: InputDecoration(
-              hintText: 'Artikel-Text einfuegen ...',
-              hintStyle: TextStyle(color: _kMuted.withValues(alpha: 0.6)),
-              filled: true,
-              fillColor: const Color(0x66000000),
-              border: WBInsetBorder(
-                  borderRadius: BorderRadius.circular(8),
-                  borderSide: const BorderSide(color: _kBorder)),
-              enabledBorder: WBInsetBorder(
-                  borderRadius: BorderRadius.circular(8),
-                  borderSide: const BorderSide(color: _kBorder)),
-              focusedBorder: WBInsetBorder(
-                  borderRadius: BorderRadius.circular(8),
-                  borderSide: const BorderSide(color: _kAccent)),
-            ),
-          ),
-        ],
+  Widget _field(TextEditingController c, String label) => TextField(
+        controller: c,
+        style: const TextStyle(color: _ink, fontSize: 15, height: 1.4),
+        minLines: 3,
+        maxLines: 7,
+        maxLength: _maxChars,
+        decoration: InputDecoration(
+          labelText: label,
+          alignLabelWithHint: true,
+          counterText: '',
+          filled: true,
+          fillColor: const Color(0x66000000),
+          border: WBInsetBorder(borderRadius: BorderRadius.circular(8)),
+        ),
       );
 
-  Widget _sourcePanel(String title, Map<String, dynamic>? r) {
-    final level = _level(r);
-    final score = _score(r);
-    final techs = _techniques(r);
-    return Container(
-      padding: const EdgeInsets.all(12),
-      decoration: WBBoxDecoration(
-        world: WBWorld.materie,
-        color: _kBg,
-        borderRadius: BorderRadius.circular(10),
-        border: Border.all(color: _levelColor(level).withValues(alpha: 0.4)),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(title,
-              style: const TextStyle(
-                  color: _kText, fontSize: 13, fontWeight: FontWeight.bold)),
-          const SizedBox(height: 8),
-          Row(children: [
-            Container(
-              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-              decoration: WBBoxDecoration(
-                world: WBWorld.materie,
-                color: _levelColor(level).withValues(alpha: 0.18),
-                borderRadius: BorderRadius.circular(20),
+  Widget _result(String title, TextAnalysis r) => _card(
+        Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(title,
+                style: const TextStyle(
+                    color: _ink, fontSize: 17, fontWeight: FontWeight.w600)),
+            if (r.core.isNotEmpty) ...[
+              const SizedBox(height: 8),
+              Text(r.core,
+                  style:
+                      const TextStyle(color: _ink, fontSize: 15, height: 1.45)),
+            ],
+            if (r.means.isEmpty)
+              const Padding(
+                padding: EdgeInsets.only(top: 10),
+                child: Text('Keine auffälligen sprachlichen Mittel gefunden.',
+                    style: TextStyle(color: _inkSoft, fontSize: 14)),
               ),
-              child: Text(level,
-                  style: TextStyle(
-                      color: _levelColor(level),
-                      fontSize: 11,
-                      fontWeight: FontWeight.bold)),
-            ),
-            const Spacer(),
-            if (score != null)
-              Text('${score.round()}/100',
-                  style: const TextStyle(color: _kMuted, fontSize: 12)),
-          ]),
-          if (techs.isNotEmpty) ...[
-            const SizedBox(height: 10),
-            const Text('Techniken',
-                style: TextStyle(color: _kMuted, fontSize: 11)),
-            const SizedBox(height: 4),
-            for (final t in techs)
+            for (final m in r.means)
               Padding(
-                padding: const EdgeInsets.only(top: 3),
-                child: Text('- $t',
-                    style: const TextStyle(color: _kText, fontSize: 12)),
+                padding: const EdgeInsets.only(top: 14),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(m.name,
+                        style: const TextStyle(
+                            color: Color(0xFFEB6965),
+                            fontSize: 15,
+                            fontWeight: FontWeight.w600)),
+                    const SizedBox(height: 3),
+                    Text('„${m.quote}“',
+                        style: const TextStyle(
+                            color: _ink,
+                            fontSize: 15,
+                            fontStyle: FontStyle.italic,
+                            height: 1.4)),
+                    if (m.effect.isNotEmpty)
+                      Text(m.effect,
+                          style: const TextStyle(
+                              color: _inkSoft, fontSize: 14, height: 1.4)),
+                  ],
+                ),
               ),
           ],
-        ],
-      ),
-    );
-  }
+        ),
+      );
 
   @override
   Widget build(BuildContext context) {
-    final ready = _a != null && _b != null;
-    final sa = _score(_a);
-    final sb = _score(_b);
-    String? diffText;
-    if (ready && sa != null && sb != null) {
-      final d = (sa - sb).abs().round();
-      if (d < 10) {
-        diffText = 'Beide Quellen zeigen ein aehnliches Propaganda-Niveau '
-            '(Differenz $d Punkte).';
-      } else {
-        final higher = sa > sb ? 'Quelle A' : 'Quelle B';
-        diffText = '$higher weist deutlich mehr Propaganda-Merkmale auf '
-            '(Differenz $d Punkte).';
-      }
-    }
-
     return WBScaffold(
       world: WBWorld.materie,
       backgroundColor: const Color(0xFF070808),
-      appBar: WBGlassAppBar(
-        world: WBWorld.materie,
-        titleWidget: Row(children: [
-          const Icon(Icons.compare_rounded, color: Color(0xFFEB6965), size: 22),
-          const SizedBox(width: 8),
-          const Text('Propaganda-Vergleich',
-              style: TextStyle(color: _kText, fontWeight: FontWeight.bold)),
-        ]),
-      ),
-      body: SingleChildScrollView(
+      appBar: WBGlassAppBar(world: WBWorld.materie, title: 'Texte vergleichen'),
+      body: ListView(
         padding: const EdgeInsets.all(16),
-        child:
-            Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+        children: [
           _card(Column(children: [
-            _input(_aCtrl, 'Quelle A'),
+            _field(_a, 'Erster Text'),
             const SizedBox(height: 12),
-            _input(_bCtrl, 'Quelle B'),
-            const SizedBox(height: 12),
+            _field(_b, 'Zweiter Text (freiwillig)'),
+            const SizedBox(height: 14),
             SizedBox(
               width: double.infinity,
-              child: ElevatedButton.icon(
-                onPressed: _loading ? null : _compare,
-                icon: _loading
-                    ? const SizedBox(
-                        width: 16,
-                        height: 16,
-                        child: CircularProgressIndicator(
-                            strokeWidth: 2, color: Colors.white))
-                    : const Icon(Icons.compare_arrows_rounded, size: 18),
-                label:
-                    Text(_loading ? 'Analysiere ...' : 'Quellen vergleichen'),
+              child: ElevatedButton(
+                onPressed: _loading ? null : _run,
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: _kAccent,
+                  backgroundColor: _accent,
                   foregroundColor: Colors.white,
-                  padding: const EdgeInsets.symmetric(vertical: 14),
+                  minimumSize: const Size(0, 50),
                   shape: WBSlabShape(borderRadius: BorderRadius.circular(8)),
                 ),
+                child: Text(_loading ? 'Wird gelesen …' : 'Auswerten'),
               ),
             ),
           ])),
-          const OsintSourceBanner(
-            source: 'Zwei Texte zum selben Thema werden durch dieselbe '
-                'KI-Analyse geschickt und gegenuebergestellt. Ergebnis ist '
-                'eine Einschaetzung, kein Urteil.',
-            accent: _kAccent,
-          ),
           if (_error != null)
-            _card(Row(children: [
-              const Icon(Icons.error_outline,
-                  color: Color(0xFFEB6965), size: 18),
-              const SizedBox(width: 8),
-              Expanded(
-                  child: Text(_error!,
-                      style: const TextStyle(
-                          color: Color(0xFFEB6965), fontSize: 13))),
-            ])),
-          if (ready) ...[
-            if (diffText != null)
-              _card(Row(children: [
-                const Icon(Icons.insights_rounded,
-                    color: Color(0xFFEB6965), size: 18),
-                const SizedBox(width: 8),
-                Expanded(
-                    child: Text(diffText,
-                        style: const TextStyle(
-                            color: _kText, fontSize: 13, height: 1.4))),
-              ])),
-            _sourcePanel('Quelle A', _a),
-            const SizedBox(height: 10),
-            _sourcePanel('Quelle B', _b),
-          ],
-        ]),
+            _card(Text(_error!,
+                style: const TextStyle(color: Color(0xFFFFB4A9), fontSize: 15))),
+          if (_difference.isNotEmpty && _results.length == 2)
+            _card(Text(_difference,
+                style:
+                    const TextStyle(color: _ink, fontSize: 15, height: 1.45))),
+          for (var i = 0; i < _results.length; i++)
+            _result(i == 0 ? 'Erster Text' : 'Zweiter Text', _results[i]),
+          const Text(
+            'Die Texte werden zum Auswerten an eine KI geschickt. Sie kann sich '
+            'irren. Gezeigt werden nur Stellen, die wirklich im Text stehen.',
+            style: TextStyle(color: _inkSoft, fontSize: 13, height: 1.4),
+          ),
+        ],
       ),
     );
   }

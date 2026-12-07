@@ -38,11 +38,11 @@ class LobbyingCard extends StatelessWidget {
               const Icon(Icons.attach_money, color: _accent, size: 18),
               const SizedBox(width: 8),
               const Text(
-                'LOBBYING · BUNDESTAG',
+                'Lobbying · Bundestag',
                 style: TextStyle(
                   color: Colors.white70,
                   fontSize: 11,
-                  letterSpacing: 2,
+                  letterSpacing: 0,
                   fontWeight: FontWeight.bold,
                 ),
               ),

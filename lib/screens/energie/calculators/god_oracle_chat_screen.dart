@@ -335,12 +335,12 @@ class _GodOracleChatScreenState extends State<GodOracleChatScreen> {
                   shaderCallback: (r) => const LinearGradient(
                     colors: [Color(0xFFFFD54F), Color(0xFFAB47BC)],
                   ).createShader(r),
-                  child: Text(g.name.toUpperCase(),
+                  child: Text(g.name,
                       style: const TextStyle(
                         color: Colors.white,
                         fontSize: 28,
                         fontWeight: FontWeight.w900,
-                        letterSpacing: 4,
+                        letterSpacing: 0,
                       )),
                 ),
               ),
@@ -355,11 +355,11 @@ class _GodOracleChatScreenState extends State<GodOracleChatScreen> {
               if (extra != null) ...[
                 _profileChips(extra),
                 const SizedBox(height: 20),
-                _section('📜 MYTHOS', extra.mythos),
+                _section('Mythos', extra.mythos),
                 const SizedBox(height: 16),
-                _section('🕯️ RITUAL', extra.ritual),
+                _section('Ritual', extra.ritual),
                 const SizedBox(height: 16),
-                _section('🎁 KLASSISCHE GABEN', extra.offering),
+                _section('Klassische Gaben', extra.offering),
               ] else
                 const Center(
                   child: Padding(
@@ -379,9 +379,9 @@ class _GodOracleChatScreenState extends State<GodOracleChatScreen> {
                     setState(() => _selected = g);
                   },
                   icon: const Icon(Icons.forum),
-                  label: const Text('MIT DIESER GOTTHEIT SPRECHEN',
+                  label: const Text('Mit dieser Gottheit sprechen',
                       style: TextStyle(
-                          fontWeight: FontWeight.bold, letterSpacing: 1.5)),
+                          fontWeight: FontWeight.bold, letterSpacing: 0)),
                   style: ElevatedButton.styleFrom(
                     backgroundColor: _accent,
                     foregroundColor: Colors.white,
@@ -441,7 +441,7 @@ class _GodOracleChatScreenState extends State<GodOracleChatScreen> {
               style: const TextStyle(
                   color: Color(0xFFFFD54F),
                   fontSize: 10,
-                  letterSpacing: 2.5,
+                  letterSpacing: 0,
                   fontWeight: FontWeight.bold)),
           const SizedBox(height: 8),
           Text(body,

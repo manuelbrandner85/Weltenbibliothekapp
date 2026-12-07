@@ -57,7 +57,7 @@ class _MessageEditWidgetState extends State<MessageEditWidget> {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(
-            content: Text('✅ Nachricht aktualisiert'),
+            content: Text('Nachricht aktualisiert'),
             backgroundColor: Colors.green,
             duration: Duration(seconds: 2),
           ),
@@ -68,7 +68,7 @@ class _MessageEditWidgetState extends State<MessageEditWidget> {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content:
-                Text('❌ Etwas ist schiefgelaufen. Bitte erneut versuchen.'),
+                Text('Etwas ist schiefgelaufen. Bitte erneut versuchen.'),
             backgroundColor: Colors.red,
           ),
         );

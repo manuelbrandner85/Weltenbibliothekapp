@@ -17,7 +17,7 @@ class _AuraColorReaderScreenState extends State<AuraColorReaderScreen> {
       backgroundColor: Color(0xFF0A0A0A),
       appBar: WBGlassAppBar(
         world: WBWorld.energie,
-        title: '🌈 Aura-Farben Reader',
+        title: 'Aura-Farben Reader',
       ),
       body: Container(
         decoration: WBBoxDecoration(
@@ -60,7 +60,7 @@ class _AuraColorReaderScreenState extends State<AuraColorReaderScreen> {
                 ),
               ),
               child: Text(
-                'ANALYSE STARTEN',
+                'Analyse starten',
                 style: TextStyle(
                   fontSize: 18,
                   fontWeight: FontWeight.bold,

@@ -112,7 +112,7 @@ class _MaterieWorldScreenState extends ConsumerState<MaterieWorldScreen>
             style: GoogleFonts.inter(
               fontWeight: FontWeight.w300,
               fontSize: 18,
-              letterSpacing: 4.0,
+              letterSpacing: 0,
               color: Colors.white,
             ),
           ),
@@ -372,7 +372,7 @@ class _DebugAdminBadge extends StatelessWidget {
         showDialog(
           context: context,
           builder: (context) => WBAlertDialog(
-            title: const Text('🐛 ADMIN STATUS'),
+            title: const Text('Admin Status'),
             content: Column(
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.start,

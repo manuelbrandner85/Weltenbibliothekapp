@@ -282,12 +282,12 @@ class _VorhangCommunityTabState extends State<VorhangCommunityTab> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           const Text(
-            'VORHANG COMMUNITY',
+            'Vorhang Community',
             style: TextStyle(
               color: _gold,
               fontSize: 18,
               fontWeight: FontWeight.bold,
-              letterSpacing: 3,
+              letterSpacing: 0,
             ),
           ),
           const SizedBox(height: 4),

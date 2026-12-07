@@ -55,7 +55,7 @@ const List<VorhangModulTab> kVorhangModulTabs = [
     branches: [
       VorhangModulBranch(
         title: 'Machtpsychologie',
-        subtitle: 'Wie Einfluss und Autoritaet wirklich entstehen.',
+        subtitle: 'Wie Einfluss und Autorität wirklich entstehen.',
         icon: Icons.psychology,
       ),
       VorhangModulBranch(
@@ -70,12 +70,12 @@ const List<VorhangModulTab> kVorhangModulTabs = [
     icon: Icons.handshake_outlined,
     branches: [
       VorhangModulBranch(
-        title: 'Verhandlung & Ueberzeugung',
+        title: 'Verhandlung & Überzeugung',
         subtitle: 'Argumente, die tragen - ohne Druck.',
         icon: Icons.handshake,
       ),
       VorhangModulBranch(
-        title: 'Koerpersprache & Nonverbales',
+        title: 'Körpersprache & Nonverbales',
         subtitle: 'Was Haltung, Blick und Stimme verraten.',
         icon: Icons.accessibility_new,
       ),
@@ -87,7 +87,7 @@ const List<VorhangModulTab> kVorhangModulTabs = [
     branches: [
       VorhangModulBranch(
         title: 'Strategisches Denken',
-        subtitle: 'Mehrere Zuege vorausplanen.',
+        subtitle: 'Mehrere Züge vorausplanen.',
         icon: Icons.military_tech,
       ),
       VorhangModulBranch(
@@ -128,12 +128,12 @@ class VorhangModulScreen extends StatelessWidget {
             elevation: 0,
             iconTheme: const IconThemeData(color: _gold),
             title: Text(
-              'VORHANG MODULE',
+              'Vorhang Module',
               style: TextStyle(
                 color: _gold,
                 fontWeight: FontWeight.w300,
                 fontSize: context.rf(18),
-                letterSpacing: 3.0,
+                letterSpacing: 0,
               ),
             ),
             bottom: TabBar(

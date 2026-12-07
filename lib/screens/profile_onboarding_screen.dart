@@ -173,7 +173,7 @@ class _ProfileOnboardingScreenState extends State<ProfileOnboardingScreen> {
             fontSize: 32,
             fontWeight: FontWeight.bold,
             color: Colors.white,
-            letterSpacing: 2,
+            letterSpacing: 0,
           ),
           textAlign: TextAlign.center,
         ),
@@ -240,7 +240,7 @@ class _ProfileOnboardingScreenState extends State<ProfileOnboardingScreen> {
           ),
           const SizedBox(height: 12),
           Text(
-            '🔒 Alle Daten bleiben lokal auf deinem Gerät gespeichert.',
+            'Alle Daten bleiben lokal auf deinem Gerät gespeichert.',
             style: TextStyle(
               fontSize: 12,
               color: Colors.white.withValues(alpha: 0.6),
@@ -355,7 +355,7 @@ class _ProfileOnboardingScreenState extends State<ProfileOnboardingScreen> {
               const SizedBox(width: 6),
               Expanded(
                 child: Text(
-                  'Benutzername automatisch erkannt und uebernommen.',
+                  'Benutzername automatisch erkannt und übernommen.',
                   style: TextStyle(
                       color: Colors.purpleAccent.withValues(alpha: 0.9),
                       fontSize: 11),
@@ -522,7 +522,7 @@ class _ProfileOnboardingScreenState extends State<ProfileOnboardingScreen> {
             if (mounted) {
               ScaffoldMessenger.of(context).showSnackBar(
                 const SnackBar(
-                  content: Text('⚠️ Mindestalter: 13 Jahre'),
+                  content: Text('Mindestalter: 13 Jahre'),
                   backgroundColor: Colors.red,
                 ),
               );
@@ -534,7 +534,7 @@ class _ProfileOnboardingScreenState extends State<ProfileOnboardingScreen> {
             if (mounted) {
               ScaffoldMessenger.of(context).showSnackBar(
                 const SnackBar(
-                  content: Text('⚠️ Maximales Alter: 120 Jahre'),
+                  content: Text('Maximales Alter: 120 Jahre'),
                   backgroundColor: Colors.red,
                 ),
               );
@@ -672,10 +672,10 @@ class _ProfileOnboardingScreenState extends State<ProfileOnboardingScreen> {
             const Text('Konto gesperrt', style: TextStyle(color: Colors.white)),
         content: Text(
           alreadyRequested
-              ? 'Dieses Konto wurde geloescht. Dein Reaktivierungs-Antrag '
+              ? 'Dieses Konto wurde gelöscht. Dein Reaktivierungs-Antrag '
                   'liegt bereits einem Admin vor.'
-              : 'Dieses Konto wurde geloescht. Eine Neuanmeldung mit diesen '
-                  'Daten ist gesperrt. Moechtest du eine Freischaltung '
+              : 'Dieses Konto wurde gelöscht. Eine Neuanmeldung mit diesen '
+                  'Daten ist gesperrt. Möchtest du eine Freischaltung '
                   'beantragen?',
           style: const TextStyle(color: Colors.white70),
         ),
@@ -703,7 +703,7 @@ class _ProfileOnboardingScreenState extends State<ProfileOnboardingScreen> {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(SnackBar(
           content: Text(sent
-              ? 'Antrag gesendet. Ein Admin prueft deine Freischaltung.'
+              ? 'Antrag gesendet. Ein Admin prüft deine Freischaltung.'
               : 'Antrag konnte nicht gesendet werden.'),
         ));
       }
@@ -741,7 +741,7 @@ class _ProfileOnboardingScreenState extends State<ProfileOnboardingScreen> {
       if (age < 13) {
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(
-            content: Text('⚠️ Mindestalter: 13 Jahre'),
+            content: Text('Mindestalter: 13 Jahre'),
             backgroundColor: Colors.red,
           ),
         );
@@ -751,7 +751,7 @@ class _ProfileOnboardingScreenState extends State<ProfileOnboardingScreen> {
       if (age > 120) {
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(
-            content: Text('⚠️ Maximales Alter: 120 Jahre'),
+            content: Text('Maximales Alter: 120 Jahre'),
             backgroundColor: Colors.red,
           ),
         );
@@ -879,7 +879,7 @@ class _ProfileOnboardingScreenState extends State<ProfileOnboardingScreen> {
               'Dein Profil konnte gerade nicht in der Datenbank gespeichert '
               'werden (Internetverbindung?). Es wurde nur lokal abgelegt.\n\n'
               'Bitte erneut versuchen, damit dein Profil dauerhaft gesichert '
-              'und auf anderen Geraeten abrufbar ist.',
+              'und auf anderen Geräten abrufbar ist.',
               style: TextStyle(color: Colors.white70),
             ),
             actions: [

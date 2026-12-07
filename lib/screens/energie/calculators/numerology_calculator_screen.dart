@@ -154,11 +154,11 @@ class _NumerologyCalculatorScreenState extends State<NumerologyCalculatorScreen>
             stops: [0.0, 0.55, 1.0],
           ).createShader(rect),
           child: Text(
-            'NUMEROLOGIE',
+            'Numerologie',
             style: GoogleFonts.inter(
               fontSize: 17,
               fontWeight: FontWeight.w300,
-              letterSpacing: 6.0,
+              letterSpacing: 0,
               color: Colors.white,
             ),
           ),
@@ -180,16 +180,16 @@ class _NumerologyCalculatorScreenState extends State<NumerologyCalculatorScreen>
                   labelStyle: const TextStyle(
                     fontSize: 11.5,
                     fontWeight: FontWeight.w700,
-                    letterSpacing: 1.8,
+                    letterSpacing: 0,
                   ),
                   tabs: const [
-                    Tab(text: 'KERN'),
-                    Tab(text: 'ZEIT'),
-                    Tab(text: 'REISE'),
-                    Tab(text: 'ZYKLEN'),
-                    Tab(text: 'SPEZIAL'),
-                    Tab(text: 'PARTNER'),
-                    Tab(text: 'KOSMOS'),
+                    Tab(text: 'Kern'),
+                    Tab(text: 'Zeit'),
+                    Tab(text: 'Reise'),
+                    Tab(text: 'Zyklen'),
+                    Tab(text: 'Spezial'),
+                    Tab(text: 'Partner'),
+                    Tab(text: 'Kosmos'),
                   ],
                 ),
               ),
@@ -740,7 +740,7 @@ class _NumerologyCalculatorScreenState extends State<NumerologyCalculatorScreen>
         return '$name, du trägst die kraftvollste Meisterzahl in dir -- die 11, '
             'die Zahl des spirituellen Boten. Sie macht dich hochsensibel, '
             'feinfühlig, oft hellsichtig oder hellfühlig. Dinge, die andere '
-            'erst spueren, wenn sie längst passiert sind, kommen bei dir '
+            'erst spüren, wenn sie längst passiert sind, kommen bei dir '
             'früher an. Das ist Geschenk und Bürde zugleich.\n\n'
             'WAS DIE 11 VON DIR WILL:\n'
             '• Lerne, deine Intuition als zuverlässigen Kompass anzunehmen -- '
@@ -768,7 +768,7 @@ class _NumerologyCalculatorScreenState extends State<NumerologyCalculatorScreen>
             'HERAUSFORDERUNG: Die schiere Last der eigenen Möglichkeiten kann '
             'lähmen. Viele 22er lassen die volle Kraft ungenutzt, weil sie sich '
             'sagen "so groß darf ich nicht denken". Doch: Genau dafür bist '
-            'du hier. Dein Werk wird Generationen ueberdauern.';
+            'du hier. Dein Werk wird Generationen überdauern.';
       case 33:
         return '$name, du trägst die seltenste und höchste Meisterzahl -- die '
             '33, die Zahl des Christusbewusstseins. In klassischer Numerologie '
@@ -885,7 +885,7 @@ class _NumerologyCalculatorScreenState extends State<NumerologyCalculatorScreen>
         return 'Du bringst bereits viele Lektionen aus früheren Erfahrungen mit. '
             'Diese Herausforderung ist die Aufgabe, die anderen Lektionen klug '
             'zu integrieren -- ohne Stolz, ohne falsche Bescheidenheit. Du '
-            'wirst gepruefe: "Kannst du dein Wissen leise teilen?"';
+            'wirst geprüfe: "Kannst du dein Wissen leise teilen?"';
       case 1:
         return 'Lerne, ALLEINE zu stehen. Das heißt nicht einsam, sondern '
             'unabhängig. Es wird Momente geben, in denen niemand dir Antworten '
@@ -1706,7 +1706,7 @@ class _FormattedNumerologyText extends StatelessWidget {
                 color: accent,
                 fontSize: baseFontSize - 2.5,
                 fontWeight: FontWeight.w900,
-                letterSpacing: 1.4,
+                letterSpacing: 0,
               ),
             ),
           ),
@@ -1740,12 +1740,12 @@ class _FormattedNumerologyText extends StatelessWidget {
                   Icon(Icons.help_outline_rounded,
                       color: Color(0xFFFFD54F), size: 14),
                   SizedBox(width: 6),
-                  Text('DEINE FRAGE',
+                  Text('Deine Frage',
                       style: TextStyle(
                           color: Color(0xFFFFD54F),
                           fontSize: 10,
                           fontWeight: FontWeight.w900,
-                          letterSpacing: 1.5)),
+                          letterSpacing: 0)),
                 ]),
                 const SizedBox(height: 6),
                 Text(body,
@@ -1787,12 +1787,12 @@ class _FormattedNumerologyText extends StatelessWidget {
                   Icon(Icons.warning_amber_rounded,
                       color: Colors.orangeAccent, size: 14),
                   SizedBox(width: 6),
-                  Text('HERAUSFORDERUNG',
+                  Text('Herausforderung',
                       style: TextStyle(
                           color: Colors.orangeAccent,
                           fontSize: 10,
                           fontWeight: FontWeight.w900,
-                          letterSpacing: 1.5)),
+                          letterSpacing: 0)),
                 ]),
                 const SizedBox(height: 6),
                 Text(body,

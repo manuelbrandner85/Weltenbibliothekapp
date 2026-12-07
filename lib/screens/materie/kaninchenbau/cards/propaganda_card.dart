@@ -36,11 +36,11 @@ class PropagandaCard extends StatelessWidget {
               const Icon(Icons.psychology, color: Color(0xFFBF73CC), size: 18),
               const SizedBox(width: 8),
               const Text(
-                'PROPAGANDA-LINSEN',
+                'Propaganda-Linsen',
                 style: TextStyle(
                   color: Colors.white70,
                   fontSize: 11,
-                  letterSpacing: 2,
+                  letterSpacing: 0,
                   fontWeight: FontWeight.bold,
                 ),
               ),
@@ -58,7 +58,7 @@ class PropagandaCard extends StatelessWidget {
                     color: const Color(0xFFBF73CC),
                     fontSize: 9,
                     fontWeight: FontWeight.w900,
-                    letterSpacing: 1.2,
+                    letterSpacing: 0,
                   ),
                 ),
               ),
@@ -177,7 +177,7 @@ class PropagandaCard extends StatelessWidget {
                         style: const TextStyle(
                           color: Color(0xFFBF73CC),
                           fontSize: 10,
-                          letterSpacing: 1.5,
+                          letterSpacing: 0,
                           fontWeight: FontWeight.w800,
                         ),
                       ),

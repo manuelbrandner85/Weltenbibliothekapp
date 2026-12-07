@@ -694,7 +694,7 @@ Entwickelt von Stephen LaBerge
 # Reiki - Die Kraft der Hände
 
 ## Was ist Reiki?
-**Reiki** (japanisch fuer "universelle Lebensenergie") ist eine japanische Heilmethode, entwickelt von **Mikao Usui** (1865-1926), bei der durch Handauflegen Lebensenergie uebertragen wird.
+**Reiki** (japanisch für "universelle Lebensenergie") ist eine japanische Heilmethode, entwickelt von **Mikao Usui** (1865-1926), bei der durch Handauflegen Lebensenergie übertragen wird.
 
 ## Die Geschichte
 
@@ -733,13 +733,13 @@ Usui's **Lebensregeln (Gokai):**
 - **Fähigkeit:** Fernheilung, Mental-/Emotionalheilung
 - **Symbole:**
   1. **Cho Ku Rei** - Kraftsymbol (Aktiviert die Energie)
-  2. **Sei He Ki** - Symbol fuer Mental- und Emotionalheilung
-  3. **Hon Sha Ze Sho Nen** - Symbol fuer Fernheilung
+  2. **Sei He Ki** - Symbol für Mental- und Emotionalheilung
+  3. **Hon Sha Ze Sho Nen** - Symbol für Fernheilung
 
 ### 3. Grad (Meister-Grad)
 - **Voraussetzung:** Jahrelange Praxis
 - **Inhalt:** Meistersymbol
-- **Faehigkeit:** Andere einweihen (Lehrer werden)
+- **Fähigkeit:** Andere einweihen (Lehrer werden)
 - **Symbol:** **Dai Ko Myo** - Symbol des Grossen Lichts
 
 ## Handpositionen

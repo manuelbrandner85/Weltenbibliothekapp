@@ -119,7 +119,7 @@ class _TodayForYouPanelState extends State<TodayForYouPanel> {
       for (final e in liveEntries)
         _TodayCard(
           world: _worlds[e.key],
-          eyebrow: 'LIVE JETZT',
+          eyebrow: 'Live jetzt',
           emoji: '🔴',
           title: '${e.value} ${e.value == 1 ? 'Person' : 'Personen'} live',
           subtitle: 'Sprachraum in ${_worldNames[e.key]}',
@@ -128,7 +128,7 @@ class _TodayForYouPanelState extends State<TodayForYouPanel> {
         ),
       _TodayCard(
         world: _worlds[featureIdx],
-        eyebrow: 'HEUTE IN ${_worldNames[featureIdx].toUpperCase()}',
+        eyebrow: 'Heute in ${_worldNames[featureIdx].toUpperCase()}',
         emoji: _featureEmojis[featureIdx],
         title: _featureTitles[featureIdx],
         subtitle: _featureSubtitles[featureIdx],
@@ -136,7 +136,7 @@ class _TodayForYouPanelState extends State<TodayForYouPanel> {
       ),
       _TodayCard(
         world: WBWorld.energie,
-        eyebrow: 'MOND',
+        eyebrow: 'Mond',
         emoji: _moon.phaseEmoji,
         title: _moon.phaseLabel,
         subtitle:
@@ -145,7 +145,7 @@ class _TodayForYouPanelState extends State<TodayForYouPanel> {
       ),
       _TodayCard(
         world: WBWorld.ursprung,
-        eyebrow: 'IMPULS DES TAGES',
+        eyebrow: 'Impuls des Tages',
         emoji: '✨',
         title: _mantra?.text ?? 'Atme tief ein. Du bist genau hier richtig.',
         subtitle: _mantra?.author ?? _mantra?.tradition,
@@ -265,7 +265,7 @@ class _TodayCard extends StatelessWidget {
                       style: GoogleFonts.inter(
                         fontSize: 10,
                         fontWeight: FontWeight.w800,
-                        letterSpacing: 1.6,
+                        letterSpacing: 0,
                         color: pulse ? WBSemantic.error : p.label,
                       ),
                     ),

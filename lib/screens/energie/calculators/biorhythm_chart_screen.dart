@@ -227,12 +227,12 @@ class _BiorhythmChartScreenState extends State<BiorhythmChartScreen>
               const LinearGradient(colors: [_gold, _primary, _accent])
                   .createShader(r),
           child: const Text(
-            'BIORHYTHMUS',
+            'Biorhythmus',
             style: TextStyle(
               color: Colors.white,
               fontSize: 14,
               fontWeight: FontWeight.w900,
-              letterSpacing: 3,
+              letterSpacing: 0,
             ),
           ),
         ),
@@ -306,11 +306,11 @@ class _BiorhythmChartScreenState extends State<BiorhythmChartScreen>
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       const Text(
-                        'GEBURTSDATUM',
+                        'Geburtsdatum',
                         style: TextStyle(
                           color: _gold,
                           fontSize: 9,
-                          letterSpacing: 2,
+                          letterSpacing: 0,
                           fontWeight: FontWeight.w700,
                         ),
                       ),
@@ -372,7 +372,7 @@ class _BiorhythmChartScreenState extends State<BiorhythmChartScreen>
                     style: const TextStyle(
                       color: _gold,
                       fontSize: 10,
-                      letterSpacing: 3,
+                      letterSpacing: 0,
                       fontWeight: FontWeight.w700,
                     ),
                   ),
@@ -711,11 +711,11 @@ class _BiorhythmChartScreenState extends State<BiorhythmChartScreen>
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               const Text(
-                'KRITISCHE TAGE · NÄCHSTE 30 TAGE',
+                'Kritische Tage · Nächste 30 Tage',
                 style: TextStyle(
                   color: _gold,
                   fontSize: 10,
-                  letterSpacing: 2,
+                  letterSpacing: 0,
                   fontWeight: FontWeight.w700,
                 ),
               ),

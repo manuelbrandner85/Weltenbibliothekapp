@@ -121,11 +121,11 @@ class _DeepResearchCardState extends State<DeepResearchCard> {
                   color: Color(0xFF9D7FD1), size: 18),
               const SizedBox(width: 8),
               const Text(
-                'TIEFEN-RECHERCHE',
+                'Tiefen-Recherche',
                 style: TextStyle(
                   color: Colors.white70,
                   fontSize: 11,
-                  letterSpacing: 2,
+                  letterSpacing: 0,
                   fontWeight: FontWeight.bold,
                 ),
               ),

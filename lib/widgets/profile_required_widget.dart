@@ -84,7 +84,7 @@ class ProfileRequiredWidget extends StatelessWidget {
             const SizedBox(height: 10),
             Text(
               'Lege dein allgemeines Profil mit Geburtsdaten an -- es gilt '
-              'fuer alle Welten und Tools (Numerologie, Astrologie, '
+              'für alle Welten und Tools (Numerologie, Astrologie, '
               'Spirit-Tools, Kristalle, Mantras).',
               style: TextStyle(
                 fontSize: 14,

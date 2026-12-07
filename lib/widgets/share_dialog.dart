@@ -119,7 +119,7 @@ class ShareDialog extends StatelessWidget {
       child: Column(
         children: [
           const Text(
-            '📱 QR-Code scannen',
+            'QR-Code scannen',
             style: TextStyle(
               color: Colors.white,
               fontSize: 18,
@@ -176,7 +176,7 @@ class ShareDialog extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           const Text(
-            '🔗 Direkter Link',
+            'Direkter Link',
             style: TextStyle(
               color: Colors.white,
               fontSize: 16,
@@ -235,7 +235,7 @@ class ShareDialog extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         const Text(
-          '📲 Plattformen',
+          'Plattformen',
           style: TextStyle(
             color: Colors.white,
             fontSize: 18,
@@ -372,7 +372,7 @@ class ShareDialog extends StatelessWidget {
     if (context.mounted) {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
-          content: Text('✅ Link kopiert!'),
+          content: Text('Link kopiert!'),
           duration: Duration(seconds: 2),
           backgroundColor: Colors.green,
         ),
@@ -516,7 +516,7 @@ class ShareDialog extends StatelessWidget {
   void _showErrorSnackbar(BuildContext context, String message) {
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
-        content: Text('❌ $message'),
+        content: Text('$message'),
         duration: const Duration(seconds: 2),
         backgroundColor: Colors.red,
       ),

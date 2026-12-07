@@ -76,7 +76,7 @@ class _VorhangLiveChatScreenState extends State<VorhangLiveChatScreen> {
     },
     'prophezeiungen': {
       'name': '📜 Prophezeiungen & Träume',
-      'description': 'Alte Prophezeiungen, Traumdeutung und Visionaeres',
+      'description': 'Alte Prophezeiungen, Traumdeutung und Visionäres',
       'icon': '📜',
     },
     'spiegel': {

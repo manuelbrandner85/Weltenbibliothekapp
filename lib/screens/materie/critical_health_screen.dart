@@ -911,12 +911,12 @@ class _RetractedPaperCard extends StatelessWidget {
                       borderRadius: BorderRadius.circular(5),
                     ),
                     child: const Text(
-                      'ZURÜCKGEZOGEN',
+                      'Zurückgezogen',
                       style: TextStyle(
                         color: Colors.white,
                         fontSize: 9,
                         fontWeight: FontWeight.bold,
-                        letterSpacing: 0.8,
+                        letterSpacing: 0,
                       ),
                     ),
                   ),

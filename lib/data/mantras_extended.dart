@@ -297,7 +297,7 @@ List<MantraEntry> mantrasForSituation(String s) =>
 // Bereich M6: Anfaenger-Plan, leichte Steigerung.
 const List<Map<String, String>> mantraJourney21Days = [
   {'day': '1', 'mantra': 'om', 'focus': 'Erste Berührung', 'reps': '9'},
-  {'day': '2', 'mantra': 'om', 'focus': 'Atem spueren', 'reps': '9'},
+  {'day': '2', 'mantra': 'om', 'focus': 'Atem spüren', 'reps': '9'},
   {'day': '3', 'mantra': 'soham', 'focus': 'Atem als Mantra', 'reps': '27'},
   {'day': '4', 'mantra': 'soham', 'focus': 'Beim Einschlafen', 'reps': '27'},
   {'day': '5', 'mantra': 'shanti', 'focus': 'Frieden-Schluss', 'reps': '9'},

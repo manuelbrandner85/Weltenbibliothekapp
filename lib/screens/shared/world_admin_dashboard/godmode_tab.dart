@@ -152,7 +152,7 @@ class _GodModeTabState extends State<_GodModeTab>
         },
       );
       if (!_speechReady) {
-        _snack('Mikrofon nicht verfuegbar oder Berechtigung fehlt.',
+        _snack('Mikrofon nicht verfügbar oder Berechtigung fehlt.',
             color: Colors.orange);
         return;
       }
@@ -395,7 +395,7 @@ class _GodModeTabState extends State<_GodModeTab>
       _suggesting = false;
     });
     if (res.suggestions.isEmpty) {
-      _snack('Keine Vorschlaege -- spaeter erneut versuchen',
+      _snack('Keine Vorschläge -- später erneut versuchen',
           color: Colors.orange);
     }
     if (res.learnedTopics.isNotEmpty) _loadTopics();
@@ -584,7 +584,7 @@ class _GodModeTabState extends State<_GodModeTab>
       child: FilledButton.icon(
         onPressed: _submitting ? null : _buildSelected,
         icon: const Icon(Icons.playlist_add_check_rounded, size: 16),
-        label: Text('${_selectedTitles.length} ausgewaehlte bauen lassen'),
+        label: Text('${_selectedTitles.length} ausgewählte bauen lassen'),
         style: FilledButton.styleFrom(
           backgroundColor: _a.withValues(alpha: 0.3),
           foregroundColor: _ab,
@@ -617,7 +617,7 @@ class _GodModeTabState extends State<_GodModeTab>
       _submitting = false;
       _selectedTitles.clear();
     });
-    _snack('$ok/${picked.length} Auftraege angelegt.',
+    _snack('$ok/${picked.length} Aufträge angelegt.',
         color: ok > 0 ? Colors.green.shade700 : Colors.red.shade700);
     if (ok > 0) {
       _loadRequests();
@@ -673,7 +673,7 @@ class _GodModeTabState extends State<_GodModeTab>
                   else
                     SelectableText(
                       (snap.data ?? '').isEmpty
-                          ? 'Kein Plan erhalten -- spaeter erneut.'
+                          ? 'Kein Plan erhalten -- später erneut.'
                           : snap.data!,
                       style: const TextStyle(
                           color: Colors.white70, fontSize: 13, height: 1.5),
@@ -1032,7 +1032,7 @@ class _GodModeTabState extends State<_GodModeTab>
                   else
                     SelectableText(
                       (snap.data ?? '').isEmpty
-                          ? 'Kein Plan erhalten -- spaeter erneut.'
+                          ? 'Kein Plan erhalten -- später erneut.'
                           : snap.data!,
                       style: const TextStyle(
                           color: Colors.white70, fontSize: 13, height: 1.5),
@@ -1077,7 +1077,7 @@ class _GodModeTabState extends State<_GodModeTab>
       context: ctx,
       builder: (dctx) => WBAlertDialog(
         backgroundColor: const Color(0xFF181512),
-        title: const Text('Aehnlicher Auftrag laeuft',
+        title: const Text('Ähnlicher Auftrag läuft',
             style: TextStyle(color: Colors.white, fontSize: 16)),
         content: Text(
           'Es gibt bereits einen offenen Auftrag:\n\n'
@@ -1196,7 +1196,7 @@ class _GodModeTabState extends State<_GodModeTab>
             onPressed: _clearChat,
             icon: const Icon(Icons.delete_outline_rounded, size: 15),
             label:
-                const Text('Verlauf loeschen', style: TextStyle(fontSize: 11)),
+                const Text('Verlauf löschen', style: TextStyle(fontSize: 11)),
             style: TextButton.styleFrom(foregroundColor: Colors.white38),
           ),
         ),
@@ -1224,8 +1224,8 @@ class _GodModeTabState extends State<_GodModeTab>
       children: [
         _infoBox(
           'Beschreib einfach was du brauchst -- wie ein Chat mit Claude. '
-          'Der Assistent stellt Rueckfragen, formuliert den Auftrag und fragt '
-          'dich um Bestaetigung. Erst wenn du "Ja" tippst, wird gebaut.',
+          'Der Assistent stellt Rückfragen, formuliert den Auftrag und fragt '
+          'dich um Bestätigung. Erst wenn du "Ja" tippst, wird gebaut.',
         ),
         const SizedBox(height: 18),
         Center(
@@ -1236,7 +1236,7 @@ class _GodModeTabState extends State<_GodModeTab>
         const Center(
           child: Text(
             'z.B. "Die Energie-Welt braucht einen Atem-Timer"\n'
-            'oder "Der Login haengt manchmal -- bitte pruefen"',
+            'oder "Der Login hängt manchmal -- bitte prüfen"',
             textAlign: TextAlign.center,
             style:
                 TextStyle(color: Colors.white38, fontSize: 12.5, height: 1.5),
@@ -1526,9 +1526,9 @@ class _GodModeTabState extends State<_GodModeTab>
       padding: const EdgeInsets.all(16),
       children: [
         _infoBox(
-          'Die KI analysiert die App und schlaegt konkrete Massnahmen vor -- '
+          'Die KI analysiert die App und schlägt konkrete Massnahmen vor -- '
           'jede markiert als Bug, Neuerung, Erweiterung, Verbesserung, Performance '
-          'oder UX, immer mit einer Begruendung WARUM.',
+          'oder UX, immer mit einer Begründung WARUM.',
         ),
         const SizedBox(height: 14),
         _buildAreaFilter(),
@@ -1571,7 +1571,7 @@ class _GodModeTabState extends State<_GodModeTab>
                     child: CircularProgressIndicator(strokeWidth: 2))
                 : Icon(Icons.auto_awesome_rounded, size: 18, color: _ab),
             label: Text(
-              _suggesting ? 'KI denkt nach ...' : 'Vorschlaege generieren',
+              _suggesting ? 'KI denkt nach ...' : 'Vorschläge generieren',
               style: TextStyle(color: _ab, fontSize: 13),
             ),
             style: OutlinedButton.styleFrom(
@@ -1600,7 +1600,7 @@ class _GodModeTabState extends State<_GodModeTab>
             padding: const EdgeInsets.symmetric(vertical: 28),
             child: Center(
               child: Text(
-                'Noch keine Vorschlaege -- oben "Generieren" tippen.',
+                'Noch keine Vorschläge -- oben "Generieren" tippen.',
                 style: TextStyle(color: Colors.white38, fontSize: 13),
               ),
             ),
@@ -1630,7 +1630,7 @@ class _GodModeTabState extends State<_GodModeTab>
     final color = ai ? Colors.tealAccent : Colors.orangeAccent;
     final label = ai
         ? 'KI aktiv ($_lastSource)'
-        : 'Standard-Vorschlaege (KI nicht erreichbar)';
+        : 'Standard-Vorschläge (KI nicht erreichbar)';
     return Row(children: [
       Icon(ai ? Icons.smart_toy_rounded : Icons.warning_amber_rounded,
           size: 14, color: color),
@@ -1693,7 +1693,7 @@ class _GodModeTabState extends State<_GodModeTab>
                 height: 14,
                 child: CircularProgressIndicator(strokeWidth: 2))
             : Icon(Icons.add_rounded, size: 16, color: _ab),
-        label: Text(_loadingMore ? 'Laedt ...' : 'Mehr laden',
+        label: Text(_loadingMore ? 'Lädt ...' : 'Mehr laden',
             style: TextStyle(color: _ab, fontSize: 12)),
       ),
     );
@@ -1975,8 +1975,8 @@ class _GodModeTabState extends State<_GodModeTab>
         padding: const EdgeInsets.all(16),
         children: [
           _infoBox(
-            'Die KI lernt mit der Zeit selbststaendig neue App-Bereiche und traegt '
-            'sie hier ein. Zu jedem Bereich bekommst du gezielte Vorschlaege '
+            'Die KI lernt mit der Zeit selbstständig neue App-Bereiche und trägt '
+            'sie hier ein. Zu jedem Bereich bekommst du gezielte Vorschläge '
             '(im KI-Ideen-Tab als Filter). Du kannst auch eigene Bereiche anlegen.',
           ),
           const SizedBox(height: 14),
@@ -2067,7 +2067,7 @@ class _GodModeTabState extends State<_GodModeTab>
           ]),
         ),
         IconButton(
-          tooltip: 'Vorschlaege zu diesem Bereich',
+          tooltip: 'Vorschläge zu diesem Bereich',
           icon: Icon(Icons.auto_awesome_rounded, size: 18, color: _ab),
           onPressed: () {
             setState(() => _suggestArea = t.label);
@@ -2171,7 +2171,7 @@ class _GodModeTabState extends State<_GodModeTab>
   Future<void> _mergeTopic(GodModeTopic t) async {
     final others = _topics.where((x) => x.slug != t.slug).toList();
     if (others.isEmpty) {
-      _snack('Kein anderer Bereich zum Zusammenfuehren vorhanden.');
+      _snack('Kein anderer Bereich zum Zusammenführen vorhanden.');
       return;
     }
     final target = await showModalBottomSheet<GodModeTopic>(
@@ -2184,7 +2184,7 @@ class _GodModeTabState extends State<_GodModeTab>
         child: Column(mainAxisSize: MainAxisSize.min, children: [
           Padding(
             padding: const EdgeInsets.all(14),
-            child: Text('"${t.label}" zusammenfuehren in ...',
+            child: Text('"${t.label}" zusammenführen in ...',
                 style: const TextStyle(color: Colors.white, fontSize: 14)),
           ),
           Flexible(
@@ -2208,8 +2208,8 @@ class _GodModeTabState extends State<_GodModeTab>
     if (!mounted) return;
     _snack(
         ok
-            ? '"${t.label}" -> "${target.label}" zusammengefuehrt.'
-            : 'Zusammenfuehren fehlgeschlagen.',
+            ? '"${t.label}" -> "${target.label}" zusammengeführt.'
+            : 'Zusammenführen fehlgeschlagen.',
         color: ok ? Colors.green.shade700 : Colors.red.shade700);
     if (ok) _loadTopics();
   }
@@ -2225,7 +2225,7 @@ class _GodModeTabState extends State<_GodModeTab>
           : _requests.isEmpty
               ? Center(
                   child: Text(
-                    'Noch keine Auftraege.',
+                    'Noch keine Aufträge.',
                     style: TextStyle(color: Colors.white38, fontSize: 13),
                   ),
                 )
@@ -2356,7 +2356,7 @@ class _GodModeTabState extends State<_GodModeTab>
           '${c.context.isNotEmpty ? 'Kontext: ${c.context}\n' : ''}'
           'Fehlertext: ${c.error}\n\n'
           'Bitte die Ursache finden und robust beheben (Null-Safety, Guard, '
-          'try/catch wo sinnvoll) und einen Test ergaenzen.',
+          'try/catch wo sinnvoll) und einen Test ergänzen.',
       source: 'manual',
     );
   }
@@ -2406,12 +2406,12 @@ class _GodModeTabState extends State<_GodModeTab>
                       fontWeight: FontWeight.w600)),
               if (gap) ...[
                 const SizedBox(width: 6),
-                _miniBadge('Luecke', Colors.amber.withValues(alpha: 0.5)),
+                _miniBadge('Lücke', Colors.amber.withValues(alpha: 0.5)),
               ],
             ]),
             const SizedBox(height: 2),
             Text(
-              '${a.screens} Screens  ·  ${a.requests} Auftraege',
+              '${a.screens} Screens  ·  ${a.requests} Aufträge',
               style: const TextStyle(color: Colors.white38, fontSize: 10.5),
             ),
           ]),
@@ -2529,7 +2529,7 @@ class _GodModeTabState extends State<_GodModeTab>
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         if (s.isNotEmpty)
           Text(
-            'Auftraege: ${s['total'] ?? 0}  ·  offen ${s['open'] ?? 0}  ·  '
+            'Aufträge: ${s['total'] ?? 0}  ·  offen ${s['open'] ?? 0}  ·  '
             'erledigt ${s['done'] ?? 0}  ·  fehlgeschlagen ${s['failed'] ?? 0}',
             style: const TextStyle(color: Colors.white70, fontSize: 12),
           ),
@@ -2732,7 +2732,7 @@ class _GodModeTabState extends State<_GodModeTab>
                   ]),
                   const SizedBox(height: 4),
                   const Text(
-                    'KI-Priorisierung der offenen Auftraege (Quick-Wins zuerst, Epics).',
+                    'KI-Priorisierung der offenen Aufträge (Quick-Wins zuerst, Epics).',
                     style: TextStyle(color: Colors.white38, fontSize: 11),
                   ),
                   const SizedBox(height: 14),
@@ -2745,7 +2745,7 @@ class _GodModeTabState extends State<_GodModeTab>
                     const Padding(
                       padding: EdgeInsets.symmetric(vertical: 30),
                       child: Text(
-                        'Keine offenen Auftraege fuer eine Roadmap (oder KI ausgelastet).',
+                        'Keine offenen Aufträge für eine Roadmap (oder KI ausgelastet).',
                         style: TextStyle(color: Colors.white54, fontSize: 13),
                       ),
                     )
@@ -2773,14 +2773,14 @@ class _GodModeTabState extends State<_GodModeTab>
       padding: const EdgeInsets.fromLTRB(12, 10, 12, 2),
       child: Row(children: [
         Text(
-          '${_requests.length} Auftraege',
+          '${_requests.length} Aufträge',
           style: const TextStyle(color: Colors.white38, fontSize: 11.5),
         ),
         const Spacer(),
         TextButton.icon(
           onPressed: _confirmClearDone,
           icon: const Icon(Icons.delete_sweep_outlined, size: 15),
-          label: const Text('Erledigte loeschen',
+          label: const Text('Erledigte löschen',
               style: TextStyle(fontSize: 11.5)),
           style: TextButton.styleFrom(
             foregroundColor: Colors.white38,
@@ -2796,10 +2796,10 @@ class _GodModeTabState extends State<_GodModeTab>
       context: context,
       builder: (_) => WBAlertDialog(
         backgroundColor: const Color(0xFF201B18),
-        title: const Text('Erledigte loeschen?',
+        title: const Text('Erledigte löschen?',
             style: TextStyle(color: Colors.white, fontSize: 15)),
         content: const Text(
-          'Alle gemergten, fehlgeschlagenen und abgelehnten Eintraege werden geloescht.',
+          'Alle gemergten, fehlgeschlagenen und abgelehnten Einträge werden gelöscht.',
           style: TextStyle(color: Colors.white60, fontSize: 13),
         ),
         actions: [
@@ -2808,7 +2808,7 @@ class _GodModeTabState extends State<_GodModeTab>
               child: const Text('Abbrechen')),
           TextButton(
               onPressed: () => Navigator.pop(context, true),
-              child: const Text('Loeschen',
+              child: const Text('Löschen',
                   style: TextStyle(color: Colors.redAccent))),
         ],
       ),
@@ -2823,7 +2823,7 @@ class _GodModeTabState extends State<_GodModeTab>
     for (final r in toDelete) {
       await GodModeService.deleteRequest(r.id);
     }
-    _snack('${toDelete.length} Eintraege geloescht.');
+    _snack('${toDelete.length} Einträge gelöscht.');
     _loadRequests();
   }
 
@@ -2832,7 +2832,7 @@ class _GodModeTabState extends State<_GodModeTab>
       context: context,
       builder: (_) => WBAlertDialog(
         backgroundColor: const Color(0xFF201B18),
-        title: const Text('Eintrag loeschen?',
+        title: const Text('Eintrag löschen?',
             style: TextStyle(color: Colors.white, fontSize: 15)),
         content: Text(r.title,
             style: const TextStyle(color: Colors.white60, fontSize: 13)),
@@ -2842,7 +2842,7 @@ class _GodModeTabState extends State<_GodModeTab>
               child: const Text('Abbrechen')),
           TextButton(
               onPressed: () => Navigator.pop(context, true),
-              child: const Text('Loeschen',
+              child: const Text('Löschen',
                   style: TextStyle(color: Colors.redAccent))),
         ],
       ),
@@ -2852,9 +2852,9 @@ class _GodModeTabState extends State<_GodModeTab>
     if (!mounted) return;
     if (deleted) {
       setState(() => _requests = _requests.where((x) => x.id != r.id).toList());
-      _snack('Eintrag geloescht.');
+      _snack('Eintrag gelöscht.');
     } else {
-      _snack('Loeschen fehlgeschlagen.', color: Colors.red.shade700);
+      _snack('Löschen fehlgeschlagen.', color: Colors.red.shade700);
     }
   }
 
@@ -2998,7 +2998,7 @@ class _GodModeTabState extends State<_GodModeTab>
               ),
             if (isFailed) const SizedBox(width: 6),
             IconButton(
-              tooltip: 'Loeschen',
+              tooltip: 'Löschen',
               icon: const Icon(Icons.delete_outline_rounded, size: 17),
               color: Colors.white24,
               onPressed: () => _deleteRequest(r),
@@ -3164,10 +3164,10 @@ class _GodModeTabState extends State<_GodModeTab>
             const SizedBox(height: 14),
             _infoBox(
               r.status == 'merged'
-                  ? 'Gemergt. Reine Dart/UI-Aenderungen kommen per OTA-Patch beim '
-                      'naechsten App-Start. Native Aenderungen brauchen eine neue APK.'
-                  : 'Nach dem Merge kommen Dart/UI-Aenderungen per OTA-Patch in die '
-                      'App; native Aenderungen erfordern eine neue APK (Release).',
+                  ? 'Gemergt. Reine Dart/UI-Änderungen kommen per OTA-Patch beim '
+                      'nächsten App-Start. Native Änderungen brauchen eine neue APK.'
+                  : 'Nach dem Merge kommen Dart/UI-Änderungen per OTA-Patch in die '
+                      'App; native Änderungen erfordern eine neue APK (Release).',
             ),
             const SizedBox(height: 16),
             Row(children: [
@@ -3213,7 +3213,7 @@ class _GodModeTabState extends State<_GodModeTab>
                     onPressed: () =>
                         _openUrl(r.prUrl ?? r.issueUrl ?? actionsUrl),
                     icon: const Icon(Icons.open_in_new_rounded, size: 15),
-                    label: const Text('Auf GitHub oeffnen'),
+                    label: const Text('Auf GitHub öffnen'),
                     style: OutlinedButton.styleFrom(
                       foregroundColor: _ab,
                       side: BorderSide(color: _a.withValues(alpha: 0.4)),
@@ -3305,7 +3305,7 @@ class _GodModeTabState extends State<_GodModeTab>
       case 'verify_gate_red':
         return 'CI rot -- Claude versucht automatisch zu fixen. Status aktualisiert sich.';
       case 'no_pr_created':
-        return 'Kein PR erstellt -- Auftrag bitte praeziser formulieren.';
+        return 'Kein PR erstellt -- Auftrag bitte präziser formulieren.';
       default:
         return 'Fehler: $raw';
     }

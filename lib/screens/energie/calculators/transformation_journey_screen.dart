@@ -137,7 +137,7 @@ class _TransformationJourneyScreenState
     if (!mounted) return;
     setState(() {});
     ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-      content: Text('🦋 Eintrag gespeichert · $_streak Tage in Folge'),
+      content: Text('Eintrag gespeichert · $_streak Tage in Folge'),
       backgroundColor: _primary,
     ));
   }
@@ -227,12 +227,12 @@ class _TransformationJourneyScreenState
           shaderCallback: (r) => const LinearGradient(
             colors: [_gold, _primary, _accent],
           ).createShader(r),
-          child: const Text('TRANSFORMATION',
+          child: const Text('Transformation',
               style: TextStyle(
                   color: Colors.white,
                   fontSize: 14,
                   fontWeight: FontWeight.w900,
-                  letterSpacing: 3)),
+                  letterSpacing: 0)),
         ),
       ),
       body: Stack(fit: StackFit.expand, children: [
@@ -326,11 +326,11 @@ class _TransformationJourneyScreenState
           ),
           child:
               Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            const Text('HEUTE · CHECK-IN',
+            const Text('Heute · Check-in',
                 style: TextStyle(
                     color: _gold,
                     fontSize: 10,
-                    letterSpacing: 3,
+                    letterSpacing: 0,
                     fontWeight: FontWeight.w700)),
             const SizedBox(height: 12),
             ..._dims.map((d) {
@@ -397,9 +397,9 @@ class _TransformationJourneyScreenState
               child: ElevatedButton.icon(
                 onPressed: _save,
                 icon: const Icon(Icons.save_rounded, size: 16),
-                label: const Text('CHECK-IN SPEICHERN',
+                label: const Text('Check-in speichern',
                     style: TextStyle(
-                        fontWeight: FontWeight.bold, letterSpacing: 1.5)),
+                        fontWeight: FontWeight.bold, letterSpacing: 0)),
                 style: ElevatedButton.styleFrom(
                   backgroundColor: _primary,
                   foregroundColor: Colors.white,
@@ -454,11 +454,11 @@ class _TransformationJourneyScreenState
             border: Border.all(color: Colors.white.withValues(alpha: 0.06)),
           ),
           child: Column(children: [
-            const Text('VERLAUF · LETZTE 30 TAGE',
+            const Text('Verlauf · Letzte 30 Tage',
                 style: TextStyle(
                     color: _gold,
                     fontSize: 10,
-                    letterSpacing: 2,
+                    letterSpacing: 0,
                     fontWeight: FontWeight.w700)),
             const SizedBox(height: 8),
             AspectRatio(
@@ -526,11 +526,11 @@ class _TransformationJourneyScreenState
           ),
           child:
               Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            const Text('KORRELATIONEN · 30 TAGE',
+            const Text('Korrelationen · 30 Tage',
                 style: TextStyle(
                     color: _gold,
                     fontSize: 10,
-                    letterSpacing: 2,
+                    letterSpacing: 0,
                     fontWeight: FontWeight.w700)),
             const SizedBox(height: 4),
             const Text(

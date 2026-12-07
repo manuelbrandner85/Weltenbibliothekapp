@@ -32,7 +32,7 @@ class _NotificationSettingsScreenState
       backgroundColor: const Color(0xFF070608),
       appBar: WBGlassAppBar(
         world: WBWorld.energie,
-        title: '🔔 Benachrichtigungen',
+        title: 'Benachrichtigungen',
       ),
       body: Container(
         decoration: WBBoxDecoration(
@@ -282,7 +282,7 @@ class _NotificationSettingsScreenState
     // Browser notification permission
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
-        content: Text('Benachrichtigungen aktiviert! 🔔'),
+        content: Text('Benachrichtigungen aktiviert!'),
         backgroundColor: Colors.green,
       ),
     );
@@ -301,7 +301,7 @@ class _NotificationSettingsScreenState
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   Text(
-                    '🕉️ Zeit für deine Praxis',
+                    'Zeit für deine Praxis',
                     style: TextStyle(fontWeight: FontWeight.bold),
                   ),
                   Text(

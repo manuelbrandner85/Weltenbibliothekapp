@@ -560,12 +560,12 @@ class _CardDetailSheet extends StatelessWidget {
                     Colors.orangeAccent),
                 if (card.keywords.isNotEmpty) ...[
                   const SizedBox(height: 16),
-                  const Text('SCHLUESSELWOERTER',
+                  const Text('Schlüsselwörter',
                       style: TextStyle(
                           color: Colors.white54,
                           fontSize: 11,
                           fontWeight: FontWeight.w800,
-                          letterSpacing: 1.5)),
+                          letterSpacing: 0)),
                   const SizedBox(height: 8),
                   Wrap(
                     spacing: 6,
@@ -611,12 +611,12 @@ class _CardDetailSheet extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(title.toUpperCase(),
+          Text(title,
               style: TextStyle(
                   color: color,
                   fontSize: 11,
                   fontWeight: FontWeight.w800,
-                  letterSpacing: 1.5)),
+                  letterSpacing: 0)),
           const SizedBox(height: 6),
           Text(body,
               style: const TextStyle(

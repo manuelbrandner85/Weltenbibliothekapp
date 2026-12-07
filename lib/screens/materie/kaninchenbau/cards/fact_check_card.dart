@@ -35,11 +35,11 @@ class FactCheckCard extends StatelessWidget {
               const Icon(Icons.fact_check, color: Color(0xFF66BB6A), size: 18),
               const SizedBox(width: 8),
               const Text(
-                'FAKTEN-CHECK',
+                'Fakten-Check',
                 style: TextStyle(
                   color: Colors.white70,
                   fontSize: 11,
-                  letterSpacing: 2,
+                  letterSpacing: 0,
                   fontWeight: FontWeight.bold,
                 ),
               ),

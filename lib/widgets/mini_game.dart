@@ -158,7 +158,7 @@ class _PortalDefenseMiniGameState extends State<PortalDefenseMiniGame> {
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   const Text(
-                    '🎮 PORTAL DEFENSE',
+                    'Portal Defense',
                     style: TextStyle(
                       color: Color(0xFFFFD700),
                       fontSize: 32,
@@ -330,7 +330,7 @@ class _PortalDefenseMiniGameState extends State<PortalDefenseMiniGame> {
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     const Text(
-                      '🎮 GAME OVER',
+                      'Game Over',
                       style: TextStyle(
                         color: Color(0xFFFFD700),
                         fontSize: 32,
@@ -345,7 +345,7 @@ class _PortalDefenseMiniGameState extends State<PortalDefenseMiniGame> {
                     const SizedBox(height: 12),
                     if (_score >= 100)
                       const Text(
-                        '🏆 Achievement freigeschaltet!',
+                        'Achievement freigeschaltet!',
                         style:
                             TextStyle(color: Color(0xFF4CAF50), fontSize: 16),
                       ),

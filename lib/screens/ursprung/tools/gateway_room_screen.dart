@@ -190,7 +190,7 @@ class _GatewayRoomScreenState extends State<GatewayRoomScreen>
         iconTheme: const IconThemeData(color: _cyan),
         title: const Text(
           'Gateway-Kammer',
-          style: TextStyle(color: _cyan, letterSpacing: 2.0, fontSize: 16),
+          style: TextStyle(color: _cyan, letterSpacing: 0, fontSize: 16),
         ),
         actions: [
           // U2: Session-Verlauf
@@ -247,7 +247,7 @@ class _GatewayRoomScreenState extends State<GatewayRoomScreen>
                               color: Colors.white,
                               fontSize: 16,
                               fontWeight: FontWeight.w300,
-                              letterSpacing: 2.0,
+                              letterSpacing: 0,
                             ),
                           ),
                         ),
@@ -263,7 +263,7 @@ class _GatewayRoomScreenState extends State<GatewayRoomScreen>
                 style: const TextStyle(
                   color: Colors.white,
                   fontSize: 22,
-                  letterSpacing: 4.0,
+                  letterSpacing: 0,
                   fontWeight: FontWeight.w300,
                 ),
               ),
@@ -272,7 +272,7 @@ class _GatewayRoomScreenState extends State<GatewayRoomScreen>
                 level.subtitle,
                 textAlign: TextAlign.center,
                 style:
-                    TextStyle(color: _cyan, fontSize: 12, letterSpacing: 1.5),
+                    TextStyle(color: _cyan, fontSize: 12, letterSpacing: 0),
               ),
               const SizedBox(height: 12),
               Text(
@@ -287,7 +287,7 @@ class _GatewayRoomScreenState extends State<GatewayRoomScreen>
               const SizedBox(height: 24),
 
               if (!_isRunning) ...[
-                _sectionLabel('FOCUS LEVEL'),
+                _sectionLabel('Focus Level'),
                 const SizedBox(height: 8),
                 Wrap(
                   spacing: 8,
@@ -326,7 +326,7 @@ class _GatewayRoomScreenState extends State<GatewayRoomScreen>
                   }),
                 ),
                 const SizedBox(height: 16),
-                _sectionLabel('DAUER'),
+                _sectionLabel('Dauer'),
                 const SizedBox(height: 8),
                 Row(
                   children: [15, 30, 45].map((m) {
@@ -438,7 +438,7 @@ class _GatewayRoomScreenState extends State<GatewayRoomScreen>
                     'GATEWAY ÖFFNEN',
                     style: TextStyle(
                       fontWeight: FontWeight.w700,
-                      letterSpacing: 3.0,
+                      letterSpacing: 0,
                     ),
                   ),
                 ),
@@ -461,7 +461,7 @@ class _GatewayRoomScreenState extends State<GatewayRoomScreen>
                       color: Colors.white.withValues(alpha: 0.8),
                       fontSize: 28,
                       fontWeight: FontWeight.w300,
-                      letterSpacing: 3.0,
+                      letterSpacing: 0,
                     ),
                   ),
                 ),
@@ -523,7 +523,7 @@ class _GatewayRoomScreenState extends State<GatewayRoomScreen>
                       child: ElevatedButton.icon(
                         onPressed: _stop,
                         icon: const Icon(Icons.stop),
-                        label: const Text('STOP'),
+                        label: const Text('Stop'),
                         style: ElevatedButton.styleFrom(
                           backgroundColor: Colors.redAccent.withValues(
                             alpha: 0.8,
@@ -548,7 +548,7 @@ class _GatewayRoomScreenState extends State<GatewayRoomScreen>
         style: TextStyle(
           color: _cyanAccent.withValues(alpha: 0.7),
           fontSize: 10,
-          letterSpacing: 3.0,
+          letterSpacing: 0,
           fontWeight: FontWeight.w700,
         ),
       );
@@ -659,7 +659,7 @@ class _GatewayHistoryScreenState extends State<_GatewayHistoryScreen> {
         iconTheme: const IconThemeData(color: _cyan),
         title: const Text(
           'Gateway-Verlauf',
-          style: TextStyle(color: _cyan, letterSpacing: 1.5, fontSize: 15),
+          style: TextStyle(color: _cyan, letterSpacing: 0, fontSize: 15),
         ),
       ),
       body: _loading

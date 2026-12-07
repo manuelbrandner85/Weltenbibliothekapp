@@ -148,7 +148,7 @@ class _AchievementsScreenState extends State<AchievementsScreen> {
       backgroundColor: const Color(0xFF070608),
       appBar: WBGlassAppBar(
         world: WBWorld.energie,
-        title: '🏆 Achievements',
+        title: 'Achievements',
       ),
       body: Container(
         decoration: WBBoxDecoration(

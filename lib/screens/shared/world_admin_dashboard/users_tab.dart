@@ -119,14 +119,14 @@ class _UsersTabState extends State<_UsersTab> {
                 .firstOrNull;
             if (lastCall != null && lastCall.statusCode >= 400) {
               _errorMessage = '${_httpLabel(lastCall.statusCode)}\n\n'
-                  'Tipp: Tap auf "Diagnose" in der Uebersicht fuer Details.';
+                  'Tipp: Tap auf "Diagnose" in der Übersicht für Details.';
             } else if (lastCall != null && lastCall.statusCode == 0) {
               _errorMessage = 'Verbindungsfehler - kein Netzwerk.\n\n'
-                  'Tipp: Internet pruefen + Diagnose-Button in der Uebersicht.';
+                  'Tipp: Internet prüfen + Diagnose-Button in der Übersicht.';
             } else {
               _errorMessage = 'Keine Nutzer gefunden.\n\n'
                   'Falls das nicht stimmt, tap auf "Diagnose" in der '
-                  'Uebersicht um die Worker-Verbindung zu pruefen.';
+                  'Übersicht um die Worker-Verbindung zu prüfen.';
             }
           }
         });
@@ -205,23 +205,23 @@ class _UsersTabState extends State<_UsersTab> {
   static String _httpLabel(int code) {
     switch (code) {
       case 400:
-        return 'Fehlerhafte Anfrage (400) - Daten pruefen.';
+        return 'Fehlerhafte Anfrage (400) - Daten prüfen.';
       case 401:
         return 'Nicht authentifiziert (401) - Erneut einloggen.';
       case 403:
-        return 'Keine Berechtigung (403) - Admin-Rechte pruefen.';
+        return 'Keine Berechtigung (403) - Admin-Rechte prüfen.';
       case 404:
-        return 'Endpunkt nicht gefunden (404) - Worker-Version pruefen.';
+        return 'Endpunkt nicht gefunden (404) - Worker-Version prüfen.';
       case 409:
-        return 'Konflikt (409) - Aktion wurde moeglicherweise schon ausgefuehrt.';
+        return 'Konflikt (409) - Aktion wurde möglicherweise schon ausgeführt.';
       case 429:
         return 'Zu viele Anfragen (429) - Bitte kurz warten.';
       case 500:
-        return 'Server-Fehler (500) - Worker-Logs pruefen.';
+        return 'Server-Fehler (500) - Worker-Logs prüfen.';
       case 502:
-        return 'Worker nicht erreichbar (502) - Deployment pruefen.';
+        return 'Worker nicht erreichbar (502) - Deployment prüfen.';
       case 503:
-        return 'Dienst nicht verfuegbar (503) - Wartungsarbeiten?';
+        return 'Dienst nicht verfügbar (503) - Wartungsarbeiten?';
       default:
         if (code >= 500) return 'Server-Fehler ($code).';
         if (code >= 400) return 'Client-Fehler ($code).';
@@ -605,7 +605,7 @@ class _UsersTabState extends State<_UsersTab> {
                   maxLength: 200,
                   style: const TextStyle(color: Colors.white, fontSize: 13),
                   decoration: InputDecoration(
-                    labelText: 'Grund (fuer Audit-Log + Push)',
+                    labelText: 'Grund (für Audit-Log + Push)',
                     labelStyle: const TextStyle(color: Colors.white54),
                     counterStyle:
                         const TextStyle(color: Colors.white24, fontSize: 10),
@@ -677,7 +677,7 @@ class _UsersTabState extends State<_UsersTab> {
   Future<void> _unban(WorldUser u) async {
     final confirmed = await _confirm(
       'Sperre aufheben',
-      'Soll die Sperre fuer @${u.username} wirklich aufgehoben werden?',
+      'Soll die Sperre für @${u.username} wirklich aufgehoben werden?',
       confirmColor: Colors.teal,
     );
     if (!confirmed) return;
@@ -731,7 +731,7 @@ class _UsersTabState extends State<_UsersTab> {
                   children: [
                     Text(
                       '@${u.username} verwarnen. Ab der 3. Verwarnung wird der '
-                      'Nutzer automatisch fuer 7 Tage gesperrt.',
+                      'Nutzer automatisch für 7 Tage gesperrt.',
                       style:
                           const TextStyle(color: Colors.white70, fontSize: 13),
                     ),
@@ -902,13 +902,13 @@ class _UsersTabState extends State<_UsersTab> {
     if (adminName != null &&
         adminName.isNotEmpty &&
         u.username.trim().toLowerCase() == adminName) {
-      _snack('Du kannst deine eigene Rolle nicht aendern.',
+      _snack('Du kannst deine eigene Rolle nicht ändern.',
           color: Colors.orange);
       return;
     }
     final pretty = _prettyRole(newRole);
     final confirmed = await _confirm(
-      'Rolle aendern',
+      'Rolle ändern',
       '@${u.username} zu Rolle "$pretty" setzen?\n\nAktuell: ${_prettyRole(u.role)}',
       confirmColor: widget.accent,
     );
@@ -963,7 +963,7 @@ class _UsersTabState extends State<_UsersTab> {
         .toList();
     if (targets.isEmpty) {
       _snack(
-        'Keine hoehere Rolle verfuegbar, die du vergeben darfst.',
+        'Keine höhere Rolle verfügbar, die du vergeben darfst.',
         color: Colors.orange,
       );
       return;
@@ -996,7 +996,7 @@ class _UsersTabState extends State<_UsersTab> {
                 const SizedBox(width: 8),
                 Expanded(
                   child: Text(
-                    '@${u.username} befoerdern',
+                    '@${u.username} befördern',
                     style: const TextStyle(
                         color: Colors.white,
                         fontWeight: FontWeight.bold,
@@ -1037,7 +1037,7 @@ class _UsersTabState extends State<_UsersTab> {
   Future<void> _demote(WorldUser u) async {
     final confirmed = await _confirm(
       'Degradieren',
-      'Soll @${u.username} wirklich degradiert werden?\n\nRolle wird auf "User" zurueckgesetzt.',
+      'Soll @${u.username} wirklich degradiert werden?\n\nRolle wird auf "User" zurückgesetzt.',
       confirmColor: Colors.orange,
     );
     if (!confirmed) return;
@@ -1067,7 +1067,7 @@ class _UsersTabState extends State<_UsersTab> {
     if (!widget.admin.isRootAdmin) return;
     if (u.username.trim().toLowerCase() ==
         (widget.admin.username ?? '').trim().toLowerCase()) {
-      _snack('Du kannst dich nicht selbst loeschen.', color: Colors.orange);
+      _snack('Du kannst dich nicht selbst löschen.', color: Colors.orange);
       return;
     }
     final confirmCtrl = TextEditingController();
@@ -1091,14 +1091,14 @@ class _UsersTabState extends State<_UsersTab> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    '@${u.username} wird unwiderruflich geloescht.\n\n'
-                    'Profile-Zeile + auth.users (falls vorhanden) werden geloescht. '
-                    'XP, Chat-Eintraege und alle abhaengigen Daten gehen verloren.',
+                    '@${u.username} wird unwiderruflich gelöscht.\n\n'
+                    'Profile-Zeile + auth.users (falls vorhanden) werden gelöscht. '
+                    'XP, Chat-Einträge und alle abhängigen Daten gehen verloren.',
                     style: const TextStyle(color: Colors.white70, fontSize: 13),
                   ),
                   const SizedBox(height: 14),
                   const Text(
-                    'Grund (Pflicht, fuer Audit-Trail):',
+                    'Grund (Pflicht, für Audit-Trail):',
                     style: TextStyle(color: Colors.white54, fontSize: 12),
                   ),
                   const SizedBox(height: 6),
@@ -1107,7 +1107,7 @@ class _UsersTabState extends State<_UsersTab> {
                     maxLength: 200,
                     style: const TextStyle(color: Colors.white),
                     decoration: InputDecoration(
-                      hintText: 'z.B. Account-Loeschung auf Wunsch',
+                      hintText: 'z.B. Account-Löschung auf Wunsch',
                       hintStyle: const TextStyle(color: Colors.white24),
                       filled: true,
                       fillColor: const Color(0x66000000),
@@ -1120,7 +1120,7 @@ class _UsersTabState extends State<_UsersTab> {
                   ),
                   const SizedBox(height: 6),
                   Text(
-                    'Tippe "${u.username}" zur Bestaetigung:',
+                    'Tippe "${u.username}" zur Bestätigung:',
                     style: const TextStyle(color: Colors.white54, fontSize: 12),
                   ),
                   const SizedBox(height: 6),
@@ -1165,7 +1165,7 @@ class _UsersTabState extends State<_UsersTab> {
                     backgroundColor: Colors.redAccent,
                     foregroundColor: Colors.white),
                 icon: const Icon(Icons.delete_forever_rounded, size: 16),
-                label: const Text('Endgueltig loeschen'),
+                label: const Text('Endgültig löschen'),
                 onPressed: _acknowledged &&
                         confirmCtrl.text.trim() == u.username
                     ? () {
@@ -1196,7 +1196,7 @@ class _UsersTabState extends State<_UsersTab> {
     if (!mounted) return;
     setState(() => _processing = false);
     if (success) {
-      _snack('🗑️ @${u.username} geloescht', color: Colors.red);
+      _snack('🗑️ @${u.username} gelöscht', color: Colors.red);
       _load();
     } else {
       final last = AdminApiClient.instance.diagLog
@@ -1207,7 +1207,7 @@ class _UsersTabState extends State<_UsersTab> {
       final errMsg = (last != null && last.message != 'ok')
           ? last.message
           : 'Nutzer nicht gefunden oder Datenbankfehler';
-      _snack('❌ Loeschen fehlgeschlagen: $errMsg', color: Colors.orange);
+      _snack('❌ Löschen fehlgeschlagen: $errMsg', color: Colors.orange);
     }
   }
 
@@ -1721,7 +1721,7 @@ class _UsersTabState extends State<_UsersTab> {
                         DropdownMenuItem(
                             value: 'newest', child: Text('🕒 Neueste')),
                         DropdownMenuItem(
-                            value: 'oldest', child: Text('📜 Aelteste')),
+                            value: 'oldest', child: Text('📜 Älteste')),
                         DropdownMenuItem(value: 'az', child: Text('🔤 A-Z')),
                         DropdownMenuItem(
                             value: 'online', child: Text('🟢 Online zuerst')),
@@ -1807,7 +1807,7 @@ class _UsersTabState extends State<_UsersTab> {
                     Icon(Icons.inbox_rounded,
                         color: widget.accentBright, size: 15),
                     const SizedBox(width: 6),
-                    Text('Antraege (Reaktivierung / Einspruch / Loeschung)',
+                    Text('Anträge (Reaktivierung / Einspruch / Löschung)',
                         style: TextStyle(
                             color: widget.accentBright,
                             fontSize: 11,
@@ -1833,7 +1833,7 @@ class _UsersTabState extends State<_UsersTab> {
                             _EmptyHint(
                               _all.isEmpty
                                   ? 'Noch keine Profile geladen.\nZiehe nach unten zum Aktualisieren.'
-                                  : 'Keine Treffer bei den aktuellen Filtern.\nLeere Suche oder waehle "Alle".',
+                                  : 'Keine Treffer bei den aktuellen Filtern.\nLeere Suche oder wähle "Alle".',
                             ),
                           ])
                         : ListView.builder(
@@ -2000,7 +2000,7 @@ class _UsersTabState extends State<_UsersTab> {
   }
 
   Future<void> _bulkPromote() => _bulkApply(
-        label: 'Befoerdern (Bulk)',
+        label: 'Befördern (Bulk)',
         action: (u) async => WorldAdminServiceV162.changeUserRole(
           userId: u.userId,
           newRole: 'admin',
@@ -2154,9 +2154,9 @@ class _UsersTabState extends State<_UsersTab> {
     final targets = _all.where((u) => _selectedIds.contains(u.userId)).toList();
     if (targets.isEmpty) return;
     final confirmed = await _confirm(
-      'Nutzer loeschen',
-      '${targets.length} Nutzer werden unwiderruflich geloescht.\n\n'
-          'Profil, Fortschritt und alle zugehoerigen Daten gehen verloren.',
+      'Nutzer löschen',
+      '${targets.length} Nutzer werden unwiderruflich gelöscht.\n\n'
+          'Profil, Fortschritt und alle zugehörigen Daten gehen verloren.',
       confirmColor: Colors.red,
     );
     if (!confirmed) return;
@@ -2185,8 +2185,8 @@ class _UsersTabState extends State<_UsersTab> {
     });
     _snack(
       failed == 0
-          ? '🗑️ $deleted Nutzer geloescht'
-          : '🗑️ $deleted geloescht, $failed fehlgeschlagen',
+          ? '🗑️ $deleted Nutzer gelöscht'
+          : '🗑️ $deleted gelöscht, $failed fehlgeschlagen',
       color: deleted > 0 ? Colors.orange : Colors.red,
     );
     _load();
@@ -2196,9 +2196,9 @@ class _UsersTabState extends State<_UsersTab> {
   Future<void> _bulkDeleteGhosts(List<WorldUser> ghosts) async {
     if (!widget.admin.isRootAdmin) return;
     final confirmed = await _confirm(
-      'Ghost-Profile loeschen',
+      'Ghost-Profile löschen',
       '${ghosts.length} automatisch generierte Profile (user_<ts>) werden '
-          'unwiderruflich geloescht.\n\nDiese Nutzer haben sich nie '
+          'unwiderruflich gelöscht.\n\nDiese Nutzer haben sich nie '
           'eingeloggt / kein echtes Profil angelegt.',
       confirmColor: Colors.red,
     );
@@ -2218,8 +2218,8 @@ class _UsersTabState extends State<_UsersTab> {
     setState(() => _processing = false);
     _snack(
       deleted == ghosts.length
-          ? '🗑️ $deleted Ghost-Profile geloescht'
-          : '🗑️ $deleted/${ghosts.length} geloescht (${ghosts.length - deleted} Fehler)',
+          ? '🗑️ $deleted Ghost-Profile gelöscht'
+          : '🗑️ $deleted/${ghosts.length} gelöscht (${ghosts.length - deleted} Fehler)',
       color: deleted > 0 ? Colors.orange : Colors.red,
     );
     _load();
@@ -2227,7 +2227,7 @@ class _UsersTabState extends State<_UsersTab> {
 
   Future<void> _viewDetail(WorldUser u) async {
     if (u.isWebOnly) {
-      _snack('Noch kein vollstaendiges Profil -- Detail nicht verfuegbar.',
+      _snack('Noch kein vollständiges Profil -- Detail nicht verfügbar.',
           color: Colors.orange);
       return;
     }

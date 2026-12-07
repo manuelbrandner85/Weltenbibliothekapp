@@ -459,7 +459,7 @@ class _BookmarksScreenState extends State<BookmarksScreen> {
     showDialog(
       context: context,
       builder: (context) => WBAlertDialog(
-        title: const Text('📊 Bookmark Statistiken'),
+        title: const Text('Bookmark Statistiken'),
         content: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,

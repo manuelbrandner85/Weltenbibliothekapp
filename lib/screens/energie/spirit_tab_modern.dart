@@ -934,15 +934,7 @@ class _SpiritTabModernState extends State<SpiritTabModern>
                   : Stack(
                       fit: StackFit.expand,
                       children: [
-                        const ExcludeSemantics(
-                          child: WBRemotePicture(
-                            'assets/images/materials/energie_page.webp',
-                            width: double.infinity,
-                            height: double.infinity,
-                            fit: BoxFit.cover,
-                            fallback: SizedBox.expand(),
-                          ),
-                        ),
+                        ColoredBox(color: wbPageTone(WBWorld.energie)),
                         RefreshIndicator(
                           onRefresh: _loadProfile,
                           color: _purple,

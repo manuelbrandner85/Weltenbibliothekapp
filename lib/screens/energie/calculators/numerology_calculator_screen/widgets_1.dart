@@ -460,7 +460,7 @@ extension _Widgets1 on _NumerologyCalculatorScreenState {
                 color: Colors.white60,
                 fontSize: 11,
                 fontWeight: FontWeight.w700,
-                letterSpacing: 1.2)),
+                letterSpacing: 0)),
         const SizedBox(height: 6),
         Text('Ausdruck $expression  ·  Seele $soul',
             style: const TextStyle(
@@ -477,7 +477,7 @@ extension _Widgets1 on _NumerologyCalculatorScreenState {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          _buildSectionTitle('DEINE AKTUELLEN ZEITZYKLEN'),
+          _buildSectionTitle('Deine aktuellen Zeitzyklen'),
           const SizedBox(height: 16),
           _buildNumberCard(
             'Persönliches Jahr ${DateTime.now().year}',
@@ -517,7 +517,7 @@ extension _Widgets1 on _NumerologyCalculatorScreenState {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          _buildSectionTitle('LEBENSZYKLEN'),
+          _buildSectionTitle('Lebenszyklen'),
           const SizedBox(height: 16),
           if (_lifeCycles != null)
             ..._lifeCycles!.map((cycle) => Padding(
@@ -533,7 +533,7 @@ extension _Widgets1 on _NumerologyCalculatorScreenState {
                   child: _buildPinnacleCard(pinnacle),
                 )),
           const SizedBox(height: 24),
-          _buildSectionTitle('HERAUSFORDERUNGEN'),
+          _buildSectionTitle('Herausforderungen'),
           const SizedBox(height: 16),
           if (_challenges != null)
             ..._challenges!.map((challenge) => Padding(
@@ -565,7 +565,7 @@ extension _Widgets1 on _NumerologyCalculatorScreenState {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          _buildSectionTitle('KOSMISCHES NETZ FÜR LEBENSZAHL $lp'),
+          _buildSectionTitle('Kosmisches Netz für Lebenszahl $lp'),
           const SizedBox(height: 6),
           const Text(
             'Deine Lebenszahl resoniert mit folgenden Systemen.',
@@ -722,7 +722,7 @@ extension _Widgets1 on _NumerologyCalculatorScreenState {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          _buildSectionTitle('MEISTERZAHLEN'),
+          _buildSectionTitle('Meisterzahlen'),
           const SizedBox(height: 16),
           if (_masterNumbers != null && _masterNumbers!.isNotEmpty)
             ..._masterNumbers!.map((numItem) => Padding(
@@ -732,7 +732,7 @@ extension _Widgets1 on _NumerologyCalculatorScreenState {
           else
             _buildEmptyCard('Keine Meisterzahlen gefunden', Icons.info_outline),
           const SizedBox(height: 24),
-          _buildSectionTitle('KARMA-ZAHLEN'),
+          _buildSectionTitle('Karma-Zahlen'),
           const SizedBox(height: 16),
           if (_karmaNumbers != null && _karmaNumbers!.isNotEmpty)
             ..._karmaNumbers!.map((numItem) => Padding(
@@ -743,11 +743,11 @@ extension _Widgets1 on _NumerologyCalculatorScreenState {
             _buildEmptyCard(
                 'Keine Karma-Zahlen gefunden', Icons.check_circle_outline),
           const SizedBox(height: 24),
-          _buildSectionTitle('BRÜCKENZAHLEN'),
+          _buildSectionTitle('Brückenzahlen'),
           const SizedBox(height: 8),
           _buildBridgeNumbersSection(),
           const SizedBox(height: 24),
-          _buildSectionTitle('INCLUSION CHART'),
+          _buildSectionTitle('Inclusion Chart'),
           const SizedBox(height: 8),
           _buildInclusionChartSection(),
         ],

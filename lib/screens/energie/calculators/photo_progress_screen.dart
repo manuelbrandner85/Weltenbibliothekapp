@@ -326,12 +326,12 @@ class _PhotoProgressScreenState extends State<PhotoProgressScreen>
           shaderCallback: (r) => const LinearGradient(
             colors: [_gold, _accent],
           ).createShader(r),
-          child: const Text('TRANSFORMATIONS-CHRONIK',
+          child: const Text('Transformations-Chronik',
               style: TextStyle(
                   color: Colors.white,
                   fontSize: 13,
                   fontWeight: FontWeight.w900,
-                  letterSpacing: 2)),
+                  letterSpacing: 0)),
         ),
       ),
       floatingActionButton: FloatingActionButton.extended(
@@ -465,15 +465,15 @@ class _PhotoProgressScreenState extends State<PhotoProgressScreen>
                       ],
                     ),
                     if (s.bodyNote.isNotEmpty)
-                      Text('💪 ${s.bodyNote}',
+                      Text('${s.bodyNote}',
                           style: const TextStyle(
                               color: Colors.white70, fontSize: 12)),
                     if (s.mindNote.isNotEmpty)
-                      Text('🧠 ${s.mindNote}',
+                      Text('${s.mindNote}',
                           style: const TextStyle(
                               color: Colors.white70, fontSize: 12)),
                     if (s.soulNote.isNotEmpty)
-                      Text('✨ ${s.soulNote}',
+                      Text('${s.soulNote}',
                           style: const TextStyle(
                               color: Colors.white70, fontSize: 12)),
                   ],
@@ -513,11 +513,11 @@ class _PhotoProgressScreenState extends State<PhotoProgressScreen>
                   border: Border.all(color: _accent.withValues(alpha: 0.4)),
                 ),
                 child: Column(children: [
-                  Text('VERGLEICH · $daysDiff TAGE',
+                  Text('Vergleich · $daysDiff Tage',
                       style: const TextStyle(
                           color: _gold,
                           fontSize: 11,
-                          letterSpacing: 3,
+                          letterSpacing: 0,
                           fontWeight: FontWeight.w700)),
                   const SizedBox(height: 4),
                   Text('${_fmtDate(earlier.date)} → ${_fmtDate(later.date)}',
@@ -545,9 +545,9 @@ class _PhotoProgressScreenState extends State<PhotoProgressScreen>
             ElevatedButton.icon(
               onPressed: _requestAiReflection,
               icon: const Icon(Icons.auto_awesome_rounded),
-              label: const Text('AI-TRANSFORMATIONS-REFLEXION',
+              label: const Text('KI-Transformations-Reflexion',
                   style: TextStyle(
-                      fontWeight: FontWeight.bold, letterSpacing: 1.2)),
+                      fontWeight: FontWeight.bold, letterSpacing: 0)),
               style: ElevatedButton.styleFrom(
                 backgroundColor: _accent,
                 foregroundColor: Colors.white,
@@ -596,11 +596,11 @@ class _PhotoProgressScreenState extends State<PhotoProgressScreen>
                           Icon(Icons.auto_awesome_rounded,
                               color: _gold, size: 16),
                           const SizedBox(width: 6),
-                          const Text('ALCHEMIST · TRANSFORMATION',
+                          const Text('Alchemist · Transformation',
                               style: TextStyle(
                                   color: _gold,
                                   fontSize: 10,
-                                  letterSpacing: 2,
+                                  letterSpacing: 0,
                                   fontWeight: FontWeight.w700)),
                         ]),
                         const SizedBox(height: 10),
@@ -650,7 +650,7 @@ class _PhotoProgressScreenState extends State<PhotoProgressScreen>
                 style: const TextStyle(
                     color: Colors.black,
                     fontSize: 10,
-                    letterSpacing: 2,
+                    letterSpacing: 0,
                     fontWeight: FontWeight.bold)),
           ),
           Expanded(

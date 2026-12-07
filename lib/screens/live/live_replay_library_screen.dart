@@ -74,7 +74,7 @@ class _WorldTheme {
       case 'energie':
         return const _WorldTheme(
           key: 'energie',
-          label: 'ENERGIE',
+          label: 'Energie',
           primary: Color(0xFF7C4DFF),
           secondary: Color(0xFF3B0D6E),
           glow: Color(0x667C4DFF),
@@ -84,7 +84,7 @@ class _WorldTheme {
       default:
         return const _WorldTheme(
           key: 'neutral',
-          label: 'ALLE WELTEN',
+          label: 'Alle Welten',
           primary: Color(0xFF00BCD4),
           secondary: Color(0xFF006064),
           glow: Color(0x6600BCD4),
@@ -447,11 +447,11 @@ class _LiveReplayLibraryScreenState extends State<LiveReplayLibraryScreen> {
                 size: 16, color: _theme.primary.withValues(alpha: 0.9)),
             const SizedBox(width: 8),
             Text(
-              'LIVE  ARCHIV',
+              'Live Archiv',
               style: GoogleFonts.inter(
                 fontWeight: FontWeight.w600,
                 fontSize: 13,
-                letterSpacing: 4.0,
+                letterSpacing: 0,
                 color: Colors.white,
               ),
             ),
@@ -896,7 +896,7 @@ class _ReplayCard extends StatelessWidget {
           enabled: recording.hasRecording,
           onTap: onPlay,
           tooltip:
-              recording.hasRecording ? 'Abspielen' : 'Kein Video verfuegbar',
+              recording.hasRecording ? 'Abspielen' : 'Kein Video verfügbar',
         ),
         const SizedBox(height: 8),
         _RoundIconButton(
@@ -908,7 +908,7 @@ class _ReplayCard extends StatelessWidget {
           enabled: recording.hasTranscript,
           onTap: onTap,
           tooltip: recording.hasTranscript
-              ? 'Transkript verfuegbar'
+              ? 'Transkript verfügbar'
               : 'Kein Transkript',
         ),
       ],
@@ -1277,7 +1277,7 @@ class _EmptyState extends StatelessWidget {
             ],
             const SizedBox(height: 24),
             _GlowButton(
-              label: 'Live-Bereich oeffnen',
+              label: 'Live-Bereich öffnen',
               theme: theme,
               onTap: onOpenLive,
             ),
@@ -1367,7 +1367,7 @@ class _GlowButton extends StatelessWidget {
           style: GoogleFonts.inter(
             fontWeight: FontWeight.w700,
             fontSize: 13,
-            letterSpacing: 1.4,
+            letterSpacing: 0,
             color: Colors.white,
           ),
         ),
@@ -1438,7 +1438,7 @@ class _ReplayDetailScreenState extends State<_ReplayDetailScreen> {
     try {
       final uri = Uri.tryParse(url);
       if (uri == null) {
-        setState(() => _videoError = 'Ungueltige Video-URL.');
+        setState(() => _videoError = 'Ungültige Video-URL.');
         return;
       }
       final ctrl = VideoPlayerController.networkUrl(uri);
@@ -1462,7 +1462,7 @@ class _ReplayDetailScreenState extends State<_ReplayDetailScreen> {
           Timer.periodic(const Duration(seconds: 5), (_) => _persistPosition());
     } catch (e) {
       setState(
-          () => _videoError = 'Player nicht verfuegbar: ${wbErrorText(e)}');
+          () => _videoError = 'Player nicht verfügbar: ${wbErrorText(e)}');
     }
   }
 
@@ -1612,11 +1612,11 @@ class _ReplayDetailScreenState extends State<_ReplayDetailScreen> {
       appBar: WBGlassAppBar(
         world: theme.wbWorld,
         titleWidget: Text(
-          'REPLAY',
+          'Replay',
           style: GoogleFonts.inter(
             fontWeight: FontWeight.w600,
             fontSize: 12,
-            letterSpacing: 4.0,
+            letterSpacing: 0,
             color: Colors.white.withValues(alpha: 0.95),
           ),
         ),
@@ -1696,7 +1696,7 @@ class _ReplayDetailScreenState extends State<_ReplayDetailScreen> {
     if (!rec.hasRecording) {
       return _PlayerStub(
         theme: widget.theme,
-        title: 'Kein Replay verfuegbar',
+        title: 'Kein Replay verfügbar',
         subtitle: 'Diese Session wurde nicht aufgezeichnet.',
       );
     }
@@ -1829,7 +1829,7 @@ class _ReplayDetailScreenState extends State<_ReplayDetailScreen> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        _SectionLabel(text: 'HIGHLIGHTS', theme: widget.theme),
+        _SectionLabel(text: 'Highlights', theme: widget.theme),
         const SizedBox(height: 8),
         SizedBox(
           height: 64,
@@ -1910,7 +1910,7 @@ class _ReplayDetailScreenState extends State<_ReplayDetailScreen> {
         Row(
           children: [
             Expanded(
-              child: _SectionLabel(text: 'TRANSKRIPT', theme: widget.theme),
+              child: _SectionLabel(text: 'Transkript', theme: widget.theme),
             ),
             GestureDetector(
               onTap: () =>
@@ -1982,7 +1982,7 @@ class _ReplayDetailScreenState extends State<_ReplayDetailScreen> {
                     child: SingleChildScrollView(
                       child: SelectableText(
                         filteredText.isEmpty
-                            ? 'Keine Treffer fuer "$query".'
+                            ? 'Keine Treffer für "$query".'
                             : filteredText,
                         style: GoogleFonts.inter(
                           fontSize: 13,
@@ -2006,7 +2006,7 @@ class _ReplayDetailScreenState extends State<_ReplayDetailScreen> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        _SectionLabel(text: 'AI ZUSAMMENFASSUNG', theme: widget.theme),
+        _SectionLabel(text: 'KI Zusammenfassung', theme: widget.theme),
         const SizedBox(height: 8),
         if (_summaryText == null)
           GestureDetector(
@@ -2068,7 +2068,7 @@ class _ReplayDetailScreenState extends State<_ReplayDetailScreen> {
                       style: GoogleFonts.inter(
                         fontWeight: FontWeight.w700,
                         fontSize: 11,
-                        letterSpacing: 1.5,
+                        letterSpacing: 0,
                         color: widget.theme.primary,
                       ),
                     ),
@@ -2092,7 +2092,7 @@ class _ReplayDetailScreenState extends State<_ReplayDetailScreen> {
                     style: GoogleFonts.inter(
                       fontSize: 11,
                       fontWeight: FontWeight.w600,
-                      letterSpacing: 1.0,
+                      letterSpacing: 0,
                       color: widget.theme.primary.withValues(alpha: 0.85),
                     ),
                   ),
@@ -2132,7 +2132,7 @@ class _SectionLabel extends StatelessWidget {
           style: GoogleFonts.inter(
             fontWeight: FontWeight.w700,
             fontSize: 10,
-            letterSpacing: 3.6,
+            letterSpacing: 0,
             color: theme.primary.withValues(alpha: 0.9),
           ),
         ),

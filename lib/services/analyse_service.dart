@@ -267,7 +267,7 @@ class AnalyseService {
           id: 'akteur_${i + 1}',
           name: top[i].name,
           typ: top[i].typ,
-          beschreibung: 'Erkannt in ${top[i].count} Quellen-Erwaehnung(en)',
+          beschreibung: 'Erkannt in ${top[i].count} Quellen-Erwähnung(en)',
           machtindex: (top[i].count / maxCount).clamp(0.1, 1.0).toDouble(),
           quelle: top[i].quelle,
         ),

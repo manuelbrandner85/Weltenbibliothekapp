@@ -70,7 +70,7 @@ class _PollWidgetState extends State<PollWidget> {
 
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(
-            content: Text('✅ Stimme abgegeben!'),
+            content: Text('Stimme abgegeben!'),
             backgroundColor: Colors.green,
             duration: Duration(seconds: 1),
           ),
@@ -83,7 +83,7 @@ class _PollWidgetState extends State<PollWidget> {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content:
-                Text('❌ Etwas ist schiefgelaufen. Bitte erneut versuchen.'),
+                Text('Etwas ist schiefgelaufen. Bitte erneut versuchen.'),
             backgroundColor: Colors.red,
           ),
         );
@@ -347,7 +347,7 @@ class _CreatePollDialogState extends State<CreatePollDialog> {
         Navigator.pop(context, true); // Return true to indicate success
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(
-            content: Text('✅ Umfrage erstellt!'),
+            content: Text('Umfrage erstellt!'),
             backgroundColor: Colors.green,
           ),
         );
@@ -359,7 +359,7 @@ class _CreatePollDialogState extends State<CreatePollDialog> {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content:
-                Text('❌ Etwas ist schiefgelaufen. Bitte erneut versuchen.'),
+                Text('Etwas ist schiefgelaufen. Bitte erneut versuchen.'),
             backgroundColor: Colors.red,
           ),
         );

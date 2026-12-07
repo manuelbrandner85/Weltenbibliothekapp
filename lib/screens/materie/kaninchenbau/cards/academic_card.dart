@@ -35,11 +35,11 @@ class AcademicCard extends StatelessWidget {
               const Icon(Icons.school, color: Color(0xFF26A69A), size: 18),
               const SizedBox(width: 8),
               const Text(
-                'AKADEMIE',
+                'Akademie',
                 style: TextStyle(
                   color: Colors.white70,
                   fontSize: 11,
-                  letterSpacing: 2,
+                  letterSpacing: 0,
                   fontWeight: FontWeight.bold,
                 ),
               ),

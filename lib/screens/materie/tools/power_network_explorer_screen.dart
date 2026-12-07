@@ -12,6 +12,7 @@ import 'package:flutter/services.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../../../services/osint_history_service.dart';
 import '../../../services/power_network_service.dart';
 import '../../../theme/wb_cinematic_tokens.dart';
 import '../../../widgets/cinematic/wb_ambient_particles.dart';
@@ -22,7 +23,10 @@ import '../kaninchenbau/services/kb_result.dart';
 import '../kaninchenbau/widgets/kb_result_list.dart';
 
 class PowerNetworkExplorerScreen extends StatefulWidget {
-  const PowerNetworkExplorerScreen({super.key});
+  const PowerNetworkExplorerScreen({super.key, this.query});
+
+  /// Searched at once when the tool opens.
+  final String? query;
 
   @override
   State<PowerNetworkExplorerScreen> createState() =>
@@ -58,6 +62,12 @@ class _PowerNetworkExplorerScreenState
   @override
   void initState() {
     super.initState();
+    if (widget.query != null) {
+      _searchCtrl.text = widget.query!;
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) _search();
+      });
+    }
     _loadWatchlist();
   }
 
@@ -95,6 +105,7 @@ class _PowerNetworkExplorerScreenState
     final q = _searchCtrl.text.trim();
     if (q.isEmpty) return;
     HapticFeedback.mediumImpact();
+    OsintHistoryService.instance.add('power_network', q);
     setState(() {
       _loading = true;
       _error = null;
@@ -184,11 +195,11 @@ class _PowerNetworkExplorerScreenState
         ]),
         const SizedBox(height: 16),
         if (h.details.isNotEmpty) ...[
-          const Text('DETAILS',
+          const Text('Details',
               style: TextStyle(
                   color: _gold,
                   fontSize: 10,
-                  letterSpacing: 2,
+                  letterSpacing: 0,
                   fontWeight: FontWeight.w700)),
           const SizedBox(height: 6),
           ...h.details.entries.map((e) => _kv(e.key, e.value)),
@@ -230,9 +241,9 @@ class _PowerNetworkExplorerScreenState
   Widget _kv(String k, String v) => Padding(
         padding: const EdgeInsets.symmetric(vertical: 4),
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Text(k.toUpperCase(),
+          Text(k,
               style: const TextStyle(
-                  color: Colors.white38, fontSize: 9, letterSpacing: 1.5)),
+                  color: Colors.white38, fontSize: 9, letterSpacing: 0)),
           const SizedBox(height: 1),
           SelectableText(v,
               style: const TextStyle(
@@ -274,12 +285,12 @@ class _PowerNetworkExplorerScreenState
           shaderCallback: (r) => const LinearGradient(
             colors: [_gold, _primary, _accent],
           ).createShader(r),
-          child: const Text('POWER-NETWORK-EXPLORER',
+          child: const Text('Power-Network-Explorer',
               style: TextStyle(
                   color: Colors.white,
                   fontSize: 13,
                   fontWeight: FontWeight.w900,
-                  letterSpacing: 2)),
+                  letterSpacing: 0)),
         ),
         actions: [
           if (_watchlist.isNotEmpty)
@@ -400,7 +411,7 @@ class _PowerNetworkExplorerScreenState
                           ? 'Durchsuche 3 Quellen…'
                           : 'IN 3 QUELLEN SUCHEN',
                       style: const TextStyle(
-                          fontWeight: FontWeight.bold, letterSpacing: 1.5)),
+                          fontWeight: FontWeight.bold, letterSpacing: 0)),
                   style: ElevatedButton.styleFrom(
                     backgroundColor: _primary,
                     foregroundColor: Colors.white,
@@ -618,7 +629,7 @@ class _PowerNetworkExplorerScreenState
                   style: TextStyle(
                       color: const Color(0xFF9B78FF).withValues(alpha: 0.9),
                       fontSize: 10,
-                      letterSpacing: 1)),
+                      letterSpacing: 0)),
             ]),
           ),
         ),
@@ -653,11 +664,11 @@ class _PowerNetworkExplorerScreenState
                   borderRadius: BorderRadius.circular(2)),
             )),
             const SizedBox(height: 16),
-            const Text('WATCHLIST',
+            const Text('Watchlist',
                 style: TextStyle(
                     color: _gold,
                     fontSize: 12,
-                    letterSpacing: 3,
+                    letterSpacing: 0,
                     fontWeight: FontWeight.w700),
                 textAlign: TextAlign.center),
             const SizedBox(height: 14),

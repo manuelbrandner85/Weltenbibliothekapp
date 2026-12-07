@@ -268,12 +268,12 @@ class _TarotOracleScreenState extends State<TarotOracleScreen>
           shaderCallback: (r) => const LinearGradient(
             colors: [_gold, _primary, _accent],
           ).createShader(r),
-          child: const Text('TAROT-ORAKEL',
+          child: const Text('Tarot-Orakel',
               style: TextStyle(
                   color: Colors.white,
                   fontSize: 14,
                   fontWeight: FontWeight.w900,
-                  letterSpacing: 3)),
+                  letterSpacing: 0)),
         ),
         actions: [
           if (_phase == _Phase.revealing && _drawn.isNotEmpty) ...[
@@ -355,11 +355,11 @@ class _TarotOracleScreenState extends State<TarotOracleScreen>
               child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const Text('STELLE EINE FRAGE',
+                    const Text('Stelle eine Frage',
                         style: TextStyle(
                             color: _gold,
                             fontSize: 10,
-                            letterSpacing: 3,
+                            letterSpacing: 0,
                             fontWeight: FontWeight.w700)),
                     const SizedBox(height: 8),
                     TextField(
@@ -385,11 +385,11 @@ class _TarotOracleScreenState extends State<TarotOracleScreen>
           ),
         ),
         const SizedBox(height: 20),
-        const Text('WÄHLE DEIN LEGESYSTEM',
+        const Text('Wähle dein Legesystem',
             style: TextStyle(
                 color: _gold,
                 fontSize: 11,
-                letterSpacing: 3,
+                letterSpacing: 0,
                 fontWeight: FontWeight.w700),
             textAlign: TextAlign.center),
         const SizedBox(height: 14),
@@ -574,11 +574,11 @@ class _TarotOracleScreenState extends State<TarotOracleScreen>
         child: SingleChildScrollView(
           padding: const EdgeInsets.fromLTRB(16, 4, 16, 16),
           child: Column(children: [
-            Text(focused.position.toUpperCase(),
+            Text(focused.position,
                 style: const TextStyle(
                     color: _gold,
                     fontSize: 10,
-                    letterSpacing: 3,
+                    letterSpacing: 0,
                     fontWeight: FontWeight.w700)),
             const SizedBox(height: 8),
             WBResultScene(
@@ -609,9 +609,9 @@ class _TarotOracleScreenState extends State<TarotOracleScreen>
               ElevatedButton.icon(
                 onPressed: _requestAiReading,
                 icon: const Icon(Icons.auto_awesome_rounded),
-                label: const Text('VON DER KI DEUTEN LASSEN',
+                label: const Text('Von der KI deuten lassen',
                     style: TextStyle(
-                        fontWeight: FontWeight.bold, letterSpacing: 1.5)),
+                        fontWeight: FontWeight.bold, letterSpacing: 0)),
                 style: ElevatedButton.styleFrom(
                   backgroundColor: _primary,
                   foregroundColor: Colors.white,
@@ -663,11 +663,11 @@ class _TarotOracleScreenState extends State<TarotOracleScreen>
                           Icon(Icons.auto_awesome_rounded,
                               color: _gold, size: 18),
                           const SizedBox(width: 6),
-                          const Text('DEUTUNG DER KI',
+                          const Text('Deutung der KI',
                               style: TextStyle(
                                   color: _gold,
                                   fontSize: 10,
-                                  letterSpacing: 2,
+                                  letterSpacing: 0,
                                   fontWeight: FontWeight.w700)),
                         ]),
                         const SizedBox(height: 10),
@@ -849,11 +849,11 @@ class _TarotOracleScreenState extends State<TarotOracleScreen>
               ),
             ),
             const SizedBox(height: 16),
-            const Text('LESUNGS-VERLAUF',
+            const Text('Lesungs-Verlauf',
                 style: TextStyle(
                     color: _gold,
                     fontSize: 12,
-                    letterSpacing: 3,
+                    letterSpacing: 0,
                     fontWeight: FontWeight.w700),
                 textAlign: TextAlign.center),
             const SizedBox(height: 14),

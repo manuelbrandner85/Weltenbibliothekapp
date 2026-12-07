@@ -425,12 +425,12 @@ class _MoonJournalScreenState extends State<MoonJournalScreen>
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          'HEUTIGE STIMMUNG',
+          'Heutige Stimmung',
           style: TextStyle(
             color: Colors.white.withValues(alpha: 0.5),
             fontSize: 11,
             fontWeight: FontWeight.w600,
-            letterSpacing: 1.2,
+            letterSpacing: 0,
           ),
         ),
         const SizedBox(height: 10),
@@ -501,12 +501,12 @@ class _MoonJournalScreenState extends State<MoonJournalScreen>
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            'MONDREFLEKTION',
+            'Mondreflektion',
             style: TextStyle(
               color: Colors.white.withValues(alpha: 0.5),
               fontSize: 11,
               fontWeight: FontWeight.w600,
-              letterSpacing: 1.2,
+              letterSpacing: 0,
             ),
           ),
           const SizedBox(height: 10),

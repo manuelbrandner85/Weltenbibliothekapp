@@ -46,13 +46,13 @@ class _CloudflareNotificationSettingsScreenState
       await _pushService.subscribe();
       if (!mounted) return; // ✅ SAFETY: Check widget still mounted
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('✅ Push-Benachrichtigungen aktiviert')),
+        const SnackBar(content: Text('Push-Benachrichtigungen aktiviert')),
       );
     } else {
       await _pushService.unsubscribe();
       if (!mounted) return; // ✅ SAFETY: Check widget still mounted
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('❌ Push-Benachrichtigungen deaktiviert')),
+        const SnackBar(content: Text('Push-Benachrichtigungen deaktiviert')),
       );
     }
 
@@ -85,7 +85,7 @@ class _CloudflareNotificationSettingsScreenState
 
     if (mounted) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('🔔 Test-Benachrichtigung gesendet!')),
+        const SnackBar(content: Text('Test-Benachrichtigung gesendet!')),
       );
     }
   }
@@ -103,7 +103,7 @@ class _CloudflareNotificationSettingsScreenState
       backgroundColor: const Color(0xFF080706),
       appBar: WBGlassAppBar(
         world: WBWorld.neutral,
-        title: '🔔 Push-Benachrichtigungen',
+        title: 'Push-Benachrichtigungen',
         actions: [
           IconButton(
             tooltip: 'Aktualisieren',
@@ -251,7 +251,7 @@ class _CloudflareNotificationSettingsScreenState
         const Padding(
           padding: EdgeInsets.only(bottom: 12),
           child: Text(
-            '📋 Themen abonnieren',
+            'Themen abonnieren',
             style: TextStyle(
               color: Colors.white,
               fontSize: 18,
@@ -316,7 +316,7 @@ class _CloudflareNotificationSettingsScreenState
         const Padding(
           padding: EdgeInsets.only(bottom: 12),
           child: Text(
-            '📜 Benachrichtigungsverlauf',
+            'Benachrichtigungsverlauf',
             style: TextStyle(
               color: Colors.white,
               fontSize: 18,

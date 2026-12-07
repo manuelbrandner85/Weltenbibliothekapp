@@ -2,6 +2,7 @@ import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
+import '../../../services/osint_history_service.dart';
 import '../../../theme/wb_cinematic_tokens.dart';
 import '../../../widgets/cinematic/wb_glass_app_bar.dart';
 import '../../../widgets/materie/osint_source_banner.dart';
@@ -40,7 +41,10 @@ List<String> parseBreaches(int status, String body) {
 }
 
 class EmailOsintTool extends StatefulWidget {
-  const EmailOsintTool({super.key});
+  const EmailOsintTool({super.key, this.query});
+
+  /// Searched at once when the tool opens.
+  final String? query;
 
   @override
   State<EmailOsintTool> createState() => _EmailOsintToolState();
@@ -56,6 +60,17 @@ class _EmailOsintToolState extends State<EmailOsintTool> {
       RegExp(r'^[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$', caseSensitive: false);
 
   @override
+  void initState() {
+    super.initState();
+    if (widget.query != null) {
+      _emailCtrl.text = widget.query!;
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) _lookup();
+      });
+    }
+  }
+
+  @override
   void dispose() {
     _emailCtrl.dispose();
     super.dispose();
@@ -68,6 +83,7 @@ class _EmailOsintToolState extends State<EmailOsintTool> {
       setState(() => _error = 'Bitte eine gültige E-Mail-Adresse eingeben.');
       return;
     }
+    OsintHistoryService.instance.add('email', email);
     setState(() {
       _loading = true;
       _error = null;

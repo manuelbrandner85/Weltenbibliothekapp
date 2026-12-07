@@ -211,7 +211,7 @@ class _AdminDashboardButtonState extends State<AdminDashboardButton> {
                           color: scheme.accentBright,
                           fontSize: 11,
                           fontWeight: FontWeight.w700,
-                          letterSpacing: 1.5,
+                          letterSpacing: 0,
                         ),
                       ),
                       const SizedBox(height: 2),
@@ -240,7 +240,7 @@ class _AdminDashboardButtonState extends State<AdminDashboardButton> {
   _AdminBtnScheme _resolveScheme(String? role) {
     if (role == AppRoles.rootAdmin || role == AppRoles.rootAdminLegacy) {
       return const _AdminBtnScheme(
-        title: 'ROOT-ADMINISTRATOR',
+        title: 'Root-Administrator',
         icon: Icons.workspace_premium_rounded, // Krone-ähnlich
         accent: Color(0xFFC9A84C),
         accentBright: Color(0xFFE0C872),
@@ -249,7 +249,7 @@ class _AdminDashboardButtonState extends State<AdminDashboardButton> {
     }
     if (role == AppRoles.contentEditor) {
       return const _AdminBtnScheme(
-        title: 'CONTENT-EDITOR',
+        title: 'Content-Editor',
         icon: Icons.edit_note_rounded,
         accent: Color(0xFFA855F7),
         accentBright: Color(0xFFC79AFF),
@@ -258,7 +258,7 @@ class _AdminDashboardButtonState extends State<AdminDashboardButton> {
     }
     if (role == AppRoles.moderator) {
       return const _AdminBtnScheme(
-        title: 'MODERATOR',
+        title: 'Moderator',
         icon: Icons.gavel_rounded,
         accent: Color(0xFF22C55E),
         accentBright: Color(0xFF55E089),
@@ -267,7 +267,7 @@ class _AdminDashboardButtonState extends State<AdminDashboardButton> {
     }
     // Admin (Standard)
     return const _AdminBtnScheme(
-      title: 'ADMINISTRATOR',
+      title: 'Administrator',
       icon: Icons.shield_rounded,
       accent: Color(0xFF3B82F6),
       accentBright: Color(0xFF7DA7FF),

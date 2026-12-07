@@ -211,11 +211,11 @@ class _HermeticRealityCheckScreenState
         ),
         const SizedBox(height: 18),
         const Text(
-          'AKTUELLE SITUATION',
+          'Aktuelle Situation',
           style: TextStyle(
             color: Colors.white70,
             fontSize: 11,
-            letterSpacing: 2,
+            letterSpacing: 0,
             fontWeight: FontWeight.bold,
           ),
         ),
@@ -253,8 +253,8 @@ class _HermeticRealityCheckScreenState
               shape: WBSlabShape(borderRadius: BorderRadius.circular(14)),
             ),
             child: const Text(
-              'AUSWERTEN',
-              style: TextStyle(fontWeight: FontWeight.w800, letterSpacing: 2),
+              'Auswerten',
+              style: TextStyle(fontWeight: FontWeight.w800, letterSpacing: 0),
             ),
           ),
         ),
@@ -287,7 +287,7 @@ class _HermeticRealityCheckScreenState
                 style: TextStyle(
                   color: _accent,
                   fontSize: 12,
-                  letterSpacing: 1.5,
+                  letterSpacing: 0,
                   fontWeight: FontWeight.bold,
                 ),
               ),
@@ -365,11 +365,11 @@ class _HermeticRealityCheckScreenState
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                'DEINE HERMETISCHE ANALYSE',
+                'Deine hermetische Analyse',
                 style: TextStyle(
                   color: Colors.black,
                   fontSize: 11,
-                  letterSpacing: 2,
+                  letterSpacing: 0,
                   fontWeight: FontWeight.bold,
                 ),
               ),
@@ -396,7 +396,7 @@ class _HermeticRealityCheckScreenState
             border: Border.all(color: Colors.white.withValues(alpha: 0.1)),
           ),
           child: const Text(
-            '💡 Tipp: Speichere die 2 Hinweise als Tagesfokus für die nächste Woche. '
+            'Tipp: Speichere die 2 Hinweise als Tagesfokus für die nächste Woche. '
             'Eine konkrete Praxis pro Tag aus dem Hinweis ableiten. Reflexion abends.',
             style: TextStyle(color: Colors.white70, fontSize: 12, height: 1.5),
           ),
@@ -446,11 +446,11 @@ class _HermeticRealityCheckScreenState
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'PRINZIP DES ${c.prinzip.toUpperCase()}',
+                      'Prinzip des ${c.prinzip.toUpperCase()}',
                       style: TextStyle(
                         color: _accent,
                         fontSize: 10,
-                        letterSpacing: 2,
+                        letterSpacing: 0,
                         fontWeight: FontWeight.bold,
                       ),
                     ),

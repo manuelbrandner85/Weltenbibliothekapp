@@ -30,11 +30,11 @@ class EuVotesCard extends StatelessWidget {
           Row(children: [
             const Icon(Icons.how_to_vote, color: Color(0xFF838FCF), size: 18),
             const SizedBox(width: 8),
-            const Text('EU-PARLAMENT · ABSTIMMUNGEN',
+            const Text('EU-Parlament · Abstimmungen',
                 style: TextStyle(
                     color: Colors.white70,
                     fontSize: 11,
-                    letterSpacing: 2,
+                    letterSpacing: 0,
                     fontWeight: FontWeight.bold)),
             const Spacer(),
             if (votes.isNotEmpty)

@@ -60,11 +60,11 @@ class WBSectionHeader extends StatelessWidget {
                     Padding(
                       padding: const EdgeInsets.only(bottom: 4),
                       child: Text(
-                        eyebrow!.toUpperCase(),
+                        eyebrow!,
                         style: GoogleFonts.inter(
                           fontSize: 11,
                           fontWeight: FontWeight.w700,
-                          letterSpacing: 2.4,
+                          letterSpacing: 0,
                           color: palette.label,
                         ),
                       ),
@@ -328,7 +328,7 @@ class WBErrorState extends StatelessWidget {
   const WBErrorState({
     super.key,
     this.title = 'Das hat gerade nicht geklappt',
-    this.message = 'Bitte pruefe deine Verbindung und versuche es erneut.',
+    this.message = 'Bitte prüfe deine Verbindung und versuche es erneut.',
     this.onRetry,
     this.world = WBWorld.neutral,
   });

@@ -328,7 +328,7 @@ class _PortalHomeScreenState extends State<PortalHomeScreen>
           children: [
             Icon(Icons.palette, color: Color(0xFFFFD700)),
             SizedBox(width: 10),
-            Text('🎨 Portal-Farben', style: TextStyle(color: Colors.white)),
+            Text('Portal-Farben', style: TextStyle(color: Colors.white)),
           ],
         ),
         content: Column(
@@ -484,7 +484,7 @@ class _PortalHomeScreenState extends State<PortalHomeScreen>
           children: [
             Icon(Icons.info_outline, color: Color(0xFFFFD700)),
             SizedBox(width: 10),
-            Text('🔮 Über das Portal', style: TextStyle(color: Colors.white)),
+            Text('Über das Portal', style: TextStyle(color: Colors.white)),
           ],
         ),
         content: SingleChildScrollView(
@@ -493,12 +493,12 @@ class _PortalHomeScreenState extends State<PortalHomeScreen>
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               const Text(
-                'WELTENBIBLIOTHEK',
+                'Weltenbibliothek',
                 style: TextStyle(
                   color: Color(0xFF64B5F6),
                   fontSize: 20,
                   fontWeight: FontWeight.bold,
-                  letterSpacing: 2,
+                  letterSpacing: 0,
                 ),
               ),
               const SizedBox(height: 8),
@@ -516,25 +516,25 @@ class _PortalHomeScreenState extends State<PortalHomeScreen>
               ),
               const SizedBox(height: 12),
               _buildWorldDescription(
-                '🔵 MATERIE',
+                'Materie',
                 'Die physische Realität. Forschung, Fakten, Geopolitik und Wissen.',
                 const Color(0xFF2196F3),
               ),
               const SizedBox(height: 12),
               _buildWorldDescription(
-                '🟣 ENERGIE',
+                'Energie',
                 'Die spirituelle Dimension. Spirit, Bewusstsein, Archetypen und Symbolik.',
                 const Color(0xFF9C27B0),
               ),
               const SizedBox(height: 12),
               _buildWorldDescription(
-                '🎭 VORHANG',
+                'Vorhang',
                 'Die verborgene Dimension. Symbolik, Macht, Medienmanipulation und Psychologie.',
                 const Color(0xFFC9A84C),
               ),
               const SizedBox(height: 12),
               _buildWorldDescription(
-                '🌌 URSPRUNG',
+                'Ursprung',
                 'Das grosse Geheimnis. Bewusstsein, CIA-Dokumente, Zeitleisten und Kosmologie.',
                 const Color(0xFF00D4AA),
               ),
@@ -659,7 +659,7 @@ class _PortalHomeScreenState extends State<PortalHomeScreen>
                 style: TextStyle(
                   color: Colors.white70,
                   fontSize: 16,
-                  letterSpacing: 1.2,
+                  letterSpacing: 0,
                 ),
               ),
             ],
@@ -843,7 +843,7 @@ class _PortalHomeScreenState extends State<PortalHomeScreen>
                                                   'Anno MMXXVI',
                                                   style: TextStyle(
                                                     fontSize: 10,
-                                                    letterSpacing: 4.2,
+                                                    letterSpacing: 0,
                                                     color:
                                                         Colors.white.withValues(
                                                       alpha: 0.42,
@@ -868,7 +868,7 @@ class _PortalHomeScreenState extends State<PortalHomeScreen>
                                                   'Vol. V',
                                                   style: TextStyle(
                                                     fontSize: 10,
-                                                    letterSpacing: 4.2,
+                                                    letterSpacing: 0,
                                                     color:
                                                         Colors.white.withValues(
                                                       alpha: 0.42,
@@ -945,14 +945,14 @@ class _PortalHomeScreenState extends State<PortalHomeScreen>
                                           child: Column(
                                             children: [
                                               _buildWordmarkRow(
-                                                'WELTEN',
+                                                'Welten',
                                                 _wordmarkController.value,
                                                 0.0,
                                                 isGradient: false,
                                               ),
                                               const SizedBox(height: 2),
                                               _buildWordmarkRow(
-                                                'BIBLIOTHEK',
+                                                'Bibliothek',
                                                 _wordmarkController.value,
                                                 0.12,
                                                 isGradient: true,
@@ -972,7 +972,7 @@ class _PortalHomeScreenState extends State<PortalHomeScreen>
                                                     color: Colors.white
                                                         .withValues(
                                                             alpha: 0.46),
-                                                    letterSpacing: 1.8,
+                                                    letterSpacing: 0,
                                                     fontWeight: FontWeight.w300,
                                                   ),
                                                   textAlign: TextAlign.center,
@@ -1082,7 +1082,7 @@ class _PortalHomeScreenState extends State<PortalHomeScreen>
                                                   child: _buildQuadWorldCard(
                                                     cardKey: _materieButtonKey,
                                                     index: 0,
-                                                    eyebrow: 'WELT I',
+                                                    eyebrow: 'Welt I',
                                                     title: 'MATERIE',
                                                     subtitle: 'Wissen · Fakten',
                                                     primaryColor: const Color(
@@ -1106,8 +1106,8 @@ class _PortalHomeScreenState extends State<PortalHomeScreen>
                                                   child: _buildQuadWorldCard(
                                                     cardKey: _energieButtonKey,
                                                     index: 1,
-                                                    eyebrow: 'WELT II',
-                                                    title: 'ENERGIE',
+                                                    eyebrow: 'Welt II',
+                                                    title: 'Energie',
                                                     subtitle: 'Spirit · Mystik',
                                                     primaryColor: const Color(
                                                       0xFFA855F7,
@@ -1134,8 +1134,8 @@ class _PortalHomeScreenState extends State<PortalHomeScreen>
                                                 Expanded(
                                                   child: _buildQuadWorldCard(
                                                     index: 2,
-                                                    eyebrow: 'WELT III',
-                                                    title: 'VORHANG',
+                                                    eyebrow: 'Welt III',
+                                                    title: 'Vorhang',
                                                     subtitle:
                                                         'Psychologie · Macht',
                                                     primaryColor: const Color(
@@ -1158,8 +1158,8 @@ class _PortalHomeScreenState extends State<PortalHomeScreen>
                                                 Expanded(
                                                   child: _buildQuadWorldCard(
                                                     index: 3,
-                                                    eyebrow: 'WELT IV',
-                                                    title: 'URSPRUNG',
+                                                    eyebrow: 'Welt IV',
+                                                    title: 'Ursprung',
                                                     subtitle:
                                                         'Bewusstsein · CIA',
                                                     primaryColor: const Color(
@@ -1368,7 +1368,7 @@ class _PortalHomeScreenState extends State<PortalHomeScreen>
                         style: GoogleFonts.inter(
                           fontWeight: FontWeight.w300,
                           fontSize: 38,
-                          letterSpacing: 10,
+                          letterSpacing: 0,
                           color: Colors.white,
                           height: 1,
                         ),
@@ -1379,7 +1379,7 @@ class _PortalHomeScreenState extends State<PortalHomeScreen>
                       style: GoogleFonts.inter(
                         fontWeight: FontWeight.w200,
                         fontSize: 38,
-                        letterSpacing: 10,
+                        letterSpacing: 0,
                         color: Colors.white.withValues(alpha: 0.96),
                         height: 1,
                         shadows: [
@@ -1522,7 +1522,7 @@ class _PortalHomeScreenState extends State<PortalHomeScreen>
                               eyebrow,
                               style: TextStyle(
                                 fontSize: 8,
-                                letterSpacing: 2.5,
+                                letterSpacing: 0,
                                 color: labelColor,
                                 fontWeight: FontWeight.w700,
                               ),
@@ -1540,7 +1540,7 @@ class _PortalHomeScreenState extends State<PortalHomeScreen>
                                   style: const TextStyle(
                                     fontSize: 18,
                                     fontWeight: FontWeight.w200,
-                                    letterSpacing: 3.0,
+                                    letterSpacing: 0,
                                     color: Colors.white,
                                     height: 1,
                                   ),
@@ -1757,7 +1757,7 @@ class _PortalHomeScreenState extends State<PortalHomeScreen>
                     }
                   },
                   child: const Text(
-                    'Weiter →',
+                    'Weiter',
                     style: TextStyle(color: Color(0xFF64B5F6)),
                   ),
                 ),
@@ -1779,7 +1779,7 @@ class _PortalHomeScreenState extends State<PortalHomeScreen>
           children: [
             Icon(Icons.emoji_events, color: Color(0xFFFFD700)),
             SizedBox(width: 10),
-            Text('🏆 Achievements', style: TextStyle(color: Colors.white)),
+            Text('Achievements', style: TextStyle(color: Colors.white)),
           ],
         ),
         content: SizedBox(
@@ -1932,7 +1932,7 @@ class _PortalHomeScreenState extends State<PortalHomeScreen>
             Icon(Icons.stars, color: Color(0xFFFFD700)),
             SizedBox(width: 10),
             Text(
-              '👑 GOLDENES PORTAL FREIGESCHALTET!',
+              'Goldenes Portal freigeschaltet!',
               style: TextStyle(color: Color(0xFFFFD700), fontSize: 18),
             ),
           ],
@@ -2027,7 +2027,7 @@ ${_goldenPortalUnlocked ? '• 👑 Goldenes Portal FREIGESCHALTET!' : ''}
           children: [
             Icon(Icons.share, color: Color(0xFFFFD700)),
             SizedBox(width: 10),
-            Text('📤 Stats teilen', style: TextStyle(color: Colors.white)),
+            Text('Stats teilen', style: TextStyle(color: Colors.white)),
           ],
         ),
         content: Column(

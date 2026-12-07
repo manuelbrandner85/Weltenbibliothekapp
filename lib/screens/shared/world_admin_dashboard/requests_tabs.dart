@@ -127,8 +127,8 @@ class _UsernameRequestsTabState extends ConsumerState<_UsernameRequestsTab> {
     final cur = (req['current_username'] ?? '').toString();
     final neu = (req['requested_username'] ?? '').toString();
     final ok = await _confirm(
-      'Username dauerhaft aendern?',
-      '@$cur -> @$neu\n\nDie Aenderung wird sofort wirksam und ist nicht zurueckholbar.',
+      'Username dauerhaft ändern?',
+      '@$cur -> @$neu\n\nDie Änderung wird sofort wirksam und ist nicht zurückholbar.',
       confirmColor: Colors.green,
     );
     if (!ok) return;
@@ -190,7 +190,7 @@ class _UsernameRequestsTabState extends ConsumerState<_UsernameRequestsTab> {
             maxLines: 3,
             style: const TextStyle(color: Colors.white, fontSize: 13),
             decoration: InputDecoration(
-              hintText: 'Notiz (optional, sichtbar fuer den User)',
+              hintText: 'Notiz (optional, sichtbar für den User)',
               hintStyle: const TextStyle(color: Colors.white38, fontSize: 12),
               filled: true,
               fillColor: const Color(0x66000000),
@@ -322,7 +322,7 @@ class _UsernameRequestsTabState extends ConsumerState<_UsernameRequestsTab> {
                           Icon(Icons.inbox_rounded,
                               size: 56, color: Colors.white24),
                           const SizedBox(height: 12),
-                          const Text('Keine offenen Antraege',
+                          const Text('Keine offenen Anträge',
                               style: TextStyle(
                                   color: Colors.white54, fontSize: 14)),
                         ]))

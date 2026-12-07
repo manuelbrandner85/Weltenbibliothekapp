@@ -420,7 +420,7 @@ class GodModeService {
       }
       return const GodModeChatReply(
           success: false,
-          message: 'Assistent nicht erreichbar -- spaeter erneut.');
+          message: 'Assistent nicht erreichbar -- später erneut.');
     } catch (e) {
       if (kDebugMode) debugPrint('godmode.chat: $e');
       return const GodModeChatReply(success: false, message: 'Netzwerkfehler.');

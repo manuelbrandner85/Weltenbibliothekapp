@@ -1481,7 +1481,7 @@ class _MaterieLiveChatScreenState extends State<MaterieLiveChatScreen>
             mainAxisSize: MainAxisSize.min,
             children: [
               const Text(
-                '🎭 Wähle deinen Avatar',
+                'Wähle deinen Avatar',
                 style: TextStyle(
                   color: Colors.white,
                   fontSize: 20,
@@ -2101,7 +2101,7 @@ class _MaterieLiveChatScreenState extends State<MaterieLiveChatScreen>
         });
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(
-            content: Text('✅ Nachricht bearbeitet'),
+            content: Text('Nachricht bearbeitet'),
             backgroundColor: Colors.green,
             duration: Duration(seconds: 2),
           ),
@@ -2122,7 +2122,7 @@ class _MaterieLiveChatScreenState extends State<MaterieLiveChatScreen>
         if (mounted) {
           ScaffoldMessenger.of(context).showSnackBar(
             const SnackBar(
-              content: Text('❌ Bearbeitung konnte nicht gespeichert werden'),
+              content: Text('Bearbeitung konnte nicht gespeichert werden'),
               backgroundColor: Colors.red,
               duration: Duration(seconds: 4),
             ),
@@ -2184,7 +2184,7 @@ class _MaterieLiveChatScreenState extends State<MaterieLiveChatScreen>
           if (mounted) {
             ScaffoldMessenger.of(context).showSnackBar(
               const SnackBar(
-                content: Text('✅ Ausstehende Nachricht verworfen'),
+                content: Text('Ausstehende Nachricht verworfen'),
                 backgroundColor: Colors.green,
                 duration: Duration(seconds: 2),
               ),
@@ -2209,7 +2209,7 @@ class _MaterieLiveChatScreenState extends State<MaterieLiveChatScreen>
         if (mounted) {
           ScaffoldMessenger.of(context).showSnackBar(
             const SnackBar(
-              content: Text('✅ Nachricht gelöscht'),
+              content: Text('Nachricht gelöscht'),
               backgroundColor: Colors.green,
               duration: Duration(seconds: 2),
             ),
@@ -2228,7 +2228,7 @@ class _MaterieLiveChatScreenState extends State<MaterieLiveChatScreen>
           ScaffoldMessenger.of(context).showSnackBar(
             const SnackBar(
               content:
-                  Text('❌ Löschen fehlgeschlagen. Bitte erneut versuchen.'),
+                  Text('Löschen fehlgeschlagen. Bitte erneut versuchen.'),
               backgroundColor: Colors.red,
               duration: Duration(seconds: 3),
             ),
@@ -2293,7 +2293,7 @@ class _MaterieLiveChatScreenState extends State<MaterieLiveChatScreen>
                             });
                             _scheduledTimers.add(t);
                             ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-                              content: Text('✅ Geplant für ${labels[i]}'),
+                              content: Text('Geplant für ${labels[i]}'),
                               backgroundColor: Colors.red,
                               duration: const Duration(seconds: 2),
                             ));

@@ -40,7 +40,7 @@ class _TransformationTrackerScreenState
       backgroundColor: Color(0xFF0A0A0A),
       appBar: WBGlassAppBar(
         world: WBWorld.energie,
-        title: '🦋 Transformation',
+        title: 'Transformation',
       ),
       body: Container(
         decoration: WBBoxDecoration(

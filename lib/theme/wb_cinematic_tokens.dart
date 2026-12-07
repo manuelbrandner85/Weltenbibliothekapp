@@ -404,14 +404,14 @@ class WBType {
   static TextStyle get title => GoogleFonts.inter(
         fontWeight: FontWeight.w200,
         fontSize: 22,
-        letterSpacing: 5.0,
+        letterSpacing: 0,
         height: 1.0,
       );
 
   static TextStyle get hero => GoogleFonts.inter(
         fontWeight: FontWeight.w200,
         fontSize: 38,
-        letterSpacing: 10.0,
+        letterSpacing: 0,
         height: 1.0,
       );
 
@@ -442,21 +442,21 @@ class WBType {
   static TextStyle get eyebrow => GoogleFonts.inter(
         fontWeight: FontWeight.w600,
         fontSize: 9,
-        letterSpacing: 4.0,
+        letterSpacing: 0,
       );
 
-  static TextStyle get serif => GoogleFonts.cormorantGaramond(
+  static TextStyle get serif => GoogleFonts.inter(
         fontStyle: FontStyle.italic,
         fontWeight: FontWeight.w300,
         fontSize: 13,
-        letterSpacing: 1.8,
+        letterSpacing: 0,
         color: const Color(0x75FFFFFF),
       );
 
   static TextStyle get micro => GoogleFonts.inter(
         fontWeight: FontWeight.w500,
         fontSize: 10,
-        letterSpacing: 4.2,
+        letterSpacing: 0,
         color: const Color(0x6BFFFFFF),
       );
 }

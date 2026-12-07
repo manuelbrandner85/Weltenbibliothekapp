@@ -775,7 +775,7 @@ class NumerologyEngine {
         'Freigeist + Familienseele. Zugkräfte in entgegengesetzte Richtungen.',
     '5-7': 'Beide unabhängig und tief, geben sich Raum - sehr respektvoll.',
     '5-8':
-        'Ehrgeiz + Freiheit. 8 will Stabilität im Erfolg, 5 will offene Tueren.',
+        'Ehrgeiz + Freiheit. 8 will Stabilität im Erfolg, 5 will offene Türen.',
     '5-9':
         'Universell und abenteuerlustig - beide wollen die Welt sehen und verändern.',
     '6-6': 'Warmes, fürsorgliches Paar. Familienzentriert, harmonisch.',

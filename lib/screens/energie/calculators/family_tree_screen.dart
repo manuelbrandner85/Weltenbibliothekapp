@@ -141,11 +141,11 @@ class _FamilyTreeScreenState extends State<FamilyTreeScreen> {
                 ),
                 const SizedBox(height: 20),
                 // Großeltern-Reihe
-                const Text('GENERATION 3 · GROSSELTERN',
+                const Text('Generation 3 · Großeltern',
                     style: TextStyle(
                         color: _accent,
                         fontSize: 10,
-                        letterSpacing: 2,
+                        letterSpacing: 0,
                         fontWeight: FontWeight.bold)),
                 const SizedBox(height: 8),
                 Row(children: [
@@ -159,11 +159,11 @@ class _FamilyTreeScreenState extends State<FamilyTreeScreen> {
                 ]),
                 const SizedBox(height: 18),
                 // Eltern-Reihe
-                const Text('GENERATION 2 · ELTERN',
+                const Text('Generation 2 · Eltern',
                     style: TextStyle(
                         color: _accent,
                         fontSize: 10,
-                        letterSpacing: 2,
+                        letterSpacing: 0,
                         fontWeight: FontWeight.bold)),
                 const SizedBox(height: 8),
                 Row(children: [
@@ -173,11 +173,11 @@ class _FamilyTreeScreenState extends State<FamilyTreeScreen> {
                 ]),
                 const SizedBox(height: 18),
                 // Selbst
-                const Text('GENERATION 1 · ICH',
+                const Text('Generation 1 · Ich',
                     style: TextStyle(
                         color: _accent,
                         fontSize: 10,
-                        letterSpacing: 2,
+                        letterSpacing: 0,
                         fontWeight: FontWeight.bold)),
                 const SizedBox(height: 8),
                 _slot('self', 'Ich', '🧍'),
@@ -190,7 +190,7 @@ class _FamilyTreeScreenState extends State<FamilyTreeScreen> {
                     borderRadius: BorderRadius.circular(10),
                   ),
                   child: const Text(
-                    '🔒 Daten bleiben rein lokal auf diesem Gerät (SharedPreferences). '
+                    'Daten bleiben rein lokal auf diesem Gerät (SharedPreferences). '
                     'Nichts wird an Server übertragen. Mit JSON-Export kannst du den Baum '
                     'sichern oder weitergeben.',
                     style: TextStyle(
@@ -380,7 +380,7 @@ class _MemberEditSheetState extends State<_MemberEditSheet> {
                   foregroundColor: Colors.black,
                   padding: const EdgeInsets.symmetric(vertical: 14),
                 ),
-                child: const Text('SPEICHERN',
+                child: const Text('Speichern',
                     style: TextStyle(fontWeight: FontWeight.bold)),
               ),
             ),
@@ -399,7 +399,7 @@ class _MemberEditSheetState extends State<_MemberEditSheet> {
             style: TextStyle(
                 color: widget.accent,
                 fontSize: 11,
-                letterSpacing: 1.5,
+                letterSpacing: 0,
                 fontWeight: FontWeight.bold)),
         const SizedBox(height: 4),
         TextField(

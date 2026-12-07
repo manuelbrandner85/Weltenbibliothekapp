@@ -131,9 +131,9 @@ class _RelationshipNumerologyScreenState
               disabledBackgroundColor: Colors.white12,
               shape: WBSlabShape(borderRadius: BorderRadius.circular(14)),
             ),
-            child: const Text('VERGLEICHEN',
+            child: const Text('Vergleichen',
                 style:
-                    TextStyle(fontWeight: FontWeight.w800, letterSpacing: 2)),
+                    TextStyle(fontWeight: FontWeight.w800, letterSpacing: 0)),
           ),
         ),
       ],
@@ -163,7 +163,7 @@ class _RelationshipNumerologyScreenState
                   color: Colors.white,
                   fontSize: 14,
                   fontWeight: FontWeight.bold,
-                  letterSpacing: 1.5)),
+                  letterSpacing: 0)),
           SpiritPersonButton(onPicked: (p) {
             setState(() {
               firstCtrl.text = p.firstName;
@@ -279,11 +279,11 @@ class _RelationshipNumerologyScreenState
           ),
           child: Column(
             children: [
-              const Text('SYNASTRIE-SCORE',
+              const Text('Synastrie-Score',
                   style: TextStyle(
                       color: Colors.white70,
                       fontSize: 12,
-                      letterSpacing: 3,
+                      letterSpacing: 0,
                       fontWeight: FontWeight.bold)),
               const SizedBox(height: 8),
               Text('$overall%',

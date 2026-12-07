@@ -93,7 +93,7 @@ class _LightLanguageDecoderScreenState
       backgroundColor: Color(0xFF0A0A0A),
       appBar: WBGlassAppBar(
         world: WBWorld.energie,
-        title: '🌟 Lichtsprache Decoder',
+        title: 'Lichtsprache Decoder',
       ),
       body: Container(
         decoration: WBBoxDecoration(

@@ -59,7 +59,7 @@ class _AndroidVoiceRecorderState extends State<AndroidVoiceRecorder>
         if (mounted) {
           ScaffoldMessenger.of(context).showSnackBar(
             const SnackBar(
-              content: Text('❌ Mikrofon-Berechtigung erforderlich'),
+              content: Text('Mikrofon-Berechtigung erforderlich'),
               backgroundColor: Colors.red,
             ),
           );
@@ -79,7 +79,7 @@ class _AndroidVoiceRecorderState extends State<AndroidVoiceRecorder>
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content:
-                Text('❌ Fehler beim Initialisieren. Bitte erneut versuchen.'),
+                Text('Fehler beim Initialisieren. Bitte erneut versuchen.'),
             backgroundColor: Colors.red,
           ),
         );
@@ -92,7 +92,7 @@ class _AndroidVoiceRecorderState extends State<AndroidVoiceRecorder>
     if (!_isRecorderInitialized) {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
-          content: Text('⏳ Recorder wird initialisiert...'),
+          content: Text('Recorder wird initialisiert...'),
           backgroundColor: Colors.orange,
         ),
       );
@@ -131,7 +131,7 @@ class _AndroidVoiceRecorderState extends State<AndroidVoiceRecorder>
       // ignore: use_build_context_synchronously
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: Text('❌ Aufnahme-Fehler. Bitte erneut versuchen.'),
+          content: Text('Aufnahme-Fehler. Bitte erneut versuchen.'),
           backgroundColor: Colors.red,
         ),
       );
@@ -147,7 +147,7 @@ class _AndroidVoiceRecorderState extends State<AndroidVoiceRecorder>
       // ignore: use_build_context_synchronously
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
-          content: Text('❌ Aufnahme zu kurz (min 1 Sekunde)'),
+          content: Text('Aufnahme zu kurz (min 1 Sekunde)'),
           backgroundColor: Colors.red,
           duration: Duration(seconds: 2),
         ),
@@ -172,7 +172,7 @@ class _AndroidVoiceRecorderState extends State<AndroidVoiceRecorder>
       // ignore: use_build_context_synchronously
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: Text('❌ Fehler beim Stoppen. Bitte erneut versuchen.'),
+          content: Text('Fehler beim Stoppen. Bitte erneut versuchen.'),
           backgroundColor: Colors.red,
         ),
       );

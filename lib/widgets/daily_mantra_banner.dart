@@ -63,12 +63,12 @@ class _DailyMantraBannerState extends State<DailyMantraBanner> {
                     color: widget.accent.withValues(alpha: 0.8), size: 16),
                 const SizedBox(width: 6),
                 Text(
-                  'MANTRA DES TAGES',
+                  'Mantra des Tages',
                   style: TextStyle(
                     color: widget.accent.withValues(alpha: 0.8),
                     fontSize: 10,
                     fontWeight: FontWeight.w700,
-                    letterSpacing: 1.5,
+                    letterSpacing: 0,
                   ),
                 ),
               ],

@@ -264,12 +264,12 @@ class _UrsprungMapTabState extends State<UrsprungMapTab>
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           const Text(
-            'BEWUSSTSEINSZENTREN',
+            'Bewusstseinszentren',
             style: TextStyle(
                 color: _cyan,
                 fontSize: 16,
                 fontWeight: FontWeight.bold,
-                letterSpacing: 3),
+                letterSpacing: 0),
           ),
           Text(
             '${_visibleSites.length} von ${_sites.length} Standorten · Marker antippen',

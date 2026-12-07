@@ -126,8 +126,8 @@ class UrsprungTimelineService {
           'Die Kosmologie beschreibt die Expansion ab einem Anfangszustand -- aber was davor war, bleibt offen.',
       crossWorldRefs: {
         'materie': 'Kosmologie und Big-Bang-Physik',
-        'energie': 'Schoepfung aus dem Einen / Urschwingung',
-        'vorhang': 'Deutungshoheit ueber den Anfang',
+        'energie': 'Schöpfung aus dem Einen / Urschwingung',
+        'vorhang': 'Deutungshoheit über den Anfang',
       },
       keywords: ['urknall', 'kosmos', 'anfang'],
     ),
@@ -137,18 +137,18 @@ class UrsprungTimelineService {
       sortOrder: 40,
       era: 'Jungsteinzeit',
       yearLabel: 'ca. 9600 v. Chr.',
-      title: 'Goebekli Tepe',
+      title: 'Göbekli Tepe',
       category: 'urkultur',
       summary:
-          'Aeltestes bekanntes monumentales Heiligtum -- von Jaegern und Sammlern errichtet.',
+          'Ältestes bekanntes monumentales Heiligtum -- von Jaegern und Sammlern errichtet.',
       details:
-          'Stellt die Annahme in Frage, dass erst Sesshaftigkeit Tempel ermoeglichte.',
+          'Stellt die Annahme in Frage, dass erst Sesshaftigkeit Tempel ermöglichte.',
       crossWorldRefs: {
-        'materie': 'Archaeologie und Datierung',
+        'materie': 'Archäologie und Datierung',
         'energie': 'Heilige Orte und Ritual',
-        'vorhang': 'Verschuettetes Wissen ueber unsere Vergangenheit',
+        'vorhang': 'Verschüttetes Wissen über unsere Vergangenheit',
       },
-      keywords: ['goebekli tepe', 'tempel', 'jungsteinzeit'],
+      keywords: ['göbekli tepe', 'tempel', 'jungsteinzeit'],
     ),
   ];
 }

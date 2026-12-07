@@ -197,7 +197,7 @@ class _CoWatchPanelState extends State<CoWatchPanel> {
                           borderRadius: BorderRadius.circular(4),
                         ),
                         child: Text(
-                          'HOST',
+                          'Host',
                           style: TextStyle(
                             color: accent,
                             fontSize: 10,

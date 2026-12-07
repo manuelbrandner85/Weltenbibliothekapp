@@ -331,7 +331,7 @@ class _ControlBar extends StatelessWidget {
                             : Icons.videocam_off_rounded,
                         label:
                             service.cameraEnabled ? 'Kamera an' : 'Kamera aus',
-                        semanticHint: 'Lang druecken: drehen',
+                        semanticHint: 'Lang drücken: drehen',
                         active: service.cameraEnabled,
                         activeColor: accent,
                         enabled: isConnected,

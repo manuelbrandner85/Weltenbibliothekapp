@@ -118,7 +118,7 @@ class _AdminHubState extends State<_AdminHub> {
       areas.add(const _AdminAreaDef(
         icon: Icons.auto_awesome,
         title: 'Modul-Werkstatt',
-        subtitle: 'Module per KI erstellen, erweitern & Vorschlaege',
+        subtitle: 'Module per KI erstellen, erweitern & Vorschläge',
         section: 'module_workshop',
       ));
     }
@@ -134,7 +134,7 @@ class _AdminHubState extends State<_AdminHub> {
       areas.add(const _AdminAreaDef(
         icon: Icons.tune_rounded,
         title: 'Steuerung',
-        subtitle: 'Feature-Flags, Ankuendigungen, Freigaben',
+        subtitle: 'Feature-Flags, Ankündigungen, Freigaben',
         section: 'control',
       ));
     }
@@ -150,7 +150,7 @@ class _AdminHubState extends State<_AdminHub> {
       areas.add(_AdminAreaDef(
         icon: Icons.history_rounded,
         title: 'Protokoll',
-        subtitle: 'Audit-Log & Antraege',
+        subtitle: 'Audit-Log & Anträge',
         section: 'audit',
         badge: widget.pendingUsernameRequests,
       ));
@@ -304,7 +304,7 @@ class _AdminHubState extends State<_AdminHub> {
     if (AppRoles.canCreateAnnouncements(role) && widget.pendingVideos > 0) {
       chips.add(_buildBadgeChip(
         icon: Icons.play_circle_outline_rounded,
-        label: 'Videos pruefen',
+        label: 'Videos prüfen',
         count: widget.pendingVideos,
         onTap: () => widget.onOpen('control'),
       ));
@@ -444,7 +444,7 @@ class _AdminHubState extends State<_AdminHub> {
         onPressed: () => widget.onOpen('overview'),
         icon:
             Icon(Icons.dashboard_rounded, size: 18, color: widget.accentBright),
-        label: Text('Uebersicht & Diagnose',
+        label: Text('Übersicht & Diagnose',
             style: TextStyle(
                 color: widget.accentBright,
                 fontSize: 13,
@@ -564,7 +564,7 @@ Future<String?> showAdminConfirm(
                   maxLines: 2,
                   onChanged: (_) => setLocal(() {}),
                   decoration: InputDecoration(
-                    hintText: 'Begruendung (Pflicht)…',
+                    hintText: 'Begründung (Pflicht)…',
                     hintStyle:
                         const TextStyle(color: Colors.white38, fontSize: 13),
                     filled: true,

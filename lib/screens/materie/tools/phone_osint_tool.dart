@@ -2,6 +2,7 @@ import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
+import '../../../services/osint_history_service.dart';
 import '../../../config/api_config.dart';
 import '../../../theme/wb_cinematic_tokens.dart';
 import '../../../widgets/cinematic/wb_glass_app_bar.dart';
@@ -22,7 +23,10 @@ const _kMuted = Color(0xFFB0A0A0);
 const _kBorder = Color(0x33E53935);
 
 class PhoneOsintTool extends StatefulWidget {
-  const PhoneOsintTool({super.key});
+  const PhoneOsintTool({super.key, this.query});
+
+  /// Searched at once when the tool opens.
+  final String? query;
 
   @override
   State<PhoneOsintTool> createState() => _PhoneOsintToolState();
@@ -35,6 +39,17 @@ class _PhoneOsintToolState extends State<PhoneOsintTool> {
   Map<String, dynamic>? _result;
 
   @override
+  void initState() {
+    super.initState();
+    if (widget.query != null) {
+      _phoneCtrl.text = widget.query!;
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) _lookup();
+      });
+    }
+  }
+
+  @override
   void dispose() {
     _phoneCtrl.dispose();
     super.dispose();
@@ -43,6 +58,7 @@ class _PhoneOsintToolState extends State<PhoneOsintTool> {
   Future<void> _lookup() async {
     final number = _phoneCtrl.text.trim();
     if (number.isEmpty) return;
+    OsintHistoryService.instance.add('telefon', number);
     setState(() {
       _loading = true;
       _error = null;
@@ -187,8 +203,8 @@ class _PhoneOsintToolState extends State<PhoneOsintTool> {
             ),
           ])),
           const OsintSourceBanner(
-            source: 'Rufnummern-Analyse (Land, Carrier, Typ) ueber den '
-                'Weltenbibliothek-Worker. Keine Klarnamen-Aufloesung.',
+            source: 'Rufnummern-Analyse (Land, Carrier, Typ) über den '
+                'Weltenbibliothek-Worker. Keine Klarnamen-Auflösung.',
             accent: _kAccent,
           ),
           if (_error != null)

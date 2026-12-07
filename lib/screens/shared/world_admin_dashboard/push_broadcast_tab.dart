@@ -43,28 +43,28 @@ class _PushBroadcastTabState extends State<_PushBroadcastTab> {
   /// 'all' (sent+failed) oder 'everything' (alle drei Zaehler -> Voll-Reset).
   Future<void> _clearQueue(String scope) async {
     final titles = {
-      'failed': 'Fehler loeschen',
-      'pending': 'Ausstehende loeschen',
+      'failed': 'Fehler löschen',
+      'pending': 'Ausstehende löschen',
       'all': 'Statistik leeren',
-      'everything': 'Alle Zaehler zuruecksetzen',
+      'everything': 'Alle Zähler zurücksetzen',
     };
     final bodies = {
       'failed':
-          'Alle fehlgeschlagenen Push-Eintraege entfernen? Der Fehler-Zaehler wird auf 0 gesetzt.',
+          'Alle fehlgeschlagenen Push-Einträge entfernen? Der Fehler-Zähler wird auf 0 gesetzt.',
       'pending':
-          'Alle ausstehenden Push-Eintraege entfernen? Diese werden dann NICHT mehr zugestellt. '
-              'Sinnvoll um einen festgefahrenen Backlog zu raeumen.',
+          'Alle ausstehenden Push-Einträge entfernen? Diese werden dann NICHT mehr zugestellt. '
+              'Sinnvoll um einen festgefahrenen Backlog zu räumen.',
       'all':
-          'Alle erledigten Push-Eintraege (zugestellt + fehlgeschlagen) entfernen?',
+          'Alle erledigten Push-Einträge (zugestellt + fehlgeschlagen) entfernen?',
       'everything':
-          'ALLE Push-Eintraege entfernen (zugestellt + fehlgeschlagen + ausstehend)? '
-              'Setzt alle drei Zaehler auf 0. Ausstehende werden nicht mehr gesendet.',
+          'ALLE Push-Einträge entfernen (zugestellt + fehlgeschlagen + ausstehend)? '
+              'Setzt alle drei Zähler auf 0. Ausstehende werden nicht mehr gesendet.',
     };
     final confirmed = await showDialog<bool>(
           context: context,
           builder: (ctx) => WBAlertDialog(
             backgroundColor: const Color(0xFF161311),
-            title: Text(titles[scope] ?? 'Loeschen',
+            title: Text(titles[scope] ?? 'Löschen',
                 style: const TextStyle(color: Colors.white)),
             content: Text(bodies[scope] ?? '',
                 style: const TextStyle(color: Colors.white70)),
@@ -74,7 +74,7 @@ class _PushBroadcastTabState extends State<_PushBroadcastTab> {
                   child: const Text('Abbrechen')),
               TextButton(
                   onPressed: () => Navigator.pop(ctx, true),
-                  child: const Text('Loeschen',
+                  child: const Text('Löschen',
                       style: TextStyle(color: Colors.redAccent))),
             ],
           ),
@@ -86,7 +86,7 @@ class _PushBroadcastTabState extends State<_PushBroadcastTab> {
     if (!mounted) return;
     setState(() => _clearingQueue = false);
     ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-      content: Text(ok ? 'Push-Zaehler bereinigt' : 'Loeschen fehlgeschlagen'),
+      content: Text(ok ? 'Push-Zähler bereinigt' : 'Löschen fehlgeschlagen'),
       backgroundColor: ok ? Colors.green : Colors.redAccent,
     ));
     if (ok) _loadStats();
@@ -148,7 +148,7 @@ class _PushBroadcastTabState extends State<_PushBroadcastTab> {
         title: const Text('Verlauf leeren',
             style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
         content: const Text(
-            'Alle gesendeten Broadcasts aus dem Verlauf loeschen?\nDie Nachrichten wurden bereits zugestellt.',
+            'Alle gesendeten Broadcasts aus dem Verlauf löschen?\nDie Nachrichten wurden bereits zugestellt.',
             style: TextStyle(color: Colors.white70)),
         actions: [
           TextButton(
@@ -254,7 +254,7 @@ class _PushBroadcastTabState extends State<_PushBroadcastTab> {
           if (enq == 0) {
             ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
               content: Text(
-                '⚠️ 0 Empfaenger eingereiht - keine aktiven Push-Subscriptions '
+                '⚠️ 0 Empfänger eingereiht - keine aktiven Push-Subscriptions '
                 'oder falscher Zielbereich gewahlt.',
               ),
               backgroundColor: Colors.orange,
@@ -263,7 +263,7 @@ class _PushBroadcastTabState extends State<_PushBroadcastTab> {
           } else {
             ScaffoldMessenger.of(context).showSnackBar(SnackBar(
               content: Text(
-                  '✅ $enq Empfaenger in Queue - Cron sendet via FCM (max 5min)'),
+                  '✅ $enq Empfänger in Queue - Cron sendet via FCM (max 5min)'),
               backgroundColor: widget.accent,
             ));
           }
@@ -298,7 +298,7 @@ class _PushBroadcastTabState extends State<_PushBroadcastTab> {
     final body = _directBody.text.trim();
     if (recipient.isEmpty || title.isEmpty || body.isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
-        content: Text('Empfaenger, Titel und Nachricht sind Pflichtfelder'),
+        content: Text('Empfänger, Titel und Nachricht sind Pflichtfelder'),
         backgroundColor: Colors.redAccent,
       ));
       return;
@@ -332,13 +332,13 @@ class _PushBroadcastTabState extends State<_PushBroadcastTab> {
         ? 'FCM falsch konfiguriert - es gehen KEINE Push-Nachrichten raus'
         : 'FCM nicht eingerichtet - nur In-App-Benachrichtigungen';
     final detail = isInvalid
-        ? 'Das Secret FCM_SERVICE_ACCOUNT ist gesetzt, aber ungueltig '
+        ? 'Das Secret FCM_SERVICE_ACCOUNT ist gesetzt, aber ungültig '
             '(kein valides Firebase-Service-Account-JSON). Bitte in den '
             'GitHub-Repo-Secrets FCM_SERVICE_ACCOUNT_JSON durch das korrekte '
             'JSON ersetzen und den Worker neu deployen.'
         : 'Kein FCM_SERVICE_ACCOUNT-Secret hinterlegt. Setze es in den '
             'GitHub-Repo-Secrets (FCM_SERVICE_ACCOUNT_JSON), damit echte '
-            'Push-Nachrichten zugestellt werden koennen.';
+            'Push-Nachrichten zugestellt werden können.';
     return Container(
       padding: const EdgeInsets.all(12),
       decoration: WBBoxDecoration(
@@ -362,7 +362,7 @@ class _PushBroadcastTabState extends State<_PushBroadcastTab> {
           Text(detail,
               style: const TextStyle(color: Colors.white70, fontSize: 11)),
           const SizedBox(height: 6),
-          Text('Registrierte Geraete mit Token: $devices',
+          Text('Registrierte Geräte mit Token: $devices',
               style: const TextStyle(color: Colors.white38, fontSize: 11)),
           if (error != null) ...[
             const SizedBox(height: 4),
@@ -469,7 +469,7 @@ class _PushBroadcastTabState extends State<_PushBroadcastTab> {
                             child: CircularProgressIndicator(
                                 strokeWidth: 2, color: Colors.white))
                         : const Icon(Icons.restart_alt_rounded, size: 14),
-                    label: const Text('Alles zuruecksetzen',
+                    label: const Text('Alles zurücksetzen',
                         style: TextStyle(fontSize: 12)),
                     style: OutlinedButton.styleFrom(
                       foregroundColor: Colors.white,
@@ -598,7 +598,7 @@ class _PushBroadcastTabState extends State<_PushBroadcastTab> {
                 TextField(
                   controller: _directUsername,
                   style: const TextStyle(color: Colors.white),
-                  decoration: _inputDeco('Name oder @Username des Empfaengers'),
+                  decoration: _inputDeco('Name oder @Username des Empfängers'),
                 ),
                 const SizedBox(height: 10),
                 TextField(

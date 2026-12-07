@@ -280,11 +280,11 @@ class _CinematicSplashScreenState extends State<CinematicSplashScreen>
                   child: Opacity(
                     opacity: 0.45,
                     child: Text(
-                      'TIPPEN ZUM UEBERSPRINGEN',
+                      'Tippen zum Überspringen',
                       style: TextStyle(
                         color: Colors.white.withValues(alpha: 0.6),
                         fontSize: 10,
-                        letterSpacing: 2,
+                        letterSpacing: 0,
                         fontWeight: FontWeight.w500,
                       ),
                     ),
@@ -319,13 +319,13 @@ class _FilmTitle extends StatelessWidget {
             colors: [Color(0xFFEBD9B0), Color(0xFFCFC3E8), Color(0xFFB4DDD3)],
           ).createShader(rect),
           child: const Text(
-            'WELTENBIBLIOTHEK',
+            'Weltenbibliothek',
             maxLines: 1,
             softWrap: false,
             style: TextStyle(
               fontSize: 24,
               fontWeight: FontWeight.w300,
-              letterSpacing: 7,
+              letterSpacing: 0,
               color: Colors.white,
               height: 1.2,
             ),
@@ -561,13 +561,13 @@ class _LogoReveal extends StatelessWidget {
                   colors: [_gold, _energieColor, _ursprungColor],
                 ).createShader(rect),
                 child: Text(
-                  'WELTENBIBLIOTHEK',
+                  'Weltenbibliothek',
                   maxLines: 1,
                   softWrap: false,
                   style: TextStyle(
                     fontSize: 26,
                     fontWeight: FontWeight.w900,
-                    letterSpacing: 8.0 * fade,
+                    letterSpacing: 0 * fade,
                     color: Colors.white,
                     height: 1,
                   ),
@@ -602,7 +602,7 @@ class _Subtitle extends StatelessWidget {
               style: TextStyle(
                 color: Colors.white.withValues(alpha: 0.75),
                 fontSize: 12,
-                letterSpacing: 3,
+                letterSpacing: 0,
                 fontWeight: FontWeight.w400,
                 fontStyle: FontStyle.italic,
                 height: 1.4,

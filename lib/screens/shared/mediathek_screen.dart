@@ -218,7 +218,7 @@ class _MediathekScreenState extends State<MediathekScreen> {
               color: Colors.white,
               fontWeight: FontWeight.w300,
               fontSize: 26,
-              letterSpacing: 2,
+              letterSpacing: 0,
               shadows: [
                 Shadow(color: _primary.withValues(alpha: 0.4), blurRadius: 20),
               ],

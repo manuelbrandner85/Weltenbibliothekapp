@@ -20,7 +20,7 @@ class _FrequencyGeneratorScreenLegacyState
       backgroundColor: Color(0xFF0A0A0A),
       appBar: WBGlassAppBar(
         world: WBWorld.energie,
-        title: '🎵 Frequenz-Generator',
+        title: 'Frequenz-Generator',
       ),
       body: Container(
         decoration: WBBoxDecoration(

@@ -117,7 +117,7 @@ class _MachtindexChartWidgetState extends State<MachtindexChartWidget> {
                 final isSelected = _filterKategorie == kategorie;
                 return FilterChip(
                   label: Text(
-                    kategorie.toUpperCase(),
+                    kategorie,
                     style: TextStyle(
                       color: isSelected ? Colors.black : Colors.white70,
                       fontSize: 11,
@@ -142,7 +142,7 @@ class _MachtindexChartWidgetState extends State<MachtindexChartWidget> {
               segments: chartTypen.map((typ) {
                 return ButtonSegment(
                   value: typ,
-                  label: Text(typ.toUpperCase()),
+                  label: Text(typ),
                   icon: Icon(_getChartIcon(typ)),
                 );
               }).toList(),
@@ -401,7 +401,7 @@ class _MachtindexChartWidgetState extends State<MachtindexChartWidget> {
                         ),
                       ),
                       Text(
-                        eintrag.kategorie.toUpperCase(),
+                        eintrag.kategorie,
                         style: TextStyle(
                           color: _getKategorieColor(eintrag.kategorie),
                           fontSize: 12,
@@ -512,7 +512,7 @@ class _MachtindexChartWidgetState extends State<MachtindexChartWidget> {
                       ),
                     ),
                     Text(
-                      eintrag.kategorie.toUpperCase(),
+                      eintrag.kategorie,
                       style: TextStyle(
                         color: _getKategorieColor(eintrag.kategorie),
                         fontSize: 12,

@@ -43,15 +43,15 @@ class _EventPredictorScreenState extends State<EventPredictorScreen>
         'title': 'Globale Wirtschaftskrise 2025',
         'timeframe': '2025-Q2',
         'category': 'economy',
-        'patterns': ['Aehnlich 2008', 'Schuldenblase', 'Inflation 1970er'],
+        'patterns': ['Ähnlich 2008', 'Schuldenblase', 'Inflation 1970er'],
         'indicators': [
-          'Inflation >7% in Industrielaendern',
+          'Inflation >7% in Industrieländern',
           'Zentralbanken Zinsen 5%+',
           'Aktienmarkt -20% Korrekturen',
           'Immobilienpreise fallen US/EU'
         ],
         'description':
-            'Historische Schuldenblasen fuehren zu Finanzkrisen. Aktuelle Zinspolitik verschaerft Spannungen.',
+            'Historische Schuldenblasen führen zu Finanzkrisen. Aktuelle Zinspolitik verschärft Spannungen.',
         'alternativePerspektive':
             'Mainstream verschweigt: Fiat-Geldsystem am Ende. Bitcoin & Edelmetalle als Schutz.',
       },
@@ -63,17 +63,17 @@ class _EventPredictorScreenState extends State<EventPredictorScreen>
         'patterns': ['Euro-Krise 2011-2013', 'Staatsschuldenkrise'],
         'indicators': [
           'Italien Schuldenquote >150%',
-          'EZB Bondaufkaeufe steigen',
-          'Sued-Nord-Spreads ausweiten',
+          'EZB Bondaufkäufe steigen',
+          'Süd-Nord-Spreads ausweiten',
         ],
         'description':
-            'Strukturprobleme der Eurozone ungeloest. Suedlaender-Schulden nicht tragfaehig.',
+            'Strukturprobleme der Eurozone ungeloest. Südländer-Schulden nicht tragfähig.',
         'alternativePerspektive':
-            'EU-Zentralisierung gescheitert. Dezentrale Loesungen noetig.',
+            'EU-Zentralisierung gescheitert. Dezentrale Lösungen noetig.',
       },
       {
         'id': 'brics-currency',
-        'title': 'BRICS-Waehrung Launch',
+        'title': 'BRICS-Währung Launch',
         'timeframe': '2024-2025',
         'category': 'economy',
         'patterns': ['Petrodollar Ende', 'Goldrueckdeckung'],
@@ -83,7 +83,7 @@ class _EventPredictorScreenState extends State<EventPredictorScreen>
           'De-Dollarisierung beschleunigt',
         ],
         'description':
-            'BRICS-Staaten arbeiten an Dollar-Alternative. Gold-gedeckte Waehrung geplant.',
+            'BRICS-Staaten arbeiten an Dollar-Alternative. Gold-gedeckte Währung geplant.',
         'alternativePerspektive':
             'Multipolare Weltordnung entsteht. Dollar-Hegemonie endet.',
       },
@@ -97,11 +97,11 @@ class _EventPredictorScreenState extends State<EventPredictorScreen>
         'patterns': ['Kalter Krieg', 'Balkan 1990er'],
         'indicators': [
           'NATO-Russland Spannungen maximal',
-          'Militaerausgaben steigen EU >2%',
+          'Militärausgaben steigen EU >2%',
           'Wehrpflicht-Diskussionen',
         ],
         'description':
-            'Militarisierung fuehrt historisch zu Konflikten. Rhetorik verschaerft sich.',
+            'Militarisierung führt historisch zu Konflikten. Rhetorik verschärft sich.',
         'alternativePerspektive':
             'Waffenlobby profitiert. Friedensbewegung totgeschwiegen.',
       },
@@ -112,32 +112,32 @@ class _EventPredictorScreenState extends State<EventPredictorScreen>
         'category': 'politics',
         'patterns': ['Brexit 2016', 'Sowjetunion Zerfall'],
         'indicators': [
-          'Rechtspopulisten staerker',
+          'Rechtspopulisten stärker',
           'EU-Kritik steigt',
-          'Bruessel-Distanz waechst',
+          'Brüssel-Distanz wächst',
         ],
         'description':
-            'Zentrifugale Kraefte in EU staerker. Mitgliedstaaten wollen Souveraenitaet.',
+            'Zentrifugale Kräfte in EU stärker. Mitgliedstaaten wollen Souveränität.',
         'alternativePerspektive':
-            'Demokratiedefizit EU nicht loesbar. Dezentralisierung ist Zukunft.',
+            'Demokratiedefizit EU nicht lösbar. Dezentralisierung ist Zukunft.',
       },
     ],
     'technology': [
       {
         'id': 'ki-arbeitsmarkt',
-        'title': 'KI ersetzt 30% der Buerojobs',
+        'title': 'KI ersetzt 30% der Bürojobs',
         'timeframe': '2025-2027',
         'category': 'technology',
         'patterns': ['Industrielle Revolution', 'Automatisierung'],
         'indicators': [
-          'GPT-Modelle uebernehmen Texte',
+          'GPT-Modelle übernehmen Texte',
           'Junior-Jobs verschwinden',
           'Entlassungswellen Tech',
         ],
         'description':
-            'KI-Modelle ersetzen Routine-Buerojobs schneller als erwartet.',
+            'KI-Modelle ersetzen Routine-Bürojobs schneller als erwartet.',
         'alternativePerspektive':
-            'Tech-Konzerne profitieren. Soziale Spaltung verschaerft.',
+            'Tech-Konzerne profitieren. Soziale Spaltung verschärft.',
       },
     ],
     'society': [
@@ -153,7 +153,7 @@ class _EventPredictorScreenState extends State<EventPredictorScreen>
           'Bewegungsprofile Standard',
         ],
         'description':
-            'Technologie ermoeglicht totalitaere Ueberwachung. Privatsphaere verschwindet.',
+            'Technologie ermöglicht totalitäre Überwachung. Privatsphäre verschwindet.',
         'alternativePerspektive':
             'Social-Credit-System nach chinesischem Vorbild geplant.',
       },
@@ -222,12 +222,12 @@ class _EventPredictorScreenState extends State<EventPredictorScreen>
         flexibleSpace: const WBAppBarWall(world: WBWorld.materie),
         backgroundColor: const Color(0xFF0D47A1),
         elevation: 0,
-        title: const Text('EREIGNISPROGNOSE',
+        title: const Text('Ereignisprognose',
             style: TextStyle(
                 color: Colors.white,
                 fontSize: 16,
                 fontWeight: FontWeight.bold,
-                letterSpacing: 2)),
+                letterSpacing: 0)),
         bottom: TabBar(
           controller: _tab,
           isScrollable: true,
@@ -235,12 +235,12 @@ class _EventPredictorScreenState extends State<EventPredictorScreen>
           labelColor: Colors.white,
           unselectedLabelColor: Colors.white60,
           labelStyle: const TextStyle(
-              fontSize: 12, fontWeight: FontWeight.bold, letterSpacing: 1),
+              fontSize: 12, fontWeight: FontWeight.bold, letterSpacing: 0),
           tabs: const [
-            Tab(text: 'KLASSIK'),
-            Tab(text: 'LIVE'),
-            Tab(text: 'COMMUNITY'),
-            Tab(text: 'ARCHIV'),
+            Tab(text: 'Klassik'),
+            Tab(text: 'Live'),
+            Tab(text: 'Community'),
+            Tab(text: 'Archiv'),
           ],
         ),
       ),
@@ -413,12 +413,12 @@ class _EventPredictorScreenState extends State<EventPredictorScreen>
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      const Text('ALTERNATIVE PERSPEKTIVE',
+                      const Text('Alternative Perspektive',
                           style: TextStyle(
                               color: Color(0xFFE91E63),
                               fontSize: 10,
                               fontWeight: FontWeight.bold,
-                              letterSpacing: 1)),
+                              letterSpacing: 0)),
                       const SizedBox(height: 4),
                       Text(pred['alternativePerspektive'],
                           style: const TextStyle(
@@ -665,9 +665,9 @@ class _LiveIndicatorsTabState extends State<_LiveIndicatorsTab>
                 const TextStyle(fontSize: 11, fontWeight: FontWeight.bold),
             tabs: [
               Tab(text: 'GDELT (${_count(_gdelt)})'),
-              Tab(text: 'BEBEN (${_count(_quakes)})'),
-              Tab(text: 'SONNE (${_count(_flares)})'),
-              Tab(text: 'GUARDIAN (${_count(_news)})'),
+              Tab(text: 'Beben (${_count(_quakes)})'),
+              Tab(text: 'Sonne (${_count(_flares)})'),
+              Tab(text: 'Guardian (${_count(_news)})'),
             ],
           ),
         ),
@@ -1021,7 +1021,7 @@ class _ArchivTabState extends State<_ArchivTab> {
                   Icon(Icons.archive_outlined,
                       color: Colors.white.withValues(alpha: 0.3), size: 64),
                   const SizedBox(height: 12),
-                  WBEmptyText('Noch keine aufgeloeste Vorhersagen.',
+                  WBEmptyText('Noch keine aufgelöste Vorhersagen.',
                       style: TextStyle(
                           color: Colors.white.withValues(alpha: 0.5),
                           fontSize: 14)),

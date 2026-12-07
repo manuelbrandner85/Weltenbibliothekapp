@@ -59,7 +59,7 @@ class _CrystalDatabaseScreenState extends State<CrystalDatabaseScreen> {
       backgroundColor: Color(0xFF0A0A0A),
       appBar: WBGlassAppBar(
         world: WBWorld.energie,
-        title: '💎 Kristall-Datenbank',
+        title: 'Kristall-Datenbank',
         actions: [
           PopupMenuButton<String>(
             icon: Icon(Icons.filter_list),

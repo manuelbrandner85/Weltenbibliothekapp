@@ -692,7 +692,7 @@ class _EnergieLiveChatScreenState extends State<EnergieLiveChatScreen>
             mainAxisSize: MainAxisSize.min,
             children: [
               const Text(
-                '🎨 Wähle deinen Avatar',
+                'Wähle deinen Avatar',
                 style: TextStyle(
                   color: Colors.white,
                   fontSize: 20,
@@ -777,7 +777,7 @@ class _EnergieLiveChatScreenState extends State<EnergieLiveChatScreen>
         if (mounted) {
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
-              content: Text('✅ Avatar geändert: $selected'),
+              content: Text('Avatar geändert: $selected'),
               backgroundColor: Colors.green,
               duration: const Duration(seconds: 1),
             ),
@@ -2300,7 +2300,7 @@ class _EnergieLiveChatScreenState extends State<EnergieLiveChatScreen>
         if (mounted) {
           ScaffoldMessenger.of(context).showSnackBar(
             const SnackBar(
-              content: Text('✅ Nachricht bearbeitet'),
+              content: Text('Nachricht bearbeitet'),
               backgroundColor: Colors.green,
               duration: Duration(seconds: 2),
             ),
@@ -2317,7 +2317,7 @@ class _EnergieLiveChatScreenState extends State<EnergieLiveChatScreen>
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
               content:
-                  Text('❌ Etwas ist schiefgelaufen. Bitte erneut versuchen.'),
+                  Text('Etwas ist schiefgelaufen. Bitte erneut versuchen.'),
               backgroundColor: Colors.red,
               duration: const Duration(seconds: 3),
             ),
@@ -2379,7 +2379,7 @@ class _EnergieLiveChatScreenState extends State<EnergieLiveChatScreen>
           if (mounted) {
             ScaffoldMessenger.of(context).showSnackBar(
               const SnackBar(
-                content: Text('✅ Ausstehende Nachricht verworfen'),
+                content: Text('Ausstehende Nachricht verworfen'),
                 backgroundColor: Colors.green,
                 duration: Duration(seconds: 2),
               ),
@@ -2403,7 +2403,7 @@ class _EnergieLiveChatScreenState extends State<EnergieLiveChatScreen>
         if (mounted) {
           ScaffoldMessenger.of(context).showSnackBar(
             const SnackBar(
-              content: Text('✅ Nachricht gelöscht'),
+              content: Text('Nachricht gelöscht'),
               backgroundColor: Colors.green,
               duration: Duration(seconds: 2),
             ),
@@ -2422,7 +2422,7 @@ class _EnergieLiveChatScreenState extends State<EnergieLiveChatScreen>
           ScaffoldMessenger.of(context).showSnackBar(
             const SnackBar(
               content:
-                  Text('❌ Löschen fehlgeschlagen. Bitte erneut versuchen.'),
+                  Text('Löschen fehlgeschlagen. Bitte erneut versuchen.'),
               backgroundColor: Colors.red,
               duration: Duration(seconds: 3),
             ),
@@ -2548,7 +2548,7 @@ class _EnergieLiveChatScreenState extends State<EnergieLiveChatScreen>
                             });
                             _scheduledTimers.add(t);
                             ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-                              content: Text('✅ Geplant für ${labels[i]}'),
+                              content: Text('Geplant für ${labels[i]}'),
                               backgroundColor: const Color(0xFF9B51E0),
                               duration: const Duration(seconds: 2),
                             ));

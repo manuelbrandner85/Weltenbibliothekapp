@@ -340,7 +340,7 @@ class _StatsDashboardScreenState extends State<StatsDashboardScreen> {
                         const SizedBox(height: 24),
                         if (_categoryDistribution.isNotEmpty) ...[
                           _buildSectionHeader(
-                              '📊 Aktivitätsübersicht', 'Deine Beiträge'),
+                              'Aktivitätsübersicht', 'Deine Beiträge'),
                           const SizedBox(height: 16),
                           CategoryPieChart(
                             data: _categoryDistribution,
@@ -349,7 +349,7 @@ class _StatsDashboardScreenState extends State<StatsDashboardScreen> {
                           const SizedBox(height: 24),
                         ],
                         _buildSectionHeader(
-                            '📈 Beitragsfortschritt', 'Letzte 30 Tage'),
+                            'Beitragsfortschritt', 'Letzte 30 Tage'),
                         const SizedBox(height: 16),
                         ReadingProgressChart(
                           data: _progressHistory,
@@ -357,7 +357,7 @@ class _StatsDashboardScreenState extends State<StatsDashboardScreen> {
                         ),
                         const SizedBox(height: 24),
                         _buildSectionHeader(
-                            '🔥 Chat-Aktivitätsverlauf', 'Letzte 90 Tage'),
+                            'Chat-Aktivitätsverlauf', 'Letzte 90 Tage'),
                         const SizedBox(height: 16),
                         StreakHeatmap(
                           data: _streakData,
@@ -368,7 +368,7 @@ class _StatsDashboardScreenState extends State<StatsDashboardScreen> {
                           child: Padding(
                             padding: const EdgeInsets.symmetric(vertical: 24),
                             child: Text(
-                              '💡 Tipp: Schreibe Posts und chatte täglich, um deinen Streak zu erhöhen!',
+                              'Tipp: Schreibe Posts und chatte täglich, um deinen Streak zu erhöhen!',
                               style: TextStyle(
                                 color: Colors.grey[600],
                                 fontSize: 12,

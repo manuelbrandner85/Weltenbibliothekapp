@@ -209,7 +209,7 @@ class _MentorSessionScreenState extends State<MentorSessionScreen>
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(
-            content: Text('Mikrofon nicht verfuegbar oder Berechtigung fehlt.'),
+            content: Text('Mikrofon nicht verfügbar oder Berechtigung fehlt.'),
           ),
         );
       }
@@ -483,7 +483,7 @@ class _MentorSessionScreenState extends State<MentorSessionScreen>
               size: 22,
             ),
             onPressed: _messages.isEmpty ? null : _confirmClearHistory,
-            tooltip: 'Verlauf loeschen',
+            tooltip: 'Verlauf löschen',
           ),
         ],
       ),
@@ -496,11 +496,11 @@ class _MentorSessionScreenState extends State<MentorSessionScreen>
       context: context,
       builder: (ctx) => WBAlertDialog(
         backgroundColor: const Color(0xFF1A140F),
-        title: const Text('Verlauf loeschen?',
+        title: const Text('Verlauf löschen?',
             style: TextStyle(color: Colors.white, fontSize: 16)),
         content: const Text(
-          'Alle Nachrichten dieser Mentor-Session werden geloescht. '
-          'Das kann nicht rueckgaengig gemacht werden.',
+          'Alle Nachrichten dieser Mentor-Session werden gelöscht. '
+          'Das kann nicht rückgängig gemacht werden.',
           style: TextStyle(color: Colors.white70, fontSize: 13, height: 1.4),
         ),
         actions: [
@@ -512,7 +512,7 @@ class _MentorSessionScreenState extends State<MentorSessionScreen>
           FilledButton(
             onPressed: () => Navigator.pop(ctx, true),
             style: FilledButton.styleFrom(backgroundColor: Colors.red.shade700),
-            child: const Text('Loeschen'),
+            child: const Text('Löschen'),
           ),
         ],
       ),
@@ -525,7 +525,7 @@ class _MentorSessionScreenState extends State<MentorSessionScreen>
       _lastResponse = '';
     });
     ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(content: Text('Verlauf geloescht.')),
+      const SnackBar(content: Text('Verlauf gelöscht.')),
     );
   }
 
@@ -572,7 +572,7 @@ class _MentorSessionScreenState extends State<MentorSessionScreen>
             style: TextStyle(
               color: _accent.withValues(alpha: 0.8),
               fontSize: 14,
-              letterSpacing: 1.5,
+              letterSpacing: 0,
               fontWeight: FontWeight.w500,
             ),
           ),

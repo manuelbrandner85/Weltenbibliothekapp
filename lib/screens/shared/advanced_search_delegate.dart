@@ -95,12 +95,12 @@ class AdvancedSearchDelegate extends SearchDelegate<KnowledgeEntry?> {
           showResults(context);
         },
         itemBuilder: (context) => [
-          const PopupMenuItem(value: 'relevance', child: Text('🎯 Relevanz')),
-          const PopupMenuItem(value: 'newest', child: Text('🆕 Neueste')),
-          const PopupMenuItem(value: 'oldest', child: Text('📅 Älteste')),
-          const PopupMenuItem(value: 'popular', child: Text('🔥 Beliebt')),
+          const PopupMenuItem(value: 'relevance', child: Text('Relevanz')),
+          const PopupMenuItem(value: 'newest', child: Text('Neueste')),
+          const PopupMenuItem(value: 'oldest', child: Text('Älteste')),
+          const PopupMenuItem(value: 'popular', child: Text('Beliebt')),
           const PopupMenuItem(value: 'az', child: Text('🔤 A-Z')),
-          const PopupMenuItem(value: 'readtime', child: Text('⏱️ Lesezeit')),
+          const PopupMenuItem(value: 'readtime', child: Text('Lesezeit')),
         ],
       ),
     ];

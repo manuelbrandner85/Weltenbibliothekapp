@@ -420,7 +420,7 @@ class _YogaAsanaGuideScreenState extends State<YogaAsanaGuideScreen> {
       backgroundColor: Color(0xFF0A0A0A),
       appBar: WBGlassAppBar(
         world: WBWorld.energie,
-        title: '🧘‍♀️ Yoga Asana Guide',
+        title: 'Yoga Asana Guide',
       ),
       body: Container(
         decoration: WBBoxDecoration(

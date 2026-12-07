@@ -83,7 +83,7 @@ extension _Widgets2 on _NumerologyCalculatorScreenState {
                   color: Colors.redAccent,
                   fontSize: 13,
                   fontWeight: FontWeight.w800,
-                  letterSpacing: 1.0)),
+                  letterSpacing: 0)),
           const SizedBox(height: 6),
           ...missing.map((n) => Padding(
                 padding: const EdgeInsets.only(bottom: 8),
@@ -273,12 +273,12 @@ extension _Widgets2 on _NumerologyCalculatorScreenState {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            title.toUpperCase(),
+                            title,
                             style: TextStyle(
                               fontSize: 11,
                               color: Colors.white.withValues(alpha: 0.75),
                               fontWeight: FontWeight.w700,
-                              letterSpacing: 3.0,
+                              letterSpacing: 0,
                             ),
                           ),
                           const SizedBox(height: 6),
@@ -435,12 +435,12 @@ extension _Widgets2 on _NumerologyCalculatorScreenState {
             ),
             const SizedBox(height: 8),
             const Text(
-              'DEINE KERNFREQUENZ',
+              'Deine Kernfrequenz',
               style: TextStyle(
                 fontSize: 14,
                 color: Colors.white,
                 fontWeight: FontWeight.w600,
-                letterSpacing: 1.5,
+                letterSpacing: 0,
               ),
             ),
             const SizedBox(height: 12),
@@ -480,12 +480,12 @@ extension _Widgets2 on _NumerologyCalculatorScreenState {
                 Icon(Icons.repeat, color: Color(0xFF673AB7), size: 24),
                 SizedBox(width: 12),
                 Text(
-                  '9-JAHRES-ZYKLUS',
+                  '9-Jahres-Zyklus',
                   style: TextStyle(
                     fontSize: 14,
                     color: Color(0xFFCE93D8),
                     fontWeight: FontWeight.bold,
-                    letterSpacing: 1.2,
+                    letterSpacing: 0,
                   ),
                 ),
               ],
@@ -577,7 +577,7 @@ extension _Widgets2 on _NumerologyCalculatorScreenState {
                         fontSize: 14,
                         color: color,
                         fontWeight: FontWeight.bold,
-                        letterSpacing: 1.2,
+                        letterSpacing: 0,
                       ),
                     ),
                   ],
@@ -691,7 +691,7 @@ extension _Widgets2 on _NumerologyCalculatorScreenState {
                         fontSize: 13,
                         color: Color(0xFFFFD700),
                         fontWeight: FontWeight.bold,
-                        letterSpacing: 1.2,
+                        letterSpacing: 0,
                       ),
                     ),
                   ],
@@ -820,12 +820,12 @@ extension _Widgets2 on _NumerologyCalculatorScreenState {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        'HERAUSFORDERUNG $challengeNum · $stage',
+                        'Herausforderung $challengeNum · $stage',
                         style: TextStyle(
                           fontSize: 11,
                           fontWeight: FontWeight.w800,
                           color: color,
-                          letterSpacing: 1.5,
+                          letterSpacing: 0,
                         ),
                       ),
                       const SizedBox(height: 4),
@@ -915,12 +915,12 @@ extension _Widgets2 on _NumerologyCalculatorScreenState {
                     color: Color(0xFFFFD700), size: 32),
                 const SizedBox(width: 12),
                 const Text(
-                  'MEISTERZAHL ENTDECKT!',
+                  'Meisterzahl entdeckt!',
                   style: TextStyle(
                     fontSize: 14,
                     color: Color(0xFFFFD700),
                     fontWeight: FontWeight.bold,
-                    letterSpacing: 1.5,
+                    letterSpacing: 0,
                   ),
                 ),
               ],

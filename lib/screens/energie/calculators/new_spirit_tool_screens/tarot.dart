@@ -39,7 +39,7 @@ class _TarotDailyDrawScreenState extends State<TarotDailyDrawScreen>
       backgroundColor: Color(0xFF0A0A0A),
       appBar: WBGlassAppBar(
         world: WBWorld.energie,
-        title: '🔮 Tarot-Ziehung',
+        title: 'Tarot-Ziehung',
         actions: [
           IconButton(
             icon: Icon(Icons.view_list),
@@ -79,7 +79,7 @@ class _TarotDailyDrawScreenState extends State<TarotDailyDrawScreen>
 
           // Single Card
           _buildLegungCard(
-            '🃏 Tageskarte',
+            'Tageskarte',
             'Eine Karte für heute',
             () => _drawCard(),
           ),
@@ -87,7 +87,7 @@ class _TarotDailyDrawScreenState extends State<TarotDailyDrawScreen>
 
           // 3-Card Reading
           _buildLegungCard(
-            '🎴 3-Karten-Legung',
+            '3-Karten-Legung',
             'Vergangenheit • Gegenwart • Zukunft',
             () => _draw3Cards(),
           ),

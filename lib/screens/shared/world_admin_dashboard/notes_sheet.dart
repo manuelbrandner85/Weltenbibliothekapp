@@ -106,7 +106,7 @@ class _NotesSheetState extends State<_NotesSheet> {
                 icon: const Icon(Icons.close_rounded, color: Colors.white54),
               ),
             ]),
-            const Text('Nur fuer Admins sichtbar -- der Nutzer sieht das nie.',
+            const Text('Nur für Admins sichtbar -- der Nutzer sieht das nie.',
                 style: TextStyle(color: Colors.white38, fontSize: 11)),
             const SizedBox(height: 12),
             Flexible(

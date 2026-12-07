@@ -80,7 +80,7 @@ const List<LessonSeriesEntry> elderFutharkPath24 = [
     subtitle: 'Freude · Wonne · W',
     meaning:
         'Erfüllte Freude, Harmonie der Gemeinschaft, Vollendung der ersten '
-        'Aett. Schatten: oberflächlicher Spaß, Verdrängung.',
+        'Ätt. Schatten: oberflächlicher Spaß, Verdrängung.',
     reflection:
         'Welche echte Freude (nicht Spaß-Ablenkung) hast du heute gespürt?',
   ),

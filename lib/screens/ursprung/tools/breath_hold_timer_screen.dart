@@ -229,7 +229,7 @@ class _BreathHoldTimerScreenState extends State<BreathHoldTimerScreen> {
                           style: TextStyle(
                             color: _cyan.withValues(alpha: 0.9),
                             fontSize: 11,
-                            letterSpacing: 2,
+                            letterSpacing: 0,
                             fontWeight: FontWeight.w600,
                           ),
                         ),
@@ -268,11 +268,11 @@ class _BreathHoldTimerScreenState extends State<BreathHoldTimerScreen> {
               ),
               const SizedBox(height: 24),
               if (_loaded && _records.isNotEmpty) ...[
-                const Text('VERLAUF',
+                const Text('Verlauf',
                     style: TextStyle(
                         color: Colors.white54,
                         fontSize: 11,
-                        letterSpacing: 1.5,
+                        letterSpacing: 0,
                         fontWeight: FontWeight.bold)),
                 const SizedBox(height: 10),
                 for (final r in _records.take(20))
@@ -322,7 +322,7 @@ class _BreathHoldTimerScreenState extends State<BreathHoldTimerScreen> {
                       color: const Color(0xFFFFB300).withValues(alpha: 0.3)),
                 ),
                 child: const Text(
-                  'Sicherheit: niemals im oder am Wasser ueben. Bei '
+                  'Sicherheit: niemals im oder am Wasser üben. Bei '
                   'Schwindel sofort normal weiteratmen. Kein Hyperventilieren.',
                   style: TextStyle(
                       color: Color(0xFFFFD08A), fontSize: 12, height: 1.5),

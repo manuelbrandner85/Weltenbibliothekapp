@@ -66,7 +66,7 @@ extension _Widgets3 on _GematriaCalculatorScreenState {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(
-            content: Text('🗑️ Berechnung gelöscht'),
+            content: Text('Berechnung gelöscht'),
             duration: Duration(seconds: 2),
           ),
         );
@@ -82,7 +82,7 @@ extension _Widgets3 on _GematriaCalculatorScreenState {
 
     if (name1.isEmpty || name2.isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('⚠️ Bitte beide Namen eingeben')),
+        const SnackBar(content: Text('Bitte beide Namen eingeben')),
       );
       return;
     }
@@ -142,7 +142,7 @@ extension _Widgets3 on _GematriaCalculatorScreenState {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(
-            content: Text('✅ Kompatibilitäts-Analyse gespeichert!'),
+            content: Text('Kompatibilitäts-Analyse gespeichert!'),
             backgroundColor: Color(0xFF4CAF50),
             duration: Duration(seconds: 2),
           ),
@@ -174,7 +174,7 @@ extension _Widgets3 on _GematriaCalculatorScreenState {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          _buildSectionTitle('👥 COMMUNITY', 'Teile deine Gematria-Insights'),
+          _buildSectionTitle('Community', 'Teile deine Gematria-Insights'),
           const SizedBox(height: 12),
 
           Text(
@@ -207,7 +207,7 @@ extension _Widgets3 on _GematriaCalculatorScreenState {
                     Icon(Icons.trending_up, color: Color(0xFFFFD700), size: 24),
                     SizedBox(width: 12),
                     Text(
-                      'STATISTIK AUF DIESEM GERÄT',
+                      'Statistik auf diesem Gerät',
                       style: TextStyle(
                         color: Color(0xFFFFD700),
                         fontSize: 14,
@@ -273,7 +273,7 @@ extension _Widgets3 on _GematriaCalculatorScreenState {
               child: ElevatedButton.icon(
                 onPressed: _shareMyGematria,
                 icon: const Icon(Icons.share, size: 18),
-                label: const Text('MEIN GEMATRIA TEILEN'),
+                label: const Text('Mein Gematria teilen'),
                 style: ElevatedButton.styleFrom(
                   backgroundColor: const Color(0xFF9C27B0),
                   padding: const EdgeInsets.symmetric(vertical: 16),
@@ -288,7 +288,7 @@ extension _Widgets3 on _GematriaCalculatorScreenState {
 
           // Recent Shares
           const Text(
-            '💬 NEUESTE BEITRÄGE',
+            'Neueste Beiträge',
             style: TextStyle(
               color: Color(0xFFFFD700),
               fontSize: 14,
@@ -446,7 +446,7 @@ extension _Widgets3 on _GematriaCalculatorScreenState {
                     size: 40, color: Color(0xFF9C27B0)),
                 const SizedBox(height: 12),
                 const Text(
-                  'GEMATRIA-KARTE EXPORTIEREN',
+                  'Gematria-Karte exportieren',
                   style: TextStyle(
                     color: Color(0xFFFFD700),
                     fontSize: 14,
@@ -467,7 +467,7 @@ extension _Widgets3 on _GematriaCalculatorScreenState {
                 OutlinedButton.icon(
                   onPressed: _exportGematriaCard,
                   icon: const Icon(Icons.image, size: 16),
-                  label: const Text('ALS BILD EXPORTIEREN'),
+                  label: const Text('Als Bild exportieren'),
                   style: OutlinedButton.styleFrom(
                     foregroundColor: const Color(0xFF9C27B0),
                     side: const BorderSide(color: Color(0xFF9C27B0)),

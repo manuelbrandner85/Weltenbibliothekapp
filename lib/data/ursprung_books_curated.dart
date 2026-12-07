@@ -15,30 +15,30 @@ final List<KnowledgeEntry> ursprungBooksCurated = [
     description:
         'Die Vision eines Lakota-Medizinmanns - heilige Geometrie des Heiligen Reifes.',
     fullContent: '''
-# Schwarzer Hirsch erzaehlt
+# Schwarzer Hirsch erzählt
 
-> _Ein Lakota-Heiliger uebergibt einem weissen Dichter seine grosse Vision - und damit den Schmerz eines zerschlagenen Volkes._
+> _Ein Lakota-Heiliger übergibt einem weissen Dichter seine grosse Vision - und damit den Schmerz eines zerschlagenen Volkes._
 
 **John G. Neihardt / Heh'aka Sapa (Schwarzer Hirsch) - 1932 - Indigene-Weisheit - ca. 320 Seiten**
 
-## Warum dieses Buch dich zur Erde zurueckbringt
+## Warum dieses Buch dich zur Erde zurückbringt
 
-Du oeffnest dieses Buch und betrittst ein Zelt am Pine Ridge. Ein alter, fast blinder Lakota sitzt vor dir. Er ist 67. Er war 9, als er die grosse Vision hatte. Er war 13 bei Little Bighorn. Er war 27 bei Wounded Knee, als die Soldaten die Frauen und Kinder seines Volkes erschossen. Und jetzt, bevor er stirbt, oeffnet er sein Herz - nicht aus Verbitterung, sondern weil "der heilige Baum tot ist" und vielleicht ein einziger Same aus seiner Erzaehlung neu keimt.
+Du öffnest dieses Buch und betrittst ein Zelt am Pine Ridge. Ein alter, fast blinder Lakota sitzt vor dir. Er ist 67. Er war 9, als er die grosse Vision hatte. Er war 13 bei Little Bighorn. Er war 27 bei Wounded Knee, als die Soldaten die Frauen und Kinder seines Volkes erschossen. Und jetzt, bevor er stirbt, öffnet er sein Herz - nicht aus Verbitterung, sondern weil "der heilige Baum tot ist" und vielleicht ein einziger Same aus seiner Erzählung neu keimt.
 
-Schwarzer Hirsch (Heh'aka Sapa) zeigt dir den Heiligen Reif: alles Lebendige bewegt sich kreisfoermig, weil die Macht der Welt im Kreis arbeitet. Der Wind im Kreis. Die Voegel bauen runde Nester. Die Jahreszeiten kehren wieder. Sogar dein eigenes Leben - vom kindlichen Ich zum alten Ich, das wieder zum Kind wird. Wenn du eine Linie ziehst, wo ein Kreis sein soll, stirbt die Kraft. Das ist seine Diagnose der modernen Welt: zu viele Linien, zu wenige Kreise.
+Schwarzer Hirsch (Heh'aka Sapa) zeigt dir den Heiligen Reif: alles Lebendige bewegt sich kreisförmig, weil die Macht der Welt im Kreis arbeitet. Der Wind im Kreis. Die Vögel bauen runde Nester. Die Jahreszeiten kehren wieder. Sogar dein eigenes Leben - vom kindlichen Ich zum alten Ich, das wieder zum Kind wird. Wenn du eine Linie ziehst, wo ein Kreis sein soll, stirbt die Kraft. Das ist seine Diagnose der modernen Welt: zu viele Linien, zu wenige Kreise.
 
-Du wirst eingeladen in seine Vision: sechs Grossvaeter (die sechs Richtungen) uebergeben ihm die heilige Pfeife, die heilige Wurzel, den heiligen Bogen. Du siehst die Welt von der hoechsten Spitze des heiligen Berges - und erkennst, dass die heilige Mitte UEBERALL ist, wo ein Mensch sich erinnert. Diese Geometrie ist keine Metapher. Sie ist Anweisung zum Leben.
+Du wirst eingeladen in seine Vision: sechs Grossväter (die sechs Richtungen) übergeben ihm die heilige Pfeife, die heilige Wurzel, den heiligen Bogen. Du siehst die Welt von der höchsten Spitze des heiligen Berges - und erkennst, dass die heilige Mitte UEBERALL ist, wo ein Mensch sich erinnert. Diese Geometrie ist keine Metapher. Sie ist Anweisung zum Leben.
 
-Was dich am tiefsten trifft: dieses Buch ist KEIN spirituelles Wellnessprodukt. Es ist eine Klage. Schwarzer Hirsch erzaehlt nicht, um dich zu erleuchten - er erzaehlt, weil er glaubt, gescheitert zu sein. Seine Vision war fuer alle Voelker. Doch sein Volk wurde zertrampelt. Genau diese Demut macht das Buch heilig. Du lernst hier nicht "Schamanismus to go" - du lernst, wie ein Mensch traegt, was nicht zu tragen ist.
+Was dich am tiefsten trifft: dieses Buch ist KEIN spirituelles Wellnessprodukt. Es ist eine Klage. Schwarzer Hirsch erzählt nicht, um dich zu erleuchten - er erzählt, weil er glaubt, gescheitert zu sein. Seine Vision war für alle Völker. Doch sein Volk wurde zertrampelt. Genau diese Demut macht das Buch heilig. Du lernst hier nicht "Schamanismus to go" - du lernst, wie ein Mensch trägt, was nicht zu tragen ist.
 
-Wenn du das Buch zuklappst, schaust du anders auf den naechsten Sonnenaufgang. Du beginnst, die Richtungen zu spueren. Du wirst still vor dem Baum vor deinem Haus.
+Wenn du das Buch zuklappst, schaust du anders auf den nächsten Sonnenaufgang. Du beginnst, die Richtungen zu spüren. Du wirst still vor dem Baum vor deinem Haus.
 
-## 5 Schluessel-Lehren
+## 5 Schlüssel-Lehren
 
-1. **Der Heilige Reif**: Alle Macht der Welt bewegt sich kreisfoermig. Lineares Denken toetet Lebendiges.
-2. **Die sechs Richtungen**: Westen (Donner), Norden (Reinheit), Osten (Licht), Sueden (Wachstum), oben (Geist), unten (Erde). Du stehst immer in der Mitte.
-3. **Die heilige Mitte ist ueberall**: Wo immer ein Mensch in Wahrhaftigkeit steht, dort ist das Zentrum der Welt.
-4. **Vision ohne Tat ist tot**: Eine Vision empfangen verpflichtet zur Verkoerperung im Alltag des Stammes.
+1. **Der Heilige Reif**: Alle Macht der Welt bewegt sich kreisförmig. Lineares Denken tötet Lebendiges.
+2. **Die sechs Richtungen**: Westen (Donner), Norden (Reinheit), Osten (Licht), Süden (Wachstum), oben (Geist), unten (Erde). Du stehst immer in der Mitte.
+3. **Die heilige Mitte ist überall**: Wo immer ein Mensch in Wahrhaftigkeit steht, dort ist das Zentrum der Welt.
+4. **Vision ohne Tat ist tot**: Eine Vision empfangen verpflichtet zur Verkörperung im Alltag des Stammes.
 5. **Trauerarbeit als heilige Pflicht**: Was nicht beweint wird, kann nicht heilen.
 
 ## Zitate
@@ -51,11 +51,11 @@ Wenn du das Buch zuklappst, schaust du anders auf den naechsten Sonnenaufgang. D
 
 ## Erdung im Alltag
 
-Geh morgens vor die Tuer und benenne die vier Himmelsrichtungen laut. Spuere kurz, was jede Richtung dir heute schenkt. Diese kleine Geste reissaufnimmt dich aus dem Bildschirm-Tunnel und stellt dich wieder ins Kreuz der Welt.
+Geh morgens vor die Tür und benenne die vier Himmelsrichtungen laut. Spüre kurz, was jede Richtung dir heute schenkt. Diese kleine Geste reissaufnimmt dich aus dem Bildschirm-Tunnel und stellt dich wieder ins Kreuz der Welt.
 
 ## Wichtige Einordnung
 
-Das Buch ist eine Niederschrift durch den weissen Dichter Neihardt - kein Wort von Schwarzer Hirsch selbst. Lakota-Gelehrte (DeMallie 1984) zeigten, dass Neihardt poetisiert hat. Lies es als Zwiegespraech zweier Welten, nicht als reine Lakota-Quelle.
+Das Buch ist eine Niederschrift durch den weissen Dichter Neihardt - kein Wort von Schwarzer Hirsch selbst. Lakota-Gelehrte (DeMallie 1984) zeigten, dass Neihardt poetisiert hat. Lies es als Zwiegespräch zweier Welten, nicht als reine Lakota-Quelle.
 
 ## Lies danach
 
@@ -66,8 +66,8 @@ Das Buch ist eine Niederschrift durch den weissen Dichter Neihardt - kein Wort v
 
 - **Schwierigkeit**: Mittel
 - **Lesezeit**: ca. 8 Stunden
-- **Bestes Setting**: am Lagerfeuer, langsam, ueber mehrere Abende
-- **Verfuegbar als**: Print, eBook
+- **Bestes Setting**: am Lagerfeuer, langsam, über mehrere Abende
+- **Verfügbar als**: Print, eBook
 ''',
     category: 'Indigene-Weisheit',
     type: 'book',
@@ -101,30 +101,30 @@ Das Buch ist eine Niederschrift durch den weissen Dichter Neihardt - kein Wort v
     fullContent: '''
 # Anastasia - Die klingenden Zedern Russlands
 
-> _Eine Frau, die seit Geburt im Wald lebt, oeffnet einem Stadtmenschen das Buch der Natur._
+> _Eine Frau, die seit Geburt im Wald lebt, öffnet einem Stadtmenschen das Buch der Natur._
 
 **Wladimir Megre - 1996 - Naturphilosophie - ca. 224 Seiten**
 
-## Warum dieses Buch dich zur Erde zurueckbringt
+## Warum dieses Buch dich zur Erde zurückbringt
 
-Du kennst das Gefuehl: der Wald ruft, aber du weisst nicht, wie man hineingeht. Megre, ein nuechterner Flussschiffer auf der Ob in Sibirien, geht hinein - und trifft Anastasia. Sie lebt nackt im Wald, sie isst, was die Erde gibt, sie spricht mit Baeren und Wind. Du wirst spueren, wie sich dein Brustkorb beim Lesen weitet. Etwas in dir erinnert sich.
+Du kennst das Gefühl: der Wald ruft, aber du weisst nicht, wie man hineingeht. Megre, ein nüchterner Flussschiffer auf der Ob in Sibirien, geht hinein - und trifft Anastasia. Sie lebt nackt im Wald, sie isst, was die Erde gibt, sie spricht mit Baeren und Wind. Du wirst spüren, wie sich dein Brustkorb beim Lesen weitet. Etwas in dir erinnert sich.
 
-Anastasias zentrale Erkenntnis ist verblueffend einfach: jede Pflanze, die du selbst pflanzt und der du nahekommst, lernt DICH kennen. Sie speichert deine Schwingung. Wenn du sie spaeter isst, kennt sie deinen Koerper besser als jedes Labor. Sie liefert genau die Substanzen, die du brauchst. Du bist keine Maschine, die "Nährstoffe" braucht - du bist ein Wesen, das in Beziehung gedeiht. Das gilt fuer die Tomate auf deinem Balkon ebenso wie fuer die Zeder im sibirischen Wald.
+Anastasias zentrale Erkenntnis ist verblüffend einfach: jede Pflanze, die du selbst pflanzt und der du nahekommst, lernt DICH kennen. Sie speichert deine Schwingung. Wenn du sie später isst, kennt sie deinen Körper besser als jedes Labor. Sie liefert genau die Substanzen, die du brauchst. Du bist keine Maschine, die "Nährstoffe" braucht - du bist ein Wesen, das in Beziehung gedeiht. Das gilt für die Tomate auf deinem Balkon ebenso wie für die Zeder im sibirischen Wald.
 
-Du wirst entdecken: Anastasias Lehre vom "Familienlandsitz" - ein Hektar Land, auf dem du, deine Familie, deine Baeume, deine Saatgut-Erinnerung leben. Kein Eigentum im Sinne von Besitz, sondern Eigentum im Sinne von Verantwortung. Hier wurzelt eine ganze Bewegung in Osteuropa (heute ueber 400 oekologische Doerfer).
+Du wirst entdecken: Anastasias Lehre vom "Familienlandsitz" - ein Hektar Land, auf dem du, deine Familie, deine Bäume, deine Saatgut-Erinnerung leben. Kein Eigentum im Sinne von Besitz, sondern Eigentum im Sinne von Verantwortung. Hier wurzelt eine ganze Bewegung in Osteuropa (heute über 400 ökologische Dörfer).
 
-Was du beim Lesen lernen wirst: Aufmerksamkeit. Anastasia hoert das Knacken eines Asts auf hundert Meter. Sie riecht, was kommt. Sie sieht Lichter um Menschen herum. Du wirst nicht ploetzlich auch das koennen - aber du wirst aufmerksamer. Du wirst beim naechsten Spaziergang stehen bleiben, einen Baum anfassen, ihm einen Moment zuhoeren. Das ist die Saat, die das Buch in dich pflanzt.
+Was du beim Lesen lernen wirst: Aufmerksamkeit. Anastasia hört das Knacken eines Asts auf hundert Meter. Sie riecht, was kommt. Sie sieht Lichter um Menschen herum. Du wirst nicht plötzlich auch das können - aber du wirst aufmerksamer. Du wirst beim nächsten Spaziergang stehen bleiben, einen Baum anfassen, ihm einen Moment zuhören. Das ist die Saat, die das Buch in dich pflanzt.
 
-Megre ist kein eleganter Schriftsteller. Er ist ein praktischer Mann, der etwas erlebt hat, das ihn aus der Bahn warf - und er erzaehlt es ungeschliffen. Genau das macht das Buch glaubwuerdig. Du wirst spueren: hier hat jemand seine Welt verloren und eine neue gefunden.
+Megre ist kein eleganter Schriftsteller. Er ist ein praktischer Mann, der etwas erlebt hat, das ihn aus der Bahn warf - und er erzählt es ungeschliffen. Genau das macht das Buch glaubwürdig. Du wirst spüren: hier hat jemand seine Welt verloren und eine neue gefunden.
 
-## 6 Schluessel-Lehren
+## 6 Schlüssel-Lehren
 
-1. **Pflanzen erkennen dich**: Eine Pflanze, die du pflanzt und beruehrst, lernt deine biochemische Signatur.
-2. **Saatgut-Ritual**: Saatkorn vor dem Saeen in den Mund nehmen - die Pflanze lernt deinen Speichel.
+1. **Pflanzen erkennen dich**: Eine Pflanze, die du pflanzt und berührst, lernt deine biochemische Signatur.
+2. **Saatgut-Ritual**: Saatkorn vor dem Säen in den Mund nehmen - die Pflanze lernt deinen Speichel.
 3. **Familienlandsitz**: 1 Hektar Land pro Familie als Lebensraum, nicht Geldanlage.
-4. **Sonnenstrahlen-Sammeln**: morgens mit den Handflaechen Sonnenenergie "sammeln" und auf den Koerper legen.
-5. **Stille als Wahrnehmungsverstaerker**: nur in der Stille hoerst du, was die Pflanzen dir sagen.
-6. **Liebe als Schoepfungskraft**: das Universum hoert auf Liebe - jeder Hass disharmonisiert.
+4. **Sonnenstrahlen-Sammeln**: morgens mit den Handflächen Sonnenenergie "sammeln" und auf den Körper legen.
+5. **Stille als Wahrnehmungsverstärker**: nur in der Stille hörst du, was die Pflanzen dir sagen.
+6. **Liebe als Schöpfungskraft**: das Universum hört auf Liebe - jeder Hass disharmonisiert.
 
 ## Zitate
 
@@ -136,23 +136,23 @@ Megre ist kein eleganter Schriftsteller. Er ist ein praktischer Mann, der etwas 
 
 ## Erdung im Alltag
 
-Pflanze diese Woche EINE Pflanze. Egal was - Basilikum, Tomate, Schnittlauch. Halte das Saatkorn vorher 30 Sekunden in deiner geschlossenen Hand und denke: "Du und ich, wir leben jetzt zusammen." Beobachte, was in dir geschieht ueber die naechsten Wochen.
+Pflanze diese Woche EINE Pflanze. Egal was - Basilikum, Tomate, Schnittlauch. Halte das Saatkorn vorher 30 Sekunden in deiner geschlossenen Hand und denke: "Du und ich, wir leben jetzt zusammen." Beobachte, was in dir geschieht über die nächsten Wochen.
 
 ## Wichtige Einordnung
 
-Anastasia ist umstritten. Die Russisch-Orthodoxe Kirche hat das Werk als Sekte eingestuft, manche spaetere Baende enthalten antisemitische Passagen und Verschwoerungstheorien - der ERSTE Band (hier besprochen) ist davon noch frei. Lies als poetische Naturphilosophie, nicht als wortwoertliche Wahrheit. Megre ist Geschaeftsmann, kein Heiliger.
+Anastasia ist umstritten. Die Russisch-Orthodoxe Kirche hat das Werk als Sekte eingestuft, manche spätere Bände enthalten antisemitische Passagen und Verschwörungstheorien - der ERSTE Band (hier besprochen) ist davon noch frei. Lies als poetische Naturphilosophie, nicht als wortwörtliche Wahrheit. Megre ist Geschaeftsmann, kein Heiliger.
 
 ## Lies danach
 
 - **Die geheime Sprache der Pflanzen** (Stephen Buhner)
-- **Das geheime Leben der Baeume** (Peter Wohlleben)
+- **Das geheime Leben der Bäume** (Peter Wohlleben)
 
 ## Praktisches
 
 - **Schwierigkeit**: Einsteiger
 - **Lesezeit**: ca. 6 Stunden
 - **Bestes Setting**: im Garten, am Fenster mit Pflanzen
-- **Verfuegbar als**: Print, eBook
+- **Verfügbar als**: Print, eBook
 ''',
     category: 'Naturphilosophie',
     type: 'book',
@@ -189,39 +189,39 @@ Anastasia ist umstritten. Die Russisch-Orthodoxe Kirche hat das Werk als Sekte e
 
 **Carl Sagan - 1980 - Astronomie - ca. 400 Seiten**
 
-## Warum dieses Buch dich zur Erde zurueckbringt
+## Warum dieses Buch dich zur Erde zurückbringt
 
 Du legst dich nachts in eine Wiese und schaust hinauf. Vielleicht ist es Jahre her. Vielleicht hast du es noch nie wirklich getan. Carl Sagan nimmt dich an der Hand und sagt: "Komm, ich zeige dir, was du da siehst." Und dann tut er etwas Seltenes - er macht das Kosmische warm. Er macht es DEINS.
 
-Sagan war Astronom an der Cornell University, NASA-Berater bei den Voyager-Sonden, Mitautor der Goldenen Schallplatte, die jetzt im interstellaren Raum reist. Aber sein Genie war: er konnte ueber Quasare sprechen, als waeren es alte Freunde. "Kosmos" entstand aus einer 13-teiligen Fernsehserie, die 1980 die Welt veraenderte - 500 Millionen Zuschauer in 60 Laendern. Das Buch ist der Schatz dieser Reise.
+Sagan war Astronom an der Cornell University, NASA-Berater bei den Voyager-Sonden, Mitautor der Goldenen Schallplatte, die jetzt im interstellaren Raum reist. Aber sein Genie war: er konnte über Quasare sprechen, als wären es alte Freunde. "Kosmos" entstand aus einer 13-teiligen Fernsehserie, die 1980 die Welt veränderte - 500 Millionen Zuschauer in 60 Ländern. Das Buch ist der Schatz dieser Reise.
 
 Du lernst hier nicht nur Astronomie - du lernst KOSMOLOGISCHES DENKEN. Sagan zeigt dir die Bibliothek von Alexandria, in der Eratosthenes 240 v. Chr. den Erdumfang aus einem Schatten berechnete. Er zeigt dir Hypatia, die letzte heidnische Gelehrte, ermordet von christlichem Mob. Er zeigt dir Kepler, Newton, Einstein - aber er zeigt sie als Menschen, nicht als Ikonen. Du verstehst: Wissenschaft ist nicht Maschine, sie ist Sehnsucht.
 
-Das Erschuetternde: Sagan zeigt dir auch das "blasse blaue Punkt" - die Erde, fotografiert von Voyager 1 aus 6 Milliarden Kilometern Entfernung. Ein einzelner Pixel. Alle Kriege, alle Liebe, alle Religionen, alle Diktaturen - auf diesem einen Pixel. Du wirst nach diesem Kapitel anders durch die Welt laufen. Du wirst andere Menschen nicht mehr so leicht hassen.
+Das Erschütternde: Sagan zeigt dir auch das "blasse blaue Punkt" - die Erde, fotografiert von Voyager 1 aus 6 Milliarden Kilometern Entfernung. Ein einzelner Pixel. Alle Kriege, alle Liebe, alle Religionen, alle Diktaturen - auf diesem einen Pixel. Du wirst nach diesem Kapitel anders durch die Welt laufen. Du wirst andere Menschen nicht mehr so leicht hassen.
 
-Fuer URSPRUNG ist Sagan essentiell, weil er die Verbindung schafft: Du, der Mensch, bist nicht von der Erde GETRENNT - du bist sie. Die Kalziumatome in deinen Knochen wurden in sterbenden Sternen geschmiedet. Das Eisen in deinem Blut kam aus einer Supernova-Explosion vor 5 Milliarden Jahren. Du bist nicht "auf" der Erde - du BIST Erde, die sich selbst betrachtet.
+Für URSPRUNG ist Sagan essentiell, weil er die Verbindung schafft: Du, der Mensch, bist nicht von der Erde GETRENNT - du bist sie. Die Kalziumatome in deinen Knochen wurden in sterbenden Sternen geschmiedet. Das Eisen in deinem Blut kam aus einer Supernova-Explosion vor 5 Milliarden Jahren. Du bist nicht "auf" der Erde - du BIST Erde, die sich selbst betrachtet.
 
-## 7 Schluessel-Kapitel
+## 7 Schlüssel-Kapitel
 
 1. **Das Ufer des kosmischen Ozeans**: Eratosthenes' Schattenmessung als Geburt der Wissenschaft.
-2. **Eine Stimme im kosmischen Fugue**: Wenn das Universum sprechen koennte - wir waeren seine Worte.
+2. **Eine Stimme im kosmischen Fugue**: Wenn das Universum sprechen könnte - wir wären seine Worte.
 3. **Die Harmonie der Welten**: Kepler und die elliptischen Bahnen.
-4. **Himmel und Hoelle**: Venus als Warnung - Klimakatastrophe ist kosmisches Phaenomen.
-5. **Reisen in Raum und Zeit**: Die Lichtgeschwindigkeit als Grenze und Bruecke.
+4. **Himmel und Hölle**: Venus als Warnung - Klimakatastrophe ist kosmisches Phänomen.
+5. **Reisen in Raum und Zeit**: Die Lichtgeschwindigkeit als Grenze und Brücke.
 6. **Die Persistenz der Erinnerung**: DNA als kosmische Bibliothek.
-7. **Wer spricht fuer die Erde?**: Verantwortung als Spezies.
+7. **Wer spricht für die Erde?**: Verantwortung als Spezies.
 
 ## Zitate
 
 > "Wir sind aus Sternenstaub. Wir sind die Art, wie der Kosmos sich selbst erkennt." - _Kap. 1_
 
-> "Schau noch einmal auf den blassen blauen Punkt. Das ist hier. Das ist Zuhause. Das sind wir." - _Pale Blue Dot, spaetere Schrift_
+> "Schau noch einmal auf den blassen blauen Punkt. Das ist hier. Das ist Zuhause. Das sind wir." - _Pale Blue Dot, spätere Schrift_
 
 > "Irgendwo wartet etwas Unglaubliches darauf, entdeckt zu werden." - _Kap. 2_
 
 ## Erdung im Alltag
 
-Eine klare Nacht. Geh raus. Such EINEN Stern und sage laut: "Du bist 50 Lichtjahre entfernt. Dein Licht, das ich jetzt sehe, ist losgegangen, als meine Eltern jung waren." Das veraendert das Gefuehl von Zeit in dir.
+Eine klare Nacht. Geh raus. Such EINEN Stern und sage laut: "Du bist 50 Lichtjahre entfernt. Dein Licht, das ich jetzt sehe, ist losgegangen, als meine Eltern jung waren." Das verändert das Gefühl von Zeit in dir.
 
 ## Lies danach
 
@@ -233,7 +233,7 @@ Eine klare Nacht. Geh raus. Such EINEN Stern und sage laut: "Du bist 50 Lichtjah
 - **Schwierigkeit**: Mittel
 - **Lesezeit**: ca. 12 Stunden
 - **Bestes Setting**: nachts mit Blick in den Himmel
-- **Verfuegbar als**: Print, eBook, Hoerbuch
+- **Verfügbar als**: Print, eBook, Hörbuch
 ''',
     category: 'Astronomie',
     type: 'book',
@@ -269,29 +269,29 @@ Eine klare Nacht. Geh raus. Such EINEN Stern und sage laut: "Du bist 50 Lichtjah
 
 > _Wir sind animal - lebendige Tiere. Sobald wir das vergessen, vergisst die Welt uns._
 
-**David Abram - 2010 - Tiefenoekologie - ca. 320 Seiten**
+**David Abram - 2010 - Tiefenökologie - ca. 320 Seiten**
 
-## Warum dieses Buch dich zur Erde zurueckbringt
+## Warum dieses Buch dich zur Erde zurückbringt
 
-David Abram ist nicht nur Philosoph - er ist Strassenmagier. Er bereiste Asien und lernte bei Schamanen in Bali und Nepal, dass Magie und Oekologie dasselbe sind: beide handeln davon, dass das, was wir "Welt" nennen, in jedem Moment zwischen uns und allem anderen entsteht. "Becoming Animal" ist sein zweites Hauptwerk - und es bringt deinen Koerper ins Denken zurueck.
+David Abram ist nicht nur Philosoph - er ist Strassenmagier. Er bereiste Asien und lernte bei Schamanen in Bali und Nepal, dass Magie und Ökologie dasselbe sind: beide handeln davon, dass das, was wir "Welt" nennen, in jedem Moment zwischen uns und allem anderen entsteht. "Becoming Animal" ist sein zweites Hauptwerk - und es bringt deinen Körper ins Denken zurück.
 
-Du lebst in einer Welt, in der "Geist" oben sitzt und "Materie" unten kriecht. Abram zerschlaegt das. Er schreibt in einem Kapitel ueber Schatten, in einem anderen ueber Haus, in einem dritten ueber Wetter. Jedes Kapitel ist ein Fenster: Wetter ist nicht "draussen" - es bewegt durch deine Lungen, deine Haut, deine Stimmung. Du bist die Atmosphaere. Sie ist du.
+Du lebst in einer Welt, in der "Geist" oben sitzt und "Materie" unten kriecht. Abram zerschlägt das. Er schreibt in einem Kapitel über Schatten, in einem anderen über Haus, in einem dritten über Wetter. Jedes Kapitel ist ein Fenster: Wetter ist nicht "draussen" - es bewegt durch deine Lungen, deine Haut, deine Stimmung. Du bist die Atmosphäre. Sie ist du.
 
-Das Buch lebt von einer einfachen, radikalen Wahrnehmungsuebung: spuere, wie alles dir antwortet. Der Stein, auf dem du sitzt, traegt dich. Die Luft, die du atmest, trat eben aus den Blaettern eines Baums. Deine Stimme, wenn du sprichst, kommt in der Echokurve der Felsen zurueck zu dir. Du bist niemals ALLEIN - du bist immer im Gespraech. Modern zu sein heisst, dieses Gespraech vergessen zu haben.
+Das Buch lebt von einer einfachen, radikalen Wahrnehmungsübung: spüre, wie alles dir antwortet. Der Stein, auf dem du sitzt, trägt dich. Die Luft, die du atmest, trat eben aus den Blättern eines Baums. Deine Stimme, wenn du sprichst, kommt in der Echokurve der Felsen zurück zu dir. Du bist niemals ALLEIN - du bist immer im Gespräch. Modern zu sein heisst, dieses Gespräch vergessen zu haben.
 
-Abram ist kein Sentimentalist. Er ist phaenomenologisch praezise (nach Merleau-Ponty geschult). Jede Behauptung wird vom Koerper geprueft. Wenn er ueber Schatten schreibt, hat er Stunden im Schatten verbracht und nachgefuehlt, wie sich Schatten anfuehlt. Du merkst auf jeder Seite: hier denkt jemand mit Knochen, Haut, Hoeren - nicht nur mit Kopf.
+Abram ist kein Sentimentalist. Er ist phänomenologisch präzise (nach Merleau-Ponty geschult). Jede Behauptung wird vom Körper geprüft. Wenn er über Schatten schreibt, hat er Stunden im Schatten verbracht und nachgefühlt, wie sich Schatten anfühlt. Du merkst auf jeder Seite: hier denkt jemand mit Knochen, Haut, Hören - nicht nur mit Kopf.
 
-Fuer URSPRUNG ist Abram ein Schluessel-Lehrer. Er zeigt: Es geht nicht um Ruckkehr zur Steinzeit. Es geht darum, dass du JETZT, hier, mit dem Smartphone in der Hand, immer noch ein animal bist, das mit der animaten Welt in Resonanz steht. Diese Resonanz zu spueren, ist die eigentliche spirituelle Praxis - und sie braucht kein Ritual, nur deine Aufmerksamkeit.
+Für URSPRUNG ist Abram ein Schlüssel-Lehrer. Er zeigt: Es geht nicht um Ruckkehr zur Steinzeit. Es geht darum, dass du JETZT, hier, mit dem Smartphone in der Hand, immer noch ein animal bist, das mit der animaten Welt in Resonanz steht. Diese Resonanz zu spüren, ist die eigentliche spirituelle Praxis - und sie braucht kein Ritual, nur deine Aufmerksamkeit.
 
 Du wirst dieses Buch langsam lesen. Vielleicht ein Kapitel pro Woche. Es will gekaut werden, nicht geschluckt.
 
-## 6 Schluessel-Lehren
+## 6 Schlüssel-Lehren
 
 1. **Wahrnehmung ist immer reziprok**: Wenn du etwas siehst, sieht es dich.
-2. **Sprache ist sinnlich**: Worte trugen einst den Geschmack von Erde - sie koennen ihn wiederfinden.
+2. **Sprache ist sinnlich**: Worte trugen einst den Geschmack von Erde - sie können ihn wiederfinden.
 3. **Schatten sind lebendig**: Schatten markieren die Beziehung zwischen Sonne, Objekt und dir.
-4. **Wetter ist innerhalb von dir**: Es gibt kein "draussen" - du atmest die Atmosphaere ein.
-5. **Tier-Sein ist Geschenk, nicht Schande**: Erst wenn du dein Tier-Sein annimmst, oeffnet sich Tieferes.
+4. **Wetter ist innerhalb von dir**: Es gibt kein "draussen" - du atmest die Atmosphäre ein.
+5. **Tier-Sein ist Geschenk, nicht Schande**: Erst wenn du dein Tier-Sein annimmst, öffnet sich Tieferes.
 6. **Aufmerksamkeit als Liebesakt**: Wirklich hinschauen ist die radikalste politische Geste in einer ablenkenden Welt.
 
 ## Zitate
@@ -304,7 +304,7 @@ Du wirst dieses Buch langsam lesen. Vielleicht ein Kapitel pro Woche. Es will ge
 
 ## Erdung im Alltag
 
-Setz dich draussen 10 Minuten ohne Telefon. Beobachte EIN Objekt - ein Blatt, einen Stein. Sprich es leise an: "Hallo. Ich sehe dich." Spuere, ob etwas zurueckkommt. Das ist keine Esoterik - das ist phaenomenologisches Training.
+Setz dich draussen 10 Minuten ohne Telefon. Beobachte EIN Objekt - ein Blatt, einen Stein. Sprich es leise an: "Hallo. Ich sehe dich." Spüre, ob etwas zurückkommt. Das ist keine Esoterik - das ist phänomenologisches Training.
 
 ## Lies danach
 
@@ -316,7 +316,7 @@ Setz dich draussen 10 Minuten ohne Telefon. Beobachte EIN Objekt - ein Blatt, ei
 - **Schwierigkeit**: Tief
 - **Lesezeit**: ca. 10 Stunden, langsam
 - **Bestes Setting**: draussen, jedes Kapitel im Wald
-- **Verfuegbar als**: Print, eBook (Original Englisch, Uebersetzungen rar)
+- **Verfügbar als**: Print, eBook (Original Englisch, Übersetzungen rar)
 ''',
     category: 'Tiefenökologie',
     type: 'book',
@@ -350,32 +350,32 @@ Setz dich draussen 10 Minuten ohne Telefon. Beobachte EIN Objekt - ein Blatt, ei
     fullContent: '''
 # The Spell of the Sensuous
 
-> _Vor der Schrift hoerte die Welt zu. Die Buchstaben haben sie verstummen lassen._
+> _Vor der Schrift hörte die Welt zu. Die Buchstaben haben sie verstummen lassen._
 
-**David Abram - 1996 - Tiefenoekologie - ca. 326 Seiten**
+**David Abram - 1996 - Tiefenökologie - ca. 326 Seiten**
 
-## Warum dieses Buch dich zur Erde zurueckbringt
+## Warum dieses Buch dich zur Erde zurückbringt
 
-Dies ist Abrams erstes grosses Werk - und es war eine Bombe. Es zeigte, dass die oekologische Krise keine technische Krise ist, sondern eine WAHRNEHMUNGSKRISE. Wir haben die Faehigkeit verloren, mit der Welt zu sprechen. Und Abram zeigt erstaunlich klar: das hat einen historischen Ort und einen Erfinder. Das phonetische Alphabet, ca. 800 v. Chr. in Griechenland perfektioniert.
+Dies ist Abrams erstes grosses Werk - und es war eine Bombe. Es zeigte, dass die ökologische Krise keine technische Krise ist, sondern eine WAHRNEHMUNGSKRISE. Wir haben die Fähigkeit verloren, mit der Welt zu sprechen. Und Abram zeigt erstaunlich klar: das hat einen historischen Ort und einen Erfinder. Das phonetische Alphabet, ca. 800 v. Chr. in Griechenland perfektioniert.
 
-Du wirst auf einer Reise mitgenommen, die deine Sicht auf Sprache fuer immer veraendert. Vor dem Alphabet enthielten Schriftzeichen noch Bilder von der Welt - aegyptische Hieroglyphen zeigten Voegel, Wasser, Sonne. Du sahst beim Lesen die Welt. Das phonetische Alphabet aber loeste die Buchstaben von allen Welt-Bezuegen ab. Ein "A" zeigt nichts mehr. Es symbolisiert nur noch einen Laut, der vom menschlichen Mund kommt.
+Du wirst auf einer Reise mitgenommen, die deine Sicht auf Sprache für immer verändert. Vor dem Alphabet enthielten Schriftzeichen noch Bilder von der Welt - ägyptische Hieroglyphen zeigten Vögel, Wasser, Sonne. Du sahst beim Lesen die Welt. Das phonetische Alphabet aber löste die Buchstaben von allen Welt-Bezügen ab. Ein "A" zeigt nichts mehr. Es symbolisiert nur noch einen Laut, der vom menschlichen Mund kommt.
 
-Damit, so Abram, begann eine Schliessung: die Bedeutung wanderte aus der Welt heraus in die menschliche Sprache hinein. Plotzlich war "Sinn" etwas, was Menschen MACHTEN, nicht etwas, was die Welt SAGTE. Voegel hoerten auf zu sprechen. Steine wurden tot. Der Wind verlor seine Stimme. Wir wurden allein im Universum - und nannten das "Aufklärung".
+Damit, so Abram, begann eine Schliessung: die Bedeutung wanderte aus der Welt heraus in die menschliche Sprache hinein. Plotzlich war "Sinn" etwas, was Menschen MACHTEN, nicht etwas, was die Welt SAGTE. Vögel hörten auf zu sprechen. Steine wurden tot. Der Wind verlor seine Stimme. Wir wurden allein im Universum - und nannten das "Aufklärung".
 
-Abram studierte mit indigenen Heilern in Bali, Nepal und Nordamerika. Er beobachtete: in oralen Kulturen "spricht" die Landschaft. Jeder Fels hat einen Namen, eine Geschichte, eine Stimme. Die Wahrnehmung ist DURCHLAESSIG. Bei uns ist sie versiegelt - durch die innere Stimme, die staendig liest, denkt, schreibt.
+Abram studierte mit indigenen Heilern in Bali, Nepal und Nordamerika. Er beobachtete: in oralen Kulturen "spricht" die Landschaft. Jeder Fels hat einen Namen, eine Geschichte, eine Stimme. Die Wahrnehmung ist DURCHLAESSIG. Bei uns ist sie versiegelt - durch die innere Stimme, die ständig liest, denkt, schreibt.
 
-Aber - und das ist die Hoffnung - die alphabetische Magie kann auch umgekehrt genutzt werden. Wenn du SCHREIBST, was du wirklich gesehen, gerochen, gespuert hast, kann die Schrift wieder zur Bruecke werden. Poesie ist Abrams Antwort. Phaenomenologische Beschreibung. Das Buch selbst ist Beweis: es ist alphabetische Schrift, die dich zurueck in die sinnliche Welt fuehrt.
+Aber - und das ist die Hoffnung - die alphabetische Magie kann auch umgekehrt genutzt werden. Wenn du SCHREIBST, was du wirklich gesehen, gerochen, gespürt hast, kann die Schrift wieder zur Brücke werden. Poesie ist Abrams Antwort. Phänomenologische Beschreibung. Das Buch selbst ist Beweis: es ist alphabetische Schrift, die dich zurück in die sinnliche Welt führt.
 
-Fuer URSPRUNG ist dies ein Schluesseltext, weil er erklaert, WARUM wir uns von der Erde getrennt FUEHLEN, obwohl wir physisch auf ihr stehen. Es ist nicht "Sünde" oder "Materialismus" - es ist die Art, wie wir gelernt haben, mit Buchstaben zu denken.
+Für URSPRUNG ist dies ein Schlüsseltext, weil er erklärt, WARUM wir uns von der Erde getrennt FUEHLEN, obwohl wir physisch auf ihr stehen. Es ist nicht "Sünde" oder "Materialismus" - es ist die Art, wie wir gelernt haben, mit Buchstaben zu denken.
 
-## 6 Schluessel-Lehren
+## 6 Schlüssel-Lehren
 
-1. **Wahrnehmung ist immer reziprok**: Phaenomenologisches Grundgesetz (von Merleau-Ponty).
-2. **Phonetisches Alphabet als Schnitt**: Loesung der Schrift von der animaten Welt.
-3. **Orale Kulturen sind landschaftlich**: Geschichten leben in geografischen Orten, nicht in Buechern.
-4. **Animismus ist nicht primitiv**: Er ist die Grundwahrnehmung jedes Koerpers vor der Konditionierung.
+1. **Wahrnehmung ist immer reziprok**: Phänomenologisches Grundgesetz (von Merleau-Ponty).
+2. **Phonetisches Alphabet als Schnitt**: Lösung der Schrift von der animaten Welt.
+3. **Orale Kulturen sind landschaftlich**: Geschichten leben in geografischen Orten, nicht in Büchern.
+4. **Animismus ist nicht primitiv**: Er ist die Grundwahrnehmung jedes Körpers vor der Konditionierung.
 5. **Atemraum ist heiliger Raum**: Die Luft als Medium aller Beziehung.
-6. **Wieder-Verzauberung durch Aufmerksamkeit**: Kein Ritual noetig - nur ehrliche Praesenz.
+6. **Wieder-Verzauberung durch Aufmerksamkeit**: Kein Ritual noetig - nur ehrliche Präsenz.
 
 ## Zitate
 
@@ -387,7 +387,7 @@ Fuer URSPRUNG ist dies ein Schluesseltext, weil er erklaert, WARUM wir uns von d
 
 ## Erdung im Alltag
 
-Lies einen Tag lang nichts. Kein Telefon, kein Buch, keine Schilder bewusst lesen. Beobachte, wie sich deine Wahrnehmung der Welt veraendert. Du wirst Tiere, Wolken, Geraeusche STAERKER spueren.
+Lies einen Tag lang nichts. Kein Telefon, kein Buch, keine Schilder bewusst lesen. Beobachte, wie sich deine Wahrnehmung der Welt verändert. Du wirst Tiere, Wolken, Geräusche STAERKER spüren.
 
 ## Lies danach
 
@@ -399,7 +399,7 @@ Lies einen Tag lang nichts. Kein Telefon, kein Buch, keine Schilder bewusst lese
 - **Schwierigkeit**: Tief, akademisch
 - **Lesezeit**: ca. 12 Stunden
 - **Bestes Setting**: Schreibtisch mit Notizbuch, draussen Pausen
-- **Verfuegbar als**: Print, eBook
+- **Verfügbar als**: Print, eBook
 ''',
     category: 'Tiefenökologie',
     type: 'book',
@@ -437,27 +437,27 @@ Lies einen Tag lang nichts. Kein Telefon, kein Buch, keine Schilder bewusst lese
 
 **Tyson Yunkaporta - 2019 - Indigene-Weisheit - ca. 304 Seiten**
 
-## Warum dieses Buch dich zur Erde zurueckbringt
+## Warum dieses Buch dich zur Erde zurückbringt
 
-Du oeffnest dieses Buch und triffst eine Stimme, die du noch nie gehoert hast. Tyson Yunkaporta gehoert zum Apalech-Clan in Far North Queensland. Er ist akademisch geschult, hat in Cambridge gelehrt - und er denkt in BILDERN, nicht in Definitionen. Wenn er etwas erklaeren will, zeichnet er es in den Sand. Das ist keine Folklore. Das ist seine Methode: "Sandzeichnung als Software für Beziehungsdenken."
+Du öffnest dieses Buch und triffst eine Stimme, die du noch nie gehört hast. Tyson Yunkaporta gehört zum Apalech-Clan in Far North Queensland. Er ist akademisch geschult, hat in Cambridge gelehrt - und er denkt in BILDERN, nicht in Definitionen. Wenn er etwas erklären will, zeichnet er es in den Sand. Das ist keine Folklore. Das ist seine Methode: "Sandzeichnung als Software für Beziehungsdenken."
 
-Du lernst das, was er "yarning" nennt - eine Form des Gespraechs, in der man sich aufeinander einlaesst, ohne zu erobern. In westlichen Diskussionen geht es darum, Argumente zu gewinnen. In yarning geht es darum, gemeinsam ein Muster zu erkennen, das groesser ist als jeder Einzelne. Yunkaporta nimmt dich mit in dieses andere Denken - und du wirst plotzlich verstehen, warum westliche Debatten so oft zu nichts fuehren.
+Du lernst das, was er "yarning" nennt - eine Form des Gesprächs, in der man sich aufeinander einlässt, ohne zu erobern. In westlichen Diskussionen geht es darum, Argumente zu gewinnen. In yarning geht es darum, gemeinsam ein Muster zu erkennen, das groesser ist als jeder Einzelne. Yunkaporta nimmt dich mit in dieses andere Denken - und du wirst plotzlich verstehen, warum westliche Debatten so oft zu nichts führen.
 
 Das Buch ist radikal politisch ohne ideologisch zu sein. Yunkaporta zeigt, dass die Probleme der modernen Welt - Klimawandel, Vereinsamung, Aggression - aus der Trennung der Menschen von "Country" entstehen. Country ist nicht "Land" im westlichen Sinn. Country ist das Netzwerk aus Erde, Tieren, Pflanzen, Wasser, Vorfahren und Geschichten, das einen Ort lebendig macht. Wenn du keine Beziehung zu Country hast, bist du krank - egal wie viel Geld du hast.
 
-Was dich beruehren wird: Yunkaporta lacht viel. Sein Buch ist nicht schwer, es ist witzig, frech, manchmal vulgaer. Er nimmt sich nicht zu ernst, und genau deshalb traegst du das Buch nicht als Last weg, sondern als Befreiung. Er sagt direkt: "Don't be a sucker." Hoer auf, jedem Selbsthilfe-Guru zu glauben. Schau auf die Erde unter deinen Fuessen. Da sind die Antworten.
+Was dich berühren wird: Yunkaporta lacht viel. Sein Buch ist nicht schwer, es ist witzig, frech, manchmal vulgär. Er nimmt sich nicht zu ernst, und genau deshalb trägst du das Buch nicht als Last weg, sondern als Befreiung. Er sagt direkt: "Don't be a sucker." Hör auf, jedem Selbsthilfe-Guru zu glauben. Schau auf die Erde unter deinen Füßen. Da sind die Antworten.
 
-Fuer URSPRUNG ist Yunkaporta unverzichtbar, weil er Aboriginal-Denken NICHT als museales Wissen praesentiert, sondern als gegenwaertiges, lebendiges Werkzeug, das auch DU nutzen kannst - vorausgesetzt, du faengst an, in Beziehung zu deinem eigenen "Country" zu treten. Wo wohnst du? Welche Baeume kennen dich? Welche Steine? Wenn du das nicht beantworten kannst, beginnt hier deine Hausaufgabe.
+Für URSPRUNG ist Yunkaporta unverzichtbar, weil er Aboriginal-Denken NICHT als museales Wissen präsentiert, sondern als gegenwärtiges, lebendiges Werkzeug, das auch DU nutzen kannst - vorausgesetzt, du fängst an, in Beziehung zu deinem eigenen "Country" zu treten. Wo wohnst du? Welche Bäume kennen dich? Welche Steine? Wenn du das nicht beantworten kannst, beginnt hier deine Hausaufgabe.
 
-## 7 Schluessel-Lehren
+## 7 Schlüssel-Lehren
 
-1. **Sandzeichnung als Denken**: Komplexitaet wird sichtbar im Bild, nicht in der Definition.
-2. **Yarning statt Debatte**: Gespraech als Muster-Erkennung, nicht Sieg.
+1. **Sandzeichnung als Denken**: Komplexität wird sichtbar im Bild, nicht in der Definition.
+2. **Yarning statt Debatte**: Gespräch als Muster-Erkennung, nicht Sieg.
 3. **Country ist Beziehung**: Land ist ein lebendiges Netzwerk, kein Besitz.
 4. **U-Shape-Story**: Erfolgreiche Geschichten beginnen oben, fallen, steigen - wie Landschaften.
-5. **Respekt fuer Maennlichkeit UND Weiblichkeit**: indigene Kulturen kennen keinen Geschlechterkrieg.
-6. **Nicht "Solution thinking" sondern "Pattern thinking"**: Loesungen schaffen neue Probleme - Muster heilen.
-7. **Demut vor der Komplexitaet**: Niemand kann alles wissen - aber alle gemeinsam koennen den Naechsten Schritt finden.
+5. **Respekt für Männlichkeit UND Weiblichkeit**: indigene Kulturen kennen keinen Geschlechterkrieg.
+6. **Nicht "Solution thinking" sondern "Pattern thinking"**: Lösungen schaffen neue Probleme - Muster heilen.
+7. **Demut vor der Komplexität**: Niemand kann alles wissen - aber alle gemeinsam können den Nächsten Schritt finden.
 
 ## Zitate
 
@@ -469,7 +469,7 @@ Fuer URSPRUNG ist Yunkaporta unverzichtbar, weil er Aboriginal-Denken NICHT als 
 
 ## Erdung im Alltag
 
-Geh raus mit einem Stock. Such einen sandigen oder erdigen Platz. Zeichne dein heutiges Problem als Bild - nicht als Wort. Schau es an. Frag: "Was passt nicht?" Loesch es. Zeichne neu. Mach das 10 Minuten. Du wirst neue Verbindungen sehen.
+Geh raus mit einem Stock. Such einen sandigen oder erdigen Platz. Zeichne dein heutiges Problem als Bild - nicht als Wort. Schau es an. Frag: "Was passt nicht?" Lösch es. Zeichne neu. Mach das 10 Minuten. Du wirst neue Verbindungen sehen.
 
 ## Lies danach
 
@@ -478,10 +478,10 @@ Geh raus mit einem Stock. Such einen sandigen oder erdigen Platz. Zeichne dein h
 
 ## Praktisches
 
-- **Schwierigkeit**: Mittel - aber zugaenglich geschrieben
+- **Schwierigkeit**: Mittel - aber zugänglich geschrieben
 - **Lesezeit**: ca. 9 Stunden
 - **Bestes Setting**: draussen mit Stock und Sand
-- **Verfuegbar als**: Print, eBook, Hoerbuch
+- **Verfügbar als**: Print, eBook, Hörbuch
 ''',
     category: 'Indigene-Weisheit',
     type: 'book',
@@ -515,33 +515,33 @@ Geh raus mit einem Stock. Such einen sandigen oder erdigen Platz. Zeichne dein h
     fullContent: '''
 # Braiding Sweetgrass
 
-> _Die Pflanzen sind unsere aeltesten Lehrer. Auch die Wissenschaft beginnt, ihnen zuzuhoeren._
+> _Die Pflanzen sind unsere ältesten Lehrer. Auch die Wissenschaft beginnt, ihnen zuzuhören._
 
 **Robin Wall Kimmerer - 2013 - Pflanzenmedizin - ca. 384 Seiten**
 
-## Warum dieses Buch dich zur Erde zurueckbringt
+## Warum dieses Buch dich zur Erde zurückbringt
 
-Robin Wall Kimmerer ist Botanikprofessorin und gehoert zur Citizen Potawatomi Nation. Sie kann in einem Atemzug DNA-Sequenzen erklaeren UND ein Dankgebet an die Eschen sprechen. "Braiding Sweetgrass" ist genau das: ein geflochtenes Buch. Drei Straenge - indigene Weisheit, wissenschaftliche Erkenntnis, persoenliche Erfahrung - werden ineinander gewunden wie das heilige Sweetgrass (Hierochloe odorata), das die Potawatomi zu Zoepfen flechten.
+Robin Wall Kimmerer ist Botanikprofessorin und gehört zur Citizen Potawatomi Nation. Sie kann in einem Atemzug DNA-Sequenzen erklären UND ein Dankgebet an die Eschen sprechen. "Braiding Sweetgrass" ist genau das: ein geflochtenes Buch. Drei Stränge - indigene Weisheit, wissenschaftliche Erkenntnis, persönliche Erfahrung - werden ineinander gewunden wie das heilige Sweetgrass (Hierochloe odorata), das die Potawatomi zu Zoepfen flechten.
 
-Du lernst Dinge, die du nirgendwo sonst zusammen liest: Wie der "Honor the Harvest"-Codex jedes traditionelle Sammeln regelt - du nimmst nie die erste Pflanze (sie koennte die einzige sein) und nie die letzte (sie ist die Mutter). Wie die "Drei Schwestern" (Mais, Bohnen, Kuerbis) sich gegenseitig naehren - botanisch nachweisbar UND mythologisch ueberliefert. Wie ein Blueblattfeld in einer Indianerreservation eine groessere Biodiversitaet hat als der Naturpark nebenan - weil dort INTERAKTION stattfindet, nicht nur "Schutz".
+Du lernst Dinge, die du nirgendwo sonst zusammen liest: Wie der "Honor the Harvest"-Codex jedes traditionelle Sammeln regelt - du nimmst nie die erste Pflanze (sie könnte die einzige sein) und nie die letzte (sie ist die Mutter). Wie die "Drei Schwestern" (Mais, Bohnen, Kürbis) sich gegenseitig nähren - botanisch nachweisbar UND mythologisch überliefert. Wie ein Blueblattfeld in einer Indianerreservation eine groessere Biodiversität hat als der Naturpark nebenan - weil dort INTERAKTION stattfindet, nicht nur "Schutz".
 
-Kimmerers Sprache ist Geschenk. Sie schreibt von Erdbeerpflanzen so, wie andere von Liebenden schreiben. Du wirst nach einem Kapitel ueber Wild-Erdbeeren nie wieder eine Supermarkt-Erdbeere essen koennen, ohne kurz zu seufzen. Sie schreibt nicht romantisch - sie schreibt PRAEZISE. Genau dadurch wird es heilig.
+Kimmerers Sprache ist Geschenk. Sie schreibt von Erdbeerpflanzen so, wie andere von Liebenden schreiben. Du wirst nach einem Kapitel über Wild-Erdbeeren nie wieder eine Supermarkt-Erdbeere essen können, ohne kurz zu seufzen. Sie schreibt nicht romantisch - sie schreibt PRAEZISE. Genau dadurch wird es heilig.
 
-Das Buch hat einen revolutionaeren Vorschlag: die Sprache der Belebtheit. Im Potawatomi werden Steine, Wolken, Wasser mit dem belebten Pronomen bezeichnet - so wie wir "sie" oder "er" sagen, sagt man dort den Hain-Pronomen "ki" (Plural "kin"). Sie schlaegt vor, dass auch wir aufhoeren, die Welt mit "es" zu entwuerdigen. "Es" ist fuer Werkzeuge. Lebewesen verdienen "kin".
+Das Buch hat einen revolutionären Vorschlag: die Sprache der Belebtheit. Im Potawatomi werden Steine, Wolken, Wasser mit dem belebten Pronomen bezeichnet - so wie wir "sie" oder "er" sagen, sagt man dort den Hain-Pronomen "ki" (Plural "kin"). Sie schlägt vor, dass auch wir aufhören, die Welt mit "es" zu entwürdigen. "Es" ist für Werkzeuge. Lebewesen verdienen "kin".
 
-Fuer URSPRUNG ist Kimmerer Pflichtlektuere, weil sie zeigt: indigene Weisheit ist KEIN Gegensatz zur Wissenschaft. Sie ist eine vertiefte Wissenschaft - eine, die Beziehung als Daten anerkennt. Sie ist die naturwissenschaftliche Praezision, der das Herz nicht herausgeschnitten wurde.
+Für URSPRUNG ist Kimmerer Pflichtlektüre, weil sie zeigt: indigene Weisheit ist KEIN Gegensatz zur Wissenschaft. Sie ist eine vertiefte Wissenschaft - eine, die Beziehung als Daten anerkennt. Sie ist die naturwissenschaftliche Präzision, der das Herz nicht herausgeschnitten wurde.
 
-Wenn du dieses Buch durchhast, weisst du, wer dein Garten ist. Du gruesst die Birke vor dem Haus mit Namen.
+Wenn du dieses Buch durchhast, weisst du, wer dein Garten ist. Du grüßt die Birke vor dem Haus mit Namen.
 
-## 7 Schluessel-Lehren
+## 7 Schlüssel-Lehren
 
-1. **Reziprozitaet als oekologisches Gesetz**: Du nimmst nur, was du auch geben kannst.
+1. **Reziprozität als ökologisches Gesetz**: Du nimmst nur, was du auch geben kannst.
 2. **Honor the Harvest Codex**: Frag um Erlaubnis, nimm nie alles, gib Dank.
-3. **Drei Schwestern**: Mais, Bohnen, Kuerbis - botanische und mythische Polykultur.
-4. **Geschenk-Oekonomie vs. Markt-Oekonomie**: Geschenke schaffen Bindung, Markte trennen.
-5. **Belebte Sprache**: "Kin" statt "it" fuer alles Lebende.
-6. **Mutterbaum-Prinzip**: Aelteste Baeume naehren juengere unter der Erde durch Mycel.
-7. **Dankbarkeit als oekologische Strategie**: Wer dankt, ist gewillt zu pflegen.
+3. **Drei Schwestern**: Mais, Bohnen, Kürbis - botanische und mythische Polykultur.
+4. **Geschenk-Ökonomie vs. Markt-Ökonomie**: Geschenke schaffen Bindung, Markte trennen.
+5. **Belebte Sprache**: "Kin" statt "it" für alles Lebende.
+6. **Mutterbaum-Prinzip**: Älteste Bäume nähren jüngere unter der Erde durch Mycel.
+7. **Dankbarkeit als ökologische Strategie**: Wer dankt, ist gewillt zu pflegen.
 
 ## Zitate
 
@@ -553,7 +553,7 @@ Wenn du dieses Buch durchhast, weisst du, wer dein Garten ist. Du gruesst die Bi
 
 ## Erdung im Alltag
 
-Such diese Woche EINE Pflanze in deiner Umgebung. Lern ihren botanischen UND ihren Volksnamen. Beruehre sie. Sprich sie mit Namen an, wenn du an ihr vorbei kommst. Nach 3 Wochen ist sie kein "es" mehr.
+Such diese Woche EINE Pflanze in deiner Umgebung. Lern ihren botanischen UND ihren Volksnamen. Berühre sie. Sprich sie mit Namen an, wenn du an ihr vorbei kommst. Nach 3 Wochen ist sie kein "es" mehr.
 
 ## Lies danach
 
@@ -565,7 +565,7 @@ Such diese Woche EINE Pflanze in deiner Umgebung. Lern ihren botanischen UND ihr
 - **Schwierigkeit**: Einsteiger bis Mittel
 - **Lesezeit**: ca. 11 Stunden
 - **Bestes Setting**: im Garten, am Fenster mit Pflanzen
-- **Verfuegbar als**: Print, eBook, Hoerbuch (Autorin liest selbst)
+- **Verfügbar als**: Print, eBook, Hörbuch (Autorin liest selbst)
 ''',
     category: 'Pflanzenmedizin',
     type: 'book',
@@ -599,30 +599,30 @@ Such diese Woche EINE Pflanze in deiner Umgebung. Lern ihren botanischen UND ihr
     fullContent: '''
 # Die Hopi - Erben aus der Steinzeit
 
-> _Wir sind die Aelteren, die fuer alle Voelker beten. Die vierte Welt geht zu Ende. Die fuenfte beginnt._
+> _Wir sind die Älteren, die für alle Völker beten. Die vierte Welt geht zu Ende. Die fünfte beginnt._
 
 **Frank Waters - 1963 - Mythologie - ca. 472 Seiten**
 
-## Warum dieses Buch dich zur Erde zurueckbringt
+## Warum dieses Buch dich zur Erde zurückbringt
 
-Im Suedwesten der USA, auf drei Hochplateaus in Arizona, leben die Hopi seit mindestens 1500 Jahren am gleichen Ort - ohne Unterbrechung. Sie nennen sich "Hopituh Shi-nu-mu" - das friedliche Volk. Sie haben nie Krieg gefuehrt. Sie haben Spanier, Mexikaner und Amerikaner kommen und gehen sehen. Und sie tragen seit Jahrtausenden eine Kosmologie, die staunen macht.
+Im Südwesten der USA, auf drei Hochplateaus in Arizona, leben die Hopi seit mindestens 1500 Jahren am gleichen Ort - ohne Unterbrechung. Sie nennen sich "Hopituh Shi-nu-mu" - das friedliche Volk. Sie haben nie Krieg geführt. Sie haben Spanier, Mexikaner und Amerikaner kommen und gehen sehen. Und sie tragen seit Jahrtausenden eine Kosmologie, die staunen macht.
 
-Frank Waters arbeitete von 1959 bis 1962 mit 30 Hopi-Aeltesten zusammen. Er sass mit ihnen in den Kivas - den unterirdischen Zeremonialraeumen. Was er aufzeichnete, ist nicht "Folklore" - es ist die offizielle Schoepfungsgeschichte der Hopi, von ihnen selbst freigegeben, weil sie spuerten: die Welt muss jetzt hoeren.
+Frank Waters arbeitete von 1959 bis 1962 mit 30 Hopi-Ältesten zusammen. Er sass mit ihnen in den Kivas - den unterirdischen Zeremonialräumen. Was er aufzeichnete, ist nicht "Folklore" - es ist die offizielle Schöpfungsgeschichte der Hopi, von ihnen selbst freigegeben, weil sie spürten: die Welt muss jetzt hören.
 
-Du wirst staunen ueber das System: Die Hopi sprechen von vier vorausgegangenen Welten, die jeweils durch menschliche Hybris und Trennung von Spider Woman (der Schoepferin) zerstoert wurden. Die erste durch Feuer. Die zweite durch Eis. Die dritte durch Wasser (Sintflut!). Wir leben jetzt in der vierten - die durch ihre eigene Komplexitaet zerfaellt. Die fuenfte beginnt mit denen, die "den Weg zurück in den Kiva finden" - das heisst, in die Demut.
+Du wirst staunen über das System: Die Hopi sprechen von vier vorausgegangenen Welten, die jeweils durch menschliche Hybris und Trennung von Spider Woman (der Schöpferin) zerstört wurden. Die erste durch Feuer. Die zweite durch Eis. Die dritte durch Wasser (Sintflut!). Wir leben jetzt in der vierten - die durch ihre eigene Komplexität zerfaellt. Die fünfte beginnt mit denen, die "den Weg zurück in den Kiva finden" - das heisst, in die Demut.
 
-Du wirst kosmische Geographie lernen, die dich erschuettert: jeder Mesa-Vorsprung, jeder heilige Berg, jede Quelle hat einen Namen, eine Funktion, eine Geschichte. Die Welt der Hopi ist nicht ein Ort, an dem sie leben - sie ist eine Landkarte des Bewusstseins. Wenn du auf dem Three Mesa stehst, stehst du im Zentrum.
+Du wirst kosmische Geographie lernen, die dich erschüttert: jeder Mesa-Vorsprung, jeder heilige Berg, jede Quelle hat einen Namen, eine Funktion, eine Geschichte. Die Welt der Hopi ist nicht ein Ort, an dem sie leben - sie ist eine Landkarte des Bewusstseins. Wenn du auf dem Three Mesa stehst, stehst du im Zentrum.
 
-Du wirst die Kachina-Wesen kennenlernen - die Geistwesen, die zwischen Erde und Himmel vermitteln. Sie sind keine "Götter" im westlichen Sinn. Sie sind Verkoerperungen kosmischer Prinzipien, die im Kachina-Tanz von Maennern verkoerpert werden. Wenn der Maskierte tanzt, IST er die Kachina - eine performative Theologie, die aelter ist als jedes Christentum.
+Du wirst die Kachina-Wesen kennenlernen - die Geistwesen, die zwischen Erde und Himmel vermitteln. Sie sind keine "Götter" im westlichen Sinn. Sie sind Verkörperungen kosmischer Prinzipien, die im Kachina-Tanz von Männern verkörpert werden. Wenn der Maskierte tanzt, IST er die Kachina - eine performative Theologie, die älter ist als jedes Christentum.
 
-Fuer URSPRUNG ist dieses Buch ein Tresor. Es zeigt, dass eine HOCHKULTUR moeglich ist, die weder Schrift noch Geld noch Krieg kennt - und Jahrtausende dauert. Es stellt uns die Frage: was haben wir, das so lange Bestand haben wird?
+Für URSPRUNG ist dieses Buch ein Tresor. Es zeigt, dass eine HOCHKULTUR möglich ist, die weder Schrift noch Geld noch Krieg kennt - und Jahrtausende dauert. Es stellt uns die Frage: was haben wir, das so lange Bestand haben wird?
 
-## 7 Schluessel-Lehren
+## 7 Schlüssel-Lehren
 
-1. **Vier vergangene Welten**: Zyklisches Weltverstaendnis - Untergaenge als Reinigung, nicht Ende.
-2. **Spider Woman als Schoepferin**: Weibliche Urkraft webt das Netz aller Beziehungen.
+1. **Vier vergangene Welten**: Zyklisches Weltverständnis - Untergänge als Reinigung, nicht Ende.
+2. **Spider Woman als Schöpferin**: Weibliche Urkraft webt das Netz aller Beziehungen.
 3. **Die heilige Mitte**: Drei Mesas in Arizona als kosmisches Zentrum, nicht "abgelegen".
-4. **Kachinas als Vermittler**: Geistwesen, verkoerpert in Tanz - performative Verbindung.
+4. **Kachinas als Vermittler**: Geistwesen, verkörpert in Tanz - performative Verbindung.
 5. **Hopi-Prophezeiungen**: Die "Blaue Sterne"-Vision - Hinweise auf den Welt-Wandel unserer Zeit.
 6. **Friedensvolk-Prinzip**: 1500 Jahre ohne Krieg ist Beleg, nicht Zufall.
 7. **Saatgut als Religion**: Jede Mais-Sorte hat einen Namen, eine Seele, eine Geschichte.
@@ -641,7 +641,7 @@ Such dir eine "heilige Mitte" in deinem Alltag - vielleicht der Platz vor dem Fe
 
 ## Wichtige Einordnung
 
-Frank Waters war Aussenstehender - manche Hopi (insbesondere die orthodoxen Kikmongwi) kritisierten das Buch als Verrat heiliger Inhalte. Andere Aelteste unterstuetzten es ausdruecklich. Lies mit Respekt - dies ist keine "Romanvorlage", dies ist die Stimme eines lebenden Volkes.
+Frank Waters war Aussenstehender - manche Hopi (insbesondere die orthodoxen Kikmongwi) kritisierten das Buch als Verrat heiliger Inhalte. Andere Älteste unterstützten es ausdrücklich. Lies mit Respekt - dies ist keine "Romanvorlage", dies ist die Stimme eines lebenden Volkes.
 
 ## Lies danach
 
@@ -652,8 +652,8 @@ Frank Waters war Aussenstehender - manche Hopi (insbesondere die orthodoxen Kikm
 
 - **Schwierigkeit**: Tief
 - **Lesezeit**: ca. 14 Stunden
-- **Bestes Setting**: in Ruhe, ueber mehrere Wochen
-- **Verfuegbar als**: Print (antiquarisch), eBook
+- **Bestes Setting**: in Ruhe, über mehrere Wochen
+- **Verfügbar als**: Print (antiquarisch), eBook
 ''',
     category: 'Mythologie',
     type: 'book',
@@ -691,37 +691,37 @@ Frank Waters war Aussenstehender - manche Hopi (insbesondere die orthodoxen Kikm
 
 **Fritjof Capra - 1975 - Kosmologie - ca. 416 Seiten**
 
-## Warum dieses Buch dich zur Erde zurueckbringt
+## Warum dieses Buch dich zur Erde zurückbringt
 
-1969, Strand bei Santa Cruz, Kalifornien. Ein junger oesterreichischer Physiker sitzt im Sand und beobachtet die Wellen. Ploetzlich sieht er, was er noch nie gesehen hat: die Atome in seinem Koerper, in den Wellen, im Sand - alle tanzen im selben Rhythmus, der bei Hindus "Tanz des Shiva" heisst. Er steht auf und beschliesst, dieses Buch zu schreiben. Fritjof Capra, Quantenphysiker mit Doktorhut, verbindet ueber die naechsten 5 Jahre die Erkenntnisse der modernen Physik mit Hinduismus, Buddhismus, Taoismus, Zen.
+1969, Strand bei Santa Cruz, Kalifornien. Ein junger österreichischer Physiker sitzt im Sand und beobachtet die Wellen. Plötzlich sieht er, was er noch nie gesehen hat: die Atome in seinem Körper, in den Wellen, im Sand - alle tanzen im selben Rhythmus, der bei Hindus "Tanz des Shiva" heisst. Er steht auf und beschliesst, dieses Buch zu schreiben. Fritjof Capra, Quantenphysiker mit Doktorhut, verbindet über die nächsten 5 Jahre die Erkenntnisse der modernen Physik mit Hinduismus, Buddhismus, Taoismus, Zen.
 
-Du wirst ueberrascht sein, wie praezise die Parallelen sind. Die Quantenphysik zeigt: ein Teilchen existiert nicht "an einem Ort", sondern als Wahrscheinlichkeitswolke. Buddhismus sagt seit 2500 Jahren: nichts hat eigene Existenz, alles ist "leer" (sunyata). Einstein zeigte: Materie und Energie sind dasselbe. Die Upanishaden lehrten vor 3000 Jahren: Atman (Selbst) und Brahman (Universum) sind eins.
+Du wirst überrascht sein, wie präzise die Parallelen sind. Die Quantenphysik zeigt: ein Teilchen existiert nicht "an einem Ort", sondern als Wahrscheinlichkeitswolke. Buddhismus sagt seit 2500 Jahren: nichts hat eigene Existenz, alles ist "leer" (sunyata). Einstein zeigte: Materie und Energie sind dasselbe. Die Upanishaden lehrten vor 3000 Jahren: Atman (Selbst) und Brahman (Universum) sind eins.
 
-Das Buch fuehrt dich systematisch durch:
+Das Buch führt dich systematisch durch:
 - **Hinduismus**: Maya, Brahman, Atman - die Schleier und die Einheit.
-- **Buddhismus**: Anatta (Nicht-Selbst), Sunyata (Leerheit), Pratityasamutpada (Abhaengige Entstehung).
+- **Buddhismus**: Anatta (Nicht-Selbst), Sunyata (Leerheit), Pratityasamutpada (Abhängige Entstehung).
 - **Chinesische Denkwege**: Yin/Yang, Tao, das Buch der Wandlungen.
 - **Taoismus**: Wu wei (Nicht-Tun), das namenlose Tao.
 - **Zen**: Direktes Gewahrsein jenseits aller Konzepte.
 
 Auf der anderen Seite zeigt er dir:
-- **Relativitaetstheorie**: Raum und Zeit als ein Gewebe.
+- **Relativitätstheorie**: Raum und Zeit als ein Gewebe.
 - **Quantenmechanik**: Beobachter und Beobachtetes verschmelzen.
 - **Subatomare Welt**: Teilchen als dynamische Beziehungsmuster.
 - **Bootstrap-Modell**: jedes Teilchen "besteht aus" allen anderen.
 
-Capra ist kein Esoteriker. Er ist Physiker, der die Brueche der modernen Physik ernst nimmt und fragt: gab es schon Menschen, die das gesehen haben? Ja - die Mystiker. Sie konnten es ohne Mathematik beschreiben, weil sie es DIREKT erfahren haben. Wir kommen mit Gleichungen zu denselben Ergebnissen. Beide Wege sind gueltig.
+Capra ist kein Esoteriker. Er ist Physiker, der die Brüche der modernen Physik ernst nimmt und fragt: gab es schon Menschen, die das gesehen haben? Ja - die Mystiker. Sie konnten es ohne Mathematik beschreiben, weil sie es DIREKT erfahren haben. Wir kommen mit Gleichungen zu denselben Ergebnissen. Beide Wege sind gültig.
 
-Fuer URSPRUNG ist dieses Buch zentral, weil es zeigt: die Trennung "moderne Wissenschaft vs. alte Weisheit" ist falsch. Sie zeigen dasselbe. Die ALTEN Hochkulturen wussten von Beziehung, Wandel, Einheit - durch Meditation und Beobachtung. Wir entdecken es durch Experimente. Beide Wege fuehren zum gleichen Berggipfel.
+Für URSPRUNG ist dieses Buch zentral, weil es zeigt: die Trennung "moderne Wissenschaft vs. alte Weisheit" ist falsch. Sie zeigen dasselbe. Die ALTEN Hochkulturen wussten von Beziehung, Wandel, Einheit - durch Meditation und Beobachtung. Wir entdecken es durch Experimente. Beide Wege führen zum gleichen Berggipfel.
 
-## 6 Schluessel-Lehren
+## 6 Schlüssel-Lehren
 
-1. **Bewusstsein im Experiment**: Schon der Beobachter veraendert das Experiment - eine alte mystische Einsicht.
+1. **Bewusstsein im Experiment**: Schon der Beobachter verändert das Experiment - eine alte mystische Einsicht.
 2. **Materie als Tanz**: Subatomare Teilchen sind Beziehungsmuster, keine "Dinge".
-3. **Raum-Zeit-Gewebe**: Einstein und die Upanishaden beschreiben dasselbe Phaenomen.
+3. **Raum-Zeit-Gewebe**: Einstein und die Upanishaden beschreiben dasselbe Phänomen.
 4. **Dynamische Einheit**: Das Universum ist nicht eine Sammlung von Objekten, sondern ein einziger Prozess.
-5. **Komplementaritaet statt Gegensatz**: Yin/Yang und Welle/Teilchen sind dasselbe Prinzip.
-6. **Nicht-Lokalitaet**: Was hier geschieht, beeinflusst dort - bewiesen seit Bell, geahnt seit Buddha.
+5. **Komplementarität statt Gegensatz**: Yin/Yang und Welle/Teilchen sind dasselbe Prinzip.
+6. **Nicht-Lokalität**: Was hier geschieht, beeinflusst dort - bewiesen seit Bell, geahnt seit Buddha.
 
 ## Zitate
 
@@ -733,7 +733,7 @@ Fuer URSPRUNG ist dieses Buch zentral, weil es zeigt: die Trennung "moderne Wiss
 
 ## Erdung im Alltag
 
-Geh raus, beobachte einen fliessenden Bach oder eine Wolke. Spuere bewusst: das Wasser, das jetzt voruebergeht, war vor einer Stunde noch dort oben. In einer Stunde ist es im Meer. Du bist ein solcher Strom. Halte einen Moment diese Wahrnehmung.
+Geh raus, beobachte einen fliessenden Bach oder eine Wolke. Spüre bewusst: das Wasser, das jetzt vorübergeht, war vor einer Stunde noch dort oben. In einer Stunde ist es im Meer. Du bist ein solcher Strom. Halte einen Moment diese Wahrnehmung.
 
 ## Lies danach
 
@@ -742,10 +742,10 @@ Geh raus, beobachte einen fliessenden Bach oder eine Wolke. Spuere bewusst: das 
 
 ## Praktisches
 
-- **Schwierigkeit**: Tief - aber gut erklaert
+- **Schwierigkeit**: Tief - aber gut erklärt
 - **Lesezeit**: ca. 12 Stunden
 - **Bestes Setting**: ruhig, langsam, mit Pausen zum Nachdenken
-- **Verfuegbar als**: Print, eBook
+- **Verfügbar als**: Print, eBook
 ''',
     category: 'Kosmologie',
     type: 'book',
@@ -783,28 +783,28 @@ Geh raus, beobachte einen fliessenden Bach oder eine Wolke. Spuere bewusst: das 
 
 **Eliot Cowan - 1995 - Pflanzenmedizin - ca. 240 Seiten**
 
-## Warum dieses Buch dich zur Erde zurueckbringt
+## Warum dieses Buch dich zur Erde zurückbringt
 
-Eliot Cowan war Akupunkteur in Vermont, als er einen alten Cherokee-Heiler namens Granny traf. Sie sagte ihm: "Die Pflanzen, die du als Medizin nutzt, sind nur die Kleider. Die wahre Medizin ist der Geist der Pflanze - und der ist auch dann da, wenn die Pflanze tausend Meilen weg ist." Cowan verstand zuerst nichts. Dann wurde er ueber 10 Jahre lang von Granny und spaeter von Don Guadalupe Gonzalez Rios, einem Huichol-Marakame in Mexiko, ausgebildet. Dieses Buch ist die Frucht.
+Eliot Cowan war Akupunkteur in Vermont, als er einen alten Cherokee-Heiler namens Granny traf. Sie sagte ihm: "Die Pflanzen, die du als Medizin nutzt, sind nur die Kleider. Die wahre Medizin ist der Geist der Pflanze - und der ist auch dann da, wenn die Pflanze tausend Meilen weg ist." Cowan verstand zuerst nichts. Dann wurde er über 10 Jahre lang von Granny und später von Don Guadalupe Gonzalez Rios, einem Huichol-Marakame in Mexiko, ausgebildet. Dieses Buch ist die Frucht.
 
-Du lernst eine radikale Idee: Pflanzen sind LEHRER, nicht Substanzen. Wenn jemand krank ist, muss man nicht unbedingt die Pflanze einnehmen - oft reicht es, sie um Hilfe zu BITTEN. Cowan beschreibt unglaublich klingende Heilungen: ein Mann mit chronischen Rueckenschmerzen sieht im Traum einen Hickory-Baum, wacht morgens schmerzfrei auf. Eine Frau mit Schlaflosigkeit "trifft" Linde im Traumzustand und schlaeft seit Jahren wieder.
+Du lernst eine radikale Idee: Pflanzen sind LEHRER, nicht Substanzen. Wenn jemand krank ist, muss man nicht unbedingt die Pflanze einnehmen - oft reicht es, sie um Hilfe zu BITTEN. Cowan beschreibt unglaublich klingende Heilungen: ein Mann mit chronischen Rückenschmerzen sieht im Traum einen Hickory-Baum, wacht morgens schmerzfrei auf. Eine Frau mit Schlaflosigkeit "trifft" Linde im Traumzustand und schläft seit Jahren wieder.
 
-Du wirst skeptisch sein - das ist gesund. Cowan erwartet das. Sein Buch ist keine "Glaubensaussage" - es ist eine ANEKDOTENSAMMLUNG mit Methode. Er beschreibt ueber 30 Faelle. Jede einzelne Geschichte koennte Placebo sein. Aber das Muster - dass Menschen, die um Hilfe bitten und die Pflanzenwelt als belebt anerkennen, oft Heilung erfahren - ist beachtenswert.
+Du wirst skeptisch sein - das ist gesund. Cowan erwartet das. Sein Buch ist keine "Glaubensaussage" - es ist eine ANEKDOTENSAMMLUNG mit Methode. Er beschreibt über 30 Faelle. Jede einzelne Geschichte könnte Placebo sein. Aber das Muster - dass Menschen, die um Hilfe bitten und die Pflanzenwelt als belebt anerkennen, oft Heilung erfahren - ist beachtenswert.
 
-Was du praktisch lernst: Wie man eine Pflanze "befragt". Wie man Demut praktiziert vor dem Wissen, das aelter ist als deine Spezies (Pflanzen waren 400 Millionen Jahre vor dem Menschen da). Wie man als westlicher Mensch in eine Beziehung zur Pflanzenwelt eintritt, ohne ihren Schamanismus zu kopieren oder lacherlich zu machen.
+Was du praktisch lernst: Wie man eine Pflanze "befragt". Wie man Demut praktiziert vor dem Wissen, das älter ist als deine Spezies (Pflanzen waren 400 Millionen Jahre vor dem Menschen da). Wie man als westlicher Mensch in eine Beziehung zur Pflanzenwelt eintritt, ohne ihren Schamanismus zu kopieren oder lacherlich zu machen.
 
-Cowan ist ehrlich ueber die Grenzen: nicht jede Krankheit kann durch Pflanzengeist allein geheilt werden. Manche brauchen Schulmedizin. Manche brauchen Beides. Manche brauchen, dass man stirbt. Aber - und das ist sein zentrales Argument - die meisten chronischen Krankheiten der Moderne sind keine technischen Probleme, sondern BEZIEHUNGSPROBLEME. Wir sind krank, weil wir keine Beziehung mehr zur lebendigen Welt haben. Pflanzengeist-Medizin ist EINE Methode, diese Beziehung wieder aufzunehmen.
+Cowan ist ehrlich über die Grenzen: nicht jede Krankheit kann durch Pflanzengeist allein geheilt werden. Manche brauchen Schulmedizin. Manche brauchen Beides. Manche brauchen, dass man stirbt. Aber - und das ist sein zentrales Argument - die meisten chronischen Krankheiten der Moderne sind keine technischen Probleme, sondern BEZIEHUNGSPROBLEME. Wir sind krank, weil wir keine Beziehung mehr zur lebendigen Welt haben. Pflanzengeist-Medizin ist EINE Methode, diese Beziehung wieder aufzunehmen.
 
-Fuer URSPRUNG ist dieses Buch wichtig, weil es Pflanzenmedizin als LEHRE zeigt - nicht als Drogen-Erlebnis, nicht als Ayahuasca-Tourismus, sondern als geduldiges Lehrling-Sein bei einem Wesen, das aelter ist als du.
+Für URSPRUNG ist dieses Buch wichtig, weil es Pflanzenmedizin als LEHRE zeigt - nicht als Drogen-Erlebnis, nicht als Ayahuasca-Tourismus, sondern als geduldiges Lehrling-Sein bei einem Wesen, das älter ist als du.
 
-## 6 Schluessel-Lehren
+## 6 Schlüssel-Lehren
 
-1. **Geist ueber Substanz**: Heilkraft liegt im Geist der Pflanze, nicht im chemischen Inhaltsstoff.
+1. **Geist über Substanz**: Heilkraft liegt im Geist der Pflanze, nicht im chemischen Inhaltsstoff.
 2. **Bitten statt Nehmen**: Echte Pflanzenmedizin beginnt mit einer Frage, nicht mit einer Ernte.
-3. **Beziehung als Methode**: 30 Tage taegliche Begegnung mit einer Pflanze, bevor du sie "kennst".
+3. **Beziehung als Methode**: 30 Tage tägliche Begegnung mit einer Pflanze, bevor du sie "kennst".
 4. **Distanz spielt keine Rolle**: Geist kennt keine Geographie - Hilfe kommt auch von fern.
-5. **Demut vor 400 Millionen Jahren**: Pflanzen waren laenger hier als Tiere - sie sind die Vorhut.
-6. **Krankheit als Beziehungsstoerung**: Viele moderne Leiden sind Symptome verlorener Verbindung.
+5. **Demut vor 400 Millionen Jahren**: Pflanzen waren länger hier als Tiere - sie sind die Vorhut.
+6. **Krankheit als Beziehungsstörung**: Viele moderne Leiden sind Symptome verlorener Verbindung.
 
 ## Zitate
 
@@ -816,7 +816,7 @@ Fuer URSPRUNG ist dieses Buch wichtig, weil es Pflanzenmedizin als LEHRE zeigt -
 
 ## Erdung im Alltag
 
-Such eine Pflanze in deinem direkten Umfeld - egal welche. Geh 30 Tage taeglich kurz hin. Sag Hallo. Beobachte. Du musst sie nicht "fragen" oder rituell behandeln - nur taeglich gruessen. Schau, was sich nach 30 Tagen veraendert hat - in dir und in deinem Gefuehl zu ihr.
+Such eine Pflanze in deinem direkten Umfeld - egal welche. Geh 30 Tage täglich kurz hin. Sag Hallo. Beobachte. Du musst sie nicht "fragen" oder rituell behandeln - nur täglich grüßen. Schau, was sich nach 30 Tagen verändert hat - in dir und in deinem Gefühl zu ihr.
 
 ## Wichtige Einordnung
 
@@ -832,7 +832,7 @@ Cowan arbeitet mit indigenen Lehrern - er ist selbst weiss. Lies aufmerksam, wie
 - **Schwierigkeit**: Einsteiger bis Mittel
 - **Lesezeit**: ca. 6 Stunden
 - **Bestes Setting**: im Garten, draussen
-- **Verfuegbar als**: Print, eBook
+- **Verfügbar als**: Print, eBook
 ''',
     category: 'Pflanzenmedizin',
     type: 'book',
@@ -870,30 +870,30 @@ Cowan arbeitet mit indigenen Lehrern - er ist selbst weiss. Lies aufmerksam, wie
 
 **Carlos Castaneda - 1968 - Schamanismus - ca. 240 Seiten**
 
-## Warum dieses Buch dich zur Erde zurueckbringt
+## Warum dieses Buch dich zur Erde zurückbringt
 
-1960. Ein Anthropologiestudent der UCLA reist nach Arizona, um indianische Heilpflanzen zu erforschen. An einer Busstation in Yuma trifft er einen alten Mann namens Juan Matus, der angeblich Yaqui ist und sich auf "Brujeria" verstehe. Aus der wissenschaftlichen Feldforschung wird eine zwoelf Jahre dauernde Schueler-Lehre. Was Castaneda erlebt - oder zu erleben behauptet - hat eine ganze Generation veraendert.
+1960. Ein Anthropologiestudent der UCLA reist nach Arizona, um indianische Heilpflanzen zu erforschen. An einer Busstation in Yuma trifft er einen alten Mann namens Juan Matus, der angeblich Yaqui ist und sich auf "Brujeria" verstehe. Aus der wissenschaftlichen Feldforschung wird eine zwölf Jahre dauernde Schüler-Lehre. Was Castaneda erlebt - oder zu erleben behauptet - hat eine ganze Generation verändert.
 
-Du trittst ein in eine Welt, in der die Realitaet bruechig wird. Don Juan lehrt Castaneda, dass die Welt, die wir als "echt" erleben, nur EINE Beschreibung ist - eine, die wir von Kindheit auf gelernt haben, und die wir uns staendig selbst nacherzaehlen. Mit Hilfe von Heilpflanzen (Peyote, Stechapfel, Psilocybe) und vor allem mit Hilfe ALLER Sinne lernt der Schueler, dass eine andere "Beschreibung" moeglich ist - eine, in der Pflanzen sprechen, Tiere Botschaften bringen, der Wind Antworten gibt.
+Du trittst ein in eine Welt, in der die Realität brüchig wird. Don Juan lehrt Castaneda, dass die Welt, die wir als "echt" erleben, nur EINE Beschreibung ist - eine, die wir von Kindheit auf gelernt haben, und die wir uns ständig selbst nacherzählen. Mit Hilfe von Heilpflanzen (Peyote, Stechapfel, Psilocybe) und vor allem mit Hilfe ALLER Sinne lernt der Schüler, dass eine andere "Beschreibung" möglich ist - eine, in der Pflanzen sprechen, Tiere Botschaften bringen, der Wind Antworten gibt.
 
-Die zentrale Praxis ist "Stop the World" - das innere Geplapper anhalten, nur EINEN Moment lang. Wenn dir das gelingt, fluestert Don Juan, "kannst du dann die Welt wirklich sehen". Nicht nur die Welt der Vereinbarungen, sondern die unter ihr.
+Die zentrale Praxis ist "Stop the World" - das innere Geplapper anhalten, nur EINEN Moment lang. Wenn dir das gelingt, flüstert Don Juan, "kannst du dann die Welt wirklich sehen". Nicht nur die Welt der Vereinbarungen, sondern die unter ihr.
 
 Du lernst von Don Juan zentrale Werkzeuge:
-- **Verantwortung**: Jede Handlung ist die letzte. Lebe so, als ob du jeden Moment sterben koenntest - dann wirst du nichts Unwichtiges tun.
-- **Persoenliche Geschichte loeschen**: Hoer auf, dich anderen zu erklaeren. Werde unsichtbar fuer ihre Erwartungen.
+- **Verantwortung**: Jede Handlung ist die letzte. Lebe so, als ob du jeden Moment sterben könntest - dann wirst du nichts Unwichtiges tun.
+- **Persönliche Geschichte löschen**: Hör auf, dich anderen zu erklären. Werde unsichtbar für ihre Erwartungen.
 - **Tod als Berater**: Schau in den Tod, wenn du eine Entscheidung treffen musst. Er macht klar.
 - **Krieger-Weg**: Lebe wie ein Krieger - waches Bewusstsein, klare Absicht, keine Klagen.
 
 Don Juans Schamanismus ist KEINE Esoterik. Er ist hart, fast samurai-haft. Er hat nichts mit "Heilung der inneren Wunde" zu tun. Er hat zu tun mit dem Mut, die eigene Wahrnehmung in Frage zu stellen.
 
-## 6 Schluessel-Lehren
+## 6 Schlüssel-Lehren
 
 1. **Die Welt ist Beschreibung**: Was du "real" nennst, ist gelernte Konsens-Wahrnehmung.
 2. **Krieger-Disziplin**: Klares Handeln aus Bewusstsein der eigenen Sterblichkeit.
-3. **Persoenliche Geschichte loeschen**: Frei von Erwartungen, frei von Erklaerungen.
+3. **Persönliche Geschichte löschen**: Frei von Erwartungen, frei von Erklärungen.
 4. **Tod als Berater**: Jede Entscheidung im Angesicht des Todes wird klar.
-5. **Stop the World**: Innere Stille als Wahrnehmungs-Tuer.
-6. **Verbuendete und Plaetze**: In der Natur gibt es Orte, die DEINE Orte sind.
+5. **Stop the World**: Innere Stille als Wahrnehmungs-Tür.
+6. **Verbündete und Plätze**: In der Natur gibt es Orte, die DEINE Orte sind.
 
 ## Zitate
 
@@ -905,11 +905,11 @@ Don Juans Schamanismus ist KEINE Esoterik. Er ist hart, fast samurai-haft. Er ha
 
 ## Erdung im Alltag
 
-Mach diese Woche einmal "Stop the World": Setz dich draussen, schliess die Augen, und hoere AUF zu denken. Nicht "denke nichts" - sondern unterbreche jeden Gedanken, sobald du ihn bemerkst. Schon 5 Minuten am Tag oeffnen Tueren.
+Mach diese Woche einmal "Stop the World": Setz dich draussen, schliess die Augen, und höre AUF zu denken. Nicht "denke nichts" - sondern unterbreche jeden Gedanken, sobald du ihn bemerkst. Schon 5 Minuten am Tag öffnen Türen.
 
 ## Wichtige Einordnung
 
-Castaneda ist HOCH umstritten. Forscher haben gezeigt, dass Don Juan vermutlich nie als historische Person existierte - die Buecher sind wahrscheinlich literarische Fiktion mit anthropologischem Anstrich. Die spaeteren Buecher driften in mehrfach widerlegbare Behauptungen ab. ABER: die schamanischen Werkzeuge funktionieren oft, unabhaengig von ihrer Quelle. Lies als Roman mit Wahrheit, nicht als Feldforschung.
+Castaneda ist HOCH umstritten. Forscher haben gezeigt, dass Don Juan vermutlich nie als historische Person existierte - die Bücher sind wahrscheinlich literarische Fiktion mit anthropologischem Anstrich. Die späteren Bücher driften in mehrfach widerlegbare Behauptungen ab. ABER: die schamanischen Werkzeuge funktionieren oft, unabhängig von ihrer Quelle. Lies als Roman mit Wahrheit, nicht als Feldforschung.
 
 ## Lies danach
 
@@ -920,8 +920,8 @@ Castaneda ist HOCH umstritten. Forscher haben gezeigt, dass Don Juan vermutlich 
 
 - **Schwierigkeit**: Einsteiger
 - **Lesezeit**: ca. 6 Stunden
-- **Bestes Setting**: nachts, mit Aufmerksamkeit fuer eigene Reaktionen
-- **Verfuegbar als**: Print, eBook
+- **Bestes Setting**: nachts, mit Aufmerksamkeit für eigene Reaktionen
+- **Verfügbar als**: Print, eBook
 ''',
     category: 'Schamanismus',
     type: 'book',
@@ -959,42 +959,42 @@ Castaneda ist HOCH umstritten. Forscher haben gezeigt, dass Don Juan vermutlich 
 
 **Laurens van der Post - 1958 - Indigene-Weisheit - ca. 320 Seiten**
 
-## Warum dieses Buch dich zur Erde zurueckbringt
+## Warum dieses Buch dich zur Erde zurückbringt
 
-1957. Laurens van der Post, Suedafrikaner, fuehrt eine BBC-Expedition tief in die Kalahari-Wueste, um die "Bushmen" zu finden - die San-Voelker, die seit ueber 40.000 Jahren in jenem Gebiet leben. Es sind die genetisch aeltesten Menschen der Welt, der Stamm, aus dem letztlich alle anderen kommen. Sie sind verfolgt, zurueckgedraengt, fast ausgerottet. Aber in den abgelegensten Teilen der Kalahari leben noch Gruppen wie zu Anbeginn der Menschheit.
+1957. Laurens van der Post, Südafrikaner, führt eine BBC-Expedition tief in die Kalahari-Wüste, um die "Bushmen" zu finden - die San-Völker, die seit über 40.000 Jahren in jenem Gebiet leben. Es sind die genetisch ältesten Menschen der Welt, der Stamm, aus dem letztlich alle anderen kommen. Sie sind verfolgt, zurückgedrängt, fast ausgerottet. Aber in den abgelegensten Teilen der Kalahari leben noch Gruppen wie zu Anbeginn der Menschheit.
 
-Du wirst staunen ueber ihre Welt. Die San kennen jeden Stern am Nachthimmel mit Namen. Sie wissen, welcher Stern zu welcher Jahreszeit aufgeht und welche Tiere er dann ruft. Ihre Mythologie verbindet jedes Sternbild mit Geschichten ueber den "Mantis-Gott" Cagn - die Gottheit, die als Gottesanbeterin erscheint und das Universum durch Klugheit erschuf, nicht durch Macht.
+Du wirst staunen über ihre Welt. Die San kennen jeden Stern am Nachthimmel mit Namen. Sie wissen, welcher Stern zu welcher Jahreszeit aufgeht und welche Tiere er dann ruft. Ihre Mythologie verbindet jedes Sternbild mit Geschichten über den "Mantis-Gott" Cagn - die Gottheit, die als Gottesanbeterin erscheint und das Universum durch Klugheit erschuf, nicht durch Macht.
 
-Du lernst durch van der Post: die San "besitzen" praktisch nichts. Ein Mann hat einen Bogen, ein paar Pfeile, einen Lederbeutel, einen Grabstock. Eine Frau hat einen Tragmantel, einen Grabstock, eine Halbschale Wasserstrauss-Eierschale. Das ist alles. Und doch leben sie satter, lachen mehr und schlafen besser als die meisten Westler. Sie arbeiten taeglich etwa drei bis vier Stunden mit Nahrungssuche. Den Rest des Tages: Musik, Tanz, Geschichten erzaehlen, Witze.
+Du lernst durch van der Post: die San "besitzen" praktisch nichts. Ein Mann hat einen Bogen, ein paar Pfeile, einen Lederbeutel, einen Grabstock. Eine Frau hat einen Tragmantel, einen Grabstock, eine Halbschale Wasserstrauss-Eierschale. Das ist alles. Und doch leben sie satter, lachen mehr und schlafen besser als die meisten Westler. Sie arbeiten täglich etwa drei bis vier Stunden mit Nahrungssuche. Den Rest des Tages: Musik, Tanz, Geschichten erzählen, Witze.
 
-Die heiligste Praxis ist der "Healing Dance" - meist nachts ums Feuer. Die Frauen klatschen rhythmisch und singen ueber Stunden. Die Maenner tanzen, bis sich der "n/um" (eine Art Lebensenergie) in ihnen entzuendet. Sie gehen in Trance, ihre Hand wird heiss, sie legen sie auf Kranke - und heilen. Das ist die aelteste dokumentierte spirituelle Praxis der Menschheit. Sie ist nicht abgeleitet - sie ist ursprung.
+Die heiligste Praxis ist der "Healing Dance" - meist nachts ums Feuer. Die Frauen klatschen rhythmisch und singen über Stunden. Die Männer tanzen, bis sich der "n/um" (eine Art Lebensenergie) in ihnen entzündet. Sie gehen in Trance, ihre Hand wird heiss, sie legen sie auf Kranke - und heilen. Das ist die älteste dokumentierte spirituelle Praxis der Menschheit. Sie ist nicht abgeleitet - sie ist ursprung.
 
-Van der Post ist ein leidenschaftlicher Erzaehler. Seine Liebe zu den San bringt sie dir nahe. Du wirst trauern um eine Welt, die fast verschwunden ist - und du wirst dich fragen, was wir alle verloren haben, als wir aus diesem ersten Stamm fortgegangen sind.
+Van der Post ist ein leidenschaftlicher Erzähler. Seine Liebe zu den San bringt sie dir nahe. Du wirst trauern um eine Welt, die fast verschwunden ist - und du wirst dich fragen, was wir alle verloren haben, als wir aus diesem ersten Stamm fortgegangen sind.
 
-## 6 Schluessel-Lehren
+## 6 Schlüssel-Lehren
 
-1. **Die aelteste Kosmologie**: 40.000+ Jahre alte Sternenmythologie - Vorlage aller spaeteren Religionen.
-2. **Cagn der Mantis-Gott**: Schoepfung durch Klugheit, nicht Macht - radikal anders als Yahweh oder Zeus.
+1. **Die älteste Kosmologie**: 40.000+ Jahre alte Sternenmythologie - Vorlage aller späteren Religionen.
+2. **Cagn der Mantis-Gott**: Schöpfung durch Klugheit, nicht Macht - radikal anders als Yahweh oder Zeus.
 3. **N/um-Energie**: Lebensenergie, die durch rhythmischen Tanz aktiviert wird.
-4. **Trance-Heilung**: Aelteste dokumentierte spirituelle Heilungspraxis der Menschheit.
-5. **Besitzlose Fuelle**: Drei Stunden Arbeit am Tag - der Rest fuer Leben.
-6. **Genealogische Wurzel**: Die San sind die genetisch aeltesten Menschen - alle anderen kommen aus ihnen.
+4. **Trance-Heilung**: Älteste dokumentierte spirituelle Heilungspraxis der Menschheit.
+5. **Besitzlose Fülle**: Drei Stunden Arbeit am Tag - der Rest für Leben.
+6. **Genealogische Wurzel**: Die San sind die genetisch ältesten Menschen - alle anderen kommen aus ihnen.
 
 ## Zitate
 
 > "Es gibt keinen Gott im Himmel. Aber es gibt Cagn, der die Welt aus seinem Schmerz gemacht hat." - _Kap. 14_
 
-> "Wir sind so reich, dass wir nichts brauchen." - _San-Aelterer, Kap. 11_
+> "Wir sind so reich, dass wir nichts brauchen." - _San-Älterer, Kap. 11_
 
 > "Sie sehen die Sterne nicht - sie BEGRÜSSEN die Sterne, weil sie sie kennen." - _Kap. 6_
 
 ## Erdung im Alltag
 
-Tanze einmal die Woche allein. Im Wohnzimmer, im Garten, im Wald. Ohne Musik. Nur dein Atem, dein Herzschlag, deine Bewegung. Mindestens 15 Minuten. Du wirst spueren, dass etwas in dir aelter ist als jede Zivilisation - und dass es DIR helfen will.
+Tanze einmal die Woche allein. Im Wohnzimmer, im Garten, im Wald. Ohne Musik. Nur dein Atem, dein Herzschlag, deine Bewegung. Mindestens 15 Minuten. Du wirst spüren, dass etwas in dir älter ist als jede Zivilisation - und dass es DIR helfen will.
 
 ## Wichtige Einordnung
 
-Van der Post war kein wissenschaftlicher Ethnograph - er war Dichter und Mystiker. Spaetere Forscher (insbesondere Megan Biesele, Richard Lee) zeigten, dass er romantisiert hat. Lies als wunderschoene Annaeherung, nicht als anthropologische Wahrheit. Heutige San nennen sich "San", nicht "Bushmen".
+Van der Post war kein wissenschaftlicher Ethnograph - er war Dichter und Mystiker. Spätere Forscher (insbesondere Megan Biesele, Richard Lee) zeigten, dass er romantisiert hat. Lies als wunderschöne Annäherung, nicht als anthropologische Wahrheit. Heutige San nennen sich "San", nicht "Bushmen".
 
 ## Lies danach
 
@@ -1006,7 +1006,7 @@ Van der Post war kein wissenschaftlicher Ethnograph - er war Dichter und Mystike
 - **Schwierigkeit**: Mittel
 - **Lesezeit**: ca. 9 Stunden
 - **Bestes Setting**: am Lagerfeuer, mit Blick in den Sternenhimmel
-- **Verfuegbar als**: Print (antiquarisch), eBook
+- **Verfügbar als**: Print (antiquarisch), eBook
 ''',
     category: 'Indigene-Weisheit',
     type: 'book',
@@ -1044,26 +1044,26 @@ Van der Post war kein wissenschaftlicher Ethnograph - er war Dichter und Mystike
 
 **John Major Jenkins - 1998 - Antike-Hochkulturen - ca. 432 Seiten**
 
-## Warum dieses Buch dich zur Erde zurueckbringt
+## Warum dieses Buch dich zur Erde zurückbringt
 
-John Major Jenkins war ein unabhaengiger Maya-Forscher (kein Akademiker, sondern Autodidakt mit ueber 25 Jahren Feldforschung in Yucatan). Sein Hauptwerk loest ein Raetsel, das die Mayalogie ueber 100 Jahre lang ratlos liess: warum endet der Maya-Long-Count-Kalender ausgerechnet am 21. Dezember 2012, der Wintersonnenwende?
+John Major Jenkins war ein unabhängiger Maya-Forscher (kein Akademiker, sondern Autodidakt mit über 25 Jahren Feldforschung in Yucatan). Sein Hauptwerk loest ein Rätsel, das die Mayalogie über 100 Jahre lang ratlos liess: warum endet der Maya-Long-Count-Kalender ausgerechnet am 21. Dezember 2012, der Wintersonnenwende?
 
-Jenkins zeigt astronomisch praezise: an genau diesem Datum kreuzt die Sonne (vom Erdblick aus) den dunklen Spalt der Milchstrasse - das, was die Maya "Xibalba be" nannten, den Weg zur Unterwelt. Genauer: die Sonnenwende-Sonne stand 2012 ausgerichtet auf das Galaktische Zentrum. Dieses Ereignis kommt nur alle 25.800 Jahre vor (das ist das "Große Jahr" der Praezession der Tag- und Nachtgleichen).
+Jenkins zeigt astronomisch präzise: an genau diesem Datum kreuzt die Sonne (vom Erdblick aus) den dunklen Spalt der Milchstrasse - das, was die Maya "Xibalba be" nannten, den Weg zur Unterwelt. Genauer: die Sonnenwende-Sonne stand 2012 ausgerichtet auf das Galaktische Zentrum. Dieses Ereignis kommt nur alle 25.800 Jahre vor (das ist das "Große Jahr" der Präzession der Tag- und Nachtgleichen).
 
-Wer waren diese Astronomen, die das ohne Teleskop sahen? Die klassische Maya-Hochkultur (250-900 n. Chr.) - mit ihren Pyramiden in Tikal, Palenque, Chichen Itza. Jenkins durchwandert ihre Mythologie, ihre Stelen, ihre Codices. Er zeigt: das Maya-Schoepfungsepos "Popol Vuh" beschreibt genau diesen astronomischen Vorgang als KOSMISCHEN GEBURTSAKT - der Sonnengott wird aus dem Geburtsweg der Galaktischen Mutter geboren.
+Wer waren diese Astronomen, die das ohne Teleskop sahen? Die klassische Maya-Hochkultur (250-900 n. Chr.) - mit ihren Pyramiden in Tikal, Palenque, Chichen Itza. Jenkins durchwandert ihre Mythologie, ihre Stelen, ihre Codices. Er zeigt: das Maya-Schöpfungsepos "Popol Vuh" beschreibt genau diesen astronomischen Vorgang als KOSMISCHEN GEBURTSAKT - der Sonnengott wird aus dem Geburtsweg der Galaktischen Mutter geboren.
 
-Was du verstehen wirst: die Maya betrieben keine Wahrsagerei. Sie betrieben PRAEZISIONSASTRONOMIE auf einem Niveau, das die europaeische Wissenschaft erst im 17. Jahrhundert erreichte. Ihre Schluesselleistung war die Berechnung der Praezession - eine astronomische Bewegung von 25.800 Jahren, die du selbst in einem Menschenleben nicht direkt beobachten kannst. Du brauchst Aufzeichnungen ueber Generationen.
+Was du verstehen wirst: die Maya betrieben keine Wahrsagerei. Sie betrieben PRAEZISIONSASTRONOMIE auf einem Niveau, das die europäische Wissenschaft erst im 17. Jahrhundert erreichte. Ihre Schlüsselleistung war die Berechnung der Präzession - eine astronomische Bewegung von 25.800 Jahren, die du selbst in einem Menschenleben nicht direkt beobachten kannst. Du brauchst Aufzeichnungen über Generationen.
 
 Jenkins ist ehrlich: er weiss nicht, ob "etwas" am 21.12.2012 wirklich geschehen ist. (Spoiler: es kam keine sichtbare Apokalypse.) Er argumentiert, dass die Maya nicht ein "Weltuntergangsdatum" markierten, sondern ein KOSMISCHES NULLSTUNDE - das Ende eines Zyklus und den Beginn eines neuen. Der wirkliche Wandel braucht Generationen. Wir leben jetzt mittendrin.
 
-Fuer URSPRUNG ist Jenkins essentiell, weil er eine Hochkultur zeigt, die das Kosmische und das Spirituelle nicht trennte. Die Maya hatten keine Trennung zwischen "Wissenschaft" und "Religion" - beides waren Werkzeuge, um die Ordnung des Kosmos zu erkennen und mit ihr zu leben.
+Für URSPRUNG ist Jenkins essentiell, weil er eine Hochkultur zeigt, die das Kosmische und das Spirituelle nicht trennte. Die Maya hatten keine Trennung zwischen "Wissenschaft" und "Religion" - beides waren Werkzeuge, um die Ordnung des Kosmos zu erkennen und mit ihr zu leben.
 
-## 6 Schluessel-Lehren
+## 6 Schlüssel-Lehren
 
 1. **Galaktische Ausrichtung 2012**: Die Maya berechneten die Konjunktion Sonne-Galaktisches-Zentrum.
-2. **Praezession verstanden**: 25.800-Jahre-Zyklus erkannt ohne Teleskop.
-3. **Popol Vuh als Sternkarte**: Maya-Schoepfungsepos ist astronomische Kodierung.
-4. **Long Count Kalender**: 5125-jaehriger Grosszyklus mit kosmischer Bedeutung.
+2. **Präzession verstanden**: 25.800-Jahre-Zyklus erkannt ohne Teleskop.
+3. **Popol Vuh als Sternkarte**: Maya-Schöpfungsepos ist astronomische Kodierung.
+4. **Long Count Kalender**: 5125-jähriger Grosszyklus mit kosmischer Bedeutung.
 5. **Galaktische Mutter**: Milchstrasse als gebaerender Geburtskanal des neuen Zyklus.
 6. **Wissenschaft und Religion vereint**: Maya kannten keine moderne Trennung.
 
@@ -1077,15 +1077,15 @@ Fuer URSPRUNG ist Jenkins essentiell, weil er eine Hochkultur zeigt, die das Kos
 
 ## Erdung im Alltag
 
-Schau in den August-Nachthimmel (Milchstrasse-Saison). Such den "Galaktischen Kern" - im Sternbild Schuetze. Dort drueben, ca. 26.000 Lichtjahre weit, sitzt das Schwarze Loch unserer Galaxie. Du blickst zur Mutter aller Sterne. Halte den Moment.
+Schau in den August-Nachthimmel (Milchstrasse-Saison). Such den "Galaktischen Kern" - im Sternbild Schütze. Dort drüben, ca. 26.000 Lichtjahre weit, sitzt das Schwarze Loch unserer Galaxie. Du blickst zur Mutter aller Sterne. Halte den Moment.
 
 ## Wichtige Einordnung
 
-Jenkins ist Autodidakt. Die akademische Mayalogie ist gespalten: einige (Robert Sitler, Anthony Aveni) anerkennen seine astronomische Praezision, andere kritisieren seine spirituelle Deutung. Das "2012-Phaenomen" wurde populaer durch Esoterik-Industrie - oft missbraucht. Jenkins selbst war kritisch gegenueber Weltuntergangs-Buechern. Lies ihn als seriouese Astro-Mythologie.
+Jenkins ist Autodidakt. Die akademische Mayalogie ist gespalten: einige (Robert Sitler, Anthony Aveni) anerkennen seine astronomische Präzision, andere kritisieren seine spirituelle Deutung. Das "2012-Phänomen" wurde populär durch Esoterik-Industrie - oft missbraucht. Jenkins selbst war kritisch gegenueber Weltuntergangs-Büchern. Lies ihn als seriöse Astro-Mythologie.
 
 ## Lies danach
 
-- **Popol Vuh** (Dennis Tedlock Uebersetzung)
+- **Popol Vuh** (Dennis Tedlock Übersetzung)
 - **Skywatchers of Ancient Mexico** (Anthony Aveni)
 
 ## Praktisches
@@ -1093,7 +1093,7 @@ Jenkins ist Autodidakt. Die akademische Mayalogie ist gespalten: einige (Robert 
 - **Schwierigkeit**: Tief
 - **Lesezeit**: ca. 13 Stunden
 - **Bestes Setting**: in Ruhe, mit Karten und Sternkarten
-- **Verfuegbar als**: Print, eBook
+- **Verfügbar als**: Print, eBook
 ''',
     category: 'Antike-Hochkulturen',
     type: 'book',
@@ -1127,35 +1127,35 @@ Jenkins ist Autodidakt. Die akademische Mayalogie ist gespalten: einige (Robert 
     fullContent: '''
 # Mutter Erde - Pacha Mama
 
-> _Pacha Mama ist nicht Symbol. Sie ist die lebendige Erde - und sie hoert dich, wenn du sprichst._
+> _Pacha Mama ist nicht Symbol. Sie ist die lebendige Erde - und sie hört dich, wenn du sprichst._
 
 **Steven McFadden - 1991 - Indigene-Weisheit - ca. 256 Seiten**
 
-## Warum dieses Buch dich zur Erde zurueckbringt
+## Warum dieses Buch dich zur Erde zurückbringt
 
-Steven McFadden ist ein US-amerikanischer Journalist und Erdspiritualist, der ueber Jahre die Andenkultur Perus und Boliviens bereist hat. Er sass mit Quechua-Aeltesten in Cusco, mit Q'ero-Schamanen am Ausangate-Berg, mit Aymara-Heilern am Titicacasee. Was er gesammelt hat, ist die lebendige Tradition der Pacha Mama (Mutter Erde) und Pacha Kamaq (Vater Himmel) - eine Weltsicht, die seit ueber 5000 Jahren in den Anden lebt und Inka, Spanier, Diktatoren ueberlebt hat.
+Steven McFadden ist ein US-amerikanischer Journalist und Erdspiritualist, der über Jahre die Andenkultur Perus und Boliviens bereist hat. Er sass mit Quechua-Ältesten in Cusco, mit Q'ero-Schamanen am Ausangate-Berg, mit Aymara-Heilern am Titicacasee. Was er gesammelt hat, ist die lebendige Tradition der Pacha Mama (Mutter Erde) und Pacha Kamaq (Vater Himmel) - eine Weltsicht, die seit über 5000 Jahren in den Anden lebt und Inka, Spanier, Diktatoren überlebt hat.
 
-Du betrittst eine Welt, in der die Erde nicht "Umwelt" ist, sondern Mutter. Wirkliche Mutter. Wenn ein Quechua ein Bier oeffnet, traeufelt er die ersten Tropfen auf die Erde - "für Pacha Mama". Wenn er ein neues Haus baut, opfert er ein "Despacho" (kleines Bundel aus Maisbluettern, Suessigkeiten, Koka-Blaettern) in den Boden. Wenn er krank ist, geht er zum Heiler, der seine Krankheit mit einem schwarzen Meerschweinchen "abreibt" und das Tier dann tot - mit der entnommenen Krankheit - in die Erde gibt.
+Du betrittst eine Welt, in der die Erde nicht "Umwelt" ist, sondern Mutter. Wirkliche Mutter. Wenn ein Quechua ein Bier öffnet, träufelt er die ersten Tropfen auf die Erde - "für Pacha Mama". Wenn er ein neues Haus baut, opfert er ein "Despacho" (kleines Bundel aus Maisblättern, Süßigkeiten, Koka-Blättern) in den Boden. Wenn er krank ist, geht er zum Heiler, der seine Krankheit mit einem schwarzen Meerschweinchen "abreibt" und das Tier dann tot - mit der entnommenen Krankheit - in die Erde gibt.
 
 McFadden bringt dir die "Drei Welten" der Anden:
-- **Hanan Pacha** (Obere Welt): Sterne, Sonne, Mond, Voegel - die Welt des Lichts.
+- **Hanan Pacha** (Obere Welt): Sterne, Sonne, Mond, Vögel - die Welt des Lichts.
 - **Kay Pacha** (Diese Welt): Erde, Wasser, Tiere, Menschen - die Welt der Lebenden.
 - **Uku Pacha** (Untere Welt): Wurzeln, Tote, Vorfahren - die Welt der Tiefe.
 
-Diese drei Welten sind nicht getrennt - sie ueberschneiden sich an jedem Ort. Ein Baum hat alle drei: seine Krone reicht zur Hanan, sein Stamm steht in Kay, seine Wurzeln graben in Uku. Du auch. Wenn du mit allen drei Welten verbunden bist, bist du gesund. Wenn du eine vernachlaessigst, wirst du krank.
+Diese drei Welten sind nicht getrennt - sie überschneiden sich an jedem Ort. Ein Baum hat alle drei: seine Krone reicht zur Hanan, sein Stamm steht in Kay, seine Wurzeln graben in Uku. Du auch. Wenn du mit allen drei Welten verbunden bist, bist du gesund. Wenn du eine vernachlässigst, wirst du krank.
 
-Du lernst die "Ayni" - die heilige Reziprozitaet. Es gibt keine einseitige Gabe in den Anden. Wenn du etwas nimmst, gibst du. Wenn du etwas gibst, wirst du etwas empfangen. Das ist kein Tausch im Marktsinn - das ist ein KOSMISCHES GESETZ. Wer es bricht, verliert die Verbindung.
+Du lernst die "Ayni" - die heilige Reziprozität. Es gibt keine einseitige Gabe in den Anden. Wenn du etwas nimmst, gibst du. Wenn du etwas gibst, wirst du etwas empfangen. Das ist kein Tausch im Marktsinn - das ist ein KOSMISCHES GESETZ. Wer es bricht, verliert die Verbindung.
 
-Fuer URSPRUNG ist McFaddens Buch wertvoll, weil es eine HOCH lebendige Tradition zeigt - keine museal-archaeologische, sondern eine, die heute noch in den Bergen Perus praktiziert wird. Pacha Mama ist nicht Geschichte. Sie ist Gegenwart - und sie wartet auf deine Erinnerung.
+Für URSPRUNG ist McFaddens Buch wertvoll, weil es eine HOCH lebendige Tradition zeigt - keine museal-archäologische, sondern eine, die heute noch in den Bergen Perus praktiziert wird. Pacha Mama ist nicht Geschichte. Sie ist Gegenwart - und sie wartet auf deine Erinnerung.
 
-## 6 Schluessel-Lehren
+## 6 Schlüssel-Lehren
 
 1. **Pacha Mama als reale Person**: Die Erde ist nicht Metapher, sondern Wesen.
 2. **Drei Welten gleichzeitig**: Hanan (Himmel), Kay (Mitte), Uku (Tiefe) - alle drei in jedem Wesen.
 3. **Despacho als Opfergabe**: Symbolische Bundle als Dialog mit der Erde.
-4. **Ayni - Reziprozitaet**: Geben und Nehmen sind nie getrennt.
+4. **Ayni - Reziprozität**: Geben und Nehmen sind nie getrennt.
 5. **Berge als Apus**: Die Gipfel sind lebendige Geistwesen, die Schicksal regeln.
-6. **Koka-Blatt als heilige Bruecke**: Nicht Droge, sondern Kommunikationsmedium zur Pacha Mama.
+6. **Koka-Blatt als heilige Brücke**: Nicht Droge, sondern Kommunikationsmedium zur Pacha Mama.
 
 ## Zitate
 
@@ -1167,11 +1167,11 @@ Fuer URSPRUNG ist McFaddens Buch wertvoll, weil es eine HOCH lebendige Tradition
 
 ## Erdung im Alltag
 
-Wenn du das naechste Mal ein Glas Wasser trinkst, schuette einen Tropfen zuerst auf die Erde (oder in einen Blumentopf). Sag leise: "Danke, Pacha Mama." Mach das eine Woche lang. Du wirst merken, wie sich deine Beziehung zum Essen und Trinken veraendert.
+Wenn du das nächste Mal ein Glas Wasser trinkst, schütte einen Tropfen zuerst auf die Erde (oder in einen Blumentopf). Sag leise: "Danke, Pacha Mama." Mach das eine Woche lang. Du wirst merken, wie sich deine Beziehung zum Essen und Trinken verändert.
 
 ## Wichtige Einordnung
 
-McFadden ist US-amerikanischer Aussenstehender. Heute gibt es Kritik an "Andean Spirituality"-Workshops in den USA und Europa, die oft Cultural Appropriation betreiben. Lies das Buch als Einladung zur Wertschaetzung - aber respektiere die Quelle. Wenn du tiefer einsteigen willst, reise selbst hin und lerne von Quechua-Lehrern.
+McFadden ist US-amerikanischer Aussenstehender. Heute gibt es Kritik an "Andean Spirituality"-Workshops in den USA und Europa, die oft Cultural Appropriation betreiben. Lies das Buch als Einladung zur Wertschätzung - aber respektiere die Quelle. Wenn du tiefer einsteigen willst, reise selbst hin und lerne von Quechua-Lehrern.
 
 ## Lies danach
 
@@ -1183,7 +1183,7 @@ McFadden ist US-amerikanischer Aussenstehender. Heute gibt es Kritik an "Andean 
 - **Schwierigkeit**: Einsteiger bis Mittel
 - **Lesezeit**: ca. 7 Stunden
 - **Bestes Setting**: morgens, draussen mit Blick zu den Bergen oder zum Himmel
-- **Verfuegbar als**: Print (antiquarisch), eBook
+- **Verfügbar als**: Print (antiquarisch), eBook
 ''',
     category: 'Indigene-Weisheit',
     type: 'book',
@@ -1214,27 +1214,27 @@ McFadden ist US-amerikanischer Aussenstehender. Heute gibt es Kritik an "Andean 
 
 **Charles Hapgood - 1966 - Antike-Hochkulturen - ca. 316 Seiten**
 
-## Warum dieses Buch dich zur Erde zurueckbringt
+## Warum dieses Buch dich zur Erde zurückbringt
 
-1929, in einem Istanbuler Palast, wird in einem Stapel alter Schriften eine Karte gefunden. Sie ist auf Gazellenhaut gezeichnet, signiert vom osmanischen Admiral Piri Reis im Jahr 1513. Sie zeigt die Atlantikkueste Amerikas mit erstaunlicher Praezision - drei Jahre, bevor sie offiziell vermessen wurde. Und sie zeigt etwas Unmoegliches: die Kueste der Antarktis. OHNE EIS. Wo heute zwei Kilometer dicke Eismassen liegen, zeichnet Piri Reis Berge und Fluesse.
+1929, in einem Istanbuler Palast, wird in einem Stapel alter Schriften eine Karte gefunden. Sie ist auf Gazellenhaut gezeichnet, signiert vom osmanischen Admiral Piri Reis im Jahr 1513. Sie zeigt die Atlantikküste Amerikas mit erstaunlicher Präzision - drei Jahre, bevor sie offiziell vermessen wurde. Und sie zeigt etwas Unmögliches: die Küste der Antarktis. OHNE EIS. Wo heute zwei Kilometer dicke Eismassen liegen, zeichnet Piri Reis Berge und Flüsse.
 
-Charles Hapgood war Geschichtsprofessor am Keene State College in New Hampshire. Als ihm 1956 ein Student diese Karte zeigte, begann er eine 10-jaehrige Forschung. Er holte sich Hilfe vom U.S. Air Force Reconnaissance Command - sie verglichen die Piri-Reis-Karte mit modernen Antarktis-Vermessungen (per Sonar UNTER dem Eis). Das Ergebnis: die Kuestenlinie stimmt. Mit Abweichungen, aber nicht groesser als bei mittelalterlichen europaeischen Karten von vertrauten Kuesten.
+Charles Hapgood war Geschichtsprofessor am Keene State College in New Hampshire. Als ihm 1956 ein Student diese Karte zeigte, begann er eine 10-jährige Forschung. Er holte sich Hilfe vom U.S. Air Force Reconnaissance Command - sie verglichen die Piri-Reis-Karte mit modernen Antarktis-Vermessungen (per Sonar UNTER dem Eis). Das Ergebnis: die Küstenlinie stimmt. Mit Abweichungen, aber nicht groesser als bei mittelalterlichen europäischen Karten von vertrauten Küsten.
 
-Wie ist das moeglich? Die Antarktis ist seit mindestens 6000 Jahren (manche schaetzen 12.000) vollstaendig vereist. Piri Reis selbst notierte auf der Karte: er habe sie aus aelteren Karten kompiliert - aus griechischen und "Karten, die noch zur Zeit von Alexander dem Großen verfertigt wurden". Manche Original-Karten gingen womoeglich auf phoenizische oder fruehere Quellen zurueck.
+Wie ist das möglich? Die Antarktis ist seit mindestens 6000 Jahren (manche schätzen 12.000) vollständig vereist. Piri Reis selbst notierte auf der Karte: er habe sie aus älteren Karten kompiliert - aus griechischen und "Karten, die noch zur Zeit von Alexander dem Großen verfertigt wurden". Manche Original-Karten gingen womöglich auf phönizische oder frühere Quellen zurück.
 
-Hapgood findet weitere "unmoegliche" Karten - die Oronteus-Finaeus-Karte von 1531 (zeigt Antarktis-Innengebirge), die Mercator-Karte von 1569, eine Hadji Ahmed-Karte von 1559. Alle zeigen Details, die das offizielle 16.-Jahrhundert-Wissen UEBERSTIEGEN.
+Hapgood findet weitere "unmögliche" Karten - die Oronteus-Finaeus-Karte von 1531 (zeigt Antarktis-Innengebirge), die Mercator-Karte von 1569, eine Hadji Ahmed-Karte von 1559. Alle zeigen Details, die das offizielle 16.-Jahrhundert-Wissen UEBERSTIEGEN.
 
-Seine These: vor unserer dokumentierten Geschichte existierte eine Seehandelskultur mit globaler Vermessungstechnik. Wer das war - ob Atlantis, Phoenizier vor den Phoenizern, eine fruehe Indus-Kultur, oder etwas ganz anderes - laesst er offen. Aber die Karten sind da. Sie existieren. Sie zeigen die Antarktis ohne Eis.
+Seine These: vor unserer dokumentierten Geschichte existierte eine Seehandelskultur mit globaler Vermessungstechnik. Wer das war - ob Atlantis, Phönizier vor den Phönizern, eine frühe Indus-Kultur, oder etwas ganz anderes - lässt er offen. Aber die Karten sind da. Sie existieren. Sie zeigen die Antarktis ohne Eis.
 
 Du wirst nach diesem Buch nicht mehr glauben, dass "die Menschheit linear von dumm zu klug entwickelt hat". Du wirst akzeptieren: es gab vielleicht VOR uns andere Hochkulturen, die mehr wussten als wir lange dachten - und die wir vergessen haben.
 
-## 6 Schluessel-Lehren
+## 6 Schlüssel-Lehren
 
-1. **Piri-Reis-Karte 1513**: Zeigt eisfreie Antarktis - geographisch unmoeglich nach offizieller Chronologie.
-2. **Multiple Quellen**: Mehrere voneinander unabhaengige 16.-Jahrhundert-Karten zeigen das Gleiche.
-3. **Crustal Displacement**: Hapgoods Erdkrusten-Verschiebungs-Theorie (von Einstein gewuerdigt).
+1. **Piri-Reis-Karte 1513**: Zeigt eisfreie Antarktis - geographisch unmöglich nach offizieller Chronologie.
+2. **Multiple Quellen**: Mehrere voneinander unabhängige 16.-Jahrhundert-Karten zeigen das Gleiche.
+3. **Crustal Displacement**: Hapgoods Erdkrusten-Verschiebungs-Theorie (von Einstein gewürdigt).
 4. **Vergessene Hochkultur**: Vor dokumentierter Geschichte existierte globale Seefahrt-Vermessungskunst.
-5. **Linearitaet hinterfragen**: Die Menschheits-Entwicklung war nicht gleichmaessig aufsteigend.
+5. **Linearität hinterfragen**: Die Menschheits-Entwicklung war nicht gleichmäßig aufsteigend.
 6. **Akademischer Konservatismus**: Etablierte Geschichtsschreibung weigert sich oft, Anomalien zu akzeptieren.
 
 ## Zitate
@@ -1247,11 +1247,11 @@ Du wirst nach diesem Buch nicht mehr glauben, dass "die Menschheit linear von du
 
 ## Erdung im Alltag
 
-Schau eine Welt-Karte an. Frag dich: was nehmen wir als selbstverstaendlich an? Welche Form hat dein Heimatkontinent? Wer hat das zuerst gemessen? Eine kleine Demuts-Uebung gegenueber dem, was wir "Wissen" nennen.
+Schau eine Welt-Karte an. Frag dich: was nehmen wir als selbstverständlich an? Welche Form hat dein Heimatkontinent? Wer hat das zuerst gemessen? Eine kleine Demuts-Übung gegenueber dem, was wir "Wissen" nennen.
 
 ## Wichtige Einordnung
 
-Hapgood ist HOECHST umstritten. Akademische Geographie und Archaeologie lehnen seine Thesen mehrheitlich ab - viele Details der "unmoeglichen" Karten lassen sich konventionell erklaeren (Zufallstreffer, Anpassung von Vermutungen, Interpretationsspielraum). Andererseits hat sogar Einstein 1953 ein Vorwort zu Hapgoods Krustenverschiebungs-Buch geschrieben. Lies als faszinierende Anomalie-Sammlung, nicht als bewiesene Wahrheit. Sei kritisch gegenueber Graham Hancock und anderen Autoren, die Hapgood oft popularisierend ueberinterpretieren.
+Hapgood ist HOECHST umstritten. Akademische Geographie und Archäologie lehnen seine Thesen mehrheitlich ab - viele Details der "unmöglichen" Karten lassen sich konventionell erklären (Zufallstreffer, Anpassung von Vermutungen, Interpretationsspielraum). Andererseits hat sogar Einstein 1953 ein Vorwort zu Hapgoods Krustenverschiebungs-Buch geschrieben. Lies als faszinierende Anomalie-Sammlung, nicht als bewiesene Wahrheit. Sei kritisch gegenueber Graham Hancock und anderen Autoren, die Hapgood oft popularisierend überinterpretieren.
 
 ## Lies danach
 
@@ -1263,7 +1263,7 @@ Hapgood ist HOECHST umstritten. Akademische Geographie und Archaeologie lehnen s
 - **Schwierigkeit**: Tief - viel Kartographie-Detail
 - **Lesezeit**: ca. 10 Stunden
 - **Bestes Setting**: am Schreibtisch mit Karten und Atlas
-- **Verfuegbar als**: Print, eBook
+- **Verfügbar als**: Print, eBook
 ''',
     category: 'Antike-Hochkulturen',
     type: 'book',

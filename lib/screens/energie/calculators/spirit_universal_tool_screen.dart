@@ -354,7 +354,7 @@ class _SpiritUniversalToolScreenState extends State<SpiritUniversalToolScreen>
                                         Icon(Icons.bug_report,
                                             color: Colors.yellow, size: 20),
                                         const SizedBox(width: 8),
-                                        Text('DEBUG INFO',
+                                        Text('Debug info',
                                             style: TextStyle(
                                                 color: Colors.yellow,
                                                 fontWeight: FontWeight.bold,
@@ -382,7 +382,7 @@ class _SpiritUniversalToolScreenState extends State<SpiritUniversalToolScreen>
                                         mounted ? '✅ TRUE' : '❌ FALSE'),
                                     const SizedBox(height: 4),
                                     Text(
-                                      '👆 Klicke den Button und beobachte die Console (F12)',
+                                      'Klicke den Button und beobachte die Console (F12)',
                                       style: TextStyle(
                                           color: Colors.yellow
                                               .withValues(alpha: 0.7),

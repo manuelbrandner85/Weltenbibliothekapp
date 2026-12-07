@@ -102,7 +102,7 @@ class _ChatVoicePlayerState extends State<ChatVoicePlayer> {
         setState(() => _isLoading = false);
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text('❌ Fehler beim Abspielen. Bitte erneut versuchen.'),
+            content: Text('Fehler beim Abspielen. Bitte erneut versuchen.'),
             backgroundColor: Colors.red,
           ),
         );

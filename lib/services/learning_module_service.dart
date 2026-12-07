@@ -192,7 +192,7 @@ class LearningModuleService {
     LearningModule(
       title: '24-Tage-Elder-Futhark',
       emoji: 'ᚱ',
-      description: 'Nordische Mystik — 24 Runen in 3 Aetts',
+      description: 'Nordische Mystik — 24 Runen in 3 Ätts',
       storageKey: 'lr_runes_24',
       accent: const Color(0xFF795548),
       entries: elderFutharkPath24,

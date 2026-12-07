@@ -48,7 +48,7 @@ class UrsprungResearchTab extends StatelessWidget {
       accent: _cyan,
       background: _bg,
       surface: _surface,
-      title: 'BEWUSSTSEINS-ATLAS',
+      title: 'Bewusstseins-Atlas',
       loader: _load,
       enableSearch: true,
       searchHint: 'Themen durchsuchen ...',

@@ -120,7 +120,7 @@ class RealtimeNotificationService {
     final userId = UnifiedProfileService.instance.userId;
     if (userId == null || userId.isEmpty) {
       if (kDebugMode) {
-        debugPrint('🔔 Realtime-Queue: keine Identitaet -- skip subscribe');
+        debugPrint('🔔 Realtime-Queue: keine Identität -- skip subscribe');
       }
       return;
     }

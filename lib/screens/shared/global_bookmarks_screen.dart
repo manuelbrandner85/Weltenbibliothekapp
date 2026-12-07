@@ -109,7 +109,7 @@ class _GlobalBookmarksScreenState extends State<GlobalBookmarksScreen>
                   _history,
                   emptyIcon: Icons.history_rounded,
                   emptyText: 'Noch nichts gelesen.\n'
-                      'Geoeffnete Inhalte erscheinen hier.',
+                      'Geöffnete Inhalte erscheinen hier.',
                 ),
               ],
             ),

@@ -171,11 +171,11 @@ class _VorhangSymbolDecoderScreenState
         elevation: 0,
         iconTheme: const IconThemeData(color: _gold),
         title: Text(
-          'SYMBOL-DECODER',
+          'Symbol-Decoder',
           style: GoogleFonts.inter(
             fontWeight: FontWeight.w300,
             fontSize: 16,
-            letterSpacing: 3.0,
+            letterSpacing: 0,
             color: Colors.white,
           ),
         ),
@@ -198,7 +198,7 @@ class _VorhangSymbolDecoderScreenState
         children: [
           Expanded(
             child: Text(
-              'Waehle ein Symbol oder fotografiere es, um moegliche Bedeutungen, '
+              'Wähle ein Symbol oder fotografiere es, um mögliche Bedeutungen, '
               'Herkunft und Querverweise in die anderen Welten zu sehen.',
               style: TextStyle(
                 color: Colors.white.withValues(alpha: 0.55),
@@ -534,7 +534,7 @@ class _SymbolDetailSheet extends StatelessWidget {
                             color: _gold.withValues(alpha: 0.8),
                             fontSize: 12,
                             fontWeight: FontWeight.w600,
-                            letterSpacing: 1.0,
+                            letterSpacing: 0,
                           ),
                         ),
                     ],
@@ -544,13 +544,13 @@ class _SymbolDetailSheet extends StatelessWidget {
             ),
             const SizedBox(height: 24),
             if (symbol.meanings.isNotEmpty) ...[
-              _label('MOEGLICHE BEDEUTUNGEN'),
+              _label('Mögliche Bedeutungen'),
               const SizedBox(height: 10),
               for (final m in symbol.meanings) _bullet(m),
               const SizedBox(height: 20),
             ],
             if (symbol.origin != null && symbol.origin!.isNotEmpty) ...[
-              _label('HERKUNFT'),
+              _label('Herkunft'),
               const SizedBox(height: 10),
               Text(
                 symbol.origin!,
@@ -563,7 +563,7 @@ class _SymbolDetailSheet extends StatelessWidget {
               const SizedBox(height: 20),
             ],
             if (symbol.crossWorldRefs.isNotEmpty) ...[
-              _label('QUERVERWEISE IN DIE WELTEN'),
+              _label('Querverweise in die Welten'),
               const SizedBox(height: 10),
               for (final entry in symbol.crossWorldRefs.entries)
                 _crossRef(entry.key, entry.value),
@@ -581,7 +581,7 @@ class _SymbolDetailSheet extends StatelessWidget {
           color: _gold,
           fontSize: 11,
           fontWeight: FontWeight.w700,
-          letterSpacing: 3.0,
+          letterSpacing: 0,
         ),
       );
 
@@ -644,7 +644,7 @@ class _SymbolDetailSheet extends StatelessWidget {
                 color: color,
                 fontSize: 10,
                 fontWeight: FontWeight.w800,
-                letterSpacing: 1.0,
+                letterSpacing: 0,
               ),
             ),
           ),

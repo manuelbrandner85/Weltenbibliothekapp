@@ -271,11 +271,11 @@ class _VirgilPanelState extends State<VirgilPanel>
                         color: KbDesign.goldAccent.withValues(alpha: 0.8)),
                     const SizedBox(width: 4),
                     Text(
-                      'VIRGIL',
+                      'Virgil',
                       style: TextStyle(
                         color: KbDesign.goldAccent.withValues(alpha: 0.85),
                         fontSize: 9,
-                        letterSpacing: 2,
+                        letterSpacing: 0,
                         fontWeight: FontWeight.w700,
                       ),
                     ),

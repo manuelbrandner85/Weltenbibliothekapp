@@ -171,7 +171,7 @@ class MentorLiveKitService extends ChangeNotifier {
     final data = jsonDecode(res.body) as Map<String, dynamic>;
     final token = data['token'] as String?;
     if (token == null || token.isEmpty) {
-      throw Exception('Server lieferte kein gueltiges Token.');
+      throw Exception('Server lieferte kein gültiges Token.');
     }
     return token;
   }

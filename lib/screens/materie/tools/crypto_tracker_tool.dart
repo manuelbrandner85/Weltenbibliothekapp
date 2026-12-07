@@ -2,6 +2,7 @@ import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
+import '../../../services/osint_history_service.dart';
 import '../../../config/api_config.dart';
 import '../../../theme/wb_cinematic_tokens.dart';
 import '../../../widgets/cinematic/wb_glass_app_bar.dart';
@@ -24,7 +25,10 @@ const _kBtcOrange = Color(0xFFF7931A);
 const _kEthBlue = Color(0xFF627EEA);
 
 class CryptoTrackerTool extends StatefulWidget {
-  const CryptoTrackerTool({super.key});
+  const CryptoTrackerTool({super.key, this.query});
+
+  /// Searched at once when the tool opens.
+  final String? query;
 
   @override
   State<CryptoTrackerTool> createState() => _CryptoTrackerToolState();
@@ -35,6 +39,17 @@ class _CryptoTrackerToolState extends State<CryptoTrackerTool> {
   bool _loading = false;
   String? _error;
   Map<String, dynamic>? _result;
+
+  @override
+  void initState() {
+    super.initState();
+    if (widget.query != null) {
+      _addrCtrl.text = widget.query!;
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) _track();
+      });
+    }
+  }
 
   @override
   void dispose() {
@@ -57,6 +72,7 @@ class _CryptoTrackerToolState extends State<CryptoTrackerTool> {
   Future<void> _track() async {
     final addr = _addrCtrl.text.trim();
     if (addr.isEmpty) return;
+    OsintHistoryService.instance.add('krypto', addr);
     setState(() {
       _loading = true;
       _error = null;
@@ -227,7 +243,7 @@ class _CryptoTrackerToolState extends State<CryptoTrackerTool> {
             ),
           ])),
           OsintSourceBanner(
-            source: 'Wallet-/Transaktions-Daten ueber oeffentliche '
+            source: 'Wallet-/Transaktions-Daten über öffentliche '
                 'Blockchain-Explorer (via Weltenbibliothek-Worker). ',
             accent: _kAccent,
             sources: [

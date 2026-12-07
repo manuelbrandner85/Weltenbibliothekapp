@@ -308,7 +308,7 @@ class _PulsingNewBadge extends StatelessWidget {
           color: color,
           fontSize: 8.5,
           fontWeight: FontWeight.w800,
-          letterSpacing: 0.8,
+          letterSpacing: 0,
         ),
       ),
     );

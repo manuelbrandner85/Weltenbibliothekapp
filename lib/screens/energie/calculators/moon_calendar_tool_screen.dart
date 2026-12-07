@@ -93,7 +93,7 @@ class _MoonCalendarToolScreenState extends State<MoonCalendarToolScreen>
         ),
         backgroundColor: Colors.transparent,
         foregroundColor: Colors.white,
-        title: const Text('🌙 Mondkalender',
+        title: const Text('Mondkalender',
             style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
         bottom: TabBar(
           controller: _tabs,
@@ -268,11 +268,11 @@ class _GardeningTab extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Text('🌱 BIODYNAMISCHER GARTENBAU',
+                const Text('Biodynamischer Gartenbau',
                     style: TextStyle(
                         color: Colors.white70,
                         fontSize: 11,
-                        letterSpacing: 2,
+                        letterSpacing: 0,
                         fontWeight: FontWeight.bold)),
                 const SizedBox(height: 6),
                 const Text('Maria-Thun-Aussaattage',
@@ -295,7 +295,7 @@ class _GardeningTab extends StatelessWidget {
           const SizedBox(height: 18),
           // Phase-Empfehlung
           _sectionCard(
-            label: 'AKTUELLE MONDPHASE',
+            label: 'Aktuelle Mondphase',
             value: snapshot.phaseLabel,
             body: phaseRec,
             accent: const Color(0xFF66BB6A),
@@ -304,13 +304,13 @@ class _GardeningTab extends StatelessWidget {
           // Sternzeichen-Trigon
           if (trigon != null)
             _sectionCard(
-              label: 'STERNZEICHEN-TRIGON',
+              label: 'Sternzeichen-Trigon',
               value: '$sign · ${trigon.trigon}',
               body: '${trigon.typ}: ${trigon.practice}',
               accent: const Color(0xFFFFB300),
             ),
           const SizedBox(height: 24),
-          const Text('📅 4 Tagestypen im Überblick',
+          const Text('4 Tagestypen im Überblick',
               style: TextStyle(
                   color: Colors.white,
                   fontSize: 14,
@@ -340,7 +340,7 @@ class _GardeningTab extends StatelessWidget {
               border: Border.all(color: Colors.white.withValues(alpha: 0.1)),
             ),
             child: const Text(
-              '⚠️ Hinweis: Biodynamik ist eine anthroposophische Tradition, kein wissenschaftlich '
+              'Hinweis: Biodynamik ist eine anthroposophische Tradition, kein wissenschaftlich '
               'bewiesenes System. Viele Bauern und Gärtner berichten jedoch von empirisch besseren '
               'Ergebnissen. Empfehlung: ausprobieren und eigene Erfahrung machen.',
               style:
@@ -373,7 +373,7 @@ class _GardeningTab extends StatelessWidget {
               style: TextStyle(
                   color: accent,
                   fontSize: 10,
-                  letterSpacing: 2,
+                  letterSpacing: 0,
                   fontWeight: FontWeight.bold)),
           const SizedBox(height: 4),
           Text(value,
@@ -1220,7 +1220,7 @@ class _RitualCard extends StatelessWidget {
                     borderRadius: BorderRadius.circular(6),
                   ),
                   child: const Text(
-                    'HEUTE',
+                    'Heute',
                     style: TextStyle(
                       color: Colors.amberAccent,
                       fontSize: 10,

@@ -17,7 +17,7 @@ class _MantraLibraryScreenState extends State<MantraLibraryScreen> {
       backgroundColor: Color(0xFF0A0A0A),
       appBar: WBGlassAppBar(
         world: WBWorld.energie,
-        title: '🕉️ Mantra-Bibliothek',
+        title: 'Mantra-Bibliothek',
       ),
       body: Container(
         decoration: WBBoxDecoration(

@@ -103,7 +103,6 @@ import 'package:weltenbibliothek/screens/materie/kaninchenbau/screens/investigat
 import 'package:weltenbibliothek/screens/materie/kaninchenbau/screens/my_investigations_screen.dart' as s84;
 import 'package:weltenbibliothek/screens/materie/materie_karte_tab_pro.dart' as s85;
 import 'package:weltenbibliothek/screens/materie/power_network_mapper_screen.dart' as s86;
-import 'package:weltenbibliothek/screens/materie/propaganda_detector_screen.dart' as s87;
 import 'package:weltenbibliothek/screens/materie/recherche_screen.dart' as s88;
 import 'package:weltenbibliothek/screens/materie/search_history_screen.dart' as s89;
 import 'package:weltenbibliothek/screens/materie/tools/ai_detector_tool.dart' as s90;
@@ -291,7 +290,6 @@ void main() {
     'my_investigations': () => const s84.MyInvestigationsScreen(),
     'materie_karte_tab_pro': () => const s85.MaterieKarteTabPro(),
     'power_network_mapper': () => const s86.PowerNetworkMapperScreen(),
-    'propaganda_detector': () => const s87.PropagandaDetectorScreen(),
     'recherche': () => const s88.RechercheScreen(),
     'search_history': () => const s89.SearchHistoryScreen(),
     'ai_detector': () => const s90.AiDetectorTool(),

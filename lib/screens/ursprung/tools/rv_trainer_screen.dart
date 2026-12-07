@@ -225,12 +225,12 @@ class _RvTrainerScreenState extends State<RvTrainerScreen> {
             ),
             const SizedBox(height: 16),
             const Text(
-              'STATISTIK & VERLAUF',
+              'Statistik & Verlauf',
               style: TextStyle(
                 color: _cyan,
                 fontSize: 13,
                 fontWeight: FontWeight.w700,
-                letterSpacing: 2.5,
+                letterSpacing: 0,
               ),
             ),
             const SizedBox(height: 16),
@@ -258,12 +258,12 @@ class _RvTrainerScreenState extends State<RvTrainerScreen> {
               ),
               const SizedBox(height: 20),
               Text(
-                'LETZTE VERSUCHE',
+                'Letzte Versuche',
                 style: TextStyle(
                   color: _cyan.withValues(alpha: 0.7),
                   fontSize: 11,
                   fontWeight: FontWeight.w700,
-                  letterSpacing: 2.0,
+                  letterSpacing: 0,
                 ),
               ),
               const SizedBox(height: 10),
@@ -374,7 +374,7 @@ class _RvTrainerScreenState extends State<RvTrainerScreen> {
         iconTheme: const IconThemeData(color: _cyan),
         title: const Text(
           'RV Trainer · CRV',
-          style: TextStyle(color: _cyan, letterSpacing: 2.0, fontSize: 16),
+          style: TextStyle(color: _cyan, letterSpacing: 0, fontSize: 16),
         ),
         actions: [
           IconButton(
@@ -436,10 +436,10 @@ class _RvTrainerScreenState extends State<RvTrainerScreen> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'TARGET',
+                  'Target',
                   style: TextStyle(
                     color: _cyan.withValues(alpha: 0.7),
-                    letterSpacing: 4.0,
+                    letterSpacing: 0,
                     fontSize: 11,
                     fontWeight: FontWeight.w700,
                   ),
@@ -451,7 +451,7 @@ class _RvTrainerScreenState extends State<RvTrainerScreen> {
                     color: Colors.white,
                     fontSize: 48,
                     fontWeight: FontWeight.w200,
-                    letterSpacing: 8.0,
+                    letterSpacing: 0,
                   ),
                 ),
                 const SizedBox(height: 8),
@@ -500,8 +500,8 @@ class _RvTrainerScreenState extends State<RvTrainerScreen> {
               ),
             ),
             child: const Text(
-              'SESSION STARTEN',
-              style: TextStyle(fontWeight: FontWeight.w700, letterSpacing: 3.0),
+              'Session starten',
+              style: TextStyle(fontWeight: FontWeight.w700, letterSpacing: 0),
             ),
           ),
         ],
@@ -533,10 +533,10 @@ class _RvTrainerScreenState extends State<RvTrainerScreen> {
               child: Column(
                 children: [
                   Text(
-                    'SCORE',
+                    'Score',
                     style: TextStyle(
                       color: _cyan.withValues(alpha: 0.7),
-                      letterSpacing: 4.0,
+                      letterSpacing: 0,
                       fontSize: 11,
                       fontWeight: FontWeight.w700,
                     ),
@@ -586,7 +586,7 @@ class _RvTrainerScreenState extends State<RvTrainerScreen> {
               style: TextStyle(
                 color: _cyan,
                 fontSize: 12,
-                letterSpacing: 2.0,
+                letterSpacing: 0,
               ),
             ),
             const SizedBox(height: 12),
@@ -694,7 +694,7 @@ class _RvTrainerScreenState extends State<RvTrainerScreen> {
             _stage < 3 ? 'NÄCHSTE STUFE' : 'TARGET ENTHÜLLEN',
             style: const TextStyle(
               fontWeight: FontWeight.w700,
-              letterSpacing: 3.0,
+              letterSpacing: 0,
             ),
           ),
         ),
@@ -722,7 +722,7 @@ class _RvTrainerScreenState extends State<RvTrainerScreen> {
               style: TextStyle(
                 color: _cyan.withValues(alpha: 0.7),
                 fontSize: 10,
-                letterSpacing: 2.0,
+                letterSpacing: 0,
                 fontWeight: FontWeight.w700,
               ),
             ),

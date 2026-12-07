@@ -471,12 +471,12 @@ class _SymbolDetailSheetState extends State<_SymbolDetailSheet> {
                     height: 1.5,
                     fontStyle: FontStyle.italic)),
             const SizedBox(height: 20),
-            const Text('📖 Wikipedia',
+            const Text('Wikipedia',
                 style: TextStyle(
                     color: Colors.white70,
                     fontSize: 12,
                     fontWeight: FontWeight.w700,
-                    letterSpacing: 2)),
+                    letterSpacing: 0)),
             const SizedBox(height: 8),
             if (_loading)
               const Center(

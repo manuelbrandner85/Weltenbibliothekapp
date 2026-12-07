@@ -329,7 +329,7 @@ class VorhangResearchTab extends StatelessWidget {
       accent: _gold,
       background: _bg,
       surface: _surface,
-      title: 'PSYCHOLOGIE-KOMPENDIUM',
+      title: 'Psychologie-Kompendium',
       loader: _load,
       enableSearch: true,
       enableCategoryFilter: true,

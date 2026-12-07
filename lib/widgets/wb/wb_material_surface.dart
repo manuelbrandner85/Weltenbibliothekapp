@@ -1,105 +1,40 @@
-// Panels, buttons and frames as photographed real material.
-//
-// The pictures come from tools/blender/ui_surfaces.py (3 px = 1 dp) and are
-// stretched only in the middle, so the metal rim keeps its thickness. While a
-// picture is loading or offline, a plain dark surface with a thin rim shows.
+// Panels and buttons of the Spirit pages in the calm material of the app.
 
 import 'package:flutter/material.dart';
 
-import '../cinematic/wb_remote_asset.dart';
+import 'wb_box_decoration.dart';
 
-enum WBMaterial {
-  slatePanel('panel'),
-  slateChip('chip_stone'),
-  amethystChip('chip_amethyst'),
-  brassFrame('frame');
+enum WBMaterial { slatePanel, slateChip, amethystChip, brassFrame }
 
-  const WBMaterial(this.file);
-
-  final String file;
-
-  String get asset => 'assets/images/materials/energie_$file.webp';
-}
-
-class WBMaterialSurface extends StatefulWidget {
+class WBMaterialSurface extends StatelessWidget {
   const WBMaterialSurface(this.material, {super.key, this.child});
 
   final WBMaterial material;
   final Widget? child;
 
-  /// Smallest width and height: below this the corners would overlap.
   static const double minSize = 44;
 
   @override
-  State<WBMaterialSurface> createState() => _WBMaterialSurfaceState();
-}
-
-class _WBMaterialSurfaceState extends State<WBMaterialSurface> {
-  static const _corner = 21.0;
-  static const _sizes = {
-    WBMaterial.slatePanel: Size(360, 130),
-    WBMaterial.slateChip: Size(140, 44),
-    WBMaterial.amethystChip: Size(140, 44),
-    WBMaterial.brassFrame: Size(180, 220),
-  };
-  static final Map<WBMaterial, MemoryImage> _images = {};
-
-  @override
-  void initState() {
-    super.initState();
-    _load();
-  }
-
-  @override
-  void didUpdateWidget(WBMaterialSurface old) {
-    super.didUpdateWidget(old);
-    if (old.material != widget.material) _load();
-  }
-
-  void _load() {
-    final m = widget.material;
-    if (_images.containsKey(m)) return;
-    WBRemoteAsset.bytes(m.asset).then((b) {
-      _images.putIfAbsent(m, () => MemoryImage(b, scale: 3));
-      if (mounted) setState(() {});
-    }).catchError((Object _) {
-      // keep the plain surface
-    });
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final m = widget.material;
-    final image = _images[m];
-    final size = _sizes[m]!;
-    return ConstrainedBox(
-      constraints: const BoxConstraints(
-        minWidth: WBMaterialSurface.minSize,
-        minHeight: WBMaterialSurface.minSize,
-      ),
-      child: DecoratedBox(
-        decoration: image == null
-            ? BoxDecoration(
-                color: switch (m) {
-                  WBMaterial.brassFrame => null,
-                  WBMaterial.amethystChip => const Color(0xFF45306B),
-                  _ => const Color(0xFF1A1624),
-                },
-                borderRadius: BorderRadius.circular(20),
-                border: Border.all(color: const Color(0xFF8A734D)),
-              )
-            : BoxDecoration(
-                image: DecorationImage(
-                  image: image,
-                  centerSlice: Rect.fromLTRB(_corner, _corner,
-                      size.width - _corner, size.height - _corner),
-                  filterQuality: FilterQuality.medium,
-                ),
+  Widget build(BuildContext context) => ConstrainedBox(
+        constraints: const BoxConstraints(minWidth: minSize, minHeight: minSize),
+        child: DecoratedBox(
+          decoration: switch (material) {
+            WBMaterial.brassFrame => const WBFrameDecoration(radius: 16),
+            WBMaterial.amethystChip => WBBoxDecoration(
+                world: WBWorld.energie,
+                color: const Color(0xFF7B5CC4),
+                borderRadius: BorderRadius.circular(16),
+                border: Border.all(color: const Color(0xFFA98BEB)),
               ),
-        child: widget.child,
-      ),
-    );
-  }
+            _ => WBBoxDecoration(
+                world: WBWorld.energie,
+                color: const Color(0xFF211B2C),
+                borderRadius: BorderRadius.circular(16),
+              ),
+          },
+          child: child,
+        ),
+      );
 }
 
 /// Sinks in slightly while touched, like a real key.

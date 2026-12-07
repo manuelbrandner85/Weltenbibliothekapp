@@ -35,7 +35,7 @@ extension _Widgets1 on _EnergieLiveChatScreenState {
                   const Padding(
                     padding: EdgeInsets.only(bottom: 8),
                     child: Text(
-                      'Hinweis: Nur Admins koennen Sessions fuer alle planen.\nDu siehst die Planung lokal als Erinnerung.',
+                      'Hinweis: Nur Admins können Sessions für alle planen.\nDu siehst die Planung lokal als Erinnerung.',
                       style:
                           TextStyle(color: Colors.orangeAccent, fontSize: 12),
                     ),
@@ -110,7 +110,7 @@ extension _Widgets1 on _EnergieLiveChatScreenState {
             if (_scheduledAt != null)
               TextButton(
                 onPressed: () => Navigator.of(ctx).pop(false),
-                child: const Text('Loeschen',
+                child: const Text('Löschen',
                     style: TextStyle(color: Colors.redAccent)),
               ),
             TextButton(
@@ -395,7 +395,7 @@ extension _Widgets1 on _EnergieLiveChatScreenState {
         }
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text('❌ $msg'),
+            content: Text('$msg'),
             backgroundColor: Colors.red,
             duration: const Duration(seconds: 4),
           ),
@@ -439,7 +439,7 @@ extension _Widgets1 on _EnergieLiveChatScreenState {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content:
-                Text('🎤 Sprachnachricht gesendet (${duration.inSeconds}s)'),
+                Text('Sprachnachricht gesendet (${duration.inSeconds}s)'),
             backgroundColor: Colors.green,
           ),
         );
@@ -451,7 +451,7 @@ extension _Widgets1 on _EnergieLiveChatScreenState {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text('❌ Fehler beim Senden. Bitte erneut versuchen.'),
+            content: Text('Fehler beim Senden. Bitte erneut versuchen.'),
             backgroundColor: Colors.red,
           ),
         );
@@ -492,7 +492,7 @@ extension _Widgets1 on _EnergieLiveChatScreenState {
                         ),
                       ),
                       SizedBox(width: 12),
-                      Text('🎤 Sprachnachricht wird hochgeladen...'),
+                      Text('Sprachnachricht wird hochgeladen...'),
                     ],
                   ),
                   backgroundColor: Color(0xFF9B51E0),
@@ -535,7 +535,7 @@ extension _Widgets1 on _EnergieLiveChatScreenState {
               ScaffoldMessenger.of(context).showSnackBar(
                 SnackBar(
                   content:
-                      Text('❌ Upload fehlgeschlagen. Bitte erneut versuchen.'),
+                      Text('Upload fehlgeschlagen. Bitte erneut versuchen.'),
                   backgroundColor: Colors.red,
                 ),
               );
@@ -630,7 +630,7 @@ extension _Widgets1 on _EnergieLiveChatScreenState {
                       strokeWidth: 2, color: Colors.white),
                 ),
                 SizedBox(width: 12),
-                Text('📤 Bild wird hochgeladen...'),
+                Text('Bild wird hochgeladen...'),
               ],
             ),
             duration: Duration(seconds: 30),
@@ -668,7 +668,7 @@ extension _Widgets1 on _EnergieLiveChatScreenState {
           ScaffoldMessenger.of(context).hideCurrentSnackBar();
           ScaffoldMessenger.of(context).showSnackBar(
             const SnackBar(
-              content: Text('✅ Bild hochgeladen!'),
+              content: Text('Bild hochgeladen!'),
               backgroundColor: Colors.green,
               duration: Duration(seconds: 2),
             ),
@@ -682,7 +682,7 @@ extension _Widgets1 on _EnergieLiveChatScreenState {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text(
-                '❌ Upload fehlgeschlagen: ${e.toString().substring(0, 50)}...'),
+                'Upload fehlgeschlagen: ${e.toString().substring(0, 50)}...'),
             backgroundColor: Colors.red,
             duration: const Duration(seconds: 3),
           ),
@@ -808,7 +808,7 @@ extension _Widgets1 on _EnergieLiveChatScreenState {
 
               // 🚀 GEMEINSAME FUNKTIONEN
               const Text(
-                '🌐 Gemeinsame Funktionen:',
+                'Gemeinsame Funktionen:',
                 style: TextStyle(
                   color: Colors.amber,
                   fontWeight: FontWeight.bold,
@@ -830,7 +830,7 @@ extension _Widgets1 on _EnergieLiveChatScreenState {
 
               // 📝 FEATURE-SPEZIFISCH
               Text(
-                '✨ ${_getToolSpecificFeatures(_selectedRoom)}',
+                '${_getToolSpecificFeatures(_selectedRoom)}',
                 style: const TextStyle(
                   color: Colors.white70,
                   fontSize: 13,

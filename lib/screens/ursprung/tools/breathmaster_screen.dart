@@ -197,7 +197,7 @@ class _BreathmasterScreenState extends State<BreathmasterScreen>
                 style: TextStyle(
                   color: pattern.color,
                   fontWeight: FontWeight.w600,
-                  letterSpacing: 1.0,
+                  letterSpacing: 0,
                 ),
               ),
             ),
@@ -241,7 +241,7 @@ class _BreathmasterScreenState extends State<BreathmasterScreen>
           style: TextStyle(
             color: Colors.white.withValues(alpha: 0.5),
             fontSize: 12,
-            letterSpacing: 1.0,
+            letterSpacing: 0,
           ),
         ),
       ],
@@ -263,7 +263,7 @@ class _BreathmasterScreenState extends State<BreathmasterScreen>
         iconTheme: const IconThemeData(color: _cyan),
         title: const Text(
           'Atemmeister',
-          style: TextStyle(color: _cyan, letterSpacing: 2.0, fontSize: 16),
+          style: TextStyle(color: _cyan, letterSpacing: 0, fontSize: 16),
         ),
       ),
       body: SafeArea(
@@ -308,7 +308,7 @@ class _BreathmasterScreenState extends State<BreathmasterScreen>
                                 style: const TextStyle(
                                   color: Colors.white,
                                   fontSize: 22,
-                                  letterSpacing: 3.0,
+                                  letterSpacing: 0,
                                   fontWeight: FontWeight.w300,
                                 ),
                               ),
@@ -337,7 +337,7 @@ class _BreathmasterScreenState extends State<BreathmasterScreen>
                   textAlign: TextAlign.center,
                   style: TextStyle(
                     color: Colors.white.withValues(alpha: 0.6),
-                    letterSpacing: 2.0,
+                    letterSpacing: 0,
                   ),
                 ),
                 const SizedBox(height: 16),
@@ -349,19 +349,19 @@ class _BreathmasterScreenState extends State<BreathmasterScreen>
                     padding: const EdgeInsets.symmetric(vertical: 16),
                   ),
                   child: const Text(
-                    'STOP',
+                    'Stop',
                     style: TextStyle(
                       fontWeight: FontWeight.w700,
-                      letterSpacing: 3.0,
+                      letterSpacing: 0,
                     ),
                   ),
                 ),
               ] else ...[
                 Text(
-                  'TECHNIK',
+                  'Technik',
                   style: TextStyle(
                     color: _cyan.withValues(alpha: 0.7),
-                    letterSpacing: 3.0,
+                    letterSpacing: 0,
                     fontSize: 10,
                     fontWeight: FontWeight.w700,
                   ),
@@ -440,10 +440,10 @@ class _BreathmasterScreenState extends State<BreathmasterScreen>
                     ),
                   ),
                   child: const Text(
-                    'STARTE ATMUNG',
+                    'Starte Atmung',
                     style: TextStyle(
                       fontWeight: FontWeight.w700,
-                      letterSpacing: 3.0,
+                      letterSpacing: 0,
                     ),
                   ),
                 ),

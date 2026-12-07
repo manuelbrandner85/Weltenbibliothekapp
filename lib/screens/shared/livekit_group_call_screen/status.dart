@@ -378,7 +378,7 @@ void _showParticipantSheet(
     final messenger = ScaffoldMessenger.of(context);
     Navigator.pop(context);
     messenger.showSnackBar(SnackBar(
-      content: Text('⏳ $label …'),
+      content: Text('$label …'),
       duration: const Duration(seconds: 2),
       backgroundColor: const Color(0xFF1A1428),
     ));

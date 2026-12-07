@@ -476,20 +476,20 @@ class _UserTile extends StatelessWidget {
                 const _MiniPill(
                   label: '🌐 Web-Antrag',
                   color: Color(0xFFC9A84C),
-                  tooltip: 'Web-Zugang genehmigt, noch kein vollstaendiges '
+                  tooltip: 'Web-Zugang genehmigt, noch kein vollständiges '
                       'Profil. User-Aktionen greifen hier nicht.',
                 )
               else if (user.source == 'web')
                 const _MiniPill(
                   label: '🌐 Web',
                   color: Color(0xFF4FC3F7),
-                  tooltip: 'Profil ueber Web-Anmeldung erstellt',
+                  tooltip: 'Profil über Web-Anmeldung erstellt',
                 )
               else if (user.source == 'app')
                 const _MiniPill(
                   label: '📱 App',
                   color: Color(0xFF81C784),
-                  tooltip: 'Profil ueber die Flutter-App erstellt',
+                  tooltip: 'Profil über die Flutter-App erstellt',
                 ),
               // v115: Gesperrt-Badge
               if (user.isSuspended)
@@ -534,7 +534,7 @@ class _UserTile extends StatelessWidget {
           trailing: Row(mainAxisSize: MainAxisSize.min, children: [
             if (onChangeRole != null && !user.isWebOnly)
               PopupMenuButton<String>(
-                tooltip: 'Rolle aendern',
+                tooltip: 'Rolle ändern',
                 color: const Color(0xFF161311),
                 shape: WBSlabShape(
                   borderRadius: BorderRadius.circular(12),
@@ -616,7 +616,7 @@ class _UserTile extends StatelessWidget {
                   const Padding(
                     padding: EdgeInsets.symmetric(vertical: 8),
                     child: Text(
-                      'Web-Zugangs-Antrag -- noch kein vollstaendiges Profil erstellt.\nAktionen sind nicht verfuegbar.',
+                      'Web-Zugangs-Antrag -- noch kein vollständiges Profil erstellt.\nAktionen sind nicht verfügbar.',
                       style: TextStyle(color: Colors.white38, fontSize: 12),
                       textAlign: TextAlign.center,
                     ),
@@ -678,7 +678,7 @@ class _UserTile extends StatelessWidget {
                         onTempMute!,
                       ),
                     if (onDelete != null)
-                      _ActionBtn(Icons.delete_forever_rounded, 'Loeschen',
+                      _ActionBtn(Icons.delete_forever_rounded, 'Löschen',
                           Colors.redAccent, onDelete!),
                   ]),
               ]),
@@ -822,7 +822,7 @@ class _BulkActionBar extends StatelessWidget {
                 onPressed: onSelectAll,
                 icon: const Icon(Icons.select_all_rounded,
                     size: 16, color: Colors.white70),
-                label: const Text('Alle waehlen',
+                label: const Text('Alle wählen',
                     style: TextStyle(color: Colors.white70, fontSize: 11)),
                 style: TextButton.styleFrom(
                   padding:
@@ -848,7 +848,7 @@ class _BulkActionBar extends StatelessWidget {
             ],
             if (onRoleChange != null) ...[
               const SizedBox(width: 6),
-              _ActionBtn(Icons.manage_accounts_rounded, 'Rolle aendern',
+              _ActionBtn(Icons.manage_accounts_rounded, 'Rolle ändern',
                   Colors.blueAccent, onRoleChange!),
             ],
             if (onDelete != null) ...[

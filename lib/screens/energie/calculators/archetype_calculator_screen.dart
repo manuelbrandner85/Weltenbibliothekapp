@@ -137,7 +137,7 @@ class _ArchetypeCalculatorScreenState extends State<ArchetypeCalculatorScreen>
       extendBodyBehindAppBar: true,
       appBar: WBGlassAppBar(
         world: WBWorld.energie,
-        title: 'ARCHETYPEN-ANALYSE',
+        title: 'Archetypen-Analyse',
         leading: IconButton(
           tooltip: 'Zurück',
           icon: const Icon(Icons.arrow_back, color: Colors.white),
@@ -356,10 +356,10 @@ class _ArchetypeCalculatorScreenState extends State<ArchetypeCalculatorScreen>
         unselectedLabelColor: Colors.white.withValues(alpha: 0.45),
         labelStyle: const TextStyle(fontSize: 11, fontWeight: FontWeight.bold),
         tabs: const [
-          Tab(text: 'PRIMÄR'),
-          Tab(text: 'SCHATTEN'),
-          Tab(text: 'INTEGRATION'),
-          Tab(text: 'ALLE 12'),
+          Tab(text: 'Primär'),
+          Tab(text: 'Schatten'),
+          Tab(text: 'Integration'),
+          Tab(text: 'Alle 12'),
         ],
       ),
     );
@@ -432,12 +432,12 @@ class _ArchetypeCalculatorScreenState extends State<ArchetypeCalculatorScreen>
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           const Text(
-            'ALLE 12 ARCHETYPEN',
+            'Alle 12 Archetypen',
             style: TextStyle(
               fontSize: 16,
               fontWeight: FontWeight.bold,
               color: Color(0xFFFFD700),
-              letterSpacing: 1.5,
+              letterSpacing: 0,
             ),
           ),
           const SizedBox(height: 16),
@@ -585,7 +585,7 @@ class _ArchetypeCalculatorScreenState extends State<ArchetypeCalculatorScreen>
                     fontSize: 11,
                     fontWeight: FontWeight.bold,
                     color: archetypeColor,
-                    letterSpacing: 2.0,
+                    letterSpacing: 0,
                   ),
                 ),
                 const SizedBox(height: 16),
@@ -681,16 +681,16 @@ class _ArchetypeCalculatorScreenState extends State<ArchetypeCalculatorScreen>
                         ),
                       ),
                       const SizedBox(height: 16),
-                      _buildDetailedInfoRow('🎯 Was dich antreibt',
+                      _buildDetailedInfoRow('Was dich antreibt',
                           '${strengthText.substring(0, math.min(160, strengthText.length))}…'),
-                      _buildDetailedInfoRow('😨 Was du fürchtest',
+                      _buildDetailedInfoRow('Was du fürchtest',
                           _getPersonalizedFear(archetypeName)),
-                      _buildDetailedInfoRow('💪 Deine Superkraft',
+                      _buildDetailedInfoRow('Deine Superkraft',
                           '${_getPersonalizedStrength(archetypeName).substring(0, math.min(140, _getPersonalizedStrength(archetypeName).length))}…'),
-                      _buildDetailedInfoRow('⚠️ Deine Falle',
+                      _buildDetailedInfoRow('Deine Falle',
                           _getPersonalizedWeakness(archetypeName)),
                       _buildDetailedInfoRow(
-                          '🌍 Dein Element', '${archetype['element']}'),
+                          'Dein Element', '${archetype['element']}'),
                     ],
                   ),
                 ),
@@ -917,12 +917,12 @@ class _ArchetypeCalculatorScreenState extends State<ArchetypeCalculatorScreen>
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           const Text(
-            'ELEMENT-HARMONIE',
+            'Element-Harmonie',
             style: TextStyle(
               fontSize: 14,
               fontWeight: FontWeight.bold,
               color: Color(0xFFFFD700),
-              letterSpacing: 1.5,
+              letterSpacing: 0,
             ),
           ),
           const SizedBox(height: 16),
@@ -993,12 +993,12 @@ class _ArchetypeCalculatorScreenState extends State<ArchetypeCalculatorScreen>
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           const Text(
-            'ELEMENT-VERTEILUNG',
+            'Element-Verteilung',
             style: TextStyle(
               fontSize: 14,
               fontWeight: FontWeight.bold,
               color: Color(0xFFFFD700),
-              letterSpacing: 1.5,
+              letterSpacing: 0,
             ),
           ),
           const SizedBox(height: 16),
@@ -1075,12 +1075,12 @@ class _ArchetypeCalculatorScreenState extends State<ArchetypeCalculatorScreen>
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           const Text(
-            'ENTWICKLUNGS-EMPFEHLUNGEN',
+            'Entwicklungs-Empfehlungen',
             style: TextStyle(
               fontSize: 14,
               fontWeight: FontWeight.bold,
               color: Color(0xFFFFD700),
-              letterSpacing: 1.5,
+              letterSpacing: 0,
             ),
           ),
           const SizedBox(height: 16),

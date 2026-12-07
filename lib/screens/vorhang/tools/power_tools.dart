@@ -102,65 +102,65 @@ const List<_Entry> _powerNetworks = [
   _Entry(
       'Bilderberg-Konferenz',
       'gegr. 1954',
-      'Jaehrliches informelles Treffen von rund 130 Personen aus Politik, '
+      'Jährliches informelles Treffen von rund 130 Personen aus Politik, '
           'Wirtschaft, Hochfinanz und Medien. Tagungen unterliegen der Chatham-House-Regel '
-          '(keine Zitate, keine Beschluesse oeffentlich). Kritiker sehen darin eine '
-          'intransparente Einfluss-Plattform, Befuerworter ein offenes Diskussionsforum.'),
+          '(keine Zitate, keine Beschlüsse öffentlich). Kritiker sehen darin eine '
+          'intransparente Einfluss-Plattform, Befürworter ein offenes Diskussionsforum.'),
   _Entry(
       'Trilaterale Kommission',
       'gegr. 1973',
-      'Von David Rockefeller mitgegruendet. Verbindet Eliten aus Nordamerika, '
-          'Europa und Asien-Pazifik zur Foerderung enger Zusammenarbeit. '
+      'Von David Rockefeller mitgegründet. Verbindet Eliten aus Nordamerika, '
+          'Europa und Asien-Pazifik zur Förderung enger Zusammenarbeit. '
           'Rund 400 Mitglieder aus Wirtschaft, Politik und Wissenschaft.'),
   _Entry(
       'Council on Foreign Relations',
       'gegr. 1921',
-      'Einflussreicher US-Thinktank fuer Aussenpolitik mit Sitz in New York. '
+      'Einflussreicher US-Thinktank für Aussenpolitik mit Sitz in New York. '
           'Gibt die Zeitschrift "Foreign Affairs" heraus. Mitglieder sind viele '
-          'fuehrende US-Diplomaten, Minister und Konzernchefs.'),
+          'führende US-Diplomaten, Minister und Konzernchefs.'),
   _Entry(
       'World Economic Forum',
       'gegr. 1971',
-      'Stiftung von Klaus Schwab, jaehrliches Treffen in Davos. Bringt '
-          'Staats- und Konzernfuehrung zusammen ("Public-Private-Partnership"). '
-          'Praegt Begriffe wie "Great Reset" und "Stakeholder-Kapitalismus".'),
+      'Stiftung von Klaus Schwab, jährliches Treffen in Davos. Bringt '
+          'Staats- und Konzernführung zusammen ("Public-Private-Partnership"). '
+          'Prägt Begriffe wie "Great Reset" und "Stakeholder-Kapitalismus".'),
   _Entry(
       'Chatham House (RIIA)',
       'gegr. 1920',
       'Britisches Royal Institute of International Affairs. Namensgeber der '
-          '"Chatham-House-Regel" fuer vertrauliche Gespraeche. Eng mit dem '
+          '"Chatham-House-Regel" für vertrauliche Gespräche. Eng mit dem '
           'US-CFR verbunden.'),
   _Entry(
-      'Atlantik-Bruecke',
+      'Atlantik-Brücke',
       'gegr. 1952',
-      'Privater deutscher Verein zur Foerderung der deutsch-amerikanischen '
+      'Privater deutscher Verein zur Förderung der deutsch-amerikanischen '
           'Beziehungen. Vernetzt Politik, Wirtschaft und Medien transatlantisch.'),
   _Entry(
       'Bohemian Club / Grove',
       'gegr. 1872',
-      'Exklusiver US-Maennerclub mit jaehrlichem Treffen im "Bohemian Grove" '
+      'Exklusiver US-Männerclub mit jährlichem Treffen im "Bohemian Grove" '
           '(Kalifornien). Teilnehmer aus Politik, Wirtschaft und Kultur. '
-          'Bekannt fuer das ritualisierte "Cremation of Care".'),
+          'Bekannt für das ritualisierte "Cremation of Care".'),
 ];
 
 const List<_Entry> _symbols = [
   _Entry(
       'Auge der Vorsehung',
       'Allsehendes Auge',
-      'Dreieck mit Auge, umgeben von Strahlen. Urspruenglich christliches '
-          'Dreifaltigkeitssymbol (Gottes Allwissenheit). Spaeter in Freimaurerei '
+      'Dreieck mit Auge, umgeben von Strahlen. Ursprünglich christliches '
+          'Dreifaltigkeitssymbol (Gottes Allwissenheit). Später in Freimaurerei '
           'und auf der US-Dollarnote (Grosses Siegel) verwendet.'),
   _Entry(
       'Pyramide / Obelisk',
       'Macht & Ewigkeit',
-      'Altaegyptisches Symbol fuer Aufstieg, Hierarchie und Unsterblichkeit. '
-          'Die unvollendete Pyramide auf dem Dollar steht fuer ein "work in progress". '
+      'Altägyptisches Symbol für Aufstieg, Hierarchie und Unsterblichkeit. '
+          'Die unvollendete Pyramide auf dem Dollar steht für ein "work in progress". '
           'Obelisken (z.B. Washington Monument) als Macht-Marker im Stadtraum.'),
   _Entry(
       'Zirkel & Winkel',
       'Freimaurerei',
       'Wichtigstes Symbol der Freimaurer: Winkel (Materie/Erde) und Zirkel '
-          '(Geist/Himmel), oft mit "G" (Geometrie/Gott). Steht fuer den moralischen '
+          '(Geist/Himmel), oft mit "G" (Geometrie/Gott). Steht für den moralischen '
           'Selbstbau des Menschen.'),
   _Entry(
       'Eule',
@@ -170,22 +170,22 @@ const List<_Entry> _symbols = [
           'als verstecktes Detail.'),
   _Entry(
       'Pentagramm',
-      'Fuenf Elemente',
-      'Fuenfzackiger Stern. Aufrecht: Schutz, die fuenf Elemente, der Mensch '
+      'Fünf Elemente',
+      'Fünfzackiger Stern. Aufrecht: Schutz, die fünf Elemente, der Mensch '
           '(Leonardos vitruvianischer Mann). Umgekehrt: in manchen Stroemungen '
           'als Inversion gedeutet.'),
   _Entry(
       'Doppeladler',
       'Souveraenitaet',
-      'Zweikoepfiger Adler: Herrschaft ueber Ost und West. Wappen von '
+      'Zweiköpfiger Adler: Herrschaft über Ost und West. Wappen von '
           'Byzanz, Habsburg, Russland - und Grad 33 des Schottischen Ritus '
           'der Freimaurerei.'),
   _Entry(
       'Ouroboros',
       'Ewiger Kreislauf',
-      'Sich in den Schwanz beissende Schlange. Symbol fuer Unendlichkeit, '
+      'Sich in den Schwanz beissende Schlange. Symbol für Unendlichkeit, '
           'zyklische Erneuerung und Einheit von Anfang und Ende. Alchemistisch '
-          'fuer die Einheit der Materie.'),
+          'für die Einheit der Materie.'),
   _Entry(
       'Hexagramm',
       'Wie oben so unten',
@@ -206,7 +206,7 @@ class PowerNetworksScreen extends StatelessWidget {
       banner:
           'Kuratierte Wissens-Datenbank zu real existierenden, einflussreichen '
           'Netzwerken und Organisationen. Sachliche Darstellung - keine '
-          'Verschwoerungs-Behauptungen. Bilde dir deine eigene Meinung.',
+          'Verschwörungs-Behauptungen. Bilde dir deine eigene Meinung.',
     );
   }
 }
@@ -223,7 +223,7 @@ class SymbolDatabaseScreen extends StatelessWidget {
       entries: _symbols,
       banner:
           'Kuratierte Sammlung historischer Symbole und ihrer dokumentierten '
-          'Bedeutungen aus Religion, Mythologie und Geheimbuenden. '
+          'Bedeutungen aus Religion, Mythologie und Geheimbünden. '
           'Kulturhistorischer Kontext - keine Wertung.',
     );
   }

@@ -263,11 +263,11 @@ class _DreamPatternAnalysisScreenState
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const Text('📊 STATISTIK',
+              const Text('Statistik',
                   style: TextStyle(
                       color: Colors.white70,
                       fontSize: 11,
-                      letterSpacing: 2,
+                      letterSpacing: 0,
                       fontWeight: FontWeight.bold)),
               const SizedBox(height: 8),
               Text('${_entries.length} Träume · $_lucidCount Klarträume',
@@ -283,11 +283,11 @@ class _DreamPatternAnalysisScreenState
           ),
         ),
         const SizedBox(height: 18),
-        const Text('TOP-SYMBOLE',
+        const Text('Top-Symbole',
             style: TextStyle(
                 color: Colors.white70,
                 fontSize: 11,
-                letterSpacing: 2,
+                letterSpacing: 0,
                 fontWeight: FontWeight.bold)),
         const SizedBox(height: 8),
         Wrap(spacing: 6, runSpacing: 6, children: [
@@ -319,7 +319,7 @@ class _DreamPatternAnalysisScreenState
             label: Text(
                 _analyzing ? 'KI denkt nach…' : 'KI-MUSTERANALYSE STARTEN',
                 style: const TextStyle(
-                    fontWeight: FontWeight.w800, letterSpacing: 1.5)),
+                    fontWeight: FontWeight.w800, letterSpacing: 0)),
             style: ElevatedButton.styleFrom(
               backgroundColor: _accentLight,
               foregroundColor: _bg,
@@ -343,11 +343,11 @@ class _DreamPatternAnalysisScreenState
                 Row(children: [
                   const Icon(Icons.auto_awesome, color: _accentLight),
                   const SizedBox(width: 8),
-                  const Text('JUNGIANISCHE ANALYSE',
+                  const Text('Jungianische Analyse',
                       style: TextStyle(
                           color: _accentLight,
                           fontSize: 11,
-                          letterSpacing: 2,
+                          letterSpacing: 0,
                           fontWeight: FontWeight.bold)),
                 ]),
                 const SizedBox(height: 10),

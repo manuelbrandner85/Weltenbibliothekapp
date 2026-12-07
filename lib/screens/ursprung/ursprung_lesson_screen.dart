@@ -204,7 +204,7 @@ class _UrsprungLessonScreenState extends State<UrsprungLessonScreen> {
           if (mounted) {
             ScaffoldMessenger.of(context).showSnackBar(
               SnackBar(
-                content: Text('🏆 +$xpAwarded XP – Modul abgeschlossen!'),
+                content: Text('+$xpAwarded XP – Modul abgeschlossen!'),
                 backgroundColor: _gold,
               ),
             );
@@ -274,7 +274,7 @@ class _UrsprungLessonScreenState extends State<UrsprungLessonScreen> {
                 labelStyle: TextStyle(
                   fontSize: 12,
                   fontWeight: FontWeight.w700,
-                  letterSpacing: 1.2,
+                  letterSpacing: 0,
                 ),
                 tabs: [
                   Tab(icon: Icon(Icons.menu_book, size: 18), text: 'Theorie'),
@@ -399,12 +399,12 @@ class _UrsprungLessonScreenState extends State<UrsprungLessonScreen> {
                   const Icon(Icons.edit_note, color: _gold, size: 24),
                   const SizedBox(width: 10),
                   const Text(
-                    'PRAKTISCHE ÜBUNG',
+                    'Praktische Übung',
                     style: TextStyle(
                       color: _gold,
                       fontSize: 12,
                       fontWeight: FontWeight.w700,
-                      letterSpacing: 3.0,
+                      letterSpacing: 0,
                     ),
                   ),
                 ],
@@ -462,25 +462,25 @@ class _UrsprungLessonScreenState extends State<UrsprungLessonScreen> {
       case 'gateway_foundation':
       case 'focus_levels':
         return _ToolLink(
-          label: 'In der Gateway-Kammer ueben',
+          label: 'In der Gateway-Kammer üben',
           icon: Icons.blur_on,
           build: () => const GatewayRoomScreen(),
         );
       case 'energy_tools':
         return _ToolLink(
-          label: 'Mit dem Atemmeister ueben',
+          label: 'Mit dem Atemmeister üben',
           icon: Icons.spa_rounded,
           build: () => const BreathmasterScreen(),
         );
       case 'patterning_manifestation':
         return _ToolLink(
-          label: 'Im Realitaets-Architekt ueben',
+          label: 'Im Realitäts-Architekt üben',
           icon: Icons.auto_fix_high,
           build: () => const RealityArchitectScreen(),
         );
       case 'remote_viewing':
         return _ToolLink(
-          label: 'Im RV-Trainer ueben',
+          label: 'Im RV-Trainer üben',
           icon: Icons.remove_red_eye,
           build: () => const RvTrainerScreen(),
         );
@@ -555,7 +555,7 @@ class _UrsprungLessonScreenState extends State<UrsprungLessonScreen> {
                       color: _gold,
                       fontSize: 12,
                       fontWeight: FontWeight.w800,
-                      letterSpacing: 3.0,
+                      letterSpacing: 0,
                     ),
                   ),
                   const Spacer(),
@@ -641,11 +641,11 @@ class _UrsprungLessonScreenState extends State<UrsprungLessonScreen> {
                   )
                 : const Icon(Icons.check, color: Colors.black),
             label: const Text(
-              'TEST ABGEBEN',
+              'Test abgeben',
               style: TextStyle(
                 color: Colors.black,
                 fontWeight: FontWeight.w800,
-                letterSpacing: 2.0,
+                letterSpacing: 0,
               ),
             ),
             style: ElevatedButton.styleFrom(
@@ -668,7 +668,7 @@ class _UrsprungLessonScreenState extends State<UrsprungLessonScreen> {
               style: TextStyle(
                   color: _gold,
                   fontWeight: FontWeight.w700,
-                  letterSpacing: 1.5),
+                  letterSpacing: 0),
             ),
             style: OutlinedButton.styleFrom(
               side: BorderSide(color: _gold.withValues(alpha: 0.6)),
@@ -872,12 +872,12 @@ class _UrsprungLessonScreenState extends State<UrsprungLessonScreen> {
               const Icon(Icons.play_circle_outline, color: _gold, size: 22),
               const SizedBox(width: 8),
               const Text(
-                'VERTIEFUNG · VIDEOS',
+                'Vertiefung · Videos',
                 style: TextStyle(
                   color: _gold,
                   fontSize: 12,
                   fontWeight: FontWeight.w700,
-                  letterSpacing: 3.0,
+                  letterSpacing: 0,
                 ),
               ),
               const Spacer(),
@@ -1157,7 +1157,7 @@ class _UrsprungLessonScreenState extends State<UrsprungLessonScreen> {
                       color: _gold.withValues(alpha: 0.85),
                       fontSize: 10,
                       fontWeight: FontWeight.w700,
-                      letterSpacing: 2.0,
+                      letterSpacing: 0,
                     ),
                   ),
                   const SizedBox(height: 6),

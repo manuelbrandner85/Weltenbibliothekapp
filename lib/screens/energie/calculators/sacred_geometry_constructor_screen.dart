@@ -206,12 +206,12 @@ class _SacredGeometryConstructorScreenState
                   colors: [_gold, _accent],
                 ).createShader(r),
                 child: Text(
-                  info.name.toUpperCase(),
+                  info.name,
                   style: const TextStyle(
                     color: Colors.white,
                     fontSize: 22,
                     fontWeight: FontWeight.w900,
-                    letterSpacing: 4,
+                    letterSpacing: 0,
                   ),
                 ),
               ),
@@ -230,13 +230,13 @@ class _SacredGeometryConstructorScreenState
               info.name == 'Metatron\'s Cube' ? '★ Vollendung' : '↑ Weiter',
             ]),
             const SizedBox(height: 22),
-            _sectionLabel('📜 MYTHOS'),
+            _sectionLabel('Mythos'),
             const SizedBox(height: 8),
             SelectableText(info.mythos,
                 style: const TextStyle(
                     color: Colors.white, fontSize: 14, height: 1.6)),
             const SizedBox(height: 22),
-            _sectionLabel('🧘 MEDITATION'),
+            _sectionLabel('Meditation'),
             const SizedBox(height: 8),
             Container(
               padding: const EdgeInsets.all(14),
@@ -286,7 +286,7 @@ class _SacredGeometryConstructorScreenState
       style: const TextStyle(
           color: _gold,
           fontSize: 11,
-          letterSpacing: 3,
+          letterSpacing: 0,
           fontWeight: FontWeight.w700));
 
   Future<void> _saveSnapshot() async {
@@ -363,12 +363,12 @@ class _SacredGeometryConstructorScreenState
             colors: [_gold, _primary, _accent],
           ).createShader(r),
           child: const Text(
-            'GEOMETRIE-KONSTRUKTOR',
+            'Geometrie-Konstruktor',
             style: TextStyle(
               color: Colors.white,
               fontSize: 14,
               fontWeight: FontWeight.w900,
-              letterSpacing: 3,
+              letterSpacing: 0,
             ),
           ),
         ),

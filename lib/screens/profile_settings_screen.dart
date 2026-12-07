@@ -133,7 +133,7 @@ class _ProfileSettingsScreenState extends State<ProfileSettingsScreen> {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(
-            content: Text('✅ Materie-Profil aktualisiert'),
+            content: Text('Materie-Profil aktualisiert'),
             backgroundColor: Colors.green,
           ),
         );
@@ -161,7 +161,7 @@ class _ProfileSettingsScreenState extends State<ProfileSettingsScreen> {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(
-            content: Text('✅ Profil aktualisiert'),
+            content: Text('Profil aktualisiert'),
             backgroundColor: Color(0xFF7C4DFF),
           ),
         );
@@ -177,7 +177,7 @@ class _ProfileSettingsScreenState extends State<ProfileSettingsScreen> {
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (context) => WBAlertDialog(
-        title: const Text('⚠️ Materie-Profil löschen?'),
+        title: const Text('Materie-Profil löschen?'),
         content: const Text(
           'Diese Aktion kann nicht rückgängig gemacht werden.\n\n'
           'Alle Materie-bezogenen Daten (Recherche-Verlauf, Bookmarks) gehen verloren.',
@@ -203,7 +203,7 @@ class _ProfileSettingsScreenState extends State<ProfileSettingsScreen> {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(
-            content: Text('🗑️ Materie-Profil gelöscht'),
+            content: Text('Materie-Profil gelöscht'),
             backgroundColor: Colors.red,
           ),
         );
@@ -219,7 +219,7 @@ class _ProfileSettingsScreenState extends State<ProfileSettingsScreen> {
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (context) => WBAlertDialog(
-        title: const Text('⚠️ Energie-Profil löschen?'),
+        title: const Text('Energie-Profil löschen?'),
         content: const Text(
           'Diese Aktion kann nicht rückgängig gemacht werden.\n\n'
           'Alle Spirit-Tool-Berechnungen müssen neu erstellt werden.',
@@ -245,7 +245,7 @@ class _ProfileSettingsScreenState extends State<ProfileSettingsScreen> {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(
-            content: Text('🗑️ Energie-Profil gelöscht'),
+            content: Text('Energie-Profil gelöscht'),
             backgroundColor: Colors.red,
           ),
         );
@@ -290,7 +290,7 @@ class _ProfileSettingsScreenState extends State<ProfileSettingsScreen> {
                       children: [
                         // UNIFIED PROFIL SEKTION (eine Karte für alle 4 Welten)
                         _buildSectionHeader(
-                            '👤 MEIN PROFIL', const Color(0xFF7C4DFF)),
+                            'Mein Profil', const Color(0xFF7C4DFF)),
                         const SizedBox(height: 12),
 
                         if (_energieProfile != null && _energieProfile!.isValid)
@@ -309,7 +309,7 @@ class _ProfileSettingsScreenState extends State<ProfileSettingsScreen> {
 
                         // A2: CROSS-WORLD-UEBERSICHT
                         _buildSectionHeader(
-                            '🌌 WELTEN-FORTSCHRITT', Colors.amber),
+                            'Welten-Fortschritt', Colors.amber),
                         const SizedBox(height: 12),
                         const CrossWorldOverviewCard(),
 
@@ -321,7 +321,7 @@ class _ProfileSettingsScreenState extends State<ProfileSettingsScreen> {
                         const SizedBox(height: 32),
 
                         // DESIGN-EINSTELLUNGEN
-                        _buildSectionHeader('🎨 DESIGN', Colors.teal),
+                        _buildSectionHeader('Design', Colors.teal),
                         const SizedBox(height: 12),
                         const ThemeToggleWidget(),
 
@@ -329,7 +329,7 @@ class _ProfileSettingsScreenState extends State<ProfileSettingsScreen> {
 
                         // 📳 HAPTIC FEEDBACK EINSTELLUNGEN (NEU)
                         _buildSectionHeader(
-                            '📳 HAPTIC FEEDBACK', Colors.orange),
+                            'Vibration feedback', Colors.orange),
                         const SizedBox(height: 12),
                         _buildHapticFeedbackCard(),
 
@@ -337,7 +337,7 @@ class _ProfileSettingsScreenState extends State<ProfileSettingsScreen> {
 
                         // 📚 GEHEIME BIBLIOTHEK — Ab Level 10
                         _buildSectionHeader(
-                            '📚 GEHEIME BIBLIOTHEK', const Color(0xFFC9A84C)),
+                            'Geheime Bibliothek', const Color(0xFFC9A84C)),
                         const SizedBox(height: 12),
                         _buildSecretLibraryCard(),
 
@@ -345,14 +345,14 @@ class _ProfileSettingsScreenState extends State<ProfileSettingsScreen> {
 
                         // 🛡️ D3 Privacy-Mode für OSINT-Tools
                         _buildSectionHeader(
-                            '🛡️ PRIVACY', const Color(0xFF00D4AA)),
+                            'Privacy', const Color(0xFF00D4AA)),
                         const SizedBox(height: 12),
                         const _PrivacyModeCard(),
 
                         const SizedBox(height: 32),
 
                         // ⚠️ KONTO — Einspruch + Selbst-Loeschung (v117)
-                        _buildSectionHeader('⚠️ KONTO', Colors.redAccent),
+                        _buildSectionHeader('Konto', Colors.redAccent),
                         const SizedBox(height: 12),
                         _buildAccountCard(),
                       ],
@@ -387,10 +387,10 @@ class _ProfileSettingsScreenState extends State<ProfileSettingsScreen> {
         ListTile(
           leading:
               const Icon(Icons.delete_forever_rounded, color: Colors.redAccent),
-          title: const Text('Konto-Loeschung beantragen',
+          title: const Text('Konto-Löschung beantragen',
               style: TextStyle(color: Colors.white, fontSize: 14)),
           subtitle: const Text(
-              'Ein Admin prueft und loescht dein Konto endgueltig.',
+              'Ein Admin prüft und löscht dein Konto endgültig.',
               style: TextStyle(color: Colors.white38, fontSize: 11)),
           trailing: const Icon(Icons.chevron_right, color: Colors.white38),
           onTap: _showSelfDeleteDialog,
@@ -438,7 +438,7 @@ class _ProfileSettingsScreenState extends State<ProfileSettingsScreen> {
     if (!mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(SnackBar(
       content: Text(sent
-          ? 'Einspruch gesendet. Ein Admin prueft ihn.'
+          ? 'Einspruch gesendet. Ein Admin prüft ihn.'
           : 'Senden fehlgeschlagen.'),
     ));
   }
@@ -722,7 +722,7 @@ class _ProfileSettingsScreenState extends State<ProfileSettingsScreen> {
                     if (hasEnergie) ...[
                       const SizedBox(height: 2),
                       Text(
-                        '✨ Spirit-Profil aktiv',
+                        'Spirit-Profil aktiv',
                         style: TextStyle(
                           fontSize: 11,
                           color: const Color(0xFF7C4DFF).withValues(alpha: 0.8),
@@ -748,16 +748,16 @@ class _ProfileSettingsScreenState extends State<ProfileSettingsScreen> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   _buildInfoRow(
-                    '📅 Geburtsdatum',
+                    'Geburtsdatum',
                     dateFormat.format(_energieProfile!.birthDate),
                   ),
                   if (_energieProfile!.birthTime != null) ...[
                     const SizedBox(height: 8),
                     _buildInfoRow(
-                        '🕐 Geburtszeit', _energieProfile!.birthTime!),
+                        'Geburtszeit', _energieProfile!.birthTime!),
                   ],
                   const SizedBox(height: 8),
-                  _buildInfoRow('📍 Geburtsort', _energieProfile!.birthPlace),
+                  _buildInfoRow('Geburtsort', _energieProfile!.birthPlace),
                 ],
               ),
             ),
@@ -805,7 +805,7 @@ class _ProfileSettingsScreenState extends State<ProfileSettingsScreen> {
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (context) => WBAlertDialog(
-        title: const Text('⚠️ Profil löschen?'),
+        title: const Text('Profil löschen?'),
         content: const Text(
           'Alle Profildaten werden gelöscht.\n\n'
           'Spirit-Tool-Berechnungen müssen neu erstellt werden.',
@@ -830,7 +830,7 @@ class _ProfileSettingsScreenState extends State<ProfileSettingsScreen> {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(
-            content: Text('🗑️ Profil gelöscht'),
+            content: Text('Profil gelöscht'),
             backgroundColor: Colors.red,
           ),
         );
@@ -1158,19 +1158,19 @@ class _ProfileSettingsScreenState extends State<ProfileSettingsScreen> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 _buildInfoRow(
-                  '📅 Geburtsdatum',
+                  'Geburtsdatum',
                   dateFormat.format(_energieProfile!.birthDate),
                 ),
                 if (_energieProfile!.birthTime != null) ...[
                   const SizedBox(height: 8),
                   _buildInfoRow(
-                    '🕐 Geburtszeit',
+                    'Geburtszeit',
                     _energieProfile!.birthTime!,
                   ),
                 ],
                 const SizedBox(height: 8),
                 _buildInfoRow(
-                  '📍 Geburtsort',
+                  'Geburtsort',
                   _energieProfile!.birthPlace,
                 ),
               ],
@@ -1314,7 +1314,7 @@ class _ProfileSettingsScreenState extends State<ProfileSettingsScreen> {
           const SizedBox(width: 12),
           Expanded(
             child: Text(
-              '🔒 Datenschutz\n\n'
+              'Datenschutz\n\n'
               'Alle Profildaten werden lokal auf deinem Gerät gespeichert. '
               'Es findet keine Cloud-Synchronisation statt.',
               style: TextStyle(
@@ -1441,7 +1441,7 @@ class _ProfileSettingsScreenState extends State<ProfileSettingsScreen> {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(
-            content: Text('✅ Profile in Cloud gesichert'),
+            content: Text('Profile in Cloud gesichert'),
             backgroundColor: Colors.green,
           ),
         );
@@ -1450,7 +1450,7 @@ class _ProfileSettingsScreenState extends State<ProfileSettingsScreen> {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text('❌ Sync-Fehler. Bitte erneut versuchen.'),
+            content: Text('Sync-Fehler. Bitte erneut versuchen.'),
             backgroundColor: Colors.red,
           ),
         );
@@ -1472,7 +1472,7 @@ class _ProfileSettingsScreenState extends State<ProfileSettingsScreen> {
       final confirmed = await showDialog<bool>(
         context: context,
         builder: (context) => WBAlertDialog(
-          title: const Text('☁️ Aus Cloud wiederherstellen'),
+          title: const Text('Aus Cloud wiederherstellen'),
           content: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
@@ -1528,7 +1528,7 @@ class _ProfileSettingsScreenState extends State<ProfileSettingsScreen> {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(
-            content: Text('✅ Profile wiederhergestellt'),
+            content: Text('Profile wiederhergestellt'),
             backgroundColor: Colors.green,
           ),
         );
@@ -1537,7 +1537,7 @@ class _ProfileSettingsScreenState extends State<ProfileSettingsScreen> {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text('❌ Restore-Fehler. Bitte erneut versuchen.'),
+            content: Text('Restore-Fehler. Bitte erneut versuchen.'),
             backgroundColor: Colors.red,
           ),
         );
@@ -1629,7 +1629,7 @@ class _ProfileSettingsScreenState extends State<ProfileSettingsScreen> {
 
               // Feedback-Typ Beispiele
               Text(
-                '🎯 Feedback-Typen:',
+                'Feedback-Typen:',
                 style: TextStyle(
                   color: Colors.white.withValues(alpha: 0.7),
                   fontSize: 14,

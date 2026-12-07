@@ -63,12 +63,12 @@ class OsintSourceBanner extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      label.toUpperCase(),
+                      label,
                       style: TextStyle(
                         color: color,
                         fontSize: 10,
                         fontWeight: FontWeight.bold,
-                        letterSpacing: 1.2,
+                        letterSpacing: 0,
                       ),
                     ),
                     const SizedBox(height: 3),
@@ -97,7 +97,7 @@ class OsintSourceBanner extends StatelessWidget {
           ],
           const SizedBox(height: 6),
           Text(
-            'Oeffentlich zugaengliche Daten - bitte kritisch pruefen, '
+            'Öffentlich zugängliche Daten - bitte kritisch prüfen, '
             'ersetzt keine eigene Recherche.',
             style: TextStyle(
               color: Colors.white.withValues(alpha: 0.4),

@@ -30,11 +30,11 @@ class SemanticPapersCard extends StatelessWidget {
           Row(children: [
             const Icon(Icons.schema, color: Color(0xFF9D7FD1), size: 18),
             const SizedBox(width: 8),
-            const Text('WISSENSCHAFT · ZITATIONEN',
+            const Text('Wissenschaft · Zitationen',
                 style: TextStyle(
                     color: Colors.white70,
                     fontSize: 11,
-                    letterSpacing: 2,
+                    letterSpacing: 0,
                     fontWeight: FontWeight.bold)),
             const Spacer(),
             if (papers.isNotEmpty)

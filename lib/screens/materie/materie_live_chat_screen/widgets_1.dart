@@ -34,7 +34,7 @@ extension _Widgets1 on _MaterieLiveChatScreenState {
                   const Padding(
                     padding: EdgeInsets.only(bottom: 8),
                     child: Text(
-                      'Hinweis: Nur Admins koennen Sessions fuer alle planen.\nDu siehst die Planung lokal als Erinnerung.',
+                      'Hinweis: Nur Admins können Sessions für alle planen.\nDu siehst die Planung lokal als Erinnerung.',
                       style:
                           TextStyle(color: Colors.orangeAccent, fontSize: 12),
                     ),
@@ -109,7 +109,7 @@ extension _Widgets1 on _MaterieLiveChatScreenState {
             if (_scheduledAt != null)
               TextButton(
                 onPressed: () => Navigator.of(ctx).pop(false),
-                child: const Text('Loeschen',
+                child: const Text('Löschen',
                     style: TextStyle(color: Colors.redAccent)),
               ),
             TextButton(
@@ -633,7 +633,7 @@ extension _Widgets1 on _MaterieLiveChatScreenState {
                         ),
                       ),
                       SizedBox(width: 12),
-                      Text('🎤 Sprachnachricht wird hochgeladen...'),
+                      Text('Sprachnachricht wird hochgeladen...'),
                     ],
                   ),
                   backgroundColor: Color(0xFF2196F3),
@@ -676,7 +676,7 @@ extension _Widgets1 on _MaterieLiveChatScreenState {
               ScaffoldMessenger.of(context).showSnackBar(
                 SnackBar(
                   content:
-                      Text('❌ Upload fehlgeschlagen. Bitte erneut versuchen.'),
+                      Text('Upload fehlgeschlagen. Bitte erneut versuchen.'),
                   backgroundColor: Colors.red,
                 ),
               );
@@ -771,7 +771,7 @@ extension _Widgets1 on _MaterieLiveChatScreenState {
                       strokeWidth: 2, color: Colors.white),
                 ),
                 SizedBox(width: 12),
-                Text('📤 Bild wird hochgeladen...'),
+                Text('Bild wird hochgeladen...'),
               ],
             ),
             duration: Duration(seconds: 30),
@@ -810,7 +810,7 @@ extension _Widgets1 on _MaterieLiveChatScreenState {
           ScaffoldMessenger.of(context).hideCurrentSnackBar();
           ScaffoldMessenger.of(context).showSnackBar(
             const SnackBar(
-              content: Text('✅ Bild hochgeladen!'),
+              content: Text('Bild hochgeladen!'),
               backgroundColor: Colors.green,
               duration: Duration(seconds: 2),
             ),

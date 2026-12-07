@@ -231,7 +231,7 @@ class _WebLoginScreenState extends State<WebLoginScreen>
       } else if (status == 'pending') {
         setState(() {
           _errorMessage =
-              'Dein Antrag wird noch geprueft.\nBitte versuche es in einigen Stunden erneut.';
+              'Dein Antrag wird noch geprüft.\nBitte versuche es in einigen Stunden erneut.';
           _loading = false;
         });
       } else {
@@ -318,9 +318,9 @@ class _WebLoginScreenState extends State<WebLoginScreen>
           '${now.hour.toString().padLeft(2, '0')}:${now.minute.toString().padLeft(2, '0')}';
       setState(() {
         _loading = false;
-        _successMessage = 'Antrag fuer "$name" eingereicht um $timeLabel.\n'
-            'Ein Administrator prueft deinen Antrag (meist innerhalb von 24h).\n'
-            'Klicke dann auf "Eintreten" um zu pruefen ob du freigeschaltet wurdest.';
+        _successMessage = 'Antrag für "$name" eingereicht um $timeLabel.\n'
+            'Ein Administrator prüft deinen Antrag (meist innerhalb von 24h).\n'
+            'Klicke dann auf "Eintreten" um zu prüfen ob du freigeschaltet wurdest.';
         _errorMessage = null;
       });
     } catch (e) {
@@ -361,13 +361,13 @@ class _WebLoginScreenState extends State<WebLoginScreen>
                 const Icon(Icons.auto_stories_rounded, color: _gold, size: 56),
                 const SizedBox(height: 20),
                 const Text(
-                  'WELTENBIBLIOTHEK',
+                  'Weltenbibliothek',
                   textAlign: TextAlign.center,
                   style: TextStyle(
                     color: _gold,
                     fontSize: 22,
                     fontWeight: FontWeight.bold,
-                    letterSpacing: 3,
+                    letterSpacing: 0,
                   ),
                 ),
                 const SizedBox(height: 8),
@@ -377,7 +377,7 @@ class _WebLoginScreenState extends State<WebLoginScreen>
                   style: TextStyle(
                     color: Color(0xFF888888),
                     fontSize: 13,
-                    letterSpacing: 1,
+                    letterSpacing: 0,
                   ),
                 ),
                 const SizedBox(height: 48),
@@ -408,7 +408,7 @@ class _WebLoginScreenState extends State<WebLoginScreen>
                         const Padding(
                           padding: EdgeInsets.only(left: 2),
                           child: Text(
-                            '🔑 Admin-Zugang erkannt',
+                            'Admin-Zugang erkannt',
                             style: TextStyle(
                               color: _gold,
                               fontSize: 11,

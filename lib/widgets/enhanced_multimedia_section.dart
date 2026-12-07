@@ -33,7 +33,7 @@ class EnhancedMultimediaSection extends StatelessWidget {
               Icon(Icons.collections, color: Colors.cyan, size: 28),
               SizedBox(width: 12),
               Text(
-                '📚 Multimedia-Ressourcen',
+                'Multimedia-Ressourcen',
                 style: TextStyle(
                   fontSize: 20,
                   fontWeight: FontWeight.bold,

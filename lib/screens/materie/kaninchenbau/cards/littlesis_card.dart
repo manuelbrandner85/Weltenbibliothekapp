@@ -27,11 +27,11 @@ class LittleSisCard extends StatelessWidget {
         Row(children: [
           const Icon(Icons.hub, color: Color(0xFFA7948D), size: 18),
           const SizedBox(width: 8),
-          const Text('LITTLESIS-NETZWERK',
+          const Text('LittleSis-Netzwerk',
               style: TextStyle(
                   color: Colors.white70,
                   fontSize: 11,
-                  letterSpacing: 2,
+                  letterSpacing: 0,
                   fontWeight: FontWeight.bold)),
           const Spacer(),
           if (items.isNotEmpty)

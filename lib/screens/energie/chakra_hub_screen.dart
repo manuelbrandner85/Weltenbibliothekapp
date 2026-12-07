@@ -235,11 +235,11 @@ class _ChakraHubScreenState extends State<ChakraHubScreen>
           onPressed: () => Navigator.pop(context),
         ),
         title: const Text(
-          'CHAKREN',
+          'Chakren',
           style: TextStyle(
             color: Colors.white,
             fontWeight: FontWeight.bold,
-            letterSpacing: 2,
+            letterSpacing: 0,
           ),
         ),
         actions: [
@@ -350,7 +350,7 @@ class _ChakraHubScreenState extends State<ChakraHubScreen>
             style: TextStyle(
               color: Colors.white.withValues(alpha: 0.6),
               fontSize: 12,
-              letterSpacing: 1.2,
+              letterSpacing: 0,
             ),
           ),
           const SizedBox(height: 16),
@@ -747,7 +747,7 @@ class _ChakraCard extends StatelessWidget {
                           color: wbReadable(info.color),
                           fontSize: 11,
                           fontWeight: FontWeight.bold,
-                          letterSpacing: 1,
+                          letterSpacing: 0,
                         ),
                       ),
                     ),

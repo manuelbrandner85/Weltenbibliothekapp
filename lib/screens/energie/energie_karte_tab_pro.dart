@@ -993,7 +993,7 @@ class _EnergieKarteTabProState extends State<EnergieKarteTabPro>
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     const Text(
-                      '✨ Energie-Level',
+                      'Energie-Level',
                       style: TextStyle(
                         color: Colors.white,
                         fontSize: 16,
@@ -1431,7 +1431,7 @@ class _EnergieKarteTabProState extends State<EnergieKarteTabPro>
                                 color: Colors.blue.withValues(alpha: 0.4),
                                 width: 0.8),
                           ),
-                          child: const Text('🇩🇪 UT',
+                          child: const Text('UT',
                               style: TextStyle(
                                   color: Colors.lightBlueAccent,
                                   fontSize: 8,
@@ -1744,7 +1744,7 @@ class _EnergieKarteTabProState extends State<EnergieKarteTabPro>
     if (mounted) {
       messenger.showSnackBar(
         const SnackBar(
-          content: Text('📍 Live-Pin gesendet — alle sehen ihn live'),
+          content: Text('Live-Pin gesendet — alle sehen ihn live'),
           backgroundColor: accent,
           duration: Duration(seconds: 2),
         ),

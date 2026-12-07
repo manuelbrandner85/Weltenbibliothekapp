@@ -286,7 +286,7 @@ class _NetzwerkGraphWidgetState extends State<NetzwerkGraphWidget> {
                       ),
                     ),
                     Text(
-                      akteur.typ.toUpperCase(),
+                      akteur.typ,
                       style: TextStyle(
                         color: _getAkteurFarbe(akteur.typ),
                         fontSize: 12,

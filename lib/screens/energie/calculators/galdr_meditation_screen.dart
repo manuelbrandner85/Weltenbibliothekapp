@@ -314,7 +314,7 @@ class _GaldrMeditationScreenState extends State<GaldrMeditationScreen>
                 borderRadius: BorderRadius.circular(14),
               ),
               textStyle: const TextStyle(
-                  fontSize: 15, fontWeight: FontWeight.w800, letterSpacing: 1),
+                  fontSize: 15, fontWeight: FontWeight.w800, letterSpacing: 0),
             ),
           ),
         ),
@@ -333,14 +333,14 @@ class _GaldrMeditationScreenState extends State<GaldrMeditationScreen>
                 color: _gold,
                 fontSize: 12,
                 fontWeight: FontWeight.w800,
-                letterSpacing: 2.5)),
+                letterSpacing: 0)),
         const SizedBox(height: 6),
         Text('$mm:$ss',
             style: const TextStyle(
                 color: Colors.white,
                 fontSize: 16,
                 fontWeight: FontWeight.w600,
-                letterSpacing: 1)),
+                letterSpacing: 0)),
         const SizedBox(height: 30),
         Expanded(
           child: AnimatedBuilder(
@@ -398,7 +398,7 @@ class _GaldrMeditationScreenState extends State<GaldrMeditationScreen>
                 color: Colors.white,
                 fontSize: 22,
                 fontWeight: FontWeight.w700,
-                letterSpacing: 4)),
+                letterSpacing: 0)),
         const SizedBox(height: 20),
         SizedBox(
           width: double.infinity,

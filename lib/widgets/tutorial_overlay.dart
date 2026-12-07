@@ -22,7 +22,7 @@ class _TutorialOverlayState extends State<TutorialOverlay>
 
   final List<TutorialStep> _steps = [
     TutorialStep(
-      title: '🌀 Das Portal zwischen den Welten',
+      title: 'Das Portal zwischen den Welten',
       description: 'Dieses mystische Portal verbindet zwei Realitäten.\n\n'
           'Es dreht sich kontinuierlich und zieht dich in seine Tiefen.\n\n'
           '💫 Tippe 10x auf das Portal für ein Geheimnis!',
@@ -31,7 +31,7 @@ class _TutorialOverlayState extends State<TutorialOverlay>
       backgroundColor: Color(0xFF1A237E),
     ),
     TutorialStep(
-      title: '🔵 MATERIE - Die physische Welt',
+      title: 'MATERIE - Die physische Welt',
       description: 'Forschung · Fakten · Geopolitik · Systeme\n\n'
           'Erforsche die materielle Realität mit wissenschaftlichen Methoden.\n\n'
           '🔬 Recherche-System mit 3 Modi\n'
@@ -42,7 +42,7 @@ class _TutorialOverlayState extends State<TutorialOverlay>
       backgroundColor: Color(0xFF0D47A1),
     ),
     TutorialStep(
-      title: '🟣 ENERGIE - Die spirituelle Dimension',
+      title: 'ENERGIE - Die spirituelle Dimension',
       description: 'Spirit · Bewusstsein · Archetypen · Symbolik\n\n'
           'Entdecke die energetische Ebene des Seins.\n\n'
           '✨ Archetypen-Rechner\n'
@@ -53,7 +53,7 @@ class _TutorialOverlayState extends State<TutorialOverlay>
       backgroundColor: Color(0xFF4A148C),
     ),
     TutorialStep(
-      title: '✨ Interaktive Features!',
+      title: 'Interaktive Features!',
       description: 'Entdecke die versteckten Features:\n\n'
           '👆 Touch: Partikel weichen deinem Finger aus\n'
           '📱 Neige dein Handy: Portal folgt (Gyroscope)\n'

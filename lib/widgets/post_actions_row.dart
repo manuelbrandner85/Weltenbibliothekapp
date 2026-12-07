@@ -85,7 +85,7 @@ class _PostActionsRowState extends State<PostActionsRow> {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(
-            content: Text('👍 Beitrag geliked!'),
+            content: Text('Beitrag geliked!'),
             duration: Duration(seconds: 1),
           ),
         );
@@ -95,7 +95,7 @@ class _PostActionsRowState extends State<PostActionsRow> {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
               content:
-                  Text('❌ Etwas ist schiefgelaufen. Bitte erneut versuchen.')),
+                  Text('Etwas ist schiefgelaufen. Bitte erneut versuchen.')),
         );
       }
     }
@@ -158,7 +158,7 @@ class _PostActionsRowState extends State<PostActionsRow> {
         if (mounted) {
           ScaffoldMessenger.of(context).showSnackBar(
             const SnackBar(
-              content: Text('✅ Beitrag geteilt!'),
+              content: Text('Beitrag geteilt!'),
               duration: Duration(seconds: 2),
             ),
           );
@@ -168,7 +168,7 @@ class _PostActionsRowState extends State<PostActionsRow> {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-              content: Text('❌ Fehler beim Teilen. Bitte erneut versuchen.')),
+              content: Text('Fehler beim Teilen. Bitte erneut versuchen.')),
         );
       }
     }
@@ -195,7 +195,7 @@ class _PostActionsRowState extends State<PostActionsRow> {
 
     ScaffoldMessenger.of(context).showSnackBar(
       const SnackBar(
-        content: Text('✨ Energie gesendet!'),
+        content: Text('Energie gesendet!'),
         duration: Duration(seconds: 2),
         backgroundColor: Colors.purple,
       ),

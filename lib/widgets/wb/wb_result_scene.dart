@@ -46,7 +46,7 @@ class WBResultScene extends StatelessWidget {
         ),
         const Positioned.fill(
           child: DecoratedBox(
-            decoration: WBFrameDecoration(WBWorld.energie, radius: _radius),
+            decoration: WBFrameDecoration(radius: _radius),
           ),
         ),
         Padding(

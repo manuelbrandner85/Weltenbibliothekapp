@@ -148,11 +148,11 @@ class _GematriaCalculatorScreenState extends State<GematriaCalculatorScreen>
           onPressed: () => Navigator.pop(context),
         ),
         title: const Text(
-          'GEMATRIA LEBENS-READING',
+          'Gematria Lebens-Reading',
           style: TextStyle(
             color: Colors.white,
             fontWeight: FontWeight.bold,
-            letterSpacing: 1.5,
+            letterSpacing: 0,
             fontSize: 16,
           ),
         ),
@@ -1008,7 +1008,7 @@ class _GematriaCalculatorScreenState extends State<GematriaCalculatorScreen>
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          _buildSectionTitle('🔤 NAMENS-VARIANTEN',
+          _buildSectionTitle('Namens-Varianten',
               'Verschiedene Schreibweisen & ihre Energie'),
           const SizedBox(height: 16),
           Container(
@@ -1021,7 +1021,7 @@ class _GematriaCalculatorScreenState extends State<GematriaCalculatorScreen>
                   color: const Color(0xFFFFD700).withValues(alpha: 0.3)),
             ),
             child: const Text(
-              '💡 TIPP: Verschiedene Namens-Varianten tragen verschiedene Energien. Finde heraus, welche Schreibweise am besten zu deiner aktuellen Lebensphase passt!',
+              'TIPP: Verschiedene Namens-Varianten tragen verschiedene Energien. Finde heraus, welche Schreibweise am besten zu deiner aktuellen Lebensphase passt!',
               style: TextStyle(
                 color: Color(0xFFFFD700),
                 fontSize: 12,
@@ -1135,7 +1135,7 @@ class _GematriaCalculatorScreenState extends State<GematriaCalculatorScreen>
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           _buildSectionTitle(
-              '📖 ZAHLEN-LEXIKON', 'Bedeutungen wichtiger Zahlen'),
+              'Zahlen-Lexikon', 'Bedeutungen wichtiger Zahlen'),
           const SizedBox(height: 20),
           ...importantNumbers.map((numItem) => Padding(
                 padding: const EdgeInsets.only(bottom: 12),
@@ -1172,7 +1172,7 @@ class _GematriaCalculatorScreenState extends State<GematriaCalculatorScreen>
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           _buildSectionTitle(
-              '📊 NAMENS-STATISTIK', 'Analyse deiner Buchstaben'),
+              'Namens-Statistik', 'Analyse deiner Buchstaben'),
           const SizedBox(height: 20),
           Container(
             padding: const EdgeInsets.all(20),
@@ -1186,7 +1186,7 @@ class _GematriaCalculatorScreenState extends State<GematriaCalculatorScreen>
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 const Text(
-                  'BUCHSTABEN-HÄUFIGKEIT',
+                  'Buchstaben-Häufigkeit',
                   style: TextStyle(
                     color: Color(0xFFFFD700),
                     fontSize: 14,
@@ -1520,7 +1520,7 @@ class _GematriaCalculatorScreenState extends State<GematriaCalculatorScreen>
             color: Color(0xFFFFD700),
             fontSize: 16,
             fontWeight: FontWeight.bold,
-            letterSpacing: 1.5,
+            letterSpacing: 0,
           ),
         ),
         const SizedBox(height: 4),

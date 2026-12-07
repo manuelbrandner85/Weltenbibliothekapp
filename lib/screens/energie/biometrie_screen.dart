@@ -100,7 +100,7 @@ class _BiometrieScreenState extends State<BiometrieScreen> {
         icon: Icons.favorite_border,
         title: 'Noch keine Biometrie-Daten',
         message: 'Sobald du Meditationen mit Pulsmessung abschließt, siehst '
-            'du hier deine Herzfrequenz (HR) und Herzfrequenzvariabilitaet '
+            'du hier deine Herzfrequenz (HR) und Herzfrequenzvariabilität '
             '(HRV) als Diagramme.',
       );
     }
@@ -126,7 +126,7 @@ class _BiometrieScreenState extends State<BiometrieScreen> {
         ),
         const SizedBox(height: 24),
         _buildChartCard(
-          title: 'Herzfrequenzvariabilitaet (ms)',
+          title: 'Herzfrequenzvariabilität (ms)',
           color: _hrvColor,
           readings: chrono,
           valueOf: (r) => r.hrvEffective,

@@ -319,7 +319,7 @@ class _EnergieCommunityTabModernState extends State<EnergieCommunityTabModern>
               SliverToBoxAdapter(child: _buildHeroPost(hero)),
 
             SliverToBoxAdapter(
-              child: _buildSectionTitle('✨ Neueste Beiträge',
+              child: _buildSectionTitle('Neueste Beiträge',
                   subtitle: 'Spiritueller Austausch'),
             ),
 
@@ -440,7 +440,7 @@ class _EnergieCommunityTabModernState extends State<EnergieCommunityTabModern>
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            const Text('✨ Spirituelle Community',
+                            const Text('Spirituelle Community',
                                 style: TextStyle(
                                     color: Colors.white54,
                                     fontSize: 12,
@@ -504,11 +504,11 @@ class _EnergieCommunityTabModernState extends State<EnergieCommunityTabModern>
 
   Widget _buildFilterRow() {
     const items = [
-      WbTabItem(label: '✨ Alle', accent: _kPurpleL),
-      WbTabItem(label: '🔥 Trending', accent: Colors.orange),
-      WbTabItem(label: '📸 Fotos', accent: _kTeal),
-      WbTabItem(label: '💬 Diskussion', accent: _kPink),
-      WbTabItem(label: '🔖 Gespeichert', accent: _kGold),
+      WbTabItem(label: 'Alle', accent: _kPurpleL),
+      WbTabItem(label: 'Trending', accent: Colors.orange),
+      WbTabItem(label: 'Fotos', accent: _kTeal),
+      WbTabItem(label: 'Diskussion', accent: _kPink),
+      WbTabItem(label: 'Gespeichert', accent: _kGold),
     ];
     return WbSegmentedTabs(
       items: items,
@@ -615,7 +615,7 @@ class _EnergieCommunityTabModernState extends State<EnergieCommunityTabModern>
                 child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                  const Text('✨ Spirituelle Themen',
+                  const Text('Spirituelle Themen',
                       style: TextStyle(
                           color: Colors.white,
                           fontSize: 16,
@@ -1199,7 +1199,7 @@ class _EnergieCommunityTabModernState extends State<EnergieCommunityTabModern>
                   Navigator.pop(context);
                   ScaffoldMessenger.of(context).showSnackBar(
                     const SnackBar(
-                      content: Text('⚠️ Post gemeldet'),
+                      content: Text('Post gemeldet'),
                       duration: Duration(seconds: 2),
                     ),
                   );
@@ -1214,7 +1214,7 @@ class _EnergieCommunityTabModernState extends State<EnergieCommunityTabModern>
                   Navigator.pop(context);
                   ScaffoldMessenger.of(context).showSnackBar(
                     SnackBar(
-                      content: Text('🚫 ${post.authorUsername} blockiert'),
+                      content: Text('${post.authorUsername} blockiert'),
                       duration: const Duration(seconds: 2),
                     ),
                   );
@@ -1229,7 +1229,7 @@ class _EnergieCommunityTabModernState extends State<EnergieCommunityTabModern>
                   Navigator.pop(context);
                   ScaffoldMessenger.of(context).showSnackBar(
                     const SnackBar(
-                      content: Text('🔗 Link kopiert'),
+                      content: Text('Link kopiert'),
                       duration: Duration(seconds: 1),
                     ),
                   );
@@ -1317,7 +1317,7 @@ class _EnergieCommunityTabModernState extends State<EnergieCommunityTabModern>
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(
-            content: Text('⚠️ Inhalt darf nicht leer sein'),
+            content: Text('Inhalt darf nicht leer sein'),
             backgroundColor: Colors.orange,
           ),
         );
@@ -1335,7 +1335,7 @@ class _EnergieCommunityTabModernState extends State<EnergieCommunityTabModern>
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(
-            content: Text('✅ Post bearbeitet!'),
+            content: Text('Post bearbeitet!'),
             backgroundColor: Colors.green,
           ),
         );
@@ -1346,7 +1346,7 @@ class _EnergieCommunityTabModernState extends State<EnergieCommunityTabModern>
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
               content:
-                  Text('❌ Etwas ist schiefgelaufen. Bitte erneut versuchen.'),
+                  Text('Etwas ist schiefgelaufen. Bitte erneut versuchen.'),
               backgroundColor: Colors.red),
         );
       }
@@ -1397,7 +1397,7 @@ class _EnergieCommunityTabModernState extends State<EnergieCommunityTabModern>
 
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
-              content: const Text('🗑️ Post gelöscht'),
+              content: const Text('Post gelöscht'),
               backgroundColor: Colors.grey[800],
               duration: const Duration(seconds: 5),
               action: SnackBarAction(
@@ -1418,7 +1418,7 @@ class _EnergieCommunityTabModernState extends State<EnergieCommunityTabModern>
                     if (mounted) {
                       ScaffoldMessenger.of(context).showSnackBar(
                         const SnackBar(
-                          content: Text('✅ Post wiederhergestellt'),
+                          content: Text('Post wiederhergestellt'),
                           backgroundColor: Colors.green,
                           duration: Duration(seconds: 2),
                         ),
@@ -1536,7 +1536,7 @@ class _EnergieCommunityTabModernState extends State<EnergieCommunityTabModern>
             border: Border.all(
                 color: const Color(0xFFBF73CC).withValues(alpha: 0.28)),
           ),
-          child: const Text('Alle →',
+          child: const Text('Alle',
               style: TextStyle(
                   color: _kPurpleL, fontSize: 10, fontWeight: FontWeight.w600)),
         ),

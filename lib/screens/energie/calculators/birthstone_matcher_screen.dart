@@ -372,7 +372,7 @@ class _BirthstoneMatcherScreenState extends State<BirthstoneMatcherScreen> {
           border:
               Border.all(color: const Color(0xFF66BB6A).withValues(alpha: 0.5)),
         ),
-        child: Text('✓ $label',
+        child: Text('$label',
             style: const TextStyle(
                 color: Color(0xFF81C784),
                 fontSize: 10.5,

@@ -24,7 +24,7 @@ class MultimediaSection extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             const Text(
-              '📚 Multimedia-Ressourcen',
+              'Multimedia-Ressourcen',
               style: TextStyle(
                 fontSize: 20,
                 fontWeight: FontWeight.bold,
@@ -224,7 +224,7 @@ class MultimediaSection extends StatelessWidget {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content:
-                Text('❌ Fehler beim Öffnen der URL. Bitte erneut versuchen.'),
+                Text('Fehler beim Öffnen der URL. Bitte erneut versuchen.'),
             backgroundColor: Colors.red,
           ),
         );

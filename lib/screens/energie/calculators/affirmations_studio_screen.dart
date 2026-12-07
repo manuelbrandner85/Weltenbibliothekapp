@@ -250,12 +250,12 @@ class _AffirmationsStudioScreenState extends State<AffirmationsStudioScreen>
             colors: [_gold, _selected.primary, _selected.accent],
           ).createShader(r),
           child: const Text(
-            'AFFIRMATIONS-STUDIO',
+            'Affirmations-Studio',
             style: TextStyle(
                 color: Colors.white,
                 fontSize: 14,
                 fontWeight: FontWeight.w900,
-                letterSpacing: 3),
+                letterSpacing: 0),
           ),
         ),
         actions: [
@@ -344,7 +344,7 @@ class _AffirmationsStudioScreenState extends State<AffirmationsStudioScreen>
                       style: TextStyle(
                           color: _gold.withValues(alpha: 0.9),
                           fontSize: 10,
-                          letterSpacing: 2,
+                          letterSpacing: 0,
                           fontWeight: FontWeight.w700)),
                   Text(_selected.label,
                       style: const TextStyle(
@@ -584,7 +584,7 @@ class _AffirmationsStudioScreenState extends State<AffirmationsStudioScreen>
                                 style: TextStyle(
                                     color: _gold.withValues(alpha: 0.7),
                                     fontSize: 10,
-                                    letterSpacing: 3,
+                                    letterSpacing: 0,
                                     fontWeight: FontWeight.w700)),
                             const SizedBox(height: 22),
                             Icon(Icons.format_quote_rounded,
@@ -639,7 +639,7 @@ class _AffirmationsStudioScreenState extends State<AffirmationsStudioScreen>
                                     ScaffoldMessenger.of(context)
                                         .showSnackBar(SnackBar(
                                       content:
-                                          const Text('📋 In Zwischenablage'),
+                                          const Text('In Zwischenablage'),
                                       backgroundColor: _selected.accent,
                                       duration: const Duration(seconds: 2),
                                     ));
@@ -701,7 +701,7 @@ class _AffirmationsStudioScreenState extends State<AffirmationsStudioScreen>
                   ? 'AFFIRMATIONEN GENERIEREN'
                   : 'NEUES SET GENERIEREN',
           style: const TextStyle(
-              fontSize: 14, fontWeight: FontWeight.bold, letterSpacing: 1.8),
+              fontSize: 14, fontWeight: FontWeight.bold, letterSpacing: 0),
         ),
         style: ElevatedButton.styleFrom(
           backgroundColor: _selected.primary,

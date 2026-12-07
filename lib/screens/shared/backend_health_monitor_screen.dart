@@ -76,7 +76,7 @@ class _BackendHealthMonitorScreenState
       backgroundColor: const Color(0xFF080706),
       appBar: WBGlassAppBar(
         world: WBWorld.neutral,
-        title: '🏥 Backend Health Monitor',
+        title: 'Backend Health Monitor',
         actions: [
           IconButton(
             icon: const Icon(Icons.refresh),

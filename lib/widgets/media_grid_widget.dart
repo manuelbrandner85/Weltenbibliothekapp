@@ -51,7 +51,7 @@ class MediaGridWidget extends StatelessWidget {
               const Icon(Icons.perm_media, color: Colors.white),
               const SizedBox(width: 12),
               Text(
-                'MULTI-MEDIA ($totalMedia)',
+                'Multi-Media ($totalMedia)',
                 style: const TextStyle(
                   color: Colors.white,
                   fontWeight: FontWeight.bold,

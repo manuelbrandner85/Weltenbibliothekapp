@@ -766,7 +766,7 @@ class _TopBar extends StatelessWidget {
               // Hintergrund, Mini-Bar uebernimmt. Stream + Audio laufen
               // weiter via FlutterBackground-Service.
               IconButton(
-                tooltip: 'Minimieren -- Anruf laeuft weiter',
+                tooltip: 'Minimieren -- Anruf läuft weiter',
                 icon: const Icon(
                   Icons.keyboard_arrow_down_rounded,
                   color: Colors.white,
@@ -927,7 +927,7 @@ class _TopBar extends StatelessWidget {
                             color: Color(0xFFFF1744),
                             fontSize: 11,
                             fontWeight: FontWeight.bold,
-                            letterSpacing: 0.8,
+                            letterSpacing: 0,
                           ),
                         ),
                       ],
@@ -1130,12 +1130,12 @@ class _MoreSectionHeader extends StatelessWidget {
       child: Align(
         alignment: Alignment.centerLeft,
         child: Text(
-          label.toUpperCase(),
+          label,
           style: TextStyle(
             color: WbDesign.textTertiary,
             fontSize: 11,
             fontWeight: FontWeight.w700,
-            letterSpacing: 0.8,
+            letterSpacing: 0,
           ),
         ),
       ),

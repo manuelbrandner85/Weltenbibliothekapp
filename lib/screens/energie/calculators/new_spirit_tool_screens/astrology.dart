@@ -325,7 +325,7 @@ class _AstrologyCalculatorScreenState extends State<AstrologyCalculatorScreen> {
       backgroundColor: const Color(0xFF0A0A0A),
       appBar: WBGlassAppBar(
         world: WBWorld.energie,
-        title: '♈ Astrologie-Rechner',
+        title: 'Astrologie-Rechner',
       ),
       body: Container(
         decoration: const WBBoxDecoration(
@@ -559,7 +559,7 @@ class _AstrologyCalculatorScreenState extends State<AstrologyCalculatorScreen> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             const Text(
-              '🔮 Tages-Horoskop',
+              'Tages-Horoskop',
               style: TextStyle(
                 color: Colors.white,
                 fontSize: 22,
@@ -567,14 +567,14 @@ class _AstrologyCalculatorScreenState extends State<AstrologyCalculatorScreen> {
               ),
             ),
             const SizedBox(height: 20),
-            _buildHoroscopeSection('💫 Heute', _todayHoroscope!['today']!),
+            _buildHoroscopeSection('Heute', _todayHoroscope!['today']!),
             const SizedBox(height: 16),
-            _buildHoroscopeSection('❤️ Liebe', _todayHoroscope!['love']!),
+            _buildHoroscopeSection('Liebe', _todayHoroscope!['love']!),
             const SizedBox(height: 16),
-            _buildHoroscopeSection('💼 Karriere', _todayHoroscope!['career']!),
+            _buildHoroscopeSection('Karriere', _todayHoroscope!['career']!),
             const SizedBox(height: 16),
             _buildHoroscopeSection(
-                '🏥 Gesundheit', _todayHoroscope!['health']!),
+                'Gesundheit', _todayHoroscope!['health']!),
           ],
         ),
       ),

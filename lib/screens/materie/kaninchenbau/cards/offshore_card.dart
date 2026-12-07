@@ -32,11 +32,11 @@ class OffshoreCard extends StatelessWidget {
           Row(children: [
             const Icon(Icons.water, color: _accent, size: 18),
             const SizedBox(width: 8),
-            const Text('OFFSHORE-LEAKS',
+            const Text('Offshore-Leaks',
                 style: TextStyle(
                     color: Colors.white70,
                     fontSize: 11,
-                    letterSpacing: 2,
+                    letterSpacing: 0,
                     fontWeight: FontWeight.bold)),
             const Spacer(),
             if (entities.isNotEmpty)

@@ -65,13 +65,13 @@ class _MantraGuideScreenState extends State<MantraGuideScreen>
             labelStyle: const TextStyle(
                 fontSize: 11.5,
                 fontWeight: FontWeight.w800,
-                letterSpacing: 1.4),
+                letterSpacing: 0),
             tabs: const [
-              Tab(text: 'START'),
-              Tab(text: 'WIRKUNG'),
-              Tab(text: 'SITUATION'),
-              Tab(text: '21-TAGE'),
-              Tab(text: 'JOURNAL'),
+              Tab(text: 'Start'),
+              Tab(text: 'Wirkung'),
+              Tab(text: 'Situation'),
+              Tab(text: '21-Tage'),
+              Tab(text: 'Journal'),
             ],
           ),
         ),
@@ -116,7 +116,7 @@ class _IntroTab extends StatelessWidget {
           'Ein Mantra ist ein heiliger Klang. Du wiederholst ihn -- gesprochen, '
           'leise gedacht oder im Rhythmus deines Atems. Die Wiederholung beruhigt '
           'den Geist und legt eine Spur in dein Bewusstsein.\n\nKein Glauben '
-          'nötig -- du kannst es einfach probieren und spueren wie es wirkt.',
+          'nötig -- du kannst es einfach probieren und spüren wie es wirkt.',
     ),
     (
       icon: Icons.gps_fixed_rounded,
@@ -413,7 +413,7 @@ class _SituationsTabState extends State<_SituationsTab> {
                   color: Color(0xFFCE93D8),
                   fontSize: 12,
                   fontWeight: FontWeight.w800,
-                  letterSpacing: 1.5)),
+                  letterSpacing: 0)),
           const SizedBox(height: 8),
           ...filtered.map((m) => Padding(
                 padding: const EdgeInsets.only(bottom: 10),
@@ -487,12 +487,12 @@ class _JourneyTabState extends State<_JourneyTab> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const Text('21-TAGE-BERUHIGUNGS-REISE',
+              const Text('21-Tage-Beruhigungs-Reise',
                   style: TextStyle(
                       color: Color(0xFFC9A84C),
                       fontSize: 12,
                       fontWeight: FontWeight.w900,
-                      letterSpacing: 1.5)),
+                      letterSpacing: 0)),
               const SizedBox(height: 6),
               const Text(
                   'Sanfter Einstieg in die Mantra-Praxis. Jeden Tag ein '

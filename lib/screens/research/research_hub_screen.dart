@@ -27,12 +27,12 @@ class ResearchHubScreen extends StatelessWidget {
         flexibleSpace: const WBAppBarWall(),
         backgroundColor: _surface,
         title: const Text(
-          'RECHERCHE-TOOLS',
+          'Recherche-Tools',
           style: TextStyle(
             color: Colors.white,
             fontSize: 16,
             fontWeight: FontWeight.bold,
-            letterSpacing: 2,
+            letterSpacing: 0,
           ),
         ),
         iconTheme: const IconThemeData(color: _accent),

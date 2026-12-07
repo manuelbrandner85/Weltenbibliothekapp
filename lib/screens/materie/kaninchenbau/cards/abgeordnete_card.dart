@@ -37,11 +37,11 @@ class AbgeordneteCard extends StatelessWidget {
               const Icon(Icons.gavel, color: _accent, size: 18),
               const SizedBox(width: 8),
               const Text(
-                'POLITIK · BUNDESTAG',
+                'Politik · Bundestag',
                 style: TextStyle(
                   color: Colors.white70,
                   fontSize: 11,
-                  letterSpacing: 2,
+                  letterSpacing: 0,
                   fontWeight: FontWeight.bold,
                 ),
               ),

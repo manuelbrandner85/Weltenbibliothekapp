@@ -602,7 +602,7 @@ class _ArtifactCollectionScreenState extends State<ArtifactCollectionScreen>
               ),
             if (!isOwned)
               Text(
-                '🔒 Noch nicht entdeckt',
+                'Noch nicht entdeckt',
                 style: TextStyle(
                   color: Colors.white.withValues(alpha: 0.4),
                   fontSize: 13,

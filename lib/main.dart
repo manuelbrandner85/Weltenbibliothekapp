@@ -43,7 +43,7 @@ import 'screens/vorhang/vorhang_world_wrapper.dart'; // 🎭 VORHANG WORLD
 import 'screens/ursprung/ursprung_world_wrapper.dart'; // 🌀 URSPRUNG WORLD
 // REMOVED: Simple Voice Test Screen (deprecated)
 // KI-ANALYSE-TOOLS (für Recherche-Tab)
-import 'screens/materie/propaganda_detector_screen.dart';
+import 'screens/materie/tools/propaganda_compare_screen.dart';
 import 'screens/materie/image_forensics_screen.dart';
 import 'screens/materie/tools/manipulation_analysis_screen.dart';
 import 'screens/materie/power_network_mapper_screen.dart';
@@ -638,7 +638,7 @@ class _WeltenbibliothekAppState extends State<WeltenbibliothekApp>
             '/ursprung': (context) => const UrsprungWorldWrapper(),
             // KI-ANALYSE-TOOLS (für Recherche-Tab)
             '/propaganda-detector': (context) =>
-                const PropagandaDetectorScreen(),
+                const PropagandaCompareScreen(),
             '/image-forensics': (context) => const ImageForensicsScreen(),
             '/manipulation-analysis': (context) =>
                 const ManipulationAnalysisScreen(),

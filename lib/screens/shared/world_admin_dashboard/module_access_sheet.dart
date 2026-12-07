@@ -153,7 +153,7 @@ class _ModuleAccessSheetState extends State<_ModuleAccessSheet>
           style: const TextStyle(color: Colors.white),
         ),
         content: Text(
-          'Alle Vorhang- und Ursprung-Module fuer @${widget.user.username} werden $label.',
+          'Alle Vorhang- und Ursprung-Module für @${widget.user.username} werden $label.',
           style: const TextStyle(color: Colors.white70),
         ),
         actions: [
@@ -390,7 +390,7 @@ class _ModuleAccessSheetState extends State<_ModuleAccessSheet>
                         const Icon(Icons.restart_alt_rounded,
                             size: 14, color: Colors.white54),
                         const SizedBox(width: 8),
-                        const Text('Zuruecksetzen (Standard)',
+                        const Text('Zurücksetzen (Standard)',
                             style:
                                 TextStyle(color: Colors.white54, fontSize: 13)),
                       ]),
@@ -542,7 +542,7 @@ class _ModuleAccessSheetState extends State<_ModuleAccessSheet>
           const Padding(
             padding: EdgeInsets.symmetric(horizontal: 16),
             child: Text(
-              'Gilt fuer Vorhang + Ursprung',
+              'Gilt für Vorhang + Ursprung',
               style: TextStyle(color: Colors.white30, fontSize: 10),
             ),
           ),
@@ -594,7 +594,7 @@ class _ModuleAccessSheetState extends State<_ModuleAccessSheet>
       if (ids.length > 1) {
         return _StorageHint(
           text:
-              '⚠️ Mehrfacheintraege unter verschiedenen IDs (${ids.length}) -- bitte bereinigen',
+              '⚠️ Mehrfacheinträge unter verschiedenen IDs (${ids.length}) -- bitte bereinigen',
           color: Colors.orangeAccent,
         );
       }

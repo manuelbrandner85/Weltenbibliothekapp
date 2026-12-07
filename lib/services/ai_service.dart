@@ -10,39 +10,6 @@ import 'package:flutter/foundation.dart' show kDebugMode, debugPrint;
 class AIService {
   static final String _workerUrl = ApiConfig.aiApiUrl;
 
-  /// 🎭 PROPAGANDA-ANALYSE mit echter KI (Alternative Perspektive)
-  ///
-  /// Analysiert Text aus Sicht der alternativen/kritischen Medien
-  /// und erkennt Mainstream-Propaganda-Techniken
-  static Future<Map<String, dynamic>> analyzePropaganda(String text) async {
-    try {
-      final response = await http
-          .post(
-            Uri.parse('$_workerUrl/ai/propaganda'),
-            headers: {'Content-Type': 'application/json'},
-            body: json.encode({
-              'text': text,
-              'perspective': 'alternative', // Alternative Sichtweise
-              'model': 'llama-3.1-8b', // Cloudflare AI Model
-            }),
-          )
-          .timeout(const Duration(
-              seconds: 45)); // Erhöhtes Timeout für Worker Response
-
-      if (response.statusCode == 200) {
-        return json.decode(response.body);
-      } else {
-        throw Exception('KI-Analyse fehlgeschlagen: ${response.statusCode}');
-      }
-    } catch (e) {
-      // Fallback auf lokale Analyse
-      if (kDebugMode) {
-        debugPrint('⚠️ Propaganda-Analyse Fehler: $e');
-      }
-      return _fallbackPropagandaAnalysis(text);
-    }
-  }
-
   /// 📸 BILD-FORENSIK mit echter KI (delegiert an ImageAnalysisService v2)
   ///
   /// Nutzt Hugging Face API (kostenlos) für echte KI-Analyse:
@@ -123,34 +90,6 @@ class AIService {
   // ═══════════════════════════════════════════════════════════════════
   // FALLBACK-FUNKTIONEN (wenn Worker nicht erreichbar)
   // ═══════════════════════════════════════════════════════════════════
-
-  static Map<String, dynamic> _fallbackPropagandaAnalysis(String text) {
-    // Vereinfachte lokale Analyse
-    final score = 50.0 + (text.length % 30);
-    return {
-      'propaganda_score': score, // Konsistent mit Worker Response
-      'biasScore': score,
-      'level': score > 70
-          ? 'HOCH'
-          : score > 40
-              ? 'MODERAT'
-              : 'NIEDRIG',
-      'verdict': score > 70 ? 'Mainstream-Propaganda' : 'Moderat',
-      'techniques': [
-        'Emotionale Sprache (60%)',
-        'Framing (45%)',
-      ],
-      'alternative_view':
-          'Lokale Offline-Analyse - Für genauere Ergebnisse bitte Internet-Verbindung prüfen',
-      'warnings': [
-        '⚠️ KI-Worker nicht erreichbar',
-        'Verwende lokale Basis-Analyse',
-        'Für präzisere Ergebnisse Online-Modus nutzen'
-      ],
-      'isLocalFallback': true,
-      'timestamp': DateTime.now().toIso8601String(),
-    };
-  }
 
   static Map<String, dynamic> _fallbackImageAnalysis() {
     return {

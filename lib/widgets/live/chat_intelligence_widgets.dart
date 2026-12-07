@@ -326,7 +326,7 @@ class _CatchupCardState extends State<CatchupCard>
             : '';
         setState(() {
           _aiSummary = reply.trim().isEmpty
-              ? 'Keine Zusammenfassung verfuegbar.'
+              ? 'Keine Zusammenfassung verfügbar.'
               : reply.trim();
           _loadingAi = false;
         });
@@ -711,7 +711,7 @@ class SmartReplyComputer {
   }) {
     final String text = lastMessageText.trim();
     if (text.isEmpty) {
-      return const <String>['Verstehe.', 'Spannend!', 'Erzaehl mehr.'];
+      return const <String>['Verstehe.', 'Spannend!', 'Erzähl mehr.'];
     }
 
     final String lower = text.toLowerCase();
@@ -741,7 +741,7 @@ class SmartReplyComputer {
     if (greetings.any((String g) => lower.startsWith(g)) ||
         greetings.any((String g) => lower.contains(g))) {
       return const <String>[
-        'Hallo zurueck! ✨',
+        'Hallo zurück! ✨',
         'Hi 🌟',
         'Schoen dich zu lesen.',
       ];
@@ -764,7 +764,7 @@ class SmartReplyComputer {
       return const <String>[
         'Sehr inspirierend ✨',
         'Welche praktizierst du?',
-        'Danke fuer den Hinweis',
+        'Danke für den Hinweis',
       ];
     }
 
@@ -776,7 +776,7 @@ class SmartReplyComputer {
       return const <String>[
         'Probier mal aus.',
         'Spannender Ansatz',
-        'Erzaehl mehr darueber',
+        'Erzähl mehr darüber',
       ];
     }
 
@@ -790,7 +790,7 @@ class SmartReplyComputer {
       return const <String>[
         'Ja, finde ich auch.',
         'Hmm, ich sehe es anders.',
-        'Erzaehl mehr.',
+        'Erzähl mehr.',
       ];
     }
 
@@ -815,11 +815,11 @@ class SmartReplyComputer {
       return const <String>[
         'Das tut mir leid 💛',
         'Ich verstehe dich.',
-        'Magst du mehr erzaehlen?',
+        'Magst du mehr erzählen?',
       ];
     }
 
     // Default
-    return const <String>['Verstehe.', 'Spannend!', 'Erzaehl mehr.'];
+    return const <String>['Verstehe.', 'Spannend!', 'Erzähl mehr.'];
   }
 }

@@ -69,11 +69,11 @@ class _AnnotationsCardState extends State<AnnotationsCard> {
               const Icon(Icons.forum, color: Color(0xFFCE93D8), size: 18),
               const SizedBox(width: 8),
               const Text(
-                'COMMUNITY-HINWEISE',
+                'Community-Hinweise',
                 style: TextStyle(
                   color: Colors.white70,
                   fontSize: 11,
-                  letterSpacing: 2,
+                  letterSpacing: 0,
                   fontWeight: FontWeight.bold,
                 ),
               ),

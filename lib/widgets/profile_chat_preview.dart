@@ -47,12 +47,12 @@ class ProfileChatPreview extends StatelessWidget {
                   color: accent.withValues(alpha: 0.7), size: 14),
               const SizedBox(width: 6),
               Text(
-                'SO SIEHT DEIN PROFIL IM CHAT AUS',
+                'So sieht dein Profil im Chat aus',
                 style: TextStyle(
                   color: accent.withValues(alpha: 0.7),
                   fontSize: 9,
                   fontWeight: FontWeight.w700,
-                  letterSpacing: 1.5,
+                  letterSpacing: 0,
                 ),
               ),
             ],
@@ -112,7 +112,7 @@ class ProfileChatPreview extends StatelessWidget {
                       ),
                       const SizedBox(height: 4),
                       Text(
-                        'Hallo Weltenbibliothek 👋',
+                        'Hallo Weltenbibliothek',
                         style: TextStyle(
                           color: Colors.white.withValues(alpha: 0.9),
                           fontSize: 13,

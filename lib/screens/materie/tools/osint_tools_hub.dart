@@ -1,13 +1,17 @@
-import 'package:weltenbibliothek/widgets/wb/wb_remote_picture.dart';
-import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
-import 'package:weltenbibliothek/widgets/wb/wb_photo_tile.dart';
+// Research tools: eleven tiles, related tools are tabs of one tile.
+
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart' show Clipboard, ClipboardData;
+import 'package:flutter/services.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 
-import '../../../services/osint_history_service.dart'; // 🕰️ D1
+import '../../../services/osint_history_service.dart';
 import '../../../theme/wb_cinematic_tokens.dart';
 import '../../../widgets/cinematic/wb_glass_app_bar.dart';
+import '../../../widgets/wb/wb_box_decoration.dart';
+import '../../../widgets/wb/wb_photo_tile.dart';
+import '../../../widgets/wb/wb_remote_picture.dart';
+import '../conspiracy_network_screen.dart';
+import '../kaninchenbau/screens/investigation_board_screen.dart';
 import 'ai_detector_tool.dart';
 import 'conflict_database_screen.dart';
 import 'country_compare_tool.dart';
@@ -22,8 +26,8 @@ import 'gdelt_tone_screen.dart';
 import 'geo_analysis_tool.dart';
 import 'image_analysis_tool.dart';
 import 'internet_outages_screen.dart';
-import 'manipulation_analysis_screen.dart';
 import 'ip_osint_tool.dart';
+import 'manipulation_analysis_screen.dart';
 import 'person_osint_tool.dart';
 import 'phone_osint_tool.dart';
 import 'power_network_explorer_screen.dart';
@@ -33,728 +37,603 @@ import 'study_analyst_screen.dart';
 import 'travel_advisories_screen.dart';
 import 'version_watcher_screen.dart';
 import 'world_event_radar_screen.dart';
-import '../../../widgets/wb/wb_emoji_icon.dart';
 
-// ─────────────────────────────────────────────────────────────────────────────
-// OSINT Datenbanken Hub — 7 direkte Datenbank-Zugänge via WebView
-// ─────────────────────────────────────────────────────────────────────────────
+const _ink = Colors.white;
+const _inkSoft = Color(0xFFC4BCBC);
+const _accent = Color(0xFFEB6965);
 
-const _kBg = Color(0xFF050606);
-const _kSurface = Color(0xFF0D0D0F);
-const _kAccent = Color(0xFFE53935);
-const _kText = Colors.white;
-const _kMuted = Color(0xFFB0A0A0);
-const _kBorder = Color(0x33E53935);
+/// One tool: a tab of a tile. [id] is also the key of its search history.
+class MaterieTool {
+  const MaterieTool(this.id, this.name, this.help, this.build);
 
-class OsintToolsHub extends StatefulWidget {
-  const OsintToolsHub({super.key});
-
-  @override
-  State<OsintToolsHub> createState() => _OsintToolsHubState();
+  final String id;
+  final String name;
+  final String help;
+  final Widget Function(String? query) build;
 }
 
-class _OsintToolsHubState extends State<OsintToolsHub> {
-  List<_StarredSearch> _starred = [];
+class MaterieToolTile {
+  const MaterieToolTile(this.photo, this.icon, this.label, this.sub, this.tools);
 
-  static const _toolMeta = [
-    _ToolMeta('domain_osint', '🌐'),
-    _ToolMeta('phone_osint', '📞'),
-    _ToolMeta('crypto_tracker', '₿'),
-    _ToolMeta('image_analysis', '🖼️'),
-    _ToolMeta('ai_detector', '🤖'),
-    _ToolMeta('geo_analysis', '🗺️'),
-  ];
+  /// Name in assets/images/tools, without the world.
+  final String photo;
+  final IconData icon;
+  final String label;
+  final String sub;
+  final List<MaterieTool> tools;
+}
 
-  @override
-  void initState() {
-    super.initState();
-    _loadStarred();
-  }
+final kMaterieTools = <MaterieToolTile>[
+  MaterieToolTile(
+    'netz',
+    Icons.hub_rounded,
+    'Verflechtungen',
+    'Wer hängt mit wem zusammen?',
+    [
+      MaterieTool(
+        'netz',
+        'Netz',
+        'Zeigt Verbindungen zwischen Personen, Firmen und Gruppen als Netz. '
+            'Gib einen Namen ein und tippe auf einen Punkt, um weiterzugehen. '
+            'Die Daten kommen aus Wikidata.',
+        (q) => ConspiracyNetworkScreen(roomId: 'materie-recherche', query: q),
+      ),
+      MaterieTool(
+        'power_network',
+        'Sanktionen & Leaks',
+        'Durchsucht mit einer Eingabe drei Quellen: die Sanktionsliste der UN, '
+            'die Offshore-Leaks der ICIJ und LittleSis. Treffer kannst du dir '
+            'merken. Ein Treffer allein ist kein Beweis für ein Vergehen.',
+        (q) => PowerNetworkExplorerScreen(query: q),
+      ),
+      MaterieTool(
+        'pinnwand',
+        'Pinnwand',
+        'Hefte Personen, Orte und Dokumente an deine eigene Wand und verbinde '
+            'sie mit Linien. Das Ergebnis kannst du speichern und als Bild '
+            'teilen.',
+        (_) => const InvestigationBoardScreen(),
+      ),
+    ],
+  ),
+  MaterieToolTile(
+    'studien',
+    Icons.biotech_rounded,
+    'Studien',
+    'Forschung finden und verstehen',
+    [
+      MaterieTool(
+        'studien',
+        'Studien',
+        'Sucht Studien in PubMed und Semantic Scholar. Die KI fasst eine '
+            'Studie auf Wunsch kurz zusammen. Gemerkte Studien bleiben in '
+            'deiner Literaturliste.',
+        (q) => StudyAnalystScreen(query: q),
+      ),
+    ],
+  ),
+  MaterieToolTile(
+    'medien',
+    Icons.newspaper_rounded,
+    'Medien prüfen',
+    'Tonfall, Wortwahl, KI-Texte',
+    [
+      MaterieTool(
+        'medien',
+        'Tonfall',
+        'Zeigt, ob die Weltpresse über ein Thema eher freundlich oder eher '
+            'ablehnend schreibt, und listet die Artikel dazu. Quelle: GDELT.',
+        (q) => GdeltToneScreen(query: q),
+      ),
+      MaterieTool(
+        'propaganda',
+        'Texte vergleichen',
+        'Füge einen oder zwei Texte zum selben Thema ein. Die KI zeigt, mit '
+            'welchen sprachlichen Mitteln sie arbeiten, und belegt das mit '
+            'Stellen aus dem Text.',
+        (_) => const PropagandaCompareScreen(),
+      ),
+      MaterieTool(
+        'ki_detektor',
+        'KI-Text erkennen',
+        'Schätzt, ob ein Text von einer KI stammt. Das Ergebnis ist ein '
+            'Hinweis, kein Beweis.',
+        (_) => const AiDetectorTool(),
+      ),
+    ],
+  ),
+  MaterieToolTile(
+    'manipulation',
+    Icons.image_search_rounded,
+    'Bild prüfen',
+    'Echt, bearbeitet oder alt?',
+    [
+      MaterieTool(
+        'manipulation',
+        'Bearbeitet?',
+        'Wähle ein Bild vom Gerät. Geprüft wird, ob Spuren von Bearbeitung '
+            'zu finden sind.',
+        (_) => const ManipulationAnalysisScreen(),
+      ),
+      MaterieTool(
+        'bild',
+        'Herkunft',
+        'Füge die Adresse eines Bildes aus dem Internet ein. Du siehst die '
+            'Bilddaten und kannst suchen, wo das Bild sonst noch vorkommt.',
+        (q) => ImageAnalysisTool(query: q),
+      ),
+    ],
+  ),
+  MaterieToolTile(
+    'domain',
+    Icons.language_rounded,
+    'Webseiten',
+    'Inhaber, Standort, alte Fassungen',
+    [
+      MaterieTool(
+        'domain',
+        'Adresse',
+        'Zeigt, wann eine Internet-Adresse angemeldet wurde, bei wem und '
+            'welche Server sie nutzt.',
+        (q) => DomainOsintTool(query: q),
+      ),
+      MaterieTool(
+        'ip',
+        'Standort',
+        'Zeigt zu einer IP-Adresse oder Webseite das Land, die Stadt und den '
+            'Anbieter. Der Ort ist ungefähr.',
+        (q) => IpOsintTool(query: q),
+      ),
+      MaterieTool(
+        'versionen',
+        'Frühere Fassungen',
+        'Vergleicht zwei Fassungen einer Webseite aus dem Internet-Archiv. So '
+            'siehst du, was geändert oder gelöscht wurde.',
+        (q) => VersionWatcherScreen(query: q),
+      ),
+    ],
+  ),
+  MaterieToolTile(
+    'personen',
+    Icons.person_search_rounded,
+    'Personen & Kontakte',
+    'Person, E-Mail, Telefon',
+    [
+      MaterieTool(
+        'personen',
+        'Person',
+        'Sucht Menschen des öffentlichen Lebens in Wikipedia.',
+        (q) => PersonOsintTool(query: q),
+      ),
+      MaterieTool(
+        'email',
+        'E-Mail',
+        'Prüft, ob eine E-Mail-Adresse in bekannten Datenlecks auftaucht.',
+        (q) => EmailOsintTool(query: q),
+      ),
+      MaterieTool(
+        'telefon',
+        'Telefon',
+        'Zeigt zu einer Nummer das Land und die Art des Anschlusses. Wem sie '
+            'gehört, lässt sich nicht abfragen.',
+        (q) => PhoneOsintTool(query: q),
+      ),
+    ],
+  ),
+  MaterieToolTile(
+    'laender',
+    Icons.flag_rounded,
+    'Länder',
+    'Vergleich, Wirtschaft, Reise',
+    [
+      MaterieTool(
+        'laender',
+        'Vergleich',
+        'Stellt zwei Länder nebeneinander: Bevölkerung, Fläche, Sprachen und '
+            'Verteilung des Einkommens.',
+        (_) => const CountryCompareTool(),
+      ),
+      MaterieTool(
+        'wirtschaft',
+        'Wirtschaft',
+        'Zeigt, wie sich Preise, Wirtschaftsleistung und Arbeitslosigkeit '
+            'über die Jahre entwickelt haben.',
+        (_) => const EconomicIndicatorsScreen(),
+      ),
+      MaterieTool(
+        'reise',
+        'Reisewarnungen',
+        'Zeigt, wie sicher Reisen in ein Land gerade eingestuft werden.',
+        (_) => const TravelAdvisoriesScreen(),
+      ),
+    ],
+  ),
+  MaterieToolTile(
+    'ereignisse',
+    Icons.public_rounded,
+    'Weltlage',
+    'Natur, Konflikte, Flüge, Orte',
+    [
+      MaterieTool(
+        'ereignisse',
+        'Natur',
+        'Erdbeben, Unwetter, Vulkane und andere Ereignisse, die gerade '
+            'gemeldet werden.',
+        (_) => const WorldEventRadarScreen(),
+      ),
+      MaterieTool(
+        'konflikte',
+        'Konflikte',
+        'Aktuelle Meldungen zu Konflikten, nach Land sortiert. Die Quelle '
+            'steht über der Liste.',
+        (_) => const ConflictDatabaseScreen(),
+      ),
+      MaterieTool(
+        'fluege',
+        'Flüge',
+        'Zeigt Flugzeuge, die gerade in der Luft sind. Quelle: OpenSky.',
+        (_) => const FlightTrackerScreen(),
+      ),
+      MaterieTool(
+        'geo',
+        'Ort prüfen',
+        'Gib einen Ort oder Koordinaten ein. Du bekommst die Lage und kannst '
+            'sie auf der Karte öffnen.',
+        (q) => GeoAnalysisTool(query: q),
+      ),
+    ],
+  ),
+  MaterieToolTile(
+    'cyber',
+    Icons.security_rounded,
+    'Internet & Sicherheit',
+    'Ausfälle, Angriffe, Seekabel',
+    [
+      MaterieTool(
+        'ausfaelle',
+        'Ausfälle',
+        'Zeigt, in welchen Ländern das Internet zuletzt gestört oder '
+            'gesperrt war.',
+        (_) => const InternetOutagesScreen(),
+      ),
+      MaterieTool(
+        'cyber',
+        'Angriffe',
+        'Firmen, die zuletzt erpresst wurden, und Server, die für Angriffe '
+            'genutzt werden.',
+        (_) => const CyberThreatFeedScreen(),
+      ),
+      MaterieTool(
+        'seekabel',
+        'Seekabel',
+        'Karte der Kabel am Meeresgrund, über die fast der gesamte '
+            'Datenverkehr zwischen den Kontinenten läuft.',
+        (_) => const _WebPageTool(
+          'Seekabel',
+          'https://www.submarinecablemap.com',
+        ),
+      ),
+    ],
+  ),
+  MaterieToolTile(
+    'eu_parlament',
+    Icons.how_to_vote_rounded,
+    'EU-Parlament',
+    'Wer hat wie abgestimmt?',
+    [
+      MaterieTool(
+        'eu_parlament',
+        'EU-Parlament',
+        'Zeigt Abstimmungen im Europäischen Parlament und die Abgeordneten. '
+            'Stimm selbst ab und sieh, wer so denkt wie du.',
+        (_) => const EuParliamentTrackerScreen(),
+      ),
+    ],
+  ),
+  MaterieToolTile(
+    'krypto',
+    Icons.account_balance_wallet_rounded,
+    'Geld & Prognosen',
+    'Krypto-Adressen, Wetten auf Ereignisse',
+    [
+      MaterieTool(
+        'krypto',
+        'Krypto',
+        'Zeigt zu einer Bitcoin- oder Ethereum-Adresse das Guthaben und die '
+            'Bewegungen.',
+        (q) => CryptoTrackerTool(query: q),
+      ),
+      MaterieTool(
+        'prognosen',
+        'Prognosen',
+        'Zeigt, für wie wahrscheinlich Menschen ein Ereignis halten, die Geld '
+            'darauf setzen. Quelle: Polymarket. Hier kannst du nur lesen, '
+            'nicht wetten.',
+        (_) => const PredictionMarketsScreen(),
+      ),
+    ],
+  ),
+];
 
-  Future<void> _loadStarred() async {
-    final result = <_StarredSearch>[];
-    for (final meta in _toolMeta) {
-      final entries = await OsintHistoryService.instance.list(meta.id);
-      for (final e in entries.where((e) => e.starred)) {
-        result.add(_StarredSearch(meta.id, meta.emoji, e.query));
-      }
-    }
-    if (mounted) setState(() => _starred = result);
-  }
+/// Opens the tile that holds the tool [id] on that tab.
+void openMaterieTool(BuildContext context, String id, {String? query}) {
+  final tile = kMaterieTools.firstWhere((t) => t.tools.any((x) => x.id == id));
+  Navigator.push<void>(
+    context,
+    MaterialPageRoute(
+      builder: (_) => MaterieToolHost(tile: tile, tool: id, query: query),
+    ),
+  );
+}
 
-  static final _tools = [
-    _DbDef(
-      photo: 'power_network',
-      icon: Icons.hub_rounded,
-      label: 'Power-Network',
-      sub: 'Sanktionen, Offshore-Leaks, Verbindungen',
-      color: const Color(0xFFE53935),
-      url: '',
-      description:
-          'Eine Suche, drei Quellen: UN-Sanktionsliste, ICIJ Offshore Leaks und LittleSis. Mit Merkliste und Einzelansicht.',
-      customScreenBuilder: () => const PowerNetworkExplorerScreen(),
-    ),
-    _DbDef(
-      photo: 'studien',
-      icon: Icons.biotech_rounded,
-      label: 'Studien-Analyst',
-      sub: 'PubMed + Semantic Scholar + AI',
-      color: const Color(0xFF26C6DA),
-      url: '',
-      description:
-          'Eine Suche → PubMed (35M) + Semantic Scholar (200M) parallel. Auto-Erkennung von Studien-Typ (RCT/Meta/Review), Quality-Score, AI-3-Satz-Zusammenfassung, persönliche Bibliothek.',
-      customScreenBuilder: () => const StudyAnalystScreen(),
-    ),
-    _DbDef(
-      photo: 'versionen',
-      icon: Icons.history_rounded,
-      label: 'Versions-Wächter',
-      sub: 'Wayback-Diff + Watchlist',
-      color: const Color(0xFFFF7043),
-      url: '',
-      description:
-          'URL eingeben → Wayback-Verlauf, beliebige 2 Snapshots vergleichen (Text-Diff: was wurde gelöscht/hinzugefügt). Watchlist alarmiert bei neuen Versionen.',
-      customScreenBuilder: () => const VersionWatcherScreen(),
-    ),
-    _DbDef(
-      photo: 'eu_parlament',
-      icon: Icons.how_to_vote_rounded,
-      label: 'EU-Parlament',
-      sub: 'Live-Votes + Werte-Match',
-      color: const Color(0xFF2196F3),
-      url: '',
-      description:
-          'Letzte Plenar-Abstimmungen mit Result + Stimmen-Verteilung. 👍/👎-Markierung pro Vote baut deine Werte-Karte. MEP-Browser mit Country-Filter.',
-      customScreenBuilder: () => const EuParliamentTrackerScreen(),
-    ),
-    _DbDef(
-      photo: 'ip',
-      icon: Icons.travel_explore_rounded,
-      label: 'IP / ASN-Lookup',
-      sub: 'Geolocation, ISP, ASN',
-      color: const Color(0xFFE53935),
-      url: '',
-      description:
-          'IP-Adresse oder Domain eingeben -> Land, Stadt, Koordinaten, '
-          'Provider (ISP), Organisation und ASN. Live ueber ipwho.is, kostenlos.',
-      customScreenBuilder: () => const IpOsintTool(),
-    ),
-    _DbDef(
-      photo: 'email',
-      icon: Icons.mark_email_unread_rounded,
-      label: 'E-Mail Leak-Check',
-      sub: 'Datenleck-Pruefung',
-      color: const Color(0xFFEF5350),
-      url: '',
-      description:
-          'E-Mail-Adresse gegen oeffentlich bekannte Datenlecks pruefen. '
-          'Zeigt betroffene Dienste. Live ueber XposedOrNot, kostenlos.',
-      customScreenBuilder: () => const EmailOsintTool(),
-    ),
-    _DbDef(
-      photo: 'laender',
-      icon: Icons.public_rounded,
-      label: 'Laender-Vergleich',
-      sub: 'Bevoelkerung, Gini, Sprachen',
-      color: const Color(0xFF26C6DA),
-      url: '',
-      description:
-          'Zwei Laender Seite an Seite: Bevoelkerung, Flaeche, Dichte, '
-          'Gini-Index, Hauptstadt, Waehrung und Sprachen. Via restcountries.com.',
-      customScreenBuilder: () => const CountryCompareTool(),
-    ),
-    _DbDef(
-      photo: 'personen',
-      icon: Icons.person_search_rounded,
-      label: 'Personen-Recherche',
-      sub: 'Wikipedia / oeffentliche Quellen',
-      color: const Color(0xFFAB47BC),
-      url: '',
-      description:
-          'Name, Organisation oder Begriff -> oeffentlicher Wissens-Eintrag '
-          '(Beschreibung, Zusammenfassung, Bild, Quelle). Nur bekannte '
-          'Entitaeten, kein Zugriff auf private Daten. Via Wikipedia.',
-      customScreenBuilder: () => const PersonOsintTool(),
-    ),
-    _DbDef(
-      photo: 'propaganda',
-      icon: Icons.compare_rounded,
-      label: 'Propaganda-Vergleich',
-      sub: 'Zwei Quellen gegenueberstellen',
-      color: const Color(0xFFFF7043),
-      url: '',
-      description:
-          'Zwei Artikel zum selben Thema parallel analysieren und Bias, '
-          'Niveau und Techniken Seite an Seite vergleichen.',
-      customScreenBuilder: () => const PropagandaCompareScreen(),
-    ),
-    // ── R-X: WorldMonitor-Quellen (kostenlos, ohne API-Key) ──────────────────
-    _DbDef(
-      photo: 'ereignisse',
-      icon: Icons.public_rounded,
-      label: 'Welt-Ereignis-Radar',
-      sub: 'Erdbeben, Katastrophen, Naturereignisse',
-      color: const Color(0xFFE53935),
-      url: '',
-      description:
-          'Live aus drei offiziellen Quellen: Erdbeben ab M4.5 (USGS), UN-'
-          'Katastrophen-Alerts (GDACS) und offene Naturereignisse (NASA EONET).',
-      customScreenBuilder: () => const WorldEventRadarScreen(),
-    ),
-    _DbDef(
-      photo: 'medien',
-      icon: Icons.insights_rounded,
-      label: 'Medien-Tonalitaet',
-      sub: 'GDELT: wie berichtet die Weltpresse',
-      color: const Color(0xFFFF7043),
-      url: '',
-      description:
-          'Stichwort eingeben -> weltweite Schlagzeilen plus durchschnittliche '
-          'Tonalitaet (negativ bis positiv) aus der GDELT-Datenbank. Stark fuer '
-          'Propaganda- und Framing-Analyse.',
-      customScreenBuilder: () => const GdeltToneScreen(),
-    ),
-    _DbDef(
-      photo: 'prognosen',
-      icon: Icons.trending_up_rounded,
-      label: 'Prognose-Maerkte',
-      sub: 'Polymarket: was wettet die Crowd',
-      color: const Color(0xFF7E57C2),
-      url: '',
-      description:
-          'Aktive Wett-Maerkte zu Wahlen, Konflikten und Krisen mit Crowd-'
-          'Wahrscheinlichkeit und Handelsvolumen. Quelle: Polymarket.',
-      customScreenBuilder: () => const PredictionMarketsScreen(),
-    ),
-    _DbDef(
-      photo: 'cyber',
-      icon: Icons.gpp_maybe_rounded,
-      label: 'Cyber-Bedrohungen',
-      sub: 'Ransomware-Opfer + C2-Server',
-      color: const Color(0xFFE53935),
-      url: '',
-      description:
-          'Aktuelle Ransomware-Opfer (ransomware.live) und aktive Botnet-C2-'
-          'Server (abuse.ch Feodo Tracker). Reine Beobachtungsdaten.',
-      customScreenBuilder: () => const CyberThreatFeedScreen(),
-    ),
-    _DbDef(
-      photo: 'fluege',
-      icon: Icons.flight_rounded,
-      label: 'Flugverfolgung',
-      sub: 'Live-Flugzeuge via OpenSky',
-      color: const Color(0xFF42A5F5),
-      url: '',
-      description:
-          'Flugzeuge mit ADS-B-Transponder live in einer waehlbaren Region. '
-          'Quelle: oeffentliches OpenSky-Network (begrenztes Rate-Limit).',
-      customScreenBuilder: () => const FlightTrackerScreen(),
-    ),
-    _DbDef(
-      photo: 'reise',
-      icon: Icons.travel_explore_rounded,
-      label: 'Reisewarnungen',
-      sub: 'Sicherheits-Level pro Land',
-      color: const Color(0xFFFFB300),
-      url: '',
-      description:
-          'Offizielle Laender-Sicherheitseinstufungen (Level 1-4) des US-Aussen'
-          'ministeriums mit Filter und Volltextsuche.',
-      customScreenBuilder: () => const TravelAdvisoriesScreen(),
-    ),
-    _DbDef(
-      photo: 'wirtschaft',
-      icon: Icons.query_stats_rounded,
-      label: 'Wirtschafts-Indikatoren',
-      sub: 'Inflation, BIP, Arbeitslosigkeit',
-      color: const Color(0xFF26C6DA),
-      url: '',
-      description:
-          'Kern-Wirtschaftsdaten pro Land aus der Weltbank-Datenbank: Inflation, '
-          'BIP, BIP pro Kopf, Arbeitslosigkeit, Bevoelkerung, Lebenserwartung.',
-      customScreenBuilder: () => const EconomicIndicatorsScreen(),
-    ),
-    _DbDef(
-      photo: 'seekabel',
-      icon: Icons.cable_rounded,
-      label: 'Seekabel-Karte',
-      sub: 'Kritische Internet-Infrastruktur',
-      color: const Color(0xFF26C6DA),
-      url: 'https://www.submarinecablemap.com',
-      description: 'Das globale Unterseekabel-Netz, ueber das fast der gesamte '
-          'internationale Internet-Verkehr laeuft. Interaktive Karte von '
-          'TeleGeography.',
-    ),
-    // ── Gruppe B (ueber Worker, mit Secrets) ─────────────────────────────────
-    _DbDef(
-      photo: 'konflikte',
-      icon: Icons.shield_outlined,
-      label: 'Konflikt-Datenbank',
-      sub: 'ACLED: Konflikte, Proteste, Unruhen',
-      color: const Color(0xFFE53935),
-      url: '',
-      description:
-          'Bewaffnete Konflikte, Proteste und zivile Unruhen weltweit nach Land '
-          'filtern. Daten vom Armed Conflict Location & Event Data Project (ACLED).',
-      customScreenBuilder: () => const ConflictDatabaseScreen(),
-    ),
-    _DbDef(
-      photo: 'ausfaelle',
-      icon: Icons.wifi_off_rounded,
-      label: 'Internet-Ausfaelle',
-      sub: 'Cloudflare Radar: Netz-Stoerungen',
-      color: const Color(0xFF42A5F5),
-      url: '',
-      description:
-          'Dokumentierte Internet-Ausfaelle und Traffic-Anomalien nach Land und '
-          'Provider. Indikator fuer staatliche Sperren oder grosse Infrastruktur-'
-          'Stoerungen.',
-      customScreenBuilder: () => const InternetOutagesScreen(),
-    ),
-    // ── Gruppe C: Manuelle OSINT-Einzelabfragen ──────────────────────────────
-    _DbDef(
-      photo: 'domain',
-      icon: Icons.domain_rounded,
-      label: 'Domain-Recherche',
-      sub: 'Registrar, Alter, DNS, Infos',
-      color: const Color(0xFF26C6DA),
-      url: '',
-      description:
-          'Domain eingeben -> Registrar, Erstellungsdatum, Nameserver und '
-          'weitere WHOIS-Daten. Nuetzlich um Fake-Seiten oder neue Domains zu identifizieren.',
-      customScreenBuilder: () => const DomainOsintTool(),
-    ),
-    _DbDef(
-      photo: 'telefon',
-      icon: Icons.phone_rounded,
-      label: 'Telefon-Recherche',
-      sub: 'Land, Provider, Nummerntyp',
-      color: const Color(0xFF66BB6A),
-      url: '',
-      description:
-          'Telefonnummer eingeben -> Land, Netzbetreiber, Nummerntyp (Mobil/'
-          'Festnetz) und Validierung. Reine Metadaten, keine Personen-Suche.',
-      customScreenBuilder: () => const PhoneOsintTool(),
-    ),
-    _DbDef(
-      photo: 'bild',
-      icon: Icons.image_search_rounded,
-      label: 'Bild-Analyse',
-      sub: 'URL -> KI-Bild-Analyse',
-      color: const Color(0xFFAB47BC),
-      url: '',
-      description:
-          'Bild-URL eingeben -> KI-basierte Analyse des Bildinhalts (Objekte, '
-          'Szenen, Text). Hilfreich bei unbekannten Bildern oder Kontext-Checks.',
-      customScreenBuilder: () => const ImageAnalysisTool(),
-    ),
-    _DbDef(
-      photo: 'ki_detektor',
-      icon: Icons.smart_toy_rounded,
-      label: 'KI-Detektor',
-      sub: 'Text auf KI-Generierung pruefen',
-      color: const Color(0xFF7E57C2),
-      url: '',
-      description:
-          'Text einfuegen -> Wahrscheinlichkeit dass er von einer KI (GPT, Claude '
-          'etc.) generiert wurde. Nuetzlich bei Fake-Artikeln oder KI-Propaganda.',
-      customScreenBuilder: () => const AiDetectorTool(),
-    ),
-    _DbDef(
-      photo: 'geo',
-      icon: Icons.location_on_rounded,
-      label: 'Geo-Analyse',
-      sub: 'Koordinaten, Karten, Geolocation',
-      color: const Color(0xFFFF7043),
-      url: '',
-      description:
-          'Koordinaten oder Adresse eingeben -> Karte, Hoehe und weitere '
-          'geografische Metadaten. Hilfreich fuer Bild-Geolocalisierung.',
-      customScreenBuilder: () => const GeoAnalysisTool(),
-    ),
-    _DbDef(
-      photo: 'manipulation',
-      icon: Icons.manage_search_rounded,
-      label: 'Manipulationsanalyse',
-      sub: 'Bildbearbeitung & Faelschungen',
-      color: const Color(0xFFE91E63),
-      url: '',
-      description:
-          'Bild hochladen -> forensische Analyse auf Photoshop-Spuren, '
-          'EXIF-Anomalien, Kompressionsartefakte, Filter und eingebettete '
-          'Daten. Lokal + optionale Hugging Face KI.',
-      customScreenBuilder: () => const ManipulationAnalysisScreen(),
-    ),
-    _DbDef(
-      photo: 'krypto',
-      icon: Icons.currency_bitcoin_rounded,
-      label: 'Krypto-Tracker',
-      sub: 'Blockchain-Adresse analysieren',
-      color: const Color(0xFFFFB300),
-      url: '',
-      description:
-          'Bitcoin-, Ethereum- oder andere Blockchain-Adresse eingeben -> '
-          'Transaktionshistorie, Guthaben und bekannte Labels (Boersen, Scams).',
-      customScreenBuilder: () => const CryptoTrackerTool(),
-    ),
-  ];
+/// Frame around an opened tool: tabs for related tools and "So geht's".
+class MaterieToolHost extends StatefulWidget {
+  const MaterieToolHost({super.key, required this.tile, this.tool, this.query});
+
+  final MaterieToolTile tile;
+  final String? tool;
+  final String? query;
 
   @override
-  // Premium Hero-Banner oben im Hub (KI-generiert, fade-to-bg fuer Lesbarkeit).
-  Widget _buildHeroBanner() {
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(12, 12, 12, 0),
-      child: ClipRRect(
-        borderRadius: BorderRadius.circular(16),
-        child: SizedBox(
-          height: 150,
-          width: double.infinity,
-          child: Stack(
-            fit: StackFit.expand,
-            children: [
-              WBRemotePicture(
-                wbToolPhoto('materie_schreibtisch'),
-                width: MediaQuery.sizeOf(context).width,
-                height: 150,
-                fit: BoxFit.cover,
-                fallback: const ColoredBox(color: Color(0xFF15161A)),
-              ),
-              const DecoratedBox(
-                decoration: WBBoxDecoration(
-                  world: WBWorld.materie,
-                  gradient: LinearGradient(
-                    begin: Alignment.topCenter,
-                    end: Alignment.bottomCenter,
-                    colors: [Color(0x00000000), Color(0xCC000000)],
-                  ),
+  State<MaterieToolHost> createState() => _MaterieToolHostState();
+}
+
+class _MaterieToolHostState extends State<MaterieToolHost> {
+  late MaterieTool _tool = widget.tile.tools.firstWhere(
+    (t) => t.id == widget.tool,
+    orElse: () => widget.tile.tools.first,
+  );
+  late Widget _screen = _tool.build(widget.query);
+
+  void _select(MaterieTool tool) {
+    if (tool == _tool) return;
+    FocusScope.of(context).unfocus();
+    setState(() {
+      _tool = tool;
+      // A topic also fits the neighbouring tools of the network tile.
+      _screen = tool.build(widget.tile.photo == 'netz' ? widget.query : null);
+    });
+  }
+
+  void _help() => showModalBottomSheet<void>(
+        context: context,
+        backgroundColor: const Color(0xFF121315),
+        showDragHandle: true,
+        isScrollControlled: true,
+        builder: (_) => SafeArea(
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.fromLTRB(24, 0, 24, 28),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  _tool.name,
+                  style: const TextStyle(
+                      color: _ink, fontSize: 20, fontWeight: FontWeight.w600),
                 ),
-              ),
-              Positioned(
-                left: 16,
-                bottom: 12,
-                right: 16,
-                child: Text(
-                  'OSINT - Offene Quellen, ein Werkzeugkasten',
-                  style: TextStyle(
-                    color: _kText.withValues(alpha: 0.92),
-                    fontSize: 13.5,
-                    fontWeight: FontWeight.w600,
-                    letterSpacing: 0.3,
-                  ),
+                const SizedBox(height: 10),
+                Text(
+                  _tool.help,
+                  style:
+                      const TextStyle(color: _ink, fontSize: 16, height: 1.5),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
+      );
+
+  @override
+  Widget build(BuildContext context) {
+    // With the keyboard open the tool needs the whole height.
+    final bar = MediaQuery.viewInsetsOf(context).bottom == 0;
+    return Material(
+      color: const Color(0xFF070808),
+      child: Column(
+        children: [
+          Expanded(
+            child: MediaQuery.removePadding(
+              context: context,
+              removeBottom: bar,
+              child: KeyedSubtree(key: ValueKey(_tool.id), child: _screen),
+            ),
+          ),
+          if (bar)
+            SafeArea(
+              top: false,
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(12, 8, 4, 8),
+                child: Row(
+                  children: [
+                    Expanded(
+                      child: widget.tile.tools.length < 2
+                          ? const SizedBox()
+                          : MaterieTabs(
+                              labels: [
+                                for (final t in widget.tile.tools) t.name,
+                              ],
+                              selected: widget.tile.tools.indexOf(_tool),
+                              onSelected: (i) => _select(widget.tile.tools[i]),
+                            ),
+                    ),
+                    IconButton(
+                      tooltip: "So geht's",
+                      icon: const Icon(Icons.help_outline, color: _inkSoft),
+                      onPressed: _help,
+                    ),
+                  ],
+                ),
+              ),
+            ),
+        ],
       ),
     );
   }
+}
 
+/// Row of tabs that scrolls sideways when the names need more room.
+class MaterieTabs extends StatelessWidget {
+  const MaterieTabs({
+    super.key,
+    required this.labels,
+    required this.selected,
+    required this.onSelected,
+  });
+
+  final List<String> labels;
+  final int selected;
+  final ValueChanged<int> onSelected;
+
+  @override
+  Widget build(BuildContext context) {
+    return SingleChildScrollView(
+      scrollDirection: Axis.horizontal,
+      child: Row(
+        children: [
+          for (var i = 0; i < labels.length; i++)
+            Padding(
+              padding: const EdgeInsets.only(right: 8),
+              child: Semantics(
+                button: true,
+                selected: i == selected,
+                child: GestureDetector(
+                  behavior: HitTestBehavior.opaque,
+                  onTap: () {
+                    HapticFeedback.selectionClick();
+                    onSelected(i);
+                  },
+                  child: Container(
+                    constraints: const BoxConstraints(minHeight: 44),
+                    padding: const EdgeInsets.symmetric(horizontal: 16),
+                    alignment: Alignment.center,
+                    decoration: WBBoxDecoration(
+                      world: WBWorld.materie,
+                      color: i == selected
+                          ? const Color(0xFF5A2422)
+                          : const Color(0xFF17181B),
+                      borderRadius: BorderRadius.circular(12),
+                      border: Border.all(
+                        color: i == selected ? _accent : Colors.white24,
+                      ),
+                    ),
+                    child: Text(
+                      labels[i],
+                      style: TextStyle(
+                        color: _ink,
+                        fontSize: 14,
+                        fontWeight:
+                            i == selected ? FontWeight.w600 : FontWeight.w400,
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+}
+
+class OsintToolsHub extends StatelessWidget {
+  const OsintToolsHub({super.key});
+
+  @override
   Widget build(BuildContext context) {
     return WBScaffold(
       world: WBWorld.materie,
       backgroundColor: const Color(0xFF070808),
       appBar: WBGlassAppBar(
         world: WBWorld.materie,
-        titleWidget: Row(children: [
-          Icon(Icons.manage_search_rounded,
-              color: const Color(0xFFEB6965), size: 22),
-          const SizedBox(width: 8),
-          const Text('Recherche-Werkzeuge',
-              style: TextStyle(
-                  color: _kText, fontWeight: FontWeight.bold, fontSize: 18)),
-        ]),
+        title: 'Werkzeuge',
         actions: [
-          // 🕰️ D1: pro-Tool-History
           IconButton(
-            icon: Icon(Icons.history_rounded, color: const Color(0xFFEB6965)),
-            tooltip: 'Such-Verlauf',
+            icon: const Icon(Icons.history_rounded, color: _accent),
+            tooltip: 'Deine letzten Suchen',
             onPressed: () => Navigator.of(context).push(
-              MaterialPageRoute(builder: (_) => const _OsintHistoryScreen()),
+              MaterialPageRoute<void>(
+                  builder: (_) => const MaterieToolHistoryScreen()),
             ),
           ),
         ],
-        bottom: PreferredSize(
-          preferredSize: const Size.fromHeight(1),
-          child: Container(height: 1, color: _kBorder),
-        ),
       ),
-      body: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        _buildHeroBanner(),
-        Padding(
-          padding: const EdgeInsets.fromLTRB(16, 14, 16, 4),
-          child: Text(
-            'Einzelne Werkzeuge zum manuellen Vertiefen. '
-            'Fuer ein automatisches Dossier zu einem Thema nutze stattdessen '
-            '"Recherche starten" (Kaninchenbau).',
-            style: const TextStyle(color: _kMuted, fontSize: 13, height: 1.35),
-          ),
-        ),
-        if (_starred.isNotEmpty) _buildBookmarkStrip(context),
-        Expanded(
-          child: GridView.builder(
-            padding: const EdgeInsets.all(12),
-            gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-              crossAxisCount: 2,
-              crossAxisSpacing: 10,
-              mainAxisSpacing: 10,
-              childAspectRatio: 1.05,
+      body: CustomScrollView(
+        slivers: [
+          SliverToBoxAdapter(
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(12, 12, 12, 0),
+              child: ClipRRect(
+                borderRadius: BorderRadius.circular(16),
+                child: WBRemotePicture(
+                  wbToolPhoto('materie_schreibtisch'),
+                  width: MediaQuery.sizeOf(context).width,
+                  height: 140,
+                  fit: BoxFit.cover,
+                  fallback: const ColoredBox(color: Color(0xFF15161A)),
+                ),
+              ),
             ),
-            itemCount: _tools.length,
-            itemBuilder: (context, i) => _DbCard(db: _tools[i]),
           ),
-        ),
-      ]),
-    );
-  }
-
-  Widget _buildBookmarkStrip(BuildContext context) {
-    return Container(
-      margin: const EdgeInsets.fromLTRB(12, 4, 12, 4),
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-      decoration: WBBoxDecoration(
-        world: WBWorld.materie,
-        color: _kSurface,
-        borderRadius: BorderRadius.circular(10),
-        border: Border.all(color: _kBorder),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(children: [
-            const Icon(Icons.star_rounded, color: Colors.amber, size: 14),
-            const SizedBox(width: 6),
-            const Text('Lesezeichen',
-                style: TextStyle(
-                    color: Colors.amber,
-                    fontSize: 11,
-                    fontWeight: FontWeight.w600,
-                    letterSpacing: 0.4)),
-            const Spacer(),
-            GestureDetector(
-              onTap: () async {
-                await Navigator.of(context).push(
-                  MaterialPageRoute(
-                      builder: (_) => const _OsintHistoryScreen()),
-                );
-                await _loadStarred();
-              },
-              child: const Text('Alle',
-                  style:
-                      TextStyle(color: const Color(0xFFEB6965), fontSize: 11)),
+          const SliverToBoxAdapter(
+            child: Padding(
+              padding: EdgeInsets.fromLTRB(16, 14, 16, 4),
+              child: Text(
+                'Hier prüfst du eine einzelne Sache selbst. Für alles zu einem '
+                'Thema auf einmal nimm die Recherche.',
+                style: TextStyle(color: _inkSoft, fontSize: 14, height: 1.4),
+              ),
             ),
-          ]),
-          const SizedBox(height: 6),
-          Wrap(
-            spacing: 6,
-            runSpacing: 4,
-            children: _starred.map((s) {
-              final emoji = s.emoji;
-              final query = s.query;
-              return GestureDetector(
-                onTap: () {
-                  Clipboard.setData(ClipboardData(text: query));
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    SnackBar(
-                      content: Text('Kopiert: $query'),
-                      duration: const Duration(seconds: 1),
-                      backgroundColor: _kSurface,
-                    ),
+          ),
+          SliverPadding(
+            padding: const EdgeInsets.fromLTRB(12, 12, 12, 32),
+            sliver: SliverGrid(
+              gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
+                maxCrossAxisExtent: 260,
+                crossAxisSpacing: 10,
+                mainAxisSpacing: 10,
+                childAspectRatio: 1.05,
+              ),
+              delegate: SliverChildBuilderDelegate(
+                childCount: kMaterieTools.length,
+                (context, i) {
+                  final t = kMaterieTools[i];
+                  return WBPhotoTile(
+                    photo: wbToolPhoto('materie_${t.photo}'),
+                    world: WBWorld.materie,
+                    icon: t.icon,
+                    label: t.label,
+                    sub: t.sub,
+                    onTap: () =>
+                        openMaterieTool(context, t.tools.first.id),
                   );
                 },
-                child: Container(
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-                  decoration: WBBoxDecoration(
-                    world: WBWorld.materie,
-                    color: Colors.amber.withValues(alpha: 0.1),
-                    borderRadius: BorderRadius.circular(20),
-                    border:
-                        Border.all(color: Colors.amber.withValues(alpha: 0.3)),
-                  ),
-                  child: Text('$emoji $query',
-                      style:
-                          const TextStyle(color: Colors.white70, fontSize: 11),
-                      overflow: TextOverflow.ellipsis,
-                      maxLines: 1),
-                ),
-              );
-            }).toList(),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class _DbCard extends StatelessWidget {
-  final _DbDef db;
-  const _DbCard({required this.db});
-
-  @override
-  Widget build(BuildContext context) {
-    return WBPhotoTile(
-      photo: wbToolPhoto('materie_${db.photo}'),
-      world: WBWorld.materie,
-      icon: db.icon,
-      label: db.label,
-      sub: db.sub,
-      onTap: () {
-        if (db.customScreenBuilder != null) {
-          Navigator.push(
-            context,
-            MaterialPageRoute(builder: (_) => db.customScreenBuilder!()),
-          );
-        } else {
-          Navigator.push(
-            context,
-            MaterialPageRoute(builder: (_) => _OsintWebViewScreen(db: db)),
-          );
-        }
-      },
-    );
-  }
-}
-
-class _OsintWebViewScreen extends StatefulWidget {
-  final _DbDef db;
-  const _OsintWebViewScreen({required this.db});
-
-  @override
-  State<_OsintWebViewScreen> createState() => _OsintWebViewScreenState();
-}
-
-class _OsintWebViewScreenState extends State<_OsintWebViewScreen> {
-  late final WebViewController _ctrl;
-  bool _loading = true;
-  String _currentUrl = '';
-
-  @override
-  void initState() {
-    super.initState();
-    _currentUrl = widget.db.url;
-    _ctrl = WebViewController()
-      ..setJavaScriptMode(JavaScriptMode.unrestricted)
-      ..setNavigationDelegate(NavigationDelegate(
-        onPageStarted: (url) => setState(() {
-          _currentUrl = url;
-          _loading = true;
-        }),
-        onPageFinished: (_) {
-          if (mounted) setState(() => _loading = false);
-        },
-        onWebResourceError: (_) {
-          if (mounted) setState(() => _loading = false);
-        },
-      ))
-      ..loadRequest(Uri.parse(widget.db.url));
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return WBScaffold(
-      world: WBWorld.materie,
-      backgroundColor: _kBg,
-      appBar: WBGlassAppBar(
-        world: WBWorld.materie,
-        titleWidget: Row(children: [
-          Icon(widget.db.icon, color: widget.db.color, size: 18),
-          const SizedBox(width: 8),
-          Text(widget.db.label,
-              style: const TextStyle(
-                  color: _kText, fontWeight: FontWeight.bold, fontSize: 16)),
-        ]),
-        actions: [
-          IconButton(
-            tooltip: 'Aktualisieren',
-            icon: const Icon(Icons.refresh_rounded, size: 20),
-            onPressed: () => _ctrl.reload(),
-          ),
-          IconButton(
-            tooltip: 'Zurück',
-            icon: const Icon(Icons.arrow_back_ios_rounded, size: 18),
-            onPressed: () async {
-              if (await _ctrl.canGoBack()) _ctrl.goBack();
-            },
-          ),
-        ],
-        bottom: _loading
-            ? PreferredSize(
-                preferredSize: const Size.fromHeight(3),
-                child: LinearProgressIndicator(
-                  backgroundColor: _kBg,
-                  color: widget.db.color,
-                  minHeight: 3,
-                ),
-              )
-            : PreferredSize(
-                preferredSize: const Size.fromHeight(1),
-                child: Container(height: 1, color: _kBorder),
               ),
+            ),
+          ),
+        ],
       ),
-      body: WebViewWidget(controller: _ctrl),
     );
   }
 }
 
-class _DbDef {
-  /// Name in assets/images/tools, without the world.
-  final String photo;
-  final IconData icon;
-  final String label;
-  final String sub;
-  final Color color;
-  final String url;
-  final String description;
-  final Widget Function()? customScreenBuilder;
-  const _DbDef({
-    required this.photo,
-    required this.icon,
-    required this.label,
-    required this.sub,
-    required this.color,
-    required this.url,
-    required this.description,
-    this.customScreenBuilder,
-  });
-}
+/// Last searches of all tools, newest first, starred ones on top.
+class MaterieToolHistoryScreen extends StatefulWidget {
+  const MaterieToolHistoryScreen({super.key});
 
-/// Tool id + emoji (replaces a Dart record type).
-class _ToolMeta {
-  final String id;
-  final String emoji;
-  const _ToolMeta(this.id, this.emoji);
-}
-
-/// A starred search entry: tool id + emoji + the saved query string.
-class _StarredSearch {
-  final String toolId;
-  final String emoji;
-  final String query;
-  const _StarredSearch(this.toolId, this.emoji, this.query);
-}
-
-// 🕰️ D1: OSINT-Such-Verlauf pro Tool
-class _OsintHistoryScreen extends StatefulWidget {
-  const _OsintHistoryScreen();
   @override
-  State<_OsintHistoryScreen> createState() => _OsintHistoryScreenState();
+  State<MaterieToolHistoryScreen> createState() =>
+      _MaterieToolHistoryScreenState();
 }
 
-class _OsintHistoryScreenState extends State<_OsintHistoryScreen> {
-  // _ToolMeta(id, label) -- the 2nd field carries the chip label here.
-  static const _tools = [
-    _ToolMeta('domain_osint', '🌐 Domain'),
-    _ToolMeta('phone_osint', '📞 Phone'),
-    _ToolMeta('crypto_tracker', '₿ Crypto'),
-    _ToolMeta('image_analysis', '🖼️ Image'),
-    _ToolMeta('ai_detector', '🤖 AI-Detector'),
-    _ToolMeta('geo_analysis', '🗺️ Geo'),
-    _ToolMeta('data_leak', '⚠️ Leaks'),
-  ];
+class _PastSearch {
+  const _PastSearch(this.tool, this.entry);
+  final MaterieTool tool;
+  final OsintHistoryEntry entry;
+}
 
-  String _selectedTool = 'domain_osint';
-  List<OsintHistoryEntry> _entries = const [];
+class _MaterieToolHistoryScreenState extends State<MaterieToolHistoryScreen> {
+  List<_PastSearch>? _entries;
 
   @override
   void initState() {
@@ -763,18 +642,160 @@ class _OsintHistoryScreenState extends State<_OsintHistoryScreen> {
   }
 
   Future<void> _load() async {
-    final list = await OsintHistoryService.instance.list(_selectedTool);
-    if (mounted) setState(() => _entries = list);
-  }
-
-  Future<void> _star(OsintHistoryEntry e) async {
-    await OsintHistoryService.instance.toggleStar(_selectedTool, e.query);
-    _load();
+    final all = <_PastSearch>[
+      for (final tile in kMaterieTools)
+        for (final tool in tile.tools)
+          for (final e in await OsintHistoryService.instance.list(tool.id))
+            _PastSearch(tool, e),
+    ]..sort((a, b) => a.entry.starred != b.entry.starred
+        ? (a.entry.starred ? -1 : 1)
+        : b.entry.timestamp.compareTo(a.entry.timestamp));
+    if (mounted) setState(() => _entries = all);
   }
 
   Future<void> _clear() async {
-    await OsintHistoryService.instance.clear(_selectedTool);
-    _load();
+    final ok = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => WBAlertDialog(
+        title: const Text('Alle Suchen löschen?'),
+        content: const Text('Auch die mit Stern werden gelöscht.'),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(ctx, false),
+            child: const Text('Abbrechen'),
+          ),
+          TextButton(
+            onPressed: () => Navigator.pop(ctx, true),
+            child: const Text('Löschen'),
+          ),
+        ],
+      ),
+    );
+    if (ok != true) return;
+    for (final id in {for (final e in _entries!) e.tool.id}) {
+      await OsintHistoryService.instance.clear(id);
+    }
+    await _load();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final entries = _entries;
+    return WBScaffold(
+      world: WBWorld.materie,
+      backgroundColor: const Color(0xFF070808),
+      appBar: WBGlassAppBar(
+        world: WBWorld.materie,
+        title: 'Letzte Suchen',
+        actions: [
+          if (entries != null && entries.isNotEmpty)
+            IconButton(
+              icon: const Icon(Icons.delete_sweep_outlined, color: _accent),
+              tooltip: 'Alle löschen',
+              onPressed: _clear,
+            ),
+        ],
+      ),
+      body: entries == null
+          ? const SizedBox()
+          : entries.isEmpty
+              ? const Center(
+                  child: Padding(
+                    padding: EdgeInsets.all(32),
+                    child: Text(
+                      'Hier stehen deine Suchen, sobald du ein Werkzeug '
+                      'benutzt hast. Sie bleiben auf diesem Gerät.',
+                      textAlign: TextAlign.center,
+                      style:
+                          TextStyle(color: _ink, fontSize: 16, height: 1.45),
+                    ),
+                  ),
+                )
+              : ListView.builder(
+                  padding: const EdgeInsets.symmetric(vertical: 8),
+                  itemCount: entries.length,
+                  itemBuilder: (_, i) {
+                    final e = entries[i];
+                    return ListTile(
+                      title: Text(
+                        e.entry.query,
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        style: const TextStyle(color: _ink, fontSize: 16),
+                      ),
+                      subtitle: Text(e.tool.name,
+                          style: const TextStyle(color: _inkSoft)),
+                      trailing: IconButton(
+                        tooltip:
+                            e.entry.starred ? 'Stern entfernen' : 'Oben halten',
+                        icon: Icon(
+                          e.entry.starred
+                              ? Icons.star_rounded
+                              : Icons.star_outline_rounded,
+                          color: e.entry.starred ? Colors.amber : _inkSoft,
+                        ),
+                        onPressed: () async {
+                          await OsintHistoryService.instance
+                              .toggleStar(e.tool.id, e.entry.query);
+                          await _load();
+                        },
+                      ),
+                      onTap: () => openMaterieTool(context, e.tool.id,
+                          query: e.entry.query),
+                      onLongPress: () {
+                        Clipboard.setData(ClipboardData(text: e.entry.query));
+                        ScaffoldMessenger.of(context).showSnackBar(
+                            const SnackBar(content: Text('Kopiert')));
+                      },
+                    );
+                  },
+                ),
+    );
+  }
+}
+
+/// A public web page shown inside the app.
+class _WebPageTool extends StatefulWidget {
+  const _WebPageTool(this.title, this.url);
+  final String title;
+  final String url;
+
+  @override
+  State<_WebPageTool> createState() => _WebPageToolState();
+}
+
+class _WebPageToolState extends State<_WebPageTool> {
+  late final WebViewController _ctrl;
+  bool _loading = true;
+  bool _failed = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _ctrl = WebViewController()
+      ..setJavaScriptMode(JavaScriptMode.unrestricted)
+      ..setNavigationDelegate(NavigationDelegate(
+        onPageFinished: (_) {
+          if (mounted) setState(() => _loading = false);
+        },
+        onWebResourceError: (e) {
+          if (mounted && e.isForMainFrame != false) {
+            setState(() {
+              _loading = false;
+              _failed = true;
+            });
+          }
+        },
+      ))
+      ..loadRequest(Uri.parse(widget.url));
+  }
+
+  void _reload() {
+    setState(() {
+      _loading = true;
+      _failed = false;
+    });
+    _ctrl.loadRequest(Uri.parse(widget.url));
   }
 
   @override
@@ -782,131 +803,32 @@ class _OsintHistoryScreenState extends State<_OsintHistoryScreen> {
     return WBScaffold(
       world: WBWorld.materie,
       backgroundColor: const Color(0xFF070808),
-      appBar: AppBar(
-        flexibleSpace: const WBAppBarWall(world: WBWorld.materie),
-        backgroundColor: Colors.transparent,
-        title:
-            const Text('OSINT-Verlauf', style: TextStyle(color: Colors.white)),
-        iconTheme: const IconThemeData(color: _kAccent),
+      appBar: WBGlassAppBar(
+        world: WBWorld.materie,
+        title: widget.title,
         actions: [
-          if (_entries.isNotEmpty)
-            IconButton(
-              icon: const Icon(Icons.delete_sweep_outlined,
-                  color: Color(0xFFEB6965)),
-              tooltip: 'Verlauf leeren',
-              onPressed: _clear,
-            ),
-        ],
-      ),
-      body: Column(
-        children: [
-          SizedBox(
-            height: 48,
-            child: ListView(
-              scrollDirection: Axis.horizontal,
-              padding: const EdgeInsets.symmetric(horizontal: 12),
-              children: [
-                for (final t in _tools)
-                  Padding(
-                    padding:
-                        const EdgeInsets.symmetric(horizontal: 4, vertical: 8),
-                    child: ChoiceChip(
-                      label: WBEmojiIcon(t.emoji, size: 12),
-                      selected: _selectedTool == t.id,
-                      selectedColor: _kAccent.withValues(alpha: 0.25),
-                      backgroundColor: Colors.white.withValues(alpha: 0.04),
-                      labelStyle: TextStyle(
-                        color:
-                            _selectedTool == t.id ? _kAccent : Colors.white70,
-                      ),
-                      onSelected: (_) {
-                        setState(() => _selectedTool = t.id);
-                        _load();
-                      },
-                    ),
-                  ),
-              ],
-            ),
-          ),
-          Expanded(
-            child: _entries.isEmpty
-                ? Center(
-                    child: Padding(
-                      padding: const EdgeInsets.all(32),
-                      child: Text(
-                        'Noch keine Suchen für dieses Tool.',
-                        textAlign: TextAlign.center,
-                        style: TextStyle(
-                            color: Colors.white.withValues(alpha: 0.55)),
-                      ),
-                    ),
-                  )
-                : ListView.separated(
-                    padding: const EdgeInsets.all(16),
-                    itemCount: _entries.length,
-                    separatorBuilder: (_, __) =>
-                        const Divider(color: Colors.white10, height: 1),
-                    itemBuilder: (_, i) {
-                      final e = _entries[i];
-                      return ListTile(
-                        leading: Icon(
-                          e.starred ? Icons.star : Icons.search,
-                          color: e.starred ? Colors.amber : Colors.white60,
-                        ),
-                        title: Text(e.query,
-                            maxLines: 2,
-                            overflow: TextOverflow.ellipsis,
-                            style: const TextStyle(
-                                color: Colors.white, fontSize: 13)),
-                        subtitle: Text(
-                          _relTime(e.timestamp),
-                          style: TextStyle(
-                              color: Colors.white.withValues(alpha: 0.5),
-                              fontSize: 11),
-                        ),
-                        trailing: Row(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            IconButton(
-                              icon: Icon(
-                                e.starred
-                                    ? Icons.star_rounded
-                                    : Icons.star_outline_rounded,
-                                color:
-                                    e.starred ? Colors.amber : Colors.white38,
-                              ),
-                              onPressed: () => _star(e),
-                            ),
-                            IconButton(
-                              tooltip: 'Kopieren',
-                              icon: const Icon(Icons.copy_rounded,
-                                  color: Colors.white38, size: 18),
-                              onPressed: () {
-                                Clipboard.setData(ClipboardData(text: e.query));
-                                ScaffoldMessenger.of(context).showSnackBar(
-                                  const SnackBar(
-                                    content: Text('📋 Kopiert'),
-                                    duration: Duration(seconds: 1),
-                                  ),
-                                );
-                              },
-                            ),
-                          ],
-                        ),
-                      );
-                    },
-                  ),
+          IconButton(
+            tooltip: 'Neu laden',
+            icon: const Icon(Icons.refresh_rounded),
+            onPressed: _reload,
           ),
         ],
+        bottom: PreferredSize(
+          preferredSize: const Size.fromHeight(3),
+          child: _loading
+              ? const LinearProgressIndicator(minHeight: 3, color: _accent)
+              : const SizedBox(height: 3),
+        ),
       ),
+      body: _failed
+          ? Center(
+              child: TextButton(
+                onPressed: _reload,
+                child: const Text(
+                    'Die Seite ist gerade nicht erreichbar. Noch einmal versuchen'),
+              ),
+            )
+          : WebViewWidget(controller: _ctrl),
     );
-  }
-
-  String _relTime(DateTime t) {
-    final d = DateTime.now().difference(t);
-    if (d.inMinutes < 1) return 'jetzt';
-    if (d.inMinutes < 60) return 'vor ${d.inMinutes}m';
-    if (d.inHours < 24) return 'vor ${d.inHours}h';
-    return 'vor ${d.inDays}d';
   }
 }

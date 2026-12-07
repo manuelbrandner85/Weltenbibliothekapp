@@ -40,11 +40,11 @@ class _SourcesCardState extends State<SourcesCard> {
               Icon(Icons.menu_book, color: KbDesign.lensOfficial, size: 18),
               const SizedBox(width: 8),
               const Text(
-                'QUELLEN',
+                'Quellen',
                 style: TextStyle(
                   color: Colors.white70,
                   fontSize: 11,
-                  letterSpacing: 2,
+                  letterSpacing: 0,
                   fontWeight: FontWeight.bold,
                 ),
               ),
@@ -192,7 +192,7 @@ class _SourceTile extends StatelessWidget {
                         color: color,
                         fontSize: 9,
                         fontWeight: FontWeight.bold,
-                        letterSpacing: 1,
+                        letterSpacing: 0,
                       ),
                     ),
                   ),

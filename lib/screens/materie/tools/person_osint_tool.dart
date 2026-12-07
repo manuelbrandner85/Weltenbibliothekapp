@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import 'package:url_launcher/url_launcher.dart';
+import '../../../services/osint_history_service.dart';
 import '../../../theme/wb_cinematic_tokens.dart';
 import '../../../widgets/cinematic/wb_glass_app_bar.dart';
 import '../../../widgets/materie/osint_source_banner.dart';
@@ -23,7 +24,10 @@ const _kMuted = Color(0xFFB0A0A0);
 const _kBorder = Color(0x33E53935);
 
 class PersonOsintTool extends StatefulWidget {
-  const PersonOsintTool({super.key});
+  const PersonOsintTool({super.key, this.query});
+
+  /// Searched at once when the tool opens.
+  final String? query;
 
   @override
   State<PersonOsintTool> createState() => _PersonOsintToolState();
@@ -35,6 +39,17 @@ class _PersonOsintToolState extends State<PersonOsintTool> {
   String? _error;
   Map<String, dynamic>? _summary;
   List<Map<String, dynamic>> _otherHits = const [];
+
+  @override
+  void initState() {
+    super.initState();
+    if (widget.query != null) {
+      _nameCtrl.text = widget.query!;
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) _search();
+      });
+    }
+  }
 
   @override
   void dispose() {
@@ -49,6 +64,7 @@ class _PersonOsintToolState extends State<PersonOsintTool> {
     final q = (override ?? _nameCtrl.text).trim();
     if (q.isEmpty) return;
     if (override != null) _nameCtrl.text = q;
+    OsintHistoryService.instance.add('personen', q);
     setState(() {
       _loading = true;
       _error = null;
@@ -217,7 +233,7 @@ class _PersonOsintToolState extends State<PersonOsintTool> {
             ),
           ])),
           const OsintSourceBanner(
-            source: 'Oeffentliche Wissensbasis (Wikipedia). Nur bekannte '
+            source: 'Öffentliche Wissensbasis (Wikipedia). Nur bekannte '
                 'Personen/Organisationen erfasst - kein Zugriff auf '
                 'private Daten.',
             accent: _kAccent,

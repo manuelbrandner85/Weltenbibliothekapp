@@ -40,49 +40,49 @@ class _Signal {
 const List<_Signal> _signals = [
   // ── Gesicht ──────────────────────────────────────────────────────────────
   _Signal(
-    name: 'Mikroausdruecke',
+    name: 'Mikroausdrücke',
     emoji: '😶',
     category: 'Gesicht',
-    shortDesc: 'Kurze, unwillkuerliche Gesichtsausdruecke (< 0,5 Sek.).',
+    shortDesc: 'Kurze, unwillkürliche Gesichtsausdrücke (< 0,5 Sek.).',
     interpretations: [
-      'Kurze Anspannung um Augen und Stirn zeigt versteckten Stress oder Aerger.',
-      'Blitzschnelles Laecheln, das nicht die Augen erreicht, signalisiert soziale Hoeflichkeit statt echter Freude.',
-      'Kurzes Hochziehen einer Augenbraue (Verachtung) deutet auf Ueberlegenheitsgefuehl hin.',
+      'Kurze Anspannung um Augen und Stirn zeigt versteckten Stress oder Ärger.',
+      'Blitzschnelles Lächeln, das nicht die Augen erreicht, signalisiert soziale Höflichkeit statt echter Freude.',
+      'Kurzes Hochziehen einer Augenbraue (Verachtung) deutet auf Überlegenheitsgefühl hin.',
     ],
     context:
-        'Besonders aufleuchtend in Verhandlungen, wenn die Gegenseite eine unerwartete Information erhaelt.',
+        'Besonders aufleuchtend in Verhandlungen, wenn die Gegenseite eine unerwartete Information erhält.',
     tip:
         'Beobachte das Gesicht in den ersten 0,2 Sekunden nach einer Aussage -- danach setzt bewusste Kontrolle ein.',
   ),
   _Signal(
-    name: 'Echtes Laecheln (Duchenne)',
+    name: 'Echtes Lächeln (Duchenne)',
     emoji: '😊',
     category: 'Gesicht',
-    shortDesc: 'Laecheln, das die Augenwinkel (Orbicularis oculi) einbezieht.',
+    shortDesc: 'Lächeln, das die Augenwinkel (Orbicularis oculi) einbezieht.',
     interpretations: [
-      'Echter Kraehenfuesse-Effekt an den Augenwinkeln -- nicht willkuerlich kontrollierbar.',
-      'Wangen werden angehoben, Lippen dehnen sich natuerllich.',
-      'Fehlen dieser Zeichen bei einem Laecheln deutet auf Sozialmaske hin.',
+      'Echter Krähenfüße-Effekt an den Augenwinkeln -- nicht willkürlich kontrollierbar.',
+      'Wangen werden angehoben, Lippen dehnen sich natürlich.',
+      'Fehlen dieser Zeichen bei einem Lächeln deutet auf Sozialmaske hin.',
     ],
     context:
-        'Entscheidend beim Erstgespraech oder nach einer eigenen Aussage, um echte Zustimmung zu erkennen.',
+        'Entscheidend beim Erstgespräch oder nach einer eigenen Aussage, um echte Zustimmung zu erkennen.',
     tip:
-        'Vergleiche mehrere Laecheln einer Person im Gespraechsverlauf -- konsistente Augen-Beteiligung ist das Kriterium.',
+        'Vergleiche mehrere Lächeln einer Person im Gesprächsverlauf -- konsistente Augen-Beteiligung ist das Kriterium.',
   ),
   _Signal(
     name: 'Naserruempfen',
     emoji: '😤',
     category: 'Gesicht',
-    shortDesc: 'Kurzes Zusammenziehen der Nasenfluegelmuskulatur.',
+    shortDesc: 'Kurzes Zusammenziehen der Nasenflügelmuskulatur.',
     interpretations: [
       'Unbewusste Ablehnung oder Ekel gegenueber einem Vorschlag.',
       'Kann auf versteckte Verachtung gegenueber einer Person hinweisen.',
-      'Bei Fragen oft sichtbar, wenn die Antwort unerwuenscht ist.',
+      'Bei Fragen oft sichtbar, wenn die Antwort unerwünscht ist.',
     ],
-    context: 'Tritt haeufig auf, wenn jemand eine Option verbaepfeln muss, '
+    context: 'Tritt häufig auf, wenn jemand eine Option verbäpfeln muss, '
         'die er eigentlich ablehnt, aber nicht laut sagen will.',
     tip:
-        'Kombiniere es mit dem Zurueckweichen des Kopfes -- beides zusammen ist ein starkes Ablehnungssignal.',
+        'Kombiniere es mit dem Zurückweichen des Kopfes -- beides zusammen ist ein starkes Ablehnungssignal.',
   ),
 
   // ── Augen ────────────────────────────────────────────────────────────────
@@ -92,14 +92,14 @@ const List<_Signal> _signals = [
     category: 'Augen',
     shortDesc: 'Wie lange und wie direkt Augenkontakt gehalten wird.',
     interpretations: [
-      'Zu wenig Blickkontakt (< 30 %): Unsicherheit, Desinteresse oder Luege.',
+      'Zu wenig Blickkontakt (< 30 %): Unsicherheit, Desinteresse oder Lüge.',
       'Normaler Blickkontakt (60-70 %): Aufmerksamkeit und Vertrauen.',
-      'Erzwungener Dauerkontakt (> 90 %): Dominanzversuch oder Einschuechterung.',
+      'Erzwungener Dauerkontakt (> 90 %): Dominanzversuch oder Einschüchterung.',
     ],
     context:
-        'Kulturgefaerbt: In manchen asiatischen Kulturen gilt gesenkter Blick als Respekt, nicht als Schwaeche.',
+        'Kulturgefärbt: In manchen asiatischen Kulturen gilt gesenkter Blick als Respekt, nicht als Schwäche.',
     tip:
-        'Die "Dreieckmethode": Wechsle den Blick zwischen Augen und Mund in einem Dreieck -- wirkt natuerllich und verbindend.',
+        'Die "Dreieckmethode": Wechsle den Blick zwischen Augen und Mund in einem Dreieck -- wirkt natürlich und verbindend.',
   ),
   _Signal(
     name: 'Pupillenerweiterung',
@@ -112,7 +112,7 @@ const List<_Signal> _signals = [
       'Pupillen weiten sich auch beim Erkennen einer vertrauten Person.',
     ],
     context:
-        'In Verhandlungen: Wenn du ein Angebot praesentierst und Pupillen sich weiten, ist echtes Interesse vorhanden.',
+        'In Verhandlungen: Wenn du ein Angebot präsentierst und Pupillen sich weiten, ist echtes Interesse vorhanden.',
     tip: 'Helle Umgebung halten, um Lichteinfluss zu minimieren und echte '
         'emotionale Pupillenreaktionen leichter zu lesen.',
   ),
@@ -134,28 +134,28 @@ const List<_Signal> _signals = [
 
   // ── Haende ───────────────────────────────────────────────────────────────
   _Signal(
-    name: 'Offene Handflaechen',
+    name: 'Offene Handflächen',
     emoji: '🤲',
     category: 'Haende',
-    shortDesc: 'Handflaechenzeigen beim Sprechen oder Begruessen.',
+    shortDesc: 'Handflächenzeigen beim Sprechen oder Begrüßen.',
     interpretations: [
       'Offene, sichtbare Handflächen signalisieren Offenheit, Ehrlichkeit und Kooperation.',
-      'Haende mit Handflaechenzeigen nach unten druecken Beherrschung und Autoritaet aus.',
-      'Haende hinter dem Ruecken halten kann Zurueckhaltung oder Anspannung anzeigen.',
+      'Hände mit Handflächenzeigen nach unten drücken Beherrschung und Autorität aus.',
+      'Hände hinter dem Rücken halten kann Zurückhaltung oder Anspannung anzeigen.',
     ],
     context:
-        'In Praesentationen steigern offene Gesten die wahrgenommene Glaubwuerdigkeit beim Publikum.',
+        'In Präsentationen steigern offene Gesten die wahrgenommene Glaubwürdigkeit beim Publikum.',
     tip:
-        'Uebt gezielt, Aussagen mit offenen Handgesten zu begleiten -- das wirkt sofort vertrauensbildend.',
+        'Übt gezielt, Aussagen mit offenen Handgesten zu begleiten -- das wirkt sofort vertrauensbildend.',
   ),
   _Signal(
-    name: 'Kirchturmhaende (Steepling)',
+    name: 'Kirchturmhände (Steepling)',
     emoji: '⛪',
     category: 'Haende',
-    shortDesc: 'Fingerspitzen beider Haende beruehren sich nach oben zeigend.',
+    shortDesc: 'Fingerspitzen beider Hände berühren sich nach oben zeigend.',
     interpretations: [
-      'Signalisiert Selbstvertrauen, Kompetenz und Kontrollgefuehl.',
-      'Haeufig zu beobachten bei Experten, die sicher ueber ihr Fachgebiet sprechen.',
+      'Signalisiert Selbstvertrauen, Kompetenz und Kontrollgefühl.',
+      'Häufig zu beobachten bei Experten, die sicher über ihr Fachgebiet sprechen.',
       'Steepling nach unten (Spitze zeigt bodenwarts) deutet auf defensiveres Selbstvertrauen hin.',
     ],
     context:
@@ -164,17 +164,17 @@ const List<_Signal> _signals = [
         'Wenn eine Person mitten im Satz von offenen Gesten zu Steepling wechselt, hat sie vermutlich eine klare innere Entscheidung getroffen.',
   ),
   _Signal(
-    name: 'Haende reiben',
+    name: 'Hände reiben',
     emoji: '🤝',
     category: 'Haende',
     shortDesc: 'Schnelles oder langsames Reiben der Handflächen aneinander.',
     interpretations: [
-      'Schnelles Reiben: Vorfreude auf ein positives Ergebnis (fuer beide Seiten).',
+      'Schnelles Reiben: Vorfreude auf ein positives Ergebnis (für beide Seiten).',
       'Langsames Reiben: kann Kalkulation oder manipulative Erwartungshaltung andeuten.',
-      'Haende reiben bei Kaelte vs. Erregung -- Kontext beachten.',
+      'Hände reiben bei Kälte vs. Erregung -- Kontext beachten.',
     ],
     context:
-        'In Verkaufsgespraechen oft sichtbar, wenn ein Abschluss nahe ist -- sowohl beim Kaefer als auch beim Verkaeufer.',
+        'In Verkaufsgesprächen oft sichtbar, wenn ein Abschluss nahe ist -- sowohl beim Käfer als auch beim Verkäufer.',
     tip:
         'Tempo ist entscheidend: Schnell = freudige Erwartung, langsam = eher taktisches Kalkueren.',
   ),
@@ -188,42 +188,42 @@ const List<_Signal> _signals = [
     interpretations: [
       'Torso zeigt direkt auf Person: hohes Interesse und Engagement.',
       'Torso dreht sich weg: beginnendes Desinteresse oder Fluchtimpuls.',
-      'Fuessse zeigen zur Tuer, waehrend der Kopf noch zugewandt ist: Wunsch das Gespraech zu beenden.',
+      'Füße zeigen zur Tür, während der Kopf noch zugewandt ist: Wunsch das Gespräch zu beenden.',
     ],
     context:
-        'In Gruppengespraechen zeigen Fuss- und Torso-Richtung oft, wem die Person tatsaechlich am meisten Aufmerksamkeit schenkt.',
+        'In Gruppengesprächen zeigen Fuss- und Torso-Richtung oft, wem die Person tatsächlich am meisten Aufmerksamkeit schenkt.',
     tip:
-        'Beachte: Kopfnicken allein kann Houeflichkeit sein -- erster Indikator fuer echtes Interesse ist der Torso.',
+        'Beachte: Kopfnicken allein kann Höflichkeit sein -- erster Indikator für echtes Interesse ist der Torso.',
   ),
   _Signal(
     name: 'Spiegeln (Mirroring)',
     emoji: '🪞',
     category: 'Koerperhaltung',
-    shortDesc: 'Unbewusstes Nachahmen von Koerperhaltung, Gestik oder Tempo.',
+    shortDesc: 'Unbewusstes Nachahmen von Körperhaltung, Gestik oder Tempo.',
     interpretations: [
       'Gegenseitiges Spiegeln signalisiert Rapport, Sympatie und Vertrauen.',
       'Einseitiges Spiegeln (du spiegelst, die andere Person nicht) kann auf Dominanz oder Desinteresse hinweisen.',
       'Platzendes Spiegeln nach einem Kommentar zeigt oft Ablehnung des Gesagten.',
     ],
     context:
-        'Rapport-Technik: Bewusstes Spiegeln der Kouerperhaltung erhoehrt die wahrgenommene Verbundenheit.',
+        'Rapport-Technik: Bewusstes Spiegeln der Körperhaltung erhöhrt die wahrgenommene Verbundenheit.',
     tip:
         'Beginne mit subtilen Elementen (Atemtakt, Sitzhaltung) -- zu offensichtliches Spiegeln wirkt manipulativ.',
   ),
   _Signal(
-    name: 'Geschlossene Koerperhaltung',
+    name: 'Geschlossene Körperhaltung',
     emoji: '🚫',
     category: 'Koerperhaltung',
-    shortDesc: 'Verschraenkte Arme, Beine, Abwenden des Koerpers.',
+    shortDesc: 'Verschränkte Arme, Beine, Abwenden des Körpers.',
     interpretations: [
-      'Armverschraenken deutet auf Schutz, Ablehnung oder Unbehagen hin.',
-      'Beine uebereinanderschlagen kann Barriere oder bequeme Gewohnheit sein -- Kontext wichtig.',
-      'Kombination aus verschraenkten Armen + Beinbarriere + Kopf zurueck: starkes Ablehnungssignal.',
+      'Armverschränken deutet auf Schutz, Ablehnung oder Unbehagen hin.',
+      'Beine übereinanderschlagen kann Barriere oder bequeme Gewohnheit sein -- Kontext wichtig.',
+      'Kombination aus verschränkten Armen + Beinbarriere + Kopf zurück: starkes Ablehnungssignal.',
     ],
     context:
-        'Vorsicht: Armverschraenken kann auch Kaelte oder einfach Gewoohnheit bedeuten -- immer den Gesamtkontext lesen.',
+        'Vorsicht: Armverschränken kann auch Kälte oder einfach Gewoohnheit bedeuten -- immer den Gesamtkontext lesen.',
     tip:
-        'Loese eine Barriere auf, indem du etwas in die Haende gibst (Stift, Broschüre) -- der Koerper oeffnet sich oft automatisch.',
+        'Löse eine Barriere auf, indem du etwas in die Hände gibst (Stift, Broschüre) -- der Körper öffnet sich oft automatisch.',
   ),
 
   // ── Stimme ───────────────────────────────────────────────────────────────
@@ -231,63 +231,63 @@ const List<_Signal> _signals = [
     name: 'Stimmmodulation',
     emoji: '🎵',
     category: 'Stimme',
-    shortDesc: 'Veraenderung von Tonhoehe, Lautstaerke und Sprechtempo.',
+    shortDesc: 'Veränderung von Tonhöhe, Lautstärke und Sprechtempo.',
     interpretations: [
-      'Steigende Tonhoehe am Satzende (Aufwaertsintonation) wirkt unsicher oder fragestellend.',
-      'Gleichmaessiges, tiefes Sprechtempo wirkt autoritaer und ueberzeugt.',
-      'Sehr schnelles Sprechen kann Nervositaet oder den Wunsch anzeigen, keine Fragen zu bekommen.',
+      'Steigende Tonhöhe am Satzende (Aufwärtsintonation) wirkt unsicher oder fragestellend.',
+      'Gleichmäßiges, tiefes Sprechtempo wirkt autoritär und überzeugt.',
+      'Sehr schnelles Sprechen kann Nervosität oder den Wunsch anzeigen, keine Fragen zu bekommen.',
     ],
     context:
-        'In Prasentationen und Verhandlungen: Bewusstes Absenken der Stimme bei Kernaussagen verstaerkt deren Wirkung.',
+        'In Prasentationen und Verhandlungen: Bewusstes Absenken der Stimme bei Kernaussagen verstärkt deren Wirkung.',
     tip:
-        'Uebe die "Abwartsintonation": Wichtige Aussagen mit leichtem Absenkender Stimme enden lassen -- das signalisiert Gewissheit.',
+        'Übe die "Abwartsintonation": Wichtige Aussagen mit leichtem Absenkender Stimme enden lassen -- das signalisiert Gewissheit.',
   ),
   _Signal(
-    name: 'Fuellwoerter und Pausen',
+    name: 'Füllwörter und Pausen',
     emoji: '💬',
     category: 'Stimme',
-    shortDesc: '"Aehm", "aehhh", unnatuerliche Pausen beim Sprechen.',
+    shortDesc: '"Ähm", "ähhh", unnatürliche Pausen beim Sprechen.',
     interpretations: [
-      'Haeufige Fuellwoerter vor spezifischen Aussagen koennen auf Unsicherheit oder Nachdenken hindeuten.',
-      'Bewusste Pausen (statt Fuellwoertern) wirken selbstsicher und nachdenklich.',
+      'Häufige Füllwörter vor spezifischen Aussagen können auf Unsicherheit oder Nachdenken hindeuten.',
+      'Bewusste Pausen (statt Füllwörtern) wirken selbstsicher und nachdenklich.',
       'Pausen direkt nach einer Frage des Gegenueber: Person verarbeitet noch oder sucht die richtige Antwort.',
     ],
     context:
-        'Fuellwoerter allein sind kein Luegenindikator -- sie zeigen kognitiven Aufwand, mehr nicht.',
+        'Füllwörter allein sind kein Lügenindikator -- sie zeigen kognitiven Aufwand, mehr nicht.',
     tip:
-        'Ersetze Fuellwoerter durch kurze Pausen: "Ich denke... (3 Sekunden) das ist richtig" wirkt staerker.',
+        'Ersetze Füllwörter durch kurze Pausen: "Ich denke... (3 Sekunden) das ist richtig" wirkt stärker.',
   ),
 
   // ── Beruehrung ────────────────────────────────────────────────────────────
   _Signal(
-    name: 'Selbstberuehrungen (Adapter)',
+    name: 'Selbstberührungen (Adapter)',
     emoji: '✋',
     category: 'Beruehrung',
-    shortDesc: 'Beruehren des eigenen Gesichts, Halses oder Arme im Gespraech.',
+    shortDesc: 'Berühren des eigenen Gesichts, Halses oder Arme im Gespräch.',
     interpretations: [
-      'Hals-Beruehren (Halsgrube, Krawattengriff): Anspannung, Unsicherheit oder Stress.',
-      'Ohrlaeppchen-Ziehen oder Ohr-Beruehren: Person hoert lieber nicht, was gerade gesagt wird.',
+      'Hals-Berühren (Halsgrube, Krawattengriff): Anspannung, Unsicherheit oder Stress.',
+      'Ohrläppchen-Ziehen oder Ohr-Berühren: Person hört lieber nicht, was gerade gesagt wird.',
       'Nasen-Reiben: oft mit kognitiver Last verbunden -- kann aber auch einfach jucken.',
     ],
     context:
-        'Haeufig nach direkten Fragen oder bei heiklen Themen sichtbar -- erst dann ist der Kontext signifikant.',
+        'Häufig nach direkten Fragen oder bei heiklen Themen sichtbar -- erst dann ist der Kontext signifikant.',
     tip:
-        'Beobachte Steigerungen: Wenn Adapter-Frequenz im Gespraechsverlauf zunimmt, steigt die innere Anspannung.',
+        'Beobachte Steigerungen: Wenn Adapter-Frequenz im Gesprächsverlauf zunimmt, steigt die innere Anspannung.',
   ),
   _Signal(
-    name: 'Schulterklopfen / Arm-Beruehren',
+    name: 'Schulterklopfen / Arm-Berühren',
     emoji: '🤜',
     category: 'Beruehrung',
-    shortDesc: 'Beruehren des Gegenueber an Schulter oder Arm.',
+    shortDesc: 'Berühren des Gegenueber an Schulter oder Arm.',
     interpretations: [
-      'Kurzes Schulter-Beruehren drueckt Solidaritaet, Zustimmung oder Dominanzgeste aus.',
-      'Haelt jemand den Unterarm der anderen Person fest: will Aufmerksamkeit sichern.',
-      'Beruehren zuerst initiiert oft die Person mit hoeherem Status oder groesserer Vertrautheit.',
+      'Kurzes Schulter-Berühren drückt Solidarität, Zustimmung oder Dominanzgeste aus.',
+      'Hält jemand den Unterarm der anderen Person fest: will Aufmerksamkeit sichern.',
+      'Berühren zuerst initiiert oft die Person mit höherem Status oder groesserer Vertrautheit.',
     ],
     context:
-        'Kulturell sehr unterschiedlich: In Deutschland eher selten, in suedlichen Kulturen alltaeglich.',
+        'Kulturell sehr unterschiedlich: In Deutschland eher selten, in südlichen Kulturen alltäglich.',
     tip:
-        'Wer zuerst beruehrt, nimmt oft die Dominanzposition ein -- beobachte, wer in einer Gruppe den Erstkontakt initiiert.',
+        'Wer zuerst berührt, nimmt oft die Dominanzposition ein -- beobachte, wer in einer Gruppe den Erstkontakt initiiert.',
   ),
 
   // ── Raum ─────────────────────────────────────────────────────────────────
@@ -295,31 +295,31 @@ const List<_Signal> _signals = [
     name: 'Proximik (Raumnutzung)',
     emoji: '📏',
     category: 'Raum',
-    shortDesc: 'Abstand, den Menschen im Gespraech halten.',
+    shortDesc: 'Abstand, den Menschen im Gespräch halten.',
     interpretations: [
       '0-45 cm (intime Zone): Familie, enge Freunde, Partner.',
-      '45-120 cm (persoenliche Zone): Freunde, Bekanntschaften.',
-      '120-360 cm (soziale Zone): formelle Gespraeche, Berufskontext.',
+      '45-120 cm (persönliche Zone): Freunde, Bekanntschaften.',
+      '120-360 cm (soziale Zone): formelle Gespräche, Berufskontext.',
     ],
     context:
-        'Eindringen in eine naehere Zone als erlaubt loest Stress aus; bewusstes Zurueckweichen kann Dominanz-Verschiebung anzeigen.',
+        'Eindringen in eine nähere Zone als erlaubt loest Stress aus; bewusstes Zurückweichen kann Dominanz-Verschiebung anzeigen.',
     tip:
-        'In Verhandlungen: Wenn die andere Seite den Tisch ueberquert oder naeher rueckt, signalisiert sie entweder Rapport oder Druckaufbau.',
+        'In Verhandlungen: Wenn die andere Seite den Tisch überquert oder näher rückt, signalisiert sie entweder Rapport oder Druckaufbau.',
   ),
   _Signal(
     name: 'Territoriales Verhalten',
     emoji: '🏳️',
     category: 'Raum',
-    shortDesc: 'Ausbreiten auf Stuehlen, Tischen oder im Raum.',
+    shortDesc: 'Ausbreiten auf Stühlen, Tischen oder im Raum.',
     interpretations: [
       'Sich breit auf einem Stuhl ausdehnen: Dominanz und Selbstvertrauen demonstrieren.',
-      'Eigene Gegenstaende auf dem Tisch des anderen ausbreiten: territoriales Eindringen.',
-      'Aufrecht sitzen ohne Rueckenlehne: Wachsamkeit, erhohte Aufmerksamkeit.',
+      'Eigene Gegenstände auf dem Tisch des anderen ausbreiten: territoriales Eindringen.',
+      'Aufrecht sitzen ohne Rückenlehne: Wachsamkeit, erhohte Aufmerksamkeit.',
     ],
     context:
-        'In Konferenzraeumen setzen Dominanzpersonen haeufig fruehzeitig Marker (Laptop, Akten) auf dem Tisch, um Raum zu beanspruchen.',
+        'In Konferenzräumen setzen Dominanzpersonen häufig frühzeitig Marker (Laptop, Akten) auf dem Tisch, um Raum zu beanspruchen.',
     tip:
-        'Halte deinen Raum: Ordne deine Gegenstaende ruhig und besetzt deinen Platz voll -- das signalisiert Praesenz ohne Aggression.',
+        'Halte deinen Raum: Ordne deine Gegenstände ruhig und besetzt deinen Platz voll -- das signalisiert Präsenz ohne Aggression.',
   ),
 ];
 
@@ -388,11 +388,11 @@ class _KoerperspracheDecoderScreenState
           const Text('\u{1F440}', style: TextStyle(fontSize: 18)),
           const SizedBox(width: 8),
           Text(
-            'KOERPERSPRACHE-DECODER',
+            'Körpersprache-Decoder',
             style: GoogleFonts.inter(
               fontWeight: FontWeight.w300,
               fontSize: 14,
-              letterSpacing: 2.5,
+              letterSpacing: 0,
               color: Colors.white,
             ),
           ),
@@ -442,8 +442,8 @@ class _KoerperspracheDecoderScreenState
           const SizedBox(width: 12),
           Expanded(
             child: Text(
-              'Waehl ein nonverbales Signal, um moegliche Bedeutungen, '
-              'typische Kontexte und praktische Tipps zur Entschluesselung zu sehen.',
+              'Wähl ein nonverbales Signal, um mögliche Bedeutungen, '
+              'typische Kontexte und praktische Tipps zur Entschlüsselung zu sehen.',
               style: TextStyle(
                 color: Colors.white.withValues(alpha: 0.65),
                 fontSize: 12,
@@ -729,7 +729,7 @@ class _SignalDetailSheet extends StatelessWidget {
                             color: _kGold,
                             fontSize: 11,
                             fontWeight: FontWeight.w700,
-                            letterSpacing: 1.0,
+                            letterSpacing: 0,
                           ),
                         ),
                       ),
@@ -750,12 +750,12 @@ class _SignalDetailSheet extends StatelessWidget {
             ),
             const SizedBox(height: 24),
             // Interpretations
-            _label('MOEGLICHE BEDEUTUNGEN'),
+            _label('Mögliche Bedeutungen'),
             const SizedBox(height: 10),
             for (final m in signal.interpretations) _bullet(m),
             const SizedBox(height: 20),
             // Context
-            _label('TYPISCHER KONTEXT'),
+            _label('Typischer Kontext'),
             const SizedBox(height: 10),
             _infoBox(
               icon: Icons.location_on_outlined,
@@ -764,7 +764,7 @@ class _SignalDetailSheet extends StatelessWidget {
             ),
             const SizedBox(height: 20),
             // Tip
-            _label('PRAXIS-TIPP'),
+            _label('Praxis-Tipp'),
             const SizedBox(height: 10),
             _infoBox(
               icon: Icons.lightbulb_outline,
@@ -784,7 +784,7 @@ class _SignalDetailSheet extends StatelessWidget {
           color: _kGold,
           fontSize: 11,
           fontWeight: FontWeight.w700,
-          letterSpacing: 3.0,
+          letterSpacing: 0,
         ),
       );
 

@@ -34,7 +34,10 @@ enum _ViewMode { graph, list, grouped }
 
 class ConspiracyNetworkScreen extends StatefulWidget {
   final String roomId;
-  const ConspiracyNetworkScreen({super.key, required this.roomId});
+  const ConspiracyNetworkScreen({super.key, required this.roomId, this.query});
+
+  /// Searched instead of the first suggestion when the screen opens.
+  final String? query;
 
   @override
   State<ConspiracyNetworkScreen> createState() =>
@@ -82,20 +85,27 @@ class _ConspiracyNetworkScreenState extends State<ConspiracyNetworkScreen> {
   ];
 
   static const _chipQIds = <String, String>{
-    'Illuminati': 'Q173453',
-    'Bilderberg': 'Q189485',
+    'Illuminati': 'Q133957',
+    'Bilderberg': 'Q184937',
     'Freimaurer': 'Q41726',
-    'Rothschild': 'Q156646',
-    'Geheimbund': 'Q864108',
-    'MK Ultra': 'Q319009',
-    'Gladio': 'Q695073',
-    'Bohemian Grove': 'Q864801',
+    'Rothschild': 'Q159386',
+    'Geheimbund': 'Q276548',
+    'MK Ultra': 'Q815614',
+    'Gladio': 'Q157678',
+    'Bohemian Grove': 'Q890783',
   };
 
   @override
   void initState() {
     super.initState();
-    _load(_activeChip);
+    final query = widget.query?.trim() ?? '';
+    if (query.isEmpty) {
+      _load(_activeChip);
+    } else {
+      _searchCtrl.text = query;
+      _activeChip = '';
+      _load(query);
+    }
   }
 
   @override
@@ -180,9 +190,12 @@ class _ConspiracyNetworkScreenState extends State<ConspiracyNetworkScreen> {
       final curatedQid = _chipQIds[query];
       final List<WikidataEntry> seeds;
       if (curatedQid != null) {
-        final results = await _api
-            .fetchWikidataEntries(query, limit: 1)
-            .catchError((_) => <WikidataEntry>[]);
+        // The text search may put another subject first.
+        final results = (await _api
+                .fetchWikidataEntries(query, limit: 5)
+                .catchError((_) => <WikidataEntry>[]))
+            .where((e) => e.id == curatedQid)
+            .toList();
         seeds = [
           WikidataEntry(
             id: curatedQid,
@@ -865,7 +878,7 @@ class _ConspiracyNetworkScreenState extends State<ConspiracyNetworkScreen> {
                           color: color,
                           fontSize: 13,
                           fontWeight: FontWeight.bold,
-                          letterSpacing: 0.8)),
+                          letterSpacing: 0)),
                   const SizedBox(width: 8),
                   Text('${nodes.length}',
                       style:
@@ -889,7 +902,7 @@ class _ConspiracyNetworkScreenState extends State<ConspiracyNetworkScreen> {
   Widget _buildEmpty(bool hasFilter) {
     final msg = hasFilter
         ? 'Filter zu restriktiv - keine Treffer.'
-        : 'Waehle ein Thema oder suche manuell.';
+        : 'Wähle ein Thema oder suche manuell.';
     return Center(
       child: Column(
         mainAxisSize: MainAxisSize.min,
@@ -915,7 +928,7 @@ class _ConspiracyNetworkScreenState extends State<ConspiracyNetworkScreen> {
                 _propertyFilter.clear();
                 _applyFilters();
               }),
-              child: const Text('Filter zuruecksetzen',
+              child: const Text('Filter zurücksetzen',
                   style: TextStyle(color: const Color(0xFFEB6965))),
             ),
           ],
@@ -1230,7 +1243,7 @@ class _FilterSheetState extends State<_FilterSheet> {
                   color: Colors.white70,
                   fontSize: 12,
                   fontWeight: FontWeight.bold,
-                  letterSpacing: 0.8)),
+                  letterSpacing: 0)),
           const SizedBox(height: 8),
           Wrap(
             spacing: 8,
@@ -1262,7 +1275,7 @@ class _FilterSheetState extends State<_FilterSheet> {
                     color: Colors.white70,
                     fontSize: 12,
                     fontWeight: FontWeight.bold,
-                    letterSpacing: 0.8)),
+                    letterSpacing: 0)),
             const SizedBox(height: 8),
             Wrap(
               spacing: 8,
@@ -1393,7 +1406,7 @@ class _StatsSheet extends StatelessWidget {
                   color: Colors.white70,
                   fontSize: 12,
                   fontWeight: FontWeight.bold,
-                  letterSpacing: 0.8)),
+                  letterSpacing: 0)),
           const SizedBox(height: 8),
           ..._EntityType.values.where((t) => (typeCounts[t] ?? 0) > 0).map((t) {
             final count = typeCounts[t] ?? 0;
@@ -1434,7 +1447,7 @@ class _StatsSheet extends StatelessWidget {
                     color: Colors.white70,
                     fontSize: 12,
                     fontWeight: FontWeight.bold,
-                    letterSpacing: 0.8)),
+                    letterSpacing: 0)),
             const SizedBox(height: 8),
             ...topNodes.asMap().entries.map((e) {
               final node = e.value;
@@ -1474,12 +1487,12 @@ class _StatsSheet extends StatelessWidget {
           ],
           if (topProperties.isNotEmpty) ...[
             const SizedBox(height: 18),
-            const Text('Haeufigste Beziehungen',
+            const Text('Häufigste Beziehungen',
                 style: TextStyle(
                     color: Colors.white70,
                     fontSize: 12,
                     fontWeight: FontWeight.bold,
-                    letterSpacing: 0.8)),
+                    letterSpacing: 0)),
             const SizedBox(height: 8),
             ...topProperties.map((e) => Padding(
                   padding: const EdgeInsets.only(bottom: 5),
@@ -1620,7 +1633,7 @@ class _NodeDetailSheet extends StatelessWidget {
                               color: color,
                               fontSize: 10,
                               fontWeight: FontWeight.bold,
-                              letterSpacing: 0.8)),
+                              letterSpacing: 0)),
                     ),
                   ],
                 ),
@@ -1667,7 +1680,7 @@ class _NodeDetailSheet extends StatelessWidget {
                     color: Colors.white,
                     fontSize: 13,
                     fontWeight: FontWeight.bold,
-                    letterSpacing: 1.2)),
+                    letterSpacing: 0)),
             const SizedBox(height: 6),
             ...outRels.map((r) => _relTile(r, outgoing: true)),
           ],
@@ -1678,7 +1691,7 @@ class _NodeDetailSheet extends StatelessWidget {
                     color: Colors.white,
                     fontSize: 13,
                     fontWeight: FontWeight.bold,
-                    letterSpacing: 1.2)),
+                    letterSpacing: 0)),
             const SizedBox(height: 6),
             ...inRels.map((r) => _relTile(r, outgoing: false)),
           ],

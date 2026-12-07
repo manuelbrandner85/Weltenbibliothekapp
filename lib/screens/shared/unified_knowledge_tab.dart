@@ -270,7 +270,7 @@ class _UnifiedKnowledgeTabState extends State<UnifiedKnowledgeTab>
                       }(),
                       style: TextStyle(
                         fontSize: 10,
-                        letterSpacing: 3.5,
+                        letterSpacing: 0,
                         color: _primary,
                         fontWeight: FontWeight.w700,
                       ),
@@ -283,7 +283,7 @@ class _UnifiedKnowledgeTabState extends State<UnifiedKnowledgeTab>
                     style: TextStyle(
                       fontSize: 40,
                       fontWeight: FontWeight.w200,
-                      letterSpacing: 3,
+                      letterSpacing: 0,
                       color: Colors.white,
                       height: 1,
                       shadows: [
@@ -547,24 +547,24 @@ class _UnifiedKnowledgeTabState extends State<UnifiedKnowledgeTab>
           // Erweiterung 2: Vier-Linsen-Themen (welt-uebergreifend)
           if (_crossTopics.isNotEmpty) ...[
             SliverToBoxAdapter(
-                child: _sectionHeader('VIER LINSEN', Icons.lens_blur)),
+                child: _sectionHeader('Vier Linsen', Icons.lens_blur)),
             SliverToBoxAdapter(child: _buildVierLinsenRow()),
           ],
           // Video-Archiv row (between Vier-Linsen and Empfohlen)
           if (_latestVideos.isNotEmpty) ...[
             SliverToBoxAdapter(
               child: _sectionHeader(
-                  'VIDEO-ARCHIV', Icons.play_circle_outline_rounded),
+                  'Video-Archiv', Icons.play_circle_outline_rounded),
             ),
             SliverToBoxAdapter(child: _buildMediathekRow()),
           ],
           // Featured horizontal row
           if (featured.isNotEmpty) ...[
             SliverToBoxAdapter(
-                child: _sectionHeader('EMPFOHLEN', Icons.auto_awesome)),
+                child: _sectionHeader('Empfohlen', Icons.auto_awesome)),
             SliverToBoxAdapter(child: _buildFeaturedRow(featured)),
             SliverToBoxAdapter(
-                child: _sectionHeader('ALLE EINTRÄGE', Icons.grid_view)),
+                child: _sectionHeader('Alle Einträge', Icons.grid_view)),
           ],
           // Grid
           SliverPadding(
@@ -604,11 +604,11 @@ class _UnifiedKnowledgeTabState extends State<UnifiedKnowledgeTab>
         mainAxisAlignment: MainAxisAlignment.end,
         children: [
           Text(
-            '$bookCount Buecher',
+            '$bookCount Bücher',
             style: TextStyle(
               color: Colors.white.withValues(alpha: 0.5),
               fontSize: 11,
-              letterSpacing: 1.5,
+              letterSpacing: 0,
             ),
           ),
           const SizedBox(width: 10),
@@ -985,7 +985,7 @@ class _UnifiedKnowledgeTabState extends State<UnifiedKnowledgeTab>
         Text(label,
             style: TextStyle(
               fontSize: 10,
-              letterSpacing: 3,
+              letterSpacing: 0,
               color: _primarySoft,
               fontWeight: FontWeight.w700,
             )),

@@ -167,7 +167,7 @@ class _FrequencyAudioPlayerState extends State<FrequencyAudioPlayer>
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text('❌ Fehler beim Abspielen. Bitte erneut versuchen.'),
+            content: Text('Fehler beim Abspielen. Bitte erneut versuchen.'),
             backgroundColor: Colors.red,
           ),
         );
@@ -189,7 +189,7 @@ class _FrequencyAudioPlayerState extends State<FrequencyAudioPlayer>
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content:
-              Text('✅ Frequenz-Session beendet (${widget.frequencyHz} Hz)'),
+              Text('Frequenz-Session beendet (${widget.frequencyHz} Hz)'),
           backgroundColor: Colors.green,
           duration: const Duration(seconds: 3),
         ),

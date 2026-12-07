@@ -40,7 +40,7 @@ const List<_DailySymbol> _kSymbols = <_DailySymbol>[
     '☽',
     'Mond',
     'Intuition und Innenwelt.',
-    'Hoer auf deinen Bauch. Achte auf Traeume.',
+    'Hör auf deinen Bauch. Achte auf Träume.',
   ),
   _DailySymbol(
     '△',
@@ -58,7 +58,7 @@ const List<_DailySymbol> _kSymbols = <_DailySymbol>[
     '✦',
     'Stern',
     'Hoffnung und Orientierung.',
-    'Vertraue dem naechsten richtigen Schritt.',
+    'Vertraue dem nächsten richtigen Schritt.',
   ),
   _DailySymbol(
     '❀',
@@ -69,14 +69,14 @@ const List<_DailySymbol> _kSymbols = <_DailySymbol>[
   _DailySymbol(
     '☯',
     'Yin-Yang',
-    'Polaritaet und Balance.',
+    'Polarität und Balance.',
     'Halte heute beides aus -- Licht und Schatten.',
   ),
   _DailySymbol(
     '♾',
     'Unendlichkeit',
     'Ewiger Fluss.',
-    'Was du gibst, kehrt zurueck. Sei grosszuegig.',
+    'Was du gibst, kehrt zurück. Sei großzügig.',
   ),
   _DailySymbol(
     '⚡',
@@ -399,7 +399,7 @@ class _LichtspracheDecoderScreenState extends State<LichtspracheDecoderScreen>
           ),
           const SizedBox(height: 4),
           const Text(
-            'ein Zeichen fuer dich.',
+            'ein Zeichen für dich.',
             style: TextStyle(
               color: Colors.white,
               fontSize: 16,
@@ -435,7 +435,7 @@ class _LichtspracheDecoderScreenState extends State<LichtspracheDecoderScreen>
           ),
           const SizedBox(height: 18),
           Text(
-            'Fuer heute, $_todayKey',
+            'Für heute, $_todayKey',
             style: TextStyle(
               color: Colors.white.withValues(alpha: 0.45),
               fontSize: 12,

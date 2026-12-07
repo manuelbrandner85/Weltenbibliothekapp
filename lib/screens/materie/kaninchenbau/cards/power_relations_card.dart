@@ -36,11 +36,11 @@ class PowerRelationsCard extends StatelessWidget {
               const Icon(Icons.diversity_3, color: Color(0xFFFF8A65), size: 18),
               const SizedBox(width: 8),
               const Text(
-                'MACHTBEZIEHUNGEN',
+                'Machtbeziehungen',
                 style: TextStyle(
                   color: Colors.white70,
                   fontSize: 11,
-                  letterSpacing: 2,
+                  letterSpacing: 0,
                   fontWeight: FontWeight.bold,
                 ),
               ),

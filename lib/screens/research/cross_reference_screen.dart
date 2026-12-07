@@ -209,7 +209,7 @@ class _CrossReferenceScreenState extends State<CrossReferenceScreen> {
         r.gdeltArticles.length + r.guardianArticles.length,
       ),
       ('archive', 'Archiv', r.timelineEvents.length + r.archiveDocs.length),
-      ('books', 'Buecher', r.openLibraryBooks.length),
+      ('books', 'Bücher', r.openLibraryBooks.length),
     ];
     return Padding(
       padding: const EdgeInsets.only(top: 10),
@@ -287,7 +287,7 @@ class _CrossReferenceScreenState extends State<CrossReferenceScreen> {
               const SizedBox(height: 16),
               const Text(
                 'Cross-Referenz-Suche\nueber Wikidata, Wikipedia, Studien,\n'
-                'arXiv, Nachrichten, Archiv, Buecher -- 12 Quellen parallel.',
+                'arXiv, Nachrichten, Archiv, Bücher -- 12 Quellen parallel.',
                 textAlign: TextAlign.center,
                 style: TextStyle(
                   color: Colors.white60,
@@ -413,7 +413,7 @@ class _CrossReferenceScreenState extends State<CrossReferenceScreen> {
           ),
         if (_includesSection('books') && r.openLibraryBooks.isNotEmpty)
           _section(
-            'Open Library (Buecher)',
+            'Open Library (Bücher)',
             '📕',
             r.openLibraryBooks.length,
             'open-library',

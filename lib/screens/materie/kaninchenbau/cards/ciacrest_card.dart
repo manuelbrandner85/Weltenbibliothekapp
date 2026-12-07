@@ -27,11 +27,11 @@ class CiaCrestCard extends StatelessWidget {
         Row(children: [
           const Icon(Icons.security, color: Color(0xFF79929E), size: 18),
           const SizedBox(width: 8),
-          const Text('CIA-CREST DECLASSIFIED',
+          const Text('CIA-CREST Declassified',
               style: TextStyle(
                   color: Colors.white70,
                   fontSize: 11,
-                  letterSpacing: 2,
+                  letterSpacing: 0,
                   fontWeight: FontWeight.bold)),
           const Spacer(),
           if (items.isNotEmpty)

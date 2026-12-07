@@ -28,11 +28,11 @@ class OpenSecretsCard extends StatelessWidget {
         Row(children: [
           const Icon(Icons.payments, color: _accent, size: 18),
           const SizedBox(width: 8),
-          const Text('US-LOBBYING & SPENDEN',
+          const Text('US-Lobbying & Spenden',
               style: TextStyle(
                   color: Colors.white70,
                   fontSize: 11,
-                  letterSpacing: 2,
+                  letterSpacing: 0,
                   fontWeight: FontWeight.bold)),
           const Spacer(),
           if (items.isNotEmpty)

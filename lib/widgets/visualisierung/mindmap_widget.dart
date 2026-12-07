@@ -330,7 +330,7 @@ class _MindmapWidgetState extends State<MindmapWidget> {
                       ),
                     ),
                     Text(
-                      knoten.kategorie.toUpperCase(),
+                      knoten.kategorie,
                       style: TextStyle(
                         color:
                             knoten.customColor ?? _getKnotenColor(knoten.tiefe),

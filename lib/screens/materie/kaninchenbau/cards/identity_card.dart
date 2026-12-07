@@ -35,11 +35,11 @@ class IdentityCard extends StatelessWidget {
               Icon(Icons.psychology, color: KbDesign.neonRedSoft, size: 18),
               const SizedBox(width: 8),
               Text(
-                'IDENTITÄT',
+                'Identität',
                 style: TextStyle(
                   color: KbDesign.neonRedSoft,
                   fontSize: 11,
-                  letterSpacing: 2,
+                  letterSpacing: 0,
                   fontWeight: FontWeight.bold,
                 ),
               ),

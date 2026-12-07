@@ -180,10 +180,10 @@ class _Network3DViewState extends State<Network3DView>
                   Icon(Icons.threed_rotation,
                       color: KbDesign.neonRedSoft, size: 18),
                   const SizedBox(width: 6),
-                  const Text('3D NETZWERK',
+                  const Text('3D Netzwerk',
                       style: TextStyle(
                         color: Colors.white,
-                        letterSpacing: 2,
+                        letterSpacing: 0,
                         fontWeight: FontWeight.bold,
                         fontSize: 12,
                       )),

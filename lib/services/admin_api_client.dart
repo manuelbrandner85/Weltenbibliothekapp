@@ -64,7 +64,7 @@ class AdminApiException implements Exception {
       case 502:
       case 503:
       case 504:
-        return 'Server-Fehler ($statusCode). Bitte spaeter erneut versuchen.';
+        return 'Server-Fehler ($statusCode). Bitte später erneut versuchen.';
       default:
         if (statusCode == 0) return 'Netzwerkfehler. Internet pruefen.';
         return 'HTTP $statusCode: $bodySnippet';
@@ -355,7 +355,7 @@ class AdminApiClient {
           res = await http.delete(url, headers: headers).timeout(to);
           break;
         default:
-          throw ArgumentError('Method $method nicht unterstuetzt');
+          throw ArgumentError('Method $method nicht unterstützt');
       }
       _record(AdminApiDiagEntry(
         when: DateTime.now(),

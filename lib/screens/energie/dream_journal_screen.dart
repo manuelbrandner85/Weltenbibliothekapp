@@ -416,7 +416,7 @@ class _DreamJournalScreenState extends State<DreamJournalScreen> {
                   ),
                 ),
                 const SizedBox(height: 16),
-                const Text('🌙 Traum erfassen',
+                const Text('Traum erfassen',
                     style: TextStyle(
                         color: Colors.white,
                         fontSize: 18,
@@ -751,12 +751,12 @@ class _JournalSearchScreenState extends State<_JournalSearchScreen> {
                             const Padding(
                               padding: EdgeInsets.fromLTRB(4, 8, 4, 8),
                               child: Text(
-                                '📅 HEUTE VOR …',
+                                'HEUTE VOR …',
                                 style: TextStyle(
                                   color: const Color(0xFF9B78FF),
                                   fontSize: 10,
                                   fontWeight: FontWeight.w700,
-                                  letterSpacing: 1.5,
+                                  letterSpacing: 0,
                                 ),
                               ),
                             ),
@@ -784,12 +784,12 @@ class _JournalSearchScreenState extends State<_JournalSearchScreen> {
                             const Padding(
                               padding: EdgeInsets.fromLTRB(4, 8, 4, 8),
                               child: Text(
-                                '🏷️ TOP TAGS',
+                                'Top Tags',
                                 style: TextStyle(
                                   color: const Color(0xFF9B78FF),
                                   fontSize: 10,
                                   fontWeight: FontWeight.w700,
-                                  letterSpacing: 1.5,
+                                  letterSpacing: 0,
                                 ),
                               ),
                             ),

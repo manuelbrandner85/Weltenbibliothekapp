@@ -215,7 +215,7 @@ class _CinematicBookReaderScreenState extends State<CinematicBookReaderScreen>
       SnackBar(
         content: Text(
           newState
-              ? 'Zu deinen Favoriten hinzugefuegt'
+              ? 'Zu deinen Favoriten hinzugefügt'
               : 'Aus Favoriten entfernt',
         ),
         backgroundColor: _palette.primary.withValues(alpha: 0.9),
@@ -902,7 +902,7 @@ class _CinematicBookReaderScreenState extends State<CinematicBookReaderScreen>
                       style: TextStyle(
                         color: Colors.white.withValues(alpha: 0.4),
                         fontSize: 12,
-                        letterSpacing: 2,
+                        letterSpacing: 0,
                       ),
                     ),
                   ),
@@ -1006,7 +1006,7 @@ class _CinematicBookReaderScreenState extends State<CinematicBookReaderScreen>
                   color: _palette.accent,
                   fontSize: 12,
                   fontWeight: FontWeight.w800,
-                  letterSpacing: 1.2,
+                  letterSpacing: 0,
                 ),
               ),
             ],
@@ -1585,7 +1585,7 @@ class _QuoteCardsOverlayState extends State<_QuoteCardsOverlay> {
                               color: p.accent,
                               fontSize: 13,
                               fontWeight: FontWeight.w700,
-                              letterSpacing: 1.2,
+                              letterSpacing: 0,
                             ),
                             overflow: TextOverflow.ellipsis,
                           ),

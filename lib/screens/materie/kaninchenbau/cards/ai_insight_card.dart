@@ -50,11 +50,11 @@ class AiInsightCard extends StatelessWidget {
               Icon(Icons.auto_awesome, color: KbDesign.goldAccent, size: 16),
               const SizedBox(width: 8),
               Text(
-                'VIRGIL · KI-EINSICHT',
+                'Virgil · KI-Einsicht',
                 style: TextStyle(
                   color: KbDesign.goldAccent,
                   fontSize: 11,
-                  letterSpacing: 2,
+                  letterSpacing: 0,
                   fontWeight: FontWeight.bold,
                 ),
               ),

@@ -46,7 +46,7 @@ class _SearchHistoryScreenState extends State<SearchHistoryScreen> {
           children: [
             Icon(Icons.history, color: Colors.cyan, size: 24),
             SizedBox(width: 8),
-            Text('📜 RECHERCHE-HISTORIE'),
+            Text('Recherche-Historie'),
           ],
         ),
         actions: [
@@ -114,7 +114,7 @@ class _SearchHistoryScreenState extends State<SearchHistoryScreen> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   const Text(
-                    '📊 Statistiken',
+                    'Statistiken',
                     style: TextStyle(
                       color: Colors.white,
                       fontSize: 18,
@@ -257,7 +257,7 @@ class _SearchHistoryScreenState extends State<SearchHistoryScreen> {
     if (mounted) {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
-          content: Text('📜 Eintrag gelöscht'),
+          content: Text('Eintrag gelöscht'),
           duration: Duration(seconds: 2),
         ),
       );
@@ -270,7 +270,7 @@ class _SearchHistoryScreenState extends State<SearchHistoryScreen> {
       builder: (context) => WBAlertDialog(
         backgroundColor: const Color(0xFF1A1A1A),
         title: const Text(
-          '⚠️ Gesamte Historie löschen?',
+          'Gesamte Historie löschen?',
           style: TextStyle(color: Colors.white),
         ),
         content: const Text(
@@ -292,7 +292,7 @@ class _SearchHistoryScreenState extends State<SearchHistoryScreen> {
                 // ignore: use_build_context_synchronously
                 ScaffoldMessenger.of(context).showSnackBar(
                   const SnackBar(
-                    content: Text('🗑️ Historie gelöscht'),
+                    content: Text('Historie gelöscht'),
                     duration: Duration(seconds: 2),
                   ),
                 );

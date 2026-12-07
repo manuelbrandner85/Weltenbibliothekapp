@@ -81,7 +81,7 @@ class _NatalChartToolScreenState extends State<NatalChartToolScreen>
         ),
         backgroundColor: Colors.transparent,
         title: const Text(
-          '♓ Geburtshoroskop',
+          'Geburtshoroskop',
           style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
         ),
         iconTheme: const IconThemeData(color: Colors.white),
@@ -1536,11 +1536,11 @@ class _TransitTodayTab extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 const Text(
-                  '🌌 PLANETEN-TRANSITE HEUTE',
+                  'Planeten-Transite heute',
                   style: TextStyle(
                     color: Colors.white70,
                     fontSize: 11,
-                    letterSpacing: 2,
+                    letterSpacing: 0,
                     fontWeight: FontWeight.bold,
                   ),
                 ),

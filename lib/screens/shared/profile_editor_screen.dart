@@ -387,7 +387,7 @@ class _ProfileEditorScreenState extends ConsumerState<ProfileEditorScreen> {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content:
-                Text('❌ Fehler beim Laden des Bildes. Bitte erneut versuchen.'),
+                Text('Fehler beim Laden des Bildes. Bitte erneut versuchen.'),
             backgroundColor: Colors.red,
           ),
         );
@@ -421,7 +421,7 @@ class _ProfileEditorScreenState extends ConsumerState<ProfileEditorScreen> {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(
-            content: Text('✅ Profilbild hochgeladen!'),
+            content: Text('Profilbild hochgeladen!'),
             backgroundColor: Colors.green,
           ),
         );
@@ -432,7 +432,7 @@ class _ProfileEditorScreenState extends ConsumerState<ProfileEditorScreen> {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text(
-                '❌ Upload fehlgeschlagen: ${wbErrorText(e)}\n💡 Bild wird lokal gespeichert'),
+                'Upload fehlgeschlagen: ${wbErrorText(e)}\n💡 Bild wird lokal gespeichert'),
             backgroundColor: Colors.orange,
             duration: const Duration(seconds: 4),
           ),
@@ -618,7 +618,7 @@ class _ProfileEditorScreenState extends ConsumerState<ProfileEditorScreen> {
           MediaQuery.of(ctx).viewInsets.bottom + 20,
         ),
         child: Column(mainAxisSize: MainAxisSize.min, children: [
-          const Text('📝 Username-Antrag stellen',
+          const Text('Username-Antrag stellen',
               style: TextStyle(
                   color: Colors.white,
                   fontSize: 20,
@@ -627,7 +627,7 @@ class _ProfileEditorScreenState extends ConsumerState<ProfileEditorScreen> {
           Text(
             'Aktuell: @$_originalUsername\n\n'
             'Username ist nach erstmaliger Anlage gesperrt. '
-            'Ein Admin entscheidet ueber deinen Wunschnamen.',
+            'Ein Admin entscheidet über deinen Wunschnamen.',
             style: TextStyle(
                 color: Colors.white.withValues(alpha: 0.7),
                 fontSize: 13,
@@ -655,7 +655,7 @@ class _ProfileEditorScreenState extends ConsumerState<ProfileEditorScreen> {
             maxLength: 500,
             style: const TextStyle(color: Colors.white),
             decoration: InputDecoration(
-              labelText: 'Begruendung (optional)',
+              labelText: 'Begründung (optional)',
               labelStyle: const TextStyle(color: Colors.white70),
               filled: true,
               fillColor: Colors.white.withValues(alpha: 0.05),
@@ -677,7 +677,7 @@ class _ProfileEditorScreenState extends ConsumerState<ProfileEditorScreen> {
               child: ElevatedButton.icon(
                 onPressed: () => Navigator.pop(ctx, true),
                 icon: const Icon(Icons.send, size: 16),
-                label: const Text('ANTRAG SENDEN'),
+                label: const Text('Antrag senden'),
                 style: ElevatedButton.styleFrom(
                   backgroundColor: const Color(0xFF7C4DFF),
                   foregroundColor: Colors.white,
@@ -781,7 +781,7 @@ class _ProfileEditorScreenState extends ConsumerState<ProfileEditorScreen> {
         });
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text('❌ ${result.message}'),
+            content: Text('${result.message}'),
             backgroundColor: Colors.red,
             duration: const Duration(seconds: 3),
           ),
@@ -795,7 +795,7 @@ class _ProfileEditorScreenState extends ConsumerState<ProfileEditorScreen> {
         });
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text('⚠️ ${result.message}'),
+            content: Text('${result.message}'),
             backgroundColor: Colors.orange,
           ),
         );
@@ -898,7 +898,7 @@ class _ProfileEditorScreenState extends ConsumerState<ProfileEditorScreen> {
           if (mounted) {
             ScaffoldMessenger.of(context).showSnackBar(
               const SnackBar(
-                content: Text('⚠️ Bitte wähle ein Geburtsdatum'),
+                content: Text('Bitte wähle ein Geburtsdatum'),
                 backgroundColor: Colors.orange,
               ),
             );
@@ -1106,7 +1106,7 @@ class _ProfileEditorScreenState extends ConsumerState<ProfileEditorScreen> {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content:
-                Text('❌ Etwas ist schiefgelaufen. Bitte erneut versuchen.'),
+                Text('Etwas ist schiefgelaufen. Bitte erneut versuchen.'),
             backgroundColor: Colors.red,
           ),
         );
@@ -1411,7 +1411,7 @@ class _ProfileEditorScreenState extends ConsumerState<ProfileEditorScreen> {
                             controller: _usernameController,
                             decoration: InputDecoration(
                               labelText: _userIsRootAdmin
-                                  ? 'Benutzername (Root-Admin: direkt aenderbar)'
+                                  ? 'Benutzername (Root-Admin: direkt änderbar)'
                                   : 'Benutzername (Chat-Name)',
                               hintText: 'Dein Chat-Name',
                               prefixIcon: const Icon(Icons.person),
@@ -1651,7 +1651,7 @@ class _ProfileEditorScreenState extends ConsumerState<ProfileEditorScreen> {
                               subtitle: const Padding(
                                 padding: EdgeInsets.only(top: 2),
                                 child: Text(
-                                  'Falls sich dein Name seit Geburt geaendert hat',
+                                  'Falls sich dein Name seit Geburt geändert hat',
                                   style: TextStyle(fontSize: 11),
                                 ),
                               ),
@@ -1662,8 +1662,8 @@ class _ProfileEditorScreenState extends ConsumerState<ProfileEditorScreen> {
                                   padding: EdgeInsets.symmetric(
                                       horizontal: 4, vertical: 8),
                                   child: Text(
-                                    'Trage hier deinen vollstaendigen Geburtsnamen ein '
-                                    '(Heirat, Adoption etc.). Wir nutzen ihn fuer die '
+                                    'Trage hier deinen vollständigen Geburtsnamen ein '
+                                    '(Heirat, Adoption etc.). Wir nutzen ihn für die '
                                     'Vergleichskarte im Numerologie-Screen.',
                                     style: TextStyle(fontSize: 11, height: 1.4),
                                   ),
@@ -1706,7 +1706,7 @@ class _ProfileEditorScreenState extends ConsumerState<ProfileEditorScreen> {
                                   controller: _birthLastNameController,
                                   decoration: InputDecoration(
                                     labelText: 'Geburts-Nachname',
-                                    hintText: 'z.B. Maedchenname',
+                                    hintText: 'z.B. Mädchenname',
                                     prefixIcon:
                                         const Icon(Icons.account_tree_outlined),
                                     border: WBInsetBorder(
@@ -1839,7 +1839,7 @@ class _ProfileEditorScreenState extends ConsumerState<ProfileEditorScreen> {
                               padding:
                                   const EdgeInsets.symmetric(horizontal: 12),
                               child: Text(
-                                '✓ Koordinaten: ${_birthLatitude!.toStringAsFixed(4)}°, ${_birthLongitude!.toStringAsFixed(4)}°'
+                                'Koordinaten: ${_birthLatitude!.toStringAsFixed(4)}°, ${_birthLongitude!.toStringAsFixed(4)}°'
                                 '${_timezoneOffsetHours != null ? "  ·  TZ ${TimezoneHelper.formatOffset(_timezoneOffsetHours!)}" : ""}',
                                 style: TextStyle(
                                   color: const Color(0xFF7C4DFF)
@@ -1923,7 +1923,7 @@ class _ProfileEditorScreenState extends ConsumerState<ProfileEditorScreen> {
                                   value: 'diverse', child: Text('Divers')),
                               DropdownMenuItem(
                                   value: 'prefer_not_say',
-                                  child: Text('Moechte ich nicht angeben')),
+                                  child: Text('Möchte ich nicht angeben')),
                             ],
                             onChanged: (v) => setState(() {
                               _gender = v;

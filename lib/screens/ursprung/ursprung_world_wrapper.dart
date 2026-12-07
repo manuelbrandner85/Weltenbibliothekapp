@@ -74,7 +74,7 @@ class _UrsprungWorldWrapperState extends State<UrsprungWorldWrapper> {
         backgroundColor: const Color(0xFF090705),
         appBar: WBGlassAppBar(
           world: WBWorld.ursprung,
-          title: 'URSPRUNG',
+          title: 'Ursprung',
           leading: IconButton(
             tooltip: 'Zurück',
             icon: const Icon(Icons.arrow_back, color: Color(0xFF00D4AA)),

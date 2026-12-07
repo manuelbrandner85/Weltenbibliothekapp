@@ -32,7 +32,7 @@ class _OnboardingEnhancedScreenState extends State<OnboardingEnhancedScreen>
   final List<OnboardingPageData> _pages = [
     // ✅ INTRO-TUTORIAL: 4 Seiten (ENERGIE, MATERIE, Features, Portal)
     OnboardingPageData(
-      title: '🟣 ENERGIE - Die spirituelle Dimension',
+      title: 'ENERGIE - Die spirituelle Dimension',
       description: 'Spirit · Bewusstsein · Archetypen · Symbolik\n\n'
           'Entdecke die energetische Ebene des Seins.',
       icon: Icons.self_improvement,
@@ -44,7 +44,7 @@ class _OnboardingEnhancedScreenState extends State<OnboardingEnhancedScreen>
       gradient: [const Color(0xFF9B51E0), const Color(0xFF4A148C)],
     ),
     OnboardingPageData(
-      title: '🔵 MATERIE - Die physische Welt',
+      title: 'MATERIE - Die physische Welt',
       description: 'Forschung · Fakten · Geopolitik · Systeme\n\n'
           'Erforsche die materielle Realität mit wissenschaftlichen Methoden.',
       icon: Icons.public,
@@ -56,7 +56,7 @@ class _OnboardingEnhancedScreenState extends State<OnboardingEnhancedScreen>
       gradient: [const Color(0xFF2196F3), const Color(0xFF0D47A1)],
     ),
     OnboardingPageData(
-      title: '✨ Interaktive Features!',
+      title: 'Interaktive Features!',
       description: 'Entdecke die versteckten Features:',
       icon: Icons.touch_app,
       features: [
@@ -69,7 +69,7 @@ class _OnboardingEnhancedScreenState extends State<OnboardingEnhancedScreen>
       gradient: [const Color(0xFF00E5FF), const Color(0xFF006064)],
     ),
     OnboardingPageData(
-      title: '🌀 Das Portal zwischen den Welten',
+      title: 'Das Portal zwischen den Welten',
       description: 'Dieses mystische Portal verbindet zwei Realitäten.\n\n'
           'Es dreht sich kontinuierlich und zieht dich in seine Tiefen.',
       icon: Icons.auto_awesome,

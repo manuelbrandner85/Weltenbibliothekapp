@@ -282,7 +282,7 @@ class _KarteWidgetState extends State<KarteWidget> {
                   final isSelected = _filterTyp == typ;
                   return FilterChip(
                     label: Text(
-                      typ.toUpperCase(),
+                      typ,
                       style: TextStyle(
                         color: isSelected ? Colors.black : Colors.white70,
                         fontSize: 11,
@@ -404,7 +404,7 @@ class _KarteWidgetState extends State<KarteWidget> {
                       ),
                     ),
                     Text(
-                      standort.typ.toUpperCase(),
+                      standort.typ,
                       style: TextStyle(
                         color: _getTypColor(standort.typ),
                         fontSize: 12,

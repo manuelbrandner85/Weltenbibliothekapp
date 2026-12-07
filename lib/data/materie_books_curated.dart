@@ -22,50 +22,50 @@ final List<KnowledgeEntry> materieBooksCurated = [
     fullContent: '''
 # 1984
 
-> _Die Mutter aller Dystopien - warum Orwells Albtraum heute Realitaet ist._
+> _Die Mutter aller Dystopien - warum Orwells Albtraum heute Realität ist._
 
 **George Orwell - 1949 - Roman/Geopolitik - ~330 Seiten**
 
-## Warum dieses Buch dein Weltbild veraendert
+## Warum dieses Buch dein Weltbild verändert
 
 Du denkst, du hast "1984" verstanden, weil du den Begriff "Big Brother" kennst.
 Du irrst. Orwell hat 1948, mit Tuberkulose im Sterbebett, kein Sci-Fi-Buch
 geschrieben - er hat eine Operationsanleitung diagnostiziert. Wenn du heute
-liest, wie Winston Smith im Ministerium fuer Wahrheit Vergangenheit umschreibt,
-denkst du an Wikipedia-Edits, geloeschte Tweets, Faktenchecker, die gestern
+liest, wie Winston Smith im Ministerium für Wahrheit Vergangenheit umschreibt,
+denkst du an Wikipedia-Edits, gelöschte Tweets, Faktenchecker, die gestern
 noch "Verschwörungstheorie" sagten und heute "war schon immer so bekannt".
 
 Das Buch packt dich an drei Punkten gleichzeitig: Sprache, Wahrheit, Liebe.
 Newspeak ist nicht Satire - es ist die Beobachtung, dass ein Volk, dem die
-Worte fehlen, auch die Gedanken fehlen. "Doppeldenk" - die Faehigkeit, zwei
+Worte fehlen, auch die Gedanken fehlen. "Doppeldenk" - die Fähigkeit, zwei
 sich widersprechende Wahrheiten gleichzeitig zu akzeptieren - ist heute
-Voraussetzung fuer das Verstehen jeder Nachrichtensendung.
+Voraussetzung für das Verstehen jeder Nachrichtensendung.
 
 Der zentrale Aha-Moment kommt nicht im Folter-Keller (Zimmer 101), sondern
-viel frueher: als Winston erkennt, dass die Partei nicht die Macht WILL, um
-das Volk zu schuetzen - sondern die Macht IST der Zweck. "Wenn du ein Bild
+viel früher: als Winston erkennt, dass die Partei nicht die Macht WILL, um
+das Volk zu schützen - sondern die Macht IST der Zweck. "Wenn du ein Bild
 von der Zukunft willst, stell dir einen Stiefel vor, der auf ein menschliches
-Gesicht tritt - fuer immer." Das ist nicht Polemik, das ist Anatomie.
+Gesicht tritt - für immer." Das ist nicht Polemik, das ist Anatomie.
 
 Nach dem Lesen siehst du jede Werbekampagne, jeden Hashtag-Sturm, jede
 "alternativlose" politische Entscheidung mit anderen Augen. Du erkennst die
-Drei-Saeulen jeder totalitaeren Struktur: Krieg (innen wie aussen),
+Drei-Säulen jeder totalitären Struktur: Krieg (innen wie aussen),
 Verschleierung (von Statistik bis Geschichte) und Liebe-zur-Macht (verkleidet
 als Liebe-zum-Volk). Orwell hat dir die Schablone gegeben - du erkennst das
-Muster jetzt ueberall.
+Muster jetzt überall.
 
 Heute relevanter denn je: Smartphones sind Tele-Schirme, Algorithmen sind
 Gedankenpolizei, "Cancel Culture" ist Vaporisation, Krieg gegen Eurasien
 heisst nur anders. Wer dieses Buch nicht gelesen hat, ist nicht gewappnet.
 
-## Schluessel-Kapitel
+## Schlüssel-Kapitel
 
 1. **Winstons Tagebuch**: Der Akt des Schreibens als letzte Rebellion.
-2. **Newspeak-Anhang**: Sprache als Gefaengnis - das versteckte Manifest.
+2. **Newspeak-Anhang**: Sprache als Gefängnis - das versteckte Manifest.
 3. **Goldsteins Buch**: Die Theorie hinter dem System (Krieg = Frieden).
 4. **Begegnung mit Julia**: Sex als politische Sabotage.
-5. **O'Briens Verrat**: Die Faulheit, einer Autoritaet zu vertrauen.
-6. **Zimmer 101**: Die persoenliche Hoelle als Werkzeug der Macht.
+5. **O'Briens Verrat**: Die Faulheit, einer Autorität zu vertrauen.
+6. **Zimmer 101**: Die persönliche Hölle als Werkzeug der Macht.
 7. **Das letzte Bekenntnis**: "Er liebte den Großen Bruder" - die totale Kapitulation.
 
 ## Zitate die kleben bleiben
@@ -80,54 +80,54 @@ heisst nur anders. Wer dieses Buch nicht gelesen hat, ist nicht gewappnet.
 
 ## Lies danach
 
-- **Schoene neue Welt** (Aldous Huxley) - die andere Seite der Dystopie: Kontrolle durch Lust statt Schmerz.
+- **Schöne neue Welt** (Aldous Huxley) - die andere Seite der Dystopie: Kontrolle durch Lust statt Schmerz.
 - **Wir** (Jewgenij Samjatin) - das russische Original, das Orwell inspirierte.
-- **Bekenntnisse eines Economic Hitman** (John Perkins) - die reale Mechanik moderner Machtausuebung.
+- **Bekenntnisse eines Economic Hitman** (John Perkins) - die reale Mechanik moderner Machtausübung.
 
 ## Praktisches
 
 - **Schwierigkeit**: Mittel
 - **Lesezeit**: ca. 8-10 Stunden
 - **Bestes Zeitfenster**: Abends in mehreren Sessions - das Buch braucht Verdauung.
-- **Verfuegbar als**: Print, eBook, Hoerbuch (mehrere deutsche Uebersetzungen verfuegbar)
+- **Verfügbar als**: Print, eBook, Hörbuch (mehrere deutsche Übersetzungen verfügbar)
 
-## Kapitel-fuer-Kapitel Analyse
+## Kapitel-für-Kapitel Analyse
 
 ### Teil 1: Die Welt von Ozeanien
-Orwell baut die Welt mit ungeheurer oekonomischer Praezision. Wir folgen Winston Smith durch ein London, in dem jede Wand einen Tele-Schirm hat, jede Strasse ein Parteiplakat traegt, jede Stunde Hassminuten gegen Goldstein. Die zentrale Idee dieses Teils: Konditionierung beginnt vor dem Denken. Bevor Winston etwas denken darf, hat Sprache, Architektur und Tonfall des Alltags ihm bereits gesagt, was zu denken erlaubt ist. Die staerkste Szene: Winston kauft heimlich ein leeres Tagebuch und kann minutenlang nicht schreiben, weil er vergessen hat, wie eigene Gedanken aussehen. Schwaeche: Orwells Frauenbild bleibt holzschnittartig - Julia ist mehr Symbol als Charakter.
+Orwell baut die Welt mit ungeheurer ökonomischer Präzision. Wir folgen Winston Smith durch ein London, in dem jede Wand einen Tele-Schirm hat, jede Strasse ein Parteiplakat trägt, jede Stunde Hassminuten gegen Goldstein. Die zentrale Idee dieses Teils: Konditionierung beginnt vor dem Denken. Bevor Winston etwas denken darf, hat Sprache, Architektur und Tonfall des Alltags ihm bereits gesagt, was zu denken erlaubt ist. Die stärkste Szene: Winston kauft heimlich ein leeres Tagebuch und kann minutenlang nicht schreiben, weil er vergessen hat, wie eigene Gedanken aussehen. Schwäche: Orwells Frauenbild bleibt holzschnittartig - Julia ist mehr Symbol als Charakter.
 
 ### Teil 2: Die Liebe und die Rebellion
-Winston und Julia finden zueinander, treffen O'Brien, glauben an die Bruderschaft. Orwell zeichnet hier Hoffnung als die letzte Falle: Jeder Akt der Auflehnung wird vom System antizipiert und kanalisiert. Die zentrale Idee: Wer rebelliert, identifiziert sich. Die Szene mit dem Glasbeschwerer (Winston kauft ein Stueck altes Glas mit eingeschlossener Koralle, Symbol einer Welt vor der Partei) ist der einzige Moment echter Schoenheit im Buch und gleichzeitig die Falle. Schwaeche: Goldsteins eingeschobenes Buch wirkt als langer Theorie-Block; viele Leser ueberspringen es - dabei ist es das eigentliche Manifest.
+Winston und Julia finden zueinander, treffen O'Brien, glauben an die Bruderschaft. Orwell zeichnet hier Hoffnung als die letzte Falle: Jeder Akt der Auflehnung wird vom System antizipiert und kanalisiert. Die zentrale Idee: Wer rebelliert, identifiziert sich. Die Szene mit dem Glasbeschwerer (Winston kauft ein Stück altes Glas mit eingeschlossener Koralle, Symbol einer Welt vor der Partei) ist der einzige Moment echter Schönheit im Buch und gleichzeitig die Falle. Schwäche: Goldsteins eingeschobenes Buch wirkt als langer Theorie-Block; viele Leser überspringen es - dabei ist es das eigentliche Manifest.
 
 ### Teil 3: Liebe Ministerium und Zimmer 101
-Folter, Bruch, Wiederherstellung. O'Brien arbeitet nicht mit Schmerz, sondern mit Logik: Er ueberzeugt Winston, dass zwei plus zwei wirklich fuenf ist, wenn die Partei es so wuenscht. Zentrale Idee: Macht ist nicht Mittel, sondern Selbstzweck. Die Anekdote des Stiefels-fuer-immer auf dem Gesicht ist keine Drohung, sondern Definition. Wer das Buch nur ein Mal liest, denkt: Dystopie. Wer es zweimal liest, denkt: Phaenomenologie der Macht.
+Folter, Bruch, Wiederherstellung. O'Brien arbeitet nicht mit Schmerz, sondern mit Logik: Er überzeugt Winston, dass zwei plus zwei wirklich fünf ist, wenn die Partei es so wünscht. Zentrale Idee: Macht ist nicht Mittel, sondern Selbstzweck. Die Anekdote des Stiefels-für-immer auf dem Gesicht ist keine Drohung, sondern Definition. Wer das Buch nur ein Mal liest, denkt: Dystopie. Wer es zweimal liest, denkt: Phänomenologie der Macht.
 
 ### Anhang: Die Prinzipien des Newspeak
-Oft uebersehen, in Wahrheit der dichteste Text Orwells. Hier erklaert er, warum die Reduktion des Wortschatzes von 30000 auf 6000 Worte das Ziel ist: Worte ohne Synonyme, ohne Nuancen, ohne Geschichte. Schwaeche: Orwell unterschaetzt die Faehigkeit von Sprache, neue Bedeutungen aus alten Stuempfen zu zuechten - heutige Internet-Slangs zeigen das.
+Oft übersehen, in Wahrheit der dichteste Text Orwells. Hier erklärt er, warum die Reduktion des Wortschatzes von 30000 auf 6000 Worte das Ziel ist: Worte ohne Synonyme, ohne Nuancen, ohne Geschichte. Schwäche: Orwell unterschätzt die Fähigkeit von Sprache, neue Bedeutungen aus alten Stümpfen zu züchten - heutige Internet-Slangs zeigen das.
 
 ## Wer war George Orwell? - Biographischer Kontext
 
-Eric Arthur Blair (1903-1950), unter dem Pseudonym George Orwell bekannt, war britischer Kolonialpolizist in Burma (1922-27), Tellerwaescher in Paris, Tramp in London, spaeter Spanienkrieger auf seiten der trotzkistischen POUM gegen Franco. Diese Biographie ist der Schluessel zu seinem Werk: Orwell schrieb nicht aus Theorie, sondern aus Verwundung. In Spanien wurde er von einem faschistischen Scharfschuetzen in den Hals getroffen - und gleichzeitig von der stalinistischen Geheimpolizei der eigenen Seite gejagt, weil POUM gesaeubert werden sollte. Diese doppelte Erfahrung - dass auch die "richtige" Seite luegt und mordet - praegte alles, was er danach schrieb.
+Eric Arthur Blair (1903-1950), unter dem Pseudonym George Orwell bekannt, war britischer Kolonialpolizist in Burma (1922-27), Tellerwäscher in Paris, Tramp in London, später Spanienkrieger auf seiten der trotzkistischen POUM gegen Franco. Diese Biographie ist der Schlüssel zu seinem Werk: Orwell schrieb nicht aus Theorie, sondern aus Verwundung. In Spanien wurde er von einem faschistischen Scharfschützen in den Hals getroffen - und gleichzeitig von der stalinistischen Geheimpolizei der eigenen Seite gejagt, weil POUM gesäubert werden sollte. Diese doppelte Erfahrung - dass auch die "richtige" Seite lügt und mordet - prägte alles, was er danach schrieb.
 
-Vor 1984 erschien Homage to Catalonia (1938, sein Spanienbericht, lange totgeschwiegen), The Road to Wigan Pier (1937, Sozialreportage), Animal Farm (1945, die Stalin-Allegorie als Tierfabel). 1984 begann er auf der schottischen Insel Jura zu schreiben, schwer tuberkulosekrank, oft nur mit einer Hand auf der Schreibmaschine. Er starb am 21. Januar 1950, drei Monate nach Erscheinen des Buches, mit 46 Jahren - bevor er sehen konnte, dass er zum meistzitierten politischen Autor des 20. Jahrhunderts werden wuerde.
+Vor 1984 erschien Homage to Catalonia (1938, sein Spanienbericht, lange totgeschwiegen), The Road to Wigan Pier (1937, Sozialreportage), Animal Farm (1945, die Stalin-Allegorie als Tierfabel). 1984 begann er auf der schottischen Insel Jura zu schreiben, schwer tuberkulosekrank, oft nur mit einer Hand auf der Schreibmaschine. Er starb am 21. Januar 1950, drei Monate nach Erscheinen des Buches, mit 46 Jahren - bevor er sehen konnte, dass er zum meistzitierten politischen Autor des 20. Jahrhunderts werden würde.
 
-## Kritische Wuerdigung
+## Kritische Würdigung
 
-Unbestrittene Staerken: Sprachgewalt (Newspeak ist heute Linguistik-Lehrbuch), Klarheit der Diagnose, prophetische Kraft. Kein Buch hat das Vokabular politischer Analyse so gepraegt - Big Brother, Doppeldenk, Memory Hole, Thought Police sind Allgemeinplatz. Kritik in der Wissenschafts-Community: Orwells totalitarismustheoretische Annahme einer monolithischen Macht-Zentrale ueberzeichnet; die DDR, Nordkorea oder das maoistische China waren chaotischer, faktioneller, weniger effizient als Ozeanien. Hannah Arendt (Elemente und Urspruenge totaler Herrschaft, 1951) bietet die wissenschaftlichere Version derselben Frage.
+Unbestrittene Stärken: Sprachgewalt (Newspeak ist heute Linguistik-Lehrbuch), Klarheit der Diagnose, prophetische Kraft. Kein Buch hat das Vokabular politischer Analyse so geprägt - Big Brother, Doppeldenk, Memory Hole, Thought Police sind Allgemeinplatz. Kritik in der Wissenschafts-Community: Orwells totalitarismustheoretische Annahme einer monolithischen Macht-Zentrale überzeichnet; die DDR, Nordkorea oder das maoistische China waren chaotischer, faktioneller, weniger effizient als Ozeanien. Hannah Arendt (Elemente und Ursprünge totaler Herrschaft, 1951) bietet die wissenschaftlichere Version derselben Frage.
 
-Faktische Schwaechen: Die Annahme eines stabilen Drei-Mass-Welt-Systems (Ozeanien, Eurasien, Ostasien) ist nicht so eingetreten - die Globalisierung loeste die Bloecke auf. Die Sex-als-Rebellion-These wirkt heute naiv: Die "sexuelle Befreiung" wurde laengst kommerzialisiert und zum Kontrollinstrument umgebaut, was eher Huxley vorhersah. Was sich bestaetigt hat: Sprachpolitik, Geschichtsrevision, permanente Kriegsrhetorik, Zwei-Minuten-Hass im algorithmischen Format. 1984 ist nicht so eingetreten wie geschrieben, aber genauer als Orwell selbst es geahnt haben kann.
+Faktische Schwächen: Die Annahme eines stabilen Drei-Mass-Welt-Systems (Ozeanien, Eurasien, Ostasien) ist nicht so eingetreten - die Globalisierung löste die Blöcke auf. Die Sex-als-Rebellion-These wirkt heute naiv: Die "sexuelle Befreiung" wurde längst kommerzialisiert und zum Kontrollinstrument umgebaut, was eher Huxley vorhersah. Was sich bestätigt hat: Sprachpolitik, Geschichtsrevision, permanente Kriegsrhetorik, Zwei-Minuten-Hass im algorithmischen Format. 1984 ist nicht so eingetreten wie geschrieben, aber genauer als Orwell selbst es geahnt haben kann.
 
-## Aktualitaetsbezug 2026
+## Aktualitätsbezug 2026
 
-Smartphones haben die Tele-Schirme uebertroffen - sie sind freiwillig, tragbar, immer eingeschaltet und horchen auch dann, wenn niemand bewusst befiehlt. Cancel Culture entspricht Vaporisation in beschleunigter Form: Personen werden aus dem Diskurs geloescht, ihre frueheren Tweets archiviert und als Beweise gegen sie verwendet. Die Faktencheck-Industrie operiert wie das Ministerium fuer Wahrheit - sie korrigiert nicht nur, sie definiert rueckwirkend, was schon immer wahr war. Die Pandemie 2020-23 lieferte Echtzeitanschauung: Empfehlungen, die im April Verschwoerung waren, wurden im November Standard. Krieg in der Ukraine, Krieg in Gaza, Krieg gegen den Terror - der Dauerkriegszustand legitimiert dauerhafte Notstandsmassnahmen, exakt wie Goldsteins Buch es vorhersagt. Was Orwell nicht ahnte: dass die Kontrolle nicht von einem Innenministerium kommt, sondern von Plattform-Algorithmen, die niemand entworfen hat zu zensieren, aber genau das tun.
+Smartphones haben die Tele-Schirme übertroffen - sie sind freiwillig, tragbar, immer eingeschaltet und horchen auch dann, wenn niemand bewusst befiehlt. Cancel Culture entspricht Vaporisation in beschleunigter Form: Personen werden aus dem Diskurs gelöscht, ihre früheren Tweets archiviert und als Beweise gegen sie verwendet. Die Faktencheck-Industrie operiert wie das Ministerium für Wahrheit - sie korrigiert nicht nur, sie definiert rückwirkend, was schon immer wahr war. Die Pandemie 2020-23 lieferte Echtzeitanschauung: Empfehlungen, die im April Verschwörung waren, wurden im November Standard. Krieg in der Ukraine, Krieg in Gaza, Krieg gegen den Terror - der Dauerkriegszustand legitimiert dauerhafte Notstandsmassnahmen, exakt wie Goldsteins Buch es vorhersagt. Was Orwell nicht ahnte: dass die Kontrolle nicht von einem Innenministerium kommt, sondern von Plattform-Algorithmen, die niemand entworfen hat zu zensieren, aber genau das tun.
 
-## Vergleichsbuecher in der Bibliothek
+## Vergleichsbücher in der Bibliothek
 
-- **Schoene neue Welt** (Huxley, materie_003) - die sanfte Variante: Kontrolle durch Lust statt Schmerz, beide Buecher zusammen ergeben das vollstaendige Bild.
-- **Bekenntnisse eines Economic Hitman** (Perkins, materie_002) - Orwell in real: wie weiche Macht ganze Laender unterwirft, ohne Stiefel im Gesicht.
+- **Schöne neue Welt** (Huxley, materie_003) - die sanfte Variante: Kontrolle durch Lust statt Schmerz, beide Bücher zusammen ergeben das vollständige Bild.
+- **Bekenntnisse eines Economic Hitman** (Perkins, materie_002) - Orwell in real: wie weiche Macht ganze Länder unterwirft, ohne Stiefel im Gesicht.
 - **Tragedy and Hope** (Quigley, materie_004) - die Soziologie der Eliten, die Orwell intuitiv beschrieb.
-- **Operation Mockingbird** (Bernstein, materie_013) - das Ministerium fuer Wahrheit als reales CIA-Medien-Programm.
-- **Wendepunkte des Lebens** (Ursprung-Welt) - waehrend Orwell die aeussere Dystopie zeichnet, fragt dieses Werk nach innerer Souveraenitaet als Gegengewicht.
+- **Operation Mockingbird** (Bernstein, materie_013) - das Ministerium für Wahrheit als reales CIA-Medien-Programm.
+- **Wendepunkte des Lebens** (Ursprung-Welt) - während Orwell die äußere Dystopie zeichnet, fragt dieses Werk nach innerer Souveränität als Gegengewicht.
 ''',
     category: 'Geopolitik',
     type: 'book',
@@ -161,39 +161,39 @@ Smartphones haben die Tele-Schirme uebertroffen - sie sind freiwillig, tragbar, 
     fullContent: '''
 # Bekenntnisse eines Economic Hitman
 
-> _Wie die USA ganze Laender mit Krediten in die Knie zwingt - aus erster Hand._
+> _Wie die USA ganze Länder mit Krediten in die Knie zwingt - aus erster Hand._
 
 **John Perkins - 2004 - Geopolitik/Wirtschaft - ~280 Seiten**
 
-## Warum dieses Buch dein Weltbild veraendert
+## Warum dieses Buch dein Weltbild verändert
 
-Perkins war kein Journalist, kein Aktivist, kein Verschwoerungstheoretiker.
-Er war zehn Jahre lang Chefoekonom bei der Beratungsfirma Chas. T. Main -
-und sein Job war es, Praesidenten von Entwicklungslaendern Kredite anzudrehen,
-die diese nie zurueckzahlen koennen. Genau das war der Plan.
+Perkins war kein Journalist, kein Aktivist, kein Verschwörungstheoretiker.
+Er war zehn Jahre lang Chefökonom bei der Beratungsfirma Chas. T. Main -
+und sein Job war es, Präsidenten von Entwicklungsländern Kredite anzudrehen,
+die diese nie zurückzahlen können. Genau das war der Plan.
 
-Das System funktioniert so: Die Weltbank oder USAID gewaehrt einem Land
-(Ecuador, Indonesien, Panama) einen Milliardenkredit fuer Infrastruktur -
-Staudaemme, Stromnetze, Autobahnen. Die Auftraege gehen an US-Konzerne
-(Bechtel, Halliburton, Stone & Webster). Das Geld verlaesst die USA nie
+Das System funktioniert so: Die Weltbank oder USAID gewährt einem Land
+(Ecuador, Indonesien, Panama) einen Milliardenkredit für Infrastruktur -
+Staudämme, Stromnetze, Autobahnen. Die Aufträge gehen an US-Konzerne
+(Bechtel, Halliburton, Stone & Webster). Das Geld verlässt die USA nie
 wirklich. Das Land sitzt auf einem unbezahlbaren Schuldenberg. Dann kommt
-der zweite Schritt: "Wir streichen euch die Zinsen, wenn ihr eure Oelfelder
-privatisiert, gegen Kuba stimmt, einen US-Stuetzpunkt zulasst..."
+der zweite Schritt: "Wir streichen euch die Zinsen, wenn ihr eure Ölfelder
+privatisiert, gegen Kuba stimmt, einen US-Stützpunkt zulasst..."
 
 Perkins liefert Namen, Daten, Sitzungsprotokolle. Er beschreibt, wie er
-prognostische BIP-Wachstumsraten faelschte, damit die Kredite ueberhaupt
+prognostische BIP-Wachstumsraten faelschte, damit die Kredite überhaupt
 durch die Gremien gingen. Er nennt die "Schakale" - die zweite Stufe, wenn
-ein Praesident nicht mitspielt: Omar Torrijos (Panama), Jaime Roldos
-(Ecuador) - beide starben 1981 binnen weniger Monate bei Flugzeugabstuerzen.
+ein Präsident nicht mitspielt: Omar Torrijos (Panama), Jaime Roldos
+(Ecuador) - beide starben 1981 binnen weniger Monate bei Flugzeugabstürzen.
 
 Der Aha-Moment: Du erkennst, dass "Entwicklungshilfe" und "Schuldenkrise"
 nicht Zufaelle des Marktes sind, sondern Werkzeuge eines bewussten Designs.
 Die "unsichtbare Hand" hat einen Namen - und der hat einen Schreibtisch in
 Washington.
 
-Nach dem Lesen verstehst du Lateinamerika, Afrika und Suedasien anders.
-Du verstehst, warum demokratisch gewaehlte Reformer (Allende, Mossadeq,
-Lumumba) sterben und Diktatoren ueberleben. Du verstehst, was hinter "IMF
+Nach dem Lesen verstehst du Lateinamerika, Afrika und Südasien anders.
+Du verstehst, warum demokratisch gewählte Reformer (Allende, Mossadeq,
+Lumumba) sterben und Diktatoren überleben. Du verstehst, was hinter "IMF
 strukturelle Anpassungsprogramme" wirklich steckt: kontrollierte
 Verarmung als Geschaeftsmodell.
 
@@ -201,19 +201,19 @@ Verarmung als Geschaeftsmodell.
 Dollar-Krise, Afrikas China-vs-USA-Kreditfalle - alles Schablonen aus
 Perkins' Handbuch.
 
-## Schluessel-Kapitel
+## Schlüssel-Kapitel
 
 1. **Indonesien (1971)**: Sein erster Auftrag - Kredite gegen Anti-Kommunismus.
-2. **Saudi-Arabien (1974)**: Der Petrodollar-Deal, der die Welt veraenderte.
+2. **Saudi-Arabien (1974)**: Der Petrodollar-Deal, der die Welt veränderte.
 3. **Panama-Kanal**: Torrijos sagt nein - und stirbt.
 4. **Ecuador und Texaco**: Wie ein Land sein Regenwald-Erbe verschulden muss.
-5. **Die Schakale**: Wenn Oekonomen scheitern, kommen die Geheimdienste.
-6. **Irak (2003)**: Wenn auch Schakale scheitern, kommt das Militaer.
+5. **Die Schakale**: Wenn Ökonomen scheitern, kommen die Geheimdienste.
+6. **Irak (2003)**: Wenn auch Schakale scheitern, kommt das Militär.
 7. **Mein Verrat**: Warum Perkins 20 Jahre brauchte, um es aufzuschreiben.
 
 ## Zitate die kleben bleiben
 
-> "Economic Hitmen sind hochbezahlte Profis, die Länder um Billionen von Dollar betruegen." - _Vorwort_
+> "Economic Hitmen sind hochbezahlte Profis, die Länder um Billionen von Dollar betrügen." - _Vorwort_
 
 > "Unsere Aufgabe war es, die Bedingungen so zu schaffen, dass die armen Länder ewig in der Schuldknechtschaft blieben." - _Kap. 1_
 
@@ -224,7 +224,7 @@ Perkins' Handbuch.
 ## Lies danach
 
 - **Die Schock-Strategie** (Naomi Klein) - die Theorie hinter Perkins' Praxis.
-- **Hegemonie oder Ueberleben** (Noam Chomsky) - der politische Ueberbau.
+- **Hegemonie oder Überleben** (Noam Chomsky) - der politische Überbau.
 - **Tragedy and Hope** (Carroll Quigley) - die historische Wurzel desselben Systems.
 
 ## Praktisches
@@ -232,45 +232,45 @@ Perkins' Handbuch.
 - **Schwierigkeit**: Mittel
 - **Lesezeit**: ca. 7-8 Stunden
 - **Bestes Zeitfenster**: Wochenende - die Wut braucht Raum.
-- **Verfuegbar als**: Print (Riemann Verlag), eBook, Hoerbuch
+- **Verfügbar als**: Print (Riemann Verlag), eBook, Hörbuch
 
-## Kapitel-fuer-Kapitel Analyse
+## Kapitel-für-Kapitel Analyse
 
 ### Teil 1: Die Rekrutierung (1963-1971)
-Perkins beschreibt, wie er als idealistischer Friedenscorps-Freiwilliger in Ecuador von einer Frau namens Claudine angesprochen wird, die im Auftrag der National Security Agency die psychologische Eignung neuer EHM-Kandidaten prueft. Zentrale Idee: Das System rekrutiert nicht Boese, es rekrutiert Idealisten und biegt sie um. Claudine erklaert ihm offen, dass sein Job sein wird, Statistiken zu faelschen und Praesidenten zu korrumpieren - und dass er, wenn er einmal drin ist, nicht mehr aussteigen kann. Schwaeche: Die Figur Claudine ist so romantisch-mysterioes gezeichnet, dass mancher Kritiker bezweifelt, ob sie real war oder eine dramaturgische Verdichtung mehrerer Personen.
+Perkins beschreibt, wie er als idealistischer Friedenscorps-Freiwilliger in Ecuador von einer Frau namens Claudine angesprochen wird, die im Auftrag der National Security Agency die psychologische Eignung neuer EHM-Kandidaten prüft. Zentrale Idee: Das System rekrutiert nicht Böse, es rekrutiert Idealisten und biegt sie um. Claudine erklärt ihm offen, dass sein Job sein wird, Statistiken zu faelschen und Präsidenten zu korrumpieren - und dass er, wenn er einmal drin ist, nicht mehr aussteigen kann. Schwäche: Die Figur Claudine ist so romantisch-mysterioes gezeichnet, dass mancher Kritiker bezweifelt, ob sie real war oder eine dramaturgische Verdichtung mehrerer Personen.
 
 ### Teil 2: Indonesien und Saudi-Arabien
-Sein erster operativer Einsatz: Stromnetz-Prognosen fuer Indonesien, die bewusst um Faktor 3-5 ueberhoehte BIP-Wachstumsraten unterstellen, damit Milliardenkredite gerechtfertigt sind. Zentrale Idee: Wirtschaftsprognosen sind keine Wissenschaft, sondern Waffen. Anekdote: Beim Treffen mit dem indonesischen Minister erklaert Perkins die Zahlen, der Minister versteht, dass sie gefaelscht sind, und nickt - weil er weiss, dass die Kredite ohne diese Zahlen nicht fliessen. Der Saudi-Arabien-Kapitel beschreibt den Petrodollar-Deal: Saudische Oelmilliarden wandern zurueck in US-Staatsanleihen und US-Infrastrukturauftraege, das Haus Saud bekommt im Gegenzug militaerischen Schutz. Schwaeche: Perkins liefert wenige Originaldokumente, vieles ist Erinnerungs-Rekonstruktion.
+Sein erster operativer Einsatz: Stromnetz-Prognosen für Indonesien, die bewusst um Faktor 3-5 überhöhte BIP-Wachstumsraten unterstellen, damit Milliardenkredite gerechtfertigt sind. Zentrale Idee: Wirtschaftsprognosen sind keine Wissenschaft, sondern Waffen. Anekdote: Beim Treffen mit dem indonesischen Minister erklärt Perkins die Zahlen, der Minister versteht, dass sie gefaelscht sind, und nickt - weil er weiss, dass die Kredite ohne diese Zahlen nicht fliessen. Der Saudi-Arabien-Kapitel beschreibt den Petrodollar-Deal: Saudische Ölmilliarden wandern zurück in US-Staatsanleihen und US-Infrastrukturaufträge, das Haus Saud bekommt im Gegenzug militaerischen Schutz. Schwäche: Perkins liefert wenige Originaldokumente, vieles ist Erinnerungs-Rekonstruktion.
 
 ### Teil 3: Panama, Ecuador und die Schakale
-Omar Torrijos (Panama) und Jaime Roldos (Ecuador) - beide weigerten sich, die Spielregeln einzuhalten. Beide starben 1981 binnen weniger Monate bei Flugzeugabstuerzen unter ungeklaerten Umstaenden. Perkins beschreibt seine eigene Reaktion: Schock, Schuldgefuehl, gleichzeitig die Beruhigung des Systems, dass es ja Zufall war. Zentrale Idee: Das System hat drei Stufen - Oekonomen, dann Schakale (Geheimdienste), dann Militaer. Iraks Saddam Hussein durchlief alle drei.
+Omar Torrijos (Panama) und Jaime Roldos (Ecuador) - beide weigerten sich, die Spielregeln einzuhalten. Beide starben 1981 binnen weniger Monate bei Flugzeugabstürzen unter ungeklärten Umständen. Perkins beschreibt seine eigene Reaktion: Schock, Schuldgefühl, gleichzeitig die Beruhigung des Systems, dass es ja Zufall war. Zentrale Idee: Das System hat drei Stufen - Ökonomen, dann Schakale (Geheimdienste), dann Militär. Iraks Saddam Hussein durchlief alle drei.
 
 ### Teil 4: Mein Verrat
-Warum hat Perkins 20 Jahre gewartet? Er schreibt, dass er mehrmals ansetzte und durch Drohungen, Geldzahlungen und subtile Beraterauftraege gebremst wurde. Erst nach 9/11 entschied er, dass Schweigen mitschuldig macht. Schwaeche: Die Selbstreflexion bleibt manchmal zu sehr in der Buesserrolle - der analytische Mehrwert haette mit weniger Pathos staerker gewirkt.
+Warum hat Perkins 20 Jahre gewartet? Er schreibt, dass er mehrmals ansetzte und durch Drohungen, Geldzahlungen und subtile Berateraufträge gebremst wurde. Erst nach 9/11 entschied er, dass Schweigen mitschuldig macht. Schwäche: Die Selbstreflexion bleibt manchmal zu sehr in der Büsserrolle - der analytische Mehrwert hätte mit weniger Pathos stärker gewirkt.
 
 ## Wer war John Perkins? - Biographischer Kontext
 
-John Perkins (geboren 1945 in Hanover, New Hampshire) wuchs in einer puritanischen Neuengland-Familie auf, dessen Vater Latein-Lehrer und Mutter strenge Methodistin war. Sein Onkel, ein Berater der NSA, ebnete ihm den Weg ins Friedenscorps Ecuador (1968-70) und anschliessend zu Chas. T. Main, einer Boston-Beratungsfirma, die als ziviler Mantel fuer Weltbank-Projekte mit verdeckter Geheimdienst-Anbindung diente. Perkins arbeitete dort von 1971 bis 1980 als Chefoekonom, kuendigte dann unter Burnout-Druck und gruendete eine alternative Energie-Firma (IPS, Independent Power Systems), die er 1990 verkaufte.
+John Perkins (geboren 1945 in Hanover, New Hampshire) wuchs in einer puritanischen Neuengland-Familie auf, dessen Vater Latein-Lehrer und Mutter strenge Methodistin war. Sein Onkel, ein Berater der NSA, ebnete ihm den Weg ins Friedenscorps Ecuador (1968-70) und anschliessend zu Chas. T. Main, einer Boston-Beratungsfirma, die als ziviler Mantel für Weltbank-Projekte mit verdeckter Geheimdienst-Anbindung diente. Perkins arbeitete dort von 1971 bis 1980 als Chefökonom, kündigte dann unter Burnout-Druck und gründete eine alternative Energie-Firma (IPS, Independent Power Systems), die er 1990 verkaufte.
 
-Vor Confessions schrieb er Buecher ueber indigene Schamanen Amazoniens (z.B. Spirit of the Shuar, 2001) und Beziehungs-Psychologie. Confessions of an Economic Hit Man erschien 2004 bei Berrett-Koehler, einem kleinen Verlag, nachdem grosse Verlage abgelehnt hatten. Es wurde gegen alle Erwartungen ein NYT-Bestseller (73 Wochen). Spaeter folgten The Secret History of the American Empire (2007) und New Confessions (2016, erweiterte Neuauflage). Perkins lebt heute in Florida und tritt als Speaker auf - umstritten, polarisierend, aber unermuedlich.
+Vor Confessions schrieb er Bücher über indigene Schamanen Amazoniens (z.B. Spirit of the Shuar, 2001) und Beziehungs-Psychologie. Confessions of an Economic Hit Man erschien 2004 bei Berrett-Köhler, einem kleinen Verlag, nachdem grosse Verlage abgelehnt hatten. Es wurde gegen alle Erwartungen ein NYT-Bestseller (73 Wochen). Später folgten The Secret History of the American Empire (2007) und New Confessions (2016, erweiterte Neuauflage). Perkins lebt heute in Florida und tritt als Speaker auf - umstritten, polarisierend, aber unermüdlich.
 
-## Kritische Wuerdigung
+## Kritische Würdigung
 
-Unbestrittene Staerken: Perkins ist die seltene Whistleblower-Stimme aus dem inneren Kreis - kein Journalist, kein Akademiker, sondern jemand, der die Faelschungen selbst angefertigt hat. Die strukturelle Beschreibung des EHM-Mechanismus deckt sich mit dem, was unabhaengige Wissenschaftler (Stiglitz, Chang, Reinhart) ueber IMF-Strukturanpassungen empirisch belegt haben. Joseph Stiglitz' Die Schatten der Globalisierung (2002) ist die akademische Schwesterversion.
+Unbestrittene Stärken: Perkins ist die seltene Whistleblower-Stimme aus dem inneren Kreis - kein Journalist, kein Akademiker, sondern jemand, der die Faelschungen selbst angefertigt hat. Die strukturelle Beschreibung des EHM-Mechanismus deckt sich mit dem, was unabhängige Wissenschaftler (Stiglitz, Chang, Reinhart) über IMF-Strukturanpassungen empirisch belegt haben. Joseph Stiglitz' Die Schatten der Globalisierung (2002) ist die akademische Schwesterversion.
 
-Kritik: Akademische Oekonomen werfen Perkins Vereinfachungen vor - nicht jedes IMF-Programm sei korrupt, viele Schuldenkrisen seien hausgemacht. Investigativjournalisten (Sebastian Mallaby) bezweifeln Details, etwa ob Torrijos wirklich ermordet wurde oder ob es echter Flugunfall war. Perkins liefert wenige nachpruefbare Primaerquellen. Was sich seit 2004 bestaetigt hat: die afrikanische China-Debt-Trap-Debatte, Sri Lankas Hambantota-Hafen (2017 wegen Schulden an China abgetreten), Argentinien-Krise 2018-19, Ecuadors Yasuni-Oel-Konzessionen. Was sich teilweise widerlegt hat: Die These einer monolithischen US-Steuerung greift heute zu kurz, China und Russland spielen das gleiche Spiel.
+Kritik: Akademische Ökonomen werfen Perkins Vereinfachungen vor - nicht jedes IMF-Programm sei korrupt, viele Schuldenkrisen seien hausgemacht. Investigativjournalisten (Sebastian Mallaby) bezweifeln Details, etwa ob Torrijos wirklich ermordet wurde oder ob es echter Flugunfall war. Perkins liefert wenige nachprüfbare Primaerquellen. Was sich seit 2004 bestätigt hat: die afrikanische China-Debt-Trap-Debatte, Sri Lankas Hambantota-Hafen (2017 wegen Schulden an China abgetreten), Argentinien-Krise 2018-19, Ecuadors Yasuni-Öl-Konzessionen. Was sich teilweise widerlegt hat: Die These einer monolithischen US-Steuerung greift heute zu kurz, China und Russland spielen das gleiche Spiel.
 
-## Aktualitaetsbezug 2026
+## Aktualitätsbezug 2026
 
-Die Belt-and-Road-Initiative Chinas hat Perkins' Schablone perfektioniert: Infrastrukturkredite an Entwicklungslaender, vergeben von chinesischen Staatsbanken, ausgefuehrt von chinesischen Konzernen, abgesichert durch Hafenkonzessionen und Rohstoffrechte. Sri Lanka 2022: Staatsbankrott, Praesident Rajapaksa floh, IWF-Notkredit mit Auflagen wie aus dem Lehrbuch. Argentinien 2024 unter Milei: Schock-Dollarisierung, Sparprogramm, Privatisierungen - die Naomi-Klein-Mechanik live. Pakistan, Aegypten, Ghana: alle in IWF-Programmen mit Rohstoff- und Energie-Privatisierungs-Auflagen. Selbst innerhalb der EU: Griechenland 2010-18, jetzt Italien-Diskussion - die EHM-Mechanik funktioniert auch zwischen entwickelten Volkswirtschaften, sie heisst nur Troika statt CIA.
+Die Belt-and-Road-Initiative Chinas hat Perkins' Schablone perfektioniert: Infrastrukturkredite an Entwicklungsländer, vergeben von chinesischen Staatsbanken, ausgeführt von chinesischen Konzernen, abgesichert durch Hafenkonzessionen und Rohstoffrechte. Sri Lanka 2022: Staatsbankrott, Präsident Rajapaksa floh, IWF-Notkredit mit Auflagen wie aus dem Lehrbuch. Argentinien 2024 unter Milei: Schock-Dollarisierung, Sparprogramm, Privatisierungen - die Naomi-Klein-Mechanik live. Pakistan, Ägypten, Ghana: alle in IWF-Programmen mit Rohstoff- und Energie-Privatisierungs-Auflagen. Selbst innerhalb der EU: Griechenland 2010-18, jetzt Italien-Diskussion - die EHM-Mechanik funktioniert auch zwischen entwickelten Volkswirtschaften, sie heisst nur Troika statt CIA.
 
-## Vergleichsbuecher in der Bibliothek
+## Vergleichsbücher in der Bibliothek
 
 - **Tragedy and Hope** (Quigley, materie_004) - die historische Tiefe hinter Perkins' operativen Erlebnissen.
-- **1984** (Orwell, materie_001) - die strukturelle Aehnlichkeit zwischen Ozeaniens Dauerkrieg und Perkins' Dauerschuldenfalle.
+- **1984** (Orwell, materie_001) - die strukturelle Ähnlichkeit zwischen Ozeaniens Dauerkrieg und Perkins' Dauerschuldenfalle.
 - **Der Kapitalismus-Crash** (Glasl/Lievegoed, materie_015) - die Systemtheorie zu Perkins' Anekdoten.
 - **Operation Mockingbird** (Bernstein, materie_013) - wie die Medien die EHM-Geschichten 30 Jahre lang aus dem Diskurs hielten.
-- **Energiegesetze unserer Zeit** (Energie-Welt) - warum Oel-Geopolitik die treibende Variable hinter den meisten Perkins-Geschichten ist.
+- **Energiegesetze unserer Zeit** (Energie-Welt) - warum Öl-Geopolitik die treibende Variable hinter den meisten Perkins-Geschichten ist.
 ''',
     category: 'Geopolitik',
     type: 'book',
@@ -302,55 +302,55 @@ Die Belt-and-Road-Initiative Chinas hat Perkins' Schablone perfektioniert: Infra
     description:
         'Die sanftere Dystopie: Kontrolle durch Lust, Konsum und Pillen statt durch Peitsche.',
     fullContent: '''
-# Schoene neue Welt
+# Schöne neue Welt
 
 > _Die sanftere Dystopie: Kontrolle durch Lust, Konsum und Pillen statt durch Peitsche._
 
 **Aldous Huxley - 1932 - Roman/Soziologie - ~290 Seiten**
 
-## Warum dieses Buch dein Weltbild veraendert
+## Warum dieses Buch dein Weltbild verändert
 
-Huxley schrieb 1931 in Sanary-sur-Mer, was Orwell siebzehn Jahre spaeter
-ergaenzte: Die Diktatur der Zukunft braucht keine Gulags. Sie braucht
+Huxley schrieb 1931 in Sanary-sur-Mer, was Orwell siebzehn Jahre später
+ergänzte: Die Diktatur der Zukunft braucht keine Gulags. Sie braucht
 Wohlstand, Sex auf Knopfdruck, eine kleine Pille und Unterhaltung im
 Sekundentakt. "Brave New World" ist nicht die Antithese zu "1984" - es ist
 die effizientere Variante.
 
-Im Jahr 632 n. Ford werden Menschen industriell gezuechtet, in fuenf Kasten
-sortiert (Alpha bis Epsilon), hypnopaedisch konditioniert ("Jeder gehoert
-jedem"), mit Soma sediert, und vor allem: gluecklich. Niemand leidet, also
+Im Jahr 632 n. Ford werden Menschen industriell gezüchtet, in fünf Kasten
+sortiert (Alpha bis Epsilon), hypnopädisch konditioniert ("Jeder gehört
+jedem"), mit Soma sediert, und vor allem: glücklich. Niemand leidet, also
 niemand revoltiert. Die Konsum-Religion ersetzt Gott (Henry Ford ist Heiliger,
-Kreuze haben den oberen Balken verloren - sie sind jetzt T-Foermig wie das
+Kreuze haben den oberen Balken verloren - sie sind jetzt T-Förmig wie das
 T-Modell).
 
 Der Schock kommt nicht aus dem System - er kommt aus John, dem "Wilden" aus
 dem Reservat. Er hat Shakespeare gelesen, kennt Leid, Liebe, Tod, Gott. Er
-will Schoenheit, will das Recht ungluecklich zu sein. Das System reagiert
-nicht mit Folter - es reagiert mit Verstaendnislosigkeit. Du kannst niemandem
-das Leid erklaeren, der es nie gekannt hat.
+will Schönheit, will das Recht unglücklich zu sein. Das System reagiert
+nicht mit Folter - es reagiert mit Verständnislosigkeit. Du kannst niemandem
+das Leid erklären, der es nie gekannt hat.
 
 Der Aha-Moment: Huxley diagnostiziert, dass die effektivste Sklaverei die ist,
 die der Sklave liebt. Smartphone-Dopamin, Netflix-Binging, Tinder-Dauerschleife,
 SSRIs gegen jedes Unbehagen, BIP-Wachstum als Religion - das ist nicht
-zukuenftige Dystopie, das ist 2026. Du musst dich nicht mehr fragen, ob du
+zukünftige Dystopie, das ist 2026. Du musst dich nicht mehr fragen, ob du
 in der "Schönen neuen Welt" lebst. Die Frage ist, ob du noch ein John bist
 oder schon ein Beta.
 
 Was du nach dem Lesen anders siehst: Konsum als Sedativum, "Selbstoptimierung"
-als getarnte Konditionierung, sexuelle Liberalitaet ohne Bindung als
+als getarnte Konditionierung, sexuelle Liberalität ohne Bindung als
 Kontroll-Instrument, "Wellness" als Soma 2.0. Huxley hat das ganze 21.
 Jahrhundert beschrieben - und 1932 verzweifelt gehofft, dass es ein
 abschreckendes Beispiel bleibt.
 
-## Schluessel-Kapitel
+## Schlüssel-Kapitel
 
-1. **Die Bokanovsky-Methode**: Industrielle Zuechtung von Klonen.
-2. **Hypnopaedie**: Wie man Saeuglingen Werte einfluestert.
+1. **Die Bokanovsky-Methode**: Industrielle Züchtung von Klonen.
+2. **Hypnopädie**: Wie man Säuglingen Werte einflüstert.
 3. **Soma-Rationen**: Die Pille gegen jedes Unbehagen.
-4. **Lenina und Bernard**: Liebe als pathologische Stoerung.
+4. **Lenina und Bernard**: Liebe als pathologische Störung.
 5. **John der Wilde**: Shakespeare gegen Henry Ford.
-6. **Mond, der Weltkontrolleur**: Das groesste Gespraech der Literatur.
-7. **Johns Tod**: Der einzige Ausweg aus dem perfekten Glueck.
+6. **Mond, der Weltkontrolleur**: Das groesste Gespräch der Literatur.
+7. **Johns Tod**: Der einzige Ausweg aus dem perfekten Glück.
 
 ## Zitate die kleben bleiben
 
@@ -365,7 +365,7 @@ abschreckendes Beispiel bleibt.
 ## Lies danach
 
 - **1984** (George Orwell) - die brutale Variante derselben Diagnose.
-- **Wiedersehen mit der schoenen neuen Welt** (Huxley, 1958) - Huxleys eigene Analyse, wie nah wir bereits dran sind.
+- **Wiedersehen mit der schönen neuen Welt** (Huxley, 1958) - Huxleys eigene Analyse, wie nah wir bereits dran sind.
 - **Die Schock-Strategie** (Naomi Klein) - wenn Wohlstand nicht reicht, kommt der Schock.
 
 ## Praktisches
@@ -373,45 +373,45 @@ abschreckendes Beispiel bleibt.
 - **Schwierigkeit**: Mittel
 - **Lesezeit**: ca. 7-9 Stunden
 - **Bestes Zeitfenster**: Sonntagvormittag - braucht Reflexion.
-- **Verfuegbar als**: Print (Fischer Verlag), eBook, Hoerbuch
+- **Verfügbar als**: Print (Fischer Verlag), eBook, Hörbuch
 
-## Kapitel-fuer-Kapitel Analyse
+## Kapitel-für-Kapitel Analyse
 
 ### Kapitel 1-3: Die Bokanovsky-Fabrik
-Huxley fuehrt uns mit einer Werksbesichtigung in die Welt ein: Studenten begleiten den Direktor durch die Brueterei, wo Embryos in Glasflaschen gezuechtet werden. Zentrale Idee: Reproduktion wird industrialisiert, Geburt wird obszoen, Mutter ein Schimpfwort. Die staerkste Anekdote: das Bokanovsky-Verfahren, bei dem ein einziges Embryo bis zu 96 identische Klone produziert - die Grundlage der Massenproduktion von Arbeitskraeften. Bereits 1932 antizipierte Huxley Klonen, In-vitro-Fertilisation und genetische Selektion. Schwaeche: Die hierarchische Aufteilung in fuenf Kasten ist sozialdarwinistisch grob; die heutige Realitaet ist fliessender, aber gerade dadurch unsichtbarer.
+Huxley führt uns mit einer Werksbesichtigung in die Welt ein: Studenten begleiten den Direktor durch die Brüterei, wo Embryos in Glasflaschen gezüchtet werden. Zentrale Idee: Reproduktion wird industrialisiert, Geburt wird obszoen, Mutter ein Schimpfwort. Die stärkste Anekdote: das Bokanovsky-Verfahren, bei dem ein einziges Embryo bis zu 96 identische Klone produziert - die Grundlage der Massenproduktion von Arbeitskräften. Bereits 1932 antizipierte Huxley Klonen, In-vitro-Fertilisation und genetische Selektion. Schwäche: Die hierarchische Aufteilung in fünf Kasten ist sozialdarwinistisch grob; die heutige Realität ist fliessender, aber gerade dadurch unsichtbarer.
 
 ### Kapitel 4-6: Lenina, Bernard und das Soma
-Wir folgen Lenina Crowne (Beta-Plus) und Bernard Marx (Alpha-Plus mit Konstruktions-Fehler - zu klein, zu nachdenklich). Bernard fuehlt sich als Aussenseiter, weil er noch Restspuren von Individualitaet hat. Zentrale Idee: Im perfekten Glueckssystem ist Unzufriedenheit der schwerste Defekt. Soma, die universelle Pille (Antidepressivum, Anxiolytikum, Halluzinogen in einem), erstickt jede Regung, die nicht systemkonform ist. Anekdote: Wenn Lenina ein unangenehmes Gespraech ueberkommt, schluckt sie sofort ein Gramm Soma. Schwaeche: Huxley unterschaetzte, dass die echte Soma-Funktion in unserer Zeit nicht eine Pille uebernehmen wuerde, sondern viele kleine Dopamin-Hits (Scrollen, Liken, Konsumieren).
+Wir folgen Lenina Crowne (Beta-Plus) und Bernard Marx (Alpha-Plus mit Konstruktions-Fehler - zu klein, zu nachdenklich). Bernard fühlt sich als Aussenseiter, weil er noch Restspuren von Individualität hat. Zentrale Idee: Im perfekten Glückssystem ist Unzufriedenheit der schwerste Defekt. Soma, die universelle Pille (Antidepressivum, Anxiolytikum, Halluzinogen in einem), erstickt jede Regung, die nicht systemkonform ist. Anekdote: Wenn Lenina ein unangenehmes Gespräch überkommt, schluckt sie sofort ein Gramm Soma. Schwäche: Huxley unterschätzte, dass die echte Soma-Funktion in unserer Zeit nicht eine Pille übernehmen würde, sondern viele kleine Dopamin-Hits (Scrollen, Liken, Konsumieren).
 
 ### Kapitel 7-9: Das Reservat und Johns Auftritt
-Lenina und Bernard reisen nach Malpais (New Mexico), wo Menschen noch alt werden, Krankheiten haben, beten, ehelich gebunden leben. Sie treffen John, Sohn einer in Malpais gestrandeten Brueterei-Frau, der Shakespeare auswendig gelernt hat. Zentrale Idee: John verkoerpert das, was die Zivilisation ausgeloescht hat - Leid, Liebe, Sterblichkeit, Sinn. Die staerkste Szene: John wird in die Zivilisation gebracht und reagiert mit zunehmender Verstoerung auf Soma-Orgien, Fuehl-Kinos und sexuelle Verfuegbarkeit. Schwaeche: Johns Sprache (Shakespeare-Zitate als Lebenshilfe) wirkt manchmal manieriert.
+Lenina und Bernard reisen nach Malpais (New Mexico), wo Menschen noch alt werden, Krankheiten haben, beten, ehelich gebunden leben. Sie treffen John, Sohn einer in Malpais gestrandeten Brüterei-Frau, der Shakespeare auswendig gelernt hat. Zentrale Idee: John verkörpert das, was die Zivilisation ausgelöscht hat - Leid, Liebe, Sterblichkeit, Sinn. Die stärkste Szene: John wird in die Zivilisation gebracht und reagiert mit zunehmender Verstörung auf Soma-Orgien, Fühl-Kinos und sexuelle Verfügbarkeit. Schwäche: Johns Sprache (Shakespeare-Zitate als Lebenshilfe) wirkt manchmal manieriert.
 
 ### Kapitel 10-15: Mond und das Ende
-Der Weltkontrolleur Mustapha Mond fuehrt mit John, Bernard und Helmholtz das beruehmte Gespraech. Mond gibt zu, dass er Shakespeare, Wissenschaft, Religion absichtlich verbietet - weil sie Stabilitaet bedrohen. Zentrale Idee: Glueck und Wahrheit sind unvereinbar. John zieht sich in einen Leuchtturm zurueck, geisselt sich, wird zur Sensation, ertraegt es nicht und erhaengt sich. Das letzte Bild - die langsam pendelnden Fuesse - ist das schwaerzeste in Huxleys Werk. Schwaeche: Das Ende kommt schnell; viele Leser wuenschen sich mehr Aufloesung. Vermutlich war genau das Huxleys Punkt.
+Der Weltkontrolleur Mustapha Mond führt mit John, Bernard und Helmholtz das berühmte Gespräch. Mond gibt zu, dass er Shakespeare, Wissenschaft, Religion absichtlich verbietet - weil sie Stabilität bedrohen. Zentrale Idee: Glück und Wahrheit sind unvereinbar. John zieht sich in einen Leuchtturm zurück, geisselt sich, wird zur Sensation, erträgt es nicht und erhängt sich. Das letzte Bild - die langsam pendelnden Füße - ist das schwärzeste in Huxleys Werk. Schwäche: Das Ende kommt schnell; viele Leser wünschen sich mehr Auflösung. Vermutlich war genau das Huxleys Punkt.
 
 ## Wer war Aldous Huxley? - Biographischer Kontext
 
-Aldous Leonard Huxley (1894-1963) entstammte einer der einflussreichsten intellektuellen Familien Englands: Grossvater Thomas Henry Huxley war Darwins Buldogge, sein Bruder Julian Huxley wurde erster UNESCO-Generaldirektor, sein Halbbruder Andrew Huxley erhielt 1963 den Medizin-Nobelpreis. Mit 16 erkrankte Aldous an einer Keratitis, die ihn beinahe vollstaendig erblinden liess - eine Erfahrung, die seine lebenslange Beschaeftigung mit Wahrnehmung, Bewusstsein und der Frage, wie wir Wirklichkeit konstruieren, praegte.
+Aldous Leonard Huxley (1894-1963) entstammte einer der einflussreichsten intellektuellen Familien Englands: Grossvater Thomas Henry Huxley war Darwins Buldogge, sein Bruder Julian Huxley wurde erster UNESCO-Generaldirektor, sein Halbbruder Andrew Huxley erhielt 1963 den Medizin-Nobelpreis. Mit 16 erkrankte Aldous an einer Keratitis, die ihn beinahe vollständig erblinden liess - eine Erfahrung, die seine lebenslange Beschaeftigung mit Wahrnehmung, Bewusstsein und der Frage, wie wir Wirklichkeit konstruieren, prägte.
 
-Vor Brave New World schrieb er satirische Gesellschaftsromane (Crome Yellow 1921, Antic Hay 1923, Point Counter Point 1928). Brave New World entstand 1931 in vier Monaten in Sanary-sur-Mer (Suedfrankreich), wo Huxley mit seiner Frau Maria lebte. 1937 emigrierte er nach Los Angeles, schrieb fuer Hollywood (Pride and Prejudice, Jane Eyre) und vertiefte sich in Mystik (The Perennial Philosophy 1945) und Psychedelika (The Doors of Perception 1954, Heaven and Hell 1956). 1958 erschien Brave New World Revisited, in dem er konstatierte, dass sich die Dystopie schneller realisierte als von ihm prognostiziert. Er starb am 22. November 1963 - am gleichen Tag wie John F. Kennedy und C.S. Lewis - nach einer letzten LSD-Injektion durch seine zweite Frau Laura, exakt wie er es schriftlich vorbereitet hatte.
+Vor Brave New World schrieb er satirische Gesellschaftsromane (Crome Yellow 1921, Antic Hay 1923, Point Counter Point 1928). Brave New World entstand 1931 in vier Monaten in Sanary-sur-Mer (Südfrankreich), wo Huxley mit seiner Frau Maria lebte. 1937 emigrierte er nach Los Angeles, schrieb für Hollywood (Pride and Prejudice, Jane Eyre) und vertiefte sich in Mystik (The Perennial Philosophy 1945) und Psychedelika (The Doors of Perception 1954, Heaven and Hell 1956). 1958 erschien Brave New World Revisited, in dem er konstatierte, dass sich die Dystopie schneller realisierte als von ihm prognostiziert. Er starb am 22. November 1963 - am gleichen Tag wie John F. Kennedy und C.S. Lewis - nach einer letzten LSD-Injektion durch seine zweite Frau Laura, exakt wie er es schriftlich vorbereitet hatte.
 
-## Kritische Wuerdigung
+## Kritische Würdigung
 
-Unbestrittene Staerken: Huxley antizipierte Reproduktionsmedizin (IVF 1978), Psychopharmakologie (Prozac 1987), genetische Selektion (PID seit 1990), Behavioral Conditioning (Skinner-Schule), Massenkonsum als Religion. Die Brave-New-World-Diagnose ist insgesamt naeher an unserer Realitaet als Orwells 1984 - was bemerkenswert ist, weil Huxley 17 Jahre frueher schrieb.
+Unbestrittene Stärken: Huxley antizipierte Reproduktionsmedizin (IVF 1978), Psychopharmakologie (Prozac 1987), genetische Selektion (PID seit 1990), Behavioral Conditioning (Skinner-Schule), Massenkonsum als Religion. Die Brave-New-World-Diagnose ist insgesamt näher an unserer Realität als Orwells 1984 - was bemerkenswert ist, weil Huxley 17 Jahre früher schrieb.
 
-Kritik in der Wissenschafts-Community: Huxley unterschaetzt die menschliche Anpassungsfaehigkeit an Sinnverlust - er nahm an, dass Menschen wie John verzweifeln und Selbstmord begehen wuerden. Empirisch zeigt sich: Menschen finden mit Antidepressiva, Konsum, Streaming und Bildschirmen erstaunlich gut auch in sinnentleerten Strukturen weiter, ohne kollektive Krise. Sein Determinismus (Bokanovsky-Klonen produziert identische Persoenlichkeiten) ist epigenetisch widerlegt. Was sich seit 1932 bestaetigt hat: Konsum als Identitaetsersatz, Pharmazeutisierung psychischer Probleme, sexuelle Liberalisierung als Markt, Bildung als Konditionierung. Was sich nicht bestaetigt hat: die offizielle Abschaffung von Familie und Religion - sie existieren weiter, aber als entkernte Markenhuellen.
+Kritik in der Wissenschafts-Community: Huxley unterschätzt die menschliche Anpassungsfähigkeit an Sinnverlust - er nahm an, dass Menschen wie John verzweifeln und Selbstmord begehen würden. Empirisch zeigt sich: Menschen finden mit Antidepressiva, Konsum, Streaming und Bildschirmen erstaunlich gut auch in sinnentleerten Strukturen weiter, ohne kollektive Krise. Sein Determinismus (Bokanovsky-Klonen produziert identische Persönlichkeiten) ist epigenetisch widerlegt. Was sich seit 1932 bestätigt hat: Konsum als Identitätsersatz, Pharmazeutisierung psychischer Probleme, sexuelle Liberalisierung als Markt, Bildung als Konditionierung. Was sich nicht bestätigt hat: die offizielle Abschaffung von Familie und Religion - sie existieren weiter, aber als entkernte Markenhüllen.
 
-## Aktualitaetsbezug 2026
+## Aktualitätsbezug 2026
 
-In den USA nehmen 13% der Erwachsenen ein Antidepressivum (CDC 2024), in Deutschland 8% - statistisch ist Soma laengst gesellschaftliche Standardausstattung. SSRI-Verschreibungen sind seit 2000 um 400% gestiegen. Online-Dating und Hookup-Apps haben "jeder gehört jedem" technisch umgesetzt. CRISPR-Gen-Editing bei Embryonen (He Jiankui 2018 in China) hat die Bokanovsky-Methode realistisch gemacht; Designer-Babies sind kein Sci-Fi mehr, sondern Regulierungsfrage. Algorithmische Konditionierung via TikTok, YouTube und Netflix funktioniert hypnopaedisch: Wer 8 Stunden taeglich kuratierten Content konsumiert, dessen Weltbild wurde nicht erklaert, sondern eingepflanzt. Das Metaverse, Apple Vision Pro und VR-Pornographie sind die Fuehl-Kinos von Brave New World, technisch perfektioniert. Sogar Soma als Wort lebt: Ozempic, Methylphenidat, Mikrodosing-LSD-Therapie - die pharmakologisch optimierte Existenz ist Mainstream.
+In den USA nehmen 13% der Erwachsenen ein Antidepressivum (CDC 2024), in Deutschland 8% - statistisch ist Soma längst gesellschaftliche Standardausstattung. SSRI-Verschreibungen sind seit 2000 um 400% gestiegen. Online-Dating und Hookup-Apps haben "jeder gehört jedem" technisch umgesetzt. CRISPR-Gen-Editing bei Embryonen (He Jiankui 2018 in China) hat die Bokanovsky-Methode realistisch gemacht; Designer-Babies sind kein Sci-Fi mehr, sondern Regulierungsfrage. Algorithmische Konditionierung via TikTok, YouTube und Netflix funktioniert hypnopädisch: Wer 8 Stunden täglich kuratierten Content konsumiert, dessen Weltbild wurde nicht erklärt, sondern eingepflanzt. Das Metaverse, Apple Vision Pro und VR-Pornographie sind die Fühl-Kinos von Brave New World, technisch perfektioniert. Sogar Soma als Wort lebt: Ozempic, Methylphenidat, Mikrodosing-LSD-Therapie - die pharmakologisch optimierte Existenz ist Mainstream.
 
-## Vergleichsbuecher in der Bibliothek
+## Vergleichsbücher in der Bibliothek
 
 - **1984** (Orwell, materie_001) - die brutale Schwesterdystopie; beide zusammen ergeben das Gesamtbild.
-- **Heile deinen Koerper** (Hay, materie_005) - die Gegenposition: Heilung durch Bewusstsein statt Sedierung durch Pillen.
+- **Heile deinen Körper** (Hay, materie_005) - die Gegenposition: Heilung durch Bewusstsein statt Sedierung durch Pillen.
 - **Die Heilkraft des Wassers** (Batmanghelidj, materie_007) - wie Pharmaindustrie Symptome behandelt, statt Ursachen zu finden - exakt Huxleys Soma-Kritik.
-- **Operation Mockingbird** (Bernstein, materie_013) - wie Konditionierung in unserer Welt operativ ablaeuft.
-- **Sinn-Findung im Spaetkapitalismus** (Ursprung-Welt) - die Gegenfrage: wie John zu sein, ohne sich aufzuhaengen.
+- **Operation Mockingbird** (Bernstein, materie_013) - wie Konditionierung in unserer Welt operativ abläuft.
+- **Sinn-Findung im Spätkapitalismus** (Ursprung-Welt) - die Gegenfrage: wie John zu sein, ohne sich aufzuhängen.
 ''',
     category: 'Geopolitik',
     type: 'book',
@@ -445,54 +445,54 @@ In den USA nehmen 13% der Erwachsenen ein Antidepressivum (CDC 2024), in Deutsch
     fullContent: '''
 # Tragedy and Hope
 
-> _Der Insider-Bericht eines Harvard-Historikers ueber die Netzwerke der angloamerikanischen Macht._
+> _Der Insider-Bericht eines Harvard-Historikers über die Netzwerke der angloamerikanischen Macht._
 
 **Carroll Quigley - 1966 - Geschichte/Macht - ~1300 Seiten**
 
-## Warum dieses Buch dein Weltbild veraendert
+## Warum dieses Buch dein Weltbild verändert
 
 Carroll Quigley war kein Aussenseiter. Er war Professor an der Georgetown
-University, Bill Clintons Lieblingsprofessor (Clinton erwaehnte ihn in seiner
+University, Bill Clintons Lieblingsprofessor (Clinton erwähnte ihn in seiner
 Antrittsrede 1992), und vor allem: Er hatte zwei Jahre lang Zugang zu den
 internen Papieren eines Netzwerks, das er die "Round Table Groups" nannte.
 Sein 1300-Seiten-Werk "Tragedy and Hope" ist das vermutlich detaillierteste
-historische Werk ueber das 20. Jahrhundert, das je geschrieben wurde - und
-es enthaelt Saetze, die seine Karriere kosten sollten.
+historische Werk über das 20. Jahrhundert, das je geschrieben wurde - und
+es enthält Sätze, die seine Karriere kosten sollten.
 
 Quigleys These ist nicht "Verschwörung" im pejorativen Sinn. Sie ist
 Soziologie. Er beschreibt, wie aus dem Erbe von Cecil Rhodes (Diamanten-
 imperium, Stipendien-Stiftung) eine Gruppe angloamerikanischer Eliten
 entstand, die mit Hilfe von Think Tanks (Council on Foreign Relations,
 Chatham House, Bilderberg), Stiftungen (Rockefeller, Ford, Carnegie) und
-Zentralbanken (Bank of England, FED, BIZ) eine kohaerente Weltpolitik
+Zentralbanken (Bank of England, FED, BIZ) eine kohärente Weltpolitik
 verfolgt - jenseits der nationalen Demokratien.
 
 Der entscheidende Satz, der ihm das Genick brach: "Das Ziel ist nichts
-weniger als ein System der finanziellen Weltkontrolle in privaten Haenden,
+weniger als ein System der finanziellen Weltkontrolle in privaten Händen,
 in der Lage, das politische System jedes Landes und die Wirtschaft der Welt
 als Ganzes zu beherrschen. Dieses System soll feudalistisch durch die
 zentralen Banken der Welt kontrolliert werden, im Konzert handelnd, durch
-geheime Vereinbarungen, die in haeufigen privaten Treffen und Konferenzen
+geheime Vereinbarungen, die in häufigen privaten Treffen und Konferenzen
 getroffen werden." (S. 324)
 
 Quigley war kein Gegner dieses Systems - er war FUER es. Er sah es als
 notwendige Stufe der Zivilisation. Genau das macht das Buch so wertvoll:
 Es ist kein Aufschrei, es ist eine Bestandsaufnahme. Der Verlag (Macmillan)
 liess das Buch nach kurzer Zeit aus dem Druck verschwinden, die Druckplatten
-wurden zerstoert, viele Universitaetsbibliotheken meldeten Exemplare als
+wurden zerstört, viele Universitätsbibliotheken meldeten Exemplare als
 "verloren".
 
 Was du nach dem Lesen anders siehst: BIS, IMF, Weltbank, WEF, G20 sind nicht
 neutrale Foren. Sie sind die institutionalisierte Form dessen, was Quigley
-1966 beschrieb. Die Akteure sind oeffentlich, die Treffen halbprivat, die
-Agenda erstaunlich konsistent ueber Jahrzehnte. Das Buch gibt dir die Karte.
+1966 beschrieb. Die Akteure sind öffentlich, die Treffen halbprivat, die
+Agenda erstaunlich konsistent über Jahrzehnte. Das Buch gibt dir die Karte.
 
-## Schluessel-Kapitel
+## Schlüssel-Kapitel
 
 1. **Die Round Table Groups (Buch I)**: Wie Cecil Rhodes' Erbe die Welt umformte.
 2. **Bankiers im 19. Jahrhundert**: Die Familie hinter den Familien.
 3. **Versailles 1919**: Wie der Versailler Vertrag den Zweiten Weltkrieg vorprogrammierte.
-4. **Die Grosse Depression**: Bewusst herbeigefuehrte Kontraktion der Geldmenge.
+4. **Die Grosse Depression**: Bewusst herbeigeführte Kontraktion der Geldmenge.
 5. **Bretton Woods 1944**: Die neue Finanzarchitektur der Nachkriegswelt.
 6. **Korea, Vietnam, Indochina**: Begrenzte Kriege als Kontrollinstrument.
 7. **Das CFR-Netzwerk**: Wer die US-Aussenpolitik wirklich schreibt.
@@ -505,20 +505,20 @@ Agenda erstaunlich konsistent ueber Jahrzehnte. Das Buch gibt dir die Karte.
 
 > "Ich kenne die Operationen dieses Netzwerks, weil ich sie zwanzig Jahre lang studiert habe und in den früheren 1960er Jahren erlaubt wurde, ihre Papiere und geheimen Aufzeichnungen zwei Jahre lang zu prüfen." - _S. 950_
 
-> "Die Tragödie unseres Zeitalters ist nicht die Boesartigkeit der Boesen, sondern die Schwäche der Guten." - _Epilog_
+> "Die Tragödie unseres Zeitalters ist nicht die Bösartigkeit der Bösen, sondern die Schwäche der Guten." - _Epilog_
 
 ## Lies danach
 
 - **The Anglo-American Establishment** (Quigley, posthum 1981) - die Vorarbeit, noch detaillierter.
 - **Bekenntnisse eines Economic Hitman** (John Perkins) - wie das System operativ wirkt.
-- **The Creature from Jekyll Island** (G. Edward Griffin) - die Gruendungsgeschichte der FED.
+- **The Creature from Jekyll Island** (G. Edward Griffin) - die Gründungsgeschichte der FED.
 
 ## Praktisches
 
 - **Schwierigkeit**: Tief - 1300 Seiten dichteste Geschichte.
 - **Lesezeit**: ca. 35-45 Stunden
-- **Bestes Zeitfenster**: Ueber Monate, kapitelweise. Kein Schmoeker.
-- **Verfuegbar als**: Print (englisch, GSG & Associates Nachdruck), eBook (PDF frei verfuegbar)
+- **Bestes Zeitfenster**: Über Monate, kapitelweise. Kein Schmöker.
+- **Verfügbar als**: Print (englisch, GSG & Associates Nachdruck), eBook (PDF frei verfügbar)
 ''',
     category: 'Geschichte',
     type: 'book',
@@ -550,57 +550,57 @@ Agenda erstaunlich konsistent ueber Jahrzehnte. Das Buch gibt dir die Karte.
     description:
         'Die Pionierin der Psychosomatik: Welche Gedanken stecken hinter welcher Krankheit?',
     fullContent: '''
-# Heile deinen Koerper
+# Heile deinen Körper
 
 > _Die Pionierin der Psychosomatik: Welche Gedanken stecken hinter welcher Krankheit?_
 
 **Louise Hay - 1976 - Heilmethoden/Psychosomatik - ~100 Seiten**
 
-## Warum dieses Buch dein Weltbild veraendert
+## Warum dieses Buch dein Weltbild verändert
 
 Louise Hay (1926-2017) wurde nach ihrer eigenen Gebaermutterhalskrebs-Diagnose
 1977 zu einer der einflussreichsten Stimmen der Selbstheilungs-Bewegung. Sie
 weigerte sich, sich operieren zu lassen, arbeitete stattdessen sechs Monate
-intensiv mit Affirmationen, Vergebung, Ernaehrung, Therapie - und galt
+intensiv mit Affirmationen, Vergebung, Ernährung, Therapie - und galt
 danach als geheilt. Ob die Diagnose korrekt war, ob sie wirklich "geheilt"
-war, oder ob es Spontanremission war: das ist sekundaer. Was sie nachhaltig
-veraendert hat, ist die Frage, die Millionen Leser seither stellen: "Welche
-Glaubenssaetze halte ich in meinem Koerper fest?"
+war, oder ob es Spontanremission war: das ist sekundär. Was sie nachhaltig
+verändert hat, ist die Frage, die Millionen Leser seither stellen: "Welche
+Glaubenssätze halte ich in meinem Körper fest?"
 
 "Heile deinen Körper" ist das schmaler Schwester-Buch zu Hays Bestseller
 "Du kannst dein Leben heilen". Es ist im Grunde ein alphabetisches Lexikon:
-Du schlaegst dein Symptom nach (von Allergie ueber Galle, Knie, Lunge bis
-Wirbelsaeule), liest die dahinterliegende emotionale Ursache, und bekommst
-eine Affirmation mit. Beispiel: Knieprobleme = stures Ego, Stolz, Unfaehigkeit
+Du schlägst dein Symptom nach (von Allergie über Galle, Knie, Lunge bis
+Wirbelsäule), liest die dahinterliegende emotionale Ursache, und bekommst
+eine Affirmation mit. Beispiel: Knieprobleme = stures Ego, Stolz, Unfähigkeit
 nachzugeben. Affirmation: "Ich gebe nach, ich verstehe, ich vergebe."
 
 Der Aha-Moment ist nicht, dass Knieprobleme "von der Psyche kommen" - das
-ist verkuerzt und nicht das was sie sagt. Der Aha-Moment ist, dass jede
-chronische Beschwerde eine Botschaft ist, die du jahrelang ueberhoerst hast.
+ist verkürzt und nicht das was sie sagt. Der Aha-Moment ist, dass jede
+chronische Beschwerde eine Botschaft ist, die du jahrelang überhörst hast.
 Das Knie sagt: "Du beugst dich nicht mehr." Der Nacken: "Du trägst zu viel."
 Der Magen: "Du kannst es nicht mehr verdauen." Wenn du beginnst, deine
-Symptome als Sprache zu lesen, veraendert sich dein Verhaeltnis zum Koerper.
+Symptome als Sprache zu lesen, verändert sich dein Verhältnis zum Körper.
 
-Skeptiker werfen Hay vor, sie mache Patienten fuer ihre Krankheit
+Skeptiker werfen Hay vor, sie mache Patienten für ihre Krankheit
 verantwortlich ("Du hast Krebs, weil du nicht vergeben hast"). Das ist eine
 Verzerrung. Hay sagt: Nimm die Botschaft an, ohne dich zu beschuldigen.
-Heilung ist nicht Schuld, sondern Verantwortung im urspruenglichen Sinn:
-Antwort-Faehigkeit.
+Heilung ist nicht Schuld, sondern Verantwortung im ursprünglichen Sinn:
+Antwort-Fähigkeit.
 
 Heute relevant: Die Schulmedizin akzeptiert mittlerweile Psychoneuro-
 immunologie (Cohen, Sapolsky, Bauer), Vagusnerv-Forschung (Porges),
-Trauma-Speicherung im Gewebe (van der Kolk). Hay war 30 Jahre frueher dran.
+Trauma-Speicherung im Gewebe (van der Kolk). Hay war 30 Jahre früher dran.
 
-Was du nach dem Lesen anders siehst: deine Symptome als Verbuendete, nicht
-als Feinde. Du lernst, hinzuhoeren statt nur zu unterdruecken.
+Was du nach dem Lesen anders siehst: deine Symptome als Verbündete, nicht
+als Feinde. Du lernst, hinzuhören statt nur zu unterdrücken.
 
-## Schluessel-Kapitel
+## Schlüssel-Kapitel
 
-1. **Einfuehrung**: Warum jede Krankheit eine Botschaft ist.
+1. **Einführung**: Warum jede Krankheit eine Botschaft ist.
 2. **Die mentalen Heilungsmuster**: Vergebung, Liebe, Annahme.
 3. **Das Lexikon (A-Z)**: Symptom > Ursache > Affirmation.
-4. **Die neuen Denkmuster**: Wie man verkrustete Glaubenssaetze loest.
-5. **Affirmations-Arbeit**: Praktische Anleitung fuer den Alltag.
+4. **Die neuen Denkmuster**: Wie man verkrustete Glaubenssätze loest.
+5. **Affirmations-Arbeit**: Praktische Anleitung für den Alltag.
 
 ## Zitate die kleben bleiben
 
@@ -614,16 +614,16 @@ als Feinde. Du lernst, hinzuhoeren statt nur zu unterdruecken.
 
 ## Lies danach
 
-- **Du kannst dein Leben heilen** (Louise Hay) - das Hauptwerk, ausfuehrlicher.
-- **Die Heilkraft des Wassers** (F. Batmanghelidj) - Koerper auf der biologischen Ebene.
-- **The Body Keeps the Score** (Bessel van der Kolk) - die wissenschaftliche Brueckenversion.
+- **Du kannst dein Leben heilen** (Louise Hay) - das Hauptwerk, ausführlicher.
+- **Die Heilkraft des Wassers** (F. Batmanghelidj) - Körper auf der biologischen Ebene.
+- **The Body Keeps the Score** (Bessel van der Kolk) - die wissenschaftliche Brückenversion.
 
 ## Praktisches
 
-- **Schwierigkeit**: Einsteiger - bewusst zugaenglich geschrieben.
+- **Schwierigkeit**: Einsteiger - bewusst zugänglich geschrieben.
 - **Lesezeit**: ca. 3 Stunden Erstdurchgang, danach Nachschlagewerk.
 - **Bestes Zeitfenster**: Bei akuten Beschwerden als Begleiter.
-- **Verfuegbar als**: Print (Allegria Verlag), eBook
+- **Verfügbar als**: Print (Allegria Verlag), eBook
 ''',
     category: 'Heilmethoden',
     type: 'book',
@@ -660,38 +660,38 @@ als Feinde. Du lernst, hinzuhoeren statt nur zu unterdruecken.
 
 **Hans-Peter Waldrich - 2008 - Geschichte/Verschwoerung - ~340 Seiten**
 
-## Warum dieses Buch dein Weltbild veraendert
+## Warum dieses Buch dein Weltbild verändert
 
 Am Freitag, dem 13. Oktober 1307, liess Philipp IV. von Frankreich alle
 Tempelritter im Land verhaften, foltern und schliesslich verbrennen.
-Offizieller Grund: Haeresie, Sodomie, Goetzendienst. Tatsaechlicher Grund:
-Der Koenig war beim Templer-Orden hoch verschuldet. Das ist die Schul-
+Offizieller Grund: Häresie, Sodomie, Götzendienst. Tatsächlicher Grund:
+Der König war beim Templer-Orden hoch verschuldet. Das ist die Schul-
 buch-Version. Waldrichs Buch beginnt dort, wo der Schulbuch endet: bei der
 Frage, was eigentlich passierte, NACHDEM der Orden zerschlagen war.
 
 Waldrich (Historiker, Autor mehrerer Geheimgeschichts-Werke) verfolgt drei
 Spuren: Erstens das Wissen - die Templer hatten 200 Jahre lang Zugang zu
 Bibliotheken in Jerusalem, Akkon, Konstantinopel, Cordoba. Sie lasen
-hebraeische, arabische, koptische, gnostische Quellen, die das katholische
-Europa nicht kannte. Was wussten sie ueber den historischen Jesus, ueber
-die Maria-Magdalena-Legende, ueber das Heilige Land?
+hebräische, arabische, koptische, gnostische Quellen, die das katholische
+Europa nicht kannte. Was wussten sie über den historischen Jesus, über
+die Maria-Magdalena-Legende, über das Heilige Land?
 
 Zweitens das Geld - die Templer erfanden das moderne Bankwesen, Wechsel,
-Schecks, ein paneuropaeisches Filialsystem mit 9000 Komtureien. Als der
+Schecks, ein paneuropäisches Filialsystem mit 9000 Komtureien. Als der
 Orden zerschlagen wurde, verschwand ein Grossteil des Goldes. Die portugie-
 sischen Templer wurden zu den "Ritter Christi" (Heinrich der Seefahrer
 trug ihr Kreuz auf seinen Karavellen), die schottischen entkamen nach
 Bannockburn (Robert Bruce), die deutschen wurden zum Johanniterorden.
 
-Drittens die Geheimbuende - Waldrich argumentiert (und liefert Indizien),
-dass das templerische Erbe in den Bauhuetten (Freimaurer), Rosenkreuzern,
-spaeter im schottischen Ritus und in Geheimorganisationen wie der Priory
+Drittens die Geheimbünde - Waldrich argumentiert (und liefert Indizien),
+dass das templerische Erbe in den Bauhütten (Freimaurer), Rosenkreuzern,
+später im schottischen Ritus und in Geheimorganisationen wie der Priory
 de Sion weiterlebte. Er ist dabei vorsichtig - er liefert Hypothesen, keine
 Beweise. Aber die Parallelen sind frappant.
 
 Der Aha-Moment: Du verstehst, dass das "Mittelalter" nicht das dunkle Loch
-war, als das es Schulbuecher zeichnen. Es gab parallele Wissenstraditionen,
-die sich nicht in den paepstlichen Index pressen liessen. Und du verstehst,
+war, als das es Schulbücher zeichnen. Es gab parallele Wissenstraditionen,
+die sich nicht in den päpstlichen Index pressen liessen. Und du verstehst,
 dass die Idee von "Kontinuitäten zwischen Antike, Mittelalter und Moderne",
 die offizielle Geschichtswissenschaft als "Esoterik" abtut, viel mehr
 Substanz hat als gemeinhin behauptet.
@@ -699,14 +699,14 @@ Substanz hat als gemeinhin behauptet.
 Heute relevant: Wer Dan Browns "Sakrileg" gelesen hat und dachte, das sei
 nur Fiktion, lernt bei Waldrich die echten Quellen kennen.
 
-## Schluessel-Kapitel
+## Schlüssel-Kapitel
 
-1. **Die Gruendung 1118**: Neun Ritter im Stall Salomos.
+1. **Die Gründung 1118**: Neun Ritter im Stall Salomos.
 2. **Die Bauphase**: Wie aus dem Stall ein internationales Wirtschaftsimperium wurde.
 3. **Der Freitag der 13.**: Anatomie eines Coups.
 4. **Die portugiesische Spur**: Wie die Christus-Ritter Amerika fanden.
 5. **Schottland und Rosslyn Chapel**: Das Steinarchiv im Geheimen.
-6. **Das Erbe in den Bauhuetten**: Vom Tempel zum Freimaurer-Tempel.
+6. **Das Erbe in den Bauhütten**: Vom Tempel zum Freimaurer-Tempel.
 7. **Heute**: Wo das Erbe weiterwirkt - vielleicht.
 
 ## Zitate die kleben bleiben
@@ -719,16 +719,16 @@ nur Fiktion, lernt bei Waldrich die echten Quellen kennen.
 
 ## Lies danach
 
-- **Der Heilige Gral und seine Erben** (Baigent/Leigh/Lincoln) - die Mutter aller modernen Templer-Buecher.
-- **Tragedy and Hope** (Carroll Quigley) - die These der Eliten-Kontinuitaet.
-- **Das Atlantis-Geheimnis** (Andrew Tomas) - aelteres Wissen, das Templer empfangen haben koennten.
+- **Der Heilige Gral und seine Erben** (Baigent/Leigh/Lincoln) - die Mutter aller modernen Templer-Bücher.
+- **Tragedy and Hope** (Carroll Quigley) - die These der Eliten-Kontinuität.
+- **Das Atlantis-Geheimnis** (Andrew Tomas) - älteres Wissen, das Templer empfangen haben könnten.
 
 ## Praktisches
 
 - **Schwierigkeit**: Mittel - solide Vorkenntnisse Mittelalter hilfreich.
 - **Lesezeit**: ca. 10-12 Stunden
 - **Bestes Zeitfenster**: Lange Winterabende.
-- **Verfuegbar als**: Print (Pattloch/Droemer), eBook
+- **Verfügbar als**: Print (Pattloch/Droemer), eBook
 ''',
     category: 'Geschichte',
     type: 'book',
@@ -765,35 +765,35 @@ nur Fiktion, lernt bei Waldrich die echten Quellen kennen.
 
 **Fereydoon Batmanghelidj - 1992 - Heilmethoden/Wasser - ~220 Seiten**
 
-## Warum dieses Buch dein Weltbild veraendert
+## Warum dieses Buch dein Weltbild verändert
 
 Fereydoon Batmanghelidj (1931-2004) wurde 1979 als politischer Gefangener im
-Evin-Gefaengnis in Teheran eingesperrt. Als Arzt ohne Medikamente musste er
-Mitgefangene behandeln. Bei einem Mann mit blutendem Magengeschwuer hatte er
+Evin-Gefängnis in Teheran eingesperrt. Als Arzt ohne Medikamente musste er
+Mitgefangene behandeln. Bei einem Mann mit blutendem Magengeschwür hatte er
 nichts ausser Wasser. Er gab ihm zwei Glas. Die Schmerzen verschwanden in
 acht Minuten. Er gab dem Mann alle drei Stunden zwei Glas Wasser. Das
-Geschwuer heilte. Es war der Beginn einer 21-jaehrigen Recherche, die in
-diesem Buch muendete.
+Geschwür heilte. Es war der Beginn einer 21-jährigen Recherche, die in
+diesem Buch mündete.
 
 Batmanghelidjs zentrale These: Die moderne Medizin verwechselt systematisch
-chronische Dehydration mit Krankheit. Der Koerper signalisiert Wassermangel
-nicht zuerst mit Durst (das ist das schwaechste Signal), sondern mit
-Histamin-Ausschuettung, Schmerzen (Rueckenschmerzen, Kopfschmerzen,
-Magenschmerzen), erhoehtem Blutdruck, Cholesterin, Asthma, Allergien.
-Aerzte sehen das Symptom und verschreiben Pillen, die genau jene Histamin-
-Antwort unterdruecken, die der Koerper braucht, um Wasser anzufordern.
+chronische Dehydration mit Krankheit. Der Körper signalisiert Wassermangel
+nicht zuerst mit Durst (das ist das schwächste Signal), sondern mit
+Histamin-Ausschüttung, Schmerzen (Rückenschmerzen, Kopfschmerzen,
+Magenschmerzen), erhöhtem Blutdruck, Cholesterin, Asthma, Allergien.
+Ärzte sehen das Symptom und verschreiben Pillen, die genau jene Histamin-
+Antwort unterdrücken, die der Körper braucht, um Wasser anzufordern.
 
-Sein Modell: Der Koerper besteht aus ca. 75% Wasser, das Gehirn aus 85%.
-Wenn die intrazellulaere Wassermenge sinkt, kannibalisiert der Koerper:
+Sein Modell: Der Körper besteht aus ca. 75% Wasser, das Gehirn aus 85%.
+Wenn die intrazelluläre Wassermenge sinkt, kannibalisiert der Körper:
 Er zieht Wasser aus weniger wichtigen Bereichen (Bindegewebe, Bandscheiben,
 Magenschleimhaut) ab, um die Vitalorgane zu versorgen. Das Ergebnis:
-Bandscheibenvorfaelle, Magengeschwuere, Verstopfung, trockene Haut,
-chronische Mueidigkeit.
+Bandscheibenvorfaelle, Magengeschwüre, Verstopfung, trockene Haut,
+chronische Müdigkeit.
 
-Die Therapie ist verstoerend einfach: 2-3 Liter reines Wasser taeglich
-(NICHT Kaffee, Tee, Saft, Cola - die wirken diuretisch und verschaerfen
-das Problem), plus ungefaehr 1/2 Teeloeffel ungeraffiges Meersalz pro Liter
-(fuer den Elektrolyt-Haushalt). Punkt. Keine Wunder-Pille, keine
+Die Therapie ist verstörend einfach: 2-3 Liter reines Wasser täglich
+(NICHT Kaffee, Tee, Saft, Cola - die wirken diuretisch und verschärfen
+das Problem), plus ungefähr 1/2 Teelöffel ungeraffiges Meersalz pro Liter
+(für den Elektrolyt-Haushalt). Punkt. Keine Wunder-Pille, keine
 99-Euro-Therapie.
 
 Skeptiker sagen, Batmanghelidj habe seine Hypothesen nie randomisiert
@@ -807,16 +807,16 @@ Defizit. Probiere zwei Wochen lang 2,5 Liter reines Wasser pro Tag.
 Beobachte, was passiert.
 
 Was du nach dem Lesen anders siehst: Dein Wasserglas. Deine Kopfschmerzen.
-Den industriellen Komplex aus Pharma, Bewerbung und "Lifestyle-Getraenken".
+Den industriellen Komplex aus Pharma, Bewerbung und "Lifestyle-Getränken".
 
-## Schluessel-Kapitel
+## Schlüssel-Kapitel
 
 1. **Die Evin-Erfahrung**: Wie es begann.
 2. **Das Histamin-Modell**: Schmerz als Durstsignal.
-3. **Rueckenschmerzen und Bandscheiben**: 80% durch Dehydration.
-4. **Bluthochdruck**: Was die Pharma nicht erzaehlt.
+3. **Rückenschmerzen und Bandscheiben**: 80% durch Dehydration.
+4. **Bluthochdruck**: Was die Pharma nicht erzählt.
 5. **Asthma und Allergien**: Wasser und Salz statt Cortison.
-6. **Diabetes Typ 2**: Pankreas-Erschoepfung durch chronischen Wassermangel.
+6. **Diabetes Typ 2**: Pankreas-Erschöpfung durch chronischen Wassermangel.
 7. **Das praktische Programm**: 2,5 Liter + Salz - so geht es.
 
 ## Zitate die kleben bleiben
@@ -832,15 +832,15 @@ Den industriellen Komplex aus Pharma, Bewerbung und "Lifestyle-Getraenken".
 ## Lies danach
 
 - **Wasser - Die geheime Macht** (Masaru Emoto) - die energetische Seite des Wassers.
-- **Heile deinen Koerper** (Louise Hay) - die mentale Seite der Heilung.
-- **Salt Sugar Fat** (Michael Moss) - warum unsere Getraenke uns dehydrieren.
+- **Heile deinen Körper** (Louise Hay) - die mentale Seite der Heilung.
+- **Salt Sugar Fat** (Michael Moss) - warum unsere Getränke uns dehydrieren.
 
 ## Praktisches
 
-- **Schwierigkeit**: Einsteiger - sehr verstaendlich.
+- **Schwierigkeit**: Einsteiger - sehr verständlich.
 - **Lesezeit**: ca. 5-6 Stunden
 - **Bestes Zeitfenster**: An einem Wochenende, dann sofort umsetzen.
-- **Verfuegbar als**: Print (VAK Verlag), eBook
+- **Verfügbar als**: Print (VAK Verlag), eBook
 ''',
     category: 'Heilmethoden',
     type: 'book',
@@ -873,30 +873,30 @@ Den industriellen Komplex aus Pharma, Bewerbung und "Lifestyle-Getraenken".
     fullContent: '''
 # UFO-Akten Deutschland
 
-> _40 Jahre dokumentierte UFO-Faelle in Deutschland - kein Hollywood, sondern Behoerden-Akten._
+> _40 Jahre dokumentierte UFO-Faelle in Deutschland - kein Hollywood, sondern Behörden-Akten._
 
 **Hans-Werner Peiniger - 2010 - UFO/Bundesrepublik - ~280 Seiten**
 
-## Warum dieses Buch dein Weltbild veraendert
+## Warum dieses Buch dein Weltbild verändert
 
-Hans-Werner Peiniger ist Gruender und Leiter der GEP (Gesellschaft zur
-Erforschung des UFO-Phaenomens), die seit 1972 in Luedenscheid systematisch
+Hans-Werner Peiniger ist Gründer und Leiter der GEP (Gesellschaft zur
+Erforschung des UFO-Phänomens), die seit 1972 in Lüdenscheid systematisch
 deutsche UFO-Sichtungen sammelt, analysiert und archiviert. Im Gegensatz zu
-US-amerikanischen Buechern, die oft mit Verschwoerungs-Pathos auftreten,
+US-amerikanischen Büchern, die oft mit Verschwörungs-Pathos auftreten,
 arbeitet Peiniger trocken, methodisch, deutsch-skeptisch. 95% aller Faelle
 loest die GEP als IFOs (Identifizierte Flugobjekte: Wetterballone,
-Iridium-Flares, Drohnen, Linsenwolken, Venus). Die uebrigen 5% sind
+Iridium-Flares, Drohnen, Linsenwolken, Venus). Die übrigen 5% sind
 faszinierender als alles, was Hollywood produziert.
 
 Das Buch dokumentiert die wichtigsten deutschen Faelle: die Greifswald-
 Lichter (1990, mehrere tausend Augenzeugen, NVA und Bundeswehr alarmiert),
-der Fall Pohlheim (1996, Polizist filmt scheibenfoermiges Objekt), die
-Sichtung ueber Halle (2007, von Lufthansa-Crew gemeldet), der Fall
+der Fall Pohlheim (1996, Polizist filmt scheibenförmiges Objekt), die
+Sichtung über Halle (2007, von Lufthansa-Crew gemeldet), der Fall
 Friesoythe (1989, 5 Zeugen, Bodenspuren), der Heilbronner UAP-Vorfall
 (2018, militaerischer Radar-Kontakt).
 
 Peiniger zeigt auch: Die Bundesregierung leugnet offiziell jede UFO-
-Forschung, waehrend die USA seit 2017 (AATIP-Programm), Frankreich
+Forschung, während die USA seit 2017 (AATIP-Programm), Frankreich
 (GEIPAN) und Chile (CEFAA) offizielle staatliche Untersuchungsstellen
 betreiben. Auf Bundestags-Anfragen der Linken (2009, 2013) und FDP (2018)
 gab es Standard-Antworten: "Es liegen der Bundesregierung keine
@@ -906,25 +906,25 @@ und 2009 jeweils Studien zu UFOs erstellt - die Existenz der Studien
 wurde lange bestritten.
 
 Der Aha-Moment: Das UFO-Thema ist nicht "esoterischer Quatsch", sondern
-ein Lehrstueck in offizieller Verleugnung. Nach dem Pentagon-UAP-Report
-2021, der zugab dass etwa 144 Faelle des US-Militaers ungeklaert sind,
+ein Lehrstück in offizieller Verleugnung. Nach dem Pentagon-UAP-Report
+2021, der zugab dass etwa 144 Faelle des US-Militärs ungeklärt sind,
 und nach dem AARO-Report 2024, ist die alte Linie "es gibt nichts" nicht
 mehr haltbar. Peinigers Buch zeigt, dass auch Deutschland seinen Anteil
-an unerklaerlichen Vorfaellen hat - dokumentiert von Piloten, Polizisten,
-Militaer-Radarstationen.
+an unerklärlichen Vorfaellen hat - dokumentiert von Piloten, Polizisten,
+Militär-Radarstationen.
 
 Was du nach dem Lesen anders siehst: Die deutsche Medienlandschaft, die das
-Thema mit Spott begegnet (waehrend die NYT seit 2017 ernsthaft berichtet).
+Thema mit Spott begegnet (während die NYT seit 2017 ernsthaft berichtet).
 Und du verstehst, dass die Frage nicht "Existieren UFOs?" lautet, sondern:
 "Was sind diese 5% nicht-erklärter Phänomene?"
 
-## Schluessel-Kapitel
+## Schlüssel-Kapitel
 
 1. **Die GEP-Methodik**: Wie wissenschaftliche UFO-Forschung funktioniert.
-2. **Greifswald 1990**: Massensichtung in der spaeten DDR.
-3. **Pohlheim 1996**: Polizei-Video als Lehrstueck.
+2. **Greifswald 1990**: Massensichtung in der späten DDR.
+3. **Pohlheim 1996**: Polizei-Video als Lehrstück.
 4. **Friesoythe 1989**: Mehrzeugen-Fall mit Bodenspuren.
-5. **Heilbronner Radarkontakt 2018**: Militaerische Doppelbestaetigung.
+5. **Heilbronner Radarkontakt 2018**: Militaerische Doppelbestätigung.
 6. **Die Akten der Wissenschaftlichen Dienste**: Was der Bundestag verschwieg.
 7. **Internationale Vergleichsstudien**: USA, Frankreich, Chile, Japan.
 
@@ -947,7 +947,7 @@ Und du verstehst, dass die Frage nicht "Existieren UFOs?" lautet, sondern:
 - **Schwierigkeit**: Mittel - viel technische Faktendichte.
 - **Lesezeit**: ca. 8-10 Stunden
 - **Bestes Zeitfenster**: Im klaren Kopf, abends nicht ideal.
-- **Verfuegbar als**: Print (Ancient Mail Verlag), Antiquariate
+- **Verfügbar als**: Print (Ancient Mail Verlag), Antiquariate
 ''',
     category: 'UFOs',
     type: 'book',
@@ -985,66 +985,66 @@ Und du verstehst, dass die Frage nicht "Existieren UFOs?" lautet, sondern:
 
 **Andrew Tomas - 1972 - Versunkene Hochkultur - ~250 Seiten**
 
-## Warum dieses Buch dein Weltbild veraendert
+## Warum dieses Buch dein Weltbild verändert
 
-Andrew Tomas (1906-2001), russischstaemmiger Forscher und
+Andrew Tomas (1906-2001), russischstämmiger Forscher und
 Wissenschaftsjournalist, der jahrzehntelang in Australien und Frankreich
 lebte, schrieb mit "We Are Not the First" (1971) und "Atlantis: From Legend
 to Discovery" (1972) zwei Werke, die zu Standard-Referenzen der
-alternativen Archaeologie wurden - lange bevor Erich von Daeniken oder
-Graham Hancock dieses Feld populaer machten.
+alternativen Archäologie wurden - lange bevor Erich von Däniken oder
+Graham Hancock dieses Feld populär machten.
 
 Tomas' Methode ist nicht spekulativ, sondern vergleichend: Er sammelt aus
-griechischen (Platon, Diodorus), aegyptischen (Manetho, Pyramiden-Texte),
+griechischen (Platon, Diodorus), ägyptischen (Manetho, Pyramiden-Texte),
 keltischen (Mabinogion), indischen (Mahabharata), chinesischen (Shan Hai
-Jing), suedamerikanischen (Popol Vuh) und nordafrikanischen Quellen
-saemtliche Berichte ueber eine versunkene Hochkultur - und findet
-verbluiffende Uebereinstimmungen: Inselreich im Westen, hochentwickelte
-Technik, kataklysmischer Untergang, einige Ueberlebende, die das Wissen
+Jing), südamerikanischen (Popol Vuh) und nordafrikanischen Quellen
+sämtliche Berichte über eine versunkene Hochkultur - und findet
+verbluiffende Übereinstimmungen: Inselreich im Westen, hochentwickelte
+Technik, kataklysmischer Untergang, einige Überlebende, die das Wissen
 verteilen.
 
 Platons "Timaios" und "Kritias" (ca. 360 v.Chr.) bleiben die Hauptquelle:
-9000 Jahre vor Solon (also ca. 9600 v.Chr.) sei eine maechtige Insel
+9000 Jahre vor Solon (also ca. 9600 v.Chr.) sei eine mächtige Insel
 "jenseits der Säulen des Herakles" durch Erdbeben und Flut in einer
 einzigen Nacht versunken. Tomas zeigt, dass dieses Datum bemerkenswert nah
 an der wissenschaftlich belegten Younger-Dryas-Klimakatastrophe (12900 -
 11700 v.Chr.) liegt, bei der die Meeresspiegel um 120 Meter stiegen.
 
 Tomas spekuliert nicht, wo Atlantis lag - er zeigt vielmehr, dass die
-Atlantis-Geschichte in vielen Kulturen unabhaengig voneinander dokumentiert
+Atlantis-Geschichte in vielen Kulturen unabhängig voneinander dokumentiert
 ist. Sein zentrales Argument: Wenn 9 verschiedene Kulturen auf 3 Kontinenten
-unabhaengig voneinander von einer kataklysmischen Flut sprechen, die eine
-fortgeschrittene Zivilisation ausloeschte - ist das wahrscheinlich kein
+unabhängig voneinander von einer kataklysmischen Flut sprechen, die eine
+fortgeschrittene Zivilisation auslöschte - ist das wahrscheinlich kein
 Mythos.
 
-Heute relevant: Die Funde von Goebekli Tepe (12000 Jahre alt), die Karten
+Heute relevant: Die Funde von Göbekli Tepe (12000 Jahre alt), die Karten
 von Piri Reis (zeigt eisfreies antarktisches Land), die Indus-Tal-
 Zivilisation (deren Schrift unentziffert ist), die Megalith-Tempel von
-Malta - alles verstaerkt Tomas' These, dass die offizielle
-Archaeologie-Chronologie ("alles begann mit Sumer 3500 v.Chr.")
-unvollstaendig ist.
+Malta - alles verstärkt Tomas' These, dass die offizielle
+Archäologie-Chronologie ("alles begann mit Sumer 3500 v.Chr.")
+unvollständig ist.
 
 Der Aha-Moment: Du verstehst, dass Mythen Geschichtsspeicher sind. Sie
-sind nicht "ausgedacht", sondern oral ueberlieferte Erinnerung, die ueber
-Generationen verschluesselt wurde. Die Sintflut, Atlantis, der goldene
-Zeitalter - alles sind moeglicherweise Echos realer Katastrophen.
+sind nicht "ausgedacht", sondern oral überlieferte Erinnerung, die über
+Generationen verschlüsselt wurde. Die Sintflut, Atlantis, der goldene
+Zeitalter - alles sind möglicherweise Echos realer Katastrophen.
 
-Was du nach dem Lesen anders siehst: Jeden archaeologischen Befund, der
+Was du nach dem Lesen anders siehst: Jeden archäologischen Befund, der
 "unerklärlich früh" ist. Die offizielle "Linear-Progression" der
-Menschheit. Die hartnaeckige Weigerung der Mainstream-Archaeologie,
-Atlantis ueberhaupt als Hypothese zu diskutieren.
+Menschheit. Die hartnäckige Weigerung der Mainstream-Archäologie,
+Atlantis überhaupt als Hypothese zu diskutieren.
 
-## Schluessel-Kapitel
+## Schlüssel-Kapitel
 
 1. **Platons Bericht**: Was die griechische Quelle wirklich sagt.
-2. **Aegypten und das Bes-Ratesetzen**: Die priesterliche Geschichts-
-   ueberlieferung.
-3. **Suedamerika**: Tiahuanaco, Nazca - Kolonien einer aelteren Kultur?
+2. **Ägypten und das Bes-Ratesetzen**: Die priesterliche Geschichts-
+   überlieferung.
+3. **Südamerika**: Tiahuanaco, Nazca - Kolonien einer älteren Kultur?
 4. **Die Atlantik-Linie**: Azoren, Kanaren, Bahamas - Bergspitzen einer
    versunkenen Landmasse?
 5. **Das Datum 9600 v.Chr.**: Younger-Dryas und die Megafauna-Aussterbung.
 6. **Die Weltflut-Mythen**: 200 Kulturen mit derselben Erinnerung.
-7. **Die Ueberlebenden**: Die Kulturbringer (Quetzalcoatl, Viracocha, Osiris).
+7. **Die Überlebenden**: Die Kulturbringer (Quetzalcoatl, Viracocha, Osiris).
 
 ## Zitate die kleben bleiben
 
@@ -1057,7 +1057,7 @@ Atlantis ueberhaupt als Hypothese zu diskutieren.
 ## Lies danach
 
 - **Fingerprints of the Gods** (Graham Hancock) - die moderne Fortsetzung.
-- **Die geheime Geschichte der Menschheit** (Cremo/Thompson) - die verbotene Archaeologie.
+- **Die geheime Geschichte der Menschheit** (Cremo/Thompson) - die verbotene Archäologie.
 - **Vimanas** (Childress) - die Technologie der versunkenen Kulturen.
 
 ## Praktisches
@@ -1065,8 +1065,8 @@ Atlantis ueberhaupt als Hypothese zu diskutieren.
 - **Schwierigkeit**: Mittel - viel komparative Mythologie.
 - **Lesezeit**: ca. 6-8 Stunden
 - **Bestes Zeitfenster**: Mit Atlas oder Karte griffbereit.
-- **Verfuegbar als**: Antiquariat (deutsche Erstausgabe Bauer Verlag),
-  englisch noch verfuegbar.
+- **Verfügbar als**: Antiquariat (deutsche Erstausgabe Bauer Verlag),
+  englisch noch verfügbar.
 ''',
     category: 'Archäologie',
     type: 'book',
@@ -1100,26 +1100,26 @@ Atlantis ueberhaupt als Hypothese zu diskutieren.
     fullContent: '''
 # Die geheime Geschichte der Menschheit
 
-> _900 Seiten Funde, die die Archaeologie aus den Schubladen verbannte - dokumentiert mit Quellen._
+> _900 Seiten Funde, die die Archäologie aus den Schubladen verbannte - dokumentiert mit Quellen._
 
-**Michael Cremo und Richard Thompson - 1993 - Verbotene Archaeologie - ~900 Seiten**
+**Michael Cremo und Richard Thompson - 1993 - Verbotene Archäologie - ~900 Seiten**
 
-## Warum dieses Buch dein Weltbild veraendert
+## Warum dieses Buch dein Weltbild verändert
 
 "Forbidden Archeology" (deutscher Titel: "Verbotene Archäologie" bzw. die
-gekuerzte Volksausgabe "Die geheime Geschichte der Menschheit") ist eines
-der akribischsten Werke alternativer Archaeologie. Cremo (Bhaktivedanta
+gekürzte Volksausgabe "Die geheime Geschichte der Menschheit") ist eines
+der akribischsten Werke alternativer Archäologie. Cremo (Bhaktivedanta
 Institute) und Thompson (Mathematiker, Bhaktivedanta Institute) sammelten
 acht Jahre lang in der Royal Geographical Society, der British Library,
 der Smithsonian, der Sorbonne und vielen weiteren Archiven jeden
-archaeologischen Fund, der nicht zur Standard-Theorie der menschlichen
+archäologischen Fund, der nicht zur Standard-Theorie der menschlichen
 Evolution passt - und legten 900 Seiten mit Quellenangaben vor, die
 behaupten: Anatomisch moderne Menschen lebten nachweisbar bereits vor
 Millionen Jahren, nicht erst vor 200.000.
 
-Beispiele aus dem Buch: Eiserne Naegel in Karbon-Schichten Schottlands (320
-Millionen Jahre), eine goldene Kette in Kohlenfloez Illinois (260 Mio.),
-Schuhabdruecke in Trilobiten-Schichten Utahs (505 Mio.), eine moderne
+Beispiele aus dem Buch: Eiserne Nägel in Karbon-Schichten Schottlands (320
+Millionen Jahre), eine goldene Kette in Kohlenflöz Illinois (260 Mio.),
+Schuhabdrücke in Trilobiten-Schichten Utahs (505 Mio.), eine moderne
 menschliche Hand-Skelett in California Gold (50 Mio.), die Calaveras-Skull
 (2-55 Mio.), Reutimann's Ambossstein mit eingegossener Metallschraube
 (Dordogne), die ica-Steine (Peru, zeigen Menschen mit Dinosauriern).
@@ -1128,8 +1128,8 @@ Cremos zentrales Argument ist NICHT, dass alle diese Funde echt sind. Sein
 Argument ist die "Wissensfilterung": Funde, die zur Darwin-Theorie passten,
 wurden publiziert. Funde, die nicht passten, wurden als Faelschung
 deklassifiziert, im Museumskeller "verloren", aus dem akademischen Diskurs
-verbannt. Das Phaenomen nennt er "knowledge filtration" - und es ist nicht
-auf Archaeologie beschraenkt.
+verbannt. Das Phänomen nennt er "knowledge filtration" - und es ist nicht
+auf Archäologie beschränkt.
 
 Der Aha-Moment: Du verstehst, wie Wissenschaft funktioniert - nicht als
 neutrale Wahrheitssuche, sondern als sozialer Prozess mit Karriereanreizen,
@@ -1137,29 +1137,29 @@ Paradigmen-Schutzmauern und ideologischen Filtern. Thomas Kuhn (Struktur
 wissenschaftlicher Revolutionen) hat das theoretisch beschrieben. Cremo/
 Thompson zeigen es am Material.
 
-Cremo wurde dafuer haeftig angegriffen - sein Hindu-Hintergrund (Vedische
-Schoepfungs-Geschichten kennen Menschen seit Milliarden Jahren) und sein
+Cremo wurde dafür häftig angegriffen - sein Hindu-Hintergrund (Vedische
+Schöpfungs-Geschichten kennen Menschen seit Milliarden Jahren) und sein
 Status als "Aussenseiter" wurden gegen ihn verwendet. Doch die
-Quellenangaben sind nachpruefbar. Wer die Originalpublikationen aus
+Quellenangaben sind nachprüfbar. Wer die Originalpublikationen aus
 "Nature", "American Anthropologist", "Proceedings of the Geological
-Society" der 1880er-1920er Jahre nachschlaegt, findet die meisten Funde
+Society" der 1880er-1920er Jahre nachschlägt, findet die meisten Funde
 genau so beschrieben wie Cremo sie zitiert.
 
-Heute relevant: Die Goebekli-Tepe-Funde (12000 Jahre, Megalith-Tempel
+Heute relevant: Die Göbekli-Tepe-Funde (12000 Jahre, Megalith-Tempel
 durch "Jäger und Sammler"), die Denisova-Hominiden (erst 2010 entdeckt,
 verheiratet mit Homo sapiens), die polynesischen DNA-Spuren in
-Suedamerika - die offizielle Chronologie hat in den letzten 20 Jahren
+Südamerika - die offizielle Chronologie hat in den letzten 20 Jahren
 massive Revisionen erfahren.
 
 Was du nach dem Lesen anders siehst: jedes Wissenschafts-Lehrbuch. Die
 Frage "Was darf gewusst werden?" ist genauso wichtig wie "Was ist wahr?"
 
-## Schluessel-Kapitel
+## Schlüssel-Kapitel
 
-1. **Wissensfilterung**: Die soziale Anatomie des Verdraengens.
-2. **Stein-Werkzeuge des Tertiaer**: Frueh- bis Mittel-Eozaen (50 Mio.).
+1. **Wissensfilterung**: Die soziale Anatomie des Verdrängens.
+2. **Stein-Werkzeuge des Tertiär**: Früh- bis Mittel-Eozän (50 Mio.).
 3. **Anatomisch moderne Skelette**: Castenedolo, Calaveras, Galley Hill.
-4. **Out-of-Place Artifacts**: Naegel, Schrauben, Vasen in tiefen Schichten.
+4. **Out-of-Place Artifacts**: Nägel, Schrauben, Vasen in tiefen Schichten.
 5. **Die Klerikalisierung Darwins**: Wie Evolution zur Religion wurde.
 6. **Vedische Chronologien**: 8.4 Millionen Spezies, Yugas, Zyklen.
 7. **Konsequenzen**: Wenn das alte Modell faellt, was tritt an seine Stelle?
@@ -1174,16 +1174,16 @@ Frage "Was darf gewusst werden?" ist genauso wichtig wie "Was ist wahr?"
 
 ## Lies danach
 
-- **Das Atlantis-Geheimnis** (Tomas) - die mythologische Saeule.
+- **Das Atlantis-Geheimnis** (Tomas) - die mythologische Säule.
 - **Vimanas** (Childress) - die Technologie-Frage.
-- **Fingerprints of the Gods** (Hancock) - die geo-archaeologische Saeule.
+- **Fingerprints of the Gods** (Hancock) - die geo-archäologische Säule.
 
 ## Praktisches
 
 - **Schwierigkeit**: Tief - akademischer Apparat, 900 Seiten.
 - **Lesezeit**: ca. 25-30 Stunden (volle Version), 8 Stunden (Kurzfassung).
 - **Bestes Zeitfenster**: Kapitelweise. Notizen machen.
-- **Verfuegbar als**: Print (Bharadvaja Institute), englisch + deutsche Kurzfassung.
+- **Verfügbar als**: Print (Bharadvaja Institute), englisch + deutsche Kurzfassung.
 ''',
     category: 'Archäologie',
     type: 'book',
@@ -1220,18 +1220,18 @@ Frage "Was darf gewusst werden?" ist genauso wichtig wie "Was ist wahr?"
 
 **Masaru Emoto - 1999 - Wasserforschung/Bewusstsein - ~190 Seiten**
 
-## Warum dieses Buch dein Weltbild veraendert
+## Warum dieses Buch dein Weltbild verändert
 
 Masaru Emoto (1943-2014) war japanischer Geschaeftsmann und Alternativ-
 forscher, der sich ab 1994 einer Frage widmete, die kein westlicher
 Mainstream-Wissenschaftler stellen wollte: Reagiert Wasser auf nicht-
-materielle Einfluesse - Worte, Musik, Gedanken? Seine Methode: Er liess
+materielle Einflüsse - Worte, Musik, Gedanken? Seine Methode: Er liess
 Wasserproben (Leitungswasser aus Tokio, Bergquellwasser, Wasser aus
-verseuchten Fluessen) unter standardisierten Bedingungen einfrieren und
+verseuchten Flüssen) unter standardisierten Bedingungen einfrieren und
 fotografierte unter dem Mikroskop die entstehenden Eiskristalle bei -25
-Grad. Das Ergebnis fuellt sein Buch: Wasser, das mit "Danke", "Liebe",
+Grad. Das Ergebnis füllt sein Buch: Wasser, das mit "Danke", "Liebe",
 Bach-Musik, Gebeten "behandelt" wurde, bildete symmetrische, hexagonale,
-schoene Kristalle. Wasser mit "Du Idiot", Heavy-Metal, Verfluchungen
+schöne Kristalle. Wasser mit "Du Idiot", Heavy-Metal, Verfluchungen
 bildete chaotische, asymmetrische, gebrochene Strukturen oder gar keine.
 
 Skeptiker (James Randi, William Tiller-Kritiker) weisen zu Recht darauf
@@ -1242,36 +1242,36 @@ nie der Behauptung "ich beweise X". Er sagte: "Schaut, was ich beobachte -
 forscht weiter."
 
 Wichtiger als die Kristallfotos ist Emotos Frage: Wenn der menschliche
-Koerper zu 70% aus Wasser besteht, und wenn Wasser "Information" speichert
-oder transportiert - was bedeutet das fuer unsere Sprache, fuer Streit,
-fuer Lob, fuer Selbstgespraeche, fuer Gebete, fuer Meditation?
+Körper zu 70% aus Wasser besteht, und wenn Wasser "Information" speichert
+oder transportiert - was bedeutet das für unsere Sprache, für Streit,
+für Lob, für Selbstgespräche, für Gebete, für Meditation?
 
 Die wissenschaftliche Datenlage zu "Wasser als Informationsspeicher" ist
 heute differenzierter als 1999. Luc Montagnier (Nobelpreis Medizin 2008
-fuer HIV-Entdeckung) publizierte 2009 eine umstrittene Studie zu
-elektromagnetischen Signalen in stark verduennten DNA-Loesungen ("DNA
+für HIV-Entdeckung) publizierte 2009 eine umstrittene Studie zu
+elektromagnetischen Signalen in stark verdünnten DNA-Lösungen ("DNA
 Memory in Water"). Gerald Pollack (University of Washington) erforscht
 seit 2005 die "vierte Phase" des Wassers (Exclusion Zone Water, "EZ-Water"),
 die strukturierte hexagonale Schichten bildet. Die Wasserforschung ist
-weit weniger abgeschlossen, als Schullehrbuecher suggerieren.
+weit weniger abgeschlossen, als Schullehrbücher suggerieren.
 
 Der Aha-Moment ist nicht "Emoto hat recht", sondern: Wir leben in einer
 Kultur, die Wasser als inerten "H2O-Lieferanten" behandelt. Wenn Wasser
-auch nur einen Bruchteil dessen kann, was Emoto vermutet, veraendert das
-alles - vom Trinkwasser ueber Heilen bis Landwirtschaft.
+auch nur einen Bruchteil dessen kann, was Emoto vermutet, verändert das
+alles - vom Trinkwasser über Heilen bis Landwirtschaft.
 
 Was du nach dem Lesen anders siehst: dein Trinkwasser. Deine Sprache
-(zu dir selbst, ueber dich selbst). Den Unterschied zwischen Quellwasser
+(zu dir selbst, über dich selbst). Den Unterschied zwischen Quellwasser
 und Leitungswasser. Den Sinn von Segen, Gebet, Mantras.
 
-## Schluessel-Kapitel
+## Schlüssel-Kapitel
 
 1. **Die Methodik**: Wie die Kristallfotografie entstand.
 2. **Worte und Wasser**: "Liebe & Danke" vs. "Du Narr".
 3. **Musik und Wasser**: Bach vs. Heavy Metal.
 4. **Verschmutztes Wasser, gebetetes Wasser**: Der Biwa-See-Versuch.
 5. **Mensch und Wasser**: Was geschieht in unseren 70%?
-6. **Globale Implikationen**: Wasser als planetares Gedaechtnis.
+6. **Globale Implikationen**: Wasser als planetares Gedächtnis.
 
 ## Zitate die kleben bleiben
 
@@ -1285,14 +1285,14 @@ und Leitungswasser. Den Sinn von Segen, Gebet, Mantras.
 
 - **Die Heilkraft des Wassers** (Batmanghelidj) - die biomedizinische Seite.
 - **The Fourth Phase of Water** (Gerald Pollack) - die akademische Wasserforschung.
-- **Heile deinen Koerper** (Louise Hay) - die mentale Heilungs-Saeule.
+- **Heile deinen Körper** (Louise Hay) - die mentale Heilungs-Säule.
 
 ## Praktisches
 
 - **Schwierigkeit**: Einsteiger - viel Bildmaterial.
 - **Lesezeit**: ca. 3-4 Stunden
 - **Bestes Zeitfenster**: Mit ruhigem Hintergrund - Reflexion noetig.
-- **Verfuegbar als**: Print (Koha Verlag), eBook
+- **Verfügbar als**: Print (Koha Verlag), eBook
 ''',
     category: 'Wasser',
     type: 'book',
@@ -1325,35 +1325,35 @@ und Leitungswasser. Den Sinn von Segen, Gebet, Mantras.
     fullContent: '''
 # Die Akte 51
 
-> _Die erste investigativ recherchierte Geschichte der geheimsten Militaerbasis der USA._
+> _Die erste investigativ recherchierte Geschichte der geheimsten Militärbasis der USA._
 
-**Annie Jacobsen - 2011 - Geheime Militaerbasis - ~520 Seiten**
+**Annie Jacobsen - 2011 - Geheime Militärbasis - ~520 Seiten**
 
-## Warum dieses Buch dein Weltbild veraendert
+## Warum dieses Buch dein Weltbild verändert
 
 Annie Jacobsen ist Pulitzer-Finalistin, Stab-Autorin der Los Angeles Times
-Magazine, und schrieb mit "Area 51" das erste Buch ueber die legendaere
-Wuestenbasis in Nevada, das nicht auf Spekulation, sondern auf
+Magazine, und schrieb mit "Area 51" das erste Buch über die legendäre
+Wüstenbasis in Nevada, das nicht auf Spekulation, sondern auf
 deklassifizierten CIA-Akten, FOIA-Anfragen und 74 namentlich genannten
 Interviews mit ehemaligen Mitarbeitern beruht. Sie ist keine "UFOlogin",
-keine Verschwoerungstheoretikerin - sie ist Investigativ-Journalistin.
+keine Verschwörungstheoretikerin - sie ist Investigativ-Journalistin.
 Genau das macht das Buch so wertvoll.
 
 Jacobsen rekonstruiert die wahre Geschichte: 1955 errichtete die CIA in
-Groom Lake (Nevada) eine geheime Basis fuer die Entwicklung des U-2-
-Spionageflugzeugs (Projekt Aquatone), 1962 fuer die A-12 Oxcart, spaeter
+Groom Lake (Nevada) eine geheime Basis für die Entwicklung des U-2-
+Spionageflugzeugs (Projekt Aquatone), 1962 für die A-12 Oxcart, später
 SR-71 Blackbird, F-117 Stealth, B-2 Bomber, Drohnen, Tarnkappen-Helikopter.
 Viele "UFO-Sichtungen" der 50er und 60er Jahre - oval, lautlos, extrem
-schnell, ungewoehnliche Flugmanoever - waren CIA-Testfluege.
+schnell, ungewöhnliche Flugmanöver - waren CIA-Testflüge.
 
-Das macht aber nicht das Buch beruehmt-beruechtigt, sondern das letzte
+Das macht aber nicht das Buch berühmt-berüchtigt, sondern das letzte
 Kapitel. Jacobsens Quelle (EG&G-Ingenieur, anonym) behauptet: Die
 Roswell-Truemmer von 1947 waren weder Wetterballon noch Alien-UFO, sondern
 ein sowjetisches Experiment. Stalin habe von Mengele (der bis 1949 in der
-sowjetischen Zone arbeitete) genetisch modifizierte Kinder (gross-koepfig,
-kleinwuechsig, "alien-aussehend") bekommen, in einen Horten-Nurfluegler
-gesetzt und ueber den USA abgeworfen, um eine Massenpanik wie bei Orson
-Welles' Marsmenschen-Hoerspiel 1938 auszuloesen.
+sowjetischen Zone arbeitete) genetisch modifizierte Kinder (gross-köpfig,
+kleinwüchsig, "alien-aussehend") bekommen, in einen Horten-Nurflügler
+gesetzt und über den USA abgeworfen, um eine Massenpanik wie bei Orson
+Welles' Marsmenschen-Hörspiel 1938 auszulösen.
 
 Diese These ist explosiv - und umstritten. Jacobsen selbst sagt: "Es ist
 eine Quelle. Eine sehr gut platzierte Quelle. Aber eine Quelle." Sie
@@ -1361,23 +1361,23 @@ verifiziert es nicht, sie behauptet nicht es sei Wahrheit. Sie publiziert
 es, weil es konsistent mit anderen Indizien ist.
 
 Wichtiger als diese eine Behauptung ist das gesamte Buch: Es zeigt, wie
-der amerikanische "Black Budget" funktioniert (jaehrlich ueber 80
-Milliarden Dollar geheime Militaerausgaben, 75 Jahre lang), wie Konzerne
+der amerikanische "Black Budget" funktioniert (jährlich über 80
+Milliarden Dollar geheime Militärausgaben, 75 Jahre lang), wie Konzerne
 (Lockheed, EG&G, Northrop) und Geheimdienste verzahnt sind, und wie
-gesellschaftliche Mythen (UFOs) auch von Geheimdiensten genaehrt werden,
+gesellschaftliche Mythen (UFOs) auch von Geheimdiensten genährt werden,
 um echte Programme zu tarnen.
 
 Der Aha-Moment: Hinter "Aliens" steht oft ganz irdische, terrestrische
-Technologie und Geheimhaltung. Das macht die Realitaet nicht harmloser -
+Technologie und Geheimhaltung. Das macht die Realität nicht harmloser -
 es macht sie nur kompliziert anders.
 
-Was du nach dem Lesen anders siehst: Das Phaenomen UFO/UAP. Die
+Was du nach dem Lesen anders siehst: Das Phänomen UFO/UAP. Die
 amerikanische Geheimdienstarchitektur. Die ethischen Grenzen, die der
 Black Budget kaschiert. Den Sinn von Whistleblowern wie Bob Lazar.
 
-## Schluessel-Kapitel
+## Schlüssel-Kapitel
 
-1. **Die Gruendung 1955**: Eisenhower, Allen Dulles, Kelly Johnson.
+1. **Die Gründung 1955**: Eisenhower, Allen Dulles, Kelly Johnson.
 2. **U-2 und A-12**: Die Spionage-Revolution.
 3. **Roswell 1947**: Die Mengele-Stalin-These.
 4. **Project Aquiline**: Die ersten Drohnen.
@@ -1403,8 +1403,8 @@ Black Budget kaschiert. Den Sinn von Whistleblowern wie Bob Lazar.
 
 - **Schwierigkeit**: Mittel - viele Eigennamen, Programme.
 - **Lesezeit**: ca. 14-16 Stunden
-- **Bestes Zeitfenster**: Ueber 2-3 Wochen verteilt.
-- **Verfuegbar als**: Print (Goldmann/Riemann), eBook, englisches Original (Little, Brown)
+- **Bestes Zeitfenster**: Über 2-3 Wochen verteilt.
+- **Verfügbar als**: Print (Goldmann/Riemann), eBook, englisches Original (Little, Brown)
 ''',
     category: 'UFOs',
     type: 'book',
@@ -1442,22 +1442,22 @@ Black Budget kaschiert. Den Sinn von Whistleblowern wie Bob Lazar.
 
 **Carl Bernstein - 1977 - CIA und Medien - Aufsatz (~50 Seiten), Originaltext "The CIA and the Media" in Rolling Stone**
 
-## Warum dieses Buch dein Weltbild veraendert
+## Warum dieses Buch dein Weltbild verändert
 
-Carl Bernstein ist eine Haelfte des Watergate-Duos (mit Bob Woodward), das
-1972-74 Richard Nixons Praesidentschaft zu Fall brachte. Drei Jahre nach
-Nixons Ruecktritt publizierte Bernstein am 20. Oktober 1977 in "Rolling
+Carl Bernstein ist eine Hälfte des Watergate-Duos (mit Bob Woodward), das
+1972-74 Richard Nixons Präsidentschaft zu Fall brachte. Drei Jahre nach
+Nixons Rücktritt publizierte Bernstein am 20. Oktober 1977 in "Rolling
 Stone" einen 25.000-Worte-Aufsatz mit dem nüchternen Titel "The CIA and
 the Media". Es ist kein Buch im konventionellen Sinn - aber es ist die
-beste Primaerquelle ueber den vermutlich groessten Medienmanipulations-
+beste Primaerquelle über den vermutlich groessten Medienmanipulations-
 skandal der westlichen Nachkriegsgeschichte.
 
-Bernstein hatte ueber Monate Akten der Church-Kommission (Senate Church
+Bernstein hatte über Monate Akten der Church-Kommission (Senate Church
 Committee, 1975-76) und der Pike-Kommission (House) ausgewertet, plus
 70 ehemalige CIA-Mitarbeiter und Journalisten interviewt. Sein Befund:
 Mindestens 400 amerikanische Journalisten (von der New York Times, CBS,
 Time-Life, NBC, Newsweek, Reuters, Hearst, Scripps-Howard, Mutual) waren
-seit den fruehen 1950er-Jahren auf der Gehaltsliste der CIA - als
+seit den frühen 1950er-Jahren auf der Gehaltsliste der CIA - als
 Korrespondenten, Stringer, Auslandsreporter, Verleger. Sie schmuggelten
 CIA-Informationen, schrieben CIA-Storys auf, gaben Quellen weiter,
 recruitierten andere Journalisten.
@@ -1465,15 +1465,15 @@ recruitierten andere Journalisten.
 Das Programm hiess intern "Operation Mockingbird", oft auch nur "MOCKING
 BIRD". Es war seit 1948 unter Frank Wisner (Office of Policy Coordination)
 operativ. Allen Dulles (CIA-Direktor 1953-61) baute es aus. Berichtete
-1955 Joseph Alsop (Kolumnist) der CIA aus den Philippinen, ueber Stuart
-Alsop, ueber Walter Lippmann, ueber Henry Luce (Time-Life-Verleger), ueber
+1955 Joseph Alsop (Kolumnist) der CIA aus den Philippinen, über Stuart
+Alsop, über Walter Lippmann, über Henry Luce (Time-Life-Verleger), über
 William Paley (CBS-Chef) und Arthur Hays Sulzberger (NYT-Herausgeber).
 Diese Namen waren nicht "Whistleblower" - das waren die Achsen des
 amerikanischen Journalismus.
 
 Bernsteins zentrales Argument: Die Church-Kommission verheimlichte 1976
 einen Grossteil dieser Erkenntnisse. CIA-Direktor George H.W. Bush und
-NYT-Chefredakteur A.M. Rosenthal lobbyierten erfolgreich dafuer, die
+NYT-Chefredakteur A.M. Rosenthal lobbyierten erfolgreich dafür, die
 Namen geheim zu halten. Bernstein schrieb seinen Aufsatz, weil "die
 Wahrheit es verdient hatte, ans Licht zu kommen, auch wenn beide
 Institutionen sie begraben wollten."
@@ -1490,12 +1490,12 @@ Medien zu sicherheitspolitischen Themen. Die "anonymen US-Geheimdienst-
 quellen", die seit 2016 jede Russlandgeschichte prijgen. Den Unterschied
 zwischen Information und Inszenierung.
 
-## Schluessel-Kapitel/Abschnitte
+## Schlüssel-Kapitel/Abschnitte
 
-1. **Die Wisner-Aera 1948-1958**: Die Gruendungsphase.
+1. **Die Wisner-Ära 1948-1958**: Die Gründungsphase.
 2. **Die Dulles-Allianzen**: Henry Luce, Bill Paley, Phil Graham.
 3. **Die Methoden**: Vom Stringer-Gehalt bis zur Verleger-Vereinbarung.
-4. **Die Church-Kommission 1976**: Was untersucht, was unterdrueckt wurde.
+4. **Die Church-Kommission 1976**: Was untersucht, was unterdrückt wurde.
 5. **Die NYT-Konfrontation**: Wie Bernstein selbst von seinem Ex-Verleger gewarnt wurde.
 6. **Die offene Frage**: Wie tief reicht das Netzwerk heute?
 
@@ -1518,7 +1518,7 @@ zwischen Information und Inszenierung.
 - **Schwierigkeit**: Mittel - dichte Faktenlage.
 - **Lesezeit**: ca. 1-2 Stunden (Originalaufsatz frei online lesbar bei carlbernstein.com).
 - **Bestes Zeitfenster**: Wenn du Zeit hast, parallel die Church-Reports zu lesen.
-- **Verfuegbar als**: Online (frei), in Anthologien, deutsche Uebersetzung von Telepolis 2010.
+- **Verfügbar als**: Online (frei), in Anthologien, deutsche Übersetzung von Telepolis 2010.
 ''',
     category: 'Medien',
     type: 'book',
@@ -1552,76 +1552,76 @@ zwischen Information und Inszenierung.
     description:
         'Sanskrit-Texte beschreiben fliegende Maschinen vor 5000 Jahren - was steckt dahinter?',
     fullContent: '''
-# Vimanas - Die fliegenden Schiffe der Goetter
+# Vimanas - Die fliegenden Schiffe der Götter
 
 > _Sanskrit-Texte beschreiben fliegende Maschinen vor 5000 Jahren - was steckt dahinter?_
 
 **David Hatcher Childress - 1991 - Vedische Texte/Antike-Astronauten - ~340 Seiten**
 
-## Warum dieses Buch dein Weltbild veraendert
+## Warum dieses Buch dein Weltbild verändert
 
-David Hatcher Childress ist amerikanischer Archaeologe, Verleger
-(Adventures Unlimited Press) und Verfasser von ueber 30 Buechern zu
-"verbotener" Archaeologie. "Vimana Aircraft of Ancient India and
+David Hatcher Childress ist amerikanischer Archäologe, Verleger
+(Adventures Unlimited Press) und Verfasser von über 30 Büchern zu
+"verbotener" Archäologie. "Vimana Aircraft of Ancient India and
 Atlantis" (1991, deutscher Titel "Vimanas") ist sein bekanntestes Werk.
 Er fragt darin: Warum beschreiben antike Sanskrit-Texte detailliert
 fliegende Maschinen, ihre Antriebsarten, ihre Waffensysteme - und
 warum nimmt die offizielle Indologie das nicht ernst?
 
 Die Vimana-Tradition zieht sich durch die wichtigsten Sanskrit-Werke:
-Im Mahabharata (ca. 400 v.Chr. niedergeschrieben, deutlich aelterer
+Im Mahabharata (ca. 400 v.Chr. niedergeschrieben, deutlich älterer
 Stoff) wird die Schlacht um Lanka mit "Vimanas" geschlagen, fliegenden
 Maschinen mit "Sonnen-Energie", "Quecksilber-Antrieb", "Eisen-Bliutzen".
-Im Ramayana entfuehrt Ravana Sita mit einem "Pushpaka-Vimana", einem
-Luxus-Luftschiff. Im Bhagavata Purana fliegen die Goetter zwischen 14
+Im Ramayana entführt Ravana Sita mit einem "Pushpaka-Vimana", einem
+Luxus-Luftschiff. Im Bhagavata Purana fliegen die Götter zwischen 14
 Welten. Im Samarangana Sutradhara (11. Jh., Bauwerk-Abhandlung) findet
-sich ein technisches Kapitel ueber Vimana-Konstruktion: Materialien
-(Holz, Quecksilber-Gefaesse), Antrieb, Steuerung.
+sich ein technisches Kapitel über Vimana-Konstruktion: Materialien
+(Holz, Quecksilber-Gefässe), Antrieb, Steuerung.
 
 Besonders kontrovers: Der "Vaimanika Shastra", ein Text, der 1918-1923
 angeblich durch den Yogi Pandit Subbaraya Shastry in Sanskrit medial
 "empfangen" wurde, beschreibt 32 Geheimnisse der Vimanas und vier
 Schiffstypen (Shakuna, Sundara, Rukma, Tripura). Ob der Text echt antik
-oder spaetes 19./fruehes 20. Jh. ist, ist umstritten. Childress diskutiert
+oder spätes 19./fruehes 20. Jh. ist, ist umstritten. Childress diskutiert
 beide Seiten ehrlich.
 
-Sein zentrales Argument: Wir muessen die Berichte nicht woertlich nehmen
+Sein zentrales Argument: Wir müssen die Berichte nicht wörtlich nehmen
 als "Anti-Schwerkraft-Maschinen mit Quecksilber-Antrieb". Aber wir sollten
 sie auch nicht als "Mythos = ausgedacht" abtun. Wenn drei verschiedene
-indische Texttraditionen unabhaengig fliegende Maschinen, Schleudersitze,
+indische Texttraditionen unabhängig fliegende Maschinen, Schleudersitze,
 Tarnvorrichtungen, energetische Waffen beschreiben, ist die naheliegende
 Hypothese: Da war etwas - oder die Erinnerung an etwas.
 
-Childress kontextualisiert dies mit Parallelen: aegyptische Hieroglyphen
+Childress kontextualisiert dies mit Parallelen: ägyptische Hieroglyphen
 von Abydos (zeigen Helikopter, U-Boot, Flugzeug, Panzer - alles 3000 v.Chr.),
-Dogon-Mythen ueber Sirius B (1844 mathematisch postuliert, 1862 entdeckt,
+Dogon-Mythen über Sirius B (1844 mathematisch postuliert, 1862 entdeckt,
 aber den Dogon seit Jahrhunderten bekannt), die "Vailixi"-Berichte aus
-suedamerikanischen Folkloretexten.
+südamerikanischen Folkloretexten.
 
 Der Aha-Moment: Du verstehst, dass die Vorstellung "Antike = primitiv,
-Moderne = technisch" ein Selbstbild der Aufklaerungs-Aera ist, das die
+Moderne = technisch" ein Selbstbild der Aufklärungs-Ära ist, das die
 Selbstbeschreibung der Antike kaum kennt. Die Vedischen Texte
-prahlen mit Technologie. Wir koennen die Quellen nicht einfach
-ignorieren, nur weil sie unsere Linear-Fortschritts-Annahme stoeren.
+prahlen mit Technologie. Wir können die Quellen nicht einfach
+ignorieren, nur weil sie unsere Linear-Fortschritts-Annahme stören.
 
 Heute relevant: Die NASA hat in eigenen Studien (z.B. die ENGS-Studien
 zur Quecksilber-Plasma-Antrieb) Konzepte entwickelt, die manche Sanskrit-
 Beschreibungen plausibel erscheinen lassen. Indien selbst hat in den
 letzten Jahren auf Konferenzen (z.B. 2015 Indian Science Congress)
-ueber Vimanas als historisches Erbe debattiert.
+über Vimanas als historisches Erbe debattiert.
 
 Was du nach dem Lesen anders siehst: Die Annahme, dass unsere Generation
 die erste mit Hochtechnologie sei. Die Kategorie "Mythos". Die kulturelle
-Selektivitaet westlicher Geschichtsschreibung.
+Selektivität westlicher Geschichtsschreibung.
 
-## Schluessel-Kapitel
+## Schlüssel-Kapitel
 
 1. **Das Mahabharata-Material**: Krieg und Vimanas.
-2. **Der Ramayana-Komplex**: Pushpaka und die Luftschiffe der Goetter.
+2. **Der Ramayana-Komplex**: Pushpaka und die Luftschiffe der Götter.
 3. **Der Samarangana Sutradhara**: Die technische Abhandlung.
-4. **Der Vaimanika Shastra**: 32 Geheimnisse - Echt oder Spaetschoepfung?
+4. **Der Vaimanika Shastra**: 32 Geheimnisse - Echt oder Spätschöpfung?
 5. **Quecksilber-Antrieb**: Plausible Physik oder Mythos?
-6. **Parallelen weltweit**: Aegypten, Suedamerika, Atlantis.
+6. **Parallelen weltweit**: Ägypten, Südamerika, Atlantis.
 7. **Heutige Interpretationen**: Indische Wissenschaftler im Dialog.
 
 ## Zitate die kleben bleiben
@@ -1634,16 +1634,16 @@ Selektivitaet westlicher Geschichtsschreibung.
 
 ## Lies danach
 
-- **Erinnerungen an die Zukunft** (Erich von Daeniken) - der Klassiker der Praeastronautik.
-- **Die geheime Geschichte der Menschheit** (Cremo/Thompson) - die archaeologische Saeule.
-- **Das Atlantis-Geheimnis** (Tomas) - die mythologisch-historische Bruecke.
+- **Erinnerungen an die Zukunft** (Erich von Däniken) - der Klassiker der Präastronautik.
+- **Die geheime Geschichte der Menschheit** (Cremo/Thompson) - die archäologische Säule.
+- **Das Atlantis-Geheimnis** (Tomas) - die mythologisch-historische Brücke.
 
 ## Praktisches
 
 - **Schwierigkeit**: Mittel - viele Sanskrit-Begriffe.
 - **Lesezeit**: ca. 8-10 Stunden
-- **Bestes Zeitfenster**: Mit Notizbuch fuer die vielen Quellenangaben.
-- **Verfuegbar als**: Print (Ancient Mail Verlag, deutsch), Adventures Unlimited Press (englisch)
+- **Bestes Zeitfenster**: Mit Notizbuch für die vielen Quellenangaben.
+- **Verfügbar als**: Print (Ancient Mail Verlag, deutsch), Adventures Unlimited Press (englisch)
 ''',
     category: 'Antike-Astronauten',
     type: 'book',
@@ -1677,18 +1677,18 @@ Selektivitaet westlicher Geschichtsschreibung.
     fullContent: '''
 # Der Kapitalismus-Crash
 
-> _Wie der ungebremste Finanzmarkt unsere Realwirtschaft zerstoert - aus anthroposophischer Perspektive._
+> _Wie der ungebremste Finanzmarkt unsere Realwirtschaft zerstört - aus anthroposophischer Perspektive._
 
 **Friedrich Glasl und Bernard Lievegoed - 1990 - Geld-Macht-System - ~280 Seiten**
 
-## Warum dieses Buch dein Weltbild veraendert
+## Warum dieses Buch dein Weltbild verändert
 
-Friedrich Glasl (oesterreichischer Konfliktforscher) und Bernard Lievegoed
-(niederlaendischer Psychiater und Organisationsberater) waren Pioniere der
+Friedrich Glasl (österreichischer Konfliktforscher) und Bernard Lievegoed
+(niederländischer Psychiater und Organisationsberater) waren Pioniere der
 "Organisationsentwicklung" aus anthroposophischer Tradition (Rudolf Steiner).
 Ihr 1990 erschienenes Werk "Dynamische Unternehmensentwicklung" (in der
-populaeren Fassung als "Der Kapitalismus-Crash" bekannt) ist eines der
-wenigen Wirtschaftsbuecher, das nicht aus marxistischer, neoliberaler oder
+populären Fassung als "Der Kapitalismus-Crash" bekannt) ist eines der
+wenigen Wirtschaftsbücher, das nicht aus marxistischer, neoliberaler oder
 keynesianischer Perspektive argumentiert - sondern aus einer
 ganzheitlich-anthropologischen.
 
@@ -1699,57 +1699,57 @@ neoliberale Doktrin ("Markt regelt alles", "Shareholder Value", "Globalize
 or die") sei nicht die Vollendung, sondern eine Karikatur dieser Phase:
 Statt echter Zusammenarbeit zwischen Unternehmen, Mitarbeitern, Kunden
 und Region herrsche ein darwinistisches Gegeneinander, das die
-Lebensgrundlagen zerstoert.
+Lebensgrundlagen zerstört.
 
-Ihre Diagnose des Finanzsystems ist verblueffend praezise fuer ein Buch von
+Ihre Diagnose des Finanzsystems ist verblüffend präzise für ein Buch von
 1990: Sie sagen den Crash 2008 (Finanz vs. Real), die Eurokrise (Schulden-
-oekonomie ohne Lenkung), den Klimakollaps (Externalisierung von Kosten)
-und die Polarisierung der Gesellschaft (1% vs. 99%) bereits in Grundzuegen
+ökonomie ohne Lenkung), den Klimakollaps (Externalisierung von Kosten)
+und die Polarisierung der Gesellschaft (1% vs. 99%) bereits in Grundzügen
 voraus. Ihr Hauptkritikpunkt: Geld habe sich aus dem dienenden Mittel
 zur herrschenden Macht entkoppelt - "die Tauschmittel beherrschen das
 Tauschgeschehen statt zu dienen."
 
-Konkrete Aspekte: Sie kritisieren das Boersensystem (Trennung von
-Eigentuemer und Mitarbeiter), die Aktiengesellschaft (anonymes Kapital
-ohne Verantwortung), die Zentralbanken (private Geld-Schoepfung), den
-Zinseszins (mathematisch zwangslaeufige Explosion), die Erbschafts-
+Konkrete Aspekte: Sie kritisieren das Börsensystem (Trennung von
+Eigentümer und Mitarbeiter), die Aktiengesellschaft (anonymes Kapital
+ohne Verantwortung), die Zentralbanken (private Geld-Schöpfung), den
+Zinseszins (mathematisch zwangsläufige Explosion), die Erbschafts-
 konzentration (akkumulierte Privatmacht).
 
 Was sie an positiver Alternative vorschlagen ist die "soziale
-Dreigliederung" (Steiner 1919): Wirtschaft, Recht und Geistesleben muessen
-voneinander unabhaengig organisiert sein. Im Wirtschaftsleben Brueder-
+Dreigliederung" (Steiner 1919): Wirtschaft, Recht und Geistesleben müssen
+voneinander unabhängig organisiert sein. Im Wirtschaftsleben Brüder-
 lichkeit (Assoziationen), im Rechtsleben Gleichheit, im Geistesleben
-Freiheit. Geld soll altern (Zinsabsenkung mit Liegezeit - aehnlich
+Freiheit. Geld soll altern (Zinsabsenkung mit Liegezeit - ähnlich
 Silvio Gesells "Schwundgeld"), Boden und Produktionsmittel sollen
-nicht handelbar sein, Erbschaften ueber bestimmten Schwellen in Bildungs-
+nicht handelbar sein, Erbschaften über bestimmten Schwellen in Bildungs-
 fonds fliessen.
 
 Der Aha-Moment: Du verstehst, dass die Krise des Kapitalismus keine
 Krise einzelner Akteure (Banker, Politiker) ist, sondern eine
 Strukturkrise des Systems selbst. Und du verstehst, dass Alternativen
-nicht "Sozialismus oder Faschismus" heissen muessen, sondern dass dritte
+nicht "Sozialismus oder Faschismus" heissen müssen, sondern dass dritte
 Wege existieren - nur nicht in der medialen Standarddebatte.
 
 Heute relevant: Die 2008-Krise, die Eurokrise, COVID-Geldspritzen, KI-
 beschleunigte Arbeitsmarkt-Verwerfungen, Inflation 2022-24 - alles
-bestaetigt Glasl/Lievegoeds 35 Jahre alte Diagnose. Die "Dauer-Sympto-
+bestätigt Glasl/Lievegoeds 35 Jahre alte Diagnose. Die "Dauer-Sympto-
 Therapie" mit Nullzins, QE, Bail-outs ist genau das, was sie 1990
 vorhersagten: Verzweifelte Reanimation eines sterbenden Systems.
 
-Was du nach dem Lesen anders siehst: Boerse, Aktien, Pensionsfonds.
+Was du nach dem Lesen anders siehst: Börse, Aktien, Pensionsfonds.
 "Wachstum" als Religion. Die Frage, ob du dein Geld parken oder anlegen
-sollst. Die Moeglichkeit von "Regionalwährungen", Genossenschaften,
+sollst. Die Möglichkeit von "Regionalwährungen", Genossenschaften,
 gemeinwohlorientierten Unternehmensformen.
 
-## Schluessel-Kapitel
+## Schlüssel-Kapitel
 
 1. **Die 4 Phasen-Theorie**: Pionier, Differenzierung, Integration, Assoziation.
-2. **Die Geld-Verselbstaendigung**: Wenn Tauschmittel zur Macht werden.
-3. **Boerse als Spielcasino**: Die Trennung von Eigentum und Verantwortung.
+2. **Die Geld-Verselbständigung**: Wenn Tauschmittel zur Macht werden.
+3. **Börse als Spielcasino**: Die Trennung von Eigentum und Verantwortung.
 4. **Zinseszins-Mathematik**: Warum es immer crashen MUSS.
 5. **Soziale Dreigliederung**: Wirtschaft, Recht, Geist getrennt.
 6. **Schwundgeld nach Gesell**: Geld das altert.
-7. **Assoziationen statt Konkurrenz**: Wie eine andere Wirtschaft aussehen koennte.
+7. **Assoziationen statt Konkurrenz**: Wie eine andere Wirtschaft aussehen könnte.
 
 ## Zitate die kleben bleiben
 
@@ -1772,7 +1772,7 @@ gemeinwohlorientierten Unternehmensformen.
 - **Schwierigkeit**: Tief - viel Wirtschafts- und Organisations-Theorie.
 - **Lesezeit**: ca. 10-12 Stunden
 - **Bestes Zeitfenster**: Sonntagvormittage - braucht Konzentration.
-- **Verfuegbar als**: Print (Haupt Verlag bzw. Verlag Freies Geistesleben), eBook.
+- **Verfügbar als**: Print (Haupt Verlag bzw. Verlag Freies Geistesleben), eBook.
 ''',
     category: 'Wirtschaft',
     type: 'book',

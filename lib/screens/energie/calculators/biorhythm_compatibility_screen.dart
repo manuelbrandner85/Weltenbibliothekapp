@@ -179,11 +179,11 @@ class _BiorhythmCompatibilityScreenState
           ),
           child: Column(
             children: [
-              const Text('HEUTIGE KOMPATIBILITÄT',
+              const Text('Heutige Kompatibilität',
                   style: TextStyle(
                       color: Colors.white70,
                       fontSize: 11,
-                      letterSpacing: 2.5,
+                      letterSpacing: 0,
                       fontWeight: FontWeight.bold)),
               const SizedBox(height: 6),
               Text('$overall%',
@@ -222,7 +222,7 @@ class _BiorhythmCompatibilityScreenState
             border: Border.all(color: Colors.white.withValues(alpha: 0.1)),
           ),
           child: const Text(
-            '⚠️ Biorhythmus ist ein historisches Modell (Wilhelm Fliess, 1897). '
+            'Biorhythmus ist ein historisches Modell (Wilhelm Fliess, 1897). '
             'Wissenschaftlich nicht gestützt. Nützlich als Spiegel zur Selbst-Beobachtung — '
             'nicht als deterministisches System.',
             style: TextStyle(color: Colors.white70, fontSize: 11, height: 1.5),

@@ -163,11 +163,11 @@ class _ChakraCalculatorScreenState extends State<ChakraCalculatorScreen>
           onPressed: () => Navigator.pop(context),
         ),
         title: const Text(
-          'CHAKRA-ANALYSE',
+          'Chakra-Analyse',
           style: TextStyle(
               color: Colors.white,
               fontWeight: FontWeight.bold,
-              letterSpacing: 1.5),
+              letterSpacing: 0),
         ),
       ),
       body: AnimatedBuilder(
@@ -345,11 +345,11 @@ class _ChakraCalculatorScreenState extends State<ChakraCalculatorScreen>
         unselectedLabelColor: Colors.white.withValues(alpha: 0.45),
         labelStyle: const TextStyle(fontSize: 12, fontWeight: FontWeight.bold),
         tabs: const [
-          Tab(text: 'SCORES'),
-          Tab(text: 'BALANCE'),
-          Tab(text: 'TRACKER'),
-          Tab(text: 'ALLE 7'),
-          Tab(text: 'TAGEBUCH'),
+          Tab(text: 'Scores'),
+          Tab(text: 'Balance'),
+          Tab(text: 'Tracker'),
+          Tab(text: 'Alle 7'),
+          Tab(text: 'Tagebuch'),
         ],
       ),
     );
@@ -514,13 +514,13 @@ class _ChakraCalculatorScreenState extends State<ChakraCalculatorScreen>
                 }),
                 const SizedBox(height: 12),
                 Text(
-                  '🎯 ${chakra['theme']}',
+                  '${chakra['theme']}',
                   style: TextStyle(
                       fontSize: 13, color: Colors.white.withValues(alpha: 0.7)),
                 ),
                 const SizedBox(height: 6),
                 Text(
-                  '🔊 Mantra: ${chakra['mantra']} · ${chakra['frequency']} Hz',
+                  'Mantra: ${chakra['mantra']} · ${chakra['frequency']} Hz',
                   style: TextStyle(
                       fontSize: 12, color: chakraColor.withValues(alpha: 0.85)),
                 ),
@@ -556,12 +556,12 @@ class _ChakraCalculatorScreenState extends State<ChakraCalculatorScreen>
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 const Text(
-                  'GESAMT-BALANCE',
+                  'Gesamt-Balance',
                   style: TextStyle(
                       fontSize: 14,
                       fontWeight: FontWeight.bold,
                       color: Color(0xFFFFD700),
-                      letterSpacing: 1.5),
+                      letterSpacing: 0),
                 ),
                 const SizedBox(height: 16),
                 Text(
@@ -598,12 +598,12 @@ class _ChakraCalculatorScreenState extends State<ChakraCalculatorScreen>
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 const Text(
-                  'EMPFEHLUNGEN',
+                  'Empfehlungen',
                   style: TextStyle(
                       fontSize: 14,
                       fontWeight: FontWeight.bold,
                       color: Color(0xFFFFD700),
-                      letterSpacing: 1.5),
+                      letterSpacing: 0),
                 ),
                 const SizedBox(height: 16),
                 ..._recommendations.map((rec) => Padding(
@@ -642,12 +642,12 @@ class _ChakraCalculatorScreenState extends State<ChakraCalculatorScreen>
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           const Text(
-            'ALLE 7 CHAKREN',
+            'Alle 7 Chakren',
             style: TextStyle(
                 fontSize: 16,
                 fontWeight: FontWeight.bold,
                 color: Color(0xFFFFD700),
-                letterSpacing: 1.5),
+                letterSpacing: 0),
           ),
           const SizedBox(height: 16),
           ...allChakras.entries.map((entry) {
@@ -719,15 +719,15 @@ class _ChakraCalculatorScreenState extends State<ChakraCalculatorScreen>
                     ],
                   ),
                   const SizedBox(height: 8),
-                  Text('📍 ${chakra['location']}',
+                  Text('${chakra['location']}',
                       style: TextStyle(
                           fontSize: 13,
                           color: Colors.white.withValues(alpha: 0.65))),
-                  Text('🎯 ${chakra['theme']}',
+                  Text('${chakra['theme']}',
                       style: TextStyle(
                           fontSize: 13,
                           color: Colors.white.withValues(alpha: 0.65))),
-                  Text('💚 ${chakra['affirmation']}',
+                  Text('${chakra['affirmation']}',
                       style: TextStyle(
                           fontSize: 13,
                           color: chakraColor.withValues(alpha: 0.85),
@@ -750,7 +750,7 @@ class _ChakraCalculatorScreenState extends State<ChakraCalculatorScreen>
         children: [
           // Header
           _buildSectionHeader(
-            'CHAKRA-TAGEBUCH',
+            'Chakra-Tagebuch',
             '30-Tage Balance-Tracking',
             Icons.book,
           ),
@@ -768,7 +768,7 @@ class _ChakraCalculatorScreenState extends State<ChakraCalculatorScreen>
 
           // Tagebuch-Einträge
           _buildSectionHeader(
-            'DEINE EINTRÄGE',
+            'Deine Einträge',
             '${_journalEntries.length} Einträge',
             Icons.list,
           ),
@@ -808,7 +808,7 @@ class _ChakraCalculatorScreenState extends State<ChakraCalculatorScreen>
                   color: Colors.white,
                   fontSize: 18,
                   fontWeight: FontWeight.bold,
-                  letterSpacing: 1.2,
+                  letterSpacing: 0,
                 ),
               ),
               Text(
@@ -838,12 +838,12 @@ class _ChakraCalculatorScreenState extends State<ChakraCalculatorScreen>
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           const Text(
-            'NEUER EINTRAG',
+            'Neuer Eintrag',
             style: TextStyle(
               color: Colors.white,
               fontSize: 16,
               fontWeight: FontWeight.bold,
-              letterSpacing: 1.2,
+              letterSpacing: 0,
             ),
           ),
           const SizedBox(height: 16),
@@ -888,7 +888,7 @@ class _ChakraCalculatorScreenState extends State<ChakraCalculatorScreen>
             child: ElevatedButton.icon(
               onPressed: _saveJournalEntry,
               icon: const Icon(Icons.save),
-              label: const Text('EINTRAG SPEICHERN'),
+              label: const Text('Eintrag speichern'),
               style: ElevatedButton.styleFrom(
                 backgroundColor: const Color(0xFF9C27B0),
                 foregroundColor: Colors.white,
@@ -1023,12 +1023,12 @@ class _ChakraCalculatorScreenState extends State<ChakraCalculatorScreen>
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           const Text(
-            'FORTSCHRITT (7 TAGE)',
+            'Fortschritt (7 Tage)',
             style: TextStyle(
               color: Colors.white,
               fontSize: 16,
               fontWeight: FontWeight.bold,
-              letterSpacing: 1.2,
+              letterSpacing: 0,
             ),
           ),
           const SizedBox(height: 20),
@@ -1223,7 +1223,7 @@ class _ChakraCalculatorScreenState extends State<ChakraCalculatorScreen>
 
     ScaffoldMessenger.of(context).showSnackBar(
       const SnackBar(
-        content: Text('✅ Eintrag gespeichert'),
+        content: Text('Eintrag gespeichert'),
         backgroundColor: Colors.green,
       ),
     );
@@ -1318,7 +1318,7 @@ class _ChakraCalculatorScreenState extends State<ChakraCalculatorScreen>
     if (mounted) {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
-          content: Text('✅ Scores gespeichert!'),
+          content: Text('Scores gespeichert!'),
           backgroundColor: Colors.green,
           duration: Duration(seconds: 2),
         ),
@@ -1357,7 +1357,7 @@ class _ChakraCalculatorScreenState extends State<ChakraCalculatorScreen>
                     Icon(Icons.trending_up, color: Color(0xFF9C27B0), size: 32),
                     SizedBox(width: 12),
                     Text(
-                      'CHAKRA BALANCE TRACKER',
+                      'Chakra Balance Tracker',
                       style: TextStyle(
                         fontSize: 20,
                         fontWeight: FontWeight.bold,
@@ -1379,12 +1379,12 @@ class _ChakraCalculatorScreenState extends State<ChakraCalculatorScreen>
                 // Heutige Balance
                 if (_todayScores != null) ...[
                   const Text(
-                    'HEUTIGE BALANCE',
+                    'Heutige Balance',
                     style: TextStyle(
                       fontSize: 12,
                       fontWeight: FontWeight.bold,
                       color: Color(0xFF9C27B0),
-                      letterSpacing: 1.5,
+                      letterSpacing: 0,
                     ),
                   ),
                   const SizedBox(height: 8),
@@ -1414,12 +1414,12 @@ class _ChakraCalculatorScreenState extends State<ChakraCalculatorScreen>
                   ),
                 ] else ...[
                   const Text(
-                    'NOCH KEINE SCORES HEUTE',
+                    'Noch keine Scores heute',
                     style: TextStyle(
                       fontSize: 12,
                       fontWeight: FontWeight.bold,
                       color: Colors.white60,
-                      letterSpacing: 1.5,
+                      letterSpacing: 0,
                     ),
                   ),
                   const SizedBox(height: 12),
@@ -1452,7 +1452,7 @@ class _ChakraCalculatorScreenState extends State<ChakraCalculatorScreen>
 
           // History Section
           const Text(
-            '📊 VERLAUF (30 TAGE)',
+            'Verlauf (30 Tage)',
             style: TextStyle(
               fontSize: 18,
               fontWeight: FontWeight.bold,
@@ -1486,7 +1486,7 @@ class _ChakraCalculatorScreenState extends State<ChakraCalculatorScreen>
           // Stats Overview
           if (_scoreHistory.isNotEmpty) ...[
             const Text(
-              '📈 STATISTIKEN',
+              'Statistiken',
               style: TextStyle(
                 fontSize: 18,
                 fontWeight: FontWeight.bold,

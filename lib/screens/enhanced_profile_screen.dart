@@ -77,7 +77,7 @@ class _EnhancedProfileScreenState extends State<EnhancedProfileScreen> {
                 _displayName(),
                 style: const TextStyle(
                   fontWeight: FontWeight.bold,
-                  letterSpacing: 1.5,
+                  letterSpacing: 0,
                 ),
               ),
               background: Stack(fit: StackFit.expand, children: [
@@ -178,12 +178,12 @@ class _EnhancedProfileScreenState extends State<EnhancedProfileScreen> {
                 const Icon(Icons.military_tech, color: Colors.white, size: 28),
                 const SizedBox(width: 8),
                 Text(
-                  'LEVEL ${level.level}',
+                  'Level ${level.level}',
                   style: const TextStyle(
                     color: Colors.white,
                     fontSize: 24,
                     fontWeight: FontWeight.bold,
-                    letterSpacing: 2,
+                    letterSpacing: 0,
                   ),
                 ),
               ],
@@ -278,12 +278,12 @@ class _EnhancedProfileScreenState extends State<EnhancedProfileScreen> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           const Text(
-            'STATISTIKEN',
+            'Statistiken',
             style: TextStyle(
               color: Colors.white,
               fontSize: 18,
               fontWeight: FontWeight.bold,
-              letterSpacing: 1.5,
+              letterSpacing: 0,
             ),
           ),
           const SizedBox(height: 16),
@@ -379,19 +379,19 @@ class _EnhancedProfileScreenState extends State<EnhancedProfileScreen> {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               const Text(
-                'TOP ACHIEVEMENTS',
+                'Top Achievements',
                 style: TextStyle(
                   color: Colors.white,
                   fontSize: 18,
                   fontWeight: FontWeight.bold,
-                  letterSpacing: 1.5,
+                  letterSpacing: 0,
                 ),
               ),
               TextButton(
                 onPressed: () {
                   Navigator.pushNamed(context, '/achievements');
                 },
-                child: const Text('Alle anzeigen →'),
+                child: const Text('Alle anzeigen'),
               ),
             ],
           ),
@@ -488,12 +488,12 @@ class _EnhancedProfileScreenState extends State<EnhancedProfileScreen> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           const Text(
-            'BELOHNUNGEN',
+            'Belohnungen',
             style: TextStyle(
               color: Colors.white,
               fontSize: 18,
               fontWeight: FontWeight.bold,
-              letterSpacing: 1.5,
+              letterSpacing: 0,
             ),
           ),
           const SizedBox(height: 16),
@@ -563,12 +563,12 @@ class _EnhancedProfileScreenState extends State<EnhancedProfileScreen> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           const Text(
-            'XP VERLAUF',
+            'XP Verlauf',
             style: TextStyle(
               color: Colors.white,
               fontSize: 18,
               fontWeight: FontWeight.bold,
-              letterSpacing: 1.5,
+              letterSpacing: 0,
             ),
           ),
           const SizedBox(height: 16),

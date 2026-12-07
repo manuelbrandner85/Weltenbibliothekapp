@@ -230,7 +230,7 @@ class _FeatureFlagsPanelState extends State<_FeatureFlagsPanel> {
           if (!isRoot)
             const Padding(
               padding: EdgeInsets.all(12),
-              child: Text('Nur Root-Admin kann Feature-Flags aendern.',
+              child: Text('Nur Root-Admin kann Feature-Flags ändern.',
                   style: TextStyle(color: Colors.white38, fontSize: 12),
                   textAlign: TextAlign.center),
             ),
@@ -388,7 +388,7 @@ class _AnnouncementsPanelState extends State<_AnnouncementsPanel> {
         builder: (ctx2, setDs) => WBAlertDialog(
           backgroundColor: const Color(0xFF161311),
           shape: WBSlabShape(borderRadius: BorderRadius.circular(16)),
-          title: const Text('Neue Ankuendigung',
+          title: const Text('Neue Ankündigung',
               style: TextStyle(color: Colors.white, fontSize: 16)),
           content: SingleChildScrollView(
             child: Column(mainAxisSize: MainAxisSize.min, children: [
@@ -502,7 +502,7 @@ class _AnnouncementsPanelState extends State<_AnnouncementsPanel> {
     setState(() => _processing = false);
     if (created) {
       ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
-        content: Text('Ankuendigung geplant'),
+        content: Text('Ankündigung geplant'),
         backgroundColor: Colors.green,
       ));
       _load();
@@ -611,7 +611,7 @@ class _AnnouncementsPanelState extends State<_AnnouncementsPanel> {
             const Center(
                 child: Padding(
               padding: EdgeInsets.all(24),
-              child: Text('Keine Ankuendigungen geplant',
+              child: Text('Keine Ankündigungen geplant',
                   style: TextStyle(color: Colors.white38)),
             )),
           const SizedBox(height: 80),
