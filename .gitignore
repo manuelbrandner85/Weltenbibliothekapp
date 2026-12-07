@@ -120,3 +120,4 @@ lib/firebase_options.dart
 .godmode_verify_ok
 .godmode_verify_errors.log
 tools/blender/_cache/
+tools/**/__pycache__/
