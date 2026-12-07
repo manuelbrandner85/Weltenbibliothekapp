@@ -2795,7 +2795,8 @@ class _MaterieLiveChatScreenState extends State<MaterieLiveChatScreen>
                 }
               } catch (e) {
                 if (mounted) {
-                  _showSnackBar('❌ Fehler beim Melden: ${wbErrorText(e)}', Colors.red);
+                  _showSnackBar(
+                      '❌ Fehler beim Melden: ${wbErrorText(e)}', Colors.red);
                 }
               }
             },
@@ -2978,7 +2979,8 @@ class _MaterieLiveChatScreenState extends State<MaterieLiveChatScreen>
                   }
                 } catch (e) {
                   if (mounted) {
-                    _showSnackBar('❌ Fehler beim Sperren: ${wbErrorText(e)}', Colors.red);
+                    _showSnackBar(
+                        '❌ Fehler beim Sperren: ${wbErrorText(e)}', Colors.red);
                   }
                 }
               },
@@ -2993,5 +2995,4 @@ class _MaterieLiveChatScreenState extends State<MaterieLiveChatScreen>
       ),
     );
   }
-
 }

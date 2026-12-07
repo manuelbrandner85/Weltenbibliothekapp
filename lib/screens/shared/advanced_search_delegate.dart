@@ -189,7 +189,8 @@ class AdvancedSearchDelegate extends SearchDelegate<KnowledgeEntry?> {
         }
 
         if (snapshot.hasError) {
-          return _buildEmptyState(context, 'Fehler: ${wbErrorText(snapshot.error)}');
+          return _buildEmptyState(
+              context, 'Fehler: ${wbErrorText(snapshot.error)}');
         }
 
         final results = snapshot.data ?? [];

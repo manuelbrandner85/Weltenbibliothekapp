@@ -746,8 +746,9 @@ class _GodChatViewState extends State<_GodChatView> {
             )));
       }
     } catch (e) {
-      setState(() => _messages
-          .add(_ChatMsg(role: 'assistant', content: '(Das hat nicht geklappt: ${wbErrorText(e)})')));
+      setState(() => _messages.add(_ChatMsg(
+          role: 'assistant',
+          content: '(Das hat nicht geklappt: ${wbErrorText(e)})')));
     } finally {
       if (mounted) setState(() => _loading = false);
       _scrollToBottom();

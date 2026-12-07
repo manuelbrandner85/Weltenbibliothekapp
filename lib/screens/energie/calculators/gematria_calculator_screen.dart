@@ -1540,7 +1540,6 @@ class _GematriaCalculatorScreenState extends State<GematriaCalculatorScreen>
       ],
     );
   }
-
 }
 
 class _CineOrb extends StatelessWidget {

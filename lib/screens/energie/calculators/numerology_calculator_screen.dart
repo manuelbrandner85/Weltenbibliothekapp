@@ -1379,7 +1379,6 @@ class _NumerologyCalculatorScreenState extends State<NumerologyCalculatorScreen>
     };
     return emojis[mood] ?? '😐';
   }
-
 }
 
 class _CineOrb extends StatelessWidget {

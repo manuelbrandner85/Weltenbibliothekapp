@@ -144,7 +144,8 @@ class _UfoSightingsScreenState extends State<UfoSightingsScreen>
     } catch (e) {
       if (!mounted) return;
       setState(() {
-        _fireballsError = 'NASA-Daten konnten nicht geladen werden: ${wbErrorText(e)}';
+        _fireballsError =
+            'NASA-Daten konnten nicht geladen werden: ${wbErrorText(e)}';
         _loadingFireballs = false;
       });
     }

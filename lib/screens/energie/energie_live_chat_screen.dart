@@ -2977,7 +2977,8 @@ class _EnergieLiveChatScreenState extends State<EnergieLiveChatScreen>
                 }
               } catch (e) {
                 if (mounted) {
-                  _showSnackBar('❌ Fehler beim Melden: ${wbErrorText(e)}', Colors.red);
+                  _showSnackBar(
+                      '❌ Fehler beim Melden: ${wbErrorText(e)}', Colors.red);
                 }
               }
             },
@@ -3158,7 +3159,8 @@ class _EnergieLiveChatScreenState extends State<EnergieLiveChatScreen>
                   }
                 } catch (e) {
                   if (mounted) {
-                    _showSnackBar('❌ Fehler beim Sperren: ${wbErrorText(e)}', Colors.red);
+                    _showSnackBar(
+                        '❌ Fehler beim Sperren: ${wbErrorText(e)}', Colors.red);
                   }
                 }
               },

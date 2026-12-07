@@ -310,7 +310,9 @@ class _IChingOracleScreenState extends State<IChingOracleScreen>
         }
       }
     } catch (e) {
-      if (mounted) setState(() => _aiInterpretation = 'Das hat nicht geklappt: ${wbErrorText(e)}');
+      if (mounted)
+        setState(() =>
+            _aiInterpretation = 'Das hat nicht geklappt: ${wbErrorText(e)}');
     } finally {
       if (mounted) setState(() => _aiLoading = false);
     }
