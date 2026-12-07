@@ -31,6 +31,7 @@ void main() {
   testWidgets('offline', (tester) => _shot(tester, 'offline', online: false));
 
   testWidgets('server', (tester) async {
+    WBOfflineBanner.offline.value = false; // left over from the shot before
     ServerStatus.report(ok: false);
     await _shot(tester, 'server', online: true);
     ServerStatus.reset();
