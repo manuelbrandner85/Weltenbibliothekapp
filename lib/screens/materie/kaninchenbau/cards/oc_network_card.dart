@@ -161,7 +161,8 @@ class _OcNetworkCardState extends State<OcNetworkCard> {
         else if (items.isEmpty)
           Padding(
               padding: const EdgeInsets.all(20),
-              child: WBEmptyText('Keine Vorstands-Verflechtungen zum Thema gefunden.',
+              child: WBEmptyText(
+                  'Keine Vorstands-Verflechtungen zum Thema gefunden.',
                   style: TextStyle(color: Colors.white.withValues(alpha: 0.4))))
         else
           ...items.take(10).map(_buildItem),

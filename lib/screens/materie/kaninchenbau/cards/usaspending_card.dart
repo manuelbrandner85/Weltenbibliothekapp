@@ -57,7 +57,8 @@ class UsaSpendingCard extends StatelessWidget {
           else if (items.isEmpty)
             Padding(
                 padding: const EdgeInsets.all(20),
-                child: WBEmptyText('Keine US-Ausgaben zu diesem Thema gefunden.',
+                child: WBEmptyText(
+                    'Keine US-Ausgaben zu diesem Thema gefunden.',
                     style:
                         TextStyle(color: Colors.white.withValues(alpha: 0.4))))
           else

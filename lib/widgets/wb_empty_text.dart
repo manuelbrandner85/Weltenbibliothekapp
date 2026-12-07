@@ -33,7 +33,8 @@ class _WBEmptyTextState extends State<WBEmptyText> {
           return Text(
             _label(offline),
             style: widget.style,
-            textAlign: widget.textAlign ?? (widget._hint ? TextAlign.center : null),
+            textAlign:
+                widget.textAlign ?? (widget._hint ? TextAlign.center : null),
           );
         },
       );

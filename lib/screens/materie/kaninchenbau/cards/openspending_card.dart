@@ -54,7 +54,8 @@ class OpenSpendingCard extends StatelessWidget {
         else if (items.isEmpty)
           Padding(
               padding: const EdgeInsets.all(20),
-              child: WBEmptyText('Keine Haushaltsdatensätze zum Thema gefunden.',
+              child: WBEmptyText(
+                  'Keine Haushaltsdatensätze zum Thema gefunden.',
                   style: TextStyle(color: Colors.white.withValues(alpha: 0.4))))
         else
           ...items.take(8).map(_buildItem),

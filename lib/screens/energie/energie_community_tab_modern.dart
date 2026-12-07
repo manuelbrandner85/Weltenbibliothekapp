@@ -354,7 +354,8 @@ class _EnergieCommunityTabModernState extends State<EnergieCommunityTabModern>
                                           Colors.white.withValues(alpha: 0.7),
                                       fontSize: 16)),
                               const SizedBox(height: 8),
-                              WBEmptyText.hint('Sei der Erste und erstelle einen Beitrag!',
+                              WBEmptyText.hint(
+                                  'Sei der Erste und erstelle einen Beitrag!',
                                   style: TextStyle(
                                       color:
                                           Colors.white.withValues(alpha: 0.5),
