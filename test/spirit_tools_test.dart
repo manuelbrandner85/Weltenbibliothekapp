@@ -1,0 +1,65 @@
+import 'dart:io';
+
+import 'package:flutter_test/flutter_test.dart';
+import 'package:weltenbibliothek/models/energie_profile.dart';
+import 'package:weltenbibliothek/screens/energie/spirit_tool_info.dart';
+import 'package:weltenbibliothek/services/spirit_today.dart';
+
+void main() {
+  test('every Spirit tool is reachable and explained', () {
+    final titles = RegExp("^ +'title': '([^']+)'", multiLine: true)
+        .allMatches(File('lib/screens/energie/spirit_tab_modern.dart')
+            .readAsStringSync())
+        .map((m) => m[1]!)
+        .toSet();
+    expect(kSpiritToolInfo.keys.toSet(), titles);
+    final reached = {
+      for (final t in titles)
+        if (kSpiritToolInfo[t]!.leader == null) ...spiritToolGroup(t),
+    };
+    expect(reached, titles);
+    for (final t in titles) {
+      final group = spiritToolGroup(t);
+      expect(group, contains(t));
+      if (group.length > 1) {
+        expect(kSpiritToolInfo[t]!.tab, isNotNull, reason: t);
+      }
+    }
+  });
+
+  test('search understands everyday words and umlauts', () {
+    expect(searchSpiritTools('Liebe'), contains('Synastrie-Chart'));
+    expect(searchSpiritTools('schlaf'), contains('Traumdeutung'));
+    expect(searchSpiritTools('Mond').first, startsWith('Mond'));
+    expect(searchSpiritTools('goetter'), contains('Götter-Orakel'));
+    expect(searchSpiritTools('karten lexikon'), ['Tarot-Lexikon']);
+    expect(searchSpiritTools('  '), isEmpty);
+    expect(searchSpiritTools('xyzq'), isEmpty);
+  });
+
+  test('today has no empty line, with and without a profile', () {
+    // Full moon on 24 December 2026, 01:28 UTC.
+    final now = DateTime.utc(2026, 12, 24, 2);
+    final profile = EnergieProfile(
+      username: 'test',
+      firstName: 'Maria',
+      lastName: 'Muster',
+      birthDate: DateTime(1990, 5, 17),
+      birthPlace: 'Berlin',
+    );
+    final plain = spiritToday(now);
+    final full = spiritToday(now, profile: profile, card: 'Der Magier');
+    expect(plain.map((l) => l.label), ['Mond', 'Himmel', 'Tageskarte']);
+    expect(full, hasLength(5));
+    expect(full.last.text, 'Der Magier');
+    expect(plain.first.text, startsWith('Vollmond im Zeichen Krebs'));
+    for (final l in [...plain, ...full]) {
+      expect(kSpiritToolInfo, contains(l.tool));
+    }
+    for (var i = 0; i < 365; i++) {
+      final day = spiritToday(now.add(Duration(days: i)), profile: profile);
+      expect(day, hasLength(5));
+      expect(day.every((l) => l.text.length > 5), isTrue);
+    }
+  });
+}

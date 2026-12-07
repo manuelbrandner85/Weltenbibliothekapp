@@ -1,0 +1,150 @@
+// Frame around an opened Spirit tool: tabs for related tools and "So geht's".
+
+import 'package:flutter/material.dart';
+
+import '../../widgets/wb/wb_material_surface.dart';
+import 'spirit_tool_info.dart';
+
+const _ink = Color(0xFFF3ECE0);
+
+class SpiritToolHost extends StatefulWidget {
+  const SpiritToolHost({
+    super.key,
+    required this.title,
+    required this.screenOf,
+    this.onOpened,
+  });
+
+  final String title;
+  final Widget Function(String title) screenOf;
+
+  /// Called for every tool that is opened through a tab.
+  final ValueChanged<String>? onOpened;
+
+  @override
+  State<SpiritToolHost> createState() => _SpiritToolHostState();
+}
+
+class _SpiritToolHostState extends State<SpiritToolHost> {
+  late String _title = widget.title;
+  late Widget _screen = widget.screenOf(widget.title);
+  late final _tools = spiritToolGroup(widget.title);
+
+  void _select(String title) {
+    if (title == _title) return;
+    FocusScope.of(context).unfocus();
+    setState(() {
+      _title = title;
+      _screen = widget.screenOf(title);
+    });
+    widget.onOpened?.call(title);
+  }
+
+  void _showHelp() {
+    final info = kSpiritToolInfo[_title];
+    if (info == null) return;
+    showModalBottomSheet<void>(
+      context: context,
+      backgroundColor: const Color(0xFF16121C),
+      showDragHandle: true,
+      isScrollControlled: true,
+      builder: (_) => SafeArea(
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.fromLTRB(24, 0, 24, 28),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                info.name ?? _title,
+                style: const TextStyle(
+                  color: _ink,
+                  fontSize: 20,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+              const SizedBox(height: 10),
+              Text(
+                info.help,
+                style: const TextStyle(color: _ink, fontSize: 16, height: 1.5),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    // With the keyboard open the tool needs the whole height.
+    final bar = MediaQuery.viewInsetsOf(context).bottom == 0;
+    return Material(
+      color: const Color(0xFF0C0A10),
+      child: Column(
+        children: [
+          Expanded(
+            child: MediaQuery.removePadding(
+              context: context,
+              removeBottom: bar,
+              child: KeyedSubtree(key: ValueKey(_title), child: _screen),
+            ),
+          ),
+          if (bar)
+            SafeArea(
+              top: false,
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(12, 6, 12, 6),
+                child: Row(
+                  children: [
+                    Expanded(
+                      child: _tools.length < 2
+                          ? const SizedBox.shrink()
+                          : SingleChildScrollView(
+                              scrollDirection: Axis.horizontal,
+                              child: Row(
+                                children: [
+                                  for (final t in _tools) ...[
+                                    _chip(
+                                      kSpiritToolInfo[t]?.tab ?? t,
+                                      selected: t == _title,
+                                      onTap: () => _select(t),
+                                    ),
+                                    const SizedBox(width: 8),
+                                  ],
+                                ],
+                              ),
+                            ),
+                    ),
+                    const SizedBox(width: 8),
+                    _chip("So geht's", onTap: _showHelp),
+                  ],
+                ),
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+
+  Widget _chip(String label, {bool? selected, required VoidCallback onTap}) {
+    return WBPressable(
+      selected: selected,
+      onTap: onTap,
+      child: WBMaterialSurface(
+        selected == true ? WBMaterial.amethystChip : WBMaterial.slateChip,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+          child: Text(
+            label,
+            style: TextStyle(
+              color: _ink,
+              fontSize: 14,
+              fontWeight: selected == true ? FontWeight.w600 : FontWeight.w400,
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}

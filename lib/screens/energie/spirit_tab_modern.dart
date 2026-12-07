@@ -9,7 +9,11 @@ import 'package:flutter/foundation.dart' show kDebugMode, debugPrint;
 import '../../widgets/favorite_button.dart';
 import '../../widgets/wb/wb_material_surface.dart';
 import '../../widgets/wb/wb_remote_picture.dart';
+import 'spirit_tool_host.dart';
+import 'spirit_tool_info.dart';
 import 'spirit_tool_photos.dart';
+import '../../services/spirit_today.dart';
+import '../shared/profile_editor_screen.dart';
 import '../../models/favorite.dart';
 import '../../models/energie_profile.dart';
 import 'calculators/numerology_calculator_screen.dart';
@@ -104,6 +108,8 @@ class _SpiritTabModernState extends State<SpiritTabModern>
   bool _isLoading = true;
   String? _error;
   String _selectedCategory = 'all';
+  final _searchCtrl = TextEditingController();
+  String _query = '';
 
   late final List<Map<String, dynamic>> _allTools;
 
@@ -136,6 +142,7 @@ class _SpiritTabModernState extends State<SpiritTabModern>
   @override
   void dispose() {
     _entryCtrl.dispose();
+    _searchCtrl.dispose();
     super.dispose();
   }
 
@@ -146,7 +153,6 @@ class _SpiritTabModernState extends State<SpiritTabModern>
         'icon': Icons.nightlight_round,
         'iconEmoji': '🌙',
         'title': 'Mondphasen',
-        'subtitle': 'Mondenergie & 7-Tage-Vorschau',
         'color': const Color(0xFF7C4DFF),
         'category': 'astro',
         'screen': const MoonPhaseScreen(),
@@ -155,7 +161,6 @@ class _SpiritTabModernState extends State<SpiritTabModern>
         'icon': Icons.graphic_eq_rounded,
         'iconEmoji': '〰️',
         'title': 'Erd-Resonanz',
-        'subtitle': 'Geomagnetik & Schumann (NOAA)',
         'color': const Color(0xFFB388FF),
         'category': 'energie',
         'screen': const SchumannResonanceScreen(),
@@ -164,7 +169,6 @@ class _SpiritTabModernState extends State<SpiritTabModern>
         'icon': Icons.self_improvement_rounded,
         'iconEmoji': '🧘',
         'title': 'Tages-Mantra',
-        'subtitle': 'Täglicher Weisheits-Impuls',
         'color': const Color(0xFF9575CD),
         'category': 'meditation',
         'screen': const DailyMantraScreen(),
@@ -173,7 +177,6 @@ class _SpiritTabModernState extends State<SpiritTabModern>
         'icon': Icons.favorite_rounded,
         'iconEmoji': '💗',
         'title': 'Bio-Rhythmus',
-        'subtitle': 'Körper, Seele & Geist-Zyklen',
         'color': const Color(0xFFE91E63),
         'category': 'wissen',
         'screen': const BiorhythmScreen(),
@@ -183,7 +186,6 @@ class _SpiritTabModernState extends State<SpiritTabModern>
         'icon': Icons.calculate,
         'iconEmoji': '🔢',
         'title': 'Numerologie',
-        'subtitle': 'Zahlen deines Lebens',
         'color': const Color(0xFF9C27B0),
         'category': 'numerologie',
         'screen': const NumerologyCalculatorScreen(),
@@ -193,7 +195,6 @@ class _SpiritTabModernState extends State<SpiritTabModern>
         'icon': Icons.school_rounded,
         'iconEmoji': '🎓',
         'title': 'Numerologie-Quiz',
-        'subtitle': '30 Fragen, 3 Levels',
         'color': const Color(0xFFCE93D8),
         'category': 'numerologie',
         'screen': const NumerologyQuizScreen(),
@@ -203,7 +204,6 @@ class _SpiritTabModernState extends State<SpiritTabModern>
         'icon': Icons.home_rounded,
         'iconEmoji': '🏠',
         'title': 'Alltags-Numerologie',
-        'subtitle': 'Adresse, Telefon, Kennzeichen',
         'color': const Color(0xFF7C4DFF),
         'category': 'numerologie',
         'screen': const EverydayNumerologyScreen(),
@@ -213,7 +213,6 @@ class _SpiritTabModernState extends State<SpiritTabModern>
         'icon': Icons.favorite,
         'iconEmoji': '💕',
         'title': 'Beziehungs-Numerologie',
-        'subtitle': 'Synastrie zweier Lebenszahlen',
         'color': const Color(0xFFE91E63),
         'category': 'numerologie',
         'screen': const RelationshipNumerologyScreen(),
@@ -222,7 +221,6 @@ class _SpiritTabModernState extends State<SpiritTabModern>
         'icon': Icons.psychology,
         'iconEmoji': '🧠',
         'title': 'Archetypen',
-        'subtitle': 'Deine inneren Muster',
         'color': const Color(0xFF673AB7),
         'category': 'psyche',
         'screen': const ArchetypeCalculatorScreen(),
@@ -232,7 +230,6 @@ class _SpiritTabModernState extends State<SpiritTabModern>
         'icon': Icons.quiz,
         'iconEmoji': '🎭',
         'title': 'Archetypen-Quiz',
-        'subtitle': '12 Szenario-Fragen → dein Archetyp',
         'color': const Color(0xFF673AB7),
         'category': 'psyche',
         'screen': const ArchetypeQuizScreen(),
@@ -241,7 +238,6 @@ class _SpiritTabModernState extends State<SpiritTabModern>
         'icon': Icons.spa,
         'iconEmoji': '🌈',
         'title': 'Chakren',
-        'subtitle': '7 Energiezentren im Überblick',
         'color': const Color(0xFFE91E63),
         'category': 'energie',
         'screen': const ChakraHubScreen(),
@@ -250,7 +246,6 @@ class _SpiritTabModernState extends State<SpiritTabModern>
         'icon': Icons.account_tree,
         'iconEmoji': '🌳',
         'title': 'Kabbala',
-        'subtitle': 'Lebensbaum & 22 Pfade',
         'color': const Color(0xFF00BCD4),
         'category': 'numerologie',
         'screen': const KabbalahCalculatorScreen(),
@@ -259,7 +254,6 @@ class _SpiritTabModernState extends State<SpiritTabModern>
         'icon': Icons.auto_awesome,
         'iconEmoji': '✨',
         'title': 'Hermetik',
-        'subtitle': 'Hermetische Gesetze',
         'color': const Color(0xFFFF9800),
         'category': 'psyche',
         'screen': const HermeticCalculatorScreen(),
@@ -270,7 +264,6 @@ class _SpiritTabModernState extends State<SpiritTabModern>
         'icon': Icons.psychology_outlined,
         'iconEmoji': '🔍',
         'title': 'Reality-Check',
-        'subtitle': '7 hermetische Prinzipien auf deine Situation',
         'color': const Color(0xFFFF9800),
         'category': 'psyche',
         'screen': const HermeticRealityCheckScreen(),
@@ -279,7 +272,6 @@ class _SpiritTabModernState extends State<SpiritTabModern>
         'icon': Icons.translate,
         'iconEmoji': '📖',
         'title': 'Gematria',
-        'subtitle': 'Zahlen-Buchstaben',
         'color': const Color(0xFF4CAF50),
         'category': 'numerologie',
         'screen': const GematriaCalculatorScreen(),
@@ -293,7 +285,6 @@ class _SpiritTabModernState extends State<SpiritTabModern>
         'icon': Icons.menu_book,
         'iconEmoji': '📚',
         'title': 'Lernreihen',
-        'subtitle': 'Tagesweise Lernpfade · 17 Reihen aktiv',
         'color': const Color(0xFF4DB6AC),
         'category': 'wissen',
         'screen': const LernreihenIndexScreen(),
@@ -307,7 +298,6 @@ class _SpiritTabModernState extends State<SpiritTabModern>
         'icon': Icons.auto_graph,
         'iconEmoji': '🌟',
         'title': 'Spirit-Profil',
-        'subtitle': '10 Analysen in einem Bericht',
         'color': const Color(0xFF9C27B0),
         'category': 'psyche',
         'screen': const SpiritProfileScreen(),
@@ -322,7 +312,6 @@ class _SpiritTabModernState extends State<SpiritTabModern>
         'icon': Icons.nightlight_round,
         'iconEmoji': '🌕',
         'title': 'Mondkalender',
-        'subtitle': 'Lebe im Einklang mit dem Mond',
         'color': const Color(0xFF37474F),
         'category': 'astro',
         'screen': const MoonCalendarToolScreen(),
@@ -333,7 +322,6 @@ class _SpiritTabModernState extends State<SpiritTabModern>
         'icon': Icons.auto_awesome,
         'iconEmoji': '🔮',
         'title': 'Tarot',
-        'subtitle': 'Deine Tageskarte · 22 große Arkana',
         'color': const Color(0xFF4A148C),
         'category': 'orakel',
         'screen': const TarotDailyDrawScreen(),
@@ -344,7 +332,6 @@ class _SpiritTabModernState extends State<SpiritTabModern>
         'icon': Icons.touch_app,
         'iconEmoji': '🪀',
         'title': 'Pendel',
-        'subtitle': 'Ja/Nein-Befragung',
         'color': const Color(0xFF8E5BD0),
         'category': 'orakel',
         'screen': const PendulumOracleScreen(),
@@ -355,7 +342,6 @@ class _SpiritTabModernState extends State<SpiritTabModern>
         'icon': Icons.diamond,
         'iconEmoji': '💎',
         'title': 'Kristalle',
-        'subtitle': '70 Heilsteine',
         'color': const Color(0xFF1976D2),
         'category': 'energie',
         'screen': const CrystalDatabaseScreen(),
@@ -365,7 +351,6 @@ class _SpiritTabModernState extends State<SpiritTabModern>
         'icon': Icons.camera,
         'iconEmoji': '🔍',
         'title': 'Kristall-Foto-KI',
-        'subtitle': 'KI identifiziert deinen Stein',
         'color': const Color(0xFF1976D2),
         'category': 'energie',
         'screen': const CrystalPhotoIdScreen(),
@@ -376,7 +361,6 @@ class _SpiritTabModernState extends State<SpiritTabModern>
         'icon': Icons.timer,
         'iconEmoji': '📿',
         'title': 'Meditation',
-        'subtitle': 'Timer & Gongs',
         'color': const Color(0xFF4527A0),
         'category': 'meditation',
         'screen': const MeditationTimerScreen(),
@@ -386,8 +370,6 @@ class _SpiritTabModernState extends State<SpiritTabModern>
         'icon': Icons.headphones,
         'iconEmoji': '🎧',
         'title': 'Audio-Meditation',
-        'subtitle':
-            '5 geführte Sessions (Atem · Metta · Berg · Vergebung · Dank)',
         'color': const Color(0xFF4527A0),
         'category': 'meditation',
         'screen': const AudioMeditationScreen(),
@@ -398,7 +380,6 @@ class _SpiritTabModernState extends State<SpiritTabModern>
         'icon': Icons.color_lens,
         'iconEmoji': '🌈',
         'title': 'Aura-Quiz',
-        'subtitle': '12 Fragen → deine Aura-Farbe',
         'color': const Color(0xFFAD1457),
         'category': 'energie',
         'screen': const AuraQuizScreen(),
@@ -409,7 +390,6 @@ class _SpiritTabModernState extends State<SpiritTabModern>
         'icon': Icons.biotech,
         'iconEmoji': '🧬',
         'title': 'Epigenetik',
-        'subtitle': '12 Praktiken für Gen-Expression',
         'color': const Color(0xFF00695C),
         'category': 'psyche',
         'screen': const EpigenetikCoachScreen(),
@@ -420,7 +400,6 @@ class _SpiritTabModernState extends State<SpiritTabModern>
         'icon': Icons.graphic_eq,
         'iconEmoji': '🎵',
         'title': 'Frequenzen',
-        'subtitle': 'Solfeggio & Binaural',
         'color': const Color(0xFFD32F2F),
         'category': 'energie',
         'screen': null, // Create on tap (not const-constructable)
@@ -432,7 +411,6 @@ class _SpiritTabModernState extends State<SpiritTabModern>
         'icon': Icons.menu_book,
         'iconEmoji': '🌌',
         'title': 'Akasha-Chronik',
-        'subtitle': 'Journal · AI-Reflexion · 30-Tage-Mood · Streak',
         'color': const Color(0xFF7C4DFF),
         'category': 'orakel',
         'screen': const AkashaChronicleScreen(),
@@ -443,7 +421,6 @@ class _SpiritTabModernState extends State<SpiritTabModern>
         'icon': Icons.record_voice_over,
         'iconEmoji': '🕉️',
         'title': 'Mantras',
-        'subtitle': '32 Sanskrit-Mantras',
         'color': const Color(0xFFE65100),
         'category': 'meditation',
         'screen': const MantraLibraryScreen(),
@@ -453,7 +430,6 @@ class _SpiritTabModernState extends State<SpiritTabModern>
         'icon': Icons.menu_book_rounded,
         'iconEmoji': '🕉️',
         'title': 'Mantra-Guide',
-        'subtitle': 'Was, Wofür, Wie · 12 Mantras · 21-Tage · Journal',
         'color': const Color(0xFF9C27B0),
         'category': 'meditation',
         'screen': const MantraGuideScreen(),
@@ -463,7 +439,6 @@ class _SpiritTabModernState extends State<SpiritTabModern>
         'icon': Icons.spa,
         'iconEmoji': '📿',
         'title': 'Mantra-Praxis',
-        'subtitle': 'Audio · 108-Mala-Zähler (Fortgeschritten)',
         'color': const Color(0xFFFFB300),
         'category': 'meditation',
         'screen': const MantraPracticeScreen(),
@@ -474,7 +449,6 @@ class _SpiritTabModernState extends State<SpiritTabModern>
         'icon': Icons.hexagon_outlined,
         'iconEmoji': '🔯',
         'title': 'Heilige Geometrie',
-        'subtitle': '6 Stufen · Touch-Konstruktor',
         'color': const Color(0xFF00838F),
         'category': 'energie',
         'screen': const SacredGeometryConstructorScreen(),
@@ -484,7 +458,6 @@ class _SpiritTabModernState extends State<SpiritTabModern>
         'icon': Icons.architecture,
         'iconEmoji': '🌀',
         'title': 'Animierte Geometrie',
-        'subtitle': '8 Formen · Live-Stroke-Animation',
         'color': const Color(0xFF00ACC1),
         'category': 'energie',
         'screen': const AnimatedSacredGeometryScreen(),
@@ -495,7 +468,6 @@ class _SpiritTabModernState extends State<SpiritTabModern>
         'icon': Icons.nature_people,
         'iconEmoji': '🌍',
         'title': 'Erdung',
-        'subtitle': '10 Grounding-Übungen',
         'color': const Color(0xFF558B2F),
         'category': 'meditation',
         'screen': const GroundingExercisesScreen(),
@@ -506,7 +478,6 @@ class _SpiritTabModernState extends State<SpiritTabModern>
         'icon': Icons.trending_up,
         'iconEmoji': '🦋',
         'title': 'Transformation',
-        'subtitle': '5 Dimensionen · Chart · Streak · Korrelationen',
         'color': const Color(0xFFFF7043),
         'category': 'psyche',
         'screen': const TransformationJourneyScreen(),
@@ -516,7 +487,6 @@ class _SpiritTabModernState extends State<SpiritTabModern>
         'icon': Icons.photo_camera,
         'iconEmoji': '📸',
         'title': 'Vor/Nach-Foto',
-        'subtitle': 'Foto-Timeline · Side-by-Side-Vergleich',
         'color': const Color(0xFFF57C00),
         'category': 'wissen',
         'screen': const PhotoProgressScreen(),
@@ -528,7 +498,6 @@ class _SpiritTabModernState extends State<SpiritTabModern>
         'icon': Icons.brightness_high,
         'iconEmoji': '🔱',
         'title': 'Heilige Symbole',
-        'subtitle': 'Multikulturelle Sakralsymbole',
         'color': const Color(0xFFFDD835),
         'category': 'energie',
         'screen': const SacredSymbolsScreen(),
@@ -539,7 +508,6 @@ class _SpiritTabModernState extends State<SpiritTabModern>
         'icon': Icons.self_improvement,
         'iconEmoji': '🧘‍♀️',
         'title': 'Yoga Asanas',
-        'subtitle': '40 Übungen',
         'color': const Color(0xFF00695C),
         'category': 'meditation',
         'screen': const YogaAsanaGuideScreen(),
@@ -550,7 +518,6 @@ class _SpiritTabModernState extends State<SpiritTabModern>
         'icon': Icons.auto_awesome,
         'iconEmoji': '🌺',
         'title': 'Götter-Orakel',
-        'subtitle': '30 Gottheiten',
         'color': const Color(0xFF6A1B9A),
         'category': 'orakel',
         'screen': const GoddessOracleScreen(),
@@ -560,7 +527,6 @@ class _SpiritTabModernState extends State<SpiritTabModern>
         'icon': Icons.forum,
         'iconEmoji': '🏛️',
         'title': 'Götter-Dialog',
-        'subtitle': 'KI-Chat mit 17 Pantheons',
         'color': const Color(0xFF6A1B9A),
         'category': 'orakel',
         'screen': const GodOracleChatScreen(),
@@ -575,7 +541,6 @@ class _SpiritTabModernState extends State<SpiritTabModern>
         'icon': Icons.bedtime,
         'iconEmoji': '💭',
         'title': 'Traumdeutung',
-        'subtitle': 'Symbole deuten & Muster erkennen',
         'color': const Color(0xFF1A237E),
         'category': 'psyche',
         'screen': const DreamInterpretationToolScreen(),
@@ -585,7 +550,6 @@ class _SpiritTabModernState extends State<SpiritTabModern>
         'icon': Icons.analytics,
         'iconEmoji': '🔮',
         'title': 'Traum-Muster KI',
-        'subtitle': 'Jung-Analyse aller Träume',
         'color': const Color(0xFF1A237E),
         'category': 'psyche',
         'screen': const DreamPatternAnalysisScreen(),
@@ -596,7 +560,6 @@ class _SpiritTabModernState extends State<SpiritTabModern>
         'icon': Icons.sensors,
         'iconEmoji': '🧘',
         'title': 'Körperscan',
-        'subtitle': 'Symptome → Chakra-Blockaden',
         'color': const Color(0xFFE91E63),
         'category': 'meditation',
         'screen': const BodyScanToolScreen(),
@@ -606,7 +569,6 @@ class _SpiritTabModernState extends State<SpiritTabModern>
         'icon': Icons.spatial_audio,
         'iconEmoji': '🎙️',
         'title': 'Audio-Körperscan',
-        'subtitle': '10 Min · 20 Regionen · deutsche TTS',
         'color': const Color(0xFFE91E63),
         'category': 'meditation',
         'screen': const AudioBodyScanScreen(),
@@ -617,7 +579,6 @@ class _SpiritTabModernState extends State<SpiritTabModern>
         'icon': Icons.account_tree,
         'iconEmoji': '🌳',
         'title': 'Stammbaum',
-        'subtitle': '3 Generationen · lokal',
         'color': const Color(0xFFD4A24C),
         'category': 'wissen',
         'screen': const FamilyTreeScreen(),
@@ -628,7 +589,6 @@ class _SpiritTabModernState extends State<SpiritTabModern>
         'icon': Icons.style,
         'iconEmoji': '🃏',
         'title': 'Tarot-Orakel',
-        'subtitle': 'Shuffle-Animation · 3 Spreads · AI-Lesung · Verlauf',
         'color': const Color(0xFF8E5AE2),
         'category': 'orakel',
         'screen': const TarotOracleScreen(),
@@ -638,7 +598,6 @@ class _SpiritTabModernState extends State<SpiritTabModern>
         'icon': Icons.menu_book_rounded,
         'iconEmoji': '📚',
         'title': 'Tarot-Lexikon',
-        'subtitle': '78 Karten · Filter · Suche · Detail-Lesungen',
         'color': const Color(0xFFCE93D8),
         'category': 'orakel',
         'screen': const TarotLexiconScreen(),
@@ -649,7 +608,6 @@ class _SpiritTabModernState extends State<SpiritTabModern>
         'icon': Icons.family_restroom,
         'iconEmoji': '🕯️',
         'title': 'Ahnenarbeit',
-        'subtitle': 'Ahnen, Muster & Heil-Rituale',
         'color': const Color(0xFFD4A24C),
         'category': 'wissen',
         'screen': const AncestralWorkToolScreen(),
@@ -660,7 +618,6 @@ class _SpiritTabModernState extends State<SpiritTabModern>
         'icon': Icons.nightlight_round,
         'iconEmoji': '🥁',
         'title': 'Schamanen-Reise',
-        'subtitle': '3 Welten · AI-Narration · Theta-Pulse · Safety',
         'color': const Color(0xFF6D4C41),
         'category': 'meditation',
         'screen': const ShamanicGuidedJourneyScreen(),
@@ -670,7 +627,6 @@ class _SpiritTabModernState extends State<SpiritTabModern>
         'icon': Icons.timer_rounded,
         'iconEmoji': '🥁',
         'title': 'Trommel-Timer',
-        'subtitle': 'Trommel-BPM-Library · Manuelles Journal',
         'color': const Color(0xFF8E5AE2),
         'category': 'meditation',
         'screen': const ShamanicJourneyToolScreen(),
@@ -681,7 +637,6 @@ class _SpiritTabModernState extends State<SpiritTabModern>
         'icon': Icons.brightness_2,
         'iconEmoji': '♓',
         'title': 'Geburtshoroskop 360°',
-        'subtitle': 'Zodiac-Rad · 10 Planeten · 5 Aspekte · Transits',
         'color': const Color(0xFF7E57C2),
         'category': 'astro',
         'screen': const BirthChart360Screen(),
@@ -691,7 +646,6 @@ class _SpiritTabModernState extends State<SpiritTabModern>
         'icon': Icons.auto_awesome,
         'iconEmoji': '♓',
         'title': 'Horoskop-Lexikon',
-        'subtitle': 'Verlauf · Planeten · Zeichen-Lexikon',
         'color': const Color(0xFF6C63FF),
         'category': 'astro',
         'screen': const NatalChartToolScreen(),
@@ -702,7 +656,6 @@ class _SpiritTabModernState extends State<SpiritTabModern>
         'icon': Icons.bubble_chart_rounded,
         'iconEmoji': '🌀',
         'title': 'Human Design',
-        'subtitle': '9 Zentren · Visual · 5 Typen · Strategie',
         'color': const Color(0xFF00ACC1),
         'category': 'astro',
         'screen': const HumanDesignBodyGraphScreen(),
@@ -712,7 +665,6 @@ class _SpiritTabModernState extends State<SpiritTabModern>
         'icon': Icons.hub,
         'iconEmoji': '🌀',
         'title': 'HD-Lexikon',
-        'subtitle': 'Tor-Listen · Profil-Lexikon · Channels',
         'color': const Color(0xFF26C6DA),
         'category': 'astro',
         'screen': const HumanDesignToolScreen(),
@@ -723,7 +675,6 @@ class _SpiritTabModernState extends State<SpiritTabModern>
         'icon': Icons.auto_stories,
         'iconEmoji': 'ᚱ',
         'title': 'Runen-Orakel',
-        'subtitle': '24 Elder Futhark · Cast · AI · Bind-Rune',
         'color': const Color(0xFF1B5E20),
         'category': 'orakel',
         'screen': const RunesOracleScreen(),
@@ -733,7 +684,6 @@ class _SpiritTabModernState extends State<SpiritTabModern>
         'icon': Icons.self_improvement_rounded,
         'iconEmoji': 'ᚠ',
         'title': 'Galdr-Meditation',
-        'subtitle': '24 Runen-Gesänge · Atem · 3/5/9 min',
         'color': const Color(0xFFC9A84C),
         'category': 'meditation',
         'screen': const GaldrMeditationScreen(),
@@ -743,7 +693,6 @@ class _SpiritTabModernState extends State<SpiritTabModern>
         'icon': Icons.auto_awesome_rounded,
         'iconEmoji': '🪬',
         'title': 'Bind-Rune',
-        'subtitle': '2-3 Runen kombinieren · Intention setzen',
         'color': const Color(0xFFC9A84C),
         'category': 'orakel',
         'screen': const BindRuneScreen(),
@@ -753,7 +702,6 @@ class _SpiritTabModernState extends State<SpiritTabModern>
         'icon': Icons.diamond_outlined,
         'iconEmoji': '💎',
         'title': 'Kristall-Finder',
-        'subtitle': '3-Fragen-Wizard · Top-3 Empfehlung',
         'color': const Color(0xFF9C27B0),
         'category': 'energie',
         'screen': const CrystalFinderScreen(),
@@ -763,7 +711,6 @@ class _SpiritTabModernState extends State<SpiritTabModern>
         'icon': Icons.style_rounded,
         'iconEmoji': '🪨',
         'title': 'Kristall-Kombi',
-        'subtitle': '2 Kristalle · Synergie-Analyse',
         'color': const Color(0xFFCE93D8),
         'category': 'energie',
         'screen': const CrystalCombinerScreen(),
@@ -773,7 +720,6 @@ class _SpiritTabModernState extends State<SpiritTabModern>
         'icon': Icons.cake_rounded,
         'iconEmoji': '🎂',
         'title': 'Geburtsstein-Matcher',
-        'subtitle': 'Monat + Sternzeichen + Lebenszahl',
         'color': const Color(0xFFC9A84C),
         'category': 'energie',
         'screen': const BirthstoneMatcherScreen(),
@@ -784,7 +730,6 @@ class _SpiritTabModernState extends State<SpiritTabModern>
         'icon': Icons.collections_bookmark_rounded,
         'iconEmoji': '📚',
         'title': 'Meine Kristalle',
-        'subtitle': 'Persönliche Sammlung mit Stats',
         'color': const Color(0xFFC9A84C),
         'category': 'energie',
         'screen': const MyCrystalsScreen(),
@@ -795,7 +740,6 @@ class _SpiritTabModernState extends State<SpiritTabModern>
         'icon': Icons.favorite_border_rounded,
         'iconEmoji': '💞',
         'title': 'Synastrie-Chart',
-        'subtitle': 'Astrologie Partner-Vergleich · 5 Aspekte',
         'color': const Color(0xFFEC407A),
         'category': 'astro',
         'screen': const SynastryChartScreen(),
@@ -806,7 +750,6 @@ class _SpiritTabModernState extends State<SpiritTabModern>
         'icon': Icons.format_quote,
         'iconEmoji': '💫',
         'title': 'Affirmationen',
-        'subtitle': 'AI · 9 Kategorien · TTS · Sets',
         'color': const Color(0xFFE91E63),
         'category': 'psyche',
         'screen': const AffirmationsStudioScreen(),
@@ -816,7 +759,6 @@ class _SpiritTabModernState extends State<SpiritTabModern>
         'icon': Icons.mic_external_on,
         'iconEmoji': '🎤',
         'title': 'Voice-Affirmation',
-        'subtitle': 'Selbstsuggestion mit eigener Stimme (Coué)',
         'color': const Color(0xFFE91E63),
         'category': 'psyche',
         'screen': const VoiceAffirmationScreen(),
@@ -827,7 +769,6 @@ class _SpiritTabModernState extends State<SpiritTabModern>
         'icon': Icons.show_chart,
         'iconEmoji': '📊',
         'title': 'Biorhythmus',
-        'subtitle': '6 Zyklen · 90-Tage-Chart · Critical Days · Mondphase',
         'color': const Color(0xFF26C6DA),
         'category': 'astro',
         'screen': const BiorhythmChartScreen(),
@@ -837,7 +778,6 @@ class _SpiritTabModernState extends State<SpiritTabModern>
         'icon': Icons.compare_arrows,
         'iconEmoji': '🔗',
         'title': 'Biorhythmus-Kompat',
-        'subtitle': 'Zwei Personen heute vergleichen',
         'color': const Color(0xFF00897B),
         'category': 'astro',
         'screen': const BiorhythmCompatibilityScreen(),
@@ -848,7 +788,6 @@ class _SpiritTabModernState extends State<SpiritTabModern>
         'icon': Icons.monitor_heart,
         'iconEmoji': '❤️',
         'title': 'Biometrie-Analyse',
-        'subtitle': 'Herzfrequenz & HRV als Charts · Session-Details',
         'color': const Color(0xFFE53935),
         'category': 'gesundheit',
         'screen': const BiometrieScreen(),
@@ -860,7 +799,6 @@ class _SpiritTabModernState extends State<SpiritTabModern>
         'icon': Icons.casino,
         'iconEmoji': '🪙',
         'title': 'I-Ging Münzwurf',
-        'subtitle': 'Wandlungs-Lesung mit AI · Verlauf',
         'color': const Color(0xFF7C4DFF),
         'category': 'orakel',
         'screen': const IChingOracleScreen(),
@@ -875,7 +813,6 @@ class _SpiritTabModernState extends State<SpiritTabModern>
         'icon': Icons.public,
         'iconEmoji': '🪐',
         'title': 'Planeten & Transite',
-        'subtitle': 'Kosmische Einflüsse heute',
         'color': const Color(0xFF1A237E),
         'category': 'astro',
         'screen': const PlanetaryTransitScreen(),
@@ -886,7 +823,6 @@ class _SpiritTabModernState extends State<SpiritTabModern>
         'icon': Icons.search,
         'iconEmoji': '🔮',
         'title': 'Spirituelle Recherche',
-        'subtitle': 'Bücher, Studien & Wissen',
         'color': const Color(0xFF4A148C),
         'category': 'wissen',
         'screen': const EnergieRechercheScreen(),
@@ -931,39 +867,46 @@ class _SpiritTabModernState extends State<SpiritTabModern>
     });
   }
 
-  List<Map<String, dynamic>> get _filteredTools {
-    if (_selectedCategory == 'all') return _allTools;
-    if (_selectedCategory == 'favorites') {
-      return _allTools
-          .where((tool) => FavoritesService.isFavorite(_toolFavId(tool)))
-          .toList();
+  Map<String, dynamic> _tool(String title) =>
+      _allTools.firstWhere((t) => t['title'] == title);
+
+  /// One tile per group of related tools.
+  late final _tiles = [
+    for (final t in _allTools)
+      if (spiritToolLeader(t['title'] as String) == t['title']) t,
+  ];
+
+  List<Map<String, dynamic>> _toolsIn(String category) {
+    switch (category) {
+      case 'all':
+        return _tiles;
+      case 'favorites':
+        return _allTools
+            .where((tool) => FavoritesService.isFavorite(_toolFavId(tool)))
+            .toList();
+      case 'recent':
+        // Order tools by recency using the stored ID list.
+        final byId = {for (final t in _allTools) _toolFavId(t): t};
+        return [
+          for (final id in _recentToolIds)
+            if (byId[id] != null) byId[id]!,
+        ];
+      default:
+        // A tile belongs to the categories of all its tools.
+        final leaders = {
+          for (final t in _allTools)
+            if (t['category'] == category)
+              spiritToolLeader(t['title'] as String),
+        };
+        return _tiles.where((t) => leaders.contains(t['title'])).toList();
     }
-    if (_selectedCategory == 'recent') {
-      // Order tools by recency using the stored ID list.
-      final byId = {for (final t in _allTools) _toolFavId(t): t};
-      return [
-        for (final id in _recentToolIds)
-          if (byId[id] != null) byId[id]!,
-      ];
-    }
-    return _allTools
-        .where((tool) => tool['category'] == _selectedCategory)
-        .toList();
   }
 
-  int _getCategoryCount(String category) {
-    if (category == 'all') return _allTools.length;
-    if (category == 'favorites') {
-      return _allTools
-          .where((tool) => FavoritesService.isFavorite(_toolFavId(tool)))
-          .length;
-    }
-    if (category == 'recent') {
-      final ids = _allTools.map(_toolFavId).toSet();
-      return _recentToolIds.where(ids.contains).length;
-    }
-    return _allTools.where((tool) => tool['category'] == category).length;
-  }
+  List<Map<String, dynamic>> get _filteredTools => _query.trim().isEmpty
+      ? _toolsIn(_selectedCategory)
+      : searchSpiritTools(_query).map(_tool).toList();
+
+  int _getCategoryCount(String category) => _toolsIn(category).length;
 
   @override
   Widget build(BuildContext context) {
@@ -1009,8 +952,11 @@ class _SpiritTabModernState extends State<SpiritTabModern>
                             ),
                             slivers: [
                               _buildHeroHeader(),
-                              _buildCategoryFilterSliver(),
-                              _buildDailyInspirationSliver(),
+                              _buildSearchSliver(),
+                              if (_query.trim().isEmpty) ...[
+                                _buildTodaySliver(),
+                                _buildCategoryFilterSliver(),
+                              ],
                               _buildToolsGrid(),
                               const SliverPadding(
                                 padding: EdgeInsets.only(bottom: 120),
@@ -1064,7 +1010,7 @@ class _SpiritTabModernState extends State<SpiritTabModern>
                       Expanded(child: _buildHeaderText()),
                       const SizedBox(width: 12),
                       Text(
-                        '${_allTools.length} Werkzeuge',
+                        '${_tiles.length} Werkzeuge',
                         style: const TextStyle(
                           color: _inkSoft,
                           fontSize: 13,
@@ -1202,7 +1148,7 @@ class _SpiritTabModernState extends State<SpiritTabModern>
         child: SingleChildScrollView(
           scrollDirection: Axis.horizontal,
           physics: const BouncingScrollPhysics(),
-          padding: const EdgeInsets.fromLTRB(16, 0, 16, 14),
+          padding: const EdgeInsets.fromLTRB(16, 6, 16, 6),
           child: Row(
             children: [
               for (final cat in const [
@@ -1264,37 +1210,119 @@ class _SpiritTabModernState extends State<SpiritTabModern>
     );
   }
 
-  Widget _buildDailyInspirationSliver() {
-    final quotes = [
-      '"Deine Energie zieht an, was du ausstrahlst."',
-      '"Stille ist die Sprache Gottes, alles andere ist schlechte Übersetzung."',
-      '"Du bist nicht ein Mensch auf einer spirituellen Reise, sondern ein Geist auf einer menschlichen Erfahrung."',
-      '"Wahres Erwachen beginnt mit der Stille in dir."',
-      '"Dein Licht kann die Dunkelheit der Welt erhellen."',
-    ];
-    final quote = quotes[DateTime.now().day % quotes.length];
+  Widget _buildSearchSliver() {
+    return SliverToBoxAdapter(
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
+        child: WBMaterialSurface(
+          WBMaterial.slateChip,
+          child: Material(
+            type: MaterialType.transparency,
+            child: TextField(
+              controller: _searchCtrl,
+              onChanged: (q) => setState(() => _query = q),
+              textInputAction: TextInputAction.search,
+              style: const TextStyle(color: _ink, fontSize: 16),
+              decoration: InputDecoration(
+                hintText: 'Suche, zum Beispiel Liebe oder Schlaf',
+                hintStyle: const TextStyle(color: _inkSoft, fontSize: 15),
+                filled: false,
+                border: InputBorder.none,
+                enabledBorder: InputBorder.none,
+                focusedBorder: InputBorder.none,
+                contentPadding: const EdgeInsets.symmetric(vertical: 14),
+                prefixIcon: const Icon(Icons.search, color: _inkSoft),
+                suffixIcon: _query.isEmpty
+                    ? null
+                    : IconButton(
+                        tooltip: 'Suche leeren',
+                        icon: const Icon(Icons.close, color: _inkSoft),
+                        onPressed: () {
+                          _searchCtrl.clear();
+                          FocusScope.of(context).unfocus();
+                          setState(() => _query = '');
+                        },
+                      ),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
 
+  /// Name of today's card, if it has been drawn.
+  String? get _cardOfTheDay {
+    final now = DateTime.now();
+    try {
+      for (final r in _storage.getAllTarotReadings()) {
+        if (r.spreadType == 'single' &&
+            DateUtils.isSameDay(r.timestamp, now)) {
+          return r.cardName;
+        }
+      }
+    } catch (e) {
+      debugPrint('Tageskarte: $e');
+    }
+    return null;
+  }
+
+  Widget _buildTodaySliver() {
+    const quotes = [
+      'Deine Energie zieht an, was du ausstrahlst.',
+      'Stille ist die Sprache Gottes, alles andere ist schlechte Übersetzung.',
+      'Du bist nicht ein Mensch auf einer spirituellen Reise, sondern ein Geist auf einer menschlichen Erfahrung.',
+      'Wahres Erwachen beginnt mit der Stille in dir.',
+      'Dein Licht kann die Dunkelheit der Welt erhellen.',
+    ];
+    final now = DateTime.now();
+    final lines = spiritToday(now, profile: _profile, card: _cardOfTheDay);
     return SliverToBoxAdapter(
       child: Padding(
         padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
         child: WBMaterialSurface(
           WBMaterial.slatePanel,
           child: Padding(
-            padding: const EdgeInsets.fromLTRB(20, 18, 20, 20),
+            padding: const EdgeInsets.fromLTRB(20, 18, 14, 18),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 const Text(
-                  'Tägliche Inspiration',
-                  style: TextStyle(color: Color(0xFFD9BE8C), fontSize: 13),
+                  'Heute für dich',
+                  style: TextStyle(
+                    color: Color(0xFFD9BE8C),
+                    fontSize: 17,
+                    fontWeight: FontWeight.w600,
+                  ),
                 ),
-                const SizedBox(height: 6),
+                const SizedBox(height: 4),
+                for (final l in lines)
+                  _buildTodayLine(
+                      l.emoji, l.label, l.text, () => _openTool(_tool(l.tool))),
+                if (_profile?.forCalculation == null)
+                  _buildTodayLine(
+                    '🎂',
+                    'Dein Geburtsdatum fehlt',
+                    'Trag es ein, dann siehst du hier auch Biorhythmus und Tageszahl.',
+                    () async {
+                      await Navigator.push(
+                        context,
+                        MaterialPageRoute<void>(
+                          builder: (_) =>
+                              const ProfileEditorScreen(world: 'energie'),
+                        ),
+                      );
+                      if (mounted) _loadProfile();
+                    },
+                  ),
+                const SizedBox(height: 10),
                 Text(
-                  quote,
+                  quotes[now.day % quotes.length],
                   style: const TextStyle(
-                    color: _ink,
-                    fontSize: 15,
+                    color: _inkSoft,
+                    fontSize: 14,
                     height: 1.45,
+                    fontStyle: FontStyle.italic,
                     shadows: _textShadow,
                   ),
                 ),
@@ -1306,8 +1334,57 @@ class _SpiritTabModernState extends State<SpiritTabModern>
     );
   }
 
+  Widget _buildTodayLine(
+      String emoji, String label, String text, VoidCallback onTap) {
+    return WBPressable(
+      onTap: onTap,
+      child: Padding(
+        padding: const EdgeInsets.symmetric(vertical: 8),
+        child: Row(
+          children: [
+            WBEmojiIcon(emoji, size: 30),
+            const SizedBox(width: 14),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    label,
+                    style: const TextStyle(color: _inkSoft, fontSize: 13),
+                  ),
+                  Text(
+                    text,
+                    style: const TextStyle(
+                      color: _ink,
+                      fontSize: 15,
+                      height: 1.35,
+                      shadows: _textShadow,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            const Icon(Icons.chevron_right, color: _inkSoft, size: 20),
+          ],
+        ),
+      ),
+    );
+  }
+
   Widget _buildToolsGrid() {
     final tools = _filteredTools;
+    if (tools.isEmpty) {
+      return const SliverToBoxAdapter(
+        child: Padding(
+          padding: EdgeInsets.fromLTRB(32, 40, 32, 0),
+          child: Text(
+            'Dazu gibt es kein Werkzeug. Versuch ein anderes Wort, zum Beispiel Mond oder Ruhe.',
+            textAlign: TextAlign.center,
+            style: TextStyle(color: _ink, fontSize: 15, height: 1.45),
+          ),
+        ),
+      );
+    }
     return SliverPadding(
       padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
       sliver: SliverGrid(
@@ -1325,19 +1402,33 @@ class _SpiritTabModernState extends State<SpiritTabModern>
     );
   }
 
-  void _openTool(Map<String, dynamic> tool) {
+  Widget _screenOf(String title) {
+    final tool = _tool(title);
+    return tool['screen'] as Widget? ??
+        (tool['screenBuilder'] as Widget Function())();
+  }
+
+  Future<void> _openTool(Map<String, dynamic> tool) async {
+    FocusScope.of(context).unfocus();
     _recordToolUsage(tool);
-    final screen = tool['screen'] as Widget?;
-    final builder = tool['screenBuilder'] as Widget Function()?;
-    if (screen != null) {
-      Navigator.push(context, MaterialPageRoute(builder: (_) => screen));
-    } else if (builder != null) {
-      Navigator.push(context, MaterialPageRoute(builder: (_) => builder()));
-    }
+    await Navigator.push(
+      context,
+      MaterialPageRoute<void>(
+        builder: (_) => SpiritToolHost(
+          title: tool['title'] as String,
+          screenOf: _screenOf,
+          onOpened: (t) => _recordToolUsage(_tool(t)),
+        ),
+      ),
+    );
+    // The card of the day may have been drawn meanwhile.
+    if (mounted) setState(() {});
   }
 
   Widget _buildToolCard(Map<String, dynamic> tool) {
     final title = tool['title'] as String;
+    final info = kSpiritToolInfo[title]!;
+    final name = info.name ?? title;
     final emoji = ColoredBox(
       color: _card,
       child: Align(
@@ -1410,7 +1501,7 @@ class _SpiritTabModernState extends State<SpiritTabModern>
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      title,
+                      name,
                       style: const TextStyle(
                         color: _ink,
                         fontSize: 16,
@@ -1422,7 +1513,7 @@ class _SpiritTabModernState extends State<SpiritTabModern>
                     ),
                     const SizedBox(height: 3),
                     Text(
-                      tool['subtitle'] as String,
+                      info.subtitle,
                       style: const TextStyle(
                         color: _inkSoft,
                         fontSize: 12,
@@ -1441,8 +1532,8 @@ class _SpiritTabModernState extends State<SpiritTabModern>
                 child: FavoriteButton(
                   itemId: 'spirit_tool_$title',
                   itemType: FavoriteType.narrative,
-                  itemTitle: title,
-                  itemDescription: tool['subtitle'] as String?,
+                  itemTitle: name,
+                  itemDescription: info.subtitle,
                   size: 20,
                   // E2: Favoriten-Filter + Counts live aktualisieren
                   onChanged: (_) {
