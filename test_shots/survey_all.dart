@@ -393,7 +393,13 @@ void main() {
         'timezone_offset_hours': 2,
       }),
     });
-    for (final family in ['Roboto', 'Inter', 'Inter_regular', 'Ahem']) {
+    for (final family in [
+      'Roboto',
+      'Inter',
+      'Inter_regular',
+      'Ahem',
+      for (var w = 100; w < 1000; w += 100) 'Inter_$w',
+    ]) {
       await _font(family, 'Roboto-Regular.ttf');
     }
     await _font('MaterialIcons', 'MaterialIcons-Regular.otf');

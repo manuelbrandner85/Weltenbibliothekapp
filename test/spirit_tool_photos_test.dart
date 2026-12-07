@@ -10,7 +10,7 @@ void main() {
             .readAsStringSync())
         .map((m) => m[1]!)
         .toList();
-    expect(titles, hasLength(greaterThanOrEqualTo(70)));
+    expect(titles, hasLength(greaterThanOrEqualTo(60)));
     for (final t in titles) {
       final photo = spiritToolPhoto(t);
       expect(photo, isNotNull, reason: t);

@@ -14,6 +14,7 @@ import '../../../services/my_crystals.dart';
 import '../../../data/mantras_extended.dart';
 import '../../../data/spirit_practice.dart';
 import '../../../data/tarot_minor_arcana.dart' show TarotCard;
+import '../../../data/tarot_sentences.dart';
 import '../../../widgets/mantra_theme_picker.dart';
 import '../../../widgets/wb/wb_tabs.dart';
 import '../practice_screen.dart';

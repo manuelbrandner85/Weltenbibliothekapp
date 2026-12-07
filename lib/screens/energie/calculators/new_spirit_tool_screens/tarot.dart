@@ -142,7 +142,7 @@ class _TarotDailyDrawScreenState extends State<TarotDailyDrawScreen>
             const SizedBox(height: 18),
             SpiritForYou(
               source: 'Tageskarte ${card.name}',
-              meaning: card.meaning,
+              meaning: card.sentence(),
               today: card.step,
               question: card.question,
             ),

@@ -325,18 +325,18 @@ class _NumerologyCalculatorScreenState extends State<NumerologyCalculatorScreen>
     if (_chaldeanMode) {
       final lens = _chaldeanLens(kind, number, firstName);
       return 'CHALDÄISCHE AUSLEGUNG (Klangschwingung, ca. 4000 v. Chr.)\n'
-          '——————————————————————\n'
+          '————————\n'
           '$lens\n\n'
           'KLASSISCHE DEUTUNG DER ZAHL $number\n'
-          '——————————————————————\n'
+          '————————\n'
           '$base';
     }
     final lens = _pythagoreanLens(kind, number, firstName);
     return 'PYTHAGOREISCHE AUSLEGUNG (Buchstaben-Reihenfolge)\n'
-        '——————————————————————\n'
+        '————————\n'
         '$lens\n\n'
         'KLASSISCHE DEUTUNG DER ZAHL $number\n'
-        '——————————————————————\n'
+        '————————\n'
         '$base';
   }
 

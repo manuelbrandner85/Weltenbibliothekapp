@@ -290,6 +290,18 @@ class _GoddessOracleScreenState extends State<GoddessOracleScreen> {
     );
   }
 
+  /// The portrait from the chat, or [fallback] where there is none yet.
+  Widget _photo(Map<String, dynamic> deity, Widget fallback,
+          {double size = 40}) =>
+      Image.asset(
+        'assets/avatars/gods/god_'
+        '${godAssetSlug(deityName(deity['name'] as String))}.webp',
+        width: size,
+        height: size,
+        fit: BoxFit.cover,
+        errorBuilder: (_, __, ___) => fallback,
+      );
+
   @override
   Widget build(BuildContext context) {
     return WBScaffold(
@@ -347,6 +359,7 @@ class _GoddessOracleScreenState extends State<GoddessOracleScreen> {
               child: ElevatedButton(
                 onPressed: _drawCard,
                 style: ElevatedButton.styleFrom(
+                  foregroundColor: Colors.white,
                   backgroundColor: Color(0xFFE91E63),
                   padding: EdgeInsets.symmetric(horizontal: 40, vertical: 16),
                   shape: WBSlabShape(
@@ -380,6 +393,13 @@ class _GoddessOracleScreenState extends State<GoddessOracleScreen> {
                 ),
                 child: Column(
                   children: [
+                    ClipOval(
+                      child: _photo(
+                        _selectedDeity!,
+                        const SizedBox.shrink(),
+                        size: 112,
+                      ),
+                    ),
                     Text(
                       _selectedDeity!['name'],
                       style: TextStyle(
@@ -462,8 +482,12 @@ class _GoddessOracleScreenState extends State<GoddessOracleScreen> {
                           color: deity['color'].withValues(alpha: 0.3),
                           shape: BoxShape.circle,
                         ),
-                        child: Icon(Icons.auto_awesome,
-                            color: Colors.white, size: 20),
+                        clipBehavior: Clip.antiAlias,
+                        child: _photo(
+                          deity,
+                          const Icon(Icons.auto_awesome,
+                              color: Colors.white, size: 20),
+                        ),
                       ),
                       SizedBox(width: 12),
                       Expanded(

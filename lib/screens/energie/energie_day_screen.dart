@@ -4,6 +4,7 @@ import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 import 'package:share_plus/share_plus.dart';
 
 import '../../data/moon_day_advice.dart';
+import '../../data/tarot_sentences.dart';
 import '../../services/device_location_service.dart';
 import '../../services/free_api_service.dart';
 import '../../services/moon_calculator.dart';
@@ -158,7 +159,7 @@ class _EnergieDayScreenState extends State<EnergieDayScreen> {
                 Text(
                   card == null
                       ? 'Tippe, um deine Karte für heute zu ziehen.'
-                      : '${card.meaning}\n\n${card.step}',
+                      : '${card.sentence()}\n\n${card.step}',
                   style: _text,
                 ),
               ],
