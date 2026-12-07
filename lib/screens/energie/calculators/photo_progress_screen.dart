@@ -1,7 +1,7 @@
-// 📸 VOR/NACH-FOTO TRANSFORMATION · Cinematic + AI-Reflexion
+// 📸 VOR/NACH-FOTO TRANSFORMATION · Cinematic + KI-Gedanke
 //
 // Datierte Foto-Einträge mit Body/Mind/Soul-Tags. Side-by-Side-Vergleich
-// auf Zeitachse mit AI-Reflexion über die Transformation zwischen den
+// auf Zeitachse mit KI-Gedanke über die Transformation zwischen den
 // beiden gewählten Snapshots. image_picker für Aufnahme.
 
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
@@ -297,7 +297,7 @@ class _PhotoProgressScreenState extends State<PhotoProgressScreen>
       if (mounted) {
         setState(() {
           _compareReflection =
-              '⚠️ AI-Reflexion gerade nicht verfügbar (HTTP ${res.statusCode}).';
+              '⚠️ KI-Gedanke gerade nicht verfügbar (HTTP ${res.statusCode}).';
           _loadingReflection = false;
         });
       }

@@ -200,7 +200,7 @@ class _HumanDesignBodyGraphScreenState extends State<HumanDesignBodyGraphScreen>
     if (!mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(SnackBar(
       content: Text(saved != null
-          ? '🌀 Body-Graph gespeichert'
+          ? '🌀 Karte gespeichert'
           : '⚠️ Speichern fehlgeschlagen'),
       backgroundColor: _primary,
     ));
@@ -274,7 +274,7 @@ class _HumanDesignBodyGraphScreenState extends State<HumanDesignBodyGraphScreen>
           if (_hd != null)
             IconButton(
               icon: const Icon(Icons.bookmark_added_rounded, color: _gold),
-              tooltip: 'Body-Graph speichern',
+              tooltip: 'Karte speichern',
               onPressed: _save,
             ),
         ],
@@ -417,7 +417,7 @@ class _HumanDesignBodyGraphScreenState extends State<HumanDesignBodyGraphScreen>
             style: TextStyle(color: Colors.white70, fontSize: 14),
             textAlign: TextAlign.center),
         const SizedBox(height: 4),
-        const Text('für deinen einzigartigen Body-Graph',
+        const Text('für deine persönliche Karte',
             style: TextStyle(
                 color: Colors.white38,
                 fontSize: 12,
@@ -949,7 +949,7 @@ class _CenterInfoSheet extends StatelessWidget {
     'ajna': {
       'name': 'Ajna',
       'defined': 'Feste Art zu denken und Konzepte zu verarbeiten.',
-      'open': 'Flexibles Denken. Viele Perspektiven moeglich.',
+      'open': 'Flexibles Denken. Viele Perspektiven möglich.',
     },
     'throat': {
       'name': 'Kehle',
@@ -958,8 +958,8 @@ class _CenterInfoSheet extends StatelessWidget {
     },
     'g': {
       'name': 'Selbst/G',
-      'defined': 'Feste Identitaet und Lebensrichtung.',
-      'open': 'Chamaeleon. Identitaet variiert je nach Umgebung.',
+      'defined': 'Feste Identität und Lebensrichtung.',
+      'open': 'Chamäleon. Identität variiert je nach Umgebung.',
     },
     'heart': {
       'name': 'Herz/Ego',
@@ -968,7 +968,7 @@ class _CenterInfoSheet extends StatelessWidget {
     },
     'sacral': {
       'name': 'Sakral',
-      'defined': 'Generator-Energie. Reagiere mit Bauchgefuehl (uh-huh/uh-uh).',
+      'defined': 'Generator-Energie. Reagiere mit Bauchgefühl (uh-huh/uh-uh).',
       'open': 'Nicht zum Marathon-Arbeiten gemacht. Kenne dein Limit.',
     },
     'spleen': {
@@ -979,13 +979,13 @@ class _CenterInfoSheet extends StatelessWidget {
     'solar_plexus': {
       'name': 'Solar Plexus',
       'defined':
-          'Emotionale Autoritaet. Warte auf Klarheit, keine spontanen Entscheidungen.',
+          'Emotionale Autorität. Warte auf Klarheit, keine spontanen Entscheidungen.',
       'open': 'Empathie-Schwamm. Unterscheide eigene von fremden Emotionen.',
     },
     'root': {
       'name': 'Wurzel',
       'defined': 'Konstanter Antriebsdruck. Lass dich nicht hetzen.',
-      'open': 'Stress-anfaellig durch aeusseren Druck. Setze Grenzen.',
+      'open': 'Stress-anfällig durch äußeren Druck. Setze Grenzen.',
     },
   };
 

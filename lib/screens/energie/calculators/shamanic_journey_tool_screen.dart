@@ -180,7 +180,7 @@ class _NewJourneyTabState extends State<_NewJourneyTab> {
     final intention = _intentionCtrl.text.trim();
     if (intention.isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Bitte formuliere eine Intention')));
+          const SnackBar(content: Text('Bitte schreib auf, was du dir von der Reise wünschst')));
       return;
     }
     await Navigator.push(
@@ -236,7 +236,7 @@ class _NewJourneyTabState extends State<_NewJourneyTab> {
                             fontWeight: FontWeight.bold)),
                     SizedBox(height: 4),
                     Text(
-                        'Formuliere deine Intention. Wähle Welt & Methode. Dann reise.',
+                        'Schreib deine Absicht auf, wähle Welt und Methode, dann geht es los.',
                         style: TextStyle(
                             color: Colors.white70, fontSize: 12, height: 1.4)),
                   ],
@@ -245,7 +245,7 @@ class _NewJourneyTabState extends State<_NewJourneyTab> {
             ]),
           ),
           const SizedBox(height: 20),
-          const Text('Deine Intention',
+          const Text('Deine Absicht',
               style: TextStyle(
                   color: Colors.white,
                   fontSize: 14,
@@ -478,7 +478,7 @@ class _JourneyTimerScreenState extends State<_JourneyTimerScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const Text('Deine Intention',
+                  const Text('Deine Absicht',
                       style: TextStyle(
                           color: _kDeep,
                           fontSize: 11,
@@ -531,7 +531,7 @@ class _JourneyTimerScreenState extends State<_JourneyTimerScreen> {
             OutlinedButton.icon(
               onPressed: () => _openJournal(completed: false),
               icon: const Icon(Icons.stop_circle_outlined),
-              label: const Text('Reise beenden & Journal öffnen'),
+              label: const Text('Reise beenden und aufschreiben'),
               style: OutlinedButton.styleFrom(
                 foregroundColor: _kDeep,
                 side: const BorderSide(color: _kDeep),
@@ -2034,7 +2034,7 @@ class _PowerAnimalsTab extends StatelessWidget {
     _AnimalPower(
         emoji: '🐎',
         name: 'Pferd',
-        quality: 'Freiheit · Reise · Power',
+        quality: 'Freiheit · Reise · Kraft',
         teaching: 'Lass dich tragen, aber zähme nicht. Vertrauen ins Tempo.'),
     _AnimalPower(
         emoji: '🦁',

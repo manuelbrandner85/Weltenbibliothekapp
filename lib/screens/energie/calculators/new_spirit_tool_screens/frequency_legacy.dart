@@ -227,32 +227,32 @@ class _FrequencyGeneratorScreenLegacyState
     return [
       {
         'hz': '174',
-        'name': 'Schmerzlinderung',
-        'effect': 'Natürliches Anästhetikum',
+        'name': 'Ruhe',
+        'effect': 'Steht für Entspannung',
         'color': Color(0xFF8B4513),
       },
       {
         'hz': '285',
-        'name': 'Geweberegenerierung',
-        'effect': 'Zellheilung & Verjüngung',
+        'name': 'Neue Kraft',
+        'effect': 'Steht für Erholung',
         'color': Color(0xFFFF6347),
       },
       {
         'hz': '396',
         'name': 'Befreiung von Angst',
-        'effect': 'Löst Schuldgefühle auf',
+        'effect': 'Steht für Mut und Loslassen',
         'color': Color(0xFFFF0000),
       },
       {
         'hz': '417',
         'name': 'Veränderung',
-        'effect': 'Löst blockierte Situationen',
+        'effect': 'Steht für einen Neuanfang',
         'color': Color(0xFFFF8C00),
       },
       {
         'hz': '528',
         'name': 'Transformation',
-        'effect': 'DNA-Reparatur & Wunder',
+        'effect': 'Ton der Liebe',
         'color': Color(0xFFFFD700),
       },
       {

@@ -104,7 +104,7 @@ class DailyRevelationCard extends StatelessWidget {
           'wirkt machtvoller und laesst andere sich offenbaren.',
     ),
     Principle(
-      title: 'Reziprozitaet',
+      title: 'Geben und Nehmen',
       body: 'Ein kleiner Gefallen erzeugt das Beduerfnis, ihn zu erwidern. Wer '
           'zuerst gibt, kontrolliert oft den naechsten Zug.',
     ),

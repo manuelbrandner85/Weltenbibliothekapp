@@ -504,7 +504,7 @@ class _NumerologyQuizScreenState extends State<NumerologyQuizScreen> {
           child: TextButton(
             onPressed: () => Navigator.pop(context),
             child:
-                const Text('Zurueck', style: TextStyle(color: Colors.white70)),
+                const Text('Zurück', style: TextStyle(color: Colors.white70)),
           ),
         ),
       ],
@@ -564,7 +564,7 @@ const _grundlagenFragen = <_QuizQuestion>[
     ],
     correctIndex: 1,
     explanation:
-        'Die Lebenszahl entsteht durch das Reduzieren des vollstaendigen Geburtsdatums (Tag + Monat + Jahr) auf eine einzelne Ziffer.',
+        'Die Lebenszahl entsteht durch das Reduzieren des vollständigen Geburtsdatums (Tag + Monat + Jahr) auf eine einzelne Ziffer.',
   ),
   _QuizQuestion(
     question: 'Welche Zahlen sind Meisterzahlen?',
@@ -576,8 +576,8 @@ const _grundlagenFragen = <_QuizQuestion>[
   _QuizQuestion(
     question: 'Was zeigt die Seelenzahl?',
     options: [
-      'Dein aeusseres Erscheinungsbild',
-      'Deine innersten Wuensche und Sehnsuechte',
+      'Dein äußeres Erscheinungsbild',
+      'Deine innersten Wünsche und Sehnsüchte',
       'Dein Beruf',
       'Dein Todesdatum',
     ],
@@ -586,7 +586,7 @@ const _grundlagenFragen = <_QuizQuestion>[
         'Die Seelenzahl (Soul Urge) offenbart, was dein Herz wirklich begehrt -- berechnet aus den Vokalen des Namens.',
   ),
   _QuizQuestion(
-    question: 'Welche Buchstaben werden fuer die Seelenzahl verwendet?',
+    question: 'Welche Buchstaben werden für die Seelenzahl verwendet?',
     options: [
       'Konsonanten',
       'Nur der erste Buchstabe',
@@ -598,7 +598,7 @@ const _grundlagenFragen = <_QuizQuestion>[
         'Vokale tragen die innere, seelische Schwingung -- daher bilden A/E/I/O/U die Grundlage der Seelenzahl.',
   ),
   _QuizQuestion(
-    question: 'Was ist das Persoenliche Jahr?',
+    question: 'Was ist das Persönliche Jahr?',
     options: [
       'Dein Alter',
       'Ein 9-Jahres-Zyklus basierend auf Geburtstag + aktuellem Jahr',
@@ -607,12 +607,12 @@ const _grundlagenFragen = <_QuizQuestion>[
     ],
     correctIndex: 1,
     explanation:
-        'Persoenliches Jahr = (Geburtstag + Geburtsmonat + aktuelles Jahr), reduziert. Es laeuft in 9-Jahres-Zyklen.',
+        'Persönliches Jahr = (Geburtstag + Geburtsmonat + aktuelles Jahr), reduziert. Es läuft in 9-Jahres-Zyklen.',
   ),
   _QuizQuestion(
     question: 'Was zeigt die Ausdruckszahl?',
     options: [
-      'Deine Talente, Faehigkeiten und natuerliche Mission',
+      'Deine Talente, Fähigkeiten und natürliche Mission',
       'Nur deinen Beruf',
       'Deine Vergangenheit',
       'Das aktuelle Datum',
@@ -629,30 +629,30 @@ const _grundlagenFragen = <_QuizQuestion>[
         'Die persönlichen Jahre laufen von 1 bis 9, danach beginnt ein neuer Zyklus. Die drei großen Lebenszyklen dauern in dieser App dagegen je 28 Jahre.',
   ),
   _QuizQuestion(
-    question: 'Welcher Wert hat der Buchstabe A im pythagoraeischen System?',
+    question: 'Welcher Wert hat der Buchstabe A im pythagoreischen System?',
     options: ['1', '2', '3', '5'],
     correctIndex: 0,
     explanation:
-        'Pythagoraeisch beginnt das Alphabet bei 1: A=1, B=2, C=3 ... I=9, J=1, K=2 usw.',
+        'Pythagoreisch beginnt das Alphabet bei 1: A=1, B=2, C=3 ... I=9, J=1, K=2 usw.',
   ),
   _QuizQuestion(
-    question: 'Wofuer steht die 9 als Lebenszahl?',
+    question: 'Wofür steht die 9 als Lebenszahl?',
     options: [
       'Beginn und Pionierenergie',
-      'Vollendung, Mitgefuehl, Humanitaet',
+      'Vollendung, Mitgefühl, Humanität',
       'Materieller Erfolg',
-      'Stabilitaet und Ordnung',
+      'Stabilität und Ordnung',
     ],
     correctIndex: 1,
     explanation:
-        'Die 9 markiert das Ende eines Zyklus und steht fuer Loslassen, Mitgefuehl und universellen Dienst.',
+        'Die 9 markiert das Ende eines Zyklus und steht für Loslassen, Mitgefühl und universellen Dienst.',
   ),
   _QuizQuestion(
-    question: 'Welche Zahl steht fuer Pionier-Energie?',
+    question: 'Welche Zahl steht für Pionier-Energie?',
     options: ['1', '4', '6', '8'],
     correctIndex: 0,
     explanation:
-        'Die 1 ist der Pionier, der Anfang, die Schoepferkraft -- erster Impuls aus der Quelle.',
+        'Die 1 ist der Pionier, der Anfang, die Schöpferkraft -- erster Impuls aus der Quelle.',
   ),
 ];
 
@@ -662,54 +662,54 @@ const _fortgeschrittenFragen = <_QuizQuestion>[
     options: [
       'Materieller Erfolg',
       'Spirituelle Suche und innere Weisheit',
-      'Kreativitaet und Freude',
-      'Familiaere Verantwortung',
+      'Kreativität und Freude',
+      'Familiäre Verantwortung',
     ],
     correctIndex: 1,
     explanation:
         '7 ist die Zahl des Mystikers, Forschers und spirituell Suchenden -- Innenwelt, Analyse, Tiefe.',
   ),
   _QuizQuestion(
-    question: 'Welches System ist aelter: Pythagoraeisch oder Chaldaeisch?',
+    question: 'Welches System ist älter: Pythagoreisch oder Chaldäisch?',
     options: [
-      'Pythagoraeisch',
+      'Pythagoreisch',
       'Beide gleich alt',
-      'Chaldaeisch',
+      'Chaldäisch',
       'Keines von beiden',
     ],
     correctIndex: 2,
     explanation:
-        'Das chaldaeische System (ca. 4000 v. Chr., Babylonien) ist ca. 3500 Jahre aelter als das pythagoraeische.',
+        'Das chaldäische System (ca. 4000 v. Chr., Babylonien) ist ca. 3500 Jahre älter als das pythagoreische.',
   ),
   _QuizQuestion(
     question: 'Die Karma-Zahlen sind:',
     options: ['11, 22, 33', '13, 14, 16, 19', '1, 4, 7', '3, 6, 9'],
     correctIndex: 1,
     explanation:
-        'Die Karma-Zahlen 13, 14, 16, 19 markieren Lektionen aus frueheren Leben, die zu integrieren sind.',
+        'Die Karma-Zahlen 13, 14, 16, 19 markieren Lektionen aus früheren Leben, die zu integrieren sind.',
   ),
   _QuizQuestion(
     question: 'Welche Zahl trägt das Chaldäische System KEINEM Buchstaben zu?',
     options: ['7', '9', '5', '3'],
     correctIndex: 1,
     explanation:
-        'Im chaldaeischen System ist die 9 heilig und wird keinem Buchstaben zugeordnet.',
+        'Im chaldäischen System ist die 9 heilig und wird keinem Buchstaben zugeordnet.',
   ),
   _QuizQuestion(
-    question: 'Was ist eine Bruecken-Zahl?',
+    question: 'Was ist eine Brücken-Zahl?',
     options: [
       'Eine spezielle Zahl, die fehlt',
       'Die Differenz zwischen zwei Kernzahlen mit eigener Deutung',
-      'Eine Zahl ueber 100',
-      'Die hoechste Lebenszahl',
+      'Eine Zahl über 100',
+      'Die höchste Lebenszahl',
     ],
     correctIndex: 1,
     explanation:
-        'Brueckenzahlen zeigen, welche Energie zwei Kernzahlen verbindet -- sie sind die Differenz, z.B. |Lebenszahl - Ausdruckszahl|.',
+        'Brückenzahlen zeigen, welche Energie zwei Kernzahlen verbindet -- sie sind die Differenz, z.B. |Lebenszahl - Ausdruckszahl|.',
   ),
   _QuizQuestion(
     question:
-        'Welche Zahl im Inclusion Chart deutet auf eine Karmische Lektion?',
+        'Welche Zahl in der Häufigkeitstabelle deutet auf eine Karmische Lektion?',
     options: [
       '5x vorkommend',
       '3x vorkommend',
@@ -721,43 +721,43 @@ const _fortgeschrittenFragen = <_QuizQuestion>[
         'Fehlende Zahlen (0x im Namen) markieren karmische Lektionen, die in diesem Leben gemeistert werden sollen.',
   ),
   _QuizQuestion(
-    question: 'Wofuer steht die Meisterzahl 22?',
+    question: 'Wofür steht die Meisterzahl 22?',
     options: [
       'Der Erleuchtete',
-      'Der Master Builder -- Traeume materialisieren',
+      'Der Master Builder -- Träume materialisieren',
       'Der Master Teacher',
       'Der Diplomat',
     ],
     correctIndex: 1,
     explanation:
-        'Die 22 ist die Master-Builder-Zahl. Sie verleiht die Kraft, grosse Visionen in materielle Realitaet zu uebersetzen.',
+        'Die 22 ist die Master-Builder-Zahl. Sie verleiht die Kraft, große Visionen in materielle Realität zu übersetzen.',
   ),
   _QuizQuestion(
     question:
-        'Welche Achse hat im Synastrie-Score die hoechste Gewichtung (40%)?',
+        'Welche Achse hat im Partner-Vergleich die höchste Gewichtung (40%)?',
     options: [
       'Ausdruckszahl',
       'Lebenszahl',
       'Seelenzahl',
-      'Persoenlichkeitszahl',
+      'Persönlichkeitszahl',
     ],
     correctIndex: 1,
     explanation:
-        'Die Lebenszahl traegt 40% des gewichteten Kompatibilitaets-Scores, Seele 35%, Ausdruck 25%.',
+        'Die Lebenszahl trägt 40% des gewichteten Ergebnisses, Seele 35%, Ausdruck 25%.',
   ),
   _QuizQuestion(
     question: 'Welche Solfeggio-Frequenz wird der Lebenszahl 5 zugeordnet?',
     options: ['174 Hz', '417 Hz', '528 Hz', '963 Hz'],
     correctIndex: 2,
     explanation:
-        '528 Hz (Transformation / "Wunder-Frequenz") wird der 5 zugeordnet -- DNS-Reparatur und Wandel.',
+        '528 Hz wird der 5 zugeordnet. Der Ton gilt in der Tradition als Ton der Liebe und des Wandels.',
   ),
   _QuizQuestion(
     question: 'Welche Sephira entspricht der Lebenszahl 6?',
     options: ['Kether', 'Yesod', 'Tiphareth', 'Geburah'],
     correctIndex: 2,
     explanation:
-        'Tiphareth (Schoenheit) ist das Herzzentrum des Lebensbaums und resoniert mit der 6.',
+        'Tiphareth (Schönheit) ist das Herzzentrum des Lebensbaums und resoniert mit der 6.',
   ),
 ];
 
@@ -808,14 +808,14 @@ List<_QuizQuestion> _expertenFragen() {
 
   return [
     _QuizQuestion(
-      question: 'Berechne die Lebenszahl fuer den 29.11.1985.',
+      question: 'Berechne die Lebenszahl für den 29.11.1985.',
       options: q1Opts,
       correctIndex: idxOf(lp1, q1Opts),
       explanation:
           'Tag 29 -> 11 (Master). Monat 11 (Master). Jahr 1985 -> 23 -> 5. 11+11+5 = 27 -> 9.',
     ),
     _QuizQuestion(
-      question: 'Berechne die Lebenszahl fuer den 04.07.1990.',
+      question: 'Berechne die Lebenszahl für den 04.07.1990.',
       options: q2Opts,
       correctIndex: idxOf(lp2, q2Opts),
       explanation:
@@ -825,7 +825,7 @@ List<_QuizQuestion> _expertenFragen() {
       question: 'Wie lautet die Ausdruckszahl von "Anna Schmidt"?',
       options: q3Opts,
       correctIndex: idxOf(exp1, q3Opts),
-      explanation: 'Alle Buchstaben pythagoraeisch summiert und reduziert.',
+      explanation: 'Alle Buchstaben pythagoreisch summiert und reduziert.',
     ),
     _QuizQuestion(
       question: 'Wie lautet die Seelenzahl von "Maria Mueller"?',
@@ -834,7 +834,7 @@ List<_QuizQuestion> _expertenFragen() {
       explanation: 'Nur Vokale summieren und reduzieren.',
     ),
     _QuizQuestion(
-      question: 'Persoenliches Jahr fuer Geburtstag 15.05.1985 im Jahr 2024?',
+      question: 'Persönliches Jahr für Geburtstag 15.05.1985 im Jahr 2024?',
       options: q5Opts,
       correctIndex: idxOf(personalYear1, q5Opts),
       explanation: 'Tag 1+5 + Monat 5 + Jahr 2024->8 = 6+5+8 = 19 -> 10 -> 1.',
@@ -852,24 +852,24 @@ List<_QuizQuestion> _expertenFragen() {
       explanation: 'Nur Ziffern: 1+2+3+4 = 10 -> 1.',
     ),
     _QuizQuestion(
-      question: 'Chaldaeische Namenszahl von "David Cohen"?',
+      question: 'Chaldäische Namenszahl von "David Cohen"?',
       options: q8Opts,
       correctIndex: idxOf(chal1, q8Opts),
       explanation:
-          'Chaldaeisch: D=4 A=1 V=6 I=1 D=4 + C=3 O=7 H=5 E=5 N=5. Reduziert.',
+          'Chaldäisch: D=4 A=1 V=6 I=1 D=4 + C=3 O=7 H=5 E=5 N=5. Reduziert.',
     ),
     _QuizQuestion(
-      question: 'Pythagoraeische Ausdruckszahl von "David Cohen"?',
+      question: 'Pythagoreische Ausdruckszahl von "David Cohen"?',
       options: q9Opts,
       correctIndex: idxOf(pyth1, q9Opts),
-      explanation: 'Pythagoraeisch unterscheidet sich vom chaldaeischen Wert.',
+      explanation: 'Pythagoreisch unterscheidet sich vom chaldäischen Wert.',
     ),
     _QuizQuestion(
-      question: 'Kompatibilitaets-Score Lebenszahl 4 + Lebenszahl 5?',
+      question: 'Wie gut passen Lebenszahl 4 + Lebenszahl 5?',
       options: q10Opts,
       correctIndex: idxOf(compat, q10Opts),
       explanation:
-          'Stabilitaet (4) trifft Freiheit (5) -- klassisch herausforderndste Kombi mit niedrigem Score.',
+          'Stabilität (4) trifft Freiheit (5) -- klassisch herausforderndste Kombi mit niedrigem Wert.',
     ),
   ];
 }

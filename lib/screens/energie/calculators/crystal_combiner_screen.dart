@@ -77,16 +77,16 @@ class _CrystalCombinerScreenState extends State<CrystalCombinerScreen> {
     String advice;
     if (score >= 80) {
       label = 'Starke Synergie';
-      advice = 'Diese beiden Kristalle verstaerken sich gegenseitig. '
+      advice = 'Diese beiden Kristalle verstärken sich gegenseitig. '
           'Trage sie zusammen oder lege sie naheinander.';
     } else if (score >= 60) {
-      label = 'Gute Ergaenzung';
-      advice = 'Ergaenzen sich gut. Nutze beide fuer ein abgerundetes '
-          'Energiefeld -- z.B. einen am Koerper, einen im Raum.';
+      label = 'Gute Ergänzung';
+      advice = 'Ergänzen sich gut. Nutze beide für ein abgerundetes '
+          'Energiefeld -- z.B. einen am Körper, einen im Raum.';
     } else if (score >= 40) {
       label = 'Spannungsfeld';
-      advice = 'Treffen unterschiedliche Energien -- kann nuetzlich sein zum '
-          'Balancieren, aber nicht ueber Stunden zusammen tragen.';
+      advice = 'Treffen unterschiedliche Energien -- kann nützlich sein zum '
+          'Balancieren, aber nicht über Stunden zusammen tragen.';
     } else {
       label = 'Eher trennen';
       advice = 'Die Schwingungen ziehen in verschiedene Richtungen. '

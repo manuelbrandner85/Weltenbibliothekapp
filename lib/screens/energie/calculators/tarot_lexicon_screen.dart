@@ -24,7 +24,7 @@ const List<TarotCard> _tarotMajor = [
       nameEn: 'The Fool',
       suit: TarotSuit.major,
       emoji: '🃏',
-      element: 'Aether',
+      element: 'Äther',
       meaning: 'Neuer Anfang, naives Vertrauen, Sprung ins Unbekannte.',
       reversedMeaning: 'Unverantwortlichkeit, Naivität ohne Erkenntnis.'),
   TarotCard(
@@ -33,7 +33,7 @@ const List<TarotCard> _tarotMajor = [
       nameEn: 'The Magician',
       suit: TarotSuit.major,
       emoji: '🪄',
-      element: 'Aether',
+      element: 'Äther',
       meaning: 'Willenskraft, Manifestation, aktive Schöpfung.',
       reversedMeaning: 'Manipulation, fehlende Konzentration.'),
   TarotCard(
@@ -42,7 +42,7 @@ const List<TarotCard> _tarotMajor = [
       nameEn: 'The High Priestess',
       suit: TarotSuit.major,
       emoji: '🌙',
-      element: 'Aether',
+      element: 'Äther',
       meaning: 'Intuition, verborgenes Wissen, Stille als Weisheits-Quelle.',
       reversedMeaning: 'Verdrängung der inneren Stimme.'),
   TarotCard(
@@ -51,7 +51,7 @@ const List<TarotCard> _tarotMajor = [
       nameEn: 'The Empress',
       suit: TarotSuit.major,
       emoji: '👑',
-      element: 'Aether',
+      element: 'Äther',
       meaning: 'Fülle, Mutterprinzip, Schöpfung, sinnliche Lebenslust.',
       reversedMeaning: 'Erstickende Fürsorge, materielle Anhaftung.'),
   TarotCard(
@@ -60,7 +60,7 @@ const List<TarotCard> _tarotMajor = [
       nameEn: 'The Emperor',
       suit: TarotSuit.major,
       emoji: '🏛️',
-      element: 'Aether',
+      element: 'Äther',
       meaning: 'Struktur, Vaterprinzip, klare Grenzen.',
       reversedMeaning: 'Starre Tyrannei, Kontrollzwang.'),
   TarotCard(
@@ -69,7 +69,7 @@ const List<TarotCard> _tarotMajor = [
       nameEn: 'The Hierophant',
       suit: TarotSuit.major,
       emoji: '🔑',
-      element: 'Aether',
+      element: 'Äther',
       meaning: 'Tradition, spirituelle Lehre, Initiation.',
       reversedMeaning: 'Dogmatismus, blinder Gehorsam.'),
   TarotCard(
@@ -78,7 +78,7 @@ const List<TarotCard> _tarotMajor = [
       nameEn: 'The Lovers',
       suit: TarotSuit.major,
       emoji: '💞',
-      element: 'Aether',
+      element: 'Äther',
       meaning: 'Wahl aus dem Herzen, Vereinigung, Werte-Entscheidung.',
       reversedMeaning: 'Disharmonie, Bindungsangst.'),
   TarotCard(
@@ -87,7 +87,7 @@ const List<TarotCard> _tarotMajor = [
       nameEn: 'The Chariot',
       suit: TarotSuit.major,
       emoji: '🏎️',
-      element: 'Aether',
+      element: 'Äther',
       meaning: 'Triumph durch Willenskraft, Kontrolle der Gegensätze.',
       reversedMeaning: 'Kontrollverlust, Aggression.'),
   TarotCard(
@@ -96,7 +96,7 @@ const List<TarotCard> _tarotMajor = [
       nameEn: 'Strength',
       suit: TarotSuit.major,
       emoji: '🦁',
-      element: 'Aether',
+      element: 'Äther',
       meaning: 'Sanfte Stärke, innere Tapferkeit, Geduld.',
       reversedMeaning: 'Selbstzweifel, ungezähmte Triebe.'),
   TarotCard(
@@ -105,7 +105,7 @@ const List<TarotCard> _tarotMajor = [
       nameEn: 'The Hermit',
       suit: TarotSuit.major,
       emoji: '🕯️',
-      element: 'Aether',
+      element: 'Äther',
       meaning: 'Inneres Licht, Rückzug, Weisheits-Suche.',
       reversedMeaning: 'Isolation, Erstarrung.'),
   TarotCard(
@@ -114,7 +114,7 @@ const List<TarotCard> _tarotMajor = [
       nameEn: 'Wheel of Fortune',
       suit: TarotSuit.major,
       emoji: '🎡',
-      element: 'Aether',
+      element: 'Äther',
       meaning: 'Wendepunkt, Zyklus, Schicksal in Bewegung.',
       reversedMeaning: 'Widerstand gegen den Wandel.'),
   TarotCard(
@@ -123,7 +123,7 @@ const List<TarotCard> _tarotMajor = [
       nameEn: 'Justice',
       suit: TarotSuit.major,
       emoji: '⚖️',
-      element: 'Aether',
+      element: 'Äther',
       meaning: 'Wahrheit, Ausgleich, karmische Balance.',
       reversedMeaning: 'Unfairness, Bias.'),
   TarotCard(
@@ -132,7 +132,7 @@ const List<TarotCard> _tarotMajor = [
       nameEn: 'The Hanged Man',
       suit: TarotSuit.major,
       emoji: '🙃',
-      element: 'Aether',
+      element: 'Äther',
       meaning: 'Perspektivwechsel, Hingabe, freiwillige Pause.',
       reversedMeaning: 'Festhalten, Stagnation.'),
   TarotCard(
@@ -141,7 +141,7 @@ const List<TarotCard> _tarotMajor = [
       nameEn: 'Death',
       suit: TarotSuit.major,
       emoji: '💀',
-      element: 'Aether',
+      element: 'Äther',
       meaning: 'Transformation, Ende eines Zyklus, Neugeburt.',
       reversedMeaning: 'Widerstand gegen Veränderung.'),
   TarotCard(
@@ -150,7 +150,7 @@ const List<TarotCard> _tarotMajor = [
       nameEn: 'Temperance',
       suit: TarotSuit.major,
       emoji: '🌊',
-      element: 'Aether',
+      element: 'Äther',
       meaning: 'Alchemie, Balance, geduldige Mischung.',
       reversedMeaning: 'Überschuss, Ungeduld.'),
   TarotCard(
@@ -159,7 +159,7 @@ const List<TarotCard> _tarotMajor = [
       nameEn: 'The Devil',
       suit: TarotSuit.major,
       emoji: '😈',
-      element: 'Aether',
+      element: 'Äther',
       meaning: 'Bindung, Schatten, Sucht -- aber die Ketten sind lose.',
       reversedMeaning: 'Befreiung aus alten Mustern.'),
   TarotCard(
@@ -168,7 +168,7 @@ const List<TarotCard> _tarotMajor = [
       nameEn: 'The Tower',
       suit: TarotSuit.major,
       emoji: '🗼',
-      element: 'Aether',
+      element: 'Äther',
       meaning: 'Plötzliche Erkenntnis, Zerstörung falscher Strukturen.',
       reversedMeaning: 'Vermeidung der notwendigen Erschütterung.'),
   TarotCard(
@@ -177,7 +177,7 @@ const List<TarotCard> _tarotMajor = [
       nameEn: 'The Star',
       suit: TarotSuit.major,
       emoji: '⭐',
-      element: 'Aether',
+      element: 'Äther',
       meaning: 'Hoffnung, Heilung, Inspiration nach dem Sturm.',
       reversedMeaning: 'Verlust der Hoffnung.'),
   TarotCard(
@@ -186,7 +186,7 @@ const List<TarotCard> _tarotMajor = [
       nameEn: 'The Moon',
       suit: TarotSuit.major,
       emoji: '🌕',
-      element: 'Aether',
+      element: 'Äther',
       meaning: 'Illusion, Unterbewusstes, Traum.',
       reversedMeaning: 'Verwirrung lichtet sich.'),
   TarotCard(
@@ -195,7 +195,7 @@ const List<TarotCard> _tarotMajor = [
       nameEn: 'The Sun',
       suit: TarotSuit.major,
       emoji: '☀️',
-      element: 'Aether',
+      element: 'Äther',
       meaning: 'Lebensfreude, Klarheit, Erfolg.',
       reversedMeaning: 'Vorübergehende Trübung.'),
   TarotCard(
@@ -204,7 +204,7 @@ const List<TarotCard> _tarotMajor = [
       nameEn: 'Judgement',
       suit: TarotSuit.major,
       emoji: '📯',
-      element: 'Aether',
+      element: 'Äther',
       meaning: 'Erwachen, Berufung, höhere Einsicht.',
       reversedMeaning: 'Selbstverurteilung, verdrängter Ruf.'),
   TarotCard(
@@ -213,7 +213,7 @@ const List<TarotCard> _tarotMajor = [
       nameEn: 'The World',
       suit: TarotSuit.major,
       emoji: '🌍',
-      element: 'Aether',
+      element: 'Äther',
       meaning: 'Vollendung, Ganzheit, Zyklus abgeschlossen.',
       reversedMeaning: 'Unvollendete Aufgaben.'),
 ];

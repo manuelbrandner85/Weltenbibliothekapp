@@ -1472,7 +1472,7 @@ class _ChakraCalculatorScreenState extends State<ChakraCalculatorScreen>
               ),
               child: const Center(
                 child: Text(
-                  'Noch keine History vorhanden.\nSpeichere täglich deine Scores!',
+                  'Noch kein Verlauf.\nSpeichere jeden Tag deine Werte.',
                   textAlign: TextAlign.center,
                   style: TextStyle(color: Colors.white60),
                 ),

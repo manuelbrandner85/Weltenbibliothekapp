@@ -18,7 +18,7 @@ final List<KnowledgeEntry> materieBooksCurated = [
     world: 'materie',
     title: '1984',
     description:
-        'Die Mutter aller Dystopien - warum Orwells Albtraum heute Realitaet ist.',
+        'Die Mutter aller Dystopien - warum Orwells Albtraum heute Realität ist.',
     fullContent: '''
 # 1984
 
@@ -33,7 +33,7 @@ Du irrst. Orwell hat 1948, mit Tuberkulose im Sterbebett, kein Sci-Fi-Buch
 geschrieben - er hat eine Operationsanleitung diagnostiziert. Wenn du heute
 liest, wie Winston Smith im Ministerium fuer Wahrheit Vergangenheit umschreibt,
 denkst du an Wikipedia-Edits, geloeschte Tweets, Faktenchecker, die gestern
-noch "Verschwoerungstheorie" sagten und heute "war schon immer so bekannt".
+noch "Verschwörungstheorie" sagten und heute "war schon immer so bekannt".
 
 Das Buch packt dich an drei Punkten gleichzeitig: Sprache, Wahrheit, Liebe.
 Newspeak ist nicht Satire - es ist die Beobachtung, dass ein Volk, dem die
@@ -66,17 +66,17 @@ heisst nur anders. Wer dieses Buch nicht gelesen hat, ist nicht gewappnet.
 4. **Begegnung mit Julia**: Sex als politische Sabotage.
 5. **O'Briens Verrat**: Die Faulheit, einer Autoritaet zu vertrauen.
 6. **Zimmer 101**: Die persoenliche Hoelle als Werkzeug der Macht.
-7. **Das letzte Bekenntnis**: "Er liebte den Grossen Bruder" - die totale Kapitulation.
+7. **Das letzte Bekenntnis**: "Er liebte den Großen Bruder" - die totale Kapitulation.
 
 ## Zitate die kleben bleiben
 
 > "Wer die Vergangenheit beherrscht, beherrscht die Zukunft. Wer die Gegenwart beherrscht, beherrscht die Vergangenheit." - _Teil 1, Kap. 3_
 
-> "Freiheit ist die Freiheit zu sagen, dass zwei und zwei vier ergibt. Wenn das gewaehrt ist, folgt alles andere." - _Teil 1, Kap. 7_
+> "Freiheit ist die Freiheit zu sagen, dass zwei und zwei vier ergibt. Wenn das gewährt ist, folgt alles andere." - _Teil 1, Kap. 7_
 
-> "Krieg ist Frieden. Freiheit ist Sklaverei. Unwissenheit ist Staerke." - _Parteislogan_
+> "Krieg ist Frieden. Freiheit ist Sklaverei. Unwissenheit ist Stärke." - _Parteislogan_
 
-> "Wenn du ein Bild von der Zukunft willst, stell dir einen Stiefel vor, der auf ein menschliches Gesicht tritt - fuer immer." - _O'Brien, Teil 3_
+> "Wenn du ein Bild von der Zukunft willst, stell dir einen Stiefel vor, der auf ein menschliches Gesicht tritt - für immer." - _O'Brien, Teil 3_
 
 ## Lies danach
 
@@ -157,7 +157,7 @@ Smartphones haben die Tele-Schirme uebertroffen - sie sind freiwillig, tragbar, 
     world: 'materie',
     title: 'Bekenntnisse eines Economic Hitman',
     description:
-        'Wie die USA ganze Laender mit Krediten in die Knie zwingt - aus erster Hand.',
+        'Wie die USA ganze Länder mit Krediten in die Knie zwingt - aus erster Hand.',
     fullContent: '''
 # Bekenntnisse eines Economic Hitman
 
@@ -213,11 +213,11 @@ Perkins' Handbuch.
 
 ## Zitate die kleben bleiben
 
-> "Economic Hitmen sind hochbezahlte Profis, die Laender um Billionen von Dollar betruegen." - _Vorwort_
+> "Economic Hitmen sind hochbezahlte Profis, die Länder um Billionen von Dollar betruegen." - _Vorwort_
 
-> "Unsere Aufgabe war es, die Bedingungen so zu schaffen, dass die armen Laender ewig in der Schuldknechtschaft blieben." - _Kap. 1_
+> "Unsere Aufgabe war es, die Bedingungen so zu schaffen, dass die armen Länder ewig in der Schuldknechtschaft blieben." - _Kap. 1_
 
-> "Wenn ein Praesident sich nicht ueberzeugen liess, kamen die Schakale. Und wenn die scheiterten - die Marines." - _Kap. 14_
+> "Wenn ein Präsident sich nicht überzeugen ließ, kamen die Schakale. Und wenn die scheiterten - die Marines." - _Kap. 14_
 
 > "Das Imperium hat keinen Kaiser mehr - es hat ein Vorstandsgremium." - _Epilog_
 
@@ -298,7 +298,7 @@ Die Belt-and-Road-Initiative Chinas hat Perkins' Schablone perfektioniert: Infra
   KnowledgeEntry(
     id: 'mat_book_003',
     world: 'materie',
-    title: 'Schoene neue Welt',
+    title: 'Schöne neue Welt',
     description:
         'Die sanftere Dystopie: Kontrolle durch Lust, Konsum und Pillen statt durch Peitsche.',
     fullContent: '''
@@ -333,7 +333,7 @@ Der Aha-Moment: Huxley diagnostiziert, dass die effektivste Sklaverei die ist,
 die der Sklave liebt. Smartphone-Dopamin, Netflix-Binging, Tinder-Dauerschleife,
 SSRIs gegen jedes Unbehagen, BIP-Wachstum als Religion - das ist nicht
 zukuenftige Dystopie, das ist 2026. Du musst dich nicht mehr fragen, ob du
-in der "Schoenen neuen Welt" lebst. Die Frage ist, ob du noch ein John bist
+in der "Schönen neuen Welt" lebst. Die Frage ist, ob du noch ein John bist
 oder schon ein Beta.
 
 Was du nach dem Lesen anders siehst: Konsum als Sedativum, "Selbstoptimierung"
@@ -354,13 +354,13 @@ abschreckendes Beispiel bleibt.
 
 ## Zitate die kleben bleiben
 
-> "Jeder gehoert jedem." - _Hypnopaedischer Spruch_
+> "Jeder gehört jedem." - _Hypnopaedischer Spruch_
 
-> "Aber ich will keine Bequemlichkeit. Ich will Gott, ich will Poesie, ich will wirkliche Gefahr, ich will Freiheit, ich will Guete. Ich will Suende." - _John, Kap. 17_
+> "Aber ich will keine Bequemlichkeit. Ich will Gott, ich will Poesie, ich will wirkliche Gefahr, ich will Freiheit, ich will Güte. Ich will Sünde." - _John, Kap. 17_
 
 > "Ein Gramm ist besser als ein Verdamm." - _Soma-Werbung_
 
-> "Stabilitaet, sagte der Kontrolleur, Stabilitaet. Keine Zivilisation ohne soziale Stabilitaet. Keine soziale Stabilitaet ohne individuelle." - _Mond, Kap. 3_
+> "Stabilität, sagte der Kontrolleur, Stabilität. Keine Zivilisation ohne soziale Stabilität. Keine soziale Stabilität ohne individuelle." - _Mond, Kap. 3_
 
 ## Lies danach
 
@@ -403,7 +403,7 @@ Kritik in der Wissenschafts-Community: Huxley unterschaetzt die menschliche Anpa
 
 ## Aktualitaetsbezug 2026
 
-In den USA nehmen 13% der Erwachsenen ein Antidepressivum (CDC 2024), in Deutschland 8% - statistisch ist Soma laengst gesellschaftliche Standardausstattung. SSRI-Verschreibungen sind seit 2000 um 400% gestiegen. Online-Dating und Hookup-Apps haben "jeder gehoert jedem" technisch umgesetzt. CRISPR-Gen-Editing bei Embryonen (He Jiankui 2018 in China) hat die Bokanovsky-Methode realistisch gemacht; Designer-Babies sind kein Sci-Fi mehr, sondern Regulierungsfrage. Algorithmische Konditionierung via TikTok, YouTube und Netflix funktioniert hypnopaedisch: Wer 8 Stunden taeglich kuratierten Content konsumiert, dessen Weltbild wurde nicht erklaert, sondern eingepflanzt. Das Metaverse, Apple Vision Pro und VR-Pornographie sind die Fuehl-Kinos von Brave New World, technisch perfektioniert. Sogar Soma als Wort lebt: Ozempic, Methylphenidat, Mikrodosing-LSD-Therapie - die pharmakologisch optimierte Existenz ist Mainstream.
+In den USA nehmen 13% der Erwachsenen ein Antidepressivum (CDC 2024), in Deutschland 8% - statistisch ist Soma laengst gesellschaftliche Standardausstattung. SSRI-Verschreibungen sind seit 2000 um 400% gestiegen. Online-Dating und Hookup-Apps haben "jeder gehört jedem" technisch umgesetzt. CRISPR-Gen-Editing bei Embryonen (He Jiankui 2018 in China) hat die Bokanovsky-Methode realistisch gemacht; Designer-Babies sind kein Sci-Fi mehr, sondern Regulierungsfrage. Algorithmische Konditionierung via TikTok, YouTube und Netflix funktioniert hypnopaedisch: Wer 8 Stunden taeglich kuratierten Content konsumiert, dessen Weltbild wurde nicht erklaert, sondern eingepflanzt. Das Metaverse, Apple Vision Pro und VR-Pornographie sind die Fuehl-Kinos von Brave New World, technisch perfektioniert. Sogar Soma als Wort lebt: Ozempic, Methylphenidat, Mikrodosing-LSD-Therapie - die pharmakologisch optimierte Existenz ist Mainstream.
 
 ## Vergleichsbuecher in der Bibliothek
 
@@ -441,7 +441,7 @@ In den USA nehmen 13% der Erwachsenen ein Antidepressivum (CDC 2024), in Deutsch
     world: 'materie',
     title: 'Tragedy and Hope',
     description:
-        'Der Insider-Bericht eines Harvard-Historikers ueber die Netzwerke der angloamerikanischen Macht.',
+        'Der Insider-Bericht eines Harvard-Historikers über die Netzwerke der angloamerikanischen Macht.',
     fullContent: '''
 # Tragedy and Hope
 
@@ -459,7 +459,7 @@ Sein 1300-Seiten-Werk "Tragedy and Hope" ist das vermutlich detaillierteste
 historische Werk ueber das 20. Jahrhundert, das je geschrieben wurde - und
 es enthaelt Saetze, die seine Karriere kosten sollten.
 
-Quigleys These ist nicht "Verschwoerung" im pejorativen Sinn. Sie ist
+Quigleys These ist nicht "Verschwörung" im pejorativen Sinn. Sie ist
 Soziologie. Er beschreibt, wie aus dem Erbe von Cecil Rhodes (Diamanten-
 imperium, Stipendien-Stiftung) eine Gruppe angloamerikanischer Eliten
 entstand, die mit Hilfe von Think Tanks (Council on Foreign Relations,
@@ -499,13 +499,13 @@ Agenda erstaunlich konsistent ueber Jahrzehnte. Das Buch gibt dir die Karte.
 
 ## Zitate die kleben bleiben
 
-> "Die Maechte des Finanzkapitalismus hatten ein weiteres weitreichendes Ziel: nichts weniger als ein System der finanziellen Weltkontrolle in privaten Haenden zu schaffen." - _S. 324_
+> "Die Mächte des Finanzkapitalismus hatten ein weiteres weitreichendes Ziel: nichts weniger als ein System der finanziellen Weltkontrolle in privaten Händen zu schaffen." - _S. 324_
 
-> "Es gibt und gab seit einer Generation einen internationalen, angloamerikanischen Netzwerk, der mehr oder weniger die Rolle spielt, die die Rechte ihrer Angreifer-Verschwoerung zuschreibt." - _S. 950_
+> "Es gibt und gab seit einer Generation einen internationalen, angloamerikanischen Netzwerk, der mehr oder weniger die Rolle spielt, die die Rechte ihrer Angreifer-Verschwörung zuschreibt." - _S. 950_
 
-> "Ich kenne die Operationen dieses Netzwerks, weil ich sie zwanzig Jahre lang studiert habe und in den frueheren 1960er Jahren erlaubt wurde, ihre Papiere und geheimen Aufzeichnungen zwei Jahre lang zu pruefen." - _S. 950_
+> "Ich kenne die Operationen dieses Netzwerks, weil ich sie zwanzig Jahre lang studiert habe und in den früheren 1960er Jahren erlaubt wurde, ihre Papiere und geheimen Aufzeichnungen zwei Jahre lang zu prüfen." - _S. 950_
 
-> "Die Tragoedie unseres Zeitalters ist nicht die Boesartigkeit der Boesen, sondern die Schwaeche der Guten." - _Epilog_
+> "Die Tragödie unseres Zeitalters ist nicht die Boesartigkeit der Boesen, sondern die Schwäche der Guten." - _Epilog_
 
 ## Lies danach
 
@@ -546,7 +546,7 @@ Agenda erstaunlich konsistent ueber Jahrzehnte. Das Buch gibt dir die Karte.
   KnowledgeEntry(
     id: 'mat_book_005',
     world: 'materie',
-    title: 'Heile deinen Koerper',
+    title: 'Heile deinen Körper',
     description:
         'Die Pionierin der Psychosomatik: Welche Gedanken stecken hinter welcher Krankheit?',
     fullContent: '''
@@ -567,7 +567,7 @@ war, oder ob es Spontanremission war: das ist sekundaer. Was sie nachhaltig
 veraendert hat, ist die Frage, die Millionen Leser seither stellen: "Welche
 Glaubenssaetze halte ich in meinem Koerper fest?"
 
-"Heile deinen Koerper" ist das schmaler Schwester-Buch zu Hays Bestseller
+"Heile deinen Körper" ist das schmaler Schwester-Buch zu Hays Bestseller
 "Du kannst dein Leben heilen". Es ist im Grunde ein alphabetisches Lexikon:
 Du schlaegst dein Symptom nach (von Allergie ueber Galle, Knie, Lunge bis
 Wirbelsaeule), liest die dahinterliegende emotionale Ursache, und bekommst
@@ -577,7 +577,7 @@ nachzugeben. Affirmation: "Ich gebe nach, ich verstehe, ich vergebe."
 Der Aha-Moment ist nicht, dass Knieprobleme "von der Psyche kommen" - das
 ist verkuerzt und nicht das was sie sagt. Der Aha-Moment ist, dass jede
 chronische Beschwerde eine Botschaft ist, die du jahrelang ueberhoerst hast.
-Das Knie sagt: "Du beugst dich nicht mehr." Der Nacken: "Du traegst zu viel."
+Das Knie sagt: "Du beugst dich nicht mehr." Der Nacken: "Du trägst zu viel."
 Der Magen: "Du kannst es nicht mehr verdauen." Wenn du beginnst, deine
 Symptome als Sprache zu lesen, veraendert sich dein Verhaeltnis zum Koerper.
 
@@ -606,9 +606,9 @@ als Feinde. Du lernst, hinzuhoeren statt nur zu unterdruecken.
 
 > "Jede Krankheit kommt aus einem Zustand der Nicht-Vergebung." - _Vorwort_
 
-> "Wenn wir wirklich heilen wollen, muessen wir alle Bereiche unseres Lebens betrachten - nicht nur den koerperlichen." - _Einleitung_
+> "Wenn wir wirklich heilen wollen, müssen wir alle Bereiche unseres Lebens betrachten - nicht nur den körperlichen." - _Einleitung_
 
-> "Es ist nicht das, was uns geschieht, sondern das, was wir darueber denken, das uns leiden laesst." - _Kap. Die mentalen Muster_
+> "Es ist nicht das, was uns geschieht, sondern das, was wir darüber denken, das uns leiden lässt." - _Kap. Die mentalen Muster_
 
 > "Ich heile mich selbst auf allen Ebenen meines Wesens." - _Universal-Affirmation_
 
@@ -692,7 +692,7 @@ Beweise. Aber die Parallelen sind frappant.
 Der Aha-Moment: Du verstehst, dass das "Mittelalter" nicht das dunkle Loch
 war, als das es Schulbuecher zeichnen. Es gab parallele Wissenstraditionen,
 die sich nicht in den paepstlichen Index pressen liessen. Und du verstehst,
-dass die Idee von "Kontinuitaeten zwischen Antike, Mittelalter und Moderne",
+dass die Idee von "Kontinuitäten zwischen Antike, Mittelalter und Moderne",
 die offizielle Geschichtswissenschaft als "Esoterik" abtut, viel mehr
 Substanz hat als gemeinhin behauptet.
 
@@ -711,11 +711,11 @@ nur Fiktion, lernt bei Waldrich die echten Quellen kennen.
 
 ## Zitate die kleben bleiben
 
-> "Sinngemaess: Wer den Templern nur Schaetze und Goldbarren hinterherjagt, hat das eigentliche Erbe nicht verstanden - es war das WISSEN." - _Kap. 2_
+> "Sinngemäß: Wer den Templern nur Schätze und Goldbarren hinterherjagt, hat das eigentliche Erbe nicht verstanden - es war das WISSEN." - _Kap. 2_
 
-> "Sinngemaess: Die Geschichte schreibt der Sieger - aber die Spuren bleiben dem Wachen lesbar." - _Vorwort_
+> "Sinngemäß: Die Geschichte schreibt der Sieger - aber die Spuren bleiben dem Wachen lesbar." - _Vorwort_
 
-> "Sinngemaess: Philipp brauchte ihr Gold, der Papst brauchte sie als Suendenbock - aber beide unterschaetzten, dass ein Orden nicht aus Steinen besteht, sondern aus Menschen." - _Kap. 3_
+> "Sinngemäß: Philipp brauchte ihr Gold, der Papst brauchte sie als Sündenbock - aber beide unterschätzten, dass ein Orden nicht aus Steinen besteht, sondern aus Menschen." - _Kap. 3_
 
 ## Lies danach
 
@@ -823,11 +823,11 @@ Den industriellen Komplex aus Pharma, Bewerbung und "Lifestyle-Getraenken".
 
 > "Sie sind nicht krank, Sie sind durstig. Behandeln Sie sich nicht mit Medikamenten gegen den Durst." - _Vorwort_
 
-> "Sinngemaess: Die einfache Wahrheit hat noch nie einen Konzern bereichert - deshalb hoeren Sie sie selten." - _Einleitung_
+> "Sinngemäß: Die einfache Wahrheit hat noch nie einen Konzern bereichert - deshalb hören Sie sie selten." - _Einleitung_
 
 > "Histamin ist nicht der Feind. Histamin ist der Botschafter, der sagt: Es fehlt Wasser." - _Kap. 2_
 
-> "Sinngemaess: Bevor Sie zur Tablette greifen, trinken Sie zwei Glaeser Wasser und warten Sie 30 Minuten. Sie werden ueberrascht sein." - _Kap. 7_
+> "Sinngemäß: Bevor Sie zur Tablette greifen, trinken Sie zwei Gläser Wasser und warten Sie 30 Minuten. Sie werden überrascht sein." - _Kap. 7_
 
 ## Lies danach
 
@@ -869,7 +869,7 @@ Den industriellen Komplex aus Pharma, Bewerbung und "Lifestyle-Getraenken".
     world: 'materie',
     title: 'UFO-Akten Deutschland',
     description:
-        '40 Jahre dokumentierte UFO-Faelle in Deutschland - kein Hollywood, sondern Behoerden-Akten.',
+        '40 Jahre dokumentierte UFO-Fälle in Deutschland - kein Hollywood, sondern Behörden-Akten.',
     fullContent: '''
 # UFO-Akten Deutschland
 
@@ -900,7 +900,7 @@ Forschung, waehrend die USA seit 2017 (AATIP-Programm), Frankreich
 (GEIPAN) und Chile (CEFAA) offizielle staatliche Untersuchungsstellen
 betreiben. Auf Bundestags-Anfragen der Linken (2009, 2013) und FDP (2018)
 gab es Standard-Antworten: "Es liegen der Bundesregierung keine
-Erkenntnisse vor". Anschliessend Recherche durch das Magazin "ufo.de"
+Erkenntnisse vor". Anschließend Recherche durch das Magazin "ufo.de"
 ergab: Die Wissenschaftlichen Dienste des Bundestages haben 1972, 1996
 und 2009 jeweils Studien zu UFOs erstellt - die Existenz der Studien
 wurde lange bestritten.
@@ -916,7 +916,7 @@ Militaer-Radarstationen.
 Was du nach dem Lesen anders siehst: Die deutsche Medienlandschaft, die das
 Thema mit Spott begegnet (waehrend die NYT seit 2017 ernsthaft berichtet).
 Und du verstehst, dass die Frage nicht "Existieren UFOs?" lautet, sondern:
-"Was sind diese 5% nicht-erklaerter Phaenomene?"
+"Was sind diese 5% nicht-erklärter Phänomene?"
 
 ## Schluessel-Kapitel
 
@@ -930,11 +930,11 @@ Und du verstehst, dass die Frage nicht "Existieren UFOs?" lautet, sondern:
 
 ## Zitate die kleben bleiben
 
-> "Sinngemaess: 95% der UFO-Meldungen lassen sich aufklaeren. Die uebrigen 5% sind genau jene, die niemand erklaeren will." - _Vorwort_
+> "Sinngemäß: 95% der UFO-Meldungen lassen sich aufklären. Die übrigen 5% sind genau jene, die niemand erklären will." - _Vorwort_
 
-> "Sinngemaess: Der Standardsatz Es liegen der Bundesregierung keine Erkenntnisse vor ist juristisch elegant, faktisch falsch." - _Kap. 6_
+> "Sinngemäß: Der Standardsatz Es liegen der Bundesregierung keine Erkenntnisse vor ist juristisch elegant, faktisch falsch." - _Kap. 6_
 
-> "Sinngemaess: Wir untersuchen nicht ob es Aliens gibt - wir untersuchen, was Menschen tatsaechlich gesehen haben. Das sind zwei verschiedene Fragen." - _Methodik_
+> "Sinngemäß: Wir untersuchen nicht ob es Aliens gibt - wir untersuchen, was Menschen tatsächlich gesehen haben. Das sind zwei verschiedene Fragen." - _Methodik_
 
 ## Lies danach
 
@@ -1005,7 +1005,7 @@ verteilen.
 
 Platons "Timaios" und "Kritias" (ca. 360 v.Chr.) bleiben die Hauptquelle:
 9000 Jahre vor Solon (also ca. 9600 v.Chr.) sei eine maechtige Insel
-"jenseits der Saeulen des Herakles" durch Erdbeben und Flut in einer
+"jenseits der Säulen des Herakles" durch Erdbeben und Flut in einer
 einzigen Nacht versunken. Tomas zeigt, dass dieses Datum bemerkenswert nah
 an der wissenschaftlich belegten Younger-Dryas-Klimakatastrophe (12900 -
 11700 v.Chr.) liegt, bei der die Meeresspiegel um 120 Meter stiegen.
@@ -1030,7 +1030,7 @@ Generationen verschluesselt wurde. Die Sintflut, Atlantis, der goldene
 Zeitalter - alles sind moeglicherweise Echos realer Katastrophen.
 
 Was du nach dem Lesen anders siehst: Jeden archaeologischen Befund, der
-"unerklaerlich frueh" ist. Die offizielle "Linear-Progression" der
+"unerklärlich früh" ist. Die offizielle "Linear-Progression" der
 Menschheit. Die hartnaeckige Weigerung der Mainstream-Archaeologie,
 Atlantis ueberhaupt als Hypothese zu diskutieren.
 
@@ -1048,11 +1048,11 @@ Atlantis ueberhaupt als Hypothese zu diskutieren.
 
 ## Zitate die kleben bleiben
 
-> "Sinngemaess: Mythen sind die letzte Erinnerung an Wahrheiten, die zu gross sind, um vergessen zu werden." - _Vorwort_
+> "Sinngemäß: Mythen sind die letzte Erinnerung an Wahrheiten, die zu groß sind, um vergessen zu werden." - _Vorwort_
 
-> "Sinngemaess: Wenn neun Kulturen unabhaengig voneinander dieselbe Geschichte erzaehlen, ist die statistische Wahrscheinlichkeit von Zufall verschwindend." - _Kap. 6_
+> "Sinngemäß: Wenn neun Kulturen unabhängig voneinander dieselbe Geschichte erzählen, ist die statistische Wahrscheinlichkeit von Zufall verschwindend." - _Kap. 6_
 
-> "Sinngemaess: Die Frage ist nicht, ob Atlantis existierte. Die Frage ist, warum wir es vergessen wollen." - _Epilog_
+> "Sinngemäß: Die Frage ist nicht, ob Atlantis existierte. Die Frage ist, warum wir es vergessen wollen." - _Epilog_
 
 ## Lies danach
 
@@ -1068,7 +1068,7 @@ Atlantis ueberhaupt als Hypothese zu diskutieren.
 - **Verfuegbar als**: Antiquariat (deutsche Erstausgabe Bauer Verlag),
   englisch noch verfuegbar.
 ''',
-    category: 'Archaeologie',
+    category: 'Archäologie',
     type: 'book',
     tags: const [
       'atlantis',
@@ -1096,7 +1096,7 @@ Atlantis ueberhaupt als Hypothese zu diskutieren.
     world: 'materie',
     title: 'Die geheime Geschichte der Menschheit',
     description:
-        '900 Seiten Funde, die die Archaeologie aus den Schubladen verbannte - dokumentiert mit Quellen.',
+        '900 Seiten Funde, die die Archäologie aus den Schubladen verbannte - dokumentiert mit Quellen.',
     fullContent: '''
 # Die geheime Geschichte der Menschheit
 
@@ -1106,7 +1106,7 @@ Atlantis ueberhaupt als Hypothese zu diskutieren.
 
 ## Warum dieses Buch dein Weltbild veraendert
 
-"Forbidden Archeology" (deutscher Titel: "Verbotene Archaeologie" bzw. die
+"Forbidden Archeology" (deutscher Titel: "Verbotene Archäologie" bzw. die
 gekuerzte Volksausgabe "Die geheime Geschichte der Menschheit") ist eines
 der akribischsten Werke alternativer Archaeologie. Cremo (Bhaktivedanta
 Institute) und Thompson (Mathematiker, Bhaktivedanta Institute) sammelten
@@ -1146,7 +1146,7 @@ Society" der 1880er-1920er Jahre nachschlaegt, findet die meisten Funde
 genau so beschrieben wie Cremo sie zitiert.
 
 Heute relevant: Die Goebekli-Tepe-Funde (12000 Jahre, Megalith-Tempel
-durch "Jaeger und Sammler"), die Denisova-Hominiden (erst 2010 entdeckt,
+durch "Jäger und Sammler"), die Denisova-Hominiden (erst 2010 entdeckt,
 verheiratet mit Homo sapiens), die polynesischen DNA-Spuren in
 Suedamerika - die offizielle Chronologie hat in den letzten 20 Jahren
 massive Revisionen erfahren.
@@ -1166,11 +1166,11 @@ Frage "Was darf gewusst werden?" ist genauso wichtig wie "Was ist wahr?"
 
 ## Zitate die kleben bleiben
 
-> "Sinngemaess: Wir machen keine Behauptungen ueber die wahre Geschichte der Menschheit - wir zeigen, was die offizielle Geschichte aussortiert hat." - _Vorwort_
+> "Sinngemäß: Wir machen keine Behauptungen über die wahre Geschichte der Menschheit - wir zeigen, was die offizielle Geschichte aussortiert hat." - _Vorwort_
 
-> "Sinngemaess: Ein Wissenschaftler, der einen anomalen Fund publiziert, riskiert seine Karriere. Einer, der ihn unterschlaegt, baut sie aus. Das ist kein neutrales System." - _Kap. 1_
+> "Sinngemäß: Ein Wissenschaftler, der einen anomalen Fund publiziert, riskiert seine Karriere. Einer, der ihn unterschlägt, baut sie aus. Das ist kein neutrales System." - _Kap. 1_
 
-> "Sinngemaess: Es ist nicht so, dass es keine Beweise gaebe - es ist so, dass die Beweise nicht in den Lehrbuchern landen duerfen." - _Schluss_
+> "Sinngemäß: Es ist nicht so, dass es keine Beweise gäbe - es ist so, dass die Beweise nicht in den Lehrbuchern landen dürfen." - _Schluss_
 
 ## Lies danach
 
@@ -1185,7 +1185,7 @@ Frage "Was darf gewusst werden?" ist genauso wichtig wie "Was ist wahr?"
 - **Bestes Zeitfenster**: Kapitelweise. Notizen machen.
 - **Verfuegbar als**: Print (Bharadvaja Institute), englisch + deutsche Kurzfassung.
 ''',
-    category: 'Archaeologie',
+    category: 'Archäologie',
     type: 'book',
     tags: const [
       'cremo',
@@ -1275,11 +1275,11 @@ und Leitungswasser. Den Sinn von Segen, Gebet, Mantras.
 
 ## Zitate die kleben bleiben
 
-> "Sinngemaess: Das schoenste Wort ist Arigato gozaimasu - Danke. Es bildet die schoensten Kristalle." - _Kap. 2_
+> "Sinngemäß: Das schönste Wort ist Arigato gozaimasu - Danke. Es bildet die schönsten Kristalle." - _Kap. 2_
 
-> "Sinngemaess: Wenn unsere Gedanken Wasser formen koennen, wie viel mehr formen sie unser Inneres - das zu 70% Wasser ist." - _Vorwort_
+> "Sinngemäß: Wenn unsere Gedanken Wasser formen können, wie viel mehr formen sie unser Inneres - das zu 70% Wasser ist." - _Vorwort_
 
-> "Sinngemaess: Wir muessen nicht alles wissenschaftlich beweisen, bevor wir respektvoll werden duerfen." - _Schluss_
+> "Sinngemäß: Wir müssen nicht alles wissenschaftlich beweisen, bevor wir respektvoll werden dürfen." - _Schluss_
 
 ## Lies danach
 
@@ -1321,7 +1321,7 @@ und Leitungswasser. Den Sinn von Segen, Gebet, Mantras.
     world: 'materie',
     title: 'Die Akte 51',
     description:
-        'Die erste investigativ recherchierte Geschichte der geheimsten Militaerbasis der USA.',
+        'Die erste investigativ recherchierte Geschichte der geheimsten Militärbasis der USA.',
     fullContent: '''
 # Die Akte 51
 
@@ -1387,11 +1387,11 @@ Black Budget kaschiert. Den Sinn von Whistleblowern wie Bob Lazar.
 
 ## Zitate die kleben bleiben
 
-> "Sinngemaess: Area 51 ist nicht die Antwort auf alle UFO-Fragen - aber sehr viele Antworten beginnen dort." - _Vorwort_
+> "Sinngemäß: Area 51 ist nicht die Antwort auf alle UFO-Fragen - aber sehr viele Antworten beginnen dort." - _Vorwort_
 
-> "Sinngemaess: Was die CIA an Geld unter Verschluss bekommt, vermeidet Diskussion mit dem Kongress. Was sie nicht diskutieren muss, kann sie unkontrolliert ausfuehren." - _Kap. 4_
+> "Sinngemäß: Was die CIA an Geld unter Verschluss bekommt, vermeidet Diskussion mit dem Kongress. Was sie nicht diskutieren muss, kann sie unkontrolliert ausführen." - _Kap. 4_
 
-> "Sinngemaess: Mein Quellenmann sagte mir die Mengele-Story drei Mal. Beim dritten Mal weinte er. Ich entscheide nicht, ob es wahr ist - ich entscheide nur, ob ich es weitergebe." - _Schluss_
+> "Sinngemäß: Mein Quellenmann sagte mir die Mengele-Story drei Mal. Beim dritten Mal weinte er. Ich entscheide nicht, ob es wahr ist - ich entscheide nur, ob ich es weitergebe." - _Schluss_
 
 ## Lies danach
 
@@ -1447,7 +1447,7 @@ Black Budget kaschiert. Den Sinn von Whistleblowern wie Bob Lazar.
 Carl Bernstein ist eine Haelfte des Watergate-Duos (mit Bob Woodward), das
 1972-74 Richard Nixons Praesidentschaft zu Fall brachte. Drei Jahre nach
 Nixons Ruecktritt publizierte Bernstein am 20. Oktober 1977 in "Rolling
-Stone" einen 25.000-Worte-Aufsatz mit dem nuechternen Titel "The CIA and
+Stone" einen 25.000-Worte-Aufsatz mit dem nüchternen Titel "The CIA and
 the Media". Es ist kein Buch im konventionellen Sinn - aber es ist die
 beste Primaerquelle ueber den vermutlich groessten Medienmanipulations-
 skandal der westlichen Nachkriegsgeschichte.
@@ -1503,9 +1503,9 @@ zwischen Information und Inszenierung.
 
 > "Die CIA fand die Anwerbung von Journalisten ausserordentlich produktiv. Eine einzige Journalisten-Beziehung konnte mehr Wert haben als zehn klassische Agenten." - _Originalaufsatz, Rolling Stone_
 
-> "Sinngemaess: Die wichtigste Erkenntnis der Church-Kommission war nicht, was die CIA tat, sondern wer ihr dabei half." - _Bernstein_
+> "Sinngemäß: Die wichtigste Erkenntnis der Church-Kommission war nicht, was die CIA tat, sondern wer ihr dabei half." - _Bernstein_
 
-> "Sinngemaess: Die NYT-Spitze wusste es. CBS wusste es. Time-Life wusste es. Niemand wollte, dass die Oeffentlichkeit es weiss." - _Bernstein_
+> "Sinngemäß: Die NYT-Spitze wusste es. CBS wusste es. Time-Life wusste es. Niemand wollte, dass die Öffentlichkeit es weiß." - _Bernstein_
 
 ## Lies danach
 
@@ -1548,7 +1548,7 @@ zwischen Information und Inszenierung.
   KnowledgeEntry(
     id: 'mat_book_014',
     world: 'materie',
-    title: 'Vimanas - Die fliegenden Schiffe der Goetter',
+    title: 'Vimanas - Die fliegenden Schiffe der Götter',
     description:
         'Sanskrit-Texte beschreiben fliegende Maschinen vor 5000 Jahren - was steckt dahinter?',
     fullContent: '''
@@ -1626,11 +1626,11 @@ Selektivitaet westlicher Geschichtsschreibung.
 
 ## Zitate die kleben bleiben
 
-> "Sinngemaess: Wir muessen Sanskrit-Texte ernst nehmen, wie wir Homer ernst nahmen - Schliemann fand mit Homer in der Hand Troja." - _Vorwort_
+> "Sinngemäß: Wir müssen Sanskrit-Texte ernst nehmen, wie wir Homer ernst nahmen - Schliemann fand mit Homer in der Hand Troja." - _Vorwort_
 
-> "Sinngemaess: Quecksilber-Antrieb ist nicht unmoeglich - die Physik kennt Quecksilber-Plasma-Triebwerke seit den 60er Jahren." - _Kap. 5_
+> "Sinngemäß: Quecksilber-Antrieb ist nicht unmöglich - die Physik kennt Quecksilber-Plasma-Triebwerke seit den 60er Jahren." - _Kap. 5_
 
-> "Sinngemaess: Die Frage ist nicht ob die Vedischen Inder Vimanas hatten - die Frage ist warum sie so detailliert davon erzaehlen." - _Schluss_
+> "Sinngemäß: Die Frage ist nicht ob die Vedischen Inder Vimanas hatten - die Frage ist warum sie so detailliert davon erzählen." - _Schluss_
 
 ## Lies danach
 
@@ -1673,7 +1673,7 @@ Selektivitaet westlicher Geschichtsschreibung.
     world: 'materie',
     title: 'Der Kapitalismus-Crash',
     description:
-        'Wie der ungebremste Finanzmarkt unsere Realwirtschaft zerstoert - aus anthroposophischer Perspektive.',
+        'Wie der ungebremste Finanzmarkt unsere Realwirtschaft zerstört - aus anthroposophischer Perspektive.',
     fullContent: '''
 # Der Kapitalismus-Crash
 
@@ -1738,7 +1738,7 @@ vorhersagten: Verzweifelte Reanimation eines sterbenden Systems.
 
 Was du nach dem Lesen anders siehst: Boerse, Aktien, Pensionsfonds.
 "Wachstum" als Religion. Die Frage, ob du dein Geld parken oder anlegen
-sollst. Die Moeglichkeit von "Regionalwaehrungen", Genossenschaften,
+sollst. Die Moeglichkeit von "Regionalwährungen", Genossenschaften,
 gemeinwohlorientierten Unternehmensformen.
 
 ## Schluessel-Kapitel
@@ -1753,13 +1753,13 @@ gemeinwohlorientierten Unternehmensformen.
 
 ## Zitate die kleben bleiben
 
-> "Sinngemaess: Geld ist ein Diener geworden, der die Herren beherrscht." - _Vorwort_
+> "Sinngemäß: Geld ist ein Diener geworden, der die Herren beherrscht." - _Vorwort_
 
-> "Sinngemaess: Wenn das Tauschmittel mehr Aufmerksamkeit als das Tauschgeschehen bekommt, ist eine Wirtschaftsordnung am Ende." - _Kap. 2_
+> "Sinngemäß: Wenn das Tauschmittel mehr Aufmerksamkeit als das Tauschgeschehen bekommt, ist eine Wirtschaftsordnung am Ende." - _Kap. 2_
 
-> "Sinngemaess: Die Wahl ist nicht Kapitalismus oder Sozialismus - die Wahl ist Lebensgrundlagen oder Kollaps." - _Schluss_
+> "Sinngemäß: Die Wahl ist nicht Kapitalismus oder Sozialismus - die Wahl ist Lebensgrundlagen oder Kollaps." - _Schluss_
 
-> "Sinngemaess: Eine Aktiengesellschaft ist eine juristische Form, die Verantwortungslosigkeit institutionalisiert." - _Kap. 3_
+> "Sinngemäß: Eine Aktiengesellschaft ist eine juristische Form, die Verantwortungslosigkeit institutionalisiert." - _Kap. 3_
 
 ## Lies danach
 

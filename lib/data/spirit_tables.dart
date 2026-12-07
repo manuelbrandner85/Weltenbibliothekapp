@@ -237,7 +237,7 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
         'spiritual':
             'Göttliche Gegenwart. Das Feuer der Kundalini, das innere Licht.',
         'shamanic':
-            'Grosser Transformator. Im Feuer spricht der Geist der Ahnen, Visionen kommen.',
+            'Großer Transformator. Im Feuer spricht der Geist der Ahnen, Visionen kommen.',
         'germanic':
             'Loki\'s zweischneidige Kraft — kann heilen oder zerstören. Herdfeuer = Schutz der Sippe.'
       },
@@ -273,7 +273,7 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
             'Mutter-Archetyp, Fundament der Persönlichkeit. Auf der Erde stehen = geerdet, im Selbst verankert.',
         'freudian': 'Mutterleib, Grab, orale Grundversorgung.',
         'spiritual':
-            'Die Erdmutter Gaia. Barfuss auf Erde = Heilung durch Erdung (Grounding).',
+            'Die Erdmutter Gaia. Barfuß auf Erde = Heilung durch Erdung (Grounding).',
         'shamanic':
             'Unterwelt-Eingang, Ort der Kraft-Ahnen. Erde aufnehmen = Medizin empfangen.',
         'germanic':

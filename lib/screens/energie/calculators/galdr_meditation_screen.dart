@@ -24,24 +24,24 @@ class _GaldrRune {
 
 const List<_GaldrRune> _galdrRunes = [
   _GaldrRune('ᚠ', 'Fehu', 'Feee-huuu', 'Reichtum, Wohlstand, Vieh'),
-  _GaldrRune('ᚢ', 'Uruz', 'Uuuu-ruuuz', 'Urkraft, Vitalitaet, Ur-Stier'),
+  _GaldrRune('ᚢ', 'Uruz', 'Uuuu-ruuuz', 'Urkraft, Vitalität, Ur-Stier'),
   _GaldrRune('ᚦ', 'Thurisaz', 'Thuuuu-rii-saaz', 'Thors Hammer, Schutz, Tor'),
   _GaldrRune('ᚨ', 'Ansuz', 'Aaaan-suuuz', 'Odins Atem, Wort, Inspiration'),
   _GaldrRune('ᚱ', 'Raidho', 'Rrrrai-dhooo', 'Reise, Rhythmus, Weg'),
   _GaldrRune('ᚲ', 'Kenaz', 'Keeee-naaz', 'Fackel, Erkenntnis, Kunst'),
   _GaldrRune('ᚷ', 'Gebo', 'Geee-booo', 'Gabe, Ausgleich, Partnerschaft'),
-  _GaldrRune('ᚹ', 'Wunjo', 'Wuuun-jooo', 'Freude, Harmonie, Erfuellung'),
+  _GaldrRune('ᚹ', 'Wunjo', 'Wuuun-jooo', 'Freude, Harmonie, Erfüllung'),
   _GaldrRune('ᚺ', 'Hagalaz', 'Haaa-ga-laaz', 'Hagel, Disruption, Wandlung'),
   _GaldrRune('ᚾ', 'Nauthiz', 'Nauu-thiiz', 'Not, Notwendigkeit, Geduld'),
   _GaldrRune('ᛁ', 'Isa', 'Iiiii-saaaa', 'Eis, Stillstand, Konzentration'),
   _GaldrRune('ᛃ', 'Jera', 'Yeee-raaa', 'Jahr, Ernte, Zyklus'),
   _GaldrRune('ᛇ', 'Eihwaz', 'Eiiii-waaz', 'Eibe, Weltenbaum, Transformation'),
   _GaldrRune(
-      'ᛈ', 'Perthro', 'Peeer-throoo', 'Wuerfelbecher, Schicksal, Mysterium'),
+      'ᛈ', 'Perthro', 'Peeer-throoo', 'Würfelbecher, Schicksal, Mysterium'),
   _GaldrRune('ᛉ', 'Algiz', 'Aaal-giiz', 'Elch, Schutz, Verbindung Oben'),
   _GaldrRune('ᛊ', 'Sowilo', 'Sooo-wiiii-looo', 'Sonne, Sieg, Lebensenergie'),
   _GaldrRune('ᛏ', 'Tiwaz', 'Tiiii-waaz', 'Tyr, Gerechtigkeit, Mut'),
-  _GaldrRune('ᛒ', 'Berkano', 'Beeer-kaa-nooo', 'Birke, Naehren, Wachstum'),
+  _GaldrRune('ᛒ', 'Berkano', 'Beeer-kaa-nooo', 'Birke, Nähren, Wachstum'),
   _GaldrRune('ᛖ', 'Ehwaz', 'Eeeh-waaz', 'Pferd, Partnerschaft, Bewegung'),
   _GaldrRune('ᛗ', 'Mannaz', 'Maaan-naaz', 'Mensch, Selbst, Gemeinschaft'),
   _GaldrRune('ᛚ', 'Laguz', 'Laaa-guuz', 'Wasser, Intuition, Fluss'),
@@ -163,7 +163,7 @@ class _GaldrMeditationScreenState extends State<GaldrMeditationScreen>
   Widget _setupView() {
     return Column(
       children: [
-        const Text('Waehle eine Rune',
+        const Text('Wähle eine Rune',
             style: TextStyle(
                 color: Colors.white,
                 fontSize: 18,

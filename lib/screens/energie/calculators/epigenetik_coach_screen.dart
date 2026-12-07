@@ -47,21 +47,17 @@ class _EpigenetikCoachScreenState extends State<EpigenetikCoachScreen> {
       id: 'fasting',
       emoji: '⏱️',
       title: 'Intervallfasten 16:8',
-      shortDesc: 'Aktiviert Autophagie & SIRT1.',
-      evidence:
-          'Erhöht SIRT1- und FOXO3-Expression, fördert Autophagie (Mizushima 2008, Madeo 2019). '
-          'Reduziert mTOR-Aktivität → Langlebigkeits-Signalweg.',
+      shortDesc: 'Essen in einem Zeitfenster von 8 Stunden.',
+      evidence: 'In Versuchen fördert Fasten das Aufräumen in den Zellen (Madeo 2019). Wie stark das beim Menschen wirkt, ist noch offen. Nicht in der Schwangerschaft und nicht bei Essstörungen.',
       target: '16h Fasten / 8h Essen',
       wikiQuery: 'Intermittierendes_Fasten',
     ),
     _Practice(
       id: 'cold',
       emoji: '🥶',
-      title: 'Kälte-Exposition',
-      shortDesc: 'Induziert braunes Fettgewebe (UCP1↑).',
-      evidence:
-          'Kalte Duschen / Eisbäder erhöhen UCP1-Expression in braunem Fettgewebe '
-          '(van Marken Lichtenbelt 2009), Noradrenalin +200-300%, erhöht Cold-Shock-Proteine.',
+      title: 'Kälte',
+      shortDesc: 'Kurz kalt duschen.',
+      evidence: 'Kälte regt das braune Fettgewebe an (van Marken Lichtenbelt 2009) und macht wach. Mit Herzproblemen vorher den Arzt fragen.',
       target: '2-3 Min < 15°C',
       wikiQuery: 'Wim_Hof',
     ),
@@ -69,32 +65,26 @@ class _EpigenetikCoachScreenState extends State<EpigenetikCoachScreen> {
       id: 'sauna',
       emoji: '🔥',
       title: 'Sauna / Hitze',
-      shortDesc: 'Heat-Shock-Proteine HSP70/72.',
-      evidence:
-          'Finnische Kohortenstudie (Laukkanen 2015, JAMA): 4-7x Sauna/Woche '
-          '−40% Gesamtmortalität. HSP-Induktion repariert misgefaltete Proteine.',
+      shortDesc: 'Regelmäßig schwitzen.',
+      evidence: 'In einer finnischen Langzeitstudie lebten Menschen, die oft in die Sauna gingen, länger (Laukkanen 2015). Das zeigt einen Zusammenhang, keinen Beweis.',
       target: '15-20 Min ≥ 80°C',
       wikiQuery: 'Sauna',
     ),
     _Practice(
       id: 'hiit',
       emoji: '🏃',
-      title: 'HIIT-Training',
-      shortDesc: 'Mitochondrien-Biogenese (PGC-1α).',
-      evidence:
-          'Hochintensives Intervalltraining steigert PGC-1α 3-5x (Little 2011). '
-          'Methylierung an Promotorregionen verändert sich nach EINER Session.',
-      target: '4×4 Min oder Tabata',
+      title: 'Kurzes, kräftiges Training',
+      shortDesc: 'Kurz und kräftig bewegen.',
+      evidence: 'Kurze, harte Einheiten regen die Kraftwerke der Muskelzellen an (Little 2011). Langsam steigern.',
+      target: '4×4 Min',
       wikiQuery: 'Hochintensives_Intervalltraining',
     ),
     _Practice(
       id: 'strength',
       emoji: '🏋️',
       title: 'Krafttraining',
-      shortDesc: 'Myokine, IGF-1, Muskel-Methylierung.',
-      evidence:
-          'Resistance-Training senkt biologisches Alter (Horvath-Clock) signifikant '
-          '(Sailani 2019). Erhöht Myokin-Release: BDNF, Irisin, IL-6.',
+      shortDesc: 'Muskeln regelmäßig fordern.',
+      evidence: 'Wer sich ein Leben lang viel bewegt, hat im Muskel andere Genmarkierungen als Untrainierte (Sailani 2019). Krafttraining erhält Muskeln und Knochen.',
       target: '3-4× pro Woche',
       wikiQuery: 'Krafttraining',
     ),
@@ -102,10 +92,8 @@ class _EpigenetikCoachScreenState extends State<EpigenetikCoachScreen> {
       id: 'sleep',
       emoji: '😴',
       title: 'Tiefschlaf 7-9h',
-      shortDesc: 'Glymphatisches System, GH-Pulse.',
-      evidence:
-          'Schlafrestriktion verändert >700 Gen-Expressionsmuster binnen 1 Woche '
-          '(Möller-Levet 2013, PNAS). Glymph-Clearance v.a. in N3-Phasen.',
+      shortDesc: 'Genug und regelmäßig schlafen.',
+      evidence: 'Eine Woche zu wenig Schlaf veränderte in einer Studie die Aktivität von über 700 Genen (Möller-Levet 2013).',
       target: '7-9h, 22-06 Uhr',
       wikiQuery: 'Schlaf',
     ),
@@ -113,20 +101,17 @@ class _EpigenetikCoachScreenState extends State<EpigenetikCoachScreen> {
       id: 'meditation',
       emoji: '🧘',
       title: 'Meditation',
-      shortDesc: 'NF-κB ↓, Telomerase ↑.',
-      evidence: 'MBSR senkt NF-κB-Entzündungsgene (Black 2013), Davidson 2008: '
-          'Telomerase-Aktivität +30% nach 3 Monaten Retreat.',
+      shortDesc: 'Jeden Tag kurz still werden.',
+      evidence: 'Kleine Studien fanden nach Achtsamkeitstraining eine geringere Aktivität von Entzündungsgenen (Creswell 2012, Black 2013).',
       target: '15-30 Min täglich',
       wikiQuery: 'Achtsamkeit',
     ),
     _Practice(
       id: 'polyphenols',
       emoji: '🫐',
-      title: 'Polyphenol-Reichtum',
-      shortDesc: 'Sirtuin-Aktivatoren (Resveratrol, EGCG).',
-      evidence:
-          'EGCG (Grüntee), Resveratrol, Curcumin modulieren DNMT- und HDAC-Aktivität '
-          '(Fang 2003, Fernandes 2017). HMR-Diät senkt Horvath-Alter.',
+      title: 'Bunte Pflanzenkost',
+      shortDesc: 'Beeren, Grüntee und Olivenöl.',
+      evidence: 'Pflanzenstoffe aus Grüntee und Beeren beeinflussen im Labor Schalter an den Genen (Fang 2003). Beim Menschen ist die Wirkung noch nicht gesichert.',
       target: 'Beeren, Grüntee, Olivenöl, Kakao',
       wikiQuery: 'Polyphenole',
     ),
@@ -134,10 +119,8 @@ class _EpigenetikCoachScreenState extends State<EpigenetikCoachScreen> {
       id: 'omega3',
       emoji: '🐟',
       title: 'Omega-3 (EPA/DHA)',
-      shortDesc: 'Methylierung anti-inflammatorischer Loci.',
-      evidence:
-          'Omega-3-Supplementation (2g/Tag, 6 Mon) verändert >50 CpG-Methylierungs-Sites '
-          'in pro-inflammatorischen Genen (Aslibekyan 2014).',
+      shortDesc: 'Fisch, Leinöl oder Algenöl.',
+      evidence: 'Menschen mit viel Omega-3 im Blut haben an einigen Genen andere Markierungen (Aslibekyan 2014).',
       target: '2-3× Fisch/Woche oder 1g EPA/DHA',
       wikiQuery: 'Omega-3-Fettsäuren',
     ),
@@ -145,9 +128,8 @@ class _EpigenetikCoachScreenState extends State<EpigenetikCoachScreen> {
       id: 'sun',
       emoji: '☀️',
       title: 'Sonnenlicht 20 Min',
-      shortDesc: 'Vitamin-D-Rezeptor (VDR) reguliert >2000 Gene.',
-      evidence: 'VDR-Aktivierung beeinflusst Immun-, Krebs-, Knochengene. '
-          '20 Min Morgensonne synchronisiert auch zirkadiane SCN-Gene (Per1/2/3, Bmal1).',
+      shortDesc: 'Morgens ans Tageslicht.',
+      evidence: 'Vitamin D wirkt auf viele Gene. Licht am Morgen stellt die innere Uhr. Sonnenbrand vermeiden.',
       target: '15-30 Min direktes Sonnenlicht',
       wikiQuery: 'Vitamin_D',
     ),
@@ -155,10 +137,8 @@ class _EpigenetikCoachScreenState extends State<EpigenetikCoachScreen> {
       id: 'social',
       emoji: '🤝',
       title: 'Soziale Verbundenheit',
-      shortDesc: 'Senkt CTRA-Genexpression.',
-      evidence:
-          'Einsamkeit aktiviert CTRA-Genmuster (Conserved Transcriptional Response to Adversity) '
-          'mit erhöhter Entzündung & gesenkter antiviraler Antwort (Cole 2013).',
+      shortDesc: 'Zeit mit Menschen, die dir guttun.',
+      evidence: 'Bei einsamen Menschen sind Entzündungsgene aktiver (Cole 2013).',
       target: 'Tägliches tiefes Gespräch',
       wikiQuery: 'Soziale_Bindung',
     ),
@@ -166,11 +146,9 @@ class _EpigenetikCoachScreenState extends State<EpigenetikCoachScreen> {
       id: 'breath',
       emoji: '🌬️',
       title: 'Atemarbeit',
-      shortDesc: 'Vagus-Tonus & CO2-Toleranz.',
-      evidence:
-          'Pranayama / Box-Breathing aktiviert vagale Bremse → senkt HPA-Achse. '
-          'Stein 2016: 4 Wochen Yoga-Pranayama verändert Methylierung an HPA-Genen (NR3C1, FKBP5).',
-      target: '5-10 Min Box-Breathing (4-4-4-4)',
+      shortDesc: 'Langsam und ruhig atmen.',
+      evidence: 'Langsames Atmen beruhigt Herzschlag und Nerven. Ob es auch Gene verändert, ist noch offen.',
+      target: '5-10 Min: 4 ein, 4 halten, 4 aus, 4 halten',
       wikiQuery: 'Pranayama',
     ),
   ];
@@ -343,7 +321,7 @@ class _EpigenetikCoachScreenState extends State<EpigenetikCoachScreen> {
                 child: _statBox(
                   '🔥',
                   '$streak',
-                  streak == 1 ? 'Tag Streak' : 'Tage Streak',
+                  streak == 1 ? 'Tag in Folge' : 'Tage in Folge',
                   const Color(0xFFFF6F00),
                 ),
               ),

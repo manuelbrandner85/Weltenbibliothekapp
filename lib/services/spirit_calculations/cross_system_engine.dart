@@ -14,7 +14,7 @@ class CrossSystemEngine {
         'sephiraName': 'Krone',
         'symbol': 'כתר',
         'description':
-            'Deine Lebenszahl 1 resoniert mit Kether, der goettlichen Quelle. Du traegst Schoepferenergie.',
+            'Deine Lebenszahl 1 resoniert mit Kether, der göttlichen Quelle. Du trägst Schöpferenergie.',
       },
       2: {
         'sephira': 'Chokmah',
@@ -25,28 +25,28 @@ class CrossSystemEngine {
       },
       3: {
         'sephira': 'Binah',
-        'sephiraName': 'Verstaendnis',
+        'sephiraName': 'Verständnis',
         'symbol': 'בינה',
         'description':
-            'Die 3 fuehrt zu Binah, der empfangenden Intelligenz und dem Formgeben.',
+            'Die 3 führt zu Binah, der empfangenden Intelligenz und dem Formgeben.',
       },
       4: {
         'sephira': 'Chesed',
         'sephiraName': 'Gnade',
         'symbol': 'חסד',
         'description':
-            'Die 4 resoniert mit Chesed, der expansiven Guete und dem Aufbauen.',
+            'Die 4 resoniert mit Chesed, der expansiven Güte und dem Aufbauen.',
       },
       5: {
         'sephira': 'Geburah',
-        'sephiraName': 'Staerke',
+        'sephiraName': 'Stärke',
         'symbol': 'גבורה',
         'description':
             'Die 5 verbindet mit Geburah, der Kraft der Begrenzung und Transformation.',
       },
       6: {
         'sephira': 'Tiphareth',
-        'sephiraName': 'Schoenheit',
+        'sephiraName': 'Schönheit',
         'symbol': 'תפארת',
         'description':
             'Die 6 ist Tiphareth, das harmonische Herzzentrum des Lebensbaums.',
@@ -70,14 +70,14 @@ class CrossSystemEngine {
         'sephiraName': 'Fundament',
         'symbol': 'יסוד',
         'description':
-            'Die 9 fuehrt zu Yesod, dem Fundament der astralen Welt und dem Unterbewusstsein.',
+            'Die 9 führt zu Yesod, dem Fundament der astralen Welt und dem Unterbewusstsein.',
       },
       11: {
         'sephira': 'Kether/Chokmah',
-        'sephiraName': 'Bruecke Krone-Weisheit',
+        'sephiraName': 'Brücke Krone-Weisheit',
         'symbol': 'כתר-חכמה',
         'description':
-            'Die Meisterzahl 11 ueberbrueckt Kether und Chokmah - direkte Inspiration aus der Quelle.',
+            'Die Meisterzahl 11 überbrückt Kether und Chokmah - direkte Inspiration aus der Quelle.',
       },
       22: {
         'sephira': 'Alle Sephiroth',
@@ -91,7 +91,7 @@ class CrossSystemEngine {
         'sephiraName': 'Erleuchtetes Herz',
         'symbol': 'תפארת',
         'description':
-            'Die Meisterzahl 33 verkoerpert das erleuchtete Herzzentrum - bedingungslose Liebe.',
+            'Die Meisterzahl 33 verkörpert das erleuchtete Herzzentrum - bedingungslose Liebe.',
       },
     };
     return map[lifePathNumber] ??
@@ -114,7 +114,7 @@ class CrossSystemEngine {
         'element': 'Merkur',
         'tarot': 'I - Der Magier',
         'description':
-            'Das Haus, der Behaelter, der erste Akt der Manifestation.',
+            'Das Haus, der Behälter, der erste Akt der Manifestation.',
       },
       3: {
         'letter': 'Gimel',
@@ -122,14 +122,14 @@ class CrossSystemEngine {
         'element': 'Mond',
         'tarot': 'II - Die Hohepriesterin',
         'description':
-            'Das Kamel, Bruecke zwischen Bewusstsein und Unbewusstem.',
+            'Das Kamel, Brücke zwischen Bewusstsein und Unbewusstem.',
       },
       4: {
         'letter': 'Daleth',
         'symbol': 'ד',
         'element': 'Venus',
         'tarot': 'III - Die Herrscherin',
-        'description': 'Die Tuer, der Eingang in fruchtbare Schoepfung.',
+        'description': 'Die Tür, der Eingang in fruchtbare Schöpfung.',
       },
       5: {
         'letter': 'Heh',
@@ -157,21 +157,21 @@ class CrossSystemEngine {
         'symbol': 'ח',
         'element': 'Krebs',
         'tarot': 'VII - Der Wagen',
-        'description': 'Der Zaun, schuetzender Raum fuer Wachstum.',
+        'description': 'Der Zaun, schützender Raum für Wachstum.',
       },
       9: {
         'letter': 'Teth',
         'symbol': 'ט',
-        'element': 'Loewe',
+        'element': 'Löwe',
         'tarot': 'VIII - Die Kraft',
-        'description': 'Die Schlange, gezaehmte instinktive Kraft.',
+        'description': 'Die Schlange, gezähmte instinktive Kraft.',
       },
       11: {
         'letter': 'Kaph',
         'symbol': 'כ',
         'element': 'Jupiter',
         'tarot': 'X - Das Rad des Schicksals',
-        'description': 'Die Handflaeche, die das Schicksal greift.',
+        'description': 'Die Handfläche, die das Schicksal greift.',
       },
       22: {
         'letter': 'Tav',
@@ -202,12 +202,12 @@ class CrossSystemEngine {
       3: {
         'card': 'Die Herrscherin',
         'roman': 'III',
-        'description': 'Schoepferische Fuelle und naehrende Energie.',
+        'description': 'Schöpferische Fülle und nährende Energie.',
       },
       4: {
         'card': 'Der Herrscher',
         'roman': 'IV',
-        'description': 'Struktur, Autoritaet und stabile Fundamente.',
+        'description': 'Struktur, Autorität und stabile Fundamente.',
       },
       5: {
         'card': 'Der Hierophant',
@@ -228,12 +228,12 @@ class CrossSystemEngine {
       8: {
         'card': 'Die Kraft',
         'roman': 'VIII',
-        'description': 'Sanfte Staerke zaehmt rohe Energie - innere Macht.',
+        'description': 'Sanfte Stärke zähmt rohe Energie - innere Macht.',
       },
       9: {
         'card': 'Der Eremit',
         'roman': 'IX',
-        'description': 'Inneres Licht, Rueckzug fuer hoehere Weisheit.',
+        'description': 'Inneres Licht, Rückzug für höhere Weisheit.',
       },
       11: {
         'card': 'Gerechtigkeit',
@@ -243,7 +243,7 @@ class CrossSystemEngine {
       22: {
         'card': 'Die Welt',
         'roman': 'XXI',
-        'description': 'Vollendung des Zyklus, Ganzheit und Erfuellung.',
+        'description': 'Vollendung des Zyklus, Ganzheit und Erfüllung.',
       },
     };
     return map[number] ?? map[number % 9 == 0 ? 9 : number % 9]!;
@@ -260,18 +260,18 @@ class CrossSystemEngine {
       2: {
         'planet': 'Mond',
         'symbol': '☽',
-        'description': 'Gefuehle, Intuition, Reflexion, Empfindsamkeit.',
+        'description': 'Gefühle, Intuition, Reflexion, Empfindsamkeit.',
       },
       3: {
         'planet': 'Jupiter',
         'symbol': '♃',
-        'description': 'Expansion, Weisheit, Glueck, Ueberfluss.',
+        'description': 'Expansion, Weisheit, Glück, Überfluss.',
       },
       4: {
         'planet': 'Uranus / Rahu',
         'symbol': '♅',
         'description':
-            'Disziplin, ploetzliche Erkenntnis, technische Praezision.',
+            'Disziplin, plötzliche Erkenntnis, technische Präzision.',
       },
       5: {
         'planet': 'Merkur',
@@ -281,12 +281,12 @@ class CrossSystemEngine {
       6: {
         'planet': 'Venus',
         'symbol': '♀',
-        'description': 'Liebe, Harmonie, Aesthetik, Beziehungen.',
+        'description': 'Liebe, Harmonie, Ästhetik, Beziehungen.',
       },
       7: {
         'planet': 'Neptun / Ketu',
         'symbol': '♆',
-        'description': 'Mystik, Traum, Aufloesung, spirituelle Tiefe.',
+        'description': 'Mystik, Traum, Auflösung, spirituelle Tiefe.',
       },
       8: {
         'planet': 'Saturn',
@@ -320,15 +320,15 @@ class CrossSystemEngine {
 
   static String getFrequencyEffect(int number) {
     const map = {
-      1: 'Schmerzlinderung, Fundament-Energie',
-      2: 'Heilung von Trauma, Geweberegeneration',
+      1: 'Ruhe und ein festes Fundament',
+      2: 'Neue Kraft nach schweren Zeiten',
       3: 'Befreiung von Schuld und Angst',
-      4: 'Erleichterung von Veraenderung',
-      5: 'Transformation, DNS-Reparatur (Wunder)',
+      4: 'Erleichterung von Veränderung',
+      5: 'Wandel und Liebe',
       6: 'Verbindung in Beziehungen, Liebe',
       7: 'Intuition, spirituelles Erwachen',
-      8: 'Rueckkehr zur spirituellen Ordnung',
-      9: 'Einheit mit dem Hoeheren Selbst',
+      8: 'Rückkehr zur spirituellen Ordnung',
+      9: 'Einheit mit dem Höheren Selbst',
     };
     return map[number] ?? map[number % 9 == 0 ? 9 : number % 9]!;
   }

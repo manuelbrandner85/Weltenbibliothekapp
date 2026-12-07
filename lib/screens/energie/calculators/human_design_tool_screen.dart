@@ -275,7 +275,7 @@ class _NewHdTabState extends State<_NewHdTab> {
     if (user == null) {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
-          content: Text('Bitte anmelden, um Charts zu speichern.'),
+          content: Text('Bitte anmelden, um Karten zu speichern.'),
         ),
       );
       return;
@@ -310,7 +310,7 @@ class _NewHdTabState extends State<_NewHdTab> {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
-          content: Text('Chart gespeichert.'),
+          content: Text('Karte gespeichert.'),
           backgroundColor: _kTeal,
         ),
       );
@@ -775,7 +775,7 @@ class _HdHistoryTabState extends State<_HdHistoryTab> {
                   child: Padding(
                     padding: EdgeInsets.symmetric(horizontal: 32),
                     child: WBEmptyText(
-                      'Noch keine HD-Charts gespeichert.\nGehe zu "Neu", um dein Design zu berechnen.',
+                      'Noch keine Karten gespeichert.\nGehe zu "Neu", um dein Design zu berechnen.',
                       textAlign: TextAlign.center,
                       style: TextStyle(color: Colors.white54),
                     ),
@@ -883,7 +883,7 @@ class _HdHistoryCard extends StatelessWidget {
       builder: (ctx) => WBAlertDialog(
         backgroundColor: _kCardBg,
         title: const Text(
-          'Chart löschen?',
+          'Karte löschen?',
           style: TextStyle(color: Colors.white),
         ),
         content: Text(

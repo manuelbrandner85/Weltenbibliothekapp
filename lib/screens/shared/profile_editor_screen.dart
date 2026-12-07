@@ -1918,7 +1918,7 @@ class _ProfileEditorScreenState extends ConsumerState<ProfileEditorScreen> {
                               DropdownMenuItem(
                                   value: 'female', child: Text('Weiblich')),
                               DropdownMenuItem(
-                                  value: 'male', child: Text('Maennlich')),
+                                  value: 'male', child: Text('Männlich')),
                               DropdownMenuItem(
                                   value: 'diverse', child: Text('Divers')),
                               DropdownMenuItem(

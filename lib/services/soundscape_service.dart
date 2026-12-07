@@ -23,12 +23,12 @@ class HeilfrequenzEntry {
 }
 
 const List<HeilfrequenzEntry> kHeilfrequenzen = [
-  HeilfrequenzEntry(174, '174 Hz', 'Schmerzlinderung & Entspannung'),
-  HeilfrequenzEntry(285, '285 Hz', 'Geweberegeneration & Heilung'),
+  HeilfrequenzEntry(174, '174 Hz', 'Ruhe & Entspannung'),
+  HeilfrequenzEntry(285, '285 Hz', 'Neue Kraft'),
   HeilfrequenzEntry(396, '396 Hz', 'Schuld & Angst loslassen'),
   HeilfrequenzEntry(417, '417 Hz', 'Veränderung & Neuanfang'),
   HeilfrequenzEntry(432, '432 Hz', 'Naturstimmung & Harmonie'),
-  HeilfrequenzEntry(528, '528 Hz', 'DNA-Reparatur & Liebe'),
+  HeilfrequenzEntry(528, '528 Hz', 'Ton der Liebe'),
   HeilfrequenzEntry(639, '639 Hz', 'Verbindung & Beziehung'),
   HeilfrequenzEntry(741, '741 Hz', 'Ausdruck & Bewusstsein'),
   HeilfrequenzEntry(852, '852 Hz', 'Intuition & innere Ordnung'),

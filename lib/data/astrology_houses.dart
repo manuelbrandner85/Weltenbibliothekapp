@@ -21,19 +21,19 @@ const List<HouseInterpretation> astrologyHouses = [
   HouseInterpretation(
       2,
       'Zweites Haus',
-      'Besitz, Werte, Ressourcen, Selbstwert. Was dir wirklich gehoert.',
+      'Besitz, Werte, Ressourcen, Selbstwert. Was dir wirklich gehört.',
       'Werte'),
   HouseInterpretation(3, 'Drittes Haus',
       'Kommunikation, Geschwister, kurze Reisen, Lernen.', 'Kommunikation'),
   HouseInterpretation(
       4,
       'Viertes Haus (IC)',
-      'Heim, Familie, Wurzeln, innere Basis. Wo du dich geborgen fuehlst.',
+      'Heim, Familie, Wurzeln, innere Basis. Wo du dich geborgen fühlst.',
       'Wurzeln'),
   HouseInterpretation(
       5,
       'Fünftes Haus',
-      'Kreativität, Romantik, Kinder, Spielfreude. Wo du dich ausdrueckst.',
+      'Kreativität, Romantik, Kinder, Spielfreude. Wo du dich ausdrückst.',
       'Kreativität'),
   HouseInterpretation(6, 'Sechstes Haus',
       'Gesundheit, Alltag, Dienst, Arbeit, Routinen.', 'Alltag'),
@@ -59,7 +59,7 @@ const List<HouseInterpretation> astrologyHouses = [
   HouseInterpretation(
       12,
       'Zwölftes Haus',
-      'Unterbewusstsein, Rueckzug, Karma, verborgene Feinde, Spiritualität.',
+      'Unterbewusstsein, Rückzug, Karma, verborgene Feinde, Spiritualität.',
       'Unterbewusstes'),
 ];
 

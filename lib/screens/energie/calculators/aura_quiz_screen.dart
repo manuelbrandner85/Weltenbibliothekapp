@@ -198,12 +198,12 @@ class _AuraQuizScreenState extends State<AuraQuizScreen> {
       p: [6, 4, 1, 3],
     ),
     _AuraQuestion(
-      q: 'Welche Krankheiten plagen dich am ehesten?',
+      q: 'Wo spürst du Stress am ehesten?',
       a: [
-        'Verspannung/Verletzung',
-        'Halsweh/Stimmprobleme',
-        'Magen/Verdauung',
-        'Augen/Kopf/Migräne'
+        'Muskeln und Rücken',
+        'Hals und Stimme',
+        'Magen und Bauch',
+        'Kopf und Augen'
       ],
       p: [0, 4, 2, 5],
     ),

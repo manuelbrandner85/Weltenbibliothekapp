@@ -452,7 +452,7 @@ class _ScanTabState extends State<_ScanTab> {
                   ),
                 ),
                 const SizedBox(height: 16),
-                const Text('🔮 Dein Scan-Ergebnis',
+                const Text('🔮 Dein Ergebnis',
                     style: TextStyle(
                         color: Colors.white,
                         fontSize: 20,
@@ -524,7 +524,7 @@ class _ScanTabState extends State<_ScanTab> {
                   minLines: 2,
                   style: const TextStyle(color: Colors.white, fontSize: 13),
                   decoration: InputDecoration(
-                    hintText: 'Optionale Notiz zu diesem Scan …',
+                    hintText: 'Notiz dazu (freiwillig) …',
                     hintStyle:
                         const TextStyle(color: Colors.white38, fontSize: 13),
                     filled: true,
@@ -566,7 +566,7 @@ class _ScanTabState extends State<_ScanTab> {
                               });
                               ScaffoldMessenger.of(sheetCtx2).showSnackBar(
                                   const SnackBar(
-                                      content: Text('✅ Scan gespeichert')));
+                                      content: Text('✅ Ergebnis gespeichert')));
                             } catch (e) {
                               if (!sheetCtx2.mounted) return;
                               setSheet(() => saving = false);
@@ -584,7 +584,7 @@ class _ScanTabState extends State<_ScanTab> {
                         : Icon(saved ? Icons.check_circle : Icons.save),
                     label: Text(saving
                         ? 'Speichern …'
-                        : (saved ? 'Gespeichert' : 'Scan speichern')),
+                        : (saved ? 'Gespeichert' : 'Ergebnis speichern')),
                     style: ElevatedButton.styleFrom(
                         backgroundColor: saved ? Colors.green : _kPink,
                         foregroundColor: Colors.white,
@@ -659,7 +659,7 @@ class _PrimaryChakraCard extends StatelessWidget {
                         fontSize: 18,
                         fontWeight: FontWeight.bold)),
                 const SizedBox(height: 2),
-                Text('Score: $score',
+                Text('Punkte: $score',
                     style: TextStyle(color: color, fontSize: 13)),
               ],
             ),
@@ -741,8 +741,8 @@ class _HistoryTabState extends State<_HistoryTab> {
       builder: (ctx) => WBAlertDialog(
         backgroundColor: const Color(0xFF0E0B0F),
         title:
-            const Text('Scan löschen?', style: TextStyle(color: Colors.white)),
-        content: const Text('Dieser Scan wird unwiderruflich gelöscht.',
+            const Text('Ergebnis löschen?', style: TextStyle(color: Colors.white)),
+        content: const Text('Dieses Ergebnis wird unwiderruflich gelöscht.',
             style: TextStyle(color: Colors.white70)),
         actions: [
           TextButton(
@@ -762,7 +762,7 @@ class _HistoryTabState extends State<_HistoryTab> {
       if (!mounted) return;
       setState(() => _rows.removeWhere((r) => r['id'] == id));
       ScaffoldMessenger.of(context)
-          .showSnackBar(const SnackBar(content: Text('Scan gelöscht')));
+          .showSnackBar(const SnackBar(content: Text('Ergebnis gelöscht')));
     } catch (e) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(SnackBar(
@@ -923,7 +923,7 @@ class _InfoTab extends StatelessWidget {
       'balance':
           'Gefühl von Sicherheit, Stabilität, Vertrauen ins Leben, finanzielle Klarheit.',
       'blockade':
-          'Existenzangst, Rückenschmerzen, Unsicherheit, Gefühl von Entwurzelung.',
+          'Existenzangst, Unsicherheit, Gefühl von Entwurzelung.',
       'heal':
           'Barfuß gehen, Wurzelgemüse essen, rote Kristalle (Jaspis, Granat), Wurzel-Meditation.',
     },
@@ -987,7 +987,7 @@ class _InfoTab extends StatelessWidget {
       'balance':
           'Authentisches Sprechen, klare Grenzen, kreativer Ausdruck, Zuhören können.',
       'blockade':
-          'Halsschmerzen, Schilddrüsenprobleme, Angst zu sprechen, Lügen.',
+          'Kloß im Hals, Angst zu sprechen, Lügen.',
       'heal':
           'Singen, Mantren, Tagebuchschreiben, Sodalith/Aquamarin, Kehl-Atmung.',
     },

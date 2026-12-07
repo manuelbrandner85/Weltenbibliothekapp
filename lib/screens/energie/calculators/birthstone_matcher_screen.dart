@@ -55,11 +55,11 @@ class _BirthstoneMatcherScreenState extends State<BirthstoneMatcherScreen> {
     if ((m == 4 && day >= 20) || (m == 5 && day <= 20)) return 'Stier';
     if ((m == 5 && day >= 21) || (m == 6 && day <= 20)) return 'Zwillinge';
     if ((m == 6 && day >= 21) || (m == 7 && day <= 22)) return 'Krebs';
-    if ((m == 7 && day >= 23) || (m == 8 && day <= 22)) return 'Loewe';
+    if ((m == 7 && day >= 23) || (m == 8 && day <= 22)) return 'Löwe';
     if ((m == 8 && day >= 23) || (m == 9 && day <= 22)) return 'Jungfrau';
     if ((m == 9 && day >= 23) || (m == 10 && day <= 22)) return 'Waage';
     if ((m == 10 && day >= 23) || (m == 11 && day <= 21)) return 'Skorpion';
-    if ((m == 11 && day >= 22) || (m == 12 && day <= 21)) return 'Schuetze';
+    if ((m == 11 && day >= 22) || (m == 12 && day <= 21)) return 'Schütze';
     if ((m == 12 && day >= 22) || (m == 1 && day <= 19)) return 'Steinbock';
     if ((m == 1 && day >= 20) || (m == 2 && day <= 18)) return 'Wassermann';
     return 'Fische';
@@ -134,7 +134,7 @@ class _BirthstoneMatcherScreenState extends State<BirthstoneMatcherScreen> {
                 size: 56, color: Color(0xFFC9A84C)),
             const SizedBox(height: 16),
             const Text(
-              'Profil mit Geburtsdatum benoetigt',
+              'Profil mit Geburtsdatum benötigt',
               textAlign: TextAlign.center,
               style: TextStyle(
                 color: Colors.white,
@@ -144,7 +144,7 @@ class _BirthstoneMatcherScreenState extends State<BirthstoneMatcherScreen> {
             ),
             const SizedBox(height: 8),
             const Text(
-              'Damit dir die passenden Kristalle zugeordnet werden koennen,\n'
+              'Damit dir die passenden Kristalle zugeordnet werden können,\n'
               'brauchen wir dein Geburtsdatum aus dem Profil.',
               textAlign: TextAlign.center,
               style: TextStyle(
@@ -216,7 +216,7 @@ class _BirthstoneMatcherScreenState extends State<BirthstoneMatcherScreen> {
           const Padding(
             padding: EdgeInsets.symmetric(vertical: 40),
             child: Center(
-              child: Text('Keine perfekte Uebereinstimmung gefunden.',
+              child: Text('Keine perfekte Übereinstimmung gefunden.',
                   style: TextStyle(color: Colors.white60)),
             ),
           )

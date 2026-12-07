@@ -725,7 +725,7 @@ class _IChingOracleScreenState extends State<IChingOracleScreen>
               child: ElevatedButton.icon(
                 onPressed: _runAILesung,
                 icon: const Icon(Icons.auto_awesome),
-                label: const Text('AI-LESUNG (WILHELM-STIL)',
+                label: const Text('DEUTUNG DER KI',
                     style: TextStyle(
                         fontWeight: FontWeight.bold, letterSpacing: 1.5)),
                 style: ElevatedButton.styleFrom(

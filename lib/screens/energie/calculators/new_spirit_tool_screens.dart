@@ -63,7 +63,7 @@ class _MoonPhaseTrackerScreenState extends State<MoonPhaseTrackerScreen> {
       backgroundColor: const Color(0xFF070608),
       appBar: WBGlassAppBar(
         world: WBWorld.energie,
-        title: '🌙 Mondphasen-Tracker',
+        title: '🌙 Mondphasen',
         actions: [
           // 🆕 "30-Tage Kalender" Button
           IconButton(
@@ -299,7 +299,7 @@ class _MoonPhaseTrackerScreenState extends State<MoonPhaseTrackerScreen> {
     // Extended rituals and meanings for each phase
     final Map<int, Map<String, String>> phaseDetails = {
       0: {
-        'energy': 'Neue Anfänge, Intention setzen, Manifestation',
+        'energy': 'Neue Anfänge, Wünsche festlegen',
         'ritual':
             'Schreibe deine Wünsche auf ein Papier. Visualisiere sie bei Kerzenlicht. Verbrenne das Papier als Symbol der Freigabe an das Universum.',
         'meditation':

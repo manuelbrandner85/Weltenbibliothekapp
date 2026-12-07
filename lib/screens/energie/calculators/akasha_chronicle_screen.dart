@@ -150,7 +150,7 @@ class _AkashaChronicleScreenState extends State<AkashaChronicleScreen>
         username: username,
         tool: 'akasha',
         summary:
-            '${_selectedCat.emoji} ${_selectedCat.label} · Mood $_selectedMood',
+            '${_selectedCat.emoji} ${_selectedCat.label} · Stimmung $_selectedMood',
         result: {
           'category': _selectedCat.code,
           'mood': _selectedMood,
@@ -161,7 +161,7 @@ class _AkashaChronicleScreenState extends State<AkashaChronicleScreen>
     if (!mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(SnackBar(
       content: Text(
-          '🌌 Eintrag in Akasha-Chronik gespeichert · Streak $_currentStreak'),
+          '🌌 Eintrag in Akasha-Chronik gespeichert · $_currentStreak Tage in Folge'),
       backgroundColor: _primary,
     ));
   }
@@ -367,10 +367,10 @@ class _AkashaChronicleScreenState extends State<AkashaChronicleScreen>
             ),
             child: Column(children: [
               Row(children: [
-                _metric('🔥 Streak', '$streak', 'Tag${streak == 1 ? "" : "e"}'),
+                _metric('🔥 In Folge', '$streak', 'Tag${streak == 1 ? "" : "e"}'),
                 _metric('📖 Einträge', '$entriesTotal', 'gesamt'),
                 _metric(
-                    '💗 Ø Mood',
+                    '💗 Ø Stimmung',
                     entriesTotal == 0
                         ? '–'
                         : (last30
@@ -842,7 +842,7 @@ class _AkashaChronicleScreenState extends State<AkashaChronicleScreen>
           if (entry.reflection == null)
             ListTile(
               leading: const Icon(Icons.auto_awesome_rounded, color: _gold),
-              title: const Text('AI-Reflexion holen',
+              title: const Text('Gedanken der KI holen',
                   style: TextStyle(color: Colors.white)),
               onTap: () {
                 Navigator.pop(ctx);
@@ -901,7 +901,7 @@ class _Category {
 }
 
 const List<_Category> _categories = [
-  _Category('insight', 'Insight', '💡', Color(0xFFFFC400)),
+  _Category('insight', 'Erkenntnis', '💡', Color(0xFFFFC400)),
   _Category('dream', 'Traum', '🌙', Color(0xFF7C4DFF)),
   _Category('meditation', 'Meditation', '🧘', Color(0xFF26C6DA)),
   _Category('question', 'Frage', '❓', Color(0xFF42A5F5)),

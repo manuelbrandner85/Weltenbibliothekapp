@@ -660,7 +660,7 @@ class _RunesOracleScreenState extends State<RunesOracleScreen>
                             Icon(Icons.auto_awesome_rounded,
                                 color: _gold, size: 18),
                             const SizedBox(width: 6),
-                            const Text('WYRD · AI-LESUNG',
+                            const Text('DEUTUNG DER KI',
                                 style: TextStyle(
                                     color: _gold,
                                     fontSize: 10,

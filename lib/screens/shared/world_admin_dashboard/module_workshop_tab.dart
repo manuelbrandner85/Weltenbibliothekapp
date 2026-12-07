@@ -281,7 +281,7 @@ class _ModuleWorkshopTabState extends State<_ModuleWorkshopTab>
   Future<void> _translateDraft(Map<String, dynamic> m) async {
     const langs = {
       'en': 'Englisch',
-      'tr': 'Tuerkisch',
+      'tr': 'Türkisch',
       'fr': 'Franzoesisch',
       'es': 'Spanisch',
       'ru': 'Russisch',

@@ -89,7 +89,7 @@ class AllSpiritToolsEngine {
     final resonantPoints = <String>[
       if (fullLifePath > 9) 'Meisterzahl-Resonanz',
       if (soulNumber == expression) 'Seelen-Ausdruck-Harmonie',
-      if (coherence >= 80) 'Hohe Feld-Kohärenz',
+      if (coherence >= 80) 'Deine Zahlen liegen nah beieinander',
       if (fieldStrength >= 75) 'Starkes Gesamtfeld',
     ];
 
@@ -708,7 +708,7 @@ Was möchtest du der Welt hinterlassen? Das ist die Frage dieses Return.''' : ''
 
 📊 ZYKLUS-ÜBEREINSTIMMUNG: ${cycleAlignment.toStringAsFixed(0)}%
 
-${cycleAlignment >= 70 ? 'HARMONISCH! 🎵 Deine verschiedenen Zyklen schwingen im Einklang. Das ist wie Musik – alles passt zusammen. Genieße diesen Flow!' : cycleAlignment >= 40 ? 'NEUTRAL ⚖️ Deine Zyklen sind weder besonders harmonisch noch besonders dissonant. Das ist ok – nicht jede Phase muss perfekt sein.' : 'DISSONANT 🎭 Deine Zyklen widersprechen sich gerade. Das 7-Jahres-Zyklus sagt eine Sache, das persönliche Jahr eine andere. Das kann anstrengend sein – aber auch kreativ! Widersprüche erzeugen Spannung, und Spannung erzeugt Bewegung.'}
+${cycleAlignment >= 70 ? 'HARMONISCH! 🎵 Deine verschiedenen Zyklen schwingen im Einklang. Das ist wie Musik – alles passt zusammen. Genieße diese Zeit!' : cycleAlignment >= 40 ? 'NEUTRAL ⚖️ Deine Zyklen sind weder besonders harmonisch noch besonders dissonant. Das ist ok – nicht jede Phase muss perfekt sein.' : 'DISSONANT 🎭 Deine Zyklen widersprechen sich gerade. Das 7-Jahres-Zyklus sagt eine Sache, das persönliche Jahr eine andere. Das kann anstrengend sein – aber auch kreativ! Widersprüche erzeugen Spannung, und Spannung erzeugt Bewegung.'}
 
 ${timeQuality == 'Aufbauend' ? '''
 

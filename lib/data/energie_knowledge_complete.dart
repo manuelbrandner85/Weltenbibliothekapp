@@ -326,7 +326,7 @@ Man kann TM nur von zertifizierten Lehrern lernen (kontrovers - hohe Kosten).
     world: 'energie',
     title: 'Wim Hof Methode - Atmung, Kälte, Fokus',
     description:
-        'Kontrolliere Immunsystem durch Hyperventilation und Kälteexposition',
+        'Schnelles Atmen und Kälte nach Wim Hof',
     fullContent:
         'Wim Hof ("The Iceman"): 3 Säulen - 1) Atmung (30-40 tiefe Atemzüge + Atem anhalten), 2) Kälte-Exposition (Eiswasser, kalte Duschen), 3) Fokus/Meditation. Wissenschaft: Kann Immunsystem willentlich steuern (Radboud University Study). Vorteile: Energie, Immunsystem, mentale Stärke. 26 Weltrekorde (längste Eiswasser-Zeit, höchster Berg barfuß). Achtung: Nicht beim Fahren/Schwimmen praktizieren!',
     category: 'meditation',
@@ -832,7 +832,7 @@ Zweiter Neumond im Monat
     id: 'ene_035',
     world: 'energie',
     title: 'Grounding / Erdung - Verbindung zur Erde',
-    description: 'Barfuß auf Erde - Elektronen-Transfer für Heilung',
+    description: 'Barfuß auf der Erde stehen',
     fullContent:
         'Grounding (Earthing): Direkter Haut-Kontakt mit Erde (barfuß, Gras, Wasser). Wissenschaft: Erde ist negativ geladen, Körper absorbiert Elektronen. Effekte: Reduziert Entzündung, verbessert Schlaf, reduziert Schmerz, normalisiert Cortisol. Studie: Clint Ober Dokumentation. Moderne: Grounding Matten (mit Erdungs-Stecker). Zeit: 20-30 Min täglich. Besonders wichtig in Städten (EMF-Exposition).',
     category: 'energy_work',
@@ -859,10 +859,10 @@ Zweiter Neumond im Monat
   KnowledgeEntry(
     id: 'ene_037',
     world: 'energie',
-    title: 'Sound Healing - Frequenzen für Heilung',
+    title: 'Klangarbeit - Töne und ihre Bedeutung',
     description: '432 Hz, 528 Hz, Solfeggio Frequenzen, Kristall-Schalen',
     fullContent:
-        'Sound Healing: Frequenzen für Zell-Heilung. 432 Hz (Universe Frequency), 528 Hz (Love/DNA-Reparatur), 396 Hz (Befreiung von Angst), 639 Hz (Beziehungs-Harmonisierung), 741 Hz (Detox), 852 Hz (Drittes Auge). Instrumente: Tibetische Klangschalen, Kristall-Schalen, Gongs, Tuning Forks. Wissenschaft: Cymatics (Vibration formt Materie), Wasser-Kristalle (Masaru Emoto). Apps: Insight Timer, YouTube 432 Hz Musik.',
+        'Klangarbeit mit Tönen, denen die Tradition eine Wirkung zuschreibt. Wissenschaftlich belegt ist das nicht. 432 Hz (Ton des Universums), 528 Hz (Ton der Liebe), 396 Hz (Befreiung von Angst), 639 Hz (Beziehungs-Harmonisierung), 741 Hz (Detox), 852 Hz (Drittes Auge). Instrumente: Tibetische Klangschalen, Kristall-Schalen, Gongs, Tuning Forks. Wissenschaft: Cymatics (Vibration formt Materie), Wasser-Kristalle (Masaru Emoto). Apps: Insight Timer, YouTube 432 Hz Musik.',
     category: 'energy_work',
     type: 'practice',
     tags: ['Sound Healing', 'Frequenzen', '432 Hz', '528 Hz'],

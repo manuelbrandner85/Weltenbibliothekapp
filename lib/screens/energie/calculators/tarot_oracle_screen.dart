@@ -187,7 +187,7 @@ class _TarotOracleScreenState extends State<TarotOracleScreen>
       if (mounted) {
         setState(() {
           _aiReading =
-              '⚠️ AI-Lesung gerade nicht verfügbar (HTTP ${res.statusCode}). '
+              '⚠️ KI-Deutung gerade nicht verfügbar (HTTP ${res.statusCode}). '
               'Lies die Karten selbst — die Bedeutungen stehen oben.';
           _loadingAi = false;
         });
@@ -609,7 +609,7 @@ class _TarotOracleScreenState extends State<TarotOracleScreen>
               ElevatedButton.icon(
                 onPressed: _requestAiReading,
                 icon: const Icon(Icons.auto_awesome_rounded),
-                label: const Text('AI-LESUNG ANFRAGEN',
+                label: const Text('VON DER KI DEUTEN LASSEN',
                     style: TextStyle(
                         fontWeight: FontWeight.bold, letterSpacing: 1.5)),
                 style: ElevatedButton.styleFrom(
@@ -663,7 +663,7 @@ class _TarotOracleScreenState extends State<TarotOracleScreen>
                           Icon(Icons.auto_awesome_rounded,
                               color: _gold, size: 18),
                           const SizedBox(width: 6),
-                          const Text('ALCHEMIST · AI-LESUNG',
+                          const Text('DEUTUNG DER KI',
                               style: TextStyle(
                                   color: _gold,
                                   fontSize: 10,
@@ -958,7 +958,7 @@ const List<_Spread> _spreads = [
   _Spread(
     'vgz',
     'Vergangenheit · Gegenwart · Zukunft',
-    'Klassischer 3-Karten-Spread',
+    'Klassischer Legen mit 3 Karten',
     '⚖️',
     3,
     ['Vergangenheit', 'Gegenwart', 'Zukunft'],

@@ -100,7 +100,7 @@ class _BiometrieScreenState extends State<BiometrieScreen> {
         icon: Icons.favorite_border,
         title: 'Noch keine Biometrie-Daten',
         message:
-            'Sobald du Sessions mit Herzfrequenz-Messung abschliesst, siehst '
+            'Sobald du Meditationen mit Pulsmessung abschließt, siehst '
             'du hier deine Herzfrequenz (HR) und Herzfrequenzvariabilitaet '
             '(HRV) als Diagramme.',
       );
@@ -164,7 +164,7 @@ class _BiometrieScreenState extends State<BiometrieScreen> {
         suffix: '%',
       ),
       AnimatedCounterCard(
-        title: 'Sessions',
+        title: 'Sitzungen',
         value: _summary.count,
         icon: Icons.timeline,
         color: const Color(0xFF7E57C2),
@@ -200,7 +200,7 @@ class _BiometrieScreenState extends State<BiometrieScreen> {
         title: title,
         color: color,
         child: Text(
-          'Mindestens zwei Messungen noetig, um einen Verlauf anzuzeigen.',
+          'Mindestens zwei Messungen nötig, um einen Verlauf anzuzeigen.',
           style: TextStyle(
             fontSize: 13,
             color: (isDark ? Colors.white : Colors.black87).withValues(
@@ -241,7 +241,7 @@ class _BiometrieScreenState extends State<BiometrieScreen> {
             ),
             const SizedBox(height: 8),
             Text(
-              'Tippen fuer Detailwerte',
+              'Tippen für Detailwerte',
               style: TextStyle(
                 fontSize: 12,
                 color: color.withValues(alpha: 0.8),
@@ -260,7 +260,7 @@ class _BiometrieScreenState extends State<BiometrieScreen> {
       ..sort((a, b) => b.createdAt.compareTo(a.createdAt));
 
     return _buildInfoCard(
-      title: 'Letzte Sessions',
+      title: 'Letzte Sitzungen',
       color: const Color(0xFF7E57C2),
       child: Column(
         children: [
@@ -498,7 +498,7 @@ class _BiometrieScreenState extends State<BiometrieScreen> {
   // ── Formatierung ────────────────────────────────────────────────────
 
   String _sessionLabel(BiometricReading r) {
-    final type = r.sessionType.isEmpty ? 'Session' : r.sessionType;
+    final type = r.sessionType.isEmpty ? 'Sitzung' : r.sessionType;
     final world = r.sessionWorld;
     return world == null || world.isEmpty ? type : '$type - $world';
   }

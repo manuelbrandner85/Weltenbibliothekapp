@@ -259,11 +259,11 @@ class _CrystalDatabaseScreenState extends State<CrystalDatabaseScreen> {
   /// Namen, unter denen Steine hier angezeigt und in der Sammlung gespeichert
   /// werden, wenn sie in der Bibliothek anders heißen.
   static const _displayNames = {
-    'Tuerkis': 'Türkis',
-    'Haematit': 'Hämatit',
+    'Türkis': 'Türkis',
+    'Hämatit': 'Hämatit',
     'Lapis Lazuli': 'Lapislazuli',
     'Aventurin': 'Grüner Aventurin',
-    'Achroit (Weisser Turmalin)': 'Achroit (Weißer Turmalin)',
+    'Achroit (Weißer Turmalin)': 'Achroit (Weißer Turmalin)',
   };
 
   List<Map<String, dynamic>> _getCrystalDatabase() {

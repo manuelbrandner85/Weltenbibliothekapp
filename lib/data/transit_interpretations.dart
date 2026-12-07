@@ -17,60 +17,60 @@ const Map<String, TransitInterpretation> transitInterpretations = {
   // Sonne
   'sun-conj-sun': TransitInterpretation(
       'Solar Return',
-      'Dein persoenliches Neujahr -- die Sonne kehrt an den Geburtsort zurueck. '
+      'Dein persönliches Neujahr -- die Sonne kehrt an den Geburtsort zurück. '
           'Energie-Reset, Vision-Setting und Selbstpositionierung.',
       'transform'),
   'sun-trine-moon': TransitInterpretation(
       'Sonne Trigon Mond',
-      'Inneres und Aeusseres im Einklang. Gefuehle und Handeln stimmen ueberein. '
-          'Guter Tag fuer Familienthemen oder Selbstausdruck.',
+      'Inneres und Äußeres im Einklang. Gefühle und Handeln stimmen überein. '
+          'Guter Tag für Familienthemen oder Selbstausdruck.',
       'harmonic'),
   'sun-square-saturn': TransitInterpretation(
       'Sonne Quadrat Saturn',
-      'Pflicht steht zwischen dir und deinem Lebensgefuehl. Strukturieren statt '
-          'rebellieren -- das Limit testet, was wirklich tragfaehig ist.',
+      'Pflicht steht zwischen dir und deinem Lebensgefühl. Strukturieren statt '
+          'rebellieren -- das Limit testet, was wirklich tragfähig ist.',
       'tension'),
   'sun-conj-jupiter': TransitInterpretation(
       'Sonne Konjunktion Jupiter',
-      'Gluecks-Tag! Vertrauen, Wachstum, Optimismus. Gute Verbindungen, '
-          'Bauchgefuehl folgen.',
+      'Glücks-Tag! Vertrauen, Wachstum, Optimismus. Gute Verbindungen, '
+          'Bauchgefühl folgen.',
       'harmonic'),
   'sun-opp-saturn': TransitInterpretation(
       'Sonne Opposition Saturn',
-      'Realitaets-Check. Verantwortung und Limits werden bewusst. Nicht '
+      'Realitäts-Check. Verantwortung und Limits werden bewusst. Nicht '
           'kapitulieren, sondern reifen.',
       'tension'),
 
   // Mond
   'moon-conj-moon': TransitInterpretation(
       'Mond Konjunktion Mond',
-      'Emotionaler Reset (Lunar Return). Spuere nach innen, was wirklich naehrt. '
-          'Setze einen Wunsch fuer den naechsten Monatszyklus.',
+      'Emotionaler Reset (Lunar Return). Spuere nach innen, was wirklich nährt. '
+          'Setze einen Wunsch für den nächsten Monatszyklus.',
       'transform'),
   'moon-trine-venus': TransitInterpretation(
       'Mond Trigon Venus',
-      'Herz und Aesthetik im Fluss. Wunderschoener Tag fuer Liebe, Genuss, '
+      'Herz und Ästhetik im Fluss. Wunderschöner Tag für Liebe, Genuss, '
           'Kreativitaet.',
       'harmonic'),
   'moon-square-mars': TransitInterpretation(
       'Mond Quadrat Mars',
-      'Emotionale Hitze -- Reizbarkeit moeglich. Frust ueber Bewegung kanalisieren, '
-          'nicht ueber Streit.',
+      'Emotionale Hitze -- Reizbarkeit möglich. Frust über Bewegung kanalisieren, '
+          'nicht über Streit.',
       'tension'),
 
   // Merkur
   'mercury-retro': TransitInterpretation(
-      'Merkur rueckl.',
-      'Kommunikation langsamer pruefen. Vertraege, Reisen, neue Geraete: doppelt '
-          'checken. Gut fuer Rueckblick, Wiederaufnahme alter Projekte.',
+      'Merkur rückl.',
+      'Kommunikation langsamer prüfen. Verträge, Reisen, neue Geräte: doppelt '
+          'checken. Gut für Rückblick, Wiederaufnahme alter Projekte.',
       'reflect'),
   'mercury-conj-mercury': TransitInterpretation(
       'Merkur Konjunktion Merkur',
-      'Mentaler Reset. Klarer Kopf, gute Gespraeche, neue Ideen finden Raum.',
+      'Mentaler Reset. Klarer Kopf, gute Gespräche, neue Ideen finden Raum.',
       'transform'),
   'mercury-trine-saturn': TransitInterpretation(
       'Merkur Trigon Saturn',
-      'Strukturiertes Denken. Hervorragend fuer Pruefungen, Vertraege und '
+      'Strukturiertes Denken. Hervorragend für Prüfungen, Verträge und '
           'Detailarbeit.',
       'harmonic'),
 
@@ -78,20 +78,20 @@ const Map<String, TransitInterpretation> transitInterpretations = {
   'venus-conj-venus': TransitInterpretation(
       'Venus Konjunktion Venus',
       'Venus-Return: Liebes- und Werte-Check. Was ist dir heute wertvoll? '
-          'Schoenheit und Beziehungen rueken in den Fokus.',
+          'Schönheit und Beziehungen rueken in den Fokus.',
       'transform'),
   'venus-trine-mars': TransitInterpretation(
       'Venus Trigon Mars',
-      'Anziehung und Aktion im Einklang. Ideal fuer kreative Projekte, '
+      'Anziehung und Aktion im Einklang. Ideal für kreative Projekte, '
           'romantische Initiativen.',
       'harmonic'),
   'jupiter-trine-venus': TransitInterpretation(
       'Jupiter Trigon Venus',
-      'Glueck-Aspekt fuer Liebe und Geld! Geschenke des Lebens annehmen.',
+      'Glück-Aspekt für Liebe und Geld! Geschenke des Lebens annehmen.',
       'harmonic'),
   'venus-square-saturn': TransitInterpretation(
       'Venus Quadrat Saturn',
-      'Liebes-Pruefung. Mangel-Gefuehl moeglich -- aber auch Chance fuer reife '
+      'Liebes-Prüfung. Mangel-Gefühl möglich -- aber auch Chance für reife '
           'Bindung statt Spielerei.',
       'tension'),
 
@@ -114,12 +114,12 @@ const Map<String, TransitInterpretation> transitInterpretations = {
   // Jupiter
   'jupiter-conj-sun': TransitInterpretation(
       'Jupiter Konjunktion Sonne',
-      'Vergroesserungs-Glas auf dein Wesen. Vertrauen wachsen lassen, Chancen '
-          'ergreifen. Hueten vor Selbstueberschaetzung.',
+      'Vergrößerungs-Glas auf dein Wesen. Vertrauen wachsen lassen, Chancen '
+          'ergreifen. Hüten vor Selbstüberschätzung.',
       'harmonic'),
   'jupiter-conj-moon': TransitInterpretation(
       'Jupiter Konjunktion Mond',
-      'Emotionaler Ueberfluss. Heimat, Familie, Frauen-Themen wichtig. Naehre '
+      'Emotionaler Überfluss. Heimat, Familie, Frauen-Themen wichtig. Nähre '
           'dich heute besonders gut.',
       'harmonic'),
 
@@ -127,17 +127,17 @@ const Map<String, TransitInterpretation> transitInterpretations = {
   'saturn-conj-sun': TransitInterpretation(
       'Saturn Konjunktion Sonne',
       'Reife-Zyklus. Wer bin ich, wenn ich erwachsen werde? Verantwortung kommt -- '
-          'aber auch eine festere Identitaet.',
+          'aber auch eine festere Identität.',
       'transform'),
   'saturn-conj-moon': TransitInterpretation(
       'Saturn Konjunktion Mond',
-      'Emotionale Reifung. Es kann sich einsam anfuehlen -- aber du baust '
-          'tragfaehige Strukturen fuer dein Inneres.',
+      'Emotionale Reifung. Es kann sich einsam anfühlen -- aber du baust '
+          'tragfähige Strukturen für dein Inneres.',
       'transform'),
   'saturn-square-sun': TransitInterpretation(
       'Saturn Quadrat Sonne',
-      'Lebens-Reifepruefung. Pflicht ueber Wunsch. Was wirklich gewollt ist, '
-          'haelt diesen Druck aus.',
+      'Lebens-Reifeprüfung. Pflicht über Wunsch. Was wirklich gewollt ist, '
+          'hält diesen Druck aus.',
       'tension'),
 
   // Uranus
@@ -148,26 +148,26 @@ const Map<String, TransitInterpretation> transitInterpretations = {
       'transform'),
   'uranus-square-sun': TransitInterpretation(
       'Uranus Quadrat Sonne',
-      'Identitaets-Schock. Was muss raus, damit Neues kann? Mut zur '
+      'Identitäts-Schock. Was muss raus, damit Neues kann? Mut zur '
           'Veraenderung.',
       'transform'),
 
   // Neptun
   'neptune-conj-sun': TransitInterpretation(
       'Neptun Konjunktion Sonne',
-      'Aufloesung der Ego-Grenzen. Mystische Erfahrungen, aber auch Verwirrung. '
+      'Auflösung der Ego-Grenzen. Mystische Erfahrungen, aber auch Verwirrung. '
           'Erdung wichtig.',
       'reflect'),
   'neptune-trine-moon': TransitInterpretation(
       'Neptun Trigon Mond',
-      'Tiefe Intuition, Traum-Botschaften, Mitgefuehl. Meditation lohnt heute '
+      'Tiefe Intuition, Traum-Botschaften, Mitgefühl. Meditation lohnt heute '
           'besonders.',
       'harmonic'),
 
   // Pluto
   'pluto-conj-sun': TransitInterpretation(
       'Pluto Konjunktion Sonne',
-      'Tiefgreifende Identitaets-Transformation. Was muss sterben, damit du '
+      'Tiefgreifende Identitäts-Transformation. Was muss sterben, damit du '
           'wieder geboren wirst? Macht-Themen kommen auf.',
       'transform'),
 };

@@ -458,7 +458,7 @@ class _GroundingExercisesScreenState extends State<GroundingExercisesScreen> {
       msg = 'Sehr kalt — Wim-Hof-Atmung oder kurze Eis-Exposition empfohlen.';
     } else if (w.tempC < 12) {
       score -= 20;
-      msg = 'Kühl — kurze Barfuß-Session (5 Min) oder warme Decken-Erdung.';
+      msg = 'Kühl — kurz barfuß gehen (5 Min) oder warme Decken-Erdung.';
     } else if (w.tempC > 30) {
       score -= 15;
       msg = 'Heiß — Schatten suchen, Erdung im Wasser/See ideal.';

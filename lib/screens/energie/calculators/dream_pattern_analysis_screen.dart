@@ -248,7 +248,7 @@ class _DreamPatternAnalysisScreenState
                   fontWeight: FontWeight.bold)),
           SizedBox(height: 8),
           Text(
-            'Trage erst einige Träume im Traumdeutung-Tool ein, dann kommt die KI-Musteranalyse.',
+            'Trage erst einige Träume in der Traumdeutung ein, dann kommt die KI-Musteranalyse.',
             textAlign: TextAlign.center,
             style: TextStyle(color: Colors.white70, fontSize: 13, height: 1.5),
           ),

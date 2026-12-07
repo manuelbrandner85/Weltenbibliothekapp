@@ -45,7 +45,7 @@ const _countries = [
   _Country('Niederlande', 'NL'),
   _Country('Kanada', 'CA'),
   _Country('Australien', 'AU'),
-  _Country('Suedafrika', 'ZA'),
+  _Country('Südafrika', 'ZA'),
 ];
 
 class _Indicator {

@@ -449,7 +449,7 @@ class AchievementService {
       // ── Numerologie-Achievements (Verbesserung 7 + 10) ───────────────
       Achievement(
         id: 'numerology_pdf_first',
-        name: 'Seelenportraet',
+        name: 'Seelenporträt',
         description: 'Erstelle dein erstes numerologisches PDF',
         icon: '📜',
         category: AchievementCategory.creator,
@@ -459,7 +459,7 @@ class AchievementService {
       Achievement(
         id: 'numerology_pdf_share_5',
         name: 'Wissensverbreiter',
-        description: 'Teile 5 Seelenportraets',
+        description: 'Teile 5 Seelenporträts',
         icon: '🔗',
         category: AchievementCategory.creator,
         rarity: AchievementRarity.uncommon,

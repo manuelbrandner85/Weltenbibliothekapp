@@ -141,7 +141,7 @@ class _NumerologyCalculatorScreenState extends State<NumerologyCalculatorScreen>
               backgroundColor: const Color(0xFF7C4DFF),
               foregroundColor: Colors.white,
               icon: const Icon(Icons.picture_as_pdf_rounded, size: 20),
-              label: const Text('Seelenportraet',
+              label: const Text('Seelenporträt',
                   style: TextStyle(
                       fontWeight: FontWeight.w700, letterSpacing: 0.4)),
             )
@@ -343,7 +343,7 @@ class _NumerologyCalculatorScreenState extends State<NumerologyCalculatorScreen>
         _profile?.firstName.isNotEmpty == true ? _profile!.firstName : 'Du';
     if (_chaldeanMode) {
       final lens = _chaldeanLens(kind, number, firstName);
-      return 'CHALDAEISCHE AUSLEGUNG (Klangschwingung, ca. 4000 v. Chr.)\n'
+      return 'CHALDÄISCHE AUSLEGUNG (Klangschwingung, ca. 4000 v. Chr.)\n'
           '——————————————————————\n'
           '$lens\n\n'
           'KLASSISCHE DEUTUNG DER ZAHL $number\n'
@@ -351,7 +351,7 @@ class _NumerologyCalculatorScreenState extends State<NumerologyCalculatorScreen>
           '$base';
     }
     final lens = _pythagoreanLens(kind, number, firstName);
-    return 'PYTHAGORAEISCHE AUSLEGUNG (Buchstaben-Reihenfolge)\n'
+    return 'PYTHAGOREISCHE AUSLEGUNG (Buchstaben-Reihenfolge)\n'
         '——————————————————————\n'
         '$lens\n\n'
         'KLASSISCHE DEUTUNG DER ZAHL $number\n'
@@ -362,60 +362,60 @@ class _NumerologyCalculatorScreenState extends State<NumerologyCalculatorScreen>
   String _pythagoreanLens(String kind, int n, String name) {
     switch (kind) {
       case 'life':
-        return '$name, die pythagoraeische Lebenszahl $n wird aus der '
+        return '$name, die pythagoreische Lebenszahl $n wird aus der '
             'Quersumme deines Geburtsdatums gebildet. Pythagoras sah Zahlen '
-            'als Urprinzipien der Welt -- deine $n traegt die Resonanz von '
-            'Tag, Monat und Jahr deiner Geburt im westlichen Verstaendnis.';
+            'als Urprinzipien der Welt -- deine $n trägt die Resonanz von '
+            'Tag, Monat und Jahr deiner Geburt im westlichen Verständnis.';
       case 'soul':
-        return '$name, im pythagoraeischen System bilden die Vokale deines '
-            'Namens die Seelenzahl $n. Jeder Vokal traegt seinen Wert aus '
+        return '$name, im pythagoreischen System bilden die Vokale deines '
+            'Namens die Seelenzahl $n. Jeder Vokal trägt seinen Wert aus '
             'der alphabetischen Reihenfolge (A=1, E=5, I=9, O=6, U=3). '
-            'Deine innersten Wuensche resonieren in diesem System mit $n.';
+            'Deine innersten Wünsche resonieren in diesem System mit $n.';
       case 'expression':
         return '$name, alle Buchstaben deines Namens ergeben '
-            'pythagoraeisch die Ausdruckszahl $n. Jeder Buchstabe traegt '
+            'pythagoreisch die Ausdruckszahl $n. Jeder Buchstabe trägt '
             'den Wert seiner Position im Alphabet (1-9, dann Wiederholung) '
             '-- ein systematisches Verfahren, das Pythagoras ca. 500 v.Chr. '
-            'auf Buchstaben uebertrug.';
+            'auf Buchstaben übertrug.';
       case 'personality':
-        return '$name, die Konsonanten ergeben pythagoraeisch die Zahl $n. '
+        return '$name, die Konsonanten ergeben pythagoreisch die Zahl $n. '
             'Sie zeigen, wie andere dich beim ersten Eindruck erleben -- '
-            'deine aeussere Maske im westlichen Ordnungssystem.';
+            'deine äußere Maske im westlichen Ordnungssystem.';
       default:
-        return 'Pythagoraeische Berechnung der Zahl $n.';
+        return 'Pythagoreische Berechnung der Zahl $n.';
     }
   }
 
   String _chaldeanLens(String kind, int n, String name) {
     switch (kind) {
       case 'life':
-        return '$name, die Lebenszahl bleibt im Chaldaeischen System '
+        return '$name, die Lebenszahl bleibt im Chaldäischen System '
             'numerisch identisch ($n) -- sie wird aus deinem Geburtsdatum '
-            'gebildet, nicht aus dem Namen. Aber die chaldaeische Lesart '
+            'gebildet, nicht aus dem Namen. Aber die chaldäische Lesart '
             'sieht $n nicht als Buchstabe-Position, sondern als '
             'Klangschwingung. Es ist dieselbe Zahl, aber die Babylonier '
-            'verstanden sie als heilige Frequenz, die ueber 6000 Jahre '
+            'verstanden sie als heilige Frequenz, die über 6000 Jahre '
             'zurueckreicht.';
       case 'soul':
-        return '$name, im chaldaeischen System (4000 v.Chr., Babylonien) '
+        return '$name, im chaldäischen System (4000 v.Chr., Babylonien) '
             'ergibt deine Vokal-Schwingung die Seelenzahl $n. Anders als '
-            'bei Pythagoras zaehlt hier nicht die Buchstaben-Position '
+            'bei Pythagoras zählt hier nicht die Buchstaben-Position '
             'sondern der Urklang. Die 9 ist heilig und keinem Buchstaben '
             'zugeordnet. Deine Seele resoniert auf einer archaischen, '
             'vorsemitischen Ebene mit $n.';
       case 'expression':
-        return '$name, dein vollstaendiger Name ergibt chaldaeisch die '
-            'Schwingung $n. Dieses aeltere Verfahren betrachtet jeden '
-            'Buchstaben als individuellen Klangtraeger -- die Resonanz ist '
-            'oft spezifischer und ueberraschender als beim pythagoraeischen '
+        return '$name, dein vollständiger Name ergibt chaldäisch die '
+            'Schwingung $n. Dieses ältere Verfahren betrachtet jeden '
+            'Buchstaben als individuellen Klangträger -- die Resonanz ist '
+            'oft spezifischer und überraschender als beim pythagoreischen '
             'Pendant, weil sich nicht alle Buchstaben gleich verteilen.';
       case 'personality':
-        return '$name, deine Konsonanten ergeben chaldaeisch die Zahl $n. '
+        return '$name, deine Konsonanten ergeben chaldäisch die Zahl $n. '
             'Hier zeigt sich, wie deine Stimme klingt, wenn andere dich '
             'erstmals wahrnehmen -- archaische Klangresonanz statt '
             'systematischer Werteberechnung.';
       default:
-        return 'Chaldaeische Berechnung -- Klangschwingung, 9 ist heilig.';
+        return 'Chaldäische Berechnung -- Klangschwingung, 9 ist heilig.';
     }
   }
 
@@ -625,18 +625,18 @@ class _NumerologyCalculatorScreenState extends State<NumerologyCalculatorScreen>
         return '$name, deine JUGEND-PHASE (0-28 Jahre) ist der Boden, in den deine Seele '
             'zuerst Wurzeln geschlagen hat. Was hier passierte, war noch keine bewusste '
             'Wahl -- du wurdest geformt durch Familie, Schule, erste Lieben und die '
-            'ersten Niederlagen. Das ist deine Pre-Story. Sie erklaert nicht, wer du '
+            'ersten Niederlagen. Das ist deine Pre-Story. Sie erklärt nicht, wer du '
             'bist, aber sie zeigt, woher du kommst.';
       case 2:
         return '$name, deine REIFE-PHASE (28-56 Jahre) ist das Hauptkapitel deines Lebens. '
             'Hier baust du auf, was die Jugend gelegt hat -- oder du brichst es bewusst ab '
-            'und schreibst neu. Diese 28 Jahre sind dein groesster Beitrag zur Welt, '
+            'und schreibst neu. Diese 28 Jahre sind dein größter Beitrag zur Welt, '
             'deine produktivste Spanne. Was du jetzt nicht angehst, wird in der Weisheits-'
             'Phase nur noch Wehmut sein.';
       case 3:
         return '$name, deine WEISHEITS-PHASE (ab 56 Jahre) ist nicht das Ende, sondern '
-            'der Aufstieg auf den Beobachtungs-Posten. Du siehst jetzt aus der Hoehe, was '
-            'in den ersten beiden Phasen wirklich passiert ist. Diese Jahre gehoeren dir, '
+            'der Aufstieg auf den Beobachtungs-Posten. Du siehst jetzt aus der Höhe, was '
+            'in den ersten beiden Phasen wirklich passiert ist. Diese Jahre gehören dir, '
             'deinen Lieblingsmenschen und allem, was du noch zu sagen hast.';
       default:
         return name;
@@ -649,59 +649,59 @@ class _NumerologyCalculatorScreenState extends State<NumerologyCalculatorScreen>
       case 1:
         return 'Die Schwingung 1 macht dich in dieser Phase zum PIONIER. Du gehst voran, '
             'oft allein, oft als Erster. Im Alter $age fordert dich das Leben auf, '
-            'Verantwortung fuer eigene Initiativen zu uebernehmen. Wenn du in dieser Zeit '
-            'auf andere wartest, verlierst du Energie. Selbststaendigkeit ist hier die '
+            'Verantwortung für eigene Initiativen zu übernehmen. Wenn du in dieser Zeit '
+            'auf andere wartest, verlierst du Energie. Selbstständigkeit ist hier die '
             'Aufgabe -- nicht aus Trotz, sondern aus Klarheit.';
       case 2:
         return 'Die 2 macht diese Phase zu einer SCHULE DER BEZIEHUNG. Im Alter $age '
-            'lernst du, dass du nicht alleine groesser wirst -- sondern an und mit '
+            'lernst du, dass du nicht alleine größer wirst -- sondern an und mit '
             'anderen. Partnerschaft, Geduld, Diplomatie. Wenn du in dieser Phase Konflikten '
-            'ausweichst, verpasst du das Wesentliche: dass wahre Staerke aus Verbindung '
+            'ausweichst, verpasst du das Wesentliche: dass wahre Stärke aus Verbindung '
             'kommt, nicht aus Abgrenzung.';
       case 3:
-        return 'Die 3 oeffnet in der Phase $age den KREATIV-RAUM. Selbstausdruck, Kunst, '
-            'Sprache, Buehne -- alles, was deine Seele nach aussen tragen will, findet '
+        return 'Die 3 öffnet in der Phase $age den KREATIV-RAUM. Selbstausdruck, Kunst, '
+            'Sprache, Bühne -- alles, was deine Seele nach außen tragen will, findet '
             'jetzt seinen Kanal. Du wirst von anderen gesehen -- das kann beschenken oder '
             'verunsichern. Lass dich nicht von Schweigen oder Selbstkritik blockieren. '
-            'Deine Stimme will gehoert werden.';
+            'Deine Stimme will gehört werden.';
       case 4:
         return 'Die 4 in der Phase $age verlangt FUNDAMENT-ARBEIT. Disziplin, Struktur, '
             'lange Atem. Was du jetzt baust, soll halten. Wenn du in dieser Phase '
-            'Abkuerzungen suchst, wirst du sie spaeter teuer bezahlen. Aber wenn du Tag '
-            'fuer Tag dranbleibst, entsteht ein Werk, das dich selbst ueberlebt -- '
+            'Abkürzungen suchst, wirst du sie später teuer bezahlen. Aber wenn du Tag '
+            'für Tag dranbleibst, entsteht ein Werk, das dich selbst überlebt -- '
             'finanziell, beruflich oder als Familie.';
       case 5:
         return 'Die 5 macht diese Phase zur ABENTEUER-PHASE. Im Alter $age braucht deine '
             'Seele Bewegung, neue Orte, neue Erfahrungen. Festhalten kostet hier mehr '
-            'Energie, als loszulassen. Du wirst dich oefter haeuten -- Beziehungen, '
+            'Energie, als loszulassen. Du wirst dich öfter häuten -- Beziehungen, '
             'Jobs, Wohnorte. Das ist nicht Flucht, das ist deine Lernform. Vertraue, dass '
             'der Wandel selbst der Halt ist.';
       case 6:
         return 'Die 6 macht die Phase $age zum VERANTWORTUNGS-FELD. Familie, Partner, '
             'Kinder, Eltern -- die Themen kommen in Wellen. Du bist hier nicht der '
-            'Solo-Held, sondern der Naehrende, der Heiler. Wenn du in dieser Phase '
-            'zu wenig auf dich selbst achtest, brennst du leise aus. Selbst-Fuersorge '
-            'ist hier kein Egoismus, sondern Voraussetzung fuer alles andere.';
+            'Solo-Held, sondern der Nährende, der Heiler. Wenn du in dieser Phase '
+            'zu wenig auf dich selbst achtest, brennst du leise aus. Selbst-Fürsorge '
+            'ist hier kein Egoismus, sondern Voraussetzung für alles andere.';
       case 7:
-        return 'Die 7 dreht die Phase $age nach INNEN. Stille, Studium, Spiritualitaet, '
-            'Therapie, philosophische Tiefe -- darum geht es jetzt. Aeusserer Erfolg fuehlt '
-            'sich oberflaechlich an. Das Leben fordert dich auf, zu fragen: Wer bin ich, '
+        return 'Die 7 dreht die Phase $age nach INNEN. Stille, Studium, Spiritualität, '
+            'Therapie, philosophische Tiefe -- darum geht es jetzt. Äußerer Erfolg fühlt '
+            'sich oberflächlich an. Das Leben fordert dich auf, zu fragen: Wer bin ich, '
             'wenn niemand schaut? Wenn du diese Phase als Krise erlebst, ist das normal '
             '-- sie ist eine Einladung zur Innenkehr.';
       case 8:
         return 'Die 8 macht die Phase $age zur POWER-PHASE. Karriere, Geld, Einfluss, '
-            'oeffentliche Position -- jetzt manifestiert sich, was du in dir traegst. '
+            'öffentliche Position -- jetzt manifestiert sich, was du in dir trägst. '
             'Du wirst gesehen und auch herausgefordert. Macht ohne Demut wird hier zur '
-            'Falle. Macht mit Integritaet wird zum Vermaechtnis. Welche Seite du staerkst, '
+            'Falle. Macht mit Integrität wird zum Vermächtnis. Welche Seite du stärkst, '
             'liegt ganz an dir.';
       case 9:
-        return 'Die 9 macht die Phase $age zum VOLLENDUNGS-ZYKLUS. Du schliesst Kapitel ab, '
+        return 'Die 9 macht die Phase $age zum VOLLENDUNGS-ZYKLUS. Du schließt Kapitel ab, '
             'manchmal schmerzhaft, oft befreiend. Loslassen ist hier die Aufgabe -- alte '
             'Beziehungen, alte Berufe, alte Selbstbilder. Wer das Loslassen verweigert, '
-            'haengt fest. Wer es zulaesst, geht reicher heraus. Diese Phase macht aus dir '
+            'hängt fest. Wer es zulässt, geht reicher heraus. Diese Phase macht aus dir '
             'einen Menschen mit Tiefe, den andere als Anker erleben.';
       default:
-        return 'Diese Phase traegt die Sonderschwingung $n -- jede Erfahrung jetzt hat '
+        return 'Diese Phase trägt die Sonderschwingung $n -- jede Erfahrung jetzt hat '
             'doppelte Bedeutung. Pass besonders gut auf, was dir wiederholt begegnet.';
     }
   }
@@ -737,54 +737,54 @@ class _NumerologyCalculatorScreenState extends State<NumerologyCalculatorScreen>
   String _getMasterNumberPersonalText(int number, String name) {
     switch (number) {
       case 11:
-        return '$name, du traegst die kraftvollste Meisterzahl in dir -- die 11, '
+        return '$name, du trägst die kraftvollste Meisterzahl in dir -- die 11, '
             'die Zahl des spirituellen Boten. Sie macht dich hochsensibel, '
-            'feinfuehlig, oft hellsichtig oder hellfuehlig. Dinge, die andere '
-            'erst spueren, wenn sie laengst passiert sind, kommen bei dir '
-            'frueher an. Das ist Geschenk und Buerde zugleich.\n\n'
+            'feinfühlig, oft hellsichtig oder hellfühlig. Dinge, die andere '
+            'erst spueren, wenn sie längst passiert sind, kommen bei dir '
+            'früher an. Das ist Geschenk und Bürde zugleich.\n\n'
             'WAS DIE 11 VON DIR WILL:\n'
-            '• Lerne, deine Intuition als zuverlaessigen Kompass anzunehmen -- '
+            '• Lerne, deine Intuition als zuverlässigen Kompass anzunehmen -- '
             'nicht als Zufall, sondern als Werkzeug.\n'
             '• Finde deinen Kanal: schreiben, lehren, heilen, musizieren -- '
             'irgendwo muss das, was durch dich kommt, raus.\n'
-            '• Lebe gesund, schlafe genug, schuetze dich vor Reizueberflutung. '
+            '• Lebe gesund, schlafe genug, schütze dich vor Reizüberflutung. '
             'Die 11 ist eine offene Antenne -- du nimmst alles wahr.\n'
             '• Akzeptiere, dass du Phasen tiefer Klarheit und Phasen voller '
-            'Selbstzweifel haben wirst. Beides gehoert zur 11.\n\n'
+            'Selbstzweifel haben wirst. Beides gehört zur 11.\n\n'
             'HERAUSFORDERUNG: Nicht im Nebel der eigenen Empfindsamkeit '
-            'verloren gehen. Erdung, Routine, Koerper-Arbeit sind dein Anker. '
-            'Ohne sie bleibst du Visionaer ohne Wirkung.';
+            'verloren gehen. Erdung, Routine, Körper-Arbeit sind dein Anker. '
+            'Ohne sie bleibst du Visionär ohne Wirkung.';
       case 22:
         return '$name, die Meisterzahl 22 macht dich zum MASTER BUILDER -- '
-            'jemandem, der Visionen tatsaechlich materialisieren kann. Andere '
-            'traeumen davon, was moeglich waere. Du baust es.\n\n'
+            'jemandem, der Visionen tatsächlich materialisieren kann. Andere '
+            'träumen davon, was möglich wäre. Du baust es.\n\n'
             'WAS DIE 22 VON DIR WILL:\n'
-            '• Denke gross genug. Die 22 ist enttaeuscht von kleinen Zielen.\n'
+            '• Denke groß genug. Die 22 ist enttäuscht von kleinen Zielen.\n'
             '• Bleib gleichzeitig pragmatisch -- jeder Stein einzeln gesetzt, '
-            'jedes Detail durchdacht. Genie der Ausfuehrung.\n'
+            'jedes Detail durchdacht. Genie der Ausführung.\n'
             '• Halte spirituelle Klarheit und materielle Disziplin in Balance.\n'
-            '• Erlaube dir, Verantwortung fuer ein groesseres Ganzes zu '
+            '• Erlaube dir, Verantwortung für ein größeres Ganzes zu '
             'tragen -- Firma, Organisation, Bewegung, Familie als System.\n\n'
-            'HERAUSFORDERUNG: Die schiere Last der eigenen Moeglichkeiten kann '
+            'HERAUSFORDERUNG: Die schiere Last der eigenen Möglichkeiten kann '
             'lähmen. Viele 22er lassen die volle Kraft ungenutzt, weil sie sich '
-            'sagen "so gross darf ich nicht denken". Doch: Genau dafuer bist '
+            'sagen "so groß darf ich nicht denken". Doch: Genau dafür bist '
             'du hier. Dein Werk wird Generationen ueberdauern.';
       case 33:
-        return '$name, du traegst die seltenste und hoechste Meisterzahl -- die '
+        return '$name, du trägst die seltenste und höchste Meisterzahl -- die '
             '33, die Zahl des Christusbewusstseins. In klassischer Numerologie '
             'wird sie als "Meisterlehrer" bezeichnet, weil dein blosses Sein '
-            'eine heilende Frequenz traegt.\n\n'
+            'eine heilende Frequenz trägt.\n\n'
             'WAS DIE 33 VON DIR WILL:\n'
             '• Sei das Beispiel, nicht die Predigt. Menschen lernen mehr aus '
             'deinem Sein als aus deinen Worten.\n'
-            '• Tiefe Mitgefuehls-Arbeit: in der Familie, im Beruf, im Stillen.\n'
-            '• Hueten vor Maertyrer-Falle. Du musst dich nicht aufopfern, um '
+            '• Tiefe Mitgefühls-Arbeit: in der Familie, im Beruf, im Stillen.\n'
+            '• Hüten vor Märtyrer-Falle. Du musst dich nicht aufopfern, um '
             'wirkungsvoll zu sein. Eigentliche 33 ist freudig.\n'
-            '• Lebe deine Tiefe, ohne sie zu erklaeren.\n\n'
-            'HERAUSFORDERUNG: Die 33 traegt manchmal eine Lebensschwere mit, '
-            'die nicht alle verstehen. Spirituelle Reife heisst hier: Liebe '
+            '• Lebe deine Tiefe, ohne sie zu erklären.\n\n'
+            'HERAUSFORDERUNG: Die 33 trägt manchmal eine Lebensschwere mit, '
+            'die nicht alle verstehen. Spirituelle Reife heißt hier: Liebe '
             'nicht weil du musst, sondern weil du gar nicht anders kannst -- '
-            'und sorge gleichzeitig fuer dich.';
+            'und sorge gleichzeitig für dich.';
       default:
         return '$name, deine Meisterzahl $number zeigt besonderes spirituelles Potenzial.';
     }
@@ -803,29 +803,29 @@ class _NumerologyCalculatorScreenState extends State<NumerologyCalculatorScreen>
     };
     final framing =
         '$name, dein $pinnacleLabel beginnt ab dem Alter $startAge und '
-        'traegt die Schwingung $number. Pinnacles sind nicht das Hintergrund-'
-        'Rauschen deines Lebens, sondern die HAUPT-AUFTRAEGE einzelner Lebens-'
-        'Abschnitte -- klare Lernfelder, die in dieser Zeit besonders druecken '
-        'und besonders viel zurueckgeben.\n\n';
+        'trägt die Schwingung $number. Pinnacles sind nicht das Hintergrund-'
+        'Rauschen deines Lebens, sondern die HAUPT-AUFTRÄGE einzelner Lebens-'
+        'Abschnitte -- klare Lernfelder, die in dieser Zeit besonders drücken '
+        'und besonders viel zurückgeben.\n\n';
     return framing + _pinnacleDetail(n, startAge);
   }
 
   String _pinnacleDetail(int n, int startAge) {
     switch (n) {
       case 1:
-        return 'PIONIER-GIPFEL: Ab $startAge wirst du auf Eigenstaendigkeit '
+        return 'PIONIER-GIPFEL: Ab $startAge wirst du auf Eigenständigkeit '
             'getrimmt. Entscheidungen, die du jetzt allein triffst, formen den '
             'Rest deines Lebens. Das Leben fragt dich: "Wer bist du, wenn '
-            'niemand dich fuehrt?" Initiative, Mut, Selbstvertrauen sind die '
-            'Werkzeuge. Wer hier zoegert, ergibt sich. Wer handelt, erschafft.';
+            'niemand dich führt?" Initiative, Mut, Selbstvertrauen sind die '
+            'Werkzeuge. Wer hier zögert, ergibt sich. Wer handelt, erschafft.';
       case 2:
         return 'DIPLOMATIE-GIPFEL: Ab $startAge geht es um Beziehungen -- Paar, '
-            'Familie, Team, Geschaeftspartner. Du lernst, dass du in Verbindung '
-            'staerker bist als im Alleingang. Geduld, Zuhoeren, Feingefuehl. '
+            'Familie, Team, Geschäftspartner. Du lernst, dass du in Verbindung '
+            'stärker bist als im Alleingang. Geduld, Zuhören, Feingefühl. '
             'Diese Phase macht aus dem Solisten einen Ensemble-Spieler.';
       case 3:
-        return 'KREATIV-GIPFEL: Ab $startAge oeffnet sich der Ausdrucks-Kanal '
-            'weit. Schreiben, sprechen, kuenstlerisch wirken, lehren -- jetzt '
+        return 'KREATIV-GIPFEL: Ab $startAge öffnet sich der Ausdrucks-Kanal '
+            'weit. Schreiben, sprechen, künstlerisch wirken, lehren -- jetzt '
             'oder nie. Vorsicht vor Verzettelung in zu vielen Projekten. Fokus '
             'auf ein bis zwei Hauptlinien bringt die echte Ernte.';
       case 4:
@@ -834,30 +834,30 @@ class _NumerologyCalculatorScreenState extends State<NumerologyCalculatorScreen>
             'belohnt Disziplin und bestraft Bequemlichkeit. Was du jetzt baust, '
             'finanziert dich vielleicht ein Leben lang.';
       case 5:
-        return 'FREIHEITS-GIPFEL: Ab $startAge bringt das Leben Veraenderung, '
+        return 'FREIHEITS-GIPFEL: Ab $startAge bringt das Leben Veränderung, '
             'Reise, Vielfalt -- ob du willst oder nicht. Versuche nicht, '
-            'festzuhalten, was sich aufloesen will. In dieser Phase wirst du '
+            'festzuhalten, was sich auflösen will. In dieser Phase wirst du '
             'oft ein "vorher" und "nachher" haben.';
       case 6:
         return 'VERANTWORTUNGS-GIPFEL: Ab $startAge wachsen die Aufgaben gegen-'
-            'ueber anderen -- Kinder, Eltern, Gemeinschaft. Du wirst der '
-            'Stamm, an den sich andere lehnen. Sorge auch fuer dich, sonst '
-            'kippt diese Phase in Erschoepfung.';
+            'über anderen -- Kinder, Eltern, Gemeinschaft. Du wirst der '
+            'Stamm, an den sich andere lehnen. Sorge auch für dich, sonst '
+            'kippt diese Phase in Erschöpfung.';
       case 7:
         return 'WEISHEITS-GIPFEL: Ab $startAge zieht das Leben dich nach innen. '
-            'Studium, Spiritualitaet, vielleicht Therapie oder Sabbatical. '
-            'Aeusserer Erfolg bleibt blass, innerer Reichtum waechst. Lass die '
+            'Studium, Spiritualität, vielleicht Therapie oder Sabbatical. '
+            'Äußerer Erfolg bleibt blass, innerer Reichtum wächst. Lass die '
             'Stille zu -- sie hat dir viel zu sagen.';
       case 8:
         return 'MANIFESTATIONS-GIPFEL: Ab $startAge kann materieller Erfolg '
             'unverkennbar werden. Karriere-Sprung, finanzieller Zugewinn, '
-            'Position. Bleibe ehrlich -- diese Phase belohnt Integritaet und '
-            'straft Abkuerzungen. Macht ohne Demut wird hier zur Falle.';
+            'Position. Bleibe ehrlich -- diese Phase belohnt Integrität und '
+            'straft Abkürzungen. Macht ohne Demut wird hier zur Falle.';
       case 9:
-        return 'VOLLENDUNGS-GIPFEL: Ab $startAge schliesst du Kapitel ab -- '
+        return 'VOLLENDUNGS-GIPFEL: Ab $startAge schließt du Kapitel ab -- '
             'manchmal mit Schmerz, oft mit Erleichterung. Diese Phase macht '
-            'dich grosszuegiger, weiser, mitfuehlender. Was du jetzt loslaesst, '
-            'macht Platz fuer das, was du bald wirst.';
+            'dich großzügiger, weiser, mitfühlender. Was du jetzt loslässt, '
+            'macht Platz für das, was du bald wirst.';
       default:
         return 'Diese Phase hat eine besondere Schwingung. Beobachte, welche '
             'Themen sich wiederholen -- sie sind dein Lernfeld.';
@@ -867,13 +867,13 @@ class _NumerologyCalculatorScreenState extends State<NumerologyCalculatorScreen>
   // v95 Challenge-Texte: pro Challenge-Stage 1..4 + pro Zahl 0..8 detailliert.
   String _getChallengePersonalText(int challenge, int number, String name) {
     final stage = switch (challenge) {
-      1 => 'die JUGEND und fruehe Erwachsenenjahre',
+      1 => 'die JUGEND und frühe Erwachsenenjahre',
       2 => 'die mittleren Lebensjahre',
       3 => 'die HAUPT-Lebens-Lektion',
-      4 => 'die spaeteren Jahre',
+      4 => 'die späteren Jahre',
       _ => 'eine bestimmte Lebensphase',
     };
-    final framing = '$name, diese Herausforderung praegt $stage. Es ist nicht '
+    final framing = '$name, diese Herausforderung prägt $stage. Es ist nicht '
         'Strafe, sondern Wachstums-Stoff -- das Leben will dich an dieser Stelle '
         'erweitern.\n\n';
     return framing + _challengeDetail(number);
@@ -882,60 +882,60 @@ class _NumerologyCalculatorScreenState extends State<NumerologyCalculatorScreen>
   String _challengeDetail(int n) {
     switch (n) {
       case 0:
-        return 'Du bringst bereits viele Lektionen aus frueheren Erfahrungen mit. '
+        return 'Du bringst bereits viele Lektionen aus früheren Erfahrungen mit. '
             'Diese Herausforderung ist die Aufgabe, die anderen Lektionen klug '
             'zu integrieren -- ohne Stolz, ohne falsche Bescheidenheit. Du '
             'wirst gepruefe: "Kannst du dein Wissen leise teilen?"';
       case 1:
-        return 'Lerne, ALLEINE zu stehen. Das heisst nicht einsam, sondern '
-            'unabhaengig. Es wird Momente geben, in denen niemand dir Antworten '
+        return 'Lerne, ALLEINE zu stehen. Das heißt nicht einsam, sondern '
+            'unabhängig. Es wird Momente geben, in denen niemand dir Antworten '
             'gibt -- und du musst selbst entscheiden. Selbstvertrauen ist die '
-            'Lektion. Konkret: Sag oefter NEIN zu fremden Erwartungen, JA zu '
+            'Lektion. Konkret: Sag öfter NEIN zu fremden Erwartungen, JA zu '
             'eigenen Entscheidungen.';
       case 2:
-        return 'Lerne, MIT ANDEREN zu sein. Sensibilitaet ohne Selbstverlust. '
-            'Konflikte nicht ueberdramatisieren, aber auch nicht alles '
+        return 'Lerne, MIT ANDEREN zu sein. Sensibilität ohne Selbstverlust. '
+            'Konflikte nicht überdramatisieren, aber auch nicht alles '
             'schlucken. Die Aufgabe: emotionale Resonanz, ohne in der Resonanz '
             'verloren zu gehen. Konkret: Lerne diplomatisch klar zu sein. '
-            'Sagen, was ist -- ohne Drama, ohne Rueckzug.';
+            'Sagen, was ist -- ohne Drama, ohne Rückzug.';
       case 3:
-        return 'Lerne, dich AUSZUDRUECKEN. Schweigen wird hier teuer -- '
+        return 'Lerne, dich AUSZUDRÜCKEN. Schweigen wird hier teuer -- '
             'sowohl im Beruf als auch in Beziehungen. Lerne, deine Wahrheit '
             'in Worte zu fassen, ohne sie zu zerreden. Konkret: Schreiben, '
             'sprechen, Coaching -- alles, was dich zwingt, deine inneren '
-            'Themen nach aussen zu tragen.';
+            'Themen nach außen zu tragen.';
       case 4:
         return 'Lerne DISZIPLIN. Anfangen ist nicht die Schwierigkeit -- '
-            'durchhalten ist es. Schritt fuer Schritt, ohne den grossen '
-            'Genie-Funken. Konkret: kleine, taegliche Routinen einfuehren. '
+            'durchhalten ist es. Schritt für Schritt, ohne den großen '
+            'Genie-Funken. Konkret: kleine, tägliche Routinen einführen. '
             'Sport, Schlaf, Finanzen, Lernen. Die Wirkung dieser Phase zeigt '
             'sich erst nach Jahren -- und dann gewaltig.';
       case 5:
-        return 'Lerne, mit VERAENDERUNG zu leben. Was du festhalten willst, '
+        return 'Lerne, mit VERÄNDERUNG zu leben. Was du festhalten willst, '
             'wird dir genau dadurch genommen. Loslassen ist die Lektion -- '
             'Beziehungen, Jobs, Orte, Selbstbilder. Konkret: Stelle dich '
             'bewusst neuen Erfahrungen. Bleibe nicht aus Bequemlichkeit, gehe '
             'nicht aus Flucht.';
       case 6:
         return 'Lerne VERANTWORTUNG -- aber gesund. Diese Phase fordert dich, '
-            'fuer andere da zu sein, ohne dich selbst zu verlieren. Aufopferung '
+            'für andere da zu sein, ohne dich selbst zu verlieren. Aufopferung '
             'ist hier die Falle. Konkret: lerne klare Grenzen zu setzen. '
-            'Liebe fordert keine Selbstausloeschung.';
+            'Liebe fordert keine Selbstauslöschung.';
       case 7:
-        return 'Lerne VERTRAUEN ins Unsichtbare. Aeussere Sicherheit alleine '
+        return 'Lerne VERTRAUEN ins Unsichtbare. Äußere Sicherheit alleine '
             'reicht nicht -- du brauchst eine innere Quelle. Therapie, '
             'Meditation, geistige Praxis sind keine Hobbys, sondern Werkzeug. '
             'Konkret: pflege bewusst eine spirituelle Praxis. Die 7 zwingt '
             'dich, in die Tiefe zu gehen.';
       case 8:
         return 'Lerne den UMGANG MIT MACHT -- Geld, Einfluss, Position. Die '
-            'Aufgabe ist nicht, Macht zu meiden, sondern sie integer zu fuehren. '
-            'Konkret: lerne aus Niederlagen finanziell und beruflich klueger '
+            'Aufgabe ist nicht, Macht zu meiden, sondern sie integer zu führen. '
+            'Konkret: lerne aus Niederlagen finanziell und beruflich klüger '
             'aufzustehen. Diese Phase macht dich entweder reicher oder reifer '
             '-- idealerweise beides.';
       default:
         return 'Diese Herausforderung hat eine seltene Schwingung. Beobachte, '
-            'welche Themen dich besonders haeufig treffen -- dort liegt deine '
+            'welche Themen dich besonders häufig treffen -- dort liegt deine '
             'Lektion.';
     }
   }
@@ -944,56 +944,56 @@ class _NumerologyCalculatorScreenState extends State<NumerologyCalculatorScreen>
     switch (number) {
       case 13:
         return '$name, die Karma-Zahl 13 ist die Lektion der TRANSFORMATION DURCH '
-            'ARBEIT. Sie heisst klassisch: "Du hast in frueheren Zyklen '
-            'Abkuerzungen gesucht -- in diesem Leben gehst du den langen Weg."\n\n'
+            'ARBEIT. Sie heißt klassisch: "Du hast in früheren Zyklen '
+            'Abkürzungen gesucht -- in diesem Leben gehst du den langen Weg."\n\n'
             'WAS DAS PRAKTISCH HEISST:\n'
             '• Dinge, die anderen leicht zufallen, kosten dich Schweiss. Das '
             'ist nicht Pech -- das ist deine Schule.\n'
             '• Bequemlichkeit und Schummeln werden dir dieses Leben hindurch '
             'teuer. Disziplin baut deine Substanz.\n'
             '• Wenn du dranbleibst, bist du am Ende der 13 ein Mensch mit '
-            'verlaesslicher Tiefe -- jemand, dem andere vertrauen.\n\n'
-            'DEINE FRAGE: Wo nimmst du gerade Abkuerzungen, die dich langfristig '
+            'verlässlicher Tiefe -- jemand, dem andere vertrauen.\n\n'
+            'DEINE FRAGE: Wo nimmst du gerade Abkürzungen, die dich langfristig '
             'kosten? Diese Stelle ist deine Lektion.';
       case 14:
         return '$name, die Karma-Zahl 14 ist die Lektion der BALANCE ZWISCHEN '
-            'FREIHEIT UND VERANTWORTUNG. Klassisch heisst sie: "Du hast in '
-            'frueheren Zyklen Exzess gelebt -- jetzt lernst du das Mass."\n\n'
+            'FREIHEIT UND VERANTWORTUNG. Klassisch heißt sie: "Du hast in '
+            'früheren Zyklen Exzess gelebt -- jetzt lernst du das Mass."\n\n'
             'WAS DAS PRAKTISCH HEISST:\n'
-            '• Versuchungen sind in deinem Leben staerker als bei anderen -- '
-            'Suechte, Affaeren, finanzielle Risiken, Reizueberflutung.\n'
+            '• Versuchungen sind in deinem Leben stärker als bei anderen -- '
+            'Süchte, Affären, finanzielle Risiken, Reizüberflutung.\n'
             '• Wahre Freiheit entsteht in dieser Lektion durch SELBST-'
-            'DISZIPLIN, nicht durch Zuegellosigkeit.\n'
-            '• Achte auf deinen Koerper -- die 14 hinterlaesst gesundheitliche '
+            'DISZIPLIN, nicht durch Zügellosigkeit.\n'
+            '• Achte auf deinen Körper -- die 14 hinterlässt gesundheitliche '
             'Quittungen, wenn du sie ignorierst.\n\n'
             'DEINE FRAGE: Wo lebst du gerade ohne Mass -- und welcher Preis ist '
-            'dafuer faellig?';
+            'dafür fällig?';
       case 16:
         return '$name, die Karma-Zahl 16 ist die Lektion der EGO-DEMUTIGUNG. '
-            'Sie ist die intensivste der vier Karma-Zahlen: "Du hast in frueheren '
-            'Zyklen ueberhebliches Ego gelebt -- in diesem Leben wird das Ego '
+            'Sie ist die intensivste der vier Karma-Zahlen: "Du hast in früheren '
+            'Zyklen überhebliches Ego gelebt -- in diesem Leben wird das Ego '
             'gebrochen, damit etwas Wahreres entstehen kann."\n\n'
             'WAS DAS PRAKTISCH HEISST:\n'
-            '• Ploetzliche Brueche sind moeglich -- Karriere-Knicke, Beziehungs-'
+            '• Plötzliche Brüche sind möglich -- Karriere-Knicke, Beziehungs-'
             'Verluste, Image-Schaden. Sie sind keine Strafe, sondern Reinigung.\n'
-            '• Was du verloren hast, war oft Identifikation mit Aeusserem.\n'
+            '• Was du verloren hast, war oft Identifikation mit Äußerem.\n'
             '• Die 16 macht dich nicht klein -- sie macht dich echt. Wer das '
-            'aushaelt, wird tief weise.\n\n'
-            'DEINE FRAGE: Welcher Bruch fuehlte sich wie eine Katastrophe an -- '
-            'und was hat er dir freigeraeumt, das jetzt erst Platz haben darf?';
+            'aushält, wird tief weise.\n\n'
+            'DEINE FRAGE: Welcher Bruch fühlte sich wie eine Katastrophe an -- '
+            'und was hat er dir freigeräumt, das jetzt erst Platz haben darf?';
       case 19:
-        return '$name, die Karma-Zahl 19 ist die Lektion der WAHREN UNABHAENGIG-'
-            'KEIT. Klassisch: "Du hast in frueheren Zyklen Macht oder '
-            'Eigenstaendigkeit missbraucht -- in diesem Leben lernst du, allein '
-            'zu stehen, ohne ueber andere zu herrschen."\n\n'
+        return '$name, die Karma-Zahl 19 ist die Lektion der WAHREN UNABHÄNGIG-'
+            'KEIT. Klassisch: "Du hast in früheren Zyklen Macht oder '
+            'Eigenständigkeit missbraucht -- in diesem Leben lernst du, allein '
+            'zu stehen, ohne über andere zu herrschen."\n\n'
             'WAS DAS PRAKTISCH HEISST:\n'
-            '• Du wirst in Lebens-Situationen geworfen, in denen niemand fuer '
+            '• Du wirst in Lebens-Situationen geworfen, in denen niemand für '
             'dich entscheidet. Du musst selbst entscheiden.\n'
             '• Macht-Missbrauch (auch subtil: Kontrolle in Beziehungen) wird '
-            'sich rasch raechen.\n'
-            '• Wenn du echt eigenstaendig wirst -- frei von Anlehnung, aber '
-            'auch frei von Herrschsucht -- wirst du zum natuerlichen Anker '
-            'fuer andere.\n\n'
+            'sich rasch rächen.\n'
+            '• Wenn du echt eigenständig wirst -- frei von Anlehnung, aber '
+            'auch frei von Herrschsucht -- wirst du zum natürlichen Anker '
+            'für andere.\n\n'
             'DEINE FRAGE: Wo erlaubst du anderen, deine Entscheidungen zu '
             'treffen -- oder wo versuchst du, die Entscheidungen anderer zu '
             'kontrollieren?';

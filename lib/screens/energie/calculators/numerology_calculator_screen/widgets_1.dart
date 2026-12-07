@@ -85,7 +85,7 @@ extension _Widgets1 on _NumerologyCalculatorScreenState {
           _buildSystemToggle(),
           const SizedBox(height: 16),
           _buildSectionTitle(_chaldeanMode
-              ? 'CHALDAEISCH (ca. 4000 v. Chr.)'
+              ? 'CHALDÄISCH (ca. 4000 v. Chr.)'
               : 'PYTHAGORAEISCH'),
           const SizedBox(height: 16),
           _buildNumberCard(
@@ -150,7 +150,7 @@ extension _Widgets1 on _NumerologyCalculatorScreenState {
             calculation: _profile != null
                 ? NumerologyEngine.explainNameNumber(
                     _profile!.firstName, _profile!.lastName,
-                    vowelsOnly: false, label: 'Persoenlichkeitszahl')
+                    vowelsOnly: false, label: 'Persönlichkeitszahl')
                 : null,
           ),
           if (_chaldeanMode) ...[
@@ -312,12 +312,12 @@ extension _Widgets1 on _NumerologyCalculatorScreenState {
         children: [
           Expanded(
               child: _toggleButton(
-                  label: 'Pythagoraeisch',
+                  label: 'Pythagoreisch',
                   active: !_chaldeanMode,
                   onTap: () => setState(() => _chaldeanMode = false))),
           Expanded(
               child: _toggleButton(
-                  label: 'Chaldaeisch',
+                  label: 'Chaldäisch',
                   active: _chaldeanMode,
                   onTap: () => setState(() => _chaldeanMode = true))),
         ],
@@ -565,7 +565,7 @@ extension _Widgets1 on _NumerologyCalculatorScreenState {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          _buildSectionTitle('KOSMISCHES NETZ FUER LEBENSZAHL $lp'),
+          _buildSectionTitle('KOSMISCHES NETZ FÜR LEBENSZAHL $lp'),
           const SizedBox(height: 6),
           const Text(
             'Deine Lebenszahl resoniert mit folgenden Systemen.',
@@ -584,7 +584,7 @@ extension _Widgets1 on _NumerologyCalculatorScreenState {
           _kosmosCard(
             icon: Icons.translate_rounded,
             iconLabel: hebrew['symbol'] as String,
-            title: 'Hebraeischer Buchstabe · ${hebrew['letter']}',
+            title: 'Hebräischer Buchstabe · ${hebrew['letter']}',
             subtitle: 'Element: ${hebrew['element']} · ${hebrew['tarot']}',
             body: hebrew['description'] as String,
             accent: const Color(0xFF7C4DFF),
@@ -594,7 +594,7 @@ extension _Widgets1 on _NumerologyCalculatorScreenState {
             icon: Icons.style_rounded,
             iconLabel: tarot['roman'] as String,
             title: 'Tarot · ${tarot['card']}',
-            subtitle: 'Grosse Arkana',
+            subtitle: 'Große Arkana',
             body: tarot['description'] as String,
             accent: const Color(0xFFCE93D8),
           ),
@@ -612,7 +612,7 @@ extension _Widgets1 on _NumerologyCalculatorScreenState {
             icon: Icons.graphic_eq_rounded,
             iconLabel: '${freq.toInt()} Hz',
             title: 'Solfeggio-Frequenz',
-            subtitle: 'Resonanz-Hz fuer Lebenszahl $lp',
+            subtitle: 'Resonanz-Hz für Lebenszahl $lp',
             body: freqEffect,
             accent: const Color(0xFF80FFE0),
           ),
@@ -808,7 +808,7 @@ extension _Widgets1 on _NumerologyCalculatorScreenState {
       final dir = await getTemporaryDirectory();
       final safeName =
           _profile!.firstName.replaceAll(RegExp(r'[^A-Za-z0-9]'), '_');
-      final file = File('${dir.path}/seelenportraet_$safeName.pdf');
+      final file = File('${dir.path}/seelenporträt_$safeName.pdf');
       await file.writeAsBytes(bytes);
       await Share.shareXFiles(
         [XFile(file.path, mimeType: 'application/pdf')],
@@ -831,7 +831,7 @@ extension _Widgets1 on _NumerologyCalculatorScreenState {
         _expression == null ||
         _soul == null ||
         _personality == null) {
-      return _buildEmptyCard('Brueckenzahlen erscheinen nach Profil-Load.',
+      return _buildEmptyCard('Brückenzahlen erscheinen nach Profil-Load.',
           Icons.hourglass_empty_rounded);
     }
     final bridges = NumerologyEngine.calculateBridgeNumbers(

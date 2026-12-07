@@ -273,7 +273,7 @@ class _BirthChart360ScreenState extends State<BirthChart360Screen>
                       ? Icons.layers_clear_rounded
                       : Icons.layers_rounded,
                   color: _showTransits ? _gold : Colors.white70),
-              tooltip: _showTransits ? 'Transits aus' : 'Transits (heute)',
+              tooltip: _showTransits ? 'Nur Geburt zeigen' : 'Planeten von heute zeigen',
               onPressed: () {
                 HapticFeedback.selectionClick();
                 setState(() => _showTransits = !_showTransits);
@@ -693,8 +693,8 @@ class _BirthChart360ScreenState extends State<BirthChart360Screen>
             const SizedBox(height: 10),
             Text(
               _showTransits
-                  ? 'Innen: Geburts-Chart · Außen: Transits (heute)'
-                  : 'Tippe das Layers-Icon oben für Transit-Overlay',
+                  ? 'Innen: Geburt · Außen: Planeten von heute'
+                  : 'Tippe oben auf das Ebenen-Symbol, um die Planeten von heute zu sehen',
               style: const TextStyle(
                   color: Colors.white54,
                   fontSize: 10,

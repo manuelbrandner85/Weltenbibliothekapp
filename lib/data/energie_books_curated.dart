@@ -32,9 +32,9 @@ Es gibt Buecher, die du liest - und es gibt Buecher, die dich lesen. Tolles Werk
 
 Tolle macht eine einzige Behauptung, und er macht sie unermuedlich: Du bist nicht dein Verstand. Der Strom aus Gedanken, Erinnerungen, Sorgen, Plaenen, der dich Tag und Nacht beschallt - das bist nicht du. Du bist das stille Bewusstsein dahinter, das diesen Strom wahrnimmt. Und dieses Bewusstsein existiert nur in einem einzigen Moment: jetzt.
 
-Was so simpel klingt, ist die schwerste Diszplin der Welt. Probier es: Versuche, eine Minute lang nicht zu denken. Du wirst scheitern. Aber genau in diesem Scheitern erkennt der Leser die Tyrannei des Verstandes - jenen inneren Diktator, den Tolle ohne Umschweife den "Schmerzkoerper" nennt. Der Schmerzkoerper naehrt sich von Dramen, alten Wunden, ungeloesten Konflikten. Er ist nicht du. Aber er regiert dich, solange du seine Stimme fuer deine eigene haeltst.
+Was so simpel klingt, ist die schwerste Diszplin der Welt. Probier es: Versuche, eine Minute lang nicht zu denken. Du wirst scheitern. Aber genau in diesem Scheitern erkennt der Leser die Tyrannei des Verstandes - jenen inneren Diktator, den Tolle ohne Umschweife den "Schmerzkörper" nennt. Der Schmerzkoerper naehrt sich von Dramen, alten Wunden, ungeloesten Konflikten. Er ist nicht du. Aber er regiert dich, solange du seine Stimme fuer deine eigene haeltst.
 
-Nach diesem Buch wirst du dich bei Gedanken ertappen. Du wirst merken, wie oft du mental in der Vergangenheit ("haette ich nur...") oder Zukunft ("was wenn...") lebst, statt in dem einzigen Ort, an dem Leben tatsaechlich geschieht. Du wirst still beim Spuelen. Du wirst den Atem deines Kindes hoeren, statt es zu ermahnen. Du wirst aufhoeren, deine Partnerin durch die Brille alter Verletzungen zu sehen.
+Nach diesem Buch wirst du dich bei Gedanken ertappen. Du wirst merken, wie oft du mental in der Vergangenheit ("hätte ich nur...") oder Zukunft ("was wenn...") lebst, statt in dem einzigen Ort, an dem Leben tatsaechlich geschieht. Du wirst still beim Spuelen. Du wirst den Atem deines Kindes hoeren, statt es zu ermahnen. Du wirst aufhoeren, deine Partnerin durch die Brille alter Verletzungen zu sehen.
 
 Tolle ist kein Akademiker, kein Guru im klassischen Sinn. Er ist ein Mann, der mit dreissig auf einer Parkbank in London einen Zusammenbruch hatte, aus dem er als jemand anderer aufstand. Genau diese Bodenstaendigkeit macht das Buch so unentbehrlich: Es ist keine Theorie, es ist ein Reisebericht.
 
@@ -50,9 +50,9 @@ Tolle ist kein Akademiker, kein Guru im klassischen Sinn. Er ist ein Mann, der m
 
 ## 💬 3-5 Zitate die kleben bleiben
 
-> "Realisiere zutiefst, dass der gegenwaertige Moment alles ist, was du jemals hast." — _Kap. 2_
+> "Realisiere zutiefst, dass der gegenwärtige Moment alles ist, was du jemals hast." — _Kap. 2_
 
-> "Was immer du auch akzeptieren kannst, fuehrt dich in den Frieden." — _Kap. 8_
+> "Was immer du auch akzeptieren kannst, führt dich in den Frieden." — _Kap. 8_
 
 > "Du hast einen Verstand - du bist nicht der Verstand." — _Kap. 1_
 
@@ -103,7 +103,7 @@ Drei-Atem-Anker: Wann immer du an einer Tuerschwelle stehst (Wohnung verlassen, 
     world: 'energie',
     title: 'Autobiographie eines Yogi',
     description:
-        'Das Buch, das Steve Jobs jedem Trauergast schenken liess - eine Reise in die mystische Tiefe Indiens.',
+        'Das Buch, das Steve Jobs jedem Trauergast schenken ließ - eine Reise in die mystische Tiefe Indiens.',
     fullContent: '''# Autobiographie eines Yogi
 
 > _Das Buch, das Steve Jobs jedem Trauergast schenken liess - eine Reise in die mystische Tiefe Indiens._
@@ -134,11 +134,11 @@ Du wirst nach dem Lesen wissen: Die mystische Tradition ist nicht Aberglaube. Si
 
 ## 💬 3-5 Zitate die kleben bleiben
 
-> "Vergiss die Vergangenheit. Die vergangenen Leben aller Menschen sind dunkel von vielen Schaenden. Das menschliche Verhalten ist stets unsicher, bis der Mensch sich in Gott verankert." — _Kap. 12_
+> "Vergiss die Vergangenheit. Die vergangenen Leben aller Menschen sind dunkel von vielen Schänden. Das menschliche Verhalten ist stets unsicher, bis der Mensch sich in Gott verankert." — _Kap. 12_
 
-> "Lerne, die Eintoenigkeit der Vergaenglichkeit zu lieben." — _Sri Yukteswar_
+> "Lerne, die Eintönigkeit der Vergänglichkeit zu lieben." — _Sri Yukteswar_
 
-> "Das wahre Wunder ist nicht ueber dem Wasser zu gehen oder durch die Luft zu fliegen - das wahre Wunder ist, auf der Erde zu gehen." — _Sinngemaess, Kap. 30_
+> "Das wahre Wunder ist nicht über dem Wasser zu gehen oder durch die Luft zu fliegen - das wahre Wunder ist, auf der Erde zu gehen." — _Sinngemaess, Kap. 30_
 
 > "Selbsterkenntnis ist das einzige Heilmittel gegen die Krankheit der Unwissenheit." — _Kap. 14_
 
@@ -186,7 +186,7 @@ Bewusster Atem in der Wirbelsaeule: Setz dich aufrecht. Atme tief ein und stell 
   KnowledgeEntry(
     id: 'ene_book_003',
     world: 'energie',
-    title: 'Heile deinen Koerper',
+    title: 'Heile deinen Körper',
     description:
         'Jede Krankheit hat eine Botschaft - und jede Botschaft kennt ihr Heilmittel.',
     fullContent: '''# Heile deinen Koerper
@@ -201,7 +201,7 @@ Es ist klein, fast eine Broschuere - und doch hat es das Selbstverstaendnis von 
 
 Hays Grundthese ist radikal und einfach: Jedes koerperliche Leiden hat ein emotionales Korrelat. Verspannungen im Nacken - wer oder was sitzt dir im Nacken? Schmerzen im unteren Ruecken - welche finanziellen oder existenziellen Aengste belasten dich? Hautausschlag - was reizt dich, was kannst du nicht ausdruecken? Halsschmerzen - was traust du dich nicht zu sagen?
 
-Das Buch ist als Nachschlagewerk angelegt. Du blaetterst zu deinem Symptom und findest: das wahrscheinliche mentale Muster, die heilende Affirmation, eine kurze Erklaerung. Eintraege wie "Asthma: Erstickende Liebe. Das Gefuehl, nicht atmen zu duerfen fuer sich selbst" treffen oft mit erschreckender Praezision.
+Das Buch ist als Nachschlagewerk angelegt. Du blaetterst zu deinem Symptom und findest: das wahrscheinliche mentale Muster, die heilende Affirmation, eine kurze Erklaerung. Eintraege wie "Asthma: Erstickende Liebe. Das Gefühl, nicht atmen zu dürfen für sich selbst" treffen oft mit erschreckender Praezision.
 
 Doch das eigentliche Geschenk ist nicht die Liste. Es ist die Verschiebung der Perspektive: Dein Koerper ist nicht dein Feind, der dich verraet. Er ist dein vertrauteste Verbuendeter, der dir mitteilt, was deine Seele nicht in Worte fasst. Eine Migraene ist keine Strafe - sie ist ein Hilferuf eines Systems, das Pause braucht. Verdauungsbeschwerden sind keine Zufaelle - sie spiegeln, was du im Leben nicht verdauen kannst.
 
@@ -223,7 +223,7 @@ Nach dem Lesen schaust du anders auf jeden Schmerz, jede Erkaeltung, jede Spannu
 
 > "Jeder Gedanke, den du denkst, gestaltet deine Zukunft." — _Vorwort_
 
-> "Selbstkritik ist die schlimmste Krankheit ueberhaupt." — _Kap. 2_
+> "Selbstkritik ist die schlimmste Krankheit überhaupt." — _Kap. 2_
 
 > "Ich liebe und akzeptiere mich genau so, wie ich bin." — _Kern-Affirmation_
 
@@ -272,7 +272,7 @@ Spiegel-Affirmation: Steh morgens vor dem Badezimmerspiegel, schau dir tief in d
   KnowledgeEntry(
     id: 'ene_book_004',
     world: 'energie',
-    title: 'Das grosse Kristall-Handbuch',
+    title: 'Das große Kristall-Handbuch',
     description:
         'Steine sind keine Dekoration - sie sind die langsamste, stabilste Schwingung der Erde.',
     fullContent: '''# Das grosse Kristall-Handbuch
@@ -305,13 +305,13 @@ Nach dem Lesen wirst du Steine nicht mehr im Souvenir-Regal sehen. Du wirst vers
 
 ## 💬 3-5 Zitate die kleben bleiben
 
-> "Kristalle sind Geschenke der Erde - geboren aus Druck, Hitze und Zeit, die wir uns nicht vorstellen koennen." — _Einleitung_
+> "Kristalle sind Geschenke der Erde - geboren aus Druck, Hitze und Zeit, die wir uns nicht vorstellen können." — _Einleitung_
 
-> "Der Stein waehlt dich, nicht umgekehrt." — _Kap. 2_
+> "Der Stein wählt dich, nicht umgekehrt." — _Kap. 2_
 
-> "Sinngemaess: Wenn dein Verstand sagt 'das ist Unsinn' und deine Hand greift trotzdem zu - vertraue der Hand." — _Kap. 4_
+> "Sinngemäß: Wenn dein Verstand sagt 'das ist Unsinn' und deine Hand greift trotzdem zu - vertraue der Hand." — _Kap. 4_
 
-> "Reinige deine Steine wie du dich selbst reinigst - regelmaessig und mit Bewusstsein." — _Kap. 3_
+> "Reinige deine Steine wie du dich selbst reinigst - regelmäßig und mit Bewusstsein." — _Kap. 3_
 
 ## 🧘 Praxis-Impuls
 
@@ -358,7 +358,7 @@ Bergkristall-Anker: Besorge dir einen kleinen, klaren Bergkristall (5-10 Euro, j
     world: 'energie',
     title: 'Anatomie des Geistes',
     description:
-        'Sieben Energiezentren, drei Religionen, ein Koerper - die Landkarte deiner Kraft.',
+        'Sieben Energiezentren, drei Religionen, ein Körper - die Landkarte deiner Kraft.',
     fullContent: '''# Anatomie des Geistes
 
 > _Sieben Energiezentren, drei Religionen, ein Koerper - die Landkarte deiner Kraft._
@@ -393,13 +393,13 @@ Nach dem Lesen verstehst du dich selbst nicht mehr nur als Koerper mit Krankheit
 
 > "Du kannst niemanden lieben, dessen Schmerz du nicht ertragen kannst." — _Kap. 8_
 
-> "Spirituelle Reife bedeutet, Verantwortung fuer die Energie zu uebernehmen, die du in jeden Raum bringst." — _Sinngemaess Kap. 4_
+> "Spirituelle Reife bedeutet, Verantwortung für die Energie zu übernehmen, die du in jeden Raum bringst." — _Sinngemaess Kap. 4_
 
-> "Vergebung ist nicht etwas, das du jemandem schenkst - es ist etwas, das du dir selbst zurueckgibst." — _Kap. 7_
+> "Vergebung ist nicht etwas, das du jemandem schenkst - es ist etwas, das du dir selbst zurückgibst." — _Kap. 7_
 
 ## 🧘 Praxis-Impuls
 
-Chakren-Scan vor dem Schlafen: Lege dich flach hin. Beginne am Steissbein (1. Chakra) und wandere langsam nach oben. An jedem Energiezentrum halt drei Atemzuege inne. Frag dich: "Was fuehl ich hier - Enge oder Weite, Waerme oder Kaelte, Bewegung oder Starre?" Ohne Bewertung. Du kartierst dein eigenes Energiesystem. Nach drei Wochen kennst du deinen Innenraum besser als die meisten Aerzte ihren Koerper.
+Chakren-Scan vor dem Schlafen: Lege dich flach hin. Beginne am Steissbein (1. Chakra) und wandere langsam nach oben. An jedem Energiezentrum halt drei Atemzuege inne. Frag dich: "Was fühl ich hier - Enge oder Weite, Wärme oder Kälte, Bewegung oder Starre?" Ohne Bewertung. Du kartierst dein eigenes Energiesystem. Nach drei Wochen kennst du deinen Innenraum besser als die meisten Aerzte ihren Koerper.
 
 ## 🔗 Lies danach
 
@@ -476,7 +476,7 @@ Du wirst nach dem Lesen Gespraeche, Konflikte, Beziehungen mit anderen Augen seh
 
 > "Die Wahrheit braucht keine Verteidigung. Sie ist einfach da." — _Kap. 4_
 
-> "Sinngemaess: Ein Mensch bei der Schwingung Liebe gleicht Tausende unter Mut aus." — _Kap. 14_
+> "Sinngemäß: Ein Mensch bei der Schwingung Liebe gleicht Tausende unter Mut aus." — _Kap. 14_
 
 > "Macht zieht an, Kraft druckt." — _Kap. 1_
 
@@ -558,9 +558,9 @@ Weiss ist kein Guru. Er ist ein Arzt, der seine eigene Wirklichkeit korrigieren 
 
 ## 💬 3-5 Zitate die kleben bleiben
 
-> "Wir muessen unseren Bruedern beistehen. Wir muessen weisheitsvoll lieben." — _Botschaft der Meister, Kap. 9_
+> "Wir müssen unseren Brüdern beistehen. Wir müssen weisheitsvoll lieben." — _Botschaft der Meister, Kap. 9_
 
-> "Sinngemaess: Was du anderen antust, tust du dir selbst an - nicht aus Strafe, sondern aus Wahrheit." — _Kap. 11_
+> "Sinngemäß: Was du anderen antust, tust du dir selbst an - nicht aus Strafe, sondern aus Wahrheit." — _Kap. 11_
 
 > "Geduld und richtiger Zeitpunkt - alles kommt, wenn die Zeit reif ist." — _Botschaft der Meister, Kap. 7_
 
@@ -595,7 +595,7 @@ Wer-bist-du-Frage: Setz dich ruhig hin, schliess die Augen. Stell dir die Frage:
     ],
     createdAt: DateTime.now(),
     imageUrl: 'https://covers.openlibrary.org/b/isbn/0671657860-L.jpg',
-    author: 'Brian L. Weiss',
+    author: 'Brian L. Weiß',
     yearPublished: 1988,
     sourceUrl: null,
     viewCount: 0,
@@ -644,9 +644,9 @@ Nach dem Lesen wirst du Menschen anders begegnen. Du wirst spueren, was bisher u
 
 > "Das Energiefeld ist nicht etwas, das du hast - du bist es." — _Kap. 4_
 
-> "Sinngemaess: Heilung beginnt nicht bei der Behandlung, sondern bei der eigenen Erdung." — _Kap. 6_
+> "Sinngemäß: Heilung beginnt nicht bei der Behandlung, sondern bei der eigenen Erdung." — _Kap. 6_
 
-> "Jede Krankheit ist eine Mitteilung des hoeheren Selbst." — _Kap. 9_
+> "Jede Krankheit ist eine Mitteilung des höheren Selbst." — _Kap. 9_
 
 > "Wer heilen will, muss zuerst der Heilung in sich selbst Raum geben." — _Sinngemaess Kap. 12_
 
@@ -696,7 +696,7 @@ Aura-Spueren mit den Haenden: Halte deine Handflaechen 30 cm voreinander, die Fi
     world: 'energie',
     title: 'Der Tao des Pooh',
     description:
-        'Ein dicker, kleiner Baer erklärt eine 2500 Jahre alte Philosophie - und du verstehst sie endlich.',
+        'Ein dicker, kleiner Bär erklärt eine 2500 Jahre alte Philosophie - und du verstehst sie endlich.',
     fullContent: '''# Der Tao des Pooh
 
 > _Ein dicker, kleiner Baer erklärt eine 2500 Jahre alte Philosophie - und du verstehst sie endlich._
@@ -727,7 +727,7 @@ Nach dem Lesen wirst du dich bei Stress-Reaktionen ertappen und lachen muessen: 
 
 ## 💬 3-5 Zitate die kleben bleiben
 
-> "Pu hat einen sehr klugen Verstand: Er waere nur fast nie auf die Idee gekommen, ihn zu benutzen." — _Kap. 1_
+> "Pu hat einen sehr klugen Verstand: Er wäre nur fast nie auf die Idee gekommen, ihn zu benutzen." — _Kap. 1_
 
 > "Das Geheimnis ist, dass es kein Geheimnis gibt." — _Sinngemaess Kap. 5_
 
@@ -779,9 +779,9 @@ Ein-Tag-Pu: Waehle einen Tag (am besten Wochenende). Heute treffe ich keine forc
   KnowledgeEntry(
     id: 'ene_book_010',
     world: 'energie',
-    title: 'Gespraeche mit Gott',
+    title: 'Gespräche mit Gott',
     description:
-        'Ein wuetender Brief an Gott - und die Antwort, die in den haendischen Stift floss.',
+        'Ein wütender Brief an Gott - und die Antwort, die in den händischen Stift floss.',
     fullContent: '''# Gespraeche mit Gott (Conversations with God)
 
 > _Ein wuetender Brief an Gott - und die Antwort, die in den haendischen Stift floss._
@@ -812,11 +812,11 @@ Du wirst nach dem Lesen einige der zentralen Ideen, mit denen du aufgewachsen bi
 
 ## 💬 3-5 Zitate die kleben bleiben
 
-> "Das, woran du dich klammerst, kannst du nicht haben. Das, was du loslaesst, gehoert dir." — _Kap. 4_
+> "Das, woran du dich klammerst, kannst du nicht haben. Das, was du loslässt, gehört dir." — _Kap. 4_
 
 > "Du wirst nicht erleuchtet, indem du Bilder vom Licht sammelst, sondern indem du die Dunkelheit bewusst machst." — _Sinngemaess Kap. 6_
 
-> "Furcht ist die Energie, die zusammenzieht, schliesst, verbirgt. Liebe ist die Energie, die ausdehnt, oeffnet, offenbart." — _Kap. 5_
+> "Furcht ist die Energie, die zusammenzieht, schließt, verbirgt. Liebe ist die Energie, die ausdehnt, öffnet, offenbart." — _Kap. 5_
 
 > "Du bist nicht hier auf der Erde, um etwas zu werden - du bist hier, um zu entscheiden, was du bist." — _Kap. 2_
 
@@ -866,7 +866,7 @@ Frag-Schreib-Uebung: Setz dich abends mit einem Notizbuch hin. Schreib mit der H
     world: 'energie',
     title: 'Das Wissen ist im Atem',
     description:
-        'Atem ist nicht Mechanik der Lunge - er ist die Bruecke zwischen Geist und Materie.',
+        'Atem ist nicht Mechanik der Lunge - er ist die Brücke zwischen Geist und Materie.',
     fullContent: '''# Das Wissen ist im Atem
 
 > _Atem ist nicht Mechanik der Lunge - er ist die Bruecke zwischen Geist und Materie._
@@ -897,13 +897,13 @@ Grill ist nicht unumstritten - manche werfen ihm vor, eigene Wege als gesicherte
 
 ## 💬 3-5 Zitate die kleben bleiben
 
-> "Sinngemaess: Der Atem wird nicht durch Technik veredelt, sondern durch die Qualitaet der inneren Vorstellung." — _Kap. 3_
+> "Sinngemäß: Der Atem wird nicht durch Technik veredelt, sondern durch die Qualität der inneren Vorstellung." — _Kap. 3_
 
-> "Wer atmet, ohne wahrzunehmen, atmet nur die Haelfte." — _Sinngemaess Kap. 2_
+> "Wer atmet, ohne wahrzunehmen, atmet nur die Hälfte." — _Sinngemaess Kap. 2_
 
 > "Im Atem treffen sich Himmel und Erde im Menschen." — _Kap. 1_
 
-> "Die Atemruhe nach dem Ausatmen ist der hoechste Punkt der Schoepfung." — _Sinngemaess Kap. 6_
+> "Die Atemruhe nach dem Ausatmen ist der höchste Punkt der Schöpfung." — _Sinngemaess Kap. 6_
 
 ## 🧘 Praxis-Impuls
 
@@ -951,7 +951,7 @@ Wort-Atem-Uebung: Waehle ein Wort, das fuer dich Wert hat (Klarheit, Frieden, Mu
     world: 'energie',
     title: 'Das Tibetanische Totenbuch (Bardo Thödol)',
     description:
-        'Eine Anleitung fuer den letzten Atemzug - geschrieben fuer den, der hoeren wird, wenn er nichts mehr sieht.',
+        'Eine Anleitung für den letzten Atemzug - geschrieben für den, der hören wird, wenn er nichts mehr sieht.',
     fullContent: '''# Das Tibetanische Totenbuch (Bardo Thödol)
 
 > _Eine Anleitung fuer den letzten Atemzug - geschrieben fuer den, der hoeren wird, wenn er nichts mehr sieht._
@@ -960,7 +960,7 @@ Wort-Atem-Uebung: Waehle ein Wort, das fuer dich Wert hat (Klarheit, Frieden, Mu
 
 ## ✨ Warum dieses Buch dich oeffnet
 
-Das Tibetanische Totenbuch - im Tibetischen Bardo Thödol, "Befreiung durch Hoeren im Zwischenzustand" - ist eines der ehrfurchtgebietendsten Werke der Weltliteratur. Es wurde der Tradition nach von Padmasambhava im 8. Jahrhundert verfasst und in tibetischen Hoehlen versteckt, um Jahrhunderte spaeter wieder gefunden zu werden, wenn die Menschheit reif waere. Es ist im urspruenglichen Sinn ein Sterbeleitfaden: Der Text wird einem Sterbenden ueber 49 Tage hinweg laut vorgelesen - in dem Glauben, dass die Seele auch nach dem Tod hoeren kann, und die Anleitung sie sicher durch die Zwischenzustaende (Bardos) fuehrt.
+Das Tibetanische Totenbuch - im Tibetischen Bardo Thödol, "Befreiung durch Hören im Zwischenzustand" - ist eines der ehrfurchtgebietendsten Werke der Weltliteratur. Es wurde der Tradition nach von Padmasambhava im 8. Jahrhundert verfasst und in tibetischen Hoehlen versteckt, um Jahrhunderte spaeter wieder gefunden zu werden, wenn die Menschheit reif waere. Es ist im urspruenglichen Sinn ein Sterbeleitfaden: Der Text wird einem Sterbenden ueber 49 Tage hinweg laut vorgelesen - in dem Glauben, dass die Seele auch nach dem Tod hoeren kann, und die Anleitung sie sicher durch die Zwischenzustaende (Bardos) fuehrt.
 
 Doch das Buch ist viel mehr als nur Sterbebegleitung. Es ist eine der praezisesten Karten des Bewusstseins, die je entworfen wurden. Es beschreibt, was im Moment des Todes geschieht - das Erloeschen der Sinne, die Aufloesung der vier Elemente im Koerper, das Erscheinen klaren Lichts. Es beschreibt, was in den darauffolgenden Wochen kommt - die friedvollen und zornvollen Gottheiten, die in Wahrheit Projektionen des eigenen Geistes sind. Und es lehrt, wie man durch all diese Erscheinungen hindurch das ungeborene, klare Bewusstsein erkennt - und damit Befreiung erlangt.
 
@@ -968,7 +968,7 @@ Der westliche Zugang ist nicht einfach. Der Text ist dicht, voll mit tibetisch-b
 
 Wer das Buch ernsthaft liest (und die Empfehlung ist klar: in der kommentierten Uebersetzung von Sogyal Rinpoche oder Padmal Ranger), wird die eigene Beziehung zum Tod neu verhandeln. Und damit die Beziehung zum Leben.
 
-C.G. Jung schrieb darueber: "Seit dieses Buch zum ersten Mal vor mir lag, war es mein staendiger Begleiter, und ich verdanke ihm nicht nur viele anregende Ideen und Entdeckungen, sondern auch manchen wesentlichen Aufschluss." Das ist kein gewoehnliches Lob.
+C.G. Jung schrieb darueber: "Seit dieses Buch zum ersten Mal vor mir lag, war es mein ständiger Begleiter, und ich verdanke ihm nicht nur viele anregende Ideen und Entdeckungen, sondern auch manchen wesentlichen Aufschluss." Das ist kein gewoehnliches Lob.
 
 ## 🗝️ 5-7 Schluessel-Kapitel oder Lehren
 
@@ -982,13 +982,13 @@ C.G. Jung schrieb darueber: "Seit dieses Buch zum ersten Mal vor mir lag, war es
 
 ## 💬 3-5 Zitate die kleben bleiben
 
-> "Oh edler Sohn, hoere zu! Jetzt erlebst du das Strahlen des klaren Lichts der reinen Wirklichkeit. Erkenne es!" — _Chikai Bardo_
+> "Oh edler Sohn, höre zu! Jetzt erlebst du das Strahlen des klaren Lichts der reinen Wirklichkeit. Erkenne es!" — _Chikai Bardo_
 
-> "Sinngemaess: Was du jetzt im Sterben siehst, ist nichts anderes als der eigene Geist." — _Chönyi Bardo_
+> "Sinngemäß: Was du jetzt im Sterben siehst, ist nichts anderes als der eigene Geist." — _Chönyi Bardo_
 
-> "Tod und Wiedergeburt sind im Bewusstsein, nicht im Koerper." — _Sinngemaess, Sogyal-Kommentar_
+> "Tod und Wiedergeburt sind im Bewusstsein, nicht im Körper." — _Sinngemaess, Sogyal-Kommentar_
 
-> "Wer im Leben das eigene Sterben uebt, stirbt nicht im Tod." — _Tradition Padmasambhava_
+> "Wer im Leben das eigene Sterben übt, stirbt nicht im Tod." — _Tradition Padmasambhava_
 
 ## 🧘 Praxis-Impuls
 
@@ -1034,9 +1034,9 @@ Abendliches Sterben: Lege dich abends im Bett auf den Ruecken. Schließ die Auge
   KnowledgeEntry(
     id: 'ene_book_013',
     world: 'energie',
-    title: 'Spiritualitaet fuer den Alltag',
+    title: 'Spiritualität für den Alltag',
     description:
-        'Ein Benediktinermoench zeigt: Heiligkeit beginnt an der Spuelmaschine, nicht im Kloster.',
+        'Ein Benediktinermönch zeigt: Heiligkeit beginnt an der Spülmaschine, nicht im Kloster.',
     fullContent: '''# Spiritualitaet fuer den Alltag
 
 > _Ein Benediktinermoench zeigt: Heiligkeit beginnt an der Spuelmaschine, nicht im Kloster._
@@ -1067,13 +1067,13 @@ Du wirst nach dem Lesen christliche Spiritualitaet anders sehen - nicht als Vors
 
 ## 💬 3-5 Zitate die kleben bleiben
 
-> "Spiritualitaet ist keine Frage von Methoden, sondern von Haltungen." — _Vorwort_
+> "Spiritualität ist keine Frage von Methoden, sondern von Haltungen." — _Vorwort_
 
-> "Sinngemaess: Wer Gott nur im Aussergewoehnlichen sucht, wird ihn im Gewoehnlichen nicht finden." — _Kap. 3_
+> "Sinngemäß: Wer Gott nur im Außergewöhnlichen sucht, wird ihn im Gewöhnlichen nicht finden." — _Kap. 3_
 
 > "Vergebung ist nicht das Vergessen einer Tat - es ist das Loslassen des Grolls in mir." — _Kap. 7_
 
-> "Du musst dich nicht aendern, um geliebt zu werden - du wirst geliebt, damit du dich aendern kannst." — _Kap. 4_
+> "Du musst dich nicht ändern, um geliebt zu werden - du wirst geliebt, damit du dich ändern kannst." — _Kap. 4_
 
 ## 🧘 Praxis-Impuls
 
@@ -1105,7 +1105,7 @@ Die-eine-Taetigkeit-Uebung: Waehle eine taegliche Routinetaetigkeit, die du norm
     ],
     createdAt: DateTime.now(),
     imageUrl: 'https://covers.openlibrary.org/b/isbn/3451285061-L.jpg',
-    author: 'Anselm Gruen',
+    author: 'Anselm Grün',
     yearPublished: 1998,
     sourceUrl: null,
     viewCount: 0,
@@ -1152,7 +1152,7 @@ Nach dem Lesen wirst du in einer mondhellen Nacht anders nach oben schauen. Du w
 
 ## 💬 3-5 Zitate die kleben bleiben
 
-> "Sinngemaess: Der Mond zeigt, dass alles Leben in Phasen verlaeuft - und dass auch das Verschwinden Teil der Fuelle ist." — _Vorwort_
+> "Sinngemäß: Der Mond zeigt, dass alles Leben in Phasen verläuft - und dass auch das Verschwinden Teil der Fülle ist." — _Vorwort_
 
 > "Wo der Mond entwertet wurde, wurde immer auch die Frau entwertet." — _Sinngemaess Kap. 6_
 
@@ -1239,9 +1239,9 @@ Nach dem Lesen verstehst du dich als ein System aus sieben Schichten - und du we
 
 > "Die Chakren sind nicht etwas, das du hast - sie sind das, was du bist." — _Einleitung_
 
-> "Sinngemaess: Ein gesundes Chakra-System ist nicht durchgaengig offen - es ist regulierbar." — _Kap. 2_
+> "Sinngemäß: Ein gesundes Chakra-System ist nicht durchgängig offen - es ist regulierbar." — _Kap. 2_
 
-> "Die Wurzel ist nicht das spirituell Niederste - sie ist die Voraussetzung jeder Hoehe." — _Kap. 4_
+> "Die Wurzel ist nicht das spirituell Niederste - sie ist die Voraussetzung jeder Höhe." — _Kap. 4_
 
 > "Was du an dir verleugnest, blockiert das entsprechende Energiezentrum." — _Sinngemaess Kap. 9_
 

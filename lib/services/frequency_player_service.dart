@@ -293,7 +293,7 @@ class FrequencyPlayerService {
       285.0: '285 Hz - Zell-Regeneration',
       396.0: '396 Hz - Befreiung von Schuld & Angst',
       417.0: '417 Hz - Veränderung & Transformation',
-      528.0: '528 Hz - DNA-Reparatur & Liebe',
+      528.0: '528 Hz - Ton der Liebe',
       639.0: '639 Hz - Beziehungen & Harmonie',
       741.0: '741 Hz - Erwachen & Intuition',
       852.0: '852 Hz - Spirituelle Ordnung',

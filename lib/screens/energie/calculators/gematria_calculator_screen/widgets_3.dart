@@ -527,7 +527,7 @@ extension _Widgets3 on _GematriaCalculatorScreenState {
       if (kIsWeb) {
         // Web: nur Hinweis, share_plus + path_provider sind dort eingeschraenkt
         messenger.showSnackBar(const SnackBar(
-          content: Text('Bild-Export ist nur in der Mobile-App verfuegbar'),
+          content: Text('Bild-Export ist nur in der Mobile-App verfügbar'),
         ));
         return;
       }
@@ -537,7 +537,7 @@ extension _Widgets3 on _GematriaCalculatorScreenState {
       await Share.shareXFiles(
         [XFile(file.path, mimeType: 'image/png')],
         text:
-            'Meine Gematria-Werte (Hebraeisch $_hebrewFullName / Latein $_latinFullName) -- Weltenbibliothek',
+            'Meine Gematria-Werte (Hebräisch $_hebrewFullName / Latein $_latinFullName) -- Weltenbibliothek',
       );
     } catch (e) {
       if (kDebugMode) debugPrint('Gematria-Export-Fehler: $e');

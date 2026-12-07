@@ -45,7 +45,7 @@ class _MyCrystalsScreenState extends State<MyCrystalsScreen> {
         setState(() => _loading = false);
         return;
       }
-      final names = (jsonDecode(raw) as List).cast<String>();
+      final names = savedCrystalNames(jsonDecode(raw) as List);
       final list = crystalLibrary.where((c) => names.contains(c.name)).toList();
       if (!mounted) return;
       setState(() {
@@ -61,7 +61,7 @@ class _MyCrystalsScreenState extends State<MyCrystalsScreen> {
     final prefs = await SharedPreferences.getInstance();
     final raw = prefs.getString(_kStorageKey);
     if (raw == null) return;
-    final names = (jsonDecode(raw) as List).cast<String>();
+    final names = savedCrystalNames(jsonDecode(raw) as List);
     names.remove(c.name);
     await prefs.setString(_kStorageKey, jsonEncode(names));
     _load();
@@ -133,7 +133,7 @@ class _MyCrystalsScreenState extends State<MyCrystalsScreen> {
               'Noch keine Kristalle gespeichert.\n\n'
               'Tippe auf das Lesezeichen-Symbol\n'
               'in einem Kristall-Ritual, um ihn zu deiner\n'
-              'Sammlung hinzuzufuegen.',
+              'Sammlung hinzuzufügen.',
               textAlign: TextAlign.center,
               style:
                   TextStyle(color: Colors.white60, fontSize: 14, height: 1.55)),

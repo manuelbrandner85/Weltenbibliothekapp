@@ -431,8 +431,8 @@ class NumerologyEngine {
 
   /// Wichtige Quellen-Notiz fuer UI.
   static const String chaldeanSystemInfo =
-      'Das Chaldaeische System (ca. 4000 v.Chr., Babylonien) gilt als '
-      'das aeltere System. Es basiert auf Klangschwingungen statt '
+      'Das Chaldäische System (ca. 4000 v.Chr., Babylonien) gilt als '
+      'das ältere System. Es basiert auf Klangschwingungen statt '
       'alphabetischer Reihenfolge. Die 9 wird als heilig betrachtet und '
       'keinem Buchstaben zugeordnet.';
 
@@ -500,15 +500,15 @@ class NumerologyEngine {
     int currentSoul,
   ) {
     if (birthExp == currentExp && birthSoul == currentSoul) {
-      return 'Deine Schwingung ist unveraendert geblieben - du lebst auch '
-          'mit dem neuen Namen deine urspruengliche Mission.';
+      return 'Deine Schwingung ist unverändert geblieben - du lebst auch '
+          'mit dem neuen Namen deine ursprüngliche Mission.';
     }
     if (birthExp == currentExp) {
       return 'Die Hauptschwingung deines Namens ist erhalten - nur die '
           'innere Sehnsucht (Seele) hat sich verschoben.';
     }
     if (birthSoul == currentSoul) {
-      return 'Deine Seele schwingt unveraendert, aber deine aeussere '
+      return 'Deine Seele schwingt unverändert, aber deine äußere '
           'Ausdrucksform hat eine neue Resonanz angenommen.';
     }
     final delta = (birthExp - currentExp).abs();
@@ -517,8 +517,8 @@ class NumerologyEngine {
           'Geburtsschwingung. Du bist gewachsen, ohne dich zu verlieren.';
     }
     if (delta >= 5) {
-      return 'Eine grosse Schwingungsverschiebung - der neue Name oeffnet '
-          'voellig neue Energiebereiche. Tiefe Transformation.';
+      return 'Eine große Schwingungsverschiebung - der neue Name öffnet '
+          'völlig neue Energiebereiche. Tiefe Transformation.';
     }
     return 'Mittlere Verschiebung - der neue Name bringt frische Themen '
         'in dein Leben, ohne deine Wurzeln zu kappen.';
@@ -538,12 +538,12 @@ class NumerologyEngine {
   ) {
     return [
       _buildBridge('Lebenszahl', lifePath, 'Ausdruckszahl', expression),
-      _buildBridge('Seelenzahl', soul, 'Persoenlichkeitszahl', personality),
+      _buildBridge('Seelenzahl', soul, 'Persönlichkeitszahl', personality),
       _buildBridge('Lebenszahl', lifePath, 'Seelenzahl', soul),
       _buildBridge(
         'Ausdruckszahl',
         expression,
-        'Persoenlichkeitszahl',
+        'Persönlichkeitszahl',
         personality,
       ),
     ];
@@ -569,25 +569,25 @@ class NumerologyEngine {
   static String _getBridgeInterpretation(int bridge) {
     switch (bridge) {
       case 0:
-        return 'Perfekte Harmonie zwischen diesen Aspekten - sie verstaerken sich gegenseitig.';
+        return 'Perfekte Harmonie zwischen diesen Aspekten - sie verstärken sich gegenseitig.';
       case 1:
         return 'Mehr Eigeninitiative und Selbstvertrauen verbindet diese Energien.';
       case 2:
-        return 'Diplomatisches Feingefuehl und Kooperation schliessen die Bruecke.';
+        return 'Diplomatisches Feingefühl und Kooperation schließen die Brücke.';
       case 3:
-        return 'Kreativer Selbstausdruck und Kommunikation sind der Schluessel.';
+        return 'Kreativer Selbstausdruck und Kommunikation sind der Schlüssel.';
       case 4:
         return 'Praktische Disziplin und Struktur bauen die Verbindung.';
       case 5:
-        return 'Flexibilitaet und Offenheit fuer Veraenderung heilen die Luecke.';
+        return 'Flexibilität und Offenheit für Veränderung heilen die Lücke.';
       case 6:
-        return 'Mehr Verantwortung und liebevolle Fuersorge harmonisieren.';
+        return 'Mehr Verantwortung und liebevolle Fürsorge harmonisieren.';
       case 7:
-        return 'Meditation, Stille und innere Einkehr ueberbruecken die Differenz.';
+        return 'Meditation, Stille und innere Einkehr überbrücken die Differenz.';
       case 8:
-        return 'Materielles Engagement und Fuehrungskraft verbinden die Kraefte.';
+        return 'Materielles Engagement und Führungskraft verbinden die Kräfte.';
       default:
-        return 'Aussergewoehnliche Spanne - braucht bewusste Integration.';
+        return 'Außergewöhnliche Spanne - braucht bewusste Integration.';
     }
   }
 
@@ -618,15 +618,15 @@ class NumerologyEngine {
     });
 
     final missingInterpretations = <int, String>{
-      1: 'Karmische Lektion: Selbstvertrauen und Unabhaengigkeit entwickeln.',
-      2: 'Karmische Lektion: Geduld, Kooperation und Feingefuehl lernen.',
+      1: 'Karmische Lektion: Selbstvertrauen und Unabhängigkeit entwickeln.',
+      2: 'Karmische Lektion: Geduld, Kooperation und Feingefühl lernen.',
       3: 'Karmische Lektion: Kreativen Selbstausdruck und Freude kultivieren.',
-      4: 'Karmische Lektion: Disziplin, Ordnung und Durchhaltevermoegen aufbauen.',
-      5: 'Karmische Lektion: Anpassungsfaehigkeit und Freiheit zulassen.',
-      6: 'Karmische Lektion: Verantwortung und bedingungslose Liebe ueben.',
+      4: 'Karmische Lektion: Disziplin, Ordnung und Durchhaltevermögen aufbauen.',
+      5: 'Karmische Lektion: Anpassungsfähigkeit und Freiheit zulassen.',
+      6: 'Karmische Lektion: Verantwortung und bedingungslose Liebe üben.',
       7: 'Karmische Lektion: Vertrauen in Intuition und spirituelle Tiefe.',
       8: 'Karmische Lektion: Materiellen Erfolg und Macht annehmen.',
-      9: 'Karmische Lektion: Mitgefuehl, Loslassen und Universalitaet.',
+      9: 'Karmische Lektion: Mitgefühl, Loslassen und Universalität.',
     };
 
     return {
@@ -659,7 +659,7 @@ class NumerologyEngine {
   static String getCompatibilityDescription(int a, int b) {
     return _compatibilityDescriptions[_pairKey(a, b)] ??
         'Eine einzigartige Konstellation - betrachte beide Energien als '
-            'Ergaenzung statt als Gegensatz.';
+            'Ergänzung statt als Gegensatz.';
   }
 
   static const Map<String, int> _compatibilityMatrix = {
@@ -712,89 +712,89 @@ class NumerologyEngine {
 
   static const Map<String, String> _compatibilityDescriptions = {
     '1-1':
-        'Zwei Pioniere - feurig und ambitioniert. Beide wollen fuehren, das kann Reibung erzeugen, aber auch enorme Power.',
+        'Zwei Pioniere - feurig und ambitioniert. Beide wollen führen, das kann Reibung erzeugen, aber auch enorme Power.',
     '1-2':
-        'Pionier trifft Diplomat. Die 1 fuehrt, die 2 unterstuetzt sanft. Funktioniert wenn beide ihre Rollen ehren.',
+        'Pionier trifft Diplomat. Die 1 führt, die 2 unterstützt sanft. Funktioniert wenn beide ihre Rollen ehren.',
     '1-3':
-        'Pionier + Kuenstler. Sehr inspirierend und kreativ. Beide lieben Aufmerksamkeit, koennen sich gegenseitig bestaerken.',
+        'Pionier + Künstler. Sehr inspirierend und kreativ. Beide lieben Aufmerksamkeit, können sich gegenseitig bestärken.',
     '1-4':
         'Pionier + Baumeister. Tempo trifft Geduld. Herausfordernd, aber die 4 erdet die 1, wenn beide nachgeben.',
     '1-5':
         'Eine elektrische, aufregende Verbindung! Beide lieben Freiheit und Abenteuer. Pionier (1) und Freigeist (5) inspirieren sich gegenseitig.',
     '1-6':
-        'Pionier + Naehrender. Die 6 fordert Familienzeit, die 1 will durchstarten - Kompromisse noetig.',
+        'Pionier + Nährender. Die 6 fordert Familienzeit, die 1 will durchstarten - Kompromisse nötig.',
     '1-7':
-        'Pionier + Mystiker. Komplementaer: 7 bringt Tiefe, 1 bringt Aktion. Brauchen Verstaendnis fuer beide Welten.',
+        'Pionier + Mystiker. Komplementär: 7 bringt Tiefe, 1 bringt Aktion. Brauchen Verständnis für beide Welten.',
     '1-8':
         'Zwei Alphas auf demselben Feld. Machtkampf vorprogrammiert, sofern keine klare Rollenverteilung.',
     '1-9':
-        'Pionier + Humanist. 9 zaehmt 1, 1 mobilisiert 9. Sehr fruchtbar wenn beide ihre Egos zuegeln.',
+        'Pionier + Humanist. 9 zähmt 1, 1 mobilisiert 9. Sehr fruchtbar wenn beide ihre Egos zügeln.',
     '2-2':
-        'Doppelte Harmonie - sanft, liebevoll, einfuehlsam. Risiko: Entscheidungsschwaeche.',
+        'Doppelte Harmonie - sanft, liebevoll, einfühlsam. Risiko: Entscheidungsschwäche.',
     '2-3':
-        'Harmonisch und kreativ. 3 bringt Leichtigkeit, 2 bringt Tiefe. Schoene Balance.',
+        'Harmonisch und kreativ. 3 bringt Leichtigkeit, 2 bringt Tiefe. Schöne Balance.',
     '2-4':
-        'Sehr stabile Verbindung. 2 sorgt fuer Frieden, 4 fuer Struktur. Klassisches Erfolgsteam.',
+        'Sehr stabile Verbindung. 2 sorgt für Frieden, 4 für Struktur. Klassisches Erfolgsteam.',
     '2-5':
-        'Schwierig: 2 will Sicherheit, 5 will Freiheit. Nur bei viel Reife tragfaehig.',
+        'Schwierig: 2 will Sicherheit, 5 will Freiheit. Nur bei viel Reife tragfähig.',
     '2-6':
-        'Top-Match. Beide werte-orientiert, fuersorglich und partnerschaftlich. Sehr nahrhaft.',
+        'Top-Match. Beide werte-orientiert, fürsorglich und partnerschaftlich. Sehr nahrhaft.',
     '2-7':
-        'Subtil und tief. 7 braucht Rueckzug, 2 sehnt sich nach Naehe - kann ungleich wirken.',
+        'Subtil und tief. 7 braucht Rückzug, 2 sehnt sich nach Nähe - kann ungleich wirken.',
     '2-8':
-        'Klassisches Klassikerpaar: 8 fuehrt, 2 unterstuetzt. Funktioniert wenn 8 die 2 wertschaetzt.',
+        'Klassisches Klassikerpaar: 8 führt, 2 unterstützt. Funktioniert wenn 8 die 2 wertschätzt.',
     '2-9':
-        'Beide humanitaer veranlagt, gemeinsame Mission moeglich. Sehr warm.',
+        'Beide humanitär veranlagt, gemeinsame Mission möglich. Sehr warm.',
     '3-3':
-        'Doppelte Kreativitaet - viel Spass, aber auch viel Drama. Beide brauchen Buehne.',
+        'Doppelte Kreativität - viel Spaß, aber auch viel Drama. Beide brauchen Bühne.',
     '3-4':
-        'Herausfordernd: 3 liebt Spontanitaet, 4 will Planung. Kann sich aber wunderbar ergaenzen.',
+        'Herausfordernd: 3 liebt Spontanität, 4 will Planung. Kann sich aber wunderbar ergänzen.',
     '3-5':
-        'Lebhaft, freiheitsliebend, abenteuerlustig. Sehr inspirierend, kann fluechtig sein.',
+        'Lebhaft, freiheitsliebend, abenteuerlustig. Sehr inspirierend, kann flüchtig sein.',
     '3-6':
-        'Warmes Kuenstler-Paar. 6 erdet die 3, 3 bringt Lebendigkeit in das 6er-Heim.',
+        'Warmes Künstler-Paar. 6 erdet die 3, 3 bringt Lebendigkeit in das 6er-Heim.',
     '3-7':
-        'Kuenstler + Mystiker. Tief und kreativ - aber 7 braucht mehr Ruhe als 3 verstehen kann.',
+        'Künstler + Mystiker. Tief und kreativ - aber 7 braucht mehr Ruhe als 3 verstehen kann.',
     '3-8':
-        'Aussen vs. Innen: 8 will Erfolg, 3 will Ausdruck. Kann sich ergaenzen, oft kontaer.',
+        'Außen vs. Innen: 8 will Erfolg, 3 will Ausdruck. Kann sich ergänzen, oft kontaer.',
     '3-9':
         'Beide kreativ und expressiv, mit Tiefe. Sehr inspirierend und farbig.',
     '4-4': 'Stabil, vorhersehbar, sicher. Risiko: zu wenig Funken, Routine.',
     '4-5':
-        'Herausforderndste Kombi: Stabilitaet trifft Freiheit. Grosses Wachstumspotenzial bei Kompromissbereitschaft.',
+        'Herausforderndste Kombi: Stabilität trifft Freiheit. Großes Wachstumspotenzial bei Kompromissbereitschaft.',
     '4-6':
         'Solide Familien-Verbindung. Beide bauen, beide tragen Verantwortung.',
     '4-7':
-        'Strukturiert + introspektiv. Funktioniert leise, beide schaetzen Tiefe.',
+        'Strukturiert + introspektiv. Funktioniert leise, beide schätzen Tiefe.',
     '4-8':
         'Power-Duo: Disziplin + Erfolg. Sehr kraftvolle Verbindung, sehr ergebnisorientiert.',
     '4-9':
-        'Pragmatiker + Idealist. 9 sieht das grosse Ganze, 4 die Details - braucht Geduld.',
+        'Pragmatiker + Idealist. 9 sieht das große Ganze, 4 die Details - braucht Geduld.',
     '5-5':
-        'Doppelte Freiheit, dauerhafte Abwechslung. Schwer fuer Bindung, leicht fuer Erlebnisse.',
+        'Doppelte Freiheit, dauerhafte Abwechslung. Schwer für Bindung, leicht für Erlebnisse.',
     '5-6':
-        'Freigeist + Familienseele. Zugkraefte in entgegengesetzte Richtungen.',
-    '5-7': 'Beide unabhaengig und tief, geben sich Raum - sehr respektvoll.',
+        'Freigeist + Familienseele. Zugkräfte in entgegengesetzte Richtungen.',
+    '5-7': 'Beide unabhängig und tief, geben sich Raum - sehr respektvoll.',
     '5-8':
-        'Ehrgeiz + Freiheit. 8 will Stabilitaet im Erfolg, 5 will offene Tueren.',
+        'Ehrgeiz + Freiheit. 8 will Stabilität im Erfolg, 5 will offene Tueren.',
     '5-9':
-        'Universell und abenteuerlustig - beide wollen die Welt sehen und veraendern.',
-    '6-6': 'Warmes, fuersorgliches Paar. Familienzentriert, harmonisch.',
+        'Universell und abenteuerlustig - beide wollen die Welt sehen und verändern.',
+    '6-6': 'Warmes, fürsorgliches Paar. Familienzentriert, harmonisch.',
     '6-7':
-        'Naehrer + Denker. 7 zieht sich zurueck, 6 will Naehe - sanfte Reibung.',
+        'Nährer + Denker. 7 zieht sich zurück, 6 will Nähe - sanfte Reibung.',
     '6-8': 'Solide, fokussiert - 6 schafft das Zuhause, 8 schafft den Erfolg.',
     '6-9':
         'Bedingungslose Liebe meets universelle Liebe - sehr selten und kostbar.',
     '7-7': 'Tiefe, philosophische Verbindung. Beide brauchen viel Allein-Zeit.',
     '7-8':
-        'Innenwelt + Aussenwelt - selten an einem Strang, aber komplementaer wenn ja.',
+        'Innenwelt + Aussenwelt - selten an einem Strang, aber komplementär wenn ja.',
     '7-9': 'Mystiker + Humanist. Tief, weise, oft spirituell ausgerichtet.',
     '8-8':
-        'Doppelte Power - oft Geschaeftspartner und Liebhaber zugleich. Klare Spielregeln noetig.',
+        'Doppelte Power - oft Geschäftspartner und Liebhaber zugleich. Klare Spielregeln nötig.',
     '8-9':
-        'Ehrgeiz + Mitgefuehl. 9 erdet das Materielle der 8 im Sinn fuer das Hoehere.',
+        'Ehrgeiz + Mitgefühl. 9 erdet das Materielle der 8 im Sinn für das Höhere.',
     '9-9':
-        'Doppelter Idealismus - kann sich gegenseitig hochziehen oder gemeinsam erschoepfen.',
+        'Doppelter Idealismus - kann sich gegenseitig hochziehen oder gemeinsam erschöpfen.',
   };
 
   /// Gewichteter Gesamt-Score fuer Synastrie:
@@ -888,25 +888,25 @@ class NumerologyEngine {
   static String getAddressNumberMeaning(int number) {
     switch (number) {
       case 1:
-        return 'Haus der Unabhaengigkeit - foerdert Eigenstaendigkeit und neue Anfaenge.';
+        return 'Haus der Unabhängigkeit - fördert Eigenständigkeit und neue Anfänge.';
       case 2:
-        return 'Haus der Partnerschaft - ideal fuer Paare und harmonisches Zusammenleben.';
+        return 'Haus der Partnerschaft - ideal für Paare und harmonisches Zusammenleben.';
       case 3:
-        return 'Haus der Kreativitaet - inspiriert kuenstlerischen Ausdruck und Geselligkeit.';
+        return 'Haus der Kreativität - inspiriert künstlerischen Ausdruck und Geselligkeit.';
       case 4:
-        return 'Haus der Stabilitaet - foerdert harte Arbeit, Ordnung und Sicherheit.';
+        return 'Haus der Stabilität - fördert harte Arbeit, Ordnung und Sicherheit.';
       case 5:
-        return 'Haus der Veraenderung - dynamisch, aufregend, ideal fuer Freigeister.';
+        return 'Haus der Veränderung - dynamisch, aufregend, ideal für Freigeister.';
       case 6:
-        return 'Haus der Familie - warm, naehrend, perfekt fuer Familien.';
+        return 'Haus der Familie - warm, nährend, perfekt für Familien.';
       case 7:
-        return 'Haus der Stille - ideal fuer Denker, Meditierende und Suchende.';
+        return 'Haus der Stille - ideal für Denker, Meditierende und Suchende.';
       case 8:
-        return 'Haus des Wohlstands - foerdert finanziellen Erfolg und Ambitionen.';
+        return 'Haus des Wohlstands - fördert finanziellen Erfolg und Ambitionen.';
       case 9:
-        return 'Haus der Vollendung - humanitaer, weltoffen, spirituell.';
+        return 'Haus der Vollendung - humanitär, weltoffen, spirituell.';
       default:
-        return 'Keine Ziffern erkannt - bitte Adresse pruefen.';
+        return 'Keine Ziffern erkannt - bitte Adresse prüfen.';
     }
   }
 
@@ -918,7 +918,7 @@ class NumerologyEngine {
   static String getDailyEnergyText(int personalDay, {DateTime? seed}) {
     final variants = _dailyEnergyTexts[personalDay] ??
         const [
-          'Heute traegt deine einzigartige Schwingung. Hoere auf dein Inneres.',
+          'Heute trägt deine einzigartige Schwingung. Höre auf dein Inneres.',
         ];
     if (variants.isEmpty) return '';
     final date = seed ?? DateTime.now();
@@ -930,17 +930,17 @@ class NumerologyEngine {
     1: [
       'Heute strahlt Pionierenergie! Starte etwas Neues.',
       'Tag der Initiative - geh voran!',
-      'Die 1 ruft: Sei mutig und eigenstaendig!',
+      'Die 1 ruft: Sei mutig und eigenständig!',
     ],
     2: [
       'Harmonie-Tag: Pflege deine Beziehungen.',
-      'Diplomatie und Feingefuehl sind heute deine Staerken.',
-      'Die 2 fluestert: Hoere zu und vermittle.',
+      'Diplomatie und Feingefühl sind heute deine Stärken.',
+      'Die 2 flüstert: Höre zu und vermittle.',
     ],
     3: [
-      'Kreativitaets-Explosion! Druecke dich aus.',
+      'Kreativitäts-Explosion! Drücke dich aus.',
       'Freude und Ausdruck stehen heute im Fokus.',
-      'Die 3 singt: Erschaffe etwas Schoenes!',
+      'Die 3 singt: Erschaffe etwas Schönes!',
     ],
     4: [
       'Strukturtag: Ordne und organisiere.',
@@ -948,28 +948,28 @@ class NumerologyEngine {
       'Die 4 spricht: Baue solide Fundamente.',
     ],
     5: [
-      'Abenteuer-Tag! Sei offen fuer Neues.',
-      'Veraenderung liegt in der Luft - umarme sie!',
+      'Abenteuer-Tag! Sei offen für Neues.',
+      'Veränderung liegt in der Luft - umarme sie!',
       'Die 5 ruft: Brich aus der Routine aus!',
     ],
     6: [
       'Familien- und Liebestag.',
-      'Fuersorge und Verantwortung tragen heute Fruechte.',
-      'Die 6 waermt: Gib und empfange Liebe.',
+      'Fürsorge und Verantwortung tragen heute Früchte.',
+      'Die 6 wärmt: Gib und empfange Liebe.',
     ],
     7: [
       'Tag der inneren Einkehr und Analyse.',
       'Meditation und Stille bringen heute Klarheit.',
-      'Die 7 schweigt: Hoere nach innen.',
+      'Die 7 schweigt: Höre nach innen.',
     ],
     8: [
-      'Manifestations-Tag! Denke gross.',
+      'Manifestations-Tag! Denke groß.',
       'Materieller Fokus bringt heute Ergebnisse.',
       'Die 8 manifestiert: Dein Erfolg wartet.',
     ],
     9: [
       'Tag des Loslassens und der Vollendung.',
-      'Mitgefuehl und Dienst am Naechsten erfuellen heute.',
+      'Mitgefühl und Dienst am Nächsten erfüllen heute.',
       'Die 9 vollendet: Lass los, was nicht mehr dient.',
     ],
   };

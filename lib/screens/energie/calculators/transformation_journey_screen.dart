@@ -1,11 +1,11 @@
-// 🦋 TRANSFORMATION-TRACKER · 5-Dimensions Daily Check-In + Streaks
+// 🦋 TRANSFORMATION-TRACKER · 5-Dimensions Daily Check-In + in Folges
 //
 // Tägliche Selbst-Bewertung auf 5 Dimensionen (jeweils 1-10 Slider):
 // • Körper · Geist · Seele · Beziehungen · Berufung
 //
 // Charts:
 // • 30-Tage Line-Chart pro Dimension (kombiniert)
-// • Streak-Counter (aufeinanderfolgende Check-In-Tage)
+// • in Folge-Counter (aufeinanderfolgende Check-In-Tage)
 // • Korrelations-Hinweise (z.B. "Körper ↑ → Geist ↑")
 // • Gesamt-Score-Trend (Ø aller 5)
 //
@@ -137,7 +137,7 @@ class _TransformationJourneyScreenState
     if (!mounted) return;
     setState(() {});
     ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-      content: Text('🦋 Check-In gespeichert · Streak $_streak'),
+      content: Text('🦋 Eintrag gespeichert · $_streak Tage in Folge'),
       backgroundColor: _primary,
     ));
   }
@@ -277,7 +277,7 @@ class _TransformationJourneyScreenState
         : _snaps.first.values.values.fold<int>(0, (s2, v) => s2 + v) /
             _dims.length;
     return Row(children: [
-      _statBox('🔥 $s', 'Tag${s == 1 ? "" : "e"} Streak', _primary),
+      _statBox('🔥 $s', 'Tag${s == 1 ? "" : "e"} in Folge', _primary),
       const SizedBox(width: 8),
       _statBox('📊 $t', 'Check-Ins gesamt', _accent),
       const SizedBox(width: 8),

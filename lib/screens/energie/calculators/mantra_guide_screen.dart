@@ -116,15 +116,15 @@ class _IntroTab extends StatelessWidget {
           'Ein Mantra ist ein heiliger Klang. Du wiederholst ihn -- gesprochen, '
           'leise gedacht oder im Rhythmus deines Atems. Die Wiederholung beruhigt '
           'den Geist und legt eine Spur in dein Bewusstsein.\n\nKein Glauben '
-          'noetig -- du kannst es einfach probieren und spueren wie es wirkt.',
+          'nötig -- du kannst es einfach probieren und spueren wie es wirkt.',
     ),
     (
       icon: Icons.gps_fixed_rounded,
-      title: 'Wofuer brauche ich das?',
+      title: 'Wofür brauche ich das?',
       body: 'Mantras sind wie Werkzeuge:\n\n'
-          '• Bei Stress -- statt zu gruebeln, hast du ein Anker-Wort.\n'
-          '• Bei Schlafproblemen -- der Atem-Rhythmus fuehrt dich runter.\n'
-          '• Vor schweren Gespraechen -- du sammelst dich.\n'
+          '• Bei Stress -- statt zu grübeln, hast du ein Anker-Wort.\n'
+          '• Bei Schlafproblemen -- der Atem-Rhythmus führt dich runter.\n'
+          '• Vor schweren Gesprächen -- du sammelst dich.\n'
           '• Bei Selbstkritik -- du brichst die Schleife.\n\n'
           'Du musst kein "spiritueller Mensch" sein. Es funktioniert auch '
           'wenn du es nur als Atem-Anker nutzt.',
@@ -134,12 +134,12 @@ class _IntroTab extends StatelessWidget {
       title: 'Wie oft? Wie lange?',
       body:
           'Klassisch: 108 Wiederholungen (eine Mala). Das sind ca. 3-7 min.\n\n'
-          'Fuer Anfaenger:\n'
+          'Für Anfänger:\n'
           '• 9 Wiederholungen: Mini-Atempause (30 sec)\n'
           '• 27 Wiederholungen: Kurze Praxis (1-2 min)\n'
           '• 54 Wiederholungen: Mittel (3-4 min)\n'
           '• 108 Wiederholungen: Volle Mala (5-7 min)\n\n'
-          'Konsistenz schlaegt Laenge. Lieber jeden Tag 9x als einmal pro '
+          'Konsistenz schlägt Länge. Lieber jeden Tag 9x als einmal pro '
           'Woche 108x.',
     ),
     (
@@ -149,7 +149,7 @@ class _IntroTab extends StatelessWidget {
           'Wichtiger:\n'
           '• Klar und langsam -- nicht hetzen.\n'
           '• Im Atem-Rhythmus -- eine Wiederholung = ein Atemzyklus.\n'
-          '• Erst laut probieren, dann fluestern, dann nur denken.\n\n'
+          '• Erst laut probieren, dann flüstern, dann nur denken.\n\n'
           'Du musst kein Sanskrit-Profi sein. Die Wirkung kommt vom '
           'bewussten Wiederholen, nicht von der perfekten Phonetik.',
     ),
@@ -161,13 +161,13 @@ class _IntroTab extends StatelessWidget {
       padding: const EdgeInsets.fromLTRB(20, 16, 20, 24),
       children: [
         const SizedBox(height: 8),
-        const Text('Erst lesen -- dann ueben.',
+        const Text('Erst lesen -- dann üben.',
             style: TextStyle(
                 color: Colors.white,
                 fontSize: 22,
                 fontWeight: FontWeight.w900)),
         const SizedBox(height: 4),
-        const Text('4 kurze Karten erklaeren das Wichtigste.',
+        const Text('4 kurze Karten erklären das Wichtigste.',
             style: TextStyle(color: Colors.white60, fontSize: 13)),
         const SizedBox(height: 18),
         ..._cards.map((c) => Padding(
@@ -191,7 +191,7 @@ class _IntroTab extends StatelessWidget {
                 Icon(Icons.tips_and_updates_rounded,
                     color: Color(0xFFC9A84C), size: 18),
                 SizedBox(width: 8),
-                Text('Tipp fuer den Anfang',
+                Text('Tipp für den Anfang',
                     style: TextStyle(
                         color: Color(0xFFC9A84C),
                         fontSize: 13,
@@ -201,8 +201,8 @@ class _IntroTab extends StatelessWidget {
               SizedBox(height: 6),
               Text(
                   'Starte mit OM oder So Ham. Beide sind einfach, brauchen '
-                  'keine Sanskrit-Kenntnisse, und du kannst sie ueberall '
-                  'ueben -- im Bus, vorm Einschlafen, beim Spazieren.',
+                  'keine Sanskrit-Kenntnisse, und du kannst sie überall '
+                  'üben -- im Bus, vorm Einschlafen, beim Spazieren.',
                   style: TextStyle(
                       color: Colors.white, fontSize: 13, height: 1.5)),
             ],
@@ -282,7 +282,7 @@ class _EffectsTabState extends State<_EffectsTab> {
     return ListView(
       padding: const EdgeInsets.fromLTRB(20, 16, 20, 24),
       children: [
-        const Text('Wirkung waehlen:',
+        const Text('Wirkung wählen:',
             style: TextStyle(
                 color: Colors.white,
                 fontSize: 13,
@@ -357,7 +357,7 @@ class _SituationsTabState extends State<_SituationsTab> {
     return ListView(
       padding: const EdgeInsets.fromLTRB(20, 16, 20, 24),
       children: [
-        const Text('Waehle deine aktuelle Situation:',
+        const Text('Wähle deine aktuelle Situation:',
             style: TextStyle(
                 color: Colors.white,
                 fontSize: 14,
@@ -497,7 +497,7 @@ class _JourneyTabState extends State<_JourneyTab> {
               const Text(
                   'Sanfter Einstieg in die Mantra-Praxis. Jeden Tag ein '
                   'Mantra + ein Fokus. Steigerung von 9 auf 108 Wiederholungen '
-                  'ueber 3 Wochen.',
+                  'über 3 Wochen.',
                   style: TextStyle(
                       color: Colors.white, fontSize: 12.5, height: 1.45)),
               const SizedBox(height: 8),
@@ -663,7 +663,7 @@ class _JournalTabState extends State<_JournalTab> {
             const Padding(
               padding: EdgeInsets.symmetric(vertical: 30),
               child: Center(
-                  child: Text('Noch keine Eintraege.',
+                  child: Text('Noch keine Einträge.',
                       style: TextStyle(color: Colors.white38))),
             )
           else
@@ -779,7 +779,7 @@ class _JournalTabState extends State<_JournalTab> {
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Text('Neuer Journal-Eintrag',
+                const Text('Neuer Eintrag',
                     style: TextStyle(
                         color: Colors.white,
                         fontSize: 16,

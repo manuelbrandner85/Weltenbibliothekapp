@@ -146,7 +146,7 @@ const List<_MeditationData> _kMeditations = [
   ),
   _MeditationData(
     id: 'body_scan',
-    title: 'Body Scan',
+    title: 'Körperreise',
     subtitle: 'Reise durch deinen Körper',
     durationMin: 20,
     category: 'Anfänger',
@@ -242,13 +242,13 @@ const List<_MeditationData> _kMeditations = [
     color: Color(0xFF26A69A),
     icon: Icons.visibility,
     description:
-        'Nutze die Kraft deiner Vorstellungskraft zur inneren Heilung und Manifestation.',
-    benefits: ['Kreativität', 'Manifestation', 'Innere Heilung'],
+        'Nutze die Kraft deiner Vorstellungskraft für innere Ruhe und deine Ziele.',
+    benefits: ['Kreativität', 'Manifestation', 'Innere Ruhe'],
     breathPattern: '4-4-8',
     steps: [
       'Lege dich hin oder sitze bequem. Schließe die Augen.',
       'Atme dreimal tief durch. Entspanne jeden Muskel.',
-      'Visualisiere einen heilenden goldenen Lichtstrahl von oben.',
+      'Visualisiere einen goldenen Lichtstrahl von oben.',
       'Das Licht füllt deinen Körper von Kopf bis Fuß.',
       'Stelle dir vor, wie Blockaden als graue Wolken ausatmen.',
       'Visualisiere dich in deinem Herzens-Ort — einem sicheren inneren Raum.',
@@ -308,8 +308,8 @@ const List<_MeditationData> _kMeditations = [
     color: Color(0xFF42A5F5),
     icon: Icons.air,
     description:
-        'Aktiviere dein Immunsystem und steigere deine Energie durch kontrollierte Hyperventilation.',
-    benefits: ['Energie', 'Immunsystem', 'Mentale Stärke'],
+        'Schnelles, tiefes Atmen und Atempausen. Nicht bei Schwangerschaft, Epilepsie oder Herzproblemen.',
+    benefits: ['Energie', 'Wachheit', 'Mentale Stärke'],
     breathPattern: '0-0-0',
     steps: [
       'Lege dich auf den Rücken. Atme entspannt.',
@@ -323,24 +323,24 @@ const List<_MeditationData> _kMeditations = [
   ),
   _MeditationData(
     id: 'healing',
-    title: 'Heilungs-Meditation',
-    subtitle: 'Selbstheilungskräfte aktivieren',
+    title: 'Licht-Meditation',
+    subtitle: 'Licht und Wärme spüren',
     durationMin: 25,
     category: 'Heilung',
     color: Color(0xFF81C784),
     icon: Icons.healing,
     description:
-        'Aktiviere die natürlichen Selbstheilungskräfte deines Körpers durch heilendes Licht.',
-    benefits: ['Selbstheilung', 'Schmerzlinderung', 'Regeneration'],
+        'Stell dir warmes Licht in deinem Körper vor. Die Übung entspannt, sie ersetzt keine Behandlung.',
+    benefits: ['Entspannung', 'Wärme', 'Erholung'],
     breathPattern: '4-4-8',
     steps: [
       'Lege dich bequem hin. Atme dreimal tief ein.',
       'Stelle dir ein strahlendes goldgrünes Licht über dir vor.',
-      'Beim Einatmen: Dieses Heilungslicht fließt in deinen Körper.',
-      'Richte das Licht zu einem Bereich der Heilung bedarf.',
+      'Beim Einatmen: Dieses Licht fließt in deinen Körper.',
+      'Lenke das Licht dorthin, wo es dir guttut.',
       'Stelle dir vor, wie jede Zelle von diesem Licht durchdrungen wird.',
-      'Sprich innerlich: Mein Körper weiß, wie er heilt. Ich gebe die Erlaubnis.',
-      'Bleibe 15 Minuten in diesem Heilungsraum. Danke dem Licht.',
+      'Sprich innerlich: Ich darf mich ausruhen.',
+      'Bleibe 15 Minuten in diesem Licht. Danke dem Licht.',
     ],
   ),
   _MeditationData(
@@ -1596,7 +1596,7 @@ class _CreatePersonalSheetState extends State<_CreatePersonalSheet> {
               controller: _intentionCtrl,
               style: const TextStyle(color: Colors.white),
               decoration: InputDecoration(
-                labelText: 'Intention (optional)',
+                labelText: 'Absicht (freiwillig)',
                 labelStyle: const TextStyle(color: Colors.white54),
                 hintText: 'z.B. "Ich finde Frieden und Klarheit"',
                 hintStyle: const TextStyle(color: Colors.white24),
@@ -1818,7 +1818,7 @@ class _StatsBanner extends StatelessWidget {
           _StatItem(value: '$weekCount', label: 'Diese Woche'),
           Container(
               height: 40, width: 1, color: Colors.white.withValues(alpha: 0.3)),
-          _StatItem(value: '$streak 🔥', label: 'Streak'),
+          _StatItem(value: '$streak 🔥', label: 'Tage in Folge'),
         ],
       ),
     );
@@ -2142,7 +2142,7 @@ class _MeditationSessionScreenState extends State<_MeditationSessionScreen>
                               builder: (_) => WBAlertDialog(
                                 backgroundColor: const Color(0xFF19151D),
                                 title: const Text(
-                                  'Session beenden?',
+                                  'Meditation beenden?',
                                   style: TextStyle(color: Colors.white),
                                 ),
                                 content: const Text(
@@ -2395,7 +2395,7 @@ class _CompletionDialog extends StatelessWidget {
             ),
             const SizedBox(height: 20),
             const Text(
-              'Session abgeschlossen! 🙏',
+              'Meditation abgeschlossen. 🙏',
               style: TextStyle(
                 color: Colors.white,
                 fontSize: 20,

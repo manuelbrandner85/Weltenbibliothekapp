@@ -11,7 +11,7 @@ final List<KnowledgeEntry> ursprungBooksCurated = [
   KnowledgeEntry(
     id: 'urs_book_001',
     world: 'ursprung',
-    title: 'Schwarzer Hirsch erzaehlt',
+    title: 'Schwarzer Hirsch erzählt',
     description:
         'Die Vision eines Lakota-Medizinmanns - heilige Geometrie des Heiligen Reifes.',
     fullContent: '''
@@ -97,7 +97,7 @@ Das Buch ist eine Niederschrift durch den weissen Dichter Neihardt - kein Wort v
     world: 'ursprung',
     title: 'Anastasia - Die klingenden Zedern Russlands',
     description:
-        'Eine Eremitin in der sibirischen Taiga lehrt einen Geschaeftsmann die Sprache der Pflanzen.',
+        'Eine Eremitin in der sibirischen Taiga lehrt einen Geschäftsmann die Sprache der Pflanzen.',
     fullContent: '''
 # Anastasia - Die klingenden Zedern Russlands
 
@@ -109,7 +109,7 @@ Das Buch ist eine Niederschrift durch den weissen Dichter Neihardt - kein Wort v
 
 Du kennst das Gefuehl: der Wald ruft, aber du weisst nicht, wie man hineingeht. Megre, ein nuechterner Flussschiffer auf der Ob in Sibirien, geht hinein - und trifft Anastasia. Sie lebt nackt im Wald, sie isst, was die Erde gibt, sie spricht mit Baeren und Wind. Du wirst spueren, wie sich dein Brustkorb beim Lesen weitet. Etwas in dir erinnert sich.
 
-Anastasias zentrale Erkenntnis ist verblueffend einfach: jede Pflanze, die du selbst pflanzt und der du nahekommst, lernt DICH kennen. Sie speichert deine Schwingung. Wenn du sie spaeter isst, kennt sie deinen Koerper besser als jedes Labor. Sie liefert genau die Substanzen, die du brauchst. Du bist keine Maschine, die "Naehrstoffe" braucht - du bist ein Wesen, das in Beziehung gedeiht. Das gilt fuer die Tomate auf deinem Balkon ebenso wie fuer die Zeder im sibirischen Wald.
+Anastasias zentrale Erkenntnis ist verblueffend einfach: jede Pflanze, die du selbst pflanzt und der du nahekommst, lernt DICH kennen. Sie speichert deine Schwingung. Wenn du sie spaeter isst, kennt sie deinen Koerper besser als jedes Labor. Sie liefert genau die Substanzen, die du brauchst. Du bist keine Maschine, die "Nährstoffe" braucht - du bist ein Wesen, das in Beziehung gedeiht. Das gilt fuer die Tomate auf deinem Balkon ebenso wie fuer die Zeder im sibirischen Wald.
 
 Du wirst entdecken: Anastasias Lehre vom "Familienlandsitz" - ein Hektar Land, auf dem du, deine Familie, deine Baeume, deine Saatgut-Erinnerung leben. Kein Eigentum im Sinne von Besitz, sondern Eigentum im Sinne von Verantwortung. Hier wurzelt eine ganze Bewegung in Osteuropa (heute ueber 400 oekologische Doerfer).
 
@@ -130,7 +130,7 @@ Megre ist kein eleganter Schriftsteller. Er ist ein praktischer Mann, der etwas 
 
 > "Was du selbst gepflanzt hast, kennt dich besser als jeder Arzt." - _Kapitel 9: Die Heilung_
 
-> "Die klingende Zeder gibt ihr Licht, wenn sie weiss, dass es bei einem guten Menschen ankommt." - _Kapitel 4_
+> "Die klingende Zeder gibt ihr Licht, wenn sie weiß, dass es bei einem guten Menschen ankommt." - _Kapitel 4_
 
 > "Der Mensch ist nicht arm, weil er nichts hat - er ist arm, weil er nichts gibt." - _Kapitel 12_
 
@@ -181,7 +181,7 @@ Anastasia ist umstritten. Die Russisch-Orthodoxe Kirche hat das Werk als Sekte e
     world: 'ursprung',
     title: 'Kosmos',
     description:
-        'Ein Astronom schenkt dir den Sternenhimmel zurueck - poetisch und exakt zugleich.',
+        'Ein Astronom schenkt dir den Sternenhimmel zurück - poetisch und exakt zugleich.',
     fullContent: '''
 # Kosmos
 
@@ -263,7 +263,7 @@ Eine klare Nacht. Geh raus. Such EINEN Stern und sage laut: "Du bist 50 Lichtjah
     world: 'ursprung',
     title: 'Becoming Animal',
     description:
-        'Ein Philosoph denkt mit dem Koerper - und entdeckt, dass die Erde durch ihn spricht.',
+        'Ein Philosoph denkt mit dem Körper - und entdeckt, dass die Erde durch ihn spricht.',
     fullContent: '''
 # Becoming Animal
 
@@ -296,11 +296,11 @@ Du wirst dieses Buch langsam lesen. Vielleicht ein Kapitel pro Woche. Es will ge
 
 ## Zitate
 
-> "Eine Welt zu bewohnen heisst, von ihr bewohnt zu werden." - _Kap. House_
+> "Eine Welt zu bewohnen heißt, von ihr bewohnt zu werden." - _Kap. House_
 
 > "Wir nehmen nicht die Welt wahr - wir nehmen MIT der Welt wahr." - _Kap. Shadow_
 
-> "Mein Koerper ist eine Versammlung von Sinnen, die der Welt zugehoert, lange bevor sie mir gehoert." - _Kap. Depth_
+> "Mein Körper ist eine Versammlung von Sinnen, die der Welt zugehört, lange bevor sie mir gehört." - _Kap. Depth_
 
 ## Erdung im Alltag
 
@@ -318,14 +318,14 @@ Setz dich draussen 10 Minuten ohne Telefon. Beobachte EIN Objekt - ein Blatt, ei
 - **Bestes Setting**: draussen, jedes Kapitel im Wald
 - **Verfuegbar als**: Print, eBook (Original Englisch, Uebersetzungen rar)
 ''',
-    category: 'Tiefenoekologie',
+    category: 'Tiefenökologie',
     type: 'book',
     tags: [
-      'Phaenomenologie',
+      'Phänomenologie',
       'Tiere',
-      'Koerper',
+      'Körper',
       'Wahrnehmung',
-      'Oekologie',
+      'Ökologie',
       'Abram'
     ],
     createdAt: DateTime.now(),
@@ -346,7 +346,7 @@ Setz dich draussen 10 Minuten ohne Telefon. Beobachte EIN Objekt - ein Blatt, ei
     world: 'ursprung',
     title: 'The Spell of the Sensuous',
     description:
-        'Wie die Schrift uns von der lebendigen Welt trennte - und wie wir zurueckfinden.',
+        'Wie die Schrift uns von der lebendigen Welt trennte - und wie wir zurückfinden.',
     fullContent: '''
 # The Spell of the Sensuous
 
@@ -360,13 +360,13 @@ Dies ist Abrams erstes grosses Werk - und es war eine Bombe. Es zeigte, dass die
 
 Du wirst auf einer Reise mitgenommen, die deine Sicht auf Sprache fuer immer veraendert. Vor dem Alphabet enthielten Schriftzeichen noch Bilder von der Welt - aegyptische Hieroglyphen zeigten Voegel, Wasser, Sonne. Du sahst beim Lesen die Welt. Das phonetische Alphabet aber loeste die Buchstaben von allen Welt-Bezuegen ab. Ein "A" zeigt nichts mehr. Es symbolisiert nur noch einen Laut, der vom menschlichen Mund kommt.
 
-Damit, so Abram, begann eine Schliessung: die Bedeutung wanderte aus der Welt heraus in die menschliche Sprache hinein. Plotzlich war "Sinn" etwas, was Menschen MACHTEN, nicht etwas, was die Welt SAGTE. Voegel hoerten auf zu sprechen. Steine wurden tot. Der Wind verlor seine Stimme. Wir wurden allein im Universum - und nannten das "Aufklaerung".
+Damit, so Abram, begann eine Schliessung: die Bedeutung wanderte aus der Welt heraus in die menschliche Sprache hinein. Plotzlich war "Sinn" etwas, was Menschen MACHTEN, nicht etwas, was die Welt SAGTE. Voegel hoerten auf zu sprechen. Steine wurden tot. Der Wind verlor seine Stimme. Wir wurden allein im Universum - und nannten das "Aufklärung".
 
 Abram studierte mit indigenen Heilern in Bali, Nepal und Nordamerika. Er beobachtete: in oralen Kulturen "spricht" die Landschaft. Jeder Fels hat einen Namen, eine Geschichte, eine Stimme. Die Wahrnehmung ist DURCHLAESSIG. Bei uns ist sie versiegelt - durch die innere Stimme, die staendig liest, denkt, schreibt.
 
 Aber - und das ist die Hoffnung - die alphabetische Magie kann auch umgekehrt genutzt werden. Wenn du SCHREIBST, was du wirklich gesehen, gerochen, gespuert hast, kann die Schrift wieder zur Bruecke werden. Poesie ist Abrams Antwort. Phaenomenologische Beschreibung. Das Buch selbst ist Beweis: es ist alphabetische Schrift, die dich zurueck in die sinnliche Welt fuehrt.
 
-Fuer URSPRUNG ist dies ein Schluesseltext, weil er erklaert, WARUM wir uns von der Erde getrennt FUEHLEN, obwohl wir physisch auf ihr stehen. Es ist nicht "Suende" oder "Materialismus" - es ist die Art, wie wir gelernt haben, mit Buchstaben zu denken.
+Fuer URSPRUNG ist dies ein Schluesseltext, weil er erklaert, WARUM wir uns von der Erde getrennt FUEHLEN, obwohl wir physisch auf ihr stehen. Es ist nicht "Sünde" oder "Materialismus" - es ist die Art, wie wir gelernt haben, mit Buchstaben zu denken.
 
 ## 6 Schluessel-Lehren
 
@@ -379,9 +379,9 @@ Fuer URSPRUNG ist dies ein Schluesseltext, weil er erklaert, WARUM wir uns von d
 
 ## Zitate
 
-> "Wir koennen nicht von der Erde getrennt sein - wir sind die Erde, die sich selbst denkt." - _Kap. 7_
+> "Wir können nicht von der Erde getrennt sein - wir sind die Erde, die sich selbst denkt." - _Kap. 7_
 
-> "Das Alphabet war die erste virtuelle Realitaet." - _Kap. 4_
+> "Das Alphabet war die erste virtuelle Realität." - _Kap. 4_
 
 > "Die Luft ist nicht Leere - sie ist die unsichtbare Grundlage aller Wahrnehmung." - _Kap. 8_
 
@@ -401,10 +401,10 @@ Lies einen Tag lang nichts. Kein Telefon, kein Buch, keine Schilder bewusst lese
 - **Bestes Setting**: Schreibtisch mit Notizbuch, draussen Pausen
 - **Verfuegbar als**: Print, eBook
 ''',
-    category: 'Tiefenoekologie',
+    category: 'Tiefenökologie',
     type: 'book',
     tags: [
-      'Phaenomenologie',
+      'Phänomenologie',
       'Schrift',
       'Wahrnehmung',
       'Animismus',
@@ -429,7 +429,7 @@ Lies einen Tag lang nichts. Kein Telefon, kein Buch, keine Schilder bewusst lese
     world: 'ursprung',
     title: 'Sand Talk',
     description:
-        'Ein Aboriginal-Akademiker erklaert die Welt - indem er sie in den Sand zeichnet.',
+        'Ein Aboriginal-Akademiker erklärt die Welt - indem er sie in den Sand zeichnet.',
     fullContent: '''
 # Sand Talk
 
@@ -439,7 +439,7 @@ Lies einen Tag lang nichts. Kein Telefon, kein Buch, keine Schilder bewusst lese
 
 ## Warum dieses Buch dich zur Erde zurueckbringt
 
-Du oeffnest dieses Buch und triffst eine Stimme, die du noch nie gehoert hast. Tyson Yunkaporta gehoert zum Apalech-Clan in Far North Queensland. Er ist akademisch geschult, hat in Cambridge gelehrt - und er denkt in BILDERN, nicht in Definitionen. Wenn er etwas erklaeren will, zeichnet er es in den Sand. Das ist keine Folklore. Das ist seine Methode: "Sandzeichnung als Software fuer Beziehungsdenken."
+Du oeffnest dieses Buch und triffst eine Stimme, die du noch nie gehoert hast. Tyson Yunkaporta gehoert zum Apalech-Clan in Far North Queensland. Er ist akademisch geschult, hat in Cambridge gelehrt - und er denkt in BILDERN, nicht in Definitionen. Wenn er etwas erklaeren will, zeichnet er es in den Sand. Das ist keine Folklore. Das ist seine Methode: "Sandzeichnung als Software für Beziehungsdenken."
 
 Du lernst das, was er "yarning" nennt - eine Form des Gespraechs, in der man sich aufeinander einlaesst, ohne zu erobern. In westlichen Diskussionen geht es darum, Argumente zu gewinnen. In yarning geht es darum, gemeinsam ein Muster zu erkennen, das groesser ist als jeder Einzelne. Yunkaporta nimmt dich mit in dieses andere Denken - und du wirst plotzlich verstehen, warum westliche Debatten so oft zu nichts fuehren.
 
@@ -461,7 +461,7 @@ Fuer URSPRUNG ist Yunkaporta unverzichtbar, weil er Aboriginal-Denken NICHT als 
 
 ## Zitate
 
-> "Wir sind nicht arme Cousins der Aufgeklaerten - wir sind die Erinnerung der Welt." - _Kap. 1_
+> "Wir sind nicht arme Cousins der Aufgeklärten - wir sind die Erinnerung der Welt." - _Kap. 1_
 
 > "Country tells you what to do, if you can hear." - _Kap. 5_
 
@@ -545,11 +545,11 @@ Wenn du dieses Buch durchhast, weisst du, wer dein Garten ist. Du gruesst die Bi
 
 ## Zitate
 
-> "Die Pflanzen sind die aeltesten Lehrer - sie warten geduldig auf unsere Erinnerung." - _Kap. 1_
+> "Die Pflanzen sind die ältesten Lehrer - sie warten geduldig auf unsere Erinnerung." - _Kap. 1_
 
 > "Eine Sprache, die alles zu 'es' macht, hat die Welt schon halb verloren." - _Kap. Learning the Grammar of Animacy_
 
-> "Wenn wir den Erdbeeren danken, danken wir der Strategie ihrer Schoepfung." - _Kap. The Gift of Strawberries_
+> "Wenn wir den Erdbeeren danken, danken wir der Strategie ihrer Schöpfung." - _Kap. The Gift of Strawberries_
 
 ## Erdung im Alltag
 
@@ -572,7 +572,7 @@ Such diese Woche EINE Pflanze in deiner Umgebung. Lern ihren botanischen UND ihr
     tags: [
       'Potawatomi',
       'Botanik',
-      'Reziprozitaet',
+      'Reziprozität',
       'Drei-Schwestern',
       'Pflanzen',
       'Kimmerer'
@@ -595,7 +595,7 @@ Such diese Woche EINE Pflanze in deiner Umgebung. Lern ihren botanischen UND ihr
     world: 'ursprung',
     title: 'Die Hopi - Erben aus der Steinzeit',
     description:
-        'Die Schoepfungsgeschichten der Hopi - aufgezeichnet von 30 Aeltesten ueber drei Jahre.',
+        'Die Schöpfungsgeschichten der Hopi - aufgezeichnet von 30 Ältesten über drei Jahre.',
     fullContent: '''
 # Die Hopi - Erben aus der Steinzeit
 
@@ -609,11 +609,11 @@ Im Suedwesten der USA, auf drei Hochplateaus in Arizona, leben die Hopi seit min
 
 Frank Waters arbeitete von 1959 bis 1962 mit 30 Hopi-Aeltesten zusammen. Er sass mit ihnen in den Kivas - den unterirdischen Zeremonialraeumen. Was er aufzeichnete, ist nicht "Folklore" - es ist die offizielle Schoepfungsgeschichte der Hopi, von ihnen selbst freigegeben, weil sie spuerten: die Welt muss jetzt hoeren.
 
-Du wirst staunen ueber das System: Die Hopi sprechen von vier vorausgegangenen Welten, die jeweils durch menschliche Hybris und Trennung von Spider Woman (der Schoepferin) zerstoert wurden. Die erste durch Feuer. Die zweite durch Eis. Die dritte durch Wasser (Sintflut!). Wir leben jetzt in der vierten - die durch ihre eigene Komplexitaet zerfaellt. Die fuenfte beginnt mit denen, die "den Weg zurueck in den Kiva finden" - das heisst, in die Demut.
+Du wirst staunen ueber das System: Die Hopi sprechen von vier vorausgegangenen Welten, die jeweils durch menschliche Hybris und Trennung von Spider Woman (der Schoepferin) zerstoert wurden. Die erste durch Feuer. Die zweite durch Eis. Die dritte durch Wasser (Sintflut!). Wir leben jetzt in der vierten - die durch ihre eigene Komplexitaet zerfaellt. Die fuenfte beginnt mit denen, die "den Weg zurück in den Kiva finden" - das heisst, in die Demut.
 
 Du wirst kosmische Geographie lernen, die dich erschuettert: jeder Mesa-Vorsprung, jeder heilige Berg, jede Quelle hat einen Namen, eine Funktion, eine Geschichte. Die Welt der Hopi ist nicht ein Ort, an dem sie leben - sie ist eine Landkarte des Bewusstseins. Wenn du auf dem Three Mesa stehst, stehst du im Zentrum.
 
-Du wirst die Kachina-Wesen kennenlernen - die Geistwesen, die zwischen Erde und Himmel vermitteln. Sie sind keine "Goetter" im westlichen Sinn. Sie sind Verkoerperungen kosmischer Prinzipien, die im Kachina-Tanz von Maennern verkoerpert werden. Wenn der Maskierte tanzt, IST er die Kachina - eine performative Theologie, die aelter ist als jedes Christentum.
+Du wirst die Kachina-Wesen kennenlernen - die Geistwesen, die zwischen Erde und Himmel vermitteln. Sie sind keine "Götter" im westlichen Sinn. Sie sind Verkoerperungen kosmischer Prinzipien, die im Kachina-Tanz von Maennern verkoerpert werden. Wenn der Maskierte tanzt, IST er die Kachina - eine performative Theologie, die aelter ist als jedes Christentum.
 
 Fuer URSPRUNG ist dieses Buch ein Tresor. Es zeigt, dass eine HOCHKULTUR moeglich ist, die weder Schrift noch Geld noch Krieg kennt - und Jahrtausende dauert. Es stellt uns die Frage: was haben wir, das so lange Bestand haben wird?
 
@@ -633,7 +633,7 @@ Fuer URSPRUNG ist dieses Buch ein Tresor. Es zeigt, dass eine HOCHKULTUR moeglic
 
 > "Die Welt, in der wir leben, ist nicht die einzige. Sie ist die vierte. Drei sind gegangen, eine kommt." - _Kap. 3_
 
-> "Wir beten nicht fuer uns - wir beten fuer alle Voelker, weil das die Aufgabe der Hopi ist." - _Kap. 12_
+> "Wir beten nicht für uns - wir beten für alle Völker, weil das die Aufgabe der Hopi ist." - _Kap. 12_
 
 ## Erdung im Alltag
 
@@ -660,7 +660,7 @@ Frank Waters war Aussenstehender - manche Hopi (insbesondere die orthodoxen Kikm
     tags: [
       'Hopi',
       'Pueblo',
-      'Schoepfungsgeschichte',
+      'Schöpfungsgeschichte',
       'Prophezeiungen',
       'Kachina',
       'Arizona'
@@ -683,7 +683,7 @@ Frank Waters war Aussenstehender - manche Hopi (insbesondere die orthodoxen Kikm
     world: 'ursprung',
     title: 'Der Tao der Physik',
     description:
-        'Ein Physiker entdeckt, dass die Quantentheorie und die oestliche Mystik dasselbe sagen.',
+        'Ein Physiker entdeckt, dass die Quantentheorie und die östliche Mystik dasselbe sagen.',
     fullContent: '''
 # Der Tao der Physik
 
@@ -729,7 +729,7 @@ Fuer URSPRUNG ist dieses Buch zentral, weil es zeigt: die Trennung "moderne Wiss
 
 > "Materie ist gefrorenes Licht." - _Kap. 11_
 
-> "Das Universum ist ein dynamisches Netzwerk gegenseitig zusammenhaengender Ereignisse." - _Kap. 18_
+> "Das Universum ist ein dynamisches Netzwerk gegenseitig zusammenhängender Ereignisse." - _Kap. 18_
 
 ## Erdung im Alltag
 
@@ -775,7 +775,7 @@ Geh raus, beobachte einen fliessenden Bach oder eine Wolke. Spuere bewusst: das 
     world: 'ursprung',
     title: 'Plant Spirit Medicine',
     description:
-        'Pflanzen heilen - nicht durch Substanzen, sondern durch Beziehung. Ein Heiler erklaert wie.',
+        'Pflanzen heilen - nicht durch Substanzen, sondern durch Beziehung. Ein Heiler erklärt wie.',
     fullContent: '''
 # Plant Spirit Medicine
 
@@ -897,11 +897,11 @@ Don Juans Schamanismus ist KEINE Esoterik. Er ist hart, fast samurai-haft. Er ha
 
 ## Zitate
 
-> "Wir kommen aus dem Nichts, in das wir zurueckkehren. Dazwischen leuchten wir kurz." - _Don Juans Lehre_
+> "Wir kommen aus dem Nichts, in das wir zurückkehren. Dazwischen leuchten wir kurz." - _Don Juans Lehre_
 
-> "Hoere auf dich wichtig zu nehmen. Solange du dich wichtig nimmst, bleibst du klein." - _Kap. 7_
+> "Höre auf dich wichtig zu nehmen. Solange du dich wichtig nimmst, bleibst du klein." - _Kap. 7_
 
-> "Ein Krieger entscheidet sich. Ein gewoehnlicher Mensch laesst sich treiben." - _Kap. 9_
+> "Ein Krieger entscheidet sich. Ein gewöhnlicher Mensch lässt sich treiben." - _Kap. 9_
 
 ## Erdung im Alltag
 
@@ -951,7 +951,7 @@ Castaneda ist HOCH umstritten. Forscher haben gezeigt, dass Don Juan vermutlich 
     world: 'ursprung',
     title: 'Im Land der schwarzen Felsen',
     description:
-        'Eine Expedition in die Kalahari trifft die letzten Buschmaenner - und ihre uralte Kosmologie.',
+        'Eine Expedition in die Kalahari trifft die letzten Buschmänner - und ihre uralte Kosmologie.',
     fullContent: '''
 # Im Land der schwarzen Felsen
 
@@ -986,7 +986,7 @@ Van der Post ist ein leidenschaftlicher Erzaehler. Seine Liebe zu den San bringt
 
 > "Wir sind so reich, dass wir nichts brauchen." - _San-Aelterer, Kap. 11_
 
-> "Sie sehen die Sterne nicht - sie BEGRUESSEN die Sterne, weil sie sie kennen." - _Kap. 6_
+> "Sie sehen die Sterne nicht - sie BEGRÜSSEN die Sterne, weil sie sie kennen." - _Kap. 6_
 
 ## Erdung im Alltag
 
@@ -1013,9 +1013,9 @@ Van der Post war kein wissenschaftlicher Ethnograph - er war Dichter und Mystike
     tags: [
       'San',
       'Kalahari',
-      'Buschmaenner',
+      'Buschmänner',
       'Trance-Tanz',
-      'Suedafrika',
+      'Südafrika',
       'Mantis'
     ],
     createdAt: DateTime.now(),
@@ -1048,7 +1048,7 @@ Van der Post war kein wissenschaftlicher Ethnograph - er war Dichter und Mystike
 
 John Major Jenkins war ein unabhaengiger Maya-Forscher (kein Akademiker, sondern Autodidakt mit ueber 25 Jahren Feldforschung in Yucatan). Sein Hauptwerk loest ein Raetsel, das die Mayalogie ueber 100 Jahre lang ratlos liess: warum endet der Maya-Long-Count-Kalender ausgerechnet am 21. Dezember 2012, der Wintersonnenwende?
 
-Jenkins zeigt astronomisch praezise: an genau diesem Datum kreuzt die Sonne (vom Erdblick aus) den dunklen Spalt der Milchstrasse - das, was die Maya "Xibalba be" nannten, den Weg zur Unterwelt. Genauer: die Sonnenwende-Sonne stand 2012 ausgerichtet auf das Galaktische Zentrum. Dieses Ereignis kommt nur alle 25.800 Jahre vor (das ist das "Grosse Jahr" der Praezession der Tag- und Nachtgleichen).
+Jenkins zeigt astronomisch praezise: an genau diesem Datum kreuzt die Sonne (vom Erdblick aus) den dunklen Spalt der Milchstrasse - das, was die Maya "Xibalba be" nannten, den Weg zur Unterwelt. Genauer: die Sonnenwende-Sonne stand 2012 ausgerichtet auf das Galaktische Zentrum. Dieses Ereignis kommt nur alle 25.800 Jahre vor (das ist das "Große Jahr" der Praezession der Tag- und Nachtgleichen).
 
 Wer waren diese Astronomen, die das ohne Teleskop sahen? Die klassische Maya-Hochkultur (250-900 n. Chr.) - mit ihren Pyramiden in Tikal, Palenque, Chichen Itza. Jenkins durchwandert ihre Mythologie, ihre Stelen, ihre Codices. Er zeigt: das Maya-Schoepfungsepos "Popol Vuh" beschreibt genau diesen astronomischen Vorgang als KOSMISCHEN GEBURTSAKT - der Sonnengott wird aus dem Geburtsweg der Galaktischen Mutter geboren.
 
@@ -1069,11 +1069,11 @@ Fuer URSPRUNG ist Jenkins essentiell, weil er eine Hochkultur zeigt, die das Kos
 
 ## Zitate
 
-> "Die Maya wussten, was unser Hubble-Teleskop bestaetigt: das galaktische Zentrum hat eine besondere Bedeutung." - _Kap. 4_
+> "Die Maya wussten, was unser Hubble-Teleskop bestätigt: das galaktische Zentrum hat eine besondere Bedeutung." - _Kap. 4_
 
 > "Wenn die Sonne in den dunklen Spalt eintritt, wird sie wiedergeboren. So sagt es das Popol Vuh - und so geschieht es astronomisch." - _Kap. 8_
 
-> "Wir leben in der Schwelle. Die alte Welt geht. Die neue beginnt nicht in einer Nacht, sondern ueber Generationen." - _Epilog_
+> "Wir leben in der Schwelle. Die alte Welt geht. Die neue beginnt nicht in einer Nacht, sondern über Generationen." - _Epilog_
 
 ## Erdung im Alltag
 
@@ -1100,7 +1100,7 @@ Jenkins ist Autodidakt. Die akademische Mayalogie ist gespalten: einige (Robert 
     tags: [
       'Maya',
       'Astronomie',
-      'Praezession',
+      'Präzession',
       '2012',
       'Galaktisches-Zentrum',
       'Mesoamerika'
@@ -1135,7 +1135,7 @@ Jenkins ist Autodidakt. Die akademische Mayalogie ist gespalten: einige (Robert 
 
 Steven McFadden ist ein US-amerikanischer Journalist und Erdspiritualist, der ueber Jahre die Andenkultur Perus und Boliviens bereist hat. Er sass mit Quechua-Aeltesten in Cusco, mit Q'ero-Schamanen am Ausangate-Berg, mit Aymara-Heilern am Titicacasee. Was er gesammelt hat, ist die lebendige Tradition der Pacha Mama (Mutter Erde) und Pacha Kamaq (Vater Himmel) - eine Weltsicht, die seit ueber 5000 Jahren in den Anden lebt und Inka, Spanier, Diktatoren ueberlebt hat.
 
-Du betrittst eine Welt, in der die Erde nicht "Umwelt" ist, sondern Mutter. Wirkliche Mutter. Wenn ein Quechua ein Bier oeffnet, traeufelt er die ersten Tropfen auf die Erde - "fuer Pacha Mama". Wenn er ein neues Haus baut, opfert er ein "Despacho" (kleines Bundel aus Maisbluettern, Suessigkeiten, Koka-Blaettern) in den Boden. Wenn er krank ist, geht er zum Heiler, der seine Krankheit mit einem schwarzen Meerschweinchen "abreibt" und das Tier dann tot - mit der entnommenen Krankheit - in die Erde gibt.
+Du betrittst eine Welt, in der die Erde nicht "Umwelt" ist, sondern Mutter. Wirkliche Mutter. Wenn ein Quechua ein Bier oeffnet, traeufelt er die ersten Tropfen auf die Erde - "für Pacha Mama". Wenn er ein neues Haus baut, opfert er ein "Despacho" (kleines Bundel aus Maisbluettern, Suessigkeiten, Koka-Blaettern) in den Boden. Wenn er krank ist, geht er zum Heiler, der seine Krankheit mit einem schwarzen Meerschweinchen "abreibt" und das Tier dann tot - mit der entnommenen Krankheit - in die Erde gibt.
 
 McFadden bringt dir die "Drei Welten" der Anden:
 - **Hanan Pacha** (Obere Welt): Sterne, Sonne, Mond, Voegel - die Welt des Lichts.
@@ -1163,7 +1163,7 @@ Fuer URSPRUNG ist McFaddens Buch wertvoll, weil es eine HOCH lebendige Tradition
 
 > "Wenn du etwas nimmst, ohne Ayni zu geben, bist du Dieb der Welt." - _Kap. 5_
 
-> "Die Apus, die Berggeister, schauen dich an, wenn du am Morgen aufstehst. Gruess sie." - _Kap. 8_
+> "Die Apus, die Berggeister, schauen dich an, wenn du am Morgen aufstehst. Grüß sie." - _Kap. 8_
 
 ## Erdung im Alltag
 
@@ -1220,7 +1220,7 @@ McFadden ist US-amerikanischer Aussenstehender. Heute gibt es Kritik an "Andean 
 
 Charles Hapgood war Geschichtsprofessor am Keene State College in New Hampshire. Als ihm 1956 ein Student diese Karte zeigte, begann er eine 10-jaehrige Forschung. Er holte sich Hilfe vom U.S. Air Force Reconnaissance Command - sie verglichen die Piri-Reis-Karte mit modernen Antarktis-Vermessungen (per Sonar UNTER dem Eis). Das Ergebnis: die Kuestenlinie stimmt. Mit Abweichungen, aber nicht groesser als bei mittelalterlichen europaeischen Karten von vertrauten Kuesten.
 
-Wie ist das moeglich? Die Antarktis ist seit mindestens 6000 Jahren (manche schaetzen 12.000) vollstaendig vereist. Piri Reis selbst notierte auf der Karte: er habe sie aus aelteren Karten kompiliert - aus griechischen und "Karten, die noch zur Zeit von Alexander dem Grossen verfertigt wurden". Manche Original-Karten gingen womoeglich auf phoenizische oder fruehere Quellen zurueck.
+Wie ist das moeglich? Die Antarktis ist seit mindestens 6000 Jahren (manche schaetzen 12.000) vollstaendig vereist. Piri Reis selbst notierte auf der Karte: er habe sie aus aelteren Karten kompiliert - aus griechischen und "Karten, die noch zur Zeit von Alexander dem Großen verfertigt wurden". Manche Original-Karten gingen womoeglich auf phoenizische oder fruehere Quellen zurueck.
 
 Hapgood findet weitere "unmoegliche" Karten - die Oronteus-Finaeus-Karte von 1531 (zeigt Antarktis-Innengebirge), die Mercator-Karte von 1569, eine Hadji Ahmed-Karte von 1559. Alle zeigen Details, die das offizielle 16.-Jahrhundert-Wissen UEBERSTIEGEN.
 
@@ -1243,7 +1243,7 @@ Du wirst nach diesem Buch nicht mehr glauben, dass "die Menschheit linear von du
 
 > "Eine Wissenschaft, die ihre Anomalien ignoriert, wird in ihren Dogmen sterben." - _Kap. 1_
 
-> "Vielleicht ist die Menschheitsgeschichte ein vielmals begonnener und vielmals zerstoerter Prozess." - _Epilog_
+> "Vielleicht ist die Menschheitsgeschichte ein vielmals begonnener und vielmals zerstörter Prozess." - _Epilog_
 
 ## Erdung im Alltag
 

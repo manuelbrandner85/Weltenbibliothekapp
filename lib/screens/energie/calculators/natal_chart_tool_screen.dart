@@ -90,7 +90,7 @@ class _NatalChartToolScreenState extends State<NatalChartToolScreen>
             Tab(icon: Icon(Icons.auto_awesome), text: 'Neu'),
             Tab(icon: Icon(Icons.history), text: 'Verlauf'),
             Tab(icon: Icon(Icons.menu_book), text: 'Lexikon'),
-            Tab(icon: Icon(Icons.public), text: 'Transit heute'),
+            Tab(icon: Icon(Icons.public), text: 'Himmel heute'),
           ],
         ),
       ),
@@ -288,7 +288,7 @@ class _NewChartTabState extends State<_NewChartTab> {
     if (user == null) {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
-          content: Text('Bitte anmelden, um Charts zu speichern.'),
+          content: Text('Bitte anmelden, um Horoskope zu speichern.'),
         ),
       );
       return;
@@ -329,7 +329,7 @@ class _NewChartTabState extends State<_NewChartTab> {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
-          content: Text('Chart gespeichert.'),
+          content: Text('Horoskop gespeichert.'),
           backgroundColor: _kIndigo,
         ),
       );
@@ -727,7 +727,7 @@ class _HistoryTabState extends State<_HistoryTab> {
                   child: Padding(
                     padding: EdgeInsets.symmetric(horizontal: 32),
                     child: WBEmptyText(
-                      'Noch keine Charts gespeichert.\nGehe zu "Neu", um dein Geburtshoroskop zu berechnen.',
+                      'Noch keine Horoskope gespeichert.\nGehe zu "Neu", um dein Geburtshoroskop zu berechnen.',
                       textAlign: TextAlign.center,
                       style: TextStyle(color: Colors.white54),
                     ),
@@ -850,7 +850,7 @@ class _HistoryCard extends StatelessWidget {
       builder: (ctx) => WBAlertDialog(
         backgroundColor: _kCardBg,
         title: const Text(
-          'Chart löschen?',
+          'Horoskop löschen?',
           style: TextStyle(color: Colors.white),
         ),
         content: Text(

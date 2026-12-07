@@ -34,15 +34,15 @@ class _CrystalFinderScreenState extends State<CrystalFinderScreen> {
   static const _intentions = <(String, String, String)>[
     ('Beruhigung', '🌊', 'Stress, Schlaf, Geduld'),
     ('Mut', '🔥', 'Vor Auftritten, neuen Schritten'),
-    ('Liebe', '💗', 'Selbstliebe, Beziehung, Versoehnung'),
+    ('Liebe', '💗', 'Selbstliebe, Beziehung, Versöhnung'),
     ('Schutz', '🛡️', 'Vor Energien, Stress, Streit'),
-    ('Erdung', '🌳', 'Bodenstaendigkeit, Ruhe im Sturm'),
+    ('Erdung', '🌳', 'Bodenständigkeit, Ruhe im Sturm'),
     ('Klarheit', '💎', 'Entscheidungen, klares Denken'),
     ('Wohlstand', '💰', 'Geld, Erfolg, Manifestation'),
-    ('Kreativitaet', '🎨', 'Bei Blockaden, vor Erschaffung'),
-    ('Heilung', '🌿', 'Koerperlich oder emotional'),
-    ('Konzentration', '📚', 'Lernen, Pruefungen, Buero'),
-    ('Spiritualitaet', '✨', 'Meditation, hoehere Verbindung'),
+    ('Kreativität', '🎨', 'Bei Blockaden, vor Erschaffung'),
+    ('Heilung', '🌿', 'Körperlich oder emotional'),
+    ('Konzentration', '📚', 'Lernen, Prüfungen, Büro'),
+    ('Spiritualität', '✨', 'Meditation, höhere Verbindung'),
     ('Loslassen', '🍂', 'Trauer, Trennung, alte Muster'),
   ];
 
@@ -61,7 +61,7 @@ class _CrystalFinderScreenState extends State<CrystalFinderScreen> {
     ('Wasser', '💧'),
     ('Feuer', '🔥'),
     ('Luft', '🌬️'),
-    ('Aether', '✨'),
+    ('Äther', '✨'),
   ];
 
   @override
@@ -155,7 +155,7 @@ class _CrystalFinderScreenState extends State<CrystalFinderScreen> {
                 fontWeight: FontWeight.w900,
                 letterSpacing: 0.5)),
         const SizedBox(height: 6),
-        const Text('Waehle das Thema, das gerade am staerksten klopft.',
+        const Text('Wähle das Thema, das gerade am stärksten klopft.',
             style: TextStyle(color: Colors.white60, fontSize: 13)),
         const SizedBox(height: 20),
         Expanded(
@@ -242,7 +242,7 @@ class _CrystalFinderScreenState extends State<CrystalFinderScreen> {
                 fontWeight: FontWeight.w900,
                 letterSpacing: 0.5)),
         const SizedBox(height: 6),
-        const Text('Du kannst auch ueberspringen, wenn unklar.',
+        const Text('Du kannst auch überspringen, wenn unklar.',
             style: TextStyle(color: Colors.white60, fontSize: 13)),
         const SizedBox(height: 20),
         Expanded(
@@ -307,7 +307,7 @@ class _CrystalFinderScreenState extends State<CrystalFinderScreen> {
                 side: BorderSide(color: Colors.white.withValues(alpha: 0.3)),
                 padding: const EdgeInsets.symmetric(vertical: 14),
               ),
-              child: const Text('Ueberspringen'),
+              child: const Text('Überspringen'),
             ),
           ),
           const SizedBox(width: 10),
@@ -441,7 +441,7 @@ class _CrystalFinderScreenState extends State<CrystalFinderScreen> {
           child: results.isEmpty
               ? const Center(
                   child: Text(
-                      'Keine perfekte Uebereinstimmung.\n'
+                      'Keine perfekte Übereinstimmung.\n'
                       'Versuche andere Kriterien.',
                       textAlign: TextAlign.center,
                       style: TextStyle(color: Colors.white60)),

@@ -30,7 +30,7 @@ class _GuidedMeditationsScreenState extends State<GuidedMeditationsScreen> {
     return [
       {
         'id': 'body_scan',
-        'title': 'Body Scan',
+        'title': 'Körperreise',
         'duration': 10,
         'category': 'Entspannung',
         'icon': '🧘',
@@ -172,7 +172,7 @@ class _GuidedMeditationsScreenState extends State<GuidedMeditationsScreen> {
         'category': 'Sinne',
         'icon': '🔔',
         'color': 0xFFD32F2F,
-        'description': 'Tauche ein in heilende Klänge',
+        'description': 'Tauche ein in ruhige Klänge',
         'steps': [
           'Höre aufmerksam',
           'Folge dem Klang',
@@ -523,11 +523,11 @@ class _MeditationSessionPlayerState extends State<MeditationSessionPlayer> {
       builder: (context) => WBAlertDialog(
         backgroundColor: const Color(0xFF1E1E1E),
         title: const Text(
-          '🎉 Session Abgeschlossen!',
+          '🎉 Meditation abgeschlossen',
           style: TextStyle(color: Colors.white),
         ),
         content: Text(
-          'Du hast die "${widget.session['title']}" Session erfolgreich abgeschlossen.',
+          'Du hast die "${widget.session['title']}" abgeschlossen.',
           style: const TextStyle(color: Colors.white70),
         ),
         actions: [

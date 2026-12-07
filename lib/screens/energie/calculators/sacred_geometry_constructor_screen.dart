@@ -621,7 +621,7 @@ class _SacredGeometryConstructorScreenState
                             ),
                             const SizedBox(height: 6),
                             const Text(
-                              'Tap = verschieben · Pan = skalieren · Long-Press = rotieren',
+                              'Tippen: verschieben · Ziehen: Größe · Lange drücken: drehen',
                               style: TextStyle(
                                   color: Colors.white38,
                                   fontSize: 10,

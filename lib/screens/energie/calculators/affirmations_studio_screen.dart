@@ -229,7 +229,7 @@ class _AffirmationsStudioScreenState extends State<AffirmationsStudioScreen>
     if (!mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(SnackBar(
       content: Text(saved != null
-          ? '✨ Affirmations-Set gespeichert'
+          ? '✨ Sätze gespeichert'
           : '⚠️ Speichern fehlgeschlagen'),
       backgroundColor: saved != null ? _selected.primary : Colors.redAccent,
     ));
@@ -262,7 +262,7 @@ class _AffirmationsStudioScreenState extends State<AffirmationsStudioScreen>
           if (hasResults)
             IconButton(
               icon: const Icon(Icons.bookmark_added_rounded, color: _gold),
-              tooltip: 'Set speichern',
+              tooltip: 'Sätze speichern',
               onPressed: _saveSet,
             ),
         ],
@@ -514,7 +514,7 @@ class _AffirmationsStudioScreenState extends State<AffirmationsStudioScreen>
                 textAlign: TextAlign.center),
             const SizedBox(height: 12),
             const Text(
-                'Tippe unten "Generieren" für 6 personalisierte\nAffirmationen — vom AI-Alchemisten oder klassisch.',
+                'Tippe unten "Generieren" für 6 Sätze,\ndie zu dir passen.',
                 style:
                     TextStyle(color: Colors.white54, fontSize: 12, height: 1.5),
                 textAlign: TextAlign.center),
@@ -748,7 +748,7 @@ const List<_Category> _categories = [
     'fokus',
     'Fokus & Kraft',
     '⚡',
-    'Klarheit jetzt — Distraction später.',
+    'Erst das Wichtige, dann der Rest.',
     Color(0xFF26C6DA),
     Color(0xFF1976D2),
     [
@@ -773,7 +773,7 @@ const List<_Category> _categories = [
       'Was ich nicht erledigt habe, war heute nicht meins.',
       'Mein Atem wird langsam, weich, weit.',
       'Ich vergebe mir alles, was ich noch festhalte.',
-      'Heute Nacht heilt, was tagsüber müde wurde.',
+      'Heute Nacht darf sich erholen, was müde wurde.',
     ],
   ),
   _Category(
@@ -817,10 +817,10 @@ const List<_Category> _categories = [
     Color(0xFF00695C),
     [
       'Jede Zelle in mir erinnert sich an Gesundheit.',
-      'Mein Körper heilt, während ich atme.',
+      'Mein Körper darf sich ausruhen, während ich atme.',
       'Schmerz darf da sein, aber er definiert mich nicht.',
       'Ich höre auf die leisen Botschaften meines Körpers.',
-      'Meine Reise zur Heilung ist sicher und stetig.',
+      'Ich gehe meinen Weg in meinem eigenen Tempo.',
       'Was vergangen wurde, darf jetzt weichen.',
     ],
   ),

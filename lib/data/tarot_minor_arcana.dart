@@ -174,7 +174,7 @@ const List<TarotCard> tarotWands = [
       emoji: '👸',
       element: 'Feuer',
       meaning: 'Charisma, Selbstvertrauen, Wärme. Strahlende Präsenz.',
-      reversedMeaning: 'Eifersucht, Dominanz, ueberhitztes Ego.',
+      reversedMeaning: 'Eifersucht, Dominanz, überhitztes Ego.',
       keywords: ['Charisma', 'Wärme']),
   TarotCard(
       index: 14,
@@ -184,7 +184,7 @@ const List<TarotCard> tarotWands = [
       emoji: '🤴',
       element: 'Feuer',
       meaning: 'Visionäre Führung, Ehrgeiz, Unternehmergeist.',
-      reversedMeaning: 'Tyrannei, Arroganz, ueberhitzter Idealismus.',
+      reversedMeaning: 'Tyrannei, Arroganz, überhitzter Idealismus.',
       keywords: ['Vision', 'Führung']),
 ];
 
@@ -353,7 +353,7 @@ const List<TarotCard> tarotSwords = [
       emoji: '⚖️',
       element: 'Luft',
       meaning: 'Entscheidungsblockade, Balance, Patt.',
-      reversedMeaning: 'Information kommt ans Licht, Entscheidung faellt.',
+      reversedMeaning: 'Information kommt ans Licht, Entscheidung fällt.',
       keywords: ['Patt', 'Balance']),
   TarotCard(
       index: 3,
@@ -453,7 +453,7 @@ const List<TarotCard> tarotSwords = [
       emoji: '🏇',
       element: 'Luft',
       meaning: 'Schnelles Handeln, Ambition, mentale Kraft.',
-      reversedMeaning: 'Rücksichtslosigkeit, ueberzogene Aggression.',
+      reversedMeaning: 'Rücksichtslosigkeit, überzogene Aggression.',
       keywords: ['Ambition', 'Handeln']),
   TarotCard(
       index: 13,
@@ -607,7 +607,7 @@ const List<TarotCard> tarotPentacles = [
       emoji: '👸',
       element: 'Erde',
       meaning: 'Nährender Wohlstand, Erdverbundenheit, Komfort.',
-      reversedMeaning: 'Vernachlässigung, Selbstwert ueber Besitz.',
+      reversedMeaning: 'Vernachlässigung, Selbstwert über Besitz.',
       keywords: ['Wohlstand', 'Erdung']),
   TarotCard(
       index: 14,

@@ -34,7 +34,7 @@ class _FrequencyGeneratorScreenState extends State<FrequencyGeneratorScreen>
     _Preset('Alpha', 10.0, 'Entspannte Wachheit', Color(0xFF00BCD4)),
     _Preset('Beta', 18.0, 'Aktives Denken', Color(0xFFFFD700)),
     _Preset('Gamma', 40.0, 'Einsicht & Flow', Color(0xFFFF4081)),
-    _Preset('Solfeggio', 528.0, 'DNA-Reparatur (Hz)', Color(0xFFFFAB40)),
+    _Preset('Solfeggio', 528.0, 'Ton der Liebe (Hz)', Color(0xFFFFAB40)),
   ];
 
   @override

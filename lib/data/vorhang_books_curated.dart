@@ -18,7 +18,7 @@ final List<KnowledgeEntry> vorhangBooksCurated = [
     world: 'vorhang',
     title: 'Die 48 Gesetze der Macht',
     description:
-        'Greene seziert in 48 historischen Lehrstuecken die kalte Mechanik wie Macht wirklich funktioniert.',
+        'Greene seziert in 48 historischen Lehrstücken die kalte Mechanik wie Macht wirklich funktioniert.',
     fullContent: '''# Die 48 Gesetze der Macht
 
 > _Greene seziert in 48 historischen Lehrstuecken die kalte Mechanik wie Macht wirklich funktioniert._
@@ -29,7 +29,7 @@ final List<KnowledgeEntry> vorhangBooksCurated = [
 
 Robert Greene tut etwas, was selten ist: Er schreibt die ungeschriebenen Regeln auf. Was Hofbeamte am Hof von Ludwig XIV. ueber Jahre erfuhren, was Berater von Renaissance-Fuersten wussten, was Diplomaten und Spione als implizites Handwerk weitergaben - Greene haerter es in 48 nuechterne Saetze. Jedes Gesetz wird mit historischen Beispielen gestuetzt (Bismarck, Cleopatra, Talleyrand, Mao) und mit Gegenbeispielen, in denen das Gesetz verletzt wurde und der Akteur sein Reich, seinen Kopf oder seine Karriere verlor.
 
-Du wirst dieses Buch auf zwei Arten lesen. Die erste: als praktische Anleitung - so funktioniert die Welt, ob du das gut findest oder nicht. Die zweite, die wertvoller ist: als Detektor. Wenn du die 48 Gesetze kennst, erkennst du sie, wenn andere sie an dir anwenden. Du siehst, wenn ein Kollege "den Meister nie ueberstrahlt" (Gesetz 1) und denkst dir nichts dabei - oder wenn jemand bewusst "Unberechenbarkeit kultiviert" (Gesetz 17), um dich nervoes zu machen.
+Du wirst dieses Buch auf zwei Arten lesen. Die erste: als praktische Anleitung - so funktioniert die Welt, ob du das gut findest oder nicht. Die zweite, die wertvoller ist: als Detektor. Wenn du die 48 Gesetze kennst, erkennst du sie, wenn andere sie an dir anwenden. Du siehst, wenn ein Kollege "den Meister nie überstrahlt" (Gesetz 1) und denkst dir nichts dabei - oder wenn jemand bewusst "Unberechenbarkeit kultiviert" (Gesetz 17), um dich nervoes zu machen.
 
 Greene ist umstritten, und das zu Recht. Kritiker werfen ihm vor, Machiavellismus zu romantisieren. Das stimmt teilweise - der Ton ist amoralisch, fast bewundernd gegenueber jenen, die ruecksichtslos waren. Aber genau darin liegt der Wert: Greene schoent nichts. Er beschreibt Macht so, wie sie ist, nicht wie sie sein sollte. Wer naiv durch die Welt geht und glaubt, im Buero, in der Politik, in der Familie wuerden alle "fair" spielen, wird permanent ueberrascht. Wer die 48 Gesetze gelesen hat, ist nicht zynischer - aber wacher.
 
@@ -49,13 +49,13 @@ Schuetzen tut dich das Wissen vor allem davor, fuer naiv erklaert zu werden. Wer
 
 ## 💬 Zitate
 
-> "Wenn du nicht weisst, wer am Tisch der Trottel ist, dann bist du es." — _Einleitung_
+> "Wenn du nicht weißt, wer am Tisch der Trottel ist, dann bist du es." — _Einleitung_
 
 > "Erwecke nie zu viel Aufmerksamkeit auf einmal - aber lass nie zu, dass man dich vergisst." — _Gesetz 6_
 
 > "Sage nie, was du tun willst, bevor du es tust." — _Gesetz 3_
 
-> "Wenn du um Hilfe bittest, appelliere nicht an Mitgefuehl oder Dankbarkeit - sondern an Eigeninteresse." — _Gesetz 13_
+> "Wenn du um Hilfe bittest, appelliere nicht an Mitgefühl oder Dankbarkeit - sondern an Eigeninteresse." — _Gesetz 13_
 
 ## ⚠️ Anti-Manipulation-Werkzeug
 
@@ -95,7 +95,7 @@ Schuetzen tut dich das Wissen vor allem davor, fuer naiv erklaert zu werden. Wer
     world: 'vorhang',
     title: 'Die Kunst der Manipulation (Influence)',
     description:
-        'Cialdini destilliert aus 30 Jahren Forschung sechs Hebel, mit denen wir alle taeglich beeinflusst werden.',
+        'Cialdini destilliert aus 30 Jahren Forschung sechs Hebel, mit denen wir alle täglich beeinflusst werden.',
     fullContent: '''# Die Kunst der Manipulation (Influence)
 
 > _Cialdini destilliert aus 30 Jahren Forschung sechs Hebel, mit denen wir alle taeglich beeinflusst werden._
@@ -108,7 +108,7 @@ Robert Cialdini ist Sozialpsychologe und tat etwas Ungewoehnliches: Er hat sich 
 
 Was Cialdini von Selbsthilfe-Beeinflussern unterscheidet: Er arbeitet mit Studien, Replikationen und Statistiken. Wenn er sagt, dass ein Bitte-mit-Begruendung-Satz die Compliance-Rate von 60 auf 94 Prozent hebt (auch wenn die Begruendung sinnlos ist - das beruehmte "weil ich Kopien machen muss"), dann steht eine Harvard-Studie dahinter. Wenn er beschreibt, wie das Reziprozitaets-Prinzip dazu fuehrt, dass eine winzige Vorab-Geste (eine Pfefferminze auf der Restaurantrechnung) das Trinkgeld um 23 Prozent erhoeht, dann hat er das Experiment selbst betreut.
 
-Du wirst nach diesem Buch in Verkaufsraeumen, Werbespots, politischen Reden und Gespraechen mit deinem Schwiegervater plötzlich Mechaniken sehen, die vorher unsichtbar waren. Die "limitierte Edition" (Knappheit), das Prominenten-Testimonial (Autoritaet), die Vorab-Verpflichtung im Smalltalk ("Sie wollen doch sicher Ihre Familie schuetzen?"), die Probe-Mitgliedschaft (Konsistenz), der Hinweis dass "alle anderen schon zugesagt haben" (Soziale Bewaehrtheit) - all das sind nicht zufaellige Floskeln, sondern industrialisierte Cialdini-Hebel.
+Du wirst nach diesem Buch in Verkaufsraeumen, Werbespots, politischen Reden und Gespraechen mit deinem Schwiegervater plötzlich Mechaniken sehen, die vorher unsichtbar waren. Die "limitierte Edition" (Knappheit), das Prominenten-Testimonial (Autoritaet), die Vorab-Verpflichtung im Smalltalk ("Sie wollen doch sicher Ihre Familie schützen?"), die Probe-Mitgliedschaft (Konsistenz), der Hinweis dass "alle anderen schon zugesagt haben" (Soziale Bewaehrtheit) - all das sind nicht zufaellige Floskeln, sondern industrialisierte Cialdini-Hebel.
 
 Die Schutzwirkung des Buches ist enorm. Cialdini selbst nennt seine Methode "Akkulturierung" - du lernst nicht, gegen die Mechanismen zu kaempfen, sondern sie als das zu erkennen, was sie sind: automatische Reaktionen, die nur dann gefaehrlich werden, wenn sie ausserhalb ihres natuerlichen Kontextes manipulativ eingesetzt werden. Reziprozitaet unter Freunden ist Bindemittel; Reziprozitaet als Verkaufstrick bei einer Drueckerkolonne ist Ausbeutung.
 
@@ -118,18 +118,18 @@ Was du danach erkennst: Die meisten "freien" Entscheidungen sind vorgefertigt. M
 
 1. **Reziprozitaet**: Wer etwas geschenkt bekommt, fuehlt sich verpflichtet zurueckzugeben - auch bei voellig ungleichem Wert.
 2. **Konsistenz und Verpflichtung**: Wer einmal Ja zu Kleinem sagt, sagt mit hoeherer Wahrscheinlichkeit Ja zu Grossem ("Foot-in-the-door").
-3. **Soziale Bewaehrtheit**: Wir orientieren uns am Verhalten anderer - besonders in Unsicherheit ("65 Prozent unserer Gaeste buchen auch...").
+3. **Soziale Bewaehrtheit**: Wir orientieren uns am Verhalten anderer - besonders in Unsicherheit ("65 Prozent unserer Gäste buchen auch...").
 4. **Sympathie**: Wir kaufen lieber von Menschen, die wir moegen - Verkaeufer werden gezielt auf Aehnlichkeits-Spiegelung trainiert.
 5. **Autoritaet**: Titel, Uniformen, Buehnen-Setups senken unseren kritischen Filter dramatisch (Milgram-Experiment).
-6. **Knappheit**: Was selten oder bedroht ist, erscheint wertvoller - "nur heute, nur 3 Stueck" aktiviert Verlust-Angst.
+6. **Knappheit**: Was selten oder bedroht ist, erscheint wertvoller - "nur heute, nur 3 Stück" aktiviert Verlust-Angst.
 
 ## 💬 Zitate
 
-> "Das Verhalten anderer ist die wichtigste Informationsquelle ueber das, was wir selbst tun sollten - besonders wenn wir unsicher sind." — _Kap. 4_
+> "Das Verhalten anderer ist die wichtigste Informationsquelle über das, was wir selbst tun sollten - besonders wenn wir unsicher sind." — _Kap. 4_
 
-> "Eine kleine Verpflichtung kann eine viel groessere veraendern - weil sie das Selbstbild veraendert." — _Kap. 3_
+> "Eine kleine Verpflichtung kann eine viel größere verändern - weil sie das Selbstbild verändert." — _Kap. 3_
 
-> "Wir sagen ja zu Menschen, die wir kennen und moegen - das ist trivial. Bedenklich wird es, wenn Fremde diese Hebel innerhalb von Minuten ziehen koennen." — _Kap. 5_
+> "Wir sagen ja zu Menschen, die wir kennen und mögen - das ist trivial. Bedenklich wird es, wenn Fremde diese Hebel innerhalb von Minuten ziehen können." — _Kap. 5_
 
 ## ⚠️ Anti-Manipulation-Werkzeug
 
@@ -176,7 +176,7 @@ Was du danach erkennst: Die meisten "freien" Entscheidungen sind vorgefertigt. M
     world: 'vorhang',
     title: 'Der Pate',
     description:
-        'Puzos Roman ist eine ethnographische Studie ueber parallele Machtstrukturen - getarnt als Kriminalgeschichte.',
+        'Puzos Roman ist eine ethnographische Studie über parallele Machtstrukturen - getarnt als Kriminalgeschichte.',
     fullContent: '''# Der Pate
 
 > _Puzos Roman ist eine ethnographische Studie ueber parallele Machtstrukturen - getarnt als Kriminalgeschichte._
@@ -193,7 +193,7 @@ Was Puzo besonders praezise schildert, ist der Uebergang vom alten zum neuen Mac
 
 Was du nach dem Buch erkennst: Wenn formale Institutionen schwach sind (in Schwellenlaendern, in Subkulturen, in Krisenzeiten), entstehen informelle Macht-Pyramiden. Sie folgen erstaunlich gleichen Mustern - egal ob bei sizilianischen Familien, japanischen Yakuza, russischen Oligarchen-Clans oder in jeder Firmenpolitik mit schwachem HR. Puzo gibt dir die Grammatik dieser Strukturen.
 
-Schuetzen tut dich das Wissen davor, "Gefaelligkeiten" naiv anzunehmen. Es gibt keine kostenlosen Gefallen - in der Mafia nicht, im Vertrieb nicht, in der Politik nicht. Don Vito ist nur die literarische Zuspitzung einer universellen Wahrheit.
+Schuetzen tut dich das Wissen davor, "Gefälligkeiten" naiv anzunehmen. Es gibt keine kostenlosen Gefallen - in der Mafia nicht, im Vertrieb nicht, in der Politik nicht. Don Vito ist nur die literarische Zuspitzung einer universellen Wahrheit.
 
 ## 🗝️ Schluessel-Kapitel
 
@@ -210,9 +210,9 @@ Schuetzen tut dich das Wissen davor, "Gefaelligkeiten" naiv anzunehmen. Es gibt 
 
 > "Ein Mann, der nicht viel Zeit mit seiner Familie verbringt, kann niemals ein richtiger Mann sein." — _Don Vito_
 
-> "Halte deine Freunde nah, aber deine Feinde noch naeher." — _Michael Corleone_
+> "Halte deine Freunde nah, aber deine Feinde noch näher." — _Michael Corleone_
 
-> "Nie jemandem ausserhalb der Familie sagen, was du denkst." — _Don Vito an Sonny_
+> "Nie jemandem außerhalb der Familie sagen, was du denkst." — _Don Vito an Sonny_
 
 ## ⚠️ Anti-Manipulation-Werkzeug
 
@@ -259,7 +259,7 @@ Schuetzen tut dich das Wissen davor, "Gefaelligkeiten" naiv anzunehmen. Es gibt 
     world: 'vorhang',
     title: 'None Dare Call It Conspiracy',
     description:
-        'Allens umstrittenes 1971er-Pamphlet ueber transnationale Eliten-Netzwerke - historisch lesen, nicht woertlich nehmen.',
+        'Allens umstrittenes 1971er-Pamphlet über transnationale Eliten-Netzwerke - historisch lesen, nicht wörtlich nehmen.',
     fullContent: '''# None Dare Call It Conspiracy
 
 > _Allens umstrittenes 1971er-Pamphlet ueber transnationale Eliten-Netzwerke - historisch lesen, nicht woertlich nehmen._
@@ -272,11 +272,11 @@ Vorab eine ehrliche Einordnung: "None Dare Call It Conspiracy" ist umstritten un
 
 Erstens: Es war 1971 eines der ersten populaeren Buecher, die ein Phaenomen beim Namen nannten, das heute akademisch laengst akzeptiert ist - die Existenz transnationaler Eliten-Netzwerke wie Council on Foreign Relations (CFR, gegruendet 1921), Bilderberg-Konferenzen (seit 1954) oder spaeter Trilateral Commission (gegruendet 1973). Diese Organisationen existieren, ihre Mitgliederlisten sind teils oeffentlich, ihre Treffen finden statt. Was Allen polemisch und teils sachlich falsch interpretiert hat (er sah eine zentral gesteuerte "Konspiration"), ist heute soziologisch differenzierter beschrieben - etwa in C. Wright Mills "Power Elite" oder bei Susanne Schunter-Kleemann. Allens Verdienst ist, das Thema ueberhaupt aus der Akademie in die Oeffentlichkeit getragen zu haben.
 
-Zweitens, und wichtiger: Das Buch ist ein perfektes Lehrstueck im Lesen von Quellen. Du wirst lernen, zwischen drei Schichten zu unterscheiden: (a) den nachweisbaren Fakten (es gibt CFR, es gibt Bilderberg, Mitglieder X und Y waren dort), (b) den plausiblen Strukturanalysen (Netzwerke beeinflussen Personalentscheidungen) und (c) den unbegruendeten Pauschalisierungen ("eine Verschwoerung steuert die Welt"). Wer diese Unterscheidung an Allens Text uebt, wird sie auf jede spaetere Quelle anwenden koennen - links, rechts, alternativ, Mainstream.
+Zweitens, und wichtiger: Das Buch ist ein perfektes Lehrstueck im Lesen von Quellen. Du wirst lernen, zwischen drei Schichten zu unterscheiden: (a) den nachweisbaren Fakten (es gibt CFR, es gibt Bilderberg, Mitglieder X und Y waren dort), (b) den plausiblen Strukturanalysen (Netzwerke beeinflussen Personalentscheidungen) und (c) den unbegruendeten Pauschalisierungen ("eine Verschwörung steuert die Welt"). Wer diese Unterscheidung an Allens Text uebt, wird sie auf jede spaetere Quelle anwenden koennen - links, rechts, alternativ, Mainstream.
 
 Was du nach dem Buch erkennst: Macht organisiert sich in Netzwerken, nicht in Pyramiden. Die wichtigen Personalentscheidungen werden nicht in Parlamenten getroffen, sondern in informellen Foren, in denen Wirtschaft, Politik, Militaer und Medien sich begegnen. Das ist keine Verschwoerung - es ist Soziologie. Allen sah das durch ein ideologisches Prisma, aber er sah es.
 
-Schuetzen tut dich die Lektuere vor zwei Fehlern. Erstens vor dem Reflex, jede Eliten-Analyse als "Verschwoerungstheorie" abzutun - manchmal beschreibt sie reale Strukturen. Zweitens vor dem entgegengesetzten Reflex, alles fuer eine grosse zentral gesteuerte Verschwoerung zu halten - Eliten konkurrieren miteinander, Netzwerke ueberlappen sich, Macht ist diffuser als Allens Buch nahelegt.
+Schuetzen tut dich die Lektuere vor zwei Fehlern. Erstens vor dem Reflex, jede Eliten-Analyse als "Verschwörungstheorie" abzutun - manchmal beschreibt sie reale Strukturen. Zweitens vor dem entgegengesetzten Reflex, alles fuer eine grosse zentral gesteuerte Verschwoerung zu halten - Eliten konkurrieren miteinander, Netzwerke ueberlappen sich, Macht ist diffuser als Allens Buch nahelegt.
 
 ## 🗝️ Schluessel-Kapitel
 
@@ -289,11 +289,11 @@ Schuetzen tut dich die Lektuere vor zwei Fehlern. Erstens vor dem Reflex, jede E
 
 ## 💬 Zitate
 
-> "Niemand wagt es, es eine Verschwoerung zu nennen, denn wenn es eine waere - dann mueesste man handeln." — _Titelseite_
+> "Niemand wagt es, es eine Verschwörung zu nennen, denn wenn es eine wäre - dann müsste man handeln." — _Titelseite_
 
-> "Geschichte passiert nicht zufaellig. Sie wird gemacht - die Frage ist nur, von wem." — _Kap. 1_
+> "Geschichte passiert nicht zufällig. Sie wird gemacht - die Frage ist nur, von wem." — _Kap. 1_
 
-> "Was du nicht weisst, kann dich beherrschen." — _Vorwort_
+> "Was du nicht weißt, kann dich beherrschen." — _Vorwort_
 
 ## ⚠️ Anti-Manipulation-Werkzeug
 
@@ -339,9 +339,9 @@ Schuetzen tut dich die Lektuere vor zwei Fehlern. Erstens vor dem Reflex, jede E
   KnowledgeEntry(
     id: 'vor_book_005',
     world: 'vorhang',
-    title: 'Die wahren Verschwoerer',
+    title: 'Die wahren Verschwörer',
     description:
-        'Ex-Bundesminister von Buelow analysiert nuechtern die Mechanik westlicher Geheimdienste - Insider-Blick mit Quellen.',
+        'Ex-Bundesminister von Buelow analysiert nüchtern die Mechanik westlicher Geheimdienste - Insider-Blick mit Quellen.',
     fullContent: '''# Die wahren Verschwoerer
 
 > _Ex-Bundesminister von Buelow analysiert nuechtern die Mechanik westlicher Geheimdienste - Insider-Blick mit Quellen._
@@ -352,13 +352,13 @@ Schuetzen tut dich die Lektuere vor zwei Fehlern. Erstens vor dem Reflex, jede E
 
 Andreas von Buelow war kein Aussenseiter. Er war Bundesminister fuer Forschung und Technologie unter Helmut Schmidt, davor parlamentarischer Staatssekretaer im Verteidigungsministerium und SPD-Bundestagsabgeordneter. Vor allem aber sass er in der Parlamentarischen Kontrollkommission des Bundestags, die fuer die Aufsicht ueber BND, Verfassungsschutz und MAD zustaendig ist. Er hat also nicht spekuliert, sondern Akten gelesen - und ist offenbar erschrocken genug gewesen, um nach seiner Politkarriere mehrere kritische Buecher ueber Geheimdienste zu schreiben.
 
-Das macht "Die wahren Verschwoerer" zu einer ungewoehnlich gut belegten Lektuere. Von Buelow arbeitet sich systematisch durch die Geschichte verdeckter Operationen: die CIA-gestuetzten Putsche im Iran (1953) und in Guatemala (1954), Operation Mockingbird (Medien-Infiltration), Operation Gladio (NATO-Geheimarmeen in Europa), die Iran-Contra-Affaere, MK-Ultra. Vieles davon ist heute durch Freedom-of-Information-Act-Dokumente und Parlamentsuntersuchungen offiziell bestaetigt. Von Buelow zitiert diese Quellen und zieht sie zu einem Gesamtbild zusammen, das in der deutschen Oeffentlichkeit selten so kompakt zu finden ist.
+Das macht "Die wahren Verschwörer" zu einer ungewoehnlich gut belegten Lektuere. Von Buelow arbeitet sich systematisch durch die Geschichte verdeckter Operationen: die CIA-gestuetzten Putsche im Iran (1953) und in Guatemala (1954), Operation Mockingbird (Medien-Infiltration), Operation Gladio (NATO-Geheimarmeen in Europa), die Iran-Contra-Affaere, MK-Ultra. Vieles davon ist heute durch Freedom-of-Information-Act-Dokumente und Parlamentsuntersuchungen offiziell bestaetigt. Von Buelow zitiert diese Quellen und zieht sie zu einem Gesamtbild zusammen, das in der deutschen Oeffentlichkeit selten so kompakt zu finden ist.
 
 Strittig wird er, wenn er 9/11 behandelt - hier vertritt er Thesen, die der offiziellen Darstellung widersprechen und die er selbst als "Hypothesen" bezeichnet, die aber von vielen Historikern und Ingenieuren zurueckgewiesen werden. Diesen Teil solltest du kritisch lesen. Der Wert des Buches liegt nicht im 9/11-Kapitel, sondern in der nuechternen Bestandsaufnahme dessen, was Geheimdienste nachweislich getan haben - und in der strukturellen Frage, wie demokratische Kontrolle ueber Apparate moeglich ist, die per Definition geheim arbeiten.
 
 Was du nach dem Buch erkennst: Geheimdienste sind keine "Aufklaerungs-Behoerden", sondern operative Apparate mit eigener Agenda. Sie fuehren Krieg, organisieren Putsche, finanzieren Medien, koordinieren mit befreundeten Diensten. Die parlamentarische Kontrolle ist in den meisten westlichen Demokratien strukturell schwach - die Kontrolleure erfahren nur, was die Dienste ihnen sagen. Das ist kein Skandal, das ist Systemmerkmal.
 
-Schuetzen tut dich das Wissen vor zwei naiven Annahmen: erstens, dass "unser" Staat per se transparent und kontrolliert handelt; zweitens, dass jede kritische Recherche zu Geheimdiensten automatisch "Verschwoerungstheorie" ist. Die Wahrheit liegt dazwischen, und von Buelow gibt dir die Quellenbasis, dort eigenstaendig zu navigieren.
+Schuetzen tut dich das Wissen vor zwei naiven Annahmen: erstens, dass "unser" Staat per se transparent und kontrolliert handelt; zweitens, dass jede kritische Recherche zu Geheimdiensten automatisch "Verschwörungstheorie" ist. Die Wahrheit liegt dazwischen, und von Buelow gibt dir die Quellenbasis, dort eigenstaendig zu navigieren.
 
 ## 🗝️ Schluessel-Kapitel
 
@@ -372,9 +372,9 @@ Schuetzen tut dich das Wissen vor zwei naiven Annahmen: erstens, dass "unser" St
 
 ## 💬 Zitate
 
-> "Wer Geheimdienste kontrollieren will, muss wissen, was sie tun - was per Definition nicht moeglich ist." — _Einleitung_
+> "Wer Geheimdienste kontrollieren will, muss wissen, was sie tun - was per Definition nicht möglich ist." — _Einleitung_
 
-> "Die wahren Verschwoerer sitzen nicht in Hinterzimmern - sie haben Buerogebaeude und Etathaushalte." — _Kap. 2_
+> "Die wahren Verschwörer sitzen nicht in Hinterzimmern - sie haben Bürogebäude und Etathaushalte." — _Kap. 2_
 
 > "Demokratie und permanenter Geheimkrieg sind langfristig nicht vereinbar." — _Schlusskapitel_
 
@@ -435,7 +435,7 @@ Schuetzen tut dich das Wissen vor zwei naiven Annahmen: erstens, dass "unser" St
 
 Sam Harris ist Neurowissenschaftler und Philosoph, und "Lying" ist eines seiner kuerzesten und radikalsten Buecher. Die These ist einfach: Auch die kleinste Luege - die hoefliche Notluege, das Komplimente-Luegen, das Schoenreden - unterminiert systematisch dein eigenes Urteilsvermoegen und das Vertrauen deiner Mitmenschen. Harris geht so weit zu behaupten, dass eine konsequente Anti-Luegen-Praxis nicht nur ethisch, sondern strategisch ueberlegen ist. Wer nicht luegt, muss sich nichts merken, hat klare Beziehungen, kann nicht erpresst werden und ist ein deutlich schwieriges Manipulationsziel.
 
-Warum gehoert das in die Vorhang-Welt? Weil Manipulation auf zwei Seiten lebt: derjenigen, die manipuliert, und derjenigen, die manipuliert werden kann. Die meisten Manipulations-Techniken (Greene, Cialdini) funktionieren, weil das Opfer selbst nicht ganz ehrlich zu sich oder anderen ist. Wer Schmeichelei akzeptiert, obwohl er weiss dass sie unverdient ist, wird durch Schmeichelei manipulierbar. Wer einen unangenehmen Kollegen aus Hoeflichkeit Sympathie vorspielt, baut eine Beziehungsschuld auf, die spaeter eingefordert wird. Harris zeigt, dass die scheinbar harmlose "weisse Luege" ein Einfallstor fuer groessere Manipulationen ist.
+Warum gehoert das in die Vorhang-Welt? Weil Manipulation auf zwei Seiten lebt: derjenigen, die manipuliert, und derjenigen, die manipuliert werden kann. Die meisten Manipulations-Techniken (Greene, Cialdini) funktionieren, weil das Opfer selbst nicht ganz ehrlich zu sich oder anderen ist. Wer Schmeichelei akzeptiert, obwohl er weiss dass sie unverdient ist, wird durch Schmeichelei manipulierbar. Wer einen unangenehmen Kollegen aus Hoeflichkeit Sympathie vorspielt, baut eine Beziehungsschuld auf, die spaeter eingefordert wird. Harris zeigt, dass die scheinbar harmlose "weiße Lüge" ein Einfallstor fuer groessere Manipulationen ist.
 
 Das Buch ist beunruhigend, weil es konkret wird. Harris diskutiert Faelle: Was sagst du, wenn eine Freundin fragt, ob das Kleid ihr steht? (Die Wahrheit, freundlich formuliert - und es entlastet sie davon, mit einem haesslichen Kleid das Haus zu verlassen.) Was sagst du, wenn ein Kollege fragt, was du von seinem Projekt haeltst? (Die ehrliche Einschaetzung mit konstruktiver Begruendung - alles andere stiehlt ihm die Chance, besser zu werden.) Was sagst du Kindern ueber Geschenke, die ihnen nicht gefallen? (Dass es okay ist, etwas nicht zu moegen - statt einer Theaterauffuehrung der Dankbarkeit.)
 
@@ -447,19 +447,19 @@ Schuetzen tut dich das Wissen davor, in fremder Erwartung gefangen zu bleiben. W
 
 1. **What Is a Lie?**: Praezise Definition - Luege ist die bewusste Falschdarstellung mit Taeuschungsabsicht.
 2. **The Mirror of Honesty**: Wie Ehrlichkeit ein lebenslanges Selbstoptimierungs-Feedback erzeugt.
-3. **Two Kinds of Lies**: Die Unterscheidung zwischen "Luegen aus Bequemlichkeit" und "Luegen aus Notwendigkeit" (z.B. Nazis an der Tuer) - sehr selten die zweite Kategorie.
-4. **White Lies**: Warum auch die "weisse Luege" toxisch ist - sie nimmt dem Anderen die Chance auf echte Information.
+3. **Two Kinds of Lies**: Die Unterscheidung zwischen "Lügen aus Bequemlichkeit" und "Lügen aus Notwendigkeit" (z.B. Nazis an der Tuer) - sehr selten die zweite Kategorie.
+4. **White Lies**: Warum auch die "weiße Lüge" toxisch ist - sie nimmt dem Anderen die Chance auf echte Information.
 5. **Trust**: Wie chronisches Kleinluegen Vertrauen erodiert - in Beziehungen, in Teams, in Gesellschaften.
 6. **Faux Friendship and Group Identity**: Wie Mitlaeufertum-Luegen ("ich seh das auch so") Echo-Kammern verfestigen.
 7. **Big Lies**: Wie aus Kleinluegen-Kultur grosse politische Luegen kulturell erst moeglich werden.
 
 ## 💬 Zitate
 
-> "Falsche Worte sind nicht nur in sich selbst boese, sie infizieren auch die Seele mit Boesem." — _Sokrates, von Harris zitiert_
+> "Falsche Worte sind nicht nur in sich selbst böse, sie infizieren auch die Seele mit Boesem." — _Sokrates, von Harris zitiert_
 
-> "Eine Welt ohne Luegen waere eine andere Welt - aber sehr wahrscheinlich eine bessere." — _Vorwort_
+> "Eine Welt ohne Lügen wäre eine andere Welt - aber sehr wahrscheinlich eine bessere." — _Vorwort_
 
-> "Wer nicht luegen muss, lebt in einer einfacheren Realitaet als jeder, der luegt." — _Kap. 2_
+> "Wer nicht lügen muss, lebt in einer einfacheren Realität als jeder, der lügt." — _Kap. 2_
 
 ## ⚠️ Anti-Manipulation-Werkzeug
 
@@ -506,7 +506,7 @@ Schuetzen tut dich das Wissen davor, in fremder Erwartung gefangen zu bleiben. W
     world: 'vorhang',
     title: 'Bohemian Grove - Cult of Conspiracy',
     description:
-        'Hansons umstrittene Recherche zum legendaeren US-Elite-Treffen - mehr Reportage als wissenschaftliche Studie.',
+        'Hansons umstrittene Recherche zum legendären US-Elite-Treffen - mehr Reportage als wissenschaftliche Studie.',
     fullContent: '''# Bohemian Grove - Cult of Conspiracy
 
 > _Hansons umstrittene Recherche zum legendaeren US-Elite-Treffen - mehr Reportage als wissenschaftliche Studie._
@@ -538,7 +538,7 @@ Schuetzen tut dich die Lektuere davor, "informelle Treffen ohne Tagesordnung" al
 
 ## 💬 Zitate
 
-> "Wenn 2.500 der maechtigsten Maenner der USA zwei Wochen ungestoert zusammen sind, wuerde es ueberraschen, wenn dabei nichts entstuende." — _Vorwort_
+> "Wenn 2.500 der mächtigsten Männer der USA zwei Wochen ungestört zusammen sind, würde es überraschen, wenn dabei nichts entstünde." — _Vorwort_
 
 > "Nicht das Ritual ist beunruhigend - beunruhigend ist die Liste der Anwesenden." — _Kap. 4_
 
@@ -589,7 +589,7 @@ Schuetzen tut dich die Lektuere davor, "informelle Treffen ohne Tagesordnung" al
     world: 'vorhang',
     title: 'Confessions of an Economic Hitman',
     description:
-        'Perkins beschreibt aus erster Hand, wie Entwicklungslaender durch ueberteuerte Kredite gezielt in Abhaengigkeit getrieben werden.',
+        'Perkins beschreibt aus erster Hand, wie Entwicklungsländer durch ueberteuerte Kredite gezielt in Abhängigkeit getrieben werden.',
     fullContent: '''# Confessions of an Economic Hitman
 
 > _Perkins beschreibt aus erster Hand, wie Entwicklungslaender durch ueberteuerte Kredite gezielt in Abhaengigkeit getrieben werden._
@@ -613,18 +613,18 @@ Schuetzen tut dich die Lektuere vor zwei Naivitaeten. Erstens: dass "freier Hand
 1. **Becoming an Economic Hitman**: Wie Perkins rekrutiert und trainiert wurde - Einblick in die Sozialisation des Apparats.
 2. **Saudi Arabia Money-Laundering Affair**: Der Petrodollar-Deal der 1970er - Saudis kaufen US-Treasuries, USA garantieren das Regime.
 3. **Iran's King of Kings**: Der Schah von Persien - wie ein US-installierter Herrscher zur Eskalation der Revolution beitrug.
-4. **Ecuador and Panama**: Die Faelle Roldos und Torrijos - beide starben kurz hintereinander bei Flugzeug-"Unfaellen".
+4. **Ecuador and Panama**: Die Faelle Roldos und Torrijos - beide starben kurz hintereinander bei Flugzeug-"Unfällen".
 5. **Indonesia: Lessons for an EHM**: Wie Perkins als junger Mann die Mechanik lernte.
 6. **The United States Invades Panama**: Wie die persoenliche Beziehung Bush-Noriega zum Krieg eskalierte.
 7. **The Conscience of an Economic Hitman**: Perkins persoenlicher Bruch mit dem System.
 
 ## 💬 Zitate
 
-> "Wir wurden trainiert, Weltkarten zu sehen, auf denen Laender wie Schachfiguren standen." — _Kap. 3_
+> "Wir wurden trainiert, Weltkarten zu sehen, auf denen Länder wie Schachfiguren standen." — _Kap. 3_
 
 > "Niemand sagte uns 'tut Boeses' - sie sagten 'tut den Job', und der Rest folgte logisch." — _Kap. 7_
 
-> "Wenn ein Land seinen Glaeubigern nicht mehr Nein sagen kann, ist seine Demokratie eine Fassade." — _Schluss_
+> "Wenn ein Land seinen Gläubigern nicht mehr Nein sagen kann, ist seine Demokratie eine Fassade." — _Schluss_
 
 ## ⚠️ Anti-Manipulation-Werkzeug
 
@@ -681,7 +681,7 @@ Schuetzen tut dich die Lektuere vor zwei Naivitaeten. Erstens: dass "freier Hand
 
 ## 🎭 Warum dieses Buch den Vorhang lueftet
 
-Daniele Ganser ist Schweizer Historiker, promovierte am Londoner King's College, und seine Doktorarbeit "NATO's Secret Armies" ist bis heute die einzige umfassende akademische Studie zu einem Phaenomen, das offiziell bis 1990 nicht existierte: den NATO-Stay-Behind-Strukturen, in Italien als "Gladio" bekannt. Diese geheimen paramilitaerischen Netzwerke wurden in den 1950er Jahren in fast allen westeuropaeischen Staaten aufgebaut, finanziert von CIA und MI6, koordiniert durch NATO-Strukturen. Offizieller Zweck: Im Falle eines sowjetischen Einmarschs aktiver Widerstand. Tatsaechliche Aktivitaet, wie italienische Parlamentsuntersuchungen zeigten: Verwicklung in den "anni di piombo", die "bleiernen Jahre" politischer Terroranschlaege in Italien zwischen 1969 und 1984.
+Daniele Ganser ist Schweizer Historiker, promovierte am Londoner King's College, und seine Doktorarbeit "NATO's Secret Armies" ist bis heute die einzige umfassende akademische Studie zu einem Phänomen, das offiziell bis 1990 nicht existierte: den NATO-Stay-Behind-Strukturen, in Italien als "Gladio" bekannt. Diese geheimen paramilitärischen Netzwerke wurden in den 1950er Jahren in fast allen westeuropäischen Staaten aufgebaut, finanziert von CIA und MI6, koordiniert durch NATO-Strukturen. Offizieller Zweck: Im Falle eines sowjetischen Einmarschs aktiver Widerstand. Tatsächliche Aktivität, wie italienische Parlamentsuntersuchungen zeigten: Verwicklung in den "anni di piombo", die "bleiernen Jahre" politischer Terroranschlaege in Italien zwischen 1969 und 1984.
 
 Das Bemerkenswerte: Existenz und Grundzuege sind nicht spekulativ. Am 3. August 1990 bestaetigte der italienische Ministerpraesident Giulio Andreotti vor dem Parlament die Existenz von Gladio. Das Europaeische Parlament verabschiedete am 22. November 1990 eine Resolution, die die Aufloesung aller Gladio-Strukturen und eine umfassende Untersuchung forderte. Mehrere Laender (Italien, Belgien, Schweiz) fuehrten Parlamentsuntersuchungen durch. Was Ganser leistet, ist die systematische Zusammenstellung dieser Quellen in eine Gesamtdarstellung - Land fuer Land, mit Akten, Zeugenaussagen, Gerichtsurteilen.
 
@@ -705,11 +705,11 @@ Schuetzen tut dich die Lektuere davor, "NATO-Strukturen" pauschal als demokratis
 
 ## 💬 Zitate
 
-> "Eine Demokratie, die geheime militaerische Strukturen ohne parlamentarische Kontrolle duldet, ist eine eingeschraenkte Demokratie." — _Schluss_
+> "Eine Demokratie, die geheime militärische Strukturen ohne parlamentarische Kontrolle duldet, ist eine eingeschränkte Demokratie." — _Schluss_
 
-> "Was als Schutz vor Kommunismus geplant war, wurde in mehreren Faellen zur Bedrohung der eigenen Bevoelkerung." — _Kap. 1_
+> "Was als Schutz vor Kommunismus geplant war, wurde in mehreren Fällen zur Bedrohung der eigenen Bevölkerung." — _Kap. 1_
 
-> "Gladio ist nicht widerlegt - Gladio ist offiziell bestaetigt." — _Vorwort_
+> "Gladio ist nicht widerlegt - Gladio ist offiziell bestätigt." — _Vorwort_
 
 ## ⚠️ Anti-Manipulation-Werkzeug
 
@@ -758,7 +758,7 @@ Schuetzen tut dich die Lektuere davor, "NATO-Strukturen" pauschal als demokratis
     world: 'vorhang',
     title: 'Goldman Sachs - Die Bank, die die Welt regiert',
     description:
-        'Cohan rekonstruiert nuechtern, wie eine Investmentbank die wichtigsten Schaltstellen westlicher Wirtschaftspolitik besetzte.',
+        'Cohan rekonstruiert nüchtern, wie eine Investmentbank die wichtigsten Schaltstellen westlicher Wirtschaftspolitik besetzte.',
     fullContent: '''# Goldman Sachs - Die Bank, die die Welt regiert
 
 > _Cohan rekonstruiert nuechtern, wie eine Investmentbank die wichtigsten Schaltstellen westlicher Wirtschaftspolitik besetzte._
@@ -767,7 +767,7 @@ Schuetzen tut dich die Lektuere davor, "NATO-Strukturen" pauschal als demokratis
 
 ## 🎭 Warum dieses Buch den Vorhang lueftet
 
-William Cohan war selbst 17 Jahre Investment-Banker bei JP Morgan, Lazard und Merrill Lynch, bevor er Wirtschaftsjournalist wurde. Sein 700-seitiges Werk ueber Goldman Sachs basiert auf hunderten Interviews mit aktuellen und ehemaligen Partnern, internen Memos, SEC-Dokumenten und Gerichtsakten. Es ist kein investigatives Pamphlet, sondern eine akribische historische Rekonstruktion - was sie umso unerschuetterlicher macht. Was Cohan dokumentiert, ist nicht "Bank macht Geschaefte", sondern "Bank wird systematisch zur Personalreserve fuer Regierungspositionen".
+William Cohan war selbst 17 Jahre Investment-Banker bei JP Morgan, Lazard und Merrill Lynch, bevor er Wirtschaftsjournalist wurde. Sein 700-seitiges Werk ueber Goldman Sachs basiert auf hunderten Interviews mit aktuellen und ehemaligen Partnern, internen Memos, SEC-Dokumenten und Gerichtsakten. Es ist kein investigatives Pamphlet, sondern eine akribische historische Rekonstruktion - was sie umso unerschuetterlicher macht. Was Cohan dokumentiert, ist nicht "Bank macht Geschäfte", sondern "Bank wird systematisch zur Personalreserve für Regierungspositionen".
 
 Die Zahlen sind erschreckend. US-Finanzminister aus Goldman Sachs: Robert Rubin (Clinton, 1995-1999), Henry Paulson (G.W. Bush, 2006-2009), Steven Mnuchin (Trump, 2017-2021). EZB-Praesident: Mario Draghi (vorher Goldman Sachs International). Italienischer Ministerpraesident: Mario Monti (Berater), Mario Draghi (2021-2022). Notenbankchefs in Australien, Kanada, England - oft mit Goldman-Hintergrund. Cohan beschreibt nicht eine Verschwoerung, sondern ein Drehtuer-System: Wer in einer Spitzenposition bei Goldman war, hat eine realistische Chance auf eine zentrale politische Position - und umgekehrt.
 
@@ -793,9 +793,9 @@ Schuetzen tut dich die Lektuere vor zwei Reflexen. Erstens vor der Annahme, dass
 
 > "Wir tun Gottes Arbeit." — _Lloyd Blankfein (Goldman-CEO 2009)_
 
-> "Goldman Sachs ist keine Bank wie andere - sie ist eine Personalreserve fuer Regierungen, die zufaellig auch Bankgeschaefte macht." — _Cohan, Kap. 7_
+> "Goldman Sachs ist keine Bank wie andere - sie ist eine Personalreserve für Regierungen, die zufällig auch Bankgeschäfte macht." — _Cohan, Kap. 7_
 
-> "Die Hand, die regulieren soll, hat die Hand gefuettert, die sie selbst gross gemacht hat." — _Schluss_
+> "Die Hand, die regulieren soll, hat die Hand gefüttert, die sie selbst groß gemacht hat." — _Schluss_
 
 ## ⚠️ Anti-Manipulation-Werkzeug
 
@@ -858,11 +858,11 @@ Mueller unterscheidet drei Ebenen: Sprach-Manipulation (Suggestivfragen, semanti
 
 Was das Buch wertvoll macht, ist die Konkretheit. Statt nur "Suggestivfrage" als Konzept zu erklaeren, gibt Mueller Dialoge: "Sie wollen doch sicher, dass Ihre Kinder eine sichere Zukunft haben, oder?" - hier ist die Frage so formuliert, dass jede Antwort ausser Ja absurd erscheint, obwohl der eigentliche Inhalt (z.B. ein Versicherungsabschluss) damit gar nichts zu tun hat. Mueller bietet vier Antwortvarianten, die das Spiel sichtbar machen, ohne den Gespraechspartner zu bruskieren.
 
-Aehnlich praezise behandelt er die "Verankerung" (man nennt zuerst eine extreme Zahl, damit der spaetere "Kompromiss" gross erscheint), das "Reframing" (man stellt den gleichen Inhalt in einen anderen Kontext - "Sie verlieren 5.000 Euro" wirkt anders als "Sie sparen sich 5.000 Euro Folgekosten"), die "Aufmerksamkeits-Lenkung" (Politiker und Werber lenken systematisch von Schwachstellen ab) und den "Konsens-Trick" ("Alle vernuenftigen Menschen sehen das so").
+Aehnlich praezise behandelt er die "Verankerung" (man nennt zuerst eine extreme Zahl, damit der spaetere "Kompromiss" gross erscheint), das "Reframing" (man stellt den gleichen Inhalt in einen anderen Kontext - "Sie verlieren 5.000 Euro" wirkt anders als "Sie sparen sich 5.000 Euro Folgekosten"), die "Aufmerksamkeits-Lenkung" (Politiker und Werber lenken systematisch von Schwachstellen ab) und den "Konsens-Trick" ("Alle vernünftigen Menschen sehen das so").
 
 Eine Schwaeche des Buches: Die Beispiele wirken manchmal etwas konstruiert, der Stil ist eher Ratgeber- als Fachbuch-Stil. Wer akademische Tiefe sucht, ist bei Cialdini besser bedient. Aber wer ein direktes Anwender-Handbuch will, das nach dem Lesen sofort nuetzlich ist, findet bei Mueller genau das. Es ist die "Toolbox" zur "Theorie" von Cialdini und der "Geschichte" von Greene.
 
-Was du nach dem Buch erkennst: Manipulation ist nicht etwas, was "boese Menschen" tun und "gute Menschen" lassen. Es ist ein Spektrum, das vom hoeflichen Smalltalk (auch manipulativ, im weiten Sinne) bis zur Erpressung reicht. Fast alle Menschen wenden manipulative Techniken an, oft unbewusst. Wer sie kennt, kann waehlen: ob er mitmacht, ob er sie offenlegt, ob er sie selbst klug einsetzt.
+Was du nach dem Buch erkennst: Manipulation ist nicht etwas, was "böse Menschen" tun und "gute Menschen" lassen. Es ist ein Spektrum, das vom hoeflichen Smalltalk (auch manipulativ, im weiten Sinne) bis zur Erpressung reicht. Fast alle Menschen wenden manipulative Techniken an, oft unbewusst. Wer sie kennt, kann waehlen: ob er mitmacht, ob er sie offenlegt, ob er sie selbst klug einsetzt.
 
 Schuetzen tut dich die Lektuere vor dem haeufigsten Manipulationsopfer-Profil: dem netten, hoeflichen Menschen, der "keinen Konflikt will" und deshalb jeder rhetorischen Vereinnahmung ausweicht, statt sie zu adressieren. Mueller zeigt, dass man freundlich UND klar Grenzen ziehen kann - das ist eine erlernbare Faehigkeit.
 
@@ -878,7 +878,7 @@ Schuetzen tut dich die Lektuere vor dem haeufigsten Manipulationsopfer-Profil: d
 
 ## 💬 Zitate
 
-> "Die wirksamste Manipulation ist die, die das Opfer fuer eine eigene Entscheidung haelt." — _Einleitung_
+> "Die wirksamste Manipulation ist die, die das Opfer für eine eigene Entscheidung hält." — _Einleitung_
 
 > "Eine Suggestivfrage zu erkennen ist einfach - die Schwierigkeit ist, sie nicht zu beantworten." — _Kap. 2_
 
@@ -964,11 +964,11 @@ Schuetzen tut dich die Lektuere vor zwei Reflexen: dem naiven "Demokratie funkti
 
 ## 💬 Zitate
 
-> "Die Maechtigen sind keine, die einsame Entscheidungen treffen - sie sind die, die in den Institutionen entscheiden, deren Entscheidungen Konsequenzen haben." — _Kap. 1_
+> "Die Mächtigen sind keine, die einsame Entscheidungen treffen - sie sind die, die in den Institutionen entscheiden, deren Entscheidungen Konsequenzen haben." — _Kap. 1_
 
 > "Eine Elite ist nicht durch Geld definiert, sondern durch Position." — _Kap. 4_
 
-> "Die Massenmedien produzieren die Illusion von Partizipation - ihre tatsaechliche Funktion ist Beruhigung." — _Kap. 9_
+> "Die Massenmedien produzieren die Illusion von Partizipation - ihre tatsächliche Funktion ist Beruhigung." — _Kap. 9_
 
 ## ⚠️ Anti-Manipulation-Werkzeug
 
@@ -1034,9 +1034,9 @@ Was die Journalisten taten, variierte: Manche lieferten der CIA Informationen au
 
 Bernsteins Befund ist nicht spekulativ. Er stuetzt sich auf 1976 deklassifizierte CIA-Dokumente, auf Aussagen mehrerer CIA-Direktoren (William Colby bestaetigte das Programm 1973 grundlegend) und auf die Befunde des Church Committee. Die CIA selbst gab in einer Stellungnahme 1976 zu, "rund 50" Journalisten als Mitarbeiter gefuehrt zu haben - eine Zahl, die Bernstein durch sein Quellenmaterial deutlich nach oben korrigierte.
 
-Was du nach dem Essay erkennst: Die Vorstellung einer scharfen Trennung zwischen "freier Presse" und "Geheimdiensten" war zumindest in den USA der Nachkriegszeit eine Fiktion. Hochrangige Verleger haben aktiv kooperiert - oft aus Patriotismus im Kalten Krieg, nicht aus Korruption -, aber das Ergebnis war eine Presse, die in zentralen Themen (Kuba, Vietnam, Iran, Italien) systematisch von der CIA mitgestaltet wurde. Wie weit das heute noch reicht, ist eine offene Frage. Bernstein selbst sagte 2007 in einem Interview, er gehe davon aus, dass die Strukturen "in modernerer Form weitergefuehrt werden".
+Was du nach dem Essay erkennst: Die Vorstellung einer scharfen Trennung zwischen "freier Presse" und "Geheimdiensten" war zumindest in den USA der Nachkriegszeit eine Fiktion. Hochrangige Verleger haben aktiv kooperiert - oft aus Patriotismus im Kalten Krieg, nicht aus Korruption -, aber das Ergebnis war eine Presse, die in zentralen Themen (Kuba, Vietnam, Iran, Italien) systematisch von der CIA mitgestaltet wurde. Wie weit das heute noch reicht, ist eine offene Frage. Bernstein selbst sagte 2007 in einem Interview, er gehe davon aus, dass die Strukturen "in modernerer Form weitergeführt werden".
 
-Schuetzen tut dich die Lektuere vor zwei Reflexen. Erstens vor naivem Medien-Vertrauen ("der Mainstream sagt schon die Wahrheit"). Zweitens vor pauschalem Medien-Misstrauen ("alles Luegenpresse"). Die Realitaet ist diffizil: Es gibt grossartige Journalisten, es gibt korrumpierte Medien-Strukturen, beides existiert gleichzeitig. Bernstein selbst ist das beste Beispiel - er hat als Insider-Journalist die Korruption der eigenen Branche offengelegt.
+Schuetzen tut dich die Lektuere vor zwei Reflexen. Erstens vor naivem Medien-Vertrauen ("der Mainstream sagt schon die Wahrheit"). Zweitens vor pauschalem Medien-Misstrauen ("alles Lügenpresse"). Die Realitaet ist diffizil: Es gibt grossartige Journalisten, es gibt korrumpierte Medien-Strukturen, beides existiert gleichzeitig. Bernstein selbst ist das beste Beispiel - er hat als Insider-Journalist die Korruption der eigenen Branche offengelegt.
 
 ## 🗝️ Schluessel-Kapitel
 
@@ -1050,11 +1050,11 @@ Schuetzen tut dich die Lektuere vor zwei Reflexen. Erstens vor naivem Medien-Ver
 
 ## 💬 Zitate
 
-> "Die Beziehung der CIA zu den amerikanischen Medien war nicht eine Affaere mit einigen Reportern - sie war eine systematische Allianz mit der Spitze der grossen Verlagshaeuser." — _Rolling Stone, 1977_
+> "Die Beziehung der CIA zu den amerikanischen Medien war nicht eine Affäre mit einigen Reportern - sie war eine systematische Allianz mit der Spitze der großen Verlagshäuser." — _Rolling Stone, 1977_
 
-> "Mehr als 400 amerikanische Journalisten haben verdeckt fuer die CIA gearbeitet." — _Einleitung_
+> "Mehr als 400 amerikanische Journalisten haben verdeckt für die CIA gearbeitet." — _Einleitung_
 
-> "Die Verleger wussten Bescheid - und in vielen Faellen waren sie die direkten Ansprechpartner der CIA." — _Sektion 'The Publishers'_
+> "Die Verleger wussten Bescheid - und in vielen Fällen waren sie die direkten Ansprechpartner der CIA." — _Sektion 'The Publishers'_
 
 ## ⚠️ Anti-Manipulation-Werkzeug
 
@@ -1101,9 +1101,9 @@ Schuetzen tut dich die Lektuere vor zwei Reflexen. Erstens vor naivem Medien-Ver
   KnowledgeEntry(
     id: 'vor_book_014',
     world: 'vorhang',
-    title: 'Schattenmaechte (La marche irresistible du nouvel ordre mondial)',
+    title: 'Schattenmächte (La marche irresistible du nouvel ordre mondial)',
     description:
-        'Hillards franzoesisch-katholische Analyse europaeischer Eliten-Strukturen - mit ideologischem Filter lesen.',
+        'Hillards französisch-katholische Analyse europäischer Eliten-Strukturen - mit ideologischem Filter lesen.',
     fullContent:
         '''# Schattenmaechte (La marche irresistible du nouvel ordre mondial)
 
@@ -1119,7 +1119,7 @@ Hillards Verdienst ist die geduldige Dokumentation. Er listet Mitgliedschaften, 
 
 Sein interpretativer Rahmen jedoch ist umstritten. Hillard sieht die europaeische Integration als von einem kleinen Kreis "globalistischer" Eliten gesteuerten Prozess, der nationale Souveraenitaet bewusst aufloest. Diese Lesart teilen einige Beobachter, andere argumentieren, dass die EU vielmehr ein widerspruechliches Geflecht konkurrierender nationaler und sektoraler Interessen ist - mit Eliten-Strukturen, aber ohne zentrale "Steuerung". Du wirst beim Lesen lernen muessen zu trennen: Was sind die dokumentierten Verbindungen (Mitgliederlisten, Finanzfluesse, Personalrotationen)? Und was ist Hillards interpretative Schicht?
 
-Was du nach dem Buch erkennst: Die EU-Politik wird in einem dichten Geflecht informeller Konsultations-Strukturen vorbereitet. Brueksel hat ueber 30.000 registrierte Lobbyisten - mehr als jede andere westliche Hauptstadt ausser Washington. Die European Round Table of Industrialists, gegruendet 1983 vom damaligen Volvo-Chef Pehr Gyllenhammar, hat dokumentiert Einfluss auf die Agenda des Binnenmarkts und mehrerer Erweiterungsrunden gehabt. Foren wie das Friends of Europe, die European Policy Centre und Bruegel beeinflussen die Diskussion ueber Personalentscheidungen. Das ist nicht "Verschwoerung", aber es ist eine Macht-Architektur, die in der oeffentlichen Diskussion selten sichtbar wird.
+Was du nach dem Buch erkennst: Die EU-Politik wird in einem dichten Geflecht informeller Konsultations-Strukturen vorbereitet. Brueksel hat ueber 30.000 registrierte Lobbyisten - mehr als jede andere westliche Hauptstadt ausser Washington. Die European Round Table of Industrialists, gegruendet 1983 vom damaligen Volvo-Chef Pehr Gyllenhammar, hat dokumentiert Einfluss auf die Agenda des Binnenmarkts und mehrerer Erweiterungsrunden gehabt. Foren wie das Friends of Europe, die European Policy Centre und Bruegel beeinflussen die Diskussion ueber Personalentscheidungen. Das ist nicht "Verschwörung", aber es ist eine Macht-Architektur, die in der oeffentlichen Diskussion selten sichtbar wird.
 
 Hillard wirft besondere Aufmerksamkeit auf das Phaenomen, das er "transatlantische Verflechtung" nennt - die enge Personal-Kooperation zwischen europaeischen und US-amerikanischen Eliten-Foren, etwa durch das German Marshall Fund of the United States, das Atlantic Council oder die Munich Security Conference. Dass diese Strukturen existieren, ist unstrittig. Wie man ihre politische Wirkung bewertet, ist Interpretationssache.
 
@@ -1137,11 +1137,11 @@ Schuetzen tut dich die Lektuere vor zwei Naivitaeten. Erstens vor dem Glauben, d
 
 ## 💬 Zitate
 
-> "Die europaeische Integration wurde nicht primaer von Parlamenten getragen, sondern von informellen Foren vorbereitet." — _Einleitung_
+> "Die europäische Integration wurde nicht primär von Parlamenten getragen, sondern von informellen Foren vorbereitet." — _Einleitung_
 
-> "Wer die Mitgliederlisten von Bilderberg und ERT vergleicht, sieht die Koordination ohne dass jemand sie verschwoeren musste." — _Kap. 3_
+> "Wer die Mitgliederlisten von Bilderberg und ERT vergleicht, sieht die Koordination ohne dass jemand sie verschwören musste." — _Kap. 3_
 
-> "Lobbyisten in Bruessel arbeiten nicht im Verborgenen - sie sind das System." — _Kap. 5_
+> "Lobbyisten in Brüssel arbeiten nicht im Verborgenen - sie sind das System." — _Kap. 5_
 
 ## ⚠️ Anti-Manipulation-Werkzeug
 
@@ -1190,7 +1190,7 @@ Schuetzen tut dich die Lektuere vor zwei Naivitaeten. Erstens vor dem Glauben, d
     world: 'vorhang',
     title: 'Die Schatten der Globalisierung',
     description:
-        'Nobelpreistraeger und Ex-Weltbank-Chefoekonom Stiglitz dokumentiert von innen, wie IWF-Politik systematisch versagt hat.',
+        'Nobelpreisträger und Ex-Weltbank-Chefökonom Stiglitz dokumentiert von innen, wie IWF-Politik systematisch versagt hat.',
     fullContent:
         '''# Die Schatten der Globalisierung (Globalization and Its Discontents)
 
@@ -1202,7 +1202,7 @@ Schuetzen tut dich die Lektuere vor zwei Naivitaeten. Erstens vor dem Glauben, d
 
 Joseph Stiglitz ist Wirtschaftsnobelpreistraeger (2001), war von 1995 bis 1997 Chefvolkswirt im US-Council of Economic Advisers unter Praesident Clinton und anschliessend von 1997 bis 2000 Chefoekonom der Weltbank. "Die Schatten der Globalisierung" ist also kein Pamphlet eines Aussenseiters, sondern die Abrechnung eines absoluten Insiders. Stiglitz war direkt dabei, als IWF und Weltbank ihre Politik gegenueber den Asien-Krisenlaendern (1997), Russland (Schocktherapie nach 1991), Lateinamerika und Afrika konzipierten. Sein Befund nach diesen Jahren: Die "Strukturanpassungsprogramme" haben die meisten der betreuten Laender nicht stabilisiert, sondern destabilisiert - und das war strukturell vorhersehbar.
 
-Stiglitz schreibt nicht aus einer ideologischen Position, sondern aus einer methodischen. Sein Vorwurf an den IWF ist nicht "boese Absicht", sondern intellektuelle Verengung: Eine kleine Gruppe von Oekonomen mit identischer Ausbildung (US-Eliteunis, vor allem Chicago School) wandte ein standardisiertes Rezept ("Washington Consensus" - Privatisierung, Deregulierung, Sparpolitik, Kapitalmarkt-Oeffnung) auf voellig unterschiedliche Volkswirtschaften an, ohne empirische Anpassung. Wo das Rezept scheiterte (Indonesien 1998, Argentinien 2001), wurde nicht die Theorie korrigiert, sondern den jeweiligen Regierungen "mangelnde Umsetzung" vorgeworfen.
+Stiglitz schreibt nicht aus einer ideologischen Position, sondern aus einer methodischen. Sein Vorwurf an den IWF ist nicht "böse Absicht", sondern intellektuelle Verengung: Eine kleine Gruppe von Oekonomen mit identischer Ausbildung (US-Eliteunis, vor allem Chicago School) wandte ein standardisiertes Rezept ("Washington Consensus" - Privatisierung, Deregulierung, Sparpolitik, Kapitalmarkt-Oeffnung) auf voellig unterschiedliche Volkswirtschaften an, ohne empirische Anpassung. Wo das Rezept scheiterte (Indonesien 1998, Argentinien 2001), wurde nicht die Theorie korrigiert, sondern den jeweiligen Regierungen "mangelnde Umsetzung" vorgeworfen.
 
 Was Stiglitz besonders glaubwuerdig macht, ist seine Bereitschaft, eigene fruehere Positionen zu revidieren. Er war urspruenglich Befuerworter der Kapitalmarkt-Oeffnung; nach der Asien-Krise musste er anerkennen, dass freier Kapitalverkehr in fragilen Volkswirtschaften oft Ueberschwemmung-und-Flucht-Dynamiken erzeugt, die ganze Laender ruinieren koennen. Er beschreibt das nicht mit Selbstmitleid, sondern als Beispiel dafuer, wie wissenschaftliche Bescheidenheit aussehen muesste.
 
@@ -1224,15 +1224,15 @@ Schuetzen tut dich die Lektuere vor zwei naiven Reflexen. Erstens vor dem Glaube
 
 ## 💬 Zitate
 
-> "Was am IWF problematisch ist, ist nicht primaer das, was er entscheidet - sondern wie wenig demokratische Legitimation diese Entscheidungen haben." — _Kap. 1_
+> "Was am IWF problematisch ist, ist nicht primär das, was er entscheidet - sondern wie wenig demokratische Legitimation diese Entscheidungen haben." — _Kap. 1_
 
 > "Wir hatten eine intellektuelle Hegemonie, in der jede abweichende Stimme nicht widerlegt, sondern als unwissenschaftlich klassifiziert wurde." — _Kap. 6_
 
-> "Das Schlimmste war nicht der Fehler - das Schlimmste war die Unfaehigkeit, den Fehler zu erkennen." — _Schluss_
+> "Das Schlimmste war nicht der Fehler - das Schlimmste war die Unfähigkeit, den Fehler zu erkennen." — _Schluss_
 
 ## ⚠️ Anti-Manipulation-Werkzeug
 
-**Die Empfehlung-vs.-Empirie-Pruefung**: Wann immer du eine "alternativlose" Wirtschaftspolitik-Empfehlung hoerst (Privatisierung, Deregulierung, Sparpolitik, Hochzins, etc.), frage zwei Dinge: (1) Welche Faelle gibt es, in denen genau diese Politik so umgesetzt wurde? (2) Was waren dort die empirischen Ergebnisse nach 5, 10, 20 Jahren? Die meisten "Sachzwaenge" loesen sich auf, sobald du sie an realen Daten misst. Stiglitz' Buch ist eine 300-Seiten-Lektion in dieser einfachen Methodik.
+**Die Empfehlung-vs.-Empirie-Pruefung**: Wann immer du eine "alternativlose" Wirtschaftspolitik-Empfehlung hoerst (Privatisierung, Deregulierung, Sparpolitik, Hochzins, etc.), frage zwei Dinge: (1) Welche Faelle gibt es, in denen genau diese Politik so umgesetzt wurde? (2) Was waren dort die empirischen Ergebnisse nach 5, 10, 20 Jahren? Die meisten "Sachzwänge" loesen sich auf, sobald du sie an realen Daten misst. Stiglitz' Buch ist eine 300-Seiten-Lektion in dieser einfachen Methodik.
 
 ## 🔗 Lies danach
 

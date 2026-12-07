@@ -906,7 +906,7 @@ extension _Widgets3 on _NumerologyCalculatorScreenState {
                 child: ElevatedButton.icon(
                   onPressed: _showAddJournalDialog,
                   icon: const Icon(Icons.edit),
-                  label: const Text('Journal'),
+                  label: const Text('Tagebuch'),
                   style: ElevatedButton.styleFrom(
                     backgroundColor: const Color(0xFF9C27B0),
                     foregroundColor: Colors.white,

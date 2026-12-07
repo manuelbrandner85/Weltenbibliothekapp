@@ -324,9 +324,9 @@ class _RelationshipNumerologyScreenState
         _highlightCard(
           icon: Icons.star_rounded,
           accent: Colors.amberAccent,
-          title: 'Staerkste Achse: ${strongest['label']}',
+          title: 'Stärkste Achse: ${strongest['label']}',
           body:
-              'Score ${strongest['score']}%. Hier zieht ihr besonders gut an einem Strang.',
+              'Wert ${strongest['score']}%. Hier zieht ihr besonders gut an einem Strang.',
         ),
         const SizedBox(height: 8),
         // Wachstumsfeld
@@ -335,8 +335,8 @@ class _RelationshipNumerologyScreenState
           accent: Colors.orangeAccent,
           title: 'Wachstumsfeld: ${weakest['label']}',
           body:
-              'Score ${weakest['score']}%. Hier liegt das groesste Lernpotenzial - '
-              'bewusste Kommunikation und gegenseitiges Verstaendnis bringen euch weiter.',
+              'Wert ${weakest['score']}%. Hier liegt das größte Lernpotenzial - '
+              'bewusste Kommunikation und gegenseitiges Verständnis bringen euch weiter.',
         ),
         const SizedBox(height: 14),
         Container(

@@ -33,13 +33,13 @@ class _FrequencySessionScreenState extends State<FrequencySessionScreen> {
   // Frequency presets (ALL 10 frequencies now have audio support!)
   final Map<String, Map<String, dynamic>> _frequencies = {
     '174': {
-      'name': '174 Hz - Schmerzlinderung',
+      'name': '174 Hz - Ruhe',
       'color': const Color(0xFF1976D2),
       'effect': 'Natürliches Anästhetikum',
       'hasAudio': true
     },
     '285': {
-      'name': '285 Hz - Geweberegenierung',
+      'name': '285 Hz - Neue Kraft',
       'color': const Color(0xFF388E3C),
       'effect': 'Zellheilung & Verjüngung',
       'hasAudio': true
@@ -63,7 +63,7 @@ class _FrequencySessionScreenState extends State<FrequencySessionScreen> {
       'hasAudio': true
     },
     '528': {
-      'name': '528 Hz - DNA-Reparatur',
+      'name': '528 Hz - Ton der Liebe',
       'color': const Color(0xFF4CAF50),
       'effect': 'DNA-Heilung und Liebe',
       'hasAudio': true

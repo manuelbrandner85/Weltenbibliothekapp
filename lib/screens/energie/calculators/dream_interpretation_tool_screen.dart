@@ -67,7 +67,7 @@ class _DreamInterpretationToolScreenState
           tabs: const [
             Tab(icon: Icon(Icons.add_circle_outline), text: 'Neu'),
             Tab(icon: Icon(Icons.auto_stories), text: 'Lexikon'),
-            Tab(icon: Icon(Icons.book), text: 'Journal'),
+            Tab(icon: Icon(Icons.book), text: 'Tagebuch'),
             Tab(icon: Icon(Icons.bar_chart), text: 'Muster'),
           ],
         ),

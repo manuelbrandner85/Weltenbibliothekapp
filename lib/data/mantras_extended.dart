@@ -37,7 +37,7 @@ const List<MantraEntry> mantraLibrary = [
     pronunciation: 'Aaa-Uuu-Mmm (drei Klang-Phasen)',
     simpleTranslation: 'Der Urklang -- Vibration aus der alles entsteht',
     beginnerExplanation: 'Das einfachste und mächtigste Mantra. Wenn du nicht '
-        'weisst womit anfangen: nimm OM. Drei Klangphasen (Aa-Uu-Mmm) entsprechen '
+        'weißt womit anfangen: nimm OM. Drei Klangphasen (Aa-Uu-Mmm) entsprechen '
         'Schöpfung, Erhaltung, Auflösung. Jeder kann OM tönen -- selbst leise '
         'gedacht wirkt es.',
     effects: ['Beruhigung', 'Erdung', 'Meditation', 'Klarheit'],
@@ -65,7 +65,7 @@ const List<MantraEntry> mantraLibrary = [
       'Bei Schlafproblemen',
       'In der U-Bahn',
       'Bei Angst-Wellen',
-      'Vor schwerem Gespraech'
+      'Vor schwerem Gespräch'
     ],
     recommendedReps: 27,
     emoji: '🌬️',
@@ -100,13 +100,13 @@ const List<MantraEntry> mantraLibrary = [
         'Du rufst die Qualität des Mitgefühls in dir wach -- für dich und '
         'für andere. Besonders schön wenn du wütend, urteilend oder hart '
         'gegen dich selbst bist.',
-    effects: ['Mitgefuehl', 'Selbstmitgefuehl', 'Versoehnung', 'Sanftheit'],
+    effects: ['Mitgefühl', 'Selbstmitgefühl', 'Versöhnung', 'Sanftheit'],
     situations: [
       'Bei Streit',
       'Bei Selbstkritik',
       'Bei Trauer',
       'Beim Gehen mit anderen',
-      'Vor Versoehnungs-Gespraech'
+      'Vor Versöhnungs-Gespräch'
     ],
     recommendedReps: 108,
     emoji: '🪷',
@@ -123,7 +123,7 @@ const List<MantraEntry> mantraLibrary = [
     effects: ['Klarheit', 'Erleuchtung', 'Konzentration', 'Morgenenergie'],
     situations: [
       'Morgens beim Aufstehen',
-      'Vor Pruefung',
+      'Vor Prüfung',
       'Vor wichtiger Arbeit',
       'Beim Lernen'
     ],
@@ -142,7 +142,7 @@ const List<MantraEntry> mantraLibrary = [
     effects: ['Neuanfang', 'Hindernis-Loesung', 'Mut', 'Klarheit'],
     situations: [
       'Vor neuem Projekt',
-      'Vor Geschaeftsstart',
+      'Vor Geschäftsstart',
       'Bei Blockade',
       'Vor Job-Wechsel',
       'Vor Umzug'
@@ -179,7 +179,7 @@ const List<MantraEntry> mantraLibrary = [
     beginnerExplanation: 'Wunsch für alle Wesen. Du sendest gutes mit deinem '
         'Atem in die Welt. Wirkt erstaunlich tief auch für dich selbst -- '
         'wenn du Gluck wünscht, wirst du selbst empfänglicher dafür.',
-    effects: ['Mitgefuehl', 'Verbundenheit', 'Freude', 'Grosszuegigkeit'],
+    effects: ['Mitgefühl', 'Verbundenheit', 'Freude', 'Großzügigkeit'],
     situations: [
       'Wenn du einsam bist',
       'Bei Frust mit anderen',
@@ -199,9 +199,9 @@ const List<MantraEntry> mantraLibrary = [
     beginnerExplanation: 'Kundalini-Yoga-Mantra. Sehr direkt: du erinnerst '
         'dich daran, dass dein innerstes Wesen wahr und echt ist. Bei '
         'Unsicherheit über dich selbst sehr klärend.',
-    effects: ['Authentizitaet', 'Selbstvertrauen', 'Klarheit'],
+    effects: ['Authentizität', 'Selbstvertrauen', 'Klarheit'],
     situations: [
-      'Vor wichtigem Gespraech',
+      'Vor wichtigem Gespräch',
       'Bei Selbstzweifel',
       'Morgens als Affirmation'
     ],
@@ -217,7 +217,7 @@ const List<MantraEntry> mantraLibrary = [
     beginnerExplanation: 'Klassisches Wohlstands- und Fülle-Mantra. Lakshmi '
         'steht für Reichtum in allen Formen -- Liebe, Gesundheit, materiell. '
         'Bei chronischer Mangel-Stimmung sehr nützlich.',
-    effects: ['Wohlstand', 'Fuelle', 'Empfaenglichkeit', 'Dankbarkeit'],
+    effects: ['Wohlstand', 'Fülle', 'Empfänglichkeit', 'Dankbarkeit'],
     situations: [
       'Bei Geldsorgen',
       'Vor Verhandlungen',
@@ -236,7 +236,7 @@ const List<MantraEntry> mantraLibrary = [
     beginnerExplanation: 'Tibetisches Mantra der Grünen Tara. Sie ist die '
         'schnelle, mitfühlende Beschützerin. Bei akuter Angst oder Panik '
         'sehr stark.',
-    effects: ['Schutz', 'Mut', 'Angstaufloesung', 'Sanftheit'],
+    effects: ['Schutz', 'Mut', 'Angstauflösung', 'Sanftheit'],
     situations: [
       'Bei Angstattacke',
       'Bei Reise-Angst',
@@ -296,17 +296,17 @@ List<MantraEntry> mantrasForSituation(String s) =>
 // ── 21-Tage-Beruhigungs-Praxis ────────────────────────────────────────
 // Bereich M6: Anfaenger-Plan, leichte Steigerung.
 const List<Map<String, String>> mantraJourney21Days = [
-  {'day': '1', 'mantra': 'om', 'focus': 'Erste Beruehrung', 'reps': '9'},
+  {'day': '1', 'mantra': 'om', 'focus': 'Erste Berührung', 'reps': '9'},
   {'day': '2', 'mantra': 'om', 'focus': 'Atem spueren', 'reps': '9'},
   {'day': '3', 'mantra': 'soham', 'focus': 'Atem als Mantra', 'reps': '27'},
   {'day': '4', 'mantra': 'soham', 'focus': 'Beim Einschlafen', 'reps': '27'},
   {'day': '5', 'mantra': 'shanti', 'focus': 'Frieden-Schluss', 'reps': '9'},
-  {'day': '6', 'mantra': 'om', 'focus': 'Vor dem Frueh-stueck', 'reps': '27'},
+  {'day': '6', 'mantra': 'om', 'focus': 'Vor dem Früh-stück', 'reps': '27'},
   {'day': '7', 'mantra': 'soham', 'focus': '7-Tage-Reflexion', 'reps': '27'},
   {
     'day': '8',
     'mantra': 'manipadme',
-    'focus': 'Selbstmitgefuehl',
+    'focus': 'Selbstmitgefühl',
     'reps': '27'
   },
   {
@@ -315,7 +315,7 @@ const List<Map<String, String>> mantraJourney21Days = [
     'focus': 'Anderen wohlgesonnen',
     'reps': '27'
   },
-  {'day': '10', 'mantra': 'lokah', 'focus': 'Wuensche fuer alle', 'reps': '27'},
+  {'day': '10', 'mantra': 'lokah', 'focus': 'Wünsche für alle', 'reps': '27'},
   {'day': '11', 'mantra': 'om', 'focus': 'Vertiefen', 'reps': '54'},
   {
     'day': '12',
@@ -335,14 +335,14 @@ const List<Map<String, String>> mantraJourney21Days = [
     'focus': '2-Wochen-Reflexion',
     'reps': '54'
   },
-  {'day': '15', 'mantra': 'om-tare', 'focus': 'Schutz fuer dich', 'reps': '27'},
+  {'day': '15', 'mantra': 'om-tare', 'focus': 'Schutz für dich', 'reps': '27'},
   {'day': '16', 'mantra': 'lokah', 'focus': 'Welt-Heilsformel', 'reps': '27'},
   {'day': '17', 'mantra': 'wahe-guru', 'focus': 'Staunen', 'reps': '27'},
   {'day': '18', 'mantra': 'soham', 'focus': 'Tiefer Atem', 'reps': '108'},
   {
     'day': '19',
     'mantra': 'manipadme',
-    'focus': 'Volles Mitgefuehl',
+    'focus': 'Volles Mitgefühl',
     'reps': '108'
   },
   {'day': '20', 'mantra': 'om', 'focus': 'Mit allem verbunden', 'reps': '108'},

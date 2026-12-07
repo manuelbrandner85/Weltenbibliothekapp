@@ -458,7 +458,7 @@ class _ShamanicGuidedJourneyScreenState
             const SizedBox(width: 8),
             const Expanded(
               child: Text(
-                'Safety · Der "Zurück ins Hier"-Button bringt dich jederzeit zurück. Verlasse eine Reise, wenn sie unangenehm wird.',
+                'Sicherheit · Der "Zurück ins Hier"-Button bringt dich jederzeit zurück. Verlasse eine Reise, wenn sie unangenehm wird.',
                 style:
                     TextStyle(color: Colors.white70, fontSize: 11, height: 1.4),
               ),

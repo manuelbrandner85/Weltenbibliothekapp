@@ -44,7 +44,7 @@ class _CrystalRitualScreenState extends State<CrystalRitualScreen> {
     final raw = prefs.getString(_kStorageKey);
     if (raw == null) return;
     try {
-      final list = (jsonDecode(raw) as List).cast<String>();
+      final list = savedCrystalNames(jsonDecode(raw) as List);
       if (mounted && list.contains(widget.crystal.name)) {
         setState(() => _inCollection = true);
       }
@@ -56,7 +56,7 @@ class _CrystalRitualScreenState extends State<CrystalRitualScreen> {
     final prefs = await SharedPreferences.getInstance();
     final raw = prefs.getString(_kStorageKey);
     final names =
-        raw == null ? <String>[] : ((jsonDecode(raw) as List).cast<String>());
+        raw == null ? <String>[] : savedCrystalNames(jsonDecode(raw) as List);
     if (names.contains(widget.crystal.name)) {
       names.remove(widget.crystal.name);
     } else {
@@ -67,7 +67,7 @@ class _CrystalRitualScreenState extends State<CrystalRitualScreen> {
     setState(() => _inCollection = names.contains(widget.crystal.name));
     ScaffoldMessenger.of(context).showSnackBar(SnackBar(
       content: Text(_inCollection
-          ? '${widget.crystal.name} zu deiner Sammlung hinzugefuegt'
+          ? '${widget.crystal.name} zu deiner Sammlung hinzugefügt'
           : 'Aus Sammlung entfernt'),
       backgroundColor: _gold,
       duration: const Duration(seconds: 2),
@@ -94,20 +94,20 @@ class _CrystalRitualScreenState extends State<CrystalRitualScreen> {
       _RitualStep(
         icon: Icons.psychology_rounded,
         title: '3. Programmieren',
-        subtitle: 'Intention klar setzen',
-        body: 'Nimm den Kristall in deine dominante Hand. Schliesse die '
-            'Augen. Formuliere deine Intention konkret und positiv -- '
+        subtitle: 'Deine Absicht festlegen',
+        body: 'Nimm den Kristall in deine dominante Hand. Schließe die '
+            'Augen. Formuliere deine Absicht konkret und positiv -- '
             'z.B. "Dieser ${c.name} schenkt mir ${c.intentions.isNotEmpty ? c.intentions.first.toLowerCase() : "Klarheit"}". '
-            'Sprich oder denke die Intention 3x klar.',
+            'Sprich oder denke sie dreimal klar.',
         accent: const Color(0xFFCE93D8),
       ),
       _RitualStep(
         icon: Icons.favorite_rounded,
         title: '4. Anwendung',
-        subtitle: 'So nutzt du ihn taeglich',
+        subtitle: 'So nutzt du ihn täglich',
         body: c.howToUse.isNotEmpty
             ? c.howToUse
-            : 'In der Hosentasche tragen, am Koerper als Schmuck oder '
+            : 'In der Hosentasche tragen, am Körper als Schmuck oder '
                 'auf das entsprechende Chakra legen (${c.chakra ?? "Herz"}).',
         accent: const Color(0xFF81C784),
       ),
@@ -117,8 +117,8 @@ class _CrystalRitualScreenState extends State<CrystalRitualScreen> {
         subtitle: 'Was du beachten musst',
         body: c.careNote.isNotEmpty
             ? c.careNote
-            : 'Sanft mit trockenem Tuch reinigen. Regelmaessig (alle '
-                '2 Wochen) energetisch reinigen. Bei Beschaedigung neu '
+            : 'Sanft mit trockenem Tuch reinigen. Regelmäßig (alle '
+                '2 Wochen) energetisch reinigen. Bei Beschädigung neu '
                 'aufladen.',
         accent: c.careNote.isNotEmpty
             ? Colors.orangeAccent
@@ -312,7 +312,7 @@ class _CrystalRitualScreenState extends State<CrystalRitualScreen> {
         child: OutlinedButton.icon(
           onPressed: _step > 0 ? () => setState(() => _step--) : null,
           icon: const Icon(Icons.arrow_back_rounded),
-          label: const Text('Zurueck'),
+          label: const Text('Zurück'),
           style: OutlinedButton.styleFrom(
             foregroundColor: Colors.white70,
             side: BorderSide(color: Colors.white.withValues(alpha: 0.3)),

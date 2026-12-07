@@ -182,7 +182,7 @@ class _BindRuneScreenState extends State<BindRuneScreen> {
       child: selected.isEmpty
           ? const Center(
               child: Text(
-                'Waehle 2-3 Runen aus dem Raster unten.',
+                'Wähle 2-3 Runen aus dem Raster unten.',
                 style: TextStyle(
                     color: Colors.white60,
                     fontSize: 13,
@@ -238,7 +238,7 @@ class _BindRuneScreenState extends State<BindRuneScreen> {
       style: const TextStyle(color: Colors.white, fontSize: 14),
       maxLength: 80,
       decoration: InputDecoration(
-        hintText: 'Intention (optional, z.B. "Schutz auf Reisen")',
+        hintText: 'Dein Wunsch (freiwillig, z. B. "Schutz auf Reisen")',
         hintStyle: const TextStyle(color: Colors.white38, fontSize: 12),
         filled: true,
         fillColor: Colors.white.withValues(alpha: 0.05),
@@ -257,7 +257,7 @@ class _BindRuneScreenState extends State<BindRuneScreen> {
     return Align(
       alignment: Alignment.centerLeft,
       child: Text(
-        '24 RUNEN · ${_selected.length}/3 gewaehlt',
+        '24 RUNEN · ${_selected.length}/3 gewählt',
         style: const TextStyle(
             color: Color(0xFFC9A84C),
             fontSize: 11,
