@@ -1,8 +1,31 @@
-import { fetchNewsRss } from '../lib/ai.js';
 import { NO_MATCH } from '../lib/dispatch.js';
 import { errorResponse, jsonResponse } from '../lib/http.js';
 import { proxyToSupabase } from '../lib/supabase.js';
-import { fetchSource, parseGdelt, parseIodaEvents } from '../lib/research.js';
+import { fetchSource, loadFeeds, parseIodaEvents, parseKpIndex, parseTagesschau } from '../lib/research.js';
+
+// Newsrooms and associations with open feeds.
+const LOBBY = /lobby|parteispende|großspende|nebeneinkünfte|karenzzeit|drehtür|interessenkonflikt|parteienfinanzierung|korruption/i;
+const LEAKS = /whistleblow|hinweisgeber|leak|geheim|vertraulich|verschlusssache|enthüll|interne[nrs]? (dokument|papier|unterlage|e-mail)/i;
+const NETZPOLITIK = { name: 'netzpolitik.org', url: 'https://netzpolitik.org/feed/' };
+const CORRECTIV = { name: 'correctiv.org', url: 'https://correctiv.org/feed/' };
+const FRAGDENSTAAT = { name: 'fragdenstaat.de', url: 'https://fragdenstaat.de/artikel/feed/' };
+const FEEDS = {
+  lobby: [
+    { name: 'lobbycontrol.de', url: 'https://www.lobbycontrol.de/feed/' },
+    ...[NETZPOLITIK, CORRECTIV, FRAGDENSTAAT].map((f) => ({ ...f, only: LOBBY })),
+  ],
+  leaks: [
+    { name: 'icij.org', url: 'https://www.icij.org/feed/' },
+    { name: 'whistleblower-net.de', url: 'https://whistleblower-net.de/feed/' },
+    ...[NETZPOLITIK, CORRECTIV, FRAGDENSTAAT].map((f) => ({ ...f, only: LEAKS })),
+  ],
+};
+
+// Names that the app sends, as German and English newsrooms write them.
+const COUNTRY_NAMES = {
+  Syria: 'Syrien', Yemen: 'Jemen', Ethiopia: 'Äthiopien', Palestine: 'Gaza',
+  'Democratic Republic of Congo': 'Kongo', Afghanistan: 'Afghanistan', Russia: 'Russland', Libya: 'Libyen',
+};
 
 // Route group moved verbatim from the fetch() if-chain in api-worker.js.
 // Returns NO_MATCH when none of its routes matched so the caller continues
@@ -55,7 +78,7 @@ export async function handleIntelRoutes(request, env, ctx, url, path, method) {
         }
       }
 
-      // Free fallback: news reports from GDELT, then Google News
+      // Without ACLED: news reports of the last weeks
       const classify = (title) => {
         const t = title.toLowerCase();
         if (/explos|bomb|rakete|missile|airstrike|luftangriff|drohne|drone/.test(t)) return 'Explosion/Remote violence';
@@ -74,20 +97,31 @@ export async function handleIntelRoutes(request, env, ctx, url, path, method) {
         notes: a.title,
         url: a.url,
       });
-      try {
-        const q = `${country ? `"${country.replace(/"/g, '')}" ` : ''}(conflict OR violence OR war OR protest)`;
-        const { items } = parseGdelt(await fetchSource(
-          `https://api.gdeltproject.org/api/v2/doc/doc?query=${encodeURIComponent(q)}&mode=artlist&maxrecords=${limit}&format=json&timespan=7d`,
-          { timeout: 8000, ttl: 900 },
-        ));
-        if (!items.length) throw new Error('ohne Treffer');
-        return jsonResponse({ events: items.map(toEvent), count: items.length, source: 'GDELT' });
-      } catch (e) {
-        const news = await fetchNewsRss(`${country} Krieg OR Angriff OR Protest OR Unruhen when:7d`.trim(), { max: limit });
-        return jsonResponse(news.length
-          ? { events: news.map(toEvent), count: news.length, source: 'Google News' }
-          : { events: [], count: 0, unavailable: true, error: `GDELT: ${e.message}` });
+      const name = COUNTRY_NAMES[country] || country;
+      const escaped = [name, country, ...(country === 'Palestine' ? ['Westjordanland', 'Palästin'] : [])]
+        .map((n) => n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+      const only = country ? new RegExp(escaped.join('|'), 'i') : undefined;
+      const answers = await Promise.allSettled([
+        (async () => parseTagesschau(await fetchSource(
+          `https://www.tagesschau.de/api2u/search/?searchText=${encodeURIComponent(name || 'Krieg')}&pageSize=30&resultPage=0`,
+          { ttl: 900 },
+        ), 1, 30).items)(),
+        loadFeeds([
+          { name: 'tagesschau.de', url: 'https://www.tagesschau.de/ausland/index~rss2.xml', only },
+          { name: 'dw.com', url: 'https://rss.dw.com/rdf/rss-de-all', only },
+          { name: 'news.un.org', url: 'https://news.un.org/feed/subscribe/en/news/topic/peace-and-security/feed/rss.xml', only },
+        ]),
+      ]);
+      if (answers.every((a) => a.status === 'rejected')) {
+        return jsonResponse({ events: [], count: 0, unavailable: true, error: answers[0].reason.message });
       }
+      const seen = new Set();
+      const events = answers.flatMap((a) => a.value || [])
+        .filter((a) => !seen.has(a.title) && seen.add(a.title))
+        .sort((a, b) => b.date.localeCompare(a.date))
+        .slice(0, limit)
+        .map(toEvent);
+      return jsonResponse({ events, count: events.length, source: 'tagesschau, DW, UN News' });
     }
 
     // ── R-X11: Waldbrand-Satelliten (NASA FIRMS bevorzugt, EONET als freier Fallback)
@@ -373,22 +407,12 @@ export async function handleIntelRoutes(request, env, ctx, url, path, method) {
           'https://services.swpc.noaa.gov/products/noaa-planetary-k-index.json',
           { signal: AbortSignal.timeout(10000) }
         );
-        if (!r.ok) return jsonResponse({ items: [], count: 0 });
-        const rows = await r.json();
-        const body = Array.isArray(rows) ? rows.slice(1) : [];
-        const items = body.slice(-24).reverse().map(row => {
-          const kp = parseFloat(row[1] || '0');
-          let level = 'Ruhig';
-          if (kp >= 8) level = 'Schwerer Sturm (G4-G5)';
-          else if (kp >= 7) level = 'Starker Sturm (G3)';
-          else if (kp >= 6) level = 'Sturm (G2)';
-          else if (kp >= 5) level = 'Geomagn. Sturm (G1)';
-          else if (kp >= 4) level = 'Unruhig';
-          return { time: row[0] || '', kp, level };
-        });
+        if (!r.ok) throw new Error(`HTTP ${r.status}`);
+        const items = parseKpIndex(await r.json());
+        if (!items.length) throw new Error('ohne Messwerte');
         return jsonResponse({ items, count: items.length, source: 'NOAA SWPC' });
       } catch (e) {
-        return jsonResponse({ items: [], count: 0, error: `SWPC: ${e.message}` });
+        return jsonResponse({ items: [], count: 0, unavailable: true, error: `SWPC: ${e.message}` });
       }
     }
 
@@ -444,44 +468,14 @@ export async function handleIntelRoutes(request, env, ctx, url, path, method) {
       }
     }
 
-    // ── VORHANG: Lobby-Radar (GDELT, kein Key) ───────────────────────────────
-    // GET /api/intel/lobby
-    // ── VORHANG: Leaks-Suche (GDELT, kein Key) ───────────────────────────────
-    // GET /api/intel/leaks
+    // ── VORHANG: Lobby-Radar und Leaks-Suche (offene Feeds, kein Key) ────────
+    // GET /api/intel/lobby, GET /api/intel/leaks
     if ((path === '/api/intel/lobby' || path === '/api/intel/leaks') && method === 'GET') {
-      const isLobby = path.endsWith('lobby');
-      const q = isLobby
-        ? 'lobbying corporate influence government policy donation'
-        : 'leak whistleblower classified documents exposed revealed';
       try {
-        const r = await fetch(
-          `https://api.gdeltproject.org/api/v2/doc/doc?query=${encodeURIComponent(q)}&mode=artlist&maxrecords=60&sort=datedesc&format=json`,
-          { signal: AbortSignal.timeout(3000) }
-        ).catch(() => null);
-        const data = r && r.ok ? await r.json().catch(() => null) : null;
-        if (!data?.articles?.length) {
-          const news = await fetchNewsRss(
-            isLobby ? 'Lobbyismus OR Lobbyregister OR Parteispende when:30d' : 'Whistleblower OR Leak OR geheime Dokumente when:30d',
-            { max: 40 },
-          );
-          return jsonResponse({ items: news.map((n) => ({ ...n, country: '' })), count: news.length, source: 'Google News' });
-        }
-        const items = (Array.isArray(data.articles) ? data.articles : []).map(a => {
-          const raw = a.seendate || '';
-          const date = raw.length >= 8
-            ? `${raw.slice(0, 4)}-${raw.slice(4, 6)}-${raw.slice(6, 8)}`
-            : '';
-          return {
-            title: a.title || '',
-            domain: a.domain || '',
-            country: a.sourcecountry || '',
-            date,
-            url: a.url || '',
-          };
-        }).filter(x => x.title);
-        return jsonResponse({ items, count: items.length, source: 'GDELT' });
+        const items = await loadFeeds(FEEDS[path.split('/').pop()]);
+        return jsonResponse({ items, count: items.length, source: [...new Set(items.map((i) => i.domain))].join(', ') });
       } catch (e) {
-        return jsonResponse({ items: [], count: 0, error: `GDELT: ${e.message}` });
+        return jsonResponse({ items: [], count: 0, unavailable: true, error: `Feeds: ${e.message}` });
       }
     }
 

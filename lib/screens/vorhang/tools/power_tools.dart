@@ -7,7 +7,7 @@ import '../../../widgets/intel/intel_list_screen.dart';
 import '../../../widgets/materie/osint_source_banner.dart';
 
 // ─────────────────────────────────────────────────────────────────────────────
-// Vorhang tools. Lobby radar & leaks search (GDELT, key-free) plus two curated
+// Vorhang tools. Lobby radar & leaks search (open feeds, key-free) plus two curated
 // knowledge tools: power networks and a symbol database.
 // ─────────────────────────────────────────────────────────────────────────────
 
@@ -15,7 +15,7 @@ const Color _kGold = Color(0xFFC9A84C);
 const Color _kVoSurface = Color(0xFF1A0E10);
 const Color _kVoBg = Color(0xFF0B0607);
 
-/// Lobby-Radar — Einfluss von Konzernen/Lobbys auf Politik (GDELT).
+/// Lobby-Radar — Einfluss von Konzernen/Lobbys auf Politik.
 class LobbyRadarScreen extends StatelessWidget {
   const LobbyRadarScreen({super.key});
 
@@ -29,11 +29,13 @@ class LobbyRadarScreen extends StatelessWidget {
       surface: _kVoSurface,
       background: _kVoBg,
       endpoint: '/api/intel/lobby',
-      sourceText: 'Aktuelle Medienberichte zu Lobbyismus, Konzern-Einfluss und '
-          'Politik-Verflechtungen weltweit (GDELT-Nachrichtenanalyse). '
-          'Zeigt, wer versucht politische Entscheidungen zu beeinflussen.',
+      sourceText: 'Aktuelle Berichte zu Lobbyismus, Parteispenden und '
+          'Interessenkonflikten aus offenen Feeds von Redaktionen und Vereinen.',
       sources: const [
-        OsintSource('GDELT Project', 'https://www.gdeltproject.org')
+        OsintSource('LobbyControl', 'https://www.lobbycontrol.de'),
+        OsintSource('netzpolitik.org', 'https://netzpolitik.org'),
+        OsintSource('CORRECTIV', 'https://correctiv.org'),
+        OsintSource('FragDenStaat', 'https://fragdenstaat.de'),
       ],
       mapper: (e) => IntelRow(
         title: (e['title'] ?? '').toString(),
@@ -49,7 +51,7 @@ class LobbyRadarScreen extends StatelessWidget {
   }
 }
 
-/// Leaks-Suche — Enthuellungen & Whistleblower in Medien (GDELT).
+/// Leaks-Suche — Enthuellungen & Whistleblower in Medien.
 class LeaksSearchScreen extends StatelessWidget {
   const LeaksSearchScreen({super.key});
 
@@ -63,12 +65,15 @@ class LeaksSearchScreen extends StatelessWidget {
       surface: _kVoSurface,
       background: _kVoBg,
       endpoint: '/api/intel/leaks',
-      sourceText:
-          'Aktuelle Medienberichte zu Leaks, Whistleblowern und enthuellten '
-          'Dokumenten weltweit (GDELT-Nachrichtenanalyse). Zum Aktualisieren '
-          'nach unten ziehen.',
+      sourceText: 'Aktuelle Berichte zu Leaks, Hinweisgebern und enthüllten '
+          'Dokumenten. ICIJ schreibt auf Englisch. Zum Aktualisieren nach '
+          'unten ziehen.',
       sources: const [
-        OsintSource('GDELT Project', 'https://www.gdeltproject.org')
+        OsintSource('ICIJ', 'https://www.icij.org'),
+        OsintSource('Whistleblower-Netzwerk', 'https://whistleblower-net.de'),
+        OsintSource('netzpolitik.org', 'https://netzpolitik.org'),
+        OsintSource('CORRECTIV', 'https://correctiv.org'),
+        OsintSource('FragDenStaat', 'https://fragdenstaat.de'),
       ],
       mapper: (e) => IntelRow(
         title: (e['title'] ?? '').toString(),

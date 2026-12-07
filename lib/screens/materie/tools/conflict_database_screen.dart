@@ -21,25 +21,26 @@ const _kText = Colors.white;
 const _kMuted = Color(0xFFB0A0A0);
 const _kBorder = Color(0x33E53935);
 
-const _kCountries = [
-  'Ukraine',
-  'Sudan',
-  'Syria',
-  'Yemen',
-  'Ethiopia',
-  'Myanmar',
-  'Israel',
-  'Palestine',
-  'Democratic Republic of Congo',
-  'Somalia',
-  'Afghanistan',
-  'Mali',
-  'Nigeria',
-  'Russia',
-  'Haiti',
-  'Libya',
-  'Venezuela',
-];
+/// Name in der Abfrage und Name in der Auswahl.
+const _kCountries = {
+  'Ukraine': 'Ukraine',
+  'Sudan': 'Sudan',
+  'Syria': 'Syrien',
+  'Yemen': 'Jemen',
+  'Ethiopia': 'Äthiopien',
+  'Myanmar': 'Myanmar',
+  'Israel': 'Israel',
+  'Palestine': 'Palästina',
+  'Democratic Republic of Congo': 'DR Kongo',
+  'Somalia': 'Somalia',
+  'Afghanistan': 'Afghanistan',
+  'Mali': 'Mali',
+  'Nigeria': 'Nigeria',
+  'Russia': 'Russland',
+  'Haiti': 'Haiti',
+  'Libya': 'Libyen',
+  'Venezuela': 'Venezuela',
+};
 
 class ConflictDatabaseScreen extends StatefulWidget {
   const ConflictDatabaseScreen({super.key});
@@ -154,8 +155,8 @@ class _ConflictDatabaseScreenState extends State<ConflictDatabaseScreen> {
                     borderSide: const BorderSide(color: _kBorder)),
               ),
               items: [
-                for (final c in _kCountries)
-                  DropdownMenuItem(value: c, child: Text(c)),
+                for (final c in _kCountries.entries)
+                  DropdownMenuItem(value: c.key, child: Text(c.value)),
               ],
               onChanged: (c) {
                 if (c != null) {
@@ -167,12 +168,14 @@ class _ConflictDatabaseScreenState extends State<ConflictDatabaseScreen> {
           ])),
           const OsintSourceBanner(
             source: 'Bewaffnete Konflikte, Proteste und Unruhen. Ohne '
-                'ACLED-Zugang stehen hier aktuelle Nachrichten der letzten '
-                '7 Tage, grob nach Stichwörtern sortiert.',
+                'ACLED-Zugang stehen hier aktuelle Nachrichten zum Land, grob '
+                'nach Stichwörtern sortiert. UN News schreibt auf Englisch.',
             accent: _kAccent,
             sources: [
               OsintSource('ACLED', 'https://acleddata.com'),
-              OsintSource('GDELT', 'https://www.gdeltproject.org'),
+              OsintSource('tagesschau', 'https://www.tagesschau.de/ausland'),
+              OsintSource('DW', 'https://www.dw.com/de'),
+              OsintSource('UN News', 'https://news.un.org/en'),
             ],
           ),
           if (_keyMissing)

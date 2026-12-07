@@ -5,7 +5,7 @@ import {
   fetchSource, getEnglishTopic, normalizeTopicForSearch, parseAbgeordnete, parseArchive, parseCrossref,
   parseCuria, parseDocumentCloud, parseEuVotes, parseFec, parseGdelt, parseGleif, parseHudoc,
   parseLittleSisEntities, parseLittleSisRelations, parseLobbyRegister, parseOffshore, parseOpenAlex,
-  parsePubmed, parseSemanticScholar, parseTagesschau, parseUsaSpending, parseWorldBank, pickEntity,
+  parseEuropePmc, parsePubmed, parseSemanticScholar, parseTagesschau, parseUsaSpending, parseWikiSearch, parseWorldBank, pickEntity,
   safePhrase, searchUnSanctions,
 } from '../lib/research.js';
 import { translateItems } from '../lib/translate.js';
@@ -265,7 +265,18 @@ async function scandals({ topic, size, pageNo }) {
       if (!news.length) throw new Error('Google News ohne Antwort');
       return { items: news.map((n) => ({ ...n, tone: 0 })), total: news.length, hasMore: false, source: 'Google News' };
     },
-    tagesschau,
+    async () => {
+      const r = await tagesschau();
+      if (!r.items.length) throw new Error('tagesschau ohne Treffer');
+      return r;
+    },
+    async () => ({
+      ...parseWikiSearch(await fetchSource(
+        `https://de.wikipedia.org/w/api.php?action=query&list=search&srlimit=20&format=json&srsearch=${enc(`${phrase(topic)} (Skandal OR Affäre OR Vorwürfe)`)}`,
+        { ttl: HOUR },
+      )),
+      source: 'Wikipedia',
+    }),
   );
 }
 
@@ -322,14 +333,20 @@ export const SOURCES = {
   pubmed: {
     list: 'papers',
     size: 10,
-    load: async ({ topic, start, size, env }) => {
+    load: ({ topic, start, size, env }) => firstOf(async () => {
       const base = 'https://eutils.ncbi.nlm.nih.gov/entrez/eutils';
       const s = await fetchSource(`${base}/esearch.fcgi?db=pubmed&term=${enc(topic)}&retmax=${size}&retstart=${start}&retmode=json&sort=relevance`);
       const ids = s.esearchresult?.idlist;
       if (!ids) throw new Error('PubMed ohne Antwort');
       const sum = ids.length ? await fetchSource(`${base}/esummary.fcgi?db=pubmed&id=${ids.join(',')}&retmode=json`) : null;
       return translateTitles(parsePubmed(s, sum, start, size), ['title'], env);
-    },
+    }, async () => {
+      // Same records at the European mirror, first page only.
+      if (start > 0) throw new Error('PubMed ohne Antwort');
+      return translateTitles(parseEuropePmc(await fetchSource(
+        `https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=${enc(`${phrase(topic)} AND SRC:MED`)}&format=json&resultType=lite&pageSize=${size}`,
+      )), ['title'], env);
+    }),
     searchUrl: (q) => `https://pubmed.ncbi.nlm.nih.gov/?term=${enc(q)}`,
   },
   semanticpapers: {

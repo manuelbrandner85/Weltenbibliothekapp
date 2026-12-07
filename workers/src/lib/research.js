@@ -567,6 +567,62 @@ export function parseFeed(xml, topic, feed) {
   }).filter((i) => i.title && i.url && (re.test(i.title) || re.test(i.snippet)));
 }
 
+// Items of several feeds, newest first. A feed with `only` covers many
+// subjects and contributes just the matching entries. Fails when no feed answers.
+export async function loadFeeds(feeds, max = 60) {
+  const answers = await Promise.allSettled(feeds.map(async (f) => parseFeed(
+    await fetchSource(f.url, { as: 'text', timeout: 9000, ttl: 900 }), '', f,
+  ).filter((i) => !f.only || f.only.test(`${i.title} ${i.snippet}`))));
+  if (answers.every((a) => a.status === 'rejected')) throw answers[0].reason;
+  const seen = new Set();
+  return answers.flatMap((a) => a.value || [])
+    .filter((i) => !seen.has(i.url) && seen.add(i.url))
+    .sort((a, b) => b.date.localeCompare(a.date))
+    .slice(0, max)
+    .map((i) => ({ title: i.title, snippet: i.snippet, url: i.url, domain: i.source, country: '', date: i.date.slice(0, 10) }));
+}
+
+// Kp index of NOAA: rows were lists with a header row, now they are objects.
+export function parseKpIndex(rows) {
+  return list(rows).map((r) => (Array.isArray(r)
+    ? { time: r[0], kp: parseFloat(r[1]) }
+    : { time: r?.time_tag, kp: parseFloat(r?.Kp ?? r?.kp) }))
+    .filter((r) => r.time && Number.isFinite(r.kp))
+    .slice(-24).reverse()
+    .map(({ time, kp }) => ({
+      time: String(time).replace('T', ' ').slice(0, 16),
+      kp,
+      level: kp >= 8 ? 'Schwerer Sturm (G4-G5)'
+        : kp >= 7 ? 'Starker Sturm (G3)'
+          : kp >= 6 ? 'Sturm (G2)'
+            : kp >= 5 ? 'Geomagn. Sturm (G1)'
+              : kp >= 4 ? 'Unruhig' : 'Ruhig',
+    }));
+}
+
+export function parseEuropePmc(d) {
+  return page(list(d.resultList?.result).filter((r) => r.title && r.pmid).map((r) => ({
+    pmid: String(r.pmid),
+    title: stripHtml(r.title),
+    authors: r.authorString || '',
+    journal: r.journalTitle || '',
+    year: String(r.pubYear || ''),
+    doi: r.doi || '',
+    url: `https://pubmed.ncbi.nlm.nih.gov/${r.pmid}/`,
+  })), Number(d.hitCount) || 0, false);
+}
+
+export function parseWikiSearch(d) {
+  return page(list(d.query?.search).map((s) => ({
+    title: s.title,
+    url: `https://de.wikipedia.org/wiki/${encodeURIComponent(s.title.replace(/ /g, '_'))}`,
+    domain: 'de.wikipedia.org',
+    date: '',
+    tone: 0,
+    snippet: stripHtml(s.snippet || ''),
+  })));
+}
+
 export function parseIodaEvents(d) {
   return list(d.data).map((e) => {
     const [type = 'country', code = ''] = String(e.location || '').split('/');

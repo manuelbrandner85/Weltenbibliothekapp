@@ -4,7 +4,7 @@ import { afterEach, test } from 'node:test';
 import worker from './api-worker.js';
 import {
   littleSisName, normalizeTopicForSearch, parseAmount, parseCuria, parseEuVotes, parseFeed, parseGleif, parseHudoc,
-  parseIodaEvents, parseLittleSisRelations, parseLobbyRegister, parseOffshore, parseWorldBank, pickEntity,
+  parseIodaEvents, parseKpIndex, parseLittleSisRelations, parseLobbyRegister, parseOffshore, parseWorldBank, pickEntity,
   safePhrase, searchUnSanctions, USER_AGENT,
 } from './src/lib/research.js';
 
@@ -191,4 +191,27 @@ test('forwarding is limited to the listed sources, redirects included', async ()
   const calls = answer(() => new Response('', { status: 302, headers: { location: 'https://example.com/' } }));
   assert.equal((await get(`/api/osint/proxy?url=${encodeURIComponent('https://www.gdacs.org/a')}`)).status, 424);
   assert.equal(calls.length, 1);
+});
+
+test('space weather reads both NOAA formats and never shows empty rows', () => {
+  const want = [{ time: '2026-12-07 03:00', kp: 5.33, level: 'Geomagn. Sturm (G1)' }, { time: '2026-12-07 00:00', kp: 1, level: 'Ruhig' }];
+  assert.deepEqual(parseKpIndex([
+    { time_tag: '2026-12-07T00:00:00', Kp: 1 }, { time_tag: '2026-12-07T03:00:00', Kp: 5.33 }, {},
+  ]), want);
+  assert.deepEqual(parseKpIndex([
+    ['time_tag', 'Kp'], ['2026-12-07 00:00:00.000', '1.00'], ['2026-12-07 03:00:00.000', '5.33'],
+  ]), want);
+});
+
+test('lobby radar keeps all of LobbyControl and only matching reports elsewhere', async () => {
+  const rss = (...titles) => new Response(titles.map((t, i) => `<item><title>${t}</title><link>https://x.test/${encodeURIComponent(t)}</link><pubDate>Mon, 0${i + 1} Dec 2026 10:00:00 +0000</pubDate></item>`).join(''));
+  answer((target) => {
+    if (target.includes('lobbycontrol')) return rss('Register');
+    if (target.includes('netzpolitik')) return rss('Wetter', 'Lobbytreffen');
+    return new Response('', { status: 500 });
+  });
+  const { body } = await get('/api/intel/lobby');
+  assert.deepEqual(body.items.map((i) => i.title), ['Lobbytreffen', 'Register']);
+  answer(() => new Response('', { status: 500 }));
+  assert.equal((await get('/api/intel/leaks')).body.unavailable, true);
 });
