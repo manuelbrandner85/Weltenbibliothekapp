@@ -23,6 +23,7 @@ import 'package:http/http.dart' as http;
 
 import '../config/api_config.dart';
 import '../screens/materie/kaninchenbau/services/kb_result.dart';
+import 'moon_calculator.dart';
 
 /// Mit `strict: true` werfen Abrufe bei einem Ausfall, sonst liefern sie eine
 /// leere Liste.
@@ -1101,11 +1102,7 @@ SELECT DISTINCT ?propLabel ?targetLabel WHERE {
   /// Berechnet die aktuelle Mondphase (0.0–1.0, 0=Neumond, 0.5=Vollmond).
   MoonPhase calcMoonPhase([DateTime? date]) {
     final d = date ?? DateTime.now();
-    // Bekannte Neumond-Referenz: 6. Januar 2000, 18:14 UTC
-    final ref = DateTime.utc(2000, 1, 6, 18, 14);
-    const synodicMonth = 29.53058770576; // Tage
-    final diff = d.toUtc().difference(ref).inSeconds / 86400.0;
-    final phase = (diff % synodicMonth) / synodicMonth;
+    final phase = calculateMoonSnapshot(d.toUtc()).phaseAngle / 360;
     return MoonPhase(phase: phase.clamp(0.0, 1.0));
   }
 }

@@ -2,6 +2,7 @@
 /// Weltenbibliothek v61 - mit Meditation-Stats + Moon Journal
 library;
 
+import 'package:weltenbibliothek/services/moon_calculator.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
@@ -448,9 +449,7 @@ class _MoonPhaseTrackerScreenState extends State<MoonPhaseTrackerScreen> {
   }
 
   Map<String, dynamic> _getCurrentMoonPhase() {
-    final now = DateTime.now();
-    final moonPhaseIndex = (now.day % 8);
-    return _getAllMoonPhases()[moonPhaseIndex];
+    return _getAllMoonPhases()[moonPhaseIndex(DateTime.now())];
   }
 
   List<Map<String, dynamic>> _getAllMoonPhases() {

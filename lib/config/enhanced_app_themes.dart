@@ -1,3 +1,4 @@
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../theme/wb_cinematic_tokens.dart';
@@ -394,11 +395,11 @@ class EnhancedAppThemes {
       // Card — flat glass-style
       cardTheme: const CardThemeData(
         elevation: 0,
-        shape: RoundedRectangleBorder(
+        shape: WBSlabShape(
           borderRadius: BorderRadius.all(Radius.circular(16)),
           side: BorderSide(color: Color(0x24FFFFFF), width: 1),
         ),
-        color: darkSurface,
+        color: Color(0xE61C1916),
         shadowColor: Colors.transparent,
       ),
 

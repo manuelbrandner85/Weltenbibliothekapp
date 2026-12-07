@@ -59,6 +59,7 @@ class _KabbalahCalculatorScreenState extends State<KabbalahCalculatorScreen>
         headerSliverBuilder: (context, innerBoxIsScrolled) => [
           SliverAppBar(
             backgroundColor: const Color(0xFF070608),
+            flexibleSpace: const WBAppBarWall(world: WBWorld.energie),
             pinned: true,
             leading: IconButton(
               tooltip: 'Zurück',

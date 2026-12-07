@@ -361,6 +361,11 @@ MoonSnapshot calculateMoonSnapshot(DateTime utc) {
   );
 }
 
+/// Phase 0..7 (0 = new moon, 2 = first quarter, 4 = full moon), the same eighths
+/// as the phase keys.
+int moonPhaseIndex(DateTime date) =>
+    (calculateMoonSnapshot(date.toUtc()).phaseAngle + 22.5) % 360 ~/ 45;
+
 String _phaseKeyFromAngle(double angleDeg) {
   // 8 Phasen mit je ±22.5° um die Hauptwinkel 0, 90, 180, 270.
   // Die dazwischenliegenden Bereiche sind die "Sichel/Gibbous"-Phasen.

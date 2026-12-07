@@ -141,19 +141,7 @@ class _GematriaCalculatorScreenState extends State<GematriaCalculatorScreen>
       appBar: AppBar(
         backgroundColor: Colors.transparent,
         elevation: 0,
-        flexibleSpace: Container(
-          decoration: WBBoxDecoration(
-            world: WBWorld.energie,
-            gradient: LinearGradient(
-              colors: [
-                primaryColor.withValues(alpha: 0.8),
-                const Color(0xFF070608)
-              ],
-              begin: Alignment.topCenter,
-              end: Alignment.bottomCenter,
-            ),
-          ),
-        ),
+        flexibleSpace: const WBAppBarWall(world: WBWorld.energie),
         leading: IconButton(
           tooltip: 'Zurück',
           icon: const Icon(Icons.arrow_back, color: Colors.white),

@@ -383,48 +383,47 @@ class _MoonCalendarScreenState extends State<MoonCalendarScreen> {
   }
 
   Map<String, dynamic> _getMoonPhaseForDate(DateTime date) {
-    const lunarCycle = 29.53;
-    final knownNewMoon = DateTime(2024, 1, 11);
-    final daysSinceKnown = date.difference(knownNewMoon).inDays;
-    final phaseDay = daysSinceKnown % lunarCycle;
+    // Noon, so that a day shows the phase of its middle.
+    final phase =
+        moonPhaseIndex(DateTime(date.year, date.month, date.day, 12));
 
-    if (phaseDay < 3.7) {
+    if (phase == 0) {
       return {
         'icon': '🌑',
         'name': 'Neumond',
         'energy': 'Neue Anfänge, Innenschau'
       };
-    } else if (phaseDay < 7.4) {
+    } else if (phase == 1) {
       return {
         'icon': '🌒',
         'name': 'Zunehmende Sichel',
         'energy': 'Wachstum beginnen'
       };
-    } else if (phaseDay < 11.1) {
+    } else if (phase == 2) {
       return {
         'icon': '🌓',
         'name': 'Erstes Viertel',
         'energy': 'Aktion & Entscheidung'
       };
-    } else if (phaseDay < 14.8) {
+    } else if (phase == 3) {
       return {
         'icon': '🌔',
         'name': 'Zunehmender Mond',
         'energy': 'Aufbau & Expansion'
       };
-    } else if (phaseDay < 18.5) {
+    } else if (phase == 4) {
       return {
         'icon': '🌕',
         'name': 'Vollmond',
         'energy': 'Höhepunkt & Manifestation'
       };
-    } else if (phaseDay < 22.2) {
+    } else if (phase == 5) {
       return {
         'icon': '🌖',
         'name': 'Abnehmender Mond',
         'energy': 'Dankbarkeit & Reflexion'
       };
-    } else if (phaseDay < 25.9) {
+    } else if (phase == 6) {
       return {
         'icon': '🌗',
         'name': 'Letztes Viertel',

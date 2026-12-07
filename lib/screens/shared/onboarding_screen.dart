@@ -1,3 +1,4 @@
+import 'package:weltenbibliothek/widgets/wb/wb_remote_picture.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -35,7 +36,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
       icon: Icons.auto_stories,
       gradient: const [Color(0xFF080706), Color(0xFF0E0C0B)],
       world: WBWorld.neutral,
-      backdrop: 'assets/backdrops/onboarding_hero.webp',
+      backdrop: 'assets/worlds/wt_portal.webp',
     ),
     OnboardingPage(
       title: 'Materie — Fakten\n& Recherche',
@@ -44,7 +45,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
       icon: Icons.search,
       gradient: const [Color(0xFF080706), Color(0xFF0A2452)],
       world: WBWorld.materie,
-      backdrop: 'assets/backdrops/world_materie.webp',
+      backdrop: 'assets/worlds/wt_materie.webp',
     ),
     OnboardingPage(
       title: 'Energie — Spirit\n& Bewusstsein',
@@ -53,7 +54,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
       icon: Icons.self_improvement,
       gradient: const [Color(0xFF080706), Color(0xFF3B0D6E)],
       world: WBWorld.energie,
-      backdrop: 'assets/backdrops/world_energie.webp',
+      backdrop: 'assets/worlds/wt_energie.webp',
     ),
     OnboardingPage(
       title: 'Community &\nLive-Features',
@@ -62,7 +63,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
       icon: Icons.people,
       gradient: const [Color(0xFF080706), Color(0xFF201B18)],
       world: WBWorld.neutral,
-      backdrop: 'assets/backdrops/onboarding_hero.webp',
+      backdrop: 'assets/worlds/wt_portal.webp',
     ),
   ];
 
@@ -222,15 +223,14 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
           end: Alignment.bottomCenter,
           colors: page.gradient,
         ),
-        image: page.backdrop != null
-            ? DecorationImage(
-                image: AssetImage(page.backdrop!),
-                fit: BoxFit.cover,
-                opacity: 0.45,
-              )
-            : null,
       ),
-      child: SafeArea(
+      child: Stack(fit: StackFit.expand, children: [
+        Positioned.fill(child: LayoutBuilder(builder: (_, box) => WBRemotePicture(
+          page.backdrop, width: box.maxWidth, height: box.maxHeight, fit: BoxFit.cover,
+          fallback: const SizedBox.shrink(),
+        ))),
+        const Positioned.fill(child: ColoredBox(color: Color(0x80000000))),
+        SafeArea(
         child: Padding(
           padding: const EdgeInsets.all(WBSpace.xxl),
           child: Column(
@@ -326,6 +326,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
           ),
         ),
       ),
+      ]),
     );
   }
 
@@ -347,7 +348,7 @@ class OnboardingPage {
   final IconData icon;
   final List<Color> gradient;
   final WBWorld world;
-  final String? backdrop;
+  final String backdrop;
 
   OnboardingPage({
     required this.title,
@@ -355,6 +356,6 @@ class OnboardingPage {
     required this.icon,
     required this.gradient,
     this.world = WBWorld.neutral,
-    this.backdrop,
+    required this.backdrop,
   });
 }

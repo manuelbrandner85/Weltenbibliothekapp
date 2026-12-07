@@ -1,3 +1,4 @@
+import 'package:weltenbibliothek/services/moon_calculator.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:math' as math;
 
@@ -72,20 +73,17 @@ class PlanetCalculator {
 
   /// Mondphase 0=Neumond … 1=Vollmond (zyklisch)
   static double getMoonPhase(DateTime date) {
-    final jd = NatalAstrology.julianDayFromUtc(date.toUtc());
-    // Synodischer Zyklus: 29.53059 Tage
-    final phase = ((jd - 2451550.1) / 29.53059) % 1.0;
-    return phase < 0 ? phase + 1.0 : phase;
+    return calculateMoonSnapshot(date.toUtc()).phaseAngle / 360;
   }
 
   static String getMoonPhaseName(double phase) {
-    if (phase < 0.03 || phase > 0.97) return 'Neumond 🌑';
-    if (phase < 0.22) return 'Zunehmend ☽';
-    if (phase < 0.28) return 'Erstes Viertel 🌓';
-    if (phase < 0.47) return 'Zunehmend ☽';
-    if (phase < 0.53) return 'Vollmond 🌕';
-    if (phase < 0.72) return 'Abnehmend ☾';
-    if (phase < 0.78) return 'Letztes Viertel 🌗';
+    if (phase < 0.0625 || phase > 0.9375) return 'Neumond 🌑';
+    if (phase < 0.1875) return 'Zunehmend ☽';
+    if (phase < 0.3125) return 'Erstes Viertel 🌓';
+    if (phase < 0.4375) return 'Zunehmend ☽';
+    if (phase < 0.5625) return 'Vollmond 🌕';
+    if (phase < 0.6875) return 'Abnehmend ☾';
+    if (phase < 0.8125) return 'Letztes Viertel 🌗';
     return 'Abnehmend ☾';
   }
 

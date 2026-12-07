@@ -182,13 +182,13 @@ class _MoonJournalScreenState extends State<MoonJournalScreen>
       calculateMoonSnapshot(DateTime.now().toUtc()).phaseAngle / 360;
 
   String _getMoonPhaseName(double pct) {
-    if (pct < 0.03 || pct >= 0.97) return 'Neumond';
-    if (pct < 0.22) return 'Zunehmende Sichel';
-    if (pct < 0.28) return 'Erstes Viertel';
-    if (pct < 0.47) return 'Zunehmender Mond';
-    if (pct < 0.53) return 'Vollmond';
-    if (pct < 0.72) return 'Abnehmender Mond';
-    if (pct < 0.78) return 'Letztes Viertel';
+    if (pct < 0.0625 || pct >= 0.9375) return 'Neumond';
+    if (pct < 0.1875) return 'Zunehmende Sichel';
+    if (pct < 0.3125) return 'Erstes Viertel';
+    if (pct < 0.4375) return 'Zunehmender Mond';
+    if (pct < 0.5625) return 'Vollmond';
+    if (pct < 0.6875) return 'Abnehmender Mond';
+    if (pct < 0.8125) return 'Letztes Viertel';
     return 'Abnehmende Sichel';
   }
 
@@ -940,12 +940,12 @@ class _EntryCard extends StatelessWidget {
 
 /// Phase 0..1 (0 = new moon, 0.5 = full moon), same limits as the names.
 String _moonIcon(double pct) {
-  if (pct < 0.03 || pct >= 0.97) return '🌑';
-  if (pct < 0.22) return '🌒';
-  if (pct < 0.28) return '🌓';
-  if (pct < 0.47) return '🌔';
-  if (pct < 0.53) return '🌕';
-  if (pct < 0.72) return '🌖';
-  if (pct < 0.78) return '🌗';
+  if (pct < 0.0625 || pct >= 0.9375) return '🌑';
+  if (pct < 0.1875) return '🌒';
+  if (pct < 0.3125) return '🌓';
+  if (pct < 0.4375) return '🌔';
+  if (pct < 0.5625) return '🌕';
+  if (pct < 0.6875) return '🌖';
+  if (pct < 0.8125) return '🌗';
   return '🌘';
 }

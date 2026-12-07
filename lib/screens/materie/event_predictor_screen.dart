@@ -41,7 +41,6 @@ class _EventPredictorScreenState extends State<EventPredictorScreen>
       {
         'id': 'wirtschaftskrise-2025',
         'title': 'Globale Wirtschaftskrise 2025',
-        'probability': 68,
         'timeframe': '2025-Q2',
         'category': 'economy',
         'patterns': ['Aehnlich 2008', 'Schuldenblase', 'Inflation 1970er'],
@@ -59,7 +58,6 @@ class _EventPredictorScreenState extends State<EventPredictorScreen>
       {
         'id': 'euro-krise-2',
         'title': 'Euro-Krise 2.0',
-        'probability': 55,
         'timeframe': '2025-2026',
         'category': 'economy',
         'patterns': ['Euro-Krise 2011-2013', 'Staatsschuldenkrise'],
@@ -76,7 +74,6 @@ class _EventPredictorScreenState extends State<EventPredictorScreen>
       {
         'id': 'brics-currency',
         'title': 'BRICS-Waehrung Launch',
-        'probability': 42,
         'timeframe': '2024-2025',
         'category': 'economy',
         'patterns': ['Petrodollar Ende', 'Goldrueckdeckung'],
@@ -95,7 +92,6 @@ class _EventPredictorScreenState extends State<EventPredictorScreen>
       {
         'id': 'geo-eskalation',
         'title': 'Geopolitische Eskalation Europa',
-        'probability': 72,
         'timeframe': '2024-2025',
         'category': 'politics',
         'patterns': ['Kalter Krieg', 'Balkan 1990er'],
@@ -112,7 +108,6 @@ class _EventPredictorScreenState extends State<EventPredictorScreen>
       {
         'id': 'eu-fragmentierung',
         'title': 'EU-Fragmentierung',
-        'probability': 58,
         'timeframe': '2025-2027',
         'category': 'politics',
         'patterns': ['Brexit 2016', 'Sowjetunion Zerfall'],
@@ -131,7 +126,6 @@ class _EventPredictorScreenState extends State<EventPredictorScreen>
       {
         'id': 'ki-arbeitsmarkt',
         'title': 'KI ersetzt 30% der Buerojobs',
-        'probability': 65,
         'timeframe': '2025-2027',
         'category': 'technology',
         'patterns': ['Industrielle Revolution', 'Automatisierung'],
@@ -150,7 +144,6 @@ class _EventPredictorScreenState extends State<EventPredictorScreen>
       {
         'id': 'zensur-infrastruktur',
         'title': 'Globale Zensur-Infrastruktur',
-        'probability': 75,
         'timeframe': '2024-2026',
         'category': 'society',
         'patterns': ['DSA EU', 'Plattform-Regulierung'],
@@ -186,8 +179,6 @@ class _EventPredictorScreenState extends State<EventPredictorScreen>
     Future.delayed(const Duration(milliseconds: 300), () {
       final all = <Map<String, dynamic>>[];
       _predictionDatabase.forEach((_, list) => all.addAll(list));
-      all.sort((a, b) =>
-          (b['probability'] as int).compareTo(a['probability'] as int));
       if (!mounted) return;
       setState(() {
         _predictions = all;
@@ -363,14 +354,7 @@ class _EventPredictorScreenState extends State<EventPredictorScreen>
   }
 
   Widget _predictionCard(Map<String, dynamic> pred) {
-    final p = pred['probability'] as int;
-    final Color color = p > 70
-        ? const Color(0xFFF44336)
-        : p > 50
-            ? const Color(0xFFFF9800)
-            : p > 30
-                ? const Color(0xFFFFC107)
-                : const Color(0xFF4CAF50);
+    const color = Color(0xFF8A97A6);
     return Container(
       margin: const EdgeInsets.only(bottom: 16),
       padding: const EdgeInsets.all(18),
@@ -393,18 +377,6 @@ class _EventPredictorScreenState extends State<EventPredictorScreen>
                         color: Colors.white,
                         fontSize: 16,
                         fontWeight: FontWeight.bold)),
-              ),
-              Container(
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-                decoration: WBBoxDecoration(
-                  world: WBWorld.materie,
-                  color: color,
-                  borderRadius: BorderRadius.circular(10),
-                ),
-                child: Text('$p%',
-                    style: const TextStyle(
-                        color: Colors.white, fontWeight: FontWeight.bold)),
               ),
             ],
           ),
@@ -557,7 +529,7 @@ class _EventPredictorScreenState extends State<EventPredictorScreen>
               '${pred['description']}\n\n'
               'Treiber: ${(pred['indicators'] as List).take(2).join("; ")}.\n'
               'Historische Parallelen: ${(pred['patterns'] as List).join(", ")}.\n\n'
-              'Konfidenz: ${pred['probability']}% bis ${pred['timeframe']}.',
+              'Zeitraum der Einschätzung: ${pred['timeframe']}.',
               style: const TextStyle(
                   color: Colors.white, fontSize: 13, height: 1.5),
             ),
@@ -571,7 +543,7 @@ class _EventPredictorScreenState extends State<EventPredictorScreen>
                 borderRadius: BorderRadius.circular(8),
               ),
               child: const Text(
-                'Hinweis: Heuristische Analyse, keine Anlage- oder Politikberatung.',
+                'Hinweis: Redaktionelle Szenarien ohne berechnete Wahrscheinlichkeit, keine Anlage- oder Politikberatung.',
                 style: TextStyle(color: Colors.amber, fontSize: 11),
               ),
             ),

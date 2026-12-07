@@ -10,6 +10,7 @@
 // Heute-Wert prominent mit Energie-Empfehlung (Was tun heute?).
 // Mond-Phase als zusätzliches Overlay (subtile Welle).
 
+import 'package:weltenbibliothek/services/moon_calculator.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:math' as math;
 import 'dart:ui';
@@ -141,25 +142,21 @@ class _BiorhythmChartScreenState extends State<BiorhythmChartScreen>
   double _moonPhase(int dayOffset) {
     // -1 (Neumond) bis +1 (Vollmond)
     final t = DateTime.now().add(Duration(days: dayOffset));
-    final ref = DateTime.utc(2000, 1, 6, 18, 14);
-    final days = t.difference(ref).inSeconds / 86400.0;
-    final phase = (days / 29.530588853) % 1.0;
+    final phase = calculateMoonSnapshot(t.toUtc()).phaseAngle / 360;
     // -cos maps new moon (phase 0) to -1 and full moon (phase 0.5) to +1.
     return -math.cos(phase * 2 * math.pi);
   }
 
   String _phaseLabel(int dayOffset) {
     final t = DateTime.now().add(Duration(days: dayOffset));
-    final ref = DateTime.utc(2000, 1, 6, 18, 14);
-    final days = t.difference(ref).inSeconds / 86400.0;
-    final phase = (days / 29.530588853) % 1.0;
-    if (phase < 0.05 || phase > 0.95) return '🌑 Neumond';
-    if (phase < 0.20) return '🌒 zunehmend';
-    if (phase < 0.30) return '🌓 1. Viertel';
-    if (phase < 0.45) return '🌔 zunehmend voll';
-    if (phase < 0.55) return '🌕 Vollmond';
-    if (phase < 0.70) return '🌖 abnehmend';
-    if (phase < 0.80) return '🌗 letztes Viertel';
+    final phase = calculateMoonSnapshot(t.toUtc()).phaseAngle / 360;
+    if (phase < 0.0625 || phase > 0.9375) return '🌑 Neumond';
+    if (phase < 0.1875) return '🌒 zunehmend';
+    if (phase < 0.3125) return '🌓 1. Viertel';
+    if (phase < 0.4375) return '🌔 zunehmend voll';
+    if (phase < 0.5625) return '🌕 Vollmond';
+    if (phase < 0.6875) return '🌖 abnehmend';
+    if (phase < 0.8125) return '🌗 letztes Viertel';
     return '🌘 abnehmend';
   }
 

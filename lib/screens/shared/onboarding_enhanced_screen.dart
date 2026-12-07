@@ -305,10 +305,10 @@ class _OnboardingEnhancedScreenState extends State<OnboardingEnhancedScreen>
   Widget _buildPage(OnboardingPageData page, AnimationController controller) {
     return Container(
       decoration: WBBoxDecoration(
-        // Translucent so the shared cosmic mood still shows through while each
+        // Dark veil so the shared photo shows through while each
         // page keeps its world color identity.
         gradient: LinearGradient(
-          colors: page.gradient.map((c) => c.withValues(alpha: 0.82)).toList(),
+          colors: page.gradient.map((c) => Color.lerp(c, Colors.black, 0.85)!.withValues(alpha: 0.5)).toList(),
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
         ),

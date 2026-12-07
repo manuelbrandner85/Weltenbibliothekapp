@@ -1,3 +1,4 @@
+import 'package:weltenbibliothek/widgets/wb/wb_emoji_icon.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:flutter/material.dart';
 import '../../services/group_tools_service.dart';
@@ -16,12 +17,10 @@ class DreamJournalScreen extends StatefulWidget {
   State<DreamJournalScreen> createState() => _DreamJournalScreenState();
 }
 
-class _DreamJournalScreenState extends State<DreamJournalScreen>
-    with SingleTickerProviderStateMixin {
+class _DreamJournalScreenState extends State<DreamJournalScreen> {
   final _toolsService = GroupToolsService();
   final _userService = UserService();
 
-  late final AnimationController _moonCtrl;
   List<Map<String, dynamic>> _dreams = [];
   bool _isLoading = false;
   String _username = '';
@@ -30,17 +29,12 @@ class _DreamJournalScreenState extends State<DreamJournalScreen>
   @override
   void initState() {
     super.initState();
-    _moonCtrl = AnimationController(
-      vsync: this,
-      duration: const Duration(seconds: 4),
-    )..repeat(reverse: true);
     _loadUserData();
     _loadDreams();
   }
 
   @override
   void dispose() {
-    _moonCtrl.dispose();
     super.dispose();
   }
 
@@ -171,30 +165,7 @@ class _DreamJournalScreenState extends State<DreamJournalScreen>
             flexibleSpace: FlexibleSpaceBar(
               title: const Text('Traum-Tagebuch',
                   style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
-              background: AnimatedBuilder(
-                animation: _moonCtrl,
-                builder: (_, __) => Container(
-                  decoration: WBBoxDecoration(
-                    world: WBWorld.energie,
-                    gradient: LinearGradient(
-                      begin: Alignment.topLeft,
-                      end: Alignment.bottomRight,
-                      colors: [
-                        const Color(0xFF151118),
-                        accent.withValues(alpha: 0.1 + _moonCtrl.value * 0.05),
-                      ],
-                    ),
-                  ),
-                  child: Center(
-                    child: Text(
-                      '🌙',
-                      style: TextStyle(
-                        fontSize: 48 + _moonCtrl.value * 6,
-                      ),
-                    ),
-                  ),
-                ),
-              ),
+              background: const Stack(fit: StackFit.expand, children: [WBAppBarWall(world: WBWorld.energie), Center(child: WBEmojiIcon('🌙', size: 52)),]),
             ),
             actions: [
               // 🔍 H3: Cross-Journal-Suche

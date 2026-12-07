@@ -20,7 +20,6 @@ import '../services/achievement_service.dart';
 import '../services/leaderboard_service.dart';
 import '../services/reward_service.dart';
 import '../services/daily_knowledge_service.dart';
-import '../config/enhanced_app_themes.dart'; // 🎨 NEW
 import '../widgets/wb/wb_emoji_icon.dart';
 // 📱 NEW
 // ✨ NEW
@@ -72,8 +71,7 @@ class _EnhancedProfileScreenState extends State<EnhancedProfileScreen> {
             expandedHeight: 200,
             floating: false,
             pinned: true,
-            backgroundColor: EnhancedAppThemes
-                .energiePrimary, // 🎨 NEW: Weltenbibliothek Color
+            backgroundColor: const Color(0xFF15110E),
             flexibleSpace: FlexibleSpaceBar(
               title: Text(
                 _displayName(),
@@ -82,18 +80,7 @@ class _EnhancedProfileScreenState extends State<EnhancedProfileScreen> {
                   letterSpacing: 1.5,
                 ),
               ),
-              background: Container(
-                decoration: WBBoxDecoration(
-                  gradient: LinearGradient(
-                    colors: [
-                      EnhancedAppThemes.energieGradientStart, // 🎨 NEW
-                      EnhancedAppThemes.energieGradientEnd,
-                    ],
-                    begin: Alignment.topLeft,
-                    end: Alignment.bottomRight,
-                  ),
-                ),
-                child: Center(
+              background: Stack(fit: StackFit.expand, children: [const WBAppBarWall(), Center(
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
@@ -102,9 +89,7 @@ class _EnhancedProfileScreenState extends State<EnhancedProfileScreen> {
                       CircleAvatar(
                         radius: 50,
                         backgroundColor: Colors.white.withValues(alpha: 0.2),
-                        child: const Text(
-                          'M',
-                          style: TextStyle(
+                        child: Text(_displayName().isEmpty ? '?' : _displayName().characters.first.toUpperCase(), style: const TextStyle(
                             color: Colors.white,
                             fontSize: 48,
                             fontWeight: FontWeight.bold,
@@ -113,8 +98,7 @@ class _EnhancedProfileScreenState extends State<EnhancedProfileScreen> {
                       ),
                     ],
                   ),
-                ),
-              ),
+                ),]),
             ),
           ),
 
@@ -324,8 +308,8 @@ class _EnhancedProfileScreenState extends State<EnhancedProfileScreen> {
               ),
               _buildStatCard(
                 '📊',
-                '#${_getRank()}',
-                'Rang',
+                '${_achievementService.currentLevel.level}',
+                'Level',
                 Colors.blue,
               ),
             ],
@@ -634,10 +618,5 @@ class _EnhancedProfileScreenState extends State<EnhancedProfileScreen> {
       case AchievementRarity.legendary:
         return Colors.amber;
     }
-  }
-
-  int _getRank() {
-    // Mock rank for demo
-    return 42;
   }
 }

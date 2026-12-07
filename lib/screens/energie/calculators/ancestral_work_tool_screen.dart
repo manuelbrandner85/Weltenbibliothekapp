@@ -62,19 +62,7 @@ class _AncestralWorkToolScreenState extends State<AncestralWorkToolScreen>
       appBar: AppBar(
         backgroundColor: Colors.transparent,
         elevation: 0,
-        flexibleSpace: Container(
-          decoration: WBBoxDecoration(
-            world: WBWorld.energie,
-            gradient: LinearGradient(
-              colors: [
-                _kPrimary.withValues(alpha: 0.85),
-                const Color(0xFF070608),
-              ],
-              begin: Alignment.topCenter,
-              end: Alignment.bottomCenter,
-            ),
-          ),
-        ),
+        flexibleSpace: const WBAppBarWall(world: WBWorld.energie),
         title: const Text('🕯️ Ahnenarbeit',
             style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
         iconTheme: const IconThemeData(color: Colors.white),

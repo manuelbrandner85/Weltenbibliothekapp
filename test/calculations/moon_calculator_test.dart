@@ -128,4 +128,11 @@ void main() {
       expect(after.moonSignIndex, (before.moonSignIndex + 1) % 12);
     });
   });
+
+  test('moonPhaseIndex follows the real moon', () {
+    expect(moonPhaseIndex(DateTime.utc(2026, 12, 9, 1)), 0); // new moon
+    expect(moonPhaseIndex(DateTime.utc(2026, 12, 17, 6)), 2); // first quarter
+    expect(moonPhaseIndex(DateTime.utc(2026, 12, 24, 2)), 4); // full moon
+    expect(moonPhaseIndex(DateTime.utc(2026, 12, 30, 19)), 6); // last quarter
+  });
 }
