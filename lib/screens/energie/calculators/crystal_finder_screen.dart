@@ -468,7 +468,7 @@ class _CrystalFinderScreenState extends State<CrystalFinderScreen> {
         ),
         child: Text(text,
             style: const TextStyle(
-                color: Color(0xFFCE93D8),
+                color: Color(0xFFC79AFF),
                 fontSize: 14,
                 fontWeight: FontWeight.w700)),
       );
@@ -556,7 +556,7 @@ class _CrystalFinderScreenState extends State<CrystalFinderScreen> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         const Icon(Icons.lightbulb_outline_rounded,
-                            color: Color(0xFFFFD54F), size: 14),
+                            color: Color(0xFFC79AFF), size: 14),
                         const SizedBox(width: 8),
                         Expanded(
                           child: Text(c.howToUse,

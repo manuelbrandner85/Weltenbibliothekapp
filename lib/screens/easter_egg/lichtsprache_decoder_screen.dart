@@ -400,7 +400,7 @@ class _LichtspracheDecoderScreenState extends State<LichtspracheDecoderScreen>
             onPressed: _reveal,
             icon: const Icon(Icons.visibility_rounded),
             label: const Text(
-              'SYMBOL ENTHUELLEN',
+              'SYMBOL ENTHÜLLEN',
               style: TextStyle(
                 fontWeight: FontWeight.bold,
                 letterSpacing: 1.6,

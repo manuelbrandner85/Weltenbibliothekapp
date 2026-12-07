@@ -18,7 +18,7 @@ class _PendulumOracleScreenState extends State<PendulumOracleScreen>
     with SingleTickerProviderStateMixin {
   static const _bg = Color(0xFF0A080B);
   static const _surface = Color(0xFF131015);
-  static const _gold = Color(0xFFC9A84C);
+  static const _gold = Color(0xFFC79AFF);
   static const _purple = Color(0xFF8E5BD0);
 
   final _questionCtrl = TextEditingController();

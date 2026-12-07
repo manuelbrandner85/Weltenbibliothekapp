@@ -162,11 +162,11 @@ class _LightLanguageDecoderScreenState
         decoration: WBBoxDecoration(
           world: WBWorld.energie,
           color: isSelected
-              ? Colors.amber.withValues(alpha: 0.3)
+              ? Color(0xFFC79AFF).withValues(alpha: 0.3)
               : Colors.white.withValues(alpha: 0.05),
           borderRadius: BorderRadius.circular(16),
           border: Border.all(
-            color: isSelected ? Colors.amber : Colors.white24,
+            color: isSelected ? Color(0xFFC79AFF) : Colors.white24,
             width: 2,
           ),
         ),
@@ -177,7 +177,7 @@ class _LightLanguageDecoderScreenState
               height: 60,
               decoration: WBBoxDecoration(
                 world: WBWorld.energie,
-                color: Colors.amber.withValues(alpha: 0.2),
+                color: Color(0xFFC79AFF).withValues(alpha: 0.2),
                 borderRadius: BorderRadius.circular(12),
               ),
               child: Center(
@@ -231,7 +231,7 @@ class _LightLanguageDecoderScreenState
               height: 48,
               decoration: WBBoxDecoration(
                 world: WBWorld.energie,
-                color: Colors.amber.withValues(alpha: 0.2),
+                color: Color(0xFFC79AFF).withValues(alpha: 0.2),
                 borderRadius: BorderRadius.circular(8),
               ),
               child: Center(
@@ -255,7 +255,7 @@ class _LightLanguageDecoderScreenState
               Text(
                 'Bedeutung:',
                 style: TextStyle(
-                  color: Colors.amber,
+                  color: Color(0xFFC79AFF),
                   fontWeight: FontWeight.bold,
                 ),
               ),
@@ -268,7 +268,7 @@ class _LightLanguageDecoderScreenState
               Text(
                 'Aktivierung:',
                 style: TextStyle(
-                  color: Colors.amber,
+                  color: Color(0xFFC79AFF),
                   fontWeight: FontWeight.bold,
                 ),
               ),
@@ -281,7 +281,7 @@ class _LightLanguageDecoderScreenState
               Text(
                 'Frequenz:',
                 style: TextStyle(
-                  color: Colors.amber,
+                  color: Color(0xFFC79AFF),
                   fontWeight: FontWeight.bold,
                 ),
               ),
@@ -296,7 +296,7 @@ class _LightLanguageDecoderScreenState
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context),
-            child: Text('Schließen', style: TextStyle(color: Colors.amber)),
+            child: Text('Schließen', style: TextStyle(color: Color(0xFFC79AFF))),
           ),
         ],
       ),

@@ -51,7 +51,7 @@ class _TransformationJourneyScreenState
 
   static const Color _primary = Color(0xFFA855F7);
   static const Color _accent = Color(0xFFA855F7);
-  static const Color _gold = Color(0xFFFFD54F);
+  static const Color _gold = Color(0xFFC79AFF);
   static const String _kvKey = 'transformation_tracker_v1';
 
   static const List<_Dim> _dims = [

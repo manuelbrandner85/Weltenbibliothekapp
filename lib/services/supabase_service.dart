@@ -1125,7 +1125,7 @@ class SupabaseNotificationService {
     required void Function(Map<String, dynamic>) onNotification,
   }) {
     final id = _identity();
-    if (id == null) throw Exception('Keine Identitaet (nicht eingeloggt)');
+    if (id == null) throw Exception('Keine Identität (nicht eingeloggt)');
 
     return supabase
         .channel('notifications_${id.$2}')

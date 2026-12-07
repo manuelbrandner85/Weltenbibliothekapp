@@ -721,7 +721,7 @@ const List<_Category> _categories = [
     '🌅',
     'Der Tag öffnet sich für dich.',
     Color(0xFFFFA726),
-    Color(0xFFFFD54F),
+    Color(0xFFC79AFF),
     [
       'Ich begrüße diesen Tag mit offenem Herzen.',
       'Heute ziehe ich Gutes magnetisch an.',
@@ -848,7 +848,7 @@ const List<_Category> _categories = [
     'Spirit',
     '✨',
     'Du bist nie allein.',
-    Color(0xFFAB47BC),
+    Color(0xFFA855F7),
     Color(0xFF7B1FA2),
     [
       'Ich vertraue dem unsichtbaren Plan, der mich trägt.',

@@ -625,7 +625,7 @@ class _UserTile extends StatelessWidget {
                   Wrap(spacing: 8, runSpacing: 8, children: [
                     // v100: Promote/Demote nur fuer Admin+ (canPromoteDemote).
                     if (AppRoles.canPromoteDemote(actorRole) && !user.isAdmin)
-                      _ActionBtn(Icons.arrow_upward_rounded, 'Befoerdern',
+                      _ActionBtn(Icons.arrow_upward_rounded, 'Befördern',
                           Colors.green, onPromote),
                     if (AppRoles.canPromoteDemote(actorRole) &&
                         user.isAdmin &&

@@ -461,7 +461,7 @@ const List<CrystalEntry> crystalLibrary = [
       nameEn: 'Obsidian',
       formula: 'SiO₂ (vulkanisches Glas)',
       hardness: '5-5.5',
-      colors: ['Schwarz', 'Schwarz-glaenzend', 'Rauchschwarz'],
+      colors: ['Schwarz', 'Schwarz-glänzend', 'Rauchschwarz'],
       crystalSystem: 'Amorph',
       origins: ['Mexiko', 'Island', 'USA', 'Italien'],
       spiritualEffect:
@@ -798,7 +798,7 @@ const List<CrystalEntry> crystalLibrary = [
       intentions: [
         'Spiritualität',
         'Reinigung',
-        'Aura-Klaerung',
+        'Aura-Klärung',
         'Meditation',
         'Engel-Verbindung'
       ],
@@ -1070,7 +1070,7 @@ const List<CrystalEntry> crystalLibrary = [
         'Spiritualität',
         'Transformation',
         'Lebenswende',
-        'Mut-zur-Veraenderung'
+        'Mut-zur-Veränderung'
       ],
       emoji: '🟣',
       displayColor: Color(0xFF7B1FA2),
@@ -1168,7 +1168,7 @@ const List<CrystalEntry> crystalLibrary = [
       chakra: 'Stirn',
       element: 'Luft',
       tags: ['Veränderung', 'Visionär', 'Mut'],
-      intentions: ['Visionssuche', 'Mut-zur-Veraenderung', 'Klarheit'],
+      intentions: ['Visionssuche', 'Mut-zur-Veränderung', 'Klarheit'],
       emoji: '🌪️',
       displayColor: Color(0xFF3F51B5),
       howToUse: 'Vor wichtigen Lebens-Entscheidungen meditativ in die Hand.',
@@ -1492,7 +1492,7 @@ const List<CrystalEntry> crystalLibrary = [
       nameEn: 'Smithsonite',
       formula: 'ZnCO₃',
       hardness: '4-4.5',
-      colors: ['Hellblau-gruen', 'Rosa'],
+      colors: ['Hellblau-grün', 'Rosa'],
       crystalSystem: 'Trigonal',
       origins: ['Mexiko', 'Namibia'],
       spiritualEffect: 'Stein der sanften Heilung. Beruhigt seelische Wunden.',
@@ -1579,8 +1579,8 @@ const List<CrystalEntry> crystalLibrary = [
       spiritualEffect: 'Stein der heilsamen Lösung von Schuldgefühlen.',
       chakra: 'Herz',
       element: 'Erde',
-      tags: ['Heilung', 'Schuld-Loesung', 'Wohlstand'],
-      intentions: ['Schuldgefuehl-Loesung', 'Selbstvergebung', 'Wohlstand'],
+      tags: ['Heilung', 'Schuld-Lösung', 'Wohlstand'],
+      intentions: ['Schuldgefühl-Lösung', 'Selbstvergebung', 'Wohlstand'],
       emoji: '🌱',
       displayColor: Color(0xFF9CCC65),
       howToUse: 'Bei Selbstvorwurf-Spiralen am Herzen. Als Wohlstands-Schmuck.',
@@ -1641,8 +1641,8 @@ const List<CrystalEntry> crystalLibrary = [
           'Stein des höheren Wissens. Verbindet Hals (Wahrheit) mit Stirn (Visionen).',
       chakra: 'Stirn',
       element: 'Äther',
-      tags: ['Hoeheres-Wissen', 'Wahrheit', 'Visionen'],
-      intentions: ['Hoeheres-Wissen', 'Visionen', 'Wahrheit'],
+      tags: ['Höheres-Wissen', 'Wahrheit', 'Visionen'],
+      intentions: ['Höheres-Wissen', 'Visionen', 'Wahrheit'],
       emoji: '💎',
       displayColor: Color(0xFF512DA8),
       howToUse:
@@ -1765,7 +1765,7 @@ const List<CrystalEntry> crystalLibrary = [
       chakra: 'Wurzel',
       element: 'Erde',
       tags: ['Erdung', 'Ganzheit', 'Elemente'],
-      intentions: ['Ganzheits-Gefuehl', 'Erdung', 'Integration'],
+      intentions: ['Ganzheits-Gefühl', 'Erdung', 'Integration'],
       emoji: '🥚',
       displayColor: Color(0xFFFFB74D),
       howToUse:

@@ -11,7 +11,7 @@ extension _Widgets2 on _GematriaCalculatorScreenState {
         color: const Color(0xFF1E1E1E),
         borderRadius: BorderRadius.circular(12),
         border:
-            Border.all(color: const Color(0xFF673AB7).withValues(alpha: 0.3)),
+            Border.all(color: const Color(0xFFA855F7).withValues(alpha: 0.3)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -44,11 +44,11 @@ extension _Widgets2 on _GematriaCalculatorScreenState {
             spacing: 8,
             runSpacing: 8,
             children: [
-              _buildValueChip('${calc['hebrew']}', const Color(0xFFFFD700)),
-              _buildValueChip('${calc['latin']}', const Color(0xFF9C27B0)),
+              _buildValueChip('${calc['hebrew']}', const Color(0xFFC79AFF)),
+              _buildValueChip('${calc['latin']}', const Color(0xFFA855F7)),
               _buildValueChip('${calc['english']}', const Color(0xFF00BCD4)),
               _buildValueChip(
-                  '${calc['pythagorean']}', const Color(0xFFE91E63)),
+                  '${calc['pythagorean']}', const Color(0xFFA855F7)),
             ],
           ),
           const SizedBox(height: 8),
@@ -85,16 +85,16 @@ extension _Widgets2 on _GematriaCalculatorScreenState {
     return Column(
       children: [
         _buildResultCard(
-            'HEBRÄISCH (Standard)', _calcHebrew, const Color(0xFFFFD700), '🔯'),
+            'HEBRÄISCH (Standard)', _calcHebrew, const Color(0xFFC79AFF), '🔯'),
         const SizedBox(height: 12),
         _buildResultCard(
-            'LATEINISCH (Simple)', _calcLatin, const Color(0xFF9C27B0), '📝'),
+            'LATEINISCH (Simple)', _calcLatin, const Color(0xFFA855F7), '📝'),
         const SizedBox(height: 12),
         _buildResultCard(
             'ENGLISCH (Gematria)', _calcEnglish, const Color(0xFF00BCD4), '🔤'),
         const SizedBox(height: 12),
         _buildResultCard(
-            'Pythagoräisch', _calcPythagorean, const Color(0xFFE91E63), '🔢'),
+            'Pythagoräisch', _calcPythagorean, const Color(0xFFA855F7), '🔢'),
         const SizedBox(height: 12),
         Text(
           'Hebräische Umschrift: ${GematriaEngine.toHebrew(_calcName)}\n'
@@ -169,12 +169,12 @@ extension _Widgets2 on _GematriaCalculatorScreenState {
             style: const TextStyle(color: Colors.white, fontSize: 16),
             decoration: InputDecoration(
               labelText: 'Erster Name',
-              labelStyle: const TextStyle(color: Color(0xFFE91E63)),
+              labelStyle: const TextStyle(color: Color(0xFFA855F7)),
               filled: true,
               fillColor: const Color(0x66000000),
               border: WBInsetBorder(
                 borderRadius: BorderRadius.circular(12),
-                borderSide: const BorderSide(color: Color(0xFFE91E63)),
+                borderSide: const BorderSide(color: Color(0xFFA855F7)),
               ),
             ),
           ),
@@ -184,12 +184,12 @@ extension _Widgets2 on _GematriaCalculatorScreenState {
             style: const TextStyle(color: Colors.white, fontSize: 16),
             decoration: InputDecoration(
               labelText: 'Zweiter Name',
-              labelStyle: const TextStyle(color: Color(0xFF9C27B0)),
+              labelStyle: const TextStyle(color: Color(0xFFA855F7)),
               filled: true,
               fillColor: const Color(0x66000000),
               border: WBInsetBorder(
                 borderRadius: BorderRadius.circular(12),
-                borderSide: const BorderSide(color: Color(0xFF9C27B0)),
+                borderSide: const BorderSide(color: Color(0xFFA855F7)),
               ),
             ),
           ),
@@ -198,7 +198,7 @@ extension _Widgets2 on _GematriaCalculatorScreenState {
             child: ElevatedButton(
               onPressed: _calculateCompatibility,
               style: ElevatedButton.styleFrom(
-                backgroundColor: const Color(0xFFE91E63),
+                backgroundColor: const Color(0xFFA855F7),
                 padding:
                     const EdgeInsets.symmetric(horizontal: 32, vertical: 16),
                 shape: WBSlabShape(
@@ -224,7 +224,7 @@ extension _Widgets2 on _GematriaCalculatorScreenState {
                 color: const Color(0xFF1E1E1E),
                 borderRadius: BorderRadius.circular(12),
                 border: Border.all(
-                    color: const Color(0xFFE91E63).withValues(alpha: 0.3)),
+                    color: const Color(0xFFA855F7).withValues(alpha: 0.3)),
               ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -232,7 +232,7 @@ extension _Widgets2 on _GematriaCalculatorScreenState {
                   const Text(
                     'Detaillierte Analyse',
                     style: TextStyle(
-                      color: Color(0xFFFFD700),
+                      color: Color(0xFFC79AFF),
                       fontSize: 14,
                       fontWeight: FontWeight.bold,
                     ),
@@ -274,7 +274,7 @@ extension _Widgets2 on _GematriaCalculatorScreenState {
           Text(
             value,
             style: const TextStyle(
-              color: Color(0xFFE91E63),
+              color: Color(0xFFA855F7),
               fontSize: 14,
               fontWeight: FontWeight.bold,
             ),
@@ -353,7 +353,7 @@ extension _Widgets2 on _GematriaCalculatorScreenState {
         color: const Color(0xFF1E1E1E),
         borderRadius: BorderRadius.circular(12),
         border:
-            Border.all(color: const Color(0xFF673AB7).withValues(alpha: 0.3)),
+            Border.all(color: const Color(0xFFA855F7).withValues(alpha: 0.3)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -368,7 +368,7 @@ extension _Widgets2 on _GematriaCalculatorScreenState {
                   Text(
                     label,
                     style: const TextStyle(
-                      color: Color(0xFFFFD700),
+                      color: Color(0xFFC79AFF),
                       fontSize: 14,
                       fontWeight: FontWeight.bold,
                     ),
@@ -389,9 +389,9 @@ extension _Widgets2 on _GematriaCalculatorScreenState {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              _buildValueChip('$hebrew', const Color(0xFFFFD700)),
-              _buildValueChip('$latin', const Color(0xFF9C27B0)),
-              _buildValueChip('$soul', const Color(0xFFE91E63)),
+              _buildValueChip('$hebrew', const Color(0xFFC79AFF)),
+              _buildValueChip('$latin', const Color(0xFFA855F7)),
+              _buildValueChip('$soul', const Color(0xFFA855F7)),
             ],
           ),
         ],
@@ -428,14 +428,14 @@ extension _Widgets2 on _GematriaCalculatorScreenState {
               world: WBWorld.energie,
               color: const Color(0xFF1E1E1E),
               borderRadius: BorderRadius.circular(12),
-              border: Border.all(color: const Color(0xFF673AB7)),
+              border: Border.all(color: const Color(0xFFA855F7)),
             ),
             child: Column(
               children: [
                 const Text(
                   'Datum wählen',
                   style: TextStyle(
-                    color: Color(0xFFFFD700),
+                    color: Color(0xFFC79AFF),
                     fontSize: 14,
                     fontWeight: FontWeight.bold,
                   ),
@@ -445,7 +445,7 @@ extension _Widgets2 on _GematriaCalculatorScreenState {
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     const Icon(Icons.calendar_today,
-                        color: Color(0xFFE91E63), size: 20),
+                        color: Color(0xFFA855F7), size: 20),
                     const SizedBox(width: 12),
                     Text(
                       '${_selectedDate.day}.${_selectedDate.month}.${_selectedDate.year}',
@@ -469,7 +469,7 @@ extension _Widgets2 on _GematriaCalculatorScreenState {
                         return Theme(
                           data: ThemeData.dark().copyWith(
                             colorScheme: const ColorScheme.dark(
-                              primary: Color(0xFF673AB7),
+                              primary: Color(0xFFA855F7),
                               onPrimary: Colors.white,
                               surface: Color(0xFF1E1E1E),
                               onSurface: Colors.white,
@@ -486,7 +486,7 @@ extension _Widgets2 on _GematriaCalculatorScreenState {
                     }
                   },
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xFF673AB7),
+                    backgroundColor: const Color(0xFFA855F7),
                     padding: const EdgeInsets.symmetric(
                         horizontal: 20, vertical: 12),
                     shape: WBSlabShape(
@@ -526,10 +526,10 @@ extension _Widgets2 on _GematriaCalculatorScreenState {
       decoration: WBBoxDecoration(
         world: WBWorld.energie,
         gradient: const LinearGradient(
-          colors: [Color(0xFF673AB7), Color(0xFF1E1E1E)],
+          colors: [Color(0xFFA855F7), Color(0xFF1E1E1E)],
         ),
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: const Color(0xFF673AB7)),
+        border: Border.all(color: const Color(0xFFA855F7)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -544,7 +544,7 @@ extension _Widgets2 on _GematriaCalculatorScreenState {
                   Text(
                     label,
                     style: const TextStyle(
-                      color: Color(0xFFFFD700),
+                      color: Color(0xFFC79AFF),
                       fontSize: 14,
                       fontWeight: FontWeight.bold,
                     ),
@@ -585,7 +585,7 @@ extension _Widgets2 on _GematriaCalculatorScreenState {
                     const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
                 decoration: WBBoxDecoration(
                   world: WBWorld.energie,
-                  color: const Color(0xFFE91E63),
+                  color: const Color(0xFFA855F7),
                   borderRadius: BorderRadius.circular(8),
                 ),
                 child: Text(
@@ -619,7 +619,7 @@ extension _Widgets2 on _GematriaCalculatorScreenState {
             style: const TextStyle(color: Colors.white, fontSize: 16),
             decoration: InputDecoration(
               labelText: 'Nachricht eingeben',
-              labelStyle: const TextStyle(color: Color(0xFFE91E63)),
+              labelStyle: const TextStyle(color: Color(0xFFA855F7)),
               filled: true,
               fillColor: const Color(0x66000000),
               border: WBInsetBorder(
@@ -636,7 +636,7 @@ extension _Widgets2 on _GematriaCalculatorScreenState {
                 });
               },
               style: ElevatedButton.styleFrom(
-                backgroundColor: const Color(0xFFE91E63),
+                backgroundColor: const Color(0xFFA855F7),
                 padding:
                     const EdgeInsets.symmetric(horizontal: 32, vertical: 16),
                 shape: WBSlabShape(
@@ -657,7 +657,7 @@ extension _Widgets2 on _GematriaCalculatorScreenState {
                 world: WBWorld.energie,
                 color: const Color(0xFF1E1E1E),
                 borderRadius: BorderRadius.circular(12),
-                border: Border.all(color: const Color(0xFFFFD700)),
+                border: Border.all(color: const Color(0xFFC79AFF)),
               ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -665,7 +665,7 @@ extension _Widgets2 on _GematriaCalculatorScreenState {
                   const Text(
                     'Verschlüsselte Nachricht:',
                     style: TextStyle(
-                      color: Color(0xFFFFD700),
+                      color: Color(0xFFC79AFF),
                       fontSize: 14,
                       fontWeight: FontWeight.bold,
                     ),
@@ -696,7 +696,7 @@ extension _Widgets2 on _GematriaCalculatorScreenState {
         color: const Color(0xFF1E1E1E),
         borderRadius: BorderRadius.circular(12),
         border:
-            Border.all(color: const Color(0xFF673AB7).withValues(alpha: 0.3)),
+            Border.all(color: const Color(0xFFA855F7).withValues(alpha: 0.3)),
       ),
       child: Row(
         children: [
@@ -706,7 +706,7 @@ extension _Widgets2 on _GematriaCalculatorScreenState {
             decoration: WBBoxDecoration(
               world: WBWorld.energie,
               gradient: const LinearGradient(
-                colors: [Color(0xFF673AB7), Color(0xFFE91E63)],
+                colors: [Color(0xFFA855F7), Color(0xFFA855F7)],
               ),
               borderRadius: BorderRadius.circular(12),
             ),
@@ -722,7 +722,7 @@ extension _Widgets2 on _GematriaCalculatorScreenState {
                 Text(
                   'Zahl $number',
                   style: const TextStyle(
-                    color: Color(0xFFFFD700),
+                    color: Color(0xFFC79AFF),
                     fontSize: 14,
                     fontWeight: FontWeight.bold,
                   ),
@@ -825,10 +825,10 @@ extension _Widgets2 on _GematriaCalculatorScreenState {
             decoration: WBBoxDecoration(
               world: WBWorld.energie,
               gradient: const LinearGradient(
-                colors: [Color(0xFF673AB7), Color(0xFF1E1E1E)],
+                colors: [Color(0xFFA855F7), Color(0xFF1E1E1E)],
               ),
               borderRadius: BorderRadius.circular(16),
-              border: Border.all(color: const Color(0xFF673AB7)),
+              border: Border.all(color: const Color(0xFFA855F7)),
             ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -836,7 +836,7 @@ extension _Widgets2 on _GematriaCalculatorScreenState {
                 const Text(
                   'Neuer Eintrag',
                   style: TextStyle(
-                    color: Color(0xFFFFD700),
+                    color: Color(0xFFC79AFF),
                     fontSize: 14,
                     fontWeight: FontWeight.bold,
                   ),
@@ -865,7 +865,7 @@ extension _Widgets2 on _GematriaCalculatorScreenState {
                             onSelected: (selected) {
                               setState(() => _journalMood = mood.split(' ')[1]);
                             },
-                            selectedColor: const Color(0xFFE91E63),
+                            selectedColor: const Color(0xFFA855F7),
                             backgroundColor: Colors.white10,
                             labelStyle: TextStyle(
                               color: _journalMood == mood.split(' ')[1]
@@ -907,7 +907,7 @@ extension _Widgets2 on _GematriaCalculatorScreenState {
                     icon: const Icon(Icons.save, size: 18),
                     label: const Text('Eintrag speichern'),
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: const Color(0xFFE91E63),
+                      backgroundColor: const Color(0xFFA855F7),
                       padding: const EdgeInsets.symmetric(vertical: 14),
                       shape: WBSlabShape(
                         borderRadius: BorderRadius.circular(12),
@@ -930,7 +930,7 @@ extension _Widgets2 on _GematriaCalculatorScreenState {
                 color: const Color(0xFF1E1E1E),
                 borderRadius: BorderRadius.circular(16),
                 border: Border.all(
-                    color: const Color(0xFF673AB7).withValues(alpha: 0.3)),
+                    color: const Color(0xFFA855F7).withValues(alpha: 0.3)),
               ),
               child: const Column(
                 children: [
@@ -962,7 +962,7 @@ extension _Widgets2 on _GematriaCalculatorScreenState {
                 Text(
                   'Meine Einträge (${_journalEntries.length})',
                   style: const TextStyle(
-                    color: Color(0xFFFFD700),
+                    color: Color(0xFFC79AFF),
                     fontSize: 14,
                     fontWeight: FontWeight.bold,
                   ),
@@ -977,7 +977,7 @@ extension _Widgets2 on _GematriaCalculatorScreenState {
                         borderRadius: BorderRadius.circular(12),
                         border: Border.all(
                             color:
-                                const Color(0xFF673AB7).withValues(alpha: 0.3)),
+                                const Color(0xFFA855F7).withValues(alpha: 0.3)),
                       ),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
@@ -992,14 +992,14 @@ extension _Widgets2 on _GematriaCalculatorScreenState {
                                         horizontal: 8, vertical: 4),
                                     decoration: WBBoxDecoration(
                                       world: WBWorld.energie,
-                                      color: const Color(0xFF673AB7)
+                                      color: const Color(0xFFA855F7)
                                           .withValues(alpha: 0.3),
                                       borderRadius: BorderRadius.circular(6),
                                     ),
                                     child: Text(
                                       entry['date'],
                                       style: const TextStyle(
-                                        color: Color(0xFFFFD700),
+                                        color: Color(0xFFC79AFF),
                                         fontSize: 14,
                                         fontWeight: FontWeight.bold,
                                       ),
@@ -1021,8 +1021,8 @@ extension _Widgets2 on _GematriaCalculatorScreenState {
                                       world: WBWorld.energie,
                                       gradient: const LinearGradient(
                                         colors: [
-                                          Color(0xFF673AB7),
-                                          Color(0xFFE91E63)
+                                          Color(0xFFA855F7),
+                                          Color(0xFFA855F7)
                                         ],
                                       ),
                                       borderRadius: BorderRadius.circular(6),

@@ -44,7 +44,7 @@ class _BirthChart360ScreenState extends State<BirthChart360Screen>
   }
 
   static const Color _accent = Color(0xFFA855F7);
-  static const Color _gold = Color(0xFFFFD54F);
+  static const Color _gold = Color(0xFFC79AFF);
 
   DateTime _birthDate = DateTime(1990, 6, 21, 12, 0);
   // v95: Geburtsort-Koordinaten fuer Haeuser-Berechnung
@@ -493,13 +493,13 @@ class _BirthChart360ScreenState extends State<BirthChart360Screen>
         padding: const EdgeInsets.all(14),
         decoration: WBBoxDecoration(
           world: WBWorld.energie,
-          color: Colors.amber.withValues(alpha: 0.08),
+          color: Color(0xFFC79AFF).withValues(alpha: 0.08),
           borderRadius: BorderRadius.circular(14),
-          border: Border.all(color: Colors.amber.withValues(alpha: 0.4)),
+          border: Border.all(color: Color(0xFFC79AFF).withValues(alpha: 0.4)),
         ),
         child: Row(children: [
           const Icon(Icons.info_outline_rounded,
-              color: Colors.amberAccent, size: 18),
+              color: Color(0xFFC79AFF), size: 18),
           const SizedBox(width: 10),
           Expanded(
             child: Text(
@@ -726,7 +726,7 @@ class _ZodiacWheelPainter extends CustomPainter {
     Color(0xFF42A5F5),
     Color(0xFFFF7043),
     Color(0xFF66BB6A),
-    Color(0xFFAB47BC),
+    Color(0xFFA855F7),
     Color(0xFF7B1FA2),
     Color(0xFFEF6C00),
     Color(0xFF4E342E),

@@ -134,7 +134,7 @@ class NumerologyPdfService {
                   ),
                   pw.SizedBox(height: 28),
                   pw.Text(
-                    'Numerologisches\nSeelenportraet',
+                    'Numerologisches\nSeelenporträt',
                     textAlign: pw.TextAlign.center,
                     style: pw.TextStyle(
                       fontSize: 26,
@@ -195,7 +195,7 @@ class NumerologyPdfService {
               bigNumberCircle(lifePath, 'Lebenszahl'),
               bigNumberCircle(expression, 'Ausdruckszahl'),
               bigNumberCircle(soul, 'Seelenzahl'),
-              bigNumberCircle(personality, 'Persoenlichkeit'),
+              bigNumberCircle(personality, 'Persönlichkeit'),
             ],
           ),
           pw.SizedBox(height: 22),
@@ -350,7 +350,7 @@ class NumerologyPdfService {
         footer: pageFooter,
         build: (ctx) => [
           pw.SizedBox(height: 12),
-          pw.Text('Brueckenzahlen',
+          pw.Text('Brückenzahlen',
               style: pw.TextStyle(
                   fontSize: 20, fontWeight: pw.FontWeight.bold, color: dark)),
           pw.SizedBox(height: 6),

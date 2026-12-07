@@ -26,7 +26,7 @@ class _Source {
   });
 }
 
-const _accent = Color(0xFFE53935);
+const _accent = Color(0xFF3B82F6);
 const _bg = Color(0xFF0A0A0A);
 const _surface = Color(0xFF0D0B0A);
 
@@ -202,7 +202,7 @@ const _sources = <_Source>[
   ),
   _Source(
     title: 'CORE.ac.uk',
-    description: 'Groesste Sammlung von Open-Access-Forschungsergebnissen',
+    description: 'Größte Sammlung von Open-Access-Forschungsergebnissen',
     url: 'https://core.ac.uk',
     icon: Icons.hub,
     color: Colors.cyan,
@@ -484,7 +484,7 @@ class _AdditionalSourcesScreenState extends State<AdditionalSourcesScreen> {
             fontSize: 14,
           ),
           prefixIcon:
-              const Icon(Icons.search, color: Color(0xFFEB6965), size: 20),
+              const Icon(Icons.search, color: Color(0xFF3B82F6), size: 20),
           filled: true,
           fillColor: const Color(0x66000000),
           contentPadding: const EdgeInsets.symmetric(

@@ -38,12 +38,12 @@ extension _Widgets1 on _GematriaCalculatorScreenState {
       decoration: WBBoxDecoration(
         world: WBWorld.energie,
         gradient: const LinearGradient(
-          colors: [Color(0xFF673AB7), Color(0xFF9C27B0), Color(0xFF4A148C)],
+          colors: [Color(0xFFA855F7), Color(0xFFA855F7), Color(0xFF4A148C)],
         ),
         borderRadius: BorderRadius.circular(16),
         boxShadow: [
           BoxShadow(
-            color: const Color(0xFF673AB7).withValues(alpha: 0.4),
+            color: const Color(0xFFA855F7).withValues(alpha: 0.4),
             blurRadius: 12,
             spreadRadius: 1,
           ),
@@ -54,7 +54,7 @@ extension _Widgets1 on _GematriaCalculatorScreenState {
           Row(
             children: [
               const Icon(Icons.auto_stories,
-                  color: Color(0xFFFFD700), size: 22),
+                  color: Color(0xFFC79AFF), size: 22),
               const SizedBox(width: 8),
               Expanded(
                 child: Text(
@@ -69,9 +69,9 @@ extension _Widgets1 on _GematriaCalculatorScreenState {
                 ),
               ),
               // Hebr + Lat als kompakte Chips rechts
-              _miniNumber('HE', _hebrewFullName, const Color(0xFFFFD700)),
+              _miniNumber('HE', _hebrewFullName, const Color(0xFFC79AFF)),
               const SizedBox(width: 6),
-              _miniNumber('LAT', _latinFullName, const Color(0xFFE91E63)),
+              _miniNumber('LAT', _latinFullName, const Color(0xFFA855F7)),
             ],
           ),
           const SizedBox(height: 10),
@@ -158,7 +158,7 @@ extension _Widgets1 on _GematriaCalculatorScreenState {
                   TextButton(
                     onPressed: () => Navigator.pop(context),
                     child: const Text('OK',
-                        style: TextStyle(color: Color(0xFFFFD700))),
+                        style: TextStyle(color: Color(0xFFC79AFF))),
                   ),
                 ],
               ),
@@ -247,7 +247,7 @@ extension _Widgets1 on _GematriaCalculatorScreenState {
         indicator: WBBoxDecoration(
           world: WBWorld.energie,
           gradient: const LinearGradient(
-            colors: [Color(0xFF673AB7), Color(0xFFE91E63)],
+            colors: [Color(0xFFA855F7), Color(0xFFA855F7)],
           ),
           borderRadius: BorderRadius.circular(12),
         ),
@@ -301,27 +301,27 @@ extension _Widgets1 on _GematriaCalculatorScreenState {
         world: WBWorld.energie,
         gradient: LinearGradient(
           colors: [
-            const Color(0xFFFFD700).withValues(alpha: 0.1),
+            const Color(0xFFC79AFF).withValues(alpha: 0.1),
             const Color(0xFF1E1E1E),
           ],
         ),
         borderRadius: BorderRadius.circular(16),
         border:
-            Border.all(color: const Color(0xFFFFD700).withValues(alpha: 0.3)),
+            Border.all(color: const Color(0xFFC79AFF).withValues(alpha: 0.3)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           const Row(
             children: [
-              Icon(Icons.menu_book, color: Color(0xFFFFD700), size: 24),
+              Icon(Icons.menu_book, color: Color(0xFFC79AFF), size: 24),
               SizedBox(width: 12),
               Text(
                 'Deine Namens-Saga',
                 style: TextStyle(
                   fontSize: 14,
                   fontWeight: FontWeight.bold,
-                  color: Color(0xFFFFD700),
+                  color: Color(0xFFC79AFF),
                   letterSpacing: 0,
                 ),
               ),
@@ -347,24 +347,24 @@ extension _Widgets1 on _GematriaCalculatorScreenState {
       decoration: WBBoxDecoration(
         world: WBWorld.energie,
         gradient: const LinearGradient(
-          colors: [Color(0xFF673AB7), Color(0xFF1E1E1E)],
+          colors: [Color(0xFFA855F7), Color(0xFF1E1E1E)],
         ),
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: const Color(0xFF673AB7)),
+        border: Border.all(color: const Color(0xFFA855F7)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           const Row(
             children: [
-              Icon(Icons.vibration, color: Color(0xFFCE93D8), size: 24),
+              Icon(Icons.vibration, color: Color(0xFFC79AFF), size: 24),
               SizedBox(width: 12),
               Text(
                 'Die Schwingung deines Namens',
                 style: TextStyle(
                   fontSize: 14,
                   fontWeight: FontWeight.bold,
-                  color: Color(0xFFCE93D8),
+                  color: Color(0xFFC79AFF),
                   letterSpacing: 0,
                 ),
               ),
@@ -402,7 +402,7 @@ extension _Widgets1 on _GematriaCalculatorScreenState {
                   label,
                   style: const TextStyle(
                     fontSize: 14,
-                    color: Color(0xFFFFD700),
+                    color: Color(0xFFC79AFF),
                     fontWeight: FontWeight.bold,
                   ),
                 ),
@@ -423,7 +423,7 @@ extension _Widgets1 on _GematriaCalculatorScreenState {
             decoration: WBBoxDecoration(
               world: WBWorld.energie,
               gradient: const LinearGradient(
-                colors: [Color(0xFF673AB7), Color(0xFFE91E63)],
+                colors: [Color(0xFFA855F7), Color(0xFFA855F7)],
               ),
               borderRadius: BorderRadius.circular(8),
             ),
@@ -447,24 +447,24 @@ extension _Widgets1 on _GematriaCalculatorScreenState {
       decoration: WBBoxDecoration(
         world: WBWorld.energie,
         gradient: const LinearGradient(
-          colors: [Color(0xFFE91E63), Color(0xFF1E1E1E)],
+          colors: [Color(0xFFA855F7), Color(0xFF1E1E1E)],
         ),
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: const Color(0xFFE91E63)),
+        border: Border.all(color: const Color(0xFFA855F7)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           const Row(
             children: [
-              Icon(Icons.my_location, color: Color(0xFFFFD700), size: 24),
+              Icon(Icons.my_location, color: Color(0xFFC79AFF), size: 24),
               SizedBox(width: 12),
               Text(
                 'Seelen-Zahl & Schicksals-Zahl',
                 style: TextStyle(
                   fontSize: 14,
                   fontWeight: FontWeight.bold,
-                  color: Color(0xFFFFD700),
+                  color: Color(0xFFC79AFF),
                   letterSpacing: 0,
                 ),
               ),
@@ -475,12 +475,12 @@ extension _Widgets1 on _GematriaCalculatorScreenState {
             children: [
               Expanded(
                 child: _buildNumberCircle(
-                    'Seele', _soulNumber, const Color(0xFF9C27B0)),
+                    'Seele', _soulNumber, const Color(0xFFA855F7)),
               ),
               const SizedBox(width: 16),
               Expanded(
                 child: _buildNumberCircle(
-                    'Schicksal', _destinyNumber, const Color(0xFFE91E63)),
+                    'Schicksal', _destinyNumber, const Color(0xFFA855F7)),
               ),
             ],
           ),
@@ -559,13 +559,13 @@ extension _Widgets1 on _GematriaCalculatorScreenState {
           _buildStorySection(
             'Die Vergangenheit - woher du kommst',
             _getPastStoryText(name, _hebrewFullName),
-            const Color(0xFF673AB7),
+            const Color(0xFFA855F7),
           ),
           const SizedBox(height: 24),
           _buildStorySection(
             'KINDHEIT & PRÄGUNG (0-21 Jahre)',
             _getChildhoodText(name, _soulNumber),
-            const Color(0xFF9C27B0),
+            const Color(0xFFA855F7),
           ),
           const SizedBox(height: 24),
           _buildStorySection(
@@ -590,13 +590,13 @@ extension _Widgets1 on _GematriaCalculatorScreenState {
           _buildStorySection(
             'Die Gegenwart - wo du jetzt stehst',
             _getPresentStoryText(name, currentAge, _latinFullName),
-            const Color(0xFFFFD700),
+            const Color(0xFFC79AFF),
           ),
           const SizedBox(height: 24),
           _buildStorySection(
             'Deine aktuelle Lebensaufgabe',
             _getCurrentMissionText(name, _soulNumber, _destinyNumber),
-            const Color(0xFFE91E63),
+            const Color(0xFFA855F7),
           ),
           const SizedBox(height: 24),
           _buildStorySection(
@@ -620,25 +620,25 @@ extension _Widgets1 on _GematriaCalculatorScreenState {
           _buildStorySection(
             'Die Zukunft - wohin du gehst',
             _getFutureStoryText(name, _latinFullName),
-            const Color(0xFF9C27B0),
+            const Color(0xFFA855F7),
           ),
           const SizedBox(height: 24),
           _buildStorySection(
             'Dein höchstes Potenzial',
             _getHighestPotentialText(name, _soulNumber),
-            const Color(0xFFFFD700),
+            const Color(0xFFC79AFF),
           ),
           const SizedBox(height: 24),
           _buildStorySection(
             'Warnung vor Fallstricken',
             _getFutureWarningsText(name, _destinyNumber),
-            const Color(0xFFE91E63),
+            const Color(0xFFA855F7),
           ),
           const SizedBox(height: 24),
           _buildStorySection(
             'Dein Vermächtnis',
             _getLegacyText(name, _hebrewFullName),
-            const Color(0xFF673AB7),
+            const Color(0xFFA855F7),
           ),
         ],
       ),
@@ -664,7 +664,7 @@ extension _Widgets1 on _GematriaCalculatorScreenState {
                 : '$birthYear-${birthYear + 28}',
             currentAge < 28 ? '0-$currentAge Jahre' : '0-28 Jahre',
             _getYouthPhaseText(name, _soulNumber, currentAge),
-            const Color(0xFFE91E63),
+            const Color(0xFFA855F7),
             isActive: currentAge < 28,
             isPast: currentAge >= 28,
           ),
@@ -681,7 +681,7 @@ extension _Widgets1 on _GematriaCalculatorScreenState {
                 ? '28-56 Jahre'
                 : (currentAge < 56 ? '28-$currentAge Jahre' : '28-56 Jahre'),
             _getMaturityPhaseText(name, _destinyNumber, currentAge),
-            const Color(0xFF9C27B0),
+            const Color(0xFFA855F7),
             isActive: currentAge >= 28 && currentAge < 56,
             isPast: currentAge >= 56,
             isFuture: currentAge < 28,
@@ -695,7 +695,7 @@ extension _Widgets1 on _GematriaCalculatorScreenState {
                 : '${birthYear + 56}-$currentYear',
             currentAge < 56 ? '56+ Jahre' : '$currentAge+ Jahre',
             _getWisdomPhaseText(name, _hebrewFullName, currentAge),
-            const Color(0xFFFFD700),
+            const Color(0xFFC79AFF),
             isActive: currentAge >= 56,
             isFuture: currentAge < 56,
           ),
@@ -703,7 +703,7 @@ extension _Widgets1 on _GematriaCalculatorScreenState {
           _buildStorySection(
             'Die ewige Wiederkehr',
             _getCyclicPatternText(name, _latinFullName, currentAge),
-            const Color(0xFF673AB7),
+            const Color(0xFFA855F7),
           ),
         ],
       ),
@@ -863,7 +863,7 @@ extension _Widgets1 on _GematriaCalculatorScreenState {
                     color: Color(0xFF4CAF50), size: 16),
               if (isFuture)
                 const Icon(Icons.access_time,
-                    color: Color(0xFFFFD700), size: 16),
+                    color: Color(0xFFC79AFF), size: 16),
               if (isPast || isFuture) const SizedBox(width: 6),
               Text(
                 years,
@@ -909,16 +909,16 @@ extension _Widgets1 on _GematriaCalculatorScreenState {
               fillColor: const Color(0x66000000),
               border: WBInsetBorder(
                 borderRadius: BorderRadius.circular(12),
-                borderSide: const BorderSide(color: Color(0xFF673AB7)),
+                borderSide: const BorderSide(color: Color(0xFFA855F7)),
               ),
               enabledBorder: WBInsetBorder(
                 borderRadius: BorderRadius.circular(12),
-                borderSide: const BorderSide(color: Color(0xFF673AB7)),
+                borderSide: const BorderSide(color: Color(0xFFA855F7)),
               ),
               focusedBorder: WBInsetBorder(
                 borderRadius: BorderRadius.circular(12),
                 borderSide:
-                    const BorderSide(color: Color(0xFFE91E63), width: 2),
+                    const BorderSide(color: Color(0xFFA855F7), width: 2),
               ),
             ),
             onChanged: (value) {

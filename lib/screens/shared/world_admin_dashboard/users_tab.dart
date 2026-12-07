@@ -2167,7 +2167,7 @@ class _UsersTabState extends State<_UsersTab> {
       try {
         if (await WorldAdminServiceV162.deleteUser(
           userId: u.userId,
-          reason: 'Bulk-Loeschung',
+          reason: 'Bulk-Löschung',
           adminUsername: widget.admin.username,
         )) {
           deleted++;

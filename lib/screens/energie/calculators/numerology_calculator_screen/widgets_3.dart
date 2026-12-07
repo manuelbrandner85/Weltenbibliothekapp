@@ -7,20 +7,20 @@ extension _Widgets3 on _NumerologyCalculatorScreenState {
     final name = _profile?.firstName ?? 'Du';
 
     return HoverGlowCard(
-      glowColor: const Color(0xFFE91E63),
+      glowColor: const Color(0xFFA855F7),
       child: Container(
         padding: const EdgeInsets.all(24),
         decoration: WBBoxDecoration(
           world: WBWorld.energie,
           gradient: LinearGradient(
             colors: [
-              const Color(0xFFE91E63).withValues(alpha: 0.2),
+              const Color(0xFFA855F7).withValues(alpha: 0.2),
               const Color(0xFF1E1E1E),
             ],
           ),
           borderRadius: BorderRadius.circular(16),
           border: Border.all(
-            color: const Color(0xFFE91E63).withValues(alpha: 0.5),
+            color: const Color(0xFFA855F7).withValues(alpha: 0.5),
             width: 2,
           ),
         ),
@@ -29,13 +29,13 @@ extension _Widgets3 on _NumerologyCalculatorScreenState {
           children: [
             Row(
               children: [
-                const Icon(Icons.school, color: Color(0xFFE91E63), size: 28),
+                const Icon(Icons.school, color: Color(0xFFA855F7), size: 28),
                 const SizedBox(width: 12),
                 const Text(
                   'Karmische Lernaufgabe',
                   style: TextStyle(
                     fontSize: 14,
-                    color: Color(0xFFE91E63),
+                    color: Color(0xFFA855F7),
                     fontWeight: FontWeight.bold,
                     letterSpacing: 0,
                   ),
@@ -48,7 +48,7 @@ extension _Widgets3 on _NumerologyCalculatorScreenState {
                 Container(
                   padding: const EdgeInsets.all(16),
                   decoration: BoxDecoration(
-                    color: const Color(0xFFE91E63).withValues(alpha: 0.2),
+                    color: const Color(0xFFA855F7).withValues(alpha: 0.2),
                     shape: BoxShape.circle,
                   ),
                   child: Text(
@@ -56,7 +56,7 @@ extension _Widgets3 on _NumerologyCalculatorScreenState {
                     style: const TextStyle(
                       fontSize: 36,
                       fontWeight: FontWeight.bold,
-                      color: Color(0xFFE91E63),
+                      color: Color(0xFFA855F7),
                     ),
                   ),
                 ),
@@ -83,7 +83,7 @@ extension _Widgets3 on _NumerologyCalculatorScreenState {
               ),
               child: _FormattedNumerologyText(
                 text: _getKarmaNumberPersonalText(number, name),
-                accent: const Color(0xFFE91E63),
+                accent: const Color(0xFFA855F7),
                 baseFontSize: 13.5,
               ),
             ),
@@ -129,7 +129,7 @@ extension _Widgets3 on _NumerologyCalculatorScreenState {
       style: const TextStyle(
         fontSize: 16,
         fontWeight: FontWeight.bold,
-        color: Color(0xFFCE93D8),
+        color: Color(0xFFC79AFF),
         letterSpacing: 0,
       ),
     );
@@ -145,14 +145,14 @@ extension _Widgets3 on _NumerologyCalculatorScreenState {
       decoration: WBBoxDecoration(
         world: WBWorld.energie,
         gradient: LinearGradient(
-          colors: [Colors.deepPurple.shade900, Colors.purple.shade700],
+          colors: [Colors.deepPurple.shade900, Color(0xFFA855F7)],
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
         ),
         borderRadius: BorderRadius.circular(16),
         boxShadow: [
           BoxShadow(
-            color: Colors.purple.withValues(alpha: 0.3),
+            color: Color(0xFFA855F7).withValues(alpha: 0.3),
             blurRadius: 15,
             offset: const Offset(0, 8),
           ),
@@ -237,7 +237,7 @@ extension _Widgets3 on _NumerologyCalculatorScreenState {
   ) {
     final monthData = _getMonthThemeAndEnergy(personalMonth);
     final Color backgroundColor = isCurrentMonth
-        ? Colors.amber.shade700
+        ? Color(0xFFC79AFF)
         : isPastMonth
             ? Colors.white.withValues(alpha: 0.1)
             : Colors.white.withValues(alpha: 0.15);
@@ -252,7 +252,7 @@ extension _Widgets3 on _NumerologyCalculatorScreenState {
         borderRadius: BorderRadius.circular(12),
         border: Border.all(
           color: isCurrentMonth
-              ? Colors.amber
+              ? Color(0xFFC79AFF)
               : accentColor.withValues(alpha: 0.3),
           width: isCurrentMonth ? 2 : 1,
         ),
@@ -328,7 +328,7 @@ extension _Widgets3 on _NumerologyCalculatorScreenState {
                         child: const Text(
                           'Jetzt',
                           style: TextStyle(
-                            color: Colors.amber,
+                            color: Color(0xFFC79AFF),
                             fontSize: 12,
                             fontWeight: FontWeight.bold,
                           ),
@@ -455,7 +455,7 @@ extension _Widgets3 on _NumerologyCalculatorScreenState {
       ),
       child: Column(
         children: [
-          Icon(Icons.favorite, size: 48, color: Color(0xFFE91E63)),
+          Icon(Icons.favorite, size: 48, color: Color(0xFFA855F7)),
           const SizedBox(height: 16),
           Text(
             'Partner-Profil laden',
@@ -480,7 +480,7 @@ extension _Widgets3 on _NumerologyCalculatorScreenState {
             icon: Icon(Icons.person_add),
             label: Text('Partner laden'),
             style: ElevatedButton.styleFrom(
-              backgroundColor: Color(0xFFE91E63),
+              backgroundColor: Color(0xFFA855F7),
               padding: EdgeInsets.symmetric(horizontal: 24, vertical: 12),
             ),
           ),
@@ -495,7 +495,7 @@ extension _Widgets3 on _NumerologyCalculatorScreenState {
       decoration: WBBoxDecoration(
         world: WBWorld.energie,
         gradient: LinearGradient(
-          colors: [Color(0xFFE91E63), Color(0xFF9C27B0)],
+          colors: [Color(0xFFA855F7), Color(0xFFA855F7)],
         ),
         borderRadius: BorderRadius.circular(12),
       ),
@@ -737,7 +737,7 @@ extension _Widgets3 on _NumerologyCalculatorScreenState {
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             const Icon(Icons.calendar_month,
-                size: 64, color: Color(0xFFFFD700)),
+                size: 64, color: Color(0xFFC79AFF)),
             const SizedBox(height: 16),
             const Text(
               'Deine Jahresreise wird geladen …',
@@ -747,7 +747,7 @@ extension _Widgets3 on _NumerologyCalculatorScreenState {
             ElevatedButton(
               onPressed: _loadPersonalYearJourney,
               style: ElevatedButton.styleFrom(
-                backgroundColor: const Color(0xFFFFD700),
+                backgroundColor: const Color(0xFFC79AFF),
                 foregroundColor: Colors.black,
               ),
               child: const Text('Journey laden'),
@@ -774,7 +774,7 @@ extension _Widgets3 on _NumerologyCalculatorScreenState {
               world: WBWorld.energie,
               gradient: LinearGradient(
                 colors: [
-                  const Color(0xFFFFD700).withValues(alpha: 0.3),
+                  const Color(0xFFC79AFF).withValues(alpha: 0.3),
                   const Color(0xFF1E1E1E),
                 ],
                 begin: Alignment.topLeft,
@@ -782,7 +782,7 @@ extension _Widgets3 on _NumerologyCalculatorScreenState {
               ),
               borderRadius: BorderRadius.circular(16),
               border: Border.all(
-                color: const Color(0xFFFFD700).withValues(alpha: 0.5),
+                color: const Color(0xFFC79AFF).withValues(alpha: 0.5),
                 width: 1,
               ),
             ),
@@ -792,14 +792,14 @@ extension _Widgets3 on _NumerologyCalculatorScreenState {
                 Row(
                   children: [
                     const Icon(Icons.calendar_today,
-                        color: Color(0xFFFFD700), size: 32),
+                        color: Color(0xFFC79AFF), size: 32),
                     const SizedBox(width: 12),
                     Text(
                       'Deine Reise $year',
                       style: const TextStyle(
                         fontSize: 24,
                         fontWeight: FontWeight.bold,
-                        color: Color(0xFFFFD700),
+                        color: Color(0xFFC79AFF),
                       ),
                     ),
                   ],
@@ -895,7 +895,7 @@ extension _Widgets3 on _NumerologyCalculatorScreenState {
                   icon: const Icon(Icons.flag),
                   label: const Text('Meilenstein'),
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xFFFFD700),
+                    backgroundColor: const Color(0xFFC79AFF),
                     foregroundColor: Colors.black,
                     padding: const EdgeInsets.symmetric(vertical: 16),
                   ),
@@ -908,7 +908,7 @@ extension _Widgets3 on _NumerologyCalculatorScreenState {
                   icon: const Icon(Icons.edit),
                   label: const Text('Tagebuch'),
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xFF9C27B0),
+                    backgroundColor: const Color(0xFFA855F7),
                     foregroundColor: Colors.white,
                     padding: const EdgeInsets.symmetric(vertical: 16),
                   ),

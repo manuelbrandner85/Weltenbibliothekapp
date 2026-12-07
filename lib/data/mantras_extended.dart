@@ -139,7 +139,7 @@ const List<MantraEntry> mantraLibrary = [
     beginnerExplanation: 'Vor jedem Neubeginn klassisch gesungen. Ganesha (der '
         'Elefantenkopf-Gott) steht für die Beseitigung von Hindernissen. '
         'Innerlich gesehen: du räumst innere Blockaden weg.',
-    effects: ['Neuanfang', 'Hindernis-Loesung', 'Mut', 'Klarheit'],
+    effects: ['Neuanfang', 'Hindernis-Lösung', 'Mut', 'Klarheit'],
     situations: [
       'Vor neuem Projekt',
       'Vor Geschäftsstart',

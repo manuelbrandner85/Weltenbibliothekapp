@@ -173,7 +173,7 @@ class _PropagandaCompareScreenState extends State<PropagandaCompareScreen> {
                   children: [
                     Text(m.name,
                         style: const TextStyle(
-                            color: Color(0xFFEB6965),
+                            color: Color(0xFF3B82F6),
                             fontSize: 16,
                             fontWeight: FontWeight.w600)),
                     const SizedBox(height: 3),

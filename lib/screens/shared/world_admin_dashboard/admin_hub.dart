@@ -287,7 +287,7 @@ class _AdminHubState extends State<_AdminHub> {
         widget.pendingUsernameRequests > 0) {
       chips.add(_buildBadgeChip(
         icon: Icons.badge_rounded,
-        label: 'Username-Antraege',
+        label: 'Username-Anträge',
         count: widget.pendingUsernameRequests,
         onTap: () => widget.onOpen('audit'),
       ));
@@ -535,7 +535,7 @@ Future<String?> showAdminConfirm(
   BuildContext context, {
   required String title,
   required String message,
-  String confirmLabel = 'Bestaetigen',
+  String confirmLabel = 'Bestätigen',
   bool requireReason = false,
   Color accent = const Color(0xFFCE93D8),
 }) async {

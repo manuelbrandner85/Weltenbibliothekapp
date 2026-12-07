@@ -20,7 +20,7 @@ const _kSurface = Color(0xFF0D0D0F);
 const _kAccent = Color(0xFF3B82F6);
 const _kText = Colors.white;
 const _kMuted = Color(0xFFB0A0A0);
-const _kBorder = Color(0x33E53935);
+const _kBorder = Color(0x333B82F6);
 
 class AiDetectorTool extends StatefulWidget {
   const AiDetectorTool({super.key});
@@ -127,7 +127,7 @@ class _AiDetectorToolState extends State<AiDetectorTool> {
         world: WBWorld.materie,
         titleWidget: Row(children: [
           Icon(Icons.smart_toy_rounded,
-              color: const Color(0xFFEB6965), size: 22),
+              color: const Color(0xFF3B82F6), size: 22),
           const SizedBox(width: 8),
           const Text('KI-Content-Detektor',
               style: TextStyle(color: _kText, fontWeight: FontWeight.bold)),

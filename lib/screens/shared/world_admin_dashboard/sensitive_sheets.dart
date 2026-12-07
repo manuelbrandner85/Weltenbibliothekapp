@@ -134,7 +134,7 @@ class _ImpersonationViewState extends State<_ImpersonationView> {
             const SizedBox(width: 8),
             Expanded(
               child: Text(
-                'Du betrachtest @${widget.user.username} - SCHREIBGESCHUETZT',
+                'Du betrachtest @${widget.user.username} - SCHREIBGESCHÜTZT',
                 style: const TextStyle(
                     color: Colors.redAccent,
                     fontSize: 12,

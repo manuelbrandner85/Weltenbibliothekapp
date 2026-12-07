@@ -25,7 +25,7 @@ const _kSurface = Color(0xFF0B0C0D);
 const _kSurfaceAlt = Color(0xFF0D0D0F);
 const _kText = Colors.white;
 const _kTextMuted = Color(0xFFB0A0A0);
-const _kBorder = Color(0x33E53935);
+const _kBorder = Color(0x333B82F6);
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Screen Widget
@@ -327,7 +327,7 @@ class _UfoSightingsScreenState extends State<UfoSightingsScreen>
       decoration: InputDecoration(
         hintText: hint,
         hintStyle: const TextStyle(color: _kTextMuted),
-        prefixIcon: Icon(icon, color: const Color(0xFFEB6965), size: 18),
+        prefixIcon: Icon(icon, color: const Color(0xFF3B82F6), size: 18),
         filled: true,
         fillColor: const Color(0x66000000),
         border: WBInsetBorder(
@@ -369,7 +369,7 @@ class _UfoSightingsScreenState extends State<UfoSightingsScreen>
                 borderRadius: BorderRadius.circular(8),
               ),
               child:
-                  const Icon(Icons.blur_on, color: Color(0xFFEB6965), size: 20),
+                  const Icon(Icons.blur_on, color: Color(0xFF3B82F6), size: 20),
             ),
             const SizedBox(width: 10),
             const Text(
@@ -485,7 +485,7 @@ class _UfoSightingsScreenState extends State<UfoSightingsScreen>
   Widget _statChip(IconData icon, String value, String label) {
     return Row(
       children: [
-        Icon(icon, color: const Color(0xFFEB6965), size: 18),
+        Icon(icon, color: const Color(0xFF3B82F6), size: 18),
         const SizedBox(width: 6),
         Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -532,7 +532,7 @@ class _UfoSightingsScreenState extends State<UfoSightingsScreen>
                     borderRadius: BorderRadius.circular(10),
                   ),
                   child: Icon(_shapeIcon(objectType),
-                      color: const Color(0xFFEB6965), size: 22),
+                      color: const Color(0xFF3B82F6), size: 22),
                 ),
                 const SizedBox(width: 10),
                 Expanded(
@@ -742,7 +742,7 @@ class _UfoSightingsScreenState extends State<UfoSightingsScreen>
     final energyColor = energy == null
         ? _kTextMuted
         : energy >= 100
-            ? const Color(0xFFE53935)
+            ? const Color(0xFF3B82F6)
             : energy >= 10
                 ? const Color(0xFFFF9800)
                 : const Color(0xFFFFEB3B);
@@ -921,7 +921,7 @@ class _UfoSightingsScreenState extends State<UfoSightingsScreen>
         children: [
           const Row(
             children: [
-              Icon(Icons.radar, color: const Color(0xFFEB6965), size: 20),
+              Icon(Icons.radar, color: const Color(0xFF3B82F6), size: 20),
               SizedBox(width: 8),
               Text(
                 'Radar-Check: Konventionelle Flugzeuge?',
@@ -1016,7 +1016,7 @@ class _UfoSightingsScreenState extends State<UfoSightingsScreen>
           decoration: InputDecoration(
             hintText: hint,
             hintStyle: const TextStyle(color: _kTextMuted),
-            prefixIcon: Icon(icon, color: const Color(0xFFEB6965), size: 16),
+            prefixIcon: Icon(icon, color: const Color(0xFF3B82F6), size: 16),
             filled: true,
             fillColor: const Color(0x66000000),
             border: WBInsetBorder(
@@ -1065,7 +1065,7 @@ class _UfoSightingsScreenState extends State<UfoSightingsScreen>
       padding: const EdgeInsets.fromLTRB(16, 8, 16, 4),
       child: Row(
         children: [
-          const Icon(Icons.flight, color: Color(0xFFEB6965), size: 16),
+          const Icon(Icons.flight, color: Color(0xFF3B82F6), size: 16),
           const SizedBox(width: 6),
           Text(
             '${_aircraft.length} Luftfahrzeug${_aircraft.length != 1 ? 'e' : ''} im Umkreis',
@@ -1096,7 +1096,7 @@ class _UfoSightingsScreenState extends State<UfoSightingsScreen>
               color: _kAccent.withAlpha(20),
               shape: BoxShape.circle,
             ),
-            child: const Icon(Icons.flight, color: Color(0xFFEB6965), size: 20),
+            child: const Icon(Icons.flight, color: Color(0xFF3B82F6), size: 20),
           ),
           const SizedBox(width: 12),
           Expanded(

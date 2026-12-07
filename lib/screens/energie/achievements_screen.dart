@@ -157,7 +157,7 @@ class _AchievementsScreenState extends State<AchievementsScreen> {
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
             colors: [
-              Color(0xFFFFD700).withValues(alpha: 0.3),
+              Color(0xFFC79AFF).withValues(alpha: 0.3),
               Color(0xFF000000)
             ],
           ),
@@ -174,13 +174,13 @@ class _AchievementsScreenState extends State<AchievementsScreen> {
                   world: WBWorld.energie,
                   gradient: LinearGradient(
                     colors: [
-                      Color(0xFFFFD700).withValues(alpha: 0.3),
+                      Color(0xFFC79AFF).withValues(alpha: 0.3),
                       Color(0xFFFFA000).withValues(alpha: 0.3),
                     ],
                   ),
                   borderRadius: BorderRadius.circular(16),
                   border: Border.all(
-                      color: Color(0xFFFFD700).withValues(alpha: 0.5)),
+                      color: Color(0xFFC79AFF).withValues(alpha: 0.5)),
                 ),
                 child: Column(
                   children: [
@@ -207,7 +207,7 @@ class _AchievementsScreenState extends State<AchievementsScreen> {
                             backgroundColor:
                                 Colors.white.withValues(alpha: 0.1),
                             valueColor: AlwaysStoppedAnimation<Color>(
-                                Color(0xFFFFD700)),
+                                Color(0xFFC79AFF)),
                           ),
                           Column(
                             mainAxisAlignment: MainAxisAlignment.center,
@@ -243,7 +243,7 @@ class _AchievementsScreenState extends State<AchievementsScreen> {
                         minHeight: 8,
                         backgroundColor: Colors.white.withValues(alpha: 0.1),
                         valueColor:
-                            AlwaysStoppedAnimation<Color>(Color(0xFFFFD700)),
+                            AlwaysStoppedAnimation<Color>(Color(0xFFC79AFF)),
                       ),
                     ),
                   ],
@@ -284,7 +284,7 @@ class _AchievementsScreenState extends State<AchievementsScreen> {
         gradient: LinearGradient(
           colors: achievement.isUnlocked
               ? [
-                  Color(0xFFFFD700).withValues(alpha: 0.3),
+                  Color(0xFFC79AFF).withValues(alpha: 0.3),
                   Color(0xFFFFA000).withValues(alpha: 0.3),
                 ]
               : [
@@ -295,7 +295,7 @@ class _AchievementsScreenState extends State<AchievementsScreen> {
         borderRadius: BorderRadius.circular(16),
         border: Border.all(
           color: achievement.isUnlocked
-              ? Color(0xFFFFD700).withValues(alpha: 0.5)
+              ? Color(0xFFC79AFF).withValues(alpha: 0.5)
               : Colors.white24,
         ),
       ),

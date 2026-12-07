@@ -226,7 +226,7 @@ class _CrystalDatabaseScreenState extends State<CrystalDatabaseScreen> {
                       ? Icons.star
                       : Icons.star_border,
                   color: _isInCollection(crystal['name'])
-                      ? Colors.amber
+                      ? Color(0xFFC79AFF)
                       : Colors.white54,
                 ),
                 onPressed: () => _toggleCollection(crystal['name']),

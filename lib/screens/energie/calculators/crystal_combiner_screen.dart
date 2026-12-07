@@ -149,7 +149,7 @@ class _CrystalCombinerScreenState extends State<CrystalCombinerScreen> {
         const Padding(
           padding: EdgeInsets.symmetric(horizontal: 8),
           child:
-              Icon(Icons.add_rounded, color: const Color(0xFFC47DD0), size: 24),
+              Icon(Icons.add_rounded, color: const Color(0xFFC79AFF), size: 24),
         ),
         Expanded(child: _slot(_b, 'B', () => setState(() => _b = null))),
       ],
@@ -239,7 +239,7 @@ class _CrystalCombinerScreenState extends State<CrystalCombinerScreen> {
     if (score >= 80) {
       tone = const Color(0xFF66BB6A);
     } else if (score >= 60) {
-      tone = const Color(0xFFFFD54F);
+      tone = const Color(0xFFC79AFF);
     } else if (score >= 40) {
       tone = const Color(0xFFFFB300);
     } else {
@@ -315,7 +315,7 @@ class _CrystalCombinerScreenState extends State<CrystalCombinerScreen> {
         ),
         child: Text(t,
             style: const TextStyle(
-                color: Color(0xFFCE93D8),
+                color: Color(0xFFC79AFF),
                 fontSize: 14,
                 fontWeight: FontWeight.w700)),
       );
@@ -392,7 +392,7 @@ class _CrystalCombinerScreenState extends State<CrystalCombinerScreen> {
                 ),
                 if (selected)
                   const Icon(Icons.check_rounded,
-                      color: Color(0xFFCE93D8), size: 18),
+                      color: Color(0xFFC79AFF), size: 18),
               ]),
             ),
           ),

@@ -254,7 +254,7 @@ class _ResearchFiltersWidgetState extends State<ResearchFiltersWidget> {
               color: Colors.deepPurple,
             ),
             _buildFilterChip(
-              label: 'Datensaetze',
+              label: 'Datensätze',
               isSelected: _filters.mediaType == MediaType.datasets,
               onTap: () => _updateMediaType(MediaType.datasets),
               color: Colors.teal,
@@ -354,7 +354,7 @@ class _ResearchFiltersWidgetState extends State<ResearchFiltersWidget> {
               color: Colors.blue,
             ),
             _buildFilterChip(
-              label: 'Franzoesisch',
+              label: 'Französisch',
               isSelected: _filters.language == Language.french,
               onTap: () => _updateLanguage(Language.french),
               color: Colors.indigo,

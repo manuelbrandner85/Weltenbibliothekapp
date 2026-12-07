@@ -882,10 +882,10 @@ class _DayCell extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final border = isSelected
-        ? Colors.amberAccent
+        ? Color(0xFFC79AFF)
         : (isToday ? Colors.lightBlueAccent : Colors.white12);
     final bg = isSelected
-        ? Colors.amberAccent.withValues(alpha: 0.18)
+        ? Color(0xFFC79AFF).withValues(alpha: 0.18)
         : Colors.white.withValues(alpha: 0.04);
 
     return InkWell(
@@ -904,7 +904,7 @@ class _DayCell extends StatelessWidget {
             Text(
               '$day',
               style: TextStyle(
-                color: isSelected ? Colors.amberAccent : Colors.white,
+                color: isSelected ? Color(0xFFC79AFF) : Colors.white,
                 fontSize: 14,
                 fontWeight: FontWeight.w600,
               ),
@@ -1070,7 +1070,7 @@ class _RitualsTabState extends State<_RitualsTab> {
   Widget build(BuildContext context) {
     return RefreshIndicator(
       onRefresh: _refresh,
-      color: Colors.amberAccent,
+      color: Color(0xFFC79AFF),
       backgroundColor: const Color(0xFF1A237E),
       child: FutureBuilder<List<_MoonRitual>>(
         future: _future,
@@ -1172,7 +1172,7 @@ class _RitualCard extends StatelessWidget {
         borderRadius: BorderRadius.circular(14),
         border: Border.all(
           color: isCurrent
-              ? Colors.amberAccent.withValues(alpha: 0.75)
+              ? Color(0xFFC79AFF).withValues(alpha: 0.75)
               : Colors.white12,
           width: isCurrent ? 2 : 1,
         ),
@@ -1182,7 +1182,7 @@ class _RitualCard extends StatelessWidget {
           dividerColor: Colors.transparent,
           unselectedWidgetColor: Colors.white70,
           colorScheme: Theme.of(context).colorScheme.copyWith(
-                primary: Colors.amberAccent,
+                primary: Color(0xFFC79AFF),
               ),
         ),
         child: ExpansionTile(
@@ -1216,13 +1216,13 @@ class _RitualCard extends StatelessWidget {
                       const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
                   decoration: WBBoxDecoration(
                     world: WBWorld.energie,
-                    color: Colors.amberAccent.withValues(alpha: 0.2),
+                    color: Color(0xFFC79AFF).withValues(alpha: 0.2),
                     borderRadius: BorderRadius.circular(6),
                   ),
                   child: const Text(
                     'Heute',
                     style: TextStyle(
-                      color: Colors.amberAccent,
+                      color: Color(0xFFC79AFF),
                       fontSize: 12,
                       fontWeight: FontWeight.w700,
                     ),
@@ -1244,7 +1244,7 @@ class _RitualCard extends StatelessWidget {
             const Text(
               'Ablauf',
               style: TextStyle(
-                color: Colors.amberAccent,
+                color: Color(0xFFC79AFF),
                 fontWeight: FontWeight.w700,
                 fontSize: 14,
                 letterSpacing: 0.5,
@@ -1403,7 +1403,7 @@ class _JournalTabState extends State<_JournalTab> {
       children: [
         RefreshIndicator(
           onRefresh: _refresh,
-          color: Colors.amberAccent,
+          color: Color(0xFFC79AFF),
           backgroundColor: const Color(0xFF1A237E),
           child: FutureBuilder<List<_JournalEntry>>(
             future: _future,
@@ -1491,7 +1491,7 @@ class _JournalTabState extends State<_JournalTab> {
           right: 16,
           bottom: 16,
           child: FloatingActionButton.extended(
-            backgroundColor: Colors.amberAccent,
+            backgroundColor: Color(0xFFC79AFF),
             foregroundColor: Colors.black,
             onPressed: _openNewEntrySheet,
             icon: const Icon(Icons.add),
@@ -1732,7 +1732,7 @@ class _NewEntrySheetState extends State<_NewEntrySheet> {
             contentPadding: EdgeInsets.zero,
             value: _ritualDone,
             onChanged: (v) => setState(() => _ritualDone = v),
-            activeColor: Colors.amberAccent,
+            activeColor: Color(0xFFC79AFF),
             title: const Text(
               'Ritual wurde heute ausgeführt',
               style: TextStyle(color: Colors.white, fontSize: 14),
@@ -1758,7 +1758,7 @@ class _NewEntrySheetState extends State<_NewEntrySheet> {
                 child: ElevatedButton(
                   onPressed: _saving ? null : _save,
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: Colors.amberAccent,
+                    backgroundColor: Color(0xFFC79AFF),
                     foregroundColor: Colors.black,
                     padding: const EdgeInsets.symmetric(vertical: 14),
                   ),

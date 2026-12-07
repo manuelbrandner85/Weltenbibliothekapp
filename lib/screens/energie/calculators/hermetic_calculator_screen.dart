@@ -97,15 +97,15 @@ class _HermeticCalculatorScreenState extends State<HermeticCalculatorScreen>
             title: const Text(
               'Hermetische Gesetze',
               style: TextStyle(
-                color: Color(0xFFFFD54F),
+                color: Color(0xFFC79AFF),
                 fontWeight: FontWeight.bold,
                 fontSize: 16,
               ),
             ),
             bottom: TabBar(
               controller: _tabCtrl,
-              indicatorColor: const Color(0xFFFFD54F),
-              labelColor: const Color(0xFFFFD54F),
+              indicatorColor: const Color(0xFFC79AFF),
+              labelColor: const Color(0xFFC79AFF),
               unselectedLabelColor: Colors.white38,
               isScrollable: true,
               tabAlignment: TabAlignment.start,
@@ -166,7 +166,7 @@ class _HermeticCalculatorScreenState extends State<HermeticCalculatorScreen>
                     '∞',
                     style: TextStyle(
                       fontSize: 48,
-                      color: const Color(0xFFFFD54F)
+                      color: const Color(0xFFC79AFF)
                           .withValues(alpha: 0.6 + _glowCtrl.value * 0.4),
                     ),
                   ),
@@ -246,16 +246,16 @@ class _HermeticCalculatorScreenState extends State<HermeticCalculatorScreen>
                         shape: BoxShape.circle,
                         gradient: RadialGradient(
                           colors: [
-                            const Color(0xFFFFD54F)
+                            const Color(0xFFC79AFF)
                                 .withValues(alpha: 0.8 * scale),
-                            const Color(0xFFAB47BC)
+                            const Color(0xFFA855F7)
                                 .withValues(alpha: 0.4 * scale),
                             Colors.transparent,
                           ],
                         ),
                         boxShadow: [
                           BoxShadow(
-                            color: const Color(0xFFFFD54F)
+                            color: const Color(0xFFC79AFF)
                                 .withValues(alpha: 0.3 * _breathCtrl.value),
                             blurRadius: 30,
                             spreadRadius: 10,
@@ -284,7 +284,7 @@ class _HermeticCalculatorScreenState extends State<HermeticCalculatorScreen>
           Text(
             '${minutes.toString().padLeft(2, '0')}:${seconds.toString().padLeft(2, '0')}',
             style: const TextStyle(
-              color: Color(0xFFFFD54F),
+              color: Color(0xFFC79AFF),
               fontSize: 48,
               fontWeight: FontWeight.w300,
               fontFeatures: [FontFeature.tabularFigures()],
@@ -299,7 +299,7 @@ class _HermeticCalculatorScreenState extends State<HermeticCalculatorScreen>
             child: LinearProgressIndicator(
               value: progress,
               backgroundColor: Colors.white.withValues(alpha: 0.1),
-              valueColor: const AlwaysStoppedAnimation(Color(0xFFFFD54F)),
+              valueColor: const AlwaysStoppedAnimation(Color(0xFFC79AFF)),
               minHeight: 4,
             ),
           ),
@@ -316,7 +316,7 @@ class _HermeticCalculatorScreenState extends State<HermeticCalculatorScreen>
                 world: WBWorld.energie,
                 borderRadius: BorderRadius.circular(24),
                 gradient: const LinearGradient(
-                  colors: [Color(0xFFFFD54F), Color(0xFFAB47BC)],
+                  colors: [Color(0xFFC79AFF), Color(0xFFA855F7)],
                 ),
               ),
               child: Center(
@@ -342,7 +342,7 @@ class _HermeticCalculatorScreenState extends State<HermeticCalculatorScreen>
               color: Colors.white.withValues(alpha: 0.06),
               borderRadius: BorderRadius.circular(16),
               border: Border.all(
-                color: const Color(0xFFFFD54F).withValues(alpha: 0.2),
+                color: const Color(0xFFC79AFF).withValues(alpha: 0.2),
               ),
             ),
             child: Column(
@@ -351,12 +351,12 @@ class _HermeticCalculatorScreenState extends State<HermeticCalculatorScreen>
                 Row(
                   children: [
                     const Icon(Icons.auto_awesome,
-                        color: Color(0xFFFFD54F), size: 20),
+                        color: Color(0xFFC79AFF), size: 20),
                     const SizedBox(width: 8),
                     Text(
                       'Wie oben, so unten',
                       style: TextStyle(
-                        color: const Color(0xFFFFD54F).withValues(alpha: 0.9),
+                        color: const Color(0xFFC79AFF).withValues(alpha: 0.9),
                         fontSize: 16,
                         fontWeight: FontWeight.bold,
                       ),
@@ -407,7 +407,7 @@ class _HermeticCalculatorScreenState extends State<HermeticCalculatorScreen>
             color: Colors.white.withValues(alpha: 0.06),
             borderRadius: BorderRadius.circular(16),
             border: Border.all(
-              color: const Color(0xFFFFD54F).withValues(alpha: 0.15),
+              color: const Color(0xFFC79AFF).withValues(alpha: 0.15),
             ),
           ),
           child: Column(
@@ -421,7 +421,7 @@ class _HermeticCalculatorScreenState extends State<HermeticCalculatorScreen>
                     style: TextStyle(
                       fontSize: 60,
                       height: 0.7,
-                      color: const Color(0xFFFFD54F).withValues(alpha: 0.4),
+                      color: const Color(0xFFC79AFF).withValues(alpha: 0.4),
                     ),
                   ),
                   const SizedBox(width: 8),
@@ -444,7 +444,7 @@ class _HermeticCalculatorScreenState extends State<HermeticCalculatorScreen>
                 child: Text(
                   '— ${axiom['source']}',
                   style: TextStyle(
-                    color: const Color(0xFFFFD54F).withValues(alpha: 0.6),
+                    color: const Color(0xFFC79AFF).withValues(alpha: 0.6),
                     fontSize: 14,
                   ),
                 ),
@@ -469,7 +469,7 @@ class _SacredGeometryPainter extends CustomPainter {
   void paint(Canvas canvas, Size size) {
     final center = Offset(size.width / 2, size.height / 2);
     final paint = Paint()
-      ..color = const Color(0xFFFFD54F).withValues(alpha: opacity * 0.4)
+      ..color = const Color(0xFFC79AFF).withValues(alpha: opacity * 0.4)
       ..style = PaintingStyle.stroke
       ..strokeWidth = 0.8;
 
@@ -491,7 +491,7 @@ class _SacredGeometryPainter extends CustomPainter {
 
     // Metatron's Cube Verbindungslinien
     final innerPaint = Paint()
-      ..color = const Color(0xFFAB47BC).withValues(alpha: opacity * 0.25)
+      ..color = const Color(0xFFA855F7).withValues(alpha: opacity * 0.25)
       ..strokeWidth = 0.5
       ..style = PaintingStyle.stroke;
 

@@ -104,7 +104,7 @@ class NaturePhenomenaScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return IntelListScreen(
-      title: 'Naturphaenomene',
+      title: 'Naturphänomene',
       icon: Icons.public_rounded,
       accent: _kCyan,
       world: WBWorld.ursprung,
@@ -157,7 +157,7 @@ const List<_People> _peoples = [
       'Südliches Afrika (Kalahari)',
       'Khoisan (Klick-Sprachen)',
       'Eines der genetisch ältesten Völker der Menschheit. Ihre Sprachen '
-          'nutzen einzigartige Klick-Laute. Traditionell Jaeger und Sammler.'),
+          'nutzen einzigartige Klick-Laute. Traditionell Jäger und Sammler.'),
   _People(
       'Yanomami',
       'Amazonas (Brasilien/Venezuela)',
@@ -178,7 +178,7 @@ const List<_People> _peoples = [
           '"Traumzeit" (Dreamtime) als Kosmologie. Songlines als Wissensspeicher.'),
   _People(
       'Inuit',
-      'Arktis (Groenland/Kanada/Alaska)',
+      'Arktis (Grönland/Kanada/Alaska)',
       'Inuktitut',
       'Arktische Völker mit tiefem Wissen über Eis, Jagd und Überleben '
           'in extremer Kälte. Bekannt für detaillierten Wortschatz für Schnee.'),
@@ -192,14 +192,14 @@ const List<_People> _peoples = [
       'Quechua',
       'Anden (Peru/Bolivien/Ecuador)',
       'Quechua / Runasimi',
-      'Nachkommen der Inka, groesste indigene Sprachfamilie Amerikas '
+      'Nachkommen der Inka, größte indigene Sprachfamilie Amerikas '
           '(über 8 Mio. Sprecher). "Pachamama" (Mutter Erde) als zentrales Konzept.'),
   _People(
       'Ainu',
       'Hokkaido (Japan)',
       'Ainu',
       'Indigenes Volk Nordjapans mit animistischer Religion (Kamuy = '
-          'Geister/Goetter). Sprache stark bedroht, eigenständige Sprachfamilie.'),
+          'Geister/Götter). Sprache stark bedroht, eigenständige Sprachfamilie.'),
   _People(
       'Pirahã',
       'Amazonas (Brasilien)',

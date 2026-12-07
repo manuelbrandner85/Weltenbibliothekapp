@@ -743,7 +743,7 @@ class SmartReplyComputer {
       return const <String>[
         'Hallo zurück! ✨',
         'Hi 🌟',
-        'Schoen dich zu lesen.',
+        'Schön dich zu lesen.',
       ];
     }
 

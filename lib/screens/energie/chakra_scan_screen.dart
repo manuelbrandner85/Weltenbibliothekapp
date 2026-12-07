@@ -535,7 +535,7 @@ class _ChakraScanScreenState extends State<ChakraScanScreen>
           title: const Text('Dein Chakra-Profil'),
           actions: [
             IconButton(
-              icon: const Icon(Icons.history_rounded, color: Color(0xFFCE93D8)),
+              icon: const Icon(Icons.history_rounded, color: Color(0xFFC79AFF)),
               tooltip: 'Verlauf',
               onPressed: () => Navigator.push(
                 context,
@@ -583,11 +583,11 @@ class _ChakraScanScreenState extends State<ChakraScanScreen>
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           const Row(children: [
-            Icon(Icons.graphic_eq_rounded, color: Color(0xFFCE93D8), size: 18),
+            Icon(Icons.graphic_eq_rounded, color: Color(0xFFC79AFF), size: 18),
             SizedBox(width: 8),
             Text('Schwache Chakren harmonisieren',
                 style: TextStyle(
-                    color: Color(0xFFCE93D8),
+                    color: Color(0xFFC79AFF),
                     fontSize: 14,
                     fontWeight: FontWeight.w800,
                     letterSpacing: 0.4)),

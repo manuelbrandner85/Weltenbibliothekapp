@@ -17,7 +17,7 @@ const _kSurface = Color(0xFF0D0D0F);
 const _kAccent = Color(0xFF3B82F6);
 const _kText = Colors.white;
 const _kMuted = Color(0xFFB0A0A0);
-const _kBorder = Color(0x33E53935);
+const _kBorder = Color(0x333B82F6);
 
 /// One normalized world event from any of the three sources.
 class _WorldEvent {
@@ -237,14 +237,14 @@ class _WorldEventRadarScreenState extends State<WorldEventRadarScreen> {
       appBar: WBGlassAppBar(
         world: WBWorld.materie,
         titleWidget: Row(children: const [
-          Icon(Icons.public_rounded, color: const Color(0xFFEB6965), size: 22),
+          Icon(Icons.public_rounded, color: const Color(0xFF3B82F6), size: 22),
           SizedBox(width: 8),
           Text('Welt-Ereignis-Radar',
               style: TextStyle(color: _kText, fontWeight: FontWeight.bold)),
         ]),
         actions: [
           IconButton(
-            icon: const Icon(Icons.refresh_rounded, color: Color(0xFFEB6965)),
+            icon: const Icon(Icons.refresh_rounded, color: Color(0xFF3B82F6)),
             tooltip: 'Aktualisieren',
             onPressed: _loading ? null : _loadAll,
           ),

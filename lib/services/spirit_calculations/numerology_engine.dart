@@ -755,7 +755,7 @@ class NumerologyEngine {
     '3-7':
         'Künstler + Mystiker. Tief und kreativ - aber 7 braucht mehr Ruhe als 3 verstehen kann.',
     '3-8':
-        'Außen vs. Innen: 8 will Erfolg, 3 will Ausdruck. Kann sich ergänzen, oft kontaer.',
+        'Außen vs. Innen: 8 will Erfolg, 3 will Ausdruck. Kann sich ergänzen, oft konträr.',
     '3-9':
         'Beide kreativ und expressiv, mit Tiefe. Sehr inspirierend und farbig.',
     '4-4': 'Stabil, vorhersehbar, sicher. Risiko: zu wenig Funken, Routine.',

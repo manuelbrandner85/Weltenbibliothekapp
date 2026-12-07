@@ -181,13 +181,13 @@ der zweite Schritt: "Wir streichen euch die Zinsen, wenn ihr eure Ölfelder
 privatisiert, gegen Kuba stimmt, einen US-Stützpunkt zulasst..."
 
 Perkins liefert Namen, Daten, Sitzungsprotokolle. Er beschreibt, wie er
-prognostische BIP-Wachstumsraten faelschte, damit die Kredite überhaupt
+prognostische BIP-Wachstumsraten fälschte, damit die Kredite überhaupt
 durch die Gremien gingen. Er nennt die "Schakale" - die zweite Stufe, wenn
 ein Präsident nicht mitspielt: Omar Torrijos (Panama), Jaime Roldos
 (Ecuador) - beide starben 1981 binnen weniger Monate bei Flugzeugabstürzen.
 
 Der Aha-Moment: Du erkennst, dass "Entwicklungshilfe" und "Schuldenkrise"
-nicht Zufaelle des Marktes sind, sondern Werkzeuge eines bewussten Designs.
+nicht Zufälle des Marktes sind, sondern Werkzeuge eines bewussten Designs.
 Die "unsichtbare Hand" hat einen Namen - und der hat einen Schreibtisch in
 Washington.
 
@@ -195,7 +195,7 @@ Nach dem Lesen verstehst du Lateinamerika, Afrika und Südasien anders.
 Du verstehst, warum demokratisch gewählte Reformer (Allende, Mossadeq,
 Lumumba) sterben und Diktatoren überleben. Du verstehst, was hinter "IMF
 strukturelle Anpassungsprogramme" wirklich steckt: kontrollierte
-Verarmung als Geschaeftsmodell.
+Verarmung als Geschäftsmodell.
 
 2026 ist das Buch aktueller denn je: Sri Lankas Bankrott 2022, Argentiniens
 Dollar-Krise, Afrikas China-vs-USA-Kreditfalle - alles Schablonen aus
@@ -237,10 +237,10 @@ Perkins' Handbuch.
 ## Kapitel-für-Kapitel Analyse
 
 ### Teil 1: Die Rekrutierung (1963-1971)
-Perkins beschreibt, wie er als idealistischer Friedenscorps-Freiwilliger in Ecuador von einer Frau namens Claudine angesprochen wird, die im Auftrag der National Security Agency die psychologische Eignung neuer EHM-Kandidaten prüft. Zentrale Idee: Das System rekrutiert nicht Böse, es rekrutiert Idealisten und biegt sie um. Claudine erklärt ihm offen, dass sein Job sein wird, Statistiken zu faelschen und Präsidenten zu korrumpieren - und dass er, wenn er einmal drin ist, nicht mehr aussteigen kann. Schwäche: Die Figur Claudine ist so romantisch-mysterioes gezeichnet, dass mancher Kritiker bezweifelt, ob sie real war oder eine dramaturgische Verdichtung mehrerer Personen.
+Perkins beschreibt, wie er als idealistischer Friedenscorps-Freiwilliger in Ecuador von einer Frau namens Claudine angesprochen wird, die im Auftrag der National Security Agency die psychologische Eignung neuer EHM-Kandidaten prüft. Zentrale Idee: Das System rekrutiert nicht Böse, es rekrutiert Idealisten und biegt sie um. Claudine erklärt ihm offen, dass sein Job sein wird, Statistiken zu fälschen und Präsidenten zu korrumpieren - und dass er, wenn er einmal drin ist, nicht mehr aussteigen kann. Schwäche: Die Figur Claudine ist so romantisch-mysterioes gezeichnet, dass mancher Kritiker bezweifelt, ob sie real war oder eine dramaturgische Verdichtung mehrerer Personen.
 
 ### Teil 2: Indonesien und Saudi-Arabien
-Sein erster operativer Einsatz: Stromnetz-Prognosen für Indonesien, die bewusst um Faktor 3-5 überhöhte BIP-Wachstumsraten unterstellen, damit Milliardenkredite gerechtfertigt sind. Zentrale Idee: Wirtschaftsprognosen sind keine Wissenschaft, sondern Waffen. Anekdote: Beim Treffen mit dem indonesischen Minister erklärt Perkins die Zahlen, der Minister versteht, dass sie gefaelscht sind, und nickt - weil er weiss, dass die Kredite ohne diese Zahlen nicht fliessen. Der Saudi-Arabien-Kapitel beschreibt den Petrodollar-Deal: Saudische Ölmilliarden wandern zurück in US-Staatsanleihen und US-Infrastrukturaufträge, das Haus Saud bekommt im Gegenzug militaerischen Schutz. Schwäche: Perkins liefert wenige Originaldokumente, vieles ist Erinnerungs-Rekonstruktion.
+Sein erster operativer Einsatz: Stromnetz-Prognosen für Indonesien, die bewusst um Faktor 3-5 überhöhte BIP-Wachstumsraten unterstellen, damit Milliardenkredite gerechtfertigt sind. Zentrale Idee: Wirtschaftsprognosen sind keine Wissenschaft, sondern Waffen. Anekdote: Beim Treffen mit dem indonesischen Minister erklärt Perkins die Zahlen, der Minister versteht, dass sie gefälscht sind, und nickt - weil er weiss, dass die Kredite ohne diese Zahlen nicht fliessen. Der Saudi-Arabien-Kapitel beschreibt den Petrodollar-Deal: Saudische Ölmilliarden wandern zurück in US-Staatsanleihen und US-Infrastrukturaufträge, das Haus Saud bekommt im Gegenzug militärischen Schutz. Schwäche: Perkins liefert wenige Originaldokumente, vieles ist Erinnerungs-Rekonstruktion.
 
 ### Teil 3: Panama, Ecuador und die Schakale
 Omar Torrijos (Panama) und Jaime Roldos (Ecuador) - beide weigerten sich, die Spielregeln einzuhalten. Beide starben 1981 binnen weniger Monate bei Flugzeugabstürzen unter ungeklärten Umständen. Perkins beschreibt seine eigene Reaktion: Schock, Schuldgefühl, gleichzeitig die Beruhigung des Systems, dass es ja Zufall war. Zentrale Idee: Das System hat drei Stufen - Ökonomen, dann Schakale (Geheimdienste), dann Militär. Iraks Saddam Hussein durchlief alle drei.
@@ -256,9 +256,9 @@ Vor Confessions schrieb er Bücher über indigene Schamanen Amazoniens (z.B. Spi
 
 ## Kritische Würdigung
 
-Unbestrittene Stärken: Perkins ist die seltene Whistleblower-Stimme aus dem inneren Kreis - kein Journalist, kein Akademiker, sondern jemand, der die Faelschungen selbst angefertigt hat. Die strukturelle Beschreibung des EHM-Mechanismus deckt sich mit dem, was unabhängige Wissenschaftler (Stiglitz, Chang, Reinhart) über IMF-Strukturanpassungen empirisch belegt haben. Joseph Stiglitz' Die Schatten der Globalisierung (2002) ist die akademische Schwesterversion.
+Unbestrittene Stärken: Perkins ist die seltene Whistleblower-Stimme aus dem inneren Kreis - kein Journalist, kein Akademiker, sondern jemand, der die Fälschungen selbst angefertigt hat. Die strukturelle Beschreibung des EHM-Mechanismus deckt sich mit dem, was unabhängige Wissenschaftler (Stiglitz, Chang, Reinhart) über IMF-Strukturanpassungen empirisch belegt haben. Joseph Stiglitz' Die Schatten der Globalisierung (2002) ist die akademische Schwesterversion.
 
-Kritik: Akademische Ökonomen werfen Perkins Vereinfachungen vor - nicht jedes IMF-Programm sei korrupt, viele Schuldenkrisen seien hausgemacht. Investigativjournalisten (Sebastian Mallaby) bezweifeln Details, etwa ob Torrijos wirklich ermordet wurde oder ob es echter Flugunfall war. Perkins liefert wenige nachprüfbare Primaerquellen. Was sich seit 2004 bestätigt hat: die afrikanische China-Debt-Trap-Debatte, Sri Lankas Hambantota-Hafen (2017 wegen Schulden an China abgetreten), Argentinien-Krise 2018-19, Ecuadors Yasuni-Öl-Konzessionen. Was sich teilweise widerlegt hat: Die These einer monolithischen US-Steuerung greift heute zu kurz, China und Russland spielen das gleiche Spiel.
+Kritik: Akademische Ökonomen werfen Perkins Vereinfachungen vor - nicht jedes IMF-Programm sei korrupt, viele Schuldenkrisen seien hausgemacht. Investigativjournalisten (Sebastian Mallaby) bezweifeln Details, etwa ob Torrijos wirklich ermordet wurde oder ob es echter Flugunfall war. Perkins liefert wenige nachprüfbare Primärquellen. Was sich seit 2004 bestätigt hat: die afrikanische China-Debt-Trap-Debatte, Sri Lankas Hambantota-Hafen (2017 wegen Schulden an China abgetreten), Argentinien-Krise 2018-19, Ecuadors Yasuni-Öl-Konzessionen. Was sich teilweise widerlegt hat: Die These einer monolithischen US-Steuerung greift heute zu kurz, China und Russland spielen das gleiche Spiel.
 
 ## Aktualitätsbezug 2026
 
@@ -349,12 +349,12 @@ abschreckendes Beispiel bleibt.
 3. **Soma-Rationen**: Die Pille gegen jedes Unbehagen.
 4. **Lenina und Bernard**: Liebe als pathologische Störung.
 5. **John der Wilde**: Shakespeare gegen Henry Ford.
-6. **Mond, der Weltkontrolleur**: Das groesste Gespräch der Literatur.
+6. **Mond, der Weltkontrolleur**: Das größte Gespräch der Literatur.
 7. **Johns Tod**: Der einzige Ausweg aus dem perfekten Glück.
 
 ## Zitate die kleben bleiben
 
-> "Jeder gehört jedem." - _Hypnopaedischer Spruch_
+> "Jeder gehört jedem." - _Hypnopädischer Spruch_
 
 > "Aber ich will keine Bequemlichkeit. Ich will Gott, ich will Poesie, ich will wirkliche Gefahr, ich will Freiheit, ich will Güte. Ich will Sünde." - _John, Kap. 17_
 
@@ -378,7 +378,7 @@ abschreckendes Beispiel bleibt.
 ## Kapitel-für-Kapitel Analyse
 
 ### Kapitel 1-3: Die Bokanovsky-Fabrik
-Huxley führt uns mit einer Werksbesichtigung in die Welt ein: Studenten begleiten den Direktor durch die Brüterei, wo Embryos in Glasflaschen gezüchtet werden. Zentrale Idee: Reproduktion wird industrialisiert, Geburt wird obszoen, Mutter ein Schimpfwort. Die stärkste Anekdote: das Bokanovsky-Verfahren, bei dem ein einziges Embryo bis zu 96 identische Klone produziert - die Grundlage der Massenproduktion von Arbeitskräften. Bereits 1932 antizipierte Huxley Klonen, In-vitro-Fertilisation und genetische Selektion. Schwäche: Die hierarchische Aufteilung in fünf Kasten ist sozialdarwinistisch grob; die heutige Realität ist fliessender, aber gerade dadurch unsichtbarer.
+Huxley führt uns mit einer Werksbesichtigung in die Welt ein: Studenten begleiten den Direktor durch die Brüterei, wo Embryos in Glasflaschen gezüchtet werden. Zentrale Idee: Reproduktion wird industrialisiert, Geburt wird obszön, Mutter ein Schimpfwort. Die stärkste Anekdote: das Bokanovsky-Verfahren, bei dem ein einziges Embryo bis zu 96 identische Klone produziert - die Grundlage der Massenproduktion von Arbeitskräften. Bereits 1932 antizipierte Huxley Klonen, In-vitro-Fertilisation und genetische Selektion. Schwäche: Die hierarchische Aufteilung in fünf Kasten ist sozialdarwinistisch grob; die heutige Realität ist fliessender, aber gerade dadurch unsichtbarer.
 
 ### Kapitel 4-6: Lenina, Bernard und das Soma
 Wir folgen Lenina Crowne (Beta-Plus) und Bernard Marx (Alpha-Plus mit Konstruktions-Fehler - zu klein, zu nachdenklich). Bernard fühlt sich als Aussenseiter, weil er noch Restspuren von Individualität hat. Zentrale Idee: Im perfekten Glückssystem ist Unzufriedenheit der schwerste Defekt. Soma, die universelle Pille (Antidepressivum, Anxiolytikum, Halluzinogen in einem), erstickt jede Regung, die nicht systemkonform ist. Anekdote: Wenn Lenina ein unangenehmes Gespräch überkommt, schluckt sie sofort ein Gramm Soma. Schwäche: Huxley unterschätzte, dass die echte Soma-Funktion in unserer Zeit nicht eine Pille übernehmen würde, sondern viele kleine Dopamin-Hits (Scrollen, Liken, Konsumieren).
@@ -391,7 +391,7 @@ Der Weltkontrolleur Mustapha Mond führt mit John, Bernard und Helmholtz das ber
 
 ## Wer war Aldous Huxley? - Biographischer Kontext
 
-Aldous Leonard Huxley (1894-1963) entstammte einer der einflussreichsten intellektuellen Familien Englands: Grossvater Thomas Henry Huxley war Darwins Buldogge, sein Bruder Julian Huxley wurde erster UNESCO-Generaldirektor, sein Halbbruder Andrew Huxley erhielt 1963 den Medizin-Nobelpreis. Mit 16 erkrankte Aldous an einer Keratitis, die ihn beinahe vollständig erblinden liess - eine Erfahrung, die seine lebenslange Beschaeftigung mit Wahrnehmung, Bewusstsein und der Frage, wie wir Wirklichkeit konstruieren, prägte.
+Aldous Leonard Huxley (1894-1963) entstammte einer der einflussreichsten intellektuellen Familien Englands: Grossvater Thomas Henry Huxley war Darwins Buldogge, sein Bruder Julian Huxley wurde erster UNESCO-Generaldirektor, sein Halbbruder Andrew Huxley erhielt 1963 den Medizin-Nobelpreis. Mit 16 erkrankte Aldous an einer Keratitis, die ihn beinahe vollständig erblinden liess - eine Erfahrung, die seine lebenslange Beschäftigung mit Wahrnehmung, Bewusstsein und der Frage, wie wir Wirklichkeit konstruieren, prägte.
 
 Vor Brave New World schrieb er satirische Gesellschaftsromane (Crome Yellow 1921, Antic Hay 1923, Point Counter Point 1928). Brave New World entstand 1931 in vier Monaten in Sanary-sur-Mer (Südfrankreich), wo Huxley mit seiner Frau Maria lebte. 1937 emigrierte er nach Los Angeles, schrieb für Hollywood (Pride and Prejudice, Jane Eyre) und vertiefte sich in Mystik (The Perennial Philosophy 1945) und Psychedelika (The Doors of Perception 1954, Heaven and Hell 1956). 1958 erschien Brave New World Revisited, in dem er konstatierte, dass sich die Dystopie schneller realisierte als von ihm prognostiziert. Er starb am 22. November 1963 - am gleichen Tag wie John F. Kennedy und C.S. Lewis - nach einer letzten LSD-Injektion durch seine zweite Frau Laura, exakt wie er es schriftlich vorbereitet hatte.
 
@@ -558,7 +558,7 @@ Agenda erstaunlich konsistent über Jahrzehnte. Das Buch gibt dir die Karte.
 
 ## Warum dieses Buch dein Weltbild verändert
 
-Louise Hay (1926-2017) wurde nach ihrer eigenen Gebaermutterhalskrebs-Diagnose
+Louise Hay (1926-2017) wurde nach ihrer eigenen Gebärmutterhalskrebs-Diagnose
 1977 zu einer der einflussreichsten Stimmen der Selbstheilungs-Bewegung. Sie
 weigerte sich, sich operieren zu lassen, arbeitete stattdessen sechs Monate
 intensiv mit Affirmationen, Vergebung, Ernährung, Therapie - und galt
@@ -599,7 +599,7 @@ als Feinde. Du lernst, hinzuhören statt nur zu unterdrücken.
 1. **Einführung**: Warum jede Krankheit eine Botschaft ist.
 2. **Die mentalen Heilungsmuster**: Vergebung, Liebe, Annahme.
 3. **Das Lexikon (A-Z)**: Symptom > Ursache > Affirmation.
-4. **Die neuen Denkmuster**: Wie man verkrustete Glaubenssätze loest.
+4. **Die neuen Denkmuster**: Wie man verkrustete Glaubenssätze löst.
 5. **Affirmations-Arbeit**: Praktische Anleitung für den Alltag.
 
 ## Zitate die kleben bleiben
@@ -658,7 +658,7 @@ als Feinde. Du lernst, hinzuhören statt nur zu unterdrücken.
 
 > _Was wussten die Tempelritter wirklich - und wer hat ihr Erbe geerbt?_
 
-**Hans-Peter Waldrich - 2008 - Geschichte/Verschwoerung - ~340 Seiten**
+**Hans-Peter Waldrich - 2008 - Geschichte/Verschwörung - ~340 Seiten**
 
 ## Warum dieses Buch dein Weltbild verändert
 
@@ -787,7 +787,7 @@ Sein Modell: Der Körper besteht aus ca. 75% Wasser, das Gehirn aus 85%.
 Wenn die intrazelluläre Wassermenge sinkt, kannibalisiert der Körper:
 Er zieht Wasser aus weniger wichtigen Bereichen (Bindegewebe, Bandscheiben,
 Magenschleimhaut) ab, um die Vitalorgane zu versorgen. Das Ergebnis:
-Bandscheibenvorfaelle, Magengeschwüre, Verstopfung, trockene Haut,
+Bandscheibenvorfälle, Magengeschwüre, Verstopfung, trockene Haut,
 chronische Müdigkeit.
 
 Die Therapie ist verstörend einfach: 2-3 Liter reines Wasser täglich
@@ -873,7 +873,7 @@ Den industriellen Komplex aus Pharma, Bewerbung und "Lifestyle-Getränken".
     fullContent: '''
 # UFO-Akten Deutschland
 
-> _40 Jahre dokumentierte UFO-Faelle in Deutschland - kein Hollywood, sondern Behörden-Akten._
+> _40 Jahre dokumentierte UFO-Fälle in Deutschland - kein Hollywood, sondern Behörden-Akten._
 
 **Hans-Werner Peiniger - 2010 - UFO/Bundesrepublik - ~280 Seiten**
 
@@ -883,17 +883,17 @@ Hans-Werner Peiniger ist Gründer und Leiter der GEP (Gesellschaft zur
 Erforschung des UFO-Phänomens), die seit 1972 in Lüdenscheid systematisch
 deutsche UFO-Sichtungen sammelt, analysiert und archiviert. Im Gegensatz zu
 US-amerikanischen Büchern, die oft mit Verschwörungs-Pathos auftreten,
-arbeitet Peiniger trocken, methodisch, deutsch-skeptisch. 95% aller Faelle
-loest die GEP als IFOs (Identifizierte Flugobjekte: Wetterballone,
+arbeitet Peiniger trocken, methodisch, deutsch-skeptisch. 95% aller Fälle
+löst die GEP als IFOs (Identifizierte Flugobjekte: Wetterballone,
 Iridium-Flares, Drohnen, Linsenwolken, Venus). Die übrigen 5% sind
 faszinierender als alles, was Hollywood produziert.
 
-Das Buch dokumentiert die wichtigsten deutschen Faelle: die Greifswald-
+Das Buch dokumentiert die wichtigsten deutschen Fälle: die Greifswald-
 Lichter (1990, mehrere tausend Augenzeugen, NVA und Bundeswehr alarmiert),
 der Fall Pohlheim (1996, Polizist filmt scheibenförmiges Objekt), die
 Sichtung über Halle (2007, von Lufthansa-Crew gemeldet), der Fall
 Friesoythe (1989, 5 Zeugen, Bodenspuren), der Heilbronner UAP-Vorfall
-(2018, militaerischer Radar-Kontakt).
+(2018, militärischer Radar-Kontakt).
 
 Peiniger zeigt auch: Die Bundesregierung leugnet offiziell jede UFO-
 Forschung, während die USA seit 2017 (AATIP-Programm), Frankreich
@@ -907,10 +907,10 @@ wurde lange bestritten.
 
 Der Aha-Moment: Das UFO-Thema ist nicht "esoterischer Quatsch", sondern
 ein Lehrstück in offizieller Verleugnung. Nach dem Pentagon-UAP-Report
-2021, der zugab dass etwa 144 Faelle des US-Militärs ungeklärt sind,
+2021, der zugab dass etwa 144 Fälle des US-Militärs ungeklärt sind,
 und nach dem AARO-Report 2024, ist die alte Linie "es gibt nichts" nicht
 mehr haltbar. Peinigers Buch zeigt, dass auch Deutschland seinen Anteil
-an unerklärlichen Vorfaellen hat - dokumentiert von Piloten, Polizisten,
+an unerklärlichen Vorfällen hat - dokumentiert von Piloten, Polizisten,
 Militär-Radarstationen.
 
 Was du nach dem Lesen anders siehst: Die deutsche Medienlandschaft, die das
@@ -924,7 +924,7 @@ Und du verstehst, dass die Frage nicht "Existieren UFOs?" lautet, sondern:
 2. **Greifswald 1990**: Massensichtung in der späten DDR.
 3. **Pohlheim 1996**: Polizei-Video als Lehrstück.
 4. **Friesoythe 1989**: Mehrzeugen-Fall mit Bodenspuren.
-5. **Heilbronner Radarkontakt 2018**: Militaerische Doppelbestätigung.
+5. **Heilbronner Radarkontakt 2018**: Militärische Doppelbestätigung.
 6. **Die Akten der Wissenschaftlichen Dienste**: Was der Bundestag verschwieg.
 7. **Internationale Vergleichsstudien**: USA, Frankreich, Chile, Japan.
 
@@ -1126,7 +1126,7 @@ menschliche Hand-Skelett in California Gold (50 Mio.), die Calaveras-Skull
 
 Cremos zentrales Argument ist NICHT, dass alle diese Funde echt sind. Sein
 Argument ist die "Wissensfilterung": Funde, die zur Darwin-Theorie passten,
-wurden publiziert. Funde, die nicht passten, wurden als Faelschung
+wurden publiziert. Funde, die nicht passten, wurden als Fälschung
 deklassifiziert, im Museumskeller "verloren", aus dem akademischen Diskurs
 verbannt. Das Phänomen nennt er "knowledge filtration" - und es ist nicht
 auf Archäologie beschränkt.
@@ -1162,7 +1162,7 @@ Frage "Was darf gewusst werden?" ist genauso wichtig wie "Was ist wahr?"
 4. **Out-of-Place Artifacts**: Nägel, Schrauben, Vasen in tiefen Schichten.
 5. **Die Klerikalisierung Darwins**: Wie Evolution zur Religion wurde.
 6. **Vedische Chronologien**: 8.4 Millionen Spezies, Yugas, Zyklen.
-7. **Konsequenzen**: Wenn das alte Modell faellt, was tritt an seine Stelle?
+7. **Konsequenzen**: Wenn das alte Modell fällt, was tritt an seine Stelle?
 
 ## Zitate die kleben bleiben
 
@@ -1222,7 +1222,7 @@ Frage "Was darf gewusst werden?" ist genauso wichtig wie "Was ist wahr?"
 
 ## Warum dieses Buch dein Weltbild verändert
 
-Masaru Emoto (1943-2014) war japanischer Geschaeftsmann und Alternativ-
+Masaru Emoto (1943-2014) war japanischer Geschäftsmann und Alternativ-
 forscher, der sich ab 1994 einer Frage widmete, die kein westlicher
 Mainstream-Wissenschaftler stellen wollte: Reagiert Wasser auf nicht-
 materielle Einflüsse - Worte, Musik, Gedanken? Seine Methode: Er liess
@@ -1291,7 +1291,7 @@ und Leitungswasser. Den Sinn von Segen, Gebet, Mantras.
 
 - **Schwierigkeit**: Einsteiger - viel Bildmaterial.
 - **Lesezeit**: ca. 3-4 Stunden
-- **Bestes Zeitfenster**: Mit ruhigem Hintergrund - Reflexion noetig.
+- **Bestes Zeitfenster**: Mit ruhigem Hintergrund - Reflexion nötig.
 - **Verfügbar als**: Print (Koha Verlag), eBook
 ''',
     category: 'Wasser',
@@ -1449,7 +1449,7 @@ Carl Bernstein ist eine Hälfte des Watergate-Duos (mit Bob Woodward), das
 Nixons Rücktritt publizierte Bernstein am 20. Oktober 1977 in "Rolling
 Stone" einen 25.000-Worte-Aufsatz mit dem nüchternen Titel "The CIA and
 the Media". Es ist kein Buch im konventionellen Sinn - aber es ist die
-beste Primaerquelle über den vermutlich groessten Medienmanipulations-
+beste Primärquelle über den vermutlich größten Medienmanipulations-
 skandal der westlichen Nachkriegsgeschichte.
 
 Bernstein hatte über Monate Akten der Church-Kommission (Senate Church
@@ -1480,7 +1480,7 @@ Institutionen sie begraben wollten."
 
 Der Aha-Moment: Die "freie Presse" ist seit den 50er Jahren nicht das,
 als was sie sich verkauft. Was Bernstein damals dokumentierte, hat sich
-nicht aufgeloest - es hat sich nur verfeinert. Heute heisst es nicht mehr
+nicht aufgelöst - es hat sich nur verfeinert. Heute heisst es nicht mehr
 "Mockingbird", sondern "embedded journalism" (Irakkrieg 2003),
 "Atlantic Council Fellowships" (Ukraine), "Trusted News Initiative"
 (COVID).
@@ -1582,7 +1582,7 @@ Besonders kontrovers: Der "Vaimanika Shastra", ein Text, der 1918-1923
 angeblich durch den Yogi Pandit Subbaraya Shastry in Sanskrit medial
 "empfangen" wurde, beschreibt 32 Geheimnisse der Vimanas und vier
 Schiffstypen (Shakuna, Sundara, Rukma, Tripura). Ob der Text echt antik
-oder spätes 19./fruehes 20. Jh. ist, ist umstritten. Childress diskutiert
+oder spätes 19./frühes 20. Jh. ist, ist umstritten. Childress diskutiert
 beide Seiten ehrlich.
 
 Sein zentrales Argument: Wir müssen die Berichte nicht wörtlich nehmen

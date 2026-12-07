@@ -172,11 +172,11 @@ const List<_Entry> _symbols = [
       'Pentagramm',
       'Fünf Elemente',
       'Fünfzackiger Stern. Aufrecht: Schutz, die fünf Elemente, der Mensch '
-          '(Leonardos vitruvianischer Mann). Umgekehrt: in manchen Stroemungen '
+          '(Leonardos vitruvianischer Mann). Umgekehrt: in manchen Strömungen '
           'als Inversion gedeutet.'),
   _Entry(
       'Doppeladler',
-      'Souveraenitaet',
+      'Souveränität',
       'Zweiköpfiger Adler: Herrschaft über Ost und West. Wappen von '
           'Byzanz, Habsburg, Russland - und Grad 33 des Schottischen Ritus '
           'der Freimaurerei.'),

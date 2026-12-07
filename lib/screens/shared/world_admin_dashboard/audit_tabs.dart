@@ -1193,7 +1193,7 @@ class _AuditLogTabState extends State<_AuditLogTab> {
           ElevatedButton(
             onPressed: () => Navigator.pop(ctx, true),
             style: ElevatedButton.styleFrom(backgroundColor: Colors.orange),
-            child: const Text('Rueckgaengig'),
+            child: const Text('Rückgängig'),
           ),
         ],
       ),
@@ -1284,7 +1284,7 @@ class _AuditLogTabState extends State<_AuditLogTab> {
         Padding(
           padding: const EdgeInsets.fromLTRB(12, 8, 12, 4),
           child: Row(children: [
-            Text('${_filtered.length}/${_logs.length} EINTRAEGE',
+            Text('${_filtered.length}/${_logs.length} EINTRÄGE',
                 style: TextStyle(
                     color: widget.accentBright,
                     fontSize: 11,

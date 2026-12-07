@@ -67,16 +67,16 @@ class _EventPredictorScreenState extends State<EventPredictorScreen>
           'Süd-Nord-Spreads ausweiten',
         ],
         'description':
-            'Strukturprobleme der Eurozone ungeloest. Südländer-Schulden nicht tragfähig.',
+            'Strukturprobleme der Eurozone ungelöst. Südländer-Schulden nicht tragfähig.',
         'alternativePerspektive':
-            'EU-Zentralisierung gescheitert. Dezentrale Lösungen noetig.',
+            'EU-Zentralisierung gescheitert. Dezentrale Lösungen nötig.',
       },
       {
         'id': 'brics-currency',
         'title': 'BRICS-Währung Launch',
         'timeframe': '2024-2025',
         'category': 'economy',
-        'patterns': ['Petrodollar Ende', 'Goldrueckdeckung'],
+        'patterns': ['Petrodollar Ende', 'Goldrückdeckung'],
         'indicators': [
           'Russland/China Handel in Yuan',
           'Goldreserven BRICS steigen',
@@ -231,7 +231,7 @@ class _EventPredictorScreenState extends State<EventPredictorScreen>
         bottom: TabBar(
           controller: _tab,
           isScrollable: true,
-          indicatorColor: const Color(0xFFE91E63),
+          indicatorColor: const Color(0xFF3B82F6),
           labelColor: Colors.white,
           unselectedLabelColor: Colors.white60,
           labelStyle: const TextStyle(
@@ -398,16 +398,16 @@ class _EventPredictorScreenState extends State<EventPredictorScreen>
             padding: const EdgeInsets.all(10),
             decoration: WBBoxDecoration(
               world: WBWorld.materie,
-              color: const Color(0xFFE91E63).withValues(alpha: 0.18),
+              color: const Color(0xFF3B82F6).withValues(alpha: 0.18),
               borderRadius: BorderRadius.circular(8),
               border: Border.all(
-                  color: const Color(0xFFE91E63).withValues(alpha: 0.5)),
+                  color: const Color(0xFF3B82F6).withValues(alpha: 0.5)),
             ),
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 const Icon(Icons.remove_red_eye,
-                    color: Color(0xFFE91E63), size: 16),
+                    color: Color(0xFF3B82F6), size: 16),
                 const SizedBox(width: 8),
                 Expanded(
                   child: Column(
@@ -415,7 +415,7 @@ class _EventPredictorScreenState extends State<EventPredictorScreen>
                     children: [
                       const Text('Alternative Perspektive',
                           style: TextStyle(
-                              color: Color(0xFFE91E63),
+                              color: Color(0xFF3B82F6),
                               fontSize: 12,
                               fontWeight: FontWeight.bold,
                               letterSpacing: 0)),
@@ -473,7 +473,7 @@ class _EventPredictorScreenState extends State<EventPredictorScreen>
                 icon: const Icon(Icons.psychology, size: 14),
                 label: const Text('KI-Analyse'),
                 style: TextButton.styleFrom(
-                    foregroundColor: const Color(0xFFE91E63),
+                    foregroundColor: const Color(0xFF3B82F6),
                     padding: const EdgeInsets.symmetric(horizontal: 8)),
                 onPressed: () => _showAiAnalysis(pred, color),
               ),

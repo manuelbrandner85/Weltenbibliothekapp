@@ -58,7 +58,7 @@ class _SacredGeometryConstructorScreenState
 
   static const Color _primary = Color(0xFFA855F7); // cyan
   static const Color _accent = Color(0xFFA855F7); // magenta-violet
-  static const Color _gold = Color(0xFFFFD54F);
+  static const Color _gold = Color(0xFFC79AFF);
 
   // ── State ───────────────────────────────────────────────────────────────
   int _stage = 0; // 0..5

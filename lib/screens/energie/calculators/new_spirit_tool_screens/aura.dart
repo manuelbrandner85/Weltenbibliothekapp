@@ -53,7 +53,7 @@ class _AuraColorReaderScreenState extends State<AuraColorReaderScreen> {
             ElevatedButton(
               onPressed: _analyzeAura,
               style: ElevatedButton.styleFrom(
-                backgroundColor: Color(0xFFE91E63),
+                backgroundColor: Color(0xFFA855F7),
                 padding: EdgeInsets.symmetric(horizontal: 48, vertical: 16),
                 shape: WBSlabShape(
                   borderRadius: BorderRadius.circular(30),
@@ -157,7 +157,7 @@ class _AuraColorReaderScreenState extends State<AuraColorReaderScreen> {
         ElevatedButton(
           onPressed: () => setState(() => _result = null),
           style: ElevatedButton.styleFrom(
-            backgroundColor: Color(0xFFE91E63),
+            backgroundColor: Color(0xFFA855F7),
             padding: EdgeInsets.symmetric(vertical: 16),
             shape: WBSlabShape(
               borderRadius: BorderRadius.circular(12),

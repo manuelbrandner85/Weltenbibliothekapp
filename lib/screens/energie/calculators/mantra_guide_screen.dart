@@ -222,7 +222,7 @@ class _IntroTab extends StatelessWidget {
             color: Colors.white.withValues(alpha: 0.06),
             borderRadius: BorderRadius.circular(14),
             border: Border.all(
-                color: const Color(0xFF9C27B0).withValues(alpha: 0.4)),
+                color: const Color(0xFFA855F7).withValues(alpha: 0.4)),
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -234,10 +234,10 @@ class _IntroTab extends StatelessWidget {
                   alignment: Alignment.center,
                   decoration: BoxDecoration(
                     shape: BoxShape.circle,
-                    color: const Color(0xFF9C27B0).withValues(alpha: 0.25),
+                    color: const Color(0xFFA855F7).withValues(alpha: 0.25),
                   ),
                   child: const Icon(Icons.help_outline_rounded,
-                      color: Color(0xFFCE93D8), size: 18),
+                      color: Color(0xFFC79AFF), size: 18),
                 ),
                 const SizedBox(width: 10),
                 Expanded(
@@ -315,12 +315,12 @@ class _EffectsTabState extends State<_EffectsTab> {
         decoration: WBBoxDecoration(
           world: WBWorld.energie,
           color: selected
-              ? const Color(0xFF9C27B0).withValues(alpha: 0.28)
+              ? const Color(0xFFA855F7).withValues(alpha: 0.28)
               : Colors.white.withValues(alpha: 0.05),
           borderRadius: BorderRadius.circular(20),
           border: Border.all(
             color: selected
-                ? const Color(0xFFCE93D8)
+                ? const Color(0xFFC79AFF)
                 : Colors.white.withValues(alpha: 0.12),
             width: selected ? 1.4 : 1,
           ),
@@ -373,12 +373,12 @@ class _SituationsTabState extends State<_SituationsTab> {
                 decoration: WBBoxDecoration(
                   world: WBWorld.energie,
                   color: sel
-                      ? const Color(0xFF9C27B0).withValues(alpha: 0.22)
+                      ? const Color(0xFFA855F7).withValues(alpha: 0.22)
                       : Colors.white.withValues(alpha: 0.04),
                   borderRadius: BorderRadius.circular(12),
                   border: Border.all(
                     color: sel
-                        ? const Color(0xFFCE93D8)
+                        ? const Color(0xFFC79AFF)
                         : Colors.white.withValues(alpha: 0.1),
                     width: sel ? 1.4 : 1,
                   ),
@@ -388,7 +388,7 @@ class _SituationsTabState extends State<_SituationsTab> {
                       sel
                           ? Icons.check_circle_rounded
                           : Icons.radio_button_unchecked,
-                      color: sel ? const Color(0xFFCE93D8) : Colors.white38,
+                      color: sel ? const Color(0xFFC79AFF) : Colors.white38,
                       size: 18),
                   const SizedBox(width: 10),
                   Expanded(
@@ -408,7 +408,7 @@ class _SituationsTabState extends State<_SituationsTab> {
           const SizedBox(height: 16),
           const Text('Empfohlene Mantras:',
               style: TextStyle(
-                  color: Color(0xFFCE93D8),
+                  color: Color(0xFFC79AFF),
                   fontSize: 14,
                   fontWeight: FontWeight.w800,
                   letterSpacing: 0)),
@@ -546,14 +546,14 @@ class _JourneyTabState extends State<_JourneyTab> {
                       shape: BoxShape.circle,
                       color: done
                           ? const Color(0xFF66BB6A)
-                          : const Color(0xFF9C27B0).withValues(alpha: 0.2),
+                          : const Color(0xFFA855F7).withValues(alpha: 0.2),
                     ),
                     child: done
                         ? const Icon(Icons.check_rounded,
                             color: Colors.white, size: 18)
                         : Text('$day',
                             style: const TextStyle(
-                                color: Color(0xFFCE93D8),
+                                color: Color(0xFFC79AFF),
                                 fontSize: 14,
                                 fontWeight: FontWeight.w900)),
                   ),
@@ -585,7 +585,7 @@ class _JourneyTabState extends State<_JourneyTab> {
                     ),
                     child: Text('${d['reps']}x',
                         style: const TextStyle(
-                            color: Color(0xFFFFD54F),
+                            color: Color(0xFFC79AFF),
                             fontSize: 14,
                             fontWeight: FontWeight.w800)),
                   ),
@@ -672,7 +672,7 @@ class _JournalTabState extends State<_JournalTab> {
         right: 18,
         bottom: 18,
         child: FloatingActionButton.extended(
-          backgroundColor: const Color(0xFF9C27B0),
+          backgroundColor: const Color(0xFFA855F7),
           foregroundColor: Colors.white,
           onPressed: () => _showAddDialog(context),
           icon: const Icon(Icons.add),
@@ -696,7 +696,7 @@ class _JournalTabState extends State<_JournalTab> {
           color: Colors.white.withValues(alpha: 0.05),
           borderRadius: BorderRadius.circular(12),
           border:
-              Border.all(color: const Color(0xFF9C27B0).withValues(alpha: 0.3)),
+              Border.all(color: const Color(0xFFA855F7).withValues(alpha: 0.3)),
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -728,7 +728,7 @@ class _JournalTabState extends State<_JournalTab> {
                         decoration: WBBoxDecoration(
                           world: WBWorld.energie,
                           color: i < feeling
-                              ? const Color(0xFFCE93D8)
+                              ? const Color(0xFFC79AFF)
                               : Colors.white.withValues(alpha: 0.1),
                           borderRadius: BorderRadius.circular(2),
                         ),
@@ -736,7 +736,7 @@ class _JournalTabState extends State<_JournalTab> {
               const SizedBox(width: 6),
               Text('$feeling/10',
                   style: const TextStyle(
-                      color: Color(0xFFCE93D8),
+                      color: Color(0xFFC79AFF),
                       fontSize: 14,
                       fontWeight: FontWeight.w700)),
             ]),
@@ -799,7 +799,7 @@ class _JournalTabState extends State<_JournalTab> {
                 const SizedBox(height: 14),
                 Text('Stimmung: ${feeling.toInt()}/10',
                     style: const TextStyle(
-                        color: Color(0xFFCE93D8),
+                        color: Color(0xFFC79AFF),
                         fontSize: 14,
                         fontWeight: FontWeight.w700)),
                 Slider(
@@ -807,7 +807,7 @@ class _JournalTabState extends State<_JournalTab> {
                   min: 1,
                   max: 10,
                   divisions: 9,
-                  activeColor: const Color(0xFF9C27B0),
+                  activeColor: const Color(0xFFA855F7),
                   onChanged: (v) => setSheet(() => feeling = v),
                 ),
                 const SizedBox(height: 10),
@@ -832,7 +832,7 @@ class _JournalTabState extends State<_JournalTab> {
                       'note': noteCtrl.text.trim(),
                     }),
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: const Color(0xFF9C27B0),
+                      backgroundColor: const Color(0xFFA855F7),
                       foregroundColor: Colors.white,
                       padding: const EdgeInsets.symmetric(vertical: 14),
                     ),
@@ -881,7 +881,7 @@ class _MantraCardState extends State<_MantraCard> {
           color: Colors.white.withValues(alpha: 0.05),
           borderRadius: BorderRadius.circular(14),
           border: Border.all(
-              color: const Color(0xFF9C27B0).withValues(alpha: 0.35)),
+              color: const Color(0xFFA855F7).withValues(alpha: 0.35)),
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -902,7 +902,7 @@ class _MantraCardState extends State<_MantraCard> {
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: const TextStyle(
-                            color: Color(0xFFCE93D8),
+                            color: Color(0xFFC79AFF),
                             fontSize: 14,
                             fontWeight: FontWeight.w600)),
                   ],
@@ -919,7 +919,7 @@ class _MantraCardState extends State<_MantraCard> {
                   ),
                   child: Text('${m.recommendedReps}x',
                       style: const TextStyle(
-                          color: Color(0xFFFFD54F),
+                          color: Color(0xFFC79AFF),
                           fontSize: 14,
                           fontWeight: FontWeight.w800)),
                 ),
@@ -957,12 +957,12 @@ class _MantraCardState extends State<_MantraCard> {
                           decoration: WBBoxDecoration(
                             world: WBWorld.energie,
                             color:
-                                const Color(0xFF9C27B0).withValues(alpha: 0.2),
+                                const Color(0xFFA855F7).withValues(alpha: 0.2),
                             borderRadius: BorderRadius.circular(8),
                           ),
                           child: Text(e,
                               style: const TextStyle(
-                                  color: Color(0xFFCE93D8),
+                                  color: Color(0xFFC79AFF),
                                   fontSize: 12,
                                   fontWeight: FontWeight.w700)),
                         ))
@@ -992,7 +992,7 @@ class _MantraCardState extends State<_MantraCard> {
           Expanded(
             child: Text(value,
                 style: TextStyle(
-                  color: sanskrit ? const Color(0xFFFFD54F) : Colors.white,
+                  color: sanskrit ? const Color(0xFFC79AFF) : Colors.white,
                   fontSize: sanskrit ? 17 : 12.5,
                   height: 1.4,
                 )),

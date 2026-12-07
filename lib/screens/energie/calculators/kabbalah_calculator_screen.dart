@@ -428,7 +428,7 @@ class _KabbalahCalculatorScreenState extends State<KabbalahCalculatorScreen>
             color: Colors.white.withValues(alpha: 0.05),
             borderRadius: BorderRadius.circular(14),
             border: Border.all(
-              color: const Color(0xFFFFD54F).withValues(alpha: 0.15),
+              color: const Color(0xFFC79AFF).withValues(alpha: 0.15),
             ),
           ),
           child: Row(
@@ -439,15 +439,15 @@ class _KabbalahCalculatorScreenState extends State<KabbalahCalculatorScreen>
                 height: 40,
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
-                  color: const Color(0xFFFFD54F).withValues(alpha: 0.1),
+                  color: const Color(0xFFC79AFF).withValues(alpha: 0.1),
                   border: Border.all(
-                      color: const Color(0xFFFFD54F).withValues(alpha: 0.3)),
+                      color: const Color(0xFFC79AFF).withValues(alpha: 0.3)),
                 ),
                 child: Center(
                   child: Text(
                     '${i + 11}',
                     style: const TextStyle(
-                      color: Color(0xFFFFD54F),
+                      color: Color(0xFFC79AFF),
                       fontSize: 14,
                       fontWeight: FontWeight.bold,
                     ),
@@ -476,13 +476,13 @@ class _KabbalahCalculatorScreenState extends State<KabbalahCalculatorScreen>
                           decoration: WBBoxDecoration(
                             world: WBWorld.energie,
                             color:
-                                const Color(0xFFAB47BC).withValues(alpha: 0.15),
+                                const Color(0xFFA855F7).withValues(alpha: 0.15),
                             borderRadius: BorderRadius.circular(8),
                           ),
                           child: Text(
                             p['letter'] as String,
                             style: const TextStyle(
-                                color: Color(0xFFAB47BC), fontSize: 14),
+                                color: Color(0xFFA855F7), fontSize: 14),
                           ),
                         ),
                       ],

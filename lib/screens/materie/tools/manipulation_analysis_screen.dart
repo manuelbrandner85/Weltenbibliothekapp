@@ -834,7 +834,7 @@ class _ManipulationAnalysisScreenState extends State<ManipulationAnalysisScreen>
             gradient: _loading || _file == null
                 ? null
                 : const LinearGradient(
-                    colors: [Color(0xFFE91E63), Color(0xFFC2185B)],
+                    colors: [Color(0xFF3B82F6), Color(0xFF3B82F6)],
                   ),
             color: _loading || _file == null
                 ? Colors.white.withValues(alpha: 0.05)
@@ -843,7 +843,7 @@ class _ManipulationAnalysisScreenState extends State<ManipulationAnalysisScreen>
             boxShadow: canAnalyze
                 ? [
                     BoxShadow(
-                      color: const Color(0xFFE91E63)
+                      color: const Color(0xFF3B82F6)
                           .withValues(alpha: 0.2 + _pulse.value * 0.15),
                       blurRadius: 20,
                       offset: const Offset(0, 6),

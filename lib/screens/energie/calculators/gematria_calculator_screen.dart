@@ -132,7 +132,7 @@ class _GematriaCalculatorScreenState extends State<GematriaCalculatorScreen>
   @override
   Widget build(BuildContext context) {
     const Color primaryColor = Color(0xFF4CAF50);
-    const Color secondaryColor = Color(0xFFFFD700);
+    const Color secondaryColor = Color(0xFFC79AFF);
 
     return WBScaffold(
       world: WBWorld.energie,
@@ -1018,12 +1018,12 @@ class _GematriaCalculatorScreenState extends State<GematriaCalculatorScreen>
               color: const Color(0xFF1E1E1E).withValues(alpha: 0.5),
               borderRadius: BorderRadius.circular(12),
               border: Border.all(
-                  color: const Color(0xFFFFD700).withValues(alpha: 0.3)),
+                  color: const Color(0xFFC79AFF).withValues(alpha: 0.3)),
             ),
             child: const Text(
               'TIPP: Verschiedene Namens-Varianten tragen verschiedene Energien. Finde heraus, welche Schreibweise am besten zu deiner aktuellen Lebensphase passt!',
               style: TextStyle(
-                color: Color(0xFFFFD700),
+                color: Color(0xFFC79AFF),
                 fontSize: 14,
                 fontStyle: FontStyle.italic,
               ),
@@ -1178,7 +1178,7 @@ class _GematriaCalculatorScreenState extends State<GematriaCalculatorScreen>
               world: WBWorld.energie,
               color: const Color(0xFF1E1E1E),
               borderRadius: BorderRadius.circular(16),
-              border: Border.all(color: const Color(0xFF673AB7)),
+              border: Border.all(color: const Color(0xFFA855F7)),
             ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -1186,7 +1186,7 @@ class _GematriaCalculatorScreenState extends State<GematriaCalculatorScreen>
                 const Text(
                   'Buchstaben-Häufigkeit',
                   style: TextStyle(
-                    color: Color(0xFFFFD700),
+                    color: Color(0xFFC79AFF),
                     fontSize: 14,
                     fontWeight: FontWeight.bold,
                   ),
@@ -1202,7 +1202,7 @@ class _GematriaCalculatorScreenState extends State<GematriaCalculatorScreen>
                             decoration: WBBoxDecoration(
                               world: WBWorld.energie,
                               gradient: const LinearGradient(
-                                colors: [Color(0xFF673AB7), Color(0xFFE91E63)],
+                                colors: [Color(0xFFA855F7), Color(0xFFA855F7)],
                               ),
                               borderRadius: BorderRadius.circular(8),
                             ),
@@ -1239,8 +1239,8 @@ class _GematriaCalculatorScreenState extends State<GematriaCalculatorScreen>
                                     world: WBWorld.energie,
                                     gradient: const LinearGradient(
                                       colors: [
-                                        Color(0xFF673AB7),
-                                        Color(0xFFE91E63)
+                                        Color(0xFFA855F7),
+                                        Color(0xFFA855F7)
                                       ],
                                     ),
                                     borderRadius: BorderRadius.circular(8),
@@ -1515,7 +1515,7 @@ class _GematriaCalculatorScreenState extends State<GematriaCalculatorScreen>
         Text(
           title,
           style: const TextStyle(
-            color: Color(0xFFFFD700),
+            color: Color(0xFFC79AFF),
             fontSize: 16,
             fontWeight: FontWeight.bold,
             letterSpacing: 0,

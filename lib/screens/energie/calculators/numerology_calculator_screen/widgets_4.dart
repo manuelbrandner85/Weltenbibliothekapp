@@ -19,7 +19,7 @@ extension _Widgets4 on _NumerologyCalculatorScreenState {
         gradient: isCurrent
             ? LinearGradient(
                 colors: [
-                  const Color(0xFFFFD700).withValues(alpha: 0.3),
+                  const Color(0xFFC79AFF).withValues(alpha: 0.3),
                   const Color(0xFF2A2A2A),
                 ],
               )
@@ -27,7 +27,7 @@ extension _Widgets4 on _NumerologyCalculatorScreenState {
         color: isCurrent ? null : const Color(0xFF2A2A2A),
         borderRadius: BorderRadius.circular(12),
         border: isCurrent
-            ? Border.all(color: const Color(0xFFFFD700), width: 2)
+            ? Border.all(color: const Color(0xFFC79AFF), width: 2)
             : null,
       ),
       child: Row(
@@ -80,7 +80,7 @@ extension _Widgets4 on _NumerologyCalculatorScreenState {
                             horizontal: 8, vertical: 2),
                         decoration: WBBoxDecoration(
                           world: WBWorld.energie,
-                          color: const Color(0xFFFFD700),
+                          color: const Color(0xFFC79AFF),
                           borderRadius: BorderRadius.circular(12),
                         ),
                         child: const Text(
@@ -149,12 +149,12 @@ extension _Widgets4 on _NumerologyCalculatorScreenState {
         color: const Color(0xFF2A2A2A),
         borderRadius: BorderRadius.circular(12),
         border: Border.all(
-          color: const Color(0xFFFFD700).withValues(alpha: 0.3),
+          color: const Color(0xFFC79AFF).withValues(alpha: 0.3),
         ),
       ),
       child: Row(
         children: [
-          const Icon(Icons.flag, color: Color(0xFFFFD700), size: 24),
+          const Icon(Icons.flag, color: Color(0xFFC79AFF), size: 24),
           const SizedBox(width: 12),
           Expanded(
             child: Column(
@@ -173,7 +173,7 @@ extension _Widgets4 on _NumerologyCalculatorScreenState {
                   date,
                   style: const TextStyle(
                     fontSize: 14,
-                    color: Color(0xFFFFD700),
+                    color: Color(0xFFC79AFF),
                   ),
                 ),
                 if (description != null) ...[
@@ -216,14 +216,14 @@ extension _Widgets4 on _NumerologyCalculatorScreenState {
         children: [
           Row(
             children: [
-              const Icon(Icons.edit, color: Color(0xFF9C27B0), size: 20),
+              const Icon(Icons.edit, color: Color(0xFFA855F7), size: 20),
               const SizedBox(width: 8),
               Text(
                 dateStr,
                 style: const TextStyle(
                   fontSize: 14,
                   fontWeight: FontWeight.bold,
-                  color: Color(0xFF9C27B0),
+                  color: Color(0xFFA855F7),
                 ),
               ),
               if (mood != null) ...[
@@ -261,7 +261,7 @@ extension _Widgets4 on _NumerologyCalculatorScreenState {
         backgroundColor: const Color(0xFF2A2A2A),
         title: const Text(
           'Meilenstein hinzufügen',
-          style: TextStyle(color: Color(0xFFFFD700)),
+          style: TextStyle(color: Color(0xFFC79AFF)),
         ),
         content: Column(
           mainAxisSize: MainAxisSize.min,
@@ -273,7 +273,7 @@ extension _Widgets4 on _NumerologyCalculatorScreenState {
                 labelText: 'Titel',
                 labelStyle: TextStyle(color: Colors.white60),
                 enabledBorder: UnderlineInputBorder(
-                  borderSide: BorderSide(color: Color(0xFFFFD700)),
+                  borderSide: BorderSide(color: Color(0xFFC79AFF)),
                 ),
               ),
             ),
@@ -286,7 +286,7 @@ extension _Widgets4 on _NumerologyCalculatorScreenState {
                 labelText: 'Beschreibung (optional)',
                 labelStyle: TextStyle(color: Colors.white60),
                 enabledBorder: UnderlineInputBorder(
-                  borderSide: BorderSide(color: Color(0xFFFFD700)),
+                  borderSide: BorderSide(color: Color(0xFFC79AFF)),
                 ),
               ),
             ),
@@ -318,7 +318,7 @@ extension _Widgets4 on _NumerologyCalculatorScreenState {
               nav.pop();
             },
             style: ElevatedButton.styleFrom(
-              backgroundColor: const Color(0xFFFFD700),
+              backgroundColor: const Color(0xFFC79AFF),
               foregroundColor: Colors.black,
             ),
             child: const Text('Speichern'),
@@ -340,7 +340,7 @@ extension _Widgets4 on _NumerologyCalculatorScreenState {
           backgroundColor: const Color(0xFF2A2A2A),
           title: const Text(
             'Journal-Eintrag',
-            style: TextStyle(color: Color(0xFF9C27B0)),
+            style: TextStyle(color: Color(0xFFA855F7)),
           ),
           content: Column(
             mainAxisSize: MainAxisSize.min,
@@ -369,12 +369,12 @@ extension _Widgets4 on _NumerologyCalculatorScreenState {
                             decoration: WBBoxDecoration(
                               world: WBWorld.energie,
                               color: selectedMood == mood
-                                  ? const Color(0xFF9C27B0)
+                                  ? const Color(0xFFA855F7)
                                       .withValues(alpha: 0.3)
                                   : Colors.transparent,
                               border: Border.all(
                                 color: selectedMood == mood
-                                    ? const Color(0xFF9C27B0)
+                                    ? const Color(0xFFA855F7)
                                     : Colors.white24,
                               ),
                               borderRadius: BorderRadius.circular(8),
@@ -396,7 +396,7 @@ extension _Widgets4 on _NumerologyCalculatorScreenState {
                   labelText: 'Was möchtest du festhalten?',
                   labelStyle: TextStyle(color: Colors.white60),
                   enabledBorder: UnderlineInputBorder(
-                    borderSide: BorderSide(color: Color(0xFF9C27B0)),
+                    borderSide: BorderSide(color: Color(0xFFA855F7)),
                   ),
                 ),
               ),
@@ -426,7 +426,7 @@ extension _Widgets4 on _NumerologyCalculatorScreenState {
                 nav.pop();
               },
               style: ElevatedButton.styleFrom(
-                backgroundColor: const Color(0xFF9C27B0),
+                backgroundColor: const Color(0xFFA855F7),
                 foregroundColor: Colors.white,
               ),
               child: const Text('Speichern'),

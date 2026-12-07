@@ -143,7 +143,7 @@ const List<_MysticPlace> _kPlaces = <_MysticPlace>[
   _MysticPlace(
     emoji: '🔺',
     name: 'Pyramiden von Gizeh',
-    region: 'Aegypten',
+    region: 'Ägypten',
     description: '2.3 Mio Steinblöcke über 2.5t - Bautechnik bis heute Rätsel',
     lat: 29.9792,
     lng: 31.1342,
@@ -236,7 +236,7 @@ const List<_MysticPlace> _kPlaces = <_MysticPlace>[
   _MysticPlace(
     emoji: '🏰',
     name: 'Bran Castle (Dracula)',
-    region: 'Rumaenien',
+    region: 'Rumänien',
     description: 'Bram Stokers Vorlage thront über den Karpaten',
     lat: 45.5149,
     lng: 25.3674,
@@ -257,7 +257,7 @@ const List<_MysticPlace> _kPlaces = <_MysticPlace>[
     emoji: '🐉',
     name: 'Loch Ness',
     region: 'Schottland',
-    description: 'Tiefer als die Nordsee, Sonarbilder bleiben ungeloest',
+    description: 'Tiefer als die Nordsee, Sonarbilder bleiben ungelöst',
     lat: 57.3229,
     lng: -4.4244,
     category: _Category.raetselhaft,
@@ -812,7 +812,7 @@ class _PlaceCard extends StatelessWidget {
                   Expanded(
                     child: _actionButton(
                       icon: '🗺️',
-                      label: 'IN KARTE OEFFNEN',
+                      label: 'IN KARTE ÖFFNEN',
                       color: accent,
                       onTap: onOpenMap,
                     ),
@@ -821,7 +821,7 @@ class _PlaceCard extends StatelessWidget {
                   Expanded(
                     child: _actionButton(
                       icon: visited ? '↺' : '📌',
-                      label: visited ? 'ZURUECKSETZEN' : 'ALS BESUCHT',
+                      label: visited ? 'ZURÜCKSETZEN' : 'ALS BESUCHT',
                       color: visited ? Colors.white60 : _kNaturColor,
                       onTap: onToggle,
                     ),

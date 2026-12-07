@@ -322,7 +322,7 @@ class _SystemTabState extends State<_SystemTab> {
     } catch (_) {/* best-effort */}
     if (!mounted) return;
     messenger.showSnackBar(const SnackBar(
-      content: Text('🛠 Cache geleert + Rolle neu aufgeloest.'),
+      content: Text('🛠 Cache geleert + Rolle neu aufgelöst.'),
       duration: Duration(seconds: 2),
     ));
   }

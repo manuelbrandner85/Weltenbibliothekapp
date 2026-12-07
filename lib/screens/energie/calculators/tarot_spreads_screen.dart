@@ -305,7 +305,7 @@ class _SpreadViewState extends State<_SpreadView> {
                         end: Alignment.bottomCenter,
                       ),
                       borderRadius: BorderRadius.circular(8),
-                      border: Border.all(color: Colors.amber, width: 1.5),
+                      border: Border.all(color: Color(0xFFC79AFF), width: 1.5),
                     ),
                     child: WBEmojiIcon(c.emoji, size: 32),
                   )),

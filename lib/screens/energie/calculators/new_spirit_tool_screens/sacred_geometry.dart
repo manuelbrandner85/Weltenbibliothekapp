@@ -140,12 +140,12 @@ class _SacredGeometryScreenState extends State<SacredGeometryScreen> {
         decoration: WBBoxDecoration(
           world: WBWorld.energie,
           color: _selectedGeometry == geometry['name']
-              ? Colors.purple.withValues(alpha: 0.3)
+              ? Color(0xFFA855F7).withValues(alpha: 0.3)
               : Colors.white.withValues(alpha: 0.05),
           borderRadius: BorderRadius.circular(16),
           border: Border.all(
             color: _selectedGeometry == geometry['name']
-                ? Colors.purpleAccent
+                ? Color(0xFFA855F7)
                 : Colors.white24,
             width: 2,
           ),
@@ -194,7 +194,7 @@ class _SacredGeometryScreenState extends State<SacredGeometryScreen> {
             Text(
               'Bedeutung:',
               style: TextStyle(
-                color: Colors.purpleAccent,
+                color: Color(0xFFA855F7),
                 fontWeight: FontWeight.bold,
               ),
             ),
@@ -207,7 +207,7 @@ class _SacredGeometryScreenState extends State<SacredGeometryScreen> {
             Text(
               'Anwendung:',
               style: TextStyle(
-                color: Colors.purpleAccent,
+                color: Color(0xFFA855F7),
                 fontWeight: FontWeight.bold,
               ),
             ),
@@ -222,7 +222,7 @@ class _SacredGeometryScreenState extends State<SacredGeometryScreen> {
           TextButton(
             onPressed: () => Navigator.pop(context),
             child:
-                Text('Schließen', style: TextStyle(color: Colors.purpleAccent)),
+                Text('Schließen', style: TextStyle(color: Color(0xFFA855F7))),
           ),
         ],
       ),

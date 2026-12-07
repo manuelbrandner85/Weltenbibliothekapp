@@ -80,7 +80,7 @@ class UrsprungTimelineService {
 
   /// Human-readable labels for the three categories (German UI).
   static const Map<String, String> categoryLabels = {
-    'schoepfungsmythos': 'Schoepfungsmythen',
+    'schoepfungsmythos': 'Schöpfungsmythen',
     'urkultur': 'Urkulturen',
     'offene_frage': 'Offene Fragen',
   };
@@ -140,7 +140,7 @@ class UrsprungTimelineService {
       title: 'Göbekli Tepe',
       category: 'urkultur',
       summary:
-          'Ältestes bekanntes monumentales Heiligtum -- von Jaegern und Sammlern errichtet.',
+          'Ältestes bekanntes monumentales Heiligtum -- von Jägern und Sammlern errichtet.',
       details:
           'Stellt die Annahme in Frage, dass erst Sesshaftigkeit Tempel ermöglichte.',
       crossWorldRefs: {

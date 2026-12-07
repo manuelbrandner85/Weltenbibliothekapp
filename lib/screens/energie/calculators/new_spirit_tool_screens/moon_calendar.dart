@@ -202,12 +202,12 @@ class _MoonCalendarScreenState extends State<MoonCalendarScreen> {
           world: WBWorld.energie,
           gradient: isSelected
               ? const LinearGradient(
-                  colors: [Color(0xFF9C27B0), Color(0xFFE91E63)],
+                  colors: [Color(0xFFA855F7), Color(0xFFA855F7)],
                 )
               : isToday
                   ? LinearGradient(
                       colors: [
-                        Colors.amber.withValues(alpha: 0.3),
+                        Color(0xFFC79AFF).withValues(alpha: 0.3),
                         Colors.orange.withValues(alpha: 0.3),
                       ],
                     )
@@ -312,7 +312,7 @@ class _MoonCalendarScreenState extends State<MoonCalendarScreen> {
                 const Text(
                   'Energie',
                   style: TextStyle(
-                    color: Colors.amber,
+                    color: Color(0xFFC79AFF),
                     fontSize: 14,
                     fontWeight: FontWeight.bold,
                     letterSpacing: 0,
@@ -335,10 +335,10 @@ class _MoonCalendarScreenState extends State<MoonCalendarScreen> {
               padding: const EdgeInsets.all(12),
               decoration: WBBoxDecoration(
                 world: WBWorld.energie,
-                color: Colors.amber.withValues(alpha: 0.2),
+                color: Color(0xFFC79AFF).withValues(alpha: 0.2),
                 borderRadius: BorderRadius.circular(8),
                 border: Border.all(
-                  color: Colors.amber.withValues(alpha: 0.5),
+                  color: Color(0xFFC79AFF).withValues(alpha: 0.5),
                 ),
               ),
               child: Column(
@@ -346,12 +346,12 @@ class _MoonCalendarScreenState extends State<MoonCalendarScreen> {
                 children: [
                   const Row(
                     children: [
-                      Icon(Icons.auto_awesome, color: Colors.amber, size: 16),
+                      Icon(Icons.auto_awesome, color: Color(0xFFC79AFF), size: 16),
                       SizedBox(width: 8),
                       Text(
                         'Ritual-Empfehlung',
                         style: TextStyle(
-                          color: Colors.amber,
+                          color: Color(0xFFC79AFF),
                           fontSize: 14,
                           fontWeight: FontWeight.bold,
                           letterSpacing: 0,

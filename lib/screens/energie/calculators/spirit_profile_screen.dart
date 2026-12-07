@@ -31,7 +31,7 @@ class SpiritProfileScreen extends StatefulWidget {
 
 class _SpiritProfileScreenState extends State<SpiritProfileScreen> {
   static const _bg = Color(0xFF070608);
-  static const _purple = Color(0xFF9C27B0);
+  static const _purple = Color(0xFFA855F7);
 
   final _storage = StorageService();
   EnergieProfile? _profile;
@@ -47,7 +47,7 @@ class _SpiritProfileScreenState extends State<SpiritProfileScreen> {
     _TabDef(
         'Transformation',
         '🦋',
-        const Color(0xFF9C27B0),
+        const Color(0xFFA855F7),
         (p, _) =>
             AllSpiritToolsEngine.calculateTransformation(p).interpretation),
     _TabDef('Schatten', '🌑', const Color(0xFF4CAF50),
@@ -65,7 +65,7 @@ class _SpiritProfileScreenState extends State<SpiritProfileScreen> {
     _TabDef(
         'Selbstbeobachtung',
         '🪞',
-        const Color(0xFF9C27B0),
+        const Color(0xFFA855F7),
         (p, dates) => AllSpiritToolsEngine.calculateSelfObservation(p,
                 journalDates: dates)
             .interpretation),

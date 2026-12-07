@@ -172,7 +172,7 @@ class _InsightsTabState extends State<_InsightsTab> {
 
           // ── Activity Heatmap ─────────────────────────────────────────
           _SectionHeader(
-              Icons.grid_on_rounded, 'Aktivitaets-Heatmap', widget.accent),
+              Icons.grid_on_rounded, 'Aktivitäts-Heatmap', widget.accent),
           const SizedBox(height: 8),
           _HeatmapSection(data: _data, accent: widget.accent),
           const SizedBox(height: 16),

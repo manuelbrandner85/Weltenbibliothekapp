@@ -252,7 +252,7 @@ class _CriticalHealthScreenState extends State<CriticalHealthScreen>
                 border: Border.all(color: _accent.withAlpha(80)),
               ),
               child: const Icon(Icons.health_and_safety,
-                  color: Color(0xFFEB6965), size: 18),
+                  color: Color(0xFF3B82F6), size: 18),
             ),
             const SizedBox(width: 10),
             const Flexible(

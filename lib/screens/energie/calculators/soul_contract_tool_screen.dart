@@ -18,7 +18,7 @@ import '../../../widgets/wb_empty_text.dart';
 
 const _kGold = Color(0xFFC79AFF);
 const _kGoldDeep = Color(0xFFFFB300);
-const _kLila = Color(0xFF9C27B0);
+const _kLila = Color(0xFFA855F7);
 const _kDarkBg = Color(0xFF070608);
 
 final _db = Supabase.instance.client;

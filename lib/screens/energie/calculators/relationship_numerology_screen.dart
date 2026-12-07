@@ -330,7 +330,7 @@ class _RelationshipNumerologyScreenState
         // Staerkste gemeinsame Achse
         _highlightCard(
           icon: Icons.star_rounded,
-          accent: Colors.amberAccent,
+          accent: Color(0xFFC79AFF),
           title: 'Stärkste Achse: ${strongest['label']}',
           body:
               'Wert ${strongest['score']}%. Hier zieht ihr besonders gut an einem Strang.',

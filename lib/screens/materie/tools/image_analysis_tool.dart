@@ -21,7 +21,7 @@ const _kSurface = Color(0xFF0D0D0F);
 const _kAccent = Color(0xFF3B82F6);
 const _kText = Colors.white;
 const _kMuted = Color(0xFFB0A0A0);
-const _kBorder = Color(0x33E53935);
+const _kBorder = Color(0x333B82F6);
 
 class ImageAnalysisTool extends StatefulWidget {
   const ImageAnalysisTool({super.key, this.query});
@@ -136,7 +136,7 @@ class _ImageAnalysisToolState extends State<ImageAnalysisTool> {
         world: WBWorld.materie,
         titleWidget: Row(children: [
           Icon(Icons.image_search_rounded,
-              color: const Color(0xFFEB6965), size: 22),
+              color: const Color(0xFF3B82F6), size: 22),
           const SizedBox(width: 8),
           const Text('Bildanalyse',
               style: TextStyle(color: _kText, fontWeight: FontWeight.bold)),
@@ -232,7 +232,7 @@ class _ImageAnalysisToolState extends State<ImageAnalysisTool> {
                 Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               Text('Datei-Informationen',
                   style: TextStyle(
-                      color: const Color(0xFFEB6965),
+                      color: const Color(0xFF3B82F6),
                       fontWeight: FontWeight.bold,
                       fontSize: 14)),
               const SizedBox(height: 8),
@@ -254,7 +254,7 @@ class _ImageAnalysisToolState extends State<ImageAnalysisTool> {
                   children: [
                     Text('EXIF-Metadaten',
                         style: TextStyle(
-                            color: const Color(0xFFEB6965),
+                            color: const Color(0xFF3B82F6),
                             fontWeight: FontWeight.bold,
                             fontSize: 14)),
                     const SizedBox(height: 8),

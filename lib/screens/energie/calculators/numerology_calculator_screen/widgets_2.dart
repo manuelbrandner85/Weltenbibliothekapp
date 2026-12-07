@@ -132,20 +132,20 @@ extension _Widgets2 on _NumerologyCalculatorScreenState {
   // ignore: unused_element
   Widget _buildProfileCard() {
     return HoverGlowCard(
-      glowColor: const Color(0xFF9C27B0),
+      glowColor: const Color(0xFFA855F7),
       child: Container(
         padding: const EdgeInsets.all(20),
         decoration: WBBoxDecoration(
           world: WBWorld.energie,
           gradient: LinearGradient(
             colors: [
-              const Color(0xFF9C27B0).withValues(alpha: 0.3),
+              const Color(0xFFA855F7).withValues(alpha: 0.3),
               const Color(0xFF1E1E1E),
             ],
           ),
           borderRadius: BorderRadius.circular(16),
           border: Border.all(
-            color: const Color(0xFF9C27B0).withValues(alpha: 0.4),
+            color: const Color(0xFFA855F7).withValues(alpha: 0.4),
           ),
         ),
         child: Row(
@@ -154,7 +154,7 @@ extension _Widgets2 on _NumerologyCalculatorScreenState {
               padding: const EdgeInsets.all(16),
               decoration: const BoxDecoration(
                 gradient: LinearGradient(
-                  colors: [Color(0xFF9C27B0), Color(0xFFFFD700)],
+                  colors: [Color(0xFFA855F7), Color(0xFFC79AFF)],
                 ),
                 shape: BoxShape.circle,
               ),
@@ -406,30 +406,30 @@ extension _Widgets2 on _NumerologyCalculatorScreenState {
 
   Widget _buildFrequencyCard() {
     return HoverGlowCard(
-      glowColor: const Color(0xFFFFD700),
+      glowColor: const Color(0xFFC79AFF),
       child: Container(
         padding: const EdgeInsets.all(24),
         decoration: WBBoxDecoration(
           world: WBWorld.energie,
           gradient: const LinearGradient(
-            colors: [Color(0xFF9C27B0), Color(0xFF4A148C)],
+            colors: [Color(0xFFA855F7), Color(0xFF4A148C)],
           ),
           borderRadius: BorderRadius.circular(20),
           border: Border.all(
-            color: const Color(0xFFFFD700).withValues(alpha: 0.4),
+            color: const Color(0xFFC79AFF).withValues(alpha: 0.4),
             width: 2,
           ),
         ),
         child: Column(
           children: [
-            const Icon(Icons.graphic_eq, color: Color(0xFFFFD700), size: 48),
+            const Icon(Icons.graphic_eq, color: Color(0xFFC79AFF), size: 48),
             const SizedBox(height: 16),
             Text(
               '${_coreFrequency?.toStringAsFixed(2) ?? '0.00'} Hz',
               style: const TextStyle(
                 fontSize: 48,
                 fontWeight: FontWeight.bold,
-                color: Color(0xFFFFD700),
+                color: Color(0xFFC79AFF),
               ),
             ),
             const SizedBox(height: 8),
@@ -460,7 +460,7 @@ extension _Widgets2 on _NumerologyCalculatorScreenState {
   Widget _build9YearCycleCard() {
     final year = _personalYear ?? 1;
     return HoverGlowCard(
-      glowColor: const Color(0xFF673AB7),
+      glowColor: const Color(0xFFA855F7),
       child: Container(
         padding: const EdgeInsets.all(24),
         decoration: WBBoxDecoration(
@@ -468,7 +468,7 @@ extension _Widgets2 on _NumerologyCalculatorScreenState {
           color: const Color(0xFF1E1E1E),
           borderRadius: BorderRadius.circular(16),
           border: Border.all(
-            color: const Color(0xFF673AB7).withValues(alpha: 0.4),
+            color: const Color(0xFFA855F7).withValues(alpha: 0.4),
           ),
         ),
         child: Column(
@@ -476,13 +476,13 @@ extension _Widgets2 on _NumerologyCalculatorScreenState {
           children: [
             const Row(
               children: [
-                Icon(Icons.repeat, color: Color(0xFF673AB7), size: 24),
+                Icon(Icons.repeat, color: Color(0xFFA855F7), size: 24),
                 SizedBox(width: 12),
                 Text(
                   '9-Jahres-Zyklus',
                   style: TextStyle(
                     fontSize: 14,
-                    color: Color(0xFFCE93D8),
+                    color: Color(0xFFC79AFF),
                     fontWeight: FontWeight.bold,
                     letterSpacing: 0,
                   ),
@@ -500,13 +500,13 @@ extension _Widgets2 on _NumerologyCalculatorScreenState {
                   height: 32,
                   decoration: BoxDecoration(
                     color: isActive
-                        ? const Color(0xFF9C27B0)
-                        : const Color(0xFF673AB7).withValues(alpha: 0.3),
+                        ? const Color(0xFFA855F7)
+                        : const Color(0xFFA855F7).withValues(alpha: 0.3),
                     shape: BoxShape.circle,
                     border: Border.all(
                       color: isActive
-                          ? const Color(0xFFFFD700)
-                          : const Color(0xFF673AB7).withValues(alpha: 0.5),
+                          ? const Color(0xFFC79AFF)
+                          : const Color(0xFFA855F7).withValues(alpha: 0.5),
                       width: isActive ? 2 : 1,
                     ),
                   ),
@@ -541,9 +541,9 @@ extension _Widgets2 on _NumerologyCalculatorScreenState {
 
   Widget _buildCycleCard(Map<String, dynamic> cycle) {
     final colors = [
-      const Color(0xFFE91E63),
-      const Color(0xFF9C27B0),
-      const Color(0xFF673AB7),
+      const Color(0xFFA855F7),
+      const Color(0xFFA855F7),
+      const Color(0xFFA855F7),
     ];
     final color = colors[cycle['cycle'] - 1];
     final cycleNames = ['JUGEND', 'REIFE', 'WEISHEIT'];
@@ -659,7 +659,7 @@ extension _Widgets2 on _NumerologyCalculatorScreenState {
   }
 
   Widget _buildPinnacleCard(Map<String, dynamic> pinnacle) {
-    const color = Color(0xFFFFD700);
+    const color = Color(0xFFC79AFF);
     final name = _profile?.firstName ?? 'Du';
 
     return HoverGlowCard(
@@ -682,13 +682,13 @@ extension _Widgets2 on _NumerologyCalculatorScreenState {
               children: [
                 Row(
                   children: [
-                    const Icon(Icons.star, color: Color(0xFFFFD700), size: 24),
+                    const Icon(Icons.star, color: Color(0xFFC79AFF), size: 24),
                     const SizedBox(width: 8),
                     Text(
                       'GIPFELPUNKT ${pinnacle['pinnacle']}',
                       style: const TextStyle(
                         fontSize: 14,
-                        color: Color(0xFFFFD700),
+                        color: Color(0xFFC79AFF),
                         fontWeight: FontWeight.bold,
                         letterSpacing: 0,
                       ),
@@ -708,7 +708,7 @@ extension _Widgets2 on _NumerologyCalculatorScreenState {
                     'Ab ${pinnacle['startAge']} Jahren',
                     style: const TextStyle(
                       fontSize: 14,
-                      color: Color(0xFFFFD700),
+                      color: Color(0xFFC79AFF),
                       fontWeight: FontWeight.bold,
                     ),
                   ),
@@ -735,7 +735,7 @@ extension _Widgets2 on _NumerologyCalculatorScreenState {
                     style: const TextStyle(
                       fontSize: 32,
                       fontWeight: FontWeight.bold,
-                      color: Color(0xFFFFD700),
+                      color: Color(0xFFC79AFF),
                     ),
                   ),
                 ),
@@ -782,7 +782,7 @@ extension _Widgets2 on _NumerologyCalculatorScreenState {
   }
 
   Widget _buildChallengeCard(Map<String, dynamic> challenge) {
-    const color = Color(0xFFE91E63);
+    const color = Color(0xFFA855F7);
     final name = _profile?.firstName ?? 'Du';
     final challengeNum = challenge['challenge'] as int;
     final number = challenge['number'] as int;
@@ -882,7 +882,7 @@ extension _Widgets2 on _NumerologyCalculatorScreenState {
     final name = _profile?.firstName ?? 'Du';
 
     return HoverGlowCard(
-      glowColor: const Color(0xFFFFD700),
+      glowColor: const Color(0xFFC79AFF),
       child: Container(
         padding: const EdgeInsets.all(24),
         decoration: WBBoxDecoration(
@@ -890,16 +890,16 @@ extension _Widgets2 on _NumerologyCalculatorScreenState {
           gradient: const LinearGradient(
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
-            colors: [Color(0xFF9C27B0), Color(0xFF673AB7), Color(0xFF4A148C)],
+            colors: [Color(0xFFA855F7), Color(0xFFA855F7), Color(0xFF4A148C)],
           ),
           borderRadius: BorderRadius.circular(16),
           border: Border.all(
-            color: const Color(0xFFFFD700).withValues(alpha: 0.6),
+            color: const Color(0xFFC79AFF).withValues(alpha: 0.6),
             width: 2,
           ),
           boxShadow: [
             BoxShadow(
-              color: const Color(0xFFFFD700).withValues(alpha: 0.3),
+              color: const Color(0xFFC79AFF).withValues(alpha: 0.3),
               blurRadius: 20,
               spreadRadius: 2,
             ),
@@ -911,13 +911,13 @@ extension _Widgets2 on _NumerologyCalculatorScreenState {
             Row(
               children: [
                 const Icon(Icons.auto_awesome,
-                    color: Color(0xFFFFD700), size: 32),
+                    color: Color(0xFFC79AFF), size: 32),
                 const SizedBox(width: 12),
                 const Text(
                   'Meisterzahl entdeckt!',
                   style: TextStyle(
                     fontSize: 14,
-                    color: Color(0xFFFFD700),
+                    color: Color(0xFFC79AFF),
                     fontWeight: FontWeight.bold,
                     letterSpacing: 0,
                   ),
@@ -930,10 +930,10 @@ extension _Widgets2 on _NumerologyCalculatorScreenState {
                 padding: const EdgeInsets.all(20),
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
-                  border: Border.all(color: const Color(0xFFFFD700), width: 3),
+                  border: Border.all(color: const Color(0xFFC79AFF), width: 3),
                   boxShadow: [
                     BoxShadow(
-                      color: const Color(0xFFFFD700).withValues(alpha: 0.5),
+                      color: const Color(0xFFC79AFF).withValues(alpha: 0.5),
                       blurRadius: 20,
                     ),
                   ],
@@ -943,7 +943,7 @@ extension _Widgets2 on _NumerologyCalculatorScreenState {
                   style: const TextStyle(
                     fontSize: 48,
                     fontWeight: FontWeight.bold,
-                    color: Color(0xFFFFD700),
+                    color: Color(0xFFC79AFF),
                   ),
                 ),
               ),
@@ -964,13 +964,13 @@ extension _Widgets2 on _NumerologyCalculatorScreenState {
                     style: const TextStyle(
                       fontSize: 16,
                       fontWeight: FontWeight.bold,
-                      color: Color(0xFFFFD700),
+                      color: Color(0xFFC79AFF),
                     ),
                   ),
                   const SizedBox(height: 12),
                   _FormattedNumerologyText(
                     text: _getMasterNumberPersonalText(number, name),
-                    accent: const Color(0xFFFFD700),
+                    accent: const Color(0xFFC79AFF),
                     baseFontSize: 14,
                   ),
                 ],

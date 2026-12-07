@@ -99,8 +99,8 @@ const List<QuantumPhenomenon> kQuantumPhenomena = <QuantumPhenomenon>[
   ),
   QuantumPhenomenon(
     type: QuantumPhenomenonType.unschaerfe,
-    tabLabel: 'Unschaerfe',
-    title: "Heisenberg'sche Unschaerferelation",
+    tabLabel: 'Unschärfe',
+    title: "Heisenberg'sche Unschärferelation",
     description:
         'Ort und Impuls eines Teilchens können nicht gleichzeitig beliebig '
         'genau gemessen werden. Wenn Delta_x kleiner wird, wächst Delta_p '

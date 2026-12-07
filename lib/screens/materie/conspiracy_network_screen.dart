@@ -562,7 +562,7 @@ class _ConspiracyNetworkScreenState extends State<ConspiracyNetworkScreen> {
           if (_allEntries.isNotEmpty)
             IconButton(
               icon:
-                  const Icon(Icons.bar_chart_rounded, color: Color(0xFFEB6965)),
+                  const Icon(Icons.bar_chart_rounded, color: Color(0xFF3B82F6)),
               tooltip: 'Statistiken',
               onPressed: _showStatsSheet,
             ),
@@ -573,7 +573,7 @@ class _ConspiracyNetworkScreenState extends State<ConspiracyNetworkScreen> {
                   : _viewMode == _ViewMode.list
                       ? Icons.account_tree
                       : Icons.bubble_chart,
-              color: const Color(0xFFEB6965),
+              color: const Color(0xFF3B82F6),
             ),
             tooltip: _viewMode == _ViewMode.graph
                 ? 'Listenansicht'
@@ -619,7 +619,7 @@ class _ConspiracyNetworkScreenState extends State<ConspiracyNetworkScreen> {
         decoration: InputDecoration(
           hintText: 'Thema suchen ...',
           hintStyle: const TextStyle(color: Colors.white38),
-          prefixIcon: const Icon(Icons.search, color: Color(0xFFEB6965)),
+          prefixIcon: const Icon(Icons.search, color: Color(0xFF3B82F6)),
           filled: true,
           fillColor: const Color(0x66000000),
           border: WBInsetBorder(
@@ -776,7 +776,7 @@ class _ConspiracyNetworkScreenState extends State<ConspiracyNetworkScreen> {
           ),
           if (hasFilter)
             const Text('  (gefiltert)',
-                style: TextStyle(color: const Color(0xFFEB6965), fontSize: 14)),
+                style: TextStyle(color: const Color(0xFF3B82F6), fontSize: 14)),
         ],
       ),
     );
@@ -929,7 +929,7 @@ class _ConspiracyNetworkScreenState extends State<ConspiracyNetworkScreen> {
                 _applyFilters();
               }),
               child: const Text('Filter zurücksetzen',
-                  style: TextStyle(color: const Color(0xFFEB6965))),
+                  style: TextStyle(color: const Color(0xFF3B82F6))),
             ),
           ],
         ],
@@ -1238,7 +1238,7 @@ class _FilterSheetState extends State<_FilterSheet> {
                   fontSize: 20,
                   fontWeight: FontWeight.bold)),
           const SizedBox(height: 14),
-          const Text('Entitaetstyp',
+          const Text('Entitätstyp',
               style: TextStyle(
                   color: Colors.white70,
                   fontSize: 14,
@@ -1478,7 +1478,7 @@ class _StatsSheet extends StatelessWidget {
                       ),
                       child: Text('$deg Links',
                           style: const TextStyle(
-                              color: Color(0xFFEB6965), fontSize: 12)),
+                              color: Color(0xFF3B82F6), fontSize: 12)),
                     ),
                   ],
                 ),
@@ -1537,7 +1537,7 @@ class _StatTile extends StatelessWidget {
           children: [
             Text(value,
                 style: const TextStyle(
-                    color: Color(0xFFEB6965),
+                    color: Color(0xFF3B82F6),
                     fontSize: 20,
                     fontWeight: FontWeight.bold)),
             const SizedBox(height: 2),
@@ -1756,7 +1756,7 @@ class _NodeDetailSheet extends StatelessWidget {
                   TextSpan(
                       text: r.propertyLabel,
                       style: const TextStyle(
-                          color: Color(0xFFEB6965),
+                          color: Color(0xFF3B82F6),
                           fontWeight: FontWeight.bold)),
                   const TextSpan(text: '  '),
                   TextSpan(text: otherLabel),

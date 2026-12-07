@@ -149,7 +149,7 @@ const Map<String, TransitInterpretation> transitInterpretations = {
   'uranus-square-sun': TransitInterpretation(
       'Uranus Quadrat Sonne',
       'Identitäts-Schock. Was muss raus, damit Neues kann? Mut zur '
-          'Veraenderung.',
+          'Veränderung.',
       'transform'),
 
   // Neptun

@@ -400,7 +400,7 @@ class _SynastryChartScreenState extends State<SynastryChartScreen> {
       children: [
         const Text('Wichtigste Aspekte',
             style: TextStyle(
-                color: Color(0xFFCE93D8),
+                color: Color(0xFFC79AFF),
                 fontSize: 14,
                 fontWeight: FontWeight.w800,
                 letterSpacing: 0)),

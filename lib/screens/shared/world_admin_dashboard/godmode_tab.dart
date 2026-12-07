@@ -344,7 +344,7 @@ class _GodModeTabState extends State<_GodModeTab>
           _snack('[!] "$short" fehlgeschlagen.', color: Colors.red.shade700);
           break;
         case 'pr_open':
-          _snack('"$short": PR offen -- bitte pruefen/mergen.',
+          _snack('"$short": PR offen -- bitte prüfen/mergen.',
               color: Colors.lightBlue.shade800);
           break;
       }
@@ -2101,7 +2101,7 @@ class _GodModeTabState extends State<_GodModeTab>
                     style: TextStyle(color: Colors.white, fontSize: 13))),
             PopupMenuItem(
                 value: 'merge',
-                child: Text('Zusammenfuehren',
+                child: Text('Zusammenführen',
                     style: TextStyle(color: Colors.white, fontSize: 13))),
           ],
         ),
@@ -2295,7 +2295,7 @@ class _GodModeTabState extends State<_GodModeTab>
         Row(children: [
           Icon(Icons.bug_report_rounded, size: 16, color: Colors.red.shade300),
           const SizedBox(width: 7),
-          Text('HAEUFIGE FEHLER (CRASH-GETRIEBEN)',
+          Text('HÄUFIGE FEHLER (CRASH-GETRIEBEN)',
               style: TextStyle(
                   color: Colors.red.shade200,
                   fontSize: 11,

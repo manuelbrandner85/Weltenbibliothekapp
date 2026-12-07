@@ -139,7 +139,7 @@ class _CrossReferenceScreenState extends State<CrossReferenceScreen> {
           hintText: 'Suchbegriff (z.B. Snowden, NSA, Watergate)...',
           hintStyle: TextStyle(color: Colors.white38, fontSize: 14),
           prefixIcon:
-              Icon(Icons.search_rounded, color: const Color(0xFFEB6965)),
+              Icon(Icons.search_rounded, color: const Color(0xFF3B82F6)),
           border: InputBorder.none,
           contentPadding: EdgeInsets.symmetric(horizontal: 12, vertical: 14),
         ),
@@ -559,7 +559,7 @@ class _CrossReferenceScreenState extends State<CrossReferenceScreen> {
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(
-                    color: const Color(0xFFEB6965).withValues(alpha: 0.9),
+                    color: const Color(0xFF3B82F6).withValues(alpha: 0.9),
                     fontSize: 14,
                   ),
                 ),

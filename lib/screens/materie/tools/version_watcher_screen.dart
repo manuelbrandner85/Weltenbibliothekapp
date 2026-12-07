@@ -648,7 +648,7 @@ class _VersionWatcherScreenState extends State<VersionWatcherScreen> {
         if (removed.isNotEmpty) ...[
           const Text('Entfernt',
               style: TextStyle(
-                  color: const Color(0xFFEB6965),
+                  color: const Color(0xFF3B82F6),
                   fontSize: 12,
                   letterSpacing: 0,
                   fontWeight: FontWeight.w700)),

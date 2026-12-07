@@ -213,7 +213,7 @@ class _TarotDailyDrawScreenState extends State<TarotDailyDrawScreen>
                       ),
                       child: Center(
                         child: Icon(Icons.auto_awesome,
-                            size: 80, color: Colors.amber),
+                            size: 80, color: Color(0xFFC79AFF)),
                       ),
                     ))),
           );
@@ -283,7 +283,7 @@ class _TarotDailyDrawScreenState extends State<TarotDailyDrawScreen>
                     style: TextStyle(
                       fontSize: 20,
                       fontWeight: FontWeight.bold,
-                      color: Colors.amber,
+                      color: Color(0xFFC79AFF),
                     ),
                   ),
                   SizedBox(height: 12),

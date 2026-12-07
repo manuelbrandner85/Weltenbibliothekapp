@@ -282,7 +282,7 @@ class _ModuleWorkshopTabState extends State<_ModuleWorkshopTab>
     const langs = {
       'en': 'Englisch',
       'tr': 'Türkisch',
-      'fr': 'Franzoesisch',
+      'fr': 'Französisch',
       'es': 'Spanisch',
       'ru': 'Russisch',
       'ar': 'Arabisch',
@@ -872,7 +872,7 @@ class _ModuleWorkshopTabState extends State<_ModuleWorkshopTab>
           _previewField('Fallstudie', m['case_study']?.toString() ?? '',
               multiline: true,
               onChanged: (v) => setState(() => m['case_study'] = v)),
-          _previewField('Uebung', m['exercise_description']?.toString() ?? '',
+          _previewField('Übung', m['exercise_description']?.toString() ?? '',
               multiline: true,
               onChanged: (v) => setState(() => m['exercise_description'] = v)),
           const SizedBox(height: 14),
@@ -928,7 +928,7 @@ class _ModuleWorkshopTabState extends State<_ModuleWorkshopTab>
                 icon: const Icon(Icons.save, size: 16),
                 label: Text(_activeEditCode != null
                     ? 'Änderungen speichern'
-                    : 'Speichern und Veroeffentlichen'),
+                    : 'Speichern und Veröffentlichen'),
                 style: ElevatedButton.styleFrom(
                   backgroundColor: Colors.green.shade700,
                   foregroundColor: Colors.white,
@@ -1359,7 +1359,7 @@ class _ModuleWorkshopTabState extends State<_ModuleWorkshopTab>
         title: Text('Modul $code editieren',
             style: const TextStyle(color: Colors.white)),
         content: const Text(
-          'Du editierst ein veroeffentlichtes Modul. Änderungen sind sofort für alle User sichtbar.',
+          'Du editierst ein veröffentlichtes Modul. Änderungen sind sofort für alle User sichtbar.',
           style: TextStyle(color: Colors.white70),
         ),
         actions: [
@@ -1431,7 +1431,7 @@ class _ModuleWorkshopTabState extends State<_ModuleWorkshopTab>
               Wrap(spacing: 6, runSpacing: 6, children: [
                 _scanChip('Neue Module', ['new'], Icons.add_circle_outline),
                 _scanChip('Verbesserungen', ['improve'], Icons.upgrade),
-                _scanChip('Qualitaets-Check', ['quality'], Icons.fact_check),
+                _scanChip('Qualitäts-Check', ['quality'], Icons.fact_check),
                 _scanChip(
                     'Alles prüfen', ['new', 'improve', 'quality'], Icons.bolt),
               ]),
@@ -1532,7 +1532,7 @@ class _ModuleWorkshopTabState extends State<_ModuleWorkshopTab>
         badgeIcon = Icons.upgrade;
         break;
       case 'quality':
-        badge = 'QUALITAET';
+        badge = 'QUALITÄT';
         badgeColor = Colors.orangeAccent;
         badgeIcon = Icons.fact_check;
         break;
@@ -1646,7 +1646,7 @@ class _ModuleWorkshopTabState extends State<_ModuleWorkshopTab>
                 children: [
                   _previewReadonly('Theorie', s['theory_content']),
                   _previewReadonly('Fallstudie', s['case_study']),
-                  _previewReadonly('Uebung', s['exercise_description']),
+                  _previewReadonly('Übung', s['exercise_description']),
                 ],
               ),
             ),
@@ -1663,7 +1663,7 @@ class _ModuleWorkshopTabState extends State<_ModuleWorkshopTab>
                         child: CircularProgressIndicator(
                             strokeWidth: 2, color: Colors.white))
                     : const Icon(Icons.check, size: 15),
-                label: Text(kind == 'quality' ? 'Erledigt' : 'Uebernehmen'),
+                label: Text(kind == 'quality' ? 'Erledigt' : 'Übernehmen'),
                 style: ElevatedButton.styleFrom(
                   backgroundColor: Colors.green.shade700,
                   foregroundColor: Colors.white,
@@ -1926,7 +1926,7 @@ class _ModulePreviewSheet extends StatelessWidget {
           ]),
           section('Theorie', m['theory_content']?.toString() ?? ''),
           section('Fallstudie', m['case_study']?.toString() ?? ''),
-          section('Uebung', m['exercise_description']?.toString() ?? ''),
+          section('Übung', m['exercise_description']?.toString() ?? ''),
           // Quiz
           if (tq.isNotEmpty) ...[
             const SizedBox(height: 18),
@@ -2204,7 +2204,7 @@ class _FunctionWorkshopState extends State<_FunctionWorkshop>
           'Ein Generator: erzeugt auf Knopfdruck ein Ergebnis nach Regeln.\n'
               'Eingaben/Parameter: ...\nGenerierungs-Regeln: ...',
       'Orakel':
-          'Ein Orakel/Zieh-Tool: zufaellige Karte/Botschaft aus einem Set, mit Deutung.\n'
+          'Ein Orakel/Zieh-Tool: zufällige Karte/Botschaft aus einem Set, mit Deutung.\n'
               'Set/Karten: ...\nDeutung pro Ergebnis: ...',
     };
     setState(() {
@@ -2268,7 +2268,7 @@ class _FunctionWorkshopState extends State<_FunctionWorkshop>
     final title = _fnTitle.text.trim();
     final desc = _fnDesc.text.trim();
     if (title.length < 3 || desc.length < 10) {
-      _snack('Titel (min. 3) und Beschreibung (min. 10 Zeichen) noetig');
+      _snack('Titel (min. 3) und Beschreibung (min. 10 Zeichen) nötig');
       return;
     }
     setState(() {
@@ -2845,7 +2845,7 @@ class _FunctionWorkshopState extends State<_FunctionWorkshop>
         ),
         const SizedBox(height: 14),
         if (_toolSuggestions.isNotEmpty) ...[
-          Text('KI-VORSCHLAEGE (${_toolSuggestions.length})',
+          Text('KI-VORSCHLÄGE (${_toolSuggestions.length})',
               style: TextStyle(
                   color: widget.accentBright,
                   fontSize: 11,

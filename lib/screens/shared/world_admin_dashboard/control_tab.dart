@@ -18,7 +18,7 @@ class _ControlTab extends StatefulWidget {
 class _ControlTabState extends State<_ControlTab>
     with SingleTickerProviderStateMixin {
   late TabController _tabCtrl;
-  static const _tabs = ['Flags', 'Ankuendigungen', 'Inhalte'];
+  static const _tabs = ['Flags', 'Ankündigungen', 'Inhalte'];
 
   @override
   void initState() {

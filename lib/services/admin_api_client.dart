@@ -66,7 +66,7 @@ class AdminApiException implements Exception {
       case 504:
         return 'Server-Fehler ($statusCode). Bitte später erneut versuchen.';
       default:
-        if (statusCode == 0) return 'Netzwerkfehler. Internet pruefen.';
+        if (statusCode == 0) return 'Netzwerkfehler. Internet prüfen.';
         return 'HTTP $statusCode: $bodySnippet';
     }
   }

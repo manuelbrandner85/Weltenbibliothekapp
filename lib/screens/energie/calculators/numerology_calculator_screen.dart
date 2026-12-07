@@ -127,8 +127,8 @@ class _NumerologyCalculatorScreenState extends State<NumerologyCalculatorScreen>
 
   @override
   Widget build(BuildContext context) {
-    const primaryColor = Color(0xFF9C27B0);
-    const secondaryColor = Color(0xFFFFD700);
+    const primaryColor = Color(0xFFA855F7);
+    const secondaryColor = Color(0xFFC79AFF);
     const accentCyan = Color(0xFF40C4FF);
 
     return WBScaffold(
@@ -381,7 +381,7 @@ class _NumerologyCalculatorScreenState extends State<NumerologyCalculatorScreen>
             'sieht $n nicht als Buchstabe-Position, sondern als '
             'Klangschwingung. Es ist dieselbe Zahl, aber die Babylonier '
             'verstanden sie als heilige Frequenz, die über 6000 Jahre '
-            'zurueckreicht.';
+            'zurückreicht.';
       case 'soul':
         return '$name, im chaldäischen System (4000 v.Chr., Babylonien) '
             'ergibt deine Vokal-Schwingung die Seelenzahl $n. Anders als '
@@ -1377,8 +1377,8 @@ class _NumerologyCalculatorScreenState extends State<NumerologyCalculatorScreen>
       5: Color(0xFF3498DB), // Blau
       6: Color(0xFF9B59B6), // Lila
       7: Color(0xFF8E44AD), // Dunkel-Lila
-      8: Color(0xFFFFD700), // Gold
-      9: Color(0xFFE91E63), // Pink
+      8: Color(0xFFC79AFF), // Gold
+      9: Color(0xFFA855F7), // Pink
       11: Color(0xFF00BCD4), // Cyan
       22: Color(0xFFFF5722), // Deep Orange
     };
@@ -1463,7 +1463,7 @@ class _PartnerInputDialogState extends State<_PartnerInputDialog> {
                   borderSide: BorderSide(color: Colors.white30),
                 ),
                 focusedBorder: UnderlineInputBorder(
-                  borderSide: BorderSide(color: Color(0xFFE91E63)),
+                  borderSide: BorderSide(color: Color(0xFFA855F7)),
                 ),
               ),
             ),
@@ -1478,14 +1478,14 @@ class _PartnerInputDialogState extends State<_PartnerInputDialog> {
                   borderSide: BorderSide(color: Colors.white30),
                 ),
                 focusedBorder: UnderlineInputBorder(
-                  borderSide: BorderSide(color: Color(0xFFE91E63)),
+                  borderSide: BorderSide(color: Color(0xFFA855F7)),
                 ),
               ),
             ),
             const SizedBox(height: 24),
             ListTile(
               contentPadding: EdgeInsets.zero,
-              leading: Icon(Icons.cake, color: Color(0xFFE91E63)),
+              leading: Icon(Icons.cake, color: Color(0xFFA855F7)),
               title: Text(
                 'Geburtsdatum',
                 style: TextStyle(color: Colors.white70, fontSize: 14),
@@ -1511,7 +1511,7 @@ class _PartnerInputDialogState extends State<_PartnerInputDialog> {
         ElevatedButton(
           onPressed: _savePartner,
           style: ElevatedButton.styleFrom(
-            backgroundColor: Color(0xFFE91E63),
+            backgroundColor: Color(0xFFA855F7),
           ),
           child: Text('Laden'),
         ),
@@ -1529,7 +1529,7 @@ class _PartnerInputDialogState extends State<_PartnerInputDialog> {
         return Theme(
           data: ThemeData.dark().copyWith(
             colorScheme: ColorScheme.dark(
-              primary: Color(0xFFE91E63),
+              primary: Color(0xFFA855F7),
               surface: Color(0xFF1E1922),
             ),
           ),
@@ -1713,10 +1713,10 @@ class _FormattedNumerologyText extends StatelessWidget {
             padding: const EdgeInsets.all(12),
             decoration: WBBoxDecoration(
               world: WBWorld.energie,
-              color: const Color(0xFFFFD54F).withValues(alpha: 0.08),
+              color: const Color(0xFFC79AFF).withValues(alpha: 0.08),
               borderRadius: BorderRadius.circular(10),
               border: const Border(
-                left: BorderSide(color: Color(0xFFFFD54F), width: 3),
+                left: BorderSide(color: Color(0xFFC79AFF), width: 3),
               ),
             ),
             child: Column(
@@ -1724,11 +1724,11 @@ class _FormattedNumerologyText extends StatelessWidget {
               children: [
                 const Row(children: [
                   Icon(Icons.help_outline_rounded,
-                      color: Color(0xFFFFD54F), size: 14),
+                      color: Color(0xFFC79AFF), size: 14),
                   SizedBox(width: 6),
                   Text('Deine Frage',
                       style: TextStyle(
-                          color: Color(0xFFFFD54F),
+                          color: Color(0xFFC79AFF),
                           fontSize: 12,
                           fontWeight: FontWeight.w900,
                           letterSpacing: 0)),

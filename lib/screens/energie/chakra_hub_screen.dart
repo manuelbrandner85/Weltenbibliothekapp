@@ -210,7 +210,7 @@ class _ChakraHubScreenState extends State<ChakraHubScreen>
         builder: (_) => LessonSeriesScreen(
           title: 'Chakren 7-Tage-Programm',
           emoji: '🌈',
-          accent: const Color(0xFF9C27B0),
+          accent: const Color(0xFFA855F7),
           storageKey: 'chakra_7day_v1',
           entries: chakraProgram7,
           tradition: 'Hinduistische Chakra-Tradition',
@@ -267,7 +267,7 @@ class _ChakraHubScreenState extends State<ChakraHubScreen>
                 top: -80 + _bgCtrl.value * 40,
                 right: -60 + _bgCtrl.value * 20,
                 child: _AmbientOrb(
-                  color: const Color(0xFF9C27B0),
+                  color: const Color(0xFFA855F7),
                   size: 320,
                   opacity: 0.14 + _pulseCtrl.value * 0.06,
                 ),
@@ -277,7 +277,7 @@ class _ChakraHubScreenState extends State<ChakraHubScreen>
                 bottom: -60 + (1 - _bgCtrl.value) * 30,
                 left: -80 + (1 - _bgCtrl.value) * 20,
                 child: _AmbientOrb(
-                  color: const Color(0xFFE91E63),
+                  color: const Color(0xFFA855F7),
                   size: 280,
                   opacity: 0.10 + (1 - _bgCtrl.value) * 0.06,
                 ),
@@ -386,7 +386,7 @@ class _ChakraHubScreenState extends State<ChakraHubScreen>
             emoji: '📋',
             label: 'Chakra-Scan',
             subtitle: 'Fragebogen',
-            color: const Color(0xFFE91E63),
+            color: const Color(0xFFA855F7),
             onTap: () => _openScreen(const ChakraScanScreen()),
           ),
           _QuickActionButton(
@@ -394,7 +394,7 @@ class _ChakraHubScreenState extends State<ChakraHubScreen>
             emoji: '🔢',
             label: 'Chakra-Analyse',
             subtitle: 'Numerologie',
-            color: const Color(0xFF9C27B0),
+            color: const Color(0xFFA855F7),
             onTap: () => _openScreen(const ChakraCalculatorScreen()),
           ),
           _QuickActionButton(

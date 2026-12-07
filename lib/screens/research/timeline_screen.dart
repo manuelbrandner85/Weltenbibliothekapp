@@ -20,7 +20,7 @@ class ResearchTimelineScreen extends StatefulWidget {
 class _ResearchTimelineScreenState extends State<ResearchTimelineScreen> {
   static const _bg = Color(0xFF0A0A0A);
   static const _surface = Color(0xFF0D0B0A);
-  static const _accent = Color(0xFFE53935);
+  static const _accent = Color(0xFF3B82F6);
   static const _pageSize = 50;
 
   final _searchCtrl = TextEditingController();
@@ -130,7 +130,7 @@ class _ResearchTimelineScreenState extends State<ResearchTimelineScreen> {
                 title: const Text(
                   'Research-Timeline',
                   style: TextStyle(
-                    color: const Color(0xFFEB6965),
+                    color: const Color(0xFF3B82F6),
                     fontSize: 16,
                     fontWeight: FontWeight.bold,
                     letterSpacing: 0,
@@ -201,7 +201,7 @@ class _ResearchTimelineScreenState extends State<ResearchTimelineScreen> {
           hintStyle: TextStyle(
               color: Colors.white.withValues(alpha: 0.4), fontSize: 14),
           prefixIcon:
-              const Icon(Icons.search, color: Color(0xFFEB6965), size: 20),
+              const Icon(Icons.search, color: Color(0xFF3B82F6), size: 20),
           suffixIcon: _searchCtrl.text.isEmpty
               ? null
               : IconButton(
@@ -438,7 +438,7 @@ class _SuggestEventForm extends StatefulWidget {
 }
 
 class _SuggestEventFormState extends State<_SuggestEventForm> {
-  static const _accent = Color(0xFFE53935);
+  static const _accent = Color(0xFF3B82F6);
   static const _surface = Color(0xFF0D0B0A);
 
   final _titleCtrl = TextEditingController();
@@ -534,7 +534,7 @@ class _SuggestEventFormState extends State<_SuggestEventForm> {
           const Text(
             'Event vorschlagen',
             style: TextStyle(
-                color: const Color(0xFFEB6965),
+                color: const Color(0xFF3B82F6),
                 fontSize: 20,
                 fontWeight: FontWeight.bold),
           ),
@@ -556,7 +556,7 @@ class _SuggestEventFormState extends State<_SuggestEventForm> {
               child: Row(
                 children: [
                   const Icon(Icons.calendar_today,
-                      color: Color(0xFFEB6965), size: 16),
+                      color: Color(0xFF3B82F6), size: 16),
                   const SizedBox(width: 10),
                   Text(
                     _dateSort.toIso8601String().substring(0, 10),

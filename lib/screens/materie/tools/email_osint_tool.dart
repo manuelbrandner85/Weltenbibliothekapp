@@ -19,7 +19,7 @@ const _kAccent = Color(0xFF3B82F6);
 const _kSafe = Color(0xFF66BB6A);
 const _kText = Colors.white;
 const _kMuted = Color(0xFFB0A0A0);
-const _kBorder = Color(0x33E53935);
+const _kBorder = Color(0x333B82F6);
 
 /// Nur 404 oder die Antwort "Not found" heißt "keine bekannten Lecks". Alles
 /// andere ohne Trefferliste (Sperre, Störung) wirft.
@@ -138,7 +138,7 @@ class _EmailOsintToolState extends State<EmailOsintTool> {
         world: WBWorld.materie,
         titleWidget: Row(children: [
           const Icon(Icons.mark_email_unread_rounded,
-              color: Color(0xFFEB6965), size: 22),
+              color: Color(0xFF3B82F6), size: 22),
           const SizedBox(width: 8),
           const Text('E-Mail Leak-Check',
               style: TextStyle(color: _kText, fontWeight: FontWeight.bold)),
@@ -252,7 +252,7 @@ class _EmailOsintToolState extends State<EmailOsintTool> {
                       'In $count bekannten Datenleck(s) gefunden. '
                       'Passwörter dieser Dienste ändern.',
                       style: const TextStyle(
-                          color: Color(0xFFEB6965),
+                          color: Color(0xFF3B82F6),
                           fontSize: 14,
                           fontWeight: FontWeight.w600,
                           height: 1.4),

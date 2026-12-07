@@ -86,7 +86,7 @@ extension _Widgets1 on _NumerologyCalculatorScreenState {
           const SizedBox(height: 16),
           _buildSectionTitle(_chaldeanMode
               ? 'CHALDÄISCH (ca. 4000 v. Chr.)'
-              : 'PYTHAGORAEISCH'),
+              : 'PYTHAGORÄISCH'),
           const SizedBox(height: 16),
           _buildNumberCard(
             'Lebenszahl',
@@ -96,7 +96,7 @@ extension _Widgets1 on _NumerologyCalculatorScreenState {
               kind: 'life',
               number: _lifePath ?? 0,
             ),
-            const Color(0xFFE91E63),
+            const Color(0xFFA855F7),
             Icons.my_location,
             calculation: _profile != null
                 ? NumerologyEngine.explainLifePath(_profile!.birthDate)
@@ -111,7 +111,7 @@ extension _Widgets1 on _NumerologyCalculatorScreenState {
               kind: 'soul',
               number: soul,
             ),
-            const Color(0xFF9C27B0),
+            const Color(0xFFA855F7),
             Icons.favorite,
             calculation: _profile != null
                 ? NumerologyEngine.explainNameNumber(
@@ -128,7 +128,7 @@ extension _Widgets1 on _NumerologyCalculatorScreenState {
               kind: 'expression',
               number: expression,
             ),
-            const Color(0xFF673AB7),
+            const Color(0xFFA855F7),
             Icons.stars,
             calculation: _profile != null
                 ? NumerologyEngine.explainNameNumber(
@@ -215,12 +215,12 @@ extension _Widgets1 on _NumerologyCalculatorScreenState {
           end: Alignment.bottomRight,
           colors: [
             const Color(0xFF7C4DFF).withValues(alpha: 0.22),
-            const Color(0xFF9C27B0).withValues(alpha: 0.08),
+            const Color(0xFFA855F7).withValues(alpha: 0.08),
           ],
         ),
         borderRadius: BorderRadius.circular(16),
         border: Border.all(
-            color: const Color(0xFFCE93D8).withValues(alpha: 0.45), width: 1.2),
+            color: const Color(0xFFC79AFF).withValues(alpha: 0.45), width: 1.2),
         boxShadow: [
           BoxShadow(
             color: const Color(0xFF7C4DFF).withValues(alpha: 0.18),
@@ -237,7 +237,7 @@ extension _Widgets1 on _NumerologyCalculatorScreenState {
             decoration: const BoxDecoration(
               shape: BoxShape.circle,
               gradient: LinearGradient(
-                colors: [Color(0xFF9C27B0), Color(0xFFFFD700)],
+                colors: [Color(0xFFA855F7), Color(0xFFC79AFF)],
               ),
             ),
             alignment: Alignment.center,
@@ -282,7 +282,7 @@ extension _Widgets1 on _NumerologyCalculatorScreenState {
               color: const Color(0xFF7C4DFF).withValues(alpha: 0.3),
               borderRadius: BorderRadius.circular(14),
               border: Border.all(
-                  color: const Color(0xFFCE93D8).withValues(alpha: 0.6)),
+                  color: const Color(0xFFC79AFF).withValues(alpha: 0.6)),
             ),
             child: Text(
               _chaldeanMode ? 'Chaldäisch' : 'Pythagoräisch',
@@ -483,7 +483,7 @@ extension _Widgets1 on _NumerologyCalculatorScreenState {
             'Persönliches Jahr ${DateTime.now().year}',
             _personalYear ?? 0,
             '',
-            const Color(0xFFE91E63),
+            const Color(0xFFA855F7),
             Icons.calendar_today,
           ),
           const SizedBox(height: 12),
@@ -491,7 +491,7 @@ extension _Widgets1 on _NumerologyCalculatorScreenState {
             'Persönlicher Monat',
             _personalMonth ?? 0,
             '',
-            const Color(0xFF9C27B0),
+            const Color(0xFFA855F7),
             Icons.event,
           ),
           const SizedBox(height: 12),
@@ -499,7 +499,7 @@ extension _Widgets1 on _NumerologyCalculatorScreenState {
             'Persönlicher Tag',
             _personalDay ?? 0,
             '',
-            const Color(0xFFFFD700),
+            const Color(0xFFC79AFF),
             Icons.today,
           ),
           const SizedBox(height: 24),
@@ -596,7 +596,7 @@ extension _Widgets1 on _NumerologyCalculatorScreenState {
             title: 'Tarot · ${tarot['card']}',
             subtitle: 'Große Arkana',
             body: tarot['description'] as String,
-            accent: const Color(0xFFCE93D8),
+            accent: const Color(0xFFC79AFF),
           ),
           const SizedBox(height: 12),
           _kosmosCard(
@@ -857,7 +857,7 @@ extension _Widgets1 on _NumerologyCalculatorScreenState {
                       borderRadius: BorderRadius.circular(16),
                       border: Border.all(
                           color:
-                              const Color(0xFFCE93D8).withValues(alpha: 0.35)),
+                              const Color(0xFFC79AFF).withValues(alpha: 0.35)),
                     ),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,

@@ -328,7 +328,7 @@ class _GodOracleChatScreenState extends State<GodOracleChatScreen> {
               Center(
                 child: ShaderMask(
                   shaderCallback: (r) => const LinearGradient(
-                    colors: [Color(0xFFFFD54F), Color(0xFFAB47BC)],
+                    colors: [Color(0xFFC79AFF), Color(0xFFA855F7)],
                   ).createShader(r),
                   child: Text(g.name,
                       style: const TextStyle(
@@ -434,7 +434,7 @@ class _GodOracleChatScreenState extends State<GodOracleChatScreen> {
         children: [
           Text(label,
               style: const TextStyle(
-                  color: Color(0xFFFFD54F),
+                  color: Color(0xFFC79AFF),
                   fontSize: 12,
                   letterSpacing: 0,
                   fontWeight: FontWeight.bold)),

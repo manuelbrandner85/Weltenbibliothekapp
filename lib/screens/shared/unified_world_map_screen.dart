@@ -348,7 +348,7 @@ class _MarkerDetailSheet extends StatelessWidget {
           ),
           const SizedBox(height: 16),
           Text(
-            'Tipp: Im Layer-Menue oben kannst du weitere Welten einblenden und '
+            'Tipp: Im Layer-Menü oben kannst du weitere Welten einblenden und '
             'dasselbe Gebiet aus mehreren Perspektiven sehen.',
             style: TextStyle(
               color: Colors.white.withValues(alpha: 0.4),

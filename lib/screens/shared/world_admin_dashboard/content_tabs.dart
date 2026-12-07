@@ -1560,7 +1560,7 @@ class _VideoManagerTabState extends State<_VideoManagerTab> {
                                                   Icons.check_circle_rounded,
                                                   color: Colors.green,
                                                   size: 18),
-                                              tooltip: 'Bestaetigen',
+                                              tooltip: 'Bestätigen',
                                               onPressed: () => _confirm(v),
                                               padding: EdgeInsets.zero,
                                               constraints: const BoxConstraints(
@@ -2313,7 +2313,7 @@ class _YoutubeResultCard extends StatelessWidget {
             minimumSize: Size.zero,
             tapTargetSize: MaterialTapTargetSize.shrinkWrap,
           ),
-          child: const Text('Auswaehlen',
+          child: const Text('Auswählen',
               style: TextStyle(color: Colors.white, fontSize: 11)),
         ),
       ]),

@@ -45,7 +45,7 @@ export async function _aiCall(env, systemMsg, userMsg, maxTokens, jsonMode) {
     : systemMsg;
   const pick = (content) => jsonMode ? extractJson(content) : (content || '').trim() || null;
 
-  const tryOpenAi = async (apiUrl, apiKey, model, extraHeaders = {}) => {
+  const tryOpenAi = async (apiUrl, apiKey, model, extraHeaders = {}, extraBody = {}) => {
     try {
       const r = await fetch(apiUrl, {
         method: 'POST',
@@ -55,6 +55,7 @@ export async function _aiCall(env, systemMsg, userMsg, maxTokens, jsonMode) {
           messages: [{ role: 'system', content: sys }, { role: 'user', content: userMsg }],
           temperature: 0.6,
           max_tokens: maxTokens,
+          ...extraBody,
         }),
         signal: AbortSignal.timeout(28000),
       });
@@ -69,7 +70,9 @@ export async function _aiCall(env, systemMsg, userMsg, maxTokens, jsonMode) {
   // 1) Groq
   if (env.GROQ_API_KEY) {
     const out = await tryOpenAi('https://api.groq.com/openai/v1/chat/completions',
-      env.GROQ_API_KEY, 'llama-3.3-70b-versatile');
+      env.GROQ_API_KEY, 'openai/gpt-oss-120b', {},
+      // The model thinks first; those tokens count too.
+      { reasoning_effort: 'low', max_tokens: maxTokens + 1000 });
     if (out) return out;
   }
   // 2) Gemini 2.0 Flash

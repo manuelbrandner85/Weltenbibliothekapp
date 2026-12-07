@@ -157,7 +157,7 @@ class _ArchetypeCalculatorScreenState extends State<ArchetypeCalculatorScreen>
                 top: -80 + _bgCtrl.value * 40,
                 left: -60 + _bgCtrl.value * 30,
                 child: const _CineOrb(
-                  color: Color(0xFF9C27B0),
+                  color: Color(0xFFA855F7),
                   size: 320,
                   opacity: 0.18,
                 ),
@@ -167,7 +167,7 @@ class _ArchetypeCalculatorScreenState extends State<ArchetypeCalculatorScreen>
                 bottom: -60 + (1 - _bgCtrl.value) * 40,
                 right: -80 + (1 - _bgCtrl.value) * 30,
                 child: const _CineOrb(
-                  color: Color(0xFFFFD700),
+                  color: Color(0xFFC79AFF),
                   size: 280,
                   opacity: 0.12,
                 ),
@@ -218,7 +218,7 @@ class _ArchetypeCalculatorScreenState extends State<ArchetypeCalculatorScreen>
   Widget _buildMandalaHeader() {
     final primaryColor = _primaryArchetype != null
         ? (_primaryArchetype!['color'] as Color? ?? const Color(0xFF9C27B0))
-        : const Color(0xFF9C27B0);
+        : const Color(0xFFA855F7);
 
     return SizedBox(
       height: 200,
@@ -296,12 +296,12 @@ class _ArchetypeCalculatorScreenState extends State<ArchetypeCalculatorScreen>
             padding: const EdgeInsets.all(12),
             decoration: BoxDecoration(
               gradient: const LinearGradient(
-                colors: [Color(0xFF9C27B0), Color(0xFF4A148C)],
+                colors: [Color(0xFFA855F7), Color(0xFF4A148C)],
               ),
               shape: BoxShape.circle,
               boxShadow: [
                 BoxShadow(
-                  color: const Color(0xFF9C27B0).withValues(alpha: 0.4),
+                  color: const Color(0xFFA855F7).withValues(alpha: 0.4),
                   blurRadius: 12,
                 ),
               ],
@@ -348,7 +348,7 @@ class _ArchetypeCalculatorScreenState extends State<ArchetypeCalculatorScreen>
         indicator: WBBoxDecoration(
           world: WBWorld.energie,
           gradient: const LinearGradient(
-            colors: [Color(0xFF9C27B0), Color(0xFFE91E63)],
+            colors: [Color(0xFFA855F7), Color(0xFFA855F7)],
           ),
           borderRadius: BorderRadius.circular(12),
         ),
@@ -436,7 +436,7 @@ class _ArchetypeCalculatorScreenState extends State<ArchetypeCalculatorScreen>
             style: TextStyle(
               fontSize: 16,
               fontWeight: FontWeight.bold,
-              color: Color(0xFFFFD700),
+              color: Color(0xFFC79AFF),
               letterSpacing: 0,
             ),
           ),
@@ -731,7 +731,7 @@ class _ArchetypeCalculatorScreenState extends State<ArchetypeCalculatorScreen>
             label,
             style: const TextStyle(
               fontSize: 14,
-              color: Color(0xFFFFD700),
+              color: Color(0xFFC79AFF),
               fontWeight: FontWeight.bold,
               letterSpacing: 0.5,
             ),
@@ -905,10 +905,10 @@ class _ArchetypeCalculatorScreenState extends State<ArchetypeCalculatorScreen>
         color: Colors.white.withValues(alpha: 0.06),
         borderRadius: BorderRadius.circular(16),
         border:
-            Border.all(color: const Color(0xFF9C27B0).withValues(alpha: 0.45)),
+            Border.all(color: const Color(0xFFA855F7).withValues(alpha: 0.45)),
         boxShadow: [
           BoxShadow(
-            color: const Color(0xFF9C27B0).withValues(alpha: 0.12),
+            color: const Color(0xFFA855F7).withValues(alpha: 0.12),
             blurRadius: 20,
           ),
         ],
@@ -921,7 +921,7 @@ class _ArchetypeCalculatorScreenState extends State<ArchetypeCalculatorScreen>
             style: TextStyle(
               fontSize: 14,
               fontWeight: FontWeight.bold,
-              color: Color(0xFFFFD700),
+              color: Color(0xFFC79AFF),
               letterSpacing: 0,
             ),
           ),
@@ -947,7 +947,7 @@ class _ArchetypeCalculatorScreenState extends State<ArchetypeCalculatorScreen>
                         value: _integrationScore / 100,
                         backgroundColor: Colors.white.withValues(alpha: 0.12),
                         valueColor: const AlwaysStoppedAnimation<Color>(
-                            Color(0xFFFFD700)),
+                            Color(0xFFC79AFF)),
                         minHeight: 8,
                       ),
                     ),
@@ -997,7 +997,7 @@ class _ArchetypeCalculatorScreenState extends State<ArchetypeCalculatorScreen>
             style: TextStyle(
               fontSize: 14,
               fontWeight: FontWeight.bold,
-              color: Color(0xFFFFD700),
+              color: Color(0xFFC79AFF),
               letterSpacing: 0,
             ),
           ),
@@ -1020,7 +1020,7 @@ class _ArchetypeCalculatorScreenState extends State<ArchetypeCalculatorScreen>
                         '${entry.value}',
                         style: const TextStyle(
                             fontSize: 14,
-                            color: Color(0xFFFFD700),
+                            color: Color(0xFFC79AFF),
                             fontWeight: FontWeight.bold),
                       ),
                     ],
@@ -1079,7 +1079,7 @@ class _ArchetypeCalculatorScreenState extends State<ArchetypeCalculatorScreen>
             style: TextStyle(
               fontSize: 14,
               fontWeight: FontWeight.bold,
-              color: Color(0xFFFFD700),
+              color: Color(0xFFC79AFF),
               letterSpacing: 0,
             ),
           ),

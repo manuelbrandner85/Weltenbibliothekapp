@@ -394,7 +394,7 @@ class _InvestigationBoardScreenState extends State<InvestigationBoardScreen> {
                 ),
                 const Text('Element bearbeiten',
                     style: TextStyle(
-                        color: const Color(0xFFEB6965),
+                        color: const Color(0xFF3B82F6),
                         fontSize: 16,
                         fontWeight: FontWeight.bold)),
                 const SizedBox(height: 12),
@@ -553,7 +553,7 @@ class _InvestigationBoardScreenState extends State<InvestigationBoardScreen> {
       builder: (ctx) => WBAlertDialog(
         backgroundColor: _surface,
         title: const Text('Fall bearbeiten',
-            style: TextStyle(color: const Color(0xFFEB6965))),
+            style: TextStyle(color: const Color(0xFF3B82F6))),
         content: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
@@ -581,7 +581,7 @@ class _InvestigationBoardScreenState extends State<InvestigationBoardScreen> {
           TextButton(
             onPressed: () => Navigator.pop(ctx, true),
             child: const Text('OK',
-                style: TextStyle(color: const Color(0xFFEB6965))),
+                style: TextStyle(color: const Color(0xFF3B82F6))),
           ),
         ],
       ),
@@ -656,7 +656,7 @@ class _InvestigationBoardScreenState extends State<InvestigationBoardScreen> {
                     height: 18,
                     child: CircularProgressIndicator(
                         color: _accent, strokeWidth: 2))
-                : const Icon(Icons.save, color: Color(0xFFEB6965)),
+                : const Icon(Icons.save, color: Color(0xFF3B82F6)),
             tooltip: 'Speichern',
             onPressed: _saving ? null : _save,
           ),

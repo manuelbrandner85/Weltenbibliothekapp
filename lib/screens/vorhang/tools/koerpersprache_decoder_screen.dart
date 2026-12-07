@@ -70,13 +70,13 @@ const List<_Signal> _signals = [
         'Vergleiche mehrere Lächeln einer Person im Gesprächsverlauf -- konsistente Augen-Beteiligung ist das Kriterium.',
   ),
   _Signal(
-    name: 'Naserruempfen',
+    name: 'Naserrümpfen',
     emoji: '😤',
     category: 'Gesicht',
     shortDesc: 'Kurzes Zusammenziehen der Nasenflügelmuskulatur.',
     interpretations: [
-      'Unbewusste Ablehnung oder Ekel gegenueber einem Vorschlag.',
-      'Kann auf versteckte Verachtung gegenueber einer Person hinweisen.',
+      'Unbewusste Ablehnung oder Ekel gegenüber einem Vorschlag.',
+      'Kann auf versteckte Verachtung gegenüber einer Person hinweisen.',
       'Bei Fragen oft sichtbar, wenn die Antwort unerwünscht ist.',
     ],
     context: 'Tritt häufig auf, wenn jemand eine Option verbäpfeln muss, '
@@ -87,7 +87,7 @@ const List<_Signal> _signals = [
 
   // ── Augen ────────────────────────────────────────────────────────────────
   _Signal(
-    name: 'Blickkontakt-Intensitaet',
+    name: 'Blickkontakt-Intensität',
     emoji: '👁️',
     category: 'Augen',
     shortDesc: 'Wie lange und wie direkt Augenkontakt gehalten wird.',
@@ -136,7 +136,7 @@ const List<_Signal> _signals = [
   _Signal(
     name: 'Offene Handflächen',
     emoji: '🤲',
-    category: 'Haende',
+    category: 'Hände',
     shortDesc: 'Handflächenzeigen beim Sprechen oder Begrüßen.',
     interpretations: [
       'Offene, sichtbare Handflächen signalisieren Offenheit, Ehrlichkeit und Kooperation.',
@@ -151,7 +151,7 @@ const List<_Signal> _signals = [
   _Signal(
     name: 'Kirchturmhände (Steepling)',
     emoji: '⛪',
-    category: 'Haende',
+    category: 'Hände',
     shortDesc: 'Fingerspitzen beider Hände berühren sich nach oben zeigend.',
     interpretations: [
       'Signalisiert Selbstvertrauen, Kompetenz und Kontrollgefühl.',
@@ -166,7 +166,7 @@ const List<_Signal> _signals = [
   _Signal(
     name: 'Hände reiben',
     emoji: '🤝',
-    category: 'Haende',
+    category: 'Hände',
     shortDesc: 'Schnelles oder langsames Reiben der Handflächen aneinander.',
     interpretations: [
       'Schnelles Reiben: Vorfreude auf ein positives Ergebnis (für beide Seiten).',
@@ -176,14 +176,14 @@ const List<_Signal> _signals = [
     context:
         'In Verkaufsgesprächen oft sichtbar, wenn ein Abschluss nahe ist -- sowohl beim Käfer als auch beim Verkäufer.',
     tip:
-        'Tempo ist entscheidend: Schnell = freudige Erwartung, langsam = eher taktisches Kalkueren.',
+        'Tempo ist entscheidend: Schnell = freudige Erwartung, langsam = eher taktisches Kalkül.',
   ),
 
   // ── Koerperhaltung ────────────────────────────────────────────────────────
   _Signal(
     name: 'Zuwendung / Abwendung des Torsos',
     emoji: '🔄',
-    category: 'Koerperhaltung',
+    category: 'Körperhaltung',
     shortDesc: 'Wohin der Oberkörper im Gespräch zeigt.',
     interpretations: [
       'Torso zeigt direkt auf Person: hohes Interesse und Engagement.',
@@ -198,7 +198,7 @@ const List<_Signal> _signals = [
   _Signal(
     name: 'Spiegeln (Mirroring)',
     emoji: '🪞',
-    category: 'Koerperhaltung',
+    category: 'Körperhaltung',
     shortDesc: 'Unbewusstes Nachahmen von Körperhaltung, Gestik oder Tempo.',
     interpretations: [
       'Gegenseitiges Spiegeln signalisiert Rapport, Sympatie und Vertrauen.',
@@ -213,7 +213,7 @@ const List<_Signal> _signals = [
   _Signal(
     name: 'Geschlossene Körperhaltung',
     emoji: '🚫',
-    category: 'Koerperhaltung',
+    category: 'Körperhaltung',
     shortDesc: 'Verschränkte Arme, Beine, Abwenden des Körpers.',
     interpretations: [
       'Armverschränken deutet auf Schutz, Ablehnung oder Unbehagen hin.',
@@ -250,7 +250,7 @@ const List<_Signal> _signals = [
     interpretations: [
       'Häufige Füllwörter vor spezifischen Aussagen können auf Unsicherheit oder Nachdenken hindeuten.',
       'Bewusste Pausen (statt Füllwörtern) wirken selbstsicher und nachdenklich.',
-      'Pausen direkt nach einer Frage des Gegenueber: Person verarbeitet noch oder sucht die richtige Antwort.',
+      'Pausen direkt nach einer Frage des Gegenüber: Person verarbeitet noch oder sucht die richtige Antwort.',
     ],
     context:
         'Füllwörter allein sind kein Lügenindikator -- sie zeigen kognitiven Aufwand, mehr nicht.',
@@ -262,7 +262,7 @@ const List<_Signal> _signals = [
   _Signal(
     name: 'Selbstberührungen (Adapter)',
     emoji: '✋',
-    category: 'Beruehrung',
+    category: 'Berührung',
     shortDesc: 'Berühren des eigenen Gesichts, Halses oder Arme im Gespräch.',
     interpretations: [
       'Hals-Berühren (Halsgrube, Krawattengriff): Anspannung, Unsicherheit oder Stress.',
@@ -277,12 +277,12 @@ const List<_Signal> _signals = [
   _Signal(
     name: 'Schulterklopfen / Arm-Berühren',
     emoji: '🤜',
-    category: 'Beruehrung',
-    shortDesc: 'Berühren des Gegenueber an Schulter oder Arm.',
+    category: 'Berührung',
+    shortDesc: 'Berühren des Gegenüber an Schulter oder Arm.',
     interpretations: [
       'Kurzes Schulter-Berühren drückt Solidarität, Zustimmung oder Dominanzgeste aus.',
       'Hält jemand den Unterarm der anderen Person fest: will Aufmerksamkeit sichern.',
-      'Berühren zuerst initiiert oft die Person mit höherem Status oder groesserer Vertrautheit.',
+      'Berühren zuerst initiiert oft die Person mit höherem Status oder größerer Vertrautheit.',
     ],
     context:
         'Kulturell sehr unterschiedlich: In Deutschland eher selten, in südlichen Kulturen alltäglich.',
@@ -302,7 +302,7 @@ const List<_Signal> _signals = [
       '120-360 cm (soziale Zone): formelle Gespräche, Berufskontext.',
     ],
     context:
-        'Eindringen in eine nähere Zone als erlaubt loest Stress aus; bewusstes Zurückweichen kann Dominanz-Verschiebung anzeigen.',
+        'Eindringen in eine nähere Zone als erlaubt löst Stress aus; bewusstes Zurückweichen kann Dominanz-Verschiebung anzeigen.',
     tip:
         'In Verhandlungen: Wenn die andere Seite den Tisch überquert oder näher rückt, signalisiert sie entweder Rapport oder Druckaufbau.',
   ),
