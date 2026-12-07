@@ -17,7 +17,7 @@ function fakeBucket(stored = []) {
   };
 }
 
-async function upload(bytes, { bucket = fakeBucket(), user = USER, folder = 'media', length } = {}) {
+async function upload(bytes, { bucket = fakeBucket(), user = USER, folder = 'media', length, limiter } = {}) {
   const form = new FormData();
   form.set('file', new Blob([bytes]), '../../evil.html');
   const raw = new Response(form);
@@ -30,7 +30,7 @@ async function upload(bytes, { bucket = fakeBucket(), user = USER, folder = 'med
       'Content-Length': String(length ?? body.byteLength),
     },
   });
-  return { ...(await handleUpload(request, bucket, user, folder)), bucket };
+  return { ...(await handleUpload(request, bucket, user, folder, limiter)), bucket };
 }
 
 test('stores an image under a random key of the user', async () => {
@@ -57,6 +57,7 @@ test('rejects bad uploads without storing anything', async () => {
     [415, Buffer.from('<html><script>alert(1)</script>'), {}],
     [415, PNG, { folder: 'voice' }],
     [429, PNG, { bucket: full }],
+    [429, PNG, { limiter: { limit: async () => ({ success: false }) } }],
     [503, PNG, { bucket: null }],
   ];
   for (const [expected, bytes, options] of cases) {
@@ -70,7 +71,9 @@ test('does not treat HEIC photos as video', () => {
   assert.equal(detectType(Buffer.from('\0\0\0\x18ftypheic', 'latin1')), null);
 });
 
-test('only serves known folders', async () => {
-  const response = await serveMedia(new Request('https://api.test/'), {}, 'private/x.png');
-  assert.equal(response.status, 404);
+test('only serves keys written by this version', async () => {
+  for (const key of ['private/x.png', 'media/1700000000000_old.html', 'module-covers/a/../x.png']) {
+    const response = await serveMedia(new Request('https://api.test/'), {}, key);
+    assert.equal(response.status, 404);
+  }
 });

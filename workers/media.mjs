@@ -8,7 +8,9 @@ export const USER_QUOTA_BYTES = 250 * MB;
 const MAX_BYTES = { image: 5 * MB, audio: 10 * MB, video: 50 * MB };
 const FORM_OVERHEAD_BYTES = 64 * 1024;
 export const MEDIA_ROUTE = '/api/media/file/';
-const PUBLIC_KEY = /^(media|voice|module-covers)\/[\w./-]+$/;
+// Only keys written by this version. Older objects in the bucket carry a content
+// type chosen by the client, so they could be HTML.
+const PUBLIC_KEY = /^((media|voice)\/[\w-]+\/[0-9a-f-]{36}\.\w+|module-covers\/\w+\/[\w-]+\.png)$/;
 
 class UploadError extends Error {
   constructor(message, status) {
@@ -61,11 +63,16 @@ export function publicMediaUrl(request, key) {
  * @param user verified Supabase JWT payload or null
  * @param folder 'media' or 'voice'
  */
-async function storeUpload(request, bucket, user, folder) {
+async function storeUpload(request, bucket, user, folder, limiter) {
   if (!bucket) throw new UploadError('Kein R2-Bucket konfiguriert', 503);
   // The public anon key is a valid JWT too, but has no user behind it.
   if (user?.role !== 'authenticated' || !/^[\w-]+$/.test(user.sub || '')) {
     throw new UploadError('Anmeldung erforderlich. Bitte App aktualisieren oder neu starten.', 401);
+  }
+  // Anonymous accounts are free to create, so the user quota alone is no cap.
+  const ip = request.headers.get('CF-Connecting-IP') || 'unknown';
+  if (limiter && !(await limiter.limit({ key: ip })).success) {
+    throw new UploadError('Zu viele Uploads. Bitte kurz warten.', 429);
   }
   const voice = folder === 'voice';
   // Check before reading the body. Without a length the size is unknown.
@@ -90,9 +97,9 @@ async function storeUpload(request, bucket, user, folder) {
 }
 
 /** Runs an upload and maps the result to { status, body }. */
-export async function handleUpload(request, bucket, user, folder) {
+export async function handleUpload(request, bucket, user, folder, limiter) {
   try {
-    const key = await storeUpload(request, bucket, user, folder);
+    const key = await storeUpload(request, bucket, user, folder, limiter);
     const url = publicMediaUrl(request, key);
     return { status: 200, body: { media_url: url, url, key } };
   } catch (error) {
@@ -107,6 +114,7 @@ export async function serveMedia(request, bucket, key) {
   const headers = new Headers({
     'Access-Control-Allow-Origin': '*',
     'X-Content-Type-Options': 'nosniff',
+    'Content-Security-Policy': "default-src 'none'; sandbox",
   });
   const fail = (status) => new Response(null, { status, headers });
   if (!bucket) return fail(503);

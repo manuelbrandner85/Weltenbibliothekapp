@@ -2721,7 +2721,7 @@ export default {
     // ── Voice-Upload ──────────────────────────────────────────
     if (path === '/api/chat/voice-upload' && method === 'POST') {
       const user = await verifyAnonJwt(request, env);
-      const result = await handleUpload(request, env.R2_BUCKET, user, 'voice');
+      const result = await handleUpload(request, env.R2_BUCKET, user, 'voice', env.UPLOAD_LIMITER);
       return result.status === 200
         ? jsonResponse(result.body)
         : errorResponse(result.body, result.status);
@@ -12880,7 +12880,7 @@ export default {
     // ── Media Upload (R2) ─────────────────────────────────────
     if (path === '/api/media/upload' && method === 'POST') {
       const user = await verifyAnonJwt(request, env);
-      const result = await handleUpload(request, env.R2_BUCKET, user, 'media');
+      const result = await handleUpload(request, env.R2_BUCKET, user, 'media', env.UPLOAD_LIMITER);
       return result.status === 200
         ? jsonResponse(result.body)
         : errorResponse(result.body, result.status);
