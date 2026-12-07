@@ -329,7 +329,8 @@ class _NewHdTabState extends State<_NewHdTab> {
         'defined_centers': r.definedCenters.toList(),
         'computation': r.computation,
       };
-      await SpiritStore.of('human_design_charts').insert(row, onlyHere: _fromPeople);
+      await SpiritStore.of('human_design_charts')
+          .insert(row, onlyHere: _fromPeople);
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
@@ -454,7 +455,8 @@ class _NewHdTabState extends State<_NewHdTab> {
           _HdResultCard(result: _result!),
           SpiritPdfButton(
             title: 'Human Design ${_labelCtrl.text.trim()}',
-            subtitle: '${_birthDate.day}.${_birthDate.month}.${_birthDate.year} ${_placeCtrl.text}',
+            subtitle:
+                '${_birthDate.day}.${_birthDate.month}.${_birthDate.year} ${_placeCtrl.text}',
             sections: () => humanDesignSections(_result!),
           ),
         ],

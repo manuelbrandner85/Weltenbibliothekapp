@@ -1341,8 +1341,8 @@ class _SpiritTabModernState extends State<SpiritTabModern>
         Expanded(
           child: WBPressable(
             onTap: () async {
-              await Navigator.push(context,
-                  MaterialPageRoute<void>(builder: (_) => screen()));
+              await Navigator.push(
+                  context, MaterialPageRoute<void>(builder: (_) => screen()));
               if (mounted) setState(() {});
             },
             child: WBMaterialSurface(

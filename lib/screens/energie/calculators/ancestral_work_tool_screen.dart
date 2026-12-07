@@ -481,7 +481,8 @@ class _AncestorEditorSheetState extends State<_AncestorEditorSheet> {
           ...payload,
         });
       } else {
-        await SpiritStore.of('ancestors').update(widget.existing!['id'] as String, payload);
+        await SpiritStore.of('ancestors')
+            .update(widget.existing!['id'] as String, payload);
       }
       if (!mounted) return;
       Navigator.pop(context, true);
@@ -1021,7 +1022,8 @@ class _PatternEditorSheetState extends State<_PatternEditorSheet> {
           ...payload,
         });
       } else {
-        await SpiritStore.of('ancestor_patterns').update(widget.existing!['id'] as String, payload);
+        await SpiritStore.of('ancestor_patterns')
+            .update(widget.existing!['id'] as String, payload);
       }
       if (!mounted) return;
       Navigator.pop(context, true);

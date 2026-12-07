@@ -114,13 +114,11 @@ class _RelationshipNumerologyScreenState
           ),
         ),
         const SizedBox(height: 18),
-        _personBlock(
-            '🧍 PERSON A', _aFirst, _aLast, _aBirth, () => _pickDate(true),
-            (d) => _aBirth = d),
+        _personBlock('🧍 PERSON A', _aFirst, _aLast, _aBirth,
+            () => _pickDate(true), (d) => _aBirth = d),
         const SizedBox(height: 18),
-        _personBlock(
-            '🧍 PERSON B', _bFirst, _bLast, _bBirth, () => _pickDate(false),
-            (d) => _bBirth = d),
+        _personBlock('🧍 PERSON B', _bFirst, _bLast, _bBirth,
+            () => _pickDate(false), (d) => _bBirth = d),
         const SizedBox(height: 18),
         SizedBox(
           height: 50,
@@ -142,8 +140,12 @@ class _RelationshipNumerologyScreenState
     );
   }
 
-  Widget _personBlock(String title, TextEditingController firstCtrl,
-      TextEditingController lastCtrl, DateTime? birth, VoidCallback pickDate,
+  Widget _personBlock(
+      String title,
+      TextEditingController firstCtrl,
+      TextEditingController lastCtrl,
+      DateTime? birth,
+      VoidCallback pickDate,
       ValueChanged<DateTime> setBirth) {
     return Container(
       padding: const EdgeInsets.all(14),

@@ -920,9 +920,12 @@ class _NumbersGuideTabState extends State<_NumbersGuideTab> {
 
   Future<void> _load() async {
     try {
-      final rows =
-          await loadSpiritTable('soul_number_meanings', () async =>
-          await _db.from('soul_number_meanings').select().order('sort_order'));
+      final rows = await loadSpiritTable(
+          'soul_number_meanings',
+          () async => await _db
+              .from('soul_number_meanings')
+              .select()
+              .order('sort_order'));
       if (!mounted) return;
       setState(() {
         _all = List<Map<String, dynamic>>.from(rows);

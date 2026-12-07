@@ -482,7 +482,8 @@ class _NewChartTabState extends State<_NewChartTab> {
           _ChartResultCard(result: _result!),
           SpiritPdfButton(
             title: 'Geburtshoroskop ${_labelCtrl.text.trim()}',
-            subtitle: '${_birthDate.day}.${_birthDate.month}.${_birthDate.year} ${_placeCtrl.text}',
+            subtitle:
+                '${_birthDate.day}.${_birthDate.month}.${_birthDate.year} ${_placeCtrl.text}',
             sections: () => natalSections(_result!),
           ),
         ],

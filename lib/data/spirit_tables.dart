@@ -39,9 +39,12 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
       'category': 'life_path',
       'title': 'Der Pionier',
       'keywords': <String>['Führung', 'Unabhängigkeit', 'Mut', 'Neubeginn'],
-      'short_text': 'Du bist hier, um zu führen und neue Wege zu bahnen. Dein Seelenvertrag trägt die Signatur des Ersten.',
-      'deep_text': 'Als Lebensweg 1 bist du die schöpferische Urkraft. Deine Seele hat gewählt zu pionieren, Entscheidungen zu treffen wo andere zögern, und Wahrheit sichtbar zu machen durch dein eigenes Vorangehen. Der Schatten: Einsamkeit, Selbstzweifel, Arroganz. Die Gabe: eine Vision zu halten wenn sonst niemand sie sieht.',
-      'practice_text': 'Fühle täglich: Was will DURCH DICH entstehen, das ohne dich nicht entstehen würde? Handle einmal pro Tag ohne Rückversicherung.',
+      'short_text':
+          'Du bist hier, um zu führen und neue Wege zu bahnen. Dein Seelenvertrag trägt die Signatur des Ersten.',
+      'deep_text':
+          'Als Lebensweg 1 bist du die schöpferische Urkraft. Deine Seele hat gewählt zu pionieren, Entscheidungen zu treffen wo andere zögern, und Wahrheit sichtbar zu machen durch dein eigenes Vorangehen. Der Schatten: Einsamkeit, Selbstzweifel, Arroganz. Die Gabe: eine Vision zu halten wenn sonst niemand sie sieht.',
+      'practice_text':
+          'Fühle täglich: Was will DURCH DICH entstehen, das ohne dich nicht entstehen würde? Handle einmal pro Tag ohne Rückversicherung.',
       'sort_order': 1,
     },
     {
@@ -49,29 +52,48 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
       'category': 'life_path',
       'title': 'Die Brücke',
       'keywords': <String>['Diplomatie', 'Empathie', 'Harmonie', 'Kooperation'],
-      'short_text': 'Du bist hier, um zu verbinden und zu vermitteln. Dein Vertrag ist der eines Friedensstifters.',
-      'deep_text': 'Als Lebensweg 2 verbindet deine Seele, was getrennt scheint. Du spürst feinste Nuancen, siehst beide Seiten, webst Harmonie. Der Schatten: Selbstaufgabe, Konfliktvermeidung, Co-Abhängigkeit. Die Gabe: in einem Raum die Schwingung zu heben, einfach durch deine Anwesenheit.',
-      'practice_text': 'Übe jede Woche eine bewusste Grenze. Frag dich: Wessen Gefühle trage ich gerade, die nicht meine sind?',
+      'short_text':
+          'Du bist hier, um zu verbinden und zu vermitteln. Dein Vertrag ist der eines Friedensstifters.',
+      'deep_text':
+          'Als Lebensweg 2 verbindet deine Seele, was getrennt scheint. Du spürst feinste Nuancen, siehst beide Seiten, webst Harmonie. Der Schatten: Selbstaufgabe, Konfliktvermeidung, Co-Abhängigkeit. Die Gabe: in einem Raum die Schwingung zu heben, einfach durch deine Anwesenheit.',
+      'practice_text':
+          'Übe jede Woche eine bewusste Grenze. Frag dich: Wessen Gefühle trage ich gerade, die nicht meine sind?',
       'sort_order': 2,
     },
     {
       'number': 3,
       'category': 'life_path',
       'title': 'Der Ausdruck',
-      'keywords': <String>['Kreativität', 'Freude', 'Kommunikation', 'Inspiration'],
-      'short_text': 'Du bist hier, um auszudrücken und zu inspirieren. Deine Seele wählte die Stimme.',
-      'deep_text': 'Als Lebensweg 3 ist Ausdruck dein Atem. Worte, Bilder, Musik, Geschichten, Lachen – durch dich fließt die schöpferische Lebensfreude. Der Schatten: Oberflächlichkeit, Selbstzweifel, Zerstreuung. Die Gabe: eine schwere Wahrheit leicht machen zu können.',
-      'practice_text': 'Schreibe täglich drei Sätze, die niemand sonst sehen wird. Sprich einmal pro Tag eine unbequeme Wahrheit aus.',
+      'keywords': <String>[
+        'Kreativität',
+        'Freude',
+        'Kommunikation',
+        'Inspiration'
+      ],
+      'short_text':
+          'Du bist hier, um auszudrücken und zu inspirieren. Deine Seele wählte die Stimme.',
+      'deep_text':
+          'Als Lebensweg 3 ist Ausdruck dein Atem. Worte, Bilder, Musik, Geschichten, Lachen – durch dich fließt die schöpferische Lebensfreude. Der Schatten: Oberflächlichkeit, Selbstzweifel, Zerstreuung. Die Gabe: eine schwere Wahrheit leicht machen zu können.',
+      'practice_text':
+          'Schreibe täglich drei Sätze, die niemand sonst sehen wird. Sprich einmal pro Tag eine unbequeme Wahrheit aus.',
       'sort_order': 3,
     },
     {
       'number': 4,
       'category': 'life_path',
       'title': 'Der Baumeister',
-      'keywords': <String>['Ordnung', 'Disziplin', 'Verlässlichkeit', 'Fundament'],
-      'short_text': 'Du bist hier, um Strukturen zu bauen, die tragen. Dein Vertrag ist das Fundament.',
-      'deep_text': 'Als Lebensweg 4 baust du Säulen – in Familie, Arbeit, Gemeinschaft. Deine Seele wählte Geduld, Wiederholung, das Jahrzehnte-Projekt. Der Schatten: Rigidität, Kontrolle, "Arbeit als Identität". Die Gabe: Dinge wirklich fertigzustellen in einer Welt der Anfänge.',
-      'practice_text': 'Plane dein Lebens-Bauwerk in 10-Jahres-Schritten. Frag dich monatlich: Welcher Stein, den ich legte, trägt andere?',
+      'keywords': <String>[
+        'Ordnung',
+        'Disziplin',
+        'Verlässlichkeit',
+        'Fundament'
+      ],
+      'short_text':
+          'Du bist hier, um Strukturen zu bauen, die tragen. Dein Vertrag ist das Fundament.',
+      'deep_text':
+          'Als Lebensweg 4 baust du Säulen – in Familie, Arbeit, Gemeinschaft. Deine Seele wählte Geduld, Wiederholung, das Jahrzehnte-Projekt. Der Schatten: Rigidität, Kontrolle, "Arbeit als Identität". Die Gabe: Dinge wirklich fertigzustellen in einer Welt der Anfänge.',
+      'practice_text':
+          'Plane dein Lebens-Bauwerk in 10-Jahres-Schritten. Frag dich monatlich: Welcher Stein, den ich legte, trägt andere?',
       'sort_order': 4,
     },
     {
@@ -79,19 +101,30 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
       'category': 'life_path',
       'title': 'Der Freiheitssucher',
       'keywords': <String>['Freiheit', 'Wandel', 'Erfahrung', 'Abenteuer'],
-      'short_text': 'Du bist hier, um Erfahrungen zu sammeln und Grenzen zu überschreiten.',
-      'deep_text': 'Als Lebensweg 5 ist Bewegung dein Gebet. Reisen, Lernen, Wechseln, Neues kosten – deine Seele ist auf dieser Erde, um möglichst viele Facetten zu erleben. Der Schatten: Flucht, Süchte, Unbeständigkeit. Die Gabe: anderen zu zeigen, dass Veränderung möglich ist.',
-      'practice_text': 'Prüfe monatlich: Welche Freiheit lebe ich wirklich? Welche Abhängigkeit tarnt sich als Freiheit?',
+      'short_text':
+          'Du bist hier, um Erfahrungen zu sammeln und Grenzen zu überschreiten.',
+      'deep_text':
+          'Als Lebensweg 5 ist Bewegung dein Gebet. Reisen, Lernen, Wechseln, Neues kosten – deine Seele ist auf dieser Erde, um möglichst viele Facetten zu erleben. Der Schatten: Flucht, Süchte, Unbeständigkeit. Die Gabe: anderen zu zeigen, dass Veränderung möglich ist.',
+      'practice_text':
+          'Prüfe monatlich: Welche Freiheit lebe ich wirklich? Welche Abhängigkeit tarnt sich als Freiheit?',
       'sort_order': 5,
     },
     {
       'number': 6,
       'category': 'life_path',
       'title': 'Der Hüter',
-      'keywords': <String>['Verantwortung', 'Liebe', 'Fürsorge', 'Gerechtigkeit'],
-      'short_text': 'Du bist hier, um zu sorgen und zu heilen. Dein Seelenvertrag trägt das Herz.',
-      'deep_text': 'Als Lebensweg 6 bist du die Matriarchin/der Patriarch der Welt, auch wenn du allein lebst. Familie, Gemeinschaft, Tiere, Pflanzen – alles spürt deine Obhut. Der Schatten: Märtyrer-Rolle, Kontrolle durch Fürsorge, Erschöpfung. Die Gabe: heilenden Raum halten zu können, einfach durch Liebe.',
-      'practice_text': 'Frage wöchentlich: Helfe ich aus Liebe oder aus Schuld? Nimm einen Tag pro Woche, an dem du nur für dich sorgst.',
+      'keywords': <String>[
+        'Verantwortung',
+        'Liebe',
+        'Fürsorge',
+        'Gerechtigkeit'
+      ],
+      'short_text':
+          'Du bist hier, um zu sorgen und zu heilen. Dein Seelenvertrag trägt das Herz.',
+      'deep_text':
+          'Als Lebensweg 6 bist du die Matriarchin/der Patriarch der Welt, auch wenn du allein lebst. Familie, Gemeinschaft, Tiere, Pflanzen – alles spürt deine Obhut. Der Schatten: Märtyrer-Rolle, Kontrolle durch Fürsorge, Erschöpfung. Die Gabe: heilenden Raum halten zu können, einfach durch Liebe.',
+      'practice_text':
+          'Frage wöchentlich: Helfe ich aus Liebe oder aus Schuld? Nimm einen Tag pro Woche, an dem du nur für dich sorgst.',
       'sort_order': 6,
     },
     {
@@ -99,9 +132,12 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
       'category': 'life_path',
       'title': 'Der Suchende',
       'keywords': <String>['Weisheit', 'Innenschau', 'Mystik', 'Forschung'],
-      'short_text': 'Du bist hier, um die Tiefe zu erkunden. Deine Seele wählte das Wissen unter der Oberfläche.',
-      'deep_text': 'Als Lebensweg 7 gehst du nach innen, wo andere nach außen gehen. Philosophie, Spiritualität, Wissenschaft, Mystik – du suchst die Wahrheit hinter dem Schein. Der Schatten: Isolation, Zynismus, Überkopflastigkeit. Die Gabe: eine Wahrheit zu erkennen, die andere nicht sehen können.',
-      'practice_text': 'Schütze täglich 30 Minuten Stille. Halte einmal pro Woche eine Frage, ohne sie beantworten zu wollen.',
+      'short_text':
+          'Du bist hier, um die Tiefe zu erkunden. Deine Seele wählte das Wissen unter der Oberfläche.',
+      'deep_text':
+          'Als Lebensweg 7 gehst du nach innen, wo andere nach außen gehen. Philosophie, Spiritualität, Wissenschaft, Mystik – du suchst die Wahrheit hinter dem Schein. Der Schatten: Isolation, Zynismus, Überkopflastigkeit. Die Gabe: eine Wahrheit zu erkennen, die andere nicht sehen können.',
+      'practice_text':
+          'Schütze täglich 30 Minuten Stille. Halte einmal pro Woche eine Frage, ohne sie beantworten zu wollen.',
       'sort_order': 7,
     },
     {
@@ -109,49 +145,84 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
       'category': 'life_path',
       'title': 'Der Manifestierer',
       'keywords': <String>['Macht', 'Fülle', 'Autorität', 'Manifestation'],
-      'short_text': 'Du bist hier, um Materie und Geist zu verbinden. Dein Vertrag trägt die Zahl der Kraft.',
-      'deep_text': 'Als Lebensweg 8 bist du berufen, großen Einfluss zu manifestieren – Geld, Strukturen, Unternehmen, gerechte Autorität. Deine Seele hat sich Material und Macht gewählt, um dort Bewusstsein zu bringen. Der Schatten: Gier, Härte, Machtmissbrauch, Burnout. Die Gabe: Visionen in Wirklichkeit zu verwandeln.',
-      'practice_text': 'Frage monatlich: Dient meine Macht dem Leben oder dem Ego? Gib regelmäßig einen Teil deiner Fülle weiter.',
+      'short_text':
+          'Du bist hier, um Materie und Geist zu verbinden. Dein Vertrag trägt die Zahl der Kraft.',
+      'deep_text':
+          'Als Lebensweg 8 bist du berufen, großen Einfluss zu manifestieren – Geld, Strukturen, Unternehmen, gerechte Autorität. Deine Seele hat sich Material und Macht gewählt, um dort Bewusstsein zu bringen. Der Schatten: Gier, Härte, Machtmissbrauch, Burnout. Die Gabe: Visionen in Wirklichkeit zu verwandeln.',
+      'practice_text':
+          'Frage monatlich: Dient meine Macht dem Leben oder dem Ego? Gib regelmäßig einen Teil deiner Fülle weiter.',
       'sort_order': 8,
     },
     {
       'number': 9,
       'category': 'life_path',
       'title': 'Der Weise',
-      'keywords': <String>['Mitgefühl', 'Vollendung', 'Loslassen', 'Universelles'],
-      'short_text': 'Du bist hier, um zu vollenden und bedingungslos zu lieben. Deine Seele ist eine alte.',
-      'deep_text': 'Als Lebensweg 9 trägst du die Essenz aller Zahlen. Deine Seele hat sich dieses Leben gewählt, um zu heilen, was gebrochen ist, und loszulassen, was nicht mehr dient. Der Schatten: Opferhaltung, emotionale Überwältigung, Festhalten. Die Gabe: universelles Mitgefühl, das Herzen öffnet.',
-      'practice_text': 'Übe täglich eine bewusste Loslass-Praxis. Frage dich: Wen will meine Seele heute segnen, ohne zu belehren?',
+      'keywords': <String>[
+        'Mitgefühl',
+        'Vollendung',
+        'Loslassen',
+        'Universelles'
+      ],
+      'short_text':
+          'Du bist hier, um zu vollenden und bedingungslos zu lieben. Deine Seele ist eine alte.',
+      'deep_text':
+          'Als Lebensweg 9 trägst du die Essenz aller Zahlen. Deine Seele hat sich dieses Leben gewählt, um zu heilen, was gebrochen ist, und loszulassen, was nicht mehr dient. Der Schatten: Opferhaltung, emotionale Überwältigung, Festhalten. Die Gabe: universelles Mitgefühl, das Herzen öffnet.',
+      'practice_text':
+          'Übe täglich eine bewusste Loslass-Praxis. Frage dich: Wen will meine Seele heute segnen, ohne zu belehren?',
       'sort_order': 9,
     },
     {
       'number': 11,
       'category': 'life_path',
       'title': 'Der Visionär (Meisterzahl)',
-      'keywords': <String>['Intuition', 'Vision', 'Erleuchtung', 'Brücke zum Höheren'],
-      'short_text': 'Du bist hier, um die Brücke zwischen Himmel und Erde zu sein. Eine Meisterzahl mit Doppelkraft.',
-      'deep_text': 'Als Lebensweg 11 (Meisterzahl) ist dein Seelenvertrag besonders anspruchsvoll. Du bist Kanal für höhere Einsichten, spirituelle Lehrer-Energie, visionäre Ideen. Der Preis: erhöhte Sensitivität, Nervensystem-Überlastung, Selbstzweifel. Die Gabe: Dinge zu sehen, die andere erst Jahrzehnte später sehen.',
-      'practice_text': 'Schütze dein Nervensystem wie ein heiliges Instrument. Meditiere täglich. Lerne zwischen Intuition und Angst zu unterscheiden.',
+      'keywords': <String>[
+        'Intuition',
+        'Vision',
+        'Erleuchtung',
+        'Brücke zum Höheren'
+      ],
+      'short_text':
+          'Du bist hier, um die Brücke zwischen Himmel und Erde zu sein. Eine Meisterzahl mit Doppelkraft.',
+      'deep_text':
+          'Als Lebensweg 11 (Meisterzahl) ist dein Seelenvertrag besonders anspruchsvoll. Du bist Kanal für höhere Einsichten, spirituelle Lehrer-Energie, visionäre Ideen. Der Preis: erhöhte Sensitivität, Nervensystem-Überlastung, Selbstzweifel. Die Gabe: Dinge zu sehen, die andere erst Jahrzehnte später sehen.',
+      'practice_text':
+          'Schütze dein Nervensystem wie ein heiliges Instrument. Meditiere täglich. Lerne zwischen Intuition und Angst zu unterscheiden.',
       'sort_order': 11,
     },
     {
       'number': 22,
       'category': 'life_path',
       'title': 'Der Meister-Baumeister',
-      'keywords': <String>['Manifestation', 'Vision', 'Großes Werk', 'Erdung des Himmels'],
-      'short_text': 'Du bist hier, um Himmel auf die Erde zu bauen – sichtbar, materiell, im Großen.',
-      'deep_text': 'Als Lebensweg 22 (Meisterzahl) hat deine Seele einen der größten Verträge gewählt: Vision und Materie zu vereinen. Du bist der Meister-Baumeister, fähig, Institutionen, Bewegungen, Werke zu schaffen, die Generationen überdauern. Der Preis: hoher Druck, Perfektionismus, Einsamkeit an der Spitze. Die Gabe: aus reinem Geist tatsächliche Strukturen zu erschaffen.',
-      'practice_text': 'Denke und baue in 100-Jahres-Horizonten. Arbeite mit Team – du kannst es nicht allein. Pflege deinen Körper als Werkzeug.',
+      'keywords': <String>[
+        'Manifestation',
+        'Vision',
+        'Großes Werk',
+        'Erdung des Himmels'
+      ],
+      'short_text':
+          'Du bist hier, um Himmel auf die Erde zu bauen – sichtbar, materiell, im Großen.',
+      'deep_text':
+          'Als Lebensweg 22 (Meisterzahl) hat deine Seele einen der größten Verträge gewählt: Vision und Materie zu vereinen. Du bist der Meister-Baumeister, fähig, Institutionen, Bewegungen, Werke zu schaffen, die Generationen überdauern. Der Preis: hoher Druck, Perfektionismus, Einsamkeit an der Spitze. Die Gabe: aus reinem Geist tatsächliche Strukturen zu erschaffen.',
+      'practice_text':
+          'Denke und baue in 100-Jahres-Horizonten. Arbeite mit Team – du kannst es nicht allein. Pflege deinen Körper als Werkzeug.',
       'sort_order': 22,
     },
     {
       'number': 33,
       'category': 'life_path',
       'title': 'Der Meister-Lehrer',
-      'keywords': <String>['Bedingungslose Liebe', 'Heiler', 'Christus-Frequenz', 'Hingabe'],
-      'short_text': 'Du bist hier, um durch reine Liebe zu heilen. Die höchste Meisterzahl.',
-      'deep_text': 'Als Lebensweg 33 (Meisterzahl) trägt deine Seele die seltenste Signatur: reine, bedingungslose Liebe in Form. Du bist Meister-Heiler, Meister-Lehrer, manchmal unsichtbar in deiner Wirkung. Der Preis: totale Hingabe, Verzicht auf eigenes Ego. Die Gabe: Räume so zu halten, dass Menschen in deiner Präsenz sich erinnern, wer sie wirklich sind.',
-      'practice_text': 'Diene, ohne Lohn zu erwarten. Erlaube dir, auch selbst bedingungslos geliebt zu werden. Schütze deine Energie wie ein Priester seinen Altar.',
+      'keywords': <String>[
+        'Bedingungslose Liebe',
+        'Heiler',
+        'Christus-Frequenz',
+        'Hingabe'
+      ],
+      'short_text':
+          'Du bist hier, um durch reine Liebe zu heilen. Die höchste Meisterzahl.',
+      'deep_text':
+          'Als Lebensweg 33 (Meisterzahl) trägt deine Seele die seltenste Signatur: reine, bedingungslose Liebe in Form. Du bist Meister-Heiler, Meister-Lehrer, manchmal unsichtbar in deiner Wirkung. Der Preis: totale Hingabe, Verzicht auf eigenes Ego. Die Gabe: Räume so zu halten, dass Menschen in deiner Präsenz sich erinnern, wer sie wirklich sind.',
+      'practice_text':
+          'Diene, ohne Lohn zu erwarten. Erlaube dir, auch selbst bedingungslos geliebt zu werden. Schütze deine Energie wie ein Priester seinen Altar.',
       'sort_order': 33,
     },
     {
@@ -159,9 +230,12 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
       'category': 'destiny',
       'title': 'Ausdruck: Der Anführer',
       'keywords': <String>['Originalität', 'Mut', 'Autonomie'],
-      'short_text': 'Dein natürliches Talent: Neues anfangen und andere mit deinem Beispiel führen.',
-      'deep_text': 'Die Ausdruckszahl 1 gibt dir Werkzeuge des Pioniers: ursprüngliche Ideen, Entschlossenheit, die Bereitschaft, der Erste zu sein. Du wirkst am stärksten, wenn du aus eigener Initiative handelst und dich nicht an fremden Wegen orientierst.',
-      'practice_text': 'Frage dich bei jedem Projekt: Was ist MEIN origineller Zugang, nicht die Kopie?',
+      'short_text':
+          'Dein natürliches Talent: Neues anfangen und andere mit deinem Beispiel führen.',
+      'deep_text':
+          'Die Ausdruckszahl 1 gibt dir Werkzeuge des Pioniers: ursprüngliche Ideen, Entschlossenheit, die Bereitschaft, der Erste zu sein. Du wirkst am stärksten, wenn du aus eigener Initiative handelst und dich nicht an fremden Wegen orientierst.',
+      'practice_text':
+          'Frage dich bei jedem Projekt: Was ist MEIN origineller Zugang, nicht die Kopie?',
       'sort_order': 101,
     },
     {
@@ -169,9 +243,12 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
       'category': 'destiny',
       'title': 'Ausdruck: Der Vermittler',
       'keywords': <String>['Takt', 'Intuition', 'Zusammenarbeit'],
-      'short_text': 'Dein Talent: Feinfühligkeit, Diplomatie, die Gabe der harmonischen Verbindung.',
-      'deep_text': 'Mit Ausdruck 2 bist du mit der Fähigkeit ausgestattet, zwischen Menschen, Ideen und Energien zu vermitteln. Partnerschaft und Team sind deine natürliche Bühne – nicht das Rampenlicht.',
-      'practice_text': 'Übe, deine Intuition auszusprechen statt sie zu schlucken.',
+      'short_text':
+          'Dein Talent: Feinfühligkeit, Diplomatie, die Gabe der harmonischen Verbindung.',
+      'deep_text':
+          'Mit Ausdruck 2 bist du mit der Fähigkeit ausgestattet, zwischen Menschen, Ideen und Energien zu vermitteln. Partnerschaft und Team sind deine natürliche Bühne – nicht das Rampenlicht.',
+      'practice_text':
+          'Übe, deine Intuition auszusprechen statt sie zu schlucken.',
       'sort_order': 102,
     },
     {
@@ -179,9 +256,12 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
       'category': 'destiny',
       'title': 'Ausdruck: Der Kommunikator',
       'keywords': <String>['Kreativität', 'Charme', 'Optimismus'],
-      'short_text': 'Dein Talent: Ausdruck durch Wort, Bild, Ton, Bühne oder Freude.',
-      'deep_text': 'Ausdruck 3 bedeutet: Du bist ein Geschenk, wo auch immer du erscheinst. Deine Werkzeuge sind Wortgewandtheit, Charisma, Lebensfreude, oft künstlerische Begabung. Deine Aufgabe: das Licht nicht unter den Scheffel stellen.',
-      'practice_text': 'Mach jeden Monat ein Stück kreative Arbeit öffentlich – auch wenn es klein ist.',
+      'short_text':
+          'Dein Talent: Ausdruck durch Wort, Bild, Ton, Bühne oder Freude.',
+      'deep_text':
+          'Ausdruck 3 bedeutet: Du bist ein Geschenk, wo auch immer du erscheinst. Deine Werkzeuge sind Wortgewandtheit, Charisma, Lebensfreude, oft künstlerische Begabung. Deine Aufgabe: das Licht nicht unter den Scheffel stellen.',
+      'practice_text':
+          'Mach jeden Monat ein Stück kreative Arbeit öffentlich – auch wenn es klein ist.',
       'sort_order': 103,
     },
     {
@@ -189,9 +269,12 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
       'category': 'destiny',
       'title': 'Ausdruck: Der Handwerker',
       'keywords': <String>['Präzision', 'Verlässlichkeit', 'Ausdauer'],
-      'short_text': 'Dein Talent: Systematisches Arbeiten, solide Strukturen, langer Atem.',
-      'deep_text': 'Mit Ausdruck 4 hast du Hände, die wirklich bauen. Du zerlegst Komplexes in machbare Schritte, hältst durch, wo andere aufgeben, und hinterlässt Werke, die Bestand haben. Im Schatten: zu viel Arbeit, zu wenig Spiel.',
-      'practice_text': 'Wähle EIN Lebens-Bauwerk (Buch, Haus, Projekt, Kind) und arbeite fünf Jahre dran.',
+      'short_text':
+          'Dein Talent: Systematisches Arbeiten, solide Strukturen, langer Atem.',
+      'deep_text':
+          'Mit Ausdruck 4 hast du Hände, die wirklich bauen. Du zerlegst Komplexes in machbare Schritte, hältst durch, wo andere aufgeben, und hinterlässt Werke, die Bestand haben. Im Schatten: zu viel Arbeit, zu wenig Spiel.',
+      'practice_text':
+          'Wähle EIN Lebens-Bauwerk (Buch, Haus, Projekt, Kind) und arbeite fünf Jahre dran.',
       'sort_order': 104,
     },
     {
@@ -199,9 +282,12 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
       'category': 'destiny',
       'title': 'Ausdruck: Der Verwandler',
       'keywords': <String>['Flexibilität', 'Vielfalt', 'Redegewandtheit'],
-      'short_text': 'Dein Talent: Sprachen, Reisen, Menschen, schnelle Anpassung.',
-      'deep_text': 'Ausdruck 5 gibt dir ein Schweizer Taschenmesser an Fähigkeiten. Du lernst schnell, kommunizierst leicht, bewegst dich in vielen Welten. Gefahr: alles ein bisschen, nichts ganz. Deine Aufgabe: deine Vielfalt zu einem kohärenten Beitrag zu weben.',
-      'practice_text': 'Wähle jedes Jahr ein Gebiet, in dem du dieses Mal wirklich in die Tiefe gehst.',
+      'short_text':
+          'Dein Talent: Sprachen, Reisen, Menschen, schnelle Anpassung.',
+      'deep_text':
+          'Ausdruck 5 gibt dir ein Schweizer Taschenmesser an Fähigkeiten. Du lernst schnell, kommunizierst leicht, bewegst dich in vielen Welten. Gefahr: alles ein bisschen, nichts ganz. Deine Aufgabe: deine Vielfalt zu einem kohärenten Beitrag zu weben.',
+      'practice_text':
+          'Wähle jedes Jahr ein Gebiet, in dem du dieses Mal wirklich in die Tiefe gehst.',
       'sort_order': 105,
     },
     {
@@ -209,9 +295,12 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
       'category': 'destiny',
       'title': 'Ausdruck: Der Heiler',
       'keywords': <String>['Fürsorge', 'Verantwortung', 'Ästhetik'],
-      'short_text': 'Dein Talent: Menschen, Räume und Beziehungen zu heilen und zu verschönern.',
-      'deep_text': 'Ausdruck 6 bedeutet: Du hast Heilerhände, ein Heilerherz, einen Heilerblick – auch wenn du nicht im medizinischen Beruf arbeitest. Überall, wo du bist, ordnen sich Dinge, werden Menschen gesehen, fühlt sich etwas nach "Zuhause" an.',
-      'practice_text': 'Frage wöchentlich: Wen habe ich diese Woche wirklich gesehen? Wen habe ich mir zu viel aufgebürdet?',
+      'short_text':
+          'Dein Talent: Menschen, Räume und Beziehungen zu heilen und zu verschönern.',
+      'deep_text':
+          'Ausdruck 6 bedeutet: Du hast Heilerhände, ein Heilerherz, einen Heilerblick – auch wenn du nicht im medizinischen Beruf arbeitest. Überall, wo du bist, ordnen sich Dinge, werden Menschen gesehen, fühlt sich etwas nach "Zuhause" an.',
+      'practice_text':
+          'Frage wöchentlich: Wen habe ich diese Woche wirklich gesehen? Wen habe ich mir zu viel aufgebürdet?',
       'sort_order': 106,
     },
     {
@@ -219,9 +308,12 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
       'category': 'destiny',
       'title': 'Ausdruck: Der Forscher',
       'keywords': <String>['Analyse', 'Tiefe', 'Spiritualität'],
-      'short_text': 'Dein Talent: Systeme durchschauen, Muster erkennen, das Wahre hinter dem Schein sehen.',
-      'deep_text': 'Ausdruck 7 gibt dir den Geist eines Mystikers und eines Wissenschaftlers in einem. Du analysierst, fragst, gräbst, bis du den Kern siehst. In der Welt oft als "zu viel nachdenkend" missverstanden – deine Gabe ist gerade dieses Durchdringen.',
-      'practice_text': 'Schreibe wöchentlich eine große Frage auf, die du gerade lebst – und kein Jahr lang zu schnell beantwortest.',
+      'short_text':
+          'Dein Talent: Systeme durchschauen, Muster erkennen, das Wahre hinter dem Schein sehen.',
+      'deep_text':
+          'Ausdruck 7 gibt dir den Geist eines Mystikers und eines Wissenschaftlers in einem. Du analysierst, fragst, gräbst, bis du den Kern siehst. In der Welt oft als "zu viel nachdenkend" missverstanden – deine Gabe ist gerade dieses Durchdringen.',
+      'practice_text':
+          'Schreibe wöchentlich eine große Frage auf, die du gerade lebst – und kein Jahr lang zu schnell beantwortest.',
       'sort_order': 107,
     },
     {
@@ -229,9 +321,12 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
       'category': 'destiny',
       'title': 'Ausdruck: Der Gestalter',
       'keywords': <String>['Strategie', 'Führung', 'Manifestation'],
-      'short_text': 'Dein Talent: Große Dinge organisieren, Fülle erzeugen, mit Macht umgehen.',
-      'deep_text': 'Ausdruck 8 rüstet dich mit strategischem Denken, Geschäftssinn, Autorität, Ausdauer im Großen. Du bist berufen, mit Ressourcen umzugehen – Geld, Menschen, Institutionen. Wichtig: lerne, Macht als Dienerschaft zu verstehen.',
-      'practice_text': 'Prüfe jährlich: Was habe ich aufgebaut, was dient über mich hinaus?',
+      'short_text':
+          'Dein Talent: Große Dinge organisieren, Fülle erzeugen, mit Macht umgehen.',
+      'deep_text':
+          'Ausdruck 8 rüstet dich mit strategischem Denken, Geschäftssinn, Autorität, Ausdauer im Großen. Du bist berufen, mit Ressourcen umzugehen – Geld, Menschen, Institutionen. Wichtig: lerne, Macht als Dienerschaft zu verstehen.',
+      'practice_text':
+          'Prüfe jährlich: Was habe ich aufgebaut, was dient über mich hinaus?',
       'sort_order': 108,
     },
     {
@@ -239,9 +334,12 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
       'category': 'destiny',
       'title': 'Ausdruck: Der Menschenfreund',
       'keywords': <String>['Mitgefühl', 'Weite', 'Universalismus'],
-      'short_text': 'Dein Talent: Über persönliche Grenzen hinauszudenken und -zu-fühlen.',
-      'deep_text': 'Ausdruck 9 bedeutet: Du bist gebaut für das Ganze. Deine Talente entfalten sich am vollsten, wenn du dich in einen Dienst stellst, der größer ist als dein eigenes Leben – Kunst, Heilung, humanitäres Werk, Lehre.',
-      'practice_text': 'Frage dich monatlich: In welchem größeren Strom stehe ich gerade? Und: Was darf ich diesen Monat loslassen?',
+      'short_text':
+          'Dein Talent: Über persönliche Grenzen hinauszudenken und -zu-fühlen.',
+      'deep_text':
+          'Ausdruck 9 bedeutet: Du bist gebaut für das Ganze. Deine Talente entfalten sich am vollsten, wenn du dich in einen Dienst stellst, der größer ist als dein eigenes Leben – Kunst, Heilung, humanitäres Werk, Lehre.',
+      'practice_text':
+          'Frage dich monatlich: In welchem größeren Strom stehe ich gerade? Und: Was darf ich diesen Monat loslassen?',
       'sort_order': 109,
     },
     {
@@ -249,9 +347,12 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
       'category': 'destiny',
       'title': 'Ausdruck: Der Inspirierer (Meisterzahl)',
       'keywords': <String>['Intuition', 'Inspiration', 'Kanal'],
-      'short_text': 'Du hast das Werkzeug eines Kanals: Eingebungen, die andere verändern.',
-      'deep_text': 'Ausdruck 11 bedeutet: deine Worte, deine Präsenz, deine Kunst kommen oft nicht nur "von dir" – sie kommen DURCH dich. Du inspirierst, auch wenn du selbst unsicher bist. Schütze deine Sensitivität wie ein feines Instrument.',
-      'practice_text': 'Erkenne, wann eine Eingebung kommt, und schreibe sie sofort auf – sie ist für die Welt gedacht, nicht nur für dich.',
+      'short_text':
+          'Du hast das Werkzeug eines Kanals: Eingebungen, die andere verändern.',
+      'deep_text':
+          'Ausdruck 11 bedeutet: deine Worte, deine Präsenz, deine Kunst kommen oft nicht nur "von dir" – sie kommen DURCH dich. Du inspirierst, auch wenn du selbst unsicher bist. Schütze deine Sensitivität wie ein feines Instrument.',
+      'practice_text':
+          'Erkenne, wann eine Eingebung kommt, und schreibe sie sofort auf – sie ist für die Welt gedacht, nicht nur für dich.',
       'sort_order': 111,
     },
     {
@@ -260,8 +361,10 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
       'title': 'Ausdruck: Der Meister-Baumeister',
       'keywords': <String>['Manifestation', 'Organisation', 'Visionär'],
       'short_text': 'Du hast das Werkzeug, Großes materiell zu verwirklichen.',
-      'deep_text': 'Ausdruck 22 gibt dir die seltene Verbindung: visionärer Geist UND praktische Hände. Du kannst Organisationen, Bewegungen, Werke aus dem Nichts bauen, die lange über dich hinaus wirken. Gefahr: zu früh "realistisch" werden und die Vision verkleinern.',
-      'practice_text': 'Denke im 50-Jahres-Horizont. Verbünde dich früh mit Menschen, die dein Bauwerk weiterführen können.',
+      'deep_text':
+          'Ausdruck 22 gibt dir die seltene Verbindung: visionärer Geist UND praktische Hände. Du kannst Organisationen, Bewegungen, Werke aus dem Nichts bauen, die lange über dich hinaus wirken. Gefahr: zu früh "realistisch" werden und die Vision verkleinern.',
+      'practice_text':
+          'Denke im 50-Jahres-Horizont. Verbünde dich früh mit Menschen, die dein Bauwerk weiterführen können.',
       'sort_order': 122,
     },
     {
@@ -270,8 +373,10 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
       'title': 'Ausdruck: Der Meister-Heiler',
       'keywords': <String>['Bedingungslose Liebe', 'Heilung', 'Lehrer'],
       'short_text': 'Du hast das Werkzeug, durch pure Präsenz zu heilen.',
-      'deep_text': 'Ausdruck 33 ist selten. Du bist mit einem Werkzeug ausgestattet, das fast ohne Worte wirkt: deine Präsenz selbst heilt, unterrichtet, erinnert. Dieser Ausdruck fordert höchste ethische Reinheit, denn die Kraft ist groß.',
-      'practice_text': 'Schütze deine Frequenz wie ein heiliger Ort. Wähle deine Umgebung weise. Gib den größten Teil deiner Kraft dem Dienen.',
+      'deep_text':
+          'Ausdruck 33 ist selten. Du bist mit einem Werkzeug ausgestattet, das fast ohne Worte wirkt: deine Präsenz selbst heilt, unterrichtet, erinnert. Dieser Ausdruck fordert höchste ethische Reinheit, denn die Kraft ist groß.',
+      'practice_text':
+          'Schütze deine Frequenz wie ein heiliger Ort. Wähle deine Umgebung weise. Gib den größten Teil deiner Kraft dem Dienen.',
       'sort_order': 133,
     },
     {
@@ -279,9 +384,12 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
       'category': 'soul_urge',
       'title': 'Antrieb: Eigenständig sein',
       'keywords': <String>['Autonomie', 'Freiheit', 'Selbstverwirklichung'],
-      'short_text': 'Deine Seele sehnt sich danach, ihr eigenes Leben zu führen – ungefiltert, unverkleinert.',
-      'deep_text': 'Tief in dir pulsiert der Wunsch nach Unabhängigkeit. Du willst deinen Weg gehen, deine eigenen Entscheidungen treffen, niemandem gehören außer dir selbst. Wenn du das unterdrückst, wirst du unruhig, reizbar. Wenn du ihm folgst, wirst du ein Leuchtturm.',
-      'practice_text': 'Frage dich monatlich: Welche Entscheidung habe ich für jemand anderen getroffen, die ich für mich hätte treffen sollen?',
+      'short_text':
+          'Deine Seele sehnt sich danach, ihr eigenes Leben zu führen – ungefiltert, unverkleinert.',
+      'deep_text':
+          'Tief in dir pulsiert der Wunsch nach Unabhängigkeit. Du willst deinen Weg gehen, deine eigenen Entscheidungen treffen, niemandem gehören außer dir selbst. Wenn du das unterdrückst, wirst du unruhig, reizbar. Wenn du ihm folgst, wirst du ein Leuchtturm.',
+      'practice_text':
+          'Frage dich monatlich: Welche Entscheidung habe ich für jemand anderen getroffen, die ich für mich hätte treffen sollen?',
       'sort_order': 201,
     },
     {
@@ -289,9 +397,12 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
       'category': 'soul_urge',
       'title': 'Antrieb: Verbunden sein',
       'keywords': <String>['Liebe', 'Partnerschaft', 'Harmonie'],
-      'short_text': 'Deine Seele sehnt sich nach tiefer Verbundenheit – zu einem Menschen, einer Gruppe, dem Göttlichen.',
-      'deep_text': 'Tief in dir wohnt der Wunsch, nicht allein zu sein. Nicht aus Bedürftigkeit, sondern aus Essenz: du bist auf der Erde, um zu verbinden. Liebe, Freundschaft, Partnerschaft sind für dich keine Nebensache, sondern das Zentrum.',
-      'practice_text': 'Pflege eine Beziehung pro Woche bewusst: ein Anruf, ein Brief, eine Umarmung, ein echtes Gespräch.',
+      'short_text':
+          'Deine Seele sehnt sich nach tiefer Verbundenheit – zu einem Menschen, einer Gruppe, dem Göttlichen.',
+      'deep_text':
+          'Tief in dir wohnt der Wunsch, nicht allein zu sein. Nicht aus Bedürftigkeit, sondern aus Essenz: du bist auf der Erde, um zu verbinden. Liebe, Freundschaft, Partnerschaft sind für dich keine Nebensache, sondern das Zentrum.',
+      'practice_text':
+          'Pflege eine Beziehung pro Woche bewusst: ein Anruf, ein Brief, eine Umarmung, ein echtes Gespräch.',
       'sort_order': 202,
     },
     {
@@ -299,9 +410,12 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
       'category': 'soul_urge',
       'title': 'Antrieb: Sich ausdrücken',
       'keywords': <String>['Kreativität', 'Freude', 'Stimme'],
-      'short_text': 'Deine Seele sehnt sich danach, gesehen, gehört, erlebt zu werden – durch ihren Ausdruck.',
-      'deep_text': 'Tief in dir will etwas raus: Worte, Bilder, Lieder, Lachen, Leben. Wenn du dich zurückhältst (aus Angst vor Urteil, aus "Bescheidenheit"), wirst du depressiv. Wenn du dich zeigst, selbst unvollkommen, lebst du auf.',
-      'practice_text': 'Zeige jeden Monat EIN kreatives Werk öffentlich. Unvollkommen. Unangepasst.',
+      'short_text':
+          'Deine Seele sehnt sich danach, gesehen, gehört, erlebt zu werden – durch ihren Ausdruck.',
+      'deep_text':
+          'Tief in dir will etwas raus: Worte, Bilder, Lieder, Lachen, Leben. Wenn du dich zurückhältst (aus Angst vor Urteil, aus "Bescheidenheit"), wirst du depressiv. Wenn du dich zeigst, selbst unvollkommen, lebst du auf.',
+      'practice_text':
+          'Zeige jeden Monat EIN kreatives Werk öffentlich. Unvollkommen. Unangepasst.',
       'sort_order': 203,
     },
     {
@@ -309,9 +423,12 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
       'category': 'soul_urge',
       'title': 'Antrieb: Etwas Festes bauen',
       'keywords': <String>['Sicherheit', 'Ordnung', 'Beitrag'],
-      'short_text': 'Deine Seele sehnt sich nach etwas, das sie bleiben lässt – Struktur, Haus, Werk, Familie.',
-      'deep_text': 'Tief in dir wohnt der Wunsch, nicht nur zu leben, sondern etwas zu hinterlassen. Du brauchst Ordnung um dich, Verlässlichkeit, Menschen, denen dein Wort gilt. Das Chaos der Welt macht dich krank – deine Heilung liegt im geduldigen Bauen.',
-      'practice_text': 'Wähle EIN Lebens-Projekt, das mindestens 10 Jahre braucht, und beginne.',
+      'short_text':
+          'Deine Seele sehnt sich nach etwas, das sie bleiben lässt – Struktur, Haus, Werk, Familie.',
+      'deep_text':
+          'Tief in dir wohnt der Wunsch, nicht nur zu leben, sondern etwas zu hinterlassen. Du brauchst Ordnung um dich, Verlässlichkeit, Menschen, denen dein Wort gilt. Das Chaos der Welt macht dich krank – deine Heilung liegt im geduldigen Bauen.',
+      'practice_text':
+          'Wähle EIN Lebens-Projekt, das mindestens 10 Jahre braucht, und beginne.',
       'sort_order': 204,
     },
     {
@@ -319,9 +436,12 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
       'category': 'soul_urge',
       'title': 'Antrieb: Frei sein',
       'keywords': <String>['Freiheit', 'Erfahrung', 'Sinnesfreude'],
-      'short_text': 'Deine Seele sehnt sich nach Weite, Wechsel, Welt, Sinneserfahrung – in jeder Form.',
-      'deep_text': 'Tief in dir ist eine Bewegung. Stillstand fühlt sich wie Tod an. Du willst reisen, kosten, lernen, dich verlieben, wieder gehen. Das ist nicht Unreife – das ist deine Essenz. Deine Aufgabe: echte innere Freiheit zu finden, nicht nur äußere.',
-      'practice_text': 'Frage wöchentlich: Was habe ich diese Woche NEU erlebt? Und: Wovor fliehe ich gerade unter dem Vorwand der Freiheit?',
+      'short_text':
+          'Deine Seele sehnt sich nach Weite, Wechsel, Welt, Sinneserfahrung – in jeder Form.',
+      'deep_text':
+          'Tief in dir ist eine Bewegung. Stillstand fühlt sich wie Tod an. Du willst reisen, kosten, lernen, dich verlieben, wieder gehen. Das ist nicht Unreife – das ist deine Essenz. Deine Aufgabe: echte innere Freiheit zu finden, nicht nur äußere.',
+      'practice_text':
+          'Frage wöchentlich: Was habe ich diese Woche NEU erlebt? Und: Wovor fliehe ich gerade unter dem Vorwand der Freiheit?',
       'sort_order': 205,
     },
     {
@@ -329,9 +449,12 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
       'category': 'soul_urge',
       'title': 'Antrieb: Lieben und sorgen',
       'keywords': <String>['Herz', 'Dienst', 'Schönheit'],
-      'short_text': 'Deine Seele sehnt sich danach, Liebe zu geben und Schönheit zu schaffen – für andere.',
-      'deep_text': 'Tief in dir pulsiert eine Quelle der Fürsorge. Du willst heilen, wo es weh tut, schön machen, wo es karg ist, ein Zuhause sein für jemanden. Gefahr: alle anderen zu bedienen und dich selbst zu vergessen.',
-      'practice_text': 'Frage täglich: Was brauche ICH heute, um geliebt zu sein – von mir selbst?',
+      'short_text':
+          'Deine Seele sehnt sich danach, Liebe zu geben und Schönheit zu schaffen – für andere.',
+      'deep_text':
+          'Tief in dir pulsiert eine Quelle der Fürsorge. Du willst heilen, wo es weh tut, schön machen, wo es karg ist, ein Zuhause sein für jemanden. Gefahr: alle anderen zu bedienen und dich selbst zu vergessen.',
+      'practice_text':
+          'Frage täglich: Was brauche ICH heute, um geliebt zu sein – von mir selbst?',
       'sort_order': 206,
     },
     {
@@ -339,9 +462,12 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
       'category': 'soul_urge',
       'title': 'Antrieb: Wahrheit finden',
       'keywords': <String>['Weisheit', 'Mystik', 'Stille'],
-      'short_text': 'Deine Seele sehnt sich nach tiefer Erkenntnis – nicht nach der Oberfläche des Lebens.',
-      'deep_text': 'Tief in dir ist ein Sucher. Du willst wissen, was WIRKLICH ist, hinter Religionen, Systemen, Meinungen. Stille, Natur, Meditation, Bücher sind deine heiligen Räume. Small Talk ist Folter. Deine Einsamkeit ist oft heilig, nicht krank.',
-      'practice_text': 'Schenke dir täglich 30 Minuten "Wahrheitssuche": eine Frage, die dich wirklich interessiert, und Stille.',
+      'short_text':
+          'Deine Seele sehnt sich nach tiefer Erkenntnis – nicht nach der Oberfläche des Lebens.',
+      'deep_text':
+          'Tief in dir ist ein Sucher. Du willst wissen, was WIRKLICH ist, hinter Religionen, Systemen, Meinungen. Stille, Natur, Meditation, Bücher sind deine heiligen Räume. Small Talk ist Folter. Deine Einsamkeit ist oft heilig, nicht krank.',
+      'practice_text':
+          'Schenke dir täglich 30 Minuten "Wahrheitssuche": eine Frage, die dich wirklich interessiert, und Stille.',
       'sort_order': 207,
     },
     {
@@ -349,9 +475,12 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
       'category': 'soul_urge',
       'title': 'Antrieb: Wirkmächtig sein',
       'keywords': <String>['Kraft', 'Einfluss', 'Manifestation'],
-      'short_text': 'Deine Seele sehnt sich danach, in der Welt sichtbar Wirkung zu erzeugen – durch Kraft und Struktur.',
-      'deep_text': 'Tief in dir wohnt der Wunsch, die Welt zu bewegen. Nicht im Stillen – sichtbar. Geld, Einfluss, Erfolg sind für dich keine "weltlichen Ablenkungen", sondern Werkzeuge, mit denen deine Seele wirken will. Deine Aufgabe: diesen Wunsch ohne Scham und ohne Gier zu leben.',
-      'practice_text': 'Frage vierteljährlich: Wo habe ich meine Kraft kleingeredet? Wo habe ich Macht ohne Dienst ausgeübt?',
+      'short_text':
+          'Deine Seele sehnt sich danach, in der Welt sichtbar Wirkung zu erzeugen – durch Kraft und Struktur.',
+      'deep_text':
+          'Tief in dir wohnt der Wunsch, die Welt zu bewegen. Nicht im Stillen – sichtbar. Geld, Einfluss, Erfolg sind für dich keine "weltlichen Ablenkungen", sondern Werkzeuge, mit denen deine Seele wirken will. Deine Aufgabe: diesen Wunsch ohne Scham und ohne Gier zu leben.',
+      'practice_text':
+          'Frage vierteljährlich: Wo habe ich meine Kraft kleingeredet? Wo habe ich Macht ohne Dienst ausgeübt?',
       'sort_order': 208,
     },
     {
@@ -359,19 +488,29 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
       'category': 'soul_urge',
       'title': 'Antrieb: Dem Ganzen dienen',
       'keywords': <String>['Universal', 'Mitgefühl', 'Hingabe'],
-      'short_text': 'Deine Seele sehnt sich nach etwas, das größer ist als sie selbst – einer Sache, einer Menschheit, Gott.',
-      'deep_text': 'Tief in dir ist ein Wissen: Mein kleines Ich reicht mir nicht. Du willst deinem Leben eine Bedeutung geben, die über dich hinausreicht. Künstler, Aktivistin, Heiler, Weise – du bist glücklich nur dort, wo du dienst.',
-      'practice_text': 'Wähle jährlich eine "größere Sache", der du dich ernsthaft widmest (mit Zeit, Geld, Herzensarbeit).',
+      'short_text':
+          'Deine Seele sehnt sich nach etwas, das größer ist als sie selbst – einer Sache, einer Menschheit, Gott.',
+      'deep_text':
+          'Tief in dir ist ein Wissen: Mein kleines Ich reicht mir nicht. Du willst deinem Leben eine Bedeutung geben, die über dich hinausreicht. Künstler, Aktivistin, Heiler, Weise – du bist glücklich nur dort, wo du dienst.',
+      'practice_text':
+          'Wähle jährlich eine "größere Sache", der du dich ernsthaft widmest (mit Zeit, Geld, Herzensarbeit).',
       'sort_order': 209,
     },
     {
       'number': 11,
       'category': 'soul_urge',
       'title': 'Antrieb: Kanal sein (Meisterzahl)',
-      'keywords': <String>['Inspiration', 'Erleuchtung', 'Verbindung zum Höheren'],
-      'short_text': 'Deine Seele sehnt sich danach, durchlässig zu sein für höhere Weisheit – und diese in die Welt zu bringen.',
-      'deep_text': 'Tief in dir ist der Wunsch, mehr zu sein als nur dein Alltags-Ich. Du willst Durchgang sein. Das macht dich hochsensibel und manchmal überwältigt. Wenn du dein Nervensystem pflegst und täglich meditierst, wirst du zur Brücke.',
-      'practice_text': 'Meditiere täglich mindestens 20 Minuten. Schreibe Visionen sofort auf, auch halb-verstandene.',
+      'keywords': <String>[
+        'Inspiration',
+        'Erleuchtung',
+        'Verbindung zum Höheren'
+      ],
+      'short_text':
+          'Deine Seele sehnt sich danach, durchlässig zu sein für höhere Weisheit – und diese in die Welt zu bringen.',
+      'deep_text':
+          'Tief in dir ist der Wunsch, mehr zu sein als nur dein Alltags-Ich. Du willst Durchgang sein. Das macht dich hochsensibel und manchmal überwältigt. Wenn du dein Nervensystem pflegst und täglich meditierst, wirst du zur Brücke.',
+      'practice_text':
+          'Meditiere täglich mindestens 20 Minuten. Schreibe Visionen sofort auf, auch halb-verstandene.',
       'sort_order': 211,
     },
     {
@@ -379,9 +518,12 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
       'category': 'soul_urge',
       'title': 'Antrieb: Bauen, was bleibt (Meisterzahl)',
       'keywords': <String>['Großes Werk', 'Manifestation', 'Erbe'],
-      'short_text': 'Deine Seele sehnt sich danach, ein Werk zu hinterlassen, das Generationen überdauert.',
-      'deep_text': 'Tief in dir wohnt nicht der Wunsch, nur ein gutes Leben zu haben – sondern etwas zu bauen, das lange nach deinem Tod noch wirkt. Institutionen, Bewegungen, Werke. Der Preis: Jahrzehnte der Disziplin. Der Lohn: ein Erbe, das Tausenden dient.',
-      'practice_text': 'Arbeite immer an EINEM Jahrhundert-Projekt, nebenbei oder hauptsächlich. Gib es nie ganz auf.',
+      'short_text':
+          'Deine Seele sehnt sich danach, ein Werk zu hinterlassen, das Generationen überdauert.',
+      'deep_text':
+          'Tief in dir wohnt nicht der Wunsch, nur ein gutes Leben zu haben – sondern etwas zu bauen, das lange nach deinem Tod noch wirkt. Institutionen, Bewegungen, Werke. Der Preis: Jahrzehnte der Disziplin. Der Lohn: ein Erbe, das Tausenden dient.',
+      'practice_text':
+          'Arbeite immer an EINEM Jahrhundert-Projekt, nebenbei oder hauptsächlich. Gib es nie ganz auf.',
       'sort_order': 222,
     },
     {
@@ -389,9 +531,12 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
       'category': 'soul_urge',
       'title': 'Antrieb: Bedingungslos lieben (Meisterzahl)',
       'keywords': <String>['Reine Liebe', 'Heilung', 'Hingabe'],
-      'short_text': 'Deine Seele sehnt sich danach, Liebe zu sein – ohne Bedingung, ohne Erwartung, ohne Ich.',
-      'deep_text': 'Tief in dir ist eine seltene Sehnsucht: nicht zu LIEBEN, sondern LIEBE ZU SEIN. Das ist der anspruchsvollste Antrieb der Numerologie, weil er das Ego vollständig transformieren will. Wenn du ihm folgst, wirst du heilend ohne Worte.',
-      'practice_text': 'Übe täglich bedingungslose Liebe gegenüber einem schwierigen Menschen (auch dir selbst).',
+      'short_text':
+          'Deine Seele sehnt sich danach, Liebe zu sein – ohne Bedingung, ohne Erwartung, ohne Ich.',
+      'deep_text':
+          'Tief in dir ist eine seltene Sehnsucht: nicht zu LIEBEN, sondern LIEBE ZU SEIN. Das ist der anspruchsvollste Antrieb der Numerologie, weil er das Ego vollständig transformieren will. Wenn du ihm folgst, wirst du heilend ohne Worte.',
+      'practice_text':
+          'Übe täglich bedingungslose Liebe gegenüber einem schwierigen Menschen (auch dir selbst).',
       'sort_order': 233,
     },
     {
@@ -399,9 +544,12 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
       'category': 'personality',
       'title': 'Außenwirkung: Der Selbstbewusste',
       'keywords': <String>['Präsenz', 'Initiative', 'Stärke'],
-      'short_text': 'Andere sehen dich als entschlossen, eigenständig, oft als Führungspersönlichkeit.',
-      'deep_text': 'Deine äußere Erscheinung vermittelt Autonomie. Man traut dir zu, allein klarzukommen – und kommt vielleicht selten auf die Idee, dich zu unterstützen. Lerne zu zeigen, wenn du Hilfe brauchst.',
-      'practice_text': 'Bitte diese Woche bewusst um Hilfe, wo du sonst allein gestemmt hättest.',
+      'short_text':
+          'Andere sehen dich als entschlossen, eigenständig, oft als Führungspersönlichkeit.',
+      'deep_text':
+          'Deine äußere Erscheinung vermittelt Autonomie. Man traut dir zu, allein klarzukommen – und kommt vielleicht selten auf die Idee, dich zu unterstützen. Lerne zu zeigen, wenn du Hilfe brauchst.',
+      'practice_text':
+          'Bitte diese Woche bewusst um Hilfe, wo du sonst allein gestemmt hättest.',
       'sort_order': 301,
     },
     {
@@ -409,9 +557,12 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
       'category': 'personality',
       'title': 'Außenwirkung: Die sanfte Präsenz',
       'keywords': <String>['Warm', 'Diplomatisch', 'Einfühlsam'],
-      'short_text': 'Andere sehen dich als warmherzig, zugänglich, harmonisierend.',
-      'deep_text': 'Deine äußere Erscheinung zieht Menschen an, die Trost oder Vermittlung suchen. Gefahr: du wirkst so sanft, dass deine Autorität übersehen wird. Übe, auch die harte Seite zu zeigen.',
-      'practice_text': 'Sprich diese Woche einen Konflikt direkt an, ohne zu beschwichtigen.',
+      'short_text':
+          'Andere sehen dich als warmherzig, zugänglich, harmonisierend.',
+      'deep_text':
+          'Deine äußere Erscheinung zieht Menschen an, die Trost oder Vermittlung suchen. Gefahr: du wirkst so sanft, dass deine Autorität übersehen wird. Übe, auch die harte Seite zu zeigen.',
+      'practice_text':
+          'Sprich diese Woche einen Konflikt direkt an, ohne zu beschwichtigen.',
       'sort_order': 302,
     },
     {
@@ -420,8 +571,10 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
       'title': 'Außenwirkung: Der Strahlende',
       'keywords': <String>['Charismatisch', 'Lebenslustig', 'Gesellig'],
       'short_text': 'Andere sehen dich als charmant, unterhaltsam, lebendig.',
-      'deep_text': 'Deine äußere Erscheinung ist Licht. Menschen lachen mit dir, folgen deinem Ton. Gefahr: nur die strahlende Fassade wird gesehen, die Tiefe dahinter nicht.',
-      'practice_text': 'Zeige einem engen Menschen diese Woche deine Traurigkeit unverkleidet.',
+      'deep_text':
+          'Deine äußere Erscheinung ist Licht. Menschen lachen mit dir, folgen deinem Ton. Gefahr: nur die strahlende Fassade wird gesehen, die Tiefe dahinter nicht.',
+      'practice_text':
+          'Zeige einem engen Menschen diese Woche deine Traurigkeit unverkleidet.',
       'sort_order': 303,
     },
     {
@@ -429,9 +582,12 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
       'category': 'personality',
       'title': 'Außenwirkung: Der Solide',
       'keywords': <String>['Verlässlich', 'Geerdet', 'Beständig'],
-      'short_text': 'Andere sehen dich als zuverlässig, bodenständig, als Fels in der Brandung.',
-      'deep_text': 'Deine äußere Erscheinung strahlt Stabilität aus. Man vertraut dir große Verantwortungen an. Gefahr: du wirkst so erwachsen, dass deine verspielte Seite keinen Raum findet.',
-      'practice_text': 'Tu diese Woche etwas bewusst "Unverantwortliches" – etwas, das dir Freude macht, ohne "produktiv" zu sein.',
+      'short_text':
+          'Andere sehen dich als zuverlässig, bodenständig, als Fels in der Brandung.',
+      'deep_text':
+          'Deine äußere Erscheinung strahlt Stabilität aus. Man vertraut dir große Verantwortungen an. Gefahr: du wirkst so erwachsen, dass deine verspielte Seite keinen Raum findet.',
+      'practice_text':
+          'Tu diese Woche etwas bewusst "Unverantwortliches" – etwas, das dir Freude macht, ohne "produktiv" zu sein.',
       'sort_order': 304,
     },
     {
@@ -439,9 +595,12 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
       'category': 'personality',
       'title': 'Außenwirkung: Der Dynamische',
       'keywords': <String>['Lebendig', 'Neugierig', 'Magnetisch'],
-      'short_text': 'Andere sehen dich als abenteuerlich, spannend, schwer festzunageln.',
-      'deep_text': 'Deine äußere Erscheinung ist Bewegung. Menschen fühlen sich lebendig in deiner Nähe, wissen aber nicht immer, wo sie dich einordnen sollen.',
-      'practice_text': 'Verpflichte dich diese Woche zu EINER klaren Sache, die du nicht mehr änderst.',
+      'short_text':
+          'Andere sehen dich als abenteuerlich, spannend, schwer festzunageln.',
+      'deep_text':
+          'Deine äußere Erscheinung ist Bewegung. Menschen fühlen sich lebendig in deiner Nähe, wissen aber nicht immer, wo sie dich einordnen sollen.',
+      'practice_text':
+          'Verpflichte dich diese Woche zu EINER klaren Sache, die du nicht mehr änderst.',
       'sort_order': 305,
     },
     {
@@ -449,9 +608,12 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
       'category': 'personality',
       'title': 'Außenwirkung: Der Warmherzige',
       'keywords': <String>['Nährend', 'Vertrauenswürdig', 'Ästhetisch'],
-      'short_text': 'Andere sehen dich als fürsorglich, verantwortungsvoll, oft "elternhaft".',
-      'deep_text': 'Deine äußere Erscheinung lädt andere ein, sich fallen zu lassen. Du wirst oft zum "Kümmerer" gemacht, auch wenn du selbst müde bist.',
-      'practice_text': 'Lerne höflich "Nein" zu sagen, ohne Rechtfertigung. Übe es diese Woche dreimal.',
+      'short_text':
+          'Andere sehen dich als fürsorglich, verantwortungsvoll, oft "elternhaft".',
+      'deep_text':
+          'Deine äußere Erscheinung lädt andere ein, sich fallen zu lassen. Du wirst oft zum "Kümmerer" gemacht, auch wenn du selbst müde bist.',
+      'practice_text':
+          'Lerne höflich "Nein" zu sagen, ohne Rechtfertigung. Übe es diese Woche dreimal.',
       'sort_order': 306,
     },
     {
@@ -459,9 +621,12 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
       'category': 'personality',
       'title': 'Außenwirkung: Der Rätselhafte',
       'keywords': <String>['Geheimnisvoll', 'Tief', 'Zurückgezogen'],
-      'short_text': 'Andere sehen dich als geheimnisvoll, oft unnahbar – aber mit einer Tiefe, die fasziniert.',
-      'deep_text': 'Deine äußere Erscheinung zieht sich leicht zurück. Menschen spüren eine unsichtbare Welt hinter dir. Gefahr: Missverständnisse, weil du nicht zeigst, was in dir vorgeht.',
-      'practice_text': 'Teile diese Woche EINE deiner inneren Fragen mit einem Menschen, dem du vertraust.',
+      'short_text':
+          'Andere sehen dich als geheimnisvoll, oft unnahbar – aber mit einer Tiefe, die fasziniert.',
+      'deep_text':
+          'Deine äußere Erscheinung zieht sich leicht zurück. Menschen spüren eine unsichtbare Welt hinter dir. Gefahr: Missverständnisse, weil du nicht zeigst, was in dir vorgeht.',
+      'practice_text':
+          'Teile diese Woche EINE deiner inneren Fragen mit einem Menschen, dem du vertraust.',
       'sort_order': 307,
     },
     {
@@ -469,9 +634,12 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
       'category': 'personality',
       'title': 'Außenwirkung: Die Autorität',
       'keywords': <String>['Stark', 'Erfolgreich', 'Kompetent'],
-      'short_text': 'Andere sehen dich als mächtig, kompetent, geschäftstüchtig.',
-      'deep_text': 'Deine äußere Erscheinung kommandiert Respekt. Du wirkst wie jemand, der entscheidet. Gefahr: die weiche, verletzliche Seite kommt selten zum Vorschein.',
-      'practice_text': 'Zeige diese Woche einem nahen Menschen deine Verletzlichkeit – nicht als Schwäche, sondern als Wahrheit.',
+      'short_text':
+          'Andere sehen dich als mächtig, kompetent, geschäftstüchtig.',
+      'deep_text':
+          'Deine äußere Erscheinung kommandiert Respekt. Du wirkst wie jemand, der entscheidet. Gefahr: die weiche, verletzliche Seite kommt selten zum Vorschein.',
+      'practice_text':
+          'Zeige diese Woche einem nahen Menschen deine Verletzlichkeit – nicht als Schwäche, sondern als Wahrheit.',
       'sort_order': 308,
     },
     {
@@ -479,9 +647,12 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
       'category': 'personality',
       'title': 'Außenwirkung: Der Alte',
       'keywords': <String>['Weise', 'Universal', 'Großzügig'],
-      'short_text': 'Andere sehen dich als weise, großherzig, oft "über den Dingen stehend".',
-      'deep_text': 'Deine äußere Erscheinung wirkt gealtert im guten Sinne: man spürt, dass du vieles gesehen hast. Menschen kommen zu dir mit ihren tiefen Fragen. Gefahr: du wirkst fast zu abgeklärt, lädst niemanden ein, sich um dich zu sorgen.',
-      'practice_text': 'Erlaube dir diese Woche, jung, spielerisch, ungeschickt zu sein – ohne zu moderieren.',
+      'short_text':
+          'Andere sehen dich als weise, großherzig, oft "über den Dingen stehend".',
+      'deep_text':
+          'Deine äußere Erscheinung wirkt gealtert im guten Sinne: man spürt, dass du vieles gesehen hast. Menschen kommen zu dir mit ihren tiefen Fragen. Gefahr: du wirkst fast zu abgeklärt, lädst niemanden ein, sich um dich zu sorgen.',
+      'practice_text':
+          'Erlaube dir diese Woche, jung, spielerisch, ungeschickt zu sein – ohne zu moderieren.',
       'sort_order': 309,
     },
     {
@@ -489,9 +660,12 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
       'category': 'karmic_debt',
       'title': 'Karmische Schuld 13 – Faulheit & Unausdauer',
       'keywords': <String>['Disziplin', 'Transformation', 'Beharrlichkeit'],
-      'short_text': 'Du trägst eine Seelenschuld aus mangelnder Anstrengung in früheren Zyklen. Jetzt: Disziplin ist dein Heiler.',
-      'deep_text': 'Die 13 ist die Energie der Transformation durch ehrliche Arbeit. Wenn diese Zahl in deinem Chart auftaucht, hat deine Seele gewählt, eine alte Neigung zu Vermeidung und Abkürzungen aufzulösen. Es wird sich oft anfühlen, als wärst du "mehr anstrengen müssen" als andere – das ist deine Heilung, nicht dein Unglück.',
-      'practice_text': 'Wähle EINE Sache, die du aufschiebst, und arbeite 30 Tage täglich eine Stunde daran – ohne Ausnahme.',
+      'short_text':
+          'Du trägst eine Seelenschuld aus mangelnder Anstrengung in früheren Zyklen. Jetzt: Disziplin ist dein Heiler.',
+      'deep_text':
+          'Die 13 ist die Energie der Transformation durch ehrliche Arbeit. Wenn diese Zahl in deinem Chart auftaucht, hat deine Seele gewählt, eine alte Neigung zu Vermeidung und Abkürzungen aufzulösen. Es wird sich oft anfühlen, als wärst du "mehr anstrengen müssen" als andere – das ist deine Heilung, nicht dein Unglück.',
+      'practice_text':
+          'Wähle EINE Sache, die du aufschiebst, und arbeite 30 Tage täglich eine Stunde daran – ohne Ausnahme.',
       'sort_order': 413,
     },
     {
@@ -499,9 +673,12 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
       'category': 'karmic_debt',
       'title': 'Karmische Schuld 14 – Exzess & Freiheitsmissbrauch',
       'keywords': <String>['Mäßigung', 'Bewusste Freiheit', 'Verantwortung'],
-      'short_text': 'Du trägst eine Seelenschuld aus übermäßigem Genuss in früheren Zyklen. Jetzt: maßvolle Freiheit ist dein Heiler.',
-      'deep_text': 'Die 14 erzählt von einer Seele, die in früheren Zyklen ihre Freiheit auf Kosten anderer genutzt hat – Sucht, Exzess, Untreue. In diesem Leben kommt sie in Situationen, die sie lehren, Freiheit mit Verantwortung zu verbinden.',
-      'practice_text': 'Wähle einen "Exzess", dem du dich oft hingibst, und praktiziere 40 Tage bewusste Mäßigung.',
+      'short_text':
+          'Du trägst eine Seelenschuld aus übermäßigem Genuss in früheren Zyklen. Jetzt: maßvolle Freiheit ist dein Heiler.',
+      'deep_text':
+          'Die 14 erzählt von einer Seele, die in früheren Zyklen ihre Freiheit auf Kosten anderer genutzt hat – Sucht, Exzess, Untreue. In diesem Leben kommt sie in Situationen, die sie lehren, Freiheit mit Verantwortung zu verbinden.',
+      'practice_text':
+          'Wähle einen "Exzess", dem du dich oft hingibst, und praktiziere 40 Tage bewusste Mäßigung.',
       'sort_order': 414,
     },
     {
@@ -509,9 +686,12 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
       'category': 'karmic_debt',
       'title': 'Karmische Schuld 16 – Ego & Liebesmissbrauch',
       'keywords': <String>['Demut', 'Neubau', 'Bedingungslose Liebe'],
-      'short_text': 'Du trägst eine Seelenschuld aus Egoismus oder Liebesmissbrauch. Jetzt: Demut und Neubau sind deine Heilung.',
-      'deep_text': 'Die 16 ist die Energie des Ego-Zusammenbruchs im Dienst der Seele. Menschen mit dieser Zahl erleben oft einen Sturz, eine Krise, eine Demütigung im ersten Lebensdrittel – nicht als Strafe, sondern als Reinigung. Der Turm muss fallen, damit das wahre Zuhause gebaut werden kann.',
-      'practice_text': 'Wenn der Sturz kommt: widerstehe nicht. Lerne durch ihn. Baue danach mit mehr Demut neu.',
+      'short_text':
+          'Du trägst eine Seelenschuld aus Egoismus oder Liebesmissbrauch. Jetzt: Demut und Neubau sind deine Heilung.',
+      'deep_text':
+          'Die 16 ist die Energie des Ego-Zusammenbruchs im Dienst der Seele. Menschen mit dieser Zahl erleben oft einen Sturz, eine Krise, eine Demütigung im ersten Lebensdrittel – nicht als Strafe, sondern als Reinigung. Der Turm muss fallen, damit das wahre Zuhause gebaut werden kann.',
+      'practice_text':
+          'Wenn der Sturz kommt: widerstehe nicht. Lerne durch ihn. Baue danach mit mehr Demut neu.',
       'sort_order': 416,
     },
     {
@@ -519,9 +699,12 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
       'category': 'karmic_debt',
       'title': 'Karmische Schuld 19 – Machtmissbrauch',
       'keywords': <String>['Dienende Macht', 'Verantwortung', 'Unabhängigkeit'],
-      'short_text': 'Du trägst eine Seelenschuld aus Machtmissbrauch oder Kontrolle über andere. Jetzt: dienende Macht ist dein Heiler.',
-      'deep_text': 'Die 19 erzählt von einer Seele, die in früheren Zyklen Macht für sich missbraucht hat. In diesem Leben kommt sie in Situationen, die sie zwingen, alleine zu stehen, nicht von anderen abhängig zu sein, aber auch andere nicht mehr zu kontrollieren.',
-      'practice_text': 'Frage dich monatlich: Wo versuche ich gerade, Kontrolle über das Leben eines anderen auszuüben – aus gut gemeinter Absicht? Lass los.',
+      'short_text':
+          'Du trägst eine Seelenschuld aus Machtmissbrauch oder Kontrolle über andere. Jetzt: dienende Macht ist dein Heiler.',
+      'deep_text':
+          'Die 19 erzählt von einer Seele, die in früheren Zyklen Macht für sich missbraucht hat. In diesem Leben kommt sie in Situationen, die sie zwingen, alleine zu stehen, nicht von anderen abhängig zu sein, aber auch andere nicht mehr zu kontrollieren.',
+      'practice_text':
+          'Frage dich monatlich: Wo versuche ich gerade, Kontrolle über das Leben eines anderen auszuüben – aus gut gemeinter Absicht? Lass los.',
       'sort_order': 419,
     },
   ],

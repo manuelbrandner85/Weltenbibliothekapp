@@ -158,9 +158,9 @@ class _SynastryChartScreenState extends State<SynastryChartScreen> {
                     (t) => setState(() => _timeA = t),
                     _placeA,
                     (p) => setState(() {
-                      _placeA = p;
-                      _offsetA = null;
-                    })),
+                          _placeA = p;
+                          _offsetA = null;
+                        })),
                 const SizedBox(height: 14),
                 _personBlock(
                     'Person B',
@@ -172,8 +172,8 @@ class _SynastryChartScreenState extends State<SynastryChartScreen> {
                     (t) => setState(() => _timeB = t),
                     _placeB,
                     (p) => setState(() {
-                      _placeB = p;
-                    })),
+                          _placeB = p;
+                        })),
                 const SizedBox(height: 18),
                 SizedBox(
                   width: double.infinity,

@@ -186,7 +186,8 @@ class _DreamPatternAnalysisScreenState
             'Antwort vorerst nicht verfügbar.';
         setState(() => _analysis = reply);
       } else {
-        setState(() => _error = 'Die Deutung ist gerade nicht erreichbar. Versuch es später noch einmal.');
+        setState(() => _error =
+            'Die Deutung ist gerade nicht erreichbar. Versuch es später noch einmal.');
       }
     } catch (e) {
       setState(() => _error = 'Das hat nicht geklappt: ${wbErrorText(e)}');

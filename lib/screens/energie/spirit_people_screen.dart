@@ -97,8 +97,7 @@ class _SpiritPeopleScreenState extends State<SpiritPeopleScreen> {
             Padding(
               padding: const EdgeInsets.only(bottom: 10),
               child: WBPressable(
-                onTap: () =>
-                    widget.pick ? Navigator.pop(context, p) : _edit(p),
+                onTap: () => widget.pick ? Navigator.pop(context, p) : _edit(p),
                 child: WBMaterialSurface(
                   WBMaterial.slatePanel,
                   child: Padding(
@@ -179,8 +178,8 @@ class _PersonFormState extends State<_PersonForm> {
     super.dispose();
   }
 
-  void _say(String text) => ScaffoldMessenger.of(context)
-      .showSnackBar(SnackBar(content: Text(text)));
+  void _say(String text) =>
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(text)));
 
   Future<void> _save() async {
     // Takes over a place that is still being typed.
@@ -207,7 +206,8 @@ class _PersonFormState extends State<_PersonForm> {
       if (mounted) Navigator.pop(context, p);
     } catch (e) {
       debugPrint('Meine Menschen: $e');
-      if (mounted) _say('Das Speichern hat nicht geklappt. Versuch es noch einmal.');
+      if (mounted)
+        _say('Das Speichern hat nicht geklappt. Versuch es noch einmal.');
     }
   }
 
@@ -216,7 +216,8 @@ class _PersonFormState extends State<_PersonForm> {
       context: context,
       builder: (ctx) => WBAlertDialog(
         title: Text('${widget.person!.firstName} löschen?'),
-        content: const Text('Die Geburtsdaten werden von diesem Gerät gelöscht.'),
+        content:
+            const Text('Die Geburtsdaten werden von diesem Gerät gelöscht.'),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx, false),

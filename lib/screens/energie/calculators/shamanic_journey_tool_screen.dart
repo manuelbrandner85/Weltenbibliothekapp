@@ -1284,7 +1284,8 @@ class _PowerAnimalEditorSheetState extends State<_PowerAnimalEditorSheet> {
           ...payload,
         });
       } else {
-        await SpiritStore.of('shamanic_power_animals').update(widget.existing!['id'] as String, payload);
+        await SpiritStore.of('shamanic_power_animals')
+            .update(widget.existing!['id'] as String, payload);
       }
       if (!mounted) return;
       Navigator.pop(context, true);

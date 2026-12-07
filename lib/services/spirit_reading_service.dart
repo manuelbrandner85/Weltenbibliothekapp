@@ -66,11 +66,11 @@ class SpiritReadingService {
   }) async {
     try {
       final res = await _store.insert({
-            'username': username,
-            'tool': tool,
-            'summary': summary,
-            'result': result,
-          });
+        'username': username,
+        'tool': tool,
+        'summary': summary,
+        'result': result,
+      });
       // Fire-and-forget XP-Award (10 XP pro Reading). Schoent das Konto
       // gegenueber Spam (1 Reading/Tool/Tag waere ideal, aber Idempotenz
       // braucht Datenbank-Logik. Hier nur einfacher Award.)

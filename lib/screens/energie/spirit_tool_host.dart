@@ -64,8 +64,8 @@ class _SpiritToolHostState extends State<SpiritToolHost> {
     }
   }
 
-  void _say(String text) => ScaffoldMessenger.of(context)
-      .showSnackBar(SnackBar(content: Text(text)));
+  void _say(String text) =>
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(text)));
 
   void _showHelp() {
     final info = kSpiritToolInfo[_title];
@@ -132,24 +132,25 @@ class _SpiritToolHostState extends State<SpiritToolHost> {
                       Padding(
                         padding: const EdgeInsets.only(bottom: 6),
                         child: SingleChildScrollView(
-                              scrollDirection: Axis.horizontal,
-                              child: Row(
-                                children: [
-                                  for (final t in _tools) ...[
-                                    _chip(
-                                      kSpiritToolInfo[t]?.tab ?? t,
-                                      selected: t == _title,
-                                      onTap: () => _select(t),
-                                    ),
-                                    const SizedBox(width: 8),
-                                  ],
-                                ],
-                              ),
+                          scrollDirection: Axis.horizontal,
+                          child: Row(
+                            children: [
+                              for (final t in _tools) ...[
+                                _chip(
+                                  kSpiritToolInfo[t]?.tab ?? t,
+                                  selected: t == _title,
+                                  onTap: () => _select(t),
+                                ),
+                                const SizedBox(width: 8),
+                              ],
+                            ],
+                          ),
                         ),
                       ),
                     Row(
                       children: [
-                        _action(Icons.bookmark_add_outlined, 'Merken', _remember),
+                        _action(
+                            Icons.bookmark_add_outlined, 'Merken', _remember),
                         _action(Icons.ios_share, 'Teilen', _share),
                         _action(Icons.help_outline, "So geht's", _showHelp),
                       ],

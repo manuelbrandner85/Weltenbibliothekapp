@@ -1332,7 +1332,6 @@ class _JournalTabState extends State<_JournalTab> {
   }
 
   Future<void> _openNewEntrySheet() async {
-
     final saved = await showModalBottomSheet<bool>(
       context: context,
       isScrollControlled: true,

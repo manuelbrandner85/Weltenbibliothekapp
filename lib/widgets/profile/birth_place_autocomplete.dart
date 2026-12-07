@@ -176,8 +176,7 @@ class _BirthPlaceAutocompleteState extends State<BirthPlaceAutocomplete>
       try {
         results = await _fallbackNominatimSearch(query);
       } catch (_) {
-        errorMsg =
-            'Suche aktuell nicht verfügbar. Du kannst auch frei tippen';
+        errorMsg = 'Suche aktuell nicht verfügbar. Du kannst auch frei tippen';
       }
     }
 
