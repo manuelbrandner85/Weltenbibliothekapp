@@ -18,4 +18,13 @@ for h in studio_small_09 brown_photostudio_02 kloppenheim_02 ; do
   [ -s "$h.hdr" ] || curl -sSfL -A "$UA" -o "$h.hdr" \
     "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/2k/${h}_2k.hdr"
 done
+# Surfaces of the Spirit still lifes: Poly Haven, CC0 (file names differ per
+# asset, so the links come from the public API)
+for t in dark_wood slate_floor_02 brown_leather rock_wall_10; do
+  for m in Diffuse nor_gl Rough; do
+    [ -s "${t}_$m.jpg" ] || curl -sSfL -A "$UA" -o "${t}_$m.jpg" "$(
+      curl -sSfL -A "$UA" "https://api.polyhaven.com/files/$t" |
+        python -c "import json,sys; print(json.load(sys.stdin)['$m']['2k']['jpg']['url'])")"
+  done
+done
 ls -la

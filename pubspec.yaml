@@ -163,6 +163,8 @@ flutter:
     - assets/icons/
     - assets/images/
     - assets/images/icons3d/  # Fotorealistische Blender-Icons statt Emoji (tools/blender/icons.py)
+    - assets/images/spirit/  # Fotos der Spirit-Werkzeuge (tools/blender/spirit_scenes.py)
+    - assets/images/materials/  # Echte Oberflaechen (tools/blender/ui_surfaces.py)
     - assets/images/tarot/  # Tarotkarten (tools/blender/tarot.py)
     - assets/images/avatars3d/  # Anruf-Avatare (tools/blender/avatar.py)
     - assets/sounds/  # ✅ PRODUCTION-READY: Real audio assets

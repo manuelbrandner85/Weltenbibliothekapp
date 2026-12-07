@@ -1,4 +1,3 @@
-import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import '../../widgets/restriction_gate.dart';
 import 'tools/cosmic_energy_tools.dart';
@@ -7,6 +6,9 @@ import '../../services/favorites_service.dart';
 import '../../services/recent_tools_service.dart';
 import 'package:flutter/foundation.dart' show kDebugMode, debugPrint;
 import '../../widgets/favorite_button.dart';
+import '../../widgets/wb/wb_material_surface.dart';
+import '../../widgets/wb/wb_remote_picture.dart';
+import 'spirit_tool_photos.dart';
 import '../../models/favorite.dart';
 import '../../models/energie_profile.dart';
 import 'calculators/numerology_calculator_screen.dart';
@@ -84,11 +86,9 @@ class SpiritTabModern extends StatefulWidget {
 }
 
 class _SpiritTabModernState extends State<SpiritTabModern>
-    with TickerProviderStateMixin {
+    with SingleTickerProviderStateMixin {
   // ── Animations ─────────────────────────────────────────────────────────
-  late AnimationController _auraCtrl;
   late AnimationController _entryCtrl;
-  late AnimationController _orbitCtrl;
   late Animation<double> _entryAnim;
 
   // ── Colors (identical to home dashboard) ───────────────────────────────
@@ -96,12 +96,6 @@ class _SpiritTabModernState extends State<SpiritTabModern>
   static const _card = Color(0xFF100B1E);
   static const _cardB = Color(0xFF150E25);
   static const _purple = Color(0xFFAB47BC);
-  static const _purpleD = Color(0xFF4A148C);
-  static const _purpleL = Color(0xFFCE93D8);
-  static const _gold = Color(0xFFFFD54F);
-  static const _teal = Color(0xFF26C6DA);
-  static const _pink = Color(0xFFEC407A);
-  static const _green = Color(0xFF66BB6A);
 
   // ── State ──────────────────────────────────────────────────────────────
   final _storage = StorageService();
@@ -118,18 +112,10 @@ class _SpiritTabModernState extends State<SpiritTabModern>
   @override
   void initState() {
     super.initState();
-    _auraCtrl = AnimationController(
-      vsync: this,
-      duration: const Duration(seconds: 3),
-    )..repeat(reverse: true);
     _entryCtrl = AnimationController(
       vsync: this,
       duration: const Duration(milliseconds: 900),
     );
-    _orbitCtrl = AnimationController(
-      vsync: this,
-      duration: const Duration(seconds: 12),
-    )..repeat();
     _entryAnim = CurvedAnimation(
       parent: _entryCtrl,
       curve: Curves.easeOutCubic,
@@ -148,9 +134,7 @@ class _SpiritTabModernState extends State<SpiritTabModern>
 
   @override
   void dispose() {
-    _auraCtrl.dispose();
     _entryCtrl.dispose();
-    _orbitCtrl.dispose();
     super.dispose();
   }
 
@@ -179,7 +163,7 @@ class _SpiritTabModernState extends State<SpiritTabModern>
         'icon': Icons.self_improvement_rounded,
         'iconEmoji': '🧘',
         'title': 'Tages-Mantra',
-        'subtitle': 'Taeglicher Weisheits-Impuls',
+        'subtitle': 'Täglicher Weisheits-Impuls',
         'color': const Color(0xFF9575CD),
         'category': 'meditation',
         'screen': const DailyMantraScreen(),
@@ -188,7 +172,7 @@ class _SpiritTabModernState extends State<SpiritTabModern>
         'icon': Icons.favorite_rounded,
         'iconEmoji': '💗',
         'title': 'Bio-Rhythmus',
-        'subtitle': 'Koerper, Seele & Geist-Zyklen',
+        'subtitle': 'Körper, Seele & Geist-Zyklen',
         'color': const Color(0xFFE91E63),
         'category': 'wissen',
         'screen': const BiorhythmScreen(),
@@ -256,7 +240,7 @@ class _SpiritTabModernState extends State<SpiritTabModern>
         'icon': Icons.spa,
         'iconEmoji': '🌈',
         'title': 'Chakren',
-        'subtitle': '7 Energiezentren - Uebersicht',
+        'subtitle': '7 Energiezentren im Überblick',
         'color': const Color(0xFFE91E63),
         'category': 'energie',
         'screen': const ChakraHubScreen(),
@@ -265,7 +249,7 @@ class _SpiritTabModernState extends State<SpiritTabModern>
         'icon': Icons.account_tree,
         'iconEmoji': '🌳',
         'title': 'Kabbala',
-        'subtitle': 'Lebensbaum-Analyse',
+        'subtitle': 'Lebensbaum & 22 Pfade',
         'color': const Color(0xFF00BCD4),
         'category': 'numerologie',
         'screen': const KabbalahCalculatorScreen(),
@@ -348,7 +332,7 @@ class _SpiritTabModernState extends State<SpiritTabModern>
         'icon': Icons.auto_awesome,
         'iconEmoji': '🔮',
         'title': 'Tarot',
-        'subtitle': 'Tägliche Kartenziehung',
+        'subtitle': 'Deine Tageskarte · 22 große Arkana',
         'color': const Color(0xFF4A148C),
         'category': 'orakel',
         'screen': const TarotDailyDrawScreen(),
@@ -370,7 +354,7 @@ class _SpiritTabModernState extends State<SpiritTabModern>
         'icon': Icons.diamond,
         'iconEmoji': '💎',
         'title': 'Kristalle',
-        'subtitle': '50+ Heilsteine',
+        'subtitle': '70 Heilsteine',
         'color': const Color(0xFF1976D2),
         'category': 'energie',
         'screen': const CrystalDatabaseScreen(),
@@ -458,7 +442,7 @@ class _SpiritTabModernState extends State<SpiritTabModern>
         'icon': Icons.record_voice_over,
         'iconEmoji': '🕉️',
         'title': 'Mantras',
-        'subtitle': '30+ Sanskrit-Mantras',
+        'subtitle': '32 Sanskrit-Mantras',
         'color': const Color(0xFFE65100),
         'category': 'meditation',
         'screen': const MantraLibraryScreen(),
@@ -468,7 +452,7 @@ class _SpiritTabModernState extends State<SpiritTabModern>
         'icon': Icons.menu_book_rounded,
         'iconEmoji': '🕉️',
         'title': 'Mantra-Guide',
-        'subtitle': 'Was, Wofuer, Wie · 12 Mantras · 21-Tage · Journal',
+        'subtitle': 'Was, Wofür, Wie · 12 Mantras · 21-Tage · Journal',
         'color': const Color(0xFF9C27B0),
         'category': 'meditation',
         'screen': const MantraGuideScreen(),
@@ -478,7 +462,7 @@ class _SpiritTabModernState extends State<SpiritTabModern>
         'icon': Icons.spa,
         'iconEmoji': '📿',
         'title': 'Mantra-Praxis',
-        'subtitle': 'Audio · 108-Mala-Zaehler (Fortgeschritten)',
+        'subtitle': 'Audio · 108-Mala-Zähler (Fortgeschritten)',
         'color': const Color(0xFFFFB300),
         'category': 'meditation',
         'screen': const MantraPracticeScreen(),
@@ -554,7 +538,7 @@ class _SpiritTabModernState extends State<SpiritTabModern>
         'icon': Icons.self_improvement,
         'iconEmoji': '🧘‍♀️',
         'title': 'Yoga Asanas',
-        'subtitle': '50+ Übungen',
+        'subtitle': '40 Übungen',
         'color': const Color(0xFF00695C),
         'category': 'meditation',
         'screen': const YogaAsanaGuideScreen(),
@@ -565,7 +549,7 @@ class _SpiritTabModernState extends State<SpiritTabModern>
         'icon': Icons.auto_awesome,
         'iconEmoji': '🌺',
         'title': 'Götter-Orakel',
-        'subtitle': '30+ Archetypen',
+        'subtitle': '30 Gottheiten',
         'color': const Color(0xFF6A1B9A),
         'category': 'orakel',
         'screen': const GoddessOracleScreen(),
@@ -748,7 +732,7 @@ class _SpiritTabModernState extends State<SpiritTabModern>
         'icon': Icons.self_improvement_rounded,
         'iconEmoji': 'ᚠ',
         'title': 'Galdr-Meditation',
-        'subtitle': '24 Runen-Gesaenge · Atem · 3/5/9 min',
+        'subtitle': '24 Runen-Gesänge · Atem · 3/5/9 min',
         'color': const Color(0xFFC9A84C),
         'category': 'meditation',
         'screen': const GaldrMeditationScreen(),
@@ -799,7 +783,7 @@ class _SpiritTabModernState extends State<SpiritTabModern>
         'icon': Icons.collections_bookmark_rounded,
         'iconEmoji': '📚',
         'title': 'Meine Kristalle',
-        'subtitle': 'Persoenliche Sammlung mit Stats',
+        'subtitle': 'Persönliche Sammlung mit Stats',
         'color': const Color(0xFFC9A84C),
         'category': 'energie',
         'screen': const MyCrystalsScreen(),
@@ -1000,7 +984,19 @@ class _SpiritTabModernState extends State<SpiritTabModern>
               ? _buildLoadingState()
               : _error != null
                   ? _buildErrorState()
-                  : RefreshIndicator(
+                  : Stack(
+                      fit: StackFit.expand,
+                      children: [
+                        const ExcludeSemantics(
+                          child: WBRemotePicture(
+                            'assets/images/materials/energie_page.webp',
+                            width: double.infinity,
+                            height: double.infinity,
+                            fit: BoxFit.cover,
+                            fallback: SizedBox.expand(),
+                          ),
+                        ),
+                        RefreshIndicator(
                       onRefresh: _loadProfile,
                       color: _purple,
                       backgroundColor: _cardB,
@@ -1020,58 +1016,58 @@ class _SpiritTabModernState extends State<SpiritTabModern>
                         ],
                       ),
                     ),
+                      ],
+                    ),
         ),
       ),
     );
   }
 
-  // ── HERO HEADER ────────────────────────────────────────────────────────
+  // ── KOPFBILD ───────────────────────────────────────────────────────────
+  static const _ink = Color(0xFFF3ECE0);
+  static const _inkSoft = Color(0xFFCFC6D6);
+
   Widget _buildHeroHeader() {
     return SliverToBoxAdapter(
       child: FadeTransition(
         opacity: _entryAnim,
         child: SizedBox(
-          height: 200,
+          height: 270,
           child: Stack(
+            fit: StackFit.expand,
             children: [
-              // Animated aura background
-              AnimatedBuilder(
-                animation: _orbitCtrl,
-                builder: (_, __) => CustomPaint(
-                  painter: _SpiritAuraPainter(
-                    orbitProgress: _orbitCtrl.value,
-                    auraProgress: _auraCtrl.value,
-                    color: _purple,
-                  ),
-                  child: const SizedBox.expand(),
+              ShaderMask(
+                shaderCallback: (r) => const LinearGradient(
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                  colors: [Colors.white, Colors.white, Colors.transparent],
+                  stops: [0, 0.62, 1],
+                ).createShader(r),
+                blendMode: BlendMode.dstIn,
+                child: const WBRemotePicture(
+                  'assets/images/spirit/header.webp',
+                  width: double.infinity,
+                  height: 270,
+                  fit: BoxFit.cover,
+                  fallback: SizedBox.expand(),
                 ),
               ),
-              // Fade to bg
-              Container(
-                decoration: BoxDecoration(
-                  gradient: LinearGradient(
-                    begin: Alignment.topCenter,
-                    end: Alignment.bottomCenter,
-                    colors: [Colors.transparent, _bg],
-                    stops: const [0.45, 1.0],
-                  ),
-                ),
-              ),
-              // Content
-              SafeArea(
+              Align(
+                alignment: Alignment.bottomCenter,
                 child: Padding(
-                  padding: const EdgeInsets.fromLTRB(20, 16, 20, 0),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
+                  padding: const EdgeInsets.fromLTRB(20, 0, 20, 18),
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.end,
                     children: [
-                      Row(
-                        crossAxisAlignment: CrossAxisAlignment.center,
-                        children: [
-                          _buildAuraOrb(),
-                          const SizedBox(width: 14),
-                          Expanded(child: _buildHeaderText()),
-                          _buildToolCount(),
-                        ],
+                      Expanded(child: _buildHeaderText()),
+                      const SizedBox(width: 12),
+                      Text(
+                        '${_allTools.length} Werkzeuge',
+                        style: const TextStyle(
+                          color: _inkSoft,
+                          fontSize: 13,
+                          shadows: _textShadow,
+                        ),
                       ),
                     ],
                   ),
@@ -1084,125 +1080,55 @@ class _SpiritTabModernState extends State<SpiritTabModern>
     );
   }
 
-  Widget _buildAuraOrb() {
-    return AnimatedBuilder(
-      animation: _auraCtrl,
-      builder: (_, __) => Container(
-        width: 54,
-        height: 54,
-        decoration: BoxDecoration(
-          shape: BoxShape.circle,
-          gradient: RadialGradient(
-            colors: [
-              _purple.withValues(alpha: 0.45 + _auraCtrl.value * 0.2),
-              _purpleD.withValues(alpha: 0.1),
-            ],
-          ),
-          border: Border.all(
-            color: _purpleL.withValues(alpha: 0.4 + _auraCtrl.value * 0.3),
-            width: 1.5,
-          ),
-          boxShadow: [
-            BoxShadow(
-              color: _purple.withValues(alpha: 0.25 + _auraCtrl.value * 0.2),
-              blurRadius: 18,
-              spreadRadius: 3,
-            ),
-          ],
-        ),
-        child: Center(
-          child: WBEmojiIcon(_profile?.avatarEmoji ?? '🔮', size: 24),
-        ),
-      ),
-    );
-  }
+  static const _textShadow = [
+    Shadow(color: Color(0xE6000000), blurRadius: 8, offset: Offset(0, 1)),
+  ];
 
   Widget _buildHeaderText() {
     final name = (_profile?.firstName.isNotEmpty == true)
         ? _profile!.firstName
         : _profile?.username ?? 'Suchende/r';
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
+    return Row(
       children: [
-        const Text(
-          '✨ Spirit Tools',
-          style: TextStyle(
-            color: Colors.white54,
-            fontSize: 12,
-            fontWeight: FontWeight.w500,
+        SizedBox.square(
+          dimension: 48,
+          child: WBMaterialSurface(
+            WBMaterial.slateChip,
+            child: Center(
+              child: WBEmojiIcon(_profile?.avatarEmoji ?? '🔮', size: 22),
+            ),
           ),
         ),
-        const SizedBox(height: 2),
-        Text(
-          name,
-          style: const TextStyle(
-            color: Colors.white,
-            fontSize: 20,
-            fontWeight: FontWeight.bold,
-            letterSpacing: -0.3,
-          ),
-          overflow: TextOverflow.ellipsis,
-        ),
-        const SizedBox(height: 3),
-        Row(
-          children: [
-            AnimatedBuilder(
-              animation: _auraCtrl,
-              builder: (_, __) => Container(
-                width: 6,
-                height: 6,
-                decoration: BoxDecoration(
-                  color: _purple.withValues(alpha: 0.5 + _auraCtrl.value * 0.5),
-                  shape: BoxShape.circle,
-                  boxShadow: [
-                    BoxShadow(
-                      color: _purple.withValues(alpha: 0.5),
-                      blurRadius: 4,
-                    ),
-                  ],
+        const SizedBox(width: 12),
+        Expanded(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const Text(
+                'Spirit',
+                style: TextStyle(
+                  color: _inkSoft,
+                  fontSize: 13,
+                  shadows: _textShadow,
                 ),
               ),
-            ),
-            const SizedBox(width: 6),
-            const Text(
-              'Welt der ENERGIE',
-              style: TextStyle(color: Colors.white38, fontSize: 11),
-            ),
-          ],
+              Text(
+                name,
+                style: const TextStyle(
+                  color: _ink,
+                  fontSize: 24,
+                  fontWeight: FontWeight.w600,
+                  letterSpacing: -0.3,
+                  shadows: _textShadow,
+                ),
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+              ),
+            ],
+          ),
         ),
       ],
-    );
-  }
-
-  Widget _buildToolCount() {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-      decoration: BoxDecoration(
-        color: Colors.white.withValues(alpha: 0.06),
-        borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: Colors.white.withValues(alpha: 0.1)),
-      ),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Text(
-            '${_allTools.length}',
-            style: const TextStyle(
-              color: _purpleL,
-              fontSize: 18,
-              fontWeight: FontWeight.bold,
-            ),
-          ),
-          const Text(
-            'Tools',
-            style: TextStyle(
-              color: Colors.white38,
-              fontSize: 9,
-              fontWeight: FontWeight.w500,
-            ),
-          ),
-        ],
-      ),
     );
   }
 
@@ -1218,8 +1144,8 @@ class _SpiritTabModernState extends State<SpiritTabModern>
             ),
             SizedBox(height: 20),
             Text(
-              'Lade Spirit-Tools…',
-              style: TextStyle(fontSize: 15, color: Colors.white54),
+              'Lade Spirit-Werkzeuge …',
+              style: TextStyle(fontSize: 15, color: _inkSoft),
             ),
           ],
         ),
@@ -1236,36 +1162,26 @@ class _SpiritTabModernState extends State<SpiritTabModern>
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Icon(
-                Icons.error_outline,
-                size: 56,
-                color: _pink.withValues(alpha: 0.7),
-              ),
+              const Icon(Icons.error_outline, size: 56, color: _inkSoft),
               const SizedBox(height: 16),
               Text(
                 _error!,
                 textAlign: TextAlign.center,
-                style: const TextStyle(fontSize: 14, color: Colors.white54),
+                style: const TextStyle(fontSize: 14, color: _inkSoft),
               ),
               const SizedBox(height: 20),
-              GestureDetector(
+              WBPressable(
                 onTap: _loadProfile,
-                child: Container(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 24,
-                    vertical: 12,
-                  ),
-                  decoration: BoxDecoration(
-                    gradient: const LinearGradient(
-                      colors: [Color(0xFF6A1B9A), _purple],
-                    ),
-                    borderRadius: BorderRadius.circular(14),
-                  ),
-                  child: const Text(
-                    'Erneut versuchen',
-                    style: TextStyle(
-                      color: Colors.white,
-                      fontWeight: FontWeight.bold,
+                child: const WBMaterialSurface(
+                  WBMaterial.amethystChip,
+                  child: Padding(
+                    padding: EdgeInsets.symmetric(horizontal: 26, vertical: 13),
+                    child: Text(
+                      'Erneut versuchen',
+                      style: TextStyle(
+                        color: _ink,
+                        fontWeight: FontWeight.w600,
+                      ),
                     ),
                   ),
                 ),
@@ -1279,133 +1195,68 @@ class _SpiritTabModernState extends State<SpiritTabModern>
 
   Widget _buildCategoryFilterSliver() {
     return SliverToBoxAdapter(
-      child: SlideTransition(
-        position: Tween<Offset>(
-          begin: const Offset(0, 0.3),
-          end: Offset.zero,
-        ).animate(_entryAnim),
-        child: FadeTransition(
-          opacity: _entryAnim,
-          child: Container(
-            padding: const EdgeInsets.fromLTRB(16, 4, 16, 12),
-            child: SingleChildScrollView(
-              scrollDirection: Axis.horizontal,
-              physics: const BouncingScrollPhysics(),
-              child: Row(
-                children: [
-                  for (final cat in const [
-                    ['all', '✨ Alle'],
-                    ['recent', '🕐 Zuletzt'],
-                    ['favorites', '⭐ Favoriten'],
-                    ['numerologie', '🔢 Numerologie'],
-                    ['astro', '🪐 Astrologie'],
-                    ['orakel', '🔮 Orakel'],
-                    ['energie', '💎 Energie'],
-                    ['meditation', '🧘 Meditation'],
-                    ['psyche', '🧠 Psyche'],
-                    ['gesundheit', '❤️ Gesundheit'],
-                    ['wissen', '📚 Wissen'],
-                  ])
-                    if (_getCategoryCount(cat[0]) > 0) ...[
-                      _buildCategoryChip(
-                        cat[0],
-                        cat[1],
-                        _chipColor(cat[0]),
-                        _getCategoryCount(cat[0]),
-                      ),
-                      const SizedBox(width: 10),
-                    ],
+      child: FadeTransition(
+        opacity: _entryAnim,
+        child: SingleChildScrollView(
+          scrollDirection: Axis.horizontal,
+          physics: const BouncingScrollPhysics(),
+          padding: const EdgeInsets.fromLTRB(16, 0, 16, 14),
+          child: Row(
+            children: [
+              for (final cat in const [
+                ['all', 'Alle'],
+                ['recent', 'Zuletzt'],
+                ['favorites', 'Favoriten'],
+                ['numerologie', 'Numerologie'],
+                ['astro', 'Astrologie'],
+                ['orakel', 'Orakel'],
+                ['energie', 'Energie'],
+                ['meditation', 'Meditation'],
+                ['psyche', 'Psyche'],
+                ['gesundheit', 'Gesundheit'],
+                ['wissen', 'Wissen'],
+              ])
+                if (_getCategoryCount(cat[0]) > 0) ...[
+                  _buildCategoryChip(
+                    cat[0],
+                    cat[1],
+                    _getCategoryCount(cat[0]),
+                  ),
+                  const SizedBox(width: 8),
                 ],
-              ),
-            ),
+            ],
           ),
         ),
       ),
     );
   }
 
-  Color _chipColor(String cat) => switch (cat) {
-        'all' => _purple,
-        'recent' => _teal,
-        'favorites' => _gold,
-        'numerologie' => _purple,
-        'astro' => const Color(0xFF1A237E),
-        'orakel' => _pink,
-        'energie' => _teal,
-        'meditation' => _green,
-        'psyche' => const Color(0xFF673AB7),
-        'gesundheit' => const Color(0xFFE53935),
-        'wissen' => _gold,
-        _ => _purple,
-      };
-
-  Widget _buildCategoryChip(
-    String category,
-    String label,
-    Color color,
-    int count,
-  ) {
+  Widget _buildCategoryChip(String category, String label, int count) {
     final isSelected = _selectedCategory == category;
-    return GestureDetector(
+    return WBPressable(
+      selected: isSelected,
       onTap: () => setState(() => _selectedCategory = category),
-      child: AnimatedContainer(
-        duration: const Duration(milliseconds: 200),
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
-        decoration: BoxDecoration(
-          gradient: isSelected
-              ? LinearGradient(
-                  colors: [
-                    color.withValues(alpha: 0.7),
-                    color.withValues(alpha: 0.3),
-                  ],
-                )
-              : null,
-          color: isSelected ? null : Colors.white.withValues(alpha: 0.05),
-          borderRadius: BorderRadius.circular(22),
-          border: Border.all(
-            color: isSelected ? color : Colors.white.withValues(alpha: 0.15),
-            width: isSelected ? 2 : 1,
-          ),
-          boxShadow: isSelected
-              ? [
-                  BoxShadow(
-                    color: color.withValues(alpha: 0.3),
-                    blurRadius: 12,
-                    offset: const Offset(0, 4),
-                  ),
-                ]
-              : null,
-        ),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Text(
-              label,
-              style: TextStyle(
-                color: Colors.white,
-                fontSize: 13,
-                fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
-              ),
-            ),
-            const SizedBox(width: 6),
-            Container(
-              padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
-              decoration: BoxDecoration(
-                color: isSelected
-                    ? Colors.white.withValues(alpha: 0.25)
-                    : Colors.white.withValues(alpha: 0.07),
-                borderRadius: BorderRadius.circular(10),
-              ),
-              child: Text(
-                '$count',
-                style: TextStyle(
-                  color: isSelected ? Colors.white : Colors.white54,
-                  fontSize: 10,
-                  fontWeight: FontWeight.bold,
+      child: WBMaterialSurface(
+        isSelected ? WBMaterial.amethystChip : WBMaterial.slateChip,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 12),
+          child: Text.rich(
+            TextSpan(
+              text: label,
+              children: [
+                TextSpan(
+                  text: '  $count',
+                  style: const TextStyle(color: _inkSoft, fontSize: 12),
                 ),
-              ),
+              ],
             ),
-          ],
+            style: TextStyle(
+              color: _ink,
+              fontSize: 14,
+              fontWeight: isSelected ? FontWeight.w600 : FontWeight.w400,
+              shadows: _textShadow,
+            ),
+          ),
         ),
       ),
     );
@@ -1423,71 +1274,26 @@ class _SpiritTabModernState extends State<SpiritTabModern>
 
     return SliverToBoxAdapter(
       child: Padding(
-        padding: const EdgeInsets.fromLTRB(16, 0, 16, 4),
-        child: AnimatedBuilder(
-          animation: _auraCtrl,
-          builder: (_, __) => Container(
-            padding: const EdgeInsets.all(18),
-            decoration: BoxDecoration(
-              gradient: LinearGradient(
-                begin: Alignment.topLeft,
-                end: Alignment.bottomRight,
-                colors: [
-                  _purpleD.withValues(alpha: 0.8),
-                  _purple.withValues(alpha: 0.3 + _auraCtrl.value * 0.1),
-                  _gold.withValues(alpha: 0.06),
-                ],
-              ),
-              borderRadius: BorderRadius.circular(20),
-              border: Border.all(
-                color: _purpleL.withValues(alpha: 0.2 + _auraCtrl.value * 0.1),
-              ),
-              boxShadow: [
-                BoxShadow(
-                  color: _purple.withValues(
-                    alpha: 0.12 + _auraCtrl.value * 0.08,
-                  ),
-                  blurRadius: 20,
-                  offset: const Offset(0, 6),
-                ),
-              ],
-            ),
-            child: Row(
+        padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
+        child: WBMaterialSurface(
+          WBMaterial.slatePanel,
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(20, 18, 20, 20),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                AnimatedBuilder(
-                  animation: _orbitCtrl,
-                  builder: (_, __) => Transform.rotate(
-                    angle: _orbitCtrl.value * math.pi * 2 * 0.08,
-                    child: Text(
-                      '💫',
-                      style: TextStyle(fontSize: 32 + _auraCtrl.value * 3),
-                    ),
-                  ),
+                const Text(
+                  'Tägliche Inspiration',
+                  style: TextStyle(color: Color(0xFFD9BE8C), fontSize: 13),
                 ),
-                const SizedBox(width: 14),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      const Text(
-                        'Tägliche Inspiration',
-                        style: TextStyle(
-                          color: Colors.white,
-                          fontSize: 13,
-                          fontWeight: FontWeight.bold,
-                        ),
-                      ),
-                      const SizedBox(height: 4),
-                      Text(
-                        quote,
-                        style: TextStyle(
-                          color: _purpleL.withValues(alpha: 0.85),
-                          fontSize: 11,
-                          fontStyle: FontStyle.italic,
-                          height: 1.4,
-                        ),
-                      ),
-                    ],
+                const SizedBox(height: 6),
+                Text(
+                  quote,
+                  style: const TextStyle(
+                    color: _ink,
+                    fontSize: 15,
+                    height: 1.45,
+                    shadows: _textShadow,
                   ),
                 ),
               ],
@@ -1503,11 +1309,11 @@ class _SpiritTabModernState extends State<SpiritTabModern>
     return SliverPadding(
       padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
       sliver: SliverGrid(
-        gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-          crossAxisCount: 2,
+        gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
+          maxCrossAxisExtent: 230,
           childAspectRatio: 0.82,
           crossAxisSpacing: 12,
-          mainAxisSpacing: 12,
+          mainAxisSpacing: 14,
         ),
         delegate: SliverChildBuilderDelegate(
           (context, index) => _buildToolCard(tools[index]),
@@ -1517,149 +1323,127 @@ class _SpiritTabModernState extends State<SpiritTabModern>
     );
   }
 
+  void _openTool(Map<String, dynamic> tool) {
+    _recordToolUsage(tool);
+    final screen = tool['screen'] as Widget?;
+    final builder = tool['screenBuilder'] as Widget Function()?;
+    if (screen != null) {
+      Navigator.push(context, MaterialPageRoute(builder: (_) => screen));
+    } else if (builder != null) {
+      Navigator.push(context, MaterialPageRoute(builder: (_) => builder()));
+    }
+  }
+
   Widget _buildToolCard(Map<String, dynamic> tool) {
-    final color = tool['color'] as Color;
-    return GestureDetector(
-      onTap: () {
-        _recordToolUsage(tool);
-        final screen = tool['screen'] as Widget?;
-        final builder = tool['screenBuilder'] as Widget Function()?;
-        if (screen != null) {
-          Navigator.push(context, MaterialPageRoute(builder: (_) => screen));
-        } else if (builder != null) {
-          Navigator.push(context, MaterialPageRoute(builder: (_) => builder()));
-        }
-      },
-      child: Container(
+    final title = tool['title'] as String;
+    final emoji = ColoredBox(
+      color: _card,
+      child: Align(
+        alignment: const Alignment(0, -0.4),
+        child: WBEmojiIcon(tool['iconEmoji'] as String, size: 56),
+      ),
+    );
+    final photo = spiritToolPhoto(title);
+    return WBPressable(
+      onTap: () => _openTool(tool),
+      child: DecoratedBox(
         decoration: BoxDecoration(
-          color: _card,
-          gradient: LinearGradient(
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-            colors: [color.withValues(alpha: 0.18), _card],
-          ),
-          borderRadius: BorderRadius.circular(22),
-          border: Border.all(color: color.withValues(alpha: 0.3)),
-          boxShadow: [
+          borderRadius: BorderRadius.circular(20),
+          boxShadow: const [
             BoxShadow(
-              color: color.withValues(alpha: 0.15),
-              blurRadius: 16,
-              offset: const Offset(0, 6),
+              color: Color(0xB3000000),
+              blurRadius: 14,
+              offset: Offset(0, 8),
             ),
           ],
         ),
-        child: ClipRRect(
-          borderRadius: BorderRadius.circular(22),
-          child: Stack(
+        child: LayoutBuilder(
+          builder: (_, box) => Stack(
+            fit: StackFit.expand,
             children: [
-              // Decorative circle (like home action tiles)
-              Positioned(
-                right: -18,
-                bottom: -18,
-                child: Container(
-                  width: 70,
-                  height: 70,
+              Padding(
+                padding: const EdgeInsets.all(1.5),
+                child: ClipRRect(
+                  borderRadius: BorderRadius.circular(19),
+                  child: photo == null
+                      ? emoji
+                      : WBRemotePicture(
+                          photo,
+                          width: box.maxWidth,
+                          height: box.maxHeight,
+                          fit: BoxFit.cover,
+                          fallback: emoji,
+                        ),
+                ),
+              ),
+              // Only as dark as the label needs.
+              Padding(
+                padding: const EdgeInsets.all(1.5),
+                child: DecoratedBox(
                   decoration: BoxDecoration(
-                    shape: BoxShape.circle,
-                    color: color.withValues(alpha: 0.08),
+                    borderRadius: BorderRadius.circular(19),
+                    gradient: const LinearGradient(
+                      begin: Alignment.topCenter,
+                      end: Alignment.bottomCenter,
+                      colors: [
+                        Color(0x00000000),
+                        Color(0xB80B0712),
+                        Color(0xE60B0712),
+                      ],
+                      stops: [0.48, 0.74, 1],
+                    ),
                   ),
                 ),
               ),
-              Padding(
-                padding: const EdgeInsets.all(14),
+              const IgnorePointer(
+                child: WBMaterialSurface(WBMaterial.brassFrame),
+              ),
+              Positioned(
+                left: 14,
+                right: 12,
+                bottom: 13,
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    // Top row: icon orb + favorite
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Container(
-                          width: 52,
-                          height: 52,
-                          decoration: BoxDecoration(
-                            shape: BoxShape.circle,
-                            gradient: RadialGradient(
-                              colors: [
-                                color.withValues(alpha: 0.45),
-                                color.withValues(alpha: 0.1),
-                              ],
-                            ),
-                            border: Border.all(
-                              color: color.withValues(alpha: 0.5),
-                              width: 1.5,
-                            ),
-                          ),
-                          child: Center(
-                            child: WBEmojiIcon(
-                              tool['iconEmoji'] as String,
-                              size: 24,
-                            ),
-                          ),
-                        ),
-                        FavoriteButton(
-                          itemId: 'spirit_tool_${tool['title']}',
-                          itemType: FavoriteType.narrative,
-                          itemTitle: tool['title'] as String,
-                          itemDescription: tool['subtitle'] as String?,
-                          size: 20,
-                          // E2: Favoriten-Filter + Counts live aktualisieren
-                          onChanged: (_) {
-                            if (mounted) setState(() {});
-                          },
-                        ),
-                      ],
-                    ),
-                    const Spacer(),
-                    // Title
                     Text(
-                      tool['title'] as String,
+                      title,
                       style: const TextStyle(
-                        color: Colors.white,
-                        fontSize: 15,
-                        fontWeight: FontWeight.bold,
+                        color: _ink,
+                        fontSize: 16,
+                        fontWeight: FontWeight.w600,
+                        shadows: _textShadow,
                       ),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                     ),
                     const SizedBox(height: 3),
-                    // Subtitle
                     Text(
                       tool['subtitle'] as String,
-                      style: TextStyle(
-                        color: Colors.white.withValues(alpha: 0.6),
-                        fontSize: 11,
+                      style: const TextStyle(
+                        color: _inkSoft,
+                        fontSize: 12,
+                        height: 1.3,
+                        shadows: _textShadow,
                       ),
-                      maxLines: 1,
+                      maxLines: 2,
                       overflow: TextOverflow.ellipsis,
                     ),
-                    const SizedBox(height: 10),
-                    // Open button (matching home tile style)
-                    Container(
-                      width: double.infinity,
-                      padding: const EdgeInsets.symmetric(vertical: 8),
-                      decoration: BoxDecoration(
-                        gradient: LinearGradient(
-                          colors: [
-                            color.withValues(alpha: 0.55),
-                            color.withValues(alpha: 0.25),
-                          ],
-                        ),
-                        borderRadius: BorderRadius.circular(12),
-                        border: Border.all(color: color.withValues(alpha: 0.5)),
-                      ),
-                      child: const Center(
-                        child: Text(
-                          'Öffnen',
-                          style: TextStyle(
-                            color: Colors.white,
-                            fontSize: 12,
-                            fontWeight: FontWeight.bold,
-                          ),
-                        ),
-                      ),
-                    ),
                   ],
+                ),
+              ),
+              Positioned(
+                top: 4,
+                right: 4,
+                child: FavoriteButton(
+                  itemId: 'spirit_tool_$title',
+                  itemType: FavoriteType.narrative,
+                  itemTitle: title,
+                  itemDescription: tool['subtitle'] as String?,
+                  size: 20,
+                  // E2: Favoriten-Filter + Counts live aktualisieren
+                  onChanged: (_) {
+                    if (mounted) setState(() {});
+                  },
                 ),
               ),
             ],
@@ -1668,52 +1452,4 @@ class _SpiritTabModernState extends State<SpiritTabModern>
       ),
     );
   }
-}
-
-// ═══════════════════════════════════════════════════════════════════════════
-// SPIRIT AURA PAINTER (simplified version of home dashboard painter)
-// ═══════════════════════════════════════════════════════════════════════════
-class _SpiritAuraPainter extends CustomPainter {
-  final double orbitProgress;
-  final double auraProgress;
-  final Color color;
-
-  _SpiritAuraPainter({
-    required this.orbitProgress,
-    required this.auraProgress,
-    required this.color,
-  });
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final cx = size.width * 0.5;
-    final cy = size.height * 0.45;
-
-    // Pulsing aura
-    for (int i = 3; i >= 0; i--) {
-      final radius = 60.0 + i * 28 + auraProgress * 14;
-      final alpha = (0.06 - i * 0.012) + auraProgress * 0.02;
-      canvas.drawCircle(
-        Offset(cx, cy),
-        radius,
-        Paint()..color = color.withValues(alpha: alpha.clamp(0.0, 1.0)),
-      );
-    }
-
-    // Orbiting particles
-    for (int i = 0; i < 5; i++) {
-      final angle = orbitProgress * math.pi * 2 + i * math.pi * 2 / 5;
-      final r = 80.0 + i * 6.0;
-      final px = cx + math.cos(angle) * r;
-      final py = cy + math.sin(angle) * r * 0.4;
-      canvas.drawCircle(
-        Offset(px, py),
-        2.5,
-        Paint()..color = color.withValues(alpha: 0.25 + auraProgress * 0.15),
-      );
-    }
-  }
-
-  @override
-  bool shouldRepaint(_SpiritAuraPainter old) => true;
 }
