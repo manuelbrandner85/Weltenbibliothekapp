@@ -173,6 +173,7 @@ flutter:
     - assets/backdrops/ # 🌌 Cinematische Welt-Hintergruende (immersive)
     - assets/worlds/  # Welten-Uebergaenge (tools/video/world_transitions.py)
     # ✅ WELTEN-ÜBERGANGSVIDEOS AKTIVIERT
+    - assets/videos/intro_library.mp4  # Intro-Film (tools/video/intro.py)
     - assets/videos/portal_ambient_loop.mp4  # Phase-1 cinematic ambient loop
     - assets/videos/world_materie_loop.mp4   # 🌌 Welt-Ambient-Loops
     - assets/videos/world_energie_loop.mp4

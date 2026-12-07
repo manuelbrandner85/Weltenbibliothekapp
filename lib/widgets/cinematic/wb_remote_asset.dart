@@ -82,6 +82,25 @@ class WBRemoteAsset {
         : VideoPlayerController.file(File(path));
   }
 
+  /// Like [video], but never waits for the network: null if the file is
+  /// neither bundled nor already in the disk cache.
+  static Future<VideoPlayerController?> videoIfOnDevice(
+      String assetPath) async {
+    try {
+      await rootBundle.load(assetPath);
+      return VideoPlayerController.asset(assetPath,
+          videoPlayerOptions: VideoPlayerOptions(mixWithOthers: true));
+    } catch (_) {
+      if (kIsWeb) return null;
+      final hit =
+          await DefaultCacheManager().getFileFromCache(urlFor(assetPath));
+      return hit == null
+          ? null
+          : VideoPlayerController.file(File(hit.file.path),
+              videoPlayerOptions: VideoPlayerOptions(mixWithOthers: true));
+    }
+  }
+
   /// Decodes [assetPath]. Not cached: the caller owns the image and must
   /// dispose it (large atlases would otherwise pile up in memory). The
   /// compressed bytes stay cached, so re-decoding is cheap.
