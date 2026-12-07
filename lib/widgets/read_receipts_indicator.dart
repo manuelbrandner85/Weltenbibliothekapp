@@ -92,7 +92,7 @@ class _ReadReceiptsIndicatorState extends State<ReadReceiptsIndicator> {
                       decoration: BoxDecoration(
                         color: widget.worldColor.withValues(alpha: 0.3),
                         border: Border.all(
-                          color: const Color(0xFF0A0A0F),
+                          color: const Color(0xFF0C0A09),
                           width: 1.5,
                         ),
                         shape: BoxShape.circle,
@@ -131,7 +131,7 @@ class _ReadReceiptsIndicatorState extends State<ReadReceiptsIndicator> {
     showDialog(
       context: context,
       builder: (context) => WBAlertDialog(
-        backgroundColor: const Color(0xFF1A1A2E),
+        backgroundColor: const Color(0xFF201B18),
         title: Text(
           'Gelesen von ${_receipts.length} ${_receipts.length == 1 ? 'Person' : 'Personen'}',
           style: const TextStyle(color: Colors.white),

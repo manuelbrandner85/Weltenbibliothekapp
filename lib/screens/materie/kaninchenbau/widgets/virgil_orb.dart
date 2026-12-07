@@ -95,7 +95,7 @@ class _VirgilOrbState extends State<VirgilOrb> with TickerProviderStateMixin {
           colors: [
             KbDesign.neonRedSoft.withValues(alpha: 0.95 * pulse),
             KbDesign.neonRed.withValues(alpha: 0.85 * pulse),
-            const Color(0xFF300012).withValues(alpha: 0.95),
+            const Color(0xFF141618).withValues(alpha: 0.95),
           ],
           stops: const [0.0, 0.55, 1.0],
         ),

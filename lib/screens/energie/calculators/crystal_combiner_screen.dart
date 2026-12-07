@@ -108,7 +108,7 @@ class _CrystalCombinerScreenState extends State<CrystalCombinerScreen> {
   Widget build(BuildContext context) {
     return WBScaffold(
       world: WBWorld.energie,
-      backgroundColor: const Color(0xFF06040F),
+      backgroundColor: const Color(0xFF070608),
       extendBodyBehindAppBar: true,
       appBar: const WBGlassAppBar(
         title: 'Kristall-Kombi',
@@ -148,7 +148,7 @@ class _CrystalCombinerScreenState extends State<CrystalCombinerScreen> {
         Expanded(child: _slot(_a, 'A', () => setState(() => _a = null))),
         const Padding(
           padding: EdgeInsets.symmetric(horizontal: 8),
-          child: Icon(Icons.add_rounded, color: _accent, size: 24),
+          child: Icon(Icons.add_rounded, color: const Color(0xFFC47DD0), size: 24),
         ),
         Expanded(child: _slot(_b, 'B', () => setState(() => _b = null))),
       ],
@@ -210,7 +210,7 @@ class _CrystalCombinerScreenState extends State<CrystalCombinerScreen> {
                             fontWeight: FontWeight.w800)),
                     Text(c.chakra ?? '',
                         style: TextStyle(
-                            color: c.displayColor,
+                            color: wbReadable(c.displayColor),
                             fontSize: 10,
                             fontWeight: FontWeight.w600)),
                   ],
@@ -382,7 +382,7 @@ class _CrystalCombinerScreenState extends State<CrystalCombinerScreen> {
                             .where((e) => e != null)
                             .join(' · '),
                         style: TextStyle(
-                            color: c.displayColor.withValues(alpha: 0.9),
+                            color: wbReadable(c.displayColor).withValues(alpha: 0.9),
                             fontSize: 10.5),
                       ),
                     ],

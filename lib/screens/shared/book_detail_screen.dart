@@ -33,7 +33,7 @@ class BookDetailScreen extends StatelessWidget {
     final id = (book['id'] as String?) ?? title;
 
     return WBScaffold(
-      backgroundColor: const Color(0xFF1A0F00),
+      backgroundColor: const Color(0xFF13100E),
       body: CustomScrollView(
         slivers: [
           SliverAppBar(
@@ -80,7 +80,7 @@ class BookDetailScreen extends StatelessWidget {
                       colors: [
                         _coverColor,
                         _coverColor.withValues(alpha: 0.7),
-                        const Color(0xFF1A0F00),
+                        const Color(0xFF13100E),
                       ],
                     ),
                   ),
@@ -228,7 +228,7 @@ class BookDetailScreen extends StatelessWidget {
                       },
                       style: ElevatedButton.styleFrom(
                         backgroundColor: const Color(0xFFC9A84C),
-                        foregroundColor: const Color(0xFF1A0F00),
+                        foregroundColor: const Color(0xFF13100E),
                         padding: const EdgeInsets.symmetric(vertical: 14),
                         shape: WBSlabShape(
                           borderRadius: BorderRadius.circular(12),

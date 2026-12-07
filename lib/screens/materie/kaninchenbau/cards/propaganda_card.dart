@@ -33,7 +33,7 @@ class PropagandaCard extends StatelessWidget {
         children: [
           Row(
             children: [
-              const Icon(Icons.psychology, color: _accent, size: 18),
+              const Icon(Icons.psychology, color: Color(0xFFBF73CC), size: 18),
               const SizedBox(width: 8),
               const Text(
                 'PROPAGANDA-LINSEN',
@@ -55,7 +55,7 @@ class PropagandaCard extends StatelessWidget {
                 child: const Text(
                   'KI',
                   style: TextStyle(
-                    color: _accent,
+                    color: const Color(0xFFBF73CC),
                     fontSize: 9,
                     fontWeight: FontWeight.w900,
                     letterSpacing: 1.2,
@@ -166,7 +166,7 @@ class PropagandaCard extends StatelessWidget {
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Icon(s.icon, color: _accent, size: 16),
+                Icon(s.icon, color: const Color(0xFFBF73CC), size: 16),
                 const SizedBox(width: 8),
                 Expanded(
                   child: Column(
@@ -175,7 +175,7 @@ class PropagandaCard extends StatelessWidget {
                       Text(
                         s.label,
                         style: const TextStyle(
-                          color: _accent,
+                          color: Color(0xFFBF73CC),
                           fontSize: 10,
                           letterSpacing: 1.5,
                           fontWeight: FontWeight.w800,

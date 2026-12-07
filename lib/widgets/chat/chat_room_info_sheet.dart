@@ -35,7 +35,7 @@ class ChatRoomInfoSheet extends StatelessWidget {
   }) {
     return showModalBottomSheet<void>(
       context: context,
-      backgroundColor: const Color(0xFF1A1A2E),
+      backgroundColor: const Color(0xFF201B18),
       shape: const WBSlabShape(
         borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
       ),

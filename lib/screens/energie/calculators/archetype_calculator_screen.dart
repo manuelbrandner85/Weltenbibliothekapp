@@ -133,7 +133,7 @@ class _ArchetypeCalculatorScreenState extends State<ArchetypeCalculatorScreen>
   Widget build(BuildContext context) {
     return WBScaffold(
       world: WBWorld.energie,
-      backgroundColor: const Color(0xFF06040F),
+      backgroundColor: const Color(0xFF070608),
       extendBodyBehindAppBar: true,
       appBar: WBGlassAppBar(
         world: WBWorld.energie,
@@ -234,7 +234,7 @@ class _ArchetypeCalculatorScreenState extends State<ArchetypeCalculatorScreen>
                 end: Alignment.bottomCenter,
                 colors: [
                   primaryColor.withValues(alpha: 0.25),
-                  const Color(0xFF06040F).withValues(alpha: 0.0),
+                  const Color(0xFF070608).withValues(alpha: 0.0),
                 ],
               ),
             ),

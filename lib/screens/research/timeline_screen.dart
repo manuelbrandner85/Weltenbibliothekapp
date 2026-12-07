@@ -19,7 +19,7 @@ class ResearchTimelineScreen extends StatefulWidget {
 
 class _ResearchTimelineScreenState extends State<ResearchTimelineScreen> {
   static const _bg = Color(0xFF0A0A0A);
-  static const _surface = Color(0xFF1A0000);
+  static const _surface = Color(0xFF0D0B0A);
   static const _accent = Color(0xFFE53935);
   static const _pageSize = 50;
 
@@ -130,7 +130,7 @@ class _ResearchTimelineScreenState extends State<ResearchTimelineScreen> {
                 title: const Text(
                   'RESEARCH-TIMELINE',
                   style: TextStyle(
-                    color: _accent,
+                    color: const Color(0xFFEB6965),
                     fontSize: 16,
                     fontWeight: FontWeight.bold,
                     letterSpacing: 2.5,
@@ -200,7 +200,7 @@ class _ResearchTimelineScreenState extends State<ResearchTimelineScreen> {
           hintText: 'Events durchsuchen ...',
           hintStyle: TextStyle(
               color: Colors.white.withValues(alpha: 0.4), fontSize: 13),
-          prefixIcon: const Icon(Icons.search, color: _accent, size: 20),
+          prefixIcon: const Icon(Icons.search, color: Color(0xFFEB6965), size: 20),
           suffixIcon: _searchCtrl.text.isEmpty
               ? null
               : IconButton(
@@ -213,7 +213,7 @@ class _ResearchTimelineScreenState extends State<ResearchTimelineScreen> {
                   },
                 ),
           filled: true,
-          fillColor: _surface,
+          fillColor: const Color(0x66000000),
           contentPadding:
               const EdgeInsets.symmetric(horizontal: 12, vertical: 0),
           enabledBorder: WBInsetBorder(
@@ -438,7 +438,7 @@ class _SuggestEventForm extends StatefulWidget {
 
 class _SuggestEventFormState extends State<_SuggestEventForm> {
   static const _accent = Color(0xFFE53935);
-  static const _surface = Color(0xFF1A0000);
+  static const _surface = Color(0xFF0D0B0A);
 
   final _titleCtrl = TextEditingController();
   final _dateDisplayCtrl = TextEditingController();
@@ -533,7 +533,7 @@ class _SuggestEventFormState extends State<_SuggestEventForm> {
           const Text(
             'Event vorschlagen',
             style: TextStyle(
-                color: _accent, fontSize: 18, fontWeight: FontWeight.bold),
+                color: const Color(0xFFEB6965), fontSize: 18, fontWeight: FontWeight.bold),
           ),
           const SizedBox(height: 12),
           _field(_titleCtrl, 'Titel *'),
@@ -552,7 +552,7 @@ class _SuggestEventFormState extends State<_SuggestEventForm> {
               ),
               child: Row(
                 children: [
-                  const Icon(Icons.calendar_today, color: _accent, size: 16),
+                  const Icon(Icons.calendar_today, color: Color(0xFFEB6965), size: 16),
                   const SizedBox(width: 10),
                   Text(
                     _dateSort.toIso8601String().substring(0, 10),
@@ -621,7 +621,7 @@ class _SuggestEventFormState extends State<_SuggestEventForm> {
         hintStyle:
             TextStyle(color: Colors.white.withValues(alpha: 0.4), fontSize: 12),
         filled: true,
-        fillColor: _surface,
+        fillColor: const Color(0x66000000),
         contentPadding:
             const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
         enabledBorder: WBInsetBorder(

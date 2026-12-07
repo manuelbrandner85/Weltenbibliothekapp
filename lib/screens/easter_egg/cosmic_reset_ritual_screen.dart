@@ -5,8 +5,8 @@
 // 2. Was wünschst du dir stattdessen? (Wunsch-Eingabe)
 // 3. Loslass-Atmung + 3-Sekunden-Hold-Button → Reset
 
-import 'dart:math' as math;
 
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -27,7 +27,7 @@ class CosmicResetRitualScreen extends StatefulWidget {
 
 class _CosmicResetRitualScreenState extends State<CosmicResetRitualScreen>
     with TickerProviderStateMixin {
-  static const Color _bgDark = Color(0xFF0A0205);
+  static const Color _bgDark = Color(0xFF050504);
 
   /// Theme-aware background. Light-Mode liefert helle `context.wb.bgVoid`,
   /// Dark-Mode behält den Original-Ton.
@@ -45,7 +45,6 @@ class _CosmicResetRitualScreenState extends State<CosmicResetRitualScreen>
   bool _holding = false;
   double _holdProgress = 0.0;
   late final AnimationController _holdAnimCtrl;
-  late final AnimationController _ambientCtrl;
   late final AnimationController _glowCtrl;
 
   @override
@@ -57,9 +56,6 @@ class _CosmicResetRitualScreenState extends State<CosmicResetRitualScreen>
             setState(() => _holdProgress = _holdAnimCtrl.value);
             if (_holdAnimCtrl.isCompleted) _performReset();
           });
-    _ambientCtrl =
-        AnimationController(vsync: this, duration: const Duration(seconds: 14))
-          ..repeat();
     _glowCtrl =
         AnimationController(vsync: this, duration: const Duration(seconds: 5))
           ..repeat(reverse: true);
@@ -70,7 +66,6 @@ class _CosmicResetRitualScreenState extends State<CosmicResetRitualScreen>
     _releaseCtrl.dispose();
     _wishCtrl.dispose();
     _holdAnimCtrl.dispose();
-    _ambientCtrl.dispose();
     _glowCtrl.dispose();
     super.dispose();
   }
@@ -107,7 +102,7 @@ class _CosmicResetRitualScreenState extends State<CosmicResetRitualScreen>
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    return WBScaffold(
       backgroundColor: _bg(context),
       extendBodyBehindAppBar: true,
       appBar: WBGlassAppBar(
@@ -125,20 +120,11 @@ class _CosmicResetRitualScreenState extends State<CosmicResetRitualScreen>
       ),
       body: Stack(fit: StackFit.expand, children: [
         Container(
-          decoration: const BoxDecoration(
+          decoration: const WBBoxDecoration(
             gradient: RadialGradient(
               center: Alignment.center,
               radius: 1.6,
               colors: [Color(0x66B71C1C), Color(0x33420C0C), _bgDark],
-            ),
-          ),
-        ),
-        IgnorePointer(
-          child: AnimatedBuilder(
-            animation: _ambientCtrl,
-            builder: (_, __) => CustomPaint(
-              painter: _ResetOrbsPainter(_ambientCtrl.value),
-              size: Size.infinite,
             ),
           ),
         ),
@@ -217,13 +203,13 @@ class _CosmicResetRitualScreenState extends State<CosmicResetRitualScreen>
         const SizedBox(height: 24),
         Container(
           padding: const EdgeInsets.all(14),
-          decoration: BoxDecoration(
+          decoration: WBBoxDecoration(
             color: _primary.withValues(alpha: 0.08),
             borderRadius: BorderRadius.circular(12),
             border: Border.all(color: _primary.withValues(alpha: 0.3)),
           ),
           child: const Row(children: [
-            Icon(Icons.warning_amber_rounded, color: _primary, size: 18),
+            Icon(Icons.warning_amber_rounded, color: const Color(0xFFEB6965), size: 18),
             SizedBox(width: 8),
             Expanded(
               child: Text(
@@ -465,39 +451,3 @@ class _CosmicResetRitualScreenState extends State<CosmicResetRitualScreen>
   }
 }
 
-class _ResetOrbsPainter extends CustomPainter {
-  final double t;
-  _ResetOrbsPainter(this.t);
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    _draw(
-        canvas,
-        Offset(size.width * 0.2,
-            size.height * (0.3 + math.sin(t * 2 * math.pi) * 0.05)),
-        110,
-        const Color(0xFFE53935));
-    _draw(
-        canvas,
-        Offset(size.width * 0.85,
-            size.height * (0.55 + math.cos(t * 2 * math.pi) * 0.04)),
-        100,
-        const Color(0xFFFFB300));
-    _draw(
-        canvas,
-        Offset(size.width * 0.5,
-            size.height * (0.92 + math.sin(t * math.pi) * 0.03)),
-        75,
-        const Color(0xFFFFD54F));
-  }
-
-  void _draw(Canvas canvas, Offset c, double r, Color color) {
-    final p = Paint()
-      ..color = color.withValues(alpha: 0.10)
-      ..maskFilter = MaskFilter.blur(BlurStyle.normal, r * 0.5);
-    canvas.drawCircle(c, r, p);
-  }
-
-  @override
-  bool shouldRepaint(_ResetOrbsPainter old) => old.t != t;
-}

@@ -69,7 +69,7 @@ class _AuditReportsWrapperState extends State<_AuditReportsWrapper>
   Widget build(BuildContext context) {
     return Column(children: [
       Container(
-        color: const Color(0xFF0D0D1A),
+        color: const Color(0xFF100E0C),
         child: TabBar(
           controller: _ctrl,
           indicatorColor: widget.accent,
@@ -355,7 +355,7 @@ class _ReportsInboxTabState extends State<_ReportsInboxTab> {
     final confirmed = await showDialog<bool>(
           context: context,
           builder: (ctx) => WBAlertDialog(
-            backgroundColor: const Color(0xFF12121E),
+            backgroundColor: const Color(0xFF161311),
             title: const Text('Meldungen leeren',
                 style: TextStyle(color: Colors.white)),
             content: Text(
@@ -394,7 +394,7 @@ class _ReportsInboxTabState extends State<_ReportsInboxTab> {
     final noteCtrl = TextEditingController();
     await showModalBottomSheet(
       context: context,
-      backgroundColor: const Color(0xFF0A0A18),
+      backgroundColor: const Color(0xFF0D0B0A),
       isScrollControlled: true,
       shape: const WBSlabShape(
         borderRadius: BorderRadius.vertical(top: Radius.circular(22)),
@@ -737,7 +737,7 @@ class _ReportsInboxTabState extends State<_ReportsInboxTab> {
     return Column(children: [
       // Filter-Leiste
       Container(
-        color: const Color(0xFF0D0D1A),
+        color: const Color(0xFF100E0C),
         padding: const EdgeInsets.fromLTRB(12, 10, 12, 10),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -897,7 +897,7 @@ class _ReportsInboxTabState extends State<_ReportsInboxTab> {
                                   child: Container(
                                     padding: const EdgeInsets.all(12),
                                     decoration: WBBoxDecoration(
-                                      color: const Color(0xFF12121E),
+                                      color: const Color(0xFF161311),
                                       borderRadius: BorderRadius.circular(12),
                                       border: Border.all(color: Colors.white12),
                                     ),
@@ -1163,7 +1163,7 @@ class _AuditLogTabState extends State<_AuditLogTab> {
     if (mounted) {
       ScaffoldMessenger.of(context).showSnackBar(SnackBar(
         content: Text('📋 ${rows.length} Eintraege als CSV kopiert'),
-        backgroundColor: const Color(0xFF1A1A2E),
+        backgroundColor: const Color(0xFF201B18),
       ));
     }
   }
@@ -1177,7 +1177,7 @@ class _AuditLogTabState extends State<_AuditLogTab> {
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (ctx) => WBAlertDialog(
-        backgroundColor: const Color(0xFF12121E),
+        backgroundColor: const Color(0xFF161311),
         shape: WBSlabShape(borderRadius: BorderRadius.circular(16)),
         title: const Text('Aktion rueckgaengig?',
             style: TextStyle(color: Colors.white)),
@@ -1240,7 +1240,7 @@ class _AuditLogTabState extends State<_AuditLogTab> {
     final confirmed = await showDialog<bool>(
           context: context,
           builder: (ctx) => WBAlertDialog(
-            backgroundColor: const Color(0xFF12121E),
+            backgroundColor: const Color(0xFF161311),
             title: const Text('Audit-Log leeren',
                 style: TextStyle(color: Colors.white)),
             content: const Text(
@@ -1461,7 +1461,7 @@ class _AuditLogTabState extends State<_AuditLogTab> {
                     selected: _filterAction == c.$1,
                     onSelected: (_) => setState(() => _filterAction = c.$1),
                     selectedColor: widget.accentBright,
-                    backgroundColor: const Color(0xFF1A1A26),
+                    backgroundColor: const Color(0xFF1F1B17),
                     labelStyle: TextStyle(
                       color:
                           _filterAction == c.$1 ? Colors.black : Colors.white70,

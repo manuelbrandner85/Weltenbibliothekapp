@@ -138,7 +138,7 @@ class _ChatModerationTabState extends State<_ChatModerationTab> {
     if (!mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(SnackBar(
       content: Text(msg),
-      backgroundColor: color ?? const Color(0xFF1A1A2E),
+      backgroundColor: color ?? const Color(0xFF201B18),
       duration: const Duration(seconds: 3),
     ));
   }
@@ -156,7 +156,7 @@ class _ChatModerationTabState extends State<_ChatModerationTab> {
     final confirmed = await showDialog<bool>(
           context: context,
           builder: (_) => WBAlertDialog(
-            backgroundColor: const Color(0xFF1A1A2E),
+            backgroundColor: const Color(0xFF201B18),
             shape: WBSlabShape(borderRadius: BorderRadius.circular(20)),
             title: const Text('🗑️ Nachricht löschen',
                 style: TextStyle(
@@ -242,7 +242,7 @@ class _ChatModerationTabState extends State<_ChatModerationTab> {
     final confirmed = await showDialog<bool>(
           context: context,
           builder: (_) => WBAlertDialog(
-            backgroundColor: const Color(0xFF1A1A2E),
+            backgroundColor: const Color(0xFF201B18),
             shape: WBSlabShape(borderRadius: BorderRadius.circular(20)),
             title: const Text('🚫 Sender sperren',
                 style: TextStyle(
@@ -317,7 +317,7 @@ class _ChatModerationTabState extends State<_ChatModerationTab> {
     return Column(children: [
       // ── Header mit Auto-Refresh Toggle ───────────────────────────
       Container(
-        color: const Color(0xFF0D0D1A),
+        color: const Color(0xFF100E0C),
         padding: const EdgeInsets.fromLTRB(12, 10, 12, 0),
         child: Row(children: [
           Icon(Icons.chat_bubble_rounded, color: widget.accent, size: 16),
@@ -377,7 +377,7 @@ class _ChatModerationTabState extends State<_ChatModerationTab> {
 
       // ── Raum-Auswahl ─────────────────────────────────────────────
       Container(
-        color: const Color(0xFF0D0D1A),
+        color: const Color(0xFF100E0C),
         height: 50,
         child: ListView.builder(
           scrollDirection: Axis.horizontal,

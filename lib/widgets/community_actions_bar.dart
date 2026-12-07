@@ -62,7 +62,7 @@ class _CommunityActionsBarState extends State<CommunityActionsBar> {
   Future<void> _openComments() async {
     await showModalBottomSheet<void>(
       context: context,
-      backgroundColor: const Color(0xFF12121E),
+      backgroundColor: const Color(0xFF161311),
       isScrollControlled: true,
       shape: const WBSlabShape(
         borderRadius: BorderRadius.vertical(top: Radius.circular(20)),

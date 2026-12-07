@@ -16,8 +16,8 @@ class PendulumOracleScreen extends StatefulWidget {
 
 class _PendulumOracleScreenState extends State<PendulumOracleScreen>
     with SingleTickerProviderStateMixin {
-  static const _bg = Color(0xFF0B0614);
-  static const _surface = Color(0xFF160C24);
+  static const _bg = Color(0xFF0A080B);
+  static const _surface = Color(0xFF131015);
   static const _gold = Color(0xFFC9A84C);
   static const _purple = Color(0xFF8E5BD0);
 
@@ -110,6 +110,7 @@ class _PendulumOracleScreenState extends State<PendulumOracleScreen>
       world: WBWorld.energie,
       backgroundColor: _bg,
       appBar: AppBar(
+flexibleSpace: const WBAppBarWall(world: WBWorld.energie),
         backgroundColor: Colors.transparent,
         elevation: 0,
         iconTheme: const IconThemeData(color: _gold),
@@ -139,7 +140,7 @@ class _PendulumOracleScreenState extends State<PendulumOracleScreen>
                   hintStyle:
                       TextStyle(color: Colors.white.withValues(alpha: 0.4)),
                   filled: true,
-                  fillColor: _surface,
+                  fillColor: const Color(0x66000000),
                   border: WBInsetBorder(
                     borderRadius: BorderRadius.circular(12),
                     borderSide:
@@ -160,20 +161,12 @@ class _PendulumOracleScreenState extends State<PendulumOracleScreen>
               // Pendel-Visualisierung
               SizedBox(
                 height: 260,
-                child: Center(
-                  child: Transform.rotate(
-                    angle: _axis,
-                    child: Transform.rotate(
-                      angle: swingAngle,
-                      alignment: Alignment.topCenter,
-                      child: CustomPaint(
-                        size: const Size(60, 230),
-                        painter: _PendulumPainter(
-                          color: _running ? _gold : _purple,
-                          glow: _running,
-                        ),
-                      ),
-                    ),
+                child: CustomPaint(
+                  size: Size.infinite,
+                  painter: _PendulumPainter(
+                    // Sideways part and part towards the viewer.
+                    side: math.sin(swingAngle) * math.sin(_axis),
+                    depth: math.sin(swingAngle) * math.cos(_axis),
                   ),
                 ),
               ),
@@ -278,53 +271,104 @@ class _PendulumOracleScreenState extends State<PendulumOracleScreen>
   }
 }
 
+/// A brass plumb bob on a chain. It always hangs; a swing towards the viewer
+/// makes it larger and lower, a swing away smaller and higher.
 class _PendulumPainter extends CustomPainter {
-  final Color color;
-  final bool glow;
-  _PendulumPainter({required this.color, required this.glow});
+  _PendulumPainter({required this.side, required this.depth});
+
+  final double side;
+  final double depth;
 
   @override
   void paint(Canvas canvas, Size size) {
-    final cx = size.width / 2;
-    final stringPaint = Paint()
-      ..color = color.withValues(alpha: 0.6)
-      ..strokeWidth = 1.5;
-    // Faden vom oberen Pivot zum Bob.
-    final bobCenter = Offset(cx, size.height - 22);
-    canvas.drawLine(Offset(cx, 0), bobCenter, stringPaint);
+    final top = Offset(size.width / 2, 4);
+    const length = 170.0;
+    final zoom = 1 + depth * 0.35;
+    final down = math.sqrt(math.max(0, 1 - side * side - depth * depth));
+    final end =
+        top + Offset(side * length * zoom, length * down * (1 + depth * 0.22));
+    final dir = (end - top) / (end - top).distance;
 
-    // Pivot-Punkt.
-    canvas.drawCircle(
-        Offset(cx, 0), 4, Paint()..color = color.withValues(alpha: 0.8));
+    // Contact shadow on the wall behind.
+    canvas.drawOval(
+      Rect.fromCenter(
+          center: end + Offset(12, 34 * zoom), width: 34, height: 60),
+      Paint()
+        ..color = const Color(0x66000000)
+        ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 12),
+    );
 
-    if (glow) {
-      canvas.drawCircle(
-        bobCenter,
-        26,
-        Paint()
-          ..color = color.withValues(alpha: 0.18)
-          ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 8),
-      );
+    // Chain
+    final link = Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 1.2
+      ..color = const Color(0xFFB08D4F);
+    final span = (end - top).distance;
+    canvas
+      ..save()
+      ..translate(top.dx, top.dy)
+      ..rotate(math.atan2(dir.dy, dir.dx) - math.pi / 2);
+    for (var y = 0.0, i = 0; y < span; y += 5, i++) {
+      canvas.drawOval(
+          Rect.fromCenter(
+              center: Offset(0, y + 2.5), width: i.isEven ? 3.4 : 1.2, height: 6),
+          link);
     }
-    // Bob (Pendelgewicht).
-    final bobPaint = Paint()
-      ..shader = RadialGradient(
-        colors: [color, color.withValues(alpha: 0.5)],
-      ).createShader(Rect.fromCircle(center: bobCenter, radius: 18));
-    canvas.drawCircle(bobCenter, 18, bobPaint);
-    canvas.drawCircle(
-        bobCenter,
-        18,
+
+    // Bob
+    canvas
+      ..translate(0, span)
+      ..scale(zoom);
+    final body = Path()
+      ..moveTo(-4, 0)
+      ..lineTo(4, 0)
+      ..lineTo(5, 7)
+      ..cubicTo(18, 12, 17, 28, 10, 38)
+      ..lineTo(0, 62)
+      ..lineTo(-10, 38)
+      ..cubicTo(-17, 28, -18, 12, -5, 7)
+      ..close();
+    const box = Rect.fromLTRB(-17, 0, 17, 62);
+    canvas
+      ..drawPath(
+        body,
         Paint()
-          ..style = PaintingStyle.stroke
-          ..strokeWidth = 1.5
-          ..color = Colors.white.withValues(alpha: 0.3));
+          ..shader = const LinearGradient(
+            colors: [
+              Color(0xFF4A3516),
+              Color(0xFFB98F4A),
+              Color(0xFFF3DDA6),
+              Color(0xFF9C7433),
+              Color(0xFF3A280F),
+              Color(0xFF6B5025),
+            ],
+            stops: [0, 0.2, 0.34, 0.55, 0.88, 1],
+          ).createShader(box),
+      )
+      ..drawPath(
+        body,
+        Paint()
+          ..shader = const LinearGradient(
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+            colors: [Color(0x26FFFFFF), Color(0x00000000), Color(0x80000000)],
+          ).createShader(box),
+      );
+    final groove = Paint()
+      ..color = const Color(0x8C2A1C08)
+      ..strokeWidth = 1;
+    canvas
+      ..drawLine(const Offset(-5, 7), const Offset(5, 7), groove)
+      ..drawLine(const Offset(-10, 38), const Offset(10, 38), groove)
+      ..restore();
+    canvas.drawCircle(top, 4, Paint()..color = const Color(0xFFB08D4F));
   }
 
   @override
-  bool shouldRepaint(covariant _PendulumPainter old) =>
-      old.color != color || old.glow != glow;
+  bool shouldRepaint(_PendulumPainter old) =>
+      old.side != side || old.depth != depth;
 }
+
 
 class _PendulumEntry {
   final String question;

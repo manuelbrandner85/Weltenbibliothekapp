@@ -565,7 +565,7 @@ class _YogaAsanaGuideScreenState extends State<YogaAsanaGuideScreen> {
     showDialog(
       context: context,
       builder: (context) => WBAlertDialog(
-        backgroundColor: Color(0xFF1A1A2E),
+        backgroundColor: Color(0xFF1E1922),
         title: Row(
           children: [
             WBEmojiIcon(asana['emoji']!, size: 32),

@@ -98,8 +98,9 @@ class _GlobalProfileDashboardState extends State<GlobalProfileDashboard> {
         : ((totalXp - xpForLevel) / (xpForNext - xpForLevel)).clamp(0.0, 1.0);
 
     return WBScaffold(
-      backgroundColor: const Color(0xFF06060C),
+      backgroundColor: const Color(0xFF080606),
       appBar: AppBar(
+flexibleSpace: const WBAppBarWall(),
         backgroundColor: Colors.transparent,
         elevation: 0,
         title: const Text('Mein Pfad'),
@@ -112,7 +113,7 @@ class _GlobalProfileDashboardState extends State<GlobalProfileDashboard> {
             padding: const EdgeInsets.all(20),
             decoration: WBBoxDecoration(
               gradient: const LinearGradient(
-                colors: [Color(0xFF1A1438), Color(0xFF0A0A1A)],
+                colors: [Color(0xFF1D1916), Color(0xFF0D0B0A)],
               ),
               borderRadius: BorderRadius.circular(20),
               border: Border.all(color: Colors.white.withValues(alpha: 0.08)),
@@ -179,7 +180,7 @@ class _GlobalProfileDashboardState extends State<GlobalProfileDashboard> {
             child: Container(
               padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
               decoration: WBBoxDecoration(
-                color: const Color(0xFF14122A),
+                color: const Color(0xFF181512),
                 borderRadius: BorderRadius.circular(16),
                 border: Border.all(color: Colors.white.withValues(alpha: 0.08)),
               ),

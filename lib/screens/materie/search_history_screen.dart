@@ -39,7 +39,7 @@ class _SearchHistoryScreenState extends State<SearchHistoryScreen> {
 
     return WBScaffold(
       world: WBWorld.materie,
-      backgroundColor: const Color(0xFF04080F),
+      backgroundColor: const Color(0xFF070808),
       appBar: WBGlassAppBar(
         world: WBWorld.materie,
         titleWidget: const Row(

@@ -147,7 +147,7 @@ class _ModuleAccessSheetState extends State<_ModuleAccessSheet>
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (ctx) => WBAlertDialog(
-        backgroundColor: const Color(0xFF1A1A30),
+        backgroundColor: const Color(0xFF201C18),
         title: Text(
           'Alle Module ${isGranted ? "freischalten" : "sperren"}?',
           style: const TextStyle(color: Colors.white),
@@ -186,7 +186,7 @@ class _ModuleAccessSheetState extends State<_ModuleAccessSheet>
         SnackBar(
           content: Text(
               '$count Module ${isGranted ? "freigeschaltet" : "gesperrt"} (Vorhang + Ursprung)'),
-          backgroundColor: const Color(0xFF1A1A30),
+          backgroundColor: const Color(0xFF201C18),
         ),
       );
       await _load();
@@ -355,7 +355,7 @@ class _ModuleAccessSheetState extends State<_ModuleAccessSheet>
                 child: CircularProgressIndicator(
                     strokeWidth: 2, color: Colors.white38))
             : PopupMenuButton<String>(
-                color: const Color(0xFF1A1A30),
+                color: const Color(0xFF201C18),
                 shape: WBSlabShape(borderRadius: BorderRadius.circular(12)),
                 tooltip: 'Zugang steuern',
                 itemBuilder: (_) => [

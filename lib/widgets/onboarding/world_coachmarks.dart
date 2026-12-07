@@ -87,7 +87,7 @@ class _CoachmarksDialog extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Dialog(
-      backgroundColor: const Color(0xFF0C0C14),
+      backgroundColor: const Color(0xFF0F0D0B),
       shape: WBSlabShape(
         borderRadius: BorderRadius.circular(24),
         side: BorderSide(color: accent.withValues(alpha: 0.35)),

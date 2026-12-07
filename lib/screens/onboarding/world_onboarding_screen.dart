@@ -33,7 +33,7 @@ class WorldOnboardingScreen extends StatefulWidget {
       onComplete: onComplete,
       accent: const Color(0xFFC9A84C),
       accentLight: const Color(0xFFE0C872),
-      background: const Color(0xFF0F0A02),
+      background: const Color(0xFF0C0A09),
       slides: const [
         _OnboardingSlide(
           icon: Icons.theater_comedy_outlined,
@@ -63,7 +63,7 @@ class WorldOnboardingScreen extends StatefulWidget {
       onComplete: onComplete,
       accent: const Color(0xFF00D4AA),
       accentLight: const Color(0xFF40E8C0),
-      background: const Color(0xFF050510),
+      background: const Color(0xFF080706),
       slides: const [
         _OnboardingSlide(
           icon: Icons.auto_awesome,

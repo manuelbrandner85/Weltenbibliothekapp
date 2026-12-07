@@ -43,8 +43,8 @@ class ArchetypeQuizScreen extends StatefulWidget {
 }
 
 class _ArchetypeQuizScreenState extends State<ArchetypeQuizScreen> {
-  static const _bg = Color(0xFF06040F);
-  static const _surface = Color(0xFF100B1E);
+  static const _bg = Color(0xFF070608);
+  static const _surface = Color(0xFF100D12);
   static const _accent = Color(0xFF673AB7);
 
   // 12 Archetypen-Indizes (0..11) korrespondierend zu archetypes_12.dart-Reihenfolge:
@@ -98,7 +98,7 @@ class _ArchetypeQuizScreenState extends State<ArchetypeQuizScreen> {
       emoji: '⚔️',
       trait: 'Befreiung · Disruption',
       shadow: 'Wut als Identität',
-      color: Color(0xFF263238),
+      color: Color(0xFF332A39),
     ),
     _Archetype(
       name: 'Schöpfer',

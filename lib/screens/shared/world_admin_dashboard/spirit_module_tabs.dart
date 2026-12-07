@@ -204,7 +204,7 @@ class _SpiritStatsTabState extends State<_SpiritStatsTab> {
             padding: const EdgeInsets.fromLTRB(8, 8, 8, 4),
             decoration: WBBoxDecoration(
               world: WBWorld.energie,
-              color: const Color(0xFF12121E),
+              color: const Color(0xFF151117),
               borderRadius: BorderRadius.circular(12),
               border: Border.all(color: Colors.white12),
             ),
@@ -339,7 +339,7 @@ class _SpiritToolBar extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
       decoration: WBBoxDecoration(
         world: WBWorld.energie,
-        color: const Color(0xFF12121E),
+        color: const Color(0xFF151117),
         borderRadius: BorderRadius.circular(12),
         border: Border.all(color: Colors.white12),
       ),
@@ -484,7 +484,7 @@ class _ModuleProgressTabState extends State<_ModuleProgressTab>
 
     return Column(children: [
       Container(
-        color: const Color(0xFF0D0D1A),
+        color: const Color(0xFF0F0D11),
         child: TabBar(
           controller: _inner,
           indicatorColor: widget.accent,
@@ -602,7 +602,7 @@ class _ProgressBranch extends StatelessWidget {
                 padding: const EdgeInsets.all(12),
                 decoration: WBBoxDecoration(
                   world: WBWorld.energie,
-                  color: const Color(0xFF12121E),
+                  color: const Color(0xFF151117),
                   borderRadius: BorderRadius.circular(12),
                   border: Border.all(color: Colors.white12),
                 ),
@@ -704,7 +704,7 @@ class _ModuleStatTile extends StatelessWidget {
       padding: const EdgeInsets.all(12),
       decoration: WBBoxDecoration(
         world: WBWorld.energie,
-        color: const Color(0xFF12121E),
+        color: const Color(0xFF151117),
         borderRadius: BorderRadius.circular(12),
         border: Border.all(color: Colors.white12),
       ),

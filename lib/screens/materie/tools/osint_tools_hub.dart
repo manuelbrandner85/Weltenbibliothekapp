@@ -39,8 +39,8 @@ import '../../../widgets/wb/wb_emoji_icon.dart';
 // OSINT Datenbanken Hub — 7 direkte Datenbank-Zugänge via WebView
 // ─────────────────────────────────────────────────────────────────────────────
 
-const _kBg = Color(0xFF0D0000);
-const _kSurface = Color(0xFF1A0808);
+const _kBg = Color(0xFF050606);
+const _kSurface = Color(0xFF0D0D0F);
 const _kAccent = Color(0xFFE53935);
 const _kText = Colors.white;
 const _kMuted = Color(0xFFB0A0A0);
@@ -453,11 +453,11 @@ class _OsintToolsHubState extends State<OsintToolsHub> {
   Widget build(BuildContext context) {
     return WBScaffold(
       world: WBWorld.materie,
-      backgroundColor: const Color(0xFF04080F),
+      backgroundColor: const Color(0xFF070808),
       appBar: WBGlassAppBar(
         world: WBWorld.materie,
         titleWidget: Row(children: [
-          Icon(Icons.manage_search_rounded, color: _kAccent, size: 22),
+          Icon(Icons.manage_search_rounded, color: const Color(0xFFEB6965), size: 22),
           const SizedBox(width: 8),
           const Text('Recherche-Werkzeuge',
               style: TextStyle(
@@ -466,7 +466,7 @@ class _OsintToolsHubState extends State<OsintToolsHub> {
         actions: [
           // 🕰️ D1: pro-Tool-History
           IconButton(
-            icon: Icon(Icons.history_rounded, color: _kAccent),
+            icon: Icon(Icons.history_rounded, color: const Color(0xFFEB6965)),
             tooltip: 'Such-Verlauf',
             onPressed: () => Navigator.of(context).push(
               MaterialPageRoute(builder: (_) => const _OsintHistoryScreen()),
@@ -539,7 +539,7 @@ class _OsintToolsHubState extends State<OsintToolsHub> {
                 await _loadStarred();
               },
               child: const Text('Alle',
-                  style: TextStyle(color: _kAccent, fontSize: 11)),
+                  style: TextStyle(color: const Color(0xFFEB6965), fontSize: 11)),
             ),
           ]),
           const SizedBox(height: 6),
@@ -779,8 +779,9 @@ class _OsintHistoryScreenState extends State<_OsintHistoryScreen> {
   Widget build(BuildContext context) {
     return WBScaffold(
       world: WBWorld.materie,
-      backgroundColor: const Color(0xFF04080F),
+      backgroundColor: const Color(0xFF070808),
       appBar: AppBar(
+flexibleSpace: const WBAppBarWall(world: WBWorld.materie),
         backgroundColor: Colors.transparent,
         title:
             const Text('OSINT-Verlauf', style: TextStyle(color: Colors.white)),
@@ -788,7 +789,7 @@ class _OsintHistoryScreenState extends State<_OsintHistoryScreen> {
         actions: [
           if (_entries.isNotEmpty)
             IconButton(
-              icon: const Icon(Icons.delete_sweep_outlined, color: _kAccent),
+              icon: const Icon(Icons.delete_sweep_outlined, color: Color(0xFFEB6965)),
               tooltip: 'Verlauf leeren',
               onPressed: _clear,
             ),

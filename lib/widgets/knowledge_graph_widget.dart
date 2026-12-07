@@ -92,7 +92,7 @@ class KnowledgeGraphWidget extends StatefulWidget {
     required this.nodes,
     required this.edges,
     this.accentColor = const Color(0xFF4A90D9),
-    this.backgroundColor = const Color(0xFF050310),
+    this.backgroundColor = const Color(0xFF080706),
     this.onNodeTap,
     this.onNodeLongPress,
     this.highlightedNodeId,
@@ -441,7 +441,7 @@ class NodeDetailSheet extends StatelessWidget {
         maxHeight: MediaQuery.of(context).size.height * 0.65,
       ),
       decoration: WBBoxDecoration(
-        color: const Color(0xFF0D0D1E),
+        color: const Color(0xFF110E0D),
         borderRadius: const BorderRadius.vertical(top: Radius.circular(20)),
         border: Border.all(
           color: accentColor.withValues(alpha: 0.3),
@@ -541,7 +541,7 @@ class NodeDetailSheet extends StatelessWidget {
             ),
           ),
 
-          const Divider(color: Color(0xFF1A1A2E), thickness: 1, height: 1),
+          const Divider(color: Color(0xFF201B18), thickness: 1, height: 1),
 
           // Scrollbarer Inhalt
           Flexible(

@@ -13,7 +13,7 @@ import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
 // (NASA EONET). Alle Quellen kostenlos, ohne API-Key, HTTPS.
 // ─────────────────────────────────────────────────────────────────────────────
 
-const _kSurface = Color(0xFF1A0808);
+const _kSurface = Color(0xFF0D0D0F);
 const _kAccent = Color(0xFFE53935);
 const _kText = Colors.white;
 const _kMuted = Color(0xFFB0A0A0);
@@ -233,18 +233,18 @@ class _WorldEventRadarScreenState extends State<WorldEventRadarScreen> {
   Widget build(BuildContext context) {
     return WBScaffold(
       world: WBWorld.materie,
-      backgroundColor: const Color(0xFF04080F),
+      backgroundColor: const Color(0xFF070808),
       appBar: WBGlassAppBar(
         world: WBWorld.materie,
         titleWidget: Row(children: const [
-          Icon(Icons.public_rounded, color: _kAccent, size: 22),
+          Icon(Icons.public_rounded, color: const Color(0xFFEB6965), size: 22),
           SizedBox(width: 8),
           Text('Welt-Ereignis-Radar',
               style: TextStyle(color: _kText, fontWeight: FontWeight.bold)),
         ]),
         actions: [
           IconButton(
-            icon: const Icon(Icons.refresh_rounded, color: _kAccent),
+            icon: const Icon(Icons.refresh_rounded, color: Color(0xFFEB6965)),
             tooltip: 'Aktualisieren',
             onPressed: _loading ? null : _loadAll,
           ),

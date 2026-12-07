@@ -107,7 +107,7 @@ class _FeaturedArticleCard extends StatelessWidget {
           gradient: LinearGradient(
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
-            colors: [const Color(0xFF1A0830), accent.withValues(alpha: 0.12)],
+            colors: [const Color(0xFF17131A), accent.withValues(alpha: 0.12)],
           ),
           borderRadius: BorderRadius.circular(20),
           border: Border.all(color: accent.withValues(alpha: 0.25)),
@@ -284,7 +284,7 @@ class _ArticleCard extends StatelessWidget {
         padding: const EdgeInsets.all(13),
         decoration: WBBoxDecoration(
           world: WBWorld.energie,
-          color: const Color(0xFF0E0A1A),
+          color: const Color(0xFF0E0C10),
           borderRadius: BorderRadius.circular(16),
           border: Border.all(color: Colors.white.withValues(alpha: 0.06)),
         ),

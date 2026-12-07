@@ -741,7 +741,7 @@ class _AvatarCircle extends StatelessWidget {
       height: size,
       decoration: BoxDecoration(
         shape: BoxShape.circle,
-        color: const Color(0xFF1A1A2E),
+        color: const Color(0xFF201B18),
         border: Border.all(color: ringColor, width: 1.6),
         image: (url != null && url!.isNotEmpty)
             ? DecorationImage(

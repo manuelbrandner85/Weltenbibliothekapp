@@ -432,7 +432,7 @@ class EnhancedAppThemes {
       snackBarTheme: SnackBarThemeData(
         behavior: SnackBarBehavior.floating,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
-        backgroundColor: const Color(0xFF1E1E2E),
+        backgroundColor: const Color(0xFF24201B),
         contentTextStyle: GoogleFonts.inter(
           fontSize: 14,
           fontWeight: FontWeight.w500,
@@ -475,14 +475,14 @@ class EnhancedAppThemes {
       // Input Decoration (Dark)
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
-        fillColor: const Color(0xFF1A1A2E),
+        fillColor: const Color(0x66000000),
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(14),
-          borderSide: const BorderSide(color: Color(0xFF2A2A3E), width: 1),
+          borderSide: const BorderSide(color: Color(0x2EFFFFFF), width: 1),
         ),
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(14),
-          borderSide: const BorderSide(color: Color(0xFF2A2A3E), width: 1),
+          borderSide: const BorderSide(color: Color(0x2EFFFFFF), width: 1),
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(14),

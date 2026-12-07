@@ -13,8 +13,8 @@ import '../../../widgets/materie/osint_source_banner.dart';
 // ─────────────────────────────────────────────────────────────────────────────
 
 const Color _kCyan = Color(0xFF00D4AA);
-const Color _kUrSurface = Color(0xFF080818);
-const Color _kUrBg = Color(0xFF050510);
+const Color _kUrSurface = Color(0xFF0E0A08);
+const Color _kUrBg = Color(0xFF090705);
 
 /// Artenvielfalt — Biodiversitaet weltweit (GBIF).
 class BiodiversityScreen extends StatelessWidget {

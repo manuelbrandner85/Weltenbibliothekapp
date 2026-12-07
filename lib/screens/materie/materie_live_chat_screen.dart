@@ -689,7 +689,7 @@ class _MaterieLiveChatScreenState extends State<MaterieLiveChatScreen>
     return WBScaffold(
       world: WBWorld.materie,
       resizeToAvoidBottomInset: true, // 📱 Mobile: Keyboard doesn't cover input
-      backgroundColor: const Color(0xFF04080F),
+      backgroundColor: const Color(0xFF070808),
       appBar: WBGlassAppBar(
         world: WBWorld.materie,
         titleWidget: GestureDetector(
@@ -956,7 +956,7 @@ class _MaterieLiveChatScreenState extends State<MaterieLiveChatScreen>
                           Container(
                             height: 180,
                             color:
-                                const Color(0xFF1A1A2E).withValues(alpha: 0.5),
+                                const Color(0xFF1A1C1F).withValues(alpha: 0.5),
                             child: ListView.builder(
                               scrollDirection: Axis.horizontal,
                               padding: const EdgeInsets.all(12),
@@ -1097,7 +1097,7 @@ class _MaterieLiveChatScreenState extends State<MaterieLiveChatScreen>
       builder: (_, __) => Container(
         height: 46,
         decoration: BoxDecoration(
-          color: const Color(0xFF060A14),
+          color: const Color(0xFF090A0B),
           border: Border(
             bottom: BorderSide(
               color: const Color(0xFF2979FF).withValues(alpha: 0.15),
@@ -1155,13 +1155,13 @@ class _MaterieLiveChatScreenState extends State<MaterieLiveChatScreen>
                           roomColor.withValues(alpha: 0.15),
                         ])
                       : null,
-                  color: isSelected ? null : const Color(0xFF0A1020),
+                  color: isSelected ? null : const Color(0xFF0F1011),
                   borderRadius: BorderRadius.circular(20),
                   border: Border.all(
                     color: isSelected
                         ? roomColor.withValues(
                             alpha: 0.7 + _headerAuraCtrl.value * 0.3)
-                        : const Color(0xFF1A2A3A).withValues(alpha: 0.5),
+                        : const Color(0xFF24272B).withValues(alpha: 0.5),
                     width: isSelected ? 1.5 : 1,
                   ),
                   boxShadow: isSelected
@@ -1756,7 +1756,7 @@ class _MaterieLiveChatScreenState extends State<MaterieLiveChatScreen>
 
     await showModalBottomSheet(
       context: context,
-      backgroundColor: const Color(0xFF050310),
+      backgroundColor: const Color(0xFF070708),
       shape: const WBSlabShape(
         borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
       ),
@@ -1996,7 +1996,7 @@ class _MaterieLiveChatScreenState extends State<MaterieLiveChatScreen>
   void _showMessageActions(Map<String, dynamic> msg) {
     showModalBottomSheet(
       context: context,
-      backgroundColor: const Color(0xFF1A1A2E),
+      backgroundColor: const Color(0xFF1A1C1F),
       shape: const WBSlabShape(
         borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
       ),
@@ -2047,7 +2047,7 @@ class _MaterieLiveChatScreenState extends State<MaterieLiveChatScreen>
     final newText = await showDialog<String>(
       context: context,
       builder: (context) => WBAlertDialog(
-        backgroundColor: const Color(0xFF1A1A2E),
+        backgroundColor: const Color(0xFF1A1C1F),
         title: const Text('Nachricht bearbeiten',
             style: TextStyle(color: Colors.white)),
         content: TextField(
@@ -2138,7 +2138,7 @@ class _MaterieLiveChatScreenState extends State<MaterieLiveChatScreen>
     final confirm = await showDialog<bool>(
       context: context,
       builder: (context) => WBAlertDialog(
-        backgroundColor: const Color(0xFF1A1A2E),
+        backgroundColor: const Color(0xFF1A1C1F),
         title: const Text('Nachricht löschen?',
             style: TextStyle(color: Colors.white)),
         content: const Text(
@@ -2253,7 +2253,7 @@ class _MaterieLiveChatScreenState extends State<MaterieLiveChatScreen>
     final labels = ['5 Min', '15 Min', '30 Min', '1 Std', '2 Std'];
     showModalBottomSheet(
       context: context,
-      backgroundColor: const Color(0xFF0A1020),
+      backgroundColor: const Color(0xFF0F1011),
       shape: const WBSlabShape(
           borderRadius: BorderRadius.vertical(top: Radius.circular(20))),
       builder: (_) => SafeArea(
@@ -2329,7 +2329,7 @@ class _MaterieLiveChatScreenState extends State<MaterieLiveChatScreen>
     HapticFeedback.mediumImpact();
     showModalBottomSheet(
       context: context,
-      backgroundColor: const Color(0xFF0A1020),
+      backgroundColor: const Color(0xFF0F1011),
       shape: const WBSlabShape(
           borderRadius: BorderRadius.vertical(top: Radius.circular(20))),
       builder: (_) => SafeArea(
@@ -2753,7 +2753,7 @@ class _MaterieLiveChatScreenState extends State<MaterieLiveChatScreen>
     showDialog(
       context: context,
       builder: (context) => WBAlertDialog(
-        backgroundColor: const Color(0xFF1A1A2E),
+        backgroundColor: const Color(0xFF1A1C1F),
         title:
             const Text('Inhalt melden', style: TextStyle(color: Colors.orange)),
         content: Column(
@@ -2823,7 +2823,7 @@ class _MaterieLiveChatScreenState extends State<MaterieLiveChatScreen>
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (context) => WBAlertDialog(
-        backgroundColor: const Color(0xFF1A1A2E),
+        backgroundColor: const Color(0xFF1A1C1F),
         title: const Text('Nachricht löschen (Admin)',
             style: TextStyle(color: Colors.red)),
         content: Text(
@@ -2890,7 +2890,7 @@ class _MaterieLiveChatScreenState extends State<MaterieLiveChatScreen>
       context: context,
       builder: (context) => StatefulBuilder(
         builder: (context, setState) => WBAlertDialog(
-          backgroundColor: const Color(0xFF1A1A2E),
+          backgroundColor: const Color(0xFF1A1C1F),
           title: const Text('User sperren',
               style: TextStyle(color: Colors.orange)),
           content: Column(

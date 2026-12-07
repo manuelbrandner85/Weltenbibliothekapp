@@ -32,14 +32,14 @@ class OsintSourceBanner extends StatelessWidget {
   /// Akzentfarbe der jeweiligen Welt/des Tools.
   final Color accent;
 
-  /// true = Demo-/Beispieldaten statt echter Abfrage (gelber Warnstil).
+  /// true = feste Wissenssammlung statt Live-Abfrage (gelber Stil).
   final bool isDemo;
 
   @override
   Widget build(BuildContext context) {
     final color = isDemo ? const Color(0xFFFFB300) : accent;
     final icon = isDemo ? Icons.science_outlined : Icons.verified_outlined;
-    final label = isDemo ? 'Demo-Daten' : 'Datenquelle';
+    final label = isDemo ? 'Wissenssammlung' : 'Datenquelle';
 
     return Container(
       margin: const EdgeInsets.only(bottom: 12),

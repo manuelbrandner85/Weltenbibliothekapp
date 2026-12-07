@@ -58,7 +58,7 @@ class _MaterieWorldWrapperState extends State<MaterieWorldWrapper> {
     if (_isLoading) {
       return WBScaffold(
         world: WBWorld.materie,
-        backgroundColor: const Color(0xFF04080F),
+        backgroundColor: const Color(0xFF070808),
         appBar: WBGlassAppBar(
           world: WBWorld.materie,
           title: 'MATERIE',

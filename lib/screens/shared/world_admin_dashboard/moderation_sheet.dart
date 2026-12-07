@@ -111,7 +111,7 @@ class _ModerationSheetState extends State<_ModerationSheet> {
                         _load();
                       },
                       selectedColor: widget.accent,
-                      backgroundColor: const Color(0xFF1A1A26),
+                      backgroundColor: const Color(0xFF1F1B17),
                       labelStyle: TextStyle(
                         color: _statusFilter == s.$1
                             ? Colors.white

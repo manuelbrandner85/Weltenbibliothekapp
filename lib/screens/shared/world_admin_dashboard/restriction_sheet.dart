@@ -157,7 +157,7 @@ class _RestrictionSheetState extends State<_RestrictionSheet> {
       expand: false,
       builder: (ctx, scroll) => Container(
         decoration: const WBBoxDecoration(
-          color: Color(0xFF0B0817),
+          color: Color(0xFF0C0A09),
           borderRadius: BorderRadius.vertical(top: Radius.circular(22)),
         ),
         child: _loading
@@ -226,7 +226,7 @@ class _RestrictionSheetState extends State<_RestrictionSheet> {
                       decoration: InputDecoration(
                         isDense: true,
                         filled: true,
-                        fillColor: const Color(0xFF15111F),
+                        fillColor: const Color(0x66000000),
                         border: WBInsetBorder(
                           borderRadius: BorderRadius.circular(10),
                           borderSide: BorderSide.none,
@@ -249,7 +249,7 @@ class _RestrictionSheetState extends State<_RestrictionSheet> {
                             selected: _durationIdx == i,
                             onSelected: (_) => setState(() => _durationIdx = i),
                             selectedColor: widget.accent.withValues(alpha: 0.4),
-                            backgroundColor: const Color(0xFF15111F),
+                            backgroundColor: const Color(0xFF161311),
                             labelStyle: TextStyle(
                                 color: _durationIdx == i
                                     ? Colors.white
@@ -295,7 +295,7 @@ class _RestrictionSheetState extends State<_RestrictionSheet> {
     return Container(
       decoration: WBBoxDecoration(
         color:
-            _all ? Colors.red.withValues(alpha: 0.14) : const Color(0xFF15111F),
+            _all ? Colors.red.withValues(alpha: 0.14) : const Color(0xFF161311),
         borderRadius: BorderRadius.circular(12),
         border: Border.all(
             color: _all ? Colors.red.withValues(alpha: 0.5) : Colors.white12),
@@ -331,7 +331,7 @@ class _RestrictionSheetState extends State<_RestrictionSheet> {
       decoration: WBBoxDecoration(
         color: active
             ? Colors.orange.withValues(alpha: 0.1)
-            : const Color(0xFF12101C),
+            : const Color(0xFF14110F),
         borderRadius: BorderRadius.circular(10),
         border: Border.all(
             color:

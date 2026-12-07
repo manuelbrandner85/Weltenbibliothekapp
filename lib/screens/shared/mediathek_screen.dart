@@ -238,7 +238,7 @@ class _MediathekScreenState extends State<MediathekScreen> {
       child: Container(
         height: 42,
         decoration: WBBoxDecoration(
-          color: const Color(0xFF111827),
+          color: const Color(0xFF1B1714),
           borderRadius: BorderRadius.circular(12),
           border: Border.all(color: _primary.withValues(alpha: 0.2)),
         ),
@@ -301,7 +301,7 @@ class _MediathekScreenState extends State<MediathekScreen> {
           borderRadius: BorderRadius.circular(20),
           color: selected
               ? _primary.withValues(alpha: 0.2)
-              : const Color(0xFF111827),
+              : const Color(0xFF1B1714),
           border: Border.all(
             color: selected ? _primary : Colors.white.withValues(alpha: 0.1),
           ),
@@ -390,7 +390,7 @@ class _VideoCard extends StatelessWidget {
       child: Container(
         decoration: WBBoxDecoration(
           borderRadius: BorderRadius.circular(16),
-          color: const Color(0xFF0B0D1A),
+          color: const Color(0xFF100D0C),
           border: Border.all(color: primary.withValues(alpha: 0.25)),
           boxShadow: [
             BoxShadow(color: primary.withValues(alpha: 0.08), blurRadius: 12),
@@ -411,7 +411,7 @@ class _VideoCard extends StatelessWidget {
                       imageUrl: video.effectiveThumbnail,
                       fit: BoxFit.cover,
                       errorWidget: (_, __, ___) => Container(
-                        color: const Color(0xFF111827),
+                        color: const Color(0xFF1B1714),
                         child: Icon(Icons.play_circle_outline_rounded,
                             size: 40,
                             color: Colors.white.withValues(alpha: 0.3)),

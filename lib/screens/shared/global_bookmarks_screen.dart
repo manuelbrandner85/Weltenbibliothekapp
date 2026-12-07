@@ -80,8 +80,9 @@ class _GlobalBookmarksScreenState extends State<GlobalBookmarksScreen>
   @override
   Widget build(BuildContext context) {
     return WBScaffold(
-      backgroundColor: const Color(0xFF06060C),
+      backgroundColor: const Color(0xFF080606),
       appBar: AppBar(
+flexibleSpace: const WBAppBarWall(),
         backgroundColor: Colors.transparent,
         elevation: 0,
         title: const Text('Meine Bibliothek'),

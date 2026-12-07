@@ -340,7 +340,7 @@ class _CreatePostDialogV2State extends State<CreatePostDialogV2>
       context: context,
       barrierDismissible: false,
       builder: (ctx) => Dialog(
-        backgroundColor: const Color(0xFF1A1A2E),
+        backgroundColor: const Color(0xFF201B18),
         child: AndroidVoiceRecorder(
           onRecordingComplete: (path, duration) {
             setState(() {

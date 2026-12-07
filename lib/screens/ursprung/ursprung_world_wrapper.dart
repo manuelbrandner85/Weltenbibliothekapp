@@ -71,7 +71,7 @@ class _UrsprungWorldWrapperState extends State<UrsprungWorldWrapper> {
     if (_isLoading) {
       return WBScaffold(
         world: WBWorld.ursprung,
-        backgroundColor: const Color(0xFF050510),
+        backgroundColor: const Color(0xFF090705),
         appBar: WBGlassAppBar(
           world: WBWorld.ursprung,
           title: 'URSPRUNG',

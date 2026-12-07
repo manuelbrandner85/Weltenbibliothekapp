@@ -25,8 +25,8 @@ class GuildDetailScreen extends StatefulWidget {
 class _GuildDetailScreenState extends State<GuildDetailScreen>
     with SingleTickerProviderStateMixin {
   // ── Konstanten ─────────────────────────────────────────────────────────
-  static const _bg = Color(0xFF0D0D1A);
-  static const _card = Color(0xFF1A1A2E);
+  static const _bg = Color(0xFF100E0C);
+  static const _card = Color(0xFF201B18);
 
   static const Map<String, Color> _worldColors = {
     'materie': Color(0xFFE53935),
@@ -367,13 +367,13 @@ class _GuildDetailScreenState extends State<GuildDetailScreen>
                 // Typ-Auswahl
                 DropdownButtonFormField<String>(
                   value: selectedType,
-                  dropdownColor: const Color(0xFF0D0D1A),
+                  dropdownColor: const Color(0xFF100E0C),
                   style: const TextStyle(color: Colors.white),
                   decoration: InputDecoration(
                     labelText: 'Challenge-Typ',
                     labelStyle: const TextStyle(color: Colors.white54),
                     filled: true,
-                    fillColor: const Color(0xFF0D0D1A),
+                    fillColor: const Color(0x66000000),
                     border: WBInsetBorder(
                       borderRadius: BorderRadius.circular(10),
                       borderSide: BorderSide(color: _accentColor.withAlpha(80)),
@@ -524,7 +524,7 @@ class _GuildDetailScreenState extends State<GuildDetailScreen>
         labelStyle: const TextStyle(color: Colors.white54),
         prefixIcon: Icon(icon, color: Colors.white38, size: 18),
         filled: true,
-        fillColor: const Color(0xFF0D0D1A),
+        fillColor: const Color(0x66000000),
         border: WBInsetBorder(
           borderRadius: BorderRadius.circular(10),
           borderSide: BorderSide(color: color.withAlpha(80)),

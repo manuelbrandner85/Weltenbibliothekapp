@@ -27,7 +27,7 @@ class RealityArchitectScreen extends StatefulWidget {
 
 class _RealityArchitectScreenState extends State<RealityArchitectScreen> {
   static const _cyan = Color(0xFF00D4AA);
-  static const _bgDeep = Color(0xFF050510);
+  static const _bgDeep = Color(0xFF090705);
 
   int _step = 0;
   final _categories = const [
@@ -469,7 +469,7 @@ class _ManifestationsTracker extends StatefulWidget {
 
 class _ManifestationsTrackerState extends State<_ManifestationsTracker> {
   static const _cyan = Color(0xFF00D4AA);
-  static const _bgDeep = Color(0xFF050510);
+  static const _bgDeep = Color(0xFF090705);
   List<ManifestationGoal> _goals = const [];
   bool _loading = true;
 
@@ -692,7 +692,7 @@ class _ManifestationsTrackerState extends State<_ManifestationsTracker> {
       padding: const EdgeInsets.all(14),
       decoration: WBBoxDecoration(
         world: WBWorld.ursprung,
-        color: const Color(0xFF080818),
+        color: const Color(0xFF0E0A08),
         borderRadius: BorderRadius.circular(14),
         border: Border.all(
           color: reviewed

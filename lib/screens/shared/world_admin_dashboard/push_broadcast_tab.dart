@@ -63,7 +63,7 @@ class _PushBroadcastTabState extends State<_PushBroadcastTab> {
     final confirmed = await showDialog<bool>(
           context: context,
           builder: (ctx) => WBAlertDialog(
-            backgroundColor: const Color(0xFF12121E),
+            backgroundColor: const Color(0xFF161311),
             title: Text(titles[scope] ?? 'Loeschen',
                 style: const TextStyle(color: Colors.white)),
             content: Text(bodies[scope] ?? '',
@@ -143,7 +143,7 @@ class _PushBroadcastTabState extends State<_PushBroadcastTab> {
     final confirm = await showDialog<bool>(
       context: context,
       builder: (_) => WBAlertDialog(
-        backgroundColor: const Color(0xFF1A1A2E),
+        backgroundColor: const Color(0xFF201B18),
         shape: WBSlabShape(borderRadius: BorderRadius.circular(16)),
         title: const Text('Verlauf leeren',
             style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),

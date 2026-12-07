@@ -15,8 +15,8 @@ import '../../../utils/wb_network_image.dart';
 // Bewusst auf öffentliche/notable Einträge beschränkt -- kein Doxxing.
 // ─────────────────────────────────────────────────────────────────────────────
 
-const _kBg = Color(0xFF0D0000);
-const _kSurface = Color(0xFF1A0808);
+const _kBg = Color(0xFF050606);
+const _kSurface = Color(0xFF0D0D0F);
 const _kAccent = Color(0xFFE53935);
 const _kText = Colors.white;
 const _kMuted = Color(0xFFB0A0A0);
@@ -144,11 +144,11 @@ class _PersonOsintToolState extends State<PersonOsintTool> {
     final isDisambig = (s?['type']?.toString() ?? '') == 'disambiguation';
     return WBScaffold(
       world: WBWorld.materie,
-      backgroundColor: const Color(0xFF04080F),
+      backgroundColor: const Color(0xFF070808),
       appBar: WBGlassAppBar(
         world: WBWorld.materie,
         titleWidget: Row(children: [
-          const Icon(Icons.person_search_rounded, color: _kAccent, size: 22),
+          const Icon(Icons.person_search_rounded, color: Color(0xFFEB6965), size: 22),
           const SizedBox(width: 8),
           const Text('Personen-Recherche',
               style: TextStyle(color: _kText, fontWeight: FontWeight.bold)),
@@ -180,7 +180,7 @@ class _PersonOsintToolState extends State<PersonOsintTool> {
                 prefixIcon:
                     const Icon(Icons.search_rounded, color: _kMuted, size: 18),
                 filled: true,
-                fillColor: _kBg,
+                fillColor: const Color(0x66000000),
                 border: WBInsetBorder(
                     borderRadius: BorderRadius.circular(8),
                     borderSide: const BorderSide(color: _kBorder)),
@@ -224,11 +224,11 @@ class _PersonOsintToolState extends State<PersonOsintTool> {
           ),
           if (_error != null)
             _card(Row(children: [
-              const Icon(Icons.info_outline, color: _kAccent, size: 18),
+              const Icon(Icons.info_outline, color: Color(0xFFEB6965), size: 18),
               const SizedBox(width: 8),
               Expanded(
                   child: Text(_error!,
-                      style: const TextStyle(color: _kAccent, fontSize: 13))),
+                      style: const TextStyle(color: Color(0xFFEB6965), fontSize: 13))),
             ])),
           if (s != null) ...[
             _card(
@@ -259,7 +259,7 @@ class _PersonOsintToolState extends State<PersonOsintTool> {
                           const SizedBox(height: 4),
                           Text(s['description'].toString(),
                               style: const TextStyle(
-                                  color: _kAccent, fontSize: 12.5)),
+                                  color: Color(0xFFEB6965), fontSize: 12.5)),
                         ],
                       ]),
                 ),

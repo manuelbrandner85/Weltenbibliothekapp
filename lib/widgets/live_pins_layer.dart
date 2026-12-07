@@ -146,7 +146,7 @@ class _LivePinMarkerState extends State<_LivePinMarker>
   void _showPinDetails(BuildContext context) {
     showModalBottomSheet(
       context: context,
-      backgroundColor: const Color(0xFF0A1020),
+      backgroundColor: const Color(0xFF120F0E),
       shape: const WBSlabShape(
         borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
       ),

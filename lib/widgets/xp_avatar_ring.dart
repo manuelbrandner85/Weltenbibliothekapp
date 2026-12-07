@@ -121,7 +121,7 @@ class XpAvatarRing extends StatelessWidget {
                   ),
                   borderRadius: BorderRadius.circular(10),
                   border:
-                      Border.all(color: const Color(0xFF0A0A14), width: 1.5),
+                      Border.all(color: const Color(0xFF0D0B09), width: 1.5),
                   boxShadow: [
                     BoxShadow(
                       color: accent.withValues(alpha: 0.4),

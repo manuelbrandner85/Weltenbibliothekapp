@@ -10,7 +10,7 @@ class VorhangResearchTab extends StatelessWidget {
 
   static const _gold = Color(0xFFC9A84C);
   static const _bg = Color(0xFF000000);
-  static const _surface = Color(0xFF0D0B00);
+  static const _surface = Color(0xFF0F0809);
 
   static const _categories = [
     _Category(

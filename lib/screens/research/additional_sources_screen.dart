@@ -28,7 +28,7 @@ class _Source {
 
 const _accent = Color(0xFFE53935);
 const _bg = Color(0xFF0A0A0A);
-const _surface = Color(0xFF1A0000);
+const _surface = Color(0xFF0D0B0A);
 
 const _sources = <_Source>[
   // Whistleblowing & Investigations
@@ -483,9 +483,9 @@ class _AdditionalSourcesScreenState extends State<AdditionalSourcesScreen> {
             color: Colors.white.withValues(alpha: 0.4),
             fontSize: 13,
           ),
-          prefixIcon: const Icon(Icons.search, color: _accent, size: 20),
+          prefixIcon: const Icon(Icons.search, color: Color(0xFFEB6965), size: 20),
           filled: true,
-          fillColor: _surface,
+          fillColor: const Color(0x66000000),
           contentPadding: const EdgeInsets.symmetric(
             horizontal: 12,
             vertical: 0,

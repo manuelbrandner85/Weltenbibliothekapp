@@ -171,7 +171,7 @@ class _EnergieKarteTabProState extends State<EnergieKarteTabPro>
   Widget build(BuildContext context) {
     return WBScaffold(
       world: WBWorld.energie,
-      backgroundColor: const Color(0xFF06040F),
+      backgroundColor: const Color(0xFF070608),
       body: Stack(
         children: [
           // MAP
@@ -245,7 +245,7 @@ class _EnergieKarteTabProState extends State<EnergieKarteTabPro>
                 padding: const EdgeInsets.all(16),
                 decoration: WBBoxDecoration(
                   world: WBWorld.energie,
-                  color: const Color(0xFF1A0F2E).withValues(alpha: 0.92),
+                  color: const Color(0xFF17131A).withValues(alpha: 0.92),
                   borderRadius: BorderRadius.circular(16),
                   border: Border.all(
                       color: const Color(0xFF9C27B0).withValues(alpha: 0.4)),
@@ -1615,7 +1615,7 @@ class _EnergieKarteTabProState extends State<EnergieKarteTabPro>
     final result = await showModalBottomSheet<String?>(
       context: context,
       isScrollControlled: true,
-      backgroundColor: const Color(0xFF100B1E),
+      backgroundColor: const Color(0xFF100D12),
       shape: const WBSlabShape(
         borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
       ),

@@ -25,8 +25,8 @@ import '../../widgets/wb/wb_emoji_icon.dart';
 // ---------------------------------------------------------------------------
 
 const _kAccent = Color(0xFF00D4AA);
-const _kBg = Color(0xFF050510);
-const _kSurface = Color(0xFF080818);
+const _kBg = Color(0xFF090705);
+const _kSurface = Color(0xFF0E0A08);
 
 // ---------------------------------------------------------------------------
 // Widget
@@ -657,7 +657,7 @@ class _UrsprungLiveChatScreenState extends State<UrsprungLiveChatScreen> {
       decoration: WBBoxDecoration(
         world: WBWorld.ursprung,
         color:
-            isOwn ? _kAccent.withValues(alpha: 0.15) : const Color(0xFF0A0F1E),
+            isOwn ? _kAccent.withValues(alpha: 0.15) : const Color(0xFF130E0B),
         borderRadius: BorderRadius.circular(12),
         border: Border.all(
           color: isOwn

@@ -73,7 +73,7 @@ class _BackendHealthMonitorScreenState
     final totalCount = _healthStatuses.length;
 
     return WBScaffold(
-      backgroundColor: const Color(0xFF050310),
+      backgroundColor: const Color(0xFF080706),
       appBar: WBGlassAppBar(
         world: WBWorld.neutral,
         title: '🏥 Backend Health Monitor',

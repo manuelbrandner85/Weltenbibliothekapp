@@ -26,8 +26,8 @@ class UpdateHistoryScreen extends StatefulWidget {
 }
 
 class _UpdateHistoryScreenState extends State<UpdateHistoryScreen> {
-  static const _bg = Color(0xFF04080F);
-  static const _card = Color(0xFF0A1020);
+  static const _bg = Color(0xFF090706);
+  static const _card = Color(0xFF120F0E);
   static const _cyan = Color(0xFF00E5FF);
   static const _purple = Color(0xFF7C4DFF);
 
@@ -86,8 +86,8 @@ class _UpdateHistoryScreenState extends State<UpdateHistoryScreen> {
                   begin: Alignment.topCenter,
                   end: Alignment.bottomCenter,
                   colors: [
-                    Color(0xFF0D0A1A),
-                    Color(0xFF050310),
+                    Color(0xFF0E0C0B),
+                    Color(0xFF080706),
                     Color(0xFF000004)
                   ],
                 ),
@@ -346,7 +346,7 @@ class _SkeletonCardState extends State<_SkeletonCard>
           margin: const EdgeInsets.only(bottom: 12),
           padding: const EdgeInsets.all(16),
           decoration: WBBoxDecoration(
-            color: const Color(0xFF0A1020),
+            color: const Color(0xFF120F0E),
             borderRadius: BorderRadius.circular(14),
             border: Border.all(color: Colors.white.withValues(alpha: 0.06)),
           ),

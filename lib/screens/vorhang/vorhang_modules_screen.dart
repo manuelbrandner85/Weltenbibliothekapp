@@ -1,3 +1,4 @@
+import 'package:weltenbibliothek/utils/wb_error_text.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:async';
 
@@ -47,7 +48,7 @@ class _VorhangModulesScreenState extends State<VorhangModulesScreen>
   static const _gold = Color(0xFFC9A84C);
   static const _goldDim = Color(0xFF8A7531);
   static const _bgBlack = Color(0xFF000000);
-  static const _surface = Color(0xFF0D0B00);
+  static const _surface = Color(0xFF0F0809);
 
   bool _loading = true;
   String? _error;
@@ -165,7 +166,7 @@ class _VorhangModulesScreenState extends State<VorhangModulesScreen>
       await _detectNewUnlocks(mapped);
     } catch (e) {
       setState(() {
-        _error = e.toString();
+        _error = wbErrorText(e);
         _loading = false;
       });
     }
@@ -1074,6 +1075,7 @@ class _BossTestScreenState extends State<_BossTestScreen> {
       world: WBWorld.vorhang,
       backgroundColor: const Color(0xFF000000),
       appBar: AppBar(
+flexibleSpace: const WBAppBarWall(world: WBWorld.vorhang),
         backgroundColor: Colors.transparent,
         title: Text(
           widget.test.title,
@@ -1132,7 +1134,7 @@ class _BossTestScreenState extends State<_BossTestScreen> {
       padding: const EdgeInsets.all(14),
       decoration: WBBoxDecoration(
         world: WBWorld.vorhang,
-        color: const Color(0xFF0D0B00),
+        color: const Color(0xFF0F0809),
         borderRadius: BorderRadius.circular(14),
         border: Border.all(color: _gold.withValues(alpha: 0.25)),
       ),

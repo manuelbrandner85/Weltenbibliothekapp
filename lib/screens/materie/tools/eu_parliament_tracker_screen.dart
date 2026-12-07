@@ -7,7 +7,6 @@
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:convert';
 import 'package:flutter/foundation.dart' show kDebugMode, debugPrint;
-import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -33,9 +32,8 @@ class EuParliamentTrackerScreen extends StatefulWidget {
       _EuParliamentTrackerScreenState();
 }
 
-class _EuParliamentTrackerScreenState extends State<EuParliamentTrackerScreen>
-    with TickerProviderStateMixin {
-  static const Color _bgDark = Color(0xFF040A1A);
+class _EuParliamentTrackerScreenState extends State<EuParliamentTrackerScreen> {
+  static const Color _bgDark = Color(0xFF0B0C0D);
 
   /// Theme-aware background. Light-Mode liefert helle `context.wb.bgVoid`,
   /// Dark-Mode behält den Original-Ton.
@@ -65,7 +63,6 @@ class _EuParliamentTrackerScreenState extends State<EuParliamentTrackerScreen>
   String _filter = 'all'; // all | adopted | rejected
   // Vote-Alignments (voteId → +1 für 'yes' | -1 für 'no' | 0 für unmarked)
   Map<int, int> _alignments = {};
-  late final AnimationController _ambientCtrl;
   int _tab = 0; // 0 = Votes, 1 = MEPs
   List<EuMep> _meps = [];
   bool _loadingMeps = false;
@@ -75,9 +72,6 @@ class _EuParliamentTrackerScreenState extends State<EuParliamentTrackerScreen>
   @override
   void initState() {
     super.initState();
-    _ambientCtrl =
-        AnimationController(vsync: this, duration: const Duration(seconds: 13))
-          ..repeat();
     _loadAlignments();
     _loadVotes();
   }
@@ -85,7 +79,6 @@ class _EuParliamentTrackerScreenState extends State<EuParliamentTrackerScreen>
   @override
   void dispose() {
     _searchCtrl.dispose();
-    _ambientCtrl.dispose();
     super.dispose();
   }
 
@@ -307,15 +300,6 @@ class _EuParliamentTrackerScreenState extends State<EuParliamentTrackerScreen>
               center: Alignment(0, -0.3),
               radius: 1.5,
               colors: [Color(0x550D47A1), Color(0x33082E5C), _bgDark],
-            ),
-          ),
-        ),
-        IgnorePointer(
-          child: AnimatedBuilder(
-            animation: _ambientCtrl,
-            builder: (_, __) => CustomPaint(
-              painter: _EuOrbsPainter(_ambientCtrl.value),
-              size: Size.infinite,
             ),
           ),
         ),
@@ -777,7 +761,7 @@ class _EuParliamentTrackerScreenState extends State<EuParliamentTrackerScreen>
     final noCount = _alignments.values.where((v) => v < 0).length;
     showModalBottomSheet(
       context: context,
-      backgroundColor: const Color(0xFF0A1428),
+      backgroundColor: const Color(0xFF121315),
       isScrollControlled: true,
       shape: const WBSlabShape(
         borderRadius: BorderRadius.vertical(top: Radius.circular(22)),
@@ -896,39 +880,3 @@ class _EuParliamentTrackerScreenState extends State<EuParliamentTrackerScreen>
   }
 }
 
-class _EuOrbsPainter extends CustomPainter {
-  final double t;
-  _EuOrbsPainter(this.t);
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    _draw(
-        canvas,
-        Offset(size.width * 0.18,
-            size.height * (0.3 + math.sin(t * 2 * math.pi) * 0.05)),
-        110,
-        const Color(0xFF2196F3));
-    _draw(
-        canvas,
-        Offset(size.width * 0.85,
-            size.height * (0.55 + math.cos(t * 2 * math.pi) * 0.04)),
-        100,
-        const Color(0xFFFFD54F));
-    _draw(
-        canvas,
-        Offset(size.width * 0.5,
-            size.height * (0.92 + math.sin(t * math.pi) * 0.03)),
-        75,
-        const Color(0xFF1976D2));
-  }
-
-  void _draw(Canvas canvas, Offset c, double r, Color color) {
-    final p = Paint()
-      ..color = color.withValues(alpha: 0.10)
-      ..maskFilter = MaskFilter.blur(BlurStyle.normal, r * 0.5);
-    canvas.drawCircle(c, r, p);
-  }
-
-  @override
-  bool shouldRepaint(_EuOrbsPainter old) => old.t != t;
-}

@@ -26,7 +26,6 @@ class _AstralJournalScreenState extends State<AstralJournalScreen>
     with TickerProviderStateMixin {
   // ── AnimationController ────────────────────────────────────
   late final AnimationController _nebulaCtrl;
-  late final AnimationController _starCtrl;
   late final AnimationController _entryFadeCtrl;
   late final TabController _tabCtrl;
 
@@ -46,7 +45,7 @@ class _AstralJournalScreenState extends State<AstralJournalScreen>
   final Set<String> _selectedTags = {};
 
   // ── Farben ─────────────────────────────────────────────────
-  static const Color _bgDark = Color(0xFF06040F);
+  static const Color _bgDark = Color(0xFF070608);
 
   /// Theme-aware background. Light-Mode liefert helle `context.wb.bgVoid`,
   /// Dark-Mode behält den Original-Ton.
@@ -236,10 +235,6 @@ class _AstralJournalScreenState extends State<AstralJournalScreen>
       duration: const Duration(seconds: 20),
     )..repeat();
 
-    _starCtrl = AnimationController(
-      vsync: this,
-      duration: const Duration(seconds: 4),
-    )..repeat(reverse: true);
 
     _entryFadeCtrl = AnimationController(
       vsync: this,
@@ -254,7 +249,6 @@ class _AstralJournalScreenState extends State<AstralJournalScreen>
   @override
   void dispose() {
     _nebulaCtrl.dispose();
-    _starCtrl.dispose();
     _entryFadeCtrl.dispose();
     _tabCtrl.dispose();
     _descCtrl.dispose();
@@ -367,14 +361,6 @@ class _AstralJournalScreenState extends State<AstralJournalScreen>
       backgroundColor: _bg(context),
       body: Stack(
         children: [
-          // ── Sternenhimmel ──
-          AnimatedBuilder(
-            animation: _starCtrl,
-            builder: (_, __) => CustomPaint(
-              painter: _AstralStarfieldPainter(_starCtrl.value),
-              size: MediaQuery.of(context).size,
-            ),
-          ),
           // ── Nebula-Orbs ──
           AnimatedBuilder(
             animation: _nebulaCtrl,
@@ -1064,65 +1050,6 @@ class _AstralSymbol {
 }
 
 // ──────────────────────────────────────────────────────────────
-// CustomPainter: Astral-Sternenhimmel
-// ──────────────────────────────────────────────────────────────
-
-class _AstralStarfieldPainter extends CustomPainter {
-  final double animValue;
-  static final List<_Star2> _stars = _generateStars();
-
-  static List<_Star2> _generateStars() {
-    final rng = math.Random(99);
-    return List.generate(150, (_) {
-      return _Star2(
-        x: rng.nextDouble(),
-        y: rng.nextDouble(),
-        size: 0.4 + rng.nextDouble() * 1.8,
-        phase: rng.nextDouble() * 2 * math.pi,
-        speed: 0.2 + rng.nextDouble() * 0.8,
-      );
-    });
-  }
-
-  const _AstralStarfieldPainter(this.animValue);
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    for (final star in _stars) {
-      final twinkle = 0.2 +
-          0.8 *
-              (0.5 +
-                  0.5 *
-                      math.sin(
-                          animValue * 2 * math.pi * star.speed + star.phase));
-      final paint = Paint()
-        ..color = Colors.white.withValues(alpha: twinkle * 0.9);
-      if (star.size > 1.2) {
-        paint.maskFilter = const MaskFilter.blur(BlurStyle.normal, 1.0);
-      }
-      canvas.drawCircle(
-        Offset(star.x * size.width, star.y * size.height),
-        star.size,
-        paint,
-      );
-    }
-  }
-
-  @override
-  bool shouldRepaint(_AstralStarfieldPainter old) => old.animValue != animValue;
-}
-
-class _Star2 {
-  final double x, y, size, phase, speed;
-  const _Star2(
-      {required this.x,
-      required this.y,
-      required this.size,
-      required this.phase,
-      required this.speed});
-}
-
-// ──────────────────────────────────────────────────────────────
 // Hilfs-Widgets
 // ──────────────────────────────────────────────────────────────
 
@@ -1533,7 +1460,7 @@ class _SymbolCard extends StatelessWidget {
           end: Alignment.bottomRight,
           colors: [
             const Color(0xFF9C6FFF).withValues(alpha: 0.05),
-            const Color(0xFF06040F).withValues(alpha: 0.0),
+            const Color(0xFF070608).withValues(alpha: 0.0),
           ],
         ),
       ),

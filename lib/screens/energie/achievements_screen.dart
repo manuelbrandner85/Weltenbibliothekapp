@@ -145,7 +145,7 @@ class _AchievementsScreenState extends State<AchievementsScreen> {
 
     return WBScaffold(
       world: WBWorld.energie,
-      backgroundColor: const Color(0xFF06040F),
+      backgroundColor: const Color(0xFF070608),
       appBar: WBGlassAppBar(
         world: WBWorld.energie,
         title: '🏆 Achievements',

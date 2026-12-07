@@ -23,9 +23,9 @@ const _kPrimary = Color(0xFF00BCD4); // Türkis
 const _kSecondary = Color(0xFF7C4DFF); // Lila
 // Legacy alias:
 const _kTeal = _kPrimary;
-const _kDarkBg = Color(0xFF06040F);
-const _kCardBg = Color(0xFF080D14);
-const _kBorder = Color(0xFF0E2030);
+const _kDarkBg = Color(0xFF070608);
+const _kCardBg = Color(0xFF0D0B0F);
+const _kBorder = Color(0xFF1E1922);
 
 final _db = Supabase.instance.client;
 
@@ -437,7 +437,7 @@ class _NewHdTabState extends State<_NewHdTab> {
         hintText: hint,
         hintStyle: const TextStyle(color: Colors.white38),
         filled: true,
-        fillColor: _kCardBg,
+        fillColor: const Color(0x66000000),
         enabledBorder: WBInsetBorder(
           borderRadius: BorderRadius.circular(10),
           borderSide: const BorderSide(color: _kBorder),
@@ -1557,9 +1557,9 @@ class _HdCoachingTab extends StatelessWidget {
         return ExpansionTile(
           tilePadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 4),
           childrenPadding: const EdgeInsets.fromLTRB(14, 0, 14, 14),
-          backgroundColor: const Color(0xFF0D1B3E).withValues(alpha: 0.6),
+          backgroundColor: const Color(0xFF1E1922).withValues(alpha: 0.6),
           collapsedBackgroundColor:
-              const Color(0xFF0D1B3E).withValues(alpha: 0.4),
+              const Color(0xFF1E1922).withValues(alpha: 0.4),
           iconColor: const Color(0xFF26C6DA),
           collapsedIconColor: const Color(0xFF26C6DA),
           leading: WBEmojiIcon(t.emoji, size: 28),

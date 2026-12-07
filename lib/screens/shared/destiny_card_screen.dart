@@ -66,6 +66,7 @@ class _DestinyCardScreenState extends State<DestinyCardScreen>
     return WBScaffold(
       backgroundColor: WbDesign.bgNeutral,
       appBar: AppBar(
+flexibleSpace: const WBAppBarWall(),
         backgroundColor: Colors.transparent,
         elevation: 0,
         title: const Text(
@@ -138,8 +139,8 @@ class _DestinyCardScreenState extends State<DestinyCardScreen>
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
           colors: [
-            Color(0xFF1A1A2E),
-            Color(0xFF16213E),
+            Color(0xFF201B18),
+            Color(0xFF25201C),
             Color(0xFF0F3460),
           ],
         ),

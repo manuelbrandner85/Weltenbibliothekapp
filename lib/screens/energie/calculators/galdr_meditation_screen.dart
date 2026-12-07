@@ -137,7 +137,7 @@ class _GaldrMeditationScreenState extends State<GaldrMeditationScreen>
   Widget build(BuildContext context) {
     return WBScaffold(
       world: WBWorld.energie,
-      backgroundColor: const Color(0xFF030610),
+      backgroundColor: const Color(0xFF080609),
       extendBodyBehindAppBar: true,
       appBar: const WBGlassAppBar(
         title: 'Galdr-Meditation',

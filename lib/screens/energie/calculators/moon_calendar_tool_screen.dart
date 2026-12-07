@@ -78,13 +78,13 @@ class _MoonCalendarToolScreenState extends State<MoonCalendarToolScreen>
   Widget build(BuildContext context) {
     return WBScaffold(
       world: WBWorld.energie,
-      backgroundColor: const Color(0xFF06040F),
+      backgroundColor: const Color(0xFF070608),
       appBar: AppBar(
         flexibleSpace: Container(
           decoration: const WBBoxDecoration(
             world: WBWorld.energie,
             gradient: LinearGradient(
-              colors: [Color(0xFF0D1B3E), Color(0xFF1A0044)],
+              colors: [Color(0xFF1E1922), Color(0xFF211C25)],
               begin: Alignment.centerLeft,
               end: Alignment.centerRight,
             ),
@@ -361,7 +361,7 @@ class _GardeningTab extends StatelessWidget {
       padding: const EdgeInsets.all(14),
       decoration: WBBoxDecoration(
         world: WBWorld.energie,
-        color: const Color(0xFF100B1E),
+        color: const Color(0xFF100D12),
         borderRadius: BorderRadius.circular(14),
         border: Border.all(color: accent.withValues(alpha: 0.4)),
       ),
@@ -621,7 +621,7 @@ class _TipCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final warn = !tip.positive;
     final bg = warn
-        ? const Color(0xFF3E2723).withValues(alpha: 0.9)
+        ? const Color(0xFF312938).withValues(alpha: 0.9)
         : Colors.white.withValues(alpha: 0.06);
     final border = warn
         ? Colors.orange.withValues(alpha: 0.55)
@@ -1351,7 +1351,7 @@ class _JournalTabState extends State<_JournalTab> {
     final saved = await showModalBottomSheet<bool>(
       context: context,
       isScrollControlled: true,
-      backgroundColor: const Color(0xFF1A1A2E),
+      backgroundColor: const Color(0xFF1E1922),
       shape: const WBSlabShape(
         borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
       ),
@@ -1367,7 +1367,7 @@ class _JournalTabState extends State<_JournalTab> {
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (ctx) => WBAlertDialog(
-        backgroundColor: const Color(0xFF1A1A2E),
+        backgroundColor: const Color(0xFF1E1922),
         title: const Text(
           'Eintrag löschen?',
           style: TextStyle(color: Colors.white),

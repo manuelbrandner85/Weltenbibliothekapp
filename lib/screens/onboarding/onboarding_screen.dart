@@ -82,7 +82,7 @@ class _OnboardingScreenState extends State<OnboardingScreen>
                 end: Alignment.bottomRight,
                 colors: [
                   const Color(0xFF0A0A0A),
-                  const Color(0xFF1A1A2E),
+                  const Color(0xFF201B18),
                   onboarding.currentStep.isEven
                       ? const Color(0xFF2196F3).withValues(alpha: 0.2)
                       : const Color(0xFF9C27B0).withValues(alpha: 0.2),

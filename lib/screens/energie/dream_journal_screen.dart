@@ -157,7 +157,7 @@ class _DreamJournalScreenState extends State<DreamJournalScreen>
   @override
   Widget build(BuildContext context) {
     const accent = Color(0xFF7C4DFF);
-    const bg = Color(0xFF0A0A14);
+    const bg = Color(0xFF0C0A0D);
 
     return WBScaffold(
       world: WBWorld.energie,
@@ -167,7 +167,7 @@ class _DreamJournalScreenState extends State<DreamJournalScreen>
           SliverAppBar(
             pinned: true,
             expandedHeight: 130,
-            backgroundColor: const Color(0xFF12121F),
+            backgroundColor: const Color(0xFF151118),
             flexibleSpace: FlexibleSpaceBar(
               title: const Text('Traum-Tagebuch',
                   style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
@@ -180,7 +180,7 @@ class _DreamJournalScreenState extends State<DreamJournalScreen>
                       begin: Alignment.topLeft,
                       end: Alignment.bottomRight,
                       colors: [
-                        const Color(0xFF12121F),
+                        const Color(0xFF151118),
                         accent.withValues(alpha: 0.1 + _moonCtrl.value * 0.05),
                       ],
                     ),
@@ -285,7 +285,7 @@ class _DreamJournalScreenState extends State<DreamJournalScreen>
         builder: (_, ctrl) => Container(
           decoration: const WBBoxDecoration(
             world: WBWorld.energie,
-            color: Color(0xFF12121F),
+            color: Color(0xFF151118),
             borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
           ),
           child: ListView(
@@ -424,7 +424,7 @@ class _DreamJournalScreenState extends State<DreamJournalScreen>
             padding: const EdgeInsets.all(20),
             decoration: const WBBoxDecoration(
               world: WBWorld.energie,
-              color: Color(0xFF12121F),
+              color: Color(0xFF151118),
               borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
             ),
             child: Column(
@@ -711,8 +711,9 @@ class _JournalSearchScreenState extends State<_JournalSearchScreen> {
   Widget build(BuildContext context) {
     return WBScaffold(
       world: WBWorld.energie,
-      backgroundColor: const Color(0xFF06040F),
+      backgroundColor: const Color(0xFF070608),
       appBar: AppBar(
+flexibleSpace: const WBAppBarWall(world: WBWorld.energie),
         backgroundColor: Colors.transparent,
         title:
             const Text('Journal-Suche', style: TextStyle(color: Colors.white)),
@@ -728,7 +729,7 @@ class _JournalSearchScreenState extends State<_JournalSearchScreen> {
               style: const TextStyle(color: Colors.white),
               onChanged: _search,
               decoration: InputDecoration(
-                prefixIcon: const Icon(Icons.search, color: _accent),
+                prefixIcon: const Icon(Icons.search, color: Color(0xFF9B78FF)),
                 hintText: 'Suchbegriff (min. 2 Zeichen)…',
                 hintStyle:
                     TextStyle(color: Colors.white.withValues(alpha: 0.4)),
@@ -754,7 +755,7 @@ class _JournalSearchScreenState extends State<_JournalSearchScreen> {
                           final e = _results[i];
                           return ListTile(
                             leading:
-                                const Icon(Icons.book_outlined, color: _accent),
+                                const Icon(Icons.book_outlined, color: Color(0xFF9B78FF)),
                             title: Text(e.title,
                                 style: const TextStyle(color: Colors.white)),
                             subtitle: Text(
@@ -778,7 +779,7 @@ class _JournalSearchScreenState extends State<_JournalSearchScreen> {
                               child: Text(
                                 '📅 HEUTE VOR …',
                                 style: TextStyle(
-                                  color: _accent,
+                                  color: const Color(0xFF9B78FF),
                                   fontSize: 10,
                                   fontWeight: FontWeight.w700,
                                   letterSpacing: 1.5,
@@ -787,10 +788,10 @@ class _JournalSearchScreenState extends State<_JournalSearchScreen> {
                             ),
                             for (final e in _onThisDay)
                               Card(
-                                color: const Color(0xFF12121E),
+                                color: const Color(0xFF151117),
                                 child: ListTile(
                                   leading:
-                                      const Icon(Icons.history, color: _accent),
+                                      const Icon(Icons.history, color: Color(0xFF9B78FF)),
                                   title: Text(e.title,
                                       style:
                                           const TextStyle(color: Colors.white)),
@@ -811,7 +812,7 @@ class _JournalSearchScreenState extends State<_JournalSearchScreen> {
                               child: Text(
                                 '🏷️ TOP TAGS',
                                 style: TextStyle(
-                                  color: _accent,
+                                  color: const Color(0xFF9B78FF),
                                   fontSize: 10,
                                   fontWeight: FontWeight.w700,
                                   letterSpacing: 1.5,

@@ -667,7 +667,7 @@ class _ProfileOnboardingScreenState extends State<ProfileOnboardingScreen> {
     final wantsRequest = await showDialog<bool>(
       context: context,
       builder: (ctx) => WBAlertDialog(
-        backgroundColor: const Color(0xFF12101C),
+        backgroundColor: const Color(0xFF14110F),
         title:
             const Text('Konto gesperrt', style: TextStyle(color: Colors.white)),
         content: Text(
@@ -872,7 +872,7 @@ class _ProfileOnboardingScreenState extends State<ProfileOnboardingScreen> {
         final retry = await showDialog<bool>(
           context: context,
           builder: (ctx) => WBAlertDialog(
-            backgroundColor: const Color(0xFF12101C),
+            backgroundColor: const Color(0xFF14110F),
             title: const Text('Cloud-Speicherung fehlgeschlagen',
                 style: TextStyle(color: Colors.white)),
             content: const Text(

@@ -129,7 +129,7 @@ class _NotificationBannerState extends State<_NotificationBanner>
             child: Container(
               padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
               decoration: WBBoxDecoration(
-                color: const Color(0xFF0F0B1F).withValues(alpha: 0.94),
+                color: const Color(0xFF100E0C).withValues(alpha: 0.94),
                 borderRadius: BorderRadius.circular(14),
                 border: Border.all(
                     color: n.accent.withValues(alpha: 0.6), width: 1.2),

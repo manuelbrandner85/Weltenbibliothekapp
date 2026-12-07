@@ -12,8 +12,8 @@ import '../models/search_history.dart';
 
 // Materie accent palette (mirrors recherche_screen.dart constants)
 const _kAccent = Color(0xFF2979FF);
-const _kBg = Color(0xFF04080F);
-const _kSurface = Color(0xFF0C0C1A);
+const _kBg = Color(0xFF090706);
+const _kSurface = Color(0xFF0F0D0C);
 
 /// Opens the shared detail bottom-sheet for [entry].
 ///

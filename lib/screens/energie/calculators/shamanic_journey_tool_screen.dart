@@ -19,9 +19,9 @@ const _kPrimary = Color(0xFF795548); // Braun
 const _kSecondary = Color(0xFFFF7043); // Orange
 // Legacy alias so inner widgets still compile unchanged:
 const _kDeep = _kPrimary;
-const _kDarkBg = Color(0xFF06040F);
-const _kCardBg = Color(0xFF140E0A);
-const _kBorder = Color(0xFF2A1F18);
+const _kDarkBg = Color(0xFF070608);
+const _kCardBg = Color(0xFF110E13);
+const _kBorder = Color(0xFF241E29);
 
 final _db = Supabase.instance.client;
 
@@ -260,7 +260,7 @@ class _NewJourneyTabState extends State<_NewJourneyTab> {
               hintStyle: const TextStyle(color: Colors.white38),
               prefixIcon: const Icon(Icons.flag_outlined, color: _kDeep),
               filled: true,
-              fillColor: _kCardBg,
+              fillColor: const Color(0x66000000),
               border: WBInsetBorder(
                   borderRadius: BorderRadius.circular(12),
                   borderSide: const BorderSide(color: _kBorder)),
@@ -724,7 +724,7 @@ class _JourneyJournalScreenState extends State<_JourneyJournalScreen> {
         labelStyle: const TextStyle(color: Colors.white54),
         prefixIcon: Icon(icon, color: _kDeep),
         filled: true,
-        fillColor: _kCardBg,
+        fillColor: const Color(0x66000000),
         border: WBInsetBorder(
             borderRadius: BorderRadius.circular(12),
             borderSide: const BorderSide(color: _kBorder)),
@@ -1449,7 +1449,7 @@ class _PowerAnimalEditorSheetState extends State<_PowerAnimalEditorSheet> {
         labelStyle: const TextStyle(color: Colors.white54),
         prefixIcon: Icon(icon, color: _kDeep),
         filled: true,
-        fillColor: _kCardBg,
+        fillColor: const Color(0x66000000),
         border: WBInsetBorder(
             borderRadius: BorderRadius.circular(12),
             borderSide: const BorderSide(color: _kBorder)),
@@ -1901,7 +1901,7 @@ class _DrumLibraryTab extends StatelessWidget {
             decoration: WBBoxDecoration(
               world: WBWorld.energie,
               gradient: const LinearGradient(
-                  colors: [Color(0xFF3E1F70), Color(0xFF1A0D3A)]),
+                  colors: [Color(0xFF3E1F70), Color(0xFF1C1720)]),
               borderRadius: BorderRadius.circular(14),
             ),
             child: const Text(
@@ -1918,7 +1918,7 @@ class _DrumLibraryTab extends StatelessWidget {
           padding: const EdgeInsets.all(14),
           decoration: WBBoxDecoration(
             world: WBWorld.energie,
-            color: const Color(0xFF1F1A35),
+            color: const Color(0xFF211B25),
             borderRadius: BorderRadius.circular(12),
             border: Border.all(
                 color: const Color(0xFF8E5AE2).withValues(alpha: 0.3)),
@@ -2137,7 +2137,7 @@ class _PowerAnimalsTab extends StatelessWidget {
         return GestureDetector(
           onTap: () => showModalBottomSheet(
             context: context,
-            backgroundColor: const Color(0xFF1F1A35),
+            backgroundColor: const Color(0xFF211B25),
             shape: const WBSlabShape(
               borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
             ),
@@ -2170,7 +2170,7 @@ class _PowerAnimalsTab extends StatelessWidget {
           child: Container(
             decoration: WBBoxDecoration(
               world: WBWorld.energie,
-              color: const Color(0xFF1F1A35),
+              color: const Color(0xFF211B25),
               borderRadius: BorderRadius.circular(12),
               border: Border.all(
                   color: const Color(0xFF8E5AE2).withValues(alpha: 0.3)),

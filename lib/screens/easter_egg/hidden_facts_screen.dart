@@ -4,9 +4,9 @@
 // Cinematic Glassmorphism + Welt-neutrale Akzente + Karten-Stack-UI
 // mit Swipe/Tap-Navigation + Favoriten-System via SharedPreferences.
 
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:convert';
 import 'package:flutter/foundation.dart' show kDebugMode, debugPrint;
-import 'dart:math' as math;
 import 'dart:ui';
 
 import 'package:flutter/material.dart';
@@ -28,7 +28,7 @@ class HiddenFactsScreen extends StatefulWidget {
 
 class _HiddenFactsScreenState extends State<HiddenFactsScreen>
     with TickerProviderStateMixin {
-  static const Color _bgDark = Color(0xFF03020A);
+  static const Color _bgDark = Color(0xFF050404);
 
   /// Theme-aware background. Light-Mode liefert helle `context.wb.bgVoid`,
   /// Dark-Mode behält den Original-Ton.
@@ -43,7 +43,6 @@ class _HiddenFactsScreenState extends State<HiddenFactsScreen>
   static const _kFavoritesKey = 'hidden_facts_favorites_v1';
   static const _kSeenKey = 'hidden_facts_seen_v1';
 
-  late final AnimationController _ambientCtrl;
   late final AnimationController _enterCtrl;
   late final PageController _pageCtrl;
   int _currentIndex = 0;
@@ -66,10 +65,6 @@ class _HiddenFactsScreenState extends State<HiddenFactsScreen>
   void initState() {
     super.initState();
     _facts = HiddenFacts.getAllFacts();
-    _ambientCtrl = AnimationController(
-      vsync: this,
-      duration: const Duration(seconds: 14),
-    )..repeat();
     _enterCtrl = AnimationController(
       vsync: this,
       duration: const Duration(milliseconds: 500),
@@ -80,7 +75,6 @@ class _HiddenFactsScreenState extends State<HiddenFactsScreen>
 
   @override
   void dispose() {
-    _ambientCtrl.dispose();
     _enterCtrl.dispose();
     _pageCtrl.dispose();
     super.dispose();
@@ -183,7 +177,7 @@ class _HiddenFactsScreenState extends State<HiddenFactsScreen>
   @override
   Widget build(BuildContext context) {
     final visible = _visibleFacts;
-    return Scaffold(
+    return WBScaffold(
       backgroundColor: _bg(context),
       extendBodyBehindAppBar: true,
       appBar: WBGlassAppBar(
@@ -206,7 +200,7 @@ class _HiddenFactsScreenState extends State<HiddenFactsScreen>
       body: Stack(fit: StackFit.expand, children: [
         // Radial-Gradient Hintergrund
         Container(
-          decoration: const BoxDecoration(
+          decoration: const WBBoxDecoration(
             gradient: RadialGradient(
               center: Alignment.center,
               radius: 1.4,
@@ -215,15 +209,6 @@ class _HiddenFactsScreenState extends State<HiddenFactsScreen>
           ),
         ),
         // Orbs
-        IgnorePointer(
-          child: AnimatedBuilder(
-            animation: _ambientCtrl,
-            builder: (_, __) => CustomPaint(
-              painter: _HfOrbsPainter(_ambientCtrl.value),
-              size: Size.infinite,
-            ),
-          ),
-        ),
         const IgnorePointer(
           child: WBAmbientParticles(world: WBWorld.neutral, count: 50),
         ),
@@ -311,7 +296,7 @@ class _HiddenFactsScreenState extends State<HiddenFactsScreen>
             child: AnimatedContainer(
               duration: const Duration(milliseconds: 200),
               padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 7),
-              decoration: BoxDecoration(
+              decoration: WBBoxDecoration(
                 color: selected
                     ? _primary.withValues(alpha: 0.3)
                     : Colors.white.withValues(alpha: 0.05),
@@ -394,7 +379,7 @@ class _HiddenFactsScreenState extends State<HiddenFactsScreen>
               child: BackdropFilter(
                 filter: ImageFilter.blur(sigmaX: 14, sigmaY: 14),
                 child: Container(
-                  decoration: BoxDecoration(
+                  decoration: WBBoxDecoration(
                     gradient: LinearGradient(
                       begin: Alignment.topLeft,
                       end: Alignment.bottomRight,
@@ -535,36 +520,3 @@ class _HiddenFactsScreenState extends State<HiddenFactsScreen>
   }
 }
 
-class _HfOrbsPainter extends CustomPainter {
-  final double t;
-  _HfOrbsPainter(this.t);
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    _draw(
-        canvas,
-        Offset(size.width * 0.2,
-            size.height * (0.3 + math.sin(t * 2 * math.pi) * 0.04)),
-        110,
-        const Color(0xFFFFA726));
-    _draw(
-        canvas,
-        Offset(size.width * 0.85,
-            size.height * (0.6 + math.cos(t * 2 * math.pi) * 0.04)),
-        100,
-        const Color(0xFFFFD700));
-  }
-
-  void _draw(Canvas canvas, Offset c, double r, Color color) {
-    canvas.drawCircle(
-      c,
-      r,
-      Paint()
-        ..color = color.withValues(alpha: 0.12)
-        ..maskFilter = MaskFilter.blur(BlurStyle.normal, r * 0.5),
-    );
-  }
-
-  @override
-  bool shouldRepaint(_HfOrbsPainter old) => old.t != t;
-}

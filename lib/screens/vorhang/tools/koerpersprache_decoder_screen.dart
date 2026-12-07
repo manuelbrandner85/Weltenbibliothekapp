@@ -13,7 +13,7 @@ import '../../../widgets/wb/wb_emoji_icon.dart';
 
 const Color _kGold = Color(0xFFC9A84C);
 const Color _kBg = Color(0xFF000000);
-const Color _kSurface = Color(0xFF0D0B00);
+const Color _kSurface = Color(0xFF0F0809);
 
 // ── Data model ───────────────────────────────────────────────────────────────
 
@@ -479,7 +479,7 @@ class _KoerperspracheDecoderScreenState
                 )
               : null,
           filled: true,
-          fillColor: _kSurface,
+          fillColor: const Color(0x66000000),
           border: WBInsetBorder(
             borderRadius: BorderRadius.circular(14),
             borderSide: BorderSide(color: _kGold.withValues(alpha: 0.2)),

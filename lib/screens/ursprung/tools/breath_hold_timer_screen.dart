@@ -18,8 +18,8 @@ class BreathHoldTimerScreen extends StatefulWidget {
 
 class _BreathHoldTimerScreenState extends State<BreathHoldTimerScreen> {
   static const _cyan = Color(0xFF00D4AA);
-  static const _bgDeep = Color(0xFF050510);
-  static const _surface = Color(0xFF0E0E1C);
+  static const _bgDeep = Color(0xFF090705);
+  static const _surface = Color(0xFF130F0B);
   static const _prefsKey = 'breath_hold_records_v1';
 
   Timer? _ticker;
@@ -162,6 +162,7 @@ class _BreathHoldTimerScreenState extends State<BreathHoldTimerScreen> {
       world: WBWorld.ursprung,
       backgroundColor: _bgDeep,
       appBar: AppBar(
+flexibleSpace: const WBAppBarWall(world: WBWorld.ursprung),
         backgroundColor: Colors.transparent,
         elevation: 0,
         iconTheme: const IconThemeData(color: _cyan),

@@ -17,9 +17,9 @@ import '../../../widgets/wb_empty_text.dart';
 
 const _kPink = Color(0xFFE91E63);
 const _kLila = Color(0xFF9C27B0);
-const _kDarkBg = Color(0xFF06040F);
+const _kDarkBg = Color(0xFF070608);
 // Glassmorphism card/border values (used inline as withValues)
-const _kCardBgBase = Color(0xFF1A1A2E);
+const _kCardBgBase = Color(0xFF1E1922);
 const _kBorderBase = Color(0xFF2A2A4E);
 
 final _db = Supabase.instance.client;
@@ -65,7 +65,7 @@ class _BodyScanToolScreenState extends State<BodyScanToolScreen>
   Widget build(BuildContext context) {
     return WBScaffold(
       world: WBWorld.energie,
-      backgroundColor: const Color(0xFF06040F),
+      backgroundColor: const Color(0xFF070608),
       appBar: AppBar(
         flexibleSpace: const WBAppBarWall(world: WBWorld.energie),
         backgroundColor: Colors.white.withValues(alpha: 0.05),
@@ -235,7 +235,7 @@ class _ScanTabState extends State<_ScanTab> {
                     TextButton(
                       onPressed: () => setState(() => _selected.clear()),
                       child: const Text('Zurücksetzen',
-                          style: TextStyle(color: _kPink, fontSize: 12)),
+                          style: TextStyle(color: const Color(0xFFEE5488), fontSize: 12)),
                     ),
                 ],
               ),
@@ -427,7 +427,7 @@ class _ScanTabState extends State<_ScanTab> {
         builder: (sheetCtx2, setSheet) => Container(
           decoration: WBBoxDecoration(
             world: WBWorld.energie,
-            color: const Color(0xFF0D0A1A),
+            color: const Color(0xFF0E0B0F),
             borderRadius: const BorderRadius.vertical(top: Radius.circular(20)),
             border: Border.all(color: _kPink.withValues(alpha: 0.3), width: 1),
           ),
@@ -628,7 +628,7 @@ class _PrimaryChakraCard extends StatelessWidget {
           colors: [
             color.withValues(alpha: 0.25),
             _kLila.withValues(alpha: 0.15),
-            const Color(0xFF06040F),
+            const Color(0xFF070608),
           ],
         ),
         borderRadius: BorderRadius.circular(16),
@@ -738,7 +738,7 @@ class _HistoryTabState extends State<_HistoryTab> {
     final ok = await showDialog<bool>(
       context: context,
       builder: (ctx) => WBAlertDialog(
-        backgroundColor: const Color(0xFF0D0A1A),
+        backgroundColor: const Color(0xFF0E0B0F),
         title:
             const Text('Scan löschen?', style: TextStyle(color: Colors.white)),
         content: const Text('Dieser Scan wird unwiderruflich gelöscht.',
@@ -750,7 +750,7 @@ class _HistoryTabState extends State<_HistoryTab> {
                   style: TextStyle(color: Colors.white54))),
           TextButton(
               onPressed: () => Navigator.pop(ctx, true),
-              child: const Text('Löschen', style: TextStyle(color: _kPink))),
+              child: const Text('Löschen', style: TextStyle(color: const Color(0xFFEE5488)))),
         ],
       ),
     );
@@ -798,7 +798,7 @@ class _HistoryTabState extends State<_HistoryTab> {
               TextButton(
                   onPressed: _load,
                   child: const Text('Erneut versuchen',
-                      style: TextStyle(color: _kPink))),
+                      style: TextStyle(color: const Color(0xFFEE5488)))),
             ],
           ),
         ),
@@ -1057,7 +1057,7 @@ class _InfoTab extends StatelessWidget {
                   decoration: BoxDecoration(
                     gradient: LinearGradient(colors: [
                       color.withValues(alpha: 0.4),
-                      const Color(0xFF06040F)
+                      const Color(0xFF070608)
                     ]),
                     shape: BoxShape.circle,
                     border: Border.all(color: color),

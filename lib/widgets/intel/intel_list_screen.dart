@@ -46,8 +46,8 @@ class IntelListScreen extends StatefulWidget {
     required this.sourceText,
     this.sources = const [],
     this.listKey = 'items',
-    this.surface = const Color(0xFF12121A),
-    this.background = const Color(0xFF05060C),
+    this.surface = const Color(0xFF151210),
+    this.background = const Color(0xFF070605),
     this.emptyText = 'Keine aktuellen Eintraege gefunden.',
     this.headerNote,
   });

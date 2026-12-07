@@ -6,9 +6,9 @@ import 'package:flutter/material.dart';
 
 class KbDesign {
   static const Color voidBlack = Color(0xFF000000);
-  static const Color deepNight = Color(0xFF0A0A0F);
-  static const Color cardSurface = Color(0xFF0F0F18);
-  static const Color cardSurfaceAlt = Color(0xFF14141F);
+  static const Color deepNight = Color(0xFF0A0A0C);
+  static const Color cardSurface = Color(0xFF0F1011);
+  static const Color cardSurfaceAlt = Color(0xFF141517);
 
   // Akzent-Glow (Materie-Welt)
   static const Color neonRed = Color(0xFFB3382F);
@@ -75,8 +75,8 @@ class KbDesign {
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
           colors: [
-            Color(0xFF1A0010),
-            Color(0xFF0A0010),
+            Color(0xFF0B0C0D),
+            Color(0xFF070708),
           ],
         ),
         border: Border.all(

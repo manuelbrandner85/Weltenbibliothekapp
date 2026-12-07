@@ -52,8 +52,8 @@ class LessonSeriesScreen extends StatefulWidget {
 }
 
 class _LessonSeriesScreenState extends State<LessonSeriesScreen> {
-  static const _bg = Color(0xFF06040F);
-  static const _surface = Color(0xFF100B1E);
+  static const _bg = Color(0xFF080706);
+  static const _surface = Color(0xFF100E0C);
 
   Set<String> _completed = {};
   bool _loading = true;

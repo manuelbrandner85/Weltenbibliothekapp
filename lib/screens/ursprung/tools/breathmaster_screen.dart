@@ -19,7 +19,7 @@ class BreathmasterScreen extends StatefulWidget {
 class _BreathmasterScreenState extends State<BreathmasterScreen>
     with SingleTickerProviderStateMixin {
   static const _cyan = Color(0xFF00D4AA);
-  static const _bgDeep = Color(0xFF050510);
+  static const _bgDeep = Color(0xFF090705);
 
   final List<_BreathPattern> _patterns = const [
     _BreathPattern(
@@ -147,7 +147,7 @@ class _BreathmasterScreenState extends State<BreathmasterScreen>
     final durLabel = mins > 0 ? '$mins min $secs s' : '$secs s';
     showModalBottomSheet<void>(
       context: context,
-      backgroundColor: const Color(0xFF080818),
+      backgroundColor: const Color(0xFF0E0A08),
       shape: const WBSlabShape(
         borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
       ),

@@ -172,7 +172,7 @@ class _SpiritUniversalToolScreenState extends State<SpiritUniversalToolScreen>
   Widget build(BuildContext context) {
     return WBScaffold(
       world: WBWorld.energie,
-      backgroundColor: const Color(0xFF06040F),
+      backgroundColor: const Color(0xFF070608),
       appBar: AppBar(
         flexibleSpace: AnimatedBuilder(
           animation: _bgCtrl,
@@ -182,7 +182,7 @@ class _SpiritUniversalToolScreenState extends State<SpiritUniversalToolScreen>
               gradient: LinearGradient(
                 colors: [
                   widget.toolColor.withValues(alpha: 0.85),
-                  const Color(0xFF0D0D1A),
+                  const Color(0xFF0F0D11),
                 ],
                 begin: Alignment.centerLeft,
                 end: Alignment.centerRight,

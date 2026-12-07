@@ -75,7 +75,7 @@ class Bookshelf3DView extends StatelessWidget {
           radius: 1.4,
           colors: [
             theme.ambientGlow.withValues(alpha: 0.22),
-            const Color(0xFF0A0708),
+            const Color(0xFF090807),
           ],
           stops: const [0.0, 0.85],
         ),
@@ -622,7 +622,7 @@ class _EmptyShelfState extends StatelessWidget {
           radius: 1.0,
           colors: [
             theme.ambientGlow.withValues(alpha: 0.25),
-            const Color(0xFF0A0708),
+            const Color(0xFF090807),
           ],
         ),
       ),
@@ -708,9 +708,9 @@ class _ShelfTheme {
         // Industrial-wood, red glow - skeptic's library vibe.
         return const _ShelfTheme(
           woodLight: Color(0xFF4A2E22),
-          woodDark: Color(0xFF1F140F),
-          wallTop: Color(0xFF1A0E0B),
-          wallBottom: Color(0xFF0A0605),
+          woodDark: Color(0xFF1A1614),
+          wallTop: Color(0xFF14110F),
+          wallBottom: Color(0xFF080706),
           accent: Color(0xFFE5564A),
           accentDark: Color(0xFF7A1F18),
           ambientGlow: Color(0xFFD83A2C),
@@ -719,9 +719,9 @@ class _ShelfTheme {
         // Brighter mandala wood, purple glow - temple library.
         return const _ShelfTheme(
           woodLight: Color(0xFF5A3F6E),
-          woodDark: Color(0xFF20142C),
-          wallTop: Color(0xFF1A0F26),
-          wallBottom: Color(0xFF0A0612),
+          woodDark: Color(0xFF1E1916),
+          wallTop: Color(0xFF171412),
+          wallBottom: Color(0xFF0A0807),
           accent: Color(0xFFB48BFF),
           accentDark: Color(0xFF5A36A8),
           ambientGlow: Color(0xFF8B5CF6),
@@ -729,10 +729,10 @@ class _ShelfTheme {
       case 'vorhang':
         // Dark mahogany, gold spotlights - old-money studio.
         return const _ShelfTheme(
-          woodLight: Color(0xFF3A1F12),
-          woodDark: Color(0xFF14080A),
-          wallTop: Color(0xFF180F0A),
-          wallBottom: Color(0xFF080404),
+          woodLight: Color(0xFF2B2521),
+          woodDark: Color(0xFF0D0C0A),
+          wallTop: Color(0xFF14110F),
+          wallBottom: Color(0xFF060504),
           accent: Color(0xFFFFD66B),
           accentDark: Color(0xFF8A6210),
           ambientGlow: Color(0xFFFFB347),
@@ -741,19 +741,19 @@ class _ShelfTheme {
         // Raw natural wood, greenish moonlight - indigenous carvings.
         return const _ShelfTheme(
           woodLight: Color(0xFF55452B),
-          woodDark: Color(0xFF1E1810),
-          wallTop: Color(0xFF0F1410),
-          wallBottom: Color(0xFF050807),
+          woodDark: Color(0xFF1C1816),
+          wallTop: Color(0xFF151210),
+          wallBottom: Color(0xFF080706),
           accent: Color(0xFF6BE3C8),
           accentDark: Color(0xFF1F7A66),
           ambientGlow: Color(0xFF3FB8A4),
         );
       default:
         return const _ShelfTheme(
-          woodLight: Color(0xFF3A2A1E),
-          woodDark: Color(0xFF14100C),
-          wallTop: Color(0xFF14100C),
-          wallBottom: Color(0xFF06050A),
+          woodLight: Color(0xFF342D27),
+          woodDark: Color(0xFF13100E),
+          wallTop: Color(0xFF13100E),
+          wallBottom: Color(0xFF070605),
           accent: Color(0xFFC8B07A),
           accentDark: Color(0xFF5E4A28),
           ambientGlow: Color(0xFFB59060),

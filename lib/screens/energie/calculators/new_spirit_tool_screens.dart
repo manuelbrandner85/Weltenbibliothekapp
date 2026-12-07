@@ -59,7 +59,7 @@ class _MoonPhaseTrackerScreenState extends State<MoonPhaseTrackerScreen> {
 
     return WBScaffold(
       world: WBWorld.energie,
-      backgroundColor: const Color(0xFF06040F),
+      backgroundColor: const Color(0xFF070608),
       appBar: WBGlassAppBar(
         world: WBWorld.energie,
         title: '🌙 Mondphasen-Tracker',
@@ -363,7 +363,7 @@ class _MoonPhaseTrackerScreenState extends State<MoonPhaseTrackerScreen> {
     showDialog(
       context: context,
       builder: (context) => WBAlertDialog(
-        backgroundColor: Color(0xFF1A1A2E),
+        backgroundColor: Color(0xFF1E1922),
         title: Row(
           children: [
             WBEmojiIcon(_getMoonEmoji(phase['phase']), size: 32),

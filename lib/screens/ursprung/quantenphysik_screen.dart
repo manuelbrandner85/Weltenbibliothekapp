@@ -31,8 +31,8 @@ class _QuantenphysikScreenState extends State<QuantenphysikScreen>
     with TickerProviderStateMixin {
   static const _cyan = Color(0xFF00D4AA);
   static const _cyanAccent = Color(0xFF00FFD4);
-  static const _bgDeep = Color(0xFF050510);
-  static const _surface = Color(0xFF080818);
+  static const _bgDeep = Color(0xFF090705);
+  static const _surface = Color(0xFF0E0A08);
 
   // Width at and above which the canvas and the controls are shown in two
   // columns instead of stacking. Tuned to tablet landscape / desktop.
@@ -857,7 +857,7 @@ class _QuantenphysikScreenState extends State<QuantenphysikScreen>
         decoration: WBBoxDecoration(
           world: WBWorld.ursprung,
           borderRadius: BorderRadius.circular(16),
-          color: const Color(0xFF03030D),
+          color: const Color(0xFF070604),
           border: Border.all(color: _cyan.withValues(alpha: 0.3)),
         ),
         child: ClipRRect(

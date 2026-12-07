@@ -44,7 +44,7 @@ class _MyInvestigationsScreenState extends State<MyInvestigationsScreen> {
   Widget build(BuildContext context) {
     return WBScaffold(
       world: WBWorld.materie,
-      backgroundColor: const Color(0xFF04080F),
+      backgroundColor: const Color(0xFF070808),
       appBar: WBGlassAppBar(
         world: WBWorld.materie,
         titleWidget: Row(

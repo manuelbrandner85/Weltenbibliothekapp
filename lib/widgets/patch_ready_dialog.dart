@@ -58,7 +58,7 @@ class _PatchReadyDialogState extends State<PatchReadyDialog> {
   @override
   Widget build(BuildContext context) {
     return Dialog(
-      backgroundColor: const Color(0xFF0A1020),
+      backgroundColor: const Color(0xFF120F0E),
       insetPadding: const EdgeInsets.symmetric(horizontal: 24, vertical: 32),
       shape: WBSlabShape(
         borderRadius: BorderRadius.circular(24),
@@ -236,7 +236,7 @@ class _PatchReadyDialogState extends State<PatchReadyDialog> {
                 ),
                 style: ElevatedButton.styleFrom(
                   backgroundColor: const Color(0xFF00E5FF),
-                  foregroundColor: const Color(0xFF04080F),
+                  foregroundColor: const Color(0xFF090706),
                   elevation: 0,
                   shape: WBSlabShape(
                     borderRadius: BorderRadius.circular(14),

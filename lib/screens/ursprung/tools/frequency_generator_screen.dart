@@ -20,7 +20,7 @@ class FrequencyGeneratorScreen extends StatefulWidget {
 class _FrequencyGeneratorScreenState extends State<FrequencyGeneratorScreen>
     with SingleTickerProviderStateMixin {
   static const _cyan = Color(0xFF00D4AA);
-  static const _bgDeep = Color(0xFF050510);
+  static const _bgDeep = Color(0xFF090705);
 
   double _frequency = 7.83;
   bool _playing = false;

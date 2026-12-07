@@ -613,7 +613,7 @@ class _PortalHomeScreenState extends State<PortalHomeScreen>
     // ✅ SMOOTH LOADING: Zeige Loader bis Portal bereit
     if (!_portalReady) {
       return Scaffold(
-        backgroundColor: const Color(0xFF0A192F),
+        backgroundColor: const Color(0xFF1A1614),
         body: Center(
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
@@ -691,8 +691,8 @@ class _PortalHomeScreenState extends State<PortalHomeScreen>
                   center: Alignment(0, 0.3),
                   radius: 1.4,
                   colors: [
-                    Color(0xFF0D0A1A),
-                    Color(0xFF050310),
+                    Color(0xFF0E0C0B),
+                    Color(0xFF080706),
                     Color(0xFF000004),
                   ],
                 ),

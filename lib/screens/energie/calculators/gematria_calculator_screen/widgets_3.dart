@@ -557,7 +557,7 @@ extension _Widgets3 on _GematriaCalculatorScreenState {
       ..shader = ui.Gradient.linear(
         const Offset(0, 0),
         const Offset(w, h),
-        [const Color(0xFF1A0033), const Color(0xFF000000)],
+        [const Color(0xFF19151C), const Color(0xFF000000)],
       );
     canvas.drawRect(const Rect.fromLTWH(0, 0, w, h), bgPaint);
 

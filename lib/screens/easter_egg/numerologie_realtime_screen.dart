@@ -3,8 +3,8 @@
 // Zeigt durchgehend (1Hz-Update): Tages-Quersumme, Stunden-Zahl, Minuten-Zahl,
 // kombinierte Master-Zahl, plus AI-Deutung der aktuellen Konstellation.
 
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:async';
-import 'dart:math' as math;
 import 'dart:ui';
 
 import 'package:flutter/material.dart';
@@ -24,7 +24,7 @@ class NumerologieRealtimeScreen extends StatefulWidget {
 
 class _NumerologieRealtimeScreenState extends State<NumerologieRealtimeScreen>
     with TickerProviderStateMixin {
-  static const Color _bgDark = Color(0xFF080313);
+  static const Color _bgDark = Color(0xFF0A0807);
 
   /// Theme-aware background. Light-Mode liefert helle `context.wb.bgVoid`,
   /// Dark-Mode behält den Original-Ton.
@@ -39,7 +39,6 @@ class _NumerologieRealtimeScreenState extends State<NumerologieRealtimeScreen>
   Timer? _tickTimer;
   DateTime _now = DateTime.now();
   late final AnimationController _glowCtrl;
-  late final AnimationController _ambientCtrl;
 
   static const _meanings = {
     1: 'Aufbruch · Pionier · Wille',
@@ -62,9 +61,6 @@ class _NumerologieRealtimeScreenState extends State<NumerologieRealtimeScreen>
     _glowCtrl =
         AnimationController(vsync: this, duration: const Duration(seconds: 4))
           ..repeat(reverse: true);
-    _ambientCtrl =
-        AnimationController(vsync: this, duration: const Duration(seconds: 12))
-          ..repeat();
     _tickTimer = Timer.periodic(const Duration(seconds: 1), (_) {
       if (mounted) setState(() => _now = DateTime.now());
     });
@@ -74,7 +70,6 @@ class _NumerologieRealtimeScreenState extends State<NumerologieRealtimeScreen>
   void dispose() {
     _tickTimer?.cancel();
     _glowCtrl.dispose();
-    _ambientCtrl.dispose();
     super.dispose();
   }
 
@@ -95,7 +90,7 @@ class _NumerologieRealtimeScreenState extends State<NumerologieRealtimeScreen>
     final minuteNum = _digitSum(_now.minute == 0 ? 60 : _now.minute);
     final masterNum = _digitSum(dateNum + hourNum + minuteNum);
 
-    return Scaffold(
+    return WBScaffold(
       backgroundColor: _bg(context),
       extendBodyBehindAppBar: true,
       appBar: WBGlassAppBar(
@@ -113,20 +108,11 @@ class _NumerologieRealtimeScreenState extends State<NumerologieRealtimeScreen>
       ),
       body: Stack(fit: StackFit.expand, children: [
         Container(
-          decoration: const BoxDecoration(
+          decoration: const WBBoxDecoration(
             gradient: RadialGradient(
               center: Alignment.center,
               radius: 1.5,
               colors: [Color(0x554A148C), Color(0x331A0B33), _bgDark],
-            ),
-          ),
-        ),
-        IgnorePointer(
-          child: AnimatedBuilder(
-            animation: _ambientCtrl,
-            builder: (_, __) => CustomPaint(
-              painter: _NumOrbsPainter(_ambientCtrl.value),
-              size: Size.infinite,
             ),
           ),
         ),
@@ -201,7 +187,7 @@ class _NumerologieRealtimeScreenState extends State<NumerologieRealtimeScreen>
                   filter: ImageFilter.blur(sigmaX: 10, sigmaY: 10),
                   child: Container(
                     padding: const EdgeInsets.all(14),
-                    decoration: BoxDecoration(
+                    decoration: WBBoxDecoration(
                       color: _primary.withValues(alpha: 0.1),
                       borderRadius: BorderRadius.circular(14),
                       border:
@@ -243,7 +229,7 @@ class _NumerologieRealtimeScreenState extends State<NumerologieRealtimeScreen>
         filter: ImageFilter.blur(sigmaX: 8, sigmaY: 8),
         child: Container(
           padding: const EdgeInsets.all(12),
-          decoration: BoxDecoration(
+          decoration: WBBoxDecoration(
             color: Colors.white.withValues(alpha: 0.04),
             borderRadius: BorderRadius.circular(12),
             border: Border.all(color: Colors.white12),
@@ -304,39 +290,3 @@ class _NumerologieRealtimeScreenState extends State<NumerologieRealtimeScreen>
   }
 }
 
-class _NumOrbsPainter extends CustomPainter {
-  final double t;
-  _NumOrbsPainter(this.t);
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    _draw(
-        canvas,
-        Offset(size.width * 0.2,
-            size.height * (0.3 + math.sin(t * 2 * math.pi) * 0.05)),
-        100,
-        const Color(0xFFAB47BC));
-    _draw(
-        canvas,
-        Offset(size.width * 0.85,
-            size.height * (0.55 + math.cos(t * 2 * math.pi) * 0.04)),
-        90,
-        const Color(0xFFFFD54F));
-    _draw(
-        canvas,
-        Offset(size.width * 0.5,
-            size.height * (0.92 + math.sin(t * math.pi) * 0.03)),
-        70,
-        const Color(0xFF7C4DFF));
-  }
-
-  void _draw(Canvas canvas, Offset c, double r, Color color) {
-    final p = Paint()
-      ..color = color.withValues(alpha: 0.10)
-      ..maskFilter = MaskFilter.blur(BlurStyle.normal, r * 0.5);
-    canvas.drawCircle(c, r, p);
-  }
-
-  @override
-  bool shouldRepaint(_NumOrbsPainter old) => old.t != t;
-}

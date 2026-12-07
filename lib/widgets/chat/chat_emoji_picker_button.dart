@@ -30,7 +30,7 @@ class ChatEmojiPickerButton extends StatelessWidget {
       onPressed: () async {
         final emoji = await showModalBottomSheet<String>(
           context: context,
-          backgroundColor: const Color(0xFF13132A),
+          backgroundColor: const Color(0xFF181512),
           shape: const WBSlabShape(
             borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
           ),

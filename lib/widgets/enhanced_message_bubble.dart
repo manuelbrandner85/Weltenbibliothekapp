@@ -747,7 +747,7 @@ class _EnhancedMessageBubbleState extends State<EnhancedMessageBubble> {
   void _showMessageActions(BuildContext context) {
     showModalBottomSheet(
       context: context,
-      backgroundColor: const Color(0xFF1A1A2E),
+      backgroundColor: const Color(0xFF201B18),
       builder: (ctx) {
         return SafeArea(
           child: Column(

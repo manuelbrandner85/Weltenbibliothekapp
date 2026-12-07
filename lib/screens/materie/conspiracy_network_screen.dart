@@ -25,7 +25,7 @@ import '../../widgets/cinematic/wb_glass_app_bar.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
 
 const _kAccent = Color(0xFFE53935);
-const _kSurface = Color(0xFF1A0000);
+const _kSurface = Color(0xFF0B0C0D);
 const _kMaxNodes = 50;
 
 enum _EntityType { person, organisation, location, concept }
@@ -541,14 +541,14 @@ class _ConspiracyNetworkScreenState extends State<ConspiracyNetworkScreen> {
     final hasFilter = _typeFilter.isNotEmpty || _propertyFilter.isNotEmpty;
     return WBScaffold(
       world: WBWorld.materie,
-      backgroundColor: const Color(0xFF04080F),
+      backgroundColor: const Color(0xFF070808),
       appBar: WBGlassAppBar(
         world: WBWorld.materie,
         title: 'Verflechtungs-Netz',
         actions: [
           if (_allEntries.isNotEmpty)
             IconButton(
-              icon: const Icon(Icons.bar_chart_rounded, color: _kAccent),
+              icon: const Icon(Icons.bar_chart_rounded, color: Color(0xFFEB6965)),
               tooltip: 'Statistiken',
               onPressed: _showStatsSheet,
             ),
@@ -559,7 +559,7 @@ class _ConspiracyNetworkScreenState extends State<ConspiracyNetworkScreen> {
                   : _viewMode == _ViewMode.list
                       ? Icons.account_tree
                       : Icons.bubble_chart,
-              color: _kAccent,
+              color: const Color(0xFFEB6965),
             ),
             tooltip: _viewMode == _ViewMode.graph
                 ? 'Listenansicht'
@@ -605,9 +605,9 @@ class _ConspiracyNetworkScreenState extends State<ConspiracyNetworkScreen> {
         decoration: InputDecoration(
           hintText: 'Thema suchen ...',
           hintStyle: const TextStyle(color: Colors.white38),
-          prefixIcon: const Icon(Icons.search, color: _kAccent),
+          prefixIcon: const Icon(Icons.search, color: Color(0xFFEB6965)),
           filled: true,
-          fillColor: _kSurface,
+          fillColor: const Color(0x66000000),
           border: WBInsetBorder(
             borderRadius: BorderRadius.circular(12),
             borderSide: BorderSide.none,
@@ -762,7 +762,7 @@ class _ConspiracyNetworkScreenState extends State<ConspiracyNetworkScreen> {
           ),
           if (hasFilter)
             const Text('  (gefiltert)',
-                style: TextStyle(color: _kAccent, fontSize: 11)),
+                style: TextStyle(color: const Color(0xFFEB6965), fontSize: 11)),
         ],
       ),
     );
@@ -915,7 +915,7 @@ class _ConspiracyNetworkScreenState extends State<ConspiracyNetworkScreen> {
                 _applyFilters();
               }),
               child: const Text('Filter zuruecksetzen',
-                  style: TextStyle(color: _kAccent)),
+                  style: TextStyle(color: const Color(0xFFEB6965))),
             ),
           ],
         ],
@@ -1464,7 +1464,7 @@ class _StatsSheet extends StatelessWidget {
                       ),
                       child: Text('$deg Links',
                           style:
-                              const TextStyle(color: _kAccent, fontSize: 10)),
+                              const TextStyle(color: Color(0xFFEB6965), fontSize: 10)),
                     ),
                   ],
                 ),
@@ -1523,7 +1523,7 @@ class _StatTile extends StatelessWidget {
           children: [
             Text(value,
                 style: const TextStyle(
-                    color: _kAccent,
+                    color: Color(0xFFEB6965),
                     fontSize: 20,
                     fontWeight: FontWeight.bold)),
             const SizedBox(height: 2),
@@ -1742,7 +1742,7 @@ class _NodeDetailSheet extends StatelessWidget {
                   TextSpan(
                       text: r.propertyLabel,
                       style: const TextStyle(
-                          color: _kAccent, fontWeight: FontWeight.bold)),
+                          color: Color(0xFFEB6965), fontWeight: FontWeight.bold)),
                   const TextSpan(text: '  '),
                   TextSpan(text: otherLabel),
                   TextSpan(

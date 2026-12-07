@@ -131,7 +131,7 @@ class _FrequencySessionScreenState extends State<FrequencySessionScreen> {
       context: context,
       builder: (context) => StatefulBuilder(
         builder: (context, setDialogState) => WBAlertDialog(
-          backgroundColor: const Color(0xFF050310),
+          backgroundColor: const Color(0xFF080609),
           title: const Text('🎵 Neue Frequenz-Session',
               style: TextStyle(color: Colors.amber)),
           content: SingleChildScrollView(
@@ -242,7 +242,7 @@ class _FrequencySessionScreenState extends State<FrequencySessionScreen> {
         padding: const EdgeInsets.all(24),
         decoration: const WBBoxDecoration(
           world: WBWorld.energie,
-          color: Color(0xFF1A1A2E),
+          color: Color(0xFF1E1922),
           borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
         ),
         child: SafeArea(
@@ -331,7 +331,7 @@ class _FrequencySessionScreenState extends State<FrequencySessionScreen> {
   Widget build(BuildContext context) {
     return WBScaffold(
       world: WBWorld.energie,
-      backgroundColor: const Color(0xFF06040F),
+      backgroundColor: const Color(0xFF070608),
       appBar: WBGlassAppBar(
         world: WBWorld.energie,
         title: '🎵 Frequenz-Sessions',
@@ -381,7 +381,7 @@ class _FrequencySessionScreenState extends State<FrequencySessionScreen> {
                     final freqData = _frequencies[freq] ?? _frequencies['528']!;
 
                     return Card(
-                      color: const Color(0xFF1A1A2E),
+                      color: const Color(0xFF1E1922),
                       margin: const EdgeInsets.only(bottom: 12),
                       child: ListTile(
                         leading: Container(

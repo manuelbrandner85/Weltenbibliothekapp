@@ -26,7 +26,7 @@ class EveryPoliticianCard extends StatelessWidget {
       padding: const EdgeInsets.all(20),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Row(children: [
-          const Icon(Icons.account_balance, color: _accent, size: 18),
+          const Icon(Icons.account_balance, color: Color(0xFF9E86D0), size: 18),
           const SizedBox(width: 8),
           const Text('POLITIKER WELTWEIT',
               style: TextStyle(
@@ -93,7 +93,7 @@ class EveryPoliticianCard extends StatelessWidget {
           child:
               Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Row(children: [
-              const Icon(Icons.person_pin, color: _accent, size: 15),
+              const Icon(Icons.person_pin, color: Color(0xFF9E86D0), size: 15),
               const SizedBox(width: 8),
               Expanded(
                   child: Text(p.name,
@@ -114,7 +114,7 @@ class EveryPoliticianCard extends StatelessWidget {
                         borderRadius: BorderRadius.circular(4)),
                     child: Text(p.position,
                         style: const TextStyle(
-                            color: _accent,
+                            color: Color(0xFF9E86D0),
                             fontSize: 9,
                             fontWeight: FontWeight.w700))),
               if (p.party.isNotEmpty)

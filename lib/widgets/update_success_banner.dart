@@ -80,7 +80,7 @@ class _UpdateSuccessBannerState extends State<UpdateSuccessBanner>
             child: Container(
               padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
               decoration: WBBoxDecoration(
-                color: const Color(0xFF0D2E1A),
+                color: const Color(0xFF27211D),
                 borderRadius: BorderRadius.circular(14),
                 border: Border.all(
                   color: const Color(0xFF00C853).withValues(alpha: 0.6),

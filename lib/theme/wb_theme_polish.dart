@@ -161,6 +161,8 @@ Widget wbKeyRelief(
   const light = Color(0x38FFFFFF);
   const dark = Color(0x52000000);
   return DecoratedBox(
+    decoration: const WBKeyFinish(),
+    child: DecoratedBox(
     decoration: BoxDecoration(
       gradient: LinearGradient(
         begin: Alignment.topCenter,
@@ -172,6 +174,7 @@ Widget wbKeyRelief(
       ),
     ),
     child: child,
+  ),
   );
 }
 

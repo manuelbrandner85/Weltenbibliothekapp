@@ -1,3 +1,4 @@
+import 'package:weltenbibliothek/utils/wb_error_text.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_photo_tile.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:flutter/material.dart';
@@ -49,7 +50,7 @@ class _VorhangHomeTabState extends State<VorhangHomeTab> {
   // Vorhang Farben
   static const _gold = Color(0xFFC9A84C);
   static const _bgBlack = Color(0xFF000000);
-  static const _surface = Color(0xFF0D0B00);
+  static const _surface = Color(0xFF0F0809);
 
   static const List<String> _branchOrder = [
     'Machtpsychologie',
@@ -112,7 +113,7 @@ class _VorhangHomeTabState extends State<VorhangHomeTab> {
       });
     } catch (e) {
       setState(() {
-        _error = e.toString();
+        _error = wbErrorText(e);
         _loading = false;
       });
     }

@@ -36,8 +36,8 @@ class _ImageForensicsScreenState extends State<ImageForensicsScreen>
   late AnimationController _pulseCtrl;
 
   // Colors
-  static const _bg = Color(0xFF060A14);
-  static const _card = Color(0xFF0D1525);
+  static const _bg = Color(0xFF090A0B);
+  static const _card = Color(0xFF131416);
   static const _blue = Color(0xFF2979FF);
   static const _green = Color(0xFF00E676);
   static const _red = Color(0xFFFF1744);

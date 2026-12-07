@@ -33,7 +33,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
       description:
           'Entdecke verborgenes Wissen aus vier Welten:\nMaterie, Energie, Vorhang & Ursprung',
       icon: Icons.auto_stories,
-      gradient: const [Color(0xFF050310), Color(0xFF0D0A1A)],
+      gradient: const [Color(0xFF080706), Color(0xFF0E0C0B)],
       world: WBWorld.neutral,
       backdrop: 'assets/backdrops/onboarding_hero.webp',
     ),
@@ -42,7 +42,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
       description:
           '50 Materie-Themen: Geopolitik, Verschwörungen,\nOSINT-Tools und investigative Recherche',
       icon: Icons.search,
-      gradient: const [Color(0xFF050310), Color(0xFF0A2452)],
+      gradient: const [Color(0xFF080706), Color(0xFF0A2452)],
       world: WBWorld.materie,
       backdrop: 'assets/backdrops/world_materie.webp',
     ),
@@ -51,7 +51,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
       description:
           '50 Energie-Themen: Meditation, Astrologie,\nChakren, Numerologie und Healing',
       icon: Icons.self_improvement,
-      gradient: const [Color(0xFF050310), Color(0xFF3B0D6E)],
+      gradient: const [Color(0xFF080706), Color(0xFF3B0D6E)],
       world: WBWorld.energie,
       backdrop: 'assets/backdrops/world_energie.webp',
     ),
@@ -60,7 +60,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
       description:
           'Echtzeit-Chat, Lesezeichen, Statistiken\nund gemeinsames Erforschen',
       icon: Icons.people,
-      gradient: const [Color(0xFF050310), Color(0xFF1A1A2E)],
+      gradient: const [Color(0xFF080706), Color(0xFF201B18)],
       world: WBWorld.neutral,
       backdrop: 'assets/backdrops/onboarding_hero.webp',
     ),
@@ -87,7 +87,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   @override
   Widget build(BuildContext context) {
     return WBScaffold(
-      backgroundColor: const Color(0xFF050310),
+      backgroundColor: const Color(0xFF080706),
       body: Stack(
         children: [
           // Vignette background

@@ -117,7 +117,7 @@ class _PollWidgetState extends State<PollWidget> {
       margin: const EdgeInsets.symmetric(vertical: 8, horizontal: 16),
       padding: const EdgeInsets.all(16),
       decoration: WBBoxDecoration(
-        color: const Color(0xFF1A1A2E),
+        color: const Color(0xFF201B18),
         borderRadius: BorderRadius.circular(12),
         border: Border.all(
             color: widget.worldColor.withValues(alpha: 0.5), width: 2),
@@ -379,7 +379,7 @@ class _CreatePollDialogState extends State<CreatePollDialog> {
   @override
   Widget build(BuildContext context) {
     return WBAlertDialog(
-      backgroundColor: const Color(0xFF1A1A2E),
+      backgroundColor: const Color(0xFF201B18),
       title: Row(
         children: [
           Icon(Icons.poll, color: widget.worldColor),

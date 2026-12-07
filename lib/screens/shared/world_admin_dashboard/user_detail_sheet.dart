@@ -71,7 +71,7 @@ class _UserDetailSheetState extends State<_UserDetailSheet> {
       maxChildSize: 0.95,
       builder: (ctx, scroll) => Container(
         decoration: const WBBoxDecoration(
-          color: Color(0xFF12121E),
+          color: Color(0xFF161311),
           borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
         ),
         child: Column(children: [

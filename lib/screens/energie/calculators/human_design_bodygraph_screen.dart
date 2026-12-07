@@ -32,7 +32,7 @@ class HumanDesignBodyGraphScreen extends StatefulWidget {
 
 class _HumanDesignBodyGraphScreenState extends State<HumanDesignBodyGraphScreen>
     with TickerProviderStateMixin {
-  static const Color _bgDark = Color(0xFF050414);
+  static const Color _bgDark = Color(0xFF0A080B);
 
   /// Theme-aware background. Light-Mode liefert helle `context.wb.bgVoid`,
   /// Dark-Mode behält den Original-Ton.
@@ -54,16 +54,12 @@ class _HumanDesignBodyGraphScreenState extends State<HumanDesignBodyGraphScreen>
   HumanDesignResult? _hd;
 
   late final AnimationController _revealCtrl;
-  late final AnimationController _ambientCtrl;
 
   @override
   void initState() {
     super.initState();
     _revealCtrl = AnimationController(
         vsync: this, duration: const Duration(milliseconds: 2000));
-    _ambientCtrl =
-        AnimationController(vsync: this, duration: const Duration(seconds: 11))
-          ..repeat();
     // Spirit-Audit-Fix: Geburts-Daten aus EnergieProfile holen statt
     // hardcoded 1990-06-21 12:00. Sonst sieht der User einen zufaelligen
     // Body-Graph der nichts mit ihm zu tun hat.
@@ -96,7 +92,6 @@ class _HumanDesignBodyGraphScreenState extends State<HumanDesignBodyGraphScreen>
   @override
   void dispose() {
     _revealCtrl.dispose();
-    _ambientCtrl.dispose();
     super.dispose();
   }
 
@@ -292,15 +287,6 @@ class _HumanDesignBodyGraphScreenState extends State<HumanDesignBodyGraphScreen>
               center: Alignment(0, -0.3),
               radius: 1.5,
               colors: [Color(0x4400796B), Color(0x33041A1F), _bgDark],
-            ),
-          ),
-        ),
-        IgnorePointer(
-          child: AnimatedBuilder(
-            animation: _ambientCtrl,
-            builder: (_, __) => CustomPaint(
-              painter: _HdOrbsPainter(_ambientCtrl.value),
-              size: Size.infinite,
             ),
           ),
         ),
@@ -942,42 +928,6 @@ class _BodyGraphPainter extends CustomPainter {
       old.reveal != reveal;
 }
 
-class _HdOrbsPainter extends CustomPainter {
-  final double t;
-  _HdOrbsPainter(this.t);
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    _draw(
-        canvas,
-        Offset(size.width * 0.18,
-            size.height * (0.3 + math.sin(t * 2 * math.pi) * 0.05)),
-        110,
-        const Color(0xFF00ACC1));
-    _draw(
-        canvas,
-        Offset(size.width * 0.85,
-            size.height * (0.55 + math.cos(t * 2 * math.pi) * 0.04)),
-        90,
-        const Color(0xFFFFB300));
-    _draw(
-        canvas,
-        Offset(size.width * 0.5,
-            size.height * (0.92 + math.sin(t * math.pi) * 0.03)),
-        70,
-        const Color(0xFFFFD54F));
-  }
-
-  void _draw(Canvas canvas, Offset c, double r, Color color) {
-    final p = Paint()
-      ..color = color.withValues(alpha: 0.10)
-      ..maskFilter = MaskFilter.blur(BlurStyle.normal, r * 0.5);
-    canvas.drawCircle(c, r, p);
-  }
-
-  @override
-  bool shouldRepaint(_HdOrbsPainter old) => old.t != t;
-}
 
 class _CenterInfoSheet extends StatelessWidget {
   final String centerKey;
@@ -1055,7 +1005,7 @@ class _CenterInfoSheet extends StatelessWidget {
         child: Container(
           padding: const EdgeInsets.fromLTRB(22, 18, 22, 28),
           decoration: BoxDecoration(
-            color: const Color(0xFF0B0716).withValues(alpha: 0.96),
+            color: const Color(0xFF0B090C).withValues(alpha: 0.96),
             border: Border(
                 top: BorderSide(
                     color: accent.withValues(alpha: 0.4), width: 1.4)),

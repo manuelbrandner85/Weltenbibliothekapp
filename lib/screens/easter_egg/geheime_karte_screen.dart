@@ -2,6 +2,7 @@
 // weltweit (heilige Staetten, antike Wunder, Naturphaenomene,
 // ungeloeste Raetsel). Inspiriert statt veraengstigt.
 
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:convert';
 import 'package:flutter/foundation.dart' show kDebugMode, debugPrint;
 import 'dart:math' as math;
@@ -410,7 +411,7 @@ class _GeheimeKarteScreenState extends State<GeheimeKarteScreen>
       SnackBar(
         content: Text('Karten-Link kopiert: $url'),
         behavior: SnackBarBehavior.floating,
-        backgroundColor: const Color(0xFF1A1A2E),
+        backgroundColor: const Color(0xFF201B18),
       ),
     );
   }
@@ -425,9 +426,9 @@ class _GeheimeKarteScreenState extends State<GeheimeKarteScreen>
     final filtered = _filtered;
     final totalVisited = _visited.length;
 
-    return Scaffold(
+    return WBScaffold(
       extendBodyBehindAppBar: true,
-      backgroundColor: const Color(0xFF02040A),
+      backgroundColor: const Color(0xFF050404),
       appBar: WBGlassAppBar(
         titleWidget: ShaderMask(
           shaderCallback: (rect) => const LinearGradient(
@@ -455,8 +456,8 @@ class _GeheimeKarteScreenState extends State<GeheimeKarteScreen>
                   center: Alignment(-0.3, -0.6),
                   radius: 1.3,
                   colors: [
-                    Color(0xFF0E0822),
-                    Color(0xFF02040A),
+                    Color(0xFF110F0D),
+                    Color(0xFF050404),
                   ],
                 ),
               ),
@@ -556,7 +557,7 @@ class _GeheimeKarteScreenState extends State<GeheimeKarteScreen>
               child: Container(
                 padding: const EdgeInsets.symmetric(
                     horizontal: WBSpace.md, vertical: WBSpace.xs),
-                decoration: BoxDecoration(
+                decoration: WBBoxDecoration(
                   color: Colors.white.withValues(alpha: 0.05),
                   borderRadius: BorderRadius.circular(WBRadius.pill),
                   border: Border.all(
@@ -626,7 +627,7 @@ class _GeheimeKarteScreenState extends State<GeheimeKarteScreen>
         duration: const Duration(milliseconds: 200),
         padding: const EdgeInsets.symmetric(
             horizontal: WBSpace.lg, vertical: WBSpace.sm),
-        decoration: BoxDecoration(
+        decoration: WBBoxDecoration(
           color: active
               ? color.withValues(alpha: 0.20)
               : Colors.white.withValues(alpha: 0.04),
@@ -707,9 +708,9 @@ class _PlaceCard extends StatelessWidget {
       child: BackdropFilter(
         filter: ImageFilter.blur(sigmaX: 14, sigmaY: 14),
         child: Container(
-          decoration: BoxDecoration(
+          decoration: WBBoxDecoration(
             color: Color.lerp(
-              const Color(0xFF0A0A18),
+              const Color(0xFF0D0B0A),
               Colors.black,
               visited ? 0.55 : 0.0,
             )!
@@ -739,7 +740,7 @@ class _PlaceCard extends StatelessWidget {
                     width: 52,
                     height: 52,
                     alignment: Alignment.center,
-                    decoration: BoxDecoration(
+                    decoration: WBBoxDecoration(
                       color: accent.withValues(alpha: 0.10),
                       borderRadius: BorderRadius.circular(WBRadius.md),
                       border: Border.all(
@@ -772,7 +773,7 @@ class _PlaceCard extends StatelessWidget {
                               Container(
                                 padding: const EdgeInsets.symmetric(
                                     horizontal: 6, vertical: 2),
-                                decoration: BoxDecoration(
+                                decoration: WBBoxDecoration(
                                   color: _kNaturColor.withValues(alpha: 0.20),
                                   borderRadius:
                                       BorderRadius.circular(WBRadius.pill),
@@ -862,7 +863,7 @@ class _PlaceCard extends StatelessWidget {
       child: Container(
         padding: const EdgeInsets.symmetric(
             horizontal: WBSpace.md, vertical: WBSpace.sm),
-        decoration: BoxDecoration(
+        decoration: WBBoxDecoration(
           color: color.withValues(alpha: 0.10),
           borderRadius: BorderRadius.circular(WBRadius.sm),
           border: Border.all(

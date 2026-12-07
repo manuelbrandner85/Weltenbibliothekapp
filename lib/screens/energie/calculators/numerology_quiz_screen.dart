@@ -141,7 +141,7 @@ class _NumerologyQuizScreenState extends State<NumerologyQuizScreen> {
   Widget build(BuildContext context) {
     return WBScaffold(
       world: WBWorld.energie,
-      backgroundColor: const Color(0xFF06040F),
+      backgroundColor: const Color(0xFF070608),
       extendBodyBehindAppBar: true,
       appBar: const WBGlassAppBar(
         title: 'Numerologie-Quiz',

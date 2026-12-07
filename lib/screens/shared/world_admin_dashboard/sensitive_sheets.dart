@@ -32,7 +32,7 @@ Future<void> showImpersonationSheet(
   await showModalBottomSheet<void>(
     context: context,
     isScrollControlled: true,
-    backgroundColor: const Color(0xFF0E0E18),
+    backgroundColor: const Color(0xFF110F0D),
     shape: const WBSlabShape(
       borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
     ),
@@ -236,7 +236,7 @@ class _ImpersonationViewState extends State<_ImpersonationView> {
               margin: const EdgeInsets.only(bottom: 4),
               padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
               decoration: WBBoxDecoration(
-                color: const Color(0xFF14141F),
+                color: const Color(0xFF181512),
                 borderRadius: BorderRadius.circular(8),
               ),
               child: Row(children: [
@@ -352,7 +352,7 @@ Future<void> showLinkedAccountsSheet(
   await showModalBottomSheet<void>(
     context: context,
     isScrollControlled: true,
-    backgroundColor: const Color(0xFF0E0E18),
+    backgroundColor: const Color(0xFF110F0D),
     shape: const WBSlabShape(
       borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
     ),
@@ -573,7 +573,7 @@ class _LinkedTile extends StatelessWidget {
       margin: const EdgeInsets.only(bottom: 8),
       padding: const EdgeInsets.all(12),
       decoration: WBBoxDecoration(
-        color: const Color(0xFF14141F),
+        color: const Color(0xFF181512),
         borderRadius: BorderRadius.circular(12),
         border: Border.all(color: accent.withValues(alpha: 0.2)),
       ),

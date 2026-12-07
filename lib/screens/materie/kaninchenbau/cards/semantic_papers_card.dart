@@ -28,7 +28,7 @@ class SemanticPapersCard extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(children: [
-            const Icon(Icons.schema, color: _accent, size: 18),
+            const Icon(Icons.schema, color: Color(0xFF9D7FD1), size: 18),
             const SizedBox(width: 8),
             const Text('WISSENSCHAFT · ZITATIONEN',
                 style: TextStyle(
@@ -139,7 +139,7 @@ class SemanticPapersCard extends StatelessWidget {
                 const SizedBox(width: 8),
                 Text('${p.year}',
                     style: TextStyle(
-                        color: _accent.withValues(alpha: 0.7),
+                        color: const Color(0xFF9D7FD1).withValues(alpha: 0.7),
                         fontSize: 10,
                         fontWeight: FontWeight.w600)),
               ],

@@ -213,7 +213,7 @@ extension _Widgets2 on _NumerologyCalculatorScreenState {
                 colors: [
                   color.withValues(alpha: 0.32),
                   Colors.white.withValues(alpha: 0.04),
-                  const Color(0xFF0A0613).withValues(alpha: 0.85),
+                  const Color(0xFF09080A).withValues(alpha: 0.85),
                 ],
               ),
               borderRadius: BorderRadius.circular(18),

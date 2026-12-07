@@ -4,8 +4,8 @@
 // Numerische Repetition (11:11), Verschwundenes Objekt. Speichert lokal in
 // SharedPreferences. Zeigt Cluster (z.B. "3 Glitches diese Woche").
 
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:convert';
-import 'dart:math' as math;
 import 'dart:ui';
 
 import 'package:flutter/material.dart';
@@ -28,10 +28,9 @@ class GlitchMatrixDetektorScreen extends StatefulWidget {
       _GlitchMatrixDetektorScreenState();
 }
 
-class _GlitchMatrixDetektorScreenState extends State<GlitchMatrixDetektorScreen>
-    with TickerProviderStateMixin {
+class _GlitchMatrixDetektorScreenState extends State<GlitchMatrixDetektorScreen> {
   static const _kKey = 'glitch_journal_v1';
-  static const Color _bgDark = Color(0xFF050010);
+  static const Color _bgDark = Color(0xFF080706);
 
   /// Theme-aware background. Light-Mode liefert helle `context.wb.bgVoid`,
   /// Dark-Mode behält den Original-Ton.
@@ -48,7 +47,6 @@ class _GlitchMatrixDetektorScreenState extends State<GlitchMatrixDetektorScreen>
   _GlitchType? _selectedType;
   final _noteCtrl = TextEditingController();
   int _intensity = 3;
-  late final AnimationController _ambientCtrl;
 
   // 4 verständliche Déjà-vu-Typen statt 6 esoterischer Begriffe
   static final _types = [
@@ -81,9 +79,6 @@ class _GlitchMatrixDetektorScreenState extends State<GlitchMatrixDetektorScreen>
   @override
   void initState() {
     super.initState();
-    _ambientCtrl =
-        AnimationController(vsync: this, duration: const Duration(seconds: 14))
-          ..repeat();
     _selectedType = _types.first;
     _load();
   }
@@ -91,7 +86,6 @@ class _GlitchMatrixDetektorScreenState extends State<GlitchMatrixDetektorScreen>
   @override
   void dispose() {
     _noteCtrl.dispose();
-    _ambientCtrl.dispose();
     super.dispose();
   }
 
@@ -143,12 +137,12 @@ class _GlitchMatrixDetektorScreenState extends State<GlitchMatrixDetektorScreen>
   @override
   Widget build(BuildContext context) {
     if (_loading) {
-      return Scaffold(
+      return WBScaffold(
         backgroundColor: _bg(context),
         body: const WBLoading(),
       );
     }
-    return Scaffold(
+    return WBScaffold(
       backgroundColor: _bg(context),
       extendBodyBehindAppBar: true,
       appBar: WBGlassAppBar(
@@ -166,7 +160,7 @@ class _GlitchMatrixDetektorScreenState extends State<GlitchMatrixDetektorScreen>
       ),
       body: Stack(fit: StackFit.expand, children: [
         Container(
-          decoration: const BoxDecoration(
+          decoration: const WBBoxDecoration(
             gradient: RadialGradient(
               center: Alignment.center,
               radius: 1.5,
@@ -174,12 +168,6 @@ class _GlitchMatrixDetektorScreenState extends State<GlitchMatrixDetektorScreen>
             ),
           ),
         ),
-        IgnorePointer(
-            child: AnimatedBuilder(
-          animation: _ambientCtrl,
-          builder: (_, __) => CustomPaint(
-              painter: _GmOrbsPainter(_ambientCtrl.value), size: Size.infinite),
-        )),
         const IgnorePointer(
             child: WBAmbientParticles(world: WBWorld.neutral, count: 40)),
         SafeArea(
@@ -193,7 +181,7 @@ class _GlitchMatrixDetektorScreenState extends State<GlitchMatrixDetektorScreen>
                   filter: ImageFilter.blur(sigmaX: 10, sigmaY: 10),
                   child: Container(
                     padding: const EdgeInsets.all(12),
-                    decoration: BoxDecoration(
+                    decoration: WBBoxDecoration(
                       color: _primary.withValues(alpha: 0.1),
                       borderRadius: BorderRadius.circular(14),
                       border:
@@ -216,7 +204,7 @@ class _GlitchMatrixDetektorScreenState extends State<GlitchMatrixDetektorScreen>
                   filter: ImageFilter.blur(sigmaX: 10, sigmaY: 10),
                   child: Container(
                     padding: const EdgeInsets.all(12),
-                    decoration: BoxDecoration(
+                    decoration: WBBoxDecoration(
                       color: Colors.white.withValues(alpha: 0.05),
                       borderRadius: BorderRadius.circular(14),
                       border: Border.all(
@@ -253,7 +241,7 @@ class _GlitchMatrixDetektorScreenState extends State<GlitchMatrixDetektorScreen>
                                   child: Container(
                                     padding: const EdgeInsets.symmetric(
                                         horizontal: 8, vertical: 5),
-                                    decoration: BoxDecoration(
+                                    decoration: WBBoxDecoration(
                                       color: sel
                                           ? t.color.withValues(alpha: 0.3)
                                           : Colors.white
@@ -375,7 +363,7 @@ class _GlitchMatrixDetektorScreenState extends State<GlitchMatrixDetektorScreen>
                   return Container(
                     margin: const EdgeInsets.only(bottom: 6),
                     padding: const EdgeInsets.all(10),
-                    decoration: BoxDecoration(
+                    decoration: WBBoxDecoration(
                       color: Colors.white.withValues(alpha: 0.04),
                       borderRadius: BorderRadius.circular(10),
                       border: Border.all(color: t.color.withValues(alpha: 0.3)),
@@ -487,39 +475,3 @@ class _Glitch {
       );
 }
 
-class _GmOrbsPainter extends CustomPainter {
-  final double t;
-  _GmOrbsPainter(this.t);
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    _draw(
-        canvas,
-        Offset(size.width * 0.2,
-            size.height * (0.3 + math.sin(t * 2 * math.pi) * 0.05)),
-        100,
-        const Color(0xFFFF7043));
-    _draw(
-        canvas,
-        Offset(size.width * 0.85,
-            size.height * (0.55 + math.cos(t * 2 * math.pi) * 0.04)),
-        90,
-        const Color(0xFFFFD700));
-    _draw(
-        canvas,
-        Offset(size.width * 0.5,
-            size.height * (0.92 + math.sin(t * math.pi) * 0.03)),
-        70,
-        const Color(0xFFE91E63));
-  }
-
-  void _draw(Canvas canvas, Offset c, double r, Color color) {
-    final p = Paint()
-      ..color = color.withValues(alpha: 0.10)
-      ..maskFilter = MaskFilter.blur(BlurStyle.normal, r * 0.5);
-    canvas.drawCircle(c, r, p);
-  }
-
-  @override
-  bool shouldRepaint(_GmOrbsPainter old) => old.t != t;
-}

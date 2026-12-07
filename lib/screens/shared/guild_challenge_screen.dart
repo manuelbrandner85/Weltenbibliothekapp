@@ -105,8 +105,8 @@ class GuildChallengeScreen extends StatefulWidget {
 }
 
 class _GuildChallengeScreenState extends State<GuildChallengeScreen> {
-  static const _bg = Color(0xFF0D0D1A);
-  static const _card = Color(0xFF1A1A2E);
+  static const _bg = Color(0xFF100E0C);
+  static const _card = Color(0xFF201B18);
   static const _accent = Color(0xFF7C4DFF);
 
   final _supabase = Supabase.instance.client;
@@ -238,7 +238,7 @@ class _GuildChallengeScreenState extends State<GuildChallengeScreen> {
                 hintText: 'Neuen Wert eingeben...',
                 hintStyle: const TextStyle(color: Colors.white38),
                 filled: true,
-                fillColor: const Color(0xFF0D0D1A),
+                fillColor: const Color(0x66000000),
                 border: WBInsetBorder(
                   borderRadius: BorderRadius.circular(10),
                   borderSide: BorderSide(color: _accent.withAlpha(100)),

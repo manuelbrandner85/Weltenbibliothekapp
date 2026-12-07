@@ -25,7 +25,7 @@ class MuckRockCard extends StatelessWidget {
       padding: const EdgeInsets.all(20),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Row(children: [
-          const Icon(Icons.description, color: _accent, size: 18),
+          const Icon(Icons.description, color: Color(0xFFA89188), size: 18),
           const SizedBox(width: 8),
           const Text('FOIA-ANFRAGEN',
               style: TextStyle(
@@ -92,7 +92,7 @@ class MuckRockCard extends StatelessWidget {
               Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Row(children: [
               Icon(f.hasDocuments ? Icons.folder : Icons.folder_outlined,
-                  color: _accent, size: 15),
+                  color: const Color(0xFFA89188), size: 15),
               const SizedBox(width: 8),
               Expanded(
                   child: Text(f.title,
@@ -113,7 +113,7 @@ class MuckRockCard extends StatelessWidget {
                         borderRadius: BorderRadius.circular(4)),
                     child: Text(f.agency,
                         style: const TextStyle(
-                            color: _accent,
+                            color: Color(0xFFA89188),
                             fontSize: 9,
                             fontWeight: FontWeight.w700))),
               if (f.status.isNotEmpty)

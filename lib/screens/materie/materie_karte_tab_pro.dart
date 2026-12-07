@@ -195,7 +195,7 @@ class _MaterieKarteTabProState extends State<MaterieKarteTabPro>
   Widget build(BuildContext context) {
     return WBScaffold(
       world: WBWorld.materie,
-      backgroundColor: const Color(0xFF04080F),
+      backgroundColor: const Color(0xFF070808),
       body: Stack(
         children: [
           // Feature E: close radial menu on background tap
@@ -293,7 +293,7 @@ class _MaterieKarteTabProState extends State<MaterieKarteTabPro>
                 padding: const EdgeInsets.all(16),
                 decoration: WBBoxDecoration(
                   world: WBWorld.materie,
-                  color: const Color(0xFF04080F).withValues(alpha: 0.92),
+                  color: const Color(0xFF070808).withValues(alpha: 0.92),
                   borderRadius: BorderRadius.circular(16),
                   border: Border.all(
                       color: const Color(0xFF2979FF).withValues(alpha: 0.4)),
@@ -570,7 +570,7 @@ class _MaterieKarteTabProState extends State<MaterieKarteTabPro>
                     _selectedCategory = null; // "Alle" auswählen
                   });
                 },
-                backgroundColor: const Color(0xFF0A1020).withValues(alpha: 0.9),
+                backgroundColor: const Color(0xFF0F1011).withValues(alpha: 0.9),
                 selectedColor: Colors.white.withValues(alpha: 0.3),
                 labelStyle: TextStyle(
                   color: Colors.white,
@@ -1431,8 +1431,8 @@ class _MaterieKarteTabProState extends State<MaterieKarteTabPro>
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
           colors: [
-            const Color(0xFF0A1020).withValues(alpha: 0.98),
-            const Color(0xFF04080F).withValues(alpha: 0.98),
+            const Color(0xFF0F1011).withValues(alpha: 0.98),
+            const Color(0xFF070808).withValues(alpha: 0.98),
           ],
         ),
         borderRadius: BorderRadius.circular(16),
@@ -1665,7 +1665,7 @@ class _MaterieKarteTabProState extends State<MaterieKarteTabPro>
     final result = await showModalBottomSheet<String?>(
       context: context,
       isScrollControlled: true,
-      backgroundColor: const Color(0xFF0A1020),
+      backgroundColor: const Color(0xFF0F1011),
       shape: const WBSlabShape(
         borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
       ),

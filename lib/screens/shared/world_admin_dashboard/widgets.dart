@@ -420,7 +420,7 @@ class _UserTile extends StatelessWidget {
   Widget build(BuildContext context) => Container(
         margin: const EdgeInsets.symmetric(horizontal: 12, vertical: 5),
         decoration: WBBoxDecoration(
-          color: const Color(0xFF12121E),
+          color: const Color(0xFF161311),
           borderRadius: BorderRadius.circular(16),
           border: Border.all(color: Colors.white.withValues(alpha: 0.07)),
         ),
@@ -535,7 +535,7 @@ class _UserTile extends StatelessWidget {
             if (onChangeRole != null && !user.isWebOnly)
               PopupMenuButton<String>(
                 tooltip: 'Rolle aendern',
-                color: const Color(0xFF12121E),
+                color: const Color(0xFF161311),
                 shape: WBSlabShape(
                   borderRadius: BorderRadius.circular(12),
                   side: BorderSide(color: accent.withValues(alpha: 0.25)),
@@ -789,7 +789,7 @@ class _BulkActionBar extends StatelessWidget {
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
         decoration: WBBoxDecoration(
-          color: const Color(0xFF0B0817).withValues(alpha: 0.96),
+          color: const Color(0xFF0C0A09).withValues(alpha: 0.96),
           borderRadius: BorderRadius.circular(14),
           border: Border.all(
               color: accentBright.withValues(alpha: 0.45), width: 1.2),
@@ -895,7 +895,7 @@ class _ChatMsgTile extends StatelessWidget {
       margin: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
       padding: const EdgeInsets.all(12),
       decoration: WBBoxDecoration(
-        color: const Color(0xFF12121E),
+        color: const Color(0xFF161311),
         borderRadius: BorderRadius.circular(14),
         border: Border.all(color: Colors.white.withValues(alpha: 0.06)),
       ),
@@ -982,7 +982,7 @@ class _ClickableServiceRow extends StatelessWidget {
           margin: const EdgeInsets.only(bottom: 8),
           padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
           decoration: WBBoxDecoration(
-            color: const Color(0xFF12121E),
+            color: const Color(0xFF161311),
             borderRadius: BorderRadius.circular(14),
             border: Border.all(color: Colors.white.withValues(alpha: 0.07)),
           ),
@@ -1106,7 +1106,7 @@ class _OnlineDot extends StatelessWidget {
         decoration: BoxDecoration(
           shape: BoxShape.circle,
           color: s.color,
-          border: Border.all(color: const Color(0xFF12121E), width: 2),
+          border: Border.all(color: const Color(0xFF161311), width: 2),
           boxShadow: s.color == const Color(0xFF4CAF50)
               ? [
                   BoxShadow(
@@ -1190,7 +1190,7 @@ class _OnlineNowBlockState extends State<_OnlineNowBlock> {
 
     showModalBottomSheet(
       context: context,
-      backgroundColor: const Color(0xFF0A0A18),
+      backgroundColor: const Color(0xFF0D0B0A),
       isScrollControlled: true,
       shape: const WBSlabShape(
         borderRadius: BorderRadius.vertical(top: Radius.circular(22)),
@@ -1341,7 +1341,7 @@ class _OnlineNowBlockState extends State<_OnlineNowBlock> {
       return Container(
         height: 92,
         decoration: WBBoxDecoration(
-          color: const Color(0xFF12121E),
+          color: const Color(0xFF161311),
           borderRadius: BorderRadius.circular(14),
           border: Border.all(color: Colors.white.withValues(alpha: 0.06)),
         ),
@@ -1520,7 +1520,7 @@ class _ActivityHeatmapBlockState extends State<_ActivityHeatmapBlock> {
         height: 200,
         padding: const EdgeInsets.all(24),
         decoration: WBBoxDecoration(
-          color: const Color(0xFF12121E),
+          color: const Color(0xFF161311),
           borderRadius: BorderRadius.circular(14),
         ),
         child: const WBLoading(),
@@ -1534,7 +1534,7 @@ class _ActivityHeatmapBlockState extends State<_ActivityHeatmapBlock> {
     return Container(
       padding: const EdgeInsets.fromLTRB(12, 14, 12, 12),
       decoration: WBBoxDecoration(
-        color: const Color(0xFF12121E),
+        color: const Color(0xFF161311),
         borderRadius: BorderRadius.circular(14),
         border: Border.all(color: widget.accent.withValues(alpha: 0.18)),
       ),

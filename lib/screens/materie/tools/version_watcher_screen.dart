@@ -30,9 +30,8 @@ class VersionWatcherScreen extends StatefulWidget {
   State<VersionWatcherScreen> createState() => _VersionWatcherScreenState();
 }
 
-class _VersionWatcherScreenState extends State<VersionWatcherScreen>
-    with TickerProviderStateMixin {
-  static const Color _bgDark = Color(0xFF0F0608);
+class _VersionWatcherScreenState extends State<VersionWatcherScreen> {
+  static const Color _bgDark = Color(0xFF08090A);
 
   /// Theme-aware background. Light-Mode liefert helle `context.wb.bgVoid`,
   /// Dark-Mode behält den Original-Ton.
@@ -61,21 +60,16 @@ class _VersionWatcherScreenState extends State<VersionWatcherScreen>
   String _currentUrl = '';
   Map<String, String> _watchlist = {}; // url → lastKnownDigest
 
-  late final AnimationController _ambientCtrl;
 
   @override
   void initState() {
     super.initState();
-    _ambientCtrl =
-        AnimationController(vsync: this, duration: const Duration(seconds: 12))
-          ..repeat();
     _loadWatchlist();
   }
 
   @override
   void dispose() {
     _urlCtrl.dispose();
-    _ambientCtrl.dispose();
     super.dispose();
   }
 
@@ -287,15 +281,6 @@ class _VersionWatcherScreenState extends State<VersionWatcherScreen>
               center: Alignment(0, -0.3),
               radius: 1.5,
               colors: [Color(0x55BF360C), Color(0x33260C08), _bgDark],
-            ),
-          ),
-        ),
-        IgnorePointer(
-          child: AnimatedBuilder(
-            animation: _ambientCtrl,
-            builder: (_, __) => CustomPaint(
-              painter: _VwOrbsPainter(_ambientCtrl.value),
-              size: Size.infinite,
             ),
           ),
         ),
@@ -663,7 +648,7 @@ class _VersionWatcherScreenState extends State<VersionWatcherScreen>
         if (removed.isNotEmpty) ...[
           const Text('🔴 ENTFERNT',
               style: TextStyle(
-                  color: _removed,
+                  color: const Color(0xFFEB6965),
                   fontSize: 10,
                   letterSpacing: 2,
                   fontWeight: FontWeight.w700)),
@@ -725,7 +710,7 @@ class _VersionWatcherScreenState extends State<VersionWatcherScreen>
   void _showWatchlist() {
     showModalBottomSheet(
       context: context,
-      backgroundColor: const Color(0xFF1A0A0A),
+      backgroundColor: const Color(0xFF0E0F10),
       isScrollControlled: true,
       shape: const WBSlabShape(
         borderRadius: BorderRadius.vertical(top: Radius.circular(22)),
@@ -812,39 +797,3 @@ class _VersionWatcherScreenState extends State<VersionWatcherScreen>
   }
 }
 
-class _VwOrbsPainter extends CustomPainter {
-  final double t;
-  _VwOrbsPainter(this.t);
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    _draw(
-        canvas,
-        Offset(size.width * 0.18,
-            size.height * (0.3 + math.sin(t * 2 * math.pi) * 0.05)),
-        110,
-        const Color(0xFFFF7043));
-    _draw(
-        canvas,
-        Offset(size.width * 0.85,
-            size.height * (0.55 + math.cos(t * 2 * math.pi) * 0.04)),
-        100,
-        const Color(0xFFFFD54F));
-    _draw(
-        canvas,
-        Offset(size.width * 0.5,
-            size.height * (0.92 + math.sin(t * math.pi) * 0.03)),
-        75,
-        const Color(0xFFE53935));
-  }
-
-  void _draw(Canvas canvas, Offset c, double r, Color color) {
-    final p = Paint()
-      ..color = color.withValues(alpha: 0.10)
-      ..maskFilter = MaskFilter.blur(BlurStyle.normal, r * 0.5);
-    canvas.drawCircle(c, r, p);
-  }
-
-  @override
-  bool shouldRepaint(_VwOrbsPainter old) => old.t != t;
-}

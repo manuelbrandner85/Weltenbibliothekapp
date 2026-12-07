@@ -271,7 +271,7 @@ class MediaGridWidget extends StatelessWidget {
     showDialog(
       context: context,
       builder: (context) => WBAlertDialog(
-        backgroundColor: const Color(0xFF1A1A2E),
+        backgroundColor: const Color(0xFF201B18),
         title: Row(
           children: [
             Icon(Icons.perm_media, color: color),

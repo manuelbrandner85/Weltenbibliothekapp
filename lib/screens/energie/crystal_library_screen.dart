@@ -190,17 +190,17 @@ class _CrystalLibraryScreenState extends State<CrystalLibraryScreen>
   Widget build(BuildContext context) {
     return WBScaffold(
       world: WBWorld.energie,
-      backgroundColor: const Color(0xFF06040F),
+      backgroundColor: const Color(0xFF070608),
       body: NestedScrollView(
         headerSliverBuilder: (context, innerBoxIsScrolled) => [
           SliverAppBar(
-            backgroundColor: const Color(0xFF06040F),
+            backgroundColor: const Color(0xFF070608),
             expandedHeight: 180,
             pinned: true,
             actions: [
               PopupMenuButton<String>(
                 icon: const Icon(Icons.sort, color: Colors.white70),
-                color: const Color(0xFF1A1A2E),
+                color: const Color(0xFF1E1922),
                 onSelected: (value) {
                   setState(() => _sortBy = value);
                   _loadCrystals();
@@ -273,7 +273,7 @@ class _CrystalLibraryScreenState extends State<CrystalLibraryScreen>
       decoration: const WBBoxDecoration(
         world: WBWorld.energie,
         gradient: LinearGradient(
-          colors: [Color(0xFF1A0A2E), Color(0xFF06040F)],
+          colors: [Color(0xFF161319), Color(0xFF070608)],
           begin: Alignment.topCenter,
           end: Alignment.bottomCenter,
         ),
@@ -480,7 +480,7 @@ class _CrystalLibraryScreenState extends State<CrystalLibraryScreen>
       children: [
         Container(
           padding: const EdgeInsets.fromLTRB(16, 12, 16, 8),
-          color: const Color(0xFF0A0A0F),
+          color: const Color(0xFF0B090D),
           child: TextField(
             controller: _mineralSearchCtrl,
             style: const TextStyle(color: Colors.white),
@@ -499,7 +499,7 @@ class _CrystalLibraryScreenState extends State<CrystalLibraryScreen>
                     )
                   : null,
               filled: true,
-              fillColor: const Color(0xFF1A1A2E),
+              fillColor: const Color(0x66000000),
               border: WBInsetBorder(
                 borderRadius: BorderRadius.circular(30),
                 borderSide: BorderSide.none,
@@ -510,7 +510,7 @@ class _CrystalLibraryScreenState extends State<CrystalLibraryScreen>
         ),
         Container(
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
-          color: const Color(0xFF0A0A0F),
+          color: const Color(0xFF0B090D),
           child: Row(
             children: [
               const Icon(Icons.info_outline, size: 14, color: Colors.white38),
@@ -535,7 +535,7 @@ class _CrystalLibraryScreenState extends State<CrystalLibraryScreen>
 
   Widget _buildMineralCard(_MineralEntry m) {
     return Card(
-      color: const Color(0xFF1A1A2E),
+      color: const Color(0xFF1E1922),
       margin: const EdgeInsets.only(bottom: 10),
       shape: WBSlabShape(borderRadius: BorderRadius.circular(14)),
       child: ExpansionTile(
@@ -1310,7 +1310,7 @@ class _AddCrystalDialogState extends State<_AddCrystalDialog> {
   @override
   Widget build(BuildContext context) {
     return Dialog(
-      backgroundColor: const Color(0xFF1A1A2E),
+      backgroundColor: const Color(0xFF1E1922),
       shape: WBSlabShape(borderRadius: BorderRadius.circular(20)),
       child: SingleChildScrollView(
         child: Padding(
@@ -1557,7 +1557,7 @@ class _CrystalDetailsDialog extends StatelessWidget {
     }
 
     return Dialog(
-      backgroundColor: const Color(0xFF1A1A2E),
+      backgroundColor: const Color(0xFF1E1922),
       shape: WBSlabShape(borderRadius: BorderRadius.circular(20)),
       child: SingleChildScrollView(
         child: Padding(

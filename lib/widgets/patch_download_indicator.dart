@@ -69,7 +69,7 @@ class _PatchDownloadIndicatorState extends State<PatchDownloadIndicator>
         child: Container(
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
           decoration: WBBoxDecoration(
-            color: const Color(0xFF0A1020).withValues(alpha: 0.95),
+            color: const Color(0xFF120F0E).withValues(alpha: 0.95),
             borderRadius: BorderRadius.circular(16),
             border: Border.all(
               color: const Color(0xFF00E5FF).withValues(alpha: 0.4),

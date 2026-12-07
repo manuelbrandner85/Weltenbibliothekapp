@@ -271,8 +271,8 @@ class _ProfileSettingsScreenState extends State<ProfileSettingsScreen> {
                   begin: Alignment.topCenter,
                   end: Alignment.bottomCenter,
                   colors: [
-                    Color(0xFF0D0A1A),
-                    Color(0xFF050310),
+                    Color(0xFF0E0C0B),
+                    Color(0xFF080706),
                     Color(0xFF000004)
                   ],
                 ),
@@ -377,7 +377,7 @@ class _ProfileSettingsScreenState extends State<ProfileSettingsScreen> {
   Widget _buildAccountCard() {
     return Container(
       decoration: WBBoxDecoration(
-        color: const Color(0xFF12101C),
+        color: const Color(0xFF14110F),
         borderRadius: BorderRadius.circular(16),
         border: Border.all(color: Colors.redAccent.withValues(alpha: 0.25)),
       ),
@@ -413,7 +413,7 @@ class _ProfileSettingsScreenState extends State<ProfileSettingsScreen> {
     final ok = await showDialog<bool>(
       context: context,
       builder: (ctx) => WBAlertDialog(
-        backgroundColor: const Color(0xFF12101C),
+        backgroundColor: const Color(0xFF14110F),
         title: const Text('Einspruch einlegen',
             style: TextStyle(color: Colors.white)),
         content: TextField(
@@ -457,7 +457,7 @@ class _ProfileSettingsScreenState extends State<ProfileSettingsScreen> {
     final ok = await showDialog<bool>(
       context: context,
       builder: (ctx) => WBAlertDialog(
-        backgroundColor: const Color(0xFF12101C),
+        backgroundColor: const Color(0xFF14110F),
         title:
             const Text('Konto-Löschung', style: TextStyle(color: Colors.white)),
         // 2026-06-07: DSGVO-konforme Aufklärung. User soll wissen, dass
@@ -2008,7 +2008,7 @@ class _PrivacyModeCardState extends State<_PrivacyModeCard> {
     final enabled = PrivacyModeService.instance.enabled;
     return Container(
       decoration: WBBoxDecoration(
-        color: const Color(0xFF12121E),
+        color: const Color(0xFF161311),
         borderRadius: BorderRadius.circular(14),
         border: Border.all(
           color:

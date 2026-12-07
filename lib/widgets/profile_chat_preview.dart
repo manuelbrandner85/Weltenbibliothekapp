@@ -35,7 +35,7 @@ class ProfileChatPreview extends StatelessWidget {
       padding: const EdgeInsets.all(14),
       decoration: WBBoxDecoration(
         borderRadius: BorderRadius.circular(14),
-        color: const Color(0xFF0D0D1A),
+        color: const Color(0xFF100E0C),
         border: Border.all(color: Colors.white.withValues(alpha: 0.08)),
       ),
       child: Column(

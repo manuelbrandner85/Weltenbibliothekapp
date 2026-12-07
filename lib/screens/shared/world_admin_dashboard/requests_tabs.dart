@@ -77,7 +77,7 @@ class _UsernameRequestsTabState extends ConsumerState<_UsernameRequestsTab> {
     if (!mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(SnackBar(
       content: Text(msg),
-      backgroundColor: color ?? const Color(0xFF1A1A2E),
+      backgroundColor: color ?? const Color(0xFF201B18),
       duration: const Duration(seconds: 3),
     ));
   }
@@ -87,7 +87,7 @@ class _UsernameRequestsTabState extends ConsumerState<_UsernameRequestsTab> {
       context: context,
       barrierDismissible: false,
       builder: (_) => WBAlertDialog(
-        backgroundColor: const Color(0xFF1A1A2E),
+        backgroundColor: const Color(0xFF201B18),
         shape: WBSlabShape(borderRadius: BorderRadius.circular(20)),
         title: Text(title,
             style: const TextStyle(
@@ -173,7 +173,7 @@ class _UsernameRequestsTabState extends ConsumerState<_UsernameRequestsTab> {
       context: context,
       barrierDismissible: false,
       builder: (_) => WBAlertDialog(
-        backgroundColor: const Color(0xFF1A1A2E),
+        backgroundColor: const Color(0xFF201B18),
         shape: WBSlabShape(borderRadius: BorderRadius.circular(20)),
         title: const Text('Antrag ablehnen',
             style: TextStyle(
@@ -193,7 +193,7 @@ class _UsernameRequestsTabState extends ConsumerState<_UsernameRequestsTab> {
               hintText: 'Notiz (optional, sichtbar fuer den User)',
               hintStyle: const TextStyle(color: Colors.white38, fontSize: 12),
               filled: true,
-              fillColor: const Color(0xFF0D0D1A),
+              fillColor: const Color(0x66000000),
               border: WBInsetBorder(
                   borderRadius: BorderRadius.circular(10),
                   borderSide: BorderSide.none),
@@ -273,7 +273,7 @@ class _UsernameRequestsTabState extends ConsumerState<_UsernameRequestsTab> {
         Container(
           padding: const EdgeInsets.fromLTRB(16, 14, 12, 10),
           decoration: BoxDecoration(
-            color: const Color(0xFF0D0D1A),
+            color: const Color(0xFF100E0C),
             border: Border(
                 bottom:
                     BorderSide(color: Colors.white.withValues(alpha: 0.05))),
@@ -374,7 +374,7 @@ class _UsernameRequestsTabState extends ConsumerState<_UsernameRequestsTab> {
         child: Container(
           padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
           decoration: BoxDecoration(
-            color: const Color(0xFF12121E).withValues(alpha: 0.88),
+            color: const Color(0xFF161311).withValues(alpha: 0.88),
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,

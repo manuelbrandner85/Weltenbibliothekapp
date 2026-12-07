@@ -27,8 +27,8 @@ class VoiceAffirmationScreen extends StatefulWidget {
 }
 
 class _VoiceAffirmationScreenState extends State<VoiceAffirmationScreen> {
-  static const _bg = Color(0xFF06040F);
-  static const _surface = Color(0xFF1A0820);
+  static const _bg = Color(0xFF070608);
+  static const _surface = Color(0xFF110E13);
   static const _accent = Color(0xFFE91E63);
   static const _kvKey = 'voice_affirmations_v1';
 
@@ -311,7 +311,7 @@ class _VoiceAffirmationScreenState extends State<VoiceAffirmationScreen> {
           onPressed: () => _play(a, loop: false),
           icon: Icon(
             playing ? Icons.stop_circle : Icons.play_circle_fill,
-            color: _accent,
+            color: const Color(0xFFEE5488),
             size: 40,
           ),
         ),

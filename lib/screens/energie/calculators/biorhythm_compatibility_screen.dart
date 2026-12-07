@@ -19,8 +19,8 @@ class BiorhythmCompatibilityScreen extends StatefulWidget {
 
 class _BiorhythmCompatibilityScreenState
     extends State<BiorhythmCompatibilityScreen> {
-  static const _bg = Color(0xFF06040F);
-  static const _surface = Color(0xFF100B1E);
+  static const _bg = Color(0xFF070608);
+  static const _surface = Color(0xFF100D12);
   static const _accent = Color(0xFF00897B);
 
   DateTime? _birthA;
@@ -117,7 +117,7 @@ class _BiorhythmCompatibilityScreenState
           border: Border.all(color: _accent.withValues(alpha: 0.3)),
         ),
         child: Row(children: [
-          const Icon(Icons.calendar_today, color: _accent),
+          const Icon(Icons.calendar_today, color: Color(0xFF299C90)),
           const SizedBox(width: 12),
           Expanded(
             child: Column(
@@ -258,7 +258,7 @@ class _BiorhythmCompatibilityScreenState
               ),
               Text('$score%',
                   style: TextStyle(
-                      color: _accent,
+                      color: const Color(0xFF299C90),
                       fontSize: 18,
                       fontWeight: FontWeight.bold)),
             ],

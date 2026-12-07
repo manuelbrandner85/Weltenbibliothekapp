@@ -23,7 +23,7 @@ extension _Widgets1 on _MaterieLiveChatScreenState {
       context: context,
       builder: (ctx) => StatefulBuilder(
         builder: (ctx, setLocal) => WBAlertDialog(
-          backgroundColor: const Color(0xFF1A1A2E),
+          backgroundColor: const Color(0xFF1A1C1F),
           title: const Text('Live-Session planen',
               style: TextStyle(color: Colors.white)),
           content: SingleChildScrollView(

@@ -1,3 +1,4 @@
+import 'package:weltenbibliothek/utils/wb_error_text.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:async';
 import 'package:flutter/material.dart';
@@ -23,7 +24,7 @@ class RvTrainerScreen extends StatefulWidget {
 
 class _RvTrainerScreenState extends State<RvTrainerScreen> {
   static const _cyan = Color(0xFF00D4AA);
-  static const _bgDeep = Color(0xFF050510);
+  static const _bgDeep = Color(0xFF090705);
 
   bool _loading = true;
   String? _error;
@@ -69,7 +70,7 @@ class _RvTrainerScreenState extends State<RvTrainerScreen> {
       });
     } catch (e) {
       setState(() {
-        _error = e.toString();
+        _error = wbErrorText(e);
         _loading = false;
       });
     }
@@ -136,7 +137,7 @@ class _RvTrainerScreenState extends State<RvTrainerScreen> {
       } catch (_) {/* non-fatal */}
     } catch (e) {
       setState(() {
-        _error = e.toString();
+        _error = wbErrorText(e);
         _loading = false;
       });
     }

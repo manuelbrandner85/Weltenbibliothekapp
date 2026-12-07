@@ -104,7 +104,7 @@ class _UrsprungWorldScreenState extends ConsumerState<UrsprungWorldScreen>
       child: WBScaffold(
         world: WBWorld.ursprung,
         extendBody: true,
-        backgroundColor: const Color(0xFF050510),
+        backgroundColor: const Color(0xFF090705),
         appBar: WBGlassAppBar(
           world: WBWorld.ursprung,
           showWorldSwitcher: true,
@@ -232,7 +232,7 @@ class _UrsprungWorldScreenState extends ConsumerState<UrsprungWorldScreen>
     HapticService.selectionClick();
     showModalBottomSheet<void>(
       context: context,
-      backgroundColor: const Color(0xFF0C0C14),
+      backgroundColor: const Color(0xFF100C09),
       shape: const WBSlabShape(
         borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
       ),
@@ -318,9 +318,9 @@ class _CosmicBackground extends StatelessWidget {
                 begin: Alignment.topCenter,
                 end: Alignment.bottomCenter,
                 colors: [
-                  Color(0xFF0A0A1A),
-                  Color(0xFF050510),
-                  Color(0xFF020208),
+                  Color(0xFF0F0B08),
+                  Color(0xFF090705),
+                  Color(0xFF040303),
                 ],
               ),
             ),

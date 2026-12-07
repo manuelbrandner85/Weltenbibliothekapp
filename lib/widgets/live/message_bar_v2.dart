@@ -47,13 +47,13 @@ class _WorldTokens {
       case 'energie':
         return const _WorldTokens(
           primary: Color(0xFF7C4DFF),
-          surface: Color(0xFF1A0820),
+          surface: Color(0xFF120F0E),
         );
       case 'materie':
       default:
         return const _WorldTokens(
           primary: Color(0xFF2196F3),
-          surface: Color(0xFF0A1929),
+          surface: Color(0xFF191613),
         );
     }
   }

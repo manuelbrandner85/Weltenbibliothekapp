@@ -87,7 +87,7 @@ class _MentorTourScreenState extends State<MentorTourScreen> {
   @override
   Widget build(BuildContext context) {
     return WBScaffold(
-      backgroundColor: const Color(0xFF050310),
+      backgroundColor: const Color(0xFF080706),
       body: SafeArea(
         child: Stack(
           children: [
@@ -158,7 +158,7 @@ class _MentorTourScreenState extends State<MentorTourScreen> {
                   colors: [
                     Color(0xFFE2C48A),
                     Color(0xFF7A5A2A),
-                    Color(0xFF3D2B14),
+                    Color(0xFF352D28),
                     Color(0xFFB08A4C),
                   ],
                   stops: [0, 0.4, 0.7, 1],
@@ -175,7 +175,7 @@ class _MentorTourScreenState extends State<MentorTourScreen> {
                 margin: const EdgeInsets.all(5),
                 decoration: const BoxDecoration(
                   shape: BoxShape.circle,
-                  color: Color(0xFF050310),
+                  color: Color(0xFF080706),
                 ),
                 child: const Icon(Icons.auto_awesome_rounded,
                     color: Color(0xFFC9A84C), size: 38),

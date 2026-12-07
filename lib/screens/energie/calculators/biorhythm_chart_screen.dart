@@ -43,7 +43,7 @@ class BiorhythmChartScreen extends StatefulWidget {
 
 class _BiorhythmChartScreenState extends State<BiorhythmChartScreen>
     with TickerProviderStateMixin {
-  static const Color _bgDark = Color(0xFF030814);
+  static const Color _bgDark = Color(0xFF0A080B);
 
   /// Theme-aware background. Light-Mode liefert helle `context.wb.bgVoid`,
   /// Dark-Mode behält den Original-Ton.
@@ -60,7 +60,6 @@ class _BiorhythmChartScreenState extends State<BiorhythmChartScreen>
   int _windowDays = 90;
   int _focusOffset = 0; // 0 = heute, +i = i Tage in der Zukunft
   late final AnimationController _drawCtrl;
-  late final AnimationController _ambientCtrl;
 
   static const List<_Cycle> _cycles = [
     _Cycle('physical', 'Physisch', 23, Color(0xFFE53935), '💪'),
@@ -80,10 +79,6 @@ class _BiorhythmChartScreenState extends State<BiorhythmChartScreen>
       vsync: this,
       duration: const Duration(milliseconds: 1500),
     );
-    _ambientCtrl = AnimationController(
-      vsync: this,
-      duration: const Duration(seconds: 10),
-    )..repeat();
     _drawCtrl.forward();
     // Spirit-Audit-Fix: Geburtsdatum aus EnergieProfile statt hardcoded
     // 1990-06-21. Biorhythmus haengt zu 100% am Geburtsdatum -- ohne
@@ -102,7 +97,6 @@ class _BiorhythmChartScreenState extends State<BiorhythmChartScreen>
   @override
   void dispose() {
     _drawCtrl.dispose();
-    _ambientCtrl.dispose();
     super.dispose();
   }
 
@@ -263,15 +257,6 @@ class _BiorhythmChartScreenState extends State<BiorhythmChartScreen>
                 center: Alignment(0, -0.3),
                 radius: 1.5,
                 colors: [Color(0x550D2F4E), Color(0x33060F1A), _bgDark],
-              ),
-            ),
-          ),
-          IgnorePointer(
-            child: AnimatedBuilder(
-              animation: _ambientCtrl,
-              builder: (_, __) => CustomPaint(
-                painter: _BioOrbsPainter(_ambientCtrl.value),
-                size: Size.infinite,
               ),
             ),
           ),
@@ -970,48 +955,4 @@ class _BiorhythmChartPainter extends CustomPainter {
 }
 
 // ── PAINTER: Bio-Orbs ────────────────────────────────────────────────────────
-class _BioOrbsPainter extends CustomPainter {
-  final double t;
-  _BioOrbsPainter(this.t);
 
-  @override
-  void paint(Canvas canvas, Size size) {
-    _draw(
-      canvas,
-      Offset(
-        size.width * 0.2,
-        size.height * (0.3 + math.sin(t * 2 * math.pi) * 0.05),
-      ),
-      100,
-      const Color(0xFF26C6DA),
-    );
-    _draw(
-      canvas,
-      Offset(
-        size.width * 0.85,
-        size.height * (0.6 + math.cos(t * 2 * math.pi) * 0.04),
-      ),
-      90,
-      const Color(0xFFFF6F00),
-    );
-    _draw(
-      canvas,
-      Offset(
-        size.width * 0.5,
-        size.height * (0.92 + math.sin(t * math.pi) * 0.03),
-      ),
-      70,
-      const Color(0xFFFFD54F),
-    );
-  }
-
-  void _draw(Canvas canvas, Offset c, double r, Color color) {
-    final p = Paint()
-      ..color = color.withValues(alpha: 0.10)
-      ..maskFilter = MaskFilter.blur(BlurStyle.normal, r * 0.5);
-    canvas.drawCircle(c, r, p);
-  }
-
-  @override
-  bool shouldRepaint(_BioOrbsPainter old) => old.t != t;
-}

@@ -585,7 +585,7 @@ class _KnowledgeGraphScreenState extends State<KnowledgeGraphScreen>
       context: context,
       builder: (ctx) => StatefulBuilder(
         builder: (ctx, setDialogState) => WBAlertDialog(
-          backgroundColor: const Color(0xFF0D0D1E),
+          backgroundColor: const Color(0xFF110E0D),
           title: Text(
             'Neuen Knoten erstellen',
             style: TextStyle(color: _accent),
@@ -621,7 +621,7 @@ class _KnowledgeGraphScreenState extends State<KnowledgeGraphScreen>
               const SizedBox(height: 12),
               DropdownButtonFormField<String>(
                 value: selectedType,
-                dropdownColor: const Color(0xFF1A1A2E),
+                dropdownColor: const Color(0xFF201B18),
                 style: const TextStyle(color: Colors.white),
                 decoration: const InputDecoration(
                   labelText: 'Typ',

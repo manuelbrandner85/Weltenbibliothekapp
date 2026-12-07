@@ -601,7 +601,7 @@ class _WorldAdminDashboardState extends ConsumerState<WorldAdminDashboard>
   }
 
   Widget _loadingScaffold() => WBScaffold(
-        backgroundColor: const Color(0xFF08080F),
+        backgroundColor: const Color(0xFF0A0907),
         body: Center(
           child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
             SizedBox(
@@ -623,7 +623,7 @@ class _WorldAdminDashboardState extends ConsumerState<WorldAdminDashboard>
       );
 
   Widget _accessDeniedScaffold({String? reason}) => WBScaffold(
-        backgroundColor: const Color(0xFF08080F),
+        backgroundColor: const Color(0xFF0A0907),
         appBar: WBGlassAppBar(
           world: WBWorld.neutral,
           title: 'Admin-Dashboard',

@@ -52,7 +52,7 @@ class _DreamInterpretationToolScreenState
   Widget build(BuildContext context) {
     return WBScaffold(
       world: WBWorld.energie,
-      backgroundColor: const Color(0xFF06040F),
+      backgroundColor: const Color(0xFF070608),
       appBar: AppBar(
         flexibleSpace: const WBAppBarWall(world: WBWorld.energie),
         backgroundColor: Colors.white.withValues(alpha: 0.05),
@@ -248,7 +248,7 @@ class _NewDreamTabState extends State<_NewDreamTab> {
                 colors: [
                   _kPurple.withValues(alpha: 0.15),
                   _kTeal.withValues(alpha: 0.07),
-                  const Color(0xFF06040F),
+                  const Color(0xFF070608),
                 ],
               ),
               borderRadius: BorderRadius.circular(16),
@@ -669,7 +669,7 @@ class _SymbolListTile extends StatelessWidget {
       builder: (_) => Container(
         decoration: WBBoxDecoration(
           world: WBWorld.energie,
-          color: const Color(0xFF0D0A1A),
+          color: const Color(0xFF0E0B0F),
           borderRadius: const BorderRadius.vertical(top: Radius.circular(20)),
           border: Border.all(color: _kPurple.withValues(alpha: 0.3), width: 1),
         ),
@@ -718,7 +718,7 @@ class _SymbolListTile extends StatelessWidget {
                     children: [
                       Text(t.$1,
                           style: const TextStyle(
-                              color: _kPurple,
+                              color: Color(0xFF9B78FF),
                               fontWeight: FontWeight.bold,
                               fontSize: 14)),
                       const SizedBox(height: 4),
@@ -787,7 +787,7 @@ class _JournalTabState extends State<_JournalTab> {
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (_) => WBAlertDialog(
-        backgroundColor: const Color(0xFF0D0A1A),
+        backgroundColor: const Color(0xFF0E0B0F),
         title:
             const Text('Traum löschen?', style: TextStyle(color: Colors.white)),
         content: const Text('Dieser Eintrag wird dauerhaft gelöscht.',
@@ -846,7 +846,7 @@ class _JournalTabState extends State<_JournalTab> {
             TextButton(
                 onPressed: _load,
                 child: const Text('Aktualisieren',
-                    style: TextStyle(color: _kPurple))),
+                    style: TextStyle(color: const Color(0xFF9B78FF)))),
           ],
         ),
       );

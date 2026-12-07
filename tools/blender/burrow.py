@@ -182,17 +182,17 @@ def papers(folder, screw, frames):
         a = math.radians(137.5) * k  # spread evenly around the middle
         rad = rnd.uniform(.5, .82)
         tilt = (rnd.uniform(.15, .4), rnd.uniform(0, TAU))
-        for c in range(COPIES):
+        roll = rnd.uniform(-.2, .2)
+        # One set behind the camera (it shades the lamp) and one in the far
+        # haze, so that the last frame meets the first.
+        for c in range(-1, COPIES + 1):
             d = d0 + c * S
             # upright when it is one metre in front of the camera
             turn = SWIRL * (d - 1) / S
             o = bpy.data.objects.new("paper", me)
             o.parent = screw
             o.location = (rad * math.cos(a + turn), rad * math.sin(a + turn), -d)
-            roll = turn + rnd.uniform(-.2, .2) if c == 0 else turn + last
-            if c == 0:
-                last = roll - turn
-            o.rotation_euler = (0, 0, roll)
+            o.rotation_euler = (0, 0, turn + roll)
             o.rotation_mode = "ZYX"  # flutter in the sheet's own axes, then the roll
             for ax, q in ((0, 0), (1, 1.7)):
                 o.driver_add("rotation_euler", ax).driver.expression = (
@@ -206,7 +206,7 @@ def papers(folder, screw, frames):
     for _ in range(90):
         d0, a, rad = rnd.uniform(0, S), rnd.uniform(0, TAU), rnd.uniform(.3, 1.25)
         me, e = rnd.choice(kinds), Euler([rnd.uniform(0, TAU) for _ in range(3)])
-        for c in range(2):
+        for c in range(-1, 3):
             t = SWIRL * c
             o = bpy.data.objects.new("scrap", me)
             o.parent = screw

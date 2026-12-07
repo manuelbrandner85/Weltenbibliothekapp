@@ -95,7 +95,7 @@ class _NotificationCenterButtonState extends State<NotificationCenterButton> {
                   color: Colors.red,
                   borderRadius: BorderRadius.circular(8),
                   border:
-                      Border.all(color: const Color(0xFF050310), width: 1.5),
+                      Border.all(color: const Color(0xFF080706), width: 1.5),
                 ),
                 child: Text(
                   _unread > 99 ? '99+' : '$_unread',
@@ -118,7 +118,7 @@ class _NotificationSheet {
   static Future<void> show(BuildContext context, {required Color accent}) {
     return showModalBottomSheet(
       context: context,
-      backgroundColor: const Color(0xFF0D0D1A),
+      backgroundColor: const Color(0xFF100E0C),
       isScrollControlled: true,
       shape: const WBSlabShape(
         borderRadius: BorderRadius.vertical(top: Radius.circular(20)),

@@ -551,11 +551,11 @@ class _MeditationTimerScreenState extends State<MeditationTimerScreen>
   Widget build(BuildContext context) {
     return WBScaffold(
       world: WBWorld.energie,
-      backgroundColor: const Color(0xFF06040F),
+      backgroundColor: const Color(0xFF070608),
       body: NestedScrollView(
         headerSliverBuilder: (ctx, innerBoxScrolled) => [
           SliverAppBar(
-            backgroundColor: const Color(0xFF06040F),
+            backgroundColor: const Color(0xFF070608),
             expandedHeight: 160,
             floating: false,
             pinned: true,
@@ -807,7 +807,7 @@ class _MeditationCard extends StatelessWidget {
             end: Alignment.bottomRight,
             colors: [
               med.color.withValues(alpha: 0.35),
-              const Color(0xFF0D0A1A),
+              const Color(0xFF0E0B0F),
             ],
           ),
           border: Border.all(
@@ -943,7 +943,7 @@ class _MeditationDetailSheet extends StatelessWidget {
       builder: (_, ctrl) => Container(
         decoration: WBBoxDecoration(
           world: WBWorld.energie,
-          color: const Color(0xFF0D0A1A),
+          color: const Color(0xFF0E0B0F),
           borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
           border: Border.all(color: med.color.withValues(alpha: 0.3), width: 1),
         ),
@@ -1228,7 +1228,7 @@ class _PersonalCard extends StatelessWidget {
         gradient: LinearGradient(
           colors: [
             color.withValues(alpha: 0.2),
-            const Color(0xFF0D0A1A),
+            const Color(0xFF0E0B0F),
           ],
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
@@ -1271,7 +1271,7 @@ class _PersonalCard extends StatelessWidget {
                 onPressed: () => showDialog(
                   context: context,
                   builder: (_) => WBAlertDialog(
-                    backgroundColor: const Color(0xFF1A1230),
+                    backgroundColor: const Color(0xFF19151D),
                     title: const Text('Löschen?',
                         style: TextStyle(color: Colors.white)),
                     content: const Text(
@@ -1426,7 +1426,7 @@ class _CreatePersonalSheetState extends State<_CreatePersonalSheet> {
       padding: EdgeInsets.fromLTRB(20, 20, 20, 24 + kbHeight),
       decoration: const WBBoxDecoration(
         world: WBWorld.energie,
-        color: Color(0xFF0D0A1A),
+        color: Color(0xFF0E0B0F),
         borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
       ),
       child: SingleChildScrollView(
@@ -1722,7 +1722,7 @@ class _HistoryTab extends StatelessWidget {
 
     return RefreshIndicator(
       color: const Color(0xFF7C4DFF),
-      backgroundColor: const Color(0xFF0D0A1A),
+      backgroundColor: const Color(0xFF0E0B0F),
       onRefresh: () async => onRefresh(),
       child: CustomScrollView(
         physics: const AlwaysScrollableScrollPhysics(),
@@ -2140,7 +2140,7 @@ class _MeditationSessionScreenState extends State<_MeditationSessionScreen>
                             onTap: () => showDialog(
                               context: context,
                               builder: (_) => WBAlertDialog(
-                                backgroundColor: const Color(0xFF1A1230),
+                                backgroundColor: const Color(0xFF19151D),
                                 title: const Text(
                                   'Session beenden?',
                                   style: TextStyle(color: Colors.white),
@@ -2364,7 +2364,7 @@ class _CompletionDialog extends StatelessWidget {
         padding: const EdgeInsets.all(28),
         decoration: WBBoxDecoration(
           world: WBWorld.energie,
-          color: const Color(0xFF0D0A1A),
+          color: const Color(0xFF0E0B0F),
           borderRadius: BorderRadius.circular(24),
           border: Border.all(color: color.withValues(alpha: 0.4), width: 1.5),
           boxShadow: [

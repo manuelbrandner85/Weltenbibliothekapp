@@ -68,8 +68,8 @@ class _DailyChallengesScreenState extends State<DailyChallengesScreen>
                   begin: Alignment.topCenter,
                   end: Alignment.bottomCenter,
                   colors: [
-                    Color(0xFF0D0A1A),
-                    Color(0xFF050310),
+                    Color(0xFF0E0C0B),
+                    Color(0xFF080706),
                     Color(0xFF000004)
                   ],
                 ),
@@ -261,7 +261,7 @@ class _DailyChallengesScreenState extends State<DailyChallengesScreen>
         decoration: WBBoxDecoration(
           color: isCompleted
               ? Colors.green.shade900.withValues(alpha: 0.3)
-              : const Color(0xFF1D1E33),
+              : const Color(0xFF241F1B),
           borderRadius: BorderRadius.circular(16),
           border: Border.all(
             color: isCompleted

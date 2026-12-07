@@ -71,7 +71,7 @@ class _SystemTabState extends State<_SystemTab> {
     final saved = await showDialog<bool>(
       context: context,
       builder: (ctx) => WBAlertDialog(
-        backgroundColor: const Color(0xFF12121E),
+        backgroundColor: const Color(0xFF161311),
         shape: WBSlabShape(borderRadius: BorderRadius.circular(20)),
         title: Row(children: [
           Icon(Icons.system_update_rounded, color: widget.accent, size: 20),
@@ -246,7 +246,7 @@ class _SystemTabState extends State<_SystemTab> {
     await showDialog<void>(
       context: context,
       builder: (ctx) => WBAlertDialog(
-        backgroundColor: const Color(0xFF12121E),
+        backgroundColor: const Color(0xFF161311),
         title: Row(children: [
           Icon(
             hasError ? Icons.warning_rounded : Icons.check_circle_rounded,
@@ -341,7 +341,7 @@ class _SystemTabState extends State<_SystemTab> {
     showDialog<void>(
       context: context,
       builder: (ctx) => WBAlertDialog(
-        backgroundColor: const Color(0xFF12121E),
+        backgroundColor: const Color(0xFF161311),
         title: Text(title, style: const TextStyle(color: Colors.white)),
         content: Text(body,
             style: const TextStyle(color: Colors.white70, height: 1.4)),
@@ -523,7 +523,7 @@ class _SystemTabState extends State<_SystemTab> {
                     showDialog(
                       context: context,
                       builder: (_) => WBAlertDialog(
-                        backgroundColor: const Color(0xFF1A1A2E),
+                        backgroundColor: const Color(0xFF201B18),
                         shape: WBSlabShape(
                             borderRadius: BorderRadius.circular(20)),
                         title: Text(e.key,

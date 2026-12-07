@@ -65,7 +65,7 @@ class _EverydayNumerologyScreenState extends State<EverydayNumerologyScreen> {
   Widget build(BuildContext context) {
     return WBScaffold(
       world: WBWorld.energie,
-      backgroundColor: const Color(0xFF06040F),
+      backgroundColor: const Color(0xFF070608),
       extendBodyBehindAppBar: true,
       appBar: const WBGlassAppBar(
         title: 'Alltags-Numerologie',
@@ -241,12 +241,12 @@ class _SectionCard extends StatelessWidget {
             children: [
               Row(
                 children: [
-                  Icon(icon, color: accent, size: 22),
+                  Icon(icon, color: wbReadable(accent), size: 22),
                   const SizedBox(width: 8),
                   Text(
                     title,
                     style: TextStyle(
-                      color: accent.withValues(alpha: 0.95),
+                      color: wbReadable(accent).withValues(alpha: 0.95),
                       fontWeight: FontWeight.w800,
                       fontSize: 15,
                       letterSpacing: 0.3,

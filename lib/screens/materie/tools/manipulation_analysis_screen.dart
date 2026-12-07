@@ -489,8 +489,8 @@ class _ManipulationAnalysisScreenState extends State<ManipulationAnalysisScreen>
   late AnimationController _pulse;
 
   // ── Palette ────────────────────────────────────────────────────────────────
-  static const _bg = Color(0xFF060A14);
-  static const _card = Color(0xFF0D1525);
+  static const _bg = Color(0xFF090A0B);
+  static const _card = Color(0xFF131416);
   static const _accent = Color(0xFFE91E63);
   static const _green = Color(0xFF00E676);
   static const _amber = Color(0xFFFFAB00);

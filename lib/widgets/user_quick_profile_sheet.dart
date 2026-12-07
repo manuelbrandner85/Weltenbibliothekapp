@@ -32,7 +32,7 @@ class UserQuickProfileSheet {
   }) {
     return showModalBottomSheet(
       context: context,
-      backgroundColor: const Color(0xFF0D0D1A),
+      backgroundColor: const Color(0xFF100E0C),
       shape: const WBSlabShape(
         borderRadius: BorderRadius.vertical(top: Radius.circular(22)),
       ),

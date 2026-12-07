@@ -101,7 +101,7 @@ class _PWAInstallPromptState extends State<PWAInstallPrompt>
       showDialog(
         context: context,
         builder: (context) => WBAlertDialog(
-          backgroundColor: const Color(0xFF1A1A2E),
+          backgroundColor: const Color(0xFF201B18),
           shape: WBSlabShape(
             borderRadius: BorderRadius.circular(20),
           ),

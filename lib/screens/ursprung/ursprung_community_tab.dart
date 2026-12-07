@@ -37,8 +37,8 @@ class UrsprungPostsScreen extends StatelessWidget {
 
 class _UrsprungCommunityTabState extends State<UrsprungCommunityTab> {
   static const _cyan = Color(0xFF00D4AA);
-  static const _bg = Color(0xFF050510);
-  static const _surface = Color(0xFF080818);
+  static const _bg = Color(0xFF090705);
+  static const _surface = Color(0xFF0E0A08);
 
   final _client = Supabase.instance.client;
   List<CommunityPost> _posts = [];
@@ -131,7 +131,7 @@ class _UrsprungCommunityTabState extends State<UrsprungCommunityTab> {
                 hintStyle:
                     TextStyle(color: Colors.white.withValues(alpha: 0.4)),
                 filled: true,
-                fillColor: const Color(0xFF0F0F28),
+                fillColor: const Color(0x66000000),
                 border: WBInsetBorder(
                   borderRadius: BorderRadius.circular(12),
                   borderSide: BorderSide.none,
@@ -264,7 +264,7 @@ class _UrsprungCommunityTabState extends State<UrsprungCommunityTab> {
 
   Widget _buildHeader() {
     return Container(
-      color: _surface,
+      color: const Color(0x59000000),
       padding: const EdgeInsets.fromLTRB(20, 16, 20, 12),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -291,7 +291,7 @@ class _UrsprungCommunityTabState extends State<UrsprungCommunityTab> {
 
   Widget _buildPillSwitcher() {
     return Container(
-      color: _bg,
+      color: Colors.transparent,
       padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
       child: Row(
         children: [
@@ -337,7 +337,7 @@ class _UrsprungCommunityTabState extends State<UrsprungCommunityTab> {
       margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
       decoration: WBBoxDecoration(
         world: WBWorld.ursprung,
-        color: _surface,
+        color: const Color(0x59000000),
         borderRadius: BorderRadius.circular(12),
         border: const Border(left: BorderSide(color: _cyan, width: 3)),
       ),

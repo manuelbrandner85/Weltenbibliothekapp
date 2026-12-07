@@ -244,7 +244,7 @@ class _AdminDashboardButtonState extends State<AdminDashboardButton> {
         icon: Icons.workspace_premium_rounded, // Krone-ähnlich
         accent: Color(0xFFC9A84C),
         accentBright: Color(0xFFE0C872),
-        deep: Color(0xFF1A1305),
+        deep: Color(0xFF161311),
       );
     }
     if (role == AppRoles.contentEditor) {
@@ -253,7 +253,7 @@ class _AdminDashboardButtonState extends State<AdminDashboardButton> {
         icon: Icons.edit_note_rounded,
         accent: Color(0xFFA855F7),
         accentBright: Color(0xFFC79AFF),
-        deep: Color(0xFF1A0D2E),
+        deep: Color(0xFF181412),
       );
     }
     if (role == AppRoles.moderator) {
@@ -262,7 +262,7 @@ class _AdminDashboardButtonState extends State<AdminDashboardButton> {
         icon: Icons.gavel_rounded,
         accent: Color(0xFF22C55E),
         accentBright: Color(0xFF55E089),
-        deep: Color(0xFF0A1F11),
+        deep: Color(0xFF1B1714),
       );
     }
     // Admin (Standard)
@@ -271,7 +271,7 @@ class _AdminDashboardButtonState extends State<AdminDashboardButton> {
       icon: Icons.shield_rounded,
       accent: Color(0xFF3B82F6),
       accentBright: Color(0xFF7DA7FF),
-      deep: Color(0xFF050D1F),
+      deep: Color(0xFF100E0C),
     );
   }
 }

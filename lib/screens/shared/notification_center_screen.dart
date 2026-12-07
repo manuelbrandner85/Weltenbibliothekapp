@@ -39,9 +39,9 @@ class _NotificationCenterScreenState extends State<NotificationCenterScreen> {
   Color get _accentLight =>
       _isEnergie ? const Color(0xFFCE93D8) : const Color(0xFFEF9A9A);
   Color get _bg =>
-      _isEnergie ? const Color(0xFF06040F) : const Color(0xFF04080F);
+      _isEnergie ? const Color(0xFF080706) : const Color(0xFF090706);
   Color get _card =>
-      _isEnergie ? const Color(0xFF100B1E) : const Color(0xFF0A1020);
+      _isEnergie ? const Color(0xFF100E0C) : const Color(0xFF120F0E);
 
   @override
   void initState() {
@@ -445,8 +445,8 @@ class _NotificationCenterScreenState extends State<NotificationCenterScreen> {
                   begin: Alignment.topCenter,
                   end: Alignment.bottomCenter,
                   colors: [
-                    Color(0xFF0D0A1A),
-                    Color(0xFF050310),
+                    Color(0xFF0E0C0B),
+                    Color(0xFF080706),
                     Color(0xFF000004)
                   ],
                 ),

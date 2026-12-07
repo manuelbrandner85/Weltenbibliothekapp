@@ -30,7 +30,7 @@ class SpiritProfileScreen extends StatefulWidget {
 }
 
 class _SpiritProfileScreenState extends State<SpiritProfileScreen> {
-  static const _bg = Color(0xFF06040F);
+  static const _bg = Color(0xFF070608);
   static const _purple = Color(0xFF9C27B0);
 
   final _storage = StorageService();
@@ -113,7 +113,7 @@ class _SpiritProfileScreenState extends State<SpiritProfileScreen> {
         ),
         appBar: AppBar(
           flexibleSpace: const WBAppBarWall(world: WBWorld.energie),
-          backgroundColor: const Color(0xFF0D0D1A),
+          backgroundColor: const Color(0xFF0F0D11),
           elevation: 0,
           leading: IconButton(
             tooltip: 'Zurück',
@@ -204,7 +204,7 @@ class _InterpretationView extends StatelessWidget {
             end: Alignment.bottomRight,
             colors: [
               accent.withValues(alpha: 0.18),
-              const Color(0xFF100B1E),
+              const Color(0xFF100D12),
             ],
           ),
           borderRadius: BorderRadius.circular(18),

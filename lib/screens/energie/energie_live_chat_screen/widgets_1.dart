@@ -24,7 +24,7 @@ extension _Widgets1 on _EnergieLiveChatScreenState {
       context: context,
       builder: (ctx) => StatefulBuilder(
         builder: (ctx, setLocal) => WBAlertDialog(
-          backgroundColor: const Color(0xFF1A1A2E),
+          backgroundColor: const Color(0xFF1E1922),
           title: const Text('Live-Session planen',
               style: TextStyle(color: Colors.white)),
           content: SingleChildScrollView(
@@ -572,7 +572,7 @@ extension _Widgets1 on _EnergieLiveChatScreenState {
         final shouldUpload = await showDialog<bool>(
           context: context,
           builder: (context) => WBAlertDialog(
-            backgroundColor: const Color(0xFF0D0D1A),
+            backgroundColor: const Color(0xFF0F0D11),
             title: const Text(
               'Bild senden?',
               style: TextStyle(color: Colors.white),
@@ -764,7 +764,7 @@ extension _Widgets1 on _EnergieLiveChatScreenState {
     showDialog(
       context: context,
       builder: (context) => WBAlertDialog(
-        backgroundColor: const Color(0xFF1A1A2E),
+        backgroundColor: const Color(0xFF1E1922),
         title: Row(
           children: [
             WBEmojiIcon(room['icon'], size: 32),

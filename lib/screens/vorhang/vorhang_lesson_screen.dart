@@ -1,3 +1,4 @@
+import 'package:weltenbibliothek/utils/wb_error_text.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:convert';
 import 'package:flutter/foundation.dart' show kDebugMode, debugPrint;
@@ -44,7 +45,7 @@ class VorhangLessonScreen extends StatefulWidget {
 class _VorhangLessonScreenState extends State<VorhangLessonScreen> {
   static const _gold = Color(0xFFC9A84C);
   static const _bgBlack = Color(0xFF000000);
-  static const _surface = Color(0xFF0D0B00);
+  static const _surface = Color(0xFF0F0809);
 
   bool _loading = true;
   String? _error;
@@ -93,7 +94,7 @@ class _VorhangLessonScreenState extends State<VorhangLessonScreen> {
       });
     } catch (e) {
       setState(() {
-        _error = e.toString();
+        _error = wbErrorText(e);
         _loading = false;
       });
     }
@@ -1532,7 +1533,7 @@ class _LessonNotesTabState extends State<_LessonNotesTab> {
     showDialog(
       context: context,
       builder: (_) => WBAlertDialog(
-        backgroundColor: const Color(0xFF0D0B00),
+        backgroundColor: const Color(0xFF0F0809),
         title: const Text(
           'Alle Notizen exportiert',
           style: TextStyle(color: _gold),
@@ -1917,7 +1918,7 @@ class _ModuleRatingCardState extends State<_ModuleRatingCard> {
         SnackBar(
           content: Text('Danke für deine Bewertung: $stars/5'),
           duration: const Duration(seconds: 2),
-          backgroundColor: const Color(0xFF1A1230),
+          backgroundColor: const Color(0xFF211114),
         ),
       );
     }
@@ -1931,7 +1932,7 @@ class _ModuleRatingCardState extends State<_ModuleRatingCard> {
       decoration: WBBoxDecoration(
         world: WBWorld.vorhang,
         borderRadius: BorderRadius.circular(14),
-        color: const Color(0xFF160C24).withValues(alpha: 0.6),
+        color: const Color(0xFF180D0F).withValues(alpha: 0.6),
         border: Border.all(color: widget.accent.withValues(alpha: 0.3)),
       ),
       child: Column(

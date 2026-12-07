@@ -9,7 +9,7 @@ class BouncingDotsBubble extends StatefulWidget {
   const BouncingDotsBubble({
     super.key,
     required this.color,
-    this.bgColor = const Color(0xFF2A2A3E),
+    this.bgColor = const Color(0xFF322B26),
   });
 
   @override

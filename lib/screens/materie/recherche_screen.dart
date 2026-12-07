@@ -20,8 +20,8 @@ import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
 
 // Materie accent / dark-background
 const _kAccent = Color(0xFF2979FF);
-const _kBg = Color(0xFF04080F);
-const _kSurface = Color(0xFF0C0C1A);
+const _kBg = Color(0xFF070808);
+const _kSurface = Color(0xFF0D0D0F);
 
 class RechercheScreen extends StatefulWidget {
   const RechercheScreen({super.key});
@@ -201,7 +201,7 @@ class _HistoryTabState extends State<_HistoryTab> {
                       )
                     : null,
                 filled: true,
-                fillColor: _kSurface,
+                fillColor: const Color(0x66000000),
                 contentPadding: const EdgeInsets.symmetric(
                   vertical: 10,
                   horizontal: 12,

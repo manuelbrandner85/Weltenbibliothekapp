@@ -23,9 +23,9 @@ const _kPrimary = Color(0xFF1A237E); // Dunkelblau
 const _kSecondary = Color(0xFFFFD54F); // Gold
 // Legacy alias:
 const _kIndigo = Color(0xFFB9A6E8);
-const _kDarkBg = Color(0xFF06040F);
-const _kCardBg = Color(0xFF0D0D22);
-const _kBorder = Color(0xFF1A1A3E);
+const _kDarkBg = Color(0xFF070608);
+const _kCardBg = Color(0xFF110E13);
+const _kBorder = Color(0xFF201B24);
 
 final _db = Supabase.instance.client;
 
@@ -68,7 +68,7 @@ class _NatalChartToolScreenState extends State<NatalChartToolScreen>
           decoration: const WBBoxDecoration(
             world: WBWorld.energie,
             gradient: LinearGradient(
-              colors: [Color(0xFF1A237E), Color(0xFF0D0D3A)],
+              colors: [Color(0xFF1A237E), Color(0xFF1C1720)],
               begin: Alignment.centerLeft,
               end: Alignment.centerRight,
             ),
@@ -475,7 +475,7 @@ class _NewChartTabState extends State<_NewChartTab> {
         hintText: hint,
         hintStyle: const TextStyle(color: Colors.white38),
         filled: true,
-        fillColor: _kCardBg,
+        fillColor: const Color(0x66000000),
         enabledBorder: WBInsetBorder(
           borderRadius: BorderRadius.circular(10),
           borderSide: const BorderSide(color: _kBorder),
@@ -1546,7 +1546,7 @@ class _TransitTodayTab extends StatelessWidget {
           padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
           decoration: WBBoxDecoration(
             world: WBWorld.energie,
-            color: const Color(0xFF080D14),
+            color: const Color(0xFF0D0B0F),
             borderRadius: BorderRadius.circular(12),
             border: Border.all(color: _kSecondary.withValues(alpha: 0.3)),
           ),

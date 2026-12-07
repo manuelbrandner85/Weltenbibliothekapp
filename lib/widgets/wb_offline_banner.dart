@@ -81,7 +81,7 @@ class _WBOfflineBannerState extends State<WBOfflineBanner> {
   Widget _strip(double top) => Semantics(
         liveRegion: true,
         child: Material(
-          color: const Color(0xFF1B1D24),
+          color: const Color(0xFF211D19),
           child: Padding(
             padding: EdgeInsets.fromLTRB(16, top + 6, 16, 8),
             child: const Row(

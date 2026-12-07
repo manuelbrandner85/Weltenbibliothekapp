@@ -1,3 +1,4 @@
+import 'package:weltenbibliothek/utils/wb_error_text.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_photo_tile.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:flutter/material.dart';
@@ -61,8 +62,8 @@ class _UrsprungHomeTabState extends State<UrsprungHomeTab> {
   // URSPRUNG Farben
   static const _cyan = Color(0xFF00D4AA);
   static const _cyanAccent = Color(0xFF00FFD4);
-  static const _bgDeep = Color(0xFF050510);
-  static const _surface = Color(0xFF080818);
+  static const _bgDeep = Color(0xFF090705);
+  static const _surface = Color(0xFF0E0A08);
 
   // Branch-Keys wie in ursprung_modules (snake_case) -> Anzeige + Icon.
   static const List<String> _branchOrder = [
@@ -157,7 +158,7 @@ class _UrsprungHomeTabState extends State<UrsprungHomeTab> {
       });
     } catch (e) {
       setState(() {
-        _error = e.toString();
+        _error = wbErrorText(e);
         _loading = false;
       });
     }
@@ -1459,6 +1460,7 @@ class _MerkabaGatewayScreen extends StatelessWidget {
       world: WBWorld.ursprung,
       backgroundColor: const Color(0xFF000004),
       appBar: AppBar(
+flexibleSpace: const WBAppBarWall(world: WBWorld.ursprung),
         backgroundColor: Colors.transparent,
         elevation: 0,
         foregroundColor: Colors.white,

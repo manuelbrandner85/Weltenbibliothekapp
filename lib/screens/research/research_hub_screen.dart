@@ -17,7 +17,7 @@ class ResearchHubScreen extends StatelessWidget {
 
   static const _accent = Color(0xFFE53935);
   static const _bg = Color(0xFF0A0A0A);
-  static const _surface = Color(0xFF1A0000);
+  static const _surface = Color(0xFF0D0B0A);
 
   @override
   Widget build(BuildContext context) {

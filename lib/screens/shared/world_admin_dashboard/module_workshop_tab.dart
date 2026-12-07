@@ -290,7 +290,7 @@ class _ModuleWorkshopTabState extends State<_ModuleWorkshopTab>
     final lang = await showDialog<String>(
       context: context,
       builder: (ctx) => SimpleDialog(
-        backgroundColor: const Color(0xFF1A1A30),
+        backgroundColor: const Color(0xFF201C18),
         title: const Text('In welche Sprache uebersetzen?',
             style: TextStyle(color: Colors.white, fontSize: 15)),
         children: [
@@ -420,7 +420,7 @@ class _ModuleWorkshopTabState extends State<_ModuleWorkshopTab>
     showModalBottomSheet<void>(
       context: context,
       isScrollControlled: true,
-      backgroundColor: const Color(0xFF0E0E18),
+      backgroundColor: const Color(0xFF110F0D),
       shape: const WBSlabShape(
           borderRadius: BorderRadius.vertical(top: Radius.circular(20))),
       builder: (_) => _ModulePreviewSheet(m: m, accent: widget.accentBright),
@@ -432,7 +432,7 @@ class _ModuleWorkshopTabState extends State<_ModuleWorkshopTab>
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
         content: Text(text),
-        backgroundColor: const Color(0xFF1A1A30),
+        backgroundColor: const Color(0xFF201C18),
       ),
     );
   }
@@ -441,7 +441,7 @@ class _ModuleWorkshopTabState extends State<_ModuleWorkshopTab>
     await showDialog<void>(
       context: context,
       builder: (ctx) => WBAlertDialog(
-        backgroundColor: const Color(0xFF1A1A30),
+        backgroundColor: const Color(0xFF201C18),
         title: Text(title, style: const TextStyle(color: Colors.white)),
         content: SingleChildScrollView(
           child: Text(body,
@@ -1307,7 +1307,7 @@ class _ModuleWorkshopTabState extends State<_ModuleWorkshopTab>
     final ok = await showDialog<bool>(
           context: context,
           builder: (ctx) => WBAlertDialog(
-            backgroundColor: const Color(0xFF1A1A30),
+            backgroundColor: const Color(0xFF201C18),
             title: Text('Modul $code loeschen?',
                 style: const TextStyle(color: Colors.white)),
             content: const Text(
@@ -1357,7 +1357,7 @@ class _ModuleWorkshopTabState extends State<_ModuleWorkshopTab>
     final ok = await showDialog<bool>(
       context: context,
       builder: (ctx) => WBAlertDialog(
-        backgroundColor: const Color(0xFF1A1A30),
+        backgroundColor: const Color(0xFF201C18),
         title: Text('Modul $code editieren',
             style: const TextStyle(color: Colors.white)),
         content: const Text(
@@ -1719,7 +1719,7 @@ class _ModuleWorkshopTabState extends State<_ModuleWorkshopTab>
     final submitted = await showDialog<bool>(
       context: context,
       builder: (ctx) => WBAlertDialog(
-        backgroundColor: const Color(0xFF1A1A30),
+        backgroundColor: const Color(0xFF201C18),
         title: const Text('Neues interaktives Tool anfragen',
             style: TextStyle(color: Colors.white, fontSize: 16)),
         content: SingleChildScrollView(
@@ -1798,7 +1798,7 @@ class _ModuleWorkshopTabState extends State<_ModuleWorkshopTab>
     await showDialog<void>(
       context: context,
       builder: (ctx) => WBAlertDialog(
-        backgroundColor: const Color(0xFF1A1A30),
+        backgroundColor: const Color(0xFF201C18),
         title: Text(title, style: const TextStyle(color: Colors.white)),
         content: SingleChildScrollView(
           child: SelectableText(body,
@@ -2182,7 +2182,7 @@ class _FunctionWorkshopState extends State<_FunctionWorkshop>
   void _snack(String m, {Color? c}) {
     if (!mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-        content: Text(m), backgroundColor: c ?? const Color(0xFF1A1A30)));
+        content: Text(m), backgroundColor: c ?? const Color(0xFF201C18)));
   }
 
   bool _ideaBusy = false;
@@ -2571,7 +2571,7 @@ class _FunctionWorkshopState extends State<_FunctionWorkshop>
     final saved = await showDialog<bool>(
       context: context,
       builder: (ctx) => WBAlertDialog(
-        backgroundColor: const Color(0xFF1A1A30),
+        backgroundColor: const Color(0xFF201C18),
         title: Text(t == null ? 'Tool eintragen' : 'Tool bearbeiten',
             style: const TextStyle(color: Colors.white, fontSize: 15)),
         content: SingleChildScrollView(
@@ -3170,7 +3170,7 @@ class _FunctionWorkshopState extends State<_FunctionWorkshop>
                 child: DropdownButton<String>(
                   value: _activeTable,
                   isExpanded: true,
-                  dropdownColor: const Color(0xFF1A1A2E),
+                  dropdownColor: const Color(0xFF201B18),
                   hint: const Text('Auswaehlen …',
                       style: TextStyle(color: Colors.white38)),
                   style: const TextStyle(color: Colors.white, fontSize: 13),
@@ -3272,7 +3272,7 @@ class _FunctionWorkshopState extends State<_FunctionWorkshop>
     final ok = await showDialog<bool>(
       context: context,
       builder: (ctx) => WBAlertDialog(
-        backgroundColor: const Color(0xFF1A1A30),
+        backgroundColor: const Color(0xFF201C18),
         title: const Text('Eintrag loeschen?',
             style: TextStyle(color: Colors.white)),
         content:
@@ -3309,7 +3309,7 @@ class _FunctionWorkshopState extends State<_FunctionWorkshop>
     final saved = await showModalBottomSheet<bool>(
       context: context,
       isScrollControlled: true,
-      backgroundColor: const Color(0xFF12121E),
+      backgroundColor: const Color(0xFF161311),
       shape: const WBSlabShape(
           borderRadius: BorderRadius.vertical(top: Radius.circular(20))),
       builder: (ctx) => Padding(

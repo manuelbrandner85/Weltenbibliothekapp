@@ -26,8 +26,8 @@ class EpigenetikCoachScreen extends StatefulWidget {
 }
 
 class _EpigenetikCoachScreenState extends State<EpigenetikCoachScreen> {
-  static const _bg = Color(0xFF06040F);
-  static const _surface = Color(0xFF100B1E);
+  static const _bg = Color(0xFF070608);
+  static const _surface = Color(0xFF100D12);
   static const _accent = Color(0xFF00695C);
   static const _accentLight = Color(0xFF4DB6AC);
 

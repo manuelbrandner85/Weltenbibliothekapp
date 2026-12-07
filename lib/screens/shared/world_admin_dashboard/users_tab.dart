@@ -233,7 +233,7 @@ class _UsersTabState extends State<_UsersTab> {
     if (!mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(SnackBar(
       content: Text(msg),
-      backgroundColor: color ?? const Color(0xFF1A1A2E),
+      backgroundColor: color ?? const Color(0xFF201B18),
       duration: const Duration(seconds: 3),
     ));
   }
@@ -244,7 +244,7 @@ class _UsersTabState extends State<_UsersTab> {
       context: context,
       barrierDismissible: false,
       builder: (_) => WBAlertDialog(
-        backgroundColor: const Color(0xFF1A1A2E),
+        backgroundColor: const Color(0xFF201B18),
         shape: WBSlabShape(borderRadius: BorderRadius.circular(20)),
         title: Text(title,
             style: const TextStyle(
@@ -400,7 +400,7 @@ class _UsersTabState extends State<_UsersTab> {
       context: context,
       builder: (ctx) => StatefulBuilder(
         builder: (ctx2, setDs) => WBAlertDialog(
-          backgroundColor: const Color(0xFF12121E),
+          backgroundColor: const Color(0xFF161311),
           shape: WBSlabShape(borderRadius: BorderRadius.circular(20)),
           title: const Row(children: [
             Icon(Icons.volume_off_rounded, color: Colors.blueGrey, size: 20),
@@ -517,7 +517,7 @@ class _UsersTabState extends State<_UsersTab> {
       barrierDismissible: false,
       builder: (ctx) => StatefulBuilder(
         builder: (ctx2, setDs) => WBAlertDialog(
-          backgroundColor: const Color(0xFF12121E),
+          backgroundColor: const Color(0xFF161311),
           shape: WBSlabShape(borderRadius: BorderRadius.circular(20)),
           title: Row(children: [
             Container(
@@ -713,7 +713,7 @@ class _UsersTabState extends State<_UsersTab> {
             String? errorText;
             return StatefulBuilder(
               builder: (ctx2, setDs) => WBAlertDialog(
-                backgroundColor: const Color(0xFF12121E),
+                backgroundColor: const Color(0xFF161311),
                 shape: WBSlabShape(borderRadius: BorderRadius.circular(20)),
                 title: Row(children: [
                   const Icon(Icons.warning_amber_rounded,
@@ -848,7 +848,7 @@ class _UsersTabState extends State<_UsersTab> {
   Future<void> _showNotes(WorldUser u) async {
     await showModalBottomSheet<void>(
       context: context,
-      backgroundColor: const Color(0xFF12121E),
+      backgroundColor: const Color(0xFF161311),
       isScrollControlled: true,
       shape: const WBSlabShape(
         borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
@@ -864,7 +864,7 @@ class _UsersTabState extends State<_UsersTab> {
   Future<void> _showModuleAccess(WorldUser u) async {
     await showModalBottomSheet<void>(
       context: context,
-      backgroundColor: const Color(0xFF12121E),
+      backgroundColor: const Color(0xFF161311),
       isScrollControlled: true,
       shape: const WBSlabShape(
         borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
@@ -970,7 +970,7 @@ class _UsersTabState extends State<_UsersTab> {
     }
     final picked = await showModalBottomSheet<String>(
       context: context,
-      backgroundColor: const Color(0xFF12121E),
+      backgroundColor: const Color(0xFF161311),
       shape: const WBSlabShape(
         borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
       ),
@@ -1079,7 +1079,7 @@ class _UsersTabState extends State<_UsersTab> {
         bool _acknowledged = false;
         return StatefulBuilder(
           builder: (ctx, setDialogState) => WBAlertDialog(
-            backgroundColor: const Color(0xFF12121E),
+            backgroundColor: const Color(0xFF161311),
             title: const Row(children: [
               Icon(Icons.delete_forever_rounded, color: Colors.redAccent),
               SizedBox(width: 8),
@@ -1110,7 +1110,7 @@ class _UsersTabState extends State<_UsersTab> {
                       hintText: 'z.B. Account-Loeschung auf Wunsch',
                       hintStyle: const TextStyle(color: Colors.white24),
                       filled: true,
-                      fillColor: const Color(0xFF1A1A26),
+                      fillColor: const Color(0x66000000),
                       counterStyle: const TextStyle(color: Colors.white38),
                       border: WBInsetBorder(
                         borderRadius: BorderRadius.circular(8),
@@ -1131,7 +1131,7 @@ class _UsersTabState extends State<_UsersTab> {
                       hintText: u.username,
                       hintStyle: const TextStyle(color: Colors.white24),
                       filled: true,
-                      fillColor: const Color(0xFF1A1A26),
+                      fillColor: const Color(0x66000000),
                       border: WBInsetBorder(
                         borderRadius: BorderRadius.circular(8),
                         borderSide: BorderSide(
@@ -1242,7 +1242,7 @@ class _UsersTabState extends State<_UsersTab> {
       context: context,
       builder: (dialogCtx) => StatefulBuilder(
         builder: (ctx, setDialogState) => WBAlertDialog(
-          backgroundColor: const Color(0xFF12121E),
+          backgroundColor: const Color(0xFF161311),
           shape: WBSlabShape(borderRadius: BorderRadius.circular(20)),
           title: Row(children: [
             Container(
@@ -1449,7 +1449,7 @@ class _UsersTabState extends State<_UsersTab> {
         Column(children: [
           // ── Suchleiste + Filter ──────────────────────────────────
           Container(
-            color: const Color(0xFF0D0D1A),
+            color: const Color(0xFF100E0C),
             padding: const EdgeInsets.fromLTRB(12, 12, 12, 8),
             child: Column(children: [
               // User count + Quellen-Aufschluesselung + Refresh-Hint
@@ -1712,7 +1712,7 @@ class _UsersTabState extends State<_UsersTab> {
                   child: DropdownButtonHideUnderline(
                     child: DropdownButton<String>(
                       value: _sortMode,
-                      dropdownColor: const Color(0xFF1A1A2E),
+                      dropdownColor: const Color(0xFF201B18),
                       iconEnabledColor: Colors.white54,
                       style: const TextStyle(color: Colors.white, fontSize: 11),
                       isDense: true,
@@ -2039,7 +2039,7 @@ class _UsersTabState extends State<_UsersTab> {
     final reason = await showDialog<String>(
       context: context,
       builder: (ctx) => WBAlertDialog(
-        backgroundColor: const Color(0xFF12121E),
+        backgroundColor: const Color(0xFF161311),
         shape: WBSlabShape(borderRadius: BorderRadius.circular(16)),
         title: Text('${targets.length} Nutzer verwarnen',
             style: const TextStyle(color: Colors.white)),
@@ -2104,7 +2104,7 @@ class _UsersTabState extends State<_UsersTab> {
     newRole = await showDialog<String>(
       context: context,
       builder: (ctx) => WBAlertDialog(
-        backgroundColor: const Color(0xFF12121E),
+        backgroundColor: const Color(0xFF161311),
         shape: WBSlabShape(borderRadius: BorderRadius.circular(16)),
         title: Text('${targets.length} Nutzer: Rolle setzen',
             style: const TextStyle(color: Colors.white)),

@@ -42,8 +42,8 @@ class AuraQuizScreen extends StatefulWidget {
 }
 
 class _AuraQuizScreenState extends State<AuraQuizScreen> {
-  static const _bg = Color(0xFF06040F);
-  static const _surface = Color(0xFF100B1E);
+  static const _bg = Color(0xFF070608);
+  static const _surface = Color(0xFF100D12);
 
   // 7 Aura-Farben (entsprechen den 7 Hauptchakren).
   // Jede Antwort gibt Punkte auf 1-3 Farben (Indizes 0..6 für Rot..Violett/Weiß).

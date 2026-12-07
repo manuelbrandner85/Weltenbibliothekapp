@@ -4,8 +4,8 @@
 // ob heute eine Capsule "reift" - dann erscheint sie als Popup.
 // MVP: nur Liste der ausstehenden + gereiften Capsules.
 
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:convert';
-import 'dart:math' as math;
 import 'dart:ui';
 
 import 'package:flutter/material.dart';
@@ -25,10 +25,9 @@ class TimeCapsuleScreen extends StatefulWidget {
   State<TimeCapsuleScreen> createState() => _TimeCapsuleScreenState();
 }
 
-class _TimeCapsuleScreenState extends State<TimeCapsuleScreen>
-    with TickerProviderStateMixin {
+class _TimeCapsuleScreenState extends State<TimeCapsuleScreen> {
   static const _kKey = 'time_capsules_v1';
-  static const Color _bgDark = Color(0xFF03081C);
+  static const Color _bgDark = Color(0xFF0E0C0B);
 
   /// Theme-aware background. Light-Mode liefert helle `context.wb.bgVoid`,
   /// Dark-Mode behält den Original-Ton.
@@ -44,21 +43,16 @@ class _TimeCapsuleScreenState extends State<TimeCapsuleScreen>
   bool _loading = true;
   final _msgCtrl = TextEditingController();
   int _months = 3;
-  late final AnimationController _ambientCtrl;
 
   @override
   void initState() {
     super.initState();
-    _ambientCtrl =
-        AnimationController(vsync: this, duration: const Duration(seconds: 14))
-          ..repeat();
     _load();
   }
 
   @override
   void dispose() {
     _msgCtrl.dispose();
-    _ambientCtrl.dispose();
     super.dispose();
   }
 
@@ -123,7 +117,7 @@ class _TimeCapsuleScreenState extends State<TimeCapsuleScreen>
     showDialog(
         context: context,
         builder: (_) => AlertDialog(
-              backgroundColor: const Color(0xFF0F1E33),
+              backgroundColor: const Color(0xFF1F1B18),
               shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(16)),
               title: const Row(children: [
@@ -158,7 +152,7 @@ class _TimeCapsuleScreenState extends State<TimeCapsuleScreen>
   @override
   Widget build(BuildContext context) {
     if (_loading) {
-      return Scaffold(backgroundColor: _bg(context), body: const WBLoading());
+      return WBScaffold(backgroundColor: _bg(context), body: const WBLoading());
     }
     final ripe = _capsules
         .where((c) => !c.opened && DateTime.now().isAfter(c.openAt))
@@ -167,7 +161,7 @@ class _TimeCapsuleScreenState extends State<TimeCapsuleScreen>
         .where((c) => !c.opened && DateTime.now().isBefore(c.openAt))
         .toList();
     final opened = _capsules.where((c) => c.opened).toList();
-    return Scaffold(
+    return WBScaffold(
       backgroundColor: _bg(context),
       extendBodyBehindAppBar: true,
       appBar: WBGlassAppBar(
@@ -185,17 +179,11 @@ class _TimeCapsuleScreenState extends State<TimeCapsuleScreen>
       ),
       body: Stack(fit: StackFit.expand, children: [
         Container(
-            decoration: const BoxDecoration(
+            decoration: const WBBoxDecoration(
                 gradient: RadialGradient(
                     center: Alignment.center,
                     radius: 1.5,
                     colors: [Color(0x550D47A1), Color(0x33082E5C), _bgDark]))),
-        IgnorePointer(
-            child: AnimatedBuilder(
-                animation: _ambientCtrl,
-                builder: (_, __) => CustomPaint(
-                    painter: _TcOrbsPainter(_ambientCtrl.value),
-                    size: Size.infinite))),
         const IgnorePointer(
             child: WBAmbientParticles(world: WBWorld.neutral, count: 40)),
         SafeArea(
@@ -209,7 +197,7 @@ class _TimeCapsuleScreenState extends State<TimeCapsuleScreen>
                     filter: ImageFilter.blur(sigmaX: 10, sigmaY: 10),
                     child: Container(
                       padding: const EdgeInsets.all(12),
-                      decoration: BoxDecoration(
+                      decoration: WBBoxDecoration(
                         color: _primary.withValues(alpha: 0.1),
                         borderRadius: BorderRadius.circular(14),
                         border:
@@ -262,7 +250,7 @@ class _TimeCapsuleScreenState extends State<TimeCapsuleScreen>
                                     child: Container(
                                       padding: const EdgeInsets.symmetric(
                                           horizontal: 10, vertical: 5),
-                                      decoration: BoxDecoration(
+                                      decoration: WBBoxDecoration(
                                         color: sel
                                             ? _primary.withValues(alpha: 0.3)
                                             : Colors.white
@@ -359,7 +347,7 @@ class _TimeCapsuleScreenState extends State<TimeCapsuleScreen>
             onTap: ripe ? () => _open(c) : null,
             child: Container(
               padding: const EdgeInsets.all(10),
-              decoration: BoxDecoration(
+              decoration: WBBoxDecoration(
                 color: Colors.white.withValues(alpha: 0.04),
                 borderRadius: BorderRadius.circular(10),
                 border: Border.all(color: col.withValues(alpha: 0.4)),
@@ -436,34 +424,3 @@ class _Capsule {
       );
 }
 
-class _TcOrbsPainter extends CustomPainter {
-  final double t;
-  _TcOrbsPainter(this.t);
-  @override
-  void paint(Canvas canvas, Size size) {
-    _d(
-        canvas,
-        Offset(size.width * 0.2,
-            size.height * (0.3 + math.sin(t * 2 * math.pi) * 0.05)),
-        100,
-        const Color(0xFF42A5F5));
-    _d(
-        canvas,
-        Offset(size.width * 0.85,
-            size.height * (0.6 + math.cos(t * 2 * math.pi) * 0.04)),
-        90,
-        const Color(0xFFFFD700));
-  }
-
-  void _d(Canvas c, Offset o, double r, Color col) {
-    c.drawCircle(
-        o,
-        r,
-        Paint()
-          ..color = col.withValues(alpha: 0.1)
-          ..maskFilter = MaskFilter.blur(BlurStyle.normal, r * 0.5));
-  }
-
-  @override
-  bool shouldRepaint(_TcOrbsPainter o) => o.t != t;
-}

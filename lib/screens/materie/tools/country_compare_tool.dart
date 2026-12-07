@@ -11,8 +11,8 @@ import '../../../utils/osint_result_share.dart';
 // Datenquellen: mledoze/countries und Weltbank (kostenlos, kein API-Key).
 // ─────────────────────────────────────────────────────────────────────────────
 
-const _kBg = Color(0xFF0D0000);
-const _kSurface = Color(0xFF1A0808);
+const _kBg = Color(0xFF050606);
+const _kSurface = Color(0xFF0D0D0F);
 const _kAccent = Color(0xFFE53935);
 const _kText = Colors.white;
 const _kMuted = Color(0xFFB0A0A0);
@@ -285,7 +285,7 @@ class _CountryCompareToolState extends State<CountryCompareTool> {
           hintStyle: TextStyle(color: _kMuted.withValues(alpha: 0.6)),
           isDense: true,
           filled: true,
-          fillColor: _kBg,
+          fillColor: const Color(0x66000000),
           border: WBInsetBorder(
               borderRadius: BorderRadius.circular(8),
               borderSide: const BorderSide(color: _kBorder)),
@@ -334,11 +334,11 @@ class _CountryCompareToolState extends State<CountryCompareTool> {
     final ready = _a != null && _b != null;
     return WBScaffold(
       world: WBWorld.materie,
-      backgroundColor: const Color(0xFF04080F),
+      backgroundColor: const Color(0xFF070808),
       appBar: WBGlassAppBar(
         world: WBWorld.materie,
         titleWidget: Row(children: [
-          const Icon(Icons.public_rounded, color: _kAccent, size: 22),
+          const Icon(Icons.public_rounded, color: Color(0xFFEB6965), size: 22),
           const SizedBox(width: 8),
           const Text('Länder-Vergleich',
               style: TextStyle(color: _kText, fontWeight: FontWeight.bold)),
@@ -406,11 +406,11 @@ class _CountryCompareToolState extends State<CountryCompareTool> {
           ),
           if (_error != null)
             _card(Row(children: [
-              const Icon(Icons.error_outline, color: _kAccent, size: 18),
+              const Icon(Icons.error_outline, color: Color(0xFFEB6965), size: 18),
               const SizedBox(width: 8),
               Expanded(
                   child: Text(_error!,
-                      style: const TextStyle(color: _kAccent, fontSize: 13))),
+                      style: const TextStyle(color: Color(0xFFEB6965), fontSize: 13))),
             ])),
           if (ready)
             _card(

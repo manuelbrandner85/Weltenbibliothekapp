@@ -16,8 +16,8 @@ import '../../../widgets/wb_empty_text.dart';
 // ─────────────────────────────────────────────────────────────────────────────
 
 const _kAmber = Color(0xFFD4A24C);
-const _kDarkBg = Color(0xFF06040F);
-const _kCardBg = Color(0xFF1A1A2E);
+const _kDarkBg = Color(0xFF070608);
+const _kCardBg = Color(0xFF1E1922);
 const _kBorder = Color(0xFF2A2A4E);
 const _kPrimary = Color(0xFF8D6E63);
 const _kSecondary = Color(0xFF66BB6A);
@@ -68,7 +68,7 @@ class _AncestralWorkToolScreenState extends State<AncestralWorkToolScreen>
             gradient: LinearGradient(
               colors: [
                 _kPrimary.withValues(alpha: 0.85),
-                const Color(0xFF06040F),
+                const Color(0xFF070608),
               ],
               begin: Alignment.topCenter,
               end: Alignment.bottomCenter,
@@ -663,7 +663,7 @@ class _AncestorEditorSheetState extends State<_AncestorEditorSheet> {
         labelStyle: const TextStyle(color: Colors.white54),
         prefixIcon: Icon(icon, color: _kAmber),
         filled: true,
-        fillColor: _kCardBg,
+        fillColor: const Color(0x66000000),
         border: WBInsetBorder(
             borderRadius: BorderRadius.circular(12),
             borderSide: const BorderSide(color: _kBorder)),
@@ -688,7 +688,7 @@ class _AncestorEditorSheetState extends State<_AncestorEditorSheet> {
         labelStyle: const TextStyle(color: Colors.white54),
         prefixIcon: const Icon(Icons.account_tree_outlined, color: _kAmber),
         filled: true,
-        fillColor: _kCardBg,
+        fillColor: const Color(0x66000000),
         border: WBInsetBorder(
             borderRadius: BorderRadius.circular(12),
             borderSide: const BorderSide(color: _kBorder)),
@@ -1203,7 +1203,7 @@ class _PatternEditorSheetState extends State<_PatternEditorSheet> {
         labelStyle: const TextStyle(color: Colors.white54),
         prefixIcon: Icon(icon, color: _kAmber),
         filled: true,
-        fillColor: _kCardBg,
+        fillColor: const Color(0x66000000),
         border: WBInsetBorder(
             borderRadius: BorderRadius.circular(12),
             borderSide: const BorderSide(color: _kBorder)),
@@ -1228,7 +1228,7 @@ class _PatternEditorSheetState extends State<_PatternEditorSheet> {
         labelStyle: const TextStyle(color: Colors.white54),
         prefixIcon: const Icon(Icons.category_outlined, color: _kAmber),
         filled: true,
-        fillColor: _kCardBg,
+        fillColor: const Color(0x66000000),
         border: WBInsetBorder(
             borderRadius: BorderRadius.circular(12),
             borderSide: const BorderSide(color: _kBorder)),
@@ -1263,7 +1263,7 @@ class _PatternEditorSheetState extends State<_PatternEditorSheet> {
         labelStyle: const TextStyle(color: Colors.white54),
         prefixIcon: const Icon(Icons.flag_outlined, color: _kAmber),
         filled: true,
-        fillColor: _kCardBg,
+        fillColor: const Color(0x66000000),
         border: WBInsetBorder(
             borderRadius: BorderRadius.circular(12),
             borderSide: const BorderSide(color: _kBorder)),

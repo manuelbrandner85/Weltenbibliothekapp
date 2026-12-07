@@ -267,7 +267,7 @@ class _TarotLexiconScreenState extends State<TarotLexiconScreen> {
   Widget build(BuildContext context) {
     return WBScaffold(
       world: WBWorld.energie,
-      backgroundColor: const Color(0xFF06040F),
+      backgroundColor: const Color(0xFF070608),
       extendBodyBehindAppBar: true,
       appBar: const WBGlassAppBar(
         title: 'Tarot-Lexikon',
@@ -508,7 +508,7 @@ class _CardDetailSheet extends StatelessWidget {
           filter: ImageFilter.blur(sigmaX: 20, sigmaY: 20),
           child: Container(
             decoration: BoxDecoration(
-              color: const Color(0xFF0B0716).withValues(alpha: 0.96),
+              color: const Color(0xFF0B090C).withValues(alpha: 0.96),
               border: Border(
                   top: BorderSide(
                       color: accent.withValues(alpha: 0.4), width: 1.5)),

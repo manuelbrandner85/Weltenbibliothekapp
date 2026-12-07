@@ -134,7 +134,7 @@ class _NumerologyCalculatorScreenState extends State<NumerologyCalculatorScreen>
     return WBScaffold(
       world: WBWorld.energie,
       extendBodyBehindAppBar: true,
-      backgroundColor: const Color(0xFF050310),
+      backgroundColor: const Color(0xFF080609),
       floatingActionButton: _profile != null
           ? FloatingActionButton.extended(
               onPressed: _shareSoulPortrait,
@@ -169,7 +169,7 @@ class _NumerologyCalculatorScreenState extends State<NumerologyCalculatorScreen>
             child: BackdropFilter(
               filter: ImageFilter.blur(sigmaX: 12, sigmaY: 12),
               child: Container(
-                color: const Color(0xFF050310).withValues(alpha: 0.55),
+                color: const Color(0xFF080609).withValues(alpha: 0.55),
                 child: TabBar(
                   controller: _tabController,
                   isScrollable: true,
@@ -215,7 +215,7 @@ class _NumerologyCalculatorScreenState extends State<NumerologyCalculatorScreen>
                     colors: [
                       primaryColor.withValues(alpha: 0.22),
                       accentCyan.withValues(alpha: 0.10),
-                      const Color(0xFF050310),
+                      const Color(0xFF080609),
                     ],
                     stops: const [0.0, 0.45, 1.0],
                   ),
@@ -1458,7 +1458,7 @@ class _PartnerInputDialogState extends State<_PartnerInputDialog> {
   @override
   Widget build(BuildContext context) {
     return WBAlertDialog(
-      backgroundColor: const Color(0xFF1A1A2E),
+      backgroundColor: const Color(0xFF1E1922),
       title: Text(
         'Partner-Profil eingeben',
         style: TextStyle(color: Colors.white),
@@ -1544,7 +1544,7 @@ class _PartnerInputDialogState extends State<_PartnerInputDialog> {
           data: ThemeData.dark().copyWith(
             colorScheme: ColorScheme.dark(
               primary: Color(0xFFE91E63),
-              surface: Color(0xFF1A1A2E),
+              surface: Color(0xFF1E1922),
             ),
           ),
           child: child!,

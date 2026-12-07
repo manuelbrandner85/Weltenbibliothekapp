@@ -34,8 +34,8 @@ class _ChakraHubScreenState extends State<ChakraHubScreen>
   // Tracks which chakra card is expanded (-1 = none)
   int _expandedIndex = -1;
 
-  static const _bg = Color(0xFF06040F);
-  static const _card = Color(0xFF100B1E);
+  static const _bg = Color(0xFF070608);
+  static const _card = Color(0xFF100D12);
 
   // Chakra data: all 7 chakras in ascending order (root → crown)
   static const _chakras = [
@@ -226,6 +226,7 @@ class _ChakraHubScreenState extends State<ChakraHubScreen>
       backgroundColor: _bg,
       extendBodyBehindAppBar: true,
       appBar: AppBar(
+flexibleSpace: const WBAppBarWall(world: WBWorld.energie),
         backgroundColor: Colors.transparent,
         elevation: 0,
         leading: IconButton(
@@ -590,7 +591,7 @@ class _QuickActionButton extends StatelessWidget {
                     Text(
                       label,
                       style: TextStyle(
-                        color: color,
+                        color: wbReadable(color),
                         fontSize: 12,
                         fontWeight: FontWeight.bold,
                       ),
@@ -642,7 +643,7 @@ class _ChakraCard extends StatelessWidget {
           world: WBWorld.energie,
           color: isExpanded
               ? info.color.withValues(alpha: 0.12)
-              : const Color(0xFF100B1E).withValues(alpha: 0.9),
+              : const Color(0xFF100D12).withValues(alpha: 0.9),
           borderRadius: BorderRadius.circular(16),
           border: Border.all(
             color: isExpanded
@@ -704,7 +705,7 @@ class _ChakraCard extends StatelessWidget {
                           Text(
                             info.name,
                             style: TextStyle(
-                              color: info.color,
+                              color: wbReadable(info.color),
                               fontSize: 15,
                               fontWeight: FontWeight.bold,
                             ),
@@ -743,7 +744,7 @@ class _ChakraCard extends StatelessWidget {
                       child: Text(
                         info.mantra,
                         style: TextStyle(
-                          color: info.color,
+                          color: wbReadable(info.color),
                           fontSize: 11,
                           fontWeight: FontWeight.bold,
                           letterSpacing: 1,
@@ -819,13 +820,13 @@ class _ChakraCard extends StatelessWidget {
             ),
             child: Row(
               children: [
-                Icon(Icons.format_quote, color: info.color, size: 16),
+                Icon(Icons.format_quote, color: wbReadable(info.color), size: 16),
                 const SizedBox(width: 8),
                 Expanded(
                   child: Text(
                     info.affirmation,
                     style: TextStyle(
-                      color: info.color,
+                      color: wbReadable(info.color),
                       fontSize: 13,
                       fontStyle: FontStyle.italic,
                       fontWeight: FontWeight.w600,
@@ -881,7 +882,7 @@ class _MetaChip extends StatelessWidget {
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(icon, color: color, size: 13),
+          Icon(icon, color: wbReadable(color), size: 13),
           const SizedBox(width: 5),
           Text(
             label,
@@ -916,12 +917,12 @@ class _StateSection extends StatelessWidget {
       children: [
         Row(
           children: [
-            Icon(icon, color: color, size: 14),
+            Icon(icon, color: wbReadable(color), size: 14),
             const SizedBox(width: 6),
             Text(
               title,
               style: TextStyle(
-                color: color,
+                color: wbReadable(color),
                 fontSize: 12,
                 fontWeight: FontWeight.bold,
               ),
@@ -1014,8 +1015,9 @@ class _Chakra3DScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return WBScaffold(
       world: WBWorld.energie,
-      backgroundColor: const Color(0xFF0A0612),
+      backgroundColor: const Color(0xFF09080A),
       appBar: AppBar(
+flexibleSpace: const WBAppBarWall(world: WBWorld.energie),
         backgroundColor: Colors.transparent,
         elevation: 0,
         foregroundColor: Colors.white,

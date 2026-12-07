@@ -59,7 +59,7 @@ class _BookmarkCollectionsScreenState extends State<BookmarkCollectionsScreen> {
     final saved = await showModalBottomSheet<bool>(
       context: context,
       isScrollControlled: true,
-      backgroundColor: const Color(0xFF0D0D1A),
+      backgroundColor: const Color(0xFF100E0C),
       shape: const WBSlabShape(
         borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
       ),
@@ -234,8 +234,9 @@ class _BookmarkCollectionsScreenState extends State<BookmarkCollectionsScreen> {
   @override
   Widget build(BuildContext context) {
     return WBScaffold(
-      backgroundColor: const Color(0xFF050310),
+      backgroundColor: const Color(0xFF080706),
       appBar: AppBar(
+flexibleSpace: const WBAppBarWall(),
         backgroundColor: Colors.transparent,
         title: const Text('Bookmark-Sammlungen',
             style: TextStyle(color: Colors.white)),
@@ -355,8 +356,9 @@ class _CollectionDetailScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return WBScaffold(
-      backgroundColor: const Color(0xFF050310),
+      backgroundColor: const Color(0xFF080706),
       appBar: AppBar(
+flexibleSpace: const WBAppBarWall(),
         backgroundColor: Colors.transparent,
         title: Row(
           children: [

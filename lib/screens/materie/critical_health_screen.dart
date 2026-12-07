@@ -29,7 +29,7 @@ class _CriticalHealthScreenState extends State<CriticalHealthScreen>
     with SingleTickerProviderStateMixin {
   // ─── Theme ───────────────────────────────────────────────────────────────
   static const Color _accent = Color(0xFFE53935);
-  static const Color _bgDark = Color(0xFF0D0505);
+  static const Color _bgDark = Color(0xFF070708);
 
   /// Theme-aware background. Light-Mode liefert helle `context.wb.bgVoid`,
   /// Dark-Mode behält den Original-Ton.
@@ -38,8 +38,8 @@ class _CriticalHealthScreenState extends State<CriticalHealthScreen>
     return wb?.bgVoid ?? _bgDark;
   }
 
-  static const Color _surface = Color(0xFF1A0000);
-  static const Color _surfaceLight = Color(0xFF2A0808);
+  static const Color _surface = Color(0xFF0B0C0D);
+  static const Color _surfaceLight = Color(0xFF121315);
   static const Color _textPrimary = Colors.white;
   static const Color _textMuted = Color(0xFF9E9E9E);
 
@@ -238,7 +238,7 @@ class _CriticalHealthScreenState extends State<CriticalHealthScreen>
   Widget build(BuildContext context) {
     return WBScaffold(
       world: WBWorld.materie,
-      backgroundColor: const Color(0xFF04080F),
+      backgroundColor: const Color(0xFF070808),
       appBar: WBGlassAppBar(
         world: WBWorld.materie,
         titleWidget: Row(
@@ -252,7 +252,7 @@ class _CriticalHealthScreenState extends State<CriticalHealthScreen>
                 border: Border.all(color: _accent.withAlpha(80)),
               ),
               child:
-                  const Icon(Icons.health_and_safety, color: _accent, size: 18),
+                  const Icon(Icons.health_and_safety, color: Color(0xFFEB6965), size: 18),
             ),
             const SizedBox(width: 10),
             const Flexible(

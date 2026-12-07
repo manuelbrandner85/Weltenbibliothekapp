@@ -64,7 +64,7 @@ class _EnhancedProfileScreenState extends State<EnhancedProfileScreen> {
     final streak = _dailyService.getCurrentStreak();
 
     return WBScaffold(
-      backgroundColor: const Color(0xFF0A0E21),
+      backgroundColor: const Color(0xFF110F0D),
       body: CustomScrollView(
         slivers: [
           // APP BAR
@@ -339,7 +339,7 @@ class _EnhancedProfileScreenState extends State<EnhancedProfileScreen> {
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: WBBoxDecoration(
-        color: const Color(0xFF1D1E33),
+        color: const Color(0xFF241F1B),
         borderRadius: BorderRadius.circular(16),
         border: Border.all(color: color.withValues(alpha: 0.3), width: 2),
       ),
@@ -417,7 +417,7 @@ class _EnhancedProfileScreenState extends State<EnhancedProfileScreen> {
       margin: const EdgeInsets.only(bottom: 12),
       padding: const EdgeInsets.all(16),
       decoration: WBBoxDecoration(
-        color: const Color(0xFF1D1E33),
+        color: const Color(0xFF241F1B),
         borderRadius: BorderRadius.circular(12),
         border: Border.all(
           color: _getRarityColor(achievement.rarity).withValues(alpha: 0.3),
@@ -585,7 +585,7 @@ class _EnhancedProfileScreenState extends State<EnhancedProfileScreen> {
             height: 200,
             padding: const EdgeInsets.all(20),
             decoration: WBBoxDecoration(
-              color: const Color(0xFF1D1E33),
+              color: const Color(0xFF241F1B),
               borderRadius: BorderRadius.circular(16),
             ),
             child: Column(

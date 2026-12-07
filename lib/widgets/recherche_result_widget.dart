@@ -17,7 +17,7 @@ import 'recherche_card.dart';
 
 // Materie accent palette (mirrors recherche_screen.dart constants)
 const _kAccent = Color(0xFF2979FF);
-const _kSurface = Color(0xFF0C0C1A);
+const _kSurface = Color(0xFF0F0D0C);
 
 /// Fallback category label for entries without tags.
 const String kRechercheUncategorized = 'Allgemein';

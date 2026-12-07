@@ -526,7 +526,7 @@ class _FrequencyGeneratorScreenState extends State<FrequencyGeneratorScreen>
                     Text(
                       '${_activePreset!.frequency.toStringAsFixed(2)} Hz',
                       style: TextStyle(
-                        color: _getCategoryColor(_selectedCategory),
+                        color: wbReadable(_getCategoryColor(_selectedCategory)),
                         fontSize: 14,
                         fontWeight: FontWeight.bold,
                       ),
@@ -692,7 +692,7 @@ class _FrequencyGeneratorScreenState extends State<FrequencyGeneratorScreen>
                       Text(
                         preset.benefit,
                         style: TextStyle(
-                          color: _getCategoryColor(preset.category)
+                          color: wbReadable(_getCategoryColor(preset.category))
                               .withValues(alpha: 0.8),
                           fontSize: 11,
                           height: 1.3,
@@ -709,7 +709,7 @@ class _FrequencyGeneratorScreenState extends State<FrequencyGeneratorScreen>
                     Text(
                       '${preset.frequency.toStringAsFixed(preset.frequency < 100 ? 1 : 0)} Hz',
                       style: TextStyle(
-                        color: _getCategoryColor(preset.category),
+                        color: wbReadable(_getCategoryColor(preset.category)),
                         fontSize: 14,
                         fontWeight: FontWeight.bold,
                       ),

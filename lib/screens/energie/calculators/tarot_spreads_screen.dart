@@ -18,8 +18,8 @@ class TarotSpreadsScreen extends StatefulWidget {
 }
 
 class _TarotSpreadsScreenState extends State<TarotSpreadsScreen> {
-  static const _bg = Color(0xFF06040F);
-  static const _surface = Color(0xFF1A0A2E);
+  static const _bg = Color(0xFF070608);
+  static const _surface = Color(0xFF161319);
   static const _accent = Color(0xFF8E5AE2);
 
   static const List<_TarotCard> _majorArcana = [
@@ -176,7 +176,7 @@ class _TarotSpreadsScreenState extends State<TarotSpreadsScreen> {
                             fontWeight: FontWeight.bold)),
                     Text('${s.positions.length} Karten',
                         style: TextStyle(
-                            color: _accent,
+                            color: const Color(0xFFA982E9),
                             fontSize: 11,
                             fontWeight: FontWeight.w600)),
                     const SizedBox(height: 4),
@@ -186,7 +186,7 @@ class _TarotSpreadsScreenState extends State<TarotSpreadsScreen> {
                   ],
                 ),
               ),
-              Icon(Icons.chevron_right, color: _accent.withValues(alpha: 0.7)),
+              Icon(Icons.chevron_right, color: const Color(0xFFA982E9).withValues(alpha: 0.7)),
             ]),
           ),
         ),
@@ -228,8 +228,8 @@ class _SpreadView extends StatefulWidget {
 }
 
 class _SpreadViewState extends State<_SpreadView> {
-  static const _bg = Color(0xFF06040F);
-  static const _surface = Color(0xFF1A0A2E);
+  static const _bg = Color(0xFF070608);
+  static const _surface = Color(0xFF161319);
   static const _accent = Color(0xFF8E5AE2);
 
   List<_TarotCard> _drawn = [];
@@ -320,7 +320,7 @@ class _SpreadViewState extends State<_SpreadView> {
                   children: [
                     Text(pos.toUpperCase(),
                         style: TextStyle(
-                            color: _accent,
+                            color: const Color(0xFFA982E9),
                             fontSize: 10,
                             letterSpacing: 2,
                             fontWeight: FontWeight.bold)),

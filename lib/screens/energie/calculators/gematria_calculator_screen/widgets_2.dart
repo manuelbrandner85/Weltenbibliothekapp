@@ -171,7 +171,7 @@ extension _Widgets2 on _GematriaCalculatorScreenState {
               labelText: 'Erster Name',
               labelStyle: const TextStyle(color: Color(0xFFE91E63)),
               filled: true,
-              fillColor: const Color(0xFF1E1E1E),
+              fillColor: const Color(0x66000000),
               border: WBInsetBorder(
                 borderRadius: BorderRadius.circular(12),
                 borderSide: const BorderSide(color: Color(0xFFE91E63)),
@@ -186,7 +186,7 @@ extension _Widgets2 on _GematriaCalculatorScreenState {
               labelText: 'Zweiter Name',
               labelStyle: const TextStyle(color: Color(0xFF9C27B0)),
               filled: true,
-              fillColor: const Color(0xFF1E1E1E),
+              fillColor: const Color(0x66000000),
               border: WBInsetBorder(
                 borderRadius: BorderRadius.circular(12),
                 borderSide: const BorderSide(color: Color(0xFF9C27B0)),
@@ -621,7 +621,7 @@ extension _Widgets2 on _GematriaCalculatorScreenState {
               labelText: 'Nachricht eingeben',
               labelStyle: const TextStyle(color: Color(0xFFE91E63)),
               filled: true,
-              fillColor: const Color(0xFF1E1E1E),
+              fillColor: const Color(0x66000000),
               border: WBInsetBorder(
                 borderRadius: BorderRadius.circular(12),
               ),

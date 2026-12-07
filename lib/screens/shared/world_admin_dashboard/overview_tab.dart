@@ -107,7 +107,7 @@ class _OverviewTabState extends State<_OverviewTab> {
     if (!mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(SnackBar(
       content: Text(msg),
-      backgroundColor: const Color(0xFF1A1428),
+      backgroundColor: const Color(0xFF1B1714),
       behavior: SnackBarBehavior.floating,
     ));
   }
@@ -220,7 +220,7 @@ class _OverviewTabState extends State<_OverviewTab> {
           GestureDetector(
             onTap: () => showModalBottomSheet<void>(
               context: context,
-              backgroundColor: const Color(0xFF12121E),
+              backgroundColor: const Color(0xFF161311),
               isScrollControlled: true,
               shape: const WBSlabShape(
                 borderRadius: BorderRadius.vertical(top: Radius.circular(20)),

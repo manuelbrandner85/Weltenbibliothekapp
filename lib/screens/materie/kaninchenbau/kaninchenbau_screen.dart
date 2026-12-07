@@ -700,7 +700,7 @@ class _KaninchenbauScreenState extends State<KaninchenbauScreen> {
     if (!mounted) return;
     await showModalBottomSheet<void>(
       context: context,
-      backgroundColor: const Color(0xFF1A0000),
+      backgroundColor: const Color(0xFF0B0C0D),
       shape: const WBSlabShape(
         borderRadius: BorderRadius.vertical(top: Radius.circular(16)),
       ),
@@ -878,7 +878,7 @@ class _KaninchenbauScreenState extends State<KaninchenbauScreen> {
       builder: (context, q, _) {
         return PopupMenuButton<CinematicQuality>(
           tooltip: 'Cinema-Effekte',
-          color: const Color(0xFF14141F),
+          color: const Color(0xFF141517),
           shape: WBSlabShape(borderRadius: BorderRadius.circular(12)),
           initialValue: q,
           onSelected: (val) => KbCinemaSettings.instance.set(val),
@@ -1003,7 +1003,7 @@ class _KaninchenbauScreenState extends State<KaninchenbauScreen> {
       padding: const EdgeInsets.all(14),
       decoration: WBBoxDecoration(
         world: WBWorld.materie,
-        color: const Color(0xFF0D0000),
+        color: const Color(0xFF050606),
         borderRadius: BorderRadius.circular(12),
         border: Border.all(color: KbDesign.neonRed.withValues(alpha: 0.25)),
         gradient: LinearGradient(
@@ -1649,7 +1649,7 @@ class _KaninchenbauScreenState extends State<KaninchenbauScreen> {
     return Container(
       decoration: WBBoxDecoration(
         world: WBWorld.materie,
-        color: const Color(0xFF0D0000),
+        color: const Color(0xFF050606),
         borderRadius: BorderRadius.circular(12),
         border: Border.all(color: Colors.white.withValues(alpha: 0.06)),
       ),

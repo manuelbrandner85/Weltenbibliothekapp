@@ -606,7 +606,7 @@ class _ProfileEditorScreenState extends ConsumerState<ProfileEditorScreen> {
     final result = await showModalBottomSheet<bool>(
       context: context,
       isScrollControlled: true,
-      backgroundColor: const Color(0xFF0A0A1A),
+      backgroundColor: const Color(0xFF0D0B0A),
       shape: const WBSlabShape(
         borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
       ),

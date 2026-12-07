@@ -25,7 +25,7 @@ class CiaCrestCard extends StatelessWidget {
       padding: const EdgeInsets.all(20),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Row(children: [
-          const Icon(Icons.security, color: _accent, size: 18),
+          const Icon(Icons.security, color: Color(0xFF79929E), size: 18),
           const SizedBox(width: 8),
           const Text('CIA-CREST DECLASSIFIED',
               style: TextStyle(
@@ -92,7 +92,7 @@ class CiaCrestCard extends StatelessWidget {
           child:
               Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Row(children: [
-              const Icon(Icons.lock, color: _accent, size: 15),
+              const Icon(Icons.lock, color: Color(0xFF79929E), size: 15),
               const SizedBox(width: 8),
               Expanded(
                   child: Text(d.title,

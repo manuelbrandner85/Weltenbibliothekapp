@@ -54,11 +54,11 @@ class _KabbalahCalculatorScreenState extends State<KabbalahCalculatorScreen>
   Widget build(BuildContext context) {
     return WBScaffold(
       world: WBWorld.energie,
-      backgroundColor: const Color(0xFF06040F),
+      backgroundColor: const Color(0xFF070608),
       body: NestedScrollView(
         headerSliverBuilder: (context, innerBoxIsScrolled) => [
           SliverAppBar(
-            backgroundColor: const Color(0xFF06040F),
+            backgroundColor: const Color(0xFF070608),
             pinned: true,
             leading: IconButton(
               tooltip: 'Zurück',

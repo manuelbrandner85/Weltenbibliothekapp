@@ -100,7 +100,7 @@ class _CloudflareNotificationSettingsScreenState
     }
 
     return WBScaffold(
-      backgroundColor: const Color(0xFF050310),
+      backgroundColor: const Color(0xFF080706),
       appBar: WBGlassAppBar(
         world: WBWorld.neutral,
         title: '🔔 Push-Benachrichtigungen',

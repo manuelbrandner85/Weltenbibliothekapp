@@ -28,7 +28,7 @@ class EuVotesCard extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(children: [
-            const Icon(Icons.how_to_vote, color: _accent, size: 18),
+            const Icon(Icons.how_to_vote, color: Color(0xFF838FCF), size: 18),
             const SizedBox(width: 8),
             const Text('EU-PARLAMENT · ABSTIMMUNGEN',
                 style: TextStyle(

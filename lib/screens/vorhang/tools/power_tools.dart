@@ -12,8 +12,8 @@ import '../../../widgets/materie/osint_source_banner.dart';
 // ─────────────────────────────────────────────────────────────────────────────
 
 const Color _kGold = Color(0xFFC9A84C);
-const Color _kVoSurface = Color(0xFF15130C);
-const Color _kVoBg = Color(0xFF080806);
+const Color _kVoSurface = Color(0xFF1A0E10);
+const Color _kVoBg = Color(0xFF0B0607);
 
 /// Lobby-Radar — Einfluss von Konzernen/Lobbys auf Politik (GDELT).
 class LobbyRadarScreen extends StatelessWidget {

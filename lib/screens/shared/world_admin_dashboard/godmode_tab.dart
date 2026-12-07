@@ -299,7 +299,7 @@ class _GodModeTabState extends State<_GodModeTab>
     if (!mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(SnackBar(
       content: Text(msg),
-      backgroundColor: color ?? const Color(0xFF1A1A2E),
+      backgroundColor: color ?? const Color(0xFF201B18),
       behavior: SnackBarBehavior.floating,
       duration: const Duration(seconds: 4),
     ));
@@ -633,7 +633,7 @@ class _GodModeTabState extends State<_GodModeTab>
     await showModalBottomSheet<void>(
       context: context,
       isScrollControlled: true,
-      backgroundColor: const Color(0xFF12121E),
+      backgroundColor: const Color(0xFF161311),
       shape: const WBSlabShape(
         borderRadius: BorderRadius.vertical(top: Radius.circular(18)),
       ),
@@ -701,7 +701,7 @@ class _GodModeTabState extends State<_GodModeTab>
     await showModalBottomSheet<void>(
       context: context,
       isScrollControlled: true,
-      backgroundColor: const Color(0xFF12121E),
+      backgroundColor: const Color(0xFF161311),
       shape: const WBSlabShape(
         borderRadius: BorderRadius.vertical(top: Radius.circular(18)),
       ),
@@ -837,7 +837,7 @@ class _GodModeTabState extends State<_GodModeTab>
     await showModalBottomSheet<void>(
       context: context,
       isScrollControlled: true,
-      backgroundColor: const Color(0xFF12121E),
+      backgroundColor: const Color(0xFF161311),
       shape: const WBSlabShape(
         borderRadius: BorderRadius.vertical(top: Radius.circular(18)),
       ),
@@ -990,7 +990,7 @@ class _GodModeTabState extends State<_GodModeTab>
     await showModalBottomSheet<void>(
       context: context,
       isScrollControlled: true,
-      backgroundColor: const Color(0xFF12121E),
+      backgroundColor: const Color(0xFF161311),
       shape: const WBSlabShape(
         borderRadius: BorderRadius.vertical(top: Radius.circular(18)),
       ),
@@ -1076,7 +1076,7 @@ class _GodModeTabState extends State<_GodModeTab>
     return showDialog<bool>(
       context: ctx,
       builder: (dctx) => WBAlertDialog(
-        backgroundColor: const Color(0xFF14141F),
+        backgroundColor: const Color(0xFF181512),
         title: const Text('Aehnlicher Auftrag laeuft',
             style: TextStyle(color: Colors.white, fontSize: 16)),
         content: Text(
@@ -1256,7 +1256,7 @@ class _GodModeTabState extends State<_GodModeTab>
         constraints:
             BoxConstraints(maxWidth: MediaQuery.of(context).size.width * 0.78),
         decoration: WBBoxDecoration(
-          color: isUser ? _a.withValues(alpha: 0.30) : const Color(0xFF15151F),
+          color: isUser ? _a.withValues(alpha: 0.30) : const Color(0xFF191613),
           borderRadius: BorderRadius.only(
             topLeft: const Radius.circular(14),
             topRight: const Radius.circular(14),
@@ -1298,7 +1298,7 @@ class _GodModeTabState extends State<_GodModeTab>
         margin: const EdgeInsets.symmetric(vertical: 5),
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
         decoration: WBBoxDecoration(
-          color: const Color(0xFF15151F),
+          color: const Color(0xFF191613),
           borderRadius: BorderRadius.circular(14),
           border: Border.all(color: Colors.white10),
         ),
@@ -1385,7 +1385,7 @@ class _GodModeTabState extends State<_GodModeTab>
     return Container(
       padding: const EdgeInsets.fromLTRB(12, 8, 12, 12),
       decoration: const BoxDecoration(
-        color: Color(0xFF0E0E16),
+        color: Color(0xFF110F0D),
         border: Border(top: BorderSide(color: Colors.white10)),
       ),
       child: Column(mainAxisSize: MainAxisSize.min, children: [
@@ -1969,7 +1969,7 @@ class _GodModeTabState extends State<_GodModeTab>
   Widget _buildTopicsTab() {
     return RefreshIndicator(
       color: _ab,
-      backgroundColor: const Color(0xFF12121E),
+      backgroundColor: const Color(0xFF161311),
       onRefresh: _loadTopics,
       child: ListView(
         padding: const EdgeInsets.all(16),
@@ -2042,7 +2042,7 @@ class _GodModeTabState extends State<_GodModeTab>
       margin: const EdgeInsets.only(bottom: 9),
       padding: const EdgeInsets.fromLTRB(13, 11, 8, 11),
       decoration: WBBoxDecoration(
-        color: const Color(0xFF12121E),
+        color: const Color(0xFF161311),
         borderRadius: BorderRadius.circular(12),
         border: Border.all(color: Colors.white10),
       ),
@@ -2086,7 +2086,7 @@ class _GodModeTabState extends State<_GodModeTab>
           tooltip: 'Mehr',
           icon: const Icon(Icons.more_vert_rounded,
               size: 17, color: Colors.white30),
-          color: const Color(0xFF1A1A2E),
+          color: const Color(0xFF201B18),
           onSelected: (v) {
             if (v == 'rename') {
               _renameTopic(t);
@@ -2138,7 +2138,7 @@ class _GodModeTabState extends State<_GodModeTab>
     final newLabel = await showDialog<String>(
       context: context,
       builder: (ctx) => WBAlertDialog(
-        backgroundColor: const Color(0xFF1A1A2E),
+        backgroundColor: const Color(0xFF201B18),
         title: const Text('Bereich umbenennen',
             style: TextStyle(color: Colors.white, fontSize: 16)),
         content: TextField(
@@ -2176,7 +2176,7 @@ class _GodModeTabState extends State<_GodModeTab>
     }
     final target = await showModalBottomSheet<GodModeTopic>(
       context: context,
-      backgroundColor: const Color(0xFF12121E),
+      backgroundColor: const Color(0xFF161311),
       shape: const WBSlabShape(
         borderRadius: BorderRadius.vertical(top: Radius.circular(18)),
       ),
@@ -2218,7 +2218,7 @@ class _GodModeTabState extends State<_GodModeTab>
   Widget _buildStatusTab() {
     return RefreshIndicator(
       color: _ab,
-      backgroundColor: const Color(0xFF12121E),
+      backgroundColor: const Color(0xFF161311),
       onRefresh: _loadRequests,
       child: _loadingReqs
           ? const WBLoading()
@@ -2258,7 +2258,7 @@ class _GodModeTabState extends State<_GodModeTab>
   Widget _buildRepoTab() {
     return RefreshIndicator(
       color: _ab,
-      backgroundColor: const Color(0xFF12121E),
+      backgroundColor: const Color(0xFF161311),
       onRefresh: _loadRepo,
       child: _loadingRepo
           ? const WBLoading()
@@ -2703,7 +2703,7 @@ class _GodModeTabState extends State<_GodModeTab>
     await showModalBottomSheet<void>(
       context: context,
       isScrollControlled: true,
-      backgroundColor: const Color(0xFF12121E),
+      backgroundColor: const Color(0xFF161311),
       shape: const WBSlabShape(
         borderRadius: BorderRadius.vertical(top: Radius.circular(18)),
       ),
@@ -2795,7 +2795,7 @@ class _GodModeTabState extends State<_GodModeTab>
     final ok = await showDialog<bool>(
       context: context,
       builder: (_) => WBAlertDialog(
-        backgroundColor: const Color(0xFF1A1A2E),
+        backgroundColor: const Color(0xFF201B18),
         title: const Text('Erledigte loeschen?',
             style: TextStyle(color: Colors.white, fontSize: 15)),
         content: const Text(
@@ -2831,7 +2831,7 @@ class _GodModeTabState extends State<_GodModeTab>
     final ok = await showDialog<bool>(
       context: context,
       builder: (_) => WBAlertDialog(
-        backgroundColor: const Color(0xFF1A1A2E),
+        backgroundColor: const Color(0xFF201B18),
         title: const Text('Eintrag loeschen?',
             style: TextStyle(color: Colors.white, fontSize: 15)),
         content: Text(r.title,
@@ -2883,7 +2883,7 @@ class _GodModeTabState extends State<_GodModeTab>
         margin: const EdgeInsets.only(bottom: 10),
         padding: const EdgeInsets.all(13),
         decoration: WBBoxDecoration(
-          color: const Color(0xFF12121E),
+          color: const Color(0xFF161311),
           borderRadius: BorderRadius.circular(14),
           border: Border.all(color: Colors.white10),
         ),
@@ -3061,7 +3061,7 @@ class _GodModeTabState extends State<_GodModeTab>
     await showModalBottomSheet<void>(
       context: context,
       isScrollControlled: true,
-      backgroundColor: const Color(0xFF12121E),
+      backgroundColor: const Color(0xFF161311),
       shape: const WBSlabShape(
         borderRadius: BorderRadius.vertical(top: Radius.circular(18)),
       ),
@@ -3372,7 +3372,7 @@ class _GodModeTabState extends State<_GodModeTab>
   Widget _card({required Widget child}) => Container(
         padding: const EdgeInsets.all(16),
         decoration: WBBoxDecoration(
-          color: const Color(0xFF12121E),
+          color: const Color(0xFF161311),
           borderRadius: BorderRadius.circular(16),
           border: Border.all(color: Colors.white.withValues(alpha: 0.06)),
         ),

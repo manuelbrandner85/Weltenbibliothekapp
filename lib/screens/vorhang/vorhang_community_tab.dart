@@ -40,7 +40,7 @@ class VorhangPostsScreen extends StatelessWidget {
 class _VorhangCommunityTabState extends State<VorhangCommunityTab> {
   static const _gold = Color(0xFFC9A84C);
   static const _bg = Color(0xFF000000);
-  static const _surface = Color(0xFF0D0B00);
+  static const _surface = Color(0xFF0F0809);
 
   final _service = CommunityService();
   final _client = Supabase.instance.client;
@@ -134,7 +134,7 @@ class _VorhangCommunityTabState extends State<VorhangCommunityTab> {
                 hintStyle:
                     TextStyle(color: Colors.white.withValues(alpha: 0.4)),
                 filled: true,
-                fillColor: const Color(0xFF1A1500),
+                fillColor: const Color(0x66000000),
                 border: WBInsetBorder(
                   borderRadius: BorderRadius.circular(12),
                   borderSide: BorderSide.none,
@@ -276,7 +276,7 @@ class _VorhangCommunityTabState extends State<VorhangCommunityTab> {
 
   Widget _buildHeader() {
     return Container(
-      color: _surface,
+      color: const Color(0x59000000),
       padding: const EdgeInsets.fromLTRB(20, 16, 20, 12),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -303,7 +303,7 @@ class _VorhangCommunityTabState extends State<VorhangCommunityTab> {
 
   Widget _buildPillSwitcher() {
     return Container(
-      color: _bg,
+      color: Colors.transparent,
       padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
       child: Row(
         children: [
@@ -349,7 +349,7 @@ class _VorhangCommunityTabState extends State<VorhangCommunityTab> {
       margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
       decoration: WBBoxDecoration(
         world: WBWorld.vorhang,
-        color: _surface,
+        color: const Color(0x59000000),
         borderRadius: BorderRadius.circular(12),
         border: const Border(left: BorderSide(color: _gold, width: 3)),
       ),

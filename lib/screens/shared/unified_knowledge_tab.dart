@@ -85,15 +85,15 @@ class _UnifiedKnowledgeTabState extends State<UnifiedKnowledgeTab>
   Color get _deep {
     switch (widget.world) {
       case 'materie':
-        return const Color(0xFF020A1C);
+        return const Color(0xFF0E0C0B);
       case 'energie':
-        return const Color(0xFF0A0118);
+        return const Color(0xFF0C0B09);
       case 'vorhang':
         return const Color(0xFF050300);
       case 'ursprung':
-        return const Color(0xFF020F0C);
+        return const Color(0xFF0C0B09);
       default:
-        return const Color(0xFF0A0118);
+        return const Color(0xFF0C0B09);
     }
   }
 
@@ -657,7 +657,7 @@ class _UnifiedKnowledgeTabState extends State<UnifiedKnowledgeTab>
               padding: const EdgeInsets.all(14),
               decoration: WBBoxDecoration(
                 borderRadius: BorderRadius.circular(16),
-                color: const Color(0xFF0B0D1A),
+                color: const Color(0xFF100D0C),
                 border: Border.all(color: _primary.withValues(alpha: 0.3)),
                 boxShadow: [
                   BoxShadow(
@@ -743,7 +743,7 @@ class _UnifiedKnowledgeTabState extends State<UnifiedKnowledgeTab>
               width: 168,
               decoration: WBBoxDecoration(
                 borderRadius: BorderRadius.circular(16),
-                color: const Color(0xFF0B0D1A),
+                color: const Color(0xFF100D0C),
                 border: Border.all(color: _primary.withValues(alpha: 0.3)),
                 boxShadow: [
                   BoxShadow(
@@ -765,7 +765,7 @@ class _UnifiedKnowledgeTabState extends State<UnifiedKnowledgeTab>
                             image: wbNetworkImage(v.effectiveThumbnail),
                             fit: BoxFit.cover,
                             errorBuilder: (_, __, ___) => Container(
-                              color: const Color(0xFF111827),
+                              color: const Color(0xFF1B1714),
                               child: Icon(
                                 Icons.play_circle_outline_rounded,
                                 size: 34,
@@ -854,7 +854,7 @@ class _UnifiedKnowledgeTabState extends State<UnifiedKnowledgeTab>
         width: 100,
         decoration: WBBoxDecoration(
           borderRadius: BorderRadius.circular(16),
-          color: const Color(0xFF0B0D1A),
+          color: const Color(0xFF100D0C),
           border: Border.all(color: _primary.withValues(alpha: 0.3)),
         ),
         child: Column(
@@ -1186,7 +1186,7 @@ class _CinematicCard extends StatelessWidget {
       child: Container(
         decoration: WBBoxDecoration(
           borderRadius: BorderRadius.circular(16),
-          color: const Color(0xFF0B0D1A),
+          color: const Color(0xFF100D0C),
           border: Border(left: BorderSide(color: catColor, width: 3)),
           boxShadow: [
             BoxShadow(
@@ -1346,7 +1346,7 @@ class _ListCard extends StatelessWidget {
           child: Container(
             padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
             decoration: WBBoxDecoration(
-              color: const Color(0xFF0C0E1C),
+              color: const Color(0xFF110F0D),
               borderRadius: BorderRadius.circular(14),
               border: Border(left: BorderSide(color: catColor, width: 3)),
               boxShadow: [
@@ -1704,7 +1704,7 @@ class _KnowledgeDetailScreenState extends State<KnowledgeDetailScreen> {
   @override
   Widget build(BuildContext context) {
     return WBScaffold(
-      backgroundColor: const Color(0xFF050310),
+      backgroundColor: const Color(0xFF080706),
       appBar: WBGlassAppBar(
         world: WBWorld.neutral,
         titleWidget: Text(widget.entry.title,

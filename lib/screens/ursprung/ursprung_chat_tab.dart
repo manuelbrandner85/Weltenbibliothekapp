@@ -15,9 +15,9 @@ class UrsprungChatTab extends StatefulWidget {
 
 class _UrsprungChatTabState extends State<UrsprungChatTab> {
   static const _cyan = Color(0xFF00D4AA);
-  static const _bg = Color(0xFF050510);
-  static const _surface = Color(0xFF0A0A1A);
-  static const _surfaceCard = Color(0xFF0F0F25);
+  static const _bg = Color(0xFF090705);
+  static const _surface = Color(0xFF0F0B08);
+  static const _surfaceCard = Color(0xFF16100C);
 
   static const _rooms = [
     ('ursprung-allgemein', 'Allgemein'),
@@ -126,7 +126,7 @@ class _UrsprungChatTabState extends State<UrsprungChatTab> {
   @override
   Widget build(BuildContext context) {
     return Container(
-      color: _bg,
+      color: Colors.transparent,
       child: Column(
         children: [
           _buildRoomChips(),
@@ -139,7 +139,7 @@ class _UrsprungChatTabState extends State<UrsprungChatTab> {
 
   Widget _buildRoomChips() {
     return Container(
-      color: _surface,
+      color: const Color(0x59000000),
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
       child: SingleChildScrollView(
         scrollDirection: Axis.horizontal,
@@ -295,7 +295,7 @@ class _UrsprungChatTabState extends State<UrsprungChatTab> {
 
   Widget _buildInput() {
     return Container(
-      color: _surface,
+      color: const Color(0x59000000),
       padding: EdgeInsets.only(
         left: 12,
         right: 12,
@@ -316,7 +316,7 @@ class _UrsprungChatTabState extends State<UrsprungChatTab> {
                 hintStyle:
                     TextStyle(color: Colors.white.withValues(alpha: 0.3)),
                 filled: true,
-                fillColor: _surfaceCard,
+                fillColor: const Color(0x66000000),
                 border: WBInsetBorder(
                   borderRadius: BorderRadius.circular(24),
                   borderSide: BorderSide.none,

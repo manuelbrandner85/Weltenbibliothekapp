@@ -140,7 +140,7 @@ function onYouTubeIframeAPIReady() {
         mainAxisSize: MainAxisSize.min,
         children: [
           Container(
-            color: const Color(0xFF1A0000),
+            color: const Color(0xFF0D0B0A),
             padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
             child: Row(
               children: [
@@ -181,7 +181,7 @@ function onYouTubeIframeAPIReady() {
                   ),
           ),
           Container(
-            color: const Color(0xFF0D0000),
+            color: const Color(0xFF070605),
             padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
             child: Row(
               children: [

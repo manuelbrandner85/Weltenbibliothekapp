@@ -25,7 +25,7 @@ class SnowdenCard extends StatelessWidget {
       padding: const EdgeInsets.all(20),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Row(children: [
-          const Icon(Icons.visibility_off, color: _accent, size: 18),
+          const Icon(Icons.visibility_off, color: Color(0xFF818F96), size: 18),
           const SizedBox(width: 8),
           const Text('SNOWDEN-FILES',
               style: TextStyle(
@@ -92,7 +92,7 @@ class SnowdenCard extends StatelessWidget {
           child:
               Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Row(children: [
-              const Icon(Icons.warning_amber, color: _accent, size: 15),
+              const Icon(Icons.warning_amber, color: Color(0xFF818F96), size: 15),
               const SizedBox(width: 8),
               Expanded(
                   child: Text(d.title,

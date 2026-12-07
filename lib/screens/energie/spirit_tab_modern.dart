@@ -93,9 +93,9 @@ class _SpiritTabModernState extends State<SpiritTabModern>
   late Animation<double> _entryAnim;
 
   // ── Colors (identical to home dashboard) ───────────────────────────────
-  static const _bg = Color(0xFF06040F);
-  static const _card = Color(0xFF100B1E);
-  static const _cardB = Color(0xFF150E25);
+  static const _bg = Color(0xFF070608);
+  static const _card = Color(0xFF100D12);
+  static const _cardB = Color(0xFF141116);
   static const _purple = Color(0xFFAB47BC);
 
   // ── State ──────────────────────────────────────────────────────────────

@@ -4,7 +4,7 @@
 // in cinematic Glassmorphism-Karten mit Radial-Nebula + 3 CineOrbs +
 // 60 Ambient-Particles + Vignette.
 
-import 'dart:math' as math;
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:ui';
 
 import 'package:flutter/material.dart';
@@ -50,7 +50,7 @@ class EasterEggSheet extends StatefulWidget {
 
 class _EasterEggSheetState extends State<EasterEggSheet>
     with TickerProviderStateMixin {
-  static const Color _bgDark = Color(0xFF03020A);
+  static const Color _bgDark = Color(0xFF050404);
 
   /// Theme-aware background. Light-Mode liefert helle `context.wb.bgVoid`,
   /// Dark-Mode behält den Original-Ton.
@@ -63,16 +63,11 @@ class _EasterEggSheetState extends State<EasterEggSheet>
   static const Color _accent = Color(0xFF00BCD4);
   static const Color _gold = Color(0xFFFFD700);
 
-  late final AnimationController _ambientCtrl;
   late final AnimationController _enterCtrl;
 
   @override
   void initState() {
     super.initState();
-    _ambientCtrl = AnimationController(
-      vsync: this,
-      duration: const Duration(seconds: 14),
-    )..repeat();
     _enterCtrl = AnimationController(
       vsync: this,
       duration: const Duration(milliseconds: 700),
@@ -81,7 +76,6 @@ class _EasterEggSheetState extends State<EasterEggSheet>
 
   @override
   void dispose() {
-    _ambientCtrl.dispose();
     _enterCtrl.dispose();
     super.dispose();
   }
@@ -89,7 +83,7 @@ class _EasterEggSheetState extends State<EasterEggSheet>
   @override
   Widget build(BuildContext context) {
     final items = _items();
-    return Scaffold(
+    return WBScaffold(
       backgroundColor: _bg(context),
       extendBodyBehindAppBar: true,
       appBar: WBGlassAppBar(
@@ -114,7 +108,7 @@ class _EasterEggSheetState extends State<EasterEggSheet>
         AnimatedBuilder(
           animation: _enterCtrl,
           builder: (_, __) => Container(
-            decoration: BoxDecoration(
+            decoration: WBBoxDecoration(
               gradient: RadialGradient(
                 center: Alignment.center,
                 radius: 1.5 - _enterCtrl.value * 0.5,
@@ -129,15 +123,6 @@ class _EasterEggSheetState extends State<EasterEggSheet>
           ),
         ),
         // Layer 2: 3 CineOrbs
-        IgnorePointer(
-          child: AnimatedBuilder(
-            animation: _ambientCtrl,
-            builder: (_, __) => CustomPaint(
-              painter: _EgOrbsPainter(_ambientCtrl.value),
-              size: Size.infinite,
-            ),
-          ),
-        ),
         // Layer 3: Ambient Particles
         const IgnorePointer(
           child: WBAmbientParticles(world: WBWorld.neutral, count: 60),
@@ -376,7 +361,7 @@ class _EgTileState extends State<_EgTile> {
           child: BackdropFilter(
             filter: ImageFilter.blur(sigmaX: 10, sigmaY: 10),
             child: Container(
-              decoration: BoxDecoration(
+              decoration: WBBoxDecoration(
                 gradient: LinearGradient(
                   begin: Alignment.topLeft,
                   end: Alignment.bottomRight,
@@ -437,39 +422,3 @@ class _EgTileState extends State<_EgTile> {
   }
 }
 
-class _EgOrbsPainter extends CustomPainter {
-  final double t;
-  _EgOrbsPainter(this.t);
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    _draw(
-        canvas,
-        Offset(size.width * 0.18,
-            size.height * (0.3 + math.sin(t * 2 * math.pi) * 0.05)),
-        120,
-        const Color(0xFF7C4DFF));
-    _draw(
-        canvas,
-        Offset(size.width * 0.85,
-            size.height * (0.55 + math.cos(t * 2 * math.pi) * 0.04)),
-        110,
-        const Color(0xFF00BCD4));
-    _draw(
-        canvas,
-        Offset(size.width * 0.5,
-            size.height * (0.92 + math.sin(t * math.pi) * 0.03)),
-        85,
-        const Color(0xFFFFD700));
-  }
-
-  void _draw(Canvas canvas, Offset c, double r, Color color) {
-    final p = Paint()
-      ..color = color.withValues(alpha: 0.12)
-      ..maskFilter = MaskFilter.blur(BlurStyle.normal, r * 0.5);
-    canvas.drawCircle(c, r, p);
-  }
-
-  @override
-  bool shouldRepaint(_EgOrbsPainter old) => old.t != t;
-}

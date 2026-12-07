@@ -5,7 +5,6 @@
 
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:async';
-import 'dart:math' as math;
 import 'dart:ui';
 
 import 'package:flutter/material.dart';
@@ -30,9 +29,8 @@ class PowerNetworkExplorerScreen extends StatefulWidget {
       _PowerNetworkExplorerScreenState();
 }
 
-class _PowerNetworkExplorerScreenState extends State<PowerNetworkExplorerScreen>
-    with TickerProviderStateMixin {
-  static const Color _bgDark = Color(0xFF0A0512);
+class _PowerNetworkExplorerScreenState extends State<PowerNetworkExplorerScreen> {
+  static const Color _bgDark = Color(0xFF080809);
 
   /// Theme-aware background. Light-Mode liefert helle `context.wb.bgVoid`,
   /// Dark-Mode behält den Original-Ton.
@@ -56,21 +54,16 @@ class _PowerNetworkExplorerScreenState extends State<PowerNetworkExplorerScreen>
   Set<String> _watchlist = {};
   String _filterSource = 'all'; // all oder Schlüssel aus _results
 
-  late final AnimationController _ambientCtrl;
 
   @override
   void initState() {
     super.initState();
-    _ambientCtrl =
-        AnimationController(vsync: this, duration: const Duration(seconds: 12))
-          ..repeat();
     _loadWatchlist();
   }
 
   @override
   void dispose() {
     _searchCtrl.dispose();
-    _ambientCtrl.dispose();
     super.dispose();
   }
 
@@ -139,7 +132,7 @@ class _PowerNetworkExplorerScreenState extends State<PowerNetworkExplorerScreen>
   void _showDetail(PowerNetworkHit h) {
     showModalBottomSheet(
       context: context,
-      backgroundColor: const Color(0xFF12081E),
+      backgroundColor: const Color(0xFF0D0E0F),
       isScrollControlled: true,
       shape: const WBSlabShape(
         borderRadius: BorderRadius.vertical(top: Radius.circular(22)),
@@ -325,15 +318,6 @@ class _PowerNetworkExplorerScreenState extends State<PowerNetworkExplorerScreen>
               center: Alignment(0, -0.3),
               radius: 1.5,
               colors: [Color(0x55B71C1C), Color(0x33420C0C), _bgDark],
-            ),
-          ),
-        ),
-        IgnorePointer(
-          child: AnimatedBuilder(
-            animation: _ambientCtrl,
-            builder: (_, __) => CustomPaint(
-              painter: _PnOrbsPainter(_ambientCtrl.value),
-              size: Size.infinite,
             ),
           ),
         ),
@@ -531,7 +515,7 @@ class _PowerNetworkExplorerScreenState extends State<PowerNetworkExplorerScreen>
         padding: const EdgeInsets.all(24),
         child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
           Icon(Icons.search_rounded,
-              color: _accent.withValues(alpha: 0.4), size: 80),
+              color: const Color(0xFF9B78FF).withValues(alpha: 0.4), size: 80),
           const SizedBox(height: 16),
           const Text('Suche eine Person oder Firma',
               style: TextStyle(
@@ -632,7 +616,7 @@ class _PowerNetworkExplorerScreenState extends State<PowerNetworkExplorerScreen>
               const SizedBox(height: 4),
               Text(h.sourceLabel,
                   style: TextStyle(
-                      color: _accent.withValues(alpha: 0.9),
+                      color: const Color(0xFF9B78FF).withValues(alpha: 0.9),
                       fontSize: 10,
                       letterSpacing: 1)),
             ]),
@@ -645,7 +629,7 @@ class _PowerNetworkExplorerScreenState extends State<PowerNetworkExplorerScreen>
   void _showWatchlist() {
     showModalBottomSheet(
       context: context,
-      backgroundColor: const Color(0xFF12081E),
+      backgroundColor: const Color(0xFF0D0E0F),
       isScrollControlled: true,
       shape: const WBSlabShape(
         borderRadius: BorderRadius.vertical(top: Radius.circular(22)),
@@ -695,7 +679,7 @@ class _PowerNetworkExplorerScreenState extends State<PowerNetworkExplorerScreen>
                       id.startsWith('os:') || id.startsWith('un:')
                           ? Icons.gavel
                           : Icons.folder_zip,
-                      color: _accent,
+                      color: const Color(0xFF9B78FF),
                       size: 16),
                   const SizedBox(width: 8),
                   Expanded(
@@ -732,39 +716,3 @@ class _PowerNetworkExplorerScreenState extends State<PowerNetworkExplorerScreen>
   }
 }
 
-class _PnOrbsPainter extends CustomPainter {
-  final double t;
-  _PnOrbsPainter(this.t);
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    _draw(
-        canvas,
-        Offset(size.width * 0.18,
-            size.height * (0.3 + math.sin(t * 2 * math.pi) * 0.05)),
-        110,
-        const Color(0xFFE53935));
-    _draw(
-        canvas,
-        Offset(size.width * 0.85,
-            size.height * (0.55 + math.cos(t * 2 * math.pi) * 0.04)),
-        100,
-        const Color(0xFF7C4DFF));
-    _draw(
-        canvas,
-        Offset(size.width * 0.5,
-            size.height * (0.92 + math.sin(t * math.pi) * 0.03)),
-        80,
-        const Color(0xFFFFD54F));
-  }
-
-  void _draw(Canvas canvas, Offset c, double r, Color color) {
-    final p = Paint()
-      ..color = color.withValues(alpha: 0.10)
-      ..maskFilter = MaskFilter.blur(BlurStyle.normal, r * 0.5);
-    canvas.drawCircle(c, r, p);
-  }
-
-  @override
-  bool shouldRepaint(_PnOrbsPainter old) => old.t != t;
-}

@@ -21,8 +21,8 @@ class UrsprungTimelineScreen extends StatefulWidget {
 
 class _UrsprungTimelineScreenState extends State<UrsprungTimelineScreen> {
   static const _cyan = Color(0xFF00D4AA);
-  static const _bgDeep = Color(0xFF050510);
-  static const _surface = Color(0xFF080818);
+  static const _bgDeep = Color(0xFF090705);
+  static const _surface = Color(0xFF0E0A08);
 
   // Category accent colors.
   static const Map<String, Color> _categoryColors = {
@@ -323,7 +323,7 @@ class _TimelineDetailSheet extends StatelessWidget {
   final Color accent;
   const _TimelineDetailSheet({required this.entry, required this.accent});
 
-  static const _surface = Color(0xFF080818);
+  static const _surface = Color(0xFF0E0A08);
 
   static const Map<String, Color> _worldColors = {
     'materie': Color(0xFF3B82F6),

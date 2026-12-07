@@ -5,6 +5,7 @@
 // AI-Lesung: /api/mentor/chat (alchemist) verarbeitet die gezogenen Karten
 // Speichern in spirit_readings (tool: 'tarot') + lokale History (SharedPrefs)
 
+import 'package:weltenbibliothek/widgets/wb/wb_result_scene.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:convert';
 import 'dart:math' as math;
@@ -36,7 +37,7 @@ class TarotOracleScreen extends StatefulWidget {
 
 class _TarotOracleScreenState extends State<TarotOracleScreen>
     with TickerProviderStateMixin {
-  static const Color _bgDark = Color(0xFF06040F);
+  static const Color _bgDark = Color(0xFF070608);
 
   /// Theme-aware background. Light-Mode liefert helle `context.wb.bgVoid`,
   /// Dark-Mode behält den Original-Ton.
@@ -59,17 +60,12 @@ class _TarotOracleScreenState extends State<TarotOracleScreen>
   bool _loadingAi = false;
   List<_TarotHistoryEntry> _history = [];
 
-  late final AnimationController _ambientCtrl;
   late final AnimationController _shuffleCtrl;
   late final AnimationController _glowCtrl;
 
   @override
   void initState() {
     super.initState();
-    _ambientCtrl = AnimationController(
-      vsync: this,
-      duration: const Duration(seconds: 9),
-    )..repeat();
     _shuffleCtrl = AnimationController(
       vsync: this,
       duration: const Duration(milliseconds: 2400),
@@ -83,7 +79,6 @@ class _TarotOracleScreenState extends State<TarotOracleScreen>
 
   @override
   void dispose() {
-    _ambientCtrl.dispose();
     _shuffleCtrl.dispose();
     _glowCtrl.dispose();
     super.dispose();
@@ -315,15 +310,6 @@ class _TarotOracleScreenState extends State<TarotOracleScreen>
                   Color(0x331A0A2E),
                   _bgDark,
                 ],
-              ),
-            ),
-          ),
-          IgnorePointer(
-            child: AnimatedBuilder(
-              animation: _ambientCtrl,
-              builder: (_, __) => CustomPaint(
-                painter: _TarotOrbsPainter(_ambientCtrl.value),
-                size: Size.infinite,
               ),
             ),
           ),
@@ -595,7 +581,10 @@ class _TarotOracleScreenState extends State<TarotOracleScreen>
                     letterSpacing: 3,
                     fontWeight: FontWeight.w700)),
             const SizedBox(height: 8),
-            _cardFace(focused, mini: false),
+            WBResultScene(
+              surface: 'wood',
+              child: _cardFace(focused, mini: false),
+            ),
             const SizedBox(height: 14),
             Text(
               '${focused.card.name}${focused.reversed ? " — umgekehrt" : ""}',
@@ -736,7 +725,7 @@ class _TarotOracleScreenState extends State<TarotOracleScreen>
       decoration: WBBoxDecoration(
         world: WBWorld.energie,
         gradient: const LinearGradient(
-          colors: [Color(0xFF311B92), Color(0xFF4527A0), Color(0xFF1A0A2E)],
+          colors: [Color(0xFF311B92), Color(0xFF4527A0), Color(0xFF161319)],
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
         ),
@@ -835,7 +824,7 @@ class _TarotOracleScreenState extends State<TarotOracleScreen>
   void _showHistory() {
     showModalBottomSheet(
       context: context,
-      backgroundColor: const Color(0xFF0E0823),
+      backgroundColor: const Color(0xFF110E13),
       isScrollControlled: true,
       shape: const WBSlabShape(
         borderRadius: BorderRadius.vertical(top: Radius.circular(22)),
@@ -915,7 +904,7 @@ class _TarotOracleScreenState extends State<TarotOracleScreen>
                           const SizedBox(height: 6),
                           Text(h.cardNames.join(' · '),
                               style: TextStyle(
-                                  color: _primary.withValues(alpha: 0.9),
+                                  color: const Color(0xFFA982E9).withValues(alpha: 0.9),
                                   fontSize: 11),
                               maxLines: 2,
                               overflow: TextOverflow.ellipsis),
@@ -1203,39 +1192,4 @@ class _TarotHistoryEntry {
 }
 
 // ── PAINTER: Tarot CineOrbs (Lila/Magenta/Gold) ─────────────────────────────
-class _TarotOrbsPainter extends CustomPainter {
-  final double t;
-  _TarotOrbsPainter(this.t);
 
-  @override
-  void paint(Canvas canvas, Size size) {
-    _draw(
-        canvas,
-        Offset(size.width * 0.2,
-            size.height * (0.3 + math.sin(t * 2 * math.pi) * 0.05)),
-        100,
-        const Color(0xFF8E5AE2));
-    _draw(
-        canvas,
-        Offset(size.width * 0.85,
-            size.height * (0.55 + math.cos(t * 2 * math.pi) * 0.05)),
-        110,
-        const Color(0xFFEC407A));
-    _draw(
-        canvas,
-        Offset(size.width * 0.5,
-            size.height * (0.9 + math.sin(t * math.pi) * 0.04)),
-        75,
-        const Color(0xFFFFD54F));
-  }
-
-  void _draw(Canvas canvas, Offset c, double r, Color color) {
-    final p = Paint()
-      ..color = color.withValues(alpha: 0.10)
-      ..maskFilter = MaskFilter.blur(BlurStyle.normal, r * 0.5);
-    canvas.drawCircle(c, r, p);
-  }
-
-  @override
-  bool shouldRepaint(_TarotOrbsPainter old) => old.t != t;
-}

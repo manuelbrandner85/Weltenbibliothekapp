@@ -19,8 +19,8 @@ class RelationshipNumerologyScreen extends StatefulWidget {
 
 class _RelationshipNumerologyScreenState
     extends State<RelationshipNumerologyScreen> {
-  static const _bg = Color(0xFF06040F);
-  static const _surface = Color(0xFF100B1E);
+  static const _bg = Color(0xFF070608);
+  static const _surface = Color(0xFF100D12);
   static const _accent = Color(0xFFE91E63);
 
   // Person A
@@ -184,7 +184,7 @@ class _RelationshipNumerologyScreenState
                 border: Border.all(color: Colors.white.withValues(alpha: 0.1)),
               ),
               child: Row(children: [
-                const Icon(Icons.calendar_today, color: _accent, size: 18),
+                const Icon(Icons.calendar_today, color: Color(0xFFEE5488), size: 18),
                 const SizedBox(width: 10),
                 Text(
                   birth == null
@@ -439,7 +439,7 @@ class _RelationshipNumerologyScreenState
               ),
               Text('$score%',
                   style: TextStyle(
-                      color: _accent,
+                      color: const Color(0xFFEE5488),
                       fontSize: 20,
                       fontWeight: FontWeight.bold)),
             ],

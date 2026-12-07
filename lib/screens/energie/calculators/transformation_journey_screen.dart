@@ -40,7 +40,7 @@ class TransformationJourneyScreen extends StatefulWidget {
 
 class _TransformationJourneyScreenState
     extends State<TransformationJourneyScreen> with TickerProviderStateMixin {
-  static const Color _bgDark = Color(0xFF080414);
+  static const Color _bgDark = Color(0xFF0A080B);
 
   /// Theme-aware background. Light-Mode liefert helle `context.wb.bgVoid`,
   /// Dark-Mode behält den Original-Ton.
@@ -65,15 +65,11 @@ class _TransformationJourneyScreenState
   List<_Snap> _snaps = [];
   Map<String, int> _draft = {for (final d in _dims) d.code: 5};
   bool _loading = true;
-  late final AnimationController _ambientCtrl;
   late final AnimationController _drawCtrl;
 
   @override
   void initState() {
     super.initState();
-    _ambientCtrl =
-        AnimationController(vsync: this, duration: const Duration(seconds: 10))
-          ..repeat();
     _drawCtrl = AnimationController(
         vsync: this, duration: const Duration(milliseconds: 1400));
     _load();
@@ -81,7 +77,6 @@ class _TransformationJourneyScreenState
 
   @override
   void dispose() {
-    _ambientCtrl.dispose();
     _drawCtrl.dispose();
     super.dispose();
   }
@@ -248,15 +243,6 @@ class _TransformationJourneyScreenState
               center: Alignment(0, -0.3),
               radius: 1.5,
               colors: [Color(0x55BF360C), Color(0x33260C08), _bgDark],
-            ),
-          ),
-        ),
-        IgnorePointer(
-          child: AnimatedBuilder(
-            animation: _ambientCtrl,
-            builder: (_, __) => CustomPaint(
-              painter: _TransOrbsPainter(_ambientCtrl.value),
-              size: Size.infinite,
             ),
           ),
         ),
@@ -680,39 +666,3 @@ class _TransformChartPainter extends CustomPainter {
       old.snaps.length != snaps.length || old.reveal != reveal;
 }
 
-class _TransOrbsPainter extends CustomPainter {
-  final double t;
-  _TransOrbsPainter(this.t);
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    _draw(
-        canvas,
-        Offset(size.width * 0.2,
-            size.height * (0.3 + math.sin(t * 2 * math.pi) * 0.05)),
-        100,
-        const Color(0xFFFF7043));
-    _draw(
-        canvas,
-        Offset(size.width * 0.85,
-            size.height * (0.6 + math.cos(t * 2 * math.pi) * 0.04)),
-        90,
-        const Color(0xFFAB47BC));
-    _draw(
-        canvas,
-        Offset(size.width * 0.5,
-            size.height * (0.92 + math.sin(t * math.pi) * 0.03)),
-        70,
-        const Color(0xFFFFD54F));
-  }
-
-  void _draw(Canvas canvas, Offset c, double r, Color color) {
-    final p = Paint()
-      ..color = color.withValues(alpha: 0.10)
-      ..maskFilter = MaskFilter.blur(BlurStyle.normal, r * 0.5);
-    canvas.drawCircle(c, r, p);
-  }
-
-  @override
-  bool shouldRepaint(_TransOrbsPainter old) => old.t != t;
-}

@@ -14,8 +14,8 @@ import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
 // ministeriums via RSS. Kostenlos, ohne API-Key.
 // ─────────────────────────────────────────────────────────────────────────────
 
-const _kBg = Color(0xFF0D0000);
-const _kSurface = Color(0xFF1A0808);
+const _kBg = Color(0xFF050606);
+const _kSurface = Color(0xFF0D0D0F);
 const _kAccent = Color(0xFFFFB300);
 const _kText = Colors.white;
 const _kMuted = Color(0xFFB0A0A0);
@@ -159,7 +159,7 @@ class _TravelAdvisoriesScreenState extends State<TravelAdvisoriesScreen> {
     final list = _filtered;
     return WBScaffold(
       world: WBWorld.materie,
-      backgroundColor: const Color(0xFF04080F),
+      backgroundColor: const Color(0xFF070808),
       appBar: WBGlassAppBar(
         world: WBWorld.materie,
         titleWidget: Row(children: const [
@@ -191,7 +191,7 @@ class _TravelAdvisoriesScreenState extends State<TravelAdvisoriesScreen> {
                 prefixIcon:
                     const Icon(Icons.search_rounded, color: _kMuted, size: 18),
                 filled: true,
-                fillColor: _kBg,
+                fillColor: const Color(0x66000000),
                 border: WBInsetBorder(
                     borderRadius: BorderRadius.circular(8),
                     borderSide: const BorderSide(color: _kBorder)),
@@ -246,15 +246,13 @@ class _TravelAdvisoriesScreenState extends State<TravelAdvisoriesScreen> {
               child: WBLoading(world: WBWorld.materie),
             )
           else if (_error != null)
-            _card(Row(children: [
+            _card(Column(crossAxisAlignment: CrossAxisAlignment.end, children: [Row(children: [
               const Icon(Icons.error_outline, color: _kAccent, size: 18),
               const SizedBox(width: 8),
               Expanded(
                   child: Text(_error!,
-                      style: const TextStyle(color: _kAccent, fontSize: 13))),
-              TextButton(
-                  onPressed: _load, child: const Text('Erneut versuchen')),
-            ]))
+                      style: const TextStyle(color: _kAccent, fontSize: 13))),]), TextButton(
+                  onPressed: _load, child: const Text('Erneut versuchen')),]))
           else if (list.isEmpty)
             _card(const Text('Keine passenden Einträge.',
                 style: TextStyle(color: _kMuted, fontSize: 13)))

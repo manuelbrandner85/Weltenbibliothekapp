@@ -38,7 +38,7 @@ class IChingOracleScreen extends StatefulWidget {
 
 class _IChingOracleScreenState extends State<IChingOracleScreen>
     with TickerProviderStateMixin {
-  static const _bg = Color(0xFF050310);
+  static const _bg = Color(0xFF080609);
   static const _primary = Color(0xFFB39DDB);
   static const _accent = Color(0xFF7C4DFF);
   static const _gold = Color(0xFFFFD54F);
@@ -371,7 +371,7 @@ class _IChingOracleScreenState extends State<IChingOracleScreen>
                   colors: [
                     _accent.withValues(alpha: 0.20),
                     _primary.withValues(alpha: 0.09),
-                    const Color(0xFF050310),
+                    const Color(0xFF080609),
                   ],
                   stops: const [0, 0.5, 1],
                 ),
@@ -779,9 +779,9 @@ class _IChingOracleScreenState extends State<IChingOracleScreen>
           const SizedBox(height: 18),
           OutlinedButton.icon(
             onPressed: _resetToIdle,
-            icon: const Icon(Icons.refresh, color: _accent),
+            icon: const Icon(Icons.refresh, color: Color(0xFF9B78FF)),
             label:
-                const Text('Neue Befragung', style: TextStyle(color: _accent)),
+                const Text('Neue Befragung', style: TextStyle(color: const Color(0xFF9B78FF))),
             style: OutlinedButton.styleFrom(
                 side: BorderSide(color: _accent.withValues(alpha: 0.5))),
           ),
@@ -938,7 +938,7 @@ class _IChingOracleScreenState extends State<IChingOracleScreen>
                                 Text(
                                     '${e.timestamp.day}.${e.timestamp.month}.${e.timestamp.year}',
                                     style: TextStyle(
-                                        color: _accent,
+                                        color: const Color(0xFF9B78FF),
                                         fontSize: 11,
                                         fontWeight: FontWeight.w600)),
                                 Text(hex.title,

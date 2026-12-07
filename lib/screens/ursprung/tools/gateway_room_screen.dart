@@ -1,3 +1,4 @@
+import 'package:weltenbibliothek/utils/wb_error_text.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:async';
 import 'package:flutter/material.dart';
@@ -23,7 +24,7 @@ class _GatewayRoomScreenState extends State<GatewayRoomScreen>
     with SingleTickerProviderStateMixin {
   static const _cyan = Color(0xFF00D4AA);
   static const _cyanAccent = Color(0xFF00FFD4);
-  static const _bgDeep = Color(0xFF050510);
+  static const _bgDeep = Color(0xFF090705);
 
   final List<_FocusLevel> _levels = const [
     _FocusLevel(
@@ -592,7 +593,7 @@ class _GatewayHistoryScreen extends StatefulWidget {
 
 class _GatewayHistoryScreenState extends State<_GatewayHistoryScreen> {
   static const _cyan = Color(0xFF00D4AA);
-  static const _bgDeep = Color(0xFF050510);
+  static const _bgDeep = Color(0xFF090705);
 
   bool _loading = true;
   String? _error;
@@ -632,7 +633,7 @@ class _GatewayHistoryScreenState extends State<_GatewayHistoryScreen> {
     } catch (e) {
       if (!mounted) return;
       setState(() {
-        _error = e.toString();
+        _error = wbErrorText(e);
         _loading = false;
       });
     }
@@ -712,7 +713,7 @@ class _GatewayHistoryScreenState extends State<_GatewayHistoryScreen> {
                           padding: const EdgeInsets.all(14),
                           decoration: WBBoxDecoration(
                             world: WBWorld.ursprung,
-                            color: const Color(0xFF080818),
+                            color: const Color(0xFF0E0A08),
                             borderRadius: BorderRadius.circular(14),
                             border: Border.all(
                                 color: _cyan.withValues(alpha: 0.25)),

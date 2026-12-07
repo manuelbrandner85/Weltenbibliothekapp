@@ -3,6 +3,7 @@
 // 60-second glitch effect which lacked clear user intent. Cinematic styling
 // stays consistent with WBGlassAppBar / WBAmbientParticles / WBVignette.
 
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:async';
 import 'dart:convert';
 import 'dart:math' as math;
@@ -479,9 +480,9 @@ class _RealitaetsHopperScreenState extends State<RealitaetsHopperScreen>
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    return WBScaffold(
       extendBodyBehindAppBar: true,
-      backgroundColor: const Color(0xFF05060A),
+      backgroundColor: const Color(0xFF070605),
       appBar: WBGlassAppBar(
         world: WBWorld.vorhang,
         titleWidget: ShaderMask(
@@ -579,9 +580,9 @@ class _AmbientBackground extends StatelessWidget {
           center: Alignment(-0.2, -0.4),
           radius: 1.4,
           colors: <Color>[
-            Color(0xFF1A1230),
-            Color(0xFF0A0A18),
-            Color(0xFF02030A),
+            Color(0xFF1B1714),
+            Color(0xFF0D0B0A),
+            Color(0xFF050404),
           ],
           stops: <double>[0.0, 0.55, 1.0],
         ),
@@ -732,7 +733,7 @@ class _LastResultPill extends StatelessWidget {
           filter: ImageFilter.blur(sigmaX: 12, sigmaY: 12),
           child: Container(
             padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 10),
-            decoration: BoxDecoration(
+            decoration: WBBoxDecoration(
               color: Colors.white.withValues(alpha: 0.06),
               borderRadius: BorderRadius.circular(40),
               border: Border.all(
@@ -919,7 +920,7 @@ class _OptionCardState extends State<_OptionCard> {
                 horizontal: 18,
                 vertical: 16,
               ),
-              decoration: BoxDecoration(
+              decoration: WBBoxDecoration(
                 color: Colors.white.withValues(
                   alpha: _pressed ? 0.12 : 0.06,
                 ),
@@ -1260,7 +1261,7 @@ class _GlassPrimaryButtonState extends State<_GlassPrimaryButton> {
             filter: ImageFilter.blur(sigmaX: 16, sigmaY: 16),
             child: Container(
               padding: const EdgeInsets.symmetric(vertical: 18, horizontal: 28),
-              decoration: BoxDecoration(
+              decoration: WBBoxDecoration(
                 gradient: LinearGradient(
                   colors: <Color>[
                     widget.accent.withValues(alpha: 0.18),

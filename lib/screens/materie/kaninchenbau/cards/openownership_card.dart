@@ -26,7 +26,7 @@ class OpenOwnershipCard extends StatelessWidget {
       padding: const EdgeInsets.all(20),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Row(children: [
-          const Icon(Icons.account_tree, color: _accent, size: 18),
+          const Icon(Icons.account_tree, color: Color(0xFFBF73CC), size: 18),
           const SizedBox(width: 8),
           const Text('WIRTSCHAFTLICH BERECHTIGTE',
               style: TextStyle(
@@ -94,7 +94,7 @@ class OpenOwnershipCard extends StatelessWidget {
           child:
               Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Row(children: [
-              Icon(iconData, color: _accent, size: 15),
+              Icon(iconData, color: const Color(0xFFBF73CC), size: 15),
               const SizedBox(width: 8),
               Expanded(
                   child: Text(e.name,

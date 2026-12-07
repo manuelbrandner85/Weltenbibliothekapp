@@ -1,7 +1,6 @@
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:async';
 import 'dart:convert';
-import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 
@@ -145,7 +144,6 @@ class _EnergieRechercheScreenState extends State<EnergieRechercheScreen>
     with TickerProviderStateMixin {
   // ── Animationen ──────────────────────────────────────────────────────────
   late final AnimationController _bgCtrl;
-  late final AnimationController _starCtrl;
   late final AnimationController _entryCtrl;
   late final Animation<double> _entryAnim;
 
@@ -162,8 +160,8 @@ class _EnergieRechercheScreenState extends State<EnergieRechercheScreen>
   String? _error;
 
   // ── Farben ───────────────────────────────────────────────────────────────
-  static const _bg = Color(0xFF06040F);
-  static const _card = Color(0xFF0E0A1C);
+  static const _bg = Color(0xFF070608);
+  static const _card = Color(0xFF0E0C10);
   static const _purple = Color(0xFFAB47BC);
   static const _purpleD = Color(0xFF4A148C);
   static const _teal = Color(0xFF26C6DA);
@@ -192,39 +190,22 @@ class _EnergieRechercheScreenState extends State<EnergieRechercheScreen>
     'Human Design',
   ];
 
-  // ── Sterne (für CustomPainter) ───────────────────────────────────────────
-  late final List<_Star> _stars;
-  final _rng = math.Random(42);
-
   @override
   void initState() {
     super.initState();
     _bgCtrl =
         AnimationController(vsync: this, duration: const Duration(seconds: 8))
           ..repeat(reverse: true);
-    _starCtrl =
-        AnimationController(vsync: this, duration: const Duration(seconds: 4))
-          ..repeat(reverse: true);
     _entryCtrl = AnimationController(
         vsync: this, duration: const Duration(milliseconds: 700));
     _entryAnim =
         CurvedAnimation(parent: _entryCtrl, curve: Curves.easeOutCubic);
     _entryCtrl.forward();
-
-    _stars = List.generate(
-        100,
-        (_) => _Star(
-              x: _rng.nextDouble(),
-              y: _rng.nextDouble(),
-              size: _rng.nextDouble() * 2.0 + 0.5,
-              brightness: _rng.nextDouble(),
-            ));
   }
 
   @override
   void dispose() {
     _bgCtrl.dispose();
-    _starCtrl.dispose();
     _entryCtrl.dispose();
     _searchCtrl.dispose();
     _scrollCtrl.dispose();
@@ -426,7 +407,6 @@ class _EnergieRechercheScreenState extends State<EnergieRechercheScreen>
         scope: 'research_tools',
         toolLabel: 'Recherche-Tools',
         child: Stack(children: [
-          _buildStarfieldBg(),
           SafeArea(
             child: Column(children: [
               _buildHeader(),
@@ -438,22 +418,6 @@ class _EnergieRechercheScreenState extends State<EnergieRechercheScreen>
             ]),
           ),
         ]),
-      ),
-    );
-  }
-
-  // ── Hintergrund: Sternenhimmel ────────────────────────────────────────────
-  Widget _buildStarfieldBg() {
-    return AnimatedBuilder(
-      animation: _starCtrl,
-      builder: (_, __) => CustomPaint(
-        painter: _StarfieldPainter(
-          stars: _stars,
-          twinkle: _starCtrl.value,
-          primaryColor: _purple,
-          secondaryColor: _teal,
-        ),
-        child: const SizedBox.expand(),
       ),
     );
   }
@@ -981,77 +945,6 @@ class _EnergieRechercheScreenState extends State<EnergieRechercheScreen>
       ]),
     );
   }
-}
-
-// ═══════════════════════════════════════════════════════════════════════════
-// STERNENHIMMEL PAINTER
-// ═══════════════════════════════════════════════════════════════════════════
-
-class _Star {
-  final double x;
-  final double y;
-  final double size;
-  final double brightness;
-  const _Star({
-    required this.x,
-    required this.y,
-    required this.size,
-    required this.brightness,
-  });
-}
-
-class _StarfieldPainter extends CustomPainter {
-  final List<_Star> stars;
-  final double twinkle;
-  final Color primaryColor;
-  final Color secondaryColor;
-
-  const _StarfieldPainter({
-    required this.stars,
-    required this.twinkle,
-    required this.primaryColor,
-    required this.secondaryColor,
-  });
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    // Hintergrund
-    canvas.drawRect(
-      Rect.fromLTWH(0, 0, size.width, size.height),
-      Paint()..color = const Color(0xFF06040F),
-    );
-
-    // Ambient Orbs
-    canvas.drawCircle(
-      Offset(size.width * 0.8, size.height * 0.15),
-      160,
-      Paint()
-        ..color = primaryColor.withValues(alpha: 0.08 + twinkle * 0.03)
-        ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 60),
-    );
-    canvas.drawCircle(
-      Offset(size.width * 0.1, size.height * 0.75),
-      140,
-      Paint()
-        ..color = secondaryColor.withValues(alpha: 0.06 + twinkle * 0.02)
-        ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 50),
-    );
-
-    // Sterne
-    for (final star in stars) {
-      final opacity = star.brightness * (0.4 + twinkle * 0.3 * star.brightness);
-      final px = star.x * size.width;
-      final py = star.y * size.height;
-      canvas.drawCircle(
-        Offset(px, py),
-        star.size,
-        Paint()..color = Colors.white.withValues(alpha: opacity),
-      );
-    }
-  }
-
-  @override
-  bool shouldRepaint(_StarfieldPainter old) => old.twinkle != twinkle;
 }
 
 // ═══════════════════════════════════════════════════════════════════════════

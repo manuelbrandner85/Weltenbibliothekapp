@@ -14,7 +14,7 @@ class ChatLinkPreviewCard extends StatefulWidget {
     super.key,
     required this.url,
     this.accent = const Color(0xFF7C4DFF),
-    this.backgroundColor = const Color(0xFF111122),
+    this.backgroundColor = const Color(0xFF151210),
   });
 
   final String url;

@@ -83,10 +83,10 @@ class _MentorSessionScreenState extends State<MentorSessionScreen>
   // ── Derived world color ──
   Color get _accent => Color(_session.accentArgb);
   Color get _bg => switch (widget.world) {
-        'vorhang' => const Color(0xFF0D0B00),
-        'ursprung' => const Color(0xFF050510),
-        'energie' => const Color(0xFF0C0318),
-        _ => const Color(0xFF040D1F),
+        'vorhang' => const Color(0xFF0D0A08),
+        'ursprung' => const Color(0xFF090705),
+        'energie' => const Color(0xFF0E0A08),
+        _ => const Color(0xFF110D0A),
       };
 
   // Maps internal avatar state to the 3D widget enum.
@@ -495,7 +495,7 @@ class _MentorSessionScreenState extends State<MentorSessionScreen>
     final ok = await showDialog<bool>(
       context: context,
       builder: (ctx) => WBAlertDialog(
-        backgroundColor: const Color(0xFF14141F),
+        backgroundColor: const Color(0xFF1A140F),
         title: const Text('Verlauf loeschen?',
             style: TextStyle(color: Colors.white, fontSize: 16)),
         content: const Text(

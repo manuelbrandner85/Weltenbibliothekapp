@@ -1,5 +1,5 @@
+import 'package:weltenbibliothek/services/moon_calculator.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
-import 'dart:math' as math;
 import 'dart:ui' as ui;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -24,7 +24,6 @@ class MoonJournalScreen extends StatefulWidget {
 class _MoonJournalScreenState extends State<MoonJournalScreen>
     with TickerProviderStateMixin {
   // ── Animation Controllers ──────────────────────────────────
-  late final AnimationController _starCtrl;
   late final AnimationController _moonGlowCtrl;
   late final AnimationController _entryCtrl;
 
@@ -53,7 +52,7 @@ class _MoonJournalScreenState extends State<MoonJournalScreen>
   ];
 
   // ── Farben ─────────────────────────────────────────────────
-  static const Color _bgDark = Color(0xFF06040F);
+  static const Color _bgDark = Color(0xFF070608);
 
   /// Theme-aware background. Light-Mode liefert helle `context.wb.bgVoid`,
   /// Dark-Mode behält den Original-Ton.
@@ -69,10 +68,6 @@ class _MoonJournalScreenState extends State<MoonJournalScreen>
   @override
   void initState() {
     super.initState();
-    _starCtrl = AnimationController(
-      vsync: this,
-      duration: const Duration(seconds: 4),
-    )..repeat(reverse: true);
 
     _moonGlowCtrl = AnimationController(
       vsync: this,
@@ -89,7 +84,6 @@ class _MoonJournalScreenState extends State<MoonJournalScreen>
 
   @override
   void dispose() {
-    _starCtrl.dispose();
     _moonGlowCtrl.dispose();
     _entryCtrl.dispose();
     _noteController.dispose();
@@ -182,25 +176,9 @@ class _MoonJournalScreenState extends State<MoonJournalScreen>
     }
   }
 
-  // ── Mondphasen-Berechnung (Julian Day Number) ──────────────
-  double _getMoonPhaseProgress() {
-    final now = DateTime.now();
-    final a = (14 - now.month) ~/ 12;
-    final y = now.year + 4800 - a;
-    final m = now.month + 12 * a - 3;
-    final jdn = now.day +
-        (153 * m + 2) ~/ 5 +
-        365 * y +
-        y ~/ 4 -
-        y ~/ 100 +
-        y ~/ 400 -
-        32045;
-    final jd = jdn.toDouble() + (now.hour - 12) / 24.0 + now.minute / 1440.0;
-    const synodicMonth = 29.53058867;
-    const knownNewMoon = 2451550.1; // 6. Januar 2000
-    final raw = ((jd - knownNewMoon) % synodicMonth) / synodicMonth;
-    return raw < 0 ? raw + 1.0 : raw;
-  }
+  // ── Mondphase (Ephemeride) ─────────────────────────────────
+  double _getMoonPhaseProgress() =>
+      calculateMoonSnapshot(DateTime.now().toUtc()).phaseAngle / 360;
 
   String _getMoonPhaseName(double pct) {
     if (pct < 0.03 || pct >= 0.97) return 'Neumond';
@@ -214,25 +192,14 @@ class _MoonJournalScreenState extends State<MoonJournalScreen>
   }
 
   double _getIllumination(double pct) {
-    return 1.0 - (2 * pct - 1).abs();
+    return (1 - math.cos(2 * math.pi * pct)) / 2;
   }
 
-  DateTime _getNextFullMoon() {
-    final now = DateTime.now();
-    final pct = _getMoonPhaseProgress();
-    const synodicMonth = 29.53058867;
-    final daysToFull =
-        pct < 0.5 ? (0.5 - pct) * synodicMonth : (1.5 - pct) * synodicMonth;
-    return now.add(Duration(hours: (daysToFull * 24).round()));
-  }
+  DateTime _getNextFullMoon() =>
+      nextMoonPhase(DateTime.now().toUtc(), 180).toLocal();
 
-  DateTime _getNextNewMoon() {
-    final now = DateTime.now();
-    final pct = _getMoonPhaseProgress();
-    const synodicMonth = 29.53058867;
-    final daysToNew = (1.0 - pct) * synodicMonth;
-    return now.add(Duration(hours: (daysToNew * 24).round()));
-  }
+  DateTime _getNextNewMoon() =>
+      nextMoonPhase(DateTime.now().toUtc(), 0).toLocal();
 
   // ── Build ──────────────────────────────────────────────────
   @override
@@ -250,14 +217,6 @@ class _MoonJournalScreenState extends State<MoonJournalScreen>
       backgroundColor: _bg(context),
       body: Stack(
         children: [
-          // ── Sternenhimmel ──
-          AnimatedBuilder(
-            animation: _starCtrl,
-            builder: (_, __) => CustomPaint(
-              painter: _StarfieldPainter(_starCtrl.value),
-              size: MediaQuery.of(context).size,
-            ),
-          ),
           // ── Nebel-Gradient ──
           Positioned.fill(
             child: DecoratedBox(
@@ -384,13 +343,7 @@ class _MoonJournalScreenState extends State<MoonJournalScreen>
                 ),
               ],
             ),
-            child: CustomPaint(
-              painter: _MoonPainter(
-                phase: phasePct,
-                glowIntensity: glow,
-              ),
-              size: const Size(160, 160),
-            ),
+            child: WBEmojiIcon(_moonIcon(phasePct), size: 160),
           ),
         );
       },
@@ -756,183 +709,6 @@ class _MoonEntry {
 }
 
 // ──────────────────────────────────────────────────────────────
-// CustomPainter: Sternenhimmel
-// ──────────────────────────────────────────────────────────────
-
-class _StarfieldPainter extends CustomPainter {
-  final double animValue;
-
-  static final List<_Star> _stars = _generateStars();
-
-  static List<_Star> _generateStars() {
-    final rng = math.Random(42);
-    return List.generate(200, (_) {
-      return _Star(
-        x: rng.nextDouble(),
-        y: rng.nextDouble(),
-        size: 0.5 + rng.nextDouble() * 2.0,
-        phase: rng.nextDouble() * 2 * math.pi,
-        speed: 0.3 + rng.nextDouble() * 0.7,
-      );
-    });
-  }
-
-  const _StarfieldPainter(this.animValue);
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    // Milchstraßen-Schimmer
-    final milkyPaint = Paint()
-      ..shader = LinearGradient(
-        begin: Alignment.topLeft,
-        end: Alignment.bottomRight,
-        colors: [
-          Colors.white.withValues(alpha: 0.0),
-          Colors.white.withValues(alpha: 0.025),
-          Colors.white.withValues(alpha: 0.0),
-        ],
-        stops: const [0.2, 0.5, 0.8],
-      ).createShader(Rect.fromLTWH(0, 0, size.width, size.height));
-    canvas.drawRect(Rect.fromLTWH(0, 0, size.width, size.height), milkyPaint);
-
-    for (final star in _stars) {
-      final twinkle = 0.3 +
-          0.7 *
-              (0.5 +
-                  0.5 *
-                      math.sin(
-                          animValue * 2 * math.pi * star.speed + star.phase));
-      final paint = Paint()..color = Colors.white.withValues(alpha: twinkle);
-      if (star.size > 1.5) {
-        paint.maskFilter = const MaskFilter.blur(BlurStyle.normal, 0.8);
-      }
-      canvas.drawCircle(
-        Offset(star.x * size.width, star.y * size.height),
-        star.size,
-        paint,
-      );
-    }
-  }
-
-  @override
-  bool shouldRepaint(_StarfieldPainter old) => old.animValue != animValue;
-}
-
-class _Star {
-  final double x, y, size, phase, speed;
-  const _Star(
-      {required this.x,
-      required this.y,
-      required this.size,
-      required this.phase,
-      required this.speed});
-}
-
-// ──────────────────────────────────────────────────────────────
-// CustomPainter: Mond
-// ──────────────────────────────────────────────────────────────
-
-class _MoonPainter extends CustomPainter {
-  final double phase; // 0..1, 0=Neumond, 0.5=Vollmond
-  final double glowIntensity;
-
-  const _MoonPainter({required this.phase, this.glowIntensity = 1.0});
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final cx = size.width / 2;
-    final cy = size.height / 2;
-    final r = size.width / 2 - 8;
-
-    _drawCraters(canvas, cx, cy, r);
-
-    final moonPaint = Paint()
-      ..color = const Color(0xFFE8E0F0)
-      ..style = PaintingStyle.fill;
-
-    final clipPath = Path()
-      ..addOval(Rect.fromCircle(center: Offset(cx, cy), radius: r));
-
-    canvas.save();
-    canvas.clipPath(clipPath);
-    canvas.drawCircle(Offset(cx, cy), r, moonPaint);
-
-    final shadowPaint = Paint()
-      ..color = const Color(0xFF06040F)
-      ..style = PaintingStyle.fill;
-
-    if (phase < 0.5) {
-      final t = phase / 0.5; // 0..1
-      if (t < 0.5) {
-        // Neumond → erstes Viertel: linke Hälfte + ovale Überlagerung rechts
-        canvas.drawRect(Rect.fromLTWH(cx - r, cy - r, r, r * 2), shadowPaint);
-        _drawShadowEllipse(canvas, cx, cy, r, (1.0 - t * 2),
-            left: false, paint: shadowPaint);
-      } else {
-        // Erstes Viertel → Vollmond: Ellipse verschwindet rechts
-        _drawShadowEllipse(canvas, cx, cy, r, (t * 2 - 1.0),
-            left: true, paint: shadowPaint);
-      }
-    } else {
-      final t = (phase - 0.5) / 0.5; // 0..1
-      if (t < 0.5) {
-        // Vollmond → letztes Viertel: rechte Hälfte wird dunkel
-        canvas.drawRect(Rect.fromLTWH(cx, cy - r, r, r * 2), shadowPaint);
-        _drawShadowEllipse(canvas, cx, cy, r, (1.0 - t * 2),
-            left: true, paint: shadowPaint);
-      } else {
-        // Letztes Viertel → Neumond
-        canvas.drawRect(Rect.fromLTWH(cx, cy - r, r, r * 2), shadowPaint);
-        _drawShadowEllipse(canvas, cx, cy, r, (t * 2 - 1.0),
-            left: false, paint: shadowPaint);
-      }
-    }
-
-    canvas.restore();
-
-    // Glow-Ring
-    final ringPaint = Paint()
-      ..color = Colors.white.withValues(alpha: 0.06 * glowIntensity)
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = 2
-      ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 8);
-    canvas.drawCircle(Offset(cx, cy), r + 6, ringPaint);
-  }
-
-  void _drawShadowEllipse(
-      Canvas canvas, double cx, double cy, double r, double scaleX,
-      {required bool left, required Paint paint}) {
-    canvas.save();
-    canvas.translate(cx, cy);
-    if (left) canvas.scale(-1.0, 1.0);
-    canvas.scale(scaleX.clamp(0.0, 1.0), 1.0);
-    canvas.drawOval(Rect.fromCircle(center: Offset.zero, radius: r), paint);
-    canvas.restore();
-  }
-
-  void _drawCraters(Canvas canvas, double cx, double cy, double r) {
-    final craterPaint = Paint()
-      ..color = const Color(0xFFD0C8E0).withValues(alpha: 0.25)
-      ..style = PaintingStyle.fill;
-    const craterDefs = [
-      [0.25, 0.2, 0.06],
-      [-0.3, -0.1, 0.08],
-      [0.1, -0.35, 0.05],
-      [-0.15, 0.3, 0.07],
-      [0.35, -0.25, 0.04],
-    ];
-    for (final c in craterDefs) {
-      canvas.drawCircle(
-          Offset(cx + c[0] * r, cy + c[1] * r), c[2] * r * 2, craterPaint);
-    }
-  }
-
-  @override
-  bool shouldRepaint(_MoonPainter old) =>
-      old.phase != phase || old.glowIntensity != glowIntensity;
-}
-
-// ──────────────────────────────────────────────────────────────
 // Hilfs-Widgets
 // ──────────────────────────────────────────────────────────────
 
@@ -944,14 +720,7 @@ class _MiniMoon extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return SizedBox(
-      width: size,
-      height: size,
-      child: CustomPaint(
-        painter: _MoonPainter(phase: phase),
-        size: Size(size, size),
-      ),
-    );
+    return WBEmojiIcon(_moonIcon(phase), size: size);
   }
 }
 
@@ -1076,17 +845,6 @@ class _EntryCard extends StatelessWidget {
     return '${dt.day}. ${_months[dt.month - 1]} ${dt.year}';
   }
 
-  String _phaseIcon(double pct) {
-    if (pct < 0.06 || pct >= 0.94) return '🌑';
-    if (pct < 0.25) return '🌒';
-    if (pct < 0.35) return '🌓';
-    if (pct < 0.48) return '🌔';
-    if (pct < 0.55) return '🌕';
-    if (pct < 0.72) return '🌖';
-    if (pct < 0.82) return '🌗';
-    return '🌘';
-  }
-
   @override
   Widget build(BuildContext context) {
     const accent = Color(0xFF9C6FFF);
@@ -1127,7 +885,7 @@ class _EntryCard extends StatelessWidget {
                 color: accent.withValues(alpha: 0.12),
                 border: Border.all(color: accent.withValues(alpha: 0.2)),
               ),
-              child: WBEmojiIcon(_phaseIcon(entry.moonPhasePct), size: 22),
+              child: WBEmojiIcon(_moonIcon(entry.moonPhasePct), size: 22),
             ),
             const SizedBox(width: 12),
             Expanded(
@@ -1177,4 +935,16 @@ class _EntryCard extends StatelessWidget {
       ),
     );
   }
+}
+
+/// Phase 0..1 (0 = new moon, 0.5 = full moon), same limits as the names.
+String _moonIcon(double pct) {
+  if (pct < 0.03 || pct >= 0.97) return '🌑';
+  if (pct < 0.22) return '🌒';
+  if (pct < 0.28) return '🌓';
+  if (pct < 0.47) return '🌔';
+  if (pct < 0.53) return '🌕';
+  if (pct < 0.72) return '🌖';
+  if (pct < 0.78) return '🌗';
+  return '🌘';
 }

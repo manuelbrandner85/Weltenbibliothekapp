@@ -135,11 +135,12 @@ class _OnboardingEnhancedScreenState extends State<OnboardingEnhancedScreen>
     return WBScaffold(
       body: Stack(
         children: [
-          // Phase-1: cosmic mood still as the shared onboarding backdrop.
+          // Phase-1: photo of the library as the shared onboarding backdrop.
           // The per-page gradients are translucent so it shows through subtly.
           const Positioned.fill(
             child: WbAdaptiveBackdrop(
               fallbackImage: 'assets/images/onboarding_mood.webp',
+              remoteStill: 'assets/worlds/wt_portal.webp',
               fit: BoxFit.cover,
             ),
           ),

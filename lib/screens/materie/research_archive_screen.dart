@@ -72,7 +72,7 @@ class _ResearchArchiveScreenState extends State<ResearchArchiveScreen> {
   @override
   Widget build(BuildContext context) {
     const accent = Color(0xFFE53935);
-    const bg = Color(0xFF0D0505);
+    const bg = Color(0xFF070708);
 
     return WBScaffold(
       world: WBWorld.materie,
@@ -82,7 +82,7 @@ class _ResearchArchiveScreenState extends State<ResearchArchiveScreen> {
           SliverAppBar(
             pinned: true,
             expandedHeight: 120,
-            backgroundColor: const Color(0xFF1A0000),
+            backgroundColor: const Color(0xFF0B0C0D),
             flexibleSpace: FlexibleSpaceBar(
               title: const Text('Forschungs-Archiv',
                   style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
@@ -93,7 +93,7 @@ class _ResearchArchiveScreenState extends State<ResearchArchiveScreen> {
                     begin: Alignment.topLeft,
                     end: Alignment.bottomRight,
                     colors: [
-                      const Color(0xFF1A0000),
+                      const Color(0xFF0B0C0D),
                       accent.withValues(alpha: 0.15)
                     ],
                   ),

@@ -143,7 +143,7 @@ class _KnowledgeReaderModeState extends State<KnowledgeReaderMode> {
     String color = 'yellow';
     await showModalBottomSheet(
       context: context,
-      backgroundColor: const Color(0xFF0D0D1A),
+      backgroundColor: const Color(0xFF100E0C),
       isScrollControlled: true,
       shape: const WBSlabShape(
         borderRadius: BorderRadius.vertical(top: Radius.circular(20)),

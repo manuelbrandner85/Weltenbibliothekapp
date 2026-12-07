@@ -7,6 +7,7 @@
 // Bind-Rune-Generator: kombiniere 2-3 Runen zu Sigille.
 // History: SharedPreferences + spirit_readings.
 
+import 'package:weltenbibliothek/widgets/wb/wb_result_scene.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:convert';
 import 'dart:math' as math;
@@ -37,7 +38,7 @@ class RunesOracleScreen extends StatefulWidget {
 
 class _RunesOracleScreenState extends State<RunesOracleScreen>
     with TickerProviderStateMixin {
-  static const Color _bgDark = Color(0xFF050908);
+  static const Color _bgDark = Color(0xFF080709);
 
   /// Theme-aware background. Light-Mode liefert helle `context.wb.bgVoid`,
   /// Dark-Mode behält den Original-Ton.
@@ -64,16 +65,12 @@ class _RunesOracleScreenState extends State<RunesOracleScreen>
   bool _bindMode = false;
   final List<int> _bindSelection = [];
 
-  late final AnimationController _ambientCtrl;
   late final AnimationController _castCtrl;
   late final AnimationController _glowCtrl;
 
   @override
   void initState() {
     super.initState();
-    _ambientCtrl =
-        AnimationController(vsync: this, duration: const Duration(seconds: 10))
-          ..repeat();
     _castCtrl = AnimationController(
         vsync: this, duration: const Duration(milliseconds: 2000));
     _glowCtrl =
@@ -84,7 +81,6 @@ class _RunesOracleScreenState extends State<RunesOracleScreen>
 
   @override
   void dispose() {
-    _ambientCtrl.dispose();
     _castCtrl.dispose();
     _glowCtrl.dispose();
     super.dispose();
@@ -343,15 +339,6 @@ class _RunesOracleScreenState extends State<RunesOracleScreen>
               ),
             ),
           ),
-          IgnorePointer(
-            child: AnimatedBuilder(
-              animation: _ambientCtrl,
-              builder: (_, __) => CustomPaint(
-                painter: _RunesOrbsPainter(_ambientCtrl.value),
-                size: Size.infinite,
-              ),
-            ),
-          ),
           const IgnorePointer(
               child: WBAmbientParticles(world: WBWorld.energie, count: 32)),
           SafeArea(child: _content()),
@@ -510,14 +497,14 @@ class _RunesOracleScreenState extends State<RunesOracleScreen>
       child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
         AnimatedBuilder(
           animation: _castCtrl,
-          builder: (_, __) {
-            return SizedBox(
-              width: 240,
-              height: 240,
-              child: CustomPaint(
-                  painter: _RuneCastPainter(_castCtrl.value, _accent, _gold)),
-            );
-          },
+          builder: (_, __) => SizedBox(
+            width: 300,
+            child: WBResultScene(
+              surface: 'leather',
+              padding: EdgeInsets.zero,
+              child: WBRuneCast(t: _castCtrl.value),
+            ),
+          ),
         ),
         const SizedBox(height: 20),
         const Text('Die Runen fallen aufs Tuch…',
@@ -576,7 +563,10 @@ class _RunesOracleScreenState extends State<RunesOracleScreen>
                     letterSpacing: 3,
                     fontWeight: FontWeight.w700)),
             const SizedBox(height: 8),
-            _runeStone(focused, mini: false),
+            WBResultScene(
+              surface: 'leather',
+              child: _runeStone(focused, mini: false),
+            ),
             const SizedBox(height: 14),
             Text(
               '${focused.rune.name}${focused.reversed ? " · merkstave" : ""}',
@@ -770,28 +760,16 @@ class _RunesOracleScreenState extends State<RunesOracleScreen>
         Expanded(
           child: Padding(
             padding: const EdgeInsets.all(20),
-            child: AnimatedBuilder(
-              animation: _glowCtrl,
-              builder: (_, __) => Container(
-                decoration: WBBoxDecoration(
-                  world: WBWorld.energie,
-                  borderRadius: BorderRadius.circular(20),
-                  gradient: RadialGradient(colors: [
-                    _gold.withValues(alpha: 0.15 + 0.1 * _glowCtrl.value),
-                    Colors.transparent,
-                  ]),
-                ),
-                child: Center(
-                  child: CustomPaint(
-                    size: const Size(220, 220),
-                    painter: _BindRunePainter(
-                      glyphs: _bindSelection
-                          .map((i) => _drawn[i].rune.glyph)
-                          .toList(),
-                      gold: _gold,
-                      accent: _accent,
-                    ),
-                  ),
+            child: WBResultScene(
+              surface: 'leather',
+              padding: EdgeInsets.zero,
+              child: CustomPaint(
+                size: const Size(220, 220),
+                painter: _BindRunePainter(
+                  glyphs:
+                      _bindSelection.map((i) => _drawn[i].rune.glyph).toList(),
+                  gold: _gold,
+                  accent: _accent,
                 ),
               ),
             ),
@@ -812,49 +790,18 @@ class _RunesOracleScreenState extends State<RunesOracleScreen>
     ]);
   }
 
-  Widget _runeStone(_DrawnRune d, {bool mini = false, bool selected = false}) {
-    final w = mini ? 60.0 : 180.0;
-    final h = mini ? 80.0 : 240.0;
-    return Container(
-      width: w,
-      height: h,
-      decoration: WBBoxDecoration(
-        world: WBWorld.energie,
-        gradient: const LinearGradient(
-          colors: [Color(0xFF3E2723), Color(0xFF5D4037), Color(0xFF8D6E63)],
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
+  Widget _runeStone(_DrawnRune d, {bool mini = false, bool selected = false}) =>
+      Center(
+        widthFactor: 1,
+        heightFactor: 1,
+        child: WBRuneStone(
+          d.rune.glyph,
+          height: mini ? 80 : 230,
+          reversed: d.reversed,
+          selected: selected,
+          semanticLabel: d.rune.name,
         ),
-        borderRadius: BorderRadius.circular(mini ? 6 : 14),
-        border: Border.all(
-            color: selected ? _gold : _accent.withValues(alpha: 0.45),
-            width: selected ? 2 : 1),
-        boxShadow: [
-          BoxShadow(
-              color: (selected ? _gold : _accent).withValues(alpha: 0.4),
-              blurRadius: mini ? 6 : 16,
-              spreadRadius: 1),
-        ],
-      ),
-      child: Transform.rotate(
-        angle: d.reversed ? math.pi : 0,
-        child: Center(
-          child: Column(mainAxisSize: MainAxisSize.min, children: [
-            WBEmojiIcon(d.rune.glyph, size: mini ? 36 : 90),
-            if (!mini) ...[
-              const SizedBox(height: 10),
-              Text(d.rune.name.toUpperCase(),
-                  style: const TextStyle(
-                      color: Colors.white,
-                      fontSize: 12,
-                      letterSpacing: 2,
-                      fontWeight: FontWeight.bold)),
-            ],
-          ]),
-        ),
-      ),
-    );
-  }
+      );
 
   Widget _kv(String k, String v) => Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -875,7 +822,7 @@ class _RunesOracleScreenState extends State<RunesOracleScreen>
   void _showHistory() {
     showModalBottomSheet(
       context: context,
-      backgroundColor: const Color(0xFF0A1A12),
+      backgroundColor: const Color(0xFF161219),
       isScrollControlled: true,
       shape: const WBSlabShape(
         borderRadius: BorderRadius.vertical(top: Radius.circular(22)),
@@ -1277,103 +1224,7 @@ class _RuneHistory {
 }
 
 // ── PAINTER: 3 CineOrbs (Dark Green/Ice/Gold) ──────────────────────────────
-class _RunesOrbsPainter extends CustomPainter {
-  final double t;
-  _RunesOrbsPainter(this.t);
 
-  @override
-  void paint(Canvas canvas, Size size) {
-    _draw(
-        canvas,
-        Offset(size.width * 0.18,
-            size.height * (0.3 + math.sin(t * 2 * math.pi) * 0.05)),
-        110,
-        const Color(0xFF1B5E20));
-    _draw(
-        canvas,
-        Offset(size.width * 0.85,
-            size.height * (0.55 + math.cos(t * 2 * math.pi) * 0.04)),
-        100,
-        const Color(0xFF4DD0E1));
-    _draw(
-        canvas,
-        Offset(size.width * 0.5,
-            size.height * (0.92 + math.sin(t * math.pi) * 0.03)),
-        80,
-        const Color(0xFFFFB74D));
-  }
-
-  void _draw(Canvas canvas, Offset c, double r, Color color) {
-    final p = Paint()
-      ..color = color.withValues(alpha: 0.10)
-      ..maskFilter = MaskFilter.blur(BlurStyle.normal, r * 0.5);
-    canvas.drawCircle(c, r, p);
-  }
-
-  @override
-  bool shouldRepaint(_RunesOrbsPainter old) => old.t != t;
-}
-
-// ── PAINTER: Cast-Animation ────────────────────────────────────────────────
-class _RuneCastPainter extends CustomPainter {
-  final double t; // 0..1
-  final Color accent;
-  final Color gold;
-  _RuneCastPainter(this.t, this.accent, this.gold);
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final center = Offset(size.width / 2, size.height / 2);
-    // Beutel oben
-    final bagY = -40.0 + t * 60;
-    final bagPaint = Paint()..color = const Color(0xFF3E2723);
-    canvas.drawRect(
-      Rect.fromCenter(center: Offset(center.dx, bagY), width: 60, height: 80),
-      bagPaint,
-    );
-    // 5 Runen, die rausfallen
-    final rand = math.Random(42);
-    final paint = Paint()
-      ..color = accent.withValues(alpha: 0.9)
-      ..strokeWidth = 2;
-    final glyphs = ['ᚠ', 'ᚹ', 'ᛟ', 'ᛇ', 'ᛞ'];
-    for (int i = 0; i < 5; i++) {
-      final delay = i * 0.1;
-      final localT = ((t - delay) / (1 - delay)).clamp(0.0, 1.0);
-      if (localT <= 0) continue;
-      final dx = (rand.nextDouble() - 0.5) * 200;
-      final dy = bagY + 40 + localT * (center.dy - bagY);
-      final rot = localT * (rand.nextDouble() * 4 - 2);
-      canvas.save();
-      canvas.translate(center.dx + dx, dy);
-      canvas.rotate(rot);
-      // Stein
-      canvas.drawRRect(
-        RRect.fromRectAndRadius(
-          const Rect.fromLTWH(-22, -28, 44, 56),
-          const Radius.circular(8),
-        ),
-        Paint()..color = const Color(0xFF5D4037),
-      );
-      // Glyphe
-      final tp = TextPainter(
-        text: TextSpan(
-            text: glyphs[i],
-            style: TextStyle(
-                color: gold, fontSize: 28, fontWeight: FontWeight.bold)),
-        textDirection: TextDirection.ltr,
-      )..layout();
-      tp.paint(canvas, Offset(-tp.width / 2, -tp.height / 2));
-      canvas.restore();
-    }
-    // Indikator des Beutels
-    canvas.drawLine(Offset(center.dx - 20, bagY - 35),
-        Offset(center.dx + 20, bagY - 35), paint);
-  }
-
-  @override
-  bool shouldRepaint(_RuneCastPainter old) => old.t != t;
-}
 
 // ── PAINTER: Bind-Rune ──────────────────────────────────────────────────────
 class _BindRunePainter extends CustomPainter {
@@ -1415,7 +1266,12 @@ class _BindRunePainter extends CustomPainter {
                 color: gold,
                 fontSize: 100,
                 fontWeight: FontWeight.bold,
-                shadows: [Shadow(color: accent, blurRadius: 8)])),
+                shadows: const [
+                  Shadow(
+                      color: Color(0xE6000000),
+                      offset: Offset(1.5, 2.5),
+                      blurRadius: 3),
+                ])),
         textDirection: TextDirection.ltr,
       )..layout();
       tp.paint(canvas, Offset(-tp.width / 2, -tp.height / 2));

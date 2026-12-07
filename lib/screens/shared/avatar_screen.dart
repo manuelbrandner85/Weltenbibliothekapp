@@ -19,8 +19,8 @@ const Color _kMaterie = Color(0xFFE53935);
 const Color _kEnergie = Color(0xFF7C4DFF);
 const Color _kVorhang = Color(0xFFC9A84C);
 const Color _kUrsprung = Color(0xFF00D4AA);
-const Color _kBg = Color(0xFF0D0D1A);
-const Color _kSurface = Color(0xFF1A1A2E);
+const Color _kBg = Color(0xFF100E0C);
+const Color _kSurface = Color(0xFF201B18);
 const Color _kTextMuted = Color(0xFF6B7280);
 
 // ── EVOLUTIONSSTUFE ──────────────────────────────────────────────────────
@@ -346,7 +346,7 @@ class AvatarPainter extends CustomPainter {
     final paint = Paint();
 
     // Dunkle Silhouette (menschliche Form approximiert durch Ovale)
-    paint.color = const Color(0xFF2D2D3A);
+    paint.color = const Color(0xFF352D28);
     // Rumpf
     canvas.drawOval(
       Rect.fromCenter(center: Offset(cx, cy + 30), width: 80, height: 120),
@@ -440,7 +440,7 @@ class AvatarPainter extends CustomPainter {
 
     // Silhouette
     paint
-      ..color = const Color(0xFF2A2A3E)
+      ..color = const Color(0xFF322B26)
       ..style = PaintingStyle.fill;
     canvas.drawOval(
       Rect.fromCenter(center: Offset(cx, cy + 30), width: 80, height: 120),
@@ -614,7 +614,7 @@ class AvatarPainter extends CustomPainter {
 
     // Leuchtende Silhouette (cyan getönt)
     paint
-      ..color = const Color(0xFF003344)
+      ..color = const Color(0xFF2B2520)
       ..style = PaintingStyle.fill;
     canvas.drawOval(
       Rect.fromCenter(center: Offset(cx, cy + 30), width: 80, height: 120),
@@ -728,7 +728,7 @@ class _StageIndicator extends StatelessWidget {
                   Text(
                     '$totalXp XP gesamt',
                     style: TextStyle(
-                      color: _kTextMuted,
+                      color: const Color(0xFF8F949E),
                       fontSize: 12,
                     ),
                   ),
@@ -755,12 +755,12 @@ class _StageIndicator extends StatelessWidget {
                 stage < 5
                     ? 'Nächste Stufe: ${stageBoundaries[stage]} XP'
                     : 'Höchste Stufe erreicht',
-                style: TextStyle(color: _kTextMuted, fontSize: 11),
+                style: TextStyle(color: const Color(0xFF8F949E), fontSize: 11),
               ),
               if (stage < 5)
                 Text(
                   '${nextThreshold - totalXp} XP fehlen',
-                  style: TextStyle(color: _kTextMuted, fontSize: 11),
+                  style: TextStyle(color: const Color(0xFF8F949E), fontSize: 11),
                 ),
             ],
           ),
@@ -821,7 +821,7 @@ class _CustomTitleField extends StatelessWidget {
           Text(
             'Persönlicher Titel',
             style: TextStyle(
-                color: _kTextMuted, fontSize: 12, fontWeight: FontWeight.w500),
+                color: const Color(0xFF8F949E), fontSize: 12, fontWeight: FontWeight.w500),
           ),
           const SizedBox(height: 8),
           if (editing)
@@ -834,7 +834,7 @@ class _CustomTitleField extends StatelessWidget {
                     style: const TextStyle(color: Colors.white, fontSize: 15),
                     decoration: InputDecoration(
                       hintText: 'Dein persönlicher Titel…',
-                      hintStyle: TextStyle(color: _kTextMuted, fontSize: 14),
+                      hintStyle: TextStyle(color: const Color(0xFF8F949E), fontSize: 14),
                       isDense: true,
                       contentPadding: const EdgeInsets.symmetric(
                           horizontal: 12, vertical: 10),
@@ -857,7 +857,7 @@ class _CustomTitleField extends StatelessWidget {
                             maxLength}) =>
                         Text(
                       '$currentLength/$maxLength',
-                      style: TextStyle(color: _kTextMuted, fontSize: 11),
+                      style: TextStyle(color: const Color(0xFF8F949E), fontSize: 11),
                     ),
                   ),
                 ),
@@ -869,7 +869,7 @@ class _CustomTitleField extends StatelessWidget {
                 ),
                 IconButton(
                   onPressed: onCancel,
-                  icon: Icon(Icons.close_rounded, color: _kTextMuted),
+                  icon: Icon(Icons.close_rounded, color: const Color(0xFF8F949E)),
                   tooltip: 'Abbrechen',
                 ),
               ],
@@ -901,7 +901,7 @@ class _CustomTitleField extends StatelessWidget {
                     ),
                     child: const Text(
                       'Bearbeiten',
-                      style: TextStyle(color: _kEnergie, fontSize: 12),
+                      style: TextStyle(color: const Color(0xFF9B78FF), fontSize: 12),
                     ),
                   ),
                 ),
@@ -960,7 +960,7 @@ class _WorldBalanceBars extends StatelessWidget {
           const SizedBox(height: 4),
           Text(
             'XP-Verteilung über alle Welten',
-            style: TextStyle(color: _kTextMuted, fontSize: 12),
+            style: TextStyle(color: const Color(0xFF8F949E), fontSize: 12),
           ),
           const SizedBox(height: 14),
           ...worlds.map((entry) {
@@ -983,7 +983,7 @@ class _WorldBalanceBars extends StatelessWidget {
                       ),
                       Text(
                         '${(value * 100).round()}%',
-                        style: TextStyle(color: _kTextMuted, fontSize: 12),
+                        style: TextStyle(color: const Color(0xFF8F949E), fontSize: 12),
                       ),
                     ],
                   ),
@@ -1043,7 +1043,7 @@ class _EquippedArtifacts extends StatelessWidget {
             Text(
               'Keine Artefakte ausgerüstet',
               style: TextStyle(
-                  color: _kTextMuted,
+                  color: const Color(0xFF8F949E),
                   fontSize: 14,
                   fontStyle: FontStyle.italic),
             )

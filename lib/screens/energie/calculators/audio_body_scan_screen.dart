@@ -27,7 +27,7 @@ class AudioBodyScanScreen extends StatefulWidget {
 }
 
 class _AudioBodyScanScreenState extends State<AudioBodyScanScreen> {
-  static const _bg = Color(0xFF06040F);
+  static const _bg = Color(0xFF070608);
   static const _accent = Color(0xFFE91E63);
 
   late final FlutterTts _tts;
@@ -271,7 +271,7 @@ class _AudioBodyScanScreenState extends State<AudioBodyScanScreen> {
                         child: Text(
                             'Schritt ${_stepIdx + 1} von ${_steps.length}',
                             style: const TextStyle(
-                                color: _accent,
+                                color: Color(0xFFEE5488),
                                 fontSize: 12,
                                 fontWeight: FontWeight.w600)),
                       ),
@@ -296,7 +296,7 @@ class _AudioBodyScanScreenState extends State<AudioBodyScanScreen> {
                   child: Text(
                     'Nächste Region in ${_remainingSec}s',
                     style: TextStyle(
-                      color: _accent.withValues(alpha: 0.8),
+                      color: const Color(0xFFEE5488).withValues(alpha: 0.8),
                       fontSize: 13,
                       fontWeight: FontWeight.w600,
                     ),

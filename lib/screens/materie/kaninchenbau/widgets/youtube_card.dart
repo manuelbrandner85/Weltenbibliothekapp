@@ -63,7 +63,7 @@ class _YoutubeCardState extends State<YoutubeCard> {
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
           colors: [
-            const Color(0xFF1A0000),
+            const Color(0xFF0B0C0D),
             widget.accentColor.withValues(alpha: 0.08),
           ],
         ),

@@ -159,7 +159,13 @@ class WBBoxDecoration extends BoxDecoration {
       shape == BoxShape.rectangle &&
       image == null &&
       backgroundBlendMode == null &&
-      (border == null || border is Border && border!.isUniform);
+      (border == null || border is Border);
+
+  /// Coloured left edge of a card whose other sides have no line.
+  BorderSide? get _edge {
+    final b = border;
+    return b is Border && !b.isUniform && b.left.width > 0 ? b.left : null;
+  }
 
   /// Fades from see-through to dark: a scrim over a picture.
   bool get _isScrim {
@@ -175,6 +181,10 @@ class WBBoxDecoration extends BoxDecoration {
     // Bright fills carry dark text.
     return fill != null && fill.computeLuminance() * fill.a < 0.3;
   }
+
+  /// Strongly coloured card with light text.
+  bool get _hasMaterialBanner =>
+      _plainShape && !_isScrim && _radius != null && _fill!.computeLuminance() < 0.5;
 
   /// Card in a metal frame.
   bool get isSlab => _hasMaterial && _radius != null;
@@ -214,7 +224,7 @@ class WBBoxDecoration extends BoxDecoration {
   @override
   BoxPainter createBoxPainter([VoidCallback? onChanged]) {
     final plain = super.createBoxPainter(onChanged);
-    if (_isKey) return _KeyPainter(this, plain);
+    if (_isKey) return _KeyPainter(this, plain, onChanged);
     if (_hasMaterial) return _SlabPainter(this, plain, onChanged);
     if (_isWall) return _WallPainter(this, plain, onChanged);
     return _isWash ? _WashPainter(this, plain) : plain;
@@ -399,6 +409,18 @@ class _SlabPainter extends BoxPainter {
       return;
     }
 
+    final edge = d._edge;
+    if (edge != null) {
+      canvas
+        ..save()
+        ..clipRRect(rr.deflate(2))
+        ..drawRect(
+          Rect.fromLTWH(rect.left, rect.top, edge.width + 2, rect.height),
+          Paint()..color = edge.color.withValues(alpha: edge.color.a * 0.8),
+        )
+        ..restore();
+    }
+
     // Groove inside the rim, in the accent colour of the card if it has one.
     if (line != null && line.style != BorderStyle.none) {
       final hsv = HSVColor.fromColor(line.color);
@@ -425,20 +447,92 @@ class _SlabPainter extends BoxPainter {
   }
 }
 
-class _KeyPainter extends BoxPainter {
-  _KeyPainter(this.d, this.plain);
+/// Takes the neon out of a coloured key: less saturation and the grain of the
+/// material of the world. Bright keys stay bright enough for dark text.
+void _paintKeyFinish(
+    Canvas canvas, RRect shape, WBWorld world, VoidCallback? onChanged) {
+  canvas.drawRRect(
+    shape,
+    Paint()
+      ..blendMode = BlendMode.saturation
+      ..color = const Color(0x66808080),
+  );
+  final tile = WBMaterialImages.get(world, 'tile', onChanged);
+  if (tile == null) return;
+  final m = Matrix4.translationValues(shape.left, shape.top, 0)
+    ..scaleByDouble(0.5, 0.5, 1, 1);
+  canvas.drawRRect(
+    shape,
+    Paint()
+      ..blendMode = BlendMode.softLight
+      ..shader = ui.ImageShader(
+          tile, TileMode.mirror, TileMode.mirror, m.storage,
+          filterQuality: FilterQuality.medium),
+  );
+}
 
-  final WBBoxDecoration d;
-  final BoxPainter plain;
+/// The same finish for the theme's buttons.
+class WBKeyFinish extends Decoration {
+  const WBKeyFinish();
+
+  @override
+  BoxPainter createBoxPainter([VoidCallback? onChanged]) =>
+      _KeyFinishPainter(onChanged);
+}
+
+class _KeyFinishPainter extends BoxPainter {
+  _KeyFinishPainter(super.onChanged);
 
   @override
   void paint(Canvas canvas, Offset offset, ImageConfiguration configuration) {
-    plain.paint(canvas, offset, configuration);
+    if (!WBMaterialImages.enabled) return;
+    _paintKeyFinish(canvas, RRect.fromRectXY(offset & configuration.size!, 0, 0),
+        WBMaterialImages.current, onChanged);
+  }
+
+  @override
+  void dispose() {
+    WBMaterialImages.forget(onChanged);
+    super.dispose();
+  }
+}
+
+/// Accent colour light enough to be read as text on the dark materials.
+Color wbReadable(Color c) {
+  final solid = c.withValues(alpha: 1);
+  for (var k = 0.0; k < 0.8; k += 0.08) {
+    final l = Color.lerp(solid, const Color(0xFFFFFFFF), k)!;
+    if (l.computeLuminance() >= 0.26) return l.withValues(alpha: c.a);
+  }
+  return const Color(0xFFD8D4E0).withValues(alpha: c.a);
+}
+
+class _KeyPainter extends BoxPainter {
+  _KeyPainter(this.d, this.plain, super.onChanged);
+
+  final WBBoxDecoration d;
+  final BoxPainter plain;
+  _SlabPainter? _slab;
+
+  @override
+  void paint(Canvas canvas, Offset offset, ImageConfiguration configuration) {
     final size = configuration.size!;
+    // A banner is a card, not a key.
+    if (d._hasMaterialBanner && size.height >= 76 && size.width >= 220) {
+      (_slab ??= _SlabPainter(d, plain, onChanged))
+          .paint(canvas, offset, configuration);
+      return;
+    }
+    plain.paint(canvas, offset, configuration);
     if (!WBMaterialImages.enabled || size.shortestSide < 6) return;
     final rect = offset & size;
+    final shape = (d.borderRadius! as BorderRadius).toRRect(rect).scaleRadii();
+    if (size.shortestSide >= 24) {
+      _paintKeyFinish(
+          canvas, shape, d.world ?? WBMaterialImages.current, onChanged);
+    }
     canvas.drawRRect(
-      (d.borderRadius! as BorderRadius).toRRect(rect).scaleRadii(),
+      shape,
       Paint()
         ..shader = const LinearGradient(
           begin: Alignment.topCenter,
@@ -456,6 +550,7 @@ class _KeyPainter extends BoxPainter {
 
   @override
   void dispose() {
+    WBMaterialImages.forget(onChanged);
     plain.dispose();
     super.dispose();
   }

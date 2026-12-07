@@ -66,7 +66,7 @@ class _DreamJournalScreenState extends State<DreamJournalScreen> {
   Widget build(BuildContext context) {
     return WBScaffold(
       world: WBWorld.energie,
-      backgroundColor: const Color(0xFF06040F),
+      backgroundColor: const Color(0xFF070608),
       appBar: WBGlassAppBar(
         world: WBWorld.energie,
         title: '📔 Traumtagebuch',
@@ -106,7 +106,7 @@ class _DreamJournalScreenState extends State<DreamJournalScreen> {
           // Category Selector
           DropdownButtonFormField<DreamCategory>(
             value: _selectedCategory,
-            dropdownColor: const Color(0xFF1A1A2E),
+            dropdownColor: const Color(0xFF1E1922),
             decoration: const InputDecoration(labelText: 'Kategorie'),
             items: DreamCategory.values.map((cat) {
               return DropdownMenuItem(
@@ -160,7 +160,7 @@ class _DreamJournalScreenState extends State<DreamJournalScreen> {
           const SizedBox(height: 12),
           ...SpiritToolsData.dreamSymbols.entries.take(5).map((entry) {
             return Card(
-              color: const Color(0xFF1A1A2E),
+              color: const Color(0xFF1E1922),
               child: ListTile(
                 leading: const Icon(Icons.psychology, color: Colors.purple),
                 title: Text(entry.key,
@@ -301,7 +301,7 @@ class _RuneOracleScreenState extends State<RuneOracleScreen> {
                 (r) => r.name == drawnRune.runeName,
               );
               return Card(
-                color: const Color(0xFF1A1A2E),
+                color: const Color(0xFF1E1922),
                 margin: const EdgeInsets.only(bottom: 12),
                 child: Padding(
                   padding: const EdgeInsets.all(16),
@@ -412,7 +412,7 @@ class _AffirmationsScreenState extends State<AffirmationsScreen> {
             // Category Selector
             DropdownButton<AffirmationCategory>(
               value: _selectedCategory,
-              dropdownColor: const Color(0xFF1A1A2E),
+              dropdownColor: const Color(0xFF1E1922),
               isExpanded: true,
               items: AffirmationCategory.values.map((cat) {
                 return DropdownMenuItem(
@@ -555,7 +555,7 @@ class _BiorhythmScreenState extends State<BiorhythmScreen> {
   Widget _buildRhythmCard(String title, double value, Color color) {
     final percentage = ((value + 1) / 2 * 100).toInt();
     return Card(
-      color: const Color(0xFF1A1A2E),
+      color: const Color(0xFF1E1922),
       child: Padding(
         padding: const EdgeInsets.all(16),
         child: Column(
@@ -625,7 +625,7 @@ class _IChingScreenState extends State<IChingScreen> {
             if (_drawnHexagram != null)
               Expanded(
                 child: Card(
-                  color: const Color(0xFF1A1A2E),
+                  color: const Color(0xFF1E1922),
                   child: Padding(
                     padding: const EdgeInsets.all(16),
                     child: SingleChildScrollView(

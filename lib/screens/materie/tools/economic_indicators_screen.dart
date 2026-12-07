@@ -12,8 +12,8 @@ import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
 // Kostenlos, ohne API-Key.
 // ─────────────────────────────────────────────────────────────────────────────
 
-const _kBg = Color(0xFF0D0000);
-const _kSurface = Color(0xFF1A0808);
+const _kBg = Color(0xFF050606);
+const _kSurface = Color(0xFF0D0D0F);
 const _kAccent = Color(0xFF26C6DA);
 const _kText = Colors.white;
 const _kMuted = Color(0xFFB0A0A0);
@@ -164,7 +164,7 @@ class _EconomicIndicatorsScreenState extends State<EconomicIndicatorsScreen> {
   Widget build(BuildContext context) {
     return WBScaffold(
       world: WBWorld.materie,
-      backgroundColor: const Color(0xFF04080F),
+      backgroundColor: const Color(0xFF070808),
       appBar: WBGlassAppBar(
         world: WBWorld.materie,
         titleWidget: Row(children: const [
@@ -196,7 +196,7 @@ class _EconomicIndicatorsScreenState extends State<EconomicIndicatorsScreen> {
               style: const TextStyle(color: _kText, fontSize: 14),
               decoration: InputDecoration(
                 filled: true,
-                fillColor: _kBg,
+                fillColor: const Color(0x66000000),
                 contentPadding:
                     const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
                 border: WBInsetBorder(
@@ -232,15 +232,13 @@ class _EconomicIndicatorsScreenState extends State<EconomicIndicatorsScreen> {
             )
           else ...[
             if (_error != null)
-              _card(Row(children: [
+              _card(Column(crossAxisAlignment: CrossAxisAlignment.end, children: [Row(children: [
                 const Icon(Icons.error_outline, color: _kAccent, size: 18),
                 const SizedBox(width: 8),
                 Expanded(
                     child: Text(_error!,
-                        style: const TextStyle(color: _kAccent, fontSize: 13))),
-                TextButton(
-                    onPressed: _load, child: const Text('Erneut versuchen')),
-              ])),
+                        style: const TextStyle(color: _kAccent, fontSize: 13))),]), TextButton(
+                    onPressed: _load, child: const Text('Erneut versuchen')),])),
             for (final ind in _indicators)
               if (_values.containsKey(ind.label)) _valueCard(ind),
           ],

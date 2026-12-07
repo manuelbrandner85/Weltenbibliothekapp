@@ -25,7 +25,7 @@ class AiInsightCard extends StatelessWidget {
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
           colors: [
-            const Color(0xFF1A1010),
+            const Color(0xFF121315),
             KbDesign.cardSurface,
           ],
         ),

@@ -100,7 +100,7 @@ class ReactionPickerSheet extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(20),
       decoration: const WBBoxDecoration(
-        color: Color(0xFF1A1A2E),
+        color: Color(0xFF201B18),
         borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
       ),
       child: Column(

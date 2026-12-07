@@ -23,7 +23,7 @@ class LearningModuleCard extends StatelessWidget {
     required this.onTap,
   });
 
-  static const Color _surface = Color(0xFF100B1E);
+  static const Color _surface = Color(0xFF100E0C);
 
   @override
   Widget build(BuildContext context) {

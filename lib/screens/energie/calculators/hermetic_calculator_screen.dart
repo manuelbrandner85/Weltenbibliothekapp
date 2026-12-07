@@ -79,11 +79,11 @@ class _HermeticCalculatorScreenState extends State<HermeticCalculatorScreen>
   Widget build(BuildContext context) {
     return WBScaffold(
       world: WBWorld.energie,
-      backgroundColor: const Color(0xFF06040F),
+      backgroundColor: const Color(0xFF070608),
       body: NestedScrollView(
         headerSliverBuilder: (context, innerBoxIsScrolled) => [
           SliverAppBar(
-            backgroundColor: const Color(0xFF06040F),
+            backgroundColor: const Color(0xFF070608),
             expandedHeight: 260,
             pinned: true,
             leading: IconButton(
@@ -138,7 +138,7 @@ class _HermeticCalculatorScreenState extends State<HermeticCalculatorScreen>
       decoration: const WBBoxDecoration(
         world: WBWorld.energie,
         gradient: LinearGradient(
-          colors: [Color(0xFF1A0A2E), Color(0xFF06040F)],
+          colors: [Color(0xFF161319), Color(0xFF070608)],
           begin: Alignment.topCenter,
           end: Alignment.bottomCenter,
         ),
@@ -566,7 +566,7 @@ class _LawCardState extends State<_LawCard> {
                       child: Text(
                         widget.law['number'] as String,
                         style: TextStyle(
-                          color: color,
+                          color: wbReadable(color),
                           fontSize: 18,
                           fontWeight: FontWeight.bold,
                         ),
@@ -590,7 +590,7 @@ class _LawCardState extends State<_LawCard> {
                         Text(
                           widget.law['latin'] as String,
                           style: TextStyle(
-                            color: color.withValues(alpha: 0.7),
+                            color: wbReadable(color).withValues(alpha: 0.7),
                             fontSize: 11,
                             fontStyle: FontStyle.italic,
                           ),
@@ -657,14 +657,14 @@ class _LawCardState extends State<_LawCard> {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Icon(Icons.format_quote,
-                                  color: color.withValues(alpha: 0.7),
+                                  color: wbReadable(color).withValues(alpha: 0.7),
                                   size: 18),
                               const SizedBox(width: 8),
                               Expanded(
                                 child: Text(
                                   widget.law['affirmation'] as String,
                                   style: TextStyle(
-                                    color: color.withValues(alpha: 0.9),
+                                    color: wbReadable(color).withValues(alpha: 0.9),
                                     fontSize: 13,
                                     fontStyle: FontStyle.italic,
                                   ),
@@ -690,7 +690,7 @@ class _LawCardState extends State<_LawCard> {
         Text(
           title,
           style: TextStyle(
-            color: color.withValues(alpha: 0.8),
+            color: wbReadable(color).withValues(alpha: 0.8),
             fontSize: 12,
             fontWeight: FontWeight.bold,
             letterSpacing: 0.5,
@@ -746,7 +746,7 @@ class _AlchemyCard extends StatelessWidget {
                   child: Text(
                     symbol['glyph'] as String,
                     style: TextStyle(
-                      color: color,
+                      color: wbReadable(color),
                       fontSize: 18,
                     ),
                   ),
@@ -778,7 +778,7 @@ class _AlchemyCard extends StatelessWidget {
             ),
             child: Text(
               symbol['element'] as String,
-              style: TextStyle(color: color, fontSize: 10),
+              style: TextStyle(color: wbReadable(color), fontSize: 10),
             ),
           ),
 
@@ -801,7 +801,7 @@ class _AlchemyCard extends StatelessWidget {
           Text(
             symbol['spiritual'] as String,
             style: TextStyle(
-              color: color.withValues(alpha: 0.7),
+              color: wbReadable(color).withValues(alpha: 0.7),
               fontSize: 11,
               fontStyle: FontStyle.italic,
             ),

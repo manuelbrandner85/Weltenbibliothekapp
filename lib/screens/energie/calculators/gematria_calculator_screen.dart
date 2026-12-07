@@ -136,7 +136,7 @@ class _GematriaCalculatorScreenState extends State<GematriaCalculatorScreen>
 
     return WBScaffold(
       world: WBWorld.energie,
-      backgroundColor: const Color(0xFF06040F),
+      backgroundColor: const Color(0xFF070608),
       extendBodyBehindAppBar: true,
       appBar: AppBar(
         backgroundColor: Colors.transparent,
@@ -147,7 +147,7 @@ class _GematriaCalculatorScreenState extends State<GematriaCalculatorScreen>
             gradient: LinearGradient(
               colors: [
                 primaryColor.withValues(alpha: 0.8),
-                const Color(0xFF06040F)
+                const Color(0xFF070608)
               ],
               begin: Alignment.topCenter,
               end: Alignment.bottomCenter,

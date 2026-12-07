@@ -7,7 +7,6 @@
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:convert';
 import 'dart:io' if (dart.library.html) '../../../stubs/dart_io_stub.dart';
-import 'dart:math' as math;
 import 'dart:ui';
 
 import 'package:flutter/foundation.dart' show kIsWeb;
@@ -45,8 +44,8 @@ class PhotoProgressScreen extends StatefulWidget {
 
 class _PhotoProgressScreenState extends State<PhotoProgressScreen>
     with TickerProviderStateMixin {
-  static const _bg = Color(0xFF06040F);
-  static const _surface = Color(0xFF1A0F0A);
+  static const _bg = Color(0xFF070608);
+  static const _surface = Color(0xFF131016);
   static const _accent = Color(0xFFF57C00);
   static const _gold = Color(0xFFFFD54F);
   static const _kvKey = 'photo_progress_v1';
@@ -58,15 +57,11 @@ class _PhotoProgressScreenState extends State<PhotoProgressScreen>
   String? _compareReflection;
   bool _loadingReflection = false;
 
-  late final AnimationController _ambientCtrl;
   late final AnimationController _glowCtrl;
 
   @override
   void initState() {
     super.initState();
-    _ambientCtrl =
-        AnimationController(vsync: this, duration: const Duration(seconds: 10))
-          ..repeat();
     _glowCtrl =
         AnimationController(vsync: this, duration: const Duration(seconds: 5))
           ..repeat(reverse: true);
@@ -75,7 +70,6 @@ class _PhotoProgressScreenState extends State<PhotoProgressScreen>
 
   @override
   void dispose() {
-    _ambientCtrl.dispose();
     _glowCtrl.dispose();
     super.dispose();
   }
@@ -355,15 +349,6 @@ class _PhotoProgressScreenState extends State<PhotoProgressScreen>
               center: Alignment(0, -0.3),
               radius: 1.5,
               colors: [Color(0x55BF360C), Color(0x33260C08), _bg],
-            ),
-          ),
-        ),
-        IgnorePointer(
-          child: AnimatedBuilder(
-            animation: _ambientCtrl,
-            builder: (_, __) => CustomPaint(
-              painter: _PhotoOrbsPainter(_ambientCtrl.value),
-              size: Size.infinite,
             ),
           ),
         ),
@@ -696,42 +681,7 @@ class _PhotoProgressScreenState extends State<PhotoProgressScreen>
 }
 
 // ── PAINTER: Photo CineOrbs (warmes Orange-Gold) ─────────────────────────────
-class _PhotoOrbsPainter extends CustomPainter {
-  final double t;
-  _PhotoOrbsPainter(this.t);
 
-  @override
-  void paint(Canvas canvas, Size size) {
-    _draw(
-        canvas,
-        Offset(size.width * 0.2,
-            size.height * (0.3 + math.sin(t * 2 * math.pi) * 0.05)),
-        100,
-        const Color(0xFFF57C00));
-    _draw(
-        canvas,
-        Offset(size.width * 0.85,
-            size.height * (0.55 + math.cos(t * 2 * math.pi) * 0.04)),
-        90,
-        const Color(0xFFFFD54F));
-    _draw(
-        canvas,
-        Offset(size.width * 0.5,
-            size.height * (0.9 + math.sin(t * math.pi) * 0.03)),
-        70,
-        const Color(0xFFFF7043));
-  }
-
-  void _draw(Canvas canvas, Offset c, double r, Color color) {
-    final p = Paint()
-      ..color = color.withValues(alpha: 0.10)
-      ..maskFilter = MaskFilter.blur(BlurStyle.normal, r * 0.5);
-    canvas.drawCircle(c, r, p);
-  }
-
-  @override
-  bool shouldRepaint(_PhotoOrbsPainter old) => old.t != t;
-}
 
 class _Snap {
   final String path;

@@ -1,3 +1,4 @@
+import 'package:weltenbibliothek/utils/wb_error_text.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:convert';
 import 'package:flutter/foundation.dart' show kDebugMode, debugPrint;
@@ -42,8 +43,8 @@ class UrsprungLessonScreen extends StatefulWidget {
 
 class _UrsprungLessonScreenState extends State<UrsprungLessonScreen> {
   static const _gold = Color(0xFF00D4AA);
-  static const _bgBlack = Color(0xFF050510);
-  static const _surface = Color(0xFF001A14);
+  static const _bgBlack = Color(0xFF090705);
+  static const _surface = Color(0xFF16110D);
 
   bool _loading = true;
   String? _error;
@@ -89,7 +90,7 @@ class _UrsprungLessonScreenState extends State<UrsprungLessonScreen> {
       });
     } catch (e) {
       setState(() {
-        _error = e.toString();
+        _error = wbErrorText(e);
         _loading = false;
       });
     }

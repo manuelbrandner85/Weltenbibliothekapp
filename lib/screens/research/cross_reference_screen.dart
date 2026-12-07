@@ -93,7 +93,7 @@ class _CrossReferenceScreenState extends State<CrossReferenceScreen> {
   @override
   Widget build(BuildContext context) {
     return WBScaffold(
-      backgroundColor: const Color(0xFF0A0606),
+      backgroundColor: const Color(0xFF080706),
       extendBodyBehindAppBar: true,
       appBar: const WBGlassAppBar(
         title: 'Cross-Referenz',
@@ -138,7 +138,7 @@ class _CrossReferenceScreenState extends State<CrossReferenceScreen> {
         decoration: const InputDecoration(
           hintText: 'Suchbegriff (z.B. Snowden, NSA, Watergate)...',
           hintStyle: TextStyle(color: Colors.white38, fontSize: 13),
-          prefixIcon: Icon(Icons.search_rounded, color: _accent),
+          prefixIcon: Icon(Icons.search_rounded, color: const Color(0xFFEB6965)),
           border: InputBorder.none,
           contentPadding: EdgeInsets.symmetric(horizontal: 12, vertical: 14),
         ),
@@ -558,7 +558,7 @@ class _CrossReferenceScreenState extends State<CrossReferenceScreen> {
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(
-                    color: _accent.withValues(alpha: 0.9),
+                    color: const Color(0xFFEB6965).withValues(alpha: 0.9),
                     fontSize: 11,
                   ),
                 ),

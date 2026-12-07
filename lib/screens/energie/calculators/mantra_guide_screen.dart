@@ -49,7 +49,7 @@ class _MantraGuideScreenState extends State<MantraGuideScreen>
   Widget build(BuildContext context) {
     return WBScaffold(
       world: WBWorld.energie,
-      backgroundColor: const Color(0xFF06040F),
+      backgroundColor: const Color(0xFF070608),
       extendBodyBehindAppBar: true,
       appBar: WBGlassAppBar(
         title: 'Mantra-Guide',
@@ -765,7 +765,7 @@ class _JournalTabState extends State<_JournalTab> {
 
     final result = await showModalBottomSheet<Map<String, dynamic>>(
       context: context,
-      backgroundColor: const Color(0xFF0B0716),
+      backgroundColor: const Color(0xFF0B090C),
       isScrollControlled: true,
       shape: const WBSlabShape(
         borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
@@ -788,7 +788,7 @@ class _JournalTabState extends State<_JournalTab> {
                 DropdownButton<String>(
                   value: selectedMantra,
                   isExpanded: true,
-                  dropdownColor: const Color(0xFF1A1430),
+                  dropdownColor: const Color(0xFF1B161E),
                   style: const TextStyle(color: Colors.white, fontSize: 14),
                   items: mantras
                       .map((m) => DropdownMenuItem(

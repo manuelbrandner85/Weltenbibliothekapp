@@ -227,7 +227,7 @@ class _GuidedMeditationsScreenState extends State<GuidedMeditationsScreen> {
   Widget build(BuildContext context) {
     return WBScaffold(
       world: WBWorld.energie,
-      backgroundColor: const Color(0xFF050310),
+      backgroundColor: const Color(0xFF080609),
       appBar: WBGlassAppBar(
         world: WBWorld.energie,
         title: '🧘 Geführte Meditationen',

@@ -61,8 +61,8 @@ class _PushPreferencesScreenState extends State<PushPreferencesScreen> {
                   begin: Alignment.topCenter,
                   end: Alignment.bottomCenter,
                   colors: [
-                    Color(0xFF0D0A1A),
-                    Color(0xFF050310),
+                    Color(0xFF0E0C0B),
+                    Color(0xFF080706),
                     Color(0xFF000004)
                   ],
                 ),
@@ -249,7 +249,7 @@ class _PushPreferencesScreenState extends State<PushPreferencesScreen> {
         vertical: WbDesign.space8,
       ),
       decoration: WBBoxDecoration(
-        color: const Color(0xFF150E25),
+        color: const Color(0xFF151210),
         borderRadius: BorderRadius.circular(WbDesign.radiusCard),
         border: Border.all(color: WbDesign.borderSubtle),
       ),

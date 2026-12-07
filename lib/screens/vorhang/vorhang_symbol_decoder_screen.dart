@@ -29,7 +29,7 @@ class _VorhangSymbolDecoderScreenState
     extends State<VorhangSymbolDecoderScreen> {
   static const _gold = Color(0xFFC9A84C);
   static const _bgBlack = Color(0xFF000000);
-  static const _surface = Color(0xFF0D0B00);
+  static const _surface = Color(0xFF0F0809);
 
   final _searchCtrl = TextEditingController();
   final _picker = ImagePicker();
@@ -266,7 +266,7 @@ class _VorhangSymbolDecoderScreenState
                 )
               : null,
           filled: true,
-          fillColor: _surface,
+          fillColor: const Color(0x66000000),
           border: WBInsetBorder(
             borderRadius: BorderRadius.circular(14),
             borderSide: BorderSide(color: _gold.withValues(alpha: 0.2)),
@@ -456,7 +456,7 @@ class _SymbolDetailSheet extends StatelessWidget {
   const _SymbolDetailSheet({required this.symbol});
 
   static const _gold = Color(0xFFC9A84C);
-  static const _surface = Color(0xFF0D0B00);
+  static const _surface = Color(0xFF0F0809);
 
   // Other-world accent colors for cross references.
   static const Map<String, Color> _worldColors = {

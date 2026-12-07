@@ -23,7 +23,7 @@ class AnimatedSacredGeometryScreen extends StatefulWidget {
 
 class _AnimatedSacredGeometryScreenState
     extends State<AnimatedSacredGeometryScreen> with TickerProviderStateMixin {
-  static const _bg = Color(0xFF06040F);
+  static const _bg = Color(0xFF070608);
   static const _accent = Color(0xFF00ACC1);
 
   late AnimationController _draw;
@@ -152,7 +152,7 @@ class _AnimatedSacredGeometryScreenState
           Container(
             padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
             decoration: const BoxDecoration(
-              color: Color(0xFF0D1F23),
+              color: Color(0xFF1C1720),
               border: Border(top: BorderSide(color: _accent, width: 0.5)),
             ),
             child: Column(
@@ -190,7 +190,7 @@ class _AnimatedSacredGeometryScreenState
                       world: WBWorld.energie,
                       color: selected
                           ? _accent.withValues(alpha: 0.3)
-                          : const Color(0xFF1A1A2E),
+                          : const Color(0xFF1E1922),
                       borderRadius: BorderRadius.circular(10),
                       border: Border.all(
                         color:

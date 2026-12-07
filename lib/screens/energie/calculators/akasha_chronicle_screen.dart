@@ -39,7 +39,7 @@ class AkashaChronicleScreen extends StatefulWidget {
 
 class _AkashaChronicleScreenState extends State<AkashaChronicleScreen>
     with TickerProviderStateMixin {
-  static const Color _bgDark = Color(0xFF0A0420);
+  static const Color _bgDark = Color(0xFF100D12);
 
   /// Theme-aware background. Light-Mode liefert helle `context.wb.bgVoid`,
   /// Dark-Mode behält den Original-Ton.
@@ -60,15 +60,11 @@ class _AkashaChronicleScreenState extends State<AkashaChronicleScreen>
   bool _loading = true;
   String? _filterCat;
 
-  late final AnimationController _ambientCtrl;
   late final AnimationController _glowCtrl;
 
   @override
   void initState() {
     super.initState();
-    _ambientCtrl =
-        AnimationController(vsync: this, duration: const Duration(seconds: 11))
-          ..repeat();
     _glowCtrl =
         AnimationController(vsync: this, duration: const Duration(seconds: 5))
           ..repeat(reverse: true);
@@ -78,7 +74,6 @@ class _AkashaChronicleScreenState extends State<AkashaChronicleScreen>
   @override
   void dispose() {
     _textCtrl.dispose();
-    _ambientCtrl.dispose();
     _glowCtrl.dispose();
     super.dispose();
   }
@@ -249,7 +244,7 @@ class _AkashaChronicleScreenState extends State<AkashaChronicleScreen>
     final ok = await showDialog<bool>(
           context: context,
           builder: (ctx) => WBAlertDialog(
-            backgroundColor: const Color(0xFF1A1428),
+            backgroundColor: const Color(0xFF1A151D),
             shape: WBSlabShape(borderRadius: BorderRadius.circular(16)),
             title: const Text('Eintrag löschen?',
                 style: TextStyle(color: Colors.white)),
@@ -313,15 +308,6 @@ class _AkashaChronicleScreenState extends State<AkashaChronicleScreen>
                 center: Alignment(0, -0.4),
                 radius: 1.5,
                 colors: [Color(0x553D1F8C), Color(0x331A0833), _bgDark],
-              ),
-            ),
-          ),
-          IgnorePointer(
-            child: AnimatedBuilder(
-              animation: _ambientCtrl,
-              builder: (_, __) => CustomPaint(
-                painter: _CosmicOrbsPainter(_ambientCtrl.value),
-                size: Size.infinite,
               ),
             ),
           ),
@@ -701,7 +687,7 @@ class _AkashaChronicleScreenState extends State<AkashaChronicleScreen>
       padding: const EdgeInsets.symmetric(vertical: 40),
       child: Column(children: [
         Icon(Icons.auto_stories_rounded,
-            color: _primary.withValues(alpha: 0.4), size: 60),
+            color: const Color(0xFF9B78FF).withValues(alpha: 0.4), size: 60),
         const SizedBox(height: 14),
         const Text('Deine Chronik ist noch unbeschrieben.',
             style: TextStyle(color: Colors.white70, fontSize: 14)),
@@ -809,7 +795,7 @@ class _AkashaChronicleScreenState extends State<AkashaChronicleScreen>
                   animation: _glowCtrl,
                   builder: (_, __) => Row(children: [
                     Icon(Icons.auto_awesome,
-                        color: _primary.withValues(
+                        color: const Color(0xFF9B78FF).withValues(
                             alpha: 0.5 + 0.3 * _glowCtrl.value),
                         size: 14),
                     const SizedBox(width: 6),
@@ -847,7 +833,7 @@ class _AkashaChronicleScreenState extends State<AkashaChronicleScreen>
   void _showEntryActions(_JournalEntry entry) {
     showModalBottomSheet(
       context: context,
-      backgroundColor: const Color(0xFF1A0E2E),
+      backgroundColor: const Color(0xFF161319),
       shape: const WBSlabShape(
         borderRadius: BorderRadius.vertical(top: Radius.circular(18)),
       ),
@@ -970,39 +956,3 @@ class _JournalEntry {
       );
 }
 
-class _CosmicOrbsPainter extends CustomPainter {
-  final double t;
-  _CosmicOrbsPainter(this.t);
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    _draw(
-        canvas,
-        Offset(size.width * 0.18,
-            size.height * (0.3 + math.sin(t * 2 * math.pi) * 0.05)),
-        120,
-        const Color(0xFF7C4DFF));
-    _draw(
-        canvas,
-        Offset(size.width * 0.86,
-            size.height * (0.55 + math.cos(t * 2 * math.pi) * 0.04)),
-        100,
-        const Color(0xFFFFC400));
-    _draw(
-        canvas,
-        Offset(size.width * 0.5,
-            size.height * (0.92 + math.sin(t * math.pi) * 0.03)),
-        85,
-        const Color(0xFFEC407A));
-  }
-
-  void _draw(Canvas canvas, Offset c, double r, Color color) {
-    final p = Paint()
-      ..color = color.withValues(alpha: 0.10)
-      ..maskFilter = MaskFilter.blur(BlurStyle.normal, r * 0.5);
-    canvas.drawCircle(c, r, p);
-  }
-
-  @override
-  bool shouldRepaint(_CosmicOrbsPainter old) => old.t != t;
-}

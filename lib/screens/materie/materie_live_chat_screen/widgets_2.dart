@@ -77,7 +77,7 @@ extension _Widgets2 on _MaterieLiveChatScreenState {
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: const Color(0xFF0A1020), // home-dashboard card
+        color: const Color(0xFF0F1011), // home-dashboard card
         boxShadow: [
           BoxShadow(
             color: Colors.black.withValues(alpha: 0.2),
@@ -163,7 +163,7 @@ extension _Widgets2 on _MaterieLiveChatScreenState {
                       hintText: 'Nachricht',
                       hintStyle: TextStyle(color: Colors.grey[600]),
                       filled: true,
-                      fillColor: const Color(0xFF2A2A2A),
+                      fillColor: const Color(0x66000000),
                       border: WBInsetBorder(
                         borderRadius: BorderRadius.circular(20),
                         borderSide: BorderSide.none,
@@ -227,7 +227,7 @@ extension _Widgets2 on _MaterieLiveChatScreenState {
     FocusScope.of(context).unfocus();
     showModalBottomSheet(
       context: context,
-      backgroundColor: const Color(0xFF0A1020),
+      backgroundColor: const Color(0xFF0F1011),
       shape: const WBSlabShape(
         borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
       ),
@@ -386,7 +386,7 @@ extension _Widgets2 on _MaterieLiveChatScreenState {
     }).toList();
     showModalBottomSheet(
       context: context,
-      backgroundColor: const Color(0xFF0A1020),
+      backgroundColor: const Color(0xFF0F1011),
       isScrollControlled: true,
       shape: const WBSlabShape(
           borderRadius: BorderRadius.vertical(top: Radius.circular(20))),
@@ -730,7 +730,7 @@ extension _Widgets2 on _MaterieLiveChatScreenState {
         if (members.isEmpty) return const SizedBox.shrink();
         return Container(
           height: 52,
-          color: const Color(0xFF040810),
+          color: const Color(0xFF070808),
           child: ListView.builder(
             scrollDirection: Axis.horizontal,
             padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
@@ -805,7 +805,7 @@ extension _Widgets2 on _MaterieLiveChatScreenState {
     if (_myMood.isEmpty) return const SizedBox.shrink();
     return Container(
       height: 28,
-      color: const Color(0xFF060A14),
+      color: const Color(0xFF090A0B),
       alignment: Alignment.centerLeft,
       padding: const EdgeInsets.symmetric(horizontal: 12),
       child: Row(
@@ -861,7 +861,7 @@ extension _Widgets2 on _MaterieLiveChatScreenState {
               margin: const EdgeInsets.only(right: 6),
               decoration: WBBoxDecoration(
                 world: WBWorld.materie,
-                color: const Color(0xFF0A1020),
+                color: const Color(0xFF0F1011),
                 borderRadius: BorderRadius.circular(16),
                 border: Border.all(color: Colors.grey.withValues(alpha: 0.3)),
               ),
@@ -882,7 +882,7 @@ extension _Widgets2 on _MaterieLiveChatScreenState {
                     world: WBWorld.materie,
                     color: _myMood == e
                         ? const Color(0xFF1A2A4A)
-                        : const Color(0xFF0A1020),
+                        : const Color(0xFF0F1011),
                     borderRadius: BorderRadius.circular(16),
                     border: Border.all(
                       color: _myMood == e

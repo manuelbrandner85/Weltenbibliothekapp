@@ -7,7 +7,6 @@
 
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:convert';
-import 'dart:math' as math;
 import 'dart:ui';
 
 import 'package:flutter/material.dart';
@@ -34,7 +33,7 @@ class StudyAnalystScreen extends StatefulWidget {
 
 class _StudyAnalystScreenState extends State<StudyAnalystScreen>
     with TickerProviderStateMixin {
-  static const Color _bgDark = Color(0xFF030A14);
+  static const Color _bgDark = Color(0xFF08090A);
 
   /// Theme-aware background. Light-Mode liefert helle `context.wb.bgVoid`,
   /// Dark-Mode behält den Original-Ton.
@@ -60,15 +59,11 @@ class _StudyAnalystScreenState extends State<StudyAnalystScreen>
   // AI-TLDR cache per paper-id
   final Map<String, String> _aiTldrCache = {};
 
-  late final AnimationController _ambientCtrl;
   late final AnimationController _glowCtrl;
 
   @override
   void initState() {
     super.initState();
-    _ambientCtrl =
-        AnimationController(vsync: this, duration: const Duration(seconds: 12))
-          ..repeat();
     _glowCtrl =
         AnimationController(vsync: this, duration: const Duration(seconds: 4))
           ..repeat(reverse: true);
@@ -78,7 +73,6 @@ class _StudyAnalystScreenState extends State<StudyAnalystScreen>
   @override
   void dispose() {
     _searchCtrl.dispose();
-    _ambientCtrl.dispose();
     _glowCtrl.dispose();
     super.dispose();
   }
@@ -230,7 +224,7 @@ class _StudyAnalystScreenState extends State<StudyAnalystScreen>
   void _showDetail(StudyPaper p) {
     showModalBottomSheet(
       context: context,
-      backgroundColor: const Color(0xFF0A1422),
+      backgroundColor: const Color(0xFF111214),
       isScrollControlled: true,
       shape: const WBSlabShape(
         borderRadius: BorderRadius.vertical(top: Radius.circular(22)),
@@ -556,15 +550,6 @@ class _StudyAnalystScreenState extends State<StudyAnalystScreen>
             ),
           ),
         ),
-        IgnorePointer(
-          child: AnimatedBuilder(
-            animation: _ambientCtrl,
-            builder: (_, __) => CustomPaint(
-              painter: _StudyOrbsPainter(_ambientCtrl.value),
-              size: Size.infinite,
-            ),
-          ),
-        ),
         const IgnorePointer(
             child: WBAmbientParticles(world: WBWorld.materie, count: 30)),
         SafeArea(
@@ -880,7 +865,7 @@ class _StudyAnalystScreenState extends State<StudyAnalystScreen>
   void _showBibliography() {
     showModalBottomSheet(
       context: context,
-      backgroundColor: const Color(0xFF0A1422),
+      backgroundColor: const Color(0xFF111214),
       isScrollControlled: true,
       shape: const WBSlabShape(
         borderRadius: BorderRadius.vertical(top: Radius.circular(22)),
@@ -973,39 +958,3 @@ class _StudyAnalystScreenState extends State<StudyAnalystScreen>
   }
 }
 
-class _StudyOrbsPainter extends CustomPainter {
-  final double t;
-  _StudyOrbsPainter(this.t);
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    _draw(
-        canvas,
-        Offset(size.width * 0.18,
-            size.height * (0.3 + math.sin(t * 2 * math.pi) * 0.05)),
-        110,
-        const Color(0xFF26C6DA));
-    _draw(
-        canvas,
-        Offset(size.width * 0.85,
-            size.height * (0.55 + math.cos(t * 2 * math.pi) * 0.04)),
-        100,
-        const Color(0xFF66BB6A));
-    _draw(
-        canvas,
-        Offset(size.width * 0.5,
-            size.height * (0.92 + math.sin(t * math.pi) * 0.03)),
-        75,
-        const Color(0xFFFFD54F));
-  }
-
-  void _draw(Canvas canvas, Offset c, double r, Color color) {
-    final p = Paint()
-      ..color = color.withValues(alpha: 0.10)
-      ..maskFilter = MaskFilter.blur(BlurStyle.normal, r * 0.5);
-    canvas.drawCircle(c, r, p);
-  }
-
-  @override
-  bool shouldRepaint(_StudyOrbsPainter old) => old.t != t;
-}

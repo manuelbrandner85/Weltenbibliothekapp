@@ -42,8 +42,8 @@ class _GeopolitikMapScreenState extends State<GeopolitikMapScreen>
   String _activeFilter = 'Alle';
 
   static const _accentRed = Color(0xFFE53935);
-  static const _bgDark = Color(0xFF0D0505);
-  static const _surface = Color(0xFF1A0000);
+  static const _bgDark = Color(0xFF070708);
+  static const _surface = Color(0xFF0B0C0D);
 
   static const _filters = <String, String>{
     'Alle': 'geopolitics conflict crisis war protest',
@@ -372,10 +372,10 @@ class _GeopolitikMapScreenState extends State<GeopolitikMapScreen>
     showDialog(
       context: context,
       builder: (ctx) => WBAlertDialog(
-        backgroundColor: const Color(0xFF1A1A2E),
+        backgroundColor: const Color(0xFF1A1C1F),
         shape: WBSlabShape(borderRadius: BorderRadius.circular(20)),
         title: const Text('Geopolitisches Ereignis',
-            style: TextStyle(color: _accentRed)),
+            style: TextStyle(color: const Color(0xFFEB6965))),
         content: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
@@ -483,7 +483,7 @@ class _GeopolitikMapScreenState extends State<GeopolitikMapScreen>
           gradient: LinearGradient(
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
-            colors: [Color(0xFF1A0505), Color(0xFF0D0D1A)],
+            colors: [Color(0xFF0B0C0D), Color(0xFF0D0E10)],
           ),
           border:
               Border(bottom: BorderSide(color: Color(0x33E53935), width: 1)),
@@ -709,7 +709,7 @@ class _GeopolitikMapScreenState extends State<GeopolitikMapScreen>
                           TextButton(
                             onPressed: _loadGdelt,
                             child: const Text('Neu laden',
-                                style: TextStyle(color: _accentRed)),
+                                style: TextStyle(color: const Color(0xFFEB6965))),
                           ),
                         ],
                       ),
@@ -755,7 +755,7 @@ class _GeopolitikMapScreenState extends State<GeopolitikMapScreen>
             borderRadius: BorderRadius.circular(12),
             borderSide: BorderSide(color: _accentRed.withValues(alpha: 0.5)),
           ),
-          prefixIcon: const Icon(Icons.search, color: _accentRed, size: 20),
+          prefixIcon: const Icon(Icons.search, color: Color(0xFFEB6965), size: 20),
           suffixIcon: IconButton(
             tooltip: 'Senden',
             icon: const Icon(Icons.send, color: Colors.white38, size: 18),
@@ -904,7 +904,7 @@ class _GeopolitikMapScreenState extends State<GeopolitikMapScreen>
                 const Text(
                   'GDELT Global Events',
                   style:
-                      TextStyle(color: _accentRed, fontWeight: FontWeight.bold),
+                      TextStyle(color: const Color(0xFFEB6965), fontWeight: FontWeight.bold),
                 ),
                 Text(
                   '${_gdeltEvents.length} Artikel · Filter: $_activeFilter',

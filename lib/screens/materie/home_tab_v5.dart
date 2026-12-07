@@ -1488,7 +1488,7 @@ class _FeaturedArticleCard extends StatelessWidget {
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
             colors: [
-              const Color(0xFF0A1828),
+              const Color(0xFF141518),
               accent.withValues(alpha: 0.12),
             ],
           ),
@@ -1640,7 +1640,7 @@ class _ArticleCard extends StatelessWidget {
         padding: const EdgeInsets.all(13),
         decoration: WBBoxDecoration(
           world: WBWorld.materie,
-          color: const Color(0xFF0A1020),
+          color: const Color(0xFF0F1011),
           borderRadius: BorderRadius.circular(16),
           border: Border.all(color: Colors.white.withValues(alpha: 0.06)),
         ),

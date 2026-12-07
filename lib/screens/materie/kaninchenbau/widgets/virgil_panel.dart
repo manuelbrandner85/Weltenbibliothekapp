@@ -231,7 +231,7 @@ class _VirgilPanelState extends State<VirgilPanel>
                 colors: [
                   KbDesign.neonRedSoft.withValues(alpha: 0.95),
                   KbDesign.neonRed.withValues(alpha: 0.7),
-                  const Color(0xFF300012),
+                  const Color(0xFF141618),
                 ],
                 stops: const [0.0, 0.55, 1.0],
               ),
@@ -338,7 +338,7 @@ class _VirgilPanelState extends State<VirgilPanel>
                   gradient: RadialGradient(
                     colors: [
                       KbDesign.neonRedSoft.withValues(alpha: 0.85),
-                      const Color(0xFF300012),
+                      const Color(0xFF141618),
                     ],
                   ),
                   border: Border.all(
@@ -375,8 +375,8 @@ class _VirgilPanelState extends State<VirgilPanel>
                   gradient: isUser
                       ? const LinearGradient(
                           colors: [
-                            Color(0xFF1A0010),
-                            Color(0xFF2A0018),
+                            Color(0xFF0B0C0D),
+                            Color(0xFF121315),
                           ],
                         )
                       : null,
@@ -419,7 +419,7 @@ class _VirgilPanelState extends State<VirgilPanel>
                 gradient: RadialGradient(
                   colors: [
                     KbDesign.neonRedSoft.withValues(alpha: 0.85),
-                    const Color(0xFF300012),
+                    const Color(0xFF141618),
                   ],
                 ),
               ),

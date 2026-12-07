@@ -47,7 +47,7 @@ class SacredGeometryConstructorScreen extends StatefulWidget {
 class _SacredGeometryConstructorScreenState
     extends State<SacredGeometryConstructorScreen>
     with TickerProviderStateMixin {
-  static const Color _bgDark = Color(0xFF050216);
+  static const Color _bgDark = Color(0xFF0B090C);
 
   /// Theme-aware background. Light-Mode liefert helle `context.wb.bgVoid`,
   /// Dark-Mode behält den Original-Ton.
@@ -69,7 +69,6 @@ class _SacredGeometryConstructorScreenState
 
   late final AnimationController _glowCtrl;
   late final AnimationController _revealCtrl;
-  late final AnimationController _ambientCtrl;
   bool _isMeditation = false;
 
   static const List<_StageInfo> _stages = [
@@ -146,10 +145,6 @@ class _SacredGeometryConstructorScreenState
       vsync: this,
       duration: const Duration(milliseconds: 1800),
     );
-    _ambientCtrl = AnimationController(
-      vsync: this,
-      duration: const Duration(seconds: 8),
-    )..repeat();
     _replayReveal();
   }
 
@@ -157,7 +152,6 @@ class _SacredGeometryConstructorScreenState
   void dispose() {
     _glowCtrl.dispose();
     _revealCtrl.dispose();
-    _ambientCtrl.dispose();
     super.dispose();
   }
 
@@ -176,7 +170,7 @@ class _SacredGeometryConstructorScreenState
     final info = _stages[_stage];
     showModalBottomSheet(
       context: context,
-      backgroundColor: const Color(0xFF0E0823),
+      backgroundColor: const Color(0xFF110E13),
       isScrollControlled: true,
       shape: const WBSlabShape(
         borderRadius: BorderRadius.vertical(top: Radius.circular(26)),
@@ -408,7 +402,7 @@ class _SacredGeometryConstructorScreenState
                 radius: 1.4,
                 colors: [
                   _accent.withValues(alpha: 0.25),
-                  const Color(0xFF1A0833).withValues(alpha: 0.5),
+                  const Color(0xFF19151C).withValues(alpha: 0.5),
                   _bg(context),
                 ],
                 stops: const [0.0, 0.5, 1.0],
@@ -417,15 +411,6 @@ class _SacredGeometryConstructorScreenState
           ),
 
           // Layer 2: CineOrbs hinter dem Canvas (subtil)
-          IgnorePointer(
-            child: AnimatedBuilder(
-              animation: _ambientCtrl,
-              builder: (_, __) => CustomPaint(
-                painter: _CineOrbsPainter(_ambientCtrl.value),
-                size: Size.infinite,
-              ),
-            ),
-          ),
 
           // Layer 3: Ambient particles
           const IgnorePointer(
@@ -882,39 +867,4 @@ class _SacredGeometryPainter extends CustomPainter {
 }
 
 // ── PAINTER: Subtle CineOrbs ────────────────────────────────────────────────
-class _CineOrbsPainter extends CustomPainter {
-  final double t;
-  _CineOrbsPainter(this.t);
 
-  @override
-  void paint(Canvas canvas, Size size) {
-    _drawOrb(
-        canvas,
-        Offset(size.width * 0.2,
-            size.height * (0.3 + math.sin(t * 2 * math.pi) * 0.05)),
-        90,
-        const Color(0xFF00BCD4));
-    _drawOrb(
-        canvas,
-        Offset(size.width * 0.85,
-            size.height * (0.55 + math.cos(t * 2 * math.pi) * 0.05)),
-        110,
-        const Color(0xFFAB47BC));
-    _drawOrb(
-        canvas,
-        Offset(size.width * 0.5,
-            size.height * (0.9 + math.sin(t * math.pi) * 0.04)),
-        70,
-        const Color(0xFFFFD54F));
-  }
-
-  void _drawOrb(Canvas canvas, Offset pos, double r, Color color) {
-    final p = Paint()
-      ..color = color.withValues(alpha: 0.08)
-      ..maskFilter = MaskFilter.blur(BlurStyle.normal, r * 0.4);
-    canvas.drawCircle(pos, r, p);
-  }
-
-  @override
-  bool shouldRepaint(_CineOrbsPainter old) => old.t != t;
-}

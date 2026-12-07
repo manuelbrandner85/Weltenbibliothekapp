@@ -142,7 +142,7 @@ class _GuildListScreenState extends State<GuildListScreen>
     } catch (e) {
       if (mounted) {
         setState(() {
-          _error = e.toString();
+          _error = wbErrorText(e);
           _loading = false;
         });
       }
@@ -181,7 +181,7 @@ class _GuildListScreenState extends State<GuildListScreen>
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
         content: Text(msg),
-        backgroundColor: const Color(0xFF1A1A2E),
+        backgroundColor: const Color(0xFF201B18),
         behavior: SnackBarBehavior.floating,
       ),
     );
@@ -212,10 +212,10 @@ class _GuildListScreenState extends State<GuildListScreen>
   @override
   Widget build(BuildContext context) {
     return WBScaffold(
-      backgroundColor: const Color(0xFF0D0D1A),
+      backgroundColor: const Color(0xFF100E0C),
       appBar: AppBar(
         flexibleSpace: const WBAppBarWall(),
-        backgroundColor: const Color(0xFF0D0D1A),
+        backgroundColor: const Color(0xFF100E0C),
         elevation: 0,
         title: const Row(
           children: [
@@ -282,7 +282,7 @@ class _GuildListScreenState extends State<GuildListScreen>
               setState(() => _filterWorld = f);
               _loadGuilds();
             },
-            backgroundColor: const Color(0xFF1A1A2E),
+            backgroundColor: const Color(0xFF201B18),
             selectedColor: color.withOpacity(0.7),
             checkmarkColor: Colors.white,
             side: BorderSide(
@@ -302,7 +302,7 @@ class _GuildListScreenState extends State<GuildListScreen>
     return RefreshIndicator(
       onRefresh: _loadGuilds,
       color: const Color(0xFF7C4DFF),
-      backgroundColor: const Color(0xFF1A1A2E),
+      backgroundColor: const Color(0xFF201B18),
       child: ListView.builder(
         padding: const EdgeInsets.fromLTRB(16, 4, 16, 100),
         itemCount: _guilds.length,
@@ -451,7 +451,7 @@ class _GuildCard extends StatelessWidget {
       child: Container(
         margin: const EdgeInsets.only(bottom: 12),
         decoration: WBBoxDecoration(
-          color: const Color(0xFF131328),
+          color: const Color(0xFF181512),
           borderRadius: BorderRadius.circular(16),
           border: Border.all(color: wColor.withOpacity(0.25)),
           boxShadow: [
@@ -646,7 +646,7 @@ class _SkeletonCard extends StatelessWidget {
         margin: const EdgeInsets.only(bottom: 12),
         padding: const EdgeInsets.all(14),
         decoration: WBBoxDecoration(
-          color: const Color(0xFF131328),
+          color: const Color(0xFF181512),
           borderRadius: BorderRadius.circular(16),
           border: Border.all(color: Colors.white12),
         ),
@@ -785,7 +785,7 @@ class _CreateGuildSheetState extends State<_CreateGuildSheet> {
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(
             content: Text('Gilde erfolgreich erstellt!'),
-            backgroundColor: Color(0xFF1A1A2E),
+            backgroundColor: Color(0xFF201B18),
             behavior: SnackBarBehavior.floating,
           ),
         );
@@ -801,7 +801,7 @@ class _CreateGuildSheetState extends State<_CreateGuildSheet> {
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
         content: Text(msg),
-        backgroundColor: const Color(0xFF1A1A2E),
+        backgroundColor: const Color(0xFF201B18),
         behavior: SnackBarBehavior.floating,
       ),
     );
@@ -815,7 +815,7 @@ class _CreateGuildSheetState extends State<_CreateGuildSheet> {
     return Container(
       margin: const EdgeInsets.fromLTRB(0, 60, 0, 0),
       decoration: const WBBoxDecoration(
-        color: Color(0xFF131328),
+        color: Color(0xFF181512),
         borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
       ),
       child: Column(
@@ -895,7 +895,7 @@ class _CreateGuildSheetState extends State<_CreateGuildSheet> {
                     const SizedBox(height: 6),
                     Container(
                       decoration: WBBoxDecoration(
-                        color: const Color(0xFF0D0D1A),
+                        color: const Color(0xFF100E0C),
                         borderRadius: BorderRadius.circular(10),
                         border: Border.all(color: Colors.white24),
                       ),
@@ -903,7 +903,7 @@ class _CreateGuildSheetState extends State<_CreateGuildSheet> {
                       child: DropdownButtonHideUnderline(
                         child: DropdownButton<String>(
                           value: _selectedWorld,
-                          dropdownColor: const Color(0xFF131328),
+                          dropdownColor: const Color(0xFF181512),
                           isExpanded: true,
                           iconEnabledColor: Colors.white54,
                           style: const TextStyle(color: Colors.white),
@@ -1096,7 +1096,7 @@ class _CreateGuildSheetState extends State<_CreateGuildSheet> {
       hintText: hint,
       hintStyle: const TextStyle(color: Colors.white38),
       filled: true,
-      fillColor: const Color(0xFF0D0D1A),
+      fillColor: const Color(0x66000000),
       border: WBInsetBorder(
         borderRadius: BorderRadius.circular(10),
         borderSide: const BorderSide(color: Colors.white24),

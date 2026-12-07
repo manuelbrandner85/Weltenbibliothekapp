@@ -46,7 +46,7 @@ class ShamanicGuidedJourneyScreen extends StatefulWidget {
 
 class _ShamanicGuidedJourneyScreenState
     extends State<ShamanicGuidedJourneyScreen> with TickerProviderStateMixin {
-  static const Color _bgDark = Color(0xFF080308);
+  static const Color _bgDark = Color(0xFF050406);
 
   /// Theme-aware background. Light-Mode liefert helle `context.wb.bgVoid`,
   /// Dark-Mode behält den Original-Ton.
@@ -364,15 +364,6 @@ class _ShamanicGuidedJourneyScreenState
               ),
             ),
           ),
-        IgnorePointer(
-          child: AnimatedBuilder(
-            animation: _ambientCtrl,
-            builder: (_, __) => CustomPaint(
-              painter: _ShamanicOrbsPainter(_ambientCtrl.value, _world.color),
-              size: Size.infinite,
-            ),
-          ),
-        ),
         const IgnorePointer(
             child: WBAmbientParticles(world: WBWorld.energie, count: 32)),
         SafeArea(child: _content()),
@@ -765,7 +756,7 @@ class _ShamanicGuidedJourneyScreenState
   void _showHistory() {
     showModalBottomSheet(
       context: context,
-      backgroundColor: const Color(0xFF120608),
+      backgroundColor: const Color(0xFF0B090C),
       isScrollControlled: true,
       shape: const WBSlabShape(
         borderRadius: BorderRadius.vertical(top: Radius.circular(22)),
@@ -948,41 +939,4 @@ class _DrumPulsePainter extends CustomPainter {
 }
 
 // ── PAINTER: Welt-Orbs ───────────────────────────────────────────────────────
-class _ShamanicOrbsPainter extends CustomPainter {
-  final double t;
-  final Color worldColor;
-  _ShamanicOrbsPainter(this.t, this.worldColor);
 
-  @override
-  void paint(Canvas canvas, Size size) {
-    _draw(
-        canvas,
-        Offset(size.width * 0.2,
-            size.height * (0.3 + math.sin(t * 2 * math.pi) * 0.05)),
-        100,
-        worldColor);
-    _draw(
-        canvas,
-        Offset(size.width * 0.85,
-            size.height * (0.55 + math.cos(t * 2 * math.pi) * 0.04)),
-        90,
-        const Color(0xFFFFB74D));
-    _draw(
-        canvas,
-        Offset(size.width * 0.5,
-            size.height * (0.92 + math.sin(t * math.pi) * 0.03)),
-        70,
-        worldColor.withRed(150));
-  }
-
-  void _draw(Canvas canvas, Offset c, double r, Color color) {
-    final p = Paint()
-      ..color = color.withValues(alpha: 0.10)
-      ..maskFilter = MaskFilter.blur(BlurStyle.normal, r * 0.5);
-    canvas.drawCircle(c, r, p);
-  }
-
-  @override
-  bool shouldRepaint(_ShamanicOrbsPainter old) =>
-      old.t != t || old.worldColor != worldColor;
-}

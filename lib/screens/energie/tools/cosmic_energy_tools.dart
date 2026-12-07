@@ -20,8 +20,8 @@ import '../../../widgets/materie/osint_source_banner.dart';
 // ─────────────────────────────────────────────────────────────────────────────
 
 const Color _kEnergie = Color(0xFF7C4DFF);
-const Color _kEnSurface = Color(0xFF14101F);
-const Color _kEnBg = Color(0xFF0A0814);
+const Color _kEnSurface = Color(0xFF141117);
+const Color _kEnBg = Color(0xFF0B090C);
 
 String _two(int n) => n.toString().padLeft(2, '0');
 
@@ -102,7 +102,7 @@ class _EnergieListScreenState extends State<_EnergieListScreen> {
       appBar: WBGlassAppBar(
         world: WBWorld.energie,
         titleWidget: Row(children: [
-          Icon(widget.icon, color: _kEnergie, size: 22),
+          Icon(widget.icon, color: const Color(0xFF9B78FF), size: 22),
           const SizedBox(width: 8),
           Flexible(
             child: Text(widget.title,
@@ -114,7 +114,7 @@ class _EnergieListScreenState extends State<_EnergieListScreen> {
         actions: [
           if (hasLive)
             IconButton(
-              icon: const Icon(Icons.refresh_rounded, color: _kEnergie),
+              icon: const Icon(Icons.refresh_rounded, color: Color(0xFF9B78FF)),
               tooltip: 'Aktualisieren',
               onPressed: _loading ? null : _load,
             ),
@@ -417,7 +417,7 @@ class _BiorhythmScreenState extends State<BiorhythmScreen> {
       appBar: WBGlassAppBar(
         world: WBWorld.energie,
         titleWidget: Row(children: const [
-          Icon(Icons.favorite_rounded, color: _kEnergie, size: 22),
+          Icon(Icons.favorite_rounded, color: const Color(0xFF9B78FF), size: 22),
           SizedBox(width: 8),
           Text('Bio-Rhythmus',
               style:
@@ -446,7 +446,7 @@ class _BiorhythmScreenState extends State<BiorhythmScreen> {
                 border: Border.all(color: _kEnergie.withValues(alpha: 0.4)),
               ),
               child: Row(children: [
-                const Icon(Icons.cake_rounded, color: _kEnergie, size: 22),
+                const Icon(Icons.cake_rounded, color: Color(0xFF9B78FF), size: 22),
                 const SizedBox(width: 12),
                 Text(
                   _birth == null

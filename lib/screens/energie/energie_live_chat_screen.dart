@@ -615,7 +615,7 @@ class _EnergieLiveChatScreenState extends State<EnergieLiveChatScreen>
   /// 🔧 NACHRICHT BEARBEITEN/LÖSCHEN MENÜ
   // showModalBottomSheet(
   // context: context,
-  // backgroundColor: const Color(0xFF050310),
+  // backgroundColor: const Color(0xFF080609),
   // shape: const RoundedRectangleBorder(
   // borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
   // ),
@@ -681,7 +681,7 @@ class _EnergieLiveChatScreenState extends State<EnergieLiveChatScreen>
 
     final selected = await showModalBottomSheet<String>(
       context: context,
-      backgroundColor: const Color(0xFF1A1A2E),
+      backgroundColor: const Color(0xFF1E1922),
       shape: const WBSlabShape(
         borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
       ),
@@ -811,7 +811,7 @@ class _EnergieLiveChatScreenState extends State<EnergieLiveChatScreen>
     return WBScaffold(
       world: WBWorld.energie,
       resizeToAvoidBottomInset: true, // 📱 Mobile: Keyboard doesn't cover input
-      backgroundColor: const Color(0xFF06040F),
+      backgroundColor: const Color(0xFF070608),
       appBar: WBGlassAppBar(
         world: WBWorld.energie,
         titleWidget: GestureDetector(
@@ -1305,7 +1305,7 @@ class _EnergieLiveChatScreenState extends State<EnergieLiveChatScreen>
                           Container(
                             height: 180,
                             color:
-                                const Color(0xFF1A1A2E).withValues(alpha: 0.5),
+                                const Color(0xFF1E1922).withValues(alpha: 0.5),
                             child: ListView.builder(
                               scrollDirection: Axis.horizontal,
                               padding: const EdgeInsets.all(12),
@@ -1346,7 +1346,7 @@ class _EnergieLiveChatScreenState extends State<EnergieLiveChatScreen>
                           padding: const EdgeInsets.all(16),
                           decoration: BoxDecoration(
                             color:
-                                const Color(0xFF100B1E), // home-dashboard card
+                                const Color(0xFF100D12), // home-dashboard card
                             boxShadow: [
                               BoxShadow(
                                 color: Colors.black.withValues(alpha: 0.3),
@@ -1800,7 +1800,7 @@ class _EnergieLiveChatScreenState extends State<EnergieLiveChatScreen>
 
     await showModalBottomSheet(
       context: context,
-      backgroundColor: const Color(0xFF1A1A2E),
+      backgroundColor: const Color(0xFF1E1922),
       shape: const WBSlabShape(
         borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
       ),
@@ -2181,7 +2181,7 @@ class _EnergieLiveChatScreenState extends State<EnergieLiveChatScreen>
   void _showMessageActions(Map<String, dynamic> msg) {
     showModalBottomSheet(
       context: context,
-      backgroundColor: const Color(0xFF1A1A2E),
+      backgroundColor: const Color(0xFF1E1922),
       shape: const WBSlabShape(
         borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
       ),
@@ -2232,7 +2232,7 @@ class _EnergieLiveChatScreenState extends State<EnergieLiveChatScreen>
     final newText = await showDialog<String>(
       context: context,
       builder: (context) => WBAlertDialog(
-        backgroundColor: const Color(0xFF1A1A2E),
+        backgroundColor: const Color(0xFF1E1922),
         title: const Text('Nachricht bearbeiten',
             style: TextStyle(color: Colors.white)),
         content: TextField(
@@ -2333,7 +2333,7 @@ class _EnergieLiveChatScreenState extends State<EnergieLiveChatScreen>
     final confirm = await showDialog<bool>(
       context: context,
       builder: (context) => WBAlertDialog(
-        backgroundColor: const Color(0xFF1A1A2E),
+        backgroundColor: const Color(0xFF1E1922),
         title: const Text('Nachricht löschen?',
             style: TextStyle(color: Colors.white)),
         content: const Text(
@@ -2437,7 +2437,7 @@ class _EnergieLiveChatScreenState extends State<EnergieLiveChatScreen>
     HapticFeedback.mediumImpact();
     showModalBottomSheet(
       context: context,
-      backgroundColor: const Color(0xFF1A1A2E),
+      backgroundColor: const Color(0xFF1E1922),
       shape: const WBSlabShape(
           borderRadius: BorderRadius.vertical(top: Radius.circular(20))),
       builder: (_) => SafeArea(
@@ -2508,7 +2508,7 @@ class _EnergieLiveChatScreenState extends State<EnergieLiveChatScreen>
     final labels = ['5 Min', '15 Min', '30 Min', '1 Std', '2 Std'];
     showModalBottomSheet(
       context: context,
-      backgroundColor: const Color(0xFF1A1A2E),
+      backgroundColor: const Color(0xFF1E1922),
       shape: const WBSlabShape(
           borderRadius: BorderRadius.vertical(top: Radius.circular(20))),
       builder: (_) => SafeArea(
@@ -2827,7 +2827,7 @@ class _EnergieLiveChatScreenState extends State<EnergieLiveChatScreen>
                                 errorWidget: (context, _, __) => Container(
                                   width: 200,
                                   height: 150,
-                                  color: const Color(0xFF2A2A3E),
+                                  color: const Color(0xFF302836),
                                   child:
                                       const Icon(Icons.broken_image, size: 48),
                                 ),
@@ -2925,7 +2925,7 @@ class _EnergieLiveChatScreenState extends State<EnergieLiveChatScreen>
     showDialog(
       context: context,
       builder: (context) => WBAlertDialog(
-        backgroundColor: const Color(0xFF1A1A2E),
+        backgroundColor: const Color(0xFF1E1922),
         title: const Text('Inhalt melden',
             style: TextStyle(color: Color(0xFF9B51E0))),
         content: Column(
@@ -2996,7 +2996,7 @@ class _EnergieLiveChatScreenState extends State<EnergieLiveChatScreen>
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (context) => WBAlertDialog(
-        backgroundColor: const Color(0xFF1A1A2E),
+        backgroundColor: const Color(0xFF1E1922),
         title: const Text('Nachricht löschen (Admin)',
             style: TextStyle(color: Colors.red)),
         content: Text(
@@ -3060,7 +3060,7 @@ class _EnergieLiveChatScreenState extends State<EnergieLiveChatScreen>
       context: context,
       builder: (context) => StatefulBuilder(
         builder: (context, setState) => WBAlertDialog(
-          backgroundColor: const Color(0xFF1A1A2E),
+          backgroundColor: const Color(0xFF1E1922),
           title: const Text('User sperren',
               style: TextStyle(color: Color(0xFF9B51E0))),
           content: Column(

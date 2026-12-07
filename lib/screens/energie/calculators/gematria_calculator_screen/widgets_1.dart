@@ -141,7 +141,7 @@ extension _Widgets1 on _GematriaCalculatorScreenState {
             onTap: () => showDialog(
               context: context,
               builder: (_) => WBAlertDialog(
-                backgroundColor: const Color(0xFF1A1A2E),
+                backgroundColor: const Color(0xFF1E1922),
                 title: const Text('Multi-Tradition-Gematria',
                     style: TextStyle(color: Colors.white, fontSize: 16)),
                 content: Text(
@@ -906,7 +906,7 @@ extension _Widgets1 on _GematriaCalculatorScreenState {
               hintText: 'Name oder Wort eingeben...',
               hintStyle: TextStyle(color: Colors.white.withValues(alpha: 0.5)),
               filled: true,
-              fillColor: const Color(0xFF1E1E1E),
+              fillColor: const Color(0x66000000),
               border: WBInsetBorder(
                 borderRadius: BorderRadius.circular(12),
                 borderSide: const BorderSide(color: Color(0xFF673AB7)),

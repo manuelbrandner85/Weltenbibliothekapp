@@ -25,8 +25,8 @@ class CrystalPhotoIdScreen extends StatefulWidget {
 }
 
 class _CrystalPhotoIdScreenState extends State<CrystalPhotoIdScreen> {
-  static const _bg = Color(0xFF06040F);
-  static const _surface = Color(0xFF0D1B3E);
+  static const _bg = Color(0xFF070608);
+  static const _surface = Color(0xFF1E1922);
   static const _accent = Color(0xFF1976D2);
 
   XFile? _picked;
@@ -158,7 +158,7 @@ class _CrystalPhotoIdScreenState extends State<CrystalPhotoIdScreen> {
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
                               Icon(Icons.add_a_photo,
-                                  color: _accent.withValues(alpha: 0.6),
+                                  color: const Color(0xFF5097DD).withValues(alpha: 0.6),
                                   size: 64),
                               const SizedBox(height: 12),
                               const Text('Tippe unten zum Aufnehmen',
@@ -191,9 +191,9 @@ class _CrystalPhotoIdScreenState extends State<CrystalPhotoIdScreen> {
                   Expanded(
                     child: OutlinedButton.icon(
                       onPressed: () => _pickPhoto(ImageSource.gallery),
-                      icon: const Icon(Icons.image, color: _accent),
+                      icon: const Icon(Icons.image, color: Color(0xFF5097DD)),
                       label: const Text('Galerie',
-                          style: TextStyle(color: _accent)),
+                          style: TextStyle(color: const Color(0xFF5097DD))),
                       style: OutlinedButton.styleFrom(
                         side: BorderSide(color: _accent),
                         padding: const EdgeInsets.symmetric(vertical: 12),

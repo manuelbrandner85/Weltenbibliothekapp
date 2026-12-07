@@ -225,7 +225,7 @@ class _ChakraScanScreenState extends State<ChakraScanScreen>
   @override
   Widget build(BuildContext context) {
     const accent = Color(0xFF7C4DFF);
-    const bg = Color(0xFF0D0D1A);
+    const bg = Color(0xFF0F0D11);
 
     return WBScaffold(
       world: WBWorld.energie,
@@ -248,6 +248,7 @@ class _ChakraScanScreenState extends State<ChakraScanScreen>
       key: const ValueKey('intro'),
       children: [
         AppBar(
+flexibleSpace: const WBAppBarWall(world: WBWorld.energie),
           backgroundColor: Colors.transparent,
           title: const Text('Chakra-Assessment'),
           elevation: 0,
@@ -268,7 +269,7 @@ class _ChakraScanScreenState extends State<ChakraScanScreen>
                       decoration: BoxDecoration(
                         shape: BoxShape.circle,
                         gradient: RadialGradient(
-                          colors: [accent, const Color(0xFF0D0D1A)],
+                          colors: [accent, const Color(0xFF0F0D11)],
                           stops: const [0.3, 1.0],
                         ),
                         boxShadow: [
@@ -363,6 +364,7 @@ class _ChakraScanScreenState extends State<ChakraScanScreen>
       key: ValueKey('q_$_currentQ'),
       children: [
         AppBar(
+flexibleSpace: const WBAppBarWall(world: WBWorld.energie),
           backgroundColor: Colors.transparent,
           elevation: 0,
           title: Text(
@@ -398,7 +400,7 @@ class _ChakraScanScreenState extends State<ChakraScanScreen>
                   Text(
                     '${(progress * 100).toInt()}%',
                     style: TextStyle(
-                        color: color,
+                        color: wbReadable(color),
                         fontSize: 12,
                         fontWeight: FontWeight.bold),
                   ),
@@ -527,6 +529,7 @@ class _ChakraScanScreenState extends State<ChakraScanScreen>
       key: const ValueKey('result'),
       children: [
         AppBar(
+flexibleSpace: const WBAppBarWall(world: WBWorld.energie),
           backgroundColor: Colors.transparent,
           elevation: 0,
           title: const Text('Dein Chakra-Profil'),
@@ -854,7 +857,7 @@ class _ChakraResultCardState extends State<_ChakraResultCard> {
                     child: Text(
                       s.label,
                       style: TextStyle(
-                        color: s.labelColor,
+                        color: wbReadable(s.labelColor),
                         fontSize: 12,
                         fontWeight: FontWeight.bold,
                       ),
@@ -911,7 +914,7 @@ class _ChakraResultCardState extends State<_ChakraResultCard> {
                       child: Row(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Icon(Icons.spa_outlined, color: color, size: 16),
+                          Icon(Icons.spa_outlined, color: wbReadable(color), size: 16),
                           const SizedBox(width: 8),
                           Expanded(
                             child: Text(

@@ -3,8 +3,8 @@
 // Picks 1 of 12 sacred-geometry symbols per (date + userId) hash. No AI call.
 // Class name kept (LichtspracheDecoderScreen) for easter_egg_sheet.dart import.
 
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:convert';
-import 'dart:math' as math;
 import 'dart:ui';
 
 import 'package:flutter/material.dart';
@@ -140,7 +140,7 @@ class LichtspracheDecoderScreen extends StatefulWidget {
 
 class _LichtspracheDecoderScreenState extends State<LichtspracheDecoderScreen>
     with TickerProviderStateMixin {
-  static const Color _bgDark = Color(0xFF0A0414);
+  static const Color _bgDark = Color(0xFF0A0908);
 
   /// Theme-aware background. Light-Mode liefert helle `context.wb.bgVoid`,
   /// Dark-Mode behält den Original-Ton.
@@ -154,7 +154,6 @@ class _LichtspracheDecoderScreenState extends State<LichtspracheDecoderScreen>
   static const String _prefsKey = 'daily_symbol_history_v1';
   static const int _maxHistory = 30;
 
-  late final AnimationController _ambientCtrl;
   late final AnimationController _pulseCtrl;
   late final AnimationController _revealCtrl;
   late final Animation<double> _revealOpacity;
@@ -168,10 +167,6 @@ class _LichtspracheDecoderScreenState extends State<LichtspracheDecoderScreen>
   @override
   void initState() {
     super.initState();
-    _ambientCtrl = AnimationController(
-      vsync: this,
-      duration: const Duration(seconds: 14),
-    )..repeat();
     _pulseCtrl = AnimationController(
       vsync: this,
       duration: const Duration(seconds: 3),
@@ -290,7 +285,6 @@ class _LichtspracheDecoderScreenState extends State<LichtspracheDecoderScreen>
 
   @override
   void dispose() {
-    _ambientCtrl.dispose();
     _pulseCtrl.dispose();
     _revealCtrl.dispose();
     super.dispose();
@@ -300,7 +294,7 @@ class _LichtspracheDecoderScreenState extends State<LichtspracheDecoderScreen>
   Widget build(BuildContext context) {
     final symbol = _kSymbols[_todayIndex];
 
-    return Scaffold(
+    return WBScaffold(
       backgroundColor: _bg(context),
       extendBodyBehindAppBar: true,
       appBar: WBGlassAppBar(
@@ -325,7 +319,7 @@ class _LichtspracheDecoderScreenState extends State<LichtspracheDecoderScreen>
         children: <Widget>[
           // Backdrop gradient
           Container(
-            decoration: const BoxDecoration(
+            decoration: const WBBoxDecoration(
               gradient: RadialGradient(
                 center: Alignment.center,
                 radius: 1.5,
@@ -338,15 +332,6 @@ class _LichtspracheDecoderScreenState extends State<LichtspracheDecoderScreen>
             ),
           ),
           // Orbs
-          IgnorePointer(
-            child: AnimatedBuilder(
-              animation: _ambientCtrl,
-              builder: (_, __) => CustomPaint(
-                painter: _LsOrbsPainter(_ambientCtrl.value),
-                size: Size.infinite,
-              ),
-            ),
-          ),
           const IgnorePointer(
             child: WBAmbientParticles(world: WBWorld.neutral, count: 50),
           ),
@@ -532,7 +517,7 @@ class _LichtspracheDecoderScreenState extends State<LichtspracheDecoderScreen>
                               blurRadius: 28,
                             ),
                             Shadow(
-                              color: _primary.withValues(alpha: 0.5),
+                              color: const Color(0xFF9B78FF).withValues(alpha: 0.5),
                               blurRadius: 48,
                             ),
                           ],
@@ -572,7 +557,7 @@ class _LichtspracheDecoderScreenState extends State<LichtspracheDecoderScreen>
                     horizontal: 18,
                     vertical: 14,
                   ),
-                  decoration: BoxDecoration(
+                  decoration: WBBoxDecoration(
                     color: _gold.withValues(alpha: 0.08),
                     borderRadius: BorderRadius.circular(14),
                     border: Border.all(
@@ -694,7 +679,7 @@ class _HistorySheet extends StatelessWidget {
         filter: ImageFilter.blur(sigmaX: 18, sigmaY: 18),
         child: Container(
           decoration: BoxDecoration(
-            color: const Color(0xFF0A0414).withValues(alpha: 0.92),
+            color: const Color(0xFF0A0908).withValues(alpha: 0.92),
             border: Border(
               top: BorderSide(color: _gold.withValues(alpha: 0.3)),
             ),
@@ -757,7 +742,7 @@ class _HistorySheet extends StatelessWidget {
                           horizontal: 14,
                           vertical: 12,
                         ),
-                        decoration: BoxDecoration(
+                        decoration: WBBoxDecoration(
                           color: Colors.white.withValues(alpha: 0.04),
                           borderRadius: BorderRadius.circular(12),
                           border: Border.all(
@@ -840,42 +825,3 @@ class _HistorySheet extends StatelessWidget {
 // Background orbs painter
 // ---------------------------------------------------------------------------
 
-class _LsOrbsPainter extends CustomPainter {
-  final double t;
-  _LsOrbsPainter(this.t);
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    _draw(
-      canvas,
-      Offset(
-        size.width * 0.2,
-        size.height * (0.3 + math.sin(t * 2 * math.pi) * 0.05),
-      ),
-      110,
-      const Color(0xFFFFD700),
-    );
-    _draw(
-      canvas,
-      Offset(
-        size.width * 0.85,
-        size.height * (0.6 + math.cos(t * 2 * math.pi) * 0.04),
-      ),
-      100,
-      const Color(0xFF7C4DFF),
-    );
-  }
-
-  void _draw(Canvas c, Offset o, double r, Color col) {
-    c.drawCircle(
-      o,
-      r,
-      Paint()
-        ..color = col.withValues(alpha: 0.1)
-        ..maskFilter = MaskFilter.blur(BlurStyle.normal, r * 0.5),
-    );
-  }
-
-  @override
-  bool shouldRepaint(_LsOrbsPainter o) => o.t != t;
-}

@@ -9,7 +9,7 @@ extension _Widgets2 on _EnergieLiveChatScreenState {
     FocusScope.of(context).unfocus();
     showModalBottomSheet(
       context: context,
-      backgroundColor: const Color(0xFF1A0D2E),
+      backgroundColor: const Color(0xFF161319),
       shape: const WBSlabShape(
         borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
       ),
@@ -416,7 +416,7 @@ extension _Widgets2 on _EnergieLiveChatScreenState {
     }).toList();
     showModalBottomSheet(
       context: context,
-      backgroundColor: const Color(0xFF1A1A2E),
+      backgroundColor: const Color(0xFF1E1922),
       isScrollControlled: true,
       shape: const WBSlabShape(
           borderRadius: BorderRadius.vertical(top: Radius.circular(20))),
@@ -565,7 +565,7 @@ extension _Widgets2 on _EnergieLiveChatScreenState {
       margin: const EdgeInsets.only(bottom: 8),
       decoration: WBBoxDecoration(
         world: WBWorld.energie,
-        color: const Color(0xFF2A2A3E),
+        color: const Color(0xFF302836),
         borderRadius: BorderRadius.circular(12),
         border: const Border(
           left: BorderSide(
@@ -733,7 +733,7 @@ extension _Widgets2 on _EnergieLiveChatScreenState {
         if (members.isEmpty) return const SizedBox.shrink();
         return Container(
           height: 52,
-          color: const Color(0xFF0A0618),
+          color: const Color(0xFF0C0A0D),
           child: ListView.builder(
             scrollDirection: Axis.horizontal,
             padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
@@ -809,7 +809,7 @@ extension _Widgets2 on _EnergieLiveChatScreenState {
       builder: (_, __) => Container(
         height: 46,
         decoration: BoxDecoration(
-          color: const Color(0xFF0D0820),
+          color: const Color(0xFF100D12),
           border: Border(
             bottom: BorderSide(
               color: const Color(0xFF9B51E0).withValues(alpha: 0.15),
@@ -868,7 +868,7 @@ extension _Widgets2 on _EnergieLiveChatScreenState {
                           const Color(0xFF7B1FA2).withValues(alpha: 0.6),
                         ])
                       : null,
-                  color: isSelected ? null : const Color(0xFF100B1E),
+                  color: isSelected ? null : const Color(0xFF100D12),
                   borderRadius: BorderRadius.circular(20),
                   border: Border.all(
                     color: isSelected
@@ -932,7 +932,7 @@ extension _Widgets2 on _EnergieLiveChatScreenState {
     if (_myMood.isEmpty) return const SizedBox.shrink();
     return Container(
       height: 28,
-      color: const Color(0xFF08041A),
+      color: const Color(0xFF0D0B0E),
       alignment: Alignment.centerLeft,
       padding: const EdgeInsets.symmetric(horizontal: 12),
       child: Row(

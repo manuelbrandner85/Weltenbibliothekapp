@@ -2,6 +2,7 @@
 //
 // Zugang ab Global-Level 10. Zeigt Bücher in 6 Kategorien.
 
+import 'package:weltenbibliothek/utils/wb_error_text.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:convert';
 import 'dart:math' as math;
@@ -63,7 +64,7 @@ class _SecretLibraryScreenState extends State<SecretLibraryScreen>
   @override
   Widget build(BuildContext context) {
     return WBScaffold(
-      backgroundColor: const Color(0xFF1A0F00),
+      backgroundColor: const Color(0xFF13100E),
       body: Stack(
         children: [
           // Candle Glow Animation
@@ -80,8 +81,8 @@ class _SecretLibraryScreenState extends State<SecretLibraryScreen>
                       colors: [
                         const Color(0xFFC9A84C)
                             .withValues(alpha: 0.10 + t * 0.04),
-                        const Color(0xFF1A0F00).withValues(alpha: 0.95),
-                        const Color(0xFF1A0F00),
+                        const Color(0xFF13100E).withValues(alpha: 0.95),
+                        const Color(0xFF13100E),
                       ],
                       stops: const [0.0, 0.55, 1.0],
                     ),
@@ -293,7 +294,7 @@ class _BookGridState extends State<_BookGrid>
       if (kDebugMode) debugPrint('⚠️ SecretLibrary fetch: $e');
       if (!mounted) return;
       setState(() {
-        _error = e.toString();
+        _error = wbErrorText(e);
         _loading = false;
       });
     }
@@ -321,7 +322,7 @@ class _BookGridState extends State<_BookGrid>
                 onPressed: _fetch,
                 style: ElevatedButton.styleFrom(
                   backgroundColor: const Color(0xFFC9A84C),
-                  foregroundColor: const Color(0xFF1A0F00),
+                  foregroundColor: const Color(0xFF13100E),
                 ),
                 child: const Text('Erneut versuchen'),
               ),
@@ -341,7 +342,7 @@ class _BookGridState extends State<_BookGrid>
     }
     return RefreshIndicator(
       color: const Color(0xFFC9A84C),
-      backgroundColor: const Color(0xFF2A1B05),
+      backgroundColor: const Color(0xFF211D19),
       onRefresh: _fetch,
       child: GridView.builder(
         padding: const EdgeInsets.all(14),
@@ -502,7 +503,7 @@ class _ShimmerGridState extends State<_ShimmerGrid>
           builder: (_, __) {
             return Container(
               decoration: WBBoxDecoration(
-                color: const Color(0xFF3A2410)
+                color: const Color(0xFF2E2823)
                     .withValues(alpha: 0.4 + _c.value * 0.25),
                 borderRadius: BorderRadius.circular(12),
                 border: Border.all(

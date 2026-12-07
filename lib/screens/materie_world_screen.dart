@@ -233,7 +233,7 @@ class _MaterieWorldScreenState extends ConsumerState<MaterieWorldScreen>
     HapticService.selectionClick();
     showModalBottomSheet<void>(
       context: context,
-      backgroundColor: const Color(0xFF0C0C14),
+      backgroundColor: const Color(0xFF0C0D0E),
       shape: const WBSlabShape(
         borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
       ),
@@ -327,8 +327,8 @@ class _CosmicBackground extends StatelessWidget {
                 begin: Alignment.topCenter,
                 end: Alignment.bottomCenter,
                 colors: [
-                  Color(0xFF0D0A1A),
-                  Color(0xFF050310),
+                  Color(0xFF0C0C0E),
+                  Color(0xFF070708),
                   Color(0xFF000004),
                 ],
               ),

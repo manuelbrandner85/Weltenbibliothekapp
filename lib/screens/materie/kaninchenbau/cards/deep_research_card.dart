@@ -117,7 +117,7 @@ class _DeepResearchCardState extends State<DeepResearchCard> {
           // Header
           Row(
             children: [
-              const Icon(Icons.travel_explore, color: _accent, size: 18),
+              const Icon(Icons.travel_explore, color: Color(0xFF9D7FD1), size: 18),
               const SizedBox(width: 8),
               const Text(
                 'TIEFEN-RECHERCHE',
@@ -336,7 +336,7 @@ class _DeepResearchCardState extends State<DeepResearchCard> {
                 ],
               ),
             ),
-            const Icon(Icons.open_in_new, color: _accent, size: 16),
+            const Icon(Icons.open_in_new, color: Color(0xFF9D7FD1), size: 16),
           ],
         ),
       ),
@@ -372,7 +372,7 @@ class _DeepResearchCardState extends State<DeepResearchCard> {
                   child: Text(
                     (m['domain'] ?? '?').toString(),
                     style: const TextStyle(
-                      color: _accent,
+                      color: Color(0xFF9D7FD1),
                       fontSize: 9,
                       fontWeight: FontWeight.w700,
                     ),

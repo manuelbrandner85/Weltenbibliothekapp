@@ -1,5 +1,6 @@
-// The "Kaninchenbau": a real shaft with a spiral stair and book walls the
-// visitor sinks into (tools/blender/shaft.py). The film loops seamlessly.
+// The "Kaninchenbau": a red burrow of rock and roots that pulls the visitor
+// in while secret files swirl past (tools/blender/burrow.py). The film loops
+// seamlessly.
 
 import 'package:flutter/material.dart';
 import 'package:weltenbibliothek/widgets/cinematic/wb_adaptive_backdrop.dart';
@@ -47,7 +48,7 @@ class KbHare extends StatelessWidget {
             colors: [
               Color(0xFFE2C48A),
               Color(0xFF7A5A2A),
-              Color(0xFF3D2B14),
+              Color(0xFF2B2E33),
               Color(0xFFB08A4C),
             ],
             stops: [0, 0.4, 0.7, 1],
@@ -67,7 +68,7 @@ class KbHare extends StatelessWidget {
             height: size,
             fit: BoxFit.cover,
             semanticLabel: 'Kaninchenbau',
-            fallback: const ColoredBox(color: Color(0xFF15110C)),
+            fallback: const ColoredBox(color: Color(0xFF111213)),
           ),
         ),
       );

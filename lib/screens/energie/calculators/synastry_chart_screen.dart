@@ -127,7 +127,7 @@ class _SynastryChartScreenState extends State<SynastryChartScreen> {
   Widget build(BuildContext context) {
     return WBScaffold(
       world: WBWorld.energie,
-      backgroundColor: const Color(0xFF06040F),
+      backgroundColor: const Color(0xFF070608),
       extendBodyBehindAppBar: true,
       appBar: const WBGlassAppBar(
         title: 'Synastrie',
@@ -218,7 +218,7 @@ class _SynastryChartScreenState extends State<SynastryChartScreen> {
             children: [
               Text(label.toUpperCase(),
                   style: TextStyle(
-                      color: _accent.withValues(alpha: 0.9),
+                      color: const Color(0xFF9B78FF).withValues(alpha: 0.9),
                       fontSize: 11,
                       fontWeight: FontWeight.w800,
                       letterSpacing: 2)),

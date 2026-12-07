@@ -35,7 +35,7 @@ Future<void> showGlobalAdminSearch(
   return showModalBottomSheet<void>(
     context: context,
     isScrollControlled: true,
-    backgroundColor: const Color(0xFF0E0E18),
+    backgroundColor: const Color(0xFF110F0D),
     shape: const WBSlabShape(
       borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
     ),
@@ -301,7 +301,7 @@ class _GlobalSearchSheetState extends State<_GlobalSearchSheet> {
                         )
                       : null),
               filled: true,
-              fillColor: const Color(0xFF14141F),
+              fillColor: const Color(0x66000000),
               border: WBInsetBorder(
                 borderRadius: BorderRadius.circular(14),
                 borderSide:

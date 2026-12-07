@@ -80,7 +80,7 @@ class _MyCrystalsScreenState extends State<MyCrystalsScreen> {
   Widget build(BuildContext context) {
     return WBScaffold(
       world: WBWorld.energie,
-      backgroundColor: const Color(0xFF06040F),
+      backgroundColor: const Color(0xFF070608),
       extendBodyBehindAppBar: true,
       appBar: WBGlassAppBar(
         title: 'Meine Kristalle',

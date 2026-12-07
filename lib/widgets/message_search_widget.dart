@@ -77,7 +77,7 @@ class _MessageSearchWidgetState extends State<MessageSearchWidget> {
   Widget build(BuildContext context) {
     return Container(
       decoration: BoxDecoration(
-        color: const Color(0xFF1A1A2E),
+        color: const Color(0xFF201B18),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withValues(alpha: 0.3),

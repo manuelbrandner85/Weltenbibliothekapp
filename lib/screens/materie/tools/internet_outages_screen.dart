@@ -14,7 +14,7 @@ import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
 // Laeuft ueber den Worker (CLOUDFLARE_RADAR_API_TOKEN als Secret).
 // ─────────────────────────────────────────────────────────────────────────────
 
-const _kSurface = Color(0xFF1A0808);
+const _kSurface = Color(0xFF0D0D0F);
 const _kAccent = Color(0xFF42A5F5);
 const _kText = Colors.white;
 const _kMuted = Color(0xFFB0A0A0);
@@ -103,7 +103,7 @@ class _InternetOutagesScreenState extends State<InternetOutagesScreen> {
   Widget build(BuildContext context) {
     return WBScaffold(
       world: WBWorld.materie,
-      backgroundColor: const Color(0xFF04080F),
+      backgroundColor: const Color(0xFF070808),
       appBar: WBGlassAppBar(
         world: WBWorld.materie,
         titleWidget: Row(children: const [

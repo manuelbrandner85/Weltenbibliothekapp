@@ -20,7 +20,7 @@ class ResearchPinAddSheet {
   }) async {
     final added = await showModalBottomSheet<bool>(
       context: context,
-      backgroundColor: const Color(0xFF0D0D1A),
+      backgroundColor: const Color(0xFF100E0C),
       isScrollControlled: true,
       shape: const WBSlabShape(
         borderRadius: BorderRadius.vertical(top: Radius.circular(20)),

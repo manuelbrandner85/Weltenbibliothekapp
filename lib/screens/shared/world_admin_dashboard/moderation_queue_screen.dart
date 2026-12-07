@@ -56,8 +56,9 @@ class _ModerationQueueScreenState extends State<_ModerationQueueScreen> {
   @override
   Widget build(BuildContext context) {
     return WBScaffold(
-      backgroundColor: const Color(0xFF050310),
+      backgroundColor: const Color(0xFF080706),
       appBar: AppBar(
+flexibleSpace: const WBAppBarWall(),
         backgroundColor: Colors.transparent,
         title: const Text('Moderation-Queue',
             style: TextStyle(color: Colors.white)),
@@ -115,7 +116,7 @@ class _ModerationQueueScreenState extends State<_ModerationQueueScreen> {
       margin: const EdgeInsets.only(bottom: 12),
       padding: const EdgeInsets.all(14),
       decoration: WBBoxDecoration(
-        color: const Color(0xFF12121E),
+        color: const Color(0xFF161311),
         borderRadius: BorderRadius.circular(14),
         border: Border.all(color: Colors.red.withValues(alpha: 0.3)),
       ),

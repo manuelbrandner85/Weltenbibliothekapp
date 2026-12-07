@@ -42,7 +42,7 @@ class ReleaseUpdateScreen extends StatefulWidget {
 
 class _ReleaseUpdateScreenState extends State<ReleaseUpdateScreen> {
   // Home-Dashboard-Farben
-  static const Color _bgDark = Color(0xFF04080F);
+  static const Color _bgDark = Color(0xFF090706);
 
   /// Theme-aware background. Light-Mode liefert helle `context.wb.bgVoid`,
   /// Dark-Mode behält den Original-Ton.
@@ -51,7 +51,7 @@ class _ReleaseUpdateScreenState extends State<ReleaseUpdateScreen> {
     return wb?.bgVoid ?? _bgDark;
   }
 
-  static const Color _card = Color(0xFF0A1020);
+  static const Color _card = Color(0xFF120F0E);
   static const Color _blue = Color(0xFF2979FF);
   static const Color _cyan = Color(0xFF00E5FF);
   static const Color _red = Color(0xFFE53935);
@@ -574,7 +574,7 @@ class _ReleaseUpdateScreenState extends State<ReleaseUpdateScreen> {
         children: [
           Row(
             children: [
-              const Icon(Icons.error_outline, color: _red, size: 22),
+              const Icon(Icons.error_outline, color: Color(0xFFEB6965), size: 22),
               const SizedBox(width: 10),
               const Expanded(
                 child: Text('Update fehlgeschlagen',

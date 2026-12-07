@@ -27,8 +27,8 @@ class DreamPatternAnalysisScreen extends StatefulWidget {
 
 class _DreamPatternAnalysisScreenState
     extends State<DreamPatternAnalysisScreen> {
-  static const _bg = Color(0xFF06040F);
-  static const _surface = Color(0xFF1A1530);
+  static const _bg = Color(0xFF070608);
+  static const _surface = Color(0xFF1B171F);
   static const _accent = Color(0xFF6F63B8);
   static const _accentLight = Color(0xFF7986CB);
 

@@ -218,7 +218,7 @@ class _GlobalSearchViewState extends State<_GlobalSearchView> {
             width: maxWidth,
             constraints: BoxConstraints(maxHeight: maxHeight),
             decoration: WBBoxDecoration(
-              color: const Color(0xFF0D0D1A),
+              color: const Color(0xFF100E0C),
               borderRadius: BorderRadius.circular(16),
               border: Border.all(
                 color: const Color(0xFFC9A84C).withValues(alpha: 0.35),

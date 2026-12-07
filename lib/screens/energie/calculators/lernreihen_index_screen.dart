@@ -25,8 +25,8 @@ class LernreihenIndexScreen extends StatefulWidget {
 }
 
 class _LernreihenIndexScreenState extends State<LernreihenIndexScreen> {
-  static const _bg = Color(0xFF06040F);
-  static const _surface = Color(0xFF100B1E);
+  static const _bg = Color(0xFF070608);
+  static const _surface = Color(0xFF100D12);
 
   final LearningModuleService _service = LearningModuleService.instance;
 
@@ -73,7 +73,7 @@ class _LernreihenIndexScreenState extends State<LernreihenIndexScreen> {
       backgroundColor: _bg,
       appBar: AppBar(
         flexibleSpace: const WBAppBarWall(world: WBWorld.energie),
-        backgroundColor: const Color(0xFF1A1530),
+        backgroundColor: const Color(0xFF1B171F),
         title: const Row(
           children: [
             Text('📚', style: TextStyle(fontSize: 22)),
@@ -138,7 +138,7 @@ class _LernreihenIndexScreenState extends State<LernreihenIndexScreen> {
       padding: const EdgeInsets.all(16),
       decoration: WBBoxDecoration(
         world: WBWorld.energie,
-        gradient: const LinearGradient(colors: [Color(0xFF1A1530), _surface]),
+        gradient: const LinearGradient(colors: [Color(0xFF1B171F), _surface]),
         borderRadius: BorderRadius.circular(14),
         border: Border.all(color: Colors.white.withValues(alpha: 0.1)),
       ),

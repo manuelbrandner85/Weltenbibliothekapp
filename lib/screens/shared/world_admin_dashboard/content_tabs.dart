@@ -57,7 +57,7 @@ class _ContentInsightsTabState extends State<_ContentInsightsTab>
     }
     return Column(children: [
       Container(
-        color: const Color(0xFF0D0D1A),
+        color: const Color(0xFF100E0C),
         child: TabBar(
           controller: _ctrl,
           isScrollable: true,
@@ -134,7 +134,7 @@ class _ArticleManagerTabState extends State<_ArticleManagerTab> {
     if (!mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(SnackBar(
       content: Text(msg),
-      backgroundColor: color ?? const Color(0xFF1A1A2E),
+      backgroundColor: color ?? const Color(0xFF201B18),
     ));
   }
 
@@ -186,7 +186,7 @@ class _ArticleManagerTabState extends State<_ArticleManagerTab> {
     final saved = await showDialog<bool>(
       context: context,
       builder: (ctx) => WBAlertDialog(
-        backgroundColor: const Color(0xFF12121E),
+        backgroundColor: const Color(0xFF161311),
         shape: WBSlabShape(borderRadius: BorderRadius.circular(20)),
         title: Row(children: [
           Icon(Icons.edit_rounded, color: widget.accent, size: 18),
@@ -261,7 +261,7 @@ class _ArticleManagerTabState extends State<_ArticleManagerTab> {
     await showModalBottomSheet<void>(
       context: context,
       isScrollControlled: true,
-      backgroundColor: const Color(0xFF12121E),
+      backgroundColor: const Color(0xFF161311),
       shape: const WBSlabShape(
           borderRadius: BorderRadius.vertical(top: Radius.circular(20))),
       builder: (_) => _ArticleWorkshopSheet(
@@ -282,7 +282,7 @@ class _ArticleManagerTabState extends State<_ArticleManagerTab> {
     return Column(children: [
       // B3: KI-Artikel-Werkstatt Button
       Container(
-        color: const Color(0xFF0D0D1A),
+        color: const Color(0xFF100E0C),
         padding: const EdgeInsets.fromLTRB(12, 10, 12, 4),
         child: SizedBox(
           width: double.infinity,
@@ -299,14 +299,14 @@ class _ArticleManagerTabState extends State<_ArticleManagerTab> {
       ),
       // Filter-Leiste
       Container(
-        color: const Color(0xFF0D0D1A),
+        color: const Color(0xFF100E0C),
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
         child: Row(children: [
           // World-Filter
           DropdownButtonHideUnderline(
             child: DropdownButton<String>(
               value: _worldFilter,
-              dropdownColor: const Color(0xFF1A1A2E),
+              dropdownColor: const Color(0xFF201B18),
               iconEnabledColor: Colors.white54,
               style: const TextStyle(color: Colors.white, fontSize: 11),
               isDense: true,
@@ -328,7 +328,7 @@ class _ArticleManagerTabState extends State<_ArticleManagerTab> {
           DropdownButtonHideUnderline(
             child: DropdownButton<String>(
               value: _statusFilter,
-              dropdownColor: const Color(0xFF1A1A2E),
+              dropdownColor: const Color(0xFF201B18),
               iconEnabledColor: Colors.white54,
               style: const TextStyle(color: Colors.white, fontSize: 11),
               isDense: true,
@@ -384,7 +384,7 @@ class _ArticleManagerTabState extends State<_ArticleManagerTab> {
                             return Container(
                               margin: const EdgeInsets.only(bottom: 8),
                               decoration: WBBoxDecoration(
-                                color: const Color(0xFF12121E),
+                                color: const Color(0xFF161311),
                                 borderRadius: BorderRadius.circular(12),
                                 border: Border.all(
                                     color:
@@ -607,7 +607,7 @@ class _ModuleEditorTabState extends State<_ModuleEditorTab> {
 
     await showModalBottomSheet(
       context: context,
-      backgroundColor: const Color(0xFF0A0A18),
+      backgroundColor: const Color(0xFF0D0B0A),
       isScrollControlled: true,
       shape: const WBSlabShape(
         borderRadius: BorderRadius.vertical(top: Radius.circular(22)),
@@ -882,7 +882,7 @@ class _ModuleEditorTabState extends State<_ModuleEditorTab> {
     return Column(children: [
       // Filter-Leiste
       Container(
-        color: const Color(0xFF0D0D1A),
+        color: const Color(0xFF100E0C),
         padding: const EdgeInsets.fromLTRB(12, 10, 12, 10),
         child: Column(children: [
           TextField(
@@ -988,7 +988,7 @@ class _ModuleEditorTabState extends State<_ModuleEditorTab> {
                             padding: const EdgeInsets.symmetric(
                                 horizontal: 12, vertical: 10),
                             decoration: WBBoxDecoration(
-                              color: const Color(0xFF12121E),
+                              color: const Color(0xFF161311),
                               borderRadius: BorderRadius.circular(10),
                               border: Border.all(color: Colors.white12),
                             ),
@@ -1095,7 +1095,7 @@ class _VideoManagerTabState extends State<_VideoManagerTab> {
     if (!mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(SnackBar(
       content: Text(msg),
-      backgroundColor: color ?? const Color(0xFF1A1A2E),
+      backgroundColor: color ?? const Color(0xFF201B18),
     ));
   }
 
@@ -1133,7 +1133,7 @@ class _VideoManagerTabState extends State<_VideoManagerTab> {
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (ctx) => WBAlertDialog(
-        backgroundColor: const Color(0xFF12121E),
+        backgroundColor: const Color(0xFF161311),
         title: const Text('Video loeschen?',
             style: TextStyle(color: Colors.white, fontSize: 15)),
         content: const Text('Das Video wird endgueltig entfernt.',
@@ -1193,7 +1193,7 @@ class _VideoManagerTabState extends State<_VideoManagerTab> {
       context: context,
       builder: (ctx) => StatefulBuilder(
         builder: (ctx, setLocal) => WBAlertDialog(
-          backgroundColor: const Color(0xFF12121E),
+          backgroundColor: const Color(0xFF161311),
           shape: WBSlabShape(borderRadius: BorderRadius.circular(18)),
           title: const Text('Video bearbeiten',
               style: TextStyle(color: Colors.white, fontSize: 16)),
@@ -1284,7 +1284,7 @@ class _VideoManagerTabState extends State<_VideoManagerTab> {
                       child: DropdownButton<String>(
                         value: moduleWorld,
                         isDense: true,
-                        dropdownColor: const Color(0xFF1A1A2E),
+                        dropdownColor: const Color(0xFF201B18),
                         style:
                             const TextStyle(color: Colors.white, fontSize: 12),
                         items: const [
@@ -1372,13 +1372,13 @@ class _VideoManagerTabState extends State<_VideoManagerTab> {
     return Column(children: [
       // Filter-Leiste
       Container(
-        color: const Color(0xFF0D0D1A),
+        color: const Color(0xFF100E0C),
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
         child: Row(children: [
           DropdownButtonHideUnderline(
             child: DropdownButton<String>(
               value: _worldFilter,
-              dropdownColor: const Color(0xFF1A1A2E),
+              dropdownColor: const Color(0xFF201B18),
               iconEnabledColor: Colors.white54,
               style: const TextStyle(color: Colors.white, fontSize: 11),
               isDense: true,
@@ -1399,7 +1399,7 @@ class _VideoManagerTabState extends State<_VideoManagerTab> {
           DropdownButtonHideUnderline(
             child: DropdownButton<String>(
               value: _statusFilter,
-              dropdownColor: const Color(0xFF1A1A2E),
+              dropdownColor: const Color(0xFF201B18),
               iconEnabledColor: Colors.white54,
               style: const TextStyle(color: Colors.white, fontSize: 11),
               isDense: true,
@@ -1463,7 +1463,7 @@ class _VideoManagerTabState extends State<_VideoManagerTab> {
                             return Container(
                               margin: const EdgeInsets.only(bottom: 8),
                               decoration: WBBoxDecoration(
-                                color: const Color(0xFF12121E),
+                                color: const Color(0xFF161311),
                                 borderRadius: BorderRadius.circular(12),
                                 border: Border.all(
                                     color:
@@ -1485,7 +1485,7 @@ class _VideoManagerTabState extends State<_VideoManagerTab> {
                                                 Container(
                                               width: 72,
                                               height: 48,
-                                              color: const Color(0xFF1A1A2E),
+                                              color: const Color(0xFF201B18),
                                               child: const Icon(
                                                   Icons.broken_image_rounded,
                                                   color: Colors.white24,
@@ -1495,7 +1495,7 @@ class _VideoManagerTabState extends State<_VideoManagerTab> {
                                         : Container(
                                             width: 72,
                                             height: 48,
-                                            color: const Color(0xFF1A1A2E),
+                                            color: const Color(0xFF201B18),
                                             child: const Icon(
                                                 Icons
                                                     .play_circle_outline_rounded,
@@ -1691,7 +1691,7 @@ class _VideoManagerTabState extends State<_VideoManagerTab> {
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (ctx) => WBAlertDialog(
-        backgroundColor: const Color(0xFF12121E),
+        backgroundColor: const Color(0xFF161311),
         title: Text(
             action == 'confirm'
                 ? 'Alle wartenden freigeben?'
@@ -1745,7 +1745,7 @@ class _VideoManagerTabState extends State<_VideoManagerTab> {
     await showModalBottomSheet<void>(
       context: context,
       isScrollControlled: true,
-      backgroundColor: const Color(0xFF12121E),
+      backgroundColor: const Color(0xFF161311),
       shape: const WBSlabShape(
           borderRadius: BorderRadius.vertical(top: Radius.circular(20))),
       builder: (_) => _VideoSuggestionsSheet(
@@ -1954,7 +1954,7 @@ class _AddVideoDialogState extends State<_AddVideoDialog> {
   @override
   Widget build(BuildContext context) {
     return WBAlertDialog(
-      backgroundColor: const Color(0xFF12121E),
+      backgroundColor: const Color(0xFF161311),
       shape: WBSlabShape(borderRadius: BorderRadius.circular(20)),
       title: Row(children: [
         Icon(Icons.add_circle_outline_rounded, color: widget.accent, size: 18),
@@ -2159,7 +2159,7 @@ class _AddVideoDialogState extends State<_AddVideoDialog> {
                   _selectedWorlds.remove(w);
                 }
               }),
-              backgroundColor: const Color(0xFF1A1A2E),
+              backgroundColor: const Color(0xFF201B18),
               selectedColor: widget.accent.withValues(alpha: 0.3),
               labelStyle: TextStyle(
                 color: isSelected ? widget.accentBright : Colors.white54,
@@ -2440,7 +2440,7 @@ class _ArticleWorkshopSheetState extends State<_ArticleWorkshopSheet> {
   void _snack(String m, {Color? c}) {
     if (!mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-        content: Text(m), backgroundColor: c ?? const Color(0xFF1A1A2E)));
+        content: Text(m), backgroundColor: c ?? const Color(0xFF201B18)));
   }
 
   void _applyArticle(Map<String, dynamic> a) {
@@ -2724,7 +2724,7 @@ class _VideoSuggestionsSheetState extends State<_VideoSuggestionsSheet> {
   void _snack(String m, {Color? c}) {
     if (!mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-        content: Text(m), backgroundColor: c ?? const Color(0xFF1A1A2E)));
+        content: Text(m), backgroundColor: c ?? const Color(0xFF201B18)));
   }
 
   Future<void> _add(Map<String, dynamic> v) async {

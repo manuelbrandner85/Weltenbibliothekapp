@@ -93,7 +93,7 @@ class _AccountRequestsSheetState extends State<_AccountRequestsSheet> {
       expand: false,
       builder: (ctx, scroll) => Container(
         decoration: const WBBoxDecoration(
-          color: Color(0xFF0B0817),
+          color: Color(0xFF0C0A09),
           borderRadius: BorderRadius.vertical(top: Radius.circular(22)),
         ),
         child: Column(
@@ -135,7 +135,7 @@ class _AccountRequestsSheetState extends State<_AccountRequestsSheet> {
         selected: _tab == idx,
         onSelected: (_) => setState(() => _tab = idx),
         selectedColor: widget.accent.withValues(alpha: 0.4),
-        backgroundColor: const Color(0xFF15111F),
+        backgroundColor: const Color(0xFF161311),
         labelStyle:
             TextStyle(color: _tab == idx ? Colors.white : Colors.white54),
       );
@@ -158,7 +158,7 @@ class _AccountRequestsSheetState extends State<_AccountRequestsSheet> {
           margin: const EdgeInsets.symmetric(vertical: 5),
           padding: const EdgeInsets.all(12),
           decoration: WBBoxDecoration(
-            color: const Color(0xFF12101C),
+            color: const Color(0xFF14110F),
             borderRadius: BorderRadius.circular(12),
             border: Border.all(color: Colors.white10),
           ),
@@ -246,7 +246,7 @@ class _AccountRequestsSheetState extends State<_AccountRequestsSheet> {
           margin: const EdgeInsets.symmetric(vertical: 5),
           padding: const EdgeInsets.all(12),
           decoration: WBBoxDecoration(
-            color: const Color(0xFF12101C),
+            color: const Color(0xFF14110F),
             borderRadius: BorderRadius.circular(12),
             border: Border.all(color: Colors.white10),
           ),

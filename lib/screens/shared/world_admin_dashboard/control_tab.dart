@@ -116,7 +116,7 @@ class _FeatureFlagsPanelState extends State<_FeatureFlagsPanel> {
         content: Text(enable
             ? '✅ ${flag['key']} aktiviert'
             : '🔴 ${flag['key']} deaktiviert'),
-        backgroundColor: const Color(0xFF1A1A2E),
+        backgroundColor: const Color(0xFF201B18),
       ));
       _load();
     } else {
@@ -135,7 +135,7 @@ class _FeatureFlagsPanelState extends State<_FeatureFlagsPanel> {
       context: context,
       builder: (ctx) => StatefulBuilder(
         builder: (ctx2, setDs) => WBAlertDialog(
-          backgroundColor: const Color(0xFF12121E),
+          backgroundColor: const Color(0xFF161311),
           shape: WBSlabShape(borderRadius: BorderRadius.circular(16)),
           title: const Text('Neues Feature-Flag',
               style: TextStyle(color: Colors.white)),
@@ -154,7 +154,7 @@ class _FeatureFlagsPanelState extends State<_FeatureFlagsPanel> {
             const SizedBox(height: 10),
             DropdownButtonFormField<String?>(
               value: selectedWorld,
-              dropdownColor: const Color(0xFF1A1A2E),
+              dropdownColor: const Color(0xFF201B18),
               decoration: _inputDeco('Welt (leer = global)'),
               items: const [
                 DropdownMenuItem(
@@ -386,7 +386,7 @@ class _AnnouncementsPanelState extends State<_AnnouncementsPanel> {
       context: context,
       builder: (ctx) => StatefulBuilder(
         builder: (ctx2, setDs) => WBAlertDialog(
-          backgroundColor: const Color(0xFF12121E),
+          backgroundColor: const Color(0xFF161311),
           shape: WBSlabShape(borderRadius: BorderRadius.circular(16)),
           title: const Text('Neue Ankuendigung',
               style: TextStyle(color: Colors.white, fontSize: 16)),
@@ -445,7 +445,7 @@ class _AnnouncementsPanelState extends State<_AnnouncementsPanel> {
               ]),
               DropdownButtonFormField<String?>(
                 value: world,
-                dropdownColor: const Color(0xFF1A1A2E),
+                dropdownColor: const Color(0xFF201B18),
                 decoration: _inputDeco('Welt (leer = alle)'),
                 items: const [
                   DropdownMenuItem(

@@ -36,8 +36,8 @@ const _sites = allUrsprungSites;
 class _UrsprungMapTabState extends State<UrsprungMapTab>
     with TickerProviderStateMixin {
   static const _cyan = Color(0xFF00D4AA);
-  static const _bg = Color(0xFF050510);
-  static const _surface = Color(0xFF080818);
+  static const _bg = Color(0xFF090705);
+  static const _surface = Color(0xFF0E0A08);
 
   final _mapController = MapController();
   _ResearchSite? _selected;

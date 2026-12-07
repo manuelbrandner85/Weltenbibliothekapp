@@ -33,7 +33,7 @@ class MantraPracticeScreen extends StatefulWidget {
 
 class _MantraPracticeScreenState extends State<MantraPracticeScreen>
     with TickerProviderStateMixin {
-  static const Color _bgDark = Color(0xFF0A0512);
+  static const Color _bgDark = Color(0xFF09070A);
 
   /// Theme-aware background. Light-Mode liefert helle `context.wb.bgVoid`,
   /// Dark-Mode behält den Original-Ton.
@@ -263,7 +263,7 @@ class _MantraPracticeScreenState extends State<MantraPracticeScreen>
                     colors: [
                       _primary.withValues(alpha: 0.18),
                       _accent.withValues(alpha: 0.08),
-                      const Color(0xFF050310),
+                      const Color(0xFF080609),
                     ],
                     stops: const [0.0, 0.45, 1.0],
                   ),
@@ -532,7 +532,7 @@ class _MantraPracticeScreenState extends State<MantraPracticeScreen>
                 children: [
                   Text('108-MALA-COUNTER',
                       style: TextStyle(
-                          color: _accent,
+                          color: wbReadable(_accent),
                           fontSize: 10,
                           letterSpacing: 2.5,
                           fontWeight: FontWeight.bold)),

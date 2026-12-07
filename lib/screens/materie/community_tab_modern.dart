@@ -46,9 +46,9 @@ class MateriePostsScreen extends StatelessWidget {
 }
 
 // ── Design palette (mirrors Materie Home Dashboard V7) ────────────────────
-const _mBg = Color(0xFF04080F);
-const _mCard = Color(0xFF0A1020);
-const _mCardB = Color(0xFF0D1528);
+const _mBg = Color(0xFF070808);
+const _mCard = Color(0xFF0F1011);
+const _mCardB = Color(0xFF131417);
 const _mBlue = Color(0xFF2979FF);
 const _mBlueL = Color(0xFF82B1FF);
 const _mCyan = Color(0xFF00E5FF);
@@ -71,10 +71,8 @@ class _MaterieCommunityTabModernState extends State<MaterieCommunityTabModern>
   // ── Hero-header animations (mirror home dashboard) ────────────────────
   late AnimationController _auraCtrl;
   late AnimationController _entryCtrl;
-  late AnimationController _orbitCtrl;
   late Animation<double> _entryAnim;
   final ScrollController _scrollCtrl = ScrollController();
-  double _scrollOffset = 0;
 
   // 🌐 ECHTE Community-Posts von Cloudflare API
   List<CommunityPost> _posts = [];
@@ -87,15 +85,9 @@ class _MaterieCommunityTabModernState extends State<MaterieCommunityTabModern>
           ..repeat(reverse: true);
     _entryCtrl = AnimationController(
         vsync: this, duration: const Duration(milliseconds: 900));
-    _orbitCtrl =
-        AnimationController(vsync: this, duration: const Duration(seconds: 12))
-          ..repeat();
     _entryAnim =
         CurvedAnimation(parent: _entryCtrl, curve: Curves.easeOutCubic);
     _entryCtrl.forward();
-    _scrollCtrl.addListener(() {
-      if (mounted) setState(() => _scrollOffset = _scrollCtrl.offset);
-    });
     _loadBookmarks();
     _loadData();
   }
@@ -135,7 +127,7 @@ class _MaterieCommunityTabModernState extends State<MaterieCommunityTabModern>
     final ok = await showDialog<bool>(
       context: context,
       builder: (ctx) => WBAlertDialog(
-        backgroundColor: const Color(0xFF12121E),
+        backgroundColor: const Color(0xFF121315),
         title:
             const Text('Beitrag melden', style: TextStyle(color: Colors.white)),
         content: StatefulBuilder(
@@ -168,7 +160,7 @@ class _MaterieCommunityTabModernState extends State<MaterieCommunityTabModern>
                   hintText: 'Optionale Notiz',
                   hintStyle: TextStyle(color: Colors.white38),
                   filled: true,
-                  fillColor: Color(0xFF1A1A2E),
+                  fillColor: const Color(0x66000000),
                   border: WBInsetBorder(),
                 ),
               ),
@@ -215,7 +207,6 @@ class _MaterieCommunityTabModernState extends State<MaterieCommunityTabModern>
   void dispose() {
     _auraCtrl.dispose();
     _entryCtrl.dispose();
-    _orbitCtrl.dispose();
     _scrollCtrl.dispose();
     super.dispose();
   }
@@ -678,28 +669,21 @@ class _MaterieCommunityTabModernState extends State<MaterieCommunityTabModern>
           height: 180,
           child: Stack(
             children: [
-              AnimatedBuilder(
-                animation: Listenable.merge([_orbitCtrl, _auraCtrl]),
-                builder: (_, __) => CustomPaint(
-                  painter: _CommunityAuraPainter(
-                    orbitProgress: _orbitCtrl.value,
-                    auraProgress: _auraCtrl.value,
-                    scrollOffset: _scrollOffset,
-                    color: _mBlue,
-                  ),
-                  child: const SizedBox.expand(),
-                ),
-              ),
-              Container(
-                decoration: WBBoxDecoration(
-                  world: WBWorld.materie,
+              // Shade behind the greeting; the photo of the world shows through.
+              const DecoratedBox(
+                decoration: BoxDecoration(
                   gradient: LinearGradient(
                     begin: Alignment.topCenter,
                     end: Alignment.bottomCenter,
-                    colors: [Colors.transparent, _mBg],
-                    stops: const [0.45, 1.0],
+                    colors: [
+                      Color(0xB3000000),
+                      Color(0x59000000),
+                      Color(0x00000000)
+                    ],
+                    stops: [0, 0.65, 1],
                   ),
                 ),
+                child: SizedBox.expand(),
               ),
               SafeArea(
                 bottom: false,
@@ -1317,75 +1301,3 @@ class _MaterieCommunityTabModernState extends State<MaterieCommunityTabModern>
   }
 }
 
-class _CommunityAuraPainter extends CustomPainter {
-  final double orbitProgress;
-  final double auraProgress;
-  final double scrollOffset;
-  final Color color;
-
-  _CommunityAuraPainter({
-    required this.orbitProgress,
-    required this.auraProgress,
-    required this.scrollOffset,
-    required this.color,
-  });
-
-  static final List<Offset> _stars = List.generate(28, (i) {
-    final rng = math.Random(i * 11 + 7);
-    return Offset(rng.nextDouble(), rng.nextDouble());
-  });
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final bgPaint = Paint()
-      ..shader = const LinearGradient(
-        begin: Alignment.topLeft,
-        end: Alignment.bottomRight,
-        colors: [Color(0xFF04080F), Color(0xFF06101C), Color(0xFF04080F)],
-      ).createShader(Rect.fromLTWH(0, 0, size.width, size.height));
-    canvas.drawRect(Rect.fromLTWH(0, 0, size.width, size.height), bgPaint);
-
-    final glow1 = Paint()
-      ..color = color.withValues(
-          alpha: 0.06 + math.sin(auraProgress * math.pi) * 0.04)
-      ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 70);
-    canvas.drawCircle(
-        Offset(size.width * 0.4, size.height * 0.3), size.width * 0.55, glow1);
-
-    final glow2 = Paint()
-      ..color =
-          const Color(0xFF82B1FF).withValues(alpha: 0.03 + auraProgress * 0.02)
-      ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 50);
-    canvas.drawCircle(
-        Offset(size.width * 0.75, size.height * 0.6), size.width * 0.3, glow2);
-
-    final particlePaint = Paint()..color = color.withValues(alpha: 0.25);
-    for (int p = 0; p < 3; p++) {
-      final angle = orbitProgress * math.pi * 2 + p * (math.pi * 2 / 3);
-      final radius = 26.0 + p * 12;
-      final cx = size.width * 0.75 + math.cos(angle) * radius;
-      final cy = size.height * 0.3 + math.sin(angle) * radius * 0.6;
-      canvas.drawCircle(
-          Offset(cx, cy - scrollOffset * 0.1), 2.0 + p * 0.5, particlePaint);
-    }
-
-    final starPaint = Paint();
-    for (var i = 0; i < _stars.length; i++) {
-      final s = _stars[i];
-      final twinkle = math.sin(auraProgress * math.pi * 2 + i * 0.9);
-      final alpha = (0.15 + twinkle * 0.12).clamp(0.03, 0.35);
-      starPaint.color = Colors.white.withValues(alpha: alpha);
-      canvas.drawCircle(
-        Offset(s.dx * size.width, s.dy * size.height - scrollOffset * 0.12),
-        1.0 + (i % 3) * 0.4,
-        starPaint,
-      );
-    }
-  }
-
-  @override
-  bool shouldRepaint(_CommunityAuraPainter old) =>
-      old.orbitProgress != orbitProgress ||
-      old.auraProgress != auraProgress ||
-      old.scrollOffset != scrollOffset;
-}

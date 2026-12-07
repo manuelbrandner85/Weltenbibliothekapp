@@ -3,6 +3,8 @@
 // Persistenz ueber investigation_boards (JSONB items + connections).
 
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
+import 'package:weltenbibliothek/widgets/wb/wb_photo_tile.dart';
+import 'package:weltenbibliothek/widgets/wb/wb_remote_picture.dart';
 import 'dart:async';
 import 'dart:ui' as ui;
 
@@ -19,8 +21,8 @@ import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
 
 const _accent = Color(0xFFE53935);
 const _bg = Color(0xFF0A0A0A);
-const _surface = Color(0xFF1A0000);
-const _canvas = Color(0xFF0D0505);
+const _surface = Color(0xFF0B0C0D);
+const _canvas = Color(0xFF070708);
 
 enum _ItemKind { person, organisation, event, location, document, note }
 
@@ -368,7 +370,7 @@ class _InvestigationBoardScreenState extends State<InvestigationBoardScreen> {
                 ),
                 const Text('Element bearbeiten',
                     style: TextStyle(
-                        color: _accent,
+                        color: const Color(0xFFEB6965),
                         fontSize: 16,
                         fontWeight: FontWeight.bold)),
                 const SizedBox(height: 12),
@@ -524,7 +526,7 @@ class _InvestigationBoardScreenState extends State<InvestigationBoardScreen> {
       context: context,
       builder: (ctx) => WBAlertDialog(
         backgroundColor: _surface,
-        title: const Text('Investigation', style: TextStyle(color: _accent)),
+        title: const Text('Investigation', style: TextStyle(color: const Color(0xFFEB6965))),
         content: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
@@ -551,7 +553,7 @@ class _InvestigationBoardScreenState extends State<InvestigationBoardScreen> {
           ),
           TextButton(
             onPressed: () => Navigator.pop(ctx, true),
-            child: const Text('OK', style: TextStyle(color: _accent)),
+            child: const Text('OK', style: TextStyle(color: const Color(0xFFEB6965))),
           ),
         ],
       ),
@@ -626,7 +628,7 @@ class _InvestigationBoardScreenState extends State<InvestigationBoardScreen> {
                     height: 18,
                     child: CircularProgressIndicator(
                         color: _accent, strokeWidth: 2))
-                : const Icon(Icons.save, color: _accent),
+                : const Icon(Icons.save, color: Color(0xFFEB6965)),
             tooltip: 'Speichern',
             onPressed: _saving ? null : _save,
           ),
@@ -706,23 +708,7 @@ class _InvestigationBoardScreenState extends State<InvestigationBoardScreen> {
           height: _canvasSize,
           child: Stack(
             children: [
-              // Background grid pattern.
-              Positioned.fill(
-                child: CustomPaint(
-                  painter: _GridPainter(),
-                ),
-              ),
-              // Connection lines layer.
-              Positioned.fill(
-                child: IgnorePointer(
-                  child: CustomPaint(
-                    painter: _ConnectionsPainter(
-                      items: _items,
-                      connections: _connections,
-                    ),
-                  ),
-                ),
-              ),
+              const Positioned.fill(child: _CorkBoard()),
               // Item layer.
               ..._items.map((item) {
                 return _BoardItemWidget(
@@ -735,6 +721,17 @@ class _InvestigationBoardScreenState extends State<InvestigationBoardScreen> {
                   onDrag: (delta) => _moveItem(item.id, delta),
                 );
               }),
+              // Thread over the notes, tied to the pins.
+              Positioned.fill(
+                child: IgnorePointer(
+                  child: CustomPaint(
+                    painter: _ConnectionsPainter(
+                      items: _items,
+                      connections: _connections,
+                    ),
+                  ),
+                ),
+              ),
             ],
           ),
         ),
@@ -776,80 +773,141 @@ class _BoardItemWidget extends StatelessWidget {
         onTap: onTap,
         onDoubleTap: onDoubleTap,
         onPanUpdate: (d) => onDrag(d.delta),
-        child: Container(
-          decoration: WBBoxDecoration(
-            world: WBWorld.materie,
-            color: _surface,
-            borderRadius: BorderRadius.circular(10),
-            border: Border.all(
-              color: connectSource
-                  ? Colors.amber
-                  : selected
-                      ? color
-                      : color.withValues(alpha: 0.45),
-              width: connectSource ? 2.4 : (selected ? 2 : 1.2),
-            ),
-            boxShadow: [
-              BoxShadow(
-                color: color.withValues(alpha: selected ? 0.35 : 0.18),
-                blurRadius: selected ? 10 : 6,
-                spreadRadius: selected ? 1 : 0,
-              ),
-            ],
-          ),
-          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
-          child: Row(
-            children: [
-              Icon(item.kind.icon, color: color, size: 18),
-              const SizedBox(width: 6),
-              Expanded(
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  crossAxisAlignment: CrossAxisAlignment.start,
+        child: Stack(
+          clipBehavior: Clip.none,
+          alignment: Alignment.topCenter,
+          children: [
+            Positioned.fill(
+              child: Container(
+                decoration: BoxDecoration(
+                  gradient: const LinearGradient(
+                    begin: Alignment.topLeft,
+                    end: Alignment.bottomRight,
+                    colors: [Color(0xFFE6DCC4), Color(0xFFCDBF9F)],
+                  ),
+                  borderRadius: BorderRadius.circular(2),
+                  border: connectSource || selected
+                      ? Border.all(
+                          color: connectSource
+                              ? const Color(0xFFB8860B)
+                              : const Color(0xFF8E1B16),
+                          width: 2,
+                        )
+                      : null,
+                  boxShadow: const [
+                    BoxShadow(
+                      color: Color(0x99000000),
+                      blurRadius: 6,
+                      offset: Offset(2, 4),
+                    ),
+                  ],
+                ),
+                padding: const EdgeInsets.fromLTRB(8, 14, 8, 4),
+                child: Row(
                   children: [
-                    Text(item.title,
-                        style: const TextStyle(
-                            color: Colors.white,
-                            fontSize: 11,
-                            fontWeight: FontWeight.bold),
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis),
-                    Text(item.note ?? item.kind.label,
-                        style: TextStyle(
-                            color: Colors.white.withValues(alpha: 0.55),
-                            fontSize: 9),
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis),
+                    Icon(item.kind.icon,
+                        color: Color.lerp(color, Colors.black, 0.5), size: 18),
+                    const SizedBox(width: 6),
+                    Expanded(
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(item.title,
+                              style: const TextStyle(
+                                  color: Color(0xFF18191C),
+                                  fontSize: 11,
+                                  fontWeight: FontWeight.bold),
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis),
+                          Text(item.note ?? item.kind.label,
+                              style: const TextStyle(
+                                  color: Color(0xFF4A3F2E), fontSize: 9),
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis),
+                        ],
+                      ),
+                    ),
                   ],
                 ),
               ),
-            ],
-          ),
+            ),
+            Positioned(top: 2, child: _Pin(color)),
+          ],
         ),
       ),
     );
   }
 }
 
-class _GridPainter extends CustomPainter {
-  @override
-  void paint(Canvas canvas, Size size) {
-    final bg = Paint()..color = _canvas;
-    canvas.drawRect(Offset.zero & size, bg);
-    final p = Paint()
-      ..color = _accent.withValues(alpha: 0.05)
-      ..strokeWidth = 1;
-    const step = 40.0;
-    for (double x = 0; x < size.width; x += step) {
-      canvas.drawLine(Offset(x, 0), Offset(x, size.height), p);
-    }
-    for (double y = 0; y < size.height; y += step) {
-      canvas.drawLine(Offset(0, y), Offset(size.width, y), p);
-    }
-  }
+/// Head of a drawing pin, lit from the upper left.
+class _Pin extends StatelessWidget {
+  const _Pin(this.color);
+
+  final Color color;
+
+  /// Pin relative to the middle of its note.
+  static const offset = Offset(0, -24);
 
   @override
-  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
+  Widget build(BuildContext context) => Container(
+        width: 12,
+        height: 12,
+        decoration: BoxDecoration(
+          shape: BoxShape.circle,
+          gradient: RadialGradient(
+            center: const Alignment(-0.4, -0.5),
+            radius: 0.9,
+            colors: [
+              Color.lerp(color, Colors.white, 0.6)!,
+              Color.lerp(color, Colors.black, 0.15)!,
+              Color.lerp(color, Colors.black, 0.6)!,
+            ],
+            stops: const [0, 0.4, 1],
+          ),
+          boxShadow: const [
+            BoxShadow(
+              color: Color(0xB3000000),
+              blurRadius: 3,
+              offset: Offset(2, 3),
+            ),
+          ],
+        ),
+      );
+}
+
+/// The cork sheet, laid out in mirrored tiles so that no seam shows.
+class _CorkBoard extends StatelessWidget {
+  const _CorkBoard();
+
+  static const _tile = 500.0;
+
+  @override
+  Widget build(BuildContext context) {
+    const n = 8; // _canvasSize / _tile
+    return Stack(
+      children: [
+        for (var y = 0; y < n; y++)
+          for (var x = 0; x < n; x++)
+            Positioned(
+              left: x * _tile,
+              top: y * _tile,
+              child: Transform.flip(
+                flipX: x.isOdd,
+                flipY: y.isOdd,
+                child: WBRemotePicture(
+                  wbToolPhoto('board_cork'),
+                  // A little overlap against hairlines when zooming.
+                  width: _tile + 1,
+                  height: _tile + 1,
+                  fit: BoxFit.cover,
+                  fallback: const ColoredBox(color: Color(0xFF4A3826)),
+                ),
+              ),
+            ),
+      ],
+    );
+  }
 }
 
 class _ConnectionsPainter extends CustomPainter {
@@ -861,9 +919,13 @@ class _ConnectionsPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     final paint = Paint()
-      ..color = _accent.withValues(alpha: 0.6)
-      ..strokeWidth = 1.6
+      ..color = const Color(0xFFA3201B)
+      ..strokeWidth = 2
       ..style = PaintingStyle.stroke;
+    final shadow = Paint()
+      ..color = const Color(0x80000000)
+      ..strokeWidth = 2.4
+      ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 1.5);
     for (final c in connections) {
       final from = items.firstWhere(
         (i) => i.id == c.fromId,
@@ -884,19 +946,23 @@ class _ConnectionsPainter extends CustomPainter {
         ),
       );
       if (from.id.isEmpty || to.id.isEmpty) continue;
-      canvas.drawLine(from.position, to.position, paint);
+      final a = from.position + _Pin.offset;
+      final b = to.position + _Pin.offset;
+      canvas.drawLine(
+          a + const Offset(2, 4), b + const Offset(2, 4), shadow);
+      canvas.drawLine(a, b, paint);
       // Arrow head
-      _drawArrowHead(canvas, from.position, to.position, paint);
+      _drawArrowHead(canvas, a, b, paint);
       if (c.label != null && c.label!.isNotEmpty) {
-        final mid = (from.position + to.position) / 2;
+        final mid = (a + b) / 2;
         final tp = TextPainter(
           text: TextSpan(
             text: c.label,
-            style: TextStyle(
-              color: _accent.withValues(alpha: 0.85),
+            style: const TextStyle(
+              color: Color(0xFF18191C),
               fontSize: 10,
               fontWeight: FontWeight.bold,
-              backgroundColor: _canvas.withValues(alpha: 0.8),
+              backgroundColor: Color(0xFFE6DCC4),
             ),
           ),
           textDirection: TextDirection.ltr,
@@ -922,7 +988,7 @@ class _ConnectionsPainter extends CustomPainter {
         Offset(unit.dx * arrowSize + unit.dy * arrowSize / 2,
             unit.dy * arrowSize - unit.dx * arrowSize / 2);
     final fill = Paint()
-      ..color = _accent.withValues(alpha: 0.7)
+      ..color = const Color(0xFFA3201B)
       ..style = PaintingStyle.fill;
     final path = Path()
       ..moveTo(tip.dx, tip.dy)

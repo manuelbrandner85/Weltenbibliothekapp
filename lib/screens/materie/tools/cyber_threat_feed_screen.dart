@@ -13,7 +13,7 @@ import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
 // (abuse.ch Feodo Tracker). Beide Quellen kostenlos, ohne API-Key.
 // ─────────────────────────────────────────────────────────────────────────────
 
-const _kSurface = Color(0xFF1A0808);
+const _kSurface = Color(0xFF0D0D0F);
 const _kAccent = Color(0xFFE53935);
 const _kText = Colors.white;
 const _kMuted = Color(0xFFB0A0A0);
@@ -95,18 +95,18 @@ class _CyberThreatFeedScreenState extends State<CyberThreatFeedScreen> {
   Widget build(BuildContext context) {
     return WBScaffold(
       world: WBWorld.materie,
-      backgroundColor: const Color(0xFF04080F),
+      backgroundColor: const Color(0xFF070808),
       appBar: WBGlassAppBar(
         world: WBWorld.materie,
         titleWidget: Row(children: const [
-          Icon(Icons.gpp_maybe_rounded, color: _kAccent, size: 22),
+          Icon(Icons.gpp_maybe_rounded, color: const Color(0xFFEB6965), size: 22),
           SizedBox(width: 8),
           Text('Cyber-Bedrohungen',
               style: TextStyle(color: _kText, fontWeight: FontWeight.bold)),
         ]),
         actions: [
           IconButton(
-            icon: const Icon(Icons.refresh_rounded, color: _kAccent),
+            icon: const Icon(Icons.refresh_rounded, color: Color(0xFFEB6965)),
             tooltip: 'Aktualisieren',
             onPressed: _loading ? null : _load,
           ),
@@ -230,7 +230,7 @@ class _CyberThreatFeedScreenState extends State<CyberThreatFeedScreen> {
             ),
             child: Text(group,
                 style: const TextStyle(
-                    color: _kAccent,
+                    color: Color(0xFFEB6965),
                     fontSize: 11,
                     fontWeight: FontWeight.bold)),
           ),
@@ -259,7 +259,7 @@ class _CyberThreatFeedScreenState extends State<CyberThreatFeedScreen> {
     return _card(
         Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
       Row(children: [
-        const Icon(Icons.dns_rounded, color: _kAccent, size: 16),
+        const Icon(Icons.dns_rounded, color: Color(0xFFEB6965), size: 16),
         const SizedBox(width: 8),
         Expanded(
           child: Text(port.isEmpty ? ip : '$ip:$port',

@@ -15,8 +15,8 @@ import '../../../utils/osint_result_share.dart';
 // Tonalität (positiv/negativ). Quelle: GDELT 2.0 Doc API, kostenlos ohne Key.
 // ─────────────────────────────────────────────────────────────────────────────
 
-const _kBg = Color(0xFF0D0000);
-const _kSurface = Color(0xFF1A0808);
+const _kBg = Color(0xFF050606);
+const _kSurface = Color(0xFF0D0D0F);
 const _kAccent = Color(0xFFFF7043);
 const _kText = Colors.white;
 const _kMuted = Color(0xFFB0A0A0);
@@ -178,7 +178,7 @@ class _GdeltToneScreenState extends State<GdeltToneScreen> {
   Widget build(BuildContext context) {
     return WBScaffold(
       world: WBWorld.materie,
-      backgroundColor: const Color(0xFF04080F),
+      backgroundColor: const Color(0xFF070808),
       appBar: WBGlassAppBar(
         world: WBWorld.materie,
         titleWidget: Row(children: const [
@@ -214,7 +214,7 @@ class _GdeltToneScreenState extends State<GdeltToneScreen> {
                 prefixIcon:
                     const Icon(Icons.search_rounded, color: _kMuted, size: 18),
                 filled: true,
-                fillColor: _kBg,
+                fillColor: const Color(0x66000000),
                 border: WBInsetBorder(
                     borderRadius: BorderRadius.circular(8),
                     borderSide: const BorderSide(color: _kBorder)),

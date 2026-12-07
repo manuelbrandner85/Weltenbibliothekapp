@@ -7,6 +7,7 @@
 // Optional: Transit-Overlay (heutige Planetenpositionen als zweiter Ring).
 // Eingabe: Datum/Zeit/Ort. Math via NatalAstrology Service (existiert).
 
+import 'package:weltenbibliothek/widgets/wb/wb_remote_picture.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:math' as math;
 import 'dart:ui';
@@ -33,7 +34,7 @@ class BirthChart360Screen extends StatefulWidget {
 
 class _BirthChart360ScreenState extends State<BirthChart360Screen>
     with TickerProviderStateMixin {
-  static const Color _bgDark = Color(0xFF030212);
+  static const Color _bgDark = Color(0xFF09070A);
 
   /// Theme-aware background. Light-Mode liefert helle `context.wb.bgVoid`,
   /// Dark-Mode behält den Original-Ton.
@@ -42,7 +43,6 @@ class _BirthChart360ScreenState extends State<BirthChart360Screen>
     return wb?.bgVoid ?? _bgDark;
   }
 
-  static const Color _primary = Color(0xFF1A237E);
   static const Color _accent = Color(0xFF7E57C2);
   static const Color _gold = Color(0xFFFFD54F);
 
@@ -57,16 +57,12 @@ class _BirthChart360ScreenState extends State<BirthChart360Screen>
   bool _showTransits = false;
 
   late final AnimationController _wheelCtrl;
-  late final AnimationController _ambientCtrl;
 
   @override
   void initState() {
     super.initState();
     _wheelCtrl = AnimationController(
         vsync: this, duration: const Duration(milliseconds: 2000));
-    _ambientCtrl =
-        AnimationController(vsync: this, duration: const Duration(seconds: 11))
-          ..repeat();
     _prefillFromProfile();
   }
 
@@ -98,7 +94,6 @@ class _BirthChart360ScreenState extends State<BirthChart360Screen>
   @override
   void dispose() {
     _wheelCtrl.dispose();
-    _ambientCtrl.dispose();
     super.dispose();
   }
 
@@ -305,15 +300,6 @@ class _BirthChart360ScreenState extends State<BirthChart360Screen>
               ),
             ),
           ),
-          IgnorePointer(
-            child: AnimatedBuilder(
-              animation: _ambientCtrl,
-              builder: (_, __) => CustomPaint(
-                painter: _ChartOrbsPainter(_ambientCtrl.value),
-                size: Size.infinite,
-              ),
-            ),
-          ),
           const IgnorePointer(
               child: WBAmbientParticles(world: WBWorld.energie, count: 50)),
           SafeArea(
@@ -433,7 +419,7 @@ class _BirthChart360ScreenState extends State<BirthChart360Screen>
       padding: const EdgeInsets.symmetric(vertical: 60),
       child: Column(children: [
         Icon(Icons.brightness_2_rounded,
-            color: _accent.withValues(alpha: 0.4), size: 80),
+            color: const Color(0xFF9D7FD1).withValues(alpha: 0.4), size: 80),
         const SizedBox(height: 16),
         const Text('Wähle dein Geburtsdatum und tippe Berechnen',
             style: TextStyle(color: Colors.white70, fontSize: 14),
@@ -452,35 +438,50 @@ class _BirthChart360ScreenState extends State<BirthChart360Screen>
   Widget _chartWheel() {
     return AspectRatio(
       aspectRatio: 1,
-      child: AnimatedBuilder(
-        animation: _wheelCtrl,
-        builder: (_, __) => Container(
-          padding: const EdgeInsets.all(8),
-          decoration: WBBoxDecoration(
-            world: WBWorld.energie,
-            borderRadius: BorderRadius.circular(20),
-            gradient: RadialGradient(colors: [
-              _primary.withValues(alpha: 0.15),
-              Colors.black.withValues(alpha: 0.3),
-            ]),
-            border: Border.all(color: _accent.withValues(alpha: 0.3)),
-            boxShadow: [
-              BoxShadow(
-                  color: _accent.withValues(alpha: 0.2),
-                  blurRadius: 30,
-                  spreadRadius: 2),
-            ],
-          ),
-          child: CustomPaint(
-            painter: _ZodiacWheelPainter(
-              chart: _chart!,
-              transit: _showTransits ? _transit : null,
-              reveal: _wheelCtrl.value,
-              accent: _accent,
-              gold: _gold,
-              primary: _primary,
+      child: DecoratedBox(
+        decoration: const BoxDecoration(
+          shape: BoxShape.circle,
+          boxShadow: [
+            BoxShadow(
+              color: Color(0xCC000000),
+              blurRadius: 22,
+              offset: Offset(4, 10),
             ),
-            child: const SizedBox.expand(),
+          ],
+        ),
+        child: LayoutBuilder(
+          builder: (_, box) => Stack(
+            fit: StackFit.expand,
+            children: [
+              WBRemotePicture(
+                'assets/images/spirit/scene_brass.webp',
+                width: box.maxWidth,
+                height: box.maxHeight,
+                fallback: const DecoratedBox(
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    color: Color(0xFF5E5238),
+                  ),
+                ),
+              ),
+              Padding(
+                // Inside the raised rim of the disc.
+                padding: EdgeInsets.all(box.maxWidth * 0.035),
+                child: AnimatedBuilder(
+                  animation: _wheelCtrl,
+                  builder: (_, __) => CustomPaint(
+                    painter: _ZodiacWheelPainter(
+                      chart: _chart!,
+                      transit: _showTransits ? _transit : null,
+                      reveal: _wheelCtrl.value,
+                      accent: _accent,
+                      gold: _gold,
+                    ),
+                    child: const SizedBox.expand(),
+                  ),
+                ),
+              ),
+            ],
           ),
         ),
       ),
@@ -674,7 +675,7 @@ class _BirthChart360ScreenState extends State<BirthChart360Screen>
                             fontWeight: FontWeight.w600)),
                   ),
                   Text(_signGlyph(pos.sign),
-                      style: const TextStyle(color: _accent, fontSize: 14)),
+                      style: const TextStyle(color: Color(0xFF9D7FD1), fontSize: 14)),
                   const SizedBox(width: 6),
                   Text(_signName(pos.sign),
                       style:
@@ -713,7 +714,6 @@ class _ZodiacWheelPainter extends CustomPainter {
   final double reveal; // 0..1 Animation
   final Color accent;
   final Color gold;
-  final Color primary;
 
   _ZodiacWheelPainter({
     required this.chart,
@@ -721,8 +721,10 @@ class _ZodiacWheelPainter extends CustomPainter {
     required this.reveal,
     required this.accent,
     required this.gold,
-    required this.primary,
   });
+
+  /// Engraved lines.
+  static const _ink = Color(0xFF141016);
 
   static const _signColors = [
     Color(0xFFE53935),
@@ -783,7 +785,7 @@ class _ZodiacWheelPainter extends CustomPainter {
       const sweep = math.pi / 6;
       final paint = Paint()
         ..style = PaintingStyle.fill
-        ..color = _signColors[i].withValues(alpha: 0.18 * reveal);
+        ..color = _signColors[i].withValues(alpha: 0.10 * reveal);
       canvas.drawArc(Rect.fromCircle(center: center, radius: outerR),
           startAngle, sweep, true, paint);
       // Trennlinie
@@ -793,8 +795,8 @@ class _ZodiacWheelPainter extends CustomPainter {
           center,
           lineEnd,
           Paint()
-            ..color = Colors.white.withValues(alpha: 0.15)
-            ..strokeWidth = 0.5);
+            ..color = _ink.withValues(alpha: 0.75)
+            ..strokeWidth = 1.1);
       // Zeichen-Glyph
       final glyphAngle = startAngle + sweep / 2;
       final glyphPos =
@@ -803,10 +805,13 @@ class _ZodiacWheelPainter extends CustomPainter {
         text: TextSpan(
             text: _zodiacGlyphs[i],
             style: TextStyle(
-                color: Colors.white.withValues(alpha: 0.9 * reveal),
-                fontSize: maxR * 0.08,
+                color: _ink.withValues(alpha: reveal),
+                fontSize: maxR * 0.1,
                 fontWeight: FontWeight.bold,
-                shadows: [Shadow(color: _signColors[i], blurRadius: 6)])),
+                // Lit lower edge of the engraving.
+                shadows: const [
+                  Shadow(color: Color(0x80FFE9B8), offset: Offset(0.8, 0.8)),
+                ])),
         textDirection: TextDirection.ltr,
       )..layout();
       tp.paint(canvas, glyphPos - Offset(tp.width / 2, tp.height / 2));
@@ -814,7 +819,7 @@ class _ZodiacWheelPainter extends CustomPainter {
 
     // 2. Inner-Kreis (Erde)
     canvas.drawCircle(
-        center, innerR, Paint()..color = Colors.black.withValues(alpha: 0.6));
+        center, innerR, Paint()..color = const Color(0xD914110C));
     canvas.drawCircle(
         center,
         innerR,
@@ -836,7 +841,7 @@ class _ZodiacWheelPainter extends CustomPainter {
           p2,
           Paint()
             ..color =
-                Colors.white.withValues(alpha: isMajor ? 0.5 : 0.2 * reveal)
+                _ink.withValues(alpha: isMajor ? 0.9 : 0.6 * reveal)
             ..strokeWidth = isMajor ? 1 : 0.5);
     }
 
@@ -889,7 +894,7 @@ class _ZodiacWheelPainter extends CustomPainter {
       final pPos = center + Offset(math.cos(angle), math.sin(angle)) * planetR;
       // Hintergrund-Disk
       canvas.drawCircle(
-          pPos, 14, Paint()..color = primary.withValues(alpha: 0.7 * reveal));
+          pPos, 14, Paint()..color = const Color(0xFF1C1720).withValues(alpha: reveal));
       canvas.drawCircle(
           pPos,
           14,
@@ -978,39 +983,4 @@ class _ZodiacWheelPainter extends CustomPainter {
 }
 
 // ── PAINTER: Chart-Orbs ──────────────────────────────────────────────────────
-class _ChartOrbsPainter extends CustomPainter {
-  final double t;
-  _ChartOrbsPainter(this.t);
 
-  @override
-  void paint(Canvas canvas, Size size) {
-    _draw(
-        canvas,
-        Offset(size.width * 0.15,
-            size.height * (0.25 + math.sin(t * 2 * math.pi) * 0.05)),
-        120,
-        const Color(0xFF1A237E));
-    _draw(
-        canvas,
-        Offset(size.width * 0.85,
-            size.height * (0.7 + math.cos(t * 2 * math.pi) * 0.04)),
-        100,
-        const Color(0xFF7E57C2));
-    _draw(
-        canvas,
-        Offset(size.width * 0.5,
-            size.height * (0.95 + math.sin(t * math.pi) * 0.03)),
-        80,
-        const Color(0xFFFFD54F));
-  }
-
-  void _draw(Canvas canvas, Offset c, double r, Color color) {
-    final p = Paint()
-      ..color = color.withValues(alpha: 0.10)
-      ..maskFilter = MaskFilter.blur(BlurStyle.normal, r * 0.5);
-    canvas.drawCircle(c, r, p);
-  }
-
-  @override
-  bool shouldRepaint(_ChartOrbsPainter old) => old.t != t;
-}

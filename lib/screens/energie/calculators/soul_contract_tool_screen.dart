@@ -16,7 +16,7 @@ import '../../../widgets/wb_empty_text.dart';
 const _kGold = Color(0xFFFFD54F);
 const _kGoldDeep = Color(0xFFFFB300);
 const _kLila = Color(0xFF9C27B0);
-const _kDarkBg = Color(0xFF06040F);
+const _kDarkBg = Color(0xFF070608);
 
 final _db = Supabase.instance.client;
 
@@ -53,7 +53,7 @@ class _SoulContractToolScreenState extends State<SoulContractToolScreen>
   Widget build(BuildContext context) {
     return WBScaffold(
       world: WBWorld.energie,
-      backgroundColor: const Color(0xFF06040F),
+      backgroundColor: const Color(0xFF070608),
       appBar: AppBar(
         flexibleSpace: const WBAppBarWall(world: WBWorld.energie),
         backgroundColor: Colors.white.withValues(alpha: 0.05),
@@ -148,7 +148,7 @@ class _NewContractTabState extends State<_NewContractTab> {
           colorScheme: ColorScheme.dark(
             primary: _kGold,
             onPrimary: Colors.black,
-            surface: const Color(0xFF0D0A1A),
+            surface: const Color(0xFF0E0B0F),
             onSurface: Colors.white,
           ),
         ),
@@ -200,7 +200,7 @@ class _NewContractTabState extends State<_NewContractTab> {
                   colors: [
                     _kGold.withValues(alpha: 0.12),
                     _kLila.withValues(alpha: 0.07),
-                    const Color(0xFF06040F),
+                    const Color(0xFF070608),
                   ],
                 ),
                 borderRadius: BorderRadius.circular(16),
@@ -381,7 +381,7 @@ class _NewContractTabState extends State<_NewContractTab> {
         builder: (sheetCtx2, setSheet) => Container(
           decoration: WBBoxDecoration(
             world: WBWorld.energie,
-            color: const Color(0xFF0D0A1A),
+            color: const Color(0xFF0E0B0F),
             borderRadius: const BorderRadius.vertical(top: Radius.circular(20)),
             border: Border.all(color: _kGold.withValues(alpha: 0.3), width: 1),
           ),
@@ -549,7 +549,7 @@ class _ResultPreview extends StatelessWidget {
           colors: [
             _kGold.withValues(alpha: 0.12),
             _kLila.withValues(alpha: 0.06),
-            const Color(0xFF06040F),
+            const Color(0xFF070608),
           ],
         ),
         borderRadius: BorderRadius.circular(14),
@@ -692,7 +692,7 @@ class _HistoryTabState extends State<_HistoryTab> {
     final ok = await showDialog<bool>(
       context: context,
       builder: (ctx) => WBAlertDialog(
-        backgroundColor: const Color(0xFF0D0A1A),
+        backgroundColor: const Color(0xFF0E0B0F),
         title: const Text('Seelenvertrag löschen?',
             style: TextStyle(color: Colors.white)),
         content: const Text('Dieser Eintrag wird unwiderruflich gelöscht.',

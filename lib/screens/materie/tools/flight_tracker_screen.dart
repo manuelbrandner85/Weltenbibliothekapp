@@ -12,8 +12,8 @@ import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
 // Kostenlos, ohne API-Key (anonyme Abfrage, begrenztes Rate-Limit).
 // ─────────────────────────────────────────────────────────────────────────────
 
-const _kBg = Color(0xFF0D0000);
-const _kSurface = Color(0xFF1A0808);
+const _kBg = Color(0xFF050606);
+const _kSurface = Color(0xFF0D0D0F);
 const _kAccent = Color(0xFF42A5F5);
 const _kText = Colors.white;
 const _kMuted = Color(0xFFB0A0A0);
@@ -120,7 +120,7 @@ class _FlightTrackerScreenState extends State<FlightTrackerScreen> {
   Widget build(BuildContext context) {
     return WBScaffold(
       world: WBWorld.materie,
-      backgroundColor: const Color(0xFF04080F),
+      backgroundColor: const Color(0xFF070808),
       appBar: WBGlassAppBar(
         world: WBWorld.materie,
         titleWidget: Row(children: const [
@@ -195,15 +195,13 @@ class _FlightTrackerScreenState extends State<FlightTrackerScreen> {
               child: WBLoading(world: WBWorld.materie),
             )
           else if (_error != null)
-            _card(Row(children: [
+            _card(Column(crossAxisAlignment: CrossAxisAlignment.end, children: [Row(children: [
               const Icon(Icons.error_outline, color: _kAccent, size: 18),
               const SizedBox(width: 8),
               Expanded(
                   child: Text(_error!,
-                      style: const TextStyle(color: _kAccent, fontSize: 13))),
-              TextButton(
-                  onPressed: _load, child: const Text('Erneut versuchen')),
-            ]))
+                      style: const TextStyle(color: _kAccent, fontSize: 13))),]), TextButton(
+                  onPressed: _load, child: const Text('Erneut versuchen')),]))
           else ...[
             Padding(
               padding: const EdgeInsets.only(bottom: 8, left: 2),

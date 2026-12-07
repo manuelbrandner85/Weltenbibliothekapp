@@ -6,7 +6,7 @@ Widget localFileImage(String path,
     {BoxFit fit = BoxFit.cover, Widget? errorWidget}) {
   return errorWidget ??
       Container(
-        color: const Color(0xFF1A1A2E),
+        color: const Color(0xFF201B18),
         child: const Center(
           child: Icon(Icons.image_not_supported_outlined,
               color: Colors.white24, size: 48),

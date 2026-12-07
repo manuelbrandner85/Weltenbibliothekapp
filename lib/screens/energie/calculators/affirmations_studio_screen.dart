@@ -44,7 +44,7 @@ class AffirmationsStudioScreen extends StatefulWidget {
 
 class _AffirmationsStudioScreenState extends State<AffirmationsStudioScreen>
     with TickerProviderStateMixin {
-  static const Color _bgDark = Color(0xFF06030F);
+  static const Color _bgDark = Color(0xFF070608);
 
   /// Theme-aware background. Light-Mode liefert helle `context.wb.bgVoid`,
   /// Dark-Mode behält den Original-Ton.
@@ -58,7 +58,6 @@ class _AffirmationsStudioScreenState extends State<AffirmationsStudioScreen>
   late final FlutterTts _tts;
   late final PageController _pageCtrl;
   late final AnimationController _glowCtrl;
-  late final AnimationController _ambientCtrl;
 
   _Category _selected = _categories[0];
   List<String> _affirmations = [];
@@ -78,10 +77,6 @@ class _AffirmationsStudioScreenState extends State<AffirmationsStudioScreen>
       vsync: this,
       duration: const Duration(seconds: 4),
     )..repeat(reverse: true);
-    _ambientCtrl = AnimationController(
-      vsync: this,
-      duration: const Duration(seconds: 9),
-    )..repeat();
     _autoSelectByTime();
   }
 
@@ -90,7 +85,6 @@ class _AffirmationsStudioScreenState extends State<AffirmationsStudioScreen>
     _tts.stop();
     _pageCtrl.dispose();
     _glowCtrl.dispose();
-    _ambientCtrl.dispose();
     super.dispose();
   }
 
@@ -293,19 +287,6 @@ class _AffirmationsStudioScreenState extends State<AffirmationsStudioScreen>
             ),
           ),
           // Layer 2: CineOrbs
-          IgnorePointer(
-            child: AnimatedBuilder(
-              animation: _ambientCtrl,
-              builder: (_, __) => CustomPaint(
-                painter: _AffirmOrbsPainter(
-                  t: _ambientCtrl.value,
-                  primary: _selected.primary,
-                  accent: _selected.accent,
-                ),
-                size: Size.infinite,
-              ),
-            ),
-          ),
           // Layer 3: Particles
           const IgnorePointer(
               child: WBAmbientParticles(world: WBWorld.energie, count: 40)),
@@ -894,43 +875,4 @@ const List<_Category> _categories = [
 ];
 
 // ── PAINTER: 3 Orbs in Kategorie-Farben ──────────────────────────────────────
-class _AffirmOrbsPainter extends CustomPainter {
-  final double t;
-  final Color primary;
-  final Color accent;
-  _AffirmOrbsPainter(
-      {required this.t, required this.primary, required this.accent});
 
-  @override
-  void paint(Canvas canvas, Size size) {
-    _draw(
-        canvas,
-        Offset(size.width * 0.18,
-            size.height * (0.35 + math.sin(t * 2 * math.pi) * 0.05)),
-        100,
-        primary);
-    _draw(
-        canvas,
-        Offset(size.width * 0.86,
-            size.height * (0.50 + math.cos(t * 2 * math.pi) * 0.04)),
-        90,
-        accent);
-    _draw(
-        canvas,
-        Offset(size.width * 0.50,
-            size.height * (0.92 + math.sin(t * math.pi) * 0.03)),
-        75,
-        primary);
-  }
-
-  void _draw(Canvas canvas, Offset c, double r, Color color) {
-    final p = Paint()
-      ..color = color.withValues(alpha: 0.10)
-      ..maskFilter = MaskFilter.blur(BlurStyle.normal, r * 0.5);
-    canvas.drawCircle(c, r, p);
-  }
-
-  @override
-  bool shouldRepaint(_AffirmOrbsPainter old) =>
-      old.t != t || old.primary != primary || old.accent != accent;
-}

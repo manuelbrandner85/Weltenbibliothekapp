@@ -3,8 +3,8 @@
 // User loggt taegliche Synchronicity-Erlebnisse (Zahl, Tier, Begegnung, Traum).
 // Bei 5+ Eintraegen: AI analysiert Cluster (welche Themen wiederholen sich).
 
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:convert';
-import 'dart:math' as math;
 import 'dart:ui';
 
 import 'package:flutter/material.dart';
@@ -29,9 +29,9 @@ class SynchronizitaetenLoggerScreen extends StatefulWidget {
 }
 
 class _SynchronizitaetenLoggerScreenState
-    extends State<SynchronizitaetenLoggerScreen> with TickerProviderStateMixin {
+    extends State<SynchronizitaetenLoggerScreen> {
   static const _kKey = 'synchronizitaeten_v1';
-  static const Color _bgDark = Color(0xFF0A0512);
+  static const Color _bgDark = Color(0xFF090807);
 
   /// Theme-aware background. Light-Mode liefert helle `context.wb.bgVoid`,
   /// Dark-Mode behält den Original-Ton.
@@ -57,21 +57,16 @@ class _SynchronizitaetenLoggerScreenState
   final _noteCtrl = TextEditingController();
   String? _aiInsight;
   bool _loading = true, _loadingAi = false;
-  late final AnimationController _ambientCtrl;
 
   @override
   void initState() {
     super.initState();
-    _ambientCtrl =
-        AnimationController(vsync: this, duration: const Duration(seconds: 14))
-          ..repeat();
     _load();
   }
 
   @override
   void dispose() {
     _noteCtrl.dispose();
-    _ambientCtrl.dispose();
     super.dispose();
   }
 
@@ -173,9 +168,9 @@ class _SynchronizitaetenLoggerScreenState
   @override
   Widget build(BuildContext context) {
     if (_loading) {
-      return Scaffold(backgroundColor: _bg(context), body: const WBLoading());
+      return WBScaffold(backgroundColor: _bg(context), body: const WBLoading());
     }
-    return Scaffold(
+    return WBScaffold(
       backgroundColor: _bg(context),
       extendBodyBehindAppBar: true,
       appBar: WBGlassAppBar(
@@ -193,17 +188,11 @@ class _SynchronizitaetenLoggerScreenState
       ),
       body: Stack(fit: StackFit.expand, children: [
         Container(
-            decoration: const BoxDecoration(
+            decoration: const WBBoxDecoration(
                 gradient: RadialGradient(
                     center: Alignment.center,
                     radius: 1.5,
                     colors: [Color(0x55880E4F), Color(0x33360A2E), _bgDark]))),
-        IgnorePointer(
-            child: AnimatedBuilder(
-                animation: _ambientCtrl,
-                builder: (_, __) => CustomPaint(
-                    painter: _SyncOrbsPainter(_ambientCtrl.value),
-                    size: Size.infinite))),
         const IgnorePointer(
             child: WBAmbientParticles(world: WBWorld.neutral, count: 40)),
         SafeArea(
@@ -217,7 +206,7 @@ class _SynchronizitaetenLoggerScreenState
                     filter: ImageFilter.blur(sigmaX: 10, sigmaY: 10),
                     child: Container(
                       padding: const EdgeInsets.all(12),
-                      decoration: BoxDecoration(
+                      decoration: WBBoxDecoration(
                         color: _primary.withValues(alpha: 0.1),
                         borderRadius: BorderRadius.circular(14),
                         border:
@@ -254,7 +243,7 @@ class _SynchronizitaetenLoggerScreenState
                                     child: Container(
                                       padding: const EdgeInsets.symmetric(
                                           horizontal: 8, vertical: 5),
-                                      decoration: BoxDecoration(
+                                      decoration: WBBoxDecoration(
                                         color: sel
                                             ? c.color.withValues(alpha: 0.3)
                                             : Colors.white
@@ -340,7 +329,7 @@ class _SynchronizitaetenLoggerScreenState
                 if (_aiInsight != null)
                   Container(
                     padding: const EdgeInsets.all(14),
-                    decoration: BoxDecoration(
+                    decoration: WBBoxDecoration(
                       color: _gold.withValues(alpha: 0.1),
                       borderRadius: BorderRadius.circular(14),
                       border: Border.all(color: _gold.withValues(alpha: 0.4)),
@@ -377,7 +366,7 @@ class _SynchronizitaetenLoggerScreenState
                   return Container(
                     margin: const EdgeInsets.only(bottom: 6),
                     padding: const EdgeInsets.all(10),
-                    decoration: BoxDecoration(
+                    decoration: WBBoxDecoration(
                       color: Colors.white.withValues(alpha: 0.04),
                       borderRadius: BorderRadius.circular(10),
                       border: Border.all(color: c.color.withValues(alpha: 0.3)),
@@ -443,34 +432,3 @@ class _SyncEntry {
       );
 }
 
-class _SyncOrbsPainter extends CustomPainter {
-  final double t;
-  _SyncOrbsPainter(this.t);
-  @override
-  void paint(Canvas canvas, Size size) {
-    _d(
-        canvas,
-        Offset(size.width * 0.2,
-            size.height * (0.3 + math.sin(t * 2 * math.pi) * 0.05)),
-        100,
-        const Color(0xFFEC407A));
-    _d(
-        canvas,
-        Offset(size.width * 0.85,
-            size.height * (0.6 + math.cos(t * 2 * math.pi) * 0.04)),
-        90,
-        const Color(0xFFFFD700));
-  }
-
-  void _d(Canvas c, Offset o, double r, Color col) {
-    c.drawCircle(
-        o,
-        r,
-        Paint()
-          ..color = col.withValues(alpha: 0.1)
-          ..maskFilter = MaskFilter.blur(BlurStyle.normal, r * 0.5));
-  }
-
-  @override
-  bool shouldRepaint(_SyncOrbsPainter o) => o.t != t;
-}

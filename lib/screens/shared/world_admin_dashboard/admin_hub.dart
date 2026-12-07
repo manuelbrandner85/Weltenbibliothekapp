@@ -218,7 +218,7 @@ class _AdminHubState extends State<_AdminHub> {
             hintStyle: const TextStyle(color: Colors.white38, fontSize: 14),
             prefixIcon: Icon(Icons.search_rounded, color: widget.accentBright),
             filled: true,
-            fillColor: const Color(0xFF14141F),
+            fillColor: const Color(0x66000000),
             contentPadding:
                 const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
             border: WBInsetBorder(
@@ -240,7 +240,7 @@ class _AdminHubState extends State<_AdminHub> {
       ),
       const SizedBox(width: 8),
       Material(
-        color: const Color(0xFF14141F),
+        color: const Color(0xFF181512),
         borderRadius: BorderRadius.circular(14),
         child: InkWell(
           borderRadius: BorderRadius.circular(14),
@@ -377,7 +377,7 @@ class _AdminHubState extends State<_AdminHub> {
         child: Container(
           padding: const EdgeInsets.all(16),
           decoration: WBBoxDecoration(
-            color: const Color(0xFF14141F),
+            color: const Color(0xFF181512),
             borderRadius: BorderRadius.circular(16),
             border: Border.all(color: widget.accent.withValues(alpha: 0.2)),
           ),
@@ -482,7 +482,7 @@ class _ModerationHub extends StatelessWidget {
       length: 2,
       child: Column(children: [
         Container(
-          color: const Color(0xFF0D0D1A),
+          color: const Color(0xFF100E0C),
           child: TabBar(
             indicatorColor: accent,
             labelColor: accentBright,
@@ -544,7 +544,7 @@ Future<String?> showAdminConfirm(
     builder: (ctx) {
       return StatefulBuilder(builder: (ctx, setLocal) {
         return WBAlertDialog(
-          backgroundColor: const Color(0xFF14141F),
+          backgroundColor: const Color(0xFF181512),
           shape: WBSlabShape(borderRadius: BorderRadius.circular(16)),
           title: Text(title,
               style: const TextStyle(
@@ -567,7 +567,7 @@ Future<String?> showAdminConfirm(
                     hintStyle:
                         const TextStyle(color: Colors.white38, fontSize: 13),
                     filled: true,
-                    fillColor: const Color(0xFF0A0A0A),
+                    fillColor: const Color(0x66000000),
                     border: WBInsetBorder(
                       borderRadius: BorderRadius.circular(10),
                       borderSide:

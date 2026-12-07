@@ -36,7 +36,7 @@ class AudioMeditationScreen extends StatefulWidget {
 }
 
 class _AudioMeditationScreenState extends State<AudioMeditationScreen> {
-  static const _bg = Color(0xFF06040F);
+  static const _bg = Color(0xFF070608);
   static const _accent = Color(0xFF4527A0);
 
   static final List<_Meditation> _meditations = [
@@ -251,7 +251,7 @@ class _AudioMeditationScreenState extends State<AudioMeditationScreen> {
             margin: const EdgeInsets.only(bottom: 10),
             decoration: WBBoxDecoration(
               world: WBWorld.energie,
-              color: const Color(0xFF1A1530),
+              color: const Color(0xFF1B171F),
               borderRadius: BorderRadius.circular(14),
               border: Border.all(color: _accent.withValues(alpha: 0.3)),
             ),
@@ -281,13 +281,13 @@ class _AudioMeditationScreenState extends State<AudioMeditationScreen> {
                             Text(
                               '${m.duration} · ${m.script.length} Schritte',
                               style: TextStyle(
-                                  color: _accent.withValues(alpha: 0.9),
+                                  color: const Color(0xFF9E8FCE).withValues(alpha: 0.9),
                                   fontSize: 12),
                             ),
                           ],
                         ),
                       ),
-                      Icon(Icons.play_circle_fill, color: _accent, size: 36),
+                      Icon(Icons.play_circle_fill, color: const Color(0xFF9E8FCE), size: 36),
                     ],
                   ),
                 ),
@@ -331,7 +331,7 @@ class _AudioMeditationScreenState extends State<AudioMeditationScreen> {
                       Text(
                         'Schritt ${_stepIdx + 1} / ${m.script.length}',
                         style: TextStyle(
-                            color: _accent,
+                            color: const Color(0xFF9E8FCE),
                             fontSize: 12,
                             fontWeight: FontWeight.w600),
                       ),
@@ -356,7 +356,7 @@ class _AudioMeditationScreenState extends State<AudioMeditationScreen> {
                   child: Text(
                     'Nächster Schritt in ${_remainingSec}s',
                     style: TextStyle(
-                      color: _accent.withValues(alpha: 0.8),
+                      color: const Color(0xFF9E8FCE).withValues(alpha: 0.8),
                       fontSize: 13,
                       fontWeight: FontWeight.w600,
                     ),

@@ -34,8 +34,8 @@ class HermeticRealityCheckScreen extends StatefulWidget {
 
 class _HermeticRealityCheckScreenState
     extends State<HermeticRealityCheckScreen> {
-  static const _bg = Color(0xFF06040F);
-  static const _surface = Color(0xFF100B1E);
+  static const _bg = Color(0xFF070608);
+  static const _surface = Color(0xFF100D12);
   static const _accent = Color(0xFFFF9800);
 
   final _situation = TextEditingController();
@@ -159,6 +159,7 @@ class _HermeticRealityCheckScreenState
       world: WBWorld.energie,
       backgroundColor: _bg,
       appBar: AppBar(
+flexibleSpace: const WBAppBarWall(world: WBWorld.energie),
         backgroundColor: _accent.withValues(alpha: 0.9),
         foregroundColor: Colors.black,
         title: const Row(
@@ -228,7 +229,7 @@ class _HermeticRealityCheckScreenState
                 'z.B. Konflikt mit Kollege, Geld-Sorgen, Beziehungs-Krise...',
             hintStyle: TextStyle(color: Colors.white.withValues(alpha: 0.3)),
             filled: true,
-            fillColor: _surface,
+            fillColor: const Color(0x66000000),
             border: WBInsetBorder(
               borderRadius: BorderRadius.circular(12),
               borderSide: BorderSide(color: _accent.withValues(alpha: 0.3)),

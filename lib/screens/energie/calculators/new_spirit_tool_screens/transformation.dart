@@ -187,7 +187,7 @@ class _TransformationTrackerScreenState
       context: context,
       builder: (ctx) => StatefulBuilder(
         builder: (ctx, setLocal) => WBAlertDialog(
-          backgroundColor: const Color(0xFF1A1A2E),
+          backgroundColor: const Color(0xFF1E1922),
           title: const Text('Neuer Meilenstein',
               style: TextStyle(color: Colors.white)),
           content: SingleChildScrollView(
@@ -205,7 +205,7 @@ class _TransformationTrackerScreenState
                 const SizedBox(height: 12),
                 DropdownButtonFormField<String>(
                   value: category,
-                  dropdownColor: const Color(0xFF1A1A2E),
+                  dropdownColor: const Color(0xFF1E1922),
                   style: const TextStyle(color: Colors.white),
                   decoration: const InputDecoration(
                     labelText: 'Kategorie',

@@ -21,8 +21,8 @@ class SacredSymbolsScreen extends StatefulWidget {
 }
 
 class _SacredSymbolsScreenState extends State<SacredSymbolsScreen> {
-  static const _bg = Color(0xFF06040F);
-  static const _surface = Color(0xFF1A1530);
+  static const _bg = Color(0xFF070608);
+  static const _surface = Color(0xFF1B171F);
   static const _accent = Color(0xFFFDD835);
 
   String _filterTradition = 'Alle';
@@ -189,6 +189,7 @@ class _SacredSymbolsScreenState extends State<SacredSymbolsScreen> {
       world: WBWorld.energie,
       backgroundColor: _bg,
       appBar: AppBar(
+flexibleSpace: const WBAppBarWall(world: WBWorld.energie),
         backgroundColor: _accent.withValues(alpha: 0.9),
         foregroundColor: Colors.black,
         title: const Row(
@@ -217,7 +218,7 @@ class _SacredSymbolsScreenState extends State<SacredSymbolsScreen> {
                 contentPadding:
                     const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
                 filled: true,
-                fillColor: _surface,
+                fillColor: const Color(0x66000000),
                 border: WBInsetBorder(
                   borderRadius: BorderRadius.circular(12),
                   borderSide: BorderSide(color: _accent.withValues(alpha: 0.2)),
@@ -294,6 +295,7 @@ class _SacredSymbolsScreenState extends State<SacredSymbolsScreen> {
         onTap: () => _openDetails(s),
         borderRadius: BorderRadius.circular(14),
         child: Stack(
+          fit: StackFit.expand,
           children: [
             Container(
               decoration: WBBoxDecoration(

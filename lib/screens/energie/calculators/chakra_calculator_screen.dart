@@ -1,6 +1,6 @@
+import 'package:weltenbibliothek/widgets/cinematic/wb_turntable.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:convert';
-import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -43,8 +43,6 @@ class _ChakraCalculatorScreenState extends State<ChakraCalculatorScreen>
 
   // Cinematic animation controllers
   late AnimationController _bgCtrl;
-  late AnimationController _chakraSpinCtrl;
-  late AnimationController _pulseCtrl;
 
   @override
   void initState() {
@@ -58,12 +56,6 @@ class _ChakraCalculatorScreenState extends State<ChakraCalculatorScreen>
     _bgCtrl =
         AnimationController(vsync: this, duration: const Duration(seconds: 8))
           ..repeat(reverse: true);
-    _chakraSpinCtrl =
-        AnimationController(vsync: this, duration: const Duration(seconds: 6))
-          ..repeat();
-    _pulseCtrl =
-        AnimationController(vsync: this, duration: const Duration(seconds: 2))
-          ..repeat(reverse: true);
   }
 
   @override
@@ -71,8 +63,6 @@ class _ChakraCalculatorScreenState extends State<ChakraCalculatorScreen>
     _tabController.dispose();
     _noteController.dispose();
     _bgCtrl.dispose();
-    _chakraSpinCtrl.dispose();
-    _pulseCtrl.dispose();
     super.dispose();
   }
 
@@ -161,9 +151,10 @@ class _ChakraCalculatorScreenState extends State<ChakraCalculatorScreen>
   Widget build(BuildContext context) {
     return WBScaffold(
       world: WBWorld.energie,
-      backgroundColor: const Color(0xFF06040F),
+      backgroundColor: const Color(0xFF070608),
       extendBodyBehindAppBar: true,
       appBar: AppBar(
+flexibleSpace: const WBAppBarWall(world: WBWorld.energie),
         backgroundColor: Colors.transparent,
         elevation: 0,
         leading: IconButton(
@@ -180,7 +171,7 @@ class _ChakraCalculatorScreenState extends State<ChakraCalculatorScreen>
         ),
       ),
       body: AnimatedBuilder(
-        animation: Listenable.merge([_bgCtrl, _chakraSpinCtrl, _pulseCtrl]),
+        animation: _bgCtrl,
         builder: (context, child) {
           return Stack(
             children: [
@@ -254,56 +245,19 @@ class _ChakraCalculatorScreenState extends State<ChakraCalculatorScreen>
     );
   }
 
-  /// Animierter Chakra-Rad Header (180px hoch)
+  /// Körper mit den sieben Chakren, dreht sich langsam.
   Widget _buildChakraWheelHeader() {
-    return SizedBox(
-      height: 180,
-      child: Stack(
-        alignment: Alignment.center,
-        children: [
-          // Hintergrund-Gradient
-          Container(
-            decoration: WBBoxDecoration(
-              world: WBWorld.energie,
-              gradient: LinearGradient(
-                begin: Alignment.topCenter,
-                end: Alignment.bottomCenter,
-                colors: [
-                  const Color(0xFFE91E63).withValues(alpha: 0.18),
-                  const Color(0xFF06040F).withValues(alpha: 0.0),
-                ],
-              ),
-            ),
-          ),
-          // Rotierendes Chakra-Rad
-          CustomPaint(
-            size: const Size(160, 160),
-            painter: _ChakraWheelPainter(
-              rotation: _chakraSpinCtrl.value * 2 * math.pi,
-              pulse: _pulseCtrl.value,
-            ),
-          ),
-          // Zentrums-Glow
-          Container(
-            width: 40,
-            height: 40,
-            decoration: WBBoxDecoration(
-              shape: BoxShape.circle,
-              gradient: RadialGradient(
-                colors: [
-                  Colors.white
-                      .withValues(alpha: 0.25 + _pulseCtrl.value * 0.15),
-                  Colors.white.withValues(alpha: 0.0),
-                ],
-              ),
-            ),
-          ),
-          // Lotus-Symbol in der Mitte
-          Text(
-            '🌸',
-            style: TextStyle(fontSize: 20 + _pulseCtrl.value * 4),
-          ),
-        ],
+    return const SizedBox(
+      height: 200,
+      child: Center(
+        child: WBTurntable(
+          atlas: 'assets/models/turntables/chakra_body.webp',
+          frames: 36,
+          columns: 6,
+          size: 200,
+          secondsPerTurn: 30,
+          semanticLabel: 'Körper mit den sieben Chakren',
+        ),
       ),
     );
   }
@@ -1749,58 +1703,6 @@ class _ChakraCalculatorScreenState extends State<ChakraCalculatorScreen>
 }
 
 // ─── Chakra-Rad CustomPainter ─────────────────────────────────────────────────
-
-class _ChakraWheelPainter extends CustomPainter {
-  final double rotation;
-  final double pulse;
-  _ChakraWheelPainter({required this.rotation, required this.pulse});
-
-  static const _chakraColors = [
-    Color(0xFFEF5350), // Wurzel - Rot
-    Color(0xFFFF7043), // Sakral - Orange
-    Color(0xFFFFEE58), // Solarplexus - Gelb
-    Color(0xFF66BB6A), // Herz - Grün
-    Color(0xFF42A5F5), // Kehl - Blau
-    Color(0xFF5C6BC0), // Stirn - Indigo
-    Color(0xFFAB47BC), // Krone - Violett
-  ];
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final center = Offset(size.width / 2, size.height / 2);
-    final radius = size.width * 0.35 * (1 + pulse * 0.05);
-
-    canvas.save();
-    canvas.translate(center.dx, center.dy);
-    canvas.rotate(rotation);
-
-    for (int i = 0; i < 7; i++) {
-      final startAngle = (i * 2 * math.pi / 7) - math.pi / 2;
-      const sweepAngle = 2 * math.pi / 7 - 0.05;
-      final paint = Paint()
-        ..color = _chakraColors[i].withValues(alpha: 0.7)
-        ..style = PaintingStyle.fill;
-      canvas.drawArc(
-        Rect.fromCircle(center: Offset.zero, radius: radius),
-        startAngle,
-        sweepAngle,
-        true,
-        paint,
-      );
-    }
-    // Innerer weißer Kreis
-    canvas.drawCircle(
-      Offset.zero,
-      radius * 0.25,
-      Paint()..color = Colors.white.withValues(alpha: 0.2),
-    );
-    canvas.restore();
-  }
-
-  @override
-  bool shouldRepaint(_ChakraWheelPainter old) =>
-      old.rotation != rotation || old.pulse != pulse;
-}
 
 // ─── Cinematic Orb Widget ─────────────────────────────────────────────────────
 

@@ -44,7 +44,7 @@ class ReleaseUpdateDialog extends StatelessWidget {
         : 'Eine neue Version ist verfügbar.';
 
     return Dialog(
-      backgroundColor: const Color(0xFF0A1020),
+      backgroundColor: const Color(0xFF120F0E),
       shape: WBSlabShape(
         borderRadius: BorderRadius.circular(20),
         side: const BorderSide(color: Color(0xFF2979FF), width: 1),

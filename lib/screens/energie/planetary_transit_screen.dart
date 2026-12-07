@@ -195,8 +195,8 @@ class _PlanetaryTransitScreenState extends State<PlanetaryTransitScreen>
   final DateTime _today = DateTime.now();
 
   // ── Farben ───────────────────────────────────────────────────────────────
-  static const _bg = Color(0xFF06040F);
-  static const _card = Color(0xFF0E0A1C);
+  static const _bg = Color(0xFF070608);
+  static const _card = Color(0xFF0E0C10);
   static const _purple = Color(0xFFAB47BC);
   static const _teal = Color(0xFF26C6DA);
   static const _gold = Color(0xFFFFD54F);
@@ -1053,8 +1053,8 @@ class _PlanetaryTransitScreenState extends State<PlanetaryTransitScreen>
         world: WBWorld.energie,
         gradient: LinearGradient(
           colors: [
-            const Color(0xFF1A1A2E),
-            const Color(0xFF16213E).withValues(alpha: 0.8),
+            const Color(0xFF1E1922),
+            const Color(0xFF231D28).withValues(alpha: 0.8),
           ],
         ),
         borderRadius: BorderRadius.circular(18),

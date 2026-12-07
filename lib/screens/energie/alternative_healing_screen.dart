@@ -90,7 +90,7 @@ class _AlternativeHealingScreenState extends State<AlternativeHealingScreen>
     showDialog(
       context: context,
       builder: (ctx) => WBAlertDialog(
-        backgroundColor: const Color(0xFF1A1A30),
+        backgroundColor: const Color(0xFF1E1922),
         title: const Text('🌿 Heilmethode hinzufügen',
             style: TextStyle(color: Color(0xFF7C4DFF))),
         content: Column(
@@ -149,7 +149,7 @@ class _AlternativeHealingScreenState extends State<AlternativeHealingScreen>
   Widget build(BuildContext context) {
     return WBScaffold(
       world: WBWorld.energie,
-      backgroundColor: const Color(0xFF06040F),
+      backgroundColor: const Color(0xFF070608),
       appBar: WBGlassAppBar(
         world: WBWorld.energie,
         title: '🌿 Natürliche Heilmethoden',
@@ -227,7 +227,7 @@ class _AlternativeHealingScreenState extends State<AlternativeHealingScreen>
       itemBuilder: (ctx, i) {
         final item = _items[i];
         return Card(
-          color: Color(0xFF1A1A30),
+          color: Color(0xFF1E1922),
           margin: const EdgeInsets.only(bottom: 12),
           child: ListTile(
             leading:
@@ -298,7 +298,7 @@ class _AlternativeHealingScreenState extends State<AlternativeHealingScreen>
 
   Widget _buildSearchBar() {
     return Container(
-      color: Color(0xFF0D0D1A),
+      color: Color(0xFF0F0D11),
       padding: const EdgeInsets.fromLTRB(12, 12, 12, 8),
       child: Row(
         children: [
@@ -310,7 +310,7 @@ class _AlternativeHealingScreenState extends State<AlternativeHealingScreen>
                 hintText: 'z.B. curcumin inflammation, meditation stress…',
                 hintStyle: const TextStyle(color: Colors.white38, fontSize: 13),
                 filled: true,
-                fillColor: const Color(0xFF1A1A30),
+                fillColor: const Color(0x66000000),
                 border: WBInsetBorder(
                   borderRadius: BorderRadius.circular(10),
                   borderSide: BorderSide.none,
@@ -387,7 +387,7 @@ class _AlternativeHealingScreenState extends State<AlternativeHealingScreen>
 
   Widget _buildStudyCard(PubMedStudy study) {
     return Card(
-      color: Color(0xFF1A1A30),
+      color: Color(0xFF1E1922),
       margin: const EdgeInsets.only(bottom: 10),
       shape: WBSlabShape(borderRadius: BorderRadius.circular(10)),
       child: InkWell(

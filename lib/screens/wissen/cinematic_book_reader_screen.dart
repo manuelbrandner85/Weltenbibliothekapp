@@ -53,7 +53,7 @@ class _Palette {
         return const _Palette(
           primary: Color(0xFFE53935),
           accent: Color(0xFFFF6B6B),
-          bg: Color(0xFF1A0505),
+          bg: Color(0xFF0D0B0A),
           world: WBWorld.materie,
           sigil: '\u{1F534}',
         );
@@ -61,7 +61,7 @@ class _Palette {
         return const _Palette(
           primary: Color(0xFF7C4DFF),
           accent: Color(0xFFB39DDB),
-          bg: Color(0xFF0A0420),
+          bg: Color(0xFF100E0C),
           world: WBWorld.energie,
           sigil: '⚡',
         );
@@ -69,7 +69,7 @@ class _Palette {
         return const _Palette(
           primary: Color(0xFFC9A84C),
           accent: Color(0xFFFFD54F),
-          bg: Color(0xFF0A0805),
+          bg: Color(0xFF090807),
           world: WBWorld.vorhang,
           sigil: '\u{1F3AD}',
         );
@@ -77,7 +77,7 @@ class _Palette {
         return const _Palette(
           primary: Color(0xFF00D4AA),
           accent: Color(0xFF80FFEA),
-          bg: Color(0xFF050510),
+          bg: Color(0xFF080706),
           world: WBWorld.ursprung,
           sigil: '\u{1F30C}',
         );
@@ -85,7 +85,7 @@ class _Palette {
         return const _Palette(
           primary: Color(0xFF7C4DFF),
           accent: Color(0xFFB39DDB),
-          bg: Color(0xFF0A0820),
+          bg: Color(0xFF100E0C),
           world: WBWorld.neutral,
           sigil: '\u{1F4D6}',
         );
@@ -95,13 +95,13 @@ class _Palette {
   List<Color> coverGradient() {
     switch (world) {
       case WBWorld.materie:
-        return const [Color(0xFF8B0000), Color(0xFF1A0505)];
+        return const [Color(0xFF8B0000), Color(0xFF0D0B0A)];
       case WBWorld.energie:
-        return const [Color(0xFF4A148C), Color(0xFF0A0420)];
+        return const [Color(0xFF4A148C), Color(0xFF100E0C)];
       case WBWorld.vorhang:
-        return const [Color(0xFFB8860B), Color(0xFF0A0805)];
+        return const [Color(0xFFB8860B), Color(0xFF090807)];
       case WBWorld.ursprung:
-        return const [Color(0xFF004D40), Color(0xFF050510)];
+        return const [Color(0xFF004D40), Color(0xFF080706)];
       case WBWorld.neutral:
         return const [Color(0xFF333333), Color(0xFF111111)];
     }

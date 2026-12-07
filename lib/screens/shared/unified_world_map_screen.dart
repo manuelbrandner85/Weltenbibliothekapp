@@ -92,10 +92,10 @@ class _UnifiedWorldMapScreenState extends State<UnifiedWorldMapScreen> {
   @override
   Widget build(BuildContext context) {
     return WBScaffold(
-      backgroundColor: const Color(0xFF04060A),
+      backgroundColor: const Color(0xFF070605),
       appBar: AppBar(
         flexibleSpace: const WBAppBarWall(),
-        backgroundColor: const Color(0xFF04060A),
+        backgroundColor: const Color(0xFF070605),
         elevation: 0,
         iconTheme: IconThemeData(color: _accent),
         title: Text(
@@ -260,7 +260,7 @@ class _MarkerDetailSheet extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       decoration: const WBBoxDecoration(
-        color: Color(0xFF0B0D12),
+        color: Color(0xFF0F0D0B),
         borderRadius: BorderRadius.vertical(top: Radius.circular(22)),
       ),
       padding: const EdgeInsets.fromLTRB(20, 12, 20, 28),

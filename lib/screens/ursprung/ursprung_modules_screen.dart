@@ -1,3 +1,4 @@
+import 'package:weltenbibliothek/utils/wb_error_text.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:async';
 
@@ -40,8 +41,8 @@ class _UrsprungModulesScreenState extends State<UrsprungModulesScreen> {
   // Ursprung-Akzent: Cyan/Teal (matching world_color)
   static const _gold = Color(0xFF00D4AA);
   static const _goldDim = Color(0xFF008B72);
-  static const _bgBlack = Color(0xFF050510);
-  static const _surface = Color(0xFF001A14);
+  static const _bgBlack = Color(0xFF090705);
+  static const _surface = Color(0xFF16110D);
 
   bool _loading = true;
   String? _error;
@@ -159,7 +160,7 @@ class _UrsprungModulesScreenState extends State<UrsprungModulesScreen> {
       await _detectNewUnlocks(mapped);
     } catch (e) {
       setState(() {
-        _error = e.toString();
+        _error = wbErrorText(e);
         _loading = false;
       });
     }
@@ -917,8 +918,9 @@ class _BossTestScreenState extends State<_BossTestScreen> {
   Widget build(BuildContext context) {
     return WBScaffold(
       world: WBWorld.ursprung,
-      backgroundColor: const Color(0xFF050510),
+      backgroundColor: const Color(0xFF090705),
       appBar: AppBar(
+flexibleSpace: const WBAppBarWall(world: WBWorld.ursprung),
         backgroundColor: Colors.transparent,
         title: Text(widget.test.title,
             style: const TextStyle(color: _gold, fontWeight: FontWeight.w700)),
@@ -973,7 +975,7 @@ class _BossTestScreenState extends State<_BossTestScreen> {
       padding: const EdgeInsets.all(14),
       decoration: WBBoxDecoration(
         world: WBWorld.ursprung,
-        color: const Color(0xFF001A14),
+        color: const Color(0xFF16110D),
         borderRadius: BorderRadius.circular(14),
         border: Border.all(color: _gold.withValues(alpha: 0.25)),
       ),

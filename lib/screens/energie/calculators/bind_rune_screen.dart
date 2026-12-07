@@ -60,7 +60,7 @@ class _BindRuneScreenState extends State<BindRuneScreen> {
   final Set<int> _selected = {}; // Indices in _runes
   final _intentionCtrl = TextEditingController();
   static const _gold = Color(0xFFC9A84C);
-  static const _bg = Color(0xFF030610);
+  static const _bg = Color(0xFF080609);
 
   @override
   void initState() {
@@ -169,7 +169,7 @@ class _BindRuneScreenState extends State<BindRuneScreen> {
         gradient: const LinearGradient(
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
-          colors: [Color(0xFF0E1B2C), Color(0xFF1B2C3F)],
+          colors: [Color(0xFF1B161E), Color(0xFF2C2532)],
         ),
         border: Border.all(color: _gold.withValues(alpha: 0.4), width: 1.4),
         boxShadow: [

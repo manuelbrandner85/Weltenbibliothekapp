@@ -67,8 +67,8 @@ class GodOracleChatScreen extends StatefulWidget {
 }
 
 class _GodOracleChatScreenState extends State<GodOracleChatScreen> {
-  static const _bg = Color(0xFF06040F);
-  static const _surface = Color(0xFF1A1530);
+  static const _bg = Color(0xFF070608);
+  static const _surface = Color(0xFF1B171F);
   static const _accent = Color(0xFF6A1B9A);
 
   _God? _selected;
@@ -280,7 +280,7 @@ class _GodOracleChatScreenState extends State<GodOracleChatScreen> {
                 onPressed: () => _showGodProfile(g),
               ),
               Icon(Icons.chat_bubble_outline,
-                  color: _accent.withValues(alpha: 0.7), size: 20),
+                  color: const Color(0xFFB288CA).withValues(alpha: 0.7), size: 20),
             ]),
           ),
         ),
@@ -293,7 +293,7 @@ class _GodOracleChatScreenState extends State<GodOracleChatScreen> {
     showModalBottomSheet(
       context: context,
       isScrollControlled: true,
-      backgroundColor: const Color(0xFF120825),
+      backgroundColor: const Color(0xFF120F14),
       shape: const WBSlabShape(
         borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
       ),
@@ -693,8 +693,8 @@ class _GodChatView extends StatefulWidget {
 }
 
 class _GodChatViewState extends State<_GodChatView> {
-  static const _bg = Color(0xFF06040F);
-  static const _surface = Color(0xFF1A1530);
+  static const _bg = Color(0xFF070608);
+  static const _surface = Color(0xFF1B171F);
   static const _accent = Color(0xFF6A1B9A);
 
   final _inputCtrl = TextEditingController();
@@ -843,7 +843,7 @@ class _GodChatViewState extends State<_GodChatView> {
             Text(widget.god.subtitle,
                 textAlign: TextAlign.center,
                 style: TextStyle(
-                    color: _accent, fontSize: 14, fontStyle: FontStyle.italic)),
+                    color: const Color(0xFFB288CA), fontSize: 14, fontStyle: FontStyle.italic)),
             const SizedBox(height: 20),
             const Text('Stelle deine Frage…',
                 style: TextStyle(color: Colors.white54, fontSize: 13)),
@@ -914,7 +914,7 @@ class _GodChatViewState extends State<_GodChatView> {
                   height: 20,
                   child:
                       CircularProgressIndicator(strokeWidth: 2, color: _accent))
-              : Icon(Icons.send, color: _accent),
+              : Icon(Icons.send, color: const Color(0xFFB288CA)),
           onPressed: _loading ? null : _send,
         ),
       ]),
