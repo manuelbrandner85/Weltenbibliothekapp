@@ -367,7 +367,8 @@ class _AkashaChronicleScreenState extends State<AkashaChronicleScreen>
             ),
             child: Column(children: [
               Row(children: [
-                _metric('🔥 In Folge', '$streak', 'Tag${streak == 1 ? "" : "e"}'),
+                _metric(
+                    '🔥 In Folge', '$streak', 'Tag${streak == 1 ? "" : "e"}'),
                 _metric('📖 Einträge', '$entriesTotal', 'gesamt'),
                 _metric(
                     '💗 Ø Stimmung',

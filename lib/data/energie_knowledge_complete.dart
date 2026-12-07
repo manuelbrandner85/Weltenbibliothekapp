@@ -325,8 +325,7 @@ Man kann TM nur von zertifizierten Lehrern lernen (kontrovers - hohe Kosten).
     id: 'ene_014',
     world: 'energie',
     title: 'Wim Hof Methode - Atmung, Kälte, Fokus',
-    description:
-        'Schnelles Atmen und Kälte nach Wim Hof',
+    description: 'Schnelles Atmen und Kälte nach Wim Hof',
     fullContent:
         'Wim Hof ("The Iceman"): 3 Säulen - 1) Atmung (30-40 tiefe Atemzüge + Atem anhalten), 2) Kälte-Exposition (Eiswasser, kalte Duschen), 3) Fokus/Meditation. Wissenschaft: Kann Immunsystem willentlich steuern (Radboud University Study). Vorteile: Energie, Immunsystem, mentale Stärke. 26 Weltrekorde (längste Eiswasser-Zeit, höchster Berg barfuß). Achtung: Nicht beim Fahren/Schwimmen praktizieren!',
     category: 'meditation',

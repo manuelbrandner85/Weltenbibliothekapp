@@ -740,8 +740,8 @@ class _HistoryTabState extends State<_HistoryTab> {
       context: context,
       builder: (ctx) => WBAlertDialog(
         backgroundColor: const Color(0xFF0E0B0F),
-        title:
-            const Text('Ergebnis löschen?', style: TextStyle(color: Colors.white)),
+        title: const Text('Ergebnis löschen?',
+            style: TextStyle(color: Colors.white)),
         content: const Text('Dieses Ergebnis wird unwiderruflich gelöscht.',
             style: TextStyle(color: Colors.white70)),
         actions: [
@@ -922,8 +922,7 @@ class _InfoTab extends StatelessWidget {
       'theme': 'Sicherheit, Erdung, Urvertrauen',
       'balance':
           'Gefühl von Sicherheit, Stabilität, Vertrauen ins Leben, finanzielle Klarheit.',
-      'blockade':
-          'Existenzangst, Unsicherheit, Gefühl von Entwurzelung.',
+      'blockade': 'Existenzangst, Unsicherheit, Gefühl von Entwurzelung.',
       'heal':
           'Barfuß gehen, Wurzelgemüse essen, rote Kristalle (Jaspis, Granat), Wurzel-Meditation.',
     },
@@ -986,8 +985,7 @@ class _InfoTab extends StatelessWidget {
       'theme': 'Wahrheit, Ausdruck, Kommunikation',
       'balance':
           'Authentisches Sprechen, klare Grenzen, kreativer Ausdruck, Zuhören können.',
-      'blockade':
-          'Kloß im Hals, Angst zu sprechen, Lügen.',
+      'blockade': 'Kloß im Hals, Angst zu sprechen, Lügen.',
       'heal':
           'Singen, Mantren, Tagebuchschreiben, Sodalith/Aquamarin, Kehl-Atmung.',
     },

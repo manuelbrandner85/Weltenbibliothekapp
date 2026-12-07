@@ -603,7 +603,9 @@ class _AncestorEditorSheetState extends State<_AncestorEditorSheet> {
                         Icons.healing_outlined,
                         maxLines: 2),
                     const SizedBox(height: 12),
-                    _field(_intentionCtrl, 'Was möchtest du ihm oder ihr sagen?',
+                    _field(
+                        _intentionCtrl,
+                        'Was möchtest du ihm oder ihr sagen?',
                         Icons.flag_outlined,
                         maxLines: 2),
                     const SizedBox(height: 20),

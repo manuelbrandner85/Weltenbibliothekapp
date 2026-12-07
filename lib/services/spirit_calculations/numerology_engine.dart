@@ -743,8 +743,7 @@ class NumerologyEngine {
         'Subtil und tief. 7 braucht Rückzug, 2 sehnt sich nach Nähe - kann ungleich wirken.',
     '2-8':
         'Klassisches Klassikerpaar: 8 führt, 2 unterstützt. Funktioniert wenn 8 die 2 wertschätzt.',
-    '2-9':
-        'Beide humanitär veranlagt, gemeinsame Mission möglich. Sehr warm.',
+    '2-9': 'Beide humanitär veranlagt, gemeinsame Mission möglich. Sehr warm.',
     '3-3':
         'Doppelte Kreativität - viel Spaß, aber auch viel Drama. Beide brauchen Bühne.',
     '3-4':

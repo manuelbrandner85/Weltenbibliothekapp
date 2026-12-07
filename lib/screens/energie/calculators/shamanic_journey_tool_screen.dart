@@ -179,8 +179,9 @@ class _NewJourneyTabState extends State<_NewJourneyTab> {
   Future<void> _start() async {
     final intention = _intentionCtrl.text.trim();
     if (intention.isEmpty) {
-      ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Bitte schreib auf, was du dir von der Reise wünschst')));
+      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
+          content:
+              Text('Bitte schreib auf, was du dir von der Reise wünschst')));
       return;
     }
     await Navigator.push(

@@ -303,12 +303,7 @@ const List<Map<String, String>> mantraJourney21Days = [
   {'day': '5', 'mantra': 'shanti', 'focus': 'Frieden-Schluss', 'reps': '9'},
   {'day': '6', 'mantra': 'om', 'focus': 'Vor dem Früh-stück', 'reps': '27'},
   {'day': '7', 'mantra': 'soham', 'focus': '7-Tage-Reflexion', 'reps': '27'},
-  {
-    'day': '8',
-    'mantra': 'manipadme',
-    'focus': 'Selbstmitgefühl',
-    'reps': '27'
-  },
+  {'day': '8', 'mantra': 'manipadme', 'focus': 'Selbstmitgefühl', 'reps': '27'},
   {
     'day': '9',
     'mantra': 'manipadme',

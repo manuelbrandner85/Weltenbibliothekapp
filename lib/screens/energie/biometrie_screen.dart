@@ -99,8 +99,7 @@ class _BiometrieScreenState extends State<BiometrieScreen> {
       return _buildMessageState(
         icon: Icons.favorite_border,
         title: 'Noch keine Biometrie-Daten',
-        message:
-            'Sobald du Meditationen mit Pulsmessung abschließt, siehst '
+        message: 'Sobald du Meditationen mit Pulsmessung abschließt, siehst '
             'du hier deine Herzfrequenz (HR) und Herzfrequenzvariabilitaet '
             '(HRV) als Diagramme.',
       );

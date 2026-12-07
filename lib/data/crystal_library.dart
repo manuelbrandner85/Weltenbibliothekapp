@@ -391,12 +391,7 @@ const List<CrystalEntry> crystalLibrary = [
       chakra: 'Stirn',
       element: 'Wasser',
       tags: ['Intuition', 'Schutz', 'Magie', 'Transformation'],
-      intentions: [
-        'Intuition',
-        'Aura-Schutz',
-        'Traumarbeit',
-        'Synchronizität'
-      ],
+      intentions: ['Intuition', 'Aura-Schutz', 'Traumarbeit', 'Synchronizität'],
       emoji: '🌈',
       displayColor: Color(0xFF455A64),
       howToUse:

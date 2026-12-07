@@ -48,7 +48,8 @@ class _EpigenetikCoachScreenState extends State<EpigenetikCoachScreen> {
       emoji: '⏱️',
       title: 'Intervallfasten 16:8',
       shortDesc: 'Essen in einem Zeitfenster von 8 Stunden.',
-      evidence: 'In Versuchen fördert Fasten das Aufräumen in den Zellen (Madeo 2019). Wie stark das beim Menschen wirkt, ist noch offen. Nicht in der Schwangerschaft und nicht bei Essstörungen.',
+      evidence:
+          'In Versuchen fördert Fasten das Aufräumen in den Zellen (Madeo 2019). Wie stark das beim Menschen wirkt, ist noch offen. Nicht in der Schwangerschaft und nicht bei Essstörungen.',
       target: '16h Fasten / 8h Essen',
       wikiQuery: 'Intermittierendes_Fasten',
     ),
@@ -57,7 +58,8 @@ class _EpigenetikCoachScreenState extends State<EpigenetikCoachScreen> {
       emoji: '🥶',
       title: 'Kälte',
       shortDesc: 'Kurz kalt duschen.',
-      evidence: 'Kälte regt das braune Fettgewebe an (van Marken Lichtenbelt 2009) und macht wach. Mit Herzproblemen vorher den Arzt fragen.',
+      evidence:
+          'Kälte regt das braune Fettgewebe an (van Marken Lichtenbelt 2009) und macht wach. Mit Herzproblemen vorher den Arzt fragen.',
       target: '2-3 Min < 15°C',
       wikiQuery: 'Wim_Hof',
     ),
@@ -66,7 +68,8 @@ class _EpigenetikCoachScreenState extends State<EpigenetikCoachScreen> {
       emoji: '🔥',
       title: 'Sauna / Hitze',
       shortDesc: 'Regelmäßig schwitzen.',
-      evidence: 'In einer finnischen Langzeitstudie lebten Menschen, die oft in die Sauna gingen, länger (Laukkanen 2015). Das zeigt einen Zusammenhang, keinen Beweis.',
+      evidence:
+          'In einer finnischen Langzeitstudie lebten Menschen, die oft in die Sauna gingen, länger (Laukkanen 2015). Das zeigt einen Zusammenhang, keinen Beweis.',
       target: '15-20 Min ≥ 80°C',
       wikiQuery: 'Sauna',
     ),
@@ -75,7 +78,8 @@ class _EpigenetikCoachScreenState extends State<EpigenetikCoachScreen> {
       emoji: '🏃',
       title: 'Kurzes, kräftiges Training',
       shortDesc: 'Kurz und kräftig bewegen.',
-      evidence: 'Kurze, harte Einheiten regen die Kraftwerke der Muskelzellen an (Little 2011). Langsam steigern.',
+      evidence:
+          'Kurze, harte Einheiten regen die Kraftwerke der Muskelzellen an (Little 2011). Langsam steigern.',
       target: '4×4 Min',
       wikiQuery: 'Hochintensives_Intervalltraining',
     ),
@@ -84,7 +88,8 @@ class _EpigenetikCoachScreenState extends State<EpigenetikCoachScreen> {
       emoji: '🏋️',
       title: 'Krafttraining',
       shortDesc: 'Muskeln regelmäßig fordern.',
-      evidence: 'Wer sich ein Leben lang viel bewegt, hat im Muskel andere Genmarkierungen als Untrainierte (Sailani 2019). Krafttraining erhält Muskeln und Knochen.',
+      evidence:
+          'Wer sich ein Leben lang viel bewegt, hat im Muskel andere Genmarkierungen als Untrainierte (Sailani 2019). Krafttraining erhält Muskeln und Knochen.',
       target: '3-4× pro Woche',
       wikiQuery: 'Krafttraining',
     ),
@@ -93,7 +98,8 @@ class _EpigenetikCoachScreenState extends State<EpigenetikCoachScreen> {
       emoji: '😴',
       title: 'Tiefschlaf 7-9h',
       shortDesc: 'Genug und regelmäßig schlafen.',
-      evidence: 'Eine Woche zu wenig Schlaf veränderte in einer Studie die Aktivität von über 700 Genen (Möller-Levet 2013).',
+      evidence:
+          'Eine Woche zu wenig Schlaf veränderte in einer Studie die Aktivität von über 700 Genen (Möller-Levet 2013).',
       target: '7-9h, 22-06 Uhr',
       wikiQuery: 'Schlaf',
     ),
@@ -102,7 +108,8 @@ class _EpigenetikCoachScreenState extends State<EpigenetikCoachScreen> {
       emoji: '🧘',
       title: 'Meditation',
       shortDesc: 'Jeden Tag kurz still werden.',
-      evidence: 'Kleine Studien fanden nach Achtsamkeitstraining eine geringere Aktivität von Entzündungsgenen (Creswell 2012, Black 2013).',
+      evidence:
+          'Kleine Studien fanden nach Achtsamkeitstraining eine geringere Aktivität von Entzündungsgenen (Creswell 2012, Black 2013).',
       target: '15-30 Min täglich',
       wikiQuery: 'Achtsamkeit',
     ),
@@ -111,7 +118,8 @@ class _EpigenetikCoachScreenState extends State<EpigenetikCoachScreen> {
       emoji: '🫐',
       title: 'Bunte Pflanzenkost',
       shortDesc: 'Beeren, Grüntee und Olivenöl.',
-      evidence: 'Pflanzenstoffe aus Grüntee und Beeren beeinflussen im Labor Schalter an den Genen (Fang 2003). Beim Menschen ist die Wirkung noch nicht gesichert.',
+      evidence:
+          'Pflanzenstoffe aus Grüntee und Beeren beeinflussen im Labor Schalter an den Genen (Fang 2003). Beim Menschen ist die Wirkung noch nicht gesichert.',
       target: 'Beeren, Grüntee, Olivenöl, Kakao',
       wikiQuery: 'Polyphenole',
     ),
@@ -120,7 +128,8 @@ class _EpigenetikCoachScreenState extends State<EpigenetikCoachScreen> {
       emoji: '🐟',
       title: 'Omega-3 (EPA/DHA)',
       shortDesc: 'Fisch, Leinöl oder Algenöl.',
-      evidence: 'Menschen mit viel Omega-3 im Blut haben an einigen Genen andere Markierungen (Aslibekyan 2014).',
+      evidence:
+          'Menschen mit viel Omega-3 im Blut haben an einigen Genen andere Markierungen (Aslibekyan 2014).',
       target: '2-3× Fisch/Woche oder 1g EPA/DHA',
       wikiQuery: 'Omega-3-Fettsäuren',
     ),
@@ -129,7 +138,8 @@ class _EpigenetikCoachScreenState extends State<EpigenetikCoachScreen> {
       emoji: '☀️',
       title: 'Sonnenlicht 20 Min',
       shortDesc: 'Morgens ans Tageslicht.',
-      evidence: 'Vitamin D wirkt auf viele Gene. Licht am Morgen stellt die innere Uhr. Sonnenbrand vermeiden.',
+      evidence:
+          'Vitamin D wirkt auf viele Gene. Licht am Morgen stellt die innere Uhr. Sonnenbrand vermeiden.',
       target: '15-30 Min direktes Sonnenlicht',
       wikiQuery: 'Vitamin_D',
     ),
@@ -138,7 +148,8 @@ class _EpigenetikCoachScreenState extends State<EpigenetikCoachScreen> {
       emoji: '🤝',
       title: 'Soziale Verbundenheit',
       shortDesc: 'Zeit mit Menschen, die dir guttun.',
-      evidence: 'Bei einsamen Menschen sind Entzündungsgene aktiver (Cole 2013).',
+      evidence:
+          'Bei einsamen Menschen sind Entzündungsgene aktiver (Cole 2013).',
       target: 'Tägliches tiefes Gespräch',
       wikiQuery: 'Soziale_Bindung',
     ),
@@ -147,7 +158,8 @@ class _EpigenetikCoachScreenState extends State<EpigenetikCoachScreen> {
       emoji: '🌬️',
       title: 'Atemarbeit',
       shortDesc: 'Langsam und ruhig atmen.',
-      evidence: 'Langsames Atmen beruhigt Herzschlag und Nerven. Ob es auch Gene verändert, ist noch offen.',
+      evidence:
+          'Langsames Atmen beruhigt Herzschlag und Nerven. Ob es auch Gene verändert, ist noch offen.',
       target: '5-10 Min: 4 ein, 4 halten, 4 aus, 4 halten',
       wikiQuery: 'Pranayama',
     ),

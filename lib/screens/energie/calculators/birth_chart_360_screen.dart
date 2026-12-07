@@ -273,7 +273,9 @@ class _BirthChart360ScreenState extends State<BirthChart360Screen>
                       ? Icons.layers_clear_rounded
                       : Icons.layers_rounded,
                   color: _showTransits ? _gold : Colors.white70),
-              tooltip: _showTransits ? 'Nur Geburt zeigen' : 'Planeten von heute zeigen',
+              tooltip: _showTransits
+                  ? 'Nur Geburt zeigen'
+                  : 'Planeten von heute zeigen',
               onPressed: () {
                 HapticFeedback.selectionClick();
                 setState(() => _showTransits = !_showTransits);

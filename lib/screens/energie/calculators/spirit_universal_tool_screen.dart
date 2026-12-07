@@ -623,8 +623,8 @@ class _SpiritUniversalToolScreenState extends State<SpiritUniversalToolScreen>
         _buildValueCard('Feldstärke (aus deinen Zahlen)',
             '${result.overallFieldStrength.toStringAsFixed(0)}%', Icons.bolt),
         _buildValueCard('Feldqualität', result.fieldQuality, Icons.graphic_eq),
-        _buildValueCard(
-            'Gleichklang (aus deinen Zahlen)', '${result.coherence.toStringAsFixed(0)}%', Icons.sync),
+        _buildValueCard('Gleichklang (aus deinen Zahlen)',
+            '${result.coherence.toStringAsFixed(0)}%', Icons.sync),
         _buildValueCard('Stabilität', result.stabilityLevel, Icons.shield),
         _buildValueCard('Energiefluss', result.energyFlow, Icons.water_drop),
         if (result.resonantPoints.isNotEmpty)
