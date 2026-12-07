@@ -394,7 +394,7 @@ const Map<String, SpiritToolInfo> kSpiritToolInfo = {
   ),
   'Heilige Symbole': SpiritToolInfo(
     subtitle: 'Ein Zeichen für das, was du gerade brauchst',
-    help: 
+    help:
         'Wähle ein Thema wie Ruhe oder Schutz. Du bekommst ein passendes Zeichen mit Anleitung und einer Übung von zwei Minuten. Im zweiten Reiter stehen alle Symbole.',
     words: 'zeichen schutz kultur',
   ),

@@ -2181,8 +2181,8 @@ class _MeditationSessionScreenState extends State<_MeditationSessionScreen>
         ],
       );
 
-  static const _titleStyle = TextStyle(
-      color: Colors.white, fontSize: 20, fontWeight: FontWeight.w600);
+  static const _titleStyle =
+      TextStyle(color: Colors.white, fontSize: 20, fontWeight: FontWeight.w600);
   static const _textStyle =
       TextStyle(color: Colors.white70, fontSize: 16, height: 1.5);
 
@@ -2338,62 +2338,63 @@ class _MeditationSessionScreenState extends State<_MeditationSessionScreen>
                           clipBehavior: Clip.none,
                           padding: const EdgeInsets.symmetric(vertical: 40),
                           child: Column(children: [
-                    // Atemkugel
-                    Transform.scale(
-                      scale: scale,
-                      child: Container(
-                        width: 160,
-                        height: 160,
-                        decoration: BoxDecoration(
-                          shape: BoxShape.circle,
-                          gradient: RadialGradient(
-                            colors: [
-                              widget.color.withValues(alpha: 0.9),
-                              widget.color.withValues(alpha: 0.4),
-                              widget.color.withValues(alpha: 0.1),
-                            ],
-                          ),
-                          boxShadow: [
-                            BoxShadow(
-                              color: widget.color
-                                  .withValues(alpha: 0.4 + scale * 0.2),
-                              blurRadius: 40 + scale * 20,
-                              spreadRadius: 10,
+                            // Atemkugel
+                            Transform.scale(
+                              scale: scale,
+                              child: Container(
+                                width: 160,
+                                height: 160,
+                                decoration: BoxDecoration(
+                                  shape: BoxShape.circle,
+                                  gradient: RadialGradient(
+                                    colors: [
+                                      widget.color.withValues(alpha: 0.9),
+                                      widget.color.withValues(alpha: 0.4),
+                                      widget.color.withValues(alpha: 0.1),
+                                    ],
+                                  ),
+                                  boxShadow: [
+                                    BoxShadow(
+                                      color: widget.color
+                                          .withValues(alpha: 0.4 + scale * 0.2),
+                                      blurRadius: 40 + scale * 20,
+                                      spreadRadius: 10,
+                                    ),
+                                  ],
+                                ),
+                              ),
                             ),
-                          ],
-                        ),
-                      ),
-                    ),
-                    const SizedBox(height: 24),
-                    // Atemphase
-                    Text(
-                      phase,
-                      style: TextStyle(
-                        color: widget.color,
-                        fontSize: 20,
-                        fontWeight: FontWeight.bold,
-                        letterSpacing: 0,
-                      ),
-                    ),
-                    const SizedBox(height: 16),
-                    // Aktueller Schritt
-                    if (widget.steps.isNotEmpty)
-                      Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 32),
-                        child: AnimatedSwitcher(
-                          duration: const Duration(milliseconds: 300),
-                          child: Text(
-                            widget.steps[_currentStep],
-                            key: ValueKey(_currentStep),
-                            textAlign: TextAlign.center,
-                            style: const TextStyle(
-                              color: Colors.white70,
-                              fontSize: 16,
-                              height: 1.5,
+                            const SizedBox(height: 24),
+                            // Atemphase
+                            Text(
+                              phase,
+                              style: TextStyle(
+                                color: widget.color,
+                                fontSize: 20,
+                                fontWeight: FontWeight.bold,
+                                letterSpacing: 0,
+                              ),
                             ),
-                          ),
-                        ),
-                      ),
+                            const SizedBox(height: 16),
+                            // Aktueller Schritt
+                            if (widget.steps.isNotEmpty)
+                              Padding(
+                                padding:
+                                    const EdgeInsets.symmetric(horizontal: 32),
+                                child: AnimatedSwitcher(
+                                  duration: const Duration(milliseconds: 300),
+                                  child: Text(
+                                    widget.steps[_currentStep],
+                                    key: ValueKey(_currentStep),
+                                    textAlign: TextAlign.center,
+                                    style: const TextStyle(
+                                      color: Colors.white70,
+                                      fontSize: 16,
+                                      height: 1.5,
+                                    ),
+                                  ),
+                                ),
+                              ),
                           ]),
                         ),
                       ),
@@ -2453,4 +2454,3 @@ class _MeditationSessionScreenState extends State<_MeditationSessionScreen>
     );
   }
 }
-

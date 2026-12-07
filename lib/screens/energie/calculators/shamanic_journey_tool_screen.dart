@@ -591,35 +591,35 @@ class _JourneyTimerScreenState extends State<_JourneyTimerScreen> {
         automaticallyImplyLeading: false,
       ),
       body: ListView(
-          padding: const EdgeInsets.all(24),
-          children: [
-            Container(
-              padding: const EdgeInsets.all(14),
-              decoration: WBBoxDecoration(
-                world: WBWorld.energie,
-                color: _kCardBg,
-                borderRadius: BorderRadius.circular(12),
-                border: Border.all(color: _kDeep.withValues(alpha: 0.4)),
-              ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  const Text('Deine Absicht',
-                      style: TextStyle(
-                          color: _kDeep,
-                          fontSize: 14,
-                          fontWeight: FontWeight.w700,
-                          letterSpacing: 0)),
-                  const SizedBox(height: 6),
-                  PlainText(widget.intention,
-                      style: const TextStyle(
-                          color: Colors.white, fontSize: 16, height: 1.4)),
-                ],
-              ),
+        padding: const EdgeInsets.all(24),
+        children: [
+          Container(
+            padding: const EdgeInsets.all(14),
+            decoration: WBBoxDecoration(
+              world: WBWorld.energie,
+              color: _kCardBg,
+              borderRadius: BorderRadius.circular(12),
+              border: Border.all(color: _kDeep.withValues(alpha: 0.4)),
             ),
-            const SizedBox(height: 24),
-            ...(_done ? _donePart() : _runningPart()),
-          ],
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const Text('Deine Absicht',
+                    style: TextStyle(
+                        color: _kDeep,
+                        fontSize: 14,
+                        fontWeight: FontWeight.w700,
+                        letterSpacing: 0)),
+                const SizedBox(height: 6),
+                PlainText(widget.intention,
+                    style: const TextStyle(
+                        color: Colors.white, fontSize: 16, height: 1.4)),
+              ],
+            ),
+          ),
+          const SizedBox(height: 24),
+          ...(_done ? _donePart() : _runningPart()),
+        ],
       ),
     );
   }

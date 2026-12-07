@@ -148,25 +148,27 @@ class _AnimatedSacredGeometryScreenState
                         ),
                       )
                     : GestureDetector(
-                    onPanUpdate: (d) {
-                      setState(() => _userRotation += d.delta.dx / 100);
-                    },
-                    child: AnimatedBuilder(
-                      animation: Listenable.merge([_draw, _rotate]),
-                      builder: (_, __) {
-                        return CustomPaint(
-                          size: Size.infinite,
-                          painter: _GeometryPainter(
-                            pattern: _current,
-                            progress: _draw.value,
-                            rotation: _userRotation +
-                                (_autoRotate ? _rotate.value * 2 * math.pi : 0),
-                            color: _accent,
-                          ),
-                        );
-                      },
-                    ),
-                  ),
+                        onPanUpdate: (d) {
+                          setState(() => _userRotation += d.delta.dx / 100);
+                        },
+                        child: AnimatedBuilder(
+                          animation: Listenable.merge([_draw, _rotate]),
+                          builder: (_, __) {
+                            return CustomPaint(
+                              size: Size.infinite,
+                              painter: _GeometryPainter(
+                                pattern: _current,
+                                progress: _draw.value,
+                                rotation: _userRotation +
+                                    (_autoRotate
+                                        ? _rotate.value * 2 * math.pi
+                                        : 0),
+                                color: _accent,
+                              ),
+                            );
+                          },
+                        ),
+                      ),
               ),
             ),
           ),
@@ -476,7 +478,9 @@ class _GeometryPainter extends CustomPainter {
       c,
       for (var i = 0; i < 6; i++) c + Offset.fromDirection(i * math.pi / 3, r),
       for (var i = 0; i < 12; i++)
-        c + Offset.fromDirection(i * math.pi / 6, i.isEven ? 2 * r : r * math.sqrt(3)),
+        c +
+            Offset.fromDirection(
+                i * math.pi / 6, i.isEven ? 2 * r : r * math.sqrt(3)),
     ];
     final perCircleProgress = 1.0 / circles.length;
     for (var i = 0; i < circles.length; i++) {

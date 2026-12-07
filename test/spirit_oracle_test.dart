@@ -13,25 +13,50 @@ void main() {
 
   const dreams = <String, List<String>>{
     'Ich habe heute ein Eis gegessen und war bei Butter und Brot.': [],
-    'Ich bin über die Häuser geflogen und dann ins Meer gestürzt.': ['meer', 'fliegen', 'fallen', 'haus'],
-    'Zwei Wölfe liefen mir hinterher, ich floh durch die Haustür.': ['wolf', 'verfolgtwerden', 'tuer'],
+    'Ich bin über die Häuser geflogen und dann ins Meer gestürzt.': [
+      'meer',
+      'fliegen',
+      'fallen',
+      'haus'
+    ],
+    'Zwei Wölfe liefen mir hinterher, ich floh durch die Haustür.': [
+      'wolf',
+      'verfolgtwerden',
+      'tuer'
+    ],
     'Mir sind alle Zähne ausgefallen.': ['zaehne_verlieren'],
-    'Mein Exfreund stand im Regen auf der Treppe.': ['regen', 'ex_partner', 'treppe'],
+    'Mein Exfreund stand im Regen auf der Treppe.': [
+      'regen',
+      'ex_partner',
+      'treppe'
+    ],
     'Ich war mit meinem Ex-Freund am Fluss.': ['fluss', 'ex_partner'],
-    'Hunderte Leute standen unter dem Regenbogen, es war bloß ein Windelwitz.': [],
+    'Hunderte Leute standen unter dem Regenbogen, es war bloß ein Windelwitz.':
+        [],
     'Mir fiel ein, dass ich den Zug verpasst habe.': ['zu_spaet'],
     'Ich bin in ein tiefes Loch gefallen.': ['fallen'],
     'Das Geschenk hat mir gut gefallen.': [],
     'Der Junge spielte mit einem Schäferhund.': ['hund', 'kind'],
-    'Eine junge Frau ahnte nichts, ich werde verschwinden und mich verbergen.': [],
+    'Eine junge Frau ahnte nichts, ich werde verschwinden und mich verbergen.':
+        [],
     'Die Bremsen am Auto haben nicht funktioniert.': ['auto_unkontrollierbar'],
     'Auf diese Weise ist alles durchaus gut verlaufen.': [],
     'Ein weiser alter Mann gab mir eine Kerze.': ['kerze', 'lehrer'],
-    'Die Fluesse waren voller Goldfische und Wasserschlangen.': ['wasser', 'fluss', 'schlange', 'fisch'],
+    'Die Fluesse waren voller Goldfische und Wasserschlangen.': [
+      'wasser',
+      'fluss',
+      'schlange',
+      'fisch'
+    ],
     'In der Pruefung war ich nackt.': ['nackt', 'pruefung'],
     'Ich kam zu spät zur Schule.': ['zu_spaet'],
-    'Das Kätzchen und die Hündin schliefen auf hohen Bergen.': ['berg', 'hund', 'katze'],
-    'Ich will nächste Woche meinen Einfluss überprüfen und die Steuer regeln.': [],
+    'Das Kätzchen und die Hündin schliefen auf hohen Bergen.': [
+      'berg',
+      'hund',
+      'katze'
+    ],
+    'Ich will nächste Woche meinen Einfluss überprüfen und die Steuer regeln.':
+        [],
     'Meine verstorbene Mutter hat gelacht.': ['mutter', 'verstorbener'],
     'Ich habe mich im Wald verlaufen.': ['verirren'],
     'Um 3:30 Uhr wachte ich auf, mir fiel nichts ein.': [],

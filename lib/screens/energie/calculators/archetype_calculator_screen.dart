@@ -755,12 +755,14 @@ class _ArchetypeCalculatorScreenState extends State<ArchetypeCalculatorScreen>
                         ),
                       ),
                       const SizedBox(height: 16),
-                      _buildDetailedInfoRow('Was dich antreibt',
+                      _buildDetailedInfoRow(
+                          'Was dich antreibt',
                           _firstSentences(
                               _getPersonalizedMotivation(archetypeName))),
                       _buildDetailedInfoRow('Was du fürchtest',
                           _getPersonalizedFear(archetypeName)),
-                      _buildDetailedInfoRow('Deine Superkraft',
+                      _buildDetailedInfoRow(
+                          'Deine Superkraft',
                           _firstSentences(
                               _getPersonalizedStrength(archetypeName))),
                       _buildDetailedInfoRow('Deine Falle',

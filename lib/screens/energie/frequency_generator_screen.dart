@@ -108,9 +108,9 @@ class _FrequencyGeneratorScreenState extends State<FrequencyGeneratorScreen>
   Source _sourceOf(FrequencyPreset preset) => switch (preset.category) {
         'binaural' =>
           BytesSource(binauralWav(preset.frequency), mimeType: 'audio/wav'),
-        'planetary' => AssetSource(
-            'audio/frequency_${preset.id.replaceAll('planet_', '')}_'
-            '${(preset.frequency * 100).round()}.mp3'),
+        'planetary' =>
+          AssetSource('audio/frequency_${preset.id.replaceAll('planet_', '')}_'
+              '${(preset.frequency * 100).round()}.mp3'),
         _ => AssetSource('audio/frequency_${preset.frequency.round()}hz.mp3'),
       };
 
@@ -272,8 +272,8 @@ class _FrequencyGeneratorScreenState extends State<FrequencyGeneratorScreen>
   }
 
   Widget _buildGoals() {
-    final active = frequencyGoals
-        .indexWhere((g) => g.presetId == _activePreset?.id);
+    final active =
+        frequencyGoals.indexWhere((g) => g.presetId == _activePreset?.id);
     return Padding(
       padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
       child: Column(
@@ -623,110 +623,108 @@ class _FrequencyGeneratorScreenState extends State<FrequencyGeneratorScreen>
   }
 
   Widget _presetTile(FrequencyPreset preset) {
-        final isActive = _activePreset?.id == preset.id;
+    final isActive = _activePreset?.id == preset.id;
 
-        return GestureDetector(
-          onTap: () => _playPreset(preset),
-          child: Container(
-            margin: const EdgeInsets.fromLTRB(16, 0, 16, 12),
-            padding: const EdgeInsets.all(16),
-            decoration: WBBoxDecoration(
-              world: WBWorld.energie,
-              gradient: isActive
-                  ? LinearGradient(
-                      colors: [
-                        _getCategoryColor(preset.category)
-                            .withValues(alpha: 0.2),
-                        _getCategoryColor(preset.category)
-                            .withValues(alpha: 0.1),
-                      ],
-                    )
-                  : null,
-              color: isActive ? null : Colors.white.withValues(alpha: 0.05),
-              borderRadius: BorderRadius.circular(12),
-              border: Border.all(
-                color: isActive
-                    ? _getCategoryColor(preset.category)
-                    : Colors.white.withValues(alpha: 0.1),
-                width: isActive ? 2 : 1,
+    return GestureDetector(
+      onTap: () => _playPreset(preset),
+      child: Container(
+        margin: const EdgeInsets.fromLTRB(16, 0, 16, 12),
+        padding: const EdgeInsets.all(16),
+        decoration: WBBoxDecoration(
+          world: WBWorld.energie,
+          gradient: isActive
+              ? LinearGradient(
+                  colors: [
+                    _getCategoryColor(preset.category).withValues(alpha: 0.2),
+                    _getCategoryColor(preset.category).withValues(alpha: 0.1),
+                  ],
+                )
+              : null,
+          color: isActive ? null : Colors.white.withValues(alpha: 0.05),
+          borderRadius: BorderRadius.circular(12),
+          border: Border.all(
+            color: isActive
+                ? _getCategoryColor(preset.category)
+                : Colors.white.withValues(alpha: 0.1),
+            width: isActive ? 2 : 1,
+          ),
+        ),
+        child: Row(
+          children: [
+            Container(
+              width: 50,
+              height: 50,
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                color:
+                    _getCategoryColor(preset.category).withValues(alpha: 0.2),
+              ),
+              child: Center(
+                child: WBEmojiIcon(preset.icon, size: 24),
               ),
             ),
-            child: Row(
-              children: [
-                Container(
-                  width: 50,
-                  height: 50,
-                  decoration: BoxDecoration(
-                    shape: BoxShape.circle,
-                    color: _getCategoryColor(preset.category)
-                        .withValues(alpha: 0.2),
-                  ),
-                  child: Center(
-                    child: WBEmojiIcon(preset.icon, size: 24),
-                  ),
-                ),
-                const SizedBox(width: 16),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        preset.name,
-                        style: const TextStyle(
-                          color: Colors.white,
-                          fontSize: 16,
-                          fontWeight: FontWeight.bold,
-                        ),
-                      ),
-                      const SizedBox(height: 4),
-                      Text(
-                        preset.description,
-                        style: const TextStyle(
-                          color: Colors.white54,
-                          fontSize: 14,
-                        ),
-                      ),
-                      const SizedBox(height: 8),
-                      Text(
-                        preset.benefit,
-                        style: TextStyle(
-                          color: wbReadable(_getCategoryColor(preset.category))
-                              .withValues(alpha: 0.8),
-                          fontSize: 14,
-                          height: 1.3,
-                        ),
-                        maxLines: 2,
-                        overflow: TextOverflow.ellipsis,
-                      ),
-                    ],
-                  ),
-                ),
-                const SizedBox(width: 12),
-                Column(
-                  children: [
-                    Text(
-                      '${preset.frequency.toStringAsFixed(preset.frequency < 100 ? 1 : 0)} Hz',
-                      style: TextStyle(
-                        color: wbReadable(_getCategoryColor(preset.category)),
-                        fontSize: 14,
-                        fontWeight: FontWeight.bold,
-                      ),
+            const SizedBox(width: 16),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    preset.name,
+                    style: const TextStyle(
+                      color: Colors.white,
+                      fontSize: 16,
+                      fontWeight: FontWeight.bold,
                     ),
-                    if (isActive && _isPlaying)
-                      Container(
-                        margin: const EdgeInsets.only(top: 8),
-                        width: 8,
-                        height: 8,
-                        decoration: BoxDecoration(
-                          shape: BoxShape.circle,
-                          color: _getCategoryColor(preset.category),
-                        ),
-                      ),
-                  ],
+                  ),
+                  const SizedBox(height: 4),
+                  Text(
+                    preset.description,
+                    style: const TextStyle(
+                      color: Colors.white54,
+                      fontSize: 14,
+                    ),
+                  ),
+                  const SizedBox(height: 8),
+                  Text(
+                    preset.benefit,
+                    style: TextStyle(
+                      color: wbReadable(_getCategoryColor(preset.category))
+                          .withValues(alpha: 0.8),
+                      fontSize: 14,
+                      height: 1.3,
+                    ),
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(width: 12),
+            Column(
+              children: [
+                Text(
+                  '${preset.frequency.toStringAsFixed(preset.frequency < 100 ? 1 : 0)} Hz',
+                  style: TextStyle(
+                    color: wbReadable(_getCategoryColor(preset.category)),
+                    fontSize: 14,
+                    fontWeight: FontWeight.bold,
+                  ),
                 ),
+                if (isActive && _isPlaying)
+                  Container(
+                    margin: const EdgeInsets.only(top: 8),
+                    width: 8,
+                    height: 8,
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      color: _getCategoryColor(preset.category),
+                    ),
+                  ),
               ],
             ),
-          ),
-        );
+          ],
+        ),
+      ),
+    );
   }
 }

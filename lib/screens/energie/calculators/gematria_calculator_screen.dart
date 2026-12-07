@@ -268,8 +268,7 @@ class _GematriaCalculatorScreenState extends State<GematriaCalculatorScreen>
     // Dynamisch basierend auf Numerologie UND Gematria
     final String karmaInsight = _getKarmaInsight(_lifePathNumber);
     final String soulOrigin = _getSoulOrigin(_soulNumber);
-    final String pastLifePattern =
-        _getPastLifePattern(_soulNumber);
+    final String pastLifePattern = _getPastLifePattern(_soulNumber);
 
     return '$name, dein Name trägt die Schwingung $vibration – ${_getVibrationQuality(vibration)}. Diese Frequenz ist dein kosmischer Fingerabdruck, eingeprägt seit Äonen.\n\n$soulOrigin\n\n$pastLifePattern\n\n$karmaInsight\n\nAls Kind spürtest du wahrscheinlich manchmal, dass du "anders" bist. ${_getChildhoodMemoryPattern(_personalityNumber)} Das ist die Erinnerung deiner Seele. Dein Name ruft diese alte Weisheit wach.';
   }
@@ -277,30 +276,24 @@ class _GematriaCalculatorScreenState extends State<GematriaCalculatorScreen>
   String _getChildhoodText(String name, int number) {
     final String soulLessons = _getSoulNumberChildhoodLessons(number);
     final String earlyTraits = _getEarlyPersonalityTraits(_personalityNumber);
-    final String familyDynamics =
-        _getFamilyKarmaPattern(number);
+    final String familyDynamics = _getFamilyKarmaPattern(number);
 
     return '$name, deine Kindheit wurde von der Seelen-Zahl $number geprägt – ${_getNumberQuality(number)}. Diese Phase war fundamental.\n\n$soulLessons\n\n$earlyTraits\n\n$familyDynamics\n\nSchau zurück: Erkennst du das Muster? Jede Freude, jeder Schmerz formte dich genau so, wie du sein solltest.';
   }
 
   String _getYoungAdultText(String name, int number) {
-    final String destinyUnfolding =
-        _getDestinyUnfoldingPattern(number);
-    final String relationshipKarma =
-        _getRelationshipKarmaPattern(_soulNumber);
-    final String careerSeeds =
-        _getCareerSeedsPattern(_lifePathNumber);
+    final String destinyUnfolding = _getDestinyUnfoldingPattern(number);
+    final String relationshipKarma = _getRelationshipKarmaPattern(_soulNumber);
+    final String careerSeeds = _getCareerSeedsPattern(_lifePathNumber);
 
     return '$name, zwischen 21 und 35 Jahren begann deine Schicksals-Zahl $number sich zu manifestieren – ${_getNumberQuality(number)}. Dies war deine Experimentier-Phase.\n\n$destinyUnfolding\n\n$relationshipKarma\n\n$careerSeeds\n\nALLES war Teil des Plans. Jeder "Fehler" war ein notwendiger Schritt.';
   }
 
   String _getPresentStoryText(String name, int age, int vibration) {
-    final String currentPhaseEnergy =
-        _getCurrentPhaseEnergy(_personalYear);
+    final String currentPhaseEnergy = _getCurrentPhaseEnergy(_personalYear);
     final String activationCode =
         _getActivationCode(_soulNumber, _destinyNumber, _lifePathNumber);
-    final String nowMoment =
-        _getNowMomentGuidance(_expressionNumber);
+    final String nowMoment = _getNowMomentGuidance(_expressionNumber);
 
     return '$name, JETZT – mit $age Jahren stehst du an einem kraftvollen Punkt. ${_getAgeWisdomInsight(age)} Du trägst die Weisheit deiner Vergangenheit in dir.\n\n$currentPhaseEnergy\n\n$activationCode\n\n$nowMoment\n\nDie Gegenwart ist der einzige Moment mit Macht. JETZT ist ein Geschenk. Das Universum bereitet dich auf etwas Größeres vor.';
   }
@@ -308,20 +301,16 @@ class _GematriaCalculatorScreenState extends State<GematriaCalculatorScreen>
   String _getCurrentMissionText(String name, int soul, int destiny) {
     final String missionBlueprint =
         _getMissionBlueprint(soul, destiny, _lifePathNumber);
-    final String uniqueGift =
-        _getUniqueGiftPattern(_expressionNumber);
+    final String uniqueGift = _getUniqueGiftPattern(_expressionNumber);
     final String worldImpact = _getWorldImpactVision(destiny);
 
     return '$name, deine Lebensaufgabe ist in den Zahlen kodiert: Seelen-Zahl $soul (${_getNumberQuality(soul)}) + Schicksals-Zahl $destiny (${_getNumberQuality(destiny)}) = deine Mission.\n\n$missionBlueprint\n\n$uniqueGift\n\n$worldImpact\n\nHöre auf, dich klein zu machen – es ist Zeit, zu strahlen!';
   }
 
   String _getHiddenTalentsText(String name, int vibration) {
-    final String dormantAbilities =
-        _getDormantAbilities(_personalityNumber);
-    final String intuitiveGifts =
-        _getIntuitiveGifts(_soulNumber);
-    final String creativeChannels =
-        _getCreativeChannels(_soulNumber);
+    final String dormantAbilities = _getDormantAbilities(_personalityNumber);
+    final String intuitiveGifts = _getIntuitiveGifts(_soulNumber);
+    final String creativeChannels = _getCreativeChannels(_soulNumber);
 
     return '$name, tief in dir schlummern Fähigkeiten. Die Gematria-Zahl $vibration (${_getVibrationQuality(vibration)}) ist dein Tresorschlüssel.\n\n$dormantAbilities\n\n$intuitiveGifts\n\n$creativeChannels\n\nHör auf deine Intuition – sie wird dich zu deinen verborgenen Talenten führen.';
   }
@@ -329,10 +318,8 @@ class _GematriaCalculatorScreenState extends State<GematriaCalculatorScreen>
   String _getFutureStoryText(String name, int vibration) {
     final String timelineVision =
         _getTimelineVision(_personalYear, _lifePathNumber);
-    final String upcomingLessons =
-        _getUpcomingLessons(_destinyNumber);
-    final String manifestationPath =
-        _getManifestationPath(_expressionNumber);
+    final String upcomingLessons = _getUpcomingLessons(_destinyNumber);
+    final String manifestationPath = _getManifestationPath(_expressionNumber);
 
     return '$name, die Zukunft ist ein Feld unendlicher Möglichkeiten. Dein Name (Schwingung $vibration) ist dein Kompass.\n\n$timelineVision\n\n$upcomingLessons\n\n$manifestationPath\n\nDeine größte Zeit liegt noch vor dir. Was kommt, ist die Erfüllung. Das Beste ist noch nicht geschehen!';
   }
@@ -1036,7 +1023,8 @@ class _GematriaCalculatorScreenState extends State<GematriaCalculatorScreen>
           const SizedBox(height: 20),
           _forYou(
             _latinFirstName,
-            meaning: 'Dein Vorname allein führt zur ${_digit(_latinFirstName)}, '
+            meaning:
+                'Dein Vorname allein führt zur ${_digit(_latinFirstName)}, '
                 '${_meaningOf(_latinFirstName).theme}. Dein voller Name führt '
                 'zur ${_digit(_latinFullName)}, '
                 '${_meaningOf(_latinFullName).theme}.',

@@ -31,8 +31,7 @@ void main() {
     final now = DateTime(2026, 3, 30, 8);
     // Summer time starts on 29 March 2026.
     expect(practiceStreak(['2026-03-28', '2026-03-29'], now), 2);
-    expect(
-        practiceStreak(['2026-03-28', '2026-03-29', '2026-03-30'], now), 3);
+    expect(practiceStreak(['2026-03-28', '2026-03-29', '2026-03-30'], now), 3);
     expect(practiceStreak(['2026-03-28'], now), 0);
     expect(practiceStreak([], now), 0);
     expect(daysBetween(DateTime(2026, 3, 28, 23), now), 2);

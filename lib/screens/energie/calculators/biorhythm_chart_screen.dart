@@ -763,8 +763,8 @@ class _Cycle {
 
   /// Strong, calm, changing.
   final List<String> tips;
-  const _Cycle(this.code, this.label, this.length, this.color, this.emoji,
-      this.tips);
+  const _Cycle(
+      this.code, this.label, this.length, this.color, this.emoji, this.tips);
 
   String tip(double v) => tips[v.abs() < 0.2 ? 2 : (v > 0 ? 0 : 1)];
 }
@@ -925,4 +925,3 @@ class _BiorhythmChartPainter extends CustomPainter {
       old.reveal != reveal ||
       old.cycles.length != cycles.length;
 }
-

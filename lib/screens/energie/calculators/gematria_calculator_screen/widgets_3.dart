@@ -91,8 +91,8 @@ extension _Widgets3 on _GematriaCalculatorScreenState {
     if (!pair.valid) {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
-          content: Text(
-              'Bitte schreib beide Namen mit lateinischen Buchstaben.'),
+          content:
+              Text('Bitte schreib beide Namen mit lateinischen Buchstaben.'),
         ),
       );
       return null;

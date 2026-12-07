@@ -146,8 +146,9 @@ class _DreamJournalScreenState extends State<DreamJournalScreen> {
     'uhr': {'de': 'Zeit, Vergänglichkeit, innerer Druck', 'arch': 'Der Weise'},
   };
 
-  static final _words =
-      DreamWordIndex({for (final k in _symbolDict.keys) k: [k]});
+  static final _words = DreamWordIndex({
+    for (final k in _symbolDict.keys) k: [k]
+  });
 
   List<String> _detectSymbols(String text) => _words.match(text);
 
@@ -393,8 +394,8 @@ class _DreamJournalScreenState extends State<DreamJournalScreen> {
                       'für: ${_symbolDict[symbols.first]!['de']}.',
                   today: 'Achte heute einmal darauf, wo dir dieses Thema im '
                       'Alltag begegnet. Schreib einen Satz dazu auf.',
-                  question: dreamQuestion(
-                      symbols.first, _symbolName(symbols.first)),
+                  question:
+                      dreamQuestion(symbols.first, _symbolName(symbols.first)),
                   source: 'Traum-Tagebuch',
                   tool: 'Traumdeutung',
                 ),
@@ -509,8 +510,8 @@ class _DreamJournalScreenState extends State<DreamJournalScreen> {
                       );
                       if (!mounted) return;
                       if (saved == null) {
-                        ScaffoldMessenger.of(context).showSnackBar(
-                            const SnackBar(
+                        ScaffoldMessenger.of(context)
+                            .showSnackBar(const SnackBar(
                                 content: Text('Der Traum konnte nicht '
                                     'gespeichert werden. Bist du online?')));
                         return;

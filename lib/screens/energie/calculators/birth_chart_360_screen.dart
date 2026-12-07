@@ -799,8 +799,7 @@ class _ZodiacWheelPainter extends CustomPainter {
     Color(0xFF7C4DFF),
   ];
 
-  static double _radius(Size size) =>
-      math.min(size.width, size.height) / 2 - 8;
+  static double _radius(Size size) => math.min(size.width, size.height) / 2 - 8;
 
   /// Middle of the disc of a planet at [longitude].
   static Offset planetAt(Size size, double longitude) {

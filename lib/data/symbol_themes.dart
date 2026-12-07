@@ -1,8 +1,8 @@
 // Signs that fit a theme, and how to draw them with one finger.
 
 class SymbolTheme {
-  const SymbolTheme(this.name, this.signs, this.sentence, this.step,
-      this.question);
+  const SymbolTheme(
+      this.name, this.signs, this.sentence, this.step, this.question);
 
   final String name;
   final List<String> signs;
@@ -66,21 +66,34 @@ const symbolThemes = [
 ];
 
 const symbolDrawing = {
-  'Lotus': 'Ein spitzes Blatt in die Mitte, dann links und rechts je zwei Blätter dazu.',
-  'Om': 'Eine große Drei, rechts daran ein Schwung, oben ein kleiner Bogen mit einem Punkt.',
+  'Lotus':
+      'Ein spitzes Blatt in die Mitte, dann links und rechts je zwei Blätter dazu.',
+  'Om':
+      'Eine große Drei, rechts daran ein Schwung, oben ein kleiner Bogen mit einem Punkt.',
   'Triskele': 'Drei Spiralen, die alle in der Mitte beginnen.',
-  'Hamsa': 'Eine offene Hand mit drei Fingern in der Mitte und je einem Daumen außen. In die Handfläche ein Auge.',
-  'Auge des Horus': 'Ein Auge mit Braue, darunter ein Strich nach unten und eine Linie, die sich einrollt.',
+  'Hamsa':
+      'Eine offene Hand mit drei Fingern in der Mitte und je einem Daumen außen. In die Handfläche ein Auge.',
+  'Auge des Horus':
+      'Ein Auge mit Braue, darunter ein Strich nach unten und eine Linie, die sich einrollt.',
   'Mjölnir': 'Ein kurzer Stiel, daran ein breiter Hammerkopf nach unten.',
-  'Skarabäus': 'Ein ovaler Käfer, ein Strich für die Flügel, sechs Beine, darüber die Sonne als Kreis.',
-  'Ankh': 'Ein Kreuz, und oben statt des Balkens eine Schlaufe wie ein Tropfen.',
+  'Skarabäus':
+      'Ein ovaler Käfer, ein Strich für die Flügel, sechs Beine, darüber die Sonne als Kreis.',
+  'Ankh':
+      'Ein Kreuz, und oben statt des Balkens eine Schlaufe wie ein Tropfen.',
   'Trishula': 'Ein langer Stab, oben drei Spitzen. Die äußeren sind gebogen.',
-  'Tonatiuh-Scheibe': 'Ein Kreis, ein größerer Kreis darum, dann Strahlen nach allen Seiten.',
-  'Endloser Knoten': 'Ein Band, das sich immer wieder kreuzt und dort ankommt, wo es begonnen hat.',
-  'Baum des Lebens': 'Zehn Kreise: drei links, drei rechts, vier in der Mitte. Verbinde sie mit Linien.',
-  'Vegvísir': 'Vier Linien, die sich in der Mitte kreuzen. An jedes der acht Enden ein paar kleine Querstriche.',
-  'Awen': 'Drei Strahlen, die oben eng beieinander sind und nach unten auseinandergehen.',
-  'Dharma-Rad': 'Ein Kreis mit acht Speichen und einem kleinen Kreis in der Mitte.',
-  'Djed-Pfeiler': 'Ein senkrechter Pfeiler, oben vier kurze Querbalken übereinander.',
+  'Tonatiuh-Scheibe':
+      'Ein Kreis, ein größerer Kreis darum, dann Strahlen nach allen Seiten.',
+  'Endloser Knoten':
+      'Ein Band, das sich immer wieder kreuzt und dort ankommt, wo es begonnen hat.',
+  'Baum des Lebens':
+      'Zehn Kreise: drei links, drei rechts, vier in der Mitte. Verbinde sie mit Linien.',
+  'Vegvísir':
+      'Vier Linien, die sich in der Mitte kreuzen. An jedes der acht Enden ein paar kleine Querstriche.',
+  'Awen':
+      'Drei Strahlen, die oben eng beieinander sind und nach unten auseinandergehen.',
+  'Dharma-Rad':
+      'Ein Kreis mit acht Speichen und einem kleinen Kreis in der Mitte.',
+  'Djed-Pfeiler':
+      'Ein senkrechter Pfeiler, oben vier kurze Querbalken übereinander.',
   'Yggdrasil': 'Ein Stamm, oben weite Äste, unten ebenso weite Wurzeln.',
 };

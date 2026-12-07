@@ -273,12 +273,18 @@ class _SacredSymbolsScreenState extends State<SacredSymbolsScreen> {
               title: name,
               picture: Center(child: WBEmojiIcon(s.glyph, size: 200)),
               steps: [
-                const PracticeStep('Ansehen',
-                    'Schau das Zeichen ruhig an. Folge den Linien mit den Augen.', 40),
-                PracticeStep('Nachzeichnen',
-                    'Zeichne es mit dem Finger in die Luft oder auf Papier. $draw', 40),
-                PracticeStep('Atmen',
-                    'Schließ die Augen und atme langsam. Denk beim Ausatmen: ${theme.sentence}', 40),
+                const PracticeStep(
+                    'Ansehen',
+                    'Schau das Zeichen ruhig an. Folge den Linien mit den Augen.',
+                    40),
+                PracticeStep(
+                    'Nachzeichnen',
+                    'Zeichne es mit dem Finger in die Luft oder auf Papier. $draw',
+                    40),
+                PracticeStep(
+                    'Atmen',
+                    'Schließ die Augen und atme langsam. Denk beim Ausatmen: ${theme.sentence}',
+                    40),
               ],
               closing: forYou,
             ),

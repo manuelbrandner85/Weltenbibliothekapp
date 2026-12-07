@@ -133,8 +133,7 @@ String wordMatchText(int value) {
   final close = [
     for (final e in _wordValues.entries)
       if (gematriaDigit(e.value) == digit) e,
-  ]..sort((a, b) =>
-      (a.value - value).abs().compareTo((b.value - value).abs()));
+  ]..sort((a, b) => (a.value - value).abs().compareTo((b.value - value).abs()));
   return 'Kein Wort aus unserer Liste hat genau den Wert $value. '
       'Dieselbe Grundzahl $digit haben: '
       '${close.take(3).map((e) => e.key).join(', ')}.';

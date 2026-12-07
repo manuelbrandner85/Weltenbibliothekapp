@@ -78,8 +78,7 @@ class _DreamPatternAnalysisScreenState
     ].join('\n');
     if (text == _saved) return;
     try {
-      await SpiritDiary.saveNote(
-          tool: 'Traum-Muster', result: text, note: '');
+      await SpiritDiary.saveNote(tool: 'Traum-Muster', result: text, note: '');
       if (!mounted) return;
       setState(() => _saved = text);
       ScaffoldMessenger.of(context).showSnackBar(
@@ -187,7 +186,8 @@ class _DreamPatternAnalysisScreenState
           ? jsonDecode(res.body) as Map<String, dynamic>
           : const <String, dynamic>{};
       final reply =
-          '${data['response'] ?? data['message'] ?? data['reply'] ?? ''}'.trim();
+          '${data['response'] ?? data['message'] ?? data['reply'] ?? ''}'
+              .trim();
       setState(() {
         if (reply.isEmpty) {
           _error = _offline;
@@ -293,7 +293,8 @@ class _DreamPatternAnalysisScreenState
               : '„${_name(symbol)}“ kommt in deinen Träumen immer wieder. Das '
                   'Thema dahinter beschäftigt dich wahrscheinlich gerade.',
           today: dreamStep(_patterns.mainMood),
-          question: symbol == null ? null : dreamQuestion(symbol, _name(symbol)),
+          question:
+              symbol == null ? null : dreamQuestion(symbol, _name(symbol)),
           source: 'Traum-Muster',
           tool: 'Traumdeutung',
           toolLabel: 'Traum aufschreiben',

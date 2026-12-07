@@ -16,8 +16,7 @@ class PracticeClock {
 
   bool get running => _end != null;
 
-  void start([DateTime? now]) =>
-      _end ??= (now ?? DateTime.now()).add(_left);
+  void start([DateTime? now]) => _end ??= (now ?? DateTime.now()).add(_left);
 
   void pause([DateTime? now]) {
     _left = left(now);

@@ -13,9 +13,8 @@ double _miss(double a, double b, int angle) {
   return ((d > 180 ? 360 - d : d) - angle).abs();
 }
 
-double _longitude(String planet, DateTime at) =>
-    NatalAstrology.longitudesAtJd(
-        NatalAstrology.julianDayFromUtc(at.toUtc()))[planet]!;
+double _longitude(String planet, DateTime at) => NatalAstrology.longitudesAtJd(
+    NatalAstrology.julianDayFromUtc(at.toUtc()))[planet]!;
 
 void main() {
   test('there are always three different influences with text and dates', () {
@@ -134,7 +133,8 @@ void main() {
       expect(natalStep(s), isNotEmpty);
     }
     List<Object?> keys(String category) => [
-          for (final r in spiritTableFallback('hd_meanings', category: category))
+          for (final r
+              in spiritTableFallback('hd_meanings', category: category))
             r['key'],
         ];
     for (final type in kHdTypeLabels.keys) {

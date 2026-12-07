@@ -182,11 +182,10 @@ class DreamWordIndex {
   };
 
   static final _patterns = {
-    'fallen':
-        RegExp(r'\b(?:bin|war|ist|sind|waren)\b[^.!?]*\bgefallen\b'),
-    'verfolgtwerden': RegExp(
-        r'\b(?:lief|liefen|laeuft|rannte|rannten|rennt|kam|kamen)\b'
-        r'[^.!?]*\bhinterher\b'),
+    'fallen': RegExp(r'\b(?:bin|war|ist|sind|waren)\b[^.!?]*\bgefallen\b'),
+    'verfolgtwerden':
+        RegExp(r'\b(?:lief|liefen|laeuft|rannte|rannten|rennt|kam|kamen)\b'
+            r'[^.!?]*\bhinterher\b'),
     'verirren': RegExp(r'\bverlief (?:mich|uns)\b|'
         r'\b(?:mich|uns)\b[^.!?]*\b(?:verlief|verlaufen)\b|'
         r'\b(?:finde|fand|finden|fanden) (?:den weg|den ausgang)[^.!?]*\bnicht\b'),
@@ -225,14 +224,16 @@ const _questions = {
   'rabe': 'Welche Nachricht oder Antwort erwartest du?',
   'hund': 'Auf wen kannst du dich verlassen?',
   'katze': 'Wo möchtest du mehr nach deinem eigenen Kopf leben?',
-  'spinne': 'Woran hast du lange gearbeitet, oder wo fühlst du dich verstrickt?',
+  'spinne':
+      'Woran hast du lange gearbeitet, oder wo fühlst du dich verstrickt?',
   'schmetterling': 'Was an dir hat sich im letzten Jahr verändert?',
   'mutter': 'Was hättest du ihr im Traum gern gesagt?',
   'vater': 'Was hättest du ihm im Traum gern gesagt?',
   'kind': 'Was hat dir als Kind Freude gemacht und fehlt dir heute?',
   'baby': 'Was ist in deinem Leben noch ganz neu und braucht Schutz?',
   'verstorbener': 'Woran erinnert dich dieser Mensch am liebsten?',
-  'fremder': 'Welche Eigenschaft hatte die fremde Person? Kennst du sie von dir?',
+  'fremder':
+      'Welche Eigenschaft hatte die fremde Person? Kennst du sie von dir?',
   'geliebter': 'Was wünschst du dir gerade von Nähe?',
   'ex_partner': 'Was hast du aus dieser Zeit gelernt?',
   'freund': 'Bei wem möchtest du dich mal wieder melden?',
@@ -240,7 +241,8 @@ const _questions = {
   'doppelgaenger': 'Was hat die andere Person getan, das du dich nicht traust?',
   'schatten_person': 'Was möchtest du gerade lieber nicht anschauen?',
   'fliegen': 'Wo fühlst du dich gerade frei, oder wo wärst du es gern?',
-  'fallen': 'Wo hast du das Gefühl, den Halt zu verlieren? Wer kann dich stützen?',
+  'fallen':
+      'Wo hast du das Gefühl, den Halt zu verlieren? Wer kann dich stützen?',
   'verfolgtwerden': 'Welcher Sache gehst du gerade aus dem Weg?',
   'nackt': 'Wo hast du Sorge, dass andere zu viel von dir sehen?',
   'zaehne_verlieren': 'Wo fühlst du dich im Moment unsicher?',

@@ -68,17 +68,17 @@ void main() {
     });
 
     test('"Mut" does not match "Mutter-Erde"', () {
-      expect(crystalReasons(findCrystal('Lepidocrocit')!, goal('Mut')), isEmpty);
+      expect(
+          crystalReasons(findCrystal('Lepidocrocit')!, goal('Mut')), isEmpty);
       expect(crystalReasons(findCrystal('Amazonit')!, goal('Mut')),
           ['Mut-zur-Wahrheit']);
     });
 
     test('chakra and element move a stone up, only own stones are offered', () {
-      expect(
-          rankCrystals(goal('Schutz'), chakra: 'Hals').first.name, 'Türkis');
+      expect(rankCrystals(goal('Schutz'), chakra: 'Hals').first.name, 'Türkis');
       final own = [findCrystal('Fluorit')!, findCrystal('Rubin')!];
-      expect(rankCrystals(goal('Mut'), from: own).map((c) => c.name),
-          ['Rubin']);
+      expect(
+          rankCrystals(goal('Mut'), from: own).map((c) => c.name), ['Rubin']);
       expect(rankCrystals(goal('Schutz'), from: own), isEmpty);
     });
 
@@ -137,15 +137,15 @@ void main() {
         for (var d = 1; d < 8; d++) hermeticLawOfTheDay(DateTime(2026, 3, d)),
       }, hasLength(7));
       for (final l in hermeticLaws) {
-        expect(l.taskFor('hier'), allOf(contains('hier'), isNot(contains('{'))));
+        expect(
+            l.taskFor('hier'), allOf(contains('hier'), isNot(contains('{'))));
       }
     });
   });
 
   test('every life path has its Sephira text and a path', () {
     for (var n = 1; n < 10; n++) {
-      final name =
-          KabbalahEngine.calculatePersonalSephira(n)['name'] as String;
+      final name = KabbalahEngine.calculatePersonalSephira(n)['name'] as String;
       final own = sephiraTexts[n - 1].name;
       // The sixth one is spelled differently in the two sources.
       expect(own.substring(0, 3), name.substring(0, 3));
@@ -167,7 +167,11 @@ void main() {
   group('Ahnen', () {
     test('the old tree is carried over once and stays on the device', () async {
       final old = jsonEncode({
-        'mother': {'name': 'Anna', 'profession': 'Köchin', 'theme': 'Mut, Fleiß'},
+        'mother': {
+          'name': 'Anna',
+          'profession': 'Köchin',
+          'theme': 'Mut, Fleiß'
+        },
         'mgrandma': {'name': '', 'theme': 'Sparsamkeit'},
         'father': {'name': '', 'theme': ''},
       });
@@ -193,8 +197,14 @@ void main() {
 
     test('a theme counts when two generations share it', () {
       final rows = [
-        {'relation': 'mother', 'known_traits': ['sparsam', 'Humor']},
-        {'relation': 'father', 'known_traits': ['Humor']},
+        {
+          'relation': 'mother',
+          'known_traits': ['sparsam', 'Humor']
+        },
+        {
+          'relation': 'father',
+          'known_traits': ['Humor']
+        },
         {'relation': 'grandfather_pat', 'healing_needed': 'große Sparsamkeit'},
         {'relation': 'other', 'gifts': 'Humor'},
       ];

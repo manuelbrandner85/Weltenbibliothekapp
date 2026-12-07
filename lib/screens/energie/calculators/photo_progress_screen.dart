@@ -103,8 +103,8 @@ class _PhotoProgressScreenState extends State<PhotoProgressScreen>
   Future<void> _addPhoto() async {
     if (kIsWeb) {
       ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
-        content: Text(
-            'Fotos gehen nur in der App auf dem Handy, nicht im Browser.'),
+        content:
+            Text('Fotos gehen nur in der App auf dem Handy, nicht im Browser.'),
         backgroundColor: Colors.orange,
       ));
       return;
@@ -220,7 +220,8 @@ class _PhotoProgressScreenState extends State<PhotoProgressScreen>
     } else {
       final days = daysBetween(DateTime.now(), next);
       final n = days.abs();
-      when = 'Nächstes Foto am ${_fmtDate(next)}, ${days == 0 ? 'also heute' : days > 0 ? 'in $n ${n == 1 ? 'Tag' : 'Tagen'}' : 'seit $n ${n == 1 ? 'Tag' : 'Tagen'} dran'}.';
+      when =
+          'Nächstes Foto am ${_fmtDate(next)}, ${days == 0 ? 'also heute' : days > 0 ? 'in $n ${n == 1 ? 'Tag' : 'Tagen'}' : 'seit $n ${n == 1 ? 'Tag' : 'Tagen'} dran'}.';
     }
     return WBPanel(
       world: WBWorld.energie,

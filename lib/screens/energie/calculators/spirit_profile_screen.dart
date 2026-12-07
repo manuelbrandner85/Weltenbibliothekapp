@@ -114,8 +114,7 @@ class _SpiritProfileScreenState extends State<SpiritProfileScreen> {
   Widget _forYou(int? year) {
     final scan = _scan;
     final at = scan?.at;
-    final recent =
-        at != null && DateTime.now().difference(at).inDays <= 30;
+    final recent = at != null && DateTime.now().difference(at).inDays <= 30;
     if (scan != null && (recent || year == null)) {
       return SpiritForYou(
         meaning: scan.meaning,

@@ -560,7 +560,8 @@ extension _Widgets1 on _GematriaCalculatorScreenState {
           const SizedBox(height: 24),
           _forYou(
             _soulNumber,
-            meaning: '${_hebrewFullName == 0 ? 'Deine Lebenszahl ist die $_lifePathNumber' : 'Deine Seelen-Zahl ist die $_soulNumber, aus dem hebräischen Wert $_hebrewFullName'}. '
+            meaning:
+                '${_hebrewFullName == 0 ? 'Deine Lebenszahl ist die $_lifePathNumber' : 'Deine Seelen-Zahl ist die $_soulNumber, aus dem hebräischen Wert $_hebrewFullName'}. '
                 'Sie steht für ${_meaningOf(_soulNumber).theme}. In der '
                 'Gematria begleitet dich das Thema von klein auf.',
             today: 'Such ein altes Foto von dir heraus. Schreib auf, was du '

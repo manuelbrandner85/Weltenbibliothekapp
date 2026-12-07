@@ -194,8 +194,10 @@ class _EpigenetikCoachScreenState extends State<EpigenetikCoachScreen> {
 
   // Aufeinanderfolgende Tage mit mindestens einer Praktik. Heute zählt erst,
   // wenn etwas abgehakt ist.
-  int get _streakDays =>
-      _last7Days.skip(_doneToday.isEmpty ? 1 : 0).takeWhile((n) => n > 0).length;
+  int get _streakDays => _last7Days
+      .skip(_doneToday.isEmpty ? 1 : 0)
+      .takeWhile((n) => n > 0)
+      .length;
 
   Future<void> _toggle(String id, [int daysAgo = 0]) async {
     final day = _days[daysAgo];

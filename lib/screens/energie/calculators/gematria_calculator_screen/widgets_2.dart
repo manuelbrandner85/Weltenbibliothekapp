@@ -42,11 +42,14 @@ extension _Widgets2 on _GematriaCalculatorScreenState {
             spacing: 8,
             runSpacing: 8,
             children: [
-              _buildValueChip('Hebräisch ${calc['hebrew']}', const Color(0xFFC79AFF)),
-              _buildValueChip('Lateinisch ${calc['latin']}', const Color(0xFFA855F7)),
-              _buildValueChip('Englisch ${calc['english']}', const Color(0xFF00BCD4)),
               _buildValueChip(
-                  'Pythagoreisch ${calc['pythagorean']}', const Color(0xFFA855F7)),
+                  'Hebräisch ${calc['hebrew']}', const Color(0xFFC79AFF)),
+              _buildValueChip(
+                  'Lateinisch ${calc['latin']}', const Color(0xFFA855F7)),
+              _buildValueChip(
+                  'Englisch ${calc['english']}', const Color(0xFF00BCD4)),
+              _buildValueChip('Pythagoreisch ${calc['pythagorean']}',
+                  const Color(0xFFA855F7)),
             ],
           ),
           const SizedBox(height: 8),

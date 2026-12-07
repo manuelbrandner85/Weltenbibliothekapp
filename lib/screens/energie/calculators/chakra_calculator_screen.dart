@@ -186,24 +186,24 @@ class _ChakraCalculatorScreenState extends State<ChakraCalculatorScreen>
                 child: _isLoading
                     ? const WBLoading(world: WBWorld.energie)
                     : Column(
-                            children: [
-                              _buildChakraWheelHeader(),
-                              _buildProfileHeader(),
-                              _buildTabBar(),
-                              Expanded(
-                                child: TabBarView(
-                                  controller: _tabController,
-                                  children: [
-                                    _buildChakraScoresTab(),
-                                    _buildBalanceTab(),
-                                    _buildBalanceTrackerTab(),
-                                    _buildAllChakrasTab(),
-                                    _buildJournalTab(),
-                                  ],
-                                ),
-                              ),
-                            ],
+                        children: [
+                          _buildChakraWheelHeader(),
+                          _buildProfileHeader(),
+                          _buildTabBar(),
+                          Expanded(
+                            child: TabBarView(
+                              controller: _tabController,
+                              children: [
+                                _buildChakraScoresTab(),
+                                _buildBalanceTab(),
+                                _buildBalanceTrackerTab(),
+                                _buildAllChakrasTab(),
+                                _buildJournalTab(),
+                              ],
+                            ),
                           ),
+                        ],
+                      ),
               ),
             ],
           );
@@ -273,10 +273,11 @@ class _ChakraCalculatorScreenState extends State<ChakraCalculatorScreen>
                 ),
                 if (_scan != null)
                   Text(
-                  'Balance: $_overallBalance/100',
-                  style: TextStyle(
-                      fontSize: 14, color: Colors.white.withValues(alpha: 0.6)),
-                ),
+                    'Balance: $_overallBalance/100',
+                    style: TextStyle(
+                        fontSize: 14,
+                        color: Colors.white.withValues(alpha: 0.6)),
+                  ),
                 Text(
                   _scan == null
                       ? 'Noch kein Scan gemacht'
@@ -1145,24 +1146,25 @@ class _ChakraCalculatorScreenState extends State<ChakraCalculatorScreen>
               const Spacer(),
               if (balance != null)
                 Container(
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-                decoration: WBBoxDecoration(
-                  world: WBWorld.energie,
-                  color: _getBalanceColor(balance).withValues(alpha: 0.15),
-                  borderRadius: BorderRadius.circular(8),
-                  border: Border.all(
-                      color: _getBalanceColor(balance).withValues(alpha: 0.6)),
-                ),
-                child: Text(
-                  '$balance% Balance',
-                  style: TextStyle(
-                    color: _getBalanceColor(balance),
-                    fontSize: 14,
-                    fontWeight: FontWeight.bold,
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                  decoration: WBBoxDecoration(
+                    world: WBWorld.energie,
+                    color: _getBalanceColor(balance).withValues(alpha: 0.15),
+                    borderRadius: BorderRadius.circular(8),
+                    border: Border.all(
+                        color:
+                            _getBalanceColor(balance).withValues(alpha: 0.6)),
+                  ),
+                  child: Text(
+                    '$balance% Balance',
+                    style: TextStyle(
+                      color: _getBalanceColor(balance),
+                      fontSize: 14,
+                      fontWeight: FontWeight.bold,
+                    ),
                   ),
                 ),
-              ),
             ],
           ),
           if (note.isNotEmpty) ...[

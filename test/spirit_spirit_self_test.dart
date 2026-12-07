@@ -57,7 +57,9 @@ void main() {
     expect(parseArchetypeResult('{"tied":[12]}'), isNull);
     final r = parseArchetypeResult('{"tied":[2,5],"at":null}')!;
     expect(r.name, contains(' und '));
-    final all = [for (var i = 0; i < 12; i++) ArchetypeResult([i], null)];
+    final all = [
+      for (var i = 0; i < 12; i++) ArchetypeResult([i], null)
+    ];
     expect(all.map((r) => r.number).toSet(), hasLength(12));
     expect(all.every((r) => r.affirmation.isNotEmpty), isTrue);
   });
@@ -80,8 +82,8 @@ void main() {
   });
 
   test('Grundzahl ist die Quersumme bis 1 bis 9', () {
-    expect([0, 9, 10, 18, 29, 33, 512].map(gematriaDigit),
-        [0, 9, 1, 9, 2, 6, 8]);
+    expect(
+        [0, 9, 10, 18, 29, 33, 512].map(gematriaDigit), [0, 9, 1, 9, 2, 6, 8]);
   });
 
   test('Wörter mit gleichem Wert sind echte Treffer', () {
