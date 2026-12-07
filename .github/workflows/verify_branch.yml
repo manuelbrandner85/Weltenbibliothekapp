@@ -44,7 +44,13 @@ jobs:
         run: python3 scripts/check_dart_records.py
 
       - name: Analyze (0 Errors)
-        run: flutter analyze --no-fatal-infos --no-fatal-warnings
+        shell: bash
+        run: |
+          flutter analyze --no-fatal-infos --no-fatal-warnings > analyze.txt && rc=0 || rc=$?
+          tail -n 3 analyze.txt
+          # Fehler als Annotation, damit sie ohne Anmeldung lesbar sind
+          grep -E '^ *error ' analyze.txt | head -n 10 | sed 's/^ */::error::/' || true
+          exit $rc
 
       - name: Tests
         if: ${{ !cancelled() }}
