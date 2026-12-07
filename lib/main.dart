@@ -9,8 +9,8 @@ import 'package:flutter_displaymode/flutter_displaymode.dart'; // 🖥️ High-R
 import 'core/device/wb_quality.dart'; // 🎚️ Adaptive Qualitaet (Phase 5)
 import 'widgets/cinematic/cinematic_settings.dart'; // 🎚️ Cinema-Settings-Store
 import 'package:app_links/app_links.dart'; // 🔗 Native Deep-Links
-import 'package:provider/provider.dart' as provider; // ✅ Provider aliased
-import 'package:flutter_riverpod/flutter_riverpod.dart'; // 🆕 RIVERPOD für Admin-System
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'providers/app_providers.dart'; // 🆕 RIVERPOD für Admin-System
 import 'services/sqlite_storage_service.dart'; // 🗄️ SQLITE LOCAL STORAGE (Mobile)
 // 💾 SHARED PREFERENCES
 // Firebase DEAKTIVIERT - Jetzt Cloudflare
@@ -55,7 +55,6 @@ import 'screens/shared/world_admin_dashboard.dart';
 // import 'screens/notification_settings_screen.dart' as new_notif; // FIREBASE - deaktiviert
 import 'services/service_manager.dart'; // ✅ NEW: Centralized service initialization
 import 'services/xp_retry_queue.dart'; // 2026-06-07: flush pending XP on app start
-import 'services/theme_service.dart';
 import 'services/user_presence_service.dart'; // 🟢 Online-Status
 import 'services/privacy_analytics_service.dart'; // 📊 PRIVACY ANALYTICS
 import 'services/analytics_service.dart'; // 📊 CLOUDFLARE ANALYTICS (NEW)
@@ -324,11 +323,8 @@ void main() async {
 
   runApp(
     // 🆕 RIVERPOD: ProviderScope für Admin-System
-    ProviderScope(
-      child: provider.ChangeNotifierProvider(
-        create: (_) => ThemeService(),
-        child: const WeltenbibliothekApp(),
-      ),
+    const ProviderScope(
+      child: WeltenbibliothekApp(),
     ),
   );
 
@@ -527,8 +523,9 @@ class _WeltenbibliothekAppState extends State<WeltenbibliothekApp>
 
   @override
   Widget build(BuildContext context) {
-    return provider.Consumer<ThemeService>(
-      builder: (context, themeService, child) {
+    return Consumer(
+      builder: (context, ref, child) {
+        final themeService = ref.watch(themeServiceProvider);
         return MaterialApp(
           title: 'Weltenbibliothek',
           debugShowCheckedModeBanner: false,
