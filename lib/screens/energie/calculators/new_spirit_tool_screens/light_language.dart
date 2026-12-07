@@ -296,7 +296,8 @@ class _LightLanguageDecoderScreenState
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context),
-            child: Text('Schließen', style: TextStyle(color: Color(0xFFC79AFF))),
+            child:
+                Text('Schließen', style: TextStyle(color: Color(0xFFC79AFF))),
           ),
         ],
       ),

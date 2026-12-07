@@ -574,8 +574,8 @@ extension _Widgets3 on _GematriaCalculatorScreenState {
     }
 
     // Hauptzahlen
-    _drawBigNumber(canvas, 'HEBRÄISCH', _hebrewFullName.toString(),
-        w / 2 - 260, 360, const Color(0xFFC79AFF));
+    _drawBigNumber(canvas, 'HEBRÄISCH', _hebrewFullName.toString(), w / 2 - 260,
+        360, const Color(0xFFC79AFF));
     _drawBigNumber(canvas, 'LATEIN', _latinFullName.toString(), w / 2 + 260,
         360, const Color(0xFFA855F7));
 
