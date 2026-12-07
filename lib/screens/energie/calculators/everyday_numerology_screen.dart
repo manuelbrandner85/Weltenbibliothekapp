@@ -128,7 +128,8 @@ class _EverydayNumerologyScreenState extends State<EverydayNumerologyScreen> {
                     result: _plateNumber,
                     meaning: _plateNumber == null
                         ? null
-                        : NumerologyEngine.getLicensePlateMeaning(_plateNumber!),
+                        : NumerologyEngine.getLicensePlateMeaning(
+                            _plateNumber!),
                   ),
                 ],
               ),

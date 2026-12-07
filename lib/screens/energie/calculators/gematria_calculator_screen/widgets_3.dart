@@ -240,7 +240,9 @@ extension _Widgets3 on _GematriaCalculatorScreenState {
                     Expanded(
                       child: _buildStatCard(
                         '⭐',
-                        (_globalStats['mostPopularNumber'] ?? 0) == 0 ? '–' : '${_globalStats['mostPopularNumber']}',
+                        (_globalStats['mostPopularNumber'] ?? 0) == 0
+                            ? '–'
+                            : '${_globalStats['mostPopularNumber']}',
                         'Häufigste Zahl',
                       ),
                     ),
@@ -248,7 +250,9 @@ extension _Widgets3 on _GematriaCalculatorScreenState {
                     Expanded(
                       child: _buildStatCard(
                         '💫',
-                        (_globalStats['averageVibration'] ?? 0) == 0 ? '–' : '${_globalStats['averageVibration']}',
+                        (_globalStats['averageVibration'] ?? 0) == 0
+                            ? '–'
+                            : '${_globalStats['averageVibration']}',
                         'Ø Schwingung',
                       ),
                     ),

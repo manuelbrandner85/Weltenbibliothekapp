@@ -209,7 +209,8 @@ class _MantraLibraryScreenState extends State<MantraLibraryScreen> {
         'meaning': 'Hingabe und Freiheit',
       },
       {
-        'text': 'HARE KRISHNA HARE KRISHNA, KRISHNA KRISHNA HARE HARE, HARE RAMA HARE RAMA, RAMA RAMA HARE HARE',
+        'text':
+            'HARE KRISHNA HARE KRISHNA, KRISHNA KRISHNA HARE HARE, HARE RAMA HARE RAMA, RAMA RAMA HARE HARE',
         'translation': 'Anrufung von Hari, Krishna und Rama',
         'meaning': 'Freude und Hingabe',
       },
@@ -234,18 +235,24 @@ class _MantraLibraryScreenState extends State<MantraLibraryScreen> {
         'meaning': 'Ruhe und Gefühl',
       },
       {
-        'text': 'OM BHUR BHUVAH SVAHA, TAT SAVITUR VARENYAM, BHARGO DEVASYA DHIMAHI, DHIYO YO NAH PRACHODAYAT',
-        'translation': 'Gayatri-Mantra: Möge das göttliche Licht unseren Geist leiten',
+        'text':
+            'OM BHUR BHUVAH SVAHA, TAT SAVITUR VARENYAM, BHARGO DEVASYA DHIMAHI, DHIYO YO NAH PRACHODAYAT',
+        'translation':
+            'Gayatri-Mantra: Möge das göttliche Licht unseren Geist leiten',
         'meaning': 'Klarheit und Erkenntnis',
       },
       {
-        'text': 'OM TRYAMBAKAM YAJAMAHE, SUGANDHIM PUSHTIVARDHANAM, URVARUKAMIVA BANDHANAN, MRITYOR MUKSHIYA MAMRITAT',
-        'translation': 'Mahamrityunjaya-Mantra: Anrufung des dreiäugigen Shiva um Befreiung',
+        'text':
+            'OM TRYAMBAKAM YAJAMAHE, SUGANDHIM PUSHTIVARDHANAM, URVARUKAMIVA BANDHANAN, MRITYOR MUKSHIYA MAMRITAT',
+        'translation':
+            'Mahamrityunjaya-Mantra: Anrufung des dreiäugigen Shiva um Befreiung',
         'meaning': 'Heilung und Zuversicht',
       },
       {
-        'text': 'ASATO MA SAD GAMAYA, TAMASO MA JYOTIR GAMAYA, MRITYOR MA AMRITAM GAMAYA',
-        'translation': 'Führe mich vom Unwirklichen zum Wirklichen, vom Dunkel zum Licht, vom Tod zur Unsterblichkeit',
+        'text':
+            'ASATO MA SAD GAMAYA, TAMASO MA JYOTIR GAMAYA, MRITYOR MA AMRITAM GAMAYA',
+        'translation':
+            'Führe mich vom Unwirklichen zum Wirklichen, vom Dunkel zum Licht, vom Tod zur Unsterblichkeit',
         'meaning': 'Innere Führung',
       },
       {
@@ -274,13 +281,15 @@ class _MantraLibraryScreenState extends State<MantraLibraryScreen> {
         'meaning': 'Weisheit und klares Denken',
       },
       {
-        'text': 'TAYATA OM BEKANDZE BEKANDZE MAHA BEKANDZE RADZA SAMUDGATE SOHA',
+        'text':
+            'TAYATA OM BEKANDZE BEKANDZE MAHA BEKANDZE RADZA SAMUDGATE SOHA',
         'translation': 'Mantra des Medizinbuddha',
         'meaning': 'Heilung und Mitgefühl',
       },
       {
         'text': 'GATE GATE PARAGATE PARASAMGATE BODHI SVAHA',
-        'translation': 'Gegangen, gegangen, hinübergegangen, ganz hinübergegangen, Erwachen',
+        'translation':
+            'Gegangen, gegangen, hinübergegangen, ganz hinübergegangen, Erwachen',
         'meaning': 'Herz-Sutra: Loslassen und Einsicht',
       },
       {

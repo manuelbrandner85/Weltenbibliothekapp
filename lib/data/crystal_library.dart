@@ -101,7 +101,9 @@ const List<CrystalEntry> crystalLibrary = [
       chakra: 'Stirn',
       element: 'Luft',
       tags: ['Schutz', 'Klarheit', 'Meditation', 'Spiritualitaet'],
-      intentions: ['Spiritualitaet', 'Beruhigung',
+      intentions: [
+        'Spiritualitaet',
+        'Beruhigung',
         'Klarheit',
         'Meditation',
         'Schlaf',
@@ -190,7 +192,9 @@ const List<CrystalEntry> crystalLibrary = [
       chakra: 'Solarplexus',
       element: 'Feuer',
       tags: ['Wohlstand', 'Freude', 'Selbstvertrauen', 'Erfolg'],
-      intentions: ['Kreativitaet', 'Wohlstand',
+      intentions: [
+        'Kreativitaet',
+        'Wohlstand',
         'Selbstvertrauen',
         'Freude',
         'Erfolg',
@@ -436,7 +440,9 @@ const List<CrystalEntry> crystalLibrary = [
       chakra: 'Sakral',
       element: 'Feuer',
       tags: ['Lebensfreude', 'Energie', 'Maennlich', 'Lichtstimmung'],
-      intentions: ['Kreativitaet', 'Freude',
+      intentions: [
+        'Kreativitaet',
+        'Freude',
         'Antrieb',
         'Selbstvertrauen',
         'Depression-Linderung'
@@ -788,7 +794,9 @@ const List<CrystalEntry> crystalLibrary = [
       chakra: 'Krone',
       element: 'Aether',
       tags: ['Reinigung', 'Selbstreinigend', 'Aura', 'Hohe Schwingung'],
-      intentions: ['Spiritualitaet', 'Reinigung',
+      intentions: [
+        'Spiritualitaet',
+        'Reinigung',
         'Aura-Klaerung',
         'Meditation',
         'Engel-Verbindung'
@@ -817,7 +825,13 @@ const List<CrystalEntry> crystalLibrary = [
       chakra: 'Hals',
       element: 'Luft',
       tags: ['Motivation', 'Inspiration', 'Disziplin', 'Selbstausdruck'],
-      intentions: ['Kreativitaet', 'Motivation', 'Diaet', 'Selbstausdruck', 'Inspiration'],
+      intentions: [
+        'Kreativitaet',
+        'Motivation',
+        'Diaet',
+        'Selbstausdruck',
+        'Inspiration'
+      ],
       emoji: '🟦',
       displayColor: Color(0xFF26C6DA),
       howToUse:
@@ -1051,7 +1065,12 @@ const List<CrystalEntry> crystalLibrary = [
       chakra: 'Krone',
       element: 'Aether',
       tags: ['Transformation', 'Wandel', 'Wende', 'Mut'],
-      intentions: ['Spiritualitaet', 'Transformation', 'Lebenswende', 'Mut-zur-Veraenderung'],
+      intentions: [
+        'Spiritualitaet',
+        'Transformation',
+        'Lebenswende',
+        'Mut-zur-Veraenderung'
+      ],
       emoji: '🟣',
       displayColor: Color(0xFF7B1FA2),
       howToUse: 'In Lebens-Übergangs-Phasen kontinuierlich am Körper tragen.',
@@ -1098,7 +1117,9 @@ const List<CrystalEntry> crystalLibrary = [
       chakra: 'Krone',
       element: 'Aether',
       tags: ['Engel', 'Krongebiet', 'Hohe Schwingung', 'Reinheit'],
-      intentions: ['Spiritualitaet', 'Engelskontakt',
+      intentions: [
+        'Spiritualitaet',
+        'Engelskontakt',
         'Hoehere Schwingung',
         'Meditation',
         'Reinheit'
@@ -1231,8 +1252,7 @@ const List<CrystalEntry> crystalLibrary = [
       colors: ['Pink mit schwarzen Adern'],
       crystalSystem: 'Triklin',
       origins: ['Russland', 'Schweden', 'Australien'],
-      spiritualEffect:
-          'Verzeihensstein. Hilft alte Wunden und Groll zu lösen.',
+      spiritualEffect: 'Verzeihensstein. Hilft alte Wunden und Groll zu lösen.',
       chakra: 'Herz',
       element: 'Erde',
       tags: ['Verzeihen', 'Heilung', 'Trauma', 'Liebe'],
@@ -1494,8 +1514,7 @@ const List<CrystalEntry> crystalLibrary = [
       colors: ['Klar', 'Hellrosa', 'Weiss'],
       crystalSystem: 'Monoklin',
       origins: ['Brasilien', 'Schweden', 'Australien'],
-      spiritualEffect:
-          'Engelstein. Sanftes Lithium für hochsensible Menschen.',
+      spiritualEffect: 'Engelstein. Sanftes Lithium für hochsensible Menschen.',
       chakra: 'Krone',
       element: 'Aether',
       tags: ['Engel', 'Sanftheit', 'Empath'],

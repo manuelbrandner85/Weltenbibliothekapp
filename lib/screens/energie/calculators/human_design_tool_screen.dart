@@ -366,7 +366,8 @@ class _NewHdTabState extends State<_NewHdTab> {
         ),
         _textField(_placeCtrl, 'Stadt, Land'),
         const SizedBox(height: 8),
-        _textField(_tzCtrl, 'Zeitzone: leer = automatisch (sonst z. B. 1 oder 2)'),
+        _textField(
+            _tzCtrl, 'Zeitzone: leer = automatisch (sonst z. B. 1 oder 2)'),
         const SizedBox(height: 24),
         Row(
           children: [

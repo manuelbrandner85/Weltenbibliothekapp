@@ -97,8 +97,8 @@ extension _Widgets2 on _GematriaCalculatorScreenState {
         Text(
           'Hebräische Umschrift: ${GematriaEngine.toHebrew(_calcName)}\n'
           'Buchstabe für Buchstabe übertragen. Eine andere Schreibweise ergibt einen anderen Wert.',
-          style: const TextStyle(
-              color: Colors.white70, fontSize: 12, height: 1.5),
+          style:
+              const TextStyle(color: Colors.white70, fontSize: 12, height: 1.5),
         ),
       ],
     );

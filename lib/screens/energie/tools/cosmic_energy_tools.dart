@@ -131,8 +131,8 @@ class _EnergieListScreenState extends State<_EnergieListScreen> {
             if (_loading)
               const Padding(
                 padding: EdgeInsets.symmetric(vertical: 20),
-                child: Center(
-                    child: CircularProgressIndicator(color: _kEnergie)),
+                child:
+                    Center(child: CircularProgressIndicator(color: _kEnergie)),
               )
             else if (_live.isEmpty)
               Padding(
@@ -224,8 +224,7 @@ class MoonPhaseScreen extends StatelessWidget {
     final now = DateTime.now();
     final rows = <IntelRow>[];
     for (var i = 0; i < 8; i++) {
-      final day =
-          i == 0 ? now : DateTime(now.year, now.month, now.day + i, 12);
+      final day = i == 0 ? now : DateTime(now.year, now.month, now.day + i, 12);
       final moon = calculateMoonSnapshot(day.toUtc());
       rows.add(IntelRow(
         title: i == 0 ? 'Heute: ${moon.phaseLabel}' : moon.phaseLabel,
@@ -293,7 +292,9 @@ class SchumannResonanceScreen extends StatelessWidget {
       mapper: (e) {
         final kp = (e['kp'] as num?)?.toDouble() ?? 0;
         final time = (e['time'] ?? '').toString();
-        return _scale('Kp ${kp.toStringAsFixed(0)}', kp,
+        return _scale(
+            'Kp ${kp.toStringAsFixed(0)}',
+            kp,
             (e['level'] ?? 'Ruhig').toString(),
             time.length >= 16 ? time.substring(0, 16) : time);
       },

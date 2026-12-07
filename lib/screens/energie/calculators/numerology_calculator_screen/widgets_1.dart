@@ -811,7 +811,8 @@ extension _Widgets1 on _NumerologyCalculatorScreenState {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
-            content: Text('PDF konnte nicht geteilt werden. Bitte erneut versuchen.')),
+            content: Text(
+                'PDF konnte nicht geteilt werden. Bitte erneut versuchen.')),
       );
     }
   }

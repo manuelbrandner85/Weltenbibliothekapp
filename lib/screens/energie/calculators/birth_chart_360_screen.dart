@@ -507,8 +507,8 @@ class _BirthChart360ScreenState extends State<BirthChart360Screen>
                   ? 'Für Aszendent und Häuser wähle bitte deinen Geburtsort '
                       'im Profil aus der Vorschlagsliste.'
                   : 'Aszendent und Häuser brauchen deine genaue Geburtszeit.',
-              style:
-                  const TextStyle(color: Colors.white, fontSize: 12.5, height: 1.45),
+              style: const TextStyle(
+                  color: Colors.white, fontSize: 12.5, height: 1.45),
             ),
           ),
         ]),

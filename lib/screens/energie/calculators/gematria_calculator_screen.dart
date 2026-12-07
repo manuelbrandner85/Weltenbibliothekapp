@@ -102,7 +102,8 @@ class _GematriaCalculatorScreenState extends State<GematriaCalculatorScreen>
       // SharedPreferences/Hive (async). getEnergieProfile() ist nur ein
       // synchroner Cache-Lookup und kann null geben wenn die App gerade
       // gestartet ist und Hive noch nicht warmgelaufen ist.
-      final profile = (await StorageService().loadEnergieProfile())?.forCalculation;
+      final profile =
+          (await StorageService().loadEnergieProfile())?.forCalculation;
       if (!mounted) return;
       setState(() {
         _profile = profile;
@@ -994,12 +995,9 @@ class _GematriaCalculatorScreenState extends State<GematriaCalculatorScreen>
       {
         'label': 'Initialen',
         'name': initials.map((i) => '$i.').join(),
-        'hebrew': GematriaEngine.calculateHebrewGematria(
-            initials.join()),
-        'latin': GematriaEngine.calculateLatinGematria(
-            initials.join()),
-        'soul': GematriaEngine.calculateReducedGematria(
-            initials.join()),
+        'hebrew': GematriaEngine.calculateHebrewGematria(initials.join()),
+        'latin': GematriaEngine.calculateLatinGematria(initials.join()),
+        'soul': GematriaEngine.calculateReducedGematria(initials.join()),
         'icon': '🔤',
       },
       {
@@ -1454,7 +1452,8 @@ class _GematriaCalculatorScreenState extends State<GematriaCalculatorScreen>
 
       if (diff.inMinutes < 60) return 'vor ${diff.inMinutes} Min.';
       if (diff.inHours < 24) return 'vor ${diff.inHours} Std.';
-      if (diff.inDays < 7) return diff.inDays == 1 ? 'vor 1 Tag' : 'vor ${diff.inDays} Tagen';
+      if (diff.inDays < 7)
+        return diff.inDays == 1 ? 'vor 1 Tag' : 'vor ${diff.inDays} Tagen';
       final weeks = (diff.inDays / 7).floor();
       return weeks == 1 ? 'vor 1 Woche' : 'vor $weeks Wochen';
     } catch (e) {

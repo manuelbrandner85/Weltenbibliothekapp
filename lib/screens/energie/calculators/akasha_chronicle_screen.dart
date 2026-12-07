@@ -237,8 +237,8 @@ class _AkashaChronicleScreenState extends State<AkashaChronicleScreen>
       setState(() {
         final i = _entries.indexWhere((e) => e.id == entry.id);
         if (i >= 0) {
-          _entries[i] = _entries[i].copyWith(
-              reflection: wbErrorText(e), reflectionLoading: false);
+          _entries[i] = _entries[i]
+              .copyWith(reflection: wbErrorText(e), reflectionLoading: false);
         }
       });
     }

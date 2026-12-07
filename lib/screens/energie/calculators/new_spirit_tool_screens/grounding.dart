@@ -126,28 +126,32 @@ class _GroundingExercisesScreenState extends State<GroundingExercisesScreen> {
       'emoji': '🌊',
       'name': 'Wasser-Erdung',
       'duration': '10-15 Min',
-      'description': 'Stehe mit den Füßen in einem flachen Bach, See oder am Meeresrand. Spüre Temperatur und Bewegung des Wassers.',
+      'description':
+          'Stehe mit den Füßen in einem flachen Bach, See oder am Meeresrand. Spüre Temperatur und Bewegung des Wassers.',
       'benefits': 'Wach werden, Körpergefühl, Abstand vom Alltag',
     },
     {
       'emoji': '🖐️',
       'name': '5-4-3-2-1-Übung',
       'duration': '5 Min',
-      'description': 'Nenne 5 Dinge, die du siehst, 4, die du spürst, 3, die du hörst, 2, die du riechst, und 1, das du schmeckst.',
+      'description':
+          'Nenne 5 Dinge, die du siehst, 4, die du spürst, 3, die du hörst, 2, die du riechst, und 1, das du schmeckst.',
       'benefits': 'Holt dich bei Unruhe und Grübeln zurück in den Moment',
     },
     {
       'emoji': '🌲',
       'name': 'Waldbaden',
       'duration': '60 Min',
-      'description': 'Gehe langsam und ohne Ziel durch einen Wald. Bleibe oft stehen, schaue, lausche und atme. Das Handy bleibt aus.',
+      'description':
+          'Gehe langsam und ohne Ziel durch einen Wald. Bleibe oft stehen, schaue, lausche und atme. Das Handy bleibt aus.',
       'benefits': 'Ruhe, Stressabbau, Naturverbindung',
     },
     {
       'emoji': '🪴',
       'name': 'Hände in die Erde',
       'duration': '15 Min',
-      'description': 'Topfe eine Pflanze um oder arbeite im Garten, gern ohne Handschuhe. Achte auf Geruch und Gefühl der Erde.',
+      'description':
+          'Topfe eine Pflanze um oder arbeite im Garten, gern ohne Handschuhe. Achte auf Geruch und Gefühl der Erde.',
       'benefits': 'Ruhe durch einfache Arbeit, sichtbares Ergebnis',
     },
   ];

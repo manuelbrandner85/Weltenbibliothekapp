@@ -43,8 +43,12 @@ class _SpiritProfileScreenState extends State<SpiritProfileScreen> {
         (p, _) => AllSpiritToolsEngine.calculateEnergyField(p).interpretation),
     _TabDef('Polaritäten', '☯️', const Color(0xFFE91E63),
         (p, _) => AllSpiritToolsEngine.calculatePolarity(p).interpretation),
-    _TabDef('Transformation', '🦋', const Color(0xFF9C27B0),
-        (p, _) => AllSpiritToolsEngine.calculateTransformation(p).interpretation),
+    _TabDef(
+        'Transformation',
+        '🦋',
+        const Color(0xFF9C27B0),
+        (p, _) =>
+            AllSpiritToolsEngine.calculateTransformation(p).interpretation),
     _TabDef('Schatten', '🌑', const Color(0xFF4CAF50),
         (p, _) => AllSpiritToolsEngine.calculateUnconscious(p).interpretation),
     _TabDef('Innere Karten', '🧭', const Color(0xFFFF9800),
@@ -57,7 +61,10 @@ class _SpiritProfileScreenState extends State<SpiritProfileScreen> {
         (p, _) => AllSpiritToolsEngine.calculateMetaMirror(p).interpretation),
     _TabDef('Wahrnehmung', '👁️', const Color(0xFF00BCD4),
         (p, _) => AllSpiritToolsEngine.calculatePerception(p).interpretation),
-    _TabDef('Selbstbeobachtung', '🪞', const Color(0xFF9C27B0),
+    _TabDef(
+        'Selbstbeobachtung',
+        '🪞',
+        const Color(0xFF9C27B0),
         (p, dates) => AllSpiritToolsEngine.calculateSelfObservation(p,
                 journalDates: dates)
             .interpretation),

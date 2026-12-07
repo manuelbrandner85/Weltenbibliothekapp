@@ -87,8 +87,7 @@ class AllSpiritToolsEngine {
 
     // Resonanzpunkte
     final resonantPoints = <String>[
-      if (fullLifePath > 9)
-        'Meisterzahl-Resonanz',
+      if (fullLifePath > 9) 'Meisterzahl-Resonanz',
       if (soulNumber == expression) 'Seelen-Ausdruck-Harmonie',
       if (coherence >= 80) 'Hohe Feld-Kohärenz',
       if (fieldStrength >= 75) 'Starkes Gesamtfeld',
@@ -170,10 +169,8 @@ Vertraue deinem Feld. Es weiß, was es tut – auch wenn dein Verstand es manchm
     final now = DateTime.now();
     final fullName = '${profile.firstName} ${profile.lastName}';
     final letters = normalizeLetters(fullName);
-    final vowels = letters
-        .split('')
-        .where((c) => RegExp('[AEIOU]').hasMatch(c))
-        .length;
+    final vowels =
+        letters.split('').where((c) => RegExp('[AEIOU]').hasMatch(c)).length;
     final consonants = letters
         .split('')
         .where((c) => RegExp('[B-DF-HJ-NP-TV-Z]').hasMatch(c))

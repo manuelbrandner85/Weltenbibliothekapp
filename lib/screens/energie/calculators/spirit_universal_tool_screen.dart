@@ -828,14 +828,15 @@ class _SpiritUniversalToolScreenState extends State<SpiritUniversalToolScreen>
       children: [
         _buildValueCard(
             'Tagebuch-Einträge', '${result.totalEntries}', Icons.list_alt),
-        _buildValueCard('Regelmäßigkeit', result.observationQuality,
-            Icons.remove_red_eye),
+        _buildValueCard(
+            'Regelmäßigkeit', result.observationQuality, Icons.remove_red_eye),
         _buildValueCard(
             'Tage mit Eintrag (30 Tage)',
             '${result.metacognitiveLevel.toStringAsFixed(0)}%',
             Icons.psychology),
         if (result.patternLog.isNotEmpty)
-          _buildListCard('Themen aus dem Profil', result.patternLog, Icons.list),
+          _buildListCard(
+              'Themen aus dem Profil', result.patternLog, Icons.list),
         if (result.cycleNotes.isNotEmpty)
           _buildListCard('Zyklen', result.cycleNotes, Icons.event_note),
         if (result.symbolTracker.isNotEmpty)

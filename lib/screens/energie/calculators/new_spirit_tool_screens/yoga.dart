@@ -77,7 +77,8 @@ class _YogaAsanaGuideScreenState extends State<YogaAsanaGuideScreen> {
       'difficulty': 'Anfänger',
       'benefits': 'Stärkt den Rücken, öffnet die Brust',
       'emoji': '🐍',
-      'description': 'Lege dich auf den Bauch, Hände unter die Schultern. Hebe die Brust mit der Kraft des Rückens, die Ellbogen bleiben leicht gebeugt.',
+      'description':
+          'Lege dich auf den Bauch, Hände unter die Schultern. Hebe die Brust mit der Kraft des Rückens, die Ellbogen bleiben leicht gebeugt.',
       'chakra': 'Herzchakra',
     },
     {
@@ -86,7 +87,8 @@ class _YogaAsanaGuideScreenState extends State<YogaAsanaGuideScreen> {
       'difficulty': 'Anfänger',
       'benefits': 'Mobilisiert die Wirbelsäule',
       'emoji': '🐈',
-      'description': 'Im Vierfüßlerstand: Einatmen und den Rücken sanft senken, ausatmen und den Rücken rund machen. Im Atemrhythmus wiederholen.',
+      'description':
+          'Im Vierfüßlerstand: Einatmen und den Rücken sanft senken, ausatmen und den Rücken rund machen. Im Atemrhythmus wiederholen.',
       'chakra': 'Sakralchakra',
     },
     {
@@ -95,7 +97,8 @@ class _YogaAsanaGuideScreenState extends State<YogaAsanaGuideScreen> {
       'difficulty': 'Anfänger',
       'benefits': 'Dehnt die Beinrückseiten, beruhigt',
       'emoji': '🙇',
-      'description': 'Beuge dich aus der Hüfte nach vorne. Knie dürfen gebeugt sein, Kopf und Nacken hängen locker.',
+      'description':
+          'Beuge dich aus der Hüfte nach vorne. Knie dürfen gebeugt sein, Kopf und Nacken hängen locker.',
       'chakra': 'Sakralchakra',
     },
     {
@@ -104,7 +107,8 @@ class _YogaAsanaGuideScreenState extends State<YogaAsanaGuideScreen> {
       'difficulty': 'Anfänger',
       'benefits': 'Kräftigt Beine, öffnet die Brust',
       'emoji': '⚔️',
-      'description': 'Großer Schritt nach vorne, vorderes Knie über dem Knöchel beugen. Becken nach vorne richten, Arme nach oben strecken.',
+      'description':
+          'Großer Schritt nach vorne, vorderes Knie über dem Knöchel beugen. Becken nach vorne richten, Arme nach oben strecken.',
       'chakra': 'Solarplexus',
     },
     {
@@ -113,7 +117,8 @@ class _YogaAsanaGuideScreenState extends State<YogaAsanaGuideScreen> {
       'difficulty': 'Anfänger',
       'benefits': 'Ausdauer, Stand und Fokus',
       'emoji': '🛡️',
-      'description': 'Beine weit, vorderes Knie beugen, Becken zur Seite öffnen. Arme waagerecht, Blick über die vordere Hand.',
+      'description':
+          'Beine weit, vorderes Knie beugen, Becken zur Seite öffnen. Arme waagerecht, Blick über die vordere Hand.',
       'chakra': 'Wurzelchakra',
     },
     {
@@ -122,7 +127,8 @@ class _YogaAsanaGuideScreenState extends State<YogaAsanaGuideScreen> {
       'difficulty': 'Fortgeschritten',
       'benefits': 'Balance, kräftigt Beine und Rumpf',
       'emoji': '✈️',
-      'description': 'Verlagere das Gewicht auf ein Bein und kippe nach vorne, bis Oberkörper und hinteres Bein waagerecht sind.',
+      'description':
+          'Verlagere das Gewicht auf ein Bein und kippe nach vorne, bis Oberkörper und hinteres Bein waagerecht sind.',
       'chakra': 'Solarplexus',
     },
     {
@@ -131,7 +137,8 @@ class _YogaAsanaGuideScreenState extends State<YogaAsanaGuideScreen> {
       'difficulty': 'Anfänger',
       'benefits': 'Dehnt Flanken und Beine',
       'emoji': '🔺',
-      'description': 'Beine weit und gestreckt. Schiebe den Oberkörper zur Seite, untere Hand zum Schienbein, oberer Arm zur Decke.',
+      'description':
+          'Beine weit und gestreckt. Schiebe den Oberkörper zur Seite, untere Hand zum Schienbein, oberer Arm zur Decke.',
       'chakra': 'Wurzelchakra',
     },
     {
@@ -140,7 +147,8 @@ class _YogaAsanaGuideScreenState extends State<YogaAsanaGuideScreen> {
       'difficulty': 'Mittelstufe',
       'benefits': 'Dehnt die Flanken, kräftigt die Beine',
       'emoji': '📐',
-      'description': 'Aus Krieger 2 den Unterarm auf das vordere Bein legen. Den oberen Arm über das Ohr strecken, eine lange Linie bilden.',
+      'description':
+          'Aus Krieger 2 den Unterarm auf das vordere Bein legen. Den oberen Arm über das Ohr strecken, eine lange Linie bilden.',
       'chakra': 'Solarplexus',
     },
     {
@@ -149,7 +157,8 @@ class _YogaAsanaGuideScreenState extends State<YogaAsanaGuideScreen> {
       'difficulty': 'Anfänger',
       'benefits': 'Kräftigt Oberschenkel und Rücken',
       'emoji': '🪑',
-      'description': 'Füße zusammen oder hüftbreit. Setze dich nach hinten wie auf einen Stuhl, Arme nach oben, Rücken lang.',
+      'description':
+          'Füße zusammen oder hüftbreit. Setze dich nach hinten wie auf einen Stuhl, Arme nach oben, Rücken lang.',
       'chakra': 'Solarplexus',
     },
     {
@@ -158,7 +167,8 @@ class _YogaAsanaGuideScreenState extends State<YogaAsanaGuideScreen> {
       'difficulty': 'Anfänger',
       'benefits': 'Kräftigt Rumpf, Arme und Schultern',
       'emoji': '🪵',
-      'description': 'Hände unter den Schultern, Beine gestreckt. Körper in einer Linie halten, Bauch aktiv, ruhig atmen.',
+      'description':
+          'Hände unter den Schultern, Beine gestreckt. Körper in einer Linie halten, Bauch aktiv, ruhig atmen.',
       'chakra': 'Solarplexus',
     },
     {
@@ -167,7 +177,8 @@ class _YogaAsanaGuideScreenState extends State<YogaAsanaGuideScreen> {
       'difficulty': 'Mittelstufe',
       'benefits': 'Kräftigt Arme und seitlichen Rumpf',
       'emoji': '⭐',
-      'description': 'Drehe dich aus dem Brett auf eine Hand und die Fußaußenkante. Becken heben, oberen Arm strecken. Das untere Knie darf am Boden bleiben.',
+      'description':
+          'Drehe dich aus dem Brett auf eine Hand und die Fußaußenkante. Becken heben, oberen Arm strecken. Das untere Knie darf am Boden bleiben.',
       'chakra': 'Solarplexus',
     },
     {
@@ -176,7 +187,8 @@ class _YogaAsanaGuideScreenState extends State<YogaAsanaGuideScreen> {
       'difficulty': 'Anfänger',
       'benefits': 'Öffnet die Brust, kräftigt Gesäß und Rücken',
       'emoji': '🌉',
-      'description': 'Rückenlage, Füße hüftbreit aufstellen. Becken heben, Schultern und Arme bleiben am Boden. Den Kopf nicht drehen.',
+      'description':
+          'Rückenlage, Füße hüftbreit aufstellen. Becken heben, Schultern und Arme bleiben am Boden. Den Kopf nicht drehen.',
       'chakra': 'Herzchakra',
     },
     {
@@ -185,7 +197,8 @@ class _YogaAsanaGuideScreenState extends State<YogaAsanaGuideScreen> {
       'difficulty': 'Anfänger',
       'benefits': 'Dehnt die Körperrückseite, beruhigt',
       'emoji': '🧎',
-      'description': 'Sitze mit gestreckten Beinen. Beuge dich mit langem Rücken aus der Hüfte nach vorne, Knie bei Bedarf beugen.',
+      'description':
+          'Sitze mit gestreckten Beinen. Beuge dich mit langem Rücken aus der Hüfte nach vorne, Knie bei Bedarf beugen.',
       'chakra': 'Sakralchakra',
     },
     {
@@ -194,7 +207,8 @@ class _YogaAsanaGuideScreenState extends State<YogaAsanaGuideScreen> {
       'difficulty': 'Anfänger',
       'benefits': 'Dehnt Beine und Rücken',
       'emoji': '🦵',
-      'description': 'Ein Bein strecken, den anderen Fuß an die Innenseite des Oberschenkels. Mit langem Rücken über das gestreckte Bein beugen.',
+      'description':
+          'Ein Bein strecken, den anderen Fuß an die Innenseite des Oberschenkels. Mit langem Rücken über das gestreckte Bein beugen.',
       'chakra': 'Sakralchakra',
     },
     {
@@ -203,7 +217,8 @@ class _YogaAsanaGuideScreenState extends State<YogaAsanaGuideScreen> {
       'difficulty': 'Anfänger',
       'benefits': 'Öffnet Hüften und Leisten',
       'emoji': '🦋',
-      'description': 'Sitze aufrecht, Fußsohlen aneinander, Knie sinken zur Seite. Den Rücken lang halten, nicht federn.',
+      'description':
+          'Sitze aufrecht, Fußsohlen aneinander, Knie sinken zur Seite. Den Rücken lang halten, nicht federn.',
       'chakra': 'Sakralchakra',
     },
     {
@@ -212,7 +227,8 @@ class _YogaAsanaGuideScreenState extends State<YogaAsanaGuideScreen> {
       'difficulty': 'Mittelstufe',
       'benefits': 'Macht die Wirbelsäule beweglich',
       'emoji': '🌀',
-      'description': 'Einen Fuß über das andere Bein stellen. Einatmen und lang werden, ausatmen und sanft zum aufgestellten Knie drehen.',
+      'description':
+          'Einen Fuß über das andere Bein stellen. Einatmen und lang werden, ausatmen und sanft zum aufgestellten Knie drehen.',
       'chakra': 'Solarplexus',
     },
     {
@@ -221,7 +237,8 @@ class _YogaAsanaGuideScreenState extends State<YogaAsanaGuideScreen> {
       'difficulty': 'Mittelstufe',
       'benefits': 'Kräftigt Bauch und Hüftbeuger',
       'emoji': '⛵',
-      'description': 'Im Sitzen zurücklehnen und die Beine heben, Knie gebeugt oder gestreckt. Arme nach vorne, Rücken gerade.',
+      'description':
+          'Im Sitzen zurücklehnen und die Beine heben, Knie gebeugt oder gestreckt. Arme nach vorne, Rücken gerade.',
       'chakra': 'Solarplexus',
     },
     {
@@ -230,7 +247,8 @@ class _YogaAsanaGuideScreenState extends State<YogaAsanaGuideScreen> {
       'difficulty': 'Mittelstufe',
       'benefits': 'Balance, dehnt Schultern und Hüften',
       'emoji': '🦅',
-      'description': 'Schlage ein Bein über das andere und die Arme umeinander. Standbein beugen, Blick auf einen Punkt.',
+      'description':
+          'Schlage ein Bein über das andere und die Arme umeinander. Standbein beugen, Blick auf einen Punkt.',
       'chakra': 'Stirnchakra',
     },
     {
@@ -239,7 +257,8 @@ class _YogaAsanaGuideScreenState extends State<YogaAsanaGuideScreen> {
       'difficulty': 'Fortgeschritten',
       'benefits': 'Balance, öffnet Brust und Hüfte',
       'emoji': '💃',
-      'description': 'Im Stand einen Fuß hinter dir greifen. Fuß in die Hand drücken, das Bein heben und den Oberkörper leicht neigen.',
+      'description':
+          'Im Stand einen Fuß hinter dir greifen. Fuß in die Hand drücken, das Bein heben und den Oberkörper leicht neigen.',
       'chakra': 'Herzchakra',
     },
     {
@@ -248,7 +267,8 @@ class _YogaAsanaGuideScreenState extends State<YogaAsanaGuideScreen> {
       'difficulty': 'Fortgeschritten',
       'benefits': 'Öffnet Brust und Vorderseite',
       'emoji': '🐫',
-      'description': 'Im Kniestand die Hände an den unteren Rücken legen. Brustbein heben und sanft zurückbeugen. Bei Nacken- oder Rückenproblemen auslassen.',
+      'description':
+          'Im Kniestand die Hände an den unteren Rücken legen. Brustbein heben und sanft zurückbeugen. Bei Nacken- oder Rückenproblemen auslassen.',
       'chakra': 'Herzchakra',
     },
     {
@@ -257,7 +277,8 @@ class _YogaAsanaGuideScreenState extends State<YogaAsanaGuideScreen> {
       'difficulty': 'Mittelstufe',
       'benefits': 'Kräftigt den Rücken, öffnet die Brust',
       'emoji': '🏹',
-      'description': 'In Bauchlage die Knöchel greifen. Füße in die Hände drücken, Brust und Oberschenkel heben sich.',
+      'description':
+          'In Bauchlage die Knöchel greifen. Füße in die Hände drücken, Brust und Oberschenkel heben sich.',
       'chakra': 'Solarplexus',
     },
     {
@@ -266,7 +287,8 @@ class _YogaAsanaGuideScreenState extends State<YogaAsanaGuideScreen> {
       'difficulty': 'Anfänger',
       'benefits': 'Kräftigt den gesamten Rücken',
       'emoji': '🦗',
-      'description': 'In Bauchlage Brust, Arme und Beine gleichzeitig ein Stück anheben. Der Nacken bleibt lang.',
+      'description':
+          'In Bauchlage Brust, Arme und Beine gleichzeitig ein Stück anheben. Der Nacken bleibt lang.',
       'chakra': 'Solarplexus',
     },
     {
@@ -275,7 +297,8 @@ class _YogaAsanaGuideScreenState extends State<YogaAsanaGuideScreen> {
       'difficulty': 'Mittelstufe',
       'benefits': 'Dehnt Hüfte und Gesäß',
       'emoji': '🕊️',
-      'description': 'Aus dem Hund ein Knie nach vorne hinter das Handgelenk legen, das andere Bein nach hinten strecken. Bei Knieschmerzen lösen.',
+      'description':
+          'Aus dem Hund ein Knie nach vorne hinter das Handgelenk legen, das andere Bein nach hinten strecken. Bei Knieschmerzen lösen.',
       'chakra': 'Sakralchakra',
     },
     {
@@ -284,7 +307,8 @@ class _YogaAsanaGuideScreenState extends State<YogaAsanaGuideScreen> {
       'difficulty': 'Anfänger',
       'benefits': 'Öffnet die Hüften, mobilisiert die Knöchel',
       'emoji': '🐸',
-      'description': 'Füße etwas weiter als hüftbreit, tief in die Hocke gehen. Hände vor der Brust, Ellbogen an den Knien. Fersen bei Bedarf unterlegen.',
+      'description':
+          'Füße etwas weiter als hüftbreit, tief in die Hocke gehen. Hände vor der Brust, Ellbogen an den Knien. Fersen bei Bedarf unterlegen.',
       'chakra': 'Wurzelchakra',
     },
     {
@@ -293,7 +317,8 @@ class _YogaAsanaGuideScreenState extends State<YogaAsanaGuideScreen> {
       'difficulty': 'Alle Stufen',
       'benefits': 'Entlastet die Beine, beruhigt',
       'emoji': '🦶',
-      'description': 'Lege dich auf den Rücken und strecke die Beine an einer Wand hoch. Arme locker, mehrere Minuten ruhig atmen.',
+      'description':
+          'Lege dich auf den Rücken und strecke die Beine an einer Wand hoch. Arme locker, mehrere Minuten ruhig atmen.',
       'chakra': 'Alle Chakren',
     },
     {
@@ -302,7 +327,8 @@ class _YogaAsanaGuideScreenState extends State<YogaAsanaGuideScreen> {
       'difficulty': 'Alle Stufen',
       'benefits': 'Aufrechter Sitz für Atem und Meditation',
       'emoji': '🧘',
-      'description': 'Beine kreuzen, Becken erhöht auf ein Kissen. Wirbelsäule aufrichten, Hände auf die Knie.',
+      'description':
+          'Beine kreuzen, Becken erhöht auf ein Kissen. Wirbelsäule aufrichten, Hände auf die Knie.',
       'chakra': 'Wurzelchakra',
     },
     {
@@ -311,7 +337,8 @@ class _YogaAsanaGuideScreenState extends State<YogaAsanaGuideScreen> {
       'difficulty': 'Anfänger',
       'benefits': 'Aufrechte Haltung, dehnt die Fußrücken',
       'emoji': '💎',
-      'description': 'Knie zusammen, auf die Fersen setzen. Rücken aufrecht, Hände auf den Oberschenkeln. Ein Kissen entlastet die Knie.',
+      'description':
+          'Knie zusammen, auf die Fersen setzen. Rücken aufrecht, Hände auf den Oberschenkeln. Ein Kissen entlastet die Knie.',
       'chakra': 'Solarplexus',
     },
     {
@@ -320,7 +347,8 @@ class _YogaAsanaGuideScreenState extends State<YogaAsanaGuideScreen> {
       'difficulty': 'Fortgeschritten',
       'benefits': 'Kräftigt den Rumpf, Umkehrhaltung',
       'emoji': '🕯️',
-      'description': 'Aus der Rückenlage Beine und Becken heben, Hände stützen den Rücken. Nicht bei Nackenproblemen, Bluthochdruck oder Augenleiden. Am besten mit Lehrkraft lernen.',
+      'description':
+          'Aus der Rückenlage Beine und Becken heben, Hände stützen den Rücken. Nicht bei Nackenproblemen, Bluthochdruck oder Augenleiden. Am besten mit Lehrkraft lernen.',
       'chakra': 'Halschakra',
     },
     {
@@ -329,7 +357,8 @@ class _YogaAsanaGuideScreenState extends State<YogaAsanaGuideScreen> {
       'difficulty': 'Fortgeschritten',
       'benefits': 'Dehnt Rücken und Schultern',
       'emoji': '🌾',
-      'description': 'Aus dem Schulterstand die Füße hinter den Kopf sinken lassen. Nicht bei Nackenproblemen. Am besten mit Lehrkraft lernen.',
+      'description':
+          'Aus dem Schulterstand die Füße hinter den Kopf sinken lassen. Nicht bei Nackenproblemen. Am besten mit Lehrkraft lernen.',
       'chakra': 'Halschakra',
     },
     {
@@ -338,7 +367,8 @@ class _YogaAsanaGuideScreenState extends State<YogaAsanaGuideScreen> {
       'difficulty': 'Mittelstufe',
       'benefits': 'Öffnet Brust und Kehle',
       'emoji': '🐟',
-      'description': 'In Rückenlage die Hände unter das Gesäß legen, auf die Unterarme stützen und die Brust heben. Der Kopf trägt kaum Gewicht.',
+      'description':
+          'In Rückenlage die Hände unter das Gesäß legen, auf die Unterarme stützen und die Brust heben. Der Kopf trägt kaum Gewicht.',
       'chakra': 'Halschakra',
     },
     {
@@ -347,7 +377,8 @@ class _YogaAsanaGuideScreenState extends State<YogaAsanaGuideScreen> {
       'difficulty': 'Fortgeschritten',
       'benefits': 'Kräftigt Arme und Rumpf, Balance',
       'emoji': '🐦‍⬛',
-      'description': 'Aus der Hocke die Hände aufsetzen, Knie an die Oberarme. Gewicht nach vorne verlagern, bis die Füße leicht werden.',
+      'description':
+          'Aus der Hocke die Hände aufsetzen, Knie an die Oberarme. Gewicht nach vorne verlagern, bis die Füße leicht werden.',
       'chakra': 'Solarplexus',
     },
     {
@@ -356,7 +387,8 @@ class _YogaAsanaGuideScreenState extends State<YogaAsanaGuideScreen> {
       'difficulty': 'Anfänger',
       'benefits': 'Dehnt die Hüftbeuger',
       'emoji': '🌙',
-      'description': 'Schritt nach vorne, hinteres Knie ablegen. Becken sinken lassen, Oberkörper aufrichten, Arme nach oben.',
+      'description':
+          'Schritt nach vorne, hinteres Knie ablegen. Becken sinken lassen, Oberkörper aufrichten, Arme nach oben.',
       'chakra': 'Sakralchakra',
     },
     {
@@ -365,7 +397,8 @@ class _YogaAsanaGuideScreenState extends State<YogaAsanaGuideScreen> {
       'difficulty': 'Anfänger',
       'benefits': 'Öffnet die Hüften, entspannt den unteren Rücken',
       'emoji': '👶',
-      'description': 'In Rückenlage die Außenseiten der Füße greifen, Knie Richtung Achseln. Das Kreuzbein bleibt am Boden.',
+      'description':
+          'In Rückenlage die Außenseiten der Füße greifen, Knie Richtung Achseln. Das Kreuzbein bleibt am Boden.',
       'chakra': 'Sakralchakra',
     },
     {
@@ -374,7 +407,8 @@ class _YogaAsanaGuideScreenState extends State<YogaAsanaGuideScreen> {
       'difficulty': 'Anfänger',
       'benefits': 'Entspannt Rücken und Flanken',
       'emoji': '🔄',
-      'description': 'In Rückenlage ein Knie anziehen und zur anderen Seite sinken lassen. Beide Schultern bleiben schwer am Boden.',
+      'description':
+          'In Rückenlage ein Knie anziehen und zur anderen Seite sinken lassen. Beide Schultern bleiben schwer am Boden.',
       'chakra': 'Solarplexus',
     },
   ];

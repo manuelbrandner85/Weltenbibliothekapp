@@ -320,8 +320,7 @@ class _BirthstoneMatcherScreenState extends State<BirthstoneMatcherScreen> {
                       _matchPill('Geburtsmonat'),
                     if (c.zodiac.contains(_zodiacFor(_profile!.birthDate)))
                       _matchPill('Sternzeichen'),
-                    if (c.lifePathNumber ==
-                        _lifePathDigit(_profile!.birthDate))
+                    if (c.lifePathNumber == _lifePathDigit(_profile!.birthDate))
                       _matchPill('Lebenszahl'),
                   ],
                 ),

@@ -92,15 +92,15 @@ class _SynastryChartScreenState extends State<SynastryChartScreen> {
     final latB = _number(_latBCtrl);
     final lngB = _number(_lngBCtrl);
     final dtA = TimezoneHelper.birthMomentUtc(
-      local: DateTime(_dateA!.year, _dateA!.month, _dateA!.day, timeA.hour,
-          timeA.minute),
+      local: DateTime(
+          _dateA!.year, _dateA!.month, _dateA!.day, timeA.hour, timeA.minute),
       latitude: latA,
       longitude: lngA,
       storedOffsetHours: _offsetA,
     );
     final dtB = TimezoneHelper.birthMomentUtc(
-      local: DateTime(_dateB!.year, _dateB!.month, _dateB!.day, timeB.hour,
-          timeB.minute),
+      local: DateTime(
+          _dateB!.year, _dateB!.month, _dateB!.day, timeB.hour, timeB.minute),
       latitude: latB,
       longitude: lngB,
     );

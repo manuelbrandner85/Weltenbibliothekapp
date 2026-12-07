@@ -28,8 +28,8 @@ List<Map<String, dynamic>> spiritTableFallback(String table,
         Map<String, dynamic>.from(r),
   ];
   return rows
-    ..sort((a, b) =>
-        (a['sort_order'] as int).compareTo(b['sort_order'] as int));
+    ..sort(
+        (a, b) => (a['sort_order'] as int).compareTo(b['sort_order'] as int));
 }
 
 const Map<String, List<Map<String, dynamic>>> _tables = {
@@ -37,57 +37,73 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
     {
       'moon_phase': 'new_moon',
       'title': 'Neumond-Ritual: Intentionen setzen',
-      'description': 'Der Neumond ist der Beginn eines neuen Mondzyklus. In dieser Dunkelheit liegt die Kraft des Anfangs — ein unbeschriebenes Blatt für das, was du in den kommenden 28 Tagen in dein Leben rufen möchtest.',
-      'steps': '1. Reinige deinen Raum (Fenster öffnen, Räuchern mit Salbei oder Palo Santo, Klangschale).\n2. Schaffe einen Altar: Kerze (schwarz oder weiß), ein Glas Wasser, dein Journal, einen Stift.\n3. Zünde die Kerze an und atme sieben Atemzüge tief in den Bauch.\n4. Schreibe am oberen Blattrand: "In diesem Mondzyklus rufe ich in mein Leben:"\n5. Formuliere 3–5 Intentionen in der Gegenwartsform ("Ich bin…", "Ich habe…", nicht "Ich will…").\n6. Lies die Intentionen laut vor, in die Kerzenflamme hinein.\n7. Falte den Zettel und lege ihn unter das Wasserglas. Lass ihn dort bis zum nächsten Vollmond.\n8. Danke dem Mond und lösche die Kerze (nicht pusten — mit den Fingern oder einem Löffel).',
+      'description':
+          'Der Neumond ist der Beginn eines neuen Mondzyklus. In dieser Dunkelheit liegt die Kraft des Anfangs — ein unbeschriebenes Blatt für das, was du in den kommenden 28 Tagen in dein Leben rufen möchtest.',
+      'steps':
+          '1. Reinige deinen Raum (Fenster öffnen, Räuchern mit Salbei oder Palo Santo, Klangschale).\n2. Schaffe einen Altar: Kerze (schwarz oder weiß), ein Glas Wasser, dein Journal, einen Stift.\n3. Zünde die Kerze an und atme sieben Atemzüge tief in den Bauch.\n4. Schreibe am oberen Blattrand: "In diesem Mondzyklus rufe ich in mein Leben:"\n5. Formuliere 3–5 Intentionen in der Gegenwartsform ("Ich bin…", "Ich habe…", nicht "Ich will…").\n6. Lies die Intentionen laut vor, in die Kerzenflamme hinein.\n7. Falte den Zettel und lege ihn unter das Wasserglas. Lass ihn dort bis zum nächsten Vollmond.\n8. Danke dem Mond und lösche die Kerze (nicht pusten — mit den Fingern oder einem Löffel).',
       'sort_order': 1,
     },
     {
       'moon_phase': 'waxing_crescent',
       'title': 'Zunehmende Sichel: Nähre deine Saat',
-      'description': 'Die ersten zarten Mondtage. Deine Intentionen sind gesetzt, jetzt geht es ums bewusste Tun — kleine, kraftvolle Schritte in Richtung der Vision.',
-      'steps': '1. Lies morgens deine Neumond-Intention erneut.\n2. Wähle EINE Handlung für heute, die diese Intention nährt.\n3. Visualisierung (5 min): Stell dir vor, wie deine Intention bereits Wirklichkeit ist. Fühle es im Körper.\n4. Sprich eine Affirmation laut aus: "Ich wachse im Einklang mit dem zunehmenden Licht."',
+      'description':
+          'Die ersten zarten Mondtage. Deine Intentionen sind gesetzt, jetzt geht es ums bewusste Tun — kleine, kraftvolle Schritte in Richtung der Vision.',
+      'steps':
+          '1. Lies morgens deine Neumond-Intention erneut.\n2. Wähle EINE Handlung für heute, die diese Intention nährt.\n3. Visualisierung (5 min): Stell dir vor, wie deine Intention bereits Wirklichkeit ist. Fühle es im Körper.\n4. Sprich eine Affirmation laut aus: "Ich wachse im Einklang mit dem zunehmenden Licht."',
       'sort_order': 2,
     },
     {
       'moon_phase': 'first_quarter',
       'title': 'Erstes Viertel: Durch den Widerstand',
-      'description': 'Das Halbmond-Licht steht quer zur Sonne — Spannung und Entscheidung. Wo stößt du an Grenzen? Wo fordert dich das Leben zum Wachsen?',
-      'steps': '1. Mach eine Liste: Welche Hindernisse sind zwischen mir und meiner Neumond-Intention aufgetaucht?\n2. Wähle EINES davon aus. Schreibe einen konkreten Umgang auf — nicht Vermeidung, sondern Begegnung.\n3. Dehn- oder Bewegungsübung (10 min), um körperliche Spannung zu lösen.\n4. Erinnere dich: "Widerstand ist der Weg." (nach Ryan Holiday)',
+      'description':
+          'Das Halbmond-Licht steht quer zur Sonne — Spannung und Entscheidung. Wo stößt du an Grenzen? Wo fordert dich das Leben zum Wachsen?',
+      'steps':
+          '1. Mach eine Liste: Welche Hindernisse sind zwischen mir und meiner Neumond-Intention aufgetaucht?\n2. Wähle EINES davon aus. Schreibe einen konkreten Umgang auf — nicht Vermeidung, sondern Begegnung.\n3. Dehn- oder Bewegungsübung (10 min), um körperliche Spannung zu lösen.\n4. Erinnere dich: "Widerstand ist der Weg." (nach Ryan Holiday)',
       'sort_order': 3,
     },
     {
       'moon_phase': 'waxing_gibbous',
       'title': 'Zunehmender Mond: Verfeinere und vertraue',
-      'description': 'Kurz vor Vollmond. Die Energie ist stark, aber noch nicht am Peak. Zeit, letzte Anpassungen vorzunehmen und Vertrauen zu üben.',
-      'steps': '1. Überprüfe deine Neumond-Intention: Was brauchst du noch, um sie voll zu leben?\n2. Mache eine kleine Verbesserung (ein Gespräch, eine E-Mail, eine Entscheidung).\n3. Abendmeditation (10 min) mit Fokus auf Dankbarkeit für das, was bereits da ist.',
+      'description':
+          'Kurz vor Vollmond. Die Energie ist stark, aber noch nicht am Peak. Zeit, letzte Anpassungen vorzunehmen und Vertrauen zu üben.',
+      'steps':
+          '1. Überprüfe deine Neumond-Intention: Was brauchst du noch, um sie voll zu leben?\n2. Mache eine kleine Verbesserung (ein Gespräch, eine E-Mail, eine Entscheidung).\n3. Abendmeditation (10 min) mit Fokus auf Dankbarkeit für das, was bereits da ist.',
       'sort_order': 4,
     },
     {
       'moon_phase': 'full_moon',
       'title': 'Vollmond-Ritual: Loslassen und feiern',
-      'description': 'Der Höhepunkt des Mondzyklus. Volles Licht, volle Sicht, volle Kraft. Zeit, das zu feiern, was manifestiert wurde — und das loszulassen, was nicht mehr dient.',
-      'steps': '1. Finde einen Platz draußen im Mondlicht (oder am Fenster).\n2. Hole deinen Neumond-Zettel hervor. Lies ihn laut. Was hat sich manifestiert? Was nicht — und warum?\n3. Nimm ein zweites Blatt. Schreibe: "Ich lasse los:" — und alles, was dich blockiert (Ängste, Groll, alte Muster).\n4. Verbrenne diesen Zettel sicher (Feuerschale, Kerze, Herd). Sprich: "Ich gebe dich dem Mond und dem Feuer zurück."\n5. Trinke das Wasser vom Neumond-Altar als Mondwasser.\n6. Schreibe drei Dinge in dein Journal, für die du dankbar bist.\n7. Mondbad: Stell einen Kristall (Bergkristall, Mondstein) übers Nacht ins Mondlicht zum Aufladen.',
+      'description':
+          'Der Höhepunkt des Mondzyklus. Volles Licht, volle Sicht, volle Kraft. Zeit, das zu feiern, was manifestiert wurde — und das loszulassen, was nicht mehr dient.',
+      'steps':
+          '1. Finde einen Platz draußen im Mondlicht (oder am Fenster).\n2. Hole deinen Neumond-Zettel hervor. Lies ihn laut. Was hat sich manifestiert? Was nicht — und warum?\n3. Nimm ein zweites Blatt. Schreibe: "Ich lasse los:" — und alles, was dich blockiert (Ängste, Groll, alte Muster).\n4. Verbrenne diesen Zettel sicher (Feuerschale, Kerze, Herd). Sprich: "Ich gebe dich dem Mond und dem Feuer zurück."\n5. Trinke das Wasser vom Neumond-Altar als Mondwasser.\n6. Schreibe drei Dinge in dein Journal, für die du dankbar bist.\n7. Mondbad: Stell einen Kristall (Bergkristall, Mondstein) übers Nacht ins Mondlicht zum Aufladen.',
       'sort_order': 5,
     },
     {
       'moon_phase': 'waning_gibbous',
       'title': 'Abnehmender Mond: Teile deine Weisheit',
-      'description': 'Die Fülle des Vollmonds wirkt noch nach. Zeit, zu geben — Wissen, Zuhören, Liebe — ohne etwas zurück zu erwarten.',
-      'steps': '1. Schreibe einer Person eine ehrliche Wertschätzung (Nachricht, Brief, Gespräch).\n2. Teile etwas, das du gelernt hast — mit jemandem, der davon profitiert.\n3. Abendreflexion: "Was habe ich in diesem Zyklus gelernt, das ich weitergeben kann?"',
+      'description':
+          'Die Fülle des Vollmonds wirkt noch nach. Zeit, zu geben — Wissen, Zuhören, Liebe — ohne etwas zurück zu erwarten.',
+      'steps':
+          '1. Schreibe einer Person eine ehrliche Wertschätzung (Nachricht, Brief, Gespräch).\n2. Teile etwas, das du gelernt hast — mit jemandem, der davon profitiert.\n3. Abendreflexion: "Was habe ich in diesem Zyklus gelernt, das ich weitergeben kann?"',
       'sort_order': 6,
     },
     {
       'moon_phase': 'last_quarter',
       'title': 'Letztes Viertel: Reinigen und entrümpeln',
-      'description': 'Das zweite Halbmond-Licht. Die Zeit der Entrümpelung — innerlich und äußerlich. Was trägst du noch mit dir, das du am Ende des Zyklus zurücklassen kannst?',
-      'steps': '1. Wähle einen Bereich (Schublade, Inbox, Kalender, Beziehung) und entrümple 20 Minuten bewusst.\n2. Vergebe dir oder einer anderen Person innerlich (schriftlich oder still): "Ich entlasse dich aus meiner Erwartung."\n3. Reinigungsbad: Salzwasser-Fußbad oder Dusche mit der Intention, alles abzuwaschen, was nicht mehr zu dir gehört.',
+      'description':
+          'Das zweite Halbmond-Licht. Die Zeit der Entrümpelung — innerlich und äußerlich. Was trägst du noch mit dir, das du am Ende des Zyklus zurücklassen kannst?',
+      'steps':
+          '1. Wähle einen Bereich (Schublade, Inbox, Kalender, Beziehung) und entrümple 20 Minuten bewusst.\n2. Vergebe dir oder einer anderen Person innerlich (schriftlich oder still): "Ich entlasse dich aus meiner Erwartung."\n3. Reinigungsbad: Salzwasser-Fußbad oder Dusche mit der Intention, alles abzuwaschen, was nicht mehr zu dir gehört.',
       'sort_order': 7,
     },
     {
       'moon_phase': 'waning_crescent',
       'title': 'Abnehmende Sichel: Ruhen und lauschen',
-      'description': 'Die dunkelste Zeit vor dem neuen Anfang. Keine Kraft, die drückt — Einladung, zu ruhen, zu träumen, zu lauschen. Deine Intuition ist jetzt besonders klar.',
-      'steps': '1. Gönn dir heute mindestens 60 Minuten ganz ohne Bildschirm und Input.\n2. Ein Bad, ein Spaziergang, ein Tee in Stille.\n3. Offene Frage an dich selbst, vor dem Einschlafen: "Was möchte beim nächsten Neumond durch mich entstehen?"\n4. Traum-Journal bereitlegen — heute könnten besonders klare Träume kommen.',
+      'description':
+          'Die dunkelste Zeit vor dem neuen Anfang. Keine Kraft, die drückt — Einladung, zu ruhen, zu träumen, zu lauschen. Deine Intuition ist jetzt besonders klar.',
+      'steps':
+          '1. Gönn dir heute mindestens 60 Minuten ganz ohne Bildschirm und Input.\n2. Ein Bad, ein Spaziergang, ein Tee in Stille.\n3. Offene Frage an dich selbst, vor dem Einschlafen: "Was möchte beim nächsten Neumond durch mich entstehen?"\n4. Traum-Journal bereitlegen — heute könnten besonders klare Träume kommen.',
       'sort_order': 8,
     },
   ],
@@ -97,8 +113,26 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
       'symbol_name': 'Wasser',
       'category': 'element',
       'emoji': '💧',
-      'keywords': <String>['wasser', 'h2o', 'nass', 'flüssig', 'flut', 'strömung'],
-      'meanings': <String, dynamic>{'jungian': 'Das Unbewusste schlechthin. Klarheit des Wassers spiegelt Zugang zu inneren Schichten — trüb=Verdrängung, klar=Integration.', 'freudian': 'Mutterleib, Geburt, sexuelle Energie. Wassertraum oft mit Wunsch nach Regression verbunden.', 'spiritual': 'Emotionale Reinigung und Fluss der Lebensenergie. Wasser lehrt, dem Leben zu vertrauen.', 'shamanic': 'Das weibliche Element, Heilwasser, Tor zur Unterwelt. Ahnen kommunizieren durch Wasser.', 'germanic': 'Quelle der Nornen (Urd). Wasser bringt Schicksal und Weisheit aus der Tiefe.'},
+      'keywords': <String>[
+        'wasser',
+        'h2o',
+        'nass',
+        'flüssig',
+        'flut',
+        'strömung'
+      ],
+      'meanings': <String, dynamic>{
+        'jungian':
+            'Das Unbewusste schlechthin. Klarheit des Wassers spiegelt Zugang zu inneren Schichten — trüb=Verdrängung, klar=Integration.',
+        'freudian':
+            'Mutterleib, Geburt, sexuelle Energie. Wassertraum oft mit Wunsch nach Regression verbunden.',
+        'spiritual':
+            'Emotionale Reinigung und Fluss der Lebensenergie. Wasser lehrt, dem Leben zu vertrauen.',
+        'shamanic':
+            'Das weibliche Element, Heilwasser, Tor zur Unterwelt. Ahnen kommunizieren durch Wasser.',
+        'germanic':
+            'Quelle der Nornen (Urd). Wasser bringt Schicksal und Weisheit aus der Tiefe.'
+      },
       'sort_order': 10,
     },
     {
@@ -106,8 +140,27 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
       'symbol_name': 'Meer / Ozean',
       'category': 'element',
       'emoji': '🌊',
-      'keywords': <String>['meer', 'ozean', 'see-groß', 'salzwasser', 'küste', 'brandung', 'wellen'],
-      'meanings': <String, dynamic>{'jungian': 'Kollektives Unbewusstes. Die Unendlichkeit zeigt die Tiefe psychischer Ressourcen — Sturm=innere Krise, Stille=Integration.', 'freudian': 'Ur-Mutter, Schoß, Rückzug ins Pränatale. Meeresgefahr = Angst vor Verschlungenwerden.', 'spiritual': 'Die Seele in ihrer Weite. Wer ins Meer taucht, taucht in die eigene Ewigkeit.', 'shamanic': 'Andere Welt, Heimat der Ahnen-Seelen. Meer-Tiere sind Krafttiere der Tiefe.', 'germanic': 'Aegir\'s Reich. Im Meer zu schwimmen heißt, sich dem großen Schicksal zu überlassen.'},
+      'keywords': <String>[
+        'meer',
+        'ozean',
+        'see-groß',
+        'salzwasser',
+        'küste',
+        'brandung',
+        'wellen'
+      ],
+      'meanings': <String, dynamic>{
+        'jungian':
+            'Kollektives Unbewusstes. Die Unendlichkeit zeigt die Tiefe psychischer Ressourcen — Sturm=innere Krise, Stille=Integration.',
+        'freudian':
+            'Ur-Mutter, Schoß, Rückzug ins Pränatale. Meeresgefahr = Angst vor Verschlungenwerden.',
+        'spiritual':
+            'Die Seele in ihrer Weite. Wer ins Meer taucht, taucht in die eigene Ewigkeit.',
+        'shamanic':
+            'Andere Welt, Heimat der Ahnen-Seelen. Meer-Tiere sind Krafttiere der Tiefe.',
+        'germanic':
+            'Aegir\'s Reich. Im Meer zu schwimmen heißt, sich dem großen Schicksal zu überlassen.'
+      },
       'sort_order': 11,
     },
     {
@@ -115,8 +168,26 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
       'symbol_name': 'Fluss',
       'category': 'element',
       'emoji': '🏞️',
-      'keywords': <String>['fluss', 'bach', 'strom', 'strömung', 'fließen', 'flussbett'],
-      'meanings': <String, dynamic>{'jungian': 'Lebensweg, Zeit, gerichtete Energie. Flussrichtung = Lebensrichtung — gegen den Strom = innerer Widerstand.', 'freudian': 'Geburtskanal, sexuelles Fließen, auch Tränen-/Speichelflüsse der frühen Kindheit.', 'spiritual': 'Göttlicher Fluss (Tao). Nicht kämpfen — mit dem Strom gehen ist die Lektion.', 'shamanic': 'Grenze zwischen Welten. Den Fluss überqueren = Schwellenübergang, Initiation.', 'germanic': 'Grenze zwischen Midgard und anderen Welten. Flussüberquerung = wichtige Lebensentscheidung.'},
+      'keywords': <String>[
+        'fluss',
+        'bach',
+        'strom',
+        'strömung',
+        'fließen',
+        'flussbett'
+      ],
+      'meanings': <String, dynamic>{
+        'jungian':
+            'Lebensweg, Zeit, gerichtete Energie. Flussrichtung = Lebensrichtung — gegen den Strom = innerer Widerstand.',
+        'freudian':
+            'Geburtskanal, sexuelles Fließen, auch Tränen-/Speichelflüsse der frühen Kindheit.',
+        'spiritual':
+            'Göttlicher Fluss (Tao). Nicht kämpfen — mit dem Strom gehen ist die Lektion.',
+        'shamanic':
+            'Grenze zwischen Welten. Den Fluss überqueren = Schwellenübergang, Initiation.',
+        'germanic':
+            'Grenze zwischen Midgard und anderen Welten. Flussüberquerung = wichtige Lebensentscheidung.'
+      },
       'sort_order': 12,
     },
     {
@@ -124,8 +195,25 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
       'symbol_name': 'Regen',
       'category': 'element',
       'emoji': '🌧️',
-      'keywords': <String>['regen', 'niederschlag', 'schauer', 'gewitter', 'tropfen'],
-      'meanings': <String, dynamic>{'jungian': 'Reinigung und Fruchtbarkeit. Tränen, die nach außen fallen. Auch: Segen von oben auf bewusste Ebene.', 'freudian': 'Aufgestaute Emotion, die endlich strömt. Tränenersatz in der Trauerarbeit.', 'spiritual': 'Segen des Himmels. Regen im Traum = emotionale Heilung, Loslösung.', 'shamanic': 'Himmel spricht zur Erde. Regenmacher-Ritual = Balance zwischen Welten.', 'germanic': 'Donar (Thor) schickt den nährenden Regen. Reinigung und Neuanfang.'},
+      'keywords': <String>[
+        'regen',
+        'niederschlag',
+        'schauer',
+        'gewitter',
+        'tropfen'
+      ],
+      'meanings': <String, dynamic>{
+        'jungian':
+            'Reinigung und Fruchtbarkeit. Tränen, die nach außen fallen. Auch: Segen von oben auf bewusste Ebene.',
+        'freudian':
+            'Aufgestaute Emotion, die endlich strömt. Tränenersatz in der Trauerarbeit.',
+        'spiritual':
+            'Segen des Himmels. Regen im Traum = emotionale Heilung, Loslösung.',
+        'shamanic':
+            'Himmel spricht zur Erde. Regenmacher-Ritual = Balance zwischen Welten.',
+        'germanic':
+            'Donar (Thor) schickt den nährenden Regen. Reinigung und Neuanfang.'
+      },
       'sort_order': 13,
     },
     {
@@ -133,8 +221,26 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
       'symbol_name': 'Feuer',
       'category': 'element',
       'emoji': '🔥',
-      'keywords': <String>['feuer', 'flammen', 'brand', 'verbrennen', 'glut', 'lagerfeuer'],
-      'meanings': <String, dynamic>{'jungian': 'Transformation und Leidenschaft. Feuer verwandelt Materie — so wie Bewusstsein Erfahrung verwandelt.', 'freudian': 'Libido, erotische Erregung. Unkontrolliertes Feuer = Angst vor eigener Triebkraft.', 'spiritual': 'Göttliche Gegenwart. Das Feuer der Kundalini, das innere Licht.', 'shamanic': 'Grosser Transformator. Im Feuer spricht der Geist der Ahnen, Visionen kommen.', 'germanic': 'Loki\'s zweischneidige Kraft — kann heilen oder zerstören. Herdfeuer = Schutz der Sippe.'},
+      'keywords': <String>[
+        'feuer',
+        'flammen',
+        'brand',
+        'verbrennen',
+        'glut',
+        'lagerfeuer'
+      ],
+      'meanings': <String, dynamic>{
+        'jungian':
+            'Transformation und Leidenschaft. Feuer verwandelt Materie — so wie Bewusstsein Erfahrung verwandelt.',
+        'freudian':
+            'Libido, erotische Erregung. Unkontrolliertes Feuer = Angst vor eigener Triebkraft.',
+        'spiritual':
+            'Göttliche Gegenwart. Das Feuer der Kundalini, das innere Licht.',
+        'shamanic':
+            'Grosser Transformator. Im Feuer spricht der Geist der Ahnen, Visionen kommen.',
+        'germanic':
+            'Loki\'s zweischneidige Kraft — kann heilen oder zerstören. Herdfeuer = Schutz der Sippe.'
+      },
       'sort_order': 20,
     },
     {
@@ -143,7 +249,17 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
       'category': 'element',
       'emoji': '🕯️',
       'keywords': <String>['kerze', 'flamme', 'docht', 'wachs', 'licht-klein'],
-      'meanings': <String, dynamic>{'jungian': 'Bewusstsein im Dunkel. Eine Kerze = individuelle Einsicht, die der kollektiven Dunkelheit widersteht.', 'freudian': 'Phallisches Symbol, aber auch Hoffnungslicht in depressiver Phase.', 'spiritual': 'Die Seele selbst. Brennt die Kerze ruhig, ist der Geist klar — flackert sie, ist Unruhe da.', 'shamanic': 'Licht-Anker für Zwischenwelten-Reise. Ausgepustete Kerze = Zeichen von Präsenz.', 'germanic': 'Herdfeuer en miniature. Die Kerze ehrt die Hausgeister.'},
+      'meanings': <String, dynamic>{
+        'jungian':
+            'Bewusstsein im Dunkel. Eine Kerze = individuelle Einsicht, die der kollektiven Dunkelheit widersteht.',
+        'freudian':
+            'Phallisches Symbol, aber auch Hoffnungslicht in depressiver Phase.',
+        'spiritual':
+            'Die Seele selbst. Brennt die Kerze ruhig, ist der Geist klar — flackert sie, ist Unruhe da.',
+        'shamanic':
+            'Licht-Anker für Zwischenwelten-Reise. Ausgepustete Kerze = Zeichen von Präsenz.',
+        'germanic': 'Herdfeuer en miniature. Die Kerze ehrt die Hausgeister.'
+      },
       'sort_order': 21,
     },
     {
@@ -152,7 +268,17 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
       'category': 'element',
       'emoji': '🌍',
       'keywords': <String>['erde', 'boden', 'acker', 'erdboden', 'humus'],
-      'meanings': <String, dynamic>{'jungian': 'Mutter-Archetyp, Fundament der Persönlichkeit. Auf der Erde stehen = geerdet, im Selbst verankert.', 'freudian': 'Mutterleib, Grab, orale Grundversorgung.', 'spiritual': 'Die Erdmutter Gaia. Barfuss auf Erde = Heilung durch Erdung (Grounding).', 'shamanic': 'Unterwelt-Eingang, Ort der Kraft-Ahnen. Erde aufnehmen = Medizin empfangen.', 'germanic': 'Nerthus/Frigg. Die nährende Göttin. Fruchtbarkeit und Verlässlichkeit.'},
+      'meanings': <String, dynamic>{
+        'jungian':
+            'Mutter-Archetyp, Fundament der Persönlichkeit. Auf der Erde stehen = geerdet, im Selbst verankert.',
+        'freudian': 'Mutterleib, Grab, orale Grundversorgung.',
+        'spiritual':
+            'Die Erdmutter Gaia. Barfuss auf Erde = Heilung durch Erdung (Grounding).',
+        'shamanic':
+            'Unterwelt-Eingang, Ort der Kraft-Ahnen. Erde aufnehmen = Medizin empfangen.',
+        'germanic':
+            'Nerthus/Frigg. Die nährende Göttin. Fruchtbarkeit und Verlässlichkeit.'
+      },
       'sort_order': 30,
     },
     {
@@ -160,8 +286,25 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
       'symbol_name': 'Berg',
       'category': 'element',
       'emoji': '⛰️',
-      'keywords': <String>['berg', 'gipfel', 'felsen-groß', 'alpen', 'höhe', 'hügel'],
-      'meanings': <String, dynamic>{'jungian': 'Selbst-Verwirklichung, Ziel der Individuation. Bergbesteigung = innere Reife-Arbeit.', 'freudian': 'Über-Ich, väterliche Autorität. Zum Gipfel streben = ödipaler Ehrgeiz.', 'spiritual': 'Aufstieg zum Göttlichen. Der Berg ist der Meister — er verlangt Respekt.', 'shamanic': 'Axis mundi, Weltenbaum-Ersatz. Auf dem Berg sprechen die Geister der Höhe.', 'germanic': 'Wohnsitz der Riesen (Jötnar). Kraft und Gefahr zugleich.'},
+      'keywords': <String>[
+        'berg',
+        'gipfel',
+        'felsen-groß',
+        'alpen',
+        'höhe',
+        'hügel'
+      ],
+      'meanings': <String, dynamic>{
+        'jungian':
+            'Selbst-Verwirklichung, Ziel der Individuation. Bergbesteigung = innere Reife-Arbeit.',
+        'freudian':
+            'Über-Ich, väterliche Autorität. Zum Gipfel streben = ödipaler Ehrgeiz.',
+        'spiritual':
+            'Aufstieg zum Göttlichen. Der Berg ist der Meister — er verlangt Respekt.',
+        'shamanic':
+            'Axis mundi, Weltenbaum-Ersatz. Auf dem Berg sprechen die Geister der Höhe.',
+        'germanic': 'Wohnsitz der Riesen (Jötnar). Kraft und Gefahr zugleich.'
+      },
       'sort_order': 31,
     },
     {
@@ -170,7 +313,16 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
       'category': 'element',
       'emoji': '🪨',
       'keywords': <String>['stein', 'fels', 'gestein', 'brocken', 'kiesel'],
-      'meanings': <String, dynamic>{'jungian': 'Das Selbst als unverrückbare Mitte. Der Stein der Weisen = vollendete Individuation.', 'freudian': 'Verhärtung, Abwehr, emotionale Starre.', 'spiritual': 'Zeuge der Zeit. Steine speichern Weisheit — im Traum erhalten = bleibende Lektion.', 'shamanic': 'Alte Ahnen sprechen durch Steine. Jeder Stein hat einen Geist.', 'germanic': 'Runen-Träger. Der Stein ist der Schreiber der Götter.'},
+      'meanings': <String, dynamic>{
+        'jungian':
+            'Das Selbst als unverrückbare Mitte. Der Stein der Weisen = vollendete Individuation.',
+        'freudian': 'Verhärtung, Abwehr, emotionale Starre.',
+        'spiritual':
+            'Zeuge der Zeit. Steine speichern Weisheit — im Traum erhalten = bleibende Lektion.',
+        'shamanic':
+            'Alte Ahnen sprechen durch Steine. Jeder Stein hat einen Geist.',
+        'germanic': 'Runen-Träger. Der Stein ist der Schreiber der Götter.'
+      },
       'sort_order': 32,
     },
     {
@@ -179,7 +331,17 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
       'category': 'element',
       'emoji': '🌬️',
       'keywords': <String>['luft', 'atem', 'atmung', 'atemluft', 'sauerstoff'],
-      'meanings': <String, dynamic>{'jungian': 'Geist, Denken, Intellekt. Atem-Traum = Frage nach dem eigenen Lebens-Raum.', 'freudian': 'Erste Trennung (erster Atemzug nach Geburt). Ersticken = Angst vor Trennung.', 'spiritual': 'Prana, Chi. Die Luft trägt das Bewusstsein selbst.', 'shamanic': 'Die Stimme der Ahnen, Wind-Botschaft. Tief atmen = Geister einladen.', 'germanic': 'Odin\'s Atemhauch (Önd), der den ersten Menschen Leben gab.'},
+      'meanings': <String, dynamic>{
+        'jungian':
+            'Geist, Denken, Intellekt. Atem-Traum = Frage nach dem eigenen Lebens-Raum.',
+        'freudian':
+            'Erste Trennung (erster Atemzug nach Geburt). Ersticken = Angst vor Trennung.',
+        'spiritual': 'Prana, Chi. Die Luft trägt das Bewusstsein selbst.',
+        'shamanic':
+            'Die Stimme der Ahnen, Wind-Botschaft. Tief atmen = Geister einladen.',
+        'germanic':
+            'Odin\'s Atemhauch (Önd), der den ersten Menschen Leben gab.'
+      },
       'sort_order': 40,
     },
     {
@@ -187,8 +349,26 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
       'symbol_name': 'Wind / Sturm',
       'category': 'element',
       'emoji': '💨',
-      'keywords': <String>['wind', 'sturm', 'brise', 'böe', 'orkan', 'tornado', 'wehen'],
-      'meanings': <String, dynamic>{'jungian': 'Bewegung im Unbewussten, unerwartete Wandlung. Sturm = Konflikt zwischen Bewusstem und Schatten.', 'freudian': 'Unkontrollierbare Triebkraft, auch Wut.', 'spiritual': 'Der Heilige Geist. Wind weht, wo er will — Vertrauen statt Planung.', 'shamanic': 'Vier-Winde-Medizin: Ost=Neubeginn, Süd=Jugend, West=Einkehr, Nord=Weisheit.', 'germanic': 'Odin auf Wilder Jagd. Sturm = Götter in Aktion, Zeit der Entscheidung.'},
+      'keywords': <String>[
+        'wind',
+        'sturm',
+        'brise',
+        'böe',
+        'orkan',
+        'tornado',
+        'wehen'
+      ],
+      'meanings': <String, dynamic>{
+        'jungian':
+            'Bewegung im Unbewussten, unerwartete Wandlung. Sturm = Konflikt zwischen Bewusstem und Schatten.',
+        'freudian': 'Unkontrollierbare Triebkraft, auch Wut.',
+        'spiritual':
+            'Der Heilige Geist. Wind weht, wo er will — Vertrauen statt Planung.',
+        'shamanic':
+            'Vier-Winde-Medizin: Ost=Neubeginn, Süd=Jugend, West=Einkehr, Nord=Weisheit.',
+        'germanic':
+            'Odin auf Wilder Jagd. Sturm = Götter in Aktion, Zeit der Entscheidung.'
+      },
       'sort_order': 41,
     },
     {
@@ -197,7 +377,15 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
       'category': 'element',
       'emoji': '☁️',
       'keywords': <String>['wolke', 'wolken', 'kumulus', 'nebel', 'dunst'],
-      'meanings': <String, dynamic>{'jungian': 'Schwebende Gedanken, Tagträume, Projektionen. Dunkle Wolke = verdrängter Affekt.', 'freudian': 'Träumerei, Flucht vor Realität, pränatale Schwebe.', 'spiritual': 'Botschaften in Wolkenform — achte auf Symbole im Himmel.', 'shamanic': 'Wolkenwesen, Wettergeister. Reisen auf der Wolke = schamanischer Flug.', 'germanic': 'Asen reiten auf Wolken. Himmelszeichen deuten.'},
+      'meanings': <String, dynamic>{
+        'jungian':
+            'Schwebende Gedanken, Tagträume, Projektionen. Dunkle Wolke = verdrängter Affekt.',
+        'freudian': 'Träumerei, Flucht vor Realität, pränatale Schwebe.',
+        'spiritual': 'Botschaften in Wolkenform — achte auf Symbole im Himmel.',
+        'shamanic':
+            'Wolkenwesen, Wettergeister. Reisen auf der Wolke = schamanischer Flug.',
+        'germanic': 'Asen reiten auf Wolken. Himmelszeichen deuten.'
+      },
       'sort_order': 42,
     },
     {
@@ -205,8 +393,24 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
       'symbol_name': 'Blitz / Donner',
       'category': 'element',
       'emoji': '⚡',
-      'keywords': <String>['blitz', 'donner', 'gewitter', 'einschlag', 'wetterleuchten'],
-      'meanings': <String, dynamic>{'jungian': 'Plötzliche Erkenntnis (satori), Durchbruch des Unbewussten ins Bewusste.', 'freudian': 'Ur-Szene (Elterliche Sexualität vom Kind erahnt) — Schockmoment.', 'spiritual': 'Göttlicher Funke erreicht die Erde. Blitz im Traum = Initiation.', 'shamanic': 'Donnervogel-Medizin. Wer vom Blitz geträumt hat, ist berufen.', 'germanic': 'Thor\'s Hammer Mjölnir. Segen und Strafe in einem.'},
+      'keywords': <String>[
+        'blitz',
+        'donner',
+        'gewitter',
+        'einschlag',
+        'wetterleuchten'
+      ],
+      'meanings': <String, dynamic>{
+        'jungian':
+            'Plötzliche Erkenntnis (satori), Durchbruch des Unbewussten ins Bewusste.',
+        'freudian':
+            'Ur-Szene (Elterliche Sexualität vom Kind erahnt) — Schockmoment.',
+        'spiritual':
+            'Göttlicher Funke erreicht die Erde. Blitz im Traum = Initiation.',
+        'shamanic':
+            'Donnervogel-Medizin. Wer vom Blitz geträumt hat, ist berufen.',
+        'germanic': 'Thor\'s Hammer Mjölnir. Segen und Strafe in einem.'
+      },
       'sort_order': 43,
     },
     {
@@ -214,8 +418,26 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
       'symbol_name': 'Schlange',
       'category': 'tier',
       'emoji': '🐍',
-      'keywords': <String>['schlange', 'natter', 'kobra', 'python', 'viper', 'otter-wasser'],
-      'meanings': <String, dynamic>{'jungian': 'Eines der vieldeutigsten Symbole — Transformation (Häutung), Weisheit, aber auch Schattenseite. Begegnung = Integration des Unbewussten.', 'freudian': 'Phallus-Symbol par excellence. Verführung, Triebkraft, Tabu.', 'spiritual': 'Kundalini-Energie steigt. Heilung durch Urkraft. Doppelschlange = Caduceus-Heilung.', 'shamanic': 'Medizin der Erde. Die Schlange weiß, wie man heilt — Nachi-Volk, Naga, Regenbogenschlange.', 'germanic': 'Midgardschlange Jörmungandr — Grenze der Welten. Aber auch: Fylgja eines starken Krieger-Klans.'},
+      'keywords': <String>[
+        'schlange',
+        'natter',
+        'kobra',
+        'python',
+        'viper',
+        'otter-wasser'
+      ],
+      'meanings': <String, dynamic>{
+        'jungian':
+            'Eines der vieldeutigsten Symbole — Transformation (Häutung), Weisheit, aber auch Schattenseite. Begegnung = Integration des Unbewussten.',
+        'freudian':
+            'Phallus-Symbol par excellence. Verführung, Triebkraft, Tabu.',
+        'spiritual':
+            'Kundalini-Energie steigt. Heilung durch Urkraft. Doppelschlange = Caduceus-Heilung.',
+        'shamanic':
+            'Medizin der Erde. Die Schlange weiß, wie man heilt — Nachi-Volk, Naga, Regenbogenschlange.',
+        'germanic':
+            'Midgardschlange Jörmungandr — Grenze der Welten. Aber auch: Fylgja eines starken Krieger-Klans.'
+      },
       'sort_order': 100,
     },
     {
@@ -224,7 +446,18 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
       'category': 'tier',
       'emoji': '🐺',
       'keywords': <String>['wolf', 'wölfe', 'rudel', 'wolfsrudel'],
-      'meanings': <String, dynamic>{'jungian': 'Wilder Aspekt des Selbst, ungezähmte Lebenskraft. Einsamer Wolf = isoliertes Ich; Rudel = soziale Eingebundenheit.', 'freudian': 'Wolfsmann-Fall: Vater-Angst, Urszene. Angriffswolf = verdrängte Aggression.', 'spiritual': 'Lehrer des Weges. Der Wolf zeigt, wie man dem Instinkt folgt ohne sich zu verlieren.', 'shamanic': 'Kraftier der Lehrer und Pfadfinder. Wolfsmedizin = Intuition, Treue, Familie.', 'germanic': 'Fenrir, aber auch Odins Begleiter Geri & Freki. Kraft, die gebunden oder frei sein kann.'},
+      'meanings': <String, dynamic>{
+        'jungian':
+            'Wilder Aspekt des Selbst, ungezähmte Lebenskraft. Einsamer Wolf = isoliertes Ich; Rudel = soziale Eingebundenheit.',
+        'freudian':
+            'Wolfsmann-Fall: Vater-Angst, Urszene. Angriffswolf = verdrängte Aggression.',
+        'spiritual':
+            'Lehrer des Weges. Der Wolf zeigt, wie man dem Instinkt folgt ohne sich zu verlieren.',
+        'shamanic':
+            'Kraftier der Lehrer und Pfadfinder. Wolfsmedizin = Intuition, Treue, Familie.',
+        'germanic':
+            'Fenrir, aber auch Odins Begleiter Geri & Freki. Kraft, die gebunden oder frei sein kann.'
+      },
       'sort_order': 101,
     },
     {
@@ -233,7 +466,16 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
       'category': 'tier',
       'emoji': '🦅',
       'keywords': <String>['adler', 'greifvogel', 'steinadler', 'seeadler'],
-      'meanings': <String, dynamic>{'jungian': 'Geistige Höhe, Über-Sicht, königliches Prinzip. Der Adler sieht das Ganze — Vision-Quest im Traum.', 'freudian': 'Vater-Imago, Autorität, hohes Über-Ich.', 'spiritual': 'Bote der Sonne. Ein Adlertraum = Erinnerung an höhere Perspektive.', 'shamanic': 'Ober-Welt-Bote. Trägt Gebete zum Großen Geist. Adlerfeder = heiliger Gegenstand.', 'germanic': 'Hraesvelg — Windbringer, Adler am Yggdrasil. Weitsicht.'},
+      'meanings': <String, dynamic>{
+        'jungian':
+            'Geistige Höhe, Über-Sicht, königliches Prinzip. Der Adler sieht das Ganze — Vision-Quest im Traum.',
+        'freudian': 'Vater-Imago, Autorität, hohes Über-Ich.',
+        'spiritual':
+            'Bote der Sonne. Ein Adlertraum = Erinnerung an höhere Perspektive.',
+        'shamanic':
+            'Ober-Welt-Bote. Trägt Gebete zum Großen Geist. Adlerfeder = heiliger Gegenstand.',
+        'germanic': 'Hraesvelg — Windbringer, Adler am Yggdrasil. Weitsicht.'
+      },
       'sort_order': 102,
     },
     {
@@ -242,7 +484,18 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
       'category': 'tier',
       'emoji': '🦁',
       'keywords': <String>['löwe', 'loewe', 'löwen', 'loewen', 'leu'],
-      'meanings': <String, dynamic>{'jungian': 'Sonnen-Tier, Ich-Kraft, königliche Mitte. Löwenmut zeigt Kern-Stärke, die bereit ist sich zu zeigen.', 'freudian': 'Väterliche Autorität, Stolz, Sexualität in bändigender Form.', 'spiritual': 'Herz-Chakra-Tier. Der Löwe lehrt, mit ganzem Herzen aufzutreten.', 'shamanic': 'In Afrika: Hüter der Savanne, Lehrer von Respekt und Territorium.', 'germanic': 'Selten — aber in späteren Traditionen Symbol für königliche Würde (z.B. Bayern).'},
+      'meanings': <String, dynamic>{
+        'jungian':
+            'Sonnen-Tier, Ich-Kraft, königliche Mitte. Löwenmut zeigt Kern-Stärke, die bereit ist sich zu zeigen.',
+        'freudian':
+            'Väterliche Autorität, Stolz, Sexualität in bändigender Form.',
+        'spiritual':
+            'Herz-Chakra-Tier. Der Löwe lehrt, mit ganzem Herzen aufzutreten.',
+        'shamanic':
+            'In Afrika: Hüter der Savanne, Lehrer von Respekt und Territorium.',
+        'germanic':
+            'Selten — aber in späteren Traditionen Symbol für königliche Würde (z.B. Bayern).'
+      },
       'sort_order': 103,
     },
     {
@@ -250,8 +503,26 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
       'symbol_name': 'Pferd',
       'category': 'tier',
       'emoji': '🐴',
-      'keywords': <String>['pferd', 'ross', 'hengst', 'stute', 'fohlen', 'pferde'],
-      'meanings': <String, dynamic>{'jungian': 'Körperliche und emotionale Lebenskraft, auch Psyche-Bewegung. Galoppierendes Pferd = starkes Gefühl, das sich Bahn bricht.', 'freudian': 'Triebkraft, sexuelle Dynamik, auch Vater-Projektion (Kleiner-Hans-Fall).', 'spiritual': 'Treuer Gefährte auf dem Weg. Reiten = Meisterung der eigenen Kraft.', 'shamanic': 'Geister-Pferd trägt Schamanen in andere Welten. Sleipnir-Motiv.', 'germanic': 'Sleipnir, Odins achtbeiniges Pferd. Reise zwischen Welten. Weißes Pferd = Vorzeichen.'},
+      'keywords': <String>[
+        'pferd',
+        'ross',
+        'hengst',
+        'stute',
+        'fohlen',
+        'pferde'
+      ],
+      'meanings': <String, dynamic>{
+        'jungian':
+            'Körperliche und emotionale Lebenskraft, auch Psyche-Bewegung. Galoppierendes Pferd = starkes Gefühl, das sich Bahn bricht.',
+        'freudian':
+            'Triebkraft, sexuelle Dynamik, auch Vater-Projektion (Kleiner-Hans-Fall).',
+        'spiritual':
+            'Treuer Gefährte auf dem Weg. Reiten = Meisterung der eigenen Kraft.',
+        'shamanic':
+            'Geister-Pferd trägt Schamanen in andere Welten. Sleipnir-Motiv.',
+        'germanic':
+            'Sleipnir, Odins achtbeiniges Pferd. Reise zwischen Welten. Weißes Pferd = Vorzeichen.'
+      },
       'sort_order': 104,
     },
     {
@@ -259,8 +530,25 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
       'symbol_name': 'Fisch',
       'category': 'tier',
       'emoji': '🐟',
-      'keywords': <String>['fisch', 'fische', 'karpfen', 'forelle', 'hecht', 'schule'],
-      'meanings': <String, dynamic>{'jungian': 'Inhalt des Unbewussten, der ans Licht will. Fisch fangen = Einsicht gewinnen.', 'freudian': 'Phallisch, aber auch Fruchtbarkeit. Fisch-als-Geschenk = orale Befriedigung.', 'spiritual': 'Christusfisch, Ichthys — Seele im Wasser des Göttlichen.', 'shamanic': 'Bote der Tiefen. Fisch-Medizin = Geduld, Stille, Empfang von Wissen aus dem Unbewussten.', 'germanic': 'Lachs der Weisheit (auch keltisch). Wer ihn fängt/isst, erhält Einsicht.'},
+      'keywords': <String>[
+        'fisch',
+        'fische',
+        'karpfen',
+        'forelle',
+        'hecht',
+        'schule'
+      ],
+      'meanings': <String, dynamic>{
+        'jungian':
+            'Inhalt des Unbewussten, der ans Licht will. Fisch fangen = Einsicht gewinnen.',
+        'freudian':
+            'Phallisch, aber auch Fruchtbarkeit. Fisch-als-Geschenk = orale Befriedigung.',
+        'spiritual': 'Christusfisch, Ichthys — Seele im Wasser des Göttlichen.',
+        'shamanic':
+            'Bote der Tiefen. Fisch-Medizin = Geduld, Stille, Empfang von Wissen aus dem Unbewussten.',
+        'germanic':
+            'Lachs der Weisheit (auch keltisch). Wer ihn fängt/isst, erhält Einsicht.'
+      },
       'sort_order': 105,
     },
     {
@@ -269,7 +557,16 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
       'category': 'tier',
       'emoji': '🦉',
       'keywords': <String>['eule', 'eulen', 'uhu', 'kauz'],
-      'meanings': <String, dynamic>{'jungian': 'Weisheit des Dunklen, nächtliche Einsicht. Die Eule sieht, was das Tageslicht verbirgt.', 'freudian': 'Heimliches Beobachten (Urszene). Auge der Nacht.', 'spiritual': 'Hüterin der Mysterien. Ein Eulentraum kündigt Transformation an.', 'shamanic': 'Tod-Bote bei manchen Stämmen, Weisheit-Bote bei anderen. Immer: Blick ins Verborgene.', 'germanic': 'Begleiter von Freya. Nachtwächterin der Götter.'},
+      'meanings': <String, dynamic>{
+        'jungian':
+            'Weisheit des Dunklen, nächtliche Einsicht. Die Eule sieht, was das Tageslicht verbirgt.',
+        'freudian': 'Heimliches Beobachten (Urszene). Auge der Nacht.',
+        'spiritual':
+            'Hüterin der Mysterien. Ein Eulentraum kündigt Transformation an.',
+        'shamanic':
+            'Tod-Bote bei manchen Stämmen, Weisheit-Bote bei anderen. Immer: Blick ins Verborgene.',
+        'germanic': 'Begleiter von Freya. Nachtwächterin der Götter.'
+      },
       'sort_order': 106,
     },
     {
@@ -277,8 +574,25 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
       'symbol_name': 'Rabe / Krähe',
       'category': 'tier',
       'emoji': '🐦‍⬛',
-      'keywords': <String>['rabe', 'raben', 'krähe', 'krähen', 'corvus', 'kolkrabe'],
-      'meanings': <String, dynamic>{'jungian': 'Schatten-Bote, Trickster. Der Rabe bringt, was man nicht hören will — aber braucht.', 'freudian': 'Verdrängtes, das sich laut meldet. Omen-Angst.', 'spiritual': 'Alchemistischer Rabe = Nigredo, Phase der Verdunkelung vor Transformation.', 'shamanic': 'Magier-Tier. Raben können durch die Zeit fliegen, prophezeien.', 'germanic': 'Huginn und Muninn, Odins Raben: Gedanke und Erinnerung. Höchste Weisheit-Botschaft.'},
+      'keywords': <String>[
+        'rabe',
+        'raben',
+        'krähe',
+        'krähen',
+        'corvus',
+        'kolkrabe'
+      ],
+      'meanings': <String, dynamic>{
+        'jungian':
+            'Schatten-Bote, Trickster. Der Rabe bringt, was man nicht hören will — aber braucht.',
+        'freudian': 'Verdrängtes, das sich laut meldet. Omen-Angst.',
+        'spiritual':
+            'Alchemistischer Rabe = Nigredo, Phase der Verdunkelung vor Transformation.',
+        'shamanic':
+            'Magier-Tier. Raben können durch die Zeit fliegen, prophezeien.',
+        'germanic':
+            'Huginn und Muninn, Odins Raben: Gedanke und Erinnerung. Höchste Weisheit-Botschaft.'
+      },
       'sort_order': 107,
     },
     {
@@ -287,7 +601,18 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
       'category': 'tier',
       'emoji': '🐕',
       'keywords': <String>['hund', 'hunde', 'welpe', 'köter', 'hündin'],
-      'meanings': <String, dynamic>{'jungian': 'Treue Beziehung zum Instinkt, Schwellenhüter zwischen Bewusstem und Unbewusstem.', 'freudian': 'Gezähmte Triebkraft, Über-Ich in liebevoller Form. Bellender Hund = Wachsamkeits-Angst.', 'spiritual': 'Begleiter auf dem Weg. Hund = bedingungslose Liebe, die uns lehrt zu empfangen.', 'shamanic': 'Schwellen-Tier zum Totenreich (Cerberus, Anubis, auch Fenrir-Linie).', 'germanic': 'Fylgja vieler Frauenlinien. Der Hund sieht Geister, die Menschen nicht sehen.'},
+      'meanings': <String, dynamic>{
+        'jungian':
+            'Treue Beziehung zum Instinkt, Schwellenhüter zwischen Bewusstem und Unbewusstem.',
+        'freudian':
+            'Gezähmte Triebkraft, Über-Ich in liebevoller Form. Bellender Hund = Wachsamkeits-Angst.',
+        'spiritual':
+            'Begleiter auf dem Weg. Hund = bedingungslose Liebe, die uns lehrt zu empfangen.',
+        'shamanic':
+            'Schwellen-Tier zum Totenreich (Cerberus, Anubis, auch Fenrir-Linie).',
+        'germanic':
+            'Fylgja vieler Frauenlinien. Der Hund sieht Geister, die Menschen nicht sehen.'
+      },
       'sort_order': 108,
     },
     {
@@ -296,7 +621,18 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
       'category': 'tier',
       'emoji': '🐈',
       'keywords': <String>['katze', 'katzen', 'kater', 'katzenvieh', 'mieze'],
-      'meanings': <String, dynamic>{'jungian': 'Das Weibliche, Autonome, Unergründliche in der Psyche. Katze kommt und geht wie das Unbewusste selbst.', 'freudian': 'Weibliches Genital-Symbol (Yoni). Sanfte, aber wildliche Sexualität.', 'spiritual': 'Grenzwesen zwischen Welten. Katzen sehen Auren, schlafen dort, wo Heilung nötig ist.', 'shamanic': 'Unabhängige Krafttier-Medizin. Katze = Mysterium, nicht zu besitzen.', 'germanic': 'Freyas Katzen ziehen ihren Wagen. Liebe, Sexualität, Zauber.'},
+      'meanings': <String, dynamic>{
+        'jungian':
+            'Das Weibliche, Autonome, Unergründliche in der Psyche. Katze kommt und geht wie das Unbewusste selbst.',
+        'freudian':
+            'Weibliches Genital-Symbol (Yoni). Sanfte, aber wildliche Sexualität.',
+        'spiritual':
+            'Grenzwesen zwischen Welten. Katzen sehen Auren, schlafen dort, wo Heilung nötig ist.',
+        'shamanic':
+            'Unabhängige Krafttier-Medizin. Katze = Mysterium, nicht zu besitzen.',
+        'germanic':
+            'Freyas Katzen ziehen ihren Wagen. Liebe, Sexualität, Zauber.'
+      },
       'sort_order': 109,
     },
     {
@@ -304,8 +640,25 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
       'symbol_name': 'Spinne',
       'category': 'tier',
       'emoji': '🕷️',
-      'keywords': <String>['spinne', 'spinnen', 'kreuzspinne', 'spinnennetz', 'spinne-netz'],
-      'meanings': <String, dynamic>{'jungian': 'Die Große Mutter als Weberin des Schicksals — kreativ und verschlingend zugleich. Netz = Verstrickung oder kreative Matrix.', 'freudian': 'Ambivalente Mutter. Angst vor Einverleibung, aber auch umsorgender Schutz.', 'spiritual': 'Weberin der Wirklichkeit. Die Spinne lehrt: Jeder Faden zählt.', 'shamanic': 'Spinnenfrau (Hopi, Navajo) — Schöpferin der Welten durch Weben.', 'germanic': 'Norne als Schicksalsweberin. Die Spinne spinnt den Lebensfaden.'},
+      'keywords': <String>[
+        'spinne',
+        'spinnen',
+        'kreuzspinne',
+        'spinnennetz',
+        'spinne-netz'
+      ],
+      'meanings': <String, dynamic>{
+        'jungian':
+            'Die Große Mutter als Weberin des Schicksals — kreativ und verschlingend zugleich. Netz = Verstrickung oder kreative Matrix.',
+        'freudian':
+            'Ambivalente Mutter. Angst vor Einverleibung, aber auch umsorgender Schutz.',
+        'spiritual':
+            'Weberin der Wirklichkeit. Die Spinne lehrt: Jeder Faden zählt.',
+        'shamanic':
+            'Spinnenfrau (Hopi, Navajo) — Schöpferin der Welten durch Weben.',
+        'germanic':
+            'Norne als Schicksalsweberin. Die Spinne spinnt den Lebensfaden.'
+      },
       'sort_order': 110,
     },
     {
@@ -313,8 +666,24 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
       'symbol_name': 'Schmetterling',
       'category': 'tier',
       'emoji': '🦋',
-      'keywords': <String>['schmetterling', 'schmetterlinge', 'falter', 'nachtfalter'],
-      'meanings': <String, dynamic>{'jungian': 'Seele in Transformation (griechisch: Psyche = Schmetterling). Verpuppung → Flug.', 'freudian': 'Reifung, auch sublimierte Sexualität in ihrer leichtesten Form.', 'spiritual': 'Zeichen für Wandlung — der Schmetterling im Traum = du bist mitten in Metamorphose.', 'shamanic': 'Mariposa-Medizin: sanfte Führung durch Wandel, Tanz mit dem Leben.', 'germanic': 'Selten; später: Symbol für Seele der Verstorbenen, die zurückkommt.'},
+      'keywords': <String>[
+        'schmetterling',
+        'schmetterlinge',
+        'falter',
+        'nachtfalter'
+      ],
+      'meanings': <String, dynamic>{
+        'jungian':
+            'Seele in Transformation (griechisch: Psyche = Schmetterling). Verpuppung → Flug.',
+        'freudian':
+            'Reifung, auch sublimierte Sexualität in ihrer leichtesten Form.',
+        'spiritual':
+            'Zeichen für Wandlung — der Schmetterling im Traum = du bist mitten in Metamorphose.',
+        'shamanic':
+            'Mariposa-Medizin: sanfte Führung durch Wandel, Tanz mit dem Leben.',
+        'germanic':
+            'Selten; später: Symbol für Seele der Verstorbenen, die zurückkommt.'
+      },
       'sort_order': 111,
     },
     {
@@ -322,8 +691,26 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
       'symbol_name': 'Mutter',
       'category': 'mensch',
       'emoji': '👩',
-      'keywords': <String>['mutter', 'mama', 'mami', 'mutti', 'mom', 'muttersymbol'],
-      'meanings': <String, dynamic>{'jungian': 'Mutter-Archetyp: nährend (Demeter) und verschlingend (Kali). Form der Mutter im Traum zeigt aktuellen Bezug zum Weiblichen.', 'freudian': 'Zentrales Objekt der ödipalen Phase. Jede erotische und abhängige Regung wird zurück-gespiegelt.', 'spiritual': 'Göttliches Weibliches in personaler Form. Heilung der Mutter-Linie = Heilung im Traum.', 'shamanic': 'Ahnen-Mutter, Klan-Hüterin. Mutter-Traum = Botschaft aus der Sippe.', 'germanic': 'Disen (weibliche Ahnen-Geister) zeigen sich als mütterliche Figur.'},
+      'keywords': <String>[
+        'mutter',
+        'mama',
+        'mami',
+        'mutti',
+        'mom',
+        'muttersymbol'
+      ],
+      'meanings': <String, dynamic>{
+        'jungian':
+            'Mutter-Archetyp: nährend (Demeter) und verschlingend (Kali). Form der Mutter im Traum zeigt aktuellen Bezug zum Weiblichen.',
+        'freudian':
+            'Zentrales Objekt der ödipalen Phase. Jede erotische und abhängige Regung wird zurück-gespiegelt.',
+        'spiritual':
+            'Göttliches Weibliches in personaler Form. Heilung der Mutter-Linie = Heilung im Traum.',
+        'shamanic':
+            'Ahnen-Mutter, Klan-Hüterin. Mutter-Traum = Botschaft aus der Sippe.',
+        'germanic':
+            'Disen (weibliche Ahnen-Geister) zeigen sich als mütterliche Figur.'
+      },
       'sort_order': 200,
     },
     {
@@ -331,8 +718,26 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
       'symbol_name': 'Vater',
       'category': 'mensch',
       'emoji': '👨',
-      'keywords': <String>['vater', 'papa', 'papi', 'dad', 'vati', 'vatersymbol'],
-      'meanings': <String, dynamic>{'jungian': 'Vater-Archetyp: Ordnung, Gesetz, Weg-Öffnender. Vater-Traum = Frage nach Autorität und eigenem Platz in der Welt.', 'freudian': 'Über-Ich-Instanz, Rivale, Vorbild zugleich. Konflikt-Figur der ödipalen Dynamik.', 'spiritual': 'Himmlischer Vater, spirituelle Führung. Vater-Figur zeigt Beziehung zum Höheren Selbst.', 'shamanic': 'Ältester des Klans, Weisheitsträger. Vater-Traum = Ruf nach Verantwortung.', 'germanic': 'Odin-Archetyp: Ein-äugiger Seher. Weisheit um den Preis eines Opfers.'},
+      'keywords': <String>[
+        'vater',
+        'papa',
+        'papi',
+        'dad',
+        'vati',
+        'vatersymbol'
+      ],
+      'meanings': <String, dynamic>{
+        'jungian':
+            'Vater-Archetyp: Ordnung, Gesetz, Weg-Öffnender. Vater-Traum = Frage nach Autorität und eigenem Platz in der Welt.',
+        'freudian':
+            'Über-Ich-Instanz, Rivale, Vorbild zugleich. Konflikt-Figur der ödipalen Dynamik.',
+        'spiritual':
+            'Himmlischer Vater, spirituelle Führung. Vater-Figur zeigt Beziehung zum Höheren Selbst.',
+        'shamanic':
+            'Ältester des Klans, Weisheitsträger. Vater-Traum = Ruf nach Verantwortung.',
+        'germanic':
+            'Odin-Archetyp: Ein-äugiger Seher. Weisheit um den Preis eines Opfers.'
+      },
       'sort_order': 201,
     },
     {
@@ -341,7 +746,18 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
       'category': 'mensch',
       'emoji': '🧒',
       'keywords': <String>['kind', 'kinder', 'junge', 'mädchen', 'klein-kind'],
-      'meanings': <String, dynamic>{'jungian': 'Göttliches Kind — der Aspekt, der neu werden will. Inneres Kind in Not oder Freude.', 'freudian': 'Regressions-Wunsch, eigene Kindheits-Anteile. Kind in Gefahr = verdrängter Schmerz.', 'spiritual': 'Seelenkind, noch ungelebter Lebensimpuls. "Werdet wie die Kinder." (Matthäus 18,3)', 'shamanic': 'Seelen-Teil, der zurückgerufen werden will (Soul Retrieval).', 'germanic': 'Baldur-Motiv: Licht-Kind, verletzlich, aber mit größter Kraft.'},
+      'meanings': <String, dynamic>{
+        'jungian':
+            'Göttliches Kind — der Aspekt, der neu werden will. Inneres Kind in Not oder Freude.',
+        'freudian':
+            'Regressions-Wunsch, eigene Kindheits-Anteile. Kind in Gefahr = verdrängter Schmerz.',
+        'spiritual':
+            'Seelenkind, noch ungelebter Lebensimpuls. "Werdet wie die Kinder." (Matthäus 18,3)',
+        'shamanic':
+            'Seelen-Teil, der zurückgerufen werden will (Soul Retrieval).',
+        'germanic':
+            'Baldur-Motiv: Licht-Kind, verletzlich, aber mit größter Kraft.'
+      },
       'sort_order': 202,
     },
     {
@@ -350,7 +766,16 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
       'category': 'mensch',
       'emoji': '👶',
       'keywords': <String>['baby', 'säugling', 'neugeborenes', 'bebi'],
-      'meanings': <String, dynamic>{'jungian': 'Neu geborenes Potenzial in der Psyche. Ein Projekt, eine Beziehung, eine Seite von dir will Welt betreten.', 'freudian': 'Oraler Wunsch, Regression. Auch: unbewusster Kinderwunsch.', 'spiritual': 'Reine Seele, heilige Ankunft. Baby-Traum = Schwangerschaft einer neuen Lebensphase.', 'shamanic': 'Seele kommt in den Kreis. Ahnen begrüßen den neuen Weg.', 'germanic': 'Wiege-Magie. Das Kind, das benannt wird, ist geschützt.'},
+      'meanings': <String, dynamic>{
+        'jungian':
+            'Neu geborenes Potenzial in der Psyche. Ein Projekt, eine Beziehung, eine Seite von dir will Welt betreten.',
+        'freudian':
+            'Oraler Wunsch, Regression. Auch: unbewusster Kinderwunsch.',
+        'spiritual':
+            'Reine Seele, heilige Ankunft. Baby-Traum = Schwangerschaft einer neuen Lebensphase.',
+        'shamanic': 'Seele kommt in den Kreis. Ahnen begrüßen den neuen Weg.',
+        'germanic': 'Wiege-Magie. Das Kind, das benannt wird, ist geschützt.'
+      },
       'sort_order': 203,
     },
     {
@@ -358,8 +783,28 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
       'symbol_name': 'Verstorbene Person',
       'category': 'mensch',
       'emoji': '👻',
-      'keywords': <String>['verstorbene', 'toter', 'tote', 'geist', 'ahne', 'ahnen', 'opa-tot', 'oma-tot'],
-      'meanings': <String, dynamic>{'jungian': 'Innere Repräsentation der Person, nicht die Person selbst. Klären offener Gefühle.', 'freudian': 'Trauer-Arbeit, Schuldgefühl, Ambivalenz. Gespräch im Traum = Integration des Verlusts.', 'spiritual': 'Realer Seelen-Kontakt über die Traum-Brücke. Botschaft der Seele.', 'shamanic': 'Ahnen-Besuch. Wichtig: zuhören, nicht ängstigen. Ehren, dann handeln.', 'germanic': 'Draugar-Glaube: Wer träumt, ist von Ahnen besucht. Geschenk oder Warnung.'},
+      'keywords': <String>[
+        'verstorbene',
+        'toter',
+        'tote',
+        'geist',
+        'ahne',
+        'ahnen',
+        'opa-tot',
+        'oma-tot'
+      ],
+      'meanings': <String, dynamic>{
+        'jungian':
+            'Innere Repräsentation der Person, nicht die Person selbst. Klären offener Gefühle.',
+        'freudian':
+            'Trauer-Arbeit, Schuldgefühl, Ambivalenz. Gespräch im Traum = Integration des Verlusts.',
+        'spiritual':
+            'Realer Seelen-Kontakt über die Traum-Brücke. Botschaft der Seele.',
+        'shamanic':
+            'Ahnen-Besuch. Wichtig: zuhören, nicht ängstigen. Ehren, dann handeln.',
+        'germanic':
+            'Draugar-Glaube: Wer träumt, ist von Ahnen besucht. Geschenk oder Warnung.'
+      },
       'sort_order': 204,
     },
     {
@@ -367,8 +812,24 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
       'symbol_name': 'Fremder / Unbekannter',
       'category': 'mensch',
       'emoji': '🕵️',
-      'keywords': <String>['fremder', 'fremde', 'unbekannter', 'schatten-person', 'fremdling'],
-      'meanings': <String, dynamic>{'jungian': 'Klarer Schatten-Archetyp. Was dich an der Person stört, ist eigener verdrängter Anteil.', 'freudian': 'Uncanny (unheimlich) — eigenes Verdrängtes, das fremd wirkt.', 'spiritual': 'Engel in Verkleidung (vgl. Hebräer 13,2). Achte auf Botschaft.', 'shamanic': 'Andere-Welt-Bote. Höre genau, was gesagt wird.', 'germanic': 'Wandernder Odin. Der Fremde könnte der Gott sein — immer höflich sein.'},
+      'keywords': <String>[
+        'fremder',
+        'fremde',
+        'unbekannter',
+        'schatten-person',
+        'fremdling'
+      ],
+      'meanings': <String, dynamic>{
+        'jungian':
+            'Klarer Schatten-Archetyp. Was dich an der Person stört, ist eigener verdrängter Anteil.',
+        'freudian':
+            'Uncanny (unheimlich) — eigenes Verdrängtes, das fremd wirkt.',
+        'spiritual':
+            'Engel in Verkleidung (vgl. Hebräer 13,2). Achte auf Botschaft.',
+        'shamanic': 'Andere-Welt-Bote. Höre genau, was gesagt wird.',
+        'germanic':
+            'Wandernder Odin. Der Fremde könnte der Gott sein — immer höflich sein.'
+      },
       'sort_order': 205,
     },
     {
@@ -376,8 +837,26 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
       'symbol_name': 'Geliebte(r) / Partner(in)',
       'category': 'mensch',
       'emoji': '💑',
-      'keywords': <String>['geliebter', 'geliebte', 'partner', 'partnerin', 'freund-liebe', 'freundin-liebe', 'lover'],
-      'meanings': <String, dynamic>{'jungian': 'Anima/Animus — das innere Gegengeschlecht. Liebesakt im Traum = Integration der anderen Seite.', 'freudian': 'Libido-Objekt, oft Verschiebung (früher Partner = Eltern-Imago).', 'spiritual': 'Heilige Hochzeit (Hieros Gamos), Verbindung der inneren Polaritäten.', 'shamanic': 'Geist-Gemahl-Motiv — seelische Verbindung jenseits der Alltags-Beziehung.', 'germanic': 'Freyr/Freya-Prinzip: Liebe als kosmische Kraft.'},
+      'keywords': <String>[
+        'geliebter',
+        'geliebte',
+        'partner',
+        'partnerin',
+        'freund-liebe',
+        'freundin-liebe',
+        'lover'
+      ],
+      'meanings': <String, dynamic>{
+        'jungian':
+            'Anima/Animus — das innere Gegengeschlecht. Liebesakt im Traum = Integration der anderen Seite.',
+        'freudian':
+            'Libido-Objekt, oft Verschiebung (früher Partner = Eltern-Imago).',
+        'spiritual':
+            'Heilige Hochzeit (Hieros Gamos), Verbindung der inneren Polaritäten.',
+        'shamanic':
+            'Geist-Gemahl-Motiv — seelische Verbindung jenseits der Alltags-Beziehung.',
+        'germanic': 'Freyr/Freya-Prinzip: Liebe als kosmische Kraft.'
+      },
       'sort_order': 206,
     },
     {
@@ -385,8 +864,26 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
       'symbol_name': 'Ex-Partner / frühere Liebe',
       'category': 'mensch',
       'emoji': '💔',
-      'keywords': <String>['ex', 'ex-partner', 'ex-freund', 'ex-freundin', 'alte-liebe', 'verflossene'],
-      'meanings': <String, dynamic>{'jungian': 'Nicht-integriertes Material der Beziehung. Was blieb unverarbeitet? Welcher Anima/Animus-Aspekt bleibt offen?', 'freudian': 'Unabgeschlossene Trauer. Wunsch nach Wiedergutmachung oder Rache.', 'spiritual': 'Seelenvertrag möglicherweise noch nicht abgeschlossen — Vergebungsarbeit im Traum.', 'shamanic': 'Energetische Verbindung noch aktiv (Cords). Traum = Gelegenheit zur Auflösung.', 'germanic': 'Eidbruch-Motiv: Wo wurde eine Treue gebrochen oder nicht gelebt?'},
+      'keywords': <String>[
+        'ex',
+        'ex-partner',
+        'ex-freund',
+        'ex-freundin',
+        'alte-liebe',
+        'verflossene'
+      ],
+      'meanings': <String, dynamic>{
+        'jungian':
+            'Nicht-integriertes Material der Beziehung. Was blieb unverarbeitet? Welcher Anima/Animus-Aspekt bleibt offen?',
+        'freudian':
+            'Unabgeschlossene Trauer. Wunsch nach Wiedergutmachung oder Rache.',
+        'spiritual':
+            'Seelenvertrag möglicherweise noch nicht abgeschlossen — Vergebungsarbeit im Traum.',
+        'shamanic':
+            'Energetische Verbindung noch aktiv (Cords). Traum = Gelegenheit zur Auflösung.',
+        'germanic':
+            'Eidbruch-Motiv: Wo wurde eine Treue gebrochen oder nicht gelebt?'
+      },
       'sort_order': 207,
     },
     {
@@ -394,8 +891,23 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
       'symbol_name': 'Freund / Freundin',
       'category': 'mensch',
       'emoji': '👥',
-      'keywords': <String>['freund', 'freundin', 'kumpel', 'kamerad', 'buddy', 'freunde'],
-      'meanings': <String, dynamic>{'jungian': 'Spiegel positiver Selbst-Anteile. Freund im Traum = eigene gesunde Identifikation.', 'freudian': 'Geschwister-Ersatz, narzisstische Selbst-Spiegelung.', 'spiritual': 'Seelen-Verwandter. Traum-Begegnung = Bestätigung der Verbindung.', 'shamanic': 'Weggefährte, mit dem du schon viele Leben teiltest.', 'germanic': 'Blutsbruderschaft. Traum-Freund = Eid-Verbindung.'},
+      'keywords': <String>[
+        'freund',
+        'freundin',
+        'kumpel',
+        'kamerad',
+        'buddy',
+        'freunde'
+      ],
+      'meanings': <String, dynamic>{
+        'jungian':
+            'Spiegel positiver Selbst-Anteile. Freund im Traum = eigene gesunde Identifikation.',
+        'freudian': 'Geschwister-Ersatz, narzisstische Selbst-Spiegelung.',
+        'spiritual':
+            'Seelen-Verwandter. Traum-Begegnung = Bestätigung der Verbindung.',
+        'shamanic': 'Weggefährte, mit dem du schon viele Leben teiltest.',
+        'germanic': 'Blutsbruderschaft. Traum-Freund = Eid-Verbindung.'
+      },
       'sort_order': 208,
     },
     {
@@ -403,8 +915,25 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
       'symbol_name': 'Lehrer / Weise Figur',
       'category': 'mensch',
       'emoji': '🧙',
-      'keywords': <String>['lehrer', 'lehrerin', 'meister', 'weiser', 'weise', 'guru', 'mentor'],
-      'meanings': <String, dynamic>{'jungian': 'Der Weise Alte — Archetyp innerer Führung. Botschaft im Traum ist direkt vom Selbst.', 'freudian': 'Idealisierter Vater-Ersatz, Autorität ohne Bedrohung.', 'spiritual': 'Seelen-Guide, Aufgestiegener Meister. Höre gut zu, was gelehrt wird.', 'shamanic': 'Geist-Lehrer aus der oberen Welt. Kann als Mensch, Tier oder Wesen erscheinen.', 'germanic': 'Mimir, Hüter der Weisheits-Quelle. Oder Runen-Meister.'},
+      'keywords': <String>[
+        'lehrer',
+        'lehrerin',
+        'meister',
+        'weiser',
+        'weise',
+        'guru',
+        'mentor'
+      ],
+      'meanings': <String, dynamic>{
+        'jungian':
+            'Der Weise Alte — Archetyp innerer Führung. Botschaft im Traum ist direkt vom Selbst.',
+        'freudian': 'Idealisierter Vater-Ersatz, Autorität ohne Bedrohung.',
+        'spiritual':
+            'Seelen-Guide, Aufgestiegener Meister. Höre gut zu, was gelehrt wird.',
+        'shamanic':
+            'Geist-Lehrer aus der oberen Welt. Kann als Mensch, Tier oder Wesen erscheinen.',
+        'germanic': 'Mimir, Hüter der Weisheits-Quelle. Oder Runen-Meister.'
+      },
       'sort_order': 209,
     },
     {
@@ -412,8 +941,23 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
       'symbol_name': 'Doppelgänger / Alter Ego',
       'category': 'mensch',
       'emoji': '👥',
-      'keywords': <String>['doppelgänger', 'doppelgaenger', 'alter-ego', 'ich-selbst', 'mein-doppel'],
-      'meanings': <String, dynamic>{'jungian': 'Begegnung mit dem Selbst oder dem Schatten. Entscheidende Individuations-Phase.', 'freudian': 'Spaltung des Ich — abgelehnte Seite kehrt zurück.', 'spiritual': 'Höheres oder niederes Selbst. Traum zeigt Richtungs-Entscheidung.', 'shamanic': 'Seelen-Doppel, das zurück-gerufen werden will.', 'germanic': 'Fylgja — persönlicher Schicksalsgeist. Zu sehen = Kraft-Zeichen.'},
+      'keywords': <String>[
+        'doppelgänger',
+        'doppelgaenger',
+        'alter-ego',
+        'ich-selbst',
+        'mein-doppel'
+      ],
+      'meanings': <String, dynamic>{
+        'jungian':
+            'Begegnung mit dem Selbst oder dem Schatten. Entscheidende Individuations-Phase.',
+        'freudian': 'Spaltung des Ich — abgelehnte Seite kehrt zurück.',
+        'spiritual':
+            'Höheres oder niederes Selbst. Traum zeigt Richtungs-Entscheidung.',
+        'shamanic': 'Seelen-Doppel, das zurück-gerufen werden will.',
+        'germanic':
+            'Fylgja — persönlicher Schicksalsgeist. Zu sehen = Kraft-Zeichen.'
+      },
       'sort_order': 210,
     },
     {
@@ -421,8 +965,25 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
       'symbol_name': 'Schatten-Figur (dunkle Gestalt)',
       'category': 'mensch',
       'emoji': '🕴️',
-      'keywords': <String>['schatten', 'schattengestalt', 'dunkle-figur', 'schwarze-gestalt', 'silhouette'],
-      'meanings': <String, dynamic>{'jungian': 'Klassischer Schatten — verdrängte Seite der Psyche. Nicht bekämpfen, sondern ins Gespräch kommen.', 'freudian': 'Das Es in personifizierter Form. Aggressive/sexuelle Impulse.', 'spiritual': 'Dunkle Nacht der Seele. Begegnung als Initiation in tiefere Selbsterkenntnis.', 'shamanic': 'Seelen-Anteil, der ausgelagert wurde (z.B. durch Trauma). Zurück-Integration durch Soul Retrieval.', 'germanic': 'Unhold — kann in Lichtgestalt verwandelt werden durch Namen-Nennen.'},
+      'keywords': <String>[
+        'schatten',
+        'schattengestalt',
+        'dunkle-figur',
+        'schwarze-gestalt',
+        'silhouette'
+      ],
+      'meanings': <String, dynamic>{
+        'jungian':
+            'Klassischer Schatten — verdrängte Seite der Psyche. Nicht bekämpfen, sondern ins Gespräch kommen.',
+        'freudian':
+            'Das Es in personifizierter Form. Aggressive/sexuelle Impulse.',
+        'spiritual':
+            'Dunkle Nacht der Seele. Begegnung als Initiation in tiefere Selbsterkenntnis.',
+        'shamanic':
+            'Seelen-Anteil, der ausgelagert wurde (z.B. durch Trauma). Zurück-Integration durch Soul Retrieval.',
+        'germanic':
+            'Unhold — kann in Lichtgestalt verwandelt werden durch Namen-Nennen.'
+      },
       'sort_order': 211,
     },
     {
@@ -430,8 +991,25 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
       'symbol_name': 'Fliegen',
       'category': 'aktion',
       'emoji': '🕊️',
-      'keywords': <String>['fliegen', 'schweben', 'abheben', 'flug', 'flugtraum'],
-      'meanings': <String, dynamic>{'jungian': 'Transzendenz-Motiv — der Geist erhebt sich über Alltagsbeschränkungen. Häufig in Individuations-Phasen.', 'freudian': 'Sexuelle Erregung symbolisch. Aber auch kindliche Größen-Fantasie (Omnipotenz).', 'spiritual': 'Astralreise oder Seelenaufstieg. Aktive Fähigkeit, ins höhere Bewusstsein zu gehen.', 'shamanic': 'Klassischer Schamanenflug — Reise in die obere Welt. Bewusstes Fliegen = spirituelle Reife.', 'germanic': 'Odin-Flug in Rabenform. Oder: Walküren-Motiv. Zeichen spiritueller Berufung.'},
+      'keywords': <String>[
+        'fliegen',
+        'schweben',
+        'abheben',
+        'flug',
+        'flugtraum'
+      ],
+      'meanings': <String, dynamic>{
+        'jungian':
+            'Transzendenz-Motiv — der Geist erhebt sich über Alltagsbeschränkungen. Häufig in Individuations-Phasen.',
+        'freudian':
+            'Sexuelle Erregung symbolisch. Aber auch kindliche Größen-Fantasie (Omnipotenz).',
+        'spiritual':
+            'Astralreise oder Seelenaufstieg. Aktive Fähigkeit, ins höhere Bewusstsein zu gehen.',
+        'shamanic':
+            'Klassischer Schamanenflug — Reise in die obere Welt. Bewusstes Fliegen = spirituelle Reife.',
+        'germanic':
+            'Odin-Flug in Rabenform. Oder: Walküren-Motiv. Zeichen spiritueller Berufung.'
+      },
       'sort_order': 300,
     },
     {
@@ -439,8 +1017,25 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
       'symbol_name': 'Fallen / Sturz',
       'category': 'aktion',
       'emoji': '🕳️',
-      'keywords': <String>['fallen', 'fallen-lassen', 'sturz', 'runterfallen', 'abstürzen'],
-      'meanings': <String, dynamic>{'jungian': 'Kontrollverlust in einem Lebensbereich. Auch: Rückkehr ins Unbewusste (sinken).', 'freudian': 'Moralischer Sturz, sexueller Fall, Versuchung. Auch hypnagoge Zuckung beim Einschlafen.', 'spiritual': 'Ego-Tod, Loslassen — der Fall kann in Flug übergehen wenn Vertrauen kommt.', 'shamanic': 'Abstieg in die untere Welt beginnt oft mit Fall-Gefühl. Krafttier holen.', 'germanic': 'Hel\'s Reich ist "unten". Fall kann Ahnen-Kontakt ankündigen.'},
+      'keywords': <String>[
+        'fallen',
+        'fallen-lassen',
+        'sturz',
+        'runterfallen',
+        'abstürzen'
+      ],
+      'meanings': <String, dynamic>{
+        'jungian':
+            'Kontrollverlust in einem Lebensbereich. Auch: Rückkehr ins Unbewusste (sinken).',
+        'freudian':
+            'Moralischer Sturz, sexueller Fall, Versuchung. Auch hypnagoge Zuckung beim Einschlafen.',
+        'spiritual':
+            'Ego-Tod, Loslassen — der Fall kann in Flug übergehen wenn Vertrauen kommt.',
+        'shamanic':
+            'Abstieg in die untere Welt beginnt oft mit Fall-Gefühl. Krafttier holen.',
+        'germanic':
+            'Hel\'s Reich ist "unten". Fall kann Ahnen-Kontakt ankündigen.'
+      },
       'sort_order': 301,
     },
     {
@@ -448,8 +1043,26 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
       'symbol_name': 'Verfolgt werden / Jagd',
       'category': 'aktion',
       'emoji': '🏃',
-      'keywords': <String>['verfolgt', 'verfolgung', 'jagd', 'jemand-jagt', 'fliehen', 'hinterher'],
-      'meanings': <String, dynamic>{'jungian': 'Schatten holt dich ein. Das, wovor du fliehst, ist der verdrängte Anteil — stell dich, frage ihn was er will.', 'freudian': 'Verfolgungs-Ich: Über-Ich oder verdrängter Trieb jagt das Ich. Konflikt ans Licht holen.', 'spiritual': 'Lebensbereich, dem du ausweichst. Umkehren, um zu heilen.', 'shamanic': 'Der Schatten-Teil will zurück. Nicht fliehen, sondern umdrehen und fragen.', 'germanic': 'Wilde Jagd-Motiv. Odin sucht dich — finde heraus, was er bringt.'},
+      'keywords': <String>[
+        'verfolgt',
+        'verfolgung',
+        'jagd',
+        'jemand-jagt',
+        'fliehen',
+        'hinterher'
+      ],
+      'meanings': <String, dynamic>{
+        'jungian':
+            'Schatten holt dich ein. Das, wovor du fliehst, ist der verdrängte Anteil — stell dich, frage ihn was er will.',
+        'freudian':
+            'Verfolgungs-Ich: Über-Ich oder verdrängter Trieb jagt das Ich. Konflikt ans Licht holen.',
+        'spiritual':
+            'Lebensbereich, dem du ausweichst. Umkehren, um zu heilen.',
+        'shamanic':
+            'Der Schatten-Teil will zurück. Nicht fliehen, sondern umdrehen und fragen.',
+        'germanic':
+            'Wilde Jagd-Motiv. Odin sucht dich — finde heraus, was er bringt.'
+      },
       'sort_order': 302,
     },
     {
@@ -458,7 +1071,16 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
       'category': 'aktion',
       'emoji': '🙈',
       'keywords': <String>['nackt', 'entblößt', 'scham', 'bloß', 'unbekleidet'],
-      'meanings': <String, dynamic>{'jungian': 'Authentizitäts-Thema. Die Persona fehlt — wie viel Echtheit wagst du in der Öffentlichkeit?', 'freudian': 'Exhibitionistischer Wunsch oder Scham-Konflikt. Gesehen-werden-wollen und -nicht-wollen.', 'spiritual': 'Verletzlichkeit als Tor zur Freiheit. "Und sie schämten sich nicht." (Gen 2,25)', 'shamanic': 'Häutung. Alte Identität löst sich, bevor die neue kommt.', 'germanic': 'Schwertloses Stehen — innere Stärke statt äußerer Rüstung.'},
+      'meanings': <String, dynamic>{
+        'jungian':
+            'Authentizitäts-Thema. Die Persona fehlt — wie viel Echtheit wagst du in der Öffentlichkeit?',
+        'freudian':
+            'Exhibitionistischer Wunsch oder Scham-Konflikt. Gesehen-werden-wollen und -nicht-wollen.',
+        'spiritual':
+            'Verletzlichkeit als Tor zur Freiheit. "Und sie schämten sich nicht." (Gen 2,25)',
+        'shamanic': 'Häutung. Alte Identität löst sich, bevor die neue kommt.',
+        'germanic': 'Schwertloses Stehen — innere Stärke statt äußerer Rüstung.'
+      },
       'sort_order': 303,
     },
     {
@@ -466,8 +1088,25 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
       'symbol_name': 'Zähne verlieren',
       'category': 'aktion',
       'emoji': '🦷',
-      'keywords': <String>['zähne', 'zahn', 'zähne-verlieren', 'zahnausfall', 'zahnverlust', 'zaehne'],
-      'meanings': <String, dynamic>{'jungian': 'Verlust an Durchsetzungskraft, Übergang zu einer neuen Lebensphase (wie beim Kinder-Zahnwechsel).', 'freudian': 'Kastrations-Angst, Potenz-Verlust. Auch: aggressive Impulse, die man nicht mehr äußern kann.', 'spiritual': 'Loslassen alter Identitäten. Schmerz des Übergangs zu etwas Reiferem.', 'shamanic': 'Kraft-Verlust an einer Stelle. Wo gibst du Energie weg, die du brauchst?', 'germanic': 'Eidbruch-Omen (Zähne = Beißen = Wort halten).'},
+      'keywords': <String>[
+        'zähne',
+        'zahn',
+        'zähne-verlieren',
+        'zahnausfall',
+        'zahnverlust',
+        'zaehne'
+      ],
+      'meanings': <String, dynamic>{
+        'jungian':
+            'Verlust an Durchsetzungskraft, Übergang zu einer neuen Lebensphase (wie beim Kinder-Zahnwechsel).',
+        'freudian':
+            'Kastrations-Angst, Potenz-Verlust. Auch: aggressive Impulse, die man nicht mehr äußern kann.',
+        'spiritual':
+            'Loslassen alter Identitäten. Schmerz des Übergangs zu etwas Reiferem.',
+        'shamanic':
+            'Kraft-Verlust an einer Stelle. Wo gibst du Energie weg, die du brauchst?',
+        'germanic': 'Eidbruch-Omen (Zähne = Beißen = Wort halten).'
+      },
       'sort_order': 304,
     },
     {
@@ -475,8 +1114,24 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
       'symbol_name': 'Auto außer Kontrolle',
       'category': 'aktion',
       'emoji': '🚗',
-      'keywords': <String>['auto-kontrolle', 'bremsen-versagen', 'auto-fährt-alleine', 'keine-bremse', 'lenkrad'],
-      'meanings': <String, dynamic>{'jungian': 'Du führst dein Leben nicht mehr — wer/was lenkt dich gerade?', 'freudian': 'Ich verliert Kontrolle über Es. Triebkraft oder Affekt überfährt das Steuer.', 'spiritual': 'Einladung, aufzuwachen und die Zügel wieder zu ergreifen.', 'shamanic': 'Verlorener Seelen-Anteil steuert. Zurückhol-Arbeit nötig.', 'germanic': 'Schicksal-Strömung ist stärker als dein Wille gerade. Wyrd annehmen.'},
+      'keywords': <String>[
+        'auto-kontrolle',
+        'bremsen-versagen',
+        'auto-fährt-alleine',
+        'keine-bremse',
+        'lenkrad'
+      ],
+      'meanings': <String, dynamic>{
+        'jungian':
+            'Du führst dein Leben nicht mehr — wer/was lenkt dich gerade?',
+        'freudian':
+            'Ich verliert Kontrolle über Es. Triebkraft oder Affekt überfährt das Steuer.',
+        'spiritual':
+            'Einladung, aufzuwachen und die Zügel wieder zu ergreifen.',
+        'shamanic': 'Verlorener Seelen-Anteil steuert. Zurückhol-Arbeit nötig.',
+        'germanic':
+            'Schicksal-Strömung ist stärker als dein Wille gerade. Wyrd annehmen.'
+      },
       'sort_order': 305,
     },
     {
@@ -484,8 +1139,24 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
       'symbol_name': 'Prüfung / Examen',
       'category': 'aktion',
       'emoji': '📝',
-      'keywords': <String>['prüfung', 'pruefung', 'test', 'examen', 'klausur', 'abschlussprüfung'],
-      'meanings': <String, dynamic>{'jungian': 'Reife-Prüfung, Initiations-Schwelle. Nicht-Vorbereitet-Sein = Angst, einer neuen Rolle nicht zu genügen.', 'freudian': 'Über-Ich prüft Ich. Schulmeister-Angst, Elternurteil projiziert.', 'spiritual': 'Seelen-Prüfung im aktuellen Lebens-Thema. Vertrauen in eigene Bereitschaft.', 'shamanic': 'Initiations-Test vom Geist. Du wirst auf dem Weg geprüft.', 'germanic': 'Heldensage: Aufgabe, die den Charakter formt.'},
+      'keywords': <String>[
+        'prüfung',
+        'pruefung',
+        'test',
+        'examen',
+        'klausur',
+        'abschlussprüfung'
+      ],
+      'meanings': <String, dynamic>{
+        'jungian':
+            'Reife-Prüfung, Initiations-Schwelle. Nicht-Vorbereitet-Sein = Angst, einer neuen Rolle nicht zu genügen.',
+        'freudian':
+            'Über-Ich prüft Ich. Schulmeister-Angst, Elternurteil projiziert.',
+        'spiritual':
+            'Seelen-Prüfung im aktuellen Lebens-Thema. Vertrauen in eigene Bereitschaft.',
+        'shamanic': 'Initiations-Test vom Geist. Du wirst auf dem Weg geprüft.',
+        'germanic': 'Heldensage: Aufgabe, die den Charakter formt.'
+      },
       'sort_order': 306,
     },
     {
@@ -493,8 +1164,25 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
       'symbol_name': 'Zu spät kommen',
       'category': 'aktion',
       'emoji': '⏰',
-      'keywords': <String>['zu-spät', 'zu-spaet', 'verspätung', 'rennen', 'verpassen', 'zug-weg'],
-      'meanings': <String, dynamic>{'jungian': 'Gefühl, im Leben etwas zu verpassen. Konflikt zwischen innerem Tempo und äußerer Zeit.', 'freudian': 'Wiederholungszwang, Neurotisches Hindernis. Widerstand gegen ein Ziel, das man zu wollen glaubt.', 'spiritual': 'Einladung, eigenes Timing zu ehren. "Es gibt kein zu spät im Leben der Seele."', 'shamanic': 'Fehl-Ausrichtung mit dem natürlichen Rhythmus. Medizin: Stille, Lauschen.', 'germanic': 'Vergangene Gelegenheit vom Wyrd — neue wird kommen.'},
+      'keywords': <String>[
+        'zu-spät',
+        'zu-spaet',
+        'verspätung',
+        'rennen',
+        'verpassen',
+        'zug-weg'
+      ],
+      'meanings': <String, dynamic>{
+        'jungian':
+            'Gefühl, im Leben etwas zu verpassen. Konflikt zwischen innerem Tempo und äußerer Zeit.',
+        'freudian':
+            'Wiederholungszwang, Neurotisches Hindernis. Widerstand gegen ein Ziel, das man zu wollen glaubt.',
+        'spiritual':
+            'Einladung, eigenes Timing zu ehren. "Es gibt kein zu spät im Leben der Seele."',
+        'shamanic':
+            'Fehl-Ausrichtung mit dem natürlichen Rhythmus. Medizin: Stille, Lauschen.',
+        'germanic': 'Vergangene Gelegenheit vom Wyrd — neue wird kommen.'
+      },
       'sort_order': 307,
     },
     {
@@ -502,8 +1190,24 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
       'symbol_name': 'Schwanger sein',
       'category': 'aktion',
       'emoji': '🤰',
-      'keywords': <String>['schwanger', 'schwangerschaft', 'bauch-rund', 'ungeboren', 'baby-bauch'],
-      'meanings': <String, dynamic>{'jungian': 'Etwas Neues wächst in dir — ein Projekt, ein Bewusstseinszustand, eine Lebensphase.', 'freudian': 'Kreativer Produktions-Wunsch. Auch: tatsächlicher/abgewehrter Kinderwunsch.', 'spiritual': 'Seelen-Aufgabe reift heran. Ehrung der inneren Schwangerschaft.', 'shamanic': 'Große Medizin kommt. Heiligen Raum bewahren für das, was geboren werden will.', 'germanic': 'Freyas Fruchtbarkeits-Segen. Projekt-Geburt bevorstehend.'},
+      'keywords': <String>[
+        'schwanger',
+        'schwangerschaft',
+        'bauch-rund',
+        'ungeboren',
+        'baby-bauch'
+      ],
+      'meanings': <String, dynamic>{
+        'jungian':
+            'Etwas Neues wächst in dir — ein Projekt, ein Bewusstseinszustand, eine Lebensphase.',
+        'freudian':
+            'Kreativer Produktions-Wunsch. Auch: tatsächlicher/abgewehrter Kinderwunsch.',
+        'spiritual':
+            'Seelen-Aufgabe reift heran. Ehrung der inneren Schwangerschaft.',
+        'shamanic':
+            'Große Medizin kommt. Heiligen Raum bewahren für das, was geboren werden will.',
+        'germanic': 'Freyas Fruchtbarkeits-Segen. Projekt-Geburt bevorstehend.'
+      },
       'sort_order': 308,
     },
     {
@@ -511,8 +1215,24 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
       'symbol_name': 'Sich verirren / den Weg verlieren',
       'category': 'aktion',
       'emoji': '🗺️',
-      'keywords': <String>['verirren', 'verlaufen', 'weg-nicht-finden', 'orientierungslos', 'labyrinth-irren'],
-      'meanings': <String, dynamic>{'jungian': 'Orientierungsverlust in einer Lebens-Phase. Die alte Karte passt nicht mehr.', 'freudian': 'Regressionsimpuls, Rückkehr in vor-ödipale Unklarheit.', 'spiritual': 'Einladung, äußere Wegweiser loszulassen und innerer Führung zu folgen.', 'shamanic': 'Der Weg endet, damit ein tieferer beginnen kann. Dem Verlorensein trauen.', 'germanic': 'Wald der Entscheidung — bevor der Held seinen Platz findet.'},
+      'keywords': <String>[
+        'verirren',
+        'verlaufen',
+        'weg-nicht-finden',
+        'orientierungslos',
+        'labyrinth-irren'
+      ],
+      'meanings': <String, dynamic>{
+        'jungian':
+            'Orientierungsverlust in einer Lebens-Phase. Die alte Karte passt nicht mehr.',
+        'freudian': 'Regressionsimpuls, Rückkehr in vor-ödipale Unklarheit.',
+        'spiritual':
+            'Einladung, äußere Wegweiser loszulassen und innerer Führung zu folgen.',
+        'shamanic':
+            'Der Weg endet, damit ein tieferer beginnen kann. Dem Verlorensein trauen.',
+        'germanic':
+            'Wald der Entscheidung — bevor der Held seinen Platz findet.'
+      },
       'sort_order': 309,
     },
     {
@@ -520,8 +1240,25 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
       'symbol_name': 'Haus',
       'category': 'ort',
       'emoji': '🏠',
-      'keywords': <String>['haus', 'wohnung', 'heim', 'zuhause', 'eigenes-haus'],
-      'meanings': <String, dynamic>{'jungian': 'Psyche als Bau. Verschiedene Räume = verschiedene Bewusstseinsbereiche. Keller = Unbewusstes, Dach = Geist.', 'freudian': 'Körper oder mütterlicher Leib. Zimmer = Aspekte der eigenen Intimität.', 'spiritual': 'Seele als Wohnort Gottes. Zustand des Hauses = Zustand des inneren Heiligtums.', 'shamanic': 'Innerer Kraftort. Bau dein Traum-Haus bewusst aus — es wird dein spiritueller Stützpunkt.', 'germanic': 'Haus-Geister (Kobolde, Wichtel). Wie behandelst du deinen inneren Raum?'},
+      'keywords': <String>[
+        'haus',
+        'wohnung',
+        'heim',
+        'zuhause',
+        'eigenes-haus'
+      ],
+      'meanings': <String, dynamic>{
+        'jungian':
+            'Psyche als Bau. Verschiedene Räume = verschiedene Bewusstseinsbereiche. Keller = Unbewusstes, Dach = Geist.',
+        'freudian':
+            'Körper oder mütterlicher Leib. Zimmer = Aspekte der eigenen Intimität.',
+        'spiritual':
+            'Seele als Wohnort Gottes. Zustand des Hauses = Zustand des inneren Heiligtums.',
+        'shamanic':
+            'Innerer Kraftort. Bau dein Traum-Haus bewusst aus — es wird dein spiritueller Stützpunkt.',
+        'germanic':
+            'Haus-Geister (Kobolde, Wichtel). Wie behandelst du deinen inneren Raum?'
+      },
       'sort_order': 310,
     },
     {
@@ -529,8 +1266,25 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
       'symbol_name': 'Tür',
       'category': 'objekt',
       'emoji': '🚪',
-      'keywords': <String>['tür', 'tor', 'eingang', 'tuer', 'türschwelle', 'schwelle'],
-      'meanings': <String, dynamic>{'jungian': 'Übergang zwischen Bewusstseins-Ebenen. Verschlossen = nicht bereit, offen = Einladung.', 'freudian': 'Vagina-Symbol oder Geburts-Motiv. Eintritt in das Unbewusste.', 'spiritual': 'Tor zur nächsten Lebens-Phase. "Ich stehe vor der Tür und klopfe an." (Offb 3,20)', 'shamanic': 'Schwelle zwischen Welten. Respektvoll bitten, bevor du eintrittst.', 'germanic': 'Hel-Tor, Thing-Tor. Schwellen-Übergänge sind heilig.'},
+      'keywords': <String>[
+        'tür',
+        'tor',
+        'eingang',
+        'tuer',
+        'türschwelle',
+        'schwelle'
+      ],
+      'meanings': <String, dynamic>{
+        'jungian':
+            'Übergang zwischen Bewusstseins-Ebenen. Verschlossen = nicht bereit, offen = Einladung.',
+        'freudian':
+            'Vagina-Symbol oder Geburts-Motiv. Eintritt in das Unbewusste.',
+        'spiritual':
+            'Tor zur nächsten Lebens-Phase. "Ich stehe vor der Tür und klopfe an." (Offb 3,20)',
+        'shamanic':
+            'Schwelle zwischen Welten. Respektvoll bitten, bevor du eintrittst.',
+        'germanic': 'Hel-Tor, Thing-Tor. Schwellen-Übergänge sind heilig.'
+      },
       'sort_order': 311,
     },
     {
@@ -538,8 +1292,24 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
       'symbol_name': 'Treppe',
       'category': 'objekt',
       'emoji': '🪜',
-      'keywords': <String>['treppe', 'stufen', 'stiege', 'stufe', 'aufstieg-treppe', 'abstieg-treppe'],
-      'meanings': <String, dynamic>{'jungian': 'Schrittweise Bewusstseins-Erweiterung (hinauf) oder Integration (hinunter).', 'freudian': 'Geschlechtsakt-Rhythmus (Auf-Ab). Auch: Hierarchie-Konflikt.', 'spiritual': 'Jakobsleiter — Verbindung Erde-Himmel. Der Weg hat Stufen.', 'shamanic': 'Weltenbaum-Stufen. Jede Etage = eine Bewusstseins-Ebene.', 'germanic': 'Yggdrasil-Ebenen. Neun Welten, stufenweise erreichbar.'},
+      'keywords': <String>[
+        'treppe',
+        'stufen',
+        'stiege',
+        'stufe',
+        'aufstieg-treppe',
+        'abstieg-treppe'
+      ],
+      'meanings': <String, dynamic>{
+        'jungian':
+            'Schrittweise Bewusstseins-Erweiterung (hinauf) oder Integration (hinunter).',
+        'freudian':
+            'Geschlechtsakt-Rhythmus (Auf-Ab). Auch: Hierarchie-Konflikt.',
+        'spiritual':
+            'Jakobsleiter — Verbindung Erde-Himmel. Der Weg hat Stufen.',
+        'shamanic': 'Weltenbaum-Stufen. Jede Etage = eine Bewusstseins-Ebene.',
+        'germanic': 'Yggdrasil-Ebenen. Neun Welten, stufenweise erreichbar.'
+      },
       'sort_order': 312,
     },
   ],
@@ -715,7 +1485,8 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
       'chakra_color': '#FF9800',
       'chakra_emoji': '🟠',
       'symptom_category': 'spirituell',
-      'symptom_text': 'Abgetrenntheit von Freude und spielerischer Leichtigkeit',
+      'symptom_text':
+          'Abgetrenntheit von Freude und spielerischer Leichtigkeit',
       'weight': 2,
       'sort_order': 27,
       'id': '00000000-0000-4000-8000-000000000016',
@@ -737,7 +1508,8 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
       'chakra_color': '#FFEB3B',
       'chakra_emoji': '🟡',
       'symptom_category': 'körperlich',
-      'symptom_text': 'Chronische Müdigkeit oder Erschöpfung ohne klare Ursache',
+      'symptom_text':
+          'Chronische Müdigkeit oder Erschöpfung ohne klare Ursache',
       'weight': 2,
       'sort_order': 31,
       'id': '00000000-0000-4000-8000-000000000018',
@@ -770,7 +1542,8 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
       'chakra_color': '#FFEB3B',
       'chakra_emoji': '🟡',
       'symptom_category': 'mental',
-      'symptom_text': 'Entscheidungsunfähigkeit oder anhaltende Unentschlossenheit',
+      'symptom_text':
+          'Entscheidungsunfähigkeit oder anhaltende Unentschlossenheit',
       'weight': 2,
       'sort_order': 34,
       'id': '00000000-0000-4000-8000-000000000021',
@@ -847,7 +1620,8 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
       'chakra_color': '#4CAF50',
       'chakra_emoji': '💚',
       'symptom_category': 'emotional',
-      'symptom_text': 'Bitterkeit, Groll oder alte Verletzungen, die nicht heilen',
+      'symptom_text':
+          'Bitterkeit, Groll oder alte Verletzungen, die nicht heilen',
       'weight': 3,
       'sort_order': 43,
       'id': '00000000-0000-4000-8000-000000000028',
@@ -858,7 +1632,8 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
       'chakra_color': '#4CAF50',
       'chakra_emoji': '💚',
       'symptom_category': 'mental',
-      'symptom_text': 'Ständige Selbst-Verurteilung oder Unfähigkeit zur Vergebung',
+      'symptom_text':
+          'Ständige Selbst-Verurteilung oder Unfähigkeit zur Vergebung',
       'weight': 2,
       'sort_order': 44,
       'id': '00000000-0000-4000-8000-000000000029',
@@ -880,7 +1655,8 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
       'chakra_color': '#4CAF50',
       'chakra_emoji': '💚',
       'symptom_category': 'spirituell',
-      'symptom_text': 'Verschlossenes Herz – Mitgefühl fühlt sich weit entfernt an',
+      'symptom_text':
+          'Verschlossenes Herz – Mitgefühl fühlt sich weit entfernt an',
       'weight': 2,
       'sort_order': 46,
       'id': '00000000-0000-4000-8000-000000000031',
@@ -891,7 +1667,8 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
       'chakra_color': '#4CAF50',
       'chakra_emoji': '💚',
       'symptom_category': 'spirituell',
-      'symptom_text': 'Unfähigkeit, bedingungslose Liebe (auch zu sich selbst) zu empfinden',
+      'symptom_text':
+          'Unfähigkeit, bedingungslose Liebe (auch zu sich selbst) zu empfinden',
       'weight': 2,
       'sort_order': 47,
       'id': '00000000-0000-4000-8000-000000000032',
@@ -902,7 +1679,8 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
       'chakra_color': '#2196F3',
       'chakra_emoji': '🔵',
       'symptom_category': 'körperlich',
-      'symptom_text': 'Häufige Halsschmerzen, Heiserkeit oder Schilddrüsenprobleme',
+      'symptom_text':
+          'Häufige Halsschmerzen, Heiserkeit oder Schilddrüsenprobleme',
       'weight': 3,
       'sort_order': 50,
       'id': '00000000-0000-4000-8000-000000000033',
@@ -935,7 +1713,8 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
       'chakra_color': '#2196F3',
       'chakra_emoji': '🔵',
       'symptom_category': 'emotional',
-      'symptom_text': 'Das Gefühl, nicht gehört oder nicht verstanden zu werden',
+      'symptom_text':
+          'Das Gefühl, nicht gehört oder nicht verstanden zu werden',
       'weight': 3,
       'sort_order': 53,
       'id': '00000000-0000-4000-8000-000000000036',
@@ -957,7 +1736,8 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
       'chakra_color': '#2196F3',
       'chakra_emoji': '🔵',
       'symptom_category': 'mental',
-      'symptom_text': 'Überreden oder Schweigen, anstatt authentisch zu sprechen',
+      'symptom_text':
+          'Überreden oder Schweigen, anstatt authentisch zu sprechen',
       'weight': 2,
       'sort_order': 55,
       'id': '00000000-0000-4000-8000-000000000038',
@@ -968,7 +1748,8 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
       'chakra_color': '#2196F3',
       'chakra_emoji': '🔵',
       'symptom_category': 'spirituell',
-      'symptom_text': 'Blockierter kreativer Ausdruck (Schreiben, Sprechen, Singen)',
+      'symptom_text':
+          'Blockierter kreativer Ausdruck (Schreiben, Sprechen, Singen)',
       'weight': 2,
       'sort_order': 56,
       'id': '00000000-0000-4000-8000-000000000039',
@@ -979,7 +1760,8 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
       'chakra_color': '#2196F3',
       'chakra_emoji': '🔵',
       'symptom_category': 'spirituell',
-      'symptom_text': 'Unwahrheit oder Lügen im Alltag, die sich wie eine Last anfühlen',
+      'symptom_text':
+          'Unwahrheit oder Lügen im Alltag, die sich wie eine Last anfühlen',
       'weight': 2,
       'sort_order': 57,
       'id': '00000000-0000-4000-8000-000000000040',
@@ -1034,7 +1816,8 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
       'chakra_color': '#9C27B0',
       'chakra_emoji': '🟣',
       'symptom_category': 'mental',
-      'symptom_text': 'Überanalyse und Unfähigkeit, dem inneren Wissen zu vertrauen',
+      'symptom_text':
+          'Überanalyse und Unfähigkeit, dem inneren Wissen zu vertrauen',
       'weight': 3,
       'sort_order': 64,
       'id': '00000000-0000-4000-8000-000000000045',
@@ -1045,7 +1828,8 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
       'chakra_color': '#9C27B0',
       'chakra_emoji': '🟣',
       'symptom_category': 'mental',
-      'symptom_text': 'Dogmatisches Denken – Unfähigkeit, neue Perspektiven zu sehen',
+      'symptom_text':
+          'Dogmatisches Denken – Unfähigkeit, neue Perspektiven zu sehen',
       'weight': 2,
       'sort_order': 65,
       'id': '00000000-0000-4000-8000-000000000046',
@@ -1111,7 +1895,8 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
       'chakra_color': '#E1BEE7',
       'chakra_emoji': '⚪',
       'symptom_category': 'emotional',
-      'symptom_text': 'Gefühl der Abgeschnittenheit vom Göttlichen oder dem Größeren',
+      'symptom_text':
+          'Gefühl der Abgeschnittenheit vom Göttlichen oder dem Größeren',
       'weight': 3,
       'sort_order': 73,
       'id': '00000000-0000-4000-8000-000000000052',
@@ -1155,7 +1940,8 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
       'chakra_color': '#E1BEE7',
       'chakra_emoji': '⚪',
       'symptom_category': 'spirituell',
-      'symptom_text': 'Spiritueller Hochmut oder totale Ablehnung des Spirituellen',
+      'symptom_text':
+          'Spiritueller Hochmut oder totale Ablehnung des Spirituellen',
       'weight': 2,
       'sort_order': 77,
       'id': '00000000-0000-4000-8000-000000000056',
@@ -1167,9 +1953,24 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
       'title': 'Ahnen-Altar einrichten',
       'tradition': 'allgemein',
       'emoji': '🕯️',
-      'description': 'Ein physischer Ort der Verbindung zu deinen Ahnen. Ein Altar ist weder Religion noch Esoterik – er ist ein Akt der Erinnerung, der Anwesenheit und der Dankbarkeit.',
-      'steps': <String>['Wähle einen ruhigen Platz in deiner Wohnung – ein Regal, eine Kommode, eine Ecke.', 'Reinige den Platz physisch (wischen) und energetisch (z. B. mit Salbei, Weihrauch, Klang, Gebet).', 'Stelle Fotos deiner verstorbenen Ahnen auf (nur verstorbene – keine lebenden Personen).', 'Füge Gegenstände hinzu, die sie erinnern: ein Schmuckstück, ein Brief, ein Werkzeug, ihre Lieblings-Blume.', 'Eine Kerze darf nicht fehlen – sie ist das Licht der Erinnerung.', 'Frisches Wasser in einem Glas gibt den Ahnen etwas zu trinken. Erneuere es regelmäßig.', 'Sprich beim Einrichten laut oder leise: "Liebe Ahnen, ihr seid willkommen."'],
-      'materials': <String>['Kerze', 'Foto der Ahnen', 'Glas mit Wasser', 'Optional: Salbei/Weihrauch', 'Optional: Blumen'],
+      'description':
+          'Ein physischer Ort der Verbindung zu deinen Ahnen. Ein Altar ist weder Religion noch Esoterik – er ist ein Akt der Erinnerung, der Anwesenheit und der Dankbarkeit.',
+      'steps': <String>[
+        'Wähle einen ruhigen Platz in deiner Wohnung – ein Regal, eine Kommode, eine Ecke.',
+        'Reinige den Platz physisch (wischen) und energetisch (z. B. mit Salbei, Weihrauch, Klang, Gebet).',
+        'Stelle Fotos deiner verstorbenen Ahnen auf (nur verstorbene – keine lebenden Personen).',
+        'Füge Gegenstände hinzu, die sie erinnern: ein Schmuckstück, ein Brief, ein Werkzeug, ihre Lieblings-Blume.',
+        'Eine Kerze darf nicht fehlen – sie ist das Licht der Erinnerung.',
+        'Frisches Wasser in einem Glas gibt den Ahnen etwas zu trinken. Erneuere es regelmäßig.',
+        'Sprich beim Einrichten laut oder leise: "Liebe Ahnen, ihr seid willkommen."'
+      ],
+      'materials': <String>[
+        'Kerze',
+        'Foto der Ahnen',
+        'Glas mit Wasser',
+        'Optional: Salbei/Weihrauch',
+        'Optional: Blumen'
+      ],
       'duration_minutes': 45,
       'best_time': 'bei Neumond oder zu Allerheiligen',
       'sort_order': 10,
@@ -1179,9 +1980,24 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
       'title': 'Totentor-Öffnung im November',
       'tradition': 'keltisch',
       'emoji': '🍂',
-      'description': 'Im alten keltischen Jahreskreis (Samhain) öffnen sich Ende Oktober/Anfang November die Tore zur Anderswelt. Diese Nächte sind besonders gut geeignet, um Kontakt zu den Ahnen aufzunehmen.',
-      'steps': <String>['Plane einen stillen Abend zwischen 31.10. und 2.11.', 'Kleide dich in Dunkles oder Erdtöne.', 'Iss ein einfaches Mahl, das deine Ahnen gekannt hätten (z. B. Brot, Suppe).', 'Lasse beim Mahl einen leeren Teller für die Ahnen stehen.', 'Entzünde nach dem Mahl Kerzen für jede/n Ahnin/Ahn, den/die du ehren willst.', 'Sprich laut ihre Namen. Erzähle eine Geschichte über sie.', 'Sitze in Stille. Höre zu, was (innerlich) kommen mag.', 'Zum Abschluss: bedanke dich. Lösche die Kerzen nicht aus – lass sie sicher herunterbrennen.'],
-      'materials': <String>['Kerzen (pro Ahne eine)', 'Einfaches Mahl', 'Leerer Teller', 'Optional: Foto, Erinnerungsstück'],
+      'description':
+          'Im alten keltischen Jahreskreis (Samhain) öffnen sich Ende Oktober/Anfang November die Tore zur Anderswelt. Diese Nächte sind besonders gut geeignet, um Kontakt zu den Ahnen aufzunehmen.',
+      'steps': <String>[
+        'Plane einen stillen Abend zwischen 31.10. und 2.11.',
+        'Kleide dich in Dunkles oder Erdtöne.',
+        'Iss ein einfaches Mahl, das deine Ahnen gekannt hätten (z. B. Brot, Suppe).',
+        'Lasse beim Mahl einen leeren Teller für die Ahnen stehen.',
+        'Entzünde nach dem Mahl Kerzen für jede/n Ahnin/Ahn, den/die du ehren willst.',
+        'Sprich laut ihre Namen. Erzähle eine Geschichte über sie.',
+        'Sitze in Stille. Höre zu, was (innerlich) kommen mag.',
+        'Zum Abschluss: bedanke dich. Lösche die Kerzen nicht aus – lass sie sicher herunterbrennen.'
+      ],
+      'materials': <String>[
+        'Kerzen (pro Ahne eine)',
+        'Einfaches Mahl',
+        'Leerer Teller',
+        'Optional: Foto, Erinnerungsstück'
+      ],
       'duration_minutes': 90,
       'best_time': '31. Oktober – 2. November (Samhain)',
       'sort_order': 20,
@@ -1191,9 +2007,26 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
       'title': 'Schamanische Ahnenreise mit Trommel',
       'tradition': 'schamanisch',
       'emoji': '🥁',
-      'description': 'Eine geführte innere Reise zu einer Ahnin/einem Ahn über einen Trommelrhythmus. Nicht für Anfänger ohne Vorbereitung – besser mit erfahrenem Raumhalter.',
-      'steps': <String>['Suche dir einen sicheren Ort. Niemand sollte dich stören.', 'Lege dich hin, schließe die Augen.', 'Setze die Intention: "Ich möchte die/den Ahn_in treffen, die/der Heilung für mich hat."', 'Starte eine monotone Trommel-Aufnahme (4–7 Schläge/Sekunde, 20–30 Minuten).', 'Stelle dir einen Eingang zur Unterwelt vor (Höhle, Wurzel, Baumstamm).', 'Bitte darum, dass die/der passende Ahn_in dich trifft. Vertraue, was kommt.', 'Höre, sieh, frage. Bleibe offen für Bilder, Worte, Gefühle.', 'Wenn der Rückruf-Rhythmus ertönt, bedanke dich und kehre denselben Weg zurück.', 'Schreibe direkt nach der Reise auf, was du erlebt hast.'],
-      'materials': <String>['Decke/Matte', 'Kopfhörer', 'Trommel-Aufnahme (z. B. Michael Harner, Sandra Ingerman)', 'Journal', 'Optional: Rassel, geweihte Feder'],
+      'description':
+          'Eine geführte innere Reise zu einer Ahnin/einem Ahn über einen Trommelrhythmus. Nicht für Anfänger ohne Vorbereitung – besser mit erfahrenem Raumhalter.',
+      'steps': <String>[
+        'Suche dir einen sicheren Ort. Niemand sollte dich stören.',
+        'Lege dich hin, schließe die Augen.',
+        'Setze die Intention: "Ich möchte die/den Ahn_in treffen, die/der Heilung für mich hat."',
+        'Starte eine monotone Trommel-Aufnahme (4–7 Schläge/Sekunde, 20–30 Minuten).',
+        'Stelle dir einen Eingang zur Unterwelt vor (Höhle, Wurzel, Baumstamm).',
+        'Bitte darum, dass die/der passende Ahn_in dich trifft. Vertraue, was kommt.',
+        'Höre, sieh, frage. Bleibe offen für Bilder, Worte, Gefühle.',
+        'Wenn der Rückruf-Rhythmus ertönt, bedanke dich und kehre denselben Weg zurück.',
+        'Schreibe direkt nach der Reise auf, was du erlebt hast.'
+      ],
+      'materials': <String>[
+        'Decke/Matte',
+        'Kopfhörer',
+        'Trommel-Aufnahme (z. B. Michael Harner, Sandra Ingerman)',
+        'Journal',
+        'Optional: Rassel, geweihte Feder'
+      ],
       'duration_minutes': 35,
       'best_time': 'abends oder bei Vollmond',
       'sort_order': 30,
@@ -1203,9 +2036,24 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
       'title': 'Familien-Aufstellung im kleinen Rahmen',
       'tradition': 'familienaufstellung',
       'emoji': '👥',
-      'description': 'Eine vereinfachte Form der Aufstellungsarbeit nach Hellinger, die du zu zweit oder zu dritt machen kannst. Achtsam, nicht als Therapie-Ersatz.',
-      'steps': <String>['Wähle ein Thema: ein Muster, eine Beziehung, eine ungelöste Frage zu einem Ahnen.', 'Nutze Bodenanker (z. B. Kissen, Blätter) für Mutter, Vater, Großeltern und dich.', 'Stelle sie im Raum so auf, wie es sich für dich gerade stimmig anfühlt.', 'Schau, wie die Positionen zueinander stehen. Wer ist wo? Wer fehlt?', 'Stehe auf die Position jedes Elternteils/Großelternteils. Spüre kurz hinein.', 'Führe innere Dialoge: "Ich sehe dich. Ich ehre dich. Ich gebe dir zurück, was dir gehört."', 'Schließe mit einer heilenden Position (z. B. stehst du hinter den Eltern, nicht dazwischen).', 'Räume bewusst auf. Danke dem Raum.'],
-      'materials': <String>['4–7 Bodenanker', 'Ruhiger Raum', 'Journal', 'Optional: Kerze'],
+      'description':
+          'Eine vereinfachte Form der Aufstellungsarbeit nach Hellinger, die du zu zweit oder zu dritt machen kannst. Achtsam, nicht als Therapie-Ersatz.',
+      'steps': <String>[
+        'Wähle ein Thema: ein Muster, eine Beziehung, eine ungelöste Frage zu einem Ahnen.',
+        'Nutze Bodenanker (z. B. Kissen, Blätter) für Mutter, Vater, Großeltern und dich.',
+        'Stelle sie im Raum so auf, wie es sich für dich gerade stimmig anfühlt.',
+        'Schau, wie die Positionen zueinander stehen. Wer ist wo? Wer fehlt?',
+        'Stehe auf die Position jedes Elternteils/Großelternteils. Spüre kurz hinein.',
+        'Führe innere Dialoge: "Ich sehe dich. Ich ehre dich. Ich gebe dir zurück, was dir gehört."',
+        'Schließe mit einer heilenden Position (z. B. stehst du hinter den Eltern, nicht dazwischen).',
+        'Räume bewusst auf. Danke dem Raum.'
+      ],
+      'materials': <String>[
+        '4–7 Bodenanker',
+        'Ruhiger Raum',
+        'Journal',
+        'Optional: Kerze'
+      ],
       'duration_minutes': 60,
       'best_time': 'wenn ein familiäres Thema drängt',
       'sort_order': 40,
@@ -1215,9 +2063,23 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
       'title': 'Wasserritual der Versöhnung',
       'tradition': 'allgemein',
       'emoji': '💧',
-      'description': 'Wasser trägt das Unausgesprochene. Dieses Ritual hilft, einer/einem Ahn_in zu vergeben oder um Vergebung zu bitten.',
-      'steps': <String>['Fülle eine Schale mit frischem Wasser.', 'Setze dich ruhig davor, atme 10 Atemzüge tief.', 'Sprich (innerlich oder laut) den Namen der/des Ahn_in.', 'Erzähle, was zwischen euch stand. Kein Filter, keine Schönfärberei.', 'Bitte um Vergebung oder biete sie an.', 'Halte die Hand über das Wasser und spüre, was fließt.', 'Gieße das Wasser anschließend bewusst in die Erde (Pflanze, Garten, Park).', 'Sprich: "Fließe zurück zum Ursprung. Wir sind frei."'],
-      'materials': <String>['Glas-Schale mit Wasser', 'Pflanze oder Erde', 'Optional: Kerze'],
+      'description':
+          'Wasser trägt das Unausgesprochene. Dieses Ritual hilft, einer/einem Ahn_in zu vergeben oder um Vergebung zu bitten.',
+      'steps': <String>[
+        'Fülle eine Schale mit frischem Wasser.',
+        'Setze dich ruhig davor, atme 10 Atemzüge tief.',
+        'Sprich (innerlich oder laut) den Namen der/des Ahn_in.',
+        'Erzähle, was zwischen euch stand. Kein Filter, keine Schönfärberei.',
+        'Bitte um Vergebung oder biete sie an.',
+        'Halte die Hand über das Wasser und spüre, was fließt.',
+        'Gieße das Wasser anschließend bewusst in die Erde (Pflanze, Garten, Park).',
+        'Sprich: "Fließe zurück zum Ursprung. Wir sind frei."'
+      ],
+      'materials': <String>[
+        'Glas-Schale mit Wasser',
+        'Pflanze oder Erde',
+        'Optional: Kerze'
+      ],
       'duration_minutes': 25,
       'best_time': 'bei abnehmendem Mond',
       'sort_order': 50,
@@ -1227,9 +2089,23 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
       'title': 'Matriarchinnen-Linie aktivieren',
       'tradition': 'germanisch',
       'emoji': '🌺',
-      'description': 'Ehre die Frauenreihe, aus der du kommst: Mutter, Großmutter, Urgroßmutter, Ururgroßmutter. Besonders kraftvoll für Frauen, aber offen für alle.',
-      'steps': <String>['Lege 4–7 Blumen in einer Reihe vor dir aus (eine pro Generation).', 'Lege eine zusätzliche Blume für dich selbst an den Anfang.', 'Sprich die Namen, wenn du sie kennst. Wenn nicht: "die Mutter meiner Mutter…", "ihre Mutter…".', 'Lege bei jedem Namen deine Hand auf die entsprechende Blume.', 'Sage laut: "Ich danke dir. Ich nehme das Gute, das du mir gegeben hast. Das andere gebe ich zurück."', 'Schließe, indem du die Blumen aneinanderlegst, sodass sie sich berühren.', 'Bewahre eine Blume eine Woche lang in einem Glas auf deinem Ahnenaltar.'],
-      'materials': <String>['4–7 Blumen', 'Eine besondere Blume für dich selbst', 'Glas Wasser', 'Optional: Fotos'],
+      'description':
+          'Ehre die Frauenreihe, aus der du kommst: Mutter, Großmutter, Urgroßmutter, Ururgroßmutter. Besonders kraftvoll für Frauen, aber offen für alle.',
+      'steps': <String>[
+        'Lege 4–7 Blumen in einer Reihe vor dir aus (eine pro Generation).',
+        'Lege eine zusätzliche Blume für dich selbst an den Anfang.',
+        'Sprich die Namen, wenn du sie kennst. Wenn nicht: "die Mutter meiner Mutter…", "ihre Mutter…".',
+        'Lege bei jedem Namen deine Hand auf die entsprechende Blume.',
+        'Sage laut: "Ich danke dir. Ich nehme das Gute, das du mir gegeben hast. Das andere gebe ich zurück."',
+        'Schließe, indem du die Blumen aneinanderlegst, sodass sie sich berühren.',
+        'Bewahre eine Blume eine Woche lang in einem Glas auf deinem Ahnenaltar.'
+      ],
+      'materials': <String>[
+        '4–7 Blumen',
+        'Eine besondere Blume für dich selbst',
+        'Glas Wasser',
+        'Optional: Fotos'
+      ],
       'duration_minutes': 30,
       'best_time': 'am 21. Dezember (Wintersonnenwende) oder am 1. Mai',
       'sort_order': 60,
@@ -1239,9 +2115,23 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
       'title': 'Brief an eine Ahnin / einen Ahnen',
       'tradition': 'allgemein',
       'emoji': '✉️',
-      'description': 'Ein persönlicher, handgeschriebener Brief ist einer der tiefsten Zugänge zur Ahnenarbeit. Nicht zum Abschicken – für die Verbindung.',
-      'steps': <String>['Wähle eine/n verstorbene/n Ahn_in, mit der/dem etwas offen ist.', 'Nimm dir Papier und Stift. Kein Computer.', 'Beginne: "Liebe/r [Name],"', 'Schreibe alles. Fragen. Wut. Dankbarkeit. Unausgesprochenes.', 'Erzähle auch, was aus deinem Leben gut läuft.', 'Schließe mit: "Ich lasse dich ruhen. Ich gehe meinen Weg."', 'Entscheide: Verbrennen (Loslassen), Vergraben (zurückgeben an die Erde), oder bewahren.'],
-      'materials': <String>['Papier', 'Stift', 'Optional: Umschlag', 'Optional: feuerfeste Schale'],
+      'description':
+          'Ein persönlicher, handgeschriebener Brief ist einer der tiefsten Zugänge zur Ahnenarbeit. Nicht zum Abschicken – für die Verbindung.',
+      'steps': <String>[
+        'Wähle eine/n verstorbene/n Ahn_in, mit der/dem etwas offen ist.',
+        'Nimm dir Papier und Stift. Kein Computer.',
+        'Beginne: "Liebe/r [Name],"',
+        'Schreibe alles. Fragen. Wut. Dankbarkeit. Unausgesprochenes.',
+        'Erzähle auch, was aus deinem Leben gut läuft.',
+        'Schließe mit: "Ich lasse dich ruhen. Ich gehe meinen Weg."',
+        'Entscheide: Verbrennen (Loslassen), Vergraben (zurückgeben an die Erde), oder bewahren.'
+      ],
+      'materials': <String>[
+        'Papier',
+        'Stift',
+        'Optional: Umschlag',
+        'Optional: feuerfeste Schale'
+      ],
       'duration_minutes': 40,
       'best_time': 'wann immer ein Thema hochkommt',
       'sort_order': 70,
@@ -1251,9 +2141,22 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
       'title': 'Das Ahnen-Essen',
       'tradition': 'ostasiatisch',
       'emoji': '🍚',
-      'description': 'In vielen asiatischen Traditionen wird den Ahnen regelmäßig ein kleines Mahl serviert – als Geste der Dankbarkeit und Verbundenheit.',
-      'steps': <String>['Koche ein einfaches, ehrliches Gericht (Reis, Suppe, Brot – je nach Kultur deiner Ahnen).', 'Stelle einen kleinen Teller mit einer Portion auf deinen Altar oder auf den Esstisch.', 'Stelle auch eine kleine Tasse Tee oder Wasser dazu.', 'Verbeuge dich leicht oder senke den Kopf.', 'Sprich: "Ich danke euch für alles, was durch euch zu mir kam. Nehmt an diesem Mahl teil."', 'Iss deine Portion langsam und bewusst.', 'Nach 1 Stunde: kippe die Ahnen-Portion in die Erde (draußen) oder kompostiere sie respektvoll.'],
-      'materials': <String>['Einfaches Mahl', 'Kleiner Teller', 'Tasse Tee oder Wasser'],
+      'description':
+          'In vielen asiatischen Traditionen wird den Ahnen regelmäßig ein kleines Mahl serviert – als Geste der Dankbarkeit und Verbundenheit.',
+      'steps': <String>[
+        'Koche ein einfaches, ehrliches Gericht (Reis, Suppe, Brot – je nach Kultur deiner Ahnen).',
+        'Stelle einen kleinen Teller mit einer Portion auf deinen Altar oder auf den Esstisch.',
+        'Stelle auch eine kleine Tasse Tee oder Wasser dazu.',
+        'Verbeuge dich leicht oder senke den Kopf.',
+        'Sprich: "Ich danke euch für alles, was durch euch zu mir kam. Nehmt an diesem Mahl teil."',
+        'Iss deine Portion langsam und bewusst.',
+        'Nach 1 Stunde: kippe die Ahnen-Portion in die Erde (draußen) oder kompostiere sie respektvoll.'
+      ],
+      'materials': <String>[
+        'Einfaches Mahl',
+        'Kleiner Teller',
+        'Tasse Tee oder Wasser'
+      ],
       'duration_minutes': 20,
       'best_time': 'zu Jahrestagen, Neumond, Vollmond',
       'sort_order': 80,
@@ -1265,12 +2168,28 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
       'title': 'Krafttier finden (Unterwelt)',
       'world': 'lower',
       'emoji': '🐾',
-      'description': 'Die klassische Reise zum Finden deines Krafttieres. In der Unterwelt, die kein dunkler Ort ist, sondern die Ebene der Natur und der Urinstinkte, begegnen wir Tier-Geistführern.',
-      'steps': <String>['Lege dich an einem ungestörten Ort hin, decke dich zu.', 'Starte eine monotone Trommel-Aufnahme (4–7 Schläge/Sek, 20 Min).', 'Stelle dir einen natürlichen Eingang zur Unterwelt vor: Höhle, Wurzelloch, See.', 'Gehe hindurch, immer tiefer. Vertraue deinen inneren Bildern.', 'Bitte darum: "Zeige dich, mein Krafttier."', 'Das erste Tier, das sich dir dreimal zeigt, ist dein Krafttier.', 'Frage: "Was möchtest du mir sagen? Was ist deine Gabe für mich?"', 'Wenn der Rückruf kommt: bedanke dich, kehre denselben Weg zurück.', 'Schreibe sofort auf, was du erlebt hast.'],
-      'sample_intentions': <String>['Wer ist mein Krafttier?', 'Welche Kraft brauche ich jetzt?'],
+      'description':
+          'Die klassische Reise zum Finden deines Krafttieres. In der Unterwelt, die kein dunkler Ort ist, sondern die Ebene der Natur und der Urinstinkte, begegnen wir Tier-Geistführern.',
+      'steps': <String>[
+        'Lege dich an einem ungestörten Ort hin, decke dich zu.',
+        'Starte eine monotone Trommel-Aufnahme (4–7 Schläge/Sek, 20 Min).',
+        'Stelle dir einen natürlichen Eingang zur Unterwelt vor: Höhle, Wurzelloch, See.',
+        'Gehe hindurch, immer tiefer. Vertraue deinen inneren Bildern.',
+        'Bitte darum: "Zeige dich, mein Krafttier."',
+        'Das erste Tier, das sich dir dreimal zeigt, ist dein Krafttier.',
+        'Frage: "Was möchtest du mir sagen? Was ist deine Gabe für mich?"',
+        'Wenn der Rückruf kommt: bedanke dich, kehre denselben Weg zurück.',
+        'Schreibe sofort auf, was du erlebt hast.'
+      ],
+      'sample_intentions': <String>[
+        'Wer ist mein Krafttier?',
+        'Welche Kraft brauche ich jetzt?'
+      ],
       'duration_minutes': 25,
-      'preparation': 'Trommel-Aufnahme vorbereiten, Raum abdunkeln, Journal bereit legen.',
-      'safety_notes': 'Nur in einem nüchternen Zustand. Wenn starke Angst aufkommt, öffne die Augen und kehre sofort zurück.',
+      'preparation':
+          'Trommel-Aufnahme vorbereiten, Raum abdunkeln, Journal bereit legen.',
+      'safety_notes':
+          'Nur in einem nüchternen Zustand. Wenn starke Angst aufkommt, öffne die Augen und kehre sofort zurück.',
       'sort_order': 10,
     },
     {
@@ -1278,12 +2197,28 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
       'title': 'Reise zur Antwort auf eine Frage',
       'world': 'lower',
       'emoji': '❓',
-      'description': 'Eine gezielte Reise, um Klarheit zu einer konkreten Lebensfrage zu erhalten. Funktioniert am besten mit offenen Fragen (Was? Wie? Warum?).',
-      'steps': <String>['Formuliere deine Frage präzise und aufschreiben.', 'Lies sie dreimal langsam laut vor.', 'Starte die Trommel, beginne die Reise in die Unterwelt.', 'Gehe zu deinem Krafttier oder einem vertrauten Ort.', 'Stelle deine Frage und warte, was kommt. Bilder, Symbole, Worte.', 'Hinterfrage nicht – nimm an.', 'Prüfe durch eine Gegenfrage: "Ist das die Antwort, die ich hören soll?"', 'Bedanke dich. Kehre zurück beim Rückruf.', 'Notiere: die Antwort UND wie sie kam.'],
-      'sample_intentions': <String>['Soll ich diesen Schritt gehen?', 'Was brauche ich gerade?', 'Wie gehe ich mit X um?'],
+      'description':
+          'Eine gezielte Reise, um Klarheit zu einer konkreten Lebensfrage zu erhalten. Funktioniert am besten mit offenen Fragen (Was? Wie? Warum?).',
+      'steps': <String>[
+        'Formuliere deine Frage präzise und aufschreiben.',
+        'Lies sie dreimal langsam laut vor.',
+        'Starte die Trommel, beginne die Reise in die Unterwelt.',
+        'Gehe zu deinem Krafttier oder einem vertrauten Ort.',
+        'Stelle deine Frage und warte, was kommt. Bilder, Symbole, Worte.',
+        'Hinterfrage nicht – nimm an.',
+        'Prüfe durch eine Gegenfrage: "Ist das die Antwort, die ich hören soll?"',
+        'Bedanke dich. Kehre zurück beim Rückruf.',
+        'Notiere: die Antwort UND wie sie kam.'
+      ],
+      'sample_intentions': <String>[
+        'Soll ich diesen Schritt gehen?',
+        'Was brauche ich gerade?',
+        'Wie gehe ich mit X um?'
+      ],
       'duration_minutes': 20,
       'preparation': 'Frage schriftlich formulieren, Journal + Stift bereit.',
-      'safety_notes': 'Nutze das Erhaltene nicht für Entscheidungen, die andere betreffen, ohne sie einzubeziehen.',
+      'safety_notes':
+          'Nutze das Erhaltene nicht für Entscheidungen, die andere betreffen, ohne sie einzubeziehen.',
       'sort_order': 20,
     },
     {
@@ -1291,12 +2226,27 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
       'title': 'Reise zum Geistführer (Oberwelt)',
       'world': 'upper',
       'emoji': '☁️',
-      'description': 'Die Oberwelt ist die Ebene der Engel, Weisen, Ahnen-Guides und Lehrer. Hier begegnen wir Wesen, die uns auf dem Weg begleiten.',
-      'steps': <String>['Lege dich hin, starte die Trommel.', 'Stelle dir einen Aufstieg vor: Berg, Baum, Leiter, Regenbogen, Spirale.', 'Steige immer höher, durch Wolken oder Sternenhimmel.', 'Trittst du durch eine Schicht (Membran, Licht, Nebel), bist du in der Oberwelt.', 'Bitte: "Mein Lehrer, mein Geistführer – zeige dich."', 'Begegne, was kommt. Frage nach Name, Aufgabe, Botschaft.', 'Lausche. Dauere den Moment aus.', 'Bedanke dich. Kehre zurück auf demselben Weg.', 'Schreibe sofort auf.'],
-      'sample_intentions': <String>['Wer ist mein Geistführer?', 'Was ist mein nächster Lernschritt?'],
+      'description':
+          'Die Oberwelt ist die Ebene der Engel, Weisen, Ahnen-Guides und Lehrer. Hier begegnen wir Wesen, die uns auf dem Weg begleiten.',
+      'steps': <String>[
+        'Lege dich hin, starte die Trommel.',
+        'Stelle dir einen Aufstieg vor: Berg, Baum, Leiter, Regenbogen, Spirale.',
+        'Steige immer höher, durch Wolken oder Sternenhimmel.',
+        'Trittst du durch eine Schicht (Membran, Licht, Nebel), bist du in der Oberwelt.',
+        'Bitte: "Mein Lehrer, mein Geistführer – zeige dich."',
+        'Begegne, was kommt. Frage nach Name, Aufgabe, Botschaft.',
+        'Lausche. Dauere den Moment aus.',
+        'Bedanke dich. Kehre zurück auf demselben Weg.',
+        'Schreibe sofort auf.'
+      ],
+      'sample_intentions': <String>[
+        'Wer ist mein Geistführer?',
+        'Was ist mein nächster Lernschritt?'
+      ],
       'duration_minutes': 25,
       'preparation': 'Aufstiegs-Bild vorbereiten. Kopfhörer empfohlen.',
-      'safety_notes': 'Wenn die Begegnung zu intensiv wird, öffne die Augen. Kein Wesen hat das Recht, dich zu ängstigen.',
+      'safety_notes':
+          'Wenn die Begegnung zu intensiv wird, öffne die Augen. Kein Wesen hat das Recht, dich zu ängstigen.',
       'sort_order': 30,
     },
     {
@@ -1304,12 +2254,27 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
       'title': 'Reise zu einer Ahnin / einem Ahnen',
       'world': 'any',
       'emoji': '🕯️',
-      'description': 'Diese Reise verbindet dich mit einer bestimmten Ahnin oder einem Ahnen, deren Unterstützung oder Vergebung du suchst. Kombiniert schamanische Reise mit Ahnenarbeit.',
-      'steps': <String>['Stelle ein Foto oder Erinnerungsstück der/des Ahn_in neben dich.', 'Setze klare Intention: "Ich möchte [Name] treffen, um…"', 'Starte die Trommel. Reise in die mittlere oder obere Welt.', 'Rufe innerlich den Namen. Nicht alle Ahnen kommen – das ist okay.', 'Wenn sie/er kommt: spüre die Präsenz, ohne zu bewerten.', 'Sprich aus, was gesagt werden will: Dank, Bitte, Vergebung.', 'Höre, was zurückkommt.', 'Verabschiede dich liebevoll.', 'Kehre zurück. Ehre die Begegnung durch eine Handlung im Alltag.'],
-      'sample_intentions': <String>['Ich möchte meine Großmutter verstehen.', 'Ich möchte meinem Vater vergeben.'],
+      'description':
+          'Diese Reise verbindet dich mit einer bestimmten Ahnin oder einem Ahnen, deren Unterstützung oder Vergebung du suchst. Kombiniert schamanische Reise mit Ahnenarbeit.',
+      'steps': <String>[
+        'Stelle ein Foto oder Erinnerungsstück der/des Ahn_in neben dich.',
+        'Setze klare Intention: "Ich möchte [Name] treffen, um…"',
+        'Starte die Trommel. Reise in die mittlere oder obere Welt.',
+        'Rufe innerlich den Namen. Nicht alle Ahnen kommen – das ist okay.',
+        'Wenn sie/er kommt: spüre die Präsenz, ohne zu bewerten.',
+        'Sprich aus, was gesagt werden will: Dank, Bitte, Vergebung.',
+        'Höre, was zurückkommt.',
+        'Verabschiede dich liebevoll.',
+        'Kehre zurück. Ehre die Begegnung durch eine Handlung im Alltag.'
+      ],
+      'sample_intentions': <String>[
+        'Ich möchte meine Großmutter verstehen.',
+        'Ich möchte meinem Vater vergeben.'
+      ],
       'duration_minutes': 30,
       'preparation': 'Foto/Gegenstand bereitlegen. Ruhigen Raum schaffen.',
-      'safety_notes': 'Wenn du unverarbeitetes Trauma mit dieser Person hast, mache die Reise nicht alleine. Suche einen Raumhalter.',
+      'safety_notes':
+          'Wenn du unverarbeitetes Trauma mit dieser Person hast, mache die Reise nicht alleine. Suche einen Raumhalter.',
       'sort_order': 40,
     },
     {
@@ -1317,12 +2282,29 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
       'title': 'Heil-Reise für einen Körperteil',
       'world': 'middle',
       'emoji': '💚',
-      'description': 'Eine Reise in die mittlere Welt – die Welt unseres Körpers und der Erde – zur Heilung einer körperlichen Beschwerde. Komplementär zur medizinischen Behandlung, kein Ersatz.',
-      'steps': <String>['Identifiziere die Körperstelle, die Heilung braucht.', 'Lege die Hand darauf, während die Trommel startet.', 'Reise in deinen Körper – als würdest du hinein-schrumpfen.', 'Komme an der betroffenen Stelle an. Wie sieht es aus? Farbe? Form?', 'Bitte dein Krafttier oder einen inneren Helfer um Unterstützung.', 'Lasse heilende Energie fließen. Visualisiere die Wunde schließend, die Zelle leuchtend.', 'Sprich mit dem Körperteil: "Was brauchst du von mir?"', 'Danke ihm für die Botschaft.', 'Kehre zurück, behalte die Intention über den Tag.'],
-      'sample_intentions': <String>['Rücken-Heilung', 'Kopfschmerz verstehen', 'Bauch beruhigen'],
+      'description':
+          'Eine Reise in die mittlere Welt – die Welt unseres Körpers und der Erde – zur Heilung einer körperlichen Beschwerde. Komplementär zur medizinischen Behandlung, kein Ersatz.',
+      'steps': <String>[
+        'Identifiziere die Körperstelle, die Heilung braucht.',
+        'Lege die Hand darauf, während die Trommel startet.',
+        'Reise in deinen Körper – als würdest du hinein-schrumpfen.',
+        'Komme an der betroffenen Stelle an. Wie sieht es aus? Farbe? Form?',
+        'Bitte dein Krafttier oder einen inneren Helfer um Unterstützung.',
+        'Lasse heilende Energie fließen. Visualisiere die Wunde schließend, die Zelle leuchtend.',
+        'Sprich mit dem Körperteil: "Was brauchst du von mir?"',
+        'Danke ihm für die Botschaft.',
+        'Kehre zurück, behalte die Intention über den Tag.'
+      ],
+      'sample_intentions': <String>[
+        'Rücken-Heilung',
+        'Kopfschmerz verstehen',
+        'Bauch beruhigen'
+      ],
       'duration_minutes': 20,
-      'preparation': 'Vorher den Körperteil konkret lokalisieren. Warm eingepackt sein.',
-      'safety_notes': 'Schamanische Reise ersetzt keine Medizin. Bei akuten Symptomen immer Arzt konsultieren.',
+      'preparation':
+          'Vorher den Körperteil konkret lokalisieren. Warm eingepackt sein.',
+      'safety_notes':
+          'Schamanische Reise ersetzt keine Medizin. Bei akuten Symptomen immer Arzt konsultieren.',
       'sort_order': 50,
     },
     {
@@ -1330,12 +2312,27 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
       'title': 'Stille Reise mit dem Atem',
       'world': 'any',
       'emoji': '🌬️',
-      'description': 'Eine Reise ohne Trommel, nur mit dem eigenen Atem als Transportmittel. Sanft, kraftvoll, jederzeit überall machbar.',
-      'steps': <String>['Setze dich bequem, Rücken gerade. Augen geschlossen.', 'Atme 10 tiefe Atemzüge: 4 Sek ein, 6 Sek aus.', 'Stell dir vor, mit jedem Ausatmen sinkst du tiefer hinein – in dich.', 'Frage: "Was zeigt sich heute?" Bleibe offen.', 'Folge den Bildern, den Empfindungen.', 'Wenn du möchtest, stelle eine konkrete Frage.', 'Nach 15 Minuten: atme wieder aktiver, spüre die Hände.', 'Öffne sanft die Augen.', 'Notiere 3 Sätze zu dem, was kam.'],
-      'sample_intentions': <String>['Was braucht meine Seele heute?', 'Was darf ich loslassen?'],
+      'description':
+          'Eine Reise ohne Trommel, nur mit dem eigenen Atem als Transportmittel. Sanft, kraftvoll, jederzeit überall machbar.',
+      'steps': <String>[
+        'Setze dich bequem, Rücken gerade. Augen geschlossen.',
+        'Atme 10 tiefe Atemzüge: 4 Sek ein, 6 Sek aus.',
+        'Stell dir vor, mit jedem Ausatmen sinkst du tiefer hinein – in dich.',
+        'Frage: "Was zeigt sich heute?" Bleibe offen.',
+        'Folge den Bildern, den Empfindungen.',
+        'Wenn du möchtest, stelle eine konkrete Frage.',
+        'Nach 15 Minuten: atme wieder aktiver, spüre die Hände.',
+        'Öffne sanft die Augen.',
+        'Notiere 3 Sätze zu dem, was kam.'
+      ],
+      'sample_intentions': <String>[
+        'Was braucht meine Seele heute?',
+        'Was darf ich loslassen?'
+      ],
       'duration_minutes': 15,
       'preparation': 'Timer stellen. Ruhiger Ort ohne Störungen.',
-      'safety_notes': 'Für alle geeignet, auch ohne Vorerfahrung. Wenn Schwindel auftritt: kürzere Atemzüge.',
+      'safety_notes':
+          'Für alle geeignet, auch ohne Vorerfahrung. Wenn Schwindel auftritt: kürzere Atemzüge.',
       'sort_order': 60,
     },
   ],
@@ -1346,9 +2343,12 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
       'title': 'Widder',
       'emoji': '♈',
       'keywords': <String>['Initiative', 'Mut', 'Anfang', 'Impuls'],
-      'short_text': 'Der Pionier. Feuer, kardinal. Du gehst voraus – der erste Funke im Rad des Jahres.',
-      'deep_text': 'Als Widder bist du die Urkraft des Anfangs. Mars-Energie pulsiert in dir. Du brauchst Bewegung, Herausforderung, neue Horizonte. Deine Gabe: den ersten Schritt tun, wenn andere zögern. Deine Frage: Wofür entzünde ich mein Feuer?',
-      'shadow_text': 'Schatten: Ungeduld, Wut-Impulse, Alleingänge ohne Rücksicht. Übung: Pause zwischen Reiz und Tat.',
+      'short_text':
+          'Der Pionier. Feuer, kardinal. Du gehst voraus – der erste Funke im Rad des Jahres.',
+      'deep_text':
+          'Als Widder bist du die Urkraft des Anfangs. Mars-Energie pulsiert in dir. Du brauchst Bewegung, Herausforderung, neue Horizonte. Deine Gabe: den ersten Schritt tun, wenn andere zögern. Deine Frage: Wofür entzünde ich mein Feuer?',
+      'shadow_text':
+          'Schatten: Ungeduld, Wut-Impulse, Alleingänge ohne Rücksicht. Übung: Pause zwischen Reiz und Tat.',
       'sort_order': 1,
     },
     {
@@ -1357,9 +2357,12 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
       'title': 'Stier',
       'emoji': '♉',
       'keywords': <String>['Beständigkeit', 'Sinnlichkeit', 'Erde', 'Wert'],
-      'short_text': 'Der Hüter. Erde, fix. Du erdest das, was andere flüchtig denken – in Körper, Werk und Wert.',
-      'deep_text': 'Als Stier ist Venus deine Herrin. Du schmeckst das Leben: Essen, Berührung, Schönheit, Natur. Deine Gabe: Dauerhaftes schaffen. Deine Frage: Was hat für mich wirklich Wert?',
-      'shadow_text': 'Schatten: Besitzen statt sein, Starrsinn, Trägheit. Übung: bewusst loslassen, was du festhältst.',
+      'short_text':
+          'Der Hüter. Erde, fix. Du erdest das, was andere flüchtig denken – in Körper, Werk und Wert.',
+      'deep_text':
+          'Als Stier ist Venus deine Herrin. Du schmeckst das Leben: Essen, Berührung, Schönheit, Natur. Deine Gabe: Dauerhaftes schaffen. Deine Frage: Was hat für mich wirklich Wert?',
+      'shadow_text':
+          'Schatten: Besitzen statt sein, Starrsinn, Trägheit. Übung: bewusst loslassen, was du festhältst.',
       'sort_order': 2,
     },
     {
@@ -1368,9 +2371,12 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
       'title': 'Zwillinge',
       'emoji': '♊',
       'keywords': <String>['Neugier', 'Sprache', 'Verbindung', 'Wandel'],
-      'short_text': 'Der Bote. Luft, veränderlich. Du webst Brücken zwischen Ideen, Menschen, Welten.',
-      'deep_text': 'Als Zwilling ist Merkur dein Flügelschuh. Du sprichst, lernst, fragst – unersättlich. Deine Gabe: Vielfalt denken. Deine Frage: Wo hinter den Worten ruht meine Mitte?',
-      'shadow_text': 'Schatten: Zerstreuung, Oberflächlichkeit, Doppelbödigkeit. Übung: ein Thema vertiefen, bevor du das nächste angehst.',
+      'short_text':
+          'Der Bote. Luft, veränderlich. Du webst Brücken zwischen Ideen, Menschen, Welten.',
+      'deep_text':
+          'Als Zwilling ist Merkur dein Flügelschuh. Du sprichst, lernst, fragst – unersättlich. Deine Gabe: Vielfalt denken. Deine Frage: Wo hinter den Worten ruht meine Mitte?',
+      'shadow_text':
+          'Schatten: Zerstreuung, Oberflächlichkeit, Doppelbödigkeit. Übung: ein Thema vertiefen, bevor du das nächste angehst.',
       'sort_order': 3,
     },
     {
@@ -1379,9 +2385,12 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
       'title': 'Krebs',
       'emoji': '♋',
       'keywords': <String>['Nähe', 'Fürsorge', 'Heimat', 'Gefühl'],
-      'short_text': 'Die Heilerin. Wasser, kardinal. Du trägst Zuhause in dir – für dich und die, die du liebst.',
-      'deep_text': 'Als Krebs reagierst du wie der Mond auf Gezeiten. Du spürst, was andere nicht sagen. Deine Gabe: halten, nähren, erinnern. Deine Frage: Wessen Gefühl trage ich und wessen sind wirklich meine?',
-      'shadow_text': 'Schatten: Klammern, Launen, alte Kränkungen. Übung: Grenzen setzen, Panzer ablegen.',
+      'short_text':
+          'Die Heilerin. Wasser, kardinal. Du trägst Zuhause in dir – für dich und die, die du liebst.',
+      'deep_text':
+          'Als Krebs reagierst du wie der Mond auf Gezeiten. Du spürst, was andere nicht sagen. Deine Gabe: halten, nähren, erinnern. Deine Frage: Wessen Gefühl trage ich und wessen sind wirklich meine?',
+      'shadow_text':
+          'Schatten: Klammern, Launen, alte Kränkungen. Übung: Grenzen setzen, Panzer ablegen.',
       'sort_order': 4,
     },
     {
@@ -1390,9 +2399,12 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
       'title': 'Löwe',
       'emoji': '♌',
       'keywords': <String>['Herz', 'Ausstrahlung', 'Schöpfung', 'Würde'],
-      'short_text': 'Der König / die Königin. Feuer, fix. Du scheinst – und darfst gesehen werden.',
-      'deep_text': 'Als Löwe ist die Sonne dein Zentrum. Du schaffst wie ein Kind, das malt, ohne zu fragen. Deine Gabe: Wärme, Kreativität, echte Herzensregie. Deine Frage: Strahle ich aus Fülle oder aus Mangel an Anerkennung?',
-      'shadow_text': 'Schatten: Ego, Drama, Stolz. Übung: dienen, ohne dich zu verlieren.',
+      'short_text':
+          'Der König / die Königin. Feuer, fix. Du scheinst – und darfst gesehen werden.',
+      'deep_text':
+          'Als Löwe ist die Sonne dein Zentrum. Du schaffst wie ein Kind, das malt, ohne zu fragen. Deine Gabe: Wärme, Kreativität, echte Herzensregie. Deine Frage: Strahle ich aus Fülle oder aus Mangel an Anerkennung?',
+      'shadow_text':
+          'Schatten: Ego, Drama, Stolz. Übung: dienen, ohne dich zu verlieren.',
       'sort_order': 5,
     },
     {
@@ -1401,9 +2413,12 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
       'title': 'Jungfrau',
       'emoji': '♍',
       'keywords': <String>['Klarheit', 'Handwerk', 'Dienst', 'Reinheit'],
-      'short_text': 'Die Handwerkerin. Erde, veränderlich. Du ordnest das Chaos – mit Hingabe, nicht Härte.',
-      'deep_text': 'Als Jungfrau verfeinerst du. Du siehst, was fehlt, und schenkst es. Merkur führt dich zum konkreten Tun. Deine Gabe: heilsame Präzision. Deine Frage: Für wen arbeite ich, und wessen Anspruch lebe ich?',
-      'shadow_text': 'Schatten: Selbstkritik, Perfektionismus, Nörgeln. Übung: unvollkommen handeln, lernen, liebend.',
+      'short_text':
+          'Die Handwerkerin. Erde, veränderlich. Du ordnest das Chaos – mit Hingabe, nicht Härte.',
+      'deep_text':
+          'Als Jungfrau verfeinerst du. Du siehst, was fehlt, und schenkst es. Merkur führt dich zum konkreten Tun. Deine Gabe: heilsame Präzision. Deine Frage: Für wen arbeite ich, und wessen Anspruch lebe ich?',
+      'shadow_text':
+          'Schatten: Selbstkritik, Perfektionismus, Nörgeln. Übung: unvollkommen handeln, lernen, liebend.',
       'sort_order': 6,
     },
     {
@@ -1411,10 +2426,18 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
       'key': '6',
       'title': 'Waage',
       'emoji': '♎',
-      'keywords': <String>['Schönheit', 'Beziehung', 'Balance', 'Gerechtigkeit'],
-      'short_text': 'Die Brückenbauerin. Luft, kardinal. Du suchst das Wir – und das Gleichgewicht.',
-      'deep_text': 'Als Waage regiert Venus den Raum dazwischen. Du bist Diplomat, Ästhet, Partner-Instinkt. Deine Gabe: Perspektiven verbinden. Deine Frage: Welches Ja ist meins, nicht bloß gefällig?',
-      'shadow_text': 'Schatten: Unentschlossenheit, Harmonie-Sucht, Rückzug vor Konflikt. Übung: klar Position nehmen.',
+      'keywords': <String>[
+        'Schönheit',
+        'Beziehung',
+        'Balance',
+        'Gerechtigkeit'
+      ],
+      'short_text':
+          'Die Brückenbauerin. Luft, kardinal. Du suchst das Wir – und das Gleichgewicht.',
+      'deep_text':
+          'Als Waage regiert Venus den Raum dazwischen. Du bist Diplomat, Ästhet, Partner-Instinkt. Deine Gabe: Perspektiven verbinden. Deine Frage: Welches Ja ist meins, nicht bloß gefällig?',
+      'shadow_text':
+          'Schatten: Unentschlossenheit, Harmonie-Sucht, Rückzug vor Konflikt. Übung: klar Position nehmen.',
       'sort_order': 7,
     },
     {
@@ -1423,9 +2446,12 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
       'title': 'Skorpion',
       'emoji': '♏',
       'keywords': <String>['Tiefe', 'Wandlung', 'Wahrheit', 'Leidenschaft'],
-      'short_text': 'Der Alchemist / die Alchemistin. Wasser, fix. Du tauchst unter die Oberfläche – bis zum Grund.',
-      'deep_text': 'Als Skorpion bewohnst du die Schattenschichten. Pluto ist dein Lehrer: Sterben und Werden. Deine Gabe: radikale Wahrheit, echte Intimität. Deine Frage: Welche alte Haut darf gehen?',
-      'shadow_text': 'Schatten: Eifersucht, Machtspiele, Rache-Reflex. Übung: Kontrolle loslassen, vertrauen.',
+      'short_text':
+          'Der Alchemist / die Alchemistin. Wasser, fix. Du tauchst unter die Oberfläche – bis zum Grund.',
+      'deep_text':
+          'Als Skorpion bewohnst du die Schattenschichten. Pluto ist dein Lehrer: Sterben und Werden. Deine Gabe: radikale Wahrheit, echte Intimität. Deine Frage: Welche alte Haut darf gehen?',
+      'shadow_text':
+          'Schatten: Eifersucht, Machtspiele, Rache-Reflex. Übung: Kontrolle loslassen, vertrauen.',
       'sort_order': 8,
     },
     {
@@ -1434,9 +2460,12 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
       'title': 'Schütze',
       'emoji': '♐',
       'keywords': <String>['Sinn', 'Weite', 'Philosophie', 'Reise'],
-      'short_text': 'Der Pfeilbogen. Feuer, veränderlich. Du zielst über den Horizont – und vertraust dem Weg.',
-      'deep_text': 'Als Schütze sucht Jupiter in dir nach Sinn und Wahrheit, die trägt. Du reist – im Körper wie im Geist. Deine Gabe: Überblick, Humor, Glaubenskraft. Deine Frage: Wofür lebe ich, jenseits des Alltags?',
-      'shadow_text': 'Schatten: Dogma, Überheblichkeit, Unruhe. Übung: da sein, wo du bist.',
+      'short_text':
+          'Der Pfeilbogen. Feuer, veränderlich. Du zielst über den Horizont – und vertraust dem Weg.',
+      'deep_text':
+          'Als Schütze sucht Jupiter in dir nach Sinn und Wahrheit, die trägt. Du reist – im Körper wie im Geist. Deine Gabe: Überblick, Humor, Glaubenskraft. Deine Frage: Wofür lebe ich, jenseits des Alltags?',
+      'shadow_text':
+          'Schatten: Dogma, Überheblichkeit, Unruhe. Übung: da sein, wo du bist.',
       'sort_order': 9,
     },
     {
@@ -1444,10 +2473,18 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
       'key': '9',
       'title': 'Steinbock',
       'emoji': '♑',
-      'keywords': <String>['Struktur', 'Verantwortung', 'Meisterschaft', 'Zeit'],
-      'short_text': 'Der Bergsteiger / die Bergsteigerin. Erde, kardinal. Du baust Schritt für Schritt, was Bestand hat.',
-      'deep_text': 'Als Steinbock gehört dir Saturn: Zeit, Disziplin, Würde. Du nimmst Verantwortung, auch die schwere. Deine Gabe: tragfähige Strukturen. Deine Frage: Welcher Gipfel ist wirklich meiner?',
-      'shadow_text': 'Schatten: Härte, Kälte, Erfolgs-Zwang. Übung: spielen, Tränen zulassen.',
+      'keywords': <String>[
+        'Struktur',
+        'Verantwortung',
+        'Meisterschaft',
+        'Zeit'
+      ],
+      'short_text':
+          'Der Bergsteiger / die Bergsteigerin. Erde, kardinal. Du baust Schritt für Schritt, was Bestand hat.',
+      'deep_text':
+          'Als Steinbock gehört dir Saturn: Zeit, Disziplin, Würde. Du nimmst Verantwortung, auch die schwere. Deine Gabe: tragfähige Strukturen. Deine Frage: Welcher Gipfel ist wirklich meiner?',
+      'shadow_text':
+          'Schatten: Härte, Kälte, Erfolgs-Zwang. Übung: spielen, Tränen zulassen.',
       'sort_order': 10,
     },
     {
@@ -1455,10 +2492,18 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
       'key': '10',
       'title': 'Wassermann',
       'emoji': '♒',
-      'keywords': <String>['Freiheit', 'Vision', 'Gemeinschaft', 'Originalität'],
-      'short_text': 'Der Visionär / die Visionärin. Luft, fix. Du denkst weiter – und hebst ab, wenn nötig.',
-      'deep_text': 'Als Wassermann vereinst du Saturn und Uranus: Verantwortung und Revolution. Du siehst Muster, wo andere Zufall sehen. Deine Gabe: Zukunft imaginieren, Gemeinschaft neu denken. Deine Frage: Für welches Wir kämpfe ich?',
-      'shadow_text': 'Schatten: Distanz, Kühle, Rebellion um der Rebellion willen. Übung: im Herzen ankommen, nicht nur im Kopf.',
+      'keywords': <String>[
+        'Freiheit',
+        'Vision',
+        'Gemeinschaft',
+        'Originalität'
+      ],
+      'short_text':
+          'Der Visionär / die Visionärin. Luft, fix. Du denkst weiter – und hebst ab, wenn nötig.',
+      'deep_text':
+          'Als Wassermann vereinst du Saturn und Uranus: Verantwortung und Revolution. Du siehst Muster, wo andere Zufall sehen. Deine Gabe: Zukunft imaginieren, Gemeinschaft neu denken. Deine Frage: Für welches Wir kämpfe ich?',
+      'shadow_text':
+          'Schatten: Distanz, Kühle, Rebellion um der Rebellion willen. Übung: im Herzen ankommen, nicht nur im Kopf.',
       'sort_order': 11,
     },
     {
@@ -1467,9 +2512,12 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
       'title': 'Fische',
       'emoji': '♓',
       'keywords': <String>['Hingabe', 'Mitgefühl', 'Traum', 'Einheit'],
-      'short_text': 'Der Mystiker / die Mystikerin. Wasser, veränderlich. Du löst Grenzen – und erinnerst das Ganze.',
-      'deep_text': 'Als Fisch bist du Neptun und Jupiter zugleich: Gnade und Weite. Du fühlst, was nicht gesagt wird, schwimmst im Unterstrom. Deine Gabe: Heilung, Kunst, Mitfühlen. Deine Frage: Wo beginne ich, wo endet das Andere?',
-      'shadow_text': 'Schatten: Flucht, Opfer-Haltung, Sucht. Übung: deinen Körper als Anker lieben.',
+      'short_text':
+          'Der Mystiker / die Mystikerin. Wasser, veränderlich. Du löst Grenzen – und erinnerst das Ganze.',
+      'deep_text':
+          'Als Fisch bist du Neptun und Jupiter zugleich: Gnade und Weite. Du fühlst, was nicht gesagt wird, schwimmst im Unterstrom. Deine Gabe: Heilung, Kunst, Mitfühlen. Deine Frage: Wo beginne ich, wo endet das Andere?',
+      'shadow_text':
+          'Schatten: Flucht, Opfer-Haltung, Sucht. Übung: deinen Körper als Anker lieben.',
       'sort_order': 12,
     },
     {
@@ -1479,8 +2527,10 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
       'emoji': '☉',
       'keywords': <String>['Selbst', 'Wille', 'Vitalität', 'Identität'],
       'short_text': 'Dein Zentrum. Wer du bist, wenn du strahlst.',
-      'deep_text': 'Die Sonne zeigt, wofür du leuchten sollst. Dein Zeichen der Sonne verrät den Weg deines Herzens – nicht wer du oberflächlich bist, sondern wem du dich im Leben annäherst. Hier zündet dein Feuer.',
-      'shadow_text': 'Schatten: Ego-Blockade, Fremd-Identität, Strahlen aus Eitelkeit. Übung: bewusst ausatmen, dir Raum nehmen.',
+      'deep_text':
+          'Die Sonne zeigt, wofür du leuchten sollst. Dein Zeichen der Sonne verrät den Weg deines Herzens – nicht wer du oberflächlich bist, sondern wem du dich im Leben annäherst. Hier zündet dein Feuer.',
+      'shadow_text':
+          'Schatten: Ego-Blockade, Fremd-Identität, Strahlen aus Eitelkeit. Übung: bewusst ausatmen, dir Raum nehmen.',
       'sort_order': 1,
     },
     {
@@ -1490,8 +2540,10 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
       'emoji': '☽',
       'keywords': <String>['Gefühl', 'Nahrung', 'Heimat', 'Gedächtnis'],
       'short_text': 'Deine innere Welt. Was dich berührt, nährt, prägt.',
-      'deep_text': 'Der Mond spricht, was du fühlst, oft unbewusst. Sein Zeichen verrät, wie du Nähe empfängst und gibst, was deine Seele nährt, welche Kindheits-Muster in dir weiterwirken.',
-      'shadow_text': 'Schatten: Launen, Rückzug, emotionale Abhängigkeit. Übung: Gefühle benennen, bevor sie dich ergreifen.',
+      'deep_text':
+          'Der Mond spricht, was du fühlst, oft unbewusst. Sein Zeichen verrät, wie du Nähe empfängst und gibst, was deine Seele nährt, welche Kindheits-Muster in dir weiterwirken.',
+      'shadow_text':
+          'Schatten: Launen, Rückzug, emotionale Abhängigkeit. Übung: Gefühle benennen, bevor sie dich ergreifen.',
       'sort_order': 2,
     },
     {
@@ -1501,8 +2553,10 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
       'emoji': '☿',
       'keywords': <String>['Denken', 'Sprache', 'Lernen', 'Austausch'],
       'short_text': 'Dein Geist in Bewegung. Wie du denkst, sprichst, fragst.',
-      'deep_text': 'Merkur regiert das Wie deines Kommunizierens und Lernens. Sein Zeichen zeigt, ob du schnell/langsam, visuell/verbal, konkret/abstrakt denkst. Hier liegt dein Werkzeug zur Welt.',
-      'shadow_text': 'Schatten: Zynismus, Wort-Flucht, Besserwisserei. Übung: zuerst zuhören, dann antworten.',
+      'deep_text':
+          'Merkur regiert das Wie deines Kommunizierens und Lernens. Sein Zeichen zeigt, ob du schnell/langsam, visuell/verbal, konkret/abstrakt denkst. Hier liegt dein Werkzeug zur Welt.',
+      'shadow_text':
+          'Schatten: Zynismus, Wort-Flucht, Besserwisserei. Übung: zuerst zuhören, dann antworten.',
       'sort_order': 3,
     },
     {
@@ -1512,8 +2566,10 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
       'emoji': '♀',
       'keywords': <String>['Liebe', 'Schönheit', 'Wert', 'Anziehung'],
       'short_text': 'Was du liebst, wertschätzt, anziehst.',
-      'deep_text': 'Venus zeigt, was dir Freude macht und wer/was dich anzieht. Ihr Zeichen offenbart deine Beziehungs-Sprache – ob romantisch, praktisch, frei, treu. Auch: wie du Geld und Schönheit begegnest.',
-      'shadow_text': 'Schatten: Selbst-Verkauf, Eifersucht, Genuss-Sucht. Übung: alleine genießen lernen.',
+      'deep_text':
+          'Venus zeigt, was dir Freude macht und wer/was dich anzieht. Ihr Zeichen offenbart deine Beziehungs-Sprache – ob romantisch, praktisch, frei, treu. Auch: wie du Geld und Schönheit begegnest.',
+      'shadow_text':
+          'Schatten: Selbst-Verkauf, Eifersucht, Genuss-Sucht. Übung: alleine genießen lernen.',
       'sort_order': 4,
     },
     {
@@ -1523,8 +2579,10 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
       'emoji': '♂',
       'keywords': <String>['Wille', 'Aktion', 'Begehren', 'Konflikt'],
       'short_text': 'Deine Kraft, zu handeln. Dein Kampfgeist, dein Eros.',
-      'deep_text': 'Mars ist der Motor. Sein Zeichen verrät, wie du handelst, wie du Wut ausdrückst, was dich sexuell aufweckt. Er ist die Kraft, die Ideen in die Welt setzt.',
-      'shadow_text': 'Schatten: Aggression, Rastlosigkeit, sexueller Missbrauch von Energie. Übung: bewegen statt explodieren.',
+      'deep_text':
+          'Mars ist der Motor. Sein Zeichen verrät, wie du handelst, wie du Wut ausdrückst, was dich sexuell aufweckt. Er ist die Kraft, die Ideen in die Welt setzt.',
+      'shadow_text':
+          'Schatten: Aggression, Rastlosigkeit, sexueller Missbrauch von Energie. Übung: bewegen statt explodieren.',
       'sort_order': 5,
     },
     {
@@ -1534,8 +2592,10 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
       'emoji': '♃',
       'keywords': <String>['Weite', 'Sinn', 'Wachstum', 'Glaube'],
       'short_text': 'Dein Horizont. Wo du wächst und vertraust.',
-      'deep_text': 'Jupiter erweitert. Sein Zeichen zeigt, wo du Glück ziehst, was du studieren willst, welche Philosophie dich trägt. Er bringt Überfluss – wenn du Raum lässt.',
-      'shadow_text': 'Schatten: Übertreibung, Dogma, Maßlosigkeit. Übung: "genug" als Mantra.',
+      'deep_text':
+          'Jupiter erweitert. Sein Zeichen zeigt, wo du Glück ziehst, was du studieren willst, welche Philosophie dich trägt. Er bringt Überfluss – wenn du Raum lässt.',
+      'shadow_text':
+          'Schatten: Übertreibung, Dogma, Maßlosigkeit. Übung: "genug" als Mantra.',
       'sort_order': 6,
     },
     {
@@ -1545,8 +2605,10 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
       'emoji': '♄',
       'keywords': <String>['Struktur', 'Grenze', 'Verantwortung', 'Zeit'],
       'short_text': 'Deine Schule. Was dich reift, bis du Meister wirst.',
-      'deep_text': 'Saturn ist der Lehrer. Sein Zeichen offenbart, wo du dich zusammenreißt, wo du Struktur brauchst, wo Früchte erst nach Disziplin reifen. Sein Transit nach 28/29 Jahren (Saturn-Return) krönt dein Erwachsenwerden.',
-      'shadow_text': 'Schatten: Angst, Härte, Depression. Übung: Grenze heilig halten, aber nicht erstarren.',
+      'deep_text':
+          'Saturn ist der Lehrer. Sein Zeichen offenbart, wo du dich zusammenreißt, wo du Struktur brauchst, wo Früchte erst nach Disziplin reifen. Sein Transit nach 28/29 Jahren (Saturn-Return) krönt dein Erwachsenwerden.',
+      'shadow_text':
+          'Schatten: Angst, Härte, Depression. Übung: Grenze heilig halten, aber nicht erstarren.',
       'sort_order': 7,
     },
     {
@@ -1556,8 +2618,10 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
       'emoji': '♅',
       'keywords': <String>['Freiheit', 'Revolution', 'Blitz', 'Anders'],
       'short_text': 'Dein Durchbruch. Wo du anders bist, wo du erschütterst.',
-      'deep_text': 'Uranus bringt das Unerwartete. Sein Zeichen zeigt, wo du originell, rebellisch, genial bist. Er befreit dich aus eingefahrenen Spurrillen – oft schmerzhaft.',
-      'shadow_text': 'Schatten: Chaos, Abbrüche, Entfremdung. Übung: Wandel gestalten, statt ihm zu unterliegen.',
+      'deep_text':
+          'Uranus bringt das Unerwartete. Sein Zeichen zeigt, wo du originell, rebellisch, genial bist. Er befreit dich aus eingefahrenen Spurrillen – oft schmerzhaft.',
+      'shadow_text':
+          'Schatten: Chaos, Abbrüche, Entfremdung. Übung: Wandel gestalten, statt ihm zu unterliegen.',
       'sort_order': 8,
     },
     {
@@ -1567,8 +2631,10 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
       'emoji': '♆',
       'keywords': <String>['Traum', 'Auflösung', 'Mitgefühl', 'Mystik'],
       'short_text': 'Dein Nebel. Wo du dich auflöst, träumst, heilst.',
-      'deep_text': 'Neptun ist der Ozean. Sein Zeichen zeigt, wo du Grenzen auflösen kannst, wo Kunst/Spiritualität/Hingabe wirken. Hier kommt das Unsagbare ins Sein.',
-      'shadow_text': 'Schatten: Selbsttäuschung, Flucht, Sucht. Übung: realen Schritt machen, bevor du dich verlierst.',
+      'deep_text':
+          'Neptun ist der Ozean. Sein Zeichen zeigt, wo du Grenzen auflösen kannst, wo Kunst/Spiritualität/Hingabe wirken. Hier kommt das Unsagbare ins Sein.',
+      'shadow_text':
+          'Schatten: Selbsttäuschung, Flucht, Sucht. Übung: realen Schritt machen, bevor du dich verlierst.',
       'sort_order': 9,
     },
     {
@@ -1577,9 +2643,12 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
       'title': 'Pluto',
       'emoji': '♇',
       'keywords': <String>['Wandlung', 'Macht', 'Tiefe', 'Geburt'],
-      'short_text': 'Deine Unterwelt. Wo alles Alte stirbt, damit Neues werden kann.',
-      'deep_text': 'Pluto regiert das radikal Unabänderliche: Tod, Macht, Sexualität, Wiedergeburt. Sein Zeichen zeigt, wo in dir ein Vulkan schlummert – und wo du ihn nicht länger verleugnen sollst.',
-      'shadow_text': 'Schatten: Manipulation, Rache, Selbst-Zerstörung. Übung: zulassen, dass etwas stirbt.',
+      'short_text':
+          'Deine Unterwelt. Wo alles Alte stirbt, damit Neues werden kann.',
+      'deep_text':
+          'Pluto regiert das radikal Unabänderliche: Tod, Macht, Sexualität, Wiedergeburt. Sein Zeichen zeigt, wo in dir ein Vulkan schlummert – und wo du ihn nicht länger verleugnen sollst.',
+      'shadow_text':
+          'Schatten: Manipulation, Rache, Selbst-Zerstörung. Übung: zulassen, dass etwas stirbt.',
       'sort_order': 10,
     },
   ],
@@ -1591,8 +2660,10 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
       'emoji': '🔥',
       'keywords': <String>['Initiator', 'Impuls', 'Autonomie', 'Freiheit'],
       'short_text': 'Ca. 9 % der Menschheit. Du startest, ohne zu fragen.',
-      'deep_text': 'Manifestoren sind die einzigen, die aus eigener Kraft initiieren können. Ihre Aura stößt an, schockt manchmal. Strategie: informieren, bevor du handelst. Dann fließt, was sonst Widerstand weckt.',
-      'shadow_text': 'Schatten: Wut, wenn andere dich stoppen. Übung: vorab kurz informieren, nicht um Erlaubnis zu fragen, sondern um Raum zu schaffen.',
+      'deep_text':
+          'Manifestoren sind die einzigen, die aus eigener Kraft initiieren können. Ihre Aura stößt an, schockt manchmal. Strategie: informieren, bevor du handelst. Dann fließt, was sonst Widerstand weckt.',
+      'shadow_text':
+          'Schatten: Wut, wenn andere dich stoppen. Übung: vorab kurz informieren, nicht um Erlaubnis zu fragen, sondern um Raum zu schaffen.',
       'sort_order': 1,
     },
     {
@@ -1600,10 +2671,17 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
       'key': 'generator',
       'title': 'Generator',
       'emoji': '⚙️',
-      'keywords': <String>['Sakral', 'Antwort', 'Lebensenergie', 'Meisterschaft'],
+      'keywords': <String>[
+        'Sakral',
+        'Antwort',
+        'Lebensenergie',
+        'Meisterschaft'
+      ],
       'short_text': 'Ca. 37 % der Menschheit. Du bist die motorische Kraft.',
-      'deep_text': 'Generatoren haben ein definiertes Sakral-Zentrum – die Quelle nachhaltiger Energie. Sie sind nicht zum Initiieren gemacht, sondern zum Antworten. Dein "Uh-huh / Un-uh" zeigt den Weg.',
-      'shadow_text': 'Schatten: Frust, wenn du auf Dinge einsteigst, die nicht "anklopfen". Übung: abwarten, bis etwas dich ruft.',
+      'deep_text':
+          'Generatoren haben ein definiertes Sakral-Zentrum – die Quelle nachhaltiger Energie. Sie sind nicht zum Initiieren gemacht, sondern zum Antworten. Dein "Uh-huh / Un-uh" zeigt den Weg.',
+      'shadow_text':
+          'Schatten: Frust, wenn du auf Dinge einsteigst, die nicht "anklopfen". Übung: abwarten, bis etwas dich ruft.',
       'sort_order': 2,
     },
     {
@@ -1611,10 +2689,17 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
       'key': 'manifesting_generator',
       'title': 'Manifesting Generator',
       'emoji': '🌀',
-      'keywords': <String>['Multi-passionate', 'Schnell', 'Antwort & Initiieren', 'Sprungkraft'],
+      'keywords': <String>[
+        'Multi-passionate',
+        'Schnell',
+        'Antwort & Initiieren',
+        'Sprungkraft'
+      ],
       'short_text': 'Ca. 33 %. Hybrid aus Generator + Manifestor.',
-      'deep_text': 'Du hast die Lebensenergie des Generators und die initiierende Kraft des Manifestors. Du springst zwischen Themen, findest Abkürzungen. Strategie: antworten + informieren.',
-      'shadow_text': 'Schatten: Frust + Wut zugleich, wenn du überspringst oder ignorierst, was klopft. Übung: Sprünge bewusst ankündigen.',
+      'deep_text':
+          'Du hast die Lebensenergie des Generators und die initiierende Kraft des Manifestors. Du springst zwischen Themen, findest Abkürzungen. Strategie: antworten + informieren.',
+      'shadow_text':
+          'Schatten: Frust + Wut zugleich, wenn du überspringst oder ignorierst, was klopft. Übung: Sprünge bewusst ankündigen.',
       'sort_order': 3,
     },
     {
@@ -1624,8 +2709,10 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
       'emoji': '👁️',
       'keywords': <String>['Weisheit', 'Einladung', 'Anerkennung', 'System'],
       'short_text': 'Ca. 20 %. Du führst durch Einsicht, nicht durch Tun.',
-      'deep_text': 'Projektoren haben kein definiertes Sakral. Ihre Aura durchdringt das System des anderen. Sie sind die Berater des neuen Zeitalters. Strategie: auf Einladung warten – nicht für alles, aber für die großen Dinge.',
-      'shadow_text': 'Schatten: Bitterkeit, wenn du nicht anerkannt wirst. Übung: Selbst-Anerkennung & Ruhe zulassen.',
+      'deep_text':
+          'Projektoren haben kein definiertes Sakral. Ihre Aura durchdringt das System des anderen. Sie sind die Berater des neuen Zeitalters. Strategie: auf Einladung warten – nicht für alles, aber für die großen Dinge.',
+      'shadow_text':
+          'Schatten: Bitterkeit, wenn du nicht anerkannt wirst. Übung: Selbst-Anerkennung & Ruhe zulassen.',
       'sort_order': 4,
     },
     {
@@ -1635,8 +2722,10 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
       'emoji': '🌕',
       'keywords': <String>['Spiegel', 'Mond', 'Gemeinschaft', 'Zeit'],
       'short_text': 'Ca. 1 %. Du bist der Spiegel der Gesellschaft.',
-      'deep_text': 'Reflektoren haben kein definiertes Zentrum. Ihre Aura ist offen, nimmt alles wahr. Sie brauchen einen vollen Mondzyklus (28 Tage), bevor wichtige Entscheidungen klar werden. Strategie: warten, atmen, Umgebung wählen.',
-      'shadow_text': 'Schatten: Enttäuschung, wenn du die Gemeinschaft spiegelst, in der du nicht gesund bist. Übung: Umgebung bewusst wählen.',
+      'deep_text':
+          'Reflektoren haben kein definiertes Zentrum. Ihre Aura ist offen, nimmt alles wahr. Sie brauchen einen vollen Mondzyklus (28 Tage), bevor wichtige Entscheidungen klar werden. Strategie: warten, atmen, Umgebung wählen.',
+      'shadow_text':
+          'Schatten: Enttäuschung, wenn du die Gemeinschaft spiegelst, in der du nicht gesund bist. Übung: Umgebung bewusst wählen.',
       'sort_order': 5,
     },
     {
@@ -1645,9 +2734,12 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
       'title': 'Emotionale Autorität',
       'emoji': '🌊',
       'keywords': <String>['Welle', 'Klarheit', 'Warten', 'Stimmung'],
-      'short_text': 'Warte die emotionale Welle ab. Keine Wahrheit in der Höhe oder Tiefe.',
-      'deep_text': 'Mit definiertem Solarplexus brauchst du Zeit. Deine Klarheit kommt nicht im Moment, sondern über Stunden oder Tage – wenn du Freude, Zweifel, Ruhe gleichermaßen durchlaufen hast.',
-      'shadow_text': 'Schatten: Impulsive Zusagen, die du später bereust. Übung: "Schlaf eine Nacht drüber."',
+      'short_text':
+          'Warte die emotionale Welle ab. Keine Wahrheit in der Höhe oder Tiefe.',
+      'deep_text':
+          'Mit definiertem Solarplexus brauchst du Zeit. Deine Klarheit kommt nicht im Moment, sondern über Stunden oder Tage – wenn du Freude, Zweifel, Ruhe gleichermaßen durchlaufen hast.',
+      'shadow_text':
+          'Schatten: Impulsive Zusagen, die du später bereust. Übung: "Schlaf eine Nacht drüber."',
       'sort_order': 1,
     },
     {
@@ -1657,8 +2749,10 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
       'emoji': '🔊',
       'keywords': <String>['Bauch', 'Ja-Nein', 'Sofort', 'Körperlich'],
       'short_text': 'Dein Bauch weiß: "Uh-huh" (ja) oder "Un-uh" (nein).',
-      'deep_text': 'Generatoren ohne definierten Solarplexus entscheiden aus dem Sakral. Die Antwort kommt als Geräusch oder Körpergefühl im Moment der Frage. Vertraue, es braucht keine Analyse.',
-      'shadow_text': 'Schatten: Kopf-Stimme übertönt das Bauch-Gefühl. Übung: Fragen so stellen, dass "Ja/Nein" reicht.',
+      'deep_text':
+          'Generatoren ohne definierten Solarplexus entscheiden aus dem Sakral. Die Antwort kommt als Geräusch oder Körpergefühl im Moment der Frage. Vertraue, es braucht keine Analyse.',
+      'shadow_text':
+          'Schatten: Kopf-Stimme übertönt das Bauch-Gefühl. Übung: Fragen so stellen, dass "Ja/Nein" reicht.',
       'sort_order': 2,
     },
     {
@@ -1668,8 +2762,10 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
       'emoji': '🦴',
       'keywords': <String>['Intuition', 'Jetzt', 'Flüsternd', 'Überleben'],
       'short_text': 'Eine leise, blitzartige Stimme im Moment. Einmal.',
-      'deep_text': 'Die Milz spricht spontan und leise. Sie wiederholt sich nicht. Wer diese Autorität hat, muss lernen, ihrem ersten Impuls zu vertrauen – sie ist das älteste Überlebens-Organ im Körper.',
-      'shadow_text': 'Schatten: Die Stimme ignorieren, dann zu spät bemerken. Übung: den ersten Impuls notieren.',
+      'deep_text':
+          'Die Milz spricht spontan und leise. Sie wiederholt sich nicht. Wer diese Autorität hat, muss lernen, ihrem ersten Impuls zu vertrauen – sie ist das älteste Überlebens-Organ im Körper.',
+      'shadow_text':
+          'Schatten: Die Stimme ignorieren, dann zu spät bemerken. Übung: den ersten Impuls notieren.',
       'sort_order': 3,
     },
     {
@@ -1679,8 +2775,10 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
       'emoji': '❤️‍🔥',
       'keywords': <String>['Willen', 'Versprechen', 'Ich-will', 'Ressource'],
       'short_text': 'Was du willst. Was du versprichst, das hältst du.',
-      'deep_text': 'Sehr selten. Der Wille des Herzens entscheidet. Diese Autorität folgt dem "Ich will" – authentisch, wenn es zu den eigenen Ressourcen passt. Das Versprechen ist heilig.',
-      'shadow_text': 'Schatten: Überversprechen aus Ego. Übung: erst fühlen: habe ich wirklich Kraft dafür?',
+      'deep_text':
+          'Sehr selten. Der Wille des Herzens entscheidet. Diese Autorität folgt dem "Ich will" – authentisch, wenn es zu den eigenen Ressourcen passt. Das Versprechen ist heilig.',
+      'shadow_text':
+          'Schatten: Überversprechen aus Ego. Übung: erst fühlen: habe ich wirklich Kraft dafür?',
       'sort_order': 4,
     },
     {
@@ -1690,8 +2788,10 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
       'emoji': '🎙️',
       'keywords': <String>['Sprache', 'Laut denken', 'Kehle', 'Identität'],
       'short_text': 'Sprich es aus – und höre, was du sagst.',
-      'deep_text': 'Projektoren mit definierter Kehle + G-Zentrum. Deine Wahrheit wird hörbar, wenn du sie aussprichst. Du brauchst Zuhörer – nicht für Rat, sondern als Resonanzraum.',
-      'shadow_text': 'Schatten: Schweigen im entscheidenden Moment. Übung: vertrauenswürdigen Kreis finden.',
+      'deep_text':
+          'Projektoren mit definierter Kehle + G-Zentrum. Deine Wahrheit wird hörbar, wenn du sie aussprichst. Du brauchst Zuhörer – nicht für Rat, sondern als Resonanzraum.',
+      'shadow_text':
+          'Schatten: Schweigen im entscheidenden Moment. Übung: vertrauenswürdigen Kreis finden.',
       'sort_order': 5,
     },
     {
@@ -1701,8 +2801,10 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
       'emoji': '🌙',
       'keywords': <String>['28 Tage', 'Transit', 'Klarheit', 'Zyklus'],
       'short_text': 'Eine volle Mond-Runde – dann weißt du.',
-      'deep_text': 'Nur Reflektoren. Eine Entscheidung braucht 28 Tage, in denen sich der Mond durch alle 64 Tore bewegt. Erst dann hast du jede Facette gespürt.',
-      'shadow_text': 'Schatten: Unter Druck zu schnell "ja" sagen. Übung: Zeit als Geschenk einfordern.',
+      'deep_text':
+          'Nur Reflektoren. Eine Entscheidung braucht 28 Tage, in denen sich der Mond durch alle 64 Tore bewegt. Erst dann hast du jede Facette gespürt.',
+      'shadow_text':
+          'Schatten: Unter Druck zu schnell "ja" sagen. Übung: Zeit als Geschenk einfordern.',
       'sort_order': 6,
     },
     {
@@ -1710,10 +2812,18 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
       'key': 'mental',
       'title': 'Mentale Autorität',
       'emoji': '🧠',
-      'keywords': <String>['Projektoren', 'Umgebung', 'Austausch', 'Klarheit durch Gespräch'],
-      'short_text': 'Kein Bauch-Kompass. Klarheit kommt durch Umgebung und Gespräch.',
-      'deep_text': 'Projektoren ohne definierte Motoren. Die Umgebung spiegelt, was stimmig ist. Du triffst Entscheidungen im Austausch mit vertrauten Menschen an stimmigen Orten.',
-      'shadow_text': 'Schatten: Allein in Enge kreisen. Übung: ins Freie, ins Gespräch.',
+      'keywords': <String>[
+        'Projektoren',
+        'Umgebung',
+        'Austausch',
+        'Klarheit durch Gespräch'
+      ],
+      'short_text':
+          'Kein Bauch-Kompass. Klarheit kommt durch Umgebung und Gespräch.',
+      'deep_text':
+          'Projektoren ohne definierte Motoren. Die Umgebung spiegelt, was stimmig ist. Du triffst Entscheidungen im Austausch mit vertrauten Menschen an stimmigen Orten.',
+      'shadow_text':
+          'Schatten: Allein in Enge kreisen. Übung: ins Freie, ins Gespräch.',
       'sort_order': 7,
     },
     {
@@ -1723,8 +2833,10 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
       'emoji': '📣',
       'keywords': <String>['Manifestor', 'Frieden', 'Vorankündigung'],
       'short_text': 'Sag es, bevor du handelst.',
-      'deep_text': 'Die Strategie des Manifestors. Informieren heißt nicht um Erlaubnis bitten – sondern die anderen aus dem Weg der eigenen Kraft nehmen.',
-      'shadow_text': 'Ohne Informieren entsteht Wut und Widerstand. Übung: „Ich werde jetzt X tun." ohne Rechtfertigung.',
+      'deep_text':
+          'Die Strategie des Manifestors. Informieren heißt nicht um Erlaubnis bitten – sondern die anderen aus dem Weg der eigenen Kraft nehmen.',
+      'shadow_text':
+          'Ohne Informieren entsteht Wut und Widerstand. Übung: „Ich werde jetzt X tun." ohne Rechtfertigung.',
       'sort_order': 1,
     },
     {
@@ -1734,8 +2846,10 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
       'emoji': '👂',
       'keywords': <String>['Generator', 'Sakral', 'Warten auf Anklopfen'],
       'short_text': 'Warte, bis das Leben anklopft.',
-      'deep_text': 'Generatoren und MGs. Die Welt fragt dich – dein Sakral antwortet. Initiieren ohne Frage führt zu Frust.',
-      'shadow_text': 'Schatten: immer selbst anfangen, dann wundern, wieso niemand mitmacht. Übung: sichtbar werden, aber warten.',
+      'deep_text':
+          'Generatoren und MGs. Die Welt fragt dich – dein Sakral antwortet. Initiieren ohne Frage führt zu Frust.',
+      'shadow_text':
+          'Schatten: immer selbst anfangen, dann wundern, wieso niemand mitmacht. Übung: sichtbar werden, aber warten.',
       'sort_order': 2,
     },
     {
@@ -1745,8 +2859,10 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
       'emoji': '✉️',
       'keywords': <String>['Projector', 'Erkannt werden', 'Große Dinge'],
       'short_text': 'Für die großen Themen: Karriere, Liebe, Heimat.',
-      'deep_text': 'Projektoren werden eingeladen, wenn sie gesehen und erkannt sind. Nicht für Alltagsdinge, sondern für das, was dein Leben prägt.',
-      'shadow_text': 'Schatten: sich aufdrängen. Übung: sichtbar sein, aber nicht drängen.',
+      'deep_text':
+          'Projektoren werden eingeladen, wenn sie gesehen und erkannt sind. Nicht für Alltagsdinge, sondern für das, was dein Leben prägt.',
+      'shadow_text':
+          'Schatten: sich aufdrängen. Übung: sichtbar sein, aber nicht drängen.',
       'sort_order': 3,
     },
     {
@@ -1756,8 +2872,10 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
       'emoji': '🌕',
       'keywords': <String>['Reflector', '28 Tage', 'Gemeinschaft'],
       'short_text': 'Gib jeder großen Entscheidung 28 Tage.',
-      'deep_text': 'Nur Reflektoren. Der Mond ist der beständige innere Impulsgeber. Deine Wahrheit zeigt sich über den Zyklus hinweg.',
-      'shadow_text': 'Schatten: Druck, jetzt zu entscheiden. Übung: Zeit einfordern.',
+      'deep_text':
+          'Nur Reflektoren. Der Mond ist der beständige innere Impulsgeber. Deine Wahrheit zeigt sich über den Zyklus hinweg.',
+      'shadow_text':
+          'Schatten: Druck, jetzt zu entscheiden. Übung: Zeit einfordern.',
       'sort_order': 4,
     },
     {
@@ -1767,8 +2885,10 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
       'emoji': '💡',
       'keywords': <String>['Inspiration', 'Frage', 'Druck'],
       'short_text': 'Inspirations-Druck. Woher kommen deine Fragen?',
-      'deep_text': 'Das Kopf-Zentrum ist Druck: es will wissen. Definiert = dein Denken hat einen konstanten Impuls. Offen = du nimmst Fragen anderer auf und verstärkst sie – gefährlich, wenn sie nicht deine sind.',
-      'shadow_text': 'Schatten offen: Gedanken-Karussell. Übung: "Ist diese Frage wirklich meine?"',
+      'deep_text':
+          'Das Kopf-Zentrum ist Druck: es will wissen. Definiert = dein Denken hat einen konstanten Impuls. Offen = du nimmst Fragen anderer auf und verstärkst sie – gefährlich, wenn sie nicht deine sind.',
+      'shadow_text':
+          'Schatten offen: Gedanken-Karussell. Übung: "Ist diese Frage wirklich meine?"',
       'sort_order': 1,
     },
     {
@@ -1778,8 +2898,10 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
       'emoji': '🔍',
       'keywords': <String>['Analyse', 'Konzept', 'Denken'],
       'short_text': 'Wie du verarbeitest, was du denkst.',
-      'deep_text': 'Die Ajna verarbeitet. Definiert = feste Art zu denken. Offen = Flexibilität, kann aber zu „Ich muss sicher sein" werden.',
-      'shadow_text': 'Schatten offen: Scheinsicherheit. Übung: nicht jedes Konzept gleich festnageln.',
+      'deep_text':
+          'Die Ajna verarbeitet. Definiert = feste Art zu denken. Offen = Flexibilität, kann aber zu „Ich muss sicher sein" werden.',
+      'shadow_text':
+          'Schatten offen: Scheinsicherheit. Übung: nicht jedes Konzept gleich festnageln.',
       'sort_order': 2,
     },
     {
@@ -1789,8 +2911,10 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
       'emoji': '🗣️',
       'keywords': <String>['Manifestation', 'Sprache', 'Handeln'],
       'short_text': 'Das Tor zur Welt. Wie du manifestierst.',
-      'deep_text': 'Die Kehle ist der Ort der Manifestation. Nur wenn ein Motor zur Kehle verbunden ist, kann jemand mit konstanter Kraft initiieren. Offen = Stimme klingt je nach Gegenüber anders.',
-      'shadow_text': 'Schatten offen: Sprechen, um aufzufallen. Übung: sprechen, wenn du angesprochen wirst.',
+      'deep_text':
+          'Die Kehle ist der Ort der Manifestation. Nur wenn ein Motor zur Kehle verbunden ist, kann jemand mit konstanter Kraft initiieren. Offen = Stimme klingt je nach Gegenüber anders.',
+      'shadow_text':
+          'Schatten offen: Sprechen, um aufzufallen. Übung: sprechen, wenn du angesprochen wirst.',
       'sort_order': 3,
     },
     {
@@ -1800,8 +2924,10 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
       'emoji': '🧭',
       'keywords': <String>['Identität', 'Liebe', 'Richtung'],
       'short_text': 'Magnetmonopol. Wer du bist, wohin du gehörst.',
-      'deep_text': 'Das G-Zentrum zieht magnetisch an, was zu deinem Leben gehört. Definiert = feste Identität und Richtung. Offen = Identität wechselt, geführt vom Ort und den Menschen.',
-      'shadow_text': 'Schatten offen: Identitätssuche. Übung: Orte wählen, statt sich selbst zu "finden".',
+      'deep_text':
+          'Das G-Zentrum zieht magnetisch an, was zu deinem Leben gehört. Definiert = feste Identität und Richtung. Offen = Identität wechselt, geführt vom Ort und den Menschen.',
+      'shadow_text':
+          'Schatten offen: Identitätssuche. Übung: Orte wählen, statt sich selbst zu "finden".',
       'sort_order': 4,
     },
     {
@@ -1811,8 +2937,10 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
       'emoji': '❤️',
       'keywords': <String>['Willen', 'Ressource', 'Versprechen'],
       'short_text': 'Wille, Ego, Materie, Versprechen.',
-      'deep_text': 'Das Herz ist ein Motor des Willens. Definiert = konstante Willenskraft, kann sich selbst etwas beweisen. Offen (die Mehrheit) = kein konstantes "Ich will", sich beweisen müssen ist Schatten.',
-      'shadow_text': 'Schatten offen: zu viel versprechen, um dazuzugehören. Übung: nichts beweisen müssen.',
+      'deep_text':
+          'Das Herz ist ein Motor des Willens. Definiert = konstante Willenskraft, kann sich selbst etwas beweisen. Offen (die Mehrheit) = kein konstantes "Ich will", sich beweisen müssen ist Schatten.',
+      'shadow_text':
+          'Schatten offen: zu viel versprechen, um dazuzugehören. Übung: nichts beweisen müssen.',
       'sort_order': 5,
     },
     {
@@ -1822,8 +2950,10 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
       'emoji': '⚙️',
       'keywords': <String>['Energie', 'Antwort', 'Sexualität', 'Lebenskraft'],
       'short_text': 'Motor des Lebens. Nur Generatoren haben ihn definiert.',
-      'deep_text': 'Das Sakral ist der stärkste Motor. Definiert = nachhaltige Lebensenergie, die durch Ja/Nein antwortet. Offen = kennt seine eigene Energie nicht; nimmt sie von anderen auf.',
-      'shadow_text': 'Schatten offen: bis zum Burnout arbeiten, weil man den eigenen Rhythmus nicht spürt. Übung: Körper als Lehrer.',
+      'deep_text':
+          'Das Sakral ist der stärkste Motor. Definiert = nachhaltige Lebensenergie, die durch Ja/Nein antwortet. Offen = kennt seine eigene Energie nicht; nimmt sie von anderen auf.',
+      'shadow_text':
+          'Schatten offen: bis zum Burnout arbeiten, weil man den eigenen Rhythmus nicht spürt. Übung: Körper als Lehrer.',
       'sort_order': 6,
     },
     {
@@ -1833,8 +2963,10 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
       'emoji': '🌊',
       'keywords': <String>['Emotion', 'Welle', 'Intimität'],
       'short_text': 'Gefühls-Motor. Welle von Hoch zu Tief.',
-      'deep_text': 'Der Solarplexus arbeitet in Wellen. Definiert = Klarheit braucht Zeit (emotionale Autorität). Offen = nimmt die Wellen anderer auf, verstärkt sie – gefährlich in Konflikten.',
-      'shadow_text': 'Schatten offen: Drama meiden um jeden Preis. Übung: Wahrheit sprechen, wenn die Welle der anderen nicht deine ist.',
+      'deep_text':
+          'Der Solarplexus arbeitet in Wellen. Definiert = Klarheit braucht Zeit (emotionale Autorität). Offen = nimmt die Wellen anderer auf, verstärkt sie – gefährlich in Konflikten.',
+      'shadow_text':
+          'Schatten offen: Drama meiden um jeden Preis. Übung: Wahrheit sprechen, wenn die Welle der anderen nicht deine ist.',
       'sort_order': 7,
     },
     {
@@ -1844,8 +2976,10 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
       'emoji': '🦴',
       'keywords': <String>['Intuition', 'Angst', 'Immunsystem', 'Jetzt'],
       'short_text': 'Leise Intuition. Immunsystem des Körpers und Geistes.',
-      'deep_text': 'Die Milz spricht flüsternd im Jetzt. Definiert = konstante Intuition, Wohlbefinden. Offen = chronische Angst, aber auch: die Gabe, Angst als Kompass zu lesen, was nicht stimmt.',
-      'shadow_text': 'Schatten offen: an Ungesundem festhalten, weil Loslassen Angst macht. Übung: das Flüstern ernst nehmen.',
+      'deep_text':
+          'Die Milz spricht flüsternd im Jetzt. Definiert = konstante Intuition, Wohlbefinden. Offen = chronische Angst, aber auch: die Gabe, Angst als Kompass zu lesen, was nicht stimmt.',
+      'shadow_text':
+          'Schatten offen: an Ungesundem festhalten, weil Loslassen Angst macht. Übung: das Flüstern ernst nehmen.',
       'sort_order': 8,
     },
     {
@@ -1855,8 +2989,10 @@ const Map<String, List<Map<String, dynamic>>> _tables = {
       'emoji': '🔥',
       'keywords': <String>['Adrenalin', 'Druck', 'Stress'],
       'short_text': 'Druck-Zentrum. Deadlines, Adrenalin, Antrieb.',
-      'deep_text': 'Die Wurzel ist Druck für Aktion. Definiert = konstanter Antrieb. Offen = ständig unter Druck, etwas schnell fertig zu bekommen – dabei gibt es nichts zu beenden.',
-      'shadow_text': 'Schatten offen: alles sofort, keine Ruhe. Übung: Druck fühlen, aber nicht ihm glauben.',
+      'deep_text':
+          'Die Wurzel ist Druck für Aktion. Definiert = konstanter Antrieb. Offen = ständig unter Druck, etwas schnell fertig zu bekommen – dabei gibt es nichts zu beenden.',
+      'shadow_text':
+          'Schatten offen: alles sofort, keine Ruhe. Übung: Druck fühlen, aber nicht ihm glauben.',
       'sort_order': 9,
     },
     {

@@ -683,7 +683,8 @@ class _PlanetaryTransitScreenState extends State<PlanetaryTransitScreen>
       date: _d(2030, 6, 1),
       type: 'Sonne (ringförmig)',
       name: 'Sahara-Ringförmige',
-      region: 'Algerien, Tunesien, Griechenland, Türkei, Russland, Nordchina, Japan',
+      region:
+          'Algerien, Tunesien, Griechenland, Türkei, Russland, Nordchina, Japan',
       meaning: 'Zwillinge · neue Lernfelder',
     ),
     _Eclipse(
