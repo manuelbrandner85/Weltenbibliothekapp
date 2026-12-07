@@ -305,8 +305,7 @@ class _CrossReferenceScreenState extends State<CrossReferenceScreen> {
         child: Text(
           r.failedSources > 0
               ? 'Keine Treffer. ${r.failedSources} von 12 Quellen sind gerade '
-                  'nicht erreichbar.
-Bitte später noch einmal suchen.'
+                  'nicht erreichbar.\nBitte später noch einmal suchen.'
               : 'Keine Treffer.',
           textAlign: TextAlign.center,
           style: const TextStyle(color: Colors.white60),
