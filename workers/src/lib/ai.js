@@ -6,6 +6,15 @@
 // Moderation etc. dieselbe robuste Pipeline teilen.
 // ══════════════════════════════════════════════════════════════════════════
 
+// Groq model of all chat calls. It thinks first, and those tokens count
+// towards the limit, so it gets some on top.
+export const GROQ_MODEL = 'openai/gpt-oss-120b';
+export const groqOptions = (maxTokens) => ({
+  model: GROQ_MODEL,
+  reasoning_effort: 'low',
+  ...(maxTokens && { max_tokens: maxTokens + 1000 }),
+});
+
 // Robuste JSON-Extraktion: schneidet das erste balancierte {} oder [] aus
 // einem KI-Text heraus (auch wenn Prosa/Markdown drumherum steht).
 export function extractJson(text) {
@@ -70,9 +79,7 @@ export async function _aiCall(env, systemMsg, userMsg, maxTokens, jsonMode) {
   // 1) Groq
   if (env.GROQ_API_KEY) {
     const out = await tryOpenAi('https://api.groq.com/openai/v1/chat/completions',
-      env.GROQ_API_KEY, 'openai/gpt-oss-120b', {},
-      // The model thinks first; those tokens count too.
-      { reasoning_effort: 'low', max_tokens: maxTokens + 1000 });
+      env.GROQ_API_KEY, GROQ_MODEL, {}, groqOptions(maxTokens));
     if (out) return out;
   }
   // 2) Gemini 2.0 Flash

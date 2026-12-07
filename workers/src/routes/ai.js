@@ -1,4 +1,4 @@
-import { aiText, runWorkersAiVision } from '../lib/ai.js';
+import { groqOptions, aiText, runWorkersAiVision } from '../lib/ai.js';
 import { NO_MATCH } from '../lib/dispatch.js';
 import { errorResponse, jsonResponse } from '../lib/http.js';
 import { fetchSource, parseFeed, parseTagesschau, USER_AGENT } from '../lib/research.js';
@@ -468,20 +468,19 @@ export async function handleAiRoutes(request, env, ctx, url, path, method) {
                 'Content-Type': 'application/json',
               },
               body: JSON.stringify({
-                model: 'llama-3.3-70b-versatile',
+                ...groqOptions(1500),
                 messages: [
                   { role: 'system', content: systemMsg },
                   { role: 'user', content: numbered },
                 ],
                 temperature: 0.3,
-                max_tokens: 1500,
               }),
               signal: AbortSignal.timeout(20000),
             });
             if (r.ok) {
               const data = await r.json();
               const text = data?.choices?.[0]?.message?.content || '';
-              if (text) return jsonResponse({ translated: parseNumbered(text), model: 'groq-llama-3.3-70b' });
+              if (text) return jsonResponse({ translated: parseNumbered(text), model: 'groq-gpt-oss-120b' });
             }
           } catch (_) { /* fall through */ }
         }

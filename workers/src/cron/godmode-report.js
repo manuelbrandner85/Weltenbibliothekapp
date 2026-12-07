@@ -1,3 +1,4 @@
+import { GROQ_MODEL, groqOptions } from '../lib/ai.js';
 import { notifyAdmins } from '../lib/admin-helpers.js';
 
 
@@ -27,6 +28,7 @@ export async function runGodmodeWeeklyReport(env, pushAuth) {
             { role: 'user', content: 'Die 3 wichtigsten Massnahmen diese Woche.' },
           ],
           max_tokens: 400, temperature: 0.7,
+          ...(model === GROQ_MODEL && groqOptions(400)),
         }),
       });
       if (r.ok) {
@@ -38,7 +40,7 @@ export async function runGodmodeWeeklyReport(env, pushAuth) {
   };
   if (env.GROQ_API_KEY) {
     text = await ask('https://api.groq.com/openai/v1/chat/completions',
-      env.GROQ_API_KEY, 'llama-3.3-70b-versatile');
+      env.GROQ_API_KEY, GROQ_MODEL);
   }
   if (!text && env.OPENROUTER_API_KEY) {
     text = await ask('https://openrouter.ai/api/v1/chat/completions',

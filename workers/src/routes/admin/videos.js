@@ -1,5 +1,5 @@
 import { logAudit } from '../../lib/admin-helpers.js';
-import { aiJson } from '../../lib/ai.js';
+import { groqOptions, aiJson } from '../../lib/ai.js';
 import { NO_MATCH } from '../../lib/dispatch.js';
 import { SUPABASE_URL, errorResponse, jsonResponse } from '../../lib/http.js';
 import { WORKSHOP_BRANCHES, normWorld } from '../../lib/workshop.js';
@@ -194,12 +194,11 @@ export async function handleAdminVideos(request, env, ctx, url, path, method, ca
                   'Content-Type': 'application/json',
                 },
                 body: JSON.stringify({
-                  model: 'llama-3.3-70b-versatile',
+                  ...groqOptions(120),
                   messages: [
                     { role: 'system', content: systemPrompt },
                     { role: 'user', content: `Video: "${text}"` },
                   ],
-                  max_tokens: 120,
                   temperature: 0.2,
                 }),
               }

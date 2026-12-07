@@ -1,4 +1,4 @@
-import { runWorkersAiVision } from '../../lib/ai.js';
+import { GROQ_MODEL, groqOptions, runWorkersAiVision } from '../../lib/ai.js';
 import { NO_MATCH } from '../../lib/dispatch.js';
 import { SUPABASE_URL, errorResponse, jsonResponse } from '../../lib/http.js';
 
@@ -378,6 +378,7 @@ export async function handleAdminGodmode(request, env, ctx, url, path, method, c
                     model,
                     messages: [{ role: 'system', content: sysPrompt }, { role: 'user', content: userMsg }],
                     max_tokens: 1500, temperature: 0.9,
+                    ...(model === GROQ_MODEL && groqOptions(1500)),
                   }),
                 });
                 if (!r.ok) return null;
@@ -385,7 +386,7 @@ export async function handleAdminGodmode(request, env, ctx, url, path, method, c
                 return parseAi(d?.choices?.[0]?.message?.content);
               } catch (_) { return null; }
             };
-            if (name === 'groq' && env.GROQ_API_KEY) return oai('https://api.groq.com/openai/v1/chat/completions', env.GROQ_API_KEY, 'llama-3.3-70b-versatile');
+            if (name === 'groq' && env.GROQ_API_KEY) return oai('https://api.groq.com/openai/v1/chat/completions', env.GROQ_API_KEY, GROQ_MODEL);
             if (name === 'cerebras' && env.CEREBRAS_API_KEY) return oai('https://api.cerebras.ai/v1/chat/completions', env.CEREBRAS_API_KEY, 'llama-3.3-70b');
             if (name === 'openrouter' && env.OPENROUTER_API_KEY) return oai('https://openrouter.ai/api/v1/chat/completions', env.OPENROUTER_API_KEY, 'meta-llama/llama-3.3-70b-instruct');
             // Mistral bewusst deaktiviert -- wird nie aufgerufen.
@@ -414,9 +415,9 @@ export async function handleAdminGodmode(request, env, ctx, url, path, method, c
                     method: 'POST',
                     headers: { Authorization: `Bearer ${env.GROQ_API_KEY}`, 'Content-Type': 'application/json' },
                     body: JSON.stringify({
-                      model: 'llama-3.3-70b-versatile',
+                      ...groqOptions(1500),
                       messages: [{ role: 'system', content: judgeSys }, { role: 'user', content: judgeUser }],
-                      max_tokens: 1500, temperature: 0.3,
+                      temperature: 0.3,
                     }),
                   });
                   if (r.ok) {
@@ -449,9 +450,9 @@ export async function handleAdminGodmode(request, env, ctx, url, path, method, c
                 method: 'POST',
                 headers: { Authorization: `Bearer ${env.GROQ_API_KEY}`, 'Content-Type': 'application/json' },
                 body: JSON.stringify({
-                  model: 'llama-3.3-70b-versatile',
+                  ...groqOptions(1500),
                   messages: [{ role: 'system', content: sysPrompt }, { role: 'user', content: userMsg }],
-                  max_tokens: 1500, temperature: 0.9,
+                  temperature: 0.9,
                 }),
               });
               if (r.ok) {
@@ -698,9 +699,9 @@ export async function handleAdminGodmode(request, env, ctx, url, path, method, c
                 method: 'POST',
                 headers: { Authorization: `Bearer ${env.GROQ_API_KEY}`, 'Content-Type': 'application/json' },
                 body: JSON.stringify({
-                  model: 'llama-3.3-70b-versatile',
+                  ...groqOptions(800),
                   messages: [{ role: 'system', content: planSys }, { role: 'user', content: planUser }],
-                  max_tokens: 800, temperature: 0.4,
+                  temperature: 0.4,
                 }),
               });
               if (r.ok) {
@@ -840,9 +841,9 @@ export async function handleAdminGodmode(request, env, ctx, url, path, method, c
                   method: 'POST',
                   headers: { Authorization: `Bearer ${env.GROQ_API_KEY}`, 'Content-Type': 'application/json' },
                   body: JSON.stringify({
-                    model: 'llama-3.3-70b-versatile',
+                    ...groqOptions(700),
                     messages: [{ role: 'system', content: chatSys }, ...chatMessages],
-                    max_tokens: 700, temperature: 0.5,
+                    temperature: 0.5,
                   }),
                 });
                 if (r.ok) {
@@ -1120,6 +1121,7 @@ export async function handleAdminGodmode(request, env, ctx, url, path, method, c
                 body: JSON.stringify({
                   model, messages: [{ role: 'user', content: rp }],
                   max_tokens: 1000, temperature: 0.3,
+                  ...(model === GROQ_MODEL && groqOptions(1000)),
                 }),
               });
               if (!rr.ok) return null;
@@ -1127,7 +1129,7 @@ export async function handleAdminGodmode(request, env, ctx, url, path, method, c
               return d?.choices?.[0]?.message?.content || null;
             } catch (_) { return null; }
           };
-          let text = await oaiRoad('https://api.groq.com/openai/v1/chat/completions', env.GROQ_API_KEY, 'llama-3.3-70b-versatile');
+          let text = await oaiRoad('https://api.groq.com/openai/v1/chat/completions', env.GROQ_API_KEY, GROQ_MODEL);
           if (!text) text = await oaiRoad('https://api.cerebras.ai/v1/chat/completions', env.CEREBRAS_API_KEY, 'llama-3.3-70b');
           if (!text) text = await oaiRoad('https://openrouter.ai/api/v1/chat/completions', env.OPENROUTER_API_KEY, 'meta-llama/llama-3.3-70b-instruct');
           if (!text && env.AI) {
@@ -1296,6 +1298,7 @@ export async function handleAdminGodmode(request, env, ctx, url, path, method, c
                 body: JSON.stringify({
                   model, messages: [{ role: 'user', content: dp }],
                   max_tokens: 1200, temperature: 0.3,
+                  ...(model === GROQ_MODEL && groqOptions(1200)),
                 }),
               });
               if (!r.ok) return null;
@@ -1303,7 +1306,7 @@ export async function handleAdminGodmode(request, env, ctx, url, path, method, c
               return d?.choices?.[0]?.message?.content || null;
             } catch (_) { return null; }
           };
-          let raw = await oaiDec('https://api.groq.com/openai/v1/chat/completions', env.GROQ_API_KEY, 'llama-3.3-70b-versatile');
+          let raw = await oaiDec('https://api.groq.com/openai/v1/chat/completions', env.GROQ_API_KEY, GROQ_MODEL);
           if (!raw) raw = await oaiDec('https://api.cerebras.ai/v1/chat/completions', env.CEREBRAS_API_KEY, 'llama-3.3-70b');
           if (!raw) raw = await oaiDec('https://openrouter.ai/api/v1/chat/completions', env.OPENROUTER_API_KEY, 'meta-llama/llama-3.3-70b-instruct');
           if (!raw && env.AI) {
@@ -1439,6 +1442,7 @@ export async function handleAdminGodmode(request, env, ctx, url, path, method, c
                     model,
                     messages: [{ role: 'user', content: implPrompt }],
                     max_tokens: 800, temperature: 0.2,
+                    ...(model === GROQ_MODEL && groqOptions(800)),
                   }),
                 });
                 if (!r.ok) return null;
@@ -1448,7 +1452,7 @@ export async function handleAdminGodmode(request, env, ctx, url, path, method, c
             };
 
             const attempts = [
-              () => oaiEnrich('https://api.groq.com/openai/v1/chat/completions', env.GROQ_API_KEY, 'llama-3.3-70b-versatile'),
+              () => oaiEnrich('https://api.groq.com/openai/v1/chat/completions', env.GROQ_API_KEY, GROQ_MODEL),
               () => oaiEnrich('https://api.cerebras.ai/v1/chat/completions', env.CEREBRAS_API_KEY, 'llama-3.3-70b'),
               () => oaiEnrich('https://openrouter.ai/api/v1/chat/completions', env.OPENROUTER_API_KEY, 'meta-llama/llama-3.3-70b-instruct'),
               async () => {

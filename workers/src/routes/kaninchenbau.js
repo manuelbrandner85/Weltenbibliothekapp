@@ -1,4 +1,4 @@
-import { aiJson, aiText } from '../lib/ai.js';
+import { groqOptions, aiJson, aiText } from '../lib/ai.js';
 import { NO_MATCH } from '../lib/dispatch.js';
 import { errorResponse, jsonResponse } from '../lib/http.js';
 import { fetchSource, getEnglishTopic, normalizeTopicForSearch, stripHtml } from '../lib/research.js';
@@ -280,9 +280,8 @@ Erfinde nichts. Falls keine konkreten Behauptungen bekannt sind, antworte mit []
             method: 'POST',
             headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${env.GROQ_API_KEY}` },
             body: JSON.stringify({
-              model: 'llama-3.3-70b-versatile',
+              ...groqOptions(800),
               messages: [{ role: 'user', content: prompt }],
-              max_tokens: 800,
               temperature: 0.2,
             }),
             signal: AbortSignal.timeout(20000),

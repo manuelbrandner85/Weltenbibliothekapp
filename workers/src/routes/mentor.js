@@ -1,3 +1,4 @@
+import { groqOptions } from '../lib/ai.js';
 import { NO_MATCH } from '../lib/dispatch.js';
 import { errorResponse, jsonResponse } from '../lib/http.js';
 
@@ -151,7 +152,7 @@ Empfehle immer weiterführende Quellen und Bücher.`,
           { role: 'user', content: message },
         ];
 
-        // PRIMÄR: Groq API (Llama 3.3 70B, ~700 tok/s)
+        // PRIMÄR: Groq API
         let modelUsed = '';
         let reply = '';
 
@@ -164,16 +165,15 @@ Empfehle immer weiterführende Quellen und Bücher.`,
                 'Content-Type': 'application/json',
               },
               body: JSON.stringify({
-                model: 'llama-3.3-70b-versatile',
+                ...groqOptions(1024),
                 messages,
-                max_tokens: 1024,
                 temperature: 0.7,
               }),
             });
             if (groqRes.ok) {
               const data = await groqRes.json();
               reply = data?.choices?.[0]?.message?.content || '';
-              modelUsed = 'groq-llama-3.3-70b';
+              modelUsed = 'groq-gpt-oss-120b';
             }
           } catch (_) { /* Fallback unten */ }
         }
@@ -293,9 +293,9 @@ Antworte in exakt diesem JSON-Format:
                 method: 'POST',
                 headers: { 'Authorization': `Bearer ${env.GROQ_API_KEY}`, 'Content-Type': 'application/json' },
                 body: JSON.stringify({
-                  model: 'llama-3.3-70b-versatile',
+                  ...groqOptions(800),
                   messages: [{ role: 'user', content: fcPrompt }],
-                  max_tokens: 800, temperature: 0.3,
+                  temperature: 0.3,
                 }),
               });
               if (r.ok) {
@@ -442,15 +442,15 @@ Antworte in exakt diesem JSON-Format:
               method: 'POST',
               headers: { 'Authorization': `Bearer ${env.GROQ_API_KEY}`, 'Content-Type': 'application/json' },
               body: JSON.stringify({
-                model: 'llama-3.3-70b-versatile',
+                ...groqOptions(2048),
                 messages: [{ role: 'user', content: investigatePrompt }],
-                max_tokens: 2048, temperature: 0.5,
+                temperature: 0.5,
               }),
             });
             if (r.ok) {
               const data = await r.json();
               aiReply = data?.choices?.[0]?.message?.content || '';
-              modelUsed = 'groq-llama-3.3-70b';
+              modelUsed = 'groq-gpt-oss-120b';
             }
           } catch (_) {}
         }

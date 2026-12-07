@@ -1,3 +1,4 @@
+import { groqOptions } from '../lib/ai.js';
 import { NO_MATCH } from '../lib/dispatch.js';
 import { errorResponse, jsonResponse } from '../lib/http.js';
 import { USER_AGENT } from '../lib/research.js';
@@ -344,12 +345,11 @@ export async function handleOsintToolRoutes(request, env, ctx, url, path, method
               'Content-Type': 'application/json',
             },
             body: JSON.stringify({
-              model: 'llama-3.3-70b-versatile',
+              ...groqOptions(300),
               messages: [{
                 role: 'user',
                 content: `Analysiere ob dieser Text von einer KI oder einem Menschen geschrieben wurde. Antworte NUR mit valide JSON (kein Markdown), folgendes Format: {"score": <0-100>, "indicators": ["<Merkmal1>", "<Merkmal2>"], "verdict": "<Human-verfasst|KI-generiert|Unklar>"}. Score 0=Mensch, 100=KI. Maximal 5 Indikatoren auf Deutsch.\n\nText:\n${excerpt}`,
               }],
-              max_tokens: 300,
               temperature: 0.2,
             }),
           });
@@ -364,7 +364,7 @@ export async function handleOsintToolRoutes(request, env, ctx, url, path, method
                 score: Math.min(100, Math.max(0, parseInt(parsed.score) || 50)),
                 indicators: Array.isArray(parsed.indicators) ? parsed.indicators.slice(0, 5) : [],
                 verdict: parsed.verdict || 'Unklar',
-                model: 'groq-llama-3.3-70b',
+                model: 'groq-gpt-oss-120b',
               });
             }
           }

@@ -1,5 +1,5 @@
 import { logAudit } from '../../lib/admin-helpers.js';
-import { aiJson, aiText } from '../../lib/ai.js';
+import { GROQ_MODEL, groqOptions, aiJson, aiText } from '../../lib/ai.js';
 import { NO_MATCH } from '../../lib/dispatch.js';
 import { SUPABASE_URL, errorResponse, jsonResponse } from '../../lib/http.js';
 import { WORLD_TOOL_CONTEXT } from '../../lib/workshop.js';
@@ -39,6 +39,7 @@ export async function handleAdminTools(request, env, ctx, url, path, method, cal
                 model,
                 messages: [{ role: 'user', content: sp }],
                 max_tokens: 900, temperature: 0.4,
+                ...(model === GROQ_MODEL && groqOptions(900)),
               }),
             });
             if (!r.ok) return null;
@@ -46,7 +47,7 @@ export async function handleAdminTools(request, env, ctx, url, path, method, cal
             return d?.choices?.[0]?.message?.content || null;
           } catch (_) { return null; }
         };
-        let spec = await oaiSpec('https://api.groq.com/openai/v1/chat/completions', env.GROQ_API_KEY, 'llama-3.3-70b-versatile');
+        let spec = await oaiSpec('https://api.groq.com/openai/v1/chat/completions', env.GROQ_API_KEY, GROQ_MODEL);
         if (!spec) spec = await oaiSpec('https://api.cerebras.ai/v1/chat/completions', env.CEREBRAS_API_KEY, 'llama-3.3-70b');
         if (!spec) spec = await oaiSpec('https://openrouter.ai/api/v1/chat/completions', env.OPENROUTER_API_KEY, 'meta-llama/llama-3.3-70b-instruct');
         if (!spec && env.AI) {

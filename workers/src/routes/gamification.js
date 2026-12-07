@@ -1,3 +1,4 @@
+import { groqOptions } from '../lib/ai.js';
 import { NO_MATCH } from '../lib/dispatch.js';
 import { SUPABASE_URL, errorResponse, jsonResponse } from '../lib/http.js';
 
@@ -972,7 +973,7 @@ Wichtig:
               method: 'POST',
               headers: { 'Authorization': `Bearer ${groqKey}`, 'Content-Type': 'application/json' },
               body: JSON.stringify({
-                model: 'llama-3.3-70b-versatile',
+                ...groqOptions(),
                 messages: [{ role: 'user', content: prompt }],
                 temperature: 0.7,
                 response_format: { type: 'json_object' },
