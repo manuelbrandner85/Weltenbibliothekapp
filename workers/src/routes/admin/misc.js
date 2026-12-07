@@ -692,8 +692,9 @@ export async function handleAdminMisc(request, env, ctx, url, path, method, call
               },
               body: JSON.stringify({
                 fcm_token: fcmToken,
-                profile_id: profileId,
-                legacy_user_id: legacyUserId,
+                // Nur gesendete Kennungen schreiben, die andere bleibt erhalten.
+                ...(profileId && { profile_id: profileId }),
+                ...(legacyUserId && { legacy_user_id: legacyUserId }),
                 platform,
                 app_version: body.app_version || null,
                 device_model: body.device_model || null,

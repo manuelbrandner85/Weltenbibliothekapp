@@ -89,6 +89,14 @@ class UnifiedProfileService {
   String? get bio => _cached?.bio;
   String? get username => _cached?.username;
   String? get userId => _cached?.userId;
+
+  /// Id of the saved profile if the device session uses another one.
+  /// Messages sent before the device had a session are stored under it.
+  String? otherIdThan(String? sessionId) {
+    final id = userId?.trim() ?? '';
+    return id.isEmpty || id == sessionId ? null : id;
+  }
+
   String? get role => _cached?.role;
   DateTime? get birthDate => _cached?.birthDate;
   String? get birthPlace => _cached?.birthPlace;

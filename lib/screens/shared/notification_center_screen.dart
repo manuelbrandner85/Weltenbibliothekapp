@@ -9,6 +9,7 @@ import '../../theme/wb_cinematic_tokens.dart';
 import '../../widgets/cinematic/wb_glass_app_bar.dart';
 import '../../widgets/cinematic/wb_vignette.dart';
 import '../../services/account_service.dart';
+import '../../services/supabase_service.dart' show mergeNotifications;
 import '../../services/unified_profile_service.dart';
 
 // ═══════════════════════════════════════════════════════════════════════════
@@ -73,6 +74,10 @@ class _NotificationCenterScreenState extends State<NotificationCenterScreen> {
     return ('user_id', unified);
   }
 
+  /// Set if the saved profile has its own id next to the device session.
+  String? get _otherId => UnifiedProfileService.instance
+      .otherIdThan(_supabase.auth.currentUser?.id ?? _identity()?.$2);
+
   bool get _isLegacy => _identity()?.$1 == 'legacy_user_id';
 
   Future<void> _loadNotifications() async {
@@ -105,6 +110,11 @@ class _NotificationCenterScreenState extends State<NotificationCenterScreen> {
             .order('created_at', ascending: false)
             .limit(100);
         result = (raw as List).cast<Map<String, dynamic>>();
+        final other = _otherId;
+        if (other != null) {
+          result = mergeNotifications(result,
+              await AccountService.instance.getNotifications(userId: other));
+        }
       }
 
       if (mounted) {
@@ -192,6 +202,16 @@ class _NotificationCenterScreenState extends State<NotificationCenterScreen> {
         }
         return;
       }
+      final other = _otherId;
+      if (other != null &&
+          await AccountService.instance
+              .markNotificationsRead(userId: other, id: id) &&
+          mounted) {
+        final idx = _notifs.indexWhere((n) => n['id'] == id);
+        if (idx >= 0) {
+          setState(() => _notifs[idx] = {..._notifs[idx], 'is_read': true});
+        }
+      }
       // Beide Spalten setzen -- die App nutzt an verschiedenen Stellen
       // read_at (dieser Screen) UND is_read (Badge-Button). Sonst springt
       // der Gelesen-Status.
@@ -212,8 +232,12 @@ class _NotificationCenterScreenState extends State<NotificationCenterScreen> {
     final uid =
         _supabase.auth.currentUser?.id ?? UnifiedProfileService.instance.userId;
     if (uid == null) return false;
+    final other = _otherId;
     final ok =
-        await AccountService.instance.deleteNotification(id: id, userId: uid);
+        await AccountService.instance.deleteNotification(id: id, userId: uid) &&
+            (other == null ||
+                await AccountService.instance
+                    .deleteNotification(id: id, userId: other));
     if (ok && mounted) {
       setState(() => _notifs.removeWhere((n) => n['id'] == id));
     } else if (!ok && mounted) {
@@ -252,8 +276,12 @@ class _NotificationCenterScreenState extends State<NotificationCenterScreen> {
       ),
     );
     if (confirmed != true) return;
+    final other = _otherId;
     final ok =
-        await AccountService.instance.deleteAllNotifications(userId: uid);
+        await AccountService.instance.deleteAllNotifications(userId: uid) &&
+            (other == null ||
+                await AccountService.instance
+                    .deleteAllNotifications(userId: other));
     if (ok && mounted) {
       setState(() => _notifs = []);
     } else if (mounted) {
@@ -279,6 +307,10 @@ class _NotificationCenterScreenState extends State<NotificationCenterScreen> {
             })
             .eq(id.$1, id.$2)
             .isFilter('read_at', null);
+        final other = _otherId;
+        if (other != null) {
+          await AccountService.instance.markNotificationsRead(userId: other);
+        }
       }
       // Lokal sofort aktualisieren (Realtime-UPDATE folgt bei UUID)
       if (mounted) {

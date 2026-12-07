@@ -1055,6 +1055,18 @@ class SupabaseChatService {
 // NOTIFICATION SERVICE
 // ──────────────────────────────────────────────────────────────
 
+/// Both lists without doubles, newest first.
+List<Map<String, dynamic>> mergeNotifications(
+  List<Map<String, dynamic>> a,
+  List<Map<String, dynamic>> b,
+) {
+  final byId = {
+    for (final n in [...b, ...a]) n['id']: n
+  };
+  return byId.values.toList()
+    ..sort((x, y) => '${y['created_at']}'.compareTo('${x['created_at']}'));
+}
+
 class SupabaseNotificationService {
   static SupabaseNotificationService? _instance;
   static SupabaseNotificationService get instance =>
@@ -1095,10 +1107,26 @@ class SupabaseNotificationService {
 
     final response =
         await query.order('created_at', ascending: false).limit(limit);
-    return List<Map<String, dynamic>>.from(response);
+    final rows = List<Map<String, dynamic>>.from(response);
+    final other = UnifiedProfileService.instance.otherIdThan(id.$2);
+    if (other == null) return rows;
+    return mergeNotifications(
+      rows,
+      await AccountService.instance.getNotifications(
+        userId: other,
+        unreadOnly: unreadOnly,
+        limit: limit,
+      ),
+    ).take(limit).toList();
   }
 
   Future<void> markAsRead(String notificationId) async {
+    final other = UnifiedProfileService.instance
+        .otherIdThan(supabase.auth.currentUser?.id);
+    if (other != null) {
+      await AccountService.instance
+          .markNotificationsRead(userId: other, id: notificationId);
+    }
     // Beide Gelesen-Spalten setzen (Konsistenz zwischen Screen + Badge).
     await supabase.from('notifications').update({
       'is_read': true,
@@ -1109,6 +1137,11 @@ class SupabaseNotificationService {
   Future<void> markAllAsRead() async {
     final id = _identity();
     if (id == null) return;
+    final other = UnifiedProfileService.instance
+        .otherIdThan(supabase.auth.currentUser?.id);
+    if (other != null) {
+      await AccountService.instance.markNotificationsRead(userId: other);
+    }
 
     await supabase
         .from('notifications')

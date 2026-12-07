@@ -1,0 +1,29 @@
+name: SQL-Test Anmeldung
+
+on:
+  push:
+    branches: ['claude/**', main]
+    paths:
+      - 'supabase/**'
+      - '.github/workflows/test_signup_sql.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  sql:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_HOST_AUTH_METHOD: trust
+        ports: ['5432:5432']
+        options: --health-cmd pg_isready --health-interval 2s --health-retries 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          psql -h localhost -U postgres -f supabase/tests/signup.sql > out.txt 2>&1 || {
+            echo "::error::$(grep -m1 -E 'ERROR|FATAL' out.txt)"; cat out.txt; exit 1; }
+          cat out.txt
