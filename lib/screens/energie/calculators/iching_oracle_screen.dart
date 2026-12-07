@@ -103,6 +103,7 @@ class _IChingOracleScreenState extends State<IChingOracleScreen>
     });
     for (var i = 0; i < 6; i++) {
       await _throwOneLine();
+      if (!mounted) return;
       setState(() => _currentLine = i + 1);
     }
     await Future.delayed(const Duration(milliseconds: 400));
@@ -113,6 +114,7 @@ class _IChingOracleScreenState extends State<IChingOracleScreen>
 
   Future<void> _throwOneLine() async {
     final rng = math.Random();
+    if (!mounted) return;
     _coinCtrl.reset();
     await _coinCtrl.forward();
     HapticFeedback.mediumImpact();

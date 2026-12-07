@@ -155,26 +155,14 @@ extension _Widgets3 on _GematriaCalculatorScreenState {
   Future<void> _shareMyGematria() async {
     if (_profile == null) return;
 
-    // Simuliert das Teilen (würde normalerweise an API senden)
-    final myShare = {
-      'user': '${_profile!.firstName} ${_profile!.lastName[0]}.',
-      'nameValue': _latinFullName,
-      'soulNumber': _soulNumber,
-      'timestamp': 'Gerade eben',
-      'insight': 'Mein Gematria-Wert: $_latinFullName',
-    };
-
-    setState(() {
-      _recentShares.insert(0, myShare);
-    });
-
-    if (mounted) {
+    final text = 'Meine Gematria: Namenswert $_latinFullName (lateinisch), '
+        '$_hebrewFullName (hebräische Umschrift), Seelenzahl $_soulNumber.';
+    try {
+      await Share.share(text, subject: 'Meine Gematria');
+    } catch (e) {
+      if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('✅ Mit Community geteilt!'),
-          backgroundColor: Color(0xFF4CAF50),
-          duration: Duration(seconds: 2),
-        ),
+        SnackBar(content: Text(wbErrorText(e))),
       );
     }
   }
@@ -189,7 +177,7 @@ extension _Widgets3 on _GematriaCalculatorScreenState {
           const SizedBox(height: 12),
 
           Text(
-            'Verbinde dich mit anderen Gematria-Enthusiasten und entdecke interessante Namens-Matches!',
+            'Deine Werte auf einen Blick. Teilen kannst du sie über die Apps auf deinem Gerät.',
             style: TextStyle(
               color: Colors.white.withValues(alpha: 0.7),
               fontSize: 13,
@@ -217,7 +205,7 @@ extension _Widgets3 on _GematriaCalculatorScreenState {
                     Icon(Icons.trending_up, color: Color(0xFFFFD700), size: 24),
                     SizedBox(width: 12),
                     Text(
-                      'GLOBALE STATISTIKEN',
+                      'STATISTIK AUF DIESEM GERÄT',
                       style: TextStyle(
                         color: Color(0xFFFFD700),
                         fontSize: 14,
@@ -232,15 +220,15 @@ extension _Widgets3 on _GematriaCalculatorScreenState {
                     Expanded(
                       child: _buildStatCard(
                         '👤',
-                        '${_globalStats['totalUsers']}',
-                        'Nutzer',
+                        '${_globalStats['totalUsers'] ?? 0}',
+                        'Profile',
                       ),
                     ),
                     const SizedBox(width: 12),
                     Expanded(
                       child: _buildStatCard(
                         '🔢',
-                        '${_globalStats['totalCalculations']}',
+                        '${_globalStats['totalCalculations'] ?? 0}',
                         'Berechnungen',
                       ),
                     ),
@@ -252,15 +240,15 @@ extension _Widgets3 on _GematriaCalculatorScreenState {
                     Expanded(
                       child: _buildStatCard(
                         '⭐',
-                        '${_globalStats['mostPopularNumber']}',
-                        'Beliebteste Zahl',
+                        (_globalStats['mostPopularNumber'] ?? 0) == 0 ? '–' : '${_globalStats['mostPopularNumber']}',
+                        'Häufigste Zahl',
                       ),
                     ),
                     const SizedBox(width: 12),
                     Expanded(
                       child: _buildStatCard(
                         '💫',
-                        '${_globalStats['averageVibration']}',
+                        (_globalStats['averageVibration'] ?? 0) == 0 ? '–' : '${_globalStats['averageVibration']}',
                         'Ø Schwingung',
                       ),
                     ),
@@ -294,7 +282,7 @@ extension _Widgets3 on _GematriaCalculatorScreenState {
 
           // Recent Shares
           const Text(
-            '💬 NEUESTE SHARES',
+            '💬 NEUESTE BEITRÄGE',
             style: TextStyle(
               color: Color(0xFFFFD700),
               fontSize: 14,
@@ -302,6 +290,12 @@ extension _Widgets3 on _GematriaCalculatorScreenState {
             ),
           ),
           const SizedBox(height: 12),
+
+          if (_recentShares.isEmpty)
+            const WBEmptyText(
+              'Noch keine geteilten Beiträge.',
+              style: TextStyle(color: Colors.white70, fontSize: 13),
+            ),
 
           ...(_recentShares.map((share) => Container(
                 margin: const EdgeInsets.only(bottom: 12),
@@ -334,7 +328,7 @@ extension _Widgets3 on _GematriaCalculatorScreenState {
                               ),
                               child: Center(
                                 child: Text(
-                                  share['user'].toString()[0],
+                                  '${share['user']} '[0],
                                   style: const TextStyle(
                                     color: Colors.white,
                                     fontSize: 18,

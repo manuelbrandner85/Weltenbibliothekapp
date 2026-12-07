@@ -1,10 +1,11 @@
 // Astrologie-Service für Geburtshoroskop (Tool 1).
 //
 // Berechnet geozentrische ekliptikale Längen für Sonne, Mond und 8 Planeten
-// mittels vereinfachter Meeus-Formeln (Astronomical Algorithms, 2. Aufl.).
-// Genauigkeit: Sonne ±0.5°, Mond ±3°, innere Planeten ±1–2°, äußere Planeten
-// ±0.5° im Zeitraum 1800–2100. Ausreichend für Natal-Interpretation;
-// keine Profi-Ephemeride.
+// Sonne, Mond und Pluto nach Meeus (Astronomical Algorithms, 2. Aufl.),
+// Merkur bis Neptun aus den JPL-Bahnelementen (gültig 1800-2050).
+// Gegen JPL Horizons geprüft (1950-2026, test/calculations/
+// planet_reference_test.dart): Sonne ±0.01°, Mond ±0.1°, Merkur bis Jupiter
+// ±0.1°, Saturn ±0.2°, Uranus und Neptun ±0.05°.
 //
 // Aszendent + MC werden mit Greenwich-Siderzeit berechnet, wenn
 // Geburtszeit + Längen-/Breiten-Grad gegeben sind.
@@ -112,7 +113,8 @@ class NatalAstrology {
   /// Roh-Längen aller Planeten zu einem beliebigen Julian Day.
   /// Wird von Human Design für Personality (JD) + Design (JD − 88° Sonnenbogen)
   /// genutzt. Keys: sun, moon, mercury, venus, mars, jupiter, saturn,
-  /// uranus, neptune, pluto, earth, north_node, south_node.
+  /// uranus, neptune, pluto, earth, north_node, south_node (mittlere Knoten)
+  /// und true_north_node (wahrer Knoten, für Human Design).
   static Map<String, double> longitudesAtJd(double jd) {
     final t = (jd - 2451545.0) / 36525.0;
     final sunLon = _normalizeDeg(_sunLongitude(t));
@@ -135,7 +137,21 @@ class NatalAstrology {
       // Nord-Knoten = Ω, Süd-Knoten = Ω + 180°
       'north_node': omegaNode,
       'south_node': _normalizeDeg(omegaNode + 180.0),
+      'true_north_node': _normalizeDeg(omegaNode + _trueNodeCorrection(t)),
     };
+  }
+
+  /// Abstand des wahren vom mittleren Mondknoten (Meeus Kap. 47, Grad).
+  static double _trueNodeCorrection(double t) {
+    final d = _rad(297.8501921 + 445267.1114034 * t);
+    final m = _rad(357.5291092 + 35999.0502909 * t);
+    final mp = _rad(134.9633964 + 477198.8675055 * t);
+    final f = _rad(93.2720950 + 483202.0175233 * t);
+    return -1.4979 * math.sin(2 * (d - f)) -
+        0.1500 * math.sin(m) -
+        0.1226 * math.sin(2 * d) +
+        0.1176 * math.sin(2 * f) -
+        0.0801 * math.sin(2 * (mp - f));
   }
 
   /// Julian Day aus UTC-DateTime (public helper).
@@ -185,7 +201,8 @@ class NatalAstrology {
     final c = (1.914602 - 0.004817 * t - 0.000014 * t * t) * math.sin(mrad) +
         (0.019993 - 0.000101 * t) * math.sin(2 * mrad) +
         0.000289 * math.sin(3 * mrad);
-    return l0 + c;
+    // Scheinbare Länge: Aberration und Nutation.
+    return l0 + c - 0.00569 + _nutation(t);
   }
 
   /// Mond-Länge (vereinfachte Meeus 47.1, erste 6 Terme).
@@ -232,31 +249,33 @@ class NatalAstrology {
     return lp + perturb;
   }
 
-  /// Planeten-Länge via mittlere Bahnelemente + Bahnstörung (Meeus 32.A).
-  /// Approximative heliozentrische Länge → geozentrisch über Erd-Bahn.
+  /// Geozentrische ekliptikale Länge eines Planeten (Ekliptik des Datums).
+  ///
+  /// Heliozentrische J2000-Koordinaten aus den JPL-Bahnelementen, mit
+  /// Lichtlaufzeit, danach Präzession und Nutation zum Datum.
   static double _planetLongitude(String planet, double t) {
-    // Mittlere Bahnelemente (Meeus Tab 31.A, 2000.0-Äquator):
-    // L = mittlere Länge, a = große Halbachse, e = Exzentrizität,
-    // i = Inklination, omega = Länge des aufsteigenden Knotens,
-    // pi = Länge des Perihels
-    final orb = _orbital(planet, t);
-    final earth = _orbital('earth', t);
-
-    final lambdaP = _heliocentricLongitude(orb);
-    final rP = _heliocentricRadius(orb);
-    final lambdaE = _heliocentricLongitude(earth);
-    final rE = _heliocentricRadius(earth);
-
-    // Vereinfacht: geozentrische ekliptikale Länge
-    final xP = rP * math.cos(_rad(lambdaP));
-    final yP = rP * math.sin(_rad(lambdaP));
-    final xE = rE * math.cos(_rad(lambdaE));
-    final yE = rE * math.sin(_rad(lambdaE));
-
-    final x = xP - xE;
-    final y = yP - yE;
-    return _deg(math.atan2(y, x));
+    final now = _heliocentric(planet, t);
+    final earthNow = _heliocentric('earth', t);
+    final dx = now[0] - earthNow[0];
+    final dy = now[1] - earthNow[1];
+    final dz = now[2] - earthNow[2];
+    final dist = math.sqrt(dx * dx + dy * dy + dz * dz);
+    // 0.0057755183 Tage Lichtlaufzeit je AE. Planet und Erde um dieselbe Zeit
+    // zurückgesetzt deckt auch die Aberration ab (Meeus Kap. 33).
+    final tr = t - dist * 0.0057755183 / 36525.0;
+    final p = _heliocentric(planet, tr);
+    final e = _heliocentric('earth', tr);
+    return _deg(math.atan2(p[1] - e[1], p[0] - e[0])) +
+        _precession(t) +
+        _nutation(t);
   }
+
+  /// Allgemeine Präzession in Länge seit J2000 (Grad).
+  static double _precession(double t) => 1.3969713 * t + 0.0003086 * t * t;
+
+  /// Hauptterm der Nutation in Länge (Grad).
+  static double _nutation(double t) =>
+      -0.00478 * math.sin(_rad(125.04 - 1934.136 * t));
 
   /// Pluto - Meeus, Astronomical Algorithms, ch. 37 (43 periodic terms,
   /// valid 1885-2099, ~0.01 deg heliocentric). Heliocentric J2000 ecliptic
@@ -277,13 +296,10 @@ class NatalAstrology {
       b += (k[5] * sa + k[6] * ca) / 1e6;
       r += (k[7] * sa + k[8] * ca) / 1e7;
     }
-    final earth = _orbital('earth', t);
-    final lE = _rad(_heliocentricLongitude(earth));
-    final rE = _heliocentricRadius(earth);
-    final x = r * math.cos(_rad(b)) * math.cos(_rad(l)) - rE * math.cos(lE);
-    final y = r * math.cos(_rad(b)) * math.sin(_rad(l)) - rE * math.sin(lE);
-    // General precession in longitude J2000 -> date (~1.397 deg/century).
-    return _deg(math.atan2(y, x)) + 1.3969713 * t;
+    final earth = _heliocentric('earth', t);
+    final x = r * math.cos(_rad(b)) * math.cos(_rad(l)) - earth[0];
+    final y = r * math.cos(_rad(b)) * math.sin(_rad(l)) - earth[1];
+    return _deg(math.atan2(y, x)) + _precession(t) + _nutation(t);
   }
 
   // [i, j, k, lonA, lonB, latA, latB, radA, radB] - Meeus table 37.A.
@@ -333,112 +349,72 @@ class NatalAstrology {
     [3, 0, 0, 0, 0, 1, 0, 10, 3],
   ];
 
-  static _Orbital _orbital(String planet, double t) {
-    // Werte bei J2000.0 (Epoche) + centennial rates.
-    // Quelle: Meeus Tab 31.A (vereinfacht).
-    switch (planet) {
-      case 'earth':
-        return _Orbital(
-          L: 100.466457 + 35999.3728565 * t,
-          a: 1.000001018,
-          e: 0.01670863 - 0.00004204 * t,
-          i: 0.0,
-          omega: 0.0,
-          pi: 102.937348 + 0.3225654 * t,
-        );
-      case 'mercury':
-        return _Orbital(
-          L: 252.250906 + 149474.0722491 * t,
-          a: 0.387098310,
-          e: 0.20563175 + 0.000020406 * t,
-          i: 7.004986 - 0.0059516 * t,
-          omega: 48.330893 - 0.1254227 * t,
-          pi: 77.456119 + 0.1588643 * t,
-        );
-      case 'venus':
-        return _Orbital(
-          L: 181.979801 + 58519.2130302 * t,
-          a: 0.723329820,
-          e: 0.00677188 - 0.00004777 * t,
-          i: 3.394662 - 0.0008568 * t,
-          omega: 76.679920 - 0.2780080 * t,
-          pi: 131.563707 + 0.0048646 * t,
-        );
-      case 'mars':
-        return _Orbital(
-          L: 355.433275 + 19141.6964746 * t,
-          a: 1.523679342,
-          e: 0.09340062 + 0.000090483 * t,
-          i: 1.849726 - 0.0081479 * t,
-          omega: 49.558093 - 0.2949846 * t,
-          pi: 336.060234 + 0.4438898 * t,
-        );
-      case 'jupiter':
-        return _Orbital(
-          L: 34.351484 + 3036.3027889 * t,
-          a: 5.202603191,
-          e: 0.04849485 + 0.000163244 * t,
-          i: 1.303270 - 0.0019872 * t,
-          omega: 100.464441 + 0.1766828 * t,
-          pi: 14.331309 + 0.2155525 * t,
-        );
-      case 'saturn':
-        return _Orbital(
-          L: 50.077471 + 1223.5110141 * t,
-          a: 9.554909596,
-          e: 0.05550862 - 0.000346818 * t,
-          i: 2.488878 + 0.0025515 * t,
-          omega: 113.665524 - 0.2566649 * t,
-          pi: 93.056787 + 0.5665496 * t,
-        );
-      case 'uranus':
-        return _Orbital(
-          L: 314.055005 + 429.8640561 * t,
-          a: 19.218446062,
-          e: 0.04629590 - 0.000027337 * t,
-          i: 0.773196 - 0.0016869 * t,
-          omega: 74.005947 + 0.0741461 * t,
-          pi: 173.005159 + 0.0893206 * t,
-        );
-      case 'neptune':
-        return _Orbital(
-          L: 304.348665 + 219.8833092 * t,
-          a: 30.110386869,
-          e: 0.00898809 + 0.000006408 * t,
-          i: 1.769952 + 0.0002257 * t,
-          omega: 131.784057 - 0.0061651 * t,
-          pi: 48.123691 + 0.0291587 * t,
-        );
-    }
-    throw ArgumentError('Unbekannter Planet: $planet');
-  }
+  /// JPL "Approximate Positions of the Planets", Tabelle 1 (gültig 1800-2050):
+  /// https://ssd.jpl.nasa.gov/planets/approx_pos.html
+  /// Je Planet Wert bei J2000 und Änderung pro Jahrhundert für
+  /// [a, e, I, L, Länge des Perihels, Länge des Knotens] (AE, Grad).
+  static const Map<String, List<List<double>>> _jplElements = {
+    'earth': [
+      [1.00000261, 0.01671123, -0.00001531, 100.46457166, 102.93768193, 0.0],
+      [0.00000562, -0.00004392, -0.01294668, 35999.37244981, 0.32327364, 0.0],
+    ],
+    'mercury': [
+      [0.38709927, 0.20563593, 7.00497902, 252.25032350, 77.45779628, 48.33076593],
+      [0.00000037, 0.00001906, -0.00594749, 149472.67411175, 0.16047689, -0.12534081],
+    ],
+    'venus': [
+      [0.72333566, 0.00677672, 3.39467605, 181.97909950, 131.60246718, 76.67984255],
+      [0.00000390, -0.00004107, -0.00078890, 58517.81538729, 0.00268329, -0.27769418],
+    ],
+    'mars': [
+      [1.52371034, 0.09339410, 1.84969142, -4.55343205, -23.94362959, 49.55953891],
+      [0.00001847, 0.00007882, -0.00813131, 19140.30268499, 0.44441088, -0.29257343],
+    ],
+    'jupiter': [
+      [5.20288700, 0.04838624, 1.30439695, 34.39644051, 14.72847983, 100.47390909],
+      [-0.00011607, -0.00013253, -0.00183714, 3034.74612775, 0.21252668, 0.20469106],
+    ],
+    'saturn': [
+      [9.53667594, 0.05386179, 2.48599187, 49.95424423, 92.59887831, 113.66242448],
+      [-0.00125060, -0.00050991, 0.00193609, 1222.49362201, -0.41897216, -0.28867794],
+    ],
+    'uranus': [
+      [19.18916464, 0.04725744, 0.77263783, 313.23810451, 170.95427630, 74.01692503],
+      [-0.00196176, -0.00004397, -0.00242939, 428.48202785, 0.40805281, 0.04240589],
+    ],
+    'neptune': [
+      [30.06992276, 0.00859048, 1.77004347, -55.12002969, 44.96476227, 131.78422574],
+      [0.00026291, 0.00005105, 0.00035372, 218.45945325, -0.32241464, -0.00508664],
+    ],
+  };
 
-  /// Heliozentrische ekliptikale Länge aus Bahnelementen (stark vereinfacht).
-  static double _heliocentricLongitude(_Orbital o) {
-    final m = _normalizeDeg(o.L - o.pi); // mittlere Anomalie
-    final mRad = _rad(m);
-    // Kepler-Gleichung iterativ lösen
-    double e = mRad;
-    for (int i = 0; i < 8; i++) {
-      e = e - (e - o.e * math.sin(e) - mRad) / (1 - o.e * math.cos(e));
+  /// Heliozentrische Koordinaten [x, y, z] in AE (Ekliptik J2000).
+  static List<double> _heliocentric(String planet, double t) {
+    final el = _jplElements[planet];
+    if (el == null) throw ArgumentError('Unbekannter Planet: $planet');
+    double at(int i) => el[0][i] + el[1][i] * t;
+    final a = at(0);
+    final ecc = at(1);
+    final inc = _rad(at(2));
+    final peri = at(4);
+    final node = _rad(at(5));
+    final arg = _rad(peri) - node;
+    final m = _rad(_normalizeDeg(at(3) - peri));
+    // Kepler-Gleichung (Newton).
+    var e = m;
+    for (var i = 0; i < 10; i++) {
+      e -= (e - ecc * math.sin(e) - m) / (1 - ecc * math.cos(e));
     }
-    // wahre Anomalie
-    final v = 2 *
-        math.atan2(
-          math.sqrt(1 + o.e) * math.sin(e / 2),
-          math.sqrt(1 - o.e) * math.cos(e / 2),
-        );
-    return _normalizeDeg(_deg(v) + o.pi);
-  }
-
-  static double _heliocentricRadius(_Orbital o) {
-    final m = _normalizeDeg(o.L - o.pi);
-    final mRad = _rad(m);
-    double e = mRad;
-    for (int i = 0; i < 8; i++) {
-      e = e - (e - o.e * math.sin(e) - mRad) / (1 - o.e * math.cos(e));
-    }
-    return o.a * (1 - o.e * math.cos(e));
+    final xo = a * (math.cos(e) - ecc);
+    final yo = a * math.sqrt(1 - ecc * ecc) * math.sin(e);
+    final cw = math.cos(arg), sw = math.sin(arg);
+    final cn = math.cos(node), sn = math.sin(node);
+    final ci = math.cos(inc), si = math.sin(inc);
+    return [
+      (cw * cn - sw * sn * ci) * xo + (-sw * cn - cw * sn * ci) * yo,
+      (cw * sn + sw * cn * ci) * xo + (-sw * sn + cw * cn * ci) * yo,
+      sw * si * xo + cw * si * yo,
+    ];
   }
 
   /// Greenwich Mean Sidereal Time in Stunden (Meeus 12.4).
@@ -600,18 +576,6 @@ class NatalAstrology {
     if (d > 180) d = 360 - d;
     return d;
   }
-}
-
-class _Orbital {
-  final double L, a, e, i, omega, pi;
-  const _Orbital({
-    required this.L,
-    required this.a,
-    required this.e,
-    required this.i,
-    required this.omega,
-    required this.pi,
-  });
 }
 
 /// Zeichen-Namen für UI (0=Widder, 11=Fische).

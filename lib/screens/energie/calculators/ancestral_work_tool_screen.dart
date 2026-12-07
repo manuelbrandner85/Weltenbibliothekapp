@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import '../../../data/spirit_tables.dart';
+import '../../../utils/wb_error_text.dart';
+
 import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
 import '../../../widgets/wb/wb_emoji_icon.dart';
 import '../../../widgets/wb_empty_text.dart';
@@ -211,7 +214,7 @@ class _AncestorsTabState extends State<_AncestorsTab> {
       if (!mounted) return;
       setState(() {
         _loading = false;
-        _error = '$e';
+        _error = wbErrorText(e);
       });
     }
   }
@@ -776,7 +779,7 @@ class _PatternsTabState extends State<_PatternsTab> {
       if (!mounted) return;
       setState(() {
         _loading = false;
-        _error = '$e';
+        _error = wbErrorText(e);
       });
     }
   }
@@ -1298,7 +1301,6 @@ class _RitualsTab extends StatefulWidget {
 class _RitualsTabState extends State<_RitualsTab> {
   List<Map<String, dynamic>> _rows = [];
   bool _loading = true;
-  String? _error;
   String _filter = 'all';
 
   @override
@@ -1308,27 +1310,18 @@ class _RitualsTabState extends State<_RitualsTab> {
   }
 
   Future<void> _load() async {
-    setState(() {
-      _loading = true;
-      _error = null;
-    });
-    try {
-      final rows = await _db
+    final rows = await loadSpiritTable(
+      'ancestral_rituals',
+      () async => await _db
           .from('ancestral_rituals')
           .select()
-          .order('sort_order', ascending: true);
-      if (!mounted) return;
-      setState(() {
-        _rows = List<Map<String, dynamic>>.from(rows);
-        _loading = false;
-      });
-    } catch (e) {
-      if (!mounted) return;
-      setState(() {
-        _loading = false;
-        _error = '$e';
-      });
-    }
+          .order('sort_order', ascending: true),
+    );
+    if (!mounted) return;
+    setState(() {
+      _rows = rows;
+      _loading = false;
+    });
   }
 
   List<Map<String, dynamic>> get _filtered {
@@ -1352,26 +1345,6 @@ class _RitualsTabState extends State<_RitualsTab> {
   Widget build(BuildContext context) {
     if (_loading) {
       return const WBLoading(world: WBWorld.energie);
-    }
-    if (_error != null) {
-      return Center(
-        child: Padding(
-          padding: const EdgeInsets.all(24),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Text(_error!,
-                  style: const TextStyle(color: Colors.white54),
-                  textAlign: TextAlign.center),
-              const SizedBox(height: 12),
-              TextButton(
-                  onPressed: _load,
-                  child: const Text('Erneut versuchen',
-                      style: TextStyle(color: _kAmber))),
-            ],
-          ),
-        ),
-      );
     }
     return RefreshIndicator(
       color: _kAmber,

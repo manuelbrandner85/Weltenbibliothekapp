@@ -33,6 +33,7 @@ import '../../../widgets/cinematic/wb_ambient_particles.dart';
 import '../../../widgets/cinematic/wb_glass_app_bar.dart';
 import '../../../widgets/cinematic/wb_vignette.dart';
 import '../../../widgets/wb/wb_emoji_icon.dart';
+import '../../../utils/wb_error_text.dart';
 
 class ShamanicGuidedJourneyScreen extends StatefulWidget {
   const ShamanicGuidedJourneyScreen({super.key});
@@ -189,7 +190,7 @@ class _ShamanicGuidedJourneyScreenState
       if (mounted) {
         setState(() {
           _error =
-              'AI-Reise gerade nicht verfügbar (HTTP ${res.statusCode}). Versuch\'s nochmal.';
+              'Die KI-Reise ist gerade nicht verfügbar. Bitte versuche es noch einmal.';
           _loadingNarration = false;
           _phase = _Phase.pickWorld;
         });
@@ -197,7 +198,7 @@ class _ShamanicGuidedJourneyScreenState
     } catch (e) {
       if (mounted) {
         setState(() {
-          _error = 'Netzwerk: $e';
+          _error = wbErrorText(e);
           _loadingNarration = false;
           _phase = _Phase.pickWorld;
         });

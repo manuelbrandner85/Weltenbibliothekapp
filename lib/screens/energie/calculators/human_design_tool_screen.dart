@@ -1,8 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import '../../../data/spirit_tables.dart';
+
 import '../../../services/human_design_service.dart';
 import '../../../services/storage_service.dart';
+import '../../../services/timezone_helper.dart';
 
 import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
 import '../../../widgets/wb/wb_emoji_icon.dart';
@@ -146,7 +149,12 @@ class _NewHdTab extends StatefulWidget {
 class _NewHdTabState extends State<_NewHdTab> {
   final _labelCtrl = TextEditingController(text: 'Ich');
   final _placeCtrl = TextEditingController();
-  final _tzCtrl = TextEditingController(text: '1');
+  // Leer = automatisch aus Geburtsort und Datum.
+  final _tzCtrl = TextEditingController();
+  String _profilePlace = '';
+  double? _profileLat;
+  double? _profileLng;
+  double? _storedOffset;
 
   DateTime _birthDate = DateTime(1990, 1, 1);
   TimeOfDay? _birthTime;
@@ -162,15 +170,16 @@ class _NewHdTabState extends State<_NewHdTab> {
   }
 
   Future<void> _prefillFromProfile() async {
-    final p = await StorageService().loadEnergieProfile();
+    final p = (await StorageService().loadEnergieProfile())?.forCalculation;
     if (p == null || !mounted) return;
     setState(() {
       _placeCtrl.text = p.birthPlace;
       _birthDate = p.birthDate;
       // ✨ v93: tz aus Profil (via Auto-Geocoding gesetzt)
-      if (p.timezoneOffsetHours != null) {
-        _tzCtrl.text = p.timezoneOffsetHours!.toString();
-      }
+      _profilePlace = p.birthPlace;
+      _profileLat = p.birthLatitude;
+      _profileLng = p.birthLongitude;
+      _storedOffset = p.timezoneOffsetHours;
       if (p.birthTime != null &&
           p.birthTime!.contains(':') &&
           !p.birthTimeUnknown) {
@@ -224,29 +233,35 @@ class _NewHdTabState extends State<_NewHdTab> {
     if (picked != null) setState(() => _birthTime = picked);
   }
 
+  DateTime get _birthLocal {
+    final t = _timeUnknown ? null : _birthTime;
+    return DateTime(
+      _birthDate.year,
+      _birthDate.month,
+      _birthDate.day,
+      t?.hour ?? 12,
+      t?.minute ?? 0,
+    );
+  }
+
+  double get _offsetHours {
+    final typed = double.tryParse(_tzCtrl.text.trim().replaceAll(',', '.'));
+    if (typed != null) return typed;
+    // Die Koordinaten gehören zum Ort aus dem Profil. Bei einem anderen Ort
+    // gilt deutsche Zeit, bis eine Zeitzone eingetragen wird.
+    final own = _placeCtrl.text.trim() == _profilePlace.trim();
+    return TimezoneHelper.birthOffsetHours(
+      local: _birthLocal,
+      latitude: own ? _profileLat : null,
+      longitude: own ? _profileLng : null,
+      storedOffsetHours: own ? _storedOffset : null,
+    );
+  }
+
   void _compute() {
-    final tz = double.tryParse(_tzCtrl.text.replaceAll(',', '.')) ?? 0.0;
-    DateTime local;
-    if (_timeUnknown || _birthTime == null) {
-      local = DateTime.utc(
-        _birthDate.year,
-        _birthDate.month,
-        _birthDate.day,
-        12,
-        0,
-      );
-    } else {
-      local = DateTime.utc(
-        _birthDate.year,
-        _birthDate.month,
-        _birthDate.day,
-        _birthTime!.hour,
-        _birthTime!.minute,
-      );
-    }
-    // Wall-clock birth time is built as UTC fields, then shifted by the
-    // birth-place offset (device timezone must not leak in).
-    final utc = local.subtract(Duration(minutes: (tz * 60).round()));
+    final l = _birthLocal;
+    final utc = DateTime.utc(l.year, l.month, l.day, l.hour, l.minute)
+        .subtract(Duration(minutes: (_offsetHours * 60).round()));
     final r = HumanDesign.compute(birthDateUtc: utc);
     setState(() => _result = r);
   }
@@ -264,7 +279,7 @@ class _NewHdTabState extends State<_NewHdTab> {
     }
     setState(() => _saving = true);
     try {
-      final tz = double.tryParse(_tzCtrl.text.replaceAll(',', '.')) ?? 0.0;
+      final tz = _offsetHours;
       final r = _result!;
       final row = {
         'user_id': user.id,
@@ -351,7 +366,7 @@ class _NewHdTabState extends State<_NewHdTab> {
         ),
         _textField(_placeCtrl, 'Stadt, Land'),
         const SizedBox(height: 8),
-        _textField(_tzCtrl, 'Zeitzone: 1 = MEZ (Winter) · 2 = MESZ (Sommer)'),
+        _textField(_tzCtrl, 'Zeitzone: leer = automatisch (sonst z. B. 1 oder 2)'),
         const SizedBox(height: 24),
         Row(
           children: [
@@ -1088,13 +1103,17 @@ class _HdLexiconTabState extends State<_HdLexiconTab> {
     _future = _load();
   }
 
-  Future<List<Map<String, dynamic>>> _load() async {
-    final res = await _db
-        .from('hd_meanings')
-        .select()
-        .eq('category', _category)
-        .order('sort_order', ascending: true);
-    return (res as List).cast<Map<String, dynamic>>();
+  Future<List<Map<String, dynamic>>> _load() {
+    final category = _category;
+    return loadSpiritTable(
+      'hd_meanings',
+      () async => await _db
+          .from('hd_meanings')
+          .select()
+          .eq('category', category)
+          .order('sort_order', ascending: true),
+      category: category,
+    );
   }
 
   void _switch(String c) {

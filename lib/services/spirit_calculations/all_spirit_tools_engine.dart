@@ -3,8 +3,12 @@
 /// Basiert auf Spirit-Profil-Daten (Name, Geburtsdatum, Geburtsort)
 library;
 
+import 'dart:math' as math;
+
 import '../../models/energie_profile.dart';
 import '../../models/spirit_tool_results.dart';
+import 'letter_normalizer.dart';
+import 'numerology_engine.dart';
 
 class AllSpiritToolsEngine {
   /// Completed years of life (subtracts 1 before this year's birthday).
@@ -20,27 +24,29 @@ class AllSpiritToolsEngine {
 
   static const String version = '1.0.0';
 
+  /// Steht vor jeder Deutung.
+  static const String symbolicNote =
+      'Symbolische Deutung aus Name, Geburtsdatum und Alter. '
+      'Prozentwerte, Stufen und Frequenzbänder sind Sinnbilder, '
+      'keine Messung und keine Diagnose.';
+
   // ═══════════════════════════════════════════════════════════════
   // TOOL 1: ENERGIEFELD-ANALYSE
   // ═══════════════════════════════════════════════════════════════
   static EnergyFieldToolResult calculateEnergyField(EnergieProfile profile) {
     final now = DateTime.now();
-    final lifePath = _calculateLifePath(profile.birthDate);
-    final soulNumber = _calculateSoulNumber(
-      profile.firstName,
-      profile.lastName,
-    );
-    final expression = _calculateExpression(
-      profile.firstName,
-      profile.lastName,
-    );
+    final fullLifePath = _calculateLifePath(profile.birthDate);
+    // Die Skala geht von 1 bis 9, Meisterzahlen zählen mit ihrer Grundzahl.
+    final lifePath = NumerologyEngine.reduceMaster(fullLifePath);
+    final soulNumber = NumerologyEngine.reduceMaster(
+        _calculateSoulNumber(profile.firstName, profile.lastName));
+    final expression = NumerologyEngine.reduceMaster(
+        _calculateExpression(profile.firstName, profile.lastName));
 
     // Berechnung: Energiefeld-Stärke
     final fieldStrength =
-        ((lifePath * 10 + soulNumber * 8 + expression * 6) / 24 * 100).clamp(
-      0.0,
-      100.0,
-    );
+        ((lifePath * 10 + soulNumber * 8 + expression * 6) / (24 * 9) * 100)
+            .clamp(0.0, 100.0);
 
     // Frequenzbänder (basierend auf Chakra-Frequenzen)
     final frequencyBands = <FrequencyBand>[
@@ -77,11 +83,11 @@ class AllSpiritToolsEngine {
     final variance =
         strengths.map((s) => (s - mean) * (s - mean)).reduce((a, b) => a + b) /
             strengths.length;
-    final coherence = (100 - variance).clamp(0.0, 100.0);
+    final coherence = (100 - math.sqrt(variance)).clamp(0.0, 100.0);
 
     // Resonanzpunkte
     final resonantPoints = <String>[
-      if (lifePath == 11 || lifePath == 22 || lifePath == 33)
+      if (fullLifePath > 9)
         'Meisterzahl-Resonanz',
       if (soulNumber == expression) 'Seelen-Ausdruck-Harmonie',
       if (coherence >= 80) 'Hohe Feld-Kohärenz',
@@ -153,7 +159,7 @@ Vertraue deinem Feld. Es weiß, was es tut – auch wenn dein Verstand es manchm
       stabilityLevel: stabilityLevel,
       energyFlow: energyFlow,
       activeZones: activeZones,
-      interpretation: interpretation,
+      interpretation: '$symbolicNote\n\n$interpretation',
     );
   }
 
@@ -163,17 +169,16 @@ Vertraue deinem Feld. Es weiß, was es tut – auch wenn dein Verstand es manchm
   static PolarityToolResult calculatePolarity(EnergieProfile profile) {
     final now = DateTime.now();
     final fullName = '${profile.firstName} ${profile.lastName}';
-    final vowels = fullName
-        .toLowerCase()
+    final letters = normalizeLetters(fullName);
+    final vowels = letters
         .split('')
-        .where((c) => 'aeiouäöü'.contains(c))
+        .where((c) => RegExp('[AEIOU]').hasMatch(c))
         .length;
-    final consonants = fullName
-        .toLowerCase()
+    final consonants = letters
         .split('')
-        .where((c) => RegExp(r'[bcdfghjklmnpqrstvwxyzß]').hasMatch(c))
+        .where((c) => RegExp('[B-DF-HJ-NP-TV-Z]').hasMatch(c))
         .length;
-    final total = vowels + consonants;
+    final total = math.max(vowels + consonants, 1);
 
     // Yin-Yang Berechnung
     final yinScore = (vowels / total * 100).clamp(0.0, 100.0);
@@ -327,7 +332,7 @@ Du bist ein Tänzer zwischen den Welten, ${profile.firstName}. Tanze weiter. �
       dominantPole: dominantPole,
       balanceState: balanceState,
       tensionPoints: tensionPoints,
-      interpretation: interpretation,
+      interpretation: '$symbolicNote\n\n$interpretation',
     );
   }
 
@@ -429,7 +434,7 @@ ${recurrentThemes.map((t) => t == 'Loslassen' ? '🍂 Loslassen – Deine Seele 
       maturityLevel: maturityLevel,
       processIntensity: processIntensity,
       recurrentThemes: recurrentThemes,
-      interpretation: interpretation,
+      interpretation: '$symbolicNote\n\n$interpretation',
     );
   }
 
@@ -509,7 +514,7 @@ ${repeatingPatterns.isNotEmpty ? "🔄 WIEDERKEHRENDE MUSTER\n${repeatingPattern
       awarenessLevel: awarenessLevel,
       resistancePoints: resistancePoints,
       integrationOpportunities: integrationOpportunities,
-      interpretation: interpretation,
+      interpretation: '$symbolicNote\n\n$interpretation',
     );
   }
 
@@ -629,7 +634,7 @@ Vertraue deiner inneren Navigation. Sie weiß mehr, als dein Verstand denkt. �
       navigationState: navigationState,
       stillnessAreas: stillnessAreas,
       movementAreas: movementAreas,
-      interpretation: interpretation,
+      interpretation: '$symbolicNote\n\n$interpretation',
     );
   }
 
@@ -653,6 +658,9 @@ Vertraue deiner inneren Navigation. Sie weiß mehr, als dein Verstand denkt. �
                 ? 'Zweiter Return'
                 : 'Zwischen Returns';
 
+    final inSaturnReturn =
+        saturnPhase == 'Erster Return' || saturnPhase == 'Zweiter Return';
+
     // Zyklus-Übereinstimmung
     final cycleAlignment =
         ((cycle7Year / 7) * 50 + (personalYear / 9) * 50).clamp(0.0, 100.0);
@@ -666,7 +674,7 @@ Vertraue deiner inneren Navigation. Sie weiß mehr, als dein Verstand denkt. �
     final overlappingCycles = <String>[
       '7-Jahres-Zyklus: Jahr $cycle7Year',
       'Persönliches Jahr: $personalYear',
-      if (saturnPhase.contains('Return')) 'Saturn Return',
+      if (inSaturnReturn) 'Saturn Return',
     ];
     final rhythmState = cycleAlignment >= 70
         ? 'Harmonisch'
@@ -727,7 +735,7 @@ Aber denk daran: Nur wenn der Baum seine Blätter abwirft, kann er neue austreib
 
 Vertraue: Nach dem Herbst kommt immer ein Frühling.'''}
 
-${saturnPhase.contains('Return') ? '\n\n⭐ BESONDERER HINWEIS: Saturn Return ist KEIN Unglück, sondern eine CHANCE. Die meisten Menschen berichten später: „Es war hart, aber es war das Beste, was mir passieren konnte." Vertraue dem Prozess!' : ''}
+${inSaturnReturn ? '\n\n⭐ BESONDERER HINWEIS: Saturn Return ist KEIN Unglück, sondern eine CHANCE. Die meisten Menschen berichten später: „Es war hart, aber es war das Beste, was mir passieren konnte." Vertraue dem Prozess!' : ''}
 
 💝 PERSÖNLICHE BOTSCHAFT
 
@@ -748,7 +756,7 @@ Dann wird das Leben leichter. Versprochen. ⏰💫''';
       timeQuality: timeQuality,
       overlappingCycles: overlappingCycles,
       rhythmState: rhythmState,
-      interpretation: interpretation,
+      interpretation: '$symbolicNote\n\n$interpretation',
     );
   }
 
@@ -903,7 +911,7 @@ Wo immer du bist: Es ist genau richtig. Genau jetzt. Für genau dich. 🌈💫''
       stabilityState: stabilityState,
       processIntensity: processIntensity,
       umbruchMarkers: umbruchMarkers,
-      interpretation: interpretation,
+      interpretation: '$symbolicNote\n\n$interpretation',
     );
   }
 
@@ -1019,7 +1027,7 @@ Denk daran: DU bist nicht der Spiegel. DU bist der, der HINSCHAUT. Und das macht
       focusIndicator: focusIndicator,
       amplifiedThemes: amplifiedThemes,
       mirrorQuality: mirrorQuality,
-      interpretation: interpretation,
+      interpretation: '$symbolicNote\n\n$interpretation',
     );
   }
 
@@ -1147,30 +1155,33 @@ Denk dran: Wenn du die Welt anders SIEHST, wird sie anders SEIN. So einfach. So 
       flexibilityDegree: flexibilityDegree,
       fixationPoints: fixationPoints,
       perspectiveRange: perspectiveRange,
-      interpretation: interpretation,
+      interpretation: '$symbolicNote\n\n$interpretation',
     );
   }
 
   // ═══════════════════════════════════════════════════════════════
   // TOOL 10: SELBSTBEOBACHTUNGS-ANALYSE
   // ═══════════════════════════════════════════════════════════════
+  ///
+  /// [journalDates] sind die Zeitpunkte echter Tagebuch-Einträge.
   static SelfObservationToolResult calculateSelfObservation(
-    EnergieProfile profile,
-  ) {
+    EnergieProfile profile, {
+    List<DateTime> journalDates = const [],
+  }) {
     final now = DateTime.now();
     final age = _ageYears(profile.birthDate);
     final personalYear = _calculatePersonalYear(profile.birthDate);
 
-    // Simulierte Journal-Einträge (basierend auf Profil)
+    // Hinweise aus dem Profil, keine Tagebuch-Einträge
     final patternLog = <String>[
-      'Wiederkehrendes Thema: Neuanfang (Persönliches Jahr $personalYear)',
-      'Beobachtung: Zyklische Muster alle 7 Jahre',
+      'Thema des Jahres: persönliches Jahr $personalYear',
+      'Siebenjahres-Rhythmus im Lebenslauf',
       if (age % 7 == 0) 'Schwellen-Erfahrung: 7-Jahres-Marke',
     ];
 
     final cycleNotes = <String>[
       '7-Jahres-Zyklus: Jahr ${(age % 7) + 1}',
-      'Saturn-Phase: ${age < 28 ? "Vor-Return" : age >= 28 && age <= 30 ? "Erster Return" : "Zwischen Returns"}',
+      'Saturn-Phase: ${age < 28 ? "Vor-Return" : age <= 30 ? "Erster Return" : age >= 56 && age <= 58 ? "Zweiter Return" : "Zwischen Returns"}',
     ];
 
     final symbolTracker = <String>[
@@ -1180,16 +1191,24 @@ Denk dran: Wenn du die Welt anders SIEHST, wird sie anders SEIN. So einfach. So 
         'Meisterzahl-Jahr',
     ];
 
-    final totalEntries =
-        patternLog.length + cycleNotes.length + symbolTracker.length;
+    final totalEntries = journalDates.length;
+    final activeDays = journalDates
+        .where((d) => now.difference(d).inDays < 30)
+        .map((d) => DateTime(d.year, d.month, d.day))
+        .toSet()
+        .length
+        .clamp(0, 30);
 
-    // Einordnung
-    final observationQuality = totalEntries >= 10
-        ? 'Tiefgehend'
-        : totalEntries >= 5
-            ? 'Differenziert'
-            : 'Oberflächlich';
-    final metacognitiveLevel = ((totalEntries / 15) * 100).clamp(0.0, 100.0);
+    // Einordnung nach den eigenen Einträgen
+    final observationQuality = totalEntries == 0
+        ? 'Noch keine Einträge'
+        : activeDays >= 15
+            ? 'Sehr regelmäßig'
+            : activeDays >= 5
+                ? 'Regelmäßig'
+                : 'Gelegentlich';
+    // Anteil der letzten 30 Tage mit mindestens einem Eintrag.
+    final metacognitiveLevel = activeDays / 30 * 100;
     final trackingFocus = <String>[
       if (personalYear <= 3) 'Manifestation & Aufbau',
       if (personalYear >= 4 && personalYear <= 6) 'Beziehungen & Harmonie',
@@ -1198,24 +1217,23 @@ Denk dran: Wenn du die Welt anders SIEHST, wird sie anders SEIN. So einfach. So 
 
     // Interpretation (persönlich & detailliert)
     final interpretation =
-        '''${profile.firstName}, du beobachtest dich selbst – und das ist schon der Anfang aller Weisheit. Lass uns schauen, WIE du beobachtest:
+        '''${profile.firstName}, hier siehst du, wie regelmäßig du Tagebuch führst und welche Themen dein Profil anregt:
 
 📖 DEIN SELBSTBEOBACHTUNGS-PROFIL
 
-Gesamt-Einträge: $totalEntries
-Meta-kognitives Level: ${metacognitiveLevel.toStringAsFixed(0)}% ${metacognitiveLevel >= 70 ? '– SEHR HOCH! Du denkst über dein Denken nach. Du beobachtest deine Beobachtungen. Das ist Meta-Bewusstsein!' : metacognitiveLevel >= 40 ? '– SOLIDE. Du reflektierst regelmäßig. Das ist mehr, als die meisten tun!' : '– BEGINNEND. Du fängst gerade an, dich selbst zu beobachten. Jeder Meister war mal Anfänger!'}
+Deine Tagebuch-Einträge in der App: $totalEntries
+Tage mit Eintrag in den letzten 30 Tagen: $activeDays
+Regelmäßigkeit: $observationQuality
 
-Beobachtungs-Qualität: $observationQuality ${observationQuality == 'Tiefgehend' ? '🔍 Du schaust unter die Oberfläche! Du siehst nicht nur WAS passiert, sondern WARUM. Das ist echte Selbsterkenntnis!' : observationQuality == 'Differenziert' ? '🎭 Du siehst Nuancen! Nicht nur schwarz-weiß, sondern auch Grautöne. Gut!' : '🌊 Du kratzt an der Oberfläche. Das ist ok für den Anfang! Tiefe kommt mit der Zeit.'}
+${patternLog.isNotEmpty ? '''\n📝 THEMEN AUS DEINEM PROFIL
 
-${patternLog.isNotEmpty ? '''\n📝 MUSTER-LOG (${patternLog.length} Beobachtungen)
+${patternLog.map((p) => '🔎 $p').join('\n\n')}\n\n💡 Je mehr Muster du erkennst, desto mehr Macht hast du über sie. Unbewusste Muster kontrollieren DICH. Bewusste Muster kannst DU kontrollieren!''' : ''}
 
-${patternLog.map((p) => p.contains('Wiederkehrend') ? '🔄 $p – Siehst du es, ${profile.firstName}? Es kommt IMMER WIEDER! Das ist kein Zufall. Das ist ein MUSTER. Und Muster zeigen dir, woran du arbeiten sollst!' : p.contains('Beobachtung') ? '👁️ $p – Du SCHAUST hin. Das allein ist schon heilsam!' : '🔎 $p').join('\n\n')}\n\n💡 Je mehr Muster du erkennst, desto mehr Macht hast du über sie. Unbewusste Muster kontrollieren DICH. Bewusste Muster kannst DU kontrollieren!''' : ''}
-
-${cycleNotes.isNotEmpty ? '''\n\n🔄 ZYKLUS-NOTIZEN (${cycleNotes.length} Einträge)
+${cycleNotes.isNotEmpty ? '''\n\n🔄 ZYKLEN
 
 ${cycleNotes.map((c) => c.contains('7-Jahres') ? '⏰ $c – Der große Rhythmus! Alle 7 Jahre veränderst du dich fundamental. Wo stehst du gerade?' : c.contains('Saturn') ? '🪐 $c – Saturn ist der Lehrmeister der Zeit. Er zeigt dir, was wirklich wichtig ist!' : '📅 $c').join('\n')}\n\n⏳ Zyklen sind wie Atemzüge des Universums. Einatmen (aufbauen), Ausatmen (loslassen), Pause (integrieren). Du kannst MIT dem Rhythmus tanzen – oder dagegen kämpfen. Rate mal, was leichter ist?''' : ''}
 
-${symbolTracker.isNotEmpty ? '''\n\n🔢 SYMBOL-TRACKER (${symbolTracker.length} Symbole)
+${symbolTracker.isNotEmpty ? '''\n\n🔢 DEINE ZAHLEN
 
 ${symbolTracker.map((s) => s.contains('Lebenszahl') ? '🎯 $s – Deine Essenz in einer Zahl! Was bedeutet sie für dich?' : s.contains('Seelenzahl') ? '💖 $s – Die Zahl deiner inneren Sehnsucht!' : s.contains('Meisterzahl') ? '⭐ $s – Du trägst eine Meisterzahl! Das ist Potenzial UND Herausforderung!' : '🔣 $s').join('\n')}\n\n🎭 Symbole sind die Sprache der Seele. Zahlen, Träume, Synchronizitäten – sie alle sprechen zu dir. Du musst nur zuhören!''' : ''}
 
@@ -1225,15 +1243,15 @@ ${trackingFocus.map((t) => t.contains('Manifestation') ? '🌱 Manifestation & A
 
 💝 PERSÖNLICHE BOTSCHAFT
 
-${profile.firstName}, weist du, was der Unterschied ist zwischen Menschen, die sich entwickeln, und denen, die stagnieren?
+${profile.firstName}, weißt du, was der Unterschied ist zwischen Menschen, die sich entwickeln, und denen, die stagnieren?
 
 SELBSTBEOBACHTUNG.
 
-Du tust gerade genau das Richtige: Du schaust hin. Du notierst. Du reflektierst. Das ist wie ein Spiegel für deine Seele.
+Hinschauen, notieren, nachdenken: Das ist wie ein Spiegel für deine Seele.
 
-${totalEntries >= 10 ? 'Mit $totalEntries Einträgen hast du schon eine solide Basis! Je länger du beobachtest, desto klarer werden die Muster. Mach weiter!' : 'Du hast $totalEntries Einträge – das ist ein Anfang! Versuche, regelmäßig zu journalen. Selbst 5 Minuten am Tag verändern alles!'}
+${totalEntries == 0 ? 'Schreib heute deinen ersten Eintrag ins Tagebuch. Schon fünf Minuten genügen.' : totalEntries == 1 ? 'Dein erster Eintrag ist geschrieben. Mit weiteren Einträgen werden Muster sichtbar.' : 'Mit $totalEntries Einträgen kannst du nach Mustern suchen: Lies sie in Ruhe noch einmal durch.'}
 
-Denk daran: Was du beobachtest, verändert sich. Das ist Quantenphysik UND Spiritualität. Deine Aufmerksamkeit ist MACHT.
+Denk daran: Was du beobachtest, verändert sich. Schon die Aufmerksamkeit bewirkt etwas.
 
 Beobachte weiter. Verstehe tiefer. Transformiere dich selbst. 📖✨''';
 
@@ -1248,94 +1266,22 @@ Beobachte weiter. Verstehe tiefer. Transformiere dich selbst. 📖✨''';
       observationQuality: observationQuality,
       metacognitiveLevel: metacognitiveLevel,
       trackingFocus: trackingFocus,
-      interpretation: interpretation,
+      interpretation: '$symbolicNote\n\n$interpretation',
     );
   }
 
   // ═══════════════════════════════════════════════════════════════
   // HILFS-FUNKTIONEN
   // ═══════════════════════════════════════════════════════════════
-  static int _calculateLifePath(DateTime birthDate) {
-    final day = birthDate.day;
-    final month = birthDate.month;
-    final year = birthDate.year;
-    final sum = _reduceToSingleDigit(day) +
-        _reduceToSingleDigit(month) +
-        _reduceToSingleDigit(year);
-    return _reduceToSingleDigit(sum);
-  }
+  static int _calculateLifePath(DateTime birthDate) =>
+      NumerologyEngine.calculateLifePath(birthDate);
 
-  static int _calculateSoulNumber(String firstName, String lastName) {
-    final fullName = '$firstName $lastName';
-    final vowels =
-        fullName.toLowerCase().split('').where((c) => 'aeiouäöü'.contains(c));
-    // fold, not reduce: names without vowels (e.g. 'Glynn Wynn') are valid.
-    final sum = vowels.fold<int>(0, (acc, c) => acc + _letterValue(c));
-    return _reduceToSingleDigit(sum);
-  }
+  static int _calculateSoulNumber(String firstName, String lastName) =>
+      NumerologyEngine.calculateSoulNumber(firstName, lastName);
 
-  static int _calculateExpression(String firstName, String lastName) {
-    final fullName = '$firstName $lastName';
-    final letters = fullName
-        .toLowerCase()
-        .split('')
-        .where((c) => RegExp(r'[a-zäöüß]').hasMatch(c));
-    final sum = letters.fold<int>(0, (acc, c) => acc + _letterValue(c));
-    return _reduceToSingleDigit(sum);
-  }
+  static int _calculateExpression(String firstName, String lastName) =>
+      NumerologyEngine.calculateExpressionNumber(firstName, lastName);
 
-  static int _calculatePersonalYear(DateTime birthDate) {
-    final now = DateTime.now();
-    final day = birthDate.day;
-    final month = birthDate.month;
-    final year = now.year;
-    final sum = _reduceToSingleDigit(day) +
-        _reduceToSingleDigit(month) +
-        _reduceToSingleDigit(year);
-    return _reduceToSingleDigit(sum);
-  }
-
-  static int _reduceToSingleDigit(int number) {
-    while (number > 9 && number != 11 && number != 22 && number != 33) {
-      number =
-          number.toString().split('').map(int.parse).reduce((a, b) => a + b);
-    }
-    return number;
-  }
-
-  static int _letterValue(String letter) {
-    const values = {
-      'a': 1,
-      'b': 2,
-      'c': 3,
-      'd': 4,
-      'e': 5,
-      'f': 6,
-      'g': 7,
-      'h': 8,
-      'i': 9,
-      'j': 1,
-      'k': 2,
-      'l': 3,
-      'm': 4,
-      'n': 5,
-      'o': 6,
-      'p': 7,
-      'q': 8,
-      'r': 9,
-      's': 1,
-      't': 2,
-      'u': 3,
-      'v': 4,
-      'w': 5,
-      'x': 6,
-      'y': 7,
-      'z': 8,
-      'ä': 1,
-      'ö': 6,
-      'ü': 3,
-      'ß': 1,
-    };
-    return values[letter.toLowerCase()] ?? 0;
-  }
+  static int _calculatePersonalYear(DateTime birthDate) =>
+      NumerologyEngine.calculatePersonalYear(birthDate, DateTime.now());
 }

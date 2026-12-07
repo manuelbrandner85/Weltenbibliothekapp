@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import '../../../data/spirit_tables.dart';
+import '../../../utils/wb_error_text.dart';
+
 import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
 import '../../../widgets/wb/wb_emoji_icon.dart';
 import '../../../widgets/wb_empty_text.dart';
@@ -143,21 +146,19 @@ class _ScanTabState extends State<_ScanTab> {
   }
 
   Future<void> _load() async {
-    try {
-      final rows = await _db
+    final rows = await loadSpiritTable(
+      'chakra_symptoms',
+      () async => await _db
           .from('chakra_symptoms')
           .select()
           .order('chakra_number')
-          .order('sort_order');
-      if (!mounted) return;
-      setState(() {
-        _symptoms = List<Map<String, dynamic>>.from(rows);
-        _loading = false;
-      });
-    } catch (_) {
-      if (!mounted) return;
-      setState(() => _loading = false);
-    }
+          .order('sort_order'),
+    );
+    if (!mounted) return;
+    setState(() {
+      _symptoms = rows;
+      _loading = false;
+    });
   }
 
   @override
@@ -699,13 +700,13 @@ class _HistoryTabState extends State<_HistoryTab> {
         });
         return;
       }
-      final metaRows = await _db
-          .from('chakra_symptoms')
-          .select('chakra_number, chakra_name, chakra_color, chakra_emoji');
+      // Namen und Farben der Chakren sind fest, dafür reicht die eingebaute
+      // Tabelle.
+      final metaRows = spiritTableFallback('chakra_symptoms');
       final meta = <int, Map<String, dynamic>>{};
       for (final m in metaRows) {
         final n = m['chakra_number'] as int;
-        meta.putIfAbsent(n, () => Map<String, dynamic>.from(m));
+        meta.putIfAbsent(n, () => m);
       }
       final rows = await _db
           .from('body_scan_results')
@@ -722,7 +723,7 @@ class _HistoryTabState extends State<_HistoryTab> {
       if (!mounted) return;
       setState(() {
         _loading = false;
-        _error = '$e';
+        _error = wbErrorText(e);
       });
     }
   }

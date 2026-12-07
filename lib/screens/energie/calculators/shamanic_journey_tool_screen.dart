@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import '../../../data/spirit_tables.dart';
+import '../../../utils/wb_error_text.dart';
+
 import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
 import '../../../widgets/wb/wb_emoji_icon.dart';
 import '../../../widgets/wb_empty_text.dart';
@@ -830,7 +833,7 @@ class _JourneysSubTabState extends State<_JourneysSubTab> {
       if (!mounted) return;
       setState(() {
         _loading = false;
-        _error = '$e';
+        _error = wbErrorText(e);
       });
     }
   }
@@ -1063,7 +1066,7 @@ class _PowerAnimalsSubTabState extends State<_PowerAnimalsSubTab> {
       if (!mounted) return;
       setState(() {
         _loading = false;
-        _error = '$e';
+        _error = wbErrorText(e);
       });
     }
   }
@@ -1468,7 +1471,6 @@ class _GuidesTab extends StatefulWidget {
 class _GuidesTabState extends State<_GuidesTab> {
   List<Map<String, dynamic>> _rows = [];
   bool _loading = true;
-  String? _error;
 
   @override
   void initState() {
@@ -1477,27 +1479,18 @@ class _GuidesTabState extends State<_GuidesTab> {
   }
 
   Future<void> _load() async {
-    setState(() {
-      _loading = true;
-      _error = null;
-    });
-    try {
-      final rows = await _db
+    final rows = await loadSpiritTable(
+      'shamanic_journey_guides',
+      () async => await _db
           .from('shamanic_journey_guides')
           .select()
-          .order('sort_order', ascending: true);
-      if (!mounted) return;
-      setState(() {
-        _rows = List<Map<String, dynamic>>.from(rows);
-        _loading = false;
-      });
-    } catch (e) {
-      if (!mounted) return;
-      setState(() {
-        _loading = false;
-        _error = '$e';
-      });
-    }
+          .order('sort_order', ascending: true),
+    );
+    if (!mounted) return;
+    setState(() {
+      _rows = rows;
+      _loading = false;
+    });
   }
 
   void _openDetail(Map<String, dynamic> g) {
@@ -1513,21 +1506,6 @@ class _GuidesTabState extends State<_GuidesTab> {
   Widget build(BuildContext context) {
     if (_loading) {
       return const WBLoading(world: WBWorld.energie);
-    }
-    if (_error != null) {
-      return Center(
-        child: Padding(
-          padding: const EdgeInsets.all(24),
-          child: Column(mainAxisSize: MainAxisSize.min, children: [
-            Text(_error!, style: const TextStyle(color: Colors.white54)),
-            const SizedBox(height: 12),
-            TextButton(
-                onPressed: _load,
-                child: const Text('Erneut versuchen',
-                    style: TextStyle(color: _kDeep))),
-          ]),
-        ),
-      );
     }
     return RefreshIndicator(
       color: _kDeep,

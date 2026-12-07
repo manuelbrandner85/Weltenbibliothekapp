@@ -137,14 +137,21 @@ class _CrystalDatabaseScreenState extends State<CrystalDatabaseScreen> {
               ),
             // Crystal List
             Expanded(
-              child: ListView.builder(
-                padding: EdgeInsets.all(16),
-                itemCount: crystals.length,
-                itemBuilder: (context, index) {
-                  final crystal = crystals[index];
-                  return _buildCrystalCard(context, crystal);
-                },
-              ),
+              child: crystals.isEmpty
+                  ? Center(
+                      child: Text(
+                        'Kein passender Kristall gefunden.',
+                        style: TextStyle(color: Colors.white70),
+                      ),
+                    )
+                  : ListView.builder(
+                      padding: EdgeInsets.all(16),
+                      itemCount: crystals.length,
+                      itemBuilder: (context, index) {
+                        final crystal = crystals[index];
+                        return _buildCrystalCard(context, crystal);
+                      },
+                    ),
             ),
           ],
         ),
@@ -246,85 +253,33 @@ class _CrystalDatabaseScreenState extends State<CrystalDatabaseScreen> {
     );
   }
 
+  /// Namen, unter denen Steine hier angezeigt und in der Sammlung gespeichert
+  /// werden, wenn sie in der Bibliothek anders heißen.
+  static const _displayNames = {
+    'Tuerkis': 'Türkis',
+    'Haematit': 'Hämatit',
+    'Lapis Lazuli': 'Lapislazuli',
+    'Aventurin': 'Grüner Aventurin',
+    'Achroit (Weisser Turmalin)': 'Achroit (Weißer Turmalin)',
+  };
+
   List<Map<String, dynamic>> _getCrystalDatabase() {
     return [
-      {
-        'name': 'Amethyst',
-        'symbol': '💜',
-        'chakra': 'Kronenchakra',
-        'color': Color(0xFF9C27B0),
-        'effect':
-            'Spirituelles Wachstum, Intuition, Schutz vor negativen Energien. Beruhigt den Geist.',
-      },
-      {
-        'name': 'Rosenquarz',
-        'symbol': '💗',
-        'chakra': 'Herzchakra',
-        'color': Color(0xFFE91E63),
-        'effect':
-            'Selbstliebe, Mitgefühl, emotionale Heilung. Öffnet das Herz für Liebe.',
-      },
-      {
-        'name': 'Bergkristall',
-        'symbol': '⚪',
-        'chakra': 'Alle Chakren',
-        'color': Color(0xFFFFFFFF),
-        'effect':
-            'Klarheit, Reinigung, Verstärkung. Der universelle Heilstein.',
-      },
-      {
-        'name': 'Citrin',
-        'symbol': '💛',
-        'chakra': 'Solarplexus',
-        'color': Color(0xFFFFEB3B),
-        'effect':
-            'Selbstvertrauen, Fülle, Freude. Zieht Wohlstand und Erfolg an.',
-      },
-      {
-        'name': 'Schwarzer Turmalin',
-        'symbol': '⚫',
-        'chakra': 'Wurzelchakra',
-        'color': Color(0xFF212121),
-        'effect': 'Erdung, Schutz, Abschirmung. Wandelt negative Energie um.',
-      },
-      {
-        'name': 'Lapislazuli',
-        'symbol': '💙',
-        'chakra': 'Stirnchakra',
-        'color': Color(0xFF1976D2),
-        'effect':
-            'Weisheit, Wahrheit, innere Vision. Aktiviert das dritte Auge.',
-      },
-      {
-        'name': 'Türkis',
-        'symbol': '🩵',
-        'chakra': 'Halschakra',
-        'color': Color(0xFF00BCD4),
-        'effect': 'Kommunikation, Selbstausdruck, Heilung. Stärkt die Stimme.',
-      },
-      {
-        'name': 'Karneol',
-        'symbol': '🧡',
-        'chakra': 'Sakralchakra',
-        'color': Color(0xFFFF5722),
-        'effect':
-            'Kreativität, Lebensfreude, Sexualität. Entfacht das innere Feuer.',
-      },
-      {
-        'name': 'Grüner Aventurin',
-        'symbol': '💚',
-        'chakra': 'Herzchakra',
-        'color': Color(0xFF4CAF50),
-        'effect': 'Glück, Optimismus, Herzensfrieden. Der Stein der Gewinner.',
-      },
-      {
-        'name': 'Mondstein',
-        'symbol': '🤍',
-        'chakra': 'Sakralchakra',
-        'color': Color(0xFFECEFF1),
-        'effect':
-            'Weiblichkeit, Intuition, Emotionen. Verbindet mit Mondenergie.',
-      },
+      for (final c in crystalLibrary)
+        // Carneol ist nur eine andere Schreibweise von Karneol.
+        if (c.name != 'Carneol')
+          {
+            'name': _displayNames[c.name] ?? c.name,
+            'symbol': c.emoji,
+            'chakra': switch (c.chakra) {
+              null => 'Alle Chakren',
+              'Solarplexus' => 'Solarplexus',
+              'Krone' => 'Kronenchakra',
+              final chakra => '${chakra}chakra',
+            },
+            'color': c.displayColor,
+            'effect': c.spiritualEffect,
+          },
     ];
   }
 }

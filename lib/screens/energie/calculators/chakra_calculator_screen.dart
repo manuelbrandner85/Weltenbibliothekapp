@@ -1,6 +1,8 @@
+import 'dart:convert';
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import '../../../models/energie_profile.dart';
 import '../../../services/storage_service.dart';
 import '../../../services/spirit_calculations/chakra_engine.dart';
@@ -23,12 +25,10 @@ class _ChakraCalculatorScreenState extends State<ChakraCalculatorScreen>
   bool _isLoading = true;
 
   Map<int, int> _chakraScores = {};
-  // ignore: unused_field
-  Map<String, dynamic>?
-      _dominantChakra; // ⚠️ UNUSED - For future UI enhancement
-  // ignore: unused_field
-  Map<String, dynamic>? _blockedChakra; // ⚠️ UNUSED - For future UI enhancement
   int _overallBalance = 0;
+
+  /// Datum des letzten Chakra-Scans. Null: Werte symbolisch aus dem Profil.
+  DateTime? _scanDate;
   List<String> _recommendations = [];
 
   // Tagebuch-State
@@ -77,10 +77,13 @@ class _ChakraCalculatorScreenState extends State<ChakraCalculatorScreen>
 
   Future<void> _loadProfile() async {
     try {
-      final profile = StorageService().getEnergieProfile();
+      final profile =
+          (await StorageService().loadEnergieProfile())?.forCalculation;
+      final scan = await _loadLatestScan();
       if (!mounted) return;
       setState(() {
         _profile = profile;
+        _scan = scan;
         if (_profile != null) {
           _calculateChakras();
         }
@@ -92,6 +95,28 @@ class _ChakraCalculatorScreenState extends State<ChakraCalculatorScreen>
     }
   }
 
+  Map<int, int>? _scan;
+
+  /// Werte des letzten Chakra-Scans (1-7, in Prozent), falls vorhanden.
+  Future<Map<int, int>?> _loadLatestScan() async {
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      final list = prefs.getStringList('chakra_scans_v1') ?? const <String>[];
+      if (list.isEmpty) return null;
+      final json = jsonDecode(list.first) as Map<String, dynamic>;
+      // Der Scan speichert die Chakren in der Reihenfolge 1 bis 7.
+      final values = (json['scores'] as Map).values.toList();
+      if (values.length != 7) return null;
+      _scanDate = DateTime.tryParse('${json['ts']}');
+      return {
+        for (var i = 0; i < 7; i++)
+          i + 1: ((values[i] as num) * 100).round().clamp(0, 100).toInt(),
+      };
+    } catch (_) {
+      return null;
+    }
+  }
+
   void _calculateChakras() {
     if (_profile == null) return;
 
@@ -100,22 +125,27 @@ class _ChakraCalculatorScreenState extends State<ChakraCalculatorScreen>
         _profile!.birthDate.year;
     final reducedLifePath = _reduceToSingleDigit(lifePathNumber);
 
-    _chakraScores = ChakraEngine.calculateChakraScores(
-      _profile!.firstName,
-      _profile!.lastName,
-      _profile!.birthDate,
-      reducedLifePath,
-    );
+    _chakraScores = _scan ??
+        ChakraEngine.calculateChakraScores(
+          _profile!.firstName,
+          _profile!.lastName,
+          _profile!.birthDate,
+          reducedLifePath,
+        );
 
-    _dominantChakra = ChakraEngine.calculateDominantChakra(reducedLifePath);
-    _blockedChakra = ChakraEngine.calculateBlockedChakra(reducedLifePath + 3);
+    // Mit Scan zählen das stärkste und das schwächste Ergebnis, sonst die
+    // symbolische Zuordnung aus der Lebenszahl.
+    var dominant = ((reducedLifePath - 1) % 7) + 1;
+    var learning = ((reducedLifePath + 2) % 7) + 1;
+    if (_scan != null) {
+      final sorted = _chakraScores.keys.toList()
+        ..sort((a, b) => _chakraScores[a]!.compareTo(_chakraScores[b]!));
+      learning = sorted.first;
+      dominant = sorted.last;
+    }
     _overallBalance = ChakraEngine.calculateOverallBalance(_chakraScores);
-
     _recommendations = ChakraEngine.generateBalanceRecommendations(
-      _chakraScores,
-      ((reducedLifePath - 1) % 7) + 1,
-      ((reducedLifePath + 2) % 7) + 1,
-    );
+        _chakraScores, dominant, learning);
   }
 
   int _reduceToSingleDigit(int number) {
@@ -319,6 +349,15 @@ class _ChakraCalculatorScreenState extends State<ChakraCalculatorScreen>
                   'Balance: $_overallBalance/100',
                   style: TextStyle(
                       fontSize: 13, color: Colors.white.withValues(alpha: 0.6)),
+                ),
+                Text(
+                  _scan == null
+                      ? 'Symbolische Werte aus Name und Geburtsdatum. Mit dem Chakra-Scan siehst du deine eigenen Antworten.'
+                      : _scanDate == null
+                          ? 'Aus deinem letzten Chakra-Scan'
+                          : 'Aus deinem Chakra-Scan vom ${_formatFullDate(_scanDate!)}',
+                  style: TextStyle(
+                      fontSize: 12, color: Colors.white.withValues(alpha: 0.6)),
                 ),
               ],
             ),
@@ -905,8 +944,9 @@ class _ChakraCalculatorScreenState extends State<ChakraCalculatorScreen>
   Widget _buildChakraQuickRating(int chakraIndex, Map<String, dynamic> chakra) {
     final chakraColor = chakra['color'] as Color;
     // Aktueller Wert: erst gewählter Wert, sonst Quiz-Score, sonst 0
-    final current =
+    final percent =
         _tempRatings[chakraIndex] ?? _chakraScores[chakraIndex] ?? 0;
+    final current = (percent / 20).round(); // fünf Sterne = 100 %
     return Padding(
       padding: const EdgeInsets.only(bottom: 12),
       child: Row(
@@ -935,7 +975,7 @@ class _ChakraCalculatorScreenState extends State<ChakraCalculatorScreen>
                 HapticFeedback.selectionClick();
                 setState(() {
                   final next = isLastFilled ? index : index + 1;
-                  _tempRatings[chakraIndex] = next;
+                  _tempRatings[chakraIndex] = next * 20;
                 });
               },
               child: Padding(
@@ -1164,6 +1204,14 @@ class _ChakraCalculatorScreenState extends State<ChakraCalculatorScreen>
     // Lade Einträge aus SharedPreferences oder lokaler Datenbank
     final storage = StorageService();
     final entries = await storage.getChakraJournalEntries();
+    for (final entry in entries) {
+      final raw = entry['date'];
+      entry['date'] =
+          raw is DateTime ? raw : DateTime.tryParse('$raw') ?? DateTime.now();
+    }
+    entries.sort(
+        (a, b) => (b['date'] as DateTime).compareTo(a['date'] as DateTime));
+    if (!mounted) return;
     setState(() {
       _journalEntries = entries;
     });
@@ -1182,9 +1230,10 @@ class _ChakraCalculatorScreenState extends State<ChakraCalculatorScreen>
       mergedScores.putIfAbsent(entry.key, () => entry.value);
     }
 
-    final newEntry = {
-      'date': DateTime.now(),
-      'balance': _overallBalance,
+    final now = DateTime.now();
+    final newEntry = <String, dynamic>{
+      'date': now,
+      'balance': ChakraEngine.calculateOverallBalance(mergedScores),
       'note': _noteController.text,
       'chakraScores': mergedScores.map((k, v) => MapEntry(k.toString(), v)),
     };
@@ -1196,7 +1245,8 @@ class _ChakraCalculatorScreenState extends State<ChakraCalculatorScreen>
     });
 
     // Speichere in SharedPreferences
-    StorageService().saveChakraJournalEntry(newEntry);
+    StorageService()
+        .saveChakraJournalEntry({...newEntry, 'date': now.toIso8601String()});
 
     ScaffoldMessenger.of(context).showSnackBar(
       const SnackBar(
@@ -1273,7 +1323,7 @@ class _ChakraCalculatorScreenState extends State<ChakraCalculatorScreen>
         );
       }
     } finally {
-      setState(() => _isLoadingTracker = false);
+      if (mounted) setState(() => _isLoadingTracker = false);
     }
   }
 

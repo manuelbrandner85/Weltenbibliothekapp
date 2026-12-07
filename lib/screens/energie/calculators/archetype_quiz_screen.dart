@@ -136,6 +136,8 @@ class _ArchetypeQuizScreenState extends State<ArchetypeQuizScreen> {
     ),
   ];
 
+  // Jeder Archetyp kommt in genau vier Antworten vor, damit alle die gleiche
+  // Chance haben.
   static final _questions = [
     _Question(q: 'Sonntagabend mit unverplanter Zeit — was tust du?', a: [
       _Answer('Spazierengehen, einfach sein', 0),
@@ -144,7 +146,7 @@ class _ArchetypeQuizScreenState extends State<ArchetypeQuizScreen> {
       _Answer('Für jemanden kochen', 3),
     ]),
     _Question(q: 'Im Job suchst du vor allem...', a: [
-      _Answer('Sicherheit und Routine', 0),
+      _Answer('Ein Team, in dem ich dazugehöre', 1),
       _Answer('Sinn und Wirkung', 9),
       _Answer('Aufstieg und Anerkennung', 8),
       _Answer('Kreative Freiheit', 7),
@@ -157,13 +159,13 @@ class _ArchetypeQuizScreenState extends State<ArchetypeQuizScreen> {
     ]),
     _Question(q: 'Mein Lieblings-Genre in Büchern/Filmen?', a: [
       _Answer('Romance, Drama', 5),
-      _Answer('Action, Abenteuer', 4),
+      _Answer('Satire, Dystopie', 6),
       _Answer('Mystery, Sci-Fi', 9),
       _Answer('Sachbücher, Philosophie', 10),
     ]),
     _Question(q: 'Was ist dir wichtiger?', a: [
       _Answer('Aufrichtigkeit', 0),
-      _Answer('Erfolg', 2),
+      _Answer('Verantwortung übernehmen', 8),
       _Answer('Tiefe Verbindungen', 5),
       _Answer('Freiheit', 4),
     ]),
@@ -180,16 +182,16 @@ class _ArchetypeQuizScreenState extends State<ArchetypeQuizScreen> {
       _Answer('Der Außenseiter', 6),
     ]),
     _Question(q: 'Welcher Satz beschreibt dich?', a: [
-      _Answer('Ich liebe Menschen.', 3),
+      _Answer('Ich liebe das ganz normale Leben.', 1),
       _Answer('Ich liebe Schönheit.', 5),
       _Answer('Ich liebe Wahrheit.', 10),
       _Answer('Ich liebe das Spiel.', 11),
     ]),
     _Question(q: 'Bei einer Reise willst du am liebsten...', a: [
       _Answer('Etwas Authentisches erleben', 4),
-      _Answer('Tief in eine Kultur eintauchen', 10),
+      _Answer('Mit den Menschen vor Ort zusammensitzen', 1),
       _Answer('Adrenalin und Abenteuer', 2),
-      _Answer('Etwas Lokales mit Insidern entdecken', 11),
+      _Answer('Spontan schauen, was passiert', 11),
     ]),
     _Question(q: 'Was treibt dich an, morgens aufzustehen?', a: [
       _Answer('Verantwortung für andere', 3),
@@ -371,6 +373,11 @@ class _ArchetypeQuizScreenState extends State<ArchetypeQuizScreen> {
     indexed.sort((a, b) => b.value.compareTo(a.value));
     final top3 = indexed.take(3).toList();
     final dominant = _archetypes[top3[0].key];
+    // Gleichstand wird als Mischtyp gezeigt.
+    final tied = [
+      for (final e in indexed)
+        if (e.value == top3[0].value) _archetypes[e.key].name,
+    ];
 
     return ListView(
       padding: const EdgeInsets.fromLTRB(16, 16, 16, 40),
@@ -392,17 +399,21 @@ class _ArchetypeQuizScreenState extends State<ArchetypeQuizScreen> {
             children: [
               WBEmojiIcon(dominant.emoji, size: 72),
               const SizedBox(height: 8),
-              const Text('DEIN DOMINANTER ARCHETYP',
-                  style: TextStyle(
+              Text(
+                  tied.length == 1
+                      ? 'DEIN DOMINANTER ARCHETYP'
+                      : 'MISCHTYP: GLEICH STARK',
+                  style: const TextStyle(
                       color: Colors.white70,
                       fontSize: 11,
                       letterSpacing: 2.5,
                       fontWeight: FontWeight.bold)),
               const SizedBox(height: 6),
-              Text(dominant.name,
-                  style: const TextStyle(
+              Text(tied.join(' · '),
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
                       color: Colors.white,
-                      fontSize: 28,
+                      fontSize: tied.length == 1 ? 28 : 20,
                       fontWeight: FontWeight.bold,
                       letterSpacing: 3)),
               const SizedBox(height: 4),

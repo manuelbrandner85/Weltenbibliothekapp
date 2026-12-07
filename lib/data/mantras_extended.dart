@@ -36,9 +36,9 @@ const List<MantraEntry> mantraLibrary = [
     translit: 'OM (AUM)',
     pronunciation: 'Aaa-Uuu-Mmm (drei Klang-Phasen)',
     simpleTranslation: 'Der Urklang -- Vibration aus der alles entsteht',
-    beginnerExplanation: 'Das einfachste und maechtigste Mantra. Wenn du nicht '
+    beginnerExplanation: 'Das einfachste und mächtigste Mantra. Wenn du nicht '
         'weisst womit anfangen: nimm OM. Drei Klangphasen (Aa-Uu-Mmm) entsprechen '
-        'Schoepfung, Erhaltung, Aufloesung. Jeder kann OM toenen -- selbst leise '
+        'Schöpfung, Erhaltung, Auflösung. Jeder kann OM tönen -- selbst leise '
         'gedacht wirkt es.',
     effects: ['Beruhigung', 'Erdung', 'Meditation', 'Klarheit'],
     situations: [
@@ -55,10 +55,10 @@ const List<MantraEntry> mantraLibrary = [
     sanskrit: 'सो ऽहम्',
     translit: 'So Ham',
     pronunciation: 'Sooo (Einatmen) - Hammm (Ausatmen)',
-    simpleTranslation: 'Ich bin Das -- der natuerliche Atem',
-    beginnerExplanation: 'Das natuerliche Atem-Mantra. Beim Einatmen denkst du '
+    simpleTranslation: 'Ich bin Das -- der natürliche Atem',
+    beginnerExplanation: 'Das natürliche Atem-Mantra. Beim Einatmen denkst du '
         '"So", beim Ausatmen "Ham". Dein Atem macht das ohnehin schon -- du '
-        'machst es nur bewusst. Perfekt fuer Anfaenger und beim Einschlafen.',
+        'machst es nur bewusst. Perfekt für Anfänger und beim Einschlafen.',
     effects: ['Beruhigung', 'Schlaf', 'Atemarbeit', 'Sanfte Praxis'],
     situations: [
       'Beim Einschlafen',
@@ -79,7 +79,7 @@ const List<MantraEntry> mantraLibrary = [
     beginnerExplanation: 'Eines der bekanntesten Mantras. Shiva ist hier kein '
         'Gott "da oben", sondern das reine Bewusstsein in dir. Du verneigst '
         'dich vor deinem eigenen tiefsten Wesen. Wirkt transformativ bei '
-        'tiefen Lebensumbruechen.',
+        'tiefen Lebensumbrüchen.',
     effects: ['Transformation', 'Loslassen', 'Mut', 'Spirituelle Vertiefung'],
     situations: [
       'Bei Lebenswende',
@@ -95,10 +95,10 @@ const List<MantraEntry> mantraLibrary = [
     sanskrit: 'ॐ मणि पद्मे हूँ',
     translit: 'Om Mani Padme Hum',
     pronunciation: 'Om Mah-ni Pad-meh Hum',
-    simpleTranslation: 'Das Juwel im Lotus -- universelles Mitgefuehl',
-    beginnerExplanation: 'Das Mitgefuehls-Mantra des tibetischen Buddhismus. '
-        'Du rufst die Qualitaet des Mitgefuehls in dir wach -- fuer dich und '
-        'fuer andere. Besonders schoen wenn du wuetend, urteilend oder hart '
+    simpleTranslation: 'Das Juwel im Lotus -- universelles Mitgefühl',
+    beginnerExplanation: 'Das Mitgefühls-Mantra des tibetischen Buddhismus. '
+        'Du rufst die Qualität des Mitgefühls in dir wach -- für dich und '
+        'für andere. Besonders schön wenn du wütend, urteilend oder hart '
         'gegen dich selbst bist.',
     effects: ['Mitgefuehl', 'Selbstmitgefuehl', 'Versoehnung', 'Sanftheit'],
     situations: [
@@ -117,9 +117,9 @@ const List<MantraEntry> mantraLibrary = [
     translit: 'Gayatri-Mantra',
     pronunciation: 'Om Bhuur Bhuu-vah Sva-ha. Tat Sa-vee-tur Va-rein-yam.',
     simpleTranslation: 'Anrufung des Sonnen-Lichts -- Erleuchtung des Geistes',
-    beginnerExplanation: 'Das aelteste und ehrwuerdigste Mantra der vedischen '
+    beginnerExplanation: 'Das älteste und ehrwürdigste Mantra der vedischen '
         'Tradition. Du rufst das Licht der Sonne in deinen Geist. '
-        'Klassisch bei Sonnenaufgang gesungen. Wirkt klaerend und erhebend.',
+        'Klassisch bei Sonnenaufgang gesungen. Wirkt klärend und erhebend.',
     effects: ['Klarheit', 'Erleuchtung', 'Konzentration', 'Morgenenergie'],
     situations: [
       'Morgens beim Aufstehen',
@@ -137,8 +137,8 @@ const List<MantraEntry> mantraLibrary = [
     pronunciation: 'Om Gam Ga-na-pa-tai-eh Na-ma-ha',
     simpleTranslation: 'Anrufung Ganeshas -- der die Hindernisse beseitigt',
     beginnerExplanation: 'Vor jedem Neubeginn klassisch gesungen. Ganesha (der '
-        'Elefantenkopf-Gott) steht fuer die Beseitigung von Hindernissen. '
-        'Innerlich gesehen: du raeumst innere Blockaden weg.',
+        'Elefantenkopf-Gott) steht für die Beseitigung von Hindernissen. '
+        'Innerlich gesehen: du räumst innere Blockaden weg.',
     effects: ['Neuanfang', 'Hindernis-Loesung', 'Mut', 'Klarheit'],
     situations: [
       'Vor neuem Projekt',
@@ -155,10 +155,10 @@ const List<MantraEntry> mantraLibrary = [
     sanskrit: 'ॐ शान्तिः शान्तिः शान्तिः',
     translit: 'Om Shanti Shanti Shanti',
     pronunciation: 'Om Shaaan-ti Shaaan-ti Shaaan-ti',
-    simpleTranslation: 'Friede in Koerper, Geist und Seele',
+    simpleTranslation: 'Friede in Körper, Geist und Seele',
     beginnerExplanation:
         'Friedens-Mantra. Drei Shanti = Friede auf drei Ebenen '
-        '(Koerper, Geist, Seele). Ideal als Abschluss von Meditation oder '
+        '(Körper, Geist, Seele). Ideal als Abschluss von Meditation oder '
         'wenn du zur Ruhe kommen willst.',
     effects: ['Friede', 'Beruhigung', 'Abschluss', 'Sanftheit'],
     situations: [
@@ -175,10 +175,10 @@ const List<MantraEntry> mantraLibrary = [
     sanskrit: 'लोकाः समस्ताः सुखिनो भवन्तु',
     translit: 'Lokah Samastah Sukhino Bhavantu',
     pronunciation: 'Lo-kah Sa-mas-taah Sukh-ee-no Bha-van-tu',
-    simpleTranslation: 'Moegen alle Wesen gluecklich sein',
-    beginnerExplanation: 'Wunsch fuer alle Wesen. Du sendest gutes mit deinem '
-        'Atem in die Welt. Wirkt erstaunlich tief auch fuer dich selbst -- '
-        'wenn du Gluck wuenscht, wirst du selbst empfaenglicher dafuer.',
+    simpleTranslation: 'Mögen alle Wesen glücklich sein',
+    beginnerExplanation: 'Wunsch für alle Wesen. Du sendest gutes mit deinem '
+        'Atem in die Welt. Wirkt erstaunlich tief auch für dich selbst -- '
+        'wenn du Gluck wünscht, wirst du selbst empfänglicher dafür.',
     effects: ['Mitgefuehl', 'Verbundenheit', 'Freude', 'Grosszuegigkeit'],
     situations: [
       'Wenn du einsam bist',
@@ -198,7 +198,7 @@ const List<MantraEntry> mantraLibrary = [
     simpleTranslation: 'Wahrheit ist mein Name -- ich bin Wahrheit',
     beginnerExplanation: 'Kundalini-Yoga-Mantra. Sehr direkt: du erinnerst '
         'dich daran, dass dein innerstes Wesen wahr und echt ist. Bei '
-        'Unsicherheit ueber dich selbst sehr klaerend.',
+        'Unsicherheit über dich selbst sehr klärend.',
     effects: ['Authentizitaet', 'Selbstvertrauen', 'Klarheit'],
     situations: [
       'Vor wichtigem Gespraech',
@@ -213,10 +213,10 @@ const List<MantraEntry> mantraLibrary = [
     sanskrit: 'ॐ श्रीं महालक्ष्म्यै नमः',
     translit: 'Om Shrim Mahalakshmiyei Namaha',
     pronunciation: 'Om Shriim Ma-ha-laksh-mi-jei Na-ma-ha',
-    simpleTranslation: 'Anrufung der Fuelle (Lakshmi-Mantra)',
-    beginnerExplanation: 'Klassisches Wohlstands- und Fuelle-Mantra. Lakshmi '
-        'steht fuer Reichtum in allen Formen -- Liebe, Gesundheit, materiell. '
-        'Bei chronischer Mangel-Stimmung sehr nuetzlich.',
+    simpleTranslation: 'Anrufung der Fülle (Lakshmi-Mantra)',
+    beginnerExplanation: 'Klassisches Wohlstands- und Fülle-Mantra. Lakshmi '
+        'steht für Reichtum in allen Formen -- Liebe, Gesundheit, materiell. '
+        'Bei chronischer Mangel-Stimmung sehr nützlich.',
     effects: ['Wohlstand', 'Fuelle', 'Empfaenglichkeit', 'Dankbarkeit'],
     situations: [
       'Bei Geldsorgen',
@@ -233,8 +233,8 @@ const List<MantraEntry> mantraLibrary = [
     translit: 'Om Tare Tuttare Ture Soha',
     pronunciation: 'Om Ta-reh Tut-ta-reh Tu-reh So-ha',
     simpleTranslation: 'Anrufung von Tara -- der Mutter der Befreiung',
-    beginnerExplanation: 'Tibetisches Mantra der Gruenen Tara. Sie ist die '
-        'schnelle, mitfuehlende Beschuetzerin. Bei akuter Angst oder Panik '
+    beginnerExplanation: 'Tibetisches Mantra der Grünen Tara. Sie ist die '
+        'schnelle, mitfühlende Beschützerin. Bei akuter Angst oder Panik '
         'sehr stark.',
     effects: ['Schutz', 'Mut', 'Angstaufloesung', 'Sanftheit'],
     situations: [

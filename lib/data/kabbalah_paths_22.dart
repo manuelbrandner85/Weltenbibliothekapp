@@ -56,10 +56,10 @@ const List<LessonSeriesEntry> kabbalahPaths22 = [
     code: 'p15',
     symbol: 'ה',
     title: 'Pfad 15 — Heh',
-    subtitle: 'Der Stern · Chokmah → Tipheret · Wassermann',
+    subtitle: 'Der Herrscher · Chokmah → Tipheret · Widder',
     meaning:
         'Heh = Fenster, das Licht durchlässt. Verbindet Vater-Weisheit mit '
-        'Sonne — Hoffnung, neue Sicht, das Funkeln am Horizont.',
+        'Sonne — klare Sicht, Ordnung und der Mut, eine Richtung vorzugeben.',
     reflection:
         'Welche Vision leitet dich gerade — auch wenn sie noch weit entfernt scheint?',
   ),

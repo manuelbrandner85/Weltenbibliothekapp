@@ -25,6 +25,14 @@ import '../../../widgets/cinematic/wb_glass_app_bar.dart';
 import '../../../widgets/cinematic/wb_vignette.dart';
 import '../../../widgets/wb/wb_emoji_icon.dart';
 
+/// Lebenstage in Kalendertagen. Mit UTC, damit die Sommerzeit keinen Tag kostet.
+int _daysSince(DateTime birth, [int offset = 0]) {
+  final now = DateTime.now();
+  return DateTime.utc(now.year, now.month, now.day + offset)
+      .difference(DateTime.utc(birth.year, birth.month, birth.day))
+      .inDays;
+}
+
 class BiorhythmChartScreen extends StatefulWidget {
   const BiorhythmChartScreen({super.key});
 
@@ -83,7 +91,7 @@ class _BiorhythmChartScreenState extends State<BiorhythmChartScreen>
   }
 
   Future<void> _prefillFromProfile() async {
-    final p = await StorageService().loadEnergieProfile();
+    final p = (await StorageService().loadEnergieProfile())?.forCalculation;
     if (p == null || !mounted) return;
     setState(() {
       _birthDate = p.birthDate;
@@ -131,11 +139,7 @@ class _BiorhythmChartScreenState extends State<BiorhythmChartScreen>
   }
 
   double _cycleValue(int cycleLength, int dayOffset) {
-    final daysSinceBirth = DateTime.now()
-        .add(Duration(days: dayOffset))
-        .difference(_birthDate)
-        .inDays
-        .toDouble();
+    final daysSinceBirth = _daysSince(_birthDate, dayOffset);
     return math.sin(2 * math.pi * daysSinceBirth / cycleLength);
   }
 
@@ -155,11 +159,11 @@ class _BiorhythmChartScreenState extends State<BiorhythmChartScreen>
     final days = t.difference(ref).inSeconds / 86400.0;
     final phase = (days / 29.530588853) % 1.0;
     if (phase < 0.05 || phase > 0.95) return '🌑 Neumond';
-    if (phase < 0.25) return '🌒 zunehmend';
+    if (phase < 0.20) return '🌒 zunehmend';
     if (phase < 0.30) return '🌓 1. Viertel';
-    if (phase < 0.5) return '🌔 zunehmend voll';
+    if (phase < 0.45) return '🌔 zunehmend voll';
     if (phase < 0.55) return '🌕 Vollmond';
-    if (phase < 0.75) return '🌖 abnehmend';
+    if (phase < 0.70) return '🌖 abnehmend';
     if (phase < 0.80) return '🌗 letztes Viertel';
     return '🌘 abnehmend';
   }
@@ -333,7 +337,7 @@ class _BiorhythmChartScreenState extends State<BiorhythmChartScreen>
                         ),
                       ),
                       Text(
-                        '${DateTime.now().difference(_birthDate).inDays} Tage gelebt',
+                        '${_daysSince(_birthDate)} Tage gelebt',
                         style: const TextStyle(
                           color: Colors.white54,
                           fontSize: 11,
@@ -889,11 +893,7 @@ class _BiorhythmChartPainter extends CustomPainter {
 
       for (int i = 0; i < maxVisible && i <= windowDays; i++) {
         final dayOffset = startOffset + i;
-        final daysSinceBirth = DateTime.now()
-            .add(Duration(days: dayOffset))
-            .difference(birthDate)
-            .inDays
-            .toDouble();
+        final daysSinceBirth = _daysSince(birthDate, dayOffset);
         final v = math.sin(2 * math.pi * daysSinceBirth / c.length);
         final x = padX + (i / windowDays) * plotW;
         final y = centerY - (v * plotH / 2 * 0.9);
@@ -912,22 +912,10 @@ class _BiorhythmChartPainter extends CustomPainter {
       for (int i = 1; i < maxVisible && i <= windowDays; i++) {
         final dayOffset = startOffset + i;
         final v0 = math.sin(
-          2 *
-              math.pi *
-              DateTime.now()
-                  .add(Duration(days: dayOffset - 1))
-                  .difference(birthDate)
-                  .inDays /
-              c.length,
+          2 * math.pi * _daysSince(birthDate, dayOffset - 1) / c.length,
         );
         final v1 = math.sin(
-          2 *
-              math.pi *
-              DateTime.now()
-                  .add(Duration(days: dayOffset))
-                  .difference(birthDate)
-                  .inDays /
-              c.length,
+          2 * math.pi * _daysSince(birthDate, dayOffset) / c.length,
         );
         if (v0.sign != v1.sign) {
           final x = padX + (i / windowDays) * plotW;

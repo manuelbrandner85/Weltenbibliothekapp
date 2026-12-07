@@ -93,6 +93,13 @@ extension _Widgets2 on _GematriaCalculatorScreenState {
         const SizedBox(height: 12),
         _buildResultCard(
             'PYTHAGORÄISCH', _calcPythagorean, const Color(0xFFE91E63), '🔢'),
+        const SizedBox(height: 12),
+        Text(
+          'Hebräische Umschrift: ${GematriaEngine.toHebrew(_calcName)}\n'
+          'Buchstabe für Buchstabe übertragen. Eine andere Schreibweise ergibt einen anderen Wert.',
+          style: const TextStyle(
+              color: Colors.white70, fontSize: 12, height: 1.5),
+        ),
       ],
     );
   }

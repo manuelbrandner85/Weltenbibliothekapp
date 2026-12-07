@@ -615,11 +615,11 @@ const _grundlagenFragen = <_QuizQuestion>[
         'Die Ausdruckszahl (Expression) wird aus allen Buchstaben des Geburtsnamens berechnet und zeigt deine Talente.',
   ),
   _QuizQuestion(
-    question: 'Wie lange dauert ein numerologischer Lebenszyklus?',
+    question: 'Wie lange dauert ein Zyklus der persönlichen Jahre?',
     options: ['9 Jahre', '7 Jahre', '12 Jahre', '28 Jahre'],
     correctIndex: 0,
     explanation:
-        'Der Persoenliche-Jahre-Zyklus laeuft ueber 9 Jahre, danach beginnt ein neuer Zyklus auf hoeherer Spirale.',
+        'Die persönlichen Jahre laufen von 1 bis 9, danach beginnt ein neuer Zyklus. Die drei großen Lebenszyklen dauern in dieser App dagegen je 28 Jahre.',
   ),
   _QuizQuestion(
     question: 'Welcher Wert hat der Buchstabe A im pythagoraeischen System?',

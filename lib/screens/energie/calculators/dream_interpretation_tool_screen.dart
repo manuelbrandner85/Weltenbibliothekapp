@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
+import '../../../data/spirit_tables.dart';
 import '../../../services/dream_symbol_matcher.dart';
 
 import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
@@ -510,21 +511,19 @@ class _LexiconTabState extends State<_LexiconTab> {
   }
 
   Future<void> _load() async {
-    try {
-      final data = await _db
+    final data = await loadSpiritTable(
+      'dream_symbols',
+      () async => await _db
           .from('dream_symbols')
           .select('symbol_key, symbol_name, category, emoji, meanings')
-          .order('sort_order');
-      if (!mounted) return;
-      setState(() {
-        _symbols = List<Map<String, dynamic>>.from(data);
-        _applyFilter();
-        _loading = false;
-      });
-    } catch (_) {
-      if (!mounted) return;
-      setState(() => _loading = false);
-    }
+          .order('sort_order'),
+    );
+    if (!mounted) return;
+    setState(() {
+      _symbols = data;
+      _applyFilter();
+      _loading = false;
+    });
   }
 
   void _applyFilter() {

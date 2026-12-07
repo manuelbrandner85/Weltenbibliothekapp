@@ -14,6 +14,8 @@
 /// - Symbol-Zahlen-Resonanz
 library;
 
+import 'letter_normalizer.dart';
+
 class GematriaEngine {
   /// Hebräisches Alphabet mit Standardwerten (Mispar Hechrachi)
   static const Map<String, int> _hebrewStandard = {
@@ -153,7 +155,7 @@ class GematriaEngine {
   /// Berechne Lateinische Gematria (Simple)
   static int calculateLatinSimple(String text) {
     int sum = 0;
-    final upperText = text.toUpperCase();
+    final upperText = normalizeLetters(text);
 
     for (int i = 0; i < upperText.length; i++) {
       final char = upperText[i];
@@ -167,7 +169,7 @@ class GematriaEngine {
   /// Berechne Englische Gematria
   static int calculateEnglishGematria(String text) {
     int sum = 0;
-    final upperText = text.toUpperCase();
+    final upperText = normalizeLetters(text);
 
     for (int i = 0; i < upperText.length; i++) {
       final char = upperText[i];
@@ -305,6 +307,87 @@ class GematriaEngine {
     return sum;
   }
 
+  // ── Umschrift: lateinische Namen Buchstabe für Buchstabe übertragen ──
+  //
+  // Nach dem Klang im Deutschen, erst Buchstabengruppen, dann Einzelbuchstaben.
+  // Das ist eine Übertragung und keine überlieferte Schreibweise des Namens.
+
+  static const Map<String, String> _toHebrewMap = {
+    'SCH': 'ש', 'SH': 'ש', 'CH': 'ח', 'TH': 'ת', 'PH': 'פ', 'TZ': 'צ', //
+    'TS': 'צ', 'CK': 'ק', //
+    'A': 'א', 'B': 'ב', 'C': 'כ', 'D': 'ד', 'E': 'ה', 'F': 'פ', 'G': 'ג', //
+    'H': 'ה', 'I': 'י', 'J': 'י', 'K': 'ק', 'L': 'ל', 'M': 'מ', 'N': 'נ', //
+    'O': 'ו', 'P': 'פ', 'Q': 'ק', 'R': 'ר', 'S': 'ס', 'T': 'ט', 'U': 'ו', //
+    'V': 'ו', 'W': 'ו', 'X': 'קס', 'Y': 'י', 'Z': 'ז', //
+  };
+
+  static const Map<String, String> _toGreekMap = {
+    'SCH': 'Σ', 'SH': 'Σ', 'CH': 'Χ', 'TH': 'Θ', 'PH': 'Φ', 'PS': 'Ψ', //
+    'CK': 'Κ', //
+    'A': 'Α', 'B': 'Β', 'C': 'Κ', 'D': 'Δ', 'E': 'Ε', 'F': 'Φ', 'G': 'Γ', //
+    'H': 'Η', 'I': 'Ι', 'J': 'Ι', 'K': 'Κ', 'L': 'Λ', 'M': 'Μ', 'N': 'Ν', //
+    'O': 'Ο', 'P': 'Π', 'Q': 'Κ', 'R': 'Ρ', 'S': 'Σ', 'T': 'Τ', 'U': 'Υ', //
+    'V': 'Β', 'W': 'Β', 'X': 'Ξ', 'Y': 'Υ', 'Z': 'Ζ', //
+  };
+
+  static const Map<String, String> _toArabicMap = {
+    'SCH': 'ش', 'SH': 'ش', 'CH': 'خ', 'TH': 'ث', 'PH': 'ف', 'CK': 'ك', //
+    'A': 'ا', 'B': 'ب', 'C': 'ك', 'D': 'د', 'E': 'ي', 'F': 'ف', 'G': 'ج', //
+    'H': 'ه', 'I': 'ي', 'J': 'ي', 'K': 'ك', 'L': 'ل', 'M': 'م', 'N': 'ن', //
+    'O': 'و', 'P': 'ب', 'Q': 'ق', 'R': 'ر', 'S': 'س', 'T': 'ت', 'U': 'و', //
+    'V': 'ف', 'W': 'و', 'X': 'كس', 'Y': 'ي', 'Z': 'ز', //
+  };
+
+  /// Am Wortende schreibt das Hebräische fünf Buchstaben anders.
+  static const Map<String, String> _hebrewFinals = {
+    'כ': 'ך',
+    'מ': 'ם',
+    'נ': 'ן',
+    'פ': 'ף',
+    'צ': 'ץ',
+  };
+
+  static String _transliterate(String text, Map<String, String> map) {
+    final latin = normalizeLetters(text);
+    final sb = StringBuffer();
+    var i = 0;
+    while (i < latin.length) {
+      var step = 1;
+      String? target;
+      for (var n = 3; n >= 1 && target == null; n--) {
+        if (i + n > latin.length) continue;
+        target = map[latin.substring(i, i + n)];
+        if (target != null) step = n;
+      }
+      sb.write(target ?? latin[i]);
+      i += step;
+    }
+    return sb.toString();
+  }
+
+  /// Überträgt lateinische Buchstaben ins Hebräische, mit Endbuchstaben.
+  /// Text, der schon hebräisch ist, bleibt unverändert.
+  static String toHebrew(String text) {
+    if (!RegExp('[A-Z]').hasMatch(normalizeLetters(text))) return text;
+    return _transliterate(text, _toHebrewMap).split(' ').map((word) {
+      if (word.length < 2) return word;
+      final last = word[word.length - 1];
+      return word.substring(0, word.length - 1) + (_hebrewFinals[last] ?? last);
+    }).join(' ');
+  }
+
+  /// Überträgt lateinische Buchstaben ins Griechische.
+  static String toGreek(String text) =>
+      RegExp('[A-Z]').hasMatch(normalizeLetters(text))
+          ? _transliterate(text, _toGreekMap)
+          : text;
+
+  /// Überträgt lateinische Buchstaben ins Arabische.
+  static String toArabic(String text) =>
+      RegExp('[A-Z]').hasMatch(normalizeLetters(text))
+          ? _transliterate(text, _toArabicMap)
+          : text;
+
   /// Berechne Wort-Zahl-Resonanz
   /// Vergleicht numerologischen Wert mit Gematria-Wert
   static Map<String, dynamic> calculateWordNumberResonance(
@@ -358,7 +441,7 @@ class GematriaEngine {
   /// Berechne Buchstaben-Häufigkeit im Namen
   static Map<String, int> calculateLetterFrequency(String text) {
     final frequency = <String, int>{};
-    final upperText = text.toUpperCase();
+    final upperText = normalizeLetters(text);
 
     for (int i = 0; i < upperText.length; i++) {
       final char = upperText[i];
@@ -468,7 +551,7 @@ class GematriaEngine {
 
   // Wrapper-Methoden für einfachere API
   static int calculateHebrewGematria(String text) =>
-      calculateHebrewStandard(text);
+      calculateHebrewStandard(toHebrew(text));
   static int calculateLatinGematria(String text) => calculateLatinSimple(text);
   static int calculateOrdinalGematria(String text) =>
       calculateLatinSimple(text);

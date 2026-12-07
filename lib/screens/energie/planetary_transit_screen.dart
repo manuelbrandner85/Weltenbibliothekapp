@@ -530,8 +530,8 @@ class _PlanetaryTransitScreenState extends State<PlanetaryTransitScreen>
   }
 
   // ── TAB 3: Finsternisse-Kalender ─────────────────────────────────────────
-  // Daten aus NASA GSFC Eclipse Catalog (Solar: eclipse.gsfc.nasa.gov/solar.html
-  // Lunar: eclipse.gsfc.nasa.gov/lunar.html). UTC-Maxima, manuell kuratiert.
+  // Alle Finsternisse 2026-2030 nach NASA GSFC, SEdecade2021 und LEdecade2021
+  // (eclipse.gsfc.nasa.gov).
   // Hinweis: kein `const` möglich — DateTime.utc() hat keinen const-Konstruktor.
   static final List<_Eclipse> _eclipses = [
     // 2026
@@ -539,28 +539,28 @@ class _PlanetaryTransitScreenState extends State<PlanetaryTransitScreen>
       date: _d(2026, 2, 17),
       type: 'Sonne (ringförmig)',
       name: 'Antarktis-Sonnenfinsternis',
-      region: 'Antarktis, Südspitze Afrikas',
-      meaning: 'Wassermann-Energie · Loslassen kollektiver Strukturen',
+      region: 'Antarktis, teilweise Südamerika und Südafrika',
+      meaning: 'Wassermann · Loslassen kollektiver Strukturen',
     ),
     _Eclipse(
       date: _d(2026, 3, 3),
       type: 'Mond (Total)',
       name: 'Totale Mondfinsternis',
-      region: 'Pazifik, Amerika, Asien',
+      region: 'Ostasien, Australien, Pazifik, Amerika',
       meaning: 'Jungfrau · klare Erkenntnis durch Schatten',
     ),
     _Eclipse(
       date: _d(2026, 8, 12),
       type: 'Sonne (Total)',
       name: 'Spanien-Total-Sonnenfinsternis',
-      region: 'Grönland, Island, Spanien',
+      region: 'Arktis, Grönland, Island, Spanien',
       meaning: 'Löwe · neue Identität sichtbar machen',
     ),
     _Eclipse(
       date: _d(2026, 8, 28),
       type: 'Mond (partiell)',
       name: 'Partielle Mondfinsternis',
-      region: 'Amerika, Europa, Afrika',
+      region: 'Ostpazifik, Amerika, Europa, Afrika',
       meaning: 'Fische · Auflösen alter Träume',
     ),
     // 2027
@@ -572,26 +572,54 @@ class _PlanetaryTransitScreenState extends State<PlanetaryTransitScreen>
       meaning: 'Wassermann · Innovation jenseits Konvention',
     ),
     _Eclipse(
+      date: _d(2027, 2, 20),
+      type: 'Mond (Halbschatten)',
+      name: 'Halbschatten-Mondfinsternis',
+      region: 'Amerika, Europa, Afrika, Asien',
+      meaning: 'Jungfrau · Ordnung im Alltag prüfen',
+    ),
+    _Eclipse(
+      date: _d(2027, 7, 18),
+      type: 'Mond (Halbschatten)',
+      name: 'Halbschatten-Mondfinsternis',
+      region: 'Ostafrika, Asien, Australien, Pazifik',
+      meaning: 'Steinbock · Ziele leise nachjustieren',
+    ),
+    _Eclipse(
       date: _d(2027, 8, 2),
       type: 'Sonne (Total)',
       name: 'Sahara-Total-Sonnenfinsternis',
-      region: 'Marokko, Spanien, Ägypten, Saudi',
+      region: 'Marokko, Spanien, Algerien, Libyen, Ägypten, Saudi-Arabien',
       meaning: 'Löwe · seltene 6:23 Min Totalität',
+    ),
+    _Eclipse(
+      date: _d(2027, 8, 17),
+      type: 'Mond (Halbschatten)',
+      name: 'Halbschatten-Mondfinsternis',
+      region: 'Pazifik, Amerika',
+      meaning: 'Wassermann · Platz in der Gemeinschaft',
     ),
     // 2028
     _Eclipse(
       date: _d(2028, 1, 12),
       type: 'Mond (partiell)',
       name: 'Partielle Mondfinsternis',
-      region: 'Europa, Afrika, Asien',
+      region: 'Amerika, Europa, Afrika',
       meaning: 'Krebs · familiäre Wurzeln klären',
     ),
     _Eclipse(
       date: _d(2028, 1, 26),
       type: 'Sonne (ringförmig)',
       name: 'Ringförmige über Spanien',
-      region: 'Ecuador, Brasilien, Spanien',
+      region: 'Ecuador, Peru, Brasilien, Spanien, Portugal',
       meaning: 'Wassermann · kollektives Erwachen',
+    ),
+    _Eclipse(
+      date: _d(2028, 7, 6),
+      type: 'Mond (partiell)',
+      name: 'Partielle Mondfinsternis',
+      region: 'Europa, Afrika, Asien, Australien',
+      meaning: 'Steinbock · Verantwortung neu verteilen',
     ),
     _Eclipse(
       date: _d(2028, 7, 22),
@@ -600,33 +628,54 @@ class _PlanetaryTransitScreenState extends State<PlanetaryTransitScreen>
       region: 'Australien, Neuseeland',
       meaning: 'Krebs · emotionale Heimkehr',
     ),
+    _Eclipse(
+      date: _d(2028, 12, 31),
+      type: 'Mond (Total)',
+      name: 'Totale Mondfinsternis',
+      region: 'Europa, Afrika, Asien, Australien, Pazifik',
+      meaning: 'Krebs · Gefühle zum Jahreswechsel klären',
+    ),
     // 2029
     _Eclipse(
       date: _d(2029, 1, 14),
       type: 'Sonne (partiell)',
       name: 'Partielle Sonnenfinsternis',
-      region: 'Arktis, Nord-Europa',
+      region: 'Nord- und Mittelamerika',
       meaning: 'Steinbock · Strukturbruch',
     ),
     _Eclipse(
       date: _d(2029, 6, 12),
       type: 'Sonne (partiell)',
       name: 'Partielle Sonnenfinsternis',
-      region: 'Arktis',
+      region: 'Arktis, Skandinavien, Alaska, Nordasien, Nordkanada',
       meaning: 'Zwillinge · Wahrheit aus mehreren Perspektiven',
     ),
     _Eclipse(
       date: _d(2029, 6, 26),
       type: 'Mond (Total)',
       name: 'Totale Mondfinsternis',
-      region: 'Amerika, Europa, Afrika',
+      region: 'Amerika, Europa, Afrika, Naher Osten',
       meaning: 'Steinbock · Karriere/Lebensaufgabe-Wendepunkt',
+    ),
+    _Eclipse(
+      date: _d(2029, 7, 11),
+      type: 'Sonne (partiell)',
+      name: 'Partielle Sonnenfinsternis',
+      region: 'Süden von Chile und Argentinien',
+      meaning: 'Krebs · Geborgenheit neu finden',
+    ),
+    _Eclipse(
+      date: _d(2029, 12, 5),
+      type: 'Sonne (partiell)',
+      name: 'Partielle Sonnenfinsternis',
+      region: 'Süden von Chile und Argentinien, Antarktis',
+      meaning: 'Schütze · Überzeugungen prüfen',
     ),
     _Eclipse(
       date: _d(2029, 12, 20),
       type: 'Mond (Total)',
       name: 'Totale Mondfinsternis',
-      region: 'Pazifik, Asien',
+      region: 'Amerika, Europa, Afrika, Asien',
       meaning: 'Zwillinge · Kommunikations-Klärung',
     ),
     // 2030
@@ -634,8 +683,15 @@ class _PlanetaryTransitScreenState extends State<PlanetaryTransitScreen>
       date: _d(2030, 6, 1),
       type: 'Sonne (ringförmig)',
       name: 'Sahara-Ringförmige',
-      region: 'Algerien, Tunesien, Griechenland, Russland',
+      region: 'Algerien, Tunesien, Griechenland, Türkei, Russland, Nordchina, Japan',
       meaning: 'Zwillinge · neue Lernfelder',
+    ),
+    _Eclipse(
+      date: _d(2030, 6, 15),
+      type: 'Mond (partiell)',
+      name: 'Partielle Mondfinsternis',
+      region: 'Europa, Afrika, Asien, Australien',
+      meaning: 'Schütze · Sinn und Richtung klären',
     ),
     _Eclipse(
       date: _d(2030, 11, 25),
@@ -643,6 +699,13 @@ class _PlanetaryTransitScreenState extends State<PlanetaryTransitScreen>
       name: 'Süd-Afrika-Total',
       region: 'Botswana, Südafrika, Australien',
       meaning: 'Schütze · Sinnsuche und Expansion',
+    ),
+    _Eclipse(
+      date: _d(2030, 12, 9),
+      type: 'Mond (Halbschatten)',
+      name: 'Halbschatten-Mondfinsternis',
+      region: 'Amerika, Europa, Afrika, Asien',
+      meaning: 'Zwillinge · genau zuhören',
     ),
   ];
 
@@ -973,7 +1036,7 @@ class _PlanetaryTransitScreenState extends State<PlanetaryTransitScreen>
   }
 
   Widget _buildMoonPhaseCard(double phase, String phaseName) {
-    final illumination = (phase < 0.5 ? phase * 2 : (1 - phase) * 2) * 100;
+    final illumination = (1 - math.cos(2 * math.pi * phase)) / 2 * 100;
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(

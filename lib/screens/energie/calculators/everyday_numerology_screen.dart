@@ -86,7 +86,7 @@ class _EverydayNumerologyScreenState extends State<EverydayNumerologyScreen> {
                   const SizedBox(height: 18),
                   _SectionCard(
                     title: 'Deine Adresse',
-                    hint: 'Strasse + Hausnummer',
+                    hint: 'Straße und Hausnummer',
                     icon: Icons.home_rounded,
                     controller: _addressCtrl,
                     inputType: TextInputType.streetAddress,
@@ -111,8 +111,7 @@ class _EverydayNumerologyScreenState extends State<EverydayNumerologyScreen> {
                     result: _phoneNumber,
                     meaning: _phoneNumber == null
                         ? null
-                        : NumerologyEngine.getAddressNumberMeaning(
-                            _phoneNumber!),
+                        : NumerologyEngine.getPhoneNumberMeaning(_phoneNumber!),
                   ),
                   const SizedBox(height: 14),
                   _SectionCard(
@@ -123,14 +122,13 @@ class _EverydayNumerologyScreenState extends State<EverydayNumerologyScreen> {
                     inputType: TextInputType.text,
                     formatters: [
                       FilteringTextInputFormatter.allow(
-                          RegExp(r'[A-Za-z0-9\-\s]'))
+                          RegExp(r'[A-Za-zÄÖÜäöü0-9\-\s]'))
                     ],
                     onCalc: _calcPlate,
                     result: _plateNumber,
                     meaning: _plateNumber == null
                         ? null
-                        : NumerologyEngine.getAddressNumberMeaning(
-                            _plateNumber!),
+                        : NumerologyEngine.getLicensePlateMeaning(_plateNumber!),
                   ),
                 ],
               ),
@@ -166,10 +164,10 @@ class _IntroCard extends StatelessWidget {
             ),
           ),
           child: const Text(
-            'Jede Zahl traegt eine Schwingung. Pruefe deine Adresse, '
-            'Telefonnummer oder dein Kennzeichen - oft erklaert die '
+            'Jede Zahl trägt eine Schwingung. Prüfe deine Adresse, '
+            'Telefonnummer oder dein Kennzeichen - oft erklärt die '
             'Hauszahl, warum sich ein Ort harmonisch oder anstrengend '
-            'anfuehlt.',
+            'anfühlt.',
             style: TextStyle(
               color: Colors.white70,
               fontSize: 13,

@@ -735,7 +735,7 @@ extension _Widgets1 on _NumerologyCalculatorScreenState {
             _buildEmptyCard(
                 'Keine Karma-Zahlen gefunden', Icons.check_circle_outline),
           const SizedBox(height: 24),
-          _buildSectionTitle('BRUECKENZAHLEN'),
+          _buildSectionTitle('BRÜCKENZAHLEN'),
           const SizedBox(height: 8),
           _buildBridgeNumbersSection(),
           const SizedBox(height: 24),
@@ -788,11 +788,12 @@ extension _Widgets1 on _NumerologyCalculatorScreenState {
       // v95: ActivityLog -- Echtzeit-Sync zu Backend + UI-Event.
       await ActivityLogService.instance.logPdfShared(type: 'soul_portrait');
       if (kIsWeb) {
-        // Web-Fallback: nur Vorschau-Snackbar (kein direkter Share).
-        if (!mounted) return;
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-              content: Text('PDF (${0} kB) im Web nur als Vorschau.')),
+        await Share.shareXFiles(
+          [
+            XFile.fromData(bytes,
+                mimeType: 'application/pdf', name: 'seelenportrait.pdf')
+          ],
+          text: 'Mein numerologisches Seelenporträt',
         );
         return;
       }
@@ -804,12 +805,13 @@ extension _Widgets1 on _NumerologyCalculatorScreenState {
       await Share.shareXFiles(
         [XFile(file.path, mimeType: 'application/pdf')],
         text:
-            'Mein numerologisches Seelenportraet - erstellt mit Weltenbibliothek.',
+            'Mein numerologisches Seelenporträt, erstellt mit Weltenbibliothek.',
       );
     } catch (e) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('PDF-Fehler. Bitte erneut versuchen.')),
+        const SnackBar(
+            content: Text('PDF konnte nicht geteilt werden. Bitte erneut versuchen.')),
       );
     }
   }

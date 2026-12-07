@@ -754,19 +754,7 @@ class _EnergieLiveChatScreenState extends State<EnergieLiveChatScreen>
       final energieProfile = storage.getEnergieProfile();
       if (energieProfile != null) {
         // Update Energie-Profil mit neuem Avatar
-        final updated = EnergieProfile(
-          username: energieProfile.username,
-          firstName: energieProfile.firstName,
-          lastName: energieProfile.lastName,
-          birthDate: energieProfile.birthDate,
-          birthPlace: energieProfile.birthPlace,
-          birthTime: energieProfile.birthTime,
-          avatarUrl: energieProfile.avatarUrl,
-          bio: energieProfile.bio,
-          avatarEmoji: selected, // 🆕 Neuer Avatar
-          userId: energieProfile.userId, // 🔥 FIX: Behalte userId
-          role: energieProfile.role, // 🔥 FIX: Behalte role
-        );
+        final updated = energieProfile.copyWith(avatarEmoji: selected);
 
         // 🔥 FIX: Backend-Sync durchführen um role zu bewahren
         final syncService = ProfileSyncService();

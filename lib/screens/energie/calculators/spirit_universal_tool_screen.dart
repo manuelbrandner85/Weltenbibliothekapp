@@ -6,6 +6,7 @@ import '../../../services/spirit_calculations/all_spirit_tools_engine.dart';
 import '../../../models/spirit_tool_results.dart';
 import '../../../widgets/profile_required_widget.dart';
 import '../../../widgets/chat/chat_markdown_text.dart';
+import 'journal_dates.dart';
 
 /// Universal Spirit-Tool Screen
 /// Funktioniert für alle 10 neuen Tools
@@ -53,32 +54,7 @@ class _SpiritUniversalToolScreenState extends State<SpiritUniversalToolScreen>
   }
 
   Future<void> _loadProfile() async {
-    var profile = await _storage.loadEnergieProfile();
-
-    // 🎯 AUTO-CREATE DEMO PROFILE if none exists
-    if (profile == null) {
-      profile = EnergieProfile(
-        username: 'Gast',
-        firstName: 'Gast',
-        lastName: '',
-        birthDate: DateTime(2000, 1, 1),
-        birthPlace: '',
-        birthTime: '00:00',
-      );
-
-      // Save demo profile
-      await _storage.saveEnergieProfile(profile);
-
-      if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content: Text('✅ Demo Energie-Profil automatisch erstellt!'),
-            backgroundColor: Colors.green,
-            duration: Duration(seconds: 2),
-          ),
-        );
-      }
-    }
+    final profile = (await _storage.loadEnergieProfile())?.forCalculation;
 
     if (mounted) {
       setState(() {
@@ -149,7 +125,10 @@ class _SpiritUniversalToolScreenState extends State<SpiritUniversalToolScreen>
           result = AllSpiritToolsEngine.calculatePerception(_profile!);
           break;
         case 'self_observation':
-          result = AllSpiritToolsEngine.calculateSelfObservation(_profile!);
+          result = AllSpiritToolsEngine.calculateSelfObservation(
+            _profile!,
+            journalDates: await loadJournalDates(),
+          );
           break;
       }
 
@@ -848,19 +827,19 @@ class _SpiritUniversalToolScreenState extends State<SpiritUniversalToolScreen>
     return Column(
       children: [
         _buildValueCard(
-            'Gesamt-Einträge', '${result.totalEntries}', Icons.list_alt),
-        _buildValueCard('Beobachtungs-Qualität', result.observationQuality,
+            'Tagebuch-Einträge', '${result.totalEntries}', Icons.list_alt),
+        _buildValueCard('Regelmäßigkeit', result.observationQuality,
             Icons.remove_red_eye),
         _buildValueCard(
-            'Meta-kognitives Level',
+            'Tage mit Eintrag (30 Tage)',
             '${result.metacognitiveLevel.toStringAsFixed(0)}%',
             Icons.psychology),
         if (result.patternLog.isNotEmpty)
-          _buildListCard('Muster-Log', result.patternLog, Icons.list),
+          _buildListCard('Themen aus dem Profil', result.patternLog, Icons.list),
         if (result.cycleNotes.isNotEmpty)
-          _buildListCard('Zyklus-Notizen', result.cycleNotes, Icons.event_note),
+          _buildListCard('Zyklen', result.cycleNotes, Icons.event_note),
         if (result.symbolTracker.isNotEmpty)
-          _buildListCard('Symbol-Tracker', result.symbolTracker, Icons.tag),
+          _buildListCard('Deine Zahlen', result.symbolTracker, Icons.tag),
         if (result.trackingFocus.isNotEmpty)
           _buildListCard('Tracking-Fokus', result.trackingFocus,
               Icons.center_focus_strong),

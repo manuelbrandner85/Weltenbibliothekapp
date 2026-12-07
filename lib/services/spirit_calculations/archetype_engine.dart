@@ -191,30 +191,34 @@ class ArchetypeEngine {
     return _archetypes[archetypeNumber] ?? _archetypes[1]!;
   }
 
-  /// Berechne Archetypen-Integration Score (0-100)
+  /// Wie nah sich zwei Elemente stehen: gleich 100, verwandt 70 (Feuer und
+  /// Luft, Wasser und Erde, Äther mit allen), sonst 40.
+  static int _elementHarmony(Object? a, Object? b) {
+    if (a == b) return 100;
+    final pair = {a, b};
+    if (pair.contains('Äther') ||
+        pair.containsAll(const ['Feuer', 'Luft']) ||
+        pair.containsAll(const ['Wasser', 'Erde'])) {
+      return 70;
+    }
+    return 40;
+  }
+
+  /// Element-Harmonie (40-100): Mittel der drei Paare aus Haupt-, Neben- und
+  /// Schattenarchetyp.
   static int calculateIntegrationScore(
     Map<String, dynamic> primary,
     Map<String, dynamic> secondary,
     Map<String, dynamic> shadow,
   ) {
-    // Basis-Score: 50
-    int score = 50;
-
-    // Bonus für kompatible Elemente
-    if (primary['element'] == secondary['element']) {
-      score += 15;
-    }
-
-    // Bonus für bewusste Schatten-Arbeit (simuliert)
-    score += 20;
-
-    // Varianz basierend auf Archetypen-Namen
-    final int variation = (primary['name'].toString().length +
-            secondary['name'].toString().length) %
-        20;
-    score += variation - 10;
-
-    return score.clamp(0, 100);
+    final p = primary['element'];
+    final s = secondary['element'];
+    final d = shadow['element'];
+    return ((_elementHarmony(p, s) +
+                _elementHarmony(p, d) +
+                _elementHarmony(s, d)) /
+            3)
+        .round();
   }
 
   /// Berechne Element-Verteilung

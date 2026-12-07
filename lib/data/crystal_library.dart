@@ -75,7 +75,7 @@ class CrystalEntry {
     required this.emoji,
     required this.displayColor,
     this.cleansing =
-        'Unter fliessendem Wasser oder mit Raeucherwerk (Salbei, Palo Santo).',
+        'Unter fliessendem Wasser oder mit Räucherwerk (Salbei, Palo Santo).',
     this.charging =
         'Im Mondlicht (besonders Vollmond) oder auf einem Bergkristall-Cluster.',
     this.careNote = '',
@@ -97,12 +97,11 @@ const List<CrystalEntry> crystalLibrary = [
       crystalSystem: 'Trigonal',
       origins: ['Brasilien', 'Uruguay', 'Sambia', 'Madagaskar'],
       spiritualEffect:
-          'Spirituelle Klarheit, Schutz, oeffnet das dritte Auge. Beruhigt einen ueberhitzten Geist.',
+          'Spirituelle Klarheit, Schutz, öffnet das dritte Auge. Beruhigt einen überhitzten Geist.',
       chakra: 'Stirn',
       element: 'Luft',
       tags: ['Schutz', 'Klarheit', 'Meditation', 'Spiritualitaet'],
-      intentions: [
-        'Beruhigung',
+      intentions: ['Spiritualitaet', 'Beruhigung',
         'Klarheit',
         'Meditation',
         'Schlaf',
@@ -113,7 +112,7 @@ const List<CrystalEntry> crystalLibrary = [
       careNote:
           'Verblasst bei direkter Sonne -- nicht stundenlang ans Fenster.',
       howToUse:
-          'Auf das Stirnchakra legen, unter das Kissen fuer ruhigen Schlaf, oder beim Meditieren in die Hand nehmen.',
+          'Auf das Stirnchakra legen, unter das Kissen für ruhigen Schlaf, oder beim Meditieren in die Hand nehmen.',
       birthMonths: [2],
       zodiac: ['Fische', 'Wassermann', 'Steinbock'],
       lifePathNumber: 7),
@@ -127,7 +126,7 @@ const List<CrystalEntry> crystalLibrary = [
       crystalSystem: 'Trigonal',
       origins: ['Brasilien', 'Madagaskar', 'Suedafrika'],
       spiritualEffect:
-          'Stein der bedingungslosen Liebe und Selbstliebe. Oeffnet das Herzchakra sanft.',
+          'Stein der bedingungslosen Liebe und Selbstliebe. Öffnet das Herzchakra sanft.',
       chakra: 'Herz',
       element: 'Wasser',
       tags: ['Liebe', 'Heilung', 'Selbstwert', 'Mitgefuehl'],
@@ -140,9 +139,9 @@ const List<CrystalEntry> crystalLibrary = [
       ],
       emoji: '🌸',
       displayColor: Color(0xFFE91E63),
-      careNote: 'Verblasst bei Sonne. Nicht laenger als 1h direkt ans Licht.',
+      careNote: 'Verblasst bei Sonne. Nicht länger als 1h direkt ans Licht.',
       howToUse:
-          'Auf das Herzchakra legen. Im Schlafzimmer fuer Beziehungs-Harmonie. In der Hosentasche tragen fuer mehr Selbstmitgefuehl.',
+          'Auf das Herzchakra legen. Im Schlafzimmer für Beziehungs-Harmonie. In der Hosentasche tragen für mehr Selbstmitgefühl.',
       birthMonths: [1],
       zodiac: ['Stier', 'Waage', 'Krebs'],
       lifePathNumber: 6),
@@ -156,7 +155,7 @@ const List<CrystalEntry> crystalLibrary = [
       crystalSystem: 'Trigonal',
       origins: ['Brasilien', 'Madagaskar', 'Arkansas (USA)', 'Alpen'],
       spiritualEffect:
-          'Master-Heiler. Verstaerkt jede Energie und Intention. Universal-Kristall.',
+          'Master-Heiler. Verstärkt jede Energie und Intention. Universal-Kristall.',
       chakra: 'Krone',
       element: 'Aether',
       tags: ['Verstaerker', 'Klarheit', 'Universell', 'Heilung'],
@@ -173,7 +172,7 @@ const List<CrystalEntry> crystalLibrary = [
           'Unter fliessendem Wasser, im Salzwasser-Bad oder via Klangschale.',
       charging: 'Sonne (1-2 Std) ODER Mond. Bergkristall ist robust.',
       howToUse:
-          'Programmierbar: Halte ihn, formuliere deine Intention dreimal klar im Kopf, traegst ihn dann mit dir.',
+          'Programmierbar: Halte ihn, formuliere deine Intention dreimal klar im Kopf, trägst ihn dann mit dir.',
       birthMonths: [4],
       zodiac: ['Loewe', 'Steinbock', 'alle'],
       lifePathNumber: 1),
@@ -187,12 +186,11 @@ const List<CrystalEntry> crystalLibrary = [
       crystalSystem: 'Trigonal',
       origins: ['Brasilien', 'Bolivien', 'Russland', 'Madagaskar'],
       spiritualEffect:
-          'Sonne in Stein-Form. Foerdert Lebensfreude, Selbstvertrauen, Wohlstand.',
+          'Sonne in Stein-Form. Fördert Lebensfreude, Selbstvertrauen, Wohlstand.',
       chakra: 'Solarplexus',
       element: 'Feuer',
       tags: ['Wohlstand', 'Freude', 'Selbstvertrauen', 'Erfolg'],
-      intentions: [
-        'Wohlstand',
+      intentions: ['Kreativitaet', 'Wohlstand',
         'Selbstvertrauen',
         'Freude',
         'Erfolg',
@@ -203,7 +201,7 @@ const List<CrystalEntry> crystalLibrary = [
       careNote:
           'Verblasst bei direkter Sonne -- echter Citrin (selten) eher als geheizter Amethyst.',
       howToUse:
-          'Auf den Solarplexus legen, in der Geldboerse tragen, am Schreibtisch fuer Motivation.',
+          'Auf den Solarplexus legen, in der Geldbörse tragen, am Schreibtisch für Motivation.',
       birthMonths: [11],
       zodiac: ['Loewe', 'Schuetze', 'Zwillinge'],
       lifePathNumber: 3),
@@ -217,7 +215,7 @@ const List<CrystalEntry> crystalLibrary = [
       crystalSystem: 'Trigonal',
       origins: ['Brasilien', 'Schottland', 'Schweizer Alpen'],
       spiritualEffect:
-          'Erdender Schutzstein. Loest Spannung, transformiert negative Energien.',
+          'Erdender Schutzstein. Löst Spannung, transformiert negative Energien.',
       chakra: 'Wurzel',
       element: 'Erde',
       tags: ['Erdung', 'Schutz', 'Loslassen', 'Stressabbau'],
@@ -231,7 +229,7 @@ const List<CrystalEntry> crystalLibrary = [
       emoji: '🟤',
       displayColor: Color(0xFF5D4037),
       howToUse:
-          'In der Hosentasche bei Stress. Auf das Wurzelchakra legen. Im Buero gegen Elektrosmog.',
+          'In der Hosentasche bei Stress. Auf das Wurzelchakra legen. Im Büro gegen Elektrosmog.',
       birthMonths: [10],
       zodiac: ['Steinbock', 'Skorpion', 'Schuetze'],
       lifePathNumber: 8),
@@ -245,7 +243,7 @@ const List<CrystalEntry> crystalLibrary = [
       crystalSystem: 'Trigonal',
       origins: ['Indien', 'Brasilien', 'Russland'],
       spiritualEffect:
-          'Stein der Chancen und des Glücks. Beruhigt das Herz, foerdert Optimismus.',
+          'Stein der Chancen und des Glücks. Beruhigt das Herz, fördert Optimismus.',
       chakra: 'Herz',
       element: 'Erde',
       tags: ['Glueck', 'Chancen', 'Beruhigung', 'Wachstum'],
@@ -259,7 +257,7 @@ const List<CrystalEntry> crystalLibrary = [
       emoji: '🍀',
       displayColor: Color(0xFF66BB6A),
       howToUse:
-          'In der linken Hosentasche fuer Empfangen. Bei Vorstellungs-Gespraechen oder Pruefungen mitnehmen.',
+          'In der linken Hosentasche für Empfangen. Bei Vorstellungs-Gesprächen oder Prüfungen mitnehmen.',
       birthMonths: [5, 8],
       zodiac: ['Stier', 'Krebs', 'Jungfrau'],
       lifePathNumber: 5),
@@ -273,7 +271,7 @@ const List<CrystalEntry> crystalLibrary = [
       crystalSystem: 'Trigonal',
       origins: ['Suedafrika', 'Australien', 'Indien'],
       spiritualEffect:
-          'Mut, Klarheit, Erdung in Entscheidungen. Schaerft den Blick fuer das Wesentliche.',
+          'Mut, Klarheit, Erdung in Entscheidungen. Schärft den Blick für das Wesentliche.',
       chakra: 'Solarplexus',
       element: 'Feuer',
       tags: ['Mut', 'Klarheit', 'Schutz', 'Entscheidung'],
@@ -287,7 +285,7 @@ const List<CrystalEntry> crystalLibrary = [
       emoji: '🐯',
       displayColor: Color(0xFFB8860B),
       howToUse:
-          'Bei wichtigen Entscheidungen in der Hand halten. Im Auto fuer Wachsamkeit. Als Amulett gegen Manipulation.',
+          'Bei wichtigen Entscheidungen in der Hand halten. Im Auto für Wachsamkeit. Als Amulett gegen Manipulation.',
       birthMonths: [11],
       zodiac: ['Loewe', 'Steinbock', 'Stier'],
       lifePathNumber: 8),
@@ -301,7 +299,7 @@ const List<CrystalEntry> crystalLibrary = [
       crystalSystem: 'Trigonal',
       origins: ['Brasilien', 'Indien', 'Madagaskar'],
       spiritualEffect:
-          'Stein der Lebenskraft und Sexualitaet. Foerdert Leidenschaft, Kreativitaet, Mut.',
+          'Stein der Lebenskraft und Sexualität. Fördert Leidenschaft, Kreativität, Mut.',
       chakra: 'Sakral',
       element: 'Feuer',
       tags: ['Lebenskraft', 'Kreativitaet', 'Mut', 'Sexualitaet'],
@@ -315,7 +313,7 @@ const List<CrystalEntry> crystalLibrary = [
       emoji: '🔥',
       displayColor: Color(0xFFFF5722),
       howToUse:
-          'Auf das Sakralchakra. Bei Schoepfungs-Blockade auf den Schreibtisch. Vor wichtigen Auftritten am Koerper tragen.',
+          'Auf das Sakralchakra. Bei Schöpfungs-Blockade auf den Schreibtisch. Vor wichtigen Auftritten am Körper tragen.',
       birthMonths: [7],
       zodiac: ['Loewe', 'Jungfrau', 'Stier'],
       lifePathNumber: 5),
@@ -329,7 +327,7 @@ const List<CrystalEntry> crystalLibrary = [
       crystalSystem: 'Trigonal',
       origins: ['Indien', 'Brasilien', 'Madagaskar'],
       spiritualEffect:
-          'Schutzschild. Absorbiert negative Energien, foerdert Selbstdisziplin.',
+          'Schutzschild. Absorbiert negative Energien, fördert Selbstdisziplin.',
       chakra: 'Wurzel',
       element: 'Erde',
       tags: ['Schutz', 'Disziplin', 'Erdung', 'Standhaftigkeit'],
@@ -342,7 +340,7 @@ const List<CrystalEntry> crystalLibrary = [
       emoji: '⬛',
       displayColor: Color(0xFF212121),
       howToUse:
-          'Als Schmuck bei Konflikten. Auf dem Schreibtisch fuer Fokus. Beim Auflegen aufs Wurzelchakra fuer Erdung.',
+          'Als Schmuck bei Konflikten. Auf dem Schreibtisch für Fokus. Beim Auflegen aufs Wurzelchakra für Erdung.',
       birthMonths: [12],
       zodiac: ['Steinbock', 'Loewe'],
       lifePathNumber: 4),
@@ -356,7 +354,7 @@ const List<CrystalEntry> crystalLibrary = [
       crystalSystem: 'Trigonal',
       origins: ['Brasilien', 'Uruguay', 'Botswana', 'Indien'],
       spiritualEffect:
-          'Balance, Harmonie, Erdung. Beruhigt aufgewuehlte Emotionen.',
+          'Balance, Harmonie, Erdung. Beruhigt aufgewühlte Emotionen.',
       chakra: 'Wurzel',
       element: 'Erde',
       tags: ['Balance', 'Harmonie', 'Erdung', 'Beruhigung'],
@@ -364,7 +362,7 @@ const List<CrystalEntry> crystalLibrary = [
       emoji: '🪨',
       displayColor: Color(0xFF8D6E63),
       howToUse:
-          'Beim Spazierengehen in der Hand. Im Schlafzimmer fuer ruhige Naechte. Auf den Bauch bei Verdauungsstress.',
+          'Beim Spazierengehen in der Hand. Im Schlafzimmer für ruhige Nächte. Auf den Bauch bei Verdauungsstress.',
       birthMonths: [6],
       zodiac: ['Stier', 'Zwillinge', 'Jungfrau'],
       lifePathNumber: 4),
@@ -379,7 +377,7 @@ const List<CrystalEntry> crystalLibrary = [
       crystalSystem: 'Triklin',
       origins: ['Labrador (Kanada)', 'Madagaskar', 'Finnland'],
       spiritualEffect:
-          'Magier-Stein. Schuetzt die Aura, foerdert Intuition und Magie.',
+          'Magier-Stein. Schützt die Aura, fördert Intuition und Magie.',
       chakra: 'Stirn',
       element: 'Wasser',
       tags: ['Intuition', 'Schutz', 'Magie', 'Transformation'],
@@ -392,7 +390,7 @@ const List<CrystalEntry> crystalLibrary = [
       emoji: '🌈',
       displayColor: Color(0xFF455A64),
       howToUse:
-          'Als Anhaenger ueber dem Herzchakra. Bei Traumarbeit unter das Kissen. Bei energetischer Erschoepfung tragen.',
+          'Als Anhänger über dem Herzchakra. Bei Traumarbeit unter das Kissen. Bei energetischer Erschöpfung tragen.',
       birthMonths: [2, 3],
       zodiac: ['Wassermann', 'Skorpion', 'Loewe'],
       lifePathNumber: 7),
@@ -406,7 +404,7 @@ const List<CrystalEntry> crystalLibrary = [
       crystalSystem: 'Monoklin',
       origins: ['Sri Lanka', 'Indien', 'Madagaskar'],
       spiritualEffect:
-          'Stein der goettlichen Weiblichkeit. Foerdert Intuition, sanfte Zyklen, Empfaenglichkeit.',
+          'Stein der göttlichen Weiblichkeit. Fördert Intuition, sanfte Zyklen, Empfänglichkeit.',
       chakra: 'Sakral',
       element: 'Wasser',
       tags: ['Weiblichkeit', 'Intuition', 'Zyklus', 'Empfaenglichkeit'],
@@ -420,7 +418,7 @@ const List<CrystalEntry> crystalLibrary = [
       emoji: '🌙',
       displayColor: Color(0xFFF5F5F5),
       howToUse:
-          'Als Anhaenger waehrend des Menstruationszyklus. Auf das Sakralchakra. Bei Vollmond auf Fensterbank fuer Aufladung.',
+          'Als Anhänger während des Menstruationszyklus. Auf das Sakralchakra. Bei Vollmond auf Fensterbank für Aufladung.',
       birthMonths: [6],
       zodiac: ['Krebs', 'Fische', 'Skorpion'],
       lifePathNumber: 2),
@@ -434,12 +432,11 @@ const List<CrystalEntry> crystalLibrary = [
       crystalSystem: 'Triklin',
       origins: ['Norwegen', 'USA', 'Indien'],
       spiritualEffect:
-          'Stein der Lebensfreude und maennlichen Kraft. Vertreibt depressive Stimmung.',
+          'Stein der Lebensfreude und männlichen Kraft. Vertreibt depressive Stimmung.',
       chakra: 'Sakral',
       element: 'Feuer',
       tags: ['Lebensfreude', 'Energie', 'Maennlich', 'Lichtstimmung'],
-      intentions: [
-        'Freude',
+      intentions: ['Kreativitaet', 'Freude',
         'Antrieb',
         'Selbstvertrauen',
         'Depression-Linderung'
@@ -471,7 +468,7 @@ const List<CrystalEntry> crystalLibrary = [
       careNote:
           'Kann emotional intensiv sein -- bei akuten Krisen unter Begleitung nutzen.',
       howToUse:
-          'Bei Schatten-Arbeit kurz halten (nicht stundenlang). Als Schutz-Anhaenger bei Energie-Vampiren.',
+          'Bei Schatten-Arbeit kurz halten (nicht stundenlang). Als Schutz-Anhänger bei Energie-Vampiren.',
       birthMonths: [10, 11],
       zodiac: ['Skorpion', 'Steinbock', 'Schuetze'],
       lifePathNumber: 8),
@@ -485,7 +482,7 @@ const List<CrystalEntry> crystalLibrary = [
       crystalSystem: 'Monoklin',
       origins: ['Kongo', 'Russland', 'Australien'],
       spiritualEffect:
-          'Wandlungsstein. Bringt verdraengte Emotionen ans Licht zur Heilung.',
+          'Wandlungsstein. Bringt verdrängte Emotionen ans Licht zur Heilung.',
       chakra: 'Herz',
       element: 'Erde',
       tags: ['Wandlung', 'Heilung', 'Schutz', 'Emotion'],
@@ -498,9 +495,9 @@ const List<CrystalEntry> crystalLibrary = [
       emoji: '💚',
       displayColor: Color(0xFF388E3C),
       careNote:
-          'GIFTIG! Niemals in Wasser tauchen oder lutschen -- enthaelt Kupfer. Nur trocken reinigen mit Tuch.',
+          'GIFTIG! Niemals in Wasser tauchen oder lutschen -- enthält Kupfer. Nur trocken reinigen mit Tuch.',
       howToUse:
-          'Als gefasster Anhaenger tragen. Auf das Herzchakra bei alter Trauer. Niemals roh ins Mund-Bereich.',
+          'Als gefasster Anhänger tragen. Auf das Herzchakra bei alter Trauer. Niemals roh ins Mund-Bereich.',
       birthMonths: [5],
       zodiac: ['Skorpion', 'Steinbock'],
       lifePathNumber: 9),
@@ -514,7 +511,7 @@ const List<CrystalEntry> crystalLibrary = [
       crystalSystem: 'Kubisch',
       origins: ['Afghanistan', 'Chile', 'Russland'],
       spiritualEffect:
-          'Wahrheit, Weisheit, Selbstausdruck. Oeffnet Hals-Chakra und drittes Auge.',
+          'Wahrheit, Weisheit, Selbstausdruck. Öffnet Hals-Chakra und drittes Auge.',
       chakra: 'Hals',
       element: 'Luft',
       tags: ['Wahrheit', 'Weisheit', 'Ausdruck', 'Spirituell'],
@@ -526,9 +523,9 @@ const List<CrystalEntry> crystalLibrary = [
       ],
       emoji: '💙',
       displayColor: Color(0xFF1A237E),
-      careNote: 'Nicht laenger in Wasser -- Pyrit-Einschluesse koennen rosten.',
+      careNote: 'Nicht länger in Wasser -- Pyrit-Einschlüsse können rosten.',
       howToUse:
-          'Vor wichtigen Gespraechen am Hals tragen. Beim Schreiben auf den Tisch.',
+          'Vor wichtigen Gesprächen am Hals tragen. Beim Schreiben auf den Tisch.',
       birthMonths: [9, 12],
       zodiac: ['Schuetze', 'Wassermann', 'Jungfrau'],
       lifePathNumber: 7),
@@ -542,7 +539,7 @@ const List<CrystalEntry> crystalLibrary = [
       crystalSystem: 'Triklin',
       origins: ['Iran', 'USA (Arizona)', 'Tibet'],
       spiritualEffect:
-          'Heiler und Schutzstein. Foerdert Kommunikation und Authentizitaet.',
+          'Heiler und Schutzstein. Fördert Kommunikation und Authentizität.',
       chakra: 'Hals',
       element: 'Luft',
       tags: ['Heilung', 'Schutz', 'Kommunikation', 'Reisen'],
@@ -555,9 +552,9 @@ const List<CrystalEntry> crystalLibrary = [
       emoji: '🩵',
       displayColor: Color(0xFF26C6DA),
       careNote:
-          'Empfindlich gegen Schweiss, Parfuem, Sonne. Mit Olivenoel sanft pflegen.',
+          'Empfindlich gegen Schweiss, Parfüm, Sonne. Mit Olivenöl sanft pflegen.',
       howToUse:
-          'Als Reise-Amulett. Bei Halsthemen am Hals tragen. Auf Reisen am Bauch fuer Verdauung.',
+          'Als Reise-Amulett. Bei Halsthemen am Hals tragen. Auf Reisen am Bauch für Verdauung.',
       birthMonths: [12],
       zodiac: ['Schuetze', 'Skorpion', 'Fische'],
       lifePathNumber: 5),
@@ -571,7 +568,7 @@ const List<CrystalEntry> crystalLibrary = [
       crystalSystem: 'Trigonal',
       origins: ['Brasilien', 'China', 'Schweden'],
       spiritualEffect:
-          'Schwerer Erdungsstein. Bei Stress, Aengsten, geistiger Erschoepfung.',
+          'Schwerer Erdungsstein. Bei Stress, Ängsten, geistiger Erschöpfung.',
       chakra: 'Wurzel',
       element: 'Erde',
       tags: ['Erdung', 'Schutz', 'Stabilisierung', 'Eisen'],
@@ -580,7 +577,7 @@ const List<CrystalEntry> crystalLibrary = [
       displayColor: Color(0xFF455A64),
       careNote: 'Verliert Magnetismus mit der Zeit. Nicht ins Wasser (rostet).',
       howToUse:
-          'In den Schuhen bei Hitze oder Erschoepfung. Auf das Wurzelchakra. Als Armband bei Panik.',
+          'In den Schuhen bei Hitze oder Erschöpfung. Auf das Wurzelchakra. Als Armband bei Panik.',
       birthMonths: [3],
       zodiac: ['Widder', 'Wassermann', 'Steinbock'],
       lifePathNumber: 4),
@@ -608,7 +605,7 @@ const List<CrystalEntry> crystalLibrary = [
       emoji: '🍎',
       displayColor: Color(0xFFB71C1C),
       howToUse:
-          'Bei Energielosigkeit am Koerper tragen. Vor Sport oder anstrengender Arbeit aktivieren.',
+          'Bei Energielosigkeit am Körper tragen. Vor Sport oder anstrengender Arbeit aktivieren.',
       birthMonths: [1],
       zodiac: ['Steinbock', 'Wassermann', 'Loewe'],
       lifePathNumber: 8),
@@ -622,7 +619,7 @@ const List<CrystalEntry> crystalLibrary = [
       crystalSystem: 'Hexagonal',
       origins: ['Brasilien', 'Madagaskar', 'Russland'],
       spiritualEffect:
-          'Stein des Mutes und der Klarheit. Wirkt wie ein klarer Bergsee fuer den Geist.',
+          'Stein des Mutes und der Klarheit. Wirkt wie ein klarer Bergsee für den Geist.',
       chakra: 'Hals',
       element: 'Wasser',
       tags: ['Mut', 'Klarheit', 'Kommunikation', 'Beruhigung'],
@@ -630,7 +627,7 @@ const List<CrystalEntry> crystalLibrary = [
       emoji: '🌊',
       displayColor: Color(0xFF4FC3F7),
       howToUse:
-          'Vor wichtigen Vortraegen am Hals. Beim Schreiben auf den Tisch. Beim Schwimmen mitnehmen (sehr wasserfest).',
+          'Vor wichtigen Vorträgen am Hals. Beim Schreiben auf den Tisch. Beim Schwimmen mitnehmen (sehr wasserfest).',
       birthMonths: [3],
       zodiac: ['Fische', 'Wassermann', 'Waage'],
       lifePathNumber: 2),
@@ -644,7 +641,7 @@ const List<CrystalEntry> crystalLibrary = [
       crystalSystem: 'Hexagonal',
       origins: ['Kolumbien', 'Sambia', 'Brasilien'],
       spiritualEffect:
-          'Stein der Wahrheit und treuen Liebe. Oeffnet das Herzchakra weit.',
+          'Stein der Wahrheit und treuen Liebe. Öffnet das Herzchakra weit.',
       chakra: 'Herz',
       element: 'Erde',
       tags: ['Liebe', 'Wahrheit', 'Treue', 'Heilung'],
@@ -652,7 +649,7 @@ const List<CrystalEntry> crystalLibrary = [
       emoji: '💚',
       displayColor: Color(0xFF1B5E20),
       howToUse:
-          'Als Hochzeitsstein. Beim Klaeren wichtiger Beziehungs-Themen auf das Herzchakra legen.',
+          'Als Hochzeitsstein. Beim Klären wichtiger Beziehungs-Themen auf das Herzchakra legen.',
       birthMonths: [5],
       zodiac: ['Stier', 'Krebs', 'Waage'],
       lifePathNumber: 4),
@@ -674,7 +671,7 @@ const List<CrystalEntry> crystalLibrary = [
       emoji: '🔵',
       displayColor: Color(0xFF0D47A1),
       howToUse:
-          'Vor wichtigen Pruefungen am Hals tragen. Bei Entscheidungs-Schwierigkeiten auf die Stirn.',
+          'Vor wichtigen Prüfungen am Hals tragen. Bei Entscheidungs-Schwierigkeiten auf die Stirn.',
       birthMonths: [9],
       zodiac: ['Jungfrau', 'Waage', 'Schuetze'],
       lifePathNumber: 9),
@@ -710,7 +707,7 @@ const List<CrystalEntry> crystalLibrary = [
       crystalSystem: 'Orthorhombisch',
       origins: ['Brasilien', 'Russland', 'Pakistan'],
       spiritualEffect:
-          'Stein der Klarheit und des Ueberflusses. Schaerft Manifestations-Kraft.',
+          'Stein der Klarheit und des Überflusses. Schärft Manifestations-Kraft.',
       chakra: 'Solarplexus',
       element: 'Feuer',
       tags: ['Klarheit', 'Manifestation', 'Selbstvertrauen', 'Wohlstand'],
@@ -718,7 +715,7 @@ const List<CrystalEntry> crystalLibrary = [
       emoji: '💎',
       displayColor: Color(0xFFFFB300),
       howToUse:
-          'Beim Vision-Boarding in der Hand. Auf dem Schreibtisch fuer Karriere-Themen.',
+          'Beim Vision-Boarding in der Hand. Auf dem Schreibtisch für Karriere-Themen.',
       birthMonths: [11],
       zodiac: ['Schuetze', 'Loewe', 'Skorpion'],
       lifePathNumber: 3),
@@ -745,7 +742,7 @@ const List<CrystalEntry> crystalLibrary = [
       emoji: '🛡️',
       displayColor: Color(0xFF1B1B1B),
       howToUse:
-          'Neben Computer/Router platzieren. Am Eingang der Wohnung. Im Schuh bei Energie-Erschoepfung.',
+          'Neben Computer/Router platzieren. Am Eingang der Wohnung. Im Schuh bei Energie-Erschöpfung.',
       birthMonths: [10],
       zodiac: ['Steinbock', 'Skorpion', 'Stier'],
       lifePathNumber: 4),
@@ -773,7 +770,7 @@ const List<CrystalEntry> crystalLibrary = [
       displayColor: Color(0xFFFFB300),
       careNote: 'Reagiert mit Feuchtigkeit (rostet). Trocken halten.',
       howToUse:
-          'Auf dem Schreibtisch fuer Karriere-Erfolg. In der Geldboerse fuer Wohlstand. Niemals nass.',
+          'Auf dem Schreibtisch für Karriere-Erfolg. In der Geldbörse für Wohlstand. Niemals nass.',
       birthMonths: [5],
       zodiac: ['Loewe', 'Widder', 'Steinbock'],
       lifePathNumber: 8),
@@ -787,12 +784,11 @@ const List<CrystalEntry> crystalLibrary = [
       crystalSystem: 'Monoklin',
       origins: ['Marokko', 'Mexiko', 'USA'],
       spiritualEffect:
-          'Selbstreinigend! Hoechste Schwingung. Reinigt Aura und andere Kristalle.',
+          'Selbstreinigend! Höchste Schwingung. Reinigt Aura und andere Kristalle.',
       chakra: 'Krone',
       element: 'Aether',
       tags: ['Reinigung', 'Selbstreinigend', 'Aura', 'Hohe Schwingung'],
-      intentions: [
-        'Reinigung',
+      intentions: ['Spiritualitaet', 'Reinigung',
         'Aura-Klaerung',
         'Meditation',
         'Engel-Verbindung'
@@ -800,10 +796,10 @@ const List<CrystalEntry> crystalLibrary = [
       emoji: '✨',
       displayColor: Color(0xFFF5F5F5),
       cleansing:
-          'KEINE Reinigung noetig -- Selenit reinigt sich selbst und andere Steine.',
-      careNote: 'NIEMALS in Wasser! Loest sich auf. Sehr empfindlich.',
+          'KEINE Reinigung nötig -- Selenit reinigt sich selbst und andere Steine.',
+      careNote: 'NIEMALS in Wasser! Löst sich auf. Sehr empfindlich.',
       howToUse:
-          'Andere Kristalle darauflegen zum Reinigen. Selenit-Stab fuer Aura-Streichen. Im Raum fuer Atmosphaere.',
+          'Andere Kristalle darauflegen zum Reinigen. Selenit-Stab für Aura-Streichen. Im Raum für Atmosphäre.',
       birthMonths: [6],
       zodiac: ['Krebs', 'Stier', 'Steinbock'],
       lifePathNumber: 7),
@@ -817,15 +813,15 @@ const List<CrystalEntry> crystalLibrary = [
       crystalSystem: 'Hexagonal',
       origins: ['Brasilien', 'Madagaskar', 'Mexiko'],
       spiritualEffect:
-          'Motivationsstein. Foerdert Selbstausdruck, Diaet-Disziplin, Inspiration.',
+          'Motivationsstein. Fördert Selbstausdruck, Diät-Disziplin, Inspiration.',
       chakra: 'Hals',
       element: 'Luft',
       tags: ['Motivation', 'Inspiration', 'Disziplin', 'Selbstausdruck'],
-      intentions: ['Motivation', 'Diaet', 'Selbstausdruck', 'Inspiration'],
+      intentions: ['Kreativitaet', 'Motivation', 'Diaet', 'Selbstausdruck', 'Inspiration'],
       emoji: '🟦',
       displayColor: Color(0xFF26C6DA),
       howToUse:
-          'Bei Diaet-Plaenen am Hals tragen. Bei kreativen Blockaden in die Hand. Vor Praesentationen.',
+          'Bei Diät-Plänen am Hals tragen. Bei kreativen Blockaden in die Hand. Vor Präsentationen.',
       birthMonths: [],
       zodiac: ['Zwillinge', 'Wassermann'],
       lifePathNumber: 5),
@@ -839,7 +835,7 @@ const List<CrystalEntry> crystalLibrary = [
       crystalSystem: 'Kubisch',
       origins: ['Brasilien', 'Kanada', 'Russland'],
       spiritualEffect:
-          'Stein der Logik und Wahrheit. Beruhigt aufgeregten Geist, schaerft Analyse.',
+          'Stein der Logik und Wahrheit. Beruhigt aufgeregten Geist, schärft Analyse.',
       chakra: 'Hals',
       element: 'Luft',
       tags: ['Logik', 'Wahrheit', 'Beruhigung', 'Konzentration'],
@@ -866,16 +862,16 @@ const List<CrystalEntry> crystalLibrary = [
       crystalSystem: 'Kubisch',
       origins: ['China', 'Mexiko', 'England', 'Deutschland'],
       spiritualEffect:
-          'Mental-Klaerer. Foerdert Konzentration, Lernen, mentale Ordnung.',
+          'Mental-Klärer. Fördert Konzentration, Lernen, mentale Ordnung.',
       chakra: 'Stirn',
       element: 'Luft',
       tags: ['Konzentration', 'Lernen', 'Klarheit', 'Mental'],
       intentions: ['Konzentration', 'Lernen', 'Pruefungen', 'Mental-Klarheit'],
       emoji: '💠',
       displayColor: Color(0xFF9575CD),
-      careNote: 'Weich -- nicht zusammen mit haerteren Steinen aufbewahren.',
+      careNote: 'Weich -- nicht zusammen mit härteren Steinen aufbewahren.',
       howToUse:
-          'Auf dem Lerntisch. Bei Pruefungen in der Hosentasche. Auf das dritte Auge bei Verwirrung.',
+          'Auf dem Lerntisch. Bei Prüfungen in der Hosentasche. Auf das dritte Auge bei Verwirrung.',
       birthMonths: [],
       zodiac: ['Fische', 'Steinbock', 'Wassermann'],
       lifePathNumber: 7),
@@ -901,9 +897,9 @@ const List<CrystalEntry> crystalLibrary = [
       ],
       emoji: '🩵',
       displayColor: Color(0xFF4DD0E1),
-      careNote: 'Sehr weich -- nicht in Wasser, nicht mit haerteren Steinen.',
+      careNote: 'Sehr weich -- nicht in Wasser, nicht mit härteren Steinen.',
       howToUse:
-          'Bei Konfliktgespraechen mitnehmen. Als Anhaenger am Hals fuer authentischen Ausdruck.',
+          'Bei Konfliktgesprächen mitnehmen. Als Anhänger am Hals für authentischen Ausdruck.',
       birthMonths: [],
       zodiac: ['Stier', 'Zwillinge', 'Jungfrau']),
 
@@ -916,7 +912,7 @@ const List<CrystalEntry> crystalLibrary = [
       crystalSystem: 'Amorph',
       origins: ['Russland (Karelien)'],
       spiritualEffect:
-          'Elektrosmog-Schild. Soll EMF-Strahlung neutralisieren, Aura schuetzen.',
+          'Elektrosmog-Schild. Soll EMF-Strahlung neutralisieren, Aura schützen.',
       chakra: 'Wurzel',
       element: 'Erde',
       tags: ['Elektrosmog', 'Schutz', 'Reinigung', 'Aura'],
@@ -928,9 +924,9 @@ const List<CrystalEntry> crystalLibrary = [
       ],
       emoji: '🪨',
       displayColor: Color(0xFF1B1B1B),
-      careNote: 'Faerbt manchmal ab -- nicht auf hellen Oberflaechen lagern.',
+      careNote: 'Färbt manchmal ab -- nicht auf hellen Oberflächen lagern.',
       howToUse:
-          'Neben WLAN-Router, Handy, Mikrowelle platzieren. Als Anhaenger bei viel Bildschirmarbeit.',
+          'Neben WLAN-Router, Handy, Mikrowelle platzieren. Als Anhänger bei viel Bildschirmarbeit.',
       birthMonths: [],
       zodiac: ['Steinbock', 'Skorpion']),
 
@@ -943,7 +939,7 @@ const List<CrystalEntry> crystalLibrary = [
       crystalSystem: 'Triklin',
       origins: ['Brasilien', 'Russland', 'USA'],
       spiritualEffect:
-          'Stein der Hoffnung und der eigenen Wahrheit. Glaettet Stress.',
+          'Stein der Hoffnung und der eigenen Wahrheit. Glättet Stress.',
       chakra: 'Hals',
       element: 'Wasser',
       tags: ['Hoffnung', 'Wahrheit', 'Stress', 'Mut'],
@@ -971,7 +967,7 @@ const List<CrystalEntry> crystalLibrary = [
       emoji: '⚪',
       displayColor: Color(0xFFEEEEEE),
       howToUse:
-          'Bei impulsiven Wut-Momenten in die Hand. Unter dem Kissen fuer ruhigen Schlaf.',
+          'Bei impulsiven Wut-Momenten in die Hand. Unter dem Kissen für ruhigen Schlaf.',
       birthMonths: [],
       zodiac: ['Zwillinge', 'Krebs']),
 
@@ -993,7 +989,7 @@ const List<CrystalEntry> crystalLibrary = [
       emoji: '🌿',
       displayColor: Color(0xFFC5E1A5),
       howToUse:
-          'Fuer Therapeut:innen als Schutz beim Halten anderer. Bei Trauerprozessen am Herzen.',
+          'Für Therapeut:innen als Schutz beim Halten anderer. Bei Trauerprozessen am Herzen.',
       birthMonths: [],
       zodiac: ['Waage'],
       lifePathNumber: 6),
@@ -1007,14 +1003,14 @@ const List<CrystalEntry> crystalLibrary = [
       crystalSystem: 'Triklin',
       origins: ['Dominikanische Republik'],
       spiritualEffect:
-          'Atlantis-Stein. Bringt das Maennliche ins Sanfte, beruhigt erhitzte Gemueter.',
+          'Atlantis-Stein. Bringt das Männliche ins Sanfte, beruhigt erhitzte Gemüter.',
       chakra: 'Hals',
       element: 'Wasser',
       tags: ['Sanftheit', 'Beruhigung', 'Atlantisch', 'Heilung'],
       intentions: ['Beruhigung', 'Sanftheit', 'Maennlich-Weiblich-Balance'],
       emoji: '🪸',
       displayColor: Color(0xFF80DEEA),
-      careNote: 'Lichtempfindlich -- nicht laenger in direkter Sonne.',
+      careNote: 'Lichtempfindlich -- nicht länger in direkter Sonne.',
       howToUse:
           'Bei hitzigen Konflikten am Hals tragen. Auf das Herz bei Verlust-Themen.',
       birthMonths: [],
@@ -1029,7 +1025,7 @@ const List<CrystalEntry> crystalLibrary = [
       crystalSystem: 'Monoklin',
       origins: ['Afghanistan', 'Madagaskar', 'Brasilien'],
       spiritualEffect:
-          'Stein der goettlichen Liebe und Hingabe. Sehr sanft, oeffnet das Herz weit.',
+          'Stein der göttlichen Liebe und Hingabe. Sehr sanft, öffnet das Herz weit.',
       chakra: 'Herz',
       element: 'Wasser',
       tags: ['Liebe', 'Hingabe', 'Sanftheit', 'Spirituell'],
@@ -1038,7 +1034,7 @@ const List<CrystalEntry> crystalLibrary = [
       displayColor: Color(0xFFF8BBD0),
       careNote: 'Lichtempfindlich -- verblasst bei Sonne.',
       howToUse:
-          'Bei Herzschmerz auf das Herzchakra. Als Anhaenger bei Liebes-Themen.',
+          'Bei Herzschmerz auf das Herzchakra. Als Anhänger bei Liebes-Themen.',
       birthMonths: [],
       zodiac: ['Stier', 'Loewe', 'Skorpion']),
 
@@ -1055,10 +1051,10 @@ const List<CrystalEntry> crystalLibrary = [
       chakra: 'Krone',
       element: 'Aether',
       tags: ['Transformation', 'Wandel', 'Wende', 'Mut'],
-      intentions: ['Transformation', 'Lebenswende', 'Mut-zur-Veraenderung'],
+      intentions: ['Spiritualitaet', 'Transformation', 'Lebenswende', 'Mut-zur-Veraenderung'],
       emoji: '🟣',
       displayColor: Color(0xFF7B1FA2),
-      howToUse: 'In Lebens-Uebergangs-Phasen kontinuierlich am Koerper tragen.',
+      howToUse: 'In Lebens-Übergangs-Phasen kontinuierlich am Körper tragen.',
       birthMonths: [],
       zodiac: ['Skorpion', 'Schuetze']),
 
@@ -1071,7 +1067,7 @@ const List<CrystalEntry> crystalLibrary = [
       crystalSystem: 'Monoklin',
       origins: ['Brasilien', 'Madagaskar', 'USA'],
       spiritualEffect:
-          'Enthaelt natuerliches Lithium. Beruhigt bei Angst und Depression.',
+          'Enthält natürliches Lithium. Beruhigt bei Angst und Depression.',
       chakra: 'Stirn',
       element: 'Luft',
       tags: ['Beruhigung', 'Angst', 'Depression', 'Schlaf'],
@@ -1085,7 +1081,7 @@ const List<CrystalEntry> crystalLibrary = [
       displayColor: Color(0xFFCE93D8),
       careNote: 'Sehr weich -- bricht leicht. Trocken halten.',
       howToUse:
-          'Bei Angstattacken in die Hand. Unter dem Kissen bei Albtraeumen. Beim Meditieren auf das dritte Auge.',
+          'Bei Angstattacken in die Hand. Unter dem Kissen bei Albträumen. Beim Meditieren auf das dritte Auge.',
       birthMonths: [],
       zodiac: ['Waage', 'Fische']),
 
@@ -1098,19 +1094,18 @@ const List<CrystalEntry> crystalLibrary = [
       crystalSystem: 'Tetragonal',
       origins: ['Indien'],
       spiritualEffect:
-          'Engelsstein. Bringt das Krongebiet zum Strahlen, foerdert Engelskontakt.',
+          'Engelsstein. Bringt das Krongebiet zum Strahlen, fördert Engelskontakt.',
       chakra: 'Krone',
       element: 'Aether',
       tags: ['Engel', 'Krongebiet', 'Hohe Schwingung', 'Reinheit'],
-      intentions: [
-        'Engelskontakt',
+      intentions: ['Spiritualitaet', 'Engelskontakt',
         'Hoehere Schwingung',
         'Meditation',
         'Reinheit'
       ],
       emoji: '👼',
       displayColor: Color(0xFFE1F5FE),
-      careNote: 'Sehr empfindlich -- nicht ins Wasser, vor Stoss schuetzen.',
+      careNote: 'Sehr empfindlich -- nicht ins Wasser, vor Stoss schützen.',
       howToUse:
           'Auf dem Meditations-Altar. Beim Beten oder Engel-Anrufung in der Hand.',
       birthMonths: [],
@@ -1125,7 +1120,7 @@ const List<CrystalEntry> crystalLibrary = [
       crystalSystem: 'Trigonal',
       origins: ['Brasilien', 'Indien', 'Madagaskar'],
       spiritualEffect:
-          'Lebenskraft, Selbstvertrauen, Kreativitaet. Aktiviert Sakralchakra.',
+          'Lebenskraft, Selbstvertrauen, Kreativität. Aktiviert Sakralchakra.',
       chakra: 'Sakral',
       element: 'Feuer',
       tags: ['Lebenskraft', 'Kreativitaet', 'Selbstvertrauen'],
@@ -1133,7 +1128,7 @@ const List<CrystalEntry> crystalLibrary = [
       emoji: '🟠',
       displayColor: Color(0xFFFF6F00),
       howToUse:
-          'Bei Schreibblockade auf den Schreibtisch. Vor Auftritten am Koerper.',
+          'Bei Schreibblockade auf den Schreibtisch. Vor Auftritten am Körper.',
       birthMonths: [7],
       zodiac: ['Stier', 'Krebs', 'Jungfrau'],
       lifePathNumber: 5),
@@ -1147,7 +1142,7 @@ const List<CrystalEntry> crystalLibrary = [
       crystalSystem: 'Trigonal',
       origins: ['Namibia', 'China'],
       spiritualEffect:
-          'Tempest-Stone -- bringt Sturm der Veraenderung in stehende Wasser.',
+          'Tempest-Stone -- bringt Sturm der Veränderung in stehende Wasser.',
       chakra: 'Stirn',
       element: 'Luft',
       tags: ['Veraenderung', 'Visionaer', 'Mut'],
@@ -1167,7 +1162,7 @@ const List<CrystalEntry> crystalLibrary = [
       crystalSystem: 'Amorph',
       origins: ['Tschechien (Meteoriten-Einschlag-Glas)'],
       spiritualEffect:
-          'Auerirdischer Beschleuniger. Verstaerkt jeden spirituellen Prozess radikal.',
+          'Außerirdischer Beschleuniger. Verstärkt jeden spirituellen Prozess radikal.',
       chakra: 'Herz',
       element: 'Aether',
       tags: ['Beschleuniger', 'Transformation', 'Ausserirdisch', 'Intensiv'],
@@ -1179,7 +1174,7 @@ const List<CrystalEntry> crystalLibrary = [
       emoji: '☄️',
       displayColor: Color(0xFF2E7D32),
       careNote:
-          'Intensiv -- kann zu starker innerer Bewegung fuehren. Mit Vorsicht und in Begleitung.',
+          'Intensiv -- kann zu starker innerer Bewegung führen. Mit Vorsicht und in Begleitung.',
       howToUse:
           'Nur kurz in der Hand halten am Anfang. Auf das Herzchakra bei reifer Praxis.',
       birthMonths: [],
@@ -1194,7 +1189,7 @@ const List<CrystalEntry> crystalLibrary = [
       crystalSystem: 'Monoklin',
       origins: ['Marokko', 'Australien', 'Namibia'],
       spiritualEffect:
-          'Stein der inneren Stimme. Schaerft Intuition und drittes Auge.',
+          'Stein der inneren Stimme. Schärft Intuition und drittes Auge.',
       chakra: 'Stirn',
       element: 'Luft',
       tags: ['Intuition', 'Drittes-Auge', 'Visionen'],
@@ -1216,7 +1211,7 @@ const List<CrystalEntry> crystalLibrary = [
       crystalSystem: 'Hexagonal',
       origins: ['Suedafrika', 'Japan'],
       spiritualEffect:
-          'Goldenes-Licht-Stein. Schuetzt sensible Menschen, foerdert spirituelle Wahrheit.',
+          'Goldenes-Licht-Stein. Schützt sensible Menschen, fördert spirituelle Wahrheit.',
       chakra: 'Krone',
       element: 'Aether',
       tags: ['Schutz', 'Spirituell', 'Empath-Stein', 'Wahrheit'],
@@ -1224,7 +1219,7 @@ const List<CrystalEntry> crystalLibrary = [
       emoji: '💜',
       displayColor: Color(0xFF6A1B9A),
       howToUse:
-          'Fuer hochsensible Menschen als Schutzschmuck. Beim Channeling auf der Krone.',
+          'Für hochsensible Menschen als Schutzschmuck. Beim Channeling auf der Krone.',
       birthMonths: [],
       zodiac: ['Jungfrau', 'Schuetze']),
 
@@ -1237,7 +1232,7 @@ const List<CrystalEntry> crystalLibrary = [
       crystalSystem: 'Triklin',
       origins: ['Russland', 'Schweden', 'Australien'],
       spiritualEffect:
-          'Verzeihensstein. Hilft alte Wunden und Groll zu loesen.',
+          'Verzeihensstein. Hilft alte Wunden und Groll zu lösen.',
       chakra: 'Herz',
       element: 'Erde',
       tags: ['Verzeihen', 'Heilung', 'Trauma', 'Liebe'],
@@ -1245,7 +1240,7 @@ const List<CrystalEntry> crystalLibrary = [
       emoji: '💗',
       displayColor: Color(0xFFE91E63),
       howToUse:
-          'Auf das Herzchakra bei alten Wunden. Vor Versoehnungs-Gespraechen mitnehmen.',
+          'Auf das Herzchakra bei alten Wunden. Vor Versöhnungs-Gesprächen mitnehmen.',
       birthMonths: [],
       zodiac: ['Stier', 'Krebs']),
 
@@ -1258,14 +1253,14 @@ const List<CrystalEntry> crystalLibrary = [
       crystalSystem: 'Trigonal',
       origins: ['Argentinien', 'Peru', 'USA'],
       spiritualEffect:
-          'Stein des Inneren Kindes. Heilt fruehe emotionale Wunden.',
+          'Stein des Inneren Kindes. Heilt frühe emotionale Wunden.',
       chakra: 'Herz',
       element: 'Wasser',
       tags: ['Inneres-Kind', 'Heilung', 'Liebe', 'Selbstwert'],
       intentions: ['Inneres-Kind-Arbeit', 'Selbstwert', 'Emotionale Heilung'],
       emoji: '🌷',
       displayColor: Color(0xFFEC407A),
-      careNote: 'Empfindlich gegen Saeure und Hitze. Nicht laenger ins Wasser.',
+      careNote: 'Empfindlich gegen Säure und Hitze. Nicht länger ins Wasser.',
       howToUse:
           'Bei inneres-Kind-Meditation auf das Herzchakra. Als sanfter Tagesbegleiter.',
       birthMonths: [],
@@ -1279,7 +1274,7 @@ const List<CrystalEntry> crystalLibrary = [
       colors: ['Dunkelgruen mit roten Punkten'],
       crystalSystem: 'Trigonal',
       origins: ['Indien', 'Australien'],
-      spiritualEffect: 'Stein der Krieger. Mut, Vitalitaet, Schutz im Kampf.',
+      spiritualEffect: 'Stein der Krieger. Mut, Vitalität, Schutz im Kampf.',
       chakra: 'Wurzel',
       element: 'Erde',
       tags: ['Mut', 'Krieger', 'Vitalitaet', 'Schutz'],
@@ -1287,7 +1282,7 @@ const List<CrystalEntry> crystalLibrary = [
       emoji: '🩸',
       displayColor: Color(0xFF2E7D32),
       howToUse:
-          'Bei Konflikten zur Selbstbehauptung tragen. Bei Erschoepfung auf den Solarplexus.',
+          'Bei Konflikten zur Selbstbehauptung tragen. Bei Erschöpfung auf den Solarplexus.',
       birthMonths: [3],
       zodiac: ['Widder', 'Steinbock', 'Fische']),
 
@@ -1300,7 +1295,7 @@ const List<CrystalEntry> crystalLibrary = [
       crystalSystem: 'Trigonal',
       origins: ['Brasilien', 'Indien', 'Madagaskar'],
       spiritualEffect:
-          'Stein der Erdung und Stabilitaet. Klassischer Wurzel-Aktivator.',
+          'Stein der Erdung und Stabilität. Klassischer Wurzel-Aktivator.',
       chakra: 'Wurzel',
       element: 'Erde',
       tags: ['Erdung', 'Stabilitaet', 'Wurzel', 'Vitalitaet'],
@@ -1308,7 +1303,7 @@ const List<CrystalEntry> crystalLibrary = [
       emoji: '🟥',
       displayColor: Color(0xFFC62828),
       howToUse:
-          'Bei Bodenstaendigkeit gefragt: Hosentasche. Bei Hitzewellen oder Panik: in die Hand.',
+          'Bei Bodenständigkeit gefragt: Hosentasche. Bei Hitzewellen oder Panik: in die Hand.',
       birthMonths: [],
       zodiac: ['Widder', 'Stier']),
 
@@ -1329,7 +1324,7 @@ const List<CrystalEntry> crystalLibrary = [
       emoji: '🏖️',
       displayColor: Color(0xFFB2DFDB),
       howToUse:
-          'Bei chronischer Niedergeschlagenheit am Koerper tragen. Beim Lesen oder Faulenzen in der Hand.',
+          'Bei chronischer Niedergeschlagenheit am Körper tragen. Beim Lesen oder Faulenzen in der Hand.',
       birthMonths: [],
       zodiac: ['Krebs', 'Fische']),
 
@@ -1341,7 +1336,7 @@ const List<CrystalEntry> crystalLibrary = [
       colors: ['Gruen mit rosa Flecken'],
       crystalSystem: 'Verschieden',
       origins: ['USA', 'Suedafrika'],
-      spiritualEffect: 'Beziehungs-Stein. Bringt Herzqualitaet ins Tun.',
+      spiritualEffect: 'Beziehungs-Stein. Bringt Herzqualität ins Tun.',
       chakra: 'Herz',
       element: 'Erde',
       tags: ['Beziehung', 'Herz', 'Wachstum'],
@@ -1349,7 +1344,7 @@ const List<CrystalEntry> crystalLibrary = [
       emoji: '🌷',
       displayColor: Color(0xFF9CCC65),
       howToUse:
-          'Im Schlafzimmer als Paar-Stein. Bei eigenem Herz-Wachstum am Koerper tragen.',
+          'Im Schlafzimmer als Paar-Stein. Bei eigenem Herz-Wachstum am Körper tragen.',
       birthMonths: [],
       zodiac: ['Skorpion']),
 
@@ -1362,7 +1357,7 @@ const List<CrystalEntry> crystalLibrary = [
       crystalSystem: 'Kubisch',
       origins: ['Suedafrika', 'Russland', 'Australien', 'Kanada'],
       spiritualEffect:
-          'Stein der Klarheit und Unbesiegbarkeit. Verstaerkt jede Schwingung um ein Vielfaches.',
+          'Stein der Klarheit und Unbesiegbarkeit. Verstärkt jede Schwingung um ein Vielfaches.',
       chakra: 'Krone',
       element: 'Aether',
       tags: ['Klarheit', 'Unbesiegbarkeit', 'Verstaerker', 'Reinheit'],
@@ -1375,7 +1370,7 @@ const List<CrystalEntry> crystalLibrary = [
       emoji: '💎',
       displayColor: Color(0xFFE0E0E0),
       howToUse:
-          'Als Schmuck staendig. Bei wichtigen Lebens-Entscheidungen kurz halten.',
+          'Als Schmuck ständig. Bei wichtigen Lebens-Entscheidungen kurz halten.',
       birthMonths: [4],
       zodiac: ['Widder', 'Stier', 'Loewe']),
 
@@ -1400,9 +1395,9 @@ const List<CrystalEntry> crystalLibrary = [
       ],
       emoji: '🍯',
       displayColor: Color(0xFFFFAB00),
-      careNote: 'Sehr weich -- kratzt leicht. Vor Alkohol/Parfum schuetzen.',
+      careNote: 'Sehr weich -- kratzt leicht. Vor Alkohol/Parfum schützen.',
       howToUse:
-          'Klassisch als Bernstein-Kette fuer zahnende Babys. Allgemein als Sonnen-Schmuck.',
+          'Klassisch als Bernstein-Kette für zahnende Babys. Allgemein als Sonnen-Schmuck.',
       birthMonths: [],
       zodiac: ['Loewe', 'Wassermann', 'Jungfrau']),
 
@@ -1415,7 +1410,7 @@ const List<CrystalEntry> crystalLibrary = [
       crystalSystem: 'Orthorhombisch',
       origins: ['Spanien', 'Marokko'],
       spiritualEffect:
-          'Stein der Erdung in Geduld. Bringt Ruhe ins ueberhastete Tun.',
+          'Stein der Erdung in Geduld. Bringt Ruhe ins überhastete Tun.',
       chakra: 'Wurzel',
       element: 'Erde',
       tags: ['Geduld', 'Erdung', 'Ruhe'],
@@ -1436,16 +1431,16 @@ const List<CrystalEntry> crystalLibrary = [
       crystalSystem: 'Trigonal',
       origins: ['Mexiko', 'Brasilien'],
       spiritualEffect:
-          'Stein der suessen Lebenskraft. Aktiviert Solarplexus auf sanfte Art.',
+          'Stein der süssen Lebenskraft. Aktiviert Solarplexus auf sanfte Art.',
       chakra: 'Solarplexus',
       element: 'Feuer',
       tags: ['Lebenskraft', 'Sanftheit', 'Solarplexus', 'Selbstvertrauen'],
       intentions: ['Selbstvertrauen', 'Sanfte Aktivierung', 'Lebenskraft'],
       emoji: '🍯',
       displayColor: Color(0xFFFFA000),
-      careNote: 'Weich -- nicht ins Wasser, nicht mit haerteren Steinen.',
+      careNote: 'Weich -- nicht ins Wasser, nicht mit härteren Steinen.',
       howToUse:
-          'Bei sanftem Aufbau von Selbstvertrauen am Koerper. Auf den Solarplexus.',
+          'Bei sanftem Aufbau von Selbstvertrauen am Körper. Auf den Solarplexus.',
       birthMonths: [],
       zodiac: ['Loewe', 'Krebs']),
 
@@ -1465,9 +1460,9 @@ const List<CrystalEntry> crystalLibrary = [
       intentions: ['Aura-Alignment', 'Selbstreinigung', 'Wahrheit', 'Klarheit'],
       emoji: '🔵',
       displayColor: Color(0xFF1976D2),
-      cleansing: 'Selbstreinigend -- keine Pflege noetig.',
+      cleansing: 'Selbstreinigend -- keine Pflege nötig.',
       howToUse:
-          'Vor Meditation entlang der Wirbelsaeule fuehren. Im Buero fuer mentale Klarheit.',
+          'Vor Meditation entlang der Wirbelsäule führen. Im Büro für mentale Klarheit.',
       birthMonths: [],
       zodiac: ['Stier', 'Waage', 'Fische']),
 
@@ -1500,7 +1495,7 @@ const List<CrystalEntry> crystalLibrary = [
       crystalSystem: 'Monoklin',
       origins: ['Brasilien', 'Schweden', 'Australien'],
       spiritualEffect:
-          'Engelstein. Sanftes Lithium fuer hochsensible Menschen.',
+          'Engelstein. Sanftes Lithium für hochsensible Menschen.',
       chakra: 'Krone',
       element: 'Aether',
       tags: ['Engel', 'Sanftheit', 'Empath'],
@@ -1508,7 +1503,7 @@ const List<CrystalEntry> crystalLibrary = [
       emoji: '✨',
       displayColor: Color(0xFFE1F5FE),
       howToUse:
-          'Beim Channeling ueber der Krone. Fuer hochsensible Menschen taeglich am Koerper.',
+          'Beim Channeling über der Krone. Für hochsensible Menschen täglich am Körper.',
       birthMonths: [],
       zodiac: ['Loewe', 'Fische']),
 
@@ -1520,7 +1515,7 @@ const List<CrystalEntry> crystalLibrary = [
       colors: ['Tiefblau', 'Violett-blau'],
       crystalSystem: 'Orthorhombisch',
       origins: ['Frankreich', 'Brasilien', 'Namibia'],
-      spiritualEffect: 'Lernstein. Foerdert Lernerfolg und logisches Denken.',
+      spiritualEffect: 'Lernstein. Fördert Lernerfolg und logisches Denken.',
       chakra: 'Stirn',
       element: 'Luft',
       tags: ['Lernen', 'Konzentration', 'Logik'],
@@ -1528,7 +1523,7 @@ const List<CrystalEntry> crystalLibrary = [
       emoji: '📚',
       displayColor: Color(0xFF283593),
       howToUse:
-          'Auf dem Lerntisch bei Pruefungen. Beim Erlernen einer neuen Sprache als Begleiter.',
+          'Auf dem Lerntisch bei Prüfungen. Beim Erlernen einer neuen Sprache als Begleiter.',
       birthMonths: [],
       zodiac: ['Loewe', 'Schuetze']),
 
@@ -1541,7 +1536,7 @@ const List<CrystalEntry> crystalLibrary = [
       crystalSystem: 'Trigonal',
       origins: ['Australien', 'Polen', 'Brasilien'],
       spiritualEffect:
-          'Stein der jugendlichen Frische. Foerdert Hoffnung und Neuanfang.',
+          'Stein der jugendlichen Frische. Fördert Hoffnung und Neuanfang.',
       chakra: 'Herz',
       element: 'Erde',
       tags: ['Hoffnung', 'Neuanfang', 'Heilung', 'Frische'],
@@ -1561,7 +1556,7 @@ const List<CrystalEntry> crystalLibrary = [
       colors: ['Hellgruen', 'Olivgruen'],
       crystalSystem: 'Orthorhombisch',
       origins: ['Pakistan', 'USA', 'China'],
-      spiritualEffect: 'Stein der heilsamen Loesung von Schuldgefuehlen.',
+      spiritualEffect: 'Stein der heilsamen Lösung von Schuldgefühlen.',
       chakra: 'Herz',
       element: 'Erde',
       tags: ['Heilung', 'Schuld-Loesung', 'Wohlstand'],
@@ -1581,16 +1576,16 @@ const List<CrystalEntry> crystalLibrary = [
       crystalSystem: 'Orthorhombisch',
       origins: ['Marokko', 'Spanien'],
       spiritualEffect:
-          'Stein der Bewusstwerdung. Bringt Klarheit ueber das eigene Tun.',
+          'Stein der Bewusstwerdung. Bringt Klarheit über das eigene Tun.',
       chakra: 'Wurzel',
       element: 'Erde',
       tags: ['Bewusstheit', 'Erdung', 'Klarheit'],
       intentions: ['Bewusstheit', 'Erdung', 'Reife'],
       emoji: '✴️',
       displayColor: Color(0xFFBF360C),
-      careNote: 'Sehr empfindlich gegen Stoss und Saeure.',
+      careNote: 'Sehr empfindlich gegen Stoss und Säure.',
       howToUse:
-          'Auf den Schreibtisch fuer bewusstes Arbeiten. Beim Tagebuchschreiben in die Hand.',
+          'Auf den Schreibtisch für bewusstes Arbeiten. Beim Tagebuchschreiben in die Hand.',
       birthMonths: [],
       zodiac: ['Steinbock']),
 
@@ -1610,7 +1605,7 @@ const List<CrystalEntry> crystalLibrary = [
       intentions: ['Erneuerung', 'Comeback', 'Mut', 'Kraft'],
       emoji: '🔺',
       displayColor: Color(0xFFAD1457),
-      howToUse: 'Nach Lebens-Niederlagen kontinuierlich am Koerper tragen.',
+      howToUse: 'Nach Lebens-Niederlagen kontinuierlich am Körper tragen.',
       birthMonths: [8],
       zodiac: ['Schuetze', 'Loewe']),
 
@@ -1623,7 +1618,7 @@ const List<CrystalEntry> crystalLibrary = [
       crystalSystem: 'Orthorhombisch',
       origins: ['Tansania (einzige Quelle weltweit)'],
       spiritualEffect:
-          'Stein des hoeheren Wissens. Verbindet Hals (Wahrheit) mit Stirn (Visionen).',
+          'Stein des höheren Wissens. Verbindet Hals (Wahrheit) mit Stirn (Visionen).',
       chakra: 'Stirn',
       element: 'Aether',
       tags: ['Hoeheres-Wissen', 'Wahrheit', 'Visionen'],
@@ -1631,7 +1626,7 @@ const List<CrystalEntry> crystalLibrary = [
       emoji: '💎',
       displayColor: Color(0xFF512DA8),
       howToUse:
-          'Auf der Stirn waehrend Meditation. Als Schmuck bei wichtigen Lebens-Entscheidungen.',
+          'Auf der Stirn während Meditation. Als Schmuck bei wichtigen Lebens-Entscheidungen.',
       birthMonths: [12],
       zodiac: ['Wassermann', 'Zwillinge']),
 
@@ -1671,7 +1666,7 @@ const List<CrystalEntry> crystalLibrary = [
       intentions: ['Hoechste Schwingung', 'Channeling', 'Visionen'],
       emoji: '⭐',
       displayColor: Color(0xFFE0E0E0),
-      careNote: 'Sehr empfindlich -- nur fuer erfahrene Praktizierende.',
+      careNote: 'Sehr empfindlich -- nur für erfahrene Praktizierende.',
       howToUse:
           'Nur in fortgeschrittener spiritueller Praxis verwenden. Auf der Krone bei Meditation.',
       birthMonths: [],
@@ -1706,7 +1701,7 @@ const List<CrystalEntry> crystalLibrary = [
       crystalSystem: 'Trigonal',
       origins: ['Brasilien', 'Madagaskar'],
       spiritualEffect:
-          'Doppel-Liebes-Stein. Heilt Herz und schenkt grosszuegige Energie.',
+          'Doppel-Liebes-Stein. Heilt Herz und schenkt grosszügige Energie.',
       chakra: 'Herz',
       element: 'Erde',
       tags: ['Liebe', 'Heilung', 'Grosszuegigkeit'],
@@ -1754,7 +1749,7 @@ const List<CrystalEntry> crystalLibrary = [
       emoji: '🥚',
       displayColor: Color(0xFFFFB74D),
       howToUse:
-          'Bei Ueberforderung in beide Haende. Auf den Bauch bei Verdauungs-Themen.',
+          'Bei Überforderung in beide Hände. Auf den Bauch bei Verdauungs-Themen.',
       birthMonths: [],
       zodiac: ['Stier', 'Steinbock']),
 
@@ -1774,7 +1769,7 @@ const List<CrystalEntry> crystalLibrary = [
       emoji: '🐲',
       displayColor: Color(0xFFD7CCC8),
       howToUse:
-          'Bei wichtigen Lebens-Schritten als Kraftstein. Auf dem Altar fuer Schutz.',
+          'Bei wichtigen Lebens-Schritten als Kraftstein. Auf dem Altar für Schutz.',
       birthMonths: [],
       zodiac: ['Schuetze', 'Loewe']),
 ];

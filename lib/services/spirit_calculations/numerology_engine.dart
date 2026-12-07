@@ -19,39 +19,12 @@
 /// - Karma-Zahlen: 13, 14, 16, 19
 library;
 
+import 'letter_normalizer.dart';
+
 class NumerologyEngine {
   /// Uppercase + fold German umlauts/accents to their base letters so that
   /// letters like Ü/Ö/Ä/ß are counted instead of silently dropped.
-  static String _normName(String input) {
-    const folds = {
-      'Ä': 'A',
-      'Ö': 'O',
-      'Ü': 'U',
-      'ẞ': 'SS',
-      'ß': 'SS',
-      'É': 'E',
-      'È': 'E',
-      'Ê': 'E',
-      'Ë': 'E',
-      'À': 'A',
-      'Á': 'A',
-      'Â': 'A',
-      'Î': 'I',
-      'Ï': 'I',
-      'Í': 'I',
-      'Ô': 'O',
-      'Ó': 'O',
-      'Û': 'U',
-      'Ú': 'U',
-      'Ç': 'C',
-      'Ñ': 'N',
-    };
-    final sb = StringBuffer();
-    for (final ch in input.toUpperCase().split('')) {
-      sb.write(folds[ch] ?? ch);
-    }
-    return sb.toString();
-  }
+  static String _normName(String input) => normalizeLetters(input);
 
   /// Pythagorean Letter Values (A=1, B=2, ..., I=9, J=1, K=2, ...)
   static const Map<String, int> _pythagoreanValues = {
@@ -243,7 +216,8 @@ class NumerologyEngine {
   static List<Map<String, dynamic>> calculatePinnacleCycles(
     DateTime birthDate,
   ) {
-    final lifePathNumber = calculateLifePath(birthDate);
+    // Die Dauer rechnet mit der einstelligen Lebenszahl (11 zählt als 2).
+    final lifePathNumber = reduceMaster(calculateLifePath(birthDate));
     final month = _reduceToSingleDigit(birthDate.month, keepMaster: false);
     final day = _reduceToSingleDigit(birthDate.day, keepMaster: false);
     final year = _reduceToSingleDigit(birthDate.year, keepMaster: false);
@@ -669,16 +643,21 @@ class NumerologyEngine {
   // 💞 ECHTE KOMPATIBILITÄTSMATRIX (Verbesserung 6)
   // ════════════════════════════════════════════════════════════════════
 
+  /// Schlüssel der Tabelle. Meisterzahlen zählen mit ihrer Grundzahl.
+  static String _pairKey(int a, int b) {
+    final x = reduceMaster(a);
+    final y = reduceMaster(b);
+    return x <= y ? '$x-$y' : '$y-$x';
+  }
+
   /// Klassische numerologische Kompatibilitaets-Matrix (Score 0-100).
   static int calculateTrueCompatibility(int a, int b) {
-    final key = a <= b ? '$a-$b' : '$b-$a';
-    return _compatibilityMatrix[key] ?? 50;
+    return _compatibilityMatrix[_pairKey(a, b)] ?? 50;
   }
 
   /// Textuelle Beschreibung pro Paar.
   static String getCompatibilityDescription(int a, int b) {
-    final key = a <= b ? '$a-$b' : '$b-$a';
-    return _compatibilityDescriptions[key] ??
+    return _compatibilityDescriptions[_pairKey(a, b)] ??
         'Eine einzigartige Konstellation - betrachte beide Energien als '
             'Ergaenzung statt als Gegensatz.';
   }
@@ -862,7 +841,7 @@ class NumerologyEngine {
 
   /// Kennzeichen: Buchstaben (Pythagoraeisch) + Ziffern.
   static int calculateLicensePlate(String plate) {
-    final upper = plate.toUpperCase();
+    final upper = _normName(plate);
     int sum = 0;
     for (int i = 0; i < upper.length; i++) {
       final ch = upper[i];
@@ -876,6 +855,34 @@ class NumerologyEngine {
     }
     if (sum == 0) return 0;
     return _reduceToSingleDigit(sum, keepMaster: false);
+  }
+
+  static const Map<int, String> _numberTraits = {
+    1: 'Eigenständigkeit und neue Anfänge',
+    2: 'Ausgleich und Rücksicht',
+    3: 'Austausch, Humor und Ideen',
+    4: 'Ordnung und Verlässlichkeit',
+    5: 'Bewegung und Abwechslung',
+    6: 'Familie und Fürsorge',
+    7: 'Ruhe und Nachdenken',
+    8: 'Tatkraft und Erfolg',
+    9: 'Hilfsbereitschaft und Weitblick',
+  };
+
+  /// Symbolische Deutung einer Telefonnummer.
+  static String getPhoneNumberMeaning(int number) {
+    final trait = _numberTraits[number];
+    if (trait == null) return 'Keine Ziffern erkannt. Bitte Nummer prüfen.';
+    return 'Gespräche über diese Nummer stehen symbolisch für $trait.';
+  }
+
+  /// Symbolische Deutung eines Kennzeichens.
+  static String getLicensePlateMeaning(int number) {
+    final trait = _numberTraits[number];
+    if (trait == null) {
+      return 'Keine Buchstaben oder Ziffern erkannt. Bitte Kennzeichen prüfen.';
+    }
+    return 'Fahrten mit diesem Kennzeichen stehen symbolisch für $trait.';
   }
 
   static String getAddressNumberMeaning(int number) {
@@ -1050,6 +1057,9 @@ class NumerologyEngine {
     buf.write('$label = $result');
     return buf.toString();
   }
+
+  /// Grundzahl einer Meisterzahl: 11 wird 2, 22 wird 4, 33 wird 6.
+  static int reduceMaster(int number) => _reduceToSingleDigit(number);
 
   /// Hilfsfunktion: Reduziere auf einzelne Ziffer
   static int _reduceToSingleDigit(int number, {bool keepMaster = false}) {
@@ -1249,23 +1259,23 @@ ${_getNumerologyAffirmations(lifePathNumber)}
   }
 
   static String _getLifePathPurpose(int number) {
-    return 'Lerne ${_getCycleTheme(number % 10)} zu meistern und verkörpere diese Qualitäten in jedem Aspekt deines Lebens. Deine größte Erfüllung findest du, wenn du diese Energie großzügig mit der Welt teilst.';
+    return 'Lerne ${_getCycleTheme(reduceMaster(number))} zu meistern und verkörpere diese Qualitäten in jedem Aspekt deines Lebens. Deine größte Erfüllung findest du, wenn du diese Energie großzügig mit der Welt teilst.';
   }
 
   static String _getExpressionTalents(int number) {
-    return 'Deine natürlichen Fähigkeiten liegen in ${_getCycleTheme(number % 10)}. Diese Talente sind nicht nur Geschenke, sondern auch Verantwortung. Je mehr du sie entwickelst und einsetzt, desto mehr erfüllst du deine Lebensaufgabe.';
+    return 'Deine natürlichen Fähigkeiten liegen in ${_getCycleTheme(reduceMaster(number))}. Diese Talente sind nicht nur Geschenke, sondern auch Verantwortung. Je mehr du sie entwickelst und einsetzt, desto mehr erfüllst du deine Lebensaufgabe.';
   }
 
   static String _getSoulDesires(int number) {
-    return 'Im Kern deines Wesens sehnst du dich nach ${_getCycleTheme(number % 10)}. Dies ist keine Schwäche, sondern die Stimme deiner Seele. Höre auf sie.';
+    return 'Im Kern deines Wesens sehnst du dich nach ${_getCycleTheme(reduceMaster(number))}. Dies ist keine Schwäche, sondern die Stimme deiner Seele. Höre auf sie.';
   }
 
   static String _getPersonalityImpression(int number) {
-    return 'Menschen nehmen dich als jemanden wahr, der ${_getCycleTheme(number % 10)} verkörpert. Dies ist deine natürliche Ausstrahlung, die Art, wie deine Energie in die Welt fließt.';
+    return 'Menschen nehmen dich als jemanden wahr, der ${_getCycleTheme(reduceMaster(number))} verkörpert. Dies ist deine natürliche Ausstrahlung, die Art, wie deine Energie in die Welt fließt.';
   }
 
   static String _getPersonalYearThemes(int number) {
-    return 'Dieses Jahr dreht sich um ${_getCycleTheme(number % 10)}. Jedes persönliche Jahr ist ein Kapitel in einem 9-jährigen Zyklus. Verstehe die Lektion dieses Jahres, um optimal zu wachsen.';
+    return 'Dieses Jahr dreht sich um ${_getCycleTheme(reduceMaster(number))}. Jedes persönliche Jahr ist ein Kapitel in einem 9-jährigen Zyklus. Verstehe die Lektion dieses Jahres, um optimal zu wachsen.';
   }
 
   static String _getNumberHarmony(int lifePath, int expression, int soul) {
@@ -1290,7 +1300,7 @@ ${_getNumerologyAffirmations(lifePathNumber)}
       8: '• "Ich manifestiere Fülle mühelos"\n• "Erfolg ist mein natürlicher Zustand"\n• "Ich nutze Macht weise und mitfühlend"\n• "Materieller und spiritueller Wohlstand vereinen sich"\n• "Ich bin Meister meiner Realität"',
       9: '• "Ich diene dem höchsten Wohl aller"\n• "Loslassen bringt Erneuerung"\n• "Mein Mitgefühl heilt die Welt"\n• "Vollendung ist Neuanfang"\n• "Ich bin ein Licht für andere"',
     };
-    return affirmations[number % 10] ??
+    return affirmations[reduceMaster(number)] ??
         '• "Ich ehre meine einzigartige Zahlen-Signatur"';
   }
 }

@@ -25,6 +25,7 @@ import '../../../widgets/cinematic/wb_ambient_particles.dart';
 import '../../../widgets/cinematic/wb_glass_app_bar.dart';
 import '../../../widgets/cinematic/wb_vignette.dart';
 import '../../../widgets/wb/wb_emoji_icon.dart';
+import '../../../utils/wb_error_text.dart';
 
 class RunesOracleScreen extends StatefulWidget {
   const RunesOracleScreen({super.key});
@@ -174,30 +175,33 @@ class _RunesOracleScreenState extends State<RunesOracleScreen>
           .timeout(const Duration(seconds: 40));
       if (res.statusCode == 200) {
         final data = jsonDecode(res.body) as Map<String, dynamic>;
-        final answer = (data['reply'] ??
-            data['answer'] ??
-            data['response'] ??
-            data['message'] ??
-            '') as String;
-        if (mounted) {
-          setState(() {
-            _aiReading = answer.trim();
-            _loadingAi = false;
-          });
+        final answer = ((data['reply'] ??
+                data['answer'] ??
+                data['response'] ??
+                data['message'] ??
+                '') as String)
+            .trim();
+        if (answer.isNotEmpty) {
+          if (mounted) {
+            setState(() {
+              _aiReading = answer;
+              _loadingAi = false;
+            });
+          }
+          return;
         }
-        return;
       }
       if (mounted) {
         setState(() {
           _aiReading =
-              '⚠️ AI-Lesung gerade nicht verfügbar (HTTP ${res.statusCode}).';
+              'Die KI-Lesung ist gerade nicht verfügbar. Die Bedeutung deiner Runen steht oben.';
           _loadingAi = false;
         });
       }
     } catch (e) {
       if (mounted) {
         setState(() {
-          _aiReading = '⚠️ Netzwerk: $e';
+          _aiReading = wbErrorText(e);
           _loadingAi = false;
         });
       }

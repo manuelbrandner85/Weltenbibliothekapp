@@ -28,6 +28,10 @@ class EnergieProfile {
   final String? birthMiddleNames; // Alle Zweitnamen bei Geburt
   final String? birthLastName; // Nachname bei Geburt (vor Heirat)
 
+  /// False, wenn im gespeicherten Profil kein Geburtsdatum steht. Dann ist
+  /// [birthDate] nur ein Platzhalter und darf nicht verrechnet werden.
+  final bool birthDateKnown;
+
   EnergieProfile({
     required this.username,
     required this.firstName,
@@ -48,7 +52,20 @@ class EnergieProfile {
     this.birthFirstName,
     this.birthMiddleNames,
     this.birthLastName,
+    this.birthDateKnown = true,
   });
+
+  /// Das Profil für Berechnungen, oder null ohne echtes Geburtsdatum. Frühere
+  /// Versionen haben den 1.1.1990 (ohne Ort) und den 1.1.2000 (Name "Gast")
+  /// als Platzhalter gespeichert.
+  EnergieProfile? get forCalculation {
+    final newYear = birthDate.month == 1 && birthDate.day == 1;
+    final placeholder = newYear &&
+        birthPlace.trim().isEmpty &&
+        (birthDate.year == 1990 ||
+            (birthDate.year == 2000 && firstName == 'Gast'));
+    return birthDateKnown && !placeholder ? this : null;
+  }
 
   /// True wenn ein Geburtsname-Feld gesetzt ist und sich vom aktuellen Namen
   /// unterscheidet -- triggert die Vergleichs-Karte im Numerologie-Screen.
@@ -82,7 +99,7 @@ class EnergieProfile {
       'username': username,
       'firstName': firstName,
       'lastName': lastName,
-      'birthDate': birthDate.toIso8601String(),
+      'birthDate': birthDateKnown ? birthDate.toIso8601String() : null,
       'birthPlace': birthPlace,
       'birthTime': birthTime,
       'avatar_url': avatarUrl,
@@ -104,13 +121,13 @@ class EnergieProfile {
   }
 
   factory EnergieProfile.fromJson(Map<String, dynamic> json) {
+    final birthDate = DateTime.tryParse(json['birthDate'] as String? ?? '');
     return EnergieProfile(
       username: json['username'] as String? ?? '',
       firstName: json['firstName'] as String? ?? '',
       lastName: json['lastName'] as String? ?? '',
-      birthDate: json['birthDate'] != null
-          ? DateTime.parse(json['birthDate'] as String)
-          : DateTime.now(),
+      birthDate: birthDate ?? DateTime.now(),
+      birthDateKnown: birthDate != null,
       birthPlace: json['birthPlace'] as String? ?? '',
       birthTime: json['birthTime'] as String?,
       avatarUrl: json['avatar_url'] as String?,
@@ -157,6 +174,7 @@ class EnergieProfile {
         firstName: firstName ?? this.firstName,
         lastName: lastName ?? this.lastName,
         birthDate: birthDate ?? this.birthDate,
+        birthDateKnown: birthDate != null || birthDateKnown,
         birthPlace: birthPlace ?? this.birthPlace,
         birthTime: birthTime ?? this.birthTime,
         avatarUrl: avatarUrl ?? this.avatarUrl,
@@ -181,6 +199,7 @@ class EnergieProfile {
       firstName: '',
       lastName: '',
       birthDate: DateTime.now(),
+      birthDateKnown: false,
       birthPlace: '',
     );
   }

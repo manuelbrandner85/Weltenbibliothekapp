@@ -113,7 +113,8 @@ class _AuraQuizScreenState extends State<AuraQuizScreen> {
   ];
 
   // 12 Fragen mit jeweils 4 Antwort-Optionen.
-  // Jede Antwort gibt Punkte auf eine Farbe (Index 0..6).
+  // Jede Antwort gibt Punkte auf eine Farbe (Index 0..6). Jede Farbe kommt
+  // siebenmal vor, Violett sechsmal.
   static final List<_AuraQuestion> _questions = [
     _AuraQuestion(
       q: 'Bei einer Party bist du eher...',
@@ -148,17 +149,17 @@ class _AuraQuizScreenState extends State<AuraQuizScreen> {
     _AuraQuestion(
       q: 'Was zieht dich beim Menschen an?',
       a: [
-        'Energie & Leidenschaft',
+        'Humor & Zuversicht',
         'Intellekt & Witz',
         'Tiefe & Mysterium',
         'Wärme & Fürsorge'
       ],
-      p: [0, 4, 5, 3],
+      p: [2, 4, 5, 3],
     ),
     _AuraQuestion(
       q: 'Welche Farbe trägst du am liebsten?',
-      a: ['Rot/Schwarz', 'Blau/Grau', 'Lila/Schwarz', 'Grün/Erdtöne'],
-      p: [0, 4, 5, 3],
+      a: ['Rot/Schwarz', 'Gelb/Beige', 'Lila/Schwarz', 'Grün/Erdtöne'],
+      p: [0, 2, 5, 3],
     ),
     _AuraQuestion(
       q: 'Was tust du in einer Krise?',
@@ -173,52 +174,52 @@ class _AuraQuizScreenState extends State<AuraQuizScreen> {
     _AuraQuestion(
       q: 'Welcher Beruf reizt dich am meisten?',
       a: [
-        'Sportler/Soldat/Chirurg',
+        'Seelsorger/Philosoph',
         'Wissenschaftler/Autor',
         'Künstler/Designer',
         'Heiler/Therapeut',
       ],
-      p: [0, 4, 1, 3],
+      p: [6, 4, 1, 3],
     ),
     _AuraQuestion(
       q: 'Was magst du am wenigsten?',
-      a: ['Stillsitzen', 'Oberflächlichkeit', 'Routine', 'Kalte Logik'],
-      p: [0, 4, 1, 3],
+      a: ['Kein Ziel haben', 'Oberflächlichkeit', 'Routine', 'Kalte Logik'],
+      p: [2, 4, 1, 3],
     ),
     _AuraQuestion(
       q: 'Wie äußerst du Liebe?',
       a: [
-        'Körperliche Nähe',
+        'Stilles Dasein, gute Wünsche',
         'Tiefe Gespräche',
         'Geschenke/Kreatives',
         'Praktische Fürsorge'
       ],
-      p: [0, 4, 1, 3],
+      p: [6, 4, 1, 3],
     ),
     _AuraQuestion(
       q: 'Welche Krankheiten plagen dich am ehesten?',
       a: [
         'Verspannung/Verletzung',
         'Halsweh/Stimmprobleme',
-        'Hormone/Bauch',
+        'Magen/Verdauung',
         'Augen/Kopf/Migräne'
       ],
-      p: [0, 4, 1, 5],
+      p: [0, 4, 2, 5],
     ),
     _AuraQuestion(
       q: 'Dein größter Lehrer im Leben?',
-      a: ['Der Körper', 'Die Sprache', 'Die Kunst', 'Die Stille'],
-      p: [0, 4, 1, 6],
+      a: ['Die Natur', 'Meine Träume', 'Die Kunst', 'Die Stille'],
+      p: [3, 5, 1, 6],
     ),
     _AuraQuestion(
       q: 'Was bedeutet "Erfolg" für dich?',
       a: [
         'Körperliche Vitalität',
         'Geistige Klarheit',
-        'Schöpferische Freiheit',
+        'Eine Vision verwirklichen',
         'Innerer Frieden',
       ],
-      p: [0, 2, 1, 6],
+      p: [0, 2, 5, 6],
     ),
   ];
 
@@ -406,6 +407,11 @@ class _AuraQuizScreenState extends State<AuraQuizScreen> {
     final dominantIdx = _dominantColorIndex();
     final dominant = _colors[dominantIdx];
     final maxScore = scores.reduce((a, b) => a > b ? a : b);
+    // Gleichstand wird als Mischung gezeigt.
+    final tied = [
+      for (var i = 0; i < _colors.length; i++)
+        if (scores[i] == maxScore) _colors[i],
+    ];
 
     return ListView(
       padding: const EdgeInsets.fromLTRB(16, 16, 16, 40),
@@ -429,9 +435,11 @@ class _AuraQuizScreenState extends State<AuraQuizScreen> {
             children: [
               WBEmojiIcon(dominant.emoji, size: 72),
               const SizedBox(height: 10),
-              const Text(
-                'DEINE DOMINANTE AURA-FARBE',
-                style: TextStyle(
+              Text(
+                tied.length == 1
+                    ? 'DEINE DOMINANTE AURA-FARBE'
+                    : 'MISCHUNG: GLEICH STARK',
+                style: const TextStyle(
                   color: Colors.white70,
                   fontSize: 11,
                   letterSpacing: 2.5,
@@ -440,10 +448,11 @@ class _AuraQuizScreenState extends State<AuraQuizScreen> {
               ),
               const SizedBox(height: 6),
               Text(
-                dominant.name,
-                style: const TextStyle(
+                tied.map((c) => c.name).join(' · '),
+                textAlign: TextAlign.center,
+                style: TextStyle(
                   color: Colors.white,
-                  fontSize: 32,
+                  fontSize: tied.length == 1 ? 32 : 22,
                   fontWeight: FontWeight.bold,
                   letterSpacing: 4,
                 ),
@@ -469,7 +478,7 @@ class _AuraQuizScreenState extends State<AuraQuizScreen> {
             border: Border.all(color: dominant.color.withValues(alpha: 0.4)),
           ),
           child: Text(
-            dominant.description,
+            tied.map((c) => c.description).join('\n\n'),
             style:
                 const TextStyle(color: Colors.white, fontSize: 14, height: 1.6),
           ),

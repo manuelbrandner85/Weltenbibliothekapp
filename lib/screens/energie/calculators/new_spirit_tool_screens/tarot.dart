@@ -178,58 +178,6 @@ class _TarotDailyDrawScreenState extends State<TarotDailyDrawScreen>
     );
   }
 
-  // OLD drawCard method (kept for compatibility)
-  // return Column(
-  // mainAxisAlignment: MainAxisAlignment.center,
-  // children: [
-  // Text(
-  // 'Ziehe deine Tageskarte',
-  // style: TextStyle(
-  // fontSize: 24,
-  // fontWeight: FontWeight.bold,
-  // color: Colors.white,
-  // ),
-  // ),
-  // SizedBox(height: 40),
-  //         // GestureDetector(
-  // onTap: _drawCard,
-  // child: Container(
-  // width: 180,
-  // height: 280,
-  // decoration: BoxDecoration(
-  // gradient: LinearGradient(
-  // colors: [Color(0xFF6A1B9A), Color(0xFF4A148C)],
-  // ),
-  // borderRadius: BorderRadius.circular(16),
-  // boxShadow: [
-  // BoxShadow(
-  // color: Color(0xFF6A1B9A).withValues(alpha: 0.5),
-  // blurRadius: 30,
-  // spreadRadius: 5,
-  // ),
-  // ],
-  // ),
-  // child: Column(
-  // mainAxisAlignment: MainAxisAlignment.center,
-  // children: [
-  // Icon(Icons.auto_awesome, size: 80, color: Colors.amber),
-  // SizedBox(height: 16),
-  // Text(
-  // 'KARTE ZIEHEN',
-  // style: TextStyle(
-  // fontSize: 18,
-  // fontWeight: FontWeight.bold,
-  // color: Colors.white,
-  // ),
-  // ),
-  // ],
-  // ),
-  // ),
-  // ),
-  // ],
-  // );
-  // }
-
   Widget _buildCardResult() {
     return AnimatedBuilder(
       animation: _flipAnimation,
@@ -347,7 +295,7 @@ class _TarotDailyDrawScreenState extends State<TarotDailyDrawScreen>
 
             SizedBox(height: 16),
 
-            // Neue Karte ziehen
+            // Zurück zur Auswahl
             ElevatedButton(
               onPressed: () {
                 setState(() => _drawnCard = null);
@@ -361,7 +309,7 @@ class _TarotDailyDrawScreenState extends State<TarotDailyDrawScreen>
                 ),
               ),
               child: Text(
-                'Neue Karte ziehen',
+                'Zurück zur Auswahl',
                 style: TextStyle(fontSize: 16, color: Colors.white),
               ),
             ),
@@ -371,74 +319,49 @@ class _TarotDailyDrawScreenState extends State<TarotDailyDrawScreen>
     );
   }
 
+  /// Zieht die Tageskarte. Sie gilt bis Mitternacht: Wer am selben Tag noch
+  /// einmal zieht, sieht dieselbe Karte.
   void _drawCard() {
-    final random = math.Random();
+    final now = DateTime.now();
     final cards = _getTarotCards();
-    final card = cards[random.nextInt(cards.length)];
+    Map<String, dynamic>? card;
+    for (final r in _storage.getAllTarotReadings()) {
+      final t = r.timestamp;
+      if (r.spreadType != 'single' ||
+          t.year != now.year ||
+          t.month != now.month ||
+          t.day != now.day) {
+        continue;
+      }
+      for (final c in cards) {
+        if (c['name'] == r.cardName) card = c;
+      }
+    }
+    if (card == null) {
+      card = cards[math.Random().nextInt(cards.length)];
+      _storage.saveTarotReading(TarotReading(
+        id: 'day_${now.year}-${now.month}-${now.day}',
+        timestamp: now,
+        cardName: card['name'] as String,
+        cardSymbol: card['symbol'] as String,
+        cardMeaning: card['meaning'] as String,
+      ));
+    }
 
     setState(() => _drawnCard = card);
     _animationController.forward();
   }
 
   List<Map<String, dynamic>> _getTarotCards() {
+    final deck = _getTarotDeck();
     return [
-      {
-        'name': 'Der Narr',
-        'symbol': '🃏',
-        'meaning':
-            'Neuanfang, Spontanität, Vertrauen ins Leben. Wage den Sprung ins Unbekannte!',
-      },
-      {
-        'name': 'Der Magier',
-        'symbol': '✨',
-        'meaning':
-            'Manifestationskraft, Willenskraft, Können. Du hast alle Werkzeuge, die du brauchst.',
-      },
-      {
-        'name': 'Die Hohepriesterin',
-        'symbol': '🌙',
-        'meaning':
-            'Intuition, Geheimnisse, inneres Wissen. Höre auf deine innere Stimme.',
-      },
-      {
-        'name': 'Die Herrscherin',
-        'symbol': '👑',
-        'meaning':
-            'Fülle, Weiblichkeit, Kreativität. Zeit zu erschaffen und zu nähren.',
-      },
-      {
-        'name': 'Der Herrscher',
-        'symbol': '⚡',
-        'meaning':
-            'Autorität, Struktur, Führung. Übernimm Verantwortung und führe.',
-      },
-      {
-        'name': 'Der Hierophant',
-        'symbol': '📿',
-        'meaning':
-            'Tradition, Lehre, spirituelle Weisheit. Suche nach tieferem Verständnis.',
-      },
-      {
-        'name': 'Die Liebenden',
-        'symbol': '💕',
-        'meaning': 'Liebe, Harmonie, Entscheidungen. Folge deinem Herzen.',
-      },
-      {
-        'name': 'Der Wagen',
-        'symbol': '🏹',
-        'meaning': 'Willenskraft, Entschlossenheit, Sieg. Vorwärts mit Mut!',
-      },
-      {
-        'name': 'Die Kraft',
-        'symbol': '🦁',
-        'meaning': 'Innere Stärke, Mut, Geduld. Deine Kraft liegt in Sanftmut.',
-      },
-      {
-        'name': 'Der Eremit',
-        'symbol': '🕯️',
-        'meaning':
-            'Einsamkeit, Selbstreflexion, innere Führung. Zeit für Rückzug.',
-      },
+      for (var i = 0; i < deck.length; i++)
+        {
+          ...deck[i],
+          'meaning': '${deck[i]['meaning']}\n\n'
+              '${tarotMajorArcana22[i].meaning}\n\n'
+              '${tarotMajorArcana22[i].reflection}',
+        },
     ];
   }
 }

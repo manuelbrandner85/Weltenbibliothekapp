@@ -13,6 +13,7 @@ import '../../../widgets/chat/chat_markdown_text.dart';
 import '../../../models/energie_profile.dart';
 import '../../../services/mentor_service.dart';
 import '../../../services/spirit_calculations/all_spirit_tools_engine.dart';
+import 'journal_dates.dart';
 import '../../../services/storage_service.dart';
 import '../../../widgets/profile_required_widget.dart';
 import '../../ursprung/mentor_session_screen.dart';
@@ -33,30 +34,33 @@ class _SpiritProfileScreenState extends State<SpiritProfileScreen> {
 
   final _storage = StorageService();
   EnergieProfile? _profile;
+  List<DateTime> _journalDates = const [];
   bool _loading = true;
 
   // Tab-Definitionen mit Engine-Call.
   static final List<_TabDef> _tabs = [
     _TabDef('Energiefeld', '⚡', const Color(0xFF00BCD4),
-        (p) => AllSpiritToolsEngine.calculateEnergyField(p).interpretation),
+        (p, _) => AllSpiritToolsEngine.calculateEnergyField(p).interpretation),
     _TabDef('Polaritäten', '☯️', const Color(0xFFE91E63),
-        (p) => AllSpiritToolsEngine.calculatePolarity(p).interpretation),
+        (p, _) => AllSpiritToolsEngine.calculatePolarity(p).interpretation),
     _TabDef('Transformation', '🦋', const Color(0xFF9C27B0),
-        (p) => AllSpiritToolsEngine.calculateTransformation(p).interpretation),
+        (p, _) => AllSpiritToolsEngine.calculateTransformation(p).interpretation),
     _TabDef('Schatten', '🌑', const Color(0xFF4CAF50),
-        (p) => AllSpiritToolsEngine.calculateUnconscious(p).interpretation),
+        (p, _) => AllSpiritToolsEngine.calculateUnconscious(p).interpretation),
     _TabDef('Innere Karten', '🧭', const Color(0xFFFF9800),
-        (p) => AllSpiritToolsEngine.calculateInnerMaps(p).interpretation),
+        (p, _) => AllSpiritToolsEngine.calculateInnerMaps(p).interpretation),
     _TabDef('Zyklen', '🔄', const Color(0xFF673AB7),
-        (p) => AllSpiritToolsEngine.calculateCycles(p).interpretation),
+        (p, _) => AllSpiritToolsEngine.calculateCycles(p).interpretation),
     _TabDef('Orientierung', '🌀', const Color(0xFF2196F3),
-        (p) => AllSpiritToolsEngine.calculateOrientation(p).interpretation),
+        (p, _) => AllSpiritToolsEngine.calculateOrientation(p).interpretation),
     _TabDef('Meta-Spiegel', '🔗', const Color(0xFFFFD700),
-        (p) => AllSpiritToolsEngine.calculateMetaMirror(p).interpretation),
+        (p, _) => AllSpiritToolsEngine.calculateMetaMirror(p).interpretation),
     _TabDef('Wahrnehmung', '👁️', const Color(0xFF00BCD4),
-        (p) => AllSpiritToolsEngine.calculatePerception(p).interpretation),
+        (p, _) => AllSpiritToolsEngine.calculatePerception(p).interpretation),
     _TabDef('Selbstbeobachtung', '🪞', const Color(0xFF9C27B0),
-        (p) => AllSpiritToolsEngine.calculateSelfObservation(p).interpretation),
+        (p, dates) => AllSpiritToolsEngine.calculateSelfObservation(p,
+                journalDates: dates)
+            .interpretation),
   ];
 
   @override
@@ -66,10 +70,12 @@ class _SpiritProfileScreenState extends State<SpiritProfileScreen> {
   }
 
   Future<void> _load() async {
-    final p = await _storage.loadEnergieProfile();
+    final p = (await _storage.loadEnergieProfile())?.forCalculation;
+    final dates = await loadJournalDates();
     if (!mounted) return;
     setState(() {
       _profile = p;
+      _journalDates = dates;
       _loading = false;
     });
   }
@@ -150,7 +156,7 @@ class _SpiritProfileScreenState extends State<SpiritProfileScreen> {
                       for (final t in _tabs)
                         _InterpretationView(
                           accent: t.color,
-                          interpretation: t.interpret(_profile!),
+                          interpretation: t.interpret(_profile!, _journalDates),
                         ),
                     ],
                   ),
@@ -163,7 +169,7 @@ class _TabDef {
   final String title;
   final String emoji;
   final Color color;
-  final String Function(EnergieProfile) interpret;
+  final String Function(EnergieProfile, List<DateTime>) interpret;
   const _TabDef(this.title, this.emoji, this.color, this.interpret);
 }
 

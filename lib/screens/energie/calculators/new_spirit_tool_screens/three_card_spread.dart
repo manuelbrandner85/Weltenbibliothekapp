@@ -23,6 +23,15 @@ class _ThreeCardSpreadDialogState extends State<ThreeCardSpreadDialog> {
     setState(() {
       _drawnCards = allCards.take(3).toList();
     });
+    final now = DateTime.now();
+    StorageService().saveTarotReading(TarotReading(
+      id: 'spread_${now.millisecondsSinceEpoch}',
+      timestamp: now,
+      cardName: _drawnCards.map((c) => c['name']).join(' · '),
+      cardSymbol: _drawnCards.map((c) => c['symbol']).join(),
+      cardMeaning: _drawnCards.map((c) => c['meaning']).join(' / '),
+      spreadType: '3-card',
+    ));
   }
 
   @override
@@ -187,143 +196,144 @@ class _ThreeCardSpreadDialogState extends State<ThreeCardSpreadDialog> {
       ),
     );
   }
+}
 
-  List<Map<String, dynamic>> _getTarotDeck() {
-    return [
-      {
-        'name': 'Der Narr',
-        'symbol': '🃏',
-        'meaning': 'Neue Anfänge, Unschuld, Spontanität',
-        'color': const Color(0xFFFFEB3B)
-      },
-      {
-        'name': 'Der Magier',
-        'symbol': '🪄',
-        'meaning': 'Manifestation, Willenskraft, Geschicklichkeit',
-        'color': const Color(0xFFE91E63)
-      },
-      {
-        'name': 'Die Hohepriesterin',
-        'symbol': '🌙',
-        'meaning': 'Intuition, Mysterien, innere Stimme',
-        'color': const Color(0xFF9C27B0)
-      },
-      {
-        'name': 'Die Herrscherin',
-        'symbol': '👑',
-        'meaning': 'Fruchtbarkeit, Fülle, Natur',
-        'color': const Color(0xFF4CAF50)
-      },
-      {
-        'name': 'Der Herrscher',
-        'symbol': '⚔️',
-        'meaning': 'Autorität, Struktur, Kontrolle',
-        'color': const Color(0xFFFF5722)
-      },
-      {
-        'name': 'Der Hierophant',
-        'symbol': '📿',
-        'meaning': 'Tradition, Spiritualität, Lehre',
-        'color': const Color(0xFF3F51B5)
-      },
-      {
-        'name': 'Die Liebenden',
-        'symbol': '💕',
-        'meaning': 'Liebe, Harmonie, Entscheidungen',
-        'color': const Color(0xFFE91E63)
-      },
-      {
-        'name': 'Der Wagen',
-        'symbol': '🏇',
-        'meaning': 'Willenskraft, Sieg, Entschlossenheit',
-        'color': const Color(0xFF2196F3)
-      },
-      {
-        'name': 'Die Kraft',
-        'symbol': '🦁',
-        'meaning': 'Mut, innere Stärke, Geduld',
-        'color': const Color(0xFFFF9800)
-      },
-      {
-        'name': 'Der Eremit',
-        'symbol': '🕯️',
-        'meaning': 'Innenschau, Weisheit, Einsamkeit',
-        'color': const Color(0xFF9E9E9E)
-      },
-      {
-        'name': 'Das Rad',
-        'symbol': '☸️',
-        'meaning': 'Schicksal, Zyklen, Wendepunkt',
-        'color': const Color(0xFF00BCD4)
-      },
-      {
-        'name': 'Die Gerechtigkeit',
-        'symbol': '⚖️',
-        'meaning': 'Fairness, Wahrheit, Gesetz',
-        'color': const Color(0xFF673AB7)
-      },
-      {
-        'name': 'Der Gehängte',
-        'symbol': '🙃',
-        'meaning': 'Loslassen, neue Perspektive, Opfer',
-        'color': const Color(0xFF607D8B)
-      },
-      {
-        'name': 'Der Tod',
-        'symbol': '💀',
-        'meaning': 'Transformation, Ende, Neuanfang',
-        'color': const Color(0xFF212121)
-      },
-      {
-        'name': 'Die Mäßigkeit',
-        'symbol': '🍷',
-        'meaning': 'Balance, Geduld, Harmonie',
-        'color': const Color(0xFF03A9F4)
-      },
-      {
-        'name': 'Der Teufel',
-        'symbol': '😈',
-        'meaning': 'Versuchung, Bindung, Materialismus',
-        'color': const Color(0xFFD32F2F)
-      },
-      {
-        'name': 'Der Turm',
-        'symbol': '🗼',
-        'meaning': 'Plötzliche Veränderung, Chaos, Befreiung',
-        'color': const Color(0xFFFF5722)
-      },
-      {
-        'name': 'Der Stern',
-        'symbol': '⭐',
-        'meaning': 'Hoffnung, Inspiration, Gelassenheit',
-        'color': const Color(0xFF00BCD4)
-      },
-      {
-        'name': 'Der Mond',
-        'symbol': '🌙',
-        'meaning': 'Illusion, Intuition, Unterbewusstsein',
-        'color': const Color(0xFF9C27B0)
-      },
-      {
-        'name': 'Die Sonne',
-        'symbol': '☀️',
-        'meaning': 'Freude, Erfolg, Vitalität',
-        'color': const Color(0xFFFFEB3B)
-      },
-      {
-        'name': 'Das Gericht',
-        'symbol': '📯',
-        'meaning': 'Wiedergeburt, innerer Ruf, Vergebung',
-        'color': const Color(0xFFFF9800)
-      },
-      {
-        'name': 'Die Welt',
-        'symbol': '🌍',
-        'meaning': 'Vollendung, Erfüllung, Einheit',
-        'color': const Color(0xFF4CAF50)
-      },
-    ];
-  }
+/// Die 22 Karten der Großen Arkana in Kartenreihenfolge.
+List<Map<String, dynamic>> _getTarotDeck() {
+  return [
+    {
+      'name': 'Der Narr',
+      'symbol': '🃏',
+      'meaning': 'Neue Anfänge, Unschuld, Spontanität',
+      'color': const Color(0xFFFFEB3B)
+    },
+    {
+      'name': 'Der Magier',
+      'symbol': '🪄',
+      'meaning': 'Manifestation, Willenskraft, Geschicklichkeit',
+      'color': const Color(0xFFE91E63)
+    },
+    {
+      'name': 'Die Hohepriesterin',
+      'symbol': '🌙',
+      'meaning': 'Intuition, Mysterien, innere Stimme',
+      'color': const Color(0xFF9C27B0)
+    },
+    {
+      'name': 'Die Herrscherin',
+      'symbol': '👑',
+      'meaning': 'Fruchtbarkeit, Fülle, Natur',
+      'color': const Color(0xFF4CAF50)
+    },
+    {
+      'name': 'Der Herrscher',
+      'symbol': '⚔️',
+      'meaning': 'Autorität, Struktur, Kontrolle',
+      'color': const Color(0xFFFF5722)
+    },
+    {
+      'name': 'Der Hierophant',
+      'symbol': '📿',
+      'meaning': 'Tradition, Spiritualität, Lehre',
+      'color': const Color(0xFF3F51B5)
+    },
+    {
+      'name': 'Die Liebenden',
+      'symbol': '💕',
+      'meaning': 'Liebe, Harmonie, Entscheidungen',
+      'color': const Color(0xFFE91E63)
+    },
+    {
+      'name': 'Der Wagen',
+      'symbol': '🏇',
+      'meaning': 'Willenskraft, Sieg, Entschlossenheit',
+      'color': const Color(0xFF2196F3)
+    },
+    {
+      'name': 'Die Kraft',
+      'symbol': '🦁',
+      'meaning': 'Mut, innere Stärke, Geduld',
+      'color': const Color(0xFFFF9800)
+    },
+    {
+      'name': 'Der Eremit',
+      'symbol': '🕯️',
+      'meaning': 'Innenschau, Weisheit, Einsamkeit',
+      'color': const Color(0xFF9E9E9E)
+    },
+    {
+      'name': 'Das Rad',
+      'symbol': '☸️',
+      'meaning': 'Schicksal, Zyklen, Wendepunkt',
+      'color': const Color(0xFF00BCD4)
+    },
+    {
+      'name': 'Die Gerechtigkeit',
+      'symbol': '⚖️',
+      'meaning': 'Fairness, Wahrheit, Gesetz',
+      'color': const Color(0xFF673AB7)
+    },
+    {
+      'name': 'Der Gehängte',
+      'symbol': '🙃',
+      'meaning': 'Loslassen, neue Perspektive, Opfer',
+      'color': const Color(0xFF607D8B)
+    },
+    {
+      'name': 'Der Tod',
+      'symbol': '💀',
+      'meaning': 'Transformation, Ende, Neuanfang',
+      'color': const Color(0xFF212121)
+    },
+    {
+      'name': 'Die Mäßigkeit',
+      'symbol': '🍷',
+      'meaning': 'Balance, Geduld, Harmonie',
+      'color': const Color(0xFF03A9F4)
+    },
+    {
+      'name': 'Der Teufel',
+      'symbol': '😈',
+      'meaning': 'Versuchung, Bindung, Materialismus',
+      'color': const Color(0xFFD32F2F)
+    },
+    {
+      'name': 'Der Turm',
+      'symbol': '🗼',
+      'meaning': 'Plötzliche Veränderung, Chaos, Befreiung',
+      'color': const Color(0xFFFF5722)
+    },
+    {
+      'name': 'Der Stern',
+      'symbol': '⭐',
+      'meaning': 'Hoffnung, Inspiration, Gelassenheit',
+      'color': const Color(0xFF00BCD4)
+    },
+    {
+      'name': 'Der Mond',
+      'symbol': '🌙',
+      'meaning': 'Illusion, Intuition, Unterbewusstsein',
+      'color': const Color(0xFF9C27B0)
+    },
+    {
+      'name': 'Die Sonne',
+      'symbol': '☀️',
+      'meaning': 'Freude, Erfolg, Vitalität',
+      'color': const Color(0xFFFFEB3B)
+    },
+    {
+      'name': 'Das Gericht',
+      'symbol': '📯',
+      'meaning': 'Wiedergeburt, innerer Ruf, Vergebung',
+      'color': const Color(0xFFFF9800)
+    },
+    {
+      'name': 'Die Welt',
+      'symbol': '🌍',
+      'meaning': 'Vollendung, Erfüllung, Einheit',
+      'color': const Color(0xFF4CAF50)
+    },
+  ];
 }
 
 // ═══════════════════════════════════════════════════════════

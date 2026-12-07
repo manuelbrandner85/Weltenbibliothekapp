@@ -9,7 +9,10 @@ import 'package:share_plus/share_plus.dart';
 import '../../../models/energie_profile.dart';
 import '../../../services/storage_service.dart';
 import '../../../services/spirit_calculations/gematria_engine.dart';
+import '../../../services/spirit_calculations/letter_normalizer.dart';
+import '../../../utils/wb_error_text.dart';
 import '../../../widgets/profile_required_widget.dart';
+import '../../../widgets/wb_empty_text.dart';
 import '../../../services/spirit_calculations/numerology_engine.dart';
 import '../../../services/cloudflare_api_service.dart';
 
@@ -99,7 +102,7 @@ class _GematriaCalculatorScreenState extends State<GematriaCalculatorScreen>
       // SharedPreferences/Hive (async). getEnergieProfile() ist nur ein
       // synchroner Cache-Lookup und kann null geben wenn die App gerade
       // gestartet ist und Hive noch nicht warmgelaufen ist.
-      final profile = await StorageService().loadEnergieProfile();
+      final profile = (await StorageService().loadEnergieProfile())?.forCalculation;
       if (!mounted) return;
       setState(() {
         _profile = profile;
@@ -948,7 +951,11 @@ class _GematriaCalculatorScreenState extends State<GematriaCalculatorScreen>
     // 🔥 ECHTE VARIANTEN mit echten Gematria-Berechnungen
     final firstName = _profile!.firstName;
     final lastName = _profile!.lastName;
-    final fullName = '$firstName $lastName';
+    final fullName = '$firstName $lastName'.trim();
+    final initials = [firstName.trim(), lastName.trim()]
+        .where((n) => n.isNotEmpty)
+        .map((n) => n[0])
+        .toList();
 
     final variants = [
       {
@@ -986,13 +993,13 @@ class _GematriaCalculatorScreenState extends State<GematriaCalculatorScreen>
       },
       {
         'label': 'Initialen',
-        'name': '${firstName[0]}.${lastName[0]}.',
+        'name': initials.map((i) => '$i.').join(),
         'hebrew': GematriaEngine.calculateHebrewGematria(
-            '${firstName[0]}${lastName[0]}'),
+            initials.join()),
         'latin': GematriaEngine.calculateLatinGematria(
-            '${firstName[0]}${lastName[0]}'),
+            initials.join()),
         'soul': GematriaEngine.calculateReducedGematria(
-            '${firstName[0]}${lastName[0]}'),
+            initials.join()),
         'icon': '🔤',
       },
       {
@@ -1050,7 +1057,10 @@ class _GematriaCalculatorScreenState extends State<GematriaCalculatorScreen>
   }
 
   String _removeVowels(String text) {
-    return text.replaceAll(RegExp(r'[AEIOUaeiou]'), '');
+    return text
+        .split('')
+        .where((ch) => !RegExp('^[AEIOU]').hasMatch(normalizeLetters(ch)))
+        .join();
   }
 
   // ═══════════════════════════════════════════════════════════
@@ -1311,7 +1321,7 @@ class _GematriaCalculatorScreenState extends State<GematriaCalculatorScreen>
 
   Future<void> _loadCommunityData() async {
     try {
-      // 🔥 ECHTE DATEN: Lade Community-Statistiken aus Hive
+      // Statistik aus den Daten auf diesem Gerät (Hive)
 
       // 1. Gesamte Nutzer aus allen Profilen
       int totalUsers = 0;
@@ -1338,7 +1348,7 @@ class _GematriaCalculatorScreenState extends State<GematriaCalculatorScreen>
       }
 
       // 3. Beliebteste Zahl aus allen Berechnungen
-      int mostPopularNumber = 7; // Default
+      int mostPopularNumber = 0; // 0 = noch keine Einträge
       try {
         final journalBox = await StorageService().getBox('gematria_journal');
         final numberFrequency = <int, int>{};
@@ -1370,7 +1380,7 @@ class _GematriaCalculatorScreenState extends State<GematriaCalculatorScreen>
           averageVibration = (sum / journalBox.length).round();
         }
       } catch (e) {
-        averageVibration = _latinFullName; // Fallback auf eigenen Wert
+        averageVibration = 0;
       }
 
       // 5. Lade echte Shares aus Cloudflare API
@@ -1393,23 +1403,10 @@ class _GematriaCalculatorScreenState extends State<GematriaCalculatorScreen>
           });
         }
       } catch (e) {
-        // API nicht verfügbar - verwende lokale Demo-Daten
-        if (kDebugMode) debugPrint('⚠️ API nicht verfügbar, nutze Demo-Daten');
+        if (kDebugMode) debugPrint('⚠️ Geteilte Beiträge nicht ladbar: $e');
       }
 
-      // Fallback: Wenn API keine Daten liefert, zeige lokale Beispiele
-      if (realShares.isEmpty) {
-        realShares = [
-          {
-            'user': _profile?.firstName ?? 'Du',
-            'nameValue': _latinFullName,
-            'soulNumber': _soulNumber,
-            'timestamp': 'Gerade eben',
-            'insight': 'Meine persönliche Gematria-Analyse',
-          },
-        ];
-      }
-
+      if (!mounted) return;
       setState(() {
         _globalStats = {
           'totalUsers': totalUsers,
@@ -1421,7 +1418,7 @@ class _GematriaCalculatorScreenState extends State<GematriaCalculatorScreen>
       });
 
       if (kDebugMode) {
-        debugPrint('📊 ECHTE COMMUNITY STATS:');
+        debugPrint('📊 STATISTIK AUF DIESEM GERÄT:');
         debugPrint('   Total Users: $totalUsers');
         debugPrint('   Total Calculations: $totalCalculations');
         debugPrint('   Most Popular: $mostPopularNumber');
@@ -1432,12 +1429,13 @@ class _GematriaCalculatorScreenState extends State<GematriaCalculatorScreen>
       if (kDebugMode) debugPrint('❌ Error loading community data: $e');
 
       // Minimaler Fallback mit eigenen Daten
+      if (!mounted) return;
       setState(() {
         _globalStats = {
           'totalUsers': 1,
           'totalCalculations': _journalEntries.length,
-          'mostPopularNumber': _soulNumber,
-          'averageVibration': _latinFullName,
+          'mostPopularNumber': 0,
+          'averageVibration': 0,
         };
         _recentShares = [];
       });
@@ -1454,10 +1452,11 @@ class _GematriaCalculatorScreenState extends State<GematriaCalculatorScreen>
       final now = DateTime.now();
       final diff = now.difference(date);
 
-      if (diff.inMinutes < 60) return '${diff.inMinutes} Min. ago';
-      if (diff.inHours < 24) return '${diff.inHours} Std. ago';
-      if (diff.inDays < 7) return '${diff.inDays} Tage ago';
-      return '${(diff.inDays / 7).floor()} Wochen ago';
+      if (diff.inMinutes < 60) return 'vor ${diff.inMinutes} Min.';
+      if (diff.inHours < 24) return 'vor ${diff.inHours} Std.';
+      if (diff.inDays < 7) return diff.inDays == 1 ? 'vor 1 Tag' : 'vor ${diff.inDays} Tagen';
+      final weeks = (diff.inDays / 7).floor();
+      return weeks == 1 ? 'vor 1 Woche' : 'vor $weeks Wochen';
     } catch (e) {
       return 'Kürzlich';
     }

@@ -8,9 +8,11 @@ import 'package:flutter/material.dart';
 import '../../../services/natal_astrology_service.dart';
 import '../../../services/storage_service.dart';
 import '../../../services/streak_tracking_service.dart';
+import '../../../services/timezone_helper.dart';
 import '../../../widgets/cinematic/wb_ambient_particles.dart';
 import '../../../widgets/cinematic/wb_glass_app_bar.dart';
 import '../../../widgets/cinematic/wb_vignette.dart';
+import '../../../widgets/profile/birth_place_autocomplete.dart';
 import '../../../theme/wb_cinematic_tokens.dart';
 
 class SynastryChartScreen extends StatefulWidget {
@@ -30,6 +32,8 @@ class _SynastryChartScreenState extends State<SynastryChartScreen> {
   final _latBCtrl = TextEditingController();
   final _lngBCtrl = TextEditingController();
 
+  double? _offsetA;
+
   NatalChartResult? _chartA;
   NatalChartResult? _chartB;
   Map<String, dynamic>? _synastry;
@@ -45,11 +49,14 @@ class _SynastryChartScreenState extends State<SynastryChartScreen> {
   }
 
   Future<void> _autofillFromProfile() async {
-    final p = await StorageService().loadEnergieProfile();
+    final p = (await StorageService().loadEnergieProfile())?.forCalculation;
     if (p == null || !mounted) return;
     setState(() {
       _dateA = p.birthDate;
-      if (p.birthTime != null && p.birthTime!.contains(':')) {
+      _offsetA = p.timezoneOffsetHours;
+      if (p.birthTime != null &&
+          p.birthTime!.contains(':') &&
+          !p.birthTimeUnknown) {
         final parts = p.birthTime!.split(':');
         final h = int.tryParse(parts[0]);
         final m = int.tryParse(parts[1]);
@@ -73,23 +80,40 @@ class _SynastryChartScreenState extends State<SynastryChartScreen> {
     super.dispose();
   }
 
+  double? _number(TextEditingController c) =>
+      double.tryParse(c.text.trim().replaceAll(',', '.'));
+
   void _compute() {
     if (_dateA == null || _dateB == null) return;
     final timeA = _timeA ?? const TimeOfDay(hour: 12, minute: 0);
     final timeB = _timeB ?? const TimeOfDay(hour: 12, minute: 0);
-    final dtA = DateTime.utc(
-        _dateA!.year, _dateA!.month, _dateA!.day, timeA.hour, timeA.minute);
-    final dtB = DateTime.utc(
-        _dateB!.year, _dateB!.month, _dateB!.day, timeB.hour, timeB.minute);
-    final latA = double.tryParse(_latACtrl.text);
-    final lngA = double.tryParse(_lngACtrl.text);
-    final latB = double.tryParse(_latBCtrl.text);
-    final lngB = double.tryParse(_lngBCtrl.text);
+    final latA = _number(_latACtrl);
+    final lngA = _number(_lngACtrl);
+    final latB = _number(_latBCtrl);
+    final lngB = _number(_lngBCtrl);
+    final dtA = TimezoneHelper.birthMomentUtc(
+      local: DateTime(_dateA!.year, _dateA!.month, _dateA!.day, timeA.hour,
+          timeA.minute),
+      latitude: latA,
+      longitude: lngA,
+      storedOffsetHours: _offsetA,
+    );
+    final dtB = TimezoneHelper.birthMomentUtc(
+      local: DateTime(_dateB!.year, _dateB!.month, _dateB!.day, timeB.hour,
+          timeB.minute),
+      latitude: latB,
+      longitude: lngB,
+    );
 
+    // Ohne Geburtszeit kein Aszendent.
     final a = NatalAstrology.compute(
-        birthDateUtc: dtA, latitude: latA, longitude: lngA);
+        birthDateUtc: dtA,
+        latitude: _timeA == null ? null : latA,
+        longitude: _timeA == null ? null : lngA);
     final b = NatalAstrology.compute(
-        birthDateUtc: dtB, latitude: latB, longitude: lngB);
+        birthDateUtc: dtB,
+        latitude: _timeB == null ? null : latB,
+        longitude: _timeB == null ? null : lngB);
     final s = NatalAstrology.calculateSynastry(chartA: a, chartB: b);
     setState(() {
       _chartA = a;
@@ -234,6 +258,21 @@ class _SynastryChartScreenState extends State<SynastryChartScreen> {
                 const SizedBox(width: 8),
                 Expanded(child: _textField(lng, 'Längengrad (opt.)')),
               ]),
+              const SizedBox(height: 8),
+              BirthPlaceAutocomplete(
+                accentColor: _accent,
+                label: 'Geburtsort suchen (opt.)',
+                onSelected: (place, la, lo) {
+                  if (la == null || lo == null) return;
+                  lat.text = la.toStringAsFixed(4);
+                  lng.text = lo.toStringAsFixed(4);
+                },
+              ),
+              const SizedBox(height: 6),
+              const Text(
+                'Ohne Ort rechnen wir mit deutscher Zeit.',
+                style: TextStyle(color: Colors.white60, fontSize: 11),
+              ),
             ],
           ),
         ),
@@ -287,7 +326,7 @@ class _SynastryChartScreenState extends State<SynastryChartScreen> {
       label = 'Stark harmonisch';
     } else if (score >= 55) {
       tone = _gold;
-      label = 'Ueberwiegend harmonisch';
+      label = 'Überwiegend harmonisch';
     } else if (score >= 45) {
       tone = const Color(0xFFFFB300);
       label = 'Gemischt';

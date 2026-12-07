@@ -1,8 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import '../../../data/spirit_tables.dart';
+
 import '../../../services/natal_astrology_service.dart';
 import '../../../services/storage_service.dart';
+import '../../../services/timezone_helper.dart';
 
 import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
 import '../../../widgets/wb/wb_emoji_icon.dart';
@@ -152,7 +155,9 @@ class _NewChartTabState extends State<_NewChartTab> {
   final _placeCtrl = TextEditingController();
   final _latCtrl = TextEditingController();
   final _lngCtrl = TextEditingController();
-  final _tzCtrl = TextEditingController(text: '1');
+  // Leer = automatisch aus Geburtsort und Datum.
+  final _tzCtrl = TextEditingController();
+  double? _storedOffset;
 
   DateTime _birthDate = DateTime(1990, 1, 1);
   TimeOfDay? _birthTime;
@@ -168,7 +173,7 @@ class _NewChartTabState extends State<_NewChartTab> {
   }
 
   Future<void> _prefillFromProfile() async {
-    final p = await StorageService().loadEnergieProfile();
+    final p = (await StorageService().loadEnergieProfile())?.forCalculation;
     if (p == null || !mounted) return;
     setState(() {
       _placeCtrl.text = p.birthPlace;
@@ -180,9 +185,7 @@ class _NewChartTabState extends State<_NewChartTab> {
       if (p.birthLongitude != null) {
         _lngCtrl.text = p.birthLongitude!.toStringAsFixed(4);
       }
-      if (p.timezoneOffsetHours != null) {
-        _tzCtrl.text = p.timezoneOffsetHours!.toString();
-      }
+      _storedOffset = p.timezoneOffsetHours;
       if (p.birthTime != null &&
           p.birthTime!.contains(':') &&
           !p.birthTimeUnknown) {
@@ -238,33 +241,32 @@ class _NewChartTabState extends State<_NewChartTab> {
     if (picked != null) setState(() => _birthTime = picked);
   }
 
+  DateTime get _birthLocal {
+    final t = _timeUnknown ? null : _birthTime;
+    return DateTime(
+      _birthDate.year,
+      _birthDate.month,
+      _birthDate.day,
+      t?.hour ?? 12,
+      t?.minute ?? 0,
+    );
+  }
+
+  double get _offsetHours =>
+      double.tryParse(_tzCtrl.text.trim().replaceAll(',', '.')) ??
+      TimezoneHelper.birthOffsetHours(
+        local: _birthLocal,
+        latitude: double.tryParse(_latCtrl.text.replaceAll(',', '.')),
+        longitude: double.tryParse(_lngCtrl.text.replaceAll(',', '.')),
+        storedOffsetHours: _storedOffset,
+      );
+
   void _compute() {
-    final tz = double.tryParse(_tzCtrl.text.replaceAll(',', '.')) ?? 0.0;
     final lat = double.tryParse(_latCtrl.text.replaceAll(',', '.'));
     final lng = double.tryParse(_lngCtrl.text.replaceAll(',', '.'));
-
-    // Baue UTC-DateTime aus Geburtsdatum + Zeit − TZ-Offset.
-    DateTime local;
-    if (_timeUnknown || _birthTime == null) {
-      local = DateTime.utc(
-        _birthDate.year,
-        _birthDate.month,
-        _birthDate.day,
-        12,
-        0,
-      );
-    } else {
-      local = DateTime.utc(
-        _birthDate.year,
-        _birthDate.month,
-        _birthDate.day,
-        _birthTime!.hour,
-        _birthTime!.minute,
-      );
-    }
-    // Wall-clock birth time is built as UTC fields, then shifted by the
-    // birth-place offset (device timezone must not leak in).
-    final utc = local.subtract(Duration(minutes: (tz * 60).round()));
+    final l = _birthLocal;
+    final utc = DateTime.utc(l.year, l.month, l.day, l.hour, l.minute)
+        .subtract(Duration(minutes: (_offsetHours * 60).round()));
 
     final hasTimeAndPlace =
         !_timeUnknown && _birthTime != null && lat != null && lng != null;
@@ -290,7 +292,7 @@ class _NewChartTabState extends State<_NewChartTab> {
     }
     setState(() => _saving = true);
     try {
-      final tz = double.tryParse(_tzCtrl.text.replaceAll(',', '.')) ?? 0.0;
+      final tz = _offsetHours;
       final lat = double.tryParse(_latCtrl.text.replaceAll(',', '.'));
       final lng = double.tryParse(_lngCtrl.text.replaceAll(',', '.'));
       final r = _result!;
@@ -402,7 +404,7 @@ class _NewChartTabState extends State<_NewChartTab> {
         const SizedBox(height: 8),
         _textField(
           _tzCtrl,
-          'Zeitzone Offset Stunden (z. B. 1 = MEZ, 2 = MESZ)',
+          'Zeitzone: leer = automatisch (sonst z. B. 1 oder 2)',
         ),
         const SizedBox(height: 24),
         Row(
@@ -1054,13 +1056,17 @@ class _LexiconTabState extends State<_LexiconTab> {
     _future = _load();
   }
 
-  Future<List<Map<String, dynamic>>> _load() async {
-    final res = await _db
-        .from('astrology_meanings')
-        .select()
-        .eq('category', _category)
-        .order('sort_order', ascending: true);
-    return (res as List).cast<Map<String, dynamic>>();
+  Future<List<Map<String, dynamic>>> _load() {
+    final category = _category;
+    return loadSpiritTable(
+      'astrology_meanings',
+      () async => await _db
+          .from('astrology_meanings')
+          .select()
+          .eq('category', category)
+          .order('sort_order', ascending: true),
+      category: category,
+    );
   }
 
   void _switch(String cat) {

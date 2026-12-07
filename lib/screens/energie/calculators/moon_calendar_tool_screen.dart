@@ -13,6 +13,8 @@ library;
 import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import '../../../data/spirit_tables.dart';
+
 import '../../../services/moon_calculator.dart';
 import '../../../services/moon_recommendations.dart';
 
@@ -1034,13 +1036,14 @@ class _RitualsTabState extends State<_RitualsTab> {
   }
 
   Future<List<_MoonRitual>> _loadRituals() async {
-    final rows = await Supabase.instance.client
-        .from('moon_rituals')
-        .select('moon_phase,title,description,steps,sort_order')
-        .order('sort_order', ascending: true);
-    return (rows as List)
-        .map((r) => _MoonRitual.fromRow(r as Map<String, dynamic>))
-        .toList();
+    final rows = await loadSpiritTable(
+      'moon_rituals',
+      () async => await Supabase.instance.client
+          .from('moon_rituals')
+          .select('moon_phase,title,description,steps,sort_order')
+          .order('sort_order', ascending: true),
+    );
+    return rows.map(_MoonRitual.fromRow).toList();
   }
 
   Future<void> _refresh() async {
@@ -1081,7 +1084,7 @@ class _RitualsTabState extends State<_RitualsTab> {
                         ),
                         const SizedBox(height: 8),
                         Text(
-                          '${snap.error}',
+                          wbErrorText(snap.error),
                           style: const TextStyle(
                               color: Colors.white38, fontSize: 12),
                           textAlign: TextAlign.center,

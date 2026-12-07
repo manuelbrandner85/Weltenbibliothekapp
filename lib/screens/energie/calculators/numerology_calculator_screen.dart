@@ -87,7 +87,6 @@ class _NumerologyCalculatorScreenState extends State<NumerologyCalculatorScreen>
     _tabController =
         TabController(length: 7, vsync: this); // 🚀 7 Tabs inkl. KOSMOS
     _loadProfileAndCalculate();
-    _loadPersonalYearJourney();
     _bgCtrl =
         AnimationController(vsync: this, duration: const Duration(seconds: 8))
           ..repeat(reverse: true);
@@ -110,7 +109,7 @@ class _NumerologyCalculatorScreenState extends State<NumerologyCalculatorScreen>
     // ein Profil vorhanden war → ProfileRequiredWidget erschien fälschlich.
     EnergieProfile? profile;
     try {
-      profile = await StorageService().loadEnergieProfile();
+      profile = (await StorageService().loadEnergieProfile())?.forCalculation;
     } catch (e) {
       debugPrint('⚠️ Numerologie: Profil-Load fehlgeschlagen: $e');
       profile = null;
@@ -119,6 +118,7 @@ class _NumerologyCalculatorScreenState extends State<NumerologyCalculatorScreen>
     if (profile != null) {
       setState(() => _profile = profile);
       _calculateAll();
+      await _loadPersonalYearJourney();
     } else {
       setState(() => _profile = null);
     }
@@ -487,6 +487,12 @@ class _NumerologyCalculatorScreenState extends State<NumerologyCalculatorScreen>
         return '$name, deine kraftvolle, ambitionierte Seele strebt unaufhaltsam und zielstrebig nach bedeutendem Erfolg, wohlverdientem Einfluss und aufrichtiger Anerkennung für deine Leistungen! Du möchtest aus tiefstem Herzen etwas wirklich Bedeutsames erschaffen, einen bleibenden, positiven Eindruck hinterlassen und deine natürliche Macht, deine Fähigkeiten zum Guten, zum Wohle aller einsetzen - nicht aus Ego, sondern aus dem tiefen Wunsch, einen Unterschied zu machen. Einfluss, materielle Fülle, finanzieller Überfluss und gesellschaftlicher Status sind integraler Teil deiner inneren Vision und deines Lebenstraums - nicht als Selbstzweck, sondern als Mittel, um Großes zu bewirken. Du fühlst dich am lebendigsten, erfülltesten und am meisten bei dir selbst, wenn du an ambitionierten Zielen arbeitest, wenn du Erfolge feierst und wenn du deine manifestierende Kraft einsetzt. Deine Seele schreit nach Meisterschaft, nach dem Erreichen von Exzellenz, nach dem Gefühl, wirklich etwas erreicht zu haben!';
       case 9:
         return '$name, tief in deiner altruistischen, weisen Seele lebst du kraftvoll und kompromisslos für ein höheres, universelles Ideal, das über dein kleines Ego hinausgeht! Du sehnst dich aus tiefstem Herzen danach, der gesamten Menschheit zu dienen, einen positiven Unterschied zu machen und wirklich, nachhaltig etwas Bedeutsames zu bewirken - nicht für persönlichen Ruhm, sondern aus echter Liebe zur Menschheit. Dein großes, mitfühlendes Herz schlägt kraftvoll und rhythmisch für das große Ganze, für universelle Liebe, für globale Gerechtigkeit, für die Heilung der Welt - nicht nur für deine kleine, persönliche Welt. Du fühlst dich am lebendigsten, erfülltesten und am meisten bei dir selbst, wenn du anderen selbstlos dienst, wenn du gibst ohne zu nehmen, wenn du die Welt ein bisschen besser machst. Deine reife Seele versteht, dass wahre Erfüllung nicht im Nehmen liegt, sondern im bedingungslosen Geben. Egoismus und Kleingeistigkeit sind dir fremd!';
+      case 11:
+        return '$name, deine Seelenzahl 11 steht für den Wunsch nach Sinn und Inspiration. Du nimmst Stimmungen fein wahr und möchtest andere ermutigen. Zeiten der Stille tun dir gut, damit aus vielen Eindrücken Klarheit wird. Als Grundzahl wirkt die 2: Nähe und Harmonie sind dir wichtig.';
+      case 22:
+        return '$name, deine Seelenzahl 22 steht für den Wunsch, etwas Bleibendes zu schaffen, das vielen nützt. Dich erfüllt es, wenn aus einer Vision ein fertiges Werk wird. Als Grundzahl wirkt die 4: Verlässlichkeit und ein klarer Plan geben dir Halt.';
+      case 33:
+        return '$name, deine Seelenzahl 33 steht für den Wunsch, zu heilen, zu lehren und Geborgenheit zu geben. Du bist erfüllt, wenn es anderen durch dich besser geht. Als Grundzahl wirkt die 6: Vergiss über der Fürsorge für andere nicht dich selbst.';
       default:
         return '$name, deine Seelenzahl $number offenbart deine tiefsten inneren Wünsche und was dein Herz wirklich zum Singen bringt.';
     }
@@ -512,6 +518,12 @@ class _NumerologyCalculatorScreenState extends State<NumerologyCalculatorScreen>
         return '$name, du bist mit außergewöhnlichem Geschäftssinn, strategischem Denkvermögen, herausragendem organisatorischem Talent und manifestierender Macht reichlich gesegnet! Du kannst souverän große, komplexe Projekte leiten, Teams koordinieren, langfristige Strategien entwickeln und ambitionierte materielle Ziele tatsächlich erreichen und manifestieren. Deine bemerkenswerte Fähigkeit zur bewussten, gezielten Manifestation, zur Erschaffung von Wohlstand und zur Meisterung der materiellen Welt ist außergewöhnlich kraftvoll, effektiv und inspirierend für andere! Du bist ein geborener CEO, Unternehmer, Stratege und Meister der materiellen Welt. Deine Fähigkeit, Träume in profitable Realität zu verwandeln, ist deine größte Stärke!';
       case 9:
         return '$name, deine vielfältigen, umfassenden Talente umfassen tiefe, gelebte Weisheit, universelles Mitgefühl, kreative Vielseitigkeit und die seltene Fähigkeit, höhere, spirituelle Perspektiven zu sehen und zu vermitteln! Du kannst Menschen nicht nur oberflächlich motivieren, sondern tiefgreifend inspirieren, nachhaltig transformieren und zu ihrem höchsten Potenzial erwecken durch deine Worte, deine Präsenz und dein Beispiel. Deine besondere, wertvolle Gabe ist es, komplexe spirituelle Konzepte verständlich zu machen, höhere Perspektiven zu vermitteln und Menschen zu helfen, über ihre Begrenzungen hinauszuwachsen. Du bist ein geborener spiritueller Lehrer, Weisheitslehrer, inspirierender Mentor und Transformations-Katalysator. Deine reife Seele und deine Fähigkeit, andere zu erheben, sind unbezahlbar!';
+      case 11:
+        return '$name, deine Ausdruckszahl 11 zeigt ein Talent für Inspiration: Du findest Worte und Bilder, die andere berühren. Beratung, Kunst und Vermittlung liegen dir. Als Grundzahl wirkt die 2, die Stärke im Zusammenspiel mit anderen.';
+      case 22:
+        return '$name, deine Ausdruckszahl 22 zeigt ein Talent für große Vorhaben: Du verbindest Weitblick mit Organisation und bringst Menschen und Mittel zusammen. Als Grundzahl wirkt die 4, die Stärke im sorgfältigen Aufbau.';
+      case 33:
+        return '$name, deine Ausdruckszahl 33 zeigt ein Talent zum Lehren und Begleiten. Menschen vertrauen dir, weil du zuhörst und vorlebst, was du sagst. Als Grundzahl wirkt die 6, die Stärke in Fürsorge und Verantwortung.';
       default:
         return '$name, deine Ausdruckszahl $number zeigt die besonderen Talente und Fähigkeiten, die du in die Welt bringst.';
     }
@@ -537,6 +549,12 @@ class _NumerologyCalculatorScreenState extends State<NumerologyCalculatorScreen>
         return '$name, dein äußeres Auftreten ist machtvoll, kompetent und erfolgsorientiert. Menschen sehen dich als starke Persönlichkeit mit natürlicher Autorität. Du strahlst Erfolg aus.';
       case 9:
         return '$name, nach außen wirkst du weise, mitfühlend und weltgewandt. Menschen nehmen dich als humanitären Idealisten wahr. Deine Präsenz ist inspirierend und erhebend.';
+      case 11:
+        return '$name, nach außen wirkst du feinfühlig, wach und inspirierend. Menschen spüren bei dir eine besondere Tiefe.';
+      case 22:
+        return '$name, nach außen wirkst du kompetent, ruhig und tatkräftig. Man traut dir zu, auch große Aufgaben zu stemmen.';
+      case 33:
+        return '$name, nach außen wirkst du warmherzig und geduldig. Menschen öffnen sich dir schnell und suchen deinen Rat.';
       default:
         return '$name, deine Persönlichkeitszahl $number zeigt, wie andere dich beim ersten Eindruck wahrnehmen.';
     }
@@ -545,7 +563,7 @@ class _NumerologyCalculatorScreenState extends State<NumerologyCalculatorScreen>
   String _getPersonalYearText(String name, int number) {
     switch (number) {
       case 1:
-        return '$name, willkommen in deinem persönlichen Jahr der Neuanfänge! 2025 ist für dich ein Jahr voller Möglichkeiten. Jetzt ist die Zeit, neue Projekte zu starten, mutige Schritte zu wagen und dein Ding durchzuziehen. Säe die Samen für das, was du in den nächsten 9 Jahren ernten möchtest.';
+        return '$name, willkommen in deinem persönlichen Jahr der Neuanfänge! ${DateTime.now().year} ist für dich ein Jahr voller Möglichkeiten. Jetzt ist die Zeit, neue Projekte zu starten, mutige Schritte zu wagen und dein Ding durchzuziehen. Säe die Samen für das, was du in den nächsten 9 Jahren ernten möchtest.';
       case 2:
         return '$name, dein persönliches Jahr 2 ist eine Zeit der Geduld und Zusammenarbeit. Fokussiere dich auf Beziehungen, Partnerschaften und das Verfeinern deiner Pläne. Was du letztes Jahr gesät hast, beginnt nun zu keimen - gib ihm Zeit zu wachsen.';
       case 3:
@@ -563,7 +581,7 @@ class _NumerologyCalculatorScreenState extends State<NumerologyCalculatorScreen>
       case 9:
         return '$name, dein Jahr 9 ist ein Jahr des Abschließens und Loslassens. Beende alte Kapitel, verzeihe, heile. Mache Platz für einen neuen 9-Jahres-Zyklus, der nächstes Jahr beginnt. Schenke, was du gelernt hast.';
       default:
-        return '$name, dein persönliches Jahr $number trägt eine besondere Energie für 2025.';
+        return '$name, dein persönliches Jahr $number trägt eine besondere Energie für ${DateTime.now().year}.';
     }
   }
 
@@ -591,7 +609,7 @@ class _NumerologyCalculatorScreenState extends State<NumerologyCalculatorScreen>
   String _getCyclePersonalizedText(int cycle, int number, String name) {
     // v95 ausfuehrliche, persoenliche Texte pro Zyklus-Phase + Zahl.
     // Pro Phase eine eigene Anrede + pro Zahl 1..9 eine konkrete Lebensaussage.
-    final number3 = number == 0 ? 9 : (number > 9 ? number % 10 : number);
+    final number3 = number == 0 ? 9 : NumerologyEngine.reduceMaster(number);
     final phase = _cyclePhaseFraming(cycle, name);
     final detail = _cycleNumberDetail(cycle, number3, name);
     return '$phase\n\n$detail';
@@ -771,7 +789,7 @@ class _NumerologyCalculatorScreenState extends State<NumerologyCalculatorScreen>
   // v95 Pinnacle-Texte: pro Pinnacle-Phase (1..4) + pro Zahl 1..9 detailliert.
   String _getPinnaclePersonalText(
       int pinnacle, int number, int startAge, String name) {
-    final n = number == 0 ? 9 : (number > 9 ? number % 10 : number);
+    final n = number == 0 ? 9 : NumerologyEngine.reduceMaster(number);
     final pinnacleLabel = switch (pinnacle) {
       1 => 'ERSTER GIPFEL',
       2 => 'ZWEITER GIPFEL',
@@ -1182,26 +1200,35 @@ class _NumerologyCalculatorScreenState extends State<NumerologyCalculatorScreen>
       6: 'Du bist der Nährende, der Heiler, der Beschützer. Verantwortung für andere zu übernehmen ist nicht Last, sondern Berufung.\n\nMit der Lebenszahl 6 hast du ein natürliches Talent für Fürsorge und Heilung. Familie und Gemeinschaft stehen im Zentrum deines Lebens. Du schaffst Harmonie durch bedingungslose Liebe und Dienst.\n\nHerausforderungen: Über-Verantwortlichkeit, Perfektionismus, Aufopferung.\nGeschenke: Mitgefühl, Verantwortungsbewusstsein, Harmonie, Heilfähigkeit.',
       7: 'Spirituelle Wahrheit ist dein Ziel. Du bist der Mystiker, der Philosoph, der Sucher nach tieferer Bedeutung.\n\nDie 7 ist die Zahl der Spiritualität und inneren Weisheit. Du suchst nach den verborgenen Wahrheiten des Lebens. Deine analytischen Fähigkeiten und deine Intuition führen dich zu tiefen Einsichten.\n\nHerausforderungen: Isolation, Überanalyse, Schwierigkeiten mit Emotionen.\nGeschenke: Weisheit, Intuition, analytischer Verstand, spirituelle Tiefe.',
       8: 'Manifestation und materieller Erfolg sind deine Domäne. Du verstehst die Gesetze von Ursache und Wirkung auf materieller Ebene.\n\nMit der Lebenszahl 8 hast du die Fähigkeit, große Dinge zu manifestieren. Du verbindest spirituelle Prinzipien mit materiellem Erfolg. Macht und Autorität fließen dir natürlich zu.\n\nHerausforderungen: Materialismus, Kontrollsucht, Machtmissbrauch.\nGeschenke: Manifestationskraft, Führungsqualität, finanzielles Geschick, Durchsetzungsvermögen.',
+      11: 'Feine Wahrnehmung und Inspiration prägen deinen Weg. Du spürst oft früh, was andere noch nicht sehen.\n\nDie Meisterzahl 11 verstärkt die Grundzahl 2: Zum Vermitteln kommt die Gabe, andere zu inspirieren. Ruhe und Erdung helfen dir, deine Eindrücke zu ordnen.\n\nHerausforderungen: Nervosität, Selbstzweifel, Reizüberflutung.\nGeschenke: Intuition, Vorstellungskraft, Einfühlungsvermögen.',
+      22: 'Du kannst große Ideen in etwas Greifbares verwandeln. Dein Weg verbindet Weitblick mit praktischer Arbeit.\n\nDie Meisterzahl 22 verstärkt die Grundzahl 4: Ordnung und Ausdauer dienen hier einem Vorhaben, das vielen nützt. Geh es Schritt für Schritt an.\n\nHerausforderungen: Leistungsdruck, Überforderung, Kontrolle.\nGeschenke: Weitblick, Organisation, Umsetzungskraft.',
+      33: 'Mitgefühl und das Weitergeben von Wissen stehen im Mittelpunkt deines Weges.\n\nDie Meisterzahl 33 verstärkt die Grundzahl 6: Aus der Fürsorge für die Nächsten wird ein Dienst an vielen. Achte dabei auch auf deine eigenen Kräfte.\n\nHerausforderungen: Selbstaufopferung, zu hohe Ansprüche.\nGeschenke: Herzenswärme, Geduld, Heilsamkeit.',
       9: 'Vollendung und Humanität definieren deinen Weg. Du bist hier, um zu heilen, zu dienen und die Welt zu einem besseren Ort zu machen.\n\nDie 9 ist die Zahl der Vollendung und des universellen Bewusstseins. Du fühlst mit der gesamten Menschheit. Dein Mitgefühl und deine Weisheit dienen dem höchsten Wohl aller.\n\nHerausforderungen: Über-Idealismus, Schwierigkeit loszulassen, Märtyrertum.\nGeschenke: Weisheit, Mitgefühl, Humanität, Transformation.',
     };
-    return descriptions[number % 10] ??
-        'Deine Lebenszahl $number trägt einzigartige Qualitäten. Erforshe ihre tiefe Bedeutung für dein Leben.';
+    return descriptions[number] ??
+        'Deine Lebenszahl $number trägt einzigartige Qualitäten. Erforsche ihre tiefe Bedeutung für dein Leben.';
   }
 
   String _getSoulDescription(int number) {
-    return 'Deine Seelenzahl $number offenbart deine innersten Wünsche und was dein Herz wirklich begehrt.\n\nIm Kern deines Wesens sehnst du dich nach ${_getCycleTheme(number % 10)}. Diese Sehnsüchte sind authentische Impulse deiner Seele. Sie zu ignorieren führt zu Unzufriedenheit, sie zu ehren führt zu tiefer Erfüllung. Deine Seelenzahl erinnert dich daran, was wirklich wichtig ist im Leben.\n\nLebe authentisch aus deinem Herzen heraus, und du wirst wahre Erfüllung finden.';
+    return 'Deine Seelenzahl $number offenbart deine innersten Wünsche und was dein Herz wirklich begehrt.\n\nIm Kern deines Wesens sehnst du dich nach ${_getCycleTheme(number)}. Diese Sehnsüchte sind authentische Impulse deiner Seele. Sie zu ignorieren führt zu Unzufriedenheit, sie zu ehren führt zu tiefer Erfüllung. Deine Seelenzahl erinnert dich daran, was wirklich wichtig ist im Leben.\n\nLebe authentisch aus deinem Herzen heraus, und du wirst wahre Erfüllung finden.';
   }
 
   String _getExpressionDescription(int number) {
-    return 'Deine Ausdruckszahl $number zeigt deine natürlichen Talente und wie du dich in der Welt ausdrückst.\n\nDeine natürlichen Fähigkeiten liegen in ${_getCycleTheme(number % 10)}. Diese Talente sind nicht nur Geschenke, sondern auch Verantwortung. Je mehr du sie entwickelst und einsetzt, desto mehr erfüllst du deine Lebensaufgabe.\n\nDeine Schicksalszahl ist der Schlüssel zu deinem Erfolg und deiner Erfüllung. Kultiviere diese Gaben bewusst.';
+    return 'Deine Ausdruckszahl $number zeigt deine natürlichen Talente und wie du dich in der Welt ausdrückst.\n\nDeine natürlichen Fähigkeiten liegen in ${_getCycleTheme(number)}. Diese Talente sind nicht nur Geschenke, sondern auch Verantwortung. Je mehr du sie entwickelst und einsetzt, desto mehr erfüllst du deine Lebensaufgabe.\n\nDeine Schicksalszahl ist der Schlüssel zu deinem Erfolg und deiner Erfüllung. Kultiviere diese Gaben bewusst.';
   }
 
   String _getPersonalityDescription(int number) {
-    return 'Deine Persönlichkeitszahl $number zeigt, wie andere dich wahrnehmen.\n\nMenschen nehmen dich als jemanden wahr, der ${_getCycleTheme(number % 10)} verkörpert. Dies ist deine natürliche Ausstrahlung, die Art, wie deine Energie in die Welt fließt.\n\nDer Unterschied zwischen deiner Persönlichkeitszahl und Seelenzahl zeigt, wie sehr dein äußeres Bild mit deinem inneren Wesen übereinstimmt. Je größer die Harmonie, desto authentischer lebst du.';
+    return 'Deine Persönlichkeitszahl $number zeigt, wie andere dich wahrnehmen.\n\nMenschen nehmen dich als jemanden wahr, der ${_getCycleTheme(number)} verkörpert. Dies ist deine natürliche Ausstrahlung, die Art, wie deine Energie in die Welt fließt.\n\nDer Unterschied zwischen deiner Persönlichkeitszahl und Seelenzahl zeigt, wie sehr dein äußeres Bild mit deinem inneren Wesen übereinstimmt. Je größer die Harmonie, desto authentischer lebst du.';
   }
 
   String _getCycleTheme(int number) {
     switch (number) {
+      case 11:
+        return 'Intuition, Inspiration, Feinfühligkeit';
+      case 22:
+        return 'große Vorhaben, Weitblick, Umsetzungskraft';
+      case 33:
+        return 'Mitgefühl, Heilung, Lehren';
       case 1:
         return 'Unabhängigkeit, Führung, Neuanfang';
       case 2:
@@ -1247,6 +1274,7 @@ class _NumerologyCalculatorScreenState extends State<NumerologyCalculatorScreen>
       } else {
         // Erstelle neue Journey für dieses Jahr
         await _createPersonalYearJourney();
+        if (!mounted) return;
       }
 
       // Lade Journal Entries
@@ -1266,7 +1294,7 @@ class _NumerologyCalculatorScreenState extends State<NumerologyCalculatorScreen>
         );
       }
     } finally {
-      setState(() => _isLoadingJourney = false);
+      if (mounted) setState(() => _isLoadingJourney = false);
     }
   }
 

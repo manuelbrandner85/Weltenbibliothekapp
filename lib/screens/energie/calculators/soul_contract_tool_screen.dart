@@ -675,7 +675,7 @@ class _HistoryTabState extends State<_HistoryTab> {
       if (!mounted) return;
       setState(() {
         _loading = false;
-        _error = '$e';
+        _error = wbErrorText(e);
       });
     }
   }

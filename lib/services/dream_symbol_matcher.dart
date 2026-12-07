@@ -1,5 +1,7 @@
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import '../data/spirit_tables.dart';
+
 /// Matches free-text dream descriptions against the dream_symbols keyword index.
 ///
 /// Symbols are loaded once and cached for the app session.
@@ -16,23 +18,25 @@ class DreamSymbolMatcher {
 
   Future<void> preload() async {
     if (_loaded) return;
-    try {
-      final rows = await _db
+    final rows = await loadSpiritTable(
+      'dream_symbols',
+      () => _db
           .from('dream_symbols')
-          .select('symbol_key, symbol_name, emoji, keywords');
-      _entries = (rows as List).map((r) {
-        final kws = (r['keywords'] as List?)?.cast<String>() ?? [];
-        return _SymbolEntry(
+          .select('symbol_key, symbol_name, emoji, keywords'),
+    );
+    _entries = [
+      for (final r in rows)
+        _SymbolEntry(
           key: r['symbol_key'] as String,
           name: r['symbol_name'] as String,
           emoji: r['emoji'] as String? ?? '🔮',
-          keywords: kws.map((k) => k.toLowerCase()).toList(),
-        );
-      }).toList();
-      _loaded = true;
-    } catch (_) {
-      // Fail silently — tags stay empty if DB unreachable
-    }
+          keywords: [
+            for (final k in (r['keywords'] as List?) ?? const [])
+              _normalize('$k').trim(),
+          ]..removeWhere((k) => k.isEmpty),
+        ),
+    ];
+    _loaded = true;
   }
 
   /// Returns list of [symbol_key]s found in [text] (deduplicated, stable order).
@@ -54,22 +58,19 @@ class DreamSymbolMatcher {
   /// Returns full symbol metadata for a set of keys (for detail display).
   Future<List<Map<String, dynamic>>> symbolsForKeys(List<String> keys) async {
     if (keys.isEmpty) return [];
-    try {
-      final rows = await _db
+    final rows = await loadSpiritTable(
+      'dream_symbols',
+      () => _db
           .from('dream_symbols')
           .select('symbol_key, symbol_name, emoji, meanings')
-          .inFilter('symbol_key', keys);
-      // Preserve input order
-      final byKey = {
-        for (final r in (rows as List)) r['symbol_key'] as String: r
-      };
-      return keys
-          .where(byKey.containsKey)
-          .map((k) => Map<String, dynamic>.from(byKey[k]!))
-          .toList();
-    } catch (_) {
-      return [];
-    }
+          .inFilter('symbol_key', keys),
+    );
+    // Preserve input order
+    final byKey = {for (final r in rows) r['symbol_key'] as String: r};
+    return [
+      for (final k in keys)
+        if (byKey[k] != null) byKey[k]!,
+    ];
   }
 
   // Normalise German text for keyword matching.

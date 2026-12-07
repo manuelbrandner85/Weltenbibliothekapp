@@ -27,6 +27,7 @@ import '../../../widgets/cinematic/wb_vignette.dart';
 
 import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
 import '../../../widgets/wb/wb_emoji_icon.dart';
+import '../../../utils/wb_error_text.dart';
 
 class AkashaChronicleScreen extends StatefulWidget {
   const AkashaChronicleScreen({super.key});
@@ -206,7 +207,7 @@ class _AkashaChronicleScreenState extends State<AkashaChronicleScreen>
             }),
           )
           .timeout(const Duration(seconds: 30));
-      String? reflection;
+      String reflection;
       if (res.statusCode == 200) {
         final data = jsonDecode(res.body) as Map<String, dynamic>;
         reflection = ((data['reply'] ??
@@ -216,7 +217,11 @@ class _AkashaChronicleScreenState extends State<AkashaChronicleScreen>
                 '') as String)
             .trim();
       } else {
-        reflection = '⚠️ AI nicht verfügbar (HTTP ${res.statusCode})';
+        reflection = '';
+      }
+      if (reflection.isEmpty) {
+        reflection =
+            'Die KI-Antwort ist gerade nicht verfügbar. Bitte später erneut versuchen.';
       }
       if (!mounted) return;
       setState(() {
@@ -233,7 +238,7 @@ class _AkashaChronicleScreenState extends State<AkashaChronicleScreen>
         final i = _entries.indexWhere((e) => e.id == entry.id);
         if (i >= 0) {
           _entries[i] = _entries[i].copyWith(
-              reflection: '⚠️ Netzwerk: $e', reflectionLoading: false);
+              reflection: wbErrorText(e), reflectionLoading: false);
         }
       });
     }

@@ -14,6 +14,7 @@ import '../../../core/storage/unified_storage_service.dart';
 import '../../../services/human_design_service.dart';
 import '../../../services/spirit_reading_service.dart';
 import '../../../services/storage_service.dart';
+import '../../../services/timezone_helper.dart';
 import '../../../theme/wb_cinematic_tokens.dart';
 import '../../../widgets/cinematic/wb_ambient_particles.dart';
 import '../../../widgets/cinematic/wb_glass_app_bar.dart';
@@ -45,6 +46,10 @@ class _HumanDesignBodyGraphScreenState extends State<HumanDesignBodyGraphScreen>
 
   DateTime _birthDate = DateTime(1990, 6, 21, 12, 0);
   bool _hasTime = true;
+  double? _lat;
+  double? _lng;
+  double? _storedOffset;
+  Size _graphSize = Size.zero;
   HumanDesignResult? _hd;
 
   late final AnimationController _revealCtrl;
@@ -65,7 +70,7 @@ class _HumanDesignBodyGraphScreenState extends State<HumanDesignBodyGraphScreen>
   }
 
   Future<void> _prefillFromProfile() async {
-    final p = await StorageService().loadEnergieProfile();
+    final p = (await StorageService().loadEnergieProfile())?.forCalculation;
     if (p == null || !mounted) return;
     final bd = p.birthDate;
     int h = 12, m = 0;
@@ -81,6 +86,9 @@ class _HumanDesignBodyGraphScreenState extends State<HumanDesignBodyGraphScreen>
     setState(() {
       _birthDate = DateTime(bd.year, bd.month, bd.day, h, m);
       _hasTime = hasTime;
+      _lat = p.birthLatitude;
+      _lng = p.birthLongitude;
+      _storedOffset = p.timezoneOffsetHours;
     });
   }
 
@@ -127,11 +135,10 @@ class _HumanDesignBodyGraphScreenState extends State<HumanDesignBodyGraphScreen>
   void _handleCenterTap(Offset local) {
     if (_hd == null) return;
     final ctx = context;
-    final size = (ctx.findRenderObject() as RenderBox?)?.size;
-    final w = size?.width ?? 360;
-    final h = w / 0.78;
+    final w = _graphSize.width;
+    final h = _graphSize.height;
     final positions = <String, Offset>{
-      'crown': Offset(w * 0.5, h * 0.08),
+      'head': Offset(w * 0.5, h * 0.08),
       'ajna': Offset(w * 0.5, h * 0.22),
       'throat': Offset(w * 0.5, h * 0.37),
       'g': Offset(w * 0.5, h * 0.55),
@@ -163,7 +170,14 @@ class _HumanDesignBodyGraphScreenState extends State<HumanDesignBodyGraphScreen>
 
   void _compute() {
     HapticFeedback.mediumImpact();
-    final result = HumanDesign.compute(birthDateUtc: _birthDate.toUtc());
+    final result = HumanDesign.compute(
+      birthDateUtc: TimezoneHelper.birthMomentUtc(
+        local: _birthDate,
+        latitude: _lat,
+        longitude: _lng,
+        storedOffsetHours: _storedOffset,
+      ),
+    );
     setState(() => _hd = result);
     _revealCtrl.forward(from: 0);
   }
@@ -176,7 +190,7 @@ class _HumanDesignBodyGraphScreenState extends State<HumanDesignBodyGraphScreen>
       userId: userId,
       username: username,
       tool: 'human_design',
-      summary: '🌀 ${_hd!.type} · ${_hd!.profile} · ${_hd!.authority}',
+      summary: '🌀 $_typeLabel · ${_hd!.profile} · $_authorityLabel',
       result: {
         'birth_date': _birthDate.toIso8601String(),
         'type': _hd!.type,
@@ -196,17 +210,23 @@ class _HumanDesignBodyGraphScreenState extends State<HumanDesignBodyGraphScreen>
     ));
   }
 
+  String get _typeLabel => kHdTypeLabels[_hd!.type] ?? _hd!.type;
+  String get _authorityLabel =>
+      kHdAuthorityLabels[_hd!.authority] ?? _hd!.authority;
+  String get _strategyLabel =>
+      kHdStrategyLabels[_hd!.strategy] ?? _hd!.strategy;
+
   String _typeEmoji(String type) {
     switch (type) {
-      case 'Manifestor':
+      case 'manifestor':
         return '⚡';
-      case 'Generator':
+      case 'generator':
         return '🔥';
-      case 'Manifesting Generator':
+      case 'manifesting_generator':
         return '⚡🔥';
-      case 'Projector':
+      case 'projector':
         return '👁️';
-      case 'Reflector':
+      case 'reflector':
         return '🌙';
       default:
         return '🌀';
@@ -215,15 +235,15 @@ class _HumanDesignBodyGraphScreenState extends State<HumanDesignBodyGraphScreen>
 
   String _typeDescription(String type) {
     switch (type) {
-      case 'Manifestor':
+      case 'manifestor':
         return 'Du bist hier um zu initiieren — neue Welten zu eröffnen. ~9% der Menschheit. Strategie: Informieren bevor du handelst.';
-      case 'Generator':
+      case 'generator':
         return 'Du bist die Lebenskraft des Planeten — gebaut um zu reagieren auf das was dich anzieht. ~37%. Strategie: Reagiere mit deiner Sakral-Antwort.';
-      case 'Manifesting Generator':
+      case 'manifesting_generator':
         return 'Hybrid aus Initiieren + Reagieren. Schnelle Multi-Passion-Wesen. ~33%. Strategie: Reagiere, dann informiere.';
-      case 'Projector':
+      case 'projector':
         return 'Du bist der Lenker und Berater — wartest auf Einladung zum Lenken anderer. ~21%. Strategie: Warte auf die Einladung.';
-      case 'Reflector':
+      case 'reflector':
         return 'Du bist der Spiegel der Gemeinschaft — sehr selten. ~1%. Strategie: Warte einen lunaren Zyklus (29.5 Tage) vor wichtigen Entscheidungen.';
       default:
         return '';
@@ -440,7 +460,8 @@ class _HumanDesignBodyGraphScreenState extends State<HumanDesignBodyGraphScreen>
               shaderCallback: (r) =>
                   const LinearGradient(colors: [_gold, _primary])
                       .createShader(r),
-              child: Text(_hd!.type.toUpperCase(),
+              child: Text(_typeLabel.toUpperCase(),
+                  textAlign: TextAlign.center,
                   style: const TextStyle(
                       color: Colors.white,
                       fontSize: 22,
@@ -454,7 +475,7 @@ class _HumanDesignBodyGraphScreenState extends State<HumanDesignBodyGraphScreen>
                 alignment: WrapAlignment.center,
                 children: [
                   _chip(_hd!.profile, _accent),
-                  _chip(_hd!.authority, _gold),
+                  _chip(_authorityLabel, _gold),
                   _chip('${_hd!.definedCenters.length} Zentren', _primary),
                   _chip('${_hd!.definedGates.length} Tore', Colors.greenAccent),
                 ]),
@@ -475,7 +496,7 @@ class _HumanDesignBodyGraphScreenState extends State<HumanDesignBodyGraphScreen>
                 Icon(Icons.flag_rounded, color: _gold, size: 16),
                 const SizedBox(width: 8),
                 Expanded(
-                  child: Text('Strategie: ${_hd!.strategy}',
+                  child: Text('Strategie: $_strategyLabel',
                       style: const TextStyle(
                           color: Colors.white,
                           fontSize: 12,
@@ -527,15 +548,21 @@ class _HumanDesignBodyGraphScreenState extends State<HumanDesignBodyGraphScreen>
                 animation: _revealCtrl,
                 builder: (_, __) => GestureDetector(
                   onTapDown: (d) => _handleCenterTap(d.localPosition),
-                  child: CustomPaint(
-                    painter: _BodyGraphPainter(
-                      defined: _hd!.definedCenters,
-                      definedGates: _hd!.definedGates,
-                      definedChannels: _hd!.definedChannels,
-                      reveal: _revealCtrl.value,
-                      gold: _gold,
-                      accent: _accent,
-                    ),
+                  child: LayoutBuilder(
+                    builder: (_, box) {
+                      _graphSize = box.biggest;
+                      return CustomPaint(
+                        size: box.biggest,
+                        painter: _BodyGraphPainter(
+                          defined: _hd!.definedCenters,
+                          definedGates: _hd!.definedGates,
+                          definedChannels: _hd!.definedChannels,
+                          reveal: _revealCtrl.value,
+                          gold: _gold,
+                          accent: _accent,
+                        ),
+                      );
+                    },
                   ),
                 ),
               ),
@@ -606,7 +633,7 @@ class _HumanDesignBodyGraphScreenState extends State<HumanDesignBodyGraphScreen>
 
   String _centerLabel(String code) =>
       const {
-        'crown': 'Krone',
+        'head': 'Kopf',
         'ajna': 'Ajna',
         'throat': 'Kehle',
         'g': 'G-Zentrum',
@@ -638,7 +665,7 @@ class _BodyGraphPainter extends CustomPainter {
   });
 
   static const _centerColors = {
-    'crown': Color(0xFFFFD54F),
+    'head': Color(0xFFFFD54F),
     'ajna': Color(0xFF66BB6A),
     'throat': Color(0xFF8D6E63),
     'g': Color(0xFFFFA000),
@@ -650,7 +677,7 @@ class _BodyGraphPainter extends CustomPainter {
   };
 
   static const _centerLabels = {
-    'crown': 'Krone',
+    'head': 'Kopf',
     'ajna': 'Ajna',
     'throat': 'Kehle',
     'g': 'G',
@@ -667,7 +694,7 @@ class _BodyGraphPainter extends CustomPainter {
     final h = size.height;
     // Standard-Positionen (in 0..1 normalisiert auf 0.78 aspect ratio)
     final positions = <String, Offset>{
-      'crown': Offset(w * 0.5, h * 0.08),
+      'head': Offset(w * 0.5, h * 0.08),
       'ajna': Offset(w * 0.5, h * 0.22),
       'throat': Offset(w * 0.5, h * 0.37),
       'g': Offset(w * 0.5, h * 0.55),
@@ -678,7 +705,7 @@ class _BodyGraphPainter extends CustomPainter {
       'root': Offset(w * 0.5, h * 0.92),
     };
     final sizes = <String, double>{
-      'crown': 50,
+      'head': 50,
       'ajna': 50,
       'throat': 60,
       'g': 56,
@@ -689,64 +716,44 @@ class _BodyGraphPainter extends CustomPainter {
       'root': 60,
     };
 
-    // Verbindungs-Linien zwischen Centern (klassische HD-Verbindungen)
-    final connections = [
-      ['crown', 'ajna'],
-      ['ajna', 'throat'],
-      ['throat', 'g'],
-      ['throat', 'heart'],
-      ['throat', 'spleen'],
-      ['throat', 'solar_plexus'],
-      ['g', 'sacral'],
-      ['g', 'heart'],
-      ['heart', 'sacral'],
-      ['heart', 'solar_plexus'],
-      ['spleen', 'sacral'],
-      ['spleen', 'root'],
-      ['solar_plexus', 'sacral'],
-      ['solar_plexus', 'root'],
-      ['sacral', 'root'],
-    ];
+    // Verbindungslinien: jedes Zentrenpaar, das ein Kanal verbindet.
+    final connections = <List<String>>[];
+    final seen = <String>{};
+    for (final ch in kChannels) {
+      final pair = [kGateToCenter[ch[0]]!, kGateToCenter[ch[1]]!]..sort();
+      if (seen.add(pair.join('-'))) connections.add(pair);
+    }
     for (final c in connections) {
       final p1 = positions[c[0]]!;
       final p2 = positions[c[1]]!;
-      final bothDefined = defined.contains(c[0]) && defined.contains(c[1]);
-      // v95: pruefe ob ein aktiver Channel diese beiden Center verbindet.
-      final channelActive = _hasActiveChannelBetween(c[0], c[1]);
-      Color col;
-      double sw;
-      double alpha;
-      if (channelActive) {
-        col = gold;
-        sw = 3.0;
-        alpha = 0.95;
-      } else if (bothDefined) {
-        col = gold;
-        sw = 1.8;
-        alpha = 0.6;
+      final active = _hasActiveChannelBetween(c[0], c[1]);
+      final path = Path()..moveTo(p1.dx, p1.dy);
+      if (c[0] == 'sacral' && c[1] == 'throat') {
+        // Kanal 20-34 läuft am G-Zentrum vorbei.
+        path.quadraticBezierTo(w * 0.24, h * 0.56, p2.dx, p2.dy);
       } else {
-        col = Colors.white.withValues(alpha: 0.08);
-        sw = 0.8;
-        alpha = 0.3;
+        path.lineTo(p2.dx, p2.dy);
       }
-      canvas.drawLine(
-        p1,
-        p2,
-        Paint()
-          ..color = col.withValues(alpha: alpha * reveal)
-          ..strokeWidth = sw,
-      );
-      // Glow auf aktive Channels.
-      if (channelActive) {
-        canvas.drawLine(
-          p1,
-          p2,
+      // Leuchten auf aktiven Kanälen.
+      if (active) {
+        canvas.drawPath(
+          path,
           Paint()
+            ..style = PaintingStyle.stroke
             ..color = gold.withValues(alpha: 0.4 * reveal)
             ..strokeWidth = 8
             ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 8),
         );
       }
+      canvas.drawPath(
+        path,
+        Paint()
+          ..style = PaintingStyle.stroke
+          ..color = active
+              ? gold.withValues(alpha: 0.95 * reveal)
+              : Colors.white.withValues(alpha: 0.2 * reveal)
+          ..strokeWidth = active ? 3.0 : 1.0,
+      );
     }
 
     // v95 Gate-Dots: kleine Punkte fuer aktive Gates pro Center.
@@ -786,7 +793,7 @@ class _BodyGraphPainter extends CustomPainter {
 
     // Zentren
     final centerOrder = [
-      'crown',
+      'head',
       'ajna',
       'throat',
       'heart',
@@ -842,7 +849,7 @@ class _BodyGraphPainter extends CustomPainter {
       ..color = color.withValues(alpha: (isDefined ? 0.4 : 0.15) * reveal);
 
     // Form je nach Center
-    if (key == 'crown' || key == 'ajna') {
+    if (key == 'head' || key == 'ajna') {
       // Dreieck nach oben
       final path = _triangle(pos, s, up: true);
       canvas.drawPath(path, glowPaint);
@@ -897,37 +904,8 @@ class _BodyGraphPainter extends CustomPainter {
       ..close();
   }
 
-  // v95: Lookup-Tabelle Gate -> Center (HD-Standard).
-  static const Map<int, String> _gateToCenter = {
-    // Crown
-    61: 'crown', 63: 'crown', 64: 'crown',
-    // Ajna
-    47: 'ajna', 24: 'ajna', 4: 'ajna', 17: 'ajna', 43: 'ajna', 11: 'ajna',
-    // Throat
-    62: 'throat', 23: 'throat', 56: 'throat', 35: 'throat', 12: 'throat',
-    45: 'throat', 33: 'throat', 8: 'throat', 31: 'throat',
-    16: 'throat', 20: 'throat',
-    // G
-    1: 'g', 2: 'g', 7: 'g', 10: 'g', 13: 'g', 15: 'g', 25: 'g', 46: 'g',
-    // Heart/Ego
-    21: 'heart', 26: 'heart', 40: 'heart', 51: 'heart',
-    // Spleen
-    18: 'spleen', 28: 'spleen', 32: 'spleen', 44: 'spleen',
-    48: 'spleen', 50: 'spleen', 57: 'spleen',
-    // Solar Plexus
-    6: 'solar_plexus', 22: 'solar_plexus', 30: 'solar_plexus',
-    36: 'solar_plexus', 37: 'solar_plexus', 49: 'solar_plexus',
-    55: 'solar_plexus',
-    // Sacral
-    3: 'sacral', 5: 'sacral', 9: 'sacral', 14: 'sacral', 27: 'sacral',
-    29: 'sacral', 34: 'sacral', 42: 'sacral', 59: 'sacral',
-    // Root
-    19: 'root', 38: 'root', 39: 'root', 41: 'root', 52: 'root', 53: 'root',
-    54: 'root', 58: 'root', 60: 'root',
-  };
-
   List<int> _gatesForCenter(String center) {
-    return _gateToCenter.entries
+    return kGateToCenter.entries
         .where((e) => e.value == center)
         .map((e) => e.key)
         .toList();
@@ -939,8 +917,8 @@ class _BodyGraphPainter extends CustomPainter {
   bool _hasActiveChannelBetween(String a, String b) {
     for (final channel in definedChannels) {
       if (channel.length < 2) continue;
-      final ca = _gateToCenter[channel[0]];
-      final cb = _gateToCenter[channel[1]];
+      final ca = kGateToCenter[channel[0]];
+      final cb = kGateToCenter[channel[1]];
       if ((ca == a && cb == b) || (ca == b && cb == a)) return true;
     }
     return false;
@@ -1002,8 +980,8 @@ class _CenterInfoSheet extends StatelessWidget {
   });
 
   static const _info = <String, Map<String, String>>{
-    'crown': {
-      'name': 'Krone',
+    'head': {
+      'name': 'Kopf',
       'defined':
           'Konstante Inspiration und mentaler Druck. Du hast feste Fragen.',
       'open':

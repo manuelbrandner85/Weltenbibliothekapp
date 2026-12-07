@@ -29,7 +29,7 @@ class _AstrologyCalculatorScreenState extends State<AstrologyCalculatorScreen> {
   }
 
   Future<void> _prefillThenCalculate() async {
-    final p = await StorageService().loadEnergieProfile();
+    final p = (await StorageService().loadEnergieProfile())?.forCalculation;
     if (p != null && mounted) {
       _birthDate = p.birthDate;
       if (p.birthTime != null && p.birthTime!.contains(':')) {

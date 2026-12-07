@@ -64,9 +64,12 @@ class _CrystalCombinerScreenState extends State<CrystalCombinerScreen> {
     if (sameChakra) score += 12;
     if (sameElement) score += 8;
     // Konflikt-Heuristik: starke Gegensaetze schmaelern Score.
-    if (a.chakra == 'Wurzel' && b.chakra == 'Krone') score -= 6;
-    if (a.element == 'Feuer' && b.element == 'Wasser') score -= 8;
-    if (a.element == 'Erde' && b.element == 'Luft') score -= 5;
+    // Die Reihenfolge der beiden Steine spielt keine Rolle.
+    final chakras = {a.chakra, b.chakra};
+    final elements = {a.element, b.element};
+    if (chakras.containsAll(const ['Wurzel', 'Krone'])) score -= 6;
+    if (elements.containsAll(const ['Feuer', 'Wasser'])) score -= 8;
+    if (elements.containsAll(const ['Erde', 'Luft'])) score -= 5;
     score = score.clamp(0, 100);
 
     String label;

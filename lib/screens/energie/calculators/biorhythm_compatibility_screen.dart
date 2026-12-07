@@ -28,8 +28,10 @@ class _BiorhythmCompatibilityScreenState
   // Sinus-Wert eines Zyklus für ein Geburtsdatum am heutigen Tag.
   double _wave(DateTime birth, int periodDays) {
     final today = DateTime.now();
-    final days =
-        today.difference(DateTime(birth.year, birth.month, birth.day)).inDays;
+    // UTC, damit die Sommerzeit keinen Tag kostet.
+    final days = DateTime.utc(today.year, today.month, today.day)
+        .difference(DateTime.utc(birth.year, birth.month, birth.day))
+        .inDays;
     return math.sin(2 * math.pi * days / periodDays);
   }
 

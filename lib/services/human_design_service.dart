@@ -7,7 +7,7 @@
 //  • Definierte Zentren (aus aktivierten Channels)
 //  • Type, Strategy, Authority, Profile (Personality-Sonne / Design-Sonne Line)
 //
-// Quelle Bahn-Daten: `NatalAstrology.longitudesAtJd(jd)` (Meeus-Formeln).
+// Quelle Bahn-Daten: `NatalAstrology.longitudesAtJd(jd)` (Meeus und JPL).
 
 import 'natal_astrology_service.dart';
 
@@ -318,7 +318,12 @@ class HumanDesign {
     final lons = NatalAstrology.longitudesAtJd(jd);
     final out = <HdActivation>[];
     for (final body in kHdBodies) {
-      final lon = lons[body]!;
+      // Human Design rechnet mit dem wahren Mondknoten.
+      final lon = switch (body) {
+        'north_node' => lons['true_north_node']!,
+        'south_node' => (lons['true_north_node']! + 180.0) % 360.0,
+        _ => lons[body]!,
+      };
       final gate = longitudeToGate(lon);
       final line = longitudeToLine(lon);
       out.add(HdActivation(body: body, longitude: lon, gate: gate, line: line));

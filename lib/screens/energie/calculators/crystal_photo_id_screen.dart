@@ -69,6 +69,7 @@ class _CrystalPhotoIdScreenState extends State<CrystalPhotoIdScreen> {
             body: jsonEncode({'imageBase64': base64}),
           )
           .timeout(const Duration(seconds: 60));
+      if (!mounted) return;
       if (res.statusCode == 200) {
         final data = jsonDecode(res.body) as Map<String, dynamic>;
         final name = (data['name'] as String?) ?? 'Unbekannt';
@@ -89,12 +90,13 @@ class _CrystalPhotoIdScreenState extends State<CrystalPhotoIdScreen> {
         setState(() => _result = buf.toString().trim());
       } else if (res.statusCode == 503) {
         setState(() => _error =
-            'Workers AI aktuell nicht verfügbar (CF Worker Free-Tier-Limit). '
-                'Bitte später nochmal versuchen.');
+            'Die Bilderkennung ist gerade ausgelastet. Bitte später noch einmal versuchen.');
       } else {
-        setState(() => _error = 'Worker-Fehler ${res.statusCode}: ${res.body}');
+        setState(() => _error =
+            'Die Bilderkennung hat nicht geantwortet. Bitte später noch einmal versuchen.');
       }
     } catch (e) {
+      if (!mounted) return;
       setState(() => _error = 'Das hat nicht geklappt: ${wbErrorText(e)}');
     } finally {
       if (mounted) setState(() => _analyzing = false);

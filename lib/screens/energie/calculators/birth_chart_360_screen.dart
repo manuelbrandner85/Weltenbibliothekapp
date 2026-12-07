@@ -17,6 +17,7 @@ import '../../../core/storage/unified_storage_service.dart';
 import '../../../services/natal_astrology_service.dart';
 import '../../../services/spirit_reading_service.dart';
 import '../../../services/storage_service.dart';
+import '../../../services/timezone_helper.dart';
 import '../../../theme/wb_cinematic_tokens.dart';
 import '../../../widgets/cinematic/wb_ambient_particles.dart';
 import '../../../widgets/cinematic/wb_glass_app_bar.dart';
@@ -48,6 +49,7 @@ class _BirthChart360ScreenState extends State<BirthChart360Screen>
   // v95: Geburtsort-Koordinaten fuer Haeuser-Berechnung
   double? _profileLat;
   double? _profileLng;
+  double? _profileOffset;
   bool _hasTime = true;
   NatalChartResult? _chart;
   NatalChartResult? _transit;
@@ -68,11 +70,13 @@ class _BirthChart360ScreenState extends State<BirthChart360Screen>
   }
 
   Future<void> _prefillFromProfile() async {
-    final p = await StorageService().loadEnergieProfile();
+    final p = (await StorageService().loadEnergieProfile())?.forCalculation;
     if (p == null || !mounted) return;
     final bd = p.birthDate;
     int h = 12, m = 0;
-    if (p.birthTime != null && p.birthTime!.contains(':')) {
+    if (p.birthTime != null &&
+        p.birthTime!.contains(':') &&
+        !p.birthTimeUnknown) {
       final parts = p.birthTime!.split(':');
       h = int.tryParse(parts[0]) ?? 12;
       m = int.tryParse(parts[1]) ?? 0;
@@ -84,6 +88,7 @@ class _BirthChart360ScreenState extends State<BirthChart360Screen>
       _birthDate = DateTime(bd.year, bd.month, bd.day, h, m);
       _profileLat = p.birthLatitude;
       _profileLng = p.birthLongitude;
+      _profileOffset = p.timezoneOffsetHours;
     });
     // Auto-compute sobald Profil-Daten da sind
     _compute();
@@ -136,9 +141,16 @@ class _BirthChart360ScreenState extends State<BirthChart360Screen>
     setState(() {});
   }
 
+  DateTime get _birthUtc => TimezoneHelper.birthMomentUtc(
+        local: _birthDate,
+        latitude: _profileLat,
+        longitude: _profileLng,
+        storedOffsetHours: _profileOffset,
+      );
+
   void _compute() {
     HapticFeedback.mediumImpact();
-    final birth = _birthDate.toUtc();
+    final birth = _birthUtc;
     final chart = NatalAstrology.compute(birthDateUtc: birth);
     final transit =
         NatalAstrology.compute(birthDateUtc: DateTime.now().toUtc());
@@ -472,12 +484,12 @@ class _BirthChart360ScreenState extends State<BirthChart360Screen>
   // v95: Haeuser-Card. Erfordert Geburtsort-Koordinaten -- ohne wird
   // ein erklaerender Hinweis statt der Haeuser angezeigt.
   Widget _housesCard() {
-    final birth = _birthDate.toUtc();
+    final birth = _birthUtc;
     // Versuche, Koordinaten aus dem Profil zu holen
     // (Light-Weight: wir nutzen 0/0 als Default und zeigen Hinweis).
     final lat = _profileLat;
     final lng = _profileLng;
-    if (lat == null || lng == null) {
+    if (lat == null || lng == null || !_hasTime) {
       return Container(
         padding: const EdgeInsets.all(14),
         decoration: BoxDecoration(
@@ -489,12 +501,14 @@ class _BirthChart360ScreenState extends State<BirthChart360Screen>
           const Icon(Icons.info_outline_rounded,
               color: Colors.amberAccent, size: 18),
           const SizedBox(width: 10),
-          const Expanded(
+          Expanded(
             child: Text(
-              'Häuser können nicht berechnet werden -- Geburtsort mit '
-              'Koordinaten im Profil erforderlich.',
+              _hasTime
+                  ? 'Für Aszendent und Häuser wähle bitte deinen Geburtsort '
+                      'im Profil aus der Vorschlagsliste.'
+                  : 'Aszendent und Häuser brauchen deine genaue Geburtszeit.',
               style:
-                  TextStyle(color: Colors.white, fontSize: 12.5, height: 1.45),
+                  const TextStyle(color: Colors.white, fontSize: 12.5, height: 1.45),
             ),
           ),
         ]),

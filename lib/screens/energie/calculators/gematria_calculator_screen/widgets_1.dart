@@ -111,11 +111,14 @@ extension _Widgets1 on _GematriaCalculatorScreenState {
 
   Widget _buildMultiTraditionRow() {
     final fullName = '${_profile?.firstName ?? ''} ${_profile?.lastName ?? ''}';
-    final gadol = GematriaEngine.calculateHebrewGadol(fullName);
-    final katan = GematriaEngine.calculateHebrewKatan(fullName);
-    final siduri = GematriaEngine.calculateHebrewSiduri(fullName);
-    final greek = GematriaEngine.calculateGreekIsopsephy(fullName);
-    final arabic = GematriaEngine.calculateArabicAbjad(fullName);
+    final hebrew = GematriaEngine.toHebrew(fullName);
+    final greekName = GematriaEngine.toGreek(fullName);
+    final arabicName = GematriaEngine.toArabic(fullName);
+    final gadol = GematriaEngine.calculateHebrewGadol(hebrew);
+    final katan = GematriaEngine.calculateHebrewKatan(hebrew);
+    final siduri = GematriaEngine.calculateHebrewSiduri(hebrew);
+    final greek = GematriaEngine.calculateGreekIsopsephy(greekName);
+    final arabic = GematriaEngine.calculateArabicAbjad(arabicName);
     // Kompakte horizontale Chips-Zeile mit Tap-to-Info statt Block-Layout.
     return SizedBox(
       height: 26,
@@ -128,7 +131,7 @@ extension _Widgets1 on _GematriaCalculatorScreenState {
           const SizedBox(width: 6),
           _traditionChip('Siduri', siduri, const Color(0xFFFF8F00)),
           const SizedBox(width: 6),
-          _traditionChip('Greek', greek, const Color(0xFF00BCD4)),
+          _traditionChip('Griechisch', greek, const Color(0xFF00BCD4)),
           const SizedBox(width: 6),
           _traditionChip('Abjad', arabic, const Color(0xFF7C4DFF)),
           const SizedBox(width: 6),
@@ -139,13 +142,14 @@ extension _Widgets1 on _GematriaCalculatorScreenState {
                 backgroundColor: const Color(0xFF1A1A2E),
                 title: const Text('Multi-Tradition-Gematria',
                     style: TextStyle(color: Colors.white, fontSize: 16)),
-                content: const Text(
+                content: Text(
                   'Hebräisch ist Standard-Mispar-Hechrachi.\n\n'
                   'Gadol nutzt erweiterte Endbuchstaben-Werte (Kaf-Sofit=500 statt 20 usw.).\n\n'
                   'Katan = reduzierter Wert (1-9).\n\n'
                   'Siduri = Ordinalwert (1-22).\n\n'
-                  'Greek (Isopsephie) und Arabic (Abjad) erfordern Eingabe im jeweiligen Alphabet.',
-                  style: TextStyle(
+                  'Lateinische Namen werden Buchstabe für Buchstabe in die andere Schrift übertragen. Andere Umschriften ergeben andere Werte.\n\n'
+                  'Hebräisch: $hebrew\nGriechisch: $greekName\nArabisch: $arabicName',
+                  style: const TextStyle(
                       color: Colors.white70, fontSize: 13, height: 1.5),
                 ),
                 actions: [

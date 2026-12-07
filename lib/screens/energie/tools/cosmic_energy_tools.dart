@@ -1,132 +1,361 @@
+import 'dart:convert';
 import 'dart:math' as math;
-import 'package:flutter/material.dart';
 
+import 'package:flutter/material.dart';
+import 'package:http/http.dart' as http;
+
+import '../../../config/api_config.dart';
+import '../../../data/mantras_extended.dart';
+import '../../../services/moon_calculator.dart';
 import '../../../theme/wb_cinematic_tokens.dart';
 import '../../../widgets/cinematic/wb_glass_app_bar.dart';
-import '../../../widgets/intel/intel_list_screen.dart';
+import '../../../widgets/intel/intel_list_screen.dart' show IntelRow;
 import '../../../widgets/materie/osint_source_banner.dart';
 
 // ─────────────────────────────────────────────────────────────────────────────
-// Energie tools (key-free). Moon phases (FarmSense), Schumann/geomagnetics
-// (NOAA), daily mantra (ZenQuotes) and a local biorhythm calculator.
+// Energie-Werkzeuge ohne Schlüssel. Mondphasen und Bio-Rhythmus werden auf dem
+// Gerät berechnet. Erd-Resonanz (NOAA) und Tages-Mantra (ZenQuotes) zeigen ohne
+// Netz ihren eingebauten Teil.
 // ─────────────────────────────────────────────────────────────────────────────
 
 const Color _kEnergie = Color(0xFF7C4DFF);
 const Color _kEnSurface = Color(0xFF14101F);
 const Color _kEnBg = Color(0xFF0A0814);
 
-/// Mondphasen & Mondenergie (FarmSense).
-class MoonPhaseScreen extends StatelessWidget {
-  const MoonPhaseScreen({super.key});
+String _two(int n) => n.toString().padLeft(2, '0');
 
-  IconData _phaseIcon(String p) {
-    if (p.contains('Neumond')) return Icons.brightness_3_rounded;
-    if (p.contains('Voll')) return Icons.brightness_1_rounded;
-    if (p.contains('Viertel')) return Icons.brightness_2_rounded;
-    return Icons.nightlight_round;
+/// Liste mit eingebauten Zeilen und, falls [endpoint] gesetzt ist, Live-Zeilen
+/// darüber. Dadurch ist die Seite auch ohne Internet nie leer.
+class _EnergieListScreen extends StatefulWidget {
+  const _EnergieListScreen({
+    required this.title,
+    required this.icon,
+    required this.sourceText,
+    required this.localTitle,
+    required this.localRows,
+    this.sources = const [],
+    this.endpoint,
+    this.mapper,
+    this.liveTitle = '',
+    this.offlineText = '',
+  });
+
+  final String title;
+  final IconData icon;
+  final String sourceText;
+  final List<OsintSource> sources;
+  final String localTitle;
+  final List<IntelRow> localRows;
+  final String? endpoint;
+  final IntelRow Function(Map<String, dynamic>)? mapper;
+  final String liveTitle;
+  final String offlineText;
+
+  @override
+  State<_EnergieListScreen> createState() => _EnergieListScreenState();
+}
+
+class _EnergieListScreenState extends State<_EnergieListScreen> {
+  bool _loading = false;
+  List<IntelRow> _live = const [];
+
+  @override
+  void initState() {
+    super.initState();
+    _load();
+  }
+
+  Future<void> _load() async {
+    final endpoint = widget.endpoint;
+    final mapper = widget.mapper;
+    if (endpoint == null || mapper == null) return;
+    setState(() => _loading = true);
+    var rows = const <IntelRow>[];
+    try {
+      final resp = await http
+          .get(Uri.parse('${ApiConfig.workerUrl}$endpoint'))
+          .timeout(const Duration(seconds: 15));
+      if (resp.statusCode == 200) {
+        final data = jsonDecode(resp.body) as Map<String, dynamic>;
+        rows = [
+          for (final e in (data['items'] as List?) ?? const [])
+            if (e is Map) mapper(Map<String, dynamic>.from(e)),
+        ];
+      }
+    } catch (_) {
+      // Ohne Netz bleibt der eingebaute Teil stehen.
+    }
+    if (!mounted) return;
+    setState(() {
+      _live = rows;
+      _loading = false;
+    });
   }
 
   @override
   Widget build(BuildContext context) {
-    return IntelListScreen(
-      title: 'Mondphasen',
-      icon: Icons.nightlight_round,
-      accent: _kEnergie,
-      world: WBWorld.energie,
-      surface: _kEnSurface,
-      background: _kEnBg,
-      endpoint: '/api/intel/moon',
-      sourceText: 'Aktuelle Mondphase und 7-Tage-Vorschau. Neumond steht fuer '
-          'Neuanfaenge und Intention, Vollmond fuer Fuelle, Loslassen und '
-          'Enthuellung. Viele Rituale richten sich nach dem Mondkalender.',
-      sources: const [OsintSource('FarmSense', 'https://www.farmsense.net')],
-      headerNote: 'Beleuchtung = sichtbarer Anteil. Alter = Tage seit Neumond.',
-      mapper: (e) {
-        final phase = (e['phase'] ?? '').toString();
-        final illum = (e['illumination'] as num?)?.toInt() ?? 0;
-        final age = (e['age'] as num?)?.toInt() ?? 0;
-        return IntelRow(
-          title: phase.isEmpty ? 'Mond' : phase,
-          subtitle: '${e['date'] ?? ''}  -  Alter $age Tage',
-          badge: '$illum%',
-          badgeColor: _kEnergie,
-          icon: _phaseIcon(phase),
-        );
-      },
+    final hasLive = widget.endpoint != null;
+    return Scaffold(
+      backgroundColor: _kEnBg,
+      appBar: WBGlassAppBar(
+        world: WBWorld.energie,
+        titleWidget: Row(children: [
+          Icon(widget.icon, color: _kEnergie, size: 22),
+          const SizedBox(width: 8),
+          Flexible(
+            child: Text(widget.title,
+                overflow: TextOverflow.ellipsis,
+                style: const TextStyle(
+                    color: Colors.white, fontWeight: FontWeight.bold)),
+          ),
+        ]),
+        actions: [
+          if (hasLive)
+            IconButton(
+              icon: const Icon(Icons.refresh_rounded, color: _kEnergie),
+              tooltip: 'Aktualisieren',
+              onPressed: _loading ? null : _load,
+            ),
+        ],
+      ),
+      body: ListView(
+        padding: const EdgeInsets.all(16),
+        children: [
+          OsintSourceBanner(
+            source: widget.sourceText,
+            accent: _kEnergie,
+            sources: widget.sources,
+          ),
+          if (hasLive) ...[
+            _heading(widget.liveTitle),
+            if (_loading)
+              const Padding(
+                padding: EdgeInsets.symmetric(vertical: 20),
+                child: Center(
+                    child: CircularProgressIndicator(color: _kEnergie)),
+              )
+            else if (_live.isEmpty)
+              Padding(
+                padding: const EdgeInsets.only(bottom: 12, left: 2),
+                child: Text(widget.offlineText,
+                    style: const TextStyle(
+                        color: Colors.white70, fontSize: 13, height: 1.4)),
+              )
+            else
+              ..._live.map(_row),
+            const SizedBox(height: 8),
+          ],
+          _heading(widget.localTitle),
+          ...widget.localRows.map(_row),
+        ],
+      ),
+    );
+  }
+
+  Widget _heading(String text) => Padding(
+        padding: const EdgeInsets.only(bottom: 8, left: 2),
+        child: Text(text,
+            style: const TextStyle(
+                color: Colors.white,
+                fontSize: 15,
+                fontWeight: FontWeight.w600)),
+      );
+
+  Widget _row(IntelRow r) {
+    final color = r.badgeColor ?? _kEnergie;
+    return Container(
+      margin: const EdgeInsets.only(bottom: 8),
+      padding: const EdgeInsets.all(12),
+      decoration: BoxDecoration(
+        color: _kEnSurface,
+        borderRadius: BorderRadius.circular(10),
+        border: Border.all(color: _kEnergie.withValues(alpha: 0.22)),
+      ),
+      child: Row(children: [
+        Icon(r.icon, color: color, size: 22),
+        const SizedBox(width: 12),
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(r.title,
+                  style: const TextStyle(
+                      color: Colors.white,
+                      fontSize: 14,
+                      fontWeight: FontWeight.w600)),
+              if (r.subtitle.isNotEmpty) ...[
+                const SizedBox(height: 2),
+                Text(r.subtitle,
+                    style: const TextStyle(
+                        color: Colors.white70, fontSize: 12, height: 1.35)),
+              ],
+            ],
+          ),
+        ),
+        if (r.badge.isNotEmpty) ...[
+          const SizedBox(width: 8),
+          Text(r.badge,
+              style: TextStyle(
+                  color: color, fontSize: 13, fontWeight: FontWeight.bold)),
+        ],
+      ]),
     );
   }
 }
 
-/// Schumann-Resonanz / Geomagnetik (NOAA Kp-Index, Bewusstseins-Framing).
+/// Mondphasen, auf dem Gerät berechnet.
+class MoonPhaseScreen extends StatelessWidget {
+  const MoonPhaseScreen({super.key});
+
+  static const _weekdays = ['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'];
+
+  IconData _phaseIcon(String key) => switch (key) {
+        'new_moon' => Icons.brightness_3_rounded,
+        'full_moon' => Icons.brightness_1_rounded,
+        'first_quarter' || 'last_quarter' => Icons.brightness_2_rounded,
+        _ => Icons.nightlight_round,
+      };
+
+  String _date(DateTime d) =>
+      '${_weekdays[d.weekday - 1]}, ${_two(d.day)}.${_two(d.month)}.${d.year}';
+
+  @override
+  Widget build(BuildContext context) {
+    final now = DateTime.now();
+    final rows = <IntelRow>[];
+    for (var i = 0; i < 8; i++) {
+      final day =
+          i == 0 ? now : DateTime(now.year, now.month, now.day + i, 12);
+      final moon = calculateMoonSnapshot(day.toUtc());
+      rows.add(IntelRow(
+        title: i == 0 ? 'Heute: ${moon.phaseLabel}' : moon.phaseLabel,
+        subtitle: '${_date(day)} · Mond in ${moon.moonSignName}',
+        badge: moon.illuminationPercent,
+        badgeColor: _kEnergie,
+        icon: _phaseIcon(moon.phaseKey),
+      ));
+    }
+    final next = nextFourMoonPhases(now.toUtc()).entries.toList()
+      ..sort((a, b) => a.value.compareTo(b.value));
+    for (final e in next) {
+      final t = e.value.toLocal();
+      rows.add(IntelRow(
+        title: 'Nächster Termin: ${moonPhaseLabels[e.key] ?? e.key}',
+        subtitle: '${_date(t)} um ${_two(t.hour)}:${_two(t.minute)} Uhr',
+        icon: _phaseIcon(e.key),
+      ));
+    }
+    return _EnergieListScreen(
+      title: 'Mondphasen',
+      icon: Icons.nightlight_round,
+      sourceText: 'Mondphase heute, 7-Tage-Vorschau und die nächsten '
+          'Haupttermine, auf deinem Gerät berechnet. Neumond steht für '
+          'Neuanfänge, Vollmond für Fülle und Loslassen.',
+      localTitle: 'Die Prozentzahl ist der beleuchtete Anteil',
+      localRows: rows,
+    );
+  }
+}
+
+/// Erd-Resonanz / Geomagnetik (NOAA Kp-Index).
 class SchumannResonanceScreen extends StatelessWidget {
   const SchumannResonanceScreen({super.key});
 
-  Color _kpColor(double kp) {
+  static Color _kpColor(double kp) {
     if (kp >= 7) return const Color(0xFFE040FB);
     if (kp >= 5) return const Color(0xFFFF6F00);
     if (kp >= 4) return const Color(0xFFFFC107);
     return const Color(0xFF66BB6A);
   }
 
+  static IntelRow _scale(String badge, double kp, String title, String text) =>
+      IntelRow(
+        title: title,
+        subtitle: text,
+        badge: badge,
+        badgeColor: _kpColor(kp),
+        icon: Icons.graphic_eq_rounded,
+      );
+
   @override
   Widget build(BuildContext context) {
-    return IntelListScreen(
+    return _EnergieListScreen(
       title: 'Erd-Resonanz',
       icon: Icons.graphic_eq_rounded,
-      accent: _kEnergie,
-      world: WBWorld.energie,
-      surface: _kEnSurface,
-      background: _kEnBg,
-      endpoint: '/api/intel/spaceweather',
-      sourceText:
-          'Geomagnetische Aktivitaet der Erde (NOAA Kp-Index) als Mass fuer '
-          'die elektromagnetische Umgebung. Hohe Werte (geomagnetische '
-          'Stuerme) gelten in der Bewusstseinsforschung als Phasen erhoehter '
-          'Sensitivitaet und veraenderten Wohlbefindens.',
+      sourceText: 'Der Kp-Index der NOAA misst, wie stark das Erdmagnetfeld '
+          'gerade schwankt. In der spirituellen Deutung gelten Tage mit hohen '
+          'Werten als besonders feinfühlig.',
       sources: const [OsintSource('NOAA SWPC', 'https://www.swpc.noaa.gov')],
-      headerNote:
-          'Kp-Index 0-9. Hoehere Werte = staerkere geomagnetische Aktivitaet.',
+      endpoint: '/api/intel/spaceweather',
+      liveTitle: 'Aktuelle Messwerte',
+      offlineText: 'Die Messwerte sind gerade nicht erreichbar. Tippe oben auf '
+          'Aktualisieren, sobald du wieder online bist.',
       mapper: (e) {
         final kp = (e['kp'] as num?)?.toDouble() ?? 0;
         final time = (e['time'] ?? '').toString();
-        return IntelRow(
-          title: (e['level'] ?? 'Ruhig').toString(),
-          subtitle: time.length >= 16 ? time.substring(0, 16) : time,
-          badge: 'Kp ${kp.toStringAsFixed(0)}',
-          badgeColor: _kpColor(kp),
-          icon: Icons.graphic_eq_rounded,
-        );
+        return _scale('Kp ${kp.toStringAsFixed(0)}', kp,
+            (e['level'] ?? 'Ruhig').toString(),
+            time.length >= 16 ? time.substring(0, 16) : time);
       },
+      localTitle: 'So liest du die Skala',
+      localRows: [
+        _scale('Kp 0-3', 0, 'Ruhig',
+            'Das Magnetfeld schwankt kaum. Guter Rahmen für Alltag und Schlaf.'),
+        _scale('Kp 4', 4, 'Aktiv', 'Leichte Unruhe, noch kein Sturm.'),
+        _scale('Kp 5-6', 5, 'Geomagnetischer Sturm (G1-G2)',
+            'Polarlichter sind in Nordeuropa möglich.'),
+        _scale('Kp 7-9', 7, 'Starker bis extremer Sturm (G3-G5)',
+            'Polarlichter sind auch in Mitteleuropa möglich. Funk und GPS können gestört sein.'),
+      ],
     );
   }
 }
 
-/// Tages-Mantra / inspirierende Zitate (ZenQuotes).
+/// Tages-Mantra aus der eingebauten Sammlung, dazu Zitate (ZenQuotes).
 class DailyMantraScreen extends StatelessWidget {
   const DailyMantraScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return IntelListScreen(
+    final now = DateTime.now();
+    final day = DateTime.utc(now.year, now.month, now.day)
+        .difference(DateTime.utc(2024))
+        .inDays;
+    final mantra = mantraLibrary[day % mantraLibrary.length];
+    return _EnergieListScreen(
       title: 'Tages-Mantra',
       icon: Icons.self_improvement_rounded,
-      accent: _kEnergie,
-      world: WBWorld.energie,
-      surface: _kEnSurface,
-      background: _kEnBg,
-      endpoint: '/api/intel/mantra',
-      sourceText:
-          'Inspirierende Weisheiten und Zitate als taeglicher Impuls fuer '
-          'Meditation und Reflexion. Zum Aktualisieren nach unten ziehen.',
+      sourceText: 'Ein Mantra für heute und kurze Zitate als Impuls für '
+          'Meditation und Reflexion.',
       sources: const [OsintSource('ZenQuotes', 'https://zenquotes.io')],
-      mapper: (e) {
-        return IntelRow(
-          title: (e['quote'] ?? '').toString(),
-          subtitle: '— ${e['author'] ?? 'Unbekannt'}',
-          icon: Icons.format_quote_rounded,
-          badgeColor: _kEnergie,
-        );
-      },
+      endpoint: '/api/intel/mantra',
+      liveTitle: 'Zitate (meist auf Englisch)',
+      offlineText: 'Die Zitate sind gerade nicht erreichbar. Dein Mantra für '
+          'heute steht hier darunter.',
+      mapper: (e) => IntelRow(
+        title: (e['quote'] ?? '').toString(),
+        subtitle: '— ${e['author'] ?? 'Unbekannt'}',
+        icon: Icons.format_quote_rounded,
+        badgeColor: _kEnergie,
+      ),
+      localTitle: 'Dein Mantra für heute',
+      localRows: [
+        IntelRow(
+          title: mantra.translit,
+          subtitle: mantra.simpleTranslation.replaceAll('--', '–'),
+          icon: Icons.self_improvement_rounded,
+        ),
+        IntelRow(
+          title: 'Aussprache',
+          subtitle: mantra.pronunciation,
+          icon: Icons.record_voice_over_rounded,
+        ),
+        IntelRow(
+          title: 'Bedeutung',
+          subtitle: mantra.beginnerExplanation.replaceAll('--', '–'),
+          icon: Icons.menu_book_rounded,
+        ),
+      ],
     );
   }
 }
@@ -142,8 +371,15 @@ class BiorhythmScreen extends StatefulWidget {
 class _BiorhythmScreenState extends State<BiorhythmScreen> {
   DateTime? _birth;
 
-  int get _daysAlive =>
-      _birth == null ? 0 : DateTime.now().difference(_birth!).inDays;
+  /// Kalendertage über UTC, damit die Sommerzeit keinen Tag kostet.
+  int get _daysAlive {
+    final birth = _birth;
+    if (birth == null) return 0;
+    final now = DateTime.now();
+    return DateTime.utc(now.year, now.month, now.day)
+        .difference(DateTime.utc(birth.year, birth.month, birth.day))
+        .inDays;
+  }
 
   double _cycle(int period) =>
       math.sin(2 * math.pi * (_daysAlive % period) / period);
@@ -188,9 +424,9 @@ class _BiorhythmScreenState extends State<BiorhythmScreen> {
         children: [
           const OsintSourceBanner(
             source:
-                'Bio-Rhythmus nach der klassischen Drei-Zyklen-Lehre: Koerper '
+                'Bio-Rhythmus nach der klassischen Drei-Zyklen-Lehre: Körper '
                 '(23 Tage), Seele (28 Tage), Geist (33 Tage). Berechnet aus '
-                'deinem Geburtsdatum - rein lokal, keine Datenuebertragung.',
+                'deinem Geburtsdatum - rein lokal, keine Datenübertragung.',
             accent: _kEnergie,
           ),
           GestureDetector(
@@ -208,7 +444,7 @@ class _BiorhythmScreenState extends State<BiorhythmScreen> {
                 const SizedBox(width: 12),
                 Text(
                   _birth == null
-                      ? 'Geburtsdatum waehlen'
+                      ? 'Geburtsdatum wählen'
                       : '${_birth!.day.toString().padLeft(2, '0')}.${_birth!.month.toString().padLeft(2, '0')}.${_birth!.year}',
                   style: const TextStyle(
                       color: Colors.white,
@@ -227,14 +463,14 @@ class _BiorhythmScreenState extends State<BiorhythmScreen> {
                   style: TextStyle(color: muted, fontSize: 12)),
             ),
             _cycleCard(
-                'Koerper',
-                '23-Tage-Zyklus - Kraft, Ausdauer, Vitalitaet',
+                'Körper',
+                '23-Tage-Zyklus - Kraft, Ausdauer, Vitalität',
                 _cycle(23),
                 const Color(0xFFE53935),
                 Icons.fitness_center_rounded),
             _cycleCard(
                 'Seele',
-                '28-Tage-Zyklus - Gefuehle, Stimmung, Kreativitaet',
+                '28-Tage-Zyklus - Gefühle, Stimmung, Kreativität',
                 _cycle(28),
                 _kEnergie,
                 Icons.favorite_rounded),

@@ -67,7 +67,8 @@ class _ArchetypeCalculatorScreenState extends State<ArchetypeCalculatorScreen>
 
   Future<void> _loadProfile() async {
     try {
-      final profile = StorageService().getEnergieProfile();
+      final profile =
+          (await StorageService().loadEnergieProfile())?.forCalculation;
       if (!mounted) return;
 
       setState(() {
@@ -105,7 +106,7 @@ class _ArchetypeCalculatorScreenState extends State<ArchetypeCalculatorScreen>
     _activationArchetype =
         ArchetypeEngine.calculateActivationArchetype(personalYear);
 
-    // Berechne Integration Score
+    // Element-Harmonie der drei Archetypen
     _integrationScore = ArchetypeEngine.calculateIntegrationScore(
       _primaryArchetype!,
       _secondaryArchetype!,
@@ -703,7 +704,8 @@ class _ArchetypeCalculatorScreenState extends State<ArchetypeCalculatorScreen>
       'Der Liebende': ['Intimität', 'Passion', 'Verbindung'],
       'Der Schöpfer': ['Kreativität', 'Originalität', 'Vision'],
       'Der Narr': ['Freude', 'Spontan', 'Leichtigkeit'],
-      'Der Fürsorgliche': ['Mitgefühl', 'Fürsorge', 'Schutz'],
+      'Der Jedermann': ['Zugehörigkeit', 'Ehrlichkeit', 'Bodenhaftung'],
+      'Der Fürsorger': ['Mitgefühl', 'Fürsorge', 'Schutz'],
       'Der Herrscher': ['Führung', 'Struktur', 'Stabilität'],
     };
     return chipMap[archetypeName] ?? ['Kraft', 'Weisheit', 'Wachstum'];
@@ -775,7 +777,9 @@ class _ArchetypeCalculatorScreenState extends State<ArchetypeCalculatorScreen>
         return '$name, du musst erschaffen - es ist kein Wunsch, sondern eine existenzielle Notwendigkeit deiner Seele! Etwas wahrhaft Bleibendes zu schaffen, das deine einzigartige Vision klar ausdrückt, ist deine tiefste Motivation und dein Lebensantrieb. Deine Kreativität will sich unbedingt manifestieren und in der physischen Welt Gestalt annehmen, sonst fühlst du dich innerlich zerrissen und unvollständig. Du glaubst fest daran, dass jeder Mensch das gottgleiche Potenzial hat, etwas wahrhaft Einzigartiges und Originelles zu schaffen, das die Welt bereichert. Für dich ist Kreativität nicht nur ein Hobby, sondern heilig - sie ist der reinste Ausdruck menschlicher Göttlichkeit und schöpferischer Urkraft. Du möchtest eine bleibende Spur hinterlassen, ein Vermächtnis, das auch nach dir weiterlebt und kommende Generationen inspiriert und bewegt!';
       case 'Der Narr':
         return '$name, du möchtest das Leben in vollen Zügen genießen! Spaß, Spontaneität und lebendige Momente sind dir wichtiger als Sicherheit. Du willst wirklich LEBEN.';
-      case 'Der Fürsorgliche':
+      case 'Der Jedermann':
+        return '$name, dazuzugehören und mit anderen auf Augenhöhe zu leben, treibt dich an. Du schätzt Ehrlichkeit, Verlässlichkeit und ein gutes Miteinander mehr als Glanz und Status.';
+      case 'Der Fürsorger':
         return '$name, anderen zu helfen, erfüllt dich tief. Du möchtest beschützen, nähren und Leid lindern. Das Wohlergehen anderer ist dir oft wichtiger als dein eigenes.';
       case 'Der Herrscher':
         return '$name, du willst Ordnung aus Chaos schaffen, klare Strukturen etablieren und verantwortungsvolle Führung übernehmen, wo sie gebraucht wird! Kontrolle im positiven Sinne und langfristige Stabilität zu gewährleisten, gibt dir das tiefe Gefühl, deinen wichtigsten Beitrag zur Gesellschaft zu leisten und ein dauerhaftes Erbe zu hinterlassen. Du möchtest Verantwortung tragen - nicht aus Machtgier, sondern aus der tiefen Überzeugung, dass starke, weise Führung absolut notwendig ist, damit eine Gemeinschaft wirklich prosperieren kann. Du siehst Chaos als Herausforderung, die nach einer starken, gerechten Hand ruft, die Ordnung schafft ohne zu unterdrücken. Du glaubst an klare Regeln, faire Hierarchien und nachhaltige Systeme, die Generationen überdauern. Deine Vision ist eine Welt, in der Ressourcen weise genutzt werden, Gerechtigkeit herrscht und jeder seinen Platz kennt und wertschätzt!';
@@ -806,7 +810,9 @@ class _ArchetypeCalculatorScreenState extends State<ArchetypeCalculatorScreen>
         return '$name, Mittelmäßigkeit und Unoriginalität sind deine Urängste. Du fürchtest, nichts Bedeutsames zu erschaffen oder nur eine Kopie zu sein. Deine Vision könnte unverwirklicht bleiben.';
       case 'Der Narr':
         return '$name, Langeweile und tot zu sein, während du noch lebst, erschrecken dich. Du fürchtest, das Leben zu verpassen oder zu ernsthaft zu werden. Sinnlose Routine ist dein Albtraum.';
-      case 'Der Fürsorgliche':
+      case 'Der Jedermann':
+        return '$name, ausgeschlossen zu werden oder aufzufallen, macht dir am meisten Angst. Du fürchtest, nicht dazuzugehören oder als abgehoben zu gelten.';
+      case 'Der Fürsorger':
         return '$name, Egoismus und die Hilflosigkeit anderer zu sehen, schmerzt dich tief. Du fürchtest, undankbar oder selbstsüchtig zu sein. Leid, das du nicht lindern kannst, quält dich.';
       case 'Der Herrscher':
         return '$name, Chaos und Kontrollverlust sind deine größten Ängste. Du fürchtest, dass ohne deine Führung alles zusammenbricht. Schwäche zu zeigen, fällt dir schwer.';
@@ -837,7 +843,9 @@ class _ArchetypeCalculatorScreenState extends State<ArchetypeCalculatorScreen>
         return '$name, deine grenzenlose Kreativität und deine Fähigkeit, aus dem absoluten Nichts wahre Schönheit, Bedeutung und Inspiration zu erschaffen, sind außergewöhnlich! Du kannst durch deine künstlerischen, visionellen Schöpfungen Menschen tief berühren, ihr Bewusstsein erweitern und die Welt nachhaltig bereichern. Deine einzigartigen Visionen und Ideen sind nicht nur originell, sondern zeitlos - sie überdauern Generationen und bleiben bestehen als Vermächtnis deines schöpferischen Geistes. Du hast die seltene Gabe, Unsichtbares sichtbar zu machen, Gefühltes ausdrückbar zu machen und Träume in greifbare Realität zu verwandeln. Deine Kreativität ist nicht nur ein Talent, sondern eine Form von Magie und ein Geschenk an die Menschheit, das die Welt reicher, bunter und bedeutungsvoller macht!';
       case 'Der Narr':
         return '$name, deine ansteckende, ungezügelte Lebensfreude und deine Fähigkeit, das Leben spielerisch und leicht zu nehmen, sind ein kostbares Geschenk für alle um dich herum! Du erinnerst andere auf charmante, humorvolle Weise daran, wirklich zu leben - mit vollem Herzen, im Moment präsent, voller Freude und Spontaneität - statt nur pflichtbewusst zu existieren und Tage abzuhaken. Deine erfrischende Spontaneität, dein Humor und deine Fähigkeit, dich nicht zu ernst zu nehmen, bringen heilende Leichtigkeit, befreiende Perspektivenwechsel und echtes Lachen in ernste, verkrampfte Situationen. Du zeigst durch dein Beispiel, dass wahre Weisheit oft in der Leichtigkeit liegt, nicht in der Schwere, und dass Verspieltheit keine Unreife, sondern eine Form von Meisterschaft ist. Du bist ein Leuchtfeuer der Freude in einer zu ernsten Welt!';
-      case 'Der Fürsorgliche':
+      case 'Der Jedermann':
+        return '$name, deine Bodenständigkeit und dein Gespür für Menschen sind deine Stärke. Du hörst zu, urteilst nicht vorschnell und gibst anderen das Gefühl, willkommen zu sein.';
+      case 'Der Fürsorger':
         return '$name, dein unendlich tiefes Mitgefühl und deine Fähigkeit, bedingungslos für andere da zu sein, kennen absolut keine Grenzen! Du spürst intuitiv und treffsicher, was andere Menschen wirklich brauchen - oft bevor sie es selbst wissen - und kannst auf eine Weise wirklich, nachhaltig und heilsam helfen, die weit über oberflächliche Gesten hinausgeht. Deine tiefe, selbstlose Fürsorge, deine liebevolle Aufmerksamkeit und deine Fähigkeit, einen sicheren Raum zu schaffen, heilen emotionale Wunden, die andere kaum sehen können. Du gibst ohne zu zögern, liebst ohne Bedingungen und hilfst ohne eine Gegenleistung zu erwarten. Deine Präsenz allein kann Menschen das Gefühl geben, wertgeschätzt, gesehen und geliebt zu sein. Du bist ein Engel auf Erden und ein lebendiges Beispiel dafür, was bedingungslose Liebe bedeutet!';
       case 'Der Herrscher':
         return '$name, deine natürliche Führungsqualität und deine Fähigkeit, selbst im größten Chaos klare Ordnung, Struktur und Stabilität zu schaffen, sind bemerkenswert! Menschen vertrauen instinktiv deiner inneren Stärke, deiner Zuverlässigkeit und der Stabilität, die von dir ausstrahlt - sie wissen, dass du für sie da bist und dass du Verantwortung übernimmst, wenn es darauf ankommt. Du kannst selbst große, komplexe Projekte souverän leiten, langfristige Visionen entwickeln und umsetzen und dabei alle Beteiligten koordinieren und motivieren. Deine Fähigkeit, den Überblick zu behalten, kluge Entscheidungen zu treffen und gleichzeitig fair und gerecht zu führen, macht dich zu einem wahren Anführer. Du schöpfst nicht nur Strukturen, sondern schaffst Rahmenbedingungen, in denen andere wachsen und gedeihen können!';
@@ -868,7 +876,9 @@ class _ArchetypeCalculatorScreenState extends State<ArchetypeCalculatorScreen>
         return '$name, Perfektionismus kann dich lähmen. Du startest Projekte nicht, weil sie "noch nicht gut genug" sind. Manchmal ist "done" besser als "perfect".';
       case 'Der Narr':
         return '$name, deine Verantwortungslosigkeit kann Probleme schaffen. Manchmal meidest du Verpflichtungen zu sehr. Nicht alles im Leben ist ein Spiel - manche Dinge brauchen Ernsthaftigkeit.';
-      case 'Der Fürsorgliche':
+      case 'Der Jedermann':
+        return '$name, achte darauf, dich nicht zu sehr anzupassen. Um des Friedens willen stellst du eigene Wünsche und Meinungen manchmal zurück.';
+      case 'Der Fürsorger':
         return '$name, pass auf: Du vergisst dich selbst für andere. Deine Überfürsorge kann erdrücken und Menschen klein halten. Andere dürfen auch kämpfen und wachsen.';
       case 'Der Herrscher':
         return '$name, Kontrollzwang ist deine Falle. Manchmal willst du zu viel steuern und lässt anderen keinen Raum. Flexibilität ist manchmal mächtiger als Kontrolle.';
@@ -896,7 +906,7 @@ class _ArchetypeCalculatorScreenState extends State<ArchetypeCalculatorScreen>
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           const Text(
-            'INTEGRATIONS-SCORE',
+            'ELEMENT-HARMONIE',
             style: TextStyle(
               fontSize: 14,
               fontWeight: FontWeight.bold,
@@ -947,14 +957,16 @@ class _ArchetypeCalculatorScreenState extends State<ArchetypeCalculatorScreen>
   }
 
   String _getIntegrationMessage(int score) {
+    const note = '\n\nSymbolischer Vergleich der Elemente von Haupt-, Neben- '
+        'und Schattenarchetyp. Keine Messung deiner Persönlichkeit.';
     if (score >= 80) {
-      return 'Exzellente Integration! Deine Archetypen arbeiten harmonisch zusammen.';
+      return 'Die Elemente deiner Archetypen stehen sich sehr nahe.$note';
     }
-    if (score >= 60) return 'Gute Integration. Es gibt noch Raum für Wachstum.';
-    if (score >= 40) {
-      return 'Moderate Integration. Arbeite an der Balance deiner Archetypen.';
+    if (score >= 60) {
+      return 'Die Elemente deiner Archetypen ergänzen sich gut.$note';
     }
-    return 'Niedrige Integration. Fokussiere dich auf Schattenarbeit.';
+    return 'Die Elemente deiner Archetypen stehen in Spannung. Das bringt '
+        'verschiedene Seiten in dir zusammen.$note';
   }
 
   Widget _buildElementDistributionCard() {

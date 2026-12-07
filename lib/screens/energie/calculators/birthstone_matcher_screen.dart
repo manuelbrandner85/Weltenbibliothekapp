@@ -39,7 +39,7 @@ class _BirthstoneMatcherScreenState extends State<BirthstoneMatcherScreen> {
   }
 
   Future<void> _load() async {
-    final p = await StorageService().loadEnergieProfile();
+    final p = (await StorageService().loadEnergieProfile())?.forCalculation;
     if (!mounted) return;
     setState(() {
       _profile = p;
@@ -64,25 +64,25 @@ class _BirthstoneMatcherScreenState extends State<BirthstoneMatcherScreen> {
     return 'Fische';
   }
 
+  /// Lebenszahl 1-9. Die Steine kennen keine Meisterzahlen, deshalb zählt 11
+  /// als 2, 22 als 4 und 33 als 6.
+  int _lifePathDigit(DateTime birth) =>
+      NumerologyEngine.reduceMaster(NumerologyEngine.calculateLifePath(birth));
+
   /// Scoring: pro Treffer 1 Punkt. Sortiert nach Score, dann Name.
   List<(CrystalEntry, int)> _scored() {
     if (_profile == null) return [];
     final bd = _profile!.birthDate;
     final month = bd.month;
     final zodiac = _zodiacFor(bd);
-    final lifePath = NumerologyEngine.calculateLifePath(bd);
-    final reduced = lifePath > 9
-        ? (lifePath == 11 || lifePath == 22 || lifePath == 33
-            ? lifePath
-            : lifePath % 10)
-        : lifePath;
+    final lifePath = _lifePathDigit(bd);
 
     final scored = <(CrystalEntry, int)>[];
     for (final c in crystalLibrary) {
       int s = 0;
       if (c.birthMonths.contains(month)) s += 3;
       if (c.zodiac.contains(zodiac)) s += 2;
-      if (c.lifePathNumber == reduced) s += 2;
+      if (c.lifePathNumber == lifePath) s += 2;
       if (s > 0) scored.add((c, s));
     }
     scored.sort((a, b) {
@@ -320,10 +320,8 @@ class _BirthstoneMatcherScreenState extends State<BirthstoneMatcherScreen> {
                       _matchPill('Geburtsmonat'),
                     if (c.zodiac.contains(_zodiacFor(_profile!.birthDate)))
                       _matchPill('Sternzeichen'),
-                    if (c.lifePathNumber != null &&
-                        c.lifePathNumber ==
-                            NumerologyEngine.calculateLifePath(
-                                _profile!.birthDate))
+                    if (c.lifePathNumber ==
+                        _lifePathDigit(_profile!.birthDate))
                       _matchPill('Lebenszahl'),
                   ],
                 ),

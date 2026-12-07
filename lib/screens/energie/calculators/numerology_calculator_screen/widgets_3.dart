@@ -526,8 +526,8 @@ extension _Widgets3 on _NumerologyCalculatorScreenState {
   }
 
   Widget _buildCompatibilityScoreCard() {
-    final score = _compatibilityScore ?? 0;
-    final percentage = (score / 10 * 100).round();
+    final percentage = _compatibilityScore ?? 0;
+    final score = (percentage / 10).round();
     final scoreColor = score >= 8
         ? Colors.green
         : score >= 6
@@ -667,63 +667,33 @@ extension _Widgets3 on _NumerologyCalculatorScreenState {
       _partnerProfile!.lastName,
     );
 
-    // Kompatibilität berechnen
-    int score = 0;
+    // Gleiche Rechnung wie in der Beziehungs-Numerologie.
     _harmonicAspects = [];
     _challengingAspects = [];
-
-    // Lebenszahl-Kompatibilität (40% Gewichtung)
-    final lifePathDiff = (_lifePath! - _partnerLifePath!).abs();
-    if (lifePathDiff == 0) {
-      score += 4;
-      _harmonicAspects!.add('Identische Lebenszahlen (${{
-        _lifePath
-      }}) - Tiefes gegenseitiges Verständnis');
-    } else if (lifePathDiff <= 2) {
-      score += 3;
-      _harmonicAspects!.add(
-          'Ähnliche Lebenswege ($_lifePath & $_partnerLifePath) - Gute Harmonie');
-    } else if (lifePathDiff >= 5) {
-      score += 1;
-      _challengingAspects!
-          .add('Unterschiedliche Lebenszahlen - Ergänzung durch Gegensätze');
-    } else {
-      score += 2;
+    void addAspect(String label, int a, int b) {
+      final pair = NumerologyEngine.calculateTrueCompatibility(a, b);
+      final text = '$label $a und $b: '
+          '${NumerologyEngine.getCompatibilityDescription(a, b)}';
+      if (pair >= 65) {
+        _harmonicAspects!.add(text);
+      } else {
+        _challengingAspects!.add(text);
+      }
     }
 
-    // Seelenzahl-Kompatibilität (30% Gewichtung)
-    final soulDiff = (_soul! - _partnerSoul!).abs();
-    if (soulDiff == 0) {
-      score += 3;
-      _harmonicAspects!.add('Gleiche Seelenzahlen - Emotionale Verbindung');
-    } else if (soulDiff <= 2) {
-      score += 2;
-      _harmonicAspects!
-          .add('Harmonische Seelenzahlen - Emotionales Verständnis');
-    } else {
-      score += 1;
-      _challengingAspects!.add(
-          'Unterschiedliche emotionale Bedürfnisse - Kommunikation wichtig');
-    }
+    addAspect('Lebenszahlen', _lifePath!, _partnerLifePath!);
+    addAspect('Seelenzahlen', _soul!, _partnerSoul!);
+    addAspect('Ausdruckszahlen', _expression!, _partnerExpression!);
 
-    // Ausdruckszahl-Kompatibilität (30% Gewichtung)
-    final expressionDiff = (_expression! - _partnerExpression!).abs();
-    if (expressionDiff == 0) {
-      score += 3;
-      _harmonicAspects!
-          .add('Identische Ausdruckszahlen - Gleiche Kommunikationsweise');
-    } else if (expressionDiff <= 2) {
-      score += 2;
-      _harmonicAspects!.add('Ähnlicher Ausdruck - Gute Verständigung');
-    } else {
-      score += 1;
-      _challengingAspects!
-          .add('Unterschiedliche Kommunikationsstile - Toleranz fördern');
-    }
-
-    setState(() {
-      _compatibilityScore = score;
-    });
+    final percent = NumerologyEngine.calculateWeightedCompatibility(
+      lifePathA: _lifePath!,
+      lifePathB: _partnerLifePath!,
+      soulA: _soul!,
+      soulB: _partnerSoul!,
+      expressionA: _expression!,
+      expressionB: _partnerExpression!,
+    );
+    setState(() => _compatibilityScore = percent);
   }
 
   /// Neue Personal Year Journey erstellen
@@ -739,6 +709,7 @@ extension _Widgets3 on _NumerologyCalculatorScreenState {
     };
 
     await StorageService().savePersonalYearJourney(journey);
+    if (!mounted) return;
     setState(() => _currentYearJourney = journey);
   }
 
@@ -757,7 +728,7 @@ extension _Widgets3 on _NumerologyCalculatorScreenState {
                 size: 64, color: Color(0xFFFFD700)),
             const SizedBox(height: 16),
             const Text(
-              'Personal Year Journey wird geladen...',
+              'Deine Jahresreise wird geladen …',
               style: TextStyle(fontSize: 18, color: Colors.white70),
             ),
             const SizedBox(height: 24),

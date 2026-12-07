@@ -9,6 +9,8 @@ import 'package:url_launcher/url_launcher.dart';
 import 'dart:convert';
 import 'dart:math' as math;
 import 'dart:async';
+import '../../../data/crystal_library.dart' show crystalLibrary;
+import '../../../data/tarot_major_arcana_22.dart' show tarotMajorArcana22;
 import '../../../services/device_location_service.dart';
 import 'package:weltenbibliothek/services/storage_service.dart';
 import 'package:weltenbibliothek/models/app_data.dart';

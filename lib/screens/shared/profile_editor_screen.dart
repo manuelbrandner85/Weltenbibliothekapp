@@ -738,6 +738,27 @@ class _ProfileEditorScreenState extends ConsumerState<ProfileEditorScreen> {
     }
   }
 
+  double? _inferBirthOffset() {
+    final date = _selectedBirthDate;
+    if (date == null) return null;
+    final time = _birthTimeUnknown
+        ? const <String>[]
+        : _birthTimeController.text.trim().split(':');
+    final hour = time.length >= 2 ? int.tryParse(time[0]) : null;
+    final minute = time.length >= 2 ? int.tryParse(time[1]) : null;
+    return TimezoneHelper.inferOffsetHours(
+      latitude: _birthLatitude,
+      longitude: _birthLongitude,
+      birthDate: DateTime(
+        date.year,
+        date.month,
+        date.day,
+        hour ?? 12,
+        minute ?? 0,
+      ),
+    );
+  }
+
   Future<void> _saveProfile() async {
     if (!_formKey.currentState!.validate()) return;
 
@@ -908,7 +929,9 @@ class _ProfileEditorScreenState extends ConsumerState<ProfileEditorScreen> {
           // ✨ v93: Spirit-Tools-Extras (Auto-Geocoding)
           birthLatitude: _birthLatitude,
           birthLongitude: _birthLongitude,
-          timezoneOffsetHours: _timezoneOffsetHours,
+          // Passend zum Datum und zur Uhrzeit, auch wenn beides nach dem Ort
+          // geändert wurde.
+          timezoneOffsetHours: _inferBirthOffset() ?? _timezoneOffsetHours,
           birthTimeUnknown: _birthTimeUnknown,
           gender: _gender,
           // v94 -- Geburtsname (nur speichern wenn ausgefuellt)

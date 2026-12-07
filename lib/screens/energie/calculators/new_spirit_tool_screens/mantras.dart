@@ -83,7 +83,7 @@ class _MantraLibraryScreenState extends State<MantraLibraryScreen> {
           Text(
             mantra['text']!,
             style: TextStyle(
-              fontSize: 24,
+              fontSize: mantra['text']!.length > 40 ? 17 : 24,
               fontWeight: FontWeight.bold,
               color: Colors.white,
             ),
@@ -167,6 +167,141 @@ class _MantraLibraryScreenState extends State<MantraLibraryScreen> {
         'text': 'LOKAH SAMASTAH SUKHINO BHAVANTU',
         'translation': 'Mögen alle Wesen glücklich sein',
         'meaning': 'Universelles Mitgefühl',
+      },
+      {
+        'text': 'OM GAM GANAPATAYE NAMAHA',
+        'translation': 'Verneigung vor Ganesha',
+        'meaning': 'Hindernisse überwinden, guter Anfang',
+      },
+      {
+        'text': 'OM SHANTI SHANTI SHANTI',
+        'translation': 'Om Frieden, Frieden, Frieden',
+        'meaning': 'Frieden in Körper, Geist und Seele',
+      },
+      {
+        'text': 'OM SHRIM MAHALAKSHMIYEI NAMAHA',
+        'translation': 'Verneigung vor Lakshmi',
+        'meaning': 'Fülle und Dankbarkeit',
+      },
+      {
+        'text': 'OM AIM SARASVATYEI NAMAHA',
+        'translation': 'Verneigung vor Sarasvati',
+        'meaning': 'Lernen, Sprache und Kunst',
+      },
+      {
+        'text': 'OM DUM DURGAYEI NAMAHA',
+        'translation': 'Verneigung vor Durga',
+        'meaning': 'Schutz und Mut',
+      },
+      {
+        'text': 'OM KRIM KALIKAYEI NAMAHA',
+        'translation': 'Verneigung vor Kali',
+        'meaning': 'Loslassen und Wandlung',
+      },
+      {
+        'text': 'OM NAMO NARAYANAYA',
+        'translation': 'Verneigung vor Narayana (Vishnu)',
+        'meaning': 'Vertrauen und Geborgenheit',
+      },
+      {
+        'text': 'OM NAMO BHAGAVATE VASUDEVAYA',
+        'translation': 'Verneigung vor dem göttlichen Vasudeva (Krishna)',
+        'meaning': 'Hingabe und Freiheit',
+      },
+      {
+        'text': 'HARE KRISHNA HARE KRISHNA, KRISHNA KRISHNA HARE HARE, HARE RAMA HARE RAMA, RAMA RAMA HARE HARE',
+        'translation': 'Anrufung von Hari, Krishna und Rama',
+        'meaning': 'Freude und Hingabe',
+      },
+      {
+        'text': 'OM SRI RAMAYA NAMAHA',
+        'translation': 'Verneigung vor Rama',
+        'meaning': 'Aufrichtigkeit und innere Kraft',
+      },
+      {
+        'text': 'OM SRI HANUMATE NAMAHA',
+        'translation': 'Verneigung vor Hanuman',
+        'meaning': 'Ausdauer, Treue und Kraft',
+      },
+      {
+        'text': 'OM SURYAYA NAMAHA',
+        'translation': 'Verneigung vor der Sonne',
+        'meaning': 'Lebenskraft am Morgen',
+      },
+      {
+        'text': 'OM CHANDRAYA NAMAHA',
+        'translation': 'Verneigung vor dem Mond',
+        'meaning': 'Ruhe und Gefühl',
+      },
+      {
+        'text': 'OM BHUR BHUVAH SVAHA, TAT SAVITUR VARENYAM, BHARGO DEVASYA DHIMAHI, DHIYO YO NAH PRACHODAYAT',
+        'translation': 'Gayatri-Mantra: Möge das göttliche Licht unseren Geist leiten',
+        'meaning': 'Klarheit und Erkenntnis',
+      },
+      {
+        'text': 'OM TRYAMBAKAM YAJAMAHE, SUGANDHIM PUSHTIVARDHANAM, URVARUKAMIVA BANDHANAN, MRITYOR MUKSHIYA MAMRITAT',
+        'translation': 'Mahamrityunjaya-Mantra: Anrufung des dreiäugigen Shiva um Befreiung',
+        'meaning': 'Heilung und Zuversicht',
+      },
+      {
+        'text': 'ASATO MA SAD GAMAYA, TAMASO MA JYOTIR GAMAYA, MRITYOR MA AMRITAM GAMAYA',
+        'translation': 'Führe mich vom Unwirklichen zum Wirklichen, vom Dunkel zum Licht, vom Tod zur Unsterblichkeit',
+        'meaning': 'Innere Führung',
+      },
+      {
+        'text': 'AHAM BRAHMASMI',
+        'translation': 'Ich bin Brahman',
+        'meaning': 'Einheit von Selbst und Ganzem',
+      },
+      {
+        'text': 'TAT TVAM ASI',
+        'translation': 'Das bist du',
+        'meaning': 'Sich selbst im anderen erkennen',
+      },
+      {
+        'text': 'OM TARE TUTTARE TURE SOHA',
+        'translation': 'Anrufung der Grünen Tara',
+        'meaning': 'Schutz und tatkräftiges Mitgefühl',
+      },
+      {
+        'text': 'OM AH HUM VAJRA GURU PADMA SIDDHI HUM',
+        'translation': 'Anrufung von Padmasambhava',
+        'meaning': 'Kraft auf dem spirituellen Weg',
+      },
+      {
+        'text': 'OM A RA PA TSA NA DHIH',
+        'translation': 'Mantra des Manjushri',
+        'meaning': 'Weisheit und klares Denken',
+      },
+      {
+        'text': 'TAYATA OM BEKANDZE BEKANDZE MAHA BEKANDZE RADZA SAMUDGATE SOHA',
+        'translation': 'Mantra des Medizinbuddha',
+        'meaning': 'Heilung und Mitgefühl',
+      },
+      {
+        'text': 'GATE GATE PARAGATE PARASAMGATE BODHI SVAHA',
+        'translation': 'Gegangen, gegangen, hinübergegangen, ganz hinübergegangen, Erwachen',
+        'meaning': 'Herz-Sutra: Loslassen und Einsicht',
+      },
+      {
+        'text': 'NAMU AMIDA BUTSU',
+        'translation': 'Ich nehme Zuflucht zu Amida Buddha',
+        'meaning': 'Vertrauen und Dankbarkeit',
+      },
+      {
+        'text': 'NAMU MYOHO RENGE KYO',
+        'translation': 'Hingabe an das Lotos-Sutra',
+        'meaning': 'Entschlossenheit und Lebensmut',
+      },
+      {
+        'text': 'SAT NAM',
+        'translation': 'Wahrheit ist der Name',
+        'meaning': 'Aufrichtigkeit zu sich selbst',
+      },
+      {
+        'text': 'WAHE GURU',
+        'translation': 'Wunderbarer Lehrer',
+        'meaning': 'Staunen und Freude',
       },
     ];
   }

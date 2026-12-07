@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import 'letter_normalizer.dart';
+
 /// 🌈 CHAKRA-ENGINE
 ///
 /// 7 HAUPT-CHAKREN System (Hinduistische Tradition)
@@ -154,7 +156,7 @@ class ChakraEngine {
     return _chakras[chakraNumber] ?? _chakras[1]!;
   }
 
-  /// Berechne blockiertes Chakra (simuliert durch Herausforderungszahl)
+  /// Chakra als Lernthema, symbolisch aus der Herausforderungszahl
   static Map<String, dynamic> calculateBlockedChakra(int challengeNumber) {
     final int chakraNumber = ((challengeNumber - 1) % 7) + 1;
     return _chakras[chakraNumber] ?? _chakras[1]!;
@@ -201,8 +203,10 @@ class ChakraEngine {
   /// Berechne Namens-Summe (einfache Numerologie)
   static int _calculateNameSum(String name) {
     int sum = 0;
-    for (int i = 0; i < name.length; i++) {
-      sum += name.codeUnitAt(i);
+    final letters = normalizeLetters(name);
+    for (int i = 0; i < letters.length; i++) {
+      final value = letters.codeUnitAt(i) - 64; // A=1 bis Z=26
+      if (value >= 1 && value <= 26) sum += value;
     }
     return sum;
   }

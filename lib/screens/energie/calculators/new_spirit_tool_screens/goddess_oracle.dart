@@ -57,11 +57,203 @@ class _GoddessOracleScreenState extends State<GoddessOracleScreen> {
           'Kämpfe für das, was du liebst. Wahre Stärke kommt aus dem Herzen.',
       'color': Color(0xFFFF9800),
     },
+    {
+      'name': 'Zeus',
+      'culture': 'Griechisch',
+      'domain': 'Himmel & Ordnung',
+      'message':
+          'Übernimm Verantwortung für das, was dir anvertraut ist.',
+      'color': Color(0xFFFFC107),
+    },
+    {
+      'name': 'Hera',
+      'culture': 'Griechisch',
+      'domain': 'Ehe & Würde',
+      'message':
+          'Achte deinen eigenen Wert, auch in Beziehungen.',
+      'color': Color(0xFF8E24AA),
+    },
+    {
+      'name': 'Poseidon',
+      'culture': 'Griechisch',
+      'domain': 'Meer & Tiefe',
+      'message':
+          'Lass Gefühle kommen und gehen wie Wellen.',
+      'color': Color(0xFF0277BD),
+    },
+    {
+      'name': 'Demeter',
+      'culture': 'Griechisch',
+      'domain': 'Ernte & Mutterliebe',
+      'message':
+          'Was du geduldig nährst, wird wachsen.',
+      'color': Color(0xFF7CB342),
+    },
+    {
+      'name': 'Apollon',
+      'culture': 'Griechisch',
+      'domain': 'Licht, Musik & Heilung',
+      'message':
+          'Bring Klarheit und Maß in deinen Tag.',
+      'color': Color(0xFFFFB300),
+    },
+    {
+      'name': 'Artemis',
+      'culture': 'Griechisch',
+      'domain': 'Wildnis & Unabhängigkeit',
+      'message':
+          'Geh deinen eigenen Weg und schütze deine Freiräume.',
+      'color': Color(0xFF26A69A),
+    },
+    {
+      'name': 'Ares',
+      'culture': 'Griechisch',
+      'domain': 'Kampf & Mut',
+      'message':
+          'Richte deine Kraft auf ein klares Ziel statt gegen andere.',
+      'color': Color(0xFFC62828),
+    },
+    {
+      'name': 'Hephaistos',
+      'culture': 'Griechisch',
+      'domain': 'Feuer & Handwerk',
+      'message':
+          'Arbeite mit dem, was da ist. Es muss nicht perfekt sein.',
+      'color': Color(0xFFD84315),
+    },
+    {
+      'name': 'Hermes',
+      'culture': 'Griechisch',
+      'domain': 'Wege & Botschaften',
+      'message':
+          'Sprich aus, was gesagt werden will. Ein Gespräch öffnet den Weg.',
+      'color': Color(0xFF29B6F6),
+    },
+    {
+      'name': 'Dionysos',
+      'culture': 'Griechisch',
+      'domain': 'Wein & Ekstase',
+      'message':
+          'Gönne dir Freude und lass die Kontrolle einmal los.',
+      'color': Color(0xFF6A1B9A),
+    },
+    {
+      'name': 'Hekate',
+      'culture': 'Griechisch',
+      'domain': 'Wegkreuzungen & Magie',
+      'message':
+          'Du stehst an einer Kreuzung. Nimm dir Zeit, bevor du wählst.',
+      'color': Color(0xFF5E35B1),
+    },
+    {
+      'name': 'Persephone',
+      'culture': 'Griechisch',
+      'domain': 'Unterwelt & Frühling',
+      'message':
+          'Nach jeder dunklen Zeit kehrt das Leben zurück.',
+      'color': Color(0xFFEC407A),
+    },
+    {
+      'name': 'Osiris',
+      'culture': 'Ägyptisch',
+      'domain': 'Tod & Wiederkehr',
+      'message':
+          'Etwas endet, damit Neues Wurzeln schlagen kann.',
+      'color': Color(0xFF388E3C),
+    },
+    {
+      'name': 'Bastet',
+      'culture': 'Ägyptisch',
+      'domain': 'Schutz & Lebensfreude',
+      'message':
+          'Schütze dein Zuhause und vergiss das Spielen nicht.',
+      'color': Color(0xFFFFA000),
+    },
+    {
+      'name': 'Thoth',
+      'culture': 'Ägyptisch',
+      'domain': 'Schrift & Weisheit',
+      'message':
+          'Schreib auf, was dich bewegt. Im Schreiben ordnet es sich.',
+      'color': Color(0xFF3949AB),
+    },
+    {
+      'name': 'Maat',
+      'culture': 'Ägyptisch',
+      'domain': 'Wahrheit & Gleichgewicht',
+      'message':
+          'Handle so, dass dein Herz leicht bleibt.',
+      'color': Color(0xFF00ACC1),
+    },
+    {
+      'name': 'Odin',
+      'culture': 'Nordisch',
+      'domain': 'Weisheit & Dichtkunst',
+      'message':
+          'Erkenntnis hat ihren Preis. Frage dich, was sie dir wert ist.',
+      'color': Color(0xFF546E7A),
+    },
+    {
+      'name': 'Thor',
+      'culture': 'Nordisch',
+      'domain': 'Donner & Schutz',
+      'message':
+          'Stell dich schützend vor das, was dir wichtig ist.',
+      'color': Color(0xFFEF5350),
+    },
+    {
+      'name': 'Frigg',
+      'culture': 'Nordisch',
+      'domain': 'Familie & Voraussicht',
+      'message':
+          'Du ahnst mehr, als du sagst. Vertraue deiner Umsicht.',
+      'color': Color(0xFF90CAF9),
+    },
+    {
+      'name': 'Lakshmi',
+      'culture': 'Hinduistisch',
+      'domain': 'Fülle & Glück',
+      'message':
+          'Sieh, was schon da ist. Dankbarkeit macht reich.',
+      'color': Color(0xFFF06292),
+    },
+    {
+      'name': 'Sarasvati',
+      'culture': 'Hinduistisch',
+      'domain': 'Wissen & Musik',
+      'message':
+          'Lerne etwas Neues und gib deiner Stimme Raum.',
+      'color': Color(0xFF81D4FA),
+    },
+    {
+      'name': 'Ganesha',
+      'culture': 'Hinduistisch',
+      'domain': 'Anfang & Hindernisse',
+      'message':
+          'Ein Hindernis zeigt dir oft den besseren Weg.',
+      'color': Color(0xFFFF7043),
+    },
+    {
+      'name': 'Shiva',
+      'culture': 'Hinduistisch',
+      'domain': 'Wandel & Stille',
+      'message':
+          'Werde still. Aus der Stille kommt die Veränderung.',
+      'color': Color(0xFF7986CB),
+    },
+    {
+      'name': 'Brigid',
+      'culture': 'Keltisch',
+      'domain': 'Heilung, Dichtung & Schmiedekunst',
+      'message':
+          'Hüte dein inneres Feuer, mit kleinen Schritten jeden Tag.',
+      'color': Color(0xFFFF8A65),
+    },
   ];
 
   void _drawCard() {
     setState(() {
-      _selectedDeity = (_deities..shuffle()).first;
+      _selectedDeity = _deities[math.Random().nextInt(_deities.length)];
     });
   }
 
