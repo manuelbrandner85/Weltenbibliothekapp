@@ -2,6 +2,8 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
+
 class UrsprungChatTab extends StatefulWidget {
   const UrsprungChatTab({super.key});
 
@@ -179,7 +181,7 @@ class _UrsprungChatTabState extends State<UrsprungChatTab> {
 
   Widget _buildMessages() {
     if (_loading) {
-      return Center(child: CircularProgressIndicator(color: _cyan));
+      return const WBLoading(world: WBWorld.ursprung);
     }
     if (_messages.isEmpty) {
       return Center(

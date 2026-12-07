@@ -732,7 +732,8 @@ LIMIT 60
       final body = jsonEncode({
         'system': system,
         'topic': topic,
-        if (cardContext != null && cardContext.isNotEmpty) 'context': cardContext,
+        if (cardContext != null && cardContext.isNotEmpty)
+          'context': cardContext,
         'messages': messages,
         'max_tokens': 800,
       });
@@ -769,7 +770,9 @@ LIMIT 60
           .timeout(const Duration(seconds: 35));
       if (resp.statusCode != 200) return const [];
       final data = jsonDecode(resp.body) as Map<String, dynamic>;
-      final raw = (data['paths'] as List?) ?? (data['connections'] as List?) ?? const [];
+      final raw = (data['paths'] as List?) ??
+          (data['connections'] as List?) ??
+          const [];
       return raw
           .whereType<Map>()
           .map((e) => RabbitPath.fromJson(Map<String, dynamic>.from(e)))

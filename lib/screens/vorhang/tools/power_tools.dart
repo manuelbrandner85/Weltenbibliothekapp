@@ -28,11 +28,12 @@ class LobbyRadarScreen extends StatelessWidget {
       surface: _kVoSurface,
       background: _kVoBg,
       endpoint: '/api/intel/lobby',
-      sourceText:
-          'Aktuelle Medienberichte zu Lobbyismus, Konzern-Einfluss und '
+      sourceText: 'Aktuelle Medienberichte zu Lobbyismus, Konzern-Einfluss und '
           'Politik-Verflechtungen weltweit (GDELT-Nachrichtenanalyse). '
           'Zeigt, wer versucht politische Entscheidungen zu beeinflussen.',
-      sources: const [OsintSource('GDELT Project', 'https://www.gdeltproject.org')],
+      sources: const [
+        OsintSource('GDELT Project', 'https://www.gdeltproject.org')
+      ],
       mapper: (e) => IntelRow(
         title: (e['title'] ?? '').toString(),
         subtitle: [
@@ -65,7 +66,9 @@ class LeaksSearchScreen extends StatelessWidget {
           'Aktuelle Medienberichte zu Leaks, Whistleblowern und enthuellten '
           'Dokumenten weltweit (GDELT-Nachrichtenanalyse). Zum Aktualisieren '
           'nach unten ziehen.',
-      sources: const [OsintSource('GDELT Project', 'https://www.gdeltproject.org')],
+      sources: const [
+        OsintSource('GDELT Project', 'https://www.gdeltproject.org')
+      ],
       mapper: (e) => IntelRow(
         title: (e['title'] ?? '').toString(),
         subtitle: [
@@ -90,68 +93,98 @@ class _Entry {
 }
 
 const List<_Entry> _powerNetworks = [
-  _Entry('Bilderberg-Konferenz', 'gegr. 1954',
+  _Entry(
+      'Bilderberg-Konferenz',
+      'gegr. 1954',
       'Jaehrliches informelles Treffen von rund 130 Personen aus Politik, '
-      'Wirtschaft, Hochfinanz und Medien. Tagungen unterliegen der Chatham-House-Regel '
-      '(keine Zitate, keine Beschluesse oeffentlich). Kritiker sehen darin eine '
-      'intransparente Einfluss-Plattform, Befuerworter ein offenes Diskussionsforum.'),
-  _Entry('Trilaterale Kommission', 'gegr. 1973',
+          'Wirtschaft, Hochfinanz und Medien. Tagungen unterliegen der Chatham-House-Regel '
+          '(keine Zitate, keine Beschluesse oeffentlich). Kritiker sehen darin eine '
+          'intransparente Einfluss-Plattform, Befuerworter ein offenes Diskussionsforum.'),
+  _Entry(
+      'Trilaterale Kommission',
+      'gegr. 1973',
       'Von David Rockefeller mitgegruendet. Verbindet Eliten aus Nordamerika, '
-      'Europa und Asien-Pazifik zur Foerderung enger Zusammenarbeit. '
-      'Rund 400 Mitglieder aus Wirtschaft, Politik und Wissenschaft.'),
-  _Entry('Council on Foreign Relations', 'gegr. 1921',
+          'Europa und Asien-Pazifik zur Foerderung enger Zusammenarbeit. '
+          'Rund 400 Mitglieder aus Wirtschaft, Politik und Wissenschaft.'),
+  _Entry(
+      'Council on Foreign Relations',
+      'gegr. 1921',
       'Einflussreicher US-Thinktank fuer Aussenpolitik mit Sitz in New York. '
-      'Gibt die Zeitschrift "Foreign Affairs" heraus. Mitglieder sind viele '
-      'fuehrende US-Diplomaten, Minister und Konzernchefs.'),
-  _Entry('World Economic Forum', 'gegr. 1971',
+          'Gibt die Zeitschrift "Foreign Affairs" heraus. Mitglieder sind viele '
+          'fuehrende US-Diplomaten, Minister und Konzernchefs.'),
+  _Entry(
+      'World Economic Forum',
+      'gegr. 1971',
       'Stiftung von Klaus Schwab, jaehrliches Treffen in Davos. Bringt '
-      'Staats- und Konzernfuehrung zusammen ("Public-Private-Partnership"). '
-      'Praegt Begriffe wie "Great Reset" und "Stakeholder-Kapitalismus".'),
-  _Entry('Chatham House (RIIA)', 'gegr. 1920',
+          'Staats- und Konzernfuehrung zusammen ("Public-Private-Partnership"). '
+          'Praegt Begriffe wie "Great Reset" und "Stakeholder-Kapitalismus".'),
+  _Entry(
+      'Chatham House (RIIA)',
+      'gegr. 1920',
       'Britisches Royal Institute of International Affairs. Namensgeber der '
-      '"Chatham-House-Regel" fuer vertrauliche Gespraeche. Eng mit dem '
-      'US-CFR verbunden.'),
-  _Entry('Atlantik-Bruecke', 'gegr. 1952',
+          '"Chatham-House-Regel" fuer vertrauliche Gespraeche. Eng mit dem '
+          'US-CFR verbunden.'),
+  _Entry(
+      'Atlantik-Bruecke',
+      'gegr. 1952',
       'Privater deutscher Verein zur Foerderung der deutsch-amerikanischen '
-      'Beziehungen. Vernetzt Politik, Wirtschaft und Medien transatlantisch.'),
-  _Entry('Bohemian Club / Grove', 'gegr. 1872',
+          'Beziehungen. Vernetzt Politik, Wirtschaft und Medien transatlantisch.'),
+  _Entry(
+      'Bohemian Club / Grove',
+      'gegr. 1872',
       'Exklusiver US-Maennerclub mit jaehrlichem Treffen im "Bohemian Grove" '
-      '(Kalifornien). Teilnehmer aus Politik, Wirtschaft und Kultur. '
-      'Bekannt fuer das ritualisierte "Cremation of Care".'),
+          '(Kalifornien). Teilnehmer aus Politik, Wirtschaft und Kultur. '
+          'Bekannt fuer das ritualisierte "Cremation of Care".'),
 ];
 
 const List<_Entry> _symbols = [
-  _Entry('Auge der Vorsehung', 'Allsehendes Auge',
+  _Entry(
+      'Auge der Vorsehung',
+      'Allsehendes Auge',
       'Dreieck mit Auge, umgeben von Strahlen. Urspruenglich christliches '
-      'Dreifaltigkeitssymbol (Gottes Allwissenheit). Spaeter in Freimaurerei '
-      'und auf der US-Dollarnote (Grosses Siegel) verwendet.'),
-  _Entry('Pyramide / Obelisk', 'Macht & Ewigkeit',
+          'Dreifaltigkeitssymbol (Gottes Allwissenheit). Spaeter in Freimaurerei '
+          'und auf der US-Dollarnote (Grosses Siegel) verwendet.'),
+  _Entry(
+      'Pyramide / Obelisk',
+      'Macht & Ewigkeit',
       'Altaegyptisches Symbol fuer Aufstieg, Hierarchie und Unsterblichkeit. '
-      'Die unvollendete Pyramide auf dem Dollar steht fuer ein "work in progress". '
-      'Obelisken (z.B. Washington Monument) als Macht-Marker im Stadtraum.'),
-  _Entry('Zirkel & Winkel', 'Freimaurerei',
+          'Die unvollendete Pyramide auf dem Dollar steht fuer ein "work in progress". '
+          'Obelisken (z.B. Washington Monument) als Macht-Marker im Stadtraum.'),
+  _Entry(
+      'Zirkel & Winkel',
+      'Freimaurerei',
       'Wichtigstes Symbol der Freimaurer: Winkel (Materie/Erde) und Zirkel '
-      '(Geist/Himmel), oft mit "G" (Geometrie/Gott). Steht fuer den moralischen '
-      'Selbstbau des Menschen.'),
-  _Entry('Eule', 'Weisheit & Geheimnis',
+          '(Geist/Himmel), oft mit "G" (Geometrie/Gott). Steht fuer den moralischen '
+          'Selbstbau des Menschen.'),
+  _Entry(
+      'Eule',
+      'Weisheit & Geheimnis',
       'Symbol der Weisheit (Athene/Minerva), aber auch des Verborgenen und der '
-      'Nacht. Im Bohemian Grove zentrale Figur (Moloch-Eule). Auf dem Dollar '
-      'als verstecktes Detail.'),
-  _Entry('Pentagramm', 'Fuenf Elemente',
+          'Nacht. Im Bohemian Grove zentrale Figur (Moloch-Eule). Auf dem Dollar '
+          'als verstecktes Detail.'),
+  _Entry(
+      'Pentagramm',
+      'Fuenf Elemente',
       'Fuenfzackiger Stern. Aufrecht: Schutz, die fuenf Elemente, der Mensch '
-      '(Leonardos vitruvianischer Mann). Umgekehrt: in manchen Stroemungen '
-      'als Inversion gedeutet.'),
-  _Entry('Doppeladler', 'Souveraenitaet',
+          '(Leonardos vitruvianischer Mann). Umgekehrt: in manchen Stroemungen '
+          'als Inversion gedeutet.'),
+  _Entry(
+      'Doppeladler',
+      'Souveraenitaet',
       'Zweikoepfiger Adler: Herrschaft ueber Ost und West. Wappen von '
-      'Byzanz, Habsburg, Russland - und Grad 33 des Schottischen Ritus '
-      'der Freimaurerei.'),
-  _Entry('Ouroboros', 'Ewiger Kreislauf',
+          'Byzanz, Habsburg, Russland - und Grad 33 des Schottischen Ritus '
+          'der Freimaurerei.'),
+  _Entry(
+      'Ouroboros',
+      'Ewiger Kreislauf',
       'Sich in den Schwanz beissende Schlange. Symbol fuer Unendlichkeit, '
-      'zyklische Erneuerung und Einheit von Anfang und Ende. Alchemistisch '
-      'fuer die Einheit der Materie.'),
-  _Entry('Hexagramm', 'Wie oben so unten',
+          'zyklische Erneuerung und Einheit von Anfang und Ende. Alchemistisch '
+          'fuer die Einheit der Materie.'),
+  _Entry(
+      'Hexagramm',
+      'Wie oben so unten',
       'Sechszackiger Stern aus zwei Dreiecken (Feuer/Wasser, Himmel/Erde). '
-      'Hermetisches Prinzip der Entsprechung; im Judentum Davidstern.'),
+          'Hermetisches Prinzip der Entsprechung; im Judentum Davidstern.'),
 ];
 
 /// Macht-Netzwerke — kuratierte Wissens-Datenbank einflussreicher Netzwerke.
@@ -251,7 +284,8 @@ class _CuratedListScreen extends StatelessWidget {
           subtitle: Padding(
             padding: const EdgeInsets.only(top: 2),
             child: Text(e.tag,
-                style: TextStyle(color: _kGold.withValues(alpha: 0.8), fontSize: 12)),
+                style: TextStyle(
+                    color: _kGold.withValues(alpha: 0.8), fontSize: 12)),
           ),
           children: [
             Align(

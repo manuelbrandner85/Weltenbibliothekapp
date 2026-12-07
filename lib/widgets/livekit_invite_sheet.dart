@@ -14,6 +14,8 @@ import 'package:share_plus/share_plus.dart';
 
 import '../services/livestream_invite_service.dart';
 
+import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
+
 /// Shows the invite bottom sheet for [roomName] in [world].
 ///
 /// [fromName] is the inviter's display name, [excludeUserId] is omitted from
@@ -264,13 +266,10 @@ class _InviteSheetState extends State<_InviteSheet> {
                   child: FutureBuilder<List<InviteUser>>(
                     future: _usersFuture,
                     builder: (context, snapshot) {
-                      if (snapshot.connectionState ==
-                          ConnectionState.waiting) {
+                      if (snapshot.connectionState == ConnectionState.waiting) {
                         return Padding(
                           padding: const EdgeInsets.symmetric(vertical: 32),
-                          child: Center(
-                            child: CircularProgressIndicator(color: accent),
-                          ),
+                          child: const WBLoading(),
                         );
                       }
                       final users = snapshot.data ?? const <InviteUser>[];
@@ -310,8 +309,7 @@ class _InviteSheetState extends State<_InviteSheet> {
                             },
                             activeColor: accent,
                             checkColor: Colors.black,
-                            controlAffinity:
-                                ListTileControlAffinity.trailing,
+                            controlAffinity: ListTileControlAffinity.trailing,
                             secondary: _Avatar(user: u, accent: accent),
                             title: Row(
                               children: [

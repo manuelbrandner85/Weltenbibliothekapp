@@ -19,6 +19,8 @@ import '../../widgets/cinematic/wb_ambient_particles.dart';
 import '../../widgets/cinematic/wb_glass_app_bar.dart';
 import '../../widgets/cinematic/wb_vignette.dart';
 
+import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
+
 class SynchronizitaetenLoggerScreen extends StatefulWidget {
   const SynchronizitaetenLoggerScreen({super.key});
   @override
@@ -171,9 +173,7 @@ class _SynchronizitaetenLoggerScreenState
   @override
   Widget build(BuildContext context) {
     if (_loading) {
-      return Scaffold(
-          backgroundColor: _bg(context),
-          body: Center(child: CircularProgressIndicator(color: _primary)));
+      return Scaffold(backgroundColor: _bg(context), body: const WBLoading());
     }
     return Scaffold(
       backgroundColor: _bg(context),

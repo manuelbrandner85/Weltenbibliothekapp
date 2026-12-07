@@ -5,6 +5,7 @@ import 'dart:io' if (dart.library.html) '../stubs/dart_io_stub.dart';
 import 'glassmorphism_card.dart';
 import 'premium_icons.dart';
 import 'wb_cached_image.dart';
+import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
 import '../services/media_services.dart'; // Real Tenor API
 
 /// 🎬 VIDEO PREVIEW WIDGET - Video-Vorschau mit Thumbnail
@@ -267,7 +268,7 @@ class _GifPickerWidgetState extends State<GifPickerWidget> {
           // GIF Grid
           Expanded(
             child: _isLoading
-                ? const Center(child: CircularProgressIndicator())
+                ? const WBLoading()
                 : GridView.builder(
                     gridDelegate:
                         const SliverGridDelegateWithFixedCrossAxisCount(

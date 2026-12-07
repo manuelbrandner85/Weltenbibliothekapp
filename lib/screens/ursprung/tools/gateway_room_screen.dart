@@ -3,6 +3,8 @@ import 'package:flutter/material.dart';
 import 'package:audioplayers/audioplayers.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
+
 /// Gateway-Kammer -- CIA Hemi-Sync Meditation Trainer
 ///
 /// User waehlt Focus Level (10/12/15/21) und Dauer (15/30/45 min).
@@ -650,7 +652,7 @@ class _GatewayHistoryScreenState extends State<_GatewayHistoryScreen> {
         ),
       ),
       body: _loading
-          ? const Center(child: CircularProgressIndicator(color: _cyan))
+          ? const WBLoading(world: WBWorld.ursprung)
           : _error != null
               ? Center(
                   child: Padding(

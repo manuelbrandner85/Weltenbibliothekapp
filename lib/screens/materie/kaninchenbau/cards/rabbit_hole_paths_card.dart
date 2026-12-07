@@ -106,7 +106,8 @@ class _PathTile extends StatelessWidget {
   final RabbitPath path;
   final IconData icon;
   final VoidCallback onTap;
-  const _PathTile({required this.path, required this.icon, required this.onTap});
+  const _PathTile(
+      {required this.path, required this.icon, required this.onTap});
 
   @override
   Widget build(BuildContext context) {

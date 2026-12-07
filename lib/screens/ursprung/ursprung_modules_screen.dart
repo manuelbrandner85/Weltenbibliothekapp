@@ -12,10 +12,11 @@ import '../../services/new_unlock_tracker.dart';
 import '../../services/storage_service.dart';
 import '../../services/unified_profile_service.dart';
 import '../../services/ursprung_service.dart';
-import '../../theme/wb_cinematic_tokens.dart';
 import '../../widgets/cinematic/wb_glass_app_bar.dart';
 import '../../widgets/responsive_web_container.dart';
 import 'ursprung_lesson_screen.dart';
+
+import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
 
 /// 🌀 URSPRUNG Modules Screen
 ///
@@ -238,12 +239,7 @@ class _UrsprungModulesScreenState extends State<UrsprungModulesScreen> {
       ),
       body: SafeArea(
         child: _loading
-            ? const Center(
-                child: CircularProgressIndicator(
-                  color: _gold,
-                  strokeWidth: 2,
-                ),
-              )
+            ? const WBLoading(world: WBWorld.ursprung)
             : _error != null
                 ? _buildError()
                 : _buildContent(),

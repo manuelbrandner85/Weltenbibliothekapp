@@ -153,7 +153,9 @@ class _WebLoginScreenState extends State<WebLoginScreen>
         Map<String, dynamic> data = const {};
         try {
           data = jsonDecode(res.body) as Map<String, dynamic>;
-        } catch (e) { if (kDebugMode) debugPrint('web_login_screen: silent catch -> $e'); }
+        } catch (e) {
+          if (kDebugMode) debugPrint('web_login_screen: silent catch -> $e');
+        }
         if (res.statusCode != 200 || data['success'] != true) {
           final msg = (data['error'] as String?) ?? 'Falsches Passwort.';
           setState(() {
@@ -211,7 +213,9 @@ class _WebLoginScreenState extends State<WebLoginScreen>
               .from('web_access_requests')
               .update({'last_login_at': DateTime.now().toIso8601String()}).eq(
                   'display_name', name);
-        } catch (e) { if (kDebugMode) debugPrint('web_login_screen: silent catch -> $e'); }
+        } catch (e) {
+          if (kDebugMode) debugPrint('web_login_screen: silent catch -> $e');
+        }
 
         if (!mounted) return;
 

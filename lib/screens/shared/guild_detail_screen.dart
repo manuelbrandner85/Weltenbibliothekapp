@@ -3,6 +3,7 @@ import 'package:flutter/foundation.dart' show kDebugMode, debugPrint;
 import 'package:supabase_flutter/supabase_flutter.dart';
 import './guild_challenge_screen.dart';
 
+import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
 // ═══════════════════════════════════════════════════════════════════════════
 // 🛡️ GUILD DETAIL SCREEN — Vollständige Gilde-Detailansicht (AUFGABE 8C)
 // Tabs: Mitglieder | Challenges
@@ -561,9 +562,7 @@ class _GuildDetailScreenState extends State<GuildDetailScreen>
         appBar: AppBar(
             backgroundColor: _bg,
             iconTheme: const IconThemeData(color: Colors.white)),
-        body: Center(
-          child: CircularProgressIndicator(color: _accentColor),
-        ),
+        body: const WBLoading(),
       );
     }
 
@@ -886,7 +885,7 @@ class _GuildDetailScreenState extends State<GuildDetailScreen>
   // ── Mitglieder-Tab ─────────────────────────────────────────────────────────
   Widget _buildMembersTab(Color accentColor) {
     if (_loadingMembers) {
-      return Center(child: CircularProgressIndicator(color: accentColor));
+      return const WBLoading();
     }
     if (_members.isEmpty) {
       return const Center(
@@ -1020,7 +1019,7 @@ class _GuildDetailScreenState extends State<GuildDetailScreen>
   // ── Challenges-Tab ──────────────────────────────────────────────────────────
   Widget _buildChallengesTab(Color accentColor) {
     if (_loadingChallenges) {
-      return Center(child: CircularProgressIndicator(color: accentColor));
+      return const WBLoading();
     }
     if (_challenges.isEmpty) {
       return Center(
@@ -1082,7 +1081,9 @@ class _GuildDetailScreenState extends State<GuildDetailScreen>
         isActive =
             DateTime.parse(challenge['end_date'].toString()).isAfter(now);
       }
-    } catch (e) { if (kDebugMode) debugPrint('guild_detail_screen: silent catch -> $e'); }
+    } catch (e) {
+      if (kDebugMode) debugPrint('guild_detail_screen: silent catch -> $e');
+    }
 
     return GestureDetector(
       onTap: () {
@@ -1311,7 +1312,9 @@ class _GuildDetailScreenState extends State<GuildDetailScreen>
       if (hex.length == 8) {
         return Color(int.parse(hex, radix: 16));
       }
-    } catch (e) { if (kDebugMode) debugPrint('guild_detail_screen: silent catch -> $e'); }
+    } catch (e) {
+      if (kDebugMode) debugPrint('guild_detail_screen: silent catch -> $e');
+    }
     return fallback;
   }
 }

@@ -12,6 +12,8 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../../config/api_config.dart';
 
+import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
+
 class DreamPatternAnalysisScreen extends StatefulWidget {
   const DreamPatternAnalysisScreen({super.key});
 
@@ -216,7 +218,7 @@ class _DreamPatternAnalysisScreenState
         ]),
       ),
       body: _loading
-          ? const Center(child: CircularProgressIndicator(color: _accentLight))
+          ? const WBLoading(world: WBWorld.energie)
           : _error != null
               ? Center(
                   child: Text(_error!,

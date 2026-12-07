@@ -128,7 +128,7 @@ class _UserDetailSheetState extends State<_UserDetailSheet> {
           // Body
           Expanded(
             child: _loading
-                ? Center(child: CircularProgressIndicator(color: widget.accent))
+                ? const WBLoading()
                 : _error != null
                     ? Center(
                         child: Column(

@@ -444,7 +444,7 @@ class _BiorhythmChartScreenState extends State<BiorhythmChartScreen>
                                     margin: EdgeInsets.only(
                                       left: v > 0
                                           ? MediaQuery.of(context).size.width *
-                                                0.3
+                                              0.3
                                           : 0,
                                     ),
                                   ),

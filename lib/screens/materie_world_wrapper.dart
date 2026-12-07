@@ -4,9 +4,10 @@ import 'package:flutter/foundation.dart' show kDebugMode, debugPrint;
 import '../core/auth/admin_resolver.dart';
 import 'materie_world_screen.dart';
 import '../services/achievement_service.dart';
-import '../theme/wb_cinematic_tokens.dart';
 import '../widgets/cinematic/wb_glass_app_bar.dart';
 import '../widgets/cinematic/wb_adaptive_backdrop.dart';
+
+import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
 
 /// Materie-Welt-Wrapper
 /// Admin-Check direkt über Supabase profiles.role (nicht OpenClaw).
@@ -68,11 +69,7 @@ class _MaterieWorldWrapperState extends State<MaterieWorldWrapper> {
         body: WbAdaptiveBackdrop(
           fallbackImage: 'assets/images/world_materie.webp',
           overlayColor: Colors.black.withValues(alpha: 0.35),
-          child: const Center(
-            child: CircularProgressIndicator(
-              valueColor: AlwaysStoppedAnimation<Color>(Colors.blue),
-            ),
-          ),
+          child: const WBLoading(world: WBWorld.materie),
         ),
       );
     }

@@ -14,13 +14,13 @@ import 'package:flutter/material.dart';
 ///   ));
 class VorhangPageRoute<T> extends PageRouteBuilder<T> {
   VorhangPageRoute({required WidgetBuilder builder})
-    : super(
-        transitionDuration: const Duration(milliseconds: 350),
-        reverseTransitionDuration: const Duration(milliseconds: 280),
-        pageBuilder: (context, animation, secondaryAnimation) =>
-            builder(context),
-        transitionsBuilder: _buildTransition,
-      );
+      : super(
+          transitionDuration: const Duration(milliseconds: 350),
+          reverseTransitionDuration: const Duration(milliseconds: 280),
+          pageBuilder: (context, animation, secondaryAnimation) =>
+              builder(context),
+          transitionsBuilder: _buildTransition,
+        );
 
   static Widget _buildTransition(
     BuildContext context,

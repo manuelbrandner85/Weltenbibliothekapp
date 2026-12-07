@@ -13,11 +13,11 @@ import '../../services/cloudflare_api_service.dart';
 import '../../services/storage_service.dart';
 import '../../services/supabase_service.dart';
 import '../../services/user_service.dart';
-import '../../theme/wb_cinematic_tokens.dart';
 import '../../widgets/cinematic/wb_glass_app_bar.dart';
 import '../../widgets/live_room_banner.dart';
 import '../shared/livekit_group_call_screen.dart';
 
+import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
 // ---------------------------------------------------------------------------
 // Constants
 // ---------------------------------------------------------------------------
@@ -36,8 +36,7 @@ class UrsprungLiveChatScreen extends StatefulWidget {
   const UrsprungLiveChatScreen({super.key, this.initialRoom});
 
   @override
-  State<UrsprungLiveChatScreen> createState() =>
-      _UrsprungLiveChatScreenState();
+  State<UrsprungLiveChatScreen> createState() => _UrsprungLiveChatScreenState();
 }
 
 class _UrsprungLiveChatScreenState extends State<UrsprungLiveChatScreen> {
@@ -59,8 +58,7 @@ class _UrsprungLiveChatScreenState extends State<UrsprungLiveChatScreen> {
   final Map<String, Map<String, dynamic>> _rooms = {
     'natur': {
       'name': '🌿 Natur & Naturgeister',
-      'description':
-          'Naturkraefte, Geister der Natur und Leben auf der Erde',
+      'description': 'Naturkraefte, Geister der Natur und Leben auf der Erde',
       'icon': '🌿',
     },
     'kosmos': {
@@ -83,8 +81,7 @@ class _UrsprungLiveChatScreenState extends State<UrsprungLiveChatScreen> {
     },
     'tiergeister': {
       'name': '🦅 Tiergeister & Animismus',
-      'description':
-          'Tier-Totem, animistische Weltsicht und Naturverbindung',
+      'description': 'Tier-Totem, animistische Weltsicht und Naturverbindung',
       'icon': '🦅',
     },
   };
@@ -189,8 +186,8 @@ class _UrsprungLiveChatScreenState extends State<UrsprungLiveChatScreen> {
       },
       onDelete: (messageId) {
         if (!mounted) return;
-        setState(
-            () => _messages.removeWhere((m) => m['id']?.toString() == messageId));
+        setState(() =>
+            _messages.removeWhere((m) => m['id']?.toString() == messageId));
       },
       onSubscribed: () {
         _realtimeRetryCount = 0;
@@ -438,8 +435,7 @@ class _UrsprungLiveChatScreenState extends State<UrsprungLiveChatScreen> {
             child: AnimatedContainer(
               duration: const Duration(milliseconds: 200),
               margin: const EdgeInsets.only(right: 8),
-              padding:
-                  const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
               decoration: BoxDecoration(
                 color: isSelected
                     ? _kAccent.withValues(alpha: 0.2)
@@ -501,9 +497,7 @@ class _UrsprungLiveChatScreenState extends State<UrsprungLiveChatScreen> {
 
   Widget _buildMessageList() {
     if (_isLoading) {
-      return const Center(
-        child: CircularProgressIndicator(color: _kAccent),
-      );
+      return const WBLoading(world: WBWorld.ursprung);
     }
 
     if (_errorMessage != null) {
@@ -610,14 +604,10 @@ class _UrsprungLiveChatScreenState extends State<UrsprungLiveChatScreen> {
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
         decoration: BoxDecoration(
-          color: filled
-              ? _kAccent.withValues(alpha: 0.85)
-              : Colors.transparent,
+          color: filled ? _kAccent.withValues(alpha: 0.85) : Colors.transparent,
           borderRadius: BorderRadius.circular(24),
           border: Border.all(
-            color: filled
-                ? _kAccent
-                : _kAccent.withValues(alpha: 0.5),
+            color: filled ? _kAccent : _kAccent.withValues(alpha: 0.5),
           ),
         ),
         child: Row(
@@ -666,9 +656,8 @@ class _UrsprungLiveChatScreenState extends State<UrsprungLiveChatScreen> {
       margin: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
-        color: isOwn
-            ? _kAccent.withValues(alpha: 0.15)
-            : const Color(0xFF0A0F1E),
+        color:
+            isOwn ? _kAccent.withValues(alpha: 0.15) : const Color(0xFF0A0F1E),
         borderRadius: BorderRadius.circular(12),
         border: Border.all(
           color: isOwn
@@ -685,8 +674,7 @@ class _UrsprungLiveChatScreenState extends State<UrsprungLiveChatScreen> {
                 isOwn ? MainAxisAlignment.end : MainAxisAlignment.start,
             children: [
               if (!isOwn) ...[
-                Text(avatarEmoji,
-                    style: const TextStyle(fontSize: 14)),
+                Text(avatarEmoji, style: const TextStyle(fontSize: 14)),
                 const SizedBox(width: 6),
               ],
               Flexible(

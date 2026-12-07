@@ -78,9 +78,8 @@ class _WbCollapsibleSectionState extends State<WbCollapsibleSection> {
           firstChild: const SizedBox(width: double.infinity, height: 0),
           secondChild: Padding(
             padding: const EdgeInsets.only(top: 12),
-            child: _open
-                ? widget.bodyBuilder(context)
-                : const SizedBox.shrink(),
+            child:
+                _open ? widget.bodyBuilder(context) : const SizedBox.shrink(),
           ),
           crossFadeState:
               _open ? CrossFadeState.showSecond : CrossFadeState.showFirst,

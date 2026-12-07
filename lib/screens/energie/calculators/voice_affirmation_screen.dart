@@ -16,6 +16,8 @@ import 'package:path_provider/path_provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:permission_handler/permission_handler.dart';
 
+import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
+
 class VoiceAffirmationScreen extends StatefulWidget {
   const VoiceAffirmationScreen({super.key});
 
@@ -246,7 +248,7 @@ class _VoiceAffirmationScreenState extends State<VoiceAffirmationScreen> {
       ),
       body: SafeArea(
         child: _loading
-            ? const Center(child: CircularProgressIndicator(color: _accent))
+            ? const WBLoading(world: WBWorld.energie)
             : Column(
                 children: [
                   Expanded(

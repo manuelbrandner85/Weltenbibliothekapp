@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
+
 /// In-App Video Player Widget
 ///
 /// Zeigt YouTube/Rumble Videos direkt in der App (Web: embedded player)
@@ -74,7 +76,7 @@ class _InAppVideoPlayerState extends State<InAppVideoPlayer> {
   @override
   Widget build(BuildContext context) {
     if (_isLoading) {
-      return const Center(child: CircularProgressIndicator());
+      return const WBLoading();
     }
 
     return Container(

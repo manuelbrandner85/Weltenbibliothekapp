@@ -1,0 +1,12 @@
+// Barrel export for the Weltenbibliothek design system.
+// One import gives a screen the tokens, semantic colors, haptics and all
+// shared components.
+
+export '../../theme/wb_cinematic_tokens.dart';
+export '../../theme/wb_theme_polish.dart';
+export '../animations/wb_tap_scale.dart';
+export '../cinematic/wb_glass_card.dart';
+export '../cinematic/wb_glow_button.dart';
+export '../wb_empty_state.dart';
+export '../wb_skeleton.dart';
+export 'wb_kit.dart';

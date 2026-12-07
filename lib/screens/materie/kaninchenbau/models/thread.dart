@@ -1059,7 +1059,8 @@ class CorpWatchArticle {
 /// A1: KI-generierter Kaninchenbau-Pfad (weiterfuehrende Verbindung).
 class RabbitPath {
   final String label;
-  final String type; // person|organisation|ereignis|ort|konzept|geldfluss|dokument
+  final String
+      type; // person|organisation|ereignis|ort|konzept|geldfluss|dokument
   final String hook; // 1 Satz warum interessant
   final String query; // Suchbegriff zum Weitergraben
   const RabbitPath({

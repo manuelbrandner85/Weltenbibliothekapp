@@ -4,8 +4,9 @@ import 'package:url_launcher/url_launcher.dart';
 import '../../services/group_tools_service.dart';
 import '../../services/user_service.dart';
 import '../../services/free_api_service.dart';
-import '../../theme/wb_cinematic_tokens.dart';
 import '../../widgets/cinematic/wb_glass_app_bar.dart';
+
+import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
 
 /// 🌿 Natürliche Heilmethoden + PubMed Forschung (Energie-Welt)
 class AlternativeHealingScreen extends StatefulWidget {
@@ -190,8 +191,7 @@ class _AlternativeHealingScreenState extends State<AlternativeHealingScreen>
 
   Widget _buildCommunityTab() {
     if (_loading) {
-      return const Center(
-          child: CircularProgressIndicator(color: Color(0xFF7C4DFF)));
+      return const WBLoading(world: WBWorld.energie);
     }
     if (_items.isEmpty) {
       return Center(

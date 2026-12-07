@@ -119,8 +119,7 @@ class _AccountRequestsSheetState extends State<_AccountRequestsSheet> {
             const SizedBox(height: 8),
             Expanded(
               child: _loading
-                  ? Center(
-                      child: CircularProgressIndicator(color: widget.accent))
+                  ? const WBLoading()
                   : _tab == 0
                       ? _buildRequests(scroll)
                       : _buildBlacklist(scroll),

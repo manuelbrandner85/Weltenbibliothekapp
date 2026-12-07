@@ -3,6 +3,8 @@ import '../models/community_post.dart';
 import '../services/community_service.dart';
 import '../services/user_service.dart';
 
+import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
+
 /// 💬 ECHTES Kommentar-Dialog mit Backend-Integration
 class CommentsDialog extends StatefulWidget {
   final CommunityPost post;
@@ -134,7 +136,7 @@ class _CommentsDialogState extends State<CommentsDialog> {
             // Comments List
             Expanded(
               child: _isLoading
-                  ? const Center(child: CircularProgressIndicator())
+                  ? const WBLoading()
                   : _error != null
                       ? Center(
                           child: Column(

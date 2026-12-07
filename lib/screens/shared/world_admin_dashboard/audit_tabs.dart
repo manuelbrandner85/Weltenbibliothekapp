@@ -839,7 +839,7 @@ class _ReportsInboxTabState extends State<_ReportsInboxTab> {
 
       Expanded(
         child: _loading
-            ? Center(child: CircularProgressIndicator(color: widget.accent))
+            ? const WBLoading()
             : _error != null
                 ? Center(
                     child: Padding(
@@ -1499,7 +1499,7 @@ class _AuditLogTabState extends State<_AuditLogTab> {
         const SizedBox(height: 6),
         Expanded(
           child: _loading
-              ? const Center(child: CircularProgressIndicator())
+              ? const WBLoading()
               : _filtered.isEmpty
                   ? const Center(
                       child: Text('Keine Einträge',

@@ -7,6 +7,8 @@ import '../../services/group_tools_service.dart';
 import '../../services/user_service.dart';
 import '../../services/free_api_service.dart';
 
+import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
+
 /// GEOPOLITIK-KARTIERUNG SCREEN
 /// Interaktive Weltkarte + GDELT Weltpolitik + USGS Erdbeben + Community
 class GeopolitikMapScreen extends StatefulWidget {
@@ -1187,7 +1189,7 @@ class _GeopolitikMapScreenState extends State<GeopolitikMapScreen>
 
   Widget _buildCommunityTab() {
     if (_loadingOwn) {
-      return const Center(child: CircularProgressIndicator(color: _accentRed));
+      return const WBLoading(world: WBWorld.materie);
     }
     if (_ownEvents.isEmpty) {
       return Center(

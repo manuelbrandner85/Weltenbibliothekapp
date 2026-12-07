@@ -17,6 +17,8 @@ import '../../../services/storage_service.dart';
 import '../../../widgets/profile_required_widget.dart';
 import '../../ursprung/mentor_session_screen.dart';
 
+import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
+
 class SpiritProfileScreen extends StatefulWidget {
   const SpiritProfileScreen({super.key});
 
@@ -134,9 +136,7 @@ class _SpiritProfileScreenState extends State<SpiritProfileScreen> {
           ),
         ),
         body: _loading
-            ? const Center(
-                child: CircularProgressIndicator(color: _purple),
-              )
+            ? const WBLoading(world: WBWorld.energie)
             : _profile == null
                 ? ProfileRequiredWidget(
                     worldType: 'energie',

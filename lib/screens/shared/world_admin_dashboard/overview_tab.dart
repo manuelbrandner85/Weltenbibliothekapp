@@ -60,7 +60,9 @@ class _OverviewTabState extends State<_OverviewTab> {
   void dispose() {
     try {
       _channel?.unsubscribe();
-    } catch (e) { if (kDebugMode) debugPrint('overview_tab: silent catch -> $e'); }
+    } catch (e) {
+      if (kDebugMode) debugPrint('overview_tab: silent catch -> $e');
+    }
     super.dispose();
   }
 
@@ -116,7 +118,7 @@ class _OverviewTabState extends State<_OverviewTab> {
   @override
   Widget build(BuildContext context) {
     if (_loading) {
-      return Center(child: CircularProgressIndicator(color: widget.accent));
+      return const WBLoading();
     }
 
     return RefreshIndicator(
@@ -562,7 +564,8 @@ class _RoleGuideCardState extends State<_RoleGuideCard> {
               padding: const EdgeInsets.fromLTRB(14, 6, 14, 14),
               child: Column(
                 children: _roles
-                    .map((r) => _buildRoleRow(r, _isCurrent(r['key'] as String)))
+                    .map(
+                        (r) => _buildRoleRow(r, _isCurrent(r['key'] as String)))
                     .toList(),
               ),
             ),
@@ -602,8 +605,7 @@ class _RoleGuideCardState extends State<_RoleGuideCard> {
             if (isCurrent) ...[
               const SizedBox(width: 8),
               Container(
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
+                padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
                 decoration: BoxDecoration(
                   color: widget.accent.withValues(alpha: 0.25),
                   borderRadius: BorderRadius.circular(6),
@@ -623,31 +625,37 @@ class _RoleGuideCardState extends State<_RoleGuideCard> {
           const SizedBox(height: 8),
           ...can.map((c) => Padding(
                 padding: const EdgeInsets.only(bottom: 3),
-                child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                  const Icon(Icons.check_rounded,
-                      color: Color(0xFF43A047), size: 13),
-                  const SizedBox(width: 6),
-                  Expanded(
-                    child: Text(c,
-                        style: const TextStyle(
-                            color: Colors.white70, fontSize: 11.5, height: 1.3)),
-                  ),
-                ]),
+                child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      const Icon(Icons.check_rounded,
+                          color: Color(0xFF43A047), size: 13),
+                      const SizedBox(width: 6),
+                      Expanded(
+                        child: Text(c,
+                            style: const TextStyle(
+                                color: Colors.white70,
+                                fontSize: 11.5,
+                                height: 1.3)),
+                      ),
+                    ]),
               )),
           ...cannot.map((c) => Padding(
                 padding: const EdgeInsets.only(bottom: 3),
-                child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                  Icon(Icons.close_rounded,
-                      color: Colors.red.withValues(alpha: 0.7), size: 13),
-                  const SizedBox(width: 6),
-                  Expanded(
-                    child: Text(c,
-                        style: TextStyle(
-                            color: Colors.white.withValues(alpha: 0.4),
-                            fontSize: 11.5,
-                            height: 1.3)),
-                  ),
-                ]),
+                child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Icon(Icons.close_rounded,
+                          color: Colors.red.withValues(alpha: 0.7), size: 13),
+                      const SizedBox(width: 6),
+                      Expanded(
+                        child: Text(c,
+                            style: TextStyle(
+                                color: Colors.white.withValues(alpha: 0.4),
+                                fontSize: 11.5,
+                                height: 1.3)),
+                      ),
+                    ]),
               )),
         ],
       ),

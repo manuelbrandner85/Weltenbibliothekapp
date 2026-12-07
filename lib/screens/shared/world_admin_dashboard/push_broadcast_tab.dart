@@ -664,7 +664,7 @@ class _PushBroadcastTabState extends State<_PushBroadcastTab> {
           ]),
           const SizedBox(height: 8),
           if (_loadingHistory)
-            const Center(child: CircularProgressIndicator())
+            const WBLoading()
           else if (_history.isEmpty)
             const Center(
               child: Padding(

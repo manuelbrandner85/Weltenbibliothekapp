@@ -2,10 +2,10 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import 'package:url_launcher/url_launcher.dart';
-import '../../../theme/wb_cinematic_tokens.dart';
 import '../../../widgets/cinematic/wb_glass_app_bar.dart';
 import '../../../widgets/materie/osint_source_banner.dart';
 
+import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
 // ─────────────────────────────────────────────────────────────────────────────
 // R-X3 — Prognose-Maerkte
 // Was wettet die Crowd auf geopolitische Ereignisse? Live-Wahrscheinlichkeiten
@@ -163,7 +163,7 @@ class _PredictionMarketsScreenState extends State<PredictionMarketsScreen> {
           if (_loading)
             const Padding(
               padding: EdgeInsets.symmetric(vertical: 48),
-              child: Center(child: CircularProgressIndicator(color: _kAccent)),
+              child: WBLoading(world: WBWorld.materie),
             )
           else if (_error != null)
             _card(Row(children: [

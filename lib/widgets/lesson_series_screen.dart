@@ -7,6 +7,8 @@
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
+
 class LessonSeriesEntry {
   final String code;
   final String symbol;
@@ -122,9 +124,7 @@ class _LessonSeriesScreenState extends State<LessonSeriesScreen> {
         ),
       ),
       body: _loading
-          ? Center(
-              child: CircularProgressIndicator(color: widget.accent),
-            )
+          ? const WBLoading()
           : Column(
               children: [
                 _buildHeader(progress),

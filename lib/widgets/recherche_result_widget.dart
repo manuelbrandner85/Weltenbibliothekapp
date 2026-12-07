@@ -150,8 +150,8 @@ class RechercheResultTile extends StatelessWidget {
                 hasSummary
                     ? entry.summary!
                     : (entry.resultCount > 0
-                          ? '${entry.resultCount} Treffer gefunden'
-                          : 'Keine Treffer gespeichert'),
+                        ? '${entry.resultCount} Treffer gefunden'
+                        : 'Keine Treffer gespeichert'),
                 style: TextStyle(
                   color: Colors.white.withValues(alpha: 0.55),
                   fontSize: 11,

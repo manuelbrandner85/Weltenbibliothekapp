@@ -14,6 +14,8 @@ import '../../../services/learning_module_service.dart';
 import '../../../widgets/learning_module_card.dart';
 import '../../../widgets/lesson_series_screen.dart';
 
+import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
+
 class LernreihenIndexScreen extends StatefulWidget {
   const LernreihenIndexScreen({super.key});
 
@@ -81,7 +83,7 @@ class _LernreihenIndexScreenState extends State<LernreihenIndexScreen> {
         ),
       ),
       body: _loading
-          ? const Center(child: CircularProgressIndicator())
+          ? const WBLoading(world: WBWorld.energie)
           : LayoutBuilder(
               builder: (context, constraints) {
                 // Responsive: one card per ~440px of width, capped at 3 columns.

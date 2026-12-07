@@ -12,8 +12,9 @@ import '../../../data/crystal_library.dart';
 import '../../../widgets/cinematic/wb_ambient_particles.dart';
 import '../../../widgets/cinematic/wb_glass_app_bar.dart';
 import '../../../widgets/cinematic/wb_vignette.dart';
-import '../../../theme/wb_cinematic_tokens.dart';
 import 'crystal_ritual_screen.dart';
+
+import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
 
 class MyCrystalsScreen extends StatefulWidget {
   const MyCrystalsScreen({super.key});
@@ -95,7 +96,7 @@ class _MyCrystalsScreenState extends State<MyCrystalsScreen> {
           const WBVignette(),
           SafeArea(
             child: _loading
-                ? const Center(child: CircularProgressIndicator())
+                ? const WBLoading(world: WBWorld.energie)
                 : _mine.isEmpty
                     ? _empty()
                     : ListView(

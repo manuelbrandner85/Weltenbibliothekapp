@@ -2,9 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter/foundation.dart';
 import '../../services/cloudflare_api_service.dart';
 import '../../core/storage/unified_storage_service.dart';
-import '../../theme/wb_cinematic_tokens.dart';
 import '../../widgets/cinematic/wb_glass_app_bar.dart';
 import '../../widgets/wb_empty_state.dart';
+
+import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
 
 /// 👤 Enhanced User Profile Screen
 /// Features:
@@ -127,7 +128,7 @@ class _EnhancedProfileScreenState extends State<EnhancedProfileScreen>
           world: WBWorld.neutral,
           title: 'Profil',
         ),
-        body: const Center(child: CircularProgressIndicator()),
+        body: const WBLoading(),
       );
     }
 

@@ -79,7 +79,9 @@ class LiveCaptionService {
         text: text,
         timestamp: DateTime.now(),
       ));
-    } catch (e) { if (kDebugMode) debugPrint('live_caption_service: silent catch -> $e'); }
+    } catch (e) {
+      if (kDebugMode) debugPrint('live_caption_service: silent catch -> $e');
+    }
   }
 
   /// Untertitel ein-/ausschalten.

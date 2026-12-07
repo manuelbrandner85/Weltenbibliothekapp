@@ -841,8 +841,8 @@ class _KaninchenbauScreenState extends State<KaninchenbauScreen> {
         return PopupMenuButton<CinematicQuality>(
           tooltip: 'Cinema-Effekte',
           color: const Color(0xFF14141F),
-          shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(12)),
+          shape:
+              RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
           initialValue: q,
           onSelected: (val) => KbCinemaSettings.instance.set(val),
           itemBuilder: (_) => [
@@ -860,8 +860,8 @@ class _KaninchenbauScreenState extends State<KaninchenbauScreen> {
                   ),
                   const SizedBox(width: 10),
                   Text(opt.label,
-                      style: const TextStyle(
-                          color: Colors.white, fontSize: 13)),
+                      style:
+                          const TextStyle(color: Colors.white, fontSize: 13)),
                 ]),
               ),
           ],
@@ -870,8 +870,8 @@ class _KaninchenbauScreenState extends State<KaninchenbauScreen> {
             decoration: BoxDecoration(
               color: Colors.black.withValues(alpha: 0.45),
               borderRadius: BorderRadius.circular(20),
-              border: Border.all(
-                  color: KbDesign.neonRed.withValues(alpha: 0.3)),
+              border:
+                  Border.all(color: KbDesign.neonRed.withValues(alpha: 0.3)),
             ),
             child: Row(mainAxisSize: MainAxisSize.min, children: [
               Icon(
@@ -885,8 +885,7 @@ class _KaninchenbauScreenState extends State<KaninchenbauScreen> {
               ),
               const SizedBox(width: 5),
               Text(q.label,
-                  style: const TextStyle(
-                      color: Colors.white70, fontSize: 11)),
+                  style: const TextStyle(color: Colors.white70, fontSize: 11)),
             ]),
           ),
         );
@@ -1052,7 +1051,8 @@ class _KaninchenbauScreenState extends State<KaninchenbauScreen> {
                       : 'Dossier neu erstellen')),
               style: OutlinedButton.styleFrom(
                 foregroundColor: KbDesign.neonRedSoft,
-                side: BorderSide(color: KbDesign.neonRed.withValues(alpha: 0.5)),
+                side:
+                    BorderSide(color: KbDesign.neonRed.withValues(alpha: 0.5)),
               ),
             ),
           ),
@@ -1561,8 +1561,8 @@ class _KaninchenbauScreenState extends State<KaninchenbauScreen> {
           const Color(0xFFFF7043), () => const PropagandaCompareScreen()),
       _BottomTool(Icons.public_rounded, 'Welt-Radar', const Color(0xFFEF5350),
           () => const WorldEventRadarScreen()),
-      _BottomTool(Icons.insights_rounded, 'Medien-Ton', const Color(0xFFFF8F00),
-          null),
+      _BottomTool(
+          Icons.insights_rounded, 'Medien-Ton', const Color(0xFFFF8F00), null),
     ];
 
     return Container(
@@ -1605,7 +1605,8 @@ class _KaninchenbauScreenState extends State<KaninchenbauScreen> {
                     Navigator.push(context,
                         MaterialPageRoute(builder: (_) => t.screenBuilder!()));
                   } else {
-                    Navigator.push(context,
+                    Navigator.push(
+                        context,
                         MaterialPageRoute(
                             builder: (_) => const OsintToolsHub()));
                   }
@@ -1617,8 +1618,8 @@ class _KaninchenbauScreenState extends State<KaninchenbauScreen> {
                     border: Border.all(
                         color: t.color.withValues(alpha: 0.25), width: 1),
                   ),
-                  padding: const EdgeInsets.symmetric(
-                      horizontal: 10, vertical: 6),
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
                   child: Row(children: [
                     Icon(t.icon, color: t.color, size: 16),
                     const SizedBox(width: 8),
@@ -1651,15 +1652,14 @@ class _KaninchenbauScreenState extends State<KaninchenbauScreen> {
               padding: const EdgeInsets.symmetric(vertical: 8),
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(8),
-                border: Border.all(
-                    color: KbDesign.neonRed.withValues(alpha: 0.3)),
+                border:
+                    Border.all(color: KbDesign.neonRed.withValues(alpha: 0.3)),
               ),
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   Icon(Icons.arrow_forward_rounded,
-                      size: 13,
-                      color: KbDesign.neonRed.withValues(alpha: 0.7)),
+                      size: 13, color: KbDesign.neonRed.withValues(alpha: 0.7)),
                   const SizedBox(width: 6),
                   Text(
                     'Alle 29 Werkzeuge anzeigen',

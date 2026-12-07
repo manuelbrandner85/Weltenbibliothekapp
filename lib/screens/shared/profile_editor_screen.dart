@@ -27,8 +27,8 @@ import 'dart:convert'; // v92 username change request JSON
 import 'package:http/http.dart' as http; // v92 worker calls
 import '../../config/api_config.dart'; // v92 ApiConfig.workerUrl
 import '../../services/timezone_helper.dart'; // ✨ v93 TZ inference
-import '../../theme/wb_cinematic_tokens.dart';
 import '../../widgets/cinematic/wb_glass_app_bar.dart';
+import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
 import '../../widgets/profile/birth_place_autocomplete.dart'; // ✨ v93 Geocoding
 
 /// Vollständiger Profil-Editor für Materie & Energie Welten
@@ -1170,7 +1170,7 @@ class _ProfileEditorScreenState extends ConsumerState<ProfileEditorScreen> {
         // ⛔ Speichern-FAB entfernt — der ElevatedButton "Profil speichern"
         // unten im Form reicht (User-Wunsch: nur EIN Save-Button).
         body: _isLoading
-            ? const Center(child: CircularProgressIndicator())
+            ? const WBLoading()
             : ResponsiveWebContainer(
                 variant: WebContainerVariant.compact,
                 child: SingleChildScrollView(

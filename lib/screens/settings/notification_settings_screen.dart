@@ -5,10 +5,11 @@ import '../../services/cloudflare_push_service.dart';
 import '../../services/quiet_hours_service.dart'; // 🌙 M1
 import '../../services/storage_service.dart';
 import '../../core/storage/unified_storage_service.dart';
-import '../../theme/wb_cinematic_tokens.dart';
 import '../../widgets/cinematic/wb_glass_app_bar.dart';
 import '../../widgets/cinematic/wb_vignette.dart';
 import '../../widgets/daily_tarot_reminder_tile.dart';
+
+import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
 
 /// 🔔 Enhanced Notification Settings Screen
 /// Features:
@@ -137,7 +138,7 @@ class _NotificationSettingsScreenState
           title: 'Benachrichtigungen',
           world: WBWorld.neutral,
         ),
-        body: Center(child: CircularProgressIndicator()),
+        body: WBLoading(),
       );
     }
 
@@ -422,7 +423,7 @@ class _QuietHoursCardState extends State<_QuietHoursCard> {
       return const Card(
         child: SizedBox(
           height: 80,
-          child: Center(child: CircularProgressIndicator(strokeWidth: 2)),
+          child: WBLoading(),
         ),
       );
     }

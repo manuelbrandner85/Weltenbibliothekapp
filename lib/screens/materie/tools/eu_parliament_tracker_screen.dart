@@ -20,6 +20,8 @@ import '../../../widgets/cinematic/wb_ambient_particles.dart';
 import '../../../widgets/cinematic/wb_glass_app_bar.dart';
 import '../../../widgets/cinematic/wb_vignette.dart';
 
+import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
+
 class EuParliamentTrackerScreen extends StatefulWidget {
   const EuParliamentTrackerScreen({super.key});
 
@@ -83,7 +85,10 @@ class _EuParliamentTrackerScreenState extends State<EuParliamentTrackerScreen>
         final m = jsonDecode(raw) as Map<String, dynamic>;
         _alignments =
             m.map((k, v) => MapEntry(int.parse(k), (v as num).toInt()));
-      } catch (e) { if (kDebugMode) debugPrint('eu_parliament_tracker_screen: silent catch -> $e'); }
+      } catch (e) {
+        if (kDebugMode)
+          debugPrint('eu_parliament_tracker_screen: silent catch -> $e');
+      }
     }
     if (mounted) setState(() {});
   }
@@ -388,7 +393,7 @@ class _EuParliamentTrackerScreenState extends State<EuParliamentTrackerScreen>
 
   Widget _votesList() {
     if (_loading) {
-      return Center(child: CircularProgressIndicator(color: _primary));
+      return const WBLoading(world: WBWorld.materie);
     }
     if (_error != null) {
       return Center(
@@ -580,7 +585,7 @@ class _EuParliamentTrackerScreenState extends State<EuParliamentTrackerScreen>
 
   Widget _mepsView() {
     if (_loadingMeps) {
-      return Center(child: CircularProgressIndicator(color: _primary));
+      return const WBLoading(world: WBWorld.materie);
     }
     if (_meps.isEmpty) {
       return Center(

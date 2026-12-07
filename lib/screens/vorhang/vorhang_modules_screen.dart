@@ -14,12 +14,13 @@ import '../../services/storage_service.dart';
 import '../../services/unified_profile_service.dart';
 import '../../services/vorhang_module_overview.dart';
 import '../../services/vorhang_service.dart';
-import '../../theme/wb_cinematic_tokens.dart';
 import '../../widgets/cinematic/wb_glass_app_bar.dart';
 import '../../widgets/vorhang_branch_path.dart';
 import 'vorhang_lesson_screen.dart';
 import 'vorhang_page_route.dart';
 import '../vorhang_modul_screen.dart';
+
+import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
 
 /// 🎭 VORHANG Modules Screen
 ///
@@ -255,9 +256,7 @@ class _VorhangModulesScreenState extends State<VorhangModulesScreen>
       ),
       body: SafeArea(
         child: _loading
-            ? const Center(
-                child: CircularProgressIndicator(color: _gold, strokeWidth: 2),
-              )
+            ? const WBLoading(world: WBWorld.vorhang)
             : _error != null
                 ? _buildError()
                 : _buildContent(),

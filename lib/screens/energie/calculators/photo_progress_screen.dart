@@ -19,11 +19,12 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../../config/api_config.dart';
-import '../../../theme/wb_cinematic_tokens.dart';
 import '../../../widgets/cinematic/wb_ambient_particles.dart';
 import '../../../widgets/cinematic/wb_glass_app_bar.dart';
 import '../../../widgets/cinematic/wb_vignette.dart';
 import '../../../widgets/local_file_image.dart';
+
+import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
 
 // Result-Klasse statt Named-Record (dart2js stolpert über Named Records).
 class _BodyMindSoulTags {
@@ -366,7 +367,7 @@ class _PhotoProgressScreenState extends State<PhotoProgressScreen>
             child: WBAmbientParticles(world: WBWorld.energie, count: 30)),
         SafeArea(
           child: _loading
-              ? const Center(child: CircularProgressIndicator(color: _accent))
+              ? const WBLoading(world: WBWorld.energie)
               : _snaps.isEmpty
                   ? _buildEmpty()
                   : _compareIdxA >= 0 && _compareIdxB >= 0

@@ -10,7 +10,8 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../../widgets/cinematic/wb_ambient_particles.dart';
 import '../../widgets/cinematic/wb_glass_app_bar.dart';
 import '../../widgets/cinematic/wb_vignette.dart';
-import '../../theme/wb_cinematic_tokens.dart';
+
+import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
 
 class _ChakraScanEntry {
   final DateTime ts;
@@ -108,7 +109,7 @@ class _ChakraHistoryScreenState extends State<ChakraHistoryScreen> {
           const WBVignette(),
           SafeArea(
             child: _loading
-                ? const Center(child: CircularProgressIndicator())
+                ? const WBLoading(world: WBWorld.energie)
                 : _scans.isEmpty
                     ? _emptyState()
                     : ListView(

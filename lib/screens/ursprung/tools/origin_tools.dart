@@ -146,37 +146,67 @@ class _People {
 }
 
 const List<_People> _peoples = [
-  _People('Sentinelesen', 'Nord-Sentinel-Insel (Indien)', 'Sentinelesisch',
+  _People(
+      'Sentinelesen',
+      'Nord-Sentinel-Insel (Indien)',
+      'Sentinelesisch',
       'Eines der letzten unkontaktierten Voelker der Erde. Lehnen jeden '
-      'Kontakt zur Aussenwelt ab; ihre Sprache ist voellig unklassifiziert.'),
-  _People('San (Khoisan)', 'Suedliches Afrika (Kalahari)', 'Khoisan (Klick-Sprachen)',
+          'Kontakt zur Aussenwelt ab; ihre Sprache ist voellig unklassifiziert.'),
+  _People(
+      'San (Khoisan)',
+      'Suedliches Afrika (Kalahari)',
+      'Khoisan (Klick-Sprachen)',
       'Eines der genetisch aeltesten Voelker der Menschheit. Ihre Sprachen '
-      'nutzen einzigartige Klick-Laute. Traditionell Jaeger und Sammler.'),
-  _People('Yanomami', 'Amazonas (Brasilien/Venezuela)', 'Yanomami',
+          'nutzen einzigartige Klick-Laute. Traditionell Jaeger und Sammler.'),
+  _People(
+      'Yanomami',
+      'Amazonas (Brasilien/Venezuela)',
+      'Yanomami',
       'Grosses indigenes Volk des Regenwaldes, lebt halbnomadisch in '
-      'Gemeinschaftshaeusern (Shabono). Tiefes Wissen ueber Heilpflanzen.'),
-  _People('Sami', 'Sapmi (Nordskandinavien)', 'Samisch',
+          'Gemeinschaftshaeusern (Shabono). Tiefes Wissen ueber Heilpflanzen.'),
+  _People(
+      'Sami',
+      'Sapmi (Nordskandinavien)',
+      'Samisch',
       'Einziges anerkanntes indigenes Volk der EU. Traditionell Rentier-'
-      'Nomaden. Eigene Parlamente in Norwegen, Schweden und Finnland.'),
-  _People('Aborigines', 'Australien', 'ueber 250 Sprachen',
+          'Nomaden. Eigene Parlamente in Norwegen, Schweden und Finnland.'),
+  _People(
+      'Aborigines',
+      'Australien',
+      'ueber 250 Sprachen',
       'Aelteste durchgehende Kultur der Welt (ueber 65.000 Jahre). '
-      '"Traumzeit" (Dreamtime) als Kosmologie. Songlines als Wissensspeicher.'),
-  _People('Inuit', 'Arktis (Groenland/Kanada/Alaska)', 'Inuktitut',
+          '"Traumzeit" (Dreamtime) als Kosmologie. Songlines als Wissensspeicher.'),
+  _People(
+      'Inuit',
+      'Arktis (Groenland/Kanada/Alaska)',
+      'Inuktitut',
       'Arktische Voelker mit tiefem Wissen ueber Eis, Jagd und Ueberleben '
-      'in extremer Kaelte. Bekannt fuer detaillierten Wortschatz fuer Schnee.'),
-  _People('Maori', 'Neuseeland (Aotearoa)', 'Te Reo Maori',
+          'in extremer Kaelte. Bekannt fuer detaillierten Wortschatz fuer Schnee.'),
+  _People(
+      'Maori',
+      'Neuseeland (Aotearoa)',
+      'Te Reo Maori',
       'Polynesisches Volk mit reicher muendlicher Tradition (Whakapapa = '
-      'Genealogie). Haka als rituelle Performance. Sprache offiziell anerkannt.'),
-  _People('Quechua', 'Anden (Peru/Bolivien/Ecuador)', 'Quechua / Runasimi',
+          'Genealogie). Haka als rituelle Performance. Sprache offiziell anerkannt.'),
+  _People(
+      'Quechua',
+      'Anden (Peru/Bolivien/Ecuador)',
+      'Quechua / Runasimi',
       'Nachkommen der Inka, groesste indigene Sprachfamilie Amerikas '
-      '(ueber 8 Mio. Sprecher). "Pachamama" (Mutter Erde) als zentrales Konzept.'),
-  _People('Ainu', 'Hokkaido (Japan)', 'Ainu',
+          '(ueber 8 Mio. Sprecher). "Pachamama" (Mutter Erde) als zentrales Konzept.'),
+  _People(
+      'Ainu',
+      'Hokkaido (Japan)',
+      'Ainu',
       'Indigenes Volk Nordjapans mit animistischer Religion (Kamuy = '
-      'Geister/Goetter). Sprache stark bedroht, eigenstaendige Sprachfamilie.'),
-  _People('Pirahã', 'Amazonas (Brasilien)', 'Pirahã',
+          'Geister/Goetter). Sprache stark bedroht, eigenstaendige Sprachfamilie.'),
+  _People(
+      'Pirahã',
+      'Amazonas (Brasilien)',
+      'Pirahã',
       'Kleines Volk mit einer Sprache ohne Zahlwoerter und (umstritten) ohne '
-      'Rekursion - bedeutsam fuer die Sprachwissenschaft. Fokus auf das '
-      'unmittelbar Erfahrbare.'),
+          'Rekursion - bedeutsam fuer die Sprachwissenschaft. Fokus auf das '
+          'unmittelbar Erfahrbare.'),
 ];
 
 /// Indigene Sprachen — kuratierte Datenbank von Naturvoelkern & Sprachen.
@@ -193,15 +223,15 @@ class IndigenousLanguagesScreen extends StatelessWidget {
           Icon(Icons.translate_rounded, color: _kCyan, size: 22),
           SizedBox(width: 8),
           Text('Indigene Sprachen',
-              style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
+              style:
+                  TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
         ]),
       ),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
           const OsintSourceBanner(
-            source:
-                'Kuratierte Wissens-Datenbank zu Naturvoelkern und ihren '
+            source: 'Kuratierte Wissens-Datenbank zu Naturvoelkern und ihren '
                 'Sprachen. Viele dieser Sprachen sind vom Aussterben bedroht '
                 'und bewahren einzigartiges Wissen ueber Natur und Kosmos.',
             accent: _kCyan,

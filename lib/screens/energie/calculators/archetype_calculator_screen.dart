@@ -5,8 +5,9 @@ import '../../../services/storage_service.dart';
 import '../../../services/spirit_calculations/archetype_engine.dart';
 import '../../../widgets/profile_required_widget.dart';
 import '../../../services/spirit_calculations/numerology_engine.dart';
-import '../../../theme/wb_cinematic_tokens.dart';
 import '../../../widgets/cinematic/wb_glass_app_bar.dart';
+
+import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
 
 /// 🎭 ARCHETYPEN-ANALYSE SCREEN
 ///
@@ -181,8 +182,7 @@ class _ArchetypeCalculatorScreenState extends State<ArchetypeCalculatorScreen>
               // Main content
               SafeArea(
                 child: _isLoading
-                    ? const Center(
-                        child: CircularProgressIndicator(color: Colors.white))
+                    ? const WBLoading(world: WBWorld.energie)
                     : _profile == null
                         ? _buildNoProfileView()
                         : Column(

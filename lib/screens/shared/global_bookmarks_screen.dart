@@ -14,6 +14,8 @@ import '../../services/unified_knowledge_service.dart';
 import 'knowledge_reader_mode.dart';
 import '../wissen/cinematic_book_reader_screen.dart';
 
+import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
+
 class GlobalBookmarksScreen extends StatefulWidget {
   const GlobalBookmarksScreen({super.key});
 
@@ -91,7 +93,7 @@ class _GlobalBookmarksScreenState extends State<GlobalBookmarksScreen>
         ),
       ),
       body: _loading
-          ? const Center(child: CircularProgressIndicator())
+          ? const WBLoading()
           : TabBarView(
               controller: _tabs,
               children: [

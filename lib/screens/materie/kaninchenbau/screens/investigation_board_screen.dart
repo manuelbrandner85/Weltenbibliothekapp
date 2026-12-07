@@ -14,6 +14,8 @@ import 'package:share_plus/share_plus.dart';
 import '../../../../services/invisible_auth_service.dart';
 import '../../../../services/supabase_service.dart';
 
+import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
+
 const _accent = Color(0xFFE53935);
 const _bg = Color(0xFF0A0A0A);
 const _surface = Color(0xFF1A0000);
@@ -627,7 +629,7 @@ class _InvestigationBoardScreenState extends State<InvestigationBoardScreen> {
         ],
       ),
       body: _loading
-          ? const Center(child: CircularProgressIndicator(color: _accent))
+          ? const WBLoading(world: WBWorld.materie)
           : Stack(
               children: [
                 _buildCanvas(),

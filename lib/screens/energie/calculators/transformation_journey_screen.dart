@@ -26,6 +26,8 @@ import '../../../widgets/cinematic/wb_ambient_particles.dart';
 import '../../../widgets/cinematic/wb_glass_app_bar.dart';
 import '../../../widgets/cinematic/wb_vignette.dart';
 
+import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
+
 class TransformationJourneyScreen extends StatefulWidget {
   const TransformationJourneyScreen({super.key});
 
@@ -258,7 +260,7 @@ class _TransformationJourneyScreenState
             child: WBAmbientParticles(world: WBWorld.energie, count: 40)),
         SafeArea(
           child: _loading
-              ? Center(child: CircularProgressIndicator(color: _primary))
+              ? const WBLoading(world: WBWorld.energie)
               : ListView(
                   padding: const EdgeInsets.fromLTRB(14, 8, 14, 28),
                   children: [

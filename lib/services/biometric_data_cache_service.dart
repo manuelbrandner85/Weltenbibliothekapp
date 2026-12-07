@@ -46,19 +46,19 @@ class BiometricReading {
   });
 
   factory BiometricReading.fromJson(Map<String, dynamic> j) => BiometricReading(
-    id: j['id'] as String? ?? '',
-    sessionType: j['session_type'] as String? ?? 'session',
-    sessionWorld: j['session_world'] as String?,
-    hrvBefore: _toDouble(j['hrv_before']),
-    hrvAfter: _toDouble(j['hrv_after']),
-    hrBefore: _toDouble(j['hr_before']),
-    hrAfter: _toDouble(j['hr_after']),
-    effectivenessScore: _toDouble(j['effectiveness_score']),
-    durationMinutes: (j['duration_minutes'] as num?)?.toInt(),
-    notes: j['notes'] as String?,
-    createdAt:
-        DateTime.tryParse(j['created_at'] as String? ?? '') ?? DateTime.now(),
-  );
+        id: j['id'] as String? ?? '',
+        sessionType: j['session_type'] as String? ?? 'session',
+        sessionWorld: j['session_world'] as String?,
+        hrvBefore: _toDouble(j['hrv_before']),
+        hrvAfter: _toDouble(j['hrv_after']),
+        hrBefore: _toDouble(j['hr_before']),
+        hrAfter: _toDouble(j['hr_after']),
+        effectivenessScore: _toDouble(j['effectiveness_score']),
+        durationMinutes: (j['duration_minutes'] as num?)?.toInt(),
+        notes: j['notes'] as String?,
+        createdAt: DateTime.tryParse(j['created_at'] as String? ?? '') ??
+            DateTime.now(),
+      );
 
   /// Bevorzugt den Nachher-Wert (Ist-Zustand), faellt auf Vorher zurueck.
   double? get hrEffective => hrAfter ?? hrBefore;
@@ -204,8 +204,7 @@ class BiometricDataCacheService {
   }) async {
     if (userId.isEmpty) return const [];
 
-    final fresh =
-        _cachedAt != null &&
+    final fresh = _cachedAt != null &&
         _cachedUserId == userId &&
         DateTime.now().difference(_cachedAt!) < _ttl;
     if (!forceRefresh && fresh) return _cache;

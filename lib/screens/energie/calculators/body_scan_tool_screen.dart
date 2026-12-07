@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
 // ─────────────────────────────────────────────────────────────────────────────
 // BodyScanToolScreen – 3 Tabs
 //   Tab 0: Scan    (Symptome wählen → Chakra-Score berechnen)
@@ -159,7 +160,7 @@ class _ScanTabState extends State<_ScanTab> {
 
   @override
   Widget build(BuildContext context) {
-    if (_loading) return const Center(child: CircularProgressIndicator());
+    if (_loading) return const WBLoading(world: WBWorld.energie);
     if (_symptoms.isEmpty) {
       return const Center(
           child: Text('Keine Symptome geladen',
@@ -773,7 +774,7 @@ class _HistoryTabState extends State<_HistoryTab> {
 
   @override
   Widget build(BuildContext context) {
-    if (_loading) return const Center(child: CircularProgressIndicator());
+    if (_loading) return const WBLoading(world: WBWorld.energie);
     if (_error != null) {
       return Center(
         child: Padding(

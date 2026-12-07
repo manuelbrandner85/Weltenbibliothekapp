@@ -997,27 +997,27 @@ class _SpiritTabModernState extends State<SpiritTabModern>
           child: _isLoading
               ? _buildLoadingState()
               : _error != null
-              ? _buildErrorState()
-              : RefreshIndicator(
-                  onRefresh: _loadProfile,
-                  color: _purple,
-                  backgroundColor: _cardB,
-                  displacement: 60,
-                  child: CustomScrollView(
-                    physics: const BouncingScrollPhysics(
-                      parent: AlwaysScrollableScrollPhysics(),
-                    ),
-                    slivers: [
-                      _buildHeroHeader(),
-                      _buildCategoryFilterSliver(),
-                      _buildDailyInspirationSliver(),
-                      _buildToolsGrid(),
-                      const SliverPadding(
-                        padding: EdgeInsets.only(bottom: 120),
+                  ? _buildErrorState()
+                  : RefreshIndicator(
+                      onRefresh: _loadProfile,
+                      color: _purple,
+                      backgroundColor: _cardB,
+                      displacement: 60,
+                      child: CustomScrollView(
+                        physics: const BouncingScrollPhysics(
+                          parent: AlwaysScrollableScrollPhysics(),
+                        ),
+                        slivers: [
+                          _buildHeroHeader(),
+                          _buildCategoryFilterSliver(),
+                          _buildDailyInspirationSliver(),
+                          _buildToolsGrid(),
+                          const SliverPadding(
+                            padding: EdgeInsets.only(bottom: 120),
+                          ),
+                        ],
                       ),
-                    ],
-                  ),
-                ),
+                    ),
         ),
       ),
     );
@@ -1326,19 +1326,19 @@ class _SpiritTabModernState extends State<SpiritTabModern>
   }
 
   Color _chipColor(String cat) => switch (cat) {
-    'all' => _purple,
-    'recent' => _teal,
-    'favorites' => _gold,
-    'numerologie' => _purple,
-    'astro' => const Color(0xFF1A237E),
-    'orakel' => _pink,
-    'energie' => _teal,
-    'meditation' => _green,
-    'psyche' => const Color(0xFF673AB7),
-    'gesundheit' => const Color(0xFFE53935),
-    'wissen' => _gold,
-    _ => _purple,
-  };
+        'all' => _purple,
+        'recent' => _teal,
+        'favorites' => _gold,
+        'numerologie' => _purple,
+        'astro' => const Color(0xFF1A237E),
+        'orakel' => _pink,
+        'energie' => _teal,
+        'meditation' => _green,
+        'psyche' => const Color(0xFF673AB7),
+        'gesundheit' => const Color(0xFFE53935),
+        'wissen' => _gold,
+        _ => _purple,
+      };
 
   Widget _buildCategoryChip(
     String category,

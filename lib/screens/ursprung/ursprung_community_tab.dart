@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import '../../models/community_post.dart';
 import '../../widgets/community_actions_bar.dart';
+import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
 import 'ursprung_live_chat_screen.dart'; // 💬 LIVE-CHAT INTEGRATION
 
 /// Community-Tab der URSPRUNG-Welt.
@@ -225,7 +226,7 @@ class _UrsprungCommunityTabState extends State<UrsprungCommunityTab> {
             SliverToBoxAdapter(child: _buildPillSwitcher()),
             if (_loading)
               const SliverFillRemaining(
-                child: Center(child: CircularProgressIndicator(color: _cyan)),
+                child: WBLoading(world: WBWorld.ursprung),
               )
             else if (_displayed.isEmpty)
               SliverFillRemaining(

@@ -215,7 +215,8 @@ class CinemaQualityChip extends StatelessWidget {
                     ? Icons.movie_filter_outlined
                     : Icons.movie_filter,
                 size: 14,
-                color: q == CinematicQuality.off ? Colors.white38 : accentBright,
+                color:
+                    q == CinematicQuality.off ? Colors.white38 : accentBright,
               ),
               const SizedBox(width: 5),
               Text(q.label,

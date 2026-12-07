@@ -106,8 +106,7 @@ class CrossReferenceService {
     final semanticScholar = (results[10] as List).cast<SemanticScholarPaper>();
     final openLibrary = (results[11] as List).cast<OpenLibraryBook>();
 
-    final total =
-        wikidata.length +
+    final total = wikidata.length +
         wikipedia.length +
         openAlex.length +
         pubmed.length +

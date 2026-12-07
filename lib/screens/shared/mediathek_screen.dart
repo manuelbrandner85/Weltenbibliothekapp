@@ -8,6 +8,7 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:youtube_player_flutter/youtube_player_flutter.dart';
 import '../../services/archive_video_service.dart';
 
+import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
 // ── Category chip definition (no Record types) ──────────────────────────────
 
 class _CategoryChip {
@@ -25,7 +26,8 @@ class MediathekScreen extends StatefulWidget {
   // AppBar mit Back-Button + transparenter Hintergrund (Welt-Background
   // scheint durch). embedded=false (Default): Vollbild-Screen mit AppBar.
   final bool embedded;
-  const MediathekScreen({super.key, required this.world, this.embedded = false});
+  const MediathekScreen(
+      {super.key, required this.world, this.embedded = false});
 
   @override
   State<MediathekScreen> createState() => _MediathekScreenState();
@@ -126,7 +128,8 @@ class _MediathekScreenState extends State<MediathekScreen> {
     if (lower.contains('vortrag') || lower.contains('talk')) return '🎤';
     if (lower.contains('interview')) return '🎙️';
     if (lower.contains('meditation')) return '🧘';
-    if (lower.contains('wissenschaft') || lower.contains('science')) return '🔬';
+    if (lower.contains('wissenschaft') || lower.contains('science'))
+      return '🔬';
     if (lower.contains('natur')) return '🌿';
     if (lower.contains('spirituell') || lower.contains('spirit')) return '✨';
     return '📹';
@@ -239,8 +242,8 @@ class _MediathekScreenState extends State<MediathekScreen> {
           style: const TextStyle(color: Colors.white, fontSize: 14),
           decoration: InputDecoration(
             hintText: 'Videos durchsuchen …',
-            hintStyle:
-                TextStyle(color: Colors.white.withValues(alpha: 0.4), fontSize: 14),
+            hintStyle: TextStyle(
+                color: Colors.white.withValues(alpha: 0.4), fontSize: 14),
             border: InputBorder.none,
             contentPadding:
                 const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
@@ -307,10 +310,11 @@ class _MediathekScreenState extends State<MediathekScreen> {
             Text(
               label,
               style: TextStyle(
-                color: selected ? _primarySoft : Colors.white.withValues(alpha: 0.7),
+                color: selected
+                    ? _primarySoft
+                    : Colors.white.withValues(alpha: 0.7),
                 fontSize: 12,
-                fontWeight:
-                    selected ? FontWeight.w700 : FontWeight.w500,
+                fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
               ),
             ),
           ],
@@ -355,9 +359,7 @@ class _MediathekScreenState extends State<MediathekScreen> {
     );
   }
 
-  Widget _buildSpinner() => Center(
-        child: CircularProgressIndicator(color: _primary, strokeWidth: 2),
-      );
+  Widget _buildSpinner() => const WBLoading();
 }
 
 // ── Video card ────────────────────────────────────────────────────────────────
@@ -385,8 +387,7 @@ class _VideoCard extends StatelessWidget {
           color: const Color(0xFF0B0D1A),
           border: Border.all(color: primary.withValues(alpha: 0.25)),
           boxShadow: [
-            BoxShadow(
-                color: primary.withValues(alpha: 0.08), blurRadius: 12),
+            BoxShadow(color: primary.withValues(alpha: 0.08), blurRadius: 12),
           ],
         ),
         child: ClipRRect(
@@ -523,8 +524,7 @@ class _VideoPlayerScreenState extends State<_VideoPlayerScreen> {
           backgroundColor: Colors.black,
           elevation: 0,
           leading: IconButton(
-            icon: Icon(Icons.arrow_back_ios_new_rounded,
-                color: widget.primary),
+            icon: Icon(Icons.arrow_back_ios_new_rounded, color: widget.primary),
             onPressed: () => Navigator.pop(context),
           ),
           title: Text(
@@ -532,9 +532,7 @@ class _VideoPlayerScreenState extends State<_VideoPlayerScreen> {
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
             style: const TextStyle(
-                color: Colors.white,
-                fontSize: 14,
-                fontWeight: FontWeight.w600),
+                color: Colors.white, fontSize: 14, fontWeight: FontWeight.w600),
           ),
         ),
         body: Column(

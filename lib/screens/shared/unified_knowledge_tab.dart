@@ -13,9 +13,9 @@ import 'knowledge_reader_mode.dart';
 import '../wissen/cinematic_book_reader_screen.dart'; // v5.44.6 Buecher
 import '../../widgets/wissen/bookshelf_3d_view.dart'; // v5.44.7 Bookshelf
 import 'advanced_search_delegate.dart';
-import '../../theme/wb_cinematic_tokens.dart';
 import '../../widgets/cinematic/wb_glass_app_bar.dart';
 
+import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
 // ─────────────────────────────────────────────────────────────────────────────
 // CINEMATIC WISSEN-TAB  ·  Weltenbibliothek
 // ─────────────────────────────────────────────────────────────────────────────
@@ -733,8 +733,7 @@ class _UnifiedKnowledgeTabState extends State<UnifiedKnowledgeTab>
               Navigator.push(
                 context,
                 MaterialPageRoute(
-                  builder: (_) =>
-                      MediathekScreen(world: widget.world),
+                  builder: (_) => MediathekScreen(world: widget.world),
                 ),
               );
             },
@@ -746,8 +745,7 @@ class _UnifiedKnowledgeTabState extends State<UnifiedKnowledgeTab>
                 border: Border.all(color: _primary.withValues(alpha: 0.3)),
                 boxShadow: [
                   BoxShadow(
-                      color: _primary.withValues(alpha: 0.12),
-                      blurRadius: 16),
+                      color: _primary.withValues(alpha: 0.12), blurRadius: 16),
                 ],
               ),
               child: ClipRRect(
@@ -769,8 +767,7 @@ class _UnifiedKnowledgeTabState extends State<UnifiedKnowledgeTab>
                               child: Icon(
                                 Icons.play_circle_outline_rounded,
                                 size: 34,
-                                color:
-                                    Colors.white.withValues(alpha: 0.3),
+                                color: Colors.white.withValues(alpha: 0.3),
                               ),
                             ),
                           ),
@@ -780,16 +777,12 @@ class _UnifiedKnowledgeTabState extends State<UnifiedKnowledgeTab>
                               height: 32,
                               decoration: BoxDecoration(
                                 shape: BoxShape.circle,
-                                color: Colors.black
-                                    .withValues(alpha: 0.55),
+                                color: Colors.black.withValues(alpha: 0.55),
                                 border: Border.all(
-                                    color: Colors.white
-                                        .withValues(alpha: 0.6)),
+                                    color: Colors.white.withValues(alpha: 0.6)),
                               ),
-                              child: const Icon(
-                                  Icons.play_arrow_rounded,
-                                  color: Colors.white,
-                                  size: 18),
+                              child: const Icon(Icons.play_arrow_rounded,
+                                  color: Colors.white, size: 18),
                             ),
                           ),
                           if (v.category != null)
@@ -800,10 +793,8 @@ class _UnifiedKnowledgeTabState extends State<UnifiedKnowledgeTab>
                                 padding: const EdgeInsets.symmetric(
                                     horizontal: 5, vertical: 2),
                                 decoration: BoxDecoration(
-                                  color: Colors.black
-                                      .withValues(alpha: 0.65),
-                                  borderRadius:
-                                      BorderRadius.circular(5),
+                                  color: Colors.black.withValues(alpha: 0.65),
+                                  borderRadius: BorderRadius.circular(5),
                                 ),
                                 child: Text(
                                   v.category!,
@@ -867,8 +858,7 @@ class _UnifiedKnowledgeTabState extends State<UnifiedKnowledgeTab>
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Icon(Icons.arrow_forward_ios_rounded,
-                color: _primary, size: 20),
+            Icon(Icons.arrow_forward_ios_rounded, color: _primary, size: 20),
             const SizedBox(height: 8),
             Text(
               'Alle\nansehen',
@@ -1035,8 +1025,7 @@ class _UnifiedKnowledgeTabState extends State<UnifiedKnowledgeTab>
   }
 
   Widget _buildSpinner() {
-    return Center(
-        child: CircularProgressIndicator(color: _primary, strokeWidth: 2));
+    return const WBLoading();
   }
 
   Widget _buildSkeleton() {

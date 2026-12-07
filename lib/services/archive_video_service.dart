@@ -25,10 +25,9 @@ class ArchiveVideo {
     required this.createdAt,
   });
 
-  String get effectiveThumbnail =>
-      thumbnailUrl?.isNotEmpty == true
-          ? thumbnailUrl!
-          : 'https://img.youtube.com/vi/$youtubeVideoId/mqdefault.jpg';
+  String get effectiveThumbnail => thumbnailUrl?.isNotEmpty == true
+      ? thumbnailUrl!
+      : 'https://img.youtube.com/vi/$youtubeVideoId/mqdefault.jpg';
 
   factory ArchiveVideo.fromJson(Map<String, dynamic> j) {
     final rawWorlds = j['worlds'];
@@ -38,9 +37,7 @@ class ArchiveVideo {
     return ArchiveVideo(
       id: j['id']?.toString() ?? '',
       youtubeVideoId: j['youtube_video_id']?.toString() ?? '',
-      title: j['youtube_title']?.toString() ??
-          j['raw_title']?.toString() ??
-          '',
+      title: j['youtube_title']?.toString() ?? j['raw_title']?.toString() ?? '',
       rawTitle: j['raw_title']?.toString() ?? '',
       thumbnailUrl: j['thumbnail_url']?.toString(),
       category: j['category']?.toString(),
@@ -71,7 +68,8 @@ class ArchiveVideoService {
           .order('created_at', ascending: false)
           .limit(limit);
       return (res as List)
-          .map((e) => ArchiveVideo.fromJson(Map<String, dynamic>.from(e as Map)))
+          .map(
+              (e) => ArchiveVideo.fromJson(Map<String, dynamic>.from(e as Map)))
           .toList();
     } catch (e) {
       if (kDebugMode) debugPrint('ArchiveVideoService.fetchLatest: $e');
@@ -93,7 +91,8 @@ class ArchiveVideoService {
           .eq('module_code', moduleCode.toUpperCase())
           .order('created_at', ascending: false);
       return (res as List)
-          .map((e) => ArchiveVideo.fromJson(Map<String, dynamic>.from(e as Map)))
+          .map(
+              (e) => ArchiveVideo.fromJson(Map<String, dynamic>.from(e as Map)))
           .toList();
     } catch (e) {
       if (kDebugMode) debugPrint('ArchiveVideoService.fetchByModule: $e');
@@ -114,7 +113,8 @@ class ArchiveVideoService {
           .eq('category', category)
           .order('created_at', ascending: false);
       return (res as List)
-          .map((e) => ArchiveVideo.fromJson(Map<String, dynamic>.from(e as Map)))
+          .map(
+              (e) => ArchiveVideo.fromJson(Map<String, dynamic>.from(e as Map)))
           .toList();
     } catch (e) {
       if (kDebugMode) debugPrint('ArchiveVideoService.fetchByCategory: $e');
@@ -137,7 +137,8 @@ class ArchiveVideoService {
           .or('youtube_title.ilike.%$q%,raw_title.ilike.%$q%')
           .order('created_at', ascending: false);
       return (res as List)
-          .map((e) => ArchiveVideo.fromJson(Map<String, dynamic>.from(e as Map)))
+          .map(
+              (e) => ArchiveVideo.fromJson(Map<String, dynamic>.from(e as Map)))
           .toList();
     } catch (e) {
       if (kDebugMode) debugPrint('ArchiveVideoService.search: $e');
@@ -151,8 +152,7 @@ class ArchiveVideoService {
           .from('archive_videos')
           .select('category')
           .eq('status', 'confirmed')
-          .contains('worlds', [world])
-          .not('category', 'is', null);
+          .contains('worlds', [world]).not('category', 'is', null);
       final cats = (res as List)
           .map((e) => e['category']?.toString() ?? '')
           .where((c) => c.isNotEmpty)

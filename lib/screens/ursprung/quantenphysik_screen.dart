@@ -754,107 +754,107 @@ class _QuantenphysikScreenState extends State<QuantenphysikScreen>
   }
 
   Widget _helpRow(IconData icon, String title, String text) => Padding(
-    padding: const EdgeInsets.only(bottom: 14),
-    child: Row(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Icon(icon, color: _cyan, size: 20),
-        const SizedBox(width: 12),
-        Expanded(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                title,
-                style: const TextStyle(
-                  color: Colors.white,
-                  fontSize: 14,
-                  fontWeight: FontWeight.w600,
-                ),
+        padding: const EdgeInsets.only(bottom: 14),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Icon(icon, color: _cyan, size: 20),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    title,
+                    style: const TextStyle(
+                      color: Colors.white,
+                      fontSize: 14,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                  const SizedBox(height: 2),
+                  Text(
+                    text,
+                    style: TextStyle(
+                      color: Colors.white.withValues(alpha: 0.65),
+                      fontSize: 12,
+                      height: 1.4,
+                    ),
+                  ),
+                ],
               ),
-              const SizedBox(height: 2),
-              Text(
-                text,
-                style: TextStyle(
-                  color: Colors.white.withValues(alpha: 0.65),
-                  fontSize: 12,
-                  height: 1.4,
-                ),
-              ),
-            ],
-          ),
+            ),
+          ],
         ),
-      ],
-    ),
-  );
+      );
 
   // ─── Shared UI helpers ────────────────────────────────────────────────────
 
   Widget _phenomTitle(String title) => Text(
-    title,
-    style: const TextStyle(
-      color: Colors.white,
-      fontSize: 18,
-      fontWeight: FontWeight.w700,
-    ),
-  );
+        title,
+        style: const TextStyle(
+          color: Colors.white,
+          fontSize: 18,
+          fontWeight: FontWeight.w700,
+        ),
+      );
 
   Widget _infoBox(String text) => Container(
-    padding: const EdgeInsets.all(12),
-    decoration: BoxDecoration(
-      borderRadius: BorderRadius.circular(12),
-      color: _surface,
-      border: Border.all(color: _cyan.withValues(alpha: 0.2)),
-    ),
-    child: Text(
-      text,
-      style: TextStyle(
-        color: Colors.white.withValues(alpha: 0.7),
-        fontSize: 12,
-        height: 1.5,
-      ),
-    ),
-  );
+        padding: const EdgeInsets.all(12),
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(12),
+          color: _surface,
+          border: Border.all(color: _cyan.withValues(alpha: 0.2)),
+        ),
+        child: Text(
+          text,
+          style: TextStyle(
+            color: Colors.white.withValues(alpha: 0.7),
+            fontSize: 12,
+            height: 1.5,
+          ),
+        ),
+      );
 
   /// Highlighted result chip shown above a canvas (e.g. tunneling probability).
   Widget _badgeBox({required IconData icon, required String text}) => Container(
-    padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
-    decoration: BoxDecoration(
-      borderRadius: BorderRadius.circular(12),
-      color: _cyan.withValues(alpha: 0.12),
-      border: Border.all(color: _cyan.withValues(alpha: 0.4)),
-    ),
-    child: Row(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        Icon(icon, color: _cyan, size: 18),
-        const SizedBox(width: 8),
-        Flexible(
-          child: Text(
-            text,
-            style: const TextStyle(
-              color: _cyan,
-              fontWeight: FontWeight.w700,
-              fontSize: 14,
-            ),
-          ),
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(12),
+          color: _cyan.withValues(alpha: 0.12),
+          border: Border.all(color: _cyan.withValues(alpha: 0.4)),
         ),
-      ],
-    ),
-  );
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(icon, color: _cyan, size: 18),
+            const SizedBox(width: 8),
+            Flexible(
+              child: Text(
+                text,
+                style: const TextStyle(
+                  color: _cyan,
+                  fontWeight: FontWeight.w700,
+                  fontSize: 14,
+                ),
+              ),
+            ),
+          ],
+        ),
+      );
 
   Widget _buildCanvas(CustomPainter painter) => Container(
-    height: 200,
-    decoration: BoxDecoration(
-      borderRadius: BorderRadius.circular(16),
-      color: const Color(0xFF03030D),
-      border: Border.all(color: _cyan.withValues(alpha: 0.3)),
-    ),
-    child: ClipRRect(
-      borderRadius: BorderRadius.circular(16),
-      child: CustomPaint(painter: painter, child: const SizedBox.expand()),
-    ),
-  );
+        height: 200,
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(16),
+          color: const Color(0xFF03030D),
+          border: Border.all(color: _cyan.withValues(alpha: 0.3)),
+        ),
+        child: ClipRRect(
+          borderRadius: BorderRadius.circular(16),
+          child: CustomPaint(painter: painter, child: const SizedBox.expand()),
+        ),
+      );
 
   Widget _sliderRow(
     String label,
@@ -915,23 +915,23 @@ class _QuantenphysikScreenState extends State<QuantenphysikScreen>
   }
 
   Widget _formulaBox(String formula) => Container(
-    width: double.infinity,
-    padding: const EdgeInsets.all(14),
-    decoration: BoxDecoration(
-      borderRadius: BorderRadius.circular(12),
-      color: _cyan.withValues(alpha: 0.07),
-      border: Border.all(color: _cyan.withValues(alpha: 0.3)),
-    ),
-    child: Text(
-      formula,
-      style: const TextStyle(
-        color: _cyan,
-        fontSize: 13,
-        fontFamily: 'monospace',
-        height: 1.6,
-      ),
-    ),
-  );
+        width: double.infinity,
+        padding: const EdgeInsets.all(14),
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(12),
+          color: _cyan.withValues(alpha: 0.07),
+          border: Border.all(color: _cyan.withValues(alpha: 0.3)),
+        ),
+        child: Text(
+          formula,
+          style: const TextStyle(
+            color: _cyan,
+            fontSize: 13,
+            fontFamily: 'monospace',
+            height: 1.6,
+          ),
+        ),
+      );
 
   Widget _chipToggle(String label, bool selected, VoidCallback onTap) {
     return GestureDetector(

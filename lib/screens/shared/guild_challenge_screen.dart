@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
 // ═══════════════════════════════════════════════════════════════════════════
 // 🏆 GUILD CHALLENGE SCREEN — Challenge-Detail mit Fortschritts-Tracking
 // Zeigt Typ, Beschreibung, eigenen Fortschritt und Gildenmitglieder-Progress.
@@ -308,8 +309,7 @@ class _GuildChallengeScreenState extends State<GuildChallengeScreen> {
         elevation: 0,
       ),
       body: _loading
-          ? const Center(
-              child: CircularProgressIndicator(color: Color(0xFF7C4DFF)))
+          ? const WBLoading()
           : _error != null
               ? _buildError()
               : _challenge == null

@@ -35,15 +35,18 @@ class LivestreamInviteService {
       if (res.statusCode != 200) return [];
       final data = json.decode(res.body) as Map<String, dynamic>;
       final list = (data['users'] as List?) ?? const [];
-      return list.map((e) {
-        final m = Map<String, dynamic>.from(e as Map);
-        return InviteUser(
-          userId: (m['user_id'] ?? '').toString(),
-          username: (m['username'] ?? '').toString(),
-          avatarUrl: (m['avatar_url'])?.toString(),
-          isOnline: true,
-        );
-      }).where((u) => u.userId.isNotEmpty && u.username.isNotEmpty).toList();
+      return list
+          .map((e) {
+            final m = Map<String, dynamic>.from(e as Map);
+            return InviteUser(
+              userId: (m['user_id'] ?? '').toString(),
+              username: (m['username'] ?? '').toString(),
+              avatarUrl: (m['avatar_url'])?.toString(),
+              isOnline: true,
+            );
+          })
+          .where((u) => u.userId.isNotEmpty && u.username.isNotEmpty)
+          .toList();
     } catch (_) {
       return [];
     }

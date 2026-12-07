@@ -1180,8 +1180,8 @@ class _MaterieHomeTabV5State extends State<MaterieHomeTabV5>
                 Padding(
                   padding: const EdgeInsets.only(top: 5, left: 13),
                   child: Text(subtitle,
-                      style: const TextStyle(
-                          color: Colors.white38, fontSize: 12)),
+                      style:
+                          const TextStyle(color: Colors.white38, fontSize: 12)),
                 ),
             ]),
           ),

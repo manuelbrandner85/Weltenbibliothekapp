@@ -7,6 +7,7 @@ import 'package:sqflite/sqflite.dart'
 import 'package:path/path.dart' as p;
 import 'package:intl/intl.dart';
 
+import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
 // ---------------------------------------------------------------------------
 // Datenbank-Helfer
 // ---------------------------------------------------------------------------
@@ -1700,8 +1701,7 @@ class _HistoryTab extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (isLoading) {
-      return const Center(
-          child: CircularProgressIndicator(color: Color(0xFF7C4DFF)));
+      return const WBLoading(world: WBWorld.energie);
     }
 
     return RefreshIndicator(

@@ -13,11 +13,11 @@ import '../../services/cloudflare_api_service.dart';
 import '../../services/storage_service.dart';
 import '../../services/supabase_service.dart';
 import '../../services/user_service.dart';
-import '../../theme/wb_cinematic_tokens.dart';
 import '../../widgets/cinematic/wb_glass_app_bar.dart';
 import '../../widgets/live_room_banner.dart';
 import '../shared/livekit_group_call_screen.dart';
 
+import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
 // ---------------------------------------------------------------------------
 // Constants
 // ---------------------------------------------------------------------------
@@ -142,7 +142,8 @@ class _VorhangLiveChatScreenState extends State<VorhangLiveChatScreen> {
         _username = ep?.username ?? mp?.username ?? '';
         _avatarEmoji = ep?.avatarEmoji ?? mp?.avatarEmoji ?? '🔮';
         _avatarUrl = ep?.avatarUrl ?? mp?.avatarUrl;
-        _userId = supabase.auth.currentUser?.id ?? UserService.getCurrentUserId();
+        _userId =
+            supabase.auth.currentUser?.id ?? UserService.getCurrentUserId();
       });
     } else {
       _userId = UserService.getCurrentUserId();
@@ -184,8 +185,8 @@ class _VorhangLiveChatScreenState extends State<VorhangLiveChatScreen> {
       },
       onDelete: (messageId) {
         if (!mounted) return;
-        setState(
-            () => _messages.removeWhere((m) => m['id']?.toString() == messageId));
+        setState(() =>
+            _messages.removeWhere((m) => m['id']?.toString() == messageId));
       },
       onSubscribed: () {
         _realtimeRetryCount = 0;
@@ -278,8 +279,7 @@ class _VorhangLiveChatScreenState extends State<VorhangLiveChatScreen> {
       _messageController.clear();
       if (mounted) {
         setState(() {
-          final exists =
-              _messages.any((m) => m['id'] == serverMsg['id']);
+          final exists = _messages.any((m) => m['id'] == serverMsg['id']);
           if (!exists) _messages.add(serverMsg);
         });
         WidgetsBinding.instance.addPostFrameCallback((_) => _scrollToBottom());
@@ -434,8 +434,7 @@ class _VorhangLiveChatScreenState extends State<VorhangLiveChatScreen> {
             child: AnimatedContainer(
               duration: const Duration(milliseconds: 200),
               margin: const EdgeInsets.only(right: 8),
-              padding:
-                  const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
               decoration: BoxDecoration(
                 color: isSelected
                     ? _kAccent.withValues(alpha: 0.2)
@@ -497,9 +496,7 @@ class _VorhangLiveChatScreenState extends State<VorhangLiveChatScreen> {
 
   Widget _buildMessageList() {
     if (_isLoading) {
-      return const Center(
-        child: CircularProgressIndicator(color: _kAccent),
-      );
+      return const WBLoading(world: WBWorld.vorhang);
     }
 
     if (_errorMessage != null) {
@@ -606,14 +603,10 @@ class _VorhangLiveChatScreenState extends State<VorhangLiveChatScreen> {
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
         decoration: BoxDecoration(
-          color: filled
-              ? _kAccent.withValues(alpha: 0.85)
-              : Colors.transparent,
+          color: filled ? _kAccent.withValues(alpha: 0.85) : Colors.transparent,
           borderRadius: BorderRadius.circular(24),
           border: Border.all(
-            color: filled
-                ? _kAccent
-                : _kAccent.withValues(alpha: 0.5),
+            color: filled ? _kAccent : _kAccent.withValues(alpha: 0.5),
           ),
         ),
         child: Row(
@@ -642,8 +635,7 @@ class _VorhangLiveChatScreenState extends State<VorhangLiveChatScreen> {
   Widget _buildMessageBubble(Map<String, dynamic> msg) {
     final msgUsername = msg['username']?.toString() ?? '';
     final isOwn = msgUsername.isNotEmpty && msgUsername == _username;
-    final content =
-        (msg['message'] ?? msg['content'] ?? '').toString();
+    final content = (msg['message'] ?? msg['content'] ?? '').toString();
     final createdAt = msg['created_at']?.toString() ?? '';
 
     String? timeLabel;
@@ -663,9 +655,8 @@ class _VorhangLiveChatScreenState extends State<VorhangLiveChatScreen> {
       margin: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
-        color: isOwn
-            ? _kAccent.withValues(alpha: 0.15)
-            : const Color(0xFF120D1A),
+        color:
+            isOwn ? _kAccent.withValues(alpha: 0.15) : const Color(0xFF120D1A),
         borderRadius: BorderRadius.circular(12),
         border: Border.all(
           color: isOwn
@@ -678,13 +669,11 @@ class _VorhangLiveChatScreenState extends State<VorhangLiveChatScreen> {
             isOwn ? CrossAxisAlignment.end : CrossAxisAlignment.start,
         children: [
           Row(
-            mainAxisAlignment: isOwn
-                ? MainAxisAlignment.end
-                : MainAxisAlignment.start,
+            mainAxisAlignment:
+                isOwn ? MainAxisAlignment.end : MainAxisAlignment.start,
             children: [
               if (!isOwn) ...[
-                Text(avatarEmoji,
-                    style: const TextStyle(fontSize: 14)),
+                Text(avatarEmoji, style: const TextStyle(fontSize: 14)),
                 const SizedBox(width: 6),
               ],
               Flexible(

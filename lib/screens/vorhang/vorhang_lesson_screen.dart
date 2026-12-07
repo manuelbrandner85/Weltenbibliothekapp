@@ -14,10 +14,11 @@ import '../../services/module_rating_service.dart'; // ⭐ V-X5
 import '../../services/storage_service.dart'; // 📝 I1
 import '../../services/vorhang_lesson_notes_service.dart'; // 📝 I1
 import '../../services/vorhang_service.dart';
-import '../../theme/wb_cinematic_tokens.dart';
 import '../../widgets/cinematic/wb_glass_app_bar.dart';
 import '../../widgets/wb_cached_image.dart';
 import 'vorhang_page_route.dart';
+
+import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
 
 /// 🎭 VORHANG Lesson Screen
 ///
@@ -119,9 +120,9 @@ class _VorhangLessonScreenState extends State<VorhangLessonScreen> {
       final uri = Uri.parse(
         '${ApiConfig.workerUrl}/api/vorhang/youtube/${Uri.encodeComponent(widget.moduleCode)}',
       );
-      final res = await http
-          .get(uri, headers: {'Accept': 'application/json'})
-          .timeout(const Duration(seconds: 15));
+      final res = await http.get(uri, headers: {
+        'Accept': 'application/json'
+      }).timeout(const Duration(seconds: 15));
       final fetched = <Map<String, dynamic>>[];
       if (res.statusCode == 200) {
         final data = jsonDecode(res.body) as Map<String, dynamic>;
@@ -321,26 +322,21 @@ class _VorhangLessonScreenState extends State<VorhangLessonScreen> {
         ),
         body: SafeArea(
           child: _loading
-              ? const Center(
-                  child: CircularProgressIndicator(
-                    color: _gold,
-                    strokeWidth: 2,
-                  ),
-                )
+              ? const WBLoading(world: WBWorld.vorhang)
               : _error != null
-              ? _buildError()
-              : _module == null
-              ? const SizedBox.shrink()
-              : TabBarView(
-                  children: [
-                    _buildTheoryTab(),
-                    _buildCaseStudyTab(),
-                    _buildExerciseTab(),
-                    _buildTestTab(),
-                    _buildVideosTab(),
-                    _LessonNotesTab(moduleCode: widget.moduleCode),
-                  ],
-                ),
+                  ? _buildError()
+                  : _module == null
+                      ? const SizedBox.shrink()
+                      : TabBarView(
+                          children: [
+                            _buildTheoryTab(),
+                            _buildCaseStudyTab(),
+                            _buildExerciseTab(),
+                            _buildTestTab(),
+                            _buildVideosTab(),
+                            _LessonNotesTab(moduleCode: widget.moduleCode),
+                          ],
+                        ),
         ),
       ),
     );
@@ -740,18 +736,16 @@ class _VorhangLessonScreenState extends State<VorhangLessonScreen> {
                         : const Color(0xFF8B0000).withValues(alpha: 0.4),
                     borderRadius: BorderRadius.circular(10),
                     border: Border.all(
-                      color: _quizPassed
-                          ? Colors.greenAccent
-                          : Colors.redAccent,
+                      color:
+                          _quizPassed ? Colors.greenAccent : Colors.redAccent,
                     ),
                   ),
                   child: Row(
                     children: [
                       Icon(
                         _quizPassed ? Icons.check_circle : Icons.cancel,
-                        color: _quizPassed
-                            ? Colors.greenAccent
-                            : Colors.redAccent,
+                        color:
+                            _quizPassed ? Colors.greenAccent : Colors.redAccent,
                         size: 24,
                       ),
                       const SizedBox(width: 10),
@@ -998,7 +992,7 @@ class _VorhangLessonScreenState extends State<VorhangLessonScreen> {
         onTap: _quizSubmitted
             ? null
             : () =>
-                  setState(() => _selectedAnswers[questionIndex] = optionIndex),
+                setState(() => _selectedAnswers[questionIndex] = optionIndex),
         borderRadius: BorderRadius.circular(8),
         child: Container(
           margin: const EdgeInsets.only(bottom: 6),
@@ -1087,9 +1081,7 @@ class _VorhangLessonScreenState extends State<VorhangLessonScreen> {
         if (_loadingVideos)
           const Padding(
             padding: EdgeInsets.all(32),
-            child: Center(
-              child: CircularProgressIndicator(color: _gold, strokeWidth: 2),
-            ),
+            child: WBLoading(world: WBWorld.vorhang),
           )
         else if (_videos.isEmpty)
           Padding(
@@ -1118,8 +1110,7 @@ class _VorhangLessonScreenState extends State<VorhangLessonScreen> {
   Widget _buildVideoCard(Map<String, dynamic> v) {
     final title = (v['title'] as String?) ?? 'Video';
     final videoId = (v['videoId'] as String?) ?? '';
-    final thumb =
-        (v['thumbnail'] as String?) ??
+    final thumb = (v['thumbnail'] as String?) ??
         'https://img.youtube.com/vi/$videoId/mqdefault.jpg';
     final channel = (v['channel'] as String?) ?? '';
 
@@ -1552,9 +1543,7 @@ class _LessonNotesTabState extends State<_LessonNotesTab> {
   @override
   Widget build(BuildContext context) {
     if (_loading) {
-      return const Center(
-        child: CircularProgressIndicator(color: _gold, strokeWidth: 2),
-      );
+      return const WBLoading(world: WBWorld.vorhang);
     }
     return Padding(
       padding: const EdgeInsets.fromLTRB(16, 110, 16, 16),
@@ -1593,8 +1582,7 @@ class _LessonNotesTabState extends State<_LessonNotesTab> {
                 height: 1.5,
               ),
               decoration: InputDecoration(
-                hintText:
-                    'Was nimmst du aus dieser Lektion mit? '
+                hintText: 'Was nimmst du aus dieser Lektion mit? '
                     'Schreibe deine Gedanken, Fragen, Erkenntnisse …',
                 hintStyle: TextStyle(
                   color: Colors.white.withValues(alpha: 0.35),

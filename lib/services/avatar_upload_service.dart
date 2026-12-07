@@ -21,6 +21,8 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../config/api_config.dart';
 
+import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
+
 /// Exception mit nutzerlesbarer deutscher Fehlermeldung. Wird von
 /// [AvatarUploadService.uploadAvatarOrThrow] geworfen — Caller kann den Text
 /// 1:1 im Error-Dialog anzeigen.
@@ -244,7 +246,10 @@ class AvatarUploadService {
       for (final ext in ['jpg', 'jpeg', 'png', 'webp']) {
         try {
           await client.storage.from('avatars').remove(['$userId/avatar.$ext']);
-        } catch (e) { if (kDebugMode) debugPrint('avatar_upload_service: silent catch -> $e'); }
+        } catch (e) {
+          if (kDebugMode)
+            debugPrint('avatar_upload_service: silent catch -> $e');
+        }
       }
       await client
           .from('profiles')
@@ -308,9 +313,7 @@ class AvatarUploadService {
                   width: size,
                   height: size,
                   fit: BoxFit.cover,
-                  placeholder: (context, url) => const Center(
-                    child: CircularProgressIndicator(),
-                  ),
+                  placeholder: (context, url) => const WBLoading(),
                   errorWidget: (context, url, error) => Icon(
                     Icons.person,
                     size: size * 0.6,

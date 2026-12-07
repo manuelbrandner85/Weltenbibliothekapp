@@ -6,6 +6,8 @@ import '../services/youtube_service.dart';
 import '_youtube_web_iframe_stub.dart'
     if (dart.library.html) '_youtube_web_iframe_web.dart';
 
+import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
+
 /// Inline YouTube-Player via WebView. Fängt Error 153 (Embedding-Sperre)
 /// per YT-IFrame-API ab und zeigt Fallback-Thumbnail + Button der intern in m.youtube.com öffnet.
 class YoutubePlayerInline extends StatefulWidget {
@@ -173,11 +175,7 @@ function onYouTubeIframeAPIReady() {
                     children: [
                       if (_controller != null)
                         WebViewWidget(controller: _controller!),
-                      if (_loading && !_hasError)
-                        const Center(
-                          child: CircularProgressIndicator(
-                              color: Colors.red, strokeWidth: 2),
-                        ),
+                      if (_loading && !_hasError) const WBLoading(),
                     ],
                   ),
           ),

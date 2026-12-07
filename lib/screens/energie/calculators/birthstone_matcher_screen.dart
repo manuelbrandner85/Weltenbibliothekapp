@@ -13,8 +13,9 @@ import '../../../services/streak_tracking_service.dart';
 import '../../../widgets/cinematic/wb_ambient_particles.dart';
 import '../../../widgets/cinematic/wb_glass_app_bar.dart';
 import '../../../widgets/cinematic/wb_vignette.dart';
-import '../../../theme/wb_cinematic_tokens.dart';
 import 'crystal_ritual_screen.dart';
+
+import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
 
 class BirthstoneMatcherScreen extends StatefulWidget {
   const BirthstoneMatcherScreen({super.key});
@@ -108,7 +109,7 @@ class _BirthstoneMatcherScreenState extends State<BirthstoneMatcherScreen> {
             child: Padding(
               padding: const EdgeInsets.fromLTRB(20, 60, 20, 24),
               child: _loading
-                  ? const Center(child: CircularProgressIndicator())
+                  ? const WBLoading(world: WBWorld.energie)
                   : _profile == null
                       ? _noProfile()
                       : _matches(),

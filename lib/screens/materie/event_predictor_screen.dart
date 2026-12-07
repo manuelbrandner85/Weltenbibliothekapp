@@ -9,6 +9,8 @@ import 'package:url_launcher/url_launcher.dart';
 import '../../services/free_api_service.dart';
 import '../../services/supabase_service.dart';
 
+import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
+
 class EventPredictorScreen extends StatefulWidget {
   const EventPredictorScreen({super.key});
 
@@ -307,7 +309,7 @@ class _EventPredictorScreenState extends State<EventPredictorScreen>
         const SizedBox(height: 12),
         Expanded(
           child: _isLoading
-              ? const Center(child: CircularProgressIndicator(color: _accent))
+              ? const WBLoading(world: WBWorld.materie)
               : (_filteredPredictions?.isEmpty ?? true)
                   ? Center(
                       child: Text('Keine Vorhersagen gefunden',
@@ -868,8 +870,7 @@ class _CommunityVotingTabState extends State<_CommunityVotingTab> {
   @override
   Widget build(BuildContext context) {
     if (_loading) {
-      return const Center(
-          child: CircularProgressIndicator(color: Color(0xFF2196F3)));
+      return const WBLoading(world: WBWorld.materie);
     }
     if (_ranks.isEmpty) {
       return RefreshIndicator(
@@ -1008,8 +1009,7 @@ class _ArchivTabState extends State<_ArchivTab> {
   @override
   Widget build(BuildContext context) {
     if (_loading) {
-      return const Center(
-          child: CircularProgressIndicator(color: Color(0xFF2196F3)));
+      return const WBLoading(world: WBWorld.materie);
     }
     if (_outcomes.isEmpty) {
       return RefreshIndicator(

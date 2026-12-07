@@ -109,8 +109,7 @@ class NumerologyService {
     final expression = calculateExpressionNumber(firstName, lastName);
 
     // Gewichtete Summe
-    final frequency =
-        (lifePath * 0.4) +
+    final frequency = (lifePath * 0.4) +
         (nameVibration * 0.3) +
         (soul * 0.2) +
         (expression * 0.1);

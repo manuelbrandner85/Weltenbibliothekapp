@@ -126,8 +126,7 @@ class _ModerationSheetState extends State<_ModerationSheet> {
             child: _loading
                 ? const Padding(
                     padding: EdgeInsets.all(24),
-                    child: Center(
-                        child: CircularProgressIndicator(strokeWidth: 2)),
+                    child: WBLoading(),
                   )
                 : _reports.isEmpty
                     ? const Padding(

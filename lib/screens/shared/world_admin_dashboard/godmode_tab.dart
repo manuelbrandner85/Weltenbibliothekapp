@@ -668,7 +668,7 @@ class _GodModeTabState extends State<_GodModeTab>
                   if (snap.connectionState != ConnectionState.done)
                     const Padding(
                       padding: EdgeInsets.symmetric(vertical: 30),
-                      child: Center(child: CircularProgressIndicator()),
+                      child: WBLoading(),
                     )
                   else
                     SelectableText(
@@ -875,7 +875,7 @@ class _GodModeTabState extends State<_GodModeTab>
                   if (snap.connectionState != ConnectionState.done)
                     const Padding(
                       padding: EdgeInsets.symmetric(vertical: 40),
-                      child: Center(child: CircularProgressIndicator()),
+                      child: WBLoading(),
                     )
                   else if (subs.isEmpty)
                     const Padding(
@@ -1027,7 +1027,7 @@ class _GodModeTabState extends State<_GodModeTab>
                   if (snap.connectionState != ConnectionState.done)
                     const Padding(
                       padding: EdgeInsets.symmetric(vertical: 30),
-                      child: Center(child: CircularProgressIndicator()),
+                      child: WBLoading(),
                     )
                   else
                     SelectableText(
@@ -2019,7 +2019,7 @@ class _GodModeTabState extends State<_GodModeTab>
           if (_loadingTopics)
             const Padding(
               padding: EdgeInsets.symmetric(vertical: 24),
-              child: Center(child: CircularProgressIndicator()),
+              child: WBLoading(),
             )
           else if (_topics.isEmpty)
             Padding(
@@ -2224,7 +2224,7 @@ class _GodModeTabState extends State<_GodModeTab>
       backgroundColor: const Color(0xFF12121E),
       onRefresh: _loadRequests,
       child: _loadingReqs
-          ? const Center(child: CircularProgressIndicator())
+          ? const WBLoading()
           : _requests.isEmpty
               ? Center(
                   child: Text(
@@ -2264,7 +2264,7 @@ class _GodModeTabState extends State<_GodModeTab>
       backgroundColor: const Color(0xFF12121E),
       onRefresh: _loadRepo,
       child: _loadingRepo
-          ? const Center(child: CircularProgressIndicator())
+          ? const WBLoading()
           : ListView(
               padding: const EdgeInsets.all(14),
               children: [
@@ -2742,7 +2742,7 @@ class _GodModeTabState extends State<_GodModeTab>
                   if (snap.connectionState != ConnectionState.done)
                     const Padding(
                       padding: EdgeInsets.symmetric(vertical: 40),
-                      child: Center(child: CircularProgressIndicator()),
+                      child: WBLoading(),
                     )
                   else if ((snap.data ?? '').isEmpty)
                     const Padding(

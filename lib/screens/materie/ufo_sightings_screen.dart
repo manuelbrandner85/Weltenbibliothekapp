@@ -8,8 +8,9 @@ import 'package:url_launcher/url_launcher.dart';
 import '../../services/free_api_service.dart';
 import '../../services/group_tools_service.dart';
 import '../../services/user_service.dart';
-import '../../theme/wb_cinematic_tokens.dart';
 import '../../widgets/cinematic/wb_glass_app_bar.dart';
+
+import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Design-Tokens (Materie – Rot)
@@ -413,7 +414,7 @@ class _UfoSightingsScreenState extends State<UfoSightingsScreen>
 
   Widget _buildCommunityTab() {
     if (_loadingSightings) {
-      return const Center(child: CircularProgressIndicator(color: _kAccent));
+      return const WBLoading(world: WBWorld.materie);
     }
     if (_sightingsError != null) {
       return _errorView(_sightingsError!, _loadSightings);
@@ -584,7 +585,7 @@ class _UfoSightingsScreenState extends State<UfoSightingsScreen>
 
   Widget _buildNasaTab() {
     if (_loadingFireballs) {
-      return const Center(child: CircularProgressIndicator(color: _kAccent));
+      return const WBLoading(world: WBWorld.materie);
     }
     if (_fireballsError != null) {
       return _errorView(_fireballsError!, _loadFireballs);
@@ -863,8 +864,7 @@ class _UfoSightingsScreenState extends State<UfoSightingsScreen>
               if (_loadingRadar)
                 const Padding(
                   padding: EdgeInsets.symmetric(vertical: 32),
-                  child:
-                      Center(child: CircularProgressIndicator(color: _kAccent)),
+                  child: WBLoading(world: WBWorld.materie),
                 ),
               if (!_loadingRadar && _aircraft.isNotEmpty) _aircraftListHeader(),
             ],

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 // OpenClaw v2.0
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
 import 'portal_home_screen.dart'; // ORIGINAL CINEMA-QUALITY PORTAL
 import 'shared/onboarding_enhanced_screen.dart'; // ONBOARDING
 
@@ -170,13 +171,7 @@ class _IntroImageScreenState extends State<IntroImageScreen>
               ),
 
             // ✅ LOADING INDICATOR während Bild lädt
-            if (!_imageLoaded)
-              const Center(
-                child: CircularProgressIndicator(
-                  color: Colors.white54,
-                  strokeWidth: 2,
-                ),
-              ),
+            if (!_imageLoaded) const WBLoading(),
 
             // Überspringen-Button (oben rechts)
             SafeArea(

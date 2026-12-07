@@ -19,8 +19,9 @@ import 'package:graphview/GraphView.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../services/free_api_service.dart';
-import '../../theme/wb_cinematic_tokens.dart';
 import '../../widgets/cinematic/wb_glass_app_bar.dart';
+
+import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
 
 const _kAccent = Color(0xFFE53935);
 const _kSurface = Color(0xFF1A0000);
@@ -185,8 +186,7 @@ class _ConspiracyNetworkScreenState extends State<ConspiracyNetworkScreen> {
           WikidataEntry(
             id: curatedQid,
             label: results.isNotEmpty ? results.first.label : query,
-            description:
-                results.isNotEmpty ? results.first.description : null,
+            description: results.isNotEmpty ? results.first.description : null,
             url: 'https://www.wikidata.org/wiki/$curatedQid',
           ),
         ];
@@ -328,8 +328,7 @@ class _ConspiracyNetworkScreenState extends State<ConspiracyNetworkScreen> {
         id: synthId,
         label: r.targetLabel,
         description: null,
-        url:
-            'https://dbpedia.org/page/${Uri.encodeComponent(r.targetLabel)}',
+        url: 'https://dbpedia.org/page/${Uri.encodeComponent(r.targetLabel)}',
       ));
       _typeMap[synthId] = 'concept';
       _allRelations.add(WikidataRelation(
@@ -367,8 +366,7 @@ class _ConspiracyNetworkScreenState extends State<ConspiracyNetworkScreen> {
         }
       }
       if (newIds.isNotEmpty) {
-        final cls =
-            await _api.fetchWikidataClassification(newIds.toList());
+        final cls = await _api.fetchWikidataClassification(newIds.toList());
         _typeMap.addAll(cls);
       }
       _applyFilters();
@@ -448,10 +446,8 @@ class _ConspiracyNetworkScreenState extends State<ConspiracyNetworkScreen> {
   }
 
   void _showNodeDetail(WikidataEntry entry) {
-    final outRels =
-        _allRelations.where((r) => r.sourceId == entry.id).toList();
-    final inRels =
-        _allRelations.where((r) => r.targetId == entry.id).toList();
+    final outRels = _allRelations.where((r) => r.sourceId == entry.id).toList();
+    final inRels = _allRelations.where((r) => r.targetId == entry.id).toList();
     showModalBottomSheet(
       context: context,
       backgroundColor: _kSurface,
@@ -514,12 +510,10 @@ class _ConspiracyNetworkScreenState extends State<ConspiracyNetworkScreen> {
   void _showStatsSheet() {
     final degrees = _computeDegrees(_allRelations);
     final topNodes = _allEntries.values.toList()
-      ..sort(
-          (a, b) => (degrees[b.id] ?? 0).compareTo(degrees[a.id] ?? 0));
+      ..sort((a, b) => (degrees[b.id] ?? 0).compareTo(degrees[a.id] ?? 0));
     final propCounts = <String, int>{};
     for (final r in _allRelations) {
-      propCounts[r.propertyLabel] =
-          (propCounts[r.propertyLabel] ?? 0) + 1;
+      propCounts[r.propertyLabel] = (propCounts[r.propertyLabel] ?? 0) + 1;
     }
     final topProps = propCounts.entries.toList()
       ..sort((a, b) => b.value.compareTo(a.value));
@@ -550,8 +544,7 @@ class _ConspiracyNetworkScreenState extends State<ConspiracyNetworkScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final hasFilter =
-        _typeFilter.isNotEmpty || _propertyFilter.isNotEmpty;
+    final hasFilter = _typeFilter.isNotEmpty || _propertyFilter.isNotEmpty;
     return Scaffold(
       backgroundColor: const Color(0xFF04080F),
       appBar: WBGlassAppBar(
@@ -560,8 +553,7 @@ class _ConspiracyNetworkScreenState extends State<ConspiracyNetworkScreen> {
         actions: [
           if (_allEntries.isNotEmpty)
             IconButton(
-              icon:
-                  const Icon(Icons.bar_chart_rounded, color: _kAccent),
+              icon: const Icon(Icons.bar_chart_rounded, color: _kAccent),
               tooltip: 'Statistiken',
               onPressed: _showStatsSheet,
             ),
@@ -594,8 +586,7 @@ class _ConspiracyNetworkScreenState extends State<ConspiracyNetworkScreen> {
           _buildLegend(),
           Expanded(
             child: _loading
-                ? const Center(
-                    child: CircularProgressIndicator(color: _kAccent))
+                ? const WBLoading(world: WBWorld.materie)
                 : _displayEntries.isEmpty
                     ? _buildEmpty(hasFilter)
                     : _viewMode == _ViewMode.graph
@@ -639,8 +630,7 @@ class _ConspiracyNetworkScreenState extends State<ConspiracyNetworkScreen> {
       height: 44,
       child: ListView.separated(
         scrollDirection: Axis.horizontal,
-        padding:
-            const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
         itemCount: _seeds.length,
         separatorBuilder: (_, __) => const SizedBox(width: 8),
         itemBuilder: (_, i) {
@@ -654,21 +644,18 @@ class _ConspiracyNetworkScreenState extends State<ConspiracyNetworkScreen> {
             },
             child: AnimatedContainer(
               duration: const Duration(milliseconds: 200),
-              padding:
-                  const EdgeInsets.symmetric(horizontal: 14, vertical: 4),
+              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 4),
               decoration: BoxDecoration(
                 color: active ? _kAccent : _kSurface,
                 borderRadius: BorderRadius.circular(20),
-                border: Border.all(
-                    color: active ? _kAccent : Colors.white12),
+                border: Border.all(color: active ? _kAccent : Colors.white12),
               ),
               child: Text(
                 seed,
                 style: TextStyle(
                   color: active ? Colors.white : Colors.white60,
                   fontSize: 12,
-                  fontWeight:
-                      active ? FontWeight.bold : FontWeight.normal,
+                  fontWeight: active ? FontWeight.bold : FontWeight.normal,
                 ),
               ),
             ),
@@ -685,25 +672,20 @@ class _ConspiracyNetworkScreenState extends State<ConspiracyNetworkScreen> {
         children: [
           TextButton.icon(
             style: TextButton.styleFrom(
-              padding:
-                  const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-              backgroundColor: hasFilter
-                  ? _kAccent.withValues(alpha: 0.15)
-                  : _kSurface,
+              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+              backgroundColor:
+                  hasFilter ? _kAccent.withValues(alpha: 0.15) : _kSurface,
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(20),
-                side: BorderSide(
-                    color: hasFilter ? _kAccent : Colors.white12),
+                side: BorderSide(color: hasFilter ? _kAccent : Colors.white12),
               ),
             ),
             icon: Icon(Icons.filter_list_rounded,
-                size: 16,
-                color: hasFilter ? _kAccent : Colors.white60),
+                size: 16, color: hasFilter ? _kAccent : Colors.white60),
             label: Text(
               hasFilter ? 'Filter aktiv' : 'Filter',
               style: TextStyle(
-                  color: hasFilter ? _kAccent : Colors.white60,
-                  fontSize: 12),
+                  color: hasFilter ? _kAccent : Colors.white60, fontSize: 12),
             ),
             onPressed: _showFilterSheet,
           ),
@@ -716,8 +698,7 @@ class _ConspiracyNetworkScreenState extends State<ConspiracyNetworkScreen> {
                 _applyFilters();
               }),
               child: Container(
-                padding: const EdgeInsets.symmetric(
-                    horizontal: 8, vertical: 4),
+                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                 decoration: BoxDecoration(
                   color: Colors.white10,
                   borderRadius: BorderRadius.circular(20),
@@ -728,8 +709,7 @@ class _ConspiracyNetworkScreenState extends State<ConspiracyNetworkScreen> {
                     Icon(Icons.close, size: 12, color: Colors.white54),
                     SizedBox(width: 4),
                     Text('Zuruecksetzen',
-                        style: TextStyle(
-                            color: Colors.white54, fontSize: 11)),
+                        style: TextStyle(color: Colors.white54, fontSize: 11)),
                   ],
                 ),
               ),
@@ -753,12 +733,10 @@ class _ConspiracyNetworkScreenState extends State<ConspiracyNetworkScreen> {
             Container(
                 width: 8,
                 height: 8,
-                decoration:
-                    BoxDecoration(color: c, shape: BoxShape.circle)),
+                decoration: BoxDecoration(color: c, shape: BoxShape.circle)),
             const SizedBox(width: 4),
             Text(label,
-                style: const TextStyle(
-                    color: Colors.white70, fontSize: 10)),
+                style: const TextStyle(color: Colors.white70, fontSize: 10)),
           ],
         );
     return Padding(
@@ -811,8 +789,7 @@ class _ConspiracyNetworkScreenState extends State<ConspiracyNetworkScreen> {
         builder: (Node node) {
           final id = node.key!.value as int;
           final wikidataId = _nodeIdToWikidataId[id];
-          final entry =
-              wikidataId == null ? null : _displayEntries[wikidataId];
+          final entry = wikidataId == null ? null : _displayEntries[wikidataId];
           if (entry == null) return const SizedBox.shrink();
           final color = _colorOf(_typeOf(entry));
           final deg = degrees[entry.id] ?? 0;
@@ -831,8 +808,7 @@ class _ConspiracyNetworkScreenState extends State<ConspiracyNetworkScreen> {
   Widget _buildListView() {
     final degrees = _computeDegrees(_displayRelations);
     final list = _displayEntries.values.toList()
-      ..sort(
-          (a, b) => (degrees[b.id] ?? 0).compareTo(degrees[a.id] ?? 0));
+      ..sort((a, b) => (degrees[b.id] ?? 0).compareTo(degrees[a.id] ?? 0));
     return GridView.builder(
       padding: const EdgeInsets.all(12),
       gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
@@ -862,17 +838,15 @@ class _ConspiracyNetworkScreenState extends State<ConspiracyNetworkScreen> {
     for (final e in _displayEntries.values) {
       groups.putIfAbsent(_typeOf(e), () => []).add(e);
     }
-    final sortedTypes = _EntityType.values
-        .where((t) => groups.containsKey(t))
-        .toList();
+    final sortedTypes =
+        _EntityType.values.where((t) => groups.containsKey(t)).toList();
     return ListView.builder(
       padding: const EdgeInsets.all(12),
       itemCount: sortedTypes.length,
       itemBuilder: (_, gi) {
         final type = sortedTypes[gi];
         final nodes = groups[type]!
-          ..sort((a, b) =>
-              (degrees[b.id] ?? 0).compareTo(degrees[a.id] ?? 0));
+          ..sort((a, b) => (degrees[b.id] ?? 0).compareTo(degrees[a.id] ?? 0));
         final color = _colorOf(type);
         return Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -884,8 +858,8 @@ class _ConspiracyNetworkScreenState extends State<ConspiracyNetworkScreen> {
                   Container(
                     width: 10,
                     height: 10,
-                    decoration: BoxDecoration(
-                        color: color, shape: BoxShape.circle),
+                    decoration:
+                        BoxDecoration(color: color, shape: BoxShape.circle),
                   ),
                   const SizedBox(width: 8),
                   Text(_typeLabel(type),
@@ -896,8 +870,8 @@ class _ConspiracyNetworkScreenState extends State<ConspiracyNetworkScreen> {
                           letterSpacing: 0.8)),
                   const SizedBox(width: 8),
                   Text('${nodes.length}',
-                      style: const TextStyle(
-                          color: Colors.white38, fontSize: 12)),
+                      style:
+                          const TextStyle(color: Colors.white38, fontSize: 12)),
                 ],
               ),
             ),
@@ -923,9 +897,7 @@ class _ConspiracyNetworkScreenState extends State<ConspiracyNetworkScreen> {
         mainAxisSize: MainAxisSize.min,
         children: [
           Icon(
-            hasFilter
-                ? Icons.filter_list_off_rounded
-                : Icons.hub_outlined,
+            hasFilter ? Icons.filter_list_off_rounded : Icons.hub_outlined,
             color: Colors.white24,
             size: 64,
           ),
@@ -936,8 +908,7 @@ class _ConspiracyNetworkScreenState extends State<ConspiracyNetworkScreen> {
           ),
           const SizedBox(height: 6),
           Text(msg,
-              style: const TextStyle(
-                  color: Colors.white24, fontSize: 13)),
+              style: const TextStyle(color: Colors.white24, fontSize: 13)),
           if (hasFilter) ...[
             const SizedBox(height: 12),
             TextButton(
@@ -987,8 +958,7 @@ class _GraphNode extends StatelessWidget {
         decoration: BoxDecoration(
           color: _kSurface,
           borderRadius: BorderRadius.circular(20),
-          border:
-              Border.all(color: color, width: 1.2 + sizeRatio * 0.8),
+          border: Border.all(color: color, width: 1.2 + sizeRatio * 0.8),
           boxShadow: [
             BoxShadow(
               color: color.withValues(alpha: 0.25 + sizeRatio * 0.2),
@@ -1004,8 +974,7 @@ class _GraphNode extends StatelessWidget {
           style: TextStyle(
             color: Colors.white,
             fontSize: 9.0 + sizeRatio * 2.0,
-            fontWeight:
-                sizeRatio > 0.5 ? FontWeight.bold : FontWeight.w600,
+            fontWeight: sizeRatio > 0.5 ? FontWeight.bold : FontWeight.w600,
           ),
           textAlign: TextAlign.center,
           maxLines: 2,
@@ -1070,8 +1039,8 @@ class _ListCard extends StatelessWidget {
                 const Spacer(),
                 if (degree > 0)
                   Container(
-                    padding: const EdgeInsets.symmetric(
-                        horizontal: 5, vertical: 2),
+                    padding:
+                        const EdgeInsets.symmetric(horizontal: 5, vertical: 2),
                     decoration: BoxDecoration(
                       color: color.withValues(alpha: 0.15),
                       borderRadius: BorderRadius.circular(8),
@@ -1102,8 +1071,7 @@ class _ListCard extends StatelessWidget {
             Expanded(
               child: Text(
                 entry.description ?? entry.id,
-                style: const TextStyle(
-                    color: Colors.white54, fontSize: 10),
+                style: const TextStyle(color: Colors.white54, fontSize: 10),
                 maxLines: 2,
                 overflow: TextOverflow.ellipsis,
               ),
@@ -1137,13 +1105,11 @@ class _GroupedListTile extends StatelessWidget {
       onTap: onTap,
       child: Container(
         margin: const EdgeInsets.only(bottom: 6),
-        padding:
-            const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
         decoration: BoxDecoration(
           color: _kSurface,
           borderRadius: BorderRadius.circular(10),
-          border:
-              Border.all(color: color.withValues(alpha: 0.25)),
+          border: Border.all(color: color.withValues(alpha: 0.25)),
         ),
         child: Row(
           children: [
@@ -1187,8 +1153,7 @@ class _GroupedListTile extends StatelessWidget {
                           fontSize: 14,
                           fontWeight: FontWeight.bold)),
                 const Text('Links',
-                    style: TextStyle(
-                        color: Colors.white38, fontSize: 9)),
+                    style: TextStyle(color: Colors.white38, fontSize: 9)),
               ],
             ),
           ],
@@ -1281,10 +1246,9 @@ class _FilterSheetState extends State<_FilterSheet> {
                 backgroundColor: _kSurface,
                 selectedColor: color.withValues(alpha: 0.3),
                 checkmarkColor: color,
-                side: BorderSide(
-                    color: active ? color : Colors.white24),
-                onSelected: (v) => setState(
-                    () => v ? _types.add(t) : _types.remove(t)),
+                side: BorderSide(color: active ? color : Colors.white24),
+                onSelected: (v) =>
+                    setState(() => v ? _types.add(t) : _types.remove(t)),
               );
             }).toList(),
           ),
@@ -1307,15 +1271,13 @@ class _FilterSheetState extends State<_FilterSheet> {
                   label: Text(
                     prop,
                     style: TextStyle(
-                        color:
-                            active ? Colors.white : Colors.white60,
+                        color: active ? Colors.white : Colors.white60,
                         fontSize: 11),
                   ),
                   backgroundColor: _kSurface,
                   selectedColor: _kAccent.withValues(alpha: 0.2),
                   checkmarkColor: _kAccent,
-                  side: BorderSide(
-                      color: active ? _kAccent : Colors.white24),
+                  side: BorderSide(color: active ? _kAccent : Colors.white24),
                   onSelected: (v) => setState(
                       () => v ? _props.add(prop) : _props.remove(prop)),
                 );
@@ -1429,9 +1391,7 @@ class _StatsSheet extends StatelessWidget {
                   fontWeight: FontWeight.bold,
                   letterSpacing: 0.8)),
           const SizedBox(height: 8),
-          ..._EntityType.values
-              .where((t) => (typeCounts[t] ?? 0) > 0)
-              .map((t) {
+          ..._EntityType.values.where((t) => (typeCounts[t] ?? 0) > 0).map((t) {
             final count = typeCounts[t] ?? 0;
             final ratio = totalNodes > 0 ? count / totalNodes : 0.0;
             final color = colorOf(t);
@@ -1450,16 +1410,15 @@ class _StatsSheet extends StatelessWidget {
                       child: LinearProgressIndicator(
                         value: ratio,
                         backgroundColor: Colors.white10,
-                        valueColor:
-                            AlwaysStoppedAnimation<Color>(color),
+                        valueColor: AlwaysStoppedAnimation<Color>(color),
                         minHeight: 8,
                       ),
                     ),
                   ),
                   const SizedBox(width: 8),
                   Text('$count',
-                      style: const TextStyle(
-                          color: Colors.white60, fontSize: 11)),
+                      style:
+                          const TextStyle(color: Colors.white60, fontSize: 11)),
                 ],
               ),
             );
@@ -1484,8 +1443,7 @@ class _StatsSheet extends StatelessWidget {
                       width: 20,
                       child: Text('${e.key + 1}.',
                           style: const TextStyle(
-                              color: Colors.white38,
-                              fontSize: 11)),
+                              color: Colors.white38, fontSize: 11)),
                     ),
                     Expanded(
                       child: Text(node.label,
@@ -1501,8 +1459,8 @@ class _StatsSheet extends StatelessWidget {
                         borderRadius: BorderRadius.circular(6),
                       ),
                       child: Text('$deg Links',
-                          style: const TextStyle(
-                              color: _kAccent, fontSize: 10)),
+                          style:
+                              const TextStyle(color: _kAccent, fontSize: 10)),
                     ),
                   ],
                 ),
@@ -1525,8 +1483,7 @@ class _StatsSheet extends StatelessWidget {
                       Expanded(
                         child: Text(e.key,
                             style: const TextStyle(
-                                color: Colors.white70,
-                                fontSize: 12)),
+                                color: Colors.white70, fontSize: 12)),
                       ),
                       Text('${e.value}x',
                           style: const TextStyle(
@@ -1566,8 +1523,7 @@ class _StatTile extends StatelessWidget {
                     fontWeight: FontWeight.bold)),
             const SizedBox(height: 2),
             Text(label,
-                style: const TextStyle(
-                    color: Colors.white54, fontSize: 10),
+                style: const TextStyle(color: Colors.white54, fontSize: 10),
                 textAlign: TextAlign.center),
           ],
         ),
@@ -1665,14 +1621,11 @@ class _NodeDetailSheet extends StatelessWidget {
           ),
           const SizedBox(height: 10),
           Text('ID: ${entry.id}',
-              style: const TextStyle(
-                  color: Colors.white38, fontSize: 12)),
-          if (entry.description != null &&
-              entry.description!.isNotEmpty) ...[
+              style: const TextStyle(color: Colors.white38, fontSize: 12)),
+          if (entry.description != null && entry.description!.isNotEmpty) ...[
             const SizedBox(height: 10),
             Text(entry.description!,
-                style: const TextStyle(
-                    color: Colors.white70, fontSize: 14)),
+                style: const TextStyle(color: Colors.white70, fontSize: 14)),
           ],
           const SizedBox(height: 12),
           Row(
@@ -1729,11 +1682,9 @@ class _NodeDetailSheet extends StatelessWidget {
                   style: ElevatedButton.styleFrom(
                     backgroundColor: color,
                     foregroundColor: Colors.white,
-                    padding:
-                        const EdgeInsets.symmetric(vertical: 12),
+                    padding: const EdgeInsets.symmetric(vertical: 12),
                   ),
-                  icon: const Icon(Icons.account_tree_outlined,
-                      size: 16),
+                  icon: const Icon(Icons.account_tree_outlined, size: 16),
                   label: const Text('Netzwerk erweitern'),
                   onPressed: onExpand,
                 ),
@@ -1744,8 +1695,7 @@ class _NodeDetailSheet extends StatelessWidget {
                   style: OutlinedButton.styleFrom(
                     foregroundColor: color,
                     side: BorderSide(color: color),
-                    padding:
-                        const EdgeInsets.symmetric(vertical: 12),
+                    padding: const EdgeInsets.symmetric(vertical: 12),
                   ),
                   icon: const Icon(Icons.open_in_new, size: 14),
                   label: const Text('Wikidata'),
@@ -1767,9 +1717,8 @@ class _NodeDetailSheet extends StatelessWidget {
 
   Widget _relTile(WikidataRelation r, {required bool outgoing}) {
     final otherId = outgoing ? r.targetId : r.sourceId;
-    final otherLabel = outgoing
-        ? r.targetLabel
-        : (onResolveLabel(r.sourceId) ?? r.sourceId);
+    final otherLabel =
+        outgoing ? r.targetLabel : (onResolveLabel(r.sourceId) ?? r.sourceId);
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 3),
       child: Row(
@@ -1781,20 +1730,18 @@ class _NodeDetailSheet extends StatelessWidget {
           Expanded(
             child: RichText(
               text: TextSpan(
-                style: const TextStyle(
-                    color: Colors.white70, fontSize: 12),
+                style: const TextStyle(color: Colors.white70, fontSize: 12),
                 children: [
                   TextSpan(
                       text: r.propertyLabel,
                       style: const TextStyle(
-                          color: _kAccent,
-                          fontWeight: FontWeight.bold)),
+                          color: _kAccent, fontWeight: FontWeight.bold)),
                   const TextSpan(text: '  '),
                   TextSpan(text: otherLabel),
                   TextSpan(
                       text: '  ($otherId)',
-                      style: const TextStyle(
-                          color: Colors.white38, fontSize: 10)),
+                      style:
+                          const TextStyle(color: Colors.white38, fontSize: 10)),
                 ],
               ),
             ),
@@ -1834,12 +1781,9 @@ class _StatPill extends StatelessWidget {
             const SizedBox(height: 2),
             Text(value,
                 style: TextStyle(
-                    color: color,
-                    fontSize: 15,
-                    fontWeight: FontWeight.bold)),
+                    color: color, fontSize: 15, fontWeight: FontWeight.bold)),
             Text(label,
-                style: const TextStyle(
-                    color: Colors.white38, fontSize: 9)),
+                style: const TextStyle(color: Colors.white38, fontSize: 9)),
           ],
         ),
       ),

@@ -21,11 +21,11 @@ import 'package:share_plus/share_plus.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../models/knowledge_extended_models.dart';
-import '../../theme/wb_cinematic_tokens.dart';
 import '../../widgets/cinematic/wb_ambient_particles.dart';
 import '../../widgets/cinematic/wb_glass_app_bar.dart';
 import '../../widgets/cinematic/wb_vignette.dart';
 
+import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
 // ---------------------------------------------------------------------------
 // World palette helper
 // ---------------------------------------------------------------------------
@@ -693,12 +693,7 @@ class _CinematicBookReaderScreenState extends State<CinematicBookReaderScreen>
           errorBuilder: (_, __, ___) => _fallbackCover(),
           loadingBuilder: (ctx, child, prog) {
             if (prog == null) return child;
-            return Center(
-              child: CircularProgressIndicator(
-                color: _palette.accent,
-                strokeWidth: 2,
-              ),
-            );
+            return const WBLoading();
           },
         ),
       ),

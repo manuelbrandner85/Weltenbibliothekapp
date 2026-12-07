@@ -613,7 +613,9 @@ class AchievementService {
             'xp': achievement.xpReward,
           },
         );
-      } catch (e) { if (kDebugMode) debugPrint('achievement_service: silent catch -> $e'); }
+      } catch (e) {
+        if (kDebugMode) debugPrint('achievement_service: silent catch -> $e');
+      }
     });
 
     for (final listener in _unlockListeners) {
@@ -679,7 +681,9 @@ class AchievementService {
                 'Herzlichen Glückwunsch! Du hast Level $newLevel erreicht! 🎉',
             data: {'new_level': newLevel},
           );
-        } catch (e) { if (kDebugMode) debugPrint('achievement_service: silent catch -> $e'); }
+        } catch (e) {
+          if (kDebugMode) debugPrint('achievement_service: silent catch -> $e');
+        }
       });
     }
 

@@ -36,8 +36,7 @@ class MoonPhaseScreen extends StatelessWidget {
       surface: _kEnSurface,
       background: _kEnBg,
       endpoint: '/api/intel/moon',
-      sourceText:
-          'Aktuelle Mondphase und 7-Tage-Vorschau. Neumond steht fuer '
+      sourceText: 'Aktuelle Mondphase und 7-Tage-Vorschau. Neumond steht fuer '
           'Neuanfaenge und Intention, Vollmond fuer Fuelle, Loslassen und '
           'Enthuellung. Viele Rituale richten sich nach dem Mondkalender.',
       sources: const [OsintSource('FarmSense', 'https://www.farmsense.net')],
@@ -85,7 +84,8 @@ class SchumannResonanceScreen extends StatelessWidget {
           'Stuerme) gelten in der Bewusstseinsforschung als Phasen erhoehter '
           'Sensitivitaet und veraenderten Wohlbefindens.',
       sources: const [OsintSource('NOAA SWPC', 'https://www.swpc.noaa.gov')],
-      headerNote: 'Kp-Index 0-9. Hoehere Werte = staerkere geomagnetische Aktivitaet.',
+      headerNote:
+          'Kp-Index 0-9. Hoehere Werte = staerkere geomagnetische Aktivitaet.',
       mapper: (e) {
         final kp = (e['kp'] as num?)?.toDouble() ?? 0;
         final time = (e['time'] ?? '').toString();
@@ -179,7 +179,8 @@ class _BiorhythmScreenState extends State<BiorhythmScreen> {
           Icon(Icons.favorite_rounded, color: _kEnergie, size: 22),
           SizedBox(width: 8),
           Text('Bio-Rhythmus',
-              style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
+              style:
+                  TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
         ]),
       ),
       body: ListView(
@@ -225,10 +226,18 @@ class _BiorhythmScreenState extends State<BiorhythmScreen> {
               child: Text('$_daysAlive Tage gelebt',
                   style: TextStyle(color: muted, fontSize: 12)),
             ),
-            _cycleCard('Koerper', '23-Tage-Zyklus - Kraft, Ausdauer, Vitalitaet',
-                _cycle(23), const Color(0xFFE53935), Icons.fitness_center_rounded),
-            _cycleCard('Seele', '28-Tage-Zyklus - Gefuehle, Stimmung, Kreativitaet',
-                _cycle(28), _kEnergie, Icons.favorite_rounded),
+            _cycleCard(
+                'Koerper',
+                '23-Tage-Zyklus - Kraft, Ausdauer, Vitalitaet',
+                _cycle(23),
+                const Color(0xFFE53935),
+                Icons.fitness_center_rounded),
+            _cycleCard(
+                'Seele',
+                '28-Tage-Zyklus - Gefuehle, Stimmung, Kreativitaet',
+                _cycle(28),
+                _kEnergie,
+                Icons.favorite_rounded),
             _cycleCard('Geist', '33-Tage-Zyklus - Denken, Logik, Konzentration',
                 _cycle(33), const Color(0xFF00B0FF), Icons.psychology_rounded),
           ],

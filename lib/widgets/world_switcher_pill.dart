@@ -155,9 +155,8 @@ class _WorldDot extends StatelessWidget {
                 style: GoogleFonts.inter(
                   fontSize: 7.5,
                   fontWeight: isCurrent ? FontWeight.w700 : FontWeight.w400,
-                  color: isCurrent
-                      ? color
-                      : Colors.white.withValues(alpha: 0.38),
+                  color:
+                      isCurrent ? color : Colors.white.withValues(alpha: 0.38),
                   letterSpacing: 0.2,
                   height: 1.0,
                 ),

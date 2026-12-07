@@ -160,7 +160,10 @@ class ProfileRestoreService {
           if (p != null) await _sync.saveEnergieProfile(p);
         }
         if (kDebugMode) debugPrint('☁️ Background-Sync OK: $world/$username');
-      } catch (e) { if (kDebugMode) debugPrint('profile_restore_service: silent catch -> $e'); }
+      } catch (e) {
+        if (kDebugMode)
+          debugPrint('profile_restore_service: silent catch -> $e');
+      }
     });
   }
 

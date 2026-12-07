@@ -7,7 +7,8 @@ part of '../world_admin_dashboard.dart';
 class _InsightsTab extends StatefulWidget {
   final Color accent, accentBright;
   final AdminState admin;
-  const _InsightsTab({required this.accent, required this.accentBright, required this.admin});
+  const _InsightsTab(
+      {required this.accent, required this.accentBright, required this.admin});
 
   @override
   State<_InsightsTab> createState() => _InsightsTabState();
@@ -67,9 +68,11 @@ class _InsightsTabState extends State<_InsightsTab> {
 
   void _subscribeOnline() {
     try {
-      final fiveMinAgo = DateTime.now().toUtc().subtract(const Duration(minutes: 5));
+      final fiveMinAgo =
+          DateTime.now().toUtc().subtract(const Duration(minutes: 5));
       _channel = supabase
-          .channel('admin-insights-online-${DateTime.now().millisecondsSinceEpoch}')
+          .channel(
+              'admin-insights-online-${DateTime.now().millisecondsSinceEpoch}')
           .onPostgresChanges(
             event: PostgresChangeEvent.all,
             schema: 'public',
@@ -95,17 +98,21 @@ class _InsightsTabState extends State<_InsightsTab> {
                     ..clear()
                     ..addAll(worlds);
                 });
-              } catch (e) { if (kDebugMode) debugPrint('insights_tab: silent catch -> $e'); }
+              } catch (e) {
+                if (kDebugMode) debugPrint('insights_tab: silent catch -> $e');
+              }
             },
           )
           .subscribe();
-    } catch (e) { if (kDebugMode) debugPrint('insights_tab: silent catch -> $e'); }
+    } catch (e) {
+      if (kDebugMode) debugPrint('insights_tab: silent catch -> $e');
+    }
   }
 
   @override
   Widget build(BuildContext context) {
     if (_loading) {
-      return Center(child: CircularProgressIndicator(color: widget.accent));
+      return const WBLoading();
     }
     return RefreshIndicator(
       onRefresh: _load,
@@ -133,8 +140,12 @@ class _InsightsTabState extends State<_InsightsTab> {
                 icon: Icons.public_rounded,
                 iconColor: Colors.blueAccent,
                 title: 'Aktive Welten',
-                value: _activeWorlds.isEmpty ? '–' : _activeWorlds.length.toString(),
-                subtitle: _activeWorlds.isEmpty ? 'Keine Daten' : _activeWorlds.join(', '),
+                value: _activeWorlds.isEmpty
+                    ? '–'
+                    : _activeWorlds.length.toString(),
+                subtitle: _activeWorlds.isEmpty
+                    ? 'Keine Daten'
+                    : _activeWorlds.join(', '),
                 accent: widget.accent,
               ),
             ),
@@ -153,19 +164,27 @@ class _InsightsTabState extends State<_InsightsTab> {
           // ── Growth ──────────────────────────────────────────────────
           _SectionHeader(Icons.trending_up_rounded, 'Wachstum', widget.accent),
           const SizedBox(height: 8),
-          _GrowthSection(data: _data, accent: widget.accent, accentBright: widget.accentBright),
+          _GrowthSection(
+              data: _data,
+              accent: widget.accent,
+              accentBright: widget.accentBright),
           const SizedBox(height: 16),
 
           // ── Activity Heatmap ─────────────────────────────────────────
-          _SectionHeader(Icons.grid_on_rounded, 'Aktivitaets-Heatmap', widget.accent),
+          _SectionHeader(
+              Icons.grid_on_rounded, 'Aktivitaets-Heatmap', widget.accent),
           const SizedBox(height: 8),
           _HeatmapSection(data: _data, accent: widget.accent),
           const SizedBox(height: 16),
 
           // ── World Comparison ────────────────────────────────────────
-          _SectionHeader(Icons.compare_arrows_rounded, 'Welten-Vergleich', widget.accent),
+          _SectionHeader(
+              Icons.compare_arrows_rounded, 'Welten-Vergleich', widget.accent),
           const SizedBox(height: 8),
-          _WorldComparisonSection(data: _data, accent: widget.accent, accentBright: widget.accentBright),
+          _WorldComparisonSection(
+              data: _data,
+              accent: widget.accent,
+              accentBright: widget.accentBright),
           const SizedBox(height: 16),
 
           // ── Top Content ─────────────────────────────────────────────
@@ -258,7 +277,8 @@ class _AnalyticsSection extends StatelessWidget {
 class _GrowthSection extends StatelessWidget {
   final Map<String, dynamic> data;
   final Color accent, accentBright;
-  const _GrowthSection({required this.data, required this.accent, required this.accentBright});
+  const _GrowthSection(
+      {required this.data, required this.accent, required this.accentBright});
 
   @override
   Widget build(BuildContext context) {
@@ -271,25 +291,38 @@ class _GrowthSection extends StatelessWidget {
 
     return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
       Row(children: [
-        Expanded(child: _InsightCard(
-          icon: Icons.person_add_rounded, iconColor: Colors.greenAccent,
-          title: 'Heute neu', value: '+$usersToday', accent: accent,
+        Expanded(
+            child: _InsightCard(
+          icon: Icons.person_add_rounded,
+          iconColor: Colors.greenAccent,
+          title: 'Heute neu',
+          value: '+$usersToday',
+          accent: accent,
         )),
         const SizedBox(width: 12),
-        Expanded(child: _InsightCard(
-          icon: Icons.calendar_view_week_rounded, iconColor: Colors.blueAccent,
-          title: 'Diese Woche', value: '+$usersWeek', accent: accent,
+        Expanded(
+            child: _InsightCard(
+          icon: Icons.calendar_view_week_rounded,
+          iconColor: Colors.blueAccent,
+          title: 'Diese Woche',
+          value: '+$usersWeek',
+          accent: accent,
         )),
         const SizedBox(width: 12),
-        Expanded(child: _InsightCard(
-          icon: Icons.group_rounded, iconColor: Colors.purpleAccent,
-          title: 'Gesamt', value: '$totalUsers', accent: accent,
+        Expanded(
+            child: _InsightCard(
+          icon: Icons.group_rounded,
+          iconColor: Colors.purpleAccent,
+          title: 'Gesamt',
+          value: '$totalUsers',
+          accent: accent,
         )),
       ]),
       if (retention7d > 0) ...[
         const SizedBox(height: 8),
         _InsightCard(
-          icon: Icons.loop_rounded, iconColor: Colors.orangeAccent,
+          icon: Icons.loop_rounded,
+          iconColor: Colors.orangeAccent,
           title: '7-Tage-Retention',
           value: '${retention7d.toStringAsFixed(1)}%',
           subtitle: 'Nutzer die nach 7 Tagen zurueckkamen',
@@ -305,9 +338,11 @@ class _GrowthSection extends StatelessWidget {
             borderRadius: BorderRadius.circular(12),
             border: Border.all(color: Colors.white10),
           ),
-          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          child:
+              Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Text('Neue Nutzer (letzte 7 Tage)',
-                style: TextStyle(color: accent, fontSize: 11, fontWeight: FontWeight.w600)),
+                style: TextStyle(
+                    color: accent, fontSize: 11, fontWeight: FontWeight.w600)),
             const SizedBox(height: 10),
             _MiniBarChart(items: dailyNew, accent: accent),
           ]),
@@ -363,14 +398,16 @@ class _HeatmapSection extends StatelessWidget {
             for (int h = 0; h < 24; h += 3)
               SizedBox(
                 width: 24,
-                child: Text('${h}h', style: const TextStyle(color: Colors.white38, fontSize: 7)),
+                child: Text('${h}h',
+                    style: const TextStyle(color: Colors.white38, fontSize: 7)),
               ),
           ]),
           for (int wd = 1; wd <= 7; wd++)
             Row(children: [
               SizedBox(
                 width: 22,
-                child: Text(days[wd - 1], style: const TextStyle(color: Colors.white38, fontSize: 9)),
+                child: Text(days[wd - 1],
+                    style: const TextStyle(color: Colors.white38, fontSize: 9)),
               ),
               for (int h = 0; h < 24; h++)
                 Builder(builder: (ctx) {
@@ -390,17 +427,20 @@ class _HeatmapSection extends StatelessWidget {
           const SizedBox(height: 6),
           Row(children: [
             const SizedBox(width: 22),
-            const Text('wenig ', style: TextStyle(color: Colors.white30, fontSize: 9)),
+            const Text('wenig ',
+                style: TextStyle(color: Colors.white30, fontSize: 9)),
             for (double a in [0.1, 0.3, 0.5, 0.75, 1.0])
               Container(
-                width: 10, height: 10,
+                width: 10,
+                height: 10,
                 margin: const EdgeInsets.symmetric(horizontal: 1),
                 decoration: BoxDecoration(
                   color: accent.withValues(alpha: a),
                   borderRadius: BorderRadius.circular(2),
                 ),
               ),
-            const Text(' viel', style: TextStyle(color: Colors.white30, fontSize: 9)),
+            const Text(' viel',
+                style: TextStyle(color: Colors.white30, fontSize: 9)),
           ]),
         ]),
       ),
@@ -412,7 +452,8 @@ class _HeatmapSection extends StatelessWidget {
 class _WorldComparisonSection extends StatelessWidget {
   final Map<String, dynamic> data;
   final Color accent, accentBright;
-  const _WorldComparisonSection({required this.data, required this.accent, required this.accentBright});
+  const _WorldComparisonSection(
+      {required this.data, required this.accent, required this.accentBright});
 
   @override
   Widget build(BuildContext context) {
@@ -437,21 +478,31 @@ class _WorldComparisonSection extends StatelessWidget {
             borderRadius: BorderRadius.circular(12),
             border: Border.all(color: wColor.withValues(alpha: 0.25)),
           ),
-          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          child:
+              Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Row(children: [
-              Text(_worldLabel(w), style: TextStyle(color: wColor, fontWeight: FontWeight.bold, fontSize: 13)),
+              Text(_worldLabel(w),
+                  style: TextStyle(
+                      color: wColor,
+                      fontWeight: FontWeight.bold,
+                      fontSize: 13)),
               const Spacer(),
-              Text('$users Nutzer', style: const TextStyle(color: Colors.white54, fontSize: 11)),
+              Text('$users Nutzer',
+                  style: const TextStyle(color: Colors.white54, fontSize: 11)),
               const SizedBox(width: 8),
-              Text('$active heute aktiv', style: TextStyle(color: wColor.withValues(alpha: 0.8), fontSize: 11)),
+              Text('$active heute aktiv',
+                  style: TextStyle(
+                      color: wColor.withValues(alpha: 0.8), fontSize: 11)),
             ]),
             if (topTool != '–') ...[
               const SizedBox(height: 6),
-              Text('Top-Tool: $topTool', style: const TextStyle(color: Colors.white54, fontSize: 11)),
+              Text('Top-Tool: $topTool',
+                  style: const TextStyle(color: Colors.white54, fontSize: 11)),
             ],
             if (topModule != '–') ...[
               const SizedBox(height: 2),
-              Text('Top-Modul: $topModule', style: const TextStyle(color: Colors.white38, fontSize: 10)),
+              Text('Top-Modul: $topModule',
+                  style: const TextStyle(color: Colors.white38, fontSize: 10)),
             ],
           ]),
         );
@@ -460,26 +511,29 @@ class _WorldComparisonSection extends StatelessWidget {
   }
 
   Color _worldColor(String w) => switch (w) {
-    'materie' => const Color(0xFFFF7043),
-    'energie' => const Color(0xFF42A5F5),
-    'vorhang' => const Color(0xFFAB47BC),
-    'ursprung' => const Color(0xFF66BB6A),
-    _ => Colors.white38,
-  };
+        'materie' => const Color(0xFFFF7043),
+        'energie' => const Color(0xFF42A5F5),
+        'vorhang' => const Color(0xFFAB47BC),
+        'ursprung' => const Color(0xFF66BB6A),
+        _ => Colors.white38,
+      };
 
   String _worldLabel(String w) => switch (w) {
-    'materie' => '🌍 Materie',
-    'energie' => '✨ Energie',
-    'vorhang' => '🌙 Vorhang',
-    'ursprung' => '🌱 Ursprung',
-    _ => w,
-  };
+        'materie' => '🌍 Materie',
+        'energie' => '✨ Energie',
+        'vorhang' => '🌙 Vorhang',
+        'ursprung' => '🌱 Ursprung',
+        _ => w,
+      };
 
   Widget _emptyCard(String msg) => Container(
-    padding: const EdgeInsets.all(16),
-    decoration: BoxDecoration(color: Colors.white.withValues(alpha: 0.04), borderRadius: BorderRadius.circular(12)),
-    child: Text(msg, style: const TextStyle(color: Colors.white38, fontSize: 12)),
-  );
+        padding: const EdgeInsets.all(16),
+        decoration: BoxDecoration(
+            color: Colors.white.withValues(alpha: 0.04),
+            borderRadius: BorderRadius.circular(12)),
+        child: Text(msg,
+            style: const TextStyle(color: Colors.white38, fontSize: 12)),
+      );
 }
 
 // ── Top Content ───────────────────────────────────────────────────────────
@@ -494,7 +548,9 @@ class _TopContentSection extends StatelessWidget {
     final topVideos = data['top_videos'] as List? ?? [];
     return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
       if (topArticles.isNotEmpty) ...[
-        Text('Meist-gelesene Artikel', style: TextStyle(color: accent, fontSize: 11, fontWeight: FontWeight.w600)),
+        Text('Meist-gelesene Artikel',
+            style: TextStyle(
+                color: accent, fontSize: 11, fontWeight: FontWeight.w600)),
         const SizedBox(height: 6),
         ...topArticles.take(5).map((a) {
           final m = a as Map;
@@ -508,7 +564,9 @@ class _TopContentSection extends StatelessWidget {
         const SizedBox(height: 12),
       ],
       if (topVideos.isNotEmpty) ...[
-        Text('Beliebteste Videos', style: TextStyle(color: accent, fontSize: 11, fontWeight: FontWeight.w600)),
+        Text('Beliebteste Videos',
+            style: TextStyle(
+                color: accent, fontSize: 11, fontWeight: FontWeight.w600)),
         const SizedBox(height: 6),
         ...topVideos.take(5).map((v) {
           final m = v as Map;
@@ -523,7 +581,9 @@ class _TopContentSection extends StatelessWidget {
       if (topArticles.isEmpty && topVideos.isEmpty)
         Container(
           padding: const EdgeInsets.all(16),
-          decoration: BoxDecoration(color: Colors.white.withValues(alpha: 0.04), borderRadius: BorderRadius.circular(12)),
+          decoration: BoxDecoration(
+              color: Colors.white.withValues(alpha: 0.04),
+              borderRadius: BorderRadius.circular(12)),
           child: const Text('Noch keine Content-Statistiken verfuegbar',
               style: TextStyle(color: Colors.white38, fontSize: 12)),
         ),
@@ -540,10 +600,15 @@ class _SectionHeader extends StatelessWidget {
   const _SectionHeader(this.icon, this.label, this.accent);
   @override
   Widget build(BuildContext context) => Row(children: [
-    Icon(icon, color: accent, size: 16),
-    const SizedBox(width: 6),
-    Text(label, style: TextStyle(color: accent, fontSize: 13, fontWeight: FontWeight.bold, letterSpacing: 0.5)),
-  ]);
+        Icon(icon, color: accent, size: 16),
+        const SizedBox(width: 6),
+        Text(label,
+            style: TextStyle(
+                color: accent,
+                fontSize: 13,
+                fontWeight: FontWeight.bold,
+                letterSpacing: 0.5)),
+      ]);
 }
 
 class _InsightCard extends StatelessWidget {
@@ -554,33 +619,45 @@ class _InsightCard extends StatelessWidget {
   final String? subtitle;
   final Color accent;
   const _InsightCard({
-    required this.icon, required this.iconColor,
-    required this.title, required this.value,
-    this.subtitle, required this.accent,
+    required this.icon,
+    required this.iconColor,
+    required this.title,
+    required this.value,
+    this.subtitle,
+    required this.accent,
   });
 
   @override
   Widget build(BuildContext context) => Container(
-    padding: const EdgeInsets.all(12),
-    decoration: BoxDecoration(
-      color: Colors.white.withValues(alpha: 0.04),
-      borderRadius: BorderRadius.circular(12),
-      border: Border.all(color: Colors.white10),
-    ),
-    child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-      Row(children: [
-        Icon(icon, color: iconColor, size: 14),
-        const SizedBox(width: 5),
-        Expanded(child: Text(title, style: const TextStyle(color: Colors.white54, fontSize: 10), overflow: TextOverflow.ellipsis)),
-      ]),
-      const SizedBox(height: 6),
-      Text(value, style: const TextStyle(color: Colors.white, fontSize: 20, fontWeight: FontWeight.bold)),
-      if (subtitle != null) ...[
-        const SizedBox(height: 2),
-        Text(subtitle!, style: const TextStyle(color: Colors.white38, fontSize: 9), overflow: TextOverflow.ellipsis),
-      ],
-    ]),
-  );
+        padding: const EdgeInsets.all(12),
+        decoration: BoxDecoration(
+          color: Colors.white.withValues(alpha: 0.04),
+          borderRadius: BorderRadius.circular(12),
+          border: Border.all(color: Colors.white10),
+        ),
+        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Row(children: [
+            Icon(icon, color: iconColor, size: 14),
+            const SizedBox(width: 5),
+            Expanded(
+                child: Text(title,
+                    style: const TextStyle(color: Colors.white54, fontSize: 10),
+                    overflow: TextOverflow.ellipsis)),
+          ]),
+          const SizedBox(height: 6),
+          Text(value,
+              style: const TextStyle(
+                  color: Colors.white,
+                  fontSize: 20,
+                  fontWeight: FontWeight.bold)),
+          if (subtitle != null) ...[
+            const SizedBox(height: 2),
+            Text(subtitle!,
+                style: const TextStyle(color: Colors.white38, fontSize: 9),
+                overflow: TextOverflow.ellipsis),
+          ],
+        ]),
+      );
 }
 
 class _TopItem extends StatelessWidget {
@@ -588,21 +665,30 @@ class _TopItem extends StatelessWidget {
   final int count;
   final String unit;
   final Color accent;
-  const _TopItem({required this.label, required this.count, required this.unit, required this.accent});
+  const _TopItem(
+      {required this.label,
+      required this.count,
+      required this.unit,
+      required this.accent});
 
   @override
   Widget build(BuildContext context) => Container(
-    margin: const EdgeInsets.only(bottom: 6),
-    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-    decoration: BoxDecoration(
-      color: Colors.white.withValues(alpha: 0.03),
-      borderRadius: BorderRadius.circular(10),
-    ),
-    child: Row(children: [
-      Expanded(child: Text(label, style: const TextStyle(color: Colors.white70, fontSize: 12), overflow: TextOverflow.ellipsis)),
-      Text('$count $unit', style: TextStyle(color: accent, fontSize: 11, fontWeight: FontWeight.w600)),
-    ]),
-  );
+        margin: const EdgeInsets.only(bottom: 6),
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+        decoration: BoxDecoration(
+          color: Colors.white.withValues(alpha: 0.03),
+          borderRadius: BorderRadius.circular(10),
+        ),
+        child: Row(children: [
+          Expanded(
+              child: Text(label,
+                  style: const TextStyle(color: Colors.white70, fontSize: 12),
+                  overflow: TextOverflow.ellipsis)),
+          Text('$count $unit',
+              style: TextStyle(
+                  color: accent, fontSize: 11, fontWeight: FontWeight.w600)),
+        ]),
+      );
 }
 
 // Simple bar chart using just Containers (no fl_chart dependency).
@@ -632,7 +718,8 @@ class _MiniBarChart extends StatelessWidget {
           return Expanded(
             child: Padding(
               padding: const EdgeInsets.symmetric(horizontal: 2),
-              child: Column(mainAxisAlignment: MainAxisAlignment.end, children: [
+              child:
+                  Column(mainAxisAlignment: MainAxisAlignment.end, children: [
                 Text('$count', style: TextStyle(color: accent, fontSize: 7)),
                 const SizedBox(height: 2),
                 Container(
@@ -643,7 +730,8 @@ class _MiniBarChart extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(height: 2),
-                Text(label, style: const TextStyle(color: Colors.white30, fontSize: 7)),
+                Text(label,
+                    style: const TextStyle(color: Colors.white30, fontSize: 7)),
               ]),
             ),
           );

@@ -230,7 +230,7 @@ class _SystemTabState extends State<_SystemTab> {
     showDialog<void>(
       context: context,
       barrierDismissible: false,
-      builder: (_) => const Center(child: CircularProgressIndicator()),
+      builder: (_) => const WBLoading(),
     );
     Map<String, dynamic> diag;
     try {
@@ -385,7 +385,7 @@ class _SystemTabState extends State<_SystemTab> {
   @override
   Widget build(BuildContext context) {
     if (!_ready) {
-      return Center(child: CircularProgressIndicator(color: widget.accent));
+      return const WBLoading();
     }
 
     final svcs = _health.serviceHealth;
@@ -592,8 +592,7 @@ class _SystemTabState extends State<_SystemTab> {
                 label: const Text('Sync',
                     style: TextStyle(fontSize: 12, color: Colors.white)),
                 style: OutlinedButton.styleFrom(
-                  side:
-                      BorderSide(color: widget.accent.withValues(alpha: 0.5)),
+                  side: BorderSide(color: widget.accent.withValues(alpha: 0.5)),
                   padding: const EdgeInsets.symmetric(vertical: 12),
                 ),
                 onPressed: _sysSync,
@@ -607,8 +606,7 @@ class _SystemTabState extends State<_SystemTab> {
                 label: const Text('Diagnose',
                     style: TextStyle(fontSize: 12, color: Colors.white)),
                 style: OutlinedButton.styleFrom(
-                  side:
-                      BorderSide(color: widget.accent.withValues(alpha: 0.5)),
+                  side: BorderSide(color: widget.accent.withValues(alpha: 0.5)),
                   padding: const EdgeInsets.symmetric(vertical: 12),
                 ),
                 onPressed: _sysDiagnose,
@@ -648,7 +646,7 @@ class _SystemTabState extends State<_SystemTab> {
                 Icons.system_update_rounded, widget.accent),
             const SizedBox(height: 10),
             if (_appConfigLoading)
-              const Center(child: CircularProgressIndicator())
+              const WBLoading()
             else if (_appConfigRows == null)
               _EmptyHint(
                   'Fehler beim Laden. Zum Aktualisieren nach unten ziehen.')
