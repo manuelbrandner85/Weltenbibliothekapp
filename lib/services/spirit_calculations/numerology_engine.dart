@@ -358,19 +358,46 @@ class NumerologyEngine {
     String lastName,
     DateTime birthDate,
   ) {
+    // Karmic debt (Decoz method): a core number carries karmic debt when
+    // its UNREDUCED total passes through 13, 14, 16 or 19 while reducing.
+    // Core numbers: expression (all letters), soul urge (vowels),
+    // personality (consonants), birthday (day) and life path (sum of the
+    // separately reduced day, month and year). Order-independent.
     final karmaNumbers = <int>[];
-
-    final fullName = _normName('$firstName $lastName');
-    int sum = 0;
-    for (int i = 0; i < fullName.length; i++) {
-      final char = fullName[i];
-      if (_pythagoreanValues.containsKey(char)) {
-        sum += _pythagoreanValues[char]!;
-        if (_karmaNumbers.contains(sum)) {
-          if (!karmaNumbers.contains(sum)) karmaNumbers.add(sum);
+    void collect(int total) {
+      var n = total;
+      while (n > 9) {
+        if (_karmaNumbers.contains(n) && !karmaNumbers.contains(n)) {
+          karmaNumbers.add(n);
         }
+        n = n.toString().split('').fold<int>(0, (a, d) => a + int.parse(d));
       }
     }
+
+    final fullName = _normName('$firstName $lastName');
+    var expression = 0;
+    var soul = 0;
+    var personality = 0;
+    for (int i = 0; i < fullName.length; i++) {
+      final v = _pythagoreanValues[fullName[i]];
+      if (v == null) continue;
+      expression += v;
+      if (_vowels.contains(fullName[i])) {
+        soul += v;
+      } else {
+        personality += v;
+      }
+    }
+    collect(expression);
+    collect(soul);
+    collect(personality);
+    collect(birthDate.day);
+    collect(
+      _reduceToSingleDigit(birthDate.day, keepMaster: true) +
+          _reduceToSingleDigit(birthDate.month, keepMaster: true) +
+          _reduceToSingleDigit(birthDate.year, keepMaster: true),
+    );
+    karmaNumbers.sort();
 
     return karmaNumbers;
   }

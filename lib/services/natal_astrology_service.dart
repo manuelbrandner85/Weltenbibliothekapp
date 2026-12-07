@@ -258,18 +258,80 @@ class NatalAstrology {
     return _deg(math.atan2(y, x));
   }
 
-  /// Pluto – sehr grobe Näherung via mittlere Bewegung ab J2000.
-  /// Genauigkeit ~0.5° für 1900–2100.
+  /// Pluto - Meeus, Astronomical Algorithms, ch. 37 (43 periodic terms,
+  /// valid 1885-2099, ~0.01 deg heliocentric). Heliocentric J2000 ecliptic
+  /// coordinates are converted to geocentric via the Earth orbit and then
+  /// precessed to the ecliptic of date (tropical zodiac).
   static double _plutoLongitude(double t) {
-    // J2000: Pluto ekl. Länge ≈ 251.46° (NASA), mittlere tägliche Bewegung
-    // ~0.00406° → pro Jahrhundert ~148.3°. Nimm quadratische Korrektur.
-    final days = t * 36525.0;
-    final meanLon = 251.46 + 0.00406 * days;
-    // kleine Sinus-Störung für Exzentrizität
-    final m = _rad(14.82 + 0.00404 * days);
-    final c = 4.8 * math.sin(m) + 0.4 * math.sin(2 * m);
-    return meanLon + c;
+    final j = 34.35 + 3034.9057 * t;
+    final sArg = 50.08 + 1222.1138 * t;
+    final p = 238.96 + 144.9600 * t;
+    var l = 238.958116 + 144.96 * t;
+    var b = -3.908239;
+    var r = 40.7241346;
+    for (final k in _plutoTerms) {
+      final alpha = _rad(k[0] * j + k[1] * sArg + k[2] * p);
+      final sa = math.sin(alpha);
+      final ca = math.cos(alpha);
+      l += (k[3] * sa + k[4] * ca) / 1e6;
+      b += (k[5] * sa + k[6] * ca) / 1e6;
+      r += (k[7] * sa + k[8] * ca) / 1e7;
+    }
+    final earth = _orbital('earth', t);
+    final lE = _rad(_heliocentricLongitude(earth));
+    final rE = _heliocentricRadius(earth);
+    final x = r * math.cos(_rad(b)) * math.cos(_rad(l)) - rE * math.cos(lE);
+    final y = r * math.cos(_rad(b)) * math.sin(_rad(l)) - rE * math.sin(lE);
+    // General precession in longitude J2000 -> date (~1.397 deg/century).
+    return _deg(math.atan2(y, x)) + 1.3969713 * t;
   }
+
+  // [i, j, k, lonA, lonB, latA, latB, radA, radB] - Meeus table 37.A.
+  static const List<List<int>> _plutoTerms = [
+    [0, 0, 1, -19799805, 19850055, -5452852, -14974862, 66865439, 68951812],
+    [0, 0, 2, 897144, -4954829, 3527812, 1672790, -11827535, -332538],
+    [0, 0, 3, 611149, 1211027, -1050748, 327647, 1593179, -1438890],
+    [0, 0, 4, -341243, -189585, 178690, -292153, -18444, 483220],
+    [0, 0, 5, 129287, -34992, 18650, 100340, -65977, -85431],
+    [0, 0, 6, -38164, 30893, -30697, -25823, 31174, -6032],
+    [0, 1, -1, 20442, -9987, 4878, 11248, -5794, 22161],
+    [0, 1, 0, -4063, -5071, 226, -64, 4601, 4032],
+    [0, 1, 1, -6016, -3336, 2030, -836, -1729, 234],
+    [0, 1, 2, -3956, 3039, 69, -604, -415, 702],
+    [0, 1, 3, -667, 3572, -247, -567, 239, 723],
+    [0, 2, -2, 1276, 501, -57, 1, 67, -67],
+    [0, 2, -1, 1152, -917, -122, 175, 1034, -451],
+    [0, 2, 0, 630, -1277, -49, -164, -129, 504],
+    [1, -1, 0, 2571, -459, -197, 199, 480, -231],
+    [1, -1, 1, 899, -1449, -25, 217, 2, -441],
+    [1, 0, -3, -1016, 1043, 589, -248, -3359, 265],
+    [1, 0, -2, -2343, -1012, -269, 711, 7856, -7832],
+    [1, 0, -1, 7042, 788, 185, 193, 36, 45763],
+    [1, 0, 0, 1199, -338, 315, 807, 8663, 8547],
+    [1, 0, 1, 418, -67, -130, -43, -809, -769],
+    [1, 0, 2, 120, -274, 5, 3, 263, -144],
+    [1, 0, 3, -60, -159, 2, 17, -126, 32],
+    [1, 0, 4, -82, -29, 2, 5, -35, -16],
+    [1, 1, -3, -36, -29, 2, 3, -19, -4],
+    [1, 1, -2, -40, 7, 3, 1, -15, 8],
+    [1, 1, -1, -14, 22, 2, -1, -4, 12],
+    [1, 1, 0, 4, 13, 1, -1, 5, 6],
+    [1, 1, 1, 5, 2, 0, -1, 3, 1],
+    [1, 1, 3, -1, 0, 0, 0, 6, -2],
+    [2, 0, -6, 2, 0, 0, -2, 2, 2],
+    [2, 0, -5, -4, 5, 2, 2, -2, -2],
+    [2, 0, -4, 4, -7, -7, 0, 14, 13],
+    [2, 0, -3, 14, 24, 10, -8, -63, 13],
+    [2, 0, -2, -49, -34, -3, 20, 136, -236],
+    [2, 0, -1, 163, -48, 6, 5, 273, 1065],
+    [2, 0, 0, 9, -24, 14, 17, 251, 149],
+    [2, 0, 1, -4, 1, -2, 0, -25, -9],
+    [2, 0, 2, -3, 1, 0, 0, 9, -2],
+    [2, 0, 3, 1, 3, 0, 0, -8, 7],
+    [3, 0, -2, -3, -1, 0, 1, 2, -10],
+    [3, 0, -1, 5, -3, 0, 0, 19, 35],
+    [3, 0, 0, 0, 0, 1, 0, 10, 3],
+  ];
 
   static _Orbital _orbital(String planet, double t) {
     // Werte bei J2000.0 (Epoche) + centennial rates.

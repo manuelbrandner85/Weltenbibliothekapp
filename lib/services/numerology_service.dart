@@ -1,3 +1,5 @@
+import 'spirit_calculations/numerology_engine.dart';
+
 /// NUMEROLOGIE SERVICE
 /// Berechnet Lebenszahl, Namensschwingung, Seelenzahl, Ausdruckszahl
 class NumerologyService {
@@ -45,12 +47,9 @@ class NumerologyService {
   /// LEBENSZAHL - Aus Geburtsdatum
   /// Beispiel: 15.03.1985 → 1+5+3+1+9+8+5 = 32 → 3+2 = 5
   int calculateLifePath(DateTime birthDate) {
-    final day = birthDate.day;
-    final month = birthDate.month;
-    final year = birthDate.year;
-
-    final sum = _sumDigits(day) + _sumDigits(month) + _sumDigits(year);
-    return _reduceToSingleDigit(sum);
+    // Single source of truth: the engine reduces day/month/year separately
+    // and keeps master numbers, so every screen shows the same life path.
+    return NumerologyEngine.calculateLifePath(birthDate);
   }
 
   /// NAMENSSCHWINGUNG - Gesamtzahl aus Vor- und Nachname

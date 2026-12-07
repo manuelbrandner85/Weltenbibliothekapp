@@ -1269,7 +1269,8 @@ Beobachte weiter. Verstehe tiefer. Transformiere dich selbst. 📖✨''';
     final fullName = '$firstName $lastName';
     final vowels =
         fullName.toLowerCase().split('').where((c) => 'aeiouäöü'.contains(c));
-    final sum = vowels.map((c) => _letterValue(c)).reduce((a, b) => a + b);
+    // fold, not reduce: names without vowels (e.g. 'Glynn Wynn') are valid.
+    final sum = vowels.fold<int>(0, (acc, c) => acc + _letterValue(c));
     return _reduceToSingleDigit(sum);
   }
 
@@ -1279,7 +1280,7 @@ Beobachte weiter. Verstehe tiefer. Transformiere dich selbst. 📖✨''';
         .toLowerCase()
         .split('')
         .where((c) => RegExp(r'[a-zäöüß]').hasMatch(c));
-    final sum = letters.map((c) => _letterValue(c)).reduce((a, b) => a + b);
+    final sum = letters.fold<int>(0, (acc, c) => acc + _letterValue(c));
     return _reduceToSingleDigit(sum);
   }
 
