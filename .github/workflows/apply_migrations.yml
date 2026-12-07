@@ -493,6 +493,11 @@ jobs:
           run_sql "v141 God-Mode Typen + selbstlernende Themen" \
             supabase/migrations/20260609_v141_godmode_types_topics.sql
 
+          # v142: Beitraege in allen vier Welten, eigene Kommentar-Tabelle,
+          # fehlerhafter Trigger entfernt. Muss nach v46 laufen.
+          run_sql "v142 Community-Beitraege, Likes, Kommentare" \
+            supabase/migrations/20261207_v142_community_posts_repair.sql
+
           echo ""
           if [ "$MIGRATION_FAILED" = "1" ]; then
             echo "⚠️  Einige frühe Migrationen schlugen fehl (siehe Warnungen oben)."

@@ -146,6 +146,7 @@ import 'package:weltenbibliothek/screens/shared/artifact_collection_screen.dart'
 import 'package:weltenbibliothek/screens/shared/avatar_screen.dart' as s129;
 import 'package:weltenbibliothek/screens/shared/destiny_card_screen.dart' as s131;
 import 'package:weltenbibliothek/screens/energie/energie_day_screen.dart' as n1;
+import 'package:weltenbibliothek/screens/shared/world_posts_screen.dart' as n5;
 import 'package:weltenbibliothek/screens/shared/world_learn_screen.dart' as n2;
 import 'package:weltenbibliothek/screens/shared/world_saved_screen.dart' as n3;
 import 'package:weltenbibliothek/screens/shared/world_news_screen.dart' as n4;
@@ -262,7 +263,6 @@ void main() {
     'crystal_library': () => const s64.CrystalLibraryScreen(),
     'dream_journal': () => const s65.DreamJournalScreen(),
     'energie_community_tab_modern': () => const s66.EnergieCommunityTabModern(),
-    'energie_community_tab_modern_energiepostsscreen': () => const s66.EnergiePostsScreen(),
     'energie_karte_tab_pro': () => const s67.EnergieKarteTabPro(),
     'energie_recherche': () => const s68.EnergieRechercheScreen(),
     'frequency_generator': () => const s69.FrequencyGeneratorScreen(),
@@ -283,7 +283,6 @@ void main() {
     'enhanced_profile': () => const s76.EnhancedProfileScreen(),
     'leaderboard': () => const s77.LeaderboardScreen(),
     'community_tab_modern_materiecommunitytabmodern': () => const s78.MaterieCommunityTabModern(),
-    'community_tab_modern_materiepostsscreen': () => const s78.MateriePostsScreen(),
     'critical_health': () => const s79.CriticalHealthScreen(),
     'event_predictor': () => const s80.EventPredictorScreen(),
     'image_forensics': () => const s81.ImageForensicsScreen(),
@@ -335,6 +334,7 @@ void main() {
     'artifact_collection': () => const s128.ArtifactCollectionScreen(),
     'avatar': () => const s129.AvatarScreen(),
     'destiny_card': () => const s131.DestinyCardScreen(),
+    'world_posts': () => const n5.WorldPostsScreen(world: nt.WBWorld.materie),
     'energie_day': () => const n1.EnergieDayScreen(),
     'world_learn': () => const n2.WorldLearnScreen(world: nt.WBWorld.vorhang),
     'world_saved': () => const n3.WorldSavedScreen(world: nt.WBWorld.materie),
@@ -364,7 +364,6 @@ void main() {
     'rv_trainer': () => const s147.RvTrainerScreen(),
     'ursprung_chat_tab': () => const s148.UrsprungChatTab(),
     'ursprung_community_tab': () => const s149.UrsprungCommunityTab(),
-    'ursprung_community_tab_ursprungpostsscreen': () => const s149.UrsprungPostsScreen(),
     'ursprung_home_tab': () => const s150.UrsprungHomeTab(),
     'ursprung_map_tab': () => const s151.UrsprungMapTab(),
     'ursprung_modules': () => const s152.UrsprungModulesScreen(),
@@ -376,7 +375,6 @@ void main() {
     'power_tools_powernetworksscreen': () => const s156.PowerNetworksScreen(),
     'power_tools_symboldatabasescreen': () => const s156.SymbolDatabaseScreen(),
     'vorhang_community_tab': () => const s157.VorhangCommunityTab(),
-    'vorhang_community_tab_vorhangpostsscreen': () => const s157.VorhangPostsScreen(),
     'vorhang_home_tab': () => const s158.VorhangHomeTab(),
     'vorhang_map_tab': () => const s159.VorhangMapTab(),
     'vorhang_modules': () => const s160.VorhangModulesScreen(),

@@ -1,141 +1,64 @@
-import '../config/api_config.dart';
-import 'dart:convert';
-import 'dart:async'; // ✅ TimeoutException
-import 'dart:io'
-    if (dart.library.html) '../stubs/dart_io_stub.dart'; // ✅ SocketException
-import 'package:http/http.dart' as http;
+import 'dart:async';
+
 import 'package:flutter/foundation.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
+
 import '../models/community_post.dart';
-import 'cloudflare_api_service.dart';
 
-/// ✅ PRODUCTION-READY COMMUNITY SERVICE
-/// Real backend integration with Cloudflare D1 Workers
-///
-/// Features:
-/// - Real API calls to Cloudflare Worker
-/// - Proper error handling & retry logic
-/// - Offline fallback with cached data
-/// - No simulated delays or mock data
+/// Posts, likes and comments of the four worlds.
 class CommunityService {
-  // 🔧 Cloudflare Worker URL (CONSOLIDATED TO MAIN API!)
-  static const String _baseUrl = ApiConfig.workerUrl;
   static const Duration _timeout = Duration(seconds: 10);
-  final CloudflareApiService _cloudflareApi = CloudflareApiService();
 
-  /// Realtime-Stream auf `community_posts` (Supabase Realtime).
-  ///
-  /// Liefert bei jedem INSERT/UPDATE/DELETE die aktuelle Liste der Posts für die
-  /// gewünschte Welt. Nutzt Supabase PostgREST-Stream direkt (kein
-  /// Cloudflare-Umweg), damit der Feed ohne Polling live bleibt solange die
-  /// App vorne ist.
-  ///
-  /// Verwendung:
-  /// ```dart
-  /// final sub = CommunityService().streamPosts(WorldType.materie).listen((posts) {
-  ///   setState(() => _posts = posts);
-  /// });
-  /// // später: sub.cancel();
-  /// ```
-  Stream<List<CommunityPost>> streamPosts(WorldType worldType) {
-    final realm = worldType == WorldType.materie ? 'materie' : 'energie';
-    final client = Supabase.instance.client;
-    return client
+  SupabaseClient get _db => Supabase.instance.client;
+
+  /// Id of the signed-in person, null for guests.
+  String? get userId => _db.auth.currentUser?.id;
+
+  /// Newest posts of a world.
+  Future<List<CommunityPost>> fetchPosts({required WorldType worldType}) async {
+    final rows = await _db
         .from('community_posts')
-        .stream(primaryKey: ['id'])
-        .eq('world', realm)
+        .select()
+        .eq('world', worldType.name)
         .order('created_at', ascending: false)
-        .limit(50)
-        .map((rows) => rows
-            .map((r) => CommunityPost(
-                  id: r['id']?.toString() ?? '',
-                  authorUsername: r['author']?.toString() ??
-                      r['username']?.toString() ??
-                      'Anonym',
-                  authorAvatar: r['author_avatar']?.toString() ?? '👤',
-                  content: r['content']?.toString() ?? '',
-                  createdAt:
-                      DateTime.tryParse(r['created_at']?.toString() ?? '') ??
-                          DateTime.now(),
-                  likes: (r['likes_count'] as num?)?.toInt() ?? 0,
-                  comments: (r['comments_count'] as num?)?.toInt() ?? 0,
-                  shares: (r['shares_count'] as num?)?.toInt() ?? 0,
-                  tags: (r['tags'] is List)
-                      ? List<String>.from(r['tags'] as List)
-                      : const <String>[],
-                  worldType: worldType,
-                  mediaUrl: r['media_url']?.toString(),
-                  mediaType: r['media_type']?.toString(),
-                ))
-            .toList());
+        .limit(100)
+        .timeout(_timeout);
+    return [
+      for (final r in rows)
+        CommunityPost(
+          id: r['id'].toString(),
+          authorId: r['user_id']?.toString(),
+          authorUsername: (r['author'] ?? r['username'] ?? 'Anonym').toString(),
+          authorAvatar: r['author_avatar']?.toString(),
+          content: r['content']?.toString() ?? '',
+          createdAt: DateTime.tryParse(r['created_at']?.toString() ?? '')
+                  ?.toLocal() ??
+              DateTime.now(),
+          likes: (r['likes_count'] as num?)?.toInt() ?? 0,
+          comments: (r['comments_count'] as num?)?.toInt() ?? 0,
+          shares: (r['shares_count'] as num?)?.toInt() ?? 0,
+          tags: [
+            if (r['tags'] is List)
+              for (final t in r['tags'] as List) t.toString(),
+          ],
+          mediaUrl: r['media_url']?.toString(),
+          mediaType: r['media_type']?.toString(),
+          worldType: worldType,
+        ),
+    ];
   }
 
-  // ✅ PRODUCTION: Error-resistant implementation
-  /// Fetch all posts (with optional world filter)
-  ///
-  /// Returns real posts from backend or gracefully fails
-  Future<List<CommunityPost>> fetchPosts({WorldType? worldType}) async {
-    try {
-      if (kDebugMode) {
-        debugPrint('📡 Fetching articles from Cloudflare API');
-      }
-
-      // ✅ USE CLOUDFLARE ARTICLES API
-      final realm = worldType == WorldType.materie ? 'materie' : 'energie';
-      final articles = await _cloudflareApi.getArticles(
-        realm: realm,
-        limit: 50,
-      );
-
-      if (kDebugMode) {
-        debugPrint('✅ Loaded ${articles.length} articles from Cloudflare');
-      }
-
-      // Convert Cloudflare articles to CommunityPost format
-      final posts = articles.map((article) async {
-        // Fetch stats for each article
-        int likeCount = 0;
-        int commentCount = 0;
-
-        try {
-          final stats =
-              await _cloudflareApi.getArticleStats(article['id'] as String);
-          likeCount = stats['like_count'] as int? ?? 0;
-          commentCount = stats['comment_count'] as int? ?? 0;
-        } catch (e) {
-          // Stats not available, use defaults
-        }
-
-        return CommunityPost(
-          id: article['id'] as String,
-          authorUsername: article['username'] as String? ?? 'Anonymous',
-          authorAvatar: '🔬', // Default avatar for articles
-          content: article['content'] as String,
-          createdAt: DateTime.parse(article['created_at'] as String),
-          likes: likeCount,
-          comments: commentCount,
-          shares: 0,
-          tags: [article['category'] as String? ?? 'general'],
-          worldType: worldType ?? WorldType.materie,
-          mediaUrl: _extractMediaUrl(article['content'] as String? ?? ''),
-          mediaType: _detectMediaType(
-              _extractMediaUrl(article['content'] as String? ?? '')),
-        );
-      }).toList();
-
-      // Wait for all stats fetches to complete — eagerError:false damit
-      // ein einzelner Stats-Fail nicht die ganze Post-Liste verschluckt.
-      return Future.wait(posts, eagerError: false);
-    } on SocketException {
-      if (kDebugMode) debugPrint('❌ Network: Keine Internetverbindung');
-      return [];
-    } on TimeoutException catch (e) {
-      if (kDebugMode) debugPrint('❌ Timeout: $e');
-      return [];
-    } catch (e) {
-      if (kDebugMode) debugPrint('❌ Error fetching articles: $e');
-      return [];
-    }
+  /// Which of [ids] the signed-in person likes.
+  Future<Set<String>> likedPosts(List<String> ids) async {
+    final user = userId;
+    if (user == null || ids.isEmpty) return {};
+    final rows = await _db
+        .from('community_post_likes')
+        .select('post_id')
+        .eq('user_id', user)
+        .inFilter('post_id', ids)
+        .timeout(_timeout);
+    return {for (final r in rows) r['post_id'].toString()};
   }
 
   /// Create a new post — direkt via Supabase (Auth + RLS automatisch)
@@ -168,59 +91,38 @@ class CommunityService {
     if (kDebugMode) debugPrint('✅ Post erstellt');
   }
 
-  /// Like a post
-  Future<void> likePost(String postId) async {
-    try {
-      final response = await http
-          .post(
-            Uri.parse('$_baseUrl/community/posts/$postId/like'),
-          )
+  Future<void> setLiked(String postId, {required bool liked}) async {
+    final user = userId;
+    if (user == null) throw Exception('Nicht eingeloggt');
+    final likes = _db.from('community_post_likes');
+    if (liked) {
+      await likes.upsert(
+        {'post_id': postId, 'user_id': user},
+        onConflict: 'post_id,user_id',
+        ignoreDuplicates: true,
+      ).timeout(_timeout);
+    } else {
+      await likes
+          .delete()
+          .eq('post_id', postId)
+          .eq('user_id', user)
           .timeout(_timeout);
-
-      if (response.statusCode != 200) {
-        throw Exception('Failed to like post: ${response.statusCode}');
-      }
-
-      if (kDebugMode) {
-        debugPrint('✅ Post liked: $postId');
-      }
-    } catch (e) {
-      if (kDebugMode) {
-        debugPrint('❌ Error liking post: $e');
-      }
-      throw Exception('Fehler beim Liken: $e');
     }
   }
 
-  /// Comment on a post
-  Future<void> commentOnPost(String postId, String username, String comment,
-      {String? avatar}) async {
-    try {
-      final response = await http
-          .post(
-            Uri.parse('$_baseUrl/community/posts/$postId/comments'),
-            headers: {'Content-Type': 'application/json'},
-            body: json.encode({
-              'username': username,
-              'avatar': avatar ?? '👤',
-              'text': comment, // Backend expects 'text' field
-            }),
-          )
-          .timeout(_timeout);
-
-      if (response.statusCode != 201 && response.statusCode != 200) {
-        throw Exception('Failed to comment: ${response.statusCode}');
-      }
-
-      if (kDebugMode) {
-        debugPrint('✅ Comment added to post $postId');
-      }
-    } catch (e) {
-      if (kDebugMode) {
-        debugPrint('❌ Error commenting: $e');
-      }
-      throw Exception('Fehler beim Kommentieren: $e');
-    }
+  Future<void> commentOnPost(
+    String postId,
+    String username,
+    String comment,
+  ) async {
+    final user = userId;
+    if (user == null) throw Exception('Nicht eingeloggt');
+    await _db.from('community_post_comments').insert({
+      'post_id': postId,
+      'user_id': user,
+      'username': username,
+      'content': comment,
+    }).timeout(_timeout);
   }
 
   /// Delete a post — nur eigene (RLS stellt das sicher)
@@ -257,90 +159,10 @@ class CommunityService {
     if (kDebugMode) debugPrint('✅ Post bearbeitet: $postId');
   }
 
-  /// Get comments for a post
-  Future<List<Map<String, dynamic>>> getComments(String postId) async {
-    try {
-      final response = await http
-          .get(
-            Uri.parse('$_baseUrl/community/posts/$postId/comments'),
-          )
-          .timeout(_timeout);
-
-      if (response.statusCode == 200) {
-        final List<dynamic> data = json.decode(response.body);
-
-        if (kDebugMode) {
-          debugPrint('✅ Loaded ${data.length} comments for post $postId');
-        }
-
-        return data.cast<Map<String, dynamic>>();
-      } else if (response.statusCode == 404) {
-        // No comments yet
-        return [];
-      } else {
-        throw Exception('Failed to load comments: ${response.statusCode}');
-      }
-    } on SocketException {
-      if (kDebugMode) {
-        debugPrint('❌ Network: Keine Internetverbindung');
-      }
-
-      return [];
-    } on TimeoutException catch (e) {
-      if (kDebugMode) {
-        debugPrint('❌ Timeout: $e');
-      }
-
-      return [];
-    } catch (e) {
-      if (kDebugMode) {
-        debugPrint('❌ Error fetching comments: $e $e');
-      }
-
-      return [];
-    }
-  }
-
-  /// Extrahiert die erste eingebettete Media-URL aus einem Post-Body.
-  /// Erkennt Bilder (.jpg/.png/.gif/.webp), Videos (.mp4/.webm) und
-  /// YouTube-Links. Nutzt eine konservative Regex -- bei Treffer wird
-  /// das gesamte URL-Token zurueckgegeben, sonst null.
-  String? _extractMediaUrl(String content) {
-    if (content.isEmpty) return null;
-    final urlRegex = RegExp(
-      r'https?://[^\s<>"]+',
-      caseSensitive: false,
-    );
-    for (final m in urlRegex.allMatches(content)) {
-      final url = m.group(0)!;
-      final lower = url.toLowerCase();
-      if (lower.endsWith('.jpg') ||
-          lower.endsWith('.jpeg') ||
-          lower.endsWith('.png') ||
-          lower.endsWith('.gif') ||
-          lower.endsWith('.webp') ||
-          lower.endsWith('.mp4') ||
-          lower.endsWith('.webm') ||
-          lower.contains('youtube.com/watch') ||
-          lower.contains('youtu.be/') ||
-          lower.contains('/storage/v1/object/') ||
-          lower.contains('cloudflare') && lower.contains('/media/')) {
-        return url;
-      }
-    }
-    return null;
-  }
-
-  /// Mappt eine Media-URL auf einen groben MIME-Bucket: 'image' / 'video'
-  /// / 'youtube'. Wird vom Post-Renderer ausgewertet damit das richtige
-  /// Widget (Image / VideoPlayer / YoutubeEmbed) gewaehlt werden kann.
-  String? _detectMediaType(String? url) {
-    if (url == null) return null;
-    final lower = url.toLowerCase();
-    if (lower.contains('youtube.com/watch') || lower.contains('youtu.be/')) {
-      return 'youtube';
-    }
-    if (lower.endsWith('.mp4') || lower.endsWith('.webm')) return 'video';
-    return 'image';
-  }
+  Future<List<Map<String, dynamic>>> getComments(String postId) => _db
+      .from('community_post_comments')
+      .select()
+      .eq('post_id', postId)
+      .order('created_at', ascending: true)
+      .timeout(_timeout);
 }

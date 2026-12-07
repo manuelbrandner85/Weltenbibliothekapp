@@ -1,9 +1,4 @@
-// CommunityActionsBar -- Like + Kommentar-Footer fuer Community-Posts.
-//
-// FEATURE (V7 / U6): Vorhang- und Ursprung-Community zeigten Posts nur
-// als statischen Feed. Jetzt: Like-Button (optimistisches Update) +
-// Kommentar-Button der ein Bottom-Sheet mit Kommentaren oeffnet.
-// Wiederverwendbar in allen 4 Welten.
+// Like and comments below a post.
 
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:flutter/material.dart';
@@ -11,6 +6,8 @@ import 'package:flutter/material.dart';
 import '../models/community_post.dart';
 import '../services/community_service.dart';
 import '../services/user_service.dart';
+import '../utils/wb_error_text.dart';
+import '../utils/wb_toast.dart';
 
 import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
 import 'wb_empty_text.dart';
@@ -18,11 +15,13 @@ import 'wb_empty_text.dart';
 class CommunityActionsBar extends StatefulWidget {
   final CommunityPost post;
   final Color accent;
+  final bool liked;
 
   const CommunityActionsBar({
     super.key,
     required this.post,
     required this.accent,
+    this.liked = false,
   });
 
   @override
@@ -33,29 +32,40 @@ class _CommunityActionsBarState extends State<CommunityActionsBar> {
   final _service = CommunityService();
   late int _likes = widget.post.likes;
   late int _comments = widget.post.comments;
-  bool _liked = false;
+  late bool _liked = widget.liked;
   bool _busy = false;
+
+  @override
+  void didUpdateWidget(CommunityActionsBar old) {
+    super.didUpdateWidget(old);
+    if (identical(old.post, widget.post)) return;
+    _likes = widget.post.likes;
+    _comments = widget.post.comments;
+    _liked = widget.liked;
+  }
+
+  void _flip() => setState(() {
+        _liked = !_liked;
+        _likes += _liked ? 1 : -1;
+      });
 
   Future<void> _toggleLike() async {
     if (_busy) return;
-    // Optimistisches Update.
-    setState(() {
-      _liked = !_liked;
-      _likes += _liked ? 1 : -1;
-      _busy = true;
-    });
+    if (_service.userId == null) {
+      WBToast.info(context, 'Melde dich an, um Beiträge zu mögen.');
+      return;
+    }
+    _busy = true;
+    _flip();
     try {
-      await _service.likePost(widget.post.id);
-    } catch (_) {
-      // Rollback bei Fehler.
+      await _service.setLiked(widget.post.id, liked: _liked);
+    } catch (e) {
       if (mounted) {
-        setState(() {
-          _liked = !_liked;
-          _likes += _liked ? 1 : -1;
-        });
+        _flip();
+        WBToast.error(context, wbErrorText(e));
       }
     } finally {
-      if (mounted) setState(() => _busy = false);
+      _busy = false;
     }
   }
 
@@ -86,14 +96,14 @@ class _CommunityActionsBarState extends State<CommunityActionsBar> {
           _ActionButton(
             icon: _liked ? Icons.favorite : Icons.favorite_border,
             label: '$_likes',
-            color: _liked ? Colors.redAccent : Colors.white54,
+            color: _liked ? widget.accent : Colors.white60,
             onTap: _toggleLike,
           ),
           const SizedBox(width: 20),
           _ActionButton(
             icon: Icons.mode_comment_outlined,
             label: '$_comments',
-            color: Colors.white54,
+            color: Colors.white60,
             onTap: _openComments,
           ),
         ],
@@ -121,13 +131,13 @@ class _ActionButton extends StatelessWidget {
       onTap: onTap,
       borderRadius: BorderRadius.circular(8),
       child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 4),
+        padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 12),
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
             Icon(icon, color: color, size: 18),
             const SizedBox(width: 6),
-            Text(label, style: TextStyle(color: color, fontSize: 13)),
+            Text(label, style: TextStyle(color: color, fontSize: 14)),
           ],
         ),
       ),
@@ -177,8 +187,10 @@ class _CommentSheetState extends State<_CommentSheet> {
           _comments = c;
           _loading = false;
         });
-    } catch (_) {
-      if (mounted) setState(() => _loading = false);
+    } catch (e) {
+      if (!mounted) return;
+      setState(() => _loading = false);
+      WBToast.error(context, wbErrorText(e));
     }
   }
 
@@ -193,7 +205,9 @@ class _CommentSheetState extends State<_CommentSheet> {
       _ctrl.clear();
       widget.onCommentAdded();
       await _load();
-    } catch (_) {/* best-effort */} finally {
+    } catch (e) {
+      if (mounted) WBToast.error(context, wbErrorText(e));
+    } finally {
       if (mounted) setState(() => _sending = false);
     }
   }
@@ -232,7 +246,7 @@ class _CommentSheetState extends State<_CommentSheet> {
                   : _comments.isEmpty
                       ? const Center(
                           child: WBEmptyText(
-                              'Noch keine Kommentare.\nSei der Erste!',
+                              'Noch keine Kommentare.',
                               textAlign: TextAlign.center,
                               style: TextStyle(color: Colors.white38)))
                       : ListView.builder(

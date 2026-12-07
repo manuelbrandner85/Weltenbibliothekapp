@@ -3,6 +3,7 @@ import 'dart:convert';
 /// Community-Post (für beide Welten) mit Media-Support
 class CommunityPost {
   final String id;
+  final String? authorId;
   final String authorUsername;
   final String? authorAvatar; // Avatar-Emoji
   final String content;
@@ -18,6 +19,7 @@ class CommunityPost {
 
   CommunityPost({
     required this.id,
+    this.authorId,
     required this.authorUsername,
     this.authorAvatar,
     required this.content,
