@@ -248,7 +248,7 @@ class _AdminHubState extends State<_AdminHub> {
           child: Container(
             padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 14),
             decoration: WBBoxDecoration(
-            color: const Color(0xFF181512),
+              color: const Color(0xFF181512),
               borderRadius: BorderRadius.circular(14),
               border:
                   Border.all(color: widget.accentBright.withValues(alpha: 0.5)),
