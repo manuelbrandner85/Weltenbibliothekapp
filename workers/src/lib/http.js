@@ -3,7 +3,7 @@ export const SUPABASE_URL = 'https://adtviduaftdquvfjpojb.supabase.co';
 export const CORS_HEADERS = {
   'Access-Control-Allow-Origin': '*',
   'Access-Control-Allow-Methods': 'GET, POST, PUT, DELETE, OPTIONS',
-  'Access-Control-Allow-Headers': 'Content-Type, Authorization, apikey, Prefer, X-Supabase-Auth, X-Supabase-Token',
+  'Access-Control-Allow-Headers': 'Content-Type, Authorization, apikey, Prefer, X-Supabase-Auth, X-Supabase-Token, X-User-ID, X-Username, X-Device-ID, X-World, X-Role, X-Admin-ID, X-Admin-Token, X-Admin-Username',
   'Access-Control-Max-Age': '86400',
   'Content-Type': 'application/json',
 };
