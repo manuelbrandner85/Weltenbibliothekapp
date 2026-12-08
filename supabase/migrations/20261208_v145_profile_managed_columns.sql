@@ -8,10 +8,14 @@ BEGIN
   IF TG_OP = 'INSERT' THEN
     NEW.role := 'user';
     NEW.is_banned := false;
+    NEW.shadow_banned := false;
+    NEW.muted_until := NULL;
     NEW.legacy_user_id := NULL;
   ELSE
     NEW.role := OLD.role;
     NEW.is_banned := OLD.is_banned;
+    NEW.shadow_banned := OLD.shadow_banned;
+    NEW.muted_until := OLD.muted_until;
     NEW.legacy_user_id := OLD.legacy_user_id;
     NEW.username := COALESCE(NEW.username, OLD.username);
   END IF;

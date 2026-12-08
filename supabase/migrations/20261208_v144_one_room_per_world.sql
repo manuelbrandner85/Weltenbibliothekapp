@@ -39,13 +39,18 @@ GRANT SELECT, DELETE ON public.shared_answers TO authenticated;
 GRANT INSERT (topic, answer), UPDATE (topic, answer) ON public.shared_answers TO authenticated;
 GRANT ALL ON public.live_schedules, public.shared_answers TO service_role;
 
+ALTER TABLE public.profiles
+  ADD COLUMN IF NOT EXISTS shadow_banned boolean DEFAULT false,
+  ADD COLUMN IF NOT EXISTS muted_until timestamptz;
+
 -- True when a member may not write here at the moment.
 CREATE OR REPLACE FUNCTION public.member_blocked(member uuid, live boolean) RETURNS boolean
 LANGUAGE sql STABLE SECURITY DEFINER SET search_path = '' AS $$
   WITH me AS (
     SELECT member::text AS key, NULL::text AS username, false AS banned
     UNION ALL
-    SELECT COALESCE(p.legacy_user_id, member::text), p.username, COALESCE(p.is_banned, false)
+    SELECT COALESCE(p.legacy_user_id, member::text), p.username,
+      COALESCE(p.is_banned, false) OR COALESCE(p.shadow_banned, false) OR COALESCE(p.muted_until > now(), false)
     FROM public.profiles p WHERE p.id = member
   )
   SELECT EXISTS (SELECT 1 FROM me WHERE banned)
