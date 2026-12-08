@@ -125,7 +125,9 @@ class ActivityLogService {
       label: 'article:$articleId',
       metadata: {'article_id': articleId},
     );
-    await _dispatch(evt, xp: 3, achievementsToBump: const ['first_read', 'reader_25', 'reader_100']);
+    await _dispatch(evt,
+        xp: 3,
+        achievementsToBump: const ['first_read', 'reader_25', 'reader_100']);
   }
 
   /// Quiz-Frage richtig beantwortet.
