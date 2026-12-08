@@ -1,5 +1,7 @@
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
+import '../../../data/hebrew_letters.dart';
 import 'dart:io' if (dart.library.html) '../../../stubs/dart_io_stub.dart';
+import '../../../widgets/text_sections.dart';
 import 'dart:ui' as ui;
 
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
@@ -1000,7 +1002,7 @@ class _GematriaCalculatorScreenState extends State<GematriaCalculatorScreen>
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           _buildSectionTitle(
-              'Namens-Varianten', 'Verschiedene Schreibweisen & ihre Energie'),
+              'Formen deines Namens', 'Jede Schreibweise hat einen eigenen Wert'),
           const SizedBox(height: 16),
           Container(
             padding: const EdgeInsets.all(16),
@@ -1012,7 +1014,7 @@ class _GematriaCalculatorScreenState extends State<GematriaCalculatorScreen>
                   color: const Color(0xFFC79AFF).withValues(alpha: 0.3)),
             ),
             child: const Text(
-              'TIPP: Verschiedene Namens-Varianten tragen verschiedene Energien. Finde heraus, welche Schreibweise am besten zu deiner aktuellen Lebensphase passt!',
+              'Spitzname, Vorname oder voller Name: Vergleiche, welche Zahl herauskommt.',
               style: TextStyle(
                 color: Color(0xFFC79AFF),
                 fontSize: 14,
@@ -1097,7 +1099,7 @@ class _GematriaCalculatorScreenState extends State<GematriaCalculatorScreen>
       },
       {
         'number': 2,
-        'meaning': 'Balance, Partnerschaft, Diplomatie',
+        'meaning': 'Ausgleich, Partnerschaft, Feingefühl',
         'icon': '2️⃣'
       },
       {'number': 3, 'meaning': 'Kreativität, Ausdruck, Freude', 'icon': '3️⃣'},
@@ -1114,26 +1116,26 @@ class _GematriaCalculatorScreenState extends State<GematriaCalculatorScreen>
       },
       {
         'number': 7,
-        'meaning': 'Spiritualität, Weisheit, Innenschau',
+        'meaning': 'Ruhe, Wissen, Nachdenken',
         'icon': '7️⃣'
       },
-      {'number': 8, 'meaning': 'Macht, Erfolg, Manifestation', 'icon': '8️⃣'},
+      {'number': 8, 'meaning': 'Tatkraft, Erfolg, Verantwortung', 'icon': '8️⃣'},
       {
         'number': 9,
-        'meaning': 'Vollendung, Humanität, Erleuchtung',
+        'meaning': 'Vollendung, Mitgefühl, Weitblick',
         'icon': '9️⃣'
       },
       {
         'number': 11,
-        'meaning': 'Meisterzahl: Intuition, Erleuchtung',
+        'meaning': 'Meisterzahl: Gespür und Eingebung',
         'icon': '🔯'
       },
       {
         'number': 22,
-        'meaning': 'Meisterzahl: Meister-Baumeister',
+        'meaning': 'Meisterzahl: Großes Schritt für Schritt bauen',
         'icon': '🏗️'
       },
-      {'number': 33, 'meaning': 'Meisterzahl: Meister-Lehrer', 'icon': '📚'},
+      {'number': 33, 'meaning': 'Meisterzahl: Wissen mit Herz weitergeben', 'icon': '📚'},
     ];
 
     return SingleChildScrollView(
@@ -1185,7 +1187,7 @@ class _GematriaCalculatorScreenState extends State<GematriaCalculatorScreen>
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          _buildSectionTitle('Namens-Statistik', 'Analyse deiner Buchstaben'),
+          _buildSectionTitle('Buchstaben', 'Wie oft jeder in deinem Namen vorkommt'),
           const SizedBox(height: 20),
           Container(
             padding: const EdgeInsets.all(20),

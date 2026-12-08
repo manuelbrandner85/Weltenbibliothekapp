@@ -175,7 +175,7 @@ extension _Widgets2 on _GematriaCalculatorScreenState {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          _buildSectionTitle('Namens-Kompatibilität',
+          _buildSectionTitle('Zwei Namen vergleichen',
               'Was zwei Namen verbindet und was sie unterscheidet'),
           const SizedBox(height: 20),
           TextField(
@@ -372,7 +372,7 @@ extension _Widgets2 on _GematriaCalculatorScreenState {
             children: [
               _buildValueChip('Hebräisch $hebrew', const Color(0xFFC79AFF)),
               _buildValueChip('Lateinisch $latin', const Color(0xFFC79AFF)),
-              _buildValueChip('Reduziert $soul', const Color(0xFFC79AFF)),
+              _buildValueChip('Kleine Zahl $soul', const Color(0xFFC79AFF)),
             ],
           ),
           if (latin > 0) ...[
@@ -407,7 +407,7 @@ extension _Widgets2 on _GematriaCalculatorScreenState {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          _buildSectionTitle('Zeit-Zyklen', 'Gematria von Datum & Zeit'),
+          _buildSectionTitle('Tag, Monat und Jahr', 'Welche Zahl in einem Datum steckt'),
           const SizedBox(height: 20),
 
           // Date Picker Card
@@ -492,7 +492,7 @@ extension _Widgets2 on _GematriaCalculatorScreenState {
           const SizedBox(height: 24),
 
           _buildTimeCard(
-              'Tages-Schwingung',
+              'Der Tag',
               '$day.$month.$year',
               todayValue,
               '📅',
@@ -500,10 +500,10 @@ extension _Widgets2 on _GematriaCalculatorScreenState {
           const SizedBox(height: 12),
           _dayForYou(_digit(todayValue)),
           const SizedBox(height: 12),
-          _buildTimeCard('Monats-Energie', 'Monat $month / $year', monthValue,
+          _buildTimeCard('Der Monat', 'Monat $month / $year', monthValue,
               '🌙', 'Summe: $month + $year = ${month + year} → $monthValue'),
           const SizedBox(height: 12),
-          _buildTimeCard('Jahres-Kraft', '$year', yearValue, '🌟',
+          _buildTimeCard('Das Jahr', '$year', yearValue, '🌟',
               'Quersumme: ${yearDigits.join(' + ')} = ${yearDigits.reduce((a, b) => a + b)} → $yearValue'),
         ],
       ),
@@ -579,7 +579,7 @@ extension _Widgets2 on _GematriaCalculatorScreenState {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               const Text(
-                'Gematria-Wert:',
+                'Ergebnis:',
                 style: TextStyle(
                   color: Colors.white70,
                   fontSize: 14,
@@ -616,7 +616,7 @@ extension _Widgets2 on _GematriaCalculatorScreenState {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           _buildSectionTitle(
-              'Gematria Encoder', 'Verschlüssle Nachrichten mit Zahlen'),
+              'Geheimschrift', 'Mach aus Worten Zahlen'),
           const SizedBox(height: 8),
           const Text(
             'Jedes Wort wird zu seinem lateinischen Wert. $_latinMethod Zurück '
@@ -848,11 +848,11 @@ extension _Widgets2 on _GematriaCalculatorScreenState {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           _buildSectionTitle(
-              'Gematria Tagebuch', 'Tracke deine täglichen Schwingungen'),
+              'Tagebuch', 'Halte deinen Tag fest'),
           const SizedBox(height: 12),
 
           Text(
-            'Dokumentiere deine Tage und entdecke Muster in deiner Lebensschwingung. Jeder Eintrag wird automatisch mit Gematria-Werten analysiert.',
+            'Schreib kurz auf, wie dein Tag war. Die App rechnet aus Datum, Stimmung und Text eine Zahl dazu.',
             style: TextStyle(
               color: Colors.white.withValues(alpha: 0.7),
               fontSize: 14,
@@ -992,7 +992,7 @@ extension _Widgets2 on _GematriaCalculatorScreenState {
                   ),
                   SizedBox(height: 8),
                   Text(
-                    'Erstelle deinen ersten Tagebuch-Eintrag!',
+                    'Ein Satz über heute reicht schon.',
                     textAlign: TextAlign.center,
                     style: TextStyle(
                       color: Colors.white30,

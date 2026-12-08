@@ -173,7 +173,7 @@ extension _Widgets3 on _GematriaCalculatorScreenState {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          _buildSectionTitle('Community', 'Teile deine Gematria-Insights'),
+          _buildSectionTitle('Teilen', 'Zeig anderen deine Zahlen'),
           const SizedBox(height: 12),
 
           Text(
@@ -256,7 +256,7 @@ extension _Widgets3 on _GematriaCalculatorScreenState {
                         (_globalStats['averageVibration'] ?? 0) == 0
                             ? '–'
                             : '${_globalStats['averageVibration']}',
-                        'Ø Schwingung',
+                        'Durchschnitt',
                       ),
                     ),
                   ],
@@ -278,7 +278,7 @@ extension _Widgets3 on _GematriaCalculatorScreenState {
               child: ElevatedButton.icon(
                 onPressed: _shareMyGematria,
                 icon: const Icon(Icons.share, size: 18),
-                label: const Text('Mein Gematria teilen'),
+                label: const Text('Meine Zahlen teilen'),
                 style: ElevatedButton.styleFrom(
                   backgroundColor: const Color(0xFFA855F7),
                   padding: const EdgeInsets.symmetric(vertical: 16),
@@ -453,7 +453,7 @@ extension _Widgets3 on _GematriaCalculatorScreenState {
                     size: 40, color: Color(0xFFA855F7)),
                 const SizedBox(height: 12),
                 const Text(
-                  'Gematria-Karte exportieren',
+                  'Als Bild speichern',
                   style: TextStyle(
                     color: Color(0xFFC79AFF),
                     fontSize: 14,
@@ -462,7 +462,7 @@ extension _Widgets3 on _GematriaCalculatorScreenState {
                 ),
                 const SizedBox(height: 8),
                 Text(
-                  'Erstelle eine schöne Bild-Karte mit deinen Gematria-Werten zum Teilen auf Social Media!',
+                  'Eine Karte mit deinen Zahlen, zum Verschicken oder Aufheben.',
                   textAlign: TextAlign.center,
                   style: TextStyle(
                     color: Colors.white.withValues(alpha: 0.7),
@@ -474,7 +474,7 @@ extension _Widgets3 on _GematriaCalculatorScreenState {
                 OutlinedButton.icon(
                   onPressed: _exportGematriaCard,
                   icon: const Icon(Icons.image, size: 16),
-                  label: const Text('Als Bild exportieren'),
+                  label: const Text('Bild erstellen'),
                   style: OutlinedButton.styleFrom(
                     foregroundColor: const Color(0xFFA855F7),
                     side: const BorderSide(color: Color(0xFFA855F7)),
@@ -534,7 +534,7 @@ extension _Widgets3 on _GematriaCalculatorScreenState {
       if (kIsWeb) {
         // Web: nur Hinweis, share_plus + path_provider sind dort eingeschraenkt
         messenger.showSnackBar(const SnackBar(
-          content: Text('Bild-Export ist nur in der Mobile-App verfügbar'),
+          content: Text('Das Bild kannst du nur in der App auf dem Handy erstellen.'),
         ));
         return;
       }
@@ -549,7 +549,7 @@ extension _Widgets3 on _GematriaCalculatorScreenState {
     } catch (e) {
       if (kDebugMode) debugPrint('Gematria-Export-Fehler: $e');
       messenger.showSnackBar(SnackBar(
-        content: Text('Export fehlgeschlagen. Bitte erneut versuchen.'),
+        content: Text('Das Bild konnte nicht erstellt werden. Bitte versuch es noch einmal.'),
       ));
     }
   }

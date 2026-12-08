@@ -62,9 +62,9 @@ extension _Widgets1 on _GematriaCalculatorScreenState {
                 ),
               ),
               // Hebr + Lat als kompakte Chips rechts
-              _miniNumber('HE', _hebrewFullName, const Color(0xFFC79AFF)),
+              _miniNumber('Hebr.', _hebrewFullName, const Color(0xFFC79AFF)),
               const SizedBox(width: 6),
-              _miniNumber('LAT', _latinFullName, const Color(0xFFA855F7)),
+              _miniNumber('Lat.', _latinFullName, const Color(0xFFA855F7)),
             ],
           ),
           const SizedBox(height: 10),
@@ -120,15 +120,15 @@ extension _Widgets1 on _GematriaCalculatorScreenState {
       child: ListView(
         scrollDirection: Axis.horizontal,
         children: [
-          _traditionChip('Gadol', gadol, const Color(0xFFC79AFF)),
+          _traditionChip('Großer Wert', gadol, const Color(0xFFC79AFF)),
           const SizedBox(width: 6),
-          _traditionChip('Katan', katan, const Color(0xFFC79AFF)),
+          _traditionChip('Kleiner Wert', katan, const Color(0xFFC79AFF)),
           const SizedBox(width: 6),
-          _traditionChip('Siduri', siduri, const Color(0xFFC79AFF)),
+          _traditionChip('Reihenfolge', siduri, const Color(0xFFC79AFF)),
           const SizedBox(width: 6),
           _traditionChip('Griechisch', greek, const Color(0xFFC79AFF)),
           const SizedBox(width: 6),
-          _traditionChip('Abjad', arabic, const Color(0xFF7C4DFF)),
+          _traditionChip('Arabisch', arabic, const Color(0xFF7C4DFF)),
           const SizedBox(width: 6),
           GestureDetector(
             onTap: () => showDialog(
@@ -141,9 +141,10 @@ extension _Widgets1 on _GematriaCalculatorScreenState {
                 content: Text(
                   'Hebräisch: $_hebrewMethod\n\n'
                   'Lateinisch: $_latinMethod\n\n'
-                  'Gadol nutzt erweiterte Endbuchstaben-Werte (Kaf-Sofit=500 statt 20 usw.).\n\n'
-                  'Katan = reduzierter Wert (1-9).\n\n'
-                  'Siduri = Ordinalwert (1-22).\n\n'
+                  'Großer Wert (Gadol): Fünf Buchstaben zählen am Wortende mehr, Kaf zum Beispiel 500 statt 20.\n\n'
+                  'Kleiner Wert (Katan): die Ziffern des hebräischen Werts zusammengezählt, bis eine kleine Zahl bleibt.\n\n'
+                  'Reihenfolge (Siduri): der Platz im Alphabet, von 1 bis 22.\n\n'
+                  'Arabisch (Abjad) und Griechisch: Auch dort hat jeder Buchstabe einen Zahlenwert.\n\n'
                   'Lateinische Namen werden Buchstabe für Buchstabe in die andere Schrift übertragen. Andere Umschriften ergeben andere Werte.\n\n'
                   'Hebräisch: $hebrew\nGriechisch: $greekName\nArabisch: $arabicName',
                   style: const TextStyle(
@@ -235,14 +236,14 @@ extension _Widgets1 on _GematriaCalculatorScreenState {
 
           // 🆕 NEUE 9 FEATURES
           Tab(icon: Icon(Icons.calculate, size: 18), text: 'Rechner'),
-          Tab(icon: Icon(Icons.favorite, size: 18), text: 'Kompatibilität'),
+          Tab(icon: Icon(Icons.favorite, size: 18), text: 'Zwei Namen'),
           Tab(icon: Icon(Icons.swap_horiz, size: 18), text: 'Varianten'),
           Tab(icon: Icon(Icons.access_time, size: 18), text: 'Zeitzyklen'),
-          Tab(icon: Icon(Icons.lock, size: 18), text: 'Encoder'),
+          Tab(icon: Icon(Icons.lock, size: 18), text: 'Geheimschrift'),
           Tab(icon: Icon(Icons.book, size: 18), text: 'Lexikon'),
-          Tab(icon: Icon(Icons.bar_chart, size: 18), text: 'Charts'),
+          Tab(icon: Icon(Icons.bar_chart, size: 18), text: 'Buchstaben'),
           Tab(icon: Icon(Icons.book_outlined, size: 18), text: 'Tagebuch'),
-          Tab(icon: Icon(Icons.people, size: 18), text: 'Community'),
+          Tab(icon: Icon(Icons.people, size: 18), text: 'Teilen'),
         ],
       ),
     );
@@ -279,7 +280,7 @@ extension _Widgets1 on _GematriaCalculatorScreenState {
   }
 
   Widget _buildMysticIntro() {
-    final name = _profile!.firstName;
+    final saga = nameSaga(_profile!.firstName);
     return Container(
       padding: const EdgeInsets.all(20),
       decoration: WBBoxDecoration(
@@ -315,14 +316,21 @@ extension _Widgets1 on _GematriaCalculatorScreenState {
             ],
           ),
           const SizedBox(height: 16),
-          Text(
-            '$name, dein Name ist nicht nur ein Wort – er ist eine heilige Formel, ein kabbalistischer Code, der deine gesamte Lebensreise enthält. Jeder Buchstabe trägt eine numerische Schwingung, und zusammen erzählen sie die Geschichte deiner Seele.\n\nDie Gematria ist die uralte Wissenschaft, mit der Mystiker seit Jahrtausenden die verborgenen Bedeutungen hinter Worten und Namen entschlüsseln. Dein Name ${_profile!.firstName} ${_profile!.lastName} schwingt mit der Frequenz $_hebrewFullName (hebräisch) und $_latinFullName (lateinisch).\n\nDiese Zahlen sind der Schlüssel zu deiner Vergangenheit, deiner Gegenwart und deiner Zukunft. Lass uns gemeinsam das Buch deines Lebens öffnen...',
-            style: TextStyle(
-              fontSize: 14,
-              color: Colors.white.withValues(alpha: 0.9),
-              height: 1.8,
+          if (saga.isEmpty)
+            const Text(
+              'Dafür brauchen wir deinen Vornamen in lateinischen oder '
+              'hebräischen Buchstaben.',
+              style: TextStyle(color: Colors.white70, fontSize: 16),
+            )
+          else ...[
+            const Text(
+              'Im Hebräischen ist jeder Buchstabe auch eine Zahl, und sein '
+              'Name hat oft eine eigene Bedeutung. So liest sich dein Vorname:',
+              style: TextStyle(color: Colors.white70, fontSize: 14, height: 1.45),
             ),
-          ),
+            const SizedBox(height: 14),
+            TextSections(saga),
+          ],
         ],
       ),
     );
@@ -348,7 +356,7 @@ extension _Widgets1 on _GematriaCalculatorScreenState {
               SizedBox(width: 12),
               Expanded(
                 child: Text(
-                  'Die Schwingung deines Namens',
+                  'Der Zahlenwert deines Namens',
                   style: TextStyle(
                     fontSize: 14,
                     fontWeight: FontWeight.bold,
@@ -360,13 +368,13 @@ extension _Widgets1 on _GematriaCalculatorScreenState {
             ],
           ),
           const SizedBox(height: 16),
-          _buildVibrationRow('Vorname (ICH-Essenz)', _profile!.firstName,
+          _buildVibrationRow('Vorname', _profile!.firstName,
               GematriaEngine.calculateHebrewGematria(_profile!.firstName)),
           const SizedBox(height: 12),
-          _buildVibrationRow('Nachname (Erbe)', _profile!.lastName,
+          _buildVibrationRow('Nachname', _profile!.lastName,
               GematriaEngine.calculateHebrewGematria(_profile!.lastName)),
           const SizedBox(height: 12),
-          _buildVibrationRow('Voller Name (Lebensauftrag)',
+          _buildVibrationRow('Ganzer Name',
               '${_profile!.firstName} ${_profile!.lastName}', _hebrewFullName),
           const SizedBox(height: 12),
           const Text(
@@ -455,7 +463,7 @@ extension _Widgets1 on _GematriaCalculatorScreenState {
               SizedBox(width: 12),
               Expanded(
                 child: Text(
-                  'Seelen-Zahl & Schicksals-Zahl',
+                  'Seelenzahl und Schicksalszahl',
                   style: TextStyle(
                     fontSize: 14,
                     fontWeight: FontWeight.bold,
@@ -489,7 +497,12 @@ extension _Widgets1 on _GematriaCalculatorScreenState {
               borderRadius: BorderRadius.circular(8),
             ),
             child: Text(
-              'Deine Seelen-Zahl $_soulNumber zeigt deine innere Essenz. Deine Schicksals-Zahl $_destinyNumber offenbart deinen äußeren Lebensweg. Zusammen bilden sie die vollständige Symphonie deines Seins.',
+              _soulNumber == 0 || _destinyNumber == 0
+                  ? 'Dafür brauchen wir deinen Namen in lateinischen Buchstaben.'
+                  : 'Innen: Die Seelenzahl $_soulNumber steht für '
+                      '${_meaningOf(_soulNumber).theme}.\n'
+                      'Außen: Die Schicksalszahl $_destinyNumber steht für '
+                      '${_meaningOf(_destinyNumber).theme}.',
               style: TextStyle(
                 fontSize: 14,
                 color: Colors.white.withValues(alpha: 0.9),

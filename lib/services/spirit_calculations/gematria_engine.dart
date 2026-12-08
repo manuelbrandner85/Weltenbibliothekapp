@@ -347,9 +347,11 @@ class GematriaEngine {
     'צ': 'ץ',
   };
 
-  static String _transliterate(String text, Map<String, String> map) {
+  /// Each Latin letter (or group like SCH) with what it turns into.
+  static List<(String, String)> _letterPairs(
+      String text, Map<String, String> map) {
     final latin = normalizeLetters(text);
-    final sb = StringBuffer();
+    final pairs = <(String, String)>[];
     var i = 0;
     while (i < latin.length) {
       var step = 1;
@@ -359,11 +361,31 @@ class GematriaEngine {
         target = map[latin.substring(i, i + n)];
         if (target != null) step = n;
       }
-      sb.write(target ?? latin[i]);
+      pairs.add((latin.substring(i, i + step), target ?? latin[i]));
       i += step;
     }
-    return sb.toString();
+    return pairs;
   }
+
+  static String _transliterate(String text, Map<String, String> map) =>
+      _letterPairs(text, map).map((p) => p.$2).join();
+
+  /// The Hebrew letters of a name, each with the Latin letters it comes from.
+  /// Final forms count as their normal letter. Other scripts give nothing.
+  static List<(String, String)> hebrewLetters(String text) => [
+        for (final (latin, hebrew) in _letterPairs(text, _toHebrewMap))
+          for (final char in hebrew.split(''))
+            if (_hebrewStandard.containsKey(char))
+              (
+                latin,
+                _hebrewFinals.entries
+                    .firstWhere((e) => e.value == char,
+                        orElse: () => MapEntry(char, char))
+                    .key
+              ),
+      ];
+
+  static int hebrewLetterValue(String letter) => _hebrewStandard[letter] ?? 0;
 
   /// Überträgt lateinische Buchstaben ins Hebräische, mit Endbuchstaben.
   /// Text, der schon hebräisch ist, bleibt unverändert.
