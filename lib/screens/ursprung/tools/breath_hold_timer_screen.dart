@@ -196,7 +196,8 @@ class _BreathHoldTimerScreenState extends State<BreathHoldTimerScreen> {
                 child: Center(
                     child: WBStoneBall(
                   size: 230,
-                  color: _running ? _cyan : Color.lerp(_cyan, Colors.black, 0.45)!,
+                  color:
+                      _running ? _cyan : Color.lerp(_cyan, Colors.black, 0.45)!,
                   child: Center(
                     child: Column(
                       mainAxisSize: MainAxisSize.min,

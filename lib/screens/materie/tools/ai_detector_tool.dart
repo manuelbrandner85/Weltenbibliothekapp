@@ -313,7 +313,8 @@ class _AiDetectorToolState extends State<AiDetectorTool> {
 class _GaugePainter extends CustomPainter {
   final double score;
   final Color color;
-  _GaugePainter({required this.score, required this.color}) : super(repaint: WBCraftParts.ready);
+  _GaugePainter({required this.score, required this.color})
+      : super(repaint: WBCraftParts.ready);
 
   @override
   void paint(Canvas canvas, Size size) {

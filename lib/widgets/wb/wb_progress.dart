@@ -78,8 +78,7 @@ class _BarPainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(_BarPainter old) =>
-      old.part != part || old.color != color;
+  bool shouldRepaint(_BarPainter old) => old.part != part || old.color != color;
 }
 
 /// Progress ring of metal; without [value] a piece of ring that turns.
