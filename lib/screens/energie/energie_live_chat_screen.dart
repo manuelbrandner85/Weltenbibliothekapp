@@ -1,13 +1,11 @@
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
-import 'package:weltenbibliothek/widgets/chat/chat_room_tab.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/foundation.dart'; // kDebugMode
 import 'package:cached_network_image/cached_network_image.dart';
 import 'dart:async';
 import 'dart:io'
     if (dart.library.html) '../../stubs/dart_io_stub.dart'; // File for uploads
-import '../shared/livekit_group_call_screen.dart';
 import '../../services/supabase_service.dart'; // 🔥 supabase client für Auth
 import 'package:supabase_flutter/supabase_flutter.dart' show RealtimeChannel;
 // Removed: dart:convert (unused after FIX 15)
@@ -26,13 +24,6 @@ import '../shared/profile_editor_screen.dart'; // ✅ Profile Editor
 import '../../services/moderation_service.dart'; // 🔧 ADMIN MODERATION
 import '../../core/constants/roles.dart'; // 🔐 ADMIN SYSTEM (v103)
 import '../../widgets/error_display_widget.dart'; // 🎨 ERROR DISPLAY (NEW)
-import 'crystal_library_screen.dart'; // 💠 Kristall-Bibliothek Screen
-import 'meditation_timer_screen.dart'; // 🧘 Meditation Timer Screen
-import 'astral_journal_screen.dart'; // 🌙 Astrales Tagebuch Screen
-import 'chakra_scan_screen.dart'; // 💎 Chakra Scan Screen
-import 'dream_journal_screen.dart'; // 💫 Traum-Tagebuch Screen
-import 'frequency_session_screen.dart'; // 🎵 Frequenz-Sessions Screen
-import 'alternative_healing_screen.dart'; // 🌿 Natürliche Heilmethoden
 import '../../widgets/enhanced_message_bubble.dart'; // 💬 Enhanced Message Bubble
 import '../../widgets/message_reactions_widget.dart'; // 😀 Message Reactions
 import '../../widgets/message_edit_widget.dart'; // ✏️ Message Edit
@@ -87,17 +78,14 @@ import '../../services/chat/recent_rooms_service.dart';
 import '../../services/chat/mention_notification_service.dart';
 import '../../services/chat/user_block_service.dart';
 import '../../services/chat/unread_tracker_service.dart';
-import '../../widgets/chat_animated_background.dart';
-import '../../widgets/live_room_banner.dart';
 import '../../services/feature_flags.dart';
-import '../../widgets/live/live_chat_hero.dart';
-import '../../services/live_schedule_service.dart';
-import '../../widgets/live/empty_chat_orb.dart';
 import '../../widgets/live/chat_intelligence_widgets.dart'
     show CatchupCard, TopicCloud, SmartReplyComputer;
+import '../../widgets/live/live_card.dart';
+import '../../widgets/live/live_picture.dart';
 import '../../widgets/live/pins_polls_header.dart';
+import '../../widgets/chat/chat_tools.dart';
 import '../../widgets/live/message_bar_v2.dart';
-import '../live/live_replay_library_screen.dart';
 import '../../theme/wb_cinematic_tokens.dart';
 import '../../widgets/cinematic/wb_glass_app_bar.dart';
 import '../../widgets/wb/wb_emoji_icon.dart';
@@ -110,9 +98,7 @@ part 'energie_live_chat_screen/widgets_3.dart';
 
 /// ✅ EINFACHER ENERGIE LIVE CHAT - MIT ALLEN 11 FEATURES!
 class EnergieLiveChatScreen extends StatefulWidget {
-  final String? initialRoom;
-
-  const EnergieLiveChatScreen({super.key, this.initialRoom});
+  const EnergieLiveChatScreen({super.key});
 
   @override
   State<EnergieLiveChatScreen> createState() => _EnergieLiveChatScreenState();
@@ -128,32 +114,9 @@ class _EnergieLiveChatScreenState extends State<EnergieLiveChatScreen>
   final TypingIndicatorService _typingService =
       TypingIndicatorService(); // ⌨️ NEW
 
-  late String _selectedRoom;
-
-  // Live-Schedule (lokal persistiert via LiveScheduleService)
-  DateTime? _scheduledAt;
-  String? _scheduledTopic;
-
-  /// Maps internal room key → DB room ID (energie world)
-  static const Map<String, String> _roomIdMap = {
-    'meditation': 'energie-meditation',
-    'astralreisen': 'energie-traeume', // Map to closest existing room
-    'chakren': 'energie-chakra',
-    'chakra': 'energie-chakra',
-    'spiritualitaet': 'energie-bewusstsein', // Map to closest existing room
-    'bewusstsein': 'energie-bewusstsein',
-    'heilung': 'energie-heilung',
-    'astrologie': 'energie-astrologie',
-    'kristalle': 'energie-kristalle',
-    'kraftorte': 'energie-kraftorte',
-    'traeume': 'energie-traeume',
-    'traumarbeit': 'energie-traeume',
-    'frequenzen': 'energie-heilung', // Map to closest existing room
-  };
-
-  /// Returns the full DB room ID for the currently selected room.
-  String get _fullRoomId =>
-      _roomIdMap[_selectedRoom] ?? 'energie-$_selectedRoom';
+  /// Every world has one room.
+  final String _room = 'allgemein';
+  String get _fullRoomId => 'energie-$_room';
   String _username = ''; // ✅ Leer bis Profil geladen
   String _avatar = '👤';
   String? _avatarUrl; // 🖼️ Hochgeladenes Profilbild (PRIORITÄT!)
@@ -292,46 +255,6 @@ class _EnergieLiveChatScreenState extends State<EnergieLiveChatScreen>
   int _meditationSyncSeconds = 0;
   Timer? _meditationSyncTimer;
 
-  // 🔧 FIX 13: ENERGIE Räume reduziert auf 5 (Option C - Ausgewogen)
-  // 🔧 FIX 17: ENERGIE Räume - API-kompatible IDs
-  final Map<String, Map<String, dynamic>> _rooms = {
-    'meditation': {
-      'name': '🧘 Meditation & Achtsamkeit',
-      'description': 'Gemeinsame Meditation & Atemtechniken',
-      'icon': '🧘',
-      'tool': 'Gruppen-Meditation Timer',
-      'toolDescription': 'Gemeinsam meditieren mit synchronisiertem Timer',
-    },
-    'astralreisen': {
-      'name': '🌌 Astralreisen & Träume',
-      'description': 'Außerkörperliche Erfahrungen & Luzide Träume',
-      'icon': '🌌',
-      'tool': 'Astrales Tagebuch (Shared)',
-      'toolDescription': 'Gemeinsame Astralreisen dokumentieren',
-    },
-    'chakren': {
-      'name': '🔥 Kundalini & Chakren',
-      'description': 'Chakra-Heilung & Kundalini-Energie',
-      'icon': '🔥',
-      'tool': 'Chakra-Scan (Gemeinsam)',
-      'toolDescription': 'Gegenseitige Energie-Analysen',
-    },
-    'spiritualitaet': {
-      'name': '🔮 Spiritualität & Mystik',
-      'description': 'Mystische Erfahrungen, Erleuchtung, Bewusstsein',
-      'icon': '🔮',
-      'tool': 'Bewusstseins-Journal',
-      'toolDescription': 'Gemeinsame spirituelle Erfahrungen dokumentieren',
-    },
-    'heilung': {
-      'name': '💫 Energieheilung & Reiki',
-      'description': 'Energiearbeit, Reiki, Fernheilung',
-      'icon': '💫',
-      'tool': 'Heilungs-Kreis (Remote)',
-      'toolDescription': 'Gemeinsame Heilungs-Sessions & Energie senden',
-    },
-  };
-
   @override
   void initState() {
     super.initState();
@@ -347,10 +270,7 @@ class _EnergieLiveChatScreenState extends State<EnergieLiveChatScreen>
     // 🔥 Initialize User ID from UserService
     _userId = UserService.getCurrentUserId();
 
-    // 🔧 FIX 18: Set initial room from dashboard navigation
-    _selectedRoom = widget.initialRoom ?? 'meditation';
-    RecentRoomsService.instance.touch('energie', _selectedRoom);
-    _loadLiveSchedule();
+    RecentRoomsService.instance.touch('energie', _room);
 
     // 🎥 Voice-Service: WebRTC → LiveKit Migration läuft. Init geschieht
     // jetzt via LiveKitCallService.joinRoom() beim User-Klick auf Voice-Button.
@@ -421,16 +341,6 @@ class _EnergieLiveChatScreenState extends State<EnergieLiveChatScreen>
       await _loadMessages();
       if (!mounted) return;
       _loadPolls();
-    });
-  }
-
-  Future<void> _loadLiveSchedule() async {
-    final sched =
-        await LiveScheduleService.instance.load('energie', _selectedRoom);
-    if (!mounted) return;
-    setState(() {
-      _scheduledAt = sched?.when;
-      _scheduledTopic = sched?.topic;
     });
   }
 
@@ -521,7 +431,7 @@ class _EnergieLiveChatScreenState extends State<EnergieLiveChatScreen>
 
       // 🔧 DEBUG: Log message count
       debugPrint(
-          '✅ ENERGIE Chat loaded: ${messages.length} messages for room $_selectedRoom');
+          '✅ ENERGIE Chat loaded: ${messages.length} messages for room $_room');
       if (messages.isNotEmpty) {
         debugPrint('🔍 First message: ${messages.first}');
       }
@@ -788,25 +698,6 @@ class _EnergieLiveChatScreenState extends State<EnergieLiveChatScreen>
     }
   }
 
-  String _getToolSpecificFeatures(String roomId) {
-    switch (roomId) {
-      case 'meditation':
-        return 'Gruppen-Timer synchronisiert automatisch. Startet gemeinsam mit Countdown!';
-      case 'astralreisen':
-        return 'Teilt eure Reisen! Andere können kommentieren und ähnliche Erfahrungen teilen.';
-      case 'chakra':
-        return 'Gegenseitige Energie-Scans. Helft euch bei Blockaden!';
-      case 'kristalle':
-        return 'Gemeinsame Sammlung! Jeder kann Kristalle hinzufügen und Erfahrungen teilen.';
-      case 'frequenzen':
-        return 'Synchronisierte Sessions! Alle hören die gleiche Frequenz gleichzeitig.';
-      case 'traumarbeit':
-        return 'Analysiert Träume gemeinsam! KI-gestützte Traumdeutung für alle.';
-      default:
-        return 'Gemeinsam stärker!';
-    }
-  }
-
   @override
   Widget build(BuildContext context) {
     return WBScaffold(
@@ -823,7 +714,7 @@ class _EnergieLiveChatScreenState extends State<EnergieLiveChatScreen>
             mainAxisSize: MainAxisSize.min,
             children: [
               Text(
-                chatRoomLabel(_rooms[_selectedRoom]?['name']),
+                'Energie',
                 overflow: TextOverflow.ellipsis,
                 style:
                     const TextStyle(fontSize: 20, fontWeight: FontWeight.w600),
@@ -833,7 +724,7 @@ class _EnergieLiveChatScreenState extends State<EnergieLiveChatScreen>
                 builder: (_, __) {
                   final count = PresenceService.instance.onlineCount;
                   return Text(
-                    count > 0 ? '$count online' : 'Chat in Energie',
+                    count > 0 ? '$count online' : 'Chat für alle',
                     style: const TextStyle(fontSize: 14, color: Colors.white60),
                   );
                 },
@@ -864,13 +755,7 @@ class _EnergieLiveChatScreenState extends State<EnergieLiveChatScreen>
       body: SafeArea(
         child: Stack(
           children: [
-            // Animierter Hintergrund — identisch zum LiveKit-Screen
-            Positioned.fill(
-              child: ChatAnimatedBackground(
-                world: 'energie',
-                animation: _headerAuraCtrl,
-              ),
-            ),
+            Positioned.fill(child: LivePicture.room('energie', shade: 0.72)),
 
             // Main content
             Builder(
@@ -897,62 +782,8 @@ class _EnergieLiveChatScreenState extends State<EnergieLiveChatScreen>
                         reconnecting: _reconnecting,
                         worldColor: const Color(0xFF9B51E0),
                       ),
-                      // ✨ v5.43.1: Cinematic Live-Hero (oberhalb der Legacy-Banner)
                       if (!hideHeaders)
-                        LiveChatHero(
-                          world: 'energie',
-                          scheduledAt: _scheduledAt,
-                          scheduledTopic: _scheduledTopic,
-                          onSeeReplays: () {
-                            Navigator.push(
-                              context,
-                              MaterialPageRoute(
-                                builder: (_) => const LiveReplayLibraryScreen(
-                                    world: 'energie'),
-                              ),
-                            );
-                          },
-                          onSchedule: _scheduleLiveSession,
-                          // Starte einen neuen Live-Call: First-in-room ist Host.
-                          onStartLive: () {
-                            Navigator.push(
-                              context,
-                              MaterialPageRoute(
-                                builder: (_) => LiveKitGroupCallScreen(
-                                  roomName: 'wb-energie-$_selectedRoom',
-                                  world: 'energie',
-                                  displayName: _username.isNotEmpty
-                                      ? _username
-                                      : 'Mitglied',
-                                  avatarUrl: _avatarUrl,
-                                  // Single entry point: video available,
-                                  // toggle inside the call. Mic on by default.
-                                  audioOnly: false,
-                                  initialMicEnabled: true,
-                                ),
-                              ),
-                            );
-                          },
-                        ),
-                      // 📺 Live-Anruf-Banner (wie Telegram) — zeigt aktive Räume
-                      LiveRoomBanner(
-                        world: 'energie',
-                        currentRoomName: _fullRoomId,
-                        onJoin: (roomName) => Navigator.push(
-                          context,
-                          MaterialPageRoute(
-                            builder: (_) => LiveKitGroupCallScreen(
-                              roomName: 'wb-$roomName',
-                              world: 'energie',
-                              displayName:
-                                  _username.isNotEmpty ? _username : 'Mitglied',
-                              avatarUrl: _avatarUrl,
-                              audioOnly: false,
-                              initialMicEnabled: true,
-                            ),
-                          ),
-                        ),
-                      ),
+                        const LiveCard(world: 'energie', accent: Color(0xFF9B51E0)),
                       // 🚩 v5.44.2 Phase 2 (Beta): neuer PinsPollsHeader hinter Flag.
                       // Default OFF -> kein Effekt. Toggle via SharedPreferences-Key
                       // feature_flag_newPinsHeader_v1=true wenn beta-fertig.
@@ -985,7 +816,7 @@ class _EnergieLiveChatScreenState extends State<EnergieLiveChatScreen>
                           _buildStoriesBar(),
                           // 📌 PINNED MESSAGE BANNER (shrinkt selbst auf 0 wenn leer)
                           PinnedMessageBanner(
-                            room: _selectedRoom,
+                            room: _room,
                             onRefresh: () {
                               _loadMessages(silent: true);
                             },
@@ -1003,8 +834,6 @@ class _EnergieLiveChatScreenState extends State<EnergieLiveChatScreen>
                           // ⌨️ TYPING INDICATORS
                           if (_typingUsers.isNotEmpty) _buildTypingIndicators(),
 
-                          // ✨ UPGRADED ROOM SELECTOR — Glassmorphism Chips mit Glow
-                          _buildRoomSelector(),
                           // ✨ ROOM VIBE BANNER — Stimmungs-Emojis der aktiven User
                           _buildRoomVibeBanner(),
                           // ✨ v5.44 Phase 2: AI-Catchup wenn User > 24h weg war
@@ -1026,21 +855,7 @@ class _EnergieLiveChatScreenState extends State<EnergieLiveChatScreen>
 
                         // Messages List — Feature #21: swipe left/right between rooms
                         Expanded(
-                          child: GestureDetector(
-                            onHorizontalDragEnd: (details) {
-                              final v = details.primaryVelocity ?? 0;
-                              if (v.abs() < 350) return;
-                              final keys = _rooms.keys.toList();
-                              final idx = keys.indexOf(_selectedRoom);
-                              if (v < 0 && idx < keys.length - 1) {
-                                _switchToRoom(keys[idx + 1]);
-                              }
-                              if (v > 0 && idx > 0) {
-                                _switchToRoom(keys[idx - 1]);
-                              }
-                            },
-                            behavior: HitTestBehavior.translucent,
-                            child: _errorMessage != null && _messages.isEmpty
+                          child: _errorMessage != null && _messages.isEmpty
                                 ? ErrorDisplayWidget(
                                     error: _errorMessage!,
                                     onRetry: _loadMessages,
@@ -1050,12 +865,7 @@ class _EnergieLiveChatScreenState extends State<EnergieLiveChatScreen>
                                         message: 'Lade Nachrichten...',
                                       )
                                     : _messages.isEmpty
-                                        ? EmptyChatOrb(
-                                            world: 'energie',
-                                            roomName:
-                                                _rooms[_selectedRoom]!['name']
-                                                    as String,
-                                          )
+                                        ? const _EmptyChat()
                                         : AnimatedBuilder(
                                             animation:
                                                 UserBlockService.instance,
@@ -1260,7 +1070,6 @@ class _EnergieLiveChatScreenState extends State<EnergieLiveChatScreen>
                                               );
                                             },
                                           ),
-                          ), // GestureDetector
                         ), // Expanded
 
                         // 🗳️ ACTIVE POLLS
@@ -1326,7 +1135,7 @@ class _EnergieLiveChatScreenState extends State<EnergieLiveChatScreen>
                                 stream: _typingService.typingStream,
                                 builder: (context, snapshot) {
                                   final typingText = _typingService
-                                      .getTypingText(_selectedRoom, _username);
+                                      .getTypingText(_room, _username);
                                   if (typingText.isEmpty) {
                                     return const SizedBox.shrink();
                                   }
@@ -1420,6 +1229,14 @@ class _EnergieLiveChatScreenState extends State<EnergieLiveChatScreen>
                                       padding: EdgeInsets.zero,
                                       constraints: const BoxConstraints(
                                           minWidth: 40, minHeight: 40),
+                                    ),
+
+                                    IconButton(
+                                      icon: const Icon(Icons.build, color: Color(0xFF9B51E0), size: 22),
+                                      onPressed: _useTool,
+                                      tooltip: 'Werkzeuge',
+                                      padding: EdgeInsets.zero,
+                                      constraints: const BoxConstraints(minWidth: 40, minHeight: 40),
                                     ),
 
                                     // ✨ EMOJI-PICKER (inline)
@@ -2394,67 +2211,6 @@ class _EnergieLiveChatScreenState extends State<EnergieLiveChatScreen>
     }
   }
 
-  // Feature #22: room info preview on long-press room chip
-  void _showRoomPreview(String roomId, Map room) {
-    HapticFeedback.mediumImpact();
-    showModalBottomSheet(
-      context: context,
-      backgroundColor: const Color(0xFF1E1922),
-      shape: const WBSlabShape(
-          borderRadius: BorderRadius.vertical(top: Radius.circular(20))),
-      builder: (_) => SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.fromLTRB(24, 20, 24, 24),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              WBEmojiIcon(room['icon'] ?? '💬', size: 48),
-              const SizedBox(height: 10),
-              Text(
-                room['name'] ?? roomId,
-                style: const TextStyle(
-                    color: Colors.white,
-                    fontSize: 20,
-                    fontWeight: FontWeight.bold),
-                textAlign: TextAlign.center,
-              ),
-              if (room['description'] != null) ...[
-                const SizedBox(height: 8),
-                Text(
-                  room['description'].toString(),
-                  style: TextStyle(color: Colors.grey[400], fontSize: 14),
-                  textAlign: TextAlign.center,
-                ),
-              ],
-              const SizedBox(height: 20),
-              if (roomId != _selectedRoom)
-                SizedBox(
-                  width: double.infinity,
-                  child: ElevatedButton(
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: const Color(0xFF9B51E0),
-                      foregroundColor: Colors.white,
-                      shape:
-                          WBSlabShape(borderRadius: BorderRadius.circular(12)),
-                      padding: const EdgeInsets.symmetric(vertical: 14),
-                    ),
-                    onPressed: () {
-                      Navigator.pop(context);
-                      _switchToRoom(roomId);
-                    },
-                    child: const Text('Zu diesem Raum wechseln'),
-                  ),
-                )
-              else
-                Text('Du bist bereits in diesem Raum',
-                    style: TextStyle(color: Colors.grey[500])),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-
   // Feature #16: message scheduler — long-press send button
   void _showScheduleMessageDialog() {
     HapticFeedback.mediumImpact();
@@ -2800,6 +2556,7 @@ class _EnergieLiveChatScreenState extends State<EnergieLiveChatScreen>
                       })
                     else
                       // Regular Text Message (Markdown-Light + klickbare Links)
+                      chatToolCard(msg, 'energie', const Color(0xFF9B51E0)) ??
                       ChatMarkdownText(
                         msg['message']?.toString() ?? '',
                         style: const TextStyle(
@@ -3143,4 +2900,20 @@ class _EnergieLiveChatScreenState extends State<EnergieLiveChatScreen>
     final s = (seconds % 60).toString().padLeft(2, '0');
     return '$m:$s';
   }
+}
+
+class _EmptyChat extends StatelessWidget {
+  const _EmptyChat();
+
+  @override
+  Widget build(BuildContext context) => const Center(
+        child: Padding(
+          padding: EdgeInsets.all(32),
+          child: Text(
+            'Noch keine Nachrichten.\nSchreib die erste.',
+            textAlign: TextAlign.center,
+            style: TextStyle(color: Colors.white70, fontSize: 16, height: 1.5),
+          ),
+        ),
+      );
 }

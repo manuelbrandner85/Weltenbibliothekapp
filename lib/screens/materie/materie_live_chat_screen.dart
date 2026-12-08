@@ -1,12 +1,9 @@
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
-import 'package:weltenbibliothek/widgets/chat/chat_room_tab.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/foundation.dart' show kDebugMode, debugPrint, kIsWeb;
 import 'package:cached_network_image/cached_network_image.dart';
 import 'dart:async';
-import '../shared/livekit_group_call_screen.dart';
-import 'kaninchenbau/kaninchenbau_screen.dart';
 import '../../services/supabase_service.dart'; // 🔥 supabase Auth
 import 'package:supabase_flutter/supabase_flutter.dart' show RealtimeChannel;
 import '../../services/activity_log_service.dart';
@@ -17,14 +14,13 @@ import '../../services/pinned_message_service.dart'; // 📌 E2 Pin-Service
 import '../../widgets/mention_autocomplete.dart'; // @ MENTIONS
 import '../../widgets/pinned_banner_v2.dart'; // 📌 E2 Sticky-Banner
 import '../../services/feature_flags.dart';
-import '../../widgets/live/live_chat_hero.dart';
-import '../../services/live_schedule_service.dart';
-import '../../widgets/live/empty_chat_orb.dart';
 import '../../widgets/live/chat_intelligence_widgets.dart'
     show CatchupCard, TopicCloud, SmartReplyComputer;
+import '../../widgets/live/live_card.dart';
+import '../../widgets/live/live_picture.dart';
 import '../../widgets/live/pins_polls_header.dart';
+import '../../widgets/chat/chat_tools.dart';
 import '../../widgets/live/message_bar_v2.dart';
-import '../live/live_replay_library_screen.dart';
 import '../../widgets/user_quick_profile_sheet.dart'; // 👤 Avatar-Quick-View
 import 'package:image_picker/image_picker.dart'; // 📷 Image Picker
 // 👤 PROFIL
@@ -94,8 +90,6 @@ import '../../services/chat/recent_rooms_service.dart';
 import '../../services/chat/mention_notification_service.dart';
 import '../../services/chat/user_block_service.dart';
 import '../../services/chat/unread_tracker_service.dart';
-import '../../widgets/chat_animated_background.dart';
-import '../../widgets/live_room_banner.dart';
 import '../../theme/wb_cinematic_tokens.dart';
 import '../../widgets/cinematic/wb_glass_app_bar.dart';
 import '../../widgets/wb/wb_emoji_icon.dart';
@@ -106,9 +100,7 @@ part 'materie_live_chat_screen/widgets_2.dart';
 
 /// MATERIE-WELT LIVE-CHAT - Cloudflare Edition
 class MaterieLiveChatScreen extends StatefulWidget {
-  final String? initialRoom;
-
-  const MaterieLiveChatScreen({super.key, this.initialRoom});
+  const MaterieLiveChatScreen({super.key});
 
   @override
   State<MaterieLiveChatScreen> createState() => _MaterieLiveChatScreenState();
@@ -123,31 +115,9 @@ class _MaterieLiveChatScreenState extends State<MaterieLiveChatScreen>
       ChatNotificationService(); // 🔔 NEW
   RealtimeChannel? _realtimeChannel; // 🔴 Supabase Realtime
 
-  late String _selectedRoom;
-
-  // Live-Schedule (lokal persistiert via LiveScheduleService)
-  DateTime? _scheduledAt;
-  String? _scheduledTopic;
-
-  /// Maps internal room key → DB room ID (materie world)
-  static const Map<String, String> _roomIdMap = {
-    'politik': 'materie-politik',
-    'geschichte': 'materie-geschichte',
-    'ufo': 'materie-ufo',
-    'ufos': 'materie-ufo',
-    'verschwoerungen': 'materie-verschwoerung',
-    'verschwoerung': 'materie-verschwoerung',
-    'wissenschaft': 'materie-wissenschaft',
-    'technologie': 'materie-tech',
-    'tech': 'materie-tech',
-    'gesundheit': 'materie-gesundheit',
-    'medien': 'materie-medien',
-    'finanzen': 'materie-finanzen',
-  };
-
-  /// Returns the full DB room ID for the currently selected room.
-  String get _fullRoomId =>
-      _roomIdMap[_selectedRoom] ?? 'materie-$_selectedRoom';
+  /// Every world has one room.
+  final String _room = 'allgemein';
+  String get _fullRoomId => 'materie-$_room';
   String _username =
       ''; // ✅ Leer bis Profil geladen – isOwn-Check + Profil-Dialog funktionieren korrekt
   late String
@@ -269,52 +239,6 @@ class _MaterieLiveChatScreenState extends State<MaterieLiveChatScreen>
   String _myMood = '';
   bool _showMoodPicker = false;
 
-  // 🔧 FIX 16: MATERIE Räume - API-kompatible IDs (Verschwörungstheorien-Themen)
-  final Map<String, Map<String, dynamic>> _materieRooms = {
-    'politik': {
-      'name': '🎭 Geopolitik & Weltordnung',
-      'description': 'Weltpolitik, geheime Agenden, Neue Weltordnung',
-      'color': Colors.red,
-      'icon': '🎭',
-      'tool': 'Weltpolitik-Kartierung',
-      'toolDescription':
-          'Gemeinsam politische Ereignisse & Verbindungen visualisieren',
-    },
-    'geschichte': {
-      'name': '🏛️ Alternative Geschichte',
-      'description': 'Verborgene Geschichte, antike Hochkulturen, Tartaria',
-      'color': Colors.amber,
-      'icon': '🏛️',
-      'tool': 'Zeitleiste (Shared)',
-      'toolDescription': 'Gemeinsame alternative Geschichts-Timeline erstellen',
-    },
-    'ufo': {
-      'name': '🛸 UFOs & Außerirdisches',
-      'description': 'Sichtungen, Kontakte, geheime Programme',
-      'color': Colors.green,
-      'icon': '🛸',
-      'tool': 'Sichtungskarte (Global)',
-      'toolDescription': 'UFO-Sichtungen weltweit gemeinsam dokumentieren',
-    },
-    'verschwoerungen': {
-      'name': '👁️ Verschwörungen & Wahrheit',
-      'description': 'Deep State, Geheimgesellschaften, Symbolik',
-      'color': Colors.purple,
-      'icon': '👁️',
-      'tool': 'Verbindungsnetz',
-      'toolDescription':
-          'Zusammenhänge zwischen Ereignissen & Personen visualisieren',
-    },
-    'wissenschaft': {
-      'name': '🔬 Unterdrückte Technologie',
-      'description': 'Freie Energie, Tesla, verbotene Erfindungen',
-      'color': Colors.blue,
-      'icon': '🔬',
-      'tool': 'Forschungs-Archiv (Shared)',
-      'toolDescription': 'Gemeinsame Sammlung unterdrückter Technologien',
-    },
-  };
-
   @override
   void initState() {
     super.initState();
@@ -334,10 +258,7 @@ class _MaterieLiveChatScreenState extends State<MaterieLiveChatScreen>
     // als "von anderen" zählten. Jetzt synchron mit Supabase-Session.
     _userId = supabase.auth.currentUser?.id ?? UserService.getCurrentUserId();
 
-    // 🔧 FIX 18: Set initial room from dashboard navigation
-    _selectedRoom = widget.initialRoom ?? 'politik';
-    RecentRoomsService.instance.touch('materie', _selectedRoom);
-    _loadLiveSchedule();
+    RecentRoomsService.instance.touch('materie', _room);
 
     // 🎥 Voice-Service: WebRTC → LiveKit Migration läuft. Init geschieht
     // jetzt via LiveKitCallService.joinRoom() beim User-Klick auf Voice-Button.
@@ -407,16 +328,6 @@ class _MaterieLiveChatScreenState extends State<MaterieLiveChatScreen>
       await _loadMessages();
       if (!mounted) return;
       _loadPolls();
-    });
-  }
-
-  Future<void> _loadLiveSchedule() async {
-    final sched =
-        await LiveScheduleService.instance.load('materie', _selectedRoom);
-    if (!mounted) return;
-    setState(() {
-      _scheduledAt = sched?.when;
-      _scheduledTopic = sched?.topic;
     });
   }
 
@@ -604,7 +515,7 @@ class _MaterieLiveChatScreenState extends State<MaterieLiveChatScreen>
           debugPrint(
               '🔍 Erste Nachricht message: ${messages.first['message']}');
         } else {
-          debugPrint('⚠️ Keine Nachrichten geladen für Raum: $_selectedRoom');
+          debugPrint('⚠️ Keine Nachrichten geladen für Raum: $_room');
         }
       }
 
@@ -701,7 +612,7 @@ class _MaterieLiveChatScreenState extends State<MaterieLiveChatScreen>
             mainAxisSize: MainAxisSize.min,
             children: [
               Text(
-                chatRoomLabel(_materieRooms[_selectedRoom]?['name']),
+                'Materie',
                 overflow: TextOverflow.ellipsis,
                 style:
                     const TextStyle(fontSize: 20, fontWeight: FontWeight.w600),
@@ -711,7 +622,7 @@ class _MaterieLiveChatScreenState extends State<MaterieLiveChatScreen>
                 builder: (_, __) {
                   final count = PresenceService.instance.onlineCount;
                   return Text(
-                    count > 0 ? '$count online' : 'Chat in Materie',
+                    count > 0 ? '$count online' : 'Chat für alle',
                     style: const TextStyle(fontSize: 14, color: Colors.white60),
                   );
                 },
@@ -742,13 +653,7 @@ class _MaterieLiveChatScreenState extends State<MaterieLiveChatScreen>
       body: SafeArea(
         child: Stack(
           children: [
-            // Animierter Hintergrund — identisch zum LiveKit-Screen
-            Positioned.fill(
-              child: ChatAnimatedBackground(
-                world: 'materie',
-                animation: _headerAuraCtrl,
-              ),
-            ),
+            Positioned.fill(child: LivePicture.room('materie', shade: 0.72)),
 
             // Main content
             Builder(
@@ -776,62 +681,8 @@ class _MaterieLiveChatScreenState extends State<MaterieLiveChatScreen>
                         reconnecting: _reconnecting,
                         worldColor: Colors.red,
                       ),
-                      // ✨ v5.43.1: Cinematic Live-Hero (oberhalb der Legacy-Banner)
                       if (!hideHeaders)
-                        LiveChatHero(
-                          world: 'materie',
-                          scheduledAt: _scheduledAt,
-                          scheduledTopic: _scheduledTopic,
-                          onSeeReplays: () {
-                            Navigator.push(
-                              context,
-                              MaterialPageRoute(
-                                builder: (_) => const LiveReplayLibraryScreen(
-                                    world: 'materie'),
-                              ),
-                            );
-                          },
-                          onSchedule: _scheduleLiveSession,
-                          // Starte einen neuen Live-Call: First-in-room ist Host.
-                          onStartLive: () {
-                            Navigator.push(
-                              context,
-                              MaterialPageRoute(
-                                builder: (_) => LiveKitGroupCallScreen(
-                                  roomName: 'wb-materie-$_selectedRoom',
-                                  world: 'materie',
-                                  displayName: _username.isNotEmpty
-                                      ? _username
-                                      : 'Mitglied',
-                                  avatarUrl: _avatarUrl,
-                                  // Single entry point: video available,
-                                  // toggle inside the call. Mic on by default.
-                                  audioOnly: false,
-                                  initialMicEnabled: true,
-                                ),
-                              ),
-                            );
-                          },
-                        ),
-                      // 📺 Live-Anruf-Banner (wie Telegram) — zeigt aktive Räume
-                      LiveRoomBanner(
-                        world: 'materie',
-                        currentRoomName: _fullRoomId,
-                        onJoin: (roomName) => Navigator.push(
-                          context,
-                          MaterialPageRoute(
-                            builder: (_) => LiveKitGroupCallScreen(
-                              roomName: 'wb-$roomName',
-                              world: 'materie',
-                              displayName:
-                                  _username.isNotEmpty ? _username : 'Mitglied',
-                              avatarUrl: _avatarUrl,
-                              audioOnly: false,
-                              initialMicEnabled: true,
-                            ),
-                          ),
-                        ),
-                      ),
+                        const LiveCard(world: 'materie', accent: Color(0xFF2979FF)),
                       // 🚩 v5.44.2 Phase 2 (Beta): neuer PinsPollsHeader hinter Flag.
                       if (FeatureFlags.instance
                           .getSync(FeatureFlag.newPinsHeader))
@@ -862,7 +713,7 @@ class _MaterieLiveChatScreenState extends State<MaterieLiveChatScreen>
                           _buildStoriesBar(),
                           // 📌 PINNED MESSAGE BANNER (shrinkt selbst auf 0 wenn leer)
                           PinnedMessageBanner(
-                            room: _selectedRoom,
+                            room: _room,
                             onRefresh: () {
                               _loadMessages();
                             },
@@ -876,7 +727,6 @@ class _MaterieLiveChatScreenState extends State<MaterieLiveChatScreen>
                           // 🎥 Voice-Header-Bar entfernt — kommt im LiveKit-Folge-PR.
                           // ⌨️ TYPING INDICATORS
                           if (_typingUsers.isNotEmpty) _buildTypingIndicators(),
-                          _buildRoomSelector(),
                           // ✨ ROOM VIBE BANNER
                           _buildRoomVibeBanner(),
                           // ✨ v5.44 Phase 2: AI-Catchup wenn User > 24h weg war
@@ -897,22 +747,7 @@ class _MaterieLiveChatScreenState extends State<MaterieLiveChatScreen>
                         ], // End keyboard-hidden headers
                         // Feature #21: swipe left/right between rooms
                         Expanded(
-                          child: GestureDetector(
-                            onHorizontalDragEnd: (details) {
-                              final v = details.primaryVelocity ?? 0;
-                              if (v.abs() < 350) return;
-                              final keys = _materieRooms.keys.toList();
-                              final idx = keys.indexOf(_selectedRoom);
-                              if (v < 0 && idx < keys.length - 1) {
-                                _switchToRoom(keys[idx + 1]);
-                              }
-                              if (v > 0 && idx > 0) {
-                                _switchToRoom(keys[idx - 1]);
-                              }
-                            },
-                            behavior: HitTestBehavior.translucent,
-                            child: _buildMessageList(),
-                          ),
+                          child: _buildMessageList(),
                         ),
                         // 🗳️ ACTIVE POLLS
                         if (_polls.isNotEmpty)
@@ -985,125 +820,6 @@ class _MaterieLiveChatScreenState extends State<MaterieLiveChatScreen>
     );
   }
 
-  // 🛠️ TOOL-WIDGET FÜR DEN AKTUELLEN RAUM
-  // switch (_selectedRoom) {
-  // case 'politik':
-  // return DebattenKarte(roomId: 'politik');
-  // case 'geschichte':
-  // return ZeitleisteTool(roomId: 'geschichte');
-  // case 'ufos':
-  // return SichtungsKarteTool(roomId: 'ufos');
-  // case 'verschwoerungen':
-  // return RechercheTool(roomId: 'verschwoerungen');
-  // case 'wissenschaft':
-  // return ExperimentTool(roomId: 'wissenschaft');
-  // default:
-  // return null;
-  // }
-  // }
-
-  // 🏷️ TOOL-NAME
-  // switch (_selectedRoom) {
-  // case 'politik':
-  // return '🎯 DEBATTENKARTE';
-  // case 'geschichte':
-  // return '📅 ZEITLEISTE';
-  // case 'ufos':
-  // return '🗺️ SICHTUNGS-KARTE';
-  // case 'verschwoerungen':
-  // return '🔍 RECHERCHE-BOARD';
-  // case 'wissenschaft':
-  // return '🧪 EXPERIMENT-LOG';
-  // default:
-  // return 'WERKZEUG';
-  // }
-  // }
-
-  // 🎨 TOOL-ICON
-  // switch (_selectedRoom) {
-  // case 'politik':
-  // return Icons.forum;
-  // case 'geschichte':
-  // return Icons.timeline;
-  // case 'ufos':
-  // return Icons.map;
-  // case 'verschwoerungen':
-  // return Icons.account_tree;
-  // case 'wissenschaft':
-  // return Icons.science;
-  // default:
-  // return Icons.build;
-  // }
-  // }
-
-  // 🌈 TOOL-COLOR
-  // switch (_selectedRoom) {
-  // case 'politik':
-  // return Colors.blue;
-  // case 'geschichte':
-  // return Colors.amber;
-  // case 'ufos':
-  // return Colors.green;
-  // case 'verschwoerungen':
-  // return Colors.purple;
-  // case 'wissenschaft':
-  // return Colors.cyan;
-  // default:
-  // return Colors.grey;
-  // }
-  // }
-
-  // ✨ UPGRADED ROOM SELECTOR — Glassmorphism Chips mit Glow (Materie-Blau)
-  Widget _buildRoomSelector() {
-    return SizedBox(
-      height: 44,
-      child: ListView(
-        scrollDirection: Axis.horizontal,
-        padding: const EdgeInsets.symmetric(horizontal: 20),
-        children: _materieRooms.entries.map((entry) {
-          final isSelected = _selectedRoom == entry.key;
-          final roomData = entry.value;
-          final chipFullRoomId = 'materie-${entry.key}';
-          return GestureDetector(
-            onLongPress: () => _showRoomPreview(entry.key, entry.value),
-            onTap: () async {
-              if (entry.key != _selectedRoom) {
-                ChatDraftService.instance
-                    .set(_fullRoomId, _messageController.text);
-                if (mounted) {
-                  RecentRoomsService.instance.touch('materie', entry.key);
-                  setState(() {
-                    _selectedRoom = entry.key;
-                    _messages.clear();
-                    _isLoading = true;
-                    _hasMoreOlder = true;
-                    _newMessagesCount = 0;
-                    _isAtBottom = true;
-                  });
-                }
-                _messageController.text =
-                    ChatDraftService.instance.get(_fullRoomId);
-                UnreadTrackerService.instance.markSeen(_fullRoomId);
-                // Voice-switchRoom entfällt — LiveKit hat eigenen Lifecycle.
-                await _refreshPresence();
-                await ReadReceiptService.instance.watchRoom(_fullRoomId);
-                await _markRoomRead();
-                _subscribeToRoom(_fullRoomId);
-                await _loadMessages();
-              }
-            },
-            child: ChatRoomTab(
-              world: WBWorld.materie,
-              name: roomData['name'] as String,
-              roomId: chipFullRoomId,
-              selected: isSelected,
-            ),
-          );
-        }).toList(),
-      ),
-    );
-  }
-
   Widget _buildMessageList() {
     // 🎨 ERROR STATE (NEW)
     if (_errorMessage != null && _messages.isEmpty) {
@@ -1122,11 +838,7 @@ class _MaterieLiveChatScreenState extends State<MaterieLiveChatScreen>
 
     // 🎨 EMPTY STATE (NEW)
     if (_messages.isEmpty) {
-      return EmptyChatOrb(
-        world: 'materie',
-        roomName:
-            _materieRooms[_selectedRoom]?['name'] as String? ?? 'diesem Raum',
-      );
+      return const _EmptyChat();
     }
 
     return AnimatedBuilder(
@@ -1254,90 +966,6 @@ class _MaterieLiveChatScreenState extends State<MaterieLiveChatScreen>
   // ═══════════════════════════════════════════════════════════
   // EDIT/DELETE FUNCTIONS
   // ═══════════════════════════════════════════════════════════
-
-  // OLD VERSION - REPLACED BY PHASE 2
-  /*
-  void _showMessageOptions(BuildContext context, Map<String, dynamic> message) {
-    // 🔧 ROBUSTER USERID-CHECK: Support mehrere Formate
-    final messageUserId = message['userId'] ?? message['user_id'] ?? '';
-    final isOwnMessage = messageUserId == _userId || 
-                         messageUserId.toLowerCase() == _userId.toLowerCase() ||
-                         messageUserId == 'user_${_username.toLowerCase()}' ||
-                         message['username'] == _username; // Fallback: username-check
-    
-    if (kDebugMode) {
-      debugPrint('🔍 Message Options Check:');
-      debugPrint('   messageUserId: $messageUserId');
-      debugPrint('   current _userId: $_userId');
-      debugPrint('   current _username: $_username');
-      debugPrint('   isOwnMessage: $isOwnMessage');
-    }
-    
-    showModalBottomSheet(
-      context: context,
-      backgroundColor: const Color(0xFF1A1A1A),
-      shape: const WBSlabShape(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
-      ),
-      builder: (ctx) => SafeArea(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            // Header
-            Container(
-              padding: const EdgeInsets.all(16),
-              child: const Text(
-                'Nachricht-Optionen',
-                style: TextStyle(
-                  color: Colors.white,
-                  fontSize: 16,
-                  fontWeight: FontWeight.bold,
-                ),
-              ),
-            ),
-            const Divider(color: Colors.grey),
-            // Edit (nur eigene Nachrichten)
-            if (isOwnMessage)
-              ListTile(
-                leading: const Icon(Icons.edit, color: Colors.blue),
-                title: const Text('Bearbeiten', style: TextStyle(color: Colors.white)),
-                onTap: () {
-                  Navigator.pop(ctx);
-                  _editMessage(message);
-                },
-              ),
-            // Delete (nur eigene Nachrichten)
-            if (isOwnMessage)
-              ListTile(
-                leading: const Icon(Icons.delete, color: Colors.red),
-                title: const Text('Löschen', style: TextStyle(color: Colors.white)),
-                onTap: () {
-                  Navigator.pop(ctx);
-                  _deleteMessage(message);
-                },
-              ),
-            // Reply (alle Nachrichten)
-            ListTile(
-              leading: const Icon(Icons.reply, color: Colors.green),
-              title: const Text('Antworten', style: TextStyle(color: Colors.white)),
-              onTap: () {
-                Navigator.pop(ctx);
-                _replyToMessage(message);
-              },
-            ),
-            // Cancel
-            ListTile(
-              leading: const Icon(Icons.close, color: Colors.grey),
-              title: const Text('Abbrechen', style: TextStyle(color: Colors.grey)),
-              onTap: () => Navigator.pop(ctx),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-
-  */ // END OLD VERSION
 
   // 🎨 AVATAR PICKER - Wie in ENERGIE
   Future<void> _showAvatarPicker() async {
@@ -2214,67 +1842,6 @@ class _MaterieLiveChatScreenState extends State<MaterieLiveChatScreen>
     );
   }
 
-  // Feature #22: room info preview on long-press room chip
-  void _showRoomPreview(String roomId, Map roomData) {
-    HapticFeedback.mediumImpact();
-    showModalBottomSheet(
-      context: context,
-      backgroundColor: const Color(0xFF0F1011),
-      shape: const WBSlabShape(
-          borderRadius: BorderRadius.vertical(top: Radius.circular(20))),
-      builder: (_) => SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.fromLTRB(24, 20, 24, 24),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              WBEmojiIcon(roomData['icon'] ?? '💬', size: 48),
-              const SizedBox(height: 10),
-              Text(
-                roomData['name'] ?? roomId,
-                style: const TextStyle(
-                    color: Colors.white,
-                    fontSize: 20,
-                    fontWeight: FontWeight.bold),
-                textAlign: TextAlign.center,
-              ),
-              if (roomData['description'] != null) ...[
-                const SizedBox(height: 8),
-                Text(
-                  roomData['description'].toString(),
-                  style: TextStyle(color: Colors.grey[400], fontSize: 14),
-                  textAlign: TextAlign.center,
-                ),
-              ],
-              const SizedBox(height: 20),
-              if (roomId != _selectedRoom)
-                SizedBox(
-                  width: double.infinity,
-                  child: ElevatedButton(
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: const Color(0xFFE53935),
-                      foregroundColor: Colors.white,
-                      shape:
-                          WBSlabShape(borderRadius: BorderRadius.circular(12)),
-                      padding: const EdgeInsets.symmetric(vertical: 14),
-                    ),
-                    onPressed: () {
-                      Navigator.pop(context);
-                      _switchToRoom(roomId);
-                    },
-                    child: const Text('Zu diesem Raum wechseln'),
-                  ),
-                )
-              else
-                Text('Du bist bereits in diesem Raum',
-                    style: TextStyle(color: Colors.grey[500])),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-
   // Feature #17: smart reply suggestions based on last received message
   static List<String> _generateSmartReplies(String msg) {
     final lower = msg.toLowerCase();
@@ -2535,6 +2102,7 @@ class _MaterieLiveChatScreenState extends State<MaterieLiveChatScreen>
                       })
                     else
                       // Regular Text Message (Markdown-Light + klickbare Links)
+                      chatToolCard(msg, 'materie', const Color(0xFF2979FF)) ??
                       ChatMarkdownText(
                         msg['message']?.toString() ?? '',
                         style: const TextStyle(
@@ -2894,4 +2462,20 @@ class _MaterieLiveChatScreenState extends State<MaterieLiveChatScreen>
       ),
     );
   }
+}
+
+class _EmptyChat extends StatelessWidget {
+  const _EmptyChat();
+
+  @override
+  Widget build(BuildContext context) => const Center(
+        child: Padding(
+          padding: EdgeInsets.all(32),
+          child: Text(
+            'Noch keine Nachrichten.\nSchreib die erste.',
+            textAlign: TextAlign.center,
+            style: TextStyle(color: Colors.white70, fontSize: 16, height: 1.5),
+          ),
+        ),
+      );
 }

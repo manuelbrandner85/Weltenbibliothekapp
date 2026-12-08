@@ -138,6 +138,14 @@ extension _Widgets2 on _MaterieLiveChatScreenState {
                       const BoxConstraints(minWidth: 40, minHeight: 40),
                 ),
 
+                IconButton(
+                  icon: const Icon(Icons.build, color: Color(0xFF2979FF), size: 22),
+                  onPressed: _useTool,
+                  tooltip: 'Werkzeuge',
+                  padding: EdgeInsets.zero,
+                  constraints: const BoxConstraints(minWidth: 40, minHeight: 40),
+                ),
+
                 // ✨ EMOJI-PICKER (inline)
                 ChatEmojiPickerButton(
                   onSelected: _insertEmoji,
@@ -481,34 +489,6 @@ extension _Widgets2 on _MaterieLiveChatScreenState {
         ),
       ),
     );
-  }
-
-  // Feature #21: programmatic room switch (also called from swipe gesture)
-  Future<void> _switchToRoom(String roomId) async {
-    if (roomId == _selectedRoom || !mounted) return;
-    HapticFeedback.selectionClick();
-    ChatDraftService.instance.set(_fullRoomId, _messageController.text);
-    RecentRoomsService.instance.touch('materie', roomId);
-    // Ungelesen-Separator für neuen Raum laden, dann markSeen
-    UnreadTrackerService.instance.lastSeen(roomId).then((t) {
-      if (mounted) setState(() => _unreadSeparatorTime = t);
-    });
-    setState(() {
-      _selectedRoom = roomId;
-      _messages.clear();
-      _isLoading = true;
-      _hasMoreOlder = true;
-      _newMessagesCount = 0;
-      _isAtBottom = true;
-    });
-    _messageController.text = ChatDraftService.instance.get(_fullRoomId);
-    UnreadTrackerService.instance.markSeen(_fullRoomId);
-    // Voice-switchRoom entfällt — LiveKit hat eigenen Lifecycle.
-    await _refreshPresence();
-    await ReadReceiptService.instance.watchRoom(_fullRoomId);
-    await _markRoomRead();
-    _subscribeToRoom(_fullRoomId);
-    await _loadMessages();
   }
 
   Widget _buildSmartRepliesRow(Color accentColor) {

@@ -12,141 +12,6 @@ extension _Widgets1 on _MaterieLiveChatScreenState {
     );
   }
 
-  Future<void> _scheduleLiveSession() async {
-    final topicCtrl = TextEditingController(text: _scheduledTopic ?? '');
-    DateTime when =
-        _scheduledAt ?? DateTime.now().add(const Duration(hours: 1));
-
-    final saved = await showDialog<bool>(
-      context: context,
-      builder: (ctx) => StatefulBuilder(
-        builder: (ctx, setLocal) => WBAlertDialog(
-          backgroundColor: const Color(0xFF1A1C1F),
-          title: const Text('Live-Talk planen',
-              style: TextStyle(color: Colors.white)),
-          content: SingleChildScrollView(
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                const Padding(
-                  padding: EdgeInsets.only(bottom: 8),
-                  child: Text(
-                    'Der Termin wird nur auf diesem Gerät gemerkt.',
-                    style: TextStyle(color: Colors.white60, fontSize: 14),
-                  ),
-                ),
-                TextField(
-                  controller: topicCtrl,
-                  style: const TextStyle(color: Colors.white),
-                  decoration: const InputDecoration(
-                    labelText: 'Thema',
-                    labelStyle: TextStyle(color: Colors.white70),
-                  ),
-                ),
-                const SizedBox(height: 12),
-                Row(
-                  children: [
-                    Expanded(
-                      child: OutlinedButton.icon(
-                        icon: const Icon(Icons.calendar_today,
-                            color: Colors.white70),
-                        label: Text('${when.day}.${when.month}.${when.year}',
-                            style: const TextStyle(color: Colors.white)),
-                        onPressed: () async {
-                          final picked = await showDatePicker(
-                            context: ctx,
-                            initialDate: when,
-                            firstDate: DateTime.now(),
-                            lastDate:
-                                DateTime.now().add(const Duration(days: 365)),
-                          );
-                          if (picked != null) {
-                            setLocal(() => when = DateTime(
-                                picked.year,
-                                picked.month,
-                                picked.day,
-                                when.hour,
-                                when.minute));
-                          }
-                        },
-                      ),
-                    ),
-                    const SizedBox(width: 8),
-                    Expanded(
-                      child: OutlinedButton.icon(
-                        icon: const Icon(Icons.access_time,
-                            color: Colors.white70),
-                        label: Text(
-                            '${when.hour.toString().padLeft(2, '0')}:${when.minute.toString().padLeft(2, '0')}',
-                            style: const TextStyle(color: Colors.white)),
-                        onPressed: () async {
-                          final picked = await showTimePicker(
-                            context: ctx,
-                            initialTime:
-                                TimeOfDay(hour: when.hour, minute: when.minute),
-                          );
-                          if (picked != null) {
-                            setLocal(() => when = DateTime(
-                                when.year,
-                                when.month,
-                                when.day,
-                                picked.hour,
-                                picked.minute));
-                          }
-                        },
-                      ),
-                    ),
-                  ],
-                ),
-              ],
-            ),
-          ),
-          actions: [
-            if (_scheduledAt != null)
-              TextButton(
-                onPressed: () => Navigator.of(ctx).pop(false),
-                child: const Text('Löschen',
-                    style: TextStyle(color: Colors.redAccent)),
-              ),
-            TextButton(
-              onPressed: () => Navigator.of(ctx).pop(null),
-              child: const Text('Abbrechen'),
-            ),
-            ElevatedButton(
-              style: ElevatedButton.styleFrom(backgroundColor: Colors.orange),
-              onPressed: () {
-                if (topicCtrl.text.trim().isEmpty) return;
-                Navigator.of(ctx).pop(true);
-              },
-              child: const Text('Speichern'),
-            ),
-          ],
-        ),
-      ),
-    );
-
-    if (saved == null) return;
-    if (saved == false) {
-      await LiveScheduleService.instance.clear('materie', _selectedRoom);
-      if (!mounted) return;
-      setState(() {
-        _scheduledAt = null;
-        _scheduledTopic = null;
-      });
-      return;
-    }
-    final schedule = LiveSchedule(when: when, topic: topicCtrl.text.trim());
-    await LiveScheduleService.instance.save('materie', _selectedRoom, schedule);
-    if (!mounted) return;
-    setState(() {
-      _scheduledAt = schedule.when;
-      _scheduledTopic = schedule.topic;
-    });
-    ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(content: Text('Termin gemerkt')),
-    );
-  }
-
   // ✨ Batch-2: Presence-Join/Re-Join für den aktuellen Raum.
   Future<void> _refreshPresence() async {
     if (_userId.isEmpty || _username.isEmpty) return;
@@ -160,14 +25,11 @@ extension _Widgets1 on _MaterieLiveChatScreenState {
 
   // ✨ Batch-2: Raum-Info-Sheet mit Beschreibung + Online-Counter.
   void _showRoomInfoSheet() {
-    final room = _materieRooms[_selectedRoom];
-    if (room == null) return;
     ChatRoomInfoSheet.show(
       context,
-      roomName: (room['name'] as String?) ?? _selectedRoom,
-      roomIcon: (room['icon'] as String?) ?? '💬',
-      description:
-          (room['description'] as String?) ?? 'Live-Chat in diesem Raum.',
+      roomName: 'Materie',
+      roomIcon: '💬',
+      description: 'Ein Chat und ein Live-Raum für alle in Materie.',
       worldColor: Colors.red,
     );
   }
@@ -263,7 +125,7 @@ extension _Widgets1 on _MaterieLiveChatScreenState {
               MentionNotificationService.instance.notifyMention(
                 fromUsername: (newMsg['username'] ?? 'Unbekannt').toString(),
                 roomLabel:
-                    _materieRooms[_selectedRoom]?['name']?.toString() ?? 'Chat',
+                    'Materie',
                 snippet: text.length > 80 ? '${text.substring(0, 77)}…' : text,
               );
             }
@@ -351,38 +213,14 @@ extension _Widgets1 on _MaterieLiveChatScreenState {
     });
   }
 
-  // 🛠️ TOOL NAVIGATION → Kaninchenbau-Faden mit passendem Initialthema
-  // ignore: unused_element
-  void _navigateToTool() {
-    String? topic;
-    switch (_selectedRoom) {
-      case 'politik':
-        topic = 'Geopolitik';
-        break;
-      case 'geschichte':
-        topic = 'Verschwiegene Geschichte';
-        break;
-      case 'ufo':
-        topic = 'UFO Sichtungen';
-        break;
-      case 'verschwoerungen':
-        topic = 'Verschwörungstheorien';
-        break;
-      case 'technologie':
-        topic = 'Forschung';
-        break;
-      case 'gesundheit':
-        topic = 'Pharma';
-        break;
-    }
-    if (mounted) {
-      Navigator.push(
-        context,
-        MaterialPageRoute(
-          builder: (_) => KaninchenbauScreen(initialTopic: topic),
-        ),
-      );
-    }
+  /// Sends a chat tool and keeps what is typed so far.
+  Future<void> _useTool() async {
+    final text = await pickChatTool(context, 'materie', const Color(0xFF2979FF));
+    if (text == null || !mounted || _isSending) return;
+    final draft = _messageController.text;
+    _messageController.text = text;
+    await _sendMessage();
+    if (mounted) _messageController.text = draft;
   }
 
   Future<void> _sendMessage() async {
@@ -438,7 +276,7 @@ extension _Widgets1 on _MaterieLiveChatScreenState {
     // v95 Activity-Log fuer Echtzeit-XP + UI-Stream.
     ActivityLogService.instance.logChatMessage(
       world: 'materie',
-      roomId: _selectedRoom,
+      roomId: _room,
       messageLength: text.length,
     );
 
@@ -489,7 +327,7 @@ extension _Widgets1 on _MaterieLiveChatScreenState {
       // 🟢 Sende Nachricht via Supabase (CloudflareApiService delegiert intern)
       final replyData = _replyingTo;
       final serverMsg = await _api.sendChatMessage(
-        roomId: _fullRoomId, // 'materie-politik' etc.
+        roomId: _fullRoomId,
         realm: 'materie',
         userId: _userId,
         username: _username,
@@ -557,7 +395,7 @@ extension _Widgets1 on _MaterieLiveChatScreenState {
     try {
       // Send voice message with media_type
       final serverMsg = await _api.sendChatMessage(
-        roomId: _fullRoomId, // 'materie-politik' etc.
+        roomId: _fullRoomId,
         realm: 'materie',
         userId: _userId,
         username: _username,
@@ -788,7 +626,7 @@ extension _Widgets1 on _MaterieLiveChatScreenState {
         // Send message with image URL — avatarUrl mitschicken, damit
         // hochgeladene Profilbilder auch bei Bild-Posts erscheinen.
         await _api.sendChatMessage(
-          roomId: _fullRoomId, // 'materie-politik' etc.
+          roomId: _fullRoomId,
           realm: 'materie',
           userId: _userId,
           username: _username,

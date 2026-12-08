@@ -210,7 +210,7 @@ extension _Widgets2 on _EnergieLiveChatScreenState {
                 MentionNotificationService.containsMention(text, _username)) {
               MentionNotificationService.instance.notifyMention(
                 fromUsername: (newMsg['username'] ?? 'Unbekannt').toString(),
-                roomLabel: _rooms[_selectedRoom]?['name']?.toString() ?? 'Chat',
+                roomLabel: 'Energie',
                 snippet: text.length > 80 ? '${text.substring(0, 77)}…' : text,
               );
             }
@@ -266,9 +266,9 @@ extension _Widgets2 on _EnergieLiveChatScreenState {
       onTyping: (userId, username, isTyping) {
         if (!mounted || userId == _userId) return;
         if (isTyping) {
-          _typingService.startTyping(_selectedRoom, username);
+          _typingService.startTyping(_room, username);
         } else {
-          _typingService.stopTyping(_selectedRoom, username);
+          _typingService.stopTyping(_room, username);
         }
       },
     );
@@ -349,7 +349,7 @@ extension _Widgets2 on _EnergieLiveChatScreenState {
     if (_lastTypingBroadcast == null ||
         now.difference(_lastTypingBroadcast!) >
             const Duration(milliseconds: 1500)) {
-      _typingService.startTyping(_selectedRoom, _username);
+      _typingService.startTyping(_room, _username);
       SupabaseChatService.instance.sendTypingIndicator(
         roomId: _fullRoomId,
         userId: _userId,
@@ -361,7 +361,7 @@ extension _Widgets2 on _EnergieLiveChatScreenState {
 
     // Stop nach 3s — bleibt unverändert
     _typingTimer = Timer(const Duration(seconds: 3), () {
-      _typingService.stopTyping(_selectedRoom, _username);
+      _typingService.stopTyping(_room, _username);
       SupabaseChatService.instance.sendTypingIndicator(
         roomId: _fullRoomId,
         userId: _userId,
@@ -378,34 +378,6 @@ extension _Widgets2 on _EnergieLiveChatScreenState {
         _editingMessageId = null;
       });
     }
-  }
-
-  // Feature #21: programmatic room switch (also called from swipe gesture)
-  Future<void> _switchToRoom(String roomId) async {
-    if (roomId == _selectedRoom || !mounted) return;
-    HapticFeedback.selectionClick();
-    ChatDraftService.instance.set(_fullRoomId, _messageController.text);
-    RecentRoomsService.instance.touch('energie', roomId);
-    setState(() {
-      _selectedRoom = roomId;
-      _messages.clear();
-      _isLoading = true;
-      _hasMoreOlder = true;
-      _newMessagesCount = 0;
-      _isAtBottom = true;
-    });
-    _messageController.text = ChatDraftService.instance.get(_fullRoomId);
-    // Ungelesen-Separator für neuen Raum laden, dann markSeen
-    UnreadTrackerService.instance.lastSeen(roomId).then((t) {
-      if (mounted) setState(() => _unreadSeparatorTime = t);
-    });
-    UnreadTrackerService.instance.markSeen(_fullRoomId);
-    // Voice-Service-switchRoom entfällt — LiveKit nutzt eigene Room-Logik.
-    await _refreshPresence();
-    await ReadReceiptService.instance.watchRoom(_fullRoomId);
-    await _markRoomRead();
-    _subscribeToRoom(_fullRoomId);
-    await _loadMessages();
   }
 
   // Feature #24: Mentions inbox — all session messages containing @username
@@ -799,61 +771,6 @@ extension _Widgets2 on _EnergieLiveChatScreenState {
           ),
         );
       },
-    );
-  }
-
-  // ✨ UPGRADED ROOM SELECTOR — Glassmorphism Chips mit Glow
-  Widget _buildRoomSelector() {
-    return SizedBox(
-      height: 44,
-      child: ListView.builder(
-        scrollDirection: Axis.horizontal,
-        padding: const EdgeInsets.symmetric(horizontal: 20),
-        itemCount: _rooms.length,
-        itemBuilder: (_, index) {
-          final roomId = _rooms.keys.elementAt(index);
-          final room = _rooms[roomId]!;
-          final isSelected = roomId == _selectedRoom;
-          final chipFullRoomId =
-              _EnergieLiveChatScreenState._roomIdMap[roomId] ??
-                  'energie-$roomId';
-          return GestureDetector(
-            onLongPress: () => _showRoomPreview(roomId, room),
-            onTap: () async {
-              if (roomId != _selectedRoom) {
-                ChatDraftService.instance
-                    .set(_fullRoomId, _messageController.text);
-                if (mounted) {
-                  RecentRoomsService.instance.touch('energie', roomId);
-                  setState(() {
-                    _selectedRoom = roomId;
-                    _messages.clear();
-                    _isLoading = true;
-                    _hasMoreOlder = true;
-                    _newMessagesCount = 0;
-                    _isAtBottom = true;
-                  });
-                }
-                _messageController.text =
-                    ChatDraftService.instance.get(_fullRoomId);
-                UnreadTrackerService.instance.markSeen(_fullRoomId);
-                // Voice-Service-switchRoom entfällt — LiveKit nutzt eigene Room-Logik.
-                await _refreshPresence();
-                await ReadReceiptService.instance.watchRoom(_fullRoomId);
-                await _markRoomRead();
-                _subscribeToRoom(_fullRoomId);
-                await _loadMessages();
-              }
-            },
-            child: ChatRoomTab(
-              world: WBWorld.energie,
-              name: room['name'] as String,
-              roomId: chipFullRoomId,
-              selected: isSelected,
-            ),
-          );
-        },
-      ),
     );
   }
 

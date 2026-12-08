@@ -13,142 +13,6 @@ extension _Widgets1 on _EnergieLiveChatScreenState {
     );
   }
 
-  Future<void> _scheduleLiveSession() async {
-    final topicCtrl = TextEditingController(text: _scheduledTopic ?? '');
-    DateTime when =
-        _scheduledAt ?? DateTime.now().add(const Duration(hours: 1));
-
-    final saved = await showDialog<bool>(
-      context: context,
-      builder: (ctx) => StatefulBuilder(
-        builder: (ctx, setLocal) => WBAlertDialog(
-          backgroundColor: const Color(0xFF1E1922),
-          title: const Text('Live-Talk planen',
-              style: TextStyle(color: Colors.white)),
-          content: SingleChildScrollView(
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                const Padding(
-                  padding: EdgeInsets.only(bottom: 8),
-                  child: Text(
-                    'Der Termin wird nur auf diesem Gerät gemerkt.',
-                    style: TextStyle(color: Colors.white60, fontSize: 14),
-                  ),
-                ),
-                TextField(
-                  controller: topicCtrl,
-                  style: const TextStyle(color: Colors.white),
-                  decoration: const InputDecoration(
-                    labelText: 'Thema',
-                    labelStyle: TextStyle(color: Colors.white70),
-                  ),
-                ),
-                const SizedBox(height: 12),
-                Row(
-                  children: [
-                    Expanded(
-                      child: OutlinedButton.icon(
-                        icon: const Icon(Icons.calendar_today,
-                            color: Colors.white70),
-                        label: Text('${when.day}.${when.month}.${when.year}',
-                            style: const TextStyle(color: Colors.white)),
-                        onPressed: () async {
-                          final picked = await showDatePicker(
-                            context: ctx,
-                            initialDate: when,
-                            firstDate: DateTime.now(),
-                            lastDate:
-                                DateTime.now().add(const Duration(days: 365)),
-                          );
-                          if (picked != null) {
-                            setLocal(() => when = DateTime(
-                                picked.year,
-                                picked.month,
-                                picked.day,
-                                when.hour,
-                                when.minute));
-                          }
-                        },
-                      ),
-                    ),
-                    const SizedBox(width: 8),
-                    Expanded(
-                      child: OutlinedButton.icon(
-                        icon: const Icon(Icons.access_time,
-                            color: Colors.white70),
-                        label: Text(
-                            '${when.hour.toString().padLeft(2, '0')}:${when.minute.toString().padLeft(2, '0')}',
-                            style: const TextStyle(color: Colors.white)),
-                        onPressed: () async {
-                          final picked = await showTimePicker(
-                            context: ctx,
-                            initialTime:
-                                TimeOfDay(hour: when.hour, minute: when.minute),
-                          );
-                          if (picked != null) {
-                            setLocal(() => when = DateTime(
-                                when.year,
-                                when.month,
-                                when.day,
-                                picked.hour,
-                                picked.minute));
-                          }
-                        },
-                      ),
-                    ),
-                  ],
-                ),
-              ],
-            ),
-          ),
-          actions: [
-            if (_scheduledAt != null)
-              TextButton(
-                onPressed: () => Navigator.of(ctx).pop(false),
-                child: const Text('Löschen',
-                    style: TextStyle(color: Colors.redAccent)),
-              ),
-            TextButton(
-              onPressed: () => Navigator.of(ctx).pop(null),
-              child: const Text('Abbrechen'),
-            ),
-            ElevatedButton(
-              style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color(0xFF9B51E0)),
-              onPressed: () {
-                if (topicCtrl.text.trim().isEmpty) return;
-                Navigator.of(ctx).pop(true);
-              },
-              child: const Text('Speichern'),
-            ),
-          ],
-        ),
-      ),
-    );
-
-    if (saved == null) return;
-    if (saved == false) {
-      await LiveScheduleService.instance.clear('energie', _selectedRoom);
-      if (!mounted) return;
-      setState(() {
-        _scheduledAt = null;
-        _scheduledTopic = null;
-      });
-      return;
-    }
-    final schedule = LiveSchedule(when: when, topic: topicCtrl.text.trim());
-    await LiveScheduleService.instance.save('energie', _selectedRoom, schedule);
-    if (!mounted) return;
-    setState(() {
-      _scheduledAt = schedule.when;
-      _scheduledTopic = schedule.topic;
-    });
-    ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(content: Text('Termin gemerkt')),
-    );
-  }
-
   // 🆕 MENTIONS DETECTION
   void _onInputChanged() {
     final text = _messageController.text;
@@ -229,6 +93,16 @@ extension _Widgets1 on _EnergieLiveChatScreenState {
     }
   }
 
+  /// Sends a chat tool and keeps what is typed so far.
+  Future<void> _useTool() async {
+    final text = await pickChatTool(context, 'energie', const Color(0xFF9B51E0));
+    if (text == null || !mounted || _isSending) return;
+    final draft = _messageController.text;
+    _messageController.text = text;
+    await _sendMessage();
+    if (mounted) _messageController.text = draft;
+  }
+
   Future<void> _sendMessage() async {
     final message = _messageController.text.trim();
     if (message.isEmpty || _isSending) return;
@@ -303,7 +177,7 @@ extension _Widgets1 on _EnergieLiveChatScreenState {
         // v95 Activity-Log fuer Echtzeit-XP + UI-Stream.
         ActivityLogService.instance.logChatMessage(
           world: 'energie',
-          roomId: _selectedRoom,
+          roomId: _room,
           messageLength: message.length,
         );
 
@@ -686,213 +560,6 @@ extension _Widgets1 on _EnergieLiveChatScreenState {
     }
   }
 
-  /// 🛠️ GRUPPEN-TOOL ANZEIGEN
-  // ignore: unused_element
-  void _showGroupTool() {
-    final room = _rooms[_selectedRoom]!;
-
-    // ✅ NAVIGATION ZU ECHTEN TOOL-SCREENS
-    if (_selectedRoom == 'meditation') {
-      Navigator.of(context).push(
-        MaterialPageRoute(
-          builder: (context) => const MeditationTimerScreen(),
-        ),
-      );
-      return;
-    }
-
-    if (_selectedRoom == 'astralreisen') {
-      Navigator.of(context).push(
-        MaterialPageRoute(
-          builder: (context) => const AstralJournalScreen(),
-        ),
-      );
-      return;
-    }
-
-    if (_selectedRoom == 'chakra') {
-      Navigator.of(context).push(
-        MaterialPageRoute(
-          builder: (context) => ChakraScanScreen(roomId: _selectedRoom),
-        ),
-      );
-      return;
-    }
-
-    if (_selectedRoom == 'kristalle') {
-      Navigator.of(context).push(
-        MaterialPageRoute(
-          builder: (context) => CrystalLibraryScreen(roomId: _selectedRoom),
-        ),
-      );
-      return;
-    }
-
-    if (_selectedRoom == 'traumarbeit') {
-      Navigator.of(context).push(
-        MaterialPageRoute(
-          builder: (context) => DreamJournalScreen(roomId: _selectedRoom),
-        ),
-      );
-      return;
-    }
-
-    if (_selectedRoom == 'frequenzen') {
-      Navigator.of(context).push(
-        MaterialPageRoute(
-          builder: (context) => FrequencySessionScreen(roomId: _selectedRoom),
-        ),
-      );
-      return;
-    }
-
-    if (_selectedRoom == 'heilung') {
-      Navigator.of(context).push(
-        MaterialPageRoute(
-          builder: (context) => AlternativeHealingScreen(roomId: _selectedRoom),
-        ),
-      );
-      return;
-    }
-
-    // 🚧 Fallback: Info-Dialog
-    showDialog(
-      context: context,
-      builder: (context) => WBAlertDialog(
-        backgroundColor: const Color(0xFF1E1922),
-        title: Row(
-          children: [
-            WBEmojiIcon(room['icon'], size: 32),
-            const SizedBox(width: 12),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    room['tool'],
-                    style: const TextStyle(
-                      color: Colors.amber,
-                      fontSize: 20,
-                      fontWeight: FontWeight.bold,
-                    ),
-                  ),
-                  Text(
-                    room['name'],
-                    style: const TextStyle(
-                      color: Colors.white54,
-                      fontSize: 14,
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ],
-        ),
-        content: SingleChildScrollView(
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                room['toolDescription'],
-                style: const TextStyle(color: Colors.white70, fontSize: 14),
-              ),
-              const SizedBox(height: 24),
-              const Divider(color: Colors.white24),
-              const SizedBox(height: 16),
-
-              // 🚀 GEMEINSAME FUNKTIONEN
-              const Text(
-                'Gemeinsame Funktionen:',
-                style: TextStyle(
-                  color: Colors.amber,
-                  fontWeight: FontWeight.bold,
-                  fontSize: 16,
-                ),
-              ),
-              const SizedBox(height: 12),
-
-              _buildToolFeature('👥', 'Echtzeit-Synchronisation',
-                  'Alle Teilnehmer sehen Updates sofort'),
-              _buildToolFeature(
-                  '💾', 'Gemeinsamer Speicher', 'Daten für die ganze Gruppe'),
-              _buildToolFeature(
-                  '📊', 'Gruppen-Statistiken', 'Fortschritt gemeinsam tracken'),
-              _buildToolFeature(
-                  '🔔', 'Benachrichtigungen', 'Bei Gruppen-Aktivitäten'),
-
-              const SizedBox(height: 24),
-
-              // 📝 FEATURE-SPEZIFISCH
-              Text(
-                '${_getToolSpecificFeatures(_selectedRoom)}',
-                style: const TextStyle(
-                  color: Colors.white70,
-                  fontSize: 14,
-                  fontStyle: FontStyle.italic,
-                ),
-              ),
-            ],
-          ),
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(context),
-            child: const Text('Schließen',
-                style: TextStyle(color: Colors.white54)),
-          ),
-          ElevatedButton.icon(
-            onPressed: () {
-              Navigator.pop(context);
-              // ✅ Tool öffnen via _showGroupTool (navigiert direkt)
-              _showGroupTool();
-            },
-            icon: const Icon(Icons.rocket_launch),
-            label: const Text('Tool starten'),
-            style: ElevatedButton.styleFrom(
-              backgroundColor: Colors.amber,
-              foregroundColor: Colors.black,
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildToolFeature(String icon, String title, String description) {
-    return Padding(
-      padding: const EdgeInsets.only(bottom: 12),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          WBEmojiIcon(icon, size: 20),
-          const SizedBox(width: 12),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  title,
-                  style: const TextStyle(
-                    color: Colors.white,
-                    fontWeight: FontWeight.w600,
-                  ),
-                ),
-                Text(
-                  description,
-                  style: const TextStyle(
-                    color: Colors.white54,
-                    fontSize: 14,
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-
   // ✨ Batch-2: Presence-Join/Re-Join für den aktuellen Raum.
   Future<void> _refreshPresence() async {
     if (_userId.isEmpty || _username.isEmpty) return;
@@ -906,14 +573,11 @@ extension _Widgets1 on _EnergieLiveChatScreenState {
 
   // ✨ Batch-2: Raum-Info-Sheet mit Beschreibung + Online-Counter.
   void _showRoomInfoSheet() {
-    final room = _rooms[_selectedRoom];
-    if (room == null) return;
     ChatRoomInfoSheet.show(
       context,
-      roomName: (room['name'] as String?) ?? _selectedRoom,
-      roomIcon: (room['icon'] as String?) ?? '💬',
-      description:
-          (room['description'] as String?) ?? 'Live-Chat in diesem Raum.',
+      roomName: 'Energie',
+      roomIcon: '💬',
+      description: 'Ein Chat und ein Live-Raum für alle in Energie.',
       worldColor: const Color(0xFF9B51E0),
     );
   }
