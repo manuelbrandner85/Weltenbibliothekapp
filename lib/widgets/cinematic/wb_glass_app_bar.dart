@@ -40,6 +40,15 @@ class WBGlassAppBar extends StatelessWidget implements PreferredSizeWidget {
     this.showWorldSwitcher = false,
   });
 
+  /// World names stay on one line next to the world switcher.
+  Widget? _oneLine(Widget? title) => title == null || !showWorldSwitcher
+      ? title
+      : FittedBox(
+          fit: BoxFit.scaleDown,
+          alignment: Alignment.centerLeft,
+          child: title,
+        );
+
   String? get _worldKey {
     switch (world) {
       case WBWorld.materie:
@@ -107,7 +116,7 @@ class WBGlassAppBar extends StatelessWidget implements PreferredSizeWidget {
                               alignment: centerTitle
                                   ? Alignment.center
                                   : Alignment.centerLeft,
-                              child: titleWidget ??
+                              child: _oneLine(titleWidget) ??
                                   (title == null
                                       ? const SizedBox.shrink()
                                       : Text(

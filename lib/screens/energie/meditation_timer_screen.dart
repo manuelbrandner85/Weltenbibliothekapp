@@ -834,14 +834,9 @@ class _MeditationCard extends StatelessWidget {
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  Container(
-                    padding: const EdgeInsets.all(8),
-                    decoration: WBBoxDecoration(
-                      world: WBWorld.energie,
-                      color: med.color.withValues(alpha: 0.2),
-                      borderRadius: BorderRadius.circular(10),
-                    ),
-                    child: Icon(med.icon, color: med.color, size: 22),
+                  Padding(
+                    padding: const EdgeInsets.all(4),
+                    child: Icon(med.icon, color: med.color, size: 44),
                   ),
                   Container(
                     padding:
@@ -975,14 +970,9 @@ class _MeditationDetailSheet extends StatelessWidget {
             const SizedBox(height: 20),
             Row(
               children: [
-                Container(
-                  padding: const EdgeInsets.all(12),
-                  decoration: WBBoxDecoration(
-                    world: WBWorld.energie,
-                    color: med.color.withValues(alpha: 0.2),
-                    borderRadius: BorderRadius.circular(14),
-                  ),
-                  child: Icon(med.icon, color: med.color, size: 28),
+                Padding(
+                  padding: const EdgeInsets.all(4),
+                  child: Icon(med.icon, color: med.color, size: 52),
                 ),
                 const SizedBox(width: 14),
                 Expanded(

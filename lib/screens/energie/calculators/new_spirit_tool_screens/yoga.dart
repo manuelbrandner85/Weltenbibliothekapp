@@ -558,6 +558,27 @@ class _YogaAsanaGuideScreenState extends State<YogaAsanaGuideScreen> {
     );
   }
 
+  /// Photo of the pose. Poses without a checked photo keep their object.
+  Widget _asanaPicture(Map<String, String> asana, double size) {
+    final icon = Center(child: WBEmojiIcon(asana['emoji']!, size: 56));
+    final name = asana['name']!;
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(12),
+      child: SizedBox.square(
+        dimension: size,
+        child: yogaPhotos.contains(name)
+            ? WBRemotePicture(
+                yogaPhoto(name),
+                width: size,
+                height: size,
+                semanticLabel: asana['german'],
+                fallback: icon,
+              )
+            : icon,
+      ),
+    );
+  }
+
   Widget _buildAsanaCard(Map<String, String> asana) {
     final isSelected = _selectedAsana == asana['name'];
 
@@ -584,18 +605,7 @@ class _YogaAsanaGuideScreenState extends State<YogaAsanaGuideScreen> {
         ),
         child: Row(
           children: [
-            Container(
-              width: 60,
-              height: 60,
-              decoration: WBBoxDecoration(
-                world: WBWorld.energie,
-                color: Color(0xFF7B1FA2).withValues(alpha: 0.3),
-                borderRadius: BorderRadius.circular(12),
-              ),
-              child: Center(
-                child: WBEmojiIcon(asana['emoji']!, size: 32),
-              ),
-            ),
+            _asanaPicture(asana, 112),
             SizedBox(width: 16),
             Expanded(
               child: Column(
@@ -653,8 +663,6 @@ class _YogaAsanaGuideScreenState extends State<YogaAsanaGuideScreen> {
         backgroundColor: Color(0xFF1E1922),
         title: Row(
           children: [
-            WBEmojiIcon(asana['emoji']!, size: 32),
-            SizedBox(width: 12),
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -681,6 +689,10 @@ class _YogaAsanaGuideScreenState extends State<YogaAsanaGuideScreen> {
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
+              if (yogaPhotos.contains(asana['name'])) ...[
+                _asanaPicture(asana, 320),
+                SizedBox(height: 16),
+              ],
               Row(
                 children: [
                   Icon(Icons.star, size: 16, color: Color(0xFFC79AFF)),

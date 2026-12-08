@@ -39,10 +39,14 @@ class WorldTransitionVideo extends StatefulWidget {
 
   static const _worlds = ['materie', 'energie', 'vorhang', 'ursprung'];
 
-  static String still(String world) => 'assets/worlds/wt_$world.webp';
+  /// The portal shows the library hall, so its files are called "halle".
+  static String _file(String place) => place == 'portal' ? 'halle' : place;
+
+  static String still(String world) =>
+      'assets/worlds/wt_${_file(world)}.webp';
 
   static String clip(String from, String to) =>
-      'assets/worlds/wt_${from}_$to.mp4';
+      'assets/worlds/wt_${_file(from)}_$to.mp4';
 
   /// Loads the clips that lead out of [from], so the next change starts
   /// without waiting. One after the other, errors (offline) are ignored.

@@ -68,7 +68,7 @@ class _EnhancedProfileScreenState extends State<EnhancedProfileScreen> {
         slivers: [
           // APP BAR
           SliverAppBar(
-            expandedHeight: 200,
+            expandedHeight: 230,
             floating: false,
             pinned: true,
             backgroundColor: const Color(0xFF15110E),
@@ -84,9 +84,9 @@ class _EnhancedProfileScreenState extends State<EnhancedProfileScreen> {
                 const WBAppBarWall(),
                 Center(
                   child: Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      const SizedBox(height: 40),
+                      // Room for the name below.
+                      const SizedBox(height: 56),
                       // Avatar
                       CircleAvatar(
                         radius: 50,
