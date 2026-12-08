@@ -58,8 +58,8 @@ class _ClaimCheckViewState extends State<ClaimCheckView> {
                     PlainText(c.claim,
                         maxLines: 3,
                         overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(
-                            color: Colors.white, fontSize: 14)),
+                        style:
+                            const TextStyle(color: Colors.white, fontSize: 14)),
                     PlainText(
                       'Geprüft von ${c.publisher}: ${c.verdict}',
                       style: const TextStyle(
@@ -85,8 +85,7 @@ class _ClaimCheckViewState extends State<ClaimCheckView> {
                 const Expanded(
                     child: Text('Die Suche antwortet nicht.', style: grey)),
                 TextButton(
-                  onPressed: () =>
-                      setState(() => _known.remove(widget.claim)),
+                  onPressed: () => setState(() => _known.remove(widget.claim)),
                   child: const Text('Noch einmal'),
                 ),
               ],

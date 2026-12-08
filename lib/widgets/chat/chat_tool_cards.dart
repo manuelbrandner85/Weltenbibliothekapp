@@ -172,8 +172,8 @@ class _ChatToolCardState extends State<ChatToolCard> {
         content: Text('Das hat nicht geklappt. Bist du angemeldet?')));
   }
 
-  void _open(Widget page) => Navigator.of(context)
-      .push<void>(MaterialPageRoute(builder: (_) => page));
+  void _open(Widget page) =>
+      Navigator.of(context).push<void>(MaterialPageRoute(builder: (_) => page));
 
   Widget _button(String label, VoidCallback onTap) => Padding(
         padding: const EdgeInsets.only(top: 8),
@@ -405,11 +405,9 @@ class _ChatToolCardState extends State<ChatToolCard> {
       ToolKind.question => _written('Deine Antwort'),
       ToolKind.scene => _scene(),
       ToolKind.message => _message(),
-      ToolKind.dream ||
-      ToolKind.moon ||
-      ToolKind.symbol ||
-      ToolKind.answer =>
-        [if (_rest.isNotEmpty) PlainText(_rest, style: _white)],
+      ToolKind.dream || ToolKind.moon || ToolKind.symbol || ToolKind.answer => [
+          if (_rest.isNotEmpty) PlainText(_rest, style: _white)
+        ],
     };
     return SizedBox(
       width: double.infinity,

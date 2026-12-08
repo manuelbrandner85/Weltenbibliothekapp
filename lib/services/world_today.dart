@@ -158,8 +158,9 @@ Future<List<WorldEvent>> loadWorldToday() async {
 /// NASA's newest picture of the sunlit earth, null without an answer.
 Future<EarthPicture?> loadEarthPicture() async {
   try {
-    final list = await kbGetJson(
-        Uri.parse('https://epic.gsfc.nasa.gov/api/natural')) as List;
+    final list =
+        await kbGetJson(Uri.parse('https://epic.gsfc.nasa.gov/api/natural'))
+            as List;
     final p = list.last as Map;
     final taken =
         DateTime.parse('${'${p['date']}'.replaceFirst(' ', 'T')}Z').toLocal();

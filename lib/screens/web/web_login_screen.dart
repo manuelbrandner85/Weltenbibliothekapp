@@ -345,251 +345,254 @@ class _WebLoginScreenState extends State<WebLoginScreen>
         'assets/live/library.webp',
         shade: 0.6,
         child: Center(
-        child: SingleChildScrollView(
-          child: Container(
-            width: double.infinity,
-            constraints: const BoxConstraints(maxWidth: 420),
-            padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 40),
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                const Text(
-                  'Weltenbibliothek',
-                  textAlign: TextAlign.center,
-                  style: TextStyle(
-                    color: Colors.white,
-                    fontSize: 30,
-                    fontWeight: FontWeight.w600,
-                    letterSpacing: 0,
+          child: SingleChildScrollView(
+            child: Container(
+              width: double.infinity,
+              constraints: const BoxConstraints(maxWidth: 420),
+              padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 40),
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  const Text(
+                    'Weltenbibliothek',
+                    textAlign: TextAlign.center,
+                    style: TextStyle(
+                      color: Colors.white,
+                      fontSize: 30,
+                      fontWeight: FontWeight.w600,
+                      letterSpacing: 0,
+                    ),
                   ),
-                ),
-                const SizedBox(height: 8),
-                const Text(
-                  'Vier Welten voller Wissen',
-                  textAlign: TextAlign.center,
-                  style: TextStyle(
-                    color: Colors.white70,
-                    fontSize: 16,
-                    letterSpacing: 0,
+                  const SizedBox(height: 8),
+                  const Text(
+                    'Vier Welten voller Wissen',
+                    textAlign: TextAlign.center,
+                    style: TextStyle(
+                      color: Colors.white70,
+                      fontSize: 16,
+                      letterSpacing: 0,
+                    ),
                   ),
-                ),
-                const SizedBox(height: 48),
-                Container(
-                  padding: const EdgeInsets.all(28),
-                  decoration: WBBoxDecoration(
-                    color: _surface,
-                    borderRadius: BorderRadius.circular(16),
-                    border: Border.all(color: _border),
-                  ),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      // Name
-                      _buildLabel('Dein Name'),
-                      const SizedBox(height: 6),
-                      _buildTextField(
-                        controller: _nameController,
-                        focusNode: _nameFocus,
-                        hint: 'Wie heißt du?',
-                        icon: Icons.person_outline_rounded,
-                        onSubmitted: (_) => _isAdminMode
-                            ? _passwordFocus.requestFocus()
-                            : _login(),
-                      ),
-                      const SizedBox(height: 4),
-                      if (_isAdminMode)
-                        const Padding(
-                          padding: EdgeInsets.only(left: 2),
-                          child: Text(
-                            'Admin-Zugang erkannt',
-                            style: TextStyle(
-                              color: _gold,
-                              fontSize: 14,
-                              fontWeight: FontWeight.w500,
-                            ),
-                          ),
+                  const SizedBox(height: 48),
+                  Container(
+                    padding: const EdgeInsets.all(28),
+                    decoration: WBBoxDecoration(
+                      color: _surface,
+                      borderRadius: BorderRadius.circular(16),
+                      border: Border.all(color: _border),
+                    ),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        // Name
+                        _buildLabel('Dein Name'),
+                        const SizedBox(height: 6),
+                        _buildTextField(
+                          controller: _nameController,
+                          focusNode: _nameFocus,
+                          hint: 'Wie heißt du?',
+                          icon: Icons.person_outline_rounded,
+                          onSubmitted: (_) => _isAdminMode
+                              ? _passwordFocus.requestFocus()
+                              : _login(),
                         ),
-
-                      // Animiertes Passwort-Feld (nur für Admin)
-                      AnimatedBuilder(
-                        animation: _passwordAnim,
-                        builder: (context, child) {
-                          return SizedBox(
-                            height: _passwordHeight.value,
-                            child: Opacity(
-                              opacity: _passwordOpacity.value,
-                              child: child,
-                            ),
-                          );
-                        },
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.stretch,
-                          children: [
-                            const SizedBox(height: 16),
-                            _buildLabel('Admin-Passwort'),
-                            const SizedBox(height: 6),
-                            _buildTextField(
-                              controller: _passwordController,
-                              focusNode: _passwordFocus,
-                              hint: '••••••••',
-                              icon: Icons.lock_outline_rounded,
-                              obscureText: !_passwordVisible,
-                              suffix: IconButton(
-                                icon: Icon(
-                                  _passwordVisible
-                                      ? Icons.visibility_off_outlined
-                                      : Icons.visibility_outlined,
-                                  color: Colors.white38,
-                                  size: 18,
-                                ),
-                                onPressed: () => setState(
-                                    () => _passwordVisible = !_passwordVisible),
+                        const SizedBox(height: 4),
+                        if (_isAdminMode)
+                          const Padding(
+                            padding: EdgeInsets.only(left: 2),
+                            child: Text(
+                              'Admin-Zugang erkannt',
+                              style: TextStyle(
+                                color: _gold,
+                                fontSize: 14,
+                                fontWeight: FontWeight.w500,
                               ),
-                              onSubmitted: (_) => _login(),
                             ),
-                          ],
-                        ),
-                      ),
-
-                      const SizedBox(height: 20),
-
-                      // Fehlermeldung
-                      if (_errorMessage != null) ...[
-                        Container(
-                          padding: const EdgeInsets.all(12),
-                          decoration: WBBoxDecoration(
-                            color: Colors.red.withValues(alpha: 0.08),
-                            borderRadius: BorderRadius.circular(8),
-                            border: Border.all(
-                                color: Colors.red.withValues(alpha: 0.3)),
                           ),
-                          child: Row(
-                            crossAxisAlignment: CrossAxisAlignment.start,
+
+                        // Animiertes Passwort-Feld (nur für Admin)
+                        AnimatedBuilder(
+                          animation: _passwordAnim,
+                          builder: (context, child) {
+                            return SizedBox(
+                              height: _passwordHeight.value,
+                              child: Opacity(
+                                opacity: _passwordOpacity.value,
+                                child: child,
+                              ),
+                            );
+                          },
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.stretch,
                             children: [
-                              const Icon(Icons.error_outline,
-                                  color: Colors.redAccent, size: 16),
-                              const SizedBox(width: 8),
-                              Expanded(
-                                child: Text(
-                                  _errorMessage!,
-                                  style: const TextStyle(
-                                      color: Colors.redAccent, fontSize: 14),
+                              const SizedBox(height: 16),
+                              _buildLabel('Admin-Passwort'),
+                              const SizedBox(height: 6),
+                              _buildTextField(
+                                controller: _passwordController,
+                                focusNode: _passwordFocus,
+                                hint: '••••••••',
+                                icon: Icons.lock_outline_rounded,
+                                obscureText: !_passwordVisible,
+                                suffix: IconButton(
+                                  icon: Icon(
+                                    _passwordVisible
+                                        ? Icons.visibility_off_outlined
+                                        : Icons.visibility_outlined,
+                                    color: Colors.white38,
+                                    size: 18,
+                                  ),
+                                  onPressed: () => setState(() =>
+                                      _passwordVisible = !_passwordVisible),
                                 ),
+                                onSubmitted: (_) => _login(),
                               ),
                             ],
                           ),
                         ),
-                        const SizedBox(height: 16),
-                      ],
 
-                      // Erfolgsmeldung
-                      if (_successMessage != null) ...[
-                        Container(
-                          padding: const EdgeInsets.all(12),
-                          decoration: WBBoxDecoration(
-                            color: Colors.green.withValues(alpha: 0.08),
-                            borderRadius: BorderRadius.circular(8),
-                            border: Border.all(
-                                color: Colors.green.withValues(alpha: 0.3)),
-                          ),
-                          child: Row(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              const Icon(Icons.check_circle_outline,
-                                  color: Colors.greenAccent, size: 16),
-                              const SizedBox(width: 8),
-                              Expanded(
-                                child: Text(
-                                  _successMessage!,
-                                  style: const TextStyle(
-                                      color: Colors.greenAccent, fontSize: 14),
+                        const SizedBox(height: 20),
+
+                        // Fehlermeldung
+                        if (_errorMessage != null) ...[
+                          Container(
+                            padding: const EdgeInsets.all(12),
+                            decoration: WBBoxDecoration(
+                              color: Colors.red.withValues(alpha: 0.08),
+                              borderRadius: BorderRadius.circular(8),
+                              border: Border.all(
+                                  color: Colors.red.withValues(alpha: 0.3)),
+                            ),
+                            child: Row(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                const Icon(Icons.error_outline,
+                                    color: Colors.redAccent, size: 16),
+                                const SizedBox(width: 8),
+                                Expanded(
+                                  child: Text(
+                                    _errorMessage!,
+                                    style: const TextStyle(
+                                        color: Colors.redAccent, fontSize: 14),
+                                  ),
                                 ),
-                              ),
-                            ],
+                              ],
+                            ),
                           ),
-                        ),
-                        const SizedBox(height: 16),
-                      ],
+                          const SizedBox(height: 16),
+                        ],
 
-                      // Buttons
-                      if (_loading)
-                        const Center(
-                          child: SizedBox(
-                            width: 28,
-                            height: 28,
-                            child: CircularProgressIndicator(
-                              color: _gold,
-                              strokeWidth: 2.5,
+                        // Erfolgsmeldung
+                        if (_successMessage != null) ...[
+                          Container(
+                            padding: const EdgeInsets.all(12),
+                            decoration: WBBoxDecoration(
+                              color: Colors.green.withValues(alpha: 0.08),
+                              borderRadius: BorderRadius.circular(8),
+                              border: Border.all(
+                                  color: Colors.green.withValues(alpha: 0.3)),
+                            ),
+                            child: Row(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                const Icon(Icons.check_circle_outline,
+                                    color: Colors.greenAccent, size: 16),
+                                const SizedBox(width: 8),
+                                Expanded(
+                                  child: Text(
+                                    _successMessage!,
+                                    style: const TextStyle(
+                                        color: Colors.greenAccent,
+                                        fontSize: 14),
+                                  ),
+                                ),
+                              ],
                             ),
                           ),
-                        )
-                      else
-                        Column(
-                          crossAxisAlignment: CrossAxisAlignment.stretch,
-                          children: [
-                            ElevatedButton(
-                              onPressed: _login,
-                              style: ElevatedButton.styleFrom(
-                                backgroundColor: _gold,
-                                foregroundColor: Colors.black,
-                                padding:
-                                    const EdgeInsets.symmetric(vertical: 14),
-                                shape: WBSlabShape(
-                                    borderRadius: BorderRadius.circular(10)),
-                                elevation: 0,
-                              ),
-                              child: const Text(
-                                'Eintreten',
-                                style: TextStyle(
-                                    fontWeight: FontWeight.bold, fontSize: 16),
+                          const SizedBox(height: 16),
+                        ],
+
+                        // Buttons
+                        if (_loading)
+                          const Center(
+                            child: SizedBox(
+                              width: 28,
+                              height: 28,
+                              child: CircularProgressIndicator(
+                                color: _gold,
+                                strokeWidth: 2.5,
                               ),
                             ),
-                            if (!_isAdminMode) ...[
-                              const SizedBox(height: 12),
-                              OutlinedButton(
-                                onPressed: _requestAccess,
-                                style: OutlinedButton.styleFrom(
-                                  foregroundColor: _goldLight,
-                                  side:
-                                      const BorderSide(color: _gold, width: 1),
+                          )
+                        else
+                          Column(
+                            crossAxisAlignment: CrossAxisAlignment.stretch,
+                            children: [
+                              ElevatedButton(
+                                onPressed: _login,
+                                style: ElevatedButton.styleFrom(
+                                  backgroundColor: _gold,
+                                  foregroundColor: Colors.black,
                                   padding:
                                       const EdgeInsets.symmetric(vertical: 14),
                                   shape: WBSlabShape(
                                       borderRadius: BorderRadius.circular(10)),
+                                  elevation: 0,
                                 ),
                                 child: const Text(
-                                  'Zugang beantragen',
+                                  'Eintreten',
                                   style: TextStyle(
-                                      fontWeight: FontWeight.w600,
-                                      fontSize: 14),
+                                      fontWeight: FontWeight.bold,
+                                      fontSize: 16),
                                 ),
                               ),
+                              if (!_isAdminMode) ...[
+                                const SizedBox(height: 12),
+                                OutlinedButton(
+                                  onPressed: _requestAccess,
+                                  style: OutlinedButton.styleFrom(
+                                    foregroundColor: _goldLight,
+                                    side: const BorderSide(
+                                        color: _gold, width: 1),
+                                    padding: const EdgeInsets.symmetric(
+                                        vertical: 14),
+                                    shape: WBSlabShape(
+                                        borderRadius:
+                                            BorderRadius.circular(10)),
+                                  ),
+                                  child: const Text(
+                                    'Zugang beantragen',
+                                    style: TextStyle(
+                                        fontWeight: FontWeight.w600,
+                                        fontSize: 14),
+                                  ),
+                                ),
+                              ],
                             ],
-                          ],
-                        ),
-                    ],
+                          ),
+                      ],
+                    ),
                   ),
-                ),
-                const SizedBox(height: 24),
-                const Text(
-                  'Zugang nur für eingeladene Mitglieder',
-                  textAlign: TextAlign.center,
-                  style: TextStyle(color: Colors.white70, fontSize: 14),
-                ),
-                if (!_isAdminMode)
-                  TextButton(
-                    onPressed: () {
-                      _nameController.text = _adminName;
-                      _passwordFocus.requestFocus();
-                    },
-                    child: const Text('Als Admin anmelden',
-                        style: TextStyle(color: Colors.white70)),
+                  const SizedBox(height: 24),
+                  const Text(
+                    'Zugang nur für eingeladene Mitglieder',
+                    textAlign: TextAlign.center,
+                    style: TextStyle(color: Colors.white70, fontSize: 14),
                   ),
-              ],
+                  if (!_isAdminMode)
+                    TextButton(
+                      onPressed: () {
+                        _nameController.text = _adminName;
+                        _passwordFocus.requestFocus();
+                      },
+                      child: const Text('Als Admin anmelden',
+                          style: TextStyle(color: Colors.white70)),
+                    ),
+                ],
+              ),
             ),
           ),
-        ),
         ),
       ),
     );
