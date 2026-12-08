@@ -19,6 +19,7 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:weltenbibliothek/services/leaderboard_service.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_text.dart' show loadWBSymbols;
@@ -418,6 +419,18 @@ void main() {
   setUpAll(() async {
     TestWidgetsFlutterBinding.ensureInitialized();
     GoogleFonts.config.allowRuntimeFetching = false;
+    LeaderboardService().showForTest(LeaderboardType.allTime, [
+      for (final (i, name) in ['Anna', 'Cem', 'Mira', 'Jonas', 'Lea'].indexed)
+        LeaderboardEntry(
+          userId: '$i',
+          username: name,
+          totalXp: 900 - i * 170,
+          level: 4 - i ~/ 2,
+          achievementCount: 9 - i,
+          rank: i + 1,
+          isCurrentUser: i == 3,
+        ),
+    ]);
     SharedPreferences.setMockInitialValues({
       'sp_energie_profile': jsonEncode({
         'username': 'test',
