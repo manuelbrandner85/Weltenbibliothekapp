@@ -149,7 +149,7 @@ extension _Widgets2 on _MaterieLiveChatScreenState {
                 // ✨ EMOJI-PICKER (inline)
                 ChatEmojiPickerButton(
                   onSelected: _insertEmoji,
-                  color: Colors.red,
+                  color: _red,
                 ),
 
                 // ✍️ TEXT-INPUT (kompakt: startet einzeilig, wächst max. 5 Zeilen)
@@ -199,7 +199,10 @@ extension _Widgets2 on _MaterieLiveChatScreenState {
                     gradient: LinearGradient(
                       colors: _hasText
                           ? [Colors.red, _red]
-                          : [const Color(0xFF1A5BC4), const Color(0xFF1246A0)],
+                          : [
+                              Color.lerp(_blue, Colors.black, 0.2)!,
+                              Color.lerp(_blue, Colors.black, 0.4)!
+                            ],
                     ),
                     borderRadius: BorderRadius.circular(20),
                   ),
@@ -357,7 +360,7 @@ extension _Widgets2 on _MaterieLiveChatScreenState {
             icon: const Icon(Icons.person_add),
             label: const Text('Profil erstellen'),
             style: ElevatedButton.styleFrom(
-              backgroundColor: const Color(0xFF1E88E5), // Materie blue
+              backgroundColor: _blue,
             ),
           ),
         ],
@@ -726,7 +729,7 @@ extension _Widgets2 on _MaterieLiveChatScreenState {
                           shape: BoxShape.circle,
                           gradient: RadialGradient(colors: [
                             _blue.withValues(alpha: isMe ? 0.9 : 0.5),
-                            const Color(0xFF1565C0)
+                            Color.lerp(_blue, Colors.black, 0.4)!
                                 .withValues(alpha: isMe ? 0.7 : 0.3),
                           ]),
                           border: Border.all(
@@ -839,7 +842,7 @@ extension _Widgets2 on _MaterieLiveChatScreenState {
                   decoration: WBBoxDecoration(
                     world: widget.world,
                     color: _myMood == e
-                        ? const Color(0xFF1A2A4A)
+                        ? Color.lerp(_blue, Colors.black, 0.75)!
                         : const Color(0xFF0F1011),
                     borderRadius: BorderRadius.circular(16),
                     border: Border.all(
