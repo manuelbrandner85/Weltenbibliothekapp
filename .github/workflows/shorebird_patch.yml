@@ -300,11 +300,14 @@ jobs:
               "--dart-define=SUPABASE_ANON_KEY=$SUPABASE_ANON_KEY" \
               "--dart-define=CLOUDFLARE_WORKER_URL=https://weltenbibliothek-api.brandy13062.workers.dev" \
               "--dart-define=LIVEKIT_URL=${{ secrets.LIVEKIT_URL || 'wss://livekit-wb.srv1438024.hstgr.cloud' }}" \
-              "--dart-define=ADMIN_AUTH_SECRET=${{ secrets.ADMIN_AUTH_SECRET }}"; then
+              "--dart-define=ADMIN_AUTH_SECRET=${{ secrets.ADMIN_AUTH_SECRET }}" 2>&1 | tee /tmp/patch.log; then
               echo "✅ $v - Patch erfolgreich"
               SUCCESS_COUNT=$((SUCCESS_COUNT+1))
             else
               echo "⚠️ $v - Patch fehlgeschlagen (Release nicht registriert?)"
+              # Shown on the run page, so the cause is visible without the log.
+              echo "::error::$v: $(sed 's/\[[0-9;]*m//g' /tmp/patch.log | grep -v -- '--dart-define' | grep -iE 'error|exception|fail|✗|limit|not ' | head -6 | cut -c1-240 | tr '
+' '|')"
               FAIL_COUNT=$((FAIL_COUNT+1))
               FAILED_VERSIONS="$FAILED_VERSIONS $v"
             fi
