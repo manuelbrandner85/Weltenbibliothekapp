@@ -205,7 +205,7 @@ class _UnseenListScreenState extends State<UnseenListScreen> {
             ClipRRect(
               borderRadius: BorderRadius.circular(12),
               child: SizedBox(
-                height: 320,
+                height: 440,
                 child: _PlaceMap(entries: widget.entries),
               ),
             ),
