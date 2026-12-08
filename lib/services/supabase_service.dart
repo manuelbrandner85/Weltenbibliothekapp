@@ -517,8 +517,6 @@ class SupabaseChatService {
 
   /// Nachrichten für einen Raum laden (letzte 50).
   /// Sortiert aufsteigend nach created_at (ältere zuerst → neueste unten).
-  /// Optimiert: order(ascending:true) + .limit() → kein .reversed.toList()
-  /// post-processing nötig, spart O(n) Allocation.
   Future<List<Map<String, dynamic>>> getMessages(String roomId,
       {int limit = 50}) async {
     try {
@@ -527,9 +525,9 @@ class SupabaseChatService {
           .select()
           .eq('room_id', roomId)
           .eq('is_deleted', false)
-          .order('created_at', ascending: true)
+          .order('created_at', ascending: false)
           .limit(limit);
-      return List<Map<String, dynamic>>.from(response);
+      return List<Map<String, dynamic>>.from(response).reversed.toList();
     } catch (e) {
       if (kDebugMode) debugPrint('⚠️ getMessages failed: $e');
       return [];

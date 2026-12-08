@@ -20,7 +20,14 @@ import '../../services/haptic_service.dart';
 class UnifiedWorldMapScreen extends StatefulWidget {
   /// Calling world -- decides which layer is active by default + accent color.
   final String world;
-  const UnifiedWorldMapScreen({super.key, required this.world});
+
+  /// Place to show first, marked with a pin.
+  final double? lat;
+  final double? lon;
+  const UnifiedWorldMapScreen(
+      {super.key, required this.world, this.lat, this.lon});
+
+  LatLng? get place => lat == null || lon == null ? null : LatLng(lat!, lon!);
 
   @override
   State<UnifiedWorldMapScreen> createState() => _UnifiedWorldMapScreenState();
@@ -112,9 +119,9 @@ class _UnifiedWorldMapScreenState extends State<UnifiedWorldMapScreen> {
         children: [
           FlutterMap(
             mapController: _mapController,
-            options: const MapOptions(
-              initialCenter: LatLng(30, 10),
-              initialZoom: 2.2,
+            options: MapOptions(
+              initialCenter: widget.place ?? const LatLng(30, 10),
+              initialZoom: widget.place == null ? 2.2 : 6,
               minZoom: 1.5,
               maxZoom: 16,
             ),
@@ -126,6 +133,17 @@ class _UnifiedWorldMapScreenState extends State<UnifiedWorldMapScreen> {
                 maxClusterRadius: 80,
                 showPopup: false,
               ),
+              if (widget.place case final LatLng p)
+                MarkerLayer(markers: [
+                  Marker(
+                    point: p,
+                    width: 44,
+                    height: 44,
+                    alignment: Alignment.topCenter,
+                    child: const Icon(Icons.location_on,
+                        color: Colors.redAccent, size: 44),
+                  ),
+                ]),
             ],
           ),
           _buildLayerBar(),

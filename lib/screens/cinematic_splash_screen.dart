@@ -15,11 +15,13 @@ import 'dart:math' as math;
 import 'dart:ui' as ui;
 
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/services.dart';
 import 'package:video_player/video_player.dart';
 
 import '../services/splash_audio_service.dart';
 import '../widgets/cinematic/wb_remote_asset.dart';
+import '../widgets/live/live_picture.dart';
 
 /// 4 Welt-Akzentfarben fuer die Konvergenz.
 const _materieColor = Color(0xFFE53935); // Rot
@@ -59,10 +61,14 @@ class _CinematicSplashScreenState extends State<CinematicSplashScreen>
   Future<void> _start() async {
     VideoPlayerController? film;
     try {
-      film = await WBRemoteAsset.videoIfOnDevice(_filmAsset)
-          .timeout(const Duration(seconds: 2));
+      film = kIsWeb
+          ? VideoPlayerController.asset(_filmAsset)
+          : await WBRemoteAsset.videoIfOnDevice(_filmAsset)
+              .timeout(const Duration(seconds: 2));
       // The intro sound is a separate player: the film must not stop it.
-      await film?.initialize().timeout(const Duration(seconds: 2));
+      await film
+          ?.initialize()
+          .timeout(const Duration(seconds: kIsWeb ? 8 : 2));
       await film?.setVolume(0);
     } catch (_) {
       film?.dispose();
@@ -519,26 +525,7 @@ class _LogoReveal extends StatelessWidget {
               ),
               child: ClipOval(
                 child: Stack(fit: StackFit.expand, children: [
-                  Image.asset(
-                    'assets/images/intro_weltenbibliothek_new.jpg',
-                    fit: BoxFit.cover,
-                    errorBuilder: (_, __, ___) => Image.asset(
-                      'assets/images/intro_weltenbibliothek.webp',
-                      fit: BoxFit.cover,
-                      errorBuilder: (_, __, ___) => Container(
-                        color: _bgVoid,
-                        alignment: Alignment.center,
-                        child: Text(
-                          'W',
-                          style: TextStyle(
-                            fontSize: 120,
-                            fontWeight: FontWeight.w900,
-                            color: _gold.withValues(alpha: 0.8),
-                          ),
-                        ),
-                      ),
-                    ),
-                  ),
+                  const LivePicture('assets/live/library.webp', shade: 0),
                   // Subtle vignette inside the circle
                   Container(
                     decoration: const BoxDecoration(

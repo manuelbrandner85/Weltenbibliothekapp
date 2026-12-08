@@ -203,10 +203,11 @@ class CloudflareApiService {
               'id,room_id,user_id,username,avatar_url,content,message,message_type,created_at,edited_at,is_deleted,reply_to_id,reply_to_content,reply_to_sender_name')
           .eq('room_id', roomId)
           .eq('is_deleted', false)
-          .order('created_at', ascending: true)
+          .order('created_at', ascending: false)
           .limit(limit);
 
       final supaMessages = (supaResult as List<dynamic>)
+          .reversed
           .map((e) => Map<String, dynamic>.from(e as Map))
           .map((m) => {
                 ...m,

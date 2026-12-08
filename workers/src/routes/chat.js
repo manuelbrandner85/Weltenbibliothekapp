@@ -20,7 +20,7 @@ export async function handleChatRoutes(request, env, ctx, url, path, method) {
         const serviceKey = env.SUPABASE_SERVICE_ROLE_KEY || anonKey;
         // FIX: Explicit column list with avatar_emoji (added via migration v14/v15)
         const selectCols = 'id,room_id,user_id,username,avatar_url,avatar_emoji,message,content,message_type,created_at,edited_at,deleted_at,is_deleted,read_by';
-        const supaPath = `/rest/v1/chat_messages?select=${selectCols}&room_id=eq.${encodeURIComponent(roomId)}&is_deleted=eq.false&order=created_at.asc&limit=${limitParam}`;
+        const supaPath = `/rest/v1/chat_messages?select=${selectCols}&room_id=eq.${encodeURIComponent(roomId)}&is_deleted=eq.false&order=created_at.desc&limit=${limitParam}`;
         const res = await fetch(`${SUPABASE_URL}${supaPath}`, {
           method: 'GET',
           headers: {
@@ -30,7 +30,7 @@ export async function handleChatRoutes(request, env, ctx, url, path, method) {
           },
         });
         const messages = await res.json().catch(() => []);
-        const safeMessages = Array.isArray(messages) ? messages : [];
+        const safeMessages = Array.isArray(messages) ? messages.reverse() : [];
         return jsonResponse({
           messages: safeMessages.map(m => ({
             message_id: m.id,

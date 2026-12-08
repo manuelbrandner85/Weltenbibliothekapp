@@ -17,10 +17,10 @@ import 'services/sqlite_storage_service.dart'; // 🗄️ SQLITE LOCAL STORAGE (
 // import 'package:firebase_core/firebase_core.dart';
 // import 'firebase_options.dart';
 import 'core/responsive.dart'; // 📐 Global text-scale clamp
-import 'screens/intro_image_screen.dart';
 import 'screens/shared/wb_3d_showcase_screen.dart'; // 🧊 3D-Schaufenster
 import 'screens/cinematic_splash_screen.dart'; // 🎬 Cinematic Splash (Mobile only)
 import 'screens/portal_home_screen.dart'; // 🌀 Portal (NACH Tutorial)
+import 'widgets/web_phone_frame.dart';
 import 'screens/web/web_auth_gate.dart'; // 🌐 Web Auth Gate
 import 'screens/web/web_admin_panel.dart'; // 👑 Web Admin Panel
 import 'widgets/livekit_floating_button.dart'; // 🎈 Schwebender Zurück-zum-Call-Button
@@ -565,7 +565,6 @@ class _WeltenbibliothekAppState extends State<WeltenbibliothekApp>
           ],
           locale: const Locale('de', 'DE'),
           // Mini-Bar für aktiven Sprach-Anruf wird ÜBER allen Screens injiziert
-          // Auf Web: keine LiveKit Mini-Bar (WebRTC nicht unterstützt)
           builder: (context, child) {
             WBMaterialImages.enabled =
                 Theme.of(context).brightness == Brightness.dark;
@@ -574,29 +573,28 @@ class _WeltenbibliothekAppState extends State<WeltenbibliothekApp>
             final hosted = RealtimeNotificationHost(
               child: child ?? const SizedBox.shrink(),
             );
-            final content = kIsWeb
-                ? hosted
-                : Stack(
-                    children: [
-                      hosted,
-                      // Schwebender, frei verschiebbarer Live-Call-Button. Liegt
-                      // ueber jedem Screen und ist die primaere Rueckkehr in einen
-                      // minimierten Call (loest die alte, leicht uebersehene
-                      // Bottom-Mini-Bar ab). Positioniert sich selbst intern.
-                      const Positioned.fill(
-                        child: LiveKitFloatingButton(),
-                      ),
-                    ],
-                  );
+            final content = Stack(
+              children: [
+                hosted,
+                // Schwebender, frei verschiebbarer Live-Call-Button. Liegt
+                // ueber jedem Screen und ist die primaere Rueckkehr in einen
+                // minimierten Call (loest die alte, leicht uebersehene
+                // Bottom-Mini-Bar ab). Positioniert sich selbst intern.
+                const Positioned.fill(
+                  child: LiveKitFloatingButton(),
+                ),
+              ],
+            );
             // Clamp oversized OS font settings app-wide so huge accessibility
             // text sizes can't break layouts.
-            return clampTextScale(context, WBOfflineBanner(child: content));
+            final app =
+                clampTextScale(context, WBOfflineBanner(child: content));
+            return kIsWeb ? WebPhoneFrame(child: app) : app;
           },
-          // Web: Login-Gate vor dem Portal
-          // Mobile: direkt zum Portal + UpdateGate für OTA-Patch-Dialog
-          home: kIsWeb ? const WebAuthGate() : const _MobileEntryGate(),
+          // Film, dann Web: Anmeldung, Handy: UpdateGate fuer OTA-Patches
+          home: const _EntryGate(),
           routes: {
-            '/home': (context) => const IntroImageScreen(),
+            '/home': (context) => const _EntryGate(),
             '/showcase3d': (context) => const Wb3DShowcaseScreen(), // 🧊 3D
 
             '/dashboard': (context) => const EnergieWorldScreen(), // ✅ FIXED
@@ -656,22 +654,23 @@ class _WeltenbibliothekAppState extends State<WeltenbibliothekApp>
   }
 }
 
-/// 🎬 Mobile-only entry: zeigt erst die Cinematic-Splash, danach UpdateGate.
-/// Web nutzt diesen Wrapper NICHT (kIsWeb-Branch in MaterialApp.home).
-class _MobileEntryGate extends StatefulWidget {
-  const _MobileEntryGate();
+/// Same start on the phone and in the browser: the intro, then the app.
+class _EntryGate extends StatefulWidget {
+  const _EntryGate();
 
   @override
-  State<_MobileEntryGate> createState() => _MobileEntryGateState();
+  State<_EntryGate> createState() => _EntryGateState();
 }
 
-class _MobileEntryGateState extends State<_MobileEntryGate> {
+class _EntryGateState extends State<_EntryGate> {
   bool _splashDone = false;
 
   @override
   Widget build(BuildContext context) {
     if (_splashDone) {
-      return const UpdateGate(child: PortalHomeScreen());
+      return kIsWeb
+          ? const WebAuthGate()
+          : const UpdateGate(child: PortalHomeScreen());
     }
     return CinematicSplashScreen(
       onComplete: () {

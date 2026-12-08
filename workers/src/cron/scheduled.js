@@ -5,6 +5,40 @@ import { enqueuePush, logAudit } from '../lib/admin-helpers.js';
 import { SUPABASE_URL } from '../lib/http.js';
 import { DAILY_WISDOM, dispatchPushQueue, sendPushToTopic } from '../lib/push.js';
 
+// Reminds everybody who tapped "Erinnern", about ten minutes before a talk.
+export async function queueLiveReminders(pushAuth, now = Date.now()) {
+  const rest = `${SUPABASE_URL}/rest/v1`;
+  const json = { ...pushAuth, 'Content-Type': 'application/json' };
+  const iso = (ms) => new Date(now + ms).toISOString();
+  // Marked first: a talk is never announced twice.
+  const res = await fetch(
+    `${rest}/live_schedules?reminded=eq.false&starts_at=gte.${iso(-5 * 60e3)}&starts_at=lte.${iso(12 * 60e3)}&select=id,world,topic,starts_at`,
+    { method: 'PATCH', headers: { ...json, Prefer: 'return=representation' }, body: '{"reminded":true}' },
+  );
+  if (!res.ok) throw new Error(`live_schedules ${res.status}`);
+  for (const talk of await res.json()) {
+    const who = await fetch(
+      `${rest}/shared_answers?topic=eq.${encodeURIComponent(`live:${talk.id}`)}&select=user_id`,
+      { headers: pushAuth },
+    );
+    const people = who.ok ? await who.json() : [];
+    if (people.length === 0) continue;
+    const world = talk.world[0].toUpperCase() + talk.world.slice(1);
+    const queued = await fetch(`${rest}/notification_queue`, {
+      method: 'POST',
+      headers: { ...json, Prefer: 'return=minimal' },
+      body: JSON.stringify(people.map((p) => ({
+        user_id: p.user_id,
+        title: `Gleich live in ${world}`,
+        body: talk.topic,
+        data: { type: 'live_reminder', world: talk.world },
+        status: 'pending',
+      }))),
+    });
+    if (!queued.ok) console.error('live-reminder queue:', queued.status);
+  }
+}
+
 // Cron handler body, moved verbatim from the default export in api-worker.js.
 export async function runScheduled(event, env, ctx) {
     const serviceKey = env.SUPABASE_SERVICE_ROLE_KEY || '';
@@ -16,6 +50,11 @@ export async function runScheduled(event, env, ctx) {
       'apikey': serviceKey,
       'Authorization': `Bearer ${serviceKey}`,
     };
+    try {
+      await queueLiveReminders(pushAuth);
+    } catch (e) {
+      console.error('cron live-reminder failed:', e.message);
+    }
     try {
       const result = await dispatchPushQueue(env, pushAuth);
       console.log('cron dispatch ok:', JSON.stringify(result));

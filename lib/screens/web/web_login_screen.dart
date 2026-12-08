@@ -17,7 +17,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../config/api_config.dart';
 
-import '../../theme/wb_cinematic_tokens.dart';
+import '../../widgets/live/live_picture.dart';
 
 class WebLoginScreen extends StatefulWidget {
   final VoidCallback? onLoginSuccess;
@@ -52,15 +52,6 @@ class _WebLoginScreenState extends State<WebLoginScreen>
 
   static const Color _gold = Color(0xFFC9A84C);
   static const Color _goldLight = Color(0xFFE0C872);
-  static const Color _bgDark = Color(0xFF0A0A0A);
-
-  /// Theme-aware background. Light-Mode liefert helle `context.wb.bgVoid`,
-  /// Dark-Mode behält den Original-Ton.
-  Color _bg(BuildContext context) {
-    final wb = Theme.of(context).extension<WBCinematic>();
-    return wb?.bgVoid ?? _bgDark;
-  }
-
   static const Color _surface = Color(0xFF141414);
   static const Color _border = Color(0xFF2A2A2A);
 
@@ -158,7 +149,9 @@ class _WebLoginScreenState extends State<WebLoginScreen>
           if (kDebugMode) debugPrint('web_login_screen: silent catch -> $e');
         }
         if (res.statusCode != 200 || data['success'] != true) {
-          final msg = (data['error'] as String?) ?? 'Falsches Passwort.';
+          final msg = res.statusCode == 503
+              ? 'Auf dem Server ist noch kein Admin-Passwort hinterlegt.'
+              : (data['error'] as String?) ?? 'Falsches Passwort.';
           setState(() {
             _errorMessage = msg;
             _loading = false;
@@ -347,8 +340,11 @@ class _WebLoginScreenState extends State<WebLoginScreen>
     assert(kIsWeb, 'WebLoginScreen ist nur für Web.');
 
     return WBScaffold(
-      backgroundColor: _bg(context),
-      body: Center(
+      backgroundColor: Colors.black,
+      body: LivePicture(
+        'assets/live/library.webp',
+        shade: 0.6,
+        child: Center(
         child: SingleChildScrollView(
           child: Container(
             width: double.infinity,
@@ -358,25 +354,23 @@ class _WebLoginScreenState extends State<WebLoginScreen>
               mainAxisAlignment: MainAxisAlignment.center,
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                const Icon(Icons.auto_stories_rounded, color: _gold, size: 56),
-                const SizedBox(height: 20),
                 const Text(
                   'Weltenbibliothek',
                   textAlign: TextAlign.center,
                   style: TextStyle(
-                    color: _gold,
-                    fontSize: 20,
-                    fontWeight: FontWeight.bold,
+                    color: Colors.white,
+                    fontSize: 30,
+                    fontWeight: FontWeight.w600,
                     letterSpacing: 0,
                   ),
                 ),
                 const SizedBox(height: 8),
                 const Text(
-                  'Wissens- & Bewusstseins-Plattform',
+                  'Vier Welten voller Wissen',
                   textAlign: TextAlign.center,
                   style: TextStyle(
-                    color: Color(0xFF888888),
-                    fontSize: 14,
+                    color: Colors.white70,
+                    fontSize: 16,
                     letterSpacing: 0,
                   ),
                 ),
@@ -581,11 +575,21 @@ class _WebLoginScreenState extends State<WebLoginScreen>
                 const Text(
                   'Zugang nur für eingeladene Mitglieder',
                   textAlign: TextAlign.center,
-                  style: TextStyle(color: Color(0xFF555555), fontSize: 14),
+                  style: TextStyle(color: Colors.white70, fontSize: 14),
                 ),
+                if (!_isAdminMode)
+                  TextButton(
+                    onPressed: () {
+                      _nameController.text = _adminName;
+                      _passwordFocus.requestFocus();
+                    },
+                    child: const Text('Als Admin anmelden',
+                        style: TextStyle(color: Colors.white70)),
+                  ),
               ],
             ),
           ),
+        ),
         ),
       ),
     );

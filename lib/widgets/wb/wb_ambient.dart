@@ -12,7 +12,10 @@ enum WBSound {
   feuer('Feuer'),
   klangschale('Klangschale'),
   gong('Gong'),
-  trommel('Trommel');
+  trommel('Trommel'),
+  wald('Wald'),
+  meer('Meer'),
+  bergsee('Bergsee');
 
   const WBSound(this.label);
   final String label;

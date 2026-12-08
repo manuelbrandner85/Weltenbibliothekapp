@@ -14,6 +14,7 @@ import 'package:flutter/foundation.dart' show kDebugMode, debugPrint;
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../animations/world_transition_video.dart';
+import '../widgets/live/live_picture.dart';
 import 'energie_world_wrapper.dart';
 import 'materie_world_wrapper.dart';
 import 'ursprung/ursprung_world_wrapper.dart';
@@ -92,19 +93,8 @@ class _MentorTourScreenState extends State<MentorTourScreen> {
         child: Stack(
           children: [
             // Die Bibliothek aus dem Intro
-            Positioned.fill(
-              child: ClipRect(
-                // Crops the lettering at the top, which the screen would cut off.
-                child: Transform.scale(
-                  scale: 1.27,
-                  alignment: Alignment.bottomCenter,
-                  child: Image.asset(
-                    'assets/images/intro_weltenbibliothek.webp',
-                    fit: BoxFit.cover,
-                    errorBuilder: (_, __, ___) => const SizedBox.shrink(),
-                  ),
-                ),
-              ),
+            const Positioned.fill(
+              child: LivePicture('assets/live/library.webp', shade: 0),
             ),
             const Positioned.fill(
               child: DecoratedBox(

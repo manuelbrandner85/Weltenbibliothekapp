@@ -175,6 +175,8 @@ flutter:
     - assets/models/turntables/  # 🧊 Blender-Turntables (tools/blender) fuer WBTurntable
     - assets/avatars/ # 🧝 Mentor-Lichtwesen pro Welt (KI-vorgerendert)
     - assets/avatars/gods/ # 🏛️ Goetter-Lichtwesen fuer den Goetterdialog
+    - assets/live/ # Live-Raeume, Naturorte, Alltagsszenen
+    - assets/ghosts/ # Nachgestellte Bilder im Bereich Uebernatuerliches
     - assets/backdrops/ # 🌌 Cinematische Welt-Hintergruende (immersive)
     - assets/worlds/  # Welten-Uebergaenge (tools/video/world_transitions.py)
     # ✅ WELTEN-ÜBERGANGSVIDEOS AKTIVIERT
