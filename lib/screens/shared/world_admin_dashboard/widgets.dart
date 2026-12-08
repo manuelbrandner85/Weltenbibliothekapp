@@ -592,65 +592,64 @@ class _UserTile extends StatelessWidget {
                 _InfoRow(Icons.fingerprint_rounded,
                     'ID: ${user.userId.isEmpty ? "Unbekannt" : user.userId}'),
                 const SizedBox(height: 12),
-                  Wrap(spacing: 8, runSpacing: 8, children: [
-                    // v100: Promote/Demote nur fuer Admin+ (canPromoteDemote).
-                    if (AppRoles.canPromoteDemote(actorRole) && !user.isAdmin)
-                      _ActionBtn(Icons.arrow_upward_rounded, 'Befördern',
-                          Colors.green, onPromote),
-                    if (AppRoles.canPromoteDemote(actorRole) &&
-                        user.isAdmin &&
-                        !user.isRootAdmin)
-                      _ActionBtn(Icons.arrow_downward_rounded, 'Degradieren',
-                          Colors.orange, onDemote),
-                    // Ban/Unban fuer Moderator+.
-                    if (AppRoles.canBanUsers(actorRole))
-                      _ActionBtn(
-                          Icons.block_rounded, 'Sperren', Colors.red, onBan),
-                    if (AppRoles.canBanUsers(actorRole))
-                      _ActionBtn(Icons.check_circle_outline_rounded,
-                          'Entsperren', Colors.teal, onUnban),
-                    // v117: Granulare Bereichs-Sperren (Chat/Live/XP ...).
-                    if (onRestrict != null && AppRoles.canBanUsers(actorRole))
-                      _ActionBtn(Icons.tune_rounded, 'Bereiche',
-                          const Color(0xFFEF6C9A), onRestrict!),
-                    // v115 (Feature B): Verwarnen -- Moderator+.
-                    if (onWarn != null && AppRoles.canBanUsers(actorRole))
-                      _ActionBtn(Icons.warning_amber_rounded, 'Verwarnen',
-                          Colors.orangeAccent, onWarn!),
-                    // v115 (Feature C): Interne Notizen -- Moderator+.
-                    if (onNotes != null && AppRoles.canViewUserList(actorRole))
-                      _ActionBtn(Icons.sticky_note_2_rounded, 'Notizen',
-                          const Color(0xFF9575CD), onNotes!),
-                    if (onModuleAccess != null &&
-                        AppRoles.canBanUsers(actorRole))
-                      _ActionBtn(Icons.school_rounded, 'Module',
-                          const Color(0xFF26C6DA), onModuleAccess!),
-                    if (onGrantXp != null)
-                      _ActionBtn(Icons.auto_awesome_rounded, 'XP vergeben',
-                          const Color(0xFFFFC107), onGrantXp!),
-                    if (onViewDetail != null)
-                      _ActionBtn(Icons.person_search_rounded, 'Detail',
-                          const Color(0xFF42A5F5), onViewDetail!),
-                    // v123: Shadow-ban (root_admin only)
-                    if (onShadowBan != null)
-                      _ActionBtn(
-                        Icons.visibility_off_rounded,
-                        user.isShadowBanned ? 'Shadow auf' : 'Shadow-Ban',
-                        const Color(0xFF9C27B0),
-                        onShadowBan!,
-                      ),
-                    // v123: Temp-Mute (admin+)
-                    if (onTempMute != null)
-                      _ActionBtn(
-                        Icons.volume_off_rounded,
-                        user.isMuted ? 'Entmuten' : 'Stumm',
-                        Colors.blueGrey,
-                        onTempMute!,
-                      ),
-                    if (onDelete != null)
-                      _ActionBtn(Icons.delete_forever_rounded, 'Löschen',
-                          Colors.redAccent, onDelete!),
-                  ]),
+                Wrap(spacing: 8, runSpacing: 8, children: [
+                  // v100: Promote/Demote nur fuer Admin+ (canPromoteDemote).
+                  if (AppRoles.canPromoteDemote(actorRole) && !user.isAdmin)
+                    _ActionBtn(Icons.arrow_upward_rounded, 'Befördern',
+                        Colors.green, onPromote),
+                  if (AppRoles.canPromoteDemote(actorRole) &&
+                      user.isAdmin &&
+                      !user.isRootAdmin)
+                    _ActionBtn(Icons.arrow_downward_rounded, 'Degradieren',
+                        Colors.orange, onDemote),
+                  // Ban/Unban fuer Moderator+.
+                  if (AppRoles.canBanUsers(actorRole))
+                    _ActionBtn(
+                        Icons.block_rounded, 'Sperren', Colors.red, onBan),
+                  if (AppRoles.canBanUsers(actorRole))
+                    _ActionBtn(Icons.check_circle_outline_rounded, 'Entsperren',
+                        Colors.teal, onUnban),
+                  // v117: Granulare Bereichs-Sperren (Chat/Live/XP ...).
+                  if (onRestrict != null && AppRoles.canBanUsers(actorRole))
+                    _ActionBtn(Icons.tune_rounded, 'Bereiche',
+                        const Color(0xFFEF6C9A), onRestrict!),
+                  // v115 (Feature B): Verwarnen -- Moderator+.
+                  if (onWarn != null && AppRoles.canBanUsers(actorRole))
+                    _ActionBtn(Icons.warning_amber_rounded, 'Verwarnen',
+                        Colors.orangeAccent, onWarn!),
+                  // v115 (Feature C): Interne Notizen -- Moderator+.
+                  if (onNotes != null && AppRoles.canViewUserList(actorRole))
+                    _ActionBtn(Icons.sticky_note_2_rounded, 'Notizen',
+                        const Color(0xFF9575CD), onNotes!),
+                  if (onModuleAccess != null && AppRoles.canBanUsers(actorRole))
+                    _ActionBtn(Icons.school_rounded, 'Module',
+                        const Color(0xFF26C6DA), onModuleAccess!),
+                  if (onGrantXp != null)
+                    _ActionBtn(Icons.auto_awesome_rounded, 'XP vergeben',
+                        const Color(0xFFFFC107), onGrantXp!),
+                  if (onViewDetail != null)
+                    _ActionBtn(Icons.person_search_rounded, 'Detail',
+                        const Color(0xFF42A5F5), onViewDetail!),
+                  // v123: Shadow-ban (root_admin only)
+                  if (onShadowBan != null)
+                    _ActionBtn(
+                      Icons.visibility_off_rounded,
+                      user.isShadowBanned ? 'Shadow auf' : 'Shadow-Ban',
+                      const Color(0xFF9C27B0),
+                      onShadowBan!,
+                    ),
+                  // v123: Temp-Mute (admin+)
+                  if (onTempMute != null)
+                    _ActionBtn(
+                      Icons.volume_off_rounded,
+                      user.isMuted ? 'Entmuten' : 'Stumm',
+                      Colors.blueGrey,
+                      onTempMute!,
+                    ),
+                  if (onDelete != null)
+                    _ActionBtn(Icons.delete_forever_rounded, 'Löschen',
+                        Colors.redAccent, onDelete!),
+                ]),
               ]),
             ),
           ],

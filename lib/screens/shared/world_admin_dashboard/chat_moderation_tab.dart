@@ -57,8 +57,7 @@ class _ChatModerationTabState extends State<_ChatModerationTab> {
     final own = '${widget.world}-allgemein';
     setState(() {
       _rooms = _worldRooms;
-      _selectedRoom =
-          _worldRooms.contains(own) ? own : _worldRooms.first;
+      _selectedRoom = _worldRooms.contains(own) ? own : _worldRooms.first;
       _loadingRooms = false;
     });
     _loadMessages();
