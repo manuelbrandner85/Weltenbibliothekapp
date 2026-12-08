@@ -175,6 +175,7 @@ extension _Widgets1 on _NumerologyCalculatorScreenState {
             ),
             const SizedBox(height: 12),
           ],
+          const SoulReadingCard(),
           if (path != null)
             SpiritForYou(
               meaning: 'Mit der Lebenszahl $lifePath brauchst du vor allem '

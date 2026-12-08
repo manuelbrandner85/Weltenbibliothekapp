@@ -257,6 +257,7 @@ extension _Widgets1 on _GematriaCalculatorScreenState {
         children: [
           _buildSoulDestinyCard(),
           const SizedBox(height: 24),
+          const SoulReadingCard(),
           _forYou(
             _destinyNumber,
             meaning: _latinFullName == 0

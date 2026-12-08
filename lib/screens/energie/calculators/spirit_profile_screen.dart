@@ -205,6 +205,7 @@ class _SpiritProfileScreenState extends State<SpiritProfileScreen> {
                 ),
               ),
               const SizedBox(height: 14),
+              const SoulReadingCard(),
               _forYou(year),
               if (p == null)
                 ProfileRequiredWidget(

@@ -168,10 +168,15 @@ class _KabbalahCalculatorScreenState extends State<KabbalahCalculatorScreen>
               const SizedBox(height: 8),
               Text('${sephira['meaning']}. Stärke: ${sephira['virtue']}.',
                   style: text),
+              if (sephiraStories[sephira['name']] case final story?) ...[
+                const SizedBox(height: 12),
+                Text(story, style: text),
+              ],
             ],
           ),
         ),
         const SizedBox(height: 12),
+        const SoulReadingCard(),
         SpiritForYou(
           meaning: own.meaning,
           today: own.step,
