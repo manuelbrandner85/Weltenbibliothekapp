@@ -1,12 +1,14 @@
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 import '../../config/wb_design.dart';
+import '../../services/push_notification_manager.dart';
 import '../../services/push_preferences_service.dart';
 import '../../widgets/cinematic/wb_glass_app_bar.dart';
 import '../../widgets/cinematic/wb_vignette.dart';
 
 import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
 import '../../widgets/wb/wb_emoji_icon.dart';
+import '../shared/notification_center_screen.dart';
 
 /// 🔔 Push Preferences Screen
 ///
@@ -39,6 +41,13 @@ class _PushPreferencesScreenState extends State<PushPreferencesScreen> {
     if (mounted) setState(() => _loading = false);
   }
 
+  /// The daily reminder is planned on the device, so it has to follow both its
+  /// own switch and the main switch.
+  Future<void> _planDailyTarot() =>
+      _prefs.isMasterEnabled && _prefs.dailyTarot
+          ? PushNotificationManager.instance.scheduleDailyTarot()
+          : PushNotificationManager.instance.cancelDailyTarot();
+
   Future<void> _toggleAndRefresh(Future<void> Function() action) async {
     await action();
     if (mounted) setState(() {});
@@ -48,9 +57,21 @@ class _PushPreferencesScreenState extends State<PushPreferencesScreen> {
   Widget build(BuildContext context) {
     return WBScaffold(
       backgroundColor: const Color(0xFF000004),
-      appBar: const WBGlassAppBar(
+      appBar: WBGlassAppBar(
         title: 'Benachrichtigungen',
         world: WBWorld.neutral,
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.push(
+              context,
+              MaterialPageRoute(
+                builder: (_) =>
+                    const NotificationCenterScreen(world: 'energie'),
+              ),
+            ),
+            child: const Text('Verlauf'),
+          ),
+        ],
       ),
       body: Stack(
         children: [
@@ -92,7 +113,7 @@ class _PushPreferencesScreenState extends State<PushPreferencesScreen> {
                         _buildToggle(
                           icon: '📣',
                           title: 'Erwähnungen',
-                          subtitle: 'Wenn dich jemand mit @username markiert',
+                          subtitle: 'Wenn dich jemand mit @Name erwähnt',
                           value: _prefs.mention,
                           onChanged: (v) =>
                               _toggleAndRefresh(() => _prefs.setMention(v)),
@@ -109,7 +130,7 @@ class _PushPreferencesScreenState extends State<PushPreferencesScreen> {
                     ),
                     _buildSection(
                       icon: Icons.favorite_border,
-                      title: 'Social',
+                      title: 'Gemeinschaft',
                       children: [
                         _buildToggle(
                           icon: '❤️',
@@ -151,16 +172,30 @@ class _PushPreferencesScreenState extends State<PushPreferencesScreen> {
                         ),
                         _buildToggle(
                           icon: '🏆',
-                          title: 'Achievements & System',
+                          title: 'Erfolge und Hinweise',
                           subtitle: 'Belohnungen, Updates, wichtige Hinweise',
                           value: _prefs.system,
                           onChanged: (v) =>
                               _toggleAndRefresh(() => _prefs.setSystem(v)),
                         ),
+                        _buildToggle(
+                          icon: '🔮',
+                          title: 'Tägliche Tarot-Karte',
+                          subtitle: 'Einmal am Tag eine Erinnerung',
+                          value: _prefs.dailyTarot,
+                          onChanged: (v) => _toggleAndRefresh(() async {
+                            await _prefs.setDailyTarot(v);
+                            await _planDailyTarot();
+                          }),
+                        ),
                       ],
                     ),
                     const SizedBox(height: WbDesign.space24),
                     _buildHint(),
+                    TextButton(
+                      onPressed: PushNotificationManager.instance.showTest,
+                      child: const Text('Benachrichtigung ausprobieren'),
+                    ),
                     const SizedBox(height: WbDesign.space40),
                   ],
                 ),
@@ -214,8 +249,8 @@ class _PushPreferencesScreenState extends State<PushPreferencesScreen> {
                 const SizedBox(height: 3),
                 Text(
                   _prefs.isMasterEnabled
-                      ? 'Aktiv — du bekommst Push-Nachrichten'
-                      : 'Deaktiviert — keine Push-Nachrichten',
+                      ? 'An: Du wirst benachrichtigt'
+                      : 'Aus: Du wirst nicht benachrichtigt',
                   style: TextStyle(
                     color: Colors.white.withValues(alpha: 0.8),
                     fontSize: 14,
@@ -226,7 +261,10 @@ class _PushPreferencesScreenState extends State<PushPreferencesScreen> {
           ),
           Switch(
             value: _prefs.isMasterEnabled,
-            onChanged: (v) => _toggleAndRefresh(() => _prefs.setMaster(v)),
+            onChanged: (v) => _toggleAndRefresh(() async {
+              await _prefs.setMaster(v);
+              await _planDailyTarot();
+            }),
             activeColor: Colors.white,
             activeTrackColor: Colors.white.withValues(alpha: 0.3),
             inactiveThumbColor: Colors.white.withValues(alpha: 0.6),
@@ -347,8 +385,8 @@ class _PushPreferencesScreenState extends State<PushPreferencesScreen> {
           const SizedBox(width: WbDesign.space8),
           Expanded(
             child: Text(
-              'Auch deaktivierte Benachrichtigungen erscheinen weiterhin in deinem '
-              'In-App-Center — sie werden nur nicht als Push-Nachricht gezeigt.',
+              'Auch ausgeschaltete Benachrichtigungen erscheinen weiterhin in deinem '
+              'Verlauf. Sie werden nur nicht auf dem Handy angezeigt.',
               style: TextStyle(
                 color: WbDesign.textSecondary,
                 fontSize: 14,

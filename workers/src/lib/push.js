@@ -140,9 +140,10 @@ export async function dispatchPushQueue(env, pushAuth) {
   let sent = 0;
   let failed = 0;
   for (const row of list) {
-    // Atomarer Claim: setze pending -> processing nur wenn noch pending.
+    // Atomarer Claim: setze pending/failed -> processing, sonst wird ein
+    // fehlgeschlagener Versand nie wiederholt.
     const claimRes = await fetch(
-      `${SUPABASE_URL}/rest/v1/notification_queue?id=eq.${row.id}&status=eq.pending`,
+      `${SUPABASE_URL}/rest/v1/notification_queue?id=eq.${row.id}&status=in.(pending,failed)`,
       {
         method: 'PATCH',
         headers: { ...pushAuth, 'Content-Type': 'application/json', 'Prefer': 'return=representation' },

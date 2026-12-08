@@ -25,6 +25,7 @@ class PushPreferencesService {
   static const _kEnabledFollow = 'push_pref_follow';
   static const _kEnabledArticle = 'push_pref_article';
   static const _kEnabledSystem = 'push_pref_system';
+  static const _kDailyTarot = 'daily_tarot_reminder_enabled';
 
   // In-Memory-Cache für synchrone Reads aus PushNotificationManager
   bool _master = true;
@@ -36,6 +37,7 @@ class PushPreferencesService {
   bool _follow = true;
   bool _article = true;
   bool _system = true;
+  bool _dailyTarot = true;
   bool _initialized = false;
 
   // Stream für UI um auf Änderungen zu reagieren
@@ -57,6 +59,7 @@ class PushPreferencesService {
       _follow = prefs.getBool(_kEnabledFollow) ?? true;
       _article = prefs.getBool(_kEnabledArticle) ?? true;
       _system = prefs.getBool(_kEnabledSystem) ?? true;
+      _dailyTarot = prefs.getBool(_kDailyTarot) ?? true;
       if (kDebugMode) {
         debugPrint('🔔 PushPreferences hydriert (master=$_master)');
       }
@@ -108,6 +111,7 @@ class PushPreferencesService {
   bool get follow => _follow;
   bool get article => _article;
   bool get system => _system;
+  bool get dailyTarot => _dailyTarot;
 
   // ── Writes (UI ruft diese Setter) ──────────────────────────────────────
 
@@ -154,6 +158,11 @@ class PushPreferencesService {
   Future<void> setSystem(bool v) async {
     _system = v;
     await _persist(_kEnabledSystem, v);
+  }
+
+  Future<void> setDailyTarot(bool v) async {
+    _dailyTarot = v;
+    await _persist(_kDailyTarot, v);
   }
 
   Future<void> _persist(String key, bool value) async {

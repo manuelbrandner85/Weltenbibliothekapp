@@ -218,8 +218,10 @@ Future<bool> _isPushTypeAllowedFromPrefs(String type) async {
       key = 'push_pref_follow';
       break;
     case 'article':
+    case 'new_article':
       key = 'push_pref_article';
       break;
+    case 'achievement':
     case 'system':
       key = 'push_pref_system';
       break;
@@ -306,6 +308,7 @@ class PushNotificationManager with WidgetsBindingObserver {
       if (status.isDenied) await Permission.notification.request();
     }
 
+    await _startDailyTarotOnce();
     await _initFirebase();
 
     final client = Supabase.instance.client;
@@ -735,12 +738,30 @@ class PushNotificationManager with WidgetsBindingObserver {
   // ── E-X3: Taegliche Tarot-Erinnerung ────────────────────────────────────────
   static const int dailyTarotNotifId = 778801;
 
+  /// The reminder is on unless the person switched it off. Planned only once:
+  /// planning it again at every start would push it back by a day each time.
+  Future<void> _startDailyTarotOnce() async {
+    final wanted = PushPreferencesService.instance;
+    if (!wanted.isMasterEnabled || !wanted.dailyTarot) return;
+    try {
+      final planned = await _localPlugin.pendingNotificationRequests();
+      if (planned.any((n) => n.id == dailyTarotNotifId)) return;
+      await scheduleDailyTarot();
+    } catch (e) {
+      if (kDebugMode) debugPrint('daily tarot start failed: $e');
+    }
+  }
+
+  /// Shows a notification on this device so that people can see if it works.
+  Future<void> showTest() => _showSystemNotification(
+      'Weltenbibliothek', 'Benachrichtigungen funktionieren.', {}, null);
+
   /// Plant eine taegliche lokale Erinnerung, die zur Tarot-Tageskarte fuehrt.
   Future<void> scheduleDailyTarot() async {
     try {
       await _localPlugin.periodicallyShow(
         dailyTarotNotifId,
-        '🔮 Deine Tarot-Tageskarte',
+        'Deine Tarot-Tageskarte',
         'Ziehe jetzt deine Karte des Tages und lass dich inspirieren.',
         RepeatInterval.daily,
         _systemDetails(

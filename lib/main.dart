@@ -29,7 +29,10 @@ import 'screens/leaderboard_screen.dart'; // 🏆 Leaderboard
 import 'screens/enhanced_profile_screen.dart'; // 👤 Enhanced Profile
 import 'screens/shared/global_profile_dashboard.dart'; // 🏅 P5
 import 'screens/shared/global_bookmarks_screen.dart'; // 📚 Welten-Lesezeichen
-import 'screens/cloudflare_notification_settings_screen.dart'; // CLOUDFLARE PUSH
+import 'screens/energie/calculators/new_spirit_tool_screens.dart'
+    show TarotDailyDrawScreen;
+import 'screens/settings/push_preferences_screen.dart';
+import 'screens/shared/notification_center_screen.dart';
 import 'screens/materie/search_history_screen.dart';
 import 'screens/shared/update_history_screen.dart';
 import 'screens/profile_settings_screen.dart';
@@ -190,7 +193,7 @@ Future<void> _startApp() async {
           case 'follow':
           case 'new_article':
             // Benachrichtigungszentrum öffnen
-            nav.pushNamed('/notifications');
+            nav.pushNamed('/notification_center');
             break;
           default:
             // Kein Route-Mapping → ignorieren (App bleibt auf aktuellem Screen)
@@ -561,7 +564,10 @@ class _WeltenbibliothekAppState extends State<WeltenbibliothekApp>
                 const GlobalBookmarksScreen(), // 📚 Welten-Lesezeichen
 
             '/notifications': (context) =>
-                const CloudflareNotificationSettingsScreen(), // CLOUDFLARE
+                const PushPreferencesScreen(),
+            '/notification_center': (context) =>
+                const NotificationCenterScreen(world: 'energie'),
+            'tarot_daily': (context) => const TarotDailyDrawScreen(),
             '/search_history': (context) =>
                 const SearchHistoryScreen(), // 🆕 SEARCH HISTORY
             '/health': (context) =>

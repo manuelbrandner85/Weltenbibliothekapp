@@ -24,7 +24,6 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_text.dart' show loadWBSymbols;
 import 'package:weltenbibliothek/config/enhanced_app_themes.dart';
 import 'package:weltenbibliothek/screens/achievements_screen.dart' as s0;
-import 'package:weltenbibliothek/screens/cloudflare_notification_settings_screen.dart' as s2;
 import 'package:weltenbibliothek/screens/daily_challenges_screen.dart' as s3;
 import 'package:weltenbibliothek/screens/energie/astral_journal_screen.dart' as s5;
 import 'package:weltenbibliothek/screens/energie/calculators/affirmations_studio_screen.dart' as s6;
@@ -89,7 +88,6 @@ import 'package:weltenbibliothek/screens/energie/energie_karte_tab_pro.dart' as 
 import 'package:weltenbibliothek/screens/energie/energie_recherche_screen.dart' as s68;
 import 'package:weltenbibliothek/screens/energie/frequency_generator_screen.dart' as s69;
 import 'package:weltenbibliothek/screens/energie/meditation_timer_screen.dart' as s70;
-import 'package:weltenbibliothek/screens/energie/notification_settings_screen.dart' as s72;
 import 'package:weltenbibliothek/screens/energie/planetary_transit_screen.dart' as s73;
 import 'package:weltenbibliothek/screens/energie/spirit_tab_modern.dart' as s74;
 import 'package:weltenbibliothek/screens/energie/spirit_diary_screen.dart';
@@ -147,7 +145,6 @@ import 'package:weltenbibliothek/screens/research/document_archive_screen.dart' 
 import 'package:weltenbibliothek/screens/research/epstein_files_simple.dart' as s123;
 import 'package:weltenbibliothek/screens/research/research_hub_screen.dart' as s124;
 import 'package:weltenbibliothek/screens/research/timeline_screen.dart' as s125;
-import 'package:weltenbibliothek/screens/settings/notification_settings_screen.dart' as s126;
 import 'package:weltenbibliothek/screens/settings/push_preferences_screen.dart' as s127;
 import 'package:weltenbibliothek/screens/shared/artifact_collection_screen.dart' as s128;
 import 'package:weltenbibliothek/screens/shared/avatar_screen.dart' as s129;
@@ -236,7 +233,6 @@ void main() {
     'unseen_ask': () => const AskArchiveScreen(),
     'see_through': () => const SeeThroughScreen(),
     'achievements': () => const s0.AchievementsScreen(),
-    'cloudflare_notification_settings': () => const s2.CloudflareNotificationSettingsScreen(),
     'daily_challenges': () => const s3.DailyChallengesScreen(),
     'astral_journal': () => const s5.AstralJournalScreen(),
     'affirmations_studio': () => const s6.AffirmationsStudioScreen(),
@@ -303,7 +299,6 @@ void main() {
     'energie_recherche': () => const s68.EnergieRechercheScreen(),
     'frequency_generator': () => const s69.FrequencyGeneratorScreen(),
     'meditation_timer': () => const s70.MeditationTimerScreen(),
-    'notification_settings': () => const s72.NotificationSettingsScreen(),
     'planetary_transit': () => const s73.PlanetaryTransitScreen(),
     'spirit_tab_modern': () => const s74.SpiritTabModern(),
     'spirit_diary': () => const SpiritDiaryScreen(),
@@ -372,7 +367,6 @@ void main() {
     'epstein_files_simple_epsteinfilessimplescreen': () => const s123.EpsteinFilesSimpleScreen(),
     'research_hub': () => const s124.ResearchHubScreen(),
     'timeline_researchtimelinescreen': () => const s125.ResearchTimelineScreen(),
-    'notification_settings_notificationsettingsscreen': () => const s126.NotificationSettingsScreen(),
     'push_preferences': () => const s127.PushPreferencesScreen(),
     'artifact_collection': () => const s128.ArtifactCollectionScreen(),
     'avatar': () => const s129.AvatarScreen(),
