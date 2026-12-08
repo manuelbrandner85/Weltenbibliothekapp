@@ -40,13 +40,18 @@ class WBGlassAppBar extends StatelessWidget implements PreferredSizeWidget {
     this.showWorldSwitcher = false,
   });
 
-  /// World names stay on one line next to the world switcher.
+  /// World names stay on one line next to the world switcher. Without room
+  /// for readable letters the name is left out, the switcher marks the world.
   Widget? _oneLine(Widget? title) => title == null || !showWorldSwitcher
       ? title
-      : FittedBox(
-          fit: BoxFit.scaleDown,
-          alignment: Alignment.centerLeft,
-          child: title,
+      : LayoutBuilder(
+          builder: (_, box) => box.maxWidth < 48
+              ? const SizedBox.shrink()
+              : FittedBox(
+                  fit: BoxFit.scaleDown,
+                  alignment: Alignment.centerLeft,
+                  child: title,
+                ),
         );
 
   String? get _worldKey {
