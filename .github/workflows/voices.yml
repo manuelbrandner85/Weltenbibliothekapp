@@ -19,12 +19,13 @@ jobs:
           sudo apt-get update -q && sudo apt-get install -yq ffmpeg sox
           pip install -q torch==2.7.1 torchaudio==2.7.1 --index-url https://download.pytorch.org/whl/cpu
           pip install -q qwen-tts==0.1.1 faster-whisper soundfile
-      - run: python make.py ${{ matrix.shard }} 4 ref
+      - run: |
+          set -o pipefail
+          python make.py ${{ matrix.shard }} 4 ref 2>&1 | tee log.txt || { tail -n 12 log.txt | cut -c1-600 | while read -r l; do echo "::error::$l"; done; exit 1; }
       - uses: actions/upload-artifact@v4
         with: {name: 'ref-${{ matrix.shard }}', path: out}
   save:
     needs: ref
-    if: always()
     runs-on: ubuntu-latest
     steps:
       - uses: actions/download-artifact@v4
@@ -35,7 +36,6 @@ jobs:
           git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" voices-ref
   lines:
     needs: save
-    if: always()
     runs-on: ubuntu-latest
     timeout-minutes: 350
     strategy:
@@ -51,7 +51,9 @@ jobs:
           sudo apt-get update -q && sudo apt-get install -yq ffmpeg sox
           pip install -q torch==2.7.1 torchaudio==2.7.1 --index-url https://download.pytorch.org/whl/cpu
           pip install -q qwen-tts==0.1.1 faster-whisper soundfile
-      - run: python make.py ${{ matrix.shard }} 16 lines
+      - run: |
+          set -o pipefail
+          python make.py ${{ matrix.shard }} 16 lines 2>&1 | tee log.txt || { tail -n 12 log.txt | cut -c1-600 | while read -r l; do echo "::error::$l"; done; exit 1; }
       - if: always()
         uses: actions/upload-artifact@v4
         with: {name: 'lines-${{ matrix.shard }}', path: out}
