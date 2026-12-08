@@ -30,8 +30,8 @@ void main() {
   test('ghost hour is on Friday at ten', () {
     // Tuesday, Friday before, during and after the talk.
     expect(nextGhostHour(DateTime(2026, 12, 8)), DateTime(2026, 12, 11, 22));
-    expect(nextGhostHour(DateTime(2026, 12, 11, 9)),
-        DateTime(2026, 12, 11, 22));
+    expect(
+        nextGhostHour(DateTime(2026, 12, 11, 9)), DateTime(2026, 12, 11, 22));
     expect(nextGhostHour(DateTime(2026, 12, 11, 22, 30)),
         DateTime(2026, 12, 11, 22));
     expect(nextGhostHour(DateTime(2026, 12, 11, 23, 30)),

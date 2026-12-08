@@ -175,8 +175,7 @@ class ArchivePicturesScreen extends StatelessWidget {
                 child: _picture(p, 64, BoxFit.cover),
               ),
               title: Text(p.title, style: _text),
-              subtitle:
-                  Text('${p.when}\n${proofText[p.proof]}', style: _quiet),
+              subtitle: Text('${p.when}\n${proofText[p.proof]}', style: _quiet),
               isThreeLine: true,
               onTap: () => _go(context, ArchivePictureScreen(picture: p)),
             ),
@@ -657,14 +656,16 @@ class _NearDeathStudiesScreenState extends State<NearDeathStudiesScreen> {
   late final Future<List<Map<String, dynamic>>> _papers = _search();
 
   Future<List<Map<String, dynamic>>> _search() async {
-    final r = await http.get(
-      Uri.https('www.ebi.ac.uk', '/europepmc/webservices/rest/search', {
-        'query': 'TITLE:"near-death experience" OR '
-            'TITLE:"near-death experiences" sort_date:y',
-        'format': 'json',
-        'pageSize': '25',
-      }),
-    ).timeout(const Duration(seconds: 20));
+    final r = await http
+        .get(
+          Uri.https('www.ebi.ac.uk', '/europepmc/webservices/rest/search', {
+            'query': 'TITLE:"near-death experience" OR '
+                'TITLE:"near-death experiences" sort_date:y',
+            'format': 'json',
+            'pageSize': '25',
+          }),
+        )
+        .timeout(const Duration(seconds: 20));
     final data = jsonDecode(utf8.decode(r.bodyBytes)) as Map<String, dynamic>;
     return ((data['resultList'] as Map)['result'] as List)
         .cast<Map<String, dynamic>>();

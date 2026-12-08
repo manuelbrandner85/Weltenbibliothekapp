@@ -91,7 +91,8 @@ class _LegendsScreenState extends State<LegendsScreen> {
     final here = _here;
     double far(UnseenEntry e) => here == null
         ? 0
-        : const Distance().as(LengthUnit.Kilometer, here, LatLng(e.lat!, e.lon!));
+        : const Distance()
+            .as(LengthUnit.Kilometer, here, LatLng(e.lat!, e.lon!));
     final legends = [...unseenLegends];
     if (here != null) legends.sort((a, b) => far(a).compareTo(far(b)));
     return WBSubPage(
@@ -249,7 +250,9 @@ class HauntedWorldScreen extends StatelessWidget {
                 ),
                 icon: const Icon(Icons.open_in_new, size: 18),
                 label: Text(
-                  english ? 'Bei Wikipedia lesen (englisch)' : 'Bei Wikipedia lesen',
+                  english
+                      ? 'Bei Wikipedia lesen (englisch)'
+                      : 'Bei Wikipedia lesen',
                 ),
               ),
             ],
@@ -368,9 +371,8 @@ class _EarthTodayScreenState extends State<EarthTodayScreen> {
     });
   }
 
-  Future<void> _save() async =>
-      (await SharedPreferences.getInstance())
-          .setString(_key, jsonEncode(_diary));
+  Future<void> _save() async => (await SharedPreferences.getInstance())
+      .setString(_key, jsonEncode(_diary));
 
   void _add() {
     final text = _note.text.trim();
@@ -530,7 +532,8 @@ class _MagnetScreenState extends State<MagnetScreen> {
         else if (now == null)
           const Center(child: CircularProgressIndicator())
         else ...[
-          Text('${now.round()} Mikrotesla', style: _text.copyWith(fontSize: 34)),
+          Text('${now.round()} Mikrotesla',
+              style: _text.copyWith(fontSize: 34)),
           Text(
             change == 0
                 ? 'Keine Änderung seit dem Start'

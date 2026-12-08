@@ -23,8 +23,8 @@ final _button = FilledButton.styleFrom(
   minimumSize: const Size(48, 48),
 );
 
-void _say(BuildContext context, String text) => ScaffoldMessenger.of(context)
-    .showSnackBar(SnackBar(content: Text(text)));
+void _say(BuildContext context, String text) =>
+    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(text)));
 
 InputDecoration _field(String hint) => InputDecoration(
       hintText: hint,
@@ -84,7 +84,8 @@ class _UnseenStoriesScreenState extends State<UnseenStoriesScreen> {
           .order('created_at', ascending: false)
           .limit(100);
       final mine = {
-        for (final id in await _db.rpc('removable_unseen_stories') as List) '$id',
+        for (final id in await _db.rpc('removable_unseen_stories') as List)
+          '$id',
       };
       if (!mounted) return;
       setState(() {
