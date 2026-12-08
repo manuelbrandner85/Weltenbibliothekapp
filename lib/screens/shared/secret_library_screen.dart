@@ -1,6 +1,6 @@
 // 📚 Secret Library Screen — Die Geheime Bibliothek
 //
-// Zugang ab Global-Level 10. Zeigt Bücher in 6 Kategorien.
+// Für alle offen. Zeigt Bücher in 6 Kategorien.
 
 import 'package:weltenbibliothek/utils/wb_error_text.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
@@ -12,14 +12,11 @@ import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 import 'package:http/http.dart' as http;
 
 import '../../config/api_config.dart';
-import '../../services/gamification_service.dart';
 import 'book_detail_screen.dart';
 import '../../widgets/wb_empty_text.dart';
 
 class SecretLibraryScreen extends StatefulWidget {
   const SecretLibraryScreen({super.key});
-
-  static const int requiredLevel = 10;
 
   @override
   State<SecretLibraryScreen> createState() => _SecretLibraryScreenState();
@@ -39,7 +36,6 @@ class _SecretLibraryScreenState extends State<SecretLibraryScreen>
 
   late final AnimationController _candleCtrl;
   late final TabController _tabCtrl;
-  int _level = 0;
 
   @override
   void initState() {
@@ -49,7 +45,6 @@ class _SecretLibraryScreenState extends State<SecretLibraryScreen>
       duration: const Duration(seconds: 5),
     )..repeat(reverse: true);
     _tabCtrl = TabController(length: _categories.length, vsync: this);
-    _level = GamificationService().globalLevel;
   }
 
   @override
@@ -58,8 +53,6 @@ class _SecretLibraryScreenState extends State<SecretLibraryScreen>
     _tabCtrl.dispose();
     super.dispose();
   }
-
-  bool get _unlocked => _level >= SecretLibraryScreen.requiredLevel;
 
   @override
   Widget build(BuildContext context) {
@@ -92,84 +85,14 @@ class _SecretLibraryScreenState extends State<SecretLibraryScreen>
             },
           ),
           SafeArea(
-            child: _unlocked ? _buildUnlocked() : _buildLocked(),
+            child: _buildLibrary(),
           ),
         ],
       ),
     );
   }
 
-  // ─── LOCKED VIEW ─────────────────────────────────────────────────
-  Widget _buildLocked() {
-    final progress =
-        (_level / SecretLibraryScreen.requiredLevel).clamp(0.0, 1.0);
-    return Padding(
-      padding: const EdgeInsets.all(24),
-      child: Column(
-        children: [
-          Row(
-            children: [
-              IconButton(
-                tooltip: 'Zurück',
-                icon: const Icon(Icons.arrow_back, color: Color(0xFFF5E6C8)),
-                onPressed: () => Navigator.of(context).pop(),
-              ),
-            ],
-          ),
-          const Spacer(),
-          Icon(
-            Icons.lock_outline,
-            size: 96,
-            color: const Color(0xFFC9A84C).withValues(alpha: 0.7),
-          ),
-          const SizedBox(height: 24),
-          const Text(
-            'Die Bibliothek ist noch verschlossen',
-            textAlign: TextAlign.center,
-            style: TextStyle(
-              color: Color(0xFFF5E6C8),
-              fontSize: 20,
-              fontWeight: FontWeight.bold,
-              letterSpacing: 0.5,
-            ),
-          ),
-          const SizedBox(height: 12),
-          Text(
-            'Erreiche Level ${SecretLibraryScreen.requiredLevel}, um die Originalquellen freizuschalten.',
-            textAlign: TextAlign.center,
-            style: TextStyle(
-              color: const Color(0xFFE0C872).withValues(alpha: 0.85),
-              fontSize: 14,
-              height: 1.5,
-            ),
-          ),
-          const SizedBox(height: 32),
-          ClipRRect(
-            borderRadius: BorderRadius.circular(8),
-            child: LinearProgressIndicator(
-              value: progress,
-              minHeight: 10,
-              backgroundColor: Colors.white.withValues(alpha: 0.08),
-              valueColor: const AlwaysStoppedAnimation(Color(0xFFC9A84C)),
-            ),
-          ),
-          const SizedBox(height: 8),
-          Text(
-            'Level $_level / ${SecretLibraryScreen.requiredLevel}',
-            style: const TextStyle(
-              color: Color(0xFFE0C872),
-              fontSize: 14,
-              fontWeight: FontWeight.w600,
-            ),
-          ),
-          const Spacer(flex: 2),
-        ],
-      ),
-    );
-  }
-
-  // ─── UNLOCKED VIEW ───────────────────────────────────────────────
-  Widget _buildUnlocked() {
+  Widget _buildLibrary() {
     return Column(
       children: [
         Padding(

@@ -23,7 +23,6 @@ import '../services/account_service.dart'; // ⚠️ v117 Konto-Verwaltung
 import '../services/unified_profile_service.dart'; // v117 Identitaet
 import 'shared/profile_editor_screen.dart'; // 🆕 NEW EDITOR
 import 'shared/secret_library_screen.dart'; // 📚 Geheime Bibliothek
-import '../services/gamification_service.dart';
 import '../widgets/cross_world_overview_card.dart';
 
 import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
@@ -349,7 +348,7 @@ class _ProfileSettingsScreenState extends State<ProfileSettingsScreen> {
 
                         const SizedBox(height: 32),
 
-                        // 📚 GEHEIME BIBLIOTHEK — Ab Level 10
+                        // 📚 GEHEIME BIBLIOTHEK
                         _buildSectionHeader(
                             'Geheime Bibliothek', const Color(0xFFC9A84C)),
                         const SizedBox(height: 12),
@@ -1768,12 +1767,10 @@ class _ProfileSettingsScreenState extends State<ProfileSettingsScreen> {
     );
   }
 
-  /// 📚 Geheime Bibliothek — Card mit Lock-State je nach Global-Level.
+  /// 📚 Geheime Bibliothek — Card.
   Widget _buildSecretLibraryCard() {
     const gold = Color(0xFFC9A84C);
     const goldLight = Color(0xFFE0C872);
-    final level = GamificationService().globalLevel;
-    final unlocked = level >= SecretLibraryScreen.requiredLevel;
 
     return InkWell(
       borderRadius: BorderRadius.circular(14),
@@ -1787,21 +1784,14 @@ class _ProfileSettingsScreenState extends State<ProfileSettingsScreen> {
         padding: const EdgeInsets.all(16),
         decoration: WBBoxDecoration(
           gradient: LinearGradient(
-            colors: unlocked
-                ? [gold.withValues(alpha: 0.25), gold.withValues(alpha: 0.08)]
-                : [
-                    Colors.white.withValues(alpha: 0.04),
-                    Colors.white.withValues(alpha: 0.02)
-                  ],
+            colors: [gold.withValues(alpha: 0.25), gold.withValues(alpha: 0.08)],
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
           ),
           borderRadius: BorderRadius.circular(14),
           border: Border.all(
-            color: unlocked
-                ? gold.withValues(alpha: 0.6)
-                : Colors.white.withValues(alpha: 0.1),
-            width: unlocked ? 1.4 : 1,
+            color: gold.withValues(alpha: 0.6),
+            width: 1.4,
           ),
         ),
         child: Row(
@@ -1809,14 +1799,12 @@ class _ProfileSettingsScreenState extends State<ProfileSettingsScreen> {
             Container(
               padding: const EdgeInsets.all(10),
               decoration: WBBoxDecoration(
-                color: unlocked
-                    ? gold.withValues(alpha: 0.2)
-                    : Colors.white.withValues(alpha: 0.06),
+                color: gold.withValues(alpha: 0.2),
                 borderRadius: BorderRadius.circular(10),
               ),
               child: Icon(
-                unlocked ? Icons.menu_book : Icons.lock_outline,
-                color: unlocked ? goldLight : Colors.white54,
+                Icons.menu_book,
+                color: goldLight,
                 size: 22,
               ),
             ),
@@ -1826,22 +1814,18 @@ class _ProfileSettingsScreenState extends State<ProfileSettingsScreen> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    unlocked ? 'Die Geheime Bibliothek' : 'Geheime Bibliothek',
+                    'Die Geheime Bibliothek',
                     style: TextStyle(
-                      color: unlocked ? goldLight : Colors.white70,
+                      color: goldLight,
                       fontSize: 16,
                       fontWeight: FontWeight.bold,
                     ),
                   ),
                   const SizedBox(height: 2),
                   Text(
-                    unlocked
-                        ? 'Originalquellen · 6 Kategorien'
-                        : 'Ab Level ${SecretLibraryScreen.requiredLevel} (aktuell: Level $level)',
+                    'Originalquellen · 6 Kategorien',
                     style: TextStyle(
-                      color: unlocked
-                          ? goldLight.withValues(alpha: 0.75)
-                          : Colors.white.withValues(alpha: 0.5),
+                      color: goldLight.withValues(alpha: 0.75),
                       fontSize: 14,
                     ),
                   ),
@@ -1850,7 +1834,7 @@ class _ProfileSettingsScreenState extends State<ProfileSettingsScreen> {
             ),
             Icon(
               Icons.chevron_right,
-              color: unlocked ? goldLight : Colors.white38,
+              color: goldLight,
             ),
           ],
         ),
