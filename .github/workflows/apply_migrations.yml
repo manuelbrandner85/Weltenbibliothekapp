@@ -514,7 +514,8 @@ jobs:
           run_sql "v147 Eigener Name statt Ersatzname" \
             supabase/migrations/20261208_v147_replace_automatic_name.sql
 
-          run_sql "v148 Punkte, Erfolge, Bestenliste" \n            supabase/migrations/20261208_v148_points.sql
+          run_sql "v148 Punkte, Erfolge, Bestenliste" \
+            supabase/migrations/20261208_v148_points.sql
 
           echo ""
           if [ "$MIGRATION_FAILED" = "1" ]; then
